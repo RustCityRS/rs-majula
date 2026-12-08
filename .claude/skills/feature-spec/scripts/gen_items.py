@@ -46,13 +46,17 @@ GEN_SRC = {
     "use": [("wiki-use-559834", "wiki", dict(ref="Use, revid 559834", date="2011-05-11",
              url="http://138.197.104.72:8090/index.php?oldid=559834&action=raw"))],
     "take": [KB_INV],
+    "take-stack": [("wiki-inventory-538053", "wiki", dict(ref="Inventory, revid 538053", date="2011-04-30",
+                    url="http://138.197.104.72:8090/index.php?oldid=538053&action=raw"))],
     "wear": [KB_INV, ("wiki-worn-equipment-562130", "wiki", dict(ref="Worn Equipment, revid 562130", date="2011-05-21",
              url="http://138.197.104.72:8090/index.php?oldid=562130&action=raw"))],
     "remove": [KB_INV],
     "drop": [KB_INV, ("wiki-drop-529528", "wiki", dict(ref="Drop, revid 529528", date="2011-02-16",
              url="http://138.197.104.72:8090/index.php?oldid=529528&action=raw"))],
     "destroy": [("wiki-drop-529528", "wiki", dict(ref="Drop, revid 529528", date="2011-02-16",
-                url="http://138.197.104.72:8090/index.php?oldid=529528&action=raw"))],
+                url="http://138.197.104.72:8090/index.php?oldid=529528&action=raw")),
+                # the warning itself is a 647 cache interface: title + Yes./No. components
+                ("cache-if3-confirm_destroy", "cache", dict(ref="interface:confirm_destroy"))],
 }
 # Parts of the generic outcomes that no 2011 source states (research 2026-12-07); listed on REVIEW/items.md.
 GEN_UNSOURCED = [
@@ -71,19 +75,28 @@ GEN_UNSOURCED = [
 ]
 
 GEN_OUT = {
-    "use": ('Shows "Nothing interesting happens." (wiki "Use": "most of the time, this will yield the message '
-            '\'Nothing interesting happens\'").'),
-    "take": ("The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up "
-             "or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."),
+    "use": ('Using it on an item or scenery it has no use with shows "Nothing interesting happens." (wiki "Use": the message '
+            '"is received when an incompatible item is used on another item or scenery").'),
+    "take": ("The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be "
+             "added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."),
+    "take-stack": (" It is stackable, so a stack takes the space of one item (wiki \"Inventory\": stackable items \"only take up "
+                   "the space of one item, no matter how many a player has\")."),
     "wear": ("The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your "
              "equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."),
-    "remove": ("The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot "
-               "... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."),
+    "remove": ("Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you "
+               "wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: "
+               "no 2011 source yet."),
     "drop": ("The item appears on the ground at the player's feet, seen only by the dropper for 1 minute, then by everyone "
              "if worth 3,000 coins or less (KB Controls - Inventory; wiki \"Drop\")."),
-    "destroy": ("A warning is always shown first; confirming removes the item for good, it is not put on the ground "
-                "(wiki \"Drop\", Destroy section)."),
-    "destroy-yes": "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section).",
+    "destroy": ("The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a "
+                "warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want "
+                "to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the "
+                "game screen and cannot be recovered\"."),
+    "destroy-yes": ("The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the "
+                    "player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which "
+                    "\"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache "
+                    "has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", "
+                    "\"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."),
 }
 OBJ = cache("obj")
 NPCS, LOCS = cache("npc"), cache("loc")
@@ -495,8 +508,16 @@ def do_item(w, key, b, grp):
                              needs="a second dated source")
         ex = g.strip_wiki(winfo.get("examine", ""))
         if ex and b.get("desc"):
-            if norm(ex) == norm(b.get("desc")):
+            if ex.strip() == b.get("desc").strip():
                 w.fact(f"{key}-examine", "identity", f'Examine text "{b.get("desc")}".', [c, wk], "settled")
+            elif norm(ex) == norm(b.get("desc")):  # same words, the wiki's case or punctuation differs
+                # say exactly how they differ: the checker reads "same words" literally, and the wiki
+                # often splits a word the cache joins ("catspeak" / "cat speak", "timepiece" / "time piece")
+                wsplit = re.findall(r"[a-z0-9]+", ex.lower()) != re.findall(r"[a-z0-9]+", b.get("desc").lower())
+                how = ("the same letters, but the wiki splits or joins some words and its case or punctuation differs"
+                       if wsplit else "the same words with different case or punctuation")
+                w.fact(f"{key}-examine", "identity", f'Examine text "{b.get("desc")}" (cache desc); the 2011 wiki writes '
+                       f'"{ex}", {how}.', [c, wk], "settled")
             else:
                 alt_conflict(w, f"{key}-examine", "identity", "Examine text.", f'"{b.get("desc")}" (cache desc)', [c],
                              f'"{ex}"', [wk], needs="a dated recording of the examine text")
@@ -571,7 +592,13 @@ def do_item(w, key, b, grp):
                                                                       for k, cv, wv in diffs), [wsrc],
                                  needs="a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ")
                 else:
-                    w.fact(f"{key}-bonus", "bonuses", claim + " Matches the 2011 wiki Infobox Bonuses.", [c, wsrc], "settled")
+                    dsum = wnum(wb.get("dsummon"))
+                    extra = (f" The wiki also lists summoning defence {dsum:+d}; no named 647 cache param holds summoning defence."
+                             if dsum else "")
+                    if not parts and asp:  # the box's attack speed is not a bonus, but the claim must not hide it
+                        extra += f" The wiki box also gives attack speed aspeed {asp}, which is not a bonus."
+                    w.fact(f"{key}-bonus", "bonuses", claim + " Matches the 2011 wiki Infobox Bonuses for these fields." + extra,
+                           [c, wsrc], "settled")
             elif bon:
                 w.fact(f"{key}-bonus", "bonuses", claim, [c], "settled")
         if wp == "righthand":
@@ -614,7 +641,16 @@ def do_item(w, key, b, grp):
     # ---- interactions
     def gen(kind):  # (outcome, "settled", source ids) for a generic default handler
         ids = [w.source(sid, k, **kw) for sid, k, kw in GEN_SRC[kind.split("-")[0]]]
-        return GEN_OUT[kind if kind in GEN_OUT else kind.split("-")[0]], "settled" if len(ids) > 1 else "single", ids
+        out = GEN_OUT[kind if kind in GEN_OUT else kind.split("-")[0]]
+        if kind == "take" and p.get("stackable") == "yes":
+            ids += [w.source(sid, k, **kw) for sid, k, kw in GEN_SRC["take-stack"]]
+            out += GEN_OUT["take-stack"]
+        if kind.startswith("destroy"):
+            ids.append(c)  # the Destroy option itself comes from the cache block
+        if kind == "destroy-yes":
+            ids.append(w.source("wiki-items-538431", "wiki", ref="Items, revid 538431", date="2011-04-17",
+                                url="http://138.197.104.72:8090/index.php?oldid=538431&action=raw"))
+        return out, "settled" if len(ids) > 1 else "single", ids
 
     def inter(suffix, action, outcome, status, impl=None, gap=None, srcs=None, note=None):
         kw = dict(note=note)

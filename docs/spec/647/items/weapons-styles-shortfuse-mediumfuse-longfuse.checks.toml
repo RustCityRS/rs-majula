@@ -1,0 +1,95 @@
+[[checks]]
+fact = "chinchompa_captured-opheld2"
+claim_hash = "0af22fe5b3"
+result = "ok"
+detail = "wayback RuneScape Knowledge Base Controls - Inventory (2010-01-24), line 60: 'If the item can be worn it will then move to your equipment screen.' wiki Worn Equipment revid 562130 (2011-05-21), Two-Handed Items: 'When equipping a two-handed item, both your weapon and shield slot items, if any, will be removed.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-opheld2"
+
+[[checks]]
+fact = "chinchompa_captured-take"
+claim_hash = "96c494a3d0"
+result = "ok"
+detail = "Wayback RuneScape Knowledge Base: Controls - Inventory, 2010-01-24 (web.archive.org/web/20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' The full-inventory message is not part of the claim and no source covers it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-take"
+
+[[checks]]
+fact = "chinchompa_captured-worn-1"
+claim_hash = "b17fbf01c0"
+result = "ok"
+detail = "Wayback RuneScape Knowledge Base: Controls - Inventory, 2010-01-24 (web.archive.org/web/20100124163844): 'To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove' from the list.' The destination (backpack) and full-inventory message are not in this source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-worn-1"
+
+[[checks]]
+fact = "chinchompa_captured-use-default"
+claim_hash = "e451a53b15"
+result = "ok"
+detail = "wiki Use, revid 559834, 2011-05-11 (before build 2011-05-23): 'Nothing interesting happens.' is 'the message received when an incompatible item is used on another item or on a piece of incompatible scenery.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-use-default"
+
+[[checks]]
+fact = "chinchompa_big_captured-opheld2"
+claim_hash = "0af22fe5b3"
+result = "ok"
+detail = "wayback RuneScape Knowledge Base Controls - Inventory (2010-01-24), line 60: 'If the item can be worn it will then move to your equipment screen.' wiki Worn Equipment revid 562130 (2011-05-21), Two-Handed Items: 'When equipping a two-handed item, both your weapon and shield slot items, if any, will be removed.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-opheld2"
+
+[[checks]]
+fact = "chinchompa_big_captured-take"
+claim_hash = "96c494a3d0"
+result = "ok"
+detail = "Wayback RuneScape Knowledge Base: Controls - Inventory, 2010-01-24 (web.archive.org/web/20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' The full-inventory message is not part of the claim and no source covers it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-take"
+
+[[checks]]
+fact = "chinchompa_big_captured-worn-1"
+claim_hash = "b17fbf01c0"
+result = "ok"
+detail = "Wayback RuneScape Knowledge Base: Controls - Inventory, 2010-01-24 (web.archive.org/web/20100124163844): 'To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove' from the list.' The destination (backpack) and full-inventory message are not in this source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-worn-1"
+
+[[checks]]
+fact = "chinchompa_big_captured-use-default"
+claim_hash = "e451a53b15"
+result = "ok"
+detail = "wiki Use, revid 559834, 2011-05-11 (before build 2011-05-23): 'Nothing interesting happens.' is 'the message received when an incompatible item is used on another item or on a piece of incompatible scenery.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-use-default"
+
+[[checks]]
+fact = "chinchompa_big_captured-bonus"
+claim_hash = "a97f161b84"
+result = "unresolved"
+detail = "Wiki Red chinchompa, revid 549565 (2011-05-15), Infobox Bonuses lines 41, 52, 59: arange +70, rangestr +15, aspeed 4. Cache obj chinchompa_big_captured (all.obj lines 165890-165927) has no bonus fields (no arange, rangebonus, rangestr or aspeed keys). Its only numeric params are param_23=50, param_686=19, param_750=55, and param_749=ranged; all.param defines param_23 and param_686 only as unnamed int, default 0, so the cache does not show what they mean. Alt-1 'none' rests on the absence of bonus fields, not on a stated zero. Alt-2's cache values (0 and 4) do not appear in the cache object, and the wiki line reads aspeed = 4, not 6. No void match. The two sources disagree and neither settles it beyond the other."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chinchompa_big_captured-members"
+claim_hash = "f45ef65cba"
+result = "ok"
+detail = "Cache obj chinchompa_big_captured (all.obj line 165901): members=yes. Wiki Red chinchompa, revid 549565 (2011-05-15), Infobox Item line 7: |members = Yes. Both before build 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "chinchompa_big_captured-examine"
+claim_hash = "564938c4c5"
+result = "ok"
+detail = "Cache obj chinchompa_big_captured (all.obj line 165926): desc=Even more volatile than its vegetarian counterpart. Wiki Red chinchompa, revid 549565 (2011-05-15), Infobox Item line 17: |examine = Even more volatile than its vegetarian counterpart. Both before build 2011-05-23. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"

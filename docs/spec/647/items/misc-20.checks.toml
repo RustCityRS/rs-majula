@@ -1,0 +1,102 @@
+[[checks]]
+fact = "ii_captured_impling_12-take"
+claim_hash = "96c494a3d0"
+result = "ok"
+detail = "Wayback RuneScape Knowledge Base: Controls - Inventory, 2010-01-24 (web.archive.org/web/20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' The full-inventory message is not part of the claim and no source covers it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-take"
+
+[[checks]]
+fact = "ii_captured_impling_12-use-default"
+claim_hash = "e451a53b15"
+result = "ok"
+detail = "wiki Use, revid 559834, 2011-05-11 (before build 2011-05-23): 'Nothing interesting happens.' is 'the message received when an incompatible item is used on another item or on a piece of incompatible scenery.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-use-default"
+
+[[checks]]
+fact = "mm_monkey_greegree_for_large_zombie_monkey-take"
+claim_hash = "96c494a3d0"
+result = "ok"
+detail = "Wayback RuneScape Knowledge Base: Controls - Inventory, 2010-01-24 (web.archive.org/web/20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' The full-inventory message is not part of the claim and no source covers it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-take"
+
+[[checks]]
+fact = "mm_monkey_greegree_for_large_zombie_monkey-use-default"
+claim_hash = "e451a53b15"
+result = "ok"
+detail = "wiki Use, revid 559834, 2011-05-11 (before build 2011-05-23): 'Nothing interesting happens.' is 'the message received when an incompatible item is used on another item or on a piece of incompatible scenery.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-use-default"
+
+[[checks]]
+fact = "mm_monkey_greegree_for_small_zombie_monkey-take"
+claim_hash = "96c494a3d0"
+result = "ok"
+detail = "Wayback RuneScape Knowledge Base: Controls - Inventory, 2010-01-24 (web.archive.org/web/20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' The full-inventory message is not part of the claim and no source covers it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-take"
+
+[[checks]]
+fact = "mm_monkey_greegree_for_small_zombie_monkey-use-default"
+claim_hash = "e451a53b15"
+result = "ok"
+detail = "wiki Use, revid 559834, 2011-05-11 (before build 2011-05-23): 'Nothing interesting happens.' is 'the message received when an incompatible item is used on another item or on a piece of incompatible scenery.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-use-default"
+
+[[checks]]
+fact = "mm_monkey_greegree_for_large_zombie_monkey-examine"
+claim_hash = "f70b1f5ef9"
+result = "unresolved"
+detail = "c.mm_monkey_greegree_for_large_zombie_monkey (obj block at line 69402, desc line 69419) = 'A magical talisman in the shape of a big zombie monkey head.' w.mm_monkey_greegree_for_large_zombie_monkey (wiki Zombie monkey greegree, revid 563047, 2011-04-26) = 'A magic talisman in the shape of a small/big zombie monkey head (it depends on whether players used the large or small zombie monkey bones).' The cache names only the big head; the wiki describes both variants. Not settled by a third source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ii_captured_impling_12-members"
+claim_hash = "f45ef65cba"
+result = "ok"
+detail = "Cache obj:ii_captured_impling_12 (all.obj line 256196) has members=yes. Wiki Zombie impling jar revid 563039 (2011-05-09) infobox line 6: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ii_captured_impling_12-examine"
+claim_hash = "8844d0e497"
+result = "ok"
+detail = "Cache obj:ii_captured_impling_12 desc (all.obj line 256213) = 'Zombie impling in a jar.'. Wiki Zombie impling jar revid 563039 (2011-05-09) infobox line 16: |examine = Zombie impling in a jar. Text is identical. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "mm_monkey_greegree_for_large_zombie_monkey-members"
+claim_hash = "f45ef65cba"
+result = "ok"
+detail = "Cache obj:mm_monkey_greegree_for_large_zombie_monkey (all.obj line 69403) has members=yes. Wiki Zombie monkey greegree revid 563047 (2011-04-26) infobox line 7: |members = Yes."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "ii_captured_impling_12-opheld5"
+claim_hash = "ce6a965ff7"
+result = "ok"
+detail = "Wiki Drop, revid 529528 (2011-02-16), Destroy section: 'it does not appear on the game screen and cannot be recovered' and 'he or she will always get a warning message, with very few exceptions'. Cache obj:ii_captured_impling_12 has 'iop5=Destroy' (all.obj line 256195). drop.rs2 [opheld5,_] calls dropslot, which for oc_iop(...,5)='Destroy' calls destroyslot (lines 1-12). destroyslot opens interface confirm_destroy (line 47); confirm_destroy.if3 line 32 reads 'Are you sure you want to destroy this object?' with destroy_yes text 'Yes.' and destroy_no text 'No.'. Yes path does inv_delslot (drop.rs2 line 52)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "ii_captured_impling_12-opheld5-confirm"
+claim_hash = "f231dc6210"
+result = "ok"
+detail = "Cache: content/647/scripts/_unpack/all.obj lines 256186-256213 ([ii_captured_impling_12]) has iop5=Destroy, so the item has a Destroy option. Wiki Items revid 538431 (2011-04-17, before build 2011-05-23) says the destroy warning 'asks if the player is sure they want to destroy the item', matching the quoted phrase. Wiki Drop revid 529528 (2011-02-16) says destroy 'does not appear on the game screen and cannot be recovered', matching the quoted phrase. Cache interface content/647/interfaces/confirm_destroy.if3 line 32 has text 'Are you sure you want to destroy this object?', line 45 'Yes.', line 60 'No.'. No cited source names this item in the warning link, which the claim also says. The parenthetical '(ours: drop.rs2 opens it)' is a claim about our code and was not checked. The claim has no numeric values to compare."
+checked = "2026-12-07"
+by = "haiku-5.5"

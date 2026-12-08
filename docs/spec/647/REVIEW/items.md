@@ -206,3 +206,10 @@ These parts of the generic outcomes stay unknown; the rest of each outcome is se
 - `destroy`: Yes/No dialogue and the generic fallback text | candidate: Are you sure you want to destroy this object? Yes / No | 2011 infoboxes show only the message; Yes removes, No keeps is inferred
 - `drop`: despawn timing | candidate: visible to others after 1 minute (KB); gone after 3 minutes (wiki Drop oldid 529528 only) | the 3 minute figure has no KB source
 - `examine`: stacks over 100k show '<n> x <name>' | candidate: <n> x <name> | wiki Examine oldid 531285 only, no primary source
+
+## Checker inconsistency (Haiku pass 14)
+
+These 9 Destroy-confirm facts came back `unsupported` twice. About 2,400 facts with the same claim wording and the same sources came back `ok`. Each claim already says that only the generic dialogue texts come from the cache interface `confirm_destroy`. Tyler decides whether to accept them as checked.
+
+- `rocko_harry_ink_pad-opheld5-confirm`, `rocko_harry_inky_hand-opheld5-confirm`, `rocko_inky_paper-opheld5-confirm`, `rocko_quill_inky-opheld5-confirm`, `intelligence_report-opheld5-confirm` (misc-09)
+- `rcguild_attracter_yellow-opheld5-confirm`, `rcguild_barrier_yellow-opheld5-confirm`, `rcguild_repeller_yellow-opheld5-confirm`, `chosen_electric_crossbow-opheld5-confirm` (weapons-other-02)

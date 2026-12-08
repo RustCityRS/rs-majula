@@ -11,9 +11,23 @@ status = "generated"
 group = "weapons-styles-accurate-rapid-longrange"
 
 [[sources]]
-id = "c.rand_shortbow_5_b"
+id = "c.rand_longbow_5"
 kind = "cache"
-ref = "obj:rand_shortbow_5_b"
+ref = "obj:rand_longbow_5"
+
+[[sources]]
+id = "w.rand_longbow_5"
+kind = "wiki"
+ref = "Spinebeam longbow, revid 554724"
+date = "2011-04-13"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=554724"
+
+[[sources]]
+id = "wb.rand_longbow_5"
+kind = "wiki"
+ref = "Spinebeam longbow, revid 554724, Infobox Bonuses"
+date = "2011-04-13"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=554724"
 
 [[sources]]
 id = "kb-controls-inventory"
@@ -30,6 +44,18 @@ date = "2011-05-21"
 url = "http://138.197.104.72:8090/index.php?oldid=562130&action=raw"
 
 [[sources]]
+id = "wiki-use-559834"
+kind = "wiki"
+ref = "Use, revid 559834"
+date = "2011-05-11"
+url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+
+[[sources]]
+id = "c.rand_longbow_5_b"
+kind = "cache"
+ref = "obj:rand_longbow_5_b"
+
+[[sources]]
 id = "wiki-drop-529528"
 kind = "wiki"
 ref = "Drop, revid 529528"
@@ -37,11 +63,45 @@ date = "2011-02-16"
 url = "http://138.197.104.72:8090/index.php?oldid=529528&action=raw"
 
 [[sources]]
-id = "wiki-use-559834"
+id = "cache-if3-confirm_destroy"
+kind = "cache"
+ref = "interface:confirm_destroy"
+
+[[sources]]
+id = "wiki-items-538431"
 kind = "wiki"
-ref = "Use, revid 559834"
-date = "2011-05-11"
-url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+ref = "Items, revid 538431"
+date = "2011-04-17"
+url = "http://138.197.104.72:8090/index.php?oldid=538431&action=raw"
+
+[[sources]]
+id = "c.rand_shortbow_5"
+kind = "cache"
+ref = "obj:rand_shortbow_5"
+
+[[sources]]
+id = "w.rand_shortbow_5"
+kind = "wiki"
+ref = "Spinebeam shortbow, revid 554729"
+date = "2011-04-13"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=554729"
+
+[[sources]]
+id = "wb.rand_shortbow_5"
+kind = "wiki"
+ref = "Spinebeam shortbow, revid 554729, Infobox Bonuses"
+date = "2011-04-13"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=554729"
+
+[[sources]]
+id = "c.rand_shortbow_desaturated_5"
+kind = "cache"
+ref = "obj:rand_shortbow_desaturated_5"
+
+[[sources]]
+id = "c.rand_shortbow_5_b"
+kind = "cache"
+ref = "obj:rand_shortbow_5_b"
 
 [[sources]]
 id = "c.xbows_crossbow_steel"
@@ -389,6 +449,281 @@ date = "2011-05-20"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=562780"
 
 [[facts]]
+id = "rand_longbow_5-id"
+section = "identity"
+claim = "name \"Spinebeam longbow\"; examine \"A sturdy longbow.\"; free-to-play; cost 3960."
+sources = ["c.rand_longbow_5"]
+status = "settled"
+ref = "obj:rand_longbow_5"
+
+[[facts]]
+id = "rand_longbow_5-members"
+section = "identity"
+claim = "Free-to-play item."
+sources = ["c.rand_longbow_5", "w.rand_longbow_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_longbow_5-examine"
+section = "identity"
+claim = "Examine text."
+status = "conflict"
+needs = "a dated recording of the examine text"
+sources = []
+
+[[facts.alternatives]]
+claim = "\"A sturdy longbow.\" (cache desc)"
+sources = ["c.rand_longbow_5"]
+
+[[facts.alternatives]]
+claim = "\"A sturdy longbow. (tier 5)\""
+sources = ["w.rand_longbow_5"]
+
+[[facts]]
+id = "rand_longbow_5-ops"
+section = "options"
+claim = "Held options: 2 Wield, 3 Bind; ground options: none (Take is implicit)."
+sources = ["c.rand_longbow_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_longbow_5-variants"
+section = "items"
+claim = "noted as cert_rand_longbow_5."
+sources = ["c.rand_longbow_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_longbow_5-wear"
+section = "items"
+claim = "Worn in wearpos righthand."
+sources = ["c.rand_longbow_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_longbow_5-req"
+section = "requirements"
+claim = "Requires 40 ranged to wear."
+sources = ["c.rand_longbow_5"]
+status = "settled"
+note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_longbow_5]; the requirement is not enforced when wearing."
+
+[[facts]]
+id = "rand_longbow_5-bonus"
+section = "bonuses"
+claim = "Equipment bonuses."
+status = "conflict"
+needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
+sources = []
+
+[[facts.alternatives]]
+claim = "Bonuses: none. (cache params; attackrate in ticks)"
+sources = ["c.rand_longbow_5"]
+
+[[facts.alternatives]]
+claim = "Wiki bonuses differ: rangeattack wiki 70 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+sources = ["wb.rand_longbow_5"]
+
+[[facts]]
+id = "rand_longbow_5-weapon"
+section = "combat"
+claim = "Weapon: styles Accurate (Accurate / Ranged XP); Rapid (Rapid / Ranged XP); Long range (Long range / Ranged XP / Defence XP); attack rate: param default (4 ticks)."
+sources = ["c.rand_longbow_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_longbow_5-anim"
+section = "animations"
+claim = "param_0 equip_ranged."
+sources = ["c.rand_longbow_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_longbow_5_b-id"
+section = "identity"
+claim = "name \"Spinebeam longbow (b)\"; examine \"A sturdy longbow.\"; free-to-play; cost 0; tradeable no."
+sources = ["c.rand_longbow_5_b"]
+status = "settled"
+ref = "obj:rand_longbow_5_b"
+
+[[facts]]
+id = "rand_longbow_5_b-ops"
+section = "options"
+claim = "Held options: 2 Wield, 5 Destroy; ground options: none (Take is implicit)."
+sources = ["c.rand_longbow_5_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_longbow_5_b-wear"
+section = "items"
+claim = "Worn in wearpos righthand."
+sources = ["c.rand_longbow_5_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_longbow_5_b-req"
+section = "requirements"
+claim = "Requires 40 ranged to wear."
+sources = ["c.rand_longbow_5_b"]
+status = "settled"
+note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_longbow_5_b]; the requirement is not enforced when wearing."
+
+[[facts]]
+id = "rand_longbow_5_b-weapon"
+section = "combat"
+claim = "Weapon: styles Accurate (Accurate / Ranged XP); Rapid (Rapid / Ranged XP); Long range (Long range / Ranged XP / Defence XP); attack rate: param default (4 ticks)."
+sources = ["c.rand_longbow_5_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_longbow_5_b-anim"
+section = "animations"
+claim = "param_0 equip_ranged."
+sources = ["c.rand_longbow_5_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_shortbow_5-id"
+section = "identity"
+claim = "name \"Spinebeam shortbow\"; examine \"A small bow, only effective at a short distance.\"; free-to-play; cost 4880."
+sources = ["c.rand_shortbow_5"]
+status = "settled"
+ref = "obj:rand_shortbow_5"
+
+[[facts]]
+id = "rand_shortbow_5-members"
+section = "identity"
+claim = "Free-to-play item."
+sources = ["c.rand_shortbow_5", "w.rand_shortbow_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_shortbow_5-examine"
+section = "identity"
+claim = "Examine text."
+status = "conflict"
+needs = "a dated recording of the examine text"
+sources = []
+
+[[facts.alternatives]]
+claim = "\"A small bow, only effective at a short distance.\" (cache desc)"
+sources = ["c.rand_shortbow_5"]
+
+[[facts.alternatives]]
+claim = "\"A small bow, only effective at a short distance. (Tier 5)\""
+sources = ["w.rand_shortbow_5"]
+
+[[facts]]
+id = "rand_shortbow_5-ops"
+section = "options"
+claim = "Held options: 2 Wield, 3 Bind; ground options: none (Take is implicit)."
+sources = ["c.rand_shortbow_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_shortbow_5-variants"
+section = "items"
+claim = "noted as cert_rand_shortbow_5."
+sources = ["c.rand_shortbow_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_shortbow_5-wear"
+section = "items"
+claim = "Worn in wearpos righthand."
+sources = ["c.rand_shortbow_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_shortbow_5-req"
+section = "requirements"
+claim = "Requires 40 ranged to wear."
+sources = ["c.rand_shortbow_5"]
+status = "settled"
+note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_shortbow_5]; the requirement is not enforced when wearing."
+
+[[facts]]
+id = "rand_shortbow_5-bonus"
+section = "bonuses"
+claim = "Equipment bonuses."
+status = "conflict"
+needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
+sources = []
+
+[[facts.alternatives]]
+claim = "Bonuses: none. (cache params; attackrate in ticks)"
+sources = ["c.rand_shortbow_5"]
+
+[[facts.alternatives]]
+claim = "Wiki bonuses differ: rangeattack wiki 19 vs cache 0"
+sources = ["wb.rand_shortbow_5"]
+
+[[facts]]
+id = "rand_shortbow_5-weapon"
+section = "combat"
+claim = "Weapon: styles Accurate (Accurate / Ranged XP); Rapid (Rapid / Ranged XP); Long range (Long range / Ranged XP / Defence XP); attack rate: param default (4 ticks)."
+sources = ["c.rand_shortbow_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_shortbow_5-anim"
+section = "animations"
+claim = "param_0 equip_ranged."
+sources = ["c.rand_shortbow_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_shortbow_desaturated_5-id"
+section = "identity"
+claim = "name \"Spinebeam shortbow\"; examine \"A small bow, only effective at short distance.\"; free-to-play; cost 4880."
+sources = ["c.rand_shortbow_desaturated_5"]
+status = "settled"
+ref = "obj:rand_shortbow_desaturated_5"
+
+[[facts]]
+id = "rand_shortbow_desaturated_5-ops"
+section = "options"
+claim = "Held options: 2 Wield, 3 Bind; ground options: none (Take is implicit)."
+sources = ["c.rand_shortbow_desaturated_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_shortbow_desaturated_5-variants"
+section = "items"
+claim = "noted as cert_rand_shortbow_desaturated_5."
+sources = ["c.rand_shortbow_desaturated_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_shortbow_desaturated_5-wear"
+section = "items"
+claim = "Worn in wearpos righthand."
+sources = ["c.rand_shortbow_desaturated_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_shortbow_desaturated_5-req"
+section = "requirements"
+claim = "Requires 40 ranged to wear."
+sources = ["c.rand_shortbow_desaturated_5"]
+status = "settled"
+note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_shortbow_desaturated_5]; the requirement is not enforced when wearing."
+
+[[facts]]
+id = "rand_shortbow_desaturated_5-weapon"
+section = "combat"
+claim = "Weapon: styles Accurate (Accurate / Ranged XP); Rapid (Rapid / Ranged XP); Long range (Long range / Ranged XP / Defence XP); attack rate: param default (4 ticks)."
+sources = ["c.rand_shortbow_desaturated_5"]
+status = "settled"
+
+[[facts]]
+id = "rand_shortbow_desaturated_5-anim"
+section = "animations"
+claim = "param_0 equip_ranged."
+sources = ["c.rand_shortbow_desaturated_5"]
+status = "settled"
+
+[[facts]]
 id = "rand_shortbow_5_b-id"
 section = "identity"
 claim = "name \"Spinebeam shortbow (b)\"; examine \"A small bow, only effective at a short distance.\"; free-to-play; cost 0; tradeable no."
@@ -619,7 +954,7 @@ status = "settled"
 [[facts]]
 id = "steel_javelin__p_5644-examine"
 section = "identity"
-claim = "Examine text \"A steel tipped javelin.\"."
+claim = "Examine text \"A steel tipped javelin.\" (cache desc); the 2011 wiki writes \"A steel-tipped javelin.\", the same words with different case or punctuation."
 sources = ["c.steel_javelin__p_5644", "w.steel_javelin__p_5644"]
 status = "settled"
 
@@ -693,7 +1028,7 @@ status = "settled"
 [[facts]]
 id = "steel_javelin__p_5650-examine"
 section = "identity"
-claim = "Examine text \"A steel tipped javelin.\"."
+claim = "Examine text \"A steel tipped javelin.\" (cache desc); the 2011 wiki writes \"A steel-tipped javelin.\", the same words with different case or punctuation."
 sources = ["c.steel_javelin__p_5650", "w.steel_javelin__p_5650"]
 status = "settled"
 
@@ -1467,7 +1802,7 @@ status = "settled"
 [[facts]]
 id = "aide_shortbow-examine"
 section = "identity"
-claim = "Examine text \"Light and flexible; good for a beginner.\"."
+claim = "Examine text \"Light and flexible; good for a beginner.\" (cache desc); the 2011 wiki writes \"Light and flexible, good for a beginner.\", the same words with different case or punctuation."
 sources = ["c.aide_shortbow", "w.aide_shortbow"]
 status = "settled"
 
@@ -2183,6 +2518,459 @@ sources = ["c.godwars2_zaryte_bow_50"]
 status = "settled"
 
 [[interactions]]
+id = "rand_longbow_5-opheld2"
+element = "obj:rand_longbow_5"
+action = "opheld2 Wield"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "rand_longbow_5-opheld2-b1"
+element = "obj:rand_longbow_5"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_longbow_5-opheld2-b2"
+element = "obj:rand_longbow_5"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_longbow_5-opheld2-b3"
+element = "obj:rand_longbow_5"
+action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_longbow_5-opheld3"
+element = "obj:rand_longbow_5"
+action = "opheld3 Bind"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no [opheld3,rand_longbow_5] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_longbow_5-examine-2"
+element = "obj:rand_longbow_5"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"A sturdy longbow.\"."
+sources = ["c.rand_longbow_5"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "rand_longbow_5-take"
+element = "obj:rand_longbow_5"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "rand_longbow_5-gexamine"
+element = "obj:rand_longbow_5"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"A sturdy longbow.\"."
+sources = ["c.rand_longbow_5"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "rand_longbow_5-worn-1"
+element = "obj:rand_longbow_5"
+action = "worn Remove (equipment tab, righthand)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:40"
+
+[[interactions]]
+id = "rand_longbow_5-worn-10"
+element = "obj:rand_longbow_5"
+action = "worn Examine (equipment tab, righthand)"
+outcome = "Shows the examine text \"A sturdy longbow.\"."
+sources = ["c.rand_longbow_5"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:41"
+
+[[interactions]]
+id = "rand_longbow_5-use-default"
+element = "obj:rand_longbow_5"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
+id = "rand_longbow_5_b-opheld2"
+element = "obj:rand_longbow_5_b"
+action = "opheld2 Wield"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "rand_longbow_5_b-opheld2-b1"
+element = "obj:rand_longbow_5_b"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_longbow_5_b-opheld2-b2"
+element = "obj:rand_longbow_5_b"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_longbow_5_b-opheld2-b3"
+element = "obj:rand_longbow_5_b"
+action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_longbow_5_b-opheld5"
+element = "obj:rand_longbow_5_b"
+action = "opheld5 Destroy (held)"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_longbow_5_b"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/drop.rs2:1"
+
+[[interactions]]
+id = "rand_longbow_5_b-opheld5-confirm"
+element = "obj:rand_longbow_5_b"
+action = "opheld5 Destroy, confirm Yes"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_longbow_5_b", "wiki-items-538431"]
+status = "settled"
+note = "ours: confirm_destroy interface, Yes removes the item"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+
+[[interactions]]
+id = "rand_longbow_5_b-opheld5-cancel"
+element = "obj:rand_longbow_5_b"
+action = "opheld5 Destroy, confirm No"
+outcome = "unknown"
+status = "unknown"
+note = "ours: interface closes, item kept"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_longbow_5_b-examine"
+element = "obj:rand_longbow_5_b"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"A sturdy longbow.\"."
+sources = ["c.rand_longbow_5_b"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "rand_longbow_5_b-take"
+element = "obj:rand_longbow_5_b"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "rand_longbow_5_b-gexamine"
+element = "obj:rand_longbow_5_b"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"A sturdy longbow.\"."
+sources = ["c.rand_longbow_5_b"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "rand_longbow_5_b-worn-1"
+element = "obj:rand_longbow_5_b"
+action = "worn Remove (equipment tab, righthand)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:40"
+
+[[interactions]]
+id = "rand_longbow_5_b-worn-10"
+element = "obj:rand_longbow_5_b"
+action = "worn Examine (equipment tab, righthand)"
+outcome = "Shows the examine text \"A sturdy longbow.\"."
+sources = ["c.rand_longbow_5_b"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:41"
+
+[[interactions]]
+id = "rand_longbow_5_b-use-default"
+element = "obj:rand_longbow_5_b"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
+id = "rand_shortbow_5-opheld2"
+element = "obj:rand_shortbow_5"
+action = "opheld2 Wield"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "rand_shortbow_5-opheld2-b1"
+element = "obj:rand_shortbow_5"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_shortbow_5-opheld2-b2"
+element = "obj:rand_shortbow_5"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_shortbow_5-opheld2-b3"
+element = "obj:rand_shortbow_5"
+action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_shortbow_5-opheld3"
+element = "obj:rand_shortbow_5"
+action = "opheld3 Bind"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no [opheld3,rand_shortbow_5] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_shortbow_5-examine-2"
+element = "obj:rand_shortbow_5"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"A small bow, only effective at a short distance.\"."
+sources = ["c.rand_shortbow_5"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "rand_shortbow_5-take"
+element = "obj:rand_shortbow_5"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "rand_shortbow_5-gexamine"
+element = "obj:rand_shortbow_5"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"A small bow, only effective at a short distance.\"."
+sources = ["c.rand_shortbow_5"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "rand_shortbow_5-worn-1"
+element = "obj:rand_shortbow_5"
+action = "worn Remove (equipment tab, righthand)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:40"
+
+[[interactions]]
+id = "rand_shortbow_5-worn-10"
+element = "obj:rand_shortbow_5"
+action = "worn Examine (equipment tab, righthand)"
+outcome = "Shows the examine text \"A small bow, only effective at a short distance.\"."
+sources = ["c.rand_shortbow_5"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:41"
+
+[[interactions]]
+id = "rand_shortbow_5-use-default"
+element = "obj:rand_shortbow_5"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
+id = "rand_shortbow_desaturated_5-opheld2"
+element = "obj:rand_shortbow_desaturated_5"
+action = "opheld2 Wield"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "rand_shortbow_desaturated_5-opheld2-b1"
+element = "obj:rand_shortbow_desaturated_5"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_shortbow_desaturated_5-opheld2-b2"
+element = "obj:rand_shortbow_desaturated_5"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_shortbow_desaturated_5-opheld2-b3"
+element = "obj:rand_shortbow_desaturated_5"
+action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_shortbow_desaturated_5-opheld3"
+element = "obj:rand_shortbow_desaturated_5"
+action = "opheld3 Bind"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no [opheld3,rand_shortbow_desaturated_5] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_shortbow_desaturated_5-examine"
+element = "obj:rand_shortbow_desaturated_5"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"A small bow, only effective at short distance.\"."
+sources = ["c.rand_shortbow_desaturated_5"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "rand_shortbow_desaturated_5-take"
+element = "obj:rand_shortbow_desaturated_5"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "rand_shortbow_desaturated_5-gexamine"
+element = "obj:rand_shortbow_desaturated_5"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"A small bow, only effective at short distance.\"."
+sources = ["c.rand_shortbow_desaturated_5"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "rand_shortbow_desaturated_5-worn-1"
+element = "obj:rand_shortbow_desaturated_5"
+action = "worn Remove (equipment tab, righthand)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:40"
+
+[[interactions]]
+id = "rand_shortbow_desaturated_5-worn-10"
+element = "obj:rand_shortbow_desaturated_5"
+action = "worn Examine (equipment tab, righthand)"
+outcome = "Shows the examine text \"A small bow, only effective at short distance.\"."
+sources = ["c.rand_shortbow_desaturated_5"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:41"
+
+[[interactions]]
+id = "rand_shortbow_desaturated_5-use-default"
+element = "obj:rand_shortbow_desaturated_5"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
 id = "rand_shortbow_5_b-opheld2"
 element = "obj:rand_shortbow_5_b"
 action = "opheld2 Wield"
@@ -2229,9 +3017,9 @@ sources = []
 id = "rand_shortbow_5_b-opheld5"
 element = "obj:rand_shortbow_5_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_shortbow_5_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -2239,9 +3027,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_shortbow_5_b-opheld5-confirm"
 element = "obj:rand_shortbow_5_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_shortbow_5_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -2269,7 +3057,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_shortbow_5_b-take"
 element = "obj:rand_shortbow_5_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -2287,7 +3075,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_shortbow_5_b-worn-1"
 element = "obj:rand_shortbow_5_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -2305,7 +3093,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_shortbow_5_b-use-default"
 element = "obj:rand_shortbow_5_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -2367,7 +3155,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "xbows_crossbow_steel-take"
 element = "obj:xbows_crossbow_steel"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -2385,7 +3173,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "xbows_crossbow_steel-worn-1"
 element = "obj:xbows_crossbow_steel"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -2403,7 +3191,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "xbows_crossbow_steel-use-default"
 element = "obj:xbows_crossbow_steel"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -2465,7 +3253,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steel_dart__p_5630-take"
 element = "obj:steel_dart__p_5630"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -2483,7 +3271,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steel_dart__p_5630-worn-1"
 element = "obj:steel_dart__p_5630"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -2501,7 +3289,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "steel_dart__p_5630-use-default"
 element = "obj:steel_dart__p_5630"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -2563,7 +3351,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steel_dart__p_5637-take"
 element = "obj:steel_dart__p_5637"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -2581,7 +3369,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steel_dart__p_5637-worn-1"
 element = "obj:steel_dart__p_5637"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -2599,7 +3387,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "steel_dart__p_5637-use-default"
 element = "obj:steel_dart__p_5637"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -2661,7 +3449,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steel_javelin__p_5644-take"
 element = "obj:steel_javelin__p_5644"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -2679,7 +3467,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steel_javelin__p_5644-worn-1"
 element = "obj:steel_javelin__p_5644"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -2697,7 +3485,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "steel_javelin__p_5644-use-default"
 element = "obj:steel_javelin__p_5644"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -2759,7 +3547,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steel_javelin__p_5650-take"
 element = "obj:steel_javelin__p_5650"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -2777,7 +3565,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steel_javelin__p_5650-worn-1"
 element = "obj:steel_javelin__p_5650"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -2795,7 +3583,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "steel_javelin__p_5650-use-default"
 element = "obj:steel_javelin__p_5650"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -2857,7 +3645,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steel_knife__p_5656-take"
 element = "obj:steel_knife__p_5656"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -2875,7 +3663,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steel_knife__p_5656-worn-1"
 element = "obj:steel_knife__p_5656"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -2893,7 +3681,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "steel_knife__p_5656-use-default"
 element = "obj:steel_knife__p_5656"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -2955,7 +3743,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steel_knife__p_5663-take"
 element = "obj:steel_knife__p_5663"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -2973,7 +3761,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steel_knife__p_5663-worn-1"
 element = "obj:steel_knife__p_5663"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -2991,7 +3779,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "steel_knife__p_5663-use-default"
 element = "obj:steel_knife__p_5663"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3063,7 +3851,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_longbow_1-take"
 element = "obj:rand_longbow_1"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3081,7 +3869,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_longbow_1-worn-1"
 element = "obj:rand_longbow_1"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3099,7 +3887,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_longbow_1-use-default"
 element = "obj:rand_longbow_1"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3152,9 +3940,9 @@ sources = []
 id = "rand_longbow_1_b-opheld5"
 element = "obj:rand_longbow_1_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_longbow_1_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -3162,9 +3950,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_longbow_1_b-opheld5-confirm"
 element = "obj:rand_longbow_1_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_longbow_1_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -3192,7 +3980,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_longbow_1_b-take"
 element = "obj:rand_longbow_1_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3210,7 +3998,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_longbow_1_b-worn-1"
 element = "obj:rand_longbow_1_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3228,7 +4016,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_longbow_1_b-use-default"
 element = "obj:rand_longbow_1_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3300,7 +4088,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_shortbow_1-take"
 element = "obj:rand_shortbow_1"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3318,7 +4106,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_shortbow_1-worn-1"
 element = "obj:rand_shortbow_1"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3336,7 +4124,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_shortbow_1-use-default"
 element = "obj:rand_shortbow_1"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3389,9 +4177,9 @@ sources = []
 id = "rand_shortbow_1_b-opheld5"
 element = "obj:rand_shortbow_1_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_shortbow_1_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -3399,9 +4187,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_shortbow_1_b-opheld5-confirm"
 element = "obj:rand_shortbow_1_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_shortbow_1_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -3429,7 +4217,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_shortbow_1_b-take"
 element = "obj:rand_shortbow_1_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3447,7 +4235,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_shortbow_1_b-worn-1"
 element = "obj:rand_shortbow_1_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3465,7 +4253,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_shortbow_1_b-use-default"
 element = "obj:rand_shortbow_1_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3537,7 +4325,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_longbow_7-take"
 element = "obj:rand_longbow_7"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3555,7 +4343,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_longbow_7-worn-1"
 element = "obj:rand_longbow_7"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3573,7 +4361,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_longbow_7-use-default"
 element = "obj:rand_longbow_7"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3626,9 +4414,9 @@ sources = []
 id = "rand_longbow_7_b-opheld5"
 element = "obj:rand_longbow_7_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_longbow_7_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -3636,9 +4424,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_longbow_7_b-opheld5-confirm"
 element = "obj:rand_longbow_7_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_longbow_7_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -3666,7 +4454,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_longbow_7_b-take"
 element = "obj:rand_longbow_7_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3684,7 +4472,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_longbow_7_b-worn-1"
 element = "obj:rand_longbow_7_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3702,7 +4490,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_longbow_7_b-use-default"
 element = "obj:rand_longbow_7_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3774,7 +4562,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_shortbow_7-take"
 element = "obj:rand_shortbow_7"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3792,7 +4580,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_shortbow_7-worn-1"
 element = "obj:rand_shortbow_7"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3810,7 +4598,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_shortbow_7-use-default"
 element = "obj:rand_shortbow_7"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3863,9 +4651,9 @@ sources = []
 id = "rand_shortbow_7_b-opheld5"
 element = "obj:rand_shortbow_7_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_shortbow_7_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -3873,9 +4661,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_shortbow_7_b-opheld5-confirm"
 element = "obj:rand_shortbow_7_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_shortbow_7_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -3903,7 +4691,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_shortbow_7_b-take"
 element = "obj:rand_shortbow_7_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3921,7 +4709,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_shortbow_7_b-worn-1"
 element = "obj:rand_shortbow_7_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3939,7 +4727,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_shortbow_7_b-use-default"
 element = "obj:rand_shortbow_7_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4001,7 +4789,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "tzhaar_throwingring-take"
 element = "obj:tzhaar_throwingring"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4019,7 +4807,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "tzhaar_throwingring-worn-1"
 element = "obj:tzhaar_throwingring"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4037,7 +4825,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "tzhaar_throwingring-use-default"
 element = "obj:tzhaar_throwingring"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4099,7 +4887,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "aide_shortbow-take"
 element = "obj:aide_shortbow"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4117,7 +4905,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "aide_shortbow-worn-1"
 element = "obj:aide_shortbow"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4135,7 +4923,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "aide_shortbow-use-default"
 element = "obj:aide_shortbow"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4207,7 +4995,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_longbow_4-take"
 element = "obj:rand_longbow_4"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4225,7 +5013,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_longbow_4-worn-1"
 element = "obj:rand_longbow_4"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4243,7 +5031,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_longbow_4-use-default"
 element = "obj:rand_longbow_4"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4296,9 +5084,9 @@ sources = []
 id = "rand_longbow_4_b-opheld5"
 element = "obj:rand_longbow_4_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_longbow_4_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -4306,9 +5094,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_longbow_4_b-opheld5-confirm"
 element = "obj:rand_longbow_4_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_longbow_4_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -4336,7 +5124,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_longbow_4_b-take"
 element = "obj:rand_longbow_4_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4354,7 +5142,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_longbow_4_b-worn-1"
 element = "obj:rand_longbow_4_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4372,7 +5160,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_longbow_4_b-use-default"
 element = "obj:rand_longbow_4_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4444,7 +5232,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_shortbow_4-take"
 element = "obj:rand_shortbow_4"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4462,7 +5250,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_shortbow_4-worn-1"
 element = "obj:rand_shortbow_4"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4480,7 +5268,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_shortbow_4-use-default"
 element = "obj:rand_shortbow_4"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4533,9 +5321,9 @@ sources = []
 id = "rand_shortbow_4_b-opheld5"
 element = "obj:rand_shortbow_4_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_shortbow_4_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -4543,9 +5331,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_shortbow_4_b-opheld5-confirm"
 element = "obj:rand_shortbow_4_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_shortbow_4_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -4573,7 +5361,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_shortbow_4_b-take"
 element = "obj:rand_shortbow_4_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4591,7 +5379,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_shortbow_4_b-worn-1"
 element = "obj:rand_shortbow_4_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4609,7 +5397,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_shortbow_4_b-use-default"
 element = "obj:rand_shortbow_4_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4671,7 +5459,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "trail_composite_bow_willow-take"
 element = "obj:trail_composite_bow_willow"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4689,7 +5477,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "trail_composite_bow_willow-worn-1"
 element = "obj:trail_composite_bow_willow"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4707,7 +5495,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "trail_composite_bow_willow-use-default"
 element = "obj:trail_composite_bow_willow"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4769,7 +5557,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "trail_composite_bow_yew-take"
 element = "obj:trail_composite_bow_yew"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4787,7 +5575,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "trail_composite_bow_yew-worn-1"
 element = "obj:trail_composite_bow_yew"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4805,7 +5593,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "trail_composite_bow_yew-use-default"
 element = "obj:trail_composite_bow_yew"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4867,7 +5655,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "trail_zamorak_godbow-take"
 element = "obj:trail_zamorak_godbow"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4885,7 +5673,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "trail_zamorak_godbow-worn-1"
 element = "obj:trail_zamorak_godbow"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4903,7 +5691,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "trail_zamorak_godbow-use-default"
 element = "obj:trail_zamorak_godbow"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4965,7 +5753,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "chosen_godslayer_crossbow-take"
 element = "obj:chosen_godslayer_crossbow"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4983,7 +5771,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "chosen_godslayer_crossbow-worn-1"
 element = "obj:chosen_godslayer_crossbow"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -5001,7 +5789,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "chosen_godslayer_crossbow-use-default"
 element = "obj:chosen_godslayer_crossbow"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -5073,7 +5861,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "godwars2_zaryte_bow_100-take"
 element = "obj:godwars2_zaryte_bow_100"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -5091,7 +5879,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "godwars2_zaryte_bow_100-worn-1"
 element = "obj:godwars2_zaryte_bow_100"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -5109,7 +5897,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "godwars2_zaryte_bow_100-use-default"
 element = "obj:godwars2_zaryte_bow_100"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -5181,7 +5969,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "godwars2_zaryte_bow_50-take"
 element = "obj:godwars2_zaryte_bow_50"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -5199,7 +5987,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "godwars2_zaryte_bow_50-worn-1"
 element = "obj:godwars2_zaryte_bow_50"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -5217,7 +6005,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "godwars2_zaryte_bow_50-use-default"
 element = "obj:godwars2_zaryte_bow_50"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"

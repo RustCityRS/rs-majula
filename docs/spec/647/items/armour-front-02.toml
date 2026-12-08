@@ -11,19 +11,19 @@ status = "generated"
 group = "armour-front"
 
 [[sources]]
-id = "c.pest_seal_7"
+id = "c.pest_seal_3"
 kind = "cache"
-ref = "obj:pest_seal_7"
+ref = "obj:pest_seal_3"
 
 [[sources]]
-id = "w.pest_seal_7"
+id = "w.pest_seal_3"
 kind = "wiki"
 ref = "Void seal, revid 560521"
 date = "2011-03-28"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=560521"
 
 [[sources]]
-id = "wb.pest_seal_7"
+id = "wb.pest_seal_3"
 kind = "wiki"
 ref = "Void seal, revid 560521, Infobox Bonuses"
 date = "2011-03-28"
@@ -49,6 +49,82 @@ kind = "wiki"
 ref = "Use, revid 559834"
 date = "2011-05-11"
 url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+
+[[sources]]
+id = "c.pest_seal_4"
+kind = "cache"
+ref = "obj:pest_seal_4"
+
+[[sources]]
+id = "w.pest_seal_4"
+kind = "wiki"
+ref = "Void seal, revid 560521"
+date = "2011-03-28"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=560521"
+
+[[sources]]
+id = "wb.pest_seal_4"
+kind = "wiki"
+ref = "Void seal, revid 560521, Infobox Bonuses"
+date = "2011-03-28"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=560521"
+
+[[sources]]
+id = "c.pest_seal_5"
+kind = "cache"
+ref = "obj:pest_seal_5"
+
+[[sources]]
+id = "w.pest_seal_5"
+kind = "wiki"
+ref = "Void seal, revid 560521"
+date = "2011-03-28"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=560521"
+
+[[sources]]
+id = "wb.pest_seal_5"
+kind = "wiki"
+ref = "Void seal, revid 560521, Infobox Bonuses"
+date = "2011-03-28"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=560521"
+
+[[sources]]
+id = "c.pest_seal_6"
+kind = "cache"
+ref = "obj:pest_seal_6"
+
+[[sources]]
+id = "w.pest_seal_6"
+kind = "wiki"
+ref = "Void seal, revid 560521"
+date = "2011-03-28"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=560521"
+
+[[sources]]
+id = "wb.pest_seal_6"
+kind = "wiki"
+ref = "Void seal, revid 560521, Infobox Bonuses"
+date = "2011-03-28"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=560521"
+
+[[sources]]
+id = "c.pest_seal_7"
+kind = "cache"
+ref = "obj:pest_seal_7"
+
+[[sources]]
+id = "w.pest_seal_7"
+kind = "wiki"
+ref = "Void seal, revid 560521"
+date = "2011-03-28"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=560521"
+
+[[sources]]
+id = "wb.pest_seal_7"
+kind = "wiki"
+ref = "Void seal, revid 560521, Infobox Bonuses"
+date = "2011-03-28"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=560521"
 
 [[sources]]
 id = "c.pest_seal_8"
@@ -115,6 +191,18 @@ date = "2011-02-16"
 url = "http://138.197.104.72:8090/index.php?oldid=529528&action=raw"
 
 [[sources]]
+id = "cache-if3-confirm_destroy"
+kind = "cache"
+ref = "interface:confirm_destroy"
+
+[[sources]]
+id = "wiki-items-538431"
+kind = "wiki"
+ref = "Items, revid 538431"
+date = "2011-04-17"
+url = "http://138.197.104.72:8090/index.php?oldid=538431&action=raw"
+
+[[sources]]
 id = "c.postie_pete_yin_yang"
 kind = "cache"
 ref = "obj:postie_pete_yin_yang"
@@ -151,6 +239,214 @@ kind = "wiki"
 ref = "Zamorak stole, revid 562702, Infobox Bonuses"
 date = "2011-04-17"
 url = "https://wiki.runescape.tylertelis.com/index.php?oldid=562702"
+
+[[facts]]
+id = "pest_seal_3-id"
+section = "identity"
+claim = "name \"Void seal (3)\"; examine \"A seal storing the power of the Void Knights.\"; members; cost 100."
+sources = ["c.pest_seal_3"]
+status = "settled"
+ref = "obj:pest_seal_3"
+
+[[facts]]
+id = "pest_seal_3-members"
+section = "identity"
+claim = "Members item."
+sources = ["c.pest_seal_3", "w.pest_seal_3"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_3-examine"
+section = "identity"
+claim = "Examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_3", "w.pest_seal_3"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_3-ops"
+section = "options"
+claim = "Held options: 2 Wear, 4 Rub; ground options: none (Take is implicit)."
+sources = ["c.pest_seal_3"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_3-wear"
+section = "items"
+claim = "Worn in wearpos front."
+sources = ["c.pest_seal_3"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_3-bonus"
+section = "bonuses"
+claim = "Equipment bonuses."
+status = "conflict"
+needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
+sources = []
+
+[[facts.alternatives]]
+claim = "Bonuses: none. (cache params; attackrate in ticks)"
+sources = ["c.pest_seal_3"]
+
+[[facts.alternatives]]
+claim = "Wiki bonuses differ: stabdefence wiki 1 vs cache 0; slashdefence wiki 1 vs cache 0; crushdefence wiki 1 vs cache 0; magicdefence wiki 1 vs cache 0; rangedefence wiki 1 vs cache 0"
+sources = ["wb.pest_seal_3"]
+
+[[facts]]
+id = "pest_seal_4-id"
+section = "identity"
+claim = "name \"Void seal (4)\"; examine \"A seal storing the power of the Void Knights.\"; members; cost 100."
+sources = ["c.pest_seal_4"]
+status = "settled"
+ref = "obj:pest_seal_4"
+
+[[facts]]
+id = "pest_seal_4-members"
+section = "identity"
+claim = "Members item."
+sources = ["c.pest_seal_4", "w.pest_seal_4"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_4-examine"
+section = "identity"
+claim = "Examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_4", "w.pest_seal_4"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_4-ops"
+section = "options"
+claim = "Held options: 2 Wear, 4 Rub; ground options: none (Take is implicit)."
+sources = ["c.pest_seal_4"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_4-wear"
+section = "items"
+claim = "Worn in wearpos front."
+sources = ["c.pest_seal_4"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_4-bonus"
+section = "bonuses"
+claim = "Equipment bonuses."
+status = "conflict"
+needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
+sources = []
+
+[[facts.alternatives]]
+claim = "Bonuses: none. (cache params; attackrate in ticks)"
+sources = ["c.pest_seal_4"]
+
+[[facts.alternatives]]
+claim = "Wiki bonuses differ: stabdefence wiki 1 vs cache 0; slashdefence wiki 1 vs cache 0; crushdefence wiki 1 vs cache 0; magicdefence wiki 1 vs cache 0; rangedefence wiki 1 vs cache 0"
+sources = ["wb.pest_seal_4"]
+
+[[facts]]
+id = "pest_seal_5-id"
+section = "identity"
+claim = "name \"Void seal (5)\"; examine \"A seal storing the power of the Void Knights.\"; members; cost 100."
+sources = ["c.pest_seal_5"]
+status = "settled"
+ref = "obj:pest_seal_5"
+
+[[facts]]
+id = "pest_seal_5-members"
+section = "identity"
+claim = "Members item."
+sources = ["c.pest_seal_5", "w.pest_seal_5"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_5-examine"
+section = "identity"
+claim = "Examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_5", "w.pest_seal_5"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_5-ops"
+section = "options"
+claim = "Held options: 2 Wear, 4 Rub; ground options: none (Take is implicit)."
+sources = ["c.pest_seal_5"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_5-wear"
+section = "items"
+claim = "Worn in wearpos front."
+sources = ["c.pest_seal_5"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_5-bonus"
+section = "bonuses"
+claim = "Equipment bonuses."
+status = "conflict"
+needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
+sources = []
+
+[[facts.alternatives]]
+claim = "Bonuses: none. (cache params; attackrate in ticks)"
+sources = ["c.pest_seal_5"]
+
+[[facts.alternatives]]
+claim = "Wiki bonuses differ: stabdefence wiki 1 vs cache 0; slashdefence wiki 1 vs cache 0; crushdefence wiki 1 vs cache 0; magicdefence wiki 1 vs cache 0; rangedefence wiki 1 vs cache 0"
+sources = ["wb.pest_seal_5"]
+
+[[facts]]
+id = "pest_seal_6-id"
+section = "identity"
+claim = "name \"Void seal (6)\"; examine \"A seal storing the power of the Void Knights.\"; members; cost 100."
+sources = ["c.pest_seal_6"]
+status = "settled"
+ref = "obj:pest_seal_6"
+
+[[facts]]
+id = "pest_seal_6-members"
+section = "identity"
+claim = "Members item."
+sources = ["c.pest_seal_6", "w.pest_seal_6"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_6-examine"
+section = "identity"
+claim = "Examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_6", "w.pest_seal_6"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_6-ops"
+section = "options"
+claim = "Held options: 2 Wear, 4 Rub; ground options: none (Take is implicit)."
+sources = ["c.pest_seal_6"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_6-wear"
+section = "items"
+claim = "Worn in wearpos front."
+sources = ["c.pest_seal_6"]
+status = "settled"
+
+[[facts]]
+id = "pest_seal_6-bonus"
+section = "bonuses"
+claim = "Equipment bonuses."
+status = "conflict"
+needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
+sources = []
+
+[[facts.alternatives]]
+claim = "Bonuses: none. (cache params; attackrate in ticks)"
+sources = ["c.pest_seal_6"]
+
+[[facts.alternatives]]
+claim = "Wiki bonuses differ: stabdefence wiki 1 vs cache 0; slashdefence wiki 1 vs cache 0; crushdefence wiki 1 vs cache 0; magicdefence wiki 1 vs cache 0; rangedefence wiki 1 vs cache 0"
+sources = ["wb.pest_seal_6"]
 
 [[facts]]
 id = "pest_seal_7-id"
@@ -355,7 +651,7 @@ status = "settled"
 [[facts]]
 id = "win05_scarf4-bonus"
 section = "bonuses"
-claim = "Bonuses: none. Matches the 2011 wiki Infobox Bonuses."
+claim = "Bonuses: none. Matches the 2011 wiki Infobox Bonuses for these fields."
 sources = ["c.win05_scarf4", "wb.win05_scarf4"]
 status = "settled"
 
@@ -398,7 +694,7 @@ status = "settled"
 [[facts]]
 id = "postie_pete_yin_yang-bonus"
 section = "bonuses"
-claim = "Bonuses: none. Matches the 2011 wiki Infobox Bonuses."
+claim = "Bonuses: none. Matches the 2011 wiki Infobox Bonuses for these fields."
 sources = ["c.postie_pete_yin_yang", "wb.postie_pete_yin_yang"]
 status = "settled"
 
@@ -479,6 +775,438 @@ claim = "Wiki bonuses differ: magicattack wiki 2 vs cache 0; magicdefence wiki 2
 sources = ["wb.trail_zamorak_scarf"]
 
 [[interactions]]
+id = "pest_seal_3-opheld2"
+element = "obj:pest_seal_3"
+action = "opheld2 Wear"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "pest_seal_3-opheld2-b1"
+element = "obj:pest_seal_3"
+action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_3-opheld2-b2"
+element = "obj:pest_seal_3"
+action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_3-opheld2-b3"
+element = "obj:pest_seal_3"
+action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_3-opheld4"
+element = "obj:pest_seal_3"
+action = "opheld4 Rub"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no [opheld4,pest_seal_3] or [opheld4,_category] handler; the client shows 'Rub' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_3-examine-2"
+element = "obj:pest_seal_3"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_3"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "pest_seal_3-take"
+element = "obj:pest_seal_3"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "pest_seal_3-gexamine"
+element = "obj:pest_seal_3"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_3"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "pest_seal_3-worn-1"
+element = "obj:pest_seal_3"
+action = "worn Remove (equipment tab, front)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:38"
+
+[[interactions]]
+id = "pest_seal_3-worn-10"
+element = "obj:pest_seal_3"
+action = "worn Examine (equipment tab, front)"
+outcome = "Shows the examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_3"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:39"
+
+[[interactions]]
+id = "pest_seal_3-use-default"
+element = "obj:pest_seal_3"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
+id = "pest_seal_4-opheld2"
+element = "obj:pest_seal_4"
+action = "opheld2 Wear"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "pest_seal_4-opheld2-b1"
+element = "obj:pest_seal_4"
+action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_4-opheld2-b2"
+element = "obj:pest_seal_4"
+action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_4-opheld2-b3"
+element = "obj:pest_seal_4"
+action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_4-opheld4"
+element = "obj:pest_seal_4"
+action = "opheld4 Rub"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no [opheld4,pest_seal_4] or [opheld4,_category] handler; the client shows 'Rub' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_4-examine-2"
+element = "obj:pest_seal_4"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_4"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "pest_seal_4-take"
+element = "obj:pest_seal_4"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "pest_seal_4-gexamine"
+element = "obj:pest_seal_4"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_4"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "pest_seal_4-worn-1"
+element = "obj:pest_seal_4"
+action = "worn Remove (equipment tab, front)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:38"
+
+[[interactions]]
+id = "pest_seal_4-worn-10"
+element = "obj:pest_seal_4"
+action = "worn Examine (equipment tab, front)"
+outcome = "Shows the examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_4"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:39"
+
+[[interactions]]
+id = "pest_seal_4-use-default"
+element = "obj:pest_seal_4"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
+id = "pest_seal_5-opheld2"
+element = "obj:pest_seal_5"
+action = "opheld2 Wear"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "pest_seal_5-opheld2-b1"
+element = "obj:pest_seal_5"
+action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_5-opheld2-b2"
+element = "obj:pest_seal_5"
+action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_5-opheld2-b3"
+element = "obj:pest_seal_5"
+action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_5-opheld4"
+element = "obj:pest_seal_5"
+action = "opheld4 Rub"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no [opheld4,pest_seal_5] or [opheld4,_category] handler; the client shows 'Rub' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_5-examine-2"
+element = "obj:pest_seal_5"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_5"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "pest_seal_5-take"
+element = "obj:pest_seal_5"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "pest_seal_5-gexamine"
+element = "obj:pest_seal_5"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_5"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "pest_seal_5-worn-1"
+element = "obj:pest_seal_5"
+action = "worn Remove (equipment tab, front)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:38"
+
+[[interactions]]
+id = "pest_seal_5-worn-10"
+element = "obj:pest_seal_5"
+action = "worn Examine (equipment tab, front)"
+outcome = "Shows the examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_5"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:39"
+
+[[interactions]]
+id = "pest_seal_5-use-default"
+element = "obj:pest_seal_5"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
+id = "pest_seal_6-opheld2"
+element = "obj:pest_seal_6"
+action = "opheld2 Wear"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "pest_seal_6-opheld2-b1"
+element = "obj:pest_seal_6"
+action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_6-opheld2-b2"
+element = "obj:pest_seal_6"
+action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_6-opheld2-b3"
+element = "obj:pest_seal_6"
+action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_6-opheld4"
+element = "obj:pest_seal_6"
+action = "opheld4 Rub"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no [opheld4,pest_seal_6] or [opheld4,_category] handler; the client shows 'Rub' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "pest_seal_6-examine-2"
+element = "obj:pest_seal_6"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_6"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "pest_seal_6-take"
+element = "obj:pest_seal_6"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "pest_seal_6-gexamine"
+element = "obj:pest_seal_6"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_6"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "pest_seal_6-worn-1"
+element = "obj:pest_seal_6"
+action = "worn Remove (equipment tab, front)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:38"
+
+[[interactions]]
+id = "pest_seal_6-worn-10"
+element = "obj:pest_seal_6"
+action = "worn Examine (equipment tab, front)"
+outcome = "Shows the examine text \"A seal storing the power of the Void Knights.\"."
+sources = ["c.pest_seal_6"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:39"
+
+[[interactions]]
+id = "pest_seal_6-use-default"
+element = "obj:pest_seal_6"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
 id = "pest_seal_7-opheld2"
 element = "obj:pest_seal_7"
 action = "opheld2 Wear"
@@ -544,7 +1272,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "pest_seal_7-take"
 element = "obj:pest_seal_7"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -562,7 +1290,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "pest_seal_7-worn-1"
 element = "obj:pest_seal_7"
 action = "worn Remove (equipment tab, front)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:38"
@@ -580,7 +1308,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:39"
 id = "pest_seal_7-use-default"
 element = "obj:pest_seal_7"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -652,7 +1380,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "pest_seal_8-take"
 element = "obj:pest_seal_8"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -670,7 +1398,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "pest_seal_8-worn-1"
 element = "obj:pest_seal_8"
 action = "worn Remove (equipment tab, front)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:38"
@@ -688,7 +1416,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:39"
 id = "pest_seal_8-use-default"
 element = "obj:pest_seal_8"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -750,7 +1478,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "witchwood_icon-take"
 element = "obj:witchwood_icon"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -768,7 +1496,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "witchwood_icon-worn-1"
 element = "obj:witchwood_icon"
 action = "worn Remove (equipment tab, front)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:38"
@@ -786,7 +1514,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:39"
 id = "witchwood_icon-use-default"
 element = "obj:witchwood_icon"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -839,9 +1567,9 @@ sources = []
 id = "win05_scarf4-opheld5"
 element = "obj:win05_scarf4"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.win05_scarf4"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -849,9 +1577,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "win05_scarf4-opheld5-confirm"
 element = "obj:win05_scarf4"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.win05_scarf4", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -879,7 +1607,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "win05_scarf4-take"
 element = "obj:win05_scarf4"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -897,7 +1625,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "win05_scarf4-worn-1"
 element = "obj:win05_scarf4"
 action = "worn Remove (equipment tab, front)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:38"
@@ -915,7 +1643,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:39"
 id = "win05_scarf4-use-default"
 element = "obj:win05_scarf4"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -977,7 +1705,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "postie_pete_yin_yang-take"
 element = "obj:postie_pete_yin_yang"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -995,7 +1723,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "postie_pete_yin_yang-worn-1"
 element = "obj:postie_pete_yin_yang"
 action = "worn Remove (equipment tab, front)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:38"
@@ -1013,7 +1741,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:39"
 id = "postie_pete_yin_yang-use-default"
 element = "obj:postie_pete_yin_yang"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -1075,7 +1803,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "trail_zamorak_scarf-take"
 element = "obj:trail_zamorak_scarf"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -1093,7 +1821,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "trail_zamorak_scarf-worn-1"
 element = "obj:trail_zamorak_scarf"
 action = "worn Remove (equipment tab, front)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:38"
@@ -1111,7 +1839,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:39"
 id = "trail_zamorak_scarf-use-default"
 element = "obj:trail_zamorak_scarf"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"

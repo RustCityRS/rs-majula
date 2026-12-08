@@ -11,9 +11,9 @@ status = "generated"
 group = "weapons-styles-stab-lunge-slash-block"
 
 [[sources]]
-id = "c.rand_sword_1_b"
+id = "c.rand_dagger_1_p"
 kind = "cache"
-ref = "obj:rand_sword_1_b"
+ref = "obj:rand_dagger_1_p"
 
 [[sources]]
 id = "kb-controls-inventory"
@@ -30,6 +30,18 @@ date = "2011-05-21"
 url = "http://138.197.104.72:8090/index.php?oldid=562130&action=raw"
 
 [[sources]]
+id = "wiki-use-559834"
+kind = "wiki"
+ref = "Use, revid 559834"
+date = "2011-05-11"
+url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+
+[[sources]]
+id = "c.rand_dagger_1_p_b"
+kind = "cache"
+ref = "obj:rand_dagger_1_p_b"
+
+[[sources]]
 id = "wiki-drop-529528"
 kind = "wiki"
 ref = "Drop, revid 529528"
@@ -37,11 +49,60 @@ date = "2011-02-16"
 url = "http://138.197.104.72:8090/index.php?oldid=529528&action=raw"
 
 [[sources]]
-id = "wiki-use-559834"
+id = "cache-if3-confirm_destroy"
+kind = "cache"
+ref = "interface:confirm_destroy"
+
+[[sources]]
+id = "wiki-items-538431"
 kind = "wiki"
-ref = "Use, revid 559834"
-date = "2011-05-11"
-url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
+ref = "Items, revid 538431"
+date = "2011-04-17"
+url = "http://138.197.104.72:8090/index.php?oldid=538431&action=raw"
+
+[[sources]]
+id = "c.rand_dagger_1_pp"
+kind = "cache"
+ref = "obj:rand_dagger_1_pp"
+
+[[sources]]
+id = "c.rand_dagger_1_pp_b"
+kind = "cache"
+ref = "obj:rand_dagger_1_pp_b"
+
+[[sources]]
+id = "c.rand_dagger_1_ppp"
+kind = "cache"
+ref = "obj:rand_dagger_1_ppp"
+
+[[sources]]
+id = "c.rand_dagger_1_ppp_b"
+kind = "cache"
+ref = "obj:rand_dagger_1_ppp_b"
+
+[[sources]]
+id = "c.rand_sword_1"
+kind = "cache"
+ref = "obj:rand_sword_1"
+
+[[sources]]
+id = "w.rand_sword_1"
+kind = "wiki"
+ref = "Novite rapier, revid 545489"
+date = "2011-05-20"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=545489"
+
+[[sources]]
+id = "wb.rand_sword_1"
+kind = "wiki"
+ref = "Novite rapier, revid 545489, Infobox Bonuses"
+date = "2011-05-20"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=545489"
+
+[[sources]]
+id = "c.rand_sword_1_b"
+kind = "cache"
+ref = "obj:rand_sword_1_b"
 
 [[sources]]
 id = "c.rand_dagger_11"
@@ -482,6 +543,381 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=562939"
 id = "c.rand_sword_6_b"
 kind = "cache"
 ref = "obj:rand_sword_6_b"
+
+[[facts]]
+id = "rand_dagger_1_p-id"
+section = "identity"
+claim = "name \"Novite dagger (p)\"; examine \"Short but pointy.\"; members; cost 2000."
+sources = ["c.rand_dagger_1_p"]
+status = "settled"
+ref = "obj:rand_dagger_1_p"
+
+[[facts]]
+id = "rand_dagger_1_p-ops"
+section = "options"
+claim = "Held options: 2 Wield, 3 Bind; ground options: none (Take is implicit)."
+sources = ["c.rand_dagger_1_p"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_p-variants"
+section = "items"
+claim = "noted as cert_rand_dagger_1_p."
+sources = ["c.rand_dagger_1_p"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_p-wear"
+section = "items"
+claim = "Worn in wearpos righthand."
+sources = ["c.rand_dagger_1_p"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_p-req"
+section = "requirements"
+claim = "Requires 1 attack to wear."
+sources = ["c.rand_dagger_1_p"]
+status = "settled"
+note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_dagger_1_p]; the requirement is not enforced when wearing."
+
+[[facts]]
+id = "rand_dagger_1_p-weapon"
+section = "combat"
+claim = "Weapon: styles Stab (Accurate / Stab / Attack XP); Lunge (Aggressive / Stab / Strength XP); Slash (Aggressive / Slash / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+sources = ["c.rand_dagger_1_p"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_p-anim"
+section = "animations"
+claim = "param_0 equip_sword."
+sources = ["c.rand_dagger_1_p"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_p_b-id"
+section = "identity"
+claim = "name \"Novite dagger (p) (b)\"; examine \"Short but pointy.\"; members; cost 0."
+sources = ["c.rand_dagger_1_p_b"]
+status = "settled"
+ref = "obj:rand_dagger_1_p_b"
+
+[[facts]]
+id = "rand_dagger_1_p_b-ops"
+section = "options"
+claim = "Held options: 2 Wield, 5 Destroy; ground options: none (Take is implicit)."
+sources = ["c.rand_dagger_1_p_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_p_b-wear"
+section = "items"
+claim = "Worn in wearpos righthand."
+sources = ["c.rand_dagger_1_p_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_p_b-req"
+section = "requirements"
+claim = "Requires 1 attack to wear."
+sources = ["c.rand_dagger_1_p_b"]
+status = "settled"
+note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_dagger_1_p_b]; the requirement is not enforced when wearing."
+
+[[facts]]
+id = "rand_dagger_1_p_b-weapon"
+section = "combat"
+claim = "Weapon: styles Stab (Accurate / Stab / Attack XP); Lunge (Aggressive / Stab / Strength XP); Slash (Aggressive / Slash / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+sources = ["c.rand_dagger_1_p_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_p_b-anim"
+section = "animations"
+claim = "param_0 equip_sword."
+sources = ["c.rand_dagger_1_p_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_pp-id"
+section = "identity"
+claim = "name \"Novite dagger (p+)\"; examine \"Short but pointy.\"; members; cost 3100."
+sources = ["c.rand_dagger_1_pp"]
+status = "settled"
+ref = "obj:rand_dagger_1_pp"
+
+[[facts]]
+id = "rand_dagger_1_pp-ops"
+section = "options"
+claim = "Held options: 2 Wield, 3 Bind; ground options: none (Take is implicit)."
+sources = ["c.rand_dagger_1_pp"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_pp-variants"
+section = "items"
+claim = "noted as cert_rand_dagger_1_pp."
+sources = ["c.rand_dagger_1_pp"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_pp-wear"
+section = "items"
+claim = "Worn in wearpos righthand."
+sources = ["c.rand_dagger_1_pp"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_pp-req"
+section = "requirements"
+claim = "Requires 1 attack to wear."
+sources = ["c.rand_dagger_1_pp"]
+status = "settled"
+note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_dagger_1_pp]; the requirement is not enforced when wearing."
+
+[[facts]]
+id = "rand_dagger_1_pp-weapon"
+section = "combat"
+claim = "Weapon: styles Stab (Accurate / Stab / Attack XP); Lunge (Aggressive / Stab / Strength XP); Slash (Aggressive / Slash / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+sources = ["c.rand_dagger_1_pp"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_pp-anim"
+section = "animations"
+claim = "param_0 equip_sword."
+sources = ["c.rand_dagger_1_pp"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_pp_b-id"
+section = "identity"
+claim = "name \"Novite dagger (p+) (b)\"; examine \"Short but pointy.\"; members; cost 0."
+sources = ["c.rand_dagger_1_pp_b"]
+status = "settled"
+ref = "obj:rand_dagger_1_pp_b"
+
+[[facts]]
+id = "rand_dagger_1_pp_b-ops"
+section = "options"
+claim = "Held options: 2 Wield, 5 Destroy; ground options: none (Take is implicit)."
+sources = ["c.rand_dagger_1_pp_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_pp_b-wear"
+section = "items"
+claim = "Worn in wearpos righthand."
+sources = ["c.rand_dagger_1_pp_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_pp_b-req"
+section = "requirements"
+claim = "Requires 1 attack to wear."
+sources = ["c.rand_dagger_1_pp_b"]
+status = "settled"
+note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_dagger_1_pp_b]; the requirement is not enforced when wearing."
+
+[[facts]]
+id = "rand_dagger_1_pp_b-weapon"
+section = "combat"
+claim = "Weapon: styles Stab (Accurate / Stab / Attack XP); Lunge (Aggressive / Stab / Strength XP); Slash (Aggressive / Slash / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+sources = ["c.rand_dagger_1_pp_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_pp_b-anim"
+section = "animations"
+claim = "param_0 equip_sword."
+sources = ["c.rand_dagger_1_pp_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_ppp-id"
+section = "identity"
+claim = "name \"Novite dagger (p++)\"; examine \"Short but pointy.\"; members; cost 4200."
+sources = ["c.rand_dagger_1_ppp"]
+status = "settled"
+ref = "obj:rand_dagger_1_ppp"
+
+[[facts]]
+id = "rand_dagger_1_ppp-ops"
+section = "options"
+claim = "Held options: 2 Wield, 3 Bind; ground options: none (Take is implicit)."
+sources = ["c.rand_dagger_1_ppp"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_ppp-variants"
+section = "items"
+claim = "noted as cert_rand_dagger_1_ppp."
+sources = ["c.rand_dagger_1_ppp"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_ppp-wear"
+section = "items"
+claim = "Worn in wearpos righthand."
+sources = ["c.rand_dagger_1_ppp"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_ppp-req"
+section = "requirements"
+claim = "Requires 1 attack to wear."
+sources = ["c.rand_dagger_1_ppp"]
+status = "settled"
+note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_dagger_1_ppp]; the requirement is not enforced when wearing."
+
+[[facts]]
+id = "rand_dagger_1_ppp-weapon"
+section = "combat"
+claim = "Weapon: styles Stab (Accurate / Stab / Attack XP); Lunge (Aggressive / Stab / Strength XP); Slash (Aggressive / Slash / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+sources = ["c.rand_dagger_1_ppp"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_ppp-anim"
+section = "animations"
+claim = "param_0 equip_sword."
+sources = ["c.rand_dagger_1_ppp"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_ppp_b-id"
+section = "identity"
+claim = "name \"Novite dagger (p++) (b)\"; examine \"Short but pointy.\"; members; cost 0."
+sources = ["c.rand_dagger_1_ppp_b"]
+status = "settled"
+ref = "obj:rand_dagger_1_ppp_b"
+
+[[facts]]
+id = "rand_dagger_1_ppp_b-ops"
+section = "options"
+claim = "Held options: 2 Wield, 5 Destroy; ground options: none (Take is implicit)."
+sources = ["c.rand_dagger_1_ppp_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_ppp_b-wear"
+section = "items"
+claim = "Worn in wearpos righthand."
+sources = ["c.rand_dagger_1_ppp_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_ppp_b-req"
+section = "requirements"
+claim = "Requires 1 attack to wear."
+sources = ["c.rand_dagger_1_ppp_b"]
+status = "settled"
+note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_dagger_1_ppp_b]; the requirement is not enforced when wearing."
+
+[[facts]]
+id = "rand_dagger_1_ppp_b-weapon"
+section = "combat"
+claim = "Weapon: styles Stab (Accurate / Stab / Attack XP); Lunge (Aggressive / Stab / Strength XP); Slash (Aggressive / Slash / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+sources = ["c.rand_dagger_1_ppp_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_dagger_1_ppp_b-anim"
+section = "animations"
+claim = "param_0 equip_sword."
+sources = ["c.rand_dagger_1_ppp_b"]
+status = "settled"
+
+[[facts]]
+id = "rand_sword_1-id"
+section = "identity"
+claim = "name \"Novite rapier\"; examine \"A razor-sharp rapier.\"; free-to-play; cost 700."
+sources = ["c.rand_sword_1"]
+status = "settled"
+ref = "obj:rand_sword_1"
+
+[[facts]]
+id = "rand_sword_1-members"
+section = "identity"
+claim = "Free-to-play item."
+sources = ["c.rand_sword_1", "w.rand_sword_1"]
+status = "settled"
+
+[[facts]]
+id = "rand_sword_1-examine"
+section = "identity"
+claim = "Examine text."
+status = "conflict"
+needs = "a dated recording of the examine text"
+sources = []
+
+[[facts.alternatives]]
+claim = "\"A razor-sharp rapier.\" (cache desc)"
+sources = ["c.rand_sword_1"]
+
+[[facts.alternatives]]
+claim = "\"A razor-sharp rapier. (Tier 1)\""
+sources = ["w.rand_sword_1"]
+
+[[facts]]
+id = "rand_sword_1-ops"
+section = "options"
+claim = "Held options: 2 Wield, 3 Bind; ground options: none (Take is implicit)."
+sources = ["c.rand_sword_1"]
+status = "settled"
+
+[[facts]]
+id = "rand_sword_1-variants"
+section = "items"
+claim = "noted as cert_rand_sword_1."
+sources = ["c.rand_sword_1"]
+status = "settled"
+
+[[facts]]
+id = "rand_sword_1-wear"
+section = "items"
+claim = "Worn in wearpos righthand."
+sources = ["c.rand_sword_1"]
+status = "settled"
+
+[[facts]]
+id = "rand_sword_1-req"
+section = "requirements"
+claim = "Requires 1 attack to wear."
+sources = ["c.rand_sword_1"]
+status = "settled"
+note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_sword_1]; the requirement is not enforced when wearing."
+
+[[facts]]
+id = "rand_sword_1-bonus"
+section = "bonuses"
+claim = "Equipment bonuses."
+status = "conflict"
+needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
+sources = []
+
+[[facts.alternatives]]
+claim = "Bonuses: none. (cache params; attackrate in ticks)"
+sources = ["c.rand_sword_1"]
+
+[[facts.alternatives]]
+claim = "Wiki bonuses differ: stabattack wiki 7 vs cache 0; slashattack wiki 5 vs cache 0; crushattack wiki -2 vs cache 0; slashdefence wiki 2 vs cache 0; crushdefence wiki 1 vs cache 0"
+sources = ["wb.rand_sword_1"]
+
+[[facts]]
+id = "rand_sword_1-weapon"
+section = "combat"
+claim = "Weapon: styles Stab (Accurate / Stab / Attack XP); Lunge (Aggressive / Stab / Strength XP); Slash (Aggressive / Slash / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+sources = ["c.rand_sword_1"]
+status = "settled"
+
+[[facts]]
+id = "rand_sword_1-anim"
+section = "animations"
+claim = "render_emote bas_1582; param_0 equip_sword."
+sources = ["c.rand_sword_1"]
+status = "settled"
 
 [[facts]]
 id = "rand_sword_1_b-id"
@@ -2104,7 +2540,7 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,tzhaar_splitsword]; 
 [[facts]]
 id = "tzhaar_splitsword-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 47, slashattack 38, crushattack -2, strengthbonus 49, stabdefence 2, slashdefence 3. Matches the 2011 wiki Infobox Bonuses."
+claim = "Bonuses: stabattack 47, slashattack 38, crushattack -2, strengthbonus 49, stabdefence 2, slashdefence 3. Matches the 2011 wiki Infobox Bonuses for these fields."
 sources = ["c.tzhaar_splitsword", "wb.tzhaar_splitsword"]
 status = "settled"
 
@@ -2251,7 +2687,7 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,white_dagger]; the r
 [[facts]]
 id = "white_dagger-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 10, slashattack 5, crushattack -4, magicattack 1, strengthbonus 7, magicdefence 1, prayerbonus 1. Matches the 2011 wiki Infobox Bonuses."
+claim = "Bonuses: stabattack 10, slashattack 5, crushattack -4, magicattack 1, strengthbonus 7, magicdefence 1, prayerbonus 1. Matches the 2011 wiki Infobox Bonuses for these fields."
 sources = ["c.white_dagger", "wb.white_dagger"]
 status = "settled"
 
@@ -2485,7 +2921,7 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,white_sword]; the re
 [[facts]]
 id = "white_sword-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 14, slashattack 10, crushattack -2, strengthbonus 12, slashdefence 2, crushdefence 1, prayerbonus 1. Matches the 2011 wiki Infobox Bonuses."
+claim = "Bonuses: stabattack 14, slashattack 10, crushattack -2, strengthbonus 12, slashdefence 2, crushdefence 1, prayerbonus 1. Matches the 2011 wiki Infobox Bonuses for these fields."
 sources = ["c.white_sword", "wb.white_sword"]
 status = "settled"
 
@@ -3198,6 +3634,825 @@ sources = ["c.rand_sword_6_b"]
 status = "settled"
 
 [[interactions]]
+id = "rand_dagger_1_p-opheld2"
+element = "obj:rand_dagger_1_p"
+action = "opheld2 Wield"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "rand_dagger_1_p-opheld2-b1"
+element = "obj:rand_dagger_1_p"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_p-opheld2-b2"
+element = "obj:rand_dagger_1_p"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_p-opheld2-b3"
+element = "obj:rand_dagger_1_p"
+action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_p-opheld3"
+element = "obj:rand_dagger_1_p"
+action = "opheld3 Bind"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no [opheld3,rand_dagger_1_p] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_p-examine"
+element = "obj:rand_dagger_1_p"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_p"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "rand_dagger_1_p-take"
+element = "obj:rand_dagger_1_p"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "rand_dagger_1_p-gexamine"
+element = "obj:rand_dagger_1_p"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_p"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "rand_dagger_1_p-worn-1"
+element = "obj:rand_dagger_1_p"
+action = "worn Remove (equipment tab, righthand)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:40"
+
+[[interactions]]
+id = "rand_dagger_1_p-worn-10"
+element = "obj:rand_dagger_1_p"
+action = "worn Examine (equipment tab, righthand)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_p"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:41"
+
+[[interactions]]
+id = "rand_dagger_1_p-use-default"
+element = "obj:rand_dagger_1_p"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
+id = "rand_dagger_1_p_b-opheld2"
+element = "obj:rand_dagger_1_p_b"
+action = "opheld2 Wield"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "rand_dagger_1_p_b-opheld2-b1"
+element = "obj:rand_dagger_1_p_b"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_p_b-opheld2-b2"
+element = "obj:rand_dagger_1_p_b"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_p_b-opheld2-b3"
+element = "obj:rand_dagger_1_p_b"
+action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_p_b-opheld5"
+element = "obj:rand_dagger_1_p_b"
+action = "opheld5 Destroy (held)"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_1_p_b"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/drop.rs2:1"
+
+[[interactions]]
+id = "rand_dagger_1_p_b-opheld5-confirm"
+element = "obj:rand_dagger_1_p_b"
+action = "opheld5 Destroy, confirm Yes"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_1_p_b", "wiki-items-538431"]
+status = "settled"
+note = "ours: confirm_destroy interface, Yes removes the item"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+
+[[interactions]]
+id = "rand_dagger_1_p_b-opheld5-cancel"
+element = "obj:rand_dagger_1_p_b"
+action = "opheld5 Destroy, confirm No"
+outcome = "unknown"
+status = "unknown"
+note = "ours: interface closes, item kept"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_p_b-examine"
+element = "obj:rand_dagger_1_p_b"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_p_b"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "rand_dagger_1_p_b-take"
+element = "obj:rand_dagger_1_p_b"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "rand_dagger_1_p_b-gexamine"
+element = "obj:rand_dagger_1_p_b"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_p_b"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "rand_dagger_1_p_b-worn-1"
+element = "obj:rand_dagger_1_p_b"
+action = "worn Remove (equipment tab, righthand)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:40"
+
+[[interactions]]
+id = "rand_dagger_1_p_b-worn-10"
+element = "obj:rand_dagger_1_p_b"
+action = "worn Examine (equipment tab, righthand)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_p_b"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:41"
+
+[[interactions]]
+id = "rand_dagger_1_p_b-use-default"
+element = "obj:rand_dagger_1_p_b"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
+id = "rand_dagger_1_pp-opheld2"
+element = "obj:rand_dagger_1_pp"
+action = "opheld2 Wield"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "rand_dagger_1_pp-opheld2-b1"
+element = "obj:rand_dagger_1_pp"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_pp-opheld2-b2"
+element = "obj:rand_dagger_1_pp"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_pp-opheld2-b3"
+element = "obj:rand_dagger_1_pp"
+action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_pp-opheld3"
+element = "obj:rand_dagger_1_pp"
+action = "opheld3 Bind"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no [opheld3,rand_dagger_1_pp] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_pp-examine"
+element = "obj:rand_dagger_1_pp"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_pp"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "rand_dagger_1_pp-take"
+element = "obj:rand_dagger_1_pp"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "rand_dagger_1_pp-gexamine"
+element = "obj:rand_dagger_1_pp"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_pp"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "rand_dagger_1_pp-worn-1"
+element = "obj:rand_dagger_1_pp"
+action = "worn Remove (equipment tab, righthand)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:40"
+
+[[interactions]]
+id = "rand_dagger_1_pp-worn-10"
+element = "obj:rand_dagger_1_pp"
+action = "worn Examine (equipment tab, righthand)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_pp"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:41"
+
+[[interactions]]
+id = "rand_dagger_1_pp-use-default"
+element = "obj:rand_dagger_1_pp"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
+id = "rand_dagger_1_pp_b-opheld2"
+element = "obj:rand_dagger_1_pp_b"
+action = "opheld2 Wield"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "rand_dagger_1_pp_b-opheld2-b1"
+element = "obj:rand_dagger_1_pp_b"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_pp_b-opheld2-b2"
+element = "obj:rand_dagger_1_pp_b"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_pp_b-opheld2-b3"
+element = "obj:rand_dagger_1_pp_b"
+action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_pp_b-opheld5"
+element = "obj:rand_dagger_1_pp_b"
+action = "opheld5 Destroy (held)"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_1_pp_b"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/drop.rs2:1"
+
+[[interactions]]
+id = "rand_dagger_1_pp_b-opheld5-confirm"
+element = "obj:rand_dagger_1_pp_b"
+action = "opheld5 Destroy, confirm Yes"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_1_pp_b", "wiki-items-538431"]
+status = "settled"
+note = "ours: confirm_destroy interface, Yes removes the item"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+
+[[interactions]]
+id = "rand_dagger_1_pp_b-opheld5-cancel"
+element = "obj:rand_dagger_1_pp_b"
+action = "opheld5 Destroy, confirm No"
+outcome = "unknown"
+status = "unknown"
+note = "ours: interface closes, item kept"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_pp_b-examine"
+element = "obj:rand_dagger_1_pp_b"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_pp_b"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "rand_dagger_1_pp_b-take"
+element = "obj:rand_dagger_1_pp_b"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "rand_dagger_1_pp_b-gexamine"
+element = "obj:rand_dagger_1_pp_b"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_pp_b"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "rand_dagger_1_pp_b-worn-1"
+element = "obj:rand_dagger_1_pp_b"
+action = "worn Remove (equipment tab, righthand)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:40"
+
+[[interactions]]
+id = "rand_dagger_1_pp_b-worn-10"
+element = "obj:rand_dagger_1_pp_b"
+action = "worn Examine (equipment tab, righthand)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_pp_b"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:41"
+
+[[interactions]]
+id = "rand_dagger_1_pp_b-use-default"
+element = "obj:rand_dagger_1_pp_b"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
+id = "rand_dagger_1_ppp-opheld2"
+element = "obj:rand_dagger_1_ppp"
+action = "opheld2 Wield"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "rand_dagger_1_ppp-opheld2-b1"
+element = "obj:rand_dagger_1_ppp"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_ppp-opheld2-b2"
+element = "obj:rand_dagger_1_ppp"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_ppp-opheld2-b3"
+element = "obj:rand_dagger_1_ppp"
+action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_ppp-opheld3"
+element = "obj:rand_dagger_1_ppp"
+action = "opheld3 Bind"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no [opheld3,rand_dagger_1_ppp] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_ppp-examine"
+element = "obj:rand_dagger_1_ppp"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_ppp"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "rand_dagger_1_ppp-take"
+element = "obj:rand_dagger_1_ppp"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "rand_dagger_1_ppp-gexamine"
+element = "obj:rand_dagger_1_ppp"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_ppp"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "rand_dagger_1_ppp-worn-1"
+element = "obj:rand_dagger_1_ppp"
+action = "worn Remove (equipment tab, righthand)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:40"
+
+[[interactions]]
+id = "rand_dagger_1_ppp-worn-10"
+element = "obj:rand_dagger_1_ppp"
+action = "worn Examine (equipment tab, righthand)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_ppp"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:41"
+
+[[interactions]]
+id = "rand_dagger_1_ppp-use-default"
+element = "obj:rand_dagger_1_ppp"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
+id = "rand_dagger_1_ppp_b-opheld2"
+element = "obj:rand_dagger_1_ppp_b"
+action = "opheld2 Wield"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "rand_dagger_1_ppp_b-opheld2-b1"
+element = "obj:rand_dagger_1_ppp_b"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_ppp_b-opheld2-b2"
+element = "obj:rand_dagger_1_ppp_b"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_ppp_b-opheld2-b3"
+element = "obj:rand_dagger_1_ppp_b"
+action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_ppp_b-opheld5"
+element = "obj:rand_dagger_1_ppp_b"
+action = "opheld5 Destroy (held)"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_1_ppp_b"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/drop.rs2:1"
+
+[[interactions]]
+id = "rand_dagger_1_ppp_b-opheld5-confirm"
+element = "obj:rand_dagger_1_ppp_b"
+action = "opheld5 Destroy, confirm Yes"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_1_ppp_b", "wiki-items-538431"]
+status = "settled"
+note = "ours: confirm_destroy interface, Yes removes the item"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+
+[[interactions]]
+id = "rand_dagger_1_ppp_b-opheld5-cancel"
+element = "obj:rand_dagger_1_ppp_b"
+action = "opheld5 Destroy, confirm No"
+outcome = "unknown"
+status = "unknown"
+note = "ours: interface closes, item kept"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_dagger_1_ppp_b-examine"
+element = "obj:rand_dagger_1_ppp_b"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_ppp_b"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "rand_dagger_1_ppp_b-take"
+element = "obj:rand_dagger_1_ppp_b"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "rand_dagger_1_ppp_b-gexamine"
+element = "obj:rand_dagger_1_ppp_b"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_ppp_b"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "rand_dagger_1_ppp_b-worn-1"
+element = "obj:rand_dagger_1_ppp_b"
+action = "worn Remove (equipment tab, righthand)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:40"
+
+[[interactions]]
+id = "rand_dagger_1_ppp_b-worn-10"
+element = "obj:rand_dagger_1_ppp_b"
+action = "worn Examine (equipment tab, righthand)"
+outcome = "Shows the examine text \"Short but pointy.\"."
+sources = ["c.rand_dagger_1_ppp_b"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:41"
+
+[[interactions]]
+id = "rand_dagger_1_ppp_b-use-default"
+element = "obj:rand_dagger_1_ppp_b"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
+id = "rand_sword_1-opheld2"
+element = "obj:rand_sword_1"
+action = "opheld2 Wield"
+outcome = "The item moves from the backpack to its equipment slot (KB: \"If the item can be worn it will then move to your equipment screen\"); a two-handed item also removes the weapon and shield slot items (wiki \"Worn Equipment\")."
+sources = ["kb-controls-inventory", "wiki-worn-equipment-562130"]
+status = "settled"
+note = "generic handler"
+impl = "content/647/scripts/player/scripts/equip.rs2:1"
+
+[[interactions]]
+id = "rand_sword_1-opheld2-b1"
+element = "obj:rand_sword_1"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_sword_1-opheld2-b2"
+element = "obj:rand_sword_1"
+action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos_rhand | oc_wearpos($obj) = ^wearpos_lhand) & ~inzone_coord_pair_table(gnomeball_zones, coord) = true"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"gnomeball pitch\""
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_sword_1-opheld2-b3"
+element = "obj:rand_sword_1"
+action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
+outcome = "unknown"
+status = "unknown"
+note = "ours: mes \"You don't have enough free space to do that.\""
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_sword_1-opheld3"
+element = "obj:rand_sword_1"
+action = "opheld3 Bind"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no [opheld3,rand_sword_1] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
+needs = "a 2011 source for this outcome"
+sources = []
+
+[[interactions]]
+id = "rand_sword_1-examine-2"
+element = "obj:rand_sword_1"
+action = "Examine (held, option 10)"
+outcome = "Shows the examine text \"A razor-sharp rapier.\"."
+sources = ["c.rand_sword_1"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+
+[[interactions]]
+id = "rand_sword_1-take"
+element = "obj:rand_sword_1"
+action = "opobj3 Take (ground, implicit)"
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+
+[[interactions]]
+id = "rand_sword_1-gexamine"
+element = "obj:rand_sword_1"
+action = "Examine (ground)"
+outcome = "Shows the examine text \"A razor-sharp rapier.\"."
+sources = ["c.rand_sword_1"]
+status = "settled"
+impl = "rs-engine/src/handlers/opobj.rs:97"
+
+[[interactions]]
+id = "rand_sword_1-worn-1"
+element = "obj:rand_sword_1"
+action = "worn Remove (equipment tab, righthand)"
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
+sources = ["kb-controls-inventory"]
+status = "single"
+impl = "content/647/scripts/player/scripts/equip.rs2:40"
+
+[[interactions]]
+id = "rand_sword_1-worn-10"
+element = "obj:rand_sword_1"
+action = "worn Examine (equipment tab, righthand)"
+outcome = "Shows the examine text \"A razor-sharp rapier.\"."
+sources = ["c.rand_sword_1"]
+status = "settled"
+impl = "content/647/scripts/player/scripts/equip.rs2:41"
+
+[[interactions]]
+id = "rand_sword_1-use-default"
+element = "obj:rand_sword_1"
+action = "Use on any item/npc/loc with no handler"
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
+sources = ["wiki-use-559834"]
+status = "single"
+note = "ours: message_game nothing_interesting"
+impl = "rs-engine/src/handlers/opheldu.rs:101"
+
+[[interactions]]
 id = "rand_sword_1_b-opheld2"
 element = "obj:rand_sword_1_b"
 action = "opheld2 Wield"
@@ -3244,9 +4499,9 @@ sources = []
 id = "rand_sword_1_b-opheld5"
 element = "obj:rand_sword_1_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_sword_1_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -3254,9 +4509,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_sword_1_b-opheld5-confirm"
 element = "obj:rand_sword_1_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_sword_1_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -3284,7 +4539,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_sword_1_b-take"
 element = "obj:rand_sword_1_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3302,7 +4557,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_sword_1_b-worn-1"
 element = "obj:rand_sword_1_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3320,7 +4575,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_sword_1_b-use-default"
 element = "obj:rand_sword_1_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3392,7 +4647,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_11-take"
 element = "obj:rand_dagger_11"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3410,7 +4665,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_11-worn-1"
 element = "obj:rand_dagger_11"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3428,7 +4683,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_11-use-default"
 element = "obj:rand_dagger_11"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3481,9 +4736,9 @@ sources = []
 id = "rand_dagger_11_b-opheld5"
 element = "obj:rand_dagger_11_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_11_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -3491,9 +4746,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_dagger_11_b-opheld5-confirm"
 element = "obj:rand_dagger_11_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_11_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -3521,7 +4776,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_11_b-take"
 element = "obj:rand_dagger_11_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3539,7 +4794,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_11_b-worn-1"
 element = "obj:rand_dagger_11_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3557,7 +4812,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_11_b-use-default"
 element = "obj:rand_dagger_11_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3629,7 +4884,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_11_p-take"
 element = "obj:rand_dagger_11_p"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3647,7 +4902,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_11_p-worn-1"
 element = "obj:rand_dagger_11_p"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3665,7 +4920,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_11_p-use-default"
 element = "obj:rand_dagger_11_p"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3718,9 +4973,9 @@ sources = []
 id = "rand_dagger_11_p_b-opheld5"
 element = "obj:rand_dagger_11_p_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_11_p_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -3728,9 +4983,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_dagger_11_p_b-opheld5-confirm"
 element = "obj:rand_dagger_11_p_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_11_p_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -3758,7 +5013,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_11_p_b-take"
 element = "obj:rand_dagger_11_p_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3776,7 +5031,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_11_p_b-worn-1"
 element = "obj:rand_dagger_11_p_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3794,7 +5049,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_11_p_b-use-default"
 element = "obj:rand_dagger_11_p_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3866,7 +5121,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_11_pp-take"
 element = "obj:rand_dagger_11_pp"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -3884,7 +5139,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_11_pp-worn-1"
 element = "obj:rand_dagger_11_pp"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -3902,7 +5157,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_11_pp-use-default"
 element = "obj:rand_dagger_11_pp"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -3955,9 +5210,9 @@ sources = []
 id = "rand_dagger_11_pp_b-opheld5"
 element = "obj:rand_dagger_11_pp_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_11_pp_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -3965,9 +5220,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_dagger_11_pp_b-opheld5-confirm"
 element = "obj:rand_dagger_11_pp_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_11_pp_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -3995,7 +5250,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_11_pp_b-take"
 element = "obj:rand_dagger_11_pp_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4013,7 +5268,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_11_pp_b-worn-1"
 element = "obj:rand_dagger_11_pp_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4031,7 +5286,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_11_pp_b-use-default"
 element = "obj:rand_dagger_11_pp_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4103,7 +5358,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_11_ppp-take"
 element = "obj:rand_dagger_11_ppp"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4121,7 +5376,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_11_ppp-worn-1"
 element = "obj:rand_dagger_11_ppp"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4139,7 +5394,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_11_ppp-use-default"
 element = "obj:rand_dagger_11_ppp"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4192,9 +5447,9 @@ sources = []
 id = "rand_dagger_11_ppp_b-opheld5"
 element = "obj:rand_dagger_11_ppp_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_11_ppp_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -4202,9 +5457,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_dagger_11_ppp_b-opheld5-confirm"
 element = "obj:rand_dagger_11_ppp_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_11_ppp_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -4232,7 +5487,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_11_ppp_b-take"
 element = "obj:rand_dagger_11_ppp_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4250,7 +5505,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_11_ppp_b-worn-1"
 element = "obj:rand_dagger_11_ppp_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4268,7 +5523,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_11_ppp_b-use-default"
 element = "obj:rand_dagger_11_ppp_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4340,7 +5595,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_sword_11-take"
 element = "obj:rand_sword_11"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4358,7 +5613,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_sword_11-worn-1"
 element = "obj:rand_sword_11"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4376,7 +5631,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_sword_11-use-default"
 element = "obj:rand_sword_11"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4429,9 +5684,9 @@ sources = []
 id = "rand_sword_11_b-opheld5"
 element = "obj:rand_sword_11_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_sword_11_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -4439,9 +5694,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_sword_11_b-opheld5-confirm"
 element = "obj:rand_sword_11_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_sword_11_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -4469,7 +5724,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_sword_11_b-take"
 element = "obj:rand_sword_11_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4487,7 +5742,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_sword_11_b-worn-1"
 element = "obj:rand_sword_11_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4505,7 +5760,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_sword_11_b-use-default"
 element = "obj:rand_sword_11_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4577,7 +5832,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_10-take"
 element = "obj:rand_dagger_10"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4595,7 +5850,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_10-worn-1"
 element = "obj:rand_dagger_10"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4613,7 +5868,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_10-use-default"
 element = "obj:rand_dagger_10"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4666,9 +5921,9 @@ sources = []
 id = "rand_dagger_10_b-opheld5"
 element = "obj:rand_dagger_10_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_10_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -4676,9 +5931,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_dagger_10_b-opheld5-confirm"
 element = "obj:rand_dagger_10_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_10_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -4706,7 +5961,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_10_b-take"
 element = "obj:rand_dagger_10_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4724,7 +5979,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_10_b-worn-1"
 element = "obj:rand_dagger_10_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4742,7 +5997,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_10_b-use-default"
 element = "obj:rand_dagger_10_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4814,7 +6069,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_10_p-take"
 element = "obj:rand_dagger_10_p"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4832,7 +6087,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_10_p-worn-1"
 element = "obj:rand_dagger_10_p"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4850,7 +6105,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_10_p-use-default"
 element = "obj:rand_dagger_10_p"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -4903,9 +6158,9 @@ sources = []
 id = "rand_dagger_10_p_b-opheld5"
 element = "obj:rand_dagger_10_p_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_10_p_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -4913,9 +6168,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_dagger_10_p_b-opheld5-confirm"
 element = "obj:rand_dagger_10_p_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_10_p_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -4943,7 +6198,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_10_p_b-take"
 element = "obj:rand_dagger_10_p_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -4961,7 +6216,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_10_p_b-worn-1"
 element = "obj:rand_dagger_10_p_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -4979,7 +6234,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_10_p_b-use-default"
 element = "obj:rand_dagger_10_p_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -5051,7 +6306,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_10_pp-take"
 element = "obj:rand_dagger_10_pp"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -5069,7 +6324,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_10_pp-worn-1"
 element = "obj:rand_dagger_10_pp"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -5087,7 +6342,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_10_pp-use-default"
 element = "obj:rand_dagger_10_pp"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -5140,9 +6395,9 @@ sources = []
 id = "rand_dagger_10_pp_b-opheld5"
 element = "obj:rand_dagger_10_pp_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_10_pp_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -5150,9 +6405,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_dagger_10_pp_b-opheld5-confirm"
 element = "obj:rand_dagger_10_pp_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_10_pp_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -5180,7 +6435,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_10_pp_b-take"
 element = "obj:rand_dagger_10_pp_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -5198,7 +6453,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_10_pp_b-worn-1"
 element = "obj:rand_dagger_10_pp_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -5216,7 +6471,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_10_pp_b-use-default"
 element = "obj:rand_dagger_10_pp_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -5288,7 +6543,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_10_ppp-take"
 element = "obj:rand_dagger_10_ppp"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -5306,7 +6561,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_10_ppp-worn-1"
 element = "obj:rand_dagger_10_ppp"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -5324,7 +6579,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_10_ppp-use-default"
 element = "obj:rand_dagger_10_ppp"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -5377,9 +6632,9 @@ sources = []
 id = "rand_dagger_10_ppp_b-opheld5"
 element = "obj:rand_dagger_10_ppp_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_10_ppp_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -5387,9 +6642,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_dagger_10_ppp_b-opheld5-confirm"
 element = "obj:rand_dagger_10_ppp_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_10_ppp_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -5417,7 +6672,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_10_ppp_b-take"
 element = "obj:rand_dagger_10_ppp_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -5435,7 +6690,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_10_ppp_b-worn-1"
 element = "obj:rand_dagger_10_ppp_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -5453,7 +6708,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_10_ppp_b-use-default"
 element = "obj:rand_dagger_10_ppp_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -5525,7 +6780,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_sword_10-take"
 element = "obj:rand_sword_10"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -5543,7 +6798,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_sword_10-worn-1"
 element = "obj:rand_sword_10"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -5561,7 +6816,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_sword_10-use-default"
 element = "obj:rand_sword_10"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -5614,9 +6869,9 @@ sources = []
 id = "rand_sword_10_b-opheld5"
 element = "obj:rand_sword_10_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_sword_10_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -5624,9 +6879,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_sword_10_b-opheld5-confirm"
 element = "obj:rand_sword_10_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_sword_10_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -5654,7 +6909,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_sword_10_b-take"
 element = "obj:rand_sword_10_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -5672,7 +6927,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_sword_10_b-worn-1"
 element = "obj:rand_sword_10_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -5690,7 +6945,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_sword_10_b-use-default"
 element = "obj:rand_sword_10_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -5752,7 +7007,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "fever_rapier_mallard-take"
 element = "obj:fever_rapier_mallard"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -5770,7 +7025,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "fever_rapier_mallard-worn-1"
 element = "obj:fever_rapier_mallard"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -5788,7 +7043,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "fever_rapier_mallard-use-default"
 element = "obj:fever_rapier_mallard"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -5841,9 +7096,9 @@ sources = []
 id = "lumbcat_sword-opheld5"
 element = "obj:lumbcat_sword"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.lumbcat_sword"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -5851,9 +7106,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "lumbcat_sword-opheld5-confirm"
 element = "obj:lumbcat_sword"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.lumbcat_sword", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -5881,7 +7136,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "lumbcat_sword-take"
 element = "obj:lumbcat_sword"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -5899,7 +7154,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "lumbcat_sword-worn-1"
 element = "obj:lumbcat_sword"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -5917,7 +7172,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "lumbcat_sword-use-default"
 element = "obj:lumbcat_sword"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -5979,7 +7234,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rune_dagger__p_5678-take"
 element = "obj:rune_dagger__p_5678"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -5997,7 +7252,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rune_dagger__p_5678-worn-1"
 element = "obj:rune_dagger__p_5678"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -6015,7 +7270,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rune_dagger__p_5678-use-default"
 element = "obj:rune_dagger__p_5678"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -6077,7 +7332,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rune_dagger__p_5696-take"
 element = "obj:rune_dagger__p_5696"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -6095,7 +7350,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rune_dagger__p_5696-worn-1"
 element = "obj:rune_dagger__p_5696"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -6113,7 +7368,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rune_dagger__p_5696-use-default"
 element = "obj:rune_dagger__p_5696"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -6175,7 +7430,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "hundred_spork-take"
 element = "obj:hundred_spork"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -6193,7 +7448,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "hundred_spork-worn-1"
 element = "obj:hundred_spork"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -6211,7 +7466,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "hundred_spork-use-default"
 element = "obj:hundred_spork"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -6273,7 +7528,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steel_dagger__p_5672-take"
 element = "obj:steel_dagger__p_5672"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -6291,7 +7546,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steel_dagger__p_5672-worn-1"
 element = "obj:steel_dagger__p_5672"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -6309,7 +7564,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "steel_dagger__p_5672-use-default"
 element = "obj:steel_dagger__p_5672"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -6371,7 +7626,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "steel_dagger__p_5690-take"
 element = "obj:steel_dagger__p_5690"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -6389,7 +7644,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "steel_dagger__p_5690-worn-1"
 element = "obj:steel_dagger__p_5690"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -6407,7 +7662,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "steel_dagger__p_5690-use-default"
 element = "obj:steel_dagger__p_5690"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -6469,7 +7724,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "tzhaar_splitsword-take"
 element = "obj:tzhaar_splitsword"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -6487,7 +7742,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "tzhaar_splitsword-worn-1"
 element = "obj:tzhaar_splitsword"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -6505,7 +7760,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "tzhaar_splitsword-use-default"
 element = "obj:tzhaar_splitsword"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -6567,7 +7822,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "aide_shortsword-take"
 element = "obj:aide_shortsword"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -6585,7 +7840,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "aide_shortsword-worn-1"
 element = "obj:aide_shortsword"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -6603,7 +7858,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "aide_shortsword-use-default"
 element = "obj:aide_shortsword"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -6665,7 +7920,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "white_dagger-take"
 element = "obj:white_dagger"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -6683,7 +7938,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "white_dagger-worn-1"
 element = "obj:white_dagger"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -6701,7 +7956,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "white_dagger-use-default"
 element = "obj:white_dagger"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -6763,7 +8018,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "white_dagger_p-take"
 element = "obj:white_dagger_p"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -6781,7 +8036,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "white_dagger_p-worn-1"
 element = "obj:white_dagger_p"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -6799,7 +8054,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "white_dagger_p-use-default"
 element = "obj:white_dagger_p"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -6861,7 +8116,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "white_dagger__p_6595-take"
 element = "obj:white_dagger__p_6595"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -6879,7 +8134,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "white_dagger__p_6595-worn-1"
 element = "obj:white_dagger__p_6595"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -6897,7 +8152,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "white_dagger__p_6595-use-default"
 element = "obj:white_dagger__p_6595"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -6959,7 +8214,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "white_dagger__p_6597-take"
 element = "obj:white_dagger__p_6597"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -6977,7 +8232,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "white_dagger__p_6597-worn-1"
 element = "obj:white_dagger__p_6597"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -6995,7 +8250,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "white_dagger__p_6597-use-default"
 element = "obj:white_dagger__p_6597"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -7057,7 +8312,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "white_sword-take"
 element = "obj:white_sword"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -7075,7 +8330,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "white_sword-worn-1"
 element = "obj:white_sword"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -7093,7 +8348,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "white_sword-use-default"
 element = "obj:white_sword"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -7155,7 +8410,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "dagger_wolfbane-take"
 element = "obj:dagger_wolfbane"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -7173,7 +8428,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "dagger_wolfbane-worn-1"
 element = "obj:dagger_wolfbane"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -7191,7 +8446,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "dagger_wolfbane-use-default"
 element = "obj:dagger_wolfbane"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -7253,7 +8508,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "poh_wooden_sword-take"
 element = "obj:poh_wooden_sword"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -7271,7 +8526,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "poh_wooden_sword-worn-1"
 element = "obj:poh_wooden_sword"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -7289,7 +8544,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "poh_wooden_sword-use-default"
 element = "obj:poh_wooden_sword"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -7361,7 +8616,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_6-take"
 element = "obj:rand_dagger_6"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -7379,7 +8634,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_6-worn-1"
 element = "obj:rand_dagger_6"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -7397,7 +8652,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_6-use-default"
 element = "obj:rand_dagger_6"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -7450,9 +8705,9 @@ sources = []
 id = "rand_dagger_6_b-opheld5"
 element = "obj:rand_dagger_6_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_6_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -7460,9 +8715,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_dagger_6_b-opheld5-confirm"
 element = "obj:rand_dagger_6_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_6_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -7490,7 +8745,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_6_b-take"
 element = "obj:rand_dagger_6_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -7508,7 +8763,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_6_b-worn-1"
 element = "obj:rand_dagger_6_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -7526,7 +8781,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_6_b-use-default"
 element = "obj:rand_dagger_6_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -7598,7 +8853,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_6_p-take"
 element = "obj:rand_dagger_6_p"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -7616,7 +8871,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_6_p-worn-1"
 element = "obj:rand_dagger_6_p"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -7634,7 +8889,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_6_p-use-default"
 element = "obj:rand_dagger_6_p"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -7687,9 +8942,9 @@ sources = []
 id = "rand_dagger_6_p_b-opheld5"
 element = "obj:rand_dagger_6_p_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_6_p_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -7697,9 +8952,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_dagger_6_p_b-opheld5-confirm"
 element = "obj:rand_dagger_6_p_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_6_p_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -7727,7 +8982,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_6_p_b-take"
 element = "obj:rand_dagger_6_p_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -7745,7 +9000,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_6_p_b-worn-1"
 element = "obj:rand_dagger_6_p_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -7763,7 +9018,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_6_p_b-use-default"
 element = "obj:rand_dagger_6_p_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -7835,7 +9090,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_6_pp-take"
 element = "obj:rand_dagger_6_pp"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -7853,7 +9108,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_6_pp-worn-1"
 element = "obj:rand_dagger_6_pp"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -7871,7 +9126,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_6_pp-use-default"
 element = "obj:rand_dagger_6_pp"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -7924,9 +9179,9 @@ sources = []
 id = "rand_dagger_6_pp_b-opheld5"
 element = "obj:rand_dagger_6_pp_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_6_pp_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -7934,9 +9189,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_dagger_6_pp_b-opheld5-confirm"
 element = "obj:rand_dagger_6_pp_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_6_pp_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -7964,7 +9219,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_6_pp_b-take"
 element = "obj:rand_dagger_6_pp_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -7982,7 +9237,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_6_pp_b-worn-1"
 element = "obj:rand_dagger_6_pp_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -8000,7 +9255,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_6_pp_b-use-default"
 element = "obj:rand_dagger_6_pp_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -8072,7 +9327,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_6_ppp-take"
 element = "obj:rand_dagger_6_ppp"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -8090,7 +9345,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_6_ppp-worn-1"
 element = "obj:rand_dagger_6_ppp"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -8108,7 +9363,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_6_ppp-use-default"
 element = "obj:rand_dagger_6_ppp"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -8161,9 +9416,9 @@ sources = []
 id = "rand_dagger_6_ppp_b-opheld5"
 element = "obj:rand_dagger_6_ppp_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_6_ppp_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -8171,9 +9426,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_dagger_6_ppp_b-opheld5-confirm"
 element = "obj:rand_dagger_6_ppp_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_dagger_6_ppp_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -8201,7 +9456,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_dagger_6_ppp_b-take"
 element = "obj:rand_dagger_6_ppp_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -8219,7 +9474,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_dagger_6_ppp_b-worn-1"
 element = "obj:rand_dagger_6_ppp_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -8237,7 +9492,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_dagger_6_ppp_b-use-default"
 element = "obj:rand_dagger_6_ppp_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -8309,7 +9564,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_sword_6-take"
 element = "obj:rand_sword_6"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -8327,7 +9582,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_sword_6-worn-1"
 element = "obj:rand_sword_6"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -8345,7 +9600,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_sword_6-use-default"
 element = "obj:rand_sword_6"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"
@@ -8398,9 +9653,9 @@ sources = []
 id = "rand_sword_6_b-opheld5"
 element = "obj:rand_sword_6_b"
 action = "opheld5 Destroy (held)"
-outcome = "A warning is always shown first; confirming removes the item for good, it is not put on the ground (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. A warning is shown first (wiki \"Drop\": players \"will always get a warning message, with very few exceptions\"; the 647 cache warning is interface confirm_destroy: \"Are you sure you want to destroy this object?\" with \"Yes.\" and \"No.\"); destroying removes the item, which \"does not appear on the game screen and cannot be recovered\"."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_sword_6_b"]
+status = "settled"
 note = "generic handler"
 impl = "content/647/scripts/player/scripts/drop.rs2:1"
 
@@ -8408,9 +9663,9 @@ impl = "content/647/scripts/player/scripts/drop.rs2:1"
 id = "rand_sword_6_b-opheld5-confirm"
 element = "obj:rand_sword_6_b"
 action = "opheld5 Destroy, confirm Yes"
-outcome = "The item is removed for good; it is not put on the ground and cannot be picked back up (wiki \"Drop\", Destroy section)."
-sources = ["wiki-drop-529528"]
-status = "single"
+outcome = "The cache gives this item a Destroy option. The wiki says a warning is shown first, which \"asks if the player is sure they want to destroy the item\" (wiki \"Items\"), and that destroying removes the item, which \"does not appear on the game screen and cannot be recovered\" (wiki \"Drop\", Destroy section). The 647 cache has a warning interface, confirm_destroy (\"Are you sure you want to destroy this object?\", \"Yes.\", \"No.\"); no cited source links it to this item (ours: drop.rs2 opens it)."
+sources = ["wiki-drop-529528", "cache-if3-confirm_destroy", "c.rand_sword_6_b", "wiki-items-538431"]
+status = "settled"
 note = "ours: confirm_destroy interface, Yes removes the item"
 impl = "content/647/scripts/player/scripts/drop.rs2:41"
 
@@ -8438,7 +9693,7 @@ impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 id = "rand_sword_6_b-take"
 element = "obj:rand_sword_6_b"
 action = "opobj3 Take (ground, implicit)"
-outcome = "The item goes into the backpack; stackable items share one slot (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory\"). Full-inventory message text: no 2011 source yet."
+outcome = "The item is added to the backpack (KB Controls - Inventory: \"Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack\"). Full-inventory message text: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/pickup.rs2:6"
@@ -8456,7 +9711,7 @@ impl = "rs-engine/src/handlers/opobj.rs:97"
 id = "rand_sword_6_b-worn-1"
 element = "obj:rand_sword_6_b"
 action = "worn Remove (equipment tab, righthand)"
-outcome = "The worn item goes back to the backpack (KB: \"To remove an item, left click on it or right-click on the slot ... and select 'Remove'\"). Full-inventory message text: no 2011 source yet."
+outcome = "Selecting Remove takes the item off (KB: \"To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove'\"). Where it goes (ours: the backpack) and the full-inventory message: no 2011 source yet."
 sources = ["kb-controls-inventory"]
 status = "single"
 impl = "content/647/scripts/player/scripts/equip.rs2:40"
@@ -8474,7 +9729,7 @@ impl = "content/647/scripts/player/scripts/equip.rs2:41"
 id = "rand_sword_6_b-use-default"
 element = "obj:rand_sword_6_b"
 action = "Use on any item/npc/loc with no handler"
-outcome = "Shows \"Nothing interesting happens.\" (wiki \"Use\": \"most of the time, this will yield the message 'Nothing interesting happens'\")."
+outcome = "Using it on an item or scenery it has no use with shows \"Nothing interesting happens.\" (wiki \"Use\": the message \"is received when an incompatible item is used on another item or scenery\")."
 sources = ["wiki-use-559834"]
 status = "single"
 note = "ours: message_game nothing_interesting"

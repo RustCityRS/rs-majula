@@ -1,0 +1,50 @@
+[[checks]]
+fact = "crossbow-take"
+claim_hash = "96c494a3d0"
+result = "ok"
+detail = "Wayback RuneScape Knowledge Base: Controls - Inventory, 2010-01-24 (web.archive.org/web/20100124163844): 'Whenever you pick up or purchase an item, it will be added to your inventory, into the backpack.' The full-inventory message is not part of the claim and no source covers it."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-take"
+
+[[checks]]
+fact = "crossbow-worn-1"
+claim_hash = "b17fbf01c0"
+result = "ok"
+detail = "Wayback RuneScape Knowledge Base: Controls - Inventory, 2010-01-24 (web.archive.org/web/20100124163844): 'To remove an item, left click on it or right-click on the slot you wish to change, and select 'Remove' from the list.' The destination (backpack) and full-inventory message are not in this source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-worn-1"
+
+[[checks]]
+fact = "crossbow-use-default"
+claim_hash = "e451a53b15"
+result = "ok"
+detail = "wiki Use, revid 559834, 2011-05-11 (before build 2011-05-23): 'Nothing interesting happens.' is 'the message received when an incompatible item is used on another item or on a piece of incompatible scenery.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "ammo:adamant_arrow-use-default"
+
+[[checks]]
+fact = "crossbow-members"
+claim_hash = "a272715dbe"
+result = "ok"
+detail = "Cache obj:crossbow (all.obj ~line 13554-13600) has no members=yes line, so it is not members-only; the other items in the block use explicit members=yes. Wiki Crossbow revid 527053 (2011-05-18, before build 2011-05-23) line 7 '|members = No', and line 23 says the crossbow is used in free to play worlds (line 21: 'The crossbow and Phoenix crossbow are the only two crossbows available in free play'). No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "crossbow-examine"
+claim_hash = "47993f3d7d"
+result = "ok"
+detail = "Cache obj:crossbow all.obj line 13587 'desc=This fires crossbow bolts.'. Wiki Crossbow revid 527053 (2011-05-18) line 17 '|examine = This fires crossbow bolts.'. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "crossbow-bonus"
+claim_hash = "bc7e06fa24"
+result = "ok"
+detail = "Numbers in claim: 6 (rangeattack). Cache obj:crossbow all.obj line 13593 'param=rangeattack,6'. Wiki Crossbow revid 527053 (2011-05-18) Infobox Bonuses line 31 '| arange = +6' (attack range bonus, matches the rangeattack field). The 2011 infobox is in the same revid, dated before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
