@@ -6813,6 +6813,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's empty!
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 457
 [scorpioncagea]
@@ -6828,6 +6830,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There is 1 scorpion inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 458
 [scorpioncageab]
@@ -6843,6 +6847,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 2 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 459
 [scorpioncageac]
@@ -6858,6 +6864,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 2 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 460
 [scorpioncageb]
@@ -6873,6 +6881,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There is 1 scorpion inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 461
 [scorpioncagebc]
@@ -6888,6 +6898,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 2 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 462
 [scorpioncagec]
@@ -6903,6 +6915,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There is 1 scorpion inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 463
 [scorpioncagefull]
@@ -6918,6 +6932,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 3 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 464
 [macro_triffidfruit]
@@ -8105,7 +8121,7 @@ cursor1=3,cursor_take
 desc=Ew, it's a pile of bones.
 category=bones
 weight=300g
-param=bone_exp,45
+param=bone_exp,53
 param=grindable_ingredient_refined,ground_bat_bones
 param=grindable_ingredient_message,You grind the bones to a powder.
 
@@ -29834,6 +29850,8 @@ womanwearoff=3,-11,6
 certlink=cert_sapphire
 cursor1=3,cursor_take
 desc=This looks valuable.
+// 289's ground-spawn respawn time (skill_crafting cut_gems.obj); no 2011 source says otherwise.
+respawnrate=1000
 
 // 1608
 [cert_sapphire]
@@ -30043,6 +30061,8 @@ certtemplate=template_for_cert
 
 // 1623
 [uncut_sapphire]
+// 289's ground-spawn respawn time (skill_crafting uncut_gems.obj); no 2011 source says otherwise.
+respawnrate=500
 cost=25
 model=model_2528
 2dxof=-5
@@ -55764,6 +55784,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are smallish monkey bones.
+category=bones
+param=bone_exp,160
 
 // 3180
 [mm_medium_ninja_monkey_bones]
@@ -55778,6 +55800,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are medium sized monkey bones.
+category=bones
+param=bone_exp,180
 
 // 3181
 [mm_normal_gorilla_monkey_bones]
@@ -55791,6 +55815,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are quite large monkey bones.
+category=bones
+param=bone_exp,180
 
 // 3182
 [mm_bearded_gorilla_monkey_bones]
@@ -55804,6 +55830,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are quite large monkey bones.
+category=bones
+param=bone_exp,200
 
 // 3183
 [mm_normal_monkey_bones]
@@ -55819,6 +55847,8 @@ certlink=cert_mm_normal_monkey_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are small monkey bones.
+category=bones
+param=bone_exp,50
 
 // 3184
 [cert_mm_normal_monkey_bones]
@@ -55838,6 +55868,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are smallish monkey bones. They smell extremely nauseating.
+category=bones
+param=bone_exp,50
 
 // 3186
 [mm_large_zombie_monkey_bones]
@@ -55851,6 +55883,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are large monkey bones. They smell extremely nauseating.
+category=bones
+param=bone_exp,50
 
 // 3187
 [mm_skeleton_bones]
@@ -55866,6 +55900,8 @@ name=Bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=They seem to shake slightly... It might be a good idea to bury them.
+category=bones
+param=bone_exp,30
 
 // 3188
 [tbwt_cleaning_cloth]
@@ -71877,6 +71913,10 @@ cursor1=3,cursor_take
 desc=A weapon from the Abyss.
 wearpos=righthand
 param=param_0,equip_whip
+// 2011's: wiki "Abyssal whip" rev 517432 (2011-05-22), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=slashattack,82
+param=strengthbonus,82
+param=attackrate,4
 
 // 4152
 [cert_abyssal_whip]
@@ -71912,6 +71952,10 @@ cursor1=3,cursor_take
 desc=Simplicity is the best weapon.
 wearpos=righthand
 param=param_0,equip_blunt
+// 2011's: wiki "Granite maul" rev 535204 (2011-05-08), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=crushattack,81
+param=strengthbonus,79
+param=attackrate,7
 
 // 4154
 [cert_granite_maul]
@@ -72004,6 +72048,14 @@ tradeable=no
 desc=A spear with a leaf-shaped point.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Leaf-bladed spear" rev 540409 (2011-05-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,47
+param=slashattack,42
+param=crushattack,36
+param=stabdefence,1
+param=slashdefence,1
+param=strengthbonus,50
+param=attackrate,5
 
 // 4159
 [cert_slayer_leafbladed_spear]
@@ -78710,6 +78762,13 @@ cursor1=3,cursor_take
 desc=A vicious, curved sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Dragon scimitar" rev 529265 (2011-05-17), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,8
+param=slashattack,67
+param=crushattack,-2
+param=slashdefence,1
+param=strengthbonus,66
+param=attackrate,4
 
 // 4588
 [cert_dragon_scimitar]
@@ -80738,6 +80797,14 @@ cursor1=3,cursor_take
 desc=Dharok the Wretched's Greataxe.
 wearpos=righthand
 param=param_0,equip_baxe
+// 2011's: wiki "Dharok's greataxe" rev 528385 (2011-05-13), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,103
+param=crushattack,95
+param=magicattack,-4
+param=rangedefence,-1
+param=strengthbonus,105
+param=attackrate,7
 
 // 4719
 [cert_barrows_dharok_weapon]
@@ -80886,6 +80953,15 @@ cursor1=3,cursor_take
 desc=Guthan The Infested's Warspear.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Guthan's warspear" rev 536054 (2011-05-13), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,75
+param=slashattack,75
+param=crushattack,75
+param=stabdefence,7
+param=slashdefence,7
+param=crushdefence,7
+param=strengthbonus,75
+param=attackrate,5
 
 // 4727
 [cert_barrows_guthan_weapon]
@@ -81305,6 +81381,13 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Torag the Corrupted's twin hammers.
 wearpos=righthand
+// 2011's: wiki "Torag's hammers" rev 558670 (2011-05-13), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,-4
+param=crushattack,85
+param=magicattack,-4
+param=strengthbonus,72
+param=attackrate,5
 
 // 4748
 [cert_barrows_torag_weapon]
@@ -81447,6 +81530,13 @@ cursor1=3,cursor_take
 desc=Verac the Defiled's Flail.
 wearpos=righthand
 param=param_0,equip_spiked
+// 2011's: wiki "Verac's flail" rev 560186 (2011-05-13), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,68
+param=slashattack,-2
+param=crushattack,82
+param=strengthbonus,72
+param=prayerbonus,6
+param=attackrate,5
 
 // 4756
 [cert_barrows_verac_weapon]
@@ -82483,6 +82573,8 @@ certlink=cert_zogre_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=A pile of Zombie Ogre bones.
+category=bones
+param=bone_exp,225
 
 // 4813
 [cert_zogre_bones]
@@ -82818,6 +82910,8 @@ certlink=cert_zogre_ancestral_bones_fayg
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Ancient ogre bones from the ogre burial tomb.
+category=bones
+param=bone_exp,840
 
 // 4831
 [cert_zogre_ancestral_bones_fayg]
@@ -82842,6 +82936,8 @@ certlink=cert_zogre_ancestral_bones_raurg
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Ancient ogre bones from the ogre burial tomb.
+category=bones
+param=bone_exp,960
 
 // 4833
 [cert_zogre_ancestral_bones_raurg]
@@ -82866,6 +82962,8 @@ certlink=cert_zogre_ancestral_bones_ourg
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Ancient ogre bones from the ogre burial tomb.
+category=bones
+param=bone_exp,1400
 
 // 4835
 [cert_zogre_ancestral_bones_ourg]
@@ -83858,6 +83956,14 @@ cursor1=3,cursor_take
 desc=Dharok the Wretched's Greataxe.
 wearpos=righthand
 param=param_0,equip_baxe
+// 2011's: wiki "Dharok's greataxe" rev 528385 (2011-05-13), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,103
+param=crushattack,95
+param=magicattack,-4
+param=rangedefence,-1
+param=strengthbonus,105
+param=attackrate,7
 
 // 4887
 [barrows_dharok_weapon_75]
@@ -84372,6 +84478,15 @@ cursor1=3,cursor_take
 desc=Guthan The Infested's Warspear.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Guthan's warspear" rev 536054 (2011-05-13), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,75
+param=slashattack,75
+param=crushattack,75
+param=stabdefence,7
+param=slashdefence,7
+param=crushdefence,7
+param=strengthbonus,75
+param=attackrate,5
 
 // 4911
 [barrows_guthan_weapon_75]
@@ -85566,6 +85681,13 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Torag the Corrupted's twin hammers.
 wearpos=righthand
+// 2011's: wiki "Torag's hammers" rev 558670 (2011-05-13), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,-4
+param=crushattack,85
+param=magicattack,-4
+param=strengthbonus,72
+param=attackrate,5
 
 // 4959
 [barrows_torag_weapon_75]
@@ -86094,6 +86216,13 @@ cursor1=3,cursor_take
 desc=Verac the Defiled's Flail.
 wearpos=righthand
 param=param_0,equip_spiked
+// 2011's: wiki "Verac's flail" rev 560186 (2011-05-13), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,68
+param=slashattack,-2
+param=crushattack,82
+param=strengthbonus,72
+param=prayerbonus,6
+param=attackrate,5
 
 // 4983
 [barrows_verac_weapon_75]
@@ -109313,6 +109442,14 @@ cursor1=3,cursor_take
 desc=A razor sharp sword of obsidian.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Toktz-xil-ak" rev 558529 (2011-05-15), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,47
+param=slashattack,38
+param=crushattack,-2
+param=stabdefence,2
+param=slashdefence,3
+param=strengthbonus,49
+param=attackrate,4
 
 // 6524
 [tzhaar_spikeshield]
@@ -109369,6 +109506,11 @@ cursor1=3,cursor_take
 desc=A large knife of obsidian.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Toktz-xil-ek" rev 558530 (2011-03-26), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,16
+param=slashattack,48
+param=strengthbonus,39
+param=attackrate,4
 
 // 6526
 [tzhaar_staff]
@@ -109426,6 +109568,12 @@ cursor1=3,cursor_take
 desc=A mace of obsidian.
 wearpos=righthand
 param=param_0,equip_spiked
+// 2011's: wiki "Tzhaar-ket-em" rev 559510 (2011-05-02), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,-4
+param=crushattack,62
+param=strengthbonus,56
+param=attackrate,5
 
 // 6528
 [tzhaar_maul]
@@ -109455,6 +109603,11 @@ cursor1=3,cursor_take
 desc=A maul of obsidian.
 wearpos=righthand
 param=param_0,equip_blunt
+// 2011's: wiki "Tzhaar-ket-om" rev 559511 (2011-05-12), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=crushattack,80
+param=magicattack,-4
+param=strengthbonus,85
+param=attackrate,7
 
 // 6529
 [tzhaar_token]
@@ -110429,6 +110582,16 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A right-hand fighting claw.
 wearpos=righthand
+// 2011's: wiki "White claws" rev 561237 (2011-04-17), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,14
+param=crushattack,-4
+param=stabdefence,4
+param=slashdefence,7
+param=crushdefence,2
+param=strengthbonus,14
+param=prayerbonus,1
+param=attackrate,4
 
 // 6588
 [cert_white_claws]
@@ -110466,6 +110629,14 @@ cursor1=3,cursor_take
 desc=A vicious looking axe.
 wearpos=righthand
 param=param_0,equip_baxe
+// 2011's: wiki "White battleaxe" rev 561223 (2011-04-17), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=stabattack,-2
+param=slashattack,20
+param=crushattack,15
+param=rangedefence,-1
+param=strengthbonus,24
+param=prayerbonus,1
+param=attackrate,6
 
 // 6590
 [cert_white_battleaxe]
@@ -110510,6 +110681,15 @@ cursor1=3,cursor_take
 desc=A vicious white dagger.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "White dagger" rev 561240 (2011-04-17), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,5
+param=crushattack,-4
+param=magicattack,1
+param=magicdefence,1
+param=strengthbonus,7
+param=prayerbonus,1
+param=attackrate,4
 
 // 6592
 [cert_white_dagger]
@@ -110681,6 +110861,18 @@ cursor1=3,cursor_take
 desc=A white halberd.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "White halberd" rev 561266 (2011-04-17), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=stabattack,19
+param=slashattack,25
+param=magicattack,-4
+param=stabdefence,-1
+param=slashdefence,2
+param=crushdefence,3
+param=strengthbonus,20
+param=prayerbonus,1
+param=attackrate,7
+// 2011's: wiki "Halberd" rev 536378 (2011-04-17): "halberds can hit opponents two squares away".
+param=attackrange,2
 
 // 6600
 [cert_white_halberd]
@@ -110719,6 +110911,13 @@ cursor1=3,cursor_take
 desc=A spiky mace.
 wearpos=righthand
 param=param_0,equip_spiked
+// 2011's: wiki "White mace" rev 561284 (2011-04-17), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,8
+param=slashattack,-2
+param=crushattack,16
+param=strengthbonus,13
+param=prayerbonus,3
+param=attackrate,5
 
 // 6602
 [cert_white_mace]
@@ -110806,6 +111005,15 @@ cursor1=3,cursor_take
 desc=A razor sharp sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "White sword" rev 561321 (2011-04-17), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,14
+param=slashattack,10
+param=crushattack,-2
+param=slashdefence,2
+param=crushdefence,1
+param=strengthbonus,12
+param=prayerbonus,1
+param=attackrate,4
 
 // 6606
 [cert_white_sword]
@@ -110841,6 +111049,15 @@ cursor1=3,cursor_take
 desc=A razor sharp longsword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "White longsword" rev 561282 (2011-04-17), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,13
+param=slashattack,18
+param=crushattack,-2
+param=slashdefence,3
+param=crushdefence,2
+param=strengthbonus,16
+param=prayerbonus,1
+param=attackrate,5
 
 // 6608
 [cert_white_longsword]
@@ -110886,6 +111103,15 @@ cursor1=3,cursor_take
 desc=A two handed sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "White 2h sword" rev 561170 (2011-04-19), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,27
+param=crushattack,21
+param=magicattack,-4
+param=rangedefence,-1
+param=strengthbonus,26
+param=prayerbonus,1
+param=attackrate,7
 
 // 6610
 [cert_white_2h_sword]
@@ -110932,6 +111158,14 @@ cursor1=3,cursor_take
 desc=A vicious, curved sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "White scimitar" rev 561307 (2011-03-25), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,4
+param=slashattack,19
+param=crushattack,-2
+param=slashdefence,1
+param=strengthbonus,14
+param=prayerbonus,1
+param=attackrate,4
 
 // 6612
 [cert_white_scimitar]
@@ -110969,6 +111203,14 @@ cursor1=3,cursor_take
 desc=I don't think it's intended for joinery.
 wearpos=righthand
 param=param_0,equip_blunt
+// 2011's: wiki "White warhammer" rev 561329 (2011-04-17), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,-4
+param=crushattack,22
+param=magicattack,-4
+param=strengthbonus,19
+param=prayerbonus,1
+param=attackrate,6
 
 // 6614
 [cert_white_warhammer]
@@ -112830,6 +113072,8 @@ certlink=cert_dagannoth_king_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These would feed a dogfish for months!
+category=bones
+param=bone_exp,1250
 
 // 6730
 [cert_dagannoth_king_bones]
@@ -112962,6 +113206,13 @@ wearpos=righthand
 param=param_0,equip_axe
 param=woodcutting_anim,human_woodcutting_dragon_hatchet
 desc=A very powerful hatchet.
+// 2011's: wiki "Dragon hatchet" rev 529182 (2011-05-15), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,-2
+param=slashattack,38
+param=crushattack,32
+param=slashdefence,1
+param=strengthbonus,42
+param=attackrate,5
 
 // 6740
 [cert_dragon_axe]
@@ -113058,6 +113309,15 @@ tradeable=no
 desc=The magical sword 'Silverlight', enhanced with the blood of Agrith Naar.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Darklight" rev 527782 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,16
+param=crushattack,-2
+param=slashdefence,3
+param=crushdefence,2
+param=magicdefence,2
+param=strengthbonus,13
+param=attackrate,5
 
 // 6747
 [agrith_sigil_mould]
@@ -114298,6 +114558,8 @@ certlink=cert_wyvern_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Bones of a large flying creature.
+category=bones
+param=bone_exp,500
 
 // 6813
 [cert_granite_legs]
@@ -118952,6 +119214,14 @@ cursor1=3,cursor_take
 desc=A two-handed Dragon Sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Dragon 2h sword" rev 528954 (2011-05-14), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,92
+param=crushattack,80
+param=magicattack,-4
+param=rangedefence,-1
+param=strengthbonus,93
+param=attackrate,7
 
 // 7159
 [slayer_boots]
@@ -175217,6 +175487,15 @@ tradeable=no
 desc=A mystical-feeling dagger.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Keris" rev 539567 (2011-05-17), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,40
+param=slashattack,20
+param=crushattack,-10
+param=magicattack,2
+param=magicdefence,2
+param=strengthbonus,30
+param=prayerbonus,2
+param=attackrate,4
 
 // 10582
 [contact_keris_p]
@@ -182496,6 +182775,8 @@ icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 tradeable=no
 desc=A Construction bone.
+category=bones
+param=bone_exp,150
 
 // 10977
 [dorgesh_construction_bone_curved]
@@ -182511,6 +182792,8 @@ icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 tradeable=no
 desc=A curved Construction bone.
+category=bones
+param=bone_exp,150
 
 // 10978
 [dorgesh_swamp_weed]
@@ -183547,6 +183830,12 @@ cursor1=3,cursor_take
 desc=A salty sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Brine sabre" rev 523298 (2011-04-17), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,7
+param=slashattack,47
+param=crushattack,-2
+param=strengthbonus,46
+param=attackrate,4
 
 // 11038
 [cert_olaf2_brine_sabre]
@@ -183933,6 +184222,13 @@ cursor1=3,cursor_take
 desc=It has ancient goblin symbols on it.
 wearpos=righthand
 param=param_0,equip_spiked
+// 2011's: wiki "Ancient mace" rev 518880 (2011-05-19), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,-2
+param=crushattack,16
+param=strengthbonus,14
+param=prayerbonus,3
+param=attackrate,5
 
 // 11062
 [slice_follower_obj]
@@ -193560,6 +193856,12 @@ cursor1=3,cursor_take
 desc=A beautiful, heavy sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Armadyl godsword" rev 519689 (2011-05-21), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=slashattack,132
+param=crushattack,80
+param=strengthbonus,132
+param=prayerbonus,8
+param=attackrate,6
 
 // 11695
 [cert_godwars_armadyl_completed_godsword]
@@ -193596,6 +193898,12 @@ cursor1=3,cursor_take
 desc=A brutally heavy sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Bandos godsword" rev 520630 (2011-05-21), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=slashattack,132
+param=crushattack,80
+param=strengthbonus,132
+param=prayerbonus,8
+param=attackrate,6
 
 // 11697
 [cert_godwars_bandos_completed_godsword]
@@ -193632,6 +193940,12 @@ cursor1=3,cursor_take
 desc=A gracious, heavy sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Saradomin godsword" rev 552281 (2011-05-10), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=slashattack,132
+param=crushattack,80
+param=strengthbonus,132
+param=prayerbonus,8
+param=attackrate,6
 
 // 11699
 [cert_godwars_saradomin_completed_godsword]
@@ -193668,6 +193982,12 @@ cursor1=3,cursor_take
 desc=A terrifying, heavy sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Zamorak godsword" rev 562658 (2011-05-21), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=slashattack,132
+param=crushattack,80
+param=strengthbonus,132
+param=prayerbonus,8
+param=attackrate,6
 
 // 11701
 [cert_godwars_zamorak_completed_godsword]
@@ -193846,6 +194166,17 @@ cursor1=3,cursor_take
 desc=A versatile spear wielded by agents of chaos.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Zamorakian spear" rev 562728 (2011-05-11), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,85
+param=slashattack,65
+param=crushattack,65
+param=stabdefence,13
+param=slashdefence,13
+param=crushdefence,12
+param=rangedefence,13
+param=strengthbonus,75
+param=prayerbonus,2
+param=attackrate,4
 
 // 11717
 [cert_godwars_zamorak_spear]
@@ -194078,6 +194409,12 @@ cursor1=3,cursor_take
 desc=The incredible blade of an Icyene.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Saradomin sword" rev 552321 (2011-05-15), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=slashattack,82
+param=crushattack,60
+param=strengthbonus,82
+param=prayerbonus,2
+param=attackrate,4
 
 // 11731
 [cert_godwars_saradomin_sword]
@@ -218360,6 +218697,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13118
 [myq4_flail_of_ivandis_inv_29]
@@ -218391,6 +218739,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13119
 [myq4_flail_of_ivandis_inv_28]
@@ -218422,6 +218781,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13120
 [myq4_flail_of_ivandis_inv_27]
@@ -218453,6 +218823,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13121
 [myq4_flail_of_ivandis_inv_26]
@@ -218484,6 +218865,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13122
 [myq4_flail_of_ivandis_inv_25]
@@ -218515,6 +218907,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13123
 [myq4_flail_of_ivandis_inv_24]
@@ -218546,6 +218949,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13124
 [myq4_flail_of_ivandis_inv_23]
@@ -218577,6 +218991,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13125
 [myq4_flail_of_ivandis_inv_22]
@@ -218608,6 +219033,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13126
 [myq4_flail_of_ivandis_inv_21]
@@ -218639,6 +219075,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13127
 [myq4_flail_of_ivandis_inv_20]
@@ -218670,6 +219117,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13128
 [myq4_flail_of_ivandis_inv_19]
@@ -218701,6 +219159,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13129
 [myq4_flail_of_ivandis_inv_18]
@@ -218732,6 +219201,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13130
 [myq4_flail_of_ivandis_inv_17]
@@ -218763,6 +219243,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13131
 [myq4_flail_of_ivandis_inv_16]
@@ -218794,6 +219285,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13132
 [myq4_flail_of_ivandis_inv_15]
@@ -218825,6 +219327,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13133
 [myq4_flail_of_ivandis_inv_14]
@@ -218856,6 +219369,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13134
 [myq4_flail_of_ivandis_inv_13]
@@ -218887,6 +219411,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13135
 [myq4_flail_of_ivandis_inv_12]
@@ -218918,6 +219453,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13136
 [myq4_flail_of_ivandis_inv_11]
@@ -218949,6 +219495,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13137
 [myq4_flail_of_ivandis_inv_10]
@@ -218980,6 +219537,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13138
 [myq4_flail_of_ivandis_inv_09]
@@ -219011,6 +219579,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13139
 [myq4_flail_of_ivandis_inv_08]
@@ -219042,6 +219621,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13140
 [myq4_flail_of_ivandis_inv_07]
@@ -219073,6 +219663,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13141
 [myq4_flail_of_ivandis_inv_06]
@@ -219104,6 +219705,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13142
 [myq4_flail_of_ivandis_inv_05]
@@ -219135,6 +219747,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13143
 [myq4_flail_of_ivandis_inv_04]
@@ -219166,6 +219789,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13144
 [myq4_flail_of_ivandis_inv_03]
@@ -219197,6 +219831,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13145
 [myq4_flail_of_ivandis_inv_02]
@@ -219228,6 +219873,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13146
 [myq4_flail_of_ivandis_inv_01]
@@ -219259,6 +219915,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13147
 [myq4_flail_of_ivandis_dust]
@@ -226756,6 +227423,14 @@ tradeable=no
 desc=risk of fire.
 wearpos=righthand
 param=param_0,equip_axe
+// Server params. 2011's wiki (Inferno adze, rev 537911): it cuts as a dragon hatchet, which
+// needs 61 Woodcutting, and mines as a rune pickaxe, which needs 41 Mining (and 92 Firemaking:
+// pickaxe_checker). Its chop is seq 10251 and its mining swing seq 10341, the adze's
+// own seqs in cache 786 (void-634 names them inferno_adze_chop and inferno_adze_swing_medium).
+param=levelrequire,41
+param=mining_rate,2
+param=mining_animation,human_mining_firedup_adze
+param=woodcutting_anim,human_woodcutting_firedup_adze
 
 // 13662
 [firedup_beacon_icon_dummy]
@@ -238763,6 +239438,15 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A set of fighting claws.
 wearpos=righthand
+// 2011's: wiki "Dragon claws" rev 529119 (2011-05-20), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,41
+param=slashattack,57
+param=crushattack,-4
+param=stabdefence,13
+param=slashdefence,26
+param=crushdefence,7
+param=strengthbonus,56
+param=attackrate,4
 
 // 14485
 [cert_luc2_dragon_claws]
@@ -242158,6 +242842,14 @@ cursor1=3,cursor_take
 desc=The favoured weapon of Bandos.
 wearpos=righthand
 param=param_0,equip_spiked
+// 2011's: wiki "Granite mace" rev 535203 (2011-05-05), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,30
+param=slashattack,-2
+param=crushattack,49
+param=magicattack,2
+param=strengthbonus,45
+param=prayerbonus,4
+param=attackrate,5
 
 // 14680
 [cert_chosen_granite_mace]
@@ -244045,6 +244737,8 @@ certlink=cert_ourg_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=The bones of a mighty ourg.
+category=bones
+param=bone_exp,1400
 
 // 14794
 [cert_ourg_bones]
@@ -251386,6 +252080,20 @@ cursor1=3,cursor_take
 desc=Used for mining.
 wearpos=righthand
 param=param_0,equip_baxe
+// 2011's: wiki "Dragon pickaxe" rev 529227 (2011-05-21), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,38
+param=slashattack,-2
+param=crushattack,32
+param=slashdefence,1
+param=strengthbonus,42
+param=attackrate,5
+// Server params, as the other pickaxes have. 2011's wiki (Pickaxe, rev 547123; Dragon pickaxe,
+// rev 529227): Mining 61 to use, the fastest pickaxe. Its rate and the 1 in 6 swing that
+// takes a tick less are void-634's (Mining.kt, mining_delay 3, 2 on a 1 in 6, on rune's 3;
+// here on 289's scale, rune 2). Its swing is seq 12189, void-634's dragon_pickaxe_swing_low.
+param=levelrequire,61
+param=mining_rate,2
+param=mining_animation,human_mining_dragon_pickaxe
 
 // 15260
 [cert_dragon_pickaxe]
@@ -254110,6 +254818,8 @@ icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 tradeable=no
 desc=Bones are for burying.
+category=bones
+param=bone_exp,2000
 
 // 15411
 [cookrange_manual]
@@ -315049,6 +315759,8 @@ certlink=cert_frost_dragon_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Hmm. I doubt a dog would enjoy eating these.
+category=bones
+param=bone_exp,1800
 
 // 18833
 [cert_frost_dragon_bones]
@@ -329317,6 +330029,13 @@ tradeable=no
 desc=The sword of a Void Knight.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Korasi's sword" rev 539905 (2011-05-22), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,60
+param=slashattack,70
+param=crushattack,-2
+param=slashdefence,1
+param=strengthbonus,70
+param=attackrate,4
 
 // 19781
 [vkq3_black_platebody]
@@ -329427,6 +330146,13 @@ tradeable=no
 desc=The sword of a Void Knight.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Korasi's sword" rev 539905 (2011-05-22), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,60
+param=slashattack,70
+param=crushattack,-2
+param=slashdefence,1
+param=strengthbonus,70
+param=attackrate,4
 
 // 19785
 [vkq3_reward_torso_black]
