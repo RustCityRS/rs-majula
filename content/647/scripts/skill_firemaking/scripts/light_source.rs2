@@ -1,13 +1,84 @@
 // Ported from Jordan's rev-225: skill_firemaking\scripts\light_source.rs2
 
+// 2011's light sources light with a tinderbox (2011 wiki, Light sources, rev 540721,
+// 2011-05-17: "Light source items all need a tinderbox to be lit") and need a Firemaking
+// level to light, with no experience (Firemaking, rev 532321: "No experience is received
+// when lighting a lantern"). The level is cache 786's: param_770 names the skill and
+// param_771 the level on the oil lamp (12), the candle, black candle and candle lantern
+// (4), oil lantern (26), bullseye lantern (49), mining helmet (65) and bug lantern (33).
+// The torches and candles have none (level 1, Firemaking rev 532321). The sapphire and
+// emerald lanterns have none in the cache; the wiki gives 49 for both (Firemaking, rev
+// 532321, Light sources rev 540721). Which unlit item makes which lit one is the item's
+// `product` param, and an extinguished one goes back the way it came.
 [label,ignite_light_source](obj $unlit_source)
 def_namedobj $product = oc_param($unlit_source, product);
 if($product = cert_torch_lit & inzone(0_43_51_8_7, 1_43_51_52_63, coord) = true) {
     mes("Your tinderbox is damp from the sea crossing. It won't light here.");
     return;
 }
+def_int $level = oc_param($unlit_source, param_771);
+switch_obj($unlit_source) {
+    case tog_sapphire_lantern_unlit, bullseye_lantern_unlit_lunar_quest : $level = 49;
+}
+// No source for this line: the logs' "You need a Firemaking level of N to burn X." with
+// the verb of this action.
+if (stat(firemaking) < $level) {
+    mes("You need a Firemaking level of <tostring($level)> to light the <~light_source_name($unlit_source)>.");
+    return;
+}
 inv_del(inv, $unlit_source, 1);
 inv_add(inv, $product, 1);
 if($product ! lit_black_candle & $product ! lit_candle) {
-    mes("You light the <lowercase(oc_name($product))>.");
+    mes("You light the <~light_source_name($unlit_source)>.");
 }
+
+// 289's candle line, for every light source that has an Extinguish option in cache 786
+// (the iop on each lit item). The wording for the others has no source.
+[label,extinguish_light_source](obj $lit_source)
+def_namedobj $unlit = ~unlit_light_source($lit_source);
+inv_del(inv, $lit_source, 1);
+inv_add(inv, $unlit, 1);
+mes("You extinguish the <~light_source_name($unlit)>.");
+
+[opheld1,lit_candle] @extinguish_light_source(last_item);
+[opheld1,lit_black_candle] @extinguish_light_source(last_item);
+[opheld1,torch_lit] @extinguish_light_source(last_item);
+[opheld2,candle_lantern_lit] @extinguish_light_source(last_item);
+[opheld2,candle_lantern_black_lit] @extinguish_light_source(last_item);
+[opheld2,oil_lamp_lit] @extinguish_light_source(last_item);
+[opheld2,oil_lantern_lit] @extinguish_light_source(last_item);
+[opheld2,bullseye_lantern_lit] @extinguish_light_source(last_item);
+[opheld1,tog_sapphire_lantern_lit] @extinguish_light_source(last_item);
+[opheld3,bullseye_lantern_lit_lunar_quest] @extinguish_light_source(last_item);
+[opheld3,cave_goblin_mining_helmet_lit] @extinguish_light_source(last_item);
+[opheld3,slayer_buglan_on] @extinguish_light_source(last_item);
+
+[proc,unlit_light_source](obj $lit)(namedobj)
+switch_obj($lit) {
+    case lit_candle : return(unlit_candle);
+    case lit_black_candle : return(unlit_black_candle);
+    case torch_lit : return(torch_unlit);
+    case candle_lantern_lit : return(candle_lantern_unlit);
+    case candle_lantern_black_lit : return(candle_lantern_black_unlit);
+    case oil_lamp_lit : return(oil_lamp_unlit);
+    case oil_lantern_lit : return(oil_lantern_unlit);
+    case bullseye_lantern_lit : return(bullseye_lantern_unlit);
+    case tog_sapphire_lantern_lit : return(tog_sapphire_lantern_unlit);
+    case bullseye_lantern_lit_lunar_quest : return(bullseye_lantern_unlit_lunar_quest);
+    case cave_goblin_mining_helmet_lit : return(cave_goblin_mining_helmet_unlit);
+    case slayer_buglan_on : return(slayer_buglan_off);
+}
+return(null);
+
+// The item's name without lit or unlit, as 289 says it ("You light the torch.").
+[proc,light_source_name](obj $source)(string)
+switch_obj($source) {
+    case torch_lit, torch_unlit : return("torch");
+    case lit_candle, unlit_candle : return("candle");
+    case lit_black_candle, unlit_black_candle : return("black candle");
+    case slayer_buglan_on, slayer_buglan_off : return("bug lantern");
+    case candle_lantern_black_lit, candle_lantern_black_unlit : return("black candle lantern");
+    case tog_sapphire_lantern_lit, tog_sapphire_lantern_unlit : return("sapphire lantern");
+    case bullseye_lantern_lit_lunar_quest, bullseye_lantern_unlit_lunar_quest : return("emerald lantern");
+}
+return(lowercase(oc_name($source)));
