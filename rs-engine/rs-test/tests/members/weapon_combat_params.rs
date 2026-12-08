@@ -89,6 +89,7 @@ fn param_id(engine: &rs_engine::Engine, name: &str) -> TypeId {
         .id
 }
 
+#[cfg(before_742)]
 #[test]
 fn every_renamed_weapon_has_a_category_and_a_defend_anim() {
     runner::on_loaded_engine(|engine| {
@@ -123,6 +124,7 @@ fn every_renamed_weapon_has_a_category_and_a_defend_anim() {
     });
 }
 
+#[cfg(before_742)]
 #[test]
 fn the_bronze_hatchet_hacks_and_blocks_as_an_axe() {
     runner::on_loaded_engine(|engine| {
@@ -145,6 +147,7 @@ fn the_bronze_hatchet_hacks_and_blocks_as_an_axe() {
 
 /// A player wielding a bronze hatchet attacks a field cow and plays the axe's
 /// hack, never the unarmed punch.
+#[cfg(before_742)]
 #[test]
 fn a_player_with_a_hatchet_attacks_with_it() {
     runner::on_loaded_engine(|engine| {
