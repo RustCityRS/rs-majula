@@ -103,7 +103,7 @@ switch_int (~p_choice2("Not really.", 1, "Yes, very.", 2)) {
 
 [label,captain_rovin_aris_said_so]
 ~chatplayer("<p,neutral>Gypsy Aris said I was destined to kill the demon.");
-~chatnpc("<p,angry>A fortune-teller? Destiny? I don't believe in that stuff. I got where I am today by hard work, not by destiny! Why should I care what that mad old fortune-teller says?");
+~chatnpc("<p,angry>A gypsy? Destiny? I don't believe in that stuff. I got where I am today by hard work, not by destiny. Why should I care what that mad old gypsy says?");
 switch_int (~p_choice2("Otherwise, the demon will destroy the city.", 1, "Sir Prysin said you would give me the key.", 2)) {
     case 1 : @captain_rovin_destroy_city;
     case 2 : @captain_rovin_prysin_said_so;
