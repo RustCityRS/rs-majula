@@ -859,6 +859,10 @@ fn set_up(engine: &mut Engine, client: &mut HarnessClient, nid: u16, at: Tile, f
         let sheep = &mut engine.get_npc_mut(nid).unwrap().npc;
         sheep.interaction.target_op = Some(NpcMode::None as u8);
         sheep.pathing.clear_waypoints();
+        // And held there, as a prod holds it (^sheepherder_sheep_hold): its ai_timer would
+        // otherwise set it wandering home again within 10 to 30 ticks of the last Baa.
+        sheep.timer_interval = Some(300);
+        sheep.timer_clock = 0;
     });
     settle(engine, client, 3);
     tele(engine, client, from);
