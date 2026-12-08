@@ -485,7 +485,7 @@ fn to_the_cafe(engine: &mut Engine, client: &mut HarnessClient) -> talk::Convers
 #[cfg(rev = "647")]
 #[test]
 fn the_sandwich_lady_takes_a_player_to_her_cafe_and_the_food_she_offered_brings_a_gift() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "peckish");
         let arrival = to_the_cafe(engine, &mut client);
         assert!(
@@ -551,7 +551,7 @@ fn the_sandwich_lady_takes_a_player_to_her_cafe_and_the_food_she_offered_brings_
 #[cfg(rev = "647")]
 #[test]
 fn another_food_from_the_sandwich_lady_s_tray_sends_the_player_away_with_nothing() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "picky");
         to_the_cafe(engine, &mut client);
         let (_, wrong) = sandwich_slots(engine, client.pid);
@@ -572,7 +572,7 @@ fn another_food_from_the_sandwich_lady_s_tray_sends_the_player_away_with_nothing
 #[cfg(rev = "647")]
 #[test]
 fn a_converted_frog_token_opens_as_a_gift_too() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "frogkeeper");
         let token = obj(engine, "macro_frog_token");
         let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
