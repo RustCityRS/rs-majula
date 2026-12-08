@@ -23,6 +23,14 @@ switch_obj (last_useitem)
             return;
         }
         @craft_spinning(last_useitem);
+    // Members' spinning (2011 wiki, Crafting rev 526889): sinew, tree roots, magic roots and
+    // yak hair, on any wheel that takes flax.
+    case xbows_sinew, oak_roots, willow_roots, maple_roots, yew_roots, magic_roots, yak_hair :
+        if (map_members = ^false) {
+            mes(^mes_members_feature);
+            return;
+        }
+        @craft_spinning(last_useitem);
     case viking_golden_fleece : // this still delays after other objs were changed to use weakqueue, also not weakqueueable until after 2007
         if (map_members = ^false) {
             mes(^mes_members_feature);
@@ -51,25 +59,65 @@ if(loc_type = viking_spinningwheel) {
         return;
     }
 }
-def_int $amt = 0;
 def_int _$count = 0; // 289's, never read
-def_obj $obj;
 
 // https://web.archive.org/web/20050525015428/http://runers2.fc2web.com/Lumbridge.htm
-// While Fred's job is on, black wool comes between them (void-634's
-// SpinningWheel fibres, black_wool offered only then).
+// What would you like to spin? (Make-X, skillmulti2010): all six entries are offered whatever
+// the player carries (Vqz6CMU9UPQ, 2010-12-24, @100: Make-X with six entries for a backpack of
+// flax only; E0VS9SdFhEA, 2010-04-10, @111: the same six in the old window). Each shows its
+// product, with the fibre in brackets, in the 2010-12 order: Ball of wool (Wool), Bow string
+// (Flax), C'bow string (Sinew), C'bow string (Tree roots), Magic string (Magic roots), Rope
+// (Yak hair). The 2010-04 window ordered them differently, so the later one is followed.
+// While Fred's job is on, black wool comes seventh (void-634's SpinningWheel offers it only
+// then); no recording shows where it stood, so it comes after the six that are shown.
+%skill_multi_obj1 = ball_of_wool;
+%skill_multi_obj2 = bow_string;
+%skill_multi_obj3 = xbows_crossbow_string;
+%skill_multi_obj4 = xbows_crossbow_string;
+%skill_multi_obj5 = magic_string;
+%skill_multi_obj6 = rope;
+%skill_multi_obj7 = null;
+%skill_multi_obj8 = null;
+%skill_multi_obj9 = null;
+%skill_multi_obj10 = null;
+%varclient_1651 = "Ball of wool<br>(Wool)";
+%varclient_1652 = "Bow string<br>(Flax)";
+%varclient_1653 = "C'bow string<br>(Sinew)";
+%varclient_1654 = "C'bow string<br>(Tree roots)";
+%varclient_1655 = "Magic string<br>(Magic roots)";
+%varclient_1656 = "Rope<br>(Yak hair)";
 if (~sheep_job_on = true) {
-    $obj, $amt = ~skill_make("What would you like to spin?", ^skill_make_make, 28, wool, black_wool, flax, null, null);
-} else {
-    $obj, $amt = ~skill_multi2_header(
-        "What would you like to spin?",
-        wool, 0, -2, 200, "\\n\\n\\n\\nWool",
-        flax, 0, -3, 200, "\\n\\n\\n\\nFlax"
-    );
+    %skill_multi_obj7 = black_ball_of_wool;
+    %varclient_1799 = "Ball of black wool<br>(Black wool)";
+}
+def_component $choice = ~skill_make_choose("What would you like to spin?", ^skill_make_make, 28);
+def_int $amt = %skill_creation_amount;
+def_obj $obj;
+switch_component ($choice) {
+    case skillmulti2010:a : $obj = wool;
+    case skillmulti2010:b : $obj = flax;
+    case skillmulti2010:c : $obj = xbows_sinew;
+    // "Tree roots" is whichever roots the player carries; no source says which comes first when
+    // several are carried, so the lowest Woodcutting level comes first (oak, willow, maple, yew).
+    case skillmulti2010:d :
+        $obj = oak_roots;
+        if (inv_total(inv, oak_roots) = 0) {
+            if (inv_total(inv, willow_roots) > 0) {
+                $obj = willow_roots;
+            } else if (inv_total(inv, maple_roots) > 0) {
+                $obj = maple_roots;
+            } else if (inv_total(inv, yew_roots) > 0) {
+                $obj = yew_roots;
+            }
+        }
+    case skillmulti2010:e : $obj = magic_roots;
+    case skillmulti2010:f : $obj = yak_hair;
+    case skillmulti2010:g : $obj = black_wool;
+    case default : return;
 }
 def_struct $struct = oc_param($obj, crafting_spinning_struct);
 
-if ($obj = flax & map_members = ^false) {
+if ($obj ! wool & $obj ! black_wool & map_members = ^false) {
     mes(^mes_members_crafting);
     return;
 }
@@ -146,6 +194,9 @@ loc_anim(seq_466);
 sound_synth(spinning, 1, 0);
 inv_del(inv, struct_param($struct, ingredient), 1);
 inv_add(inv, struct_param($struct, product), 1);
-mes(struct_param($struct, productmessage));
+// The members' items have no message (see spinning.struct).
+if (string_length(struct_param($struct, productmessage)) > 0) {
+    mes(struct_param($struct, productmessage));
+}
 ~givexp(crafting, struct_param($struct, productexp));
 p_delay(2);
