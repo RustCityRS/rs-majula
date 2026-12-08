@@ -276,7 +276,7 @@
             </div>
 
             {# methods 2 and 3 are Java plugins, which can't load over https #}
-            <iframe id="gamewin" class="gameframe" src='{{ world.address|replace("https", "http") if method in [2, 3] else world.address }}/rs2.cgi?plugin={{ method }}&world={{ world.id }}&lowmem={{ detail }}' allowfullscreen></iframe>
+            <iframe id="gamewin" class="gameframe" src='{{ world.address|replace("https", "http") if method in [2, 3] else world.address }}/?plugin={{ method }}&world={{ world.id }}&lowmem={{ detail }}' allowfullscreen></iframe>
         </div>
     </center>
 </body>
