@@ -259,6 +259,8 @@ fn the_lamp_advances_the_stat_picked_on_2011_s_lamp() {
 
 /// Troll Stronghold's mysterious lamp (cache 786's `law_reward_lamp`) on the same screen: 10,000
 /// experience in a stat of level 30 or more (the 2011 wiki's Mysterious lamp page).
+#[cfg(before_742)]
+#[cfg(since_647)]
 #[test]
 fn a_mysterious_lamp_gives_10_000_xp_at_level_30() {
     runner::on_loaded_engine(|engine| {
