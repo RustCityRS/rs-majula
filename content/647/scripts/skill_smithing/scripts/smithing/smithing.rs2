@@ -10,7 +10,9 @@
 //
 // 2011's anvil adds crossbow bolts and limbs, nails of every metal, the iron
 // spit, the bullseye lantern frame, the mithril grapple tip and pickaxes,
-// which 289 does not make; their slots stay hidden until they are ported.
+// which 289 does not make. The bolts, limbs and the nails of every metal are
+// here (blurite's wait for blurite bars, which nothing smelts); the others'
+// slots stay hidden until they are ported.
 
 // 2011's buttons, Make All, X, 5 and 1 under each slot, where 289 had Make 1,
 // 5 and 10 on each inv column (inv_button1-3).
@@ -135,6 +137,17 @@
 [if_button,smithing_new:smith_platebody_5] @smithing_anvil_button(smithing_new:smith_platebody_pic, 5);
 [if_button,smithing_new:smith_platebody_1] @smithing_anvil_button(smithing_new:smith_platebody_pic, 1);
 
+// Crossbow bolts (unfinished)
+[if_button,smithing_new:smith_bolts_all] @smithing_anvil_button(smithing_new:smith_bolts_pic, ^smithing_make_all);
+[if_button,smithing_new:smith_bolts_x] @smithing_anvil_button(smithing_new:smith_bolts_pic, ^smithing_make_x);
+[if_button,smithing_new:smith_bolts_5] @smithing_anvil_button(smithing_new:smith_bolts_pic, 5);
+[if_button,smithing_new:smith_bolts_1] @smithing_anvil_button(smithing_new:smith_bolts_pic, 1);
+// Crossbow limbs
+[if_button,smithing_new:smith_limbs_all] @smithing_anvil_button(smithing_new:smith_limbs_pic, ^smithing_make_all);
+[if_button,smithing_new:smith_limbs_x] @smithing_anvil_button(smithing_new:smith_limbs_pic, ^smithing_make_x);
+[if_button,smithing_new:smith_limbs_5] @smithing_anvil_button(smithing_new:smith_limbs_pic, 5);
+[if_button,smithing_new:smith_limbs_1] @smithing_anvil_button(smithing_new:smith_limbs_pic, 1);
+
 [label,smithing_anvil_button](component $slot, int $count)
 def_dbrow $data = ~smithing_anvil_row(%smithing_bar, $slot);
 if ($data = null) {
@@ -239,19 +252,14 @@ if (inv_total(inv, hammer) < 1) {
 %smithing_bar = $last_item;
 // 289's other_layer was one slot, Bronze wire for bronze and Steel nails for
 // steel: 2011 has a slot for each (wire, com81; nails, com73), and its nails
-// show by default.
+// show by default. Wire is bronze's, studs steel's; nails (2011 wiki, Nails:
+// bronze to rune, 15 to a bar), crossbow bolts and limbs are every bar's.
 if ($last_item = bronze_bar) {
     if_sethide(smithing_new:smith_wire, false);
-    if_sethide(smithing_new:smith_nails, true);
-} else if ($last_item = steel_bar) {
-    if_sethide(smithing_new:smith_studs, false);
-    if_sethide(smithing_new:smith_nails, false);
+} else {
     if_sethide(smithing_new:smith_wire, true);
-}  else {
-    if_sethide(smithing_new:smith_nails, true);
-    if_sethide(smithing_new:smith_wire, true);
-    if_sethide(smithing_new:smith_studs, true);
 }
+if_sethide(smithing_new:smith_nails, false);
 // hide studs button if its not steel
 if ($last_item ! steel_bar) {
     if_sethide(smithing_new:smith_studs, true);
@@ -272,9 +280,10 @@ if (%desertrescue >= ^desertrescue_learned_darts) {
 } else {
     if_sethide(smithing_new:smith_darttip, true);
 }
-// 2011's crossbow bolts and limbs show by default; 289 makes neither.
-if_sethide(smithing_new:smith_bolts, true);
-if_sethide(smithing_new:smith_limbs, true);
+// 2011's crossbow bolts and limbs show by default; 289 makes neither. Every
+// bar here makes both (2011 wiki, Unfinished bolts, Crossbow limbs).
+if_sethide(smithing_new:smith_bolts, false);
+if_sethide(smithing_new:smith_limbs, false);
 // each of the bar's products in its slot
 db_find(smithing:bar, $last_item);
 def_dbrow $data = db_findnext;
@@ -429,3 +438,38 @@ anim(human_smithing, 0);
 // sound_synth(anvil_4, 1, 0);
 weakqueue*(smithing_anvil_item, 1)($data, $count);
 //--------------------------
+
+#testscript
+
+// 2011 wiki (Unfinished bolts, Crossbow limbs, Nails and each product's page): the levels the
+// anvil asks for and what a bar makes. Bolts: ten, Smithing 3, 18, 33, 53, 73, 88. Limbs: a pair,
+// 6, 23, 36, 56, 76, 91. Nails: fifteen, 4, 19, 34, 54, 74, 89 (steel's are the older [nails] row).
+[proc,test_smithing_row](obj $product, obj $bar, int $level, int $amount)
+db_find(smithing:ifproduct, $product);
+def_dbrow $row = db_findnext;
+assert_true($row ! null);
+assert_eq(db_getfield($row, smithing:levelrequired, 0), $level);
+assert_eq(db_getfield($row, smithing:product_amount, 0), $amount);
+def_obj $found_bar = db_getfield($row, smithing:bar, 0);
+assert_true($found_bar = $bar);
+assert_eq(db_getfield($row, smithing:bar_amount, 0), 1);
+
+[label,test_smithing_crossbow_bolts_limbs_and_nails_rows]
+setup_player("test_player")
+~test_smithing_row(xbows_crossbow_bolts_bronze_unfeathered, bronze_bar, 3, 10)
+~test_smithing_row(xbows_crossbow_bolts_iron_unfeathered, iron_bar, 18, 10)
+~test_smithing_row(xbows_crossbow_bolts_steel_unfeathered, steel_bar, 33, 10)
+~test_smithing_row(xbows_crossbow_bolts_mithril_unfeathered, mithril_bar, 53, 10)
+~test_smithing_row(xbows_crossbow_bolts_adamantite_unfeathered, adamantite_bar, 73, 10)
+~test_smithing_row(xbows_crossbow_bolts_runite_unfeathered, runite_bar, 88, 10)
+~test_smithing_row(xbows_crossbow_limbs_bronze, bronze_bar, 6, 1)
+~test_smithing_row(xbows_crossbow_limbs_iron, iron_bar, 23, 1)
+~test_smithing_row(xbows_crossbow_limbs_steel, steel_bar, 36, 1)
+~test_smithing_row(xbows_crossbow_limbs_mithril, mithril_bar, 56, 1)
+~test_smithing_row(xbows_crossbow_limbs_adamantite, adamantite_bar, 76, 1)
+~test_smithing_row(xbows_crossbow_limbs_runite, runite_bar, 91, 1)
+~test_smithing_row(nails_bronze, bronze_bar, 4, 15)
+~test_smithing_row(nails_iron, iron_bar, 19, 15)
+~test_smithing_row(nails_mithril, mithril_bar, 54, 15)
+~test_smithing_row(nails_adamant, adamantite_bar, 74, 15)
+~test_smithing_row(nails_rune, runite_bar, 89, 15)
