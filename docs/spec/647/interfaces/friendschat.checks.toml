@@ -1,12 +1,4 @@
 [[checks]]
-fact = "wiki-lead"
-claim_hash = "4c7bca9247"
-result = "ok"
-detail = "wiki 'Friends Chat' revid 533390, 2011-04-25 (predates build 2011-05-23). The page describes the friends chat interface: 'Friends Chat settings' button (wiki-533390.txt line 17), 'Join/leave a Friends Chat channel' button and channel name/creator display (lines 31-33), rank icons (lines 41-72), kick/ban and toggle-lootshare buttons (lines 86, 103)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "loot_button-op1"
 claim_hash = "cbcf815745"
 result = "ok"
@@ -27,5 +19,13 @@ fact = "joinleave_button_active_layer-op1"
 claim_hash = "49113cfe76"
 result = "ok"
 detail = "wiki 'Friends Chat' revid 533390, 2011-04-25 (predates build 2011-05-23), wiki-533390.txt line 103: 'On 12 April 2011 ... The interface was redesigned so that clan setup and join chat/leave chat buttons were moved to the top-left corner of the interface, the kick/ban user and the toggle-lootshare buttons were placed in the bottom-right corner of the interface and the rank symbols were made smaller.' The claim text is truncated in the input ('bottom-r...'); the visible portion matches line 103 exactly."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-lead"
+claim_hash = "4c7bca9247"
+result = "ok"
+detail = "wiki Friends Chat, revid 533390, dated 2011-04-25, which is before the 2011-05-23 build date, so not source-late. The shown lines (8, 99, 103) describe the Friends Chat feature: the clan chat renamed to friends chat on 4 April 2011 and the interface redesign on 12 April 2011. The claim's only number, revid 533390, matches the source."
 checked = "2026-12-07"
 by = "haiku-5.5"
