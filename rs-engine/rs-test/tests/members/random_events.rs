@@ -847,7 +847,6 @@ fn each_random_event_s_arena_takes_a_player_who_can_walk_there() {
     });
 }
 
-
 #[cfg(rev = "647")]
 use rs_test::talk;
 
