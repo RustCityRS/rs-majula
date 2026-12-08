@@ -35,14 +35,24 @@ pub fn content_dir() -> PathBuf {
 ///
 /// Paths are relative to the workspace root, as they are for the server.
 pub fn load_engine() -> anyhow::Result<Engine> {
-    load_engine_inner(cfg!(debug_assertions), true)
+    load_engine_inner(cfg!(debug_assertions), true, true)
+}
+
+/// [`load_engine`] for a free-to-play world when `members` is false, as World 1 runs
+/// (`--members false`).
+pub fn load_world(members: bool) -> anyhow::Result<Engine> {
+    load_engine_inner(cfg!(debug_assertions), true, members)
 }
 
 pub fn load_engine_cached() -> anyhow::Result<Engine> {
-    load_engine_inner(true, false)
+    load_engine_inner(true, false, true)
 }
 
-fn load_engine_inner(pack_cache: bool, compile_tests: bool) -> anyhow::Result<Engine> {
+fn load_engine_inner(
+    pack_cache: bool,
+    compile_tests: bool,
+    members: bool,
+) -> anyhow::Result<Engine> {
     let content = content_dir();
     let pack = PathBuf::from(rs_pack::PACK_DIR);
 
@@ -82,8 +92,8 @@ fn load_engine_inner(pack_cache: bool, compile_tests: bool) -> anyhow::Result<En
     let (_ether_tx, ether_rx) = mpsc::unbounded_channel();
     let (_db_tx, db_rx) = mpsc::unbounded_channel();
     let (mut engine, _clock) = Engine::new(
-        true, 1, false, login_rx, scripts, cache, cache_ptr, layout, stats_tx, reload_tx, 10, None,
-        ether_rx, None, db_rx,
+        members, 1, false, login_rx, scripts, cache, cache_ptr, layout, stats_tx, reload_tx, 10,
+        None, ether_rx, None, db_rx,
     );
     engine.harness_enable_tests();
     // RS_TEST_SEED starts the engine's random elsewhere, to check a test leans on no one roll.
@@ -101,7 +111,76 @@ fn load_engine_inner(pack_cache: bool, compile_tests: bool) -> anyhow::Result<En
 /// For tests: the working directory moves to the workspace root first, since
 /// the content, pack and cache paths are relative to it, and `f` runs on a
 /// thread with room for the engine's map and player arrays.
-pub fn on_loaded_engine<R: Send + 'static>(f: impl FnOnce(&mut Engine) -> R + Send + 'static) -> R {
+pub fn on_loaded_engine<R: EngineOutput>(f: impl FnOnce(&mut Engine) -> R + Send + 'static) -> R {
+    on_loaded_world(true, f)
+}
+
+/// What a test's engine closure may hand back: a forked test passes it back
+/// to the test as bytes.
+pub trait EngineOutput: Send + 'static {
+    fn encode(&self) -> Vec<u8>;
+    fn decode(bytes: &[u8]) -> Self;
+}
+
+impl EngineOutput for () {
+    fn encode(&self) -> Vec<u8> {
+        Vec::new()
+    }
+
+    fn decode(_: &[u8]) -> Self {}
+}
+
+impl EngineOutput for bool {
+    fn encode(&self) -> Vec<u8> {
+        vec![u8::from(*self)]
+    }
+
+    fn decode(bytes: &[u8]) -> Self {
+        bytes.first() == Some(&1)
+    }
+}
+
+/// How each test gets its world, from `RS_TEST_ENGINE`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum EngineMode {
+    /// One world loaded per test binary and never run; each test runs in a
+    /// forked copy of it, so it starts from the world exactly as loaded, as
+    /// `Fresh` does, without loading it again. The default on unix.
+    Fork,
+    /// A world loaded for each test. The default elsewhere, and the way to run
+    /// a test under a debugger.
+    Fresh,
+    /// One world for the whole binary, each test after the first starting from
+    /// `harness_reset`, which keeps what earlier tests did to npcs and locs.
+    Shared,
+}
+
+fn engine_mode() -> EngineMode {
+    if std::env::var("RS_TEST_SHARED_ENGINE").is_ok_and(|v| !v.is_empty() && v != "0") {
+        return EngineMode::Shared;
+    }
+    match std::env::var("RS_TEST_ENGINE").as_deref() {
+        Ok("fresh") => EngineMode::Fresh,
+        Ok("shared") => EngineMode::Shared,
+        Ok("fork") => EngineMode::Fork,
+        Ok(other) if !other.is_empty() => {
+            panic!("RS_TEST_ENGINE={other}: expected fork, fresh or shared")
+        }
+        _ if cfg!(unix) => EngineMode::Fork,
+        _ => EngineMode::Fresh,
+    }
+}
+
+/// [`on_loaded_engine`] on a members' world, or on a free-to-play one when `members` is false.
+///
+/// The collision map is the process's, so a test binary keeps to one kind of world: a free
+/// world loaded after a members' one in the same process would find the members' areas the
+/// members' world allocated still there. So tests/members/ and tests/free/ are two
+/// binaries, and a suite that runs on both worlds is a module of each.
+pub fn on_loaded_world<R: EngineOutput>(
+    members: bool,
+    f: impl FnOnce(&mut Engine) -> R + Send + 'static,
+) -> R {
     std::env::set_current_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))
         .expect("workspace root");
     // rs-pathfinder's collision map and pathfinder are process statics whose
@@ -129,6 +208,11 @@ pub fn on_loaded_engine<R: Send + 'static>(f: impl FnOnce(&mut Engine) -> R + Se
             false,
         );
     });
+    let mode = engine_mode();
+    #[cfg(unix)]
+    if mode == EngineMode::Fork {
+        return fork::run(members, f);
+    }
     // Those statics are shared by every engine in the process, and the
     // initializing pathfind above does not stop two engines touching them at
     // once: CI still poisoned them with two tests of one binary running
@@ -136,26 +220,22 @@ pub fn on_loaded_engine<R: Send + 'static>(f: impl FnOnce(&mut Engine) -> R + Se
     // lock poisoned; the next one carries on.
     static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
     let _turn = TURN.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-    let shared = std::env::var("RS_TEST_SHARED_ENGINE").is_ok_and(|v| !v.is_empty() && v != "0");
-    if !shared {
+    if mode != EngineMode::Shared {
         return std::thread::Builder::new()
             .stack_size(16 * 1024 * 1024)
             .spawn(move || {
-                let mut engine = load_engine().expect("load engine");
+                let mut engine = load_world(members).expect("load engine");
                 f(&mut engine)
             })
             .expect("spawn engine thread")
             .join()
             .unwrap_or_else(|panic| std::panic::resume_unwind(panic));
     }
-    // RS_TEST_SHARED_ENGINE=1: one engine for the whole test binary, on one
-    // thread, for fast local runs. Loading it is most of a test's time (every
-    // script compiled, every map square and npc), and the binary's tests take
-    // turns anyway. Each test starts from harness_reset, which empties the
-    // world of players and queues but keeps what tests did to npcs and locs
-    // (a damaged cow, a felled oak, an emptied stall, an opened coffin), so a
-    // test that depends on one fails after another test changed it: CI and
-    // the default load a fresh engine per test.
+    // RS_TEST_ENGINE=shared: one engine for the whole test binary, on one
+    // thread. Each test starts from harness_reset, which empties the world of
+    // players and queues but keeps what tests did to npcs and locs (a damaged
+    // cow, a felled oak, an emptied stall, an opened coffin), so a test that
+    // depends on one fails after another test changed it.
     // A world a test left mid-panic, or one the reset itself cannot clear, is
     // not handed on: the next test gets a freshly loaded engine.
     let (done_tx, done_rx) = std::sync::mpsc::channel();
@@ -163,15 +243,15 @@ pub fn on_loaded_engine<R: Send + 'static>(f: impl FnOnce(&mut Engine) -> R + Se
         let reset =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| engine.harness_reset()));
         if reset.is_err() {
-            *engine = load_engine().expect("load engine");
+            *engine = load_world(members).expect("load engine");
         }
         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(engine)));
         if result.is_err() {
-            *engine = load_engine().expect("load engine");
+            *engine = load_world(members).expect("load engine");
         }
         let _ = done_tx.send(result);
     });
-    shared_engine()
+    engine_thread(members)
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner())
         .send(job)
@@ -183,6 +263,17 @@ pub fn on_loaded_engine<R: Send + 'static>(f: impl FnOnce(&mut Engine) -> R + Se
         Ok(Err(panic)) => panic!("{}", panic_message(&*panic)),
         Err(_) => panic!("the shared engine thread stopped"),
     }
+}
+
+/// Takes a test binary's turn lock, which its tests hold because they share
+/// rs-pathfinder's process-static collision map. A forked test has the map of
+/// its own process, so under `RS_TEST_ENGINE=fork` no turn is taken and the
+/// binary's tests run side by side.
+pub fn take_turn(
+    turn: &'static std::sync::Mutex<()>,
+) -> Option<std::sync::MutexGuard<'static, ()>> {
+    (engine_mode() != EngineMode::Fork || cfg!(not(unix)))
+        .then(|| turn.lock().unwrap_or_else(|poisoned| poisoned.into_inner()))
 }
 
 /// A caught panic's message, as `panic!` was given it.
@@ -197,24 +288,170 @@ fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
 type EngineJob = Box<dyn FnOnce(&mut Engine) + Send>;
 
 /// The thread that owns the test binary's engine, started (and the engine
-/// loaded) by the first test that asks for it.
-fn shared_engine() -> &'static std::sync::Mutex<std::sync::mpsc::Sender<EngineJob>> {
-    static SENDER: std::sync::OnceLock<std::sync::Mutex<std::sync::mpsc::Sender<EngineJob>>> =
-        std::sync::OnceLock::new();
-    SENDER.get_or_init(|| {
+/// loaded, a members' world or not as `members` says) by the first test that
+/// asks for it. A binary keeps to one kind of world (see [`on_loaded_world`]).
+fn engine_thread(members: bool) -> &'static std::sync::Mutex<std::sync::mpsc::Sender<EngineJob>> {
+    static SENDER: std::sync::OnceLock<(
+        bool,
+        std::sync::Mutex<std::sync::mpsc::Sender<EngineJob>>,
+    )> = std::sync::OnceLock::new();
+    let (loaded, sender) = SENDER.get_or_init(|| {
         let (tx, rx) = std::sync::mpsc::channel::<EngineJob>();
         std::thread::Builder::new()
-            .name("shared-engine".into())
+            .name("engine".into())
             .stack_size(16 * 1024 * 1024)
             .spawn(move || {
-                let mut engine = load_engine().expect("load engine");
+                let mut engine = load_world(members).expect("load engine");
                 for job in rx {
                     job(&mut engine);
                 }
             })
-            .expect("spawn the shared engine thread");
-        std::sync::Mutex::new(tx)
-    })
+            .expect("spawn the engine thread");
+        (members, std::sync::Mutex::new(tx))
+    });
+    assert_eq!(
+        *loaded, members,
+        "a test binary keeps to one kind of world (members or free); see on_loaded_world"
+    );
+    sender
+}
+
+/// `RS_TEST_ENGINE=fork`: the engine thread holds the world as loaded and runs
+/// no test on it. For each test it forks; the child, a copy-on-write copy of
+/// the process with only the engine thread in it, runs the test on its copy of
+/// the world and exits, and the world the next test is forked from is the one
+/// loaded. Children run side by side, one per test thread.
+#[cfg(unix)]
+mod fork {
+    use super::{EngineJob, EngineOutput, engine_thread, panic_message};
+    use rs_engine::Engine;
+    use std::fs::File;
+    use std::io::{Read, Seek, SeekFrom, Write};
+    use std::os::fd::AsRawFd;
+    use std::sync::atomic::{AtomicU32, Ordering};
+
+    /// A child that ran its test to the end, panic or not, writes this first.
+    const PASSED: u8 = 0;
+    const PANICKED: u8 = 1;
+
+    /// An unlinked file in the temp directory: the child writes to it, and the
+    /// parent reads it once the child has exited.
+    fn scratch() -> File {
+        static NEXT: AtomicU32 = AtomicU32::new(0);
+        let path = std::env::temp_dir().join(format!(
+            "rs-test-{}-{}",
+            std::process::id(),
+            NEXT.fetch_add(1, Ordering::Relaxed)
+        ));
+        let file = File::options()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .open(&path)
+            .expect("create a scratch file for a forked test");
+        let _ = std::fs::remove_file(&path);
+        file
+    }
+
+    pub(super) fn run<R: EngineOutput>(
+        members: bool,
+        f: impl FnOnce(&mut Engine) -> R + Send + 'static,
+    ) -> R {
+        let mut output = scratch();
+        let mut result = scratch();
+        let (child_output, child_result) = (
+            output.try_clone().expect("share the output file"),
+            result.try_clone().expect("share the result file"),
+        );
+        let (pid_tx, pid_rx) = std::sync::mpsc::channel();
+        let job: EngineJob = Box::new(move |engine: &mut Engine| {
+            // Another thread holding stdout or stderr's lock at the fork
+            // would leave it held for good in the child. Take both first.
+            let out = std::io::stdout();
+            let err = std::io::stderr();
+            let out_lock = out.lock();
+            let err_lock = err.lock();
+            let _ = out.lock().flush();
+            // SAFETY: the child runs only this thread's code to its end and
+            // leaves by `_exit`: no other thread's locks are needed but the
+            // two taken above, and no atexit handler or destructor of the
+            // parent's runs twice.
+            let pid = unsafe { libc::fork() };
+            if pid == 0 {
+                drop((out_lock, err_lock));
+                child(engine, f, &child_output, child_result);
+            }
+            drop((out_lock, err_lock));
+            let _ = pid_tx.send(pid);
+        });
+        engine_thread(members)
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .send(job)
+            .expect("the engine thread is running");
+        let pid = pid_rx.recv().expect("the engine thread forked");
+        assert!(pid > 0, "fork: {}", std::io::Error::last_os_error());
+        let mut status = 0;
+        // SAFETY: waits on this test's own child.
+        while unsafe { libc::waitpid(pid, &mut status, 0) } < 0 {
+            let error = std::io::Error::last_os_error();
+            assert_eq!(
+                error.kind(),
+                std::io::ErrorKind::Interrupted,
+                "waitpid: {error}"
+            );
+        }
+        // What the child printed goes through this thread, so the harness
+        // shows it with this test as it shows a test's own output.
+        let mut printed = Vec::new();
+        output.seek(SeekFrom::Start(0)).expect("rewind the output");
+        output.read_to_end(&mut printed).expect("read the output");
+        print!("{}", String::from_utf8_lossy(&printed));
+        let mut bytes = Vec::new();
+        result.seek(SeekFrom::Start(0)).expect("rewind the result");
+        result.read_to_end(&mut bytes).expect("read the result");
+        match bytes.split_first() {
+            Some((&PASSED, rest)) => R::decode(rest),
+            Some((&PANICKED, message)) => panic!("{}", String::from_utf8_lossy(message)),
+            _ if libc::WIFSIGNALED(status) => panic!(
+                "the test's process was killed by signal {}",
+                libc::WTERMSIG(status)
+            ),
+            _ => panic!(
+                "the test's process exited ({}) without a result",
+                libc::WEXITSTATUS(status)
+            ),
+        }
+    }
+
+    fn child<R: EngineOutput>(
+        engine: &mut Engine,
+        f: impl FnOnce(&mut Engine) -> R,
+        output: &File,
+        mut result: File,
+    ) -> ! {
+        // SAFETY: points this process's stdout and stderr at the output file.
+        unsafe {
+            libc::dup2(output.as_raw_fd(), 1);
+            libc::dup2(output.as_raw_fd(), 2);
+        }
+        let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(engine)));
+        let mut bytes = Vec::new();
+        match outcome {
+            Ok(value) => {
+                bytes.push(PASSED);
+                bytes.extend(value.encode());
+            }
+            Err(panic) => {
+                bytes.push(PANICKED);
+                bytes.extend(panic_message(&*panic).into_bytes());
+            }
+        }
+        let _ = result.write_all(&bytes);
+        let _ = std::io::stdout().flush();
+        // SAFETY: leaves without running the parent's exit handlers.
+        unsafe { libc::_exit(0) }
+    }
 }
 
 /// Every test label under `scripts_dir`, sorted, optionally narrowed to
@@ -283,10 +520,17 @@ pub fn run_label(engine: &mut Engine, name: &str) -> TestResult {
     else {
         return fail(format!("label {name} is not in the compiled scripts"));
     };
+    let label = script.id;
     engine.enqueue_world_script(ScriptState::init(script, None, None, None), 0);
 
+    // Until the label itself is off the world queue: content queues world scripts of its
+    // own (an npc's timer that takes a `world_delay`), and those never run dry.
     let mut ticks = 0;
-    while !engine.world_queue.is_empty() {
+    while engine
+        .world_queue
+        .iter()
+        .any(|queued| queued.root_script_id == label)
+    {
         if ticks >= MAX_TICKS {
             return fail(format!("still running after {MAX_TICKS} ticks"));
         }
