@@ -675,6 +675,12 @@ fn a_sheep_is_herded_fed_and_burned() {
             .expect("a sheep with a way to the gate");
         let bones = ["sheepbonesa", "sheepbonesb", "sheepbonesc", "sheepbonesd"][n - 1];
         let nth = ["first", "second", "third", "fourth"][n - 1];
+        // To the flock first: a prod in the tick of a jump across the map, from the login
+        // spot, is lost (the sheep not yet in the player's view), and the sheep, never held,
+        // wanders off its route.
+        let (x, z) = npc_at(engine, nid).expect("the sheep");
+        engine.harness_telejump(client.pid, x, 0, z.wrapping_sub(1));
+        settle(engine, &mut client, 2);
         let mut prods = 0;
         let mut jumped = false;
         let mut farthest = 0;
@@ -859,6 +865,10 @@ fn set_up(engine: &mut Engine, client: &mut HarnessClient, nid: u16, at: Tile, f
         let sheep = &mut engine.get_npc_mut(nid).unwrap().npc;
         sheep.interaction.target_op = Some(NpcMode::None as u8);
         sheep.pathing.clear_waypoints();
+        // And held there, as a prod holds it (^sheepherder_sheep_hold): its ai_timer would
+        // otherwise set it wandering home again within 10 to 30 ticks of the last Baa.
+        sheep.timer_interval = Some(300);
+        sheep.timer_clock = 0;
     });
     settle(engine, client, 3);
     tele(engine, client, from);
