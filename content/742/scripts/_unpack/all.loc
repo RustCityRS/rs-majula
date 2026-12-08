@@ -125086,6 +125086,7 @@ bgsoundvolume=50
 model=8,model_8310
 name=Cooking range
 occlude=no
+category=cooking_oven
 
 // 8751
 [elf_village_counter]
@@ -164603,6 +164604,11 @@ cursor1=cursor_open
 occlude=yes
 unknown170=1156
 desc=The door is closed.
+// Falador's castle and town doors (cache 786's l46_52 and l47_52: 22 shut, 5 open) stand where
+// 289 had its ordinary door pair, 1530 and 1531, on the same tiles and angles (Sir Vyvin's at
+// level 2, 2982,3337, among them). 11715 is this door open: the same models, op1 Close.
+category=door_closed
+param=next_loc_stage,fai_falador_poor_castle_door_open
 
 // 11715
 [fai_falador_poor_castle_door_open]
@@ -164629,6 +164635,8 @@ name=Door
 occlude=yes
 unknown170=1156
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,fai_falador_poor_castle_door
 
 // 11716
 [fai_falador_castledoubledoorl]

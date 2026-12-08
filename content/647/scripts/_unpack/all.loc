@@ -22890,6 +22890,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=The left hand side of the gate.
+// 289's category (areas/area_barbarian_outpost/configs/barbarian_outpost.loc): the gate's
+// script is [oploc1,_outpost_gate].
+category=outpost_gate
 
 // 2116
 [barbariangater]
@@ -22901,6 +22904,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=The right hand side of the gate.
+// 289's category (areas/area_barbarian_outpost/configs/barbarian_outpost.loc): the gate's
+// script is [oploc1,_outpost_gate].
+category=outpost_gate
 
 // 2117
 [scorpionwall]
@@ -25087,7 +25093,7 @@ desc=This tree has been cut down.
 // 2311
 [loc_2311]
 active=yes
-multivar=varplayerbit_5069
+multivar=mining_alkharid_silver_exhausted
 multiloc=0,rocks_37670
 multiloc=1,rocks_37669
 desc=I can jump from this stepping stone.
@@ -112904,6 +112910,7 @@ bgsoundvolume=50
 model=8,model_8310
 name=Cooking range
 occlude=yes
+category=cooking_oven
 
 // 8751
 [elf_village_counter]
@@ -147433,6 +147440,11 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=1156
 desc=The door is closed.
+// Falador's castle and town doors (cache 786's l46_52 and l47_52: 22 shut, 5 open) stand where
+// 289 had its ordinary door pair, 1530 and 1531, on the same tiles and angles (Sir Vyvin's at
+// level 2, 2982,3337, among them). 11715 is this door open: the same models, op1 Close.
+category=door_closed
+param=next_loc_stage,fai_falador_poor_castle_door_open
 
 // 11715
 [fai_falador_poor_castle_door_open]
@@ -147459,6 +147471,8 @@ name=Door
 occlude=yes
 unknown170=1156
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,fai_falador_poor_castle_door
 
 // 11716
 [fai_falador_castledoubledoorl]
@@ -291046,6 +291060,8 @@ name=Door
 occlude=yes
 unknown170=948
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,door_24376
 
 // 24376
 [door_24376]
@@ -291073,6 +291089,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=948
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,door_24375
 
 // 24377
 [fai_varrock_door_open_taller]
@@ -291100,6 +291118,8 @@ name=Door
 occlude=yes
 unknown170=1111
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,door_24378
 
 // 24378
 [door_24378]
@@ -291128,6 +291148,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=1111
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,fai_varrock_door_open_taller
 
 // 24379
 [door_24379]
@@ -311328,6 +311350,9 @@ model=1,model_27342
 name=Odd-looking wall
 cursor1=1,cursor_open
 occlude=no
+// 289's category and open form, which the wall's script opens it by.
+category=double_door_open_and_close_right
+param=next_loc_stage,elemental_workshop_oddwall_r_open
 
 // 26115
 [elemental_workshop_oddwall_l]
@@ -311339,6 +311364,9 @@ model=1,model_27334
 name=Odd-looking wall
 cursor1=1,cursor_open
 occlude=no
+// 289's category and open form, which the wall's script opens it by.
+category=double_door_open_and_close_left
+param=next_loc_stage,elemental_workshop_oddwall_l_open
 
 // 26116
 [elemental_workshop_oddwall_r_open]
