@@ -12,8 +12,8 @@ rs-test has two test binaries, one per kind of world: `tests/members/` (a member
 `main.rs`. The world loads once per binary. Each case then runs in its own fork of that loaded
 engine, so cases never see each other's changes, and they run in parallel.
 
-1. **Add the suite.** A new file goes in `tests/members/` with `mod <area>;` in
-   `tests/members/main.rs`. A suite that runs on a free world as well is also a module of
+1. **Add the suite.** A new file goes in `tests/members/`, and that is all: rs-test's
+   `build.rs` declares every file there as a module of the `members` binary. A suite that runs on a free world as well is also a module of
    `tests/free/main.rs` (a `#[path]` module, like `random_events`), and passes `crate::MEMBERS`
    to `runner::on_loaded_world`.
 2. **Take turns.** Each case starts with `let _turn = runner::take_turn(&TURN);`. It only locks
