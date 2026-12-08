@@ -501,6 +501,14 @@ struct Args {
         help = "Client lobby number. The lobby listens on 40000 plus this number")]
     lobby_id: u16,
     #[cfg(since_647)]
+    #[arg(
+        long,
+        env = "RS_LOBBY_HTTP",
+        default_value = "127.0.0.1:8380",
+        help = "The lobby's HTTP listener, where this world forwards the web client's /lobby WebSocket"
+    )]
+    lobby_http: String,
+    #[cfg(since_647)]
     #[arg(long, env = "RS_DIRECT_WORLD_LOGIN", default_value_t = cfg!(debug_assertions), action = ArgAction::Set,
         help = "Permit a fresh world login without a lobby visit")]
     direct_world_login: bool,
@@ -806,6 +814,20 @@ fn public_host(host: &str) -> Result<String, String> {
     }
 }
 
+/// Where the lobby's links open: `--site-origin`, checked as a world checks
+/// it, with the same warning when it can't be used.
+#[cfg(since_647)]
+fn lobby_site_origin(origins: Option<&str>) -> Option<String> {
+    let origins = origins?;
+    let origin = rs_engine::link_origin(origins);
+    if origin.is_none() {
+        warn!(
+            "--site-origin {origins:?}: lobby links need an http or https origin of at most 200 characters, so they open nothing"
+        );
+    }
+    origin
+}
+
 #[cfg(since_647)]
 async fn serve_lobby(args: Args, secrets: Secrets) -> Result<()> {
     let tcp = 40000 + args.lobby_id;
@@ -842,6 +864,7 @@ async fn serve_lobby(args: Args, secrets: Secrets) -> Result<()> {
             block_multilog: args.block_multilog,
             max_playing_per_ip: args.max_playing_per_ip,
             passwords: Arc::new(Passwords::new(&secrets.pepper)),
+            site_origin: lobby_site_origin(args.site_origin.as_deref()),
         },
         db,
         assets,
@@ -1250,6 +1273,7 @@ async fn bootstrap(
                 world,
                 &args.lobby_address,
                 args.lobby_id,
+                args.members,
             )
             .into(),
         ),
@@ -1291,7 +1315,7 @@ async fn bootstrap(
     drop(jaggrab_guard);
 
     info!("Accepting HTTP connections on: {}:{}", host, http);
-    #[cfg(before_647)]
+    #[cfg(not(rev = "742"))]
     info!("Webclient available at: http://localhost:{}/rs2.cgi", http);
     #[cfg(before_530)]
     if !cache.static_assets.contains_key("/mapview.js") {
@@ -1311,6 +1335,8 @@ async fn bootstrap(
         "Client config available at: http://localhost:{}/jav_config.ws",
         http
     );
+    #[cfg(since_647)]
+    let _ = http::LOBBY_HTTP.set(args.lobby_http.clone());
     spawn(http::serve(
         host.to_string(),
         http,
