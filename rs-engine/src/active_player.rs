@@ -415,6 +415,9 @@ pub struct ActivePlayer {
     pub remote_ip: Option<IpAddr>,
     pub muted_until: Option<Instant>,
     pub unread_messages: u16,
+    /// The account's email status at login (the lobby's 0-4), sent as varclient 1324.
+    #[cfg(since_647)]
+    pub email_status: u8,
     #[cfg(since_530)]
     pub last_login_ip: Option<Ipv4Addr>,
     pub last_report: Option<u32>,
@@ -563,6 +566,8 @@ impl ActivePlayer {
             remote_ip: None,
             muted_until: None,
             unread_messages: 0,
+            #[cfg(since_647)]
+            email_status: 0,
             #[cfg(since_530)]
             last_login_ip: None,
             last_report: None,
@@ -2502,6 +2507,18 @@ impl ActivePlayer {
         });
     }
 
+    /// Rev-647: tells the client the account's email status (the lobby's 0-4)
+    /// in the varc 2011's bank reads. The client shows 78 free slots (516 for
+    /// members) when it is above 2 (registered, or no longer registered), else 68
+    /// (506): cache 786 procs `bank_v2_get_size` and `script3287`. The bank's
+    /// scripts read the same varc back from the player.
+    #[cfg(since_647)]
+    fn send_email_status(&mut self) {
+        if let Some(id) = engine().layout.email_status {
+            self.varc_transmit(id, i32::from(self.email_status));
+        }
+    }
+
     /// Rev-647: transmits a client variable, picking the small or large
     /// packet by value range (a signed byte on 647, an unsigned one on 530).
     /// The value is mirrored on the player so server-side consumers
@@ -3986,6 +4003,29 @@ impl ActivePlayer {
         true
     }
 
+    /// Adds experience a stat was just paid to the XP counter orb (varp `xp_counter`).
+    ///
+    /// The counter holds tenths of xp, as the engine's stat xp does, and the client shows it
+    /// divided by ten (clientscript 517), so the amount is added as it is. It stops at the
+    /// largest int, past which the orb reads "Lots!". A cache with no such varp has no
+    /// counter, and nothing is counted.
+    #[cfg(since_647)]
+    pub fn count_xp(&mut self, xp: i32) {
+        if xp <= 0 {
+            return;
+        }
+        let Some(varp) = engine().varps().get_by_debugname("xp_counter") else {
+            return;
+        };
+        let id = varp.id.g2();
+        let counted = self.player.vars.get(id).as_int().saturating_add(xp);
+        self.set_varp(
+            id,
+            VarValue::from_int(varp.var_type, counted),
+            varp.transmit,
+        );
+    }
+
     /// Reads a varpbit: its bit range out of the base varp.
     #[cfg(since_254)]
     pub fn varpbit(&self, varpbit: &VarpBitType) -> i32 {
@@ -4511,6 +4551,8 @@ impl EnginePlayer for ActivePlayer {
         self.update_pid(self.player.uid.pid());
         self.reset_client_varcache();
         self.sync_varps();
+        #[cfg(since_647)]
+        self.send_email_status();
         for i in 0..self.player.stats.len() {
             self.update_stat(i);
         }
@@ -4558,6 +4600,8 @@ impl EnginePlayer for ActivePlayer {
     fn on_reconnect(&mut self) -> Result<(), ScriptError> {
         self.reset_client_varcache();
         self.sync_varps();
+        #[cfg(since_647)]
+        self.send_email_status();
         #[cfg(since_647)]
         {
             self.player.client_move_speed = None;
