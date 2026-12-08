@@ -158,7 +158,7 @@ switch_int (~p_choice3("Can you give me your key?", 1, "Where can I find Captain
 ~chatnpc("<p,neutral>Ok, goodbye.");
 
 [label,sir_prysin_key_progress]
-~chatnpc("<p,neutral>So how are you doing with getting the keys?");
+~chatnpc("<p,neutral>So, how are you doing with getting the keys?");
 def_boolean $rovin = false;
 def_boolean $prysin = false;
 def_boolean $traiborn = false;
@@ -203,7 +203,7 @@ switch_int (~p_choice2("Can you remind me where all the keys were again?", 1, "I
 // the sword out and hands it over.
 [label,sir_prysin_give_silverlight]
 ~chatplayer("<p,neutral>I've got all three keys!");
-~chatnpc("<p,neutral>Excellent! Now I can give you Silverlight.");
+~chatnpc("<p,neutral>Excellent! Give them here and I'll get Silverlight for you");
 inv_del(inv, silverlight_key_1, 1);
 inv_del(inv, silverlight_key_2, 1);
 inv_del(inv, silverlight_key_3, 1);
@@ -240,6 +240,6 @@ p_delay(0);
 inv_add(inv, silverlight, 1);
 anim(seq_12625, 0); // void-634: silverlight_showoff
 spotanim_pl(spotanim_778, 0, 0); // void-634: silverlight_sparkle
-~objbox(silverlight, "Sir Prysin hands you a very shiny sword.", 250, 0, 0);
-~chatnpc("<p,neutral>That sword belonged to my great-grandfather. Make sure you treat it with respect!");
-~chatnpc("<p,neutral>Now go kill that demon!");
+~objbox(silverlight, "Sir Prysin hands you a shiny sword.", 250, 0, 0);
+~chatnpc("<p,neutral>That sword belonged to my great-grandfather. Make sure you treat it with respect.");
+~chatnpc("<p,neutral>Now, go kill that demon!");
