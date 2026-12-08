@@ -1,5 +1,7 @@
 use crate::core::Engine;
 use rs_entity::lifetime::EntityLifeTime;
+use rs_inv::Inventory;
+use rs_pack::cache::inv::InvType;
 
 /// Default restock interval (in ticks) for inventory slots that have
 /// `allstock` enabled but no per-slot rate configured.
@@ -187,7 +189,11 @@ impl Engine {
         }
     }
 
-    /// Ticks shared (world) inventory restock timers.
+    /// Ticks inventory restock timers: the world's shared inventories, and
+    /// each logged-in player's own copy of an inventory that restocks. From
+    /// 2 September 2009 shops are personalised (2011 wiki "Shop" rev 553252:
+    /// "Every store's stock is unique to each player"), so 647's shops are
+    /// `scope=temp` and their stock refills per player.
     ///
     /// For each restockable inventory, checks each slot against its base
     /// stock count. When the tick aligns with the slot's configured
@@ -202,61 +208,79 @@ impl Engine {
     /// removal path keeps a stock item in its slot at count 0 (see `Inventory`),
     /// so the increment branch above restocks it back over time.
     ///
+    /// A player's restocked inventory is marked dirty after `reset_players`
+    /// has cleared it, so the change goes out with the next tick, as a shared
+    /// inventory's does.
+    ///
     /// # Side Effects
     ///
-    /// * Modifies item counts in shared inventories.
+    /// * Modifies item counts in shared inventories and players' inventories.
     fn restock_invs(&mut self) {
         let tick = self.clock;
         let cache = self.cache;
         for (&inv_id, inv) in &mut self.invs {
-            let inv_type = match cache.invs.get_by_id(inv_id) {
-                Some(t) => t,
-                None => continue,
-            };
-            if !inv_type.restock {
-                continue;
+            if let Some(inv_type) = cache.invs.get_by_id(inv_id) {
+                restock_inv(inv_type, inv, tick);
             }
-            let (Some(stockcount), Some(stockrate)) = (&inv_type.stockcount, &inv_type.stockrate)
-            else {
+        }
+        let pids = self.player_list.take_pids();
+        for &pid in &pids {
+            let Some(active) = self.player_list.players[pid as usize].as_mut() else {
                 continue;
             };
-            let allstock = inv_type.allstock;
-
-            // No slot can change unless some configured rate (or the default
-            // allstock rate) divides the current tick; skip the slot loop on
-            // the vast majority of ticks.
-            let allstock_due = allstock && tick.is_multiple_of(INV_STOCKRATE);
-            if !allstock_due
-                && !stockrate
-                    .iter()
-                    .any(|&rate| rate > 0 && tick.is_multiple_of(rate as u32))
-            {
-                continue;
-            }
-
-            for index in 0..inv.capacity {
-                let Some(item) = inv.get(index as u16).copied() else {
-                    continue;
-                };
-                let base_count = stockcount.get(index).copied().unwrap_or(0) as u32;
-                let rate = stockrate.get(index).copied().unwrap_or(0);
-
-                // Item stock is under min -> restock one unit toward base.
-                if item.num < base_count && rate > 0 && tick.is_multiple_of(rate as u32) {
-                    inv.set(index as u16, item.obj, item.num + 1);
-                    continue;
-                }
-
-                // Item stock is over min -> destock one unit toward base.
-                if item.num > base_count && rate > 0 && tick.is_multiple_of(rate as u32) {
-                    inv.remove(index as u16, 1);
-                    continue;
-                }
-
-                if allstock && base_count == 0 && tick.is_multiple_of(INV_STOCKRATE) {
-                    inv.remove(index as u16, 1);
+            for (&inv_id, inv) in &mut active.player.invs {
+                if let Some(inv_type) = cache.invs.get_by_id(inv_id) {
+                    restock_inv(inv_type, inv, tick);
                 }
             }
+        }
+        self.player_list.put_pids(pids);
+    }
+}
+
+/// One restock tick of `inv`, by its type's base stock and rates.
+fn restock_inv(inv_type: &InvType, inv: &mut Inventory, tick: u32) {
+    if !inv_type.restock {
+        return;
+    }
+    let (Some(stockcount), Some(stockrate)) = (&inv_type.stockcount, &inv_type.stockrate) else {
+        return;
+    };
+    let allstock = inv_type.allstock;
+
+    // No slot can change unless some configured rate (or the default
+    // allstock rate) divides the current tick; skip the slot loop on
+    // the vast majority of ticks.
+    let allstock_due = allstock && tick.is_multiple_of(INV_STOCKRATE);
+    if !allstock_due
+        && !stockrate
+            .iter()
+            .any(|&rate| rate > 0 && tick.is_multiple_of(rate as u32))
+    {
+        return;
+    }
+
+    for index in 0..inv.capacity {
+        let Some(item) = inv.get(index as u16).copied() else {
+            continue;
+        };
+        let base_count = stockcount.get(index).copied().unwrap_or(0) as u32;
+        let rate = stockrate.get(index).copied().unwrap_or(0);
+
+        // Item stock is under min -> restock one unit toward base.
+        if item.num < base_count && rate > 0 && tick.is_multiple_of(rate as u32) {
+            inv.set(index as u16, item.obj, item.num + 1);
+            continue;
+        }
+
+        // Item stock is over min -> destock one unit toward base.
+        if item.num > base_count && rate > 0 && tick.is_multiple_of(rate as u32) {
+            inv.remove(index as u16, 1);
+            continue;
+        }
+
+        if allstock && base_count == 0 && tick.is_multiple_of(INV_STOCKRATE) {
+            inv.remove(index as u16, 1);
         }
     }
 }
