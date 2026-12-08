@@ -856,7 +856,7 @@ fn a_needle_on_cured_yak_hide_makes_a_body_from_two() {
 
 /// 2011 skill guide (cache cs2 skill_advance_guide_entry_crafting, case 12) and the wiki
 /// "Crafting" page (revid 526889, 2011-05-18): a sapphire necklace needs Crafting 22.
-#[cfg(since_647)]
+#[cfg(all(since_647, before_742))]
 #[test]
 fn a_sapphire_necklace_needs_crafting_22() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
