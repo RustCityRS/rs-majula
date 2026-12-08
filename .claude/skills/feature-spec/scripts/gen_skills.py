@@ -410,7 +410,14 @@ def drop_outdated(text):
     return "".join(keep)
 
 
-def wiki_rows(text, skill=""):
+def only_outdated(text):
+    """The sections drop_outdated() removes: quoted in claims so a checker reading the whole page sees why they differ."""
+    kept = drop_outdated(text)
+    parts = re.split(r"(?m)^(?===[^=])", text)
+    return "".join(p for p in parts if p not in kept)
+
+
+def wiki_rows(text, skill="", outdated=False):
     """[(level:int, name:str, xp:str|None)] from the level/name/xp columns of every table.
 
     Strict on purpose (each rule removed facts the verify pass proved wrong):
@@ -423,7 +430,7 @@ def wiki_rows(text, skill=""):
     """
     skill = skill.lower()
     res = []
-    for ti, (header, rows) in enumerate(parse_tables(drop_outdated(text))):
+    for ti, (header, rows) in enumerate(parse_tables(only_outdated(text) if outdated else drop_outdated(text))):
         low = [h.lower().strip() for h in header]
 
         def is_level(h):
@@ -460,8 +467,32 @@ def wiki_rows(text, skill=""):
             xp = r[xi].strip() if xi is not None and xi < len(r) else None
             if xp is not None and not re.fullmatch(r"\d[\d,]*(\.\d+)?", xp):
                 xp = None
+            if re.search(r"\d\s*\+", r[li].split("(")[0]) and not outdated:
+                PLUS.add((name.strip(), int(m.group(1))))  # "70+": the claim keeps the plus
             res.append((int(m.group(1)), name.strip(), xp, ti, " | ".join(h.strip() for h in header)))
     return res
+
+
+PLUS = set()
+OLD = {}  # wiki source id -> [(level, name, xp)] from the sections the page marks out of date
+
+
+def okey(n):
+    k = re.sub(r"\s+", " ", strip_wiki(str(n)).lower()).strip()
+    return re.sub(r"^cut ", "", k)
+
+
+def old_note(name, src, lvl, xp):
+    """'; the page's section marked out of date gives ...' for rows of that section that differ."""
+    alt = sorted({(o[0], o[2]) for o in OLD.get(src, []) if okey(o[1]) == okey(name)} - {(lvl, xp)}, key=str)
+    if not alt:
+        return ""
+    return ("; the page's section marked out of date lists it at " +
+            "; ".join(f"level {a[0]}" + (f", xp {a[1]}" if a[1] else "") for a in alt))
+
+
+def plus_lvl(name, lvl):
+    return f"{lvl}+" if (name, lvl) in PLUS else f"{lvl}"
 
 
 def fetch(title):
@@ -570,6 +601,7 @@ def gen_skill(sk, xp_sites, review, tally):
         for lvl, name, xp, ti, cols in wiki_rows(pg[3], disp):
             wrows.append((lvl, name, xp, src, pg[0], "xp" if "training" in pg[0].lower() else "levels"))
             wtab[len(wrows) - 1] = (cols, cols, pg[1])
+        OLD[src] = [(lvl, name, xp) for lvl, name, xp, ti, cols in wiki_rows(pg[3], disp, outdated=True)]
     # dedupe identical rows from several pages
     # a page reached under two titles (redirects) is read once: see seen_rev above
 
@@ -625,16 +657,24 @@ def gen_skill(sk, xp_sites, review, tally):
         g = mt["guide"]
         if g:
             srcs, status = [cs2], "settled"
-            claim = f"Training method '{mt['name']}': level {g['level']} to use (647 skill guide '{g['title']}'); our config says {ours}."
+            claim = f"Training method '{mt['name']}': level {g['level']} to use (647 skill guide '{g['title']}')."
             if lvl is not None and lvl != g["level"]:
                 notes.append(f"IMPL BUG: config level {lvl} but the 647 skill guide level is {g['level']} ({gpath}:{g['line']})")
         if mt["wiki"]:
             i, r = mt["wiki"]
-            wl = f"wiki '{r[1]}': level {r[0]}" + (f", xp {r[2]}" if r[2] else "")
-            claim += f" {wl}."
+            wl = f"wiki '{r[1]}': level {plus_lvl(r[1], r[0])}" + (f", xp {r[2]}" if r[2] else "")
+            # the same page can list the item again in another table with other numbers: quote them all
+            alt = sorted({(o[0], o[2]) for o in wrows if o is not r and o[3] == r[3] and okey(o[1]) == okey(r[1])}
+                         - {(r[0], r[2])}, key=str)
+            if alt:
+                wl += "; the same page also lists it at " + "; ".join(
+                    f"level {plus_lvl(r[1], a[0])}" + (f", xp {a[1]}" if a[1] else "") for a in alt)
+            wl += old_note(r[1], r[3], r[0], r[2])
             if not g:
                 srcs, status = [r[3]], "single"
+                claim = f"Training method '{mt['name']}': {wl}."
             else:
+                claim += f" {wl}."
                 srcs = srcs + [r[3]]
             if lvl is not None and lvl != r[0] and not g:
                 notes.append(f"IMPL MISMATCH: config level {lvl}, wiki level {r[0]}")
@@ -659,7 +699,7 @@ def gen_skill(sk, xp_sites, review, tally):
                         base_step = o
                         break
             if wxp is not None and mt["xp"] is not None and 0 < abs(mt["xp"] / 10 - wxp) <= tol:
-                claim += f" The config stores xp in tenths ({mt['xp']}), so the wiki's {r[2]} is kept as {mt['xp'] / 10}."
+                notes.append(f"config stores xp in tenths ({mt['xp']}); the wiki's {r[2]} rounds to {mt['xp'] / 10}")
             if base_step is not None:
                 review.append(f"skill:{key}:{mt['name']} | config xp {mt['xp'] / 10} vs wiki xp {r[2]} | {mt['path']}:{mt['line']}; wiki {r[4]} "
                               f"(source {r[3]}) | config equals wiki {r[2]} minus '{base_step[1]}' {base_step[2]}; the wiki does not say {r[2]} is cumulative")
@@ -672,6 +712,8 @@ def gen_skill(sk, xp_sites, review, tally):
         if mt.get("shared_note"):
             notes.append(mt["shared_note"])
         cols = "; ".join(f"{c}={','.join(v)[:60]}" for c, v in list(mt["cols"].items())[:14])
+        if status != "unknown":
+            notes.insert(0, f"ours: {ours}")
         notes.append(f"config row {mt['path']}:{mt['line']}: {cols}")
         if status == "unknown":
             w.fact(f"method-{slug(mt['name'])}", "xp", claim, [], "unknown", impl=f"{mt['path']}:{mt['line']}",
@@ -697,14 +739,14 @@ def gen_skill(sk, xp_sites, review, tally):
     for i, (lvl, name, xp, src, ptitle, sect) in enumerate(wrows):
         gm = gnames.get(norm(name))
         ti, cols = wtab[i][0], wtab[i][1]
-        claim = f"{ptitle}: {name}: level {lvl}" + (f", xp {xp}" if xp else "") + "."
+        claim = f"{ptitle}: {name}: level {plus_lvl(name, lvl)}" + (f", xp {xp}" if xp else "") + old_note(name, src, lvl, xp) + "."
         lv = same[(rkey(name), src, ti)]
         if len(tabs[(rkey(name), src)]) > 1:
             gm = None
-            others = [f"{wrows[j][0]} in the table with columns '{wtab[j][1]}'" for j in range(len(wrows))
+            others = [f"{wrows[j][0]}" + (f", xp {wrows[j][2]}" if wrows[j][2] else "") + f" in the table with columns '{wtab[j][1]}'" for j in range(len(wrows))
                       if wrows[j][3] == src and rkey(wrows[j][1]) == rkey(name) and wtab[j][0] != ti]
             claim = (f"{ptitle}, table with columns '{cols}': {name}: level {lvl}" + (f", xp {xp}" if xp else "")
-                     + f". The page also lists '{name}' at level {'; '.join(others)}.")
+                     + f". The page also lists '{name}' at level {'; '.join(others)}" + old_note(name, src, lvl, xp) + ".")
         if len(lv) > 1:
             gm = None
             if (rkey(name), src, ti) in done_groups:
@@ -814,7 +856,7 @@ def gen_skill(sk, xp_sites, review, tally):
         if key in LINKED:
             gap = f"{disp} training lives in combat/spell scripts (see links); no per-method handler matched '{r[1]}'"
         add(f"ix-wiki-{slug(r[1])[:40]}-{r[0]}", f"wiki:{key}:{slug(r[1])}", f"train {disp} with {r[1]}",
-            f"Wiki: level {r[0]}" + (f", xp {r[2]}" if r[2] else ""), [r[3]], "single",
+            f"Wiki '{r[4]}', row '{r[1]}': level {plus_lvl(r[1], r[0])}" + (f", xp {r[2]}" if r[2] else ""), [r[3]], "single",
             impl_gap=gap, needs="a second 2011 source (recording or the 647 cache)")
 
     # ---- cache sweep

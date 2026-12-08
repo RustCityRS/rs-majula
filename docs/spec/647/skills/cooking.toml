@@ -1438,57 +1438,57 @@ sources = []
 [[facts]]
 id = "method-anchovy-topping"
 section = "xp"
-claim = "Training method 'anchovy_topping': level 55 to use (647 skill guide 'Anchovy pizza'); our config says level 55, xp 39.0 per action (config xp is in tenths). wiki 'Anchovy pizza': level 55, xp 182."
+claim = "Training method 'anchovy_topping': level 55 to use (647 skill guide 'Anchovy pizza'). wiki 'Anchovy pizza': level 55, xp 182."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_inv/configs/pizza/pizza.struct:1"
-note = "wiki xp 182 for 'Anchovy pizza' is the total with 'Plain pizza' (143 xp); this step alone: 182 - 143 = config xp 39.0 | config row content/647/scripts/skill_cooking/configs/cooking_inv/configs/pizza/pizza.struct:1: productexp=390; product=anchovie_pizza; productmessage=anchovies; levelrequired=55; levelfailmessage=Anchovy Pizza"
+note = "ours: level 55, xp 39.0 per action (config xp is in tenths) | wiki xp 182 for 'Anchovy pizza' is the total with 'Plain pizza' (143 xp); this step alone: 182 - 143 = config xp 39.0 | config row content/647/scripts/skill_cooking/configs/cooking_inv/configs/pizza/pizza.struct:1: productexp=390; product=anchovie_pizza; productmessage=anchovies; levelrequired=55; levelfailmessage=Anchovy Pizza"
 
 [[facts]]
 id = "method-pineapple-topping"
 section = "xp"
-claim = "Training method 'pineapple_topping': level 65 to use (647 skill guide 'Members: Pineapple pizza'); our config says level 65, xp 45.0 per action (config xp is in tenths). wiki 'Pineapple pizza': level 65, xp 195."
+claim = "Training method 'pineapple_topping': level 65 to use (647 skill guide 'Members: Pineapple pizza'). wiki 'Pineapple pizza': level 65, xp 195."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_inv/configs/pizza/pizza.struct:8"
-note = "XP CONFLICT: config xp 45.0, wiki xp 195 | config row content/647/scripts/skill_cooking/configs/cooking_inv/configs/pizza/pizza.struct:8: productexp=450; product=pineapple_pizza; productmessage=pineapple; levelrequired=65; levelfailmessage=Pineapple Pizza"
+note = "ours: level 65, xp 45.0 per action (config xp is in tenths) | XP CONFLICT: config xp 45.0, wiki xp 195 | config row content/647/scripts/skill_cooking/configs/cooking_inv/configs/pizza/pizza.struct:8: productexp=450; product=pineapple_pizza; productmessage=pineapple; levelrequired=65; levelfailmessage=Pineapple Pizza"
 
 [[facts]]
 id = "method-meat-topping"
 section = "xp"
-claim = "Training method 'meat_topping': level 45 to use (647 skill guide 'Meat pizza'); our config says level 45, xp 26.0 per action (config xp is in tenths). wiki 'Meat pizza': level 45, xp 169."
+claim = "Training method 'meat_topping': level 45 to use (647 skill guide 'Meat pizza'). wiki 'Meat pizza': level 45, xp 169."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_inv/configs/pizza/pizza.struct:15"
-note = "wiki xp 169 for 'Meat pizza' is the total with 'Plain pizza' (143 xp); this step alone: 169 - 143 = config xp 26.0 | config row content/647/scripts/skill_cooking/configs/cooking_inv/configs/pizza/pizza.struct:15: productexp=260; product=meat_pizza; productmessage=meat; levelrequired=45; levelfailmessage=Meat Pizza"
+note = "ours: level 45, xp 26.0 per action (config xp is in tenths) | wiki xp 169 for 'Meat pizza' is the total with 'Plain pizza' (143 xp); this step alone: 169 - 143 = config xp 26.0 | config row content/647/scripts/skill_cooking/configs/cooking_inv/configs/pizza/pizza.struct:15: productexp=260; product=meat_pizza; productmessage=meat; levelrequired=45; levelfailmessage=Meat Pizza"
 
 [[facts]]
 id = "method-cooking-generic-ugthanki-meat"
 section = "xp"
-claim = "Training method 'cooking_generic_ugthanki_meat': our config says level 1, xp 40.0 per action (config xp is in tenths). wiki 'Ugthanki meat': level 1, xp 40."
+claim = "Training method 'cooking_generic_ugthanki_meat': wiki 'Ugthanki meat': level 1, xp 40."
 sources = ["wiki-cooking"]
 status = "single"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:3"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:3: uncooked=raw_ugthanki_meat; cooked=cooked_ugthanki_meat; burnt=burnt_meat; levelrequired=1; experience=400; successchance=40,252; successchance_range=30,253; cookmessage_fire=You cook the camel meat on the fire...; cookmessage_range=You cook the camel meat on the stove...; successmessage=You cook the camel meat perfectly.; burnmessage=You accidentally burn the camel meat."
+note = "ours: level 1, xp 40.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:3: uncooked=raw_ugthanki_meat; cooked=cooked_ugthanki_meat; burnt=burnt_meat; levelrequired=1; experience=400; successchance=40,252; successchance_range=30,253; cookmessage_fire=You cook the camel meat on the fire...; cookmessage_range=You cook the camel meat on the stove...; successmessage=You cook the camel meat perfectly.; burnmessage=You accidentally burn the camel meat."
 needs = "a second 2011 source"
 
 [[facts]]
 id = "method-cooking-generic-stew"
 section = "xp"
-claim = "Training method 'cooking_generic_stew': level 25 to use (647 skill guide 'Stew'); our config says level 25, xp 117.0 per action (config xp is in tenths). wiki 'Stew': level 25, xp 117."
+claim = "Training method 'cooking_generic_stew': level 25 to use (647 skill guide 'Stew'). wiki 'Stew': level 25, xp 117."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:17"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:17: uncooked=uncooked_stew; cooked=stew; burnt=burnt_stew; levelrequired=25; experience=1170; successchance=68,392; successchance_cookomatic=78,412"
+note = "ours: level 25, xp 117.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:17: uncooked=uncooked_stew; cooked=stew; burnt=burnt_stew; levelrequired=25; experience=1170; successchance=68,392; successchance_cookomatic=78,412"
 
 [[facts]]
 id = "method-cooking-generic-curry"
 section = "xp"
-claim = "Training method 'cooking_generic_curry': level 60 to use (647 skill guide 'Members: Curry'); our config says level 60, xp 280.0 per action (config xp is in tenths). wiki 'Curry': level 60, xp 280."
+claim = "Training method 'cooking_generic_curry': level 60 to use (647 skill guide 'Members: Curry'). wiki 'Curry': level 60, xp 280."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:27"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:27: uncooked=uncooked_curry; cooked=curry; burnt=burnt_curry; levelrequired=60; experience=2800; successchance=38,332"
+note = "ours: level 60, xp 280.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:27: uncooked=uncooked_curry; cooked=curry; burnt=burnt_curry; levelrequired=60; experience=2800; successchance=38,332"
 
 [[facts]]
 id = "method-cooking-generic-beef"
@@ -1533,21 +1533,21 @@ sources = []
 [[facts]]
 id = "method-cooking-generic-chicken"
 section = "xp"
-claim = "Training method 'cooking_generic_chicken': our config says level 1, xp 30.0 per action (config xp is in tenths). wiki 'Cooked chicken': level 1, xp 30."
+claim = "Training method 'cooking_generic_chicken': wiki 'Cooked chicken': level 1, xp 30."
 sources = ["wiki-cooking"]
 status = "single"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:92"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:92: uncooked=raw_chicken; cooked=cooked_chicken; burnt=burnt_chicken; levelrequired=1; experience=300; successchance=128,512; cookmessage_fire=You cook the chicken on the fire...; cookmessage_range=You cook the chicken on the stove...; successmessage=The chicken is now nicely cooked.; burnmessage=You accidentally burn the chicken."
+note = "ours: level 1, xp 30.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:92: uncooked=raw_chicken; cooked=cooked_chicken; burnt=burnt_chicken; levelrequired=1; experience=300; successchance=128,512; cookmessage_fire=You cook the chicken on the fire...; cookmessage_range=You cook the chicken on the stove...; successmessage=The chicken is now nicely cooked.; burnmessage=You accidentally burn the chicken."
 needs = "a second 2011 source"
 
 [[facts]]
 id = "method-cooking-generic-lava-eel"
 section = "xp"
-claim = "Training method 'cooking_generic_lava_eel': level 53 to use (647 skill guide 'Members: Lava eel'); our config says level 53, xp 140.0 per action (config xp is in tenths). wiki 'Lava eel': level 53, xp 30."
+claim = "Training method 'cooking_generic_lava_eel': level 53 to use (647 skill guide 'Members: Lava eel'). wiki 'Lava eel': level 53, xp 30."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:105"
-note = "XP CONFLICT: config xp 140.0, wiki xp 30 | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:105: uncooked=raw_lava_eel; cooked=lava_eel; burnt=lava_eel; levelrequired=53; experience=1400; successchance=1,1"
+note = "ours: level 53, xp 140.0 per action (config xp is in tenths) | XP CONFLICT: config xp 140.0, wiki xp 30 | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:105: uncooked=raw_lava_eel; cooked=lava_eel; burnt=lava_eel; levelrequired=53; experience=1400; successchance=1,1"
 
 [[facts]]
 id = "method-cooking-generic-wrapped-oomlie"
@@ -1562,111 +1562,111 @@ sources = []
 [[facts]]
 id = "method-cooking-generic-pitta-bread"
 section = "xp"
-claim = "Training method 'cooking_generic_pitta_bread': level 58 to use (647 skill guide 'Members: Pitta bread'); our config says level 58, xp 40.0 per action (config xp is in tenths). wiki 'Pitta bread': level 58, xp 40."
+claim = "Training method 'cooking_generic_pitta_bread': level 58 to use (647 skill guide 'Members: Pitta bread'). wiki 'Pitta bread': level 58, xp 40."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:131"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:131: uncooked=uncooked_pitta_bread; cooked=pitta_bread; burnt=burnt_pitta_bread; levelrequired=58; experience=400; successchance=118,492; cantcookmessage_fire=You need a proper oven to cook that."
+note = "ours: level 58, xp 40.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:131: uncooked=uncooked_pitta_bread; cooked=pitta_bread; burnt=burnt_pitta_bread; levelrequired=58; experience=400; successchance=118,492; cantcookmessage_fire=You need a proper oven to cook that."
 
 [[facts]]
 id = "method-cooking-generic-cake"
 section = "xp"
-claim = "Training method 'cooking_generic_cake': level 40 to use (647 skill guide 'Cake'); our config says level 40, xp 180.0 per action (config xp is in tenths). wiki 'Cake': level 40, xp 180."
+claim = "Training method 'cooking_generic_cake': level 40 to use (647 skill guide 'Cake'). wiki 'Cake': level 40, xp 180."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:141"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:141: uncooked=uncooked_cake; cooked=cake; burnt=burnt_cake; additional=cake_tin; levelrequired=40; experience=1800; successchance=38,332; cookmessage_range=You cook the cake in the oven...; cantcookmessage_fire=You need a proper oven to cook that.; successmessage=You remove the cake from the oven."
+note = "ours: level 40, xp 180.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:141: uncooked=uncooked_cake; cooked=cake; burnt=burnt_cake; additional=cake_tin; levelrequired=40; experience=1800; successchance=38,332; cookmessage_range=You cook the cake in the oven...; cantcookmessage_fire=You need a proper oven to cook that.; successmessage=You remove the cake from the oven."
 
 [[facts]]
 id = "method-cooking-generic-pizza"
 section = "xp"
-claim = "Training method 'cooking_generic_pizza': level 35 to use (647 skill guide 'Plain pizza'); our config says level 35, xp 143.0 per action (config xp is in tenths). wiki 'Plain pizza': level 35, xp 143."
+claim = "Training method 'cooking_generic_pizza': level 35 to use (647 skill guide 'Plain pizza'). wiki 'Plain pizza': level 35, xp 143."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:154"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:154: uncooked=uncooked_pizza; cooked=plain_pizza; burnt=burnt_pizza; levelrequired=35; experience=1430; successchance=48,352; cookmessage_range=You cook the pizza in the oven...; cantcookmessage_fire=You need a proper oven to cook that.; successmessage=You remove the pizza from the oven."
+note = "ours: level 35, xp 143.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:154: uncooked=uncooked_pizza; cooked=plain_pizza; burnt=burnt_pizza; levelrequired=35; experience=1430; successchance=48,352; cookmessage_range=You cook the pizza in the oven...; cantcookmessage_fire=You need a proper oven to cook that.; successmessage=You remove the pizza from the oven."
 
 [[facts]]
 id = "method-cooking-generic-bread"
 section = "xp"
-claim = "Training method 'cooking_generic_bread': level 1 to use (647 skill guide 'Bread'); our config says level 1, xp 40.0 per action (config xp is in tenths). wiki 'Bread': level 1, xp 40."
+claim = "Training method 'cooking_generic_bread': level 1 to use (647 skill guide 'Bread'). wiki 'Bread': level 1, xp 40."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:166"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:166: uncooked=bread_dough; cooked=bread; burnt=burnt_bread; levelrequired=1; experience=400; successchance=118,492; cantcookmessage_fire=You need a proper oven to cook that."
+note = "ours: level 1, xp 40.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:166: uncooked=bread_dough; cooked=bread; burnt=burnt_bread; levelrequired=1; experience=400; successchance=118,492; cantcookmessage_fire=You need a proper oven to cook that."
 
 [[facts]]
 id = "method-cooking-generic-apple-pie"
 section = "xp"
-claim = "Training method 'cooking_generic_apple_pie': level 30 to use (647 skill guide 'Apple pie'); our config says level 30, xp 130.0 per action (config xp is in tenths). wiki 'Apple pie': level 30, xp 130."
+claim = "Training method 'cooking_generic_apple_pie': level 30 to use (647 skill guide 'Apple pie'). wiki 'Apple pie': level 30, xp 130."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:176"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:176: uncooked=uncooked_apple_pie; cooked=apple_pie; burnt=burnt_pie; levelrequired=30; experience=1300; successchance=58,372; cookmessage_range=You cook the apple pie in the oven...; cantcookmessage_fire=You need a proper oven to cook that.; successmessage=You remove the apple pie from the oven."
+note = "ours: level 30, xp 130.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:176: uncooked=uncooked_apple_pie; cooked=apple_pie; burnt=burnt_pie; levelrequired=30; experience=1300; successchance=58,372; cookmessage_range=You cook the apple pie in the oven...; cantcookmessage_fire=You need a proper oven to cook that.; successmessage=You remove the apple pie from the oven."
 
 [[facts]]
 id = "method-cooking-generic-meat-pie"
 section = "xp"
-claim = "Training method 'cooking_generic_meat_pie': level 20 to use (647 skill guide 'Meat pie'); our config says level 20, xp 110.0 per action (config xp is in tenths). wiki 'Meat pie': level 20, xp 110."
+claim = "Training method 'cooking_generic_meat_pie': level 20 to use (647 skill guide 'Meat pie'). wiki 'Meat pie': level 20, xp 110."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:188"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:188: uncooked=uncooked_meat_pie; cooked=meat_pie; burnt=burnt_pie; levelrequired=20; experience=1100; successchance=78,412; successchance_cookomatic=88,432; cookmessage_range=You cook the meat pie in the oven...; cantcookmessage_fire=You need a proper oven to cook that.; successmessage=You remove the meat pie from the oven."
+note = "ours: level 20, xp 110.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:188: uncooked=uncooked_meat_pie; cooked=meat_pie; burnt=burnt_pie; levelrequired=20; experience=1100; successchance=78,412; successchance_cookomatic=88,432; cookmessage_range=You cook the meat pie in the oven...; cantcookmessage_fire=You need a proper oven to cook that.; successmessage=You remove the meat pie from the oven."
 
 [[facts]]
 id = "method-cooking-generic-redberry-pie"
 section = "xp"
-claim = "Training method 'cooking_generic_redberry_pie': level 10 to use (647 skill guide 'Redberry pie'); our config says level 10, xp 78.0 per action (config xp is in tenths). wiki 'Redberry pie': level 10, xp 78."
+claim = "Training method 'cooking_generic_redberry_pie': level 10 to use (647 skill guide 'Redberry pie'). wiki 'Redberry pie': level 10, xp 78."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:201"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:201: uncooked=uncooked_redberry_pie; cooked=redberry_pie; burnt=burnt_pie; levelrequired=10; experience=780; successchance=98,452; successchance_cookomatic=108,462; cookmessage_range=You cook the redberry pie in the oven...; cantcookmessage_fire=You need a proper oven to cook that.; successmessage=You remove the redberry pie from the oven."
+note = "ours: level 10, xp 78.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:201: uncooked=uncooked_redberry_pie; cooked=redberry_pie; burnt=burnt_pie; levelrequired=10; experience=780; successchance=98,452; successchance_cookomatic=108,462; cookmessage_range=You cook the redberry pie in the oven...; cantcookmessage_fire=You need a proper oven to cook that.; successmessage=You remove the redberry pie from the oven."
 
 [[facts]]
 id = "method-cooking-generic-shrimp"
 section = "xp"
-claim = "Training method 'cooking_generic_shrimp': our config says level 1, xp 30.0 per action (config xp is in tenths). wiki 'Shrimps': level 1, xp 30."
+claim = "Training method 'cooking_generic_shrimp': wiki 'Shrimps': level 1, xp 30."
 sources = ["wiki-cooking"]
 status = "single"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:214"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:214: uncooked=raw_shrimp; cooked=shrimp; burnt=burntfish1; levelrequired=1; experience=300; successchance=128,512; successchance_cookomatic=138,532; successmessage=The shrimps are now nicely cooked."
+note = "ours: level 1, xp 30.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:214: uncooked=raw_shrimp; cooked=shrimp; burnt=burntfish1; levelrequired=1; experience=300; successchance=128,512; successchance_cookomatic=138,532; successmessage=The shrimps are now nicely cooked."
 needs = "a second 2011 source"
 
 [[facts]]
 id = "method-cooking-generic-anchovies"
 section = "xp"
-claim = "Training method 'cooking_generic_anchovies': level 1 to use (647 skill guide 'Anchovies'); our config says level 1, xp 30.0 per action (config xp is in tenths). wiki 'Anchovies': level 1, xp 30."
+claim = "Training method 'cooking_generic_anchovies': level 1 to use (647 skill guide 'Anchovies'). wiki 'Anchovies': level 1, xp 30."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:225"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:225: uncooked=raw_anchovies; cooked=anchovies; burnt=burntfish1; levelrequired=1; experience=300; successchance=128,512; successchance_cookomatic=138,532; successmessage=The anchovies are now nicely cooked."
+note = "ours: level 1, xp 30.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:225: uncooked=raw_anchovies; cooked=anchovies; burnt=burntfish1; levelrequired=1; experience=300; successchance=128,512; successchance_cookomatic=138,532; successmessage=The anchovies are now nicely cooked."
 
 [[facts]]
 id = "method-cooking-generic-sardine"
 section = "xp"
-claim = "Training method 'cooking_generic_sardine': level 1 to use (647 skill guide 'Sardine'); our config says level 1, xp 40.0 per action (config xp is in tenths). wiki 'Sardine': level 1, xp 40."
+claim = "Training method 'cooking_generic_sardine': level 1 to use (647 skill guide 'Sardine'). wiki 'Sardine': level 1, xp 40."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:236"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:236: uncooked=raw_sardine; cooked=sardine; burnt=burntfish5; levelrequired=1; experience=400; successchance=118,492; successchance_cookomatic=128,512"
+note = "ours: level 1, xp 40.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:236: uncooked=raw_sardine; cooked=sardine; burnt=burntfish5; levelrequired=1; experience=400; successchance=118,492; successchance_cookomatic=128,512"
 
 [[facts]]
 id = "method-cooking-generic-salmon"
 section = "xp"
-claim = "Training method 'cooking_generic_salmon': level 25 to use (647 skill guide 'Salmon'); our config says level 25, xp 90.0 per action (config xp is in tenths). wiki 'Salmon': level 25, xp 90."
+claim = "Training method 'cooking_generic_salmon': level 25 to use (647 skill guide 'Salmon'). wiki 'Salmon': level 25, xp 90."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:246"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:246: uncooked=raw_salmon; cooked=salmon; burnt=burntfish2; levelrequired=25; experience=900; successchance=68,392; successchance_cookomatic=78,402"
+note = "ours: level 25, xp 90.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:246: uncooked=raw_salmon; cooked=salmon; burnt=burntfish2; levelrequired=25; experience=900; successchance=68,392; successchance_cookomatic=78,402"
 
 [[facts]]
 id = "method-cooking-generic-trout"
 section = "xp"
-claim = "Training method 'cooking_generic_trout': level 15 to use (647 skill guide 'Trout'); our config says level 15, xp 70.0 per action (config xp is in tenths). wiki 'Trout': level 15, xp 70."
+claim = "Training method 'cooking_generic_trout': level 15 to use (647 skill guide 'Trout'). wiki 'Trout': level 15, xp 70."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:256"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:256: uncooked=raw_trout; cooked=trout; burnt=burntfish2; levelrequired=15; experience=700; successchance=88,432; successchance_cookomatic=98,452"
+note = "ours: level 15, xp 70.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:256: uncooked=raw_trout; cooked=trout; burnt=burntfish2; levelrequired=15; experience=700; successchance=88,432; successchance_cookomatic=98,452"
 
 [[facts]]
 id = "method-cooking-generic-giant-carp"
@@ -1681,101 +1681,101 @@ sources = []
 [[facts]]
 id = "method-cooking-generic-cod"
 section = "xp"
-claim = "Training method 'cooking_generic_cod': level 18 to use (647 skill guide 'Members: Cod'); our config says level 18, xp 75.0 per action (config xp is in tenths). wiki 'Cod': level 18, xp 75."
+claim = "Training method 'cooking_generic_cod': level 18 to use (647 skill guide 'Members: Cod'). wiki 'Cod': level 18, xp 75."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:276"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:276: uncooked=raw_cod; cooked=cod; burnt=burntfish2; levelrequired=18; experience=750; successchance=83,422; successchance_range=88,432; successchance_cookomatic=93,442"
+note = "ours: level 18, xp 75.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:276: uncooked=raw_cod; cooked=cod; burnt=burntfish2; levelrequired=18; experience=750; successchance=83,422; successchance_range=88,432; successchance_cookomatic=93,442"
 
 [[facts]]
 id = "method-cooking-generic-herring"
 section = "xp"
-claim = "Training method 'cooking_generic_herring': level 5 to use (647 skill guide 'Herring'); our config says level 5, xp 50.0 per action (config xp is in tenths). wiki 'Herring': level 5, xp 50."
+claim = "Training method 'cooking_generic_herring': level 5 to use (647 skill guide 'Herring'). wiki 'Herring': level 5, xp 50."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:287"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:287: uncooked=raw_herring; cooked=herring; burnt=burntfish3; levelrequired=5; experience=500; successchance=108,472; successchance_cookomatic=118,492"
+note = "ours: level 5, xp 50.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:287: uncooked=raw_herring; cooked=herring; burnt=burntfish3; levelrequired=5; experience=500; successchance=108,472; successchance_cookomatic=118,492"
 
 [[facts]]
 id = "method-cooking-generic-pike"
 section = "xp"
-claim = "Training method 'cooking_generic_pike': level 20 to use (647 skill guide 'Pike'); our config says level 20, xp 80.0 per action (config xp is in tenths). wiki 'Pike': level 20, xp 80."
+claim = "Training method 'cooking_generic_pike': level 20 to use (647 skill guide 'Pike'). wiki 'Pike': level 20, xp 80."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:297"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:297: uncooked=raw_pike; cooked=pike; burnt=burntfish2; levelrequired=20; experience=800; successchance=78,412; successchance_cookomatic=88,432"
+note = "ours: level 20, xp 80.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:297: uncooked=raw_pike; cooked=pike; burnt=burntfish2; levelrequired=20; experience=800; successchance=78,412; successchance_cookomatic=88,432"
 
 [[facts]]
 id = "method-cooking-generic-mackerel"
 section = "xp"
-claim = "Training method 'cooking_generic_mackerel': level 10 to use (647 skill guide 'Members: Mackerel'); our config says level 10, xp 60.0 per action (config xp is in tenths). wiki 'Mackerel': level 10, xp 60."
+claim = "Training method 'cooking_generic_mackerel': level 10 to use (647 skill guide 'Members: Mackerel'). wiki 'Mackerel': level 10, xp 60."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:307"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:307: uncooked=raw_mackerel; cooked=mackerel; burnt=burntfish3; levelrequired=10; experience=600; successchance=98,452; successchance_cookomatic=108,472"
+note = "ours: level 10, xp 60.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:307: uncooked=raw_mackerel; cooked=mackerel; burnt=burntfish3; levelrequired=10; experience=600; successchance=98,452; successchance_cookomatic=108,472"
 
 [[facts]]
 id = "method-cooking-generic-tuna"
 section = "xp"
-claim = "Training method 'cooking_generic_tuna': level 30 to use (647 skill guide 'Tuna'); our config says level 30, xp 100.0 per action (config xp is in tenths). wiki 'Tuna': level 30, xp 100."
+claim = "Training method 'cooking_generic_tuna': level 30 to use (647 skill guide 'Tuna'). wiki 'Tuna': level 30+, xp 100."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:317"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:317: uncooked=raw_tuna; cooked=tuna; burnt=burntfish4; levelrequired=30; experience=1000; successchance=58,372"
+note = "ours: level 30, xp 100.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:317: uncooked=raw_tuna; cooked=tuna; burnt=burntfish4; levelrequired=30; experience=1000; successchance=58,372"
 
 [[facts]]
 id = "method-cooking-generic-bass"
 section = "xp"
-claim = "Training method 'cooking_generic_bass': level 43 to use (647 skill guide 'Members: Bass'); our config says level 43, xp 130.0 per action (config xp is in tenths). wiki 'Bass': level 43, xp 130."
+claim = "Training method 'cooking_generic_bass': level 43 to use (647 skill guide 'Members: Bass'). wiki 'Bass': level 43, xp 130."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:326"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:326: uncooked=raw_bass; cooked=bass; burnt=burntfish4; levelrequired=43; experience=1300; successchance=33,312"
+note = "ours: level 43, xp 130.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:326: uncooked=raw_bass; cooked=bass; burnt=burntfish4; levelrequired=43; experience=1300; successchance=33,312"
 
 [[facts]]
 id = "method-cooking-generic-swordfish"
 section = "xp"
-claim = "Training method 'cooking_generic_swordfish': level 45 to use (647 skill guide 'Swordfish'); our config says level 45, xp 140.0 per action (config xp is in tenths). wiki 'Swordfish': level 45, xp 140."
+claim = "Training method 'cooking_generic_swordfish': level 45 to use (647 skill guide 'Swordfish'). wiki 'Swordfish': level 45, xp 140."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:335"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:335: uncooked=raw_swordfish; cooked=swordfish; burnt=burnt_swordfish; levelrequired=45; experience=1400; successchance=18,292; successchance_range=30,310; successchance_gauntlets=30,310"
+note = "ours: level 45, xp 140.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:335: uncooked=raw_swordfish; cooked=swordfish; burnt=burnt_swordfish; levelrequired=45; experience=1400; successchance=18,292; successchance_range=30,310; successchance_gauntlets=30,310"
 
 [[facts]]
 id = "method-cooking-generic-lobster"
 section = "xp"
-claim = "Training method 'cooking_generic_lobster': level 40 to use (647 skill guide 'Lobster'); our config says level 40, xp 120.0 per action (config xp is in tenths). wiki 'Lobster': level 40, xp 120."
+claim = "Training method 'cooking_generic_lobster': level 40 to use (647 skill guide 'Lobster'). wiki 'Lobster': level 40, xp 120."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:346"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:346: uncooked=raw_lobster; cooked=lobster; burnt=burnt_lobster; levelrequired=40; experience=1200; successchance=38,332; successchance_gauntlets=55,368"
+note = "ours: level 40, xp 120.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:346: uncooked=raw_lobster; cooked=lobster; burnt=burnt_lobster; levelrequired=40; experience=1200; successchance=38,332; successchance_gauntlets=55,368"
 
 [[facts]]
 id = "method-cooking-generic-shark"
 section = "xp"
-claim = "Training method 'cooking_generic_shark': level 80 to use (647 skill guide 'Members: Shark'); our config says level 80, xp 210.0 per action (config xp is in tenths). wiki 'Shark': level 80, xp 210."
+claim = "Training method 'cooking_generic_shark': level 80 to use (647 skill guide 'Members: Shark'). wiki 'Shark': level 80, xp 210."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:356"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:356: uncooked=raw_shark; cooked=shark; burnt=burnt_shark; levelrequired=80; experience=2100; successchance=1,202; successchance_range=1,232; successchance_gauntlets=15,270"
+note = "ours: level 80, xp 210.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:356: uncooked=raw_shark; cooked=shark; burnt=burnt_shark; levelrequired=80; experience=2100; successchance=1,202; successchance_range=1,232; successchance_gauntlets=15,270"
 
 [[facts]]
 id = "method-cooking-generic-mantaray"
 section = "xp"
-claim = "Training method 'cooking_generic_mantaray': level 91 to use (647 skill guide 'Members: Manta ray'); our config says level 91, xp 216.3 per action (config xp is in tenths). wiki 'Manta ray': level 91, xp 216. The config stores xp in tenths (2163), so the wiki's 216 is kept as 216.3."
+claim = "Training method 'cooking_generic_mantaray': level 91 to use (647 skill guide 'Members: Manta ray'). wiki 'Manta ray': level 91, xp 216."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:367"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:367: uncooked=raw_mantaray; cooked=mantaray; burnt=burnt_mantaray; levelrequired=91; experience=2163; successchance=1,202; successchance_range=1,222"
+note = "ours: level 91, xp 216.3 per action (config xp is in tenths) | config stores xp in tenths (2163); the wiki's 216 rounds to 216.3 | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:367: uncooked=raw_mantaray; cooked=mantaray; burnt=burnt_mantaray; levelrequired=91; experience=2163; successchance=1,202; successchance_range=1,222"
 
 [[facts]]
 id = "method-cooking-generic-seaturtle"
 section = "xp"
-claim = "Training method 'cooking_generic_seaturtle': level 82 to use (647 skill guide 'Members: Sea turtle'); our config says level 82, xp 211.3 per action (config xp is in tenths). wiki 'Sea turtle': level 82, xp 212. The config stores xp in tenths (2113), so the wiki's 212 is kept as 211.3."
+claim = "Training method 'cooking_generic_seaturtle': level 82 to use (647 skill guide 'Members: Sea turtle'). wiki 'Sea turtle': level 82, xp 212."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:377"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:377: uncooked=raw_seaturtle; cooked=seaturtle; burnt=burnt_seaturtle; levelrequired=82; experience=2113; successchance=1,202; successchance_range=1,222"
+note = "ours: level 82, xp 211.3 per action (config xp is in tenths) | config stores xp in tenths (2113); the wiki's 212 rounds to 211.3 | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:377: uncooked=raw_seaturtle; cooked=seaturtle; burnt=burnt_seaturtle; levelrequired=82; experience=2113; successchance=1,202; successchance_range=1,222"
 
 [[facts]]
 id = "method-cooking-generic-seaweed"
@@ -1830,11 +1830,11 @@ sources = []
 [[facts]]
 id = "method-cooking-generic-drunk-dragon"
 section = "xp"
-claim = "Training method 'cooking_generic_drunk_dragon': level 32 to use (647 skill guide 'Members: Drunk Dragon'); our config says level 1, xp 60.0 per action (config xp is in tenths). wiki 'Drunk dragon': level 32, xp 160."
+claim = "Training method 'cooking_generic_drunk_dragon': level 32 to use (647 skill guide 'Members: Drunk Dragon'). wiki 'Drunk dragon': level 32, xp 160."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:455"
-note = "IMPL BUG: config level 1 but the 647 skill guide level is 32 (content/647/scripts/skill/client/[proc,skill_advance_guide_entry_cooking].cs2:360) | XP CONFLICT: config xp 60.0, wiki xp 160 | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:455: uncooked=unfinished_drunk_dragon3; cooked=drunk_dragon; burnt=null; levelrequired=1; experience=600; successchance=1,1; cookmessage_range=You briefly warm the drink in the oven...; cantcookmessage_fire=You need a proper oven to cook that.; successmessage=You remove the warm drink."
+note = "ours: level 1, xp 60.0 per action (config xp is in tenths) | IMPL BUG: config level 1 but the 647 skill guide level is 32 (content/647/scripts/skill/client/[proc,skill_advance_guide_entry_cooking].cs2:360) | XP CONFLICT: config xp 60.0, wiki xp 160 | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:455: uncooked=unfinished_drunk_dragon3; cooked=drunk_dragon; burnt=null; levelrequired=1; experience=600; successchance=1,1; cookmessage_range=You briefly warm the drink in the oven...; cantcookmessage_fire=You need a proper oven to cook that.; successmessage=You remove the warm drink."
 
 [[facts]]
 id = "method-cooking-generic-unfinished-gnome-batta"
@@ -1879,21 +1879,21 @@ sources = []
 [[facts]]
 id = "method-cooking-generic-rabbit"
 section = "xp"
-claim = "Training method 'cooking_generic_rabbit': our config says level 1, xp 30.0 per action (config xp is in tenths). wiki 'Cooked rabbit': level 1, xp 30."
+claim = "Training method 'cooking_generic_rabbit': wiki 'Cooked rabbit': level 1, xp 30."
 sources = ["wiki-cooking"]
 status = "single"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:518"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:518: uncooked=raw_rabbit; cooked=cooked_rabbit; burnt=burnt_meat; levelrequired=1; experience=300; successchance=128,512; successchance_cookomatic=138,532; cookmessage_fire=You cook the rabbit on the fire...; cookmessage_range=You cook the rabbit on the stove...; successmessage=The rabbit is now nicely cooked.; burnmessage=You accidentally burn the rabbit."
+note = "ours: level 1, xp 30.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:518: uncooked=raw_rabbit; cooked=cooked_rabbit; burnt=burnt_meat; levelrequired=1; experience=300; successchance=128,512; successchance_cookomatic=138,532; cookmessage_fire=You cook the rabbit on the fire...; cookmessage_range=You cook the rabbit on the stove...; successmessage=The rabbit is now nicely cooked.; burnmessage=You accidentally burn the rabbit."
 needs = "a second 2011 source"
 
 [[facts]]
 id = "method-cooking-generic-karambwanji"
 section = "xp"
-claim = "Training method 'cooking_generic_karambwanji': level 1 to use (647 skill guide 'Members: Karambwanji'); our config says level 1, xp 10.0 per action (config xp is in tenths). wiki 'Karambwanji': level 1, xp 10."
+claim = "Training method 'cooking_generic_karambwanji': level 1 to use (647 skill guide 'Members: Karambwanji'). wiki 'Karambwanji': level 1, xp 10."
 sources = ["cs2-guide-cooking", "wiki-cooking"]
 status = "settled"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:532"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:532: uncooked=tbwt_raw_karambwanji; cooked=tbwt_cooked_karambwanji; burnt=ashes; levelrequired=1; experience=100; successchance=200,400; cookmessage_fire=You cook the karambwanji on the fire...; cookmessage_range=You cook the karambwanji on the stove...; successmessage=The karambwanji is now nicely cooked.; burnmessage=You accidentally burn the karambwanji to ashes."
+note = "ours: level 1, xp 10.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:532: uncooked=tbwt_raw_karambwanji; cooked=tbwt_cooked_karambwanji; burnt=ashes; levelrequired=1; experience=100; successchance=200,400; cookmessage_fire=You cook the karambwanji on the fire...; cookmessage_range=You cook the karambwanji on the stove...; successmessage=The karambwanji is now nicely cooked.; burnmessage=You accidentally burn the karambwanji to ashes."
 
 [[facts]]
 id = "method-cooking-generic-karambwan"
@@ -1908,11 +1908,11 @@ sources = []
 [[facts]]
 id = "method-cooking-generic-poor-karambwan"
 section = "xp"
-claim = "Training method 'cooking_generic_poor_karambwan': our config says level 1, xp 80.0 per action (config xp is in tenths). wiki 'Poison karambwan': level 1, xp 80."
+claim = "Training method 'cooking_generic_poor_karambwan': wiki 'Poison karambwan': level 1, xp 80."
 sources = ["wiki-cooking"]
 status = "single"
 impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:559"
-note = "config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:559: uncooked=tbwt_raw_karambwan; cooked=tbwt_poorly_cooked_karambwan; burnt=tbwt_burnt_karambwan; levelrequired=1; experience=800; successchance=70,255; cookmessage_fire=You cook the karambwan on the fire...; cookmessage_range=You cook the karambwan on the stove...; successmessage=The karambwan is now poorly cooked.; burnmessage=You accidentally burn the karambwan."
+note = "ours: level 1, xp 80.0 per action (config xp is in tenths) | config row content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:559: uncooked=tbwt_raw_karambwan; cooked=tbwt_poorly_cooked_karambwan; burnt=tbwt_burnt_karambwan; levelrequired=1; experience=800; successchance=70,255; cookmessage_fire=You cook the karambwan on the fire...; cookmessage_range=You cook the karambwan on the stove...; successmessage=The karambwan is now poorly cooked.; burnmessage=You accidentally burn the karambwan."
 needs = "a second 2011 source"
 
 [[facts]]
@@ -2208,7 +2208,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-tuna-30"
 section = "levels"
-claim = "Cooking: Tuna: level 30, xp 100."
+claim = "Cooking: Tuna: level 30+, xp 100."
 sources = ["wiki-cooking"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -2936,7 +2936,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-xp-tuna-30"
 section = "xp"
-claim = "Free-to-play Cooking training: Tuna: level 30, xp 100."
+claim = "Free-to-play Cooking training: Tuna: level 30+, xp 100."
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -5754,7 +5754,7 @@ sources = []
 id = "ix-wiki-shrimps-meat-crayfish-chicken-1"
 element = "wiki:cooking:shrimps-meat-crayfish-chicken"
 action = "train Cooking with Shrimps, Meat, Crayfish, Chicken"
-outcome = "Wiki: level 1, xp 30"
+outcome = "Wiki 'Free-to-play Cooking training', row 'Shrimps, Meat, Crayfish, Chicken': level 1, xp 30"
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Shrimps, Meat, Crayfish, Chicken' in skill_cooking"
@@ -5764,7 +5764,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-trout-15"
 element = "wiki:cooking:trout"
 action = "train Cooking with Trout"
-outcome = "Wiki: level 15, xp 70"
+outcome = "Wiki 'Free-to-play Cooking training', row 'Trout': level 15, xp 70"
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Trout' in skill_cooking"
@@ -5774,7 +5774,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-pike-20"
 element = "wiki:cooking:pike"
 action = "train Cooking with Pike"
-outcome = "Wiki: level 20, xp 80"
+outcome = "Wiki 'Free-to-play Cooking training', row 'Pike': level 20, xp 80"
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Pike' in skill_cooking"
@@ -5784,7 +5784,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-salmon-25"
 element = "wiki:cooking:salmon"
 action = "train Cooking with Salmon"
-outcome = "Wiki: level 25, xp 90"
+outcome = "Wiki 'Free-to-play Cooking training', row 'Salmon': level 25, xp 90"
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Salmon' in skill_cooking"
@@ -5794,7 +5794,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-apple-pie-30"
 element = "wiki:cooking:apple-pie"
 action = "train Cooking with Apple pie"
-outcome = "Wiki: level 30, xp 130"
+outcome = "Wiki 'Free-to-play Cooking training', row 'Apple pie': level 30, xp 130"
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Apple pie' in skill_cooking"
@@ -5804,7 +5804,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-tuna-30"
 element = "wiki:cooking:tuna"
 action = "train Cooking with Tuna"
-outcome = "Wiki: level 30, xp 100"
+outcome = "Wiki 'Free-to-play Cooking training', row 'Tuna': level 30+, xp 100"
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Tuna' in skill_cooking"
@@ -5814,7 +5814,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-cooking-guild-32"
 element = "wiki:cooking:cooking-guild"
 action = "train Cooking with Cooking Guild"
-outcome = "Wiki: level 32"
+outcome = "Wiki 'Free-to-play Cooking training', row 'Cooking Guild': level 32"
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Cooking Guild' in skill_cooking"
@@ -5824,7 +5824,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-pizza-35"
 element = "wiki:cooking:pizza"
 action = "train Cooking with Pizza"
-outcome = "Wiki: level 35, xp 143"
+outcome = "Wiki 'Free-to-play Cooking training', row 'Pizza': level 35, xp 143"
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Pizza' in skill_cooking"
@@ -5834,7 +5834,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-jug-of-wine-35"
 element = "wiki:cooking:jug-of-wine"
 action = "train Cooking with Jug of wine"
-outcome = "Wiki: level 35, xp 200"
+outcome = "Wiki 'Free-to-play Cooking training', row 'Jug of wine': level 35, xp 200"
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Jug of wine' in skill_cooking"
@@ -5844,7 +5844,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-lobster-40"
 element = "wiki:cooking:lobster"
 action = "train Cooking with Lobster"
-outcome = "Wiki: level 40, xp 120"
+outcome = "Wiki 'Free-to-play Cooking training', row 'Lobster': level 40, xp 120"
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Lobster' in skill_cooking"
@@ -5854,7 +5854,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-swordfish-45"
 element = "wiki:cooking:swordfish"
 action = "train Cooking with Swordfish"
-outcome = "Wiki: level 45, xp 140"
+outcome = "Wiki 'Free-to-play Cooking training', row 'Swordfish': level 45, xp 140"
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Swordfish' in skill_cooking"
@@ -5864,7 +5864,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-meat-pizza-45"
 element = "wiki:cooking:meat-pizza"
 action = "train Cooking with Meat pizza"
-outcome = "Wiki: level 45"
+outcome = "Wiki 'Free-to-play Cooking training', row 'Meat pizza': level 45"
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Meat pizza' in skill_cooking"
@@ -5874,7 +5874,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-anchovy-pizza-55"
 element = "wiki:cooking:anchovy-pizza"
 action = "train Cooking with Anchovy pizza"
-outcome = "Wiki: level 55"
+outcome = "Wiki 'Free-to-play Cooking training', row 'Anchovy pizza': level 55"
 sources = ["wiki-free-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Anchovy pizza' in skill_cooking"
@@ -5884,7 +5884,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-sweetcorn-28"
 element = "wiki:cooking:sweetcorn"
 action = "train Cooking with Sweetcorn"
-outcome = "Wiki: level 28"
+outcome = "Wiki 'Pay-to-play Cooking training', row 'Sweetcorn': level 28+"
 sources = ["wiki-pay-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Sweetcorn' in skill_cooking"
@@ -5894,7 +5894,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-tuna-30-2"
 element = "wiki:cooking:tuna"
 action = "train Cooking with Tuna"
-outcome = "Wiki: level 30"
+outcome = "Wiki 'Pay-to-play Cooking training', row 'Tuna': level 30+"
 sources = ["wiki-pay-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Tuna' in skill_cooking"
@@ -5904,7 +5904,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-lobster-60"
 element = "wiki:cooking:lobster"
 action = "train Cooking with Lobster"
-outcome = "Wiki: level 60"
+outcome = "Wiki 'Pay-to-play Cooking training', row 'Lobster': level 60+"
 sources = ["wiki-pay-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Lobster' in skill_cooking"
@@ -5914,7 +5914,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-monkfish-84"
 element = "wiki:cooking:monkfish"
 action = "train Cooking with Monkfish"
-outcome = "Wiki: level 84"
+outcome = "Wiki 'Pay-to-play Cooking training', row 'Monkfish': level 84+"
 sources = ["wiki-pay-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Monkfish' in skill_cooking"
@@ -5924,7 +5924,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-sharks-90"
 element = "wiki:cooking:sharks"
 action = "train Cooking with Sharks"
-outcome = "Wiki: level 90"
+outcome = "Wiki 'Pay-to-play Cooking training', row 'Sharks': level 90+"
 sources = ["wiki-pay-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Sharks' in skill_cooking"
@@ -5934,7 +5934,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-sweetcorn-28-2"
 element = "wiki:cooking:sweetcorn"
 action = "train Cooking with Sweetcorn"
-outcome = "Wiki: level 28"
+outcome = "Wiki 'Pay-to-play Cooking training', row 'Sweetcorn': level 28+"
 sources = ["wiki-pay-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Sweetcorn' in skill_cooking"
@@ -5944,7 +5944,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-tuna-30-3"
 element = "wiki:cooking:tuna"
 action = "train Cooking with Tuna"
-outcome = "Wiki: level 30"
+outcome = "Wiki 'Pay-to-play Cooking training', row 'Tuna': level 30+"
 sources = ["wiki-pay-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Tuna' in skill_cooking"
@@ -5954,7 +5954,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-lobster-60-2"
 element = "wiki:cooking:lobster"
 action = "train Cooking with Lobster"
-outcome = "Wiki: level 60"
+outcome = "Wiki 'Pay-to-play Cooking training', row 'Lobster': level 60+"
 sources = ["wiki-pay-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Lobster' in skill_cooking"
@@ -5964,7 +5964,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-monkfish-84-2"
 element = "wiki:cooking:monkfish"
 action = "train Cooking with Monkfish"
-outcome = "Wiki: level 84"
+outcome = "Wiki 'Pay-to-play Cooking training', row 'Monkfish': level 84+"
 sources = ["wiki-pay-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Monkfish' in skill_cooking"
@@ -5974,7 +5974,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-sharks-90-2"
 element = "wiki:cooking:sharks"
 action = "train Cooking with Sharks"
-outcome = "Wiki: level 90"
+outcome = "Wiki 'Pay-to-play Cooking training', row 'Sharks': level 90+"
 sources = ["wiki-pay-to-play-cooking-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Sharks' in skill_cooking"

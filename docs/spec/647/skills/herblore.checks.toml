@@ -1,16 +1,8 @@
 [[checks]]
-fact = "method-weapon-poison"
-claim_hash = "483fe2963a"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), table row 'Weapon poison' (wiki-536971.txt lines 340-343): level 60, XP 137.5. Config content/647/scripts/skill_herblore/configs/brewing/brew_potion.struct [weapon_poison] lines 171-177: brew_potion_level=60, brew_potion_exp=1375 (= 137.5 in tenths)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "method-blamish-oil"
-claim_hash = "9f96a103a4"
+claim_hash = "ef7a408e6c"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), table row 'Blamish oil' (wiki-536971.txt lines 133-136): level 25, XP 80. Config brew_potion.struct [blamish_oil] lines 203-209: brew_potion_level=25, brew_potion_exp=800 (= 80.0 in tenths)."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: 'Blamish oil' level 25, XP 80. Numbers checked: 25, 80, both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -18,7 +10,15 @@ by = "haiku-5.5"
 fact = "wiki-levels-attack-potion-3"
 claim_hash = "3dd3d74bd0"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), table row 'Attack potion' (wiki-536971.txt lines 50-57): Level 3, XP 25."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: 'Attack potion' level 3, XP 25. Numbers checked: 3, 25, both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-antipoison-5"
+claim_hash = "326c56b921"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: 'Antipoison' level 5, XP 37.5. Numbers checked: 5, 37.5, both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -26,7 +26,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-relicym-s-balm-8"
 claim_hash = "37336dc7a1"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), table row 'Relicym's balm' (wiki-536971.txt lines 68-75): Level 8, XP 40."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: 'Relicym's balm' level 8, XP 40. Numbers checked: 8, 40, both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -34,7 +34,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-strength-potion-12"
 claim_hash = "91934914b4"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), table row 'Strength potion' (wiki-536971.txt lines 77-84): Level 12, XP 50."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: 'Strength potion' level 12, XP 50. Numbers checked: 12, 50, both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -42,7 +42,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-serum-207-15"
 claim_hash = "6001f276b4"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), table row 'Serum 207' (wiki-536971.txt lines 86-93): Level 15, XP 50."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: 'Serum 207' level 15, XP 50. Numbers checked: 15, 50, both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -50,7 +50,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-guthix-rest-18"
 claim_hash = "bb4b07d369"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), table row 'Guthix rest' (wiki-536971.txt lines 95-102): Level 18, XP 59.5."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: 'Guthix rest' level 18, XP 59.5. Numbers checked: 18, 59.5, both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -58,7 +58,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-guam-tar-19"
 claim_hash = "b84f97b10f"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), table row 'Guam tar' (wiki-536971.txt lines 104-111): Level 19, XP 30."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: 'Guam tar' level 19, XP 30. Numbers checked: 19, 30, both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -66,7 +66,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-restore-potion-22"
 claim_hash = "7bf2b253da"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potions table lines 113-117: Restore potion, Level 22, XP 62.5."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: 'Restore potion' level 22, XP 62.5. Numbers checked: 22, 62.5, both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -74,7 +74,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-guthix-balance-22"
 claim_hash = "a1ee001d2a"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potions table lines 122-124: Guthix balance, Level 22, XP 50."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table row 'Guthix balance' (full text lines 122-129): Level 22, XP 50. Numbers checked: 22 and 50, both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -82,63 +82,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-blamish-oil-25"
 claim_hash = "e020358e5f"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potions table lines 133-135: Blamish oil, Level 25, XP 80."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-defence-potion-30"
-claim_hash = "91a0decbcd"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potions table lines 151-153: Defence potion, Level 30, XP 75."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-marrentill-tar-31"
-claim_hash = "ebe8d1dd78"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potions table lines 160-162: Marrentill tar, Level 31, XP 42.5."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-super-fishing-explosive-31"
-claim_hash = "a73d64e580"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potions table lines 169-171: Super Fishing Explosive, Level 31, XP 55."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-agility-potion-34"
-claim_hash = "fc97b07784"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potions table lines 178-181: Agility potion, Level 34, XP 80."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-combat-potion-36"
-claim_hash = "8feaf970cb"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potions table lines 187-190: Combat potion, Level 36, XP 84."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-goblin-potion-37"
-claim_hash = "5b80446391"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potions table lines 196-198: Goblin potion, Level 37 (XP cell blank; claim gives no XP)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "xp-table"
-claim_hash = "df74ae2019"
-result = "ok"
-detail = "wiki Experience revid 531309 (2011-05-20), level table row '99 | 13,034,431' (full text lines 432-433); line 26 also says 'a massive 13,034,431 for level 99'."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table row 'Blamish oil' (full text lines 133-140): Level 25, XP 80. Numbers checked: 25 and 80, both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -146,7 +90,55 @@ by = "haiku-5.5"
 fact = "wiki-levels-energy-potion-26"
 claim_hash = "a73e60c31c"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table (columns Potion|Image|Level|XP): 'Energy potion' level 26, XP 67.5 (full text lines 142-145)."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table row 'Energy potion' (full text lines 142-149): Level 26, XP 67.5. Numbers checked: 26 and 67.5, both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-defence-potion-30"
+claim_hash = "91a0decbcd"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table row 'Defence potion' (full text lines 151-158): Level 30, XP 75. Numbers checked: 30 and 75, both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-marrentill-tar-31"
+claim_hash = "ebe8d1dd78"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table row 'Marrentill tar' (full text lines 160-167): Level 31, XP 42.5. Numbers checked: 31 and 42.5, both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-super-fishing-explosive-31"
+claim_hash = "a73d64e580"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table row 'Super Fishing Explosive' (full text lines 169-176): Level 31, XP 55. Numbers checked: 31 and 55, both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-agility-potion-34"
+claim_hash = "fc97b07784"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table row 'Agility potion' (full text lines 178-185): Level 34, XP 80. Numbers checked: 34 and 80, both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-combat-potion-36"
+claim_hash = "8feaf970cb"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table row 'Combat potion' (full text lines 187-194): Level 36, XP 84. Numbers checked: 36 and 84, both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-goblin-potion-37"
+claim_hash = "5b80446391"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table row 'Goblin potion' (full text lines 196-203): Level 37. The XP cell is blank in the source, and the claim gives no XP, so nothing conflicts. Number checked: 37, matches."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -154,7 +146,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-prayer-potion-38"
 claim_hash = "17cc5b7332"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table: 'Prayer potion' level 38, XP 87.5 (full text lines 205-208)."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table row 'Prayer potion' (full text lines 205-212): Level 38, XP 87.5. Numbers checked: 38 and 87.5, both match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -162,7 +154,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-tarromin-tar-39"
 claim_hash = "4240d7022b"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table: 'Tarromin tar' level 39, XP 55 (full text lines 214-217)."
+detail = "wiki Herblore revid 536971 (2011-05-22, before build 2011-05-23): potion table row 'Tarromin tar' shows level 39, xp 55 (wiki-536971.txt lines 214-217). Numbers checked: 39 ok, 55 ok."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -170,7 +162,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-summoning-potion-40"
 claim_hash = "704a8dbf30"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table: 'Summoning potion' level 40, XP 92 (full text lines 223-226)."
+detail = "wiki Herblore revid 536971 (2011-05-22, before build 2011-05-23): row 'Summoning potion' shows level 40, xp 92 (lines 223-226). Numbers checked: 40 ok, 92 ok."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -178,7 +170,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-crafting-potion-42"
 claim_hash = "3ae50c1fca"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table: 'Crafting potion' level 42, XP 95 (full text lines 232-235)."
+detail = "wiki Herblore revid 536971 (2011-05-22, before build 2011-05-23): row 'Crafting potion' shows level 42, xp 95 (lines 232-235). Numbers checked: 42 ok, 95 ok."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -186,7 +178,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-harralander-tar-44"
 claim_hash = "2e3b480643"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table: 'Harralander tar' level 44, XP 72.5 (full text lines 241-244)."
+detail = "wiki Herblore revid 536971 (2011-05-22, before build 2011-05-23): row 'Harralander tar' shows level 44, xp 72.5 (lines 241-244). Numbers checked: 44 ok, 72.5 ok."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -194,7 +186,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-super-attack-45"
 claim_hash = "d462790e26"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table: 'Super attack' level 45, XP 100 (full text lines 250-253)."
+detail = "wiki Herblore revid 536971 (2011-05-22, before build 2011-05-23): row 'Super attack' shows level 45, xp 100 (lines 250-253). Numbers checked: 45 ok, 100 ok."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -202,7 +194,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-vial-of-stench-46"
 claim_hash = "fd441e89d4"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table: 'Vial of stench' level 46 (XP cell empty) (full text lines 259-261)."
+detail = "wiki Herblore revid 536971 (2011-05-22, before build 2011-05-23): row 'Vial of stench' shows level 46 with no xp value (lines 259-262). Numbers checked: 46 ok. The claim gives no xp, so none is compared."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -210,7 +202,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-super-antipoison-48"
 claim_hash = "bf7f493b76"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table: 'Super antipoison' level 48, XP 106.3 (full text lines 268-271)."
+detail = "wiki Herblore revid 536971 (2011-05-22, before build 2011-05-23): row 'Super antipoison' shows level 48, xp 106.3 (lines 268-271). Numbers checked: 48 ok, 106.3 ok."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -218,7 +210,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-fishing-potion-50"
 claim_hash = "398995d01e"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), wikitext lines 277-281: row [[Fishing potion]] with level 50 and xp 112.5."
+detail = "wiki Herblore revid 536971 (2011-05-22, before build 2011-05-23): row 'Fishing potion' shows level 50, xp 112.5 (lines 277-280). Numbers checked: 50 ok, 112.5 ok."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -226,7 +218,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-super-energy-52"
 claim_hash = "78fafcace5"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), wikitext lines 286-289: row [[Super energy]] with level 52 and xp 117.5."
+detail = "wiki Herblore revid 536971 (2011-05-22, before build 2011-05-23): row 'Super energy' shows level 52, xp 117.5 (lines 286-289). Numbers checked: 52 ok, 117.5 ok."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -234,7 +226,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-shrink-me-quick-52"
 claim_hash = "a1cbca79e0"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), wikitext lines 295-298: row [[Shrink-me-quick]] with level 52 and xp 6."
+detail = "wiki Herblore revid 536971 (2011-05-22, before build 2011-05-23): row 'Shrink-me-quick' shows level 52, xp 6 (lines 295-298). Numbers checked: 52 ok, 6 ok."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -242,7 +234,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-hunter-potion-53"
 claim_hash = "d98f997305"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), wikitext lines 304-307: row [[Hunter potion]] with level 53 and xp 120."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: Hunter potion Level 53, XP 120 (raw lines 304-307). Numbers checked: 53, 120."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -250,7 +242,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-super-strength-55"
 claim_hash = "3d48047e3a"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), wikitext lines 313-316: row [[Super strength]] with level 55 and xp 125."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: Super strength Level 55, XP 125 (raw lines 313-316). Numbers checked: 55, 125."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -258,7 +250,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-magic-essence-potion-57"
 claim_hash = "8f029e19ae"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), wikitext lines 322-325: row [[Magic essence potion]] with level 57 and xp 130."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: Magic essence potion Level 57, XP 130 (raw lines 322-325). Numbers checked: 57, 130."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -266,337 +258,7 @@ by = "haiku-5.5"
 fact = "wiki-levels-fletching-potion-58"
 claim_hash = "a98dac75a8"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), wikitext lines 331-334: row [[Fletching potion]] with level 58 and xp 132."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-super-restore-63"
-claim_hash = "34388355df"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), wikitext lines 349-352: row [[Super restore]] with level 63 and xp 142.5."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-sanfew-serum-65"
-claim_hash = "9925e9eceb"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), wikitext lines 358-361: row [[Sanfew serum]] with level 65 (xp column lists 96/128/160/192 by dose, not part of this claim)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-super-defence-66"
-claim_hash = "3f1f933d98"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 367-370: Super defence, Level 66, XP 150."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-antifire-69"
-claim_hash = "e46ea854fd"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 385-388: Antifire, Level 69, XP 157.5."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-ranging-potion-72"
-claim_hash = "b4057cba3c"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 394-397: Ranging potion, Level 72, XP 162.5."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-magic-potion-76"
-claim_hash = "efd5c196be"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 412-415: Magic potion, Level 76, XP 172.5."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-zamorak-brew-78"
-claim_hash = "fdd3e59b8f"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 421-424: Zamorak brew, Level 78, XP 175."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-saradomin-brew-81"
-claim_hash = "89c3d295b6"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 439-442: Saradomin brew, Level 81, XP 180."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-recover-special-84"
-claim_hash = "49c588a886"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table row 'Recover special': Level 84, XP 200 (full text lines 457-461). Source predates build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-super-antifire-85"
-claim_hash = "fc80cec739"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), row 'Super antifire': Level 85, XP 210 (lines 466-470). Source predates build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-extreme-attack-88"
-claim_hash = "bd16a8d8c6"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), row 'Extreme attack': Level 88, XP 220 (lines 475-479). Source predates build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-extreme-strength-89"
-claim_hash = "7da504bb6a"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), row 'Extreme strength': Level 89, XP 230 (lines 484-488). Source predates build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-extreme-defence-90"
-claim_hash = "49d62e0db9"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), row 'Extreme defence': Level 90, XP 240 (lines 493-497). Source predates build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-extreme-magic-91"
-claim_hash = "bb0188e9a1"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), row 'Extreme magic': Level 91, XP 250 (lines 502-506). Source predates build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-extreme-ranging-92"
-claim_hash = "037a438e4e"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), row 'Extreme ranging': Level 92, XP 260 (lines 511-515). Source predates build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-super-prayer-94"
-claim_hash = "21c916327e"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), row 'Super prayer': Level 94, XP 270 (lines 520-524). Source predates build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-overload-96"
-claim_hash = "876eb180c0"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), row 'Overload': Level 96, XP 1000 (lines 529-533). Source predates build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-attack-mix-4"
-claim_hash = "23323b6d0b"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian mixes table row 'Attack mix': Level 4, XP 8 (lines 562-566). Source predates build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-anti-poison-mix-6"
-claim_hash = "ef52922eb3"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, lines 568-572: Anti-poison mix, Add = Roe, Level 6, XP 12. Columns are Mix, Image, Add, Level, XP."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-relicym-s-balm-mix-9"
-claim_hash = "7ad25ce6f8"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, lines 574-578: Relicym's balm mix, Add = Roe, Level 9, XP 14."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-strength-mix-14"
-claim_hash = "f5a55c35f7"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, lines 580-584: Strength mix, Add = Roe, Level 14, XP 17."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-stat-restore-mix-24"
-claim_hash = "82a842b9c4"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, lines 586-590: Stat restore mix, Add = Roe, Level 24, XP 21."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-energy-mix-29"
-claim_hash = "50caefb1fe"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, lines 592-596: Energy mix, Add = Caviar, Level 29, XP 23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-defence-mix-33"
-claim_hash = "63048a0ea5"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, lines 598-602: Defence mix, Add = Caviar, Level 33, XP 25."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-agility-mix-37"
-claim_hash = "ef38c0c505"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, lines 604-608: Agility mix, Add = Caviar, Level 37, XP 27."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-combat-mix-40"
-claim_hash = "5f3059e262"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, lines 610-614: Combat mix, Add = Caviar, Level 40, XP 28."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-prayer-mix-42"
-claim_hash = "49909aebb3"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, lines 616-620: Prayer mix, Add = Caviar, Level 42, XP 29."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-super-attack-mix-47"
-claim_hash = "cbca849996"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, lines 622-626: Super attack mix, Add = Caviar, Level 47, XP 33."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-super-anti-poison-mix-51"
-claim_hash = "dda0d3f7b9"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), mix table (header at line 556: Mix | Image | Add | Level | XP), row 628-632: Super anti-poison mix, level 51, XP 35."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-fishing-mix-53"
-claim_hash = "9c9cb6b09f"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), mix table rows 634-638: Fishing mix, level 53, XP 38."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-super-energy-mix-56"
-claim_hash = "1a47c3a0a2"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), mix table rows 640-644: Super energy mix, level 56, XP 39."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-hunting-mix-58"
-claim_hash = "877476bc10"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), mix table rows 646-650: Hunting mix, level 58, XP 40."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-super-strength-mix-59"
-claim_hash = "7b59e7f1f1"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), mix table rows 652-656: Super strength mix, level 59, XP 42."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-magic-essence-mix-61"
-claim_hash = "2e732323cd"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), mix table rows 658-662: Magic essence mix, level 61, XP 43."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-super-restore-mix-67"
-claim_hash = "ca7c362995"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), mix table rows 664-668: Super restore mix, level 67, XP 48."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-super-defence-mix-71"
-claim_hash = "bedd42c0f6"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), mix table rows 670-674: Super defence mix, level 71, XP 50."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-antifire-mix-75"
-claim_hash = "d96dacb5cf"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), mix table rows 682-686: Antifire mix, level 75, XP 53."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-ranging-mix-80"
-claim_hash = "260328ac86"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), mix table rows 688-692: Ranging mix, level 80, XP 54."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-magic-mix-83"
-claim_hash = "fe6955416a"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), Mix table (header lines 556-560: Mix | Image | Add | Level | XP), row 'Magic mix' at lines 694-698: Add = Caviar, Level = 83, XP = 57. Matches claim: level 83, xp 57."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "wiki-levels-zamorak-mix-85"
-claim_hash = "58c913378c"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), Mix table (header lines 556-560: Mix | Image | Add | Level | XP), row 'Zamorak mix' at lines 700-704: Add = Caviar, Level = 85, XP = 58. Matches claim: level 85, xp 58."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-
-[[checks]]
-fact = "wiki-levels-antipoison-5"
-claim_hash = "326c56b921"
-result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table line 59-62: Antipoison, level 5, XP 37.5."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: Fletching potion Level 58, XP 132 (raw lines 331-334). Numbers checked: 58, 132."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -604,7 +266,31 @@ by = "haiku-5.5"
 fact = "wiki-levels-weapon-poison-60"
 claim_hash = "f25f6616a5"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table lines 340-343: Weapon poison, level 60, XP 137.5."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: Weapon poison Level 60, XP 137.5 (raw lines 340-343). Numbers checked: 60, 137.5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-super-restore-63"
+claim_hash = "34388355df"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: Super restore Level 63, XP 142.5 (raw lines 349-352). Numbers checked: 63, 142.5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-sanfew-serum-65"
+claim_hash = "9925e9eceb"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: Sanfew serum Level 65 (raw lines 358-361). Numbers checked: 65."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-super-defence-66"
+claim_hash = "3f1f933d98"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: Super defence Level 66, XP 150 (raw lines 367-370). Numbers checked: 66, 150."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -612,7 +298,23 @@ by = "haiku-5.5"
 fact = "wiki-levels-antipoison-68"
 claim_hash = "c0f31474e2"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table lines 376-379: Antipoison+, level 68, XP 155."
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: Antipoison+ Level 68, XP 155 (raw lines 376-379). Numbers checked: 68, 155."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-antifire-69"
+claim_hash = "e46ea854fd"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potions table: Antifire Level 69, XP 157.5 (raw lines 385-388). Numbers checked: 69, 157.5."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-ranging-potion-72"
+claim_hash = "b4057cba3c"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 394-401, Ranging potion row: Level 72, XP 162.5. Numbers checked: 72 ok, 162.5 ok."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -620,7 +322,23 @@ by = "haiku-5.5"
 fact = "wiki-levels-weapon-poison-73"
 claim_hash = "7294d1c6f4"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table lines 403-406: Weapon poison+, level 73, XP 165."
+detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 403-410, Weapon poison+ row: Level 73, XP 165. Numbers checked: 73 ok, 165 ok."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-magic-potion-76"
+claim_hash = "efd5c196be"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 412-419, Magic potion row: Level 76, XP 172.5. Numbers checked: 76 ok, 172.5 ok."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-zamorak-brew-78"
+claim_hash = "fdd3e59b8f"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 421-428, Zamorak brew row: Level 78, XP 175. Numbers checked: 78 ok, 175 ok."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -628,7 +346,15 @@ by = "haiku-5.5"
 fact = "wiki-levels-antipoison-79"
 claim_hash = "66a339bfd2"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table lines 430-433: Antipoison++, level 79, XP 177.5."
+detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 430-437, Antipoison++ row: Level 79, XP 177.5. Numbers checked: 79 ok, 177.5 ok."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-saradomin-brew-81"
+claim_hash = "89c3d295b6"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 439-446, Saradomin brew row: Level 81, XP 180. Numbers checked: 81 ok, 180 ok."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -636,6 +362,279 @@ by = "haiku-5.5"
 fact = "wiki-levels-weapon-poison-82"
 claim_hash = "3f9712eecf"
 result = "ok"
-detail = "wiki Herblore revid 536971 (2011-05-22), potion table lines 448-451: Weapon poison++, level 82, XP 190."
+detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 448-455, Weapon poison++ row: Level 82, XP 190. Numbers checked: 82 ok, 190 ok."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-recover-special-84"
+claim_hash = "49c588a886"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 457-464, Recover special row: Level 84, XP 200. Numbers checked: 84 ok, 200 ok."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-super-antifire-85"
+claim_hash = "fc80cec739"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 466-473, Super antifire row: Level 85, XP 210. Numbers checked: 85 ok, 210 ok."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-extreme-attack-88"
+claim_hash = "bd16a8d8c6"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), full text lines 475-482, Extreme attack row: Level 88, XP 220. Numbers checked: 88 ok, 220 ok."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-extreme-strength-89"
+claim_hash = "7da504bb6a"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potion table (cols Potion|Image|Level|XP) lines 484-487: Extreme strength, Level 89, XP 230. Numbers checked: 89, 230. Both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-extreme-defence-90"
+claim_hash = "49d62e0db9"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potion table lines 493-496: Extreme defence, Level 90, XP 240. Numbers checked: 90, 240. Both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-extreme-magic-91"
+claim_hash = "bb0188e9a1"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potion table lines 502-505: Extreme magic, Level 91, XP 250. Numbers checked: 91, 250. Both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-extreme-ranging-92"
+claim_hash = "037a438e4e"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potion table lines 511-514: Extreme ranging, Level 92, XP 260. Numbers checked: 92, 260. Both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-super-prayer-94"
+claim_hash = "21c916327e"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potion table lines 520-523: Super prayer, Level 94, XP 270. Numbers checked: 94, 270. Both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-overload-96"
+claim_hash = "876eb180c0"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), potion table lines 529-532: Overload, Level 96, XP 1000. Numbers checked: 96, 1000. Both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-attack-mix-4"
+claim_hash = "23323b6d0b"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table (cols Mix|Image|Add|Level|XP) lines 562-566: Attack mix, Add Roe, Level 4, XP 8. Numbers checked: 4, 8. Both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-anti-poison-mix-6"
+claim_hash = "ef52922eb3"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table lines 568-572: Anti-poison mix, Add Roe, Level 6, XP 12. Numbers checked: 6, 12. Both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-relicym-s-balm-mix-9"
+claim_hash = "7ad25ce6f8"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table lines 574-578: Relicym's balm mix, Add Roe, Level 9, XP 14. Numbers checked: 9, 14. Both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-strength-mix-14"
+claim_hash = "f5a55c35f7"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table lines 580-584: Strength mix, Add Roe, Level 14, XP 17. Numbers checked: 14, 17. Both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-stat-restore-mix-24"
+claim_hash = "82a842b9c4"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), mix table lines 586-590: Stat restore mix, add Roe, Level 24, XP 21. Claim numbers 24 and 21 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-energy-mix-29"
+claim_hash = "50caefb1fe"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), mix table lines 592-596: Energy mix, add Caviar, Level 29, XP 23. Claim numbers 29 and 23 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-defence-mix-33"
+claim_hash = "63048a0ea5"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), mix table lines 598-602: Defence mix, add Caviar, Level 33, XP 25. Claim numbers 33 and 25 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-agility-mix-37"
+claim_hash = "ef38c0c505"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), mix table lines 604-608: Agility mix, add Caviar, Level 37, XP 27. Claim numbers 37 and 27 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-combat-mix-40"
+claim_hash = "5f3059e262"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), mix table lines 610-614: Combat mix, add Caviar, Level 40, XP 28. Claim numbers 40 and 28 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-prayer-mix-42"
+claim_hash = "49909aebb3"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), mix table lines 616-620: Prayer mix, add Caviar, Level 42, XP 29. Claim numbers 42 and 29 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-super-attack-mix-47"
+claim_hash = "cbca849996"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), mix table lines 622-626: Super attack mix, add Caviar, Level 47, XP 33. Claim numbers 47 and 33 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-super-anti-poison-mix-51"
+claim_hash = "dda0d3f7b9"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), mix table lines 628-632: Super anti-poison mix, add Caviar, Level 51, XP 35. Claim numbers 51 and 35 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-fishing-mix-53"
+claim_hash = "9c9cb6b09f"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), mix table lines 634-638: Fishing mix, add Caviar, Level 53, XP 38. Claim numbers 53 and 38 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-super-energy-mix-56"
+claim_hash = "1a47c3a0a2"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), mix table lines 640-644: Super energy mix, add Caviar, Level 56, XP 39. Claim numbers 56 and 39 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-hunting-mix-58"
+claim_hash = "877476bc10"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, line 646-650: Hunting mix, Level 58, XP 40. Claim numbers 58 and 40 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-super-strength-mix-59"
+claim_hash = "7b59e7f1f1"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, line 652-656: Super strength mix, Level 59, XP 42. Claim numbers 59 and 42 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-magic-essence-mix-61"
+claim_hash = "2e732323cd"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, line 658-662: Magic essence mix, Level 61, XP 43. Claim numbers 61 and 43 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-super-restore-mix-67"
+claim_hash = "ca7c362995"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, line 664-668: Super restore mix, Level 67, XP 48. Claim numbers 67 and 48 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-super-defence-mix-71"
+claim_hash = "bedd42c0f6"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, line 670-674: Super defence mix, Level 71, XP 50. Claim numbers 71 and 50 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-antifire-mix-75"
+claim_hash = "d96dacb5cf"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, line 682-686: Antifire mix, Level 75, XP 53. Claim numbers 75 and 53 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-ranging-mix-80"
+claim_hash = "260328ac86"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, line 688-692: Ranging mix, Level 80, XP 54. Claim numbers 80 and 54 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-magic-mix-83"
+claim_hash = "fe6955416a"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, line 694-698: Magic mix, Level 83, XP 57. Claim numbers 83 and 57 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-levels-zamorak-mix-85"
+claim_hash = "58c913378c"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Barbarian potions table, line 700-704: Zamorak mix, Level 85, XP 58. Claim numbers 85 and 58 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "xp-table"
+claim_hash = "df74ae2019"
+result = "ok"
+detail = "wiki Experience revid 531309 (2011-05-20), level table row 99 (lines 432-433): '99' | '13,034,431'. Numbers in claim: 99, 13,034,431. Both match. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "agility:xp-table"
+
+[[checks]]
+fact = "method-weapon-poison"
+claim_hash = "b8089a0fb8"
+result = "ok"
+detail = "wiki Herblore revid 536971 (2011-05-22), Weapon poison row (lines 340-343): level 60, xp 137.5. Numbers in claim: 60, 137.5. Both match the row. Source is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"

@@ -697,57 +697,57 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_mining]
 [[facts]]
 id = "method-rune-essence-table"
 section = "xp"
-claim = "Training method 'rune_essence_table': our config says level 1, xp 5.0 per action (config xp is in tenths). wiki 'Rune essence': level 1, xp 5."
+claim = "Training method 'rune_essence_table': wiki 'Rune essence': level 1, xp 5."
 sources = ["wiki-mining"]
 status = "single"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:1"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:1: rock=blankrunestone; ore_name=rune stones; rock_output=blankrune; rock_level=1; rock_exp=50; rock_successchance=256,256"
+note = "ours: level 1, xp 5.0 per action (config xp is in tenths) | config row content/647/scripts/skill_mining/configs/mine.dbrow:1: rock=blankrunestone; ore_name=rune stones; rock_output=blankrune; rock_level=1; rock_exp=50; rock_successchance=256,256"
 needs = "a second 2011 source"
 
 [[facts]]
 id = "method-clay-rock-table"
 section = "xp"
-claim = "Training method 'clay_rock_table': level 1 to use (647 skill guide 'Clay'); our config says level 1, xp 5.0 per action (config xp is in tenths). wiki 'Clay': level 1, xp 5."
+claim = "Training method 'clay_rock_table': level 1 to use (647 skill guide 'Clay'). wiki 'Clay': level 1, xp 5."
 sources = ["cs2-guide-mining", "wiki-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:10"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:10: rock=rocks_5766,rocks_5767,rocks_9711,rocks_9713,rocks_10577,rock; ore_name=clay; rock_output=clay; rock_level=1; rock_exp=50; rock_successchance=128,400; rock_respawnrate=6"
+note = "ours: level 1, xp 5.0 per action (config xp is in tenths) | config row content/647/scripts/skill_mining/configs/mine.dbrow:10: rock=rocks_5766,rocks_5767,rocks_9711,rocks_9713,rocks_10577,rock; ore_name=clay; rock_output=clay; rock_level=1; rock_exp=50; rock_successchance=128,400; rock_respawnrate=6"
 
 [[facts]]
 id = "method-copper-rock-table"
 section = "xp"
-claim = "Training method 'copper_rock_table': level 1 to use (647 skill guide 'Copper ore'); our config says level 1, xp 17.5 per action (config xp is in tenths)."
+claim = "Training method 'copper_rock_table': level 1 to use (647 skill guide 'Copper ore')."
 sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:40"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:40: rock=rocks_5779,rocks_5780,rocks_5781,rocks_9708,rocks_9709,rocks; ore_name=copper; rock_output=copper_ore; rock_level=1; rock_exp=175; rock_successchance=128,400; rock_respawnrate=10"
+note = "ours: level 1, xp 17.5 per action (config xp is in tenths) | config row content/647/scripts/skill_mining/configs/mine.dbrow:40: rock=rocks_5779,rocks_5780,rocks_5781,rocks_9708,rocks_9709,rocks; ore_name=copper; rock_output=copper_ore; rock_level=1; rock_exp=175; rock_successchance=128,400; rock_respawnrate=10"
 
 [[facts]]
 id = "method-tin-rock-table"
 section = "xp"
-claim = "Training method 'tin_rock_table': level 1 to use (647 skill guide 'Tin ore'); our config says level 1, xp 17.5 per action (config xp is in tenths)."
+claim = "Training method 'tin_rock_table': level 1 to use (647 skill guide 'Tin ore')."
 sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:79"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:79: rock=rocks_5776,rocks_5777,rocks_5778,rocks_11933,rocks_11934,roc; ore_name=tin; rock_output=tin_ore; rock_level=1; rock_exp=175; rock_successchance=128,400; rock_respawnrate=10"
+note = "ours: level 1, xp 17.5 per action (config xp is in tenths) | config row content/647/scripts/skill_mining/configs/mine.dbrow:79: rock=rocks_5776,rocks_5777,rocks_5778,rocks_11933,rocks_11934,roc; ore_name=tin; rock_output=tin_ore; rock_level=1; rock_exp=175; rock_successchance=128,400; rock_respawnrate=10"
 
 [[facts]]
 id = "method-iron-rock-table"
 section = "xp"
-claim = "Training method 'iron_rock_table': level 15 to use (647 skill guide 'Iron ore'); our config says level 15, xp 35.0 per action (config xp is in tenths)."
+claim = "Training method 'iron_rock_table': level 15 to use (647 skill guide 'Iron ore')."
 sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:118"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:118: rock=rocks_5773,rocks_5774,rocks_5775,rocks_6943,rocks_6944,rocks; ore_name=iron; rock_output=iron_ore; rock_level=15; rock_exp=350; rock_successchance=96,350; rock_respawnrate=20"
+note = "ours: level 15, xp 35.0 per action (config xp is in tenths) | config row content/647/scripts/skill_mining/configs/mine.dbrow:118: rock=rocks_5773,rocks_5774,rocks_5775,rocks_6943,rocks_6944,rocks; ore_name=iron; rock_output=iron_ore; rock_level=15; rock_exp=350; rock_successchance=96,350; rock_respawnrate=20"
 
 [[facts]]
 id = "method-coal-rock-table"
 section = "xp"
-claim = "Training method 'coal_rock_table': level 30 to use (647 skill guide 'Coal'); our config says level 30, xp 50.0 per action (config xp is in tenths). wiki 'Coal': level 30, xp 50."
+claim = "Training method 'coal_rock_table': level 30 to use (647 skill guide 'Coal'). wiki 'Coal': level 30, xp 50."
 sources = ["cs2-guide-mining", "wiki-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:162"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:162: rock=rocks_5770,rocks_5771,rocks_5772,rocks_10948,rocks_11930,roc; ore_name=coal; rock_output=coal; rock_level=30; rock_exp=500; rock_successchance=16,100; rock_respawnrate=100"
+note = "ours: level 30, xp 50.0 per action (config xp is in tenths) | config row content/647/scripts/skill_mining/configs/mine.dbrow:162: rock=rocks_5770,rocks_5771,rocks_5772,rocks_10948,rocks_11930,roc; ore_name=coal; rock_output=coal; rock_level=30; rock_exp=500; rock_successchance=16,100; rock_respawnrate=100"
 
 [[facts]]
 id = "method-gold-rock-table"
@@ -762,56 +762,56 @@ sources = []
 [[facts]]
 id = "method-silver-rock-table"
 section = "xp"
-claim = "Training method 'silver_rock_table': level 20 to use (647 skill guide 'Silver ore'); our config says level 20, xp 40.0 per action (config xp is in tenths)."
+claim = "Training method 'silver_rock_table': level 20 to use (647 skill guide 'Silver ore')."
 sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:241"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:241: rock=rocks_6945,rocks_6946,rocks_9714,rocks_9716,rocks_11186,rock; ore_name=silver; rock_output=silver_ore; rock_level=20; rock_exp=400; rock_successchance=25,200; rock_respawnrate=200"
+note = "ours: level 20, xp 40.0 per action (config xp is in tenths) | config row content/647/scripts/skill_mining/configs/mine.dbrow:241: rock=rocks_6945,rocks_6946,rocks_9714,rocks_9716,rocks_11186,rock; ore_name=silver; rock_output=silver_ore; rock_level=20; rock_exp=400; rock_successchance=25,200; rock_respawnrate=200"
 
 [[facts]]
 id = "method-mithril-rock-table"
 section = "xp"
-claim = "Training method 'mithril_rock_table': level 55 to use (647 skill guide 'Mithril ore'); our config says level 55, xp 80.0 per action (config xp is in tenths)."
+claim = "Training method 'mithril_rock_table': level 55 to use (647 skill guide 'Mithril ore')."
 sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:277"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:277: rock=rocks_5784,rocks_5785,rocks_5786,rocks_11942,rocks_11943,roc; ore_name=mithril; rock_output=mithril_ore; rock_level=55; rock_exp=800; rock_successchance=5,50; rock_respawnrate=400"
+note = "ours: level 55, xp 80.0 per action (config xp is in tenths) | config row content/647/scripts/skill_mining/configs/mine.dbrow:277: rock=rocks_5784,rocks_5785,rocks_5786,rocks_11942,rocks_11943,roc; ore_name=mithril; rock_output=mithril_ore; rock_level=55; rock_exp=800; rock_successchance=5,50; rock_respawnrate=400"
 
 [[facts]]
 id = "method-adamantite-rock-table"
 section = "xp"
-claim = "Training method 'adamantite_rock_table': level 70 to use (647 skill guide 'Adamantite ore'); our config says level 70, xp 95.0 per action (config xp is in tenths)."
+claim = "Training method 'adamantite_rock_table': level 70 to use (647 skill guide 'Adamantite ore')."
 sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:311"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:311: rock=rocks_5782,rocks_5783,rocks_11939,rocks_11941,rocks_14862,ro; ore_name=adamantite; rock_output=adamantite_ore; rock_level=70; rock_exp=950; rock_successchance=2,25; rock_respawnrate=800"
+note = "ours: level 70, xp 95.0 per action (config xp is in tenths) | config row content/647/scripts/skill_mining/configs/mine.dbrow:311: rock=rocks_5782,rocks_5783,rocks_11939,rocks_11941,rocks_14862,ro; ore_name=adamantite; rock_output=adamantite_ore; rock_level=70; rock_exp=950; rock_successchance=2,25; rock_respawnrate=800"
 
 [[facts]]
 id = "method-runite-rock-table"
 section = "xp"
-claim = "Training method 'runite_rock_table': level 85 to use (647 skill guide 'Runite ore'); our config says level 85, xp 125.0 per action (config xp is in tenths)."
+claim = "Training method 'runite_rock_table': level 85 to use (647 skill guide 'Runite ore')."
 sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:342"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:342: rock=rocks_14859,rocks_14860,rocks_33078,rocks_33079,rocks_37208,; ore_name=runite; rock_output=runite_ore; rock_level=85; rock_exp=1250; rock_successchance=1,18; rock_respawnrate=2400"
+note = "ours: level 85, xp 125.0 per action (config xp is in tenths) | config row content/647/scripts/skill_mining/configs/mine.dbrow:342: rock=rocks_14859,rocks_14860,rocks_33078,rocks_33079,rocks_37208,; ore_name=runite; rock_output=runite_ore; rock_level=85; rock_exp=1250; rock_successchance=1,18; rock_respawnrate=2400"
 
 [[facts]]
 id = "method-blurite-rock"
 section = "xp"
-claim = "Training method 'blurite_rock': level 10 to use (647 skill guide 'Blurite ore'); our config says level 10, xp 17.5 per action (config xp is in tenths)."
+claim = "Training method 'blurite_rock': level 10 to use (647 skill guide 'Blurite ore')."
 sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:360"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:360: rock=rocks_33221; ore_name=blurite; rock_output=blurite_ore; rock_level=10; rock_exp=175; rock_successchance=95,350; rock_respawnrate=80"
+note = "ours: level 10, xp 17.5 per action (config xp is in tenths) | config row content/647/scripts/skill_mining/configs/mine.dbrow:360: rock=rocks_33221; ore_name=blurite; rock_output=blurite_ore; rock_level=10; rock_exp=175; rock_successchance=95,350; rock_respawnrate=80"
 
 [[facts]]
 id = "method-gem-rock"
 section = "xp"
-claim = "Training method 'gem_rock': our config says level 40, xp 65.0 per action (config xp is in tenths). wiki 'Gem Rock': level 40, xp 65."
+claim = "Training method 'gem_rock': wiki 'Gem Rock': level 40, xp 65."
 sources = ["wiki-mining"]
 status = "single"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:370"
-note = "config row content/647/scripts/skill_mining/configs/mine.dbrow:370: rock=rocks_11179,rocks_11180,rocks_11181,rocks_11194,rocks_11195,; ore_name=gems; rock_level=40; rock_exp=650; rock_successchance=28,70; rock_respawnrate=200"
+note = "ours: level 40, xp 65.0 per action (config xp is in tenths) | config row content/647/scripts/skill_mining/configs/mine.dbrow:370: rock=rocks_11179,rocks_11180,rocks_11181,rocks_11194,rocks_11195,; ore_name=gems; rock_level=40; rock_exp=650; rock_successchance=28,70; rock_respawnrate=200"
 needs = "a second 2011 source"
 
 [[facts]]
@@ -827,29 +827,29 @@ sources = []
 [[facts]]
 id = "method-limestone-rock3"
 section = "xp"
-claim = "Training method 'limestone_rock3': level 10 to use (647 skill guide 'Members: Limestone'); our config says level 10, xp 26.5 per action (config xp is in tenths)."
+claim = "Training method 'limestone_rock3': level 10 to use (647 skill guide 'Members: Limestone')."
 sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:397"
-note = "wiki row 'Limestone' (level 10) fits 3 config methods (limestone_rock3, limestone_rock2, limestone_rock1) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_mining/configs/mine.dbrow:397: rock=pile_of_rock; ore_name=limestone; rock_output=limestone; rock_level=10; rock_exp=265; rock_successchance=95,310; rock_respawnrate=10"
+note = "ours: level 10, xp 26.5 per action (config xp is in tenths) | wiki row 'Limestone' (level 10) fits 3 config methods (limestone_rock3, limestone_rock2, limestone_rock1) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_mining/configs/mine.dbrow:397: rock=pile_of_rock; ore_name=limestone; rock_output=limestone; rock_level=10; rock_exp=265; rock_successchance=95,310; rock_respawnrate=10"
 
 [[facts]]
 id = "method-limestone-rock2"
 section = "xp"
-claim = "Training method 'limestone_rock2': level 10 to use (647 skill guide 'Members: Limestone'); our config says level 10, xp 26.5 per action (config xp is in tenths)."
+claim = "Training method 'limestone_rock2': level 10 to use (647 skill guide 'Members: Limestone')."
 sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:407"
-note = "wiki row 'Limestone' (level 10) fits 3 config methods (limestone_rock3, limestone_rock2, limestone_rock1) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_mining/configs/mine.dbrow:407: rock=pile_of_rock_4028; ore_name=limestone; rock_output=limestone; rock_level=10; rock_exp=265; rock_successchance=95,310; rock_respawnrate=20"
+note = "ours: level 10, xp 26.5 per action (config xp is in tenths) | wiki row 'Limestone' (level 10) fits 3 config methods (limestone_rock3, limestone_rock2, limestone_rock1) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_mining/configs/mine.dbrow:407: rock=pile_of_rock_4028; ore_name=limestone; rock_output=limestone; rock_level=10; rock_exp=265; rock_successchance=95,310; rock_respawnrate=20"
 
 [[facts]]
 id = "method-limestone-rock1"
 section = "xp"
-claim = "Training method 'limestone_rock1': level 10 to use (647 skill guide 'Members: Limestone'); our config says level 10, xp 26.5 per action (config xp is in tenths)."
+claim = "Training method 'limestone_rock1': level 10 to use (647 skill guide 'Members: Limestone')."
 sources = ["cs2-guide-mining"]
 status = "settled"
 impl = "content/647/scripts/skill_mining/configs/mine.dbrow:417"
-note = "wiki row 'Limestone' (level 10) fits 3 config methods (limestone_rock3, limestone_rock2, limestone_rock1) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_mining/configs/mine.dbrow:417: rock=pile_of_rock_4029; ore_name=limestone; rock_output=limestone; rock_level=10; rock_exp=265; rock_successchance=95,310; rock_respawnrate=40"
+note = "ours: level 10, xp 26.5 per action (config xp is in tenths) | wiki row 'Limestone' (level 10) fits 3 config methods (limestone_rock3, limestone_rock2, limestone_rock1) and names none of them, so it is not used as a source for any | config row content/647/scripts/skill_mining/configs/mine.dbrow:417: rock=pile_of_rock_4029; ore_name=limestone; rock_output=limestone; rock_level=10; rock_exp=265; rock_successchance=95,310; rock_respawnrate=40"
 
 [[facts]]
 id = "wiki-levels-bronze-1"
@@ -862,7 +862,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-iron-1"
 section = "levels"
-claim = "Mining, table with columns 'Pickaxe | Mining level | Attack level* | Grand Exchange price': Iron: level 1. The page also lists 'Iron' at level 15 in the table with columns 'Image | Ore | Level | Xp | Notes'."
+claim = "Mining, table with columns 'Pickaxe | Mining level | Attack level* | Grand Exchange price': Iron: level 1. The page also lists 'Iron' at level 15, xp 35 in the table with columns 'Image | Ore | Level | Xp | Notes'."
 sources = ["wiki-mining"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -878,7 +878,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 [[facts]]
 id = "wiki-levels-mithril-21"
 section = "levels"
-claim = "Mining, table with columns 'Pickaxe | Mining level | Attack level* | Grand Exchange price': Mithril: level 21. The page also lists 'Mithril' at level 55 in the table with columns 'Image | Ore | Level | Xp | Notes'."
+claim = "Mining, table with columns 'Pickaxe | Mining level | Attack level* | Grand Exchange price': Mithril: level 21. The page also lists 'Mithril' at level 55, xp 80 in the table with columns 'Image | Ore | Level | Xp | Notes'."
 sources = ["wiki-mining"]
 status = "single"
 needs = "a second 2011 source (recording or the 647 cache)"
@@ -2072,7 +2072,7 @@ sources = []
 id = "ix-wiki-bronze-pickaxe-1"
 element = "wiki:mining:bronze-pickaxe"
 action = "train Mining with Bronze pickaxe"
-outcome = "Wiki: level 1"
+outcome = "Wiki 'Free-to-play Mining training', row 'Bronze pickaxe': level 1"
 sources = ["wiki-free-to-play-mining-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Bronze pickaxe' in skill_mining"
@@ -2082,7 +2082,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-iron-pickaxe-1"
 element = "wiki:mining:iron-pickaxe"
 action = "train Mining with Iron pickaxe"
-outcome = "Wiki: level 1"
+outcome = "Wiki 'Free-to-play Mining training', row 'Iron pickaxe': level 1"
 sources = ["wiki-free-to-play-mining-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Iron pickaxe' in skill_mining"
@@ -2092,7 +2092,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-steel-pickaxe-6"
 element = "wiki:mining:steel-pickaxe"
 action = "train Mining with Steel pickaxe"
-outcome = "Wiki: level 6"
+outcome = "Wiki 'Free-to-play Mining training', row 'Steel pickaxe': level 6"
 sources = ["wiki-free-to-play-mining-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Steel pickaxe' in skill_mining"
@@ -2102,7 +2102,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-mithril-pickaxe-21"
 element = "wiki:mining:mithril-pickaxe"
 action = "train Mining with Mithril pickaxe"
-outcome = "Wiki: level 21"
+outcome = "Wiki 'Free-to-play Mining training', row 'Mithril pickaxe': level 21"
 sources = ["wiki-free-to-play-mining-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Mithril pickaxe' in skill_mining"
@@ -2112,7 +2112,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-adamant-pickaxe-31"
 element = "wiki:mining:adamant-pickaxe"
 action = "train Mining with Adamant pickaxe"
-outcome = "Wiki: level 31"
+outcome = "Wiki 'Free-to-play Mining training', row 'Adamant pickaxe': level 31"
 sources = ["wiki-free-to-play-mining-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Adamant pickaxe' in skill_mining"
@@ -2122,7 +2122,7 @@ needs = "a second 2011 source (recording or the 647 cache)"
 id = "ix-wiki-rune-pickaxe-41"
 element = "wiki:mining:rune-pickaxe"
 action = "train Mining with Rune pickaxe"
-outcome = "Wiki: level 41"
+outcome = "Wiki 'Free-to-play Mining training', row 'Rune pickaxe': level 41"
 sources = ["wiki-free-to-play-mining-training"]
 status = "single"
 impl_gap = "no script found by name match for 'Rune pickaxe' in skill_mining"
