@@ -1,0 +1,663 @@
+[[checks]]
+fact = "req-f2p"
+claim_hash = "00c786b250"
+result = "ok"
+detail = "wiki Cook's Assistant revid 526409 (2011-04-28) line 101 '* 1 Quest Point', line 122 'Category:Free-to-play quests'. cache all.quest:38-42 [cook_quest] questpoints=1, with no requirement fields."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-items"
+claim_hash = "15f1c325ba"
+result = "wrong"
+detail = "wiki Cook's Assistant revid 526409 (2011-04-28) line 26 and line 71: the cook needs 'a bucket of top-quality milk, a pot of fine flour and a super large egg'. Line 74 gives the bucket for milk and the pot for flour. The claim lists only a bucket and a pot and omits the super large egg."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "unlocks"
+claim_hash = "fabdca2cd9"
+result = "ok"
+detail = "wiki Cook's Assistant revid 526409 (2011-04-28) line 111 '*Recipe for Disaster' and line 112 '*Medium and Hard Lumbridge and Draynor Tasks'. The list heading ('Required for') is not in the shown lines."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-inv-full"
+claim_hash = "66459b3549"
+result = "ok"
+detail = "void ~/src/void@e235f58 game/src/main/kotlin/content/area/misthalin/lumbridge/castle/Cook.kt lines 88-92: if (inventory.spaces < 2) the cook says \"Ah, I have some rewards for you but your inventory seems to be full.\" and questComplete() is not called. The else branch (lines 90-92) is the only path to questComplete(), which sets cooks_assistant to \"completed\" (line 122). So with fewer than 2 free spaces the quest stays open. Void is an undated gap-fill source, so the fact stays gap and needs a 2011 source."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "typo-foe"
+claim_hash = "0a187b4cf6"
+result = "wrong"
+detail = "void ~/src/void@e235f58 game/src/main/kotlin/content/area/misthalin/lumbridge/farm/GillieGroats.kt line 55: the \"foe Duke Horacio\" line is the player's line, player<Happy>(\"Most certainly! It's for the cook to make a cake foe Duke Horacio!\"), not Gillie's. Gillie's line at line 56 (\"Wow, it's quite an honour...\") has no typo. The claim places the typo in a Gillie dialogue line. Void is undated, so no source-late applies. MillieMiller.kt and MilkCow.kt were not checked because the claim is about Gillie's line only."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-flour"
+claim_hash = "fc94824d42"
+result = "ok"
+detail = "wiki-quest revid 526409 (2011-04-28) lines 86-87: pick wheat in the field north-west of Fred the Farmer's farm; go north to Mill Lane Mill and talk to Millie Miller about extra fine flour; go up to the top floor, put the grain in the hopper and pull the lever; on the ground floor, with a pot in inventory, use it on the flour bin. wiki-flour revid 531379 has no full text in the dump and no lines shown; the claim is settled by wiki-quest."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-milk"
+claim_hash = "c3aed194ff"
+result = "ok"
+detail = "wiki-quest revid 526409 (2011-04-28), dump line 79: 'Just left-click on the cow with a bucket in your inventory'; line 81: cow field east of River Lum, talk to Gillie Groats, her prized cow is east of her by the fence, bucket beside the cow. wiki-cow revid 548236 (2011-05-19), line 17: cow 'attached to a red rope east of Gillie Groats'. wiki-milk revid 558646 (2011-05-19), line 19: cow field 'located across River Lum near the Lumbridge Furnace'. Dates are as recorded in the spec; the dump files carry no timestamps."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-cow-not-on-quest"
+claim_hash = "4b8b2de429"
+result = "ok"
+detail = "wiki-cow revid 548236 (2011-05-19), line 17: 'The Prized dairy cow is only used during the Cook's Assistant quest.' ... 'You may not otherwise milk this cow.' (the lines shown were truncated; the sentence is in the full text)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "spawn-bucket"
+claim_hash = "496e6ec820"
+result = "ok"
+detail = "wiki-cow revid 548236 (2011-05-19), line 17: 'There is a bucket respawn point near the [[Cow]].' The sentence sits in the Prized dairy cow article. The link target is the Cow race, not the prized cow, and no tile is given. Dated 2011-05-19 per the spec."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-egg"
+claim_hash = "f417ea5cd4"
+result = "ok"
+detail = "wiki-egg revid 556337 (2011-05-13), line 18: 'It is on the floor, but players cannot pick it up if they aren't doing the quest Cook's Assistant' and the item 'respawns at the Fred the Farmer's house chicken yard'. The pick-up is implied by the quest restriction, not stated outright. wiki-quest revid 526409 (2011-04-28), lines 91-92: one super large egg respawn at Fred's farm and one at the chicken farm north-east."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "spawn-egg"
+claim_hash = "cd6e8a421c"
+result = "ok"
+detail = "wiki-quest revid 526409 (2011-04-28), line 91: 'Fred the Farmer's farm ... There is one super large egg respawn here.' Line 92: 'The farm to the north-east of Lumbridge, east of the River Lum ... chicken farm on the west side of the path. There is one super large egg respawn in this farm.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "msg-egg-not-on-quest"
+claim_hash = "33674c43f5"
+result = "ok"
+detail = "wiki-egg revid 556337 (2011-05-13), line 18: 'players cannot pick it up if they aren't doing the quest Cook's Assistant, even with tele-grab. If a player tries, they will receive the message, \"You have no reason to pick that egg up; eggs of that size are only useful for royal cakes.\"' The wording matches the claim exactly. 'tele-grab' is the wiki's name for Telekinetic Grab."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "journal"
+claim_hash = "5635b0b6da"
+result = "ok"
+detail = "void source (read from the working tree at ~/src/void; I did not confirm it is commit e235f58). game/src/main/kotlin/content/quest/free/cooks_assistant/CooksAssistant.kt: not started (else branch, lines 78-81) is 'I can start this quest by speaking to the Cook in the kitchen of Lumbridge Castle.'; in progress (started, lines 26-77) each given ingredient (cooks_assistant_milk/flour/egg == 1, lines 33-34, 43-44, 53-54) is written with the <str> tag, which is strikethrough; completed (lines 14-25) ends with 'QUEST COMPLETE!'. This is Void code, not 2011 evidence, so the spec's gap status still stands."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-items"
+claim_hash = "b80b6dc7e5"
+result = "ok"
+detail = "wiki-quest revid 526409 (2011-04-28, before build 2011-05-23): line 26 says the cook needs 'a bucket of top-quality milk, a pot of fine flour and a super large egg'. Line 71 says he wants those items brought back. Line 79 says milking the cow needs 'a bucket' in inventory, line 87 says 'if you have a pot in your inventory, use it on the flour bin', and lines 64-65 list Bucket and Pot as required items."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "typo-foe"
+claim_hash = "c6942abc9c"
+result = "ok"
+detail = "void ~/src/void game/src/main/kotlin/content/area/misthalin/lumbridge/farm/GillieGroats.kt:55 has player<Happy>(\"Most certainly! It's for the cook to make a cake foe Duke Horacio!\"), so the code uses the 'foe' spelling. This only shows Void's line; the 2011 line is not established by any source here. MillieMiller.kt:26 uses 'Duke Horacio' without 'foe'; MilkCow.kt was not checked."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-start"
+claim_hash = "a4bd6e1034"
+result = "ok"
+detail = "wiki revid 526409 (2011-04-28), line 57: go to Lumbridge Castle and talk to the cook. Line 71: 'talk to the cook in the kitchen of Lumbridge Castle's first floor'. rec-20110520 has no known video id and was not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "step-map-markers"
+claim_hash = "d70a30cd57"
+result = "ok"
+detail = "wiki revid 526409, line 71: 'If you ask where the ingredients can be found, he will mark places on your world map in red'. rec-20110520 has no known video id and was not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "reward-xp"
+claim_hash = "05925bada0"
+result = "ok"
+detail = "wiki revid 526409, line 102: '300 Cooking experience'. A-JAsglDtjE frames at 212.28s show a Cooking level-up after 'Quest complete!', but no XP amount was seen, so the number rests on the wiki."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "reward-coins"
+claim_hash = "afc9351560"
+result = "ok"
+detail = "wiki revid 526409, line 104: '500 coins' (line 32 agrees). The amount was not seen in the A-JAsglDtjE frames opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "reward-sardines"
+claim_hash = "30ef925988"
+result = "ok"
+detail = "wiki revid 526409, line 105: '20 sardines'; line 32: '20 sardines (noted)'. The reward was not seen in the A-JAsglDtjE frames opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "reward-range"
+claim_hash = "9af2df6968"
+result = "unsupported"
+detail = "wiki revid 526409, line 103 supports use of the cook's range with a better chance of cooking successfully. The blocking line 'Hey! Who said you could use that?' is not in the wiki text, and was not seen in the A-JAsglDtjE frames opened. A search of the void checkout for the phrase found nothing, and void is not a cited source for this fact, although the spec note calls the line Void's."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "reward-scroll"
+claim_hash = "c981d819c8"
+result = "unsupported"
+detail = "The only source is A-JAsglDtjE (2011-05-23). The extracted frames opened around 209.9-213.8s show dialogue and chat panes ('Congratulations! Quest complete!' in chat), not the scroll. Neither the cake nor the reward list could be confirmed. The video itself was not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "reward-task"
+claim_hash = "0700c1f67f"
+result = "unsupported"
+detail = "A-JAsglDtjE frames at 212.28s and 213.78s show 'You have completed the Task 'Cook's Assistant'!' in chat (the claim quotes it as 'You have completed the Task'). The task number 348 does not appear in the frames opened, so that part of the claim is not supported by the cited source."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-001"
+claim_hash = "baa9ab2a5a"
+result = "ok"
+detail = "void Cook.kt lines 28-41 has the four options in this order. The same menu, 'What's wrong? / Can you make me a cake? / You don't look very happy. / Nice hat!', is visible in frames of rej9eDf5gaY (7.57s), k64rHV98IfQ (18.79s), LNUXQ--TpHE (9.53s), aOFGrQfIvik (18.07s), C_s2zcz_WWI (31.60s), rUmYx6TXKH4 (83.30s), ymOuvT3bYqk (28.36s), v0GA2i5SPRs (11.77s) and AdCeyfPvbWg (77.40s). All upload dates are before the build date."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-004"
+claim_hash = "fabd6b3410"
+result = "ok"
+detail = "void Cook.kt line 36: option 'You don't look very happy.', spoken by the player. riJs6mSBato (2011-03-27) frame at 18.07s shows the player's chat head saying 'You don't look very happy.'"
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-014"
+claim_hash = "80a182ac58"
+result = "unresolved"
+detail = "void Cook.kt:216 has 'I know I'm doomed.', at the end of the \"I'd take the rest of the day off\" branch. 'What am I to do?' is a separate line in void, the conversation opener (Cook.kt:27). The recording text seen in OCR (e.g. j_9Xu78wFdk 4s, ME1NwI8YPJA 5.27s, v0GA2i5SPRs 10.17s) is that prompt before the option menu. It does not show the doomed branch, so this looks like a false match by the matcher rather than a real disagreement. No recording line seen confirms or refutes 'I know I'm doomed.'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-015"
+claim_hash = "a67b17aaf2"
+result = "ok"
+detail = "void Cook.kt:39 has option 'Nice hat!'. Frames ME1NwI8YPJA 4.87s and v0GA2i5SPRs 13.07s both show the player's chatbox 'Nice hat!'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-021"
+claim_hash = "48dabfbbab"
+result = "ok"
+detail = "void Cook.kt:142 player 'What's wrong?'. OCR shows the same player line in e.g. k64rHV98IfQ 21.8s, rUmYx6TXKH4 85.0s and PnoZkxqcszs 80.7s."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-022"
+claim_hash = "ec4b4c002f"
+result = "ok"
+detail = "OCR of k64rHV98IfQ 23.0s, HJBrsq7-cwM 56.6s and PnoZkxqcszs 81.7s shows the line, including 'terrible, terrible' and 'lovely, big'. void Cook.kt:143 has the same words without those two commas. rec-20110520 not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-023"
+claim_hash = "b2c23b7994"
+result = "ok"
+detail = "OCR of cSqIWWjYAxA 38.5s, C_s2zcz_WWI 33.7s and PnoZkxqcszs 83.0s shows the line with 'What ever will I do?'. void Cook.kt:144 differs: 'What will I do?'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-024"
+claim_hash = "5d1d058447"
+result = "ok"
+detail = "void Cook.kt:147 matches. OCR of HJBrsq7-cwM 66.9s, C_s2zcz_WWI 36.1s and rUmYx6TXKH4 102.0s shows 'I'm always happy to help a cook in distress.'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-025"
+claim_hash = "63b36a5f88"
+result = "ok"
+detail = "OCR of C_s2zcz_WWI 36.7s, rUmYx6TXKH4 104.0s, ymOuvT3bYqk 38.9s and 1Qvb0ERrmJE 48.3s shows the line, including 'Oh, thank you'. void Cook.kt:150 lacks the comma after 'Oh'. rec-20110520 not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-026"
+claim_hash = "bc93299e8d"
+result = "ok"
+detail = "void Cook.kt:152 matches. OCR of k64rHV98IfQ 30.3s, rUmYx6TXKH4 108.4s and PnoZkxqcszs 88.9s shows 'Where can I find those, then?'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-029"
+claim_hash = "d3ab709fad"
+result = "ok"
+detail = "void Cook.kt:163 matches. OCR of ymOuvT3bYqk 41.4s, 1Qvb0ERrmJE 49.9s and PnoZkxqcszs 89.8s shows the same line."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-030"
+claim_hash = "d502795bf6"
+result = "ok"
+detail = "OCR of LNUXQ--TpHE 27.3s, ymOuvT3bYqk 42.8s and rUmYx6TXKH4 112.3s shows the line, including 'around the local area'. void Cook.kt:164 differs: it omits 'around the local area'. rec-20110520 not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-031"
+claim_hash = "06caf841c6"
+result = "ok"
+detail = "void Cook.kt:51 has the exact line (npc). PnoZkxqcszs (2011-05-20) frame 385.9s shows the Cook saying it. Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-032"
+claim_hash = "48976ee234"
+result = "ok"
+detail = "void Cook.kt:53 has the exact objbox text. PnoZkxqcszs frame 386.8s shows it with a bucket icon. Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-033"
+claim_hash = "5cf32c841c"
+result = "ok"
+detail = "void Cook.kt:56 has the exact player line. PnoZkxqcszs frame 388.7s shows it. Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-034"
+claim_hash = "33d72e9067"
+result = "ok"
+detail = "void Cook.kt:59 has the exact objbox text. PnoZkxqcszs frame 390.1s shows it. Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-035"
+claim_hash = "e8d506f67a"
+result = "ok"
+detail = "void Cook.kt:62 has the exact player line. PnoZkxqcszs frame 391.4s shows it. Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-036"
+claim_hash = "b49d25544f"
+result = "ok"
+detail = "void Cook.kt:65 has the exact objbox text. PnoZkxqcszs frame 392.6s shows it with an egg icon. Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-037"
+claim_hash = "3c459e5ecc"
+result = "ok"
+detail = "void Cook.kt:68 has the exact player line. PnoZkxqcszs frame 393.4s shows it. Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-044"
+claim_hash = "8f2ab69628"
+result = "ok"
+detail = "void Cook.kt:83 has the exact line. PnoZkxqcszs frame 395.1s shows it, wrapped over two lines. rec-20110520 (unknown id) and other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-045"
+claim_hash = "3a39e2f480"
+result = "ok"
+detail = "PnoZkxqcszs frame 396.0s shows exactly 'So do I get to go to the Duke's party?'. void Cook.kt:84 has the same words but with a comma, 'So, do I get to go to the Duke's party?' (punctuation difference only). Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-046"
+claim_hash = "a8629ca95d"
+result = "ok"
+detail = "void Cook.kt:85 has the exact line. PnoZkxqcszs frame 397.9s shows it, wrapped over two lines. Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-047"
+claim_hash = "db680e52fd"
+result = "ok"
+detail = "Frames rUmYx6TXKH4 377.40s and AdCeyfPvbWg 713.40s show 'Well, maybe one day I'll be important enough to sit at the Duke's table.' with no visible comma. void Cook.kt:86 has the same words but with a comma after 'day'. Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-048"
+claim_hash = "e331459af4"
+result = "ok"
+detail = "void Cook.kt:87 and frame rUmYx6TXKH4 379.40s: 'Maybe, but I won't be holding my breath.' Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-050"
+claim_hash = "bbe929e63b"
+result = "wrong"
+detail = "Recording SdD-kJtetvY (2010-06-12) 34.60s shows 'Thanks for the ingredients you have got so far; please get the rest quickly. I'm running out of time! The Duke will throw me out onto the street!' (semicolon and lowercase 'please'). void Cook.kt:94 has the claim's '. Please'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-053"
+claim_hash = "a6eec60905"
+result = "ok"
+detail = "void Cook.kt:170-171 and frame SdD-kJtetvY 37.00s: 'I'll get right on it.' | 'Where can I find the ingredients?'"
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-054"
+claim_hash = "a29ef82820"
+result = "ok"
+detail = "Frame SdD-kJtetvY 38.91s shows the player saying 'I'll get right on it.'; void Cook.kt:170 has the same option text (option<Happy>)."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-001"
+claim_hash = "9ecced3ff5"
+result = "alt-2"
+detail = "Frames rUmYx6TXKH4 309.30s, 1Qvb0ERrmJE 72.87s and AdCeyfPvbWg 272.33s all show 'Hello, I'm Gillie. What can I do for you?'. So rUmYx6TXKH4 and 1Qvb0ERrmJE are wrongly listed under alt-1. rej9eDf5gaY 186.55s (not cited for this fact) shows the same. Only void GillieGroats.kt:18 has 'Gillie the Milkmaid'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-002"
+claim_hash = "2a023698fa"
+result = "wrong"
+detail = "Frames rej9eDf5gaY 187.15s, rUmYx6TXKH4 310.90s, 1Qvb0ERrmJE 75.27s and AdCeyfPvbWg 274.73s show 'I'm after some top-quality milk. | Who are you? | Can you tell me how to milk a cow? | I'm fine, thanks.' with lowercase 'top-quality'. Only void GillieGroats.kt:21 has 'Top-quality'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-003"
+claim_hash = "a677b66003"
+result = "wrong"
+detail = "Frames rUmYx6TXKH4 312.60s and v0GA2i5SPRs 214.77s show a four-slot menu: the clicked first option is replaced by 'Please wait...', followed by the three claimed options. It is not a three-option menu. void GillieGroats.kt:20-31 would show only these three when the quest is not 'started' or the player carries top-quality milk."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-004"
+claim_hash = "0c15f1f167"
+result = "alt-2"
+detail = "Player line shows lowercase 'I'm after some top-quality milk.' at rej9eDf5gaY 188.45s, 1Qvb0ERrmJE 76.97s, v0GA2i5SPRs 216.17s and AdCeyfPvbWg 278.87s. rUmYx6TXKH4 310.90s shows the same lowercase in the option menu. So those recordings are wrongly listed under alt-1. Only void GillieGroats.kt:21 has 'Top-quality'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-005"
+claim_hash = "c102d47d8d"
+result = "ok"
+detail = "void GillieGroats.kt:54 and frames rej9eDf5gaY 189.06s, rUmYx6TXKH4 314.30s, 1Qvb0ERrmJE 78.87s and AdCeyfPvbWg 279.27s: 'Really? Is it for something special?'"
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-006"
+claim_hash = "773f566f40"
+result = "alt-2"
+detail = "Frames of all three cited videos with this line read 'a cake for Duke Horacio!': rej9eDf5gaY 189.66s, 1Qvb0ERrmJE 80.57s and 81.47s, AdCeyfPvbWg 282.20s. The 'foe' attributed to rej9eDf5gaY and 1Qvb0ERrmJE is a misread. Only void GillieGroats.kt:55 says 'foe'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-007"
+claim_hash = "fec61dbc87"
+result = "ok"
+detail = "void GillieGroats.kt:56 matches. AdCeyfPvbWg 283.40s frame shows the exact line. The other cited videos are recorded as OCR matches (0.91-1.00), frames not viewed."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-008"
+claim_hash = "e841e71626"
+result = "ok"
+detail = "void GillieGroats.kt:57 matches. AdCeyfPvbWg 284.73s frame shows 'Which one's that?'. The other cited videos are recorded as OCR matches (0.90-1.00), frames not viewed."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-016"
+claim_hash = "214ce8e79b"
+result = "wrong"
+detail = "5Bte4WFGdFE 398.37s frame reads 'It's very easy. First, you need an empty bucket to hold the milk.' (comma after 'First'; the frame is a crossfade but the comma is visible). void GillieGroats.kt:45 has no comma."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-022"
+claim_hash = "ae76a7280d"
+result = "ok"
+detail = "void GillieGroats.kt:31 and MillieMiller.kt:31,38 have 'I'm fine, thanks.'. 1Qvb0ERrmJE 174.87s frame shows it as the player's line. The other cited videos are recorded as OCR/font matches (0.93-1.00), player-line frames not viewed."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-024"
+claim_hash = "5763533562"
+result = "alt-2"
+detail = "All nine cited videos show 'Hello, adventurer. Welcome to Mill Lane Mill. Can I help you?' in viewed frames: rej9eDf5gaY 122.29s, k64rHV98IfQ 190.06s, aOFGrQfIvik 172.33s, C_s2zcz_WWI 111.08s, rUmYx6TXKH4 237.90s, 1Qvb0ERrmJE 164.97s, v0GA2i5SPRs 103.27s, PnoZkxqcszs 334.90s, AdCeyfPvbWg 550.07s. Only void MillieMiller.kt:16 has 'Hello Adventurer.'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-025"
+claim_hash = "84f16297b1"
+result = "wrong"
+detail = "The videos show four options, with no 'Who are you?': 'I'm looking for extra fine flour. | What is this place? | How do I mill flour? | I'm fine, thanks.' Frames: rej9eDf5gaY 123.29s, k64rHV98IfQ 191.46s, C_s2zcz_WWI 112.08s, rUmYx6TXKH4 239.30s, ymOuvT3bYqk 268.04s, 1Qvb0ERrmJE 165.87s, PnoZkxqcszs 336.90s, AdCeyfPvbWg 551.93s. void MillieMiller.kt:22-38 does include 'Who are you?'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-026"
+claim_hash = "eac896fefa"
+result = "wrong"
+detail = "1Qvb0ERrmJE 167.67s shows 'Please wait... | What is this place? | How do I mill flour? | I'm fine, thanks.'. This is the previous menu after the first option ('I'm looking for extra fine flour.') was clicked, not a menu starting 'Who are you?'. void MillieMiller.kt:35-38 would give the claimed four options when the flour option is hidden, but the video does not show them."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-027"
+claim_hash = "74da03dc8d"
+result = "ok"
+detail = "void MillieMiller.kt:24 has the option text. AdCeyfPvbWg 553.80s frame shows the player line 'I'm looking for extra fine flour.'. The other cited videos are recorded as OCR/font matches (0.83-1.00), player-line frames not viewed."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-028"
+claim_hash = "a4cd21ebd5"
+result = "ok"
+detail = "void MillieMiller.kt:25 matches. AdCeyfPvbWg 555.53s frame shows 'What's wrong with ordinary flour?'. The other cited videos are recorded as OCR matches (0.82-1.00), frames not viewed."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-029"
+claim_hash = "952d97b3d5"
+result = "ok"
+detail = "void MillieMiller.kt:26 has the line exactly. Recording k64rHV98IfQ (2010-03-17) frame 194.46s shows the same words. Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-030"
+claim_hash = "6b14eb9700"
+result = "ok"
+detail = "void MillieMiller.kt:27 has the line exactly. Recording AdCeyfPvbWg (2011-05-21) frame 557.27s shows the same words. Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-031"
+claim_hash = "cd96cbebe7"
+result = "ok"
+detail = "void MillieMiller.kt:29-31 and 55 offer 'How do I mill flour?' and 'I'm fine, thanks.'. Frames AdCeyfPvbWg 558.47s and k64rHV98IfQ 196.26s show the same two options. Other cited recordings not opened."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-039"
+claim_hash = "445d804197"
+result = "ok"
+detail = "void MillieMiller.kt:55 option 'How do I mill flour?'. Frames AdCeyfPvbWg 562.20s and C_s2zcz_WWI 116.08s show the player saying it."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-040"
+claim_hash = "f2db183e23"
+result = "alt-2"
+detail = "Frames show 'First of all, you need to get some grain ... just outside the mill ... scattered across RuneScape.' in AdCeyfPvbWg 563.40s, k64rHV98IfQ 199.37s, riJs6mSBato 239.67s (first three lines visible), 5Bte4WFGdFE 242.37s, rej9eDf5gaY 132.80s, C_s2zcz_WWI 116.58s and 1Js05b-cpFY 97.60s. All six recordings listed under alt-1 show alt-2. Only void MillieMiller.kt:56 has the 'wheat ... the world' wording."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-041"
+claim_hash = "7644b45ecc"
+result = "alt-2"
+detail = "Frames show 'Feel free to pick wheat from our field! There always seems to be plenty of wheat there.' in AdCeyfPvbWg 564.60s, k64rHV98IfQ 200.57s, riJs6mSBato 240.87s, 5Bte4WFGdFE 243.57s, rej9eDf5gaY 133.90s, C_s2zcz_WWI 116.98s and 1Js05b-cpFY 98.80s. All six recordings listed under alt-1 show alt-2. Only void MillieMiller.kt:57 lacks 'wheat' after 'pick' (it also starts with lowercase 'feel')."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-042"
+claim_hash = "b3758a2f39"
+result = "ok"
+detail = "void MillieMiller.kt:58 has the line. Frames k64rHV98IfQ (2010-03-17) 201.17s and riJs6mSBato (2011-03-27) 242.07s show 'Then I bring my wheat here?'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-043"
+claim_hash = "5885c55db9"
+result = "alt-2"
+detail = "Frames k64rHV98IfQ (2010-03-17) 202.47s and AdCeyfPvbWg (2011-05-21) 565-567s range show 'Yes, or to one of the other mills in RuneScape. They all work the same way.' (the frame read directly was k64; AdCeyfPvbWg rests on the spec's eye-read note at 566s). k64 is listed under alt-1 but shows alt-2. Only void MillieMiller.kt:59 says 'Yes, or one of the other mills in Gielinor.'"
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-044"
+claim_hash = "e1c2adf51c"
+result = "alt-2"
+detail = "Frames show 'Just take your grain up two levels to the top floor of the mill and place some into the hopper.' in AdCeyfPvbWg 567.67s, k64rHV98IfQ 203.07s, riJs6mSBato 245.67s, rej9eDf5gaY 135.80s, C_s2zcz_WWI 118.49s and 1Js05b-cpFY 102.70s. All five recordings listed under alt-1 that were opened show alt-2. Only void MillieMiller.kt:60 says 'wheat'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-045"
+claim_hash = "72405c8e3c"
+result = "alt-2"
+detail = "Frames show 'You can add more grain, but each time you add grain you'll have to pull the hopper lever again.' (after the same first sentence) in AdCeyfPvbWg 568.87s, k64rHV98IfQ 204.27s, rej9eDf5gaY 136.30s, C_s2zcz_WWI 119.29s and 1Js05b-cpFY 104.10s. 5Bte4WFGdFE 250.77s is mid-fade but shows 'add more grain'. All five recordings listed under alt-1 show alt-2. Only void MillieMiller.kt:61 has 'You add more wheat'."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-046"
+claim_hash = "c4eababc49"
+result = "ok"
+detail = "Player line 'So, where does the flour go then?' seen in AdCeyfPvbWg (0570.07s), k64rHV98IfQ (0205.47s) and C_s2zcz_WWI (0119.69s). void MillieMiller.kt:62 has the same words without the comma ('So where does the flour go then?')."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-047"
+claim_hash = "dd49ef131f"
+result = "alt-2"
+detail = "Every recording frame opened shows 'The flour appears in this room here. You'll need an empty pot to put the flour into. One pot will hold the flour made by one load of grain.': rej9eDf5gaY 0140.01s (2010-03-06), k64rHV98IfQ 0206.07s (2010-03-17), 1Js05b-cpFY 0106.60s (2010-04-27), C_s2zcz_WWI 0120.29s (2011-02-20), AdCeyfPvbWg 0571.13s (2011-05-21). Only void MillieMiller.kt:63 has '..here, you'll need..' and 'wheat' (with no final period). The spec is wrong to list the four earlier recordings under alt-1; they support alt-2."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-048"
+claim_hash = "348a7f56d3"
+result = "ok"
+detail = "'That's all there is to it and you'll have a pot of flour.' seen in rej9eDf5gaY (0140.61s), k64rHV98IfQ (0209.28s) and AdCeyfPvbWg (0572.47s). void MillieMiller.kt:64 matches."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-049"
+claim_hash = "b657e59a18"
+result = "ok"
+detail = "Player line 'Great! Thanks for your help.' seen in k64rHV98IfQ (0210.38s) and C_s2zcz_WWI (0121.09s). void MillieMiller.kt:65 matches. AdCeyfPvbWg's 0574.20s frame shows the following option menu, not this line; the other sources settle the claim."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-050"
+claim_hash = "ae76a7280d"
+result = "ok"
+detail = "Player chatbox 'I'm fine, thanks.' seen in rUmYx6TXKH4 (0251.30s), ymOuvT3bYqk (0279.08s), 1Qvb0ERrmJE (0174.87s), v0GA2i5SPRs (0112.47s) and PnoZkxqcszs (0346.30s). AdCeyfPvbWg (0561.00s) shows it as a menu option under 'How do I mill flour?'. void MillieMiller.kt:31 and :38 have the option with the same text."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "cook-073"
+claim_hash = "cf901b0f6d"
+result = "ok"
+detail = "void Cook.kt:27 (unstarted, npc<Disheartened>) has 'What am I to do?' before the choice menu. Frames viewed show 'Cook: What am I to do?': rej9eDf5gaY 5.77s, k64rHV98IfQ 17.48s, j_9Xu78wFdk 4.00s, ME1NwI8YPJA 5.27s, riJs6mSBato 12.07s, rUmYx6TXKH4 82.20s, ymOuvT3bYqk 27.40s, 1Qvb0ERrmJE 27.37s, v0GA2i5SPRs 10.17s, PnoZkxqcszs 77.40s, AdCeyfPvbWg 75.00s. All recording dates are before 2011-05-23."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-016"
+claim_hash = "f43a18ad30"
+result = "ok"
+detail = "5Bte4WFGdFE (2010-01-10) frame 398.37s, Gillie Groats: 'It's very easy. First, you need an empty bucket to hold the milk.' (comma visible). void GillieGroats.kt:45 has the same words without the comma after 'First', a punctuation-only difference; the claim follows the recording's fuller punctuation."
+checked = "2026-12-04"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "farm-051"
+claim_hash = "798241af39"
+result = "ok"
+detail = "Player chatbox frames show 'Hmm. I should probably ask that lady downstairs how I can make extra fine flour.': LNUXQ--TpHE 270.33s, C_s2zcz_WWI 105.57s, riJs6mSBato 209.13s (second row partly cut off at the bottom but readable), ymOuvT3bYqk 243.48s, PnoZkxqcszs 320.50s. All recording dates are before 2011-05-23. The note says the line is not in void, but void Windmill.kt:49 has it verbatim; the claim itself is unaffected."
+checked = "2026-12-04"
+by = "sonnet-5.5"

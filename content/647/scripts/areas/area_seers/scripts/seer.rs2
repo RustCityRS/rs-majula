@@ -1,0 +1,118 @@
+// The seers (289's areas/area_seers/scripts/seer.rs2), as 2010's recording has them (YouTube
+// AoXHejjaDB8, 2010-01-22; no 2011 source shows these lines changed, so 2010's stand at 647,
+// as the 2011 wiki's Scorpion Catcher page (2011-05-12) quotes its second hint in the same words):
+// - while the quest is under way (stages started to second hint) every talk opens with a menu
+//   "Talk about Scorpion Catcher." / "Talk about Achievement Diary." (128s, 262s). The diary is
+//   the Seers' Village Tasks, which are not ported and whose Seer dialogue no source gives, so
+//   that option ends the talk;
+// - the report of the first scorpion: the player says "Hi, I've retrieved the first scorpion." (264s)
+//   and the second scorpion's hint is one box, "Well, I've checked my looking glass. The second
+//   Kharid Scorpion has been spirited away by a brute of a man. He runs a shop in a village two
+//   canoe trips from Lumbridge. That's all I can tell you about that scorpion." (266s);
+// - the last scorpion's hint, "There's some brown clothing lying on a table nearby.", goes on
+//   with the player's "Come on now! Brown clothing? That's not a clue!" to the monks (276-288s).
+// The 2010 hint for the first scorpion (120-140s: "There by the entrance shall you find it. So
+// close and yet so far.") is not 289's; the 2011 wiki quotes a third wording ("In a dark place,
+// between a lake and a holy island"), so 289's stands there until a source settles the three.
+[opnpc1,seer]
+if (%scorpcatcher >= ^scorpcatcher_started & %scorpcatcher <= ^scorpcatcher_second_hint) {
+    if (~p_choice2("Talk about Scorpion Catcher.", 1, "Talk about Achievement Diary.", 2) = 2) {
+        return;
+    }
+}
+switch_int (%scorpcatcher) {
+    case ^scorpcatcher_started :
+        ~seers_greetings;
+        @multi3("I need to locate some scorpions.", seer_locate_scorp, "Your friend Thormac sent me to speak to you.", seer_thormac, "I seek knowledge and power!", seer_knowledge_and_power);
+    case ^scorpcatcher_first_hint :
+        if(inv_total(inv, scorpioncagefull) > 0) {
+            ~seers_greetings;
+            @multi2("Many greetings.", seer_many_greetings, "I seek knowledge and power!", seer_knowledge_and_power);
+        } else if(inv_total(inv, scorpioncageab) > 0) {
+            @seer_second_scorp;
+        } else if(inv_total(inv, scorpioncagea) > 0 | inv_total(inv, scorpioncageac) > 0) {
+            @seer_first_scorp;
+        } else {
+            ~seers_greetings;
+            @multi2("Where did you say that scorpion was again?", seer_where_scorp, "I seek knowledge and power!", seer_knowledge_and_power);
+        } 
+    case ^scorpcatcher_second_hint :
+        if(inv_total(inv, scorpioncageab) > 0) {
+            @seer_second_scorp;
+        } else if(inv_total(inv, scorpioncagea) > 0 | inv_total(inv, scorpioncageac) > 0) {
+            @seer_first_scorp;
+        } else {
+            ~seers_greetings;
+            @multi2("Many greetings.", seer_many_greetings, "I seek knowledge and power!", seer_knowledge_and_power);
+        } 
+    case default :
+        ~seers_greetings;
+        @multi2("Many greetings.", seer_many_greetings, "I seek knowledge and power!", seer_knowledge_and_power);
+}
+
+[proc,seers_greetings] ~chatnpc("<p,happy>Many greetings.");
+
+[label,seer_many_greetings]
+~chatplayer("<p,happy>Many greetings.");
+~chatnpc("<p,happy>Remember, whenever you set out to do something, something else must be done first.");
+
+[label,seer_knowledge_and_power]
+~chatplayer("<p,neutral>I seek knowledge and power!");
+~chatnpc("<p,neutral>Knowledge comes from experience, power comes from battleaxes.");
+
+[label,seer_locate_scorp]
+~chatplayer("<p,neutral>I need to locate some scorpions.");
+~chatnpc("<p,happy>Well you have come to the right place.|I am a master of animal detection.");
+~chatnpc("<p,quiz>Do you need to locate any particular scorpion?|Scorpions are a creature somewhat in abundance.");
+~chatplayer("<p,neutral>I'm looking for some lesser Kharid scorpions.|They belong to Thormac the Sorcerer.");
+@seer_looking_glass;
+
+[label,seer_thormac]
+~chatplayer("<p,happy>Your friend Thormac sent me to speak to you.");
+~chatnpc("<p,quiz>What does the old fellow want?");
+~chatplayer("<p,sad>He's lost his valuable lesser Kharid scorpions.");
+~chatnpc("<p,happy>Well you have come to the right place.|I am a master of animal detection.");
+@seer_looking_glass;
+
+[label,seer_looking_glass]
+~chatnpc("<p,neutral>Let me look into my looking glass.");
+if_close;
+mes("The seer produces a small mirror");
+p_delay(3);
+mes("The seer gazes into the mirror");
+p_delay(3);
+mes("The seer smoothes his hair with his hand");
+p_delay(3);
+~chatnpc("<p,confused>I can see a scorpion that you seek.|It would appear to be near some nasty spiders.|I can see two coffins there as well.");
+%scorpcatcher = ^scorpcatcher_first_hint;
+~chatnpc("<p,confused>The scorpion seems to be going through some crack in the wall. It's gone into some sort of secret room.");
+~chatnpc("<p,neutral>Well see if you can find that scorpion then, and I'll try and get you some information on the others.");
+
+[label,seer_where_scorp]
+~chatplayer("<p,quiz>Where did you say that scorpion was again?");
+@seer_looking_glass;
+
+[label,seer_first_scorp]
+~chatplayer("<p,happy>Hi, I've retrieved the first scorpion.");
+~chatnpc("<p,confused>Well, I've checked my looking glass. The second Kharid Scorpion has been spirited away by a brute of a man. He runs a shop in a village two canoe trips from Lumbridge. That's all I can tell you about that scorpion.");
+%scorpcatcher = ^scorpcatcher_second_hint;
+~chatplayer("<p,happy>Any more scorpions?");
+~chatnpc("<p,neutral>It's good that you should ask.");
+~chatnpc("<p,neutral>I have information on the last scorpion for you.");
+@seer_last_scorp;
+
+[label,seer_second_scorp]
+~chatplayer("<p,happy>I've retrieved the second scorpion.");
+~chatnpc("<p,neutral>That's lucky because I've got some information on the last scorpion for you.");
+@seer_last_scorp;
+
+[label,seer_last_scorp] 
+~chatnpc("<p,confused>It seems to be in some sort of upstairs room.|There's some brown clothing lying on a table nearby.");
+~chatplayer("<p,angry>Come on now! Brown clothing? That's not a clue!");
+~chatnpc("<p,angry>Alright alright!");
+~chatnpc("<p,neutral>The clothing is adorned with a golden four-pointed star.");
+~chatnpc("<p,neutral>Happy now?");
+~chatplayer("<p,neutral>Not really.");
+~chatnpc("<p,angry>Fine! You should go to where monks reside.");
+~chatplayer("<p,quiz>Up a tree?");
+~chatnpc("<p,angry>MONKS! NOT MONKEYS!!!");
