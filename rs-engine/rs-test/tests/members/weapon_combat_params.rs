@@ -7,7 +7,7 @@
 //! player punched with it (`slashattack_anim`'s default, `human_unarmedpunch`),
 //! blocked unarmed (`human_unarmed_def`) and had no attack bonuses.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_pack::ParamValue;
 use rs_pack::types::NpcStat;
