@@ -259,6 +259,8 @@ fn the_lamp_advances_the_stat_picked_on_2011_s_lamp() {
 
 /// Troll Stronghold's mysterious lamp (cache 786's `law_reward_lamp`) on the same screen: 10,000
 /// experience in a stat of level 30 or more (the 2011 wiki's Mysterious lamp page).
+#[cfg(before_742)]
+#[cfg(since_647)]
 #[test]
 fn a_mysterious_lamp_gives_10_000_xp_at_level_30() {
     runner::on_loaded_engine(|engine| {
@@ -274,9 +276,9 @@ fn a_mysterious_lamp_gives_10_000_xp_at_level_30() {
 
         // Attack at level 1: refused, and the lamp is kept.
         let xp = engine.harness_player(client.pid).unwrap().stats.xp[ATTACK];
-        button1(&mut client, com_id(LAMP, 30), 0xFFFF, 0xFFFF);
+        button1(&mut client, com("interface_134:attack"), 0xFFFF, 0xFFFF);
         ticks(engine, &mut client, 1);
-        button1(&mut client, com_id(LAMP, 2), 0xFFFF, 0xFFFF);
+        button1(&mut client, com("interface_134:confirm"), 0xFFFF, 0xFFFF);
         let said = messages(&ticks(engine, &mut client, 2));
         assert!(
             said.iter().any(|m| m.contains("level of at least 30")),
@@ -296,9 +298,9 @@ fn a_mysterious_lamp_gives_10_000_xp_at_level_30() {
             player.stats.xp[ATTACK] = 133_630;
         }
         let xp = engine.harness_player(client.pid).unwrap().stats.xp[ATTACK];
-        button1(&mut client, com_id(LAMP, 30), 0xFFFF, 0xFFFF);
+        button1(&mut client, com("interface_134:attack"), 0xFFFF, 0xFFFF);
         ticks(engine, &mut client, 1);
-        button1(&mut client, com_id(LAMP, 2), 0xFFFF, 0xFFFF);
+        button1(&mut client, com("interface_134:confirm"), 0xFFFF, 0xFFFF);
         let packets = ticks(engine, &mut client, 2);
         let texts = settexts(&packets);
         assert_eq!(
