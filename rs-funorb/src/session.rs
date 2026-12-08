@@ -58,6 +58,8 @@ pub struct Session {
     state: State,
     buf: Vec<u8>,
     game: Option<u16>,
+    /// The logged-in account's name hash; the lobby's id for this player.
+    player: u64,
     login: Option<Arc<Login>>,
     isaac: Option<IsaacPair>,
 }
@@ -74,6 +76,7 @@ impl Session {
             state: State::Handshake,
             buf: Vec::new(),
             game: None,
+            player: 0,
             login: None,
             isaac: None,
         }
@@ -99,6 +102,7 @@ impl Session {
             Ok(account) => {
                 tracing::info!(name = %account.display_name, game = ?self.game, "funorb: login");
                 self.isaac = Some(request.isaac());
+                self.player = account.name_hash;
                 self.state = State::Game;
                 vec![Event::Send(login::ok_reply(&account, request.flags))]
             }
@@ -315,7 +319,7 @@ impl Session {
         isaac.decode.take_next_value();
         let payload = &b[head..head + size];
         let taken = head + size;
-        match game::handle(self.game, opcode, payload) {
+        match game::handle(self.game, self.player, opcode, payload) {
             Reply::Disconnect => Step::close(taken, "client disconnected"),
             Reply::Send(packets) => {
                 if opcode != 0 {

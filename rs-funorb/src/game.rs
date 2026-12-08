@@ -20,15 +20,34 @@ pub enum Len {
 pub mod c2s {
     pub const KEEPALIVE: u8 = 0x00;
     pub const DISCONNECT: u8 = 0x01;
+    pub const HISCORE: u8 = 0x03;
     pub const ACHIEVEMENTS: u8 = 0x04;
+    pub const LEVEL_PROGRESS: u8 = 0x05;
     pub const PROFILE: u8 = 0x06;
+    pub const ENTER_MP: u8 = 0x09;
+    pub const LEAVE_MP: u8 = 0x0a;
 }
 
 pub mod s2c {
     pub const KEEPALIVE: u8 = 0x00;
+    pub const HISCORE: u8 = 0x02;
     pub const ACHIEVEMENTS: u8 = 0x03;
+    pub const LEVEL_PROGRESS: u8 = 0x04;
     pub const PROFILE: u8 = 0x05;
+    pub const LOBBY: u8 = 0x0a;
+    pub const SOCIAL: u8 = 0x0d;
+    pub const ENTER_MP: u8 = 0x0e;
+    pub const LEAVE_MP: u8 = 0x0f;
 }
+
+/// `S2CPacket.LobbyAction.PLAYER_ID`: the lobby's id for this player.
+const LOBBY_PLAYER_ID: u8 = 23;
+/// `S2CPacket.SocialAction`: start of the friends/ignore list, then its end.
+const SOCIAL_INITIALIZE: u8 = 4;
+const SOCIAL_LOADED: u8 = 2;
+/// The server name the friends list shows. `ClientHandler` sends the game's
+/// name; ours is a placeholder until Tyler picks one.
+const SERVER_NAME: &[u8] = b"FunOrb";
 
 /// Game ids, as the login packet gives them.
 pub mod games {
@@ -104,7 +123,10 @@ pub enum Reply {
 
 /// Answers the packets that end "Loading extra data": the achievements
 /// request (type 2) and the profile request (type 0, `ProfileAction.GET`).
-pub fn handle(game: Option<u16>, opcode: u8, payload: &[u8]) -> Reply {
+///
+/// `player` is the lobby id: the account's name hash, the same value the
+/// login reply sends (`ShatteredPlansServer` uses the login's user id).
+pub fn handle(game: Option<u16>, player: u64, opcode: u8, payload: &[u8]) -> Reply {
     if let Some(packets) = extra(game, opcode) {
         return Reply::Send(
             packets
@@ -124,6 +146,41 @@ pub fn handle(game: Option<u16>, opcode: u8, payload: &[u8]) -> Reply {
             body.extend_from_slice(&crc32fast::hash(&body).to_be_bytes());
             Reply::Send(vec![(s2c::PROFILE, Len::Byte, body)])
         }
+        // Progress fetch `[0, slot]` (Brick-a-Brac class_161.method_1641).
+        // The client takes queued requests in order and reads type, one byte
+        // it ignores, then any saved values (class_182.method_1741); none
+        // here. The ignored byte echoes the slot.
+        (c2s::LEVEL_PROGRESS, Some(0)) => Reply::Send(vec![(
+            s2c::LEVEL_PROGRESS,
+            Len::Byte,
+            vec![0, payload.get(1).copied().unwrap_or(0)],
+        )]),
+        // High-score fetch `[0, table u16, rows, cols]` (class_56.method_1065).
+        // The reply must name the same table or the client disconnects;
+        // a name count of 0 is an empty table (class_96.method_1281). Every
+        // client's length table makes s2c 2 a two-byte length.
+        (c2s::HISCORE, Some(0)) if payload.len() >= 3 => Reply::Send(vec![(
+            s2c::HISCORE,
+            Len::Short,
+            vec![0, payload[1], payload[2], 0],
+        )]),
+        // `ClientHandler` ENTER_MP: enter, the player's id, then an empty
+        // friends/ignore list (INITIALIZE with the server name and chat
+        // filter 0, then LOADED).
+        (c2s::ENTER_MP, _) => {
+            let mut id = vec![LOBBY_PLAYER_ID];
+            id.extend_from_slice(&player.to_be_bytes());
+            let mut init = vec![SOCIAL_INITIALIZE];
+            init.extend_from_slice(SERVER_NAME);
+            init.extend_from_slice(&[0, 0]);
+            Reply::Send(vec![
+                (s2c::ENTER_MP, Len::Fixed(0), vec![]),
+                (s2c::LOBBY, Len::Byte, id),
+                (s2c::SOCIAL, Len::Byte, init),
+                (s2c::SOCIAL, Len::Byte, vec![SOCIAL_LOADED]),
+            ])
+        }
+        (c2s::LEAVE_MP, _) => Reply::Send(vec![(s2c::LEAVE_MP, Len::Fixed(0), vec![])]),
         _ => Reply::None,
     }
 }
@@ -146,7 +203,7 @@ mod tests {
 
     #[test]
     fn profile_reply_has_crc() {
-        let Reply::Send(p) = handle(None, c2s::PROFILE, &[0]) else {
+        let Reply::Send(p) = handle(None, 0, c2s::PROFILE, &[0]) else {
             panic!()
         };
         // CRC-32 of [0, 0].
@@ -159,10 +216,35 @@ mod tests {
     #[test]
     fn achievements_type_2() {
         assert_eq!(
-            handle(None, c2s::ACHIEVEMENTS, &[2]),
+            handle(None, 0, c2s::ACHIEVEMENTS, &[2]),
             Reply::Send(vec![(s2c::ACHIEVEMENTS, Len::Byte, vec![2])])
         );
-        assert_eq!(handle(None, c2s::ACHIEVEMENTS, &[1]), Reply::None);
+        assert_eq!(handle(None, 0, c2s::ACHIEVEMENTS, &[1]), Reply::None);
+    }
+
+    #[test]
+    fn progress_and_hiscore_are_empty() {
+        assert_eq!(
+            handle(None, 0, c2s::LEVEL_PROGRESS, &[0, 1]),
+            Reply::Send(vec![(s2c::LEVEL_PROGRESS, Len::Byte, vec![0, 1])])
+        );
+        assert_eq!(
+            handle(None, 0, c2s::HISCORE, &[0, 0, 7, 10, 2]),
+            Reply::Send(vec![(s2c::HISCORE, Len::Short, vec![0, 0, 7, 0])])
+        );
+        assert_eq!(handle(None, 0, c2s::LEVEL_PROGRESS, &[1, 0]), Reply::None);
+    }
+
+    #[test]
+    fn enter_mp_sends_id_and_empty_friends_list() {
+        let Reply::Send(p) = handle(None, 0x0102_0304_0506_0708, c2s::ENTER_MP, &[]) else {
+            panic!("no reply");
+        };
+        let ops: Vec<u8> = p.iter().map(|x| x.0).collect();
+        assert_eq!(ops, [0x0e, 0x0a, 0x0d, 0x0d]);
+        assert_eq!(p[1].2, [23, 1, 2, 3, 4, 5, 6, 7, 8]);
+        assert_eq!(p[2].2, b"\x04FunOrb\x00\x00");
+        assert_eq!(p[3].2, [2]);
     }
 
     #[test]
@@ -171,10 +253,10 @@ mod tests {
         assert_eq!(c2s_len(arc, 65), Some(Len::Fixed(0)));
         assert_eq!(c2s_len(Some(games::ARMIES_OF_GIELINOR), 65), None);
         assert_eq!(
-            handle(arc, 65, &[]),
+            handle(arc, 0, 65, &[]),
             Reply::Send(vec![(74, Len::Fixed(11), vec![0; 11])])
         );
-        let Reply::Send(p) = handle(Some(games::ARMIES_OF_GIELINOR), 75, &[]) else {
+        let Reply::Send(p) = handle(Some(games::ARMIES_OF_GIELINOR), 0, 75, &[]) else {
             panic!()
         };
         assert_eq!(
