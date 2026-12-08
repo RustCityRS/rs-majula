@@ -273,6 +273,7 @@ fn use_on(client: &mut HarnessClient, from: (u16, TypeId), to: (u16, TypeId)) {
 /// warmed on the range); fruit blast 50 and blurberry special 180 (paid when
 /// the last ingredient goes in).
 #[cfg(since_647)]
+#[cfg(before_742)]
 #[test]
 fn cooking_xp_matches_the_2011_wiki() {
     runner::on_loaded_engine(|engine| {
