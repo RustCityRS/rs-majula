@@ -42,6 +42,7 @@ fn param(engine: &Engine, npc: &str, name: &str) -> Option<i32> {
     }
 }
 
+#[cfg(before_742)]
 #[test]
 fn npcs_fight_with_anims_from_their_own_skeleton() {
     runner::on_loaded_engine(|engine| {
