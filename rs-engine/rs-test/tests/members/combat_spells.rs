@@ -163,16 +163,10 @@ fn sends_projectile(packets: &[(u16, Vec<u8>)], spotanim: u16) -> bool {
 
 fn check(spells: Vec<(&'static str, Spell)>) {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    let results = runner::on_loaded_engine(move |engine| {
-        spells
-            .into_iter()
-            .map(|(name, spell)| {
-                let calls = cast_at_cow(engine, name, &spell);
-                (spell, calls)
-            })
-            .collect::<Vec<_>>()
-    });
-    for (spell, calls) in results {
+    // The test runs in a fork of the loaded world, so it asserts there.
+    runner::on_loaded_engine(move |engine| {
+        for (name, spell) in spells {
+            let calls = cast_at_cow(engine, name, &spell);
         let s = spell.com;
         assert_eq!(calls.errors, 0, "{s}: script errors during the cast");
         assert!(
@@ -213,7 +207,8 @@ fn check(spells: Vec<(&'static str, Spell)>) {
                 "{s}: the cow takes the hit: {calls:?}"
             );
         }
-    }
+        }
+    });
 }
 
 const fn spell(
