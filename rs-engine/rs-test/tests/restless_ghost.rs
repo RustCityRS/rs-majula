@@ -8,6 +8,9 @@
 
 #![cfg(since_530)]
 
+/// 647's dialogue follows the 2011 recordings (#205); 530 and the 742 port keep main's wording.
+const TEXT_2011: bool = cfg!(all(since_647, before_742));
+
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -233,7 +236,11 @@ fn father_urhney_gives_the_amulet() {
             &mut client,
             &[
                 "Father Aereck sent me to talk to you.",
-                "A ghost is haunting his graveyard.",
+                if TEXT_2011 {
+                    "A ghost is haunting his graveyard."
+                } else {
+                    "He's got a ghost haunting his graveyard."
+                },
             ],
             80,
         );
@@ -246,7 +253,12 @@ fn father_urhney_gives_the_amulet() {
             talk.messages
         );
         assert_eq!(total(engine, &client, "inv", "amulet_of_ghostspeak"), 1);
-        assert!(talk.said("It is a ghostspeak amulet."), "{:?}", talk.texts);
+        let amulet = if TEXT_2011 {
+            "It is a ghostspeak amulet."
+        } else {
+            "It is an Amulet of Ghostspeak."
+        };
+        assert!(talk.said(amulet), "{:?}", talk.texts);
     });
 }
 
@@ -263,7 +275,11 @@ fn the_ghost_rises_and_asks_for_its_skull() {
         let talk = converse(
             engine,
             &mut client,
-            &["Yep. Now, tell me what the problem is."],
+            &[if TEXT_2011 {
+                "Yep. Now, tell me what the problem is."
+            } else {
+                "Yep, now tell me what the problem is."
+            }],
             80,
         );
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);

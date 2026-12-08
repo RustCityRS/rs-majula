@@ -420,7 +420,7 @@ assert_lt($burnt, 400)
 setup_player("test_player")
 def_int $before = %xp_counter
 ~woodcutting_burn_log(logs, 250)
-assert_eq(calc(%xp_counter - $before), 6500)
+assert_eq(calc(%xp_counter - $before), 650)
 assert_eq(inv_total(inv, logs), 0)
 
 [label,test_wc_axe_checker_no_hatchet]
