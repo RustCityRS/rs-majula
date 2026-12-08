@@ -1,0 +1,239 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "4f1c64d714"
+result = "ok"
+detail = "cache all.quest [contact_qh] (line 969): questpoints=1. wiki-526384 (revid 2011-05-20), line 146: '*1 Quest point.' Both sources are dated before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "wiki-526384 (revid 2011-05-20), line 7 '| members = Yes' and line 27 '|members = Yes' in the Quest details block. Cache all.quest [contact_qh] has no members field. Source date is before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "62020c59b2"
+result = "wrong"
+detail = "wiki-526384 (revid 2011-05-20), line 28 '|requirements =' is followed on line 29 by '{{Questreq|Contact!}}', so the requirements field is not empty. The source lists a requirement template naming Contact! itself. Cache all.quest has no requirements field. Source date is before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "754cc41950"
+result = "ok"
+detail = "wiki-526384 (revid 2011-05-20), lines 30-44 (items field of the Quest details block). Every listed item and note matches the source wording. The source puts the waterskin, 43+ prayer, energy potions, amulet of glory, teleport/ring of life and the ring-of-life note under a 'Recommended:' label (line 36). The claim does not carry that label. Source date is before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-kills"
+claim_hash = "335cd17326"
+result = "ok"
+detail = "wiki-526384 (revid 2011-05-20), line 45 '|kills = *[[Giant scarab (Contact!)|Giant scarab]] (level 191)'; line 107 also says 'a level 191 Giant scarab'. Source date is before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "74f93bc0f3"
+result = "ok"
+detail = "wiki-526384 (revid 2011-05-20), line 23 '|start = Speak to the High Priest of Icthlarin'. Source date is before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-starting-off"
+claim_hash = "679f6ba951"
+result = "ok"
+detail = "wiki-526384 (revid 2011-05-20), lines 50-53: Sophanem high priest, Menaphos contact problem, Jex in the north-east building with a broken altar, trapdoor guard selling a torch for 200 coins and a tinderbox for 50 coins, food, escape teleport, energy potions, and the minions advice. Wording matches. Source date is before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-dungeon"
+claim_hash = "86f8af4752"
+result = "ok"
+detail = "wiki-526384 (revid 2011-05-20), lines 57-59 (auto-retaliate off, ladder route with protect from magic, scarab mages only). Trap table lines 66-84: floor spikes 140-180 damage, wall trap 140-180 damage, crusher blocks 80 damage, sand pits with scarab swarm, scarab trap extinguishing light. Note at line 87 matches. Source date is before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-lower-dungeon"
+claim_hash = "ab604be670"
+result = "ok"
+detail = "wiki-526384 (revid 2011-05-20), lines 90-101: lower dungeon entered on failing upper traps, level 98 and 106 locust riders, multi-way combat, Kaleef's corpse and parchment, Maisa, Prince Ali held in Draynor Village, Leela, then Osman in Al-Kharid. Source date is before the 2011-05-23 build."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-osman"
+claim_hash = "66ac6a4999"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20), full text lines 105-110: Al-Kharid travel options (Amulet of glory, Ring of duelling, Home Teleport recommended, free, no inventory space, Broomstick from Swept Away); Osman against north wall of palace, 'Drive a wedge...' option; level 191 Giant scarab; Sharks or better, Prayer potion, one-click escape teleport; super set, Iban Blast, Ice Rush, Magic Dart, earth spells; return to Sophanem, Osman outside gates, secret entrance north of city, blackjacking Jex cutscene."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-the-final-battle-giant-scarab"
+claim_hash = "9b0fa30385"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20), full text lines 115-128: back through dungeon to Kaleef's body, auto-retaliate on after maze, ladder cutscene with large beetle (l.115); level 191 scarab hits up to 200 melee and ranged, ranged looks like earth spell (l.116); summons level 68 Locust riders and Scarab mages (90 life points with poison), attacking together, three combat styles (l.116); kill magic-casters and rangers first, ignore melee riders (l.117); familiars may be used (l.118); no minions if standing behind Kaleef's body (l.119); Holy Wrench from Rum Deal helpful (l.121); melee, ranged and magic recommendations as claimed (l.124, 126, 128), including slash defence, earth spell weakness, ranged-only attacks, 70+ magic for earth wave."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-battle-notes"
+claim_hash = "e1665920bc"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20), full text lines 132-137: most safespots and cannon uses lost, scarab does not approach if you stand at a distance, Protect from Range with black dragonhide and rune arrows, kill riders first (l.132); rare no-summon case, attack with Ice Rush, move to farthest spot (l.133); attract scarab and stand left of skeleton before Kaleef's body, summons mages and locusts, quick kill with Ice Rush, Iban Blast or earth spell (l.134); green projectile is ranged not magic (l.135); Ring of life, may die before teleporting (l.136); doorway behind Kaleef not next to him, Iban Blast preferred, one minion, Keris, Protect from Missiles, lucky ranger case (l.137)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-after-the-fight"
+claim_hash = "248b65ba9c"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20), full text lines 140-142: after scarab dies, Osman alive via cutscene (spy master in shadows), tells player to take Keris on floor, then teleports away (l.140); if died at same time or missed Keris, get it from Osman in Al Kharid for 20,000gp (l.141); return to high priest, teleport-out tip, he confirms Maisa was successful and rewards (l.142)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "dc7cf57eb0"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20), full text line 147: 'Keris, a dagger which is very effective against Kalphites.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "1da72b5a6d"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20), full text line 148: '7,000 Thieving Experience.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "b7b01573a2"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20), full text line 149: access to Sophanem's bank under the Temple of Lesser Deities in the northeast corner, useful for Pyramid Plunder."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-4"
+claim_hash = "268e2a47c9"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20), full text line 150: 'Combat lamp giving 2 wishes each granting 7000 experience to:'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-5"
+claim_hash = "32ac5d118c"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20), full text line 151: '**[[Attack]],' is the first item in the combat lamp list (lines 151-157)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-6"
+claim_hash = "6a5b768ad6"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20), full text line 152: '**[[Strength]],' is the second item in the combat lamp list."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-7"
+claim_hash = "0ce3d6fd8e"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20, before build 2011-05-23). Full text line 153: '**[[Defence]],' in the Combat lamp wish list (lines 150-157). Line 124 quoted in the lines shown is a melee strategy note, not the reward."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-8"
+claim_hash = "a190baa082"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20). Full text line 154: '**[[Hitpoints|Constitution]],' in the Combat lamp wish list."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-9"
+claim_hash = "2cc666b147"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20). Full text line 155: '**[[Ranged]],' in the Combat lamp wish list. Lines 116-128 shown are fight strategy text, not the reward list."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-10"
+claim_hash = "8ac2c7f52d"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20). Full text line 156: '**[[Magic]],' in the Combat lamp wish list. Lines 32-58 shown are walkthrough text, not the reward list."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-11"
+claim_hash = "e77ffe8c06"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20). Full text line 157: '**[[Summoning]] (if over level 30).' in the Combat lamp wish list (lines 150-157: 2 wishes, each granting 7000 experience)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for"
+claim_hash = "59bc370efb"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20). Full text line 167 '==Required for Completing==' followed by line 168 '*[[Dealing with Scabaras]]'. The claim's 'Required for:' label paraphrases that section heading."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "message"
+claim_hash = "7e08e4c7d3"
+result = "ok"
+detail = "wiki Contact!, revid 526384 (2011-05-20). Full text line 106: 'Try to convince him to come to Sophanem (picking the \"Drive a wedge...\" option does the trick).'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "6280026873"
+result = "ok"
+detail = "wiki-quest revid 526384 (2011-05-20, before build 2011-05-23) line 28-29: '|requirements =' is transcluded as {{Questreq|Contact!}}. wiki-questreq revid 592591 (2011-04-30, before build) lines 114-117, the Contact! block, lists [[Prince Ali Rescue]], [[Icthlarin's Little Helper]], [[Gertrude's Cat]] and [[The Restless Ghost]]. The template nests Gertrude's Cat and The Restless Ghost under Icthlarin's Little Helper; the claim is a flat list, so that nesting is not a mismatch. Both sources are wiki kind, so the 'needs' note (a second kind) still applies."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-recommended"
+claim_hash = "ccafa62e67"
+result = "ok"
+detail = "wiki-quest revid 526384 (2011-05-20, before build 2011-05-23) lines 36-44, the '''Recommended:''' block: a Waterskin if not using Magic carpets; a fairly high combat level (95+); 43+ prayer and one or two prayer potions; a few energy potions; an Amulet of glory; one click teleportation and/or Ring of life (scarab traps); Ring of Life strongly recommended; Note about Ring of life vs Phoenix necklace priority. Matches the claim text."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "892ac6d262"
+result = "ok"
+detail = "wiki-quest revid 526384 (2011-05-20, before build 2011-05-23) lines 30-35, the |items = list: any light source (Seers' headband note, bullseye lantern); tinderbox (optional with Seers' headband, headband-not-worn note); Pharaoh's sceptre OR money for magic carpets; food, monkfish or better; several antipoison potions (prayer book plus holy symbol substitute); decent armour and a weapon (depends on combat). Matches the claim text, with the <br /> rendered as the 'OR' split."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "52294b6c54"
+result = "ok"
+detail = "Contact! quest page (revid 526384, 2011-05-20) has |requirements = {{Questreq|Contact!}} (lines 28-29), which renders the Template:Questreq list for Contact!. Template:Questreq (revid 592591, 2011-04-30) lines 114-117: '|Contact!=:*[[Prince Ali Rescue]]' / ':*[[Icthlarin's Little Helper]]' / ':**[[Gertrude's Cat]]' / ':**[[The Restless Ghost]]'. Deeper bullets are requirements of the bullet above, so Icthlarin's Little Helper needs Gertrude's Cat and The Restless Ghost. Both sources predate the 2011-05-23 build. Full text opened to confirm the requirements field."
+checked = "2026-12-04"
+by = "haiku-5.5"

@@ -550,6 +550,8 @@ name=Candle
 certlink=cert_unlit_candle
 cursor1=3,cursor_take
 desc=A candle.
+category=light_source_unlit
+param=product,lit_candle
 
 // 37
 [cert_unlit_candle]
@@ -570,6 +572,8 @@ recol1d=2114
 name=Black candle
 cursor1=3,cursor_take
 desc=A spooky candle.
+category=light_source_unlit
+param=product,lit_black_candle
 
 // 39
 [bronze_arrowheads]
@@ -4223,7 +4227,7 @@ iop5=Destroy
 name=Pressure gauge
 param=param_1397,1
 cursor1=3,cursor_take
-quest=15
+quest=ernest_the_chicken
 desc=It's part of a machine.
 weight=2oz
 tradeable=no
@@ -4244,7 +4248,7 @@ name=Fish food
 womanwearoff=3,-11,6
 param=param_1397,1
 cursor1=3,cursor_take
-quest=15
+quest=ernest_the_chicken
 desc=Keeps pet fish strong and healthy.
 wearpos=lefthand
 weight=1oz
@@ -4261,7 +4265,7 @@ iop5=Destroy
 name=Poison
 param=param_1397,1
 cursor1=3,cursor_take
-quest=15
+quest=ernest_the_chicken
 desc=This stuff looks nasty.
 weight=20g
 
@@ -4277,7 +4281,7 @@ iop5=Destroy
 name=Poisoned fish food
 param=param_1397,1
 cursor1=3,cursor_take
-quest=15
+quest=ernest_the_chicken
 desc=This isn't good for fish.
 weight=30g
 tradeable=no
@@ -4294,7 +4298,7 @@ iop5=Destroy
 name=Grimy key
 param=param_1397,1
 cursor1=3,cursor_take
-quest=15
+quest=ernest_the_chicken
 desc=A slightly smelly key.
 weight=10g
 tradeable=no
@@ -4311,7 +4315,7 @@ iop5=Destroy
 name=Rubber tube
 param=param_1397,1
 cursor1=3,cursor_take
-quest=15
+quest=ernest_the_chicken
 desc=It's slightly charred.
 weight=1oz
 tradeable=no
@@ -4329,7 +4333,7 @@ iop5=Destroy
 name=Oil can
 param=param_1397,1
 cursor1=3,cursor_take
-quest=15
+quest=ernest_the_chicken
 desc=It's pretty full.
 weight=1oz
 tradeable=no
@@ -4538,7 +4542,7 @@ recol2d=10410
 name=Research package
 param=param_1397,1
 cursor1=3,cursor_take
-quest=55
+quest=rune_mysteries
 desc=This contains some vital research results.
 weight=2lb
 param=no_alchemy,1
@@ -4557,7 +4561,7 @@ iop5=Destroy
 name=Research notes
 param=param_1397,1
 cursor1=3,cursor_take
-quest=55
+quest=rune_mysteries
 desc=It's written in code.
 weight=1oz
 param=no_alchemy,1
@@ -6817,6 +6821,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's empty!
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 457
 [scorpioncagea]
@@ -6832,6 +6838,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There is 1 scorpion inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 458
 [scorpioncageab]
@@ -6847,6 +6855,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 2 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 459
 [scorpioncageac]
@@ -6862,6 +6872,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 2 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 460
 [scorpioncageb]
@@ -6877,6 +6889,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There is 1 scorpion inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 461
 [scorpioncagebc]
@@ -6892,6 +6906,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 2 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 462
 [scorpioncagec]
@@ -6907,6 +6923,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There is 1 scorpion inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 463
 [scorpioncagefull]
@@ -6922,6 +6940,8 @@ name=Scorpion cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=There are 3 scorpions inside.
+// 289's (quest_scorpcatcher.obj): Thormac asks after any cage by it.
+category=scorpcage
 
 // 464
 [macro_triffidfruit]
@@ -7922,7 +7942,7 @@ cursor1=3,cursor_take
 desc=Ew, it's a pile of bones.
 category=bones
 weight=300g
-param=bone_exp,45
+param=bone_exp,53
 param=grindable_ingredient_refined,ground_bat_bones
 param=grindable_ingredient_message,You grind the bones to a powder.
 
@@ -8245,7 +8265,7 @@ iop5=Destroy
 name=Muddy skull
 param=param_1397,1
 cursor1=3,cursor_take
-quest=27
+quest=restless_ghost
 tradeable=no
 desc=Ooooh, spooky!
 
@@ -8903,6 +8923,8 @@ name=Unlit torch
 certlink=cert_torch_unlit
 cursor1=3,cursor_take
 desc=An unlit home-made torch.
+category=light_source_unlit
+param=product,torch_lit
 
 // 597
 [cert_torch_unlit]
@@ -11377,7 +11399,7 @@ contrast=12
 iop5=Destroy
 name=Message
 cursor1=3,cursor_take
-quest=17
+quest=romeo_and_juliet
 desc=A message from Juliet to Romeo.
 
 // 756
@@ -24832,6 +24854,8 @@ wearpos=righthand
 param=param_0,equip_axe
 param=woodcutting_anim,human_woodcutting_iron_hatchet
 desc=A woodcutter's hatchet.
+// 289's ground-spawn respawn time; no 2011 source says otherwise.
+respawnrate=500
 
 // 1350
 [cert_iron_axe]
@@ -29424,6 +29448,8 @@ womanwearoff=3,-11,6
 certlink=cert_sapphire
 cursor1=3,cursor_take
 desc=This looks valuable.
+// 289's ground-spawn respawn time (skill_crafting cut_gems.obj); no 2011 source says otherwise.
+respawnrate=1000
 
 // 1608
 [cert_sapphire]
@@ -29633,6 +29659,8 @@ certtemplate=template_for_cert
 
 // 1623
 [uncut_sapphire]
+// 289's ground-spawn respawn time (skill_crafting uncut_gems.obj); no 2011 source says otherwise.
+respawnrate=500
 cost=25
 model=model_2528
 2dxof=-5
@@ -29878,6 +29906,8 @@ certlink=cert_ruby_ring
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A valuable ring.
+// 289's ground-spawn respawn time; no 2011 source says otherwise.
+respawnrate=500
 
 // 1642
 [cert_ruby_ring]
@@ -49555,6 +49585,8 @@ cursor2=4,cursor_firemaking
 desc=These logs are longer than normal.
 category=category_22
 weight=3lb
+param=levelrequire,1
+param=productexp,400
 
 // 2863
 [cert_achey_tree_logs]
@@ -55260,6 +55292,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are smallish monkey bones.
+category=bones
+param=bone_exp,160
 
 // 3180
 [mm_medium_ninja_monkey_bones]
@@ -55274,6 +55308,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are medium sized monkey bones.
+category=bones
+param=bone_exp,180
 
 // 3181
 [mm_normal_gorilla_monkey_bones]
@@ -55287,6 +55323,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are quite large monkey bones.
+category=bones
+param=bone_exp,180
 
 // 3182
 [mm_bearded_gorilla_monkey_bones]
@@ -55300,6 +55338,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are quite large monkey bones.
+category=bones
+param=bone_exp,200
 
 // 3183
 [mm_normal_monkey_bones]
@@ -55315,6 +55355,8 @@ certlink=cert_mm_normal_monkey_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are small monkey bones.
+category=bones
+param=bone_exp,50
 
 // 3184
 [cert_mm_normal_monkey_bones]
@@ -55334,6 +55376,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are smallish monkey bones. They smell extremely nauseating.
+category=bones
+param=bone_exp,50
 
 // 3186
 [mm_large_zombie_monkey_bones]
@@ -55347,6 +55391,8 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are large monkey bones. They smell extremely nauseating.
+category=bones
+param=bone_exp,50
 
 // 3187
 [mm_skeleton_bones]
@@ -55362,6 +55408,8 @@ name=Bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=They seem to shake slightly... It might be a good idea to bury them.
+category=bones
+param=bone_exp,30
 
 // 3188
 [tbwt_cleaning_cloth]
@@ -71259,6 +71307,10 @@ cursor1=3,cursor_take
 desc=A weapon from the Abyss.
 wearpos=righthand
 param=param_0,equip_whip
+// 2011's: wiki "Abyssal whip" rev 517432 (2011-05-22), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=slashattack,82
+param=strengthbonus,82
+param=attackrate,4
 
 // 4152
 [cert_abyssal_whip]
@@ -71294,6 +71346,10 @@ cursor1=3,cursor_take
 desc=Simplicity is the best weapon.
 wearpos=righthand
 param=param_0,equip_blunt
+// 2011's: wiki "Granite maul" rev 535204 (2011-05-08), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=crushattack,81
+param=strengthbonus,79
+param=attackrate,7
 
 // 4154
 [cert_granite_maul]
@@ -71386,6 +71442,14 @@ tradeable=no
 desc=A spear with a leaf-shaped point.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Leaf-bladed spear" rev 540409 (2011-05-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,47
+param=slashattack,42
+param=crushattack,36
+param=stabdefence,1
+param=slashdefence,1
+param=strengthbonus,50
+param=attackrate,5
 
 // 4159
 [cert_slayer_leafbladed_spear]
@@ -77128,6 +77192,8 @@ param=param_771,12
 param=param_1397,1
 cursor1=3,cursor_take
 desc=Not the genie sort.
+category=light_source_unlit
+param=product,oil_lamp_lit
 
 // 4523
 [cert_oil_lamp_unlit]
@@ -77213,6 +77279,8 @@ param=param_771,4
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A candle in a glass cage.
+category=light_source_unlit
+param=product,candle_lantern_lit
 
 // 4530
 [cert_candle_lantern_unlit]
@@ -77253,6 +77321,8 @@ param=param_771,4
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A candle in a glass cage.
+category=light_source_unlit
+param=product,candle_lantern_black_lit
 
 // 4533
 [cert_candle_lantern_black_unlit]
@@ -77315,6 +77385,8 @@ param=param_771,26
 param=param_1397,1
 cursor1=3,cursor_take
 desc=An unlit oil lantern.
+category=light_source_unlit
+param=product,oil_lantern_lit
 
 // 4538
 [cert_oil_lantern_unlit]
@@ -77435,6 +77507,8 @@ param=param_771,49
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A sturdy steel lantern.
+category=light_source_unlit
+param=product,bullseye_lantern_lit
 
 // 4549
 [cert_bullseye_lantern_unlit]
@@ -78082,6 +78156,13 @@ cursor1=3,cursor_take
 desc=A vicious, curved sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Dragon scimitar" rev 529265 (2011-05-17), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,8
+param=slashattack,67
+param=crushattack,-2
+param=slashdefence,1
+param=strengthbonus,66
+param=attackrate,4
 
 // 4588
 [cert_dragon_scimitar]
@@ -79785,6 +79866,8 @@ name=Sapphire lantern
 cursor1=3,cursor_take
 tradeable=no
 desc=A bullseye lantern with a sapphire for a lens.
+category=light_source_unlit
+param=product,tog_sapphire_lantern_lit
 
 // 4702
 [tog_sapphire_lantern_lit]
@@ -80108,6 +80191,14 @@ cursor1=3,cursor_take
 desc=Dharok the Wretched's Greataxe.
 wearpos=righthand
 param=param_0,equip_baxe
+// 2011's: wiki "Dharok's greataxe" rev 528385 (2011-05-13), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,103
+param=crushattack,95
+param=magicattack,-4
+param=rangedefence,-1
+param=strengthbonus,105
+param=attackrate,7
 
 // 4719
 [cert_barrows_dharok_weapon]
@@ -80256,6 +80347,15 @@ cursor1=3,cursor_take
 desc=Guthan The Infested's Warspear.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Guthan's warspear" rev 536054 (2011-05-13), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,75
+param=slashattack,75
+param=crushattack,75
+param=stabdefence,7
+param=slashdefence,7
+param=crushdefence,7
+param=strengthbonus,75
+param=attackrate,5
 
 // 4727
 [cert_barrows_guthan_weapon]
@@ -80675,6 +80775,13 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Torag the Corrupted's twin hammers.
 wearpos=righthand
+// 2011's: wiki "Torag's hammers" rev 558670 (2011-05-13), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,-4
+param=crushattack,85
+param=magicattack,-4
+param=strengthbonus,72
+param=attackrate,5
 
 // 4748
 [cert_barrows_torag_weapon]
@@ -80817,6 +80924,13 @@ cursor1=3,cursor_take
 desc=Verac the Defiled's Flail.
 wearpos=righthand
 param=param_0,equip_spiked
+// 2011's: wiki "Verac's flail" rev 560186 (2011-05-13), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,68
+param=slashattack,-2
+param=crushattack,82
+param=strengthbonus,72
+param=prayerbonus,6
+param=attackrate,5
 
 // 4756
 [cert_barrows_verac_weapon]
@@ -81853,6 +81967,8 @@ certlink=cert_zogre_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=A pile of Zombie Ogre bones.
+category=bones
+param=bone_exp,225
 
 // 4813
 [cert_zogre_bones]
@@ -82188,6 +82304,8 @@ certlink=cert_zogre_ancestral_bones_fayg
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Ancient ogre bones from the ogre burial tomb.
+category=bones
+param=bone_exp,840
 
 // 4831
 [cert_zogre_ancestral_bones_fayg]
@@ -82212,6 +82330,8 @@ certlink=cert_zogre_ancestral_bones_raurg
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Ancient ogre bones from the ogre burial tomb.
+category=bones
+param=bone_exp,960
 
 // 4833
 [cert_zogre_ancestral_bones_raurg]
@@ -82236,6 +82356,8 @@ certlink=cert_zogre_ancestral_bones_ourg
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Ancient ogre bones from the ogre burial tomb.
+category=bones
+param=bone_exp,1400
 
 // 4835
 [cert_zogre_ancestral_bones_ourg]
@@ -83228,6 +83350,14 @@ cursor1=3,cursor_take
 desc=Dharok the Wretched's Greataxe.
 wearpos=righthand
 param=param_0,equip_baxe
+// 2011's: wiki "Dharok's greataxe" rev 528385 (2011-05-13), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,103
+param=crushattack,95
+param=magicattack,-4
+param=rangedefence,-1
+param=strengthbonus,105
+param=attackrate,7
 
 // 4887
 [barrows_dharok_weapon_75]
@@ -83742,6 +83872,15 @@ cursor1=3,cursor_take
 desc=Guthan The Infested's Warspear.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Guthan's warspear" rev 536054 (2011-05-13), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,75
+param=slashattack,75
+param=crushattack,75
+param=stabdefence,7
+param=slashdefence,7
+param=crushdefence,7
+param=strengthbonus,75
+param=attackrate,5
 
 // 4911
 [barrows_guthan_weapon_75]
@@ -84936,6 +85075,13 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Torag the Corrupted's twin hammers.
 wearpos=righthand
+// 2011's: wiki "Torag's hammers" rev 558670 (2011-05-13), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,-4
+param=crushattack,85
+param=magicattack,-4
+param=strengthbonus,72
+param=attackrate,5
 
 // 4959
 [barrows_torag_weapon_75]
@@ -85464,6 +85610,13 @@ cursor1=3,cursor_take
 desc=Verac the Defiled's Flail.
 wearpos=righthand
 param=param_0,equip_spiked
+// 2011's: wiki "Verac's flail" rev 560186 (2011-05-13), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,68
+param=slashattack,-2
+param=crushattack,82
+param=strengthbonus,72
+param=prayerbonus,6
+param=attackrate,5
 
 // 4983
 [barrows_verac_weapon_75]
@@ -86084,6 +86237,8 @@ cursor1=3,cursor_take
 desc=A helmet with an unlit lamp on it.
 wearpos=hat
 param=param_0,equip_helmet
+category=light_source_unlit
+param=product,cave_goblin_mining_helmet_lit
 
 // 5015
 [cert_cave_goblin_mining_helmet_unlit]
@@ -101268,6 +101423,7 @@ name=Oak roots
 certlink=cert_oak_roots
 cursor1=3,cursor_take
 desc=The roots of the Oak tree.
+param=crafting_spinning_struct,oak_roots
 
 // 6044
 [cert_oak_roots]
@@ -101289,6 +101445,7 @@ name=Willow roots
 certlink=cert_willow_roots
 cursor1=3,cursor_take
 desc=The roots of the Willow tree.
+param=crafting_spinning_struct,willow_roots
 
 // 6046
 [cert_willow_roots]
@@ -101310,6 +101467,7 @@ name=Maple roots
 certlink=cert_maple_roots
 cursor1=3,cursor_take
 desc=The roots of the Maple tree.
+param=crafting_spinning_struct,maple_roots
 
 // 6048
 [cert_maple_roots]
@@ -101331,6 +101489,7 @@ name=Yew roots
 certlink=cert_yew_roots
 cursor1=3,cursor_take
 desc=The roots of the Yew tree.
+param=crafting_spinning_struct,yew_roots
 
 // 6050
 [cert_yew_roots]
@@ -101352,6 +101511,7 @@ name=Magic roots
 certlink=cert_magic_roots
 cursor1=3,cursor_take
 desc=The roots of the Magic tree.
+param=crafting_spinning_struct,magic_roots
 
 // 6052
 [cert_magic_roots]
@@ -105793,6 +105953,9 @@ certlink=cert_mahogany_logs
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Some well-cut mahogany logs.
+category=category_22
+param=levelrequire,50
+param=productexp,1575
 
 // 6333
 [teak_logs]
@@ -105817,6 +105980,9 @@ certlink=cert_teak_logs
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Some well-cut teak logs.
+category=category_22
+param=levelrequire,35
+param=productexp,1050
 
 // 6334
 [cert_teak_logs]
@@ -108670,6 +108836,14 @@ cursor1=3,cursor_take
 desc=A razor sharp sword of obsidian.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Toktz-xil-ak" rev 558529 (2011-05-15), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,47
+param=slashattack,38
+param=crushattack,-2
+param=stabdefence,2
+param=slashdefence,3
+param=strengthbonus,49
+param=attackrate,4
 
 // 6524
 [tzhaar_spikeshield]
@@ -108726,6 +108900,11 @@ cursor1=3,cursor_take
 desc=A large knife of obsidian.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Toktz-xil-ek" rev 558530 (2011-03-26), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,16
+param=slashattack,48
+param=strengthbonus,39
+param=attackrate,4
 
 // 6526
 [tzhaar_staff]
@@ -108783,6 +108962,12 @@ cursor1=3,cursor_take
 desc=A mace of obsidian.
 wearpos=righthand
 param=param_0,equip_spiked
+// 2011's: wiki "Tzhaar-ket-em" rev 559510 (2011-05-02), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,-4
+param=crushattack,62
+param=strengthbonus,56
+param=attackrate,5
 
 // 6528
 [tzhaar_maul]
@@ -108812,6 +108997,11 @@ cursor1=3,cursor_take
 desc=A maul of obsidian.
 wearpos=righthand
 param=param_0,equip_blunt
+// 2011's: wiki "Tzhaar-ket-om" rev 559511 (2011-05-12), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=crushattack,80
+param=magicattack,-4
+param=strengthbonus,85
+param=attackrate,7
 
 // 6529
 [tzhaar_token]
@@ -109786,6 +109976,16 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A right-hand fighting claw.
 wearpos=righthand
+// 2011's: wiki "White claws" rev 561237 (2011-04-17), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,14
+param=crushattack,-4
+param=stabdefence,4
+param=slashdefence,7
+param=crushdefence,2
+param=strengthbonus,14
+param=prayerbonus,1
+param=attackrate,4
 
 // 6588
 [cert_white_claws]
@@ -109823,6 +110023,14 @@ cursor1=3,cursor_take
 desc=A vicious looking axe.
 wearpos=righthand
 param=param_0,equip_baxe
+// 2011's: wiki "White battleaxe" rev 561223 (2011-04-17), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=stabattack,-2
+param=slashattack,20
+param=crushattack,15
+param=rangedefence,-1
+param=strengthbonus,24
+param=prayerbonus,1
+param=attackrate,6
 
 // 6590
 [cert_white_battleaxe]
@@ -109867,6 +110075,15 @@ cursor1=3,cursor_take
 desc=A vicious white dagger.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "White dagger" rev 561240 (2011-04-17), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,5
+param=crushattack,-4
+param=magicattack,1
+param=magicdefence,1
+param=strengthbonus,7
+param=prayerbonus,1
+param=attackrate,4
 
 // 6592
 [cert_white_dagger]
@@ -110038,6 +110255,18 @@ cursor1=3,cursor_take
 desc=A white halberd.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "White halberd" rev 561266 (2011-04-17), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=stabattack,19
+param=slashattack,25
+param=magicattack,-4
+param=stabdefence,-1
+param=slashdefence,2
+param=crushdefence,3
+param=strengthbonus,20
+param=prayerbonus,1
+param=attackrate,7
+// 2011's: wiki "Halberd" rev 536378 (2011-04-17): "halberds can hit opponents two squares away".
+param=attackrange,2
 
 // 6600
 [cert_white_halberd]
@@ -110076,6 +110305,13 @@ cursor1=3,cursor_take
 desc=A spiky mace.
 wearpos=righthand
 param=param_0,equip_spiked
+// 2011's: wiki "White mace" rev 561284 (2011-04-17), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,8
+param=slashattack,-2
+param=crushattack,16
+param=strengthbonus,13
+param=prayerbonus,3
+param=attackrate,5
 
 // 6602
 [cert_white_mace]
@@ -110163,6 +110399,15 @@ cursor1=3,cursor_take
 desc=A razor sharp sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "White sword" rev 561321 (2011-04-17), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,14
+param=slashattack,10
+param=crushattack,-2
+param=slashdefence,2
+param=crushdefence,1
+param=strengthbonus,12
+param=prayerbonus,1
+param=attackrate,4
 
 // 6606
 [cert_white_sword]
@@ -110198,6 +110443,15 @@ cursor1=3,cursor_take
 desc=A razor sharp longsword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "White longsword" rev 561282 (2011-04-17), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,13
+param=slashattack,18
+param=crushattack,-2
+param=slashdefence,3
+param=crushdefence,2
+param=strengthbonus,16
+param=prayerbonus,1
+param=attackrate,5
 
 // 6608
 [cert_white_longsword]
@@ -110243,6 +110497,15 @@ cursor1=3,cursor_take
 desc=A two handed sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "White 2h sword" rev 561170 (2011-04-19), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,27
+param=crushattack,21
+param=magicattack,-4
+param=rangedefence,-1
+param=strengthbonus,26
+param=prayerbonus,1
+param=attackrate,7
 
 // 6610
 [cert_white_2h_sword]
@@ -110289,6 +110552,14 @@ cursor1=3,cursor_take
 desc=A vicious, curved sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "White scimitar" rev 561307 (2011-03-25), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,4
+param=slashattack,19
+param=crushattack,-2
+param=slashdefence,1
+param=strengthbonus,14
+param=prayerbonus,1
+param=attackrate,4
 
 // 6612
 [cert_white_scimitar]
@@ -110326,6 +110597,14 @@ cursor1=3,cursor_take
 desc=I don't think it's intended for joinery.
 wearpos=righthand
 param=param_0,equip_blunt
+// 2011's: wiki "White warhammer" rev 561329 (2011-04-17), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,-4
+param=crushattack,22
+param=magicattack,-4
+param=strengthbonus,19
+param=prayerbonus,1
+param=attackrate,6
 
 // 6614
 [cert_white_warhammer]
@@ -112187,6 +112466,8 @@ certlink=cert_dagannoth_king_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These would feed a dogfish for months!
+category=bones
+param=bone_exp,1250
 
 // 6730
 [cert_dagannoth_king_bones]
@@ -112319,6 +112600,13 @@ wearpos=righthand
 param=param_0,equip_axe
 param=woodcutting_anim,human_woodcutting_dragon_hatchet
 desc=A very powerful hatchet.
+// 2011's: wiki "Dragon hatchet" rev 529182 (2011-05-15), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,-2
+param=slashattack,38
+param=crushattack,32
+param=slashdefence,1
+param=strengthbonus,42
+param=attackrate,5
 
 // 6740
 [cert_dragon_axe]
@@ -112415,6 +112703,15 @@ tradeable=no
 desc=The magical sword 'Silverlight', enhanced with the blood of Agrith Naar.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Darklight" rev 527782 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,16
+param=crushattack,-2
+param=slashdefence,3
+param=crushdefence,2
+param=magicdefence,2
+param=strengthbonus,13
+param=attackrate,5
 
 // 6747
 [agrith_sigil_mould]
@@ -113655,6 +113952,8 @@ certlink=cert_wyvern_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Bones of a large flying creature.
+category=bones
+param=bone_exp,500
 
 // 6813
 [cert_granite_legs]
@@ -116854,6 +117153,8 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A lantern to aid attacking Harpie bugs.
 wearpos=lefthand
+category=light_source_unlit
+param=product,slayer_buglan_on
 
 // 7052
 [cert_slayer_buglan_off]
@@ -118307,6 +118608,14 @@ cursor1=3,cursor_take
 desc=A two-handed Dragon Sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Dragon 2h sword" rev 528954 (2011-05-14), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=stabattack,-4
+param=slashattack,92
+param=crushattack,80
+param=magicattack,-4
+param=rangedefence,-1
+param=strengthbonus,93
+param=attackrate,7
 
 // 7159
 [slayer_boots]
@@ -122048,6 +122357,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 7405
 [green_logs]
@@ -122074,6 +122386,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 7406
 [blue_logs]
@@ -122100,6 +122415,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 7407
 [cert_dragon_2h_sword]
@@ -147543,6 +147861,8 @@ param=param_1397,1
 cursor1=3,cursor_take
 tradeable=no
 desc=A mystical lantern.
+category=light_source_unlit
+param=product,bullseye_lantern_lit_lunar_quest
 
 // 9065
 [bullseye_lantern_lit_lunar_quest]
@@ -155576,6 +155896,7 @@ name=Sinew
 certlink=cert_xbows_sinew
 cursor1=3,cursor_take
 desc=I can use this to make a crossbow string.
+param=crafting_spinning_struct,xbows_sinew
 
 // 9437
 [cert_xbows_sinew]
@@ -170290,6 +170611,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical-covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 10329
 [trail_logs_purple]
@@ -170311,6 +170635,9 @@ cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 tradeable=no
 desc=A number of chemical- covered wooden logs.
+category=category_22
+param=levelrequire,1
+param=productexp,500
 
 // 10330
 [trail_ranger_torso]
@@ -174554,6 +174881,15 @@ tradeable=no
 desc=A mystical-feeling dagger.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Keris" rev 539567 (2011-05-17), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,40
+param=slashattack,20
+param=crushattack,-10
+param=magicattack,2
+param=magicdefence,2
+param=strengthbonus,30
+param=prayerbonus,2
+param=attackrate,4
 
 // 10582
 [contact_keris_p]
@@ -179163,6 +179499,9 @@ certlink=cert_arctic_pine_log
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Log cut from an arctic pine.
+category=category_22
+param=levelrequire,42
+param=productexp,1250
 
 // 10811
 [cert_arctic_pine_log]
@@ -179206,6 +179545,7 @@ name=Hair
 certlink=cert_yak_hair
 cursor1=3,cursor_take
 desc=I can spin this into rope.
+param=crafting_spinning_struct,yak_hair
 
 // 10815
 [cert_yak_hair]
@@ -181829,6 +182169,8 @@ icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 tradeable=no
 desc=A Construction bone.
+category=bones
+param=bone_exp,150
 
 // 10977
 [dorgesh_construction_bone_curved]
@@ -181844,6 +182186,8 @@ icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 tradeable=no
 desc=A curved Construction bone.
+category=bones
+param=bone_exp,150
 
 // 10978
 [dorgesh_swamp_weed]
@@ -182880,6 +183224,12 @@ cursor1=3,cursor_take
 desc=A salty sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Brine sabre" rev 523298 (2011-04-17), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,7
+param=slashattack,47
+param=crushattack,-2
+param=strengthbonus,46
+param=attackrate,4
 
 // 11038
 [cert_olaf2_brine_sabre]
@@ -183266,6 +183616,13 @@ cursor1=3,cursor_take
 desc=It has ancient goblin symbols on it.
 wearpos=righthand
 param=param_0,equip_spiked
+// 2011's: wiki "Ancient mace" rev 518880 (2011-05-19), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,-2
+param=crushattack,16
+param=strengthbonus,14
+param=prayerbonus,3
+param=attackrate,5
 
 // 11062
 [slice_follower_obj]
@@ -192893,6 +193250,12 @@ cursor1=3,cursor_take
 desc=A beautiful, heavy sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Armadyl godsword" rev 519689 (2011-05-21), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=slashattack,132
+param=crushattack,80
+param=strengthbonus,132
+param=prayerbonus,8
+param=attackrate,6
 
 // 11695
 [cert_godwars_armadyl_completed_godsword]
@@ -192929,6 +193292,12 @@ cursor1=3,cursor_take
 desc=A brutally heavy sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Bandos godsword" rev 520630 (2011-05-21), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=slashattack,132
+param=crushattack,80
+param=strengthbonus,132
+param=prayerbonus,8
+param=attackrate,6
 
 // 11697
 [cert_godwars_bandos_completed_godsword]
@@ -192965,6 +193334,12 @@ cursor1=3,cursor_take
 desc=A gracious, heavy sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Saradomin godsword" rev 552281 (2011-05-10), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=slashattack,132
+param=crushattack,80
+param=strengthbonus,132
+param=prayerbonus,8
+param=attackrate,6
 
 // 11699
 [cert_godwars_saradomin_completed_godsword]
@@ -193001,6 +193376,12 @@ cursor1=3,cursor_take
 desc=A terrifying, heavy sword.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Zamorak godsword" rev 562658 (2011-05-21), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=slashattack,132
+param=crushattack,80
+param=strengthbonus,132
+param=prayerbonus,8
+param=attackrate,6
 
 // 11701
 [cert_godwars_zamorak_completed_godsword]
@@ -193179,6 +193560,17 @@ cursor1=3,cursor_take
 desc=A versatile spear wielded by agents of chaos.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Zamorakian spear" rev 562728 (2011-05-11), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,85
+param=slashattack,65
+param=crushattack,65
+param=stabdefence,13
+param=slashdefence,13
+param=crushdefence,12
+param=rangedefence,13
+param=strengthbonus,75
+param=prayerbonus,2
+param=attackrate,4
 
 // 11717
 [cert_godwars_zamorak_spear]
@@ -193411,6 +193803,12 @@ cursor1=3,cursor_take
 desc=The incredible blade of an Icyene.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Saradomin sword" rev 552321 (2011-05-15), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=slashattack,82
+param=crushattack,60
+param=strengthbonus,82
+param=prayerbonus,2
+param=attackrate,4
 
 // 11731
 [cert_godwars_saradomin_sword]
@@ -197682,7 +198080,7 @@ name=Spirit terrorbird pouch
 certlink=cert_lore_terrorbird
 param=param_394,52
 param=param_457,9
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,52
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -197718,7 +198116,7 @@ name=Granite crab pouch
 certlink=cert_lore_rock_crab
 param=param_394,16
 param=param_457,5
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,16
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -197754,7 +198152,7 @@ name=Praying mantis pouch
 certlink=cert_lore_praying_mantis
 param=param_394,75
 param=param_457,118
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,75
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -197790,7 +198188,7 @@ name=Giant ent pouch
 certlink=cert_lore_ent
 param=param_394,78
 param=param_457,87
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,78
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -197826,7 +198224,7 @@ name=Spirit cobra pouch
 certlink=cert_lore_snake
 param=param_394,63
 param=param_457,82
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,63
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -197862,7 +198260,7 @@ name=Spirit dagannoth pouch
 certlink=cert_lore_dagganoth
 param=param_394,83
 param=param_457,1
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,83
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -197898,7 +198296,7 @@ name=Thorny snail pouch
 certlink=cert_lore_snail
 param=param_394,13
 param=param_457,7
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,13
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -197934,7 +198332,7 @@ name=Beaver pouch
 certlink=cert_lore_beaver
 param=param_394,33
 param=param_457,51
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,33
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -197970,7 +198368,7 @@ name=Karam. overlord pouch
 certlink=cert_lore_karamthulhu
 param=param_394,58
 param=param_457,101
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,58
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198006,7 +198404,7 @@ name=Hydra pouch
 certlink=cert_lore_hydra
 param=param_394,80
 param=param_457,90
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,80
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198042,7 +198440,7 @@ name=Spirit jelly pouch
 certlink=cert_lore_jelly
 param=param_394,55
 param=param_457,106
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,55
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198078,7 +198476,7 @@ name=Bunyip pouch
 certlink=cert_lore_bunyip
 param=param_394,68
 param=param_457,77
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,68
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198114,7 +198512,7 @@ name=War tortoise pouch
 certlink=cert_lore_war_turtle
 param=param_394,67
 param=param_457,1
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,67
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198150,7 +198548,7 @@ name=Fruit bat pouch
 certlink=cert_lore_fruit_bat
 param=param_394,69
 param=param_457,91
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,69
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198186,7 +198584,7 @@ name=Abyssal parasite pouch
 certlink=cert_lore_abyssal_leech
 param=param_394,54
 param=param_457,75
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,54
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198222,7 +198620,7 @@ name=Abyssal lurker pouch
 certlink=cert_lore_abyssal_lurker
 param=param_394,62
 param=param_457,84
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,62
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198258,7 +198656,7 @@ name=Unicorn stallion pouch
 certlink=cert_lore_unicorn
 param=param_394,88
 param=param_457,98
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,88
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198294,7 +198692,7 @@ name=Magpie pouch
 certlink=cert_lore_magpie
 param=param_394,47
 param=param_457,62
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,47
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198330,7 +198728,7 @@ name=Dreadfowl pouch
 certlink=cert_lore_dreadfowl
 param=param_394,4
 param=param_457,6
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198366,7 +198764,7 @@ name=Stranger plant pouch
 certlink=cert_lore_stranger_plant
 param=param_394,64
 param=param_457,90
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,64
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198436,7 +198834,7 @@ name=Desert wyrm pouch
 certlink=cert_lore_desert_worm
 param=param_394,18
 param=param_457,32
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,18
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198472,7 +198870,7 @@ name=Evil turnip pouch
 certlink=cert_lore_turnip
 param=param_394,42
 param=param_457,73
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,42
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198508,7 +198906,7 @@ name=Vampire bat pouch
 certlink=cert_lore_vampire_bat
 param=param_394,31
 param=param_457,57
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,31
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198544,7 +198942,7 @@ name=Spirit scorpion pouch
 certlink=cert_lore_scorpion
 param=param_394,19
 param=param_457,40
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,19
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198580,7 +198978,7 @@ name=Arctic bear pouch
 certlink=cert_lore_polar_bear
 param=param_394,71
 param=param_457,10
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,71
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198616,7 +199014,7 @@ name=Spirit spider pouch
 certlink=cert_lore_spider
 param=param_394,10
 param=param_457,6
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,10
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198652,7 +199050,7 @@ name=Bloated leech pouch
 certlink=cert_lore_leech
 param=param_394,49
 param=param_457,82
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,49
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198688,7 +199086,7 @@ name=Spirit kalphite pouch
 certlink=cert_lore_kalphite
 param=param_394,25
 param=param_457,36
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,25
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198724,7 +199122,7 @@ name=Honey badger pouch
 certlink=cert_lore_honey_badger
 param=param_394,32
 param=param_457,59
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,32
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198760,7 +199158,7 @@ name=Albino rat pouch
 certlink=cert_lore_giant_rat
 param=param_394,23
 param=param_457,53
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,23
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198796,7 +199194,7 @@ name=Granite lobster pouch
 certlink=cert_lore_rock_lobster
 param=param_394,74
 param=param_457,117
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,74
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198832,7 +199230,7 @@ name=Macaw pouch
 certlink=cert_lore_macaw
 param=param_394,41
 param=param_457,55
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,41
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198880,7 +199278,7 @@ name=Bronze minotaur pouch
 certlink=cert_lore_minotaur
 param=param_394,36
 param=param_457,72
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,36
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198928,7 +199326,7 @@ name=Iron minotaur pouch
 certlink=cert_lore_minotaur_2
 param=param_394,46
 param=param_457,88
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,46
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -198976,7 +199374,7 @@ name=Steel minotaur pouch
 certlink=cert_lore_minotaur_3
 param=param_394,56
 param=param_457,99
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,56
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199024,7 +199422,7 @@ name=Mithril minotaur pouch
 certlink=cert_lore_minotaur_4
 param=param_394,66
 param=param_457,107
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,66
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199072,7 +199470,7 @@ name=Adamant minotaur pouch
 certlink=cert_lore_minotaur_5
 param=param_394,76
 param=param_457,101
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,76
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199120,7 +199518,7 @@ name=Rune minotaur pouch
 certlink=cert_lore_minotaur_6
 param=param_394,86
 param=param_457,1
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,86
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199156,7 +199554,7 @@ name=Smoke devil pouch
 certlink=cert_lore_dust_devil
 param=param_394,61
 param=param_457,99
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,61
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199192,7 +199590,7 @@ name=Bull ant pouch
 certlink=cert_lore_giant_ant
 param=param_394,40
 param=param_457,8
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,40
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199228,7 +199626,7 @@ name=Wolpertinger pouch
 certlink=cert_lore_wolpertinger
 param=param_394,92
 param=param_457,143
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,92
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199266,7 +199664,7 @@ name=Compost mound pouch
 certlink=cert_lore_compost_mound
 param=param_394,28
 param=param_457,33
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,28
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199302,7 +199700,7 @@ name=Pack yak pouch
 certlink=cert_lore_pack_yak
 param=param_394,96
 param=param_457,148
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,96
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199338,7 +199736,7 @@ name=Sp. cockatrice pouch
 certlink=cert_lore_cockatrice
 param=param_394,43
 param=param_457,62
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,43
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199380,7 +199778,7 @@ name=Sp. guthatrice pouch
 certlink=cert_lore_cockatrice_2
 param=param_394,43
 param=param_457,62
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,43
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199422,7 +199820,7 @@ name=Sp. saratrice pouch
 certlink=cert_lore_cockatrice_3
 param=param_394,43
 param=param_457,62
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,43
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199464,7 +199862,7 @@ name=Sp. zamatrice pouch
 certlink=cert_lore_cockatrice_4
 param=param_394,43
 param=param_457,62
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,43
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199506,7 +199904,7 @@ name=Sp. pengatrice pouch
 certlink=cert_lore_cockatrice_5
 param=param_394,43
 param=param_457,62
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,43
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199548,7 +199946,7 @@ name=Sp. coraxatrice pouch
 certlink=cert_lore_cockatrice_6
 param=param_394,43
 param=param_457,62
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,43
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199590,7 +199988,7 @@ name=Sp. vulatrice pouch
 certlink=cert_lore_cockatrice_7
 param=param_394,43
 param=param_457,62
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,43
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -199845,7 +200243,7 @@ name=Barker toad pouch
 certlink=cert_lore_barker_toad
 param=param_394,66
 param=param_457,8
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,66
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -200452,7 +200850,7 @@ recol2d=32767
 name=Summoning cape
 param=param_528,Boost
 param=param_258,1
-param=param_277,summoning
+param=param_277,animallore
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 tradeable=no
@@ -200477,7 +200875,7 @@ recol2d=32576
 name=Summoning cape (t)
 param=param_528,Boost
 param=param_259,1
-param=param_277,summoning
+param=param_277,animallore
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 tradeable=no
@@ -200503,7 +200901,7 @@ recol2d=20220
 recol3s=1118
 recol3d=17015
 name=Summoning hood
-param=param_277,summoning
+param=param_277,animallore
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 tradeable=no
@@ -201018,7 +201416,7 @@ ambient=25
 stockmarket=yes
 name=Antlers
 certlink=cert_lore_antlers
-param=param_749,summoning
+param=param_749,animallore
 param=param_750,10
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
@@ -201084,7 +201482,7 @@ ambient=25
 stockmarket=yes
 name=Lizard skull
 certlink=cert_lore_lizard_skull
-param=param_749,summoning
+param=param_749,animallore
 param=param_750,30
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
@@ -201158,7 +201556,7 @@ recol3d=5293
 name=Feather headdress
 certlink=cert_lore_feathered_headdress_1
 param=param_624,1
-param=param_749,summoning
+param=param_749,animallore
 param=param_750,50
 param=param_751,ranged
 param=param_752,20
@@ -201240,7 +201638,7 @@ recol4d=15721
 name=Feather headdress
 certlink=cert_lore_feathered_headdress_2
 param=param_624,1
-param=param_749,summoning
+param=param_749,animallore
 param=param_750,50
 param=param_751,ranged
 param=param_752,20
@@ -201320,7 +201718,7 @@ recol2d=24740
 name=Feather headdress
 certlink=cert_lore_feathered_headdress_3
 param=param_624,1
-param=param_749,summoning
+param=param_749,animallore
 param=param_750,50
 param=param_751,ranged
 param=param_752,20
@@ -201404,7 +201802,7 @@ recol4d=2510
 name=Feather headdress
 certlink=cert_lore_feathered_headdress_4
 param=param_624,1
-param=param_749,summoning
+param=param_749,animallore
 param=param_750,50
 param=param_751,ranged
 param=param_752,20
@@ -201488,7 +201886,7 @@ recol4d=19840
 name=Feather headdress
 certlink=cert_lore_feathered_headdress_5
 param=param_624,1
-param=param_749,summoning
+param=param_749,animallore
 param=param_750,50
 param=param_751,ranged
 param=param_752,20
@@ -203682,7 +204080,7 @@ name=Herbcall scroll
 param=param_394,41
 param=param_457,4
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,41
 cursor1=3,cursor_take
 desc=A scroll for a macaw familiar.
@@ -203704,7 +204102,7 @@ name=Fruitfall scroll
 param=param_394,69
 param=param_457,7
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,69
 cursor1=3,cursor_take
 desc=A scroll for a fruit bat familiar.
@@ -203727,7 +204125,7 @@ name=Fish rain scroll
 param=param_394,56
 param=param_457,6
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,56
 cursor1=3,cursor_take
 desc=A scroll for an ibis familiar.
@@ -203770,7 +204168,7 @@ name=Thieving fingers scroll
 param=param_394,47
 param=param_457,4
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,47
 cursor1=3,cursor_take
 desc=A scroll for a magpie familiar.
@@ -203793,7 +204191,7 @@ name=Abyssal stealth scroll
 param=param_394,62
 param=param_457,6
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,62
 cursor1=3,cursor_take
 desc=A scroll for an abyssal lurker familiar.
@@ -203816,7 +204214,7 @@ name=Egg spawn scroll
 param=param_394,10
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,10
 cursor1=3,cursor_take
 desc=A scroll for a spirit spider familiar.
@@ -203838,7 +204236,7 @@ name=Multichop scroll
 param=param_394,33
 param=param_457,4
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,33
 cursor1=3,cursor_take
 desc=A scroll for a beaver familiar.
@@ -203860,7 +204258,7 @@ name=Cheese feast scroll
 param=param_394,23
 param=param_457,4
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,23
 cursor1=3,cursor_take
 desc=A scroll for an albino rat familiar.
@@ -203882,7 +204280,7 @@ name=Unburden scroll
 param=param_394,40
 param=param_599,2
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,40
 cursor1=3,cursor_take
 desc=A scroll for a bull ant familiar.
@@ -203904,7 +204302,7 @@ name=Venom shot scroll
 param=param_394,19
 param=param_457,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,19
 cursor1=3,cursor_take
 desc=A scroll for a spirit scorpion familiar.
@@ -203926,7 +204324,7 @@ name=Insane ferocity scroll
 param=param_394,32
 param=param_457,4
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,32
 cursor1=3,cursor_take
 desc=A scroll for a honey badger familiar.
@@ -203948,7 +204346,7 @@ name=Healing aura scroll
 param=param_394,88
 param=param_457,7
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,88
 cursor1=3,cursor_take
 desc=A scroll for a unicorn stallion familiar.
@@ -203970,7 +204368,7 @@ name=Winter storage scroll
 param=param_394,96
 param=param_457,11
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,96
 cursor1=3,cursor_take
 desc=A scroll for a pack yak familiar.
@@ -203992,7 +204390,7 @@ name=Oph. incubation scroll
 param=param_394,63
 param=param_457,6
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,63
 cursor1=3,cursor_take
 desc=A scroll for a spirit cobra familiar.
@@ -204014,7 +204412,7 @@ name=Magic focus scroll
 param=param_394,92
 param=param_457,11
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,92
 cursor1=3,cursor_take
 desc=A scroll for a wolpertinger familiar.
@@ -204036,7 +204434,7 @@ name=Swallow whole scroll
 param=param_394,68
 param=param_457,6
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,68
 cursor1=3,cursor_take
 desc=A scroll for a bunyip familiar.
@@ -204058,7 +204456,7 @@ name=Testudo scroll
 param=param_394,67
 param=param_599,18
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,67
 cursor1=3,cursor_take
 desc=A scroll for a war tortoise familiar.
@@ -204080,7 +204478,7 @@ name=Generate compost scroll
 param=param_394,28
 param=param_457,2
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,28
 cursor1=3,cursor_take
 desc=A scroll for a compost mound familiar.
@@ -204102,7 +204500,7 @@ name=Tireless run scroll
 param=param_394,52
 param=param_599,2
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,52
 cursor1=3,cursor_take
 desc=A scroll for a spirit terrorbird familiar.
@@ -204124,7 +204522,7 @@ name=Regrowth scroll
 param=param_394,80
 param=param_457,7
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,80
 cursor1=3,cursor_take
 desc=A scroll for a hydra familiar.
@@ -204146,7 +204544,7 @@ name=Call to arms scroll
 param=param_394,34
 param=param_457,4
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,34
 cursor1=3,cursor_take
 desc=A scroll for a Pest Control familiar.
@@ -204168,7 +204566,7 @@ name=Blood drain scroll
 param=param_394,49
 param=param_457,6
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,49
 cursor1=3,cursor_take
 desc=A scroll for a bloated leech familiar.
@@ -204190,7 +204588,7 @@ name=Dreadfowl strike scroll
 param=param_394,4
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 cursor1=3,cursor_take
 desc=A scroll for a dreadfowl familiar.
@@ -204212,7 +204610,7 @@ name=Sandstorm scroll
 param=param_394,25
 param=param_457,2
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,25
 cursor1=3,cursor_take
 desc=A scroll for a spirit kalphite familiar.
@@ -204234,7 +204632,7 @@ name=Vampire touch scroll
 param=param_394,31
 param=param_457,4
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,31
 cursor1=3,cursor_take
 desc=A scroll for a vampyre bat familiar.
@@ -204257,7 +204655,7 @@ name=Evil flames scroll
 param=param_394,42
 param=param_457,5
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,42
 cursor1=3,cursor_take
 desc=A scroll for an evil turnip familiar.
@@ -204279,7 +204677,7 @@ name=Crushing claw scroll
 param=param_394,74
 param=param_457,9
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,74
 cursor1=3,cursor_take
 desc=A scroll for a granite lobster familiar.
@@ -204301,7 +204699,7 @@ name=Mantis strike scroll
 param=param_394,75
 param=param_457,9
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,75
 cursor1=3,cursor_take
 desc=A scroll for a praying mantis familiar.
@@ -204323,7 +204721,7 @@ name=Arctic blast scroll
 param=param_394,71
 param=param_599,2
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,71
 cursor1=3,cursor_take
 desc=A scroll for an arctic bear familiar.
@@ -204345,7 +204743,7 @@ name=Toad bark scroll
 param=param_394,66
 param=param_599,2
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,66
 cursor1=3,cursor_take
 desc=A scroll for a barker toad familiar.
@@ -204367,7 +204765,7 @@ name=Dissolve scroll
 param=param_394,55
 param=param_457,8
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,55
 cursor1=3,cursor_take
 desc=A scroll for a spirit jelly familiar.
@@ -204389,7 +204787,7 @@ name=Abyssal drain scroll
 param=param_394,54
 param=param_457,5
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,54
 cursor1=3,cursor_take
 desc=A scroll for an abyssal parasite familiar.
@@ -204411,7 +204809,7 @@ name=Doomsphere scroll
 param=param_394,58
 param=param_457,8
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,58
 cursor1=3,cursor_take
 desc=A scroll for a karamthulhu overlord familiar.
@@ -204433,7 +204831,7 @@ name=Spike shot scroll
 param=param_394,83
 param=param_599,18
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,83
 cursor1=3,cursor_take
 desc=A scroll for a spirit dagannoth familiar.
@@ -204455,7 +204853,7 @@ name=Acorn missile scroll
 param=param_394,78
 param=param_457,6
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,78
 cursor1=3,cursor_take
 desc=A scroll for a giant ent familiar.
@@ -204477,7 +204875,7 @@ name=Petrifying gaze scroll
 param=param_394,43
 param=param_457,4
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,43
 cursor1=3,cursor_take
 desc=A scroll for a cockatrice variant familiar.
@@ -204499,7 +204897,7 @@ name=Slime spray scroll
 param=param_394,13
 param=param_599,2
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,13
 cursor1=3,cursor_take
 desc=A scroll for a thorny snail familiar.
@@ -204521,7 +204919,7 @@ name=Electric lash scroll
 param=param_394,18
 param=param_457,2
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,18
 cursor1=3,cursor_take
 desc=A scroll for a desert wyrm familiar.
@@ -204555,7 +204953,7 @@ name=Bronze bull rush scroll
 param=param_394,36
 param=param_457,5
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,36
 cursor1=3,cursor_take
 desc=A scroll for a bronze minotaur familiar.
@@ -204589,7 +204987,7 @@ name=Iron bull rush scroll
 param=param_394,46
 param=param_457,7
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,46
 cursor1=3,cursor_take
 desc=A scroll for an iron minotaur familiar.
@@ -204623,7 +205021,7 @@ name=Steel bull rush scroll
 param=param_394,56
 param=param_457,7
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,56
 cursor1=3,cursor_take
 desc=A scroll for a steel minotaur familiar.
@@ -204657,7 +205055,7 @@ name=Mith bull rush scroll
 param=param_394,66
 param=param_457,8
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,66
 cursor1=3,cursor_take
 desc=A scroll for a mithril minotaur familiar.
@@ -204691,7 +205089,7 @@ name=Addy bull rush scroll
 param=param_394,76
 param=param_457,8
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,76
 cursor1=3,cursor_take
 desc=A scroll for an adamant minotaur familiar.
@@ -204725,7 +205123,7 @@ name=Rune bull rush scroll
 param=param_394,86
 param=param_599,18
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,86
 cursor1=3,cursor_take
 desc=A scroll for a rune minotaur familiar.
@@ -204747,7 +205145,7 @@ name=Poisonous blast scroll
 param=param_394,64
 param=param_457,7
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,64
 cursor1=3,cursor_take
 desc=A scroll for a stranger plant familiar.
@@ -204769,7 +205167,7 @@ name=Dust cloud scroll
 param=param_394,61
 param=param_457,7
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,61
 cursor1=3,cursor_take
 desc=A scroll for a smoke devil familiar.
@@ -205364,7 +205762,7 @@ members=yes
 2dxan=519
 name=Baby giant crab
 param=param_394,40
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,40
 param=param_764,131
 param=param_1397,1
@@ -205382,7 +205780,7 @@ members=yes
 2dxan=519
 name=Giant crab
 param=param_394,40
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,40
 param=param_764,131
 param=param_1397,1
@@ -205561,7 +205959,7 @@ members=yes
 2dxan=60
 name=Terrier puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -205578,7 +205976,7 @@ members=yes
 2dxan=60
 name=Terrier
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -205596,7 +205994,7 @@ members=yes
 2dxan=33
 name=Greyhound puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -205614,7 +206012,7 @@ members=yes
 2dxan=33
 name=Greyhound
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -205632,7 +206030,7 @@ members=yes
 2dxan=2045
 name=Labrador puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -205650,7 +206048,7 @@ members=yes
 2dxan=2045
 name=Labrador
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -205668,7 +206066,7 @@ members=yes
 2dxan=153
 name=Dalmatian puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -205686,7 +206084,7 @@ members=yes
 2dxan=153
 name=Dalmatian
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -205704,7 +206102,7 @@ members=yes
 2dxan=39
 name=Sheepdog puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -205722,7 +206120,7 @@ members=yes
 2dxan=39
 name=Sheepdog
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -205740,7 +206138,7 @@ members=yes
 2dxan=21
 name=Bulldog puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -205758,7 +206156,7 @@ members=yes
 2dxan=21
 name=Bulldog
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -205783,7 +206181,7 @@ recol2s=18451
 recol2d=32767
 name=Summoning cape
 param=param_258,1
-param=param_277,summoning
+param=param_277,animallore
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 tradeable=no
@@ -205916,7 +206314,7 @@ name=Ibis pouch
 certlink=cert_lore_stork
 param=param_394,56
 param=param_457,77
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,56
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -205952,7 +206350,7 @@ name=Stony shell scroll
 param=param_394,16
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,16
 cursor1=3,cursor_take
 desc=A scroll for a granite crab familiar.
@@ -206760,6 +207158,9 @@ certlink=cert_eucalyptus_logs
 cursor1=3,cursor_take
 cursor2=4,cursor_firemaking
 desc=Logs cut from a eucalyptus tree.
+category=category_22
+param=levelrequire,58
+param=productexp,1935
 
 // 12582
 [cert_eucalyptus_logs]
@@ -208997,7 +209398,7 @@ recol2s=26254
 recol2d=25269
 name=Terrier puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209019,7 +209420,7 @@ recol2s=26254
 recol2d=25269
 name=Terrier
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209041,7 +209442,7 @@ recol2s=26254
 recol2d=10536
 name=Terrier puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209063,7 +209464,7 @@ recol2s=26254
 recol2d=10536
 name=Terrier
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209089,7 +209490,7 @@ recol4s=24142
 recol4d=24241
 name=Greyhound puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209115,7 +209516,7 @@ recol4s=24142
 recol4d=24241
 name=Greyhound
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209141,7 +209542,7 @@ recol4s=24142
 recol4d=20970
 name=Greyhound puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209167,7 +209568,7 @@ recol4s=24142
 recol4d=20970
 name=Greyhound
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209189,7 +209590,7 @@ recol2s=26388
 recol2d=8457
 name=Labrador puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209211,7 +209612,7 @@ recol2s=26388
 recol2d=8457
 name=Labrador
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209233,7 +209634,7 @@ recol2s=26388
 recol2d=14730
 name=Labrador puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209255,7 +209656,7 @@ recol2s=26388
 recol2d=14730
 name=Labrador
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209283,7 +209684,7 @@ recol5s=25300
 recol5d=28308
 name=Dalmatian puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209311,7 +209712,7 @@ recol5s=25300
 recol5d=28308
 name=Dalmatian
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209331,7 +209732,7 @@ recol1s=3171
 recol1d=8324
 name=Dalmatian puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209351,7 +209752,7 @@ recol1s=3171
 recol1d=8324
 name=Dalmatian
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209369,7 +209770,7 @@ members=yes
 2dxan=39
 name=Sheepdog puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209387,7 +209788,7 @@ members=yes
 2dxan=39
 name=Sheepdog
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209411,7 +209812,7 @@ recol3s=23220
 recol3d=26388
 name=Sheepdog puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209435,7 +209836,7 @@ recol3s=23220
 recol3d=26388
 name=Sheepdog
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209459,7 +209860,7 @@ recol3s=29591
 recol3d=10571
 name=Bulldog puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209483,7 +209884,7 @@ recol3s=29591
 recol3d=10571
 name=Bulldog
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209507,7 +209908,7 @@ recol3s=29591
 recol3d=21005
 name=Bulldog puppy
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -209531,7 +209932,7 @@ recol3s=29591
 recol3d=21005
 name=Bulldog
 param=param_394,4
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 param=param_764,131
 param=param_1397,1
@@ -210083,7 +210484,7 @@ recol4s=23053
 recol4d=9409
 name=Baby giant crab
 param=param_394,40
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,40
 param=param_764,131
 param=param_1397,1
@@ -210109,7 +210510,7 @@ recol4s=23053
 recol4d=9409
 name=Giant crab
 param=param_394,40
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,40
 param=param_764,131
 param=param_1397,1
@@ -210135,7 +210536,7 @@ recol4s=23053
 recol4d=22096
 name=Baby giant crab
 param=param_394,40
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,40
 param=param_764,131
 param=param_1397,1
@@ -210161,7 +210562,7 @@ recol4s=23053
 recol4d=22096
 name=Giant crab
 param=param_394,40
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,40
 param=param_764,131
 param=param_1397,1
@@ -210187,7 +210588,7 @@ recol4s=23053
 recol4d=17934
 name=Baby giant crab
 param=param_394,40
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,40
 param=param_764,131
 param=param_1397,1
@@ -210213,7 +210614,7 @@ recol4s=23053
 recol4d=17934
 name=Giant crab
 param=param_394,40
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,40
 param=param_764,131
 param=param_1397,1
@@ -210239,7 +210640,7 @@ recol4s=23053
 recol4d=18927
 name=Baby giant crab
 param=param_394,40
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,40
 param=param_764,131
 param=param_1397,1
@@ -210265,7 +210666,7 @@ recol4s=23053
 recol4d=18927
 name=Giant crab
 param=param_394,40
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,40
 param=param_764,131
 param=param_1397,1
@@ -210709,7 +211110,7 @@ name=Swamp titan pouch
 certlink=cert_lore_swamp_titan
 param=param_394,85
 param=param_457,105
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,85
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -210745,7 +211146,7 @@ name=Spirit mosquito pouch
 certlink=cert_lore_mosquito
 param=param_394,17
 param=param_457,1
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,17
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -210781,7 +211182,7 @@ name=Void spinner pouch
 certlink=cert_lore_spinner
 param=param_394,34
 param=param_457,52
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,34
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -210817,7 +211218,7 @@ name=Forge regent pouch
 certlink=cert_lore_flaming_prince
 param=param_394,76
 param=param_457,99
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,76
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -210853,7 +211254,7 @@ name=Spirit larupia pouch
 certlink=cert_lore_larupita
 param=param_394,57
 param=param_457,109
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,57
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -210889,7 +211290,7 @@ name=Geyser titan pouch
 certlink=cert_lore_geyser_titan
 param=param_394,89
 param=param_457,156
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,89
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -210925,7 +211326,7 @@ name=Lava titan pouch
 certlink=cert_lore_lava_titan
 param=param_394,83
 param=param_457,154
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,83
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -210961,7 +211362,7 @@ name=Steel titan pouch
 certlink=cert_lore_steel_titan
 param=param_394,99
 param=param_457,125
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,99
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -210997,7 +211398,7 @@ name=Obsidian golem pouch
 certlink=cert_lore_obsidian_golem
 param=param_394,73
 param=param_457,137
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,73
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211033,7 +211434,7 @@ name=Talon beast pouch
 certlink=cert_lore_nail_beast
 param=param_394,77
 param=param_457,122
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,77
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211069,7 +211470,7 @@ name=Abyssal titan pouch
 certlink=cert_lore_abyssal_titan
 param=param_394,93
 param=param_457,80
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,93
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211105,7 +211506,7 @@ name=Void torcher pouch
 certlink=cert_lore_torcher
 param=param_394,34
 param=param_457,52
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,34
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211141,7 +211542,7 @@ name=Giant chinchompa pouch
 certlink=cert_lore_chinchompa
 param=param_394,29
 param=param_457,59
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,29
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211177,7 +211578,7 @@ name=Fire titan pouch
 certlink=cert_lore_fire_titan
 param=param_394,79
 param=param_457,139
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,79
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211213,7 +211614,7 @@ name=Moss titan pouch
 certlink=cert_lore_moss_titan
 param=param_394,79
 param=param_457,142
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,79
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211249,7 +211650,7 @@ name=Ice titan pouch
 certlink=cert_lore_ice_titan
 param=param_394,79
 param=param_457,139
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,79
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211287,7 +211688,7 @@ name=Spirit tz-kih pouch
 certlink=cert_lore_tz_kih
 param=param_394,22
 param=param_457,45
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,22
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211323,7 +211724,7 @@ name=Spirit graahk pouch
 certlink=cert_lore_graahk
 param=param_394,57
 param=param_457,108
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,57
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211359,7 +211760,7 @@ name=Spirit kyatt pouch
 certlink=cert_lore_kyatt
 param=param_394,57
 param=param_457,108
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,57
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211395,7 +211796,7 @@ name=Void shifter pouch
 certlink=cert_lore_shifter
 param=param_394,34
 param=param_457,52
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,34
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211431,7 +211832,7 @@ name=Pyrelord pouch
 certlink=cert_lore_pyrefiend
 param=param_394,46
 param=param_457,78
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,46
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211467,7 +211868,7 @@ name=Void ravager pouch
 certlink=cert_lore_ravager
 param=param_394,34
 param=param_457,52
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,34
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211503,7 +211904,7 @@ name=Ravenous locust pouch
 certlink=cert_lore_locust
 param=param_394,70
 param=param_457,56
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,70
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211539,7 +211940,7 @@ name=Iron titan pouch
 certlink=cert_lore_iron_titan
 param=param_394,95
 param=param_457,139
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,95
 param=param_764,131
 param=param_540,lore_spirit_shard
@@ -211575,7 +211976,7 @@ name=Titan's con. scroll
 param=param_394,79
 param=param_457,11
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,79
 cursor1=3,cursor_take
 desc=A scroll for an elemental titan familiar.
@@ -211597,7 +211998,7 @@ name=Steel of legends scroll
 param=param_394,99
 param=param_457,9
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,99
 cursor1=3,cursor_take
 desc=A scroll for a steel titan familiar.
@@ -211619,7 +212020,7 @@ name=Volcanic str. scroll
 param=param_394,73
 param=param_457,10
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,73
 cursor1=3,cursor_take
 desc=A scroll for an obsidian golem familiar.
@@ -211641,7 +212042,7 @@ name=Essence shipment scroll
 param=param_394,93
 param=param_457,6
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,93
 cursor1=3,cursor_take
 desc=A scroll for an abyssal titan familiar.
@@ -211663,7 +212064,7 @@ name=Iron within scroll
 param=param_394,95
 param=param_457,11
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,95
 cursor1=3,cursor_take
 desc=A scroll for an iron titan familiar.
@@ -211685,7 +212086,7 @@ name=Immense heat scroll
 param=param_394,46
 param=param_457,6
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,46
 cursor1=3,cursor_take
 desc=A scroll for a pyrelord familiar.
@@ -211707,7 +212108,7 @@ name=Famine scroll
 param=param_394,70
 param=param_457,6
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,70
 cursor1=3,cursor_take
 desc=A scroll for a ravenous locust familiar.
@@ -211729,7 +212130,7 @@ name=Deadly claw scroll
 param=param_394,77
 param=param_457,9
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,77
 cursor1=3,cursor_take
 desc=A scroll for a talon beast familiar.
@@ -211751,7 +212152,7 @@ name=Swamp plague scroll
 param=param_394,85
 param=param_457,8
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,85
 cursor1=3,cursor_take
 desc=A scroll for a swamp titan familiar.
@@ -211773,7 +212174,7 @@ name=Boil scroll
 param=param_394,89
 param=param_457,12
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,89
 cursor1=3,cursor_take
 desc=A scroll for a geyser titan familiar.
@@ -211795,7 +212196,7 @@ name=Explode scroll
 param=param_394,29
 param=param_457,4
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,29
 cursor1=3,cursor_take
 desc=A scroll for a giant chinchompa familiar.
@@ -211817,7 +212218,7 @@ name=Goad scroll
 param=param_394,57
 param=param_457,8
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,57
 cursor1=3,cursor_take
 desc=A scroll for a spirit graahk familiar.
@@ -211839,7 +212240,7 @@ name=Ambush scroll
 param=param_394,57
 param=param_457,8
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,57
 cursor1=3,cursor_take
 desc=A scroll for a spirit kyatt familiar.
@@ -211861,7 +212262,7 @@ name=Ebon thunder scroll
 param=param_394,83
 param=param_457,12
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,83
 cursor1=3,cursor_take
 desc=A scroll for a lava titan familiar.
@@ -211883,7 +212284,7 @@ name=Pester scroll
 param=param_394,17
 param=param_599,18
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,17
 cursor1=3,cursor_take
 desc=A scroll for a spirit mosquito familiar.
@@ -211905,7 +212306,7 @@ name=Fireball assault scroll
 param=param_394,22
 param=param_457,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,22
 cursor1=3,cursor_take
 desc=A scroll for a spirit Tz-Kih familiar.
@@ -211927,7 +212328,7 @@ name=Rending scroll
 param=param_394,57
 param=param_457,8
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,57
 cursor1=3,cursor_take
 desc=A scroll for a spirit larupia familiar.
@@ -211949,7 +212350,7 @@ name=Inferno scroll
 param=param_394,76
 param=param_457,7
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,76
 cursor1=3,cursor_take
 desc=A scroll for a forge regent familiar.
@@ -217690,6 +218091,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13118
 [myq4_flail_of_ivandis_inv_29]
@@ -217721,6 +218133,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13119
 [myq4_flail_of_ivandis_inv_28]
@@ -217752,6 +218175,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13120
 [myq4_flail_of_ivandis_inv_27]
@@ -217783,6 +218217,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13121
 [myq4_flail_of_ivandis_inv_26]
@@ -217814,6 +218259,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13122
 [myq4_flail_of_ivandis_inv_25]
@@ -217845,6 +218301,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13123
 [myq4_flail_of_ivandis_inv_24]
@@ -217876,6 +218343,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13124
 [myq4_flail_of_ivandis_inv_23]
@@ -217907,6 +218385,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13125
 [myq4_flail_of_ivandis_inv_22]
@@ -217938,6 +218427,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13126
 [myq4_flail_of_ivandis_inv_21]
@@ -217969,6 +218469,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13127
 [myq4_flail_of_ivandis_inv_20]
@@ -218000,6 +218511,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13128
 [myq4_flail_of_ivandis_inv_19]
@@ -218031,6 +218553,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13129
 [myq4_flail_of_ivandis_inv_18]
@@ -218062,6 +218595,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13130
 [myq4_flail_of_ivandis_inv_17]
@@ -218093,6 +218637,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13131
 [myq4_flail_of_ivandis_inv_16]
@@ -218124,6 +218679,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13132
 [myq4_flail_of_ivandis_inv_15]
@@ -218155,6 +218721,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13133
 [myq4_flail_of_ivandis_inv_14]
@@ -218186,6 +218763,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13134
 [myq4_flail_of_ivandis_inv_13]
@@ -218217,6 +218805,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13135
 [myq4_flail_of_ivandis_inv_12]
@@ -218248,6 +218847,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13136
 [myq4_flail_of_ivandis_inv_11]
@@ -218279,6 +218889,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13137
 [myq4_flail_of_ivandis_inv_10]
@@ -218310,6 +218931,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13138
 [myq4_flail_of_ivandis_inv_09]
@@ -218341,6 +218973,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13139
 [myq4_flail_of_ivandis_inv_08]
@@ -218372,6 +219015,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13140
 [myq4_flail_of_ivandis_inv_07]
@@ -218403,6 +219057,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13141
 [myq4_flail_of_ivandis_inv_06]
@@ -218434,6 +219099,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13142
 [myq4_flail_of_ivandis_inv_05]
@@ -218465,6 +219141,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13143
 [myq4_flail_of_ivandis_inv_04]
@@ -218496,6 +219183,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13144
 [myq4_flail_of_ivandis_inv_03]
@@ -218527,6 +219225,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13145
 [myq4_flail_of_ivandis_inv_02]
@@ -218558,6 +219267,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13146
 [myq4_flail_of_ivandis_inv_01]
@@ -218589,6 +219309,17 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A legendary flail.
 wearpos=righthand
+// 2011's: wiki "Ivandis flail" rev 538448 (2011-05-05), Infobox Bonuses; aspeed 3 is a 7-tick attack (Attack speed rev 520055).
+param=slashattack,16
+param=crushattack,11
+param=magicattack,6
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,6
+param=strengthbonus,26
+param=prayerbonus,5
+param=attackrate,7
 
 // 13147
 [myq4_flail_of_ivandis_dust]
@@ -226086,6 +226817,14 @@ tradeable=no
 desc=risk of fire.
 wearpos=righthand
 param=param_0,equip_axe
+// Server params. 2011's wiki (Inferno adze, rev 537911): it cuts as a dragon hatchet, which
+// needs 61 Woodcutting, and mines as a rune pickaxe, which needs 41 Mining (and 92 Firemaking:
+// pickaxe_checker). Its chop is seq 10251 and its mining swing seq 10341, the adze's
+// own seqs in cache 786 (void-634 names them inferno_adze_chop and inferno_adze_swing_medium).
+param=levelrequire,41
+param=mining_rate,2
+param=mining_animation,human_mining_firedup_adze
+param=woodcutting_anim,human_woodcutting_firedup_adze
 
 // 13662
 [firedup_beacon_icon_dummy]
@@ -231877,7 +232616,7 @@ param=param_528,Sorceress's Garden
 param=param_1397,1
 icursor2=2,cursor_wield
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=A threat to dusty corners everywhere.
 wearpos=righthand
@@ -231901,7 +232640,7 @@ param=param_59,1
 param=param_1397,1
 icursor1=1,cursor_drink
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=What a curious and ghoulish smell!
 wearpos=righthand
@@ -231952,7 +232691,7 @@ recolhsl2d=46686
 name=Magic unguent
 param=param_1397,1
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=Purple and pungent.
 
@@ -231969,7 +232708,7 @@ cost=2
 name=Broom ointment
 param=param_1397,1
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=To be used on brooms.
 
@@ -231987,7 +232726,7 @@ womanwear=model_42691
 dummyitem=2
 womanwearoff=3,-11,6
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 
 // 14064
 [swept_newt]
@@ -232005,7 +232744,7 @@ cost=5
 name=Newt
 womanwearoff=3,-11,6
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=A newt from Hetty's basement.
 wearpos=righthand
@@ -232020,7 +232759,7 @@ cost=1
 name=Newt label
 param=param_59,1
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=A label for a shipping crate.
 
@@ -232034,7 +232773,7 @@ cost=1
 name=Toad label
 param=param_59,1
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=A label for a shipping crate.
 
@@ -232048,7 +232787,7 @@ cost=1
 name=Newts and toads label
 param=param_59,1
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=A label for a shipping crate.
 
@@ -232065,7 +232804,7 @@ cost=15
 name=Betty's wand
 param=param_1397,1
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=Warm to the touch.
 
@@ -232084,7 +232823,7 @@ name=Magic slate
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=What a view!
 
@@ -232100,7 +232839,7 @@ cost=1
 name=Reptile
 param=param_59,1
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=Desert dweller.
 
@@ -232116,7 +232855,7 @@ cost=1
 name=Blackbird
 param=param_59,1
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=Bleak and beaky.
 
@@ -232133,7 +232872,7 @@ cost=1
 name=Bat
 param=param_59,1
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=Most at home in a dead tree.
 
@@ -232150,7 +232889,7 @@ cost=1
 name=Spider
 param=param_59,1
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=Isn't eight legs rather excessive?
 
@@ -232166,7 +232905,7 @@ cost=1
 name=Rat
 param=param_59,1
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=Cheese-eater.
 
@@ -232183,7 +232922,7 @@ cost=1
 name=Snail
 param=param_59,1
 cursor1=3,cursor_take
-quest=20
+quest=swept_away
 tradeable=no
 desc=Rather quick, considering.
 
@@ -238093,6 +238832,15 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A set of fighting claws.
 wearpos=righthand
+// 2011's: wiki "Dragon claws" rev 529119 (2011-05-20), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,41
+param=slashattack,57
+param=crushattack,-4
+param=stabdefence,13
+param=slashdefence,26
+param=crushdefence,7
+param=strengthbonus,56
+param=attackrate,4
 
 // 14485
 [cert_luc2_dragon_claws]
@@ -239921,7 +240669,7 @@ iop5=Destroy
 name=Stones
 param=param_1397,1
 cursor1=3,cursor_take
-quest=74
+quest=myths_of_the_white_lands
 tradeable=no
 desc=Explorer Jack's 'riches'. They have a suspicious look to them.
 
@@ -239938,7 +240686,7 @@ iop5=Destroy
 name=Enchanted stones
 param=param_1397,1
 cursor1=3,cursor_take
-quest=74
+quest=myths_of_the_white_lands
 tradeable=no
 desc=According to the snow imps, this is enchanted, frozen yeti dung.
 
@@ -240429,7 +241177,7 @@ param=param_394,72
 param=param_457,9
 param=param_764,131
 param=param_765,146
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,72
 cursor1=3,cursor_take
 desc=A scroll for a phoenix familiar.
@@ -240451,7 +241199,7 @@ name=Phoenix pouch
 certlink=cert_lore_phoenix
 param=param_394,72
 param=param_457,114
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,72
 param=param_764,131
 param=param_765,146
@@ -241488,6 +242236,14 @@ cursor1=3,cursor_take
 desc=The favoured weapon of Bandos.
 wearpos=righthand
 param=param_0,equip_spiked
+// 2011's: wiki "Granite mace" rev 535203 (2011-05-05), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,30
+param=slashattack,-2
+param=crushattack,49
+param=magicattack,2
+param=strengthbonus,45
+param=prayerbonus,4
+param=attackrate,5
 
 // 14680
 [cert_chosen_granite_mace]
@@ -243375,6 +244131,8 @@ certlink=cert_ourg_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=The bones of a mighty ourg.
+category=bones
+param=bone_exp,1400
 
 // 14794
 [cert_ourg_bones]
@@ -250716,6 +251474,20 @@ cursor1=3,cursor_take
 desc=Used for mining.
 wearpos=righthand
 param=param_0,equip_baxe
+// 2011's: wiki "Dragon pickaxe" rev 529227 (2011-05-21), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,38
+param=slashattack,-2
+param=crushattack,32
+param=slashdefence,1
+param=strengthbonus,42
+param=attackrate,5
+// Server params, as the other pickaxes have. 2011's wiki (Pickaxe, rev 547123; Dragon pickaxe,
+// rev 529227): Mining 61 to use, the fastest pickaxe. Its rate and the 1 in 6 swing that
+// takes a tick less are void-634's (Mining.kt, mining_delay 3, 2 on a 1 in 6, on rune's 3;
+// here on 289's scale, rune 2). Its swing is seq 12189, void-634's dragon_pickaxe_swing_low.
+param=levelrequire,61
+param=mining_rate,2
+param=mining_animation,human_mining_dragon_pickaxe
 
 // 15260
 [cert_dragon_pickaxe]
@@ -252542,7 +253314,7 @@ iop5=Destroy
 name=Talisman
 param=param_1397,1
 cursor1=3,cursor_take
-quest=55
+quest=rune_mysteries
 tradeable=no
 desc=A mysterious power emanates from the talisman...
 
@@ -253440,6 +254212,8 @@ icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 tradeable=no
 desc=Bones are for burying.
+category=bones
+param=bone_exp,2000
 
 // 15411
 [cookrange_manual]
@@ -253474,7 +254248,7 @@ iop5=Destroy
 2dxan=207
 name=Super large egg
 cursor1=3,cursor_take
-quest=6
+quest=cook_quest
 tradeable=no
 desc=That is pretty big.
 param=param_1,You'll have to pick up another from near the chickens.
@@ -253490,7 +254264,7 @@ model=model_50958
 iop5=Destroy
 name=Top-quality milk
 cursor1=3,cursor_take
-quest=6
+quest=cook_quest
 tradeable=no
 desc=The best milk from a prize-winning cow.
 param=param_1,You'll have to milk the prized cow again.
@@ -253507,7 +254281,7 @@ cost=2
 iop5=Destroy
 name=Extra fine flour
 cursor1=3,cursor_take
-quest=6
+quest=cook_quest
 tradeable=no
 desc=The perfect flour for a perfect cake.
 param=param_1,You'll have to visit the mill again.
@@ -301675,7 +302449,7 @@ name=Sundering strike (tier 1)
 param=param_394,1
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,1
 param=param_1047,1
 cursor1=3,cursor_take
@@ -301700,7 +302474,7 @@ name=Sundering strike (tier 2)
 param=param_394,11
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,11
 param=param_1047,1
 cursor1=3,cursor_take
@@ -301725,7 +302499,7 @@ name=Sundering strike (tier 3)
 param=param_394,21
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,21
 param=param_1047,1
 cursor1=3,cursor_take
@@ -301750,7 +302524,7 @@ name=Sundering strike (tier 4)
 param=param_394,31
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,31
 param=param_1047,1
 cursor1=3,cursor_take
@@ -301775,7 +302549,7 @@ name=Sundering strike (tier 5)
 param=param_394,41
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,41
 param=param_1047,1
 cursor1=3,cursor_take
@@ -301800,7 +302574,7 @@ name=Sundering strike (tier 6)
 param=param_394,51
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,51
 param=param_1047,1
 cursor1=3,cursor_take
@@ -301825,7 +302599,7 @@ name=Sundering strike (tier 7)
 param=param_394,61
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,61
 param=param_1047,1
 cursor1=3,cursor_take
@@ -301850,7 +302624,7 @@ name=Sundering strike (tier 8)
 param=param_394,71
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,71
 param=param_1047,1
 cursor1=3,cursor_take
@@ -301875,7 +302649,7 @@ name=Sundering strike (tier 9)
 param=param_394,81
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,81
 param=param_1047,1
 cursor1=3,cursor_take
@@ -301900,7 +302674,7 @@ name=Sundering strike (tier 10)
 param=param_394,91
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,91
 param=param_1047,1
 cursor1=3,cursor_take
@@ -301925,7 +302699,7 @@ name=Poisonous shot (tier 1)
 param=param_394,2
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,2
 param=param_1047,1
 cursor1=3,cursor_take
@@ -301950,7 +302724,7 @@ name=Poisonous shot (tier 2)
 param=param_394,12
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,12
 param=param_1047,1
 cursor1=3,cursor_take
@@ -301975,7 +302749,7 @@ name=Poisonous shot (tier 3)
 param=param_394,22
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,22
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302000,7 +302774,7 @@ name=Poisonous shot (tier 4)
 param=param_394,32
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,32
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302025,7 +302799,7 @@ name=Poisonous shot (tier 5)
 param=param_394,42
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,42
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302050,7 +302824,7 @@ name=Poisonous shot (tier 6)
 param=param_394,52
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,52
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302075,7 +302849,7 @@ name=Poisonous shot (tier 7)
 param=param_394,62
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,62
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302100,7 +302874,7 @@ name=Poisonous shot (tier 8)
 param=param_394,72
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,72
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302125,7 +302899,7 @@ name=Poisonous shot (tier 9)
 param=param_394,82
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,82
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302150,7 +302924,7 @@ name=Poisonous shot (tier 10)
 param=param_394,92
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,92
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302175,7 +302949,7 @@ name=Snaring wave (tier 1)
 param=param_394,3
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,3
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302200,7 +302974,7 @@ name=Snaring wave (tier 2)
 param=param_394,13
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,13
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302225,7 +302999,7 @@ name=Snaring wave (tier 3)
 param=param_394,23
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,23
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302250,7 +303024,7 @@ name=Snaring wave (tier 4)
 param=param_394,33
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,33
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302275,7 +303049,7 @@ name=Snaring wave (tier 5)
 param=param_394,43
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,43
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302300,7 +303074,7 @@ name=Snaring wave (tier 6)
 param=param_394,53
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,53
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302325,7 +303099,7 @@ name=Snaring wave (tier 7)
 param=param_394,63
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,63
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302350,7 +303124,7 @@ name=Snaring wave (tier 8)
 param=param_394,73
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,73
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302375,7 +303149,7 @@ name=Snaring wave (tier 9)
 param=param_394,83
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,83
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302400,7 +303174,7 @@ name=Snaring wave (tier 10)
 param=param_394,93
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,93
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302425,7 +303199,7 @@ name=Aptitude (tier 1)
 param=param_394,5
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,5
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302450,7 +303224,7 @@ name=Aptitude (tier 2)
 param=param_394,15
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,15
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302475,7 +303249,7 @@ name=Aptitude (tier 3)
 param=param_394,25
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,25
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302500,7 +303274,7 @@ name=Aptitude (tier 4)
 param=param_394,35
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,35
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302525,7 +303299,7 @@ name=Aptitude (tier 5)
 param=param_394,45
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,45
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302550,7 +303324,7 @@ name=Aptitude (tier 6)
 param=param_394,55
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,55
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302575,7 +303349,7 @@ name=Aptitude (tier 7)
 param=param_394,65
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,65
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302600,7 +303374,7 @@ name=Aptitude (tier 8)
 param=param_394,75
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,75
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302625,7 +303399,7 @@ name=Aptitude (tier 9)
 param=param_394,85
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,85
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302650,7 +303424,7 @@ name=Aptitude (tier 10)
 param=param_394,95
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,95
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302675,7 +303449,7 @@ name=Second wind (tier 1)
 param=param_394,7
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,7
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302700,7 +303474,7 @@ name=Second wind (tier 2)
 param=param_394,17
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,17
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302725,7 +303499,7 @@ name=Second wind (tier 3)
 param=param_394,27
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,27
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302750,7 +303524,7 @@ name=Second wind (tier 4)
 param=param_394,37
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,37
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302775,7 +303549,7 @@ name=Second wind (tier 5)
 param=param_394,47
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,47
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302800,7 +303574,7 @@ name=Second wind (tier 6)
 param=param_394,57
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,57
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302825,7 +303599,7 @@ name=Second wind (tier 7)
 param=param_394,67
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,67
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302850,7 +303624,7 @@ name=Second wind (tier 8)
 param=param_394,77
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,77
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302875,7 +303649,7 @@ name=Second wind (tier 9)
 param=param_394,87
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,87
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302900,7 +303674,7 @@ name=Second wind (tier 10)
 param=param_394,97
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,97
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302925,7 +303699,7 @@ name=Glimmer of light (tier 1)
 param=param_394,9
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,9
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302950,7 +303724,7 @@ name=Glimmer of light (tier 2)
 param=param_394,19
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,19
 param=param_1047,1
 cursor1=3,cursor_take
@@ -302975,7 +303749,7 @@ name=Glimmer of light (tier 3)
 param=param_394,29
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,29
 param=param_1047,1
 cursor1=3,cursor_take
@@ -303000,7 +303774,7 @@ name=Glimmer of light (tier 4)
 param=param_394,39
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,39
 param=param_1047,1
 cursor1=3,cursor_take
@@ -303025,7 +303799,7 @@ name=Glimmer of light (tier 5)
 param=param_394,49
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,49
 param=param_1047,1
 cursor1=3,cursor_take
@@ -303050,7 +303824,7 @@ name=Glimmer of light (tier 6)
 param=param_394,59
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,59
 param=param_1047,1
 cursor1=3,cursor_take
@@ -303075,7 +303849,7 @@ name=Glimmer of light (tier 7)
 param=param_394,69
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,69
 param=param_1047,1
 cursor1=3,cursor_take
@@ -303100,7 +303874,7 @@ name=Glimmer of light (tier 8)
 param=param_394,79
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,79
 param=param_1047,1
 cursor1=3,cursor_take
@@ -303125,7 +303899,7 @@ name=Glimmer of light (tier 9)
 param=param_394,89
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,89
 param=param_1047,1
 cursor1=3,cursor_take
@@ -303150,7 +303924,7 @@ name=Glimmer of light (tier 10)
 param=param_394,99
 param=param_599,3
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,99
 param=param_1047,1
 cursor1=3,cursor_take
@@ -309686,7 +310460,7 @@ retex1d=material_256
 name=Dungeoneering cape
 param=param_528,Boost
 param=param_258,1
-param=param_277,dungeoneering
+param=param_277,rand
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 tradeable=no
@@ -309709,7 +310483,7 @@ retex1d=material_256
 name=Dungeoneering cape (t)
 param=param_528,Boost
 param=param_259,1
-param=param_277,dungeoneering
+param=param_277,rand
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 tradeable=no
@@ -309735,7 +310509,7 @@ recol2d=7232
 recol3s=1118
 recol3d=0
 name=Dungeoneering hood
-param=param_277,dungeoneering
+param=param_277,rand
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 tradeable=no
@@ -310916,7 +311690,7 @@ name=Dodgy flyer
 param=param_1397,1
 icursor1=1,cursor_read
 cursor1=3,cursor_take
-quest=174
+quest=thigui
 tradeable=no
 desc=Someone has put a great deal of effort into this handwritten flyer.
 
@@ -310934,7 +311708,7 @@ iop1=Read
 name=Thieves' guild pamphlet
 icursor1=1,cursor_read
 cursor1=3,cursor_take
-quest=174
+quest=thigui
 tradeable=no
 desc=Full of useful advice, Thieving XP and handy tips for budding bandits!
 
@@ -310959,7 +311733,7 @@ recolhsl3d=8758
 name=Complex key
 param=param_1397,1
 cursor1=3,cursor_take
-quest=174
+quest=thigui
 tradeable=no
 desc=A small, complex key to fit a display case.
 
@@ -310979,7 +311753,7 @@ members=yes
 name=Golden chalice
 param=param_1397,1
 cursor1=3,cursor_take
-quest=174
+quest=thigui
 tradeable=no
 desc=Very valuable to the right collector.
 
@@ -311460,7 +312234,7 @@ name=Tooth extractor
 womanwearoff=3,-11,6
 param=param_1397,1
 cursor1=3,cursor_take
-quest=175
+quest=fairy_tale_part_3
 tradeable=no
 desc=Also called a BITE .
 wearpos=lefthand
@@ -311480,7 +312254,7 @@ ambient=15
 name=Gnarly
 param=param_1397,1
 cursor1=3,cursor_take
-quest=175
+quest=fairy_tale_part_3
 tradeable=no
 desc=The gruff, mischievous pet of the Tooth Fairy.
 
@@ -311504,7 +312278,7 @@ name=Fairy dossier
 param=param_1397,1
 icursor1=2,cursor_read
 cursor1=3,cursor_take
-quest=175
+quest=fairy_tale_part_3
 tradeable=no
 desc=A dossier detailing battle plans against the Fairy Godfather.
 
@@ -311521,7 +312295,7 @@ ambient=15
 name=Mango
 param=param_1397,1
 cursor1=3,cursor_take
-quest=175
+quest=fairy_tale_part_3
 tradeable=no
 desc=A juicy-looking mango, but still quite firm to the touch.
 
@@ -311540,7 +312314,7 @@ ambient=15
 name=Mango with tooth
 param=param_1397,1
 cursor1=3,cursor_take
-quest=175
+quest=fairy_tale_part_3
 tradeable=no
 desc=A juicy-looking mango with a tooth stuck in it.
 
@@ -311560,7 +312334,7 @@ ambient=15
 name=Bre'egth's tooth
 param=param_1397,1
 cursor1=3,cursor_take
-quest=175
+quest=fairy_tale_part_3
 tradeable=no
 desc=A gnarled and slightly mushy ork tooth.
 
@@ -311580,7 +312354,7 @@ ambient=15
 name=Shredflesh's tooth
 param=param_1397,1
 cursor1=3,cursor_take
-quest=175
+quest=fairy_tale_part_3
 tradeable=no
 desc=A barely identifiable ork tooth. Much like an ork, it's rotten to the core.
 
@@ -311600,7 +312374,7 @@ ambient=15
 name=Gromblod's tooth
 param=param_1397,1
 cursor1=3,cursor_take
-quest=175
+quest=fairy_tale_part_3
 tradeable=no
 desc=A disgustingly rotten ork tooth. It hasn't been brushed in a long time...if ever.
 
@@ -311622,7 +312396,7 @@ name=Fairy wand
 womanwearoff=3,-11,6
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
-quest=175
+quest=fairy_tale_part_3
 tradeable=no
 desc=The '#ZFW1 combat apparatus' - it's a magic wand.
 wearpos=righthand
@@ -311690,7 +312464,7 @@ name=Ragged book
 param=param_1397,1
 icursor1=1,cursor_read
 cursor1=3,cursor_take
-quest=176
+quest=quest_176
 tradeable=no
 desc=Book of the Elemental Body, there is a raised relief on the front.
 
@@ -311710,7 +312484,7 @@ iop5=Destroy
 name=Key mould
 param=param_1397,1
 cursor1=3,cursor_take
-quest=176
+quest=quest_176
 tradeable=no
 desc=A key mould, made from a ragged book.
 
@@ -311727,7 +312501,7 @@ iop5=Destroy
 name=Ragged silver key
 param=param_1397,1
 cursor1=3,cursor_take
-quest=176
+quest=quest_176
 tradeable=no
 desc=A small silver key.
 
@@ -311744,7 +312518,7 @@ iop5=Destroy
 name=Ragged gold key
 param=param_1397,1
 cursor1=3,cursor_take
-quest=176
+quest=quest_176
 tradeable=no
 desc=A small gold key.
 
@@ -311761,7 +312535,7 @@ iop5=Destroy
 name=Ragged elemental key
 param=param_1397,1
 cursor1=3,cursor_take
-quest=176
+quest=quest_176
 tradeable=no
 desc=A small elemental key.
 
@@ -311947,7 +312721,7 @@ name=Diagram
 param=param_1397,1
 icursor1=1,cursor_read
 cursor1=3,cursor_take
-quest=176
+quest=quest_176
 tradeable=no
 desc=A scroll with a diagram drawn on it.
 
@@ -311967,7 +312741,7 @@ param=param_59,1
 param=param_1397,1
 icursor1=1,cursor_read
 cursor1=3,cursor_take
-quest=176
+quest=quest_176
 tradeable=no
 desc=Educate yourself.
 
@@ -313809,7 +314583,7 @@ iop5=Destroy
 name=Mabel's ring
 param=param_1397,1
 cursor1=3,cursor_take
-quest=11
+quest=lovestory
 tradeable=no
 desc=It doesn't look very valuable, but Mabel likes it.
 
@@ -313826,7 +314600,7 @@ iop5=Destroy
 name=Twig
 param=param_1397,1
 cursor1=3,cursor_take
-quest=11
+quest=lovestory
 tradeable=no
 desc=A completely ordinary twig.
 
@@ -313840,7 +314614,7 @@ iop5=Destroy
 name=Dummy
 param=param_1397,1
 cursor1=3,cursor_take
-quest=11
+quest=lovestory
 tradeable=no
 desc=Lets you find incredibly dangerous traps without suffering.
 
@@ -313857,7 +314631,7 @@ name=Teleport to house (chipped)
 param=param_1397,1
 icursor1=1,cursor_open
 cursor1=3,cursor_take
-quest=11
+quest=lovestory
 tradeable=no
 desc=The tablet has been chipped and can now be opened.
 
@@ -313874,7 +314648,7 @@ iop5=Destroy
 name=Teleport to house (chipped)
 param=param_1397,1
 cursor1=3,cursor_take
-quest=11
+quest=lovestory
 tradeable=no
 desc=The spell in this tablet has been modified.
 
@@ -313895,7 +314669,7 @@ recol2s=24288
 recol2d=15618
 name=Mabel's lamp
 cursor1=3,cursor_take
-quest=11
+quest=lovestory
 tradeable=no
 desc=A battered lamp that belonged to Mabel.
 
@@ -313997,7 +314771,7 @@ iop5=Destroy
 name=Junk
 param=param_59,1
 cursor1=3,cursor_take
-quest=11
+quest=lovestory
 
 // 18816
 [love_wom_house]
@@ -314013,7 +314787,7 @@ iop5=Destroy
 name=Junk
 param=param_59,1
 cursor1=3,cursor_take
-quest=11
+quest=lovestory
 
 // 18817
 [rand_tank_ring]
@@ -314379,6 +315153,8 @@ certlink=cert_frost_dragon_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=Hmm. I doubt a dog would enjoy eating these.
+category=bones
+param=bone_exp,1800
 
 // 18833
 [cert_frost_dragon_bones]
@@ -326003,7 +326779,7 @@ stockmarket=yes
 name=Fetch casket scroll
 param=param_394,4
 param=param_764,131
-param=param_770,summoning
+param=param_770,animallore
 param=param_771,4
 cursor1=3,cursor_take
 desc=A scroll for meerkat familiars.
@@ -326046,7 +326822,7 @@ womanwear=model_58683
 name=Puzzle box
 param=param_1397,1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=Crack the puzzle to win a fabulous prize!
 
@@ -326062,7 +326838,7 @@ womanwear=model_58683
 name=Puzzle box
 param=param_1397,1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=I need to solve this!
 
@@ -326080,7 +326856,7 @@ name=Mysterious clue scroll
 param=param_1397,1
 icursor1=1,cursor_read
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=The strange scroll that led Ali Tist to a stash of dubious boxes.
 
@@ -326096,7 +326872,7 @@ name=Blocks (iron oxide)
 param=param_59,1
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=This chemical can be used to help balance the mixture.
 
@@ -326113,7 +326889,7 @@ name=Gas vial (chlorine)
 param=param_59,1
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 
 // 19629
 [vkq2_chem_powder]
@@ -326126,7 +326902,7 @@ name=Powder (copper sulphate)
 param=param_59,1
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 
 // 19630
 [vkq2_chem_liquid]
@@ -326141,7 +326917,7 @@ name=Liquid (uric acid)
 param=param_59,1
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 
 // 19631
 [vkq2_insignia]
@@ -326156,7 +326932,7 @@ iop5=Destroy
 name=Black knight access insignia
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=Black Knight Industrial Team badge.
 
@@ -326173,7 +326949,7 @@ iop5=Destroy
 name=Rusty anchor cellar key
 param=param_1397,1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=This key allows access to the cellar of the Rusty Anchor.
 
@@ -326188,7 +326964,7 @@ iop5=Destroy
 name=Search warrant
 param=param_1397,1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=This document entitles the bearer to search the stock of one Ali Tist.
 
@@ -326203,7 +326979,7 @@ iop5=Destroy
 name=Void drone 'bug'
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=A void drone summoned by Jessika.
 
@@ -326224,7 +327000,7 @@ name=Void knight whistle
 womanwearoff=0,6,0
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=Blow this if you get into difficulties.
 
@@ -326246,7 +327022,7 @@ recol3d=9377
 name=Jointed log
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=This log has a tenon joint cut into it.
 
@@ -326265,7 +327041,7 @@ recol2d=14662
 name=Jointed plank
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=This log has a mortise cut into it.
 
@@ -326292,7 +327068,7 @@ recol5d=14662
 name=Joist
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=A sturdy wooden joist.
 
@@ -326307,7 +327083,7 @@ iop5=Destroy
 name=Wood shards
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=Broken bits of tooled, waxy wood.
 
@@ -326347,7 +327123,7 @@ iop5=Destroy
 name=Commorb
 param=param_1397,1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=Use this to stay in touch with Korasi and Jessika.
 
@@ -326427,7 +327203,7 @@ iop5=Destroy
 name=Black knight workshop key
 param=param_1397,1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=A key to the secure area of the Black Knights' workshop.
 
@@ -326443,7 +327219,7 @@ iop5=Destroy
 name=Curious tool
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=This might come in handy.
 
@@ -326458,7 +327234,7 @@ iop5=Destroy
 name=Metal strip
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=Unscrewed from the frame of a Black Knight workbench.
 
@@ -326476,7 +327252,7 @@ iop5=Destroy
 name=Hook
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=Pried loose from a Black Knight workbench.
 
@@ -326495,7 +327271,7 @@ womanwear=model_58682
 name=Gaff
 param=param_1397,-1
 cursor1=3,cursor_take
-quest=83
+quest=vkq2
 tradeable=no
 desc=Jury-rigged, but it might do the job.
 
@@ -327459,7 +328235,7 @@ retex1d=material_256
 name=Dungeoneering master cape
 param=param_528,Boost
 param=param_258,1
-param=param_277,dungeoneering
+param=param_277,rand
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 tradeable=no
@@ -328476,7 +329252,7 @@ iop5=Destroy
 name=Ring from jeffery
 param=param_1397,1
 cursor1=3,cursor_take
-quest=179
+quest=romcom
 tradeable=no
 desc=A gold ring made by Jeffery of Edgeville. It doesn't look particularly special to you.
 
@@ -328492,7 +329268,7 @@ iop5=Destroy
 name=Dororan's engraved ring
 param=param_1397,1
 cursor1=3,cursor_take
-quest=179
+quest=romcom
 tradeable=no
 desc=This ring is engraved 'Gudrun the Fair, Gudrun the Fiery'.
 
@@ -328510,7 +329286,7 @@ name=Gunnar's ground
 param=param_1397,1
 icursor1=1,cursor_read
 cursor1=3,cursor_take
-quest=179
+quest=romcom
 tradeable=no
 desc=A poem to convince Gunthor to settle the barbarians permanently.
 
@@ -328543,7 +329319,7 @@ iop5=Destroy
 name=Love poem
 param=param_1397,1
 cursor1=3,cursor_take
-quest=179
+quest=romcom
 tradeable=no
 desc=Laying everybody low with a love poem that he made.
 
@@ -328642,11 +329418,18 @@ param=param_686,6
 param=param_687,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
-quest=180
+quest=vkq3_lie_in_ruins
 tradeable=no
 desc=The sword of a Void Knight.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Korasi's sword" rev 539905 (2011-05-22), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,60
+param=slashattack,70
+param=crushattack,-2
+param=slashdefence,1
+param=strengthbonus,70
+param=attackrate,4
 
 // 19781
 [vkq3_black_platebody]
@@ -328672,7 +329455,7 @@ param=param_749,defence
 param=param_750,10
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
-quest=180
+quest=vkq3_lie_in_ruins
 tradeable=no
 desc=This armour has been modified to track your movements.
 wearpos=torso
@@ -328702,7 +329485,7 @@ param=param_749,defence
 param=param_750,10
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
-quest=180
+quest=vkq3_lie_in_ruins
 tradeable=no
 desc=This armour has been modified to track your movements.
 wearpos=legs
@@ -328730,7 +329513,7 @@ param=param_749,defence
 param=param_750,10
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
-quest=180
+quest=vkq3_lie_in_ruins
 tradeable=no
 desc=This armour has been modified to track your movements.
 wearpos=hat
@@ -328757,6 +329540,13 @@ tradeable=no
 desc=The sword of a Void Knight.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Korasi's sword" rev 539905 (2011-05-22), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,60
+param=slashattack,70
+param=crushattack,-2
+param=slashdefence,1
+param=strengthbonus,70
+param=attackrate,4
 
 // 19785
 [vkq3_reward_torso_black]
@@ -328942,7 +329732,7 @@ members=yes
 iop5=Destroy
 name=Security block
 cursor1=3,cursor_take
-quest=180
+quest=vkq3_lie_in_ruins
 tradeable=no
 desc=A section of the Black Knights' security system.
 
@@ -328957,7 +329747,7 @@ members=yes
 iop5=Destroy
 name=Broken security block
 cursor1=3,cursor_take
-quest=180
+quest=vkq3_lie_in_ruins
 tradeable=no
 desc=A shattered section of the Black Knights' security system.
 
@@ -328974,7 +329764,7 @@ name=Key block labelled "2"
 param=param_1225,2
 param=param_1226,4
 cursor1=3,cursor_take
-quest=180
+quest=vkq3_lie_in_ruins
 tradeable=no
 desc=A stamped block of metal from a box marked 2.
 
@@ -328991,7 +329781,7 @@ name=Key block labelled "3"
 param=param_1225,3
 param=param_1226,2
 cursor1=3,cursor_take
-quest=180
+quest=vkq3_lie_in_ruins
 tradeable=no
 desc=A stamped block of metal from a box marked 3.
 
@@ -329009,7 +329799,7 @@ name=Key block labelled "4"
 param=param_1225,4
 param=param_1226,6
 cursor1=3,cursor_take
-quest=180
+quest=vkq3_lie_in_ruins
 tradeable=no
 desc=A stamped block of metal from a box marked 4.
 
@@ -329027,7 +329817,7 @@ name=Key block labelled "5"
 param=param_1225,5
 param=param_1226,3
 cursor1=3,cursor_take
-quest=180
+quest=vkq3_lie_in_ruins
 tradeable=no
 desc=A stamped block of metal from a box marked 5.
 
@@ -329045,7 +329835,7 @@ name=Key block labelled "6"
 param=param_1225,6
 param=param_1226,5
 cursor1=3,cursor_take
-quest=180
+quest=vkq3_lie_in_ruins
 tradeable=no
 desc=A stamped block of metal from a box marked 6.
 
@@ -330539,7 +331329,7 @@ cost=18000
 name=Spirit cape
 param=param_749,defence
 param=param_750,50
-param=param_751,summoning
+param=param_751,animallore
 param=param_752,50
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
@@ -334491,7 +335281,7 @@ param=param_1397,1
 icursor1=1,cursor_open
 cursor1=3,cursor_take
 icursor2=3,cursor_talkto
-quest=183
+quest=apmeken_quest
 tradeable=no
 desc=A squealing, rocking barrel of simians.
 
@@ -334509,7 +335299,7 @@ iop5=Destroy
 name=Monkey knife
 param=param_1397,1
 cursor1=3,cursor_take
-quest=183
+quest=apmeken_quest
 tradeable=no
 desc=A small knife, perfect for a monkey.
 
@@ -334527,7 +335317,7 @@ name=Metal crate
 param=param_1397,1
 icursor1=1,cursor_open
 cursor1=3,cursor_take
-quest=183
+quest=apmeken_quest
 tradeable=no
 desc=A large, metal crate.
 
@@ -334547,7 +335337,7 @@ name=Economy building for dummies
 param=param_1397,1
 icursor1=1,cursor_read
 cursor1=3,cursor_take
-quest=183
+quest=apmeken_quest
 tradeable=no
 desc=A small book that teaches strong economy building.
 
@@ -334565,7 +335355,7 @@ iop5=Destroy
 name=Bundle of carpets
 param=param_1397,1
 cursor1=3,cursor_take
-quest=183
+quest=apmeken_quest
 tradeable=no
 desc=This bundle of magic carpets is an entrepreneur's dream.
 
@@ -334749,7 +335539,7 @@ recol3d=11909
 name=Green banana
 param=param_1397,1
 cursor1=3,cursor_take
-quest=183
+quest=apmeken_quest
 tradeable=no
 desc=A nearly ripe banana.
 
@@ -335021,7 +335811,7 @@ members=yes
 name=Miner
 param=param_59,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 desc=A dwarf lava-flow miner.
 
 // 20086
@@ -335038,7 +335828,7 @@ recolhsl1d=5153
 name=Miner
 param=param_59,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 desc=A dwarf lava-flow miner.
 
 // 20087
@@ -335053,7 +335843,7 @@ members=yes
 name=Miner
 param=param_59,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 desc=A dwarf lava-flow miner.
 
 // 20088
@@ -335068,7 +335858,7 @@ members=yes
 name=Miner
 param=param_59,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 desc=A dwarf lava-flow miner.
 
 // 20089
@@ -335085,7 +335875,7 @@ recolhsl1d=5267
 name=Miner
 param=param_59,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 desc=A dwarf lava-flow miner.
 
 // 20090
@@ -335102,7 +335892,7 @@ recol1d=11428
 name=Miner
 param=param_59,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 desc=A dwarf lava-flow miner.
 
 // 20091
@@ -335162,7 +335952,7 @@ members=yes
 iop5=Destroy
 name=Pretty flower
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 tradeable=no
 desc=How pretty!
 
@@ -335206,7 +335996,7 @@ iop5=Destroy
 name=Keldagrim library key
 param=param_1397,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 tradeable=no
 desc=A key to the Keldagrim Library display case.
 
@@ -335234,7 +336024,7 @@ iop5=Destroy
 name=Keldagrim key mould 1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 tradeable=no
 desc=A mould of one of the six keys to Keldagrim's records chamber.
 
@@ -335250,7 +336040,7 @@ iop5=Destroy
 name=Keldagrim key mould 2
 param=param_1397,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 
 // 20100
 [ra4_key_mould_3]
@@ -335264,7 +336054,7 @@ iop5=Destroy
 name=Keldagrim key mould 3
 param=param_1397,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 
 // 20101
 [ra4_key_mould_4]
@@ -335278,7 +336068,7 @@ iop5=Destroy
 name=Keldagrim key mould 4
 param=param_1397,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 
 // 20102
 [ra4_key_mould_5]
@@ -335292,7 +336082,7 @@ iop5=Destroy
 name=Keldagrim key mould 5
 param=param_1397,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 
 // 20103
 [ra4_key_mould_6]
@@ -335306,7 +336096,7 @@ iop5=Destroy
 name=Keldagrim key mould 6
 param=param_1397,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 
 // 20104
 [ra4_key_1]
@@ -335322,7 +336112,7 @@ iop5=Destroy
 name=Keldagrim key 1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 tradeable=no
 desc=A duplicate of one of the six keys to Keldagrim's records chamber.
 
@@ -335340,7 +336130,7 @@ iop5=Destroy
 name=Keldagrim key 2
 param=param_1397,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 
 // 20106
 [ra4_key_3]
@@ -335356,7 +336146,7 @@ iop5=Destroy
 name=Keldagrim key 3
 param=param_1397,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 
 // 20107
 [ra4_key_4]
@@ -335372,7 +336162,7 @@ iop5=Destroy
 name=Keldagrim key 4
 param=param_1397,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 
 // 20108
 [ra4_key_5]
@@ -335388,7 +336178,7 @@ iop5=Destroy
 name=Keldagrim key 5
 param=param_1397,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 
 // 20109
 [ra4_key_6]
@@ -335404,7 +336194,7 @@ iop5=Destroy
 name=Keldagrim key 6
 param=param_1397,1
 cursor1=3,cursor_take
-quest=185
+quest=king_of_the_dwarves
 
 // 20110
 [ra4_records_chamber_key_dummy]
@@ -337067,7 +337857,7 @@ recol1s=29597
 recol1d=11561
 name=Minute crystal seed
 cursor1=3,cursor_take
-quest=186
+quest=prisoner_of_glouphrie
 
 // 20210
 [glo3_clear_circle]
@@ -338172,7 +338962,7 @@ name=A handwritten book
 param=param_1397,1
 icursor1=1,cursor_read
 cursor1=3,cursor_take
-quest=186
+quest=prisoner_of_glouphrie
 
 // 20259
 [glo3_schematic_right_page]
@@ -340347,7 +341137,7 @@ name=Keyblade
 womanwearoff=3,-11,6
 param=param_1397,1
 cursor1=3,cursor_take
-quest=187
+quest=quest_187
 
 // 20431
 [elem4_cosmic_book]
@@ -340364,7 +341154,7 @@ name=Notched book
 param=param_1397,1
 icursor1=1,cursor_read
 cursor1=3,cursor_take
-quest=187
+quest=quest_187
 
 // 20432
 [elem4_chaos_book]
@@ -340381,7 +341171,7 @@ name=Shabby book
 param=param_1397,1
 icursor1=1,cursor_read
 cursor1=3,cursor_take
-quest=187
+quest=quest_187
 
 // 20433
 [elem4_cosmic_bar]
@@ -340399,7 +341189,7 @@ recol1d=32736
 name=Cosmic bar
 womanwearoff=3,-11,6
 cursor1=3,cursor_take
-quest=187
+quest=quest_187
 
 // 20434
 [elem4_chaos_bar]
@@ -340417,7 +341207,7 @@ recol1d=10468
 name=Chaos bar
 womanwearoff=3,-11,6
 cursor1=3,cursor_take
-quest=187
+quest=quest_187
 
 // 20435
 [elem4_astral_tile]
@@ -340430,7 +341220,7 @@ iop5=Destroy
 name=Astral token
 param=param_1397,1
 cursor1=3,cursor_take
-quest=187
+quest=quest_187
 
 // 20436
 [elem4_cosmic_shield]
@@ -344301,7 +345091,7 @@ name=Delivery note
 param=param_1397,1
 icursor1=1,cursor_read
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20675
 [acs_pirate_spell_sheet]
@@ -344329,7 +345119,7 @@ recol4d=1093
 name=Pirate spell sheet
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20676
 [acs_zombie_head_default]
@@ -344346,7 +345136,7 @@ iop5=Destroy
 name=Zombie head
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20677
 [acs_saturday_night_special_locked]
@@ -344362,7 +345152,7 @@ iop5=Destroy
 name=Twiblik night special
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20678
 [acs_saturday_night_special_unlocked]
@@ -344380,7 +345170,7 @@ name=Twiblik night special
 param=param_1397,1
 icursor1=1,cursor_open
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20679
 [acs_saturday_night_special_open]
@@ -344397,7 +345187,7 @@ iop5=Destroy
 name=Twiblik night special
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20680
 [acs_gunpowder]
@@ -344417,7 +345207,7 @@ name=Gunpowder
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20681
 [acs_cannonball]
@@ -344435,7 +345225,7 @@ name=Cannonball
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20682
 [acs_chain]
@@ -344451,7 +345241,7 @@ name=Chain
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20683
 [acs_chain_heated]
@@ -344489,7 +345279,7 @@ name=Heated chain
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20684
 [acs_ball_and_chain]
@@ -344507,7 +345297,7 @@ name=Cannonball and chain
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20685
 [acs_barrel]
@@ -344524,7 +345314,7 @@ name=Barrel
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20686
 [acs_cannonball_barrel_boat]
@@ -344544,7 +345334,7 @@ param=render_emote,bas_1119
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20687
 [acs_disguise_bandage]
@@ -344561,7 +345351,7 @@ name=Roll of bandage
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20688
 [acs_disguise_mask]
@@ -344577,7 +345367,7 @@ name=Surgical mask
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20689
 [acs_disguise_parts]
@@ -344595,7 +345385,7 @@ name=Barrelchest parts
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20690
 [acs_barrelchest_disguise]
@@ -344613,7 +345403,7 @@ name=Barrelchest disguise
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20691
 [acs_evidence_file]
@@ -344633,7 +345423,7 @@ param=param_59,1
 param=param_1397,1
 icursor1=1,cursor_read
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20692
 [acs_kegchest_barrel]
@@ -344650,7 +345440,7 @@ name=Gunpowder-filled barrel
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20693
 [acs_powder_keg_stash]
@@ -344668,7 +345458,7 @@ name=Bundle o' kegs
 param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
-quest=188
+quest=clockwork_syringe
 
 // 20694
 [72_tele_falador]
