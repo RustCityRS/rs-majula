@@ -40,6 +40,7 @@ fn lobby() -> LobbyEngine {
             auto_register: false,
             block_multilog: false,
             passwords: Arc::new(Passwords::new("")),
+            site_origin: None,
         },
         db: Db::connect_lazy(&db, 1),
         vm: LobbyVm::new(&assets),
