@@ -853,3 +853,45 @@ fn a_needle_on_cured_yak_hide_makes_a_body_from_two() {
         assert_eq!(player.stats.xp[CRAFTING] - xp, 320, "32 xp");
     });
 }
+
+/// 2011 skill guide (cache cs2 skill_advance_guide_entry_crafting, case 12) and the wiki
+/// "Crafting" page (revid 526889, 2011-05-18): a sapphire necklace needs Crafting 22.
+#[cfg(since_647)]
+#[test]
+fn a_sapphire_necklace_needs_crafting_22() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let bar = obj(engine, "gold_bar");
+        let mould = obj(engine, "necklace_mould");
+        let sapphire = obj(engine, "sapphire");
+        let necklace = obj(engine, "sapphire_necklace");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let make = com("crafting_gold:sapphire_necklace");
+        for (level, made) in [(21, 0), (22, 1)] {
+            let mut client = beside(
+                engine,
+                "necklacer",
+                AT_FURNACE,
+                &[bar.g2(), mould.g2(), sapphire.g2()],
+            );
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.stats.levels[CRAFTING] = level;
+            player.stats.base_levels[CRAFTING] = level;
+            use_on(&mut client, bar.g2(), 0, FURNACE);
+            let (_, said) = sent_over(engine, &mut client, 6);
+            button(&mut client, 1, make);
+            let said2 = ticks(engine, &mut client, 6);
+            let backpack = engine
+                .harness_player(client.pid)
+                .unwrap()
+                .invs
+                .get(&inv)
+                .unwrap();
+            assert_eq!(
+                backpack.total(necklace),
+                made,
+                "Crafting {level}; the game said {said:?} {said2:?}"
+            );
+        }
+    });
+}
