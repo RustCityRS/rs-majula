@@ -494,7 +494,7 @@ fn unwrap_thread<T>(name: &str, result: thread::Result<T>) -> T {
 /// the compiler's, as it reports them.
 pub fn compile_scripts(source: &Path, pack: &Path) -> Result<ScriptProvider> {
     let (dat, idx) = compile_runescript(source, pack)?;
-    Ok(ScriptProvider::from_bytes(&dat, &idx))
+    Ok(ScriptProvider::from_bytes(&dat, &idx).with_component_keys(pack))
 }
 
 #[cfg(since_647)]
