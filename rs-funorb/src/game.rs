@@ -57,6 +57,26 @@ pub mod games {
     pub const KICKABOUT: u16 = 69;
     pub const BACHELOR_FRIDGE: u16 = 70;
     pub const STEEL_SENTINELS: u16 = 71;
+    pub const ZOMBIE_DAWN_MULTI: u16 = 72;
+}
+
+/// A game's saved profile for a player who has none. Most games accept no
+/// data, but Zombie Dawn Multi decodes the profile straight after asking
+/// for it with no null check (`class_1.ts:6688-6691` calls
+/// `class_326.method_707`, which reads byte 0 at `:621`; the s2c 5 handler
+/// `class_136.ts:100-106` makes a zero length null), so the Java client
+/// crashed the same way. This is a version-0 profile in the decoder's
+/// shortest form (`class_326.ts:604+`), with the constructor's defaults
+/// (`:358-432`) except four u24 colours, which the client randomises:
+/// 0x7f7f7f is our choice.
+fn default_profile(game: Option<u16>) -> &'static [u8] {
+    match game {
+        Some(games::ZOMBIE_DAWN_MULTI) => &[
+            0x00, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x00,
+            0x03, 0x08, 0xff, 0xff, 0x3a, 0x3b, 0x35,
+        ],
+        _ => &[],
+    }
 }
 
 /// A server packet: opcode before ISAAC, length kind, payload.
@@ -206,9 +226,12 @@ pub fn handle(game: Option<u16>, player: u64, opcode: u8, payload: &[u8]) -> Rep
         (c2s::DISCONNECT, _) => Reply::Disconnect,
         // `ClientHandler`: answers type 2 with a single byte 2.
         (c2s::ACHIEVEMENTS, Some(2)) => Reply::Send(vec![(s2c::ACHIEVEMENTS, Len::Byte, vec![2])]),
-        // An empty profile: no data, then the CRC-32 of the two bytes before it.
+        // A profile: type 0, its length, the data (none for most games), then
+        // the CRC-32 of everything before it (Zombie Dawn `class_184.ts:944-947`).
         (c2s::PROFILE, Some(0)) => {
-            let mut body = vec![0, 0];
+            let data = default_profile(game);
+            let mut body = vec![0, data.len() as u8];
+            body.extend_from_slice(data);
             body.extend_from_slice(&crc32fast::hash(&body).to_be_bytes());
             Reply::Send(vec![(s2c::PROFILE, Len::Byte, body)])
         }
@@ -277,6 +300,16 @@ mod tests {
             p,
             vec![(s2c::PROFILE, Len::Byte, vec![0, 0, 0x41, 0xd9, 0x12, 0xff])]
         );
+    }
+
+    #[test]
+    fn zombie_dawn_gets_a_default_profile() {
+        let Reply::Send(p) = handle(Some(games::ZOMBIE_DAWN_MULTI), 0, c2s::PROFILE, &[0]) else {
+            panic!()
+        };
+        let body = &p[0].2;
+        assert_eq!(&body[..2], [0, 21]);
+        assert_eq!(&body[23..], [0x3e, 0xaf, 0x53, 0xc3]);
     }
 
     #[test]
