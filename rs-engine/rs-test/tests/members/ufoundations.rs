@@ -3511,9 +3511,13 @@ fn walking_off_its_burning_still_brings_the_roof_down() {
 /// (its island is static map), so this does too. A fresh cellar on the start tile left a player
 /// who logged out over the low wall (80) on its far side, where the wall no longer takes them
 /// over (uf_low_wall) and the food bowl is out of reach.
+///
+/// 647 only: the resume tile is kept by content/647's `[logout]` (uf_logout_tile); content/742
+/// has no such varp.
+#[cfg(before_742)]
 #[test]
 fn a_relog_mid_tutorial_resumes_on_the_tile_with_the_kit() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let inv_id = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let worn_id = engine.cache.invs.get_by_debugname("worn").unwrap().id;
         let platebody = obj_id(engine, "bronze_platebody");
