@@ -1465,13 +1465,16 @@ data=bar,steel_bar
 data=bar_amount,1
 data=slot,smithing_new:smith_studs_pic,smithing_new:smith_studs_name,smithing_new:smith_studs_bars
 
+// 2011's fifteen nails a bar: the 2011 wiki's Nails, rev 544858 (2011-05-12), "Each bar yields
+// 15 nails" (289 made two). The message's "fifteen nails" follows this table's own wording for
+// its fifteens ("fifteen arrow heads"); no 2011 source found for the line itself.
 [nails]
 table=smithing
 data=ifproduct,nails
 data=product,nails
-data=product_amount,2
+data=product_amount,15
 data=levelrequired,34
-data=end_message,two nails
+data=end_message,fifteen nails
 data=levelfailmessage,Nails
 data=bar,steel_bar
 data=bar_amount,1
@@ -1548,3 +1551,219 @@ data=levelfailmessage,some rune claws
 data=bar,runite_bar
 data=bar_amount,2
 data=slot,smithing_new:smith_claws_pic,smithing_new:smith_claws_name,smithing_new:smith_claws_bars
+
+// 2011's anvil adds (cache 786's slots smith_bolts, smith_limbs, smith_nails; the 2011 wiki,
+// Unfinished bolts, Crossbow limbs, Nails and each product's own page, before 2011-05-23), all
+// members' items. Each bar's xp is its struct's xpperbar, as the wiki gives: bolts 12.5 for a
+// bronze bar, 25 iron, 37.5 steel, 50 mithril, 62.5 adamant, 75 rune.
+// - Unfinished bolts: 10 to a bar, from Smithing 3, 18, 33, 53, 73 and 88.
+// - Crossbow limbs: a pair to a bar, from Smithing 6, 23, 36, 56, 76 and 91.
+// - Nails: 15 to a bar, from Smithing 4 (bronze), 19, 34 (steel's is [nails]), 54, 74 and 89.
+// Blurite's (bolts 8, limbs 13) wait for blurite bars, which nothing smelts. The wiki's xp for
+// adamant limbs, 72.5, is not the bar's 62.5 that every other adamant item and the adamant bolts'
+// page give, and void-634's adamant_limbs row (xp 625) agrees with the latter.
+// The messages are not sourced: 2011's lines for these are not on the wiki.
+
+[xbows_crossbow_bolts_bronze_unfeathered]
+table=smithing
+data=ifproduct,xbows_crossbow_bolts_bronze_unfeathered
+data=product,xbows_crossbow_bolts_bronze_unfeathered
+data=product_amount,10
+data=levelrequired,3
+data=end_message,ten unfinished bolts
+data=levelfailmessage,unfinished bronze bolts
+data=bar,bronze_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_bolts_pic,smithing_new:smith_bolts_name,smithing_new:smith_bolts_bars
+
+[xbows_crossbow_bolts_iron_unfeathered]
+table=smithing
+data=ifproduct,xbows_crossbow_bolts_iron_unfeathered
+data=product,xbows_crossbow_bolts_iron_unfeathered
+data=product_amount,10
+data=levelrequired,18
+data=end_message,ten unfinished bolts
+data=levelfailmessage,unfinished iron bolts
+data=bar,iron_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_bolts_pic,smithing_new:smith_bolts_name,smithing_new:smith_bolts_bars
+
+[xbows_crossbow_bolts_steel_unfeathered]
+table=smithing
+data=ifproduct,xbows_crossbow_bolts_steel_unfeathered
+data=product,xbows_crossbow_bolts_steel_unfeathered
+data=product_amount,10
+data=levelrequired,33
+data=end_message,ten unfinished bolts
+data=levelfailmessage,unfinished steel bolts
+data=bar,steel_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_bolts_pic,smithing_new:smith_bolts_name,smithing_new:smith_bolts_bars
+
+[xbows_crossbow_bolts_mithril_unfeathered]
+table=smithing
+data=ifproduct,xbows_crossbow_bolts_mithril_unfeathered
+data=product,xbows_crossbow_bolts_mithril_unfeathered
+data=product_amount,10
+data=levelrequired,53
+data=end_message,ten unfinished bolts
+data=levelfailmessage,unfinished mithril bolts
+data=bar,mithril_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_bolts_pic,smithing_new:smith_bolts_name,smithing_new:smith_bolts_bars
+
+[xbows_crossbow_bolts_adamantite_unfeathered]
+table=smithing
+data=ifproduct,xbows_crossbow_bolts_adamantite_unfeathered
+data=product,xbows_crossbow_bolts_adamantite_unfeathered
+data=product_amount,10
+data=levelrequired,73
+data=end_message,ten unfinished bolts
+data=levelfailmessage,unfinished adamant bolts
+data=bar,adamantite_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_bolts_pic,smithing_new:smith_bolts_name,smithing_new:smith_bolts_bars
+
+[xbows_crossbow_bolts_runite_unfeathered]
+table=smithing
+data=ifproduct,xbows_crossbow_bolts_runite_unfeathered
+data=product,xbows_crossbow_bolts_runite_unfeathered
+data=product_amount,10
+data=levelrequired,88
+data=end_message,ten unfinished bolts
+data=levelfailmessage,unfinished rune bolts
+data=bar,runite_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_bolts_pic,smithing_new:smith_bolts_name,smithing_new:smith_bolts_bars
+
+[xbows_crossbow_limbs_bronze]
+table=smithing
+data=ifproduct,xbows_crossbow_limbs_bronze
+data=product,xbows_crossbow_limbs_bronze
+data=product_amount,1
+data=levelrequired,6
+data=end_message,a pair of limbs
+data=levelfailmessage,bronze limbs
+data=bar,bronze_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_limbs_pic,smithing_new:smith_limbs_name,smithing_new:smith_limbs_bars
+
+[xbows_crossbow_limbs_iron]
+table=smithing
+data=ifproduct,xbows_crossbow_limbs_iron
+data=product,xbows_crossbow_limbs_iron
+data=product_amount,1
+data=levelrequired,23
+data=end_message,a pair of limbs
+data=levelfailmessage,iron limbs
+data=bar,iron_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_limbs_pic,smithing_new:smith_limbs_name,smithing_new:smith_limbs_bars
+
+[xbows_crossbow_limbs_steel]
+table=smithing
+data=ifproduct,xbows_crossbow_limbs_steel
+data=product,xbows_crossbow_limbs_steel
+data=product_amount,1
+data=levelrequired,36
+data=end_message,a pair of limbs
+data=levelfailmessage,steel limbs
+data=bar,steel_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_limbs_pic,smithing_new:smith_limbs_name,smithing_new:smith_limbs_bars
+
+[xbows_crossbow_limbs_mithril]
+table=smithing
+data=ifproduct,xbows_crossbow_limbs_mithril
+data=product,xbows_crossbow_limbs_mithril
+data=product_amount,1
+data=levelrequired,56
+data=end_message,a pair of limbs
+data=levelfailmessage,mithril limbs
+data=bar,mithril_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_limbs_pic,smithing_new:smith_limbs_name,smithing_new:smith_limbs_bars
+
+[xbows_crossbow_limbs_adamantite]
+table=smithing
+data=ifproduct,xbows_crossbow_limbs_adamantite
+data=product,xbows_crossbow_limbs_adamantite
+data=product_amount,1
+data=levelrequired,76
+data=end_message,a pair of limbs
+data=levelfailmessage,adamant limbs
+data=bar,adamantite_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_limbs_pic,smithing_new:smith_limbs_name,smithing_new:smith_limbs_bars
+
+[xbows_crossbow_limbs_runite]
+table=smithing
+data=ifproduct,xbows_crossbow_limbs_runite
+data=product,xbows_crossbow_limbs_runite
+data=product_amount,1
+data=levelrequired,91
+data=end_message,a pair of limbs
+data=levelfailmessage,rune limbs
+data=bar,runite_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_limbs_pic,smithing_new:smith_limbs_name,smithing_new:smith_limbs_bars
+
+[nails_bronze]
+table=smithing
+data=ifproduct,nails_bronze
+data=product,nails_bronze
+data=product_amount,15
+data=levelrequired,4
+data=end_message,fifteen nails
+data=levelfailmessage,bronze nails
+data=bar,bronze_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_nails_pic,smithing_new:smith_nails_name,smithing_new:smith_nails_bars
+
+[nails_iron]
+table=smithing
+data=ifproduct,nails_iron
+data=product,nails_iron
+data=product_amount,15
+data=levelrequired,19
+data=end_message,fifteen nails
+data=levelfailmessage,iron nails
+data=bar,iron_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_nails_pic,smithing_new:smith_nails_name,smithing_new:smith_nails_bars
+
+[nails_mithril]
+table=smithing
+data=ifproduct,nails_mithril
+data=product,nails_mithril
+data=product_amount,15
+data=levelrequired,54
+data=end_message,fifteen nails
+data=levelfailmessage,mithril nails
+data=bar,mithril_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_nails_pic,smithing_new:smith_nails_name,smithing_new:smith_nails_bars
+
+[nails_adamant]
+table=smithing
+data=ifproduct,nails_adamant
+data=product,nails_adamant
+data=product_amount,15
+data=levelrequired,74
+data=end_message,fifteen nails
+data=levelfailmessage,adamant nails
+data=bar,adamantite_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_nails_pic,smithing_new:smith_nails_name,smithing_new:smith_nails_bars
+
+[nails_rune]
+table=smithing
+data=ifproduct,nails_rune
+data=product,nails_rune
+data=product_amount,15
+data=levelrequired,89
+data=end_message,fifteen nails
+data=levelfailmessage,rune nails
+data=bar,runite_bar
+data=bar_amount,1
+data=slot,smithing_new:smith_nails_pic,smithing_new:smith_nails_name,smithing_new:smith_nails_bars
