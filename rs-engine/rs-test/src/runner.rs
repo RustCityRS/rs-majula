@@ -79,7 +79,7 @@ fn load_engine_inner(
         let (dat, idx) =
             runec::compile_memory_with_tests(&content.join("scripts"), Some(&pack), false, true)
                 .map_err(|e| anyhow::anyhow!("compile with tests: {e}"))?;
-        let scripts = ScriptProvider::from_bytes(&dat, &idx);
+        let scripts = ScriptProvider::from_bytes(&dat, &idx).with_component_keys(&pack);
         info!("compiled {} scripts with tests", scripts.count());
         scripts
     } else {
