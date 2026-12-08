@@ -1,6 +1,8 @@
 [alias]
 unpack = "run -p rs-pack -- unpack -e expected -o content_unpack"
 verify = "run -p rs-pack -- verify -e expected -u content_unpack"
+# The test suites, as CI runs them: `cargo test-fast -p rs-test`, `cargo test-fast --workspace`.
+test-fast = "test --profile test-fast"
 pack-tga = "run -p rs-pack -- from-pyxel"
 unpack-tga = "run -p rs-pack -- to-pyxel"
 
@@ -43,3 +45,13 @@ opt-level = 3
 [profile.dev-opt]
 inherits = "dev"
 opt-level = 2
+
+# The test suites' profile (`cargo test-fast`, CI). Light optimisation runs the long content tests
+# about three times faster than plain dev, and keeps the debug assertions and overflow checks the
+# tests rely on. No debug info, so the build is small and links fast.
+[profile.test-fast]
+inherits = "dev"
+opt-level = 1
+debug = 0
+debug-assertions = true
+overflow-checks = true
