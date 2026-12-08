@@ -23,7 +23,6 @@ return($product, $count);
 // All ten of the dialogue's items (choices com14 to com23, void-634's
 // dialogue_skill_creation), for makes with more than five, such as smelting.
 [proc,skill_make10](string $text, int $verb, int $maximum, namedobj $obj1, namedobj $obj2, namedobj $obj3, namedobj $obj4, namedobj $obj5, namedobj $obj6, namedobj $obj7, namedobj $obj8, namedobj $obj9, namedobj $obj10)(namedobj, int)
-%skill_multi_num = $verb; // the verb: ^skill_make_make, ^skill_make_cook, ...
 %skill_multi_obj1 = $obj1;
 %skill_multi_obj2 = $obj2;
 %skill_multi_obj3 = $obj3;
@@ -44,16 +43,7 @@ if ($obj7 ! null) { %varclient_1799 = oc_name($obj7); }
 if ($obj8 ! null) { %varclient_1800 = oc_name($obj8); }
 if ($obj9 ! null) { %varclient_1801 = oc_name($obj9); }
 if ($obj10 ! null) { %varclient_1802 = oc_name($obj10); }
-~skill_make_amount($maximum);
-if_openchat(skillmulti2010);
-if_opensub(skillmulti2010_numbers, skillmulti2010:numbers);
-if_settext(skillmulti2010_numbers:text, $text);
-// "All" is the component itself, not a child of it (the client's script 2020 sets its op with
-// if_setop), so its click comes with no slot: the events go on -1, as void-634's unlock does.
-if_setevents(skillmulti2010_numbers:all, -1, -1, ^if_op1, 0, 0, ^false, ^false);
-p_pausebutton;
-def_component $com = last_com;
-if_close;
+def_component $com = ~skill_make_choose($text, $verb, $maximum);
 def_int $amount = %skill_creation_amount;
 switch_component ($com) {
     case skillmulti2010:a : return($obj1, $amount);
@@ -68,6 +58,24 @@ switch_component ($com) {
     case skillmulti2010:j : return($obj10, $amount);
     case default : return(null, 0);
 }
+
+// Opens the dialogue on the items and names already in %skill_multi_obj1 to 10 and
+// varclient_1651 to 1656 and 1799 to 1802, and returns the choice's component. A make whose
+// items share an obj (2011's spinning wheel has two crossbow strings) or whose names are not
+// the objs' own asks through this, as skill_make10 does.
+[proc,skill_make_choose](string $text, int $verb, int $maximum)(component)
+%skill_multi_num = $verb; // the verb: ^skill_make_make, ^skill_make_cook, ...
+~skill_make_amount($maximum);
+if_openchat(skillmulti2010);
+if_opensub(skillmulti2010_numbers, skillmulti2010:numbers);
+if_settext(skillmulti2010_numbers:text, $text);
+// "All" is the component itself, not a child of it (the client's script 2020 sets its op with
+// if_setop), so its click comes with no slot: the events go on -1, as void-634's unlock does.
+if_setevents(skillmulti2010_numbers:all, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+p_pausebutton;
+def_component $com = last_com;
+if_close;
+return($com);
 
 // The number panel. All is the maximum; +1 stops at it, -1 at nothing.
 [if_button,skillmulti2010_numbers:com_5]
