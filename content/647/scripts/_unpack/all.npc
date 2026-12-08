@@ -2700,9 +2700,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -18595,7 +18596,8 @@ desc=Loves his gold.
 category=shop_keeper
 param=owned_shop,goldshop
 param=shop_sell_multiplier,1000
-param=shop_buy_multiplier,700
+// 2011's: wiki Grum's Gold Exchange rev 535813 (mirror timestamp 2011-02-27), the table's Max Buy Price is 60% of the item's value (gold ring 210 of 350, diamond ring 2,115 of 3,525). 289 paid 70%
+param=shop_buy_multiplier,600
 param=shop_delta,20
 param=shop_title,Grum's Gold Exchange.
 
@@ -36494,9 +36496,10 @@ param=crushdefence,35
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^slash_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_champion_attack
 param=defend_sound,troll_hit
 param=defend_sound,troll_death
@@ -36554,9 +36557,10 @@ param=crushdefence,50
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_champion_attack
 param=defend_sound,troll_hit
 param=defend_sound,troll_death
@@ -36613,9 +36617,10 @@ param=crushdefence,40
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=defend_sound,troll_death
@@ -36668,9 +36673,10 @@ param=crushdefence,40
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=defend_sound,troll_death
@@ -36762,9 +36768,10 @@ param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=attack_anim,troll_rock_throw
-param=defend_anim,troll_block
-param=death_anim,troll_death
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -36818,9 +36825,10 @@ param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=attack_anim,troll_rock_throw
-param=defend_anim,troll_block
-param=death_anim,troll_death
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -36874,9 +36882,10 @@ param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=attack_anim,troll_rock_throw
-param=defend_anim,troll_block
-param=death_anim,troll_death
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -36926,9 +36935,10 @@ param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=attack_anim,troll_rock_throw
-param=defend_anim,troll_block
-param=death_anim,troll_death
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -36982,9 +36992,10 @@ param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=attack_anim,troll_rock_throw
-param=defend_anim,troll_block
-param=death_anim,troll_death
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37028,9 +37039,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37084,9 +37096,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37141,9 +37154,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37193,9 +37207,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37250,9 +37265,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37294,9 +37310,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37350,9 +37367,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37470,9 +37488,10 @@ param=crushdefence,35
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^slash_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,2H_crush
 param=defend_sound,stone_armour3
 param=defend_sound,troll_death
@@ -37528,9 +37547,10 @@ param=crushdefence,35
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,warhammer_crush
 param=defend_sound,stone_armour3
 param=defend_sound,troll_death
@@ -37582,9 +37602,10 @@ param=crushdefence,35
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,stone_armour3
 param=defend_sound,troll_death
@@ -37627,9 +37648,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37682,9 +37704,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37738,9 +37761,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37789,9 +37813,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37845,9 +37870,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37888,9 +37914,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37943,9 +37970,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -37987,9 +38015,10 @@ param=crushdefence,40
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_champion_attack
 param=defend_sound,troll_champion_hit
 param=death_sound,troll_champion_death
@@ -38044,9 +38073,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -38100,9 +38130,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -38157,9 +38188,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -38214,9 +38246,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -38256,9 +38289,10 @@ param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=attack_anim,troll_rock_throw
-param=defend_anim,troll_block
-param=death_anim,troll_death
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -38313,9 +38347,10 @@ param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=attack_anim,troll_rock_throw
-param=defend_anim,troll_block
-param=death_anim,troll_death
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -38370,9 +38405,10 @@ param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=attack_anim,troll_rock_throw
-param=defend_anim,troll_block
-param=death_anim,troll_death
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -38423,9 +38459,10 @@ param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=attack_anim,troll_rock_throw
-param=defend_anim,troll_block
-param=death_anim,troll_death
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -38480,9 +38517,10 @@ param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=attack_anim,troll_rock_throw
-param=defend_anim,troll_block
-param=death_anim,troll_death
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -38600,9 +38638,10 @@ param=crushdefence,10
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,warhammer_crush
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -51316,9 +51355,10 @@ param=crushdefence,35
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^slash_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,warhammer_crush
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -51451,9 +51491,10 @@ param=stabdefence,30
 param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -51490,9 +51531,10 @@ param=stabdefence,30
 param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -51530,9 +51572,10 @@ param=stabdefence,30
 param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,troll_attack
 param=defend_sound,crystal_armour_2
 param=death_sound,troll_death
@@ -51569,9 +51612,10 @@ param=stabdefence,30
 param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -51609,9 +51653,10 @@ param=stabdefence,30
 param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,crystal_armour_2
 param=death_sound,troll_death
@@ -51648,9 +51693,10 @@ param=stabdefence,30
 param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,shard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -51687,9 +51733,10 @@ param=stabdefence,30
 param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
-param=attack_anim,troll_attack
-param=defend_anim,troll_block
-param=death_anim,troll_death
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,troll_hit
 param=death_sound,troll_death
@@ -60393,6 +60440,10 @@ model4=model_56867
 unknown119=3
 cursorattack=cursor_attack
 desc=Brrrrr...he must be cold!
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 1937
 [trollrescue_icetroll_melee2]
@@ -60410,6 +60461,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=Brrrrr...he must be cold!
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 1938
 [trollrescue_icetroll_melee3]
@@ -60428,6 +60483,10 @@ model5=model_56868
 unknown119=3
 cursorattack=cursor_attack
 desc=Brrrrr...he must be cold!
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 1939
 [trollrescue_icetroll_melee4]
@@ -60445,6 +60504,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=Brrrrr...he must be cold!
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 1940
 [trollrescue_icetroll_melee5]
@@ -60462,6 +60525,10 @@ model4=model_56867
 model5=model_56868
 unknown119=3
 cursorattack=cursor_attack
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 1941
 [trollrescue_icetroll_melee6]
@@ -60478,6 +60545,10 @@ model3=model_44711
 model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 1942
 [trollrescue_icetroll_melee7]
@@ -60494,6 +60565,10 @@ model3=model_44711
 model4=model_56867
 unknown119=3
 cursorattack=cursor_attack
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 1943
 [troll_block_1]
@@ -103312,6 +103387,10 @@ model1=model_44707
 unknown119=3
 cursorattack=cursor_attack
 desc=An aquatic troll.
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 3841
 [swan_troll_fishing_1]
@@ -103326,6 +103405,10 @@ model1=model_44707
 unknown119=3
 cursorattack=cursor_attack
 desc=An aquatic troll.
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 3842
 [swan_troll_fishing_2]
@@ -103340,6 +103423,10 @@ model1=model_44707
 unknown119=3
 cursorattack=cursor_attack
 desc=An aquatic troll.
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 3843
 [swan_troll_fishing_3]
@@ -103354,6 +103441,10 @@ model1=model_64495
 unknown119=3
 cursorattack=cursor_attack
 desc=An aquatic troll.
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 3844
 [swan_skeleton_battle]
@@ -140470,6 +140561,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=An ice troll youngling.
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 5474
 [fris_trollm_lowxp]
@@ -140488,6 +140583,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=A male troll wielding a large club.
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 5475
 [fris_trollf_lowxp]
@@ -140506,6 +140605,9 @@ modeloffset1=0,-11,0
 unknown119=3
 cursorattack=cursor_attack
 desc=An ice troll with a bag of rocks.
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 5476
 [fris_troll_bodyguard_lowxp]
@@ -140523,6 +140625,10 @@ model3=model_44711
 unknown119=3
 cursorattack=cursor_attack
 desc=A large ice troll.
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 5477
 [frisb_n_phy]
@@ -142019,6 +142125,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=An ice troll youngling.
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 5522
 [fris_trollm]
@@ -142037,6 +142147,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=A male troll wielding a large club.
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 5523
 [fris_trollf]
@@ -142055,6 +142169,9 @@ modeloffset1=0,-11,0
 unknown119=3
 cursorattack=cursor_attack
 desc=An ice troll with a bag of rocks.
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 5524
 [postie_pete_5524]
@@ -142084,6 +142201,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=An ice troll youngling.
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 5526
 [fris_trollm_pc]
@@ -142102,6 +142223,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=A male troll wielding a large club.
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 5527
 [fris_trollf_pc]
@@ -142120,6 +142245,9 @@ modeloffset1=0,-11,0
 unknown119=3
 cursorattack=cursor_attack
 desc=An ice troll with a bag of rocks.
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 5528
 [fris_troll_bodyguard_pc]
@@ -142137,6 +142265,10 @@ model3=model_44711
 unknown119=3
 cursorattack=cursor_attack
 desc=A large ice troll.
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 5529
 [yak]
@@ -149834,7 +149966,8 @@ desc=Runes are his passion.
 category=shop_keeper
 param=owned_shop,runeshop
 param=shop_sell_multiplier,1000
-param=shop_buy_multiplier,550
+// 2011's: wiki Aubury's Rune Shop rev 520084 (mirror timestamp 2011-04-11), the stock table's Buy is 60% of its Sell (fire rune 17 and 10, chaos rune 140 and 84, death rune 310 and 186). 289 paid 55%
+param=shop_buy_multiplier,600
 param=shop_delta,10
 param=shop_title,Aubury's Rune Shop.
 moverestrict=indoors
@@ -237875,6 +238008,10 @@ model3=model_56834
 model4=model_56867
 unknown119=3
 cursorattack=cursor_attack
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10783
 [rand_ice_troll_melee_2]
@@ -237892,6 +238029,10 @@ model4=model_56867
 model5=model_56868
 unknown119=3
 cursorattack=cursor_attack
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10784
 [rand_ice_troll_melee_3]
@@ -237908,6 +238049,10 @@ model3=model_56834
 model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10785
 [rand_ice_troll_melee_4]
@@ -237925,6 +238070,10 @@ model4=model_56924
 model5=model_56868
 unknown119=3
 cursorattack=cursor_attack
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10786
 [rand_ice_troll_melee_5]
@@ -237941,6 +238090,10 @@ model3=model_56834
 model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10787
 [rand_ice_troll_melee_6]
@@ -237958,6 +238111,10 @@ model4=model_56867
 model5=model_56868
 unknown119=3
 cursorattack=cursor_attack
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10788
 [rand_ice_troll_melee_7]
@@ -237974,6 +238131,10 @@ model3=model_56834
 model4=model_56867
 unknown119=3
 cursorattack=cursor_attack
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10789
 [rand_ice_troll_melee_8]
@@ -237990,6 +238151,10 @@ model3=model_56834
 model4=model_56867
 unknown119=3
 cursorattack=cursor_attack
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10790
 [rand_ice_troll_melee_9]
@@ -238007,6 +238172,10 @@ model4=model_56924
 model5=model_56868
 unknown119=3
 cursorattack=cursor_attack
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10791
 [rand_ice_troll_ranged_1]
@@ -238023,6 +238192,9 @@ model3=model_56834
 model4=model_56925
 unknown119=3
 cursorattack=cursor_attack
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10792
 [rand_ice_troll_ranged_2]
@@ -238039,6 +238211,9 @@ model3=model_56834
 model4=model_56925
 unknown119=3
 cursorattack=cursor_attack
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10793
 [rand_ice_troll_ranged_3]
@@ -238055,6 +238230,9 @@ model3=model_56834
 model4=model_56925
 unknown119=3
 cursorattack=cursor_attack
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10794
 [rand_ice_troll_ranged_4]
@@ -238071,6 +238249,9 @@ model3=model_56834
 model4=model_56925
 unknown119=3
 cursorattack=cursor_attack
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10795
 [rand_ice_troll_ranged_5]
@@ -238087,6 +238268,9 @@ model3=model_56834
 model4=model_56925
 unknown119=3
 cursorattack=cursor_attack
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10796
 [rand_ice_troll_ranged_6]
@@ -238103,6 +238287,9 @@ model3=model_56834
 model4=model_56925
 unknown119=3
 cursorattack=cursor_attack
+// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
 
 // 10797
 [rand_heavy_guard_1]
@@ -246089,10 +246276,11 @@ attack=69
 strength=78
 defence=47
 magic=70
-param=attack_anim,giantspider_attack
-param=defend_anim,giantspider_block
-param=death_anim,giantspider_death
-param=magicattack_anim,giantspider_casting
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
+param=death_anim,seq_13785
+param=magicattack_anim,seq_13790
 param=spawn_anim,giantspider_teleport_reverse
 param=attack_sound,kilrag_attack
 param=defend_sound,kilrag_hit
