@@ -281,10 +281,17 @@ fn a_familiars_hits_pay_its_owner_xp_in_its_style() {
         let pid = client.pid;
         let defence = engine.harness_player(pid).unwrap().stats.xp[DEFENCE];
         let attack = engine.harness_player(client.pid).unwrap().stats.xp[ATTACK];
-        client.op_npc(2, guard);
+        // The Attack button, not the owner's own attack: the owner's melee would stand between
+        // the two in the gate, where the crab could not reach the guard.
+        client.op_npc_t(
+            guard,
+            com("lore_stats_side:attack_button"),
+            0xFFFF,
+            TypeId::NULL,
+        );
         assert!(until(engine, &mut client, 30, |e| attacking(e, crab)
             == Some(guard)));
-        // The unarmed owner fights on Accurate (Attack); Defence xp is the crab's alone.
+        // Defence xp is the crab's alone; the owner does not fight.
         let paid = until(engine, &mut client, 120, |e| {
             e.harness_player(pid).unwrap().stats.xp[DEFENCE] > defence
         });
