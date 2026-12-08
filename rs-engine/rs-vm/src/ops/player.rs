@@ -952,11 +952,26 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
             let loc_type = crate::util::loc_type::<E>(loc)?;
 
-            if let Some(ops) = &loc_type.op {
-                if ops.get(op as usize - 1).is_none_or(|o| o.is_none()) {
-                    return Ok(());
-                }
-            } else {
+            let has_op = |ty: &rs_pack::cache::loc::LocType| {
+                ty.op
+                    .as_ref()
+                    .and_then(|ops| ops.get(op as usize - 1))
+                    .is_some_and(Option::is_some)
+            };
+            #[allow(unused_mut)]
+            let mut operable = has_op(loc_type);
+            // A loc that turns into another by a variable has no ops of its
+            // own: the ops are the shown loc's, which the client offers and
+            // `OPLOC` checks the same way (handlers/oploc.rs).
+            #[cfg(since_530)]
+            if !operable
+                && let Some(shown) = player
+                    .shown_loc(loc.id)
+                    .and_then(|id| engine::<E>().locs().get_by_id(id))
+            {
+                operable = has_op(shown);
+            }
+            if !operable {
                 return Ok(());
             }
 
