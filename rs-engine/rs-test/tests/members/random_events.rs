@@ -479,7 +479,7 @@ fn the_mime_s_audience_faces_the_stage() {
 #[cfg(rev = "647")]
 #[test]
 fn a_converted_frog_token_opens_as_a_gift_too() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "frogkeeper");
         let token = obj(engine, "macro_frog_token");
         let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -563,7 +563,7 @@ fn offer(engine: &mut Engine, pid: u16, slot: u16, name: &str) {
 #[cfg(rev = "647")]
 #[test]
 fn a_gift_s_xp_item_is_a_lamp_that_the_genie_brings() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "wisher");
         open_gift(engine, &mut client);
         offer(engine, client.pid, 10, "macro_genilamp");
@@ -599,7 +599,7 @@ fn a_gift_s_xp_item_is_a_lamp_that_the_genie_brings() {
 #[cfg(rev = "647")]
 #[test]
 fn a_gift_offers_the_lamp_and_the_mystery_box_among_its_choices() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "browser");
         open_gift(engine, &mut client);
         let (mut lamp, mut mystery) = (false, false);
@@ -623,7 +623,7 @@ fn a_gift_offers_the_lamp_and_the_mystery_box_among_its_choices() {
 #[cfg(rev = "647")]
 #[test]
 fn a_gift_s_surprise_is_a_mystery_box_that_opens_to_a_reward() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "gambler");
         open_gift(engine, &mut client);
         offer(engine, client.pid, 25, "macro_quiz_mystery_box");
@@ -661,7 +661,7 @@ fn a_gift_s_surprise_is_a_mystery_box_that_opens_to_a_reward() {
 #[cfg(rev = "647")]
 #[test]
 fn a_gift_for_a_full_backpack_lies_on_the_ground() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "packrat");
         let logs = obj(engine, "logs");
         let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -705,7 +705,7 @@ fn a_gift_for_a_full_backpack_lies_on_the_ground() {
 #[cfg(rev = "647")]
 #[test]
 fn a_failed_event_can_send_a_player_atop_ice_mountain() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "ignorer");
         let oracle = (3013u16, 3501u16);
         assert!(
@@ -752,7 +752,7 @@ fn open_ground(squares: (u16, u16, u16, u16)) -> (u16, u8, u16) {
 #[cfg(rev = "647")]
 #[test]
 fn the_god_wars_dungeon_and_kuradal_s_dungeon_have_no_random_events() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "delver");
         for (name, squares) in [("godwars", (44, 45, 82, 83)), ("kuradal", (26, 27, 82, 83))] {
             let (x, y, z) = open_ground(squares);
@@ -774,7 +774,7 @@ fn the_god_wars_dungeon_and_kuradal_s_dungeon_have_no_random_events() {
 #[cfg(rev = "647")]
 #[test]
 fn logging_in_on_the_mime_s_stage_brings_no_second_event() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer_at(engine, "relogger", 31 * 64 + 24, 74 * 64 + 28);
         assert_eq!(mapsquare(engine, client.pid), (31, 74), "on the stage");
         assert_eq!(varp(engine, client.pid, "macro_event"), 7, "in the Mime");
@@ -943,7 +943,7 @@ fn to_the_cafe(engine: &mut Engine, client: &mut HarnessClient) -> talk::Convers
 #[cfg(rev = "647")]
 #[test]
 fn the_sandwich_lady_takes_a_player_to_her_cafe_and_the_food_she_offered_brings_a_gift() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "peckish");
         let arrival = to_the_cafe(engine, &mut client);
         assert!(
@@ -1009,7 +1009,7 @@ fn the_sandwich_lady_takes_a_player_to_her_cafe_and_the_food_she_offered_brings_
 #[cfg(rev = "647")]
 #[test]
 fn another_food_from_the_sandwich_lady_s_tray_sends_the_player_away_with_nothing() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "picky");
         to_the_cafe(engine, &mut client);
         let (_, wrong) = sandwich_slots(engine, client.pid);
@@ -1026,7 +1026,7 @@ fn another_food_from_the_sandwich_lady_s_tray_sends_the_player_away_with_nothing
 #[cfg(rev = "647")]
 #[test]
 fn the_drill_demon_orders_five_exercises_and_then_gives_a_gift() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "private");
         cheat(&mut client, DRILL_DEMON);
         let arrival = talk::converse(engine, &mut client, &[], 20);
@@ -1107,7 +1107,7 @@ fn the_drill_demon_orders_five_exercises_and_then_gives_a_gift() {
 #[cfg(rev = "647")]
 #[test]
 fn the_drill_demon_s_wrong_mat_earns_a_worm_and_does_not_count() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "worm");
         cheat(&mut client, DRILL_DEMON);
         talk::converse(engine, &mut client, &[], 20);
@@ -1145,7 +1145,7 @@ fn drill_to_the_end(engine: &mut Engine, client: &mut HarnessClient) -> Vec<Stri
 #[cfg(rev = "647")]
 #[test]
 fn a_log_out_in_the_drill_demon_s_yard_starts_the_drill_again() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         // A relog, or a world restart, in the yard: the saved tile is there,
         // and %macro_event, which is not saved, is 0.
         engine.harness_reset();
@@ -1255,7 +1255,7 @@ fn kill_and_take(engine: &mut Engine, client: &mut HarnessClient, nid: u16) -> t
 #[cfg(rev = "647")]
 #[test]
 fn the_freaky_forester_wants_the_pheasant_he_names_and_gives_a_gift() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "hunter");
         cheat(&mut client, FREAKY_FORESTER);
         let arrival = talk::converse(engine, &mut client, &[], 20);
@@ -1340,7 +1340,7 @@ fn the_freaky_forester_wants_the_pheasant_he_names_and_gives_a_gift() {
 #[cfg(rev = "647")]
 #[test]
 fn the_freaky_forester_sends_away_a_player_with_the_wrong_pheasant() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "poacher");
         cheat(&mut client, FREAKY_FORESTER);
         talk::converse(engine, &mut client, &[], 20);
@@ -1564,7 +1564,7 @@ fn feed_bob(engine: &mut Engine, client: &mut HarnessClient) -> talk::Conversati
 #[cfg(rev = "647")]
 #[test]
 fn evil_bob_takes_a_player_to_his_island_and_sleeps_on_the_right_fish() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "slave");
         let (arrival, told) = evil_bob_arrive(engine, &mut client);
         assert_eq!(
@@ -1660,7 +1660,7 @@ fn evil_bob_takes_a_player_to_his_island_and_sleeps_on_the_right_fish() {
 #[cfg(rev = "647")]
 #[test]
 fn evil_bob_wants_one_more_fish_for_each_wrong_one() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "fisher");
         evil_bob_arrive(engine, &mut client);
         let (statue, _) = evil_bob_state(engine, client.pid);
@@ -1742,7 +1742,7 @@ fn tag(engine: &mut Engine, client: &mut HarnessClient, post: usize) -> Vec<Stri
 #[cfg(rev = "647")]
 #[test]
 fn pinball_takes_ten_tags_of_the_glowing_post_then_lets_the_player_out_with_a_gift() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "wizard");
         cheat(&mut client, PINBALL);
         let arrival = talk::converse(engine, &mut client, &[], 20);
@@ -1826,7 +1826,7 @@ fn pinball_takes_ten_tags_of_the_glowing_post_then_lets_the_player_out_with_a_gi
 #[cfg(rev = "647")]
 #[test]
 fn pinball_resets_the_score_on_a_post_without_rings_and_keeps_the_player_in() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "tilter");
         cheat(&mut client, PINBALL);
         talk::converse(engine, &mut client, &[], 20);
@@ -1852,7 +1852,7 @@ fn pinball_resets_the_score_on_a_post_without_rings_and_keeps_the_player_in() {
 #[cfg(rev = "647")]
 #[test]
 fn pinball_keeps_the_game_over_a_log_out() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         // Varp 727 is saved, as 2011 kept the game (jbvD7_HZBbQ @ 2:55-2:58).
         let id = engine
             .cache
@@ -1891,7 +1891,7 @@ fn pinball_keeps_the_game_over_a_log_out() {
 #[cfg(rev = "647")]
 #[test]
 fn a_saved_pinball_game_ends_if_the_player_is_not_in_the_arena() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "wanderer");
         cheat(&mut client, PINBALL);
         talk::converse(engine, &mut client, &[], 20);
@@ -2015,7 +2015,7 @@ fn pop_and_return(engine: &mut Engine, client: &mut HarnessClient, nid: u16) -> 
 #[cfg(rev = "647")]
 #[test]
 fn prison_pete_lets_a_player_out_after_three_right_keys_with_a_gift() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "inmate");
         cheat(&mut client, PRISON);
         let arrival = ticks(engine, &mut client, 10);
@@ -2095,7 +2095,7 @@ fn prison_pete_lets_a_player_out_after_three_right_keys_with_a_gift() {
 #[cfg(rev = "647")]
 #[test]
 fn prison_pete_starts_again_after_a_wrong_key() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "convict");
         cheat(&mut client, PRISON);
         ticks(engine, &mut client, 10);
@@ -2123,7 +2123,7 @@ fn prison_pete_starts_again_after_a_wrong_key() {
 #[cfg(rev = "647")]
 #[test]
 fn a_log_out_in_prison_pete_s_cell_keeps_the_player_in_it() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         // A relog, or a world restart, in the cell: the saved tile is there,
         // and %macro_event, which is not saved, is 0.
         engine.harness_reset();
@@ -2158,7 +2158,7 @@ fn a_log_out_in_prison_pete_s_cell_keeps_the_player_in_it() {
 #[cfg(rev = "647")]
 #[test]
 fn prison_pete_s_prison_weakens_a_player_back_after_more_than_fifteen_minutes_out() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "absconder");
         cheat(&mut client, PRISON);
         ticks(engine, &mut client, 10);
