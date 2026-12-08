@@ -20,6 +20,11 @@ def_coord $coord = enum(int, coord, essence_mine_teleports, random(enum_getoutpu
 // select random coord at a radius of 1
 $coord = map_findsquare($coord, 0, 1, ^map_findsquare_lineofsight);
 p_telejump($coord);
+// 2011's Task System: Sedridor's teleport completes "What Is This Place?" (task 97, "Have Sedridor
+// teleport you to the Rune Essence Mine.", cache 786's struct_1243).
+if ($tele_back_coord = ^essence_mine_to_sedridor) {
+    ~task_lumbridge_complete(97);
+}
 
 // portal: 289's loc, which 2011 replaced with four npcs (essence_mine.npc)
 [opnpc1,_blankrunestone_exit_portal]

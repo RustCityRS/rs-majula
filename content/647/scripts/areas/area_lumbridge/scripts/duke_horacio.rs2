@@ -1,5 +1,8 @@
 [opnpc1,duke_of_lumbridge]
 ~chatnpc("<p,neutral>Greetings. Welcome to my castle.");
+// 2011's Task System: speaking to the Duke completes "Hail to the Duke, Baby" (task 66, "Speak to
+// Horacio, the Duke of Lumbridge.", cache 786's struct_1197).
+~task_lumbridge_complete(66);
 
 // Dragon Slayer: 2011 offers the shield first once the Guildmaster has told of it (289: Oziach),
 // and again after the quest. 289 offered it only without a shield held or worn; the 2011 wiki
@@ -95,7 +98,4 @@ inv_add(inv, antidragonbreathshield, 1);
 ~chatnpc("<p,angry>If you kill it, for Saradomin's sake make sure it's really dead!");
 // 2011's Task System: the shield completes "Always Be Prepared" (task 107, done at varbit 4996;
 // the recording's chat at 228.0s, after the Duke's last line).
-if (%varplayerbit_4996 = 0) {
-    %varplayerbit_4996 = 1;
-    ~task_complete(107);
-}
+~task_lumbridge_complete(107);

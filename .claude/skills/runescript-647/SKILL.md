@@ -12,7 +12,7 @@ description: Port RuneScript scripts and configs from content/289 to content/647
 | `content/647/scripts/<feature>/` | existing server layout, including `scripts/`, `configs/` and `interfaces/` |
 | `content/647/scripts/<feature>/client/` | client scripts (`.cs2`) |
 | `content/647/scripts/<feature>/global/` | shared procedures (`.gs2`) |
-| `content/647/scripts/configs/_unpack/all.*` | cache 786 configs; add server-only keys to these sections |
+| `content/647/scripts/_unpack/all.*` | cache 786 configs; add server-only keys to these sections |
 | `content/647/pack/*.pack` | `id=name` registries |
 | `content/647/maps/` | `l<mx>_<mz>.jm2` (locs: `level x z: id shape angle`), `n...` (npc spawns), `m...` (terrain) |
 
@@ -37,7 +37,7 @@ description: Port RuneScript scripts and configs from content/289 to content/647
 ## Look up the cache
 
 ```sh
-S=.claude/skills/runescript-647/scripts U=content/647/scripts/configs/_unpack
+S=.claude/skills/runescript-647/scripts U=content/647/scripts/_unpack
 python $S/config_sections.py $U/all.npc <name|id> ... [--keys name,op,param]
 python $S/multivar_users.py $U <varbit or varp name> ...
 ```
@@ -51,7 +51,7 @@ Both scripts are in this skill's `scripts/` folder.
 - **No new varp or varbit ids.** Every var is one of cache 786's, its keys on its section in
   `_unpack/all.varp`. Take 289's id when 786 leaves it free (no clientscript, interface, quest,
   multiloc or varbit reads it another way), else an empty `varplayer_N`. The pack fails on a
-  `.varp` or `.varbit` outside `_unpack`.
+  `.varp` or `.varpbit` outside `_unpack`.
 - **Read what the cache expects of a var** (quest config, clientscripts, multilocs) before choosing
   its values. Unstable Foundations, for example, completes at exactly 1000.
 - **Never transmit a varp the client doesn't define.** It breaks login.
