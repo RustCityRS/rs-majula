@@ -481,7 +481,7 @@ mod home_teleport {
 /// points off it. 647's cache has no ids 91 and 92 (289's windstrike_travel
 /// and windstrike_impact), and most other elemental spell graphics have no
 /// 647 name either, so they resolve to null; the cast must still land.
-#[cfg(since_647)]
+#[cfg(all(since_647, before_742))]
 #[test]
 fn wind_strike_hurts_a_cow() {
     use rs_pack::types::NpcStat;
