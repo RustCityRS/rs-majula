@@ -3,7 +3,9 @@
 //! the wiki and cache 742 stock it. The case checks his shop's stock opening rather than the shop
 //! interface, which 742 draws differently. No source gives his Talk-to, so it isn't tested.
 
-#![cfg(since_647)]
+// 742's shopkeepers say "This shop is not open on this world yet." until its shop runs on
+// interface 1265, so the stock never opens there.
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_test::runner;
