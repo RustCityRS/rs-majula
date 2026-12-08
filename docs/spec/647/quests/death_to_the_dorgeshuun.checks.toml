@@ -1,0 +1,159 @@
+[[checks]]
+fact = "reward-qp"
+claim_hash = "ffd0acb5c1"
+result = "ok"
+detail = "wiki revid 527921 (2011-05-15, before build 2011-05-23) line 102: '*1 Quest point'. cache all.quest line 94 (quest death_to_the_dorgeshuun): 'questpoints=1'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "req-members"
+claim_hash = "c720f26ce2"
+result = "ok"
+detail = "wiki revid 527921 (2011-05-15) line 7 '| members = Yes' and line 30 '|members=Yes'. The cache block has no members field, so the wiki alone settles it."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "863c8c5ada"
+result = "wrong"
+detail = "wiki revid 527921 (2011-05-15) lines 31-35 is the full requirements field: Questreq 'Death to the Dorgeshuun', Skillreq Thieving 23, Skillreq Agility 23 followed by 'May be boosted.', Skillreq Firemaking 49 followed by 'recommended for bullseye lantern'. The claim gives only the two notes and omits the quest and skill levels. The notes also attach to specific skills, not to the requirements as a whole."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-items"
+claim_hash = "38257318e5"
+result = "ok"
+detail = "wiki revid 527921 (2011-05-15) lines 37-43 match in order: 2 full sets of H.A.M. robes (lose one, keep the other); Light source (such as a bullseye lantern); Tinderbox; Armour and weapon; Any pickaxe; (optional) lockpick; Spiny Helmet (recommended)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-kills"
+claim_hash = "547bcc0e96"
+result = "ok"
+detail = "wiki revid 527921 (2011-05-15) line 44: 'Sigmund (level 50) with melee or magic'; line 45: 'Senior guard x3 (level 22)'. Line 97 also says three level 22 Senior Guards."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-start"
+claim_hash = "66401bfc9b"
+result = "ok"
+detail = "wiki revid 527921 (2011-05-15) line 26: '|start=Mistag, in the caves beneath Lumbridge Castle.' (links stripped)."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "abbcb4c853"
+result = "wrong"
+detail = "wiki revid 527921 (2011-05-15) lines 22-46 and 51-97 match the claim's description, released, start, difficulty, length, members, items, kills and walkthrough steps (links stripped). The requirements field does not match: the source (lines 31-35) lists Questreq 'Death to the Dorgeshuun', Skillreq Thieving 23, Agility 23 ('May be boosted.') and Firemaking 49 ('recommended for bullseye lantern'). The claim reduces this to 'May be boosted. recommended for bullseye lantern'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward"
+claim_hash = "f66bfd2161"
+result = "ok"
+detail = "wiki revid 527921 (2011-05-15) line 103: '*2000 {{Skill clickpic|Thieving}} Experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-2"
+claim_hash = "04fb5ab2ce"
+result = "ok"
+detail = "wiki revid 527921 (2011-05-15) line 104: '*2000 {{Skill clickpic|Ranged}} Experience'."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-3"
+claim_hash = "ab3516e2ec"
+result = "ok"
+detail = "wiki revid 527921 (2011-05-15) line 105: '*Access to the HAM storerooms, where you can loot better items.'"
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-4"
+claim_hash = "7a6420ffd4"
+result = "ok"
+detail = "wiki-quest revid 527921 (2011-05-15), line 106: '*Access to Dorgesh-Kaan, the Dorgeshuun city.' Matches the claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-5"
+claim_hash = "ac01180944"
+result = "ok"
+detail = "wiki-quest revid 527921 (2011-05-15), line 107: '*Access to Dorgesh-Kaan South Dungeon and a route to Kalphite Lair from there.' Matches the claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-6"
+claim_hash = "840cd03805"
+result = "ok"
+detail = "wiki-quest revid 527921 (2011-05-15), line 108: '*Access to the water wheel tunnel (Dartog will appear there, and you'll be able to travel between the Lumbridge Castle cellar, the Dorgeshuun Mines and the water wheel tunnel at will).' Matches the claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-7"
+claim_hash = "196709bc8a"
+result = "ok"
+detail = "wiki-quest revid 527921 (2011-05-15), line 109: '*Ability to use Dorgeshuun crossbow and dagger special attacks.' Matches the claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "reward-8"
+claim_hash = "67a50af58a"
+result = "ok"
+detail = "wiki-quest revid 527921 (2011-05-15), line 110: '*Lit torch (the area will be dark, though)' Matches the claim. Revid date is before build date 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "required-for"
+claim_hash = "a3da9f863c"
+result = "ok"
+detail = "wiki-quest revid 527921 (2011-05-15), line 119: '*[[Another Slice of H.A.M.|Another Slice of H.A.M.' Matches the claim, which is the same link markup. Revid date is before build date 2011-05-23."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "ec48a5bd0b"
+result = "ok"
+detail = "wiki-quest revid 527921 (2011-05-15, before build 2011-05-23) lines 31-35 of the full text: '|requirements=' then {{Questreq|Death to the Dorgeshuun}}, {{Skillreq|Thieving|23}}, {{Skillreq|Agility|23}} May be boosted., {{Skillreq|Firemaking|49}} recommended for [[bullseye lantern]]. wiki-questreq revid 592591 (2011-04-30, before build) switch case 'Death to the Dorgeshuun' lines 159-161: The Lost Tribe; ** Goblin Diplomacy; ** Rune Mysteries. Quest list, 23 Thieving, 23 Agility (May be boosted), and 49 Firemaking (bullseye lantern) all match."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "636af9eb6c"
+result = "ok"
+detail = "wiki-quest revid 527921 (2011-05-15, before build 2011-05-23), full text lines 22-97 (Quest details block and walkthrough steps). Every step and every Quest details field matches the claim in wording and order. The only differences are wiki markup removed: [[links]] unwrapped, [[File:]] thumbnails dropped, and the line {{Questreq|Death to the Dorgeshuun}} at line 32 (under requirements=) not carried into the claim. The skill lines it does carry match. No content conflicts found."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "step-walkthrough"
+claim_hash = "6c27949bbd"
+result = "ok"
+detail = "wiki-quest revid 527921 (date 2011-05-15, before build 2011-05-23, not source-late). Read the full text file. The walkthrough in wiki lines 51-97 matches the claim word for word once wiki link markup and the image/thumb lines are removed: steps 51-53 (Kazgar, Mistag, H.A.M. robes), 54-58 (Zanik, Lumbridge tour, teleport note), 60-69 (NPC list, Zanik outside, level 2 goblin, Father Aereck, Xenia, Bob, shopkeeper, Explorer Jack), 72-75, 76-79 (Johanhus Ulsbrecht, trapdoor, 23 Thieving), 80-85 (guard sequence, 23 Agility crack), 86-87 (Jimmy the Chisel, Zanik's body), 90-91 (tunnel, Juna, 20 tears, drilling machine at the water wheel), 94-96 (farm, dwarf, full HAM, crate), 97 (Sigmund level 50, three level 22 senior guards, ring of life, Mistag, quest complete). No differing wording found."
+checked = "2026-12-04"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "wiki-requirements"
+claim_hash = "52b11702cf"
+result = "ok"
+detail = "wiki-quest revid 527921 (2011-05-15): line 33 {{Skillreq|Thieving|23}} = 23 Thieving; line 34 {{Skillreq|Agility|23}} May be boosted. = 23 Agility May be boosted.; line 35 {{Skillreq|Firemaking|49}} recommended for [[bullseye lantern]] = 49 Firemaking recommended for bullseye lantern; line 32 {{Questreq|Death to the Dorgeshuun}} expands via wiki-questreq revid 592591 (2011-04-30) lines 159-161: The Lost Tribe, with sub-bullets Goblin Diplomacy and Rune Mysteries as its requirements. All four parts match the claim and both revids are before the 2011-05-23 build date."
+checked = "2026-12-04"
+by = "haiku-5.5"
