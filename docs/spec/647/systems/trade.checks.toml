@@ -16,82 +16,10 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "if-tradeconfirm-trade2accept-op1"
-claim_hash = "65c7dc8f02"
-result = "ok"
-detail = "wayback controls_trading 2011-01-03, line 102 has the claim wording for the trade window. Line 104 places the green 'Accept' button on the final confirmation screen: 'when you are sure you are happy with the trade, press the green 'Accept' button.' The confirm-screen accept is supported by line 104."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "if-tradeconfirm-trade2decline-op1"
-claim_hash = "8a9bfead2e"
-result = "unsupported"
-detail = "wayback controls_trading 2011-01-03, line 102 gives the red 'Decline' button only for the first trade window ('If you aren't happy for any reason, press the red 'Decline' button to cancel the trade.'). Line 104 covers only the confirmation screen's green 'Accept'. wiki Trading revid 558882 (cited 2011-05-05), line 41, says the second window 'can be declined without any problems' but names no red button. The confirm-window red Decline button is not in the lines shown."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "mes-trade-50"
 claim_hash = "e7662c6ef3"
 result = "ok"
 detail = "wiki Trading revid 558882 (cited 2011-05-05, before build 2011-05-23), line 9: 'The message ''Sending trade offer...'' will appear in the chat box, and ''[player name] wishes to trade with you'' will appear in the other player's chat box.' The dump has no timestamp, so the date is taken from the citation."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-ee8fecc4"
-claim_hash = "ee8fecc477"
-result = "ok"
-detail = "wayback 2011-01-03 (20110103223126) controls_trading, line 53: 'For example, if Player A has a trade margin of 6,000 coins and earned 1,500 coins from a trade, they could then complete another trade that lost them 6,000 coins.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-f836cc8b"
-claim_hash = "f836cc8b96"
-result = "ok"
-detail = "wayback 2011-01-03 (20110103223126) controls_trading, line 51: 'Your trade limit can increase up to a maximum of 40,000 coins on free worlds or 240,000 coins on members' worlds.' Exact match. Also consistent with line 93 (free-world cap) and the table at lines 88-92 (240,000 at 270 QP)."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-3ff38743"
-claim_hash = "3ff387433c"
-result = "ok"
-detail = "wayback 2011-01-03 (20110103223126) controls_trading, line 53: 'If they did so, they might immediately trade again to gain 2,000 coins.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-d23aa0c1"
-claim_hash = "d23aa0c114"
-result = "ok"
-detail = "wayback 2011-01-03 (20110103223126) controls_trading, line 53: 'In this example, Player A has gained 500 coins overall and can trade again to earn another 5,500 coins.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-e7c35b32"
-claim_hash = "e7c35b32a6"
-result = "ok"
-detail = "wayback 2011-01-03 (20110103223126) controls_trading, line 94: 'You will notice that this is a sliding scale, so your ability to trade increases with every quest point you earn between 10 and 270. You will be told what your trade margin is when a trade starts.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-b6d9e318"
-claim_hash = "b6d9e31839"
-result = "ok"
-detail = "wayback 2011-01-03 (20110103223126) controls_trading, line 101: 'If you wish to add multiple items (e.g. a stack of coins) right-click the object to see the 'Offer 5', 'Offer 10', 'Offer x' and 'Offer all' options.' Claim matches this text; the claim's opening fragment is the parenthetical from this sentence."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-b2cea146"
-claim_hash = "b2cea146ae"
-result = "ok"
-detail = "wiki Trading revid 558882, 2011-05-05, line 45: 'Grand Exchange is the most populated place to trade with other players, even if face-to-face trading has become less frequent after the introduction of a new system in 2007.' Exact match. Revid date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -184,22 +112,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rule-b793cb52"
-claim_hash = "b793cb5207"
-result = "ok"
-detail = "kb-controls-trading, Wayback capture 2011-01-03 (20110103223126), Controls - Trading page. Lines 47-50: 'You are able to earn or lose a limited amount of wealth from trading in a fifteen minute period. This starts at 5,000 coins' worth for all players. This can be raised if:' / 'You have completed a number of quests' / 'Both you and your trade partner have been on each other's friends' list for a month or more' / 'If both you and your trade partner have been listed on each other's friends' lists for a month or more, your trade limit will be x2; for two months or more, your trade limit will be x3; for four months or more your trade limit will be x4.' Capture date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-0c2af301"
-claim_hash = "0c2af3018b"
-result = "ok"
-detail = "kb-controls-trading, Wayback capture 2011-01-03 (20110103223126), Controls - Trading page, line 50: 'BOTH players must have been on each other's friends' lists for this period to receive the maximum trade multiplier. For example, if Player X has been on Player Y's friends' list for two months, while Player Y has been on Player X's friends' list for one month, they will be considered as friends for just one month. They will receive a x2 multiplier to their trade limit.' Capture date is before the 2011-05-23 build."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-bfec3670"
 claim_hash = "bfec367025"
 result = "ok"
@@ -208,9 +120,82 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "mes-trade-45"
-claim_hash = "7fd137432d"
+fact = "rule-ee8fecc4"
+claim_hash = "ee8fecc477"
 result = "ok"
-detail = "wiki Trading, revid 558882, dated 2011-05-05 (before the 2011-05-23 build), raw wikitext lines 9-11: 'After the acceptance a trade windows will open.' / 'However, if one of the traders has a certain interface up, such as [[bank]], [[equipment stats]] or trading interface with another player, ''The other player is busy at the moment'' message will show up in the chat.' The quoted message text in the note matches line 11."
+detail = "Wayback controls_trading 2011-01-03, line 53: example of trade margin 6,000 coins, earned 1,500, then a trade that lost 6,000. Numbers checked: 6,000, 1,500, 6,000: all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-f836cc8b"
+claim_hash = "f836cc8b96"
+result = "ok"
+detail = "Wayback controls_trading 2011-01-03, line 51: 'Your trade limit can increase up to a maximum of 40,000 coins on free worlds or 240,000 coins on members' worlds.' Numbers checked: 40,000 and 240,000: both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-3ff38743"
+claim_hash = "3ff387433c"
+result = "ok"
+detail = "Wayback controls_trading 2011-01-03, line 53: 'If they did so, they might immediately trade again to gain 2,000 coins.' Numbers checked: 2,000: matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-d23aa0c1"
+claim_hash = "d23aa0c114"
+result = "ok"
+detail = "Wayback controls_trading 2011-01-03, line 53: 'In this example, Player A has gained 500 coins overall and can trade again to earn another 5,500 coins.' Numbers checked: 500, 5,500: both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-e7c35b32"
+claim_hash = "e7c35b32a6"
+result = "ok"
+detail = "Wayback controls_trading 2011-01-03, line 94: 'You will notice that this is a sliding scale, so your ability to trade increases with every quest point you earn between 10 and 270.' Numbers checked: 10, 270: both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-b6d9e318"
+claim_hash = "b6d9e31839"
+result = "ok"
+detail = "Wayback controls_trading 2011-01-03, line 101: right-click the stack to see the 'Offer 5', 'Offer 10', 'Offer x' and 'Offer all' options. Numbers checked: 5, 10: both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-b2cea146"
+claim_hash = "b2cea146ae"
+result = "ok"
+detail = "Wiki Trading, revid 558882, dated 2011-05-05 (before build 2011-05-23), raw wikitext line 45: 'Grand Exchange is the most populated place to trade with other players, even if face-to-face trading has become less frequent after the introduction of a new system in 2007.' Numbers checked: 2007: matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+
+[[checks]]
+fact = "mes-trade-45"
+claim_hash = "70220cfe50"
+result = "ok"
+detail = "wiki Trading, revid 558882, 2011-05-05 (before build 2011-05-23), wikitext line 11: 'However, if one of the traders has a certain interface up, such as [[bank]], [[equipment stats]] or trading interface with another player, ''The other player is busy at the moment'' message will show up in the chat.' Matches the claim. No numbers in claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-6e84710b"
+claim_hash = "6e84710b5f"
+result = "ok"
+detail = "kb-controls-trading, wayback 2011-01-03 (20110103223126), line 93: 'Your ability to trade is capped at 34 Quest Points, up to a limit of 40,000 coins every 15 minutes (attainable if both you and your trade partner have been friends for three months).' Numbers checked: 34 (Quest Points), 40,000 (coins), 15 (minutes), three (months). All match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-0c2af301"
+claim_hash = "0c2af3018b"
+result = "ok"
+detail = "kb-controls-trading, wayback 2011-01-03 (20110103223126), line 50: 'For example, if Player X has been on Player Y's friends' list for two months, while Player Y has been on Player X's friends' list for one month, they will be considered as friends for just one month. They will receive a x2 multiplier to their trade limit.' Numbers checked: two months, one month, one month, x2. All match."
 checked = "2026-12-07"
 by = "haiku-5.5"

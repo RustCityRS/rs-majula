@@ -8,30 +8,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rule-74993a4c"
-claim_hash = "74993a4c75"
-result = "ok"
-detail = "wiki Emotes revid 530771 (2011-05-11), line 3: 'Some emotes are P2P only, and some others are gained from P2P but can also be used in F2P servers.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-8954d0ad"
-claim_hash = "8954d0ade6"
-result = "ok"
-detail = "wiki Emotes revid 530771 (2011-05-11), line 392: 'During and after the Cold War quest, there are 8 penguin emotes which can be used while in a Penguin suit.' Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-39d322a0"
-claim_hash = "39d322a04d"
-result = "ok"
-detail = "wiki Emotes revid 530771 (2011-05-11), line 569: 'The Skillcape emote is unlocked when a player first wears a Cape of Achievement, gained by purchasing one after gaining level 99 in a skill, or completing all the quests to obtain the Quest point cape.' Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-16427ddb"
 claim_hash = "16427ddb97"
 result = "ok"
@@ -144,17 +120,33 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rule-d121c6d0"
-claim_hash = "d121c6d0a4"
-result = "ok"
-detail = "wiki Emotes revid 530771 (2011-05-11, before build 2011-05-23), line 163: '==Holiday Unlockable Emotes==' and line 164: 'These emotes are related to holiday events. Players who have not unlocked emotes from the previous year can unlock them in the current year during the respective holiday event.' Both the heading and the first sentence appear verbatim, as consecutive lines, so the claim matches."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-9bec4b8b"
 claim_hash = "9bec4b8b63"
 result = "ok"
 detail = "wiki Emotes revid 530771 (2011-05-11, before build 2011-05-23), line 451: 'During the Agility performance in Balthazar Beauregard's Big Top Bonanza, players can use some new emotes. However, these can only be used on the rope.' Exact match of the claim text."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-74993a4c"
+claim_hash = "74993a4c75"
+result = "ok"
+detail = "wiki Emotes revid 530771 (2011-05-11), line 3: 'Some emotes are P2P only, and some others are gained from P2P but can also be used in F2P servers.' Matches the claim exactly. No numbers in the claim."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-8954d0ad"
+claim_hash = "8954d0ade6"
+result = "ok"
+detail = "wiki Emotes revid 530771 (2011-05-11), line 392 under '==Penguin Emotes==': 'During and after the Cold War quest, there are 8 penguin emotes which can be used while in a Penguin suit.' Matches exactly. Numbers: 8 in claim, 8 in source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-39d322a0"
+claim_hash = "39d322a04d"
+result = "ok"
+detail = "wiki Emotes revid 530771 (2011-05-11), line 569: 'The Skillcape emote is unlocked when a player first wears a Cape of Achievement, gained by purchasing one after gaining level 99 in a skill, or completing all the quests to obtain the Quest point cape.' Matches the claim. Numbers: 99 in claim, 99 in source."
 checked = "2026-12-07"
 by = "haiku-5.5"

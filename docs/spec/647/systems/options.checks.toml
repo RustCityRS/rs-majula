@@ -16,62 +16,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rule-e8ee0abc"
-claim_hash = "e8ee0abc89"
-result = "ok"
-detail = "wiki Options revid 546065 (2011-04-18), line 39: '* Max screen size: Any/1024x768/800x600'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-4da03594"
-claim_hash = "4da035946b"
-result = "ok"
-detail = "wiki Options revid 546065 (2011-04-18), line 36: '* Anti-aliasing: 4x/2x/None'. Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-83096120"
-claim_hash = "8309612004"
-result = "ok"
-detail = "wayback controls_display_options 2011-01-04 (20110104001334), line 65: 'This defaults to none but you can select 2x or 4x anti-aliasing if you want.' Claim wraps 'none' in quote marks (shown as mojibake); the source has no quote marks. Wording otherwise identical. Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-af63a023"
-claim_hash = "af63a0231b"
-result = "ok"
-detail = "wiki Options revid 546065 (2011-04-18), line 20: 'The first 4 options are presets of the graphical display options. The custom option allows further manually to fill in the desired selections.' Revid date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-c54129ec"
-claim_hash = "c54129ece3"
-result = "ok"
-detail = "wayback controls_options 2011-01-03 (20110103024620), line 79: 'Running reduces your character's energy level, though, and your character can only run as long as the energy level is more than 0%.' Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-0d90b1c4"
-claim_hash = "0d90b1c432"
-result = "ok"
-detail = "wayback controls_display_options 2011-01-04 (20110104001334), line 48 heading 'Idle Animations' and line 49: 'If set to 'Many', this will switch off the idle animations for players when there are over 200 players within the minimap area.' Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-47bdfd01"
-claim_hash = "47bdfd0124"
-result = "ok"
-detail = "wayback controls_display_options 2011-01-04 (20110104001334), line 49: 'When set to 'Few', it switches off idle animations when there are more than 50 players within the minimap area.' Source date is before build 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-9d90bfc9"
 claim_hash = "9d90bfc9e7"
 result = "ok"
@@ -175,10 +119,67 @@ detail = "kb-controls-display-options, wayback 2011-01-04 00:13:34 (201101040013
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "rule-e8ee0abc"
+claim_hash = "e8ee0abc89"
+result = "ok"
+detail = "wiki Options revid 546065 (2011-04-18, before build 2011-05-23), wiki-546065.txt line 39: '* Max screen size: Any/1024x768/800x600'. Numbers 1024, 768, 800, 600 all found in the same line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-4da03594"
+claim_hash = "4da035946b"
+result = "ok"
+detail = "wiki Options revid 546065 (2011-04-18, before build 2011-05-23), line 36: '* Anti-aliasing: 4x/2x/None'. Numbers 4 and 2 found in the same line."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-83096120"
+claim_hash = "8309612004"
+result = "ok"
+detail = "wayback RuneScape Game Guide controls_display_options, snapshot 2011-01-04 (20110104001334), line 65: 'This defaults to none but you can select 2x or 4x anti-aliasing if you want.' Numbers 2x and 4x found. The claim's quote marks are mojibake around 'none'; the source has plain 'none'."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-af63a023"
+claim_hash = "af63a0231b"
+result = "ok"
+detail = "wiki Options revid 546065 (2011-04-18, before build 2011-05-23), line 20: 'The first 4 options are presets of the graphical display options. The custom option allows further manually to fill in the desired selections.' Number 4 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-c54129ec"
+claim_hash = "c54129ece3"
+result = "ok"
+detail = "wayback RuneScape Game Guide controls_options, snapshot 2011-01-03 (20110103024620), line 79: 'Running reduces your character's energy level, though, and your character can only run as long as the energy level is more than 0%.' Number 0% found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-0d90b1c4"
+claim_hash = "0d90b1c432"
+result = "ok"
+detail = "wayback RuneScape Game Guide controls_display_options, snapshot 2011-01-04 (20110104001334), line 49: 'If set to Many, this will switch off the idle animations for players when there are over 200 players within the minimap area.' Number 200 found. Section heading 'Idle Animations' is in the source as well."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-47bdfd01"
+claim_hash = "47bdfd0124"
+result = "ok"
+detail = "wayback RuneScape Game Guide controls_display_options, snapshot 2011-01-04 (20110104001334), line 49: 'When set to Few, it switches off idle animations when there are more than 50 players within the minimap area.' Number 50 found."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "rule-511ceb39"
 claim_hash = "511ceb39c1"
 result = "ok"
-detail = "Wayback capture 2011-01-03 02:46:20 of kbase/guid/controls_options (page text lines 92 and 93). Line 92: 'Songs that are appropriate to your location will start when you enter a certain area.' Line 93: 'Those adventurers who especially enjoy exploring may find that they manage to unlock 500 music tracks.' Capture predates build 2011-05-23."
+detail = "kb-controls-options, Wayback snapshot 2011-01-03 (timestamp 20110103024620), before build date 2011-05-23. Line 92: 'Songs that are appropriate to your location will start when you enter a certain area.' Line 93: 'Those adventurers who especially enjoy exploring may find that they manage to unlock 500 music tracks.' Numbers in claim: 500 (source: 500). Source lines settle the claim; full text not opened."
 checked = "2026-12-07"
 by = "haiku-5.5"

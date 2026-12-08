@@ -40,54 +40,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "if-lobbyscreen_pane_friendslist-pm_button-op3"
-claim_hash = "be4d06eb0f"
-result = "ok"
-detail = "wiki Friends List revid 533391 (2011-05-18), line 33: 'Such accounts, until such time their user chooses one, has no name to display on the Friends' List.' Matches the claim word for word."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-4dbb3efd"
-claim_hash = "4dbb3efddf"
-result = "ok"
-detail = "wiki Friends List revid 533391 (2011-05-18), line 10: 'Before 25 May 2010 free players could only have 100 friends.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-e796eb6d"
-claim_hash = "e796eb6d7d"
-result = "ok"
-detail = "wiki Friends List revid 533391 (2011-05-18), line 23: 'An update on 12 November 2009, the divider between both usernames/friends and the status is movable.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-aef4d6ee"
-claim_hash = "aef4d6ee7d"
-result = "ok"
-detail = "wiki Friends List revid 533391 (2011-05-18), line 31: 'An update on 8 July 2009 made it impossible to add friends to your friend list that don't exist.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-cdac8b57"
-claim_hash = "cdac8b5746"
-result = "ok"
-detail = "wiki Friends List revid 533391 (2011-05-18), line 10: 'The friends list can hold up to 200 names for both free and member players.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-976b8ef0"
-claim_hash = "976b8ef02f"
-result = "ok"
-detail = "wiki Friends List revid 533391 (2011-05-18), line 33: inactive-account friends show usernames such as [#123456789] on their Friends' List."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-edcd80fe"
 claim_hash = "edcd80fe56"
 result = "ok"
@@ -142,3 +94,60 @@ result = "ok"
 detail = "kb-controls-friends, Wayback snapshot 2011-01-03 (20110103214431), Game Guide > Controls - Friends, 'The Ignore List' section, line 49: \"You can also add players to your ignore list by right-clicking their name in the chat window and selecting the appropriate option.\" Matches the claim exactly. Snapshot date is before build date 2011-05-23."
 checked = "2026-12-07"
 by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-4dbb3efd"
+claim_hash = "4dbb3efddf"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), full text line 10: 'Before 25 May 2010 free players could only have 100 friends.' Exact match. Numbers 25, 2010, 100 all found in the source. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-e796eb6d"
+claim_hash = "e796eb6d7d"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), full text line 23: 'An update on 12 November 2009, the divider between both usernames/friends and the status is movable.' Exact match. Numbers 12, 2009 found. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-aef4d6ee"
+claim_hash = "aef4d6ee7d"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), full text line 31: 'An update on 8 July 2009 made it impossible to add friends to your friend list that don't exist.' Exact match. Numbers 8, 2009 found. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-cdac8b57"
+claim_hash = "cdac8b5746"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), full text line 10: 'The friends list can hold up to 200 names for both free and member players.' Exact match. Number 200 found. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-976b8ef0"
+claim_hash = "976b8ef02f"
+result = "ok"
+detail = "wiki Friends List revid 533391 (2011-05-18), full text line 33: 'Players with friends who were deemed inactive, will note usernames such as [#123456789] on their Friends' List.' Exact match. Number 123456789 found. Revid date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-f2cc2f23"
+claim_hash = "f2cc2f2381"
+result = "ok"
+detail = "wiki Friends List, revid 533391 (2011-05-18, before build 2011-05-23), line 33 says: 'After and update on 3 March 2010, many inactive accounts had their names made available to the public. Such accounts, until such time their user chooses one, has no name to display on the Friends' List.' The claim matches this line word for word. Numbers in claim: 3 and 2010 (as '3 March 2010'); both match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen_pane_friendslist-pm_button-op3"
+claim_hash = "f2cc2f2381"
+result = "ok"
+detail = "wiki Friends List, revid 533391 (2011-05-18, before build 2011-05-23), line 33 says: 'After and update on 3 March 2010, many inactive accounts had their names made available to the public. Such accounts, until such time their user chooses one, has no name to display on the Friends' List.' The claim matches this line word for word. Numbers in claim: 3 and 2010 (as '3 March 2010'); both match the source."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "friends:rule-f2cc2f23"

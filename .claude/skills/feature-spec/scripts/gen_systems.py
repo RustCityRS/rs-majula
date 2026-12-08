@@ -360,15 +360,17 @@ RULE = re.compile(r"\d|cannot|can't|can not|only|maximum|minimum|limit|must|neve
 
 # a sentence that leans on the one before it ("This means ...", "However ...") keeps that one with it,
 # or it loses its subject or condition (the KB's 34 quest point trade cap is for free worlds only)
-ANAPHOR = re.compile(r"^(This|That|These|Those|It|They|However|But|Also|Otherwise|Instead)\b")
+ANAPHOR = re.compile(r"^(This|That|These|Those|It|Its|They|Their|Them|Such|However|But|Also|Otherwise|Instead)\b")
 MARKUP = re.compile(r"\{\{|\}\}|style=|class=|\w+=\"|<span|<div|\{\|")
 
 
-def sentences(text):
+def sentences(text, paragraphs=True):
+    """paragraphs=False: the text was cut into one sentence per line, so a line break is no paragraph."""
     out, prev = [], None
     for raw in re.split(r"[\n\r]+", text):
+        if paragraphs:
+            prev = None  # a new paragraph never leans on the last one
         if raw.lstrip().startswith(("|", "!", "{|")):  # table cells: a row fragment has no subject
-            prev = None
             continue
         line = raw.strip(" *#:|!-")
         for s in re.split(r"(?<=[.!?])\s+(?=[A-Z\"'(])", line):
@@ -379,7 +381,8 @@ def sentences(text):
             full = f"{prev} {s}" if prev and ANAPHOR.match(s) else s
             if 25 <= len(s) and len(full) <= 480 and not s.startswith(("[[Category", "==")):
                 out.append(full)
-            prev = s
+            # a chain ("X. However A. However B.") keeps X, not just A
+            prev = full if prev and ANAPHOR.match(s) else s
     return out
 
 
@@ -410,7 +413,7 @@ def corpus(cfg):
         sid = "kb-" + slug.lower().replace("_", "-")
         ts = d["ts"]
         srcs[sid] = dict(kind="wayback", ref=f"RuneScape Game Guide: {slug}", date=f"{ts[:4]}-{ts[4:6]}-{ts[6:8]}", url=d["url"])
-        for s in sentences(re.sub(r"\s+", " ", d["text"]).replace(". ", ".\n")):
+        for s in sentences(re.sub(r" \* ", "\n* ", re.sub(r"\s+", " ", d["text"])).replace(". ", ".\n"), paragraphs=False):
             if not KB_CHROME.search(s):  # site menus, search form and footer, not game text
                 sents.append((sid, s))
     return srcs, sents
@@ -538,7 +541,8 @@ STOP = {"the", "a", "an", "of", "to", "and", "is", "in", "on", "your", "all", "t
 # Friends section's sentence, and the ignore list's Delete took the friends list's.
 CTX = [(r"friendschat|friends_chat", r"friends? chat"), (r"clanchat|clan_|^clan", r"clan"),
        (r"ignore", r"ignore"), (r"friendslist|friends_list", r"friends? list|friend"),
-       (r"opt_talk|_talk", r"talk"), (r"opt_enter|_enter", r"enter|join"), (r"opt_kick|_kick", r"kick")]
+       (r"opt_talk|_talk", r"talk"), (r"opt_enter|_enter", r"enter|join"), (r"opt_kick|_kick", r"kick"),
+       (r"^tradeconfirm", r"confirm|second (trade )?(screen|window)|final")]
 
 
 def ctx_ok(name, sid, s):

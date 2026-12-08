@@ -851,17 +851,17 @@ status = "settled"
 impl = "content/647/scripts/_unpack/all.varc:2762"
 
 [[facts]]
-id = "rule-b793cb52"
+id = "rule-ee8fecc4"
 section = "other"
-claim = "This starts at 5,000 coins' worth for all players. This can be raised if: You have completed a number of quests Both you and your trade partner have been on each other's friends' list for a month or more If both you and your trade partner have been listed on each other's friends' lists for a month or more, your trade limit will be x2; for two months or more, your trade limit will be x3; for four months or more your trade limit will be x4."
+claim = "For example, if Player A has a trade margin of 6,000 coins and earned 1,500 coins from a trade, they could then complete another trade that lost them 6,000 coins."
 sources = ["kb-controls-trading"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
 
 [[facts]]
-id = "rule-ee8fecc4"
+id = "rule-6e84710b"
 section = "other"
-claim = "For example, if Player A has a trade margin of 6,000 coins and earned 1,500 coins from a trade, they could then complete another trade that lost them 6,000 coins."
+claim = "Note for players on free worlds : Your ability to trade is capped at 34 Quest Points, up to a limit of 40,000 coins every 15 minutes (attainable if both you and your trade partner have been friends for three months)."
 sources = ["kb-controls-trading"]
 status = "single"
 needs = "a second dated source (recording, RuneHQ, or the cache) to settle it"
@@ -1066,23 +1066,23 @@ sources = []
 id = "if-tradeconfirm-trade2accept-op1"
 element = "interface:tradeconfirm:trade2accept"
 action = "click \"Accept\" (op1) on tradeconfirm:trade2accept [334:21]"
-outcome = "Once you are happy with the proposed exchange, press the green 'Accept' button."
-sources = ["kb-controls-trading"]
-status = "single"
+outcome = "unknown"
+status = "unknown"
 note = "interfaces/tradeconfirm.toml owns the component"
-needs = "a second dated source (recording or the cache) to settle the outcome"
+needs = "a 2011 recording or page showing what this click did"
 impl = "content/647/scripts/interface_trade/scripts/trade.rs2:401"
+sources = []
 
 [[interactions]]
 id = "if-tradeconfirm-trade2decline-op1"
 element = "interface:tradeconfirm:trade2decline"
 action = "click \"Decline\" (op1) on tradeconfirm:trade2decline [334:22]"
-outcome = "If you aren't happy for any reason, press the red 'Decline' button to cancel the trade."
-sources = ["kb-controls-trading"]
-status = "single"
+outcome = "unknown"
+status = "unknown"
 note = "interfaces/tradeconfirm.toml owns the component"
-needs = "a second dated source (recording or the cache) to settle the outcome"
+needs = "a 2011 recording or page showing what this click did"
 impl = "content/647/scripts/interface_trade/scripts/trade.rs2:426"
+sources = []
 
 [[interactions]]
 id = "h-opplayer4-"
@@ -1121,7 +1121,7 @@ sources = []
 id = "mes-trade-45"
 element = "handler:_"
 action = "branch in [opplayer4,_] when .busy = true"
-outcome = "After the acceptance a trade windows will open. However, if one of the traders has a certain interface up, such as bank, equipment stats or trading interface with another player, The other player is busy at the moment message will show up in the chat."
+outcome = "However, if one of the traders has a certain interface up, such as bank, equipment stats or trading interface with another player, The other player is busy at the moment message will show up in the chat."
 sources = ["wiki-trading"]
 status = "single"
 impl = "content/647/scripts/interface_trade/scripts/trade.rs2:45"

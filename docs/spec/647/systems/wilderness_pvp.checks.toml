@@ -1,20 +1,4 @@
 [[checks]]
-fact = "rule-984b87db"
-claim_hash = "984b87db31"
-result = "ok"
-detail = "wayback pvp_wilderness 2011-02-01 (web/20110201203559), line 86: 'The prayer requires level 25 Prayer, while the curse requires level 50 Prayer.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-2e47be81"
-claim_hash = "2e47be81be"
-result = "ok"
-detail = "wayback pvp_wilderness 2011-02-01 (web/20110201203559), line 85: 'You will remain skulled for 20 minutes.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-c09f34f6"
 claim_hash = "c09f34f679"
 result = "ok"
@@ -62,11 +46,28 @@ detail = "wayback pvp_wilderness 2011-02-01 (web/20110201203559), line 93: 'When
 checked = "2026-12-07"
 by = "haiku-5.5"
 
+
+[[checks]]
+fact = "rule-984b87db"
+claim_hash = "984b87db31"
+result = "ok"
+detail = "wayback pvp_wilderness 2011-02-01 (20110201203559), line 86: 'The prayer requires level 25 Prayer, while the curse requires level 50 Prayer.' Numbers 25 and 50 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-2e47be81"
+claim_hash = "2e47be81be"
+result = "ok"
+detail = "wayback pvp_wilderness 2011-02-01 (20110201203559), line 85: 'You will remain skulled for 20 minutes.' Number 20 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
 [[checks]]
 fact = "rule-54b151b6"
 claim_hash = "54b151b689"
 result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), line 413: 'For example, in Level 1 wilderness, a player who is level 100 can attack players who are level 99 or level 101.' The wiki file has no timestamp header, so the date is taken from the source label."
+detail = "wiki Wilderness revid 561410 2011-05-17, line 413: 'in Level 1 wilderness, a player who is level 100 can attack players who are level 99 or level 101.' Numbers 1, 100, 99, 101 match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -74,7 +75,7 @@ by = "haiku-5.5"
 fact = "rule-c64f6f52"
 claim_hash = "c64f6f5265"
 result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), line 413: 'Examples: Level 105+9, Level 126+12, and so on.' Exact match."
+detail = "wiki Wilderness revid 561410 2011-05-17, line 413: 'Examples: Level 105+9, Level 126+12, and so on.' Numbers 105, 9, 126, 12 match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -82,7 +83,7 @@ by = "haiku-5.5"
 fact = "rule-fcbb1095"
 claim_hash = "fcbb1095ce"
 result = "ok"
-detail = "wayback RuneScape Game Guide pvp_wilderness, 2011-02-01 (20110201203559), line 58: 'So, a player with a combat level of 80 in level 5 of the Wilderness would be able to attack or be attacked by players with combat levels of 75 to 85.' Exact match."
+detail = "wayback pvp_wilderness 2011-02-01 (20110201203559), line 58: 'a player with a combat level of 80 in level 5 of the Wilderness would be able to attack or be attacked by players with combat levels of 75 to 85.' Numbers 80, 5, 75, 85 match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -90,7 +91,7 @@ by = "haiku-5.5"
 fact = "rule-ce394afc"
 claim_hash = "ce394afcb6"
 result = "ok"
-detail = "wayback RuneScape Game Guide wilderness, 2011-01-04 (20110104013321), line 69: 'For example, if you have a Combat level of 50 and you're in Level 1 Wilderness, you can only attack revenants one level above (Level 51) and below you (Level 49).' Exact match."
+detail = "wayback wilderness 2011-01-04 (20110104013321), line 69: 'if you have a Combat level of 50 and you're in Level 1 Wilderness, you can only attack revenants one level above (Level 51) and below you (Level 49).' Numbers 50, 1, 51, 49 match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -98,184 +99,7 @@ by = "haiku-5.5"
 fact = "rule-ba148e76"
 claim_hash = "ba148e76e1"
 result = "ok"
-detail = "wayback RuneScape Game Guide wilderness, 2011-01-04 (20110104013321), line 70: 'So keep in mind that if you are in Level 10 Wilderness and you have a Combat level of 50, you can attack revenants up to ten levels above (Level 60) and below you (Level 40).' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-6f0c7423"
-claim_hash = "6f0c742329"
-result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), line 154: 'After the 1 Feb 2011 Wilderness update, the runite rocks near the Lava Maze began spawning their ore much faster, making it well worth the risk for those who are bold enough to mine in level 40+ Wilderness.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-dc6bf7e9"
-claim_hash = "dc6bf7e90b"
-result = "ok"
-detail = "wayback RuneScape Game Guide wilderness, 2011-01-04 (20110104013321), line 118: 'Skeleton (Level 22/25/85)' and line 119: 'Like the zombies and ghosts, skeletons are a relatively common sight in the Wilderness.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-a7c832fd"
-claim_hash = "a7c832fdfd"
-result = "ok"
-detail = "wayback RuneScape Game Guide wilderness_getting_started, 2011-01-26 (20110126210338), line 80: 'If you have a combat level of 30 in a Wilderness depth of 5, you can only attack players who are level 25 or over, for example.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-3f7415f6"
-claim_hash = "3f7415f625"
-result = "ok"
-detail = "wayback RuneScape Game Guide pvp_worlds, 2011-01-04 (20110104001400), line 513: 'While you are on a PvP world and risking at least 75,000 coins' worth of items (or 25,000 coins' worth if you are on a free world), you will slowly gain 'potential drop value' - be aware that noted items do not count towards this value.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-95e1f587"
-claim_hash = "95e1f587d6"
-result = "ok"
-detail = "wayback 20110104001400 (2011-01-04), pvp_worlds full text line 531: 'you are unable to drop anything worth more than 1,000 coins if you have been in combat with another player within the last 10 seconds'. Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-368c1430"
-claim_hash = "368c143087"
-result = "ok"
-detail = "wiki Items Kept on Death revid 538433 (2011-05-15), raw wikitext line 7: 'Since update on 19 April 2011, many of stackable items, such as coins or runes, are always kept.' Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-a54a20f5"
-claim_hash = "a54a20f51e"
-result = "ok"
-detail = "wiki Items Kept on Death revid 538433 (2011-05-15), raw wikitext line 62: 'When players die, gravestones may appear on the spot where the player dies. (However, this is not the case in safe activities, Corporeal Beast slaying, Wild Jade Vine killing, dangerous Clan Wars or in the Wilderness.) Gravestones may last for 5–15 minutes, depending on the type of the gravestone.' Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-e2312aa3"
-claim_hash = "e2312aa33e"
-result = "ok"
-detail = "wiki Items Kept on Death revid 538433 (2011-05-15), raw wikitext line 124: 'On 3 March 2009, the interface was upgraded to show players the value of the items being carried or worn.' Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-2449e94c"
-claim_hash = "2449e94cef"
-result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), raw wikitext line 46: 'On 1 February 2011, Jagex restored PvP combat throughout the Wilderness.' Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-b6a20099"
-claim_hash = "b6a2009971"
-result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), raw wikitext line 46: 'Member High-risk Wilderness worlds are <b>124</b> and <b>137</b>.' Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-bcdbf361"
-claim_hash = "bcdbf36181"
-result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), raw wikitext line 83: 'A danger level of 1 means you can be attacked by revenants within 1 combat level of your own; a danger level of 2 means you can fight revenants within 2 combat levels of your own; and so on.' Matches the claim exactly."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-6c2dc319"
-claim_hash = "6c2dc319e4"
-result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), raw wikitext line 88: 'Teleports will not work above level 20, except for a select few such as the Amulet of Glory or Ring of Life which may be used by members up to level 30.' Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-26bcb5da"
-claim_hash = "26bcb5da15"
-result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), line 114: 'Reintroduced into the Wilderness on February 1, 2011, PKing is one of the most popular and profitable activities in RuneScape, and dangerous player killing can take place in the Wilderness.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-4fad6aac"
-claim_hash = "4fad6aac6e"
-result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), line 122: 'After February 1st, 2011, the drop system changed.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-0d9ef75d"
-claim_hash = "0d9ef75df3"
-result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), line 154: 'The Wilderness has one of the few places to mine runite ore in all Gielinor, being the only place free-to-play players could mine runite until the 19 July 2010 Dungeoneering update.' Exact match, with wiki link markup removed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-16cff913"
-claim_hash = "16cff913f2"
-result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), line 231: 'The dungeon can be entered in either level 17 or 31 Wilderness near the western wall.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-4177fb49"
-claim_hash = "4177fb4964"
-result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), line 235: 'On 29 July 2008, the first Wilderness quest, Spirit of Summer, was released.' Matches, with wiki link markup removed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-090d1c8e"
-claim_hash = "090d1c8ec3"
-result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), line 239: 'On 1st February 2011, it is stated that the quests will be moved to another place outside the Wilderness.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-e236dafe"
-claim_hash = "e236dafeb8"
-result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), line 250: 'Around level 35 in the wilderness, on the east coast, there is a second F2P fishing spot for lobster, tuna and swordfish.' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-4f152cc6"
-claim_hash = "4f152cc6a7"
-result = "ok"
-detail = "wiki Wilderness revid 561410 (2011-05-17), line 266: 'All of the areas to the right (the F2P/P2P Wilderness border is Danger Level 48) except the Red Dragon Isle are available to Free to play users.' Matches, with wiki link markup removed."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-
-[[checks]]
-fact = "rule-65e57036"
-claim_hash = "65e570361d"
-result = "ok"
-detail = "wayback 2011-01-04 00:14:00 (kb-pvp_worlds), line 55: 'You can attack anyone whose Combat level is within a certain range of yours. This range is calculated as 10% of your Combat level + 5 levels (for example, if you have Combat level 90, you can attack someone 14 levels above or below you).' Exact match."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-c2563b77"
-claim_hash = "c2563b7747"
-result = "ok"
-detail = "wiki Items Kept on Death revid 538433, 2011-05-15, raw wikitext line 5: 'The values of items are based on Grand Exchange prices (Prices were previously based on the store or alchemy value of the items). However, since an update on 19 April 2011, the store or alchemy value of items is no longer used, and players may choose which 3 items to keep on death regardless of their value(not in the wilderness).' Exact match; the same line also says that in the Wilderness (not skulled) the highest-priced items are kept automatically."
+detail = "wayback wilderness 2011-01-04 (20110104013321), line 70: 'if you are in Level 10 Wilderness and you have a Combat level of 50, you can attack revenants up to ten levels above (Level 60) and below you (Level 40).' Numbers 10, 50, ten, 60, 40 match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -283,7 +107,79 @@ by = "haiku-5.5"
 fact = "rule-8bc3174e"
 claim_hash = "8bc3174efd"
 result = "ok"
-detail = "wiki Wilderness revid 561410, 2011-05-17, raw wikitext line 145: '#In the Graveyard of Shadows, level 22 Wilderness. This place is multi-combat and is filled with aggressive level 18 and 24 zombies, so lower levels may want to bring some food and/or armour.' Exact match. Zombie levels 18/24 and the Graveyard of Shadows location are also confirmed in the rendered page (lines 106-110)."
+detail = "wiki Wilderness revid 561410 2011-05-17, line 145: 'In the Graveyard of Shadows, level 22 Wilderness. This place is multi-combat and is filled with aggressive level 18 and 24 zombies, so lower levels may want to bring some food and/or armour.' Numbers 22, 18, 24 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-6f0c7423"
+claim_hash = "6f0c742329"
+result = "ok"
+detail = "wiki Wilderness revid 561410 2011-05-17, line 154: 'After the 1 Feb 2011 Wilderness update, the runite rocks near the Lava Maze began spawning their ore much faster, making it well worth the risk for those who are bold enough to mine in level 40+ Wilderness.' Numbers 1, 2011, 40 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-dc6bf7e9"
+claim_hash = "dc6bf7e90b"
+result = "ok"
+detail = "kb-wilderness wayback 2011-01-04 (20110104013321), lines 118-119: 'Skeleton (Level 22/25/85)' and 'Like the zombies and ghosts, skeletons are a relatively common sight in the Wilderness.' Numbers 22, 25, 85 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-a7c832fd"
+claim_hash = "a7c832fdfd"
+result = "ok"
+detail = "kb-wilderness-getting-started wayback 2011-01-26 (20110126210338), line 80: 'If you have a combat level of 30 in a Wilderness depth of 5, you can only attack players who are level 25 or over, for example.' Numbers 30, 5, 25 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-3f7415f6"
+claim_hash = "3f7415f625"
+result = "ok"
+detail = "kb-pvp-worlds wayback 2011-01-04 (20110104001400), line 513: 'While you are on a PvP world and risking at least 75,000 coins' worth of items (or 25,000 coins' worth if you are on a free world), you will slowly gain potential drop value ... noted items do not count towards this value.' Numbers 75,000 and 25,000 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-95e1f587"
+claim_hash = "95e1f587d6"
+result = "ok"
+detail = "kb-pvp-worlds wayback 2011-01-04 (20110104001400), line 531: 'unable to drop anything worth more than 1,000 coins if you have been in combat with another player within the last 10 seconds.' Numbers 1,000 and 10 seconds match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-2449e94c"
+claim_hash = "2449e94cef"
+result = "ok"
+detail = "wiki Wilderness revid 561410 (2011-05-17, before build 2011-05-23), line 46: 'On 1 February 2011, Jagex restored PvP combat throughout the Wilderness.' Date matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-b6a20099"
+claim_hash = "b6a2009971"
+result = "ok"
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 46: 'Member High-risk Wilderness worlds are 124 and 137.' Numbers 124 and 137 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-bcdbf361"
+claim_hash = "bcdbf36181"
+result = "ok"
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 83: 'A danger level of 1 means you can be attacked by revenants within 1 combat level of your own; a danger level of 2 means you can fight revenants within 2 combat levels of your own; and so on.' Numbers 1 and 2 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-6c2dc319"
+claim_hash = "6c2dc319e4"
+result = "ok"
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 88: 'Teleports will not work above level 20, except for ... Amulet of Glory or Ring of Life which may be used by members up to level 30. However, the Tele Block spell will prevent you from using any means of teleportation for 5 minutes.' Numbers 20, 30, 5 match."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -291,7 +187,71 @@ by = "haiku-5.5"
 fact = "rule-933b3fea"
 claim_hash = "933b3feaf0"
 result = "ok"
-detail = "wiki Wilderness revid 561410, 2011-05-17, raw wikitext line 104: '...Players who click yes will then jump over the wall. Above it, there are a few safe spaces. This has, however, reduced the level 1 Wilderness to 4 tiles.' Exact match."
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 104: 'Above it, there are a few safe spaces. This has, however, reduced the level 1 Wilderness to 4 tiles.' Numbers 1 and 4 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-26bcb5da"
+claim_hash = "26bcb5da15"
+result = "ok"
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 114: 'Reintroduced into the Wilderness on February 1, 2011, PKing is one of the most popular and profitable activities in RuneScape, and dangerous player killing can take place in the Wilderness.' Matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-4fad6aac"
+claim_hash = "4fad6aac6e"
+result = "ok"
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 122: '*After February 1st, 2011, the drop system changed.' Numbers: 1 February 2011 (matches). Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-0d9ef75d"
+claim_hash = "0d9ef75df3"
+result = "ok"
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 154: 'The Wilderness has one of the few places to mine runite ore in all Gielinor, being the only place free-to-play players could mine runite until the 19 July 2010 Dungeoneering update.' Numbers: 19 July 2010 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-16cff913"
+claim_hash = "16cff913f2"
+result = "ok"
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 231: 'The dungeon can be entered in either level 17 or 31 Wilderness near the western wall.' Numbers: 17, 31 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-4177fb49"
+claim_hash = "4177fb4964"
+result = "ok"
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 235: 'On 29 July 2008, the first Wilderness quest, Spirit of Summer, was released.' Numbers: 29 July 2008 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-090d1c8e"
+claim_hash = "090d1c8ec3"
+result = "ok"
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 239: 'On 1st February 2011, it is stated that the quests will be moved to another place outside the Wilderness.' Numbers: 1 February 2011 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-e236dafe"
+claim_hash = "e236dafeb8"
+result = "ok"
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 250: 'Around level 35 in the wilderness, on the east coast, there is a second F2P fishing spot for lobster, tuna and swordfish.' Numbers: 35 (matches)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-4f152cc6"
+claim_hash = "4f152cc6a7"
+result = "ok"
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 266: 'All of the areas to the right (the F2P/P2P Wilderness border is Danger Level 48) except the Red Dragon Isle are available to Free to play users.' Numbers: 48 (matches)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -299,7 +259,7 @@ by = "haiku-5.5"
 fact = "rule-16fcb9fd"
 claim_hash = "16fcb9fdd0"
 result = "ok"
-detail = "wiki Wilderness revid 561410, 2011-05-17, raw wikitext line 365: 'There are six Wilderness Obelisks. Each portal will randomly teleport anyone standing on the central pad to any of the other 5 pads. They are the only teleportation method to work beyond level 30 Wilderness apart from the Ardougne teleport lever, the Mage Arena teleport lever, and the Edgeville teleport lever.' Exact match."
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 365 (full text, Obelisks section): 'There are six Wilderness Obelisks. Each portal will randomly teleport anyone standing on the central pad to any of the other 5 pads. They are the only teleportation method to work beyond level 30 Wilderness apart from the Ardougne teleport lever, the Mage Arena teleport lever, and the Edgeville teleport lever.' Numbers: 5 pads, level 30 (both match)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -307,7 +267,7 @@ by = "haiku-5.5"
 fact = "rule-ccf765b3"
 claim_hash = "ccf765b337"
 result = "ok"
-detail = "wiki Wilderness revid 561410, 2011-05-17, raw wikitext line 408: '*From 1 February 2011, this part of Edgeville Dungeon is a PvP zone.' Matches the claim (the leading '*' is list markup)."
+detail = "wiki Wilderness revid 561410 (2011-05-17), line 408: '*From 1 February 2011, this part of Edgeville Dungeon is a PvP zone.' Numbers: 1 February 2011 (matches)."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
@@ -315,6 +275,51 @@ by = "haiku-5.5"
 fact = "rule-f8363a06"
 claim_hash = "f8363a06b8"
 result = "ok"
-detail = "Wayback snapshot 20110201203559 (2011-02-01, before build 2011-05-23) of RuneScape Game Guide pvp_wilderness, full text line 103: 'The revenants, inhabitants of the Wilderness from 2007-2011, can now be found in the Forinthry Dungeon . Fight them if you dare...' Claim matches the line exactly."
+detail = "wayback RuneScape Game Guide: pvp_wilderness, 2011-02-01 (web.archive.org/web/20110201203559), line 103: 'The revenants, inhabitants of the Wilderness from 2007-2011, can now be found in the Forinthry Dungeon.' Numbers: 2007, 2011 (match). Source date is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-c2563b77"
+claim_hash = "c2563b7747"
+result = "ok"
+detail = "wiki Items Kept on Death revid 538433 (2011-05-15), line 5: values based on Grand Exchange prices; prices previously based on store or alchemy value; since an update on 19 April 2011 store/alchemy value is no longer used and players may choose which 3 items to keep regardless of value (not in the wilderness). Numbers checked: 19 April 2011, 3: match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "death:rule-c2563b77"
+
+[[checks]]
+fact = "rule-368c1430"
+claim_hash = "368c143087"
+result = "ok"
+detail = "wiki Items Kept on Death revid 538433 (2011-05-15), line 7: 'Since update on 19 April 2011, many of stackable items, such as coins or runes, are always kept.' Numbers checked: 19 April 2011: match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "death:rule-368c1430"
+
+[[checks]]
+fact = "rule-a54a20f5"
+claim_hash = "a54a20f51e"
+result = "ok"
+detail = "wiki Items Kept on Death revid 538433 (2011-05-15), line 62: '(However, this is not the case in safe activities, Corporeal Beast slaying, Wild Jade Vine killing, dangerous Clan Wars or in the Wilderness.) Gravestones may last for 5–15 minutes, depending on the type of the gravestone.' Numbers checked: 5–15 minutes: match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "death:rule-a54a20f5"
+
+[[checks]]
+fact = "rule-e2312aa3"
+claim_hash = "e2312aa33e"
+result = "ok"
+detail = "wiki Items Kept on Death revid 538433 (2011-05-15), line 124: 'On 3 March 2009, the interface was upgraded to show players the value of the items being carried or worn.' Numbers checked: 3 March 2009: match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "death:rule-e2312aa3"
+
+
+[[checks]]
+fact = "rule-65e57036"
+claim_hash = "65e570361d"
+result = "ok"
+detail = "kb-pvp-worlds, Wayback capture 2011-01-04 (20110104001400), pvp_worlds, line 55: 'You can attack anyone whose Combat level is within a certain range of yours. This range is calculated as 10% of your Combat level + 5 levels (for example, if you have Combat level 90, you can attack someone 14 levels above or below you).' Numbers: 10% and 5 levels match; 90 and 14 match. The claim omits the wilderness addition stated in the same line, which does not make it wrong. Capture date 2011-01-04 is before the 2011-05-23 build date."
 checked = "2026-12-07"
 by = "haiku-5.5"

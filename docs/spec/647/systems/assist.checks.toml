@@ -1,52 +1,4 @@
 [[checks]]
-fact = "rule-8e3befa9"
-claim_hash = "8e3befa94c"
-result = "ok"
-detail = "wiki Assist System revid 519925 (2011-05-06) line 37: Only 30,000 experience can be gained in any 24-hour period through assisting others. kb-controls-assist wayback 2011-01-03 line 56: maximum of 30,000 experience in any 24-hour period by assisting people."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-285dcd27"
-claim_hash = "285dcd2748"
-result = "ok"
-detail = "kb-controls-assist wayback 2011-01-03 line 41: Previously, if you had a Smithing level of 42 and you wanted a steel platebody (requiring a Smithing level of 48) you could ask a friend with a high enough Smithing level to make it for you, giving them the steel bars and waiting for them to smith it and give you the armour."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-274d2bd4"
-claim_hash = "274d2bd47e"
-result = "ok"
-detail = "wiki Assist System revid 519925 (2011-05-06) line 21: Most of the non-combat skills are displayed in the window, along with the amount of experience the target player has gained through the Assist System in the past 24 hours."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-9faef50d"
-claim_hash = "9faef50d77"
-result = "ok"
-detail = "wiki Assist System revid 519925 (2011-05-06) line 98: On 25 August 2010, Jagex added the right click option to check XP Earned/Time, to find out how long until the assisting player could assist again. Line 37 gives the 30,000 / 24-hour limit. The source says 'right click option' rather than 'if clicked' and does not spell out the message wording or the 'if limit reached' condition; the core claim is supported by that line."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-ef84b303"
-claim_hash = "ef84b30388"
-result = "ok"
-detail = "wiki Assist System revid 519925 (2011-05-06) line 39: The player that is being lent a skill must remain within 20 squares of the player they are being assisted by. kb-controls-assist wayback 2011-01-03 line 51 also gives 20 squares."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-746a0263"
-claim_hash = "746a0263cf"
-result = "ok"
-detail = "kb-controls-assist wayback 2011-01-03 line 51: If the person you are assisting wanders too far away (20 squares), you will automatically stop assisting them."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-5cfce6ed"
 claim_hash = "5cfce6ed24"
 result = "ok"
@@ -231,22 +183,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rule-a91d21d9"
-claim_hash = "a91d21d9bb"
-result = "ok"
-detail = "wiki Assist System revid 519925 (2011-05-06, before build 2011-05-23): line 30 'The following restrictions apply to usage of the Assist System:' and line 32 '* It cannot be used for any combat skills except the noncombat aspects of Magic.' The claim matches both lines."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-4831b1f9"
-claim_hash = "4831b1f910"
-result = "ok"
-detail = "wiki Assist System revid 519925 (2011-05-06, before build 2011-05-23): line 33 '* It cannot be used for Woodcutting, Fishing, Mining, Hunter, Thieving, Firemaking, Agility, Summoning or Dungeoneering.' The claim matches. Line 32 gives the combat-skill sentence."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-5fa9f289"
 claim_hash = "5fa9f2895c"
 result = "ok"
@@ -307,5 +243,61 @@ fact = "rule-d5d1ba86"
 claim_hash = "d5d1ba862b"
 result = "ok"
 detail = "wayback controls_assist, 2011-01-03: line 93 'You cannot make any untradable potions using the Assist System (overload potion, for example).' Exact match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-8e3befa9"
+claim_hash = "8e3befa94c"
+result = "ok"
+detail = "wiki-assist-system revid 519925 (2011-05-06) line 37: 'Only 30,000 experience can be gained in any 24-hour period through assisting others.' Numbers: 30,000 and 24 both match. kb-controls-assist wayback 2011-01-03 line 56 also says 30,000 in a 24-hour period."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-285dcd27"
+claim_hash = "285dcd2748"
+result = "ok"
+detail = "kb-controls-assist wayback 2011-01-03 line 41: 'Previously, if you had a Smithing level of 42 and you wanted a steel platebody (requiring a Smithing level of 48) you could ask a friend with a high enough Smithing level to make it for you, giving them the steel bars and waiting for them to smith it and give you the armour.' Numbers: 42 and 48 both match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-274d2bd4"
+claim_hash = "274d2bd47e"
+result = "ok"
+detail = "wiki-assist-system revid 519925 (2011-05-06) line 21: 'Most of the non-combat skills are displayed in the window, along with the amount of experience the target player has gained through the Assist System in the past 24 hours.' Number: 24 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-9faef50d"
+claim_hash = "9faef50d77"
+result = "ok"
+detail = "wiki-assist-system revid 519925 (2011-05-06) line 25: 'Along with changing who can assist them, there is an \"XP Earned/Time\" option. If clicked, a message is displayed as to how much XP a player has gained, along with how long until they can assist again (if 24 hour limit is reached).' Number: 24 matches. Line 98 of the same revid says the option was added on 25 August 2010, before the build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-ef84b303"
+claim_hash = "ef84b30388"
+result = "ok"
+detail = "wiki-assist-system revid 519925 (2011-05-06) line 39: 'The player that is being lent a skill must remain within 20 squares of the player they are being assisted by.' Number: 20 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-746a0263"
+claim_hash = "746a0263cf"
+result = "ok"
+detail = "kb-controls-assist wayback 2011-01-03 line 51: 'If the person you are assisting wanders too far away (20 squares), you will automatically stop assisting them.' Number: 20 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-b4125278"
+claim_hash = "b4125278fd"
+result = "ok"
+detail = "wiki Assist System revid 519925 (2011-05-06), line 32: '* It cannot be used for any combat skills except the noncombat aspects of Magic.' Matches the claim. The claim has no numbers."
 checked = "2026-12-07"
 by = "haiku-5.5"

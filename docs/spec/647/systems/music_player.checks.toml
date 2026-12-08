@@ -1,12 +1,4 @@
 [[checks]]
-fact = "rule-93b9e3d3"
-claim_hash = "93b9e3d3e5"
-result = "ok"
-detail = "wiki Music Player revid 544553 (2011-04-15), lead line 1: 'Currently there are 765 music tracks on the music player.' Same source's trivia (line 25) says the game-guide track count of 726 was wrong until The Void Stares Back, which does not contradict the 765 statement."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-9b082001"
 claim_hash = "9b08200117"
 result = "ok"
@@ -35,5 +27,13 @@ fact = "rule-e4fb5f3d"
 claim_hash = "e4fb5f3dd8"
 result = "ok"
 detail = "wiki Music Player revid 544553 (2011-04-15), line 3: 'Players can also click on green titles to choose which track to listen to. Titles in red have not been unlocked, and thus cannot be played.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-93b9e3d3"
+claim_hash = "93b9e3d3e5"
+result = "ok"
+detail = "wiki Music Player revid 544553, 2011-04-15 (before build 2011-05-23). Full text line 1: 'Currently there are 765 music tracks on the music player.' Numbers in claim: 765, matches source. Source only states the track count in this line; the update lines (12, 14) mention 608 and 550/549 for counter displays, not the track total."
 checked = "2026-12-07"
 by = "haiku-5.5"

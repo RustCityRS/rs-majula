@@ -8,38 +8,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rule-e18e72aa"
-claim_hash = "e18e72aa9f"
-result = "ok"
-detail = "wiki Chat revid 525270 (2011-05-21), line 178: 'Parts of URLs (\"http://\", \"www\", \"com\", etc.), and names of popular search engines (e.g., Yahoo!), since advertising websites is in violation of RuneScape rules, and strings of numbers and periods such as 111.222.333.444, as these can be a website's IP address.' Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-a71dcc17"
-claim_hash = "a71dcc1791"
-result = "ok"
-detail = "wiki Chat revid 525270 (2011-05-21), line 152: 'The reported player can potentially be punished, ranging from 0.1 black marks to a permanent ban.' Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-012a0c44"
-claim_hash = "012a0c44f8"
-result = "ok"
-detail = "wiki Chat revid 525270 (2011-05-21), line 169 (Guidelines): 'A player can only be reported if they have spoken or traded within the last 60 seconds.' Matches the claim."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-e34fb962"
-claim_hash = "e34fb962aa"
-result = "ok"
-detail = "wiki Chat revid 525270 (2011-05-21), line 257: '\"flash1:The RuneScape Wiki rules!\" will cause \"The RuneScape Wiki rules!\" to flash between yellow and red while it is displayed.' Matches the claim. Line 290 (Flash1 - 'flash rapidly between red and yellow eight times') is consistent."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-5a48f650"
 claim_hash = "5a48f65036"
 result = "ok"
@@ -136,14 +104,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rule-e4d6053c"
-claim_hash = "e4d6053cc2"
-result = "ok"
-detail = "wiki Chat revid 525270 (2011-05-21), line 169: '*A player can only be reported if they have spoken or traded within the last 60 seconds. This is to prevent excessive reports. It is unusual that more than one report might be necessary in 60 seconds, and each report takes time on the part of Jagex Player Support Staff.' The claim's sentences match this line word for word. Line 162 gives the same 60-second rule in other words and does not contradict it."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-cca97887"
 claim_hash = "cca97887f6"
 result = "ok"
@@ -158,3 +118,47 @@ result = "ok"
 detail = "wayback RuneScape Game Guide: how_do_i_report_abuse (2011-01-03), full page text lines 32-37: 'Location: Home > Customer Support > Reporting Abuse', 'Reporting Abuse', 'Introduction | Before you report | Submitting your report | After you report', 'Introduction', and the paragraph 'If, in the course of play, you come into contact with another player whose behaviour you consider offensive or aggressive, the best course of action is to add the player to your Ignore List, or adjust your chat settings so they cannot continue to bother you.' The claim's breadcrumb, section list and intro sentence all match. The claim omits the source's later sentences, which is not a contradiction."
 checked = "2026-12-07"
 by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-a71dcc17"
+claim_hash = "a71dcc1791"
+result = "ok"
+detail = "wiki Chat, revid 525270 (2011-05-21, before build 2011-05-23), wikitext line 152: 'The reported player can potentially be [[Punishment|punished]], ranging from 0.1 [[black marks]] to a permanent [[ban]].' Numbers in claim: 0.1 (source: 0.1). Match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-e18e72aa"
+claim_hash = "e18e72aa9f"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), raw wikitext line 178 says the same: parts of URLs ('http://', 'www', 'com'), names of popular search engines (e.g. Yahoo!), and strings of numbers and periods such as 111.222.333.444. Numbers checked: 111.222.333.444 matches. Line 175 gives the list as applying when the filter is on. Source is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "public_chat:rule-e18e72aa"
+
+[[checks]]
+fact = "rule-012a0c44"
+claim_hash = "012a0c44f8"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), raw wikitext line 169 says the same: a player can only be reported if they have spoken or traded within the last 60 seconds. Numbers checked: 60 matches. Source is before the 2011-05-23 build date."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "public_chat:rule-012a0c44"
+
+[[checks]]
+fact = "rule-e34fb962"
+claim_hash = "e34fb962aa"
+result = "ok"
+detail = "wiki Chat revid 525270 (2011-05-21), wikitext line 257: '\"flash1:The RuneScape Wiki rules!\" will cause \"The RuneScape Wiki rules!\" to flash between yellow and red while it is displayed.'"
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "public_chat:rule-e34fb962"
+
+[[checks]]
+fact = "rule-23da474a"
+claim_hash = "23da474a59"
+result = "ok"
+detail = "wiki Chat, revid 525270 (2011-05-21), wikitext line 169: '*A player can only be reported if they have spoken or traded within the last 60 seconds. This is to prevent excessive reports. It is unusual that more than one report might be necessary in 60 seconds, and each report takes time on the part of Jagex Player Support Staff.' Matches the claim verbatim. Numbers in claim: 60 (twice); both 60 in source. Revid date 2011-05-21 is before build date 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "public_chat:rule-23da474a"

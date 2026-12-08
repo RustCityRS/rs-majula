@@ -32,62 +32,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rule-f18b01df"
-claim_hash = "f18b01df99"
-result = "ok"
-detail = "kb-clan-recruitment, wayback 2011-04-15 (20110415004315), line 44: 'On the general clan forums, we categorise clans as ' Under 90 Combat ', ' 91-114 Combat ', ' 115+ Combat ' and ' Specialist Clans '.' Matches exactly. Capture predates build date 2011-05-23."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-ae80fd74"
-claim_hash = "ae80fd7493"
-result = "ok"
-detail = "wiki Clan Chat, revid 525625 (2011-05-21), line 1: 'This article refers to the clan chat added to the game on April 12 2011.' Matches exactly. Revid predates build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-f3200b43"
-claim_hash = "f3200b4305"
-result = "ok"
-detail = "wiki Clan Chat, revid 525625 (2011-05-21), line 7: 'The Clan Chat (abbreviated as CC) was added to the game along with the Clan Camp on 12 April 2011.' Matches exactly. Revid predates build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-535ae45d"
-claim_hash = "535ae45d74"
-result = "ok"
-detail = "wayback clan_camp 2011-04-14 (20110414082547), line 63: 'There are 22 vexillum stands in the east of the camp.' Matches exactly. Capture predates build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-eb9b2cc0"
-claim_hash = "eb9b2cc067"
-result = "ok"
-detail = "wayback clan_wars 2011-01-04 (20110104001939), line 77: 'If you prefer not to spend time hunting down the last handful of opponents, ... you can set the war to end when one clan has only 5 members left.' Matches. The 'Stragglers / Ignore 5' headings are at lines 75-76. Capture predates build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-8ed88855"
-claim_hash = "8ed8885501"
-result = "ok"
-detail = "wayback clan_wars 2011-01-04 (20110104001939), line 81: 'A clan war will always end if a clan is reduced to no members if Kill 'em all is selected as the victory condition, or when one has 5 or fewer members if Ignore 5 has been chosen.' Matches exactly. Capture predates build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-c1d66599"
-claim_hash = "c1d6659971"
-result = "ok"
-detail = "wayback clan_recruitment 2011-04-15 (20110415004315), line 47: 'You can leave your vexillum planted in these stands for up to 30 minutes, though they will also be removed if you log out or leave the Clan Camp.' Matches exactly. Capture predates build date."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-01ea57a8"
 claim_hash = "01ea57a806"
 result = "ok"
@@ -328,9 +272,60 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rule-d7cb666e"
-claim_hash = "d7cb666ebb"
+fact = "rule-eb9b2cc0"
+claim_hash = "eb9b2cc067"
 result = "ok"
-detail = "wiki Clan Chat, revid 525625 (2011-05-21), line 13: 'That player will receive a message asking them to join the clan, which they must accept. They will then be placed in the clan as a recruit (which can be later changed by a clan member ranked admin or above.' Matches the claim. Revid date is before the build date 2011-05-23."
+detail = "Wayback snapshot 2011-01-04 00:19:39 (20110104001939), clan_wars page, full text line 76-77: 'Ignore 5' followed by 'If you prefer not to spend time hunting down the last handful of opponents, who may have an awful lot of run energy and a fear of death, you can set the war to end when one clan has only 5 members left.' Matches the claim verbatim. Snapshot predates build date 2011-05-23. No revid in the source, so the Wayback timestamp is the date used."
 checked = "2026-12-07"
 by = "haiku-5.5"
+same_as = "clans:if-clanwars_setup-nostragglers_button-op1"
+
+[[checks]]
+fact = "rule-f18b01df"
+claim_hash = "f18b01df99"
+result = "ok"
+detail = "kb-clan-recruitment, wayback 2011-04-15 (20110415004315), line 44: 'On the general clan forums, we categorise clans as ' Under 90 Combat ', ' 91-114 Combat ', ' 115+ Combat ' and ' Specialist Clans '.' Numbers in claim: 90, 91, 114, 115 (all match). Source date 2011-04-15 is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-535ae45d"
+claim_hash = "535ae45d74"
+result = "ok"
+detail = "kb-clan-camp, wayback 2011-04-14 (20110414082547), line 63: 'There are 22 vexillum stands in the east of the camp.' Numbers in claim: 22 (matches). Source date 2011-04-14 is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-8ed88855"
+claim_hash = "8ed8885501"
+result = "ok"
+detail = "kb-clan-wars, wayback 2011-01-04 (20110104001939), line 81: 'A clan war will always end if a clan is reduced to no members if Kill 'em all is selected as the victory condition, or when one has 5 or fewer members if Ignore 5 has been chosen.' Numbers in claim: 5, 5 (match). Source date 2011-01-04 is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-c1d66599"
+claim_hash = "c1d6659971"
+result = "ok"
+detail = "kb-clan-recruitment, wayback 2011-04-15 (20110415004315), line 47: 'You can leave your vexillum planted in these stands for up to 30 minutes, though they will also be removed if you log out or leave the Clan Camp.' Numbers in claim: 30 (matches). Source date 2011-04-15 is before build 2011-05-23."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-ae80fd74"
+claim_hash = "ae80fd7493"
+result = "ok"
+detail = "wiki Clan Chat, revid 525625, 2011-05-21, line 1: 'This article refers to the clan chat added to the game on April 12 2011.' Matches. Numbers: April 12 2011 (claim) = April 12 2011 (source)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "clan_chat:rule-ae80fd74"
+
+[[checks]]
+fact = "rule-f3200b43"
+claim_hash = "f3200b4305"
+result = "ok"
+detail = "wiki Clan Chat, revid 525625, 2011-05-21, line 7: 'The Clan Chat (abbreviated as CC) was added to the game along with the Clan Camp on 12 April 2011.' Matches. Numbers: 12 April 2011 (claim) = 12 April 2011 (source)."
+checked = "2026-12-07"
+by = "haiku-5.5"
+same_as = "clan_chat:rule-f3200b43"

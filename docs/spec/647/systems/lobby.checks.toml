@@ -16,46 +16,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rule-2d4e965c"
-claim_hash = "2d4e965c5f"
-result = "ok"
-detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 47 (Instant Demo section): 'On [[9 June]] [[2010]], the ability to start an account in instant demo was removed, but players who already had an active account could still log in until it was removed completely on [[6 October]] [[2010]]'."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-17a58523"
-claim_hash = "17a5852323"
-result = "ok"
-detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 2: 'The RuneScape Lobby was introduced on 3 March 2010, along with the updates of Constitution, the iron smelting, and the Shattered Heart. It replaced the previous login screen.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-075dfd19"
-claim_hash = "075dfd19d0"
-result = "ok"
-detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 47: 'The option to play on the instant demo was introduced on 29 March 2010 on Runescape affiliate sites such as Miniclip.'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-41194250"
-claim_hash = "4119425078"
-result = "ok"
-detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 47: 'Players got access to 9 quests and a restricted world and their progress was saved to their computer however players did not have access to several main features including chat (Quick chat was available).'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
-fact = "rule-f18d6f3e"
-claim_hash = "f18d6f3e9f"
-result = "ok"
-detail = "wiki RuneScape Lobby revid 551370 (2011-05-21), line 47: 'Instant Demo was played on world [[901]].'"
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-145543c8"
 claim_hash = "145543c8dd"
 result = "ok"
@@ -128,14 +88,6 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "rule-9aee8b8b"
-claim_hash = "9aee8b8b82"
-result = "ok"
-detail = "wiki RuneScape Lobby revid 551370, 2011-05-21 (before build 2011-05-23), line 26: users cannot change friends chat settings from the lobby; line 28: those with permission to kick may temporarily ban users from the friends chat channel whether or not they are in the channel."
-checked = "2026-12-07"
-by = "haiku-5.5"
-
-[[checks]]
 fact = "rule-41a5b4d3"
 claim_hash = "41a5b4d36a"
 result = "ok"
@@ -152,17 +104,57 @@ checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
-fact = "if-lobbyscreen-com_191-op1"
-claim_hash = "5ca4fdb806"
+fact = "rule-2d4e965c"
+claim_hash = "2d4e965c5f"
 result = "ok"
-detail = "wiki RuneScape Lobby revid 551370, 2011-05-21 (before build 2011-05-23), section '== Friends Chat ==' (line 24) and line 26: 'This is almost exactly the same as the Friends Chat in-game.'"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21, before build 2011-05-23), line 47: 'On [[9 June]] [[2010]], the ability to start an account in instant demo was removed, but players who already had an active account could still log in until it was removed completely on [[6 October]] [[2010]]'. Numbers checked: 9, 2010, 6, 2010 all match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-17a58523"
+claim_hash = "17a5852323"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21, before build 2011-05-23), line 2: 'The RuneScape Lobby was introduced on [[3 March]] [[2010]], along with the updates of Constitution, the iron smelting, and the Shattered Heart.' Numbers checked: 3, 2010 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-075dfd19"
+claim_hash = "075dfd19d0"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21, before build 2011-05-23), line 47: 'The option to play on the instant demo was introduced on [[29 March]] [[2010]] on Runescape affiliate sites such as Miniclip.' Numbers checked: 29, 2010 match."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-41194250"
+claim_hash = "4119425078"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21, before build 2011-05-23), line 47: 'Players got access to 9 quests and a restricted world and their progress was saved to their computer however players did not have access to several main features including chat (Quick chat was available).' Number checked: 9 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "rule-f18d6f3e"
+claim_hash = "f18d6f3e9f"
+result = "ok"
+detail = "wiki RuneScape Lobby revid 551370 (2011-05-21, before build 2011-05-23), line 47: 'Instant Demo was played on world [[901]].' Number checked: 901 matches."
+checked = "2026-12-07"
+by = "haiku-5.5"
+
+[[checks]]
+fact = "if-lobbyscreen-com_191-op1"
+claim_hash = "38228939bd"
+result = "ok"
+detail = "wiki RuneScape Lobby, revid 551370 (2011-05-21), Friends Chat section, line 26: 'This is almost exactly the same as the [[Friends Chat]] in-game.' Claim has no numbers. Build date 2011-05-23, source is earlier, so not source-late."
 checked = "2026-12-07"
 by = "haiku-5.5"
 
 [[checks]]
 fact = "if-lobbyscreen_pane_friendschat-kick_button_layer-op1"
-claim_hash = "9aee8b8b82"
+claim_hash = "835bd6c590"
 result = "ok"
-detail = "wiki RuneScape Lobby revid 551370, 2011-05-21 (before build 2011-05-23), line 26: 'Users also cannot change their friends chat settings from the lobby.' and line 28: 'Those with permission to kick users within the friends chat channel may ban users temporarily from the friends chat channel if they are in the channel or not.'"
+detail = "wiki RuneScape Lobby, revid 551370 (2011-05-21), Friends Chat section, line 28: 'Those with permission to kick users within the friends chat channel may ban users temporarily from the friends chat channel if they are in the channel or not.' Claim has no numbers. Build date 2011-05-23, source is earlier, so not source-late."
 checked = "2026-12-07"
 by = "haiku-5.5"
