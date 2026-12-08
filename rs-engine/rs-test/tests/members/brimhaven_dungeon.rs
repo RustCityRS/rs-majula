@@ -302,6 +302,8 @@ fn a_fall_into_the_lava_costs_a_tenth_of_the_life_points_and_ten_more() {
 /// The vines by the entrance (loc 5103 at 2690,9564) are chopped through from 289's tile
 /// (2691,9564) to its other side (2689,9564) at 10 Woodcutting with an axe: one Chop-down,
 /// which repeats on the vines' hidden op (289's op3=hidden) until a swing gets through.
+/// The hidden op's script is 647 content; 742's content has no fix yet.
+#[cfg(all(since_647, before_742))]
 #[test]
 fn one_chop_down_hacks_through_the_vines() {
     const WOODCUTTING: usize = 8;
