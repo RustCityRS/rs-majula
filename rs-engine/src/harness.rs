@@ -111,6 +111,8 @@ use rs_vm::subject::ScriptSubject;
 use rs_vm::trigger::ServerTriggerType as Trigger;
 use rs_vm::{RegionUid, ScriptError};
 use runec::opcodes::{SETUP_PLAYER, TEST_OP};
+#[cfg(since_647)]
+use std::cell::Cell;
 use std::cell::RefCell;
 use std::net::{Ipv4Addr, SocketAddr};
 use std::time::Instant;
@@ -160,6 +162,10 @@ thread_local! {
     /// Sessions `setup_player` opened, kept open until the next reset. A
     /// dropped session would read to the engine as a disconnect.
     static SESSIONS: RefCell<Vec<HarnessClient>> = const { RefCell::new(Vec::new()) };
+    /// The email status the next harness logins get (the lobby's 0-4), as the
+    /// database would give it. 0 (unregistered) is the column's default.
+    #[cfg(since_647)]
+    static EMAIL_STATUS: Cell<u8> = const { Cell::new(0) };
 }
 
 /// The client side of a harness player's session.
@@ -725,6 +731,13 @@ impl HarnessClient {
 }
 
 impl Engine {
+    /// Sets the email status (the lobby's 0-4) the next harness logins get,
+    /// until [`harness_reset`](Self::harness_reset) puts it back to 0.
+    #[cfg(since_647)]
+    pub fn harness_set_email_status(&mut self, status: u8) {
+        EMAIL_STATUS.with(|s| s.set(status));
+    }
+
     /// Logs a player in with no socket behind it.
     ///
     /// Goes through [`accept_login`](Engine::accept_login) with a fresh
@@ -857,6 +870,8 @@ impl Engine {
                     member: true,
                     #[cfg(since_647)]
                     jcoins: 0,
+                    #[cfg(since_647)]
+                    email_status: EMAIL_STATUS.with(Cell::get),
                     last_login_ip: None,
                     chat_filters: None,
                 },
@@ -982,6 +997,8 @@ impl Engine {
             self.remove_player(pid);
         }
         SESSIONS.with(|s| s.borrow_mut().clear());
+        #[cfg(since_647)]
+        EMAIL_STATUS.with(|s| s.set(0));
         self.world_queue.clear();
         self.obj_delayed_queue.clear();
         self.pending_zone_events.clear();
