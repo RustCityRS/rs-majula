@@ -519,7 +519,8 @@ fn teleother_asks_the_target_and_sends_them_on_accept() {
         target.resume_pausebutton(com("teleport_other:teleport_accept"), u16::MAX);
         ticks(engine, &mut target, 8);
         let (x, z) = coord(engine, target.pid);
-        assert!((x - 2964).abs() <= 2 && (z - 3378).abs() <= 2, "{x},{z}");
+        // tele_coord 0_46_52_21_50 (2965,3378); map_findsquare picks within 2.
+        assert!((x - 2965).abs() <= 2 && (z - 3378).abs() <= 2, "{x},{z}");
     });
 }
 
