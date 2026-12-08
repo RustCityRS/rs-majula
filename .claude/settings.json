@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/skills/feature-spec/scripts/spec_check.py\" --hook"
+            "command": "f=\"$CLAUDE_PROJECT_DIR/docs/spec/feature-spec/scripts/spec_check.py\"; [ ! -f \"$f\" ] || python3 \"$f\" --hook"
           }
         ]
       }

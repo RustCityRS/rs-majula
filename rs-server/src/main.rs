@@ -632,7 +632,7 @@ pub struct ServerIO {
     cache: SharedCache,
     #[cfg(since_530)]
     content: Js5Service,
-    #[cfg(since_647)]
+    /// This world's `/jav_config.ws`; the lobby has none.
     jav_config: Option<Arc<str>>,
     rsa: &'static RsaKey,
     new_player_tx: UnboundedSender<LoginRequest>,
@@ -866,7 +866,7 @@ async fn serve_lobby(args: Args, secrets: Secrets) -> Result<()> {
     let result = select! {
         result = engine.run() => result,
         result = socket::serve(args.host.clone(), tcp, state.clone(), guards.game.clone(), guards.js5.clone()) => result,
-        () = http::serve(args.host, http, args.node_id.to_string(), args.members, state,
+        () = http::serve(args.host, http, state,
             guards.game, guards.js5, guards.http, false, args.real_ip_header.map(|v| &*Box::leak(v.into_boxed_str())),
             args.site_origin.map(|v| &*Box::leak(v.into_boxed_str()))) => Err(anyhow!("lobby HTTP listener stopped")),
         _ = shutdown_signal() => Ok(()),
@@ -1237,13 +1237,25 @@ async fn bootstrap(
         cache: SharedCache(cache),
         #[cfg(since_530)]
         content: Js5Service::World(js5_latest),
-        #[cfg(since_647)]
         jav_config: Some(
             http::client_config(
+                #[cfg(since_647)]
                 &args.world_address,
+                #[cfg(before_647)]
+                "",
+                #[cfg(since_530)]
                 world,
+                #[cfg(before_530)]
+                u16::from(args.node_id),
+                &args.node_id.to_string(),
+                #[cfg(since_647)]
                 &args.lobby_address,
+                #[cfg(before_647)]
+                "",
+                #[cfg(since_647)]
                 args.lobby_id,
+                #[cfg(before_647)]
+                0,
                 args.members,
             )
             .into(),
@@ -1286,8 +1298,7 @@ async fn bootstrap(
     drop(jaggrab_guard);
 
     info!("Accepting HTTP connections on: {}:{}", host, http);
-    #[cfg(not(rev = "742"))]
-    info!("Webclient available at: http://localhost:{}/rs2.cgi", http);
+    info!("Webclient available at: http://localhost:{}/", http);
     #[cfg(before_530)]
     if !cache.static_assets.contains_key("/mapview.js") {
         warn!("public/mapview.js is missing: the world map and the console's live map won't load");
@@ -1311,8 +1322,6 @@ async fn bootstrap(
     spawn(http::serve(
         host.to_string(),
         http,
-        args.node_id.to_string(),
-        args.members,
         server_state.clone(),
         guard.clone(),
         js5_guard.clone(),
