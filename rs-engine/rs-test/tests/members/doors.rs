@@ -26,6 +26,8 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::runner;
 use rs_test::server;
+#[cfg(all(since_647, before_742))]
+use rs_test::talk::{converse, talk_to};
 use rs_ver::TypeId;
 use std::fs;
 
@@ -436,5 +438,60 @@ fn edgevilles_trapdoor_opens_and_climbs_down_to_the_dungeon() {
         let (said, _) = run(engine, &mut client, 6);
         assert_eq!(said, ["You climb down through the trapdoor..."]);
         assert_eq!(coord(engine, client.pid), (x, 0, z + 6399));
+    });
+}
+
+/// The Wizards' Tower basement's three doors (cache 786's `large_door_33060` in `l48_149`) open as
+/// cache 786's `large_door_31828` (the same model, recolours, name and examine, op1 Close), and
+/// Rune Mysteries' Sedridor (2011 wiki rev 550888: "Look for him in the basement"), behind the
+/// 3108,9570 door, is reached from the ladder's landing.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn the_wizards_tower_basement_doors_open_to_sedridor() {
+    runner::on_loaded_engine(|engine| {
+        for (x, z, angle) in [(3105, 9564, 2), (3108, 9570, 0), (3111, 9559, 0)] {
+            assert_eq!(
+                loc_at(engine, "large_door_33060", x, z),
+                Some(angle),
+                "shut at {x},{z}"
+            );
+        }
+        let mut client = visitor(engine, "wizbasement", 3104, 9576);
+        let _ = engine.script_errors.take();
+        let door = loc_id(engine, "large_door_33060");
+        op_loc(&mut client, ClientProt::OpLoc1, (door, 3108, 9570));
+        let (said, _) = run(engine, &mut client, 20);
+        assert_eq!(
+            loc_at(engine, "large_door_33060", 3108, 9570),
+            None,
+            "the door opened: {said:?}"
+        );
+        let open = (3107..=3109)
+            .flat_map(|x| (9569..=9571).map(move |z| (x, z)))
+            .find(|&(x, z)| loc_at(engine, "large_door_31828", x, z).is_some());
+        assert!(open.is_some(), "large_door_31828 beside 3108,9570");
+
+        let sedridor = engine.cache.npcs.get_by_debugname("sedridor").unwrap().id;
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == sedridor)
+            .map(|n| n.npc.uid.nid())
+            .expect("Sedridor is spawned");
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 60);
+        assert!(
+            !talk.messages.iter().any(|m| m == "I can't reach that!"),
+            "{:?}",
+            talk.messages
+        );
+        assert!(
+            !talk.texts.is_empty(),
+            "Sedridor talks: {:?}",
+            talk.messages
+        );
+        assert!(engine.script_errors.take().is_empty());
     });
 }
