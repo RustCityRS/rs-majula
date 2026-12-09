@@ -3890,6 +3890,22 @@ impl ActivePlayer {
             static SCRATCH: RefCell<Packet> = RefCell::new(Packet::new(256));
         }
 
+        // 2011 shows the Wilderness's own combat level and range, which
+        // `refresh_pvp_appearance` works out each tick (see
+        // `Player::appearance_levels`); 742 has none of it here.
+        #[cfg(all(since_647, before_742))]
+        let (combat_level, combat_level_total) = match self.player.pvp_built {
+            Some((_, shown, total)) => (shown, total),
+            None => (self.player.combat_level, 0),
+        };
+        #[cfg(not(all(since_647, before_742)))]
+        let combat_level = self.player.combat_level;
+        #[cfg(since_742)]
+        let combat_level_total = 0;
+        #[cfg(all(since_647, before_742))]
+        let pvp_range = self.player.pvp_range;
+        #[cfg(since_742)]
+        let pvp_range = u8::MAX;
         let appearance: Box<[u8]> = SCRATCH.with_borrow_mut(|buf| {
             buf.pos = 0;
             let info = &self.player.info;
@@ -3914,7 +3930,11 @@ impl ActivePlayer {
                 bas: info.readyanim.unwrap_or(TypeId::new(DEFAULT_BAS)),
                 #[cfg(since_647)]
                 name: &self.player.shown_name(),
-                combat_level: self.player.combat_level,
+                combat_level,
+                #[cfg(since_647)]
+                combat_level_total,
+                #[cfg(since_647)]
+                pvp_range,
                 #[cfg(since_274)]
                 skill_level: self.player.skill_level,
             }
@@ -3924,6 +3944,35 @@ impl ActivePlayer {
 
         self.player.info.last_appearance = Some(clock);
         self.player.info.last_appearance_info = Some(appearance);
+    }
+
+    /// Rev-647: follows the player's Wilderness level, once a tick before the
+    /// appearance block is built. Crossing the Wilderness's edge runs
+    /// `[queue,wilderness_enter]` or `[queue,wilderness_exit]` (the level
+    /// overlay and the Attack option are content's), and a change of level
+    /// rebuilds the appearance, which carries the PvP range and the combat
+    /// level shown with or without Summoning (see
+    /// `Player::appearance_levels`).
+    #[cfg(all(since_647, before_742))]
+    pub fn refresh_pvp_appearance(&mut self) {
+        let level = self.player.pathing.coord.wilderness_level();
+        let range = if level == 0 { NO_PVP_RANGE } else { level };
+        let was_in = self.player.pvp_range != NO_PVP_RANGE;
+        self.player.pvp_range = range;
+        if was_in != (range != NO_PVP_RANGE) {
+            self.enqueue_zone_trigger(format_args!(
+                "[queue,wilderness_{}]",
+                if was_in { "exit" } else { "enter" }
+            ));
+        }
+        let (shown, total) = self.player.appearance_levels(engine().members);
+        if self.player.pvp_built == Some((range, shown, total)) {
+            return;
+        }
+        self.player.pvp_built = Some((range, shown, total));
+        if let Some(appearance) = self.player.info.appearance {
+            self.buildappearance(appearance);
+        }
     }
 
     /// What the player looks like: what they wear, or the npc they turned

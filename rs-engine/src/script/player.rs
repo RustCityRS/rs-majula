@@ -1504,7 +1504,7 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** reads `self.player.headicons`
-    fn headicons_get(&self) -> u8 {
+    fn headicons_get(&self) -> u16 {
         self.player.headicons
     }
 
@@ -1514,7 +1514,7 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** sets `self.player.headicons`
-    fn headicons_set(&mut self, headicons: u8) {
+    fn headicons_set(&mut self, headicons: u16) {
         self.player.headicons = headicons;
     }
 
