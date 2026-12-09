@@ -1,12 +1,13 @@
 // The resting musicians: Talk-to (op1) and Listen-to (op3), and resting
 // itself (the run orb's Rest, player/scripts/run.rs2).
 //
-// Sources (wiki revisions; Wayback was offline when this was built):
+// Sources (wiki revisions):
 // - Rest, revid 549877 (2011-04-29): resting regenerates run energy and life
 //   points; you sit and turn to face the musician; anything but talking stops
 //   it; no resting while poisoned or under attack; the orb shows a resting
 //   icon. Run energy at agility 1: 2.8%/s resting, 3.8%/s by a musician.
-// - Musician, revid 544568 (2011-05-14): a musician at 75 agility fills run
+// - Musician, revid 544568 (2011-05-14): resting within 3 squares of a
+//   musician, or Listen-to, counts as listening; at 75 agility it fills run
 //   energy in 18 s; life points three times as fast; quotes the snake oil line.
 // - Energy, revid 530965 (2011-01): at 99 agility a musician fills it in
 //   about 15 s.
@@ -23,9 +24,10 @@
 //   topstat_run_button_update): %option_run 3 shows resting, 4 resting by a
 //   musician.
 // - The three seated poses (cache 786, matched frame to frame): render anims
-//   1549, 1550 and 1551 loop rest_ready1-3; rest_sit1-3 end on, and
-//   rest_stand1-3 start from, their frames. The rest_* seq names are ours:
-//   neither the OSRS gamevals nor the 2026-06-02 RS3 dump name these ids.
+//   1549, 1550 and 1551 loop seq_5732, seq_11787 and seq_2920; the sit-downs
+//   seq_5713, seq_11786 and seq_2716 end on, and the stand-ups seq_5748,
+//   seq_11788 and seq_2921 start from, their frames. Neither the OSRS
+//   gamevals nor the 2026-06-02 RS3 dump name these ids, so they stay seq_N.
 
 // ── Talk-to ────────────────────────────────────────────────────────────────
 
@@ -240,8 +242,8 @@ while (true) {
 [apnpc3,rest_musician_wilderness_west] @musician_listen;
 [apnpc3,goblin_musician] @musician_listen;
 
-// Rest: "nice and close to the musician". How close no source says; the
-// player walks to within ^musician_listen_range.
+// Rest: "within 3 squares of a Musician" (Musician 544568); the player walks
+// to within ^musician_listen_range.
 [label,musician_listen]
 if (npc_range(coord) > ^musician_listen_range) {
     p_aprange(^musician_listen_range);
@@ -280,16 +282,16 @@ if (%poison > 0 | add(%lastcombat, 8) > map_clock) {
 }
 def_int $prev = ~rest_prev_run;
 def_int $pos = calc(random(3) + 1);
-// The render anims (BAS) 1549-1551 loop rest_ready1-3; readyanim takes the
+// The render anims (BAS) 1549-1551 loop the seated poses; readyanim takes the
 // BAS id as an int.
 def_int $bas = 1549;
 if ($pos = 1) {
-    anim(rest_sit1, 0);
+    anim(seq_5713, 0);
 } else if ($pos = 2) {
-    anim(rest_sit2, 0);
+    anim(seq_11786, 0);
     $bas = 1550;
 } else {
-    anim(rest_sit3, 0);
+    anim(seq_2716, 0);
     $bas = 1551;
 }
 readyanim($bas);
@@ -329,11 +331,11 @@ if (%option_run >= ^player_run_rest) {
     %option_run = $prev;
 }
 if ($pos = 1) {
-    anim(rest_stand1, 0);
+    anim(seq_5748, 0);
 } else if ($pos = 2) {
-    anim(rest_stand2, 0);
+    anim(seq_11788, 0);
 } else {
-    anim(rest_stand3, 0);
+    anim(seq_2921, 0);
 }
 ~update_bas;
 

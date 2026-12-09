@@ -7640,15 +7640,15 @@ readyanim=seq_11809,seq_11809
 
 // 1549
 [bas_1549]
-readyanim=rest_ready1,human_walk_f
+readyanim=seq_5732,human_walk_f
 
 // 1550
 [bas_1550]
-readyanim=rest_ready2,human_walk_f
+readyanim=seq_11787,human_walk_f
 
 // 1551
 [bas_1551]
-readyanim=rest_ready3,human_walk_f
+readyanim=seq_2920,human_walk_f
 
 // 1552
 [bas_1552]
