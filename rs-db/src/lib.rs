@@ -46,6 +46,7 @@ mod appeal;
 mod clan;
 mod device;
 mod economy;
+mod email;
 mod hiscores;
 mod history;
 mod investigate;
@@ -60,6 +61,7 @@ mod news;
 mod password;
 mod player;
 mod recovery;
+mod recovery_questions;
 mod recovery_request;
 mod replay;
 mod save;
@@ -71,14 +73,19 @@ mod world;
 
 pub use account::{Account, AccountDeleted, AccountLogin};
 pub use appeal::{AppealFiled, AppealLogin, AppealRecord, NewAppeal};
-pub use clan::{ClanFounded, ClanMember, ClanRecord, ClanVar, RANK_OWNER};
+pub use clan::{
+    ASSIGNABLE_RANKS, ClanEdit, ClanEdited, ClanFounded, ClanMember, ClanRecord, ClanSetting,
+    ClanVar, MAX_CLAN_MEMBERS, RANK_ADMIN, RANK_DEPUTY_OWNER, RANK_OWNER, may_edit_clanmate,
+    may_recruit,
+};
 pub use device::{DeviceCheck, software_graphics};
 pub use economy::{
     GraphAccount, ItemHolder, ItemSource, ItemTotal, TopReceiver, TraceStep, TradeEdge, TradeGraph,
 };
+pub use email::{CodeExpiry, EmailRegistration, PendingCode, status as email_status};
 pub use hiscores::{
-    HISCORE_CATEGORIES, HiscoreEntry, HiscoreRank, HiscoreStanding, KeptOff, PlayerHiscores,
-    StandingRow,
+    HISCORE_CATEGORIES, HiscoreEntry, HiscoreRank, HiscoreStanding, KeptOff, MIN_RANKED_LEVEL,
+    PlayerHiscores, StandingRow,
 };
 pub use history::{SavePoint, SaveProgress};
 pub use investigate::{AccountActivity, AnticheatLeader};
@@ -101,6 +108,9 @@ pub use password::{
 };
 pub use player::{Credentials, NewPlayer, Sanctions, millis};
 pub use recovery::{CODE_ALPHABET, RESET_LOCKED, ResetCode, code_from_bits};
+pub use recovery_questions::{
+    PENDING_DAYS, QUESTIONS, RecoveryQuestionsSet, RecoveryQuestionsState,
+};
 pub use recovery_request::{
     NewRecovery, RECOVERIES_PER_ADDRESS, RECOVERIES_WAITING, RecoveryAnswers, RecoveryDecided,
     RecoveryFacts, RecoveryFiled, RecoveryRecord,
