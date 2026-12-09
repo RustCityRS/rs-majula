@@ -933,9 +933,6 @@ fn error_page_name(path: &str) -> Option<&str> {
 pub fn static_asset_content_type(path: &str) -> Option<&'static str> {
     match path.rsplit_once('.')?.1 {
         "js" | "mjs" => Some("application/javascript"),
-        "wasm" => Some("application/wasm"),
-        "sf2" => Some("application/octet-stream"),
-        "ico" => Some("image/vnd.microsoft.icon"),
         #[cfg(rev = "530")]
         "ws" if error_page_name(path).is_some() => Some("text/html; charset=UTF-8"),
         _ => None,
@@ -981,7 +978,7 @@ fn load_assets_recursive(
                 .unwrap_or(&path)
                 .to_string_lossy()
                 .replace('\\', "/");
-            // The 530 client opens error pages relative to /rs2.cgi.
+            // The 530 client opens error pages beside its page.
             #[cfg(rev = "530")]
             let key = error_page_name(&key).unwrap_or(&key);
             let key = format!("/{key}");
