@@ -45,16 +45,18 @@ def_int $bit = multiply(0x1, pow(2, $icon));
 headicons_set(or($current, $bit));
 buildappearance(worn);
 
+// Takes the bit off only when it is on: and(current, current - bit) cleared
+// other bits when it was off (putting out a prayer that wasn't on).
 [proc,headicon_del](int $icon)
 def_int $current = headicons_get;
 def_int $bit = multiply(0x1, pow(2, $icon));
-headicons_set(and($current, sub($current, $bit)));
+headicons_set(sub($current, and($current, $bit)));
 buildappearance(worn);
 
 [proc,.headicon_del](int $icon)
 def_int $current = .headicons_get;
 def_int $bit = multiply(0x1, pow(2, $icon));
-.headicons_set(and($current, sub($current, $bit)));
+.headicons_set(sub($current, and($current, $bit)));
 .buildappearance(worn);
 
 [proc,headicon_exists](int $icon)(boolean)

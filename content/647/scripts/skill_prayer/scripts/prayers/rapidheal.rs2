@@ -17,8 +17,6 @@ if ($data = null) {
 if (%prayer7 = ^true) {
     %prayer7 = ^false;
     ~prayer_deactivate(^prayer_rapidheal);
-    cleartimer(health_regen);
-    settimer(health_regen, 100);
     return;
 }
 if (~prayer_checks($data) = false) {
@@ -37,5 +35,3 @@ if (stat_base(prayer) < $levelreq){
 }
 %prayer7 = ^true;
 ~prayer_activate($data);
-cleartimer(health_regen);
-settimer(health_regen, 50);
