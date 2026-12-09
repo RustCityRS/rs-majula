@@ -3841,13 +3841,28 @@ transmit=yes
 [dream_main3]
 
 // 1006
-[varplayer_1006]
+[prayer_rapid_renewal_unlocked]
+// Server-only: varp 1006 has no data in cache 786 and no clientscript reads it.
+// 1 once the Scroll of renewal has been read, which unlocks the Rapid Renewal
+// prayer. No source says where 2011 kept the unlock.
+type=int
+scope=perm
 
 // 1007
-[varplayer_1007]
+[prayer_rigour_unlocked]
+// Server-only: varp 1007 has no data in cache 786 and no clientscript reads it.
+// 1 once the Scroll of rigour has been read, which unlocks the Rigour
+// prayer. No source says where 2011 kept the unlock.
+type=int
+scope=perm
 
 // 1008
-[varplayer_1008]
+[prayer_augury_unlocked]
+// Server-only: varp 1008 has no data in cache 786 and no clientscript reads it.
+// 1 once the Scroll of augury has been read, which unlocks the Augury
+// prayer. No source says where 2011 kept the unlock.
+type=int
+scope=perm
 
 // 1009
 [musicmulti_16]
