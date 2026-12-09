@@ -707,10 +707,12 @@ node, and the nodes join into one cluster for cross-world social features.
    build, so old worlds keep running during a rollout, as long as each migration is backward
    compatible.
 
-4. **Patch every release you deploy.** The repo's `.keys/classic/private.pem` is public. Copy
+4. **Patch every release you deploy.** The repo's `.keys/classic/private.pem` and
+   `.keys/js5/private.pem` (647 and 742) are public. Copy
    `deploy/web/patch.py` to the server, and in each unpacked release, before starting the world, run
    `python3 /path/to/patch.py` (it needs `openssl`).
-    - It writes a new key and patches `public/<rev>/client.js` to match. Run it on the server
+    - It writes a new key (the one that revision's server reads) and patches
+      `public/<rev>/client.js` to match. Run it on the server
       only, and never commit or upload the key. The Java client keeps the old key, so it can't
       log in afterwards.
 
