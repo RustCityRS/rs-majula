@@ -46,3 +46,9 @@ if (.npc_find(npc_coord, duck, 1, 1) = true) {
     .npc_queue(5, 0, 2);
 }
 gosub(npc_death);
+// 2011 wiki (Duck rev 529630, Drake rev 529395): land ducks and the drake drop
+// bones; water ducks carry death_drop null.
+def_namedobj $drop = npc_param(death_drop);
+if ($drop ! null & npc_findhero = ^true) {
+    obj_add(npc_coord, $drop, 1, ^lootdrop_duration);
+}

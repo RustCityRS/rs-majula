@@ -1,4 +1,4 @@
-// https://oldschool.runescape.wiki/w/Chicken#Drops
+// 2011 wiki Chicken rev 525370 (feathers); the rest is 289's table.
 [ai_queue3,_chicken]
 gosub(npc_death);
 if (npc_findhero = ^false) {
@@ -13,10 +13,13 @@ gosub(trail_checkmediumdrop);
 // Normal drop
 obj_add(npc_coord, raw_chicken, 1, ^lootdrop_duration);
 
-// Other
-def_int $rng = random(128);
-if ($rng < 32) {
-    obj_add(npc_coord, feather, 15, ^lootdrop_duration);
-} else if ($rng < 64) {
+// Feathers: always, 5, 10 or 15 (2011 wiki Chicken rev 525370; the split among
+// the three amounts is not given).
+def_int $rng = random(3);
+if ($rng = 0) {
     obj_add(npc_coord, feather, 5, ^lootdrop_duration);
+} else if ($rng = 1) {
+    obj_add(npc_coord, feather, 10, ^lootdrop_duration);
+} else {
+    obj_add(npc_coord, feather, 15, ^lootdrop_duration);
 }

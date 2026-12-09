@@ -20,7 +20,7 @@ assert_true(obj_find($at, bones))
 assert_true(obj_find($at, raw_beef))
 assert_true(obj_find($at, cow_hide))
 
-// A chicken: its bones and raw chicken every time (feathers half the time).
+// A chicken: its bones and raw chicken every time (and feathers: 2011 wiki).
 [label,test_a_chicken_drops_bones_and_raw_chicken]
 setup_player("test_player")
 p_telejump(0_50_50_30_36)
@@ -110,3 +110,41 @@ npc_queue(3, 0, 0)
 test_tick(5)
 assert_true(obj_find($at, dragon_bones))
 assert_true(obj_find($at, steel_bar))
+
+// Lumbridge, wiki 2011 (Chicken rev 525370: Feather "Always", quantity 5, 10
+// or 15; Imp rev 537779: Impious ashes "Always"; Drake rev 529395: Bones
+// "Always").
+[label,test_a_chicken_always_drops_feathers]
+setup_player("test_player")
+p_telejump(0_50_50_30_48)
+def_int $i = 0;
+while ($i < 8) {
+    npc_add(movecoord(coord, 2, 0, $i), chicken, 50)
+    def_coord $at = npc_coord;
+    npc_heropoints(30)
+    npc_queue(3, 0, 0)
+    test_tick(5)
+    assert_true(obj_find($at, feather))
+    $i = calc($i + 1);
+}
+
+[label,test_an_imp_drops_impious_ashes]
+setup_player("test_player")
+p_telejump(0_50_50_30_52)
+npc_add(movecoord(coord, 2, 0, 0), imp, 50)
+def_coord $at = npc_coord;
+npc_heropoints(30)
+npc_queue(3, 0, 0)
+test_tick(5)
+assert_true(obj_find($at, impious_ashes))
+assert_false(obj_find($at, ashes))
+
+[label,test_a_drake_drops_bones]
+setup_player("test_player")
+p_telejump(0_50_50_30_56)
+npc_add(movecoord(coord, 2, 0, 0), duck_update_on_land_drake, 50)
+def_coord $at = npc_coord;
+npc_heropoints(30)
+npc_queue(3, 0, 0)
+test_tick(5)
+assert_true(obj_find($at, bones))
