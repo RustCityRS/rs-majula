@@ -1,0 +1,32 @@
+// The Blood Pact's stages: varbit lumbcat_quest (bits 0-5 of varp lumbcat_base).
+// 2011's: cache 786 fixes four values. Quest config 172 starts the quest at 10 and completes it at
+// 60 (^bloodpact_complete, general/configs/quest.constant); Xenia by the church
+// (lumbcat_xenia_at_entrance) shows as xenia_11476 at 0, 10, 11 and 55 and as Xenia at 60; Ilona
+// outside (lumbcat_prisoner_outside) shows untied from 55.
+^bloodpact_not_started = 0
+^bloodpact_started = 10
+// No source found: our own stage values from here to ^bloodpact_untied, each one step of the
+// 2014 transcript (2011 wiki, The Blood Pact) in its order.
+// The cutscene seen (11 is one of Xenia's multinpc values, so a stage of its own).
+^bloodpact_cutscene_seen = 11
+// Xenia wounded: Kayle to fight.
+^bloodpact_xenia_wounded = 12
+// Kayle down, not yet killed or spared.
+^bloodpact_kayle_defeated = 20
+^bloodpact_kayle_done = 25
+// Caitlin down, not yet killed or spared.
+^bloodpact_caitlin_defeated = 30
+^bloodpact_caitlin_done = 35
+// The winch turned: the spear walls down.
+^bloodpact_winch = 40
+// The tomb door opened: Reese fighting.
+^bloodpact_reese_fighting = 45
+// Reese down, not yet dealt with.
+^bloodpact_reese_defeated = 50
+// Reese dead: Ilona to untie.
+^bloodpact_reese_done = 52
+// Out with Ilona (55: Ilona's and Xenia's multinpc value outside).
+^bloodpact_untied = 55
+
+// No source found: how long the copy's added locs stay (ticks), longer than a play-through.
+^bloodpact_duration = 30000
