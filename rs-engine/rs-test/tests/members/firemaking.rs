@@ -236,7 +236,9 @@ fn a_firelighter_colours_logs_which_burn_in_that_colour() {
             let mut tries = 0;
             loop {
                 at = fresh_tile();
-                client = lighter(engine, "colours", at, 1, &[(logs, 1), (firelighter, 3)]);
+                // Firemaking 99: 289's roll (stat_random 64/512) always catches there, where
+                // level 1's one in four can miss for all 60 ticks.
+                client = lighter(engine, "colours", at, 99, &[(logs, 1), (firelighter, 3)]);
                 // The firelighter on the logs, then (the other half) the logs on the firelighter.
                 if i % 2 == 0 {
                     client.if_button_t(BACKPACK, 2, firelighter, BACKPACK, 1, logs);
