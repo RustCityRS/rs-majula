@@ -842,6 +842,11 @@ impl ActivePlayer {
             } else if self.player.modal_state & MODAL_MAIN != MODAL_NONE {
                 if let Some(main) = self.player.modal_main {
                     self.if_open_main(main);
+                    // Its drop-downs take their clicks once it is open.
+                    #[cfg(all(since_647, before_742))]
+                    if main == crate::clan_settings::CLANSETTINGS {
+                        crate::clan_settings::opened(self);
+                    }
                 }
             } else if self.player.modal_state & MODAL_CHAT != MODAL_NONE {
                 if let Some(chat) = self.player.modal_chat {
@@ -5089,5 +5094,10 @@ impl SocialClient for ActivePlayer {
 
     fn shown_name(&self) -> String {
         self.player.shown_name()
+    }
+
+    #[cfg(all(since_647, before_742))]
+    fn clan_changed(&mut self, in_clan: bool) {
+        crate::clan_founding::clan_changed(self, in_clan);
     }
 }
