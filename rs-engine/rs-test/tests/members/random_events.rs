@@ -928,9 +928,6 @@ fn each_random_event_s_arena_takes_a_player_who_can_walk_there() {
     });
 }
 
-#[cfg(rev = "647")]
-use rs_test::talk;
-
 /// 2011's Drill Demon (macro_event_drill_demon.rs2): `~macro_event 10`.
 #[cfg(rev = "647")]
 const DRILL_DEMON: &str = "~macro_event 10";
