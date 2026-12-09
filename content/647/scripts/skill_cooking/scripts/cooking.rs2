@@ -201,6 +201,7 @@ inv_del(inv, $uncooked_item, 1);
 
 if ($passes_roll = true) {
     inv_add(inv, $cooked_item, 1);
+    ~task_lumbridge_cooked($cooked_item);
     if (compare($succesmessage, "0") ! 0) {
         mes($succesmessage);
     }
