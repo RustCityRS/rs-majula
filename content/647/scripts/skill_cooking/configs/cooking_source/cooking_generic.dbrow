@@ -108,7 +108,7 @@ data=uncooked,raw_lava_eel
 data=cooked,lava_eel
 data=burnt,lava_eel
 data=levelrequired,53
-data=experience,1400
+data=experience,300
 data=successchance,1,1
 
 [cooking_generic_wrapped_oomlie]
@@ -221,6 +221,21 @@ data=experience,300
 data=successchance,128,512
 data=successchance_cookomatic,138,532
 data=successmessage,The shrimps are now nicely cooked.
+
+[cooking_generic_crayfish]
+// 2011's: wiki "Crayfish" rev 526978 (2011-05-01): Cooking 1, 30 xp; its cooking table says it stops
+// burning at 29 (its text says 30; "Cooking/Burn level" rev 526485, 2011-05-12, says 28).
+// Void's, unconfirmed: 128 out of 256 at level 1, as shrimps'. 574 makes stat_random reach 256 at
+// level 29 (91 + 164 + 1) and not at 28 (92 + 158 + 1).
+// Void's, unconfirmed: the line.
+table=cooking_generic
+data=uncooked,raw_crayfish
+data=cooked,crayfish
+data=burnt,burnt_crayfish
+data=levelrequired,1
+data=experience,300
+data=successchance,128,574
+data=successmessage,You successfully cook some crayfish.
 
 [cooking_generic_anchovies]
 table=cooking_generic
@@ -458,7 +473,7 @@ data=uncooked,unfinished_drunk_dragon3
 data=cooked,drunk_dragon
 data=burnt,null
 data=levelrequired,1
-data=experience,600
+data=experience,1600
 data=successchance,1,1
 data=cookmessage_range,You briefly warm the drink in the oven...
 data=cantcookmessage_fire,You need a proper oven to cook that.

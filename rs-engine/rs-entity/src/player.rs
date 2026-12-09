@@ -77,6 +77,11 @@ impl StaffModLevel {
 #[cfg(since_647)]
 pub const STAT_ANIMALLORE: usize = 23;
 
+/// Rev-647: the appearance's PvP range when the player is not in the
+/// Wilderness: the client limits no one's colouring by it.
+#[cfg(all(since_647, before_742))]
+pub const NO_PVP_RANGE: u8 = u8::MAX;
+
 /// Rev-647 chat modes, as CHAT_SETMODE carries them (CS2 op 5006): typed chat
 /// goes to public chat, the friends chat, the player's clan chat, or the clan
 /// chat they visit as a guest.
@@ -175,7 +180,18 @@ pub struct Player {
     pub modal_tutorial: Option<u16>,
     pub refresh_modal: bool,
     pub refresh_modal_close: bool,
+    #[cfg(all(since_647, before_742))]
+    pub pvp_range: u8,
+    #[cfg(all(since_647, before_742))]
+    pub pvp_built: Option<(u8, u8, u8)>,
+    /// Rev-647: subs a script mounted inside a modal that opens at the end of
+    /// this tick, as (sub, parent com). They go out after the modal's own
+    /// IF_OPENSUB (see [`Player::modal_pending`]).
+    #[cfg(all(since_647, before_742))]
+    pub pending_subs: Vec<(u16, i32)>,
     pub request_modal_close: bool,
+    #[cfg(since_647)]
+    pub client_closed: Option<(u32, Vec<u16>)>,
     pub chat_filters: u8,
     pub logout_requested: bool,
     pub logout_idle_requested: bool,
@@ -344,7 +360,15 @@ impl Player {
             modal_tutorial: None,
             refresh_modal: false,
             refresh_modal_close: false,
+            #[cfg(all(since_647, before_742))]
+            pvp_range: NO_PVP_RANGE,
+            #[cfg(all(since_647, before_742))]
+            pvp_built: None,
+            #[cfg(all(since_647, before_742))]
+            pending_subs: Vec::new(),
             request_modal_close: false,
+            #[cfg(since_647)]
+            client_closed: None,
             chat_filters: 0,
             logout_requested: false,
             logout_idle_requested: false,
@@ -437,13 +461,40 @@ impl Player {
     /// Rev-647: the IF_OPENSUB type for a sub mounted on `parent` (see
     /// [`SubTable::kind`]). A main or chat modal mounts as type 0 at the end
     /// of the tick, after the script.
+    ///
+    /// At 647 a sub inside a modal is type 3, not the modal's 0. The 647
+    /// client empties the menu when its walk reaches a type-0 sub, after
+    /// the layer's own children have added theirs, so nothing under a
+    /// type-0 sub can be clicked: the Bank PIN keypad's fourth digit
+    /// (bankpin_main:com_6..15, pause buttons on the layer bankpin_numbers
+    /// mounts on) never sent a click. A type-3 sub skips that, and the
+    /// client closes it with the interface it is in (`CloseSubinterface`
+    /// closes only type-3 children), as [`SubTable::closed`] does.
     #[cfg(since_530)]
     pub fn sub_kind(&self, parent: i32) -> u8 {
         let iface = (parent as u32 >> 16) as u16;
-        if self.modal_main == Some(iface) || self.modal_chat == Some(iface) {
-            return 0;
+        let kind = if self.modal_main == Some(iface) || self.modal_chat == Some(iface) {
+            0
+        } else {
+            self.subs.kind(parent)
+        };
+        #[cfg(all(since_647, before_742))]
+        if kind == 0 {
+            return 3;
         }
-        self.subs.kind(parent)
+        kind
+    }
+
+    /// Rev-647: whether `parent` lies in a main or chat modal the script has
+    /// opened and the end of the tick has yet to mount. A sub opened there
+    /// goes out after the modal, as the 2011 server's own order is: the client
+    /// closes the type-3 subs of a modal it re-mounts over itself (the Bank
+    /// PIN keypad opens again to confirm a PIN), so a pad sent first would be
+    /// closed by the mount that follows.
+    #[cfg(all(since_647, before_742))]
+    pub fn modal_pending(&self, parent: i32) -> bool {
+        let iface = (parent as u32 >> 16) as u16;
+        self.refresh_modal && (self.modal_main == Some(iface) || self.modal_chat == Some(iface))
     }
 
     /// Rev-647: whether interface `iface` is on screen under the toplevel
@@ -630,6 +681,36 @@ impl Player {
     /// # Call Stack
     /// **Called by:** `impl ScriptPlayer for ActivePlayer`
     pub fn get_combat_level(&self) -> u8 {
+        self.combat_level_counting(true)
+    }
+
+    /// Rev-647: the two combat levels the appearance carries (see
+    /// `Appearance`): the level other players see, and the
+    /// level with Summoning counted in it, which the client shows apart ("79+6")
+    /// when it is the higher. 2011 counts Summoning on members' worlds
+    /// outside the Wilderness and shows the level without it in the
+    /// Wilderness (2011 wiki, Combat level, 18 May 2011); a free world has no
+    /// Summoning in its level at all.
+    #[cfg(all(since_647, before_742))]
+    pub fn appearance_levels(&self, members: bool) -> (u8, u8) {
+        let without = self.combat_level_counting(false);
+        if !members {
+            return (without, without);
+        }
+        let with = self.combat_level_counting(true);
+        if self.pvp_range == NO_PVP_RANGE {
+            (with, with)
+        } else {
+            (without, with)
+        }
+    }
+
+    /// The combat level with or without Summoning counted in it. 2011 counts
+    /// Summoning on members' worlds outside the Wilderness (2011 wiki, Combat
+    /// level, 18 May 2011), and elsewhere shows the level without it.
+    fn combat_level_counting(&self, summoning: bool) -> u8 {
+        #[cfg(not(since_647))]
+        let _ = summoning;
         let levels = &self.stats.base_levels;
         let defence = levels[PlayerStat::Defence as usize] as u32;
         let hitpoints = levels[PlayerStat::Hitpoints as usize] as u32;
@@ -643,11 +724,14 @@ impl Player {
         let base_sum = defence + hitpoints + (prayer >> 1);
         // 2011's: Summoning counts as Prayer does, "+ 1/2 summoning" inside the quarter (2011
         // wiki, Combat level, 18 May 2011), on members' worlds outside the Wilderness. A level
-        // of 1, all a free player has, adds nothing. In the Wilderness without a familiar,
-        // pouch or scroll it is shown apart ("79+6"): not done, the Wilderness level is not
-        // ported.
+        // of 1, all a free player has, adds nothing.
         #[cfg(since_647)]
-        let base_sum = base_sum + (levels[STAT_ANIMALLORE] as u32 >> 1);
+        let base_sum = base_sum
+            + if summoning {
+                levels[STAT_ANIMALLORE] as u32 >> 1
+            } else {
+                0
+            };
         let melee_sum = attack + strength;
         let range_sum = (ranged >> 1) + ranged;
         let magic_sum = (magic >> 1) + magic;
@@ -1498,6 +1582,31 @@ mod combat_level_tests {
             player.stats.base_levels[i] = lvl as u16;
         }
         player
+    }
+
+    /// 2011's (2011 wiki, Combat level, 18 May 2011): on a members' world Summoning counts
+    /// outside the Wilderness and is shown apart in it ("79+6"); a free world leaves it out.
+    #[cfg(all(since_647, before_742))]
+    #[test]
+    fn summoning_is_shown_apart_in_the_wilderness() {
+        let mut p = player_with([60, 60, 60, 60, 1, 60, 1]);
+        p.stats.base_levels[STAT_ANIMALLORE] = 80;
+        let without = p.combat_level_counting(false);
+        let with = p.get_combat_level();
+        assert!(with > without);
+        assert_eq!(p.appearance_levels(true), (with, with), "outside it counts");
+        assert_eq!(
+            p.appearance_levels(false),
+            (without, without),
+            "a free world has none"
+        );
+        p.pvp_range = 20;
+        assert_eq!(
+            p.appearance_levels(true),
+            (without, with),
+            "shown as without+extra"
+        );
+        assert_eq!(p.appearance_levels(false), (without, without));
     }
 
     /// 2011's: half the Summoning level joins Defence, Constitution and half Prayer (2011 wiki,

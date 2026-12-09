@@ -1,13 +1,14 @@
 use crate::cached::Cached;
 use crate::metrics::Metrics;
 use crate::rate_limit::RateLimit;
+use crate::routes::Headline;
 use crate::templates::Templates;
 use crate::token::SignInTokens;
 use crate::turnstile::Turnstile;
 use crate::worlds::{LiveWorlds, World};
 use axum::http::{HeaderMap, HeaderName, StatusCode};
 use axum::response::{IntoResponse, Response};
-use rs_db::{Db, NewsSummary, Passwords};
+use rs_db::{Db, Passwords};
 use rs_pack::cache::wordenc::WordEncProvider;
 #[cfg(before_530)]
 use rs_pack::pack::wordenc::pack_wordenc;
@@ -31,9 +32,15 @@ pub struct App {
     pub templates: Templates,
     /// The title page's latest posts; cleared whenever news is saved or
     /// deleted.
-    pub latest_news: Cached<Vec<NewsSummary>>,
+    pub latest_news: Cached<Vec<Headline>>,
     /// The Message Centre's sign-ins, carried from page to page.
     pub tokens: SignInTokens,
+    /// The 2011 site's login cookie (`m=weblogin`).
+    #[cfg(since_647)]
+    pub sessions: SignInTokens,
+    /// Sends the email registration pages' codes; `None` if no key is set.
+    #[cfg(since_647)]
+    pub mail: Option<crate::mail::Mailer>,
     /// Registration's person check; `None` leaves it off.
     pub turnstile: Option<Turnstile>,
     /// `/create` submissions, each of which checks a username.

@@ -48,7 +48,8 @@ pub enum AccountDeleted {
 /// earlier ones, the
 /// hiscores, logins, chat, game events, item events, recordings (when and
 /// where, not the anti-cheat checks' verdicts), the reports they made, the
-/// sanctions given them, their appeals and recovery requests, and the
+/// sanctions given them, their appeals and recovery requests, their recovery questions (never
+/// the answers' hashes), and the
 /// messages staff sent them (never naming who sent them). `$2` is their
 /// friends list and `$3` their ignore list, as names.
 const EXPORT: &str = "
@@ -92,6 +93,10 @@ SELECT jsonb_build_object(
   'recovery_requests', (SELECT coalesce(jsonb_agg(to_jsonb(r) - ARRAY['player_id', 'key_hash', 'case_id', 'decided_by']
                                                   ORDER BY r.created_at), '[]')
                         FROM recovery_requests r WHERE r.player_id = p.id),
+  'recovery_questions', (SELECT coalesce(jsonb_agg(jsonb_build_object(
+                             'questions', q.questions, 'set_at', q.set_at, 'active_at', q.active_at)
+                             ORDER BY q.active_at), '[]')
+                         FROM recovery_question_sets q WHERE q.player_id = p.id),
   'messages', (SELECT coalesce(jsonb_agg(jsonb_build_object(
                    'subject', m.subject, 'text', m.body, 'sent_at', m.created_at, 'read_at', m.read_at)
                    ORDER BY m.id), '[]')

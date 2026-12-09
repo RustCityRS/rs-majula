@@ -75,6 +75,8 @@ impl Engine {
             }
         }
         active.rebuild_normal(false);
+        #[cfg(all(since_647, before_742))]
+        active.refresh_pvp_appearance();
         if active.player.info.masks & PlayerInfoProt::Appearance as u16 != 0 {
             active.generateappearance(self.clock);
         }
