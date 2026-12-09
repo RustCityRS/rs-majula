@@ -13,15 +13,28 @@
 [opnpc3,ecosystem_leprechaun] ~farming_tools_open;
 [opnpc3,myarm_leprechaun] ~farming_tools_open;
 
-// Using an item on a tool leprechaun. 2011's: wiki "Tool leprechaun" rev 4274570 (2011-05-13)
-// and rev 4291484 (2011-05-18) agree: "when the player attempts to exchange a banknote, the
-// leprechaun will exlaim, "That IS a banknote!"".
-// Not sourced, so not built: the crops he notes and his line when he does, and which of his two
-// refusals ("Nay, I've got no banknotes to exchange for that item" / "Nay, I can't turn that
-// into a banknote.") goes with which item; anything else gets the default message.
-// Not sourced: the chathead expression; neutral.
+// Using an item on a tool leprechaun. A banknote: wiki "Tool leprechaun" rev 4274570
+// (2011-05-13) and rev 4291484 (2011-05-18) agree: "when the player attempts to exchange a
+// banknote, the leprechaun will exlaim, "That IS a banknote!"".
+// A crop: the same two revisions, "he will swap harvested crops for banknotes if the player uses
+// the item on him - this includes clean herbs"; wiki "Farming" rev 4267411 (2011-05-12) and rev
+// 4299530 (2011-05-20), "any farmed item". The box and the whole-pack swap: YouTube b6fQ-Kr-J1M
+// (2010-11-26, 312-317s) and MP57R9TfDD8 (2011-04-12, 104-107s) before, 26RfGbqZa6Y (2011-12-13,
+// 207s and 415s) after. Nightshade he does not note (both revisions), and has no note.
+// Not sourced, so not built: his box for a single item (a 2016 transcript has a singular one;
+// the plural shows), and which of his two refusals ("Nay, I've got no banknotes to exchange for
+// that item" / "Nay, I can't turn that into a banknote.") goes with which item; anything else
+// gets the default message. Not sourced: the chathead expression; neutral.
 [opnpcu,farming_tools_leprechaun] ~farming_leprechaun_useitem;
-[opnpcu,farming_tools_leprechaun_fiddler] ~farming_leprechaun_useitem;
+// The South Falador allotment's (map n47_51; the same npc also stands in n40_60): he refuses cabbages, "...this whole
+// farm stinks of the things!" (both revisions). The start of the line is not sourced, so the
+// default message stands in for it.
+[opnpcu,farming_tools_leprechaun_fiddler]
+if (last_useitem = cabbage & inzone(0_47_51_0_0, 0_47_51_63_63, npc_coord) = true) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~farming_leprechaun_useitem;
 [opnpcu,farming_tools_leprechaun_jungle] ~farming_leprechaun_useitem;
 [opnpcu,farming_tools_leprechaun_rainbow] ~farming_leprechaun_useitem;
 [opnpcu,farming_tools_leprechaun_wreath] ~farming_leprechaun_useitem;
@@ -38,4 +51,28 @@ if (oc_uncert(last_useitem) ! last_useitem) {
     ~chatnpc("<p,neutral>That IS a banknote!");
     return;
 }
-~displaymessage(^dm_default);
+if (~farming_leprechaun_notes(last_useitem) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_obj $crop = last_useitem;
+def_int $count = inv_total(inv, $crop);
+// The notes land in the first crop's slot, or join those held (26RfGbqZa6Y, 207s and 415s).
+inv_del(inv, $crop, $count);
+inv_add(inv, oc_cert($crop), $count);
+~objbox($crop, "The leprechaun exchanges your items for banknotes.", 250, 0, 0);
+
+// What grows in the patches: herbs grimy and clean, allotments, hops, flowers, bushes, fruit
+// trees, then the calquat, cactus and mushroom patches. Woad leaves stack, so have no note.
+[proc,farming_leprechaun_notes](obj $item)(boolean)
+switch_obj ($item) {
+    case unidentified_guam, unidentified_marentill, unidentified_tarromin, unidentified_harralander, unidentified_ranarr, unidentified_toadflax, unidentified_irit, unidentified_avantoe, unidentified_kwuarm, unidentified_snapdragon, unidentified_cadantine, unidentified_lantadyme, unidentified_dwarf_weed, unidentified_torstol, unidentified_wergali, lore_spirit_weed_dirty : return(true);
+    case guam_leaf, marentill, tarromin, harralander, ranarr_weed, toadflax, irit_leaf, avantoe, kwuarm, snapdragon, cadantine, lantadyme, dwarf_weed, torstol, wergali, lore_spirit_weed : return(true);
+    case potato, onion, cabbage, tomato, sweetcorn, strawberry, watermelon : return(true);
+    case barley, hammerstone_hops, asgarnian_hops, jute_fibre, yanillian_hops, krandorian_hops, wildblood_hops : return(true);
+    case marigold, rosemary, nasturtium, limpwurt_root : return(true);
+    case redberries, cadavaberries, dwellberries, jangerberries, white_berries, poisonivy_berries : return(true);
+    case cooking_apple, banana, orange, curry_leaf, pineapple, papaya, coconut : return(true);
+    case calquat_fruit, cactus_spine, bittercap_mushroom : return(true);
+    case default : return(false);
+}

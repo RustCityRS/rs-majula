@@ -1,6 +1,7 @@
 //! The tool leprechauns at 647 (`skill_farming`): the Amazing Farming Equipment Store (cache 786
 //! interfaces 125 and 126, varp 615 `farming_tools` and varbit 1778) behind Exchange, the
-//! Herblore Habitat leprechaun's potion store, and a banknote used on a leprechaun. The Lumbridge leprechauns are cache 786's
+//! Herblore Habitat leprechaun's potion store, a banknote or a crop used on a leprechaun, and
+//! Teleport to Vinesweeper and the rabbit hole back. The Lumbridge leprechauns are cache 786's
 //! `farming_tools_leprechaun` (map n49_50, by the tree patch west of the castle) and
 //! `farming_tools_leprechaun_sitting_lumbridge` (map n50_51, by the hop patch).
 
@@ -10,6 +11,7 @@ use crate::client_packet;
 
 use client_packet::ClientPacket;
 use rs_engine::Engine;
+use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
@@ -17,6 +19,7 @@ use rs_test::names::com;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse};
 use rs_ver::TypeId;
+use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
 
@@ -35,7 +38,16 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
 
 /// A player beside the leprechaun `npc`: the client and the leprechaun's nid.
 fn beside(engine: &mut Engine, who: &str, npc: &str) -> (HarnessClient, u16) {
-    let _ = engine.script_errors.take();
+    beside_in(engine, who, npc, None)
+}
+
+/// As [`beside`], for the one that stands in map square `square`.
+fn beside_in(
+    engine: &mut Engine,
+    who: &str,
+    npc: &str,
+    square: Option<(u16, u16)>,
+) -> (HarnessClient, u16) {
     engine.harness_reset();
     let lep = id(engine, "npc", npc);
     let (nid, x, z) = engine
@@ -43,7 +55,10 @@ fn beside(engine: &mut Engine, who: &str, npc: &str) -> (HarnessClient, u16) {
         .npcs
         .iter()
         .flatten()
-        .find(|n| n.npc.uid.id() == lep)
+        .find(|n| {
+            let c = n.npc.pathing.coord;
+            n.npc.uid.id() == lep && square.is_none_or(|s| s == (c.x() >> 6, c.z() >> 6))
+        })
         .map(|n| {
             (
                 n.npc.uid.nid(),
@@ -152,9 +167,13 @@ fn press(engine: &mut Engine, client: &mut HarnessClient, op: u8, name: &str) ->
     run(engine, client, 2)
 }
 
-fn no_script_errors(engine: &mut Engine, what: &str) {
-    let errors = engine.script_errors.take();
-    assert!(errors.is_empty(), "{what}: {errors:?}");
+/// No script failed since `before` (`Engine::script_errors` is always empty in the harness).
+fn no_script_errors(before: u64, what: &str) {
+    assert_eq!(script_errors(), before, "{what}: a script failed");
+}
+
+fn script_errors() -> u64 {
+    counters::get(&COUNTERS.script_errors)
 }
 
 fn open_store(engine: &mut Engine, client: &mut HarnessClient, nid: u16) {
@@ -175,6 +194,7 @@ fn open_store(engine: &mut Engine, client: &mut HarnessClient, nid: u16) {
 fn exchange_stores_and_returns_each_tool() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
+        let errors = script_errors();
         let (mut client, nid) = beside(engine, "lep_tools", "farming_tools_leprechaun");
         give(
             engine,
@@ -245,7 +265,7 @@ fn exchange_stores_and_returns_each_tool() {
         ] {
             assert_eq!(total(engine, &client, o), 1, "{o} back");
         }
-        no_script_errors(engine, "tools");
+        no_script_errors(errors, "tools");
     });
 }
 
@@ -253,6 +273,7 @@ fn exchange_stores_and_returns_each_tool() {
 fn exchange_stores_and_returns_buckets_compost_and_scarecrows_by_amount() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
+        let errors = script_errors();
         let (mut client, nid) = beside(
             engine,
             "lep_stack",
@@ -332,7 +353,7 @@ fn exchange_stores_and_returns_buckets_compost_and_scarecrows_by_amount() {
             6,
             "no room, nothing removed"
         );
-        no_script_errors(engine, "stacks");
+        no_script_errors(errors, "stacks");
     });
 }
 
@@ -359,6 +380,7 @@ fn count_x(engine: &mut Engine, client: &mut HarnessClient, name: &str, n: i32) 
 fn ecosystem_leprechaun_stores_six_potions_up_to_thirty() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
+        let errors = script_errors();
         let (mut client, nid) = beside(engine, "lep_potions", "ecosystem_leprechaun");
         give(
             engine,
@@ -497,7 +519,7 @@ fn ecosystem_leprechaun_stores_six_potions_up_to_thirty() {
             !p.is_interface_open(rs_test::names::iface("ecosystem_potion_storage")),
             "closed"
         );
-        no_script_errors(engine, "potions");
+        no_script_errors(errors, "potions");
     });
 }
 
@@ -528,11 +550,134 @@ fn use_on_npc(
 fn a_banknote_used_on_a_leprechaun_is_already_a_banknote() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
+        let errors = script_errors();
         let (mut client, nid) = beside(engine, "lep_note", "farming_tools_leprechaun");
         give(engine, &client, &[("cert_potato", 1)]);
         let t = use_on_npc(engine, &mut client, "cert_potato", nid);
         assert!(t.said("That IS a banknote!"), "{:?}", t.texts);
         assert_eq!(total(engine, &client, "cert_potato"), 1);
-        no_script_errors(engine, "banknote");
+        no_script_errors(errors, "banknote");
+    });
+}
+
+/// Every one of a crop held becomes notes, under one item box (26RfGbqZa6Y, 2011-12-13: 10
+/// lantadymes to 10 notes, then 7 more join them), and what is not a crop stays as it is.
+#[test]
+fn crops_used_on_a_leprechaun_become_banknotes() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let errors = script_errors();
+        let (mut client, nid) = beside(engine, "lep_crops", "farming_tools_leprechaun");
+        give(
+            engine,
+            &client,
+            &[
+                ("spade", 1),
+                ("unidentified_lantadyme", 10),
+                ("lantadyme", 1),
+                ("potato", 2),
+            ],
+        );
+        for (crop, cert, count) in [
+            ("unidentified_lantadyme", "cert_unidentified_lantadyme", 10),
+            ("lantadyme", "cert_lantadyme", 1),
+            ("potato", "cert_potato", 2),
+        ] {
+            let t = use_on_npc(engine, &mut client, crop, nid);
+            assert!(
+                t.said("The leprechaun exchanges your items for banknotes."),
+                "{crop}: {:?}",
+                t.texts
+            );
+            assert_eq!(total(engine, &client, crop), 0, "{crop} swapped");
+            assert_eq!(total(engine, &client, cert), count, "{cert}");
+        }
+        let note = id(engine, "obj", "cert_unidentified_lantadyme");
+        assert!(
+            backpack(engine, &client).has_at(1, note),
+            "the notes land in the first herb's slot"
+        );
+
+        let herb = id(engine, "obj", "unidentified_lantadyme");
+        for slot in 10..17 {
+            backpack(engine, &client).set(slot, herb, 1);
+        }
+        use_on_npc(engine, &mut client, "unidentified_lantadyme", nid);
+        assert_eq!(
+            total(engine, &client, "cert_unidentified_lantadyme"),
+            17,
+            "seven more join the ten"
+        );
+
+        let t = use_on_npc(engine, &mut client, "spade", nid);
+        assert!(!t.said("exchanges your items"), "{:?}", t.texts);
+        assert_eq!(total(engine, &client, "spade"), 1);
+        no_script_errors(errors, "crops");
+    });
+}
+
+/// The South Falador leprechaun takes no cabbages (wiki 2011-05-13 and 2011-05-18); the
+/// Lumbridge one does.
+#[test]
+fn the_south_falador_leprechaun_refuses_cabbages() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let errors = script_errors();
+        let (mut client, nid) = beside_in(
+            engine,
+            "lep_cabbage",
+            "farming_tools_leprechaun_fiddler",
+            Some((47, 51)),
+        );
+        give(engine, &client, &[("cabbage", 3), ("potato", 1)]);
+        use_on_npc(engine, &mut client, "cabbage", nid);
+        assert_eq!(total(engine, &client, "cabbage"), 3, "cabbages refused");
+        use_on_npc(engine, &mut client, "potato", nid);
+        assert_eq!(total(engine, &client, "cert_potato"), 1, "a potato is not");
+        no_script_errors(errors, "cabbages");
+    });
+}
+
+/// Teleport: "Avach nimporto!", the rings round the player, Vinesweeper five ticks after the
+/// words, and the rabbit hole there leads back to where he left (ameeZ4g25HM, 2010-06-18).
+#[test]
+fn teleport_goes_to_vinesweeper_and_its_rabbit_hole_back() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        for (who, npc, op) in [
+            ("lep_tele", "farming_tools_leprechaun", 4),
+            ("lep_tele_eco", "ecosystem_leprechaun", 5),
+        ] {
+            let errors = script_errors();
+            let (mut client, nid) = beside(engine, who, npc);
+            let at = |engine: &Engine, client: &HarnessClient| {
+                let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+                (c.x(), c.z())
+            };
+            set_recording(true);
+            forget_calls();
+            client.op_npc(op, nid);
+            let (mut from, mut words, mut jump) = ((0, 0), None, None);
+            for tick in 0..20 {
+                engine.cycle();
+                if words.is_none() && !calls_for("spotanim_pl").is_empty() {
+                    words = Some(tick);
+                    from = at(engine, &client);
+                }
+                if at(engine, &client) == (1638, 4709) {
+                    jump = Some(tick);
+                    break;
+                }
+            }
+            set_recording(false);
+            let (words, jump) = (words.expect("he cast"), jump.expect("at Vinesweeper"));
+            assert_eq!(jump - words, 5, "{npc}: ticks from the words to the jump");
+
+            run(engine, &mut client, 3);
+            client.op_loc(1, 1637, 4710, TypeId::from_int(29534));
+            run(engine, &mut client, 8);
+            assert_eq!(at(engine, &client), from, "{npc}: back where he left");
+            no_script_errors(errors, npc);
+        }
     });
 }
