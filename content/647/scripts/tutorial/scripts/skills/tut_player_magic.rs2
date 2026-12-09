@@ -47,7 +47,9 @@ if (npc_type = newbiechicken & %varplayer_419 < ^tutorial_successful_wind_strike
 // spell anim
 anim(db_getfield($spell_data, magic_spell_table:anim, 0), 0);
 // player spell visual effect
-spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), 92, 0);
+if (db_getfield($spell_data, magic_spell_table:spotanim_origin, 0) ! null) {
+    spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), 92, 0);
+}
 // shoot spell projectile
 %action_delay = add(map_clock, 5);
 def_int $duration = 0;
@@ -59,6 +61,6 @@ if (db_getfieldcount($spell_data, magic_spell_table:spotanim_proj) > 0) {
 // freezes, and stat reductions dont continue ever, even if you have autocast enabled.
 // crumble undead continues autocast for some reason
 if (~player_autocast_enabled = true & db_getfield($spell_data, magic_spell_table:continue_by_autocast, 0) = true) {
-    p_opnpct(db_getfield(~get_spell_data(%varplayer_59), magic_spell_table:spellcom, 0));
+    p_opnpct(db_getfield(~get_spell_data(~player_autocast_spell), magic_spell_table:spellcom, 0));
 }
 return($duration);
