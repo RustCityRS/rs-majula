@@ -7791,7 +7791,10 @@ transmit=yes
 transmit=yes
 
 // 2176
-[varplayer_2176]
+// Cache 786's varp 2176 has no fields and no script reads it: the day (date_runeday) the
+// account first logged in, for the starting-area border (general_use/starting_area_border.rs2).
+[starting_area_account_day]
+scope=perm
 
 // 2177
 [varplayer_2177]
