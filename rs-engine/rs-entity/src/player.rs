@@ -1156,9 +1156,15 @@ impl Player {
         if self.pathing.steps_taken < 2 {
             #[cfg(rev = "225")]
             let recovered = self.stats.base_levels[PlayerStat::Agility as usize] / 9 + 8;
-            #[cfg(since_244)]
+            #[cfg(all(since_244, not(since_647)))]
             // https://runescape.wiki/w/Update:Agility_improved_and_bug_fixes
             let recovered = self.stats.base_levels[PlayerStat::Agility as usize] / 6 + 8;
+            #[cfg(since_647)]
+            // 2011: 0.45 energy a second at agility 1, standing or walking, so
+            // 27 of 10000 a tick (Energy wiki page, Wayback 2011-09-27). The
+            // agility step is kept from 244; the page's figures by agility
+            // disagree with its own agility 1 rate.
+            let recovered = self.stats.base_levels[PlayerStat::Agility as usize] / 6 + 27;
             self.runenergy = (self.runenergy + recovered).min(10000);
         } else {
             let weight_kg = self.runweight as f64 / 1000.0;
