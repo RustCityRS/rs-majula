@@ -1,0 +1,125 @@
+// Jeffery, Edgeville's smith (cache npc 637 atvar_smithy_multi; map n48_54 spawns it at 36,44).
+// 647 had no script for him: this is his Talk-to, built around Gunnar's Ground.
+//
+// Sources (see romcom_dororan.rs2): recordings rVgY9o9ndbI (2010-09-22), kkoN7TlJQuI
+// (2010-12-25), G8Kdc35h1ZU (2010-09-25), 0Znx_CUB3VM (2010-09-21), rXfDVRhQWtI (2011-02-12),
+// g6Z_9M3a_ig (2011-02-22), 2sSg9w3gNAA (2011-04-15), E17hy3J1uk8 (2010-09-24); void-634's
+// Jeffery.kt where none shows a line ("Void's, unconfirmed").
+
+[opnpc1,atvar_smithy_multi]
+// rVgY9o9ndbI @189.2s, kkoN7TlJQuI @128.2s.
+~chatnpc("<p,quiz>Keep it quick. What do you want?");
+// While the poem is out, 2011's menu: "Choose an option:", the ring, the furnace, "Er, nothing."
+// (rVgY9o9ndbI @192.8s, kkoN7TlJQuI @130.9s). The menu at other stages is void-634's (the same
+// title is kept: no recording shows those).
+if (%romcom_quest = ^romcom_love_poem) {
+    switch_int (~p_choice3_header("I'm here about a gold ring.", 1, "I want to use the furnace.", 2, "Er, nothing.", 3, "Choose an option:")) {
+        case 1 : @romcom_jeffery_gold_ring;
+        case 2 : @romcom_jeffery_furnace;
+        case 3 : ~chatplayer("<p,neutral>Er, nothing.");
+    }
+    return;
+}
+if (%romcom_quest >= ^romcom_jeffery_ring) {
+    // Void's, unconfirmed.
+    switch_int (~p_choice3_header("Who was that love poem for?", 1, "I want to use the furnace.", 2, "Er, nothing.", 3, "Choose an option:")) {
+        case 1 :
+            ~chatplayer("<p,neutral>Who was that love poem for?");
+            if (%romcom_quest = ^romcom_complete) {
+                ~chatnpc("<p,sad>It, er, it didn't work out well.");
+                ~chatnpc("<p,angry>I don't want to talk about it! Leave me alone!");
+            } else {
+                ~chatnpc("<p,neutral>I haven't had a chance to do anything with it yet!");
+            }
+        case 2 : @romcom_jeffery_furnace;
+        case 3 : ~chatplayer("<p,neutral>Er, nothing.");
+    }
+    return;
+}
+// Void's, unconfirmed.
+if (~p_choice2_header("I want to use the furnace.", 1, "Er, nothing.", 2, "Choose an option:") = 1) {
+    @romcom_jeffery_furnace;
+}
+~chatplayer("<p,neutral>Er, nothing.");
+
+// rVgY9o9ndbI @197.0-271.5s, kkoN7TlJQuI @131.9-161.5s, 0Znx_CUB3VM @139.2-141.6s.
+[label,romcom_jeffery_gold_ring]
+~chatplayer("<p,neutral>I'm here about a gold ring.");
+~chatnpc("<p,quiz>You want to buy a gold ring? You want to sell a gold ring? You want to ask pointless questions about gold rings?");
+if (~p_choice2("I was hoping you would trade me a gold ring.", 1, "Actually, forget it.", 2) = 2) {
+    // E17hy3J1uk8 @268.9s.
+    ~chatplayer("<p,neutral>Actually, forget it.");
+    return;
+}
+~chatplayer("<p,neutral>I was hoping you would trade me a gold ring.");
+~chatnpc("<p,quiz>Trade you? Trade you for what?");
+if (inv_total(inv, romcom_love_poem) = 0) {
+    // Void's, unconfirmed.
+    ~chatplayer("<p,neutral>Er...I meant to bring a poem as a trade, but I seem to have mislaid it. I'll go and find it.");
+    return;
+}
+if (~p_choice2("This splendid love poem.", 1, "Some old love poem or something.", 2) = 1) {
+    ~chatplayer("<p,neutral>This splendid love poem.");
+} else {
+    ~chatplayer("<p,neutral>Some old love poem or something.");
+}
+~chatnpc("<p,shock>A love poem? What?");
+~chatnpc("<p,quiz>Wait...that dwarf put you up to this, didn't he?");
+if (~p_choice2("Yes, he did.", 1, "I don't know any dwarf.", 2) = 1) {
+    ~chatplayer("<p,neutral>Yes, he did.");
+} else {
+    ~chatplayer("<p,neutral>I don't know any dwarf.");
+    ~chatnpc("<p,angry>I recognise his awful handwriting.");
+}
+~chatnpc("<p,angry>That cheeky little...");
+~chatnpc("<p,angry>He just can't leave it alone, can he? Fine! I'll trade you for the poem. What is it you want?");
+if (~p_choice2("Just a plain, gold ring.", 1, "The most valuable diamond ring you have.", 2) = 1) {
+    ~chatplayer("<p,neutral>Just a plain, gold ring.");
+} else {
+    ~chatplayer("<p,neutral>The most valuable diamond ring you have.");
+    ~chatnpc("<p,happy>Well, all I have is this plain, gold ring.");
+    ~chatplayer("<p,sad>That will have to do.");
+}
+inv_del(inv, romcom_love_poem, 1);
+inv_add(inv, romcom_quest_ring, 1);
+%romcom_quest = ^romcom_jeffery_ring;
+// Void shows the poem and the ring; the box's pictures were not checked against a recording.
+~doubleobjbox(romcom_love_poem, romcom_quest_ring, "Jeffery trades you a gold ring for the poem.", 250);
+~chatnpc("<p,angry>Now, leave me in peace!");
+
+// The option is 2011's (G8Kdc35h1ZU @86.0s); what follows is void-634's, unconfirmed.
+[label,romcom_jeffery_furnace]
+~chatplayer("<p,neutral>I want to use the furnace.");
+if (inv_total(inv, atvar_body_elite) + inv_total(worn, atvar_body_elite) + inv_total(bank, atvar_body_elite)
+  + inv_total(inv, atvar_body_hard) + inv_total(worn, atvar_body_hard) + inv_total(bank, atvar_body_hard)
+  + inv_total(inv, atvar_body_med) + inv_total(worn, atvar_body_med) + inv_total(bank, atvar_body_med)
+  + inv_total(inv, atvar_body_easy) + inv_total(worn, atvar_body_easy) + inv_total(bank, atvar_body_easy) = 0) {
+    ~chatnpc("<p,neutral>You want to use my furnace? I only let exceptional people use my furnace. You don't look exceptional to me.");
+    ~chatplayer("<p,quiz>How do I become exceptional?");
+    ~chatnpc("<p,happy>Exceptional people have earned exceptional items; earning Varrock armour would impress me.");
+    ~chatplayer("<p,happy>Alright!");
+    return;
+}
+~chatnpc("<p,happy>You seem exceptional enough. Go ahead.");
+~chatplayer("<p,quiz>What can I make here, exactly?");
+~chatnpc("<p,happy>Well, depending on your skill as a blacksmith, you can use this furnace to smelt ore into metal bars.");
+~chatplayer("<p,happy>Oh, I see. What's so special about this furnace, then?");
+~chatnpc("<p,happy>If you smelt at this furnace while wearing your Varrock armour the enchantment on the armour will give you a small chance of smelting two bars instead of one.");
+~chatplayer("<p,quiz>I see. So, which metal will I be able to obtain more of when smelting with the armour I'm wearing?");
+def_string $metal = "";
+if (inv_total(worn, atvar_body_elite) > 0) {
+    $metal = "rune";
+} else if (inv_total(worn, atvar_body_hard) > 0) {
+    $metal = "adamant";
+} else if (inv_total(worn, atvar_body_med) > 0) {
+    $metal = "mithril";
+} else if (inv_total(worn, atvar_body_easy) > 0) {
+    $metal = "steel";
+} else {
+    ~chatnpc("<p,neutral>Try coming back when you're actually wearing your Varrock armour.");
+    ~chatplayer("<p,shock>Oh, right. Yes I see. Okay, thanks.");
+    return;
+}
+~chatnpc("<p,neutral>While wearing the Varrock armour, you will have a chance of smelting an extra bar of any metal up to, and including, <$metal>.");
+~chatplayer("<p,happy>Oh, that's useful. That should save me a fair bit of time. Thanks very much.");
+~chatnpc("<p,happy>Stay exceptional!");

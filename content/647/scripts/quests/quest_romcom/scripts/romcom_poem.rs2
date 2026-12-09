@@ -1,0 +1,428 @@
+// Gunnar's Ground: Dororan writes the poem for Gunthor (stages tell_dororan to poem). The player
+// suggests words for three gaps; each wrong word gets one of three hints, and the hint decides the
+// next menu of words. Generated from a table (rs-majula-refs tools/gen_poem.py) so every menu matches
+// void-634's Dororan.kt word for word, with 2011's changes:
+// - The player says the word picked with "!" ("Stray!"), where the menu shows "Stray.": 0Znx_CUB3VM
+//   @418.6s "Grass!", @438.6s "Lay!", @473.7s "Longsword!", ZMMTaQDWxX8 @198.4s "Dungeoneering!",
+//   @205.9s "Debt!", G8Kdc35h1ZU @440.4s "Saradomin!", g6Z_9M3a_ig @597.5s "Ate a tasty pie!",
+//   @606.3s "Started a war!", 0Znx_CUB3VM @535.0s "Swept to war!". void-634's player says "Stray.".
+// - "More words" has no full stop and isn't said (kkoN7TlJQuI @609.5-612.1s: menu to menu).
+// - "Picked a fight.", "Learned to soar.", "Counted to four." (void-634: "Picked a flight.",
+//   "Learned to soar", "Counted to flour.").
+// - "That doesn't really fit." starts with a capital and "to rhyme" is spelled so (void-634: "that",
+//   "tp").
+// - The word that fits is blue in Dororan's verse (lqenNO3FvnM @174.0s, @220.5s, @276.0s).
+// Every menu below is seen in a recording (cited above it). Each hint is cited above its label.
+// Sources as in romcom_dororan.rs2; the recordings used here: 0Znx_CUB3VM, GpH3Gi0pdbo
+// (2010-09-21), ZMMTaQDWxX8 (2010-09-22), G8Kdc35h1ZU (2010-09-25), PVOWfhkUXhQ (2010-09-28),
+// lqenNO3FvnM (2010-10-14), QX0kVzHjE2s (2010-11-13), kkoN7TlJQuI (2010-12-25), Uvdsd59xq1s
+// (2011-02-13), g6Z_9M3a_ig (2011-02-22), 4X24Nol3c70 (2011-02-27), dP7PUwska_o (2011-03-02),
+// WyN5AP9LpWY (2011-03-28), KmadRfHhUMs (2011-05-04).
+
+// Back from Gudrun. 2011's: lqenNO3FvnM @102.7-111.2s, 0Znx_CUB3VM @350.5-356.2s,
+// ZMMTaQDWxX8 @54.5-57.5s.
+[label,romcom_poem_about_ring]
+~chatnpc("<p,quiz>Did you give Gudrun the ring? What did she think? Did it capture her heart?");
+~chatplayer("<p,neutral>There's a problem.");
+~chatnpc("<p,sad>It's because I'm a dwarf, isn't it? Or because I'm a poet? I knew it! I'm completely worthless!");
+if (~p_choice2("No, she liked the ring.", 1, "Would you be quiet for a moment?", 2) = 1) {
+    ~chatplayer("<p,neutral>No, she liked the ring.");
+    ~chatnpc("<p,shock>Oh! Then what's the problem?");
+} else {
+    // kkoN7TlJQuI @547.9-551.5s.
+    ~chatplayer("<p,neutral>Would you be quiet for a moment?");
+    ~chatnpc("<p,sad>Sorry!");
+}
+// G8Kdc35h1ZU @397.3s, g6Z_9M3a_ig @495.1-501.1s, ZMMTaQDWxX8 @72.6s.
+~chatplayer("<p,neutral>Gudrun's father won't let her be with someone from outside the village.");
+~chatnpc("<p,shock>Most cruel is fate! Most cruel! Why not?");
+~chatplayer("<p,neutral>He's obsessed with the stories of his ancestors. He says his people are still at war.");
+~chatnpc("<p,sad>This village has stood for a hundred years!");
+~chatplayer("<p,neutral>I heard him arguing with one of the others. He says he honours his ancestors this way.");
+~chatnpc("<p,quiz>Really? Interesting.");
+// ZMMTaQDWxX8 @82.5s.
+if (~p_choice2("Do you know a lot about the village's history?", 1, "What are we going to do?", 2) = 1) {
+    ~chatplayer("<p,quiz>Do you know a lot about the village's history?");
+    ~chatnpc("<p,neutral>Not really. I talked with Hunding, who guards this tower here.");
+} else {
+    ~chatplayer("<p,quiz>What are we going to do?");
+}
+// ZMMTaQDWxX8 @87.7-99.4s, kkoN7TlJQuI @565.9-571.4s, g6Z_9M3a_ig @506.1-512.5s. "What is it?" is
+// the player's (its box carries the player's name: ZMMTaQDWxX8 @91.5s, dP7PUwska_o @460.0s); void-634
+// has it too, unmarked.
+~chatnpc("<p,shock>An idea occurs to me, but it is hubris of the greatest magnitude.");
+~chatplayer("<p,quiz>What is it?");
+~chatnpc("<p,neutral>What if I wrote a poem? Forged a sweeping, historical epic? Crafted a tale to touch the chieftain's soul?");
+~chatplayer("<p,quiz>Will that work?");
+~chatnpc("<p,happy>To win the heart of my beloved from her father's iron grasp? It is worth it just to try!");
+// The screen fades to black and back (kkoN7TlJQuI @573.0s dimming, @574.5s black, @575.7s his
+// next line). The fade's length is void-634's: 5 ticks out, 1 in.
+if_openoverlay(fade_to_black);
+p_delay(4);
+%romcom_quest = ^romcom_write_poem;
+~send_quest_progress(^questlist_romcom, %romcom_quest, ^romcom_complete);
+if_openoverlay(fade_from_black);
+p_delay(0);
+@romcom_poem_write;
+
+// Writing. 2011's: lqenNO3FvnM @119.3-137.1s (void-634: "Whats settles?", "Alright, How about"),
+// kkoN7TlJQuI @575.7-590.7s, ZMMTaQDWxX8 @119.8-139.4s, g6Z_9M3a_ig @521.3s.
+[label,romcom_poem_write]
+~chatnpc("<p,neutral>'Even the bloodiest rose must settle.' Mixed metaphor. What settles? Detritus. That's hardly flattering.");
+~chatnpc("<p,neutral>'Even the rolliest boulder...'");
+~chatplayer("<p,quiz>How is the poem going?");
+~chatnpc("<p,sad>I'm stuck! I'm a worthless wordsmith! My work is pointless! My life is pointless!");
+// kkoN7TlJQuI @582.0-583.5s.
+if (~p_choice2("I'm sure that's not true.", 1, "What's the problem?", 2) = 1) {
+    ~chatplayer("<p,neutral>I'm sure that's not true.");
+} else {
+    ~chatplayer("<p,quiz>What's the problem?");
+}
+~chatnpc("<p,sad>I'm stuck on a word. By the colossus of King Alvis! I can't find the words!");
+~chatplayer("<p,neutral>Maybe I can help. What sort of word?");
+~chatnpc("<p,sad>I don't know! I'm not some kind of word scientist. I just feel it out as I go.");
+~chatnpc("<p,neutral>Maybe you could suggest some words to get me started. Then I can tell you more.");
+~chatplayer("<p,neutral>Alright, how about, uh...");
+@romcom_poem_stray_start;
+
+// lqenNO3FvnM @173.3-176.0s, kkoN7TlJQuI @642.2s.
+[label,romcom_poem_stray_fits]
+~chatnpc("<p,happy>'And from his righteous purpose never <col=0000ff>stray.</col>'");
+~chatnpc("<p,happy>That fits! It fits perfectly. Right meaning, right length, right rhyme. Well done!");
+%romcom_quest = ^romcom_more_poem;
+@romcom_poem_more;
+
+// lqenNO3FvnM @179.8s.
+[label,romcom_poem_more]
+~chatnpc("<p,sad>The poem still isn't finished, though. I have another missing word. Give me another one; anything, to get me started.");
+@romcom_poem_threat_start;
+
+// lqenNO3FvnM @219.8-220.5s, g6Z_9M3a_ig @587.2s.
+[label,romcom_poem_threat_fits]
+~chatnpc("<p,happy>'But long is gone the author of that <col=0000ff>threat.</col>'");
+~chatnpc("<p,happy>Perfect! Yes!");
+%romcom_quest = ^romcom_one_more_poem;
+@romcom_poem_one_more;
+
+// lqenNO3FvnM @228.3s, g6Z_9M3a_ig @590.4s.
+[label,romcom_poem_one_more]
+~chatnpc("<p,happy>It's coming together. We're nearly done! One more to go!");
+~chatnpc("<p,quiz>This one is tricky, though. It's a phrase I need. Someone did something.");
+@romcom_poem_war_start;
+
+// lqenNO3FvnM @275.7-276.0s, QX0kVzHjE2s @199.1s.
+[label,romcom_poem_war_fits]
+~chatnpc("<p,happy>'Who then, in face of madness, <col=0000ff>swept to war.</col>'");
+~chatnpc("<p,happy>That's it! That's brilliant!");
+%romcom_quest = ^romcom_poem_done;
+@romcom_poem_done;
+
+// lqenNO3FvnM @282.2-298.5s (void-634: "present it to Chieftain?!", "the Chieftain would",
+// "recite it to hew father?", "Dororan hands you the poem."), QX0kVzHjE2s @200.9-204.9s,
+// 0Znx_CUB3VM @550.5-552.3s, ZMMTaQDWxX8 @281.1-284.8s.
+[label,romcom_poem_done]
+~chatnpc("<p,laugh>At last! It's done! It's finished! My finest work! Thank you so much for your help!");
+~chatplayer("<p,happy>Are you ready to present it to the chieftain?");
+~chatnpc("<p,shock>What? No! I'm a writer, not a performer.");
+~chatnpc("<p,neutral>I think the chieftain would respond best to one of his people. Perhaps you could ask Gudrun to recite it to her father?");
+if (inv_freespace(inv) = 0) {
+    // Void's, unconfirmed.
+    ~mesbox("You don't have room for the poem. Speak to Dororan again when you have room.");
+    return;
+}
+%romcom_quest = ^romcom_poem;
+~send_quest_progress(^questlist_romcom, %romcom_quest, ^romcom_complete);
+inv_add(inv, romcom_poem, 1);
+~objbox(romcom_poem, "Dororan gives you the poem.", 250, 0, 0);
+if (~p_choice2("I'll get right on it.", 1, "This had better be the last time.", 2) = 1) {
+    ~chatplayer("<p,neutral>I'll get right on it.");
+} else {
+    ~chatplayer("<p,neutral>This had better be the last time.");
+}
+
+// Talked to again with the poem: Void's, unconfirmed (no recording goes back to him).
+[label,romcom_poem_retalk]
+if (inv_total(inv, romcom_poem) = 0 & inv_total(bank, romcom_poem) = 0) {
+    ~chatplayer("<p,sad>Er, I lost the poem.");
+    ~chatnpc("<p,neutral>Luckily for you, I wrote a second draft.");
+    if (inv_freespace(inv) = 0) {
+        ~mesbox("You don't have room for the poem. Speak to Dororan again when you have room.");
+        return;
+    }
+    inv_add(inv, romcom_poem, 1);
+    ~objbox(romcom_poem, "Dororan gives you another poem.", 250, 0, 0);
+    ~chatnpc("<p,neutral>Try not to lose this one.");
+    return;
+}
+~chatnpc("<p,quiz>My poem is terrible, isn't it? The Chieftain will probably have me killed.");
+if (~p_choice2("Everything will work out.", 1, "I expect so.", 2) = 1) {
+    ~chatplayer("<p,neutral>Everything will work out.");
+} else {
+    ~chatplayer("<p,neutral>I expect so.");
+}
+
+// The poem, read: the 2011 wiki's text ("Gunnar's ground (item)" rev 535979, 2011-03-28), shown
+// as void-634 shows it, in the letter scroll (letter_lj, 156) under "Gunnar's Ground" with a blank
+// line above each verse. No recording shows it read, so the scroll and title are Void's,
+// unconfirmed.
+[opheld1,romcom_poem]
+~letter_lj("Gunnar's Ground", "||Our people dwelt on mountains steeped in lore,|A mighty tribe as harsh as any beast|Who then, in face of madness swept to war,|The warlord Gunnar leading to the east.||This legacy of honour still lives on|In Gunnar's bloodline, fierce to this day.|We sing the tales of battles long since won|And from his righteous purpose never stray.||But long is gone the author of that threat|And even rolling boulders come to rest,|For Gunnar's ground is rich and fruitful yet|And Gunnar's blood with beauty blessed.||Now let these freemen from this conflict cease|And let this be the time of Gunthor's peace.");
+
+// ---- The stray line's words (first missing word) ----
+
+// kkoN7TlJQuI @614.3s.
+[label,romcom_poem_stray_syllable]
+~chatnpc("<p,neutral>That doesn't really fit. It needs to be one syllable long.");
+@romcom_poem_stray_syllable_menu;
+
+// 0Znx_CUB3VM @439.8s, kkoN7TlJQuI @608.3s.
+[label,romcom_poem_stray_wander]
+~chatnpc("<p,neutral>That doesn't really fit. It needs to mean something like 'wandering aimlessly'.");
+@romcom_poem_stray_wander_menu;
+
+// 0Znx_CUB3VM @431.9s, GpH3Gi0pdbo @446.4s, QX0kVzHjE2s @188.1s.
+[label,romcom_poem_stray_day]
+~chatnpc("<p,neutral>That doesn't really fit. It needs to rhyme with the word 'day'.");
+@romcom_poem_stray_day_menu;
+
+// ZMMTaQDWxX8 @144.3s, G8Kdc35h1ZU @438.5s.
+[label,romcom_poem_stray_start]
+switch_int (~p_choice4("Cucumber.", 1, "Monkey.", 2, "Saradomin.", 3, "Barbarian.", 4)) {
+    case 1 : ~chatplayer("<p,happy>Cucumber!"); @romcom_poem_stray_syllable;
+    case 2 : ~chatplayer("<p,happy>Monkey!"); @romcom_poem_stray_wander;
+    case 3 : ~chatplayer("<p,happy>Saradomin!"); @romcom_poem_stray_day;
+    case 4 : ~chatplayer("<p,happy>Barbarian!"); @romcom_poem_stray_syllable;
+}
+
+// GpH3Gi0pdbo @464.0s, ZMMTaQDWxX8 @151.9s.
+[label,romcom_poem_stray_syllable_menu]
+switch_int (~p_choice5("Ham.", 1, "Fey.", 2, "Jaunt.", 3, "Grass.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,happy>Ham!"); @romcom_poem_stray_day;
+    case 2 : ~chatplayer("<p,happy>Fey!"); @romcom_poem_stray_wander;
+    case 3 : ~chatplayer("<p,happy>Jaunt!"); @romcom_poem_stray_day;
+    case 4 : ~chatplayer("<p,happy>Grass!"); @romcom_poem_stray_day;
+    case 5 : @romcom_poem_stray_syllable_menu2;
+}
+
+// 0Znx_CUB3VM @411.3s, ZMMTaQDWxX8 @156.2s.
+[label,romcom_poem_stray_syllable_menu2]
+switch_int (~p_choice5("Roam.", 1, "Fish.", 2, "Stray.", 3, "Hay.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,happy>Roam!"); @romcom_poem_stray_day;
+    case 2 : ~chatplayer("<p,happy>Fish!"); @romcom_poem_stray_day;
+    case 3 : ~chatplayer("<p,happy>Stray!"); @romcom_poem_stray_fits;
+    case 4 : ~chatplayer("<p,happy>Hay!"); @romcom_poem_stray_wander;
+    case 5 : @romcom_poem_stray_syllable_menu;
+}
+
+// 0Znx_CUB3VM @441.0s, kkoN7TlJQuI @601.7s.
+[label,romcom_poem_stray_wander_menu]
+switch_int (~p_choice5("Deviate.", 1, "Roam.", 2, "Veer.", 3, "Traipse.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,happy>Deviate!"); @romcom_poem_stray_syllable;
+    case 2 : ~chatplayer("<p,happy>Roam!"); @romcom_poem_stray_day;
+    case 3 : ~chatplayer("<p,happy>Veer!"); @romcom_poem_stray_day;
+    case 4 : ~chatplayer("<p,happy>Traipse!"); @romcom_poem_stray_day;
+    case 5 : @romcom_poem_stray_wander_menu2;
+}
+
+// QX0kVzHjE2s @190.4s, kkoN7TlJQuI @612.1s.
+[label,romcom_poem_stray_wander_menu2]
+switch_int (~p_choice5("Meander.", 1, "Astray.", 2, "Jaunt.", 3, "Stray.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,happy>Meander!"); @romcom_poem_stray_syllable;
+    case 2 : ~chatplayer("<p,happy>Astray!"); @romcom_poem_stray_syllable;
+    case 3 : ~chatplayer("<p,happy>Jaunt!"); @romcom_poem_stray_day;
+    case 4 : ~chatplayer("<p,happy>Stray!"); @romcom_poem_stray_fits;
+    case 5 : @romcom_poem_stray_wander_menu;
+}
+
+// 0Znx_CUB3VM @421.0s, ZMMTaQDWxX8 @167.4s.
+[label,romcom_poem_stray_day_menu]
+switch_int (~p_choice5("Lay.", 1, "Beret.", 2, "May.", 3, "Hay.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,happy>Lay!"); @romcom_poem_stray_wander;
+    case 2 : ~chatplayer("<p,happy>Beret!"); @romcom_poem_stray_syllable;
+    case 3 : ~chatplayer("<p,happy>May!"); @romcom_poem_stray_wander;
+    case 4 : ~chatplayer("<p,happy>Hay!"); @romcom_poem_stray_wander;
+    case 5 : @romcom_poem_stray_day_menu2;
+}
+
+// 0Znx_CUB3VM @451.9s, ZMMTaQDWxX8 @170.8s.
+[label,romcom_poem_stray_day_menu2]
+switch_int (~p_choice5("Stray.", 1, "Dismay.", 2, "Tray.", 3, "Fey.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,happy>Stray!"); @romcom_poem_stray_fits;
+    case 2 : ~chatplayer("<p,happy>Dismay!"); @romcom_poem_stray_syllable;
+    case 3 : ~chatplayer("<p,happy>Tray!"); @romcom_poem_stray_wander;
+    case 4 : ~chatplayer("<p,happy>Fey!"); @romcom_poem_stray_wander;
+    case 5 : @romcom_poem_stray_day_menu;
+}
+
+// ---- The threat line's words (second missing word) ----
+
+// kkoN7TlJQuI @656.2s.
+[label,romcom_poem_threat_syllable]
+~chatnpc("<p,neutral>That doesn't really fit. It needs to be one syllable long.");
+@romcom_poem_threat_syllable_menu;
+
+// lqenNO3FvnM @198.9s.
+[label,romcom_poem_threat_danger]
+~chatnpc("<p,neutral>That doesn't really fit. It needs to mean something like 'danger'.");
+@romcom_poem_threat_danger_menu;
+
+// 4X24Nol3c70 @481.2s, WyN5AP9LpWY @427.6s.
+[label,romcom_poem_threat_yet]
+~chatnpc("<p,neutral>That doesn't really fit. It needs to rhyme with the word 'yet'.");
+@romcom_poem_threat_yet_menu;
+
+// 0Znx_CUB3VM @469.5s, ZMMTaQDWxX8 @193.9s.
+[label,romcom_poem_threat_start]
+switch_int (~p_choice4("Stockade.", 1, "Longsword.", 2, "Dungeoneering.", 3, "Grass.", 4)) {
+    case 1 : ~chatplayer("<p,neutral>Stockade!"); @romcom_poem_threat_syllable;
+    case 2 : ~chatplayer("<p,neutral>Longsword!"); @romcom_poem_threat_danger;
+    case 3 : ~chatplayer("<p,neutral>Dungeoneering!"); @romcom_poem_threat_yet;
+    case 4 : ~chatplayer("<p,neutral>Grass!"); @romcom_poem_threat_yet;
+}
+
+// 0Znx_CUB3VM @489.6s, kkoN7TlJQuI @657.4s.
+[label,romcom_poem_threat_syllable_menu]
+switch_int (~p_choice5("Storm.", 1, "Wet.", 2, "Hat.", 3, "Length.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,neutral>Storm!"); @romcom_poem_threat_yet;
+    case 2 : ~chatplayer("<p,neutral>Wet!"); @romcom_poem_threat_danger;
+    case 3 : ~chatplayer("<p,neutral>Hat!"); @romcom_poem_threat_yet;
+    case 4 : ~chatplayer("<p,neutral>Length!"); @romcom_poem_threat_danger;
+    case 5 : @romcom_poem_threat_syllable_menu2;
+}
+
+// 0Znx_CUB3VM @493.3s, Uvdsd59xq1s @247.1s.
+[label,romcom_poem_threat_syllable_menu2]
+switch_int (~p_choice5("Debt.", 1, "Threat.", 2, "Axe.", 3, "Risk.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,neutral>Debt!"); @romcom_poem_threat_danger;
+    case 2 : ~chatplayer("<p,neutral>Threat!"); @romcom_poem_threat_fits;
+    case 3 : ~chatplayer("<p,neutral>Axe!"); @romcom_poem_threat_yet;
+    case 4 : ~chatplayer("<p,neutral>Risk!"); @romcom_poem_threat_yet;
+    case 5 : @romcom_poem_threat_syllable_menu;
+}
+
+// ZMMTaQDWxX8 @203.0s, G8Kdc35h1ZU @460.5s.
+[label,romcom_poem_threat_yet_menu]
+switch_int (~p_choice5("Debt.", 1, "Sweat.", 2, "Upset.", 3, "Brunette.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,neutral>Debt!"); @romcom_poem_threat_danger;
+    case 2 : ~chatplayer("<p,neutral>Sweat!"); @romcom_poem_threat_danger;
+    case 3 : ~chatplayer("<p,neutral>Upset!"); @romcom_poem_threat_syllable;
+    case 4 : ~chatplayer("<p,neutral>Brunette!"); @romcom_poem_threat_syllable;
+    case 5 : @romcom_poem_threat_yet_menu2;
+}
+
+// G8Kdc35h1ZU @464.2s, PVOWfhkUXhQ @64.5s.
+[label,romcom_poem_threat_yet_menu2]
+switch_int (~p_choice5("Threat.", 1, "Regret.", 2, "Set.", 3, "Wet.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,neutral>Threat!"); @romcom_poem_threat_fits;
+    case 2 : ~chatplayer("<p,neutral>Regret!"); @romcom_poem_threat_syllable;
+    case 3 : ~chatplayer("<p,neutral>Set!"); @romcom_poem_threat_danger;
+    case 4 : ~chatplayer("<p,neutral>Wet!"); @romcom_poem_threat_danger;
+    case 5 : @romcom_poem_threat_yet_menu;
+}
+
+// 0Znx_CUB3VM @484.9s, lqenNO3FvnM @202.4s.
+[label,romcom_poem_threat_danger_menu]
+switch_int (~p_choice5("Risk.", 1, "Crisis.", 2, "Peril.", 3, "Menace.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,neutral>Risk!"); @romcom_poem_threat_yet;
+    case 2 : ~chatplayer("<p,neutral>Crisis!"); @romcom_poem_threat_syllable;
+    case 3 : ~chatplayer("<p,neutral>Peril!"); @romcom_poem_threat_syllable;
+    case 4 : ~chatplayer("<p,neutral>Menace!"); @romcom_poem_threat_yet;
+    case 5 : @romcom_poem_threat_danger_menu2;
+}
+
+// lqenNO3FvnM @207.9s, kkoN7TlJQuI @665.3s.
+[label,romcom_poem_threat_danger_menu2]
+switch_int (~p_choice5("Upset.", 1, "Storm.", 2, "Hazard.", 3, "Threat.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,neutral>Upset!"); @romcom_poem_threat_syllable;
+    case 2 : ~chatplayer("<p,neutral>Storm!"); @romcom_poem_threat_yet;
+    case 3 : ~chatplayer("<p,neutral>Hazard!"); @romcom_poem_threat_yet;
+    case 4 : ~chatplayer("<p,neutral>Threat!"); @romcom_poem_threat_fits;
+    case 5 : @romcom_poem_threat_danger_menu;
+}
+
+// ---- The war line's words (third missing word) ----
+
+// lqenNO3FvnM @258.3s.
+[label,romcom_poem_war_three]
+~chatnpc("<p,happy>That doesn't really fit. It needs to be three syllables long.");
+@romcom_poem_war_three_menu;
+
+// lqenNO3FvnM @245.7s.
+[label,romcom_poem_war_fight]
+~chatnpc("<p,neutral>That doesn't really fit. It needs to imply some aggressive action, like 'started a fight'.");
+@romcom_poem_war_fight_menu;
+
+// ZMMTaQDWxX8 @242.4s.
+[label,romcom_poem_war_lore]
+~chatnpc("<p,neutral>That doesn't really fit. It needs to rhyme with the word 'lore'.");
+@romcom_poem_war_lore_menu;
+
+// 0Znx_CUB3VM @515.1s, ZMMTaQDWxX8 @228.8s.
+[label,romcom_poem_war_start]
+switch_int (~p_choice4("Threw the ball.", 1, "Ate a tasty pie.", 2, "Schemed intently.", 3, "Went for a walk.", 4)) {
+    case 1 : ~chatplayer("<p,neutral>Threw the ball!"); @romcom_poem_war_lore;
+    case 2 : ~chatplayer("<p,neutral>Ate a tasty pie!"); @romcom_poem_war_fight;
+    case 3 : ~chatplayer("<p,neutral>Schemed intently!"); @romcom_poem_war_fight;
+    case 4 : ~chatplayer("<p,neutral>Went for a walk!"); @romcom_poem_war_three;
+}
+
+// ZMMTaQDWxX8 @255.3s, lqenNO3FvnM @261.9s.
+[label,romcom_poem_war_three_menu]
+switch_int (~p_choice5("Picked a rose.", 1, "Made a raft.", 2, "Learned to soar.", 3, "Cleaned the floor.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,neutral>Picked a rose!"); @romcom_poem_war_lore;
+    case 2 : ~chatplayer("<p,neutral>Made a raft!"); @romcom_poem_war_lore;
+    case 3 : ~chatplayer("<p,neutral>Learned to soar!"); @romcom_poem_war_fight;
+    case 4 : ~chatplayer("<p,neutral>Cleaned the floor!"); @romcom_poem_war_fight;
+    case 5 : @romcom_poem_war_three_menu2;
+}
+
+// ZMMTaQDWxX8 @259.4s, lqenNO3FvnM @266.7s.
+[label,romcom_poem_war_three_menu2]
+switch_int (~p_choice5("Heard a song.", 1, "Picked a fight.", 2, "Swept to war.", 3, "Tamed a shrew.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,neutral>Heard a song!"); @romcom_poem_war_fight;
+    case 2 : ~chatplayer("<p,neutral>Picked a fight!"); @romcom_poem_war_lore;
+    case 3 : ~chatplayer("<p,neutral>Swept to war!"); @romcom_poem_war_fits;
+    case 4 : ~chatplayer("<p,neutral>Tamed a shrew!"); @romcom_poem_war_lore;
+    case 5 : @romcom_poem_war_three_menu;
+}
+
+// ZMMTaQDWxX8 @238.1s, G8Kdc35h1ZU @481.9s.
+[label,romcom_poem_war_fight_menu]
+switch_int (~p_choice5("Picked a fight.", 1, "Started a war.", 2, "Marched to battle.", 3, "Settled the score.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,neutral>Picked a fight!"); @romcom_poem_war_lore;
+    case 2 : ~chatplayer("<p,neutral>Started a war!"); @romcom_poem_war_three;
+    case 3 : ~chatplayer("<p,neutral>Marched to battle!"); @romcom_poem_war_lore;
+    case 4 : ~chatplayer("<p,neutral>Settled the score!"); @romcom_poem_war_three;
+    case 5 : @romcom_poem_war_fight_menu2;
+}
+
+// 0Znx_CUB3VM @529.6s, G8Kdc35h1ZU @485.4s.
+[label,romcom_poem_war_fight_menu2]
+switch_int (~p_choice5("Swept to war.", 1, "Loosed a mighty roar.", 2, "Initiated a battle.", 3, "Commenced fisticuffs.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,neutral>Swept to war!"); @romcom_poem_war_fits;
+    case 2 : ~chatplayer("<p,neutral>Loosed a mighty roar!"); @romcom_poem_war_three;
+    case 3 : ~chatplayer("<p,neutral>Initiated a battle!"); @romcom_poem_war_lore;
+    case 4 : ~chatplayer("<p,neutral>Commenced fisticuffs!"); @romcom_poem_war_three;
+    case 5 : @romcom_poem_war_fight_menu;
+}
+
+// ZMMTaQDWxX8 @246.7s, kkoN7TlJQuI @706.9s.
+[label,romcom_poem_war_lore_menu]
+switch_int (~p_choice5("Started a war.", 1, "Cleaned the floor.", 2, "Loosed a mighty roar.", 3, "Shut the door.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,neutral>Started a war!"); @romcom_poem_war_three;
+    case 2 : ~chatplayer("<p,neutral>Cleaned the floor!"); @romcom_poem_war_fight;
+    case 3 : ~chatplayer("<p,neutral>Loosed a mighty roar!"); @romcom_poem_war_three;
+    case 4 : ~chatplayer("<p,neutral>Shut the door!"); @romcom_poem_war_fight;
+    case 5 : @romcom_poem_war_lore_menu2;
+}
+
+// ZMMTaQDWxX8 @249.2s.
+[label,romcom_poem_war_lore_menu2]
+switch_int (~p_choice5("Learned to soar.", 1, "Settled the score.", 2, "Swept to war.", 3, "Counted to four.", 4, "More words", 5)) {
+    case 1 : ~chatplayer("<p,neutral>Learned to soar!"); @romcom_poem_war_fight;
+    case 2 : ~chatplayer("<p,neutral>Settled the score!"); @romcom_poem_war_three;
+    case 3 : ~chatplayer("<p,neutral>Swept to war!"); @romcom_poem_war_fits;
+    case 4 : ~chatplayer("<p,neutral>Counted to four!"); @romcom_poem_war_three;
+    case 5 : @romcom_poem_war_lore_menu;
+}
+
