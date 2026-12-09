@@ -42388,6 +42388,12 @@ model=8,model_64110
 name=Swamp tree
 cursor1=cursor_woodcutting
 occlude=no
+// 2011's: Lumbridge Swamp's swamp trees (wiki "Swamp tree" rev 556490, 2011-03-23: Woodcutting 1, 25 xp,
+// normal logs, "the equivalent of dead trees and normal trees"; released 15 March 2011). Cache 786 names
+// each one's stump after it (swamp_lumb_<tree>_stump).
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_medium_tree2_stump
 
 // 3294
 [furnace_upass]
@@ -42469,6 +42475,10 @@ name=Swamp tree
 cursor1=cursor_woodcutting
 occlude=no
 desc=It's covered in strange writing.
+// No stump of its own in cache 786: medium_tree2's (2x2), whose trunk model 64118 this tree shares.
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_medium_tree2_stump
 
 // 3301
 [build_imp_draynor_prison_watchtower_trapdoor]
@@ -65030,6 +65040,7 @@ blockwalk=yes
 model=8,model_63457
 name=Well
 occlude=no
+category=well
 
 // 5087
 [pottery_oven_5087]
@@ -132429,6 +132440,9 @@ model=8,model_64108
 name=Swamp tree
 cursor1=cursor_woodcutting
 occlude=no
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall1_v2_stump
 
 // 9355
 [swamp_lumb_treesmall2_v2]
@@ -132444,6 +132458,9 @@ model=8,model_64122
 name=Swamp tree
 cursor1=cursor_woodcutting
 occlude=no
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall2_v2_stump
 
 // 9356
 [cave_entrance_9356]
@@ -132596,6 +132613,9 @@ model=8,model_64144
 name=Swamp tree
 cursor1=cursor_woodcutting
 occlude=no
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall3_v2_stump
 
 // 9367
 [loc_9367]
@@ -132883,6 +132903,9 @@ model=8,model_64109
 name=Swamp tree
 cursor1=cursor_woodcutting
 occlude=no
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall1_1x1_stump
 
 // 9388
 [swamp_lumb_treesmall2_1x1]
@@ -132898,6 +132921,9 @@ model=8,model_64173
 name=Swamp tree
 cursor1=cursor_woodcutting
 occlude=no
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall2_1x1_stump
 
 // 9389
 [swamp_lumb_tree_stump]
@@ -165942,6 +165968,7 @@ model=8,model_1410
 name=Well
 occlude=no
 desc=Best used with a bucket.
+category=well
 
 // 11794
 [fai_falador_barbers_chair]
@@ -166832,6 +166859,10 @@ model=8,model_64108
 name=Dead tree
 cursor1=cursor_woodcutting
 occlude=no
+// No stump of its own in cache 786: treesmall1_v2's, whose one model (64108) this dead tree shares.
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall1_v2_stump
 
 // 11867
 [swamp_lumb_water_roots]
@@ -328614,6 +328645,7 @@ model=8,model_25044
 name=Well
 occlude=no
 desc=Best used with a bucket.
+category=well
 
 // 24167
 [fai_varrock_spearwall]
@@ -531540,6 +531572,12 @@ model=8,model_64866
 name=Oak
 cursor1=cursor_woodcutting
 occlude=no
+// 2011's: the graphically updated oaks north of Port Sarim (wiki "Oak tree" rev 545642, 2011-05-17) are
+// cache 786's oak_38731 and this, its twin (model 64866). Its stump is ffh_oak_tree_stump_var1 (model 64865),
+// as oak_38731's (64863) is ffh_oak_tree_stump (64864).
+op3=hidden
+category=tree
+param=next_loc_stage,ffh_oak_tree_stump_var1
 
 // 38733
 [clanwars_broken_wall01]
@@ -531812,6 +531850,13 @@ model=8,model_64873
 name=Yew
 cursor1=cursor_woodcutting
 occlude=no
+// 2011's: "As of April 4th, all trees from Falador's south entrance to Rimmington have received a new
+// graphical look, including yew trees"; "four Yews" near Rimmington (wiki "Yew tree" rev 562413,
+// 2011-05-21). Cache 786 places this trunk there (yew_38758 is its canopy, a level up). Its stump is
+// ffh_yew_tree_stump (model 64872, beside this trunk's 64873).
+op3=hidden
+category=tree
+param=next_loc_stage,ffh_yew_tree_stump
 
 // 38756
 [clanwars_leaves_01]
@@ -747280,6 +747325,7 @@ blockrange=no
 model=8,model_64263
 name=Well
 occlude=no
+category=well
 
 // 54640
 [rand_pushing_blocks_floor_tile_middle_furnished]
@@ -1004298,6 +1004344,7 @@ blockrange=no
 model=8,model_70308
 name=Well
 occlude=no
+category=well
 
 // 71862
 [loc_71862]

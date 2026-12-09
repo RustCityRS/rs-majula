@@ -884,6 +884,764 @@ fn all_but_one_of_one_says_it_does_nothing() {
     });
 }
 
+/// Falador's east bank deposit box: cache 786's bank_deposit_box (loc 9398),
+/// which 647's map places at 0_47_52_9_30.
+#[cfg(rev = "647")]
+const DEPOSIT_BOX: (u16, u16, u16) = (9398, 47 * 64 + 9, 52 * 64 + 30);
+
+/// The deposit box window (interface 11) and its backpack grid (11:17).
+#[cfg(rev = "647")]
+const DEPOSIT_WINDOW: u16 = 11;
+
+#[cfg(rev = "647")]
+fn box_grid() -> i32 {
+    com("bank_deposit_box:icons")
+}
+
+/// Puts `items` in the backpack, slot by slot from 0.
+#[cfg(rev = "647")]
+fn fill_backpack(engine: &mut Engine, client: &mut HarnessClient, items: &[(&str, u32)]) {
+    for (slot, &(name, n)) in items.iter().enumerate() {
+        let o = obj(engine, name).g2();
+        give(engine, client, "inv", slot as u16, o, n);
+    }
+    ticks(engine, client, 1);
+}
+
+/// Stands beside the box, on each of its sides in turn, and does `act` there
+/// until `done` holds; what the client was sent.
+#[cfg(rev = "647")]
+fn at_box(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    act: impl Fn(&mut HarnessClient),
+    done: impl Fn(&Engine, u16, &[(u16, Vec<u8>)]) -> bool,
+) -> Vec<(u16, Vec<u8>)> {
+    let (_, x, z) = DEPOSIT_BOX;
+    let mut packets = Vec::new();
+    for (dx, dz) in [(0i32, -1i32), (0, 1), (-1, 0), (1, 0)] {
+        engine.harness_telejump(
+            client.pid,
+            (x as i32 + dx) as u16,
+            0,
+            (z as i32 + dz) as u16,
+        );
+        ticks(engine, client, 2);
+        act(client);
+        packets = ticks(engine, client, 4);
+        if done(engine, client.pid, &packets) {
+            break;
+        }
+    }
+    packets
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn a_deposit_box_shows_the_backpack_and_deposits_from_it() {
+    runner::on_loaded_engine(|engine| {
+        let (coins, logs, bar) = (
+            obj(engine, "coins").g2(),
+            obj(engine, "logs").g2(),
+            obj(engine, "bronze_bar").g2(),
+        );
+        let mut client = banker(engine, "boxer");
+        let mut items = vec![("coins", 100)];
+        items.extend([("logs", 1); 12]);
+        items.extend([("bronze_bar", 1); 2]);
+        fill_backpack(engine, &mut client, &items);
+        let pid = client.pid;
+        // The box's Deposit opens 2011's window (interface 11), its grid the
+        // backpack seven across, four down (clientscript 150).
+        let (loc, x, z) = DEPOSIT_BOX;
+        let opened = at_box(
+            engine,
+            &mut client,
+            |c| c.op_loc(1, x, z, TypeId::from_int(loc as i32)),
+            |e, pid, _| {
+                e.harness_player(pid)
+                    .unwrap()
+                    .is_interface_open(DEPOSIT_WINDOW)
+            },
+        );
+        let grid = server::scripts(&opened)
+            .into_iter()
+            .find(|(s, _)| *s == 150)
+            .expect("the grid built (clientscript 150)");
+        assert!(
+            grid.1.contains(&server::Arg::Int(box_grid()))
+                && grid.1.contains(&server::Arg::Int(7))
+                && grid.1.contains(&server::Arg::Int(4))
+                && grid.1.contains(&server::Arg::Str("Deposit-1".into()))
+                && grid.1.contains(&server::Arg::Str("Deposit-All".into())),
+            "{:?}",
+            grid.1
+        );
+        // Deposit-1, -5 and -10 of the logs (12): 10 left, then 6 to take.
+        for (op, inv, bank) in [(1, 11, 1), (2, 6, 6), (3, 0, 12)] {
+            let slot = slot_of(engine, pid, logs);
+            button(&mut client, op, box_grid(), logs, slot);
+            ticks(engine, &mut client, 1);
+            assert_eq!(count(engine, pid, "inv", logs), inv, "op {op}");
+            assert_eq!(count(engine, pid, "bank", logs), bank, "op {op}");
+        }
+        // Deposit-X asks how many (clientscript 108).
+        button(&mut client, 5, box_grid(), coins, 0);
+        let asked = ticks(engine, &mut client, 1);
+        assert!(scripts(&asked).contains(&108), "Deposit-X asks");
+        client.resume_p_countdialog(40);
+        ticks(engine, &mut client, 2);
+        assert_eq!(count(engine, pid, "inv", coins), 60, "Deposit-X: 40");
+        // Deposit-All.
+        button(&mut client, 6, box_grid(), coins, 0);
+        ticks(engine, &mut client, 1);
+        assert_eq!(count(engine, pid, "inv", coins), 0, "Deposit-All");
+        assert_eq!(count(engine, pid, "bank", coins), 100);
+        // "Deposit carried items": the rest; then nothing to deposit.
+        button(
+            &mut client,
+            1,
+            com("bank_deposit_box:deposit_inv"),
+            0xFFFF,
+            0xFFFF,
+        );
+        ticks(engine, &mut client, 1);
+        assert_eq!(count(engine, pid, "inv", bar), 0, "carried items");
+        assert_eq!(count(engine, pid, "bank", bar), 2);
+        button(
+            &mut client,
+            1,
+            com("bank_deposit_box:deposit_inv"),
+            0xFFFF,
+            0xFFFF,
+        );
+        let said = ticks(engine, &mut client, 1);
+        assert!(
+            game_messages(&said)
+                .iter()
+                .any(|m| m == "You have no items in your inventory to deposit."),
+            "{:?}",
+            game_messages(&said)
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn an_item_used_on_a_deposit_box_asks_how_many() {
+    runner::on_loaded_engine(|engine| {
+        let logs = obj(engine, "logs").g2();
+        let mut client = banker(engine, "user");
+        fill_backpack(
+            engine,
+            &mut client,
+            &[("logs", 1), ("logs", 1), ("logs", 1)],
+        );
+        let pid = client.pid;
+        let (loc, x, z) = DEPOSIT_BOX;
+        // "A window will open in the player's chat screen, asking the number
+        // of items" (2011 wiki, Deposit Box).
+        let asked = at_box(
+            engine,
+            &mut client,
+            |c| {
+                c.op_loc_t(
+                    x,
+                    z,
+                    TypeId::from_int(loc as i32),
+                    rs_test::names::BACKPACK,
+                    0,
+                    TypeId::new(logs),
+                )
+            },
+            |_, _, packets| scripts(packets).contains(&108),
+        );
+        assert!(scripts(&asked).contains(&108), "asks how many");
+        client.resume_p_countdialog(2);
+        ticks(engine, &mut client, 2);
+        assert_eq!(count(engine, pid, "inv", logs), 1, "two of three");
+        assert_eq!(count(engine, pid, "bank", logs), 2);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// 2011's bank chests open the bank with one click ("Bank chest" rev 520682, 19 April 2011:
+/// "one click is all you need to open your bank"). One placement of each of the five chests with
+/// a bank op in cache 786; the Duel Arena's op is Bank, its second.
+#[cfg(since_647)]
+#[test]
+fn bank_chests_open_2011s_bank() {
+    runner::on_loaded_engine(|engine| {
+        let chests: [(&str, u8, u16, u16); 5] = [
+            ("castlewars_bankchest", 1, 2445, 3083),
+            ("activity_cave_bank", 1, 3003, 9679),
+            ("fris_bank_chest_open", 1, 2334, 3808),
+            ("duel2_chestopen", 2, 3381, 3269),
+            ("bank_chest_42192", 1, 1893, 3180),
+        ];
+        let mut shut = Vec::new();
+        for (i, (name, op, x, z)) in chests.into_iter().enumerate() {
+            let loc = engine
+                .cache
+                .locs
+                .get_by_debugname(name)
+                .unwrap_or_else(|| panic!("no loc {name}"))
+                .id;
+            let mut client = banker(engine, &format!("chest{i}"));
+            // From each side in turn until the bank opens, as `use_booth` does.
+            let mut opened = false;
+            for (dx, dz) in [(0i32, -1i32), (0, 1), (-1, 0), (1, 0)] {
+                engine.harness_telejump(
+                    client.pid,
+                    (x as i32 + dx) as u16,
+                    0,
+                    (z as i32 + dz) as u16,
+                );
+                ticks(engine, &mut client, 2);
+                client.op_loc(op, x, z, loc);
+                ticks(engine, &mut client, 4);
+                if engine
+                    .harness_player(client.pid)
+                    .unwrap()
+                    .is_interface_open(BANK)
+                {
+                    opened = true;
+                    break;
+                }
+            }
+            if !opened {
+                shut.push(name);
+            }
+        }
+        assert!(shut.is_empty(), "no bank from {shut:?}");
+    });
+}
+
+// --- 2011's Bank PIN (content/<rev>/scripts/interface_bank/scripts/bankpin.rs2) ---
+//
+// The keypad (bankpin_main, 13, with bankpin_numbers, 759, in it) takes the first
+// three digits as ops on bankpin_numbers' buttons (enum 3554) and the fourth as a
+// pause button on bankpin_main's (enum 3555); "I don't know it." is a pause button
+// the client makes. The settings (bankpin_settings, 14) read the PIN's state from
+// varc 98 and their message from varc 344.
+
+#[cfg(since_647)]
+const KEYPAD: u16 = 13;
+#[cfg(since_647)]
+const SETTINGS: u16 = 14;
+#[cfg(since_647)]
+const NO_SLOT: u16 = 0xFFFF;
+#[cfg(all(since_647, before_742))]
+const REMINDER: &str = "Customers are reminded that they should NEVER tell anyone their Bank PINs or passwords, nor should they ever enter their PINs on any website form.<br><br>Have you read the PIN guide on the website?";
+
+#[cfg(since_647)]
+fn pin_var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let id = engine.cache.varps.get_by_debugname(name).unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(id.g2())
+        .as_int()
+}
+
+#[cfg(since_647)]
+fn set_pin_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let id = engine.cache.varps.get_by_debugname(name).unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(id.g2(), VarValue::Int(value));
+}
+
+/// date_minutes, as the engine reads it.
+#[cfg(since_647)]
+fn now_minutes() -> i32 {
+    (std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_millis()
+        / 60_000) as i32
+}
+
+/// A player with a set PIN.
+#[cfg(since_647)]
+fn with_pin(engine: &mut Engine, client: &HarnessClient, pin: i32) {
+    set_pin_var(engine, client, "bankpin_pin", pin);
+    set_pin_var(engine, client, "bankpin_status", 2);
+}
+
+#[cfg(since_647)]
+fn is_open(engine: &Engine, client: &HarnessClient, iface: u16) -> bool {
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .is_interface_open(iface)
+}
+
+/// The npc standing on `x`,`z` (level 0): a teller behind a booth.
+#[cfg(since_742)]
+fn teller_at(engine: &Engine, x: u16, z: u16) -> u16 {
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| {
+            let c = n.npc.pathing.coord;
+            c.x() == x && c.z() == z && c.y() == 0
+        })
+        .map(|n| n.npc.uid.nid())
+        .unwrap_or_else(|| panic!("an npc stands on {x},{z}"))
+}
+
+/// Clicks the keypad's buttons for `pin`, as 2011's client sends them.
+#[cfg(since_647)]
+fn type_pin(engine: &mut Engine, client: &mut HarnessClient, pin: &str) -> Vec<(u16, Vec<u8>)> {
+    let mut packets = Vec::new();
+    for (i, d) in pin.chars().map(|c| c.to_digit(10).unwrap()).enumerate() {
+        if i < 3 {
+            let button = com(&format!("bankpin_numbers:com_{}", 4 + 4 * d));
+            client.if_button(1, button, NO_SLOT, TypeId::NULL);
+        } else {
+            client.resume_pausebutton(com(&format!("bankpin_main:com_{}", 6 + d)), NO_SLOT);
+        }
+        packets.extend(ticks(engine, client, 1));
+    }
+    packets.extend(ticks(engine, client, 2));
+    packets
+}
+
+#[cfg(since_647)]
+fn pause(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Vec<(u16, Vec<u8>)> {
+    client.resume_pausebutton(com(name), NO_SLOT);
+    ticks(engine, client, 2)
+}
+
+/// Use-quickly on the booth the player stands at.
+#[cfg(since_647)]
+fn booth_again(engine: &mut Engine, client: &mut HarnessClient) -> Vec<(u16, Vec<u8>)> {
+    let (loc, _, x, z) = BOOTH;
+    engine.harness_close_modal(client.pid);
+    ticks(engine, client, 1);
+    client.op_loc(2, x, z, TypeId::from_int(loc as i32));
+    ticks(engine, client, 4)
+}
+
+/// The settings' message (varc 344), last sent.
+#[cfg(since_647)]
+fn settings_message(packets: &[(u16, Vec<u8>)]) -> Option<String> {
+    server::varcstrs(packets)
+        .into_iter()
+        .rev()
+        .find(|(id, _)| *id == 344)
+        .map(|(_, s)| s)
+}
+
+/// The PIN's state for the client (varc 98), last sent.
+#[cfg(since_647)]
+fn pin_state(packets: &[(u16, Vec<u8>)]) -> Option<i32> {
+    server::varcs(packets)
+        .into_iter()
+        .rev()
+        .find(|(id, _)| *id == 98)
+        .map(|(_, v)| v)
+}
+
+#[cfg(since_647)]
+fn said_on(packets: &[(u16, Vec<u8>)], iface: u16, text: &str) -> bool {
+    texts_on(packets, iface).iter().any(|(_, t)| t == text)
+}
+
+#[cfg(all(since_647, before_742))]
+#[test]
+fn a_banker_offers_2011s_four_options_and_the_pin_settings() {
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("pinbanker").expect("login");
+        engine.cycle();
+        engine.harness_telejump(client.pid, 3182, 0, 3436);
+        ticks(engine, &mut client, 3);
+        client.op_loc(1, 3181, 3436, TypeId::from_int(782));
+        let talk = rs_test::talk::converse(
+            engine,
+            &mut client,
+            &["I'd like to check my PIN settings."],
+            40,
+        );
+        // m1QiE5YwItY @33-41 (6 May 2011).
+        assert!(
+            talk.said("Good day. How may I help you?"),
+            "{:?}",
+            talk.texts
+        );
+        for line in [
+            "What would you like to say?",
+            "I'd like to access my bank account, please.",
+            "I'd like to check my PIN settings.",
+            "I'd like to see my collection box.",
+            "What is this place?",
+        ] {
+            assert!(
+                talk.texts.iter().any(|t| t == line),
+                "{line}: {:?}",
+                talk.texts
+            );
+        }
+        assert!(is_open(engine, &client, SETTINGS), "the PIN settings");
+        assert_eq!(pin_state(&talk.packets), Some(0), "No PIN set, 3 days");
+        assert_eq!(settings_message(&talk.packets).as_deref(), Some(REMINDER));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(since_647)]
+#[test]
+fn a_new_pin_comes_in_7_days_then_the_bank_asks_for_it() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_the_bank(engine, "pinset");
+        // No PIN: the bank offers "Set a Bank PIN" (varc 169).
+        let packets = booth_again(engine, &mut client);
+        assert!(is_open(engine, &client, BANK));
+        assert!(
+            server::varcs(&packets).contains(&(169, 1)),
+            "the PIN button"
+        );
+        client.if_button(1, com("bank_v2_main:bankpin_button"), NO_SLOT, TypeId::NULL);
+        ticks(engine, &mut client, 2);
+        assert!(is_open(engine, &client, SETTINGS), "its settings");
+        // Set a PIN: the warning first (m1QiE5YwItY @44).
+        let packets = pause(engine, &mut client, "bankpin_settings:button1");
+        assert!(
+            pin_state(&packets).is_some_and(|s| s < 0),
+            "the warning (bit 31)"
+        );
+        assert!(said_on(
+            &packets,
+            SETTINGS,
+            "Do you really wish to set a PIN on your bank account?"
+        ));
+        assert!(said_on(
+            &packets,
+            SETTINGS,
+            "Yes, I really want a Bank PIN. I will never forget it!"
+        ));
+        assert!(said_on(&packets, SETTINGS, "No, I might forget it!"));
+        let packets = pause(engine, &mut client, "bankpin_settings:warning_yes");
+        assert!(is_open(engine, &client, KEYPAD), "the keypad");
+        assert!(said_on(&packets, KEYPAD, "Set new PIN"));
+        assert!(said_on(
+            &packets,
+            KEYPAD,
+            "Please choose a new FOUR DIGIT PIN using the buttons below."
+        ));
+        let packets = type_pin(engine, &mut client, "2468");
+        assert!(said_on(&packets, KEYPAD, "Confirm new PIN"));
+        assert!(said_on(
+            &packets,
+            KEYPAD,
+            "Now please enter that number again."
+        ));
+        let packets = type_pin(engine, &mut client, "2468");
+        assert!(is_open(engine, &client, SETTINGS), "back to the settings");
+        assert_eq!(
+            pin_var(engine, &client, "bankpin_status"),
+            1,
+            "PIN coming soon"
+        );
+        assert_eq!(pin_state(&packets), Some(3));
+        assert_eq!(pin_var(engine, &client, "bankpin_pin"), 2468);
+        let due = pin_var(engine, &client, "bankpin_due") - now_minutes();
+        assert!(
+            (7 * 1440 - 2..=7 * 1440).contains(&due),
+            "7 days, with a 3-day recovery delay: {due}"
+        );
+        assert_eq!(
+            settings_message(&packets).as_deref(),
+            Some(
+                "You have requested that a PIN be set on your bank account. This will take effect in 7 days.<br><br>If you wish to cancel this PIN, please use the button on the left."
+            )
+        );
+        // Coming, the PIN keeps nobody out.
+        booth_again(engine, &mut client);
+        assert!(
+            is_open(engine, &client, BANK),
+            "the bank, while the PIN is coming"
+        );
+        // The 7 days pass: the bank asks for it.
+        set_pin_var(engine, &client, "bankpin_due", now_minutes() - 1);
+        let packets = booth_again(engine, &mut client);
+        assert!(is_open(engine, &client, KEYPAD) && !is_open(engine, &client, BANK));
+        assert!(said_on(&packets, KEYPAD, "Bank of RuneScape"));
+        assert!(said_on(
+            &packets,
+            KEYPAD,
+            "Please enter your PIN using the buttons below."
+        ));
+        let packets = type_pin(engine, &mut client, "2468");
+        assert!(
+            game_messages(&packets).contains(&"You have correctly entered your PIN.".to_string()),
+            "{:?}",
+            game_messages(&packets)
+        );
+        assert!(is_open(engine, &client, BANK), "then the bank");
+        assert!(
+            server::varcs(&packets).contains(&(169, 0)),
+            "with no PIN button now"
+        );
+        // Until logout, the bank doesn't ask again.
+        booth_again(engine, &mut client);
+        assert!(is_open(engine, &client, BANK));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(since_647)]
+#[test]
+fn too_easy_and_mismatched_pins_are_refused() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_the_bank(engine, "pineasy");
+        client.if_button(1, com("bank_v2_main:bankpin_button"), NO_SLOT, TypeId::NULL);
+        ticks(engine, &mut client, 2);
+        for (first, again) in [("3333", ""), ("1234", ""), ("9876", ""), ("1357", "1358")] {
+            pause(engine, &mut client, "bankpin_settings:button1");
+            pause(engine, &mut client, "bankpin_settings:warning_yes");
+            let mut packets = type_pin(engine, &mut client, first);
+            if !again.is_empty() {
+                packets = type_pin(engine, &mut client, again);
+            }
+            let want = if again.is_empty() {
+                "That number wouldn't be very hard to guess. Please try something different!"
+            } else {
+                "Those numbers did not match.<br><br>Your PIN has not been set; please try again if you wish to set a new PIN."
+            };
+            assert_eq!(
+                settings_message(&packets).as_deref(),
+                Some(want),
+                "{first} {again}"
+            );
+            assert!(is_open(engine, &client, SETTINGS));
+            assert_eq!(
+                pin_var(engine, &client, "bankpin_status"),
+                0,
+                "{first}: no PIN"
+            );
+        }
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(since_647)]
+#[test]
+fn wrong_pins_lock_the_keypad_for_10_seconds_after_2() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_the_bank(engine, "pinwrong");
+        with_pin(engine, &client, 1357);
+        for fails in 1..=2 {
+            booth_again(engine, &mut client);
+            assert!(is_open(engine, &client, KEYPAD), "try {fails}");
+            type_pin(engine, &mut client, "7531");
+            assert!(!is_open(engine, &client, KEYPAD) && !is_open(engine, &client, BANK));
+            assert_eq!(pin_var(engine, &client, "bankpin_fails"), fails);
+        }
+        // Locked out: 10 seconds is 17 ticks; it outlasts a logout (by the minute).
+        assert!(pin_var(engine, &client, "bankpin_lockout") > now_minutes());
+        booth_again(engine, &mut client);
+        assert!(!is_open(engine, &client, KEYPAD), "locked out");
+        ticks(engine, &mut client, 12);
+        booth_again(engine, &mut client);
+        assert!(is_open(engine, &client, KEYPAD), "10 seconds on");
+        type_pin(engine, &mut client, "1357");
+        assert!(is_open(engine, &client, BANK));
+        assert_eq!(pin_var(engine, &client, "bankpin_fails"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// The keypad's number pad mounts as type 3, not the keypad's own type 0, and
+/// after the keypad. The 647 client empties the menu when it reaches a type-0
+/// sub, after the layer under it (bankpin_main:numberbuttons) has added its
+/// children's options, so with type 0 the fourth digit's pause buttons
+/// (bankpin_main:com_6..15) offer nothing and the client never sends that
+/// click. Type 3 also closes with the keypad, and with a keypad that mounts
+/// over itself (confirming a PIN), so the pad goes out after the keypad.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn the_number_pad_lets_the_fourth_digit_be_clicked() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_the_bank(engine, "pinpad");
+        with_pin(engine, &client, 1357);
+        let packets = booth_again(engine, &mut client);
+        assert!(is_open(engine, &client, KEYPAD));
+        let numbers = com("bankpin_numbers:com_4") as u32 >> 16;
+        let mounts = server::sub_kinds(&packets);
+        let pad = mounts.iter().find(|(sub, _, _)| u32::from(*sub) == numbers);
+        // After the keypad: the client closes a modal's type-3 subs when it
+        // mounts the modal over itself, as the confirming keypad does.
+        assert!(
+            mounts.iter().position(|&(sub, _, _)| sub == KEYPAD)
+                < mounts
+                    .iter()
+                    .position(|&(sub, _, _)| u32::from(sub) == numbers),
+            "the pad mounts after the keypad, in {mounts:?}"
+        );
+        assert_eq!(
+            pad.map(|&(_, parent, kind)| (parent, kind)),
+            Some((com("bankpin_main:numberbuttons"), 3)),
+            "the number pad, in {mounts:?}"
+        );
+        assert!(
+            mounts
+                .iter()
+                .any(|&(sub, _, kind)| sub == KEYPAD && kind == 0),
+            "the keypad itself is a modal"
+        );
+        type_pin(engine, &mut client, "1357");
+        assert!(is_open(engine, &client, BANK));
+        assert!(
+            !is_open(engine, &client, numbers as u16),
+            "the pad closed with the keypad"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(since_647)]
+#[test]
+fn i_dont_know_it_deletes_the_pin_after_the_recovery_delay() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_the_bank(engine, "pinforgot");
+        with_pin(engine, &client, 1357);
+        let packets = booth_again(engine, &mut client);
+        assert!(is_open(engine, &client, KEYPAD));
+        assert_eq!(pin_state(&packets), Some(1), "\"I don't know it.\" shows");
+        assert!(
+            server::events(&packets)
+                .iter()
+                .any(|&(c, _, _, e)| c == com("bankpin_main:forgotten") && e & 1 == 1),
+            "as a pause button"
+        );
+        client.resume_pausebutton(com("bankpin_main:forgotten"), NO_SLOT);
+        let talk = rs_test::talk::converse(engine, &mut client, &[], 12);
+        // JI3Zd4XDnHA @24-31 (2012).
+        assert!(
+            talk.said("Since you don't know your PIN, it will be deleted <col=800000>in 3 days</col>. If you wish to cancel this change, you may do so by entering your PIN correctly next time you attempt to use your bank."),
+            "{:?}",
+            talk.texts
+        );
+        assert_eq!(pin_var(engine, &client, "bankpin_status"), 3);
+        // Being deleted, the keypad says when (ThIvC4efCw4 @22-30); the right PIN
+        // stops it.
+        let packets = booth_again(engine, &mut client);
+        assert!(said_on(
+            &packets,
+            KEYPAD,
+            "Your Bank PIN will be deleted in 3 days."
+        ));
+        type_pin(engine, &mut client, "1357");
+        assert!(is_open(engine, &client, BANK));
+        assert_eq!(
+            pin_var(engine, &client, "bankpin_status"),
+            2,
+            "not deleted now"
+        );
+        // Forgotten again, and the days pass: the PIN goes.
+        set_pin_var(engine, &client, "bankpin_status", 3);
+        set_pin_var(engine, &client, "bankpin_due", now_minutes() - 1);
+        set_pin_var(engine, &client, "bankpin_unlocked", 0);
+        booth_again(engine, &mut client);
+        assert!(is_open(engine, &client, BANK), "no PIN now");
+        assert_eq!(pin_var(engine, &client, "bankpin_status"), 0);
+        assert_eq!(pin_var(engine, &client, "bankpin_pin"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(since_647)]
+#[test]
+fn the_settings_cancel_change_and_delete_a_pin_and_set_the_recovery_delay() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_the_bank(engine, "pinsettings");
+        // A coming PIN: "Cancel the PIN", no warning (4kju39lVcxg @159-162).
+        set_pin_var(engine, &client, "bankpin_pin", 1357);
+        set_pin_var(engine, &client, "bankpin_status", 1);
+        set_pin_var(engine, &client, "bankpin_due", now_minutes() + 5 * 1440);
+        // The bank opened before the PIN was set: its button is still there.
+        client.if_button(1, com("bank_v2_main:bankpin_button"), NO_SLOT, TypeId::NULL);
+        let packets = ticks(engine, &mut client, 2);
+        assert!(is_open(engine, &client, SETTINGS));
+        assert!(
+            settings_message(&packets)
+                .is_some_and(|m| m.contains("This will take effect in 5 days.")),
+            "{:?}",
+            settings_message(&packets)
+        );
+        let packets = pause(engine, &mut client, "bankpin_settings:button1");
+        assert_eq!(
+            settings_message(&packets).as_deref(),
+            Some(
+                "The PIN has been cancelled and will NOT be set.<br><br>You still do not have a Bank PIN."
+            )
+        );
+        assert_eq!(pin_var(engine, &client, "bankpin_status"), 0);
+        // The recovery delay: 3 days, then 7 (GUmU9MGqUd0, 2012).
+        let packets = pause(engine, &mut client, "bankpin_settings:button2");
+        assert_eq!(
+            settings_message(&packets).as_deref(),
+            Some(
+                "Your recovery delay has now been set to 7 days.<br><br>You would have to wait this long to delete your PIN if you set one and then forgot it."
+            )
+        );
+        assert_eq!(pin_state(&packets), Some(1 << 10));
+        // A set PIN: a banker's settings ask for it first, then change it (Old
+        // School's text). Varrock west's booth has a teller behind it.
+        with_pin(engine, &client, 1357);
+        engine.harness_close_modal(client.pid);
+        engine.harness_telejump(client.pid, 3182, 0, 3436);
+        ticks(engine, &mut client, 3);
+        #[cfg(before_742)]
+        client.op_loc(1, 3181, 3436, TypeId::from_int(782));
+        // 742's booth does not find the teller behind it (see
+        // a_varrock_booth_s_use_talks_to_the_teller_behind_it): talk to him.
+        #[cfg(since_742)]
+        client.op_npc(1, teller_at(engine, 3180, 3436));
+        let talk = rs_test::talk::converse(
+            engine,
+            &mut client,
+            &["I'd like to check my PIN settings."],
+            30,
+        );
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        assert!(is_open(engine, &client, KEYPAD), "the PIN first");
+        type_pin(engine, &mut client, "1357");
+        assert!(is_open(engine, &client, SETTINGS));
+        let packets = pause(engine, &mut client, "bankpin_settings:button1");
+        assert!(said_on(
+            &packets,
+            SETTINGS,
+            "Do you really wish to change your Bank PIN?"
+        ));
+        pause(engine, &mut client, "bankpin_settings:warning_yes");
+        let packets = type_pin(engine, &mut client, "8642");
+        assert!(said_on(&packets, KEYPAD, "Confirm new PIN"));
+        let packets = type_pin(engine, &mut client, "8642");
+        assert_eq!(
+            settings_message(&packets).as_deref(),
+            Some(
+                "Your PIN has been changed to the number you entered.<br><br>This takes effect immediately.<br><br>If you cannot remember your new PIN, you should delete it now."
+            )
+        );
+        assert_eq!(pin_var(engine, &client, "bankpin_pin"), 8642);
+        assert_eq!(pin_var(engine, &client, "bankpin_status"), 2);
+        // Delete it: at once.
+        pause(engine, &mut client, "bankpin_settings:button2");
+        assert_eq!(pin_var(engine, &client, "bankpin_status"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
 /// The varc 2011's bank reads for the account's email status (`varclient_1324`, the same id
 /// in caches 786 and 742).
 #[cfg(since_647)]
