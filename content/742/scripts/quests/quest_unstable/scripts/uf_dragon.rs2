@@ -350,3 +350,11 @@ if (getwindowmode = 1) {
 } else {
     if_closesub(toplevel_fullscreen:mainoverlay);
 }
+// A web client run on 2026-12-03 (accounts qa647c and qa647d) found the camera
+// still on the sleep cutscene's last shot after it, with 899 closed; 4KO2h2xPtdM @244.9 has it
+// back on the player. The camera is given back once more, a tick after 899 is gone, so no hook
+// of the closed interface can hold it.
+queue(uf_cutscene_camera, 1, 0);
+
+[queue,uf_cutscene_camera]
+cam_reset;
