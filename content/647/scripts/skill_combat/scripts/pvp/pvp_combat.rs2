@@ -34,13 +34,15 @@ if (~player_autocast_enabled = true) {
 def_int $combat_level_diff = abs(sub(~player_combat_level, ~.player_combat_level));
 def_int $wilderness_level = min(~wilderness_level(coord), ~wilderness_level(.coord));
 if ($wilderness_level < 1) {
-    // http://i2.photobucket.com/albums/y18/Fallingdeath/anotherkill.png
-    mes("You can't attack players who aren't in the wilderness.");
+    // 2011's: "Clicking it yielded 'You can only attack players in a player-vs-player
+    // area'" (2011 wiki, Wilderness, rev 561410, 2011-05-17). 289's was "You can't attack
+    // players who aren't in the wilderness." (http://i2.photobucket.com/albums/y18/Fallingdeath/anotherkill.png)
+    mes("You can only attack players in a player-vs-player area.");
     return(false);
 }
 if ($wilderness_level < $combat_level_diff) {
     mes("Your level difference is too great!");
-    mes("You need to move deeper into the wilderness."); // wilderness is title'd in late 2005/2006 ish
+    mes("You need to move deeper into the Wilderness."); // 289's note: title'd in late 2005/2006 ish
     return(false);
 }
 // 2007: https://youtu.be/3apk-gE1zh8?t=544

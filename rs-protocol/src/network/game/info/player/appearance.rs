@@ -105,9 +105,9 @@ const VISIBLE: u8 = 0;
 
 /// Without a skill level: no animallore on top of the combat level, and no
 /// PvP level range.
-#[cfg(since_530)]
+#[cfg(all(since_530, before_647))]
 const NO_ANIMALLORE_LEVEL: u8 = 0;
-#[cfg(since_530)]
+#[cfg(all(since_530, before_647))]
 const NO_PVP_RANGE: u8 = u8::MAX;
 
 /// 742 reads ten colours: ours, then the default for the rest.
@@ -170,6 +170,16 @@ pub struct Appearance<'a> {
     #[cfg(since_647)]
     pub name: &'a str,
     pub combat_level: u8,
+    /// Without a skill level, the client reads the combat level with Summoning
+    /// counted in it next, and shows "level+extra" when it is higher
+    /// (`PlayerEntity.method4076`, `Statics2.method2203`). 0 shows none.
+    #[cfg(since_647)]
+    pub combat_level_total: u8,
+    /// And the PvP level range, the Wilderness level (255 for none): a player
+    /// further from your combat level than the lower of the two ranges is
+    /// drawn white in the menu (`Statics2.method2203`).
+    #[cfg(since_647)]
+    pub pvp_range: u8,
     #[cfg(since_274)]
     pub skill_level: u16,
 }
@@ -247,8 +257,8 @@ impl Appearance<'_> {
         if self.skill_level != 0 {
             buf.p2(self.skill_level);
         } else {
-            buf.p1(NO_ANIMALLORE_LEVEL);
-            buf.p1(NO_PVP_RANGE);
+            buf.p1(self.combat_level_total);
+            buf.p1(self.pvp_range);
         }
         buf.p1(NO_SOUNDS);
     }
