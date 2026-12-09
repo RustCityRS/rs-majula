@@ -1,0 +1,86 @@
+// Shamus (cache 786 npc 654 zanarisleprechaun), quest_zanaris.rs2's sources. R (2011-04-17,
+// 167-213s) shows his whole talk at the "started" stage, rewritten since O (2010-11-06, 113-147s,
+// 289's words with a teleport offer added): R's lines are used word for word. Where R shows
+// nothing, O's line is used if O has one, else 289's; each is marked.
+
+[opnpc1,zanarisleprechaun]
+// R 167s.
+~chatnpc("<p,angry>Ah, yer big elephant! Yer've caught me! What would an elephant like yer be wanting wid ol' Shamus, then?");
+switch_int (%zanaris) {
+    case ^zanaris_not_started :
+        // No 2011 source found (R and O are past this stage): kept as 289.
+        ~chatplayer("<p,confused>I'm not sure.");
+        ~chatnpc("<p,neutral>Well you'll have to be catchin' me again when yer are, elephant!");
+        @remove_zanarisleprechaun;
+    case ^zanaris_started :
+        // R 170-178s.
+        ~chatplayer("<p,neutral>I want to find Zanaris.");
+        ~chatnpc("<p,neutral>Zanaris, is it now? Well, well, well... You'll be needing that funny little shed out there in the swamp, so you will.");
+        ~chatplayer("<p,confused>Shed? I thought Zanaris was a city.");
+        ~chatnpc("<p,neutral>Aye, that it is!");
+        // R 178s: "Select an Option".
+        def_int $option = ~p_choice2("How does it fit in a shed, then?", 1, "I've been in that shed and I didn't see a city.", 2);
+        if ($option = 1) {
+            // R picks the other option. The player says the option's words, as R's player does;
+            // Shamus's answer and the player's question are O's (128-132s, 289's words).
+            ~chatplayer("<p,confused>How does it fit in a shed, then?");
+            ~chatnpc("<p,angry>Ah yer stupid elephant! The city isn't IN the shed! The doorway to the shed is being a portal to Zanaris, so it is.");
+            ~chatplayer("<p,confused>So I just walk into the shed and end up in Zanaris then?");
+        } else {
+            // R 188s.
+            ~chatplayer("<p,neutral>I've been in that shed and I didn't see a city.");
+        }
+        @zanarisleprechaun_dramen_staff;
+    case default :
+        // No 2011 source found (R and O never speak to him again): kept as 289.
+        def_int $option = ~p_choice2("I'm not sure.", 1, "How do I get to Zanaris again?", 2);
+        if ($option = 1) {
+            ~chatplayer("<p,confused>I'm not sure.");
+            ~chatnpc("<p,angry>Ha! Look at yer! Look at the stupid elephant who tries to go catching a leprechaun when he don't even be knowing what he wants!");
+            @remove_zanarisleprechaun;
+        }
+        ~chatplayer("<p,quiz>How do I get to Zanaris again?");
+        ~chatnpc("<p,angry>Yer stupid elephant! I'll tell yer again! Yer need to be entering the shed in the middle of the swamp while holding a dramenwood staff! Yer can make the Dramen staff");
+        ~chatnpc("<p,angry>from a dramen tree branch, and there's a Dramen tree on Entrana! Now leave me alone yer great elephant!");
+        @remove_zanarisleprechaun;
+}
+
+[label,zanarisleprechaun_dramen_staff]
+// R 190-200s.
+~chatnpc("<p,neutral>Oh, was I forgetting to say? Ya need to be carrying a dramen staff to be getting there! Otherwise, yer'll just be ending up in the shed.");
+~chatplayer("<p,quiz>Where could I get such a staff?");
+~chatnpc("<p,neutral>Dramen staves are crafted from branches of the dramen tree, so they are. I hear there's a dramen tree in a cave over on the island of Entrana.");
+~chatnpc("<p,neutral>There would probably be a good place for an elephant like yer to look, I reckon.");
+%zanaris = ^zanaris_spoken_shamus;
+~chatnpc("<p,neutral>The monks are running a ship from Port Sarim to Entrana, so I hear. Did yer need a teleport over to Port Sarim?");
+// R 202s: the menu's title and both options, with the wide swords p_choice2_header draws.
+def_int $option = ~p_choice2_header("Yes, please, a teleport would be useful.", 1, "No, thanks, I'll get there on my own.", 2, "What do you say?");
+if ($option = 1) {
+    // R 211-213s.
+    ~chatplayer("<p,neutral>Yes, please, a teleport would be useful.");
+    ~chatnpc("<p,neutral>Right yer are. Hold on!");
+    @shamus_teleport;
+}
+// R and O both take the teleport: the player's line is the option's words, as R's are; what
+// follows is 289's.
+~chatplayer("<p,neutral>No, thanks, I'll get there on my own.");
+@remove_zanarisleprechaun;
+
+// R 162-170s (2011-04-17): "Avach Sarimporto!" over Shamus, rings round the player about a second
+// later, then "Loading - please wait." and the player stands at the land end of Port Sarim's
+// monks' pier. The rings look like the curse impact Aubury's 2011 teleport plays
+// (essence_mine.rs2); Shamus's own animation and any projectile are not readable at R's 480
+// lines: left out. The square is read off R's frame at 170s (the pier's west plank, the last
+// before the shore and its rails at 3040 and 3043,3250): it may be one off.
+[label,shamus_teleport]
+if_close;
+npc_say("Avach Sarimporto!");
+spotanim_pl(curse_impact, 124, 60);
+p_delay(3);
+p_telejump(0_47_50_33_49);
+npc_del;
+
+[label,remove_zanarisleprechaun]
+// 289's; O and R never show it (both take the teleport).
+~mesbox("The leprechaun magically disappears.");
+npc_del;
