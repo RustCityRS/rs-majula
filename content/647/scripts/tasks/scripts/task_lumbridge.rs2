@@ -6,10 +6,11 @@
 // Sources, per wired task (ids as in the task_lumbridge_complete switch): each condition is the
 // wording of the Lumbridge and Draynor Tasks wiki page, bracketed by three dated copies that
 // agree on it: revid 541288 (2011-05-21), the Wayback capture of 2010-11-27 (before) and the
-// capture of 2011-08-27 (after). Wired and bracketed: 63, 73, 80, 81, 82, 83, 84, 85, 86, 102,
+// capture of 2011-08-27 (after). Wired and bracketed: 63, 73, 98, 80, 81, 82, 83, 84, 85, 86, 102,
 // 103, 104, 105, 106 (logs only), 108, 109, 110, 112, 113, 351, 353, 357. Task 108 also cites the Draynor
 // Sewers page (revids 435055, 529425 of 2011-04-19). Task 106: both captures add "managing to
 // get a bird's nest also works"; revid 541288 omits it; no nest drop exists, so only logs count.
+// Task 98: all three copies say "Access the bank in Draynor Village"; the hook is the bank opening (openbank).
 // Task 353: 541288 "Cook a chocolate cake from scratch in Lumbridge Castle's kitchen" (mix, bake,
 // add chocolate); 2011-08-27 agrees and adds that the cake itself, uncooked cake included, must be
 // made in the kitchen; 2010-11-27 says the chocolate must be used on the cake in the kitchen. The
@@ -446,6 +447,13 @@ if (inzone(^draynor_sewers_zombie_lower_bound, ^draynor_sewers_zombie_upper_boun
 // Have your Cake and Eat It, "from scratch in Lumbridge Castle's kitchen": the uncooked cake is mixed there
 // (called by make_uncooked_cake), the cake baked there (task_lumbridge_cooked), and the chocolate added there
 // (called by make_chocolate_cake) after both.
+// Money Down the Drayn: called when a bank opens (openbank), after the player's own protected access.
+[proc,task_lumbridge_bank_opened]
+if (inzone(^draynor_bank_lower_bound, ^draynor_bank_upper_bound, coord) = false) {
+    return;
+}
+~task_lumbridge_complete(98);
+
 [proc,task_lumbridge_cake_mixed]
 if (inzone(^lumbridge_kitchen_lower_bound, ^lumbridge_kitchen_upper_bound, coord) = true) {
     %task_lumbridge_tracking = setbit(%task_lumbridge_tracking, ^task_lumbridge_cake_mixed);

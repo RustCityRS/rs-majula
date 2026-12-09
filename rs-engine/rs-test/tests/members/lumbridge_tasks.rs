@@ -1009,3 +1009,30 @@ fn a_cake_mixed_outside_the_kitchen_completes_nothing() {
         assert!(!cake_from_scratch(engine, "task_cake_outside", (3222, 3218)));
     });
 }
+
+/// Opens the booth loc `booth` at (x, z) with Use-quickly and says whether "Money Down the Drayn" completed.
+fn bank_booth_opened(engine: &mut Engine, name: &str, (x, z): (u16, u16), booth: i32) -> bool {
+    let mut client = at_loc(engine, name, (x, 0, z), &[], &[]);
+    client.op_loc(2, x, z, TypeId::from_int(booth));
+    let said = tick_said(engine, &mut client, 8);
+    completed(&said, "Money Down the Drayn")
+}
+
+/// "Money Down the Drayn" (98): the bank in Draynor Village (map square l48_50, booths at local
+/// x=19 and x=24) opened.
+#[test]
+fn opening_the_draynor_bank_completes_money_down_the_drayn() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        assert!(bank_booth_opened(engine, "task_bank_draynor", (3091, 3243), 2213));
+    });
+}
+
+/// The same booth loc in another map (l33_76.jm2, local 19,41) is not Draynor's bank.
+#[test]
+fn a_bank_booth_outside_draynor_completes_nothing() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        assert!(!bank_booth_opened(engine, "task_bank_elsewhere", (2131, 4905), 2214));
+    });
+}
