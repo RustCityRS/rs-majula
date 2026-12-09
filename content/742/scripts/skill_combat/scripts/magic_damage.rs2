@@ -1,0 +1,18 @@
+// 742's Magic Damage bonus: worn equipment's "Magic Damage: +x%" (the
+// equipment stats window) raises a spell's max hit by that percent, as at
+// 647 (2011 wiki "Magic Damage", rev 541652: floor(base * (1 + the boosts))
+// plus flat bonuses, with Charge and the chaos gauntlets' bolt bonus inside
+// the base). 742's cache gives each obj its percent in param_685, which
+// clientscript 6111 shows (through 6112) on interface 1265.
+[proc,worn_magicdamage]()(int)
+def_int $total = 0;
+def_int $size = inv_size(worn);
+def_int $i = 0;
+while ($i < $size) {
+    def_obj $obj = inv_getobj(worn, $i);
+    if ($obj ! null) {
+        $total = add($total, oc_param($obj, param_685));
+    }
+    $i = add($i, 1);
+}
+return($total);

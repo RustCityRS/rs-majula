@@ -1498,6 +1498,11 @@ name=Child's blanket
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's very soft!
+// Server keys: 289's quest_drunkmonk.obj. The 2011 wiki (Child's blanket, rev 525405) has
+// "Tradeable: No" and a weight of 1 (kg); 289's 2lb (0.9 kg) is kept.
+weight=2lb
+respawnrate=50
+tradeable=no
 
 // 91
 [guamvial]
@@ -21975,7 +21980,8 @@ param=crushattack,5
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,6
-param=attackrate,6
+// 2011's: wiki "Bronze spear" rev 523631 (2011-04-24), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -22038,7 +22044,8 @@ param=crushattack,8
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,10
-param=attackrate,6
+// 2011's: wiki "Iron spear" rev 538337 (2011-04-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -22105,7 +22112,8 @@ param=crushattack,12
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,12
-param=attackrate,6
+// 2011's: wiki "Steel spear" rev 555558 (2011-04-17), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -22172,7 +22180,8 @@ param=crushattack,17
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,18
-param=attackrate,6
+// 2011's: wiki "Mithril spear" rev 543664 (2011-03-26), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -22238,7 +22247,8 @@ param=crushattack,24
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,28
-param=attackrate,6
+// 2011's: wiki "Adamant spear" rev 517899 (2011-04-17), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -22305,7 +22315,8 @@ param=crushattack,36
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,42
-param=attackrate,6
+// 2011's: wiki "Rune spear" rev 551271 (2011-05-10), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -22374,7 +22385,8 @@ param=crushdefence,5
 param=magicdefence,5
 param=rangedefence,5
 param=strengthbonus,60
-param=attackrate,6
+// 2011's: wiki "Dragon spear" rev 529280 (2011-05-10), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -22440,7 +22452,8 @@ param=crushattack,5
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,6
-param=attackrate,6
+// 2011's: wiki "Bronze spear" rev 523631 (2011-04-24), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -22459,6 +22472,8 @@ param=poison_severity,20
 param=next_obj_stage,bronze_spear
 param=tbwt_weapon_poison_clear,You gingerly wipe the poison off the spear
 // osrs crush attack sound newstaff / crush attack sound is a guess.
+// 2011's: wiki "Bronze spear" rev 523631 (2011-04-24), Infobox Bonuses (289: none)
+param=stabattack,5
 
 // 1252
 [cert_bronze_spear_p]
@@ -22504,7 +22519,8 @@ param=crushattack,8
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,10
-param=attackrate,6
+// 2011's: wiki "Iron spear" rev 538337 (2011-04-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -22570,7 +22586,8 @@ param=crushattack,12
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,12
-param=attackrate,6
+// 2011's: wiki "Steel spear" rev 555558 (2011-04-17), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -22636,7 +22653,8 @@ param=crushattack,17
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,18
-param=attackrate,6
+// 2011's: wiki "Mithril spear" rev 543664 (2011-03-26), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -22701,7 +22719,8 @@ param=crushattack,24
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,28
-param=attackrate,6
+// 2011's: wiki "Adamant spear" rev 517899 (2011-04-17), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -22767,7 +22786,8 @@ param=crushattack,36
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,42
-param=attackrate,6
+// 2011's: wiki "Rune spear" rev 551271 (2011-05-10), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -22835,7 +22855,8 @@ param=crushdefence,5
 param=magicdefence,5
 param=rangedefence,5
 param=strengthbonus,60
-param=attackrate,6
+// 2011's: wiki "Dragon spear" rev 529280 (2011-05-10), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -25059,7 +25080,8 @@ weight=72oz
 param=attackrate,6
 param=stabattack,-4
 param=slashattack,-4
-param=crushattack,35
+// 2011's: wiki "Adamant warhammer" rev 517936 (2011-04-13), Infobox Bonuses (289: 35)
+param=crushattack,33
 param=magicattack,-4
 param=strengthbonus,31
 param=crushattack_anim,human_blunt_pound
@@ -29657,6 +29679,8 @@ desc=Key to a cell.
 
 // 1592
 [ring_mould]
+// 289's respawn time (moulds.obj); no 2011 source says otherwise.
+respawnrate=200
 cost=5
 model=model_2666
 2dyof=3
@@ -29691,6 +29715,8 @@ desc=Used to make unholy symbols.
 
 // 1595
 [amulet_mould]
+// 289's ground-spawn respawn time; no 2011 source says otherwise.
+respawnrate=200
 cost=5
 model=model_2368
 2dxof=4
@@ -29712,6 +29738,8 @@ certtemplate=template_for_cert
 
 // 1597
 [necklace_mould]
+// 289's ground-spawn respawn time; no 2011 source says otherwise.
+respawnrate=200
 cost=5
 model=model_2729
 2dyof=8
@@ -29732,6 +29760,8 @@ certtemplate=template_for_cert
 
 // 1599
 [holy_symbol_mould]
+// 289's ground-spawn respawn time; no 2011 source says otherwise.
+respawnrate=200
 cost=5
 model=model_2448
 2dyof=3
@@ -41123,6 +41153,8 @@ desc=This ball belongs to Harvey.
 
 // 2408
 [witches_diary]
+// 289's ground-spawn respawn time; no 2011 source says otherwise.
+respawnrate=30
 iop1=Read
 members=yes
 model=model_2794
@@ -41139,6 +41171,8 @@ desc=Nora's notebook.
 
 // 2409
 [witches_doorkey]
+// 289's ground-spawn respawn time; no 2011 source says otherwise.
+respawnrate=95
 members=yes
 model=model_2372
 2dxof=-3
@@ -42057,6 +42091,8 @@ param=crushattack,-50
 param=strengthbonus,-10
 param=crushattack_anim,human_blunt_spike
 // param=crush_sound,flower_attack -- void-634 lists no flower_attack and 647's synth.pack has no such name
+// 2011's: wiki "Flowers" rev 532667 (2011-05-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: none)
+param=attackrate,5
 
 // 2461
 [cert_flowers_waterfall_quest]
@@ -42180,6 +42216,8 @@ param=crushattack,-50
 param=strengthbonus,-10
 param=crushattack_anim,human_blunt_spike
 // param=crush_sound,flower_attack -- void-634 lists no flower_attack and 647's synth.pack has no such name
+// 2011's: wiki "Flowers" rev 532667 (2011-05-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: none)
+param=attackrate,5
 
 // 2467
 [cert_flowers_waterfall_quest_yellow]
@@ -42221,6 +42259,8 @@ param=crushattack,-50
 param=strengthbonus,-10
 param=crushattack_anim,human_blunt_spike
 // param=crush_sound,flower_attack -- void-634 lists no flower_attack and 647's synth.pack has no such name
+// 2011's: wiki "Flowers" rev 532667 (2011-05-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: none)
+param=attackrate,5
 
 // 2469
 [cert_flowers_waterfall_quest_purple]
@@ -42262,6 +42302,8 @@ param=crushattack,-50
 param=strengthbonus,-10
 param=crushattack_anim,human_blunt_spike
 // param=crush_sound,flower_attack -- void-634 lists no flower_attack and 647's synth.pack has no such name
+// 2011's: wiki "Flowers" rev 532667 (2011-05-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: none)
+param=attackrate,5
 
 // 2471
 [cert_flowers_waterfall_quest_orange]
@@ -42303,6 +42345,8 @@ param=crushattack,-50
 param=strengthbonus,-10
 param=crushattack_anim,human_blunt_spike
 // param=crush_sound,flower_attack -- void-634 lists no flower_attack and 647's synth.pack has no such name
+// 2011's: wiki "Flowers" rev 532667 (2011-05-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: none)
+param=attackrate,5
 
 // 2473
 [cert_flowers_waterfall_quest_mixed]
@@ -42344,6 +42388,8 @@ param=crushattack,-50
 param=strengthbonus,-10
 param=crushattack_anim,human_blunt_spike
 // param=crush_sound,flower_attack -- void-634 lists no flower_attack and 647's synth.pack has no such name
+// 2011's: wiki "Flowers" rev 532667 (2011-05-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: none)
+param=attackrate,5
 
 // 2475
 [cert_flowers_waterfall_quest_white]
@@ -42385,6 +42431,8 @@ param=crushattack,-50
 param=strengthbonus,-10
 param=crushattack_anim,human_blunt_spike
 // param=crush_sound,flower_attack -- void-634 lists no flower_attack and 647's synth.pack has no such name
+// 2011's: wiki "Flowers" rev 532667 (2011-05-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: none)
+param=attackrate,5
 
 // 2477
 [cert_flowers_waterfall_quest_black]
@@ -50421,7 +50469,8 @@ weight=4lb
 category=weapon_bow
 param=rangeattack,38
 param=levelrequire,30
-param=attackrate,7
+// 2011's: wiki "Ogre bow" rev 545831 (2011-04-17), Infobox Bonuses; aspeed 2 is a 8-tick attack (Attack speed rev 520055) (289: 7)
+param=attackrate,8
 param=attackrange,10
 param=rangeattack_anim,human_bow
 param=defend_anim,human_unarmedblock
@@ -54162,7 +54211,8 @@ param=param_0,equip_sword
 category=weapon_claws
 wearpos2=lefthand
 weight=2lb
-param=stabattack,19
+// 2011's: wiki "Black claws" rev 521813 (2011-04-18), Infobox Bonuses (289: 19)
+param=stabattack,10
 param=slashattack,14
 param=crushattack,-4
 param=stabdefence,4
@@ -55374,7 +55424,8 @@ param=crushattack,5
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,6
-param=attackrate,6
+// 2011's: wiki "Bronze spear" rev 523631 (2011-04-24), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -55433,7 +55484,8 @@ param=crushattack,8
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,10
-param=attackrate,6
+// 2011's: wiki "Iron spear" rev 538337 (2011-04-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -55494,7 +55546,8 @@ param=crushattack,12
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,12
-param=attackrate,6
+// 2011's: wiki "Steel spear" rev 555558 (2011-04-17), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -55555,7 +55608,8 @@ param=crushattack,17
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,18
-param=attackrate,6
+// 2011's: wiki "Mithril spear" rev 543664 (2011-03-26), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -55615,7 +55669,8 @@ param=crushattack,24
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,28
-param=attackrate,6
+// 2011's: wiki "Adamant spear" rev 517899 (2011-04-17), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -55675,7 +55730,8 @@ param=crushattack,36
 param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,42
-param=attackrate,6
+// 2011's: wiki "Rune spear" rev 551271 (2011-05-10), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -55737,7 +55793,8 @@ param=crushdefence,5
 param=magicdefence,5
 param=rangedefence,5
 param=strengthbonus,60
-param=attackrate,6
+// 2011's: wiki "Dragon spear" rev 529280 (2011-05-10), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055) (289: 6)
+param=attackrate,5
 param=ready_baseanim,human_staffready
 param=walk_f_baseanim,human_halberdwalk_f
 param=walk_b_baseanim,human_halberdwalk_b
@@ -55798,6 +55855,9 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are smallish monkey bones.
+// 289's server keys (mm_small_ninja_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
+tradeable=no
 category=bones
 param=bone_exp,160
 
@@ -55814,6 +55874,9 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are medium sized monkey bones.
+// 289's server keys (mm_medium_ninja_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
+tradeable=no
 category=bones
 param=bone_exp,180
 
@@ -55829,6 +55892,9 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are quite large monkey bones.
+// 289's server keys (mm_normal_gorilla_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=800g
+tradeable=no
 category=bones
 param=bone_exp,180
 
@@ -55844,6 +55910,9 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are quite large monkey bones.
+// 289's server keys (mm_bearded_gorilla_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=800g
+tradeable=no
 category=bones
 param=bone_exp,200
 
@@ -55861,6 +55930,8 @@ certlink=cert_mm_normal_monkey_bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are small monkey bones.
+// 289's server keys (mm_normal_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
 category=bones
 param=bone_exp,50
 
@@ -55882,6 +55953,9 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are smallish monkey bones. They smell extremely nauseating.
+// 289's server keys (mm_small_zombie_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
+tradeable=no
 category=bones
 param=bone_exp,50
 
@@ -55897,6 +55971,9 @@ name=Monkey bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=These are large monkey bones. They smell extremely nauseating.
+// 289's server keys (mm_large_zombie_monkey_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
+tradeable=no
 category=bones
 param=bone_exp,50
 
@@ -55914,6 +55991,9 @@ name=Bones
 icursor1=1,cursor_prayer
 cursor1=3,cursor_take
 desc=They seem to shake slightly... It might be a good idea to bury them.
+// 289's server keys (mm_skeleton_bones, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
+tradeable=no
 category=bones
 param=bone_exp,30
 
@@ -56080,8 +56160,10 @@ param=stabattack,14
 param=slashattack,19
 param=magicattack,-4
 param=stabdefence,-1
-param=slashdefence,1
-param=crushdefence,2
+// 2011's: wiki "Steel halberd" rev 555458 (2011-04-17), Infobox Bonuses (289: 1)
+param=slashdefence,2
+// 2011's: wiki "Steel halberd" rev 555458 (2011-04-17), Infobox Bonuses (289: 2)
+param=crushdefence,3
 param=strengthbonus,20
 param=attackrate,7
 param=attackrange,2
@@ -57121,6 +57203,8 @@ name=Troll thistle
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's tough and spiky.
+// 289's (quest_eadgar.obj): dried over a fire by the cooking table's row for it.
+category=cooking_generic
 
 // 3263
 [eadgar_dried_troll_thistle]
@@ -57144,6 +57228,9 @@ name=Dried thistle
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It'll be easier to grind now.
+// 289's (quest_eadgar.obj): ground with a pestle and mortar.
+param=grindable_ingredient_refined,eadgar_ground_troll_thistle
+param=grindable_ingredient_message,You grind the Troll Thistle.
 
 // 3264
 [eadgar_ground_troll_thistle]
@@ -57160,6 +57247,8 @@ name=Ground thistle
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's ready for mixing.
+// 289's (quest_eadgar.obj): mixed into the troll potion.
+param=brew_potion_struct,eadgar_ground_troll_thistle_potion
 
 // 3265
 [eadgar_ground_troll_thistle_potion]
@@ -68318,6 +68407,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_01, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3905
 [cert_reinitialisation_01]
@@ -68345,6 +68436,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_02, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3907
 [cert_reinitialisation_02]
@@ -68372,6 +68465,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_03, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3909
 [cert_reinitialisation_03]
@@ -68399,6 +68494,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_04, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3911
 [cert_reinitialisation_04]
@@ -68426,6 +68523,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_05, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3913
 [cert_reinitialisation_05]
@@ -68453,6 +68552,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_06, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3915
 [cert_reinitialisation_06]
@@ -68480,6 +68581,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_07, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3917
 [cert_reinitialisation_07]
@@ -68507,6 +68610,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_08, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3919
 [cert_reinitialisation_08]
@@ -68534,6 +68639,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_09, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3921
 [cert_reinitialisation_09]
@@ -68561,6 +68668,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_10, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3923
 [cert_reinitialisation_10]
@@ -68588,6 +68697,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_11, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3925
 [cert_reinitialisation_11]
@@ -68615,6 +68726,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_12, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3927
 [cert_reinitialisation_12]
@@ -68642,6 +68755,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_13, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3929
 [cert_reinitialisation_13]
@@ -68669,6 +68784,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_14, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3931
 [cert_reinitialisation_14]
@@ -68696,6 +68813,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_15, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3933
 [cert_reinitialisation_15]
@@ -68723,6 +68842,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_16, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3935
 [cert_reinitialisation_16]
@@ -68750,6 +68871,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_17, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3937
 [cert_reinitialisation_17]
@@ -68777,6 +68900,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_18, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3939
 [cert_reinitialisation_18]
@@ -68804,6 +68929,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_19, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3941
 [cert_reinitialisation_19]
@@ -68831,6 +68958,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_20, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3943
 [cert_reinitialisation_20]
@@ -68858,6 +68987,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_21, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3945
 [cert_reinitialisation_21]
@@ -68885,6 +69016,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_22, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3947
 [cert_reinitialisation_22]
@@ -68912,6 +69045,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_23, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3949
 [cert_reinitialisation_23]
@@ -68939,6 +69074,8 @@ dummyitem=1
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_24, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit
 
 // 3951
 [cert_reinitialisation_24]
@@ -68966,6 +69103,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_01_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3953
 [cert_reinitialisation_01_inactive]
@@ -68993,6 +69132,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_02_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3955
 [cert_reinitialisation_02_inactive]
@@ -69020,6 +69161,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_03_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3957
 [cert_reinitialisation_03_inactive]
@@ -69047,6 +69190,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_04_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3959
 [cert_reinitialisation_04_inactive]
@@ -69074,6 +69219,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_05_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3961
 [cert_reinitialisation_05_inactive]
@@ -69101,6 +69248,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_06_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3963
 [cert_reinitialisation_06_inactive]
@@ -69128,6 +69277,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_07_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3965
 [cert_reinitialisation_07_inactive]
@@ -69155,6 +69306,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_08_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3967
 [cert_reinitialisation_08_inactive]
@@ -69182,6 +69335,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_09_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3969
 [cert_reinitialisation_09_inactive]
@@ -69209,6 +69364,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_10_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3971
 [cert_reinitialisation_10_inactive]
@@ -69236,6 +69393,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_11_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3973
 [cert_reinitialisation_11_inactive]
@@ -69263,6 +69422,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_12_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3975
 [cert_reinitialisation_12_inactive]
@@ -69290,6 +69451,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_13_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3977
 [cert_reinitialisation_13_inactive]
@@ -69317,6 +69480,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_14_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3979
 [cert_reinitialisation_14_inactive]
@@ -69344,6 +69509,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_15_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3981
 [cert_reinitialisation_15_inactive]
@@ -69371,6 +69538,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_16_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3983
 [cert_reinitialisation_16_inactive]
@@ -69398,6 +69567,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_17_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3985
 [cert_reinitialisation_17_inactive]
@@ -69425,6 +69596,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_18_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3987
 [cert_reinitialisation_18_inactive]
@@ -69452,6 +69625,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_19_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3989
 [cert_reinitialisation_19_inactive]
@@ -69479,6 +69654,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_20_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3991
 [cert_reinitialisation_20_inactive]
@@ -69506,6 +69683,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_21_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3993
 [cert_reinitialisation_21_inactive]
@@ -69533,6 +69712,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_22_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3995
 [cert_reinitialisation_22_inactive]
@@ -69560,6 +69741,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_23_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3997
 [cert_reinitialisation_23_inactive]
@@ -69587,6 +69770,8 @@ iop5=Move
 name=Sliding button
 cursor1=3,cursor_take
 desc=It's a sliding button of some kind.
+// 289's server keys (reinitialisation_24_inactive, quests/quest_mm/configs/quest_mm.obj).
+category=mm_reinit_inactive
 
 // 3999
 [cert_reinitialisation_24_inactive]
@@ -69656,6 +69841,9 @@ recol1d=5250
 name=Spare controls
 cursor1=3,cursor_take
 desc=It looks like some kind of control panel.
+// 289's server keys (mm_reinitialisation_hint, quests/quest_mm/configs/quest_mm.obj).
+weight=200g
+tradeable=no
 
 // 4003
 [cert_mm_reinitialisation_hint]
@@ -69678,6 +69866,9 @@ name=Gnome royal seal
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's the official Gnome Royal Seal, signed by King Narnode Shareen.
+// 289's server keys (mm_gnome_royal_seal, quests/quest_mm/configs/quest_mm.obj).
+weight=20g
+tradeable=no
 
 // 4005
 [mm_narnode_orders]
@@ -69694,6 +69885,9 @@ name=Narnode's orders
 param=param_1397,1
 cursor1=3,cursor_take
 desc=Unreadable orders handwritten by King Narnode Shareen.
+// 289's server keys (mm_narnode_orders, quests/quest_mm/configs/quest_mm.obj).
+weight=20g
+tradeable=no
 
 // 4006
 [mm_monkey_dentures]
@@ -69710,6 +69904,9 @@ name=Monkey dentures
 param=param_1397,1
 cursor1=3,cursor_take
 desc=Magical monkey talking dentures! What more can we say? Ook!
+// 289's server keys (mm_monkey_dentures, quests/quest_mm/configs/quest_mm.obj).
+weight=200g
+tradeable=no
 
 // 4007
 [mm_enchanted_gold_bar]
@@ -69728,6 +69925,9 @@ name=Enchanted bar
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A gold bar invested with a talkative monkey spirit.
+// 289's server keys (mm_enchanted_gold_bar, quests/quest_mm/configs/quest_mm.obj).
+weight=4lb
+tradeable=no
 
 // 4008
 [mm_eye_of_gnome]
@@ -69743,6 +69943,8 @@ name=Eye of gnome
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's ... the eye of a gnome! Now what on earth could one do with this?
+// 289's server keys (mm_eye_of_gnome, quests/quest_mm/configs/quest_mm.obj).
+weight=7g
 
 // 4009
 [cert_mm_eye_of_gnome]
@@ -69773,6 +69975,8 @@ name=Monkey magic
 param=param_1397,1
 cursor1=3,cursor_take
 desc=A small sample of monkey magic.
+// 289's server keys (mm_monkey_magic, quests/quest_mm/configs/quest_mm.obj).
+weight=7g
 
 // 4011
 [cert_mm_monkey_magic]
@@ -69796,6 +70000,8 @@ param=param_1397,1
 icursor1=1,cursor_eat
 cursor1=3,cursor_take
 desc=These are monkey nuts. Yummy.
+// 289's server keys (mm_monkey_nuts, quests/quest_mm/configs/quest_mm.obj).
+weight=7g
 
 // 4013
 [cert_mm_monkey_nuts]
@@ -69819,6 +70025,8 @@ name=Monkey bar
 icursor1=1,cursor_eat
 cursor1=3,cursor_take
 desc=It's a monkey bar. It looks highly nutritious.
+// 289's server keys (mm_monkey_bar, quests/quest_mm/configs/quest_mm.obj).
+weight=150g
 
 // 4015
 [cert_mm_monkey_bar]
@@ -69842,6 +70050,9 @@ name=Banana stew
 icursor1=1,cursor_eat
 cursor1=3,cursor_take
 desc=It's a bowl full of mushy banana.
+// 289's server keys (mm_banana_stew, quests/quest_mm/configs/quest_mm.obj).
+weight=250g
+param=next_obj_stage,bowl_empty
 
 // 4017
 [cert_mm_banana_stew]
@@ -69864,6 +70075,8 @@ name=Monkey wrench
 param=param_1397,1
 cursor1=3,cursor_take
 desc=For wrenching monkeys I'd guess.
+// 289's server keys (mm_monkey_wrench, quests/quest_mm/configs/quest_mm.obj).
+weight=21lb
 
 // 4019
 [cert_mm_monkey_wrench]
@@ -69885,6 +70098,9 @@ model=model_4707
 name=M'amulet mould
 cursor1=3,cursor_take
 desc=It's an amulet mould shaped like a monkey head.
+// 289's server keys (mm_monkey_amulet_mould, quests/quest_mm/configs/quest_mm.obj).
+weight=7g
+tradeable=no
 
 // 4021
 [mm_amulet_of_monkey_speak]
@@ -69903,6 +70119,9 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=It's an amulet of monkeyspeak. It makes vague chattering noises.
 wearpos=front
+// 289's server keys (mm_amulet_of_monkey_speak, quests/quest_mm/configs/quest_mm.obj).
+weight=3lb
+tradeable=no
 
 // 4022
 [mm_amulet_of_monkey_speak_without_string]
@@ -69915,6 +70134,9 @@ model=model_4708
 name=M'speak amulet
 cursor1=3,cursor_take
 desc=It's an unstrung amulet of monkeyspeak. It makes vague chattering noises.
+// 289's server keys (mm_amulet_of_monkey_speak_without_string, quests/quest_mm/configs/quest_mm.obj).
+weight=3lb
+tradeable=no
 
 // 4023
 [mm_monkey_talisman]
@@ -69929,6 +70151,10 @@ iop2=Hold
 name=Monkey talisman
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a monkey head.
+// 289's server keys (mm_monkey_talisman, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+tradeable=no
 
 // 4024
 [mm_monkey_greegree_for_small_ninja_monkey]
@@ -69949,6 +70175,12 @@ recol3d=31808
 name=Ninja monkey greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a small ninja monkey head.
+// 289's server keys (mm_monkey_greegree_for_small_ninja_monkey, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_small_ninja_monkey
 
 // 4025
 [mm_monkey_greegree_for_medium_ninja_monkey]
@@ -69969,6 +70201,12 @@ recol3d=31808
 name=Ninja monkey greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a medium ninja monkey head.
+// 289's server keys (mm_monkey_greegree_for_medium_ninja_monkey, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_medium_ninja_monkey
 
 // 4026
 [mm_monkey_greegree_for_normal_gorilla]
@@ -69989,6 +70227,12 @@ recol3d=31808
 name=Gorilla greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a gorilla head.
+// 289's server keys (mm_monkey_greegree_for_normal_gorilla, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_normal_gorilla
 
 // 4027
 [mm_monkey_greegree_for_bearded_gorilla]
@@ -70009,6 +70253,12 @@ recol3d=31808
 name=Gorilla greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a bearded gorilla head.
+// 289's server keys (mm_monkey_greegree_for_bearded_gorilla, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_bearded_gorilla
 
 // 4028
 [mm_monkey_greegree_for_ancient_monkey_skull]
@@ -70029,6 +70279,12 @@ recol3d=31808
 name=Gorilla greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a mysterious monkey head.
+// 289's server keys (mm_monkey_greegree_for_ancient_monkey_skull, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_ancient_monkey
 
 // 4029
 [mm_monkey_greegree_for_small_zombie_monkey]
@@ -70049,6 +70305,12 @@ recol3d=31808
 name=Zombie monkey greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a small zombie monkey head.
+// 289's server keys (mm_monkey_greegree_for_small_zombie_monkey, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_small_zombie_monkey
 
 // 4030
 [mm_monkey_greegree_for_large_zombie_monkey]
@@ -70069,6 +70331,12 @@ recol3d=31808
 name=Zombie monkey greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a big zombie monkey head.
+// 289's server keys (mm_monkey_greegree_for_large_zombie_monkey, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_large_zombie_monkey
 
 // 4031
 [mm_monkey_greegree_for_normal_monkey]
@@ -70089,6 +70357,12 @@ recol3d=31808
 name=Monkey greegree
 cursor1=3,cursor_take
 desc=A magical talisman in the shape of a Karamjan monkey head.
+// 289's server keys (mm_monkey_greegree_for_normal_monkey, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+wearpos=righthand
+category=mm_greegree
+tradeable=no
+param=next_npc_type,mm_transmogrification_normal_monkey
 
 // 4032
 [fade_to_black_inv]
@@ -70113,6 +70387,9 @@ param=param_59,1
 param=param_1397,1
 cursor1=3,cursor_take
 desc=It's a monkey in your backpack. As you look it pokes you.
+// 289's server keys (mm_monkey_in_backpack, quests/quest_mm/configs/quest_mm.obj).
+weight=15kg
+tradeable=no
 
 // 4034
 [mm_ancient_monkey_skull]
@@ -70126,6 +70403,9 @@ model=model_4714
 name=Monkey skull
 cursor1=3,cursor_take
 desc=It's a very ancient skull from some kind of ape.
+// 289's server keys (mm_ancient_monkey_skull, quests/quest_mm/configs/quest_mm.obj).
+weight=500g
+tradeable=no
 
 // 4035
 [mm_sigil]
@@ -70144,6 +70424,9 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=It's the official sigil of the 10th squad of the Royal Guard.
 wearpos=front
+// 289's server keys (mm_sigil, quests/quest_mm/configs/quest_mm.obj).
+weight=3oz
+tradeable=no
 
 // 4036
 [cert_fade_to_black_inv]
@@ -72355,6 +72638,17 @@ cursor1=3,cursor_take
 desc=An old and magical staff.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Slayer's staff" rev 553965 (2011-04-17), Infobox Bonuses; the wiki's "Attack speed" page (rev 520055) lists the Slayer staff at speed 6, a 4-tick attack, as 742's cache has it; this page's aspeed 5 is not used.
+param=stabattack,7
+param=slashattack,-1
+param=crushattack,25
+param=magicattack,12
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,35
+param=attackrate,4
 
 // 4171
 [cert_slayer_staff]
@@ -80121,6 +80415,8 @@ desc=An old and strangely shaped metal cross.
 
 // 4675
 [staff_of_zaros]
+// 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Ancient staff, 10%.
+param=magicdamage,10
 members=yes
 model=model_6235
 2dxof=-3
@@ -80149,6 +80445,18 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A magical staff of ancient origin...
 wearpos=righthand
+// 2011's: wiki "Ancient staff" rev 518909 (2011-05-19), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,-1
+param=crushattack,40
+param=magicattack,15
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,15
+param=strengthbonus,50
+param=prayerbonus,-1
+param=attackrate,4
 
 // 4676
 [cert_staff_of_zaros]
@@ -80691,6 +80999,8 @@ certtemplate=template_for_cert
 
 // 4710
 [barrows_ahrim_weapon]
+// 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Ahrim's staff, 10%.
+param=magicdamage,10
 members=yes
 cost=85000
 iop2=Wield
@@ -80725,6 +81035,17 @@ cursor1=3,cursor_take
 desc=Ahrim the Blighted's quarterstaff.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Ahrim's staff" rev 518315 (2011-05-21), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=stabattack,12
+param=slashattack,-1
+param=crushattack,65
+param=magicattack,15
+param=stabdefence,3
+param=slashdefence,5
+param=crushdefence,2
+param=magicdefence,15
+param=strengthbonus,68
+param=attackrate,6
 
 // 4711
 [cert_barrows_ahrim_weapon]
@@ -83446,6 +83767,8 @@ certtemplate=template_for_cert
 
 // 4862
 [barrows_ahrim_weapon_100]
+// 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Ahrim's staff, 10%.
+param=magicdamage,10
 members=yes
 cost=85000
 iop2=Wield
@@ -83478,6 +83801,17 @@ cursor1=3,cursor_take
 desc=Ahrim the Blighted's quarterstaff.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Ahrim's staff" rev 518315 (2011-05-21), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=stabattack,12
+param=slashattack,-1
+param=crushattack,65
+param=magicattack,15
+param=stabdefence,3
+param=slashdefence,5
+param=crushdefence,2
+param=magicdefence,15
+param=strengthbonus,68
+param=attackrate,6
 
 // 4863
 [barrows_ahrim_weapon_75]
@@ -109607,6 +109941,18 @@ cursor1=3,cursor_take
 desc=A staff of obsidian.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Toktz-mej-tal" rev 558528 (2011-05-16), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=stabattack,15
+param=slashattack,-1
+param=crushattack,55
+param=magicattack,15
+param=stabdefence,10
+param=slashdefence,15
+param=crushdefence,5
+param=magicdefence,15
+param=strengthbonus,55
+param=prayerbonus,5
+param=attackrate,6
 
 // 6527
 [tzhaar_mace]
@@ -110279,6 +110625,17 @@ cursor1=3,cursor_take
 desc=It's a slightly magical stick.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Mud battlestaff" rev 544446 (2011-05-12), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,-1
+param=crushattack,28
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,35
+param=attackrate,5
 
 // 6563
 [mystic_mud_staff]
@@ -110308,6 +110665,17 @@ cursor1=3,cursor_take
 desc=It's a slightly magical stick.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Mystic mud staff" rev 544769 (2011-03-30), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,-1
+param=crushattack,40
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,50
+param=attackrate,5
 
 // 6564
 [invis_ring6]
@@ -111026,6 +111394,17 @@ cursor1=3,cursor_take
 desc=A Magical staff.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "White magic staff" rev 561285 (2011-04-17), Infobox Bonuses.
+param=stabattack,2
+param=slashattack,-1
+param=crushattack,10
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,13
+param=prayerbonus,1
 
 // 6604
 [cert_white_magic_staff]
@@ -116198,6 +116577,9 @@ cursor1=3,cursor_take
 desc=A beginner level wand.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Beginner wand" rev 521393 (2011-05-05), Infobox Bonuses.
+param=magicattack,5
+param=magicdefence,5
 
 // 6909
 [cert_magictraining_wand_beg]
@@ -116229,6 +116611,9 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=An apprentice level wand.
 wearpos=righthand
+// 2011's: wiki "Apprentice wand" rev 519208 (2011-04-13), Infobox Bonuses.
+param=magicattack,10
+param=magicdefence,10
 
 // 6911
 [cert_magictraining_wand_appr]
@@ -116260,6 +116645,9 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A teacher level wand.
 wearpos=righthand
+// 2011's: wiki "Teacher wand" rev 556828 (2011-05-09), Infobox Bonuses.
+param=magicattack,15
+param=magicdefence,15
 
 // 6913
 [cert_magictraining_wand_teach]
@@ -116268,6 +116656,8 @@ certtemplate=template_for_cert
 
 // 6914
 [magictraining_wand_master]
+// 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Master wand, 10%.
+param=magicdamage,10
 model=model_10565
 manwear=model_10702
 womanwear=model_10702
@@ -116291,6 +116681,9 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A master level wand.
 wearpos=righthand
+// 2011's: wiki "Master wand" rev 542499 (2011-05-13), Infobox Bonuses.
+param=magicattack,20
+param=magicdefence,20
 
 // 6915
 [cert_magictraining_wand_master]
@@ -126843,6 +127236,16 @@ tradeable=no
 desc=A fully charged rod.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Rod of ivandis" rev 550441 (2011-05-20), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,4
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,4
+param=strengthbonus,3
+param=attackrate,5
 
 // 7640
 [burgh_rod_command_final_9]
@@ -126873,6 +127276,16 @@ tradeable=no
 desc=A partially charged rod.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Rod of ivandis" rev 550441 (2011-05-20), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,4
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,4
+param=strengthbonus,3
+param=attackrate,5
 
 // 7641
 [burgh_rod_command_final_8]
@@ -144868,6 +145281,8 @@ wearpos=legs
 
 // 8841
 [pest_void_knight_mace]
+// 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Void knight mace, 10%.
+param=magicdamage,10
 model=model_15280
 2dxof=-3
 2dyof=-10
@@ -144888,6 +145303,18 @@ tradeable=no
 desc=A mace used by the order of the Void Knights.
 wearpos=righthand
 param=param_0,equip_spiked
+// 2011's: wiki "Void knight mace" rev 560489 (2011-05-10), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,22
+param=crushattack,41
+param=magicattack,8
+param=stabdefence,2
+param=slashdefence,2
+param=crushdefence,2
+param=magicdefence,2
+param=rangedefence,2
+param=strengthbonus,38
+param=prayerbonus,6
+param=attackrate,5
 
 // 8842
 [pest_void_knight_gloves]
@@ -148932,6 +149359,19 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A Moonclan staff.
 wearpos=righthand
+// 2011's: wiki "Lunar staff" rev 541432 (2011-04-29), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,3
+param=slashattack,2
+param=crushattack,16
+param=magicattack,13
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,2
+param=magicdefence,13
+param=rangedefence,1
+param=strengthbonus,15
+param=prayerbonus,3
+param=attackrate,5
 
 // 9085
 [lunar_moonclan_liminal_vial_empty]
@@ -149063,6 +149503,16 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A staff enchanted by air.
 wearpos=righthand
+// 2011's: wiki "Lunar staff - pt1" rev 541439 (2011-05-02), Infobox Bonuses.
+param=stabattack,-1
+param=slashattack,-1
+param=crushattack,10
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,10
 
 // 9092
 [dramen_staff_fire]
@@ -149086,6 +149536,16 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A staff enchanted by air and fire.
 wearpos=righthand
+// 2011's: wiki "Lunar staff - pt2" rev 541440 (2011-05-02), Infobox Bonuses.
+param=stabattack,-1
+param=slashattack,-1
+param=crushattack,10
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,10
 
 // 9093
 [dramen_staff_water]
@@ -149109,6 +149569,16 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A staff enchanted by air, fire and water.
 wearpos=righthand
+// 2011's: wiki "Lunar staff - pt3" rev 541441 (2011-05-02), Infobox Bonuses.
+param=stabattack,-1
+param=slashattack,-1
+param=crushattack,10
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,10
 
 // 9094
 [lunar_moonclan_kindling]
@@ -173277,6 +173747,18 @@ cursor1=3,cursor_take
 desc=A blessed crozier.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Saradomin crozier" rev 552273 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,7
+param=slashattack,-1
+param=crushattack,25
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,32
+param=prayerbonus,6
+param=attackrate,5
 
 // 10441
 [cert_trail_saradomin_staff]
@@ -173307,6 +173789,18 @@ cursor1=3,cursor_take
 desc=A blessed crozier.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Guthix crozier" rev 536149 (2011-05-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,7
+param=slashattack,-1
+param=crushattack,25
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,32
+param=prayerbonus,6
+param=attackrate,5
 
 // 10443
 [cert_trail_guthix_staff]
@@ -173338,6 +173832,18 @@ cursor1=3,cursor_take
 desc=A blessed crozier.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Zamorak crozier" rev 562651 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,7
+param=slashattack,-1
+param=crushattack,25
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,32
+param=prayerbonus,6
+param=attackrate,5
 
 // 10445
 [cert_trail_zamorak_staff]
@@ -194582,6 +195088,17 @@ cursor1=3,cursor_take
 desc=It's a slightly magical stick.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Steam battlestaff" rev 555299 (2011-05-12), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,7
+param=slashattack,-1
+param=crushattack,28
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,35
+param=attackrate,5
 
 // 11737
 [cert_godwars_steam_battlestaff]
@@ -194621,6 +195138,17 @@ cursor1=3,cursor_take
 desc=It's a slightly magical stick.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Mystic steam staff" rev 544789 (2011-04-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,7
+param=slashattack,-1
+param=crushattack,40
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,50
+param=attackrate,5
 
 // 11739
 [cert_godwars_mystic_steam_battlestaff]
@@ -224851,6 +225379,7 @@ certlink=cert_crayfish_cage
 param=param_1397,1
 cursor1=3,cursor_take
 desc=Useful for catching crayfish.
+param=fish_equipment_struct,fish_equipment_crayfish_cage
 
 // 13432
 [cert_crayfish_cage]
@@ -224897,6 +225426,7 @@ name=Raw crayfish
 certlink=cert_raw_crayfish
 cursor1=3,cursor_take
 desc=I should try cooking this.
+param=fishing_struct,fishing_struct_crayfish
 
 // 13436
 [cert_raw_crayfish]
@@ -226828,6 +227358,16 @@ tradeable=no
 desc=A staff with a talisman on top.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Air talisman staff" rev 518405 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,5
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,15
+param=strengthbonus,33
+param=attackrate,5
 
 // 13631
 [rcguild_staff_mind]
@@ -226851,6 +227391,16 @@ tradeable=no
 desc=A staff with a talisman on top.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Mind talisman staff" rev 543148 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,5
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,15
+param=strengthbonus,33
+param=attackrate,5
 
 // 13632
 [rcguild_staff_water]
@@ -226874,6 +227424,16 @@ tradeable=no
 desc=A staff with a talisman on top.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Water talisman staff" rev 560914 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,5
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,16
+param=strengthbonus,33
+param=attackrate,5
 
 // 13633
 [rcguild_staff_earth]
@@ -226897,6 +227457,16 @@ tradeable=no
 desc=A staff with a talisman on top.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Earth talisman staff" rev 530199 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,5
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,16
+param=strengthbonus,33
+param=attackrate,5
 
 // 13634
 [rcguild_staff_fire]
@@ -226920,6 +227490,16 @@ tradeable=no
 desc=A staff with a talisman on top.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Fire talisman staff" rev 532298 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,5
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,16
+param=strengthbonus,33
+param=attackrate,5
 
 // 13635
 [rcguild_staff_body]
@@ -226943,6 +227523,16 @@ tradeable=no
 desc=A staff with a talisman on top.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Body talisman staff" rev 522728 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,5
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,15
+param=strengthbonus,33
+param=attackrate,5
 
 // 13636
 [rcguild_staff_cosmic]
@@ -226967,6 +227557,16 @@ tradeable=no
 desc=A staff with a talisman on top.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Cosmic talisman staff" rev 526744 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,5
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,16
+param=strengthbonus,33
+param=attackrate,5
 
 // 13637
 [rcguild_staff_chaos]
@@ -226991,6 +227591,16 @@ tradeable=no
 desc=A staff with a talisman on top.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Chaos talisman staff" rev 525154 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,5
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,16
+param=strengthbonus,33
+param=attackrate,5
 
 // 13638
 [rcguild_staff_nature]
@@ -227015,6 +227625,16 @@ tradeable=no
 desc=A staff with a talisman on top.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Nature talisman staff" rev 544950 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,5
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,16
+param=strengthbonus,33
+param=attackrate,5
 
 // 13639
 [rcguild_staff_law]
@@ -227062,6 +227682,16 @@ tradeable=no
 desc=A staff with a talisman on top.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Death talisman staff" rev 527914 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,5
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,16
+param=strengthbonus,33
+param=attackrate,5
 
 // 13641
 [rcguild_staff_blood]
@@ -227086,6 +227716,16 @@ tradeable=no
 desc=A staff with a talisman on top.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Blood talisman staff" rev 522386 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,5
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,16
+param=strengthbonus,33
+param=attackrate,5
 
 // 13642
 [rcguild_staff_omni]
@@ -227111,6 +227751,15 @@ tradeable=no
 desc=A staff with a talisman on top.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Omni-talisman staff" rev 545959 (2011-05-22), Infobox Bonuses.
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,5
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,16
+param=strengthbonus,33
 
 // 13643
 [rcguild_attracter_yellow]
@@ -230324,6 +230973,8 @@ wearpos=hat
 
 // 13867
 [pvpw_staff]
+// 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Zuriel's staff, 10%.
+param=magicdamage,10
 iop2=Wield
 members=yes
 model=model_42595
@@ -230348,6 +230999,17 @@ cursor1=3,cursor_take
 desc=This item degrades in combat, and will turn to dust.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Zuriel's staff" rev 563081 (2011-05-13), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=stabattack,13
+param=slashattack,-1
+param=crushattack,65
+param=magicattack,18
+param=stabdefence,5
+param=slashdefence,7
+param=crushdefence,4
+param=magicdefence,18
+param=strengthbonus,72
+param=attackrate,6
 
 // 13868
 [cert_pvpw_staff]
@@ -230356,6 +231018,8 @@ certtemplate=template_for_cert
 
 // 13869
 [pvpw_staff_used]
+// 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Zuriel's staff, 10%.
+param=magicdamage,10
 iop2=Wield
 iop5=Destroy
 members=yes
@@ -231815,6 +232479,8 @@ param=param_0,equip_helmet
 
 // 13941
 [pvpw_staff_20]
+// 2011's: wiki "Corrupt zuriel's staff" rev 526703, Infobox Bonuses: magic damage 10%.
+param=magicdamage,10
 iop2=Wield
 members=yes
 model=model_42595
@@ -231835,6 +232501,17 @@ cursor1=3,cursor_take
 desc=This item degrades while worn, and will turn to dust.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Corrupt zuriel's staff" rev 526703 (2011-05-11), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=stabattack,13
+param=slashattack,-1
+param=crushattack,65
+param=magicattack,18
+param=stabdefence,5
+param=slashdefence,7
+param=crushdefence,4
+param=magicdefence,18
+param=strengthbonus,72
+param=attackrate,6
 
 // 13942
 [cert_pvpw_staff_20]
@@ -231843,6 +232520,8 @@ certtemplate=template_for_cert
 
 // 13943
 [pvpw_staff_20_used]
+// 2011's: wiki "Corrupt zuriel's staff" rev 526703, Infobox Bonuses: magic damage 10%.
+param=magicdamage,10
 iop2=Wield
 iop5=Destroy
 members=yes
@@ -231867,6 +232546,17 @@ tradeable=no
 desc=This item degrades while worn, and will turn to dust.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Corrupt zuriel's staff" rev 526703 (2011-05-11), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+param=stabattack,13
+param=slashattack,-1
+param=crushattack,65
+param=magicattack,18
+param=stabdefence,5
+param=slashdefence,7
+param=crushdefence,4
+param=magicdefence,18
+param=strengthbonus,72
+param=attackrate,6
 
 // 13944
 [pvpw_leather_body_20]
@@ -234451,6 +235141,17 @@ cursor1=3,cursor_take
 desc=The sacred clay weapon has transformed into a magical staff.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Sacred clay staff" rev 551810 (2011-05-01), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,-1
+param=crushattack,40
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,50
+param=attackrate,5
 
 // 14118
 [sc_reward_leather_body]
@@ -237923,6 +238624,9 @@ cursor1=3,cursor_take
 desc=The sacred clay has transformed into a lightweight, magical stick.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Staff (class 1)" rev 555113 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=magicattack,55
+param=attackrate,5
 
 // 14378
 [cert_sc_staff_1]
@@ -237959,6 +238663,9 @@ cursor1=3,cursor_take
 desc=The sacred clay has transformed into a lightweight, magical stick.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Staff (class 2)" rev 555114 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=magicattack,90
+param=attackrate,5
 
 // 14380
 [cert_sc_staff_2]
@@ -237995,6 +238702,9 @@ cursor1=3,cursor_take
 desc=The sacred clay has transformed into a lightweight, magical stick.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Staff (class 3)" rev 555115 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=magicattack,135
+param=attackrate,5
 
 // 14382
 [cert_sc_staff_3]
@@ -238031,6 +238741,9 @@ cursor1=3,cursor_take
 desc=The sacred clay has transformed into a lightweight, magical stick.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Staff (class 4)" rev 555116 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=magicattack,180
+param=attackrate,5
 
 // 14384
 [cert_sc_staff_4]
@@ -238067,6 +238780,9 @@ cursor1=3,cursor_take
 desc=The sacred clay has transformed into a lightweight, magical stick.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Staff (class 5)" rev 555117 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=magicattack,225
+param=attackrate,5
 
 // 14386
 [cert_sc_staff_5]
@@ -256444,6 +257160,8 @@ param=param_0,equip_staff
 
 // 15486
 [staff_of_light]
+// 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Staff of light, 15%.
+param=magicdamage,15
 cost=95000
 model=model_51845
 2dzoom=2256
@@ -256788,6 +257506,7 @@ cursor1=3,cursor_take
 desc=The sceptre of royalty!
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Royal sceptre" rev 550664 (2011-04-28), Infobox Bonuses.
 
 // 15508
 [cert_ii_royal_sceptre]
@@ -258390,6 +259109,15 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A spell-casting aid; barely more than an ornamental stick.
 wearpos=righthand
+// 2011's: wiki "Caitlin's staff" rev 524290 (2011-05-13), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=slashattack,-1
+param=crushattack,7
+param=magicattack,11
+param=stabdefence,2
+param=slashdefence,2
+param=crushdefence,1
+param=magicdefence,9
+param=attackrate,5
 
 // 15599
 [300_reward_helm]
@@ -307856,6 +308584,8 @@ wearpos=righthand
 
 // 18333
 [rand_reward_arcane_pulse_necklace]
+// 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Arcane pulse necklace, 5%.
+param=magicdamage,5
 model=model_56784
 iop2=Wear
 manwear=model_55821
@@ -307877,6 +308607,8 @@ wearpos=front
 
 // 18334
 [rand_reward_arcane_blast_necklace]
+// 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Arcane blast necklace, 10%.
+param=magicdamage,10
 model=model_56782
 iop2=Wear
 manwear=model_55826
@@ -307898,6 +308630,8 @@ wearpos=front
 
 // 18335
 [rand_reward_arcane_stream_necklace]
+// 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Arcane stream necklace, 15%.
+param=magicdamage,15
 members=yes
 model=model_56779
 iop2=Wear
@@ -308340,6 +309074,8 @@ param=param_0,equip_blunt
 
 // 18355
 [rand_staff_80_reward]
+// 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Chaotic staff, 20%.
+param=magicdamage,20
 iop2=Wield
 iop3=Check-charges
 model=model_54367
@@ -308768,6 +309504,8 @@ param=param_0,equip_sword
 
 // 18371
 [rand_staff_45_reward]
+// 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Gravite staff, 5%.
+param=magicdamage,5
 iop2=Wield
 iop3=Check-charges
 model=model_54316
@@ -322575,6 +323313,17 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A fabulously ancient gnarled staff as used by the druids of old.
 wearpos=righthand
+// 2011's: wiki "Third-age druidic staff" rev 557780 (2011-05-18), Infobox Bonuses.
+param=stabattack,10
+param=slashattack,-1
+param=crushattack,50
+param=magicattack,15
+param=stabdefence,3
+param=slashdefence,5
+param=crushdefence,2
+param=magicdefence,15
+param=strengthbonus,65
+param=prayerbonus,7
 
 // 19309
 [cert_trail_prayer_staff]
@@ -322755,6 +323504,17 @@ cursor1=3,cursor_take
 desc=This fire staff displays the carved head of a majestic dragon.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Dragon staff" rev 529304 (2011-04-27), Infobox Bonuses.
+param=stabattack,10
+param=slashattack,-1
+param=crushattack,40
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,50
+param=prayerbonus,6
 
 // 19324
 [cert_trail_animal_fire_staff]
@@ -322795,6 +323555,17 @@ cursor1=3,cursor_take
 desc=This water staff displays the carved head of a proud penguin.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Penguin staff" rev 546907 (2011-04-16), Infobox Bonuses.
+param=stabattack,10
+param=slashattack,-1
+param=crushattack,40
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,50
+param=prayerbonus,6
 
 // 19326
 [cert_trail_animal_water_staff]
@@ -322835,6 +323606,18 @@ cursor1=3,cursor_take
 desc=This air staff displays the carved head of a fierce bat.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Bat staff" rev 521030 (2011-04-14), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,-1
+param=crushattack,40
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,50
+param=prayerbonus,6
+param=attackrate,5
 
 // 19328
 [cert_trail_animal_air_staff]
@@ -322875,6 +323658,18 @@ cursor1=3,cursor_take
 desc=This earth staff displays the carved head of a fearsome wolf.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Wolf staff" rev 561821 (2011-04-20), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,-1
+param=crushattack,40
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,50
+param=prayerbonus,6
+param=attackrate,5
 
 // 19330
 [cert_trail_animal_earth_staff]
@@ -322915,6 +323710,18 @@ cursor1=3,cursor_take
 desc=This staff displays the carved head of an inquisitive cat.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Cat staff" rev 524727 (2011-04-15), Infobox Bonuses; aspeed 6 is a 4-tick attack (Attack speed rev 520055).
+param=stabattack,10
+param=slashattack,-1
+param=crushattack,40
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,50
+param=prayerbonus,6
+param=attackrate,4
 
 // 19332
 [cert_trail_animal_plain_staff]
@@ -323414,6 +324221,18 @@ cursor1=3,cursor_take
 desc=A blessed crozier.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Armadyl crozier" rev 519684 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,7
+param=slashattack,-1
+param=crushattack,25
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,32
+param=prayerbonus,6
+param=attackrate,5
 
 // 19363
 [cert_trail_armadyl_staff]
@@ -323446,6 +324265,18 @@ cursor1=3,cursor_take
 desc=A blessed crozier.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Bandos crozier" rev 520623 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,7
+param=slashattack,-1
+param=crushattack,25
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,32
+param=prayerbonus,6
+param=attackrate,5
 
 // 19365
 [cert_trail_bandos_staff]
@@ -323478,6 +324309,18 @@ cursor1=3,cursor_take
 desc=A blessed crozier.
 wearpos=righthand
 param=param_0,equip_staff
+// 2011's: wiki "Ancient crozier" rev 518865 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
+param=stabattack,7
+param=slashattack,-1
+param=crushattack,25
+param=magicattack,10
+param=stabdefence,2
+param=slashdefence,3
+param=crushdefence,1
+param=magicdefence,10
+param=strengthbonus,32
+param=prayerbonus,6
+param=attackrate,5
 
 // 19367
 [cert_trail_zaros_staff]
