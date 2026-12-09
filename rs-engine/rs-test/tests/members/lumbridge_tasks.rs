@@ -10,6 +10,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::world;
 use rs_test::talk::{converse, talk_to};
@@ -408,5 +409,224 @@ fn copper_from_another_mine_does_not_complete_take_your_pick() {
         assert!(!completed(&said, "Take Your Pick"), "{said:?}");
         assert!(!done(engine, &client, 1256, 12));
         assert_eq!(overall(engine, &client), 0);
+    });
+}
+
+fn obj_id(engine: &Engine, name: &str) -> TypeId {
+    engine
+        .cache
+        .objs
+        .get_by_debugname(name)
+        .unwrap_or_else(|| panic!("no obj {name}"))
+        .id
+}
+
+fn tick_said(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
+    let mut said = Vec::new();
+    for _ in 0..n {
+        engine.cycle();
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+    }
+    said
+}
+
+/// A new player beside the loc at (x, z) on `level`, holding `items` (obj, count) with the stats
+/// `stats` (stat, level) set.
+fn at_loc(
+    engine: &mut Engine,
+    name: &str,
+    (x, level, z): (u16, u8, u16),
+    items: &[(&str, u16)],
+    stats: &[(usize, u16)],
+) -> HarnessClient {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let ids: Vec<(TypeId, u16)> = items.iter().map(|&(n, c)| (obj_id(engine, n), c)).collect();
+    let mut client = login(engine, name, 3222, 3218);
+    let (sx, sz) = [(0, -1), (-1, 0), (0, 1), (1, 0), (-1, -1), (1, 1), (0, -2), (-2, 0), (0, 2), (2, 0)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
+        .expect("a walkable tile beside the loc");
+    engine.harness_telejump(client.pid, sx, level, sz);
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    let backpack = player.invs.get_mut(&inv).unwrap();
+    for (slot, (id, count)) in ids.into_iter().enumerate() {
+        backpack.set(slot as u16, id, count as u32);
+    }
+    for &(stat, lvl) in stats {
+        player.stats.levels[stat] = lvl;
+        player.stats.base_levels[stat] = lvl;
+    }
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    client.packets();
+    client
+}
+
+/// Smelts a bar at Lumbridge's furnace: the make-X dialogue's bar component `bar`, amount one.
+fn smelt_at_lumbridge(
+    engine: &mut Engine,
+    name: &str,
+    at: (u16, u8, u16),
+    items: &[(&str, u16)],
+    bar: &str,
+) -> (HarnessClient, Vec<String>) {
+    let mut client = at_loc(engine, name, at, items, &[(SMITHING, 40)]);
+    client.op_loc(2, 3226, 3256, TypeId::from_int(45310));
+    tick_said(engine, &mut client, 6);
+    client.if_button(1, com("skillmulti2010_numbers:com_5"), 0xFFFF, TypeId::NULL);
+    tick_said(engine, &mut client, 1);
+    client.resume_pausebutton(com(bar), 0xFFFF);
+    let said = tick_said(engine, &mut client, 12);
+    (client, said)
+}
+
+const SMITHING: usize = 13;
+
+/// "Belter of a Smelter" (task 86) and "One Day, You Shall Be a Fork" (task 113): a steel bar and
+/// a silver bar smelted "in the Lumbridge furnace".
+#[test]
+fn smelting_steel_and_silver_at_lumbridge_completes_their_tasks() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (client, said) = smelt_at_lumbridge(
+            engine,
+            "task_steel",
+            (3226, 0, 3256),
+            &[("iron_ore", 1), ("coal", 2)],
+            "skillmulti2010:d",
+        );
+        assert!(completed(&said, "Belter of a Smelter"), "{said:?}");
+        assert!(!completed(&said, "One Day, You Shall Be a Fork"), "{said:?}");
+        let _ = client;
+        let (client, said) = smelt_at_lumbridge(
+            engine,
+            "task_silver",
+            (3226, 0, 3256),
+            &[("silver_ore", 1)],
+            "skillmulti2010:c",
+        );
+        assert!(completed(&said, "One Day, You Shall Be a Fork"), "{said:?}");
+        let _ = client;
+    });
+}
+
+/// "Just Add Water" (81), "Very Potter" (82) and "Hotpot" (83), in the Draynor Village potter's
+/// house: a bucket of water on clay, soft clay on the wheel, a pot in the oven.
+#[test]
+fn the_draynor_potter_s_house_completes_just_add_water_very_potter_and_hotpot() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_loc(
+            engine,
+            "task_potter",
+            (3089, 0, 3282),
+            &[("clay", 1), ("bucket_water", 1)],
+            &[(CRAFTING, 40)],
+        );
+        // The wheel and the oven are forceapproach=east: the player stands on their east side.
+        engine.harness_telejump(client.pid, 3090, 0, 3282);
+        tick_said(engine, &mut client, 2);
+        client.if_button_t(
+            BACKPACK,
+            1,
+            obj_id(engine, "bucket_water"),
+            BACKPACK,
+            0,
+            obj_id(engine, "clay"),
+        );
+        let said = tick_said(engine, &mut client, 6);
+        assert!(completed(&said, "Just Add Water"), "{said:?}");
+        assert!(!completed(&said, "Very Potter"), "{said:?}");
+
+        // The soft clay on the wheel.
+        let slot = slot_of(engine, &client, "softclay");
+        client.op_loc_t(
+            3089,
+            3282,
+            TypeId::from_int(2642),
+            BACKPACK,
+            slot,
+            obj_id(engine, "softclay"),
+        );
+        let said = tick_said(engine, &mut client, 6);
+        let pl = engine.harness_player(client.pid).unwrap();
+        assert!(pl.is_interface_open(905), "{said:?} at {:?}", pl.pathing.coord);
+        client.resume_pausebutton(com("skillmulti2010:a"), 0xFFFF);
+        let said = tick_said(engine, &mut client, 10);
+        assert!(completed(&said, "Very Potter"), "{said:?}");
+        assert!(!completed(&said, "Hotpot"), "{said:?}");
+
+        // The unfired pot, slot 0, in the oven (also approached from the east).
+        engine.harness_telejump(client.pid, 3095, 0, 3283);
+        tick_said(engine, &mut client, 2);
+        let slot = slot_of(engine, &client, "pot_unfired");
+        client.op_loc_t(
+            3094,
+            3283,
+            TypeId::from_int(11601),
+            BACKPACK,
+            slot,
+            obj_id(engine, "pot_unfired"),
+        );
+        let mut said = Vec::new();
+        for _ in 0..8 {
+            said.extend(tick_said(engine, &mut client, 3));
+            if completed(&said, "Hotpot") {
+                break;
+            }
+        }
+        // The pot can crack (stat_random); the task is for the fired one.
+        let fired = engine
+            .harness_player(client.pid)
+            .unwrap()
+            .invs
+            .get(&engine.cache.invs.get_by_debugname("inv").unwrap().id)
+            .unwrap()
+            .total(obj_id(engine, "pot_empty"));
+        assert_eq!(completed(&said, "Hotpot"), fired > 0, "{said:?}");
+    });
+}
+
+const CRAFTING: usize = 12;
+
+/// The backpack slot holding `name`.
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
+    let id = obj_id(engine, name);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let backpack = engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap();
+    (0..28)
+        .find(|&s| backpack.get(s).is_some_and(|o| o.obj == id))
+        .unwrap_or_else(|| panic!("{name} in the backpack"))
+}
+
+/// "Steel Justice" (108) and "A Body in the Sewers" (351): a steel longsword and a mithril
+/// platebody smithed on the Draynor Sewers' anvil.
+#[test]
+fn the_draynor_sewers_anvil_completes_steel_justice_and_a_body_in_the_sewers() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (bar, bars, button, name) in [
+            ("steel_bar", 2, "smithing_new:smith_longsword_1", "Steel Justice"),
+            ("mithril_bar", 5, "smithing_new:smith_platebody_1", "A Body in the Sewers"),
+        ] {
+            let mut client = at_loc(
+                engine,
+                &format!("task_anvil_{bar}"),
+                (3112, 0, 9689),
+                &[("hammer", 1), (bar, bars)],
+                &[(SMITHING, 80)],
+            );
+            client.op_loc_t(3112, 9689, TypeId::from_int(2783), BACKPACK, 1, obj_id(engine, bar));
+            tick_said(engine, &mut client, 6);
+            client.if_button(1, com(button), 0xFFFF, TypeId::NULL);
+            let said = tick_said(engine, &mut client, 8);
+            assert!(completed(&said, name), "{name}: {said:?}");
+        }
     });
 }
