@@ -37427,6 +37427,12 @@ model=8,model_64110
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+// 2011's: Lumbridge Swamp's swamp trees (wiki "Swamp tree" rev 556490, 2011-03-23: Woodcutting 1, 25 xp,
+// normal logs, "the equivalent of dead trees and normal trees"; released 15 March 2011). Cache 786 names
+// each one's stump after it (swamp_lumb_<tree>_stump).
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_medium_tree2_stump
 
 // 3294
 [furnace_upass]
@@ -37508,6 +37514,10 @@ name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=It's covered in strange writing.
+// No stump of its own in cache 786: medium_tree2's (2x2), whose trunk model 64118 this tree shares.
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_medium_tree2_stump
 
 // 3303
 [portcullis_upass]
@@ -119711,6 +119721,9 @@ model=8,model_64108
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall1_v2_stump
 
 // 9355
 [swamp_lumb_treesmall2_v2]
@@ -119726,6 +119739,9 @@ model=8,model_64122
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall2_v2_stump
 
 // 9356
 [cave_entrance_9356]
@@ -119792,6 +119808,9 @@ model=8,model_64144
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall3_v2_stump
 
 // 9368
 [tzhaar_fightpit_door_closed]
@@ -120066,6 +120085,9 @@ model=8,model_64109
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall1_1x1_stump
 
 // 9388
 [swamp_lumb_treesmall2_1x1]
@@ -120081,6 +120103,9 @@ model=8,model_64173
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall2_1x1_stump
 
 // 9389
 [swamp_lumb_tree_stump]
@@ -149847,6 +149872,10 @@ model=8,model_64108
 name=Dead tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+// No stump of its own in cache 786: treesmall1_v2's, whose one model (64108) this dead tree shares.
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall1_v2_stump
 
 // 11867
 [swamp_lumb_water_roots]
