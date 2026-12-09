@@ -53,6 +53,7 @@ if ($fish2 ! null) {
         // areas/area_miscellania); the Throne of Miscellania is not ported.
         // if (~frodi_intercept_fish(struct_param($struct2, productmessage)) = true) { return; } // Intercept for Miscellania, you don't get the fish.
         inv_add(inv, $fish2, 1);
+        ~task_lumbridge_fished($fish2);
         // 289 pays with stat_advance, here and below; 2011's xp counter
         // counts what ~givexp pays (player/scripts/xp.rs2).
         ~givexp(fishing, struct_param($struct2, productexp));
@@ -71,6 +72,7 @@ if ($fish1 ! null) {
         // areas/area_miscellania); the Throne of Miscellania is not ported.
         // if (~frodi_intercept_fish(struct_param($struct1, productmessage)) = true) { return; } // Intercept for Miscellania, you don't get the fish.
         inv_add(inv, $fish1, 1);
+        ~task_lumbridge_fished($fish1);
         ~givexp(fishing, struct_param($struct1, productexp));
         mes(struct_param($struct1, productmessage));
         return;
