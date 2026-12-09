@@ -67,12 +67,14 @@ impl Engine {
     /// [`script_by_key`]: Self::script_by_key
     pub fn has_script_for(&self, trigger: ServerTriggerType, t: Option<i32>, c: i32) -> bool {
         let base = trigger as i32;
-        let key = match t {
-            Some(t) => ScriptProvider::type_key(base, t),
-            None if c != -1 => ScriptProvider::category_key(base, c),
-            None => return false,
-        };
-        self.scripts.get_by_lookup(key).is_some()
+        match t {
+            Some(t) => self.scripts.get_by_type(base, t).is_some(),
+            None if c != -1 => self
+                .scripts
+                .get_by_lookup(ScriptProvider::category_key(base, c))
+                .is_some(),
+            None => false,
+        }
     }
 
     /// Executes a single RuneScript VM invocation against the given script state.

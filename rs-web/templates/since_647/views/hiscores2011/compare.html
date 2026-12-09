@@ -1,0 +1,116 @@
+{#- A player's hiscores as May 2011 showed them (m=hiscore/compare.ws?user1=,
+    Wayback 20110504065932, 20110518070413, 20110518070419): the tabs,
+    "Compare with a player", the player's name, then every skill table and
+    every activity table with the player's rank, level and XP, or "Not
+    Ranked". Each ranked value links to that table opened at the player.
+
+    Left out: the chat-head picture (m=avatar-rs/<name>/chat.png; no avatar
+    service runs here). With a second player (`user2`) their values fill the
+    right-hand column; no 2011 capture shows that, so its look is a guess
+    built from the same classes. -#}
+{% from "layout/rs2010/macros.html" import page as rs_page %}
+{% set style %}{% include "layout/rs2010/hiscores-1.css" %}{% endset %}
+{%- macro values(table, category_type, link, s, column) -%}
+{%- if s %}
+<a class="{{ column }}" href="/services/m=hiscore/overall.ws?table={{ table }}&amp;user={{ link }}&amp;category_type={{ category_type }}">
+<span class="rankColumn"><span>{{ s.rank }}</span></span>
+{%- if category_type == 0 %}
+<span class="levelColumn"><span>{{ s.level }}</span></span>
+<span class="xpColumn"><span>{{ s.xp }}</span></span>
+{%- else %}
+<span class="scoreColumn"><span>{{ s.xp }}</span></span>
+{%- endif %}
+</a>
+{%- else %}
+<span class="{{ column }} notRankedColumn">
+<span>Not Ranked</span>
+</span>
+{%- endif %}
+{%- endmacro %}
+{% call rs_page("RuneScape Hiscores", css=["clan/global-0", "hiscores_global-1"], user=user, inline_style=style) %}
+<div class="Box ParchmentFull Shadow compareWrapper ClanPageWrapper" style="">
+<div class="BoxHeader">
+<div class="BoxFooter">
+<div class="BoxContents">
+<div class="ClanNavi">
+<a href="/services/m=hiscore/overall.ws?category_type=0&amp;table=0" class="RegalTab">Skills</a>
+<a href="/services/m=hiscore/overall.ws?category_type=1&amp;table=0" class="RegalTab">Activities</a>
+<a href="/services/m=clan-hiscores/ranking.ws" class="RegalTab">Clans</a>
+</div>
+<div class="controlContainer">
+<div class="playerSearch">
+<form class="SearchForm" action="/services/m=hiscore/compare.ws" method="post">
+<input type="hidden" name="user1" value="{{ name1 }}" />
+<span class="Label">Compare with a player:</span>
+<span class="Input">
+<input type="text" name="user2" placeholder="{% if missing2 %}No player found{% else %}No name given{% endif %}" maxlength="12" size="12" value="" id="user2" />
+</span>
+<span class="Input_right"></span>
+<div class="SelectButton">
+<button type="submit" value="submit" name="button">
+<img class="" alt="Search" title="Search" src="/img/global/buttons/PageControlSearch.png" />
+</button>
+<input type="hidden" name="submit" value="submit" />
+</div>
+</form>
+</div>
+</div>
+<div class="BoxSpacer ParchmentDashed"></div>
+<div class="tableContainer">
+<div>
+<div class="playerDetails playerLeftColumnHeader">
+<span class="Olde">{{ name1 }}</span>
+</div>
+<div class="playerDetails playerRightColumnHeader">
+{%- if name2 %}
+<span class="Olde">{{ name2 }}</span>
+{%- endif %}
+</div>
+</div>
+<div class="tableHeader">
+<span class="nameColumn"><span class="Olde">Skills</span></span>
+<span class="rankColumn"><span class="Olde">Rank</span></span>
+<span class="levelColumn"><span class="Olde">Level</span></span>
+<span class="xpColumn"><span class="Olde">XP</span></span>
+<span class="arrowColumn"><span class="Olde"></span></span>
+</div>
+{%- for row in skills %}
+<div class="tableRow">
+<span class="nameColumn">
+<span><img src="/img/hiscores2010/icons/{{ row.icon }}.png" alt="" title="" />
+{{ row.name }}</span>
+</span>
+{{- values(row.table, 0, link1, row.left, "playerValueLeftColumn") }}
+{%- if name2 %}
+{{- values(row.table, 0, link2, row.right, "playerValueRightColumn") }}
+{%- else %}
+<span class="playerValueRightColumn"></span>
+{%- endif %}
+</div>
+{%- endfor %}
+<div class="tableHeader tableHeaderSecond">
+<span class="nameColumn"><span class="Olde">Activities</span></span>
+<span class="rankColumn"><span class="Olde">Rank</span></span>
+<span class="scoreColumn"><span class="Olde">Score</span></span>
+<span class="arrowColumn"><span class="Olde"></span></span>
+</div>
+{%- for row in activities %}
+<div class="tableRow">
+<span class="nameColumn">
+<span><img src="/img/hiscores2010/icons/{{ row.icon }}.png" alt="" title="" />
+{{ row.name }}</span>
+</span>
+{{- values(row.table, 1, link1, row.left, "playerValueLeftColumn") }}
+{%- if name2 %}
+{{- values(row.table, 1, link2, row.right, "playerValueRightColumn") }}
+{%- else %}
+<span class="playerValueRightColumn"></span>
+{%- endif %}
+</div>
+{%- endfor %}
+</div>
+</div>
+</div>
+</div>
+</div>
+{% endcall %}
