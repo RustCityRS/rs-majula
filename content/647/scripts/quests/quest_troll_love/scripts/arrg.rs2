@@ -67,7 +67,9 @@ if ($choice = 1) {
 // 289: 0_45_56_34_27, in its troll arena. That tile is rock in cache 786's map: 2011's arena lies
 // east of it (see ^troll_arena_dad, Troll Stronghold's). No source gives 2011's tile for this fight.
 p_teleport(map_findsquare(^troll_arena_dad, 1, 2, ^map_findsquare_lineofwalk));
-npc_add(movecoord(coord, -4, 0, 0), trollromance_arrg_attackable, 500);
+// A square three or four from the player that the player can walk to: 4 west of a random arena
+// square can be rock or behind it, where neither can reach the other.
+npc_add(map_findsquare(coord, 3, 4, ^map_findsquare_lineofwalk), trollromance_arrg_attackable, 500);
 npc_facesquare(coord);
 npc_setmode(opplayer2);
 hint_stop;
