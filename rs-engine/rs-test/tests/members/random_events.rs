@@ -1820,7 +1820,7 @@ fn prison_pete_s_prison_weakens_a_player_back_after_more_than_fifteen_minutes_ou
 /// clearing, the Drill Demon's camp, Evil Bob's island and the Quiz Master's room (level 1).
 /// Their squares are in `maps/free2play_server.csv`, which says why each is free-to-play.
 #[cfg(rev = "647")]
-const ARENAS: [(&str, &str); 8] = [
+const ARENAS: [(&str, &str); 9] = [
     ("the Sandwich lady", "0_29_80_59_6"),
     ("Pinball", "0_30_78_52_51"),
     ("Prison Pete", "0_32_69_34_50"),
@@ -1830,6 +1830,8 @@ const ARENAS: [(&str, &str); 8] = [
     ("the Quiz Master", "1_30_74_32_28"),
     // Leo's graveyard, where a log out in its copy comes back.
     ("the Gravedigger", "0_30_78_8_10"),
+    // Molly's room, where a log out in its copy comes back.
+    ("the Evil Twin", "0_29_80_6_17"),
 ];
 
 /// Of [`ARENAS`], those whose tile holds the player: the Quiz Master's
@@ -2514,6 +2516,405 @@ fn a_log_out_in_leo_s_graveyard_starts_the_event_again() {
             said.iter()
                 .any(|m| m == "You take the coffin from the grave."),
             "{said:?}"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// 2011's Evil Twin (macro_event_evil_twin.rs2): `~macro_event 17`.
+#[cfg(rev = "647")]
+const EVIL_TWIN: &str = "~macro_event 17";
+
+/// Cache 786's rooms, map square 29_80's south-west 24x24, as local tiles: the
+/// door from Molly's room, the control panel, the claw's first place, the cage.
+#[cfg(rev = "647")]
+const TWIN_DOOR: (u16, u16) = (8, 17);
+#[cfg(rev = "647")]
+const TWIN_PANEL: (u16, u16) = (14, 15);
+#[cfg(rev = "647")]
+const TWIN_CLAW: (u16, u16) = (14, 12);
+
+/// Locs `grab_evil_twin_poor_door` and `grab_evil_twin_control`.
+#[cfg(rev = "647")]
+const TWIN_DOOR_LOC: i32 = 14982;
+#[cfg(rev = "647")]
+const TWIN_PANEL_LOC: i32 = 14978;
+
+/// Molly's looks are npcs 3892-3911; a suspect's is Molly's id - 40.
+#[cfg(rev = "647")]
+fn molly(engine: &Engine) -> (u16, u32) {
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| (3892..=3911).contains(&n.npc.base_type.raw()))
+        .map(|n| (n.npc.uid.nid(), n.npc.base_type.raw()))
+        .expect("Molly")
+}
+
+/// The suspects (npcs 3852-3871) in the pen: `(type, local x, local z)`. They
+/// are held where they stand (their route cleared, and a wander range of 0
+/// walks an npc back to its spawn tile, so that becomes the tile it is on), so
+/// the claw can be brought over one.
+#[cfg(rev = "647")]
+fn suspects(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    origin: (u16, u16),
+) -> Vec<(u32, u16, u16)> {
+    let hold = |engine: &mut Engine| {
+        for active in engine.npc_list.npcs.iter_mut().flatten() {
+            if (3852..=3871).contains(&active.npc.base_type.raw()) {
+                active.npc.wander_range = 0;
+                active.npc.spawn_coord = active.npc.pathing.coord;
+                // A route still queued would carry it on past its new spawn
+                // tile, and a wander range of 0 then walks it back there.
+                active.npc.pathing.clear_waypoints();
+            }
+        }
+    };
+    hold(engine);
+    ticks(engine, client, 2);
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| (3852..=3871).contains(&n.npc.base_type.raw()))
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.base_type.raw(), c.x() - origin.0, c.z() - origin.1)
+        })
+        .collect()
+}
+
+/// Molly takes the player to their copy of her rooms; what was said, and the
+/// copy's local tile 0,0.
+#[cfg(rev = "647")]
+fn twin_arrive(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    choices: &[&str],
+) -> (talk::Conversation, (u16, u16)) {
+    let told = talk::converse(engine, client, choices, 80);
+    let (x, level, z) = coord(engine, client.pid);
+    assert_eq!(level, 0, "{:?}", told.texts);
+    assert_ne!(
+        (x / 64, z / 64),
+        (29, 80),
+        "a copy of the rooms, not the square: {:?}",
+        told.texts
+    );
+    for line in [
+        "I'm sorry for abducting you like that but I really need your help",
+        "What's the problem then?",
+        "It's my evil twin sister! She's been gallivanting around RuneScape committing crimes and now I'm getting the blame!",
+        "Through that door is a room with a cage and a control panel that operates a giant mechanical claw.",
+        "I need you to go next door and use the claw to catch my sister.",
+        "Fabulous! Now take a good long look at me because the door will be locked behind you. My twin looks exactly like me, even her clothes!",
+        "One more thing to make your life difficult; the magic powering the claw is running low so you'll only have two attempts to catch her.",
+        "By the way, would you like me to run through the controls for you, or do you think you'll manage?",
+        "Good luck!",
+    ] {
+        assert!(told.said(line), "{line}: {:?}", told.texts);
+    }
+    assert_eq!(
+        varp(engine, client.pid, "macro_event"),
+        800 + 5 + 9 * 11,
+        "the claw at 14,12"
+    );
+    // Arrived at local 6,17, beside Molly.
+    (told, (x - 6, z - 17))
+}
+
+/// Opens the door from Molly's room; what was said.
+#[cfg(rev = "647")]
+fn twin_door(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    origin: (u16, u16),
+) -> talk::Conversation {
+    client.op_loc(
+        1,
+        origin.0 + TWIN_DOOR.0,
+        origin.1 + TWIN_DOOR.1,
+        TypeId::from_int(TWIN_DOOR_LOC),
+    );
+    talk::converse(engine, client, &[], 15)
+}
+
+/// Uses the control panel: the controls (interface 240) in the side panel.
+#[cfg(rev = "647")]
+fn twin_panel(engine: &mut Engine, client: &mut HarnessClient, origin: (u16, u16)) {
+    client.op_loc(
+        1,
+        origin.0 + TWIN_PANEL.0,
+        origin.1 + TWIN_PANEL.1,
+        TypeId::from_int(TWIN_PANEL_LOC),
+    );
+    ticks(engine, client, 10);
+    assert!(
+        engine
+            .harness_player(client.pid)
+            .unwrap()
+            .is_interface_open(240),
+        "the claw's controls"
+    );
+}
+
+/// Moves the claw from local `from` to local `to`, a click a tick: Left east,
+/// Right west, Up south, Down north.
+#[cfg(rev = "647")]
+fn twin_claw_to(client: &mut HarnessClient, engine: &mut Engine, from: (u16, u16), to: (u16, u16)) {
+    let (mut x, mut z) = from;
+    while (x, z) != to {
+        let button = if to.0 > x {
+            x += 1;
+            "interface_240:observer_repaint_1"
+        } else if to.0 < x {
+            x -= 1;
+            "interface_240:com_32"
+        } else if to.1 < z {
+            z -= 1;
+            "interface_240:com_29"
+        } else {
+            z += 1;
+            "interface_240:com_30"
+        };
+        button1(client, com(button), -1, -1);
+        ticks(engine, client, 1);
+    }
+}
+
+#[cfg(rev = "647")]
+fn twin_grab(engine: &mut Engine, client: &mut HarnessClient) -> talk::Conversation {
+    button1(
+        client,
+        com("interface_240:grab_evil_twin_grab_button_action"),
+        -1,
+        -1,
+    );
+    talk::converse(engine, client, &[], 20)
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn molly_s_twin_caught_with_the_claw_brings_a_gift() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = developer(engine, "clawmaster");
+        cheat(&mut client, EVIL_TWIN);
+        let (told, origin) = twin_arrive(engine, &mut client, &["Yes please."]);
+        // Its song, as square 29_80's music.
+        assert!(
+            told.messages
+                .iter()
+                .any(|m| m == "<col=ff0000>You have unlocked a new music track: Head to Head."),
+            "{:?}",
+            told.messages
+        );
+        for line in [
+            "Yes please. I mean, it's always best to be prepared, right?",
+            "To move the claw's current location, click on the direction you want it to move in, as indicated on the right hand panel.",
+            "When you see someone on top of the glowing mark, then hit the button on the right hand panel, as this will send the claw down to pick them up.",
+            "Yes, that covers everything. Thanks!",
+        ] {
+            assert!(told.said(line), "{line}: {:?}", told.texts);
+        }
+        let (molly_nid, molly_type) = molly(engine);
+        let pen = suspects(engine, &mut client, origin);
+        assert_eq!(pen.len(), 5, "five suspects: {pen:?}");
+        let colour = (molly_type - 3892) % 4;
+        assert!(
+            pen.iter().all(|&(t, _, _)| (t - 3852) % 4 == colour),
+            "all in Molly's colour: {molly_type}, {pen:?}"
+        );
+        let twin = molly_type - 40;
+        let &(_, tx, tz) = pen
+            .iter()
+            .find(|&&(t, _, _)| t == twin)
+            .unwrap_or_else(|| panic!("the twin, {twin}, among {pen:?}"));
+
+        // Into the control room; the door back stays shut until she's caught.
+        twin_door(engine, &mut client, origin);
+        let (x, _, _) = coord(engine, client.pid);
+        assert_eq!(x - origin.0, 9, "in the control room");
+        let back = twin_door(engine, &mut client, origin);
+        assert!(
+            back.said("You need to finish grabbing my twin before you come back through!"),
+            "{:?}",
+            back.texts
+        );
+        assert_eq!(coord(engine, client.pid).0 - origin.0, 9, "still there");
+
+        // Grab on a suspect herself, over the railing.
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.base_type.raw() == twin)
+            .map(|n| n.npc.uid.nid())
+            .unwrap();
+        client.op_npc(1, nid);
+        let said = talk::converse(engine, &mut client, &[], 30);
+        assert!(
+            said.said("You need to use the control panel to use the claw!"),
+            "{:?}",
+            said.texts
+        );
+
+        // Then the panel: walking towards a suspect closes its controls.
+        twin_panel(engine, &mut client, origin);
+        twin_claw_to(&mut client, engine, TWIN_CLAW, (tx, tz));
+        let place = (tx - 9) + (tz - 3) * 11;
+        assert_eq!(varp(engine, client.pid, "macro_event"), 800 + place as i32);
+        let caught = twin_grab(engine, &mut client);
+        for m in [
+            "You caught the Evil twin!",
+            "Congratulations! You caught the evil twin.",
+        ] {
+            assert!(
+                caught.messages.iter().any(|x| x == m),
+                "{m}: {:?}",
+                caught.messages
+            );
+        }
+        for line in [
+            "Well done! You managed to catch my sister!",
+            "Come next door and talk to me.",
+        ] {
+            assert!(caught.said(line), "{line}: {:?}", caught.texts);
+        }
+        assert_eq!(varp(engine, client.pid, "macro_event"), 1200);
+        let caged = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.base_type.raw() == twin)
+            .map(|n| n.npc.pathing.coord)
+            .unwrap();
+        assert_eq!(
+            (caged.x() - origin.0, caged.z() - origin.1),
+            (10, 4),
+            "in the cage"
+        );
+
+        // Back to Molly: thanks, home and a gift.
+        twin_door(engine, &mut client, origin);
+        assert_eq!(coord(engine, client.pid).0 - origin.0, 8, "in Molly's room");
+        talk::talk_to(&mut client, molly_nid);
+        let said = talk::converse(engine, &mut client, &[], 30);
+        for line in [
+            "Well, I've managed to get her into the cage.",
+            "Fantastic! For so many years I've had to put up with her and now she's locked up for good.",
+            "Thank you for all your help. Take this as a reward.",
+        ] {
+            assert!(said.said(line), "{line}: {:?}", said.texts);
+        }
+        let home = ticks(engine, &mut client, 10);
+        let (x, _, z) = coord(engine, client.pid);
+        assert!(
+            x.abs_diff(HOME.0) <= 2 && z.abs_diff(HOME.1) <= 2,
+            "back where they were: at {x},{z}; {home:?}"
+        );
+        assert!(
+            inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| {
+                    engine
+                        .cache
+                        .objs
+                        .get_by_id(o)
+                        .and_then(|t| t.name.clone())
+                        .as_deref()
+                        == Some("Random event gift")
+                }),
+            "a Random event gift"
+        );
+        assert_eq!(varp(engine, client.pid, "macro_event"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn two_misses_with_molly_s_claw_send_the_player_away() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = developer(engine, "butterfingers");
+        cheat(&mut client, EVIL_TWIN);
+        let (told, origin) = twin_arrive(engine, &mut client, &["No thanks."]);
+        assert!(
+            told.said("No, thanks. I should be able to work it out."),
+            "{:?}",
+            told.texts
+        );
+        let pen = suspects(engine, &mut client, origin);
+        // A tile of the pen with nobody on it.
+        let empty = (9..=19u16)
+            .flat_map(|x| (6..=12u16).map(move |z| (x, z)))
+            .find(|&(x, z)| !pen.iter().any(|&(_, px, pz)| (px, pz) == (x, z)))
+            .unwrap();
+        twin_door(engine, &mut client, origin);
+        twin_panel(engine, &mut client, origin);
+        twin_claw_to(&mut client, engine, TWIN_CLAW, empty);
+        let first = twin_grab(engine, &mut client);
+        assert!(
+            first.texts.is_empty(),
+            "nothing said at the first: {:?}",
+            first.texts
+        );
+        let place = (empty.0 - 9) + (empty.1 - 3) * 11;
+        assert_eq!(
+            varp(engine, client.pid, "macro_event"),
+            1000 + place as i32,
+            "one miss"
+        );
+        let second = twin_grab(engine, &mut client);
+        assert!(
+            second.said("Such incompetence! I should never have asked a baboon like you to do a complex task like this! Get out of my sight!"),
+            "{:?}",
+            second.texts
+        );
+        assert!(
+            second.said("Err, sorry. I seem to have messed it up a little."),
+            "{:?}",
+            second.texts
+        );
+        ticks(engine, &mut client, 6);
+        let (x, _, z) = coord(engine, client.pid);
+        assert_ne!((x / 64, z / 64), (29, 80), "sent away");
+        assert!(
+            x.abs_diff(origin.0) > 64 || z.abs_diff(origin.1) > 64,
+            "out of the rooms: at {x},{z}"
+        );
+        assert_eq!(varp(engine, client.pid, "macro_event"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn a_log_out_in_molly_s_rooms_starts_the_event_again() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        // A relog, or a world restart, in the rooms' copy: the copy's exit is
+        // Molly's room in the square, and %macro_event, which is not saved, is 0.
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_saved_at(
+                "twinwatcher",
+                rs_grid::CoordGrid::new(29 * 64 + 6, 0, 80 * 64 + 17),
+                None,
+            )
+            .expect("login");
+        let (_, origin) = twin_arrive(engine, &mut client, &["No thanks."]);
+        twin_door(engine, &mut client, origin);
+        assert_eq!(
+            coord(engine, client.pid).0 - origin.0,
+            9,
+            "in the control room"
         );
         assert!(engine.script_errors.take().is_empty());
     });
