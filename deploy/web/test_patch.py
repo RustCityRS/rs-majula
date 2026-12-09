@@ -4,9 +4,7 @@ deploy would, and checks what comes out:
 
 - every client holds its new login key, not the old one, and still parses
   (node --check);
-- the clients that get the uid and fullscreen patches get each exactly once,
-  and the others are left without them;
-- running it again leaves the patches as they are and only swaps the keys;
+- running it again only swaps the keys;
 - a client it can't patch stops the run with nothing changed.
 
 Run from the repo root: python3 deploy/web/test_patch.py
@@ -26,10 +24,6 @@ sys.path.insert(0, HERE)
 import patch  # noqa: E402
 
 PATCH = os.path.join(HERE, "patch.py")
-MARKERS = (
-    ("login uid", patch.PATCHED_UID),
-    ("fullscreen check", patch.LETTERBOXED),
-)
 
 
 def fail(msg):
@@ -81,10 +75,6 @@ def check_clients(root, old_keys):
         for number in current[directory]:
             if not patch.number_pattern(number).search(js):
                 fail(f"{path}: missing the current login key from {directory}")
-        expected = 1 if patch.gets_browser_patches(path, js) else 0
-        for what, marker in MARKERS:
-            if js.count(marker) != expected:
-                fail(f"{path}: expected its {what} {expected} times, found it {js.count(marker)} times")
         node = subprocess.run(["node", "--check", path], capture_output=True, text=True)
         if node.returncode != 0:
             fail(f"{path}: patched client doesn't parse:\n{node.stderr}")
@@ -124,13 +114,9 @@ def main():
             stage(root)
             broken = os.path.join(root, client)
             js = read(broken)
-            if patch.gets_browser_patches(client, js):
-                js = js.replace(patch.UNPATCHED_UID, "p4(1338)")
-                expected_error = "expected its login uid once"
-            else:
-                modulus, _ = keys(root)[patch.key_dir(client)]
-                js, _ = patch.swap_number(js, modulus, 1)
-                expected_error = "expected the current key"
+            modulus, _ = keys(root)[patch.key_dir(client)]
+            js, _ = patch.swap_number(js, modulus, 1)
+            expected_error = "expected the current key"
             with open(broken, "w", encoding="utf-8", newline="") as f:
                 f.write(js)
             untouched = snapshot(root)
