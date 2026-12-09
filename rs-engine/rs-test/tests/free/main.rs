@@ -9,6 +9,7 @@
 //!   from `maps/free2play_server.csv` too.
 //! - Random events: the events' squares that free2play.csv leaves out, a free
 //!   world loads from the server's own `maps/free2play_server.csv`.
+//! - A tool leprechaun's Teleport: Vinesweeper is in a members' square.
 
 /// This binary's worlds are free-to-play.
 #[allow(dead_code)]
@@ -22,3 +23,4 @@ mod random_events;
 #[cfg(since_647)]
 #[path = "../members/ufoundations.rs"]
 mod ufoundations;
+mod leprechaun_teleport;

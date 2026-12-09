@@ -1,0 +1,223 @@
+// The tool leprechauns' Amazing Farming Equipment Store (interfaces 125 farming_tools and 126
+// farming_tools_side), as cache 786 (build 647) draws it.
+// 2011's: cache 786 interfaces 125/126: the store's ops (Remove / Remove 1, 5, All, X and
+// Store / Store 1, 5, All, X), each slot's item and its cap (farming_tools_main_update's third
+// argument: 1 for each tool, 4 scarecrows, 31 buckets, 255 compost and supercompost).
+// 2011's: cache 786 varbits: what is stored lives in varp 615 farming_tools (rake, dibber, spade,
+// secateurs and trowel one bit each, the watering can in 4 bits, buckets in 5, compost and
+// supercompost in 8 each, bit 30 for fairy-enchanted secateurs) and the scarecrows in varbit
+// 1778 (bits 3-5 of varp 1357).
+// 2011's: clientscript 1291 farming_tools_main_update: the watering can's varbit is 0 for none,
+// 1-9 for watering_can_0 to watering_can_8 and 10 for the magic watering can (ft3_watering_can).
+// 2011's: clientscript 1292 farming_tools_side_update: the side's watering can stands for the
+// magic can first, then the fullest can, and the secateurs for the fairy-enchanted pair first;
+// the store stores the one it shows.
+// 2011's: wiki "Tool leprechaun" rev 4274570 (2011-05-13) and rev 4291484 (2011-05-18) agree:
+// stored tools are shared by every
+// leprechaun; they will not store noted tools.
+
+[proc,farming_tools_open]
+if_openmain_side(farming_tools, farming_tools_side);
+
+[if_button,farming_tools:com_34] if_close;
+
+// ---- Remove (main) ----
+[if_button1,farming_tools:rake_remove] ~farming_tools_remove(rake, 1);
+[if_button1,farming_tools:dibber_remove] ~farming_tools_remove(dibber, 1);
+[if_button1,farming_tools:spade_remove] ~farming_tools_remove(spade, 1);
+[if_button1,farming_tools:trowel_remove] ~farming_tools_remove(gardening_trowel, 1);
+[if_button1,farming_tools:secateurs_remove] ~farming_tools_remove(secateurs, 1);
+[if_button1,farming_tools:wateringcan_remove] ~farming_tools_remove(watering_can_dummy, 1);
+
+[if_button1,farming_tools:scarecrow_remove] ~farming_tools_remove(scarecrow_complete, 1);
+[if_button2,farming_tools:scarecrow_remove] ~farming_tools_remove(scarecrow_complete, 5);
+[if_button3,farming_tools:scarecrow_remove] ~farming_tools_remove(scarecrow_complete, 255);
+[if_button4,farming_tools:scarecrow_remove] ~farming_tools_remove(scarecrow_complete, ~farming_tools_count_x);
+[if_button1,farming_tools:buckets_remove] ~farming_tools_remove(bucket_empty, 1);
+[if_button2,farming_tools:buckets_remove] ~farming_tools_remove(bucket_empty, 5);
+[if_button3,farming_tools:buckets_remove] ~farming_tools_remove(bucket_empty, 255);
+[if_button4,farming_tools:buckets_remove] ~farming_tools_remove(bucket_empty, ~farming_tools_count_x);
+[if_button1,farming_tools:compost_remove] ~farming_tools_remove(bucket_compost, 1);
+[if_button2,farming_tools:compost_remove] ~farming_tools_remove(bucket_compost, 5);
+[if_button3,farming_tools:compost_remove] ~farming_tools_remove(bucket_compost, 255);
+[if_button4,farming_tools:compost_remove] ~farming_tools_remove(bucket_compost, ~farming_tools_count_x);
+[if_button1,farming_tools:supercompost_remove] ~farming_tools_remove(bucket_supercompost, 1);
+[if_button2,farming_tools:supercompost_remove] ~farming_tools_remove(bucket_supercompost, 5);
+[if_button3,farming_tools:supercompost_remove] ~farming_tools_remove(bucket_supercompost, 255);
+[if_button4,farming_tools:supercompost_remove] ~farming_tools_remove(bucket_supercompost, ~farming_tools_count_x);
+
+// ---- Store (side) ----
+[if_button1,farming_tools_side:rake_store] ~farming_tools_store(rake, 1);
+[if_button1,farming_tools_side:dibber_store] ~farming_tools_store(dibber, 1);
+[if_button1,farming_tools_side:spade_store] ~farming_tools_store(spade, 1);
+[if_button1,farming_tools_side:trowel_store] ~farming_tools_store(gardening_trowel, 1);
+[if_button1,farming_tools_side:secateurs_store] ~farming_tools_store(secateurs, 1);
+[if_button1,farming_tools_side:wateringcan_store] ~farming_tools_store(watering_can_dummy, 1);
+
+[if_button1,farming_tools_side:scarecrow_store] ~farming_tools_store(scarecrow_complete, 1);
+[if_button2,farming_tools_side:scarecrow_store] ~farming_tools_store(scarecrow_complete, 5);
+[if_button3,farming_tools_side:scarecrow_store] ~farming_tools_store(scarecrow_complete, 28);
+[if_button4,farming_tools_side:scarecrow_store] ~farming_tools_store(scarecrow_complete, ~farming_tools_count_x);
+[if_button1,farming_tools_side:buckets_store] ~farming_tools_store(bucket_empty, 1);
+[if_button2,farming_tools_side:buckets_store] ~farming_tools_store(bucket_empty, 5);
+[if_button3,farming_tools_side:buckets_store] ~farming_tools_store(bucket_empty, 28);
+[if_button4,farming_tools_side:buckets_store] ~farming_tools_store(bucket_empty, ~farming_tools_count_x);
+[if_button1,farming_tools_side:compost_store] ~farming_tools_store(bucket_compost, 1);
+[if_button2,farming_tools_side:compost_store] ~farming_tools_store(bucket_compost, 5);
+[if_button3,farming_tools_side:compost_store] ~farming_tools_store(bucket_compost, 28);
+[if_button4,farming_tools_side:compost_store] ~farming_tools_store(bucket_compost, ~farming_tools_count_x);
+[if_button1,farming_tools_side:supercompost_store] ~farming_tools_store(bucket_supercompost, 1);
+[if_button2,farming_tools_side:supercompost_store] ~farming_tools_store(bucket_supercompost, 5);
+[if_button3,farming_tools_side:supercompost_store] ~farming_tools_store(bucket_supercompost, 28);
+[if_button4,farming_tools_side:supercompost_store] ~farming_tools_store(bucket_supercompost, ~farming_tools_count_x);
+
+[proc,farming_tools_count_x]()(int)
+p_countdialog;
+return(last_int);
+
+// How many of a slot's item are stored.
+[proc,farming_tools_stored](obj $obj)(int)
+switch_obj ($obj) {
+    case rake : return(%farming_tools_rake);
+    case dibber : return(%farming_tools_dibber);
+    case spade : return(%farming_tools_spade);
+    case gardening_trowel : return(%farming_tools_trowel);
+    case secateurs : return(%farming_tools_secateurs);
+    case watering_can_dummy :
+        if (%farming_tools_wateringcan > 0) return(1);
+        return(0);
+    case scarecrow_complete : return(%varplayerbit_1778);
+    case bucket_empty : return(%farming_tools_buckets);
+    case bucket_compost : return(%farming_tools_compost);
+    case bucket_supercompost : return(%farming_tools_supercompost);
+    case default : return(0);
+}
+
+[proc,farming_tools_set](obj $obj, int $count)
+switch_obj ($obj) {
+    case rake : %farming_tools_rake = $count;
+    case dibber : %farming_tools_dibber = $count;
+    case spade : %farming_tools_spade = $count;
+    case gardening_trowel : %farming_tools_trowel = $count;
+    case secateurs : %farming_tools_secateurs = $count;
+    case scarecrow_complete : %varplayerbit_1778 = $count;
+    case bucket_empty : %farming_tools_buckets = $count;
+    case bucket_compost : %farming_tools_compost = $count;
+    case bucket_supercompost : %farming_tools_supercompost = $count;
+}
+
+// The cap interface 125 shows for each slot (farming_tools_main_update's third argument).
+[proc,farming_tools_cap](obj $obj)(int)
+switch_obj ($obj) {
+    case scarecrow_complete : return(4);
+    case bucket_empty : return(31);
+    case bucket_compost, bucket_supercompost : return(255);
+    case default : return(1);
+}
+
+// The watering can the side shows (clientscript 1292): the magic can, then the fullest.
+[proc,farming_tools_held_can]()(obj)
+if (inv_total(inv, ft3_watering_can) > 0) return(ft3_watering_can);
+if (inv_total(inv, watering_can_8) > 0) return(watering_can_8);
+if (inv_total(inv, watering_can_7) > 0) return(watering_can_7);
+if (inv_total(inv, watering_can_6) > 0) return(watering_can_6);
+if (inv_total(inv, watering_can_5) > 0) return(watering_can_5);
+if (inv_total(inv, watering_can_4) > 0) return(watering_can_4);
+if (inv_total(inv, watering_can_3) > 0) return(watering_can_3);
+if (inv_total(inv, watering_can_2) > 0) return(watering_can_2);
+if (inv_total(inv, watering_can_1) > 0) return(watering_can_1);
+if (inv_total(inv, watering_can_0) > 0) return(watering_can_0);
+return(null);
+
+// The varbit value clientscript 1291 reads for each watering can.
+[proc,farming_tools_can_value](obj $obj)(int)
+switch_obj ($obj) {
+    case watering_can_0 : return(1);
+    case watering_can_1 : return(2);
+    case watering_can_2 : return(3);
+    case watering_can_3 : return(4);
+    case watering_can_4 : return(5);
+    case watering_can_5 : return(6);
+    case watering_can_6 : return(7);
+    case watering_can_7 : return(8);
+    case watering_can_8 : return(9);
+    case ft3_watering_can : return(10);
+    case default : return(0);
+}
+
+[proc,farming_tools_can_obj](int $value)(obj)
+switch_int ($value) {
+    case 1 : return(watering_can_0);
+    case 2 : return(watering_can_1);
+    case 3 : return(watering_can_2);
+    case 4 : return(watering_can_3);
+    case 5 : return(watering_can_4);
+    case 6 : return(watering_can_5);
+    case 7 : return(watering_can_6);
+    case 8 : return(watering_can_7);
+    case 9 : return(watering_can_8);
+    case 10 : return(ft3_watering_can);
+    case default : return(null);
+}
+
+[proc,farming_tools_store](obj $slot, int $amount)
+if ($amount <= 0) return;
+if ($slot = watering_can_dummy) {
+    def_obj $can = ~farming_tools_held_can;
+    if ($can = null) {
+        return;
+    }
+    if (%farming_tools_wateringcan > 0) {
+        return;
+    }
+    inv_del(inv, $can, 1);
+    %farming_tools_wateringcan = ~farming_tools_can_value($can);
+    return;
+}
+def_obj $obj = $slot;
+if ($slot = secateurs & inv_total(inv, fairy_enchanted_secateurs) > 0) {
+    $obj = fairy_enchanted_secateurs;
+}
+def_int $held = inv_total(inv, $obj);
+if ($held = 0) {
+    return;
+}
+def_int $stored = ~farming_tools_stored($slot);
+def_int $room = calc(~farming_tools_cap($slot) - $stored);
+if ($room <= 0) {
+    return;
+}
+def_int $count = min($amount, min($held, $room));
+inv_del(inv, $obj, $count);
+~farming_tools_set($slot, calc($stored + $count));
+if ($slot = secateurs) {
+    if ($obj = fairy_enchanted_secateurs) {
+        %farming_tools_fairysecateurs = 1;
+    } else {
+        %farming_tools_fairysecateurs = 0;
+    }
+}
+
+[proc,farming_tools_remove](obj $slot, int $amount)
+if ($amount <= 0) return;
+def_int $stored = ~farming_tools_stored($slot);
+if ($stored = 0) {
+    return;
+}
+def_int $free = inv_freespace(inv);
+if ($free = 0) {
+    return;
+}
+def_int $count = min($amount, min($stored, $free));
+if ($slot = watering_can_dummy) {
+    inv_add(inv, ~farming_tools_can_obj(%farming_tools_wateringcan), 1);
+    %farming_tools_wateringcan = 0;
+    return;
+}
+def_obj $obj = $slot;
+if ($slot = secateurs & %farming_tools_fairysecateurs = 1) {
+    $obj = fairy_enchanted_secateurs;
+    %farming_tools_fairysecateurs = 0;
+}
+inv_add(inv, $obj, $count);
+~farming_tools_set($slot, calc($stored - $count));

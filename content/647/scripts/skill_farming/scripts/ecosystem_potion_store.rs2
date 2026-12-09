@@ -1,0 +1,100 @@
+// The Herblore Habitat tool leprechaun's potion store (ecosystem_leprechaun, Exchange-potions;
+// interfaces ecosystem_potion_storage and ecosystem_potion_storage_side).
+// 2011's: wiki "Herblore Habitat" rev 4247257 (2011-05-06) and rev 4293244 (2011-05-18) agree:
+// the leprechaun there stores up to 30 each of six potions in 3-dose vials (juju hunter, juju
+// farming, scentless, Saradomin's blessing, Guthix's gift, Zamorak's favour).
+// 2011's: cache 786 interfaces: Remove/Store 1, 5, All, X; clientscript 2958 shows each count
+// out of 30 from varp 1935's varbits 8399 (hunter), 8400 (farming), 8401 (scentless),
+// 8402 (Guthix), 8403 (Saradomin) and 8404 (Zamorak).
+// Not sourced: any message when the slot is full, empty, or the pack has no room; none is sent.
+
+[opnpc4,ecosystem_leprechaun] if_openmain_side(ecosystem_potion_storage, ecosystem_potion_storage_side);
+
+[if_button,ecosystem_potion_storage:close_button] if_close;
+
+[if_button1,ecosystem_potion_storage:hunter_remove] ~ecosystem_potion_remove(3doseadvanced_hunter_potion, 1);
+[if_button2,ecosystem_potion_storage:hunter_remove] ~ecosystem_potion_remove(3doseadvanced_hunter_potion, 5);
+[if_button3,ecosystem_potion_storage:hunter_remove] ~ecosystem_potion_remove(3doseadvanced_hunter_potion, 30);
+[if_button4,ecosystem_potion_storage:hunter_remove] ~ecosystem_potion_remove(3doseadvanced_hunter_potion, ~farming_tools_count_x);
+[if_button1,ecosystem_potion_storage_side:hunter_store] ~ecosystem_potion_store(3doseadvanced_hunter_potion, 1);
+[if_button2,ecosystem_potion_storage_side:hunter_store] ~ecosystem_potion_store(3doseadvanced_hunter_potion, 5);
+[if_button3,ecosystem_potion_storage_side:hunter_store] ~ecosystem_potion_store(3doseadvanced_hunter_potion, 28);
+[if_button4,ecosystem_potion_storage_side:hunter_store] ~ecosystem_potion_store(3doseadvanced_hunter_potion, ~farming_tools_count_x);
+[if_button1,ecosystem_potion_storage:farming_remove] ~ecosystem_potion_remove(3dosefarming_potion, 1);
+[if_button2,ecosystem_potion_storage:farming_remove] ~ecosystem_potion_remove(3dosefarming_potion, 5);
+[if_button3,ecosystem_potion_storage:farming_remove] ~ecosystem_potion_remove(3dosefarming_potion, 30);
+[if_button4,ecosystem_potion_storage:farming_remove] ~ecosystem_potion_remove(3dosefarming_potion, ~farming_tools_count_x);
+[if_button1,ecosystem_potion_storage_side:farming_store] ~ecosystem_potion_store(3dosefarming_potion, 1);
+[if_button2,ecosystem_potion_storage_side:farming_store] ~ecosystem_potion_store(3dosefarming_potion, 5);
+[if_button3,ecosystem_potion_storage_side:farming_store] ~ecosystem_potion_store(3dosefarming_potion, 28);
+[if_button4,ecosystem_potion_storage_side:farming_store] ~ecosystem_potion_store(3dosefarming_potion, ~farming_tools_count_x);
+[if_button1,ecosystem_potion_storage:scentless_remove] ~ecosystem_potion_remove(3dosescentless_potion, 1);
+[if_button2,ecosystem_potion_storage:scentless_remove] ~ecosystem_potion_remove(3dosescentless_potion, 5);
+[if_button3,ecosystem_potion_storage:scentless_remove] ~ecosystem_potion_remove(3dosescentless_potion, 30);
+[if_button4,ecosystem_potion_storage:scentless_remove] ~ecosystem_potion_remove(3dosescentless_potion, ~farming_tools_count_x);
+[if_button1,ecosystem_potion_storage_side:scentless_store] ~ecosystem_potion_store(3dosescentless_potion, 1);
+[if_button2,ecosystem_potion_storage_side:scentless_store] ~ecosystem_potion_store(3dosescentless_potion, 5);
+[if_button3,ecosystem_potion_storage_side:scentless_store] ~ecosystem_potion_store(3dosescentless_potion, 28);
+[if_button4,ecosystem_potion_storage_side:scentless_store] ~ecosystem_potion_store(3dosescentless_potion, ~farming_tools_count_x);
+[if_button1,ecosystem_potion_storage:guthix_remove] ~ecosystem_potion_remove(3doseguthix_potion, 1);
+[if_button2,ecosystem_potion_storage:guthix_remove] ~ecosystem_potion_remove(3doseguthix_potion, 5);
+[if_button3,ecosystem_potion_storage:guthix_remove] ~ecosystem_potion_remove(3doseguthix_potion, 30);
+[if_button4,ecosystem_potion_storage:guthix_remove] ~ecosystem_potion_remove(3doseguthix_potion, ~farming_tools_count_x);
+[if_button1,ecosystem_potion_storage_side:guthix_store] ~ecosystem_potion_store(3doseguthix_potion, 1);
+[if_button2,ecosystem_potion_storage_side:guthix_store] ~ecosystem_potion_store(3doseguthix_potion, 5);
+[if_button3,ecosystem_potion_storage_side:guthix_store] ~ecosystem_potion_store(3doseguthix_potion, 28);
+[if_button4,ecosystem_potion_storage_side:guthix_store] ~ecosystem_potion_store(3doseguthix_potion, ~farming_tools_count_x);
+[if_button1,ecosystem_potion_storage:saradomin_remove] ~ecosystem_potion_remove(3dosesaradomin_potion, 1);
+[if_button2,ecosystem_potion_storage:saradomin_remove] ~ecosystem_potion_remove(3dosesaradomin_potion, 5);
+[if_button3,ecosystem_potion_storage:saradomin_remove] ~ecosystem_potion_remove(3dosesaradomin_potion, 30);
+[if_button4,ecosystem_potion_storage:saradomin_remove] ~ecosystem_potion_remove(3dosesaradomin_potion, ~farming_tools_count_x);
+[if_button1,ecosystem_potion_storage_side:saradomin_store] ~ecosystem_potion_store(3dosesaradomin_potion, 1);
+[if_button2,ecosystem_potion_storage_side:saradomin_store] ~ecosystem_potion_store(3dosesaradomin_potion, 5);
+[if_button3,ecosystem_potion_storage_side:saradomin_store] ~ecosystem_potion_store(3dosesaradomin_potion, 28);
+[if_button4,ecosystem_potion_storage_side:saradomin_store] ~ecosystem_potion_store(3dosesaradomin_potion, ~farming_tools_count_x);
+[if_button1,ecosystem_potion_storage:zamorak_remove] ~ecosystem_potion_remove(3dosezamorak_potion, 1);
+[if_button2,ecosystem_potion_storage:zamorak_remove] ~ecosystem_potion_remove(3dosezamorak_potion, 5);
+[if_button3,ecosystem_potion_storage:zamorak_remove] ~ecosystem_potion_remove(3dosezamorak_potion, 30);
+[if_button4,ecosystem_potion_storage:zamorak_remove] ~ecosystem_potion_remove(3dosezamorak_potion, ~farming_tools_count_x);
+[if_button1,ecosystem_potion_storage_side:zamorak_store] ~ecosystem_potion_store(3dosezamorak_potion, 1);
+[if_button2,ecosystem_potion_storage_side:zamorak_store] ~ecosystem_potion_store(3dosezamorak_potion, 5);
+[if_button3,ecosystem_potion_storage_side:zamorak_store] ~ecosystem_potion_store(3dosezamorak_potion, 28);
+[if_button4,ecosystem_potion_storage_side:zamorak_store] ~ecosystem_potion_store(3dosezamorak_potion, ~farming_tools_count_x);
+
+[proc,ecosystem_potion_stored](obj $obj)(int)
+switch_obj ($obj) {
+    case 3doseadvanced_hunter_potion : return(%varplayerbit_8399);
+    case 3dosefarming_potion : return(%varplayerbit_8400);
+    case 3dosescentless_potion : return(%varplayerbit_8401);
+    case 3doseguthix_potion : return(%varplayerbit_8402);
+    case 3dosesaradomin_potion : return(%varplayerbit_8403);
+    case 3dosezamorak_potion : return(%varplayerbit_8404);
+    case default : return(0);
+}
+
+[proc,ecosystem_potion_set](obj $obj, int $count)
+switch_obj ($obj) {
+    case 3doseadvanced_hunter_potion : %varplayerbit_8399 = $count;
+    case 3dosefarming_potion : %varplayerbit_8400 = $count;
+    case 3dosescentless_potion : %varplayerbit_8401 = $count;
+    case 3doseguthix_potion : %varplayerbit_8402 = $count;
+    case 3dosesaradomin_potion : %varplayerbit_8403 = $count;
+    case 3dosezamorak_potion : %varplayerbit_8404 = $count;
+}
+
+[proc,ecosystem_potion_store](obj $obj, int $amount)
+if ($amount <= 0) return;
+def_int $held = inv_total(inv, $obj);
+def_int $stored = ~ecosystem_potion_stored($obj);
+def_int $count = min($amount, min($held, calc(30 - $stored)));
+if ($count <= 0) return;
+inv_del(inv, $obj, $count);
+~ecosystem_potion_set($obj, calc($stored + $count));
+
+[proc,ecosystem_potion_remove](obj $obj, int $amount)
+if ($amount <= 0) return;
+def_int $stored = ~ecosystem_potion_stored($obj);
+def_int $count = min($amount, min($stored, inv_freespace(inv)));
+if ($count <= 0) return;
+inv_add(inv, $obj, $count);
+~ecosystem_potion_set($obj, calc($stored - $count));

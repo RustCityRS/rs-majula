@@ -75,7 +75,10 @@ if (npc_findhero = ^true) {
 
     if ($dropint < 64)
     {
-        obj_add(npc_coord, bolts, calc(random(11) + 2), ^lootdrop_duration);
+        // 2011's: RuneScape Wiki, Steel dragon, revs 4283988 (16 May 2011) and 4289916
+        // (18 May 2011): Runite bolts, Uncommon, 2-14. 289's [bolts] (obj 3810) is a
+        // dummyitem projectile model, not an inventory item.
+        obj_add(npc_coord, xbows_crossbow_bolts_runite, calc(random(13) + 2), ^lootdrop_duration);
         return();
     }
 
