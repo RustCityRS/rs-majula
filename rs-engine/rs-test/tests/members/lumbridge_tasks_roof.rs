@@ -138,7 +138,11 @@ fn raising_the_flag_hails_the_duke_eleven_ticks_after_the_winding_starts() {
         for tick in 0..30 {
             engine.cycle();
             let packets = client.packets();
-            if packets.iter().any(|(op, _)| *op == ServerProt::LocAnim as u16) {
+            // The flag's LOC_ANIM, within its zone's update: it ends in seq 9979, little-endian.
+            if packets.iter().any(|(op, p)| {
+                *op == ServerProt::UpdateZonePartialEnclosed as u16
+                    && p.windows(2).any(|w| w == 9979u16.to_le_bytes())
+            }) {
                 wound = wound.or(Some(tick));
             }
             let said: Vec<String> =
