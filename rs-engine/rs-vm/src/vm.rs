@@ -131,7 +131,7 @@ pub fn execute<E: ScriptEngine + 'static>(
     }
 
     #[cfg(debug_assertions)]
-    {
+    if CPU_TIME_WARNINGS.load(std::sync::atomic::Ordering::Relaxed) {
         let elapsed = start.elapsed().as_micros();
         if elapsed > 1000 {
             let message = format!(
@@ -146,6 +146,22 @@ pub fn execute<E: ScriptEngine + 'static>(
     }
 
     state.execution
+}
+
+/// Whether a debug build tells the players in a script that it ran over 1 ms
+/// (`Warning [cpu time]: ...`). On by default.
+#[cfg(debug_assertions)]
+static CPU_TIME_WARNINGS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+
+/// Turns the debug build's CPU-time warnings on or off. rs-test turns them off:
+/// under load, a script can pass 1 ms, and the warning, wrapped to the chat's
+/// width, ends in a line that is only the opcount (`97`), which a test then
+/// reads as a game message. Release builds have no warnings, so this does nothing.
+pub fn set_cpu_time_warnings(on: bool) {
+    #[cfg(debug_assertions)]
+    CPU_TIME_WARNINGS.store(on, std::sync::atomic::Ordering::Relaxed);
+    #[cfg(not(debug_assertions))]
+    let _ = on;
 }
 
 /// The command an opcode runs, for errors in the Jagex client's form:
