@@ -1,3 +1,10 @@
+// Names: the *_2010 spotanim names (wind_casting_2010, earthblast_travel_2010, ...) are ours, not Jagex's.
+// No known dump names these ids: OSRS gamevals reuse ids above 1180 for other graphics, and the RS3 2026-06-02
+// beta gameval dump leaves every spot as a placeholder. Each is the 2004 (289) name it replaces plus _2010, after
+// the June 2010 redraw; casts shared by a whole family are wind_/water_/fire_casting_2010. Ids and grades:
+// rs-majula-refs spell-visuals/compare7/FINAL.md section 1. OSRS calls 457-464 dairy_churn_*; 647 does not use that.
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, air family: cast 457, projectiles 458-462, impacts 463, 464, 1863, 2699, 2700 (all seq 14218; Bolt 464 or 1863 open);
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_wind_strike]
 table=magic_spell_table
 data=spell,^wind_strike
@@ -10,13 +17,15 @@ data=experience,55
 data=maxhit,20
 data=anim,human_caststrike
 data=staffanim,human_caststrike_staff
-data=spotanim_origin,windstrike_casting
-data=spotanim_proj,windstrike_travel,43,31,51,16,-5,64,10
-data=spotanim_target,windstrike_impact,124
+data=spotanim_origin,wind_casting_2010
+data=spotanim_proj,windstrike_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,windstrike_impact_2010,124
 data=sound_success,wind_strike_all
 data=sound_fail,wind_strike_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, water family: cast 2701/2702 (2701 taken; 2702 is the same mesh, brighter), projectiles 2703-2707, impacts 2708-2712;
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_water_strike]
 table=magic_spell_table
 data=spell,^water_strike
@@ -29,13 +38,15 @@ data=experience,75
 data=maxhit,40
 data=anim,human_caststrike
 data=staffanim,human_caststrike_staff
-data=spotanim_origin,waterstrike_casting
-data=spotanim_proj,waterstrike_travel,43,31,51,16,-5,64,10
-data=spotanim_target,waterstrike_impact,124
+data=spotanim_origin,water_casting_2010
+data=spotanim_proj,waterstrike_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,waterstrike_impact_2010,124
 data=sound_success,water_strike_all
 data=sound_fail,water_strike_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, earth family: casts 2713-2717, projectiles 2718-2722, impacts 2723-2727;
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_earth_strike]
 table=magic_spell_table
 data=spell,^earth_strike
@@ -48,13 +59,15 @@ data=experience,95
 data=maxhit,60
 data=anim,human_caststrike
 data=staffanim,human_caststrike_staff
-data=spotanim_origin,earthstrike_casting
-data=spotanim_proj,earthstrike_travel,43,31,51,16,-5,64,10
-data=spotanim_target,earthstrike_impact,124
+data=spotanim_origin,earthstrike_casting_2010
+data=spotanim_proj,earthstrike_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,earthstrike_impact_2010,124
 data=sound_success,earth_strike_all
 data=sound_fail,earth_strike_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, fire family: cast 2728, projectiles 2729-2736, impacts 2737-2741;
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_fire_strike]
 table=magic_spell_table
 data=spell,^fire_strike
@@ -67,13 +80,15 @@ data=experience,115
 data=maxhit,80
 data=anim,human_caststrike
 data=staffanim,human_caststrike_staff
-data=spotanim_origin,firestrike_casting
-data=spotanim_proj,firestrike_travel,43,31,51,16,-5,64,10
-data=spotanim_target,firestrike_impact,124
+data=spotanim_origin,fire_casting_2010
+data=spotanim_proj,firestrike_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,firestrike_impact_2010,124
 data=sound_success,fire_strike_all
 data=sound_fail,fire_strike_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, air family: cast 457, projectiles 458-462, impacts 463, 464, 1863, 2699, 2700 (all seq 14218; Bolt 464 or 1863 open);
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_wind_bolt]
 table=magic_spell_table
 data=spell,^wind_bolt
@@ -86,13 +101,15 @@ data=experience,135
 data=maxhit,90
 data=anim,human_caststrike
 data=staffanim,human_caststrike_staff
-data=spotanim_origin,windbolt_casting
-data=spotanim_proj,windbolt_travel,43,31,51,16,-5,64,10
-data=spotanim_target,windbolt_impact,124
+data=spotanim_origin,wind_casting_2010
+data=spotanim_proj,windbolt_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,windbolt_impact_2010,124
 data=sound_success,wind_bolt_all
 data=sound_fail,wind_bolt_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, water family: cast 2701/2702 (2701 taken; 2702 is the same mesh, brighter), projectiles 2703-2707, impacts 2708-2712;
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_water_bolt]
 table=magic_spell_table
 data=spell,^water_bolt
@@ -105,13 +122,15 @@ data=experience,165
 data=maxhit,100
 data=anim,human_caststrike
 data=staffanim,human_caststrike_staff
-data=spotanim_origin,waterbolt_casting
-data=spotanim_proj,waterbolt_travel,43,31,51,16,-5,64,10
-data=spotanim_target,waterbolt_impact,124
+data=spotanim_origin,water_casting_2010
+data=spotanim_proj,waterbolt_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,waterbolt_impact_2010,124
 data=sound_success,water_bolt_all
 data=sound_fail,water_bolt_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, earth family: casts 2713-2717, projectiles 2718-2722, impacts 2723-2727;
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_earth_bolt]
 table=magic_spell_table
 data=spell,^earth_bolt
@@ -124,13 +143,15 @@ data=experience,195
 data=maxhit,110
 data=anim,human_caststrike
 data=staffanim,human_caststrike_staff
-data=spotanim_origin,earthbolt_casting
-data=spotanim_proj,earthbolt_travel,43,31,51,16,-5,64,10
-data=spotanim_target,earthbolt_impact,124
+data=spotanim_origin,earthbolt_casting_2010
+data=spotanim_proj,earthbolt_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,earthbolt_impact_2010,124
 data=sound_success,earth_bolt_all
 data=sound_fail,earth_bolt_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, fire family: cast 2728, projectiles 2729-2736, impacts 2737-2741;
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_fire_bolt]
 table=magic_spell_table
 data=spell,^fire_bolt
@@ -143,13 +164,15 @@ data=experience,225
 data=maxhit,120
 data=anim,human_caststrike
 data=staffanim,human_caststrike_staff
-data=spotanim_origin,firebolt_casting
-data=spotanim_proj,firebolt_travel,43,31,51,16,-5,64,10
-data=spotanim_target,firebolt_impact,124
+data=spotanim_origin,fire_casting_2010
+data=spotanim_proj,firebolt_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,firebolt_impact_2010,124
 data=sound_success,fire_bolt_all
 data=sound_fail,fire_bolt_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, air family: cast 457, projectiles 458-462, impacts 463, 464, 1863, 2699, 2700 (all seq 14218; Bolt 464 or 1863 open);
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_wind_blast]
 table=magic_spell_table
 data=spell,^wind_blast
@@ -162,13 +185,15 @@ data=experience,255
 data=maxhit,130
 data=anim,human_caststrike
 data=staffanim,human_caststrike_staff
-data=spotanim_origin,windblast_casting
-data=spotanim_proj,windblast_travel,43,31,51,16,-5,64,10
-data=spotanim_target,windblast_impact,124
+data=spotanim_origin,wind_casting_2010
+data=spotanim_proj,windblast_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,windblast_impact_2010,124
 data=sound_success,wind_blast_all
 data=sound_fail,wind_blast_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, water family: cast 2701/2702 (2701 taken; 2702 is the same mesh, brighter), projectiles 2703-2707, impacts 2708-2712;
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_water_blast]
 table=magic_spell_table
 data=spell,^water_blast
@@ -181,13 +206,15 @@ data=experience,285
 data=maxhit,140
 data=anim,human_caststrike
 data=staffanim,human_caststrike_staff
-data=spotanim_origin,waterblast_casting
-data=spotanim_proj,waterblast_travel,43,31,51,16,-5,64,10
-data=spotanim_target,waterblast_impact,124
+data=spotanim_origin,water_casting_2010
+data=spotanim_proj,waterblast_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,waterblast_impact_2010,124
 data=sound_success,water_blast_all
 data=sound_fail,water_blast_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, earth family: casts 2713-2717, projectiles 2718-2722, impacts 2723-2727;
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_earth_blast]
 table=magic_spell_table
 data=spell,^earth_blast
@@ -200,13 +227,15 @@ data=experience,315
 data=maxhit,150
 data=anim,human_caststrike
 data=staffanim,human_caststrike_staff
-data=spotanim_origin,earthblast_casting
-data=spotanim_proj,earthblast_travel,43,31,51,16,-5,64,10
-data=spotanim_target,earthblast_impact,124
+data=spotanim_origin,earthblast_casting_2010
+data=spotanim_proj,earthblast_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,earthblast_impact_2010,124
 data=sound_success,earth_blast_all
 data=sound_fail,earth_blast_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, fire family: cast 2728, projectiles 2729-2736, impacts 2737-2741;
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_fire_blast]
 table=magic_spell_table
 data=spell,^fire_blast
@@ -219,13 +248,15 @@ data=experience,345
 data=maxhit,160
 data=anim,human_caststrike
 data=staffanim,human_caststrike_staff
-data=spotanim_origin,fireblast_casting
-data=spotanim_proj,fireblast_travel,43,31,51,16,-5,64,10
-data=spotanim_target,fireblast_impact,124
+data=spotanim_origin,fire_casting_2010
+data=spotanim_proj,fireblast_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,fireblast_impact_2010,124
 data=sound_success,fire_blast_all
 data=sound_fail,fire_blast_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, air family: cast 457, projectiles 458-462, impacts 463, 464, 1863, 2699, 2700 (all seq 14218; Bolt 464 or 1863 open);
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_wind_wave]
 table=magic_spell_table
 data=spell,^wind_wave
@@ -238,13 +269,15 @@ data=experience,360
 data=maxhit,170
 data=anim,human_castwave
 data=staffanim,human_castwave_staff
-data=spotanim_origin,windwave_casting
-data=spotanim_proj,windwave_travel,43,31,51,16,-5,64,10
-data=spotanim_target,windwave_impact,124
+data=spotanim_origin,wind_casting_2010
+data=spotanim_proj,windwave_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,windwave_impact_2010,124
 data=sound_success,wind_wave_all
 data=sound_fail,wind_wave_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, water family: cast 2701/2702 (2701 taken; 2702 is the same mesh, brighter), projectiles 2703-2707, impacts 2708-2712;
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_water_wave]
 table=magic_spell_table
 data=spell,^water_wave
@@ -257,13 +290,15 @@ data=experience,375
 data=maxhit,180
 data=anim,human_castwave
 data=staffanim,human_castwave_staff
-data=spotanim_origin,waterwave_casting
-data=spotanim_proj,waterwave_travel,43,31,51,16,-5,64,10
-data=spotanim_target,waterwave_impact,124
+data=spotanim_origin,water_casting_2010
+data=spotanim_proj,waterwave_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,waterwave_impact_2010,124
 data=sound_success,water_wave_all
 data=sound_fail,water_wave_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, earth family: casts 2713-2717, projectiles 2718-2722, impacts 2723-2727;
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_earth_wave]
 table=magic_spell_table
 data=spell,^earth_wave
@@ -276,13 +311,15 @@ data=experience,400
 data=maxhit,190
 data=anim,human_castwave
 data=staffanim,human_castwave_staff
-data=spotanim_origin,earthwave_casting
-data=spotanim_proj,earthwave_travel,43,31,51,16,-5,64,10
-data=spotanim_target,earthwave_impact,124
+data=spotanim_origin,earthwave_casting_2010
+data=spotanim_proj,earthwave_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,earthwave_impact_2010,124
 data=sound_success,earth_wave_all
 data=sound_fail,earth_wave_fail
 data=continue_by_autocast,true
 
+// 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, fire family: cast 2728, projectiles 2729-2736, impacts 2737-2741;
+// tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
 [magic_spell_fire_wave]
 table=magic_spell_table
 data=spell,^fire_wave
@@ -295,9 +332,9 @@ data=experience,425
 data=maxhit,200
 data=anim,human_castwave
 data=staffanim,human_castwave_staff
-data=spotanim_origin,firewave_casting
-data=spotanim_proj,firewave_travel,43,31,51,16,-5,64,10
-data=spotanim_target,firewave_impact,124
+data=spotanim_origin,fire_casting_2010
+data=spotanim_proj,firewave_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,firewave_impact_2010,124
 data=sound_success,fire_wave_all
 data=sound_fail,fire_wave_fail
 data=continue_by_autocast,true
@@ -452,7 +489,9 @@ data=anim,human_caststun
 data=staffanim,human_caststun_staff
 data=spotanim_origin,stun_casting
 data=spotanim_proj,stun_travel,36,31,51,16,-5,64,10
-data=spotanim_target,stun_impact,124
+// 2011's: the 2011 wiki Stun GIF shows yellow birds for 1.32 s, cache 786's 348 (stunned_blackjack) runs 1.30 s;
+// 289's stun_impact (175) holds another graphic in cache 786. Low confidence: no 2010-11 recording shows it.
+data=spotanim_target,stunned_blackjack,124
 // data=spotanim_target,stunned,124
 data=sound_success,stun_all
 data=stat_change,attack,-1,-10
@@ -560,7 +599,8 @@ data=levelrequired,0
 data=anim,human_castweaken
 // guess cause osrs has a newer spotanim
 data=spotanim_origin,weaken_casting
-data=spotanim_proj,earthblast_travel,43,31,51,16,-5,64,10
+// 289's earthblast_travel, mapped to cache 786's Earth Blast projectile (2720) as the row above.
+data=spotanim_proj,earthblast_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,curse_impact,124
 // OSRS cast is entangle -> hit is rot
 data=sound_success,undead_rot
