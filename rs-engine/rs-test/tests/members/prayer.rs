@@ -364,6 +364,170 @@ fn no_points_says_recharge_at_an_altar() {
     });
 }
 
+/// `name`'s id in content's `<kind>.pack`.
+#[cfg(since_647)]
+fn pack_id(kind: &str, name: &str) -> i32 {
+    let path = format!(
+        "{}/../../{}/pack/{kind}.pack",
+        env!("CARGO_MANIFEST_DIR"),
+        rs_pack::CONTENT_DIR
+    );
+    std::fs::read_to_string(&path)
+        .expect(&path)
+        .lines()
+        .filter_map(|l| l.split_once('='))
+        .find(|(_, n)| *n == name)
+        .and_then(|(id, _)| id.parse().ok())
+        .unwrap_or_else(|| panic!("{name} is not in {kind}.pack"))
+}
+
+/// From 15 February 2011 imps drop impious ashes and lesser and greater demons accursed ashes,
+/// every time ("Impious ashes" rev 537811: "a 100% drop from imps"; "Accursed ashes" rev 517460:
+/// "100% drops from Lesser demons, Greater demons"; "Ashes" rev 519901: they replaced plain
+/// ashes on that date). Each one's drop table drops its `death_drop`.
+#[cfg(since_647)]
+#[test]
+fn imps_and_demons_drop_2011_s_ashes() {
+    runner::on_loaded_engine(|engine| {
+        let death_drop = TypeId::from_int(pack_id("param", "death_drop"));
+        let cases = [
+            ("imp", "impious_ashes"),
+            ("godwars_ancient_imp", "impious_ashes"),
+            ("lesser_demon", "accursed_ashes"),
+            ("lesser_demon_4694", "accursed_ashes"),
+            ("lesser_demon_4695", "accursed_ashes"),
+            ("lesser_demon_4696", "accursed_ashes"),
+            ("lesser_demon_4697", "accursed_ashes"),
+            ("greater_demon", "accursed_ashes"),
+            ("greater_demon_4698", "accursed_ashes"),
+            ("greater_demon_4699", "accursed_ashes"),
+            ("greater_demon_4700", "accursed_ashes"),
+            ("greater_demon_4701", "accursed_ashes"),
+            // "Infernal ashes" rev 537900: "a 100% drop from black demons, abyssal demons,
+            // tormented demons, nechryaels, and most demon bosses"; its list names Chronozon and
+            // the Underground Pass's Doomion, Holthion and Othanian (the cache's Othainian), and
+            // Chronozon's page (2011) "always drops" them. Only these have 2011 stats here; the
+            // bare 1-life-point configs (abyssal demons, nechryaels and the rest) get none yet.
+            ("black_demon", "infernal_ashes"),
+            ("black_demon_4702", "infernal_ashes"),
+            ("black_demon_4703", "infernal_ashes"),
+            ("black_demon_4704", "infernal_ashes"),
+            ("black_demon_4705", "infernal_ashes"),
+            ("grandtree_blackdemon", "infernal_ashes"),
+            ("chronozon", "infernal_ashes"),
+            ("doomion", "infernal_ashes"),
+            ("holthion", "infernal_ashes"),
+            ("othainian", "infernal_ashes"),
+        ];
+        let mut wrong = Vec::new();
+        for (npc, ashes) in cases {
+            let want = engine.cache.objs.get_by_debugname(ashes).unwrap().id.int();
+            let got = engine
+                .cache
+                .npcs
+                .get_by_debugname(npc)
+                .unwrap_or_else(|| panic!("no npc {npc}"))
+                .params
+                .as_deref()
+                .and_then(|p| p.get(&death_drop))
+                .and_then(|v| match v {
+                    rs_pack::ParamValue::Int(v) => Some(*v),
+                    _ => None,
+                });
+            if got != Some(want) {
+                wrong.push(format!("{npc}: death_drop {got:?}, not {ashes} ({want})"));
+            }
+        }
+        assert!(wrong.is_empty(), "{wrong:#?}");
+    });
+}
+
+/// Scattering 2011's ashes (Scatter, the backpack's first op) gives the Prayer xp each page gives:
+/// impious 4, accursed 12.5, infernal 62.5 ("Infernal ashes" rev 537900) (in tenths here). No
+/// source gives a message, so none is checked.
+#[cfg(since_647)]
+#[test]
+fn scattering_2011s_ashes_gives_prayer_xp() {
+    runner::on_loaded_engine(|engine| {
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        for (ashes, xp) in [
+            ("impious_ashes", 40),
+            ("accursed_ashes", 125),
+            ("infernal_ashes", 625),
+        ] {
+            let obj = engine.cache.objs.get_by_debugname(ashes).unwrap().id;
+            engine.harness_reset();
+            let mut client = engine.harness_login_returning("scatterer").expect("login");
+            for _ in 0..3 {
+                engine.cycle();
+            }
+            client.packets();
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.invs.get_mut(&inv).unwrap().set(0, obj, 1);
+            let before = player.stats.xp[PRAYER];
+
+            client.if_button(1, BACKPACK, 0, obj);
+            for _ in 0..3 {
+                engine.cycle();
+            }
+            client.packets();
+            let player = engine.harness_player(client.pid).unwrap();
+            assert!(
+                player.invs.get(&inv).unwrap().get(0).is_none(),
+                "the {ashes} are scattered"
+            );
+            assert_eq!(player.stats.xp[PRAYER] - before, xp, "{ashes}");
+        }
+    });
+}
+
+/// Falador's only prayer altar, on the White Knights' Castle's second floor ("White Knights' Castle"
+/// rev 561196: "Prayer altar ... on the second floor of the castle ... the only altar in Falador").
+/// It is `falador_altar`, a multiloc on `atfal_altar_rededicated` that shows `altar` (category
+/// `prayer_altar`) until the quest rededicates it, so Pray-at reaches `[oploc1,_prayer_altar]`
+/// through the loc it shows.
+#[cfg(since_647)]
+#[test]
+fn falador_castle_s_altar_recharges_prayer() {
+    runner::on_loaded_engine(|engine| {
+        let altar = engine
+            .cache
+            .locs
+            .get_by_debugname("falador_altar")
+            .unwrap()
+            .id;
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_returning("whiteknight")
+            .expect("login");
+        engine.cycle();
+        // On the rug in front of the altar (2x1 at 2982,3345, level 2).
+        engine.harness_telejump(client.pid, 2982, 2, 3344);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.stats.base_levels[PRAYER] = 20;
+        player.stats.levels[PRAYER] = 3;
+        engine.cycle();
+        client.packets();
+
+        client.op_loc(1, 2982, 3345, altar);
+        let mut said = Vec::new();
+        for _ in 0..10 {
+            engine.cycle();
+            said.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
+            if !said.is_empty() {
+                break;
+            }
+        }
+        assert_eq!(said, ["You recharge your Prayer points."]);
+        let player = engine.harness_player(client.pid).unwrap();
+        assert_eq!(player.stats.levels[PRAYER], 20, "back to the base level");
+    });
+}
+
 /// 2011's bones that 289's port left without Prayer xp (or, for bat bones,
 /// with 289's 4.5): each buries for 2011's xp, in tenths. Wiki Prayer rev
 /// 547940's table, and each bone's page: Bat bones 521026, Wyvern bones
