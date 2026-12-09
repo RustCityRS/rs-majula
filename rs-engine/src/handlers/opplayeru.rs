@@ -51,6 +51,13 @@ pub(super) fn handle(
         return Ok(());
     }
 
+    // The clan charter asks the player at once, wherever they stand.
+    #[cfg(all(since_647, before_742))]
+    if crate::clan_founding::use_charter(active, pid, obj) {
+        active.unset_map_flag();
+        return Ok(());
+    }
+
     active.clear_pending_action()?;
 
     if members_blocked(active, obj) {
