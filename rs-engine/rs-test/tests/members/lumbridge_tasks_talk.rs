@@ -1,4 +1,4 @@
-//! 2011's Lumbridge and Draynor Tasks completed by talking: Doom! (62), Sage Advice (69) and The Rules of Engagement (72).
+//! 2011's Lumbridge and Draynor Tasks completed by talking: Doom! (62). Also Beefy Bill's greeting.
 // 2009 has no task system, and 742 has its own task set.
 #![cfg(all(since_647, before_742))]
 
@@ -126,57 +126,28 @@ fn hearing_the_doomsayer_out_completes_doom() {
     });
 }
 
-/// "Sage Advice" (task 69, bit 8 of varp 1256): asking who he is.
+/// Beefy Bill's greeting (a 2011-04-05 recording's, cited in beefy_bill.rs2).
 #[test]
-fn asking_the_sage_who_he_is_completes_sage_advice() {
+fn beefy_bill_greets_with_what_he_banks() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let (client, messages) = talk(
-            engine,
-            "lumbridge_guide",
-            "task_sage",
-            |_, _| {},
-            &["Who are you?"],
-        );
-        assert!(completed(&messages, "Sage Advice"), "{messages:?}");
-        assert!(done(engine, &client, 1256, 8));
-    });
-}
-
-/// Walking away from the Sage's first menu does not complete it.
-#[test]
-fn declining_the_sage_does_not_complete_sage_advice() {
-    let _turn = runner::take_turn(&TURN);
-    runner::on_loaded_engine(|engine| {
-        let (client, messages) = talk(
-            engine,
-            "lumbridge_guide",
-            "task_sage_no",
-            |_, _| {},
-            &["I'm fine for now, thanks."],
-        );
-        assert!(!completed(&messages, "Sage Advice"), "{messages:?}");
-        assert!(!done(engine, &client, 1256, 8));
-    });
-}
-
-/// "The Rules of Engagement" (task 72, bit 11 of varp 1256): asking the Draynor town crier about
-/// the Rules of RuneScape.
-#[test]
-fn asking_the_town_crier_about_the_rules_completes_the_rules_of_engagement() {
-    let _turn = runner::take_turn(&TURN);
-    runner::on_loaded_engine(|engine| {
-        let (client, messages) = talk(
-            engine,
-            "pmod_town_crier_draynor",
-            "task_crier",
-            |_, _| {},
-            &["Tell me about the Rules of RuneScape."],
-        );
+        let mut client = login(engine, "task_bill", 3222, 3218);
+        let (nid, x, y, z) = beside(engine, "gnomecopter_merchant");
+        engine.harness_telejump(client.pid, x, y, z);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 400);
+        assert!(talk.said("Beefy Bill at your service!"), "{:?}", talk.texts);
         assert!(
-            completed(&messages, "The Rules of Engagement"),
-            "{messages:?}"
+            talk.said(
+                "I can bank your beef, your cowhides and your flour, and I've got other stuff \
+                 for trade. What's it to be?"
+            ),
+            "{:?}",
+            talk.texts
         );
-        assert!(done(engine, &client, 1256, 11));
     });
 }

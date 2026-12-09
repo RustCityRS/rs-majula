@@ -196,8 +196,8 @@ if (stat_random(crafting, 180, 800) = true) {
 }
 
 // Clay ring: "using soft clay on the mould, it then needs to be fired" (wiki Ring mould, revid 550102,
-// 2011-05-20); level 4 and 11.5 xp (struct unfired_clay_ring). The two messages are the potter's wheel's,
-// as no 2011 source gives this one's.
+// 2011-05-20); level 4 and 11.5 xp (struct unfired_clay_ring). No 2011 source gives a message for making one,
+// or for too low a level, so neither says anything.
 [opheldu,ring_mould]
 if (last_useitem = softclay) {
     @make_clay_ring;
@@ -212,12 +212,9 @@ if (last_useitem = ring_mould) {
 
 [label,make_clay_ring]
 def_struct $struct = unfired_clay_ring;
-def_int $level = struct_param($struct, levelrequire);
-if (stat(crafting) < $level) {
-    ~objbox(clay_ring_unfired, "You need a Crafting level of <tostring($level)> to make a <~singularise(struct_param($struct, pottery_name))>.", 250, 0, divide(^objbox_height, 2));
+if (stat(crafting) < struct_param($struct, levelrequire)) {
     return;
 }
 inv_del(inv, softclay, 1);
 inv_add(inv, clay_ring_unfired, 1);
 ~givexp(crafting, struct_param($struct, processexp));
-mes("You make the clay into a <~singularise(struct_param($struct, pottery_name))>.");

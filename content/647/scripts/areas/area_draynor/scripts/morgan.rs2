@@ -67,23 +67,3 @@ if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
 [label,morgan_after_vampire_slayer]
 ~chatplayer("<p,happy>I have slain the foul creature!");
 ~chatnpc("<p,neutral>Thank you, thank you! You will always be a hero in our village!");
-
-// Morgan the Merrier ("Sell a clay ring to Morgan in Draynor Village"; cache 786 task 101). He "buys clay rings
-// for 10gp each but will not accept rings of devotion" (wiki Morgan, revid 544125, 2011-05-18; Ring of devotion,
-// revid 550134). How the sale was offered is not found in any 2011 source: here the ring is used on him, and the
-// line and its choice are ours, not 2011's.
-[opnpcu,morgan]
-if (last_useitem ! clay_ring) {
-    ~displaymessage(^dm_default);
-    return;
-}
-~chatnpc("<p,happy>I'll give you 10 coins for that clay ring.");
-if (~p_choice2("Sell the clay ring.", 1, "Keep it.", 2) ! 1) {
-    return;
-}
-if (inv_total(inv, clay_ring) < 1) {
-    return;
-}
-inv_del(inv, clay_ring, 1);
-inv_add(inv, coins, 10);
-~task_lumbridge_complete(101);

@@ -9,6 +9,7 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_protocol::network::game::server_prot::ServerProt;
 use rs_test::runner;
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -122,6 +123,37 @@ fn raising_the_flag_on_the_castle_roof_completes_raise_the_roof() {
     runner::on_loaded_engine(|engine| {
         let (said, end) = route(engine, "roof_flag", (3207, 2, 3218), &[ROOF_LADDER, (1, 3210, 3218, 37335)]);
         assert!(completed(&said, "Raise the Roof"), "{end:?} {said:?}");
+    });
+}
+
+/// The say comes 11 ticks after the winding starts, with the task's message (recordings of
+/// 2011-05-08 and 2011-06-29, cited in lumbridge_flag.rs2).
+#[test]
+fn raising_the_flag_hails_the_duke_eleven_ticks_after_the_winding_starts() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "roof_hail", 3210, 3, 3217);
+        client.op_loc(1, 3210, 3218, TypeId::from_int(37335));
+        let (mut wound, mut task, mut hailed) = (None, None, None);
+        for tick in 0..30 {
+            engine.cycle();
+            let packets = client.packets();
+            if packets.iter().any(|(op, _)| *op == ServerProt::LocAnim as u16) {
+                wound = wound.or(Some(tick));
+            }
+            let said: Vec<String> =
+                HarnessClient::game_messages(&packets).into_iter().map(|(_, t)| t).collect();
+            if completed(&said, "Raise the Roof") {
+                task = Some(tick);
+            }
+            let hail = b"All Hail the Duke!";
+            if packets.iter().any(|(_, p)| p.windows(hail.len()).any(|w| w == hail)) {
+                hailed = hailed.or(Some(tick));
+            }
+        }
+        let wound = wound.expect("the flag rises");
+        assert_eq!(hailed, Some(wound + 11), "the say");
+        assert_eq!(task, Some(wound + 11), "the task");
     });
 }
 
