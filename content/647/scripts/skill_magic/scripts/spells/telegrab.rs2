@@ -17,6 +17,12 @@ if (obj_type = display_tea) {
     ~chatnpc_specific(nc_name(tea_seller), tea_seller, "<p,angry>Hey! Put that back! Those are for display only!");
     return;
 }
+// The super large egg, off Cook's Assistant: "even with tele-grab" (2011 wiki,
+// Super large egg, rev 556337 of 2011-05-13; Wayback 2012-01-14 the same).
+if (obj_type = cook_egg & %cookquest ! 1) {
+    mes("You have no reason to pick that egg up; eggs of that size are only useful for royal cakes.");
+    return;
+}
 if(oc_category(obj_type) = trail_puzzle & (inv_totalcat(inv, trail_puzzle) > 0 | inv_totalcat(bank, trail_puzzle) > 0)) {
     mes("You already have a puzzle box."); // OSRS
     return;

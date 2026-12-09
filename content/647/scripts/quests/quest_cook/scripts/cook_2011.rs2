@@ -103,3 +103,21 @@ if ($option = 2) {
     @millie_miller_menu;
 }
 ~chatplayer("<p,happy>I'm fine, thanks.");
+
+// The super large egg, by the chickens, is only for Cook's Assistant: off the
+// quest it stays on the ground. The line is the wiki's (Super large egg, 2011
+// wiki rev 556337 of 2011-05-13; the same on runescape.wikia.com, Wayback
+// 2009-12-19 and 2012-01-14). On the quest it is the plain take.
+[opobj3,cook_egg]
+if (%cookquest ! 1) {
+    mes("You have no reason to pick that egg up; eggs of that size are only useful for royal cakes.");
+    return;
+}
+@pickup_obj;
+
+// The manual's Destroy: cache 786 gives cookrange_manual no line (no param_1),
+// so the box takes the wiki's (Cook-o-matic manual, 2011 wiki rev 526417 of
+// 2011-05-03; the same on runescape.wikia.com, Wayback 2010-04-09 and
+// 2012-01-13).
+[opheld5,cookrange_manual]
+~destroyslot_text(last_slot, "You will need to speak to the cook in Lumbridge Castle to get another.");
