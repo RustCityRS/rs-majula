@@ -3963,11 +3963,15 @@ async fn items_passed_between_linked_accounts_are_found(pool: PgPool) {
         .await
         .unwrap();
     assert!(taker.iter().all(|r| r.to == "Taker"), "{taker:?}");
-    let main = found
+    // A run just after UTC midnight splits Main's hand-offs over two days.
+    let mut main: Vec<_> = found
         .iter()
-        .find(|r| r.from == "Main" && r.items.len() == 2)
-        .unwrap();
-    assert_eq!(main.items, ["rune_platebody", "rune_scimitar"]);
+        .filter(|r| r.from == "Main")
+        .flat_map(|r| r.items.iter().cloned())
+        .collect();
+    main.sort();
+    main.dedup();
+    assert_eq!(main, ["rune_platebody", "rune_scimitar"]);
 }
 
 #[sqlx::test]
