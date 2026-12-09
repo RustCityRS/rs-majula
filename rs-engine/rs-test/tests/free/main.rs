@@ -14,11 +14,11 @@
 #[allow(dead_code)]
 const MEMBERS: bool = false;
 
+#[cfg(since_647)]
+#[path = "../members/blood_pact.rs"]
+mod blood_pact;
 #[path = "../members/random_events.rs"]
 mod random_events;
 #[cfg(since_647)]
 #[path = "../members/ufoundations.rs"]
 mod ufoundations;
-#[cfg(since_647)]
-#[path = "../members/blood_pact.rs"]
-mod blood_pact;
