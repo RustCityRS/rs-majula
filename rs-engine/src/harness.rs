@@ -310,16 +310,24 @@ impl HarnessClient {
                 (kind, String::from_utf8_lossy(&p[pos..end]).into_owned())
             })
             // A debug build's cpu-time warning is wrapped at the chat box's width: its
-            // lines run from "Warning [cpu time]" to the one with "opcount:".
+            // lines run from "Warning [cpu time]" to the one that ends in the opcount's
+            // number. The wrap can end a line at "opcount:" and put the number alone on
+            // the next, so the warning ends at the first line after "opcount:" that ends
+            // in a digit (or that same line).
             .filter({
                 let mut warning = false;
+                let mut opcount = false;
                 move |(_, text)| {
                     if text.starts_with("Warning [cpu time]") {
                         warning = true;
+                        opcount = false;
                     }
                     let keep = !warning;
-                    if warning && text.contains("opcount:") {
-                        warning = false;
+                    if warning {
+                        opcount |= text.contains("opcount:");
+                        if opcount && text.trim_end().ends_with(|c: char| c.is_ascii_digit()) {
+                            warning = false;
+                        }
                     }
                     keep
                 }
@@ -1388,5 +1396,58 @@ fn test_op(s: &mut ScriptState) -> Result<(), ScriptError> {
         // for, through the absence of what the trigger would have done.
         Err(ScriptError::TriggerNotFound(_)) => Ok(()),
         other => other,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A MESSAGE_GAME packet saying `text`, as the server writes it.
+    fn said(text: &str) -> (u16, Vec<u8>) {
+        #[cfg(since_647)]
+        let mut p = vec![0, 0, 0, 0, 0, 0];
+        #[cfg(before_647)]
+        let mut p = Vec::new();
+        p.extend_from_slice(text.as_bytes());
+        p.push(0);
+        (ServerProt::MessageGame as u16, p)
+    }
+
+    fn texts(lines: &[&str]) -> Vec<String> {
+        let packets: Vec<_> = lines.iter().map(|l| said(l)).collect();
+        HarnessClient::game_messages(&packets)
+            .into_iter()
+            .map(|(_, t)| t)
+            .collect()
+    }
+
+    #[test]
+    fn a_cpu_time_warning_is_left_out_wherever_its_wrap_falls() {
+        // The wrap ends a line at "opcount:", and the number goes alone on the next.
+        assert_eq!(
+            texts(&[
+                "You hammer the bronze.",
+                "Warning [cpu time]: Script: smith, time: 1204us,",
+                "opcount:",
+                "86",
+                "You make a dagger.",
+            ]),
+            ["You hammer the bronze.", "You make a dagger."]
+        );
+        // The whole opcount on one line.
+        assert_eq!(
+            texts(&[
+                "Warning [cpu time]: Script: smith, time: 1204us,",
+                "opcount: 86",
+                "You make a dagger.",
+            ]),
+            ["You make a dagger."]
+        );
+        // A warning short enough for one line.
+        assert_eq!(
+            texts(&["Warning [cpu time]: Script: s, time: 1us, opcount: 8", "86",]),
+            ["86"]
+        );
     }
 }

@@ -16,6 +16,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::world;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -507,6 +508,8 @@ fn the_false_wall_and_the_first_scorpion() {
         let passage = (WALL.0, WALL.1 + 1);
         let mut client = login(engine, "sc_wall", STARTED);
         tele(engine, &mut client, passage, 0);
+        // Taverley Dungeon's hunters would swing first and leave fewer than 30 to sting.
+        world::calm(engine, WALL.0, WALL.1, 16);
         let t = op_loc1(engine, &mut client, "scorpionwall", WALL);
         tells(&t, "Looks like a wall...");
         assert_eq!(coord(engine, &client), passage);
