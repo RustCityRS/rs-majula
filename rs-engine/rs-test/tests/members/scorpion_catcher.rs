@@ -507,9 +507,10 @@ fn the_false_wall_and_the_first_scorpion() {
         // The wall is on its tile's north edge: the passage is north of it, the room south.
         let passage = (WALL.0, WALL.1 + 1);
         let mut client = login(engine, "sc_wall", STARTED);
-        tele(engine, &mut client, passage, 0);
-        // Taverley Dungeon's hunters would swing first and leave fewer than 30 to sting.
+        // Taverley Dungeon's hunters would swing first and leave fewer than 30 to sting. They are
+        // calmed before the player arrives: the ticks `tele` settles for are time to find them.
         world::calm(engine, WALL.0, WALL.1, 16);
+        tele(engine, &mut client, passage, 0);
         let t = op_loc1(engine, &mut client, "scorpionwall", WALL);
         tells(&t, "Looks like a wall...");
         assert_eq!(coord(engine, &client), passage);
