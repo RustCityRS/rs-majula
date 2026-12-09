@@ -79,6 +79,9 @@ use rs_protocol::network::game::client::opobj6::OpObj6;
 use rs_protocol::network::game::client::opobjt::OpObjT;
 #[cfg(all(since_530, before_647))]
 use rs_protocol::network::game::client::opobju::OpObjU;
+use rs_protocol::network::game::client::opplayer1::OpPlayer1;
+#[cfg(all(since_647, before_742))]
+use rs_protocol::network::game::client::opplayer2::OpPlayer2;
 use rs_protocol::network::game::client::opplayer4::OpPlayer4;
 use rs_protocol::network::game::client::opplayer6::OpPlayer6;
 use rs_protocol::network::game::client::opplayer7::OpPlayer7;
@@ -513,6 +516,9 @@ impl HarnessClient {
             };
         }
         match op {
+            1 => op!(OpPlayer1),
+            #[cfg(all(since_647, before_742))]
+            2 => op!(OpPlayer2),
             4 => op!(OpPlayer4),
             6 => op!(OpPlayer6),
             7 => op!(OpPlayer7),
@@ -1253,6 +1259,30 @@ impl Engine {
         let row = profile_from_save(to_save(&profile)).exit;
         let file = load_binary(&save_binary(&profile, self.cache)).ok()?.exit;
         Some((row, file))
+    }
+
+    /// Logs player `pid` out as [`logouts`](Engine::logouts) removes a player
+    /// (its modal closed, the `[logout]` trigger run, the save taken, the
+    /// player gone), runs a tick so a region it was alone in goes, and logs
+    /// `username` back in with that save, read back from its `player_saves`
+    /// row and placed as a login from the database is.
+    pub fn harness_relog(&mut self, pid: u16, username: &str) -> Option<HarnessClient> {
+        let uid = self.get_player(pid)?.player.uid;
+        let profile = with_engine(self, |engine| {
+            let active = engine.player_list.players[pid as usize].as_mut()?;
+            let _ = ActivePlayer::close_modal(active, true);
+            if let Some(script) = engine.script_by_key(Trigger::Logout, None, None) {
+                let mut state =
+                    ScriptState::init(script, Some(ScriptSubject::Player(uid)), None, None);
+                state.pointers.add(ScriptPointer::ProtectedActivePlayer);
+                engine.runescript_vm_execute(&mut state);
+            }
+            let profile = engine.profile_of(engine.get_player(pid)?);
+            engine.remove_player(pid);
+            Some(profile)
+        })?;
+        self.cycle();
+        self.harness_login_with(username, Some(profile_from_save(to_save(&profile))))
     }
 }
 

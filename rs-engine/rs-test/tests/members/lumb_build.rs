@@ -149,7 +149,7 @@ fn hank_sells_a_fishing_rod() {
                 .or_else(|| engine.invs.get(&inv))
                 .map_or(0, |i| i.total(obj))
         };
-        client.if_button(2, STOCK, (1 * SLOT_COMPONENTS) as u16, TypeId::NULL);
+        client.if_button(2, STOCK, SLOT_COMPONENTS as u16, TypeId::NULL);
         for _ in 0..2 {
             engine.cycle();
             client.packets();

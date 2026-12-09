@@ -991,6 +991,21 @@ fn trade_request_is_2011s_type_100() {
     p.done(bytes.len());
     assert_eq!(message.sizeof(), bytes.len());
 
+    // A duel challenge (`<name>:duelreq:`) is type 101, "Accept challenge".
+    let challenge = MessageGame {
+        kind: 0,
+        text: "Bob Smith:duelreq:",
+    };
+    let bytes = encode(&challenge);
+    let mut p = ClientPacket::new(&bytes);
+    assert_eq!(p.gsmart1or2(), 101, "type");
+    assert_eq!(p.g4s(), 0);
+    assert_eq!(p.g1(), 1, "a name, no second one");
+    assert_eq!(p.gjstr(), "Bob Smith");
+    assert_eq!(p.gjstr(), "wishes to duel with you.");
+    p.done(bytes.len());
+    assert_eq!(challenge.sizeof(), bytes.len());
+
     let plain = MessageGame {
         kind: 0,
         text: "Sending trade offer...",
