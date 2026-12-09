@@ -17,6 +17,7 @@
 [opheld1,macro_genilamp]
 %if1 = ^xplamp_none;
 %if2 = 0;
+%temp = ^xplamp_lamp_genie;
 if_openmain(interface_134);
 
 // Troll Stronghold's mysterious lamps (cache 786's law_reward_lamp, Rub; the 2011 wiki's Mysterious
@@ -24,6 +25,7 @@ if_openmain(interface_134);
 [opheld1,law_reward_lamp]
 %if1 = ^xplamp_none;
 %if2 = 1;
+%temp = ^xplamp_lamp_genie;
 if_openmain(interface_134);
 
 [if_button,interface_134:attack] @xplamp_select(attack);
@@ -147,6 +149,9 @@ if (map_members = ^false & ~stat_members($stat) = ^true) {
 
 if (%if2 = 1) {
     @xplamp_confirm_mysterious($stat);
+}
+if (%temp = ^xplamp_lamp_romcom) {
+    @romcom_lamp_confirm($stat);
 }
 
 if_close;
