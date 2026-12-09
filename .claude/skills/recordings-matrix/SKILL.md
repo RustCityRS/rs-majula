@@ -42,6 +42,7 @@ Windows' built-in one).
    - Kinds: chatnpc, chatplayer, mesbox, objbox, menu, hint, game.
    - Use `PLAYER` as the player's speaker.
    - For a generated spec: `$PY $S/spec_canon.py docs/spec/647/quests/<quest>.toml > <work>/canon.tsv`.
+   - `docs/spec` is a clone of RustCityRS/rs-majula-spec (see the feature-spec skill); commit spec and `recordings/matches` changes there, not in rs-majula.
 8. **Run `bash $S/matrix.sh <work>`.** It cuts the dialogue states, OCRs them, matches them to the
    canon, and writes `out/matrix.md`, `out/edges.md` and `STATES.md`.
 9. **Read the leftovers by eye.**
