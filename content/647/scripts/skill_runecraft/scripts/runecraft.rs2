@@ -11,6 +11,7 @@ p_telejump(map_findsquare(db_getfield($data, runecraft_table:exit_coord, random(
 [oplocu,_rc_altar]
 switch_obj(last_useitem) {
     case blankrune : @runecraft_runes;
+    case tiara : @runecraft_bind_tiara;
     case default : ~displaymessage(^dm_default);
 }
 
@@ -176,3 +177,87 @@ if ($delta_x < 0 & $delta_z > 0) {
 db_find(runecraft_table:type, $rune_type);
 def_dbrow $data = db_findnext;
 return ($data);
+
+// 2011's tiaras. A tiara used on an altar with the altar's talisman held binds
+// the two (wiki "Tiara" rev 557884, "Air altar" rev 518360), for the xp each
+// tiara's page gives, kept in tenths on its runecraft_table row. Worn, the
+// tiara lets the player left-click the altar's ruins to get in ("Runecrafting
+// altar" rev 551444: "If they are wearing an enchanted tiara ... all they have
+// to do is click on the ruins").
+[label,runecraft_bind_tiara]
+def_dbrow $data = ~get_runecraft_data(loc_param(rune_type));
+if ($data = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_obj $talisman = db_getfield($data, runecraft_table:talisman, 0);
+if (inv_total(inv, $talisman) < 1) {
+    mes("You don't have a talisman to bind."); // Void's, unconfirmed
+    return;
+}
+inv_del(inv, tiara, 1);
+inv_del(inv, $talisman, 1);
+inv_add(inv, db_getfield($data, runecraft_table:tiara, 0), 1);
+// Void's, unconfirmed: binding a tiara looks and sounds like binding runes.
+anim(human_runecraft, 0);
+spotanim_pl(runecrafting, 96, 0);
+sound_synth(bind_runes, 1, 0);
+~givexp(runecraft, db_getfield($data, runecraft_table:tiara_experience, 0));
+
+// Enter, with the ruins' tiara worn. 647 shows Enter only then (its ruins are
+// multilocs on rc_no_tally_required_*); 742's ruins always show it, and no
+// source says what a player without the tiara gets there.
+[oploc1,_rc_ruins]
+def_dbrow $data = ~get_runecraft_data(loc_param(rune_type));
+if ($data = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_namedobj $tiara = db_getfield($data, runecraft_table:tiara, 0);
+if (inv_total(worn, $tiara) < 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (db_getfield($data, runecraft_table:members, 0) = ^true) {
+    if (map_members = ^false) {
+        mes(^mes_members_do_that); // guess
+        return;
+    }
+}
+sound_synth(teleport_all, 1, 0);
+// The talisman's line (teleport_to_ruins), without holding one out.
+mes("You feel a powerful force take hold of you...");
+p_delay(1);
+p_telejump(map_findsquare(db_getfield($data, runecraft_table:enter_coord, random(db_getfieldcount($data, runecraft_table:enter_coord)))));
+
+// The worn tiara's ruins show Enter (647's multilocs); the others don't.
+// $leaving is a hat on its way off, still in the worn inv or not.
+[proc,rc_tiara_ruins](obj $leaving)
+def_obj $hat = inv_getobj(worn, ^wearpos_hat);
+if ($hat = $leaving) {
+    $hat = null;
+}
+%rc_no_tally_required_air = 0;
+%rc_no_tally_required_mind = 0;
+%rc_no_tally_required_water = 0;
+%rc_no_tally_required_earth = 0;
+%rc_no_tally_required_fire = 0;
+%rc_no_tally_required_body = 0;
+%rc_no_tally_required_cosmic = 0;
+%rc_no_tally_required_chaos = 0;
+%rc_no_tally_required_nature = 0;
+%rc_no_tally_required_law = 0;
+%rc_no_tally_required_death = 0;
+switch_obj ($hat) {
+    case tiara_air : %rc_no_tally_required_air = 1;
+    case tiara_mind : %rc_no_tally_required_mind = 1;
+    case tiara_water : %rc_no_tally_required_water = 1;
+    case tiara_earth : %rc_no_tally_required_earth = 1;
+    case tiara_fire : %rc_no_tally_required_fire = 1;
+    case tiara_body : %rc_no_tally_required_body = 1;
+    case tiara_cosmic : %rc_no_tally_required_cosmic = 1;
+    case tiara_chaos : %rc_no_tally_required_chaos = 1;
+    case tiara_nature : %rc_no_tally_required_nature = 1;
+    case tiara_law : %rc_no_tally_required_law = 1;
+    case tiara_death : %rc_no_tally_required_death = 1;
+}

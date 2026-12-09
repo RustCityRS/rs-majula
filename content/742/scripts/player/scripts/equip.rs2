@@ -137,6 +137,9 @@ if (p_finduid(uid) = true) {
     // }
 
     ~update_all($previous)
+    if (oc_wearpos($obj) = ^wearpos_hat) {
+        ~rc_tiara_ruins(null);
+    }
     // Unstable Foundations' "Equip Yourself" (quest_unstable/uf_gear.rs2).
     if (%tutorial >= 20 & %tutorial <= 30) {
         ~uf_gear_worn($obj);
@@ -201,6 +204,9 @@ if (oc_param($obj, specwep) = ^true) {
 // if($obj = mm_sigil) {
 //     cleartimer(teleport_mm_sigil);
 // }
+if (oc_wearpos($obj) = ^wearpos_hat) {
+    ~rc_tiara_ruins($obj);
+}
 if($update_all = ^true) ~update_all($obj);
 // if ($obj = castlewars_saradomin_banner | $obj = castlewars_zamorak_banner) {
 //     ~castlewars_flag_drop(inv, $obj);
