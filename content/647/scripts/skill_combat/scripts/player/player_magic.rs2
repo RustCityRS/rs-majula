@@ -184,7 +184,9 @@ if($weapon ! null & oc_category($weapon) = weapon_staff & db_getfieldcount($spel
 }
 // player spell visual effect
 if (db_getfieldcount($spell_data, magic_spell_table:spotanim_origin) > 0) {
-    spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), 92, 0);
+    if (db_getfield($spell_data, magic_spell_table:spotanim_origin, 0) ! null) {
+        spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), 92, 0);
+    }
 }
 // shoot spell projectile
 %action_delay = add(map_clock, 5);
@@ -243,7 +245,9 @@ if ($maxhit ! null) {
     npc_heropoints($damage_capped);
 }
 // spell visual
-spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+if (db_getfield($spell_data, magic_spell_table:spotanim_target, 0) ! null) {
+    spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+}
 
 
 [proc,pvm_spell_fail](dbrow $spell_data, int $duration)
