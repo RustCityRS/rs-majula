@@ -1,0 +1,64 @@
+// 2011's Grand Exchange Tutor (npc 6521, cache 786), outside the Grand
+// Exchange's south entrance. His lesson, or Brugsen Bursen's, lets the player
+// use the Grand Exchange (wiki "Brugsen Bursen", rev 523773, 2011-05-18:
+// "Players must first talk to him or the Grand Exchange tutor before they
+// are able to use the Grand Exchange."; grand_exchange_clerk.rs2).
+// Sources: recordings S0MnrJ9S0Wk @ 38-52 (2010-01-23), 3jpEBIaiRms @ 95-114
+// (2010-08-16); G8__N9TPVSs @ 218-229 (2009-09-17) and g1estdWyrWU
+// (2009-10-02) show the same lines.
+
+[opnpc1,exchange_tutor]
+if (%exchange_tutorial = 0) {
+    @ge_tutor_first_talk;
+}
+~chatnpc("<p,neutral>How can I help?");
+def_int $option = ~p_choice3("Can you teach me about the Grand Exchange again?", 1, "Where can I find out more info?", 2, "I'm okay thanks.", 3);
+switch_int ($option) {
+    case 1 :
+        ~chatplayer("<p,quiz>Can you teach me about the Grand Exchange again?");
+        ~chatnpc("<p,happy>Of course.");
+        ~ge_tutor_lesson;
+    case 2 :
+        ~chatplayer("<p,quiz>Where can I find out more info?");
+        // Void's, unconfirmed: no recording shows this branch.
+        ~chatnpc("<p,neutral>Go and speak to Brugsen who's standing over there, closer to the building. He'll help you out.");
+    case 3 :
+        ~chatplayer("<p,neutral>I'm okay thanks.");
+        // Void's, unconfirmed: no recording shows this branch.
+        ~chatnpc("<p,neutral>Fair enough.");
+}
+
+[label,ge_tutor_first_talk]
+// The player speaks first, "grand exchange" in lower case (S0MnrJ9S0Wk @
+// 38.6; G8__N9TPVSs @ 218.5).
+~chatplayer("<p,quiz>Can you teach me about the grand exchange?");
+~chatnpc("<p,neutral>I most certainly can, but you'll get more complete and entertaining information if you speak with Brugsen Bursen who is standing to my side.");
+def_int $option = ~p_choice3("I want the basics from you.", 1, "I like entertainment, I shall go speak with Brugsen.", 2, "I'm not interested in either!", 3);
+switch_int ($option) {
+    case 1 :
+        ~chatplayer("<p,neutral>I want the basics from you.");
+        ~chatnpc("<p,happy>Let's begin, then.");
+        ~ge_tutor_lesson;
+    case 2 :
+        // No recording shows what follows: the player says it.
+        ~chatplayer("<p,happy>I like entertainment, I shall go speak with Brugsen.");
+    case 3 :
+        // No recording shows what follows: the player says it.
+        ~chatplayer("<p,neutral>I'm not interested in either!");
+}
+
+// The lesson, the same the first time and again (S0MnrJ9S0Wk @ 46-52;
+// 3jpEBIaiRms @ 102-114). "Step N:" is in the colour of the speaker's name.
+// It ends on its last box, with no menu (3jpEBIaiRms @ 114).
+[proc,ge_tutor_lesson]
+~chatnpc("<p,neutral>The building you see here is the Grand Exchange. You can simply tell us what you want to buy or sell and for how much, and we'll pair you up with another player and make the trade for you!");
+~chatnpc("<p,neutral>Buying and selling is done in a very similar way. Let me describe it in five steps.");
+~chatnpc("<p,neutral><col=800000>Step 1:</col> You decide what to buy or sell and come here with the items to sell or the money to buy with.");
+~chatnpc("<p,neutral><col=800000>Step 2:</col> Speak with one of the clerks, behind the desk in the middle of the building and they will guide you through placing the bid and the finer details of what you are looking for.");
+~chatnpc("<p,neutral><col=800000>Step 3:</col> The clerks will take the items or money off you and look for someone to complete the trade.");
+~chatnpc("<p,neutral><col=800000>Step 4:</col> You then need to wait perhaps a matter of moments or maybe days until someone is looking for what you have offered.");
+~chatnpc("<p,neutral><col=800000>Step 5:</col> When the trade is complete, we will let you know with a message and you can pick up your winnings by talking to the clerks or by visiting any banker in RuneScape.");
+// When 2011 counted the lesson as had is not seen; here, once its five
+// steps are told (as Void's).
+%exchange_tutorial = 1;
+~chatnpc("<p,happy>There's a lot more information about the Grand Exchange, all of which you can find out from Brugsen Bursen, the guy with the megaphone. I would suggest you speak to him to fully get to grips with the Grand Exchange. Good luck!");
