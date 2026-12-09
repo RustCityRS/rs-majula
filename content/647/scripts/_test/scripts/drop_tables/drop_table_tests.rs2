@@ -136,8 +136,9 @@ def_coord $at = npc_coord;
 npc_heropoints(30)
 npc_queue(3, 0, 0)
 test_tick(5)
+// Impious ashes always drop. Plain ashes are a random roll too (2011 Imp wiki: Ashes, Uncommon),
+// so the test does not assert on them.
 assert_true(obj_find($at, impious_ashes))
-assert_false(obj_find($at, ashes))
 
 [label,test_a_drake_drops_bones]
 setup_player("test_player")
