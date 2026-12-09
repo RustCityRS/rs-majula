@@ -59115,6 +59115,11 @@ recol1d=1423
 name=Serum 207 (4)
 cursor1=3,cursor_take
 desc=4 doses serum 207 as described in Herbi Flax's diary.
+category=category_108
+param=next_obj_stage,mort_serum3
+param=next_obj_stage_temple,mort_serum_perm4
+param=dose_count,4
+param=decant_potion_enum,potion_mortserum
 
 // 3409
 [cert_mort_serum4]
@@ -59138,6 +59143,11 @@ recol1d=1423
 name=Serum 207 (3)
 cursor1=3,cursor_take
 desc=3 doses serum 207 as described in Herbi Flax's diary.
+category=category_108
+param=next_obj_stage,mort_serum2
+param=next_obj_stage_temple,mort_serum_perm3
+param=dose_count,3
+param=decant_potion_enum,potion_mortserum
 
 // 3411
 [cert_mort_serum3]
@@ -59161,6 +59171,11 @@ recol1d=1423
 name=Serum 207 (2)
 cursor1=3,cursor_take
 desc=2 doses serum 207 as described in Herbi Flax's diary.
+category=category_108
+param=next_obj_stage,mort_serum1
+param=next_obj_stage_temple,mort_serum_perm2
+param=dose_count,2
+param=decant_potion_enum,potion_mortserum
 
 // 3413
 [cert_mort_serum2]
@@ -59184,6 +59199,11 @@ recol1d=1423
 name=Serum 207 (1)
 cursor1=3,cursor_take
 desc=1 dose serum 207 as described in Herbi Flax's diary.
+category=category_108
+param=next_obj_stage,vial_empty
+param=next_obj_stage_temple,mort_serum_perm1
+param=dose_count,1
+param=decant_potion_enum,potion_mortserum
 
 // 3415
 [cert_mort_serum1]
@@ -59208,6 +59228,10 @@ name=Serum 208 (4)
 param=param_1397,1
 cursor1=3,cursor_take
 desc=4 doses permanent serum 208 as described in Herbi Flax's diary.
+param=next_obj_stage,mort_serum_perm3
+param=dose_count,4
+param=decant_potion_enum,potion_mortserumperm
+category=category_109
 
 // 3417
 [mort_serum_perm3]
@@ -59225,6 +59249,10 @@ name=Serum 208 (3)
 param=param_1397,1
 cursor1=3,cursor_take
 desc=3 doses permanent serum 208 as described in Herbi Flax's diary.
+param=next_obj_stage,mort_serum_perm2
+param=dose_count,3
+param=decant_potion_enum,potion_mortserumperm
+category=category_109
 
 // 3418
 [mort_serum_perm2]
@@ -59242,6 +59270,10 @@ name=Serum 208 (2)
 param=param_1397,1
 cursor1=3,cursor_take
 desc=2 doses permanent serum 208 as described in Herbi Flax's diary.
+param=next_obj_stage,mort_serum_perm1
+param=dose_count,2
+param=decant_potion_enum,potion_mortserumperm
+category=category_109
 
 // 3419
 [mort_serum_perm1]
@@ -59259,6 +59291,10 @@ name=Serum 208 (1)
 param=param_1397,1
 cursor1=3,cursor_take
 desc=1 dose permanent serum 208 as described in Herbi Flax's diary.
+param=next_obj_stage,vial_empty
+param=dose_count,1
+param=decant_potion_enum,potion_mortserumperm
+category=category_109
 
 // 3420
 [limestonebrick]
@@ -59299,6 +59335,10 @@ name=Olive oil (4)
 certlink=cert_oliveoil4
 cursor1=3,cursor_take
 desc=4 doses of olive oil.
+category=category_110
+param=next_obj_stage,sacred_oil4
+param=dose_count,4
+param=decant_potion_enum,potion_oliveoil
 
 // 3423
 [cert_oliveoil4]
@@ -59322,6 +59362,10 @@ name=Olive oil (3)
 certlink=cert_oliveoil3
 cursor1=3,cursor_take
 desc=3 doses of olive oil.
+category=category_110
+param=next_obj_stage,sacred_oil3
+param=dose_count,3
+param=decant_potion_enum,potion_oliveoil
 
 // 3425
 [cert_oliveoil3]
@@ -59345,6 +59389,10 @@ name=Olive oil (2)
 certlink=cert_oliveoil2
 cursor1=3,cursor_take
 desc=2 doses of olive oil.
+category=category_110
+param=next_obj_stage,sacred_oil2
+param=dose_count,2
+param=decant_potion_enum,potion_oliveoil
 
 // 3427
 [cert_oliveoil2]
@@ -59368,6 +59416,10 @@ name=Olive oil (1)
 certlink=cert_oliveoil1
 cursor1=3,cursor_take
 desc=1 dose of olive oil.
+category=category_110
+param=next_obj_stage,sacred_oil1
+param=dose_count,1
+param=decant_potion_enum,potion_oliveoil
 
 // 3429
 [cert_oliveoil1]
@@ -242603,6 +242655,14 @@ name=Random event gift
 param=param_59,1
 icursor1=1,cursor_open
 cursor1=3,cursor_take
+// 2011's Random event gift (2011 wiki, Random event gift, revid 549060, 20
+// April 2011): examine "Open the box and choose a gift.", not tradeable,
+// weight 2; a newly gotten one cannot be banked ("A magical force prevents
+// you from banking this item.").
+desc=Open the box and choose a gift.
+tradeable=no
+weight=2kg
+param=unbankable,^true
 
 // 14665
 [donut]
@@ -339650,6 +339710,7 @@ recolhsl1d=9790
 name=Impious ashes
 certlink=cert_impious_ashes
 cursor1=3,cursor_take
+param=bone_exp,40
 
 // 20265
 [cert_impious_ashes]
@@ -339671,6 +339732,7 @@ recolhsl1d=13610
 name=Accursed ashes
 certlink=cert_accursed_ashes
 cursor1=3,cursor_take
+param=bone_exp,125
 
 // 20267
 [cert_accursed_ashes]
@@ -339693,6 +339755,7 @@ recolhsl1d=1541
 name=Infernal ashes
 certlink=cert_infernal_ashes
 cursor1=3,cursor_take
+param=bone_exp,625
 
 // 20269
 [cert_infernal_ashes]

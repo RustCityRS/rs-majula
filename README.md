@@ -572,20 +572,22 @@ before `migrate`).
 
 **The world**
 
-| Flag                      | Default                                                   | What it does                                                                                                                                                                                          |
-|---------------------------|-----------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `--node-id <ID>`          | `10`                                                      | The world's node id. 10 is world 1, 11 is world 2, and so on. The ports below are worked out from it.                                                                                                 |
-| `--members <BOOL>`        | `true`                                                    | Members or free-to-play rules. `--members false` runs a free world.                                                                                                                                   |
-| `--client-pathfinder`     | `true`                                                    | Trust the paths the client works out for walking.                                                                                                                                                     |
-| `--pathfinder-threads`    | `1`                                                       | Search threads per world. `1` runs on the engine thread; larger values use a bounded worker pool. Input keeps the final route request per player while processing each click's walk trigger.          |
-| `--tick-offset-ms`        | unset                                                     | Align ticks to an offset from `0` to `599` ms within the tick cycle. Four worlds sharing four cores can use `0`, `150`, `300`, and `450` to spread their CPU work.                                    |
-| `--verify`                | `true`                                                    | Check at startup that the packed cache matches byte for byte.                                                                                                                                         |
-| `--pack-cache <BOOL>`     | `true` in debug, `false` in release                       | Reuse what earlier startups packed from content that hasn't changed since, kept in `data/pack-cache/<rev>`, to speed up development. `--pack-cache false` packs everything.                           |
-| `--no-tui`                | `false`                                                   | Log to stdout instead of showing the dashboard. It does this by itself when stdout isn't a terminal.                                                                                                  |
-| `--auto-register <BOOL>`  | `true` in debug, `false` in release                       | Create an account the first time an unknown name logs in (debug builds also make it staff level 3). In release, players register on the website.                                                      |
-| `--auto-migrate <BOOL>`   | `true` in debug, `false` in release                       | Apply database changes at startup. When off, the server only checks the schema and keeps logins offline until `rs-server migrate` has run.                                                            |
-| `--replay-days <DAYS>`    | `7` (`RS_REPLAY_DAYS`)                                    | Days to keep session recordings. `0` records nothing.                                                                                                                                                 |
-| `--block-multilog <BOOL>` | `false` in debug, `true` in release (`RS_BLOCK_MULTILOG`) | Refuse a login ("Login limit exceeded") while another account is online, on any world, from the same browser. The web client keeps an id per browser, as the Java client does per computer.            |
+| Flag                           | Default                                                    | What it does                                                                                                                                                                                          |
+|--------------------------------|------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--node-id <ID>`               | `10`                                                       | The world's node id. 10 is world 1, 11 is world 2, and so on. The ports below are worked out from it.                                                                                                 |
+| `--members <BOOL>`             | `true`                                                     | Members or free-to-play rules. `--members false` runs a free world.                                                                                                                                   |
+| `--client-pathfinder`          | `true`                                                     | Trust the paths the client works out for walking.                                                                                                                                                     |
+| `--pathfinder-threads`         | `1`                                                        | Search threads per world. `1` runs on the engine thread; larger values use a bounded worker pool. Input keeps the final route request per player while processing each click's walk trigger.          |
+| `--tick-offset-ms`             | unset                                                      | Align ticks to an offset from `0` to `599` ms within the tick cycle. Four worlds sharing four cores can use `0`, `150`, `300`, and `450` to spread their CPU work.                                    |
+| `--verify`                     | `true`                                                     | Check at startup that the packed cache matches byte for byte.                                                                                                                                         |
+| `--pack-cache <BOOL>`          | `true` in debug, `false` in release                        | Reuse what earlier startups packed from content that hasn't changed since, kept in `data/pack-cache/<rev>`, to speed up development. `--pack-cache false` packs everything.                           |
+| `--no-tui`                     | `false`                                                    | Log to stdout instead of showing the dashboard. It does this by itself when stdout isn't a terminal.                                                                                                  |
+| `--auto-register <BOOL>`       | `true` in debug, `false` in release                        | Create an account the first time an unknown name logs in (debug builds also make it staff level 3). In release, players register on the website.                                                      |
+| `--auto-migrate <BOOL>`        | `true` in debug, `false` in release                        | Apply database changes at startup. When off, the server only checks the schema and keeps logins offline until `rs-server migrate` has run.                                                            |
+| `--replay-days <DAYS>`         | `7` (`RS_REPLAY_DAYS`)                                     | Days to keep session recordings. `0` records nothing.                                                                                                                                                 |
+| `--block-multilog <BOOL>`      | `false` in debug, `true` in release (`RS_BLOCK_MULTILOG`)  | Refuse a login ("Login limit exceeded") while another account is online, on any world, from the same browser. The web client keeps an id per browser, as the Java client does per computer.           |
+| `--max-playing-per-ip <N>`     | `2` in debug, `1` in release (`RS_MAX_PLAYING_PER_IP`)     | Accounts one address may have playing at once, across all worlds and lobbies ("Login limit exceeded" past it). `1` to `255`; give every world and lobby the same number.                              |
+| `--max-connections-per-ip <N>` | twice `--max-playing-per-ip` (`RS_MAX_CONNECTIONS_PER_IP`) | Game connections (lobby ones too) one address may hold at once on this server. `1` to `8192`. A bad value of either stops the server at startup with an error.                                        |
 
 **Network**
 
@@ -704,10 +706,12 @@ node, and the nodes join into one cluster for cross-world social features.
    build, so old worlds keep running during a rollout, as long as each migration is backward
    compatible.
 
-4. **Patch every release you deploy.** The repo's `.keys/classic/private.pem` is public. Copy
+4. **Patch every release you deploy.** The repo's `.keys/classic/private.pem` and
+   `.keys/js5/private.pem` (647 and 742) are public. Copy
    `deploy/web/patch.py` to the server, and in each unpacked release, before starting the world, run
    `python3 /path/to/patch.py` (it needs `openssl`).
-    - It writes a new key and patches `public/<rev>/client.js` to match. Run it on the server
+    - It writes a new key (the one that revision's server reads) and patches
+      `public/<rev>/client.js` to match. Run it on the server
       only, and never commit or upload the key. The Java client keeps the old key, so it can't
       log in afterwards.
 
