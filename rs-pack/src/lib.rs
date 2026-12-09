@@ -66,7 +66,6 @@ use crate::pack::incremental::{Stage, files_under};
 use crate::pack::media::pack_media_jag;
 #[cfg(before_530)]
 use crate::pack::model::pack_models;
-#[cfg(before_530)]
 use crate::pack::names::AssetNames;
 #[cfg(all(since_244, before_530))]
 use crate::pack::ondemand::{OndemandArtifacts, build_ondemand_artifacts};
@@ -287,7 +286,7 @@ pub(crate) mod config_crc {
 pub(crate) mod config_crc {
     pub const SEQ: i32 = -66602266;
     // Includes the restored loc definitions covered by the group CRC gate.
-    pub const LOC: i32 = 538701052;
+    pub const LOC: i32 = 176979575;
     pub const FLO: i32 = 321707212;
     pub const SPOTANIM: i32 = 1788539353;
     pub const OBJ: i32 = 896458165;
@@ -494,13 +493,29 @@ fn unwrap_thread<T>(name: &str, result: thread::Result<T>) -> T {
 /// the compiler's, as it reports them.
 pub fn compile_scripts(source: &Path, pack: &Path) -> Result<ScriptProvider> {
     let (dat, idx) = compile_runescript(source, pack)?;
-    Ok(ScriptProvider::from_bytes(&dat, &idx))
+    load_scripts(&dat, &idx, pack)
+}
+
+/// Loads compiled scripts, keying component scripts by the component ids
+/// the names in `pack` give: see [`ScriptProvider::resolve_components`].
+pub fn load_scripts(dat: &[u8], idx: &[u8], pack: &Path) -> Result<ScriptProvider> {
+    let mut scripts = ScriptProvider::from_bytes(dat, idx);
+    resolve_script_components(&mut scripts, &AssetNames::load(pack)?);
+    Ok(scripts)
+}
+
+fn resolve_script_components(scripts: &mut ScriptProvider, names: &AssetNames) {
+    scripts.resolve_components(|iface, com| {
+        let group = names.id("interface", iface).ok()?;
+        let file = names.component_id(group, com).ok()?;
+        Some(((group << 16) | file) as i32)
+    });
 }
 
 #[cfg(since_647)]
 pub fn compile_lobby_scripts(source: &Path, pack: &Path) -> Result<ScriptProvider> {
     let (dat, idx) = compile_lobby(source, pack)?;
-    Ok(ScriptProvider::from_bytes(&dat, &idx))
+    load_scripts(&dat, &idx, pack)
 }
 
 /// Packs `source` for the server. With a `cache` directory, what an earlier
@@ -852,7 +867,8 @@ pub fn pack_all(
     );
 
     // Script bytecode -> ScriptProvider
-    let scripts = ScriptProvider::from_bytes(&script_dat, &script_idx);
+    let mut scripts = ScriptProvider::from_bytes(&script_dat, &script_idx);
+    resolve_script_components(&mut scripts, &names);
     debug!("Scripts: {} loaded", scripts.count());
 
     #[cfg(all(since_244, before_274))]

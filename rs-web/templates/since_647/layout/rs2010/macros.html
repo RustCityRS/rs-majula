@@ -1,0 +1,256 @@
+{#- The May 2011 "rs2010" page (services.runescape.com/m=hiscore/hiscores.ws,
+    Wayback 20110524194344): the short header with the logo, Play Now and the
+    search box, the menu bar, the parchment page with its heading, and the
+    "Explore RuneScape.com" footer. The hiscores moved to this look on
+    12 April 2011; the other services kept the older one (layout/rs2011).
+
+    Links go where this site keeps each 2011 page: www pages at the archived
+    site's own paths, services and secure pages under /services/ and
+    /secure/. Left out: the advert in the header (an iframe to m=advert) and
+    Google Analytics.
+
+    `css` are the page's own stylesheets after the shared ones, `scripts` its
+    own scripts, `heading` the page heading, `user` the logged-in player's
+    name if the page knows it (the menu then ends with "Log Out"). -#}
+{% macro page(heading, css=[], scripts=[], user=none, robots="nofollow", inline_style="", inline_script="") -%}
+<!DOCTYPE html>
+<head>
+<link href="/css/rs2010/global-9.css" rel="stylesheet">
+<link href="/css/rs2010/oldmenu-9.css" rel="stylesheet">
+<script type="text/javascript" src="/jagex.com/js/jquery/jquery_1_4_2.js"></script>
+<script type="text/javascript" src="/jagex.com/js/jquery/jquery_placeholder_1_1.js"></script>
+<script src="/css/rs2010/globaljs-1.js"></script>
+<title>RuneScape - MMORPG - The No.1 Free Online Multiplayer Game</title>
+<meta name="keywords" content="MMORPG, free RPG games online, online multiplayer, role-playing, massively multiplayer games, mmo, RuneScape, Jagex, java">
+<meta name="description" content="Play RuneScape for free, and join a global community of millions as you complete quests and win enormous treasures in a 3D world full of magic and monsters.">
+<link rel="icon" type="image/vnd.microsoft.icon" href="/favicon.ico">
+<link rel="SHORTCUT ICON" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/img/mobile.png">
+{%- if robots %}
+<meta name="robots" content="{{ robots }}">
+{%- endif %}
+{%- for sheet in css %}
+<link href="/css/rs2010/{{ sheet }}.css" rel="stylesheet">
+{%- endfor %}
+{%- if inline_style %}
+<style type="text/css">
+{{ inline_style }}
+</style>
+{%- endif %}
+{%- if inline_script %}
+<script type="text/javascript">//<![CDATA[
+{{ inline_script }}
+ //]]></script>
+{%- endif %}
+</head>
+
+<body class="BgBody">
+
+<div class="BgHead1 BgHead1Short">
+<div class="BgHead2 BgHead2Short">
+<div class="BgFoot">
+<div class="BgWidth">
+<a name="top"></a>
+
+<div id="HeadAdvertShort">
+</div>
+
+<header><div id="HeaderShort">
+<div id="Runescape_logo"><a href="/title.html">
+<img class="" alt="RuneScape - The World's Most Popular Free MMORPG" title="RuneScape - The World's Most Popular Free MMORPG" src="/img/global/runescape_logo.png" /></a></div>
+<a id="PlaynowShort" class="HoverImg" href="/game.html"><img src="/img/global/play_short.jpg" alt="Play Now"></a>
+<form id="HeaderSearchShort" action="/kbase/search.html" method="get">
+<input type="text" name="search_query" placeholder="Search...">
+<div class="HoverImg"><button type="submit" name="kbsearch_button"><img src="/img/main/home2010/headerSearchButton.jpg" alt="Search"></button></div>
+</form>
+</div></header>
+<nav>
+<div id="menubox">
+<ul id="menus">
+<li class="top"><a href="/title.html" id="home" class="tl"><span class="ts">Home</span></a></li>
+<li class="top"><a id="play" class="tl" href="/game.html"><span class="ts">Play Now</span><!--[if gt IE 6]><!--></a><!--<![endif]-->
+<!--[if lte IE 6]><table><tr><td><![endif]-->
+<ul>
+<li><a href="/game-autocreate-true.html" id="menuPlay1" class="fly"><span>New Users</span></a></li>
+<li><a href="/game.html" id="playExisting" class="fly"><span>Existing Users</span></a></li>
+<li><a href="/options.html" class="fly"><span>Java Options</span></a></li>
+</ul>
+<!--[if lte IE 6]></td></tr></table></a><![endif]-->
+</li>
+<li class="top"><a id="account" class="tl" href="/account_management.html"><span class="ts">Account</span><!--[if gt IE 6]><!--></a><!--<![endif]-->
+<!--[if lte IE 6]><table><tr><td><![endif]-->
+<ul>
+<li><a href="/members/members.html" class="fly"><span>Upgrade Your Account</span></a></li>
+<li><a href="/game-autocreate-true.html" id="menuPlay2" class="fly"><span>Create New Account</span></a></li>
+<li><a href="/account_management.html" class="fly"><span>Account Management</span></a></li>
+</ul>
+<!--[if lte IE 6]></td></tr></table></a><![endif]-->
+</li>
+<li class="top"><a id="guide" class="tl" href="/kbase/guid/manual.html"><span class="ts">Game Guide</span><!--[if gt IE 6]><!--></a><!--<![endif]-->
+<!--[if lte IE 6]><table><tr><td><![endif]-->
+<ul>
+<li><a href="/kbase/guid/manual.html" class="fly"><span>Manual</span></a></li>
+<li><a href="/services/m=questhelp/index.ws" class="fly"><span>QuestHelp</span></a></li>
+<li><a href="/services/m=itemdb_rs/frontpage.ws" class="fly" ><span>Grand Exchange</span></a></li>
+<li><a href="/kbase/guid/rules_of_conduct.html" class="fly"><span>Rules</span></a></li>
+<li><a href="/kbase/guid/lore.html" class="fly"><span>Lores</span></a></li>
+<li><a href="/splash.html" class="fly"><span>What is RuneScape?</span></a></li>
+</ul>
+<!--[if lte IE 6]></td></tr></table></a><![endif]-->
+</li>
+<li class="top"><a id="community" class="tl" href="/services/m=forum/forums.ws"><span class="ts">Community</span><!--[if gt IE 6]><!--></a><!--<![endif]-->
+<!--[if lte IE 6]><table><tr><td><![endif]-->
+<ul>
+<li><a href="/services/m=forum/forums.ws" class="fly"><span>Forums</span></a></li>
+<li><a href="/services/m=clan-home/" class="fly"><span>Clans</span></a></li>
+<li><a href="/services/m=hiscore/hiscores.ws" class="fly"><span>Hiscores</span></a></li>
+<li><a href="/kbase/guid/Player_Submissions.html" class="fly"><span>Player Submissions</span></a></li>
+<li><a href="/services/m=adventurers-log/display_player_profile.ws" class="fly"><span>Adventurer's Log</span></a></li>
+<li><a href="/kbase/guid/Downloads_and_Wallpapers.html" class="fly"><span>Downloads &amp; Wallpapers</span></a></li>
+</ul>
+<!--[if lte IE 6]></td></tr></table></a><![endif]-->
+</li>
+<li class="top"><a id="help" class="tl" href="/kbase/guid/Customer_Support.html"><span class="ts">Help</span><!--[if gt IE 6]><!--></a><!--<![endif]-->
+<!--[if lte IE 6]><table><tr><td><![endif]-->
+<ul>
+<li><a href="/kbase/guid/Customer_Support.html" class="fly"><span>Customer Support</span></a></li>
+<li><a href="/redirect.ws?mod=www&amp;dest=loginapplet/loginapplet.ws?mod=accountappeal&amp;dest=beginappeal.ws" class="fly"><span>Recover an Account</span></a></li>
+<li><a href="/redirect.ws?mod=offence-appeal&amp;dest=index.ws" class="fly"><span>Appeal Bans &amp; Mutes</span></a></li>
+<li><a href="/services/m=bugtracker_v4/" class="fly"><span>Submit a Bug Report</span></a></li>
+<li><a href="/parents.html" class="fly"><span>Parents' Guide</span></a></li>
+</ul>
+<!--[if lte IE 6]></td></tr></table></a><![endif]-->
+</li>
+{%- if user %}
+<li class="top"><a href="/secure/m=weblogin/logout.ws" id="login" class="tl"><span class="ts">Log Out</span></a></li>
+{%- else %}
+<li class="top"><a href="/secure/m=weblogin/loginform.ws?mod=www&amp;ssl=0&amp;dest=" id="login" class="tl"><span class="ts">Log In</span></a></li>
+{%- endif %}
+</ul>
+<br class="clear" />
+</div>
+</nav>
+<div class="PageBody1"><div class="PageBody2"><div class="PageFoot"><div class="PageHead">
+
+<h3 class="PageHeading ">{{ heading }}</h3>
+{{ caller() }}
+<p id="PageFooter">
+<a href="/kbase/guid/jagex.html">About Us</a> |
+<a href="/privacy/privacy.html">Privacy Policy</a> |
+<a href="/terms/terms.html">Terms &amp; Conditions</a> |
+<a href="/kbase/guid/Customer_Support.html">Customer Support</a>
+<br>
+<a href="#top">^ top of page ^</a>
+</p>
+</div></div></div></div>
+
+<div id="Footer"><footer>
+<div id="Explore">
+<h2 class="Olde">Explore RuneScape.com</h2>
+<form id="FooterSearch" action="/kbase/search.html" method="get">
+<input type="text" id="footer_search_query" name="search_query" placeholder="Search...">
+<div class="HoverImg"><button type="submit" name="kbsearch_button"><img src="/img/global/FooterSearchButton.jpg" alt="Search"></button></div>
+</form>
+<div id="Lang">
+<a href="/title-set_lang-0.html"><img alt="English" title="English" src="/img/main/layout/en.gif" /></a>
+<a href="/l=1/title-set_lang-1.html"><img alt="Deutsch" title="Deutsch" src="/img/main/layout/de.gif" /></a>
+<a href="/l=2/title-set_lang-2.html"><img alt="Fran&ccedil;ais" title="Fran&ccedil;ais" src="/img/main/layout/fr.gif" /></a>
+<a href="/l=3/title-set_lang-3.html"><img alt="Portugu&ecirc;s (BR)" title="Portugu&ecirc;s (BR)" src="/img/main/layout/br.gif" /></a>
+</div>
+</div>
+<div id="FooterNav"><nav>
+<div class="FooterNavLeft">
+<h2 class="Olde">What's New?</h2>
+<a href="/news">Recent News</a>,
+<a href="/news?cat=1">Game News</a>,
+<a href="/services/m=devblog/index.html">Developer Blogs</a>,
+<a href="/news?cat=6">Behind the Scenes</a>,
+<a href="/services/m=news/latest_news.rss">RSS Feed</a>
+</div>
+<div>
+<h2 class="Olde">Clans &amp; Community</h2>
+<a href="/services/m=clan-home/">Clans</a>,
+<a href="/services/m=clan-hiscores/">Clan Hiscores</a>,
+<a href="/kbase/guid/clan_intro.html">Clan Info</a>,
+<a href="/services/m=hiscore/hiscores.ws">Hiscores</a>,
+<a href="/kbase/guid/fansites.html">Fansites</a>,
+<a href="/services/m=adventurers-log/">Adventurer's Log</a>
+<a href="/kbase/guid/gallery.html">Players' Gallery</a>,
+<a href="/kbase/guid/postbag.html">Postbag from the Hedge</a>
+</div>
+<div>
+<h2 class="Olde">Game Help</h2>
+<a href="/kbase/guid/manual.html">Game Manual</a>,
+<a href="/services/m=questhelp/index.ws">QuestHelp</a>,
+<a href="/services/m=itemdb_rs/frontpage.ws">Grand Exchange</a>,
+<a href="/kbase/guid/area_guides.html">Area Guides</a>,
+<a href="/kbase/guid/skills.html">Skill Guides</a>,
+<a href="/kbase/guid/quests0.html">Quest Guides</a>,
+<a href="/kbase/guid/about_runescape.html">What is RuneScape?</a>,
+<a href="/kbase/search.html">Search Game Manual</a>
+</div>
+<div>
+<h2 class="Olde">Hiscores</h2>
+<a href="/services/m=hiscore/overall.ws?category_type=0">Skills</a>,
+<a href="/services/m=hiscore/overall.ws?table=25&amp;category_type=0">Dungeoneering</a>,
+<a href="/services/m=hiscore/overall.ws?table=21&amp;category_type=0">RuneCrafting</a>,
+<a href="/services/m=hiscore/overall.ws?table=19&amp;category_type=0">Slayer</a>,
+<a href="/services/m=hiscore/overall.ws?table=24&amp;category_type=0">Summoning</a>,
+<a href="/services/m=hiscore/overall.ws?table=6&amp;category_type=0">Prayer</a>,
+<a href="/services/m=hiscore/overall.ws?table=0&amp;category_type=1">Duel Tournament</a>,
+<a href="/services/m=hiscore/overall.ws?table=10&amp;category_type=1">Conquest</a>,
+<a href="/services/m=hiscore/overall.ws?table=9&amp;category_type=1">Castle Wars</a>,
+<a href="/services/m=hiscore/overall.ws?table=1&amp;category_type=1">Bounty Hunters</a>,
+</div>
+<div class="FooterNavLeft">
+<h2 class="Olde">My Account</h2>
+<a href="/game.html" id="FooterPlay">Play RuneScape MMO</a>,
+<a href="/services/m=toolbar/download.ws">RuneScape Game Bar</a>,
+<a href="/game-autocreate-true.html" id="footerPlay">Create Account</a>,
+<a href="/members/members.html">Upgrading My Account</a>,
+<a href="/account_management.html">Account Management</a>
+</div>
+<div>
+<h2 class="Olde">Help</h2>
+<a href="/kbase/guid/Customer_Support.html">Customer support</a>,
+<a href="/redirect.ws?mod=www&amp;dest=loginapplet/loginapplet.ws?mod=accountappeal&amp;dest=beginappeal.ws">Recover an Account</a>,
+<a href="/redirect.ws?mod=offence-appeal&amp;dest=index.ws">Appeal Centre</a>,
+<a href="/redirect.ws?mod=offence-appeal&amp;dest=index.ws">Locked Accounts</a>,
+<a href="/services/m=bugtracker_v4/">Bug Reports</a>,
+<a href="/parents.html">Parents&#146; Guide</a>,
+<a href="/options.html">Java Options</a>,
+<a href="/kbase/guid/manual.html">Game Help</a>
+</div>
+<div>
+<h2 class="Olde">Forums</h2>
+<a href="/services/m=forum/forums.ws?14,15">General</a>,
+<a href="/services/m=forum/forums.ws?15,16">Recent Updates</a>,
+<a href="/services/m=forum/forums.ws?16,17">Future Updates</a>,
+<a href="/services/m=forum/forums.ws?135,136">Clan Discussion</a>,
+<a href="/services/m=forum/forums.ws?42,43">Events</a>,
+<a href="/services/m=forum/forums.ws?75,76">Distractions and Diversions</a>,
+<a href="/services/m=forum/forums.ws?250,251">Account Help</a>,
+<a href="/services/m=forum/forums.ws?154,155">Skills</a>,
+<a href="/services/m=forum/forums.ws?20,21">Quests</a>
+</div>
+<div>
+<h2 class="Olde">More...</h2>
+<a href="/kbase/guid/Downloads_and_Wallpapers.html">Wallpapers</a>,
+<a href="/kbase/guid/lore.html">Lores and Histories</a>,
+<a href="/kbase/guid/Downloads_and_Wallpapers.html">Downloads</a>,
+<a href="/jagex.com/index.html" target="_blank">Jagex Store</a>
+</div>
+</nav></div>
+<p id="FooterLegal">
+This website and its contents are copyright &copy; 1999 - 2011 Jagex Ltd<br>
+Use of this website is subject to our <a href="/terms/terms.html">Terms &amp; Conditions</a> and <a href="/privacy/privacy.html">Privacy Policy</a>.<br>
+Majula is a fan-made recreation of RuneScape as it was in {{ game_year }}, not endorsed by or connected with Jagex.
+<a id="FooterLogo" href="/jagex.com/index.html"><img src="/img/global/footerLogo.jpg" alt="Jagex Games Studio"></a>
+</p>
+</footer></div>
+</div>
+</div>
+</div>
+</div>
+</body>
+{%- endmacro %}
