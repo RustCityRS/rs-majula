@@ -21314,6 +21314,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=It's closed.
+// 289's category and other form, which its script opens it by.
+category=double_door_open_and_close_left
+param=next_loc_stage,lathastraining_gatelopen
 
 // 2040
 [lathastraining_gatelopen]
@@ -21329,6 +21332,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=It's closed.
+// 289's category and other form, which its script opens it by.
+category=double_door_open_and_close_right
+param=next_loc_stage,lathastraining_gateropen
 
 // 2042
 [lathastraining_gateropen]
@@ -21388,6 +21394,9 @@ model=1,model_25029
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+op2=hidden
+// 289's category, which Varrock's south-east gate's script finds it by.
+category=varrock_gate
 
 // 2051
 [guidorgaterclosed]
@@ -21398,6 +21407,8 @@ model=1,model_25030
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+// 289's category, which Varrock's south-east gate's script finds it by.
+category=varrock_gate
 
 // 2052
 [guidorgatelopen]
@@ -21467,6 +21478,9 @@ name=Cupboard
 cursor1=1,cursor_open
 occlude=yes
 desc=It's closed.
+// 289's category and other form, which its script opens it by.
+category=cupboard_closed
+param=cupboard_other,jericoscupboardopen
 
 // 2057
 [jericoscupboardopen]
@@ -21486,6 +21500,9 @@ name=Cupboard
 cursor1=1,cursor_search
 occlude=yes
 desc=It's open.
+// 289's category and other form, which its script opens it by.
+category=cupboard_opened
+param=cupboard_other,jericoscupboardshut
 
 // 2058
 [mournerquaters_gatel]
@@ -21505,6 +21522,9 @@ model=1,model_27252
 name=Gate
 cursor1=1,cursor_open
 desc=It's closed.
+// 289's category and other form, which its script opens it by.
+category=double_door_open_and_close_left
+param=next_loc_stage,mournerquaters_gatelopen
 
 // 2059
 [mournerquaters_gatelopen]
@@ -21538,6 +21558,9 @@ model=1,model_27252
 name=Gate
 cursor1=1,cursor_open
 desc=It's closed.
+// 289's category and other form, which its script opens it by.
+category=double_door_open_and_close_right
+param=next_loc_stage,mournerquaters_gateropen
 
 // 2061
 [mournerquaters_gateropen]
@@ -21571,6 +21594,9 @@ name=Box
 cursor1=1,cursor_open
 occlude=yes
 desc=It's closed.
+// 289's category and other form, which its script opens it by.
+category=cupboard_closed
+param=cupboard_other,bionursescupboardopen
 
 // 2063
 [bionursescupboardopen]
@@ -21591,6 +21617,9 @@ name=Box
 cursor1=1,cursor_search
 occlude=yes
 desc=It's open.
+// 289's category and other form, which its script opens it by.
+category=cupboard_opened
+param=cupboard_other,bionursescupboardshut
 
 // 2064
 [mournercrateup]
@@ -27874,6 +27903,9 @@ name=Wardrobe
 cursor1=1,cursor_open
 occlude=yes
 desc=I wonder what's inside?
+// 289's category and other form, which its script opens it by.
+category=cupboard_closed
+param=cupboard_other,alrenascupboardopen
 
 // 2525
 [alrenascupboardopen]
@@ -27897,6 +27929,9 @@ name=Wardrobe
 cursor1=1,cursor_search
 occlude=yes
 desc=It's open.
+// 289's category and other form, which its script opens it by.
+category=cupboard_opened
+param=cupboard_other,alrenascupboardshut
 
 // 2526
 [elenagateshut]
@@ -27915,6 +27950,9 @@ name=Door
 cursor1=1,cursor_open
 occlude=no
 desc=The door of a small prison.
+// 289's category and other form, which its script opens it by.
+category=door_open_and_close
+param=next_loc_stage,elenagateopen
 
 // 2527
 [elenagateopen]
@@ -27931,6 +27969,9 @@ model=1,model_27252
 name=Door
 occlude=no
 desc=The door of a small prison.
+// 289's category and other form, which its script opens it by.
+category=door_open_and_close
+param=next_loc_stage,elenagateshut
 
 // 2528
 [bravekdoorshut]
@@ -27943,6 +27984,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=948
 desc=The door is closed.
+// 289's open form, which the door's script opens it by.
+param=next_loc_stage,bravekdooropen
 
 // 2529
 [bravekdooropen]
@@ -28062,6 +28105,9 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=948
 desc=The door is closed.
+// 289's category and other form, which its script opens it by.
+category=door_open_and_close
+param=next_loc_stage,rehnisondooropen
 
 // 2538
 [rehnisondooropen]
@@ -28080,6 +28126,9 @@ name=Door
 occlude=yes
 unknown170=948
 desc=A door.
+// 289's category and other form, which its script opens it by.
+category=door_open_and_close
+param=next_loc_stage,rehnisondoorshut
 
 // 2539
 [rehnisonstairs]
@@ -28124,6 +28173,8 @@ name=Manhole
 cursor1=1,cursor_open
 occlude=yes
 desc=There's a cover over this manhole.
+// 289's other form, which the manhole's script swaps it by.
+param=next_loc_stage,plaguemanholeopen
 
 // 2544
 [plaguemanholeopen]
@@ -28137,6 +28188,8 @@ name=Manhole
 cursor1=1,cursor_climb_down
 occlude=yes
 desc=How dangerous, someone has left this manhole open.
+// 289's other form, which the manhole's script swaps it by.
+param=next_loc_stage,plaguemanholeclosed
 
 // 2545
 [plaguemanholecover]
@@ -29410,6 +29463,10 @@ unknown170=960
 desc=The entrance to the Heroes' Guild.
 
 // 2625
+// 289's (areas/areas_heroes_guild configs): the guild's double door opens by these.
+category=double_door_open_and_close_left
+param=next_loc_stage,inaccastledoubledoorl
+
 [herodoor_r]
 active=yes
 op1=Open
@@ -29426,6 +29483,10 @@ unknown170=960
 desc=The entrance to the Heroes' Guild.
 
 // 2626
+// 289's (areas/areas_heroes_guild configs): the guild's double door opens by these.
+category=double_door_open_and_close_right
+param=next_loc_stage,inaccastledoubledoorr
+
 [grubordoor]
 active=yes
 op1=Open
@@ -31778,6 +31839,8 @@ model=8,model_1746
 name=Sewer valve
 occlude=yes
 desc=This looks like it can be turned.
+// 289's category, which the valves' script finds them by.
+category=hazeelcult_valve
 
 // 2845
 [sewervalve2]
@@ -31788,6 +31851,8 @@ model=8,model_1746
 name=Sewer valve
 occlude=yes
 desc=This looks like it can be turned.
+// 289's category, which the valves' script finds them by.
+category=hazeelcult_valve
 
 // 2846
 [sewervalve3]
@@ -31798,6 +31863,8 @@ model=8,model_1746
 name=Sewer valve
 occlude=yes
 desc=This looks like it can be turned.
+// 289's category, which the valves' script finds them by.
+category=hazeelcult_valve
 
 // 2847
 [sewervalve4]
@@ -31808,6 +31875,8 @@ model=8,model_1746
 name=Sewer valve
 occlude=yes
 desc=This looks like it can be turned.
+// 289's category, which the valves' script finds them by.
+category=hazeelcult_valve
 
 // 2848
 [sewervalve5]
@@ -31818,6 +31887,8 @@ model=8,model_1746
 name=Sewer valve
 occlude=yes
 desc=This looks like it can be turned.
+// 289's category, which the valves' script finds them by.
+category=hazeelcult_valve
 
 // 2849
 [hazeelsewerraft]
@@ -31849,6 +31920,8 @@ name=Wardrobe
 cursor1=1,cursor_open
 occlude=yes
 desc=It's closed.
+// 289's other form, which the cupboards' script swaps it by.
+param=cupboard_other,hazeelcbopen
 
 // 2851
 [hazeelcbopen]
@@ -31871,6 +31944,8 @@ name=Wardrobe
 cursor1=1,cursor_search
 occlude=yes
 desc=It's open.
+// 289's other form, which the cupboards' script swaps it by.
+param=cupboard_other,hazeelcbshut
 
 // 2852
 [hazeelcultcave]
@@ -38975,6 +39050,8 @@ model=1,model_27408
 name=Gate
 cursor1=1,cursor_open
 desc=A sturdy metal gate.
+// 289's other form, which its script opens it by.
+param=next_loc_stage,inacpip_underground_door
 
 // 3445
 [pip_underground_door2]
@@ -38994,6 +39071,8 @@ model=1,model_27408
 name=Gate
 cursor1=1,cursor_open
 desc=A sturdy metal gate.
+// 289's other form, which its script opens it by.
+param=next_loc_stage,inacpip_underground_door
 
 // 3446
 [inacpip_underground_door]
@@ -39048,6 +39127,9 @@ model=1,model_27408
 name=Cell door
 cursor1=1,cursor_open
 desc=A hastily constructed yet sturdy prison door.
+// 289's category and other form, which its script opens it by.
+category=door_open_and_close
+param=next_loc_stage,inactive_pipprisondoor
 
 // 3464
 [inactive_pipprisondoor]
@@ -39345,6 +39427,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=A wrought iron gate.
+// 289's category and open form (its loc of that id, named inacmetalgateopenl in cache 786), which the gate's script opens it by.
+category=double_door_open_and_close_left
+param=next_loc_stage,inacmetalgateopenl
 
 // 3507
 [mortmyre_metalgateclosed_r]
@@ -39357,6 +39442,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=A wrought iron gate.
+// 289's category and open form (its loc of that id, named inacmetalgateopenr in cache 786), which the gate's script opens it by.
+category=double_door_open_and_close_right
+param=next_loc_stage,inacmetalgateopenr
 
 // 3508
 [log_druidicspirit]
@@ -39370,6 +39458,9 @@ model=8,model_3595
 name=Rotting log
 occlude=yes
 desc=Not sure if i should sit on that.
+// 289's bloomed form and sound, which the bloom spell's script changes it by.
+param=next_loc_stage,log_druidicspirit2
+param=open_sound,bloom_mushroom
 
 // 3509
 [log_druidicspirit2]
@@ -39394,6 +39485,9 @@ model=8,model_3592
 name=Rotting branch
 occlude=yes
 desc=Not sure if that's any use.
+// 289's bloomed form and sound, which the bloom spell's script changes it by.
+param=next_loc_stage,branch_druidicspirit2
+param=open_sound,bloom_branch
 
 // 3511
 [branch_druidicspirit2]
@@ -39413,6 +39507,9 @@ model=8,model_3601
 name=A small bush
 occlude=yes
 desc=It'll probably die soon.
+// 289's bloomed form and sound, which the bloom spell's script changes it by.
+param=next_loc_stage,peartree_druidicspirit2
+param=open_sound,bloom_pears
 
 // 3513
 [peartree_druidicspirit2]
@@ -52233,6 +52330,7 @@ name=Maple tree
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=I bet this makes good syrup!
+op3=hidden
 
 // 4683
 [misc_harp]
@@ -56153,6 +56251,7 @@ recol1s=7296
 recol1d=32665
 model=8,model_1716
 occlude=yes
+op3=hidden
 
 // 5037
 [trollrescue_icy_rock_big]
@@ -57095,6 +57194,7 @@ name=Vines
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=A closed overgrown dungeon entrance
+op3=hidden
 
 // 5104
 [karam_dungeon_vineblocking2]
@@ -57107,6 +57207,7 @@ name=Vines
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=A closed overgrown dungeon entrance
+op3=hidden
 
 // 5105
 [karam_dungeon_vineblocking3]
@@ -57119,6 +57220,7 @@ name=Vines
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=A closed overgrown dungeon entrance
+op3=hidden
 
 // 5106
 [karam_dungeon_vineblocking4]
@@ -57131,6 +57233,7 @@ name=Vines
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=A closed overgrown dungeon entrance
+op3=hidden
 
 // 5107
 [karam_dungeon_vineblocking5]
@@ -57143,6 +57246,7 @@ name=Vines
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=Thick vines blocking your way.
+op3=hidden
 
 // 5108
 [karam_cavewall_vine]
@@ -272750,6 +272854,7 @@ model=8,model_23444
 model=8,model_23448
 name=Range
 occlude=yes
+category=cooking_oven
 
 // 22714
 [dorgesh_cooking_range2]
@@ -272765,6 +272870,7 @@ model=8,model_23445
 model=8,model_23447
 name=Range
 occlude=yes
+category=cooking_oven
 
 // 22715
 [dorgesh_sink]
@@ -364637,6 +364743,9 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=960
 desc=Sturdy looking door.
+// 289's priestperiltempledoorl's category, and cache 786's open form of this door, which the temple doors' script opens it by.
+category=double_door_open_and_close_left
+param=next_loc_stage,inactive_fai_morytania_doorl
 
 // 30708
 [large_door_30708]
@@ -364651,6 +364760,9 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=960
 desc=Sturdy looking door.
+// 289's priestperiltempledoorr's category, and cache 786's open form of this door, which the temple doors' script opens it by.
+category=double_door_open_and_close_right
+param=next_loc_stage,inactive_fai_morytania_door
 
 // 30709
 [inactive_fai_morytania_doorl]

@@ -1260,6 +1260,30 @@ impl Engine {
         let file = load_binary(&save_binary(&profile, self.cache)).ok()?.exit;
         Some((row, file))
     }
+
+    /// Logs player `pid` out as [`logouts`](Engine::logouts) removes a player
+    /// (its modal closed, the `[logout]` trigger run, the save taken, the
+    /// player gone), runs a tick so a region it was alone in goes, and logs
+    /// `username` back in with that save, read back from its `player_saves`
+    /// row and placed as a login from the database is.
+    pub fn harness_relog(&mut self, pid: u16, username: &str) -> Option<HarnessClient> {
+        let uid = self.get_player(pid)?.player.uid;
+        let profile = with_engine(self, |engine| {
+            let active = engine.player_list.players[pid as usize].as_mut()?;
+            let _ = ActivePlayer::close_modal(active, true);
+            if let Some(script) = engine.script_by_key(Trigger::Logout, None, None) {
+                let mut state =
+                    ScriptState::init(script, Some(ScriptSubject::Player(uid)), None, None);
+                state.pointers.add(ScriptPointer::ProtectedActivePlayer);
+                engine.runescript_vm_execute(&mut state);
+            }
+            let profile = engine.profile_of(engine.get_player(pid)?);
+            engine.remove_player(pid);
+            Some(profile)
+        })?;
+        self.cycle();
+        self.harness_login_with(username, Some(profile_from_save(to_save(&profile))))
+    }
 }
 
 /// What a trigger's subject is, which decides how `test_op` resolves it.

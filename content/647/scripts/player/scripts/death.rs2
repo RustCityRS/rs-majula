@@ -5,7 +5,8 @@ p_stopaction;
 if_close;
 anim(human_death, 0);
 p_delay(3);
-%death = ^false;
+// %death stays true until the player has chosen and confirmed on the death
+// screen (@death_respawn): 289 had no screen, so it cleared it here.
 
 [queue,player_death]
 // Retribution goes off as the player dies (skill_prayer/prayer_effects.rs2).
@@ -24,10 +25,40 @@ if (.finduid(%duel2accept) = true & ~.in_duel_arena(.coord) = true) {
 // comma (oldschool), and void-634 and the 2011 wiki (Death, 2011-05-02) have
 // the same.
 mes("Oh dear, you are dead!");
+// 2011's gravestone (gravestone/scripts/gravestone.rs2) appears now, while the screen of what to
+// keep is open: what the respawn drops goes under it.
+~gravestone_death;
 
 ~combat_clearqueue;
 clearqueue(player_death);
 
+// 2011 takes the player to a screen to choose what to keep and where to
+// respawn (wiki, Items Kept on Death, revid 538433: "Upon death, the player
+// will be taken to Limbo, which is simply an interface where they can select
+// their respawn point, and which items they wish to retain"). Confirm closes
+// it, and the close queues the respawn below.
+~deathkeep_select_open;
+// The minimap goes black while the screen is open. 2011-04-21 recording (SWAtOlftPmM, 25-35s):
+// with "Get Ready to Respawn..." open the minimap is all black and the compass shows no map,
+// and (40s) a "Loading - please wait." follows Confirm. cache 786's deathkeep_select_init does
+// not hide it, so this is the server's minimap state 2 (blacked out, MINIMAP_TOGGLE) rather
+// than a move to an empty square: the player stays on the death square, where what the respawn
+// drops must fall, under the gravestone. The respawn below puts the minimap back.
+minimap_toggle(2);
+
+// The screen closed, by Confirm, or by anything that closes a modal (a logout
+// does, and the player is not let go before this has run): the choices stand.
+[if_close,deathkeep_select]
+if (%death = ^true) {
+    queue(death_respawn, 0, 0);
+}
+
+[queue,death_respawn]
+if (%death ! ^true) {
+    return;
+}
+minimap_toggle(0);
+%varplayer_105 = 0;
 def_obj $prev_wep = inv_getobj(worn, ^wearpos_rhand);
 if (findhero = true) {
     ~pvp_death_lose_items;
@@ -39,11 +70,17 @@ if (findhero = true) {
 }
 ~information_signs_new_day;
 %information_signs_deaths = calc(%information_signs_deaths + 1);
+// 2011's respawn points (wiki, Death, revid 527879): Lumbridge or the player's
+// hub by default; Falador, Camelot and Soul Wars once their quests are done.
+// The hubs' squares and those places' have no source in this tree, so every
+// choice respawns where 289 did, Lumbridge.
 p_teleport(map_findsquare(0_50_50_21_18, 0, 2, ^map_findsquare_lineofwalk));
 buildappearance(worn);
 // 289's death.rs2: a player who dies as a monkey (Monkey Madness's greegrees) is themself again.
 p_transmogrify(null);
 ~prayer_deactivate_all;
+// The familiar goes and the special move bar fills (skill_animallore/scripts/lore_familiar.rs2).
+~lore_death;
 ~follower_death;
 anim(null, 0);
 p_stopaction;
@@ -56,97 +93,56 @@ healenergy(10000);
 ~clear_poison;
 ~update_all($prev_wep);
 ~initalltabs;
+%death = ^false;
 // todo: end poison timer ~player_end_poison
 
 [proc,player_death_lose_items]
-if (staffmodlevel > 1 & map_live = true) { return; }
-
-def_boolean $skulled = false;
-if (%pk_skull > 0) { $skulled = true; }
-def_boolean $protecting_item = false;
-if (%prayer8 = ^true) { $protecting_item = true; }
-inv_clear(deathkeep);
-
-def_obj $currentitem;
-
-if($skulled = false) {
-    ~move_priciest_item_on_hero_to_death;
-    ~move_priciest_item_on_hero_to_death;
-    ~move_priciest_item_on_hero_to_death;
-}
-if($protecting_item = true) {
-    ~move_priciest_item_on_hero_to_death;
-}
-
-def_int $i = 0;
-def_int $size = inv_size(inv);
-while ($i < $size) {
-    if (inv_getnum(inv, $i) > 0) {
-        $currentitem = inv_getobj(inv, $i);
-        if (oc_category($currentitem) = armour_godcape) {
-            mes(oc_param($currentitem, lose_cape_message));
-        }
-        if (oc_param($currentitem, destroy_drop) = ^true | oc_param($currentitem, destroy_death) = ^true) {
-            inv_delslot(inv, $i);
-        }
-    }
-    $i = calc($i + 1);
-}
-
-$i = 0;
-$size = inv_size(worn);
-while ($i < $size) {
-    if (inv_getnum(worn, $i) > 0) {
-        $currentitem = inv_getobj(worn, $i);
-        if (oc_category($currentitem) = armour_godcape) {
-            mes(oc_param($currentitem, lose_cape_message));
-        }
-        if (oc_param($currentitem, destroy_drop) = ^true | oc_param($currentitem, destroy_death) = ^true) {
-            inv_delslot(worn, $i);
-        }
-    }
-    $i = calc($i + 1);
-}
-
-inv_dropall(inv, coord, ^lootdrop_duration);
-inv_dropall(worn, coord, ^lootdrop_duration);
+def_int $dropped = ~death_lose_items(false);
 obj_addall(coord, bones, 1, ^lootdrop_duration);
-~moveallinv(deathkeep, inv);
-inv_clear(deathkeep);
+~death_return_kept;
+~gravestone_items($dropped);
 
 [proc,pvp_death_lose_items]
 ~pvp_death_message(.uid);
-if (staffmodlevel > 1 & map_live = true) { return; }
+~death_lose_items(true);
+.obj_add(coord, bones, 1, ^lootdrop_duration);
+~death_return_kept;
 
-def_boolean $skulled = false;
-if (%pk_skull > 0) { $skulled = true; }
-def_boolean $protecting_item = false;
-if (%prayer8 = ^true) { $protecting_item = true; }
+// What is kept goes back to the backpack; the rest is dropped where the player
+// died (289's), as 2011's screen chose: the slots of the death screen
+// (deathkeep.rs2), one of each obj in them, and the objs cache 786 marks as
+// kept automatically, all of them. An obj marked always lost, or one 289
+// destroys, is destroyed. In the Wilderness the dearest objs are kept
+// whatever the player chose and nothing is kept automatically (wiki, Items
+// Kept on Death, revid 538433; the client's "If you die in the Wilderness..."
+// lists its automatic objs as dropped).
+// Returns how many slots it dropped to the ground, for the gravestone (a death that drops
+// nothing leaves none).
+[proc,death_lose_items](boolean $pvp)(int)
+if (staffmodlevel > 1 & map_live = true) { return(0); }
+
 inv_clear(deathkeep);
-
-if($skulled = false) {
-    ~move_priciest_item_on_hero_to_death;
-    ~move_priciest_item_on_hero_to_death;
-    ~move_priciest_item_on_hero_to_death;
-}
-if($protecting_item = true) {
-    ~move_priciest_item_on_hero_to_death;
+def_boolean $wilderness = ~deathkeep_in_wilderness;
+if ($wilderness = true) {
+    ~deathkeep_defaults(true);
 }
 
+// The slots' objs, found before anything moves out of the lists they index.
+def_obj $kept0 = ~death_kept_obj(0, $wilderness);
+def_obj $kept1 = ~death_kept_obj(1, $wilderness);
+def_obj $kept2 = ~death_kept_obj(2, $wilderness);
+def_obj $kept3 = ~death_kept_obj(3, $wilderness);
+~death_keep_one($kept0);
+~death_keep_one($kept1);
+~death_keep_one($kept2);
+~death_keep_one($kept3);
+
+def_int $dropped = 0;
 def_int $i = 0;
 def_int $size = inv_size(inv);
-def_obj $currentitem;
 while ($i < $size) {
     if (inv_getnum(inv, $i) > 0) {
-        $currentitem = inv_getobj(inv, $i);
-        if (oc_param($currentitem, destroy_drop) = ^true | oc_param($currentitem, destroy_death) = ^true) {
-            if (oc_category(inv_getobj(inv, $i)) = armour_godcape) {
-                mes(oc_param(inv_getobj(inv, $i), lose_cape_message));
-            }
-            inv_delslot(inv, $i);
-        }  else {
-            both_dropslot(inv, coord, $i, ^lootdrop_duration);
-        }
+        $dropped = calc($dropped + ~death_lose_slot(inv, $i, $pvp, $wilderness));
     }
     $i = calc($i + 1);
 }
@@ -155,64 +151,77 @@ $i = 0;
 $size = inv_size(worn);
 while ($i < $size) {
     if (inv_getnum(worn, $i) > 0) {
-        $currentitem = inv_getobj(worn, $i);
-        if (oc_param($currentitem, destroy_drop) = ^true | oc_param($currentitem, destroy_death) = ^true) {
-            if (oc_category(inv_getobj(worn, $i)) = armour_godcape) {
-                mes(oc_param(inv_getobj(worn, $i), lose_cape_message));
-            }
-            inv_delslot(worn, $i);
-        }  else {
-            both_dropslot(worn, coord, $i, ^lootdrop_duration);
-        }
+        $dropped = calc($dropped + ~death_lose_slot(worn, $i, $pvp, $wilderness));
     }
     $i = calc($i + 1);
 }
-.obj_add(coord, bones, 1, ^lootdrop_duration);
+return($dropped);
+
+
+[proc,death_return_kept]
 ~moveallinv(deathkeep, inv);
 inv_clear(deathkeep);
 
-
-[proc,move_priciest_item_on_hero_to_death]
-def_obj $priciest_item;
-def_obj $currentitem;
-def_int $biggest_price = 0;
-def_int $size_inv = inv_size(inv);
-def_int $size_worn = inv_size(worn);
-def_boolean $is_worn = false;
-def_int $i = 0;
-while ($i < $size_inv) {
-    if (inv_getnum(inv, $i) > 0) {
-        $currentitem = inv_getobj(inv, $i);
-        if (oc_param($currentitem, destroy_death) ! ^true) {
-            if (oc_cost($currentitem) > $biggest_price) {
-                $biggest_price = oc_cost($currentitem);
-                $priciest_item = $currentitem;
-            }
-        }
-    }
-    $i = calc($i + 1);
+// The obj in one of the death screen's slots, or null when the slot is empty,
+// past what the player may keep, or holds what 2011 never keeps, or keeps
+// already (a chosen slot cannot make an obj marked automatic kept twice).
+[proc,death_kept_obj](int $slot, boolean $wilderness)(obj)
+if ($slot >= %varplayerbit_9227) {
+    return(null);
 }
-$i = 0;
-while ($i < $size_worn) {
-    if (inv_getnum(worn, $i) > 0) {
-        $currentitem = inv_getobj(worn, $i);
-        if (oc_param($currentitem, destroy_death) ! ^true) {
-            if (oc_cost($currentitem) > $biggest_price) {
-                $is_worn = true;
-                $biggest_price = oc_cost($currentitem);
-                $priciest_item = $currentitem;
-            }
-        }
-    }
-    $i = calc($i + 1);
+def_obj $obj = ~deathkeep_obj(~deathkeep_slot($slot));
+if ($obj = null) {
+    return(null);
 }
+def_int $class = ~deathkeep_class($obj);
+if ($class = ^deathkeep_lost) {
+    return(null);
+}
+if ($class = ^deathkeep_auto & $wilderness = false) {
+    return(null);
+}
+return($obj);
 
-if($priciest_item = null ) {
+// One of the obj, from what is worn first as 289 did, into the keep.
+[proc,death_keep_one](obj $obj)
+if ($obj = null) {
     return;
 }
-if($is_worn = true) {
-    inv_moveitem(worn,deathkeep,$priciest_item,1);
-} else {
-    inv_moveitem(inv,deathkeep,$priciest_item,1);
+if (inv_total(worn, $obj) > 0) {
+    inv_moveitem(worn, deathkeep, $obj, 1);
+} else if (inv_total(inv, $obj) > 0) {
+    inv_moveitem(inv, deathkeep, $obj, 1);
 }
-if($priciest_item = trollromance_toboggon_waxed) %wearing_sled = ^false;
+// Troll Romance: a kept sled is no longer stood on.
+if ($obj = trollromance_toboggon_waxed) {
+    %wearing_sled = ^false;
+}
+
+// What a death does with what is left in a slot: 289's destroy_drop and
+// destroy_death objs and 2011's always-lost ones are destroyed, an untradeable
+// obj is destroyed as 289's inv_dropall did, an automatic one stays put, the
+// rest is dropped, to the killer as well in a player's death. It returns 1 for an obj it
+// dropped and 0 for the rest.
+[proc,death_lose_slot](inv $inv, int $slot, boolean $pvp, boolean $wilderness)(int)
+def_obj $obj = inv_getobj($inv, $slot);
+if (oc_category($obj) = armour_godcape) {
+    mes(oc_param($obj, lose_cape_message));
+}
+def_int $class = ~deathkeep_class($obj);
+if (oc_param($obj, destroy_drop) = ^true | $class = ^deathkeep_lost) {
+    inv_delslot($inv, $slot);
+    return(0);
+}
+if ($class = ^deathkeep_auto & $wilderness = false) {
+    return(0);
+}
+if (oc_tradeable(oc_uncert($obj)) = false) {
+    inv_delslot($inv, $slot);
+    return(0);
+}
+if ($pvp = true) {
+    both_dropslot($inv, coord, $slot, ^lootdrop_duration);
+} else {
+    inv_dropslot($inv, coord, $slot, ^lootdrop_duration);
+}
+return(1);

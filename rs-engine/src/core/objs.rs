@@ -10,6 +10,16 @@ use rs_zone::{ZoneEventType, ZoneMessage};
 use std::collections::BTreeMap;
 use std::time::Instant;
 
+/// Cache param 356 (`gravestone_time`) of an npc type: the ticks a gravestone
+/// of that type stands. Cache 786 gives it to the gravestone npcs only.
+#[cfg(since_647)]
+const PARAM_GRAVESTONE_TIME: u16 = 356;
+/// How often a private obj kept under a gravestone looks again at the grave:
+/// one that is demolished, or collapsed ahead of time, shows its objs within this
+/// many ticks, and one that collapses on its own shows them on the tick it does.
+#[cfg(since_647)]
+const GRAVESTONE_RECHECK_TICKS: u32 = 25;
+
 /// A request to spawn a ground object after a delay (measured in game ticks).
 ///
 /// Queued into `Engine::obj_delayed_queue` and processed during the world phase.
@@ -292,6 +302,92 @@ impl Engine {
         }
         self.track_zone(x, y, z);
         Some(obj.count())
+    }
+}
+
+#[cfg(since_647)]
+impl Engine {
+    /// The ticks left before the gravestone standing on `coord` collapses, or
+    /// `None` when none stands there.
+    ///
+    /// A gravestone is an npc whose type, as it was added, carries the `gravestone_time`
+    /// param (356): only the standing type does, and the broken and collapsing ones it
+    /// changes into have none, so the type it began as is the one that counts. The npc's despawn
+    /// countdown is its collapse, which a script moves
+    /// with `npc_changetype` (the repair and the blessing).
+    pub(crate) fn gravestone_remaining(&self, coord: CoordGrid) -> Option<u32> {
+        let zone = self.zones.zone(coord.x(), coord.y(), coord.z())?;
+        zone.npcs.iter().find_map(|&nid| {
+            let active = self.npc_list.get(nid)?;
+            if !active.npc.active || active.npc.pathing.coord != coord {
+                return None;
+            }
+            let params = self
+                .cache
+                .npcs
+                .get_by_id(active.npc.base_type)?
+                .params
+                .as_ref()?;
+            params.get(&TypeId::new(PARAM_GRAVESTONE_TIME))?;
+            active.npc.lifecycle_at.filter(|&remaining| remaining > 1)
+        })
+    }
+
+    /// Keeps a private obj hidden while its owner's gravestone stands on its
+    /// tile: its reveal waits for the collapse (looking again every
+    /// [`GRAVESTONE_RECHECK_TICKS`], and on the tick it collapses), and its despawn
+    /// for a [`REVEAL_TICKS`] after it (2011: the items show to everyone for a minute
+    /// once the gravestone has collapsed, wiki Gravestone, revid 535305).
+    ///
+    /// Returns `true` when the reveal was moved.
+    pub(crate) fn postpone_reveal_for_gravestone(
+        &mut self,
+        coord: CoordGrid,
+        id: TypeId,
+        receiver37: u64,
+    ) -> bool {
+        let Some(remaining) = self.gravestone_remaining(coord) else {
+            return false;
+        };
+        let at = lifecycle_clock(self.clock, remaining.min(GRAVESTONE_RECHECK_TICKS) as u64);
+        self.schedule_zone_event(
+            at,
+            PendingZoneEvent::ObjReveal {
+                coord,
+                id,
+                receiver37,
+            },
+        );
+        true
+    }
+
+    /// The same for the despawn of an obj still private: moves it to a
+    /// [`REVEAL_TICKS`] past the collapse. Returns `true` when it was moved.
+    pub(crate) fn postpone_delete_for_gravestone(
+        &mut self,
+        coord: CoordGrid,
+        id: TypeId,
+        clock: u32,
+    ) -> bool {
+        let Some(remaining) = self.gravestone_remaining(coord) else {
+            return false;
+        };
+        let at = lifecycle_clock(self.clock, remaining as u64 + REVEAL_TICKS as u64);
+        let moved = self
+            .zones
+            .zone_mut(coord.x(), coord.y(), coord.z())
+            .postpone_private_obj_delete(coord.x(), coord.z(), id, clock, at);
+        if moved {
+            self.schedule_zone_event(
+                at,
+                PendingZoneEvent::ObjDelete {
+                    coord,
+                    id,
+                    clock: at,
+                },
+            );
+        }
+        moved
     }
 }
 
