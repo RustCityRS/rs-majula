@@ -6,7 +6,7 @@ if(%princequest = ^prince_tied_keli) {
 
 [label,prince_rescue]
 // 2011-04-22 recording (509.2-518.9s).
-~chatplayer("<p,happy>Prince, I come to rescue you");
+~chatplayer("<p,happy>Prince, I come to rescue you.");
 ~chatnpc("<p,neutral>That is very very kind of you, how do I get out?");
 ~chatplayer("<p,happy>With a disguise. I have removed the Lady Keli. She is tied up, but will not stay tied up for long.");
 if(inv_total(inv, princeskey) >= 1 & inv_total(inv, blondwig) >= 1 & inv_total(inv, pink_skirt) >= 1 & inv_total(inv, skinpaste) >= 1) {
