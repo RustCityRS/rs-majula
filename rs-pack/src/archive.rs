@@ -276,7 +276,7 @@ pub const EXPECTED_CRCS: &[Option<i32>] = &[
     Some(0xfc33c82a_u32 as i32), // [ 2] config
     Some(0x7cfecb48_u32 as i32), // [ 3] interfaces
     Some(0xe67d0ac1_u32 as i32), // [ 4] synths
-    Some(0x364bc307_u32 as i32), // [ 5] maps, with restored donor squares
+    Some(0xa0609dd1_u32 as i32), // [ 5] maps, with restored donor squares and pre-647 rebuilds
     Some(0x35c79755_u32 as i32), // [ 6] music
     Some(0x202a3927_u32 as i32), // [ 7] models, with donor additions
     Some(0x746d69f2_u32 as i32), // [ 8] sprites
@@ -287,7 +287,7 @@ pub const EXPECTED_CRCS: &[Option<i32>] = &[
     Some(0x986d3e87_u32 as i32), // [13] fontmetrics
     Some(0x9590ca32_u32 as i32), // [14] vorbis
     Some(0x2ec553fe_u32 as i32), // [15] instruments
-    Some(0x5749b077_u32 as i32), // [16] config_loc, with donor and authored overlays
+    Some(0xb5f46726_u32 as i32), // [16] config_loc, with donor and authored overlays
     Some(0x01eb855a_u32 as i32), // [17] config_enum
     Some(0x28a3b763_u32 as i32), // [18] config_npc
     Some(0xb1a2e4b3_u32 as i32), // [19] config_obj
