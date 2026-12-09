@@ -2,7 +2,6 @@
 
 use rs_engine::{Engine, TickStats};
 use rs_pack::cache::CacheStore;
-use rs_pack::cache::script::ScriptProvider;
 use rs_vm::ops::test::{self, AssertionResult};
 use rs_vm::state::ScriptState;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
@@ -53,6 +52,8 @@ fn load_engine_inner(
     compile_tests: bool,
     members: bool,
 ) -> anyhow::Result<Engine> {
+    // A slow script's debug warning would land in the tests' chat.
+    rs_vm::vm::set_cpu_time_warnings(false);
     let content = content_dir();
     let pack = PathBuf::from(rs_pack::PACK_DIR);
 
@@ -79,7 +80,7 @@ fn load_engine_inner(
         let (dat, idx) =
             runec::compile_memory_with_tests(&content.join("scripts"), Some(&pack), false, true)
                 .map_err(|e| anyhow::anyhow!("compile with tests: {e}"))?;
-        let scripts = ScriptProvider::from_bytes(&dat, &idx);
+        let scripts = rs_pack::load_scripts(&dat, &idx, &pack)?;
         info!("compiled {} scripts with tests", scripts.count());
         scripts
     } else {
