@@ -2,6 +2,7 @@
 members = [
     "rs-engine",
     "rs-lobby",
+    "rs-funorb",
     "rs-engine/rs-cam",
     "rs-engine/rs-datastruct",
     "rs-engine/rs-inv",
@@ -85,7 +86,7 @@ libmimalloc-sys = { version = "0.1", features = ["extended"] }
 # MISC
 rs-io = "0.5"
 rs-pathfinder = "0.3"
-rs-runec = "0.7"
+rs-runec = "0.7.6"
 num_enum = "0.7"
 notify = "9.0"
 
@@ -108,6 +109,7 @@ zstd = "0.14"
 
 # Internal crates
 rs-protocol = { path = "rs-protocol" }
+rs-funorb = { path = "rs-funorb" }
 rs-protocol-macros = { path = "rs-protocol/macros" }
 rs-cam = { path = "rs-engine/rs-cam" }
 rs-datastruct = { path = "rs-engine/rs-datastruct" }
