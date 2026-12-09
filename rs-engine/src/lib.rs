@@ -33,6 +33,8 @@ mod save;
 mod script;
 #[cfg(since_647)]
 pub mod social;
+#[cfg(all(since_647, before_742))]
+pub mod stockmarket;
 pub mod support;
 pub mod watch;
 

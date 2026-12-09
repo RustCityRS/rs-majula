@@ -1004,6 +1004,11 @@ impl IfEvents {
     const DROP_TARGET: u32 = 1 << 21;
     const TARGETABLE: u32 = 1 << 22;
     const PAUSE: u32 = 1;
+    /// `^if_pause` in `if_setevents`' ops, the bit after op10: the component
+    /// is a pause button, IF_SETEVENTS' bit 0. 2011's keypad turns its "I don't
+    /// know it." into one in clientscript (bankpin_buttonbox), so the server
+    /// must allow it.
+    pub const OPS_PAUSE: i32 = 1 << 10;
 
     pub const fn new(
         ops: i32,
@@ -1014,6 +1019,11 @@ impl IfEvents {
     ) -> Self {
         Self(
             ((ops as u32 & Self::OPS_MASK) << Self::OPS_SHIFT)
+                | if ops & Self::OPS_PAUSE != 0 {
+                    Self::PAUSE
+                } else {
+                    0
+                }
                 | ((targets as u32 & Self::TARGETS_MASK) << Self::TARGETS_SHIFT)
                 | ((depth as u32 & Self::DRAG_DEPTH_MASK) << Self::DRAG_DEPTH_SHIFT)
                 | if allow_drag { Self::DROP_TARGET } else { 0 }

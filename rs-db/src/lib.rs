@@ -69,6 +69,8 @@ mod script_error;
 mod session;
 mod snapshot;
 mod staff;
+pub mod stockbook;
+mod stockmarket;
 mod world;
 
 pub use account::{Account, AccountDeleted, AccountLogin};
@@ -130,6 +132,10 @@ pub use staff::{
     ChatRecord, DeviceRecord, LinkedAccount, LoginAddress, MAX_OTHERS, ModerationRecord,
     PlayerRecord, ReportRecord, SanctionRecord, TIMELINE_KINDS, TimelineCursor, TimelineRow,
     WealthRecord,
+};
+pub use stockbook::StockmarketOp;
+pub use stockmarket::{
+    STOCKMARKET_CHANNEL, StockmarketListener, StockmarketSlot, StockmarketState,
 };
 pub use world::WorldStatus;
 
