@@ -1,0 +1,21 @@
+// 2011's demon ashes, released 15 February 2011 ("Ashes" rev 519901: imps and
+// demons "would drop ashes ... but they were replaced with impious ashes,
+// accursed ashes and infernal ashes on that date"). Scatter gives the Prayer xp
+// each page gives ("Impious ashes" rev 537811: 4; "Accursed ashes" rev 517460:
+// 12.5; "Infernal ashes" rev 537900: 62.5), kept in tenths as bone_exp, like
+// the bones'. No source found for a message, animation or sound when
+// scattering, so there is none.
+[opheld1,impious_ashes] @scatter_ashes(last_slot);
+[opheld1,accursed_ashes] @scatter_ashes(last_slot);
+[opheld1,infernal_ashes] @scatter_ashes(last_slot);
+
+// As bury_bones: the action stops, and the ashes go after the delay.
+[label,scatter_ashes](int $slot)
+p_stopaction;
+p_delay(0);
+def_obj $ashes = inv_getobj(inv, $slot);
+if ($ashes ! impious_ashes & $ashes ! accursed_ashes & $ashes ! infernal_ashes) {
+    return;
+}
+inv_delslot(inv, $slot);
+~givexp(prayer, oc_param($ashes, bone_exp));

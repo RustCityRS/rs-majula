@@ -1,0 +1,54 @@
+// Ned on the Lady Lumbridge and on Crandor: 289's quests/quest_dragon/scripts/dragonslayer_ned.rs2
+// on 2011's two npcs. 289 had one Ned for both, told apart by the level he stood on; the cache
+// has two multi-npcs on %dragonquest, both shown as Ned (ned_4475, "Talk-to"):
+// dragonslayer_ned_on_ship (6082) from stage 7 and dragonslayer_ned_on_crandor (6083) from
+// stage 8. An npc's click runs its own trigger, not the shown npc's.
+
+// Sailing to Crandor: Ned on the deck. The 2011-05-04 recording (YouTube mYqjoMQCOHI,
+// 157.4-163s): "You board the ship.", then Ned's line below, word for word, the menu
+// "Yes, let's go!" / "No, I'm not quite ready yet.", the player's "Yes, let's go!", and the
+// sailing map, "You sail to Crandor." (164-171s). After the voyage (208s): "You are knocked
+// unconscious and later awake on an ash-strewn beach.", on Crandor.
+// Not ported: the cutscene between the map and the beach (173-206s: Elvarg circles the ship and
+// sets it on fire, Jenkins burns, "CRASH!"), which needs the ship scene, its camera and its
+// lines. Not known for 2011, so 289's: Ned's answer to "No...", the voyage's length and where on
+// the beach the player wakes (^crandor_tele_coord).
+[opnpc1,dragonslayer_ned_on_ship]
+if (%dragonquest ! ^quest_dragon_ned_given_map & %dragonquest ! ^quest_dragon_sailed_to_crandor) {
+    // Shown on deck from stage 7 (cache 786), before he has the map: no line is known for him.
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc("<p,happy>Ah, it's good to be on board a ship again! No matter how long I live on land, a ship will always seem better. Are you ready to depart?");
+def_int $choice = ~p_choice2("Yes, let's go!", 1, "No, I'm not quite ready yet.", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>No, I'm not quite ready yet.");
+    ~chatnpc("<p,neutral>Well, you go do whatever you need to do. I'll wait here for you until you're ready.");
+    return;
+}
+~chatplayer("<p,happy>Yes, let's go!");
+%journey_number = ^sail_port_sarim_to_crandor;
+if_openmain(ship_journey);
+~music_jingle("sailing journey");
+p_delay(11);
+if_close;
+p_telejump(^crandor_tele_coord);
+%dragonquest = ^quest_dragon_sailed_to_crandor;
+%dragon_ned_hired = ^false;
+%dragonquestvar = 0;
+~mesbox("You are knocked unconscious and later awake on an ash-strewn beach.");
+
+// Ned on the wreck on Crandor: 289's lines (its else branch), no 2011 source found.
+// https://youtu.be/uETjjZFKWus?list=PLn23LiLYLb1aqrojPTi1_Np81LJku2Nd0&t=10
+// https://storage.googleapis.com/tannerdino/images/crandorned2.png
+[opnpc1,dragonslayer_ned_on_crandor]
+def_int $choice = ~p_choice2("Is the ship ready to sail back?", 1, "So are you enjoying this exotic island vacation?", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,quiz>Is the ship ready to sail back?");
+    ~chatnpc("<p,neutral>Well when we arrived, the ship took a nasty jar from those rocks.|We may be stranded.");
+    return;
+}
+if ($choice = 2) {
+    ~chatplayer("<p,quiz>So are you enjoying this exotic island vacation?");
+    ~chatnpc("<p,neutral>Well it would have been better if I'd brought my sun|lotion. Oh, and the skeletons which won't let me leave|the ship probably aren't helping either.");
+}
