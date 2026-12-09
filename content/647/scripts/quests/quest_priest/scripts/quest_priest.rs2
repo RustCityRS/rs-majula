@@ -83,25 +83,95 @@ if (last_useitem = ghostskull & %prieststart = ^priest_obtained_skull) {
 }
 ~displaymessage(^dm_default);
 
-// void-634 thanks the player in a cutscene (camera moves, the ghost flies to
-// the River Lum: "a cutscene will show him thanking you, then flying into the
-// River Lum", 2011 wiki). 647 has no cutscenes yet: the ghost says void-634's
-// line where it stands, plays its ascending (seq 4018, void-634's
-// restless_ghost_ascends) and goes. The camera waits for a cutscene port.
+// The ghost's thanks, a cutscene in a copy of the graveyard, from a 2011
+// recording (wF-YAXF6z6c, uploaded 2011-05-22), second by second:
+//   309  "You put the skull into the coffin." in the chat (five recordings
+//        have "into"; void-634 has "in");
+//   309.5 a fade to black, "Loading - please wait", the tabs still up;
+//   311.5 the coffin room again: the side tabs gone, the minimap black, and a
+//        Restless ghost chat box with no continue, "Release! Thank you,
+//        stranger.";
+//   312  the ghost says overhead "Release! Thank you", at 314 "stranger.";
+//   316  it rises; 317.5 a swirl crosses the graveyard, seen from high above;
+//   319.5 the River Lum and its dead trees;
+//   322.5 a fade; 331 back at the coffin, tabs and minimap back, the quest
+//        complete scroll.
+// Not in the recording, so void-634's (LumbridgeChurch.kt): the tiles, the
+// camera's tiles, heights and speeds, the chat head's mood, the ghost's
+// travel spotanim (668, restless_ghost_travel_spotanim) with its heights and
+// times, and the waits between (fitted to the recording's seconds above).
 [label,restless_ghost_return_skull]
-// void-634
-mes("You put the skull in the coffin.");
+mes("You put the skull into the coffin.");
 inv_del(inv, ghostskull, 1);
 %restless_ghost_coffin_var = 1;
 if (npc_find(0_50_49_49_58, ghostx, 8, 0) = true) {
-    npc_say("Release! Thank you stranger.");
-    npc_anim(restless_ghost_vanish, 0);
-    p_delay(2);
-    if (npc_find(0_50_49_49_58, ghostx, 8, 0) = true) {
-        npc_del;
-    }
+    npc_del;
 }
+def_coord $coffin = coord;
+if_openoverlay(fade_to_black);
+p_delay(2);
+~restless_ghost_graveyard_build($coffin);
+npc_add(~restless_ghost_graveyard_coord(3248, 3193), ghostx, 0);
+npc_facesquare(~restless_ghost_graveyard_coord(3248, 3192));
+p_telejump(~restless_ghost_graveyard_coord(3248, 3192));
+minimap_toggle(2);
+~demon_slayer_cutscene_tabs(true);
+p_delay(1);
+if_openoverlay(fade_from_black);
+~chatnpc_specific_np("Restless ghost", ghostx, "<p,happy>Release! Thank you, stranger.");
+cam_moveto(~restless_ghost_graveyard_coord(3251, 3193), 320, 232, 232);
+cam_lookat(~restless_ghost_graveyard_coord(3248, 3193), 320, 232, 232);
+p_delay(1);
+if_openoverlay(null);
+facesquare(~restless_ghost_graveyard_coord(3248, 3193));
+npc_say("Release! Thank you");
+p_delay(3);
+npc_say("stranger.");
+npc_anim(restless_ghost_vanish, 0);
+p_delay(4);
+projanim_map(npc_coord, ~restless_ghost_graveyard_coord(3243, 3193), restless_ghost_travel_spotanim, 20, 0, 0, 50, 0, 64);
+npc_del;
+p_delay(1);
+cam_moveto(~restless_ghost_graveyard_coord(3241, 3193), 900, 232, 232);
+cam_lookat(~restless_ghost_graveyard_coord(3244, 3191), 900, 232, 232);
+projanim_map(~restless_ghost_graveyard_coord(3244, 3194), ~restless_ghost_graveyard_coord(3244, 3190), restless_ghost_travel_spotanim, 30, 0, 0, 60, 0, 64);
+p_delay(2);
+cam_lookat(~restless_ghost_graveyard_coord(3254, 3180), 900, 3, 3);
+projanim_map(~restless_ghost_graveyard_coord(3244, 3190), ~restless_ghost_graveyard_coord(3255, 3179), restless_ghost_travel_spotanim, 50, 0, 0, 100, 0, 64);
+p_delay(5);
+if_openoverlay(fade_to_black);
+p_delay(2);
+if_close;
+p_telejump($coffin);
+cam_reset;
+minimap_toggle(0);
+~demon_slayer_cutscene_tabs(false);
+p_delay(1);
+if_openoverlay(fade_from_black);
+p_delay(1);
+if_openoverlay(null);
 queue(priest_quest_complete, 0, 0);
+
+// The player's copy of the graveyard, the coffin room and the River Lum to
+// its south (the camera's last tile, 3254,3180): 96 by 96 tiles from
+// (3200,3144), two zones in from the region's corner (as Demon Slayer's).
+[proc,restless_ghost_graveyard_build](coord $exit)
+region_create(1, 14, 14);
+def_int $a = 0;
+def_int $b = 0;
+while ($a < 12) {
+    $b = 0;
+    while ($b < 12) {
+        region_set(0, calc(2 + $a), calc(2 + $b), movecoord(0_50_49_0_8, calc($a * 8), 0, calc($b * 8)), 0);
+        $b = calc($b + 1);
+    }
+    $a = calc($a + 1);
+}
+region_setexitcoord($exit);
+
+// A world tile of the graveyard in the copy the player stands in.
+[proc,restless_ghost_graveyard_coord](int $x, int $z)(coord)
+return(region_getcoord(0, calc(16 + $x - 3200), calc(16 + $z - 3144)));
 
 // ── The skull in the swamp ──────────────────────────────────────────────────
 // void-634 (LumbridgeSwamp.kt)

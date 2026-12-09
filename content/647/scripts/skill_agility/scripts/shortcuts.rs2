@@ -198,6 +198,16 @@ sound_synth(monkeybars_off, 1, 0);
 p_delay(0);
 
 [oploc1,fullstyle]
+@climb_fullstyle;
+
+// Fred the Farmer's stile (3197,3276): 289's fullstyle (993) on the same tile,
+// shape and angle (289 m49_51 "0 61 12: 993 10", 647 l49_51 "0 61 12:
+// build_imp_lumbridge_fence_style 10 0"), rebuilt in 2011 with a new model
+// and the same op1, Climb-over, and examine (cache 786). It climbs as 289's.
+[oploc1,build_imp_lumbridge_fence_style]
+@climb_fullstyle;
+
+[label,climb_fullstyle]
 def_coord $start_coord = loc_coord;
 def_int $mod = 1;
 def_int $dir = ^exact_north;

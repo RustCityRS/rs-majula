@@ -9,9 +9,9 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_inv::{Inventory, StackMode};
 use rs_pack::cache::VarValue;
-use rs_test::names::BACKPACK;
+use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
-use rs_test::talk::{Conversation, converse, explore, talk_to};
+use rs_test::talk::{Conversation, converse, explore, settexts, talk_to};
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -476,5 +476,116 @@ fn fred_answers_every_branch_at_every_stage() {
         // After it, the Thing adds its story to kill and lost.
         assert_eq!(ways[5], 2, "{ways:?}");
         assert_eq!(ways[6], 3, "{ways:?}");
+    });
+}
+
+/// The wool's Destroy box: the 2011 wiki's lines (Black wool, rev 522152,
+/// 2011-03-27; Black ball of wool, rev 520452, 2011-04-20).
+#[test]
+fn the_black_wool_s_destroy_lines() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("woolbin").expect("login");
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        let backpack = inv(engine, "inv");
+        for (name, line) in [
+            ("black_wool", "You'll have to shear some from another black sheep."),
+            ("black_ball_of_wool", "You'll have to make one from more black wool."),
+        ] {
+            let o = obj(engine, name);
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.invs.get_mut(&backpack).unwrap().set(0, o, 1);
+            engine.cycle();
+            client.packets();
+            // The client puts an obj's iop5 (Destroy) on the slot's op 8 (held_ops.rs).
+            client.if_button(8, BACKPACK, 0, o);
+            let mut set = Vec::new();
+            for _ in 0..3 {
+                engine.cycle();
+                set.extend(settexts(&client.packets()));
+            }
+            let message = com("confirm_destroy:destroy_message") as u32;
+            assert!(
+                set.iter().any(|(c, t)| *c == message && t == line),
+                "{name}: {set:?}"
+            );
+        }
+    });
+}
+
+/// Every ram has the 2011 wiki's (Ram, rev 549001, 2011-05-20) examine and 80
+/// life points.
+#[test]
+fn the_rams_are_level_2_with_80_life_points() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for name in ["ram_12369", "ram_12370", "ram_12371"] {
+            let t = engine.cache.npcs.get_by_debugname(name).unwrap();
+            assert_eq!(t.hitpoints, 80, "{name}");
+            assert_eq!(t.desc.as_deref(), Some("White and shaggy."), "{name}");
+        }
+    });
+}
+
+/// The Thing's Talk-to (void-634's line, unconfirmed).
+#[test]
+fn the_thing_will_not_talk() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("thingtalk").expect("login");
+        engine.cycle();
+        let thing = npc(engine, "sheep_shearer_the_thing");
+        let (nid, x, z) = beside(engine, thing.g2(), (3199, 3267));
+        engine.harness_telejump(client.pid, x, 0, z);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+        client.op_npc(3, nid);
+        let talk = converse(engine, &mut client, &[], 40);
+        assert!(
+            talk.said("That's a sheep...I think. I can't talk to sheep."),
+            "{:?}",
+            talk.texts
+        );
+    });
+}
+
+/// Fred's stile climbs as 289's fullstyle on the same tile: from the south
+/// onto the stile's north end and a step on, and back.
+#[test]
+fn fred_s_stile_climbs_both_ways() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("stileman").expect("login");
+        engine.cycle();
+        let stile = engine
+            .cache
+            .locs
+            .get_by_debugname("build_imp_lumbridge_fence_style")
+            .unwrap()
+            .id;
+        let at = |engine: &Engine, client: &HarnessClient| {
+            let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+            (c.x(), c.z())
+        };
+        for (from, to) in [((3197, 3275), (3197, 3278)), ((3197, 3278), (3197, 3275))] {
+            engine.harness_telejump(client.pid, from.0, 0, from.1);
+            for _ in 0..3 {
+                engine.cycle();
+            }
+            client.packets();
+            client.op_loc(1, 3197, 3276, stile);
+            for _ in 0..10 {
+                engine.cycle();
+            }
+            client.packets();
+            assert_eq!(at(engine, &client), to, "from {from:?}");
+        }
     });
 }
