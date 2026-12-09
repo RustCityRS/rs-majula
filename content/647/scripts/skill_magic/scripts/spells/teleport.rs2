@@ -5,6 +5,11 @@
 [if_button,magic:sb26] @magic_teleport(^ardougne_teleport);
 [if_button,magic:sb31] @magic_teleport(^watchtower_teleport);
 [if_button,magic:sb47] @magic_teleport(^trollheim_teleport);
+// 2011's Mobilising Armies Teleport (cache 786: magic:sb10a, level 10, one
+// law, air and water rune) and Teleport to Ape Atoll (magic:ape_teleport,
+// level 64, two law, fire and water runes and a banana).
+[if_button,magic:sb10a] @magic_teleport(^mobilising_armies_teleport);
+[if_button,magic:ape_teleport] @magic_teleport(^ape_atoll_teleport);
 
 [label,magic_teleport](int $spell)
 if_close;
@@ -31,6 +36,15 @@ if (p_finduid(uid) = true) {
         mes("You need to have completed the Eadgar's Ruse Quest to use this spell."); // https://wiki.lostcity.rs/images/7/78/Trollheim-tele-message.jpg
         return;
     }  
+    // 2011's wiki, Teleport to Ape Atoll (rev 557034, 2011-03-21): "Players must
+    // have completed the Awowogei section of the Recipe for Disaster quest",
+    // quest recipe_for_disaster_sub_8 (hundred_ilm_quest 50 in cache 786's
+    // quest list). No source gives the words, so this follows the two
+    // quest-gated teleports above.
+    if($spell = ^ape_atoll_teleport & %hundred_ilm_quest < 50) {
+        mes("You need to have completed the Awowogei section of the Recipe for Disaster Quest to use this spell.");
+        return;
+    }
     // https://www.reddit.com/r/2007scape/comments/b4vdki/watchtower_teleport_not_working_despite/, https://runescape.salmoneus.net/forums/topic/212538-cant-do-ardougne-tele-why-is-it-so/
     if(($spell = ^ardougne_teleport & %elenaquest < ^elena_complete_read_scroll) | ($spell = ^watchtower_teleport & %itwatchtower < ^itwatchtower_complete_read_scroll)) {
         mes("You haven't learnt how to cast this spell yet.");
@@ -42,6 +56,16 @@ if (p_finduid(uid) = true) {
     if (afk_event = ^true) {
         ~macro_event_general_spawn(~macro_event_set_random);
         return;
+    }
+    // Ape Atoll Teleport is the one teleport that takes an item besides runes
+    // (the wiki's Teleport to Ape Atoll: "a Banana"). The runes message is
+    // 289's; no source gives one for the banana.
+    if ($spell = ^ape_atoll_teleport) {
+        if (inv_total(inv, banana) < 1) {
+            mes("You do not have enough Bananas to cast this spell.");
+            return;
+        }
+        inv_del(inv, banana, 1);
     }
     // delete runes and give xp
     ~delete_spell_runes($spell_data);

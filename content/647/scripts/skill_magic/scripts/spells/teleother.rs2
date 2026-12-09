@@ -1,0 +1,65 @@
+// 2011's Teleother Lumbridge, Falador and Camelot (cache 786: magic:teleother_
+// lumbridge, _falador, _camelot, levels 74, 82 and 90; runes and experience
+// from the cache's spellbook tooltips and the wiki's Teleother Lumbridge, rev
+// 557013, 2011-04-15, and the standard spells page, rev 555182).
+//
+// The wiki's Teleother Lumbridge: the target "must have Accept Aid on" and "one
+// must accept to be teleported before being teleported. ... Even if the player
+// declines the request, the XP is obtained and the runes are used." The 2005
+// update (wiki Update:Magic and Wilderness Updates): the spells "open an
+// interface for the recipient with information on where the teleport is to and
+// even who cast it", which is the cache's interface 326 (teleport_other: the
+// caster's name, "...wants to teleport you to...", the place, "Do you
+// accept?", Accept and Decline). The Accept Aid option is varp 427 of the
+// options tab (cache 786's options_aid script).
+//
+// What no source gives is left out: the casts say nothing to the caster when
+// the target has Accept Aid off, is busy or has since moved (the wiki says
+// only that the spell "will not work"), and the caster has no body animation
+// (the cache has the spotanims teleport_other_casting and
+// teleport_other_impact and the sound tele_other_cast, but no named player
+// animation for the cast).
+[applayert,magic:teleother_lumbridge] ~teleother_cast(^teleother_lumbridge, "Lumbridge");
+[applayert,magic:teleother_falador] ~teleother_cast(^teleother_falador, "Falador");
+[applayert,magic:teleother_camelot] ~teleother_cast(^teleother_camelot, "Camelot");
+
+[proc,teleother_cast](int $spell, string $place)
+if_close;
+p_stopaction;
+def_dbrow $spell_data = ~get_spell_data($spell);
+if (~check_spell_requirements($spell_data) = false) {
+    return;
+}
+if (.%varplayer_427 = 0 | .busy = true) {
+    return;
+}
+~delete_spell_runes($spell_data);
+~give_spell_xp($spell_data);
+spotanim_pl(teleport_other_casting, 92, 0);
+sound_synth(tele_other_cast, 1, 0);
+// the target is asked in its own script: the buttons of interface 326 resume
+// it (pausebutton in the cache), as a dialogue's do
+.if_settext(teleport_other:casters_name, displayname);
+.if_settext(teleport_other:teleport_location, $place);
+.queue(teleother_offer, 0, $spell);
+
+[queue,teleother_offer](int $spell)
+p_stopaction;
+if_openmain(teleport_other);
+p_pausebutton;
+def_component $answer = last_com;
+if_close;
+if ($answer ! teleport_other:teleport_accept) {
+    return;
+}
+def_dbrow $spell_data = ~get_spell_data($spell);
+if (~wilderness_level(coord) > 20) {
+    mes("A mysterious force blocks your teleport spell!");
+    mes("You can't use this teleport after level 20 wilderness.");
+    return;
+}
+if (~pre_tele_checks(coord) = false) {
+    return;
+}
+spotanim_pl(teleport_other_impact, 92, 0);
+~player_teleport_normal(map_findsquare(db_getfield($spell_data, magic_spell_table:tele_coord, 0), 0, 2, ^map_findsquare_lineofwalk));
