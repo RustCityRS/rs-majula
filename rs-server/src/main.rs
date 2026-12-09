@@ -43,7 +43,7 @@ use rs_protocol::js5::Js5Cache;
 use rs_protocol::world_list::WorldEntry;
 use rs_util::net::limit_address;
 use rs_util::os::{disable_huge_pages, raise_open_files, raise_thread_priority, shutdown_signal};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fs::{self, OpenOptions};
 use std::io::{self, BufRead, BufReader, IsTerminal};
 use std::mem::{replace, take};
@@ -133,6 +133,9 @@ const MAX_GAME_CONNECTIONS: usize = 8192;
 const MAX_JS5_PER_IP: usize = 8;
 #[cfg(not(debug_assertions))]
 const MAX_JS5_PER_IP: usize = 4;
+/// JS5 connections an address in `--trusted-ips` may hold: room for a
+/// play-test machine's web clients, each of which keeps its own open.
+const MAX_JS5_PER_TRUSTED_IP: usize = 16;
 const MAX_JS5_CONNECTIONS: usize = 8192;
 
 const MAX_HTTP_PER_IP: usize = 16;
@@ -155,6 +158,9 @@ pub struct ConnectionGuard {
     counts: Arc<Mutex<GuardCounts>>,
     max_per_ip: usize,
     max_total: usize,
+    /// Addresses (by [`limit_address`]) held to `max_per_trusted_ip` instead.
+    trusted: Arc<HashSet<IpAddr>>,
+    max_per_trusted_ip: usize,
 }
 
 #[derive(Clone)]
@@ -166,11 +172,19 @@ pub struct ConnectionGuards {
 }
 
 impl ConnectionGuards {
-    /// The guards, letting one address hold `game_per_ip` game connections.
-    fn new(game_per_ip: usize) -> Self {
+    /// The guards, letting one address hold `game_per_ip` game connections; the
+    /// `trusted` addresses may hold [`MAX_JS5_PER_TRUSTED_IP`] cache connections each.
+    fn new(game_per_ip: usize, trusted: &[IpAddr]) -> Self {
+        if !trusted.is_empty() {
+            info!(
+                "Cache connections per address: {MAX_JS5_PER_IP}, {MAX_JS5_PER_TRUSTED_IP} for {} trusted",
+                trusted.len()
+            );
+        }
         Self {
             game: ConnectionGuard::new(game_per_ip, MAX_GAME_CONNECTIONS),
-            js5: ConnectionGuard::new(MAX_JS5_PER_IP, MAX_JS5_CONNECTIONS),
+            js5: ConnectionGuard::new(MAX_JS5_PER_IP, MAX_JS5_CONNECTIONS)
+                .trusting(trusted, MAX_JS5_PER_TRUSTED_IP),
             http: ConnectionGuard::new(MAX_HTTP_PER_IP, MAX_HTTP_CONNECTIONS),
             jaggrab: ConnectionGuard::new(MAX_JAGGRAB_PER_IP, MAX_JAGGRAB_CONNECTIONS),
         }
@@ -187,7 +201,17 @@ impl ConnectionGuard {
             })),
             max_per_ip,
             max_total,
+            trusted: Arc::default(),
+            max_per_trusted_ip: max_per_ip,
         }
+    }
+
+    /// Lets each of `ips` (an IPv6 one with the rest of its /64) hold
+    /// `max_per_ip` connections instead.
+    fn trusting(mut self, ips: &[IpAddr], max_per_ip: usize) -> Self {
+        self.trusted = Arc::new(ips.iter().map(|&ip| limit_address(ip)).collect());
+        self.max_per_trusted_ip = max_per_ip;
+        self
     }
 
     fn active(&self) -> usize {
@@ -204,8 +228,13 @@ impl ConnectionGuard {
         if counts.total >= self.max_total {
             return None;
         }
+        let max_per_ip = if self.trusted.contains(&ip) {
+            self.max_per_trusted_ip
+        } else {
+            self.max_per_ip
+        };
         let count = counts.per_ip.entry(ip).or_insert(0);
-        if *count >= self.max_per_ip {
+        if *count >= max_per_ip {
             return None;
         }
         *count += 1;
@@ -474,6 +503,11 @@ struct Args {
     jaggrab_only: bool,
     #[arg(long)]
     real_ip_header: Option<String>,
+    /// Addresses, comma-separated, that may hold more cache (JS5)
+    /// connections than the public limit: a play-test machine running
+    /// several web clients. An IPv6 address covers its /64.
+    #[arg(long, env = "RS_TRUSTED_IPS", value_delimiter = ',')]
+    trusted_ips: Vec<IpAddr>,
     #[arg(long, env = "RS_SITE_ORIGIN")]
     site_origin: Option<String>,
     #[cfg(since_647)]
@@ -774,7 +808,7 @@ async fn main() -> Result<()> {
             warn!("Forced exit -- players since their last save are not saved");
             graceful_exit(130);
         });
-        let guards = ConnectionGuards::new(args.connections_per_ip());
+        let guards = ConnectionGuards::new(args.connections_per_ip(), &args.trusted_ips);
         bootstrap(args, secrets, stats_tx, trigger_rx, shutdown_rx, guards).await
     } else {
         let log_buf = log_layer::new_buffer();
@@ -889,7 +923,7 @@ async fn serve_lobby(args: Args, secrets: Secrets) -> Result<()> {
         jav_config: None,
         new_player_tx,
     };
-    let guards = ConnectionGuards::new(args.connections_per_ip());
+    let guards = ConnectionGuards::new(args.connections_per_ip(), &args.trusted_ips);
     args.log_address_limits();
     info!(
         "Lobby {} (revision {}) listening on {}:{tcp}, WebSocket port {http}, capacity {}",
@@ -958,7 +992,7 @@ async fn run_with_tui(args: Args, secrets: Secrets, log_buf: LogBuffer) -> Resul
         trigger_rx,
     } = handles;
 
-    let guards = ConnectionGuards::new(args.connections_per_ip());
+    let guards = ConnectionGuards::new(args.connections_per_ip(), &args.trusted_ips);
     let tui_guards = guards.clone();
     let (shutdown_tx, shutdown_rx) = unbounded_channel::<()>();
 
@@ -1974,6 +2008,48 @@ mod tests {
     use super::*;
 
     #[test]
+    fn trusted_addresses_may_open_more_cache_connections() {
+        let args = Args::try_parse_from(["rs-server", "--trusted-ips", "203.0.113.7,2001:db8::1"])
+            .unwrap();
+        let js5 = ConnectionGuards::new(args.connections_per_ip(), &args.trusted_ips).js5;
+
+        let public: IpAddr = "198.51.100.1".parse().unwrap();
+        let permits: Vec<_> = (0..MAX_JS5_PER_IP)
+            .map(|_| js5.try_acquire(public).unwrap())
+            .collect();
+        assert!(js5.try_acquire(public).is_none(), "the public limit holds");
+        drop(permits);
+        assert!(js5.try_acquire(public).is_some(), "closing frees a place");
+
+        for trusted in ["203.0.113.7", "2001:db8::2"] {
+            let ip: IpAddr = trusted.parse().unwrap();
+            let permits: Vec<_> = (0..MAX_JS5_PER_TRUSTED_IP)
+                .map(|_| js5.try_acquire(ip).expect(trusted))
+                .collect();
+            assert!(js5.try_acquire(ip).is_none(), "{trusted} has a limit too");
+            drop(permits);
+        }
+    }
+
+    #[test]
+    fn no_trusted_addresses_keeps_the_public_limit() {
+        let args = Args::try_parse_from(["rs-server"]).unwrap();
+        assert!(args.trusted_ips.is_empty());
+        let guards = ConnectionGuards::new(args.connections_per_ip(), &args.trusted_ips);
+        let ip: IpAddr = "203.0.113.7".parse().unwrap();
+        let _permits: Vec<_> = (0..MAX_JS5_PER_IP)
+            .map(|_| guards.js5.try_acquire(ip).unwrap())
+            .collect();
+        assert!(guards.js5.try_acquire(ip).is_none());
+        assert!(guards.game.trusted.is_empty());
+    }
+
+    #[test]
+    fn a_bad_trusted_address_is_refused() {
+        assert!(Args::try_parse_from(["rs-server", "--trusted-ips", "not-an-ip"]).is_err());
+    }
+
+    #[test]
     fn the_on_by_default_switches_can_be_turned_off() {
         let args = Args::try_parse_from(["rs-server"]).unwrap();
         assert!(args.members && args.verify);
@@ -2020,7 +2096,7 @@ mod tests {
         };
         assert_eq!(args.max_playing_per_ip, playing);
         assert_eq!(args.connections_per_ip(), connections);
-        let guards = ConnectionGuards::new(args.connections_per_ip());
+        let guards = ConnectionGuards::new(args.connections_per_ip(), &args.trusted_ips);
         assert_eq!(connect_all(&guards).len(), connections);
     }
 
@@ -2029,7 +2105,7 @@ mod tests {
         let args = parse(&["--max-playing-per-ip", "3"]).unwrap();
         assert_eq!(args.max_playing_per_ip, 3);
         assert_eq!(args.connections_per_ip(), 6, "two sockets per player");
-        let guards = ConnectionGuards::new(args.connections_per_ip());
+        let guards = ConnectionGuards::new(args.connections_per_ip(), &args.trusted_ips);
         let held = connect_all(&guards);
         assert_eq!(held.len(), 6);
         let other = "198.51.100.1".parse().unwrap();
