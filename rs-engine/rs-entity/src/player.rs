@@ -170,6 +170,11 @@ pub struct Player {
     pub modal_tutorial: Option<u16>,
     pub refresh_modal: bool,
     pub refresh_modal_close: bool,
+    /// Rev-647: subs a script mounted inside a modal that opens at the end of
+    /// this tick, as (sub, parent com). They go out after the modal's own
+    /// IF_OPENSUB (see [`Player::modal_pending`]).
+    #[cfg(all(since_647, before_742))]
+    pub pending_subs: Vec<(u16, i32)>,
     pub request_modal_close: bool,
     #[cfg(since_647)]
     pub client_closed: Option<(u32, Vec<u16>)>,
@@ -341,6 +346,8 @@ impl Player {
             modal_tutorial: None,
             refresh_modal: false,
             refresh_modal_close: false,
+            #[cfg(all(since_647, before_742))]
+            pending_subs: Vec::new(),
             request_modal_close: false,
             #[cfg(since_647)]
             client_closed: None,
@@ -436,13 +443,40 @@ impl Player {
     /// Rev-647: the IF_OPENSUB type for a sub mounted on `parent` (see
     /// [`SubTable::kind`]). A main or chat modal mounts as type 0 at the end
     /// of the tick, after the script.
+    ///
+    /// At 647 a sub inside a modal is type 3, not the modal's 0. The 647
+    /// client empties the menu when its walk reaches a type-0 sub, after
+    /// the layer's own children have added theirs, so nothing under a
+    /// type-0 sub can be clicked: the Bank PIN keypad's fourth digit
+    /// (bankpin_main:com_6..15, pause buttons on the layer bankpin_numbers
+    /// mounts on) never sent a click. A type-3 sub skips that, and the
+    /// client closes it with the interface it is in (`CloseSubinterface`
+    /// closes only type-3 children), as [`SubTable::closed`] does.
     #[cfg(since_530)]
     pub fn sub_kind(&self, parent: i32) -> u8 {
         let iface = (parent as u32 >> 16) as u16;
-        if self.modal_main == Some(iface) || self.modal_chat == Some(iface) {
-            return 0;
+        let kind = if self.modal_main == Some(iface) || self.modal_chat == Some(iface) {
+            0
+        } else {
+            self.subs.kind(parent)
+        };
+        #[cfg(all(since_647, before_742))]
+        if kind == 0 {
+            return 3;
         }
-        self.subs.kind(parent)
+        kind
+    }
+
+    /// Rev-647: whether `parent` lies in a main or chat modal the script has
+    /// opened and the end of the tick has yet to mount. A sub opened there
+    /// goes out after the modal, as the 2011 server's own order is: the client
+    /// closes the type-3 subs of a modal it re-mounts over itself (the Bank
+    /// PIN keypad opens again to confirm a PIN), so a pad sent first would be
+    /// closed by the mount that follows.
+    #[cfg(all(since_647, before_742))]
+    pub fn modal_pending(&self, parent: i32) -> bool {
+        let iface = (parent as u32 >> 16) as u16;
+        self.refresh_modal && (self.modal_main == Some(iface) || self.modal_chat == Some(iface))
     }
 
     /// Rev-647: whether interface `iface` is on screen under the toplevel
