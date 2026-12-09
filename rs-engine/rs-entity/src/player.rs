@@ -72,6 +72,16 @@ impl StaffModLevel {
     }
 }
 
+/// Summoning's stat id (`animallore`, stat.pack 23): cache 786 has 25 stats, and `PlayerStat`
+/// names the first 21.
+#[cfg(since_647)]
+pub const STAT_ANIMALLORE: usize = 23;
+
+/// Rev-647: the appearance's PvP range when the player is not in the
+/// Wilderness: the client limits no one's colouring by it.
+#[cfg(all(since_647, before_742))]
+pub const NO_PVP_RANGE: u8 = u8::MAX;
+
 /// Rev-647 chat modes, as CHAT_SETMODE carries them (CS2 op 5006): typed chat
 /// goes to public chat, the friends chat, the player's clan chat, or the clan
 /// chat they visit as a guest.
@@ -170,6 +180,10 @@ pub struct Player {
     pub modal_tutorial: Option<u16>,
     pub refresh_modal: bool,
     pub refresh_modal_close: bool,
+    #[cfg(all(since_647, before_742))]
+    pub pvp_range: u8,
+    #[cfg(all(since_647, before_742))]
+    pub pvp_built: Option<(u8, u8, u8)>,
     /// Rev-647: subs a script mounted inside a modal that opens at the end of
     /// this tick, as (sub, parent com). They go out after the modal's own
     /// IF_OPENSUB (see [`Player::modal_pending`]).
@@ -255,7 +269,8 @@ pub struct PlayerCold {
     pub resume_buttons: Option<Vec<i32>>,
     pub tabs: [Option<u16>; 14],
     pub gender: u8,
-    pub headicons: u8,
+    /// The head icon bits scripts set (`headicon.constant`).
+    pub headicons: u16,
     #[cfg(since_254)]
     pub transmog: Option<u16>,
     pub body: [i32; 7],
@@ -346,6 +361,10 @@ impl Player {
             modal_tutorial: None,
             refresh_modal: false,
             refresh_modal_close: false,
+            #[cfg(all(since_647, before_742))]
+            pvp_range: NO_PVP_RANGE,
+            #[cfg(all(since_647, before_742))]
+            pvp_built: None,
             #[cfg(all(since_647, before_742))]
             pending_subs: Vec::new(),
             request_modal_close: false,
@@ -663,6 +682,36 @@ impl Player {
     /// # Call Stack
     /// **Called by:** `impl ScriptPlayer for ActivePlayer`
     pub fn get_combat_level(&self) -> u8 {
+        self.combat_level_counting(true)
+    }
+
+    /// Rev-647: the two combat levels the appearance carries (see
+    /// `Appearance`): the level other players see, and the
+    /// level with Summoning counted in it, which the client shows apart ("79+6")
+    /// when it is the higher. 2011 counts Summoning on members' worlds
+    /// outside the Wilderness and shows the level without it in the
+    /// Wilderness (2011 wiki, Combat level, 18 May 2011); a free world has no
+    /// Summoning in its level at all.
+    #[cfg(all(since_647, before_742))]
+    pub fn appearance_levels(&self, members: bool) -> (u8, u8) {
+        let without = self.combat_level_counting(false);
+        if !members {
+            return (without, without);
+        }
+        let with = self.combat_level_counting(true);
+        if self.pvp_range == NO_PVP_RANGE {
+            (with, with)
+        } else {
+            (without, with)
+        }
+    }
+
+    /// The combat level with or without Summoning counted in it. 2011 counts
+    /// Summoning on members' worlds outside the Wilderness (2011 wiki, Combat
+    /// level, 18 May 2011), and elsewhere shows the level without it.
+    fn combat_level_counting(&self, summoning: bool) -> u8 {
+        #[cfg(not(since_647))]
+        let _ = summoning;
         let levels = &self.stats.base_levels;
         let defence = levels[PlayerStat::Defence as usize] as u32;
         let hitpoints = levels[PlayerStat::Hitpoints as usize] as u32;
@@ -674,6 +723,16 @@ impl Player {
 
         // floor(x / 2) == x >> 1.
         let base_sum = defence + hitpoints + (prayer >> 1);
+        // 2011's: Summoning counts as Prayer does, "+ 1/2 summoning" inside the quarter (2011
+        // wiki, Combat level, 18 May 2011), on members' worlds outside the Wilderness. A level
+        // of 1, all a free player has, adds nothing.
+        #[cfg(since_647)]
+        let base_sum = base_sum
+            + if summoning {
+                levels[STAT_ANIMALLORE] as u32 >> 1
+            } else {
+                0
+            };
         let melee_sum = attack + strength;
         let range_sum = (ranged >> 1) + ranged;
         let magic_sum = (magic >> 1) + magic;
@@ -1524,6 +1583,46 @@ mod combat_level_tests {
             player.stats.base_levels[i] = lvl as u16;
         }
         player
+    }
+
+    /// 2011's (2011 wiki, Combat level, 18 May 2011): on a members' world Summoning counts
+    /// outside the Wilderness and is shown apart in it ("79+6"); a free world leaves it out.
+    #[cfg(all(since_647, before_742))]
+    #[test]
+    fn summoning_is_shown_apart_in_the_wilderness() {
+        let mut p = player_with([60, 60, 60, 60, 1, 60, 1]);
+        p.stats.base_levels[STAT_ANIMALLORE] = 80;
+        let without = p.combat_level_counting(false);
+        let with = p.get_combat_level();
+        assert!(with > without);
+        assert_eq!(p.appearance_levels(true), (with, with), "outside it counts");
+        assert_eq!(
+            p.appearance_levels(false),
+            (without, without),
+            "a free world has none"
+        );
+        p.pvp_range = 20;
+        assert_eq!(
+            p.appearance_levels(true),
+            (without, with),
+            "shown as without+extra"
+        );
+        assert_eq!(p.appearance_levels(false), (without, without));
+    }
+
+    /// 2011's: half the Summoning level joins Defence, Constitution and half Prayer (2011 wiki,
+    /// Combat level, 18 May 2011); all 99s is 138.
+    #[cfg(since_647)]
+    #[test]
+    fn summoning_counts_towards_combat_level() {
+        let mut p = player_with([99, 99, 99, 99, 99, 99, 99]);
+        assert_eq!(p.get_combat_level(), 126);
+        p.stats.base_levels[STAT_ANIMALLORE] = 99;
+        assert_eq!(p.get_combat_level(), 138);
+        let mut p = player_with([40, 1, 50, 40, 1, 43, 1]);
+        let before = p.get_combat_level();
+        p.stats.base_levels[STAT_ANIMALLORE] = 1;
+        assert_eq!(p.get_combat_level(), before);
     }
 
     /// Binds the real `get_combat_level` to the float reference for a spread of
