@@ -743,7 +743,7 @@ fn max_hit_at_level_1(bonus: i32) -> i32 {
 /// Their levels have no source and stay at 1, so the max hits come from the bonuses.
 #[test]
 fn kayle_and_reese_hit_as_hard_as_2011s_wiki_says() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         for name in ["kayle", "caitlin", "reese_9624"] {
             let t = engine.cache.npcs.get_by_debugname(name).unwrap();
             assert_eq!(t.hitpoints, 20, "{name}: 20 life points");
@@ -809,7 +809,7 @@ fn caitlin_hits_no_more_than_3() {
 /// (rev 524288, 17 April 2011), Reese (rev 549728, 21 May 2011).
 #[test]
 fn the_sling_and_the_cultists_examine_as_in_2011() {
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
         let sling = engine.cache.objs.get_by_debugname("lumbcat_bow").unwrap();
         assert_eq!(sling.desc.as_deref(), Some("A brightly coloured sling."));
         for (name, desc) in [
