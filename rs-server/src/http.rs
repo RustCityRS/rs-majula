@@ -11,8 +11,6 @@ use rs_pack::cache::CacheStore;
 #[cfg(before_647)]
 use rs_pack::static_asset_content_type;
 use rs_protocol::network::game::MAX_PACKET_SIZE;
-#[cfg(before_530)]
-use std::collections::HashMap;
 use std::io;
 use std::net::{IpAddr, SocketAddr};
 #[cfg(before_647)]
@@ -71,29 +69,18 @@ impl Body {
     }
 }
 
-/// This revision's web client page. Its one dynamic line is
-/// `new Client({{nodeid}}, {{lowmem}}, {{members}});`, filled in by
-/// [`render_client`].
-#[cfg(rev = "225")]
-const CLIENT_HTML: &str = include_str!("../../public/225/client.html");
-#[cfg(rev = "244")]
-const CLIENT_HTML: &str = include_str!("../../public/244/client.html");
-#[cfg(rev = "245.2")]
-const CLIENT_HTML: &str = include_str!("../../public/245.2/client.html");
-#[cfg(rev = "254")]
-const CLIENT_HTML: &str = include_str!("../../public/254/client.html");
-#[cfg(rev = "274")]
-const CLIENT_HTML: &str = include_str!("../../public/274/client.html");
-#[cfg(rev = "289")]
-const CLIENT_HTML: &str = include_str!("../../public/289/client.html");
-#[cfg(rev = "530")]
-const CLIENT_HTML: &str = include_str!("../../public/530/client.html");
+/// This revision's web client page, as rs-lazarus built it. It loads `client.js` from beside it,
+/// and the client reads its parameters from the world's `/jav_config.ws`.
+const CLIENT_HTML: &str = include_str!(concat!("../../public/", env!("REV"), "/client.html"));
+
+/// The page's script tag for the client, which [`render_client`] points at this world's
+/// versioned client.js, after device.js.
+#[cfg(before_647)]
+const CLIENT_SCRIPT: &str = "<script type=\"module\" src=\"client.js\"></script>";
 
 pub async fn serve(
     host: String,
     port: u16,
-    nodeid: String,
-    members: bool,
     server_state: ServerIO,
     guard: ConnectionGuard,
     js5_guard: ConnectionGuard,
@@ -120,7 +107,6 @@ pub async fn serve(
             }
         };
 
-        let nodeid = nodeid.clone();
         let server_state = server_state.clone();
         let guard = guard.clone();
         let js5_guard = js5_guard.clone();
@@ -129,8 +115,6 @@ pub async fn serve(
         tokio::spawn(async move {
             handle_connection(
                 stream,
-                nodeid,
-                members,
                 server_state,
                 addr,
                 guard,
@@ -148,8 +132,6 @@ pub async fn serve(
 #[allow(clippy::too_many_arguments)]
 async fn handle_connection(
     mut stream: TcpStream,
-    nodeid: String,
-    members: bool,
     server_state: ServerIO,
     peer: SocketAddr,
     guard: ConnectionGuard,
@@ -291,16 +273,8 @@ async fn handle_connection(
             break;
         }
 
-        let (status, headers, body) = route(
-            path,
-            query,
-            &nodeid,
-            members,
-            &server_state,
-            jaggrab_only,
-            site_origin,
-        )
-        .await;
+        let (status, headers, body) =
+            route(path, query, &server_state, jaggrab_only, site_origin).await;
 
         // Check if client wants to close
         let connection_close = raw.to_ascii_lowercase().contains("connection: close");
@@ -343,9 +317,9 @@ async fn handle_connection(
 #[cfg(since_647)]
 pub static LOBBY_HTTP: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 
-/// The rev-647 desktop client bootstraps from `/jav_config.ws` and fetches the
-/// cache over JS5 — the jag-era cache/CRC endpoints don't exist in that era.
-#[cfg(since_647)]
+/// The revision's applet parameters: the web client reads the `param=` lines of the world's
+/// `/jav_config.ws` (its page's query can override them), and from 647 the desktop client starts
+/// from the whole file.
 const JAV_CONFIG: &str = include_str!(concat!("../../public/", env!("REV"), "/jav_config.ws"));
 
 /// `worldflags` for a world, as May 2011's world pages gave it: world1, a free world, `0`; the
@@ -357,11 +331,23 @@ fn world_flags(members: bool) -> u8 {
     u8::from(members)
 }
 
-#[cfg(since_647)]
-pub fn client_config(world: &str, id: u16, lobby: &str, lobby_id: u16, members: bool) -> String {
+/// This world's `jav_config.ws`: the revision's own, with this world's address, ids and
+/// membership in place of the ones it ships with.
+pub fn client_config(
+    world: &str,
+    id: u16,
+    nodeid: &str,
+    lobby: &str,
+    lobby_id: u16,
+    members: bool,
+) -> String {
     let mut config = String::new();
     for line in JAV_CONFIG.lines() {
         let (prefix, value) = match line.split_once('=') {
+            _ if line.starts_with("param=nodeid=") => ("param=nodeid=", nodeid.to_owned()),
+            _ if line.starts_with("param=free=") => {
+                ("param=free=", if members { "0" } else { "1" }.to_owned())
+            }
             Some(("codebase", _)) if world.contains(':') => {
                 ("codebase=", format!("http://[{world}]"))
             }
@@ -375,6 +361,7 @@ pub fn client_config(world: &str, id: u16, lobby: &str, lobby_id: u16, members: 
             }
             _ if line.starts_with("param=10=") => ("param=10=", lobby.to_owned()),
             _ if line.starts_with("param=gameaddress=") => ("param=gameaddress=", world.to_owned()),
+            #[cfg(since_647)]
             _ if line.starts_with("param=worldflags=") => {
                 ("param=worldflags=", world_flags(members).to_string())
             }
@@ -499,11 +486,11 @@ fn touch_device(head: &str) -> bool {
 const SECURITY_HEADERS: &str =
     "X-Content-Type-Options: nosniff\r\nReferrer-Policy: strict-origin-when-cross-origin\r\n";
 
-const ISOLATION_HEADERS: &str = if cfg!(rev = "530") {
-    "Cross-Origin-Opener-Policy: same-origin\r\nCross-Origin-Embedder-Policy: require-corp\r\n"
-} else {
-    ""
-};
+/// Sent on every HTTP response: the page is cross-origin isolated, so the web client can keep its
+/// files in OPFS through its disk worker and draw through its render worker (both share memory
+/// with the page). Everything the world's pages load comes from the world itself.
+const ISOLATION_HEADERS: &str =
+    "Cross-Origin-Opener-Policy: same-origin\r\nCross-Origin-Embedder-Policy: require-corp\r\n";
 
 /// Whether a WebSocket handshake comes from a page this host served: its
 /// `Origin` names the same host (and port) as its `Host`. The web client
@@ -523,14 +510,12 @@ fn same_origin(req: &Request) -> bool {
 async fn route(
     path: &str,
     query: &str,
-    nodeid: &str,
-    members: bool,
     state: &ServerIO,
     jaggrab_only: bool,
     site_origin: Option<&'static str>,
 ) -> (&'static str, String, Body) {
     #[cfg(since_647)]
-    let _ = (query, nodeid, members, jaggrab_only, site_origin);
+    let _ = (query, jaggrab_only, site_origin);
     #[cfg(rev = "530")]
     let _ = jaggrab_only;
     #[cfg(before_647)]
@@ -541,53 +526,58 @@ async fn route(
     if jaggrab_only && matches_cache(path) {
         return not_found();
     }
-    #[cfg(before_647)]
-    if let Some(response) = route_client(
-        path,
-        query,
-        #[cfg(rev = "530")]
-        state.world.id,
-        nodeid,
-        members,
-        || cache.read(client_version),
-        site_origin,
-    ) {
+    #[cfg(rev = "647")]
+    if let Some(response) = world_host_page(path) {
         return response;
     }
-    #[cfg(since_647)]
     let Some(config) = &state.jav_config else {
         return not_found();
     };
     match path {
-        #[cfg(since_647)]
         "/jav_config.ws" => (
             "200 OK",
             format!(
-                "Content-Type: text/plain; charset=ISO-8859-1\r\nContent-Length: {}\r\n",
+                "Content-Type: text/plain; charset=ISO-8859-1\r\nCache-Control: no-cache\r\nContent-Length: {}\r\n",
                 config.len()
             ),
             Body::Owned(config.as_bytes().to_vec()),
         ),
-        // The web client, built into public/<REV> by client-ts's `build:majula`.
-        // The website frames `/rs2.cgi`; the page passes its query to the client.
-        #[cfg(since_647)]
-        "/" | "/rs2.cgi" | "/client.js" => {
-            let (file, kind) = match path {
-                "/client.js" => ("client.js", "application/javascript"),
-                _ => ("client.html", "text/html; charset=UTF-8"),
-            };
-            match fs::read(format!("public/{}/{file}", env!("REV"))).await {
-                Ok(bytes) => (
-                    "200 OK",
-                    format!(
-                        "Content-Type: {kind}\r\nCache-Control: no-cache\r\nContent-Length: {}\r\n",
-                        bytes.len()
-                    ),
-                    Body::Owned(bytes),
+        // The web client (public/<REV>, built by rs-lazarus). The website frames
+        // it; the page's query overrides the client's parameters.
+        #[cfg(before_647)]
+        "/" => {
+            let bytes = render_client(cache.read(client_version)).into_bytes();
+            let len = bytes.len();
+            (
+                "200 OK",
+                format!(
+                    "Content-Type: text/html; charset=UTF-8\r\nCache-Control: no-cache\r\n{}Content-Length: {len}\r\n",
+                    frame_ancestors(site_origin)
                 ),
-                Err(_) => not_found(),
-            }
+                Body::Owned(bytes),
+            )
         }
+        #[cfg(since_647)]
+        "/" => (
+            "200 OK",
+            format!(
+                "Content-Type: text/html; charset=UTF-8\r\nCache-Control: no-cache\r\nContent-Length: {}\r\n",
+                CLIENT_HTML.len()
+            ),
+            Body::Owned(CLIENT_HTML.as_bytes().to_vec()),
+        ),
+        #[cfg(since_647)]
+        "/client.js" => match fs::read(concat!("public/", env!("REV"), "/client.js")).await {
+            Ok(bytes) => (
+                "200 OK",
+                format!(
+                    "Content-Type: application/javascript\r\nCache-Control: no-cache\r\nContent-Length: {}\r\n",
+                    bytes.len()
+                ),
+                Body::Owned(bytes),
+            ),
+            Err(_) => not_found(),
+        },
         #[cfg(since_647)]
         "/client.jar" => match fs::read(concat!("public/", env!("REV"), "/client.jar")).await {
             Ok(bytes) => {
@@ -600,12 +590,6 @@ async fn route(
             }
             Err(_) => not_found(),
         },
-        #[cfg(before_530)]
-        "/" => (
-            "302 Found",
-            "Location: /rs2.cgi?lowmem=0&plugin=0\r\nContent-Length: 0\r\n".into(),
-            Body::Empty,
-        ),
         #[cfg(before_530)]
         "/worldmap" => {
             let bytes = render_worldmap(cache.read(|cache| asset_version(cache, "/mapview.js")))
@@ -651,10 +635,8 @@ async fn route(
         #[cfg(before_647)]
         "/device.js" => DEVICE_SCRIPT.serve(query),
         #[cfg(before_530)]
-        "/gpu.js" => GPU_SCRIPT.serve(query),
-        #[cfg(before_530)]
         "/replay" => {
-            let bytes = render_replay(nodeid, members, cache.read(client_version)).into_bytes();
+            let bytes = render_replay(cache.read(client_version)).into_bytes();
             let len = bytes.len();
             (
                 "200 OK",
@@ -792,114 +774,28 @@ fn read_asset(path: &str, cache: &CacheStore) -> Option<(&'static str, Body)> {
 }
 
 #[cfg(before_647)]
-fn route_client(
-    path: &str,
-    query: &str,
-    #[cfg(rev = "530")] world_id: u16,
-    nodeid: &str,
-    members: bool,
-    version: impl FnOnce() -> Option<u32>,
-    site_origin: Option<&str>,
-) -> Option<(&'static str, String, Body)> {
-    #[cfg(rev = "530")]
-    let lowmem = {
-        let page = match path {
-            "/" | "/rs2.cgi" => "/rs2.cgi",
-            "/worldmap" => "/worldmap",
-            _ => return None,
-        };
-        let mut params =
-            form_urlencoded::Serializer::new(format!("worldid={world_id}&modewhere=1&modewhat=0"));
-        for (key, value) in form_urlencoded::parse(query.as_bytes()) {
-            if !matches!(
-                key.as_ref(),
-                "worldid" | "modewhere" | "modewhat" | "plugin" | "lowmem" | "world"
-            ) {
-                params.append_pair(&key, &value);
-            }
-        }
-        let canonical = params.finish();
-        if path != page || query != canonical {
-            return Some((
-                "302 Found",
-                format!("Location: {page}?{canonical}\r\nContent-Length: 0\r\n"),
-                Body::Empty,
-            ));
-        }
-        false
-    };
-    #[cfg(before_530)]
-    let lowmem = match path {
-        "/rs2.cgi" => {
-            let params = parse_query(query);
-            // Only ever echoed as parsed numbers: they end up in a redirect
-            // header and in the page's JavaScript.
-            let plugin = query_number(&params, "plugin");
-            let lowmem = query_number(&params, "lowmem") != 0;
-            // The world's own applet parameters ride along: the web client reads its parameters
-            // from the page's address (its node id, and `free=1` on a free-to-play world).
-            let free = if members { "0" } else { "1" };
-            if !params.contains_key("plugin")
-                || !params.contains_key("lowmem")
-                || params.get("nodeid").map(String::as_str) != Some(nodeid)
-                || params.get("free").map(String::as_str) != Some(free)
-            {
-                return Some((
-                    "302 Found",
-                    format!(
-                        "Location: /rs2.cgi?lowmem={}&plugin={}&nodeid={nodeid}&free={free}\r\nContent-Length: 0\r\n",
-                        u8::from(lowmem),
-                        plugin
-                    ),
-                    Body::Empty,
-                ));
-            }
-            lowmem
-        }
-        _ => return None,
-    };
-    let bytes = render_client(nodeid, lowmem, members, version()).into_bytes();
-    let len = bytes.len();
-    Some((
-        "200 OK",
-        format!(
-            "Content-Type: text/html; charset=UTF-8\r\nCache-Control: no-cache\r\n{}Content-Length: {len}\r\n",
-            frame_ancestors(site_origin)
+/// The client page, with device.js loaded first. With `version`, it loads
+/// `client.js?v=<version>`: a client.js that changes (a new release, or
+/// `deploy/web/patch.py` patching in a new login key) gets a new URL, so no
+/// browser or Cloudflare cache serves the old one.
+fn render_client(version: Option<u32>) -> String {
+    CLIENT_HTML.replacen(
+        CLIENT_SCRIPT,
+        &format!(
+            "<script src=\"/device.js?v={}\"></script>\n    <script type=\"module\" src=\"{}\"></script>",
+            DEVICE_SCRIPT.version,
+            client_src(version)
         ),
-        Body::Owned(bytes),
-    ))
+        1,
+    )
 }
 
 #[cfg(before_647)]
-/// With `version`, the page imports `client.js?v=<version>`: a client.js that
-/// changes (a new release, or `deploy/web/patch.py` patching in a new login key)
-/// gets a new URL, so no browser or Cloudflare cache serves the old one.
-fn render_client(nodeid: &str, lowmem: bool, members: bool, version: Option<u32>) -> String {
-    #[cfg(before_530)]
-    let device = format!(
-        "<script src=\"/device.js?v={}\"></script>\n    <script src=\"/gpu.js?v={}\"></script>\n    <script type=\"module\">",
-        DEVICE_SCRIPT.version, GPU_SCRIPT.version
-    );
-    #[cfg(rev = "530")]
-    let device = format!(
-        "<script src=\"/device.js?v={}\"></script>\n    <script type=\"module\">",
-        DEVICE_SCRIPT.version
-    );
-    let html = CLIENT_HTML
-        .replacen("<script type=\"module\">", &device, 1)
-        .replace("{{nodeid}}", nodeid)
-        .replace("{{lowmem}}", if lowmem { "1" } else { "0" })
-        .replace("{{members}}", if members { "true" } else { "false" });
-    // The web client's page starts "client.js" in a worker, named relative to the page: here it is
-    // this revision's static asset.
-    let client = match version {
-        Some(v) => format!("\"/{REVISION}/client.js?v={v:08x}\""),
-        None => format!("\"/{REVISION}/client.js\""),
-    };
-    let html = html.replace("\"client.js\"", &client);
+/// This world's client.js, named with its CRC when it has one.
+fn client_src(version: Option<u32>) -> String {
     match version {
-        Some(v) => html.replace("client.js'", &format!("client.js?v={v:08x}'")),
-        None => html,
+        Some(v) => format!("/{REVISION}/client.js?v={v:08x}"),
+        None => format!("/{REVISION}/client.js"),
     }
 }
 
@@ -947,39 +843,31 @@ impl Script {
 static REPLAY_SCRIPT: LazyLock<Script> = LazyLock::new(|| Script::new(include_str!("replay.js")));
 
 #[cfg(before_530)]
-/// The replay page: this revision's client, with replay.js loaded first to
-/// stand in for the world.
-fn render_replay(nodeid: &str, members: bool, version: Option<u32>) -> String {
-    let (width, height) = if cfg!(rev = "225") {
-        (789, 532)
-    } else {
-        (765, 503)
-    };
-    let query = version.map_or_else(String::new, |v| format!("?v={v:08x}"));
-    let script = &REPLAY_SCRIPT.version;
-    format!(
-        r#"<!DOCTYPE html>
-<html data-rev="{REVISION}">
-<head>
-<meta charset="utf-8">
-<title>Replay</title>
-<style>
-html, body {{ margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }}
-#game {{ position: relative; width: 100vw; height: 100vh; }}
-#canvas {{ display: block; width: 100%; height: 100%; image-rendering: pixelated; }}
-</style>
-<script src="/replay.js?v={script}"></script>
-</head>
-<body>
-<div id="game"><canvas id="canvas" width="{width}" height="{height}"></canvas></div>
-<script type="module">
-import {{ Client }} from './{REVISION}/client.js{query}';
-window.__replay.start(new Client({nodeid}, 0, {members}));
-</script>
-</body>
-</html>
-"#
-    )
+/// The replay page: this revision's client page, with replay.js loaded first
+/// to stand in for the world.
+fn render_replay(version: Option<u32>) -> String {
+    CLIENT_HTML
+        .replacen(
+            "<html lang=\"en\">",
+            &format!("<html lang=\"en\" data-rev=\"{REVISION}\">"),
+            1,
+        )
+        .replacen(
+            "</head>",
+            &format!(
+                "    <script src=\"/replay.js?v={}\"></script>\n</head>",
+                REPLAY_SCRIPT.version
+            ),
+            1,
+        )
+        .replacen(
+            CLIENT_SCRIPT,
+            &format!(
+                "<script type=\"module\" src=\"{}\"></script>",
+                client_src(version)
+            ),
+            1,
+        )
 }
 
 #[cfg(before_530)]
@@ -1034,12 +922,6 @@ static LIVEMAP_SCRIPT: LazyLock<Script> = LazyLock::new(|| Script::new(include_s
 /// device.js), with this deploy's key and names. Only the game's own page
 /// loads it: replays play without it.
 static DEVICE_SCRIPT: LazyLock<Script> = LazyLock::new(|| Script::new(&device::setup().source));
-
-#[cfg(before_530)]
-/// GPU scaling options for the game's page: WebGPU draws the client's frames
-/// again, scaled by a shader, over its canvas. Only the game's own page loads
-/// it.
-static GPU_SCRIPT: LazyLock<Script> = LazyLock::new(|| Script::new(include_str!("gpu.js")));
 
 #[cfg(before_530)]
 /// The world map viewer with livemap.js drawing players over it, for the
@@ -1100,10 +982,50 @@ fn asset_version(cache: &CacheStore, path: &str) -> Option<u32> {
     Some(getcrc(data, 0, data.len()) as u32)
 }
 
-/// A numeric query parameter; missing or non-numeric reads as 0.
-#[cfg(before_530)]
-fn query_number(params: &HashMap<String, String>, key: &str) -> u8 {
-    params.get(key).and_then(|v| v.parse().ok()).unwrap_or(0)
+/// The pages a May 2011 world host (`world<N>.runescape.com`) served beside the game: `blank.ws`,
+/// the black page the world page, the error pages' advert frame and the client open, and the
+/// `error_game_<name>.ws` pages the client sends the browser to when it stops (its codebase is
+/// the world host, so they are relative to it). Each is in `world_pages/`, from the Wayback
+/// Machine: `blank.ws` verbatim (world1, 16 March 2011); the error pages on the 26 May 2011
+/// `error_game_crash.ws` (world100), which they all shared, each with its own heading and text
+/// from its nearest capture. Changed from the captures: no Google Analytics, and the Jagex hosts
+/// are this site's paths. 2011 links put `a=<affiliate>/`, `c=<token>/`, `k=3/` or `l=<lang>/`
+/// in front; any such prefix serves the same page. Names never captured (alreadyloaded,
+/// invalidhost, js5proxy_*) get `None`, and the old answer.
+#[cfg(rev = "647")]
+fn world_host_page(path: &str) -> Option<(&'static str, String, Body)> {
+    let mut rest = path.strip_prefix('/')?;
+    while let Some((segment, tail)) = rest.split_once('/') {
+        let bytes = segment.as_bytes();
+        if bytes.len() < 2 || !bytes[0].is_ascii_lowercase() || bytes[1] != b'=' {
+            return None;
+        }
+        rest = tail;
+    }
+    let page: &[u8] = match rest {
+        "blank.ws" => include_bytes!("../world_pages/blank.ws"),
+        "error_game_crash.ws" => include_bytes!("../world_pages/error_game_crash.ws"),
+        "error_game_js5connect.ws" => include_bytes!("../world_pages/error_game_js5connect.ws"),
+        "error_game_js5connect_full.ws" => {
+            include_bytes!("../world_pages/error_game_js5connect_full.ws")
+        }
+        "error_game_js5connect_outofdate.ws" => {
+            include_bytes!("../world_pages/error_game_js5connect_outofdate.ws")
+        }
+        "error_game_js5crc.ws" => include_bytes!("../world_pages/error_game_js5crc.ws"),
+        "error_game_js5io.ws" => include_bytes!("../world_pages/error_game_js5io.ws"),
+        "error_game_wrongjava.ws" => include_bytes!("../world_pages/error_game_wrongjava.ws"),
+        _ => return None,
+    };
+    // The headers the captures show (JAGeX/3.1): never cached.
+    Some((
+        "200 OK",
+        format!(
+            "Content-Type: text/html; charset=ISO-8859-1\r\nCache-Control: no-cache\r\nPragma: no-cache\r\nExpires: Thu, 01-Jan-1970 00:00:00 GMT\r\nContent-Length: {}\r\n",
+            page.len()
+        ),
+        Body::Owned(page.to_vec()),
+    ))
 }
 
 fn bad_request() -> (&'static str, String, Body) {
@@ -1118,26 +1040,75 @@ fn not_found() -> (&'static str, String, Body) {
     ("404 Not Found", "Content-Length: 0\r\n".into(), Body::Empty)
 }
 
-#[cfg(before_530)]
-fn parse_query(query: &str) -> HashMap<String, String> {
-    query
-        .split('&')
-        .filter_map(|pair| {
-            let mut it = pair.splitn(2, '=');
-            let key = it.next()?.to_string();
-            let val = it.next().unwrap_or("").to_string();
-            if key.is_empty() {
-                None
-            } else {
-                Some((key, val))
-            }
-        })
-        .collect()
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(rev = "647")]
+    #[test]
+    fn world_hosts_serve_2011_s_blank_and_error_pages() {
+        let page = |path: &str| {
+            world_host_page(path).map(|(status, headers, body)| {
+                assert_eq!(status, "200 OK", "{path}");
+                assert!(
+                    headers.contains("Content-Type: text/html; charset=ISO-8859-1\r\n"),
+                    "{path}: {headers}"
+                );
+                assert!(headers.contains("Cache-Control: no-cache\r\n"), "{path}");
+                String::from_utf8_lossy(body.as_bytes()).into_owned()
+            })
+        };
+        assert_eq!(
+            page("/blank.ws").as_deref(),
+            Some(
+                "<html><head><style>body{background-color:black;}</style></head><body></body></html>"
+            )
+        );
+        for (name, heading) in [
+            (
+                "crash",
+                "Error_game_crash - A problem has occurred while running the game.",
+            ),
+            (
+                "js5connect",
+                "Error_game_js5connect - Unable to connect to update server.",
+            ),
+            ("js5connect_outofdate", "RuneScape has been updated"),
+            ("js5connect_full", "World full"),
+            ("js5crc", "Error_game_js5crc - CRC error."),
+            ("js5io", "Error_game_js5io - I/O error."),
+            ("wrongjava", "Error_game_wrongjava - Java is out of date."),
+        ] {
+            let html = page(&format!("/error_game_{name}.ws")).unwrap_or_else(|| panic!("{name}"));
+            assert!(
+                html.contains(&format!("<div class=\"subsectionHeader\">{heading}</div>")),
+                "{name}"
+            );
+            assert!(
+                html.contains("<h1 class=\"plaque\">\nAn error occurred\n</h1>"),
+                "{name}"
+            );
+            assert!(html.contains("@import url(/css/global-39.css)"), "{name}");
+            assert!(!html.contains("google-analytics"), "{name}");
+        }
+        // 2011's prefixed forms (world1 `c=TfF73zF-H7A/`, May 2011; world2 `k=3/`).
+        assert_eq!(page("/c=TfF73zF-H7A/blank.ws"), page("/blank.ws"));
+        assert_eq!(
+            page("/k=3/error_game_crash.ws"),
+            page("/error_game_crash.ws")
+        );
+        // Never captured, or not a 2011 path: the old answer.
+        for path in [
+            "/error_game_alreadyloaded.ws",
+            "/error_game_.ws",
+            "/blank.html",
+            "/x/blank.ws",
+            "blank.ws",
+            "/rs2.cgi",
+        ] {
+            assert!(page(path).is_none(), "{path}");
+        }
+    }
 
     /// May 2011's world pages: world1 (free) `worldflags` 0, the members worlds 1; the main
     /// site's `affid` 0 and `sitesettings_member` 0. 647's jav_config shipped Miniclip's affid 13,
@@ -1145,14 +1116,10 @@ mod tests {
     #[cfg(rev = "647")]
     #[test]
     fn each_world_s_config_has_2011_s_flags() {
-        let param = |config: &str, name: &str| {
-            config
-                .lines()
-                .find_map(|l| l.strip_prefix(&format!("param={name}=")).map(str::to_owned))
-                .unwrap_or_else(|| panic!("no {name}"))
-        };
-        let world1 = client_config("world1.example", 1, "world1.example", 1001, false);
-        let world2 = client_config("world2.example", 2, "world1.example", 1001, true);
+        let param =
+            |config: &str, name: &str| param(config, name).unwrap_or_else(|| panic!("no {name}"));
+        let world1 = client_config("world1.example", 1, "10", "world1.example", 1001, false);
+        let world2 = client_config("world2.example", 2, "11", "world1.example", 1001, true);
         assert_eq!(param(&world1, "worldflags"), "0", "World 1 is free");
         assert_eq!(param(&world2, "worldflags"), "1", "World 2 is members");
         for config in [&world1, &world2] {
@@ -1168,7 +1135,7 @@ mod tests {
     #[cfg(before_530)]
     #[test]
     fn scripts_are_kept_only_when_named_by_their_crc() {
-        let page = render_replay("10", true, None);
+        let page = render_replay(None);
         let version = &REPLAY_SCRIPT.version;
         assert!(page.contains(&format!("/replay.js?v={version}")));
         let cache = |query: &str| REPLAY_SCRIPT.serve(query).1;
@@ -1177,139 +1144,71 @@ mod tests {
         assert!(cache("v=00000000").contains("no-cache"));
     }
 
-    #[cfg(rev = "530")]
     #[test]
     fn web_client_enables_shared_memory() {
         assert!(ISOLATION_HEADERS.contains("Cross-Origin-Opener-Policy: same-origin\r\n"));
         assert!(ISOLATION_HEADERS.contains("Cross-Origin-Embedder-Policy: require-corp\r\n"));
     }
 
-    #[cfg(rev = "530")]
+    #[cfg(not(rev = "742"))]
+    fn param(config: &str, name: &str) -> Option<String> {
+        config
+            .lines()
+            .find_map(|l| l.strip_prefix(&format!("param={name}=")).map(str::to_owned))
+    }
+
+    /// The jag-era clients take their node and membership from the world's config; the page's
+    /// query (the website's `lowmem`) overrides it in the client.
+    #[cfg(before_530)]
     #[test]
-    fn worldmap_client_page_loads_the_versioned_bundle_in_the_website_frame() {
-        let (status, headers, body) = route_client(
-            "/worldmap",
-            "worldid=1&modewhere=1&modewhat=0",
-            1,
-            "10",
-            true,
-            || Some(0xab12),
-            Some("https://rustcity.org"),
-        )
-        .expect("530 worldmap route");
-        assert_eq!(status, "200 OK");
-        let html = std::str::from_utf8(body.as_bytes()).unwrap();
-        assert!(html.contains("from './530/client.js?v=0000ab12'"));
-        assert!(html.contains("new Client()"));
-        assert!(headers.contains("Cache-Control: no-cache\r\n"));
-        assert!(
-            headers.contains(
-                "Content-Security-Policy: frame-ancestors 'self' https://rustcity.org\r\n"
-            )
-        );
-        assert!(headers.contains(&format!("Content-Length: {}\r\n", html.len())));
+    fn config_carries_the_worlds_node_and_membership() {
+        let free = client_config("", 11, "11", "", 0, false);
+        let members = client_config("", 10, "10", "", 0, true);
+        assert_eq!(param(&free, "nodeid").as_deref(), Some("11"));
+        assert_eq!(param(&free, "free").as_deref(), Some("1"));
+        assert_eq!(param(&members, "nodeid").as_deref(), Some("10"));
+        assert_eq!(param(&members, "free").as_deref(), Some("0"));
+        assert_eq!(param(&members, "lowmem").as_deref(), Some("0"));
+        assert_eq!(param(&members, "portoff").as_deref(), Some("0"));
     }
 
     #[cfg(rev = "530")]
     #[test]
-    fn world_supplies_the_launch_parameters() {
-        for (path, query, page, extra) in [
-            ("/", "", "/rs2.cgi", ""),
-            ("/rs2.cgi", "plugin=0&world=1&lowmem=0", "/rs2.cgi", ""),
-            ("/worldmap", "", "/worldmap", ""),
-            (
-                "/rs2.cgi",
-                "lang=1&worldid=1&modewhat=2&modewhere=0&settings=a%2Bb",
-                "/rs2.cgi",
-                "&lang=1&settings=a%2Bb",
-            ),
-        ] {
-            let (status, headers, _) =
-                route_client(path, query, 301, "10", true, || None, None).unwrap();
-            let canonical = format!("worldid=301&modewhere=1&modewhat=0{extra}");
-            assert_eq!(status, "302 Found");
-            assert!(headers.contains(&format!("Location: {page}?{canonical}\r\n")));
-            assert_eq!(
-                route_client(page, &canonical, 301, "10", true, || None, None)
-                    .unwrap()
-                    .0,
-                "200 OK"
-            );
-        }
+    fn config_carries_the_world_id() {
+        let config = client_config("", 301, "10", "", 0, true);
+        assert_eq!(param(&config, "worldid").as_deref(), Some("301"));
+        assert_eq!(param(&config, "modewhere").as_deref(), Some("1"));
+        assert_eq!(param(&config, "modewhat").as_deref(), Some("0"));
     }
 
+    /// The replay page is the client's own page, with replay.js before the
+    /// client and no device.js.
     #[cfg(before_530)]
     #[test]
-    fn bare_game_url_redirects_to_its_canonical_query() {
-        let (status, headers, _) = route_client("/rs2.cgi", "", "10", true, || None, None).unwrap();
-        assert_eq!(status, "302 Found");
-        assert!(headers.contains("Location: /rs2.cgi?lowmem=0&plugin=0&nodeid=10&free=0\r\n"));
-    }
-
-    #[cfg(before_530)]
-    #[test]
-    fn game_url_carries_the_worlds_node_and_membership() {
-        let route = |query, nodeid, members| {
-            route_client("/rs2.cgi", query, nodeid, members, || None, None).unwrap()
-        };
-        assert_eq!(
-            route("lowmem=1&plugin=0&nodeid=10&free=0", "10", true).0,
-            "200 OK"
-        );
-        assert_eq!(
-            route("lowmem=1&plugin=0&nodeid=11&free=1", "11", false).0,
-            "200 OK"
-        );
-        // The website frames the bare address; another world's or a stale membership is replaced.
-        for (query, nodeid, members, location) in [
-            (
-                "plugin=0&world=1&lowmem=0",
-                "10",
-                false,
-                "/rs2.cgi?lowmem=0&plugin=0&nodeid=10&free=1",
-            ),
-            (
-                "lowmem=1&plugin=0&nodeid=10&free=0",
-                "11",
-                true,
-                "/rs2.cgi?lowmem=1&plugin=0&nodeid=11&free=0",
-            ),
-            (
-                "lowmem=0&plugin=0&nodeid=10&free=0",
-                "10",
-                false,
-                "/rs2.cgi?lowmem=0&plugin=0&nodeid=10&free=1",
-            ),
-        ] {
-            let (status, headers, _) = route(query, nodeid, members);
-            assert_eq!(status, "302 Found");
-            assert!(
-                headers.contains(&format!("Location: {location}\r\n")),
-                "{query} -> {headers}"
-            );
-        }
-    }
-
-    #[cfg(before_530)]
-    #[test]
-    fn client_page_fills_every_marker() {
-        let html = render_client("10", true, false, None);
-        // A page that takes its parameters from its address (the web client's) has no markers.
-        if CLIENT_HTML.contains("{{nodeid}}") {
-            assert!(html.contains("new Client(10, 1, false);"));
-        }
-        assert!(!html.contains("{{"));
+    fn replay_page_loads_replay_js_before_the_client() {
+        let page = render_replay(Some(0xab12));
+        let replay = page.find("/replay.js?v=").expect("no replay.js");
+        let client = page
+            .find(&format!("src=\"/{REVISION}/client.js?v=0000ab12\""))
+            .expect("no client.js");
+        assert!(replay < client);
+        assert!(page.contains(&format!("data-rev=\"{REVISION}\"")));
+        assert!(!page.contains("device.js"));
+        assert!(page.contains("<canvas id=\"canvas\""));
     }
 
     #[cfg(before_647)]
     #[test]
     fn client_page_measures_the_device_before_the_client_loads() {
         assert!(!device::setup().source.contains("__DEVICE_"));
-        let html = render_client("10", true, false, None);
+        let html = render_client(None);
         let script = format!("/device.js?v={}", DEVICE_SCRIPT.version);
         let device = html.find(&script).expect("no device.js");
-        // The page's script, which imports the client (or starts it in a worker).
-        let client = html.find("<script type=\"module\">").unwrap();
+        let client = html
+            .find(&format!(
+                "<script type=\"module\" src=\"/{REVISION}/client.js\">"
+            ))
+            .expect("no client.js");
         assert!(device < client);
         assert_eq!(html.matches("device.js").count(), 1);
     }
@@ -1365,20 +1264,14 @@ mod tests {
     #[cfg(before_647)]
     #[test]
     fn client_page_versions_its_client_js() {
-        let html = render_client("10", true, false, Some(0xab12));
-        // An imported client.js ('…/client.js') or the web client's worker ("/<rev>/client.js").
-        assert_eq!(html.matches("/client.js?v=0000ab12").count(), 1);
+        let html = render_client(Some(0xab12));
+        assert_eq!(
+            html.matches(&format!("/{REVISION}/client.js?v=0000ab12"))
+                .count(),
+            1
+        );
         assert!(!html.contains("\"client.js\""));
-        assert!(!render_client("10", true, false, None).contains("client.js?v="));
-    }
-
-    #[cfg(before_530)]
-    #[test]
-    fn query_numbers_never_echo_text() {
-        let params = parse_query("plugin=3&lowmem=0);alert(document.cookie);(0");
-        assert_eq!(query_number(&params, "plugin"), 3);
-        assert_eq!(query_number(&params, "lowmem"), 0);
-        assert_eq!(query_number(&params, "missing"), 0);
+        assert!(!render_client(None).contains("client.js?v="));
     }
 
     #[test]
