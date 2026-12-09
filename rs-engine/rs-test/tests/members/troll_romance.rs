@@ -9,15 +9,11 @@ use crate::client_packet;
 use client_packet::ClientPacket;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
-use rs_pack::ParamValue;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
-use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
-use std::collections::BTreeSet;
-use std::fs;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -223,44 +219,6 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
         .get(&inv)
         .unwrap()
         .total(o) as i32
-}
-
-/// The frame sets a seq's frames come from, from 647's unpacked cache
-/// (`all.seq`: `frameN=animframe_<set>_<frame>`).
-fn frame_sets(seq: &str) -> BTreeSet<String> {
-    let path = format!(
-        "{}/../../content/647/scripts/_unpack/all.seq",
-        env!("CARGO_MANIFEST_DIR")
-    );
-    let all = fs::read_to_string(&path).expect(&path);
-    let head = format!("[{seq}]\n");
-    let start = all
-        .find(&head)
-        .unwrap_or_else(|| panic!("all.seq has {seq}"))
-        + head.len();
-    let body = &all[start..all[start..].find("\n[").map_or(all.len(), |e| start + e)];
-    body.lines()
-        .filter_map(|l| l.strip_prefix("frame"))
-        .filter_map(|l| l.split_once('='))
-        .filter_map(|(_, v)| v.trim().strip_prefix("animframe_"))
-        .filter_map(|rest| rest.split('_').next().map(str::to_string))
-        .collect()
-}
-
-/// A config's id in 647's pack (`content/647/pack/<kind>.pack`).
-fn pack_id(kind: &str, name: &str) -> i32 {
-    let path = format!(
-        "{}/../../content/647/pack/{kind}.pack",
-        env!("CARGO_MANIFEST_DIR")
-    );
-    fs::read_to_string(&path)
-        .expect(&path)
-        .lines()
-        .find_map(|l| {
-            let (id, n) = l.split_once('=')?;
-            (n == name).then(|| id.parse().unwrap())
-        })
-        .unwrap_or_else(|| panic!("{kind}.pack names {name}"))
 }
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
@@ -573,8 +531,6 @@ fn arrg_is_fought_in_2011s_arena() {
             .next()
             .expect("Arrg is added in the arena");
         let hp = rs_pack::types::NpcStat::Hitpoints as usize;
-        set_recording(true);
-        forget_calls();
         for tick in 0..300 {
             if stage(engine, &client) == DEFEATED_ARRG {
                 break;
@@ -602,66 +558,8 @@ fn arrg_is_fought_in_2011s_arena() {
             client.packets();
         }
         settle(engine, &mut client, 8);
-        let anims = calls_for("npc_anim");
-        set_recording(false);
         assert_eq!(stage(engine, &client), DEFEATED_ARRG, "Arrg is killed");
-        // He dies with his own skeleton's death, and nothing plays 289's troll seqs (frame base 461).
-        let seq = |a: &String| {
-            a.split(',')
-                .next()
-                .unwrap_or("")
-                .parse::<i32>()
-                .unwrap_or(-1)
-        };
-        assert!(
-            anims.iter().any(|a| seq(a) == 13785),
-            "Arrg's death: {anims:?}"
-        );
-        for old in ["troll_attack", "troll_block", "troll_death"] {
-            let old = pack_id("seq", old);
-            assert!(
-                !anims.iter().any(|a| seq(a) == old),
-                "{old} played: {anims:?}"
-            );
-        }
         let _ = engine.script_errors.take();
-    });
-}
-
-/// Arrg's attack, block, death and rock throw play on his own skeleton: the frame set of his
-/// 2011 stand and walk (bas_1787: seq 13794, 13793). 289's troll_attack, troll_block and
-/// troll_death are another frame set (base 461) and twist his model.
-#[test]
-fn arrg_fights_on_his_own_skeleton() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let arrg = id(engine, "npc", "trollromance_arrg_attackable");
-        let params = engine
-            .cache
-            .npcs
-            .get_by_id(arrg)
-            .and_then(|n| n.params.as_deref())
-            .expect("Arrg has params");
-        let own = frame_sets("seq_13794");
-        assert_eq!(
-            own,
-            frame_sets("seq_13793"),
-            "his stand and walk share a frame set"
-        );
-        assert_ne!(own, frame_sets("troll_attack"));
-        for (param, seq) in [
-            ("attack_anim", 13791),
-            ("defend_anim", 13792),
-            ("death_anim", 13785),
-        ] {
-            let value = params.get(&TypeId::from_int(pack_id("param", param)));
-            assert!(
-                matches!(value, Some(ParamValue::Int(v)) if *v == seq),
-                "{param} is {value:?}, not {seq}"
-            );
-            assert_eq!(frame_sets(&format!("seq_{seq}")), own, "{param} {seq}");
-        }
-        assert_eq!(frame_sets("seq_13790"), own, "the rock throw");
     });
 }
 

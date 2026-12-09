@@ -114,9 +114,8 @@ def_int $attack_roll = ~npc_ranged_attack_roll;
 def_int $defence_roll = ~player_defence_roll_specific(npc_param(damagetype));
 def_int $maxhit = ~npc_ranged_maxhit;
 
-// 289 plays troll_rock_throw_lefthand (seq 1488) here; cache 786 has no seq 1488. seq_13790 is the throw
-// on Arrg's frame base (2400): it carries vorbis_3425, the sound of the named fris_trollking_throw_left_arm.
-npc_anim(seq_13790, 0);
+// 289 plays troll_rock_throw_lefthand (seq 1488) here: cache 786 has no seq 1488, and 2011's trolls are
+// remodelled. Arrg's throw anim is not found, so none is played.
 sound_synth(npc_param(rangeattack_sound), 1, 0);
 
 %npc_action_delay = add(map_clock, npc_param(attackrate));
