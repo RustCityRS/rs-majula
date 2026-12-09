@@ -411,6 +411,7 @@ if (inv_total(inv, $bar) < $bar_amount) {
 inv_del(inv, $bar, $bar_amount);
 // add product
 inv_add(inv, $product, $product_amount);
+~task_lumbridge_smithed($product);
 // add smithing xp
 def_struct $struct = oc_param($bar, smithing_anvil_struct);
 // 289 pays with stat_advance, here and below; 2011's xp counter
