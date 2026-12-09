@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Rebuild a revision's original Java client with the repository's login and JS5 RSA key
-(and, for 647, 648's socket reader fix), changing nothing else."""
+"""Rebuild a revision's original Java client with the repository's login and JS5 RSA key,
+changing nothing else."""
 
 import argparse
 import hashlib
@@ -8,32 +8,25 @@ import io
 import re
 import struct
 import subprocess
-import sys
 from pathlib import Path
 from urllib.request import urlopen
 from zipfile import ZipFile
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from patch_client_reader import fix_reader  # noqa: E402
-
 ROOT = Path(__file__).resolve().parents[2]
 
-# Per revision: where the original JAR comes from (None: pass --original), its SHA-256, the
-# modulus constants by class as (digits, leading digits that pick it out), and whether the
-# socket reader fix applies.
+# Per revision: where the original JAR comes from (None: pass --original), its SHA-256 and the
+# modulus constants by class as (digits, leading digits that pick it out).
 REVS = {
     "647": {
         "source": "https://archive.openrs2.org/clients/31063.dat",
         "sha256": "b7d38915a8fb878d2e2762ba63dac195e68fc8a7ecd9dcc1e738e17f875b6086",
         "moduli": {"kw.class": [(128, b"")], "jf.class": [(1024, b"")]},
-        "fix_reader": True,
     },
     # ap holds a second, unused 128-digit constant, so the login modulus is picked by prefix.
     "742": {
         "source": None,
         "sha256": "5880bbdd9287ef530dca72f33443acd43314e73aab4b6c77592fd361a2fe82d6",
         "moduli": {"ap.class": [(1024, b""), (128, b"b53461e2")]},
-        "fix_reader": False,
     },
 }
 
@@ -82,22 +75,19 @@ def main():
 
     output = io.BytesIO()
     with ZipFile(io.BytesIO(original)) as source, ZipFile(output, "w") as patched:
-        reader, fixed = fix_reader(source) if rev["fix_reader"] else (None, None)
         for entry in source.infolist():
             data = source.read(entry)
             for digits, prefix in rev["moduli"].get(entry.filename, []):
                 data = patch_modulus(data, digits, prefix, modulus)
-            if entry.filename == reader:
-                data = fixed
             patched.writestr(entry, data)
 
-    expected = set(rev["moduli"]) | ({reader} if reader else set())
+    expected = set(rev["moduli"])
     with ZipFile(io.BytesIO(original)) as source, ZipFile(output) as patched:
         changed = {name for name in source.namelist() if source.read(name) != patched.read(name)}
         if changed != expected:
             raise ValueError(f"Unexpected changed entries: {changed}")
 
-    what = "the RSA modulus constants" + (" and the socket reader check" if reader else "")
+    what = "the RSA modulus constants"
     if args.check:
         with ZipFile(output_path) as existing, ZipFile(output) as patched:
             if existing.namelist() != patched.namelist():
