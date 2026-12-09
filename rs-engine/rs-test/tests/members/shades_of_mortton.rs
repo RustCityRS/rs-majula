@@ -582,6 +582,8 @@ fn the_diary_starts_the_quest() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "mortdiary", 0);
+        // Mort'ton's shades hunt the player at the shelf; this test is about the diary.
+        rs_test::world::calm(engine, SHELF.0, SHELF.1, 16);
         // The shelf hangs on the wall of its own tile.
         tele(engine, &mut client, SHELF, 0);
         let t = op_loc(engine, &mut client, 1, "shades_experimentshelf", SHELF, &[]);

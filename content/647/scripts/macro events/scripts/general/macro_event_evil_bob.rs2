@@ -39,8 +39,7 @@
 // Evil Bob's "meow" text, the player's tile and Bob's and the Servant's on the
 // island, where the nets lie, the camera's tiles, how long a cast takes, the
 // player's animation at the pot, what talking to Bob without a fish or the
-// portal before he sleeps does, the raspberry emote (647 has no raspberry emote
-// yet), and the island's deposit box (loc 32930, at 35,41; 647 has no deposit
+// portal before he sleeps does, and the island's deposit box (loc 32930, at 35,41; 647 has no deposit
 // box interface yet).
 
 // %macro_event on the island: ^macro_evil_bob_island + 100 once the Servant
@@ -193,12 +192,24 @@ if (inv_total(inv, evil_bob_net) = 0) {
 def_coord $statue = ~evil_bob_statue_coord(~evil_bob_statue);
 if_openoverlay(macro_evil_bob);
 p_delay(0);
-// The camera's tiles, no source shows: from the player to a tile inland of
-// the statue, looking at it, as the recording's view @ 0:36 is.
-%ame_evilbob_moveto1 = coord;
-%ame_evilbob_moveto2 = movecoord($statue, divide(sub(3421, coordx($statue)), 3), 0, divide(sub(4777, coordz($statue)), 3));
-%ame_evilbob_lookat1 = coord;
-%ame_evilbob_lookat2 = $statue;
+// 2011's view, recording N0OaCs61f6Q @ 0:34-0:37: the camera starts low just
+// behind the player, looking toward the statue, and glides out to stand
+// before the statue with the sea behind it (clientscript 2115 keeps it 450
+// above the ground and looks 250/150 high). The cache gives the heights; no
+// source gives the tiles, so these are fitted to the frames: start 3 tiles
+// behind the player looking 3 ahead, end 6 tiles short of the statue looking
+// 3 past it. Looking from the player's own tile at the player's own tile
+// (moveto1 = lookat1) put the camera straight down on the grass.
+def_int $dx = sub(coordx($statue), coordx(coord));
+def_int $dz = sub(coordz($statue), coordz(coord));
+def_int $len = distance(coord, $statue);
+if ($len < 1) {
+    $len = 1;
+}
+%ame_evilbob_moveto1 = movecoord(coord, divide(multiply(-3, $dx), $len), 0, divide(multiply(-3, $dz), $len));
+%ame_evilbob_lookat1 = movecoord(coord, divide(multiply(3, $dx), $len), 0, divide(multiply(3, $dz), $len));
+%ame_evilbob_moveto2 = movecoord($statue, divide(multiply(-6, $dx), $len), 0, divide(multiply(-6, $dz), $len));
+%ame_evilbob_lookat2 = movecoord($statue, divide(multiply(3, $dx), $len), 0, divide(multiply(3, $dz), $len));
 %ame_evilbob_start = true;
 ~chatnc_cutscene(nc_name(macro_evil_bob_female_servant), macro_evil_bob_female_servant, "<p,neutral>L-l-look b-b-b-by that statue! That fishing spot c-c-contains the f-f-f-fish he likes.");
 p_delay(2);
@@ -338,9 +349,14 @@ if (%macro_event = ^macro_evil_bob_asleep) {
 }
 ~evil_bob_take_items;
 // 2011's: recording N0OaCs61f6Q @ 3:54, the player's public chat "Be seeing
-// you!"; the wiki's raspberry emote, 647 does not have yet.
+// you!", and 2011 wiki, Random events (revid 549062) and Evil Bob (random
+// event) (revid 531181): "When you leave, you make a raspberry emote at the
+// sleeping Evil Bob shouting "Be seeing you!"". The emote is seq 2110, emote_raspberry:
+// 86 of the seq's 20 ms units, three ticks. No source gives whether the
+// player faces Bob.
 say("Be seeing you!");
-p_delay(1);
+anim(emote_raspberry, 0);
+p_delay(3);
 ~macro_return_teleport;
 ~macro_events_varps_reset;
 // @ 3:58-4:06.

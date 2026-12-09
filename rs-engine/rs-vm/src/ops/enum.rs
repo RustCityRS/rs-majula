@@ -4,6 +4,7 @@ use crate::session::EngineHost;
 use crate::util::pop_enum;
 use crate::{ScriptError, handlers, none};
 use rs_pack::ParamValue;
+use rs_pack::cache::ScriptVarType;
 use runec::opcodes::{ENUM, ENUM_GETOUTPUTCOUNT};
 
 /// Registers enum lookup opcodes for retrieving values from cache-defined
@@ -40,7 +41,15 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             }
 
             let Some(value) = e.values.get(&key) else {
-                s.push_int(e.default_int); return Ok(());
+                // A key the enum lacks gives its default, of the type it outputs: a string
+                // enum's default string ("null" with none set, as the reference's enum type
+                // has it), not an int on the int stack for the script's string to underflow.
+                if e.outputtype == ScriptVarType::String {
+                    s.push_string(e.default_str.as_deref().unwrap_or("null"));
+                } else {
+                    s.push_int(e.default_int);
+                }
+                return Ok(());
             };
 
             match value {

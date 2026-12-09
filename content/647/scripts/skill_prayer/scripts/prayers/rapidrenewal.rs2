@@ -1,0 +1,51 @@
+// 2011's prayer book slot 26 (enum 2279); prayer.rs2's
+// [if_button1,prayer:prayer_buttons] comes here.
+[label,prayer_button_rapidrenewal]
+if_close;
+if (p_finduid(uid) = true) {
+    @activate_prayer_rapidrenewal;
+}
+%varplayerbit_7768 = %varplayerbit_7768;
+
+[label,activate_prayer_rapidrenewal]
+p_clearpendingaction;
+def_dbrow $data = ~get_prayer_data(^prayer_rapidrenewal);
+if ($data = null) {
+    return;
+}
+if (%varplayerbit_7768 = ^true) {
+    %varplayerbit_7768 = ^false;
+    ~prayer_deactivate(^prayer_rapidrenewal);
+    return;
+}
+if (~prayer_checks($data) = false) {
+    %varplayerbit_7768 = ^false;
+    return;
+}
+// Prayer 65 (struct 1005) and the Scroll of renewal read (prayer_rapid_renewal_unlocked,
+// set in prayer_scrolls.rs2).
+if (stat_base(prayer) < 65 | %prayer_rapid_renewal_unlocked = ^false) {
+    %varplayerbit_7768 = ^false;
+    // 2011's client plays prayer_off itself (clientscript 2295).
+    // 2011's wording: the prayer's struct (enum 2279, param 738).
+    ~mesbox("You can buy this prayer from Daemonheim. You also need a Prayer level of 65.");
+    return;
+}
+%varplayerbit_7768 = ^true;
+~prayer_activate($data);
+
+// Natural life points come back one per 10 ticks (stat.rs2's [timer,health_regen],
+// set at login). Rapid Heal "2x restore rate for life points" and Rapid Renewal
+// "5x restore rate for life points" (wiki Prayer rev 547940's table; Rapid
+// Renewal's page, rev 549191, says the 5x is "in addition to natural
+// restoration"). Both together: no source, so the faster one wins.
+[proc,prayer_health_regen]
+def_int $ticks = 10;
+if (%prayer7 = ^true) {
+    $ticks = 5;
+}
+if (%varplayerbit_7768 = ^true) {
+    $ticks = 2;
+}
+cleartimer(health_regen);
+settimer(health_regen, $ticks);

@@ -33,9 +33,18 @@ switch_int (%wolf_quest) {
 
 // After the quest he is npc 6989, calm, with Talk-to, Trade and Enchant.
 // No source found: anything he says once the quest is done (.claude/647-wolf-whistle-states.md section 11); Talk-to ends
-// at once. Trade and Enchant are the skill's (his shop and the headgear), not written yet.
+// at once. Enchant (the headgear) is the skill's, not written yet.
 [opnpc1,wolf_druid_piccupstix_2]
 return;
+
+// Trade: his Summoning Supplies shop (skill_animallore, his npc's owned_shop).
+// 2011's: cache 786: only his calm form (6970, wolf_quest 110) has Trade.
+// No source found: anything he says first; the shop opens at once.
+[opnpc3,wolf_druid_piccupstix_2]
+if (%wolf_quest ! ^wolf_complete) {
+    return;
+}
+~openshop_activenpc;
 
 // The first talk, a01-a35: the quest starts.
 [label,wolf_pikkupstix_start]

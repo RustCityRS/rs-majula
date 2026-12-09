@@ -1,0 +1,365 @@
+// 2011's Items Kept on Death: the worn tab's button (the screen of what a
+// death would keep) and the screen a death opens (what to keep, where to
+// respawn). 2011 wiki, Items Kept on Death (revid 538433, 2011-05-15) and
+// Death (revid 527879, 2011-05-02); the screens are cache 786's interfaces
+// deathkeep_info (17) and deathkeep_select (18), built by their clientscripts
+// (deathkeep_info_init, deathkeep_select_init and the procs they call), which
+// read these varbits of varplayer 1747 (varbits 9222 to 9229):
+// - 9222 to 9225: the combined index of each obj protected (see
+//   deathkeep.constant), 0 for none;
+// - 9226: 0 the usual screen, 1 "If you die in the Wilderness...", 2 a text
+//   in place of the lists (varclient 1870): not used here;
+// - 9227: how many of the four slots the player may fill; 0 shows "You will
+//   drop the following items";
+// - 9228: the respawn chosen, 0 the player's hub and 1 on the places of enum
+//   3796 (Lumbridge Castle, Falador Castle, Camelot, Soul Wars);
+// - 9229: 1 drops the lists' "unless you become skulled" (the cache's varbit
+//   shares its bit with 9228's top bit; no source says when 2011 set it).
+// What counts as kept is 3 objs, 4 with Protect Item, none when skulled
+// (Protect Item then keeps 1), which is 289's rule and the wiki's.
+
+// The obj at an index of the client's one list of what is worn and carried.
+[proc,deathkeep_obj](int $index)(obj)
+if ($index < 1) {
+    return(null);
+}
+def_int $slot = calc($index - 1);
+def_int $worn_size = inv_size(worn);
+if ($slot < $worn_size) {
+    return(inv_getobj(worn, $slot));
+}
+$slot = calc($slot - $worn_size);
+if ($slot < inv_size(inv)) {
+    return(inv_getobj(inv, $slot));
+}
+return(null);
+
+// How many of it the list's index holds.
+[proc,deathkeep_units](int $index)(int)
+if ($index < 1) {
+    return(0);
+}
+def_int $slot = calc($index - 1);
+def_int $worn_size = inv_size(worn);
+if ($slot < $worn_size) {
+    return(inv_getnum(worn, $slot));
+}
+$slot = calc($slot - $worn_size);
+if ($slot < inv_size(inv)) {
+    return(inv_getnum(inv, $slot));
+}
+return(0);
+
+// How many of the lists' slots the player has put an index in.
+[proc,deathkeep_picked](int $index)(int)
+def_int $picked = 0;
+if (%varplayerbit_9222 = $index) {
+    $picked = calc($picked + 1);
+}
+if (%varplayerbit_9223 = $index) {
+    $picked = calc($picked + 1);
+}
+if (%varplayerbit_9224 = $index) {
+    $picked = calc($picked + 1);
+}
+if (%varplayerbit_9225 = $index) {
+    $picked = calc($picked + 1);
+}
+return($picked);
+
+[proc,deathkeep_slot](int $slot)(int)
+switch_int ($slot) {
+    case 0 : return(%varplayerbit_9222);
+    case 1 : return(%varplayerbit_9223);
+    case 2 : return(%varplayerbit_9224);
+    case 3 : return(%varplayerbit_9225);
+}
+return(0);
+
+[proc,deathkeep_setslot](int $slot, int $index)
+switch_int ($slot) {
+    case 0 : %varplayerbit_9222 = $index;
+    case 1 : %varplayerbit_9223 = $index;
+    case 2 : %varplayerbit_9224 = $index;
+    case 3 : %varplayerbit_9225 = $index;
+}
+
+// Cache 786's param 1397 of the obj's uncertified form (^deathkeep_*); an
+// obj 289 destroys on death (destroy_death) is one 2011 cannot keep either.
+[proc,deathkeep_class](obj $obj)(int)
+if (oc_param($obj, destroy_death) = ^true) {
+    return(^deathkeep_lost);
+}
+return(oc_param(oc_uncert($obj), param_1397));
+
+// 2011 ranks what to keep by Grand Exchange price since 19 April 2011 (wiki,
+// Items Kept on Death: "Prices were previously based on the store or alchemy
+// value"). No guide price is on main yet (PR #113 holds them in the
+// database), so this is the store value, 289's rule, kept in one place.
+[proc,deathkeep_value](obj $obj)(int)
+return(oc_cost(oc_uncert($obj)));
+
+// How many objs the player keeps: 289's rule (the wiki's "three or four").
+[proc,deathkeep_keep_slots]()(int)
+def_int $keep = 0;
+if (%pk_skull <= 0) {
+    $keep = 3;
+}
+if (%prayer8 = ^true) {
+    $keep = calc($keep + 1);
+}
+return($keep);
+
+[proc,deathkeep_in_wilderness]()(boolean)
+if (~wilderness_level(coord) > 0) {
+    return(true);
+}
+return(false);
+
+// The index of the obj to keep next: the dearest one the list holds and the
+// player has not put in a slot yet. An obj never kept ranks nowhere; one
+// kept automatically ranks nowhere unless the Wilderness drops it, which the
+// wiki gives as the Wilderness's rule ("runescape will automatically keep the
+// highest priced items"); the first of equals wins ("the priority of the item
+// depends on its position in your inventory").
+[proc,deathkeep_best](boolean $wilderness)(int)
+def_int $best = 0;
+def_int $best_value = 0;
+def_int $last = calc(inv_size(worn) + inv_size(inv));
+def_int $index = 1;
+def_obj $obj;
+def_int $class;
+def_int $value;
+while ($index <= $last) {
+    $obj = ~deathkeep_obj($index);
+    if ($obj ! null) {
+        $class = ~deathkeep_class($obj);
+        if ($class ! ^deathkeep_lost & ($class ! ^deathkeep_auto | $wilderness = true)) {
+            if (~deathkeep_units($index) > ~deathkeep_picked($index)) {
+                $value = ~deathkeep_value($obj);
+                if ($value > $best_value) {
+                    $best_value = $value;
+                    $best = $index;
+                }
+            }
+        }
+    }
+    $index = calc($index + 1);
+}
+return($best);
+
+// The slots the screens show: the objs the rule keeps, dearest first.
+[proc,deathkeep_defaults](boolean $wilderness)
+%varplayerbit_9222 = 0;
+%varplayerbit_9223 = 0;
+%varplayerbit_9224 = 0;
+%varplayerbit_9225 = 0;
+def_int $keep = ~deathkeep_keep_slots;
+%varplayerbit_9227 = $keep;
+def_int $slot = 0;
+def_int $best;
+while ($slot < $keep) {
+    $best = ~deathkeep_best($wilderness);
+    if ($best = 0) {
+        return;
+    }
+    ~deathkeep_setslot($slot, $best);
+    $slot = calc($slot + 1);
+}
+
+// The right half of the Items kept on death screen is one text the server sends in varclient
+// 1871 (script4597 draws it centred, in the screens' orange; with nothing sent a client has
+// no text to draw, so every opening sends it). 2011's lines are the 2011-04-19 recording's
+// (nVCbvJsCTeI, the screen's first seconds): "The number of items kept on death is normally 3.",
+// then Gravestone, Initial duration, Carried wealth, Risked wealth and Current hub, each a line
+// of its own with the value under it (the hub's on the same line). The gravestone lines are
+// the "extra info about gravestones" of 9 November 2009 and the wealth lines of 3 March 2009
+// (wiki, Items Kept on Death, revid 538433). The recording's gravestone is the Memorial plaque
+// with the 5:00 of its npc's param gravestone_time (500 ticks), which the cache agrees with.
+// What no source gives is how 2011 priced the wealth: it is the store value, deathkeep_value.
+// Nothing said how the text changes in the Wilderness view or with Protect Item, so it does not.
+[proc,deathkeep_info_text](boolean $wilderness)
+def_int $carried = 0;
+def_int $kept = 0;
+def_int $last = calc(inv_size(worn) + inv_size(inv));
+def_int $index = 1;
+def_obj $obj;
+def_int $units;
+def_int $value;
+def_int $worth;
+while ($index <= $last) {
+    $obj = ~deathkeep_obj($index);
+    if ($obj ! null) {
+        $units = ~deathkeep_units($index);
+        $value = ~deathkeep_value($obj);
+        // a stack worth more than the screen can show counts as that much
+        $worth = ^deathkeep_wealth_cap;
+        if ($value < 1) {
+            $worth = 0;
+        } else if ($units <= divide(^deathkeep_wealth_cap, $value)) {
+            $worth = calc($units * $value);
+        }
+        $carried = min(calc($carried + $worth), ^deathkeep_wealth_cap);
+        if (~deathkeep_class($obj) = ^deathkeep_auto & $wilderness = false) {
+            $kept = min(calc($kept + $worth), ^deathkeep_wealth_cap);
+        } else if (~deathkeep_picked($index) > 0 & ~deathkeep_class($obj) ! ^deathkeep_lost) {
+            $kept = min(calc($kept + min(~deathkeep_picked($index), $units) * $value), ^deathkeep_wealth_cap);
+        }
+    }
+    $index = calc($index + 1);
+}
+def_int $risked = max(calc($carried - $kept), 0);
+def_int $seconds = divide(calc(nc_param(~gravestone_choice_npc(%gravestone_type), gravestone_time) * 3), 5);
+def_string $tail = tostring(modulo($seconds, 60));
+if (modulo($seconds, 60) < 10) {
+    $tail = "0<$tail>";
+}
+def_string $name = enum(int, string, enum_1099, %gravestone_type);
+def_string $hub = enum(int, string, enum_3792, %varplayerbit_9231);
+def_string $carried_text = ~deathkeep_commas($carried);
+def_string $risked_text = ~deathkeep_commas($risked);
+def_int $minutes = divide($seconds, 60);
+%varclient_1871 = "The number of items kept on death is normally 3.<br><br>Gravestone:<br><$name><br><br>Initial duration:<br><tostring($minutes)>:<$tail><br><br>Carried wealth:<br><$carried_text><br><br>Risked wealth:<br><$risked_text><br><br>Current hub: <$hub>";
+
+// A number with its thousands told apart by commas, as the screen writes its wealth.
+[proc,deathkeep_commas](int $number)(string)
+if ($number < 1000) {
+    return(tostring($number));
+}
+def_int $rest = modulo($number, 1000);
+def_string $tail = tostring($rest);
+if ($rest < 10) {
+    $tail = "00<$tail>";
+} else if ($rest < 100) {
+    $tail = "0<$tail>";
+}
+def_string $head = ~deathkeep_commas(divide($number, 1000));
+return("<$head>,<$tail>");
+
+// The worn tab's "Show Items Kept on Death" (387:45, op1): the usual screen,
+// with "What if I entered the Wilderness?" to toggle the other.
+[if_button,wornitems:deathkeep_container]
+if (p_finduid(uid) = false) { return; }
+if_close;
+%varplayerbit_9226 = 0;
+%varplayerbit_9229 = 0;
+~deathkeep_defaults(false);
+~deathkeep_info_text(false);
+if_openmain(deathkeep_info);
+
+// The toggle (17:28): the Wilderness's rule, which keeps the dearest objs
+// whatever they are and drops the rest, as the screen words it.
+[if_button1,deathkeep_info:com_28]
+if (%varplayerbit_9226 = 1) {
+    %varplayerbit_9226 = 0;
+    ~deathkeep_defaults(false);
+    ~deathkeep_info_text(false);
+} else {
+    %varplayerbit_9226 = 1;
+    ~deathkeep_defaults(true);
+    ~deathkeep_info_text(true);
+}
+
+// A death's screen: what to keep, where to respawn (clientscripts
+// deathkeep_select_init and deathkeep_select_update, interface 18). The
+// respawn list shows only when varplayer 105 is -1. The Wilderness keeps its
+// choice of objs from the player, so no list takes a click there.
+[proc,deathkeep_select_open]
+def_boolean $wilderness = ~deathkeep_in_wilderness;
+%varplayerbit_9226 = 0;
+%varplayerbit_9229 = 0;
+~deathkeep_defaults($wilderness);
+%varplayerbit_9228 = 0;
+%varplayerbit_9231 = 0;
+%varplayer_105 = -1;
+if_openmain(deathkeep_select);
+if ($wilderness = false) {
+    def_int $last = calc(inv_size(worn) + inv_size(inv));
+    if_setevents(deathkeep_select:available, 0, $last, calc(^if_op1 + ^if_op10), 0, 1, true, false);
+    if_setevents(deathkeep_select:protected, 0, 3, calc(^if_op1 + ^if_op10), 0, 1, true, false);
+}
+if_setevents(deathkeep_select:automatic, 0, calc(inv_size(worn) + inv_size(inv)), ^if_op10, 0, 0, false, false);
+if_setevents(deathkeep_select:com_45, 0, 4, ^if_op1, 0, 0, false, false);
+
+// A protected slot for the obj at an index of the list, unless the slot's
+// rule forbids it: an obj never kept, one kept already (the list's
+// "automatic" box), none of it left, or no slot free.
+[proc,deathkeep_protect](int $index)
+def_obj $obj = ~deathkeep_obj($index);
+if ($obj = null) {
+    return;
+}
+def_int $class = ~deathkeep_class($obj);
+if ($class = ^deathkeep_lost | $class = ^deathkeep_auto) {
+    return;
+}
+if (~deathkeep_units($index) <= ~deathkeep_picked($index)) {
+    return;
+}
+def_int $keep = %varplayerbit_9227;
+def_int $slot = 0;
+while ($slot < $keep) {
+    if (~deathkeep_slot($slot) = 0) {
+        ~deathkeep_setslot($slot, $index);
+        return;
+    }
+    $slot = calc($slot + 1);
+}
+
+[proc,deathkeep_unprotect](int $slot)
+if ($slot >= 0 & $slot < %varplayerbit_9227) {
+    ~deathkeep_setslot($slot, 0);
+}
+
+[proc,deathkeep_examine](obj $obj)
+if ($obj ! null) {
+    mes(oc_desc($obj));
+}
+
+[if_button1,deathkeep_select:available] ~deathkeep_protect(last_slot);
+[if_button1,deathkeep_select:protected] ~deathkeep_unprotect(last_slot);
+[if_button10,deathkeep_select:available] ~deathkeep_examine(~deathkeep_obj(last_slot));
+[if_button10,deathkeep_select:automatic] ~deathkeep_examine(~deathkeep_obj(last_slot));
+[if_button10,deathkeep_select:protected] ~deathkeep_examine(~deathkeep_obj(~deathkeep_slot(last_slot)));
+
+// The lists take a drag too: an obj from "available" onto a protected slot
+// protects it there (script1535 sets the slot), a protected one dragged to
+// "available" drops it, and one dragged to another protected slot only
+// swaps what the client draws (deathkeep_select_drag).
+[inv_buttond,deathkeep_select:available]
+if (last_targetcom ! deathkeep_select:protected) {
+    return;
+}
+def_int $index = last_slot;
+def_obj $obj = ~deathkeep_obj($index);
+if ($obj = null) {
+    return;
+}
+def_int $class = ~deathkeep_class($obj);
+if ($class = ^deathkeep_lost | $class = ^deathkeep_auto) {
+    return;
+}
+def_int $slot = last_targetslot;
+if ($slot < 0 | $slot >= %varplayerbit_9227) {
+    return;
+}
+// The slot's own obj goes back to the list before the new one counts.
+~deathkeep_setslot($slot, 0);
+if (~deathkeep_units($index) > ~deathkeep_picked($index)) {
+    ~deathkeep_setslot($slot, $index);
+}
+
+[inv_buttond,deathkeep_select:protected]
+if (last_targetcom = deathkeep_select:available) {
+    ~deathkeep_unprotect(last_slot);
+}
+
+// Where to respawn: the dropdown's choices (subcomponent 0 the hub, 1 on the
+// places of enum 3796), as 9228 holds them. The client offers a place only
+// when the account may use it (deathkeep_select_update); 2011's Falador,
+// Camelot and Soul Wars respawns are not ported (see death.rs2), so a choice
+// of one respawns at Lumbridge.
+[if_button1,deathkeep_select:com_45]
+if (last_slot >= 0 & last_slot <= 4) {
+    %varplayerbit_9228 = last_slot;
+}

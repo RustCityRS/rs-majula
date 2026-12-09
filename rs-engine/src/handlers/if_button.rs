@@ -27,6 +27,8 @@ use rs_protocol::network::game::client::{
 };
 use rs_ver::TypeId;
 #[cfg(since_530)]
+use rs_vm::PlayerUid;
+#[cfg(since_530)]
 use rs_vm::engine::ScriptEngine;
 use rs_vm::state::ExecutionState;
 use rs_vm::subject::ScriptSubject;
@@ -227,6 +229,34 @@ fn handle(
         return Err(ScriptError::Client(format!("Invalid interface op: {op}")));
     };
     let protect = component_protected(active, com);
+    #[cfg(since_530)]
+    let result = if if3 {
+        let keywords: &[String] = &[format!("if_button{op}"), format!("inv_button{op}")];
+        let result = run_named(active, keywords, trigger, com, uid, protect);
+        if op == 1 && matches!(result, Err(ScriptError::TriggerNotFound(_))) {
+            let keywords = &["if_button".to_owned()];
+            run_named(
+                active,
+                keywords,
+                ServerTriggerType::IfButton,
+                com,
+                uid,
+                protect,
+            )
+        } else {
+            result
+        }
+    } else {
+        engine_mut().run_script_by_trigger(
+            (trigger, Some(com), None),
+            Some(ScriptSubject::Player(uid)),
+            None,
+            Some(protect),
+            None,
+            None,
+        )
+    };
+    #[cfg(before_530)]
     let result = engine_mut().run_script_by_trigger(
         (trigger, Some(com), None),
         Some(ScriptSubject::Player(uid)),
@@ -235,19 +265,6 @@ fn handle(
         None,
         None,
     );
-    #[cfg(since_530)]
-    let result = if if3 && op == 1 && matches!(result, Err(ScriptError::TriggerNotFound(_))) {
-        engine_mut().run_script_by_trigger(
-            (ServerTriggerType::IfButton, Some(com), None),
-            Some(ScriptSubject::Player(uid)),
-            None,
-            Some(protect),
-            None,
-            None,
-        )
-    } else {
-        result
-    };
 
     match result {
         Err(ScriptError::TriggerNotFound(_)) => {
@@ -267,4 +284,46 @@ fn handle(
         other => other?,
     }
     Ok(())
+}
+
+/// Runs the script on if3 component `com` for `trigger`, found by its name under one of
+/// `keywords` (`[if_button1,lore_bank:lore_bob_layer]`), else by its lookup key when the script
+/// there is `com`'s.
+///
+/// A script's lookup key is an i32, `com * 1024 + 512 + trigger` as rs-runec writes it, so it keeps
+/// only a component id's low 22 bits: two interfaces whose ids agree mod 64 share their
+/// same-numbered components' keys, and the script compiled last takes both. 287:27
+/// (`reinitialisation_puzzle:column3_row5`) took the clicks on 671:27
+/// (`lore_bank:lore_bob_layer`). The name holds the whole component.
+#[cfg(since_530)]
+fn run_named(
+    active: &ActivePlayer,
+    keywords: &[String],
+    trigger: ServerTriggerType,
+    com: ComId,
+    uid: PlayerUid,
+    protect: bool,
+) -> Result<(), ScriptError> {
+    let com_name = active.component_name(com);
+    let run = |name: &str| {
+        engine_mut().run_script_by_name(
+            name,
+            Some(ScriptSubject::Player(uid)),
+            None,
+            Some(protect),
+            None,
+            None,
+        )
+    };
+    for keyword in keywords {
+        let name = format!("[{keyword},{com_name}]");
+        if engine().scripts.get_by_name(&name).is_some() {
+            return run(&name);
+        }
+    }
+    let suffix = format!(",{com_name}]");
+    match engine().script_by_key(trigger, Some(com), None) {
+        Some(script) if script.info.name.ends_with(&suffix) => run(&script.info.name.clone()),
+        _ => Err(ScriptError::TriggerNotFound(trigger)),
+    }
 }

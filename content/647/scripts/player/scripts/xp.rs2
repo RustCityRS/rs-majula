@@ -25,14 +25,16 @@
 //    Gilded Altar, Ectofuntus, …): when that content lands it computes its award and
 //    calls `stat_advance` directly — no double-dip. (None exist in our content yet.)
 //  * Summoning pouch-making is floored at 1.1x while summoning the familiars gets the
-//    full bonus: when Summoning is ported, pouch-making must grant via a 1.1x path,
-//    NOT plain givexp. (No Summoning yet — TODO.)
+//    full bonus: pouch-making grants through ~givexp_pouches below.
 //
 // Must be called from a PROTECTED context (it writes %doublexp_runningtotal during an event).
 // All skilling/combat grants are protected (p_oploc/p_opobj/queues), so this holds; do not call
 // givexp from an unprotected trigger.
 [proc,givexp](stat $stat, int $xp)
-def_int $mult = ~doublexp_multiplier();
+~givexp_at($stat, $xp, ~doublexp_multiplier());
+
+// givexp with the event's multiplier (x1000) given: 1000 is none.
+[proc,givexp_at](stat $stat, int $xp, int $mult)
 if ($mult = 1000) {
     stat_advance($stat, $xp);
     return;
@@ -48,6 +50,19 @@ stat_advance($stat, $total);
 // components). 647 itself refreshed this on re-hover (onmouseover); this is a
 // server-push equivalent so it stays live while training.
 runclientscript("script776()");
+
+// Summoning pouch xp: a Bonus XP event gives it 1.1x whatever the event's multiplier.
+// 2011's: cache 786: clientscript 338 returns 1100 for stat 23 (Summoning) at any time; the
+// 2011 wiki's "Bonus XP Weekend/March 2011" (28 Mar 2011): "Making pouches only earned a 1.1x
+// multiplier regardless of the current multiplier available, but summoning the familiars
+// themselves provided the full bonus."
+[proc,givexp_pouches](int $xp)
+def_int $mult = 1000;
+if (%doublexp_setupflag = 1) {
+    // 23 is Summoning's stat index, as clientscript 338 reads it.
+    $mult = ~script338(23);
+}
+~givexp_at(animallore, $xp, $mult);
 
 // Bonus-XP multiplier (x1000), mirroring clientscript 338 EXACTLY so the server grant
 // equals the multiplier the client displays. Time-based decay 2.7x -> 1.1x over 10h of
