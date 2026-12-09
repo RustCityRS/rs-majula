@@ -1542,6 +1542,9 @@ model=8,model_2228
 name=Party Balloon
 occlude=yes
 desc=A party balloon.
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon_yellow_pop
 
 // 116
 [balloon_red]
@@ -1557,6 +1560,9 @@ model=8,model_2228
 name=Party Balloon
 occlude=yes
 desc=A party balloon.
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon_red_pop
 
 // 117
 [balloon_blue]
@@ -1572,6 +1578,9 @@ model=8,model_2228
 name=Party Balloon
 occlude=yes
 desc=A party balloon.
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon_blue_pop
 
 // 118
 [balloon_green]
@@ -1587,6 +1596,9 @@ model=8,model_2228
 name=Party Balloon
 occlude=yes
 desc=A party balloon.
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon_green_pop
 
 // 119
 [balloon_purple]
@@ -1602,6 +1614,9 @@ model=8,model_2228
 name=Party Balloon
 occlude=yes
 desc=A party balloon.
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon_purple_pop
 
 // 120
 [balloon_white]
@@ -1617,6 +1632,9 @@ model=8,model_2228
 name=Party Balloon
 occlude=yes
 desc=A party balloon.
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon_white_pop
 
 // 121
 [balloon2]
@@ -1628,6 +1646,9 @@ model=8,model_2226
 name=Party Balloon
 occlude=yes
 desc=Aren't they pretty?
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon2_pop
 
 // 122
 [balloon3]
@@ -37458,6 +37479,12 @@ model=8,model_64110
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+// 2011's: Lumbridge Swamp's swamp trees (wiki "Swamp tree" rev 556490, 2011-03-23: Woodcutting 1, 25 xp,
+// normal logs, "the equivalent of dead trees and normal trees"; released 15 March 2011). Cache 786 names
+// each one's stump after it (swamp_lumb_<tree>_stump).
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_medium_tree2_stump
 
 // 3294
 [furnace_upass]
@@ -37539,6 +37566,10 @@ name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=It's covered in strange writing.
+// No stump of its own in cache 786: medium_tree2's (2x2), whose trunk model 64118 this tree shares.
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_medium_tree2_stump
 
 // 3303
 [portcullis_upass]
@@ -47382,6 +47413,8 @@ model=1,model_4337
 name=Door
 cursor1=1,cursor_open
 desc=I'm sure the animal is glad its fur was put to good use.
+category=door_closed
+param=next_loc_stage,viking_fur_door_open
 
 // 4251
 [viking_fur_door_open]
@@ -47391,6 +47424,8 @@ active=yes
 model=1,model_4338
 name=Door
 desc=I'm sure the animal is glad its fur was put to good use.
+category=door_opened
+param=next_loc_stage,viking_fur_door
 
 // 4252
 [viking_chest_closed]
@@ -53069,6 +53104,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, full of bananas.
+// 289's server keys (mm_bananatreefull, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreefour
 
 // 4750
 [mm_bananatreefour]
@@ -53083,6 +53121,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, with lots of bananas.
+// 289's server keys (mm_bananatreefour, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreethree
 
 // 4751
 [mm_bananatreethree]
@@ -53097,6 +53138,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, with many bananas.
+// 289's server keys (mm_bananatreethree, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreetwo
 
 // 4752
 [mm_bananatreetwo]
@@ -53111,6 +53155,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, with a few bananas.
+// 289's server keys (mm_bananatreetwo, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreeone
 
 // 4753
 [mm_bananatreeone]
@@ -53125,6 +53172,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, with but one banana.
+// 289's server keys (mm_bananatreeone, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreeempty
 
 // 4754
 [mm_bananatreeempty]
@@ -56741,6 +56791,7 @@ blockwalk=yes
 model=8,model_63457
 name=Well
 occlude=yes
+category=well
 
 // 5087
 [pottery_oven_5087]
@@ -68255,6 +68306,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=369
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,dwarf_keldagrim_door_interior_poor_open
 
 // 6103
 [dwarf_keldagrim_door_interior_poor_open]
@@ -68267,6 +68320,8 @@ name=Door
 occlude=yes
 unknown170=369
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,dwarf_keldagrim_door_interior_poor
 
 // 6104
 [dwarf_keldagrim_door_interior]
@@ -68278,6 +68333,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=369
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,dwarf_keldagrim_door_interior_open
 
 // 6105
 [dwarf_keldagrim_door_interior_open]
@@ -68287,6 +68344,8 @@ model=1,model_5913
 name=Door
 occlude=yes
 unknown170=369
+category=door_opened
+param=next_loc_stage,dwarf_keldagrim_door_interior
 
 // 6106
 [dwarf_keldagrim_door]
@@ -68298,6 +68357,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=369
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,dwarf_keldagrim_door_open
 
 // 6107
 [dwarf_keldagrim_door_open]
@@ -68308,6 +68369,8 @@ name=Door
 occlude=yes
 unknown170=369
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,dwarf_keldagrim_door
 
 // 6108
 [dwarf_keldagrim_door_poor]
@@ -68323,6 +68386,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=369
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,dwarf_keldagrim_door_poor_open
 
 // 6109
 [dwarf_keldagrim_door_poor_open]
@@ -68337,6 +68402,8 @@ name=Door
 occlude=yes
 unknown170=369
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,dwarf_keldagrim_door_poor
 
 // 6110
 [dwarf_keldagrim_door_ornate]
@@ -68348,6 +68415,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=369
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,dwarf_keldagrim_door_ornate_open
 
 // 6111
 [dwarf_keldagrim_door_ornate_open]
@@ -68358,6 +68427,8 @@ name=Door
 occlude=yes
 unknown170=369
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,dwarf_keldagrim_door_ornate
 
 // 6112
 [dwarf_keldagrim_door_ornate_mirror]
@@ -68393,6 +68464,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=369
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,dwarf_keldagrim_door_palace_open
 
 // 6115
 [dwarf_keldagrim_door_palace_open]
@@ -68404,6 +68477,8 @@ model=1,model_5914
 name=Door
 occlude=yes
 unknown170=369
+category=door_opened
+param=next_loc_stage,dwarf_keldagrim_door_palace
 
 // 6117
 [dwarf_keldagrim_house_side_chimney]
@@ -119727,6 +119802,9 @@ model=8,model_64108
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall1_v2_stump
 
 // 9355
 [swamp_lumb_treesmall2_v2]
@@ -119742,6 +119820,9 @@ model=8,model_64122
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall2_v2_stump
 
 // 9356
 [cave_entrance_9356]
@@ -119808,6 +119889,9 @@ model=8,model_64144
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall3_v2_stump
 
 // 9368
 [tzhaar_fightpit_door_closed]
@@ -120082,6 +120166,9 @@ model=8,model_64109
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall1_1x1_stump
 
 // 9388
 [swamp_lumb_treesmall2_1x1]
@@ -120097,6 +120184,9 @@ model=8,model_64173
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall2_1x1_stump
 
 // 9389
 [swamp_lumb_tree_stump]
@@ -148988,6 +149078,7 @@ model=8,model_1410
 name=Well
 occlude=yes
 desc=Best used with a bucket.
+category=well
 
 // 11794
 [fai_falador_barbers_chair]
@@ -149863,6 +149954,10 @@ model=8,model_64108
 name=Dead tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+// No stump of its own in cache 786: treesmall1_v2's, whose one model (64108) this dead tree shares.
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall1_v2_stump
 
 // 11867
 [swamp_lumb_water_roots]
@@ -288438,6 +288533,7 @@ model=8,model_25044
 name=Well
 occlude=yes
 desc=Best used with a bucket.
+category=well
 
 // 24167
 [fai_varrock_spearwall]
@@ -417935,6 +418031,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=945
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,door_34808
 
 // 34808
 [door_34808]
@@ -417960,6 +418058,8 @@ name=Door
 occlude=yes
 unknown170=945
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,area_ardougne_door1_closed
 
 // 34809
 [area_ardougne_door1_closed_reverse]
@@ -467974,6 +468074,12 @@ model=8,model_64866
 name=Oak
 cursor1=1,cursor_woodcutting
 occlude=yes
+// 2011's: the graphically updated oaks north of Port Sarim (wiki "Oak tree" rev 545642, 2011-05-17) are
+// cache 786's oak_38731 and this, its twin (model 64866). Its stump is ffh_oak_tree_stump_var1 (model 64865),
+// as oak_38731's (64863) is ffh_oak_tree_stump (64864).
+op3=hidden
+category=tree
+param=next_loc_stage,ffh_oak_tree_stump_var1
 
 // 38733
 [clanwars_broken_wall01]
@@ -468244,6 +468350,13 @@ model=8,model_64873
 name=Yew
 cursor1=1,cursor_woodcutting
 occlude=yes
+// 2011's: "As of April 4th, all trees from Falador's south entrance to Rimmington have received a new
+// graphical look, including yew trees"; "four Yews" near Rimmington (wiki "Yew tree" rev 562413,
+// 2011-05-21). Cache 786 places this trunk there (yew_38758 is its canopy, a level up). Its stump is
+// ffh_yew_tree_stump (model 64872, beside this trunk's 64873).
+op3=hidden
+category=tree
+param=next_loc_stage,ffh_yew_tree_stump
 
 // 38756
 [clanwars_leaves_01]

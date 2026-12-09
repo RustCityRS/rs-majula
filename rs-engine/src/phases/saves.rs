@@ -77,6 +77,7 @@ impl Engine {
     /// * `SessionsLost` -- removes, unsaved, online players whose sessions
     ///   another world took over.
     /// * `Lease` -- renews this world's lease (see `Engine::fence`).
+    /// * `StockmarketPrices` -- replaces the Grand Exchange's guide prices.
     /// * `Muted` -- a moderator's mute took: mutes the player if online here.
     /// * `Sanctions` -- syncs online players' mutes with the database and
     ///   logs out banned players, so what was done elsewhere reaches them.
@@ -98,9 +99,24 @@ impl Engine {
             match msg {
                 #[cfg(since_647)]
                 DbResponse::Worlds(worlds) => self.world_list = world_list(worlds),
+                #[cfg(all(since_647, before_742))]
+                DbResponse::StockmarketPrices(prices) => self.stockmarket_prices_read(prices),
+                #[cfg(all(since_647, before_742))]
+                DbResponse::StockmarketState { user37, state } => {
+                    self.stockmarket_state_read(user37, *state)
+                }
                 DbResponse::DbReady => {
                     self.db_ready = true;
                     info!("DB ready - logins enabled");
+                    // Rev-647: offers saved before the book matched trade now.
+                    #[cfg(all(since_647, before_742))]
+                    if let Some(tx) = &self.db_tx {
+                        let coins = crate::stockmarket::coins();
+                        let _ =
+                            tx.send(crate::clients::client_db::DbRequest::StockmarketMatchBook {
+                                coins,
+                            });
+                    }
                     let failed: Vec<u64> = self
                         .logout_saves
                         .iter()
@@ -232,7 +248,14 @@ impl Engine {
                     username,
                     outcome,
                     logout,
+                    #[cfg(all(since_647, before_742))]
+                    stockmarket,
                 } => {
+                    // Rev-647: the book's copy after the save's steps.
+                    #[cfg(all(since_647, before_742))]
+                    if let Some(state) = stockmarket {
+                        self.stockmarket_state_read(user37, *state);
+                    }
                     match outcome {
                         SaveOutcome::Stored => delete_save_file(&username),
                         SaveOutcome::Unregistered => {
