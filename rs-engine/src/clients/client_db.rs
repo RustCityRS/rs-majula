@@ -1607,6 +1607,9 @@ pub async fn authenticate(
         if !verify_password(passwords, password, &creds.password_hash).await {
             return Ok(AuthResult::InvalidCredentials);
         }
+        if !creds.funorb_password_set {
+            save_funorb_password(db, passwords, user37, password);
+        }
         db.forgive_login_attempt(attempt).await?;
         if creds.banned {
             return Ok(AuthResult::Banned);
@@ -1752,6 +1755,27 @@ async fn verify_password(passwords: &Arc<Passwords>, password: &str, stored: &st
     spawn_blocking(move || passwords.verify(&password, &stored))
         .await
         .unwrap_or(false)
+}
+
+/// Saves a hash of `password`'s FunOrb form ([`rs_db::funorb_form`]), so the
+/// FunOrb games on the site log in with the same account. Runs on its own,
+/// off the login: a failure only leaves FunOrb logins waiting for the next one.
+fn save_funorb_password(db: &Db, passwords: &Arc<Passwords>, user37: u64, password: &str) {
+    let (db, passwords) = (db.clone(), passwords.clone());
+    let form = rs_db::funorb_form_text(&rs_db::funorb_form(password));
+    tokio::spawn(async move {
+        let hash = spawn_blocking(move || passwords.hash(&form))
+            .await
+            .ok()
+            .flatten();
+        let Some(hash) = hash else {
+            error!("Failed to hash the FunOrb password for user37={user37}");
+            return;
+        };
+        if let Err(e) = db.save_funorb_password(user37, &hash).await {
+            error!("Failed to save the FunOrb password for user37={user37}: {e}");
+        }
+    });
 }
 
 /// [`Passwords::hash`] on a blocking thread, as [`verify_password`].
