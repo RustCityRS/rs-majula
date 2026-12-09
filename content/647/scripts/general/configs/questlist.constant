@@ -15,6 +15,8 @@
 ^questlist_runemysteries = 13 // 289: Rune Mysteries Quest
 ^questlist_blackarmgang = 15
 ^questlist_vampire = 16
+// Gunnar's Ground (2011, not a 289 quest): the quest enum's key (enum_2252 val=17,struct_1137).
+^questlist_romcom = 17
 // 2011's tutorial (not a 289 quest). Its row is the quest enum's key: enum_2252 val=147,struct_510
 // (param_845 "Unstable Foundations", param_847 147). 131 is its quest config, another id space:
 // row 131 is Wolf Whistle's (struct_642).
@@ -43,6 +45,8 @@
 ^questlist_legends = 67 // 289: Legends Quest
 ^questlist_zanaris = 68
 ^questlist_arthur = 72
+// Monkey Madness: the client's quest table (ql4_getprogress) reads %mm_main for quest 73.
+^questlist_mm = 73
 ^questlist_drunkmonk = 74
 ^questlist_murder = 78
 ^questlist_druidspirit = 80
@@ -61,6 +65,10 @@
 ^questlist_ball = 109
 ^questlist_tree = 110
 ^questlist_totem = 111
+// Troll Romance is quest 112 (void-634's quests.toml; between Tribal Totem, 111, and Troll Stronghold,
+// 113, which rs-pack's quest_varps_647.tsv pins from the client's table). 289's questlist.if of the
+// time the list was generated had no troll_love.
+^questlist_troll_love = 112
 ^questlist_troll = 113
 ^questlist_upass = 114
 ^questlist_itwatchtower = 116 // 289: Watch Tower

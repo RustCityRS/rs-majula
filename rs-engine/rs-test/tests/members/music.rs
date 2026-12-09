@@ -273,3 +273,59 @@ fn the_music_player_plays_an_unlocked_track() {
         assert!(texts(&sent).contains(&(playing(), "Scape Main".to_string())));
     });
 }
+
+/// The Sandwich lady's cafe, map square 29_80 at 59,6, where her event puts the
+/// player, and a tile of the same square outside the cafe's walls, 30,6.
+#[cfg(rev = "647")]
+const CAFE: (u16, u16) = (29 * 64 + 59, 80 * 64 + 6);
+#[cfg(rev = "647")]
+const CAFE_SQUARE_OUTSIDE: (u16, u16) = (29 * 64 + 30, 80 * 64 + 6);
+/// Snack Attack (track 650, song 599) and Head to Head (track 411, song 612).
+#[cfg(rev = "647")]
+const SNACK_ATTACK: u16 = 599;
+#[cfg(rev = "647")]
+const HEAD_TO_HEAD: u16 = 612;
+
+/// 2011's cafe plays Snack Attack (2011 wiki, Snack Attack, revid 554191);
+/// the rest of its square keeps the square's Head to Head.
+#[cfg(rev = "647")]
+#[test]
+fn the_sandwich_lady_s_cafe_plays_snack_attack() {
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("snacker").expect("login");
+        ticks(engine, &mut client, 3);
+
+        // Into the cafe: Snack Attack, new, announced and played at once.
+        engine.harness_telejump(client.pid, CAFE.0, 0, CAFE.1);
+        let sent = ticks(engine, &mut client, 3);
+        assert_eq!(
+            HarnessClient::game_messages(&sent),
+            [(
+                0,
+                "<col=ff0000>You have unlocked a new music track: Snack Attack.".to_string()
+            )]
+        );
+        assert_eq!(songs(&sent), [SNACK_ATTACK]);
+        assert!(texts(&sent).contains(&(playing(), "Snack Attack".to_string())));
+        assert!(unlocked(engine, client.pid, 650), "Snack Attack");
+        assert!(!unlocked(engine, client.pid, 411), "not Head to Head");
+
+        // Its end: the cafe's song follows, not the square's.
+        let start = varp(engine, "musicstart");
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.vars.set(start, VarValue::Int(-100_000));
+        let sent = ticks(engine, &mut client, 2);
+        assert_eq!(songs(&sent), [SNACK_ATTACK], "the cafe's song next");
+        assert!(!unlocked(engine, client.pid, 411), "not Head to Head");
+
+        // The square outside the cafe, entered from another: its row's track.
+        engine.harness_telejump(client.pid, VARROCK.0, 0, VARROCK.1);
+        ticks(engine, &mut client, 3);
+        engine.harness_telejump(client.pid, CAFE_SQUARE_OUTSIDE.0, 0, CAFE_SQUARE_OUTSIDE.1);
+        let sent = ticks(engine, &mut client, 3);
+        assert_eq!(songs(&sent), [HEAD_TO_HEAD], "the square's track");
+        assert!(unlocked(engine, client.pid, 411), "Head to Head");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}

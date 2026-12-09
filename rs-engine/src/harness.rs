@@ -110,7 +110,7 @@ use rs_vm::state::{LocRef, ScriptState};
 use rs_vm::subject::ScriptSubject;
 use rs_vm::trigger::ServerTriggerType as Trigger;
 use rs_vm::{RegionUid, ScriptError};
-use runec::opcodes::{SETUP_PLAYER, TEST_OP};
+use runec::opcodes::{SETUP_PLAYER, TEST_OP, TEST_TICK, WAIT_FOR};
 #[cfg(since_647)]
 use std::cell::Cell;
 use std::cell::RefCell;
@@ -836,6 +836,8 @@ impl Engine {
             exit,
             #[cfg(since_647)]
             display_name: None,
+            #[cfg(all(since_647, before_742))]
+            stockmarket: Default::default(),
         })
     }
 
@@ -1039,12 +1041,137 @@ impl Engine {
         {
             self.controllers = Controllers::default();
         }
+        #[cfg(all(since_647, before_742))]
+        {
+            self.stockmarket_local = Default::default();
+        }
         self.clock = 0;
+    }
+
+    /// [`harness_login_returning`](Self::harness_login_returning) with Grand
+    /// Exchange slots in the save, as `(slot, value)` pairs.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_login_returning_stockmarket(
+        &mut self,
+        username: &str,
+        slots: &[(usize, crate::stockmarket::StockSlot)],
+    ) -> Option<HarnessClient> {
+        let mut profile = self.returning_profile(CoordGrid::new(3094, 0, 3106), None)?;
+        let mut held: [crate::stockmarket::StockSlot; crate::stockmarket::SLOTS] =
+            Default::default();
+        for &(slot, value) in slots {
+            held[slot] = value;
+        }
+        let state = rs_db::StockmarketState {
+            slots: crate::stockmarket::to_rows(&held),
+            ..Default::default()
+        };
+        // The book has them, as the database would.
+        self.stockmarket_local
+            .put(rs_util::base37::to_userhash(username), state.clone());
+        profile.stockmarket = crate::stockmarket::StockBook::new(state);
+        self.harness_login_with(username, Some(profile))
+    }
+
+    /// Sets Grand Exchange slot `slot` of the player named `username`, as a
+    /// trade does: in the world's own book, which tells them on the next
+    /// tick. Returns whether they are online here.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket_set(
+        &mut self,
+        username: &str,
+        slot: usize,
+        value: crate::stockmarket::StockSlot,
+    ) -> bool {
+        self.stockmarket_update(rs_util::base37::to_userhash(username), slot, value)
+    }
+
+    /// Gives the player named `username` the book's copy of their Grand
+    /// Exchange slots with slot `slot` as `value`, as the database's answer
+    /// after a trade does: at once, wherever the tick is.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket_traded(
+        &mut self,
+        username: &str,
+        slot: usize,
+        value: crate::stockmarket::StockSlot,
+    ) {
+        let user37 = rs_util::base37::to_userhash(username);
+        let Some(active) = self
+            .find_pid_by_user37(user37)
+            .and_then(|pid| self.get_player(pid))
+        else {
+            return;
+        };
+        let mut state = active.stockmarket_book.state.clone();
+        let rev = state.slots.iter().map(|s| s.rev).max().unwrap_or(0) + 1;
+        state.slots.retain(|s| s.slot != slot as i16);
+        let mut row = value.to_row(slot);
+        row.rev = rev;
+        state.slots.push(row);
+        state.slots.sort_by_key(|s| s.slot);
+        with_engine(self, |engine| engine.stockmarket_state_read(user37, state));
+    }
+
+    /// Gives the world the Grand Exchange guide prices `prices`, (obj,
+    /// price), as the database does when the world connects.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket_prices(&mut self, prices: &[(u16, i32)]) {
+        self.stockmarket_prices_read(prices.to_vec());
+    }
+
+    /// The Grand Exchange slots player `pid` holds.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket(&self, pid: u16) -> [crate::stockmarket::StockSlot; 6] {
+        self.get_player(pid)
+            .map(|active| active.stockmarket)
+            .unwrap_or_default()
+    }
+
+    /// Whether player `pid` is due a save for a change to their Grand
+    /// Exchange slots.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket_save_due(&self, pid: u16) -> bool {
+        self.get_player(pid)
+            .is_some_and(|active| active.stockmarket_save)
+    }
+
+    /// The Grand Exchange slots player `pid` would save now: as the database
+    /// would have them once it applied the save's steps, and as the `.sav`
+    /// file shows them.
+    #[cfg(all(since_647, before_742))]
+    #[allow(clippy::type_complexity)]
+    pub fn harness_saved_stockmarket(
+        &self,
+        pid: u16,
+    ) -> Option<(
+        [crate::stockmarket::StockSlot; 6],
+        [crate::stockmarket::StockSlot; 6],
+    )> {
+        let profile = self.profile_of(self.get_player(pid)?);
+        let save = to_save(&profile);
+        let mut rows = save.stockmarket.clone().unwrap_or_default();
+        for (_, op) in &save.stockmarket_ops {
+            rs_db::stockbook::apply(&mut rows, op, save.stockmarket_coins, 0);
+        }
+        let row = crate::stockmarket::from_rows(&rows);
+        let file = load_binary(&save_binary(&profile, self.cache))
+            .ok()?
+            .stockmarket
+            .shown();
+        Some((row, file))
     }
 
     /// The entity state of a logged-in player, for assertions.
     pub fn harness_player(&self, pid: u16) -> Option<&Player> {
         self.get_player(pid).map(|active| &active.player)
+    }
+
+    /// How many of a logged-in player's requests the anticheat has counted as
+    /// turned down by the world.
+    pub fn harness_rejected_requests(&self, pid: u16) -> u32 {
+        self.get_player(pid)
+            .map_or(0, |active| active.watch.anticheat.rejected_requests())
     }
 
     /// Mutable entity state of a logged-in player, for test setup.
@@ -1179,10 +1306,22 @@ fn subject_of(trigger: Trigger) -> Subject {
 ///   active player.
 /// - `TEST_OP` -- fires a trigger against a loc at a coord, or the first npc
 ///   of a type, with the active player as subject.
+/// - `TEST_TICK` -- suspends the world script for exactly N ticks of the
+///   engine's clock ([`test::test_tick`]).
+/// - `WAIT_FOR` -- suspends until an instrumented command is called, or fails
+///   once its timeout in ticks of the clock runs out ([`test::wait_for`]).
 pub fn ops() -> OpsRegistry<EngineHost<Engine>> {
     let mut ops = test::build();
     ops.insert(SETUP_PLAYER, |s, _| setup_player(s));
     ops.insert(TEST_OP, |s, _| test_op(s));
+    ops.insert(TEST_TICK, |s, _| {
+        test::test_tick(s, engine_mut().clock);
+        Ok(())
+    });
+    ops.insert(WAIT_FOR, |s, _| {
+        test::wait_for(s, engine_mut().clock);
+        Ok(())
+    });
     ops
 }
 
