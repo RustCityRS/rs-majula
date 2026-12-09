@@ -1,0 +1,60 @@
+// The Wilderness wall, which 2011 has where 289 had none: "The Wilderness is separated from
+// safer areas by a wall on its southern edge, requiring players to click on it to enter the
+// Wilderness. ... After clicking the wall, players are presented with a screen that asks
+// whether they really want to enter the Wilderness. Players who click yes will then jump
+// over the wall." (2011 wiki, Wilderness, rev 561410, 2011-05-17; Wilderness Wall, rev
+// 561460, 2011-02-26, which says the wall's function returned with Wilderness player killing).
+// The cache's five jumpable walls (locs 1440-1444, "Cross", desc "Jump here.") are 3 tiles
+// along and 2 across; the map puts them on z 3521-3522. The cache has the jump, seq 6132
+// wild_ditch_jump, and the warning, interface 382 (wilderness_warning: "WARNING! If you
+// proceed, you will enter the Wilderness.", buttons Proceed and Cancel, "Enter Wilderness",
+// "Don't Enter").
+//
+// Not done, for want of a source:
+// - The warning's "don't show this again" box: the cache's cws_setup (clientscript 348) reads
+//   it from varp cws_var's bits 19-21 (cws_warning_7), and no source says which value turns
+//   the warning off or what the client sends to set it, so the warning always comes.
+// - The jump's timing: the wall is crossed over 3 tiles (the loc's 2 and the tile past it) in
+//   the animation's own frames, 89 cycles (a game tick is 30); no source says when in it the
+//   player leaves the ground, so the move runs over its 7 frames from the crouch to the landing.
+[oploc1,wilderness_wall_var1] @wilderness_wall_cross;
+[oploc1,wilderness_wall_var2] @wilderness_wall_cross;
+[oploc1,wilderness_wall_var3] @wilderness_wall_cross;
+[oploc1,wilderness_wall_var4] @wilderness_wall_cross;
+[oploc1,wilderness_wall_var5] @wilderness_wall_cross;
+
+[label,wilderness_wall_cross]
+def_int $across = 0;
+if (coordz(coord) < coordz(loc_coord)) {
+    // From the south: into the Wilderness, after its warning.
+    $across = 3;
+} else if (coordz(coord) > calc(coordz(loc_coord) + 1)) {
+    // From the north: out of it.
+    $across = -3;
+} else {
+    mes("I can't get over from here.");
+    return;
+}
+if (map_blocked(movecoord(coord, 0, 0, $across)) = true) {
+    mes("I can't get over from here.");
+    return;
+}
+if ($across > 0) {
+    if_openmain(wilderness_warning);
+    if_addresumebutton(wilderness_warning:enter_button);
+    if_addresumebutton(wilderness_warning:cancel_button);
+    p_pausebutton;
+    if (last_com ! wilderness_warning:enter_button) {
+        if_close;
+        return;
+    }
+    if_close;
+    p_delay(0);
+}
+def_coord $to = movecoord(coord, 0, 0, $across);
+def_int $direction = ^exact_north;
+if ($across < 0) {
+    $direction = ^exact_south;
+}
+facesquare($to);
+~agility_exactmove(wild_ditch_jump, 0, 3, coord, $to, 25, 51, $direction, false);
