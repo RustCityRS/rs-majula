@@ -754,3 +754,44 @@ fn cutting_the_willow_by_the_doomsayer_completes_weeping_willow() {
         assert!(completed(&said, "Weeping Willow"), "{said:?}");
     });
 }
+
+const COOKING: usize = 7;
+const MAGIC: usize = 6;
+
+/// "A Meal Fit For a Duke" (104): a lobster cooked on the range of Lumbridge Castle's kitchen.
+#[test]
+fn cooking_a_lobster_on_the_castle_range_completes_a_meal_fit_for_a_duke() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let range = engine.cache.locs.get_by_debugname("cooksquestrange").unwrap().id;
+        let mut client = at_loc(
+            engine,
+            "task_duke_meal",
+            (3212, 0, 3215),
+            &[("raw_lobster", 1)],
+            &[(COOKING, 99)],
+        );
+        set_varp(engine, &client, "cookquest", 2);
+        client.op_loc_t(3212, 3215, range, BACKPACK, 0, obj_id(engine, "raw_lobster"));
+        let said = tick_said(engine, &mut client, 20);
+        assert!(completed(&said, "A Meal Fit For a Duke"), "{said:?}");
+    });
+}
+
+/// "Ease of Access" (109): the Lumbridge Teleport spell (magic:sb15).
+#[test]
+fn casting_lumbridge_teleport_completes_ease_of_access() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_loc(
+            engine,
+            "task_ease_access",
+            (3222, 0, 3218),
+            &[("lawrune", 1), ("airrune", 3), ("earthrune", 1)],
+            &[(MAGIC, 31)],
+        );
+        client.if_button(1, com("magic:sb15"), 0xFFFF, TypeId::NULL);
+        let said = tick_said(engine, &mut client, 12);
+        assert!(completed(&said, "Ease of Access"), "{said:?}");
+    });
+}
