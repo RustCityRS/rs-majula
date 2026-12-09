@@ -10,7 +10,10 @@
 %macro_event_target_coord = coord;
 p_teleport(0_31_74_24_28);
 ~macro_events_set_tabs; //Was not originally in mapzone trigger I think. https://www.youtube.com/watch?v=ROQJPpb7Qrc
-~chatnpc("<p,neutral>You need to copy the mime's performance, then you'll be returned to where you were.");
+// 2011's: recording vt02eG04yIM (uploaded 20 December 2010) @ 0:00: the
+// Mysterious Old Man says "Here's a little challenge for you:" and, on its own
+// line, "Copy the Mime's performance, then you'll be released."
+~chatnpc("<p,neutral>Here's a little challenge for you:|Copy the Mime's performance, then you'll be released.");
 
 // Enter map trigger: 
 [mapzone,0_31_74]
@@ -31,8 +34,9 @@ if ($count < 4) {
         loc_anim(macro_spotlight_off);
     }
 }
-// http://img.photobucket.com/albums/v689/enkidutorix/random%20events/lolthelamp0.gif
-mes("You need to copy the mime's performance, then you'll return to where you were.");
+// 289's arrival message ("You need to copy the mime's performance, then
+// you'll return to where you were.") is not 2011's: the chat of recording
+// vt02eG04yIM @ 1:32 holds the whole event, and it is not there.
 @music_playbyregion(coord);
 
 // Exit map trigger: restore tabs
@@ -58,6 +62,7 @@ if($count = 0) {
     huntall(0_31_74_24_26, 1, 0);
     while (huntnext = true) {
         if_close();
+        ~mime_chatbox("Watch the Mime.", "See what emote he performs.");
     }
 }
 if($count = 1) {
@@ -92,7 +97,12 @@ npc_settimer(2); // Called every 2 ticks
 
 
 [queue,mime_step_right_up]
-if(coord = 0_31_74_24_28) p_teleport(movecoord(coord, 0, 0, -2));
+if(coord = 0_31_74_24_28) {
+    p_teleport(movecoord(coord, 0, 0, -2));
+    // The Mime performs next (2011's: recording vt02eG04yIM @ 0:18, "Watch
+    // the Mime." before the first choice of emotes).
+    ~mime_chatbox("Watch the Mime.", "See what emote he performs.");
+}
 
 
 // Trigger: All the button clicks
@@ -121,6 +131,9 @@ if (npc_find(0_31_74_27_26, macro_mime, 1, 0) = true) {
 if ($num = $curr_emote) {
     p_delay(4);
     anim(emote_cheer, 0);
+    // 2011's: recording vt02eG04yIM @ 0:28: a right answer says "Correct!" in
+    // the same box.
+    ~mime_chatbox("Correct!", "");
     // https://www.youtube.com/watch?v=Y0AsFEr6sxY 4 correct in a row to leave
     // https://www.youtube.com/watch?v=yWcG5T3KEUQ 4 correct in a row to leave
     switch_int(%macro_event) {
@@ -294,3 +307,18 @@ if ($set_2_missing = 1) {
         }
     }
 }
+
+// 2011's: recording vt02eG04yIM (uploaded 20 December 2010) @ 0:18-0:22: while
+// the Mime performs, the chatbox shows "Watch the Mime." over "See what emote
+// he performs.", centred, no title and no continue: cache 786's tutorial_text
+// (372). RSBot's 2011 Mime solver waits for "Watch" in its line 2 or 3
+// (tut2_b, tut2_c).
+[proc,mime_chatbox](string $line1, string $line2)
+if_settext(tutorial_text:tut2_title, "");
+if_settext(tutorial_text:tut2_a, "");
+if_settext(tutorial_text:tut2_b, $line1);
+if_settext(tutorial_text:tut2_c, $line2);
+if_settext(tutorial_text:tut2_d, "");
+if_settext(tutorial_text:tut2_e, "");
+if_settext(tutorial_text:tut2_f, "");
+if_openchat(tutorial_text);
