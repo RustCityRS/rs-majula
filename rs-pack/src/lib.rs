@@ -286,7 +286,7 @@ pub(crate) mod config_crc {
 pub(crate) mod config_crc {
     pub const SEQ: i32 = -66602266;
     // Includes the restored loc definitions covered by the group CRC gate.
-    pub const LOC: i32 = 538701052;
+    pub const LOC: i32 = 176979575;
     pub const FLO: i32 = 321707212;
     pub const SPOTANIM: i32 = 1788539353;
     pub const OBJ: i32 = 896458165;
