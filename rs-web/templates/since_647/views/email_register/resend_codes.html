@@ -1,0 +1,13 @@
+{#- m=email-register/resend_codes.ws?type=address, after login. Never
+    captured: the wording is unsourced; the frame is enter_code.ws's. -#}
+{% from "views/email_register/jagex.html" import page, notices %}
+{% call page("Email Verification") %}
+{{ notices(message, error) }}
+<div class="padded">
+{%- if address %}
+<p>Once the email arrives, enter <span class="address">{{ address }}</span> and its code on the <a href="./enter_code.ws">Enter Code</a> page.</p>
+{%- else %}
+<p><a href="./set_address.ws">Email Registration</a></p>
+{%- endif %}
+</div>
+{% endcall %}

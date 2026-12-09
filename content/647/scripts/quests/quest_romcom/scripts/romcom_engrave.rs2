@@ -1,0 +1,33 @@
+// Engraving Dororan's ring: a chisel used on the ring from Jeffery.
+// 2011's: the item box "You engrave 'Gudrun the Fair, Gudrun the Fiery' onto the ring." with the
+// ring's picture (0Znx_CUB3VM @179.95s, rVgY9o9ndbI @303.3s, kkoN7TlJQuI @262.2s; YouTube,
+// 2010-09-21 to 2010-12-25), then Dororan's "Is it done?" when talked to.
+// The order matters in 2011 (wiki "Gunnar's Ground" rev 535977, 2011-05-21, trivia): the ring
+// used on the chisel gives "You can't engrave a chisel with a ring. Maybe you should engrave the
+// ring with the chisel." (uncut_gem.rs2's [opheldu,chisel] sends it here).
+
+// The engine looks up [opheldu,<the item used on>] first, with the used item as last_useitem:
+// the chisel on the ring comes here.
+[opheldu,romcom_quest_ring]
+if (last_useitem ! chisel) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// Void's, unconfirmed: before Dororan asks for the engraving, nothing happens (void-634's
+// noInterest()).
+if (%romcom_quest < ^romcom_engrave) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, romcom_quest_ring, 1);
+inv_add(inv, romcom_engraved_ring, 1);
+// void-634's 125 Crafting XP; 4X24Nol3c70 (2011-02-27) @172.4-174.3s shows the engraving take its
+// level-5 player to level 6 at once (romcom.constant).
+stat_advance(crafting, ^romcom_engrave_xp);
+%romcom_quest = ^romcom_engraved_ring;
+~objbox(romcom_engraved_ring, "You engrave 'Gudrun the Fair, Gudrun the Fiery' onto the ring.", 250, 0, 0);
+
+// The ring used on the chisel. The wiki gives the words; whether 2011 said them as a game
+// message or in a box is not known: a game message here.
+[proc,romcom_engrave_wrong_way]
+mes("You can't engrave a chisel with a ring. Maybe you should engrave the ring with the chisel.");

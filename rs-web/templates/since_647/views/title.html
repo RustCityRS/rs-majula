@@ -1,0 +1,128 @@
+{#- The front page as it was in January 2011 (title.ws), made the Majula 647
+    dev log: its news box lists this site's posts, each opening to its first
+    lines and picture with the date flag beside it. Taken out: the banner
+    slider, the Dev Blogs and Articles tabs, Hot Forum Topics, the poll, the
+    advert, the Wilderness countdown, the search boxes and language flags,
+    and every link to what isn't run here (accounts, billing, forums,
+    hiscores, Adventurer's Log, Grand Exchange, QuestHelp, bug reports). -#}
+{% from "layout/rs2011/macros.html" import dmy %}
+<!doctype html>
+<html>
+ <head>
+  <link href="/css/rs2010/global-2.css" rel="stylesheet">
+  <link href="/css/rs2010/oldmenu-5.css" rel="stylesheet">
+  <script type="text/javascript" src="/jagex.com/js/jquery/jquery_1_4_2.js"></script>
+  <script type="text/javascript" src="/jagex.com/js/jquery/jquery_placeholder_0_9.js"></script>
+  <script src="/css/rs2010/globaljs-1.js"></script>
+  <title>RuneScape - Majula 647 Dev Log</title>
+  <meta name="description" content="The Majula 647 dev log: news from a fan-made recreation of RuneScape as it was in {{ game_year }}.">
+  <link rel="icon" type="image/vnd.microsoft.icon" href="/favicon.ico">
+  <link rel="SHORTCUT ICON" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/img/mobile.png">
+  <link href="/css/rs2010/title-5.css" rel="stylesheet">
+  <script type="text/javascript" src="/jagex.com/js/jquery/jquery_elide_1_1.js"></script>
+  <script src="/css/rs2010/titlejs-3.js"></script>
+  <script>var GASTUB = "/title.ws";</script>
+  <style type="text/css">
+   {#- The Game Bar's picture, which Downloads shared in 2011, for World Select. #}
+   #fWorlds .featureImg span { background-position: 0px -1128px; }
+  </style>
+  <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+ </head>
+ <body class="BgBody">
+  <div class="BgContent">
+   <div class="BgHead">
+    <div class="BgFoot">
+     <div class="BgWidth"> <a name="top"></a>
+      <header>
+       <div id="header">
+        <h1><span>RuneScape - </span>Majula 647 Dev Log</h1> <a id="playnow" class="HoverImg" href="/game.html"><img src="/img/main/home2010/play.jpg" alt="Play Now"></a>
+        {%- if player_count %} <span id="playerCount">{{ player_count|commas }} {{ "person" if player_count == 1 else "people" }} currently online</span>{% endif %}
+       </div>
+      </header>
+      <nav>
+{% include "layout/rs2011/menu.html" %}
+      </nav>
+      <div class="PageBody1">
+       <div class="PageBody2">
+        <div class="PageFoot">
+         <div class="PageHead">
+          <div id="left">
+           <div id="news" class="Shadow">
+            <div class="Shadow"></div>
+            <div class="Caster"> <a href="/news" class="newsTab newsTabSelected" id="newsTabLatest">Dev Log</a>
+             <div class="newsContent newsContentSelected">
+              {%- for post in news %}
+              {%- set date = dmy(post.short_date) %}
+              {%- set icon = post.image or "/img/news/icons/speech-1.jpg" %}
+              <a href="/news/{{ post.id }}" class="newsItem{% if loop.first %} newsItemSelected{% endif %}"> <h3> <img class="newsIcon" src="{{ icon }}" alt=""> <span class="newsTitle">{{ post.title }}</span> <span class="newsPosted">Posted {{ date }}</span> </h3> <img class="newsImage" src="{{ icon }}" alt=""> <p>{{ post.excerpt }}</p>
+               <div class="newsFlag">
+                 {{ date[3:6] }}
+                <br>{{ date[:2]|int }}
+               </div> <span class="newsExpand Olde">More &gt;</span></a>
+              {%- else %}
+              <div class="newsNone">Nothing has been posted yet. <a href="/game.html">Play Now</a></div>
+              {%- endfor %}
+              <a href="/news" class="newsMore">Even more News &gt;</a>
+             </div>
+            </div>
+           </div>
+          </div>
+          <div id="right">
+           <a class="feature Shadow" id="fWhatis" href="/splash.html">
+            <div class="Shadow"></div>
+            <div class="Caster"> <span class="featureImg"><span></span></span>
+             <h3>What is RuneScape?</h3>
+             <p>New to RuneScape? Find out what the game is all about. - <span>Learn more&nbsp;&gt;</span></p> <span class="featureTip"></span>
+            </div> </a>
+           <a class="feature Shadow" id="fWorlds" href="/slu-j-0.html">
+            <div class="Shadow"></div>
+            <div class="Caster"> <span class="featureImg"><span></span></span>
+             <h3>World Select</h3>
+             <p>Choose the world you want to play on. - <span>Select&nbsp;&gt;</span></p> <span class="featureTip"></span>
+            </div> </a>
+           <a class="feature Shadow" id="fGuide" href="/kbase/guid/manual.html">
+            <div class="Shadow"></div>
+            <div class="Caster"> <span class="featureImg"><span></span></span>
+             <h3>Game Guide</h3>
+             <p>Brush up on your knowledge of RuneScape with all kinds of game guides. - <span>Learn more&nbsp;&gt;</span></p> <span class="featureTip"></span>
+            </div> </a>
+           <a class="feature Shadow" id="fDownloads" href="/kbase/guid/Downloads_and_Wallpapers.html">
+            <div class="Shadow"></div>
+            <div class="Caster"> <span class="featureImg"><span></span></span>
+             <h3>Downloads</h3>
+             <p>Wallpapers and other downloads from the world of RuneScape. - <span>Download&nbsp;&gt;</span></p> <span class="featureTip"></span>
+            </div> </a>
+          </div>
+          <p id="pageFooter"> <a href="/privacy/privacy.html">Privacy Policy</a> | <a href="/terms/terms.html">Terms &amp; Conditions</a> | <a href="/kbase/guid/rules_of_conduct.html">Rules</a> <br> <a href="#top">^ top of page ^</a> </p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div id="Footer">
+       <footer>
+        <div id="FooterNav">
+         <nav>
+          <div class="FooterNavLeft">
+           <h2 class="Olde">Dev Log</h2> <a href="/news">All Posts</a>, <a href="/news?cat=1">Game Updates</a>, <a href="/news?cat=4">Technical</a>, <a href="/news?cat=6">Behind the Scenes</a>
+          </div>
+          <div>
+           <h2 class="Olde">Play</h2> <a href="/game.html" id="FooterPlay">Play RuneScape MMO</a>, <a href="/slu-j-0.html">World Select</a>, <a href="/options.html">Java Options</a>
+          </div>
+          <div>
+           <h2 class="Olde">Game Help</h2> <a href="/kbase/guid/manual.html">Game Manual</a>, <a href="/kbase/guid/rules_of_conduct.html">Rules</a>, <a href="/splash.html">What is RuneScape?</a>
+          </div>
+          <div>
+           <h2 class="Olde">More...</h2> <a href="/kbase/guid/Downloads_and_Wallpapers.html">Wallpapers</a>, <a href="/kbase/guid/lore.html">Lores and Histories</a>, <a href="/kbase/guid/Downloads_and_Wallpapers.html">Downloads</a>
+          </div>
+         </nav>
+        </div>
+        <p id="FooterLegal"> This website and its contents are copyright &copy; 1999 - 2011 Jagex Ltd<br> Use of this website is subject to our <a href="/terms/terms.html">Terms &amp; Conditions</a> and <a href="/privacy/privacy.html">Privacy Policy</a>.<br> Majula is a fan-made recreation of RuneScape as it was in {{ game_year }}, not endorsed by or connected with Jagex. <a id="FooterLogo" href="/jagex.com/index.html"><img src="/img/global/footerLogo.jpg" alt="Jagex Games Studio"></a> </p>
+       </footer>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </body>
+</html>
