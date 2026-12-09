@@ -1,9 +1,25 @@
 [if_button,magic:sb7] @magic_spell_convert_bones(^bones_to_bananas); //bones to bananas
+// 2011's Bones to Peaches (cache 786: magic:com_65, level 60). It is bought at
+// the Mage Training Arena first (wiki Bones to Peaches, rev 522827,
+// 2011-05-13: "Before a player can cast the spell, it must be purchased from
+// the Mage Training Arena"), which sets magictraining_bonespeaches (cache
+// 786's bit 22 of varp magictraining6). 289's own wording for a spell not
+// learnt yet (the Ardougne and Watchtower teleports) stands in for the
+// refusal: no source gives 2011's.
+[if_button,magic:com_65] @magic_spell_convert_bones(^bones_to_peaches);
 
-
-// handles converting bones to bananas. will handle bones to peaches later on too.
+// handles converting bones to bananas and to peaches.
+// 289 turns only plain bones; 2011's update of 17 November 2009 (wiki Update:
+// Potions, Spells and Runes): "Bones to Peaches and Bones to Bananas can now
+// be used to convert any bones up to and including big bones". Bones are
+// objs of category bones; their bone_exp param says which give no more than
+// big bones (150).
 [label,magic_spell_convert_bones](int $spell)
 if (p_finduid(uid) = true) {
+    if ($spell = ^bones_to_peaches & %magictraining_bonespeaches = 0) {
+        mes("You haven't learnt how to cast this spell yet.");
+        return;
+    }
     // look for spell in db
     def_dbrow $spell_data = ~get_spell_data($spell);
     if (~check_spell_requirements($spell_data) = false) {
@@ -14,10 +30,7 @@ if (p_finduid(uid) = true) {
     def_spotanim $spotanim;
     def_synth $sound;
     $product, $anim, $spotanim, $sound = ~magic_spell_search_convertobj($spell_data, null);
-    // only uses regular bones.
-    // - https://oldschool.runescape.wiki/w/Update:Patch_Notes_(23_May_2013)
-    // - https://runescape.wiki/w/Update:Potions,_Spells_and_Runes
-    def_int $total_bones = inv_total(inv, bones);
+    def_int $total_bones = ~magic_convertible_bones;
     if ($total_bones < 1) {
         mes("You aren't holding any bones!");
         return;
@@ -26,9 +39,14 @@ if (p_finduid(uid) = true) {
         ~macro_event_general_spawn(~macro_event_set_random);
         return;
     }
-    // delete all bones by category
-    inv_del(inv, bones, $total_bones);
-    inv_add(inv, $product, $total_bones);
+    // each bone becomes the fruit in its own slot
+    def_int $slot = 0;
+    while ($slot < inv_size(inv)) {
+        if (~magic_convertible_bone(inv_getobj(inv, $slot)) = true) {
+            inv_setslot(inv, $slot, $product, 1);
+        }
+        $slot = calc($slot + 1);
+    }
     // play sound and anim
     sound_synth($sound, 1, 0);
     anim($anim, 0);
@@ -41,3 +59,23 @@ if (p_finduid(uid) = true) {
     // https://oldschool.runescape.wiki/w/Update:Bugfixes_%26_Combining_Tentacles
     p_delay(2);
 }
+
+[proc,magic_convertible_bone](obj $obj)(boolean)
+if ($obj = null) {
+    return(false);
+}
+if (oc_category($obj) ! bones) {
+    return(false);
+}
+return(oc_param($obj, bone_exp) <= oc_param(big_bones, bone_exp));
+
+[proc,magic_convertible_bones]()(int)
+def_int $count = 0;
+def_int $slot = 0;
+while ($slot < inv_size(inv)) {
+    if (~magic_convertible_bone(inv_getobj(inv, $slot)) = true) {
+        $count = calc($count + 1);
+    }
+    $slot = calc($slot + 1);
+}
+return($count);

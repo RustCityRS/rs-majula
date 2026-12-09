@@ -39028,6 +39028,8 @@ model=1,model_27408
 name=Gate
 cursor1=1,cursor_open
 desc=A sturdy metal gate.
+// 289's other form, which its script opens it by.
+param=next_loc_stage,inacpip_underground_door
 
 // 3445
 [pip_underground_door2]
@@ -39047,6 +39049,8 @@ model=1,model_27408
 name=Gate
 cursor1=1,cursor_open
 desc=A sturdy metal gate.
+// 289's other form, which its script opens it by.
+param=next_loc_stage,inacpip_underground_door
 
 // 3446
 [inacpip_underground_door]
@@ -39101,6 +39105,9 @@ model=1,model_27408
 name=Cell door
 cursor1=1,cursor_open
 desc=A hastily constructed yet sturdy prison door.
+// 289's category and other form, which its script opens it by.
+category=door_open_and_close
+param=next_loc_stage,inactive_pipprisondoor
 
 // 3464
 [inactive_pipprisondoor]
@@ -39398,6 +39405,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=A wrought iron gate.
+// 289's category and open form (its loc of that id, named inacmetalgateopenl in cache 786), which the gate's script opens it by.
+category=double_door_open_and_close_left
+param=next_loc_stage,inacmetalgateopenl
 
 // 3507
 [mortmyre_metalgateclosed_r]
@@ -39410,6 +39420,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=A wrought iron gate.
+// 289's category and open form (its loc of that id, named inacmetalgateopenr in cache 786), which the gate's script opens it by.
+category=double_door_open_and_close_right
+param=next_loc_stage,inacmetalgateopenr
 
 // 3508
 [log_druidicspirit]
@@ -39423,6 +39436,9 @@ model=8,model_3595
 name=Rotting log
 occlude=yes
 desc=Not sure if i should sit on that.
+// 289's bloomed form and sound, which the bloom spell's script changes it by.
+param=next_loc_stage,log_druidicspirit2
+param=open_sound,bloom_mushroom
 
 // 3509
 [log_druidicspirit2]
@@ -39447,6 +39463,9 @@ model=8,model_3592
 name=Rotting branch
 occlude=yes
 desc=Not sure if that's any use.
+// 289's bloomed form and sound, which the bloom spell's script changes it by.
+param=next_loc_stage,branch_druidicspirit2
+param=open_sound,bloom_branch
 
 // 3511
 [branch_druidicspirit2]
@@ -39466,6 +39485,9 @@ model=8,model_3601
 name=A small bush
 occlude=yes
 desc=It'll probably die soon.
+// 289's bloomed form and sound, which the bloom spell's script changes it by.
+param=next_loc_stage,peartree_druidicspirit2
+param=open_sound,bloom_pears
 
 // 3513
 [peartree_druidicspirit2]
@@ -272810,6 +272832,7 @@ model=8,model_23444
 model=8,model_23448
 name=Range
 occlude=yes
+category=cooking_oven
 
 // 22714
 [dorgesh_cooking_range2]
@@ -272825,6 +272848,7 @@ model=8,model_23445
 model=8,model_23447
 name=Range
 occlude=yes
+category=cooking_oven
 
 // 22715
 [dorgesh_sink]
@@ -364696,6 +364720,9 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=960
 desc=Sturdy looking door.
+// 289's priestperiltempledoorl's category, and cache 786's open form of this door, which the temple doors' script opens it by.
+category=double_door_open_and_close_left
+param=next_loc_stage,inactive_fai_morytania_doorl
 
 // 30708
 [large_door_30708]
@@ -364710,6 +364737,9 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=960
 desc=Sturdy looking door.
+// 289's priestperiltempledoorr's category, and cache 786's open form of this door, which the temple doors' script opens it by.
+category=double_door_open_and_close_right
+param=next_loc_stage,inactive_fai_morytania_door
 
 // 30709
 [inactive_fai_morytania_doorl]

@@ -16,3 +16,65 @@
 // silver rocks (3293-3303, 3300-3313) share the pit north of the town.
 ^al_kharid_mine_lower_bound = 0_51_51_26_20
 ^al_kharid_mine_upper_bound = 0_51_51_42_52
+// Weeping Willow, "a willow tree, east of Lumbridge Castle, near the Doomsayer": the cache 786 willow
+// (3234,3230) with a tile to spare all round.
+^lumbridge_willow_lower_bound = 0_50_50_32_28
+^lumbridge_willow_upper_bound = 0_50_50_36_32
+// The Draynor Village potter's house. Tiles from cache 786 map l48_51.jm2 (region-local): walls at x=16 and
+// x=23 (z 16-21) and z=16 and z=21 (x 17-22), door at (20,22); wheel at (17,18)-(17,19), oven at (21,19)-(22,19).
+// The box is the floor inside those walls: x 17-22, z 17-20 (world 3089-3094, 3281-3284).
+^draynor_potter_house_lower_bound = 0_48_51_17_17
+^draynor_potter_house_upper_bound = 0_48_51_22_20
+// Belter of a Smelter and One Day You Shall Be a Fork: the Lumbridge furnace room. Tiles from cache 786 map
+// l50_50.jm2: walls at x=21 and x=30 (z 51-58) and z=51 and z=58 (x 21-30); furnace loc 45310 at (26,56), anvil at
+// (29,54). The box is the floor inside those walls: x 22-29, z 52-57 (world 3222-3229, 3252-3257).
+^lumbridge_furnace_lower_bound = 0_50_50_22_52
+^lumbridge_furnace_upper_bound = 0_50_50_29_57
+// Steel Justice and A Body in the Sewers: the Draynor Sewers anvil (loc 2783 at (40,25)). Tiles from cache 786 map
+// l48_151.jm2: the anvil lies in the one walled cavern, walls running x=31 and x=49 (z 21-30), with diagonal
+// corners closing it at z=17-18 and z=33-34. The box is the cavern's bounding floor: x 32-48, z 18-33
+// (world 3104-3120, 9682-9697).
+^draynor_sewers_anvil_lower_bound = 0_48_151_32_18
+^draynor_sewers_anvil_upper_bound = 0_48_151_48_33
+// A Meal Fit For a Duke: "the range in Lumbridge Castle kitchen". Tiles from cache 786 map l50_50.jm2: the
+// Cook's Assistant range (loc cooksquestrange) at (12,15); the kitchen's walls are x=4 and x=13 (z 11-17) and
+// z=11 and z=17 (x 4-13). The box is the floor inside: x 5-12, z 12-16 (world 3205-3212, 3212-3216).
+^lumbridge_kitchen_lower_bound = 0_50_50_5_12
+^lumbridge_kitchen_upper_bound = 0_50_50_12_16
+// Willow the Wisp of Smoke and Are Yew As Fired Up As I Am?: "on top of the Lumbridge Castle gatehouse" and
+// "atop the east gatehouse ... just beside the Lumbridge wall gates (with the two statues of the king and queen)".
+// Tiles from cache 786 map l50_50.jm2: the two statues (31,17) and (31,20) flank the portcullis (30,18-19); the
+// walled top (level 2, the ladder_36770 tops at (29,13) and (29,24) lead down from it) spans x 27-30, z 12-25
+// between the ramparts x=26 and x=31 (world 3227-3230, 3212-3225). The castle's double door (13,21-22) faces
+// east, to this gate, so the gatehouse at the front is this one; the only other ladder tower (l49_50 (62,19))
+// is the west one, behind the castle. Level 2 of l50_50 holds three ramparted/walled platforms only: the castle
+// (x 3-14), this gatehouse (x 26-31) and the church walkway (x 40-47), so the east gatehouse is the one box.
+^lumbridge_gatehouse_top_lower_bound = 2_50_50_27_12
+^lumbridge_gatehouse_top_upper_bound = 2_50_50_30_25
+// Draaaaaiiiiiins: "Defeat a zombie in the sewers under the jail". The Draynor jail's prisonwindow locs stand in
+// l48_50.jm2 at (48-51, 39-46) (world 3120-3123, 3239-3246); the underground is the surface z + 6400, so the jail
+// lies over l48_150 z 39-46. l48_150.jm2 has one walled chamber, walls at x=42 and x=55 and z=42 (running north
+// to the square's edge), holding all four zombie spawns of n48_150.jm2 ((47,47), (50,58), (52,51), (52,62)). The
+// box is the floor inside those walls: x 43-54, z 43-63 (world 3115-3126, 9643-9663). The same zombie types also
+// spawn in n48_154 and n50_154, which this box excludes.
+^draynor_sewers_zombie_lower_bound = 0_48_150_43_43
+^draynor_sewers_zombie_upper_bound = 0_48_150_54_63
+// Bits of %task_lumbridge_tracking (varp 392, a server key): Have your Cake and Eat It's steps in the kitchen.
+^task_lumbridge_cake_mixed = 0
+^task_lumbridge_cake_baked = 1
+// Money Down the Drayn: "Access the bank in Draynor Village". The bank interior of cache 786 map l48_50.jm2:
+// booths at x=19 and x=24 (z 41-45), walls at x=16 and x=25 and z=40 and z=46. World x 3089-3096, z 3241-3245.
+^draynor_bank_lower_bound = 0_48_50_17_41
+^draynor_bank_upper_bound = 0_48_50_24_45
+// Master of All I Survey: "Climb to the highest point in Lumbridge" (hint "Climb the ladder near the bank"; revid 541288
+// adds "Use the ladder against the bank wall"). Tiles from cache 786 map l50_50.jm2: the bank is on level 2 of the castle,
+// the ladder (loc 36771 at (7,23)) climbs to level 3, whose ramparts stand at x=6-10, z=14-23. The church's bell tower is
+// the map's only other level 3.
+^lumbridge_roof_lower_bound = 3_50_50_6_14
+^lumbridge_roof_upper_bound = 3_50_50_10_23
+// Tower Power: "Climb to the top of the Wizards' Tower" (both captures: "the level where the demon is caged"). Tiles from
+// cache 786 map l48_49.jm2: the cage's railing (atlum_railing_modelled, "Taunt-through") stands on level 2 at x 36-40, z=23,
+// within the fai_wiztower locs of level 2 (x 29-43, z 17-30).
+^wizards_tower_top_lower_bound = 2_48_49_29_17
+^wizards_tower_top_upper_bound = 2_48_49_43_30
+

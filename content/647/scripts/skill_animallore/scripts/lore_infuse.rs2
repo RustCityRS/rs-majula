@@ -1,7 +1,6 @@
-// Summoning's pouch and scroll creation at an obelisk. This is the slice Wolf Whistle needs: the
-// quest's own window, 672 "Summoning Pouch Creation" and 666 "Scroll Creation", which only the
-// quest's client scripts fill. The skill's window (interface 79), its recipes from the pouches'
-// params and its quantities come with the skill and call the two procs at the end.
+// Summoning's pouch and scroll creation at an obelisk: the procs that infuse and transform, and
+// Wolf Whistle's own window, 672 "Summoning Pouch Creation" and 666 "Scroll Creation", which only
+// the quest's client scripts fill. The skill's own window (interface 79) is lore_creation.rs2.
 //
 // 2011's: .claude/647-wolf-whistle-states.md section 5: one window with two modes, switched by its top-left button
 // ("Transform Scrolls", 2EfU5Mrh8Kc 2011-05-24 @171; JQZnlZk0KqE 2011-05-24 @338); a grid of
@@ -50,7 +49,7 @@ if (p_finduid(uid) = false | last_slot ! 2) {
 // 2011's: one Infuse makes both pouches, from 2 pouches, 2 gold charms, 14 spirit shards and 2
 // wolf bones, and the window closes (HemCMqn3Y3E 2009-11-20 @169; JQZnlZk0KqE 2011-05-24 @343).
 // No source found: Infuse with ingredients missing (.claude/647-wolf-whistle-states.md section 11); nothing happens.
-if (~lore_infuse_pouch(wolf_druid_pouch, wolf_spirit_shard, 7, wolf_creature_charm, wolf_bones, wolf_wolf_pouch, 2, 0, ^wolf_obelisk_coord) = false) {
+if (~lore_infuse_pouch(wolf_druid_pouch, wolf_spirit_shard, 7, wolf_creature_charm, wolf_bones, wolf_wolf_pouch, 2) = false) {
     return;
 }
 if_close;
@@ -77,7 +76,7 @@ if (inv_total(inv, lore_howl) > 0) {
 // W (Wolf Whistle, 2011 mirror) disagrees: it warns of a second scroll type that changes "after
 // the quest". Not followed: the client cannot show 10 for it.
 // No source found: Transform with no pouch (.claude/647-wolf-whistle-states.md section 11); nothing happens.
-if (~lore_make_scrolls(wolf_wolf_pouch, lore_howl, 1, 0, ^wolf_obelisk_coord) = false) {
+if (~lore_make_scrolls(wolf_wolf_pouch, lore_howl, 1, 0) = false) {
     return;
 }
 if_close;
@@ -94,17 +93,12 @@ if (calc(last_slot % 5) = 2) {
     mes(oc_desc(enum(int, obj, enum_1188, calc(last_slot / 5 + 1))));
 }
 
-// Infuses $count pouches at the obelisk on $obelisk: each takes one empty pouch, $shards
-// shards, one charm and one $tertiary, and gives $xp (tenths). False when something is missing.
-// 2011's: the player kneels toward the obelisk while it is wrapped in bright cyan lightning for
-// about 2 s (JQZnlZk0KqE 2011-05-24 @320.5-321.5).
-// Void's, unconfirmed: the kneel's seq (summoning.anims.toml, summoning_infuse = 8500).
-// No source found: the obelisk's lightning. Its frame set (2109) holds its standing seq 8510
-// and one other, 8509, taken as the lightning; fitted by eye, to be checked in the client.
+// Wolf Whistle's infusing: $count pouches, each from one empty pouch, $shards shards, one charm
+// and one $tertiary, all the quest's own items. False when something is missing.
 // No source found: xp for the quest's infusing. None is given: the quest's reward of 276 xp is
 // what level 4 shows on the scroll's level-up line ("advanced 3 Summoning levels", 2EfU5Mrh8Kc
 // 2011-05-24 @353), and 276 xp alone is level 4.
-[proc,lore_infuse_pouch](obj $empty, obj $shard, int $shards, obj $charm, obj $tertiary, namedobj $pouch, int $count, int $xp, coord $obelisk)(boolean)
+[proc,lore_infuse_pouch](obj $empty, obj $shard, int $shards, obj $charm, obj $tertiary, namedobj $pouch, int $count)(boolean)
 if (inv_total(inv, $empty) < $count | inv_total(inv, $shard) < calc($shards * $count) | inv_total(inv, $charm) < $count | inv_total(inv, $tertiary) < $count) {
     return(false);
 }
@@ -113,28 +107,160 @@ inv_del(inv, $shard, calc($shards * $count));
 inv_del(inv, $charm, $count);
 inv_del(inv, $tertiary, $count);
 inv_add(inv, $pouch, $count);
-~lore_obelisk_work($obelisk);
-if ($xp > 0) {
-    stat_advance(animallore, calc($xp * $count));
-}
+~lore_obelisk_work;
 return(true);
 
-// Transforms $count pouches into ten scrolls each. False when the pouches are missing.
+// Transforms $count pouches into ten scrolls each, giving $xp (tenths) for each pouch. False
+// when the pouches are missing.
 // 2011's: the same kneel, the obelisk's glow weaker (JQZnlZk0KqE 2011-05-24 @344-345).
-[proc,lore_make_scrolls](obj $pouch, namedobj $scroll, int $count, int $xp, coord $obelisk)(boolean)
+// No source found: whether a Bonus XP event multiplies scroll xp; the 2011 wiki's "Bonus XP
+// Weekend/March 2011" caps pouches alone, so scrolls take the full bonus.
+[proc,lore_make_scrolls](obj $pouch, namedobj $scroll, int $count, int $xp)(boolean)
 if (inv_total(inv, $pouch) < $count) {
     return(false);
 }
 inv_del(inv, $pouch, $count);
-inv_add(inv, $scroll, calc($count * ^wolf_howl_scrolls));
-~lore_obelisk_work($obelisk);
+inv_add(inv, $scroll, calc($count * ^lore_scrolls_per_pouch));
+~lore_obelisk_work;
 if ($xp > 0) {
-    stat_advance(animallore, calc($xp * $count));
+    ~givexp(animallore, calc($xp * $count));
 }
 return(true);
 
-[proc,lore_obelisk_work](coord $obelisk)
-anim(seq_8500, 0);
-if (loc_find($obelisk, wolf_obelisk_druid01) = true) {
-    loc_anim(seq_8509);
+// How many of $pouch the player can infuse now: 0 with the level, a quest or an ingredient
+// missing. The recipe is the pouch's own params, read as the client reads them.
+// 2011's: cache 786: clientscript 766 (lore_pouch_checker) lights a pouch with each of params
+// 538/539 (empty pouch), 540/541 (shards), 542/543 (charm) and the tertiaries 697/698,
+// 699/700, 701/702, 703/704, 705/706 and 707/708 held; clientscript 759 also wants the base
+// level at enum 1185's. The level is read from param_394, as the client's other scripts do
+// (.claude/647-summoning-inventory.md section 7).
+[proc,lore_pouches_possible](obj $pouch)(int)
+if (stat_base(animallore) < oc_param($pouch, param_394)) {
+    return(0);
 }
+// 2011's: cache 786: param_770 / param_771 is a stat and level a pouch also needs (the phoenix's
+// is Summoning 72).
+if (oc_param($pouch, param_770) ! null) {
+    if (stat_base(oc_param($pouch, param_770)) < oc_param($pouch, param_771)) {
+        return(0);
+    }
+}
+// 2011's: cache 786: param_764 / param_765 are the quests a pouch needs, by quest-list row:
+// 131 Wolf Whistle (every pouch) and 146 In Pyre Need (the phoenix).
+// No source found: In Pyre Need is not in this server's content, so no one has done it.
+if (oc_param($pouch, param_764) = ^questlist_wolf & %wolf_quest < ^wolf_complete) {
+    return(0);
+}
+if (oc_param($pouch, param_765) ! -1) {
+    return(0);
+}
+def_int $max = ^max_32bit_int;
+$max = ~lore_recipe_part($max, oc_param($pouch, param_538), oc_param($pouch, param_539));
+$max = ~lore_recipe_part($max, oc_param($pouch, param_540), oc_param($pouch, param_541));
+$max = ~lore_recipe_part($max, oc_param($pouch, param_542), oc_param($pouch, param_543));
+$max = ~lore_recipe_part($max, oc_param($pouch, param_697), oc_param($pouch, param_698));
+$max = ~lore_recipe_part($max, oc_param($pouch, param_699), oc_param($pouch, param_700));
+$max = ~lore_recipe_part($max, oc_param($pouch, param_701), oc_param($pouch, param_702));
+$max = ~lore_recipe_part($max, oc_param($pouch, param_703), oc_param($pouch, param_704));
+$max = ~lore_recipe_part($max, oc_param($pouch, param_705), oc_param($pouch, param_706));
+$max = ~lore_recipe_part($max, oc_param($pouch, param_707), oc_param($pouch, param_708));
+return($max);
+
+// $max, or fewer if the backpack holds fewer than $max sets of $count $obj.
+[proc,lore_recipe_part](int $max, obj $obj, int $count)(int)
+if ($obj = null | $count < 1) {
+    return($max);
+}
+return(min($max, calc(~lore_ingredient_total($obj) / $count)));
+
+// Whether infusing $pouch takes an ingredient that fills a slot of its own (not a stack).
+[proc,lore_recipe_frees_slots](obj $pouch)(boolean)
+if (~lore_unstacked(oc_param($pouch, param_538)) = true | ~lore_unstacked(oc_param($pouch, param_540)) = true | ~lore_unstacked(oc_param($pouch, param_542)) = true) {
+    return(true);
+}
+if (~lore_unstacked(oc_param($pouch, param_697)) = true | ~lore_unstacked(oc_param($pouch, param_699)) = true | ~lore_unstacked(oc_param($pouch, param_701)) = true) {
+    return(true);
+}
+if (~lore_unstacked(oc_param($pouch, param_703)) = true | ~lore_unstacked(oc_param($pouch, param_705)) = true | ~lore_unstacked(oc_param($pouch, param_707)) = true) {
+    return(true);
+}
+return(false);
+
+[proc,lore_unstacked](obj $obj)(boolean)
+if ($obj = null) {
+    return(false);
+}
+if (oc_stackable($obj) = true) {
+    return(false);
+}
+return(true);
+
+// What the backpack holds of an ingredient, counting its other kinds.
+// 2011's: cache 786: clientscript 766 counts swamp snake hide with snake hide, small and medium
+// granite with tiny granite, and every waterfall flower with the red one.
+[proc,lore_ingredient_total](obj $obj)(int)
+switch_obj ($obj) {
+    case village_snake_hide :
+        return(calc(inv_total(inv, village_snake_hide) + inv_total(inv, templetrek_swamp_snake_hide)));
+    case enakh_granite_tiny :
+        return(calc(inv_total(inv, enakh_granite_tiny) + inv_total(inv, enakh_granite_small) + inv_total(inv, enakh_granite_medium)));
+    case flowers_waterfall_quest_red :
+        return(calc(inv_total(inv, flowers_waterfall_quest_red) + inv_total(inv, flowers_waterfall_quest) + inv_total(inv, flowers_waterfall_quest_blue) + inv_total(inv, flowers_waterfall_quest_yellow) + inv_total(inv, flowers_waterfall_quest_purple) + inv_total(inv, flowers_waterfall_quest_orange) + inv_total(inv, flowers_waterfall_quest_mixed)));
+    case default :
+        return(inv_total(inv, $obj));
+}
+
+// Takes $count of an ingredient, its other kinds after it in the client's order.
+// No source found: which kind goes first; the client's order is used.
+[proc,lore_ingredient_del](obj $obj, int $count)
+if ($obj = null | $count < 1) {
+    return;
+}
+switch_obj ($obj) {
+    case village_snake_hide :
+        $count = ~lore_del_some(village_snake_hide, $count);
+        $count = ~lore_del_some(templetrek_swamp_snake_hide, $count);
+    case enakh_granite_tiny :
+        $count = ~lore_del_some(enakh_granite_tiny, $count);
+        $count = ~lore_del_some(enakh_granite_small, $count);
+        $count = ~lore_del_some(enakh_granite_medium, $count);
+    case flowers_waterfall_quest_red :
+        $count = ~lore_del_some(flowers_waterfall_quest_red, $count);
+        $count = ~lore_del_some(flowers_waterfall_quest, $count);
+        $count = ~lore_del_some(flowers_waterfall_quest_blue, $count);
+        $count = ~lore_del_some(flowers_waterfall_quest_yellow, $count);
+        $count = ~lore_del_some(flowers_waterfall_quest_purple, $count);
+        $count = ~lore_del_some(flowers_waterfall_quest_orange, $count);
+        $count = ~lore_del_some(flowers_waterfall_quest_mixed, $count);
+    case default :
+        inv_del(inv, $obj, $count);
+}
+
+// Takes up to $count $obj; what is still to take.
+[proc,lore_del_some](obj $obj, int $count)(int)
+def_int $take = min($count, inv_total(inv, $obj));
+if ($take > 0) {
+    inv_del(inv, $obj, $take);
+}
+return(calc($count - $take));
+
+// Infuses $count of $pouch from its cache recipe, which the caller has checked the player holds,
+// and gives lore_familiar's create_xp for each.
+[proc,lore_infuse](namedobj $pouch, int $count)
+~lore_ingredient_del(oc_param($pouch, param_538), calc(oc_param($pouch, param_539) * $count));
+~lore_ingredient_del(oc_param($pouch, param_540), calc(oc_param($pouch, param_541) * $count));
+~lore_ingredient_del(oc_param($pouch, param_542), calc(oc_param($pouch, param_543) * $count));
+~lore_ingredient_del(oc_param($pouch, param_697), calc(oc_param($pouch, param_698) * $count));
+~lore_ingredient_del(oc_param($pouch, param_699), calc(oc_param($pouch, param_700) * $count));
+~lore_ingredient_del(oc_param($pouch, param_701), calc(oc_param($pouch, param_702) * $count));
+~lore_ingredient_del(oc_param($pouch, param_703), calc(oc_param($pouch, param_704) * $count));
+~lore_ingredient_del(oc_param($pouch, param_705), calc(oc_param($pouch, param_706) * $count));
+~lore_ingredient_del(oc_param($pouch, param_707), calc(oc_param($pouch, param_708) * $count));
+inv_add(inv, $pouch, $count);
+~lore_obelisk_work;
+db_find(lore_familiar:pouch, $pouch);
+def_dbrow $row = db_findnext;
+if ($row ! null) {
+    ~givexp_pouches(calc(db_getfield($row, lore_familiar:create_xp, 0) * $count));
+}
+// No source found: any message on infusing outside Wolf Whistle.

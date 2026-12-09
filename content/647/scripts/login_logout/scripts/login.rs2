@@ -247,11 +247,8 @@ if_setevents(questlist_v4:quests, 0, 300, ^if_op1, 0, 0, ^false, ^false)
 
 // The prayer book (prayer, 271) draws its prayers as com8's children, by
 // slot in enum 2279's order (clientscript 1236); Activate is op1. 2011's
-// client offers it on all thirty (void-634 unlocks 0-29): here on the
-// ported ones, 289's fifteen, 2011's ranged and magic prayers (3, 4, 11,
-// 12, 20, 21) and Retribution, Redemption and Smite (22-24).
-if_setevents(prayer:prayer_buttons, 0, 15, ^if_op1, 0, 0, ^false, ^false)
-if_setevents(prayer:prayer_buttons, 17, 24, ^if_op1, 0, 0, ^false, ^false)
+// client offers it on all thirty (void-634 unlocks 0-29), and so does this.
+if_setevents(prayer:prayer_buttons, 0, 29, ^if_op1, 0, 0, ^false, ^false)
 
 // The music player's list (music_v3, 187) is com1's children, two a track
 // for its 980 places (clientscript 828: the name at index * 2, the playlist
