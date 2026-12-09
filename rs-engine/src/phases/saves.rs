@@ -314,6 +314,26 @@ impl Engine {
                         crate::social::set_clan_settings(active, clan.as_deref());
                     }
                 }
+                #[cfg(all(since_647, before_742))]
+                DbResponse::ClanNameChecked {
+                    user37,
+                    name,
+                    taken,
+                } => {
+                    crate::clan_founding::name_checked(user37, &name, taken);
+                }
+                #[cfg(all(since_647, before_742))]
+                DbResponse::ClanFounded {
+                    user37,
+                    founded,
+                    clan,
+                } => {
+                    crate::clan_founding::founded(user37, founded, clan.map(|clan| *clan));
+                }
+                #[cfg(all(since_647, before_742))]
+                DbResponse::ClanEdited { user37, edited } => {
+                    crate::clan_settings::apply_edited(user37, *edited);
+                }
                 #[cfg(since_647)]
                 DbResponse::MoreSuggestions {
                     user37,
