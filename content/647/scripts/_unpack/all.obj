@@ -11839,6 +11839,7 @@ param=param_0,equip_ranged
 weight=8lb
 // 289's combat params: the port missed this item because 2011 renamed it.
 category=weapon_crossbow
+param=rangeattack,6
 param=levelrequire,1
 param=attackrate,6
 param=rangeattack_anim,human_crossbow
@@ -11846,7 +11847,6 @@ param=defend_anim,human_unarmedblock
 param=rangeattack_sound,crossbow
 // 2011's: wiki "Phoenix crossbow" rev 547084 (2011-04-23), Infobox Bonuses; no attack speed given, so 289's above stays.
 // Reach 7 squares: wiki "Attack range" rev 520053 (2011-03-23). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
-param=rangeattack,6
 param=attackrange,7
 
 // 768
@@ -243042,6 +243042,14 @@ name=Random event gift
 param=param_59,1
 icursor1=1,cursor_open
 cursor1=3,cursor_take
+// 2011's Random event gift (2011 wiki, Random event gift, revid 549060, 20
+// April 2011): examine "Open the box and choose a gift.", not tradeable,
+// weight 2; a newly gotten one cannot be banked ("A magical force prevents
+// you from banking this item.").
+desc=Open the box and choose a gift.
+tradeable=no
+weight=2kg
+param=unbankable,^true
 
 // 14665
 [donut]
@@ -340089,6 +340097,7 @@ recolhsl1d=9790
 name=Impious ashes
 certlink=cert_impious_ashes
 cursor1=3,cursor_take
+param=bone_exp,40
 
 // 20265
 [cert_impious_ashes]
@@ -340110,6 +340119,7 @@ recolhsl1d=13610
 name=Accursed ashes
 certlink=cert_accursed_ashes
 cursor1=3,cursor_take
+param=bone_exp,125
 
 // 20267
 [cert_accursed_ashes]
@@ -340132,6 +340142,7 @@ recolhsl1d=1541
 name=Infernal ashes
 certlink=cert_infernal_ashes
 cursor1=3,cursor_take
+param=bone_exp,625
 
 // 20269
 [cert_infernal_ashes]
