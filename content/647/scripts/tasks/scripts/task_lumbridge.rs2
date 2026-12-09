@@ -6,10 +6,13 @@
 // Sources, per wired task (ids as in the task_lumbridge_complete switch): each condition is the
 // wording of the Lumbridge and Draynor Tasks wiki page, bracketed by three dated copies that
 // agree on it: revid 541288 (2011-05-21), the Wayback capture of 2010-11-27 (before) and the
-// capture of 2011-08-27 (after). Wired and bracketed: 63, 73, 98, 80, 81, 82, 83, 84, 85, 86, 102,
+// capture of 2011-08-27 (after). Wired and bracketed: 63, 64, 67, 73, 76, 79, 98, 80, 81, 82, 83, 84, 85, 86, 102,
 // 103, 104, 105, 106 (logs only), 108, 109, 110, 112, 113, 351, 353, 357. Task 108 also cites the Draynor
 // Sewers page (revids 435055, 529425 of 2011-04-19). Task 106: both captures add "managing to
 // get a bird's nest also works"; revid 541288 omits it; no nest drop exists, so only logs count.
+// Tasks 64, 67, 76, 79: all three copies agree: 64 "Climb to the highest point in Lumbridge (Climb the ladder near the
+// bank)"; 67 "Browse the Lumbridge General Store"; 76 "Climb to the top of the Wizards' Tower" (both captures: "the level
+// where the demon is caged"); 79 "Sell a raw shrimp to the Fishing shop" (the shop north-west of Lumbridge Castle: Hank's).
 // Task 98: all three copies say "Access the bank in Draynor Village"; the hook is the bank opening (openbank).
 // Task 353: 541288 "Cook a chocolate cake from scratch in Lumbridge Castle's kitchen" (mix, bake,
 // add chocolate); 2011-08-27 agrees and adds that the cake itself, uncooked cake included, must be
@@ -453,6 +456,26 @@ if (inzone(^draynor_bank_lower_bound, ^draynor_bank_upper_bound, coord) = false)
     return;
 }
 ~task_lumbridge_complete(98);
+
+// Master of All I Survey and Tower Power: called after a ladder or stairs climb (loc_tele_2011_go, climb_ladder).
+[proc,task_lumbridge_climbed]
+if (inzone(^lumbridge_roof_lower_bound, ^lumbridge_roof_upper_bound, coord) = true) {
+    ~task_lumbridge_complete(64);
+} else if (inzone(^wizards_tower_top_lower_bound, ^wizards_tower_top_upper_bound, coord) = true) {
+    ~task_lumbridge_complete(76);
+}
+
+// Window Shopping: called when a shopkeeper's shop opens (openshop_activenpc); generalshop1 is Lumbridge's.
+[proc,task_lumbridge_shop_opened]
+if (%shop = generalshop1) {
+    ~task_lumbridge_complete(67);
+}
+
+// The Fruit of the Sea: called after a sale to a shop (sell_item); fishingshop_lum is Hank's.
+[proc,task_lumbridge_shop_sold](obj $obj)
+if (%shop = fishingshop_lum & oc_uncert($obj) = raw_shrimp) {
+    ~task_lumbridge_complete(79);
+}
 
 [proc,task_lumbridge_cake_mixed]
 if (inzone(^lumbridge_kitchen_lower_bound, ^lumbridge_kitchen_upper_bound, coord) = true) {

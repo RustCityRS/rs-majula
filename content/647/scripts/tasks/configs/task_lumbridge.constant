@@ -66,3 +66,15 @@
 // booths at x=19 and x=24 (z 41-45), walls at x=16 and x=25 and z=40 and z=46. World x 3089-3096, z 3241-3245.
 ^draynor_bank_lower_bound = 0_48_50_17_41
 ^draynor_bank_upper_bound = 0_48_50_24_45
+// Master of All I Survey: "Climb to the highest point in Lumbridge" (hint "Climb the ladder near the bank"; revid 541288
+// adds "Use the ladder against the bank wall"). Tiles from cache 786 map l50_50.jm2: the bank is on level 2 of the castle,
+// the ladder (loc 36771 at (7,23)) climbs to level 3, whose ramparts stand at x=6-10, z=14-23. The church's bell tower is
+// the map's only other level 3.
+^lumbridge_roof_lower_bound = 3_50_50_6_14
+^lumbridge_roof_upper_bound = 3_50_50_10_23
+// Tower Power: "Climb to the top of the Wizards' Tower" (both captures: "the level where the demon is caged"). Tiles from
+// cache 786 map l48_49.jm2: the cage's railing (atlum_railing_modelled, "Taunt-through") stands on level 2 at x 36-40, z=23,
+// within the fai_wiztower locs of level 2 (x 29-43, z 17-30).
+^wizards_tower_top_lower_bound = 2_48_49_29_17
+^wizards_tower_top_upper_bound = 2_48_49_43_30
+
