@@ -2,6 +2,27 @@
 // completed. Its names, texts and requirements are the cache's (enum_3483's structs, param_1266
 // and param_1273); the vars are the ones the client's task_get_progress reads (task_done), named
 // task_lumbridge_<task>. Each hook runs from the script of the action the task's text names.
+//
+// Sources, per wired task (ids as in the task_lumbridge_complete switch): each condition is the
+// wording of the Lumbridge and Draynor Tasks wiki page, bracketed by three dated copies that
+// agree on it: revid 541288 (2011-05-21), the Wayback capture of 2010-11-27 (before) and the
+// capture of 2011-08-27 (after). Wired and bracketed: 63, 64, 67, 73, 76, 79, 98, 80, 81, 82, 83, 84, 85, 86, 102,
+// 103, 104, 105, 106 (logs only), 108, 109, 110, 112, 113, 351, 353, 357. Task 108 also cites the Draynor
+// Sewers page (revids 435055, 529425 of 2011-04-19). Task 106: both captures add "managing to
+// get a bird's nest also works"; revid 541288 omits it; no nest drop exists, so only logs count.
+// Tasks 64, 67, 76, 79: all three copies agree: 64 "Climb to the highest point in Lumbridge (Climb the ladder near the
+// bank)"; 67 "Browse the Lumbridge General Store"; 76 "Climb to the top of the Wizards' Tower" (both captures: "the level
+// where the demon is caged"); 79 "Sell a raw shrimp to the Fishing shop" (the shop north-west of Lumbridge Castle: Hank's).
+// Task 98: all three copies say "Access the bank in Draynor Village"; the hook is the bank opening (openbank).
+// Task 353: 541288 "Cook a chocolate cake from scratch in Lumbridge Castle's kitchen" (mix, bake,
+// add chocolate); 2011-08-27 agrees and adds that the cake itself, uncooked cake included, must be
+// made in the kitchen; 2010-11-27 says the chocolate must be used on the cake in the kitchen. The
+// mix and the bake set two bits of task_lumbridge_tracking; the chocolate step completes it.
+// Tasks 110 and 357: all three copies say the willow fire is on the gatehouse "at the front, not
+// behind the castle" (2010-11-27) and the yew fire on the top-most floor of the east gatehouse
+// (2010-11-27; 2011-08-27 "beside the Lumbridge wall gates ... climb to the very top"). The wiki's
+// glitch note says the description read "west" while the east one counted. The box is the walled
+// top platform of l50_50.jm2; the castle door faces east, so front and east are one structure.
 
 // Completes Lumbridge/Draynor task <index> once: sets its var, then ~task_complete's messages,
 // popup and tab refresh. A task already done does nothing.
@@ -57,6 +78,261 @@ switch_int ($index) {
             return;
         }
         %task_lumbridge_hi_ho_silver = 1;
+    case 61 :
+        if (%task_lumbridge_a_grave_consideration = 1) {
+            return;
+        }
+        %task_lumbridge_a_grave_consideration = 1;
+    case 62 :
+        if (%task_lumbridge_doom = 1) {
+            return;
+        }
+        %task_lumbridge_doom = 1;
+    case 63 :
+        if (%task_lumbridge_shrimpin_aint_easy = 1) {
+            return;
+        }
+        %task_lumbridge_shrimpin_aint_easy = 1;
+    case 64 :
+        if (%task_lumbridge_master_of_all_i_survey = 1) {
+            return;
+        }
+        %task_lumbridge_master_of_all_i_survey = 1;
+    case 65 :
+        if (%task_lumbridge_raise_the_roof = 1) {
+            return;
+        }
+        %task_lumbridge_raise_the_roof = 1;
+    case 67 :
+        if (%task_lumbridge_window_shopping = 1) {
+            return;
+        }
+        %task_lumbridge_window_shopping = 1;
+    case 68 :
+        if (%task_lumbridge_grinding_my_gears = 1) {
+            return;
+        }
+        %task_lumbridge_grinding_my_gears = 1;
+    case 69 :
+        if (%task_lumbridge_sage_advice = 1) {
+            return;
+        }
+        %task_lumbridge_sage_advice = 1;
+    case 70 :
+        if (%task_lumbridge_tinkle_the_ivories = 1) {
+            return;
+        }
+        %task_lumbridge_tinkle_the_ivories = 1;
+    case 72 :
+        if (%task_lumbridge_the_rules_of_engagement = 1) {
+            return;
+        }
+        %task_lumbridge_the_rules_of_engagement = 1;
+    case 74 :
+        if (%task_lumbridge_ring_my_bell = 1) {
+            return;
+        }
+        %task_lumbridge_ring_my_bell = 1;
+    case 75 :
+        if (%task_lumbridge_in_the_countyard = 1) {
+            return;
+        }
+        %task_lumbridge_in_the_countyard = 1;
+    case 76 :
+        if (%task_lumbridge_tower_power = 1) {
+            return;
+        }
+        %task_lumbridge_tower_power = 1;
+    case 77 :
+        if (%task_lumbridge_beware_of_pigzilla = 1) {
+            return;
+        }
+        %task_lumbridge_beware_of_pigzilla = 1;
+    case 78 :
+        if (%task_lumbridge_wait_thats_not_a_sheep = 1) {
+            return;
+        }
+        %task_lumbridge_wait_thats_not_a_sheep = 1;
+    case 79 :
+        if (%task_lumbridge_the_fruit_of_the_sea = 1) {
+            return;
+        }
+        %task_lumbridge_the_fruit_of_the_sea = 1;
+    case 81 :
+        if (%task_lumbridge_just_add_water = 1) {
+            return;
+        }
+        %task_lumbridge_just_add_water = 1;
+    case 82 :
+        if (%task_lumbridge_very_potter = 1) {
+            return;
+        }
+        %task_lumbridge_very_potter = 1;
+    case 83 :
+        if (%task_lumbridge_hotpot = 1) {
+            return;
+        }
+        %task_lumbridge_hotpot = 1;
+    case 84 :
+        if (%task_lumbridge_and_it_was_this_big = 1) {
+            return;
+        }
+        %task_lumbridge_and_it_was_this_big = 1;
+    case 85 :
+        if (%task_lumbridge_draaaaaiiiiiins = 1) {
+            return;
+        }
+        %task_lumbridge_draaaaaiiiiiins = 1;
+    case 86 :
+        if (%task_lumbridge_belter_of_a_smelter = 1) {
+            return;
+        }
+        %task_lumbridge_belter_of_a_smelter = 1;
+    case 87 :
+        if (%task_lumbridge_come_in_here_and_say_that = 1) {
+            return;
+        }
+        %task_lumbridge_come_in_here_and_say_that = 1;
+    case 88 :
+        if (%task_lumbridge_slippery_when_wet = 1) {
+            return;
+        }
+        %task_lumbridge_slippery_when_wet = 1;
+    case 89 :
+        if (%task_lumbridge_klept_old_man_ia = 1) {
+            return;
+        }
+        %task_lumbridge_klept_old_man_ia = 1;
+    case 90 :
+        if (%task_lumbridge_eye_on_the_prize = 1) {
+            return;
+        }
+        %task_lumbridge_eye_on_the_prize = 1;
+    case 92 :
+        if (%task_lumbridge_nowt_tool_look_at = 1) {
+            return;
+        }
+        %task_lumbridge_nowt_tool_look_at = 1;
+    case 93 :
+        if (%task_lumbridge_you_doity_rat = 1) {
+            return;
+        }
+        %task_lumbridge_you_doity_rat = 1;
+    case 94 :
+        if (%task_lumbridge_it_was_dead_already = 1) {
+            return;
+        }
+        %task_lumbridge_it_was_dead_already = 1;
+    case 95 :
+        if (%task_lumbridge_camping_trip = 1) {
+            return;
+        }
+        %task_lumbridge_camping_trip = 1;
+    case 96 :
+        if (%task_lumbridge_ratatouille = 1) {
+            return;
+        }
+        %task_lumbridge_ratatouille = 1;
+    case 98 :
+        if (%task_lumbridge_money_down_the_drayn = 1) {
+            return;
+        }
+        %task_lumbridge_money_down_the_drayn = 1;
+    case 99 :
+        if (%task_lumbridge_artisan_crafting = 1) {
+            return;
+        }
+        %task_lumbridge_artisan_crafting = 1;
+    case 100 :
+        if (%task_lumbridge_bless_is_more = 1) {
+            return;
+        }
+        %task_lumbridge_bless_is_more = 1;
+    case 101 :
+        if (%task_lumbridge_morgan_the_merrier = 1) {
+            return;
+        }
+        %task_lumbridge_morgan_the_merrier = 1;
+    case 104 :
+        if (%task_lumbridge_a_meal_fit_for_a_duke = 1) {
+            return;
+        }
+        %task_lumbridge_a_meal_fit_for_a_duke = 1;
+    case 105 :
+        if (%task_lumbridge_lovely_with_a_squeeze_of_lemon = 1) {
+            return;
+        }
+        %task_lumbridge_lovely_with_a_squeeze_of_lemon = 1;
+    case 106 :
+        if (%task_lumbridge_weeping_willow = 1) {
+            return;
+        }
+        %task_lumbridge_weeping_willow = 1;
+    case 108 :
+        if (%task_lumbridge_steel_justice = 1) {
+            return;
+        }
+        %task_lumbridge_steel_justice = 1;
+    case 109 :
+        if (%task_lumbridge_ease_of_access = 1) {
+            return;
+        }
+        %task_lumbridge_ease_of_access = 1;
+    case 110 :
+        if (%task_lumbridge_willow_the_wisp_of_smoke = 1) {
+            return;
+        }
+        %task_lumbridge_willow_the_wisp_of_smoke = 1;
+    case 111 :
+        if (%task_lumbridge_wheres_the_beef = 1) {
+            return;
+        }
+        %task_lumbridge_wheres_the_beef = 1;
+    case 113 :
+        if (%task_lumbridge_one_day_you_shall_be_a_fork = 1) {
+            return;
+        }
+        %task_lumbridge_one_day_you_shall_be_a_fork = 1;
+    case 114 :
+        if (%task_lumbridge_made_to_order = 1) {
+            return;
+        }
+        %task_lumbridge_made_to_order = 1;
+    case 351 :
+        if (%task_lumbridge_a_body_in_the_sewers = 1) {
+            return;
+        }
+        %task_lumbridge_a_body_in_the_sewers = 1;
+    case 352 :
+        if (%task_lumbridge_building_up_strength = 1) {
+            return;
+        }
+        %task_lumbridge_building_up_strength = 1;
+    case 353 :
+        if (%task_lumbridge_have_your_cake_and_eat_it = 1) {
+            return;
+        }
+        %task_lumbridge_have_your_cake_and_eat_it = 1;
+    case 354 :
+        if (%task_lumbridge_blast_and_hellfire = 1) {
+            return;
+        }
+        %task_lumbridge_blast_and_hellfire = 1;
+    case 355 :
+        if (%task_lumbridge_gods_give_me_strength = 1) {
+            return;
+        }
+        %task_lumbridge_gods_give_me_strength = 1;
+    case 356 :
+        if (%task_lumbridge_not_waving_but_drowning = 1) {
+            return;
+        }
+        %task_lumbridge_not_waving_but_drowning = 1;
+    case 357 :
+        if (%task_lumbridge_are_yew_as_fired_up_as_i_am = 1) {
+            return;
+        }
+        %task_lumbridge_are_yew_as_fired_up_as_i_am = 1;
     case default :
         return;
 }
@@ -77,4 +353,139 @@ if ($ore = copper_ore & inzone(^lumbridge_swamp_south_east_mine_lower_bound, ^lu
     ~task_lumbridge_complete(112);
 } else if ($ore = coal & inzone(^lumbridge_swamp_south_west_mine_lower_bound, ^lumbridge_swamp_south_west_mine_upper_bound, $rock) = true) {
     ~task_lumbridge_complete(103);
+}
+
+// A fish the spot of the active npc has just given: Shrimpin' Ain't Easy (shrimp, the net spot east
+// of Lumbridge Swamp, cache npc 4908), And It Was THIS Big! (pike) and Lovely With a Squeeze of
+// Lemon (salmon), both the river east of Lumbridge Castle (cache npc 329). Called by fish_roll.
+[proc,task_lumbridge_fished](namedobj $fish)
+if (npc_type = 0_50_49_saltfish & $fish = raw_shrimp) {
+    ~task_lumbridge_complete(63);
+} else if (npc_type = 0_50_50_freshfish & $fish = raw_pike) {
+    ~task_lumbridge_complete(84);
+} else if (npc_type = 0_50_50_freshfish & $fish = raw_salmon) {
+    ~task_lumbridge_complete(105);
+}
+
+// The logs a tree at <tree> has just given: Weeping Willow (willow logs from the willow east of
+// Lumbridge Castle, by the Doomsayer, cache loc 2372 at 3234,3230). Called by woodcut's get_logs.
+[proc,task_lumbridge_chopped](namedobj $logs, coord $tree)
+if ($logs = willow_logs & inzone(^lumbridge_willow_lower_bound, ^lumbridge_willow_upper_bound, $tree) = true) {
+    ~task_lumbridge_complete(106);
+}
+
+// Just Add Water (soft clay), Very Potter (a pot spun on the wheel) and Hotpot (a pot fired in the
+// oven), all "in the Draynor Village potter's house". Called by pottery after the product is added.
+[proc,task_lumbridge_potted](namedobj $product)
+if (inzone(^draynor_potter_house_lower_bound, ^draynor_potter_house_upper_bound, coord) = false) {
+    return;
+}
+if ($product = softclay) {
+    ~task_lumbridge_complete(81);
+} else if ($product = pot_unfired) {
+    ~task_lumbridge_complete(82);
+} else if ($product = pot_empty) {
+    ~task_lumbridge_complete(83);
+}
+
+// Belter of a Smelter (a steel bar) and One Day You Shall Be a Fork (a silver bar), both "in the
+// Lumbridge furnace". Called by smelting after the bar is added.
+[proc,task_lumbridge_smelted](namedobj $bar)
+if (inzone(^lumbridge_furnace_lower_bound, ^lumbridge_furnace_upper_bound, coord) = false) {
+    return;
+}
+if ($bar = steel_bar) {
+    ~task_lumbridge_complete(86);
+} else if ($bar = silver_bar) {
+    ~task_lumbridge_complete(113);
+}
+
+// Steel Justice (a steel longsword) and A Body in the Sewers (a mithril platebody), both on the
+// anvil in the Draynor Sewers. Called by smithing after the product is added.
+[proc,task_lumbridge_smithed](namedobj $product)
+if (inzone(^draynor_sewers_anvil_lower_bound, ^draynor_sewers_anvil_upper_bound, coord) = false) {
+    return;
+}
+if ($product = steel_longsword) {
+    ~task_lumbridge_complete(108);
+} else if ($product = mithril_platebody) {
+    ~task_lumbridge_complete(351);
+}
+
+// A cooked food the player has just made: A Meal Fit For a Duke (a lobster, on the range of Lumbridge
+// Castle's kitchen). Called by cook_item after the food is added.
+[proc,task_lumbridge_cooked](namedobj $food)
+if (inzone(^lumbridge_kitchen_lower_bound, ^lumbridge_kitchen_upper_bound, coord) = false) {
+    return;
+}
+if ($food = lobster) {
+    ~task_lumbridge_complete(104);
+} else if ($food = cake) {
+    // Have your Cake and Eat It: the cake baked in the kitchen, after the mix.
+    %task_lumbridge_tracking = setbit(%task_lumbridge_tracking, ^task_lumbridge_cake_baked);
+}
+
+// A fire the player has just lit: Willow the Wisp of Smoke (a willow log fire) and Are Yew As Fired Up As I
+// Am? (a yew log fire), both on top of the front (east) gatehouse. Called by firemaking_success.
+[proc,task_lumbridge_burnt](coord $fire_coord, namedobj $log)
+if (inzone(^lumbridge_gatehouse_top_lower_bound, ^lumbridge_gatehouse_top_upper_bound, $fire_coord) = false) {
+    return;
+}
+if ($log = willow_logs) {
+    ~task_lumbridge_complete(110);
+} else if ($log = yew_logs) {
+    ~task_lumbridge_complete(357);
+}
+
+// A zombie killed by the active player in the Draynor Sewers under the jail: Draaaaaiiiiiins. Called by
+// npc_death for the zombie_*_sewer npcs; the player completes it from their own queue (protected access).
+[proc,task_lumbridge_zombie_killed](coord $npc_coord)
+if (inzone(^draynor_sewers_zombie_lower_bound, ^draynor_sewers_zombie_upper_bound, $npc_coord) = true) {
+    queue(task_lumbridge_zombie_kill, 0, 0);
+}
+
+[queue,task_lumbridge_zombie_kill]
+~task_lumbridge_complete(85);
+
+// Have your Cake and Eat It, "from scratch in Lumbridge Castle's kitchen": the uncooked cake is mixed there
+// (called by make_uncooked_cake), the cake baked there (task_lumbridge_cooked), and the chocolate added there
+// (called by make_chocolate_cake) after both.
+// Money Down the Drayn: called when a bank opens (openbank), after the player's own protected access.
+[proc,task_lumbridge_bank_opened]
+if (inzone(^draynor_bank_lower_bound, ^draynor_bank_upper_bound, coord) = false) {
+    return;
+}
+~task_lumbridge_complete(98);
+
+// Master of All I Survey and Tower Power: called after a ladder or stairs climb (loc_tele_2011_go, climb_ladder).
+[proc,task_lumbridge_climbed]
+if (inzone(^lumbridge_roof_lower_bound, ^lumbridge_roof_upper_bound, coord) = true) {
+    ~task_lumbridge_complete(64);
+} else if (inzone(^wizards_tower_top_lower_bound, ^wizards_tower_top_upper_bound, coord) = true) {
+    ~task_lumbridge_complete(76);
+}
+
+// Window Shopping: called when a shopkeeper's shop opens (openshop_activenpc); generalshop1 is Lumbridge's.
+[proc,task_lumbridge_shop_opened]
+if (%shop = generalshop1) {
+    ~task_lumbridge_complete(67);
+}
+
+// The Fruit of the Sea: called after a sale to a shop (sell_item); fishingshop_lum is Hank's.
+[proc,task_lumbridge_shop_sold](obj $obj)
+if (%shop = fishingshop_lum & oc_uncert($obj) = raw_shrimp) {
+    ~task_lumbridge_complete(79);
+}
+
+[proc,task_lumbridge_cake_mixed]
+if (inzone(^lumbridge_kitchen_lower_bound, ^lumbridge_kitchen_upper_bound, coord) = true) {
+    %task_lumbridge_tracking = setbit(%task_lumbridge_tracking, ^task_lumbridge_cake_mixed);
+}
+
+[proc,task_lumbridge_chocolate_cake_made]
+if (inzone(^lumbridge_kitchen_lower_bound, ^lumbridge_kitchen_upper_bound, coord) = false) {
+    return;
+}
+if (testbit(%task_lumbridge_tracking, ^task_lumbridge_cake_mixed) = true & testbit(%task_lumbridge_tracking, ^task_lumbridge_cake_baked) = true) {
+    ~task_lumbridge_complete(353);
 }

@@ -98,6 +98,7 @@ inv_add(inv, uncooked_cake, 1);
 inv_add(inv, bucket_empty, 1);
 // display game message
 mes("You mix the milk, flour, and egg together to make a raw cake mix.");
+~task_lumbridge_cake_mixed;
 
 [proc,check_cake_ingredients](namedobj $ingredient1, string $ingredient_name1, namedobj $ingredient2, string $ingredient_name2)(boolean)
 // egg > flour > milk
@@ -135,6 +136,7 @@ inv_add(inv, chocolate_cake, 1);
 ~givexp(cooking, 300);
 // display message
 mes("You make a chocolate cake.");
+~task_lumbridge_chocolate_cake_made;
 
 [label,make_chocolate_milk](int $last)
 def_obj $chocolate = inv_getobj(inv, $last);

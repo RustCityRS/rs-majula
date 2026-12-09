@@ -903,8 +903,10 @@ fn reply_account<'a>(
     }
 }
 
+/// The recovery-day tests run on every revision; `tests` (engine/tests.rs)
+/// holds the login tests, which only build before 742.
 #[cfg(test)]
-mod tests {
+mod recovery_tests {
     use super::*;
 
     fn account(recovery_days: Option<i32>) -> AccountDetails {

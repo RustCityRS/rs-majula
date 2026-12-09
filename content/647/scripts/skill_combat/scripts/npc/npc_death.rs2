@@ -23,6 +23,10 @@ npc_anim(npc_param(death_anim), 0);
 npc_delay(1); // osrs has an extra tick of delay here. I think this delay can vary from npc to npc
 
 switch_npc(npc_type) {
+    case zombie_unarmed_sewer1, zombie_unarmed_sewer2, zombie_unarmed_sewer3, zombie_unarmed_sewer4, zombie_armed_sewer1, zombie_armed_sewer2, zombie_armed_sewer3, zombie_armed_sewer4 :
+        if (npc_findhero = ^true) {
+            ~task_lumbridge_zombie_killed(npc_coord);
+        }
     case cow_12362, cow_12363, cow_calf_12364, cow_12365, cow_calf_12366 :
         if (inzone(0_50_50_39_54, 0_51_51_3_36, npc_coord) = true & npc_findhero = ^true) {
             ~information_signs_new_day;

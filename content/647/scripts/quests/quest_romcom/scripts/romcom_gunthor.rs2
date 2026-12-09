@@ -11,6 +11,15 @@
 // "Haakon the Champion".
 
 [opnpc1,romcom_gunthor_multi]
+if (%romcom_quest = ^romcom_complete) {
+    // After the quest (ZMMTaQDWxX8 @533.1s, 2010-09-22, read by eye). That player had passed the
+    // Fremennik Trials, so the talk went on: "I passed my trials in Rellekka. I'm no outerlander.",
+    // Gunthor's "A drink to our sister!", five toasts, and "Skål!" from Gunthor, Haakon and the
+    // player (@536.1-595.7s). The trials are not ported (cache quest fremenniktrials, varp viking),
+    // and no recording shows what follows for a player without them: here the talk ends.
+    ~chatnpc("<p,neutral>Welcome back, outerlander. Eat, drink, but do not trouble me with questions.");
+    return;
+}
 if (%romcom_quest = ^romcom_meet_chieftain) {
     @romcom_gunthor_meet;
 }

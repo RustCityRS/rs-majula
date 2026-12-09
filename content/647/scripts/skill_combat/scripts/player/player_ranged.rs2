@@ -96,7 +96,13 @@ if ($weapon_cat = weapon_crossbow & $ammo_cat ! bolts) {
     mes("You can't use that ammo with your crossbow."); // todo confirm this for 2004.
     return(null);
 }
-if (oc_param($ammo, levelrequire) > oc_param($rhand, levelrequire)) { //todo confirm crossbows could use all bolts at lvl 1
+// 2011's ammo tiers are the cache's param_23, on bows, crossbows, arrows and
+// bolts alike: the 2011 client's item tooltips (clientscript 912) read it as
+// "Fires up to iron bolts" on a crossbow and "Requires at least an iron
+// crossbow" on a bolt (enum_1439, enum_1438; enum_1437 and enum_1436 for bows
+// and arrows). It matches 289's levelrequire on all 87 ranged objs 289 had
+// but pearl bolts (iron tier in 2011), and covers the 2011 ones 289 lacks.
+if (oc_param($ammo, param_23) > oc_param($rhand, param_23)) {
     mes("Your bow isn't powerful enough for those arrows."); // todo confirm this for 2004.
     return(null);
 }
