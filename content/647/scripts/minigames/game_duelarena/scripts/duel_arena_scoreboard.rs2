@@ -1,0 +1,115 @@
+// 289's duel_arena_scoreboard.rs2 on 2011's scoreboard (interface 632). The 2011
+// wiki (Duel Arena, revid 529635): "Near the gate and outside the main building,
+// are scoreboards, where players can view the last 50 battles on that server. The
+// scoreboards show the combat levels of the combatants and who won the round."
+// Its screenshot (File:Duel results.png) shows each line as "<name> (<level>) beat
+// <name> (<level>)", newest first, under "Last fifty duels on this world:".
+// The client draws the lines from string varclients 1743-1792 (clientscript
+// duel2_scoreboard_update), so opening copies the 50 world strings into them.
+//
+// Not ported: the wiki's "The scoreboard automatically updates every five
+// minutes" (no source for what it re-reads); this one is current when opened.
+[oploc1,duel_arena_scoreboard]
+%varclient_1743 = %duel1;
+%varclient_1744 = %duel2;
+%varclient_1745 = %duel3;
+%varclient_1746 = %duel4;
+%varclient_1747 = %duel5;
+%varclient_1748 = %duel6;
+%varclient_1749 = %duel7;
+%varclient_1750 = %duel8;
+%varclient_1751 = %duel9;
+%varclient_1752 = %duel10;
+%varclient_1753 = %duel11;
+%varclient_1754 = %duel12;
+%varclient_1755 = %duel13;
+%varclient_1756 = %duel14;
+%varclient_1757 = %duel15;
+%varclient_1758 = %duel16;
+%varclient_1759 = %duel17;
+%varclient_1760 = %duel18;
+%varclient_1761 = %duel19;
+%varclient_1762 = %duel20;
+%varclient_1763 = %duel21;
+%varclient_1764 = %duel22;
+%varclient_1765 = %duel23;
+%varclient_1766 = %duel24;
+%varclient_1767 = %duel25;
+%varclient_1768 = %duel26;
+%varclient_1769 = %duel27;
+%varclient_1770 = %duel28;
+%varclient_1771 = %duel29;
+%varclient_1772 = %duel30;
+%varclient_1773 = %duel31;
+%varclient_1774 = %duel32;
+%varclient_1775 = %duel33;
+%varclient_1776 = %duel34;
+%varclient_1777 = %duel35;
+%varclient_1778 = %duel36;
+%varclient_1779 = %duel37;
+%varclient_1780 = %duel38;
+%varclient_1781 = %duel39;
+%varclient_1782 = %duel40;
+%varclient_1783 = %duel41;
+%varclient_1784 = %duel42;
+%varclient_1785 = %duel43;
+%varclient_1786 = %duel44;
+%varclient_1787 = %duel45;
+%varclient_1788 = %duel46;
+%varclient_1789 = %duel47;
+%varclient_1790 = %duel48;
+%varclient_1791 = %duel49;
+%varclient_1792 = %duel50;
+if_openmain(duel2_scoreboard);
+
+[proc,duel_adjust_scoreboard](string $winner, int $winner_combat_level, string $loser, int $loser_combat_level)
+%duel50 = %duel49;
+%duel49 = %duel48;
+%duel48 = %duel47;
+%duel47 = %duel46;
+%duel46 = %duel45;
+%duel45 = %duel44;
+%duel44 = %duel43;
+%duel43 = %duel42;
+%duel42 = %duel41;
+%duel41 = %duel40;
+%duel40 = %duel39;
+%duel39 = %duel38;
+%duel38 = %duel37;
+%duel37 = %duel36;
+%duel36 = %duel35;
+%duel35 = %duel34;
+%duel34 = %duel33;
+%duel33 = %duel32;
+%duel32 = %duel31;
+%duel31 = %duel30;
+%duel30 = %duel29;
+%duel29 = %duel28;
+%duel28 = %duel27;
+%duel27 = %duel26;
+%duel26 = %duel25;
+%duel25 = %duel24;
+%duel24 = %duel23;
+%duel23 = %duel22;
+%duel22 = %duel21;
+%duel21 = %duel20;
+%duel20 = %duel19;
+%duel19 = %duel18;
+%duel18 = %duel17;
+%duel17 = %duel16;
+%duel16 = %duel15;
+%duel15 = %duel14;
+%duel14 = %duel13;
+%duel13 = %duel12;
+%duel12 = %duel11;
+%duel11 = %duel10;
+%duel10 = %duel9;
+%duel9 = %duel8;
+%duel8 = %duel7;
+%duel7 = %duel6;
+%duel6 = %duel5;
+%duel5 = %duel4;
+%duel4 = %duel3;
+%duel3 = %duel2;
+%duel2 = %duel1;
+%duel1 = "<$winner> (<tostring($winner_combat_level)>) beat <$loser> (<tostring($loser_combat_level)>)";
