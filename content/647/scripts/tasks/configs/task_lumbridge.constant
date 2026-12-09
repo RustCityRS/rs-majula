@@ -20,14 +20,19 @@
 // (3234,3230) with a tile to spare all round.
 ^lumbridge_willow_lower_bound = 0_50_50_32_28
 ^lumbridge_willow_upper_bound = 0_50_50_36_32
-// The Draynor Village potter's house: its wheel (3089,3282) and oven (3093,3283), cache 786 locs, with
-// a tile to spare all round.
-^draynor_potter_house_lower_bound = 0_48_51_14_15
-^draynor_potter_house_upper_bound = 0_48_51_24_22
-// Belter of a Smelter and One Day You Shall Be a Fork: "the Lumbridge furnace" (cache 786 loc at
-// 3226,3256), with a few tiles to spare.
+// The Draynor Village potter's house. Tiles from cache 786 map l48_51.jm2 (region-local): walls at x=16 and
+// x=23 (z 16-21) and z=16 and z=21 (x 17-22), door at (20,22); wheel at (17,18)-(17,19), oven at (21,19)-(22,19).
+// The box is the floor inside those walls: x 17-22, z 17-20 (world 3089-3094, 3281-3284).
+^draynor_potter_house_lower_bound = 0_48_51_17_17
+^draynor_potter_house_upper_bound = 0_48_51_22_20
+// Belter of a Smelter and One Day You Shall Be a Fork: the Lumbridge furnace room. Tiles from cache 786 map
+// l50_50.jm2: walls at x=21 and x=30 (z 51-58) and z=51 and z=58 (x 21-30); furnace loc 45310 at (26,56), anvil at
+// (29,54). The box is the floor inside those walls: x 22-29, z 52-57 (world 3222-3229, 3252-3257).
 ^lumbridge_furnace_lower_bound = 0_50_50_22_52
-^lumbridge_furnace_upper_bound = 0_50_50_30_60
-// Steel Justice and A Body in the Sewers: the anvil of the Draynor Sewers (cache 786 loc at 3112,9689).
-^draynor_sewers_anvil_lower_bound = 0_48_151_36_21
-^draynor_sewers_anvil_upper_bound = 0_48_151_44_29
+^lumbridge_furnace_upper_bound = 0_50_50_29_57
+// Steel Justice and A Body in the Sewers: the Draynor Sewers anvil (loc 2783 at (40,25)). Tiles from cache 786 map
+// l48_151.jm2: the anvil lies in the one walled cavern, walls running x=31 and x=49 (z 21-30), with diagonal
+// corners closing it at z=17-18 and z=33-34. The box is the cavern's bounding floor: x 32-48, z 18-33
+// (world 3104-3120, 9682-9697).
+^draynor_sewers_anvil_lower_bound = 0_48_151_32_18
+^draynor_sewers_anvil_upper_bound = 0_48_151_48_33
