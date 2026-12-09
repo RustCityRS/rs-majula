@@ -1208,3 +1208,83 @@ fn selling_something_else_completes_nothing() {
         assert!(!sold_to(engine, "task_fruit_shop", "generalshopkeeper1", "raw_shrimp"));
     });
 }
+
+/// Casts Fire Blast (magic:sb32) at the first goblin standing where `at` holds, and says whether
+/// "Blast and Hellfire" was completed.
+fn fire_blast_goblin(engine: &mut Engine, name: &str, at: impl Fn(u16, u16) -> bool) -> bool {
+    let ids: Vec<TypeId> = (12353..=12361)
+        .map(|n| engine.cache.npcs.get_by_debugname(&format!("goblin_{n}")).unwrap().id)
+        .collect();
+    let mut client = login(engine, name, 3222, 3218);
+    let (nid, x, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| {
+            let c = n.npc.pathing.coord;
+            ids.contains(&n.npc.uid.id()) && c.y() == 0 && at(c.x(), c.z())
+        })
+        .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+        .expect("a goblin there");
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    // Combat 99s, so no goblin or spider is aggressive and nothing else holds the player in combat.
+    for stat in 0..=6 {
+        player.stats.base_levels[stat] = 99;
+        player.stats.levels[stat] = 99;
+    }
+    player.combat_level = 126;
+    let backpack = player.invs.get_mut(&inv).expect("backpack");
+    // Death 1, fire 5, air 4.
+    for (slot, (obj, count)) in [(560u16, 10), (554, 50), (556, 40)].into_iter().enumerate() {
+        backpack.set(slot as u16, TypeId::new(obj), count);
+    }
+    // 289's single-combat check counts a fight as eight ticks from %lastcombat.
+    for _ in 0..10 {
+        engine.cycle();
+    }
+    let (sx, sz) = [(2i16, 0i16), (-2, 0), (0, 2), (0, -2)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
+        .expect("a walkable tile near the goblin");
+    engine.harness_telejump(client.pid, sx, 0, sz);
+    engine.cycle();
+    client.packets();
+    client.op_npc_t(nid, com("magic:sb32"), 0xFFFF, TypeId::NULL);
+    let mut said = Vec::new();
+    for tick in 0..20 {
+        engine.cycle();
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+        if tick % 4 == 0 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
+    }
+    completed(&said, "Blast and Hellfire")
+}
+
+/// "Blast and Hellfire" (task 354): "Cast Fire Blast at a Lumbridge tutor's training dummy, or a
+/// goblin or spider in Lumbridge." A goblin east of the castle completes it.
+#[test]
+fn fire_blast_at_a_lumbridge_goblin_completes_blast_and_hellfire() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        assert!(fire_blast_goblin(engine, "task_blast_lumb", |x, z| {
+            (3230..=3263).contains(&x) && (3218..=3262).contains(&z)
+        }));
+    });
+}
+
+/// A goblin outside Lumbridge (by Draynor Manor, x 3141-3146) completes nothing.
+#[test]
+fn fire_blast_at_a_goblin_outside_lumbridge_completes_nothing() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        assert!(!fire_blast_goblin(engine, "task_blast_away", |x, z| x < 3150 && z < 4000));
+    });
+}

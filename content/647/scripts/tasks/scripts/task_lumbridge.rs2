@@ -489,3 +489,20 @@ if (inzone(^lumbridge_kitchen_lower_bound, ^lumbridge_kitchen_upper_bound, coord
 if (testbit(%task_lumbridge_tracking, ^task_lumbridge_cake_mixed) = true & testbit(%task_lumbridge_tracking, ^task_lumbridge_cake_baked) = true) {
     ~task_lumbridge_complete(353);
 }
+
+// Blast and Hellfire: "Cast Fire Blast at a Lumbridge tutor's training dummy, or a goblin or spider in
+// Lumbridge" (cache 786 struct_1225). Called by pvm_default_spell once the spell is cast, the target npc active.
+[proc,task_lumbridge_spell_cast](int $spell)
+if ($spell ! ^fire_blast) {
+    return;
+}
+if (npc_type = tutorial2_magic_dummy) {
+    ~task_lumbridge_complete(354);
+    return;
+}
+if (inzone(^lumbridge_lower_bound, ^lumbridge_upper_bound, npc_coord) = false) {
+    return;
+}
+switch_npc (npc_type) {
+    case goblin_12353, goblin_12354, goblin_12355, goblin_12356, goblin_12357, goblin_12358, goblin_12359, goblin_12360, goblin_12361, giantspider1, spider : ~task_lumbridge_complete(354);
+}
