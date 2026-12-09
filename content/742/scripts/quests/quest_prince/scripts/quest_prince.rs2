@@ -32,7 +32,37 @@ if(inv_total(inv, rope) > 0) {
 }
 
 [oplocu,alidoor]
-if (last_useitem ! princeskey | coordz(coord) <= coordz(loc_coord)) {
+@prince_alidoor_use(last_useitem);
+
+[oploc1,alidoor]
+@prince_alidoor_open;
+
+// 742's jail (its cache's map, maps/l48_50.jm2 51,43): Prince Ali's cell door is cell_door
+// (loc 3436) on 289's alidoor tile (its north edge), so 289's alidoor scripts never ran there and
+// the cell could not be opened. It keeps 289's rules (the 2011 wiki, Prince Ali Rescue,
+// 2011-05-22, rev 548192: "Use the key on the cell door"; Prince Ali, 2011-05-18, rev 548191:
+// after the quest "it says, 'You better get rid of Lady Keli first'"). No open form of this door is
+// known (742's loc 3437 is a wall), so the door swings open on 289's inactiveprisondoor, as 289's
+// alidoor does. 647 keeps 289's alidoor: build 645's map, which 647's restored l48_50 uses, has it.
+[oplocu,cell_door]
+if (loc_coord ! ^prince_cell_door) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@prince_alidoor_use(last_useitem);
+
+[oploc1,cell_door]
+if (loc_coord ! ^prince_cell_door) {
+    // Any other cell_door: 289 had no second cell and no source shows one opened. Kept locked,
+    // with 289's line for the jail's locked door.
+    mes("The door is locked.");
+    sound_synth(locked, 1, 0);
+    return;
+}
+@prince_alidoor_open;
+
+[label,prince_alidoor_use](obj $item)
+if ($item ! princeskey | coordz(coord) <= coordz(loc_coord)) {
     ~displaymessage(^dm_default);
     return;
 }
@@ -43,7 +73,7 @@ if(%princequest <= ^prince_guard_drunk | npc_find(coord, lady_keli, 10, 0) = tru
 mes("You unlock the door.");
 ~open_and_close_metal_gate2(inactiveprisondoor, false, false);
 
-[oploc1,alidoor]
+[label,prince_alidoor_open]
 if(coordz(coord) > coordz(loc_coord)) {
     mes("The door is locked.");
     sound_synth(locked, 1, 0);

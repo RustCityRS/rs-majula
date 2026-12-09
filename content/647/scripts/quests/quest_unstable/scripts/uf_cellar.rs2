@@ -16,6 +16,12 @@ if (%tutorial = 9) {
 // (8jKH_7To46o @56, a yellow arrow pointing at the task system tab); the other tabs stay shut
 // until unlocked (uf_tabs.rs2).
 if_settabactive(12);
+// The task system's "This sidebar shows you six Tasks" advice (task_side:advice_layer) is drawn
+// by cs2 3973 on each Task change unless varc 1421 is 1, the client's saved "Do not show this
+// again". 4KO2h2xPtdM (2011-04-30), 8jKH_7To46o (2011-05-11) and Qh_-AMJpVd0 (2011-05-10) show
+// the Task's own panel on every Task and never the advice, so it starts dismissed. Where 2011
+// set it: no source found.
+%varclient_1421 = 1;
 if (%tutorial < 7) {
     ~uf_controls_open;
 }
