@@ -1841,11 +1841,7 @@ scope=perm
 transmit=yes
 
 // 392
-[task_lumbridge_tracking]
-// Lumbridge and Draynor Tasks that need steps done first (tasks/scripts/task_lumbridge.rs2): bit 0
-// an uncooked cake mixed, bit 1 a cake baked, in Lumbridge Castle's kitchen. Saved with the player.
-// A server key on 392: cache 786 does not transmit it, no 647 content or varbit read it.
-scope=perm
+[varplayer_392]
 
 // 393
 [karam_dungeon_varbit]
@@ -7961,3 +7957,10 @@ type=string
 [varplayer_2189]
 type=string
 
+// 9
+// Lumbridge and Draynor Tasks that need steps done first (tasks/scripts/task_lumbridge.rs2): bit 0
+// an uncooked cake mixed, bit 1 a cake baked, in Lumbridge Castle's kitchen. Saved with the player.
+// Server-only (the client has 2181 varps), so it is never sent. The name is ours: no varp for this
+// is named in the OSRS or the RS3 2026-06-02 gameval dumps.
+[task_lumbridge_tracking]
+scope=perm
