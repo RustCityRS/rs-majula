@@ -26,7 +26,7 @@ if (~npc_check_notcombat_self = false) {
     return;
 }
 npc_setmode(applayer2);
-~npc_cast_spell(^wind_strike, 4);
+~npc_cast_spell_with_forced_max_hit(^wind_strike, 4, 3);
 
 // Down, not dead: each cultist kneels as its defeated form, to be talked to (T: "After defeating
 // Kayle"; cache 786's lumbcat_*_defeated have Talk-to). The swap is at once: no source found for a
@@ -51,6 +51,7 @@ if ($stage > %lumbcat_quest) {
 
 // Kayle down.
 [opnpc1,lumbcat_ranger_defeated]
+~bloodpact_turn_to_player;
 ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>Are - are you going to kill me?");
 while (true) {
     switch_int (~p_choice3("I have some questions.", 1, "Yes. Now die!", 2, "No. Just give me your stuff and get out of here.", 3)) {
@@ -109,6 +110,7 @@ while (true) {
 
 // Caitlin down.
 [opnpc1,lumbcat_mage_defeated]
+~bloodpact_turn_to_player;
 ~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>What are you waiting for? Finish me!");
 while (true) {
     switch_int (~p_choice3("I have some questions.", 1, "Time for you to die!", 2, "I'm not killing you. Just give me your stuff and get out of here.", 3)) {
@@ -157,14 +159,20 @@ while (true) {
     }
 }
 
-// Killed or spared, the cultist goes and the weapon stays (T: "leaving his chargebow on the
-// floor"); a kill also leaves bones (no source found: the bones). Cache 786's
-// lumbcat_killed_ranger/mage hold which.
+// Killed or spared, the cultist goes and leaves the same things either way. The wiki
+// infoboxes of 2011-04-17 (Kayle oldid 539455, Caitlin oldid 524288) give "always drops":
+// Kayle bones, Kayle's sling and 50 bronze arrows; Caitlin bones, Caitlin's staff, 50 air
+// runes and 50 mind runes. Tip.it (2010-03-22 capture) agrees on the arrows and runes. Cache
+// 786's lumbcat_killed_ranger/mage hold which way it went.
 [proc,bloodpact_dealt_with](namedobj $weapon, boolean $killed, int $stage)
 def_coord $c = npc_coord;
 obj_add($c, $weapon, 1, ^lootdrop_duration);
-if ($killed = true) {
-    obj_add($c, bones, 1, ^lootdrop_duration);
+obj_add($c, bones, 1, ^lootdrop_duration);
+if ($stage = ^bloodpact_kayle_done) {
+    obj_add($c, bronze_arrow, 50, ^lootdrop_duration);
+} else {
+    obj_add($c, airrune, 50, ^lootdrop_duration);
+    obj_add($c, mindrune, 50, ^lootdrop_duration);
 }
 npc_del;
 if ($stage = ^bloodpact_kayle_done) {
@@ -178,6 +186,7 @@ if ($stage = ^bloodpact_kayle_done) {
 
 // Reese down.
 [opnpc1,lumbcat_warrior_defeated]
+~bloodpact_turn_to_player;
 ~chatnpc_specific("Reese", lumbcat_warrior_defeated, "<p,neutral>You've beaten me, adventurer.");
 ~chatnpc_specific("Reese", lumbcat_warrior_defeated, "<p,neutral>Now strike the final blow! End the blood pact in this tomb.");
 while (true) {
@@ -221,11 +230,11 @@ while (true) {
 
 // T: "Reese drinks or eats poisonous food, and dies. The fake tomb of Dragith Nurn breaks,
 // revealing stairs to the last level". No source found: his drink's animation. He leaves the
-// sword (cache 786's lumbcat_sword, which Xenia names as his) and bones.
+// sword (cache 786's lumbcat_sword, which Xenia names as his): the wiki infobox of 2011-05-21
+// (Reese oldid 549728) lists "always drops = Reese's sword" and nothing else, so no bones.
 [proc,bloodpact_reese_dies]
 def_coord $c = npc_coord;
 obj_add($c, lumbcat_sword, 1, ^lootdrop_duration);
-obj_add($c, bones, 1, ^lootdrop_duration);
 npc_del;
 if (region_findbycoord(coord) = true) {
     if (loc_find(~bloodpact_coord(0, 25, 20), lumbcat_catacombs_tomb_normal) = true) {

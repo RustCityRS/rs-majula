@@ -80,6 +80,10 @@ def_category $weapon_cat = oc_category($rhand);
 if ($weapon_cat ! weapon_bow & $weapon_cat ! weapon_crossbow) {
     return($rhand); // in this case, the rhand is the ammo.
 }
+// Kayle's sling needs no ammunition: the 2011 wiki (rev 4162816, 17 April 2011) and the
+// 2011 knowledge base, Ranged - Alternative Weapons (Wayback 2010-12-27), "they do not
+// require you to have ammunition". The sling stands in as its own ammo.
+if ($rhand = lumbcat_bow) return($rhand);
 def_obj $ammo = inv_getobj(worn, ^wearpos_quiver);
 if ($ammo = null) {
     if($rhand = ogre_bow) mes("There is no ammo left in your quiver");
@@ -111,12 +115,12 @@ return($ammo);
 
 [proc,player_ranged_use_weapon](obj $rhand, obj $ammo)(int)
 if ($ammo = ogre_arrow) spotanim_pl(oc_param($ammo, proj_launch), 50, 0);
-else spotanim_pl(oc_param($ammo, proj_launch), 96, 0);
+else if (oc_param($ammo, proj_launch) ! null) spotanim_pl(oc_param($ammo, proj_launch), 96, 0);
 def_int $delay = 30;
 switch_category(oc_category($rhand)) {
     case weapon_bow, weapon_crossbow : 
         $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, 41, 15, 5, 11, 5);
-        ~ranged_dropammo_npc($ammo, divide($delay, 30));
+        if ($ammo ! $rhand) ~ranged_dropammo_npc($ammo, divide($delay, 30)); // the sling has no ammo to drop
     case weapon_thrown, weapon_javelin : 
         $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, 32, 15, 0, 11, 5);
         ~ranged_dropammo_npc($ammo, divide($delay, 30));

@@ -1,8 +1,10 @@
 // Ilona: the untie, and out to Xenia. Sources as in quest_bloodpact.rs2.
 
 // T: "After untying Ilona, she, Xenia and the player appear at the entrance of the catacombs".
-// No source found: the fade and its length (cache 786's fade screens, as quest_mm's); the tile
-// outside is Void's, unconfirmed, as catacomb_exit's.
+// G (mnW-_66CABo, 2011-05-20) @386-397: Untie @386, the screen fades to black over about
+// 1.5 s (as the entrance's 3 ticks, G @92-94.25), stays black while the region loads, and
+// "Gods...Saradomin...We're out." opens @396 as the churchyard fades in @396-397. The tile outside
+// is Void's, unconfirmed, as catacomb_exit's (TYLER list).
 [opnpc1,lumbcat_prisoner_tied]
 if (%lumbcat_quest < ^bloodpact_reese_done) {
     return;
