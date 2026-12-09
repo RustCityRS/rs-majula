@@ -227,10 +227,17 @@ assert_false(controller_findexact($origin, controller_0))
 controller_add(0_50_50_20_23, controller_0, 3)
 npc_add(0_50_50_20_24, horror_dagganoth_jr, 3)
 def_npc_uid $npc = npc_uid;
-test_tick(2)
+// Counted on the clock: test_tick comes up short when other world scripts
+// (an npc's ai_timer) are queued beside the label.
+def_int $added = map_clock;
+while (map_clock < add($added, 2)) {
+    test_tick(1);
+}
 assert_true(controller_findexact(0_50_50_20_23, controller_0))
 assert_true(npc_finduid($npc))
-test_tick(1)
+while (map_clock < add($added, 3)) {
+    test_tick(1);
+}
 assert_false(controller_findexact(0_50_50_20_23, controller_0))
 assert_false(npc_finduid($npc))
 
