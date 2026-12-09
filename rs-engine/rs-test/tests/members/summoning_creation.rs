@@ -19,6 +19,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::types::ParamValue;
+use rs_test::life;
 use rs_test::names::{com, iface};
 use rs_test::runner;
 use rs_test::server::{self, Arg};
@@ -808,13 +809,15 @@ fn renew_points_at_every_obelisk() {
             let (bx, bz) = beside(x, level, z, size);
             // Some obelisks stand among aggressive monsters (lore_mini_obelisk_rocky4, in a
             // dungeon at 2705,9479, killed a level-3 player). A strong player at full
-            // health keeps the walk round about the obelisks.
+            // health keeps the walk round about the obelisks. Constitution's level alone leaves
+            // the life points where they were, so they are filled too.
             {
                 let p = engine.harness_player_mut(client.pid).unwrap();
                 for stat in [0, 1, 2, 3, 5, 6] {
                     p.stats.base_levels[stat] = 99;
                     p.stats.levels[stat] = 99;
                 }
+                life::set(p, 99 * life::SCALE);
             }
             engine.harness_telejump(client.pid, bx, level, bz);
             settle(engine, &mut client, 2);
