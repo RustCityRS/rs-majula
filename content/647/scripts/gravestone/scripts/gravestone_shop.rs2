@@ -1,0 +1,43 @@
+// Father Aereck's gravestones: cache 786's gravestone_shop (interface 652), built by its
+// clientscripts (gravestone_shop_setup, gravestone_shop_select and the procs they call).
+// They list the types whose bit is set in the varbit gravestone_transmit (bit n is type n + 1;
+// type 0, the Memorial plaque, is always listed), price them from enum 1101 and, on Confirm
+// (a graphic under confirm_layer whose component id is the type), the client sends the
+// type as the button's slot. The wiki's "Available to all players ... purchased by donating
+// to Father Aereck in the Lumbridge church. You must complete The Restless Ghost in order to
+// purchase gravestones." (Gravestone, revid 535305) is the three types the church sells: the
+// Flag, the Small and the Ornate gravestone (types 1 to 3). Blasidar's members' gravestones
+// (types 4 to 13) are not sold here.
+[proc,gravestone_shop_open]
+%gravestone_transmit = ^gravestone_church_types;
+if_openmain(gravestone_shop);
+
+[if_button1,gravestone_shop:confirm_layer]
+if (~gravestone_buy(last_slot) = true) {
+    if_close;
+    ~mesbox("Your gravestone has been changed as you requested.");
+}
+
+// "Once a type of gravestone has been selected and/or purchased, the player will continue to
+// use that type of gravestone until they choose to change it" (wiki Gravestone); a Memorial
+// plaque is free to switch to. The confirmation is the one in the recording of Blasidar's
+// shop (2010-11-18, 6cCKBj8CroU, 70s): "Your gravestone has been changed as you requested."
+[proc,gravestone_buy](int $type)(boolean)
+if ($type < 0 | $type > 13) {
+    return(false);
+}
+if ($type > 0 & testbit(%gravestone_transmit, calc($type - 1)) = ^false) {
+    return(false);
+}
+def_int $price = enum(int, int, enum_1101, $type);
+if ($price < 0) {
+    return(false);
+}
+if ($price > inv_total(inv, coins)) {
+    return(false);
+}
+if ($price > 0) {
+    inv_del(inv, coins, $price);
+}
+%gravestone_type = $type;
+return(true);
