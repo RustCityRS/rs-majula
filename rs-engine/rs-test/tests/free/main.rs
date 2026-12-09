@@ -5,9 +5,9 @@
 //! - Unstable Foundations: the cellar is a region copy of square 57_77, which
 //!   free2play.csv leaves out: a free world loads it from the server's own
 //!   `maps/free2play_server.csv`.
+//! - Resting: agility speeds it up on members' worlds only.
 //! - Random events: the events' squares that free2play.csv leaves out, a free
 //!   world loads from the server's own `maps/free2play_server.csv`.
-//! - Resting: agility speeds it up on members' worlds only.
 
 /// This binary's worlds are free-to-play.
 #[allow(dead_code)]
