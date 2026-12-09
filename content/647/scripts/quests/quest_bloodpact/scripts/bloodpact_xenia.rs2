@@ -1,0 +1,406 @@
+// Xenia: the start by the church, her advice in the catacombs and the ending. Sources as in
+// quest_bloodpact.rs2 (letters are its recordings; T the wiki, 2014 transcript where noted).
+
+// A menu that drops the options already asked (F 2011-03-08 @415.7 -> @483.3; B 2010-03-17 @35.3
+// and @644.0): shows each non-empty option whose bit ($i) is not set in $hidden and returns its
+// place in the full list. An empty $header is cache 786's own "Select an Option" with swords.
+[proc,bloodpact_menu](string $s1, string $s2, string $s3, string $s4, string $s5, int $hidden, string $header)(int)
+def_string $v1 = "";
+def_string $v2 = "";
+def_string $v3 = "";
+def_string $v4 = "";
+def_string $v5 = "";
+def_int $r1 = 0;
+def_int $r2 = 0;
+def_int $r3 = 0;
+def_int $r4 = 0;
+def_int $r5 = 0;
+def_int $n = 0;
+def_int $i = 1;
+def_string $s = "";
+while ($i <= 5) {
+    switch_int ($i) {
+        case 1 : $s = $s1;
+        case 2 : $s = $s2;
+        case 3 : $s = $s3;
+        case 4 : $s = $s4;
+        case default : $s = $s5;
+    }
+    if (string_length($s) > 0 & getbit_range($hidden, $i, $i) = 0) {
+        $n = calc($n + 1);
+        switch_int ($n) {
+            case 1 :
+                $v1 = $s;
+                $r1 = $i;
+            case 2 :
+                $v2 = $s;
+                $r2 = $i;
+            case 3 :
+                $v3 = $s;
+                $r3 = $i;
+            case 4 :
+                $v4 = $s;
+                $r4 = $i;
+            case default :
+                $v5 = $s;
+                $r5 = $i;
+        }
+    }
+    $i = calc($i + 1);
+}
+if ($n <= 1) {
+    return($r1);
+}
+if (string_length($header) = 0) {
+    switch_int ($n) {
+        case 2 : return(~p_choice2($v1, $r1, $v2, $r2));
+        case 3 : return(~p_choice3($v1, $r1, $v2, $r2, $v3, $r3));
+        case 4 : return(~p_choice4($v1, $r1, $v2, $r2, $v3, $r3, $v4, $r4));
+        case default : return(~p_choice5($v1, $r1, $v2, $r2, $v3, $r3, $v4, $r4, $v5, $r5));
+    }
+}
+switch_int ($n) {
+    case 2 : return(~p_choice2_header($v1, $r1, $v2, $r2, $header));
+    case 3 : return(~p_choice3_header($v1, $r1, $v2, $r2, $v3, $r3, $header));
+    case 4 : return(~p_choice4_header($v1, $r1, $v2, $r2, $v3, $r3, $v4, $r4, $header));
+    case default : return(~p_choice5_header($v1, $r1, $v2, $r2, $v3, $r3, $v4, $r4, $v5, $r5, $header));
+}
+return($r1);
+
+// Xenia by the church: lumbcat_xenia_at_entrance shows as xenia_11476 at 0-11 and 55, and as
+// xenia at 60 (cache 786's multinpc), and as nothing while she is down in the catacombs.
+[opnpc1,lumbcat_xenia_at_entrance]
+if (%lumbcat_quest = ^bloodpact_not_started) {
+    ~bloodpact_xenia_start;
+} else if (%lumbcat_quest < ^bloodpact_untied) {
+    // H (2011-06-24) @227.7, the one recording that talks to her again after the start.
+    ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>When you're ready, head down into the catacombs and I'll follow.");
+} else if (%lumbcat_quest < ^bloodpact_complete) {
+    ~bloodpact_ending;
+} else {
+    // No source found: what she says after the quest; her ending menu again, without the reward.
+    ~bloodpact_xenia_questions;
+}
+
+// The start. "It's <name>, isn't it?..." May 2011 (A, B, F, D, E). The first menu is May 2011
+// (A, B, F, D, E, G); after "What do you need help with?" it is "I'll help you. / I need to know
+// more before I help you. / Who are you? / How did you know who I am? / Sorry, I've got to go."
+// (A, B, F, G, H, D), and an option asked drops out (B @35.3).
+[proc,bloodpact_xenia_start]
+~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>It's <displayname>, isn't it? I'm glad you've come by. I need some help.");
+def_boolean $helped = false;
+def_int $hidden = 0;
+def_int $choice = 0;
+while (true) {
+    if ($helped = false) {
+        // The first menu's 2 and 3 are the second's 3 and 4.
+        $choice = ~bloodpact_menu("What do you need help with?", "Who are you?", "How did you know who I am?", "Sorry, I've got to go.", "", calc($hidden / 4 * 2), "");
+        switch_int ($choice) {
+            case 1 : $choice = 0;
+            case 2 : $choice = 3;
+            case 3 : $choice = 4;
+            case default : $choice = 5;
+        }
+    } else {
+        $choice = ~bloodpact_menu("I'll help you.", "I need to know more before I help you.", "Who are you?", "How did you know who I am?", "Sorry, I've got to go.", $hidden, "");
+    }
+    switch_int ($choice) {
+        case 0 :
+            ~chatplayer("<p,neutral>What do you need help with?");
+            // May 2011: A, B, D; and A, D, E, C.
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Some cultists of Zamorak have gone into the catacombs with a prisoner. I don't know what they're planning, but I'm pretty sure it's not a tea party.");
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>There are three of them, and I'm not as young as I was the last time I was here. I don't want to go down there without backup.");
+            $helped = true;
+        case 1 :
+            ~chatplayer("<p,neutral>I'll help you.");
+            ~bloodpact_set_progress(^bloodpact_started);
+            // May 2011: A, B, F, D, C; and A, B, F, D, E.
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>I knew you would!");
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>We've got no time to lose. You head down the stairs, and I'll follow.");
+            return;
+        case 2 :
+            ~chatplayer("<p,neutral>I need to know more before I help you.");
+            ~bloodpact_xenia_know_more;
+        case 3 :
+            ~chatplayer("<p,neutral>Who are you?");
+            // Before May only (A 2010-03-15 @15.2-16.4); T the same.
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>My name's Xenia. I'm an adventurer.");
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>I'm one of the old guard, I suppose. I helped found the Champions' Guild, and I've done a fair few quests in my time.");
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Now I'm starting to get a bit old for action, which is why I need your help.");
+            $hidden = setbit_range_toint($hidden, 1, 3, 3);
+        case 4 :
+            ~chatplayer("<p,neutral>How did you know who I am?");
+            // T (2014) only. A and B show other answers for players with the Legends' Guild; the
+            // condition is not known, so every player gets T's.
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Oh, I have my ways. I get the feeling that you're one to watch; you could be quite the hero some day.");
+            $hidden = setbit_range_toint($hidden, 1, 4, 4);
+        case default :
+            ~chatplayer("<p,neutral>Sorry, I've got to go.");
+            return;
+    }
+}
+
+// T (2014) only: no recording picks "I need to know more" (A to Q checked).
+[proc,bloodpact_xenia_know_more]
+~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Very wise. I got into a lot of trouble in my youth by rushing in without knowing a situation.");
+while (true) {
+    switch_int (~p_choice5("Tell me more about these cultists.", 1, "Who did they kidnap?", 2, "What's down there?", 3, "Is there a reward if I help you?", 4, "Enough questions.", 5)) {
+        case 1 :
+            ~chatplayer("<p,neutral>Tell me more about these cultists.");
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Lumbridge is a Saradominist town, but there will always be some people drawn to worship Zamorak. They must have found some ritual that they think will give them power over other people.");
+        case 2 :
+            ~chatplayer("<p,neutral>Who did they kidnap?");
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>A young woman named Ilona. She had just left Lumbridge to start training at the Wizards' Tower.");
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>They just grabbed her on the road. If she'd been a full wizard then she'd have been able to fight them off, but without training she didn't have a chance.");
+        case 3 :
+            ~chatplayer("<p,neutral>What's down there?");
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>The catacombs of Lumbridge Church. The dead of Lumbridge have been buried there since...well, for about forty years now.");
+        case 4 :
+            ~chatplayer("<p,neutral>Is there a reward if I help you?");
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>I can't offer anything myself, but I know the cultists all have weapons, and you'll be able to keep them if we succeed. This adventure would also help to train your combat skills.");
+        case default :
+            ~chatplayer("<p,neutral>Enough questions.");
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>So, will you help me, <displayname>?");
+            return;
+    }
+}
+
+// Her advice after the wound. The line: May 2011 (A, D).
+[proc,bloodpact_xenia_melee](npc $head)
+~chatnpc_specific("Xenia", $head, "<p,neutral>The first cultist is using a ranged weapon, so you should attack him using melee. Either run straight at him or make your way around the room so that he can't get a clear shot.");
+~bloodpact_xenia_advice(1);
+
+// Xenia in the catacombs.
+[opnpc1,xenia_9636]
+// May 2011: F, G, J, K, D. No source found: the amount; she heals to full.
+if (%life_points < calc(stat_base(hitpoints) * 10)) {
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>You're hurt. Let me heal you...");
+    ~heal_lifepoints(calc(stat_base(hitpoints) * 10));
+}
+def_int $stage = %lumbcat_quest;
+if ($stage < ^bloodpact_kayle_done) {
+    // No source found: the advice at 20 (Kayle down, not yet killed or spared) is 12's.
+    ~bloodpact_xenia_melee(xenia_9636);
+} else if ($stage < ^bloodpact_caitlin_done) {
+    // No source found: the advice at 30 is 25's.
+    ~bloodpact_xenia_ranged;
+} else {
+    // No source found: the advice at 40 to 50 is 35's.
+    ~bloodpact_xenia_magic;
+}
+
+[proc,bloodpact_xenia_ranged]
+if (%lumbcat_killed_ranger = 1) {
+    // May 2011: Q (2011-04-07) @135.7, H, E, O.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>It's a pity you had to kill that man...but I'm not questioning your judgement.");
+} else {
+    // May 2011: A, B, F, D, C.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>I don't think that cultist will be any more trouble. I'm glad you didn't have to kill him.");
+}
+// May 2011: A, B, F, D, E, C.
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>I think the second cultist was using magic. You should use a ranged weapon to defeat magic-users. Ask me if you need any help.");
+if (inv_total(worn, lumbcat_bow) > 0) {
+    // G (2011-05-20) @187.7, D.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>You're holding the sling right. You should be able to attack the second cultist without any trouble.");
+} else {
+    // K (2011-03-18) @129.7. No source found: the line for a sling in the backpack; this one.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>You'll need to pick up the sling and equip it before you can attack the second cultist.");
+}
+~bloodpact_xenia_advice(2);
+
+[proc,bloodpact_xenia_magic]
+if (%lumbcat_killed_mage = 1) {
+    // G (2011-05-20) @239.3, E, C.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>I heard you killed the second cultist. It's a pity it had to come to that...but I'm not questioning your judgement.");
+} else {
+    // May 2011: A, B, F, D.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>The second cultist came past me on her way out. I don't think she'll be any more trouble. I'm glad you didn't have to kill her.");
+}
+// May 2011: A, F, D, C.
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>I think the third cultist was a melee fighter. Magic is the best thing to use against melee fighters. Speak to me if you need any help.");
+if (inv_total(worn, lumbcat_staff) > 0) {
+    // D (2011-08-31) @437.3.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>It looks like you're all set to head downstairs and attack the last cultist using Wind Rush.");
+} else if (inv_total(inv, lumbcat_staff) > 0) {
+    // May 2011: F @438.3, G @353.3, D @354.7.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>You should wield the cultist's staff. That will mean you have a supply of air runes in order to cast the spell Wind Rush.");
+} else {
+    // F (2011-03-08) @412.7.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>You should pick up and wield the cultist's staff. That will mean you have a supply of air runes in order to cast the spell Wind Rush.");
+}
+if (%lumbcat_quest = ^bloodpact_caitlin_done) {
+    // T (2014), after Caitlin. No source found: that it is said only before the winch.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>I think you'll need to get across to the other gallery. There should be winch that opens the gates so you can walk across.");
+}
+~bloodpact_xenia_advice(3);
+
+// The advice menus, 1 melee, 2 ranged, 3 magic: "Tell me more about ... / What's a blood pact? /
+// Are you going to be alright? / I can handle this." (K @131.7, J @355.0, F), "Choose an option!"
+// over ranged and magic (K, J), "Select an Option" over melee (B), with "Who was Dragith Nurn?"
+// third in the magic menu once Caitlin has named him (B 2010-03-17).
+[proc,bloodpact_xenia_advice](int $kind)
+def_string $tell = "Tell me more about melee combat.";
+def_string $header = "";
+def_string $dragith = "";
+if ($kind = 2) {
+    $tell = "Tell me more about ranged combat.";
+    $header = "Choose an option!";
+} else if ($kind = 3) {
+    $tell = "Tell me more about magic.";
+    $header = "Choose an option!";
+    if (%lumbcat_dragith_nurn_mentioned = 1) {
+        $dragith = "Who was Dragith Nurn?";
+    }
+}
+def_int $hidden = 0;
+def_int $choice = 0;
+while (true) {
+    $choice = ~bloodpact_menu($tell, "What's a blood pact?", $dragith, "Are you going to be alright?", "I can handle this.", $hidden, $header);
+    if ($choice = 5) {
+        ~chatplayer("<p,neutral>I can handle this.");
+        return;
+    }
+    $hidden = setbit_range_toint($hidden, 1, $choice, $choice);
+    if ($choice = 1) {
+        ~chatplayer("<p,neutral><$tell>");
+        ~bloodpact_xenia_tell($kind);
+    } else if ($choice = 2) {
+        ~chatplayer("<p,neutral>What's a blood pact?");
+        // B (2010-03-17) @113.0; T the same.
+        ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>It's something Zamorakian cults do sometimes; a way of swearing loyalty to their leader.");
+        ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>A blood pact doesn't have real magical power, but that kind of thing can have great power over a person if they believe strongly enough.");
+    } else if ($choice = 3) {
+        ~chatplayer("<p,neutral>Who was Dragith Nurn?");
+        ~bloodpact_xenia_dragith;
+    } else {
+        ~chatplayer("<p,neutral>Are you going to be alright?");
+        // F (2011-03-08) @481.0, @482.3.
+        ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Don't worry about me, <displayname>. I've survived worse wounds than this.");
+        ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>I'm going to hang back from combat, but I'll be here to give you advice if you need it. I'm sure you can beat these cultists on your own.");
+    }
+}
+
+[proc,bloodpact_xenia_tell](int $kind)
+if ($kind = 1) {
+    // T (2014); no recording picks it.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>There's not much to tell. Just run up and attack. You don't even need a weapon - you can use your fists.");
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Melee combat is strong against most enemies, especially lightly armoured rangers. It's not so good against magic-users, though.");
+} else if ($kind = 2) {
+    // T (2014); no recording picks it. Its second line, on the chargebow (not in the game until
+    // after 2011), is left out.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>In order to use ranged combat, you'll need to wield a ranged weapon.");
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>After that it's easy; just attack your enemy.");
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Ranged combat is good against magic users. It's not so good against melee fighters, since projectiles have trouble getting through heavy armour.");
+} else {
+    // B (2010-03-17) @491.7 and @496.3; the middle line is T's, with 2011's spell (Wind Rush in
+    // the tips, F before and D after May) and spell book for its Air Strike and ability book.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Magic is based on runes. The runes contain magical power, and you can cast spells by combining them in specific ways. It's like cooking: the runes are ingredients, and a spell is a recipe.");
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Some magical staves act as an infinite supply of a certain type of rune. For example, casting Wind Rush normally requires an air rune, but if you're holding an Air staff you can cast it for free.");
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Magic is very useful against melee fighters. Watch out for rangers, though; arrows go straight through mage robes.");
+}
+
+// B (2010-03-17) @454.7-477.0; T the same.
+[proc,bloodpact_xenia_dragith]
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Dragith Nurn? I was hoping he wouldn't come into this.");
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Listen...I met Dragith Nurn once. I was just starting out as an adventurer, and he was an old man. I discovered his secret...");
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Dragith Nurn was a wizard. He studied at the Wizards' Tower, but he also studied the dark art, necromancy, on his own.");
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>He had a secret magical workshop beneath Lumbridge. He would steal bodies from the graveyard and perform experiments on them.");
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Necromancy was like an addiction for him. When I met him he was very troubled; very conflicted. I convinced him to put an end to it all.");
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>He couldn't destroy all the undead he had created - not permanently - so he trapped them all in the lower level of his workshop and sealed it off. He converted the upper level into these catacombs.");
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Everyone thinks Dragith Nurn is buried here in this tomb, but he isn't. He built the tomb to hide the entrance to the lower level.");
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Dragith Nurn is still down there. He knew that when he died he would rise again as a monster, so he sealed himself in with his creatures.");
+
+// The ending outside. May 2011: "Well, adventurer, ..." (B, D, E, C, G, H), "You should keep the
+// cultists' weapons as a reward." (B, D, C, G, H), "Is there anything you want to ask..." (A, B, D,
+// E), "Farewell, adventurer." (A, B, F, D, E, C). The weapon line is T's (2014); B (2010) gave
+// runes and arrows instead, with no frame after.
+[proc,bloodpact_ending]
+~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Well, adventurer, it looks like you have prevailed.");
+~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>You should keep the cultists' weapons as a reward.");
+~bloodpact_regive(lumbcat_bow);
+~bloodpact_regive(lumbcat_staff);
+~bloodpact_regive(lumbcat_sword);
+~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Is there anything you want to ask before you go to seek out new adventures?");
+~bloodpact_xenia_questions;
+
+// T (2014): "I took the liberty of retrieving the weapon you missed." No 2011 recording shows it
+// (D, 2011-08-31, goes from the weapons line straight on), so it is said only where one is missing.
+[proc,bloodpact_regive](namedobj $obj)
+if (inv_total(inv, $obj) > 0 | inv_total(worn, $obj) > 0 | inv_total(bank, $obj) > 0) {
+    return;
+}
+~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>I took the liberty of retrieving the weapon you missed.");
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, $obj, 1);
+} else {
+    obj_add(coord, $obj, 1, ^lootdrop_duration);
+}
+
+// "What should I do now? / You weren't really wounded, were you? / What will happen in the
+// catacombs now? / I think I'll go now." (A, F, D, E, C), asked ones dropping (B @644.0).
+[proc,bloodpact_xenia_questions]
+def_int $hidden = 0;
+def_int $choice = 0;
+while (true) {
+    $choice = ~bloodpact_menu("What should I do now?", "You weren't really wounded, were you?", "What will happen in the catacombs now?", "I think I'll go now.", "", $hidden, "");
+    $hidden = setbit_range_toint($hidden, 1, $choice, $choice);
+    if ($choice = 1) {
+        ~chatplayer("<p,neutral>What should I do now?");
+        // May 2011: F @652.3, O @406.7; the second line F.
+        ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>The cultists' ritual opened up the lower level of the catacombs, which is swarming with undead creatures. If you want to practice your combat skills, you could go down there.");
+        ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Alternatively, if you explore the world I'm sure you'll find other quests you can do.");
+    } else if ($choice = 2) {
+        ~chatplayer("<p,neutral>You weren't really wounded, were you?");
+        ~bloodpact_xenia_wounded;
+    } else if ($choice = 3) {
+        ~chatplayer("<p,neutral>What will happen in the catacombs now?");
+        // A (2010) @222-229, F (2011-03-08) @660.7-672.0.
+        ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Reese managed to complete the ritual with his own death. He's opened the staircase to the nest of undead creatures in the lower level of the catacombs.");
+        ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Without a necromancer to control them, the creatures won't leave the tomb. I'll warn Father Aereck not to let people go down there.");
+        ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>You're an adventurer, though. If you want to, you can venture into the tomb and fight the creatures.");
+    } else {
+        ~chatplayer("<p,neutral>I think I'll go now.");
+        ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Farewell, adventurer.");
+        if (%lumbcat_quest < ^bloodpact_complete) {
+            ~bloodpact_complete;
+        }
+        return;
+    }
+}
+
+// "I was wounded, ..." A @204, and its menu A @206; the rest A (2010) where read, else T (2014).
+[proc,bloodpact_xenia_wounded]
+// T only: "Very perceptive, adventurer." (A did not catch it).
+~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Very perceptive, adventurer.");
+~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>I was wounded, but not as badly as I looked. I took the opportunity to see how you would fare.");
+while (true) {
+    switch_int (~p_choice4("You risked that woman's life for the sake of a test?", 1, "You risked my life for the sake of a test?", 2, "So how did I do?", 3, "Back to my other questions...", 4)) {
+        case 1 :
+            ~chatplayer("<p,neutral>You risked that woman's life for the sake of a test?");
+            // A @214, @215.
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>I was prepared to step in and rescue her if you failed, but I won't always be that ready. That's why I had to do this.");
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>The world needs heroes, <displayname>. I was a hero, once, but I'm not getting any younger. I need to make sure the new generation has its own heroes.");
+        case 2 :
+            ~chatplayer("<p,neutral>You risked my life for the sake of a test?");
+            // T (2014) only.
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>You're a born adventurer. I can practically smell it on you. People like you have a habit of coming back from things that would kill an ordinary person.");
+        case 3 :
+            ~chatplayer("<p,neutral>So how did I do?");
+            // A @209.
+            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Very well indeed. You're a hero, <displayname>. You're exactly the sort of person the world needs. I'm glad I met you.");
+        case default :
+            ~chatplayer("<p,neutral>Back to my other questions...");
+            return;
+    }
+}
+
+// The reward (2011 wiki, rev 557205: 1 quest point, 100 xp in Attack, Strength, Defence, Ranged
+// and Magic; quest config 172 done at 60).
+[proc,bloodpact_complete]
+stat_advance(attack, 1000);
+stat_advance(strength, 1000);
+stat_advance(defence, 1000);
+stat_advance(ranged, 1000);
+stat_advance(magic, 1000);
+~bloodpact_set_progress(^bloodpact_complete);
+~send_quest_complete2(^questlist_bloodpact, lumbcat_sword, 250, ^bloodpact_questpoints, "You have completed The Blood Pact!", "100 Attack, Strength, Defence, Ranged and Magic XP.");

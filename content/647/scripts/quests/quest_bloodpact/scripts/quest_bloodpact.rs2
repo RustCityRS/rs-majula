@@ -1,0 +1,224 @@
+// The Blood Pact as of May 2011 (cache 786): the free-to-play quest under Lumbridge Church. 289
+// has no such quest, so nothing here is a port. Sources:
+//   T = the 2011 wiki, The Blood Pact (rev 557205, 3 May 2011), and its 2014 transcript, the text
+//       the recordings below date line by line.
+//   Recordings, each line marked by the side of 16 May 2011 it was read on (the PR body lists them):
+//       A 2010-03-15, B 2010-03-17, P 2011-03-09, F 2011-03-08, K 2011-03-18, I 2011-04-18,
+//       G 2011-05-20, H 2011-06-24, M 2011-07-02, D 2011-08-31, E 2011-10-07.
+//       "May 2011" on a line means it is read on both sides of that date (or on G, four days later).
+//   C = cache 786: quest config 172 (lumbcat_quest 10 to 60), quest list row 170, varbits on varp
+//       lumbcat_base, npcs 9624-9639 and 11476, locs 48677-48798, objs lumbcat_bow/staff/sword.
+//   V = Void (rank 6, never a source on its own): marked "// Void's, unconfirmed" where used.
+// The quest's files: this one (the catacombs copy, the entrance, the exit, the tomb, the weapons),
+// bloodpact_xenia.rs2, bloodpact_cultists.rs2 (the fights, the winch, the door),
+// bloodpact_ilona.rs2 (the untie and the ending), bloodpact_journal.rs2.
+
+[proc,bloodpact_set_progress](int $stage)
+%lumbcat_quest = $stage;
+~send_quest_progress(^questlist_bloodpact, %lumbcat_quest, ^bloodpact_complete);
+
+// Each player's catacombs are their own copy of square 60_86 until the quest is done: T, "If you
+// log out and back in during the quest, you would appear at the entrance", and the cutscene,
+// which plays to one player at a time. The copy's (0,0) is the region's (16,16), as uf_cellar's.
+[proc,bloodpact_build]
+region_create(4, 10, 10);
+def_int $level = 0;
+def_int $a = 0;
+def_int $b = 0;
+while ($level < 4) {
+    $a = 0;
+    while ($a < 8) {
+        $b = 0;
+        while ($b < 8) {
+            region_set($level, calc(2 + $a), calc(2 + $b), movecoord(0_60_86_0_0, calc($a * 8), $level, calc($b * 8)), 0);
+            $b = calc($b + 1);
+        }
+        $a = calc($a + 1);
+    }
+    $level = calc($level + 1);
+}
+// Void's, unconfirmed: the tile outside the entrance (LumbridgeCatacombs.kt).
+region_setexitcoord(0_50_49_46_62);
+
+// The region tile of square 60_86's local tile ($x, $z) on $level, in the region selected last.
+[proc,bloodpact_coord](int $level, int $x, int $z)(coord)
+return(region_getcoord($level, calc(16 + $x), calc(16 + $z)));
+
+// Adds a talker that stays where it is put.
+[proc,bloodpact_add_still](int $level, int $x, int $z, npc $npc)
+npc_add(~bloodpact_coord($level, $x, $z), $npc, 0);
+npc_setmode(none);
+
+// Who and what stands in a new copy, by stage. Void's, unconfirmed: every tile and loc angle here
+// (LumbridgeCatacombs.kt, BloodPact.kt; static tile minus 3840,5504). The static map (l60_86) has
+// no spear walls, winch or tomb door, and the tomb already broken, so the copy adds them.
+[proc,bloodpact_spawn]
+def_int $stage = %lumbcat_quest;
+if ($stage < ^bloodpact_kayle_defeated) {
+    npc_add(~bloodpact_coord(1, 37, 39), kayle, 0);
+} else if ($stage = ^bloodpact_kayle_defeated) {
+    ~bloodpact_add_still(1, 37, 39, lumbcat_ranger_defeated);
+}
+if ($stage < ^bloodpact_caitlin_defeated) {
+    npc_add(~bloodpact_coord(1, 24, 34), caitlin, 0);
+} else if ($stage = ^bloodpact_caitlin_defeated) {
+    ~bloodpact_add_still(1, 24, 34, lumbcat_mage_defeated);
+}
+if ($stage < ^bloodpact_reese_fighting) {
+    ~bloodpact_add_still(0, 25, 21, reese);
+} else if ($stage = ^bloodpact_reese_fighting) {
+    npc_add(~bloodpact_coord(0, 25, 21), reese_9624, 0);
+    %npc_aggressive_player = uid;
+    npc_setmode(opplayer2);
+} else if ($stage = ^bloodpact_reese_defeated) {
+    ~bloodpact_add_still(0, 25, 21, lumbcat_warrior_defeated);
+}
+if ($stage < ^bloodpact_untied) {
+    ~bloodpact_add_still(0, 25, 19, lumbcat_prisoner_tied);
+}
+if ($stage >= ^bloodpact_xenia_wounded & $stage < ^bloodpact_untied) {
+    if ($stage < ^bloodpact_caitlin_defeated) {
+        ~bloodpact_add_still(1, 35, 25, xenia_9636);
+    } else if ($stage < ^bloodpact_reese_fighting) {
+        ~bloodpact_add_still(1, 37, 34, xenia_9636);
+    } else {
+        ~bloodpact_add_still(1, 24, 32, xenia_9636);
+    }
+}
+loc_add(~bloodpact_coord(1, 31, 30), winch_48791, 0, centrepiece_straight, ^bloodpact_duration);
+if ($stage < ^bloodpact_winch) {
+    loc_add(~bloodpact_coord(1, 30, 27), lumbcat_catacombs_spear_wall_up, 0, centrepiece_straight, ^bloodpact_duration);
+    loc_add(~bloodpact_coord(1, 22, 27), lumbcat_catacombs_spear_wall_up, 0, centrepiece_straight, ^bloodpact_duration);
+}
+if ($stage < ^bloodpact_reese_fighting) {
+    loc_add(~bloodpact_coord(0, 26, 23), lumbcat_catacombs_tomb_door, 0, centrepiece_straight, ^bloodpact_duration);
+}
+// T: Reese's death breaks the tomb open, "revealing stairs to the last level".
+if ($stage < ^bloodpact_reese_done) {
+    if (loc_find(~bloodpact_coord(0, 25, 20), lumbcat_catacombs_tomb_broken) = true) {
+        loc_change(lumbcat_catacombs_tomb_normal, ^bloodpact_duration);
+    }
+}
+
+// The catacomb entrance by the church (l50_49: 0 47 61).
+[oploc1,catacomb_entrance]
+if (%lumbcat_quest = ^bloodpact_not_started) {
+    // Void's, unconfirmed: Xenia stops a player who has not spoken to her.
+    ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Hey! I want to talk to you!");
+    return;
+}
+if (%lumbcat_quest >= ^bloodpact_untied) {
+    // After the quest the static catacombs, on the copy's arrival tile (Void's, unconfirmed:
+    // 3877,5528,1). No source found: 55 (out, Xenia not yet spoken to) counts as done here.
+    p_telejump(1_60_86_37_24);
+    return;
+}
+~bloodpact_build;
+~bloodpact_spawn;
+p_telejump(~bloodpact_coord(1, 37, 24));
+if (%lumbcat_quest = ^bloodpact_started) {
+    ~bloodpact_cutscene;
+}
+if (%lumbcat_quest = ^bloodpact_cutscene_seen) {
+    ~bloodpact_wound;
+}
+
+// T's cutscene, every line of it read in 2011 (A, B, E; "Kayle, you stay here." and "You, come
+// on." on E, 2011-10-07, and A). No source found: the camera and the cultists' walk north; they
+// stand and speak.
+[proc,bloodpact_cutscene]
+p_delay(1);
+if (region_findbycoord(coord) = false) {
+    return;
+}
+def_coord $reese = ~bloodpact_coord(1, 37, 28);
+def_coord $kayle = ~bloodpact_coord(1, 36, 28);
+def_coord $caitlin = ~bloodpact_coord(1, 38, 28);
+def_coord $ilona = ~bloodpact_coord(1, 37, 29);
+npc_add($reese, reese_9637, 0);
+npc_setmode(none);
+npc_add($kayle, kayle_9639, 0);
+npc_setmode(none);
+npc_add($caitlin, caitlin_9638, 0);
+npc_setmode(none);
+npc_add($ilona, lumbcat_prisoner_cutscene, 0);
+npc_setmode(none);
+// T: "the music track 'The Pact' is unlocked here".
+~music_unlock_area(music_The_Pact);
+~chatnpc_specific("Reese", reese, "<p,neutral>Come on, Kayle! We don't have forever.");
+~chatnpc_specific("Kayle", kayle, "<p,neutral>Look, Reese; are you sure about this? There must be some other way we can...");
+~chatnpc_specific("Reese", reese, "<p,neutral>We made a blood pact, Kayle! The three of us are in this all the way.");
+~chatnpc_specific("Kayle", kayle, "<p,neutral>Yes, but...");
+~chatnpc_specific("Caitlin", caitlin, "<p,neutral>Do we have to take this idiot?");
+~chatnpc_specific("Reese", reese, "<p,neutral>Yes! The blood pact! You read the book!");
+~chatnpc_specific("Ilona", lumbcat_prisoner_tied, "<p,neutral>Let me go! I didn't make any blood pact with-");
+~chatnpc_specific("Reese", reese, "<p,neutral>Shut up!");
+~chatnpc_specific("Reese", reese, "<p,neutral>Kayle, you stay here. Guard the door.");
+~chatnpc_specific("Reese", reese, "<p,neutral>You, come on.");
+if (npc_findexact($reese, reese_9637) = true) { npc_del; }
+if (npc_findexact($kayle, kayle_9639) = true) { npc_del; }
+if (npc_findexact($caitlin, caitlin_9638) = true) { npc_del; }
+if (npc_findexact($ilona, lumbcat_prisoner_cutscene) = true) { npc_del; }
+~bloodpact_set_progress(^bloodpact_cutscene_seen);
+
+// Xenia comes down, sees the guard and is shot (T). No source found: the arrow and her walk; the
+// wound plays as the player arrives.
+[proc,bloodpact_wound]
+if (region_findbycoord(coord) = false) {
+    return;
+}
+// Void's, unconfirmed: Xenia's tile after the cutscene.
+~bloodpact_add_still(1, 37, 22, xenia_9636);
+// May 2011: A, B, D, E.
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Looks like there's a guard in the room ahead. I think we should be able to overpower him. Speak to me if you have any questions.");
+~bloodpact_set_progress(^bloodpact_xenia_wounded);
+// May 2011: A, D, E.
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Ah...");
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>It looks like I'm too old for this after all. You'll have to do the rest without me.");
+// 2011's: G (2011-05-20), H, D, E; A (2010) and I (2011-04-18) had "If you're badly wounded I'll be
+// able to heal you."
+~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>I'll follow you, but I'll stay out of combat. If you return to me I'll be able to heal your wounds.");
+~bloodpact_xenia_melee(xenia_9636);
+
+// The way out (Climb-up). Void's, unconfirmed: the tile outside.
+[oploc1,catacomb_exit]
+p_telejump(0_50_49_46_62);
+
+// The broken tomb's stairs to the lower level (loc_tele_2011 has 0_60_86_25_20 to 0_62_86_4_61).
+[oploc1,lumbcat_catacombs_tomb_broken]
+if (%lumbcat_quest < ^bloodpact_complete) {
+    // Void's, unconfirmed.
+    ~mesbox("You should take the prisoner to the surface and speak to Xenia before you venture deeper into the dungeon.");
+    return;
+}
+p_telejump(0_62_86_4_61);
+
+// The weapons' Destroy (iop5). 2011's: Kayle's sling, 2011 wiki rev 539459 (17 April 2011), and
+// M (2011-07-02). No source found: the staff's and sword's own text; the sling's, as the three
+// come from Xenia alike.
+[opheld5,lumbcat_bow] ~destroyslot_text(last_slot, "You can get another from Xenia in Lumbridge.");
+[opheld5,lumbcat_staff] ~destroyslot_text(last_slot, "You can get another from Xenia in Lumbridge.");
+[opheld5,lumbcat_sword] ~destroyslot_text(last_slot, "You can get another from Xenia in Lumbridge.");
+
+// The shortcut stairs between the galleries (loc_tele_2011 rows 1124 and 1125, void-634's record:
+// 1_60_86_34_23 down to 0_60_86_29_20, 0_60_86_30_20 up to 1_60_86_35_23). Those rows name the
+// static square's tiles, which the copy does not have, so the climb is the same step from the loc.
+// Before Reese, Xenia stops the player on the way down: J (2011-04-29) and M (2011-07-02) show her
+// line and the menu, so May 2011. No source found: the stages she does it at (the gallery is
+// reached from the winch, 40; we also take 35, where the player can reach these stairs only
+// round the spear walls, which never happens).
+[oploc1,lumbcat_catacombs_shortcut_stairs_down]
+if (%lumbcat_quest >= ^bloodpact_caitlin_done & %lumbcat_quest <= ^bloodpact_winch) {
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>The last cultist is a melee fighter, so you should prepare to cast a magic spell before you attack him. Come back here and I can help you.");
+    if (~p_choice2("Go downstairs anyway.", 1, "Stay where you are.", 2) = 2) {
+        return;
+    }
+}
+p_arrivedelay;
+p_telejump(movecoord(loc_coord, -5, -1, -3));
+~task_lumbridge_climbed;
+
+[oploc1,lumbcat_catacombs_shortcut_stairs_up]
+p_arrivedelay;
+p_telejump(movecoord(loc_coord, 5, 1, 3));
+~task_lumbridge_climbed;

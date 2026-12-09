@@ -1,0 +1,32 @@
+// Ilona: the untie, and out to Xenia. Sources as in quest_bloodpact.rs2.
+
+// T: "After untying Ilona, she, Xenia and the player appear at the entrance of the catacombs".
+// No source found: the fade and its length (cache 786's fade screens, as quest_mm's); the tile
+// outside is Void's, unconfirmed, as catacomb_exit's.
+[opnpc1,lumbcat_prisoner_tied]
+if (%lumbcat_quest < ^bloodpact_reese_done) {
+    return;
+}
+~fade_out;
+p_delay(3);
+p_telejump(0_50_49_46_62);
+~bloodpact_set_progress(^bloodpact_untied);
+p_delay(0);
+~fade_in;
+// "Gods...Saradomin...We're out." and "I thought I was going to die down there." May 2011;
+// "You saved my life, whoever you are. Thank you." before May only (A, F).
+~chatnpc_specific("Ilona", lumbcat_prisoner_untied, "<p,neutral>Gods...Saradomin...We're out.");
+~chatnpc_specific("Ilona", lumbcat_prisoner_untied, "<p,neutral>I thought I was going to die down there.");
+~chatnpc_specific("Ilona", lumbcat_prisoner_untied, "<p,neutral>You saved my life, whoever you are. Thank you.");
+switch_int (~p_choice2("Is there a reward for this?", 1, "It was nothing.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Is there a reward for this?");
+        ~chatnpc_specific("Ilona", lumbcat_prisoner_untied, "<p,neutral>A reward? I, er...");
+        ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>I'll handle the reward, my dear.");
+    case 2 :
+        ~chatplayer("<p,neutral>It was nothing.");
+        ~chatnpc_specific("Ilona", lumbcat_prisoner_untied, "<p,neutral>Oh! Such a hero!");
+        // May 2011: A, D, E, G.
+        ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>Yes, I'm impressed.");
+}
+~bloodpact_ending;

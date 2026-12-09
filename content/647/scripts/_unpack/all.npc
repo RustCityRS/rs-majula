@@ -222325,6 +222325,13 @@ cursor1=1,cursor_talkto
 
 // 9624
 [reese_9624]
+// The Blood Pact (quest_bloodpact). No source found for its stats: life points 20 (the summary's
+// hitpoints=20 read as life points, a tenth of a level-2 fighter's), held where it is added.
+hitpoints=20
+wanderrange=0
+maxrange=1
+attackrange=1
+param=damagetype,^slash_style
 bas=bas_1381
 size=1
 ambient=25
@@ -222354,6 +222361,14 @@ cursor1=1,cursor_talkto
 
 // 9626
 [caitlin]
+// The Blood Pact (quest_bloodpact). No source found for its stats: life points 20 (the summary's
+// hitpoints=20 read as life points, a tenth of a level-2 fighter's), held where it is added.
+// Casts Wind Strike (quest_bloodpact: Xenia, "the second cultist was using magic").
+hitpoints=20
+wanderrange=0
+maxrange=5
+attackrange=5
+magic=1
 bas=bas_28
 size=1
 ambient=25
@@ -222398,6 +222413,21 @@ cursor1=1,cursor_talkto
 
 // 9628
 [kayle]
+// The Blood Pact (quest_bloodpact). No source found for its stats: life points 20 (the summary's
+// hitpoints=20 read as life points, a tenth of a level-2 fighter's), held where it is added.
+// Ranged as guard_3229 (a stand-in: Kayle's sling has no 2011 projectile or anim on record here).
+hitpoints=20
+wanderrange=0
+maxrange=4
+attackrange=5
+param=attackrate,6
+param=damagetype,^ranged_style
+param=attack_anim,xbows_human_fire_and_reload
+param=proj_travel,crossbowbolt_travel
+param=proj_launch,crossbowbolt_launch
+param=defend_anim,human_unarmedblock
+param=death_anim,human_death
+param=attack_sound,crossbow
 bas=bas_1899
 size=1
 vislevel=0
