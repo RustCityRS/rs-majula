@@ -1450,7 +1450,10 @@ transmit=yes
 scope=perm
 
 // 303
-[varplayer_303]
+[priestperilvar]
+// 289's priestperilvar (the mausoleum monuments' layout and swaps) on its own id, 303: cache 786
+// does not transmit varp 303 and no 647 content read it.
+scope=perm
 
 // 304
 [bankinsert]
@@ -1838,7 +1841,12 @@ scope=perm
 transmit=yes
 
 // 392
-[varplayer_392]
+[task_lumbridge_tracking]
+// Lumbridge and Draynor Tasks that need steps done first (tasks/scripts/task_lumbridge.rs2): bit 0
+// an uncooked cake mixed, bit 1 a cake baked, in Lumbridge Castle's kitchen. Saved with the player.
+// A server key on 392: cache 786 does not transmit it, no 647 content or varbit read it.
+// The name is ours: the OSRS and RS3 2026-06-02 gameval dumps both leave 392 as varplayer_392.
+scope=perm
 
 // 393
 [karam_dungeon_varbit]
@@ -2889,6 +2897,9 @@ transmit=yes
 
 // 696
 [macro_digger_var]
+// 2011 sent it: RSBot's 2011 Gravedigger solver (GraveDigger.java) knows the
+// event by setting 696 being nonzero (its graves and coffins, below).
+transmit=yes
 
 // 697
 [macro_digger_var_2]
@@ -2992,6 +3003,7 @@ transmit=yes
 // 727
 [macro_pinball_var]
 transmit=yes
+scope=perm
 
 // 728
 [restless_ghost_control]
@@ -3900,13 +3912,28 @@ transmit=yes
 [dream_main3]
 
 // 1006
-[varplayer_1006]
+[prayer_rapid_renewal_unlocked]
+// Server-only: varp 1006 has no data in cache 786 and no clientscript reads it.
+// 1 once the Scroll of renewal has been read, which unlocks the Rapid Renewal
+// prayer. No source says where 2011 kept the unlock.
+type=int
+scope=perm
 
 // 1007
-[varplayer_1007]
+[prayer_rigour_unlocked]
+// Server-only: varp 1007 has no data in cache 786 and no clientscript reads it.
+// 1 once the Scroll of rigour has been read, which unlocks the Rigour
+// prayer. No source says where 2011 kept the unlock.
+type=int
+scope=perm
 
 // 1008
-[varplayer_1008]
+[prayer_augury_unlocked]
+// Server-only: varp 1008 has no data in cache 786 and no clientscript reads it.
+// 1 once the Scroll of augury has been read, which unlocks the Augury
+// prayer. No source says where 2011 kept the unlock.
+type=int
+scope=perm
 
 // 1009
 [musicmulti_16]
@@ -6555,7 +6582,8 @@ transmit=yes
 transmit=yes
 
 // 1803
-[varplayer_1803]
+[prison_pete_logout]
+scope=perm
 
 // 1804
 [varplayer_1804]

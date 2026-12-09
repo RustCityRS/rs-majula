@@ -36,6 +36,7 @@ inv_transmit(inv, shop_template_side:inventory_layer);
 inv_transmit(%shop, shop_template:background);
 if_openmain_side(shop_template, shop_template_side);
 ~openshop_2011;
+~task_lumbridge_shop_opened;
 
 // What 2011's shop needs once it is open. Events follow the opens: a sub
 // opened over one already open drops the old one's events in the client.
@@ -205,6 +206,7 @@ wealth_event(^wealth_shop_sell, oc_debugname($obj), $sell_amount, $total_value);
 if($total_value > 0) {
     inv_add(inv, coins, $total_value);
 }
+~task_lumbridge_shop_sold($obj);
 
 [proc,price_mod](inv $inv, int $diff, obj $obj)(int)
 def_int $base = inv_stockbase($inv, $obj);

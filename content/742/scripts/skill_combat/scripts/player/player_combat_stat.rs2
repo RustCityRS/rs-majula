@@ -225,19 +225,30 @@ switch_int(.%damagetype) {
 .%com_defendanim = ~combat_defend_anim($weapon, $shield);
 .%armourhitsound = ~combat_defend_sound($shield, .inv_getobj(worn, ^wearpos_torso));
 
+// 2011's Chivalry, Piety, Rigour and Augury (cache 786 clientscript 1709, the
+// book's stat adjustments: Chivalry +15% Attack, +18% Strength, +20% Defence;
+// Piety +20%, +23%, +25%; Rigour +20% Ranged and +25% Defence; Augury +20%
+// Magic and +25% Defence). They put out the other attack, strength and defence
+// prayers (prayers.dbrow), so the first one found is the only one on.
 [proc,check_attack_prayer]()(int)
+if (%varplayerbit_5968 = ^true) return (120);
+if (%varplayerbit_5967 = ^true) return (115);
 if (%prayer2 = ^true) return (105);
 if (%prayer5 = ^true) return (110);
 if (%varplayerbit_5953 = ^true) return (115);
 else return(100);
 
 [proc,check_defence_prayer]()(int)
+if (%varplayerbit_5968 = ^true | %varplayerbit_7381 = ^true | %varplayerbit_7769 = ^true) return (125);
+if (%varplayerbit_5967 = ^true) return (120);
 if (%varplayerbit_5942 = ^true) return (105);
 if (%prayer3 = ^true) return (110);
 if (%varplayerbit_5951 = ^true) return (115);
 else return(100);
 
 [proc,check_strength_prayer]()(int)
+if (%varplayerbit_5968 = ^true) return (123);
+if (%varplayerbit_5967 = ^true) return (118);
 if (%varplayerbit_5943 = ^true) return (105);
 if (%prayer4 = ^true) return (110);
 if (%varplayerbit_5952 = ^true) return (115);
@@ -247,12 +258,14 @@ else return(100);
 // stat adjustments: varbits 5960/5962/5964 add 5/10/15% to Ranged, and
 // 5961/5963/5965 the same to Magic).
 [proc,check_ranged_prayer]()(int)
+if (%varplayerbit_7381 = ^true) return (120);
 if (%varplayerbit_5960 = ^true) return (105);
 if (%varplayerbit_5962 = ^true) return (110);
 if (%varplayerbit_5964 = ^true) return (115);
 else return(100);
 
 [proc,check_magic_prayer]()(int)
+if (%varplayerbit_7769 = ^true) return (120);
 if (%varplayerbit_5961 = ^true) return (105);
 if (%varplayerbit_5963 = ^true) return (110);
 if (%varplayerbit_5965 = ^true) return (115);
@@ -265,30 +278,38 @@ if (($style = ^magic_style) & %varplayerbit_5954 = ^true) return (true);
 else return (false);
 
 [proc,.check_attack_prayer]()(int)
+if (.%varplayerbit_5968 = ^true) return (120);
+if (.%varplayerbit_5967 = ^true) return (115);
 if (.%prayer2 = ^true) return (105);
 if (.%prayer5 = ^true) return (110);
 if (.%varplayerbit_5953 = ^true) return (115);
 else return(100);
 
 [proc,.check_defence_prayer]()(int)
+if (.%varplayerbit_5968 = ^true | .%varplayerbit_7381 = ^true | .%varplayerbit_7769 = ^true) return (125);
+if (.%varplayerbit_5967 = ^true) return (120);
 if (.%varplayerbit_5942 = ^true) return (105);
 if (.%prayer3 = ^true) return (110);
 if (.%varplayerbit_5951 = ^true) return (115);
 else return(100);
 
 [proc,.check_strength_prayer]()(int)
+if (.%varplayerbit_5968 = ^true) return (123);
+if (.%varplayerbit_5967 = ^true) return (118);
 if (.%varplayerbit_5943 = ^true) return (105);
 if (.%prayer4 = ^true) return (110);
 if (.%varplayerbit_5952 = ^true) return (115);
 else return(100);
 
 [proc,.check_ranged_prayer]()(int)
+if (.%varplayerbit_7381 = ^true) return (120);
 if (.%varplayerbit_5960 = ^true) return (105);
 if (.%varplayerbit_5962 = ^true) return (110);
 if (.%varplayerbit_5964 = ^true) return (115);
 else return(100);
 
 [proc,.check_magic_prayer]()(int)
+if (.%varplayerbit_7769 = ^true) return (120);
 if (.%varplayerbit_5961 = ^true) return (105);
 if (.%varplayerbit_5963 = ^true) return (110);
 if (.%varplayerbit_5965 = ^true) return (115);
