@@ -53,6 +53,8 @@ fn load_engine_inner(
     compile_tests: bool,
     members: bool,
 ) -> anyhow::Result<Engine> {
+    // A slow script's debug warning would land in the tests' chat.
+    rs_vm::vm::set_cpu_time_warnings(false);
     let content = content_dir();
     let pack = PathBuf::from(rs_pack::PACK_DIR);
 
