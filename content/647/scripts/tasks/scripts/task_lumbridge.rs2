@@ -6,7 +6,7 @@
 // Sources, per wired task (ids as in the task_lumbridge_complete switch): each condition is the
 // wording of the Lumbridge and Draynor Tasks wiki page, bracketed by three dated copies that
 // agree on it: revid 541288 (2011-05-21), the Wayback capture of 2010-11-27 (before) and the
-// capture of 2011-08-27 (after). Wired and bracketed: 63, 73, 80, 81, 82, 83, 84, 86, 102,
+// capture of 2011-08-27 (after). Wired and bracketed: 63, 73, 80, 81, 82, 83, 84, 85, 86, 102,
 // 103, 104, 105, 106 (logs only), 108, 109, 110, 112, 113, 351, 357. Task 108 also cites the Draynor
 // Sewers page (revids 435055, 529425 of 2011-04-19). Task 106: both captures add "managing to
 // get a bird's nest also works"; revid 541288 omits it; no nest drop exists, so only logs count.
@@ -422,3 +422,13 @@ if ($log = willow_logs) {
 } else if ($log = yew_logs) {
     ~task_lumbridge_complete(357);
 }
+
+// A zombie killed by the active player in the Draynor Sewers under the jail: Draaaaaiiiiiins. Called by
+// npc_death for the zombie_*_sewer npcs; the player completes it from their own queue (protected access).
+[proc,task_lumbridge_zombie_killed](coord $npc_coord)
+if (inzone(^draynor_sewers_zombie_lower_bound, ^draynor_sewers_zombie_upper_bound, $npc_coord) = true) {
+    queue(task_lumbridge_zombie_kill, 0, 0);
+}
+
+[queue,task_lumbridge_zombie_kill]
+~task_lumbridge_complete(85);
