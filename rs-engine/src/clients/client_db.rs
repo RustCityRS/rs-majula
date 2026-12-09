@@ -159,6 +159,34 @@ pub enum DbRequest {
     LoadClan {
         user37: u64,
     },
+    /// Rev-647: a change to the player's clan they asked for in Clan Settings.
+    #[cfg(all(since_647, before_742))]
+    ClanEdit {
+        user37: u64,
+        edit: rs_db::ClanEdit,
+    },
+    /// Rev-647: whether a clan has the name the player typed for theirs.
+    #[cfg(all(since_647, before_742))]
+    ClanNameCheck {
+        user37: u64,
+        name: String,
+    },
+    /// Rev-647: the player founds a clan called `name` with the founders who
+    /// signed their charter (base-37 login names).
+    #[cfg(all(since_647, before_742))]
+    ClanFound {
+        user37: u64,
+        name: String,
+        founders: Vec<u64>,
+    },
+    /// Rev-647: the player accepted an invitation to a clan, by the clanmate
+    /// who sent it.
+    #[cfg(all(since_647, before_742))]
+    ClanJoin {
+        user37: u64,
+        clan: i64,
+        inviter: u64,
+    },
     /// Rev-647 `p_request_more_suggestions`: another batch of free names.
     #[cfg(since_647)]
     MoreSuggestions {
@@ -309,6 +337,29 @@ pub enum DbResponse {
     Clan {
         user37: u64,
         clan: Option<Box<rs_db::ClanRecord>>,
+    },
+    /// Rev-647: whether another clan has the name of a
+    /// [`DbRequest::ClanNameCheck`].
+    #[cfg(all(since_647, before_742))]
+    ClanNameChecked {
+        user37: u64,
+        name: String,
+        taken: bool,
+    },
+    /// Rev-647: what a [`DbRequest::ClanFound`] came to, and the clan if it
+    /// was founded.
+    #[cfg(all(since_647, before_742))]
+    ClanFounded {
+        user37: u64,
+        founded: rs_db::ClanFounded,
+        clan: Option<Box<rs_db::ClanRecord>>,
+    },
+    /// Rev-647: what a [`DbRequest::ClanEdit`] or [`DbRequest::ClanJoin`] of
+    /// the player came to.
+    #[cfg(all(since_647, before_742))]
+    ClanEdited {
+        user37: u64,
+        edited: Box<rs_db::ClanEdited>,
     },
     DbReady,
     DbDisconnected,
@@ -525,7 +576,13 @@ fn handle_offline(req: DbRequest, response_tx: &UnboundedSender<DbResponse>) {
         }
         // Nothing to tell: the client keeps no clan until the database is back.
         #[cfg(all(since_647, before_742))]
-        DbRequest::LoadClan { .. } => return,
+        DbRequest::LoadClan { .. }
+        | DbRequest::ClanEdit { .. }
+        | DbRequest::ClanJoin { .. }
+        | DbRequest::ClanNameCheck { .. }
+        | DbRequest::ClanFound { .. } => {
+            return;
+        }
         #[cfg(since_647)]
         DbRequest::MoreSuggestions { user37 } => {
             let _ = response_tx.send(DbResponse::MoreSuggestions {
@@ -1214,6 +1271,46 @@ async fn run_requests(
                         traded
                     );
                 }
+            }
+            #[cfg(all(since_647, before_742))]
+            DbRequest::ClanEdit { user37, edit } => {
+                let edited = Box::new(db.clan_edit(user37, &edit).await?);
+                let _ = response_tx.send(DbResponse::ClanEdited { user37, edited });
+            }
+            #[cfg(all(since_647, before_742))]
+            DbRequest::ClanNameCheck { user37, name } => {
+                let taken = db.clan_name_taken(&name).await?;
+                let _ = response_tx.send(DbResponse::ClanNameChecked {
+                    user37,
+                    name,
+                    taken,
+                });
+            }
+            #[cfg(all(since_647, before_742))]
+            DbRequest::ClanFound {
+                user37,
+                name,
+                founders,
+            } => {
+                let founded = db.found_clan_with(user37, &name, &founders).await?;
+                let clan = match founded {
+                    rs_db::ClanFounded::Founded(id) => db.clan_by_id(id).await?.map(Box::new),
+                    _ => None,
+                };
+                let _ = response_tx.send(DbResponse::ClanFounded {
+                    user37,
+                    founded,
+                    clan,
+                });
+            }
+            #[cfg(all(since_647, before_742))]
+            DbRequest::ClanJoin {
+                user37,
+                clan,
+                inviter,
+            } => {
+                let edited = Box::new(db.clan_join(clan, inviter, user37).await?);
+                let _ = response_tx.send(DbResponse::ClanEdited { user37, edited });
             }
             #[cfg(since_647)]
             DbRequest::MoreSuggestions { user37 } => {

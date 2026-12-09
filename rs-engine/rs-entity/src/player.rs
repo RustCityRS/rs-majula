@@ -176,6 +176,8 @@ pub struct Player {
     #[cfg(all(since_647, before_742))]
     pub pending_subs: Vec<(u16, i32)>,
     pub request_modal_close: bool,
+    #[cfg(since_647)]
+    pub client_closed: Option<(u32, Vec<u16>)>,
     pub chat_filters: u8,
     pub logout_requested: bool,
     pub logout_idle_requested: bool,
@@ -347,6 +349,8 @@ impl Player {
             #[cfg(all(since_647, before_742))]
             pending_subs: Vec::new(),
             request_modal_close: false,
+            #[cfg(since_647)]
+            client_closed: None,
             chat_filters: 0,
             logout_requested: false,
             logout_idle_requested: false,

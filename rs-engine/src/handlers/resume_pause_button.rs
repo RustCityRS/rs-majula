@@ -39,6 +39,13 @@ impl ClientGameHandler for ResumePauseButton {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         active.watch_op(Op::Other);
         active.watch_note("Click here to continue");
+        // The "Accept" of a clan invitation has no script behind it.
+        #[cfg(all(since_647, before_742))]
+        if crate::clan_settings::pause_button(active, self.com)
+            || crate::clan_founding::pause_button(active, self.com)
+        {
+            return Ok(());
+        }
         #[cfg(before_530)]
         {
             active.player.last_com = Some(self.com.into());

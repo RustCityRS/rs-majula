@@ -137,6 +137,10 @@ pub struct Engine {
     pub client_pathfinder: bool,
     pub(crate) input_paths: InputPaths,
     pub staff_isolation: bool,
+    /// Playing sessions (distinct accounts) one address may hold across all
+    /// nodes; [`MAX_PLAYING_PER_IP`](crate::MAX_PLAYING_PER_IP) unless the
+    /// server was started with `--max-playing-per-ip`.
+    pub max_playing_per_ip: u8,
     #[cfg(since_530)]
     pub(crate) site_origin: Option<String>,
     pub player_list: PlayerList,
@@ -344,6 +348,7 @@ impl Engine {
             client_pathfinder,
             input_paths: InputPaths::default(),
             staff_isolation: !cfg!(debug_assertions),
+            max_playing_per_ip: crate::MAX_PLAYING_PER_IP,
             #[cfg(since_530)]
             site_origin: None,
             player_list: PlayerList::new(),
