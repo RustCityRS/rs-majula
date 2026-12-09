@@ -1,0 +1,83 @@
+// The Wise Old Man's house in Draynor (cache 786: wom_multi, a multinpc on %swansong, shown as
+// wise_old_man below 210). Built for 2011's tasks "Klept-Old-Man-ia" (89: "Ask the Wise Old Man to
+// check your bank for unnecessary quest-related items.", struct_1245) and "Eye on the Prize" (90:
+// "Discover what the Wise Old Man is watching through his telescope.", struct_1246).
+//
+// SOURCES AND BRACKET.
+// - The per-item bank-check lines are wiki.runescape.tylertelis.com "Wise Old Man" revid 561630
+//   (the last revision before 2011-05-23, "Bank Checking": rat's tail, beads (any kind), research
+//   package, Blurite sword, his books). The 2011 wiki has no transcript page, so the menu and
+//   the lines around the check are bracketed from the Wayback capture of "Transcript:Wise Old
+//   Man" of 2016-05-20 (web.archive.org/web/20160520072919/runescape.wikia.com/wiki/Transcript:Wise_Old_Man,
+//   revision 16604973): there the check is a junk interface (later than May 2011: the 2011 wiki
+//   revision still has per-item lines), but the option text "Could you check my bank for junk,
+//   please?" / "...inventory..." and his "Certainly, but I should warn you that I don't know about
+//   all items." are the 2016 wording, kept as the closest dated text. 2016 has a top "check my
+//   things" menu with more topics (examine, ask a question, tasks) that are not 2011 content built
+//   here; the two leaf options are offered straight after the greeting.
+// - "Greetings, <name>." is the 2016 transcript's first line; the "no junk" line is Void's
+//   (rev 634 WiseOldMan.kt), unconfirmed.
+// - The wiki lists "unknown" items it had no message for (ashes, brass necklace, tile, plank, ...);
+//   those are left out, not guessed. Whether the task completes with nothing found is unsourced:
+//   it completes once he has checked the bank.
+// - The telescope (wise_old_man_telescope, op1 Observe, level 1 of l48_50.jm2 at 17,51) shows
+//   interface 386 (wom_telescope, a model view). wiki revid 561630: "A player looking through
+//   Dionysius's telescope" with the Wizards' Tower; what the view says beyond that is not sourced.
+
+[opnpc1,wom_multi]
+~wom_chat("<p,happy>Greetings, <displayname>.");
+@wom_junk_menu;
+
+[proc,wom_chat](string $string)
+facesquare(npc_coord);
+if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) {
+    npc_setmode(playerfaceclose);
+}
+~chatnpc_specific("Wise Old Man", wise_old_man, $string);
+
+[label,wom_junk_menu]
+def_int $option = ~p_choice2("Could you check my bank for junk, please?", 1, "Could you check my inventory for junk, please?", 2);
+if ($option = 1) {
+    ~chatplayer("<p,happy>Could you check my bank for junk, please?");
+    ~wom_chat("<p,neutral>Certainly, but I should warn you that I don't know about all items.");
+    ~wom_check(bank, "bank");
+    // Task 89: Have the Wise Old Man check your bank.
+    ~task_lumbridge_complete(89);
+} else {
+    ~chatplayer("<p,happy>Could you check my inventory for junk, please?");
+    ~wom_chat("<p,neutral>Certainly, but I should warn you that I don't know about all items.");
+    ~wom_check(inv, "inventory");
+}
+
+// One line per kind of item found, in the wiki's order.
+[proc,wom_check](inv $inv, string $where)
+def_int $found = 0;
+if (inv_total($inv, rats_tail) > 0) {
+    $found = 1;
+    ~wom_chat("<p,neutral>You actually stored something from a rat's bottom in your bank? Get rid of it!");
+}
+if (inv_total($inv, red_bead) + inv_total($inv, yellow_bead) + inv_total($inv, black_bead) + inv_total($inv, white_bead) > 0) {
+    $found = 1;
+    ~wom_chat("<p,neutral>Now that Wizard Mizgog's got his beads back, you don't need to store more of those beads in your bank unless you're planning to go to a member's world and use them for hunting imps.");
+}
+if (inv_total($inv, research_package) > 0) {
+    $found = 1;
+    ~wom_chat("<p,neutral>Sedridor's research into the mysteries of the runes is very interesting, but you don't need it.");
+}
+if (inv_total($inv, faladian_sword) > 0) {
+    $found = 1;
+    ~wom_chat("<p,neutral>You don't really need a copy of Sir Vyvin's sword, although it is a fairly nice weapon.");
+}
+if (inv_total($inv, wom_book_1) + inv_total($inv, wom_book_2) > 0) {
+    $found = 1;
+    ~wom_chat("<p,shock>Eh? What's this? That's my book! What's it doing in your bank?");
+}
+if ($found = 0) {
+    // Void's, unconfirmed
+    ~wom_chat("<p,neutral>There doesn't seem to be any junk in your <$where> at all.");
+}
+
+[oploc1,wise_old_man_telescope]
+// Task 90: Discover what the Wise Old Man is watching through his telescope.
+if_openmain(wom_telescope);
+~task_lumbridge_complete(90);
