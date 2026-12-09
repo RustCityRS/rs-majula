@@ -13,6 +13,8 @@ switch_obj (last_useitem)
     case uncut_sapphire, uncut_emerald, uncut_ruby, uncut_diamond, uncut_dragonstone, uncut_opal, uncut_jade, uncut_red_topaz : @crafting_gem(last_useitem);
     case opal, smalloysterpearls, bigoysterpearls : @make_bolt_tips(last_useitem);
     case wolf_bones : @make_wolf_bone_tips;
+    // Gunnar's Ground: the ring used on the chisel (romcom_engrave.rs2).
+    case romcom_quest_ring : ~romcom_engrave_wrong_way;
     // case bone_beads : @craft_ivorybeads;
     case default :
         if(oc_category(last_useitem) = category_3) @craft_snelm(last_useitem);
