@@ -695,6 +695,21 @@ fn imps_and_demons_drop_2011_s_ashes() {
             ("greater_demon_4699", "accursed_ashes"),
             ("greater_demon_4700", "accursed_ashes"),
             ("greater_demon_4701", "accursed_ashes"),
+            // "Infernal ashes" rev 537900: "a 100% drop from black demons, abyssal demons,
+            // tormented demons, nechryaels, and most demon bosses"; its list names Chronozon and
+            // the Underground Pass's Doomion, Holthion and Othanian (the cache's Othainian), and
+            // Chronozon's page (2011) "always drops" them. Only these have 2011 stats here; the
+            // bare 1-life-point configs (abyssal demons, nechryaels and the rest) get none yet.
+            ("black_demon", "infernal_ashes"),
+            ("black_demon_4702", "infernal_ashes"),
+            ("black_demon_4703", "infernal_ashes"),
+            ("black_demon_4704", "infernal_ashes"),
+            ("black_demon_4705", "infernal_ashes"),
+            ("grandtree_blackdemon", "infernal_ashes"),
+            ("chronozon", "infernal_ashes"),
+            ("doomion", "infernal_ashes"),
+            ("holthion", "infernal_ashes"),
+            ("othainian", "infernal_ashes"),
         ];
         let mut wrong = Vec::new();
         for (npc, ashes) in cases {
@@ -720,13 +735,18 @@ fn imps_and_demons_drop_2011_s_ashes() {
 }
 
 /// Scattering 2011's ashes (Scatter, the backpack's first op) gives the Prayer xp each page gives:
-/// impious 4, accursed 12.5 (in tenths here). No source gives a message, so none is checked.
+/// impious 4, accursed 12.5, infernal 62.5 ("Infernal ashes" rev 537900) (in tenths here). No
+/// source gives a message, so none is checked.
 #[cfg(since_647)]
 #[test]
-fn scattering_impious_and_accursed_ashes_gives_prayer_xp() {
+fn scattering_2011s_ashes_gives_prayer_xp() {
     runner::on_loaded_engine(|engine| {
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-        for (ashes, xp) in [("impious_ashes", 40), ("accursed_ashes", 125)] {
+        for (ashes, xp) in [
+            ("impious_ashes", 40),
+            ("accursed_ashes", 125),
+            ("infernal_ashes", 625),
+        ] {
             let obj = engine.cache.objs.get_by_debugname(ashes).unwrap().id;
             engine.harness_reset();
             let mut client = engine.harness_login_returning("scatterer").expect("login");

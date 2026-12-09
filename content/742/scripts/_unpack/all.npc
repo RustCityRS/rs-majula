@@ -3327,7 +3327,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 category=black_demon
 huntmode=cowardly
 huntrange=3
@@ -22739,7 +22739,7 @@ param=demonbane_vulnerable,yes
 param=attack_sound,black_demon_attack
 param=defend_sound,black_demon_hit
 param=death_sound,demon_death
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 param=combat_xp_multiplier,25
 huntmode=cowardly
 huntrange=3
@@ -23060,7 +23060,7 @@ param=demonbane_vulnerable,yes
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 category=black_demon
 timer=20
 
@@ -33425,7 +33425,7 @@ param=attack_sound,black_demon_attack
 param=defend_sound,black_demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 huntrange=3
 huntmode=cowardly
 
@@ -33462,7 +33462,7 @@ param=attack_sound,black_demon_attack
 param=defend_sound,black_demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 huntrange=3
 huntmode=cowardly
 
@@ -33499,7 +33499,7 @@ param=attack_sound,black_demon_attack
 param=defend_sound,black_demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 huntrange=3
 huntmode=cowardly
 
@@ -58712,6 +58712,15 @@ head2=model_38097
 unknown119=3
 cursor1=cursor_talkto
 desc=He sells ranged equipment.
+// 2011's: Brian runs Brian's Archery Supplies in Rimmington (wiki rev 523250, 2011-04-17; members No),
+// cache 786's salesman_ranging. The wiki's prices are the items' values (sell 1000). No source found
+// for what he pays, his delta or the window title: Lowe's 550 and 10, and the wiki's shop name.
+category=shop_keeper
+param=owned_shop,salesman_ranging
+param=shop_sell_multiplier,1000
+param=shop_buy_multiplier,550
+param=shop_delta,10
+param=shop_title,Brian's Archery Supplies
 
 // 1861
 [aide_tutor_ranging]
@@ -125603,7 +125612,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 category=black_demon
 huntmode=cowardly
 huntrange=3
@@ -125651,7 +125660,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 category=black_demon
 huntmode=cowardly
 huntrange=3
@@ -125699,7 +125708,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 category=black_demon
 huntmode=cowardly
 huntrange=3
@@ -125747,7 +125756,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 category=black_demon
 huntmode=cowardly
 huntrange=3
@@ -212537,6 +212546,15 @@ unknown119=1
 cursor1=cursor_talkto
 desc=A product of a consumerist society.
 wanderrange=0
+// 2011's: Hank keeps Hank's Fishing Shop (wiki rev 536539, 2011-04-10), cache 786's fishingshop_lum.
+// It buys at 60%: the wiki's Buy column (fishing rod 3 of 5, feather 3 of 6, bait 1 of 3) fits 600 to
+// 666. No source found for the delta (Gerrant's, 10) or the window title (the wiki's shop name).
+category=shop_keeper
+param=owned_shop,fishingshop_lum
+param=shop_sell_multiplier,1000
+param=shop_buy_multiplier,600
+param=shop_delta,10
+param=shop_title,Hank's Fishing Shop
 
 // 8865
 [elf_squad__light___yellow]
@@ -272605,7 +272623,6 @@ head1=model_58691
 unknown119=3
 cursor1=cursor_talkto
 desc=An old sea dog.
-category=sailor
 
 // 11701
 [vkq2_seaman_lorris_sick]
@@ -272634,7 +272651,6 @@ head1=model_58688
 unknown119=3
 cursor1=cursor_talkto
 desc=A young sailor.
-category=sailor
 
 // 11702
 [vkq2_seaman_thresnor_sick]
@@ -272663,7 +272679,6 @@ head1=model_58688
 unknown119=3
 cursor1=cursor_talkto
 desc=A young sailor.
-category=sailor
 
 // 11703
 [captain_tobias_11703]
@@ -272693,6 +272708,9 @@ head2=model_39227
 head3=model_39481
 unknown119=3
 cursor1=cursor_talkto
+// The sailors the map spawns at Port Sarim (n47_50) take the player to Karamja, as 289's did;
+// 289's category had been put on the sick 11700-11702, which no map spawns.
+category=sailor
 
 // 11704
 [seaman_lorris_11704]
@@ -272722,6 +272740,7 @@ head2=model_39481
 head3=model_39223
 unknown119=3
 cursor1=cursor_talkto
+category=sailor
 
 // 11705
 [seaman_thresnor_11705]
@@ -272751,6 +272770,7 @@ head2=model_39481
 head3=model_39223
 unknown119=3
 cursor1=cursor_talkto
+category=sailor
 
 // 11706
 [rustyanchor_blahman]

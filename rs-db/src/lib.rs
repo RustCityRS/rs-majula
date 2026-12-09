@@ -75,7 +75,11 @@ mod world;
 
 pub use account::{Account, AccountDeleted, AccountLogin};
 pub use appeal::{AppealFiled, AppealLogin, AppealRecord, NewAppeal};
-pub use clan::{ClanFounded, ClanMember, ClanRecord, ClanVar, RANK_OWNER};
+pub use clan::{
+    ASSIGNABLE_RANKS, ClanEdit, ClanEdited, ClanFounded, ClanMember, ClanRecord, ClanSetting,
+    ClanVar, MAX_CLAN_MEMBERS, RANK_ADMIN, RANK_DEPUTY_OWNER, RANK_OWNER, may_edit_clanmate,
+    may_recruit,
+};
 pub use device::{DeviceCheck, software_graphics};
 pub use economy::{
     GraphAccount, ItemHolder, ItemSource, ItemTotal, TopReceiver, TraceStep, TradeEdge, TradeGraph,
@@ -102,9 +106,9 @@ pub use name::{NameError, PlayerName, validate_name};
 pub use news::{NewsAdminPost, NewsCategory, NewsPost, NewsSummary};
 pub use password::{
     MAX_PASSWORD_CHARS, MIN_PASSWORD_CHARS, PasswordError, Passwords, check_new_password,
-    is_password_char, is_typeable_password,
+    funorb_form, funorb_form_text, is_password_char, is_typeable_password,
 };
-pub use player::{Credentials, NewPlayer, Sanctions, millis};
+pub use player::{Credentials, FunorbAccount, NewPlayer, Sanctions, millis};
 pub use recovery::{CODE_ALPHABET, RESET_LOCKED, ResetCode, code_from_bits};
 pub use recovery_questions::{
     PENDING_DAYS, QUESTIONS, RecoveryQuestionsSet, RecoveryQuestionsState,

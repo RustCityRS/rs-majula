@@ -7,6 +7,7 @@ use rs_db::{
     ReplayReport, ReplayStore, Sanctions, SavePoint, SaveResult, ScriptErrorLog, SessionLog,
     TimelineCursor, Turns, WealthEvent, WorldEndpoint, WorldStatus, log_type, refusal, transfer,
 };
+use rs_db::{ClanEdit, ClanSetting};
 use rs_util::base37::to_userhash;
 use sqlx::postgres::PgPoolOptions;
 use sqlx::{PgPool, query};
@@ -3934,11 +3935,15 @@ async fn items_passed_between_linked_accounts_are_found(pool: PgPool) {
         .await
         .unwrap();
     assert!(taker.iter().all(|r| r.to == "Taker"), "{taker:?}");
-    let main = found
+    // A run just after UTC midnight splits Main's hand-offs over two days.
+    let mut main: Vec<_> = found
         .iter()
-        .find(|r| r.from == "Main" && r.items.len() == 2)
-        .unwrap();
-    assert_eq!(main.items, ["rune_platebody", "rune_scimitar"]);
+        .filter(|r| r.from == "Main")
+        .flat_map(|r| r.items.iter().cloned())
+        .collect();
+    main.sort();
+    main.dedup();
+    assert_eq!(main, ["rune_platebody", "rune_scimitar"]);
 }
 
 #[sqlx::test]
@@ -4370,6 +4375,59 @@ async fn lobby_and_world_share_an_atomic_address_limit(pool: PgPool) {
     }
 }
 
+/// A raised address limit (a test server's bots behind one address): three
+/// accounts from one address may play, the fourth is refused, and one leaving
+/// lets it in.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn a_raised_address_limit_admits_that_many_players(pool: PgPool) {
+    let db = Db::from_pool(pool);
+    let names = ["Bot one", "Bot two", "Bot three", "Bot four"];
+    for (hash, name) in (60..).zip(names) {
+        db.create_player(&NewPlayer {
+            display_name: name,
+            ..player(hash)
+        })
+        .await
+        .unwrap();
+    }
+    db.report_world_status(10, 0, false).await.unwrap();
+    let admission = LoginAdmission {
+        ip: "203.0.113.7".parse().unwrap(),
+        max_per_ip: 3,
+        allow_direct: true,
+        visit: None,
+        lobby_instance: None,
+    };
+    for hash in 60..63 {
+        assert_eq!(
+            db.claim_login(hash, 10, 60, Some(admission)).await.unwrap(),
+            claimed(None),
+            "player {hash} plays"
+        );
+    }
+    assert_eq!(
+        db.claim_login(63, 10, 60, Some(admission)).await.unwrap(),
+        Claim::IpLimit
+    );
+    let other = LoginAdmission {
+        ip: "198.51.100.1".parse().unwrap(),
+        ..admission
+    };
+    assert_eq!(
+        db.claim_login(63, 10, 60, Some(other)).await.unwrap(),
+        claimed(None),
+        "another address keeps its own count"
+    );
+    assert!(db.release_session(63, 10).await.unwrap());
+    assert!(db.release_session(60, 10).await.unwrap());
+    assert_eq!(
+        db.claim_login(63, 10, 60, Some(admission)).await.unwrap(),
+        claimed(None),
+        "a player leaving frees a place"
+    );
+}
+
 #[sqlx::test]
 #[ignore = "needs DATABASE_URL"]
 async fn chat_filters_live_on_the_account(pool: PgPool) {
@@ -4544,6 +4602,292 @@ async fn a_registration_cannot_show_another_players_name(pool: PgPool) {
         })
         .await
         .unwrap()
+    );
+}
+
+/// The rules of Clan Settings (2011 wiki: Clan Settings rev 525637, Clan Chat
+/// rev 525625, Clan Camp rev 525622): admins and above change the settings and
+/// the clanmates they outrank, recruiters bring in Recruits, and an owner who
+/// leaves or demotes themselves hands the clan to its deputy.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn clan_members_change_their_clan_by_the_rules(pool: PgPool) {
+    let db = Db::from_pool(pool.clone());
+    for hash in [71, 72, 73, 74, 75, 76] {
+        db.create_player(&player(hash)).await.unwrap();
+    }
+    let ClanFounded::Founded(clan) = db.found_clan(71, "The Spoons").await.unwrap() else {
+        panic!("founded");
+    };
+    // 72 an admin, 73 a recruiter, 74 a recruit, 76 a general.
+    assert!(db.add_clan_member(clan, 72, 100).await.unwrap());
+    assert!(db.add_clan_member(clan, 73, 0).await.unwrap());
+    assert!(db.add_clan_member(clan, 74, 0).await.unwrap());
+    assert!(db.add_clan_member(clan, 76, 5).await.unwrap());
+    sqlx::query("UPDATE clan_members SET recruiter = true WHERE player_id = (SELECT id FROM players WHERE name_hash = 73)")
+        .execute(&pool)
+        .await
+        .unwrap();
+    let rank_of = |record: &rs_db::ClanRecord, hash: u64| {
+        record
+            .members
+            .iter()
+            .find(|m| m.name_hash == hash)
+            .map(|m| m.rank)
+    };
+
+    // Below admin, nothing about the clan changes; outside it, nothing at all.
+    let talk = ClanEdit::Setting(ClanSetting::RankTalk(3));
+    assert!(!db.clan_edit(76, &talk).await.unwrap().applied);
+    let outsider = db.clan_edit(75, &talk).await.unwrap();
+    assert!(!outsider.applied && outsider.clan.is_none());
+
+    // An admin sets the settings, which the table's variables hold as the
+    // client's scripts read them: the general settings variable (3) packs
+    // recruiting (bit 0), clan time (bit 1) and the home world (bits 2-9).
+    for setting in [
+        ClanSetting::RankTalk(3),
+        ClanSetting::RankKick(100),
+        ClanSetting::AllowGuests(true),
+        ClanSetting::TimeOffset(-90),
+        ClanSetting::Recruiting(true),
+        ClanSetting::ClanTime(true),
+        ClanSetting::HomeWorld(25),
+    ] {
+        let done = db.clan_edit(72, &ClanEdit::Setting(setting)).await.unwrap();
+        assert!(done.applied, "{setting:?}");
+    }
+    let record = db.clan_of(72).await.unwrap().unwrap();
+    assert_eq!((record.rank_talk, record.rank_kick), (3, 100));
+    assert!(record.allow_guests);
+    assert_eq!(
+        record.vars,
+        [(0, ClanVar::Int(-90)), (3, ClanVar::Int(1 | 2 | 25 << 2))]
+    );
+    let off = db
+        .clan_edit(72, &ClanEdit::Setting(ClanSetting::Recruiting(false)))
+        .await
+        .unwrap();
+    assert!(off.applied);
+    assert_eq!(
+        off.clan.unwrap().vars[1],
+        (3, ClanVar::Int(2 | 25 << 2)),
+        "only its own bit"
+    );
+    // Values the lists don't offer.
+    for setting in [
+        ClanSetting::RankKick(-1),
+        ClanSetting::RankTalk(50),
+        ClanSetting::TimeOffset(45),
+    ] {
+        assert!(
+            !db.clan_edit(72, &ClanEdit::Setting(setting))
+                .await
+                .unwrap()
+                .applied
+        );
+    }
+
+    // Clanmates: an admin changes a lower rank, to any rank the list offers.
+    let member = |target: u64, rank: i16| ClanEdit::Member {
+        target,
+        rank,
+        job: "Elder".into(),
+        recruiter: true,
+        rcw_leader: true,
+    };
+    let done = db.clan_edit(72, &member(74, 3)).await.unwrap();
+    assert!(done.applied);
+    let record = done.clan.unwrap();
+    let changed = record.members.iter().find(|m| m.name_hash == 74).unwrap();
+    assert_eq!(
+        (
+            changed.rank,
+            changed.job.as_str(),
+            changed.recruiter,
+            changed.rcw_leader
+        ),
+        (3, "Elder", true, true)
+    );
+    assert!(
+        !db.clan_edit(72, &member(73, -1)).await.unwrap().applied,
+        "no such rank"
+    );
+    assert!(
+        !db.clan_edit(72, &member(73, 50)).await.unwrap().applied,
+        "no such rank"
+    );
+    assert!(
+        !db.clan_edit(72, &member(73, 126)).await.unwrap().applied,
+        "never an owner"
+    );
+    // No source limits an admin to ranks below their own: Admin and Deputy
+    // Owner are on the list the client offers.
+    let done = db.clan_edit(72, &member(73, 125)).await.unwrap();
+    assert_eq!(rank_of(&done.clan.unwrap(), 73), Some(125));
+    assert!(
+        !db.clan_edit(72, &member(73, 0)).await.unwrap().applied,
+        "an admin cannot change a deputy owner"
+    );
+    assert!(
+        !db.clan_edit(72, &member(71, 5)).await.unwrap().applied,
+        "the owner"
+    );
+    assert!(
+        !db.clan_edit(76, &member(74, 0)).await.unwrap().applied,
+        "a general is no admin"
+    );
+    assert!(
+        !db.clan_edit(72, &member(75, 0)).await.unwrap().applied,
+        "not in the clan"
+    );
+    // The owner changes any rank on the list.
+    let done = db.clan_edit(71, &member(73, 100)).await.unwrap();
+    assert_eq!(rank_of(&done.clan.unwrap(), 73), Some(100));
+    let done = db.clan_edit(71, &member(73, 125)).await.unwrap();
+    assert_eq!(rank_of(&done.clan.unwrap(), 73), Some(125));
+
+    // Kick: an admin takes out a general, not the owner, not themselves.
+    assert!(
+        !db.clan_edit(72, &ClanEdit::Remove { target: 71 })
+            .await
+            .unwrap()
+            .applied
+    );
+    assert!(
+        !db.clan_edit(72, &ClanEdit::Remove { target: 72 })
+            .await
+            .unwrap()
+            .applied
+    );
+    assert!(
+        !db.clan_edit(76, &ClanEdit::Remove { target: 74 })
+            .await
+            .unwrap()
+            .applied
+    );
+    let done = db
+        .clan_edit(72, &ClanEdit::Remove { target: 76 })
+        .await
+        .unwrap();
+    assert!(done.applied);
+    assert_eq!(done.departed, [76]);
+    assert_eq!(db.clan_of(76).await.unwrap(), None);
+
+    // Invitations: the invitee joins at Recruit, once, on the word of a
+    // clanmate who may recruit (here 74, marked a recruiter above).
+    for hash in [77, 78] {
+        db.create_player(&player(hash)).await.unwrap();
+    }
+    let joined = db.clan_join(clan, 74, 75).await.unwrap();
+    assert!(joined.applied);
+    assert_eq!(rank_of(&joined.clan.unwrap(), 75), Some(0));
+    assert!(
+        !db.clan_join(clan, 74, 75).await.unwrap().applied,
+        "one clan each"
+    );
+    // A Recruit who is no recruiter cannot bring anyone in, nor can an outsider.
+    assert!(db.add_clan_member(clan, 77, 0).await.unwrap());
+    assert!(!db.clan_join(clan, 77, 78).await.unwrap().applied);
+    assert!(!db.clan_join(clan, 76, 78).await.unwrap().applied);
+    assert_eq!(db.clan_of(78).await.unwrap(), None);
+
+    // The owner leaves: the deputy owner (73) is promoted. The new owner has no
+    // deputy, and no source says what happens then: nothing is done.
+    let left = db.clan_edit(71, &ClanEdit::Leave).await.unwrap();
+    assert!(left.applied);
+    assert_eq!(left.departed, [71]);
+    let record = left.clan.unwrap();
+    assert_eq!(rank_of(&record, 73), Some(126));
+    assert_eq!(rank_of(&record, 71), None);
+    assert_eq!(db.clan_of(71).await.unwrap(), None);
+    assert!(!db.clan_edit(73, &ClanEdit::Leave).await.unwrap().applied);
+    assert!(
+        !db.clan_edit(73, &member(73, 100)).await.unwrap().applied,
+        "no deputy owner to hand the clan to"
+    );
+    // The owner demotes themselves to Admin or below ("Changing Clan Owner",
+    // Clan Chat rev 525625): the deputy owner (74) becomes the owner.
+    assert!(db.clan_edit(73, &member(74, 125)).await.unwrap().applied);
+    assert!(
+        !db.clan_edit(73, &member(73, 125)).await.unwrap().applied,
+        "no source for a demotion to Deputy Owner"
+    );
+    let done = db.clan_edit(73, &member(73, 100)).await.unwrap();
+    assert!(done.applied);
+    let record = done.clan.unwrap();
+    assert_eq!(rank_of(&record, 74), Some(126));
+    assert_eq!(rank_of(&record, 73), Some(100));
+    // Anyone else leaves.
+    let left = db.clan_edit(73, &ClanEdit::Leave).await.unwrap();
+    assert!(left.applied);
+    assert_eq!(db.clan_of(73).await.unwrap(), None);
+}
+
+/// Founding a clan from a full charter: the owner and four co-founders join in
+/// one go, the co-founders as Recruits, and a refused founding leaves nothing.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn a_clan_is_founded_with_its_four_co_founders(pool: PgPool) {
+    let db = Db::from_pool(pool.clone());
+    for hash in [81, 82, 83, 84, 85, 86, 87] {
+        db.create_player(&player(hash)).await.unwrap();
+    }
+    assert!(!db.clan_name_taken("Spoons").await.unwrap());
+    // One of the co-founders is in a clan already: nothing is founded.
+    let ClanFounded::Founded(other) = db.found_clan(86, "Forks").await.unwrap() else {
+        panic!("founded");
+    };
+    assert!(db.clan_name_taken("forks").await.unwrap());
+    assert_eq!(
+        db.found_clan_with(81, "Spoons", &[82, 83, 84, 86])
+            .await
+            .unwrap(),
+        ClanFounded::AlreadyInClan
+    );
+    assert_eq!(db.clan_of(81).await.unwrap(), None);
+    assert!(!db.clan_name_taken("Spoons").await.unwrap());
+    // A taken name, whatever its case.
+    assert_eq!(
+        db.found_clan_with(81, "FORKS", &[82, 83, 84, 85])
+            .await
+            .unwrap(),
+        ClanFounded::NameTaken
+    );
+    assert_eq!(db.clan_of(82).await.unwrap(), None);
+    // Not registered, and the same player twice.
+    assert_eq!(
+        db.found_clan_with(81, "Spoons", &[82, 83, 84, 99])
+            .await
+            .unwrap(),
+        ClanFounded::Unregistered
+    );
+    assert_eq!(
+        db.found_clan_with(81, "Spoons", &[82, 83, 84, 82])
+            .await
+            .unwrap(),
+        ClanFounded::AlreadyInClan
+    );
+
+    let ClanFounded::Founded(clan) = db
+        .found_clan_with(81, "Spoons", &[82, 83, 84, 85])
+        .await
+        .unwrap()
+    else {
+        panic!("founded");
+    };
+    assert_ne!(clan, other);
+    let record = db.clan_of(83).await.unwrap().expect("in the clan");
+    assert_eq!(record.name, "Spoons");
+    let members: Vec<(u64, i16)> = record
+        .members
+        .iter()
+        .map(|m| (m.name_hash, m.rank))
+        .collect();
+    assert_eq!(
+        members,
+        [(81, 126), (82, 0), (83, 0), (84, 0), (85, 0)],
+        "the owner, then the co-founders as Recruits, as they signed"
     );
 }
 
