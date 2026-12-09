@@ -2554,9 +2554,9 @@ fn molly(engine: &Engine) -> (u16, u32) {
 }
 
 /// The suspects (npcs 3852-3871) in the pen: `(type, local x, local z)`. They
-/// are held where they stand (a wander range of 0 walks an npc back to its
-/// spawn tile, so that becomes the tile it is on), so the claw can be brought
-/// over one.
+/// are held where they stand (their route cleared, and a wander range of 0
+/// walks an npc back to its spawn tile, so that becomes the tile it is on), so
+/// the claw can be brought over one.
 #[cfg(rev = "647")]
 fn suspects(
     engine: &mut Engine,
@@ -2568,12 +2568,12 @@ fn suspects(
             if (3852..=3871).contains(&active.npc.base_type.raw()) {
                 active.npc.wander_range = 0;
                 active.npc.spawn_coord = active.npc.pathing.coord;
+                // A route still queued would carry it on past its new spawn
+                // tile, and a wander range of 0 then walks it back there.
+                active.npc.pathing.clear_waypoints();
             }
         }
     };
-    // Twice: a step already queued is taken first.
-    hold(engine);
-    ticks(engine, client, 8);
     hold(engine);
     ticks(engine, client, 2);
     engine
