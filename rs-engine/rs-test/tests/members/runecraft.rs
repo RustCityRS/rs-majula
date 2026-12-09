@@ -15,8 +15,15 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_test::names::BACKPACK;
+#[cfg(since_647)]
+use rs_test::names::com;
 use rs_test::runner;
 use rs_ver::TypeId;
+use std::sync::Mutex;
+
+/// Every engine in this binary shares rs-pathfinder's process-static
+/// collision map: the cases take turns.
+static TURN: Mutex<()> = Mutex::new(());
 
 const RUNECRAFT: usize = 20;
 
@@ -103,6 +110,7 @@ fn oploc1(client: &mut HarnessClient, (loc, x, z): (u16, u16, u16)) {
 
 #[test]
 fn runecrafting_at_2011s_air_temple() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let talisman = obj(engine, "air_talisman");
         let essence = obj(engine, "blankrune");
@@ -170,6 +178,7 @@ fn runecrafting_at_2011s_air_temple() {
 #[cfg(since_647)]
 #[test]
 fn the_essence_mine_portals_are_2011s_npcs() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let portal = engine
             .cache
@@ -219,5 +228,126 @@ fn the_essence_mine_portals_are_2011s_npcs() {
             "never left the mine; at {:?}, the game said {said:?}",
             coord(engine, client.pid)
         );
+    });
+}
+
+/// The varp under the ruins' `rc_no_tally_required_*` bits: bit 0 is the air ruins'.
+#[cfg(since_647)]
+fn air_ruins_bit(engine: &Engine, pid: u16) -> i32 {
+    let varp = engine
+        .cache
+        .varps
+        .get_by_debugname("abyssal_warp")
+        .unwrap()
+        .id;
+    engine
+        .harness_player(pid)
+        .unwrap()
+        .vars
+        .get(varp.g2())
+        .as_int()
+        & 1
+}
+
+/// Ticks until the backpack holds `obj`, collecting what the game says.
+#[cfg(since_647)]
+fn until_held(engine: &mut Engine, client: &mut HarnessClient, obj: TypeId) -> Vec<String> {
+    let inv = inv(engine);
+    let mut said = Vec::new();
+    for _ in 0..20 {
+        engine.cycle();
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+        let player = engine.harness_player(client.pid).unwrap();
+        if player.invs.get(&inv).unwrap().total(obj) > 0 {
+            break;
+        }
+    }
+    said
+}
+
+/// 2011's tiaras. A tiara used on the air altar with an air talisman held becomes an air tiara for
+/// 25 Runecrafting xp (wiki "Air tiara" rev 518408); without the talisman nothing binds. Worn, it
+/// lets the player left-click the air ruins to get in ("Runecrafting altar" rev 551444), and on
+/// 647 shows the ruins' Enter op (the multiloc's `rc_no_tally_required_air`) until it comes off.
+#[cfg(since_647)]
+#[test]
+fn a_tiara_bound_at_the_air_altar_opens_the_air_ruins() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let talisman = obj(engine, "air_talisman");
+        let tiara = obj(engine, "tiara");
+        let air_tiara = obj(engine, "tiara_air");
+        let inv = inv(engine);
+        let (loc, x, z) = AIR_ALTAR;
+
+        // Inside the temple with a tiara and no talisman: nothing binds.
+        let mut client = player_at(engine, "tiarabinder", AIR_INSIDE.0, AIR_INSIDE.1);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.invs.get_mut(&inv).unwrap().set(0, tiara, 1);
+        let xp = player.stats.xp[RUNECRAFT];
+        client.op_loc_t(x, z, TypeId::from_int(loc as i32), BACKPACK, 0, tiara);
+        let said = until_held(engine, &mut client, air_tiara);
+        let player = engine.harness_player(client.pid).unwrap();
+        let backpack = player.invs.get(&inv).unwrap();
+        assert_eq!(backpack.total(air_tiara), 0, "the game said {said:?}");
+        assert_eq!(backpack.total(tiara), 1);
+        assert_eq!(player.stats.xp[RUNECRAFT], xp);
+
+        // With the talisman, the two bind into an air tiara for 25 xp.
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.invs.get_mut(&inv).unwrap().set(1, talisman, 1);
+        client.op_loc_t(x, z, TypeId::from_int(loc as i32), BACKPACK, 0, tiara);
+        let said = until_held(engine, &mut client, air_tiara);
+        let player = engine.harness_player(client.pid).unwrap();
+        let backpack = player.invs.get(&inv).unwrap();
+        assert_eq!(backpack.total(air_tiara), 1, "the game said {said:?}");
+        assert_eq!(backpack.total(tiara) + backpack.total(talisman), 0);
+        assert_eq!(player.stats.xp[RUNECRAFT] - xp, 250, "25 xp");
+        let slot = (0..28u16)
+            .find(|&s| backpack.has_at(s, air_tiara))
+            .expect("the air tiara's slot");
+
+        // Worn, it shows the ruins' Enter op.
+        assert_eq!(air_ruins_bit(engine, client.pid), 0);
+        for _ in 0..4 {
+            engine.cycle();
+        }
+        client.packets();
+        client.if_button(2, BACKPACK, slot, air_tiara);
+        engine.cycle();
+        client.packets();
+        assert_eq!(
+            air_ruins_bit(engine, client.pid),
+            1,
+            "wearing the air tiara"
+        );
+
+        // Out through the portal, then a left-click on the ruins takes the player back in.
+        oploc1(&mut client, AIR_PORTAL);
+        until_moved_to(engine, &mut client, AIR_OUTSIDE);
+        oploc1(&mut client, AIR_RUINS);
+        let said = until_moved_to(engine, &mut client, AIR_INSIDE);
+        assert!(
+            said.iter()
+                .any(|m| m == "You feel a powerful force take hold of you..."),
+            "the game said {said:?}"
+        );
+
+        // Removed, the ruins' Enter op goes.
+        client.if_button(1, com("wornitems:hat"), u16::MAX, TypeId::NULL);
+        engine.cycle();
+        client.packets();
+        assert_eq!(air_ruins_bit(engine, client.pid), 0, "the tiara is off");
+        let backpack = engine
+            .harness_player(client.pid)
+            .unwrap()
+            .invs
+            .get(&inv)
+            .unwrap();
+        assert_eq!(backpack.total(air_tiara), 1);
     });
 }

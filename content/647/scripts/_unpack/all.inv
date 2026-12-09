@@ -2301,6 +2301,7 @@ stock4=amulet_mould,2,100
 stock5=needle,3,100
 stock6=thread,100,5
 stock7=holy_symbol_mould,3,100
+stock8=tiara_mould,10,100
 
 // 147
 [craftingshop2_free]
@@ -2318,6 +2319,7 @@ stock4=amulet_mould,2,100
 stock5=needle,3,100
 stock6=thread,100,5
 stock7=holy_symbol_mould,3,100
+stock8=tiara_mould,10,100
 
 // 148
 [death_generalshop]
@@ -4311,23 +4313,26 @@ scope=shared
 restock=yes
 stackall=yes
 allstock=no
-// 2011's: stock from the wiki's "Hank's Fishing Shop" rev 536539 (2011-04-10), as cache 742
-// stocks it. No source found for the restock rates: Gerrant's for the same items (raw crayfish
-// takes raw shrimps').
+// 2011's: stock (items and base counts) from the wiki's "Hank's Fishing Shop" rev 536539
+// (2011-04-10). Restock rates (third number) from 289's fishing shops, where each item has one
+// rate in every shop: net, rods 100; bait, feathers 1; raw shrimps 300, herring 900, anchovies
+// 1200, trout 1500, pike 1800, salmon 2100; raw sardine 600 (Catherby's, the 289 shop whose base
+// for it is 0 as here). 289 has no crayfish cage or raw crayfish and no dated source gives their
+// rates, so those two carry none (they never restock).
 stock1=net,5,100
 stock2=fishing_rod,10,100
 stock3=fly_fishing_rod,10,100
-stock4=crayfish_cage,10,100
+stock4=crayfish_cage,10,0
 stock5=fishing_bait,1000,1
 stock6=feather,1000,1
 stock7=raw_shrimp,0,300
-stock8=raw_sardine,0,1
+stock8=raw_sardine,0,600
 stock9=raw_herring,0,900
 stock10=raw_anchovies,0,1200
 stock11=raw_trout,0,1500
 stock12=raw_pike,0,1800
 stock13=raw_salmon,0,2100
-stock14=raw_crayfish,0,300
+stock14=raw_crayfish,0,0
 
 // 563
 [evq_inv_bow]

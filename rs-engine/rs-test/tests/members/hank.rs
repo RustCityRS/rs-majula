@@ -152,3 +152,31 @@ fn hank_trades_and_talks_his_way_to_his_shop() {
         assert!(errors.is_empty(), "{errors:?}");
     });
 }
+
+/// Hank's restock rates (ticks per unit): each item's rate in 289's fishing shops (the same
+/// across them: net, rods 100; bait, feathers 1; raw shrimps 300, herring 900, anchovies 1200,
+/// trout 1500, pike 1800, salmon 2100; raw sardine 600 from Catherby's, the one 289 shop whose
+/// base for it is 0 as Hank's). 289 has no crayfish cage or raw crayfish and no dated source
+/// gives theirs: they carry no rate (0, never restocking).
+#[test]
+fn hank_restocks_at_289s_rates_and_leaves_crayfish_unrated() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let shop = engine
+            .cache
+            .invs
+            .get_by_debugname("fishingshop_lum")
+            .expect("fishingshop_lum");
+        let rates: Vec<i32> = shop
+            .stockrate
+            .as_deref()
+            .expect("stock rates")
+            .iter()
+            .map(|&r| r as i32)
+            .collect();
+        assert_eq!(
+            rates,
+            [100, 100, 100, 0, 1, 1, 300, 600, 900, 1200, 1500, 1800, 2100, 0]
+        );
+    });
+}

@@ -261,6 +261,86 @@ fn the_head_chef_and_cooked_meats_take_289s_configs() {
     });
 }
 
+/// Varrock's `range_24284`, the same "Range" as `range_24283` without its `cooking_oven` category: the
+/// Blue Moon Inn's ("Blue Moon Inn" rev 522437: "There is a range ... inside that can be used for
+/// cooking") and the one upstairs at the Varrock Swordshop ("Range" rev 549067: "In the upstairs
+/// apartment section of the Varrock Swordshop"). Level, the range's tile, and a tile inside its
+/// room to stand on: the inn's is a small kitchen by the cellar ladder, behind barrels and walls.
+#[cfg(since_647)]
+type VarrockRange = (u8, u16, u16, (u16, u16), &'static str);
+
+#[cfg(since_647)]
+const VARROCK_RANGES: [VarrockRange; 2] = [
+    (0, 3229, 3402, (3229, 3401), "the Blue Moon Inn"),
+    (
+        1,
+        3202,
+        3401,
+        (3203, 3401),
+        "upstairs at the Varrock Swordshop",
+    ),
+];
+
+/// Three raw shrimps used on each of Varrock's `range_24284`s all cook (or burn), as on any range.
+#[cfg(since_647)]
+#[test]
+fn varrock_s_blue_moon_inn_and_sword_shop_ranges_cook() {
+    runner::on_loaded_engine(|engine| {
+        let raw = obj(engine, "raw_shrimp");
+        let cooked = obj(engine, "shrimp");
+        let burnt = obj(engine, "burntfish1");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let range = engine
+            .cache
+            .locs
+            .get_by_debugname("range_24284")
+            .unwrap()
+            .id;
+        for (level, x, z, (sx, sz), place) in VARROCK_RANGES {
+            engine.harness_reset();
+            let mut client = engine
+                .harness_login_returning("varrockcook")
+                .expect("login");
+            engine.cycle();
+            assert!(
+                !rsmod::is_flagged(sx, sz, level, 0x100 | 0x200000),
+                "{place}: {sx},{sz} is walkable"
+            );
+            engine.harness_telejump(client.pid, sx, level, sz);
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            let backpack = player.invs.get_mut(&inv).unwrap();
+            for slot in 0..3 {
+                backpack.set(slot, raw, 1);
+            }
+            for _ in 0..3 {
+                engine.cycle();
+            }
+            client.packets();
+
+            client.op_loc_t(x, z, range, BACKPACK, 0, raw);
+            let said = ticks(engine, &mut client, 8);
+            let player = engine.harness_player(client.pid).unwrap();
+            assert!(
+                player.is_interface_open(905),
+                "{place}: 2011 asks how many; the game said {said:?}"
+            );
+            client.if_button(1, all(), NONE as u16, TypeId::NULL);
+            ticks(engine, &mut client, 1);
+            client.resume_pausebutton(first_item(), NONE as u16);
+
+            let said = ticks(engine, &mut client, 20);
+            let player = engine.harness_player(client.pid).unwrap();
+            let backpack = player.invs.get(&inv).unwrap();
+            assert_eq!(backpack.total(raw), 0, "{place}: the game said {said:?}");
+            assert_eq!(
+                backpack.total(cooked) + backpack.total(burnt),
+                3,
+                "{place}: the game said {said:?}"
+            );
+        }
+    });
+}
+
 /// 2011's crayfish cook at Cooking 1 for 30 xp, and a crayfish heals 20 life points (2011 wiki,
 /// "Crayfish" rev 526978, 2011-05-01). Its own cooking table says it stops burning at 29, so a
 /// level-29 cook never burns one: one raw crayfish on Lumbridge castle's range comes out cooked.

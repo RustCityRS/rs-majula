@@ -34,3 +34,12 @@ inv_del(inv, black_ball_of_wool, inv_total(inv, black_ball_of_wool));
 ~bank_delete_all(black_ball_of_wool);
 session_log(^log_adventure, "Quest complete: Sheep Shearer");
 ~objbox(magictraining_coins_1000, "Fred gives you some money and teaches you some Crafting techniques.", 250, 0, 0);
+
+// The wool's Destroy (cache 786 iop5): the 2011 wiki's destroy lines (Black
+// wool, rev 522152, 2011-03-27; Black ball of wool, rev 520452, 2011-04-20).
+// The cache gives neither a destroy text of its own, so the box is filled here.
+[opheld5,black_wool]
+~destroyslot_text(last_slot, "You'll have to shear some from another black sheep.");
+
+[opheld5,black_ball_of_wool]
+~destroyslot_text(last_slot, "You'll have to make one from more black wool.");
