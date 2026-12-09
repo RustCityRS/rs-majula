@@ -70,6 +70,7 @@ return($r1);
 // Xenia by the church: lumbcat_xenia_at_entrance shows as xenia_11476 at 0-11 and 55, and as
 // xenia at 60 (cache 786's multinpc), and as nothing while she is down in the catacombs.
 [opnpc1,lumbcat_xenia_at_entrance]
+~bloodpact_turn_to_player;
 if (%lumbcat_quest = ^bloodpact_not_started) {
     ~bloodpact_xenia_start;
 } else if (%lumbcat_quest < ^bloodpact_untied) {
@@ -112,11 +113,16 @@ while (true) {
             ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>There are three of them, and I'm not as young as I was the last time I was here. I don't want to go down there without backup.");
             $helped = true;
         case 1 :
-            ~chatplayer("<p,neutral>I'll help you.");
-            ~bloodpact_set_progress(^bloodpact_started);
-            // May 2011: A, B, F, D, C; and A, B, F, D, E.
-            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>I knew you would!");
-            ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>We've got no time to lose. You head down the stairs, and I'll follow.");
+            // The quest-start window opens on the pick, before the player's line: 2011-03-08
+            // (YouTube trnXcXDKn6Y, 106s), 2011-04-18 (29wcuG37aWE, 27s), 2011-05-20 (mnW-_66CABo,
+            // 84s). No recording picks No; it ending the chat with the quest unstarted is unsourced.
+            if (~quest_intro(struct_968) = true) {
+                ~chatplayer("<p,neutral>I'll help you.");
+                ~bloodpact_set_progress(^bloodpact_started);
+                // May 2011: A, B, F, D, C; and A, B, F, D, E.
+                ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>I knew you would!");
+                ~chatnpc_specific("Xenia", xenia_11476, "<p,neutral>We've got no time to lose. You head down the stairs, and I'll follow.");
+            }
             return;
         case 2 :
             ~chatplayer("<p,neutral>I need to know more before I help you.");
@@ -172,6 +178,7 @@ while (true) {
 
 // Xenia in the catacombs.
 [opnpc1,xenia_9636]
+~bloodpact_turn_to_player;
 // May 2011: F, G, J, K, D. No source found: the amount; she heals to full.
 if (%life_points < calc(stat_base(hitpoints) * 10)) {
     ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>You're hurt. Let me heal you...");
@@ -395,7 +402,12 @@ while (true) {
 }
 
 // The reward (2011 wiki, rev 557205: 1 quest point, 100 xp in Attack, Strength, Defence, Ranged
-// and Magic; quest config 172 done at 60).
+// and Magic; quest config 172 done at 60). The scroll's text is G's (2011-05-20) @416: "You have
+// completed The Blood Pact.", then "Kayle's sling, Caitlin's staff, and Reese's sword.", "100
+// Attack, Strength, Defence, Ranged and Magic XP", "Access to the Lumbridge Catacombs dungeon.".
+// No item boxes for arrows or runes: B (2010-03-17) @633.7-636 had them, but G @408-410 goes from
+// "You should keep the cultists' weapons as a reward." straight to "Is there anything you want to
+// ask...", so they were gone by May 2011.
 [proc,bloodpact_complete]
 stat_advance(attack, 1000);
 stat_advance(strength, 1000);
@@ -403,4 +415,4 @@ stat_advance(defence, 1000);
 stat_advance(ranged, 1000);
 stat_advance(magic, 1000);
 ~bloodpact_set_progress(^bloodpact_complete);
-~send_quest_complete2(^questlist_bloodpact, lumbcat_sword, 250, ^bloodpact_questpoints, "You have completed The Blood Pact!", "100 Attack, Strength, Defence, Ranged and Magic XP.");
+~send_quest_complete2(^questlist_bloodpact, lumbcat_sword, 250, ^bloodpact_questpoints, "You have completed The Blood Pact.", "Kayle's sling, Caitlin's staff, and Reese's sword.|100 Attack, Strength, Defence, Ranged and Magic XP|Access to the Lumbridge Catacombs dungeon.");

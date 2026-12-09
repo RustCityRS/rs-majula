@@ -13,6 +13,15 @@
 // bloodpact_xenia.rs2, bloodpact_cultists.rs2 (the fights, the winch, the door),
 // bloodpact_ilona.rs2 (the untie and the ending), bloodpact_journal.rs2.
 
+// 289's chatnpc turns the npc spoken to to the player (playerfaceclose) unless it is fighting, and
+// the player to it; the quest's lines use chatnpc_specific for their chat heads, which does not, so
+// each conversation turns them once as it opens (G 2011-05-20 @13: Xenia turned to the player).
+[proc,bloodpact_turn_to_player]
+facesquare(npc_coord);
+if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) {
+    npc_setmode(playerfaceclose);
+}
+
 [proc,bloodpact_set_progress](int $stage)
 %lumbcat_quest = $stage;
 ~send_quest_progress(^questlist_bloodpact, %lumbcat_quest, ^bloodpact_complete);
@@ -113,6 +122,12 @@ if (%lumbcat_quest >= ^bloodpact_untied) {
     p_telejump(1_60_86_37_24);
     return;
 }
+// G (2011-05-20) @92-94.25: on Climb-down the screen fades to black before the catacombs load
+// (its loading box shows at 94.25).
+if (%lumbcat_quest = ^bloodpact_started) {
+    if_openoverlay(fade_to_black);
+    p_delay(3);
+}
 ~bloodpact_build;
 ~bloodpact_spawn;
 p_telejump(~bloodpact_coord(1, 37, 24));
@@ -120,32 +135,58 @@ if (%lumbcat_quest = ^bloodpact_started) {
     ~bloodpact_cutscene;
 }
 if (%lumbcat_quest = ^bloodpact_cutscene_seen) {
-    ~bloodpact_wound;
+    ~bloodpact_guard_ahead;
 }
 
 // T's cutscene, every line of it read in 2011 (A, B, E; "Kayle, you stay here." and "You, come
-// on." on E, 2011-10-07, and A). No source found: the camera and the cultists' walk north; they
-// stand and speak.
+// on." on E, 2011-10-07, and A), staged as G (2011-05-20) @92-118 shows it, tile by tile from its
+// frames (aisle x36-38, about one tile either way; the PR body has the frames):
+//   @96.0 the minimap is black, and the side panel with it; @96.5-97.25 the fade in.
+//   @97.5 the four are just inside the hall's door (z27-28): Caitlin on x38, Ilona on x37 with
+//   Reese behind her, Kayle on x36. Ilona, Reese and Caitlin walk north and stop @101.5 at z33-34
+//   (a tile each 0.6 s); Kayle stops at once, then walks three tiles @104.0-105.8, as his first
+//   line opens, and stays.
+//   @114.5, after "You, come on.", Ilona, Reese and Caitlin go about a tile further north; the
+//   fade starts @115.25, the screen is black about 116-118, and Xenia speaks @118.0.
+// No source found (on the PR's list): the camera, which G holds fixed north of the hall over the
+// aisle looking south to the door, at a tile and height its frames do not give; the player's
+// place in the scene; Ilona's tied pose. P (2011-03-09) keeps the side panel; G, nearer May, does
+// not, so the tabs go.
 [proc,bloodpact_cutscene]
-p_delay(1);
 if (region_findbycoord(coord) = false) {
+    if_openoverlay(null);
     return;
 }
-def_coord $reese = ~bloodpact_coord(1, 37, 28);
-def_coord $kayle = ~bloodpact_coord(1, 36, 28);
+minimap_toggle(2);
+~demon_slayer_cutscene_tabs(true);
+def_coord $reese = ~bloodpact_coord(1, 37, 27);
+def_coord $kayle = ~bloodpact_coord(1, 36, 27);
 def_coord $caitlin = ~bloodpact_coord(1, 38, 28);
-def_coord $ilona = ~bloodpact_coord(1, 37, 29);
+def_coord $ilona = ~bloodpact_coord(1, 37, 28);
 npc_add($reese, reese_9637, 0);
 npc_setmode(none);
+npc_walk(~bloodpact_coord(1, 37, 33));
+def_npc_uid $reese_uid = npc_uid;
 npc_add($kayle, kayle_9639, 0);
 npc_setmode(none);
+npc_walk(~bloodpact_coord(1, 36, 28));
+def_npc_uid $kayle_uid = npc_uid;
 npc_add($caitlin, caitlin_9638, 0);
 npc_setmode(none);
+npc_walk(~bloodpact_coord(1, 38, 34));
+def_npc_uid $caitlin_uid = npc_uid;
 npc_add($ilona, lumbcat_prisoner_cutscene, 0);
 npc_setmode(none);
-// T: "the music track 'The Pact' is unlocked here".
-~music_unlock_area(music_The_Pact);
+npc_walk(~bloodpact_coord(1, 37, 34));
+def_npc_uid $ilona_uid = npc_uid;
+if_openoverlay(fade_from_black);
+// @97.5 to @101.5, the walk, before the first line.
+p_delay(6);
+if_openoverlay(null);
 ~chatnpc_specific("Reese", reese, "<p,neutral>Come on, Kayle! We don't have forever.");
+if (npc_finduid($kayle_uid) = true) {
+    npc_walk(~bloodpact_coord(1, 36, 31));
+}
 ~chatnpc_specific("Kayle", kayle, "<p,neutral>Look, Reese; are you sure about this? There must be some other way we can...");
 ~chatnpc_specific("Reese", reese, "<p,neutral>We made a blood pact, Kayle! The three of us are in this all the way.");
 ~chatnpc_specific("Kayle", kayle, "<p,neutral>Yes, but...");
@@ -155,25 +196,81 @@ npc_setmode(none);
 ~chatnpc_specific("Reese", reese, "<p,neutral>Shut up!");
 ~chatnpc_specific("Reese", reese, "<p,neutral>Kayle, you stay here. Guard the door.");
 ~chatnpc_specific("Reese", reese, "<p,neutral>You, come on.");
-if (npc_findexact($reese, reese_9637) = true) { npc_del; }
-if (npc_findexact($kayle, kayle_9639) = true) { npc_del; }
-if (npc_findexact($caitlin, caitlin_9638) = true) { npc_del; }
-if (npc_findexact($ilona, lumbcat_prisoner_cutscene) = true) { npc_del; }
+if (npc_finduid($reese_uid) = true) { npc_walk(movecoord(npc_coord, 0, 0, 1)); }
+if (npc_finduid($caitlin_uid) = true) { npc_walk(movecoord(npc_coord, 0, 0, 1)); }
+if (npc_finduid($ilona_uid) = true) { npc_walk(movecoord(npc_coord, 0, 0, 1)); }
+// @114.5 to @115.25, then the fade, black to @118.
+p_delay(0);
+if_openoverlay(fade_to_black);
+p_delay(4);
+if (npc_finduid($reese_uid) = true) { npc_del; }
+if (npc_finduid($kayle_uid) = true) { npc_del; }
+if (npc_finduid($caitlin_uid) = true) { npc_del; }
+if (npc_finduid($ilona_uid) = true) { npc_del; }
+minimap_toggle(0);
+~demon_slayer_cutscene_tabs(false);
 ~bloodpact_set_progress(^bloodpact_cutscene_seen);
+if_openoverlay(fade_from_black);
 
-// Xenia comes down, sees the guard and is shot (T). No source found: the arrow and her walk; the
-// wound plays as the player arrives.
-[proc,bloodpact_wound]
+// After the cutscene Xenia is with the player in the front chamber (G @118, May 2011: A, B, D, E
+// for the line). Void's, unconfirmed: her tile.
+[proc,bloodpact_guard_ahead]
 if (region_findbycoord(coord) = false) {
     return;
 }
-// Void's, unconfirmed: Xenia's tile after the cutscene.
-~bloodpact_add_still(1, 37, 22, xenia_9636);
-// May 2011: A, B, D, E.
+if (npc_find(coord, xenia_9636, 10, 0) = false) {
+    ~bloodpact_add_still(1, 37, 22, xenia_9636);
+}
 ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Looks like there's a guard in the room ahead. I think we should be able to overpower him. Speak to me if you have any questions.");
+// A (1_PcjadyUpU) @55.2 has this line and the "unlocked a new music track: The Pact" message
+// at @56, after it; the sources digest: "after the cutscene, not during".
+~music_unlock_area(music_The_Pact);
+if_openoverlay(null);
+softtimer(bloodpact_guard_ahead, 1);
+
+// T: "When you move two squares out of the front chamber, he will attack Xenia with his sling"
+// (the front chamber's door is at z26; G @127.4 has the player at z27-28 when Kayle's shot lands).
+[softtimer,bloodpact_guard_ahead]
+if (%lumbcat_quest ! ^bloodpact_cutscene_seen | region_findbycoord(coord) = false) {
+    clearsofttimer(bloodpact_guard_ahead);
+    return;
+}
+if (coordy(coord) = 1 & coordz(coord) >= coordz(~bloodpact_coord(1, 37, 28))) {
+    clearsofttimer(bloodpact_guard_ahead);
+    // A soft timer runs unprotected; the queue waits out a dialogue or a delay.
+    queue(bloodpact_wound, 0, 0);
+}
+
+// Kayle's shot (T, and the 2011 wiki, Kayle, rev 539455, 17 April 2011: Xenia "is hit for 1
+// damage and her health bar is emptied"). G (2011-05-20) @127.4: a red 1 on Xenia, an arrow at
+// her chest, no projectile seen; @128-130.5 the fade; @132 the player and Xenia stand in the front
+// chamber, about 35-36,24-25; "Ah..." opens under the fade in. Pending visid (on the PR's list):
+// the arrow's spotanim and Xenia's slump; Kayle's anim is his stand-in.
+[queue,bloodpact_wound]
+if (%lumbcat_quest ! ^bloodpact_cutscene_seen | region_findbycoord(coord) = false) {
+    return;
+}
+if (npc_findexact(~bloodpact_coord(1, 37, 39), kayle) = true) {
+    npc_anim(npc_param(attack_anim), 0);
+}
+if (npc_find(coord, xenia_9636, 15, 0) = true) {
+    npc_damage(^hitmark_damage, 1);
+}
 ~bloodpact_set_progress(^bloodpact_xenia_wounded);
+p_delay(0);
+if_openoverlay(fade_to_black);
+p_delay(3);
+if (npc_find(coord, xenia_9636, 15, 0) = true) {
+    npc_del;
+}
+// Xenia's tile is the one a new copy gives her at this stage (Void's, unconfirmed: 35,25); the
+// player's is G's, beside her.
+~bloodpact_add_still(1, 35, 25, xenia_9636);
+p_telejump(~bloodpact_coord(1, 36, 25));
+if_openoverlay(fade_from_black);
 // May 2011: A, D, E.
 ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Ah...");
+if_openoverlay(null);
 ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>It looks like I'm too old for this after all. You'll have to do the rest without me.");
 // 2011's: G (2011-05-20), H, D, E; A (2010) and I (2011-04-18) had "If you're badly wounded I'll be
 // able to heal you."
