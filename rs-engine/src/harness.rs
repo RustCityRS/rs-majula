@@ -1047,6 +1047,13 @@ impl Engine {
         self.get_player(pid).map(|active| &active.player)
     }
 
+    /// How many of a logged-in player's requests the anticheat has counted as
+    /// turned down by the world.
+    pub fn harness_rejected_requests(&self, pid: u16) -> u32 {
+        self.get_player(pid)
+            .map_or(0, |active| active.watch.anticheat.rejected_requests())
+    }
+
     /// Mutable entity state of a logged-in player, for test setup.
     pub fn harness_player_mut(&mut self, pid: u16) -> Option<&mut Player> {
         self.get_player_mut(pid).map(|active| &mut active.player)
