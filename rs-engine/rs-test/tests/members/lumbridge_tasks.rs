@@ -10,6 +10,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::life;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::world;
@@ -891,6 +892,8 @@ fn kill_zombie(name: &'static str, at: impl Fn(u16, u16) -> bool + Send + 'stati
             player.stats.base_levels[skill] = 99;
             player.stats.xp[skill] = 13_034_431;
         }
+        // The stats alone leave the default life points; a sewer zombie's hits can kill that.
+        life::set(player, 99 * life::SCALE);
         for _ in 0..3 {
             engine.cycle();
         }
@@ -901,6 +904,10 @@ fn kill_zombie(name: &'static str, at: impl Fn(u16, u16) -> bool + Send + 'stati
             // One life point, so a hit kills; kept so a bite does not heal it back.
             if let Some(n) = engine.get_npc_mut(nid) {
                 n.npc.stats.levels[rs_pack::types::NpcStat::Hitpoints as usize] = 1;
+            }
+            // Kept full, so the player outlives any run of the zombie's hits.
+            if let Some(player) = engine.harness_player_mut(client.pid) {
+                life::set(player, 99 * life::SCALE);
             }
             engine.cycle();
             said.extend(
