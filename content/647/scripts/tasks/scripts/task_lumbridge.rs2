@@ -2,6 +2,14 @@
 // completed. Its names, texts and requirements are the cache's (enum_3483's structs, param_1266
 // and param_1273); the vars are the ones the client's task_get_progress reads (task_done), named
 // task_lumbridge_<task>. Each hook runs from the script of the action the task's text names.
+//
+// Sources, per wired task (ids as in the task_lumbridge_complete switch): each condition is the
+// wording of the Lumbridge and Draynor Tasks wiki page, bracketed by three dated copies that
+// agree on it: revid 541288 (2011-05-21), the Wayback capture of 2010-11-27 (before) and the
+// capture of 2011-08-27 (after). Wired and bracketed: 63, 73, 80, 81, 82, 83, 84, 86, 102,
+// 103, 104, 105, 106 (logs only), 108, 109, 112, 113, 351. Task 108 also cites the Draynor
+// Sewers page (revids 435055, 529425 of 2011-04-19). Task 106: both captures add "managing to
+// get a bird's nest also works"; revid 541288 omits it; no nest drop exists, so only logs count.
 
 // Completes Lumbridge/Draynor task <index> once: sets its var, then ~task_complete's messages,
 // popup and tab refresh. A task already done does nothing.
@@ -389,4 +397,11 @@ if ($product = steel_longsword) {
     ~task_lumbridge_complete(108);
 } else if ($product = mithril_platebody) {
     ~task_lumbridge_complete(351);
+}
+
+// A cooked food the player has just made: A Meal Fit For a Duke (a lobster, on the range of Lumbridge
+// Castle's kitchen). Called by cook_item after the food is added.
+[proc,task_lumbridge_cooked](namedobj $food)
+if ($food = lobster & inzone(^lumbridge_kitchen_lower_bound, ^lumbridge_kitchen_upper_bound, coord) = true) {
+    ~task_lumbridge_complete(104);
 }
