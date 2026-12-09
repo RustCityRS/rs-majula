@@ -15,6 +15,10 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 #[cfg(since_647)]
+use rs_protocol::network::game::client_prot::ClientProt;
+#[cfg(since_647)]
+use rs_test::life;
+#[cfg(since_647)]
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 #[cfg(since_647)]
@@ -353,11 +357,68 @@ fn the_skull_in_the_coffin_lays_the_ghost_to_rest() {
             0,
             skull,
         );
-        let said = messages(engine, &mut client, 10);
+        // The thanks is a cutscene in a copy of the graveyard (wF-YAXF6z6c,
+        // 2011-05-22, 309s to 331s): tick by tick, where the player stands and
+        // what is sent.
+        let mut said = Vec::new();
+        let mut ticks = Vec::new();
+        for _ in 0..50 {
+            engine.cycle();
+            let packets = client.packets();
+            said.extend(
+                HarnessClient::game_messages(&packets)
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
+            said.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+            let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+            ticks.push(((c.x(), c.z()), packets));
+        }
+        // Five 2011 recordings have "into" (void-634's "in").
         assert!(
-            said.iter().any(|m| m == "You put the skull in the coffin."),
+            said.iter().any(|m| m == "You put the skull into the coffin."),
             "{said:?}"
         );
+        // The ghost's chat box, with no continue (wF-YAXF6z6c 311.5s).
+        assert!(
+            said.iter().any(|m| m == "Release! Thank you, stranger."),
+            "{said:?}"
+        );
+        let sent = |packets: &[(u16, Vec<u8>)], text: &str| {
+            packets
+                .iter()
+                .any(|(_, b)| b.windows(text.len()).any(|w| w == text.as_bytes()))
+        };
+        // Overhead, "Release! Thank you" (312s) then "stranger." (314s), in
+        // ticks of their own (the chat box's line has both).
+        let release = ticks
+            .iter()
+            .position(|(_, p)| sent(p, "Release! Thank you") && !sent(p, "Release! Thank you,"))
+            .expect("the ghost says Release! Thank you overhead");
+        let stranger = ticks
+            .iter()
+            .position(|(_, p)| sent(p, "stranger.") && !sent(p, "Release!"))
+            .expect("the ghost says stranger. overhead");
+        assert!(stranger > release, "{release} then {stranger}");
+        // Out of the world into the copy, then back to the coffin.
+        let (x, z) = ticks[release].0;
+        assert!(
+            x.abs_diff(3249) > 64 || z.abs_diff(3191) > 64,
+            "the thanks is in a copy, not at the coffin: {x},{z}"
+        );
+        // Back on the tile the skull was put in from.
+        let away = ticks
+            .iter()
+            .position(|((x, z), _)| x.abs_diff(3249) > 64 || z.abs_diff(3191) > 64)
+            .expect("into the copy");
+        assert!(away > 0);
+        let stood = ticks[away - 1].0;
+        assert!(
+            stood.0.abs_diff(COFFIN.1) <= 2 && stood.1.abs_diff(COFFIN.2) <= 2,
+            "the skull is put in beside the coffin: {stood:?}"
+        );
+        assert_eq!(ticks.last().unwrap().0, stood, "back at the coffin");
+        assert!(npc_near(engine, GHOST).is_none(), "the ghost is gone");
         // 2011's scroll (2011-04-20 i7PABMV6o2k, 351s).
         for line in [
             "You have completed The Restless Ghost!",
@@ -385,5 +446,64 @@ fn the_skull_in_the_coffin_lays_the_ghost_to_rest() {
             .get(728)
             .as_int();
         assert_eq!(v >> 1 & 1, 1, "the coffin shows the skull");
+    });
+}
+
+// The skeleton warlock drops a pile of regular bones and nothing else (2011
+// wiki, Skeleton warlock, rev 557408, 2011-05-22; 289's skull skeleton drops
+// bones only): the default drop.
+#[cfg(since_647)]
+#[test]
+fn the_warlock_leaves_bones() {
+    runner::on_loaded_engine(|engine| {
+        let at = [(-1, 0), (-1, 1), (0, -1), (1, -1), (2, 0), (2, 1), (0, 2), (1, 2)]
+            .into_iter()
+            .map(|(dx, dz)| {
+                (
+                    ROCKS.1.wrapping_add_signed(dx),
+                    ROCKS.2.wrapping_add_signed(dz),
+                )
+            })
+            .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
+            .expect("a walkable tile beside the rocks");
+        let mut client = player(engine, 3, &[], None, at);
+        oploc1(&mut client, ROCKS);
+        converse(engine, &mut client, &[], 30);
+        let (nid, _, _) = npc_near(engine, WARLOCK).expect("the warlock");
+        let p = engine.harness_player_mut(client.pid).unwrap();
+        for skill in [0, 1, 2, 3] {
+            p.stats.levels[skill] = 99;
+            p.stats.base_levels[skill] = 99;
+            p.stats.xp[skill] = 13_034_431;
+        }
+        life::set(p, 99 * life::SCALE);
+        client.op_npc(2, nid);
+        let mut last = None;
+        for tick in 0..120 {
+            match engine.get_npc_mut(nid) {
+                Some(n) if n.npc.uid.id() == TypeId::new(WARLOCK) => {
+                    n.npc.stats.levels[rs_pack::types::NpcStat::Hitpoints as usize] = 1;
+                    let c = n.npc.pathing.coord;
+                    last = Some((c.x(), c.z()));
+                }
+                _ => {}
+            }
+            if let Some(p) = engine.harness_player_mut(client.pid) {
+                life::set(p, 99 * life::SCALE);
+            }
+            engine.cycle();
+            client.packets();
+            if tick % 20 == 0 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+        }
+        assert!(npc_near(engine, WARLOCK).is_none(), "the warlock is dead");
+        let (x, z) = last.expect("the warlock stood somewhere");
+        let bones = id(engine, "bones");
+        let me = engine.harness_player(client.pid).unwrap().uid.username37();
+        assert!(
+            engine.zones.find_obj(x, 0, z, bones, Some(me)).is_some(),
+            "bones where the warlock fell ({x},{z})"
+        );
     });
 }
