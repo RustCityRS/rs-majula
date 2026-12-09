@@ -96,7 +96,9 @@ if (npc_param(magicattack_anim) = null) {
     npc_anim(npc_param(magicattack_anim), 0);
 }
 if (db_getfieldcount($spell_data, magic_spell_table:spotanim_origin) > 0) {
-    spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), 92, 0);
+    if (db_getfield($spell_data, magic_spell_table:spotanim_origin, 0) ! null) {
+        spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), 92, 0);
+    }
 }
 %npc_action_delay = add(map_clock, $attackspeed);
 def_int $duration = 64;
@@ -116,7 +118,9 @@ if ($maxhit ! null) {
     // anim(~combat_defend_anim(inv_getobj(worn, ^wearpos_rhand)), $duration);
 }
 ~npc_poison_player;
-spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+if (db_getfield($spell_data, magic_spell_table:spotanim_target, 0) ! null) {
+    spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+}
 queue*(playerhit_n_retaliate, calc($duration / 30))(npc_uid);
 
 [proc,npc_stat_change_effect](dbrow $spell_data)

@@ -3618,13 +3618,28 @@ transmit=yes
 [dream_main3]
 
 // 1006
-[varplayer_1006]
+[prayer_rapid_renewal_unlocked]
+// Server-only: varp 1006 has no data in this revision's cache and no clientscript reads it.
+// 1 once the Scroll of renewal has been read, which unlocks the Rapid Renewal
+// prayer. No source says where 2011 kept the unlock.
+type=int
+scope=perm
 
 // 1007
-[varplayer_1007]
+[prayer_rigour_unlocked]
+// Server-only: varp 1007 has no data in this revision's cache and no clientscript reads it.
+// 1 once the Scroll of rigour has been read, which unlocks the Rigour
+// prayer. No source says where 2011 kept the unlock.
+type=int
+scope=perm
 
 // 1008
-[varplayer_1008]
+[prayer_augury_unlocked]
+// Server-only: varp 1008 has no data in this revision's cache and no clientscript reads it.
+// 1 once the Scroll of augury has been read, which unlocks the Augury
+// prayer. No source says where 2011 kept the unlock.
+type=int
+scope=perm
 
 // 1009
 [musicmulti_16]
@@ -7944,28 +7959,42 @@ transmit=yes
 [varplayer_2287]
 
 // 2288
-[varplayer_2288]
+// Bank PIN, server-only (the cache leaves 2288 empty): the PIN, four digits as one number.
+[bankpin_pin]
+scope=perm
 
 // 2289
-[varplayer_2289]
+// Bank PIN, server-only (the cache leaves 2289 empty): 0 none, 1 PIN coming soon, 2 a PIN, 3 a PIN being deleted.
+[bankpin_status]
+scope=perm
 
 // 2290
-[varplayer_2290]
+// Bank PIN, server-only (the cache leaves 2290 empty): date_minutes when a coming PIN starts, or a PIN being deleted goes.
+[bankpin_due]
+scope=perm
 
 // 2291
-[varplayer_2291]
+// Bank PIN, server-only (the cache leaves 2291 empty): 1: the recovery delay is 7 days, else 3.
+[bankpin_long_recovery]
+scope=perm
 
 // 2292
-[varplayer_2292]
+// Bank PIN, server-only (the cache leaves 2292 empty): wrong PINs in a row.
+[bankpin_fails]
+scope=perm
 
 // 2293
-[varplayer_2293]
+// Bank PIN, server-only (the cache leaves 2293 empty): date_minutes, rounded up, when a lockout ends (after a logout).
+[bankpin_lockout]
+scope=perm
 
 // 2294
-[varplayer_2294]
+// Bank PIN, server-only (the cache leaves 2294 empty): 1 once the PIN is right, until logout.
+[bankpin_unlocked]
 
 // 2295
-[varplayer_2295]
+// Bank PIN, server-only (the cache leaves 2295 empty): map_clock when this session's lockout ends.
+[bankpin_lockout_clock]
 
 // 2296
 [varplayer_2296]

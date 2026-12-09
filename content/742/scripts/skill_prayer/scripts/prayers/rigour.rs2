@@ -1,0 +1,34 @@
+// 2011's prayer book slot 28 (enum 2279); prayer.rs2's
+// [if_button1,prayer:prayer_buttons] comes here.
+[label,prayer_button_rigour]
+if_close;
+if (p_finduid(uid) = true) {
+    @activate_prayer_rigour;
+}
+%varplayerbit_7381 = %varplayerbit_7381;
+
+[label,activate_prayer_rigour]
+p_clearpendingaction;
+def_dbrow $data = ~get_prayer_data(^prayer_rigour);
+if ($data = null) {
+    return;
+}
+if (%varplayerbit_7381 = ^true) {
+    %varplayerbit_7381 = ^false;
+    ~prayer_deactivate(^prayer_rigour);
+    return;
+}
+if (~prayer_checks($data) = false) {
+    %varplayerbit_7381 = ^false;
+    return;
+}
+// Prayer 74 (struct 1029) and the Scroll of rigour read (prayer_rigour_unlocked).
+if (stat_base(prayer) < 74 | %prayer_rigour_unlocked = ^false) {
+    %varplayerbit_7381 = ^false;
+    // 2011's client plays prayer_off itself (clientscript 2295).
+    // 2011's wording: the prayer's struct (enum 2279, param 738).
+    ~mesbox("You can buy this prayer from Daemonheim. You also need a Prayer level of 74.");
+    return;
+}
+%varplayerbit_7381 = ^true;
+~prayer_activate($data);

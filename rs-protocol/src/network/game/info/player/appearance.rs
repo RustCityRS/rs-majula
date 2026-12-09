@@ -55,18 +55,18 @@ const NO_ICON: u8 = u8::MAX;
 /// The headicon bit scripts set for a skull (`headicon.constant`), and the
 /// `headicons_pk` sprite 2011 draws for it.
 #[cfg(since_530)]
-const HEADICON_SKULL: u8 = 1 << 0;
+const HEADICON_SKULL: u16 = 1 << 0;
 #[cfg(since_530)]
 const PK_SKULL: u8 = 0;
 
 /// The headicon bits scripts set (`headicon.constant`) that 2011 draws as
 /// prayer icons, and their `headicons_prayer` sprites.
 #[cfg(since_530)]
-const HEADICON_PROTECT_MELEE: u8 = 1 << 3;
+const HEADICON_PROTECT_MELEE: u16 = 1 << 3;
 #[cfg(since_530)]
-const HEADICON_PROTECT_RANGE: u8 = 1 << 4;
+const HEADICON_PROTECT_RANGE: u16 = 1 << 4;
 #[cfg(since_530)]
-const HEADICON_PROTECT_MAGIC: u8 = 1 << 5;
+const HEADICON_PROTECT_MAGIC: u16 = 1 << 5;
 #[cfg(since_530)]
 const PRAYER_PROTECT_MELEE: u8 = 0;
 #[cfg(since_530)]
@@ -74,15 +74,40 @@ const PRAYER_PROTECT_RANGE: u8 = 1;
 #[cfg(since_530)]
 const PRAYER_PROTECT_MAGIC: u8 = 2;
 
+/// Retribution's, Smite's and Redemption's headicon bits and their
+/// `headicons_prayer` sprites: frames 3, 4 and 5 of the sheet at 530, 647 and
+/// 742 (void-634 sends the same three, Prayers.kt).
+#[cfg(since_530)]
+const HEADICON_RETRIBUTION: u16 = 1 << 8;
+#[cfg(since_530)]
+const HEADICON_SMITE: u16 = 1 << 9;
+#[cfg(since_530)]
+const HEADICON_REDEMPTION: u16 = 1 << 10;
+#[cfg(since_530)]
+const PRAYER_RETRIBUTION: u8 = 3;
+#[cfg(since_530)]
+const PRAYER_SMITE: u8 = 4;
+#[cfg(since_530)]
+const PRAYER_REDEMPTION: u8 = 5;
+
+/// Protect from Summoning's headicon bit. Alone it draws `headicons_prayer`
+/// frame 7, and with Protect from Melee, Missiles or Magic frames 8, 9 or 10
+/// (the same frames at 530, 647 and 742; void-634's Prayers.kt counts them
+/// the same way).
+#[cfg(since_530)]
+const HEADICON_PROTECT_SUMMONING: u16 = 1 << 11;
+#[cfg(since_530)]
+const PRAYER_PROTECT_SUMMONING: u8 = 7;
+
 /// Not hidden from other players' minimaps and menus.
 #[cfg(since_647)]
 const VISIBLE: u8 = 0;
 
 /// Without a skill level: no animallore on top of the combat level, and no
 /// PvP level range.
-#[cfg(since_530)]
+#[cfg(all(since_530, before_647))]
 const NO_ANIMALLORE_LEVEL: u8 = 0;
-#[cfg(since_530)]
+#[cfg(all(since_530, before_647))]
 const NO_PVP_RANGE: u8 = u8::MAX;
 
 /// 742 reads ten colours: ours, then the default for the rest.
@@ -133,7 +158,7 @@ pub enum Look {
 
 pub struct Appearance<'a> {
     pub gender: u8,
-    pub headicons: u8,
+    pub headicons: u16,
     pub look: Look,
     pub colours: &'a [u8; 5],
     #[cfg(before_530)]
@@ -145,6 +170,16 @@ pub struct Appearance<'a> {
     #[cfg(since_647)]
     pub name: &'a str,
     pub combat_level: u8,
+    /// Without a skill level, the client reads the combat level with Summoning
+    /// counted in it next, and shows "level+extra" when it is higher
+    /// (`PlayerEntity.method4076`, `Statics2.method2203`). 0 shows none.
+    #[cfg(since_647)]
+    pub combat_level_total: u8,
+    /// And the PvP level range, the Wilderness level (255 for none): a player
+    /// further from your combat level than the lower of the two ranges is
+    /// drawn white in the menu (`Statics2.method2203`).
+    #[cfg(since_647)]
+    pub pvp_range: u8,
     #[cfg(since_274)]
     pub skill_level: u16,
 }
@@ -154,7 +189,8 @@ impl Appearance<'_> {
     #[cfg(before_530)]
     pub fn encode(&self, buf: &mut Packet) {
         buf.p1(self.gender);
-        buf.p1(self.headicons);
+        // Before 530 the scripts set only the low eight bits.
+        buf.p1(self.headicons as u8);
         self.look.encode(buf);
         for &colour in self.colours {
             buf.p1(colour);
@@ -221,8 +257,8 @@ impl Appearance<'_> {
         if self.skill_level != 0 {
             buf.p2(self.skill_level);
         } else {
-            buf.p1(NO_ANIMALLORE_LEVEL);
-            buf.p1(NO_PVP_RANGE);
+            buf.p1(self.combat_level_total);
+            buf.p1(self.pvp_range);
         }
         buf.p1(NO_SOUNDS);
     }
@@ -240,12 +276,30 @@ impl Appearance<'_> {
     /// The prayer icon the 2011 client draws for the headicon bits.
     #[cfg(since_530)]
     fn prayer(&self) -> u8 {
+        if self.headicons & HEADICON_PROTECT_SUMMONING != 0 {
+            return PRAYER_PROTECT_SUMMONING
+                + if self.headicons & HEADICON_PROTECT_MAGIC != 0 {
+                    3
+                } else if self.headicons & HEADICON_PROTECT_RANGE != 0 {
+                    2
+                } else if self.headicons & HEADICON_PROTECT_MELEE != 0 {
+                    1
+                } else {
+                    0
+                };
+        }
         if self.headicons & HEADICON_PROTECT_MAGIC != 0 {
             PRAYER_PROTECT_MAGIC
         } else if self.headicons & HEADICON_PROTECT_RANGE != 0 {
             PRAYER_PROTECT_RANGE
         } else if self.headicons & HEADICON_PROTECT_MELEE != 0 {
             PRAYER_PROTECT_MELEE
+        } else if self.headicons & HEADICON_RETRIBUTION != 0 {
+            PRAYER_RETRIBUTION
+        } else if self.headicons & HEADICON_SMITE != 0 {
+            PRAYER_SMITE
+        } else if self.headicons & HEADICON_REDEMPTION != 0 {
+            PRAYER_REDEMPTION
         } else {
             NO_ICON
         }

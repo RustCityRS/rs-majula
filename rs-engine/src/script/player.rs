@@ -105,6 +105,12 @@ impl ScriptInterface for ActivePlayer {
 
     #[cfg(since_530)]
     fn if_opensub(&mut self, sub_id: u16, parent_hash: i32) {
+        #[cfg(all(since_647, before_742))]
+        if self.player.modal_pending(parent_hash) {
+            self.player.pending_subs.retain(|&(_, p)| p != parent_hash);
+            self.player.pending_subs.push((sub_id, parent_hash));
+            return;
+        }
         let kind = self.player.sub_kind(parent_hash);
         self.if_open_sub(sub_id, parent_hash, kind);
     }
@@ -1180,6 +1186,39 @@ impl ScriptPlayer for ActivePlayer {
         }
     }
 
+    #[cfg(all(since_647, before_742))]
+    fn stockmarket_offer(&self, slot: usize) -> Option<rs_vm::engine::StockmarketOffer> {
+        let slot = self.stockmarket.get(slot)?;
+        Some(
+            slot.offer
+                .map_or_else(Default::default, |o| rs_vm::engine::StockmarketOffer {
+                    state: o.state,
+                    obj: o.obj,
+                    price: o.price,
+                    count: o.count,
+                    completed_count: o.completed_count,
+                    completed_gold: o.completed_gold,
+                }),
+        )
+    }
+
+    #[cfg(all(since_647, before_742))]
+    fn stockmarket_place(
+        &mut self,
+        slot: usize,
+        sell: bool,
+        obj: TypeId,
+        count: i32,
+        price: i32,
+    ) -> bool {
+        self.stockmarket_place_offer(slot, sell, obj.g2(), count, price)
+    }
+
+    #[cfg(all(since_647, before_742))]
+    fn stockmarket_abort(&mut self, slot: usize) -> bool {
+        self.stockmarket_abort_offer(slot)
+    }
+
     /// Sends a game message to the player's chatbox with automatic line wrapping.
     ///
     /// # Call Stack
@@ -1465,7 +1504,7 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** reads `self.player.headicons`
-    fn headicons_get(&self) -> u8 {
+    fn headicons_get(&self) -> u16 {
         self.player.headicons
     }
 
@@ -1475,7 +1514,7 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** sets `self.player.headicons`
-    fn headicons_set(&mut self, headicons: u8) {
+    fn headicons_set(&mut self, headicons: u16) {
         self.player.headicons = headicons;
     }
 

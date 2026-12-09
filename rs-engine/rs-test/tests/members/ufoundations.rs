@@ -14,7 +14,8 @@
 //!   (32, 13) and the ladder on (32, 12) is the burnt one; in shot 7 the player panics, seq 12270
 //!   (refs GAPS 18, timed against 4KO2h2xPtdM).
 //! - A region is freed the tick its last player leaves; logging back in mid-tutorial builds a fresh one
-//!   at the start tile (no source says where 2011 put them).
+//!   for the step and puts the player back on the tile they left from, as 289's tutorial resumes
+//!   them (no source says where 2011 put them).
 
 #![cfg(since_647)]
 
@@ -465,6 +466,104 @@ fn character_creation_grids_pick_by_the_slot_clicked() {
     });
 }
 
+/// The design screen's two pages (8jKH_7To46o 2011-05-11 @0:10-0:55, Qh_-AMJpVd0 2011-05-10
+/// @0:45-2:39): Select Style shows Continue alone and Customise Character Back and Confirm, which
+/// cache 786's clientscripts do when varbit 8246 is set. The server keeps the page bit the client
+/// sets on Continue and Back, so a varp resend (a gender change) cannot take it back a page.
+#[test]
+#[cfg(before_742)]
+fn character_creation_shows_continue_alone_on_select_style() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login("uf_pages").expect("login");
+        cycles(engine, &mut client, 3);
+        let bit = |engine: &Engine, client: &HarnessClient, name: &str| {
+            varpbit_named(engine, client, name)
+        };
+        assert_eq!(
+            bit(engine, &client, "character_creation_multipage"),
+            1,
+            "two pages: Confirm waits for Customise Character"
+        );
+        assert_eq!(bit(engine, &client, "character_creation_page"), 0);
+        let click = |engine: &mut Engine, client: &mut HarnessClient, name: &str| {
+            client.if_button(
+                1,
+                com(&format!("playerdesign4:{name}")),
+                NONE as u16,
+                TypeId::NULL,
+            );
+            cycles(engine, client, 2);
+        };
+        // A style, then Continue to Customise Character.
+        click(engine, &mut client, "role0");
+        click(engine, &mut client, "com_115");
+        assert_eq!(bit(engine, &client, "character_creation_page"), 1);
+        // A gender change on that page: the varp goes out again and keeps the page.
+        click(engine, &mut client, "female");
+        assert_eq!(bit(engine, &client, "character_creation_female"), 1);
+        assert_eq!(
+            bit(engine, &client, "character_creation_page"),
+            1,
+            "still Customise Character"
+        );
+        click(engine, &mut client, "back");
+        assert_eq!(bit(engine, &client, "character_creation_page"), 0);
+    });
+}
+
+/// Confirm on Customise Character opens the name page, not the cellar (8jKH_7To46o @0:54-1:00,
+/// Qh_-AMJpVd0 @2:39): the character is created when the name is accepted.
+#[test]
+#[cfg(before_742)]
+fn confirm_opens_the_character_name_page() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login("uf_namer").expect("login");
+        cycles(engine, &mut client, 3);
+        let click = |engine: &mut Engine, client: &mut HarnessClient, name: &str| {
+            client.if_button(
+                1,
+                com(&format!("playerdesign4:{name}")),
+                NONE as u16,
+                TypeId::NULL,
+            );
+            cycles(engine, client, 3)
+        };
+        click(engine, &mut client, "role0");
+        click(engine, &mut client, "com_115");
+        let confirmed = click(engine, &mut client, "confirm");
+        assert!(
+            server::scripts(&confirmed)
+                .iter()
+                .any(|(id, _)| *id == 3943),
+            "the name page's clientscript (cs2 3943) runs"
+        );
+        assert_eq!(progress(engine, &client), 0, "not created before a name");
+        assert!(is_open(engine, &client, 1028), "the design screen stays up");
+        // The name the player types is claimed (p_setdisplayname); with no database in the
+        // harness the claim stays pending, so the cellar waits for its answer.
+        let mut text = vec![];
+        text.extend_from_slice(b"Uf Namer");
+        text.push(rs_ver::STRING_TERMINATOR);
+        client.send(ClientProt::ResumePStringDialog, &text);
+        cycles(engine, &mut client, 3);
+        assert_eq!(progress(engine, &client), 0, "still no character");
+        let state = engine
+            .harness_player(client.pid)
+            .unwrap()
+            .state
+            .active_script
+            .as_ref()
+            .map(|s| s.execution);
+        assert_eq!(
+            state,
+            Some(rs_vm::state::ExecutionState::DisplayNamePending),
+            "waiting on the name's claim"
+        );
+    });
+}
+
 #[test]
 fn character_creation_starts_unstable_foundations_in_the_cellar() {
     runner::on_loaded_world(crate::MEMBERS, |engine| {
@@ -504,6 +603,14 @@ fn character_creation_starts_unstable_foundations_in_the_cellar() {
         );
 
         let created = create_character(engine, &mut client);
+        // The task system's "six Tasks" advice stays dismissed (varc 1421, cs2 3973): none of
+        // 4KO2h2xPtdM, 8jKH_7To46o and Qh_-AMJpVd0 shows it over a Task.
+        #[cfg(before_742)]
+        assert!(
+            server::varcs(&created).contains(&(1421, 1)),
+            "{:?}",
+            server::varcs(&created)
+        );
         assert_eq!(
             hints(&created),
             vec![(0, 1, HINT_RING)],
@@ -1875,6 +1982,27 @@ fn the_dragon_is_put_to_sleep() {
             assert!(clips.contains(&clip), "clip {clip} in {clips:?}");
         }
         assert_eq!(progress(engine, &client), 93, "Talk to Sir Vant Again");
+        // The camera is given back once more after 899 is gone: a web client run left it on shot
+        // 107's cutscene camera with the interface closed (4KO2h2xPtdM @244.9 has it back).
+        let overlays = [
+            com("toplevel:mainoverlay"),
+            com("toplevel_fullscreen:mainoverlay"),
+        ];
+        let closed = packets
+            .iter()
+            .rposition(|p| {
+                p.0 == ServerProt::IfClosesub as u16
+                    && server::closes(std::slice::from_ref(p))
+                        .iter()
+                        .any(|c| overlays.contains(c))
+            })
+            .expect("899 closed");
+        assert!(
+            packets[closed..]
+                .iter()
+                .any(|(op, _)| *op == ServerProt::CamReset as u16),
+            "the camera reset after 899 closed"
+        );
         // The dragon eats it: from @227.9, the first frame the bowl shows again past the dragon,
         // it is the bowl with the bone that the cellar starts with.
         assert_eq!(
@@ -3501,5 +3629,87 @@ fn walking_off_its_burning_still_brings_the_roof_down() {
         let after = cycles(engine, &mut client, 4);
         assert!(!is_open(engine, &client, CUTSCENES));
         assert!(popup_at(&after, 3512).is_some(), "TASK COMPLETE! Sabotage!");
+    });
+}
+
+/// A logout and login mid-tutorial, through the save a logout sends: the player is back in a
+/// cellar built for their step, on the tile they left from, with what they carried and wore. No
+/// 2011 source says where 2011 put such a player; 289's tutorial resumes them where they stood
+/// (its island is static map), so this does too. A fresh cellar on the start tile left a player
+/// who logged out over the low wall (80) on its far side, where the wall no longer takes them
+/// over (uf_low_wall) and the food bowl is out of reach.
+///
+/// 647 only: the resume tile is kept by content/647's `[logout]` (uf_logout_tile); content/742
+/// has no such varp.
+#[cfg(before_742)]
+#[test]
+fn a_relog_mid_tutorial_resumes_on_the_tile_with_the_kit() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let inv_id = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let worn_id = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let platebody = obj_id(engine, "bronze_platebody");
+        let meat = obj_id(engine, "tutorial3_meat");
+        let sword = obj_id(engine, "bronze_sword");
+        let mut wrong = Vec::new();
+        // (step, a tile the step has the player on, what they carry)
+        for (stage, tile, held) in [
+            (7, (32, 13), sword),
+            (35, (31, 13), sword),
+            (80, (17, 37), meat),
+            (98, (27, 31), sword),
+            (135, (48, 36), sword),
+        ] {
+            let name = format!("uf_relog_{stage}");
+            let client = at_stage(engine, &name, stage);
+            let origin = player_origin(engine, &client);
+            give(engine, &client, 0, held.g2(), 1);
+            engine
+                .harness_player_mut(client.pid)
+                .unwrap()
+                .invs
+                .get_mut(&worn_id)
+                .unwrap()
+                .set(4, platebody, 1);
+            engine.harness_telejump(client.pid, origin.0 + tile.0, 0, origin.1 + tile.1);
+            let mut client = client;
+            cycles(engine, &mut client, 3);
+            assert_eq!(
+                cellar_tile(engine, &client),
+                Some(tile),
+                "step {stage}: moved"
+            );
+
+            let mut client = engine.harness_relog(client.pid, &name).expect("relog");
+            cycles(engine, &mut client, 5);
+            let player = engine.harness_player(client.pid).unwrap();
+            let carried = player
+                .invs
+                .get(&inv_id)
+                .and_then(|i| i.get(0))
+                .map(|o| o.obj);
+            let worn = player
+                .invs
+                .get(&worn_id)
+                .and_then(|i| i.get(4))
+                .map(|o| o.obj);
+            // The step, the tile left from, the backpack and the worn kit.
+            let back = (
+                progress(engine, &client),
+                cellar_tile(engine, &client),
+                carried,
+                worn,
+            );
+            if back != (stage, Some(tile), Some(held), Some(platebody)) {
+                wrong.push(format!("step {stage}: back as {back:?}"));
+            }
+            // Logged out again at once: the tile is the one the login put them on.
+            let mut client = engine.harness_relog(client.pid, &name).expect("relog");
+            cycles(engine, &mut client, 5);
+            let again = cellar_tile(engine, &client);
+            if again != Some(tile) {
+                wrong.push(format!("step {stage}: again on {again:?}"));
+            }
+        }
+        assert!(wrong.is_empty(), "{wrong:#?}");
     });
 }

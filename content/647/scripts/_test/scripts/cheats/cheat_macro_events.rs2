@@ -1,5 +1,5 @@
 // A random event on demand: `::~macro_event <event>` (macro_events.constant:
-// 7 the Mime, 8 the Maze, 9 the Sandwich lady, 10 the Drill Demon, 11 the Freaky Forester, 12 Evil Bob) brings its npc as the event timer's roll would.
+// 7 the Mime, 8 the Maze, 9 the Sandwich lady, 10 the Drill Demon, 11 the Freaky Forester, 12 Evil Bob, 13 Pinball, 14 Prison Pete, 15 Quiz Master, 16 Gravedigger, 17 Evil Twin) brings its npc as the event timer's roll would.
 [debugproc,macro_event](int $event)
 if_close;
 if (p_finduid(uid) = true) {
@@ -13,6 +13,39 @@ if (p_finduid(uid) = true) {
 [debugproc,macro_event_gift](int $event)
 if (p_finduid(uid) = true) {
     ~macro_event_give_gift($event);
+} else {
+    @please_finish;
+}
+
+// A log out and in again, as the harness cannot log a player out: what is not
+// saved (%macro_event) goes, and the login queue runs: `::~macro_event_relog`.
+[debugproc,macro_event_relog]
+if_close;
+if (p_finduid(uid) = true) {
+    ~macro_event_logout;
+    %macro_event = 0;
+    queue(macro_event_login, 0, 0);
+} else {
+    @please_finish;
+}
+
+// A log out from Prison Pete's prison `$minutes` minutes ago and a log in
+// again, as the harness cannot log a player out: `::~prison_pete_relog <n>`.
+[debugproc,prison_pete_relog](int $minutes)
+if_close;
+if (p_finduid(uid) = true) {
+    ~macro_event_logout;
+    %prison_pete_logout = sub(%prison_pete_logout, $minutes);
+    queue(macro_event_login, 0, 0);
+} else {
+    @please_finish;
+}
+
+// Failing or ignoring an event: `::~macro_event_fail` sends the player to a
+// random safe place, as the Mysterious Old Man's fail does.
+[debugproc,macro_event_fail]
+if (p_finduid(uid) = true) {
+    queue(macro_event_fail_teleport, 0, 0);
 } else {
     @please_finish;
 }
