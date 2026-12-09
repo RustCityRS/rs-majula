@@ -1,4 +1,3 @@
-use crate::MAX_PLAYING_PER_IP;
 use crate::active_player::{ActivePlayer, EnginePlayer};
 use crate::clients::client_db::{DB_FENCE, DbRequest};
 use crate::clients::client_ether::{EtherOutbound, EtherSession, max_friends_cap};
@@ -764,9 +763,9 @@ impl Engine {
     /// world holds 2000 or more players or has no free pid (see
     /// `Engine::login_slot`). Then the player's session is claimed and their
     /// profile loaded with one `DbRequest::Load` (sent once), whose
-    /// [`LoginAdmission`] limits the address to [`MAX_PLAYING_PER_IP`] live
-    /// sessions. Before 647 the claim may go in directly; from 647 it
-    /// presents the client's visit (its client session and this revision),
+    /// [`LoginAdmission`] limits the address to
+    /// [`Engine::max_playing_per_ip`] live sessions. Before 647 the claim
+    /// may go in directly; from 647 it presents the client's visit (its client session and this revision),
     /// which must match a lobby's pending handoff to this world on client
     /// session, address and revision. Once the profile is in, a free world
     /// rejects a profile
@@ -843,7 +842,7 @@ impl Engine {
                 let _ = tx.send(DbRequest::Load {
                     admission: Some(LoginAdmission {
                         ip: pending.request.remote_addr.ip(),
-                        max_per_ip: MAX_PLAYING_PER_IP,
+                        max_per_ip: self.max_playing_per_ip,
                         allow_direct: cfg!(before_647),
                         lobby_instance: None,
                         #[cfg(since_647)]

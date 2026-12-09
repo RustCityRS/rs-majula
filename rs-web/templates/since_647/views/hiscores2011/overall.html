@@ -1,0 +1,137 @@
+{#- A hiscore table as May 2011 showed it (m=hiscore/hiscores.ws and
+    overall.ws, Wayback 20110513060933, 20110524194344, 20110506145414,
+    20110513215247): the Skills / Activities / Clans tabs, the table's name,
+    All / Friends, "Search name", 22 rows, "Search rank" and the pager, and
+    the list of tables on the right. -#}
+{% from "layout/rs2010/macros.html" import page as rs_page %}
+{% set style %}{% include "layout/rs2010/hiscores-1.css" %}{% endset %}
+{% set script %}
+$(function(){
+ $("#pageform input").keypress(function(e){
+  if ((e.which && e.which == 13 )|| (e.keyCode && e.keyCode==13)){
+   $(this).parents('form').find('.submit').click();
+   return false;
+  }else{
+   return true;
+  }
+ });
+ }){% endset %}
+{% call rs_page("RuneScape Hiscores", css=["clan/global-0", "hiscores_global-1"], user=user, inline_style=style, inline_script=script) %}
+<div class="Box ParchmentTwoThirds Shadow overallWrapper ClanPageWrapper Left" style="">
+<div class="BoxHeader">
+<div class="BoxFooter">
+<div class="BoxContents">
+<div class="ClanNavi">
+<a href="/services/m=hiscore/overall.ws?category_type=0&amp;table=0" class="RegalTab{% if not activities %} RegalTabSelected{% endif %}">Skills</a>
+<a href="/services/m=hiscore/overall.ws?category_type=1&amp;table=0" class="RegalTab{% if activities %} RegalTabSelected{% endif %}">Activities</a>
+<a href="/services/m=clan-hiscores/ranking.ws" class="RegalTab">Clans</a>
+</div>
+<h4 class="PageHeading ">{{ current.name }}</h4>
+<div class="BoxSpacer ParchmentDashed"></div>
+<div class="controlContainer">
+<div class="hiscoresControls">
+<a href="/services/m=hiscore/overall.ws?category_type={{ category_type }}" class="Button Button27Gray{% if not friends %} ButtonSelected{% endif %}" title="All"><span><span><span><b>All</b></span></span></span></a>
+<a href="/services/m=hiscore/hiscorefriends_all.ws?category_type={{ category_type }}&amp;table={{ table }}" class="Button Button27Gray {% if friends %}ButtonSelected{% endif %}" title="Friends"><span><span><span><b>Friends</b></span></span></span></a>
+</div>
+<div class="playerSearch">
+<form class="SearchForm" action="/services/m=hiscore/compare.ws" method="post">
+<span class="Label">Search name:</span>
+<span class="Input">
+<input type="text" name="user1" placeholder="{{ placeholder }}" maxlength="12" size="12" value="" id="user1" />
+</span>
+<span class="Input_right"></span>
+<div class="SelectButton">
+<button type="submit" value="submit" name="button">
+<img class="" alt="Search" title="Search" src="/img/global/buttons/PageControlSearch.png" />
+</button>
+<input type="hidden" name="submit" value="submit" />
+</div>
+</form>
+</div>
+</div>
+<div class="tableContainer">
+<div class="tableHeader">
+<span class="rankColumn"><span class="Olde">Rank</span></span>
+<span class="nameColumn"><span class="Olde">Name</span></span>
+{%- if activities %}
+<span class="scoreColumn"><span class="Olde">Score</span></span>
+{%- else %}
+<span class="levelColumn"><span class="Olde">Level</span></span>
+<span class="xpColumn"><span class="Olde">XP</span></span>
+{%- endif %}
+</div>
+{%- for row in rows %}
+<a href="/services/m=hiscore/compare.ws?user1={{ row.link }}" class="tableRow{% if row.selected %} tableRowSelected{% endif %}">
+<span class="rankColumn"><span>{{ row.rank }}</span></span>
+<span class="nameColumn"><span>{{ row.name }}</span></span>
+<span class="levelColumn"><span>{{ row.level }}</span></span>
+<span class="xpColumn"><span>{{ row.xp }}</span></span>
+</a>
+{%- endfor %}
+</div>
+{%- if not friends %}
+<div class="hiscoresPagingBottom">
+<div class="searchRank">
+<form class="SearchForm" action="/services/m=hiscore/overall.ws" method="post">
+<input name="category_type" type="hidden" value="{{ category_type }}" />
+<input name="table" type="hidden" value="{{ table }}" />
+<span class="Label">Search rank:</span>
+<span class="Input">
+<input type="text" name="rank" placeholder="" maxlength="7" size="7" value="" id="rank" />
+</span>
+<span class="Input_right"></span>
+<div class="SelectButton">
+<button type="submit" value="submit" name="button">
+<img class="" alt="Search" title="Search" src="/img/global/buttons/PageControlSearch.png" />
+</button>
+<input type="hidden" name="submit" value="submit" />
+</div>
+</form>
+</div>
+<div id='PageControl_2010' class="PageControl">
+<div class="RightButtons">
+{%- if page < pages %}
+<a href="/services/m=hiscore/overall.ws?page={{ page + 1 }}&amp;table={{ table }}&amp;category_type={{ category_type }}" class="next"> <img alt="Next" title="Next" src="/img/global/buttons/PageControlSearch.png" /></a>
+<a href="/services/m=hiscore/overall.ws?page={{ pages }}&amp;table={{ table }}&amp;category_type={{ category_type }}" class="last"> <img alt="Last" title="Last" src="/img/global/buttons/PageControlSearch.png" /></a>
+{%- endif %}
+</div>
+<form name="Pageform" id="Pageform" action="/services/m=hiscore/overall.ws?table={{ table }}&amp;category_type={{ category_type }}" method="post" class="Dispinline">
+<input type="hidden" id="numpages" class="numpages" value="{{ pages }}"/>
+<input type="hidden" class="currentpage" id="currentpage" value="{{ page }}"/>
+<span>Page</span> <input type="text" class="textinput Changepage" id="page" name="page" size="2" maxlength="5" value="{{ page }}"/>&nbsp;<span class="numpages">of {{ pages }}</span>
+<input type="submit" class="Submit" value="Submit"/>
+</form>
+<div class="LeftButtons">
+{%- if page > 1 %}
+<a href="/services/m=hiscore/overall.ws?page=1&amp;table={{ table }}&amp;category_type={{ category_type }}" class="first"> <img alt="First" title="First" src="/img/global/buttons/PageControlSearch.png" /></a>
+<a href="/services/m=hiscore/overall.ws?page={{ page - 1 }}&amp;table={{ table }}&amp;category_type={{ category_type }}" class="previous"> <img alt="Previous" title="Previous" src="/img/global/buttons/PageControlSearch.png" /></a>
+{%- endif %}
+</div>
+</div>
+</div>
+{%- endif %}
+</div>
+</div>
+</div>
+</div>
+<div class="Box ParchmentOneThird Shadow hiscoresNavi Right" style="">
+<div class="BoxHeader">
+<div class="BoxFooter">
+<div class="BoxContents BoxNaviContent">
+<span class="BoxTitle"><h4>{% if activities %}Activities{% else %}Skills{% endif %}</h4></span>
+{%- for t in tables %}
+<a class="BoxNaviCategory{% if loop.last %} BoxNaviCategoryLast{% endif %}{% if loop.index0 == table %} BoxNaviCategorySelected{% else %} Cat{{ loop.index0 }} {% endif %}" href="/services/m=hiscore/{% if friends %}hiscorefriends_all{% else %}overall{% endif %}.ws?table={{ loop.index0 }}&amp;category_type={{ category_type }}{{ navi_suffix }}">
+<span>
+<img alt="" title="" src="/img/hiscores2010/icons/{{ t.icon }}.png" />
+</span>
+<span class="NaviText">
+<h3>{{ t.name }}</h3>
+</span>
+</a>
+{%- endfor %}
+</div>
+</div>
+</div>
+</div>
+<br class="clear">
+{% endcall %}
