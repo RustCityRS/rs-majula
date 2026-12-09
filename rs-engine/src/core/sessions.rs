@@ -131,6 +131,18 @@ impl Engine {
         {
             profile.exit = self.saved_exit(active.player.pathing.coord, active.player.region_entry);
         }
+        // Rev-647: the player's Grand Exchange book, with what scripts took
+        // from the boxes this tick as steps (so a logout save has them).
+        #[cfg(all(since_647, before_742))]
+        {
+            let mut book = active.stockmarket_book.clone();
+            book.ops = active.stockmarket_ops_now(crate::stockmarket::collect_invs(self.cache));
+            book.last_op = book
+                .ops
+                .last()
+                .map_or(book.last_op, |(n, _)| (*n).max(book.last_op));
+            profile.stockmarket = book;
+        }
         profile
     }
 
@@ -158,6 +170,10 @@ impl Engine {
         }
         let user37 = active.uid().username37();
         if self.db_tx.is_none() {
+            // Rev-647: a world without a database keeps the player's offers
+            // in its own book, trading while they are away.
+            #[cfg(all(since_647, before_742))]
+            self.stockmarket_apply_local(pid);
             self.release_logout(user37);
             return;
         }
@@ -341,6 +357,23 @@ impl Engine {
 
         if let Some(profile) = &profile {
             apply_profile(profile, &mut active.player, self.cache);
+            #[cfg(all(since_647, before_742))]
+            {
+                let mut book = profile.stockmarket.clone();
+                if self.db_tx.is_none() {
+                    // A world without a database: its own book has them.
+                    let user37 = active.uid().username37();
+                    let state = self.stockmarket_local.login(user37, &book.state);
+                    book = crate::stockmarket::StockBook {
+                        state,
+                        ops: book.ops,
+                        last_op: book.last_op,
+                    };
+                }
+                active.stockmarket = book.shown();
+                active.stockmarket_save = !book.ops.is_empty();
+                active.stockmarket_book = book;
+            }
         }
         if active.player.stats.xp.iter().all(|&s| s == 0) {
             apply_new_player_defaults(&mut active.player);
