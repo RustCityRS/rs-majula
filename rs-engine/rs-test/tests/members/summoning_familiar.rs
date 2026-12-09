@@ -819,6 +819,19 @@ fn a_death_sends_the_familiar_away_and_fills_the_bar() {
             )
             .expect("death");
         settle(engine, &mut client, 8);
+        // 647's death waits at its Items kept screen: confirming it (the close that queues the
+        // respawn) is what sends the familiar away.
+        engine
+            .run_script_by_name(
+                "[queue,death_respawn]",
+                Some(ScriptSubject::Player(uid)),
+                None,
+                Some(true),
+                Some(true),
+                None,
+            )
+            .expect("respawn");
+        settle(engine, &mut client, 8);
         assert!(familiar(engine, &client).is_none(), "dismissed");
         assert_eq!(varp(engine, &client, "lore_npc_head"), -1);
         assert_eq!(

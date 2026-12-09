@@ -655,8 +655,11 @@ fn fish(
     for (slot, (id, count)) in ids.into_iter().enumerate() {
         backpack.set(slot as u16, id, count as u32);
     }
+    // Level 99 with 99's xp: at 0 xp the first catch's xp sets the level back to 1, and the
+    // next cast stops at "You need at least 20 Fishing".
     p.stats.levels[FISHING] = 99;
     p.stats.base_levels[FISHING] = 99;
+    p.stats.xp[FISHING] = 130_344_310;
     for _ in 0..3 {
         engine.cycle();
     }

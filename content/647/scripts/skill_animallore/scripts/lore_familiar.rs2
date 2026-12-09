@@ -221,6 +221,10 @@ if_setevents(topstat_lore:spell_icon, 0, 0, ^no_op, $target, 0, false, false);
 // The orb's own "Follower Details" turns to tab 95 the same way (clientscript
 // lore_switchside_op(95, ...) sets the client's selected side).
 if_settabactive(95);
+// inv 530 goes to the client with the panel, which keeps it up to date while a familiar is out:
+// Items Kept on Death reads it (cache 786, [proc,script4592]). The panel's backdrop takes no
+// clicks.
+inv_transmit(lore_bob, lore_stats_side:com_0);
 
 // The familiar's clock: every 30 seconds, as the hourglass counts.
 // 2011's:
@@ -317,10 +321,13 @@ mes("You use your remaining pouch to renew your familiar.");
 // Call Follower: the familiar comes to the player's side.
 // 2011's: the 2011 wiki's Summoning/Starting (22 Apr 2011): the familiar reappears at the
 // player's side.
-// Void's, unconfirmed: the line when it does not fit, and the summon graphic on a call
-// (Summoning.kt, callFollower).
-// Not here: a call in a multi-combat area also sets the familiar on the player's foe (KB, Nov
-// 2011); that is familiar combat, the skill's later work.
+// 2011's: NeKyVDCaLpA 2011-04-27 @78: the line when it does not fit (a war tortoise called into a
+// small hut; that the click was Call Follower is inferred).
+// Void's, unconfirmed: the summon graphic on a call (Summoning.kt, callFollower).
+// 2011's: the 2011 wiki's Summoning/Starting (22 Apr 2011): "While in combat when called it will
+// engage in the fight provided it is a multi-way combat zone." (the KB's "Summoning - The
+// Basics", Nov 2011, says the same). The player's foe is the npc fighting them, within combat's
+// eight ticks (npc_combat.rs2, npc_check_notcombat); lore_combat.rs2 sets the familiar on it.
 [proc,lore_call]
 if (~lore_has_familiar = false) {
     return;
@@ -330,12 +337,15 @@ if (npc_finduid(%follower_uid) = false) {
 }
 def_coord $to = map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk);
 if ($to = null) {
-    mes("Your familiar is too large to fit in the area you are standing in. Move into a larger space and try again.");
+    mes("Your familiar is too large to fit into the area you are standing in. Move into a larger space and try again.");
     return;
 }
 npc_tele($to);
 npc_setmode(playerfollow);
 ~lore_summon_graphic(npc_type);
+if (add(%lastcombat, 8) > map_clock & %aggressive_npc ! null & ~lore_familiar_fights(false) = true) {
+    ~lore_familiar_set_on(%aggressive_npc);
+}
 
 // The familiar keeps up with its owner: one left on another level or far behind (a teleport,
 // stairs) is put back beside them.
@@ -354,6 +364,9 @@ if (%follower_uid ! npc_uid) {
 if (coordy(coord) ! coordy(npc_coord) | npc_range(coord) > 15) {
     npc_tele(map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk));
     npc_setmode(playerfollow);
+} else if (npc_getmode = null) {
+    // Its fight over (its foe dead or gone: lore_combat.rs2), it follows again.
+    npc_setmode(playerfollow);
 }
 
 // Sends the familiar away: the npc goes, Follower Details shuts and the orb is bare again. The
@@ -362,8 +375,12 @@ if (coordy(coord) ! coordy(npc_coord) | npc_range(coord) > 15) {
 if (~lore_has_familiar = false) {
     return;
 }
+// A beast of burden's load falls where it stood (lore_bob.rs2).
 if (npc_finduid(%follower_uid) = true) {
+    ~lore_bob_drop(npc_coord);
     npc_del;
+} else {
+    ~lore_bob_drop(coord);
 }
 %follower_uid = null;
 // 2011's: cache 786: clientscript 2471 (lore_hide_topstat) hides the orb's special icon and

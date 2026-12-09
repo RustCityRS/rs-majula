@@ -1,0 +1,301 @@
+// Beasts of burden: the familiars that carry items. Store and Interact on the familiar, the
+// Familiar Inventory, what a beast will not carry, Take BoB, and the items it drops when it goes.
+// Sources: .claude/647-summoning-recordings.md section 4 and .claude/647-summoning-phase-cd-sources.md
+// "Phase D". Marks: 2011's (a dated 2010-11 recording, cache 786 or the 2011 wiki), Void's,
+// unconfirmed, or No source found.
+// 2011's: cache 786:
+// - inv 530 lore_bob, 30 slots, holds the beast's items; the server keeps each beast to its own
+//   slots (lore_familiar's bob_slots, the 2011 wiki's Beast of Burden, 17 Apr 2011).
+// - 671 lore_bank "Familiar Inventory": 27 the beast's grid, 29 bobdump "Take BoB"; 665
+//   lore_bank_side: 0 the player's backpack beside it. Both grids are clientscript 150's
+//   (interface_inv_init_big), as for the trade screens.
+// - Take BoB is also 662:67 (Follower Details) and the orb's 747:12 / 747:21.
+// - The nine beasts have npc op3 "Store" (both forms of each); the six general ones carry
+//   param_1323=1, the three abyssal ones (essence only) do not.
+// - Items Kept on Death reads inv 530 ([proc,script4592]): "You have items stored on your beast
+//   of burden that will be dropped if either of you dies."
+
+// The slots the familiar out carries: 0 when it is no beast of burden.
+[proc,lore_bob_slots]()(int)
+if (~lore_has_familiar = false) {
+    return(0);
+}
+def_dbrow $row = ~lore_familiar_row;
+if ($row = null) {
+    return(0);
+}
+if (db_getfieldcount($row, lore_familiar:bob_slots) = 0) {
+    return(0);
+}
+return(db_getfield($row, lore_familiar:bob_slots, 0));
+
+// Whether the beast holds nothing.
+[proc,lore_bob_empty]()(boolean)
+if (inv_freespace(lore_bob) = inv_size(lore_bob)) {
+    return(true);
+}
+return(false);
+
+// Store on the familiar.
+// 2011's: Dp3ZOK9EaCc 2011-02-28 @196 and fweGHCP-UzU 2011-04-03 @65.5: "Interact / Store / Walk
+// here / Examine"; Store opens the Familiar Inventory (Dp3Z @198, fweG @67).
+// Not here: foragers' op3 is "Withdraw" (cache 786), the skill's later work.
+[opnpc3,_lore_familiar]
+if (~lore_bob_own = false) {
+    return;
+}
+if (~lore_bob_slots > 0) {
+    ~lore_bob_open;
+}
+
+// Interact on the familiar.
+// 2011's: fweGHCP-UzU @66 and HJgNNzK_r7Q 2011-06-03 @42: a beast of burden asks "Select an
+// Option" with "Chat" and "Store".
+// No source found: what each familiar says to Chat. The familiars' talk is the skill's later work,
+// so Chat ends the dialogue here.
+[opnpc1,_lore_familiar]
+if (~lore_bob_own = false) {
+    return;
+}
+if (~lore_bob_slots > 0) {
+    if (~p_choice2("Chat", 1, "Store", 2) = 2) {
+        ~lore_bob_open;
+    }
+}
+
+// Whether the npc clicked is the player's own familiar.
+// 2011's: lJyvAI0efmA 2011-01-15 @16: another player's familiar says "This is not your familiar."
+[proc,lore_bob_own]()(boolean)
+if (npc_uid ! %follower_uid) {
+    mes("This is not your familiar.");
+    return(false);
+}
+return(true);
+
+// Opens the Familiar Inventory beside the player's backpack.
+// 2011's:
+// - the side panel's ops: "Store-1 / Store-5 / Store-10 / Store-All / Store-X / Examine"
+//   (fweGHCP-UzU @68);
+// - the beast's ops: "...w-1 / ...w-5 / ...w-10 / ...w-All / ...w-X" (Dp3ZOK9EaCc @206, the left
+//   edge cropped by the uploader); read as Withdraw-1 to Withdraw-X;
+// - the grid is 6 across and 5 down for every beast, a smaller one filling the top rows (pack yak
+//   30 and war tortoise 18, Yi6oLl3ufAk 2011-03-17 @124, @128).
+// No source found: the rule that the panel will not open in combat (the 2011 wiki's Beast of
+// Burden says it cannot be "accessed" in combat; no message) is left to familiar combat.
+[proc,lore_bob_open]
+inv_transmit(lore_bob, lore_bank:lore_bob_layer);
+inv_transmit(inv, lore_bank_side:lore_bob_layer);
+if_openmain_side(lore_bank, lore_bank_side);
+runclientscript("interface_inv_init_big(lore_bank:lore_bob_layer, lore_bob, 6, 5, 0, null, \"Withdraw-1\", \"Withdraw-5\", \"Withdraw-10\", \"Withdraw-All\", \"Withdraw-X\", \"\", \"\", \"\", \"\")");
+if_setevents(lore_bank:lore_bob_layer, 0, 29, ~inv_ops(^if_op1, ^if_op2, ^if_op3, ^if_op4, ^if_op5, ^no_op, ^no_op, ^no_op, ^no_op, ^if_op10), 0, 0, false, false);
+runclientscript("interface_inv_init_big(lore_bank_side:lore_bob_layer, inv, 4, 7, 0, null, \"Store-1\", \"Store-5\", \"Store-10\", \"Store-All\", \"Store-X\", \"\", \"\", \"\", \"\")");
+if_setevents(lore_bank_side:lore_bob_layer, 0, 27, ~inv_ops(^if_op1, ^if_op2, ^if_op3, ^if_op4, ^if_op5, ^no_op, ^no_op, ^no_op, ^no_op, ^if_op10), 0, 0, false, false);
+
+[if_button1,lore_bank_side:lore_bob_layer] @lore_bob_store(last_slot, 1);
+[if_button2,lore_bank_side:lore_bob_layer] @lore_bob_store(last_slot, 5);
+[if_button3,lore_bank_side:lore_bob_layer] @lore_bob_store(last_slot, 10);
+[if_button4,lore_bank_side:lore_bob_layer] @lore_bob_store(last_slot, ^max_32bit_int);
+[if_button5,lore_bank_side:lore_bob_layer] @lore_bob_store(last_slot, 0);
+[if_button10,lore_bank_side:lore_bob_layer] ~inv_examine(last_slot);
+
+[if_button1,lore_bank:lore_bob_layer] @lore_bob_withdraw(last_slot, 1);
+[if_button2,lore_bank:lore_bob_layer] @lore_bob_withdraw(last_slot, 5);
+[if_button3,lore_bank:lore_bob_layer] @lore_bob_withdraw(last_slot, 10);
+[if_button4,lore_bank:lore_bob_layer] @lore_bob_withdraw(last_slot, ^max_32bit_int);
+[if_button5,lore_bank:lore_bob_layer] @lore_bob_withdraw(last_slot, 0);
+[if_button10,lore_bank:lore_bob_layer]
+def_obj $obj = inv_getobj(lore_bob, last_slot);
+if ($obj ! null) {
+    mes(oc_desc($obj));
+}
+
+[if_button1,lore_bank:closebutton] if_close;
+
+// 2011's: fweGHCP-UzU @70, and a second video (.claude/647-summoning-recordings.md): the note
+// comes as the Familiar Inventory closes with items stored.
+[if_close,lore_bank]
+if (~lore_bob_empty = false) {
+    mes("Note: anything your familiar is carrying when it disappears will be placed on the floor.");
+}
+
+// Store: $amount of the backpack slot's obj, 0 asking how many.
+[label,lore_bob_store](int $slot, int $amount)
+def_int $slots = ~lore_bob_slots;
+if ($slots <= 0) {
+    return;
+}
+def_obj $obj = inv_getobj(inv, $slot);
+if ($obj = null) {
+    return;
+}
+if (~lore_bob_carries($obj) = false) {
+    return;
+}
+if ($amount <= 0) {
+    p_countdialog;
+    if (last_int <= 0) {
+        return;
+    }
+    $amount = last_int;
+    if (inv_getobj(inv, $slot) ! $obj) {
+        return;
+    }
+}
+def_int $count = min($amount, inv_total(inv, $obj));
+$count = ~lore_bob_room($obj, $count, $slots);
+if ($count <= 0) {
+    // No source found: the line for a full beast.
+    mes("Your familiar has no space left to carry that.");
+    return;
+}
+inv_moveitem(inv, lore_bob, $obj, $count);
+
+// How many of $count the beast has room for in its $slots.
+[proc,lore_bob_room](obj $obj, int $count, int $slots)(int)
+def_int $used = calc(inv_size(lore_bob) - inv_freespace(lore_bob));
+if (oc_stackable($obj) = true) {
+    if (inv_total(lore_bob, $obj) > 0 | $used < $slots) {
+        return($count);
+    }
+    return(0);
+}
+return(min($count, calc($slots - $used)));
+
+// Whether the beast out will carry $obj; a line when not.
+// 2011's: the 2011 wiki's Beast of Burden (17 Apr 2011), Summoning (20 May 2011) and Spirit
+// terrorbird: no untradeable items, nothing "deemed too valuable" ("an individual value over
+// 50k", by its Grand Exchange price), rune and pure essence only in the three abyssal familiars,
+// which carry nothing else (7 unnoted).
+// This server has no Grand Exchange prices: an obj's cost stands in, as for trade_wealth.
+// No source found: any of the three lines; the first is the live wiki's (a later limit), the
+// other two are this server's.
+// No source found: the coin limit ("a maximum amount of coins, depending on the familiar"); no
+// limit is set.
+[proc,lore_bob_carries](obj $obj)(boolean)
+def_obj $item = oc_uncert($obj);
+def_boolean $essence = false;
+if ($item = blankrune | $item = blankrune_high) {
+    $essence = true;
+}
+if (nc_param(%lore_npc_head, param_1323) ! 1) {
+    // The abyssal familiars: unnoted essence only.
+    if ($essence = false | $obj ! $item) {
+        mes("Your familiar can't carry that item.");
+        return(false);
+    }
+    return(true);
+}
+if ($essence = true | oc_tradeable($obj) = false) {
+    mes("Your familiar can't carry that item.");
+    return(false);
+}
+if (oc_cost($item) > 50000) {
+    mes("This item is too valuable to trust to this familiar.");
+    return(false);
+}
+return(true);
+
+// Withdraw: $amount of the beast's slot's obj, 0 asking how many.
+[label,lore_bob_withdraw](int $slot, int $amount)
+if (~lore_bob_slots <= 0) {
+    return;
+}
+def_obj $obj = inv_getobj(lore_bob, $slot);
+if ($obj = null) {
+    return;
+}
+if ($amount <= 0) {
+    p_countdialog;
+    if (last_int <= 0) {
+        return;
+    }
+    $amount = last_int;
+    if (inv_getobj(lore_bob, $slot) ! $obj) {
+        return;
+    }
+}
+def_int $count = min($amount, inv_total(lore_bob, $obj));
+if (~lore_bob_take($obj, $count) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+~lore_bob_emptied;
+
+// Moves up to $count of $obj from the beast to the backpack; how many moved.
+[proc,lore_bob_take](obj $obj, int $count)(int)
+def_int $move = calc($count - inv_itemspace2(inv, $obj, $count, inv_size(inv)));
+if ($move > 0) {
+    inv_moveitem(lore_bob, inv, $obj, $move);
+}
+return($move);
+
+// 2011's: "Your beast of burden has no more items." (HJgNNzK_r7Q 2011-06-03; XjP_cjdgr8g
+// 2011-10-02, many times) after the beast is emptied; a Take BoB that leaves items behind adds no
+// line (HJgN @66-68).
+[proc,lore_bob_emptied]
+if (~lore_bob_empty = true) {
+    mes("Your beast of burden has no more items.");
+}
+
+// Take BoB: as much of the beast's load as the backpack holds.
+// 2011's: the 2011 wiki's Beast of Burden: "Players will only receive the amount of items the
+// inventory can hold, none will be dropped"; no choosing which. HJgNNzK_r7Q @28.5: the bars
+// appear in the backpack, no line.
+// No source found: Take BoB on a familiar that carries nothing (no beast of burden); nothing
+// happens. The line when the backpack is full and nothing moves.
+[proc,lore_take_bob]
+if (~lore_bob_slots <= 0) {
+    return;
+}
+def_int $moved = 0;
+def_int $slot = 0;
+while ($slot < inv_size(lore_bob)) {
+    def_obj $obj = inv_getobj(lore_bob, $slot);
+    if ($obj ! null) {
+        $moved = calc($moved + ~lore_bob_take($obj, inv_getnum(lore_bob, $slot)));
+    }
+    $slot = calc($slot + 1);
+}
+if ($moved = 0 & ~lore_bob_empty = false) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+~lore_bob_emptied;
+
+[if_button1,lore_bank:bobdump] ~lore_take_bob;
+
+[if_button1,lore_stats_side:bobdump]
+if (p_finduid(uid) = true) {
+    ~lore_take_bob;
+}
+
+[if_button6,topstat_lore:bob_layer]
+if (p_finduid(uid) = true) {
+    ~lore_take_bob;
+}
+
+[if_button1,topstat_lore:bob_op1]
+if (p_finduid(uid) = true) {
+    ~lore_take_bob;
+}
+
+// The beast's load on the floor as it goes: where it stood, else at its owner's feet, for five
+// minutes, seen by its owner first (inv_dropslot's receiver).
+// 2011's: "Your familiar has dropped all the items it was holding." (soHnQ0hPKt8 2010-12-23 @33,
+// a spirit terrorbird removed by the Corporeal Beast; the 2011 wiki's Beast of Burden, 17 Apr
+// 2011, for the end of its time, with "exactly five minutes" to pick them up). The dismiss
+// question says it drops them (eXsj-KUd-dE @28); a death drops them (cache 786, script4592).
+// No source found: who else sees them, and the line on a dismiss or a death (the same is used).
+// Call with the familiar's npc active when it has one.
+[proc,lore_bob_drop](coord $coord)
+if (~lore_bob_empty = true) {
+    return;
+}
+def_int $slot = 0;
+while ($slot < inv_size(lore_bob)) {
+    if (inv_getobj(lore_bob, $slot) ! null) {
+        inv_dropslot(lore_bob, $coord, $slot, 500);
+    }
+    $slot = calc($slot + 1);
+}
+mes("Your familiar has dropped all the items it was holding.");
