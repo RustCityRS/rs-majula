@@ -8,8 +8,8 @@
 @open_arrav_book;
 
 [label,open_arrav_book]
-if(%blackarmgang = ^phoenixgang_started) {
-    %blackarmgang = ^phoenixgang_read_book;
+if(%phoenixgang = ^phoenixgang_started) {
+    %phoenixgang = ^phoenixgang_read_book;
 }
 @book_flip_page(0, 0, 2, shieldofarrav_book);
 
