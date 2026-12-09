@@ -92,7 +92,7 @@ docker compose up -d       # start Postgres (its data survives restarts)
 cargo run -p rs-server     # build and run world 1 (node 10)
 ```
 
-Then open http://localhost:8080/rs2.cgi and log in with any name. Debug builds create the
+Then open http://localhost:8080/ and log in with any name. Debug builds create the
 account on first login and set up the database tables when they start, which is why Postgres
 has to be up first. The RSA keys and game content are already in the repo, so there's nothing
 to generate.
@@ -126,8 +126,9 @@ See [`rs-ether/README.md`](rs-ether/README.md) for more on the sidecar.
 
 ## Playing
 
-**In a browser (225–530).** Open http://localhost:8080/ in any browser with WebAssembly, phones
-included.
+**In a browser (225–742).** Open http://localhost:8080/ in any browser with WebAssembly, phones
+included. Each revision's web client in `public/<REV>/` is built by
+[rs-lazarus](https://github.com/RustCityRS/rs-lazarus) from the original client.
 
 **With the original Java client (225–289).** Find `public/<REV>/client.jar` for your revision and run:
 
@@ -443,15 +444,18 @@ ISAAC cipher) and every packet their client sends back.
 
 ### Watching
 
-**The player.** A world serves `/replay`: its own `client.js`, with `replay.js` loaded first.
-The console shows it in a frame and hands it the recording. The script pretends to be the
-world. It fakes the game connection, answers the login handshake, and pins `Math.random` while
-the client picks its ISAAC seeds, so it can cipher the recorded packets the same way. It also
+**The player.** A world serves `/replay`: its own client page and `client.js`, with `replay.js`
+loaded first. The console shows it in a frame and hands it the recording. The script pretends to
+be the world. It fakes the game connection, answers the login handshake, and pins `Math.random`
+while the client picks its ISAAC seeds, so it can cipher the recorded packets the same way. It
+logs the client in on the client's own game loop, as a click on the title screen would. It also
 runs the page on a virtual clock, so pause, speed and fast-forward drive the client's own game
-loop. Maps and models load from the world as usual.
+loop. Maps and models load from the world as usual: the client's update server connection goes
+through to it.
 
 A recording plays on a world of the revision it was recorded on, and the clients aren't changed
-at all. Whatever the script needs from a client (its login, scene state, camera, drawing step,
+at all. The client hands over its applet as `window.lazarusApplet`; whatever else the script
+needs (its login, game loop step, scene state, camera, minimap, title flames, drawing step,
 connection timeout) it finds in the client's code by pattern.
 
 **Seeking.** Fast-forward runs the client's game loop one 20ms tick per step, many steps at a
@@ -467,8 +471,7 @@ recent chat. Going back, or more than 15 seconds forward, logs the client out wi
 own logout packet and back in from the nearest keyframe, then fast-forwards from there. Nothing
 reloads.
 
-Replays play sound effects but no music. The client renders a whole song up front, which is
-seconds of heavy work, and would do it again on the fast clock.
+Replays play sound effects but no music, which on the fast clock would only start and stop.
 
 **Buffering.** While it plays, the page keeps a frame of the game every half second. A second,
 hidden, silent copy of the replay (the **scout**, at `/replay?scout=1`) sits under the replay
@@ -582,7 +585,7 @@ before `migrate`).
 | `--auto-register <BOOL>`       | `true` in debug, `false` in release                        | Create an account the first time an unknown name logs in (debug builds also make it staff level 3). In release, players register on the website.                                                      |
 | `--auto-migrate <BOOL>`        | `true` in debug, `false` in release                        | Apply database changes at startup. When off, the server only checks the schema and keeps logins offline until `rs-server migrate` has run.                                                            |
 | `--replay-days <DAYS>`         | `7` (`RS_REPLAY_DAYS`)                                     | Days to keep session recordings. `0` records nothing.                                                                                                                                                 |
-| `--block-multilog <BOOL>`      | `false` in debug, `true` in release (`RS_BLOCK_MULTILOG`)  | Refuse a login ("Login limit exceeded") while another account is online, on any world, from the same browser. Needs the web client patched by `deploy/web/patch.py`, which gives each browser its id. |
+| `--block-multilog <BOOL>`      | `false` in debug, `true` in release (`RS_BLOCK_MULTILOG`)  | Refuse a login ("Login limit exceeded") while another account is online, on any world, from the same browser. The web client keeps an id per browser, as the Java client does per computer.           |
 | `--max-playing-per-ip <N>`     | `2` in debug, `1` in release (`RS_MAX_PLAYING_PER_IP`)     | Accounts one address may have playing at once, across all worlds and lobbies ("Login limit exceeded" past it). `1` to `255`; give every world and lobby the same number.                              |
 | `--max-connections-per-ip <N>` | twice `--max-playing-per-ip` (`RS_MAX_CONNECTIONS_PER_IP`) | Game connections (lobby ones too) one address may hold at once on this server. `1` to `8192`. A bad value of either stops the server at startup with an error.                                        |
 
@@ -709,9 +712,6 @@ node, and the nodes join into one cluster for cross-world social features.
     - It writes a new key and patches `public/<rev>/client.js` to match. Run it on the server
       only, and never commit or upload the key. The Java client keeps the old key, so it can't
       log in afterwards.
-    - It also turns the web client's login uid (a fixed 1337 in the build) into a random id per
-      browser. Worlds log it with each login, so the staff console can link accounts played from
-      the same browser, the way it does by address.
 
 5. **Name nodes by hosts they can reach.** Give each world `--node-host` (its private IP or
    hostname) and every world the same `--cluster` list, e.g.
