@@ -287,6 +287,10 @@ scope=perm
 
 // 61
 [sheepherdervar]
+// Cache 786's varbits sheepherder_sheep_a..d on this varp show the
+// player's own sheep in the enclosure (herder_plaguesheep_N_enclosure), so
+// the client has to have it.
+transmit=yes
 scope=perm
 
 // 62
@@ -1592,6 +1596,9 @@ protect=no
 
 // 340
 [morttonmulti]
+// Sent to the client: cache 786's shades_razmire_multinpc and shades_ulsquire_multinpc pick their
+// form by its varbits razmire_visible and ulsquire_visible.
+transmit=yes
 scope=perm
 protect=no
 
@@ -6768,6 +6775,8 @@ transmit=yes
 // 1889
 [romcom_main]
 transmit=yes
+// Gunnar's Ground's progress, saved with the player (server key).
+scope=perm
 
 // 1890
 [vkq3_grid_1]
@@ -7699,14 +7708,23 @@ transmit=yes
 transmit=yes
 
 // 2150
-[varplayer_2150]
+[clan_charter_signatures_varp]
+// How many founders have signed the player's clan charter (0 to 4), kept by
+// the engine (rs-engine clan_founding.rs) for the Scribe's script. Cache 786
+// does not transmit varp 2150 and no clientscript reads it.
+transmit=no
+scope=temp
 
 // 2151
 [clan_rcw_transmit]
 transmit=yes
 
 // 2152
-[varplayer_2152]
+[clan_member_varp]
+// 1 while the player belongs to a clan, kept by the engine for the Scribe's
+// script (cache 786 does not transmit varp 2152 and no clientscript reads it).
+transmit=no
+scope=temp
 
 // 2153
 [varplayer_2153]
@@ -7784,7 +7802,10 @@ transmit=yes
 transmit=yes
 
 // 2176
-[varplayer_2176]
+// Cache 786's varp 2176 has no fields and no script reads it: the day (date_runeday) the
+// account first logged in, for the starting-area border (general_use/starting_area_border.rs2).
+[starting_area_account_day]
+scope=perm
 
 // 2177
 [varplayer_2177]

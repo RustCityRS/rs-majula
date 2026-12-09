@@ -90,6 +90,21 @@ fn login(engine: &mut Engine, name: &str, (x, level, z): (u16, u8, u16)) -> Harn
     client
 }
 
+/// `ticks`, keeping the game messages the client was sent.
+#[cfg(since_647)]
+fn ticks_heard(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
+    let mut heard = Vec::new();
+    for _ in 0..n {
+        engine.cycle();
+        heard.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, text)| text),
+        );
+    }
+    heard
+}
+
 fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
     (c.x(), c.z())
@@ -154,7 +169,12 @@ fn the_basement_levers_unlock_2011_s_doors() {
         ticks(engine, &mut client, 3);
         op_loc1(&mut client, DOOR_4TO7);
         ticks(engine, &mut client, 8);
+        #[cfg(before_647)]
         let beyond = (2 * DOOR_4TO7.1 - dx, 2 * DOOR_4TO7.2 - dz);
+        // 647 on: from beside the door, through the doorway to its frame's
+        // side (south, the door's angle 3).
+        #[cfg(since_647)]
+        let beyond = (DOOR_4TO7.1, DOOR_4TO7.2 - 1);
         assert_eq!(
             coord(engine, &client),
             beyond,
@@ -226,6 +246,84 @@ fn the_front_doors_open_from_outside_only() {
         ticks(engine, &mut client, 10);
         assert!(said("The doors won't open."));
         assert_eq!(coord(engine, &client), (3108, 3354));
+    });
+}
+
+/// Cache 786's nine basement doors (maps/l48_152.jm2, the same at 742): name, x, z, angle,
+/// a %ernestlever that unlocks the door (`ernest_door_unlocked`'s conditions), and its
+/// %ernestdoors bit.
+#[cfg(since_647)]
+const DOORS: [(&str, u16, u16, u8, i32, i32); 9] = [
+    ("1to2", 3105, 9765, 0, 0b111_0000, 0),
+    ("2to3", 3100, 9765, 0, 0b101_0000, 1),
+    ("4to5", 3105, 9760, 0, 0b001_0110, 2),
+    ("5to6", 3100, 9760, 0, 0b001_0000, 3),
+    ("8to9", 3100, 9755, 0, 0b100_0000, 4),
+    ("2to5", 3102, 9763, 3, 0b101_1000, 5),
+    ("3to6", 3097, 9763, 3, 0b001_0000, 6),
+    ("4to7", 3108, 9758, 3, 0b000_0110, 7),
+    ("5to8", 3102, 9758, 3, 0b001_0000, 8),
+];
+
+/// Each door's frame (loc_85) closes the doorway on the side the door's angle names: west at
+/// angle 0, south at angle 3. The frame is a wall, so from there the door is approached, not
+/// reached, and Open still takes the player through (2011 wiki, Ernest the Chicken rev 531094:
+/// "#Enter the northeastern door" from the ladder room, 4to7's frame side). Every unlocked door
+/// is crossed from its frame's side, then back from the other, and 4to7 is also walked up to
+/// from across the ladder room, as the bot did on world1.
+#[cfg(since_647)]
+#[test]
+fn every_basement_door_opens_from_its_frame_s_side_too() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (levers, doors) = (varp(engine, "ernestlever"), varp(engine, "ernestdoors"));
+        let walkable = |x: u16, z: u16| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000);
+        for (name, x, z, angle, lever, bit) in DOORS {
+            let (fx, fz): (i16, i16) = if angle == 0 { (-1, 0) } else { (0, -1) };
+            let at = |n: i16| (x.wrapping_add_signed(fx * n), z.wrapping_add_signed(fz * n));
+            let (frame, open) = (at(1), at(-1));
+            assert!(
+                walkable(frame.0, frame.1) && walkable(open.0, open.1),
+                "{name}'s two sides"
+            );
+            let door = (loc(engine, name), x, z);
+
+            // The frame's side, and for 4to7 a few tiles into the ladder room too.
+            let mut starts = vec![frame];
+            if name == "4to7" {
+                starts.push(
+                    (3..=4)
+                        .map(at)
+                        .find(|&(x, z)| walkable(x, z))
+                        .expect("a ladder-room tile south of 4to7"),
+                );
+            }
+            for start in starts {
+                let mut client = login(engine, &format!("ernest_{name}"), (start.0, 0, start.1));
+                let player = engine.harness_player_mut(client.pid).unwrap();
+                player.vars.set(levers, VarValue::Int(lever));
+                player.vars.set(doors, VarValue::Int(1 << bit));
+                let _ = engine.script_errors.take();
+
+                op_loc1(&mut client, door);
+                let mut heard = ticks_heard(engine, &mut client, 12);
+                assert_eq!(
+                    coord(engine, &client),
+                    open,
+                    "{name}: through from {start:?}"
+                );
+                op_loc1(&mut client, door);
+                heard.extend(ticks_heard(engine, &mut client, 8));
+                assert_eq!(coord(engine, &client), frame, "{name}: and back");
+
+                assert!(
+                    !heard.iter().any(|m| m == "I can't reach that!"),
+                    "{name}: {heard:?}"
+                );
+                let errors = engine.script_errors.take();
+                assert!(errors.is_empty(), "{name}: {errors:?}");
+            }
+        }
     });
 }
 
@@ -374,5 +472,56 @@ fn ernest_pays_2011s_reward() {
             3,
             "Ernest the Chicken complete"
         );
+    });
+}
+
+/// The quest's items lie in 2011's Draynor Manor (maps/o48_52.jm2, o48_152.jm2), and a player
+/// beside each one can take it: the poison in the kitchen, the rubber tube in the skeleton's
+/// room, the spade, the fish food upstairs and the oil can in the basement.
+#[cfg(before_647)]
+const ITEMS: [(&str, u16, u8, u16); 5] = [
+    ("poison", 3097, 0, 3366),
+    ("rubber_tube", 3111, 0, 3367),
+    ("spade", 3120, 0, 3359),
+    ("fish_food", 3108, 1, 3356),
+    ("oil_can", 3092, 0, 9755),
+];
+#[cfg(since_647)]
+const ITEMS: [(&str, u16, u8, u16); 5] = [
+    ("poison", 3100, 0, 3364),
+    ("rubber_tube", 3111, 0, 3367),
+    ("spade", 3121, 0, 3361),
+    ("fish_food", 3108, 1, 3356),
+    ("oil_can", 3092, 0, 9755),
+];
+
+#[test]
+fn the_quest_items_lie_in_the_manor() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        for (name, x, level, z) in ITEMS {
+            let obj = engine.cache.objs.get_by_debugname(name).unwrap().id;
+            assert!(
+                engine
+                    .zones
+                    .zone(x, level, z)
+                    .is_some_and(|zone| zone.get_obj(x, z, obj, None).is_some()),
+                "{name} lies at {x},{level},{z}"
+            );
+            let (bx, bz) = next_to(x, level, z);
+            let mut client = login(engine, &format!("ernest_{name}"), (bx, level, bz));
+            client.op_obj(3, x, z, obj);
+            ticks(engine, &mut client, 6);
+            let held = engine
+                .harness_player(client.pid)
+                .unwrap()
+                .invs
+                .get(&inv)
+                .unwrap()
+                .total(obj);
+            assert_eq!(held, 1, "{name} taken from {x},{level},{z}");
+            assert!(engine.script_errors.take().is_empty(), "{name}");
+        }
     });
 }
