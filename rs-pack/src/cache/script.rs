@@ -9,6 +9,13 @@ pub struct ScriptProvider {
     pub names: FxHashMap<Box<str>, i32>,
     pub scripts: Box<[Option<Arc<Script>>]>,
     pub lookups: FxHashMap<i32, i32>,
+    /// The scripts of component triggers, by lookup key, each with the component it is for.
+    /// The compiler keys a component's script by `component << 10` cut to 32 bits, which keeps
+    /// only 6 bits of the interface: `ame_rewards:accept` (202:26) and
+    /// `glidermap:desert_button` (138:26) share a key, as any two interfaces 64 apart do.
+    /// [`ScriptProvider::with_component_keys`] fills this from the names, so each click runs
+    /// its own component's script.
+    pub components: FxHashMap<i32, Vec<(i32, i32)>>,
 }
 
 impl ScriptProvider {
@@ -59,7 +66,66 @@ impl ScriptProvider {
             names,
             scripts: Box::from(scripts),
             lookups,
+            components: FxHashMap::default(),
         }
+    }
+
+    /// Resolves each component trigger's script (`[if_button1,interface:component]`) to the
+    /// component it names, by `pack/interface.pack` in `pack_dir`, so that scripts sharing a
+    /// lookup key stay apart (see [`ScriptProvider::components`]). Without the pack, keeps the
+    /// compiler's keys alone.
+    pub fn with_component_keys(mut self, pack_dir: &Path) -> Self {
+        let Ok(pack) = fs::read_to_string(pack_dir.join("interface.pack")) else {
+            return self;
+        };
+        let lines: Vec<(&str, &str)> = pack.lines().filter_map(|l| l.split_once('=')).collect();
+        let interfaces: FxHashMap<&str, &str> = lines
+            .iter()
+            .filter(|(key, _)| !key.contains(':'))
+            .copied()
+            .collect();
+        let mut ids: FxHashMap<String, i32> = FxHashMap::default();
+        for (key, name) in &lines {
+            let Some((interface, com)) = key.split_once(':') else {
+                continue;
+            };
+            let (Some(parent), Ok(i), Ok(c)) = (
+                interfaces.get(interface),
+                interface.parse::<i32>(),
+                com.parse::<i32>(),
+            ) else {
+                continue;
+            };
+            ids.insert(format!("{parent}:{name}"), (i << 16) | c);
+        }
+        let mut components: FxHashMap<i32, Vec<(i32, i32)>> = FxHashMap::default();
+        for script in self.scripts.iter().flatten() {
+            let info = &script.info;
+            // A type key: `(t << 10) | (0x2 << 8) | trigger`.
+            if info.lookup == -1 || (info.lookup >> 8) & 0x3 != 0x2 {
+                continue;
+            }
+            let Some(subject) = info
+                .name
+                .strip_prefix('[')
+                .and_then(|n| n.strip_suffix(']'))
+                .and_then(|n| n.split_once(','))
+                .map(|(_, subject)| subject)
+            else {
+                continue;
+            };
+            if !subject.contains(':') {
+                continue;
+            }
+            if let Some(&com) = ids.get(subject) {
+                components
+                    .entry(info.lookup)
+                    .or_default()
+                    .push((com, script.id));
+            }
+        }
+        self.components = components;
+        self
     }
 
     pub fn io(&mut self, dat_path: &Path, idx_path: &Path) -> anyhow::Result<()> {
@@ -99,12 +165,21 @@ impl ScriptProvider {
         t: Option<i32>,
         c: Option<i32>,
     ) -> Option<&Arc<Script>> {
-        t.and_then(|t| self.get_by_lookup(Self::type_key(trigger, t)))
-            .or_else(|| {
-                c.filter(|&c| c != -1)
-                    .and_then(|c| self.get_by_lookup(Self::category_key(trigger, c)))
-            })
-            .or_else(|| self.get_by_lookup(trigger))
+        t.and_then(|t| {
+            let key = Self::type_key(trigger, t);
+            match self.components.get(&key) {
+                Some(scripts) => scripts
+                    .iter()
+                    .find(|&&(com, _)| com == t)
+                    .and_then(|&(_, id)| self.get_by_id(id)),
+                None => self.get_by_lookup(key),
+            }
+        })
+        .or_else(|| {
+            c.filter(|&c| c != -1)
+                .and_then(|c| self.get_by_lookup(Self::category_key(trigger, c)))
+        })
+        .or_else(|| self.get_by_lookup(trigger))
     }
 
     pub fn get_by_name(&self, name: &str) -> Option<&Arc<Script>> {

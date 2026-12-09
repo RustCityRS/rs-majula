@@ -41,6 +41,7 @@ fn every_revision_compiles_and_lints() {
                         idx.len()
                     ));
                 }
+                component_scripts_resolve_to_themselves(rev, &dat, &idx, &pack, &mut failures);
             }
             Err(e) => failures.push(format!("{rev}: {e}")),
         }
@@ -51,4 +52,35 @@ fn every_revision_compiles_and_lints() {
         "content failed to compile or lint:\n  {}",
         failures.join("\n  ")
     );
+}
+
+/// Every component trigger's script (`[if_button1,interface:component]`) is the one a click on
+/// its component runs, though the compiler's lookup keys keep only 6 bits of the interface
+/// (`ame_rewards:accept`, 202:26, and `glidermap:desert_button`, 138:26, share one).
+fn component_scripts_resolve_to_themselves(
+    rev: &str,
+    dat: &[u8],
+    idx: &[u8],
+    pack: &Path,
+    failures: &mut Vec<String>,
+) {
+    use rs_pack::cache::script::ScriptProvider;
+    let scripts = ScriptProvider::from_bytes(dat, idx).with_component_keys(pack);
+    for (&key, entries) in &scripts.components {
+        for &(com, id) in entries {
+            let ran = scripts
+                .get_by_trigger(key & 0xff, Some(com), None)
+                .map(|s| s.id);
+            if ran != Some(id) {
+                let name = |id: i32| scripts.get_by_id(id).map(|s| s.info.name.to_string());
+                failures.push(format!(
+                    "{rev}: a click on {}:{} runs {:?}, not {:?}",
+                    com >> 16,
+                    com & 0xffff,
+                    ran.and_then(name),
+                    name(id)
+                ));
+            }
+        }
+    }
 }
