@@ -2,10 +2,14 @@ mod admin;
 mod app;
 mod cached;
 mod date;
+#[cfg(since_647)]
+mod mail;
 mod metrics;
 mod news_render;
 mod rate_limit;
 mod routes;
+#[cfg(since_647)]
+mod session;
 mod templates;
 mod theme;
 mod token;
@@ -66,6 +70,19 @@ struct Args {
     turnstile_site_key: Option<String>,
     #[arg(long, env = "RS_TURNSTILE_SECRET", hide_env_values = true)]
     turnstile_secret: Option<String>,
+    /// Resend's API key, for the email registration pages' codes. Without
+    /// one the site runs and those pages say they can't send.
+    #[cfg(since_647)]
+    #[arg(long, env = "RS_RESEND_API_KEY", hide_env_values = true)]
+    resend_api_key: Option<String>,
+    /// Who the site's email comes from.
+    #[cfg(since_647)]
+    #[arg(long, env = "RS_MAIL_FROM", default_value = "noreply@tylertelis.com")]
+    mail_from: String,
+    /// Where email is sent: Resend's API, or a stand-in for testing.
+    #[cfg(since_647)]
+    #[arg(long, env = "RS_MAIL_API_URL", default_value = mail::RESEND_URL, hide = true)]
+    mail_api_url: String,
     #[arg(long, env = "RS_WEB_MEDIA_DIR")]
     media_dir: Option<PathBuf>,
     /// The site's look: `auto` is the 2004 winter one from 7 December to
@@ -187,6 +204,20 @@ async fn main() -> Result<()> {
             ));
         }
     };
+    #[cfg(since_647)]
+    let mail = match args.resend_api_key {
+        Some(key) => Some(
+            mail::Mailer::new(key, args.mail_from, args.mail_api_url)
+                .context("RS_RESEND_API_KEY or RS_MAIL_FROM")?,
+        ),
+        None => {
+            warn!(
+                "RS_RESEND_API_KEY isn't set, so email registration can't send its codes \
+                 (everything else, logins included, works)"
+            );
+            None
+        }
+    };
     let site = SiteConfig {
         https: args.https,
         public_host: args.public_host,
@@ -208,7 +239,11 @@ async fn main() -> Result<()> {
         // hand in SQL shows within it.
         latest_news: Cached::new(Duration::from_secs(300)),
         tokens: SignInTokens::new(),
+        #[cfg(since_647)]
+        sessions: session::tokens(&pepper),
         turnstile,
+        #[cfg(since_647)]
+        mail,
         // A registration takes 3; the rest is room for names already taken.
         name_checks: RateLimit::new(30, Duration::from_secs(60)),
         worlds,
