@@ -3604,6 +3604,38 @@ impl ActivePlayer {
     pub fn buildappearance(&mut self, inv_id: TypeId) {
         self.player.info.appearance = Some(inv_id);
         self.player.info.masks |= PlayerInfoProt::Appearance as u16;
+        #[cfg(since_647)]
+        self.mirror_design();
+    }
+
+    /// Rev-647: copies the player's body kits and colours into the character
+    /// design varcs (`playerdesign3_*`) on the server's side only, no packet
+    /// sent. 2011's make-over interfaces open on the player's current kits and
+    /// colours, and a script reads what the player has by reading these. It
+    /// waits while the player is at the character design screen, whose varcs
+    /// are the choices not yet applied (`applydesign`).
+    ///
+    /// # Call Stack
+    ///
+    /// **Called by:** [`buildappearance`](Self::buildappearance),
+    /// [`on_login`](EnginePlayer::on_login)
+    #[cfg(since_647)]
+    fn mirror_design(&mut self) {
+        if self.player.allow_design {
+            return;
+        }
+        let varcs = engine().varcs();
+        let design = engine().layout.design;
+        for (slot, id) in design.into_iter().enumerate() {
+            let value = match slot {
+                0..7 => self.player.body[slot],
+                _ => i32::from(self.player.colours[slot - 7]),
+            };
+            let Some(varc) = varcs.get_by_id(TypeId::new(id), false) else {
+                continue;
+            };
+            self.player.varcs[varcs.index(id, false)] = VarValue::from_int(varc.var_type, value);
+        }
     }
 
     /// Recalculates the player's combat level and, if it changed, rebuilds the
@@ -4539,6 +4571,8 @@ impl EnginePlayer for ActivePlayer {
         {
             self.player.info.masks |= PlayerInfoProt::Appearance as u16;
         }
+        #[cfg(since_647)]
+        self.mirror_design();
         self.rebuild_normal(false);
         self.chat_filter_settings();
         #[cfg(since_254)]
