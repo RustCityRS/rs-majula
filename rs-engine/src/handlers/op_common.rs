@@ -64,24 +64,69 @@ pub fn component_protected(active: &ActivePlayer, com: ComId) -> bool {
     }
     #[cfg(since_530)]
     {
-        let mut iface = (com as u32 >> 16) as u16;
-        for _ in 0..16 {
-            if [
-                active.player.modal_main,
-                active.player.modal_side,
-                active.player.modal_chat,
-            ]
-            .contains(&Some(iface))
-            {
-                return true;
-            }
-            let Some((parent, _)) = active.player.subs.holder(iface) else {
-                break;
-            };
-            iface = (parent as u32 >> 16) as u16;
-        }
-        false
+        on_modal(active, (com as u32 >> 16) as u16)
     }
+}
+
+/// Whether `iface` is a modal or mounted, at any depth, on one.
+#[cfg(since_530)]
+pub fn on_modal(active: &ActivePlayer, mut iface: u16) -> bool {
+    for _ in 0..16 {
+        if [
+            active.player.modal_main,
+            active.player.modal_side,
+            active.player.modal_chat,
+        ]
+        .contains(&Some(iface))
+        {
+            return true;
+        }
+        let Some((parent, _)) = active.player.subs.holder(iface) else {
+            break;
+        };
+        iface = (parent as u32 >> 16) as u16;
+    }
+    false
+}
+
+/// The modals on screen, and what is mounted on them: what a CLOSE_MODAL from
+/// the client takes down.
+#[cfg(since_647)]
+pub fn modal_interfaces(active: &ActivePlayer) -> Vec<u16> {
+    let mut open: Vec<u16> = [
+        active.player.modal_main,
+        active.player.modal_side,
+        active.player.modal_chat,
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+    open.extend(
+        active
+            .player
+            .subs
+            .open
+            .values()
+            .map(|&(sub, _)| sub)
+            .filter(|&sub| on_modal(active, sub)),
+    );
+    open
+}
+
+/// Whether `com` is on an interface the client's own CLOSE_MODAL took down
+/// this tick or the last. The client runs a button's onop first, and a
+/// clientscript that closes the interface (the Bank PIN keypad's Exit,
+/// `bankpin_cancel`) sends CLOSE_MODAL before the IF_BUTTON for the same click,
+/// which can reach the server after the close.
+#[cfg(since_647)]
+pub fn closed_by_client(active: &ActivePlayer, com: ComId) -> bool {
+    let iface = (com as u32 >> 16) as u16;
+    active
+        .player
+        .client_closed
+        .as_ref()
+        .is_some_and(|(clock, closed)| engine().clock <= clock + 1 && closed.contains(&iface))
+        && !active.player.is_interface_open(iface)
 }
 
 #[cfg(since_530)]
