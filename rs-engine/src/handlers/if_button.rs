@@ -3,6 +3,8 @@ use crate::active_player::ActivePlayer;
 use crate::core::engine;
 use crate::core::engine_mut;
 use crate::handlers::ClientGameHandler;
+#[cfg(since_647)]
+use crate::handlers::op_common::closed_by_client;
 #[cfg(all(since_530, before_647))]
 use crate::handlers::op_common::obj_at;
 use crate::handlers::op_common::{component, component_protected, require_held, transmitted_inv};
@@ -107,6 +109,13 @@ fn handle(
         return Ok(());
     }
 
+    // The client's own CLOSE_MODAL closed it: the click is the one that
+    // closed it, not a request for a closed interface.
+    #[cfg(since_647)]
+    if closed_by_client(active, com) {
+        return Ok(());
+    }
+
     let _interface = component(active, com)?;
     #[cfg(before_647)]
     if !if3 {
@@ -132,6 +141,14 @@ fn handle(
         return Err(ScriptError::Client(format!(
             "Interface option {op} is disabled: {com}, slot {slot}"
         )));
+    }
+
+    #[cfg(all(since_647, before_742))]
+    if if3
+        && (crate::clan_settings::button(active, op, com, slot)
+            || crate::clan_founding::button(active, op, com))
+    {
+        return Ok(());
     }
 
     let inventory_click = if if3 {
