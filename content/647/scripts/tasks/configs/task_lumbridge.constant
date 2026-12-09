@@ -88,4 +88,12 @@
 // surface only. It leaves out Lumbridge Swamp's spiders (n49_49, z 3182-3195) and the goblins by Draynor Manor
 // and the H.A.M. camp (n49_50, x 3141-3170).
 ^lumbridge_lower_bound = 0_49_50_44_0
-^lumbridge_upper_bound = 3_50_51_63_15
+^lumbridge_upper_bound = 0_50_51_63_15
+// Bits 2-7 of %task_lumbridge_tracking: Building Up Strength's steps, each made in Lumbridge. Enchanting the
+// amulet there with all six set completes it (the wiki copies: enchant "only after completing the above").
+^task_lumbridge_strength_gold_bar = 2
+^task_lumbridge_strength_ruby = 3
+^task_lumbridge_strength_ruby_amulet = 4
+^task_lumbridge_strength_wool = 5
+^task_lumbridge_strength_ball_of_wool = 6
+^task_lumbridge_strength_strung_amulet = 7

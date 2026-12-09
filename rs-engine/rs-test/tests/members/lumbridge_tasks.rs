@@ -563,8 +563,9 @@ fn the_draynor_potter_s_house_completes_just_add_water_very_potter_and_hotpot() 
         assert!(completed(&said, "Very Potter"), "{said:?}");
         assert!(!completed(&said, "Hotpot"), "{said:?}");
 
-        // The unfired pot, slot 0, in the oven (also approached from the east).
-        engine.harness_telejump(client.pid, 3095, 0, 3283);
+        // The unfired pot, slot 0, in the oven, approached from the west (see the clay ring's
+        // firing).
+        engine.harness_telejump(client.pid, 3093, 0, 3283);
         tick_said(engine, &mut client, 2);
         let slot = slot_of(engine, &client, "pot_unfired");
         client.op_loc_t(
@@ -1286,5 +1287,330 @@ fn fire_blast_at_a_goblin_outside_lumbridge_completes_nothing() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         assert!(!fire_blast_goblin(engine, "task_blast_away", |x, z| x < 3150 && z < 4000));
+    });
+}
+
+/// The water altar inside the Water Temple (loc 2480, l54_75 at 27,35: 3483,4835).
+const WATER_ALTAR: (u16, u8, u16) = (3483, 0, 4835);
+const RUNECRAFT: usize = 20;
+
+/// Binds `essence` pure essence at the water altar at Runecrafting `level`, and gives what was said.
+fn bind_water_runes(engine: &mut Engine, name: &str, level: u16, essence: u16) -> Vec<String> {
+    let mut client = at_loc(engine, name, WATER_ALTAR, &[("blankrune", essence)], &[(RUNECRAFT, level)]);
+    let slot = slot_of(engine, &client, "blankrune");
+    client.op_loc_t(
+        WATER_ALTAR.0,
+        WATER_ALTAR.2,
+        TypeId::from_int(2480),
+        BACKPACK,
+        slot,
+        obj_id(engine, "blankrune"),
+    );
+    tick_said(engine, &mut client, 12)
+}
+
+/// "Slippery When Wet" (task 88): "Craft a water rune at the Water Altar." One essence at level
+/// 5 binds one water rune: 88, not 356.
+#[test]
+fn a_water_rune_at_the_water_altar_completes_slippery_when_wet() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let said = bind_water_runes(engine, "task_water1", 5, 1);
+        assert!(completed(&said, "Slippery When Wet"), "{said:?}");
+        assert!(!completed(&said, "Not Waving But Drowning"), "{said:?}");
+    });
+}
+
+/// "Not Waving But Drowning" (task 356): "Craft at least 100 water runes simultaneously". At
+/// level 99 each essence binds six (99 / 19 + 1): 17 essence make 102 in one bind.
+#[test]
+fn a_hundred_water_runes_in_one_bind_completes_not_waving_but_drowning() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let said = bind_water_runes(engine, "task_water100", 99, 17);
+        assert!(completed(&said, "Not Waving But Drowning"), "{said:?}");
+    });
+}
+
+fn held(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(obj_id(engine, name))
+}
+
+/// Uses held obj `used` on held obj `on` (IF_BUTTONT).
+fn use_held(engine: &Engine, client: &mut HarnessClient, used: &str, on: &str) {
+    let (us, os) = (slot_of(engine, client, used), slot_of(engine, client, on));
+    client.if_button_t(BACKPACK, us, obj_id(engine, used), BACKPACK, os, obj_id(engine, on));
+}
+
+/// Casts Lvl-3 Enchant (magic:sb24) on the held strung ruby amulet.
+fn enchant_ruby_amulet(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
+    let slot = slot_of(engine, client, "strung_ruby_amulet");
+    client.if_button_t(
+        com("magic:sb24"),
+        0xFFFF,
+        TypeId::NULL,
+        BACKPACK,
+        slot,
+        obj_id(engine, "strung_ruby_amulet"),
+    );
+    tick_said(engine, client, 6)
+}
+
+/// "Building Up Strength" (task 352): "Create an amulet of strength, performing each step in
+/// Lumbridge." Gold smelted at Lumbridge's furnace, a ruby cut, the amulet cast there, wool sheared
+/// in the pen north of the castle and spun on the castle's wheel, the amulet strung, then
+/// enchanted: the enchant completes it.
+#[test]
+fn every_step_of_an_amulet_of_strength_in_lumbridge_completes_building_up_strength() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, said) = smelt_at_lumbridge(
+            engine,
+            "task_strength",
+            (3226, 0, 3256),
+            &[
+                ("gold_ore", 1),
+                ("uncut_ruby", 1),
+                ("chisel", 1),
+                ("amulet_mould", 1),
+                ("shears", 1),
+                ("cosmicrune", 1),
+                ("firerune", 5),
+            ],
+            "skillmulti2010:e",
+        );
+        assert_eq!(held(engine, &client, "gold_bar"), 1, "{said:?}");
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        // Level 99 with its xp (in tenths), or the levels fall back to the xp's.
+        for (stat, lvl) in [(CRAFTING, 99), (MAGIC, 99)] {
+            player.stats.levels[stat] = lvl;
+            player.stats.base_levels[stat] = lvl;
+            player.stats.xp[stat] = 130_344_310;
+        }
+        let mut all = said;
+
+        use_held(engine, &mut client, "chisel", "uncut_ruby");
+        all.extend(tick_said(engine, &mut client, 4));
+        assert_eq!(held(engine, &client, "ruby"), 1, "{all:?}");
+
+        let slot = slot_of(engine, &client, "gold_bar");
+        client.op_loc_t(3226, 3256, TypeId::from_int(45310), BACKPACK, slot, obj_id(engine, "gold_bar"));
+        all.extend(tick_said(engine, &mut client, 6));
+        client.if_button(1, com("crafting_gold:ruby_amulet"), 0xFFFF, TypeId::NULL);
+        all.extend(tick_said(engine, &mut client, 6));
+        assert_eq!(held(engine, &client, "unstrung_ruby_amulet"), 1, "{all:?}");
+
+        // A sheep of the pen (289's sheep get away one time in four).
+        let unshorn = engine.cache.npcs.get_by_debugname("sheepunsheered").unwrap().id;
+        for _ in 0..12 {
+            let (nid, x, z) = engine
+                .npc_list
+                .npcs
+                .iter()
+                .flatten()
+                .filter(|n| n.npc.base_type == unshorn)
+                .map(|n| {
+                    let c = n.npc.pathing.coord;
+                    (n.npc.uid.nid(), c.x(), c.z())
+                })
+                .filter(|&(_, x, z)| (3194..=3210).contains(&x) && (3265..=3274).contains(&z))
+                .next()
+                .expect("an unshorn sheep in the pen");
+            engine.harness_telejump(client.pid, x, 0, z + 1);
+            tick_said(engine, &mut client, 3);
+            client.op_npc(1, nid);
+            all.extend(tick_said(engine, &mut client, 15));
+            if held(engine, &client, "wool") > 0 {
+                break;
+            }
+        }
+        assert_eq!(held(engine, &client, "wool"), 1, "{all:?}");
+
+        engine.harness_telejump(client.pid, 3209, 1, 3213);
+        tick_said(engine, &mut client, 2);
+        let slot = slot_of(engine, &client, "wool");
+        client.op_loc_t(3209, 3212, TypeId::from_int(36970), BACKPACK, slot, obj_id(engine, "wool"));
+        all.extend(tick_said(engine, &mut client, 8));
+        assert_eq!(held(engine, &client, "ball_of_wool"), 1, "{all:?}");
+
+        use_held(engine, &mut client, "ball_of_wool", "unstrung_ruby_amulet");
+        all.extend(tick_said(engine, &mut client, 4));
+        assert_eq!(held(engine, &client, "strung_ruby_amulet"), 1, "{all:?}");
+        assert!(!completed(&all, "Building Up Strength"), "{all:?}");
+
+        let said = enchant_ruby_amulet(engine, &mut client);
+        assert_eq!(held(engine, &client, "amulet_of_strength"), 1, "{said:?}");
+        assert!(completed(&said, "Building Up Strength"), "{said:?}");
+    });
+}
+
+/// An amulet of strength enchanted in Lumbridge from a strung amulet made elsewhere completes
+/// nothing.
+#[test]
+fn enchanting_a_strung_ruby_amulet_alone_completes_nothing() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_loc(
+            engine,
+            "task_strength_none",
+            (3226, 0, 3256),
+            &[("strung_ruby_amulet", 1), ("cosmicrune", 1), ("firerune", 5)],
+            &[(MAGIC, 99)],
+        );
+        let said = enchant_ruby_amulet(engine, &mut client);
+        assert_eq!(held(engine, &client, "amulet_of_strength"), 1, "{said:?}");
+        assert!(!completed(&said, "Building Up Strength"), "{said:?}");
+    });
+}
+
+/// Soft clay on a ring mould makes an unfired clay ring at Crafting 4, for 11.5 xp; at 3 it does
+/// not.
+#[test]
+fn soft_clay_on_a_ring_mould_makes_an_unfired_clay_ring() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (level, made) in [(4u16, 1u32), (3, 0)] {
+            let mut client = at_loc(
+                engine,
+                &format!("task_ring_mould_{level}"),
+                (3222, 0, 3218),
+                &[("softclay", 1), ("ring_mould", 1)],
+                &[(CRAFTING, level)],
+            );
+            let xp = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING];
+            use_held(engine, &mut client, "softclay", "ring_mould");
+            let said = tick_said(engine, &mut client, 4);
+            assert_eq!(held(engine, &client, "clay_ring_unfired"), made, "{level}: {said:?}");
+            assert_eq!(held(engine, &client, "softclay"), 1 - made, "{level}");
+            let gained = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING] - xp;
+            assert_eq!(gained, if made == 1 { 115 } else { 0 }, "{level}");
+        }
+    });
+}
+
+/// "Artisan Crafting" (task 99): "Create a clay ring." The unfired ring in the Draynor potter's
+/// oven (at Crafting 99 nothing cracks) makes one, for 8.5 xp.
+#[test]
+fn firing_a_clay_ring_completes_artisan_crafting() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_loc(
+            engine,
+            "task_clay_ring",
+            (3094, 0, 3283),
+            &[("clay_ring_unfired", 1)],
+            &[(CRAFTING, 99)],
+        );
+        // The oven (l48_51, 22 19, rotation 2) is approached from the west: its forceapproach=east
+        // turns with it.
+        engine.harness_telejump(client.pid, 3093, 0, 3283);
+        tick_said(engine, &mut client, 2);
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING];
+        client.op_loc_t(
+            3094,
+            3283,
+            TypeId::from_int(11601),
+            BACKPACK,
+            0,
+            obj_id(engine, "clay_ring_unfired"),
+        );
+        let said = tick_said(engine, &mut client, 12);
+        assert_eq!(held(engine, &client, "clay_ring"), 1, "{said:?}");
+        assert_eq!(engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING] - xp, 85);
+        assert!(completed(&said, "Artisan Crafting"), "{said:?}");
+    });
+}
+
+/// Uses held obj `item` on npc `npc` beside it, plays out the dialogue with `choices`, and gives
+/// the player and what was said.
+fn use_on_npc(
+    engine: &mut Engine,
+    player: &str,
+    npc: &str,
+    item: &str,
+    setup: impl Fn(&mut Engine, &HarnessClient),
+    choices: &[&str],
+) -> (HarnessClient, Vec<String>) {
+    let mut client = login(engine, player, 3222, 3218);
+    let (nid, x, y, z) = beside(engine, npc);
+    engine.harness_telejump(client.pid, x, y, z);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let id = obj_id(engine, item);
+    engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap().set(0, id, 1);
+    setup(engine, &client);
+    tick_said(engine, &mut client, 3);
+    client.op_npc_t(nid, BACKPACK, 0, id);
+    // A use that opens no chat box leaves converse idle to its end, and a client silent for
+    // 400 ticks is logged out: 40 ticks is the end of any of these talks.
+    let talk = converse(engine, &mut client, choices, 40);
+    let mut said = talk.messages;
+    said.extend(tick_said(engine, &mut client, 4));
+    (client, said)
+}
+
+/// "Bless Is More" (task 100): "Have a clay ring blessed." A clay ring used on Father Aereck after
+/// The Restless Ghost becomes a ring of devotion; before it, nothing happens.
+#[test]
+fn father_aereck_blessing_a_clay_ring_completes_bless_is_more() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (client, said) = use_on_npc(
+            engine,
+            "task_bless_before",
+            "father_aereck",
+            "clay_ring",
+            |_, _| {},
+            &[],
+        );
+        assert_eq!(held(engine, &client, "clay_ring"), 1, "{said:?}");
+        assert!(!completed(&said, "Bless Is More"), "{said:?}");
+        let (client, said) = use_on_npc(
+            engine,
+            "task_bless",
+            "father_aereck",
+            "clay_ring",
+            |engine, client| set_varp(engine, client, "prieststart", 5),
+            &[],
+        );
+        assert_eq!(held(engine, &client, "ring_of_prayer"), 1, "{said:?}");
+        assert_eq!(held(engine, &client, "clay_ring"), 0, "{said:?}");
+        assert!(completed(&said, "Bless Is More"), "{said:?}");
+    });
+}
+
+/// "Morgan the Merrier" (task 101): "Sell a clay ring to Morgan in Draynor Village." He pays 10
+/// coins; a ring of devotion he does not take.
+#[test]
+fn selling_morgan_a_clay_ring_completes_morgan_the_merrier() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (client, said) = use_on_npc(
+            engine,
+            "task_morgan_devotion",
+            "morgan",
+            "ring_of_prayer",
+            |_, _| {},
+            &[],
+        );
+        assert_eq!(held(engine, &client, "ring_of_prayer"), 1, "{said:?}");
+        assert!(!completed(&said, "Morgan the Merrier"), "{said:?}");
+        let (client, said) = use_on_npc(
+            engine,
+            "task_morgan",
+            "morgan",
+            "clay_ring",
+            |_, _| {},
+            &["Sell the clay ring."],
+        );
+        assert_eq!(held(engine, &client, "coins"), 10, "{said:?}");
+        assert_eq!(held(engine, &client, "clay_ring"), 0, "{said:?}");
+        assert!(completed(&said, "Morgan the Merrier"), "{said:?}");
     });
 }

@@ -133,3 +133,19 @@ switch_int (~p_choice4("Can you change my gravestone now?", 4, "I'm looking for 
 ~chatplayer("<p,quiz>Can you change my gravestone now?");
 ~chatnpc("<p,happy>Certainly! All proceeds will be donated to the Varrockian Guards' Widows & Orphans Fund.");
 ~gravestone_shop_open;
+
+// Bless Is More ("Have a clay ring blessed"; cache 786 task 100). "Use clay ring -> Father Aereck" makes it a
+// ring of devotion (wiki Clay ring, revid 525705, 2011-05-21; Ring of devotion, revid 550134, 2011-04-17), after
+// The Restless Ghost (the task's requirement in the cache). The two lines are void-634's (FatherAereck.kt,
+// unconfirmed: no 2011 recording or transcript is found). Before the quest he does nothing: no source says what
+// he said then.
+[opnpcu,father_aereck]
+if (last_useitem ! clay_ring | %prieststart < ^priest_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc("<p,happy>Ah, you wish to show your devotion to Saradomin by dedicating a ring to him? Very well, it would be my pleasure to assist.");
+inv_del(inv, clay_ring, 1);
+inv_add(inv, ring_of_prayer, 1);
+~mesbox("Father Aereck inscribes the symbol of Saradomin on your ring's signet face, and offers a brief benediction over it.");
+~task_lumbridge_complete(100);

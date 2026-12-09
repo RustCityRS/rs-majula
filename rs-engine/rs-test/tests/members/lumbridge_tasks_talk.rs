@@ -4,18 +4,10 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
-use rs_pack::cache::VarValue;
-use rs_protocol::network::game::client_prot::ClientProt;
-use rs_test::life;
-use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
-use rs_test::world;
 use rs_test::talk::{converse, talk_to};
-use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
-
-const MINING: usize = 14;
 
 static TURN: Mutex<()> = Mutex::new(());
 

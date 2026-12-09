@@ -377,6 +377,12 @@ if ($logs = willow_logs & inzone(^lumbridge_willow_lower_bound, ^lumbridge_willo
 // Just Add Water (soft clay), Very Potter (a pot spun on the wheel) and Hotpot (a pot fired in the
 // oven), all "in the Draynor Village potter's house". Called by pottery after the product is added.
 [proc,task_lumbridge_potted](namedobj $product)
+// Artisan Crafting ("Create a clay ring", anywhere; cache 786 task 99, wiki revid 541288): the fired
+// ring.
+if ($product = clay_ring) {
+    ~task_lumbridge_complete(99);
+    return;
+}
 if (inzone(^draynor_potter_house_lower_bound, ^draynor_potter_house_upper_bound, coord) = false) {
     return;
 }
@@ -391,6 +397,7 @@ if ($product = softclay) {
 // Belter of a Smelter (a steel bar) and One Day You Shall Be a Fork (a silver bar), both "in the
 // Lumbridge furnace". Called by smelting after the bar is added.
 [proc,task_lumbridge_smelted](namedobj $bar)
+~task_lumbridge_strength_step($bar);
 if (inzone(^lumbridge_furnace_lower_bound, ^lumbridge_furnace_upper_bound, coord) = false) {
     return;
 }
@@ -490,6 +497,11 @@ if (testbit(%task_lumbridge_tracking, ^task_lumbridge_cake_mixed) = true & testb
     ~task_lumbridge_complete(353);
 }
 
+// Whether a coord is in the derived Lumbridge box, on any level. inzone is false off the lower bound's own level,
+// so the coord is tested on the ground (the castle's spinning wheel is a floor up).
+[proc,in_lumbridge](coord $coord)(boolean)
+return(inzone(^lumbridge_lower_bound, ^lumbridge_upper_bound, movecoord($coord, 0, sub(0, coordy($coord)), 0)));
+
 // Blast and Hellfire: "Cast Fire Blast at a Lumbridge tutor's training dummy, or a goblin or spider in
 // Lumbridge" (cache 786 struct_1225). Called by pvm_default_spell once the spell is cast, the target npc active.
 [proc,task_lumbridge_spell_cast](int $spell)
@@ -500,9 +512,50 @@ if (npc_type = tutorial2_magic_dummy) {
     ~task_lumbridge_complete(354);
     return;
 }
-if (inzone(^lumbridge_lower_bound, ^lumbridge_upper_bound, npc_coord) = false) {
+if (~in_lumbridge(npc_coord) = false) {
     return;
 }
 switch_npc (npc_type) {
     case goblin_12353, goblin_12354, goblin_12355, goblin_12356, goblin_12357, goblin_12358, goblin_12359, goblin_12360, goblin_12361, giantspider1, spider : ~task_lumbridge_complete(354);
+}
+
+// Slippery When Wet ("Craft a water rune at the Water Altar") and Not Waving But Drowning ("Craft at least 100
+// water runes simultaneously without aid from the Explorers' Ring"; cache 786 structs 1240 and 1227). Only the
+// Water Altar makes water runes. Called by runecraft_runes with the runes one bind made; there is no Explorer's
+// ring bonus, so all of them are the altar's.
+[proc,task_lumbridge_runes_crafted](obj $rune, int $count)
+if ($rune ! waterrune) {
+    return;
+}
+~task_lumbridge_complete(88);
+if ($count >= 100) {
+    ~task_lumbridge_complete(356);
+}
+
+// Building Up Strength: "Create an amulet of strength, performing each step in Lumbridge" (cache 786 struct
+// 1223): smelt the gold bar, cut the ruby, craft the ruby amulet, shear the sheep, spin the wool, string the
+// amulet, then enchant it. Each step made in Lumbridge sets its bit of task_lumbridge_tracking; the enchant, there,
+// with all six set completes it (wiki revid 541288 and both captures: enchant "only after completing the above").
+// Called by smelting (via task_lumbridge_smelted), gem cutting, gold jewellery, shearing, spinning, stringing and
+// the enchant spells, after the product is added.
+[proc,task_lumbridge_strength_step](obj $product)
+if (~in_lumbridge(coord) = false) {
+    return;
+}
+switch_obj ($product) {
+    case gold_bar : %task_lumbridge_tracking = setbit(%task_lumbridge_tracking, ^task_lumbridge_strength_gold_bar);
+    case ruby : %task_lumbridge_tracking = setbit(%task_lumbridge_tracking, ^task_lumbridge_strength_ruby);
+    case unstrung_ruby_amulet : %task_lumbridge_tracking = setbit(%task_lumbridge_tracking, ^task_lumbridge_strength_ruby_amulet);
+    case wool : %task_lumbridge_tracking = setbit(%task_lumbridge_tracking, ^task_lumbridge_strength_wool);
+    case ball_of_wool : %task_lumbridge_tracking = setbit(%task_lumbridge_tracking, ^task_lumbridge_strength_ball_of_wool);
+    case strung_ruby_amulet : %task_lumbridge_tracking = setbit(%task_lumbridge_tracking, ^task_lumbridge_strength_strung_amulet);
+    case amulet_of_strength :
+        if (testbit(%task_lumbridge_tracking, ^task_lumbridge_strength_gold_bar) = true
+            & testbit(%task_lumbridge_tracking, ^task_lumbridge_strength_ruby) = true
+            & testbit(%task_lumbridge_tracking, ^task_lumbridge_strength_ruby_amulet) = true
+            & testbit(%task_lumbridge_tracking, ^task_lumbridge_strength_wool) = true
+            & testbit(%task_lumbridge_tracking, ^task_lumbridge_strength_ball_of_wool) = true
+            & testbit(%task_lumbridge_tracking, ^task_lumbridge_strength_strung_amulet) = true) {
+            ~task_lumbridge_complete(352);
+        }
 }
