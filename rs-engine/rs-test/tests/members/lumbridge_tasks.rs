@@ -795,3 +795,56 @@ fn casting_lumbridge_teleport_completes_ease_of_access() {
         assert!(completed(&said, "Ease of Access"), "{said:?}");
     });
 }
+
+const FIREMAKING: usize = 11;
+
+/// Burns `log` with a tinderbox at `at`, in a client of Firemaking 99.
+fn burn_at(engine: &mut Engine, name: &str, at: (u16, u8, u16), log: &str) -> Vec<String> {
+    let mut client = at_loc(
+        engine,
+        name,
+        at,
+        &[("tinderbox", 1), (log, 1)],
+        &[(FIREMAKING, 99)],
+    );
+    client.if_button_t(
+        BACKPACK,
+        0,
+        obj_id(engine, "tinderbox"),
+        BACKPACK,
+        1,
+        obj_id(engine, log),
+    );
+    tick_said(engine, &mut client, 30)
+}
+
+/// "Willow the Wisp of Smoke" (110): "Light a willow log fire on top of the Lumbridge Castle gatehouse."
+#[test]
+fn burning_willow_on_the_gatehouse_top_completes_willow_the_wisp_of_smoke() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let said = burn_at(engine, "task_willow_wisp", (3228, 2, 3214), "willow_logs");
+        assert!(completed(&said, "Willow the Wisp of Smoke"), "{said:?}");
+    });
+}
+
+/// "Are Yew As Fired Up As I Am?" (357): "Burn some yew logs atop the east gatehouse of Lumbridge Castle."
+#[test]
+fn burning_yew_on_the_gatehouse_top_completes_are_yew_as_fired_up() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let said = burn_at(engine, "task_yew_fired", (3228, 2, 3222), "yew_logs");
+        assert!(completed(&said, "Are Yew As Fired Up As I Am?"), "{said:?}");
+    });
+}
+
+/// The same logs burnt on the ground beside the castle count for neither task.
+#[test]
+fn burning_logs_below_the_gatehouse_completes_neither_task() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let said = burn_at(engine, "task_wrong_floor", (3240, 0, 3226), "yew_logs");
+        assert!(said.iter().any(|m| m.contains("fire catches")), "{said:?}");
+        assert!(!completed(&said, "Are Yew As Fired Up As I Am?"), "{said:?}");
+    });
+}

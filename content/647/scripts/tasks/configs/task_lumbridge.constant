@@ -41,3 +41,12 @@
 // z=11 and z=17 (x 4-13). The box is the floor inside: x 5-12, z 12-16 (world 3205-3212, 3212-3216).
 ^lumbridge_kitchen_lower_bound = 0_50_50_5_12
 ^lumbridge_kitchen_upper_bound = 0_50_50_12_16
+// Willow the Wisp of Smoke and Are Yew As Fired Up As I Am?: "on top of the Lumbridge Castle gatehouse" and
+// "atop the east gatehouse ... just beside the Lumbridge wall gates (with the two statues of the king and queen)".
+// Tiles from cache 786 map l50_50.jm2: the two statues (31,17) and (31,20) flank the portcullis (30,18-19); the
+// walled top (level 2, the ladder_36770 tops at (29,13) and (29,24) lead down from it) spans x 27-30, z 12-25
+// between the ramparts x=26 and x=31 (world 3227-3230, 3212-3225). The castle's double door (13,21-22) faces
+// east, to this gate, so the gatehouse at the front is this one; the only other ladder tower (l49_50 (62,19))
+// is the west one, behind the castle.
+^lumbridge_gatehouse_top_lower_bound = 2_50_50_27_12
+^lumbridge_gatehouse_top_upper_bound = 2_50_50_30_25
