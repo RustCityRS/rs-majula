@@ -7,6 +7,8 @@ use rs_io::jag::JagFile;
 #[cfg(since_530)]
 use rs_io::stringtools::hash32;
 #[cfg(since_530)]
+use rs_io::stringtools::utf8_to_cp1252;
+#[cfg(since_530)]
 use std::collections::HashMap;
 #[cfg(since_530)]
 use tracing::warn;
@@ -38,6 +40,7 @@ pub struct FontType {
 }
 
 impl FontType {
+    #[cfg(before_530)]
     pub fn string_width(&self, s: &str) -> u16 {
         let bytes = s.as_bytes();
         let mut size = 0;
@@ -48,6 +51,53 @@ impl FontType {
             } else {
                 size += self.draw_width[bytes[i] as usize] as u16;
                 i += 1;
+            }
+        }
+        size
+    }
+
+    /// The width the client draws `s` at, in its own character set
+    /// (cp1252). From 530 the client draws no tag (`<col=800000>`, `</col>`,
+    /// `<br>`, ...) and draws `<lt>`, `<gt>`, `<nbsp>`, `<shy>`, `<times>`,
+    /// `<euro>`, `<copy>` and `<reg>` as their one character
+    /// (`FontMetrics.stringWidthIcons`, 647). A 2004 `@xxx@` code takes no
+    /// room either: it goes to the client as a tag, or not at all
+    /// (`rs_protocol::markup`). Kerning is not counted.
+    #[cfg(since_530)]
+    pub fn string_width(&self, s: &str) -> u16 {
+        let bytes = utf8_to_cp1252(s);
+        let mut size: u16 = 0;
+        let mut tag: Option<usize> = None;
+        let mut i = 0;
+        while i < bytes.len() {
+            let byte = bytes[i];
+            let mut drawn = byte;
+            if tag.is_none() && byte == b'@' && i + 4 < bytes.len() && bytes[i + 4] == b'@' {
+                i += 5;
+                continue;
+            }
+            i += 1;
+            if byte == b'<' {
+                tag = Some(i - 1);
+                continue;
+            }
+            if byte == b'>'
+                && let Some(start) = tag.take()
+            {
+                drawn = match &bytes[start + 1..i - 1] {
+                    b"lt" => b'<',
+                    b"gt" => b'>',
+                    b"nbsp" => 0xA0,
+                    b"shy" => 0xAD,
+                    b"times" => 0xD7,
+                    b"euro" => 0x80,
+                    b"copy" => 0xA9,
+                    b"reg" => 0xAE,
+                    _ => continue,
+                };
+            }
+            if tag.is_none() {
+                size = size.saturating_add(self.draw_width[drawn as usize] as u16);
             }
         }
         size
@@ -366,5 +416,34 @@ mod tests {
     #[test]
     fn a_hyphen_that_does_not_fit_leaves_the_last_space() {
         assert_eq!(fixed().split("aa bbbb-cc", 30), ["aa", "bbbb-", "cc"]);
+    }
+
+    /// 647's client draws no tag, so a coloured word takes only its letters'
+    /// room (`FontMetrics.stringWidthIcons`).
+    #[test]
+    fn a_tag_takes_no_room() {
+        assert_eq!(fixed().string_width("<col=800000>Step 1:</col> a"), 6 * 9);
+        assert_eq!(
+            fixed().split("<col=800000>aa</col> bb cc", 30),
+            ["<col=800000>aa</col> bb", "cc"]
+        );
+    }
+
+    /// `<lt>` and its kind draw their one character.
+    #[test]
+    fn a_named_character_takes_its_characters_room() {
+        assert_eq!(fixed().string_width("a<lt>b<gt><nbsp><euro>"), 6 * 6);
+    }
+
+    /// A `<` that no `>` closes hides the rest, as in the client.
+    #[test]
+    fn an_unclosed_tag_hides_the_rest() {
+        assert_eq!(fixed().string_width("ab<cd"), 6 * 2);
+    }
+
+    /// 289's `@dre@` codes go to the client as tags, and take no room.
+    #[test]
+    fn a_2004_colour_code_takes_no_room() {
+        assert_eq!(fixed().string_width("@dbl@I need @dre@Cook@dbl@."), 6 * 12);
     }
 }

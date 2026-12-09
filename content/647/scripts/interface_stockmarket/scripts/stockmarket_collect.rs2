@@ -1,0 +1,101 @@
+// 2011's Grand Exchange collecting: each offer's two-space box (inv
+// stockmarket_collect0-5, enum 1079), from the offer's own page
+// (stockmarket:offercollect_a and _b) or the collection box (stockcollect, the
+// spaces the client makes in stockcollect:offersummary0-5, as sub-components
+// 0 and 2: clientscript 662).
+//
+// The client names each space's options from what it holds (proc 593
+// sm_updaterunninglayer, proc 662): an obj with a note has "Collect-notes"
+// and "Collect-items", the first of them on op1 when there are more than
+// one, else the second; an obj with no note, coins among them, has
+// "Collect". The server reads the same.
+//
+// Collected objs go to the backpack, and nothing is said (3ussM7P1j00 @
+// 340-347, 2011-05-13; vxZTur6E5QE @ 460-463, 2011-04-23). A running offer
+// keeps trading (vxZTur6E5QE @ 461-541). Once a finished offer's box is
+// empty, the offer is gone and the box shows "Empty" again (rs-engine
+// stockmarket_sync; 2uLy7NXh9aU @ 17-22, 2011-02-24), and its page goes
+// back to the summary by itself (SrxYdGquB3U @ 42-43, 2011-03-07;
+// -Gn-5jo_nAI @ 101, 2011-05-22). Its page stays open while the other
+// space still holds something (3ussM7P1j00 @ 343.6).
+
+[if_button1,stockmarket:offercollect_a] ~stockmarket_collect(%varplayer_1112, 0, 1);
+[if_button2,stockmarket:offercollect_a] ~stockmarket_collect(%varplayer_1112, 0, 2);
+[if_button1,stockmarket:offercollect_b] ~stockmarket_collect(%varplayer_1112, 1, 1);
+[if_button2,stockmarket:offercollect_b] ~stockmarket_collect(%varplayer_1112, 1, 2);
+
+[if_button1,stockcollect:offersummary0] ~stockcollect_collect(0, last_slot, 1);
+[if_button2,stockcollect:offersummary0] ~stockcollect_collect(0, last_slot, 2);
+[if_button1,stockcollect:offersummary1] ~stockcollect_collect(1, last_slot, 1);
+[if_button2,stockcollect:offersummary1] ~stockcollect_collect(1, last_slot, 2);
+[if_button1,stockcollect:offersummary2] ~stockcollect_collect(2, last_slot, 1);
+[if_button2,stockcollect:offersummary2] ~stockcollect_collect(2, last_slot, 2);
+[if_button1,stockcollect:offersummary3] ~stockcollect_collect(3, last_slot, 1);
+[if_button2,stockcollect:offersummary3] ~stockcollect_collect(3, last_slot, 2);
+[if_button1,stockcollect:offersummary4] ~stockcollect_collect(4, last_slot, 1);
+[if_button2,stockcollect:offersummary4] ~stockcollect_collect(4, last_slot, 2);
+[if_button1,stockcollect:offersummary5] ~stockcollect_collect(5, last_slot, 1);
+[if_button2,stockcollect:offersummary5] ~stockcollect_collect(5, last_slot, 2);
+
+// The collection box's spaces are its sub-components 0 (the first) and 2
+// (the second).
+[proc,stockcollect_collect](int $slot, int $sub, int $op)
+if ($sub = 0) {
+    ~stockmarket_collect($slot, 0, $op);
+} else if ($sub = 2) {
+    ~stockmarket_collect($slot, 1, $op);
+}
+
+// Op $op on space $space of offer $slot's box.
+[proc,stockmarket_collect](int $slot, int $space, int $op)
+if ($slot < 0 | $slot > 5) {
+    return;
+}
+def_inv $box = enum(int, inv, enum_1079, $slot);
+def_obj $obj = inv_getobj($box, $space);
+if ($obj = null) {
+    return;
+}
+def_int $count = inv_getnum($box, $space);
+def_obj $take = $obj;
+if (oc_cert($obj) ! $obj) {
+    // Collect-notes on op1 for more than one, else on op2.
+    if ($count > 1 & $op = 1 | $count <= 1 & $op = 2) {
+        $take = oc_cert($obj);
+    }
+} else if ($op ! 1) {
+    return;
+}
+// As many as fit are collected, and the rest stays (1TgCfiATbLE @ 72-73,
+// 2011-06-21: 27 of 47,061 Maple logs into 27 free spaces).
+def_int $fits = calc($count - inv_itemspace2(inv, $take, $count, inv_size(inv)));
+if ($fits < 1) {
+    // No 2010-11 recording collects into a backpack with no room: nothing
+    // is collected, and nothing is said.
+    return;
+}
+if ($fits < $count) {
+    inv_setslot($box, $space, $obj, calc($count - $fits));
+} else {
+    inv_delslot($box, $space);
+}
+inv_add(inv, $take, $fits);
+if (stockmarket_isofferfinished($slot) = true & %varplayer_1112 = $slot) {
+    if (inv_getobj($box, 0) = null & inv_getobj($box, 1) = null) {
+        %varplayer_1112 = -1;
+    }
+}
+
+// At login, after "Welcome to RuneScape.", when a collection box holds
+// something (7ErF1QfKE7o @ 345, 2011-03-15, and wAtBnxSxgiA @ 258,
+// 2011-08-12: the same line on both sides of May 2011).
+[proc,stockmarket_login]
+def_int $slot = 0;
+while ($slot < 6) {
+    def_inv $box = enum(int, inv, enum_1079, $slot);
+    if (inv_getobj($box, 0) ! null | inv_getobj($box, 1) ! null) {
+        mes("You have items from the Grand Exchange waiting in your collection box.");
+        return;
+    }
+    $slot = calc($slot + 1);
+}

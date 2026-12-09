@@ -1,5 +1,6 @@
 [login,_]
 mes("Welcome to RuneScape.")
+~stockmarket_login;
 // The client opens no tab, friend prompt or join prompt until this is set (clientscripts
 // side_if_open, meslayer_mode2-16, friend_op); every account has a display name.
 %has_displayname_client = true;
@@ -15,11 +16,6 @@ settimer(health_regen, 10);
 // so the multiplier keeps decaying with cumulative game-time during the event —
 // relogging must NOT reset it back to 2.7x. The timer no-ops while the event is off.
 settimer(doublexp_elapsed, 100);
-// The account's first day, for the starting-area border's three-day rule
-// (general_use/starting_area_border.rs2). Accounts made before this was kept count from now.
-if (%starting_area_account_day = 0) {
-    %starting_area_account_day = date_runeday;
-}
 // Seed/clamp current life points (granular varbit life_points 7198; persists
 // via varplayer_1240). New players (and stale/invalid values) start full; a valid
 // persisted HP value is kept.
@@ -69,6 +65,8 @@ if (%tutorial3_postquest < 5) {
         %tutorial3_postquest = 5;
     }
 }
+// 289's login.rs2: Monkey Madness's login (its monkey's timer, and a cutscene left part way).
+~mm_login;
 // 289's login.rs2: Charlie is back in his cell for a player who logs in beside it (The Grand Tree).
 if(inzone(movecoord(^grandtree_jail_coord, 0, 0, -2), movecoord(^grandtree_jail_coord, 3, 0, 2), coord) = true) {
     ~grandtree_spawn_charlie;
