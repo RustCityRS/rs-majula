@@ -26,6 +26,10 @@ use std::fs;
 use std::sync::Mutex;
 
 const WOODCUTTING: usize = 8;
+#[cfg(since_647)]
+const DEFENCE: usize = 1;
+#[cfg(since_647)]
+const HITPOINTS: usize = 3;
 
 /// Lumbridge's oak, Draynor's willow and a Lumbridge tree with its stump:
 /// 742's map has its own trees there.
@@ -120,6 +124,139 @@ fn a_black_hatchet_chops_at_woodcutting_6() {
     });
 }
 
+/// 2011's graphically updated oak north of Port Sarim (wiki "Oak tree" rev 545642, 2011-05-17): cache
+/// 786's `oak_38732`, `oak_38731`'s twin, at 0_47_50_32_63.
+#[cfg(since_647)]
+const UPDATED_OAK: (&str, (u16, u16), &str) =
+    ("oak_38732", (3040, 3263), "ffh_oak_tree_stump_var1");
+/// One of Rimmington's four yews (wiki "Yew tree" rev 562413): cache 786's `ffh_yew_tree_trunk_var0`
+/// at 0_45_50_45_28.
+#[cfg(since_647)]
+const RIMMINGTON_YEW: (&str, (u16, u16), &str) = (
+    "ffh_yew_tree_trunk_var0",
+    (2925, 3228),
+    "ffh_yew_tree_stump",
+);
+
+#[cfg(since_647)]
+#[test]
+fn an_updated_oak_by_port_sarim_gives_oak_logs() {
+    chop(Chop {
+        tree: UPDATED_OAK.0,
+        at: UPDATED_OAK.1,
+        level: 15,
+        hatchet: "bronze_axe",
+        product: Some("oak_logs"),
+        exp: 375,
+        said: "You get some oak logs.",
+        falls_to: None,
+    });
+}
+
+#[cfg(since_647)]
+#[test]
+fn a_rimmington_yew_gives_yew_logs() {
+    chop(Chop {
+        tree: RIMMINGTON_YEW.0,
+        at: RIMMINGTON_YEW.1,
+        level: 60,
+        hatchet: "rune_axe",
+        product: Some("yew_logs"),
+        exp: 1750,
+        said: "You get some yew logs.",
+        falls_to: None,
+    });
+}
+
+/// The updated oak and yew fall to their own stumps (cache 786: the oak's model 64866 beside
+/// `ffh_oak_tree_stump_var1`'s 64865, the yew trunk's 64873 beside `ffh_yew_tree_stump`'s 64872).
+/// They fall 1 time in 8 after a log, so the case chops on (its logs taken away) until one falls.
+#[cfg(since_647)]
+#[test]
+fn the_updated_oak_and_yew_fall_to_their_stumps() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let hatchet = engine.cache.objs.get_by_debugname("dragon_axe").unwrap().id;
+        for ((name, (x, z), stump), logs) in
+            [(UPDATED_OAK, "oak_logs"), (RIMMINGTON_YEW, "yew_logs")]
+        {
+            let tree = loc_id(name);
+            let stump = loc_id(stump);
+            let logs = engine.cache.objs.get_by_debugname(logs).unwrap().id;
+            assert!(loc_here(engine, tree, x, z), "{name} is not at {x},{z}");
+
+            engine.harness_reset();
+            let mut client = engine.harness_login_returning("feller").expect("login");
+            engine.cycle();
+            let ty = engine.cache.locs.get_by_id(tree).expect("loc type");
+            let (w, l) = (ty.width.max(1) as i32, ty.length.max(1) as i32);
+            let (sx, sz) = (0..w)
+                .map(|dx| (dx, l))
+                .chain((0..l).map(|dz| (w, dz)))
+                .chain((0..w).map(|dx| (dx, -1)))
+                .chain((0..l).map(|dz| (-1, dz)))
+                .map(|(dx, dz)| {
+                    (
+                        x.wrapping_add_signed(dx as i16),
+                        z.wrapping_add_signed(dz as i16),
+                    )
+                })
+                .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
+                .expect("a walkable tile beside the tree");
+            engine.harness_telejump(client.pid, sx, 0, sz);
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.invs.get_mut(&inv).unwrap().set(0, hatchet, 1);
+            // Level 99 with its xp: the first log's xp recomputes the level from xp, and a level with
+            // none would fall to 1, below the dragon hatchet's 61. Hitpoints and Defence 99 keep the
+            // woodcutter alive while the tree is chopped (dying isn't the point).
+            for stat in [WOODCUTTING, HITPOINTS, DEFENCE] {
+                player.stats.levels[stat] = 99;
+                player.stats.base_levels[stat] = 99;
+                player.stats.xp[stat] = 130_344_310;
+            }
+            rs_test::life::set(player, 99 * rs_test::life::SCALE);
+            engine.cycle();
+            client.packets();
+            let _ = engine.script_errors.take();
+
+            client.op_loc(1, x, z, tree);
+            let mut chopped = 0;
+            let mut said: Vec<(usize, String)> = Vec::new();
+            for tick in 0..3000 {
+                if tick % 20 == 19 {
+                    client.send(ClientProt::NoTimeout, &[]);
+                }
+                // The server logs out a player with no real action for 500 ticks (TIMEOUT_NO_INPUT,
+                // phases/logout.rs); a woodcutter clicks the tree again, as a player would.
+                if tick % 400 == 399 {
+                    client.op_loc(1, x, z, tree);
+                }
+                engine.cycle();
+                said.extend(
+                    HarnessClient::game_messages(&client.packets())
+                        .into_iter()
+                        .map(|(_, t)| (tick, t)),
+                );
+                let player = engine.harness_player_mut(client.pid).unwrap();
+                chopped += player.invs.get_mut(&inv).unwrap().delete(logs, 28);
+                if !loc_here(engine, tree, x, z) {
+                    break;
+                }
+            }
+            let errors = engine.script_errors.take();
+            let last: Vec<_> = said.iter().rev().take(12).rev().collect();
+            assert!(chopped > 0, "{name} gave no logs; {last:?} {errors:?}");
+            assert!(
+                !loc_here(engine, tree, x, z),
+                "{name} still stands after {chopped} logs; the last messages {last:?}, errors {errors:?}"
+            );
+            assert!(loc_here(engine, stump, x, z), "{name} fell to its stump");
+            assert!(errors.is_empty(), "{name}: {errors:?}");
+        }
+    });
+}
+
 // 530 predates the ivy.
 #[cfg(since_647)]
 #[test]
@@ -136,10 +273,11 @@ fn choking_ivy_gives_xp_and_no_item() {
     });
 }
 
+/// The cases share one loaded engine and each starts with a reset, which
+/// would log the others' woodcutters out: one at a time.
+static TURN: Mutex<()> = Mutex::new(());
+
 fn chop(case: Chop) {
-    // The cases share one loaded engine and each starts with a reset, which
-    // would log the others' woodcutters out: one at a time.
-    static TURN: Mutex<()> = Mutex::new(());
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(move |engine| {
         let tree = loc_id(case.tree);
