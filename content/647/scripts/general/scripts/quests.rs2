@@ -96,8 +96,14 @@ if (%doricquest = ^doric_complete) {
 if (%cookquest = ^cook_complete) {
     $questpoints = add($questpoints, ^cook_questpoints); 
 }
+// Romeo & Juliet's 5 points, or Gunnar's Ground's in its place: one or the other, never both.
+// Jagex's release news (21 September 2010, wiki "Update:Gunnar's Ground" rev 596809): "Players
+// who have completed Romeo & Juliet won't receive any more Quest Points from Gunnar's Ground".
+// Cache 786 gives both quests 0 points (quest configs), so the server counts them.
 if (%rjquest = ^romeojuliet_complete) {
     $questpoints = add($questpoints, ^romeojuliet_questpoints); 
+} else if (%romcom_quest = ^romcom_complete) {
+    $questpoints = add($questpoints, ^romcom_questpoints);
 }
 if (%hetty = ^hetty_complete) {
     $questpoints = add($questpoints, ^hetty_questpoints); 
