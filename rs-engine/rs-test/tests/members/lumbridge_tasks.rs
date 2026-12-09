@@ -11,6 +11,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
+use rs_test::world;
 use rs_test::talk::{converse, talk_to};
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
@@ -294,6 +295,8 @@ fn mine(
         .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
         .expect("a walkable tile beside the rock");
     engine.harness_telejump(client.pid, sx, 0, sz);
+    // Al Kharid's scorpions hunt a low-level miner, and can kill them before the ore comes.
+    world::calm(engine, sx, sz, 16);
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.invs.get_mut(&inv).unwrap().set(0, pickaxe, 1);
     player.stats.levels[MINING] = level;
