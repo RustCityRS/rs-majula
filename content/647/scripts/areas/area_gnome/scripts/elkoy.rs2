@@ -1,12 +1,23 @@
 // Elkoy (289's areas/area_gnome/scripts/elkoy.rs2), line for line, with 2011's Follow.
 // Cache 786's elkoy and elkoy_village are multi-npcs on %treequest: with the quest begun they
-// show a second op, Follow (elkoy_2ops). Sal's Realm's guide (captured 2011-06-05,
-// web.archive.org/web/20110605163105/http://runescape.salmoneus.net/quests/TreeGnomeVillage.html):
-// "Head back to the entrance of the Tree Gnome Maze, right click Elkoy and click follow." So
-// Follow is the walk through the maze itself, to the tiles his talk leads to. What he says on
-// the way is in no source found: nothing is said.
-[opnpc3,elkoy] p_telejump(^elkoy_maze_coord);
-[opnpc3,elkoy_village] p_telejump(^elkoy_entrance_coord);
+// show a second op, Follow (elkoy_2ops).
+// Follow is no walk: a 2011 recording (YouTube suukbLTKIqc, "RuneScape Walkthrough: Tree Gnome
+// Village Quest", uploaded 2011-03-29) at 244.5-247.5s picks "Follow Elkoy" at the maze's
+// entrance. A box with no "Click here to continue", "Elkoy escorts you through the maze...",
+// opens as the screen fades to black (black and "Loading - please wait" by 246s). The screen
+// fades in at 247s with the box gone and the player inside by the loose railing. Nothing is said.
+// 2009scape's travelCutscene (as Void's Elkoy.kt) has the same box, a 2-tick fade and the same
+// tiles: (2515, 3159) in, (2504, 3192) out, ^elkoy_maze_coord and ^elkoy_entrance_coord.
+[opnpc3,elkoy] ~elkoy_escort(^elkoy_maze_coord);
+[opnpc3,elkoy_village] ~elkoy_escort(^elkoy_entrance_coord);
+
+[proc,elkoy_escort](coord $dest)
+~mesbox_np("Elkoy escorts you through the maze...");
+if_openoverlay(fade_to_black);
+p_delay(2);
+p_telejump($dest);
+if_close;
+if_openoverlay(fade_from_black);
 
 [opnpc1,elkoy]
 switch_int(%treequest) {

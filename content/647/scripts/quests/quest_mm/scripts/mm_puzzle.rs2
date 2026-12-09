@@ -228,6 +228,7 @@ cam_lookat(0_40_70_16_38, 350, 232, 100);
 facesquare(0_40_70_16_38);
 ~fade_in;
 p_delay(3);
+if_openoverlay(null);
 if(loc_find(0_40_70_16_30, mm_glider) = true) loc_anim(m_glider_unfold);
 if(loc_find(0_40_70_16_34, mm_glider) = true) loc_anim(m_glider_unfold);
 if(loc_find(0_40_70_16_38, mm_glider) = true) loc_anim(m_glider_unfold);

@@ -78,6 +78,9 @@ pub enum DbRequest {
     Authenticate {
         login: u32,
         user37: u64,
+        /// The name was typed as an email address (has an `@`); see
+        /// [`may_auto_register`].
+        typed_email: bool,
         password: Box<str>,
         ip: IpAddr,
         uid: Option<i32>,
@@ -158,6 +161,34 @@ pub enum DbRequest {
     #[cfg(all(since_647, before_742))]
     LoadClan {
         user37: u64,
+    },
+    /// Rev-647: a change to the player's clan they asked for in Clan Settings.
+    #[cfg(all(since_647, before_742))]
+    ClanEdit {
+        user37: u64,
+        edit: rs_db::ClanEdit,
+    },
+    /// Rev-647: whether a clan has the name the player typed for theirs.
+    #[cfg(all(since_647, before_742))]
+    ClanNameCheck {
+        user37: u64,
+        name: String,
+    },
+    /// Rev-647: the player founds a clan called `name` with the founders who
+    /// signed their charter (base-37 login names).
+    #[cfg(all(since_647, before_742))]
+    ClanFound {
+        user37: u64,
+        name: String,
+        founders: Vec<u64>,
+    },
+    /// Rev-647: the player accepted an invitation to a clan, by the clanmate
+    /// who sent it.
+    #[cfg(all(since_647, before_742))]
+    ClanJoin {
+        user37: u64,
+        clan: i64,
+        inviter: u64,
     },
     /// Rev-647 `p_request_more_suggestions`: another batch of free names.
     #[cfg(since_647)]
@@ -309,6 +340,29 @@ pub enum DbResponse {
     Clan {
         user37: u64,
         clan: Option<Box<rs_db::ClanRecord>>,
+    },
+    /// Rev-647: whether another clan has the name of a
+    /// [`DbRequest::ClanNameCheck`].
+    #[cfg(all(since_647, before_742))]
+    ClanNameChecked {
+        user37: u64,
+        name: String,
+        taken: bool,
+    },
+    /// Rev-647: what a [`DbRequest::ClanFound`] came to, and the clan if it
+    /// was founded.
+    #[cfg(all(since_647, before_742))]
+    ClanFounded {
+        user37: u64,
+        founded: rs_db::ClanFounded,
+        clan: Option<Box<rs_db::ClanRecord>>,
+    },
+    /// Rev-647: what a [`DbRequest::ClanEdit`] or [`DbRequest::ClanJoin`] of
+    /// the player came to.
+    #[cfg(all(since_647, before_742))]
+    ClanEdited {
+        user37: u64,
+        edited: Box<rs_db::ClanEdited>,
     },
     DbReady,
     DbDisconnected,
@@ -525,7 +579,13 @@ fn handle_offline(req: DbRequest, response_tx: &UnboundedSender<DbResponse>) {
         }
         // Nothing to tell: the client keeps no clan until the database is back.
         #[cfg(all(since_647, before_742))]
-        DbRequest::LoadClan { .. } => return,
+        DbRequest::LoadClan { .. }
+        | DbRequest::ClanEdit { .. }
+        | DbRequest::ClanJoin { .. }
+        | DbRequest::ClanNameCheck { .. }
+        | DbRequest::ClanFound { .. } => {
+            return;
+        }
         #[cfg(since_647)]
         DbRequest::MoreSuggestions { user37 } => {
             let _ = response_tx.send(DbResponse::MoreSuggestions {
@@ -1039,6 +1099,7 @@ async fn run_requests(
             DbRequest::Authenticate {
                 login,
                 user37,
+                typed_email,
                 password,
                 ip,
                 uid,
@@ -1053,8 +1114,11 @@ async fn run_requests(
                 let passwords = passwords.clone();
                 let running = running.clone();
                 let response_tx = response_tx.clone();
-                let (auto_register, block_multilog, node) =
-                    (config.auto_register, config.block_multilog, config.node_id);
+                let (auto_register, block_multilog, node) = (
+                    may_auto_register(config.auto_register, typed_email),
+                    config.block_multilog,
+                    config.node_id,
+                );
                 auths.spawn(async move {
                     let _turn = running.acquire_owned().await;
                     let result = authenticate(
@@ -1214,6 +1278,46 @@ async fn run_requests(
                         traded
                     );
                 }
+            }
+            #[cfg(all(since_647, before_742))]
+            DbRequest::ClanEdit { user37, edit } => {
+                let edited = Box::new(db.clan_edit(user37, &edit).await?);
+                let _ = response_tx.send(DbResponse::ClanEdited { user37, edited });
+            }
+            #[cfg(all(since_647, before_742))]
+            DbRequest::ClanNameCheck { user37, name } => {
+                let taken = db.clan_name_taken(&name).await?;
+                let _ = response_tx.send(DbResponse::ClanNameChecked {
+                    user37,
+                    name,
+                    taken,
+                });
+            }
+            #[cfg(all(since_647, before_742))]
+            DbRequest::ClanFound {
+                user37,
+                name,
+                founders,
+            } => {
+                let founded = db.found_clan_with(user37, &name, &founders).await?;
+                let clan = match founded {
+                    rs_db::ClanFounded::Founded(id) => db.clan_by_id(id).await?.map(Box::new),
+                    _ => None,
+                };
+                let _ = response_tx.send(DbResponse::ClanFounded {
+                    user37,
+                    founded,
+                    clan,
+                });
+            }
+            #[cfg(all(since_647, before_742))]
+            DbRequest::ClanJoin {
+                user37,
+                clan,
+                inviter,
+            } => {
+                let edited = Box::new(db.clan_join(clan, inviter, user37).await?);
+                let _ = response_tx.send(DbResponse::ClanEdited { user37, edited });
             }
             #[cfg(since_647)]
             DbRequest::MoreSuggestions { user37 } => {
@@ -1452,6 +1556,21 @@ async fn claim(
 
 /// Authenticates a login against the `players` table.
 ///
+/// Whether an unknown name may be auto-registered. Never when it was typed as
+/// an email address: its base37 hash would turn "bob@example.com" into the
+/// account "bob_example", and every email starting with the same 12
+/// characters into the same account. Logging in by email comes with the
+/// in-client Create Account (647); until then such a name is refused like any
+/// unknown name.
+pub fn may_auto_register(auto_register: bool, typed_email: bool) -> bool {
+    auto_register && !typed_email
+}
+
+/// Whether a typed login name is an email address.
+pub fn is_email(typed: &str) -> bool {
+    typed.contains('@')
+}
+
 /// An IP with too many recent wrong passwords (across all worlds) is refused
 /// before the password is checked. A registered player is accepted if the
 /// password verifies and they are not banned (the password is checked first
@@ -1487,6 +1606,9 @@ pub async fn authenticate(
     if let Some(creds) = db.find_credentials(user37, node_id).await? {
         if !verify_password(passwords, password, &creds.password_hash).await {
             return Ok(AuthResult::InvalidCredentials);
+        }
+        if !creds.funorb_password_set {
+            save_funorb_password(db, passwords, user37, password);
         }
         db.forgive_login_attempt(attempt).await?;
         if creds.banned {
@@ -1633,6 +1755,27 @@ async fn verify_password(passwords: &Arc<Passwords>, password: &str, stored: &st
     spawn_blocking(move || passwords.verify(&password, &stored))
         .await
         .unwrap_or(false)
+}
+
+/// Saves a hash of `password`'s FunOrb form ([`rs_db::funorb_form`]), so the
+/// FunOrb games on the site log in with the same account. Runs on its own,
+/// off the login: a failure only leaves FunOrb logins waiting for the next one.
+fn save_funorb_password(db: &Db, passwords: &Arc<Passwords>, user37: u64, password: &str) {
+    let (db, passwords) = (db.clone(), passwords.clone());
+    let form = rs_db::funorb_form_text(&rs_db::funorb_form(password));
+    tokio::spawn(async move {
+        let hash = spawn_blocking(move || passwords.hash(&form))
+            .await
+            .ok()
+            .flatten();
+        let Some(hash) = hash else {
+            error!("Failed to hash the FunOrb password for user37={user37}");
+            return;
+        };
+        if let Err(e) = db.save_funorb_password(user37, &hash).await {
+            error!("Failed to save the FunOrb password for user37={user37}: {e}");
+        }
+    });
 }
 
 /// [`Passwords::hash`] on a blocking thread, as [`verify_password`].
@@ -1956,7 +2099,7 @@ mod tests {
         authenticate(
             db,
             &passwords,
-            auto_register,
+            may_auto_register(auto_register, is_email(name)),
             false,
             1,
             to_userhash(name),
@@ -2035,6 +2178,46 @@ mod tests {
         assert!(matches!(
             auth(&db, false, "bob", "secret").await,
             AuthResult::TooManyAttempts
+        ));
+    }
+
+    /// Auto-register never takes an email address as a username: the base37
+    /// name hash would turn "bob@example.com" into the account "bob_example",
+    /// and every email starting with the same 12 characters into the same
+    /// account. Logging in by email comes with the in-client Create Account
+    /// (647); until then such a login is refused like an unknown name. An
+    /// account that already exists under the name the email hashes to still
+    /// logs in, so nobody registered this way is locked out.
+    #[sqlx::test(migrator = "rs_db::MIGRATOR")]
+    #[ignore = "needs DATABASE_URL"]
+    async fn auto_register_refuses_email_addresses(pool: sqlx::PgPool) {
+        let db = Db::from_pool(pool.clone());
+        for email in ["bob@example.com", "Bob.Smith@Example.org"] {
+            assert!(
+                matches!(
+                    auth(&db, true, email, "secret").await,
+                    AuthResult::InvalidCredentials
+                ),
+                "{email}"
+            );
+            assert!(
+                db.find_credentials(to_userhash(email), 1)
+                    .await
+                    .unwrap()
+                    .is_none(),
+                "{email} was registered"
+            );
+        }
+
+        // An account already made under that name (by an earlier
+        // auto-register) keeps working, by its name or the email as typed.
+        assert!(matches!(
+            auth(&db, true, "bob_example", "secret").await,
+            AuthResult::Accepted { .. }
+        ));
+        assert!(matches!(
+            auth(&db, true, "bob@example.com", "secret").await,
+            AuthResult::Accepted { .. }
         ));
     }
 
@@ -2128,6 +2311,7 @@ mod tests {
             let _ = self.tx.send(DbRequest::Authenticate {
                 login,
                 user37: to_userhash(HOPPER),
+                typed_email: false,
                 password: "secret".into(),
                 ip: [198, 51, 100, 1].into(),
                 uid: None,
