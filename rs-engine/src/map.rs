@@ -419,6 +419,7 @@ impl GameMap {
             );
             Self::spawn_npcs(
                 members,
+                &square.lands,
                 &square.npcs,
                 cache,
                 &mut spawned_npcs,
@@ -1065,6 +1066,24 @@ impl GameMap {
         if bridged { y as i8 - 1 } else { y as i8 }
     }
 
+    /// The level an npc spawn entry stands on. Cache 786's npc spawns (the `n` groups) are
+    /// written like its locs: above a tile whose level-1 flag is the bridge flag, an entry at
+    /// level 1 or more is one level lower in the world (the Musa Point customs officer is at
+    /// level 1 on the pier's bridge tile and stands on the pier at level 0).
+    #[cfg(since_647)]
+    fn npc_spawn_level(lands: &[u8; MAPSQUARE], coord: MapsquareCoordGrid) -> u8 {
+        match coord.y() {
+            0 => 0,
+            y => Self::bridge_level(lands, coord.x(), y, coord.z()) as u8,
+        }
+    }
+
+    /// Before 647 the spawn files' levels are the levels the npcs stand on.
+    #[cfg(before_647)]
+    fn npc_spawn_level(_lands: &[u8; MAPSQUARE], coord: MapsquareCoordGrid) -> u8 {
+        coord.y()
+    }
+
     /// Creates `ActiveNpc` instances for the buffered NPC spawn entries.
     ///
     /// Members-only NPCs are skipped when `members` is false, as are all NPCs
@@ -1072,6 +1091,7 @@ impl GameMap {
     ///
     /// # Arguments
     /// * `members` - Whether members-only NPCs should be spawned.
+    /// * `lands` - The tile flags decoded by [`decode_ground`](Self::decode_ground).
     /// * `npcs` - The spawn entries decoded by [`decode_npcs`](Self::decode_npcs).
     /// * `cache` - The game cache for NPC type lookups.
     /// * `out` - The output vector to receive spawned NPCs.
@@ -1083,6 +1103,7 @@ impl GameMap {
     /// **Calls:** [`ActiveNpc::new`]
     fn spawn_npcs(
         members: bool,
+        lands: &[u8; MAPSQUARE],
         npcs: &[MapNpcEntry],
         cache: &CacheStore,
         out: &mut Vec<ActiveNpc>,
@@ -1102,7 +1123,7 @@ impl GameMap {
 
             let coord = CoordGrid::new(
                 originx + coord.x() as u16,
-                coord.y(),
+                Self::npc_spawn_level(lands, coord),
                 originz + coord.z() as u16,
             );
 

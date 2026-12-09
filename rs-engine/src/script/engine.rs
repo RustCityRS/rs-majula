@@ -223,6 +223,11 @@ impl ScriptEngine for Engine {
         &self.cache.categories
     }
 
+    #[cfg(all(since_647, before_742))]
+    fn guide_price(&self, obj: TypeId) -> Option<i32> {
+        Engine::guide_price(self, obj)
+    }
+
     fn interfaces(&self) -> &IfTypeProvider {
         &self.cache.interfaces
     }

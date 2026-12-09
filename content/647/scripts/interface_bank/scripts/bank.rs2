@@ -120,6 +120,12 @@ if ($inv = worn) {
 // [if_close,bank_main] @closebank;
 
 [label,openbank]
+// 2011: a set PIN keeps the bank shut until it is entered, once a login (Bank PIN,
+// bankpin.rs2).
+if (~bankpin_asks = true) {
+    @bankpin_enter(^bankpin_for_bank);
+}
+~bankpin_bank_button;
 %bankcert = 0;
 // 2011: the bank opens on a tab, 1 for all of it (varbit 4893, void-634
 // open_bank_tab, default 1); at 0 its client shows a search's results
