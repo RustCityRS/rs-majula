@@ -1,0 +1,414 @@
+// EVIL TWIN RANDOM EVENT (2011): MOLLY
+//
+// 2011's Evil Twin (2011 wiki, Evil Twin, revid 531209, 7 May 2011): "the
+// player is teleported into an enclosed room at an unknown place by Molly. She
+// claims her twin sister, Moira, has been committing crimes around RuneScape
+// ... Moira and the other women are in a large pen on the room next to the one
+// Molly is in ... The goal of this random event is for you to go the other
+// room and use the controllers of a crane to choose Moira between the suspects
+// there. There are only two chances to choose the person." "Molly's and the
+// suspects appearance change randomly each time the event occurs, but her
+// sister always looks exactly identical, including her clothes." "Players who
+// win will be praised by Molly and then given a random event gift." On a
+// failure Molly says "Such incompetence! ..." and "Molly will then teleport
+// the player to a random area as punishment." Molly (revid 543815, 18 May
+// 2011; "members = No"): "Once the player captures Molly's evil twin, the
+// player must return to Molly's room and speak to Molly again." "If you log
+// out during the Evil Sister Random event, when you log back in she won't have
+// forgotten about you." Suspect (revid 556441): "One of them will look like
+// Molly, whilst the others will have differences in their hair or clothing,
+// but not the colour of clothing."
+//
+// Cache 786: the rooms are the south-west 24x24 of map square 29_80, level 0:
+// Molly's room (x 3-8, z 14-19), its door (grab_evil_twin_poor_door, Open) at
+// 8,17 to the control room (x 9-19, z 14-19) with the control panel
+// (grab_evil_twin_control, Use) at 14,15, a railing at z 13, and below it the
+// pen (x 9-19, z 3-13) with the claw (grab_evil_twin_claw) and its glowing
+// mark (grab_evil_twin_claw_target) at 14,12, and the cage (x 9-11, z 3-5).
+// The looks: five per clothing colour (red, green, blue, yellow, in that id
+// order): the suspects (op Grab) are npcs 3852-3855 and
+// grab_evil_twin_{one..four}_{colour} 3856-3871; Molly in the same look and
+// colour is the suspect's id + 40 (3892-3911); the suspect held by the claw
+// is the suspect's id + 20 (3872-3891), not shown here (below). The controls are interface 240
+// (Grab 28, Up 29, Down 30, Left 31, Right 32, Close 33), the claw's seq 3998
+// grab_evil_twin_claw, spotanims 666 grab_evil_twin_grabbed and 667
+// grab_evil_twin_drop_twin, synths twin_move_crane and twin_crane_drop.
+//
+// RSBot's 2010 solver (Molly.java) knows the twin as Molly's id - 40, moves the
+// claw one tile a click (Left east, Right west, Down north, Up south: the
+// operator faces south over the railing) and grabs when the claw is on her.
+//
+// Recordings: iCFqWaA1TMk (uploaded 5 March 2011, no chat box: five suspects
+// in Molly's clothing colour, the claw, the cage in the pen's south-west);
+// 6AF-8H-g7o4 (15 October 2011: Molly's line at the door); FbGXlvbTObQ (14
+// October 2007) and GEy7fzK7tjs (30 October 2007) and 9heGVW7Xig8 (5 June
+// 2008): Molly's lines, the player's, the game messages (no 2009-2011
+// recording with the chat box was found for these; the three agree).
+//
+// No source found, so kept as small as the sources allow (each is marked):
+// how Molly takes the player (here she appears beside them and they are
+// teleported, as the Drill Demon), where Molly, the player and the suspects
+// stand, how the suspects move (here as their npc type wanders), what is said
+// when a grab misses (here nothing, as only the second miss is sourced), the
+// claw's speed (here a tile a click, as RSBot waits for), the carried suspect's
+// path to the cage, and the chatheads' expressions.
+
+// %macro_event during the event: ^macro_evil_twin_state + 200 * misses (0 or
+// 1) + the claw's place (its local x - 9, plus 11 * (its local z - 3)); once
+// the twin is caught, ^macro_evil_twin_caught.
+[proc,evil_twin_hunting]()(boolean)
+if (%macro_event >= ^macro_evil_twin_state & %macro_event < ^macro_evil_twin_caught) {
+    return(true);
+}
+return(false);
+
+[proc,evil_twin_misses]()(int)
+return(divide(sub(%macro_event, ^macro_evil_twin_state), 200));
+
+[proc,evil_twin_claw_place]()(int)
+return(modulo(sub(%macro_event, ^macro_evil_twin_state), 200));
+
+[proc,evil_twin_set](int $misses, int $place)
+%macro_event = add(^macro_evil_twin_state, add(multiply($misses, 200), $place));
+
+// The copy's tile of square 29_80's local tile ($x, $z).
+[proc,evil_twin_coord](int $x, int $z)(coord)
+if (region_findbycoord(coord) = false) {
+    return(null);
+}
+return(region_getcoord(0, $x, $z));
+
+[proc,evil_twin_claw_coord]()(coord)
+def_int $place = ~evil_twin_claw_place;
+return(~evil_twin_coord(add(9, modulo($place, 11)), add(3, divide($place, 11))));
+
+// The looks: `$look` 0-4, `$colour` 0-3 (red, green, blue, yellow).
+[proc,evil_twin_suspect](int $look, int $colour)(npc)
+switch_int (add(multiply($look, 4), $colour)) {
+    case 0 : return(suspect);
+    case 1 : return(suspect_3853);
+    case 2 : return(suspect_3854);
+    case 3 : return(suspect_3855);
+    case 4 : return(grab_evil_twin_one_red);
+    case 5 : return(grab_evil_twin_one_green);
+    case 6 : return(grab_evil_twin_one_blue);
+    case 7 : return(grab_evil_twin_one_yellow);
+    case 8 : return(grab_evil_twin_two_red);
+    case 9 : return(grab_evil_twin_two_green);
+    case 10 : return(grab_evil_twin_two_blue);
+    case 11 : return(grab_evil_twin_two_yellow);
+    case 12 : return(grab_evil_twin_three_red);
+    case 13 : return(grab_evil_twin_three_green);
+    case 14 : return(grab_evil_twin_three_blue);
+    case 15 : return(grab_evil_twin_three_yellow);
+    case 16 : return(grab_evil_twin_four_red);
+    case 17 : return(grab_evil_twin_four_green);
+    case 18 : return(grab_evil_twin_four_blue);
+    case 19 : return(grab_evil_twin_four_yellow);
+}
+return(null);
+
+[proc,evil_twin_molly](int $look, int $colour)(npc)
+switch_int (add(multiply($look, 4), $colour)) {
+    case 0 : return(molly);
+    case 1 : return(molly_3893);
+    case 2 : return(molly_3894);
+    case 3 : return(molly_3895);
+    case 4 : return(grab_good_twin_one_red);
+    case 5 : return(grab_good_twin_one_green);
+    case 6 : return(grab_good_twin_one_blue);
+    case 7 : return(grab_good_twin_one_yellow);
+    case 8 : return(grab_good_twin_two_red);
+    case 9 : return(grab_good_twin_two_green);
+    case 10 : return(grab_good_twin_two_blue);
+    case 11 : return(grab_good_twin_two_yellow);
+    case 12 : return(grab_good_twin_three_red);
+    case 13 : return(grab_good_twin_three_green);
+    case 14 : return(grab_good_twin_three_blue);
+    case 15 : return(grab_good_twin_three_yellow);
+    case 16 : return(grab_good_twin_four_red);
+    case 17 : return(grab_good_twin_four_green);
+    case 18 : return(grab_good_twin_four_blue);
+    case 19 : return(grab_good_twin_four_yellow);
+}
+return(null);
+
+// Molly's look (look * 4 + colour), kept on her as %npc_int; -1 if she is gone.
+[proc,evil_twin_look]()(int)
+if (npc_finduid(%macro_event_uid) = false) {
+    return(-1);
+}
+return(%npc_int);
+
+// Each player gets their own copy of the rooms: the claw is a loc that moves,
+// and the suspects are theirs. The copy's exit is Molly's room in square
+// 29_80 itself, so a player who logs out comes back there and logging in
+// starts the event again (evil_twin_login).
+[proc,macro_evil_twin_spawn]
+spotanim_map(smokepuff, npc_coord, 124, 0);
+sound_synth(smokepuff, 1, 0);
+p_delay(1);
+npc_del;
+%macro_event_target_coord = coord;
+~evil_twin_start;
+
+[proc,evil_twin_start]
+// The claw's place: the cache's 14,12.
+~evil_twin_set(0, add(5, multiply(9, 11)));
+region_create(1, 3, 3);
+def_int $a = 0;
+def_int $b = 0;
+while ($a < 3) {
+    $b = 0;
+    while ($b < 3) {
+        region_set(0, $a, $b, movecoord(0_29_80_0_0, multiply($a, 8), 0, multiply($b, 8)), 0);
+        $b = add($b, 1);
+    }
+    $a = add($a, 1);
+}
+region_setexitcoord(0_29_80_6_17);
+def_int $look = random(5);
+def_int $colour = random(4);
+npc_add(region_getcoord(0, 5, 17), ~evil_twin_molly($look, $colour), 0);
+npc_setmode(none);
+%npc_int = add(multiply($look, 4), $colour);
+%macro_event_uid = npc_uid;
+// The five suspects, each look in Molly's clothing colour, one of them her
+// twin, about the pen (recording iCFqWaA1TMk @ 1:18-1:34).
+def_int $i = 0;
+while ($i < 5) {
+    npc_add(region_getcoord(0, add(10, multiply($i, 2)), add(6, random(6))), ~evil_twin_suspect($i, $colour), 0);
+    $i = add($i, 1);
+}
+p_teleport(region_getcoord(0, 6, 17));
+p_delay(0);
+// The rooms' song, Head to Head (cache 786's hint: "during the Evil Twin
+// random event."): square 29_80's music row, which a copy of it does not
+// trigger, so the event plays and unlocks it, as the Quiz Master does.
+~music_unlock_play(music_Head_To_Head);
+~evil_twin_intro;
+
+// Molly's lines: FbGXlvbTObQ @ 0:07-0:19, GEy7fzK7tjs @ 0:03-0:17 (2007).
+[proc,evil_twin_intro]
+def_npc $molly = ~evil_twin_molly_type;
+~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>I'm sorry for abducting you like that but I really need your help <displayname>.");
+~chatplayer("<p,neutral>What's the problem then?");
+~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>It's my evil twin sister! She's been gallivanting around RuneScape committing crimes and now I'm getting the blame!");
+~chatplayer("<p,neutral>Well what's all this got to do with me then?");
+~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>I'm glad you asked!");
+~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>Through that door is a room with a cage and a control panel that operates a giant mechanical claw.");
+~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>I lured my sister into the room so I could imprison her in the cage by using the claw. The problem is my sister managed to herd some innocent civilians in there with her.");
+~chatplayer("<p,neutral>So what do you need me to do?");
+~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>I need you to go next door and use the claw to catch my sister.");
+~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>Once she's in prison, she won't be causing me anymore bother!");
+~chatplayer("<p,neutral>Sounds easy enough to me.");
+~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>Fabulous! Now take a good long look at me because the door will be locked behind you. My twin looks exactly like me, even her clothes!");
+~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>One more thing to make your life difficult; the magic powering the claw is running low so you'll only have two attempts to catch her.");
+~chatplayer("<p,neutral>I'll do my best then!");
+~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>By the way, would you like me to run through the controls for you, or do you think you'll manage?");
+def_int $choice = ~p_choice2("Yes please.", 1, "No thanks.", 2);
+if ($choice = 1) {
+    // 9heGVW7Xig8 @ 0:05-0:19 (2008), GEy7fzK7tjs @ 0:05-0:17 (2007).
+    ~chatplayer("<p,neutral>Yes please. I mean, it's always best to be prepared, right?");
+    ~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>Ok, when you turn the machine on you'll see the glowing mark on the floor where the claw is currently aiming, and you'll see a lever and button on the right hand side of your screen.");
+    ~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>To move the claw's current location, click on the direction you want it to move in, as indicated on the right hand panel.");
+    ~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>You'll know which way the claw will go as the lever will point that way to show you.");
+    ~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>When you see someone on top of the glowing mark, then hit the button on the right hand panel, as this will send the claw down to pick them up.");
+    ~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>Do be careful and make sure that there is someone on the mark, and not just walking past it.");
+    ~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>Oh, and make sure that the person is my sister, so you don't end up catching a random civilian.");
+    ~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>Does that help?");
+    ~chatplayer("<p,neutral>Yes, that covers everything. Thanks!");
+} else {
+    // FbGXlvbTObQ @ 0:18.
+    ~chatplayer("<p,neutral>No, thanks. I should be able to work it out.");
+}
+~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>Good luck!");
+
+// Molly's npc type, for her chathead.
+[proc,evil_twin_molly_type]()(npc)
+def_int $look = ~evil_twin_look;
+if ($look < 0) {
+    return(molly);
+}
+return(~evil_twin_molly(divide($look, 4), modulo($look, 4)));
+
+// Whether the player is in the rooms of map square 29_80 itself, where a log
+// out in the copy brings them back.
+[proc,evil_twin_in_rooms]()(boolean)
+return(inzone(0_29_80_0_0, 0_29_80_23_23, coord));
+
+// A log out, or a world restart, in the rooms: %macro_event is not saved and
+// the copy is gone, so the event starts again ("when you log back in she
+// won't have forgotten about you").
+[label,evil_twin_login]
+~evil_twin_start;
+
+// Talk-to Molly.
+[opnpc1,molly] @evil_twin_talk;
+[opnpc1,molly_3893] @evil_twin_talk;
+[opnpc1,molly_3894] @evil_twin_talk;
+[opnpc1,molly_3895] @evil_twin_talk;
+[opnpc1,grab_good_twin_one_red] @evil_twin_talk;
+[opnpc1,grab_good_twin_one_green] @evil_twin_talk;
+[opnpc1,grab_good_twin_one_blue] @evil_twin_talk;
+[opnpc1,grab_good_twin_one_yellow] @evil_twin_talk;
+[opnpc1,grab_good_twin_two_red] @evil_twin_talk;
+[opnpc1,grab_good_twin_two_green] @evil_twin_talk;
+[opnpc1,grab_good_twin_two_blue] @evil_twin_talk;
+[opnpc1,grab_good_twin_two_yellow] @evil_twin_talk;
+[opnpc1,grab_good_twin_three_red] @evil_twin_talk;
+[opnpc1,grab_good_twin_three_green] @evil_twin_talk;
+[opnpc1,grab_good_twin_three_blue] @evil_twin_talk;
+[opnpc1,grab_good_twin_three_yellow] @evil_twin_talk;
+[opnpc1,grab_good_twin_four_red] @evil_twin_talk;
+[opnpc1,grab_good_twin_four_green] @evil_twin_talk;
+[opnpc1,grab_good_twin_four_blue] @evil_twin_talk;
+[opnpc1,grab_good_twin_four_yellow] @evil_twin_talk;
+
+[label,evil_twin_talk]
+def_npc $molly = npc_type;
+if (%macro_event = ^macro_evil_twin_caught) {
+    // GEy7fzK7tjs @ 2:05-2:10 (2007), then the 2011 reward: home with a
+    // Random event gift.
+    ~chatplayer("<p,neutral>Well, I've managed to get her into the cage.");
+    ~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>Fantastic! For so many years I've had to put up with her and now she's locked up for good.");
+    ~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>Thank you for all your help. Take this as a reward.");
+    ~macro_return_teleport;
+    ~macro_events_varps_reset;
+    ~macro_event_give_gift(^macro_evil_twin);
+    return;
+}
+if (~evil_twin_hunting = true) {
+    // What she says again, no source shows: her request (FbGXlvbTObQ @
+    // 0:12.6).
+    ~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>I need you to go next door and use the claw to catch my sister.");
+}
+
+// The door between the rooms. Into the control room: through it. Back:
+// 6AF-8H-g7o4 @ 0:20-0:27 (October 2011), until the twin is caught.
+[oploc1,grab_evil_twin_poor_door]
+if (~evil_twin_hunting = false & %macro_event ! ^macro_evil_twin_caught) {
+    mes("The door is closed.");
+    return;
+}
+def_coord $molly_side = ~evil_twin_coord(8, 17);
+def_coord $panel_side = ~evil_twin_coord(9, 17);
+// Through: the player steps to the door's other side (how 2011 showed it,
+// no source shows).
+if (coordx(coord) <= coordx($molly_side)) {
+    p_teleport($panel_side);
+    return;
+}
+if (%macro_event ! ^macro_evil_twin_caught) {
+    def_npc $molly = ~evil_twin_molly_type;
+    ~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>You need to finish grabbing my twin before you come back through!");
+    return;
+}
+p_teleport($molly_side);
+
+// The control panel: the controls in the side panel (GEy7fzK7tjs, 2007).
+[oploc1,grab_evil_twin_control]
+if (~evil_twin_hunting = false) {
+    return;
+}
+if_openside(interface_240);
+
+[if_button,interface_240:com_29] @evil_twin_move(0, -1);
+[if_button,interface_240:com_30] @evil_twin_move(0, 1);
+[if_button,interface_240:observer_repaint_1] @evil_twin_move(1, 0);
+[if_button,interface_240:com_32] @evil_twin_move(-1, 0);
+[if_button,interface_240:com_33] if_close;
+
+// The claw a tile that way, inside the pen (x 9-19, z 3-13: the railing is
+// on its row 13's north edge).
+[label,evil_twin_move](int $dx, int $dz)
+if (~evil_twin_hunting = false) {
+    return;
+}
+def_int $place = ~evil_twin_claw_place;
+def_int $x = add(modulo($place, 11), $dx);
+def_int $z = add(divide($place, 11), $dz);
+if ($x < 0 | $x > 10 | $z < 0 | $z > 10) {
+    return;
+}
+def_coord $from = ~evil_twin_claw_coord;
+~evil_twin_set(~evil_twin_misses, add($x, multiply($z, 11)));
+def_coord $to = ~evil_twin_claw_coord;
+if (loc_find($from, grab_evil_twin_claw) = true) {
+    loc_del(^evil_twin_loc_duration);
+}
+if (loc_find($from, grab_evil_twin_claw_target) = true) {
+    loc_del(^evil_twin_loc_duration);
+}
+loc_add($to, grab_evil_twin_claw, 0, centrepiece_straight, ^evil_twin_loc_duration);
+loc_add($to, grab_evil_twin_claw_target, 0, grounddecor, ^evil_twin_loc_duration);
+sound_synth(twin_move_crane, 1, 0);
+
+// Grab: the claw comes down on its mark. "Do be careful and make sure that
+// there is someone on the mark" (Molly, above): each grab is an attempt.
+[if_button,interface_240:grab_evil_twin_grab_button_action]
+if (~evil_twin_hunting = false) {
+    return;
+}
+def_coord $mark = ~evil_twin_claw_coord;
+if (loc_find($mark, grab_evil_twin_claw) = true) {
+    loc_anim(grab_evil_twin_claw);
+}
+sound_synth(twin_crane_drop, 1, 0);
+def_npc $molly = ~evil_twin_molly_type;
+def_int $look = ~evil_twin_look;
+def_npc $twin = ~evil_twin_suspect(divide($look, 4), modulo($look, 4));
+if ($look >= 0 & npc_find($mark, $twin, 0, 0) = true) {
+    spotanim_npc(grab_evil_twin_grabbed, 0, 0);
+    %macro_event = ^macro_evil_twin_caught;
+    if_close;
+    // 2007-2008's game messages (GEy7fzK7tjs @ 1:52, 9heGVW7Xig8 @ 0:44).
+    mes("You caught the Evil twin!");
+    // Into the cage. The claw carrying her there (her look held by the claw,
+    // id + 20) and its path, no source shows: she is put in it.
+    npc_tele(~evil_twin_coord(10, 4));
+    spotanim_npc(grab_evil_twin_drop_twin, 0, 0);
+    mes("Congratulations! You caught the evil twin.");
+    // GEy7fzK7tjs @ 1:53-1:55 (2007).
+    ~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>Well done! You managed to catch my sister!");
+    ~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>Come next door and talk to me.");
+    return;
+}
+// A miss: nothing said at the first (no source).
+if (~evil_twin_misses = 0) {
+    ~evil_twin_set(1, ~evil_twin_claw_place);
+    return;
+}
+// The second: the 2011 wiki's lines, then a random place.
+if_close;
+~chatnpc_specific(nc_name($molly), $molly, "<p,angry>Such incompetence! I should never have asked a baboon like you to do a complex task like this! Get out of my sight!");
+~chatplayer("<p,sad>Err, sorry. I seem to have messed it up a little.");
+~macro_events_varps_reset;
+queue(macro_event_fail_teleport, 0, 0);
+
+// Grab on a suspect herself, from over the railing (the suspects are in the
+// pen, out of reach): FbGXlvbTObQ @ 0:26.5-0:29.5 (2007).
+[apnpc1,suspect] @evil_twin_not_by_hand;
+[apnpc1,suspect_3853] @evil_twin_not_by_hand;
+[apnpc1,suspect_3854] @evil_twin_not_by_hand;
+[apnpc1,suspect_3855] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_one_red] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_one_green] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_one_blue] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_one_yellow] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_two_red] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_two_green] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_two_blue] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_two_yellow] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_three_red] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_three_green] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_three_blue] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_three_yellow] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_four_red] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_four_green] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_four_blue] @evil_twin_not_by_hand;
+[apnpc1,grab_evil_twin_four_yellow] @evil_twin_not_by_hand;
+
+[label,evil_twin_not_by_hand]
+def_npc $molly = ~evil_twin_molly_type;
+~chatnpc_specific(nc_name($molly), $molly, "<p,neutral>You need to use the control panel to use the claw!");

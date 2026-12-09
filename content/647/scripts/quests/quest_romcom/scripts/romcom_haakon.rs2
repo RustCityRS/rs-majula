@@ -1,0 +1,59 @@
+// Haakon the Champion in the longhall (cache npc romcom_haakon, Talk-to and Attack, level 29; map
+// n48_53 spawns him at 9,52). His challenge is open before, during and after the quest.
+//
+// Sources: rn9P1l1a_iM (2010-09-22) @684.4-726.7s, ZMMTaQDWxX8 (2010-09-22) @599.2-604.7s,
+// lqenNO3FvnM (2010-10-14) @8.3-19.8s, rXfDVRhQWtI (2011-02-12) @674.8-697.3s, 4X24Nol3c70
+// (2011-02-27) @347.2-351.4s, KmadRfHhUMs (2011-05-04) @255.8-260.0s; void-634's Haakon.kt where
+// none shows a line. In his own talk his box is titled with his name, "Haakon the Champion"
+// (rn9P1l1a_iM @691.0s, ZMMTaQDWxX8 @604.7s), where Gunthor's talk titles it "Haakon".
+
+[opnpc1,romcom_haakon]
+~chatnpc("<p,angry>I am Haakon, champion of this village. Do you seek to challenge me?");
+def_int $choice;
+if (%romcom_quest = ^romcom_complete) {
+    // ZMMTaQDWxX8 @600.9s.
+    $choice = ~p_choice3_header("I challenge you!", 1, "Are you glad the village has settled finally?", 3, "Er, no.", 4, "Choose an option:");
+} else if (%romcom_quest >= ^romcom_tell_gudrun) {
+    // rn9P1l1a_iM @687.2s, rXfDVRhQWtI @678.8s, lqenNO3FvnM @12.5s. From Gunthor's dismissal to
+    // the recital's end, as void-634 has it (its list leaves out tell_dororan, between two stages
+    // it has).
+    $choice = ~p_choice3_header("I challenge you!", 1, "You argued with Gunthor.", 2, "Er, no.", 4, "Choose an option:");
+} else {
+    // Before that: void-634's two options, unconfirmed.
+    $choice = ~p_choice2_header("I challenge you!", 1, "Er, no.", 4, "Choose an option:");
+}
+switch_int ($choice) {
+    case 1 :
+        ~chatplayer("<p,angry>I challenge you!");
+        @romcom_haakon_fight;
+    case 2 :
+        ~chatplayer("<p,neutral>You argued with Gunthor.");
+        ~chatnpc("<p,angry>There is no argument. I honour my father and my ancestors.");
+        // rn9P1l1a_iM @709.1s, rXfDVRhQWtI @682.8s.
+        switch_int (~p_choice3("Don't you want to settle permanently?", 1, "How about that challenge?", 2, "Goodbye then.", 3)) {
+            case 1 :
+                ~chatplayer("<p,quiz>Don't you want to settle permanently?");
+                ~chatnpc("<p,angry>You test my patience by questioning my loyalty to my chieftain. Take up my challenge, outerlander, that I might honourably split your skull open.");
+                // rn9P1l1a_iM @723.7s, rXfDVRhQWtI @694.4s.
+                if (~p_choice2("I'll take your challenge!", 1, "No thanks.", 2) = 1) {
+                    ~chatplayer("<p,angry>I'll take your challenge!");
+                    @romcom_haakon_fight;
+                }
+                ~chatplayer("<p,neutral>No thanks.");
+            case 2 :
+                ~chatplayer("<p,angry>How about that challenge?");
+                @romcom_haakon_fight;
+            case 3 : ~chatplayer("<p,neutral>Goodbye then.");
+        }
+    case 3 :
+        // ZMMTaQDWxX8 @602.8-604.7s.
+        ~chatplayer("<p,quiz>Are you glad the village has settled finally?");
+        ~chatnpc("<p,neutral>I do as my chieftain commands. I respect his wisdom.");
+    case 4 : ~chatplayer("<p,neutral>Er, no.");
+}
+
+// "Make peace with your god, outerlander!" (rn9P1l1a_iM @691.0s and @726.7s, lqenNO3FvnM @19.8s),
+// and he attacks, as the barbarians do (barbarian.rs2).
+[label,romcom_haakon_fight]
+~chatnpc("<p,angry>Make peace with your god, outerlander!");
+npc_setmode(opplayer2);
