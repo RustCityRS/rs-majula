@@ -848,3 +848,92 @@ fn burning_logs_below_the_gatehouse_completes_neither_task() {
         assert!(!completed(&said, "Are Yew As Fired Up As I Am?"), "{said:?}");
     });
 }
+
+/// Kills the first sewer zombie whose tile satisfies `at(x, z)` with a player's fists: gives the
+/// game messages said.
+fn kill_zombie(name: &'static str, at: impl Fn(u16, u16) -> bool + Send + 'static, expect: bool) {
+    runner::on_loaded_engine(move |engine| {
+        let ids: Vec<TypeId> = [
+            "zombie_unarmed_sewer1", "zombie_unarmed_sewer2", "zombie_unarmed_sewer3",
+            "zombie_unarmed_sewer4", "zombie_armed_sewer1", "zombie_armed_sewer2",
+            "zombie_armed_sewer3", "zombie_armed_sewer4",
+        ]
+        .iter()
+        .map(|n| engine.cache.npcs.get_by_debugname(n).unwrap().id)
+        .collect();
+        let mut client = login(engine, name, 3222, 3218);
+        let (nid, x, z) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| {
+                let c = n.npc.pathing.coord;
+                ids.contains(&n.npc.uid.id()) && at(c.x(), c.z())
+            })
+            .map(|n| {
+                (
+                    n.npc.uid.nid(),
+                    n.npc.pathing.coord.x(),
+                    n.npc.pathing.coord.z(),
+                )
+            })
+            .expect("a sewer zombie there");
+        let (sx, sz) = [(0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (-1, -1)]
+            .into_iter()
+            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+            .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
+            .expect("a walkable tile beside the zombie");
+        engine.harness_telejump(client.pid, sx, 0, sz);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        for skill in [0, 1, 2, 3] {
+            player.stats.levels[skill] = 99;
+            player.stats.base_levels[skill] = 99;
+            player.stats.xp[skill] = 13_034_431;
+        }
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+        client.op_npc(2, nid);
+        let mut said = Vec::new();
+        for tick in 0..120 {
+            // One life point, so a hit kills; kept so a bite does not heal it back.
+            if let Some(n) = engine.get_npc_mut(nid) {
+                n.npc.stats.levels[rs_pack::types::NpcStat::Hitpoints as usize] = 1;
+            }
+            engine.cycle();
+            said.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
+            if tick % 20 == 0 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+        }
+        assert_eq!(completed(&said, "Draaaaaiiiiiins..."), expect, "{said:?}");
+    });
+}
+
+/// A zombie killed in the walled chamber under the Draynor jail completes Draaaaaiiiiiins.
+#[test]
+fn killing_a_zombie_under_the_jail_completes_draaaaaiiiiiins() {
+    let _turn = runner::take_turn(&TURN);
+    kill_zombie(
+        "task_zombie_jail",
+        |x, z| (3115..=3126).contains(&x) && (9643..=9663).contains(&z),
+        true,
+    );
+}
+
+/// The same zombies elsewhere in the sewers complete nothing.
+#[test]
+fn killing_a_zombie_elsewhere_in_the_sewers_completes_nothing() {
+    let _turn = runner::take_turn(&TURN);
+    kill_zombie(
+        "task_zombie_away",
+        |x, z| !((3115..=3126).contains(&x) && (9643..=9663).contains(&z)),
+        false,
+    );
+}
