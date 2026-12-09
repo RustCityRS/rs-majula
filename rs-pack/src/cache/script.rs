@@ -1,6 +1,6 @@
 use rs_io::Packet;
 use runec::opcodes::{PUSH_CONSTANT_STRING, is_large_operand};
-use rustc_hash::FxHashMap;
+use rustc_hash::{FxHashMap, FxHashSet};
 use std::fs;
 use std::path::Path;
 use std::sync::Arc;
@@ -9,6 +9,17 @@ pub struct ScriptProvider {
     pub names: FxHashMap<Box<str>, i32>,
     pub scripts: Box<[Option<Arc<Script>>]>,
     pub lookups: FxHashMap<i32, i32>,
+    /// Component scripts by trigger and full component id. A lookup key
+    /// keeps only the low 22 bits of the type it is for, so components on
+    /// interfaces 64 apart share one: `[if_button1,trademain:accept_button]`
+    /// and `[if_button1,lore_pouch_creation_combined:lore_pouch_layer]` both
+    /// key as 79:16. Filled by [`resolve_components`].
+    ///
+    /// [`resolve_components`]: Self::resolve_components
+    pub components: FxHashMap<(i32, i32), i32>,
+    /// The scripts in [`components`](Self::components): a truncated lookup
+    /// key that finds one of them found another component's script.
+    pub component_scripts: FxHashSet<i32>,
 }
 
 impl ScriptProvider {
@@ -59,6 +70,41 @@ impl ScriptProvider {
             names,
             scripts: Box::from(scripts),
             lookups,
+            components: FxHashMap::default(),
+            component_scripts: FxHashSet::default(),
+        }
+    }
+
+    /// Keys every script whose subject is a component, `[trigger,iface:com]`,
+    /// by its full component id, as `com_id` names it, so that the
+    /// truncated lookup key can't hand one component another's script. A
+    /// script whose key isn't the one its id gives is left as it is.
+    pub fn resolve_components(&mut self, com_id: impl Fn(&str, &str) -> Option<i32>) {
+        self.components.clear();
+        self.component_scripts.clear();
+        for script in self.scripts.iter().flatten() {
+            let info = &script.info;
+            if info.lookup == -1 || (info.lookup >> 8) & 0x3 != 0x2 {
+                continue;
+            }
+            let Some((iface, com)) = info
+                .name
+                .strip_prefix('[')
+                .and_then(|n| n.strip_suffix(']'))
+                .and_then(|n| n.split_once(','))
+                .and_then(|(_, subject)| subject.split_once(':'))
+            else {
+                continue;
+            };
+            let trigger = info.lookup & 0xFF;
+            let Some(id) = com_id(iface, com) else {
+                continue;
+            };
+            if Self::type_key(trigger, id) != info.lookup {
+                continue;
+            }
+            self.components.insert((trigger, id), script.id);
+            self.component_scripts.insert(script.id);
         }
     }
 
@@ -99,12 +145,25 @@ impl ScriptProvider {
         t: Option<i32>,
         c: Option<i32>,
     ) -> Option<&Arc<Script>> {
-        t.and_then(|t| self.get_by_lookup(Self::type_key(trigger, t)))
+        t.and_then(|t| self.get_by_type(trigger, t))
             .or_else(|| {
                 c.filter(|&c| c != -1)
                     .and_then(|c| self.get_by_lookup(Self::category_key(trigger, c)))
             })
             .or_else(|| self.get_by_lookup(trigger))
+    }
+
+    /// Trigger `trigger`'s script for type `t` itself.
+    pub fn get_by_type(&self, trigger: i32, t: i32) -> Option<&Arc<Script>> {
+        if let Some(&id) = self.components.get(&(trigger, t)) {
+            return self.get_by_id(id);
+        }
+        let id = *self.lookups.get(&Self::type_key(trigger, t))?;
+        if self.component_scripts.contains(&id) {
+            // Another component's script, keyed alike.
+            return None;
+        }
+        self.get_by_id(id)
     }
 
     pub fn get_by_name(&self, name: &str) -> Option<&Arc<Script>> {
@@ -266,6 +325,61 @@ impl Script {
 mod tests {
     use super::*;
     use runec::opcodes::PUSH_CONSTANT_INT;
+
+    /// A script with no code, named `name` and keyed by `lookup`.
+    fn bare_script(name: &str, lookup: i32) -> Vec<u8> {
+        let mut bytes = format!("{name}\0test\0").into_bytes();
+        bytes.extend(lookup.to_be_bytes());
+        bytes.push(0); // params
+        bytes.extend(0u16.to_be_bytes()); // lines
+        bytes.extend(0i32.to_be_bytes()); // instructions
+        bytes.extend([0; 8]); // locals and args
+        bytes.push(0); // switches
+        bytes.extend(1u16.to_be_bytes()); // trailer length
+        bytes
+    }
+
+    fn provider(scripts: &[Vec<u8>]) -> ScriptProvider {
+        let mut dat = (scripts.len() as i32).to_be_bytes().to_vec();
+        dat.extend(0i32.to_be_bytes()); // compiled version
+        let mut idx = (scripts.len() as i32).to_be_bytes().to_vec();
+        for script in scripts {
+            dat.extend(script);
+            idx.extend((script.len() as i32).to_be_bytes());
+        }
+        ScriptProvider::from_bytes(&dat, &idx)
+    }
+
+    #[test]
+    fn components_64_interfaces_apart_keep_their_own_scripts() {
+        const IF_BUTTON1: i32 = 7;
+        let trade = (335 << 16) | 16;
+        let pouch = (79 << 16) | 16;
+        let other = (335 << 16) | 17;
+        let key = ScriptProvider::type_key(IF_BUTTON1, trade);
+        assert_eq!(key, ScriptProvider::type_key(IF_BUTTON1, pouch));
+
+        let mut scripts = provider(&[
+            bare_script("[if_button1,trademain:accept_button]", key),
+            bare_script("[if_button1,pouch:layer]", key),
+            bare_script("[if_button1,_]", IF_BUTTON1),
+        ]);
+        scripts.resolve_components(|iface, com| match (iface, com) {
+            ("trademain", "accept_button") => Some(trade),
+            ("pouch", "layer") => Some(pouch),
+            _ => None,
+        });
+
+        let id = |t| {
+            scripts
+                .get_by_trigger(IF_BUTTON1, Some(t), None)
+                .map(|s| s.id)
+        };
+        assert_eq!(id(trade), Some(0));
+        assert_eq!(id(pouch), Some(1));
+        assert_eq!(id(other), Some(2));
+        assert!(scripts.get_by_type(IF_BUTTON1, (143 << 16) | 16).is_none());
+    }
 
     #[test]
     fn string_pushes_index_the_string_table() {

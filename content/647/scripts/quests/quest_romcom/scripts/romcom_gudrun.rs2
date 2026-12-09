@@ -1,0 +1,176 @@
+// Gudrun in the village (cache npc 2864 romcom_gudrun_village_multi, shown as
+// romcom_gudrun_village by %romcom_gudrun_village 0; map n48_53 spawns it at 10,25).
+//
+// Sources (see romcom_dororan.rs2): recordings rVgY9o9ndbI and rn9P1l1a_iM (2010-09-22),
+// kkoN7TlJQuI (2010-12-25), g6Z_9M3a_ig (2011-02-22), QX0kVzHjE2s (2010-11-13), lqenNO3FvnM
+// (2010-10-14), ZMMTaQDWxX8 (2010-09-22), 0Znx_CUB3VM (2010-09-21), 4X24Nol3c70 (2011-02-27),
+// G8Kdc35h1ZU (2010-09-25), GpH3Gi0pdbo (2010-09-21), dP7PUwska_o (2011-03-02); void-634's
+// Gudrun.kt where none shows a line ("Void's, unconfirmed").
+
+[opnpc1,romcom_gudrun_village_multi]
+switch_int (%romcom_quest) {
+    case ^romcom_show_gudrun : @romcom_gudrun_ring;
+    case ^romcom_meet_chieftain :
+        // Void's, unconfirmed.
+        ~chatnpc("<p,neutral>If there's anything you can do to make papa see sense, please do it.");
+        @romcom_gudrun_where_father;
+    case ^romcom_tell_gudrun : @romcom_gudrun_what_did_he_say;
+    case ^romcom_poem : @romcom_gudrun_poem;
+    case ^romcom_recital : @romcom_recital_retalk;
+    case ^romcom_tell_dororan, ^romcom_write_poem, ^romcom_more_poem, ^romcom_one_more_poem, ^romcom_poem_done :
+        // Void's, unconfirmed.
+        ~chatnpc("<p,neutral>If there's anything you can do to make papa see sense, please do it.");
+    case ^romcom_not_started, ^romcom_started, ^romcom_love_poem, ^romcom_jeffery_ring, ^romcom_engrave, ^romcom_engraved_ring : @romcom_gudrun_stranger;
+}
+
+// Before the ring: void-634's, unconfirmed (no recording talks to her this early).
+[label,romcom_gudrun_stranger]
+~chatnpc("<p,happy>Can I help you, stranger?");
+~chatnpc_specific("Kjell", romcom_kjell, "<p,angry>Why are you talking to that outerlander?");
+~chatnpc("<p,angry>It's none of your business, Kjell! Just guard the hut!");
+~chatnpc("<p,shock>Sorry about that. Did you want something?");
+switch_int (~p_choice3("What is this place?", 1, "Who are you?", 2, "Actually, no. Goodbye", 3)) {
+    case 1 : @romcom_gudrun_this_place;
+    case 2 : @romcom_gudrun_who_are_you;
+    case 3 : ~chatplayer("<p,neutral>Actually, no. Goodbye");
+}
+
+// Void's, unconfirmed.
+[label,romcom_gudrun_who_are_you]
+~chatplayer("<p,quiz>Who are you?");
+~chatnpc("<p,happy>My name is Gudrun. My father, Gunthor, is chieftain of the village.");
+if (~p_choice2("What is this place?", 1, "Goodbye.", 2) = 1) {
+    @romcom_gudrun_this_place;
+}
+~chatplayer("<p,happy>Goodbye.");
+
+// Void's, unconfirmed.
+[label,romcom_gudrun_this_place]
+~chatplayer("<p,quiz>What is this place?");
+~chatnpc("<p,happy>Outerlanders call this the barbarian village. It doesn't have a name because...it's complicated.");
+~chatnpc("<p,neutral>if you want to know more, you should talk to Hunding. He's up in the tower at the east entrance.");
+if (~p_choice2("Who are you?", 1, "Goodbye.", 2) = 1) {
+    @romcom_gudrun_who_are_you;
+}
+~chatplayer("<p,happy>Goodbye.");
+
+// The ring. 2011's: kkoN7TlJQuI @342.9-417.5s, rVgY9o9ndbI @361.1-403.3s, g6Z_9M3a_ig
+// @276.8-335.7s, QX0kVzHjE2s @94.3-110.0s, rn9P1l1a_iM @489.8-559.8s.
+[label,romcom_gudrun_ring]
+~chatnpc_specific("Kjell", romcom_kjell, "<p,angry>Gudrun! You caught enough fish?");
+~chatnpc("<p,angry>Yes! I have plenty of fish!");
+~chatnpc_specific("Kjell", romcom_kjell, "<p,angry>Your father needs many fish to feed the freemen!");
+~chatnpc("<p,angry>I know!");
+~chatnpc_specific("Kjell", romcom_kjell, "<p,angry>Maybe you sneak off to the outerlander city again? Buy fish in market, instead of catching them?");
+~chatnpc("<p,angry>Shut up! I'm much better at fishing than you.");
+~chatnpc_specific("Kjell", romcom_kjell, "<p,angry>You are not!");
+// rn9P1l1a_iM @489.8s, kkoN7TlJQuI @357.0s (void-634: "like chieftain told you").
+~chatnpc("<p,angry>Just guard the hut like the chieftain told you to!");
+~chatnpc_specific("Kjell", romcom_kjell, "<p,angry>Fine!");
+~chatnpc("<p,angry>Stupid barbarian.");
+// rVgY9o9ndbI @373.6s (void-634 ends it "?.").
+~chatnpc("<p,quiz>Sorry about that, stranger. Did you want something?");
+~chatplayer("<p,quiz>Are you Gudrun?");
+// Hers: rn9P1l1a_iM @500.7s, GpH3Gi0pdbo @268.0s, dP7PUwska_o @275.6s.
+~chatnpc("<p,neutral>Yes.");
+if (inv_total(inv, romcom_engraved_ring) = 0) {
+    // Void's, unconfirmed.
+    ~chatplayer("<p,sad>I was meant to bring you a ring but I seem to have mislaid it.");
+    return;
+}
+// g6Z_9M3a_ig @300.9-302.9s.
+~chatplayer("<p,happy>This is for you.");
+~objbox(romcom_engraved_ring, "You show Gudrun the ring.", 250, 0, 0);
+~chatnpc("<p,happy>It's lovely! There's something written on it:");
+~chatnpc("<p,happy>'Gudrun the Fair, Gudrun the Fiery.' Is it about me?");
+// Two recordings read "Presumably." (void-634: "Presumable.").
+if (~p_choice2("Yes.", 1, "Presumably.", 2) = 1) {
+    ~chatplayer("<p,neutral>Yes.");
+} else {
+    ~chatplayer("<p,neutral>Presumably.");
+}
+// rn9P1l1a_iM @514.6s, kkoN7TlJQuI @373.3s (void-634: "This is beautiful gift").
+~chatnpc("<p,happy>This is a beautiful gift, stranger. Thank you.");
+if (~p_choice2("The ring isn't from me!", 1, "It should belong to someone just as beautiful.", 2) = 1) {
+    ~chatplayer("<p,neutral>The ring isn't from me!");
+} else {
+    ~chatplayer("<p,happy>It should belong to someone just as beautiful.");
+    ~chatnpc("<p,happy>That's very flattering! You look like an adventurer, though?");
+    if (~p_choice2("That's right.", 1, "Some call me that.", 2) = 1) {
+        ~chatplayer("<p,happy>That's right.");
+    } else {
+        ~chatplayer("<p,neutral>Some call me that.");
+    }
+    ~chatnpc("<p,sad>I'm sorry, I could never get involved with an adventurer.");
+    ~chatplayer("<p,neutral>The ring isn't from me!");
+}
+~chatnpc("<p,shock>Oh! Who is it from?");
+switch_int (~p_choice3("A great poet.", 1, "A secret admirer.", 2, "A short suitor.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>A great poet.");
+        // rVgY9o9ndbI @399.7s (void-634: "great respect from poets").
+        ~chatnpc("<p,happy>A tale-teller? A bard? My people have great respect for poets.");
+    case 2 :
+        ~chatplayer("<p,neutral>A secret admirer.");
+        ~chatnpc("<p,happy>Does that really happen? How exciting!");
+    case 3 :
+        // g6Z_9M3a_ig @322.2-328.0s: both "What?" are hers.
+        ~chatplayer("<p,neutral>A short suitor.");
+        ~chatnpc("<p,quiz>What?");
+        ~chatplayer("<p,neutral>A petite paramour.");
+        ~chatnpc("<p,shock>What?");
+        ~chatplayer("<p,neutral>A concise courter!");
+}
+~chatnpc("<p,quiz>This man, he is from outside the village?");
+~chatplayer("<p,neutral>Yes.");
+~chatnpc("<p,happy>I would love to leave the village and be romanced by exotic, handsome, outerlander men. There's a problem, though.");
+~chatplayer("<p,quiz>What's that?");
+~chatnpc("<p,sad>My papa, the chieftain. He would never let an outerlander pursue me.");
+~chatplayer("<p,quiz>Why not?");
+~chatnpc("<p,neutral>He thinks all your people are our enemies.");
+if (~p_choice2("So, you want me to talk to your father?", 1, "So, you want me to kill your father?", 2) = 1) {
+    ~chatplayer("<p,quiz>So, you want me to talk to your father?");
+    ~chatnpc("<p,quiz>I suppose that might work.");
+} else {
+    ~chatplayer("<p,quiz>So, you want me to kill your father?");
+    // Void's, unconfirmed: no recording takes this reply.
+    ~chatnpc("<p,shock>What? no! Maybe...you could just try talking to him.");
+}
+~chatnpc("<p,sad>I've tried to reason with him, but he's impossible! Maybe he'll listen to you. I know some of the others feel the same, but they're loyal to papa.");
+// She keeps the ring: void-634 takes it here. When 2011 took it is not known.
+inv_del(inv, romcom_engraved_ring, 1);
+%romcom_quest = ^romcom_meet_chieftain;
+~send_quest_progress(^questlist_romcom, %romcom_quest, ^romcom_complete);
+@romcom_gudrun_where_father;
+
+// kkoN7TlJQuI @413.9-420.1s, rn9P1l1a_iM @569.4s.
+[label,romcom_gudrun_where_father]
+if (~p_choice2("Where is he?", 1, "I'll see what I can do.", 2) = 1) {
+    ~chatplayer("<p,quiz>Where is he?");
+    ~chatnpc("<p,neutral>In the longhouse at the north end of the village, drinking and shouting.");
+    return;
+}
+~chatplayer("<p,neutral>I'll see what I can do.");
+
+// Back from Gunthor. 2011's: kkoN7TlJQuI @526.2-535.3s, g6Z_9M3a_ig @451.4-456.8s, lqenNO3FvnM
+// @71.9-90.7s, ZMMTaQDWxX8 @31.8-34.1s.
+[label,romcom_gudrun_what_did_he_say]
+~chatnpc("<p,quiz>What did he say?");
+~chatplayer("<p,neutral>He mentioned someone called Gunnar, and that you should think about his feelings.");
+~chatnpc("<p,angry>By the eyeballs of Guthix! Always Gunnar!");
+if (~p_choice2("Who is Gunnar?", 1, "What should we do now?", 2) = 1) {
+    ~chatplayer("<p,quiz>Who is Gunnar?");
+    ~chatnpc("<p,angry>He was my great-grandpapa! He founded this village a hundred years ago.");
+    if (~p_choice2("You don't seem to share your father's attitude towards him.", 1, "What should we do now?", 2) = 1) {
+        ~chatplayer("<p,neutral>You don't seem to share your father's attitude towards him.");
+        ~chatnpc("<p,angry>I think there's a difference between respecting my ancestors and obsessing over them. Papa thinks whatever stupid war Gunnar fought is still going on.");
+    } else {
+        ~chatplayer("<p,quiz>What should we do now?");
+    }
+} else {
+    ~chatplayer("<p,quiz>What should we do now?");
+}
+~chatnpc("<p,angry>I don't know. Maybe your mystery man has some ideas.");
+%romcom_quest = ^romcom_tell_dororan;
+~send_quest_progress(^questlist_romcom, %romcom_quest, ^romcom_complete);
+~chatplayer("<p,happy>I'll ask him.");

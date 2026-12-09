@@ -60,14 +60,23 @@ if (p_finduid(uid) = true) {
     if ($obj = null) {
         return;
     }
-    // 289's Duel Arena rules wait for the Duel Arena port
-    // (game_duelarena/scripts/duel_arena_settings.rs2).
-    // if (~duel_arena_equip_check($obj) = false) {
-    //     return;
-    // }
-    // if (~duel_arena_flower_power_equip_check($obj) = false) {
-    //     return;
-    // }
+    // 2011's wear requirements, from the obj's cache params
+    // (levelrequire/scripts/wear_requirements.rs2).
+    if (~obj_wear_skill_requirements_met($obj) = false) {
+        return;
+    }
+    if (~obj_wear_quest_requirements_met($obj) = false) {
+        return;
+    }
+    if (~obj_wear_special_requirements_met($obj) = false) {
+        return;
+    }
+    if (~duel_arena_equip_check($obj) = false) {
+        return;
+    }
+    if (~duel_arena_flower_power_equip_check($obj) = false) {
+        return;
+    }
     // 289's mining camp guards wait for the Tourist Trap port
     // (~desertcamp_guard_search, quest_desertrescue).
     // // might be rework behaviour, hard to confirm
@@ -117,13 +126,13 @@ if (p_finduid(uid) = true) {
     } else if($obj = ibanstaff) {
         // https://youtu.be/n_ip_vEDbCA?si=0uESoOC98Fvl7HqS&t=2333
         mes("You equip the staff of Iban.");
+    } else if(oc_category($obj) = mm_greegree) {
+        // 289's windwave_impact is spotanim 160, which cache 786 keeps (unnamed, a new model).
+        spotanim_pl(spotanim_160, 124, 0);
+        anim(null, 0);
+        // 289's oc_param($obj, transform_sound): cache 786 has no such param (quest_mm.rs2).
+        sound_synth(~mm_greegree_sound($obj, false), 0, 0);
     }
-    // 289's greegree transformation waits for the Monkey Madness port.
-    // else if(oc_category($obj) = mm_greegree) {
-    //     spotanim_pl(windwave_impact, 124, 0);
-    //     anim(null, 0);
-    //     sound_synth(oc_param($obj, transform_sound), 0, 0);
-    // }
 
     ~update_all($previous)
     // Unstable Foundations' "Equip Yourself" (quest_unstable/uf_gear.rs2).
@@ -138,10 +147,9 @@ if (p_finduid(uid) = true) {
     if ($obj = null) {
         return
     }
-    // 289's Duel Arena rule waits for the Duel Arena port.
-    // if (~duel_arena_flower_power_unequip_check($slot) = false) {
-    //     return;
-    // }
+    if (~duel_arena_flower_power_unequip_check($slot) = false) {
+        return;
+    }
     if ($obj = ball_gnomeball_game & ~inzone_coord_pair_table(gnomeball_zones, coord) = true) {
         mes("You feel it would be cheating to put the ball in your pack whilst on the pitch.");
         return;
@@ -165,10 +173,8 @@ if (p_finduid(uid) = true) {
 }
 
 // 289's player/scripts/equip.rs2, line for line (a bank deposit of worn items
-// runs it). The greegree, sled, sigil and Castle Wars standard effects wait
-// for Monkey Madness, Troll Romance and Castle Wars, which 647 has not ported:
-// mm_greegree, %wearing_sled, the teleport_mm_sigil timer and
-// ~castlewars_flag_drop do not exist in 647 yet.
+// runs it). The Castle Wars standard effect waits for Castle Wars, which 647
+// has not ported: ~castlewars_flag_drop does not exist in 647 yet.
 [proc,unequip_effect](obj $obj, int $update_all)
 if($obj = elemental_shield & inv_getobj(worn, ^wearpos_lhand) = null) {
     sound_synth(shield_appear, 1, 0);
@@ -176,20 +182,22 @@ if($obj = elemental_shield & inv_getobj(worn, ^wearpos_lhand) = null) {
 if (oc_param($obj, specwep) = ^true) {
     %sa_attack = ^false;
 }
-// if(oc_category($obj) = mm_greegree) {
-//     p_transmogrify(null);
-//     cleartimer(mm_greegree_timer);
-//     p_animprotect(^false);
-//     spotanim_pl(windwave_impact, 124, 0);
-//     sound_synth(oc_param($obj, revert_sound), 0, 0);
-//     if_settab(magic, ^tab_magic);
-// }
-// if($obj = trollromance_toboggon_waxed) {
-//     %wearing_sled = ^false;
-// }
-// if($obj = mm_sigil) {
-//     cleartimer(teleport_mm_sigil);
-// }
+if(oc_category($obj) = mm_greegree) {
+    p_transmogrify(null);
+    cleartimer(mm_greegree_timer);
+    p_animprotect(^false);
+    // 289's windwave_impact is spotanim 160, which cache 786 keeps (unnamed, a new model).
+    spotanim_pl(spotanim_160, 124, 0);
+    // 289's oc_param($obj, revert_sound): cache 786 has no such param (quest_mm.rs2).
+    sound_synth(~mm_greegree_sound($obj, true), 0, 0);
+    if_settab(magic, ^tab_magic);
+}
+if($obj = trollromance_toboggon_waxed) {
+    %wearing_sled = ^false;
+}
+if($obj = mm_sigil) {
+    cleartimer(teleport_mm_sigil);
+}
 if($update_all = ^true) ~update_all($obj);
 // if ($obj = castlewars_saradomin_banner | $obj = castlewars_zamorak_banner) {
 //     ~castlewars_flag_drop(inv, $obj);
@@ -347,9 +355,8 @@ if (p_finduid(uid) = true) {
 ~update_weight
 ~update_weapon_category($previous_weapon)
 ~player_combat_stat
-// 289's greegree transformation and Troll Romance sled walk wait for the
-// Monkey Madness and Troll Romance ports.
-// ~mm_greegree_transmogrify(inv_getobj(worn, ^wearpos_rhand)); // greegree transmogrify
+~mm_greegree_transmogrify(inv_getobj(worn, ^wearpos_rhand)); // greegree transmogrify
+// 289's Troll Romance sled walk waits for the Troll Romance port.
 // // Force the sled 'crab walk' glitch. Must be a better way to do this than checking for the sled in the right hand slot, but this works for now.
 // // https://www.youtube.com/watch?v=i9m-APfxg5Y&t=29s
 // if (inv_getobj(worn, ^wearpos_rhand) = trollromance_toboggon_waxed) {
@@ -505,8 +512,8 @@ if (%equipment_bank_button = 1) {
 // 289's bonus lines (~update_bonus_text, wornitems) at 2011's components,
 // under the cache's own labels (2011's "Ranged" for 289's "Range"). 2011's
 // Ranged Strength is 289's rangebonus, which 289 counted and never showed.
-// 2011's Summoning defence, absorbs and Magic Damage have no 289 values: they
-// read 0, in void-634's form for each (grade C).
+// 2011's Summoning defence has no 289 value: it reads 0, in void-634's form
+// (grade C). Magic Damage is the worn total (magic_damage.rs2).
 [proc,equip_screen_bonuses]
 def_int $stabattack;
 def_int $slashattack;
@@ -554,7 +561,7 @@ if_settext(equip_screen2:com_43, "Absorb Ranged: +<tostring(~worn_absorb(^hitmar
 ~update_bonus_text(equip_screen2:wearstrength, "Strength", $strengthbonus);
 ~update_bonus_text(equip_screen2:com_45, "Ranged Strength", $rangebonus);
 ~update_bonus_text(equip_screen2:wearprayer, "Prayer", $prayerbonus);
-if_settext(equip_screen2:com_47, "Magic Damage: +0%");
+if_settext(equip_screen2:com_47, "Magic Damage: +<tostring(~worn_magicdamage)>%");
 
 [proc,update_bonus_text](component $com, string $name, int $bonus)
 def_string $sign = "+";

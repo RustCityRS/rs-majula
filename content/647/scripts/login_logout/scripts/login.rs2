@@ -1,5 +1,6 @@
 [login,_]
 mes("Welcome to RuneScape.")
+~stockmarket_login;
 // The client opens no tab, friend prompt or join prompt until this is set (clientscripts
 // side_if_open, meslayer_mode2-16, friend_op); every account has a display name.
 %has_displayname_client = true;
@@ -40,6 +41,8 @@ settimer(general_macro_events, 500);
 queue(macro_event_login, 0, 0);
 // so antifire persists after logging back in
 ~set_antifire_login;
+// if player is in a duel, they are removed from the duel
+~duel_arena_login;
 // run mode is saved (option_run is scope=perm from 530), and the engine starts every login walking
 p_run(%option_run);
 // Varp 281 is Unstable Foundations' (quest config 131): 0 is an account still to design its
@@ -51,7 +54,7 @@ if (%tutorial = 0) {
 ~open_game_frame()
 ~login_finish()
 if (%tutorial < 1000) {
-    // Where 2011 put a player who logged out mid-tutorial: no source found. A fresh cellar.
+    // A cellar for the step, the player on the tile they left from (uf_cellar_resume).
     ~uf_start;
     return;
 }
@@ -63,6 +66,12 @@ if (%tutorial3_postquest < 5) {
         // Long out of the house: varbit 6494 was not saved before it could say so.
         %tutorial3_postquest = 5;
     }
+}
+// 289's login.rs2: Monkey Madness's login (its monkey's timer, and a cutscene left part way).
+~mm_login;
+// 289's login.rs2: Charlie is back in his cell for a player who logs in beside it (The Grand Tree).
+if(inzone(movecoord(^grandtree_jail_coord, 0, 0, -2), movecoord(^grandtree_jail_coord, 3, 0, 2), coord) = true) {
+    ~grandtree_spawn_charlie;
 }
 // 289's resume of its Tutorial Island (tutorial/). 289 resumed any unfinished
 // island; here only one the player entered (%tutorial past 0): 2011's new
@@ -238,12 +247,11 @@ if_setevents(questlist_v4:quests, 0, 300, ^if_op1, 0, 0, ^false, ^false)
 
 // The prayer book (prayer, 271) draws its prayers as com8's children, by
 // slot in enum 2279's order (clientscript 1236); Activate is op1. 2011's
-// client offers it on all thirty (void-634 unlocks 0-29): here on 289's
-// fifteen, as 2011's own are not ported.
-if_setevents(prayer:prayer_buttons, 0, 2, ^if_op1, 0, 0, ^false, ^false)
-if_setevents(prayer:prayer_buttons, 5, 10, ^if_op1, 0, 0, ^false, ^false)
-if_setevents(prayer:prayer_buttons, 13, 15, ^if_op1, 0, 0, ^false, ^false)
-if_setevents(prayer:prayer_buttons, 17, 19, ^if_op1, 0, 0, ^false, ^false)
+// client offers it on all thirty (void-634 unlocks 0-29): here on the
+// ported ones, 289's fifteen, 2011's ranged and magic prayers (3, 4, 11,
+// 12, 20, 21) and Retribution, Redemption and Smite (22-24).
+if_setevents(prayer:prayer_buttons, 0, 15, ^if_op1, 0, 0, ^false, ^false)
+if_setevents(prayer:prayer_buttons, 17, 24, ^if_op1, 0, 0, ^false, ^false)
 
 // The music player's list (music_v3, 187) is com1's children, two a track
 // for its 980 places (clientscript 828: the name at index * 2, the playlist

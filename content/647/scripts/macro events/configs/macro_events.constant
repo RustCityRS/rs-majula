@@ -26,6 +26,52 @@
 ^macro_drill_demon = 10
 ^macro_drill_demon_state = 2000
 
+// 2011's Freaky Forester (general/macro_event_freaky_forester.rs2): the event,
+// the hunt (base + the tail feathers wanted, 1-4) and the right pheasant
+// given. Below 1000, clear of the other events' steps.
+^macro_freaky_forester = 11
+^macro_freaky_forester_hunt = 200
+^macro_freaky_forester_solved = 210
+
+// 2011's Evil Bob (general/macro_event_evil_bob.rs2): the event, his island
+// (base + 100 once told + 10 * the fish he still wants + the statue) and his
+// sleep. Below 1000, clear of the other events' steps.
+^macro_evil_bob = 12
+^macro_evil_bob_island = 300
+^macro_evil_bob_asleep = 500
+
+// 2011's Pinball (general/macro_event_pinball.rs2); its state is varp 727's
+// varbits.
+^macro_pinball = 13
+
+// 2011's Prison Pete (general/macro_event_prison_pete.rs2): the event, the
+// cell (base + the lever's shape + 5 for a right key held) and the sentence
+// served. Below 1000, clear of the other events' steps.
+^macro_prison_pete = 14
+^macro_prison_pete_cell = 600
+^macro_prison_pete_served = 650
+
+// 2011's Quiz Master (general/macro_event_quiz_master.rs2): the event, and
+// the quiz (base + the questions answered right in a row). Below 1000, clear
+// of the other events' steps.
+^macro_quiz_master = 15
+^macro_quiz_master_right = 700
+
+// 2011's Gravedigger, Leo (general/macro_event_gravedigger.rs2).
+^macro_gravedigger = 16
+// A grave's change lasts while its copy of the graveyard does (the copy goes
+// as the player leaves it).
+^gravedigger_loc_duration = 100000
+
+// 2011's Evil Twin, Molly (general/macro_event_evil_twin.rs2): the event, its
+// steps (base + 200 * misses + the claw's place, below 1200) and the twin
+// caught.
+^macro_evil_twin = 17
+^macro_evil_twin_state = 800
+^macro_evil_twin_caught = 1200
+// The claw's moves last while its copy of the rooms does.
+^evil_twin_loc_duration = 100000
+
 ^no_macro_event = 0
 
 ^macro_event_none = 0

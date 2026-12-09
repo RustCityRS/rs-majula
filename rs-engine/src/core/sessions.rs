@@ -1,4 +1,3 @@
-use crate::MAX_PLAYING_PER_IP;
 use crate::active_player::{ActivePlayer, EnginePlayer};
 use crate::clients::client_db::{DB_FENCE, DbRequest};
 use crate::clients::client_ether::{EtherOutbound, EtherSession, max_friends_cap};
@@ -131,6 +130,18 @@ impl Engine {
         {
             profile.exit = self.saved_exit(active.player.pathing.coord, active.player.region_entry);
         }
+        // Rev-647: the player's Grand Exchange book, with what scripts took
+        // from the boxes this tick as steps (so a logout save has them).
+        #[cfg(all(since_647, before_742))]
+        {
+            let mut book = active.stockmarket_book.clone();
+            book.ops = active.stockmarket_ops_now(crate::stockmarket::collect_invs(self.cache));
+            book.last_op = book
+                .ops
+                .last()
+                .map_or(book.last_op, |(n, _)| (*n).max(book.last_op));
+            profile.stockmarket = book;
+        }
         profile
     }
 
@@ -158,6 +169,10 @@ impl Engine {
         }
         let user37 = active.uid().username37();
         if self.db_tx.is_none() {
+            // Rev-647: a world without a database keeps the player's offers
+            // in its own book, trading while they are away.
+            #[cfg(all(since_647, before_742))]
+            self.stockmarket_apply_local(pid);
             self.release_logout(user37);
             return;
         }
@@ -341,6 +356,23 @@ impl Engine {
 
         if let Some(profile) = &profile {
             apply_profile(profile, &mut active.player, self.cache);
+            #[cfg(all(since_647, before_742))]
+            {
+                let mut book = profile.stockmarket.clone();
+                if self.db_tx.is_none() {
+                    // A world without a database: its own book has them.
+                    let user37 = active.uid().username37();
+                    let state = self.stockmarket_local.login(user37, &book.state);
+                    book = crate::stockmarket::StockBook {
+                        state,
+                        ops: book.ops,
+                        last_op: book.last_op,
+                    };
+                }
+                active.stockmarket = book.shown();
+                active.stockmarket_save = !book.ops.is_empty();
+                active.stockmarket_book = book;
+            }
         }
         if active.player.stats.xp.iter().all(|&s| s == 0) {
             apply_new_player_defaults(&mut active.player);
@@ -764,9 +796,9 @@ impl Engine {
     /// world holds 2000 or more players or has no free pid (see
     /// `Engine::login_slot`). Then the player's session is claimed and their
     /// profile loaded with one `DbRequest::Load` (sent once), whose
-    /// [`LoginAdmission`] limits the address to [`MAX_PLAYING_PER_IP`] live
-    /// sessions. Before 647 the claim may go in directly; from 647 it
-    /// presents the client's visit (its client session and this revision),
+    /// [`LoginAdmission`] limits the address to
+    /// [`Engine::max_playing_per_ip`] live sessions. Before 647 the claim
+    /// may go in directly; from 647 it presents the client's visit (its client session and this revision),
     /// which must match a lobby's pending handoff to this world on client
     /// session, address and revision. Once the profile is in, a free world
     /// rejects a profile
@@ -843,7 +875,7 @@ impl Engine {
                 let _ = tx.send(DbRequest::Load {
                     admission: Some(LoginAdmission {
                         ip: pending.request.remote_addr.ip(),
-                        max_per_ip: MAX_PLAYING_PER_IP,
+                        max_per_ip: self.max_playing_per_ip,
                         allow_direct: cfg!(before_647),
                         lobby_instance: None,
                         #[cfg(since_647)]

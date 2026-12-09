@@ -8,7 +8,10 @@
 //!   534532, and Red logs, rev 549641).
 //! - A light source needs a Firemaking level to light, 26 for the oil lantern (cache 786's
 //!   param_771, 2011 wiki Oil lantern, rev 545883), gives no experience, and goes back out
-//!   with its Extinguish option.
+//!   with its Extinguish option. The wording of the refusal ("You need to have a Firemaking
+//!   level of N."), of lighting ("You light the lantern.") and of putting out ("You extinguish
+//!   the flame.", the candle's being 289's "You extinguish the candle.") is void-634's
+//!   (gap fill): no 2011 source gives it.
 
 #![cfg(all(since_647, before_742))]
 
@@ -233,7 +236,9 @@ fn a_firelighter_colours_logs_which_burn_in_that_colour() {
             let mut tries = 0;
             loop {
                 at = fresh_tile();
-                client = lighter(engine, "colours", at, 1, &[(logs, 1), (firelighter, 3)]);
+                // Firemaking 99: 289's roll (stat_random 64/512) always catches there, where
+                // level 1's one in four can miss for all 60 ticks.
+                client = lighter(engine, "colours", at, 99, &[(logs, 1), (firelighter, 3)]);
                 // The firelighter on the logs, then (the other half) the logs on the firelighter.
                 if i % 2 == 0 {
                     client.if_button_t(BACKPACK, 2, firelighter, BACKPACK, 1, logs);
@@ -295,28 +300,37 @@ fn torches_and_lanterns_light_and_go_out() {
         assert_eq!(xp(engine, &client, FIREMAKING), before, "no experience");
         // Extinguish is the lit torch's iop1.
         client.if_button(1, BACKPACK, 1, torch_lit);
-        ticks(engine, &mut client, 2);
+        let said = ticks(engine, &mut client, 2);
+        assert_eq!(said, ["You extinguish the flame."]);
         assert_eq!(slot(engine, &client, 1), Some((torch, 1)), "out again");
 
         let mut client = lighter(engine, "lantern", at, 25, &[(lantern, 1)]);
         use_tinderbox(engine, &mut client);
         let said = ticks(engine, &mut client, 3);
-        assert_eq!(
-            said,
-            ["You need a Firemaking level of 26 to light the oil lantern."]
-        );
+        assert_eq!(said, ["You need to have a Firemaking level of 26."]);
         assert_eq!(slot(engine, &client, 1), Some((lantern, 1)), "still unlit");
 
         let mut client = lighter(engine, "lantern26", at, 26, &[(lantern, 1)]);
         let before = xp(engine, &client, FIREMAKING);
         use_tinderbox(engine, &mut client);
-        ticks(engine, &mut client, 3);
+        let said = ticks(engine, &mut client, 3);
+        assert_eq!(said, ["You light the lantern."]);
         assert_eq!(slot(engine, &client, 1), Some((lantern_lit, 1)));
         assert_eq!(xp(engine, &client, FIREMAKING), before, "no experience");
         // Extinguish is the lit lantern's iop2.
         client.if_button(2, BACKPACK, 1, lantern_lit);
-        ticks(engine, &mut client, 2);
+        let said = ticks(engine, &mut client, 2);
+        assert_eq!(said, ["You extinguish the flame."]);
         assert_eq!(slot(engine, &client, 1), Some((lantern, 1)), "out again");
+
+        // The candle's line is 289's, with its own wording.
+        let candle = obj(engine, "unlit_candle");
+        let candle_lit = obj(engine, "lit_candle");
+        let mut client = lighter(engine, "candle", at, 1, &[(candle_lit, 1)]);
+        client.if_button(1, BACKPACK, 1, candle_lit);
+        let said = ticks(engine, &mut client, 2);
+        assert_eq!(said, ["You extinguish the candle."]);
+        assert_eq!(slot(engine, &client, 1), Some((candle, 1)), "out again");
     });
 }
 

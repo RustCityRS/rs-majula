@@ -8,8 +8,8 @@ use rs_db::{
 use rs_engine::social::{self, SocialClient, checked_chat_filters};
 use rs_engine::{
     AuthResult, DB_FENCE, EtherInbound, EtherOutbound, EtherSession, LoginRequest,
-    MAX_AUTH_RUNNING, MAX_AUTH_WAITING, MAX_PLAYING_PER_IP, TAKEOVER_AFTER_SECS, authenticate,
-    finish_resync, mute_deadline, world_list,
+    MAX_AUTH_RUNNING, MAX_AUTH_WAITING, TAKEOVER_AFTER_SECS, authenticate, finish_resync, is_email,
+    may_auto_register, mute_deadline, world_list,
 };
 use rs_pack::startup::LobbyAssets;
 use rs_protocol::LoginResponse;
@@ -43,6 +43,9 @@ const RELEASE_RETRY: Duration = Duration::from_secs(1);
 
 type Visit = (LobbyVisit, IpAddr, Option<u8>);
 
+#[cfg(all(test, before_742))]
+mod tests;
+
 pub struct LobbyConfig {
     pub id: u8,
     pub instance: i64,
@@ -50,6 +53,9 @@ pub struct LobbyConfig {
     pub capacity: usize,
     pub auto_register: bool,
     pub block_multilog: bool,
+    /// Playing sessions one address may hold across all nodes, the world's
+    /// `max_playing_per_ip` (by default `rs_engine::MAX_PLAYING_PER_IP`).
+    pub max_playing_per_ip: u8,
     pub passwords: Arc<Passwords>,
     /// Where lobby links open (rs-engine's `link_origin` of
     /// `--site-origin`); `None` and they open nothing.
@@ -65,7 +71,6 @@ struct Pending {
     unread: u16,
     member: bool,
     jcoins: i32,
-    made_day: u16,
     last_login_day: u16,
     last_login_ip: Ipv4Addr,
     play_age: i32,
@@ -129,6 +134,9 @@ pub struct LobbyEngine {
     next_attempt: u64,
     auth_jobs: usize,
     worlds: WorldList,
+    /// 742's auto world, the first world listed: see the login reply in
+    /// [`Self::complete`].
+    #[cfg(since_742)]
     preferred: Option<(u16, String)>,
     account_vars: AccountVars,
     logs: LogBatch,
@@ -185,6 +193,7 @@ impl LobbyEngine {
             next_attempt: 0,
             auth_jobs: 0,
             worlds: world_list(Vec::new()),
+            #[cfg(since_742)]
             preferred: None,
             account_vars,
             logs: LogBatch::default(),
@@ -223,7 +232,10 @@ impl LobbyEngine {
     }
 
     fn set_worlds(&mut self, worlds: Vec<LobbyWorld>) {
-        self.preferred = worlds.first().map(|w| (w.id as u16, w.address.clone()));
+        #[cfg(since_742)]
+        {
+            self.preferred = worlds.first().map(|w| (w.id as u16, w.address.clone()));
+        }
         self.worlds = world_list(worlds);
     }
 
@@ -301,7 +313,7 @@ impl LobbyEngine {
                     pending.stage = Stage::Checking;
                     let _ = self.ether.send(EtherOutbound::LoginCheck {
                         user37: name,
-                        max_per_ip: MAX_PLAYING_PER_IP,
+                        max_per_ip: self.config.max_playing_per_ip,
                         ip: Some(pending.request.remote_addr.ip()),
                     });
                 }
@@ -344,7 +356,8 @@ impl LobbyEngine {
         let passwords = self.config.passwords.clone();
         let hashing = self.hashing.clone();
         let node = self.node();
-        let (register, block) = (self.config.auto_register, self.config.block_multilog);
+        let register = may_auto_register(self.config.auto_register, is_email(&request.username));
+        let block = self.config.block_multilog;
         let ip = request.remote_addr.ip();
         let uid = request.uid;
         let device = take(&mut request.device);
@@ -384,7 +397,6 @@ impl LobbyEngine {
                 unread: 0,
                 member: false,
                 jcoins: 0,
-                made_day: 0,
                 last_login_day: 0,
                 last_login_ip: Ipv4Addr::UNSPECIFIED,
                 play_age: 0,
@@ -431,12 +443,6 @@ impl LobbyEngine {
                         p.unread = unread_messages;
                         p.member = member;
                         p.jcoins = jcoins;
-                        p.made_day = runeday(
-                            SystemTime::now()
-                                .checked_sub(account_age)
-                                .and_then(|made| made.duration_since(UNIX_EPOCH).ok())
-                                .map(|since| (since.as_secs() / 86_400) as i64),
-                        );
                         if let (Some(at), Some(ip)) = (last_login, last_login_ip) {
                             p.last_login_day = runeday(
                                 at.duration_since(UNIX_EPOCH)
@@ -450,7 +456,7 @@ impl LobbyEngine {
                         p.stage = Stage::Checking;
                         let _ = self.ether.send(EtherOutbound::LoginCheck {
                             user37: name,
-                            max_per_ip: MAX_PLAYING_PER_IP,
+                            max_per_ip: self.config.max_playing_per_ip,
                             ip: Some(p.request.remote_addr.ip()),
                         });
                     }
@@ -479,6 +485,24 @@ impl LobbyEngine {
                         } else {
                             let p = self.pending.remove(&name).unwrap();
                             let account = p.account.as_ref().unwrap();
+                            // The reply's world is the client's "auto world"
+                            // (its `::autoworld` command answers "auto world
+                            // selected"). A 647 client still on the world of
+                            // the page that loaded it (jav_config `worldid`)
+                            // moves to it at login; 65535, `None`, keeps the
+                            // page's world (rs-client-java-647 SeqType.java:
+                            // 295-307, Class257.java:27-31; client.jar
+                            // jba.a(Z)). In 2011 "Click Here To Play" put a
+                            // player who picked no world "in a suggested
+                            // world" (2011 wiki "RuneScape Lobby", revid
+                            // 551370), but no source says how it was picked
+                            // or that it beat a world chosen on the website,
+                            // and the lobby login names no world. So 647
+                            // suggests none. 742 is unchanged: no 742 client
+                            // source here shows how it reads the field.
+                            #[cfg(before_742)]
+                            let world = None;
+                            #[cfg(since_742)]
                             let world = self
                                 .preferred
                                 .as_ref()
@@ -624,7 +648,7 @@ impl LobbyEngine {
                 let id = p.attempt;
                 let admission = LoginAdmission {
                     ip: p.request.remote_addr.ip(),
-                    max_per_ip: MAX_PLAYING_PER_IP,
+                    max_per_ip: self.config.max_playing_per_ip,
                     allow_direct: false,
                     lobby_instance: Some(self.config.instance),
                     visit: Some(LobbyVisit {
@@ -828,6 +852,14 @@ fn now_ms() -> i64 {
         .map_or(0, |since| since.as_millis() as i64)
 }
 
+/// What the lobby's Recovery Questions row reads (proc script2999's
+/// `userdetail_lobby_recoveryday`): 0 while the account has no recovery
+/// questions, "Not Set"; a past day, when they were set, "Set"; a day to come,
+/// when new ones take effect, "Changed".
+fn recovery_day(account: &AccountDetails) -> u16 {
+    runeday(account.recovery_days.map(i64::from))
+}
+
 /// An accepted login as its reply tells the client. An account with no date
 /// of birth sends 0: 742 reads 8388605 as none recorded and holds lobby chat
 /// until the player enters one, which this lobby can't take.
@@ -858,7 +890,7 @@ fn reply_account<'a>(
         jcoins: p.jcoins,
         #[cfg(since_742)]
         loyalty_points: account.loyalty_points,
-        recovery_day: p.made_day,
+        recovery_day: recovery_day(account),
         unread_messages: p.unread,
         last_login_day: p.last_login_day,
         last_login_ip: p.last_login_ip,
@@ -868,5 +900,48 @@ fn reply_account<'a>(
         dob_requested: account.dob_requested,
         play_age: p.play_age,
         world,
+    }
+}
+
+/// The recovery-day tests run on every revision; `tests` (engine/tests.rs)
+/// holds the login tests, which only build before 742.
+#[cfg(test)]
+mod recovery_tests {
+    use super::*;
+
+    fn account(recovery_days: Option<i32>) -> AccountDetails {
+        AccountDetails {
+            display_name: "Zezima".to_owned(),
+            gender: None,
+            underage: false,
+            chat_consent: true,
+            advert_consent: false,
+            date_of_birth_days: None,
+            dob_requested: false,
+            subscribed: false,
+            members_until_ms: None,
+            loyalty_points: 0,
+            email_status: 0,
+            account_guardian: false,
+            card_expires_days: None,
+            grace_expires_days: None,
+            recovery_days,
+        }
+    }
+
+    /// A new account has no recovery questions, which the lobby shows as
+    /// "Not Set" for a day of 0; it used to send the day the account was
+    /// made, so every account read "Set".
+    #[test]
+    fn a_fresh_account_has_no_recovery_day() {
+        assert_eq!(recovery_day(&account(None)), 0);
+    }
+
+    #[test]
+    fn set_questions_show_the_day_they_took_effect() {
+        let day = RUNEDAY_EPOCH_DAYS + 8955;
+        assert_eq!(recovery_day(&account(Some(day))), 8955);
+        // A day the lobby could read as "none" is nudged to 1, as for cards.
+        assert_eq!(recovery_day(&account(Some(RUNEDAY_EPOCH_DAYS))), 1);
     }
 }

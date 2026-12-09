@@ -3,6 +3,8 @@ use crate::active_player::ActivePlayer;
 use crate::core::engine;
 use crate::core::engine_mut;
 use crate::handlers::ClientGameHandler;
+#[cfg(since_647)]
+use crate::handlers::op_common::closed_by_client;
 #[cfg(all(since_530, before_647))]
 use crate::handlers::op_common::obj_at;
 use crate::handlers::op_common::{component, component_protected, require_held, transmitted_inv};
@@ -107,6 +109,13 @@ fn handle(
         return Ok(());
     }
 
+    // The client's own CLOSE_MODAL closed it: the click is the one that
+    // closed it, not a request for a closed interface.
+    #[cfg(since_647)]
+    if closed_by_client(active, com) {
+        return Ok(());
+    }
+
     let _interface = component(active, com)?;
     #[cfg(before_647)]
     if !if3 {
@@ -134,6 +143,14 @@ fn handle(
         )));
     }
 
+    #[cfg(all(since_647, before_742))]
+    if if3
+        && (crate::clan_settings::button(active, op, com, slot)
+            || crate::clan_founding::button(active, op, com))
+    {
+        return Ok(());
+    }
+
     let inventory_click = if if3 {
         transmitted_inv(active, com).is_some() && slot != u16::MAX
     } else {
@@ -154,12 +171,22 @@ fn handle(
             if !held {
                 return Ok(());
             }
-        } else if !obj.is_null() {
-            return Err(ScriptError::Client(format!(
-                "No inv transmit for interface with id: {com}"
-            )));
         }
     }
+    // A slot can draw an obj with no inventory behind it: a clientscript's `cc_setobject` (the
+    // pouches of Summoning Pouch Creation, 672:16, drawn by clientscript 794), and the client
+    // sends that obj with the click. Nothing on the server vouches for it, so the click runs
+    // with the slot alone and `last_item` stays null.
+    #[cfg(since_530)]
+    let obj = if if3
+        && !inventory_click
+        && slot != u16::MAX
+        && !active.player.inv_other_transmits.contains_key(&com)
+    {
+        TypeId::NULL
+    } else {
+        obj
+    };
     #[cfg(since_530)]
     if if3 && !obj.is_null() && engine().objs().get_by_id(obj).is_none() {
         return Err(ScriptError::Client(format!("Unknown obj: {obj}")));

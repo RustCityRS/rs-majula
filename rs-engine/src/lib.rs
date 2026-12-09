@@ -10,6 +10,10 @@ mod active_player;
 mod build;
 #[cfg(all(since_647, before_742))]
 mod clan;
+#[cfg(all(since_647, before_742))]
+mod clan_founding;
+#[cfg(all(since_647, before_742))]
+mod clan_settings;
 mod clients;
 pub mod console;
 pub mod controls;
@@ -29,6 +33,8 @@ mod save;
 mod script;
 #[cfg(since_647)]
 pub mod social;
+#[cfg(all(since_647, before_742))]
+pub mod stockmarket;
 pub mod support;
 pub mod watch;
 
@@ -39,7 +45,7 @@ pub use active_player::script_params;
 pub use clients::client_db::{
     AuthResult, DB_FENCE, DbClientConfig, DbRequest, DbResponse, LoadResult, MAX_AUTH_RUNNING,
     MAX_AUTH_WAITING, ModOutcome, SaveOutcome, SyncOutcome, TAKEOVER_AFTER_SECS, authenticate,
-    db_client_task, prepare_schema, profile_from_save,
+    db_client_task, is_email, may_auto_register, prepare_schema, profile_from_save,
 };
 pub use clients::client_ether::{
     EtherInbound, EtherOutbound, EtherRegistration, EtherSession, ether_client_task, finish_resync,
@@ -55,7 +61,7 @@ pub use pathfinding::PathStats;
 pub use phases::login::MAX_PLAYING_PER_IP;
 pub use rs_db::DbConfig;
 #[cfg(all(since_647, before_742))]
-pub use rs_db::{ClanMember, ClanRecord, ClanVar};
+pub use rs_db::{ClanEdit, ClanEdited, ClanFounded, ClanMember, ClanRecord, ClanSetting, ClanVar};
 pub use rs_entity::build::{MAX_NPCS, MAX_PLAYERS};
 #[cfg(since_530)]
 pub use rs_entity::subs::SubTable;

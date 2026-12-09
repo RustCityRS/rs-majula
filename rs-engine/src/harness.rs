@@ -79,6 +79,9 @@ use rs_protocol::network::game::client::opobj6::OpObj6;
 use rs_protocol::network::game::client::opobjt::OpObjT;
 #[cfg(all(since_530, before_647))]
 use rs_protocol::network::game::client::opobju::OpObjU;
+use rs_protocol::network::game::client::opplayer1::OpPlayer1;
+#[cfg(all(since_647, before_742))]
+use rs_protocol::network::game::client::opplayer2::OpPlayer2;
 use rs_protocol::network::game::client::opplayer4::OpPlayer4;
 use rs_protocol::network::game::client::opplayer6::OpPlayer6;
 use rs_protocol::network::game::client::opplayer7::OpPlayer7;
@@ -110,7 +113,7 @@ use rs_vm::state::{LocRef, ScriptState};
 use rs_vm::subject::ScriptSubject;
 use rs_vm::trigger::ServerTriggerType as Trigger;
 use rs_vm::{RegionUid, ScriptError};
-use runec::opcodes::{SETUP_PLAYER, TEST_OP};
+use runec::opcodes::{SETUP_PLAYER, TEST_OP, TEST_TICK, WAIT_FOR};
 #[cfg(since_647)]
 use std::cell::Cell;
 use std::cell::RefCell;
@@ -310,16 +313,24 @@ impl HarnessClient {
                 (kind, String::from_utf8_lossy(&p[pos..end]).into_owned())
             })
             // A debug build's cpu-time warning is wrapped at the chat box's width: its
-            // lines run from "Warning [cpu time]" to the one with "opcount:".
+            // lines run from "Warning [cpu time]" to the one that ends in the opcount's
+            // number. The wrap can end a line at "opcount:" and put the number alone on
+            // the next, so the warning ends at the first line after "opcount:" that ends
+            // in a digit (or that same line).
             .filter({
                 let mut warning = false;
+                let mut opcount = false;
                 move |(_, text)| {
                     if text.starts_with("Warning [cpu time]") {
                         warning = true;
+                        opcount = false;
                     }
                     let keep = !warning;
-                    if warning && text.contains("opcount:") {
-                        warning = false;
+                    if warning {
+                        opcount |= text.contains("opcount:");
+                        if opcount && text.trim_end().ends_with(|c: char| c.is_ascii_digit()) {
+                            warning = false;
+                        }
                     }
                     keep
                 }
@@ -505,6 +516,9 @@ impl HarnessClient {
             };
         }
         match op {
+            1 => op!(OpPlayer1),
+            #[cfg(all(since_647, before_742))]
+            2 => op!(OpPlayer2),
             4 => op!(OpPlayer4),
             6 => op!(OpPlayer6),
             7 => op!(OpPlayer7),
@@ -828,6 +842,8 @@ impl Engine {
             exit,
             #[cfg(since_647)]
             display_name: None,
+            #[cfg(all(since_647, before_742))]
+            stockmarket: Default::default(),
         })
     }
 
@@ -1031,12 +1047,137 @@ impl Engine {
         {
             self.controllers = Controllers::default();
         }
+        #[cfg(all(since_647, before_742))]
+        {
+            self.stockmarket_local = Default::default();
+        }
         self.clock = 0;
+    }
+
+    /// [`harness_login_returning`](Self::harness_login_returning) with Grand
+    /// Exchange slots in the save, as `(slot, value)` pairs.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_login_returning_stockmarket(
+        &mut self,
+        username: &str,
+        slots: &[(usize, crate::stockmarket::StockSlot)],
+    ) -> Option<HarnessClient> {
+        let mut profile = self.returning_profile(CoordGrid::new(3094, 0, 3106), None)?;
+        let mut held: [crate::stockmarket::StockSlot; crate::stockmarket::SLOTS] =
+            Default::default();
+        for &(slot, value) in slots {
+            held[slot] = value;
+        }
+        let state = rs_db::StockmarketState {
+            slots: crate::stockmarket::to_rows(&held),
+            ..Default::default()
+        };
+        // The book has them, as the database would.
+        self.stockmarket_local
+            .put(rs_util::base37::to_userhash(username), state.clone());
+        profile.stockmarket = crate::stockmarket::StockBook::new(state);
+        self.harness_login_with(username, Some(profile))
+    }
+
+    /// Sets Grand Exchange slot `slot` of the player named `username`, as a
+    /// trade does: in the world's own book, which tells them on the next
+    /// tick. Returns whether they are online here.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket_set(
+        &mut self,
+        username: &str,
+        slot: usize,
+        value: crate::stockmarket::StockSlot,
+    ) -> bool {
+        self.stockmarket_update(rs_util::base37::to_userhash(username), slot, value)
+    }
+
+    /// Gives the player named `username` the book's copy of their Grand
+    /// Exchange slots with slot `slot` as `value`, as the database's answer
+    /// after a trade does: at once, wherever the tick is.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket_traded(
+        &mut self,
+        username: &str,
+        slot: usize,
+        value: crate::stockmarket::StockSlot,
+    ) {
+        let user37 = rs_util::base37::to_userhash(username);
+        let Some(active) = self
+            .find_pid_by_user37(user37)
+            .and_then(|pid| self.get_player(pid))
+        else {
+            return;
+        };
+        let mut state = active.stockmarket_book.state.clone();
+        let rev = state.slots.iter().map(|s| s.rev).max().unwrap_or(0) + 1;
+        state.slots.retain(|s| s.slot != slot as i16);
+        let mut row = value.to_row(slot);
+        row.rev = rev;
+        state.slots.push(row);
+        state.slots.sort_by_key(|s| s.slot);
+        with_engine(self, |engine| engine.stockmarket_state_read(user37, state));
+    }
+
+    /// Gives the world the Grand Exchange guide prices `prices`, (obj,
+    /// price), as the database does when the world connects.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket_prices(&mut self, prices: &[(u16, i32)]) {
+        self.stockmarket_prices_read(prices.to_vec());
+    }
+
+    /// The Grand Exchange slots player `pid` holds.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket(&self, pid: u16) -> [crate::stockmarket::StockSlot; 6] {
+        self.get_player(pid)
+            .map(|active| active.stockmarket)
+            .unwrap_or_default()
+    }
+
+    /// Whether player `pid` is due a save for a change to their Grand
+    /// Exchange slots.
+    #[cfg(all(since_647, before_742))]
+    pub fn harness_stockmarket_save_due(&self, pid: u16) -> bool {
+        self.get_player(pid)
+            .is_some_and(|active| active.stockmarket_save)
+    }
+
+    /// The Grand Exchange slots player `pid` would save now: as the database
+    /// would have them once it applied the save's steps, and as the `.sav`
+    /// file shows them.
+    #[cfg(all(since_647, before_742))]
+    #[allow(clippy::type_complexity)]
+    pub fn harness_saved_stockmarket(
+        &self,
+        pid: u16,
+    ) -> Option<(
+        [crate::stockmarket::StockSlot; 6],
+        [crate::stockmarket::StockSlot; 6],
+    )> {
+        let profile = self.profile_of(self.get_player(pid)?);
+        let save = to_save(&profile);
+        let mut rows = save.stockmarket.clone().unwrap_or_default();
+        for (_, op) in &save.stockmarket_ops {
+            rs_db::stockbook::apply(&mut rows, op, save.stockmarket_coins, 0);
+        }
+        let row = crate::stockmarket::from_rows(&rows);
+        let file = load_binary(&save_binary(&profile, self.cache))
+            .ok()?
+            .stockmarket
+            .shown();
+        Some((row, file))
     }
 
     /// The entity state of a logged-in player, for assertions.
     pub fn harness_player(&self, pid: u16) -> Option<&Player> {
         self.get_player(pid).map(|active| &active.player)
+    }
+
+    /// How many of a logged-in player's requests the anticheat has counted as
+    /// turned down by the world.
+    pub fn harness_rejected_requests(&self, pid: u16) -> u32 {
+        self.get_player(pid)
+            .map_or(0, |active| active.watch.anticheat.rejected_requests())
     }
 
     /// Mutable entity state of a logged-in player, for test setup.
@@ -1119,6 +1260,30 @@ impl Engine {
         let file = load_binary(&save_binary(&profile, self.cache)).ok()?.exit;
         Some((row, file))
     }
+
+    /// Logs player `pid` out as [`logouts`](Engine::logouts) removes a player
+    /// (its modal closed, the `[logout]` trigger run, the save taken, the
+    /// player gone), runs a tick so a region it was alone in goes, and logs
+    /// `username` back in with that save, read back from its `player_saves`
+    /// row and placed as a login from the database is.
+    pub fn harness_relog(&mut self, pid: u16, username: &str) -> Option<HarnessClient> {
+        let uid = self.get_player(pid)?.player.uid;
+        let profile = with_engine(self, |engine| {
+            let active = engine.player_list.players[pid as usize].as_mut()?;
+            let _ = ActivePlayer::close_modal(active, true);
+            if let Some(script) = engine.script_by_key(Trigger::Logout, None, None) {
+                let mut state =
+                    ScriptState::init(script, Some(ScriptSubject::Player(uid)), None, None);
+                state.pointers.add(ScriptPointer::ProtectedActivePlayer);
+                engine.runescript_vm_execute(&mut state);
+            }
+            let profile = engine.profile_of(engine.get_player(pid)?);
+            engine.remove_player(pid);
+            Some(profile)
+        })?;
+        self.cycle();
+        self.harness_login_with(username, Some(profile_from_save(to_save(&profile))))
+    }
 }
 
 /// What a trigger's subject is, which decides how `test_op` resolves it.
@@ -1171,10 +1336,22 @@ fn subject_of(trigger: Trigger) -> Subject {
 ///   active player.
 /// - `TEST_OP` -- fires a trigger against a loc at a coord, or the first npc
 ///   of a type, with the active player as subject.
+/// - `TEST_TICK` -- suspends the world script for exactly N ticks of the
+///   engine's clock ([`test::test_tick`]).
+/// - `WAIT_FOR` -- suspends until an instrumented command is called, or fails
+///   once its timeout in ticks of the clock runs out ([`test::wait_for`]).
 pub fn ops() -> OpsRegistry<EngineHost<Engine>> {
     let mut ops = test::build();
     ops.insert(SETUP_PLAYER, |s, _| setup_player(s));
     ops.insert(TEST_OP, |s, _| test_op(s));
+    ops.insert(TEST_TICK, |s, _| {
+        test::test_tick(s, engine_mut().clock);
+        Ok(())
+    });
+    ops.insert(WAIT_FOR, |s, _| {
+        test::wait_for(s, engine_mut().clock);
+        Ok(())
+    });
     ops
 }
 
@@ -1268,5 +1445,58 @@ fn test_op(s: &mut ScriptState) -> Result<(), ScriptError> {
         // for, through the absence of what the trigger would have done.
         Err(ScriptError::TriggerNotFound(_)) => Ok(()),
         other => other,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A MESSAGE_GAME packet saying `text`, as the server writes it.
+    fn said(text: &str) -> (u16, Vec<u8>) {
+        #[cfg(since_647)]
+        let mut p = vec![0, 0, 0, 0, 0, 0];
+        #[cfg(before_647)]
+        let mut p = Vec::new();
+        p.extend_from_slice(text.as_bytes());
+        p.push(0);
+        (ServerProt::MessageGame as u16, p)
+    }
+
+    fn texts(lines: &[&str]) -> Vec<String> {
+        let packets: Vec<_> = lines.iter().map(|l| said(l)).collect();
+        HarnessClient::game_messages(&packets)
+            .into_iter()
+            .map(|(_, t)| t)
+            .collect()
+    }
+
+    #[test]
+    fn a_cpu_time_warning_is_left_out_wherever_its_wrap_falls() {
+        // The wrap ends a line at "opcount:", and the number goes alone on the next.
+        assert_eq!(
+            texts(&[
+                "You hammer the bronze.",
+                "Warning [cpu time]: Script: smith, time: 1204us,",
+                "opcount:",
+                "86",
+                "You make a dagger.",
+            ]),
+            ["You hammer the bronze.", "You make a dagger."]
+        );
+        // The whole opcount on one line.
+        assert_eq!(
+            texts(&[
+                "Warning [cpu time]: Script: smith, time: 1204us,",
+                "opcount: 86",
+                "You make a dagger.",
+            ]),
+            ["You make a dagger."]
+        );
+        // A warning short enough for one line.
+        assert_eq!(
+            texts(&["Warning [cpu time]: Script: s, time: 1us, opcount: 8", "86",]),
+            ["86"]
+        );
     }
 }

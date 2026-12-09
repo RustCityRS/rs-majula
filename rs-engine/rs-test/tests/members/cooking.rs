@@ -260,3 +260,129 @@ fn the_head_chef_and_cooked_meats_take_289s_configs() {
         }
     });
 }
+
+/// 2011's crayfish cook at Cooking 1 for 30 xp, and a crayfish heals 20 life points (2011 wiki,
+/// "Crayfish" rev 526978, 2011-05-01). Its own cooking table says it stops burning at 29, so a
+/// level-29 cook never burns one: one raw crayfish on Lumbridge castle's range comes out cooked.
+#[cfg(since_647)]
+#[test]
+fn a_raw_crayfish_cooks_and_a_crayfish_heals_20() {
+    runner::on_loaded_engine(|engine| {
+        let raw = obj(engine, "raw_crayfish");
+        let cooked = obj(engine, "crayfish");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_returning("crayfish_cook")
+            .expect("login");
+        engine.cycle();
+        engine.harness_telejump(client.pid, 3211, 0, 3214);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.vars.set(COOKQUEST, VarValue::Int(COOK_COMPLETE));
+        player.invs.get_mut(&inv).unwrap().set(0, raw, 1);
+        player.stats.levels[COOKING] = 29;
+        player.stats.base_levels[COOKING] = 29;
+        let xp = player.stats.xp[COOKING];
+        engine.cycle();
+        client.packets();
+        let _ = engine.script_errors.take();
+
+        let (loc, x, z) = RANGE;
+        client.op_loc_t(x, z, TypeId::from_int(loc as i32), BACKPACK, 0, raw);
+        let said = ticks(engine, &mut client, 10);
+        let player = engine.harness_player(client.pid).unwrap();
+        let backpack = player.invs.get(&inv).unwrap();
+        assert_eq!(backpack.total(raw), 0, "the game said {said:?}");
+        assert_eq!(backpack.total(cooked), 1, "cooked; the game said {said:?}");
+        assert_eq!(player.stats.xp[COOKING] - xp, 300, "30 Cooking xp");
+        assert!(
+            said.iter()
+                .any(|m| m == "You successfully cook some crayfish."),
+            "{said:?}"
+        );
+
+        // Eat it: 50 life points become 70.
+        rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 50);
+        engine.cycle();
+        client.packets();
+        client.if_button(1, BACKPACK, 0, cooked);
+        let said = ticks(engine, &mut client, 3);
+        assert_eq!(rs_test::life::get(engine, client.pid), 70, "{said:?}");
+        assert!(
+            said.iter().any(|m| m == "You eat the crayfish."),
+            "{said:?}"
+        );
+        let player = engine.harness_player(client.pid).unwrap();
+        assert_eq!(player.invs.get(&inv).unwrap().total(cooked), 0);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// One backpack slot `from` used on slot `to` (IF_BUTTONT, backpack on backpack).
+#[cfg(all(since_647, before_742))]
+fn use_on(client: &mut HarnessClient, from: (u16, TypeId), to: (u16, TypeId)) {
+    client.if_button_t(BACKPACK, from.0, from.1, BACKPACK, to.0, to.1);
+}
+
+/// Cooking xp in tenths for one action, against 2011 wiki "Cooking" revid
+/// 526447 (2011-05-18): lava eel 30; pineapple pizza 195 in all, so the
+/// topping step is 195 - 143 (plain pizza) = 52; drunk dragon 160 (paid when
+/// warmed on the range); fruit blast 50 and blurberry special 180 (paid when
+/// the last ingredient goes in).
+#[cfg(since_647)]
+#[cfg(before_742)]
+#[test]
+fn cooking_xp_matches_the_2011_wiki() {
+    runner::on_loaded_engine(|engine| {
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let mixes = [
+            ("pineapple_chunks", "plain_pizza", "pineapple_pizza", 520),
+            ("lemon_slices", "unfinished_fruit_blast1", "fruit_blast", 500),
+            ("equa_leaves", "unfinished_blurberry_special4", "blurberry_special", 1800),
+        ];
+        for (n, (ing, base, product, tenths)) in mixes.into_iter().enumerate() {
+            let (ing_id, base_id) = (obj(engine, ing), obj(engine, base));
+            let product_id = obj(engine, product);
+            engine.harness_reset();
+            let mut client = engine.harness_login_returning(&format!("mix{n}")).expect("login");
+            engine.cycle();
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.stats.levels[COOKING] = 99;
+            let backpack = player.invs.get_mut(&inv).unwrap();
+            backpack.set(0, ing_id, 1);
+            backpack.set(1, base_id, 1);
+            let xp = player.stats.xp[COOKING];
+            engine.cycle();
+            client.packets();
+            use_on(&mut client, (0, ing_id), (1, base_id));
+            let said = ticks(engine, &mut client, 3);
+            let player = engine.harness_player(client.pid).unwrap();
+            assert_eq!(player.invs.get(&inv).unwrap().total(product_id), 1, "{product}: the game said {said:?}");
+            assert_eq!(player.stats.xp[COOKING] - xp, tenths, "{product} xp; the game said {said:?}");
+        }
+
+        let ranged = [("raw_lava_eel", "lava_eel", 300), ("unfinished_drunk_dragon3", "drunk_dragon", 1600)];
+        for (n, (raw, cooked, tenths)) in ranged.into_iter().enumerate() {
+            let (raw_id, cooked_id) = (obj(engine, raw), obj(engine, cooked));
+            engine.harness_reset();
+            let mut client = engine.harness_login_returning(&format!("range{n}")).expect("login");
+            engine.cycle();
+            engine.harness_telejump(client.pid, 3211, 0, 3214);
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.vars.set(COOKQUEST, VarValue::Int(COOK_COMPLETE));
+            player.stats.levels[COOKING] = 99;
+            player.invs.get_mut(&inv).unwrap().set(0, raw_id, 1);
+            let xp = player.stats.xp[COOKING];
+            engine.cycle();
+            client.packets();
+            let (loc, x, z) = RANGE;
+            client.op_loc_t(x, z, TypeId::from_int(loc as i32), BACKPACK, 0, raw_id);
+            let said = ticks(engine, &mut client, 12);
+            let player = engine.harness_player(client.pid).unwrap();
+            assert_eq!(player.invs.get(&inv).unwrap().total(cooked_id), 1, "{cooked}: the game said {said:?}");
+            assert_eq!(player.stats.xp[COOKING] - xp, tenths, "{cooked} xp; the game said {said:?}");
+        }
+    });
+}
