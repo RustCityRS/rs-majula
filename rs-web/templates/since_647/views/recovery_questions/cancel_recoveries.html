@@ -1,0 +1,22 @@
+{#- m=recovery_questions/cancel_recoveries.ws: cancel recovery questions that
+    haven't taken effect. Never captured logged in; see frame.html. "Cancel
+    pending recovery questions" and "within 14 days (and then change your
+    password)" are Account Management's words (20110513125007). -#}
+{% from "views/recovery_questions/frame.html" import frame, heading, status_line, notices %}
+{% call frame("Cancel Recovery Questions") %}
+                  <p>&nbsp;</p>
+{{ heading("Cancel Recovery Questions", "icon_cancelrecovery.gif", "Cancel recovery questions icon") }}
+                  <p>{{ status_line(state) }}</p>
+                  <br>
+{{ notices(message, error) }}
+{%- if state.pending_on %}
+                  <p>If you suspect someone has got hold of your password and has changed your recovery questions, you can cancel the pending recovery questions within {{ days }} days (and then change your password).</p>
+                  <form method="post" action="/secure/m=recovery_questions/cancel_recoveries.ws">
+                   <table>
+                    <tr><td><input type="submit" value="Cancel Questions"></td></tr>
+                   </table>
+                  </form>
+{%- else %}
+                  <p>You have no pending recovery questions to cancel. To set or change them, go to the <a href="/secure/m=recovery_questions/add_recoveries.ws">Set Recovery Questions</a> page.</p>
+{%- endif %}
+{% endcall %}
