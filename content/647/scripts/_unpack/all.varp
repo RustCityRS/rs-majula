@@ -2054,6 +2054,8 @@ transmit=yes
 // 448
 [follower_obj]
 transmit=yes
+// Server key: the pouch of the familiar out (289 types its follower_obj the same).
+type=namedobj
 scope=perm
 
 // 449
@@ -4504,6 +4506,8 @@ transmit=yes
 // 1174
 [lore_npc_head]
 transmit=yes
+// Server key: the familiar whose head Follower Details shows.
+type=npc
 
 // 1175
 [lore_npc_stats]
@@ -4520,6 +4524,7 @@ transmit=yes
 // 1178
 [wolf_var]
 transmit=yes
+scope=perm
 
 // 1179
 [skill_stat_flash]
@@ -7901,7 +7906,12 @@ scope=perm
 [varplayer_2179]
 
 // 2180
-[varplayer_2180]
+[uf_logout_tile]
+// Unstable Foundations: the cellar tile a player left the game on mid-tutorial, as square
+// 57_77's own tile (quest_unstable/uf_cellar.rs2). Server-side: cache 786 does not transmit
+// varp 2180, no clientscript, varbit, multiloc or quest reads it, and 289 has no such var.
+scope=perm
+type=coord
 
 // 0
 [varplayer_2181]

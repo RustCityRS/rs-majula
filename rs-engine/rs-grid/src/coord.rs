@@ -685,6 +685,26 @@ impl CoordGrid {
             || (x >= 2944 && x < 3392 && z >= 9920 && z < 12800)
     }
 
+    /// The Wilderness level of this coordinate, or 0 outside the Wilderness.
+    /// Level 1 begins at the Wilderness's southern edge and each 8 tiles
+    /// north is one more, on the surface from Z 3520 and underground from
+    /// Z 9920, as the Wilderness overlay's own clientscript counts
+    /// (`wilderness_level_update`).
+    ///
+    /// # Returns
+    ///
+    /// The level, 0 when [`is_in_wilderness`](Self::is_in_wilderness) is `false`.
+    #[inline(always)]
+    pub const fn wilderness_level(&self) -> u8 {
+        if !self.is_in_wilderness() {
+            return 0;
+        }
+        let z = self.z();
+        let base = if z >= 9920 { 9920 } else { 3520 };
+        let level = (z - base) / 8 + 1;
+        if level > 254 { 254 } else { level as u8 }
+    }
+
     /// Tests whether two axis-aligned bounding rectangles (AABBs) overlap.
     ///
     /// Each rectangle is defined by its south-west origin and dimensions.
@@ -754,6 +774,20 @@ impl CoordGrid {
 mod tests {
     use super::*;
     use std::collections::HashSet;
+
+    /// Level 1 is the Wilderness's first 8 tiles, on the surface from Z 3520 and underground
+    /// from Z 9920.
+    #[test]
+    fn the_wilderness_level_counts_8_tiles_from_its_southern_edge() {
+        assert_eq!(CoordGrid::new(3100, 0, 3519).wilderness_level(), 0);
+        assert_eq!(CoordGrid::new(3100, 0, 3520).wilderness_level(), 1);
+        assert_eq!(CoordGrid::new(3100, 0, 3527).wilderness_level(), 1);
+        assert_eq!(CoordGrid::new(3100, 0, 3528).wilderness_level(), 2);
+        assert_eq!(CoordGrid::new(3100, 0, 3967).wilderness_level(), 56);
+        assert_eq!(CoordGrid::new(3100, 0, 9919).wilderness_level(), 0);
+        assert_eq!(CoordGrid::new(3100, 0, 9920).wilderness_level(), 1);
+        assert_eq!(CoordGrid::new(2943, 0, 3600).wilderness_level(), 0);
+    }
 
     #[test]
     fn new_and_accessors_basic() {
