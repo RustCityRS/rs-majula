@@ -937,3 +937,75 @@ fn killing_a_zombie_elsewhere_in_the_sewers_completes_nothing() {
         false,
     );
 }
+
+/// Mixes an uncooked cake at `mix_at`, bakes it on the castle range and adds the chocolate bar,
+/// and says whether "Have your Cake and Eat It" (353) was completed.
+fn cake_from_scratch(engine: &mut Engine, name: &str, mix_at: (u16, u16)) -> bool {
+    let range = engine.cache.locs.get_by_debugname("cooksquestrange").unwrap().id;
+    let mut client = at_loc(
+        engine,
+        name,
+        (3212, 0, 3215),
+        &[
+            ("cake_tin", 1),
+            ("pot_flour", 1),
+            ("egg", 1),
+            ("bucket_milk", 1),
+            ("chocolate_bar", 1),
+        ],
+        &[(COOKING, 99)],
+    );
+    // Level 50 Cooking is needed for the chocolate cake; xp keeps the level when the
+    // oven pays out.
+    engine.harness_player_mut(client.pid).unwrap().stats.xp[COOKING] = 13_034_431;
+    set_varp(engine, &client, "cookquest", 2);
+    let back = engine.harness_player(client.pid).unwrap().pathing.coord;
+    engine.harness_telejump(client.pid, mix_at.0, 0, mix_at.1);
+    tick_said(engine, &mut client, 3);
+    client.if_button_t(
+        BACKPACK,
+        0,
+        obj_id(engine, "cake_tin"),
+        BACKPACK,
+        2,
+        obj_id(engine, "egg"),
+    );
+    let mut said = tick_said(engine, &mut client, 4);
+    engine.harness_telejump(client.pid, back.x(), 0, back.z());
+    said.extend(tick_said(engine, &mut client, 3));
+    let raw = slot_of(engine, &client, "uncooked_cake");
+    client.op_loc_t(3212, 3215, range, BACKPACK, raw, obj_id(engine, "uncooked_cake"));
+    said.extend(tick_said(engine, &mut client, 20));
+    said.extend(tick_said(engine, &mut client, 10));
+    let cake = slot_of(engine, &client, "cake");
+    let choc = slot_of(engine, &client, "chocolate_bar");
+    client.if_button_t(
+        BACKPACK,
+        cake,
+        obj_id(engine, "cake"),
+        BACKPACK,
+        choc,
+        obj_id(engine, "chocolate_bar"),
+    );
+    said.extend(tick_said(engine, &mut client, 12));
+    completed(&said, "Have Your Cake and Eat It")
+}
+
+/// "Have your Cake and Eat It" (353): the cake mixed, baked and finished with chocolate in
+/// Lumbridge Castle's kitchen.
+#[test]
+fn a_chocolate_cake_made_in_the_castle_kitchen_completes_have_your_cake_and_eat_it() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        assert!(cake_from_scratch(engine, "task_cake_kitchen", (3212, 3214)));
+    });
+}
+
+/// The uncooked cake mixed outside the kitchen is not "from scratch in Lumbridge Castle's kitchen".
+#[test]
+fn a_cake_mixed_outside_the_kitchen_completes_nothing() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        assert!(!cake_from_scratch(engine, "task_cake_outside", (3222, 3218)));
+    });
+}

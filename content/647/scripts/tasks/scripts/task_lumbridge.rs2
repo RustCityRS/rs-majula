@@ -7,9 +7,13 @@
 // wording of the Lumbridge and Draynor Tasks wiki page, bracketed by three dated copies that
 // agree on it: revid 541288 (2011-05-21), the Wayback capture of 2010-11-27 (before) and the
 // capture of 2011-08-27 (after). Wired and bracketed: 63, 73, 80, 81, 82, 83, 84, 85, 86, 102,
-// 103, 104, 105, 106 (logs only), 108, 109, 110, 112, 113, 351, 357. Task 108 also cites the Draynor
+// 103, 104, 105, 106 (logs only), 108, 109, 110, 112, 113, 351, 353, 357. Task 108 also cites the Draynor
 // Sewers page (revids 435055, 529425 of 2011-04-19). Task 106: both captures add "managing to
 // get a bird's nest also works"; revid 541288 omits it; no nest drop exists, so only logs count.
+// Task 353: 541288 "Cook a chocolate cake from scratch in Lumbridge Castle's kitchen" (mix, bake,
+// add chocolate); 2011-08-27 agrees and adds that the cake itself, uncooked cake included, must be
+// made in the kitchen; 2010-11-27 says the chocolate must be used on the cake in the kitchen. The
+// mix and the bake set two bits of task_lumbridge_tracking; the chocolate step completes it.
 // Tasks 110 and 357: all three copies say the willow fire is on the gatehouse "at the front, not
 // behind the castle" (2010-11-27) and the yew fire on the top-most floor of the east gatehouse
 // (2010-11-27; 2011-08-27 "beside the Lumbridge wall gates ... climb to the very top"). The wiki's
@@ -407,8 +411,14 @@ if ($product = steel_longsword) {
 // A cooked food the player has just made: A Meal Fit For a Duke (a lobster, on the range of Lumbridge
 // Castle's kitchen). Called by cook_item after the food is added.
 [proc,task_lumbridge_cooked](namedobj $food)
-if ($food = lobster & inzone(^lumbridge_kitchen_lower_bound, ^lumbridge_kitchen_upper_bound, coord) = true) {
+if (inzone(^lumbridge_kitchen_lower_bound, ^lumbridge_kitchen_upper_bound, coord) = false) {
+    return;
+}
+if ($food = lobster) {
     ~task_lumbridge_complete(104);
+} else if ($food = cake) {
+    // Have your Cake and Eat It: the cake baked in the kitchen, after the mix.
+    %task_lumbridge_tracking = setbit(%task_lumbridge_tracking, ^task_lumbridge_cake_baked);
 }
 
 // A fire the player has just lit: Willow the Wisp of Smoke (a willow log fire) and Are Yew As Fired Up As I
@@ -432,3 +442,19 @@ if (inzone(^draynor_sewers_zombie_lower_bound, ^draynor_sewers_zombie_upper_boun
 
 [queue,task_lumbridge_zombie_kill]
 ~task_lumbridge_complete(85);
+
+// Have your Cake and Eat It, "from scratch in Lumbridge Castle's kitchen": the uncooked cake is mixed there
+// (called by make_uncooked_cake), the cake baked there (task_lumbridge_cooked), and the chocolate added there
+// (called by make_chocolate_cake) after both.
+[proc,task_lumbridge_cake_mixed]
+if (inzone(^lumbridge_kitchen_lower_bound, ^lumbridge_kitchen_upper_bound, coord) = true) {
+    %task_lumbridge_tracking = setbit(%task_lumbridge_tracking, ^task_lumbridge_cake_mixed);
+}
+
+[proc,task_lumbridge_chocolate_cake_made]
+if (inzone(^lumbridge_kitchen_lower_bound, ^lumbridge_kitchen_upper_bound, coord) = false) {
+    return;
+}
+if (testbit(%task_lumbridge_tracking, ^task_lumbridge_cake_mixed) = true & testbit(%task_lumbridge_tracking, ^task_lumbridge_cake_baked) = true) {
+    ~task_lumbridge_complete(353);
+}
