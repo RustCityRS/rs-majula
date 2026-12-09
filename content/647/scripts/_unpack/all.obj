@@ -242641,6 +242641,14 @@ name=Random event gift
 param=param_59,1
 icursor1=1,cursor_open
 cursor1=3,cursor_take
+// 2011's Random event gift (2011 wiki, Random event gift, revid 549060, 20
+// April 2011): examine "Open the box and choose a gift.", not tradeable,
+// weight 2; a newly gotten one cannot be banked ("A magical force prevents
+// you from banking this item.").
+desc=Open the box and choose a gift.
+tradeable=no
+weight=2kg
+param=unbankable,^true
 
 // 14665
 [donut]

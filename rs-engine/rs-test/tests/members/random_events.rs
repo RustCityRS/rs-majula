@@ -33,6 +33,15 @@ fn gift_choices() -> i32 {
     com("ame_rewards:menu")
 }
 
+/// The Random event gift a solved event gives: 2011's is obj 14664
+/// (`ame_reward_item`, the 2011 wiki's value 100), 6183 being the frog token
+/// that the 2009 update converted (random_event_gift.rs2). 742 is not
+/// era-checked and keeps 6183.
+#[cfg(rev = "647")]
+const GIFT: &str = "ame_reward_item";
+#[cfg(all(since_647, not(rev = "647")))]
+const GIFT: &str = "macro_frog_token";
+
 /// Lumbridge, east of the castle.
 const HOME: (u16, u16) = (3222, 3218);
 
@@ -312,7 +321,7 @@ fn the_mime_takes_a_player_to_his_stage_and_four_right_answers_bring_a_gift() {
             x.abs_diff(HOME.0) <= 2 && z.abs_diff(HOME.1) <= 2,
             "back where they were: at {x},{z}"
         );
-        let gift = obj(engine, "macro_frog_token");
+        let gift = obj(engine, GIFT);
         assert!(
             inv(engine, client.pid, "inv")
                 .iter()
@@ -327,8 +336,26 @@ fn the_mime_takes_a_player_to_his_stage_and_four_right_answers_bring_a_gift() {
 #[cfg(since_647)]
 fn open_gift(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
     cheat(client, "~macro_event_gift 7");
-    ticks(engine, client, 2);
-    let gift = obj(engine, "macro_frog_token");
+    #[cfg_attr(not(rev = "647"), allow(unused_variables))]
+    let said = ticks(engine, client, 2);
+    #[cfg(rev = "647")]
+    assert!(
+        said.iter()
+            .any(|m| m == "You've received a random event gift!"),
+        "said {said:?}"
+    );
+    let said = open_held(engine, client, GIFT);
+    #[cfg(rev = "647")]
+    assert!(
+        said.iter().any(|m| m == "The box slowly opens..."),
+        "said {said:?}"
+    );
+    said
+}
+
+#[cfg(since_647)]
+fn open_held(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Vec<String> {
+    let gift = obj(engine, name);
     let slot = inv(engine, client.pid, "inv")
         .iter()
         .position(|s| matches!(s, Some((o, _)) if *o == gift))
@@ -367,7 +394,7 @@ fn a_gift_offers_2011_s_choices_and_gives_the_one_chosen() {
             said.iter().any(|m| m == "Enjoy your gift."),
             "said {said:?}"
         );
-        let gift = obj(engine, "macro_frog_token");
+        let gift = obj(engine, GIFT);
         let held = inv(engine, client.pid, "inv");
         assert!(
             !held.iter().flatten().any(|&(o, _)| o == gift),
@@ -405,7 +432,16 @@ fn a_gift_s_emote_unlocks_one_of_the_mime_s_emotes() {
         let choices = inv(engine, client.pid, "macro_certer");
         assert!(choices[26].is_some(), "the emote is offered");
         button1(&mut client, gift_choices(), 26 * 7, -1);
-        ticks(engine, &mut client, 2);
+        #[cfg_attr(not(rev = "647"), allow(unused_variables))]
+        let said = ticks(engine, &mut client, 2);
+        // Dec 2010 recording vt02eG04yIM: a game message, no "Enjoy your gift.".
+        #[cfg(rev = "647")]
+        assert!(
+            said.iter()
+                .any(|m| m.starts_with("You can now use the ") && m.ends_with(" emote!"))
+                && !said.iter().any(|m| m == "Enjoy your gift."),
+            "said {said:?}"
+        );
         let after = varp(engine, client.pid, "emote_access") & 0xF;
         assert_eq!(
             (after & !before).count_ones(),
@@ -457,6 +493,194 @@ fn the_mime_s_audience_faces_the_stage() {
             audience.iter().all(|&(_, dir)| dir == 4),
             "each comes into view facing the stage: {audience:?}"
         );
+    });
+}
+
+/// 2011's Sandwich lady (macro_event_sandwich_lady.rs2): `~macro_event 9`.
+#[cfg(rev = "647")]
+const SANDWICH_LADY: &str = "~macro_event 9";
+
+/// Her cafe's exit portal (cache 786 loc 11373, map square 29_80 at 61,6).
+#[cfg(rev = "647")]
+const CAFE_PORTAL: (i32, u16, u16) = (11373, 29 * 64 + 61, 80 * 64 + 6);
+
+/// The tray's slot of the food she offered, from %macro_event
+/// (`1000 + order * 7 + food`, the order a Lehmer code over her 7 foods);
+/// and one slot with another food.
+#[cfg(rev = "647")]
+fn sandwich_slots(engine: &Engine, pid: u16) -> (u16, u16) {
+    let v = varp(engine, pid, "macro_event");
+    assert!(v >= 1000, "she waits for a choice: macro_event {v}");
+    let food = (v - 1000) % 7;
+    let mut order = (v - 1000) / 7;
+    let mut free: Vec<i32> = (0..7).collect();
+    let mut slots = Vec::new();
+    for left in (1..=7).rev() {
+        slots.push(free.remove((order % left) as usize));
+        order /= left;
+    }
+    let right = slots.iter().position(|&f| f == food).unwrap() as u16;
+    (right, (right + 1) % 7)
+}
+
+/// `sandwich_tray:button_<slot>` (297:10, 12, 14, ... 22).
+#[cfg(rev = "647")]
+fn tray_button(slot: u16) -> i32 {
+    (297 << 16) | (10 + 2 * slot as i32)
+}
+
+/// Whether the backpack holds an obj named "Random event gift" (6183 or
+/// 2011's 14664, random_event_gift.rs2).
+#[cfg(rev = "647")]
+fn holds_a_gift(engine: &Engine, pid: u16) -> bool {
+    inv(engine, pid, "inv").iter().flatten().any(|&(o, _)| {
+        engine
+            .cache
+            .objs
+            .get_by_id(o)
+            .and_then(|t| t.name.clone())
+            .as_deref()
+            == Some("Random event gift")
+    })
+}
+
+#[cfg(rev = "647")]
+fn to_the_cafe(engine: &mut Engine, client: &mut HarnessClient) -> talk::Conversation {
+    cheat(client, SANDWICH_LADY);
+    let conversation = talk::converse(engine, client, &[], 20);
+    assert_eq!(
+        mapsquare(engine, client.pid),
+        (29, 80),
+        "in her cafe; {conversation:?}"
+    );
+    conversation
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn the_sandwich_lady_takes_a_player_to_her_cafe_and_the_food_she_offered_brings_a_gift() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = developer(engine, "peckish");
+        let arrival = to_the_cafe(engine, &mut client);
+        assert!(
+            arrival.said("I'm sure you're a busy boy, but you look hungry. I tell you what -"),
+            "{:?}",
+            arrival.texts
+        );
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(297),
+            "the tray opens after her line"
+        );
+        let (right, _) = sandwich_slots(engine, client.pid);
+        button1(&mut client, tray_button(right), -1, -1);
+        let after = talk::converse(engine, &mut client, &[], 20);
+        assert!(
+            after.said("That's right. Enjoy your snack, dearie."),
+            "{:?}",
+            after.texts
+        );
+        assert!(after.said("Thanks! Can I go now?"), "{:?}", after.texts);
+        assert!(
+            after.said("The exit portal's just over there."),
+            "{:?}",
+            after.texts
+        );
+        let held = inv(engine, client.pid, "inv");
+        let foods: Vec<TypeId> = [
+            "baguette",
+            "triangle_sandwich",
+            "square_sandwich",
+            "roll",
+            "meat_pie",
+            "donut",
+            "chocolate_bar",
+        ]
+        .iter()
+        .map(|n| obj(engine, n))
+        .collect();
+        assert!(
+            held.iter().flatten().any(|(o, _)| foods.contains(o)),
+            "the food she offered"
+        );
+
+        let (loc, x, z) = CAFE_PORTAL;
+        client.op_loc(1, x, z, TypeId::from_int(loc));
+        let said = ticks(engine, &mut client, 12);
+        let (hx, _, hz) = coord(engine, client.pid);
+        assert!(
+            hx.abs_diff(HOME.0) <= 2 && hz.abs_diff(HOME.1) <= 2,
+            "back where they were: at {hx},{hz}; said {said:?}"
+        );
+        assert!(
+            holds_a_gift(engine, client.pid),
+            "a Random event gift; said {said:?}"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[cfg(rev = "647")]
+#[test]
+fn another_food_from_the_sandwich_lady_s_tray_sends_the_player_away_with_nothing() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = developer(engine, "picky");
+        to_the_cafe(engine, &mut client);
+        let (_, wrong) = sandwich_slots(engine, client.pid);
+        button1(&mut client, tray_button(wrong), -1, -1);
+        ticks(engine, &mut client, 8);
+        let square = mapsquare(engine, client.pid);
+        assert_ne!(square, (29, 80), "out of the cafe");
+        assert!(!holds_a_gift(engine, client.pid), "no gift");
+        assert_eq!(varp(engine, client.pid, "macro_event"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// A frog token that the 2009 update turned into a gift (6183) still opens
+/// and is used up when a reward is chosen; a new gift is 14664 (2011 wiki,
+/// Random event gift: "The converted gifts can be withdrawn and restored at
+/// will").
+#[cfg(rev = "647")]
+#[test]
+fn a_converted_frog_token_opens_as_a_gift_too() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = developer(engine, "frogkeeper");
+        let token = obj(engine, "macro_frog_token");
+        let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&backpack)
+            .unwrap()
+            .set(0, token, 1);
+        let said = open_held(engine, &mut client, "macro_frog_token");
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(202),
+            "ame_rewards opens; said {said:?}"
+        );
+        let choices = inv(engine, client.pid, "macro_certer");
+        let slot = choices[..26].iter().position(Option::is_some).unwrap();
+        button1(&mut client, gift_choices(), slot as i32 * 7, -1);
+        let said = ticks(engine, &mut client, 2);
+        assert!(
+            said.iter().any(|m| m == "Enjoy your gift."),
+            "said {said:?}"
+        );
+        assert!(
+            !inv(engine, client.pid, "inv")
+                .iter()
+                .flatten()
+                .any(|&(o, _)| o == token),
+            "the token is used up"
+        );
+        assert!(engine.script_errors.take().is_empty());
     });
 }
 
