@@ -41,7 +41,11 @@ fn every_revision_compiles_and_lints() {
                         idx.len()
                     ));
                 }
-                component_scripts_resolve_to_themselves(rev, &dat, &idx, &pack, &mut failures);
+                // `load_scripts` and `PackId` are the build revision's: before 530 `PackId` is
+                // u16, and 742's `65535=loc_65535` overflows it. Check only this build's content.
+                if rev == env!("REV") {
+                    component_scripts_resolve_to_themselves(rev, &dat, &idx, &pack, &mut failures);
+                }
             }
             Err(e) => failures.push(format!("{rev}: {e}")),
         }
