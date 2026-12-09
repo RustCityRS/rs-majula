@@ -3204,7 +3204,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 category=black_demon
 huntmode=cowardly
 huntrange=3
@@ -10407,6 +10407,9 @@ multinpc=1,sick_looking_sheep__2_2378
 unknown119=3
 desc=Even from here you can see this sheep's not well.
 wanderrange=3
+param=death_anim,sheep_death
+timer=25
+category=diseased_sheep
 
 // 294
 [plaguesheep_3]
@@ -10436,6 +10439,9 @@ multinpc=1,sick_looking_sheep__4_2380
 unknown119=3
 desc=Even from here you can see this sheep's not well.
 wanderrange=3
+param=death_anim,sheep_death
+timer=25
+category=diseased_sheep
 
 // 296
 [edge_guard1]
@@ -22392,7 +22398,7 @@ param=demonbane_vulnerable,yes
 param=attack_sound,black_demon_attack
 param=defend_sound,black_demon_hit
 param=death_sound,demon_death
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 param=combat_xp_multiplier,25
 huntmode=cowardly
 huntrange=3
@@ -22456,6 +22462,7 @@ cursor1=1,cursor_talkto
 desc=An ancient looking gnome.
 param=death_anim,midget_death
 param=death_sound,gnome_death
+wanderrange=0
 
 // 670
 [grandtree_narnode]
@@ -22506,6 +22513,7 @@ desc=A rough looking gnome.
 param=death_anim,midget_death
 param=death_sound,gnome_death
 wanderrange=1
+maxrange=1
 
 // 672
 [grandtree_anita]
@@ -22713,7 +22721,7 @@ param=demonbane_vulnerable,yes
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 category=black_demon
 timer=20
 // osrs stats and Vislvl match 1:1
@@ -33445,7 +33453,7 @@ param=attack_sound,black_demon_attack
 param=defend_sound,black_demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 huntrange=3
 huntmode=cowardly
 // osrs stats and Vislvl match 1:1
@@ -33483,7 +33491,7 @@ param=attack_sound,black_demon_attack
 param=defend_sound,black_demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 huntrange=3
 huntmode=cowardly
 // osrs stats and Vislvl match 1:1
@@ -33521,7 +33529,7 @@ param=attack_sound,black_demon_attack
 param=defend_sound,black_demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 huntrange=3
 huntmode=cowardly
 // osrs stats and Vislvl match 1:1
@@ -69685,6 +69693,10 @@ name=Sick-looking sheep (1)
 model1=model_20290
 model2=model_20291
 unknown119=3
+// Cache 786 has no desc for this type. The 2011 server's examine, as the 2010-12-28 recording
+// NJlTYOOVFW0 shows it in the chat box before "Someone else is prodding this sheep". No
+// source shows the other three sheep's.
+desc=The sheep looks distinctly unwell and has a slight red tinge.
 
 // 2346
 [sick_looking_sheep__2]
@@ -111430,6 +111442,9 @@ multinpc=1,sick_looking_sheep__1
 unknown119=1
 // cache 786 walk mode 1: stands
 wanderrange=0
+// Sheep Herder's poisoned sheep dies with its own set's death (bas_831
+// stands on sheep_update_ready; 289's sheep_death is the old sheep's).
+param=death_anim,sheep_update_death
 
 // 4254
 [herder_plaguesheep_2_enclosure]
@@ -111440,6 +111455,9 @@ multinpc=1,sick_looking_sheep__2
 unknown119=1
 // cache 786 walk mode 1: stands
 wanderrange=0
+// Sheep Herder's poisoned sheep dies with its own set's death (bas_831
+// stands on sheep_update_ready; 289's sheep_death is the old sheep's).
+param=death_anim,sheep_update_death
 
 // 4255
 [herder_plaguesheep_3_enclosure]
@@ -111450,6 +111468,9 @@ multinpc=1,sick_looking_sheep__3
 unknown119=1
 // cache 786 walk mode 1: stands
 wanderrange=0
+// Sheep Herder's poisoned sheep dies with its own set's death (bas_831
+// stands on sheep_update_ready; 289's sheep_death is the old sheep's).
+param=death_anim,sheep_update_death
 
 // 4256
 [herder_plaguesheep_4_enclosure]
@@ -111460,6 +111481,9 @@ multinpc=1,sick_looking_sheep__4
 unknown119=1
 // cache 786 walk mode 1: stands
 wanderrange=0
+// Sheep Herder's poisoned sheep dies with its own set's death (bas_831
+// stands on sheep_update_ready; 289's sheep_death is the old sheep's).
+param=death_anim,sheep_update_death
 
 // 4257
 [mcannonguard1]
@@ -123061,7 +123085,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 category=black_demon
 huntmode=cowardly
 huntrange=3
@@ -123108,7 +123132,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 category=black_demon
 huntmode=cowardly
 huntrange=3
@@ -123155,7 +123179,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 category=black_demon
 huntmode=cowardly
 huntrange=3
@@ -123202,7 +123226,7 @@ param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
-param=death_drop,ashes
+param=death_drop,infernal_ashes
 category=black_demon
 huntmode=cowardly
 huntrange=3
@@ -151081,6 +151105,8 @@ head1=model_64884
 unknown119=1
 cursor1=1,cursor_talkto
 desc=Armed with a pair of needles.
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 5916
 [fai_varrock_cleaner]
@@ -190578,6 +190604,10 @@ multivar=ulsquire_visible
 multinpc=0,ulsquire_shauncy_afflicted
 multinpc=1,ulsquire_shauncy
 unknown119=3
+// The spawned npc at 2011: 289's server keys of ulsquire_shauncy_afflicted, the type 289 spawns.
+wanderrange=5
+moverestrict=indoors
+param=damagetype,^crush_style
 
 // 7899
 [shades_razmire_multinpc]
@@ -190588,6 +190618,11 @@ multinpc=0,razmire_keelgan_afflicted
 multinpc=1,razmire_keelgan
 unknown119=3
 desc=A local villager of Mort'ton.
+// The spawned npc at 2011: 289's server keys of razmire_keelgan_afflicted, the type 289 spawns.
+wanderrange=5
+moverestrict=indoors
+param=damagetype,^crush_style
+timer=4
 
 // 7900
 [vkq3_korasi_nosword]
@@ -199997,6 +200032,8 @@ vislevel=0
 multivar=luc2_hero_part_1_vis
 multinpc=0,grandtree_hazelmere
 unknown119=3
+// The spawned npc at 2011: 289's server key of grandtree_hazelmere.
+wanderrange=0
 
 // 8461
 [turael_8461]
@@ -207123,6 +207160,15 @@ cursor1=1,cursor_talkto
 desc=A product of a consumerist society.
 // cache 786 walk mode 1: stands
 wanderrange=0
+// 2011's: Hank keeps Hank's Fishing Shop (wiki rev 536539, 2011-04-10), cache 786's fishingshop_lum.
+// It buys at 60%: the wiki's Buy column (fishing rod 3 of 5, feather 3 of 6, bait 1 of 3) fits 600 to
+// 666. No source found for the delta (Gerrant's, 10) or the window title (the wiki's shop name).
+category=shop_keeper
+param=owned_shop,fishingshop_lum
+param=shop_sell_multiplier,1000
+param=shop_buy_multiplier,600
+param=shop_delta,10
+param=shop_title,Hank's Fishing Shop
 
 // 8865
 [elf_squad__light___yellow]
@@ -286656,6 +286702,8 @@ model3=model_64801
 head1=model_64799
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13634
 [clan_flag_npc]
