@@ -41,6 +41,7 @@ fn lobby() -> LobbyEngine {
             block_multilog: false,
             passwords: Arc::new(Passwords::new("")),
             site_origin: None,
+            max_playing_per_ip: rs_engine::MAX_PLAYING_PER_IP,
         },
         db: Db::connect_lazy(&db, 1),
         vm: LobbyVm::new(&assets),
@@ -116,7 +117,6 @@ fn log_in(lobby: &mut LobbyEngine, name: &str) -> Vec<u8> {
             unread: 0,
             member: true,
             jcoins: 0,
-            made_day: 0,
             last_login_day: 0,
             last_login_ip: Ipv4Addr::UNSPECIFIED,
             play_age: 60,
@@ -136,6 +136,7 @@ fn log_in(lobby: &mut LobbyEngine, name: &str) -> Vec<u8> {
                 account_guardian: false,
                 card_expires_days: None,
                 grace_expires_days: None,
+                recovery_days: None,
             }),
             stage: Stage::Claiming,
         },
@@ -240,5 +241,46 @@ async fn clients_play_on_the_world_of_the_page_that_loaded_them() {
             "{name}: a client loaded from World {}'s page",
             page.0
         );
+    }
+}
+
+/// The recovery-questions day the lobby sends.
+mod recovery {
+    use super::super::*;
+
+    fn account(recovery_days: Option<i32>) -> AccountDetails {
+        AccountDetails {
+            display_name: "Zezima".to_owned(),
+            gender: None,
+            underage: false,
+            chat_consent: true,
+            advert_consent: false,
+            date_of_birth_days: None,
+            dob_requested: false,
+            subscribed: false,
+            members_until_ms: None,
+            loyalty_points: 0,
+            email_status: 0,
+            account_guardian: false,
+            card_expires_days: None,
+            grace_expires_days: None,
+            recovery_days,
+        }
+    }
+
+    /// A new account has no recovery questions, which the lobby shows as
+    /// "Not Set" for a day of 0; it used to send the day the account was
+    /// made, so every account read "Set".
+    #[test]
+    fn a_fresh_account_has_no_recovery_day() {
+        assert_eq!(recovery_day(&account(None)), 0);
+    }
+
+    #[test]
+    fn set_questions_show_the_day_they_took_effect() {
+        let day = RUNEDAY_EPOCH_DAYS + 8955;
+        assert_eq!(recovery_day(&account(Some(day))), 8955);
+        // A day the lobby could read as "none" is nudged to 1, as for cards.
+        assert_eq!(recovery_day(&account(Some(RUNEDAY_EPOCH_DAYS))), 1);
     }
 }
