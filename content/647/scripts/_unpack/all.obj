@@ -11871,6 +11871,9 @@ param=attackrate,6
 param=rangeattack_anim,human_crossbow
 param=defend_anim,human_unarmedblock
 param=rangeattack_sound,crossbow
+// 2011's: wiki "Phoenix crossbow" rev 547084 (2011-04-23), Infobox Bonuses; no attack speed given, so 289's above stays.
+// Reach 7 squares: wiki "Attack range" rev 520053 (2011-03-23). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+param=attackrange,7
 
 // 768
 [cert_phoenix_crossbow]
@@ -11923,6 +11926,10 @@ iop5=Destroy
 name=Dramen branch
 cursor1=3,cursor_take
 desc=A limb of the fabled Dramen tree.
+// Server keys: 289's quest_zanaris.obj. The 2011 wiki (Dramen branch, rev 529405) gives "Tradeable:
+// No" and a weight of 2 (kg); 289's 5lb (2.27 kg) is kept, the wiki's 2 not settling a change.
+weight=5lb
+tradeable=no
 
 // 772
 [dramen_staff]
@@ -11945,8 +11952,11 @@ cursor1=3,cursor_take
 desc=Crafted from a Dramen tree branch.
 wearpos=righthand
 param=param_0,equip_staff
-// 289's combat params: the port missed this item because 2011 renamed it.
+// Server keys: 289's quest_zanaris.obj. The 2011 wiki (Dramen staff, rev 529406) has 289's
+// bonuses exactly, 1.8 kg (289's 4lb) and "Tradeable: No".
 category=weapon_staff
+weight=4lb
+tradeable=no
 param=stabattack,-1
 param=slashattack,-1
 param=crushattack,10
@@ -11957,6 +11967,13 @@ param=crushdefence,1
 param=magicdefence,10
 param=strengthbonus,10
 param=attackrate,5
+param=ready_baseanim,human_staffready
+param=walk_f_baseanim,human_halberdwalk_f
+param=walk_b_baseanim,human_halberdwalk_b
+param=walk_l_baseanim,human_halberdwalk_l
+param=walk_r_baseanim,human_halberdwalk_r
+param=running_baseanim,human_halberdrunning
+param=turnonspot_baseanim,human_halberdturnonspot
 param=crushattack_anim,human_staff_pummel
 param=defend_anim,human_staff_block
 param=crush_sound,staff_hit
@@ -15209,7 +15226,8 @@ wearpos=quiver
 param=param_0,equip_bolt
 weight=18g
 category=bolts
-param=rangebonus,28
+// 2011's: wiki "Opal bolts" rev 546043 (2011-02-13), Infobox Bonuses: ranged strength +14 and wiki "Ranged weapons" rev 549121 (2011-03-22); 742's cache param_643 is 140 (289: 28)
+param=rangebonus,14
 param=levelrequire,1
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
@@ -15252,7 +15270,8 @@ wearpos=quiver
 param=param_0,equip_bolt
 weight=18g
 category=bolts
-param=rangebonus,19
+// 2011's: wiki "Pearl bolts" rev 546781 (2011-03-22), Infobox Bonuses: ranged strength +48 and wiki "Ranged weapons" rev 549121 (2011-03-22); 742's cache param_643 is 480 (289: 19)
+param=rangebonus,48
 param=levelrequire,1
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
@@ -15285,7 +15304,8 @@ wearpos=quiver
 param=param_0,equip_bolt
 weight=18g
 category=bolts
-param=rangebonus,46
+// 2011's: wiki "Barbed bolts" rev 520817 (2011-05-09), Infobox Bonuses: ranged strength +12 and wiki "Ranged weapons" rev 549121 (2011-03-22); 742's cache param_643 is 120 (289: 46)
+param=rangebonus,12
 param=levelrequire,1
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
@@ -150233,6 +150253,13 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 tradeable=no
 desc=Blurite crossbow bolts.
+// 2011's: wiki "Blurite bolts" rev 522628 (2010-12-27), Infobox Bonuses: slot ammo, ranged strength +28.
+wearpos=quiver
+category=bolts
+param=rangebonus,28
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9140
 [xbows_crossbow_bolts_iron]
@@ -150268,6 +150295,13 @@ param=param_750,26
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Iron ammunition for crossbows.
+// 2011's: wiki "Iron bolts" rev 538164 (2011-05-13), Infobox Bonuses: slot ammo, ranged strength +46.
+wearpos=quiver
+category=bolts
+param=rangebonus,46
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9141
 [xbows_crossbow_bolts_steel]
@@ -150303,6 +150337,13 @@ param=param_750,31
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Steel ammunition for crossbows.
+// 2011's: wiki "Steel bolts" rev 555374 (2011-04-25), Infobox Bonuses: slot ammo, ranged strength +64.
+wearpos=quiver
+category=bolts
+param=rangebonus,64
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9142
 [xbows_crossbow_bolts_mithril]
@@ -150338,6 +150379,13 @@ param=param_750,36
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Mithril crossbow bolts.
+// 2011's: wiki "Mithril bolts" rev 543503 (2011-03-22), Infobox Bonuses: slot ammo, ranged strength +82.
+wearpos=quiver
+category=bolts
+param=rangebonus,82
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9143
 [xbows_crossbow_bolts_adamantite]
@@ -150373,6 +150421,13 @@ param=param_750,46
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Adamantite crossbow bolts.
+// 2011's: wiki "Adamant bolts" rev 517647 (2011-05-21), Infobox Bonuses: slot ammo, ranged strength +100.
+wearpos=quiver
+category=bolts
+param=rangebonus,100
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9144
 [xbows_crossbow_bolts_runite]
@@ -150408,6 +150463,13 @@ param=param_750,61
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Runite crossbow bolts.
+// 2011's: wiki "Runite bolts" rev 551605 (2011-05-21), Infobox Bonuses: slot ammo, ranged strength +115.
+wearpos=quiver
+category=bolts
+param=rangebonus,115
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9145
 [xbows_crossbow_bolts_silver]
@@ -151086,6 +151148,12 @@ cursor1=3,cursor_take
 desc=A bronze crossbow.
 wearpos=righthand
 param=param_0,equip_ranged
+// 2011's: wiki "Bronze crossbow" rev 523493 (2011-04-14), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+// Reach 7 squares: wiki "Attack range" rev 520053 (2011-03-23). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,18
+param=attackrate,6
+param=attackrange,7
 
 // 9175
 [cert_xbows_crossbow_bronze]
@@ -151131,6 +151199,12 @@ tradeable=no
 desc=A blurite crossbow.
 wearpos=righthand
 param=param_0,equip_ranged
+// 2011's: wiki "Blurite crossbow" rev 522639 (2011-04-08), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+// Reach 7 squares: wiki "Attack range" rev 520053 (2011-03-23). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,30
+param=attackrate,6
+param=attackrange,7
 
 // 9177
 [xbows_crossbow_iron]
@@ -151171,6 +151245,12 @@ cursor1=3,cursor_take
 desc=An iron crossbow.
 wearpos=righthand
 param=param_0,equip_ranged
+// 2011's: wiki "Iron crossbow" rev 538198 (2011-04-14), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+// Reach 7 squares: wiki "Attack range" rev 520053 (2011-03-23). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,42
+param=attackrate,6
+param=attackrange,7
 
 // 9178
 [cert_xbows_crossbow_iron]
@@ -151216,6 +151296,12 @@ cursor1=3,cursor_take
 desc=A steel crossbow.
 wearpos=righthand
 param=param_0,equip_ranged
+// 2011's: wiki "Steel crossbow" rev 555410 (2011-04-17), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+// Reach 7 squares: wiki "Attack range" rev 520053 (2011-03-23). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,54
+param=attackrate,6
+param=attackrange,7
 
 // 9180
 [cert_xbows_crossbow_steel]
@@ -151260,6 +151346,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A mithril crossbow.
 wearpos=righthand
+// 2011's: wiki "Mith crossbow" rev 543371 (2011-04-15), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+// Reach 7 squares: wiki "Attack range" rev 520053 (2011-03-23). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,66
+param=attackrate,6
+param=attackrange,7
 
 // 9182
 [cert_xbows_crossbow_mithril]
@@ -151305,6 +151397,12 @@ cursor1=3,cursor_take
 desc=An adamant crossbow.
 wearpos=righthand
 param=param_0,equip_ranged
+// 2011's: wiki "Adamant crossbow" rev 517682 (2011-05-13), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+// Reach 7 squares: wiki "Attack range" rev 520053 (2011-03-23). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,78
+param=attackrate,6
+param=attackrange,7
 
 // 9184
 [cert_xbows_crossbow_adamantite]
@@ -151351,6 +151449,12 @@ cursor1=3,cursor_take
 desc=A rune crossbow.
 wearpos=righthand
 param=param_0,equip_ranged
+// 2011's: wiki "Rune crossbow" rev 550995 (2011-05-16), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+// Reach 7 squares: wiki "Attack range" rev 520053 (2011-03-23). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,90
+param=attackrate,6
+param=attackrange,7
 
 // 9186
 [cert_xbows_crossbow_runite]
@@ -154734,6 +154838,13 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 tradeable=no
 desc=Jade tipped Blurite crossbow bolts.
+// 2011's: wiki "Jade bolts" rev 538543 (2010-12-27), Infobox Bonuses: slot ammo, ranged strength +30.
+wearpos=quiver
+category=bolts
+param=rangebonus,30
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9336
 [xbows_crossbow_bolts_steel_tipped_redtopaz]
@@ -154771,6 +154882,13 @@ param=param_750,31
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Topaz tipped Steel crossbow bolts.
+// 2011's: wiki "Topaz bolts" rev 558650 (2011-04-17), Infobox Bonuses: slot ammo, ranged strength +66.
+wearpos=quiver
+category=bolts
+param=rangebonus,66
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9337
 [xbows_crossbow_bolts_mithril_tipped_sapphire]
@@ -154808,6 +154926,13 @@ param=param_750,36
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Sapphire tipped Mithril crossbow bolts.
+// 2011's: wiki "Sapphire bolts" rev 552143 (2011-03-22), Infobox Bonuses: slot ammo, ranged strength +83.
+wearpos=quiver
+category=bolts
+param=rangebonus,83
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9338
 [xbows_crossbow_bolts_mithril_tipped_emerald]
@@ -154845,6 +154970,13 @@ param=param_750,36
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Emerald tipped Mithril crossbow bolts.
+// 2011's: wiki "Emerald bolts" rev 530743 (2011-02-02), Infobox Bonuses: slot ammo, ranged strength +85.
+wearpos=quiver
+category=bolts
+param=rangebonus,85
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9339
 [xbows_crossbow_bolts_adamantite_tipped_ruby]
@@ -154882,6 +155014,13 @@ param=param_750,46
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Ruby tipped Adamantite crossbow bolts.
+// 2011's: wiki "Ruby bolts" rev 550731 (2011-05-22), Infobox Bonuses: slot ammo, ranged strength +103.
+wearpos=quiver
+category=bolts
+param=rangebonus,103
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9340
 [xbows_crossbow_bolts_adamantite_tipped_diamond]
@@ -154919,6 +155058,13 @@ param=param_750,46
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Diamond tipped Adamantite crossbow bolts.
+// 2011's: wiki "Diamond bolts" rev 528464 (2011-02-02), Infobox Bonuses: slot ammo, ranged strength +105.
+wearpos=quiver
+category=bolts
+param=rangebonus,105
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9341
 [xbows_crossbow_bolts_runite_tipped_dragonstone]
@@ -154956,6 +155102,13 @@ param=param_750,61
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Dragonstone tipped Runite crossbow bolts.
+// 2011's: wiki "Dragon bolts" rev 529093 (2011-04-23), Infobox Bonuses: slot ammo, ranged strength +117.
+wearpos=quiver
+category=bolts
+param=rangebonus,117
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9342
 [xbows_crossbow_bolts_runite_tipped_onyx]
@@ -154993,6 +155146,13 @@ param=param_750,61
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Onyx tipped Runite crossbow bolts.
+// 2011's: wiki "Onyx bolts" rev 546018 (2011-05-17), Infobox Bonuses: slot ammo, ranged strength +120.
+wearpos=quiver
+category=bolts
+param=rangebonus,120
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9343
 [xbows_crossbow_bolts_blurite_tipped_jade_2]
@@ -207465,6 +207625,10 @@ param=param_1397,1
 cursor1=3,cursor_take
 tradeable=no
 desc=A key to Pikkupstix's trapdoor.
+// 2011's: 2011 wiki, Trapdoor key (8 Mar 2011). The quest's other objs (12525-12527, 12529,
+// 12530) carry no param_1: no source found for their destroy texts, so the box shows only the
+// cache's own "Are you sure you want to destroy this object?" (confirm_destroy, 94).
+param=param_1,The trapdoor key will be destroyed if you drop it; you will have to speak to Pikkupstix to get another.
 
 // 12529
 [wolf_howl]
@@ -218578,6 +218742,12 @@ cursor1=3,cursor_take
 desc=A black crossbow.
 wearpos=righthand
 param=param_0,equip_ranged
+// 2011's: wiki "Black crossbow" rev 521815 (2011-03-26), Infobox Bonuses; aspeed 4 is a 6-tick attack (Attack speed rev 520055).
+// Reach 7 squares: wiki "Attack range" rev 520053 (2011-03-23). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,60
+param=attackrate,6
+param=attackrange,7
 
 // 13082
 [cert_trail_black_crossbow]
@@ -218620,6 +218790,13 @@ param=param_771,33
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Black crossbow bolts.
+// 2011's: wiki "Black bolts" rev 521783 (2011-02-02), Infobox Bonuses: slot ammo, ranged strength +75.
+wearpos=quiver
+category=bolts
+param=rangebonus,75
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 13084
 [trail_black_crossbow_bolts_poison]

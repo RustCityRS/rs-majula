@@ -291,6 +291,9 @@ if (%troll_love = ^troll_love_complete) {
 if (%mm_main >= ^mm_complete) {
     $questpoints = add($questpoints, ^mm_questpoints); 
 }
+if (%wolf_quest = ^wolf_complete) {
+    $questpoints = add($questpoints, ^wolf_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
