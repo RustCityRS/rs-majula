@@ -526,6 +526,10 @@ async fn route(
     if jaggrab_only && matches_cache(path) {
         return not_found();
     }
+    #[cfg(rev = "647")]
+    if let Some(response) = world_host_page(path) {
+        return response;
+    }
     let Some(config) = &state.jav_config else {
         return not_found();
     };
@@ -978,6 +982,52 @@ fn asset_version(cache: &CacheStore, path: &str) -> Option<u32> {
     Some(getcrc(data, 0, data.len()) as u32)
 }
 
+/// The pages a May 2011 world host (`world<N>.runescape.com`) served beside the game: `blank.ws`,
+/// the black page the world page, the error pages' advert frame and the client open, and the
+/// `error_game_<name>.ws` pages the client sends the browser to when it stops (its codebase is
+/// the world host, so they are relative to it). Each is in `world_pages/`, from the Wayback
+/// Machine: `blank.ws` verbatim (world1, 16 March 2011); the error pages on the 26 May 2011
+/// `error_game_crash.ws` (world100), which they all shared, each with its own heading and text
+/// from its nearest capture. Changed from the captures: no Google Analytics, and the Jagex hosts
+/// are this site's paths. 2011 links put `a=<affiliate>/`, `c=<token>/`, `k=3/` or `l=<lang>/`
+/// in front; any such prefix serves the same page. Names never captured (alreadyloaded,
+/// invalidhost, js5proxy_*) get `None`, and the old answer.
+#[cfg(rev = "647")]
+fn world_host_page(path: &str) -> Option<(&'static str, String, Body)> {
+    let mut rest = path.strip_prefix('/')?;
+    while let Some((segment, tail)) = rest.split_once('/') {
+        let bytes = segment.as_bytes();
+        if bytes.len() < 2 || !bytes[0].is_ascii_lowercase() || bytes[1] != b'=' {
+            return None;
+        }
+        rest = tail;
+    }
+    let page: &[u8] = match rest {
+        "blank.ws" => include_bytes!("../world_pages/blank.ws"),
+        "error_game_crash.ws" => include_bytes!("../world_pages/error_game_crash.ws"),
+        "error_game_js5connect.ws" => include_bytes!("../world_pages/error_game_js5connect.ws"),
+        "error_game_js5connect_full.ws" => {
+            include_bytes!("../world_pages/error_game_js5connect_full.ws")
+        }
+        "error_game_js5connect_outofdate.ws" => {
+            include_bytes!("../world_pages/error_game_js5connect_outofdate.ws")
+        }
+        "error_game_js5crc.ws" => include_bytes!("../world_pages/error_game_js5crc.ws"),
+        "error_game_js5io.ws" => include_bytes!("../world_pages/error_game_js5io.ws"),
+        "error_game_wrongjava.ws" => include_bytes!("../world_pages/error_game_wrongjava.ws"),
+        _ => return None,
+    };
+    // The headers the captures show (JAGeX/3.1): never cached.
+    Some((
+        "200 OK",
+        format!(
+            "Content-Type: text/html; charset=ISO-8859-1\r\nCache-Control: no-cache\r\nPragma: no-cache\r\nExpires: Thu, 01-Jan-1970 00:00:00 GMT\r\nContent-Length: {}\r\n",
+            page.len()
+        ),
+        Body::Owned(page.to_vec()),
+    ))
+}
+
 fn bad_request() -> (&'static str, String, Body) {
     (
         "400 Bad Request",
@@ -993,6 +1043,72 @@ fn not_found() -> (&'static str, String, Body) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(rev = "647")]
+    #[test]
+    fn world_hosts_serve_2011_s_blank_and_error_pages() {
+        let page = |path: &str| {
+            world_host_page(path).map(|(status, headers, body)| {
+                assert_eq!(status, "200 OK", "{path}");
+                assert!(
+                    headers.contains("Content-Type: text/html; charset=ISO-8859-1\r\n"),
+                    "{path}: {headers}"
+                );
+                assert!(headers.contains("Cache-Control: no-cache\r\n"), "{path}");
+                String::from_utf8_lossy(body.as_bytes()).into_owned()
+            })
+        };
+        assert_eq!(
+            page("/blank.ws").as_deref(),
+            Some(
+                "<html><head><style>body{background-color:black;}</style></head><body></body></html>"
+            )
+        );
+        for (name, heading) in [
+            (
+                "crash",
+                "Error_game_crash - A problem has occurred while running the game.",
+            ),
+            (
+                "js5connect",
+                "Error_game_js5connect - Unable to connect to update server.",
+            ),
+            ("js5connect_outofdate", "RuneScape has been updated"),
+            ("js5connect_full", "World full"),
+            ("js5crc", "Error_game_js5crc - CRC error."),
+            ("js5io", "Error_game_js5io - I/O error."),
+            ("wrongjava", "Error_game_wrongjava - Java is out of date."),
+        ] {
+            let html = page(&format!("/error_game_{name}.ws")).unwrap_or_else(|| panic!("{name}"));
+            assert!(
+                html.contains(&format!("<div class=\"subsectionHeader\">{heading}</div>")),
+                "{name}"
+            );
+            assert!(
+                html.contains("<h1 class=\"plaque\">\nAn error occurred\n</h1>"),
+                "{name}"
+            );
+            assert!(html.contains("@import url(/css/global-39.css)"), "{name}");
+            assert!(!html.contains("google-analytics"), "{name}");
+        }
+        // 2011's prefixed forms (world1 `c=TfF73zF-H7A/`, May 2011; world2 `k=3/`).
+        assert_eq!(page("/c=TfF73zF-H7A/blank.ws"), page("/blank.ws"));
+        assert_eq!(
+            page("/k=3/error_game_crash.ws"),
+            page("/error_game_crash.ws")
+        );
+        // Never captured, or not a 2011 path: the old answer.
+        for path in [
+            "/error_game_alreadyloaded.ws",
+            "/error_game_.ws",
+            "/blank.html",
+            "/x/blank.ws",
+            "blank.ws",
+            "/rs2.cgi",
+        ] {
+            assert!(page(path).is_none(), "{path}");
+        }
+    }
 
     /// May 2011's world pages: world1 (free) `worldflags` 0, the members worlds 1; the main
     /// site's `affid` 0 and `sitesettings_member` 0. 647's jav_config shipped Miniclip's affid 13,
