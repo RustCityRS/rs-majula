@@ -375,6 +375,320 @@ mod tests {
         assert!(logged_in.contains(">Log Out</span>"));
     }
 
+    /// The May 2011 hiscores: a table page keeps 2011's markup and classes,
+    /// carries its stylesheet unescaped, marks the picked row and pages as
+    /// 2011 did; the personal page writes "Not Ranked" for a table the player
+    /// isn't on.
+    #[test]
+    fn hiscores_render_as_in_may_2011() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("templates");
+        let templates = Templates::with_overlays(
+            root,
+            &["since_289", "since_647"],
+            false,
+            "http://localhost:8000",
+            Theme::Plain,
+        );
+        let render = |name: &str, ctx: Value| {
+            let template = templates.env.get_template(name).unwrap();
+            template
+                .render(ctx)
+                .unwrap_or_else(|e| panic!("{name}: {e:#}"))
+        };
+        let tables = Value::from(minijinja::value::Serde(serde_json::json!([
+            {"name": "Overall", "icon": "skill_icon_overall1"},
+            {"name": "Attack", "icon": "skill_icon_attack1"},
+        ])));
+        let rows = Value::from(minijinja::value::Serde(serde_json::json!([
+            {"rank": "1", "name": "Telmo\u{a0}Marques", "link": "Telmo+Marques",
+             "level": "2,496", "xp": "2,612,343,308", "selected": false},
+            {"rank": "23", "name": "Second", "link": "Second",
+             "level": "99", "xp": "13,034,431", "selected": true},
+        ])));
+        let table = render(
+            "views/hiscores2011/overall.html",
+            minijinja::context! {
+                activities => false, category_type => 0, table => 1, tables,
+                current => Value::from(minijinja::value::Serde(
+                    serde_json::json!({"name": "Attack", "icon": "skill_icon_attack1"}))),
+                rows, page => 2, pages => 3, friends => false,
+                navi_suffix => "&rank=22", placeholder => "No player found", user => (),
+            },
+        );
+        assert!(
+            table.contains("<h3 class=\"PageHeading \">RuneScape Hiscores</h3>"),
+            "{table}"
+        );
+        assert!(table.contains("<h4 class=\"PageHeading \">Attack</h4>"));
+        assert!(table.contains("url(/img/clan/hiscores/rankings/columnSpacer_bg.png)"));
+        assert!(table.contains("$(this).parents('form').find('.submit').click();"));
+        assert!(table.contains("<span>Telmo\u{a0}Marques</span>"));
+        assert!(table.contains("compare.ws?user1=Telmo+Marques\" class=\"tableRow\">"));
+        assert!(table.contains("class=\"tableRow tableRowSelected\""));
+        assert!(table.contains("placeholder=\"No player found\""));
+        assert!(table.contains("class=\"first\""));
+        assert!(table.contains("class=\"last\""));
+        assert!(table.contains("<span class=\"numpages\">of 3</span>"));
+        assert!(
+            table.contains("class=\"BoxNaviCategory BoxNaviCategoryLast BoxNaviCategorySelected\"")
+        );
+        assert!(table.contains("class=\"BoxNaviCategory Cat0 \""));
+        assert!(table.contains("table=0&amp;category_type=0&amp;rank=22\""));
+        assert!(table.contains(">Log In</span>"));
+
+        let standing =
+            |rank: &str| serde_json::json!({"rank": rank, "level": "99", "xp": "13,034,431"});
+        let personal = render(
+            "views/hiscores2011/compare.html",
+            minijinja::context! {
+                name1 => "5th Density", link1 => "5th+Density", name2 => (), link2 => (),
+                missing2 => false,
+                skills => Value::from(minijinja::value::Serde(serde_json::json!([
+                    {"table": 0, "name": "Overall", "icon": "skill_icon_overall1",
+                     "left": standing("245,378"), "right": null},
+                    {"table": 1, "name": "Attack", "icon": "skill_icon_attack1",
+                     "left": null, "right": null},
+                ]))),
+                activities => Value::from(minijinja::value::Serde(serde_json::json!([
+                    {"table": 0, "name": "Duel Tournament", "icon": "game_icon_dueltournament1",
+                     "left": null, "right": null},
+                ]))),
+                user => "Tyler",
+            },
+        );
+        assert!(
+            personal.contains("<span class=\"Olde\">5th Density</span>"),
+            "{personal}"
+        );
+        assert!(personal.contains(
+            "href=\"/services/m=hiscore/overall.ws?table=0&amp;user=5th+Density&amp;category_type=0\""
+        ));
+        assert!(personal.contains("<span>245,378</span>"));
+        assert_eq!(personal.matches("<span>Not Ranked</span>").count(), 2);
+        assert!(personal.contains("placeholder=\"No name given\""));
+        assert!(personal.contains(">Log Out</span>"));
+    }
+
+    /// The 2011 email registration pages: the Email Help page's frame, the
+    /// lobby's words for each status, and the sign-up's email rows at 647.
+    #[test]
+    fn email_pages_render_as_in_2011() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("templates");
+        let templates = Templates::with_overlays(
+            root,
+            &["since_289", "since_647"],
+            false,
+            "https://runescape.example",
+            Theme::Plain,
+        );
+        let render = |name: &str, ctx: Value| {
+            let template = templates.env.get_template(name).unwrap();
+            template
+                .render(ctx)
+                .unwrap_or_else(|e| panic!("{name}: {e:#}"))
+        };
+        let reg = |status: i16, email: Option<&str>, pending: Option<&str>, waiting: bool| {
+            minijinja::context! {
+                status, email, pending, registered => status == 3, waiting,
+            }
+        };
+        let set = render(
+            "views/email_register/set_address.html",
+            minijinja::context! {
+                user => "Zezima", reg => reg(0, None, None, false), message => (),
+                error => "Please ensure both Email addresses match.", code_hours => 48,
+            },
+        );
+        assert!(
+            set.contains("<h1 class=\"plaque\"> Email Registration </h1>"),
+            "{set}"
+        );
+        assert!(set.contains("You do not currently have an email address registered."));
+        assert!(set.contains("<p class=\"error\">Please ensure both Email addresses match.</p>"));
+        assert!(set.contains("action=\"/secure/m=email-register/set_address.ws\""));
+        assert!(set.contains("name=\"email2\""));
+        assert!(set.contains("/img/main/account_management/icon_register2.gif"));
+        assert!(set.contains(">Log Out</span>"));
+
+        // enter_code.ws is the plain "Jagex Ltd." page, open to anyone.
+        let code = render(
+            "views/email_register/enter_code.html",
+            minijinja::context! { address => "z@example.com", message => (), error => "Wrong." },
+        );
+        assert!(code.contains("<title>Jagex Ltd.</title>"), "{code}");
+        assert!(code.contains("@import url(\"/css/jagex/global-43.css\");"));
+        assert!(code.contains("<body id='register_address'>"));
+        assert!(code.contains("Email Verification"));
+        assert!(code.contains("<form action=\"./submit_code.ws\" method=\"post\""));
+        assert!(code.contains("value=\"z@example.com\" size=\"40\" name=\"address\""));
+        assert!(code.contains("value=\"\" size=\"40\" name=\"code\""));
+        assert!(code.contains("<span class=\"err_msg\">Wrong.</span>"));
+        assert!(code.contains("href=\"./resend_codes.ws?type=address\""));
+        assert!(!code.contains("runescape.com"), "links stay on this site");
+        let done = render(
+            "views/email_register/submit_code.html",
+            minijinja::context! { address => "z@example.com", message => "Thank you.", error => () },
+        );
+        assert!(
+            done.contains("<span class=\"address\">z@example.com</span>"),
+            "{done}"
+        );
+        let resent = render(
+            "views/email_register/resend_codes.html",
+            minijinja::context! { address => (), message => "None waiting.", error => () },
+        );
+        assert!(resent.contains("None waiting.") && resent.contains("./set_address.ws"));
+
+        let settings = render(
+            "views/email_register/change_settings.html",
+            minijinja::context! {
+                user => "Zezima", reg => reg(3, Some("z@example.com"), None, false),
+                message => (), error => (), code_hours => 48,
+            },
+        );
+        assert!(
+            settings.contains("Your email address is now registered."),
+            "{settings}"
+        );
+        assert!(settings.contains("The address we use to contact you is <b>z@example.com</b>."));
+        let gone = render(
+            "views/email_register/change_settings.html",
+            minijinja::context! {
+                user => "Zezima", reg => reg(4, None, None, false),
+                message => (), error => (), code_hours => 48,
+            },
+        );
+        assert!(gone.contains("Your account no longer has a registered email address."));
+
+        let mail = render(
+            "views/email_register/code_email.txt",
+            minijinja::context! {
+                name => "Zezima", address => "z@example.com", code => "ABCD-EFGH-JKLM",
+                expires => "3 December 2026 at 14:05 UTC",
+            },
+        );
+        assert!(mail.contains("Hello Zezima,"), "{mail}");
+        assert!(mail.contains("this email address, z@example.com,"));
+        assert!(mail.contains("\nABCD-EFGH-JKLM\n"));
+        assert!(mail.contains(
+            "https://runescape.example/secure/m=email-register/enter_code.ws before 3 December 2026 at 14:05 UTC."
+        ));
+
+        let signup = render(
+            "views/create/password.html",
+            minijinja::context! {
+                username => "Zezima", error => (), turnstile => (), ask_email => true,
+                email => "z@example.com",
+            },
+        );
+        assert!(
+            signup.contains("name=\"email\" value=\"z@example.com\""),
+            "{signup}"
+        );
+        assert!(signup.contains("name=\"email2\" value=\"\""));
+        let old = render(
+            "views/create/password.html",
+            minijinja::context! { username => "Zezima", error => (), turnstile => (), ask_email => false },
+        );
+        assert!(!old.contains("name=\"email\""));
+        let finish = render(
+            "views/create/finish.html",
+            minijinja::context! { email => "z@example.com", email_sent => true },
+        );
+        assert!(
+            finish.contains("We have sent a code to z@example.com."),
+            "{finish}"
+        );
+    }
+
+    /// The 2011 recovery questions pages: the lobby's words for each state,
+    /// the form's labels and button, and the cancel page.
+    #[test]
+    fn recovery_questions_pages_render_as_in_2011() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("templates");
+        let templates = Templates::with_overlays(
+            root,
+            &["since_289", "since_647"],
+            false,
+            "https://runescape.example",
+            Theme::Plain,
+        );
+        let render = |name: &str, ctx: Value| {
+            let template = templates.env.get_template(name).unwrap();
+            template
+                .render(ctx)
+                .unwrap_or_else(|e| panic!("{name}: {e:#}"))
+        };
+        let state = |set_on: Option<&str>, pending_on: Option<&str>| {
+            minijinja::context! { set_on, pending_on }
+        };
+        let set = |state: Value, typed: Value, error: Option<&str>| {
+            render(
+                "views/recovery_questions/add_recoveries.html",
+                minijinja::context! {
+                    user => "Zezima", state, questions => 5, days => 14, max_chars => 100,
+                    typed, message => (), error,
+                },
+            )
+        };
+        let fresh = set(state(None, None), Value::from(()), None);
+        assert!(
+            fresh.contains("<h1 class=\"plaque\"> Set Recovery Questions </h1>"),
+            "{fresh}"
+        );
+        assert!(fresh.contains("You do not have any recovery questions set."));
+        assert!(fresh.contains("action=\"/secure/m=recovery_questions/add_recoveries.ws\""));
+        assert!(fresh.contains("value=\"Submit Questions &amp; Answers\""));
+        for n in 1..=5 {
+            assert!(fresh.contains(&format!("name=\"q{n}\"")), "{fresh}");
+            assert!(fresh.contains(&format!("name=\"a{n}\" ")));
+        }
+        assert!(fresh.contains("name=\"password\""));
+        assert!(!fresh.contains("become active after"));
+        assert!(fresh.contains(">Log Out</span>"));
+
+        // After a mistake the questions stay filled in, the answers never.
+        let again = set(
+            state(Some("3 December 2026"), None),
+            Value::from(minijinja::value::Serde(serde_json::json!({
+                "questions": ["First pet?", "", "", "", ""]
+            }))),
+            Some("You cannot set the same answer for all of the questions."),
+        );
+        assert!(again.contains("Recovery questions last set: 3 December 2026."));
+        assert!(again.contains("name=\"q1\" size=\"50\" maxlength=\"100\" value=\"First pet?\""));
+        assert!(again.contains("<p class=\"error\">You cannot set the same answer"));
+        assert!(again.contains("become active after 14 days"));
+        assert!(!again.contains("name=\"a1\" size=\"30\" maxlength=\"100\" value"));
+
+        let cancel = |state: Value, message: Option<&str>, error: Option<&str>| {
+            render(
+                "views/recovery_questions/cancel_recoveries.html",
+                minijinja::context! {
+                    user => "Zezima", state, days => 14, message, error, typed => (),
+                },
+            )
+        };
+        let waiting = cancel(
+            state(Some("1 November 2026"), Some("17 December 2026")),
+            None,
+            None,
+        );
+        assert!(
+            waiting.contains("Your new recovery questions will become active on 17 December 2026. If you didn't request this, cancel it and change your password immediately."),
+            "{waiting}"
+        );
+        assert!(waiting.contains("within 14 days (and then change your password)"));
+        assert!(waiting.contains("value=\"Cancel Questions\""));
+        let none = cancel(
+            state(Some("1 November 2026"), None),
+            None,
+            Some("You have no pending recovery questions to cancel."),
+        );
+        assert!(!none.contains("value=\"Cancel Questions\""), "{none}");
+        assert!(none.contains("Set Recovery Questions</a>"));
+    }
+
     /// An overlay replaces the base template of the same name, and only for
     /// the revisions it's active in.
     #[test]

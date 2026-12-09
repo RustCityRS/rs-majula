@@ -1,13 +1,20 @@
 mod account;
 mod appeal;
 mod create;
+#[cfg(since_647)]
+mod email_register;
+#[cfg(before_647)]
 mod hiscores;
+#[cfg(since_647)]
+mod hiscores2011;
 pub(crate) mod messages;
 mod news;
 mod pages;
 mod play;
 mod recover;
 mod recovery;
+#[cfg(since_647)]
+mod recovery_questions;
 #[cfg(since_289)]
 mod screenshots;
 mod sign_in;
@@ -80,6 +87,96 @@ pub fn router(app: Arc<App>, public: &Path) -> Router {
             .route("/secure/m=weblogin/logout.ws", get(weblogin::logout))
             .route("/redirect.ws", get(weblogin::redirect));
     }
+    // The May 2011 Hiscores at the archived site's path for
+    // services.runescape.com, and hiscore.runescape.com's index_lite.ws.
+    // The 2004 site's hiscore URLs lead there.
+    #[cfg(since_647)]
+    {
+        const HISCORES: &str = "/services/m=hiscore/hiscores.ws";
+        router = router
+            .route(HISCORES, get(hiscores2011::front))
+            .route(
+                "/services/m=hiscore/",
+                get(|| async { Redirect::to(HISCORES) }),
+            )
+            .route(
+                "/services/m=hiscore/overall.ws",
+                get(hiscores2011::overall_get).post(hiscores2011::overall_post),
+            )
+            .route(
+                "/services/m=hiscore/compare.ws",
+                get(hiscores2011::compare_get).post(hiscores2011::compare_post),
+            )
+            .route(
+                "/services/m=hiscore/hiscorefriends_all.ws",
+                get(hiscores2011::friends_page),
+            )
+            .route(
+                "/services/m=hiscore/hiscorefriends_user.ws",
+                get(hiscores2011::friends_page),
+            )
+            .route(
+                "/services/m=hiscore/hiscorepersonal.ws",
+                get(hiscores2011::personal_gone),
+            )
+            .route("/index_lite.ws", get(hiscores2011::lite))
+            .route("/hiscores", get(|| async { Redirect::to(HISCORES) }))
+            .route("/hiscorerank", get(|| async { Redirect::to(HISCORES) }))
+            .route("/hiscorepersonal", get(|| async { Redirect::to(HISCORES) }));
+        // The May 2011 email registration pages (m=email-register), which
+        // the 647 lobby links by the status it shows.
+        const EMAIL: &str = "/secure/m=email-register/";
+        router = router
+            .route(
+                &format!("{EMAIL}set_address.ws"),
+                get(email_register::set_address_form)
+                    .post(email_register::set_address)
+                    .layer(no_store()),
+            )
+            .route(
+                &format!("{EMAIL}enter_code.ws"),
+                get(email_register::enter_code_form).layer(no_store()),
+            )
+            .route(
+                &format!("{EMAIL}submit_code.ws"),
+                post(email_register::submit_code).layer(no_store()),
+            )
+            .route(
+                &format!("{EMAIL}resend_codes.ws"),
+                get(email_register::resend_codes).layer(no_store()),
+            )
+            .route(
+                &format!("{EMAIL}change_settings.ws"),
+                get(email_register::change_settings_form).layer(no_store()),
+            );
+    }
+    // The May 2011 recovery questions pages (m=recovery_questions), which the
+    // 647 lobby links from its Player Info tab.
+    #[cfg(since_647)]
+    {
+        const QUESTIONS: &str = "/secure/m=recovery_questions/";
+        router = router
+            .route(
+                &format!("{QUESTIONS}add_recoveries.ws"),
+                get(recovery_questions::set_form)
+                    .post(recovery_questions::set)
+                    .layer(no_store()),
+            )
+            .route(
+                &format!("{QUESTIONS}cancel_recoveries.ws"),
+                get(recovery_questions::cancel_form)
+                    .post(recovery_questions::cancel)
+                    .layer(no_store()),
+            );
+    }
+    #[cfg(before_647)]
+    {
+        router = router
+            .route("/hiscores", get(hiscores::index))
+            .route("/hiscorerank", get(hiscores::index))
+            .route("/hiscorepersonal", get(hiscores::index))
+            .route("/index_lite.ws", get(hiscores::lite));
+    }
     router
         .route("/title", get(play::title))
         .route("/play", get(|| async { Redirect::to("/detail") }))
@@ -118,10 +215,6 @@ pub fn router(app: Arc<App>, public: &Path) -> Router {
         )
         .route("/news", get(news::index))
         .route("/news/{id}", get(news::post))
-        .route("/hiscores", get(hiscores::index))
-        .route("/hiscorerank", get(hiscores::index))
-        .route("/hiscorepersonal", get(hiscores::index))
-        .route("/index_lite.ws", get(hiscores::lite))
         .route("/results", get(pages::poll_results))
         .route("/worldmap", get(pages::worldmap))
         .route("/support", get(pages::support))
