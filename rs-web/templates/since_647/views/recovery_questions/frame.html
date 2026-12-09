@@ -1,0 +1,64 @@
+{#- The frame of the recovery questions pages: the main site's plaque heading
+    over a parchment article, as the email pages use it. The logged-in pages
+    were never archived (only their redirects to the Secure Login), and the
+    2008 update "Login Changes to the Website" says only that they were
+    restyled to fit the billing system: the layout is unsourced. -#}
+{% from "layout/rs2011/macros.html" import page as rs_page, parchment %}
+{% macro frame(heading) -%}
+{#- Taken here: minijinja gives a macro its caller only if it uses it at
+    its own level, not just inside the call blocks below. -#}
+{%- set body = caller() %}
+{% call rs_page(heading, trail=[["/account_management.html", "Account Management"], ["", heading]], robots="noindex") %}
+{% call parchment(class="containregistration") %}
+<style type="text/css">
+.containregistration {
+ padding: 45px 40px 65px;
+}
+.recoveries {
+ margin-left: 10px;
+ margin-top: 12px;
+}
+.recoveries table td {
+ padding: 4px;
+}
+.recoveries .error {
+ color: #a00;
+ font-weight: bold;
+}
+</style>
+                 <div class="recoveries">
+{{ body }}
+                 </div>
+{% endcall %}
+{% endcall %}
+{%- endmacro %}
+
+{#- A sub-heading with its icon, as on Account Management. -#}
+{% macro heading(title, icon, alt) -%}
+                  <div class="headings"> <span class="headertitleleft"><span class="headertitleright">{{ title }}</span></span>
+                  </div>
+                  <div style="float:left; width:62px; margin:5px;">
+                   <img src="/img/main/account_management/{{ icon }}" alt="{{ alt }}">
+                  </div>
+{%- endmacro %}
+
+{#- Where the questions stand, in the lobby's words (the 647 client, proc
+    script2999). -#}
+{% macro status_line(state) -%}
+{%- if state.pending_on -%}
+Your new recovery questions will become active on {{ state.pending_on }}. If you didn't request this, cancel it and change your password immediately.
+{%- elif state.set_on -%}
+Recovery questions last set: {{ state.set_on }}.
+{%- else -%}
+You do not have any recovery questions set. It will be more difficult to recover your password if it gets stolen or you forget it.
+{%- endif -%}
+{%- endmacro %}
+
+{% macro notices(message, error) -%}
+{%- if message %}
+                  <p><b>{{ message }}</b></p>
+{%- endif %}
+{%- if error %}
+                  <p class="error">{{ error }}</p>
+{%- endif %}
+{%- endmacro %}

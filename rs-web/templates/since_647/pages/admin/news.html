@@ -1,0 +1,378 @@
+{#- The dev log's editor for staff: the posts in a 2011 news list, and a
+    form to write one in Markdown with a preview in the news page's look.
+    Everything goes through the staff console's news API (/admin/api/news),
+    which needs an admin or maintainer and logs each change. Signed out, it
+    goes back to /admin. -#}
+{% from "layout/rs2011/macros.html" import page as rs_page, parchment, post_styles %}
+{% call rs_page("Dev Log Admin", trail=[["/admin", "Secure Login"], ["", "Dev Log Admin"]], css=["news-3"], heading="Dev Log Admin", robots="noindex, nofollow") %}
+{{ post_styles() }}
+  <style type="text/css">
+   #adminBar { text-align: right; margin-bottom: 10px; }
+   #editTitle h2 { display: inline; font-size: 12px; margin: 0; }
+   #adminMessage { display: none; margin: 0 0 10px; padding: 6px; border: 1px solid #b3aa90; background: #e9dfc5; font-weight: bold; color: #382418; }
+   #adminMessage.error { color: #8b0000; }
+   #newsList td.actions { text-align: right; white-space: nowrap; }
+   #newsList td.actions a { margin-left: 8px; }
+   #editForm td { padding: 4px; vertical-align: top; }
+   #editForm td.label { width: 70px; padding-top: 7px; font-weight: bold; }
+   #editForm .textinput { width: 520px; padding: 2px; }
+   #editForm textarea { width: 520px; height: 320px; font-family: Courier New, monospace; font-size: 12px; padding: 2px; }
+   #editForm .hint { font-size: 11px; }
+   .buttonRow { margin: 8px 0; }
+   .buttonRow button { margin-right: 6px; }
+   #previewBox { display: none; }
+   #editView { display: none; }
+  </style>
+{% call parchment() %}
+                 <div id="adminBar">Signed in as <b id="who"></b> | <a href="/news">View the Dev Log</a> | <a href="/admin" id="logout">Log Out</a></div>
+                 <div id="adminMessage"></div>
+                 <div id="listView">
+                  <div class="buttonRow"><button type="button" class="buttonlong" id="newPost" disabled>New Post</button></div>
+                  <div class="newsBorder">
+                   <table border="0" class="width100" cellspacing=0 id="newsList">
+                    <thead>
+                     <tr class="row_a">
+                      <td width="22%"><b>Category</b></td>
+                      <td><b>News Item</b></td>
+                      <td width="16%" align="right"><b>Date</b></td>
+                      <td width="18%" align="right"><b>Actions</b></td>
+                     </tr>
+                    </thead>
+                    <tbody id="posts">
+                     <tr class="pad"><td colspan="4" align="center">Loading...</td></tr>
+                    </tbody>
+                   </table>
+                  </div>
+                  <div class="bottomnav"><a href="/admin/news" id="older" style="display: none">Older posts &gt;</a></div>
+                 </div>
+                 <div id="editView">
+                  <div id="editTitle"><h2 id="editHeading">New Post</h2> <span id="editNote"></span></div>
+                  <hr>
+                  <form id="editForm" action="/admin/news" method="post">
+                   <table>
+                    <tr><td class="label"><label for="title">Title:</label></td><td><input type="text" class="textinput" id="title" maxlength="120"></td></tr>
+                    <tr><td class="label"><label for="category">Category:</label></td><td><select id="category"></select></td></tr>
+                    <tr><td class="label"><label for="markdown">Text:</label></td><td><textarea id="markdown" spellcheck="true" placeholder="## What's new&#10;&#10;The **Grand Exchange** opens today.&#10;&#10;![The trading floor](...)"></textarea><br>
+                     <span class="hint">Markdown: **bold**, *italic*, ## headings, - lists, [links](https://...). Add images, GIFs and videos (PNG, JPEG, GIF, WebP, MP4 or WebM, up to 50 MB) with the button, or paste or drop them in.</span></td></tr>
+                   </table>
+                   <div class="buttonRow">
+                    <button type="button" class="buttonlong" id="addMedia">Add Image/Video</button>
+                    <input type="file" id="mediaFile" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm" multiple style="display: none">
+                    <span id="uploadStatus"></span>
+                   </div>
+                   <div class="buttonRow">
+                    <button type="button" class="buttonmedium" id="preview">Preview</button>
+                    <button type="submit" class="buttonmedium" id="save">Save</button>
+                    <button type="button" class="buttonmedium" id="cancel">Cancel</button>
+                   </div>
+                  </form>
+                  <div id="previewBox">
+                   <hr>
+                   <div id="newsTitle"><b id="previewDate"></b> <h2 id="previewTitle"></h2></div>
+                   <br>
+                   <div class="newsJustify" id="previewBody"></div>
+                   <div class="clear"></div>
+                  </div>
+                 </div>
+{% endcall %}
+{% include "layout/rs2011/admin-api.html" %}
+<script type="text/javascript">
+{% raw %}
+(function () {
+    var MEDIA_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'video/mp4', 'video/webm'];
+    var MAX_MEDIA = 50 * 1024 * 1024;
+    // The console's page of posts.
+    var PAGE = 20;
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    var categories = [];
+    var last = null;
+    var editing = null;
+    var dirty = false;
+    var uploading = 0;
+    var el = function (id) { return document.getElementById(id); };
+    var title = el('title'), category = el('category'), markdown = el('markdown');
+
+    function message(text, error) {
+        var box = el('adminMessage');
+        box.textContent = '';
+        box.className = error ? 'error' : '';
+        box.style.display = text ? 'block' : 'none';
+        if (typeof text === 'string') box.textContent = text;
+        else if (text) box.appendChild(text);
+    }
+
+    // A failure: the sign-in page if the session has ended, else its message.
+    function failed(e) {
+        if (e.status === 401) {
+            location.replace('/admin');
+            return;
+        }
+        message(e.message, true);
+    }
+
+    // `7-Jan-2011`, as the 2011 news pages wrote dates.
+    function date(ms) {
+        var d = new Date(ms);
+        return ('0' + d.getDate()).slice(-2) + '-' + MONTHS[d.getMonth()] + '-' + d.getFullYear();
+    }
+
+    function categoryName(id) {
+        for (var i = 0; i < categories.length; i++) if (categories[i].id === id) return categories[i].name;
+        return 'Category ' + id;
+    }
+
+    function cell(content, className) {
+        var td = document.createElement('td');
+        if (className) td.className = className;
+        if (typeof content === 'string') td.textContent = content;
+        else td.appendChild(content);
+        return td;
+    }
+
+    function link(text, href, onClick) {
+        var a = document.createElement('a');
+        a.href = href;
+        a.textContent = text;
+        if (onClick) a.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            onClick();
+        });
+        return a;
+    }
+
+    function row(post) {
+        var tr = document.createElement('tr');
+        tr.className = 'pad';
+        tr.appendChild(cell(categoryName(post.category_id)));
+        tr.appendChild(cell(link(post.title, '/news/' + post.id)));
+        var when = cell(date(post.created_ms), 'date');
+        when.align = 'right';
+        tr.appendChild(when);
+        var actions = cell(link('Edit', '/admin/news', function () { edit(post); }), 'actions');
+        actions.appendChild(link('Delete', '/admin/news', function () { remove(post); }));
+        tr.appendChild(actions);
+        return tr;
+    }
+
+    function emptyRow(text) {
+        var tr = document.createElement('tr');
+        tr.className = 'pad';
+        var td = cell(text);
+        td.colSpan = 4;
+        td.align = 'center';
+        tr.appendChild(td);
+        return tr;
+    }
+
+    async function load(older) {
+        var posts = el('posts');
+        try {
+            var page = await adminApi('GET', '/news' + (older && last ? '?before=' + last : ''));
+            categories = page.categories;
+            el('newPost').disabled = !categories.length;
+            if (!older) posts.textContent = '';
+            page.posts.forEach(function (post) { posts.appendChild(row(post)); });
+            if (!posts.children.length) posts.appendChild(emptyRow('No posts yet.'));
+            if (page.posts.length) last = page.posts[page.posts.length - 1].id;
+            el('older').style.display = page.posts.length < PAGE ? 'none' : '';
+        } catch (e) {
+            if (!older) {
+                posts.textContent = '';
+                posts.appendChild(emptyRow(e.message));
+            }
+            failed(e);
+        }
+    }
+
+    function view(name) {
+        el('listView').style.display = name === 'list' ? '' : 'none';
+        el('editView').style.display = name === 'edit' ? 'block' : 'none';
+        window.scrollTo(0, 0);
+    }
+
+    function edit(post) {
+        editing = post;
+        message('');
+        el('editHeading').textContent = post ? 'Edit Post' : 'New Post';
+        el('editNote').textContent = post ? '(posted ' + date(post.created_ms) + '; the date stays)' : '(goes on the dev log as soon as it is saved)';
+        category.textContent = '';
+        categories.forEach(function (c) {
+            var option = document.createElement('option');
+            option.value = c.id;
+            option.textContent = c.name;
+            category.appendChild(option);
+        });
+        category.value = String(post ? post.category_id : categories[0].id);
+        title.value = post ? post.title : '';
+        markdown.value = post ? post.markdown : '';
+        el('previewBox').style.display = 'none';
+        dirty = false;
+        view('edit');
+        title.focus();
+    }
+
+    function leaveEditor() {
+        if (dirty && !confirm('Leave this post without saving it?')) return;
+        dirty = false;
+        editing = null;
+        view('list');
+    }
+
+    async function remove(post) {
+        if (!confirm('Delete "' + post.title + '"? It comes off the website for good.')) return;
+        try {
+            var result = await adminApi('POST', '/news/delete', {id: post.id, title: post.title});
+            message(result.message, !result.ok);
+            load(false);
+        } catch (e) {
+            failed(e);
+        }
+    }
+
+    async function preview() {
+        var box = el('previewBox');
+        box.style.display = 'block';
+        el('previewDate').textContent = date(editing ? editing.created_ms : Date.now()) + ' - ';
+        el('previewTitle').textContent = title.value.trim() || '(no title)';
+        el('previewBody').textContent = 'Loading...';
+        try {
+            // The site's own rendering, already cleaned as the post page
+            // shows it.
+            var result = await adminApi('POST', '/news/preview', {markdown: markdown.value});
+            el('previewBody').innerHTML = result.html || '<p>Nothing to preview yet.</p>';
+        } catch (e) {
+            el('previewBody').textContent = '';
+            failed(e);
+        }
+        box.scrollIntoView();
+    }
+
+    async function save(ev) {
+        ev.preventDefault();
+        message('');
+        if (uploading) return message('Wait for the upload to finish.', true);
+        if (!title.value.trim()) return message('Give the post a title.', true);
+        if (!markdown.value.trim()) return message('Write some text first.', true);
+        el('save').disabled = true;
+        try {
+            var saved = await adminApi('POST', '/news/save', {
+                id: editing ? editing.id : null,
+                category_id: Number(category.value),
+                title: title.value.trim(),
+                markdown: markdown.value
+            });
+            dirty = false;
+            editing = null;
+            view('list');
+            var note = document.createElement('span');
+            note.appendChild(document.createTextNode('Saved. '));
+            note.appendChild(link('View "' + saved.title + '"', '/news/' + saved.id));
+            message(note);
+            load(false);
+        } catch (e) {
+            failed(e);
+        } finally {
+            el('save').disabled = false;
+        }
+    }
+
+    // Uploads each file and puts its Markdown where the cursor was.
+    async function upload(files) {
+        for (var i = 0; i < files.length; i++) {
+            var file = files[i];
+            if (MEDIA_TYPES.indexOf(file.type) < 0) {
+                message(file.name + " isn't a PNG, JPEG, GIF, WebP, MP4 or WebM.", true);
+                continue;
+            }
+            if (file.size > MAX_MEDIA) {
+                message(file.name + ' is over 50 MB.', true);
+                continue;
+            }
+            var at = markdown.selectionStart != null ? markdown.selectionStart : markdown.value.length;
+            uploading++;
+            el('addMedia').disabled = true;
+            el('uploadStatus').textContent = 'Uploading ' + file.name + '...';
+            try {
+                var saved = await adminUpload(file);
+                var caption = file.name.replace(/\.[^.]+$/, '').replace(/[[\]]/g, '');
+                var before = at > 0 && markdown.value[at - 1] !== '\n' ? '\n\n' : '';
+                markdown.setRangeText(before + '![' + caption + '](' + saved.url + ')\n\n', at, at, 'end');
+                dirty = true;
+                el('uploadStatus').textContent = 'Added ' + file.name + '.';
+            } catch (e) {
+                el('uploadStatus').textContent = '';
+                failed(e);
+            } finally {
+                uploading--;
+                el('addMedia').disabled = uploading > 0;
+            }
+        }
+    }
+
+    el('newPost').addEventListener('click', function () { edit(null); });
+    el('cancel').addEventListener('click', leaveEditor);
+    el('preview').addEventListener('click', preview);
+    el('editForm').addEventListener('submit', save);
+    el('older').addEventListener('click', function (ev) {
+        ev.preventDefault();
+        load(true);
+    });
+    el('addMedia').addEventListener('click', function () { el('mediaFile').click(); });
+    el('mediaFile').addEventListener('change', function () {
+        var files = Array.prototype.slice.call(this.files);
+        this.value = '';
+        upload(files);
+    });
+    markdown.addEventListener('paste', function (ev) {
+        var files = ev.clipboardData ? Array.prototype.slice.call(ev.clipboardData.files) : [];
+        if (files.length) {
+            ev.preventDefault();
+            upload(files);
+        }
+    });
+    markdown.addEventListener('dragover', function (ev) {
+        if (ev.dataTransfer && Array.prototype.indexOf.call(ev.dataTransfer.types, 'Files') >= 0) ev.preventDefault();
+    });
+    markdown.addEventListener('drop', function (ev) {
+        var files = ev.dataTransfer ? Array.prototype.slice.call(ev.dataTransfer.files) : [];
+        if (files.length) {
+            ev.preventDefault();
+            upload(files);
+        }
+    });
+    [title, category, markdown].forEach(function (input) {
+        input.addEventListener('input', function () { dirty = true; });
+    });
+    window.addEventListener('beforeunload', function (ev) {
+        if (!dirty) return;
+        ev.preventDefault();
+        ev.returnValue = '';
+    });
+    el('logout').addEventListener('click', async function (ev) {
+        ev.preventDefault();
+        if (dirty && !confirm('Log out without saving this post?')) return;
+        dirty = false;
+        try {
+            await adminApi('POST', '/auth/logout', {});
+        } catch (e) { /* signed out either way */ }
+        location.replace('/admin');
+    });
+
+    adminLoadSession().then(function (session) {
+        if (session.stage !== 'signed_in') {
+            location.replace('/admin');
+            return;
+        }
+        el('who').textContent = session.name + ' (' + session.role + ')';
+        if (session.role !== 'admin' && session.role !== 'maintainer') {
+            el('posts').textContent = '';
+            el('posts').appendChild(emptyRow('Only admins and maintainers can post to the dev log.'));
+            return;
+        }
+        load(false);
+    }, failed);
+})();
+{% endraw %}
+</script>
+{% endcall %}
