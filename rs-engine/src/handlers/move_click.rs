@@ -178,6 +178,14 @@ fn handle(
 
     active.player.move_clicked = true;
 
+    // The tile clicked, which a timer can read with `last_coord` after a script moved the player
+    // and dropped the route (the starting-area border carries the walk on to it).
+    #[cfg(since_530)]
+    if !op {
+        let (dest_x, dest_z) = unpack_coord(path[path.len() - 1]);
+        active.player.last_coord = Some(CoordGrid::new(dest_x, y, dest_z));
+    }
+
     if engine().client_pathfinder {
         let path: Vec<u32> = path
             .into_iter()

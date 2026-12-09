@@ -646,6 +646,8 @@ model=1,model_14356
 name=Gate
 cursor1=1,cursor_open
 desc=It's locked.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=mcgrubor_gate
 
 // 53
 [mcgruborgater]
@@ -656,6 +658,8 @@ model=1,model_14356
 name=Gate
 cursor1=1,cursor_open
 desc=It's locked.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=mcgrubor_gate
 
 // 54
 [tunnelstairs]
@@ -765,6 +769,8 @@ model=0,model_1697
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 59
 [jewellersdoor]
@@ -2227,6 +2233,8 @@ model=1,model_25029
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+// 289's (quest_sheepherder.loc)
+category=sheepherder_gate
 
 // 167
 [plaguesheep_gater]
@@ -2249,6 +2257,8 @@ model=1,model_25030
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+// 289's (quest_sheepherder.loc)
+category=sheepherder_gate
 
 // 168
 [vampire_slayer_qip_basement_rug]
@@ -20981,6 +20991,8 @@ model=0,model_1561
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2014
 [baxtorian_chalice_waterfall_quest]
@@ -33595,6 +33607,8 @@ model=0,model_1638
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2990
 [red_worm_junction]
@@ -33610,6 +33624,8 @@ model=0,model_1631
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2991
 [red_worm_diag1]
@@ -33625,6 +33641,8 @@ model=0,model_1664
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2992
 [red_worm_diag3]
@@ -33640,6 +33658,8 @@ model=0,model_1587
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2993
 [red_worm_diagfiller]
@@ -33653,6 +33673,8 @@ model=0,model_1585
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2994
 [red_worm_end_diag]
@@ -33668,6 +33690,8 @@ model=0,model_1708
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2995
 [chestlocked]
@@ -377070,6 +377094,9 @@ name=Large door
 occlude=yes
 unknown170=960
 desc=A sturdy wooden door.
+// large_door_33060 open (the Wizards' Tower basement's doors).
+category=door_opened
+param=next_loc_stage,large_door_33060
 
 // 31829
 [di2_cave_door_metal_open]
@@ -394671,6 +394698,11 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=960
 desc=A sturdy wooden door.
+// The Wizards' Tower basement's three doors (l48_149). Cache 786's large_door_31828 is this door
+// open: the same model (616), recolours, name and examine, with op1 Close. 2011 wiki, Rune
+// Mysteries rev 550888: Sedridor, behind the 3108,9570 door, is to be found in the basement.
+category=door_closed
+param=next_loc_stage,large_door_31828
 
 // 33061
 [mirror_33061]
