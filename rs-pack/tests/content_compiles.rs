@@ -64,23 +64,26 @@ fn component_scripts_resolve_to_themselves(
     pack: &Path,
     failures: &mut Vec<String>,
 ) {
-    use rs_pack::cache::script::ScriptProvider;
-    let scripts = ScriptProvider::from_bytes(dat, idx).with_component_keys(pack);
-    for (&key, entries) in &scripts.components {
-        for &(com, id) in entries {
-            let ran = scripts
-                .get_by_trigger(key & 0xff, Some(com), None)
-                .map(|s| s.id);
-            if ran != Some(id) {
-                let name = |id: i32| scripts.get_by_id(id).map(|s| s.info.name.to_string());
-                failures.push(format!(
-                    "{rev}: a click on {}:{} runs {:?}, not {:?}",
-                    com >> 16,
-                    com & 0xffff,
-                    ran.and_then(name),
-                    name(id)
-                ));
-            }
+    let scripts = match rs_pack::load_scripts(dat, idx, pack) {
+        Ok(scripts) => scripts,
+        Err(e) => {
+            failures.push(format!("{rev}: {e}"));
+            return;
+        }
+    };
+    for (&(trigger, com), &id) in &scripts.components {
+        let ran = scripts
+            .get_by_trigger(trigger, Some(com), None)
+            .map(|s| s.id);
+        if ran != Some(id) {
+            let name = |id: i32| scripts.get_by_id(id).map(|s| s.info.name.to_string());
+            failures.push(format!(
+                "{rev}: a click on {}:{} runs {:?}, not {:?}",
+                com >> 16,
+                com & 0xffff,
+                ran.and_then(name),
+                name(id)
+            ));
         }
     }
 }
