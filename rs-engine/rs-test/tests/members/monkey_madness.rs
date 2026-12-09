@@ -1349,6 +1349,9 @@ fn the_fall_under_the_crate_hits_up_to_300() {
         // Agility 1: the climb down fails about two times in five (stat_random 150-300).
         engine.harness_player_mut(client.pid).unwrap().stats.levels[16] = 1;
         let crate_loc = id(engine, "loc", "mm_crate_over_hole");
+        // Ape Atoll's hunters would swing at the player while it climbs, and `hits_taken` counts
+        // their blocks before the fall's hit.
+        rs_test::world::calm(engine, 2769, 2766, 16);
         let mut fell = None;
         let mut last = Conversation::default();
         for _ in 0..30 {
