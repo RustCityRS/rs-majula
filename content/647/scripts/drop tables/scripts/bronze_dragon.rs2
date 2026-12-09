@@ -100,7 +100,10 @@ if (npc_findhero = ^true) {
 
     if ($dropint < 56)
     {
-        obj_add(npc_coord, bolts, calc(random(12) + 1), ^lootdrop_duration);
+        // 2011's: RuneScape Wiki, Bronze dragon, revs 4247346 (6 May 2011) and 4287846
+        // (17 May 2011): Mithril bolts, Uncommon, quantity "2-6, 8, 10, 11, 13, 16". 289's
+        // [bolts] (obj 3810) is a dummyitem projectile model, not an inventory item.
+        obj_add(npc_coord, xbows_crossbow_bolts_mithril, ~bronze_dragon_mithril_bolts, ^lootdrop_duration);
         return();
     }
 
@@ -158,3 +161,20 @@ if (npc_findhero = ^true) {
         return();
     }
 }
+
+// The quantities the 2011 wiki lists for a bronze dragon's mithril bolts (revs 4247346, 6 May
+// 2011, and 4287846, 17 May 2011): 2-6, 8, 10, 11, 13 or 16. No source gives their weights:
+// an even share each here.
+[proc,bronze_dragon_mithril_bolts]()(int)
+switch_int (random(10)) {
+    case 0 : return(2);
+    case 1 : return(3);
+    case 2 : return(4);
+    case 3 : return(5);
+    case 4 : return(6);
+    case 5 : return(8);
+    case 6 : return(10);
+    case 7 : return(11);
+    case 8 : return(13);
+}
+return(16);

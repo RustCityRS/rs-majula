@@ -158,6 +158,11 @@ if (inv_total(inv, shears) < 1) {
 }
 @the_thing_gets_away;
 
+// Its Talk-to (cache 786 op3). No 2011 source has the line: void-634's
+// (Sheep.kt), unconfirmed.
+[opnpc3,sheep_shearer_the_thing]
+~chatplayer("<p,neutral>That's a sheep...I think. I can't talk to sheep.");
+
 [opnpcu,sheep_shearer_the_thing]
 if(last_useitem ! shears) {
     ~displaymessage(^dm_default);
