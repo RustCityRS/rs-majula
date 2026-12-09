@@ -69,6 +69,7 @@ mod script_error;
 mod session;
 mod snapshot;
 mod staff;
+pub mod stockbook;
 mod stockmarket;
 mod world;
 
@@ -105,9 +106,9 @@ pub use name::{NameError, PlayerName, validate_name};
 pub use news::{NewsAdminPost, NewsCategory, NewsPost, NewsSummary};
 pub use password::{
     MAX_PASSWORD_CHARS, MIN_PASSWORD_CHARS, PasswordError, Passwords, check_new_password,
-    is_password_char, is_typeable_password,
+    funorb_form, funorb_form_text, is_password_char, is_typeable_password,
 };
-pub use player::{Credentials, NewPlayer, Sanctions, millis};
+pub use player::{Credentials, FunorbAccount, NewPlayer, Sanctions, millis};
 pub use recovery::{CODE_ALPHABET, RESET_LOCKED, ResetCode, code_from_bits};
 pub use recovery_questions::{
     PENDING_DAYS, QUESTIONS, RecoveryQuestionsSet, RecoveryQuestionsState,
@@ -132,7 +133,10 @@ pub use staff::{
     PlayerRecord, ReportRecord, SanctionRecord, TIMELINE_KINDS, TimelineCursor, TimelineRow,
     WealthRecord,
 };
-pub use stockmarket::StockmarketSlot;
+pub use stockbook::StockmarketOp;
+pub use stockmarket::{
+    STOCKMARKET_CHANNEL, StockmarketListener, StockmarketSlot, StockmarketState,
+};
 pub use world::WorldStatus;
 
 use sqlx::PgConnection;

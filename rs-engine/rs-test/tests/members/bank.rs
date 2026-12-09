@@ -1460,6 +1460,54 @@ fn wrong_pins_lock_the_keypad_for_10_seconds_after_2() {
     });
 }
 
+/// The keypad's number pad mounts as type 3, not the keypad's own type 0, and
+/// after the keypad. The 647 client empties the menu when it reaches a type-0
+/// sub, after the layer under it (bankpin_main:numberbuttons) has added its
+/// children's options, so with type 0 the fourth digit's pause buttons
+/// (bankpin_main:com_6..15) offer nothing and the client never sends that
+/// click. Type 3 also closes with the keypad, and with a keypad that mounts
+/// over itself (confirming a PIN), so the pad goes out after the keypad.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn the_number_pad_lets_the_fourth_digit_be_clicked() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_the_bank(engine, "pinpad");
+        with_pin(engine, &client, 1357);
+        let packets = booth_again(engine, &mut client);
+        assert!(is_open(engine, &client, KEYPAD));
+        let numbers = com("bankpin_numbers:com_4") as u32 >> 16;
+        let mounts = server::sub_kinds(&packets);
+        let pad = mounts.iter().find(|(sub, _, _)| u32::from(*sub) == numbers);
+        // After the keypad: the client closes a modal's type-3 subs when it
+        // mounts the modal over itself, as the confirming keypad does.
+        assert!(
+            mounts.iter().position(|&(sub, _, _)| sub == KEYPAD)
+                < mounts
+                    .iter()
+                    .position(|&(sub, _, _)| u32::from(sub) == numbers),
+            "the pad mounts after the keypad, in {mounts:?}"
+        );
+        assert_eq!(
+            pad.map(|&(_, parent, kind)| (parent, kind)),
+            Some((com("bankpin_main:numberbuttons"), 3)),
+            "the number pad, in {mounts:?}"
+        );
+        assert!(
+            mounts
+                .iter()
+                .any(|&(sub, _, kind)| sub == KEYPAD && kind == 0),
+            "the keypad itself is a modal"
+        );
+        type_pin(engine, &mut client, "1357");
+        assert!(is_open(engine, &client, BANK));
+        assert!(
+            !is_open(engine, &client, numbers as u16),
+            "the pad closed with the keypad"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
 #[cfg(since_647)]
 #[test]
 fn i_dont_know_it_deletes_the_pin_after_the_recovery_delay() {
