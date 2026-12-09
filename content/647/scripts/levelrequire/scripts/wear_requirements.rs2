@@ -1,0 +1,205 @@
+// 2011's wear requirements are cache 786's own. An obj's params 749/750,
+// 751/752, 753/754, 755/756, 757/758 and 759/760 are up to six (stat, level)
+// pairs, read in order until a stat is null, and bit i of param_823 makes
+// pair i check the stat's current level instead of its base (clientscript
+// 929, obj_wear_skill_requirements, which the 2011 client runs to mark what
+// its player can't wear). 289 checks a list of 345 objs by name
+// (levelrequire/scripts/tier*.rs2), so 2011's other weapons and armour, the
+// abyssal whip's Attack 70 among them, could be worn at any level. 289's
+// triggers still answer first for their own objs; ~equip checks every obj
+// against the cache's pairs.
+//
+// No dated 2011 source for the refusal's text was found. It keeps 289's two
+// lines (levelrequire.rs2), naming each of the obj's requirements. Leads, not
+// used: the 2011 wiki's "Black spear" (rev 522107) quotes "You need a Ranged
+// level of 10."; void-634 (Level.kt) has "You need to have an Attack level of
+// 70."
+[proc,obj_wear_skill_requirements_met](obj $obj)(boolean)
+def_stat $stat1 = oc_param($obj, param_749);
+if ($stat1 = null) {
+    return(true);
+}
+def_int $bits = oc_param($obj, param_823);
+def_stat $stat2 = oc_param($obj, param_751);
+def_stat $stat3 = oc_param($obj, param_753);
+def_stat $stat4 = oc_param($obj, param_755);
+def_stat $stat5 = oc_param($obj, param_757);
+def_stat $stat6 = oc_param($obj, param_759);
+// The client stops at the first pair without a stat.
+def_int $count = 1;
+if ($stat2 ! null) {
+    $count = 2;
+    if ($stat3 ! null) {
+        $count = 3;
+        if ($stat4 ! null) {
+            $count = 4;
+            if ($stat5 ! null) {
+                $count = 5;
+                if ($stat6 ! null) {
+                    $count = 6;
+                }
+            }
+        }
+    }
+}
+if (~wear_requirement_met($stat1, oc_param($obj, param_750), testbit($bits, 0)) = true
+    & ($count < 2 | ~wear_requirement_met($stat2, oc_param($obj, param_752), testbit($bits, 1)) = true)
+    & ($count < 3 | ~wear_requirement_met($stat3, oc_param($obj, param_754), testbit($bits, 2)) = true)
+    & ($count < 4 | ~wear_requirement_met($stat4, oc_param($obj, param_756), testbit($bits, 3)) = true)
+    & ($count < 5 | ~wear_requirement_met($stat5, oc_param($obj, param_758), testbit($bits, 4)) = true)
+    & ($count < 6 | ~wear_requirement_met($stat6, oc_param($obj, param_760), testbit($bits, 5)) = true)) {
+    return(true);
+}
+def_string $needs = ~wear_requirement_text($stat1, oc_param($obj, param_750));
+if ($count >= 2) {
+    $needs = ~wear_requirement_join($needs, ~wear_requirement_text($stat2, oc_param($obj, param_752)), 2, $count);
+}
+if ($count >= 3) {
+    $needs = ~wear_requirement_join($needs, ~wear_requirement_text($stat3, oc_param($obj, param_754)), 3, $count);
+}
+if ($count >= 4) {
+    $needs = ~wear_requirement_join($needs, ~wear_requirement_text($stat4, oc_param($obj, param_756)), 4, $count);
+}
+if ($count >= 5) {
+    $needs = ~wear_requirement_join($needs, ~wear_requirement_text($stat5, oc_param($obj, param_758)), 5, $count);
+}
+if ($count >= 6) {
+    $needs = ~wear_requirement_join($needs, ~wear_requirement_text($stat6, oc_param($obj, param_760)), 6, $count);
+}
+mes("You are not a high enough level to use this item.");
+mes("You need to have <$needs>.");
+return(false);
+
+[proc,wear_requirement_met](stat $stat, int $level, boolean $current)(boolean)
+if ($current = true) {
+    if (stat($stat) < $level) {
+        return(false);
+    }
+    return(true);
+}
+if (stat_base($stat) < $level) {
+    return(false);
+}
+return(true);
+
+// "an Attack level of 70", "a Defence level of 40".
+[proc,wear_requirement_text](stat $stat, int $level)(string)
+def_string $article = "a";
+if ($stat = attack | $stat = agility) {
+    $article = "an";
+}
+return("<$article> <~stat_name($stat)> level of <tostring($level)>");
+
+// "A and B" for the last requirement, "A, B" before it.
+[proc,wear_requirement_join](string $needs, string $next, int $index, int $count)(string)
+if ($index = $count) {
+    return("<$needs> and <$next>");
+}
+return("<$needs>, <$next>");
+
+// 2011's quest wear requirements: params 743 to 748 are up to six quest-list
+// ids, read in order until one is -1, each needing that quest complete
+// (clientscript 930, obj_wear_quest_requirements, with the quest list's own
+// ~ql4_getquestcomplete, now shared with the server in ql4/global). The
+// quest's name is its quest-list struct's param_845 (enum_2252). The
+// dragon scimitar needs Monkey Madness (73) and the White Knights' weapons
+// Wanted! (115), which 289 doesn't check. 289's own quest triggers
+// (levelrequire.rs2) still answer first for their objs.
+// No 2011 source for the refusal's text was found: it keeps 289's form
+// ("You have not earned the right to wear this yet.").
+[proc,obj_wear_quest_requirements_met](obj $obj)(boolean)
+def_int $quest = oc_param($obj, param_743);
+if ($quest = -1) {
+    return(true);
+}
+if (~wear_quest_met($quest) = false) {
+    return(false);
+}
+$quest = oc_param($obj, param_744);
+if ($quest = -1) {
+    return(true);
+}
+if (~wear_quest_met($quest) = false) {
+    return(false);
+}
+$quest = oc_param($obj, param_745);
+if ($quest = -1) {
+    return(true);
+}
+if (~wear_quest_met($quest) = false) {
+    return(false);
+}
+$quest = oc_param($obj, param_746);
+if ($quest = -1) {
+    return(true);
+}
+if (~wear_quest_met($quest) = false) {
+    return(false);
+}
+$quest = oc_param($obj, param_747);
+if ($quest = -1) {
+    return(true);
+}
+if (~wear_quest_met($quest) = false) {
+    return(false);
+}
+$quest = oc_param($obj, param_748);
+if ($quest = -1) {
+    return(true);
+}
+return(~wear_quest_met($quest));
+
+// A quest not complete says so and fails.
+[proc,wear_quest_met](int $quest)(boolean)
+if (~ql4_getquestcomplete($quest) = true) {
+    return(true);
+}
+mes("You have not earned the right to wear this yet.");
+mes("You need to complete <struct_param(enum(int, struct, enum_2252, $quest), param_845)> first.");
+return(false);
+
+// 2011's special wear requirements: param_741 picks one of seven checks on a
+// var, as clientscript 933 (obj_wear_special_requirements) reads them: 1 the
+// Recipe for Disaster subquests done (%hundred_subquest_tally at least
+// param_742), 2 Barbarian hasta smithing learnt (%brut_smith_hasta at least
+// 2), 3 %dsd_quest at least 10, 4 %myreque_2_quest at least 280, 5
+// %hundred_main_quest_var at least 4, 6 %slice_quest at least 8, 7
+// %elem_4_main at least 7.
+// No 2011 source for a refusal's text was found: it says only the first of
+// 289's lines.
+[proc,obj_wear_special_requirements_met](obj $obj)(boolean)
+def_boolean $met = true;
+switch_int (oc_param($obj, param_741)) {
+    case 1 :
+        if (%hundred_subquest_tally < oc_param($obj, param_742)) {
+            $met = false;
+        }
+    case 2 :
+        if (%brut_smith_hasta < 2) {
+            $met = false;
+        }
+    case 3 :
+        if (%dsd_quest < 10) {
+            $met = false;
+        }
+    case 4 :
+        if (%myreque_2_quest < 280) {
+            $met = false;
+        }
+    case 5 :
+        if (%hundred_main_quest_var < 4) {
+            $met = false;
+        }
+    case 6 :
+        if (%slice_quest < 8) {
+            $met = false;
+        }
+    case 7 :
+        if (%elem_4_main < 7) {
+            $met = false;
+        }
+}
+if ($met = false) {
+    mes("You have not earned the right to wear this yet.");
+}
+return($met);
