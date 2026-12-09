@@ -180,8 +180,9 @@ const KANDARIN_DUNGEONS: [(&str, u32, u16, u8, u16); 14] = [
 
 /// Spawns per map square: (mx, mz, spawns). The zeros are 289's squares left out: 37_147 (no
 /// map square at 647), 34_49 (Regicide's barrels), 37_151 and 38_150 (Underground Pass items),
-/// 40_150 (Clock Tower's cogs and rat poison, Monk's Friend's blanket), 41_154 (Temple of Ikov's
-/// staff and key) and 42_153 (cache 786 blocks every tile).
+/// 40_150 (Clock Tower's cogs and rat poison), 41_154 (Temple of Ikov's staff and key) and
+/// 42_153 (cache 786 blocks every tile). 40_150's one spawn is Monk's Friend's childs_blanket
+/// (#151: 289's spawn, on cache 786's table, 2011-04-30 wiki).
 const KANDARIN_DUNGEONS_SQUARES: [(u16, u16, usize); 21] = [
     (34, 49, 0),
     (34, 50, 1),
@@ -197,7 +198,7 @@ const KANDARIN_DUNGEONS_SQUARES: [(u16, u16, usize); 21] = [
     (40, 147, 14),
     (40, 148, 2),
     (40, 149, 1),
-    (40, 150, 0),
+    (40, 150, 1),
     (40, 151, 1),
     (40, 152, 9),
     (41, 152, 2),
