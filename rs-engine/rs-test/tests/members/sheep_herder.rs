@@ -143,10 +143,11 @@ fn talk(
     talk
 }
 
-/// Prod (`OPNPC1`) on a sheep, and what it shows.
+/// Prod (`OPNPC1`) on a sheep, and what it shows. The sheep wanders while the player is
+/// placed beside it, so the player may have a few squares to walk first.
 fn prod(engine: &mut Engine, client: &mut HarnessClient, nid: u16) -> Conversation {
     talk_to(client, nid);
-    converse(engine, client, &[], 6)
+    converse(engine, client, &[], 20)
 }
 
 /// Take (`OPOBJ3`) on a ground obj.
