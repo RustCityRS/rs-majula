@@ -8,6 +8,8 @@ p_delay(3);
 %death = ^false;
 
 [queue,player_death]
+// Retribution goes off as the player dies (skill_prayer/prayer_effects.rs2).
+~prayer_retribution;
 // 289 first hands a death in a duel to the arena (@player_death_duel, from
 // duel_arena_finish.rs2), which comes with the duel arena's port: until then
 // nothing sets %duel2accept.
