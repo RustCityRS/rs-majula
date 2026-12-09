@@ -105,6 +105,12 @@ impl ScriptInterface for ActivePlayer {
 
     #[cfg(since_530)]
     fn if_opensub(&mut self, sub_id: u16, parent_hash: i32) {
+        #[cfg(all(since_647, before_742))]
+        if self.player.modal_pending(parent_hash) {
+            self.player.pending_subs.retain(|&(_, p)| p != parent_hash);
+            self.player.pending_subs.push((sub_id, parent_hash));
+            return;
+        }
         let kind = self.player.sub_kind(parent_hash);
         self.if_open_sub(sub_id, parent_hash, kind);
     }
@@ -1205,8 +1211,7 @@ impl ScriptPlayer for ActivePlayer {
         count: i32,
         price: i32,
     ) -> bool {
-        let seq = engine().date_millis();
-        self.stockmarket_place_offer(slot, sell, obj.g2(), count, price, seq)
+        self.stockmarket_place_offer(slot, sell, obj.g2(), count, price)
     }
 
     #[cfg(all(since_647, before_742))]

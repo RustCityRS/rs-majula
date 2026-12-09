@@ -1181,6 +1181,22 @@ fn is_open(engine: &Engine, client: &HarnessClient, iface: u16) -> bool {
         .is_interface_open(iface)
 }
 
+/// The npc standing on `x`,`z` (level 0): a teller behind a booth.
+#[cfg(since_742)]
+fn teller_at(engine: &Engine, x: u16, z: u16) -> u16 {
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| {
+            let c = n.npc.pathing.coord;
+            c.x() == x && c.z() == z && c.y() == 0
+        })
+        .map(|n| n.npc.uid.nid())
+        .unwrap_or_else(|| panic!("an npc stands on {x},{z}"))
+}
+
 /// Clicks the keypad's buttons for `pin`, as 2011's client sends them.
 #[cfg(since_647)]
 fn type_pin(engine: &mut Engine, client: &mut HarnessClient, pin: &str) -> Vec<(u16, Vec<u8>)> {
@@ -1444,6 +1460,54 @@ fn wrong_pins_lock_the_keypad_for_10_seconds_after_2() {
     });
 }
 
+/// The keypad's number pad mounts as type 3, not the keypad's own type 0, and
+/// after the keypad. The 647 client empties the menu when it reaches a type-0
+/// sub, after the layer under it (bankpin_main:numberbuttons) has added its
+/// children's options, so with type 0 the fourth digit's pause buttons
+/// (bankpin_main:com_6..15) offer nothing and the client never sends that
+/// click. Type 3 also closes with the keypad, and with a keypad that mounts
+/// over itself (confirming a PIN), so the pad goes out after the keypad.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn the_number_pad_lets_the_fourth_digit_be_clicked() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_the_bank(engine, "pinpad");
+        with_pin(engine, &client, 1357);
+        let packets = booth_again(engine, &mut client);
+        assert!(is_open(engine, &client, KEYPAD));
+        let numbers = com("bankpin_numbers:com_4") as u32 >> 16;
+        let mounts = server::sub_kinds(&packets);
+        let pad = mounts.iter().find(|(sub, _, _)| u32::from(*sub) == numbers);
+        // After the keypad: the client closes a modal's type-3 subs when it
+        // mounts the modal over itself, as the confirming keypad does.
+        assert!(
+            mounts.iter().position(|&(sub, _, _)| sub == KEYPAD)
+                < mounts
+                    .iter()
+                    .position(|&(sub, _, _)| u32::from(sub) == numbers),
+            "the pad mounts after the keypad, in {mounts:?}"
+        );
+        assert_eq!(
+            pad.map(|&(_, parent, kind)| (parent, kind)),
+            Some((com("bankpin_main:numberbuttons"), 3)),
+            "the number pad, in {mounts:?}"
+        );
+        assert!(
+            mounts
+                .iter()
+                .any(|&(sub, _, kind)| sub == KEYPAD && kind == 0),
+            "the keypad itself is a modal"
+        );
+        type_pin(engine, &mut client, "1357");
+        assert!(is_open(engine, &client, BANK));
+        assert!(
+            !is_open(engine, &client, numbers as u16),
+            "the pad closed with the keypad"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
 #[cfg(since_647)]
 #[test]
 fn i_dont_know_it_deletes_the_pin_after_the_recovery_delay() {
@@ -1495,8 +1559,7 @@ fn i_dont_know_it_deletes_the_pin_after_the_recovery_delay() {
     });
 }
 
-// 742's Varrock west booth is not 647's loc 782, as with the other booth tests here.
-#[cfg(all(since_647, before_742))]
+#[cfg(since_647)]
 #[test]
 fn the_settings_cancel_change_and_delete_a_pin_and_set_the_recovery_delay() {
     runner::on_loaded_engine(|engine| {
@@ -1538,7 +1601,12 @@ fn the_settings_cancel_change_and_delete_a_pin_and_set_the_recovery_delay() {
         engine.harness_close_modal(client.pid);
         engine.harness_telejump(client.pid, 3182, 0, 3436);
         ticks(engine, &mut client, 3);
+        #[cfg(before_742)]
         client.op_loc(1, 3181, 3436, TypeId::from_int(782));
+        // 742's booth does not find the teller behind it (see
+        // a_varrock_booth_s_use_talks_to_the_teller_behind_it): talk to him.
+        #[cfg(since_742)]
+        client.op_npc(1, teller_at(engine, 3180, 3436));
         let talk = rs_test::talk::converse(
             engine,
             &mut client,

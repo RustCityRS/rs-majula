@@ -442,6 +442,11 @@ pub struct ActivePlayer {
     /// Rev-647: the slots changed since the last save.
     #[cfg(all(since_647, before_742))]
     pub(crate) stockmarket_save: bool,
+    /// Rev-647: the book's copy of the slots, and the player's steps it has
+    /// not applied ([`crate::stockmarket::StockBook`]); `stockmarket` is
+    /// what they show.
+    #[cfg(all(since_647, before_742))]
+    pub stockmarket_book: crate::stockmarket::StockBook,
     /// Rev-647: the tick a script last opened the count dialog itself, with
     /// its own prompt (`runclientscript(meslayer_mode7(...))`). A
     /// `p_countdialog` that tick only waits for the number, as
@@ -602,6 +607,8 @@ impl ActivePlayer {
             stockmarket: Default::default(),
             #[cfg(all(since_647, before_742))]
             stockmarket_save: false,
+            #[cfg(all(since_647, before_742))]
+            stockmarket_book: Default::default(),
             #[cfg(since_647)]
             count_prompt_tick: None,
             #[cfg(all(since_530, before_647))]
@@ -872,6 +879,16 @@ impl ActivePlayer {
                 }
             }
             self.player.refresh_modal = false;
+        }
+
+        // Subs a script mounted inside a modal go out after the modal.
+        #[cfg(all(since_647, before_742))]
+        for (sub, parent) in take(&mut self.player.pending_subs) {
+            let iface = (parent as u32 >> 16) as u16;
+            if self.player.modal_main == Some(iface) || self.player.modal_chat == Some(iface) {
+                let kind = self.player.sub_kind(parent);
+                self.if_open_sub(sub, parent, kind);
+            }
         }
 
         // A full-screen toplevel lasts as long as its interface: once the
@@ -2489,6 +2506,8 @@ impl ActivePlayer {
     /// component hash.
     #[cfg(since_530)]
     pub fn if_close_sub(&mut self, com: i32) {
+        #[cfg(all(since_647, before_742))]
+        self.player.pending_subs.retain(|&(_, p)| p != com);
         self.player.subs.closed(com);
         self.write(IfClosesub {
             com,
