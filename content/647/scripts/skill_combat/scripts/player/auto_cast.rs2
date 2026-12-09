@@ -1,20 +1,135 @@
 // 289 picks the autocast spell from its staff tab (combat_staff_2:auto_choose)
 // through the staff_spells interface, and names it on the tab. 2011 has
-// neither: a combat spell's "Autocast" op in the spellbook sets it (op1 on
-// interface 192's spells in the cache; void-634 Autocast.kt, varp 108),
-// which comes with the spellbook's port. 289's handlers
-// (@open_autocast_interface, @set_autocast_spell, cancelspell) go with it;
-// the state combat reads stays.
+// neither: a combat spell's "Autocast" op in the spellbook sets it, with or
+// without a staff.
+// 2011's: wiki Autocast (revid 520136, 2011-04-17): "To set a spell to
+// autocast, simply select the "Autocast" option from the spell icon in your
+// spellbook"; Update:Changes to Autocasting Spells (revid 596515, 2 September
+// 2009): "Autocasting no longer requires a magic staff."
+// Cache 786: op1=Autocast on interface 192's combat spells. Varp 108
+// (lastcastspell) holds the spell: varbit autocast_set (bit 0) says autocast
+// is on, varbit autocast_spell (bits 1-31) names it by enum_729's key (the
+// spell's component). The spellbook layer's onvartransmit on lastcastspell
+// (script 1120, autocast_highlight_spell) frames that component.
+
+// enum_729's keys for the standard spells 647 can cast (magic:com_56, 18, has
+// no spell in the content yet; the surges, 23-26, and magic:sb49, 71, neither).
+[if_button,magic:sb0] @magic_autocast(1, ^wind_strike);
+[if_button,magic:sb2] @magic_autocast(2, ^water_strike);
+[if_button,magic:sb4] @magic_autocast(3, ^earth_strike);
+[if_button,magic:sb6] @magic_autocast(4, ^fire_strike);
+[if_button,magic:sb8] @magic_autocast(5, ^wind_bolt);
+[if_button,magic:sb11] @magic_autocast(6, ^water_bolt);
+[if_button,magic:sb14] @magic_autocast(7, ^earth_bolt);
+[if_button,magic:sb17] @magic_autocast(8, ^fire_bolt);
+[if_button,magic:sb20] @magic_autocast(9, ^wind_blast);
+[if_button,magic:sb23] @magic_autocast(10, ^water_blast);
+[if_button,magic:sb27] @magic_autocast(11, ^earth_blast);
+[if_button,magic:sb32] @magic_autocast(12, ^fire_blast);
+[if_button,magic:sb34] @magic_autocast(13, ^wind_wave);
+[if_button,magic:sb36] @magic_autocast(14, ^water_wave);
+[if_button,magic:sb40] @magic_autocast(15, ^earth_wave);
+[if_button,magic:sb42] @magic_autocast(16, ^fire_wave);
+[if_button,magic:sb19] @magic_autocast(17, ^crumble_undead);
+[if_button,magic:com_67] @magic_autocast(19, ^claws_of_guthix);
+[if_button,magic:com_66] @magic_autocast(20, ^saradomin_strike);
+[if_button,magic:com_68] @magic_autocast(21, ^flames_of_zamorak);
+[if_button,magic:sb25] @magic_autocast(22, ^iban_blast);
+
+// 2011's spell for each enum_729 key above, as 289's spell constants.
+[proc,autocast_spell_constant](int $key)(int)
+switch_int ($key) {
+    case 1 : return(^wind_strike);
+    case 2 : return(^water_strike);
+    case 3 : return(^earth_strike);
+    case 4 : return(^fire_strike);
+    case 5 : return(^wind_bolt);
+    case 6 : return(^water_bolt);
+    case 7 : return(^earth_bolt);
+    case 8 : return(^fire_bolt);
+    case 9 : return(^wind_blast);
+    case 10 : return(^water_blast);
+    case 11 : return(^earth_blast);
+    case 12 : return(^fire_blast);
+    case 13 : return(^wind_wave);
+    case 14 : return(^water_wave);
+    case 15 : return(^earth_wave);
+    case 16 : return(^fire_wave);
+    case 17 : return(^crumble_undead);
+    case 19 : return(^claws_of_guthix);
+    case 20 : return(^saradomin_strike);
+    case 21 : return(^flames_of_zamorak);
+    case 22 : return(^iban_blast);
+}
+return(null);
+
+// Choosing the spell that is already set turns autocast off.
+// Void's, unconfirmed (void-634 Autocast.kt toggle): no 2011 source says what
+// a second Autocast on the same spell does.
+// 289's set_autocast_spell checks the spell's level, runes and worn item
+// before setting it, with its messages; no 2011 source found: kept as 289.
+[label,magic_autocast](int $key, int $spell)
+if_close;
+if (p_finduid(uid) = false) {
+    // 289 sets autocast only with protected access; resync the spellbook
+    %lastcastspell = %lastcastspell;
+    return;
+}
+p_clearpendingaction;
+if (%autocast_set = 1 & %autocast_spell = $key) {
+    ~player_autocast_reset;
+    return;
+}
+if (~check_spell_requirements(~get_spell_data($spell)) = false) {
+    return;
+}
+%autocast_spell = $key;
+%autocast_set = 1;
+
+// The Defensive Casting toggle (magic:com_2, op1 "Defensive Casting" in cache
+// 786) sets varbit autocast_defmode (bit 8 of alternate_spells, varp 439),
+// which script 1128 draws on the button.
+// 2011's: Update:Changes to Autocasting Spells (revid 596515): "You can still
+// choose whether to receive Defence XP or not when autocasting spells via the
+// new toggle button in the bottom-left corner of your spellbook" and "You can
+// now also receive Defence XP for single-casting spells that deal damage, if
+// you have this option toggled on."
+[if_button,magic:com_2]
+if (p_finduid(uid) = false) {
+    %autocast_defmode = %autocast_defmode;
+    return;
+}
+if (%autocast_defmode = 1) {
+    %autocast_defmode = 0;
+} else {
+    %autocast_defmode = 1;
+}
+
 [proc,player_autocast_enabled]()(boolean)
-if (testbit(%lastcastspell, 0) = ^true & %lastcastspell = 3 & %varplayer_59 > 0) {
+if (%autocast_set = 1 & ~autocast_spell_constant(%autocast_spell) ! null) {
     return(true);
 }
 return(false);
 
+// The spell autocast casts, as 289's spell constant, or null.
+[proc,player_autocast_spell]()(int)
+if (%autocast_set = 1) {
+    return(~autocast_spell_constant(%autocast_spell));
+}
+return(null);
+
 [proc,player_autocast_reset]
 %lastcastspell = 0;
-%varplayer_59 = null;
 
 [proc,.player_autocast_reset]
 .%lastcastspell = 0;
-.%varplayer_59 = null;
+
+// The style a damaging spell trains: Magic, or Magic and Defence with
+// Defensive Casting on (see magic:com_2 above). 289 reads its melee
+// defensive style (%damagestyle) for this.
+[proc,player_magic_damagestyle]()(int)
+if (%autocast_defmode = 1) {
+    return(^style_magic_defensive);
+}
+return(^style_magic_normal);
+
