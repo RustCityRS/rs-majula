@@ -9,7 +9,9 @@ if (~player_npc_hit_roll(^magic_style) = true) {
         ~mesbox("The spell fizzles and has no effect as it passes through the flames.");
         return;
     }
-    spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+    if (db_getfield($spell_data, magic_spell_table:spotanim_target, 0) ! null) {
+        spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+    }
     sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 0, 0);
     if(%legendsquest >= ^legends_defeated_nezikchened_fire) {
         ~chatnpc("<p,happy>Ha ha ha! There's no need to use that on me anymore... I'm cured now, remember?");
