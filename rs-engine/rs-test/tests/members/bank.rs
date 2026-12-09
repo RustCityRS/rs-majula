@@ -1559,7 +1559,8 @@ fn i_dont_know_it_deletes_the_pin_after_the_recovery_delay() {
     });
 }
 
-#[cfg(since_647)]
+// 742's Varrock west booth is not 647's loc 782, as with the other booth tests here.
+#[cfg(all(since_647, before_742))]
 #[test]
 fn the_settings_cancel_change_and_delete_a_pin_and_set_the_recovery_delay() {
     runner::on_loaded_engine(|engine| {
