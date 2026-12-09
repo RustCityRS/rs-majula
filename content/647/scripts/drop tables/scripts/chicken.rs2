@@ -1,4 +1,4 @@
-// 2011 wiki Chicken rev 525370 (feathers); the rest is 289's table.
+// 2011 wiki Chicken rev 525370 (feather amounts); the rest is 289's table.
 [ai_queue3,_chicken]
 gosub(npc_death);
 if (npc_findhero = ^false) {
@@ -13,8 +13,10 @@ gosub(trail_checkmediumdrop);
 // Normal drop
 obj_add(npc_coord, raw_chicken, 1, ^lootdrop_duration);
 
-// Feathers: always, 5, 10 or 15 (2011 wiki Chicken rev 525370; the split among
-// the three amounts is not given).
+// Feathers: always, 5, 10 or 15 (2011 wiki Chicken rev 525370, Feather rev 531962).
+// The split among the three is not sourced: RuneHQ's database lists only "Feathers (5, 15)"
+// (captures 2010-05-06 and 2011-09-17) and 289's table weights 5 and 15 equally (32/128
+// each). Meanwhile the three amounts drop evenly.
 def_int $rng = random(3);
 if ($rng = 0) {
     obj_add(npc_coord, feather, 5, ^lootdrop_duration);
