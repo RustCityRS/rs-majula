@@ -12,3 +12,30 @@
 [opnpc3,tool_leprechaun_7561] ~farming_tools_open;
 [opnpc3,ecosystem_leprechaun] ~farming_tools_open;
 [opnpc3,myarm_leprechaun] ~farming_tools_open;
+
+// Using an item on a tool leprechaun. 2011's: wiki "Tool leprechaun" rev 4274570 (2011-05-13)
+// and rev 4291484 (2011-05-18) agree: "when the player attempts to exchange a banknote, the
+// leprechaun will exlaim, "That IS a banknote!"".
+// Not sourced, so not built: the crops he notes and his line when he does, and which of his two
+// refusals ("Nay, I've got no banknotes to exchange for that item" / "Nay, I can't turn that
+// into a banknote.") goes with which item; anything else gets the default message.
+// Not sourced: the chathead expression; neutral.
+[opnpcu,farming_tools_leprechaun] ~farming_leprechaun_useitem;
+[opnpcu,farming_tools_leprechaun_fiddler] ~farming_leprechaun_useitem;
+[opnpcu,farming_tools_leprechaun_jungle] ~farming_leprechaun_useitem;
+[opnpcu,farming_tools_leprechaun_rainbow] ~farming_leprechaun_useitem;
+[opnpcu,farming_tools_leprechaun_wreath] ~farming_leprechaun_useitem;
+[opnpcu,farming_tools_leprechaun_monk] ~farming_leprechaun_useitem;
+[opnpcu,farming_tools_leprechaun_swamp] ~farming_leprechaun_useitem;
+[opnpcu,farming_tools_leprechaun_desert] ~farming_leprechaun_useitem;
+[opnpcu,farming_tools_leprechaun_sitting_lumbridge] ~farming_leprechaun_useitem;
+[opnpcu,farming_tools_leprechaun_sitting_railway] ~farming_leprechaun_useitem;
+[opnpcu,farming_tools_leprechaun_goth] ~farming_leprechaun_useitem;
+[opnpcu,tool_leprechaun_7561] ~farming_leprechaun_useitem;
+
+[proc,farming_leprechaun_useitem]
+if (oc_uncert(last_useitem) ! last_useitem) {
+    ~chatnpc("<p,neutral>That IS a banknote!");
+    return;
+}
+~displaymessage(^dm_default);
