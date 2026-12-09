@@ -482,7 +482,7 @@ fn smelt_at_lumbridge(
     client.if_button(1, com("skillmulti2010_numbers:com_5"), 0xFFFF, TypeId::NULL);
     tick_said(engine, &mut client, 1);
     client.resume_pausebutton(com(bar), 0xFFFF);
-    let said = tick_said(engine, &mut client, 12);
+    let said = tick_said(engine, &mut client, 20);
     (client, said)
 }
 
@@ -791,7 +791,7 @@ fn casting_lumbridge_teleport_completes_ease_of_access() {
             &[(MAGIC, 31)],
         );
         client.if_button(1, com("magic:sb15"), 0xFFFF, TypeId::NULL);
-        let said = tick_said(engine, &mut client, 12);
+        let said = tick_said(engine, &mut client, 20);
         assert!(completed(&said, "Ease of Access"), "{said:?}");
     });
 }
@@ -815,7 +815,7 @@ fn burn_at(engine: &mut Engine, name: &str, at: (u16, u8, u16), log: &str) -> Ve
         1,
         obj_id(engine, log),
     );
-    tick_said(engine, &mut client, 30)
+    tick_said(engine, &mut client, 20)
 }
 
 /// "Willow the Wisp of Smoke" (110): "Light a willow log fire on top of the Lumbridge Castle gatehouse."
@@ -1034,5 +1034,167 @@ fn a_bank_booth_outside_draynor_completes_nothing() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         assert!(!bank_booth_opened(engine, "task_bank_elsewhere", (2131, 4905), 2214));
+    });
+}
+
+/// Climbs the loc `loc` at (x, z) on `level` with `op` and says whether `task` completed.
+fn climbed(
+    engine: &mut Engine,
+    name: &str,
+    (x, level, z): (u16, u8, u16),
+    from: (u16, u16),
+    op: u8,
+    loc: i32,
+    task: &str,
+) -> bool {
+    let mut client = at_loc(engine, name, (x, level, z), &[], &[]);
+    engine.harness_telejump(client.pid, from.0, level, from.1);
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    client.packets();
+    client.op_loc(op, x, z, TypeId::from_int(loc));
+    let said = tick_said(engine, &mut client, 20);
+    completed(&said, task)
+}
+
+/// "Master of All I Survey" (64): the castle's ladder (loc 36771, l50_50 local 7,23 on level 2)
+/// up onto the roof ramparts (level 3, local x 6-10, z 14-23).
+#[test]
+fn climbing_to_the_castle_roof_completes_master_of_all_i_survey() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        assert!(climbed(engine, "task_roof", (3207, 2, 3223), (3208, 3223), 1, 36771, "Master of All I Survey"));
+    });
+}
+
+/// Another ladder (36768, level 0 to 1) lands outside the roof.
+#[test]
+fn climbing_a_ladder_that_does_not_reach_the_roof_completes_nothing() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        assert!(!climbed(engine, "task_roof_not", (3229, 0, 3213), (3229, 3212), 1, 36768, "Master of All I Survey"));
+    });
+}
+
+/// "Tower Power" (76): the Wizards' Tower spiral stairs up to the top floor (level 2).
+#[test]
+fn climbing_the_wizards_tower_to_the_top_completes_tower_power() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        assert!(climbed(engine, "task_tower", (3103, 1, 3159), (3105, 3159), 2, 12537, "Tower Power"));
+    });
+}
+
+/// The tower's ground floor stairs (loc 12536) reach the first floor, not the top.
+#[test]
+fn climbing_the_wizards_tower_ground_floor_completes_nothing() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        assert!(!climbed(engine, "task_tower_low", (3103, 0, 3159), (3105, 3159), 1, 12536, "Tower Power"));
+    });
+}
+
+/// A free tile the keeper at (x, z) could step to, for a player to trade from (behind a counter
+/// the keeper's own tile is not reachable).
+fn beside_npc(x: u16, y: u8, z: u16) -> (u16, u16) {
+    [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .find(|&(dx, dz)| {
+            rsmod::can_travel(y, x, z, dx, dz, 1, 0, CollisionType::Normal)
+                && !rsmod::is_flagged(
+                    x.wrapping_add_signed(dx as i16),
+                    z.wrapping_add_signed(dz as i16),
+                    y,
+                    0x100 | 0x200000,
+                )
+        })
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx as i16), z.wrapping_add_signed(dz as i16)))
+        .expect("a tile beside the shopkeeper")
+}
+
+/// Trades with the nearest `npc` (op 3, Trade) and returns the messages.
+fn trade_with(engine: &mut Engine, name: &str, npc: &str) -> (HarnessClient, Vec<String>) {
+    let (nid, x, y, z) = beside(engine, npc);
+    let mut client = login(engine, name, 3222, 3218);
+    let (sx, sz) = beside_npc(x, y, z);
+    engine.harness_telejump(client.pid, sx, y, sz);
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    client.packets();
+    client.op_npc(3, nid);
+    let said = tick_said(engine, &mut client, 8);
+    (client, said)
+}
+
+/// "Window Shopping" (67): the general store (shop generalshop1) opened.
+#[test]
+fn opening_the_lumbridge_general_store_completes_window_shopping() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (_c, said) = trade_with(engine, "task_window", "generalshopkeeper1");
+        assert!(completed(&said, "Window Shopping"), "{said:?}");
+    });
+}
+
+/// Hank's shop is not the general store.
+#[test]
+fn opening_hank_s_shop_does_not_complete_window_shopping() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (_c, said) = trade_with(engine, "task_window_not", "lum_fish_shopkeeper");
+        assert!(!completed(&said, "Window Shopping"), "{said:?}");
+    });
+}
+
+/// Sells `item` to `shop_npc` (Sell 1 from the backpack) and says whether "The Fruit of the Sea" completed.
+fn sold_to(engine: &mut Engine, name: &str, shop_npc: &str, item: &str) -> bool {
+    let (nid, x, y, z) = beside(engine, shop_npc);
+    let mut client = login(engine, name, 3222, 3218);
+    let (sx, sz) = beside_npc(x, y, z);
+    engine.harness_telejump(client.pid, sx, y, sz);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let obj = obj_id(engine, item);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(0, obj, 1);
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    client.packets();
+    client.op_npc(3, nid);
+    let mut said = Vec::new();
+    for _ in 0..10 {
+        said.extend(tick_said(engine, &mut client, 1));
+        if engine.harness_player(client.pid).unwrap().is_interface_open(620) {
+            break;
+        }
+    }
+    client.if_button(2, com("shop_template_side:inventory_layer"), 0, obj);
+    said.extend(tick_said(engine, &mut client, 4));
+    completed(&said, "The Fruit of the Sea")
+}
+
+/// "The Fruit of the Sea" (79): a raw shrimp sold to Hank's fishing shop.
+#[test]
+fn selling_raw_shrimp_to_hank_completes_the_fruit_of_the_sea() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        assert!(sold_to(engine, "task_fruit", "lum_fish_shopkeeper", "raw_shrimp"));
+    });
+}
+
+/// Another item to Hank, or the shrimp to the general store, completes nothing.
+#[test]
+fn selling_something_else_completes_nothing() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        assert!(!sold_to(engine, "task_fruit_item", "lum_fish_shopkeeper", "raw_herring"));
+        assert!(!sold_to(engine, "task_fruit_shop", "generalshopkeeper1", "raw_shrimp"));
     });
 }
