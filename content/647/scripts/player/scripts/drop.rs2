@@ -39,10 +39,14 @@ sound_synth(put_down, 1, 0);
 ~uf_dropped($dropped);
 
 [proc,destroyslot](int $slot)
+~destroyslot_text($slot, oc_param(inv_getobj(inv, $slot), param_1));
+
+// destroyslot with the box's line given: for an item whose 2011 line the cache doesn't hold.
+[proc,destroyslot_text](int $slot, string $text)
 def_obj $obj = inv_getobj(inv, $slot);
 def_int $count = inv_getnum(inv, $slot);
 if_settext(confirm_destroy:destroy_name, oc_name($obj));
-if_settext(confirm_destroy:destroy_message, oc_param($obj, param_1));
+if_settext(confirm_destroy:destroy_message, $text);
 if_setobject(confirm_destroy:destroy_item, $obj, $count);
 if_openchat(confirm_destroy);
 if_addresumebutton(confirm_destroy:destroy_yes);

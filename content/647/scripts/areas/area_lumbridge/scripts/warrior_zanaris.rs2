@@ -1,3 +1,7 @@
+// The Lost City warrior (cache 786 npc warrioradventurerpg), 289's lines. Where a 2011
+// recording shows a line it is used: R is YouTube gd264oVjcV8, uploaded 2011-04-17 (Lost City,
+// quests/quest_zanaris/scripts/quest_zanaris.rs2), 55-130s, the talk from "Hello there,
+// traveller." to the quest's start. Lines R does not show are 289's.
 [opnpc1,warrioradventurerpg]
 if(map_members = ^false) { // from RS3
     ~chatplayer("<p,happy>Greetings! You look like a warrior.");
@@ -6,8 +10,9 @@ if(map_members = ^false) { // from RS3
 }
 switch_int (%zanaris) {
     case ^zanaris_not_started :
-        ~chatnpc("<p,neutral>Hello there traveller.");
-        @multi2("What are you camped here for?", warrior_camped_out, "Do you know any good adventures I can go on?", warrior_adventures);
+        // 2011's lines (R below) from here to the quest's start, where they differ from 289's.
+        ~chatnpc("<p,neutral>Hello there, traveller.");
+        @multi2("Why are you camped out here?", warrior_camped_out, "Do you know any good adventures I can go on?", warrior_adventures);
         return;
     case ^zanaris_started :
         ~chatplayer("<p,quiz>So let me get this straight: I need to search the trees around here for a leprechaun; and then when I find him, he will tell me where this 'Zanaris' is?");
@@ -28,14 +33,16 @@ switch_int (%zanaris) {
 }
 
 [label,warrior_camped_out]
-~chatplayer("<p,quiz>What are you camped here for?");
+~chatplayer("<p,quiz>Why are you camped out here?");
 ~chatnpc("<p,neutral>We're looking for Zanaris...GAH! I mean we're not here for any particular reason at all.");
 @multi3("Who's Zanaris?", warrior_who_zanaris, "What's Zanaris?", warrior_what_zanaris, "What makes you think it's out here?", warrior_think_here);
 
 [label,warrior_who_zanaris]
 ~chatplayer("<p,quiz>Who's Zanaris?");
-~chatnpc("<p,neutral>Ahahahaha! Zanaris isn't a person! It's a magical hidden city filled with treasures and rich.. uh, nothing. It's nothing.");
-@multi2("If it's hidden how are you planning to find it?", warrior_if_hidden, "There's no such thing!", warrior_no_such_thing);
+~chatnpc("<p,neutral>Ahahahaha! Zanaris isn't a person! It's a magical hidden city filled with treasures and rich... uh, nothing. It's nothing.");
+// R 102-104s: this menu's second option ends with a full stop; the one after "What makes you
+// think it's out here?" with "!" (R 86-90s).
+@multi2("If it's hidden, how are you planning to find it?", warrior_if_hidden, "There's no such thing.", warrior_no_such_thing);
 
 [label,warrior_what_zanaris]
 ~chatplayer("<p,quiz>What's Zanaris?");
@@ -50,12 +57,12 @@ if($option = 1) {
 [label,warrior_think_here]
 ~chatplayer("<p,quiz>What makes you think it's out here?");
 ~chatnpc("<p,neutral>Don't you know of the legends that tell of the magical city, hidden in the swam... Uh, no, you're right, we're wasting our time here.");
-@multi2("If it's hidden how are you planning to find it?", warrior_if_hidden, "There's no such thing!", warrior_no_such_thing);
+@multi2("If it's hidden, how are you planning to find it?", warrior_if_hidden, "There's no such thing!", warrior_no_such_thing);
 
 [label,warrior_if_hidden]
-~chatplayer("<p,quiz>If it's hidden how are you planning to find it?");
+~chatplayer("<p,quiz>If it's hidden, how are you planning to find it?");
 ~chatnpc("<p,neutral>Well, we don't want to tell anyone else about that, because we don't want anyone else sharing in all that glory and treasure.");
-def_int $option = ~p_choice2("Please tell me?", 1, "Looks like you don't know either.", 2);
+def_int $option = ~p_choice2("Please tell me.", 1, "Looks like you don't know either.", 2);
 if($option = 1) {
     @warrior_please_tell;
 } else if($option = 2) {
@@ -63,10 +70,10 @@ if($option = 1) {
     ~chatnpc("<p,angry>Of course we know! We just haven't found which tree the stupid leprechaun's hiding in yet!");
     ~chatplayer("<p,quiz>Leprechaun?");
     ~chatnpc("<p,angry>GAH! I didn't mean to tell you that! Look, just forget I said anything okay?");
-    ~chatplayer("<p,quiz>So a leprechaun knows where Zanaris is eh?");
+    ~chatplayer("<p,quiz>So a leprechaun knows where Zanaris is, eh?");
     %zanaris = ^zanaris_started;
     ~send_quest_progress(^questlist_zanaris, %zanaris, ^zanaris_complete);
-    ~chatnpc("<p,confused>Ye.. uh, no. No, not at all. And even if he did - which he doesn't - he DEFINITELY ISN'T hiding in some tree around here. Nope, definitely not. Honestly.");
+    ~chatnpc("<p,confused>Ye... uh, no. No, not at all. And even if he did - which he doesn't - he DEFINITELY ISN'T hiding in some tree around here. Nope, definitely not. Honestly.");
     ~chatplayer("<p,happy>Thanks for the help!");
     ~chatnpc("<p,confused>Help? What help? I didn't help! Please don't say I did, I'll get in trouble!");
 }
@@ -78,8 +85,9 @@ if($option = 1) {
 
 [label,warrior_adventures]
 ~chatplayer("<p,quiz>Do you know any good adventures I can go on?");
-~chatnpc("<p,neutral>Well we're on an adventure right now.|Mind you, this is OUR adventure and|we don't want to share it - find your own!");
-def_int $option = ~p_choice2("Please tell me?", 1, "I don't think you've found a good adventure at all!", 2);
+// R 60s: one paragraph, wrapped by the box (289's hand breaks are gone).
+~chatnpc("<p,neutral>Well, we're on an adventure right now. Mind you, this is OUR adventure and we don't want to share it - find your own!");
+def_int $option = ~p_choice2("Please tell me.", 1, "I don't think you've found a good adventure at all!", 2);
 if($option = 1) {
     @warrior_please_tell;
 } else if($option = 2) {
