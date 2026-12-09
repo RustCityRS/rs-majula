@@ -54,6 +54,17 @@ fn login(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
     client
 }
 
+/// The xp a player at `level` holds (10x real xp, rs-stat's curve). A level set without its xp
+/// drops back to the xp's level on the next xp drop: a fly-fisher's first trout put Fishing 99
+/// back to 1, and the next cast stopped at a "you need a Fishing level" box.
+fn xp_for(level: u16) -> i32 {
+    let mut acc = 0i32;
+    for l in 1..level as i32 {
+        acc += (l as f64 + 2f64.powf(l as f64 / 7.0) * 300.0).floor() as i32;
+    }
+    (acc / 4) * 10
+}
+
 fn completed(messages: &[String], task: &str) -> bool {
     let line = format!("You have completed the Task '{task}'!");
     messages.contains(&line)
@@ -303,6 +314,7 @@ fn mine(
     player.invs.get_mut(&inv).unwrap().set(0, pickaxe, 1);
     player.stats.levels[MINING] = level;
     player.stats.base_levels[MINING] = level;
+    player.stats.xp[MINING] = xp_for(level);
     engine.cycle();
     client.packets();
     client.op_loc(1, rock.1, rock.2, TypeId::from_int(rock.0 as i32));
@@ -461,6 +473,7 @@ fn at_loc(
     for &(stat, lvl) in stats {
         player.stats.levels[stat] = lvl;
         player.stats.base_levels[stat] = lvl;
+        player.stats.xp[stat] = xp_for(lvl);
     }
     for _ in 0..3 {
         engine.cycle();
@@ -657,19 +670,33 @@ fn fish(
     }
     p.stats.levels[FISHING] = 99;
     p.stats.base_levels[FISHING] = 99;
+    p.stats.xp[FISHING] = xp_for(99);
     for _ in 0..3 {
         engine.cycle();
     }
     client.packets();
     client.op_npc(op, nid);
     let mut said = Vec::new();
+    // A fishing spot moves on its ai_timer (fishing_movement.rs2) and the player stops fishing;
+    // a player fishing again follows it, so the test does too when no fish has come for a while.
+    let mut last_catch = 0;
     for tick in 0..600 {
         if tick % 20 == 19 {
             client.send(ClientProt::NoTimeout, &[]);
         }
-        said.extend(tick_said(engine, &mut client, 1));
+        let got = tick_said(engine, &mut client, 1);
+        if got.iter().any(|line| line.starts_with("You catch")) {
+            last_catch = tick;
+        }
+        said.extend(got);
         if completed(&said, task) {
             break;
+        }
+        if tick - last_catch >= 30 {
+            let (nid, x, y, z) = beside(engine, spot);
+            engine.harness_telejump(client.pid, x, y, z);
+            client.op_npc(op, nid);
+            last_catch = tick;
         }
     }
     said
@@ -890,7 +917,7 @@ fn kill_zombie(name: &'static str, at: impl Fn(u16, u16) -> bool + Send + 'stati
         for skill in [0, 1, 2, 3] {
             player.stats.levels[skill] = 99;
             player.stats.base_levels[skill] = 99;
-            player.stats.xp[skill] = 13_034_431;
+            player.stats.xp[skill] = xp_for(99);
         }
         // The stats alone leave the default life points; a sewer zombie's hits can kill that.
         life::set(player, 99 * life::SCALE);
