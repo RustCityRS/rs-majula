@@ -630,3 +630,127 @@ fn the_draynor_sewers_anvil_completes_steel_justice_and_a_body_in_the_sewers() {
         }
     });
 }
+
+const WOODCUTTING: usize = 8;
+const FISHING: usize = 10;
+
+/// Works the fishing spot `spot` with `op` until `said` holds the task line, or 600 ticks pass.
+fn fish(
+    engine: &mut Engine,
+    player: &str,
+    spot: &str,
+    op: u8,
+    items: &[(&str, u16)],
+    task: &str,
+) -> Vec<String> {
+    let mut client = login(engine, player, 3222, 3218);
+    let (nid, x, y, z) = beside(engine, spot);
+    engine.harness_telejump(client.pid, x, y, z);
+    world::calm(engine, x, z, 16);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let ids: Vec<(TypeId, u16)> = items.iter().map(|&(n, c)| (obj_id(engine, n), c)).collect();
+    let p = engine.harness_player_mut(client.pid).unwrap();
+    let backpack = p.invs.get_mut(&inv).unwrap();
+    for (slot, (id, count)) in ids.into_iter().enumerate() {
+        backpack.set(slot as u16, id, count as u32);
+    }
+    p.stats.levels[FISHING] = 99;
+    p.stats.base_levels[FISHING] = 99;
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    client.packets();
+    client.op_npc(op, nid);
+    let mut said = Vec::new();
+    for tick in 0..600 {
+        if tick % 20 == 19 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
+        said.extend(tick_said(engine, &mut client, 1));
+        if completed(&said, task) {
+            break;
+        }
+    }
+    said
+}
+
+/// "Shrimpin' Ain't Easy" (63): shrimp from the net spot east of Lumbridge Swamp (npc 4908).
+#[test]
+fn netting_shrimp_east_of_the_swamp_completes_shrimpin_aint_easy() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let said = fish(
+            engine,
+            "task_shrimp",
+            "0_50_49_saltfish",
+            1,
+            &[("net", 1)],
+            "Shrimpin' Ain't Easy",
+        );
+        assert!(completed(&said, "Shrimpin' Ain't Easy"), "{said:?}");
+    });
+}
+
+/// "And It Was THIS Big!" (84): a pike, baited, from the river east of Lumbridge Castle (npc 329).
+#[test]
+fn baiting_a_pike_in_the_river_completes_and_it_was_this_big() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let said = fish(
+            engine,
+            "task_pike",
+            "0_50_50_freshfish",
+            3,
+            &[("fishing_rod", 1), ("fishing_bait", 200)],
+            "And It Was THIS Big!",
+        );
+        assert!(completed(&said, "And It Was THIS Big!"), "{said:?}");
+    });
+}
+
+/// "Lovely With a Squeeze of Lemon" (105): a salmon, fly-fished, from the same river.
+#[test]
+fn fly_fishing_a_salmon_in_the_river_completes_lovely_with_a_squeeze_of_lemon() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let said = fish(
+            engine,
+            "task_salmon",
+            "0_50_50_freshfish",
+            1,
+            &[("fly_fishing_rod", 1), ("feather", 400)],
+            "Lovely With a Squeeze of Lemon",
+        );
+        assert!(
+            completed(&said, "Lovely With a Squeeze of Lemon"),
+            "{said:?}"
+        );
+    });
+}
+
+/// "Weeping Willow" (106): willow logs from the willow east of Lumbridge Castle (loc 2372).
+#[test]
+fn cutting_the_willow_by_the_doomsayer_completes_weeping_willow() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_loc(
+            engine,
+            "task_willow",
+            (3234, 0, 3230),
+            &[("bronze_axe", 1)],
+            &[(WOODCUTTING, 60)],
+        );
+        client.op_loc(1, 3234, 3230, TypeId::from_int(2372));
+        let mut said = Vec::new();
+        for tick in 0..600 {
+            if tick % 20 == 19 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+            said.extend(tick_said(engine, &mut client, 1));
+            if completed(&said, "Weeping Willow") {
+                break;
+            }
+        }
+        assert!(completed(&said, "Weeping Willow"), "{said:?}");
+    });
+}
