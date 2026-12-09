@@ -123,6 +123,23 @@ if (%task_tut4_how_to_2 = 1 | stat_base(mining) < 2) {
 %task_tut4_how_to_2 = 1;
 ~task_complete(425);
 
+// Tasks 371 "Just Can't Get the Staff" (struct 1532: "Equip a staff.") and 374 "Reach Out and Touch
+// Someone" (struct 1535: "Equip a ranged weapon."): mnW-_66CABo (2011-05-20) @246 on wielding
+// Caitlin's staff, trnXcXDKn6Y (2011-03-08) @290 on wielding Kayle's sling and @457 the staff. From
+// equip.rs2.
+[proc,task_equip_weapon](obj $obj)
+if (%tutorial < 1000) {
+    return;
+}
+if (%varplayerbit_8531 = 0 & ($obj = lumbcat_staff | oc_category($obj) = weapon_staff)) {
+    %varplayerbit_8531 = 1;
+    ~task_complete(371);
+}
+if (%varplayerbit_8534 = 0 & (oc_category($obj) = weapon_bow | oc_category($obj) = weapon_crossbow | oc_category($obj) = weapon_thrown | oc_category($obj) = weapon_javelin)) {
+    %varplayerbit_8534 = 1;
+    ~task_complete(374);
+}
+
 // Task 363 "On the Run" (struct 1518, "Run somewhere.", its var varbit 8522 in the client's
 // task_get_progress): done on a walk taken with run on (void-634's LumbridgeBeginnerTasks: moved
 // while running). Not in Unstable Foundations: 4KO2h2xPtdM (2011-04-30) runs in the cellar with the

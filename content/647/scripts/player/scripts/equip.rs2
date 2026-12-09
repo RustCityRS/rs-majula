@@ -135,6 +135,7 @@ if (p_finduid(uid) = true) {
     }
 
     ~update_all($previous)
+    ~task_equip_weapon($obj);
     // Unstable Foundations' "Equip Yourself" (quest_unstable/uf_gear.rs2).
     if (%tutorial >= 20 & %tutorial <= 30) {
         ~uf_gear_worn($obj);

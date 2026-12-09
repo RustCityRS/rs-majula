@@ -13,6 +13,8 @@ if (%lumbcat_quest < ^bloodpact_reese_done) {
 p_delay(3);
 p_telejump(0_50_49_46_62);
 ~bloodpact_set_progress(^bloodpact_untied);
+// Task 3530 "Rescue the Maiden": done here, and no popup for it anywhere in G @378-468.
+%task_tut4_rescue_maiden = 1;
 p_delay(0);
 ~fade_in;
 // "Gods...Saradomin...We're out." and "I thought I was going to die down there." May 2011;

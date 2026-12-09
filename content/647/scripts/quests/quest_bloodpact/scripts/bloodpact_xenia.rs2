@@ -189,14 +189,16 @@ if ($stage < ^bloodpact_kayle_done) {
     // No source found: the advice at 20 (Kayle down, not yet killed or spared) is 12's.
     ~bloodpact_xenia_melee(xenia_9636);
 } else if ($stage < ^bloodpact_caitlin_done) {
-    // No source found: the advice at 30 is 25's.
+    // No source found: the advice at 30 and 35 is 25's.
     ~bloodpact_xenia_ranged;
 } else {
-    // No source found: the advice at 40 to 50 is 35's.
+    // No source found: the advice at 45 to 52 is 40's.
     ~bloodpact_xenia_magic;
 }
 
-[proc,bloodpact_xenia_ranged]
+// Her two lines on a cultist, said as she comes up after each (bloodpact_dealt_with) and again
+// whenever she is spoken to. $fading: the first is said under that scene's fade in.
+[proc,bloodpact_xenia_after_kayle](boolean $fading)
 if (%lumbcat_killed_ranger = 1) {
     // May 2011: Q (2011-04-07) @135.7, H, E, O.
     ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>It's a pity you had to kill that man...but I'm not questioning your judgement.");
@@ -204,18 +206,13 @@ if (%lumbcat_killed_ranger = 1) {
     // May 2011: A, B, F, D, C.
     ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>I don't think that cultist will be any more trouble. I'm glad you didn't have to kill him.");
 }
+if ($fading = true) {
+    if_openoverlay(null);
+}
 // May 2011: A, B, F, D, E, C.
 ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>I think the second cultist was using magic. You should use a ranged weapon to defeat magic-users. Ask me if you need any help.");
-if (inv_total(worn, lumbcat_bow) > 0) {
-    // G (2011-05-20) @187.7, D.
-    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>You're holding the sling right. You should be able to attack the second cultist without any trouble.");
-} else {
-    // K (2011-03-18) @129.7. No source found: the line for a sling in the backpack; this one.
-    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>You'll need to pick up the sling and equip it before you can attack the second cultist.");
-}
-~bloodpact_xenia_advice(2);
 
-[proc,bloodpact_xenia_magic]
+[proc,bloodpact_xenia_after_caitlin](boolean $fading)
 if (%lumbcat_killed_mage = 1) {
     // G (2011-05-20) @239.3, E, C.
     ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>I heard you killed the second cultist. It's a pity it had to come to that...but I'm not questioning your judgement.");
@@ -223,8 +220,29 @@ if (%lumbcat_killed_mage = 1) {
     // May 2011: A, B, F, D.
     ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>The second cultist came past me on her way out. I don't think she'll be any more trouble. I'm glad you didn't have to kill her.");
 }
+if ($fading = true) {
+    if_openoverlay(null);
+}
 // May 2011: A, F, D, C.
 ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>I think the third cultist was a melee fighter. Magic is the best thing to use against melee fighters. Speak to me if you need any help.");
+
+[proc,bloodpact_xenia_ranged]
+~bloodpact_xenia_after_kayle(false);
+if (inv_total(worn, lumbcat_bow) > 0) {
+    // G (2011-05-20) @187.7, D.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>You're holding the sling right. You should be able to attack the second cultist without any trouble.");
+} else {
+    // K (2011-03-18) @129.7. No source found: the line for a sling in the backpack; this one.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>You'll need to pick up the sling and equip it before you can attack the second cultist.");
+}
+if (%lumbcat_quest = ^bloodpact_caitlin_defeated) {
+    // T (2014): "(After defeating Caitlin and talking again to Xenia)", so until the winch is turned.
+    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>I think you'll need to get across to the other gallery. There should be winch that opens the gates so you can walk across.");
+}
+~bloodpact_xenia_advice(2);
+
+[proc,bloodpact_xenia_magic]
+~bloodpact_xenia_after_caitlin(false);
 if (inv_total(worn, lumbcat_staff) > 0) {
     // D (2011-08-31) @437.3.
     ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>It looks like you're all set to head downstairs and attack the last cultist using Wind Rush.");
@@ -234,10 +252,6 @@ if (inv_total(worn, lumbcat_staff) > 0) {
 } else {
     // F (2011-03-08) @412.7.
     ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>You should pick up and wield the cultist's staff. That will mean you have a supply of air runes in order to cast the spell Wind Rush.");
-}
-if (%lumbcat_quest = ^bloodpact_caitlin_done) {
-    // T (2014), after Caitlin. No source found: that it is said only before the winch.
-    ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>I think you'll need to get across to the other gallery. There should be winch that opens the gates so you can walk across.");
 }
 ~bloodpact_xenia_advice(3);
 
@@ -416,3 +430,17 @@ stat_advance(ranged, 1000);
 stat_advance(magic, 1000);
 ~bloodpact_set_progress(^bloodpact_complete);
 ~send_quest_complete2(^questlist_bloodpact, lumbcat_sword, 250, ^bloodpact_questpoints, "You have completed The Blood Pact.", "Kayle's sling, Caitlin's staff, and Reese's sword.|100 Attack, Strength, Defence, Ranged and Magic XP|Access to the Lumbridge Catacombs dungeon.");
+// The quest area marked from the quest-start window (quest_intro.rs2) is unmarked: the wiki's Quests
+// page (rev 4318024, 2011-05-25) has the quest list green for a finished quest and blue for a marked
+// one, and the client's ql4_sort takes "Toggle Map Hint" off a finished quest, so the player could
+// not unmark it himself.
+if (%varplayerbit_6913 = struct_param(struct_968, param_847)) {
+    %varplayerbit_6913 = 0;
+}
+queue(bloodpact_task, 0, 0);
+
+// The Task System's "The Blood Pact" (task 346) comes when the scroll is closed: G (2011-05-20)
+// @422.9-424.3, with "You have completed the Task 'The Blood Pact'!" in the chat, and F
+// (trnXcXDKn6Y, 2011-03-08) @685-690.
+[queue,bloodpact_task]
+~task_complete(346);

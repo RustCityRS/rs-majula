@@ -3,9 +3,42 @@
 // T's chargebow is 2011's sling (Kayle's sling, lumbcat_bow, cache 786).
 
 // Kayle: ranged (Xenia, May 2011: "The first cultist is using a ranged weapon").
-[ai_queue1,kayle] ~npc_default_retaliate_ap;
+// He holds his place at the end of the hall (all.npc): no running off when shot from out of range.
+[ai_queue1,kayle]
+~npc_default_retaliate_ap;
+if (npc_getmode = playerescape) {
+    npc_setmode(null);
+}
 [ai_opplayer2,kayle] npc_setmode(applayer2);
-[ai_applayer2,kayle] ~npc_rangeattack;
+[ai_applayer2,kayle] ~bloodpact_kayle_attack;
+
+// Kayle's turn: ~npc_rangeattack's, with his own stone. It is spotanim 2834 (all.npc), seen flying
+// on LZPtFiPXWLk (2011-07-02) @112.4-112.7, with nothing at the launch (@113.7-114.1) or on the
+// hit (@112.8-113.4). Its flight is that of the player's matching stone, fitted on FJREl-8sGiA
+// (2011-12-22): heights 40 and 36 (4 either way), away at cycle 35 and 30 cycles in the air at
+// five tiles (2 either way). The hit comes as the stone lands.
+[proc,bloodpact_kayle_attack]
+if (%npc_action_delay > map_clock) {
+    npc_setmode(applayer2);
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+def_int $attack_roll = ~npc_ranged_attack_roll;
+def_int $defence_roll = ~player_defence_roll_specific(npc_param(damagetype));
+def_int $damage = 0;
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    $damage = randominc(~npc_ranged_maxhit);
+}
+npc_anim(npc_param(attack_anim), 0);
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+def_int $duration = ~player_projectile(npc_coord, coord, uid, npc_param(proj_travel), 40, 36, 35, 15, 5, 11, 5);
+~playerhit_n_ranged(true, $damage, $duration, npc_param(attackrate));
 
 // Caitlin: magic (Xenia, May 2011: "the second cultist was using magic"); the dark wizards' turn.
 // 2011's spell is Wind Rush (Xenia's staff tips, F and D); its engine row is ^wind_strike.
@@ -26,6 +59,8 @@ if (~npc_check_notcombat_self = false) {
     return;
 }
 npc_setmode(applayer2);
+// Every 4 ticks: her hits land @305.8, 308.4, 310.6, 313.0 and 315.6 on F (trnXcXDKn6Y, 2011-03-08),
+// 2.45 s apart; on G (2011-05-20) @197.8-208.6 five gaps average 2.2 s.
 ~npc_cast_spell_with_forced_max_hit(^wind_strike, 4, 3);
 
 // Down, not dead: each cultist kneels as its defeated form, to be talked to (T: "After defeating
@@ -48,9 +83,54 @@ npc_setmode(none);
 if ($stage > %lumbcat_quest) {
     ~bloodpact_set_progress($stage);
 }
+switch_int ($stage) {
+    case ^bloodpact_kayle_defeated :
+        // G (2011-05-20) @155 and F (2011-03-08) @213: his first line opens by itself as he goes
+        // down, the player beside him.
+        if (npc_find(coord, lumbcat_ranger_defeated, 1, 0) = true) {
+            ~bloodpact_kayle_talk;
+        }
+    case ^bloodpact_caitlin_defeated :
+        // G @211.5: TASK COMPLETE as she falls.
+        ~bloodpact_task(3526);
+    case ^bloodpact_reese_defeated :
+        // G @370, as Kayle's.
+        if (npc_find(coord, lumbcat_warrior_defeated, 1, 0) = true) {
+            ~bloodpact_reese_talk;
+        }
+}
+
+// The quest's own Tasks (enum_3483 3525-3530): the popup alone, no chat line and no count (G
+// 2011-05-20: @170, @211.5, @222, @252, @381). F (2011-03-08) has none of them.
+[proc,bloodpact_task](int $task)
+switch_int ($task) {
+    case 3525 : %task_tut4_defeat_ranger = 1;
+    case 3526 : %task_tut4_defeat_mage = 1;
+    case 3527 : %task_tut4_defeat_warrior = 1;
+    case 3528 : %task_tut4_cross_balcony = 1;
+    case 3529 : %task_tut4_prepare_wind_rush = 1;
+}
+%varclient_1425 = $task;
+
+// G (2011-05-20) @317: the hit that takes the player from 49 of 100 life points to 38 brings "Your
+// health is low!..." in the chat, once; 51 and 49 bring nothing, nor do 16 and 9 after it. F
+// (2011-03-08) has it at 69, so the line moved before May, and lies from 38 to 48: 40 in 100.
+[proc,bloodpact_low_health](int $before)
+def_int $low = calc(stat_base(hitpoints) * 4);
+if (%life_points <= 0 | %life_points > $low | $before <= $low) {
+    return;
+}
+if (npc_finduid(%aggressive_npc) = false) {
+    return;
+}
+if (npc_type = kayle | npc_type = caitlin | npc_type = reese_9624) {
+    mes("Your health is low! Run away from your attacker and speak to Xenia.");
+}
 
 // Kayle down.
-[opnpc1,lumbcat_ranger_defeated]
+[opnpc1,lumbcat_ranger_defeated] ~bloodpact_kayle_talk;
+
+[proc,bloodpact_kayle_talk]
 ~bloodpact_turn_to_player;
 ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>Are - are you going to kill me?");
 while (true) {
@@ -159,22 +239,19 @@ while (true) {
     }
 }
 
-// Killed or spared, the cultist goes and leaves the same things either way. The wiki
-// infoboxes of 2011-04-17 (Kayle oldid 539455, Caitlin oldid 524288) give "always drops":
-// Kayle bones, Kayle's sling and 50 bronze arrows; Caitlin bones, Caitlin's staff, 50 air
-// runes and 50 mind runes. Tip.it (2010-03-22 capture) agrees on the arrows and runes. Cache
-// 786's lumbcat_killed_ranger/mage hold which way it went.
+// Killed or spared, the cultist goes and leaves only the weapon: G (2011-05-20) @172 and @242 has
+// "Take Kayle's sling / 2 more options" and "Take Caitlin's staff / 2 more options" on an otherwise
+// clear floor, F (2011-03-08) @279 the same, where the wiki infoboxes of 2011-04-17 still list
+// bones, arrows and runes. Cache 786's lumbcat_killed_ranger/mage hold which way it went.
+//   Spared (G @164.5, F @266.5): the line closes, half a second, the fade to black; black to 2.4 s
+//   after the close, the cultist gone and the weapon on the floor; Xenia's first line opens as the
+//   fade in starts, and she walks up beside the player.
+//   Killed (G @235.4-239): the player strikes, a red 1, the cultist drops 1.6 s later as the fade
+//   starts, and then the same.
+// Pending visid: the cultist's fall and the spared one's standing up (human_death is a stand-in).
 [proc,bloodpact_dealt_with](namedobj $weapon, boolean $killed, int $stage)
 def_coord $c = npc_coord;
-obj_add($c, $weapon, 1, ^lootdrop_duration);
-obj_add($c, bones, 1, ^lootdrop_duration);
-if ($stage = ^bloodpact_kayle_done) {
-    obj_add($c, bronze_arrow, 50, ^lootdrop_duration);
-} else {
-    obj_add($c, airrune, 50, ^lootdrop_duration);
-    obj_add($c, mindrune, 50, ^lootdrop_duration);
-}
-npc_del;
+def_npc_uid $cultist = npc_uid;
 if ($stage = ^bloodpact_kayle_done) {
     if ($killed = true) {
         %lumbcat_killed_ranger = 1;
@@ -183,9 +260,54 @@ if ($stage = ^bloodpact_kayle_done) {
     %lumbcat_killed_mage = 1;
 }
 ~bloodpact_set_progress($stage);
+if ($killed = true) {
+    anim(%com_attackanim, 0);
+    npc_damage(^hitmark_damage, 1);
+    p_delay(2);
+    if (npc_finduid($cultist) = true) {
+        npc_anim(human_death, 0);
+    }
+} else {
+    p_delay(0);
+}
+if_openoverlay(fade_to_black);
+p_delay(2);
+if (npc_finduid($cultist) = true) {
+    npc_del;
+}
+obj_add($c, $weapon, 1, ^lootdrop_duration);
+def_npc_uid $xenia = null;
+if (region_findbycoord(coord) = true) {
+    if (npc_find(coord, xenia_9636, 15, 0) = true) {
+        npc_del;
+    }
+    // Where she is first seen coming from: up the hall's aisle (F @268), the west gate (G @239.8).
+    if ($stage = ^bloodpact_kayle_done) {
+        ~bloodpact_add_still(1, 37, 34, xenia_9636);
+    } else {
+        ~bloodpact_add_still(1, 22, 27, xenia_9636);
+    }
+    $xenia = npc_uid;
+    npc_walk(movecoord(coord, 0, 0, -1));
+}
+if_openoverlay(fade_from_black);
+if ($stage = ^bloodpact_kayle_done) {
+    ~bloodpact_xenia_after_kayle(true);
+    ~bloodpact_task(3525);
+} else {
+    ~bloodpact_xenia_after_caitlin(true);
+}
+// She faces the player and stays there (G @248-251).
+if ($xenia ! null) {
+    if (npc_finduid($xenia) = true) {
+        npc_facesquare(coord);
+    }
+}
 
 // Reese down.
-[opnpc1,lumbcat_warrior_defeated]
+[opnpc1,lumbcat_warrior_defeated] ~bloodpact_reese_talk;
+
+[proc,bloodpact_reese_talk]
 ~bloodpact_turn_to_player;
 ~chatnpc_specific("Reese", lumbcat_warrior_defeated, "<p,neutral>You've beaten me, adventurer.");
 ~chatnpc_specific("Reese", lumbcat_warrior_defeated, "<p,neutral>Now strike the final blow! End the blood pact in this tomb.");
@@ -232,16 +354,27 @@ while (true) {
 // revealing stairs to the last level". No source found: his drink's animation. He leaves the
 // sword (cache 786's lumbcat_sword, which Xenia names as his): the wiki infobox of 2011-05-21
 // (Reese oldid 549728) lists "always drops = Reese's sword" and nothing else, so no bones.
+// Killed, G (2011-05-20) @376-381: the player's line closes, he strikes and Reese's bar empties
+// @377, Reese falls, Ilona's line opens @379 with the tomb whole, and it breaks @380 under her line;
+// TASK COMPLETE as that closes. Pending visid: his fall (human_death is a stand-in).
 [proc,bloodpact_reese_dies]
 def_coord $c = npc_coord;
-obj_add($c, lumbcat_sword, 1, ^lootdrop_duration);
-npc_del;
-if (region_findbycoord(coord) = true) {
-    if (loc_find(~bloodpact_coord(0, 25, 20), lumbcat_catacombs_tomb_normal) = true) {
-        loc_change(lumbcat_catacombs_tomb_broken, ^bloodpact_duration);
-    }
-}
+def_npc_uid $reese = npc_uid;
 ~bloodpact_set_progress(^bloodpact_reese_done);
+if (%lumbcat_killed_fighter = 1) {
+    anim(%com_attackanim, 0);
+    npc_damage(^hitmark_damage, 1);
+}
+p_delay(1);
+if (npc_finduid($reese) = true) {
+    npc_anim(human_death, 0);
+}
+p_delay(2);
+if (npc_finduid($reese) = true) {
+    npc_del;
+}
+obj_add($c, lumbcat_sword, 1, ^lootdrop_duration);
+softtimer(bloodpact_tomb_breaks, 2);
 // "Help! Quickly! Untie me..." where Reese was spared, "Help! Untie me..." where he was killed:
 // the rule that fits every recording (derived).
 if (%lumbcat_killed_fighter = 1) {
@@ -249,17 +382,28 @@ if (%lumbcat_killed_fighter = 1) {
 } else {
     ~chatnpc_specific("Ilona", lumbcat_prisoner_tied, "<p,neutral>Help! Quickly! Untie me so we can get out of here!");
 }
+~bloodpact_task(3527);
+
+// The tomb, a second into Ilona's line: a soft timer runs with her line open.
+[softtimer,bloodpact_tomb_breaks]
+clearsofttimer(bloodpact_tomb_breaks);
+if (region_findbycoord(coord) = false) {
+    return;
+}
+if (loc_find(~bloodpact_coord(0, 25, 20), lumbcat_catacombs_tomb_normal) = true) {
+    loc_change(lumbcat_catacombs_tomb_broken, ^bloodpact_duration);
+}
 
 // The winch: "You operate the winch. The gates creak open." (T), and the spear walls go.
 [oploc1,winch_48791]
-if (%lumbcat_quest < ^bloodpact_caitlin_done) {
-    // Void's, unconfirmed.
-    ~mesbox("You should deal with the second Cultist, before trying to operate the winch.");
+// P (2011-03-09) @545: refused with Caitlin already down, so it is the recent combat that counts
+// (the wiki: "You cannot do so while she is maging you."). Eight ticks, as 289's other checks.
+if (add(%lastcombat, 8) > map_clock) {
+    mes("You can't operate the winch while you are under attack.");
     return;
 }
-if (%lumbcat_quest > ^bloodpact_caitlin_done) {
-    // Void's, unconfirmed.
-    mes("There's no reason to operate this.");
+// No source found for what it says before Caitlin falls or once the gates are down.
+if (%lumbcat_quest ! ^bloodpact_caitlin_defeated) {
     return;
 }
 if (region_findbycoord(coord) = false) {
@@ -272,11 +416,13 @@ if (loc_find(~bloodpact_coord(1, 22, 27), lumbcat_catacombs_spear_wall_up) = tru
     loc_del(^bloodpact_duration);
 }
 ~bloodpact_set_progress(^bloodpact_winch);
+// G @222, as the gates drop.
+~bloodpact_task(3528);
 ~mesbox("You operate the winch. The gates creak open.");
 
 // The tomb door: Reese and Ilona (T; every line read in May 2011 unless marked), then the fight.
 [oploc1,lumbcat_catacombs_tomb_door]
-if (%lumbcat_quest < ^bloodpact_winch) {
+if (%lumbcat_quest < ^bloodpact_caitlin_done) {
     return;
 }
 loc_del(^bloodpact_duration);

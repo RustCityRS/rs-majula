@@ -155,7 +155,8 @@ pub fn converse_until(
     converse_to(engine, client, &[], Some(needle), max)
 }
 
-fn converse_to(
+/// Both: answers `choices` and stops with the chat box that says `stop_at` open.
+pub fn converse_to(
     engine: &mut Engine,
     client: &mut HarnessClient,
     choices: &[&str],

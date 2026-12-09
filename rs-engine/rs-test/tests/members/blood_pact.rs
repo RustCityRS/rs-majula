@@ -25,10 +25,12 @@ use rs_pack::cache::VarValue;
 use rs_pack::cache::varp::VarPlayerScope;
 use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_protocol::network::game::server_prot::ServerProt;
+use rs_protocol::network::game::zone_prot::ZoneProt;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::server;
-use rs_test::talk::{Conversation, converse, converse_until, talk_to};
+use rs_test::talk::{Conversation, converse, converse_to, converse_until, talk_to};
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 
@@ -41,6 +43,9 @@ const ENTRANCE: (u16, u16) = (3247, 3197);
 const OUTSIDE: (u16, u16) = (3246, 3198);
 /// Square 60_86's south-west tile.
 const SQUARE: (u16, u16) = (60 * 64, 86 * 64);
+
+/// The varclient that raises a Task's popup.
+const POPUP: u16 = 1425;
 
 const ATTACK: usize = 0;
 const DEFENCE: usize = 1;
@@ -362,7 +367,10 @@ fn no_leaves_the_quest_unstarted() {
 }
 
 /// The cutscene as G (mnW-_66CABo, 2011-05-20) @92-118 has it: the four walk in from the
-/// hall's door (Ilona to 37,34, Kayle to 36,28) before Reese's first line; the music track The
+/// hall's door (Ilona to 37,37, Kayle to 36,31) before Reese's first line, under a camera on
+/// 36,42 that looks at 37,36 (solved from K, 6DmJ0a_hqDk, 2011-03-18, @53.9); the player is in
+/// none of its frames, so behind the chamber's wall, and beside Xenia on 37,23 after it (K
+/// @79.5-81); the Kayle that guards the hall is not there yet. The music track The
 /// Pact unlocks after Xenia's guard line (A, 1_PcjadyUpU, @55.2 then @56), not during; the
 /// cutscene ends at stage 11 and the wound waits for the player to walk on.
 #[test]
@@ -389,25 +397,107 @@ fn the_entrance_plays_the_cutscene_in_a_copy_of_the_catacombs() {
             first.messages
         );
         let (_, ix, _, iz) = npc(engine, &client, &["lumbcat_prisoner_cutscene"]).expect("Ilona");
-        assert_eq!((ix, iz), local(engine, &client, 37, 34), "Ilona walked in");
+        assert_eq!((ix, iz), local(engine, &client, 37, 37), "Ilona walked in");
         let (_, kx, _, kz) = npc(engine, &client, &["kayle_9639"]).expect("Kayle");
-        assert_eq!((kx, kz), local(engine, &client, 36, 28), "Kayle walked in");
+        assert_eq!((kx, kz), local(engine, &client, 36, 31), "Kayle walked in");
+        let (px, _, pz) = at(engine, &client);
+        assert_eq!((px, pz), local(engine, &client, 39, 23), "out of shot");
+        // Who faces whom, line by line (G, mnW-_66CABo, 2011-05-20, @101-114.6).
+        let faces = |engine: &Engine, client: &HarnessClient, want: &[(&str, (u16, u16))]| {
+            for &(name, (lx, lz)) in want {
+                let id = id(engine, "npc", name);
+                let (x, z) = local(engine, client, lx, lz);
+                let facing = engine
+                    .npc_list
+                    .npcs
+                    .iter()
+                    .flatten()
+                    .filter(|n| n.npc.uid.id() == id)
+                    .map(|n| n.npc.facing())
+                    .next();
+                assert_eq!(
+                    facing,
+                    Some(Some((CoordGrid::fine(x, 1), CoordGrid::fine(z, 1)))),
+                    "{name} faces {lx},{lz}"
+                );
+            }
+        };
+        let (reese, kayle) = ("reese_9637", "kayle_9639");
+        let (caitlin, ilona) = ("caitlin_9638", "lumbcat_prisoner_cutscene");
+        faces(
+            engine,
+            &client,
+            &[
+                (reese, (36, 31)),
+                (kayle, (36, 32)),
+                (caitlin, (38, 37)),
+                (ilona, (37, 38)),
+            ],
+        );
+        assert!(npc(engine, &client, &["kayle"]).is_none(), "one Kayle only");
+        let origin = engine.harness_player(client.pid).unwrap().build_area.origin;
+        let shot = |x: u16, z: u16| {
+            let (x, z) = local(engine, &client, x, z);
+            (
+                (x - origin.zone_origin_x()) as u8,
+                (z - origin.zone_origin_z()) as u8,
+            )
+        };
+        let ((mx, mz), (lx, lz)) = (shot(36, 42), shot(37, 36));
+        assert_eq!(
+            server::cam_movetos(&first.packets),
+            [(mx, mz, 320, 232, 100)]
+        );
+        assert_eq!(server::cam_lookats(&first.packets), [(lx, lz, 0, 232, 100)]);
+        // What each line turns them to, and what stays as it was.
+        let mut lines = Conversation::default();
+        for (line, want) in [
+            (
+                "We made a blood pact, Kayle!",
+                vec![(reese, (36, 35)), (caitlin, (38, 37))],
+            ),
+            (
+                "Do we have to take this idiot?",
+                vec![(caitlin, (37, 36)), (reese, (36, 35)), (kayle, (37, 36))],
+            ),
+            ("Yes! The blood pact!", vec![(reese, (38, 36))]),
+            ("Shut up!", vec![(reese, (37, 37)), (caitlin, (37, 36))]),
+            ("Kayle, you stay here.", vec![(reese, (36, 35))]),
+            (
+                "You, come on.",
+                vec![(reese, (37, 37)), (kayle, (37, 36)), (ilona, (37, 38))],
+            ),
+        ] {
+            let t = converse_until(engine, &mut client, line, 60);
+            assert!(t.said(line), "{line}: {:?}", t.texts);
+            faces(engine, &client, &want);
+            lines.texts.extend(t.texts);
+            lines.messages.extend(t.messages);
+        }
+        says(
+            &lines,
+            &["We made a blood pact, Kayle! The three of us are in this all the way."],
+        );
+        assert!(
+            !unlocked(&lines.messages),
+            "not during: {:?}",
+            lines.messages
+        );
         let t = play(engine, &mut client, &[], 20, |e, c, t| {
             stage(e, c) == 11 && t.said("Looks like there's a guard in the room ahead.")
         });
-        says(
-            &t,
-            &[
-                "We made a blood pact, Kayle! The three of us are in this all the way.",
-                "Kayle, you stay here. Guard the door.",
-                "Looks like there's a guard in the room ahead.",
-            ],
-        );
+        says(&t, &["Looks like there's a guard in the room ahead."]);
         assert!(
             unlocked(&t.messages),
             "after the guard line: {:?}",
             t.messages
         );
+        assert_eq!(server::of(&t.packets, ServerProt::CamReset).count(), 1);
+        let (px, _, pz) = at(engine, &client);
+        assert_eq!((px, pz), local(engine, &client, 37, 23));
+        let (_, xx, _, xz) = npc(engine, &client, &["xenia_9636"]).expect("Xenia");
+        assert_eq!((xx, xz), local(engine, &client, 37, 22));
+        assert!(npc(engine, &client, &["kayle"]).is_some(), "on guard");
         settle(engine, &mut client, 5);
         assert_eq!(
             stage(engine, &client),
@@ -441,14 +531,22 @@ fn walking_on_gets_xenia_wounded() {
         assert_eq!(stage(engine, &client), 11);
         set_recording(true);
         forget_calls();
-        let (x, z) = local(engine, &client, 37, 28);
+        // She follows him to the hall's first row, two squares out (G @124-127.4).
+        let (x, z) = local(engine, &client, 37, 27);
         engine.harness_telejump(client.pid, x, 1, z);
         let t = play(engine, &mut client, &[], 5, |e, c, t| {
             stage(e, c) == 12 && t.said("I'll follow you")
         });
         let damage = calls_for("npc_damage");
         set_recording(false);
-        assert!(damage.iter().any(|d| d.ends_with(",1")), "{damage:?}");
+        // The ranged mark (hitmark 1), from his stone.
+        assert!(damage.iter().any(|d| d == "1,1"), "{damage:?}");
+        assert!(
+            t.packets.iter().any(|(_, body)| body.windows(10).any(|w| {
+                w[0] == ZoneProt::MapProjAnim as u8 && w[6..10] == [0x0b, 0x12, 40, 36]
+            })),
+            "Kayle's stone"
+        );
         says(
             &t,
             &["Ah...", "It looks like I'm too old for this after all."],
@@ -460,6 +558,28 @@ fn walking_on_gets_xenia_wounded() {
             (x, 1, z)
         });
         no_script_errors(engine, "wound");
+    });
+}
+
+/// After the cutscene Xenia walks behind the player (the sources' transcript; G @124-126).
+#[test]
+fn xenia_follows_into_the_catacombs() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "bp_follow", 11);
+        enter(engine, &mut client, 10, |_, _, t| {
+            t.said("Looks like there's a guard in the room ahead.")
+        });
+        let (x, z) = local(engine, &client, 37, 26);
+        engine.harness_telejump(client.pid, x, 1, z);
+        settle(engine, &mut client, 8);
+        let (_, nx, _, nz) = npc(engine, &client, &["xenia_9636"]).expect("Xenia");
+        assert!(
+            nx.abs_diff(x) + nz.abs_diff(z) <= 2,
+            "beside him: {nx},{nz}"
+        );
+        assert_eq!(stage(engine, &client), 11, "the doorway is one square out");
+        no_script_errors(engine, "Xenia follows");
     });
 }
 
@@ -485,7 +605,8 @@ fn kayle_falls_and_drops_his_sling() {
         client.op_npc(2, nid);
         for _ in 0..60 {
             client.send(ClientProt::NoTimeout, &[]);
-            settle(engine, &mut client, 1);
+            // Nothing read: his line opens as he falls.
+            engine.cycle();
             if npc(engine, &client, &["lumbcat_ranger_defeated"]).is_some() {
                 break;
             }
@@ -496,32 +617,46 @@ fn kayle_falls_and_drops_his_sling() {
         );
         assert_eq!(stage(engine, &client), 20);
 
-        let t = talk(
+        // G (mnW-_66CABo, 2011-05-20) @155: his first line opens by itself.
+        let t = play(
             engine,
             &mut client,
-            &["lumbcat_ranger_defeated"],
             &["No. Just give me your stuff and get out of here."],
+            6,
+            |_, _, t| t.said("I think the second cultist was using magic."),
         );
-        says(&t, &["Are - are you going to kill me?"]);
+        says(
+            &t,
+            &[
+                "Are - are you going to kill me?",
+                "I don't think that cultist will be any more trouble.",
+            ],
+        );
         settle(engine, &mut client, 5);
         assert_eq!(stage(engine, &client), 25);
-        let sling = id(engine, "obj", "lumbcat_bow");
-        client.op_obj(3, kx, kz, sling);
-        for _ in 0..10 {
-            client.send(ClientProt::NoTimeout, &[]);
-            settle(engine, &mut client, 1);
-        }
-        assert_eq!(held(engine, &client, "lumbcat_bow"), 1);
-        // Spared, he still leaves his "always drops" (2011 wiki, Kayle, rev 539455, 17 April
-        // 2011): bones and 50 bronze arrows beside the sling.
-        for (name, count) in [("bronze_arrow", 50), ("bones", 1)] {
-            let obj = id(engine, "obj", name);
-            client.op_obj(3, kx, kz, obj);
-            for _ in 0..5 {
-                client.send(ClientProt::NoTimeout, &[]);
-                settle(engine, &mut client, 1);
+        // G @170: TASK COMPLETE, after her second line.
+        assert!(server::varcs(&t.packets).contains(&(POPUP, 3525)));
+        // She has walked up to the player (F, trnXcXDKn6Y, 2011-03-08, @268-272).
+        let (_, xx, _, xz) = npc(engine, &client, &["xenia_9636"]).expect("Xenia");
+        let (px, _, pz) = at(engine, &client);
+        assert!(
+            xx.abs_diff(px) <= 6 && xz.abs_diff(pz) <= 6,
+            "Xenia at {xx},{xz}, the player at {px},{pz}"
+        );
+        assert!(npc(engine, &client, &["lumbcat_ranger_defeated"]).is_none());
+        // Only the sling is left (G @172: "Take Kayle's sling / 2 more options").
+        let lies = |e: &mut Engine, c: &mut HarnessClient, name: &str| {
+            let obj = id(e, "obj", name);
+            c.op_obj(3, kx, kz, obj);
+            for _ in 0..10 {
+                c.send(ClientProt::NoTimeout, &[]);
+                settle(e, c, 1);
             }
-            assert_eq!(held(engine, &client, name), count, "{name}");
+            held(e, c, name)
+        };
+        assert_eq!(lies(engine, &mut client, "lumbcat_bow"), 1);
+        for name in ["bronze_arrow", "bones"] {
+            assert_eq!(lies(engine, &mut client, name), 0, "{name}");
         }
         no_script_errors(engine, "Kayle");
     });
@@ -531,7 +666,7 @@ fn kayle_falls_and_drops_his_sling() {
 fn the_winch_opens_the_spear_walls() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_world(crate::MEMBERS, |engine| {
-        let mut client = login(engine, "bp_winch", 35);
+        let mut client = login(engine, "bp_winch", 30);
         enter(engine, &mut client, 3, |e, c, _| source(e, c).is_some());
         assert!(in_square(source(engine, &client)));
         let winch = local(engine, &client, 31, 30);
@@ -540,9 +675,37 @@ fn the_winch_opens_the_spear_walls() {
         settle(engine, &mut client, 2);
         let loc = id(engine, "loc", "winch_48791");
         client.op_loc(1, winch.0, winch.1, loc);
-        let t = play(engine, &mut client, &[], 3, |e, c, _| stage(e, c) == 40);
+        let t = play(engine, &mut client, &[], 3, |e, c, _| stage(e, c) == 35);
         says(&t, &["You operate the winch. The gates creak open."]);
+        assert_eq!(stage(engine, &client), 35);
+        // G (mnW-_66CABo, 2011-05-20) @222: TASK COMPLETE as the gates drop; then out by the east
+        // gate, in by the west one (@224-227), and up to Caitlin (@228), who is dealt with only now.
+        assert!(server::varcs(&t.packets).contains(&(POPUP, 3528)));
+        let (nid, cx, _, cz) =
+            npc(engine, &client, &["lumbcat_mage_defeated"]).expect("Caitlin waits, defeated");
+        talk_to(&mut client, nid);
+        let t = play(
+            engine,
+            &mut client,
+            &["Time for you to die!"],
+            8,
+            |_, _, t| t.said("I think the third cultist was a melee fighter."),
+        );
+        says(
+            &t,
+            &[
+                "What are you waiting for? Finish me!",
+                "I heard you killed the second cultist.",
+                "I think the third cultist was a melee fighter.",
+            ],
+        );
+        settle(engine, &mut client, 5);
         assert_eq!(stage(engine, &client), 40);
+        let (px, _, pz) = at(engine, &client);
+        assert!(
+            px.abs_diff(cx) <= 2 && pz.abs_diff(cz) <= 2,
+            "the player walked round to her: {px},{pz}"
+        );
         no_script_errors(engine, "winch");
     });
 }
@@ -585,6 +748,13 @@ fn untying_ilona_ends_the_quest_outside() {
             [ATTACK, STRENGTH, DEFENCE, RANGED, MAGIC].map(|s| p.stats.xp[s])
         };
         let before = xp(engine, &client);
+        // The quest area marked from the quest-start window (%varplayerbit_6913).
+        let v = id(engine, "varp", "varplayer_1593");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(v.g2(), VarValue::Int(170));
         enter(engine, &mut client, 3, |e, c, _| source(e, c).is_some());
         assert!(in_square(source(engine, &client)));
         let (nid, ix, iy, iz) = npc(engine, &client, &["lumbcat_prisoner_tied"]).expect("Ilona");
@@ -608,6 +778,27 @@ fn untying_ilona_ends_the_quest_outside() {
             ],
         );
         assert_eq!(stage(engine, &client), 60);
+        // The quest area's map mark (struct_968's param_847) goes with the quest.
+        assert_eq!(
+            varp(engine, &client, "varplayer_1593") & 0x1FF,
+            0,
+            "the map mark"
+        );
+        // G (mnW-_66CABo, 2011-05-20) @422.9-424.3 and F (trnXcXDKn6Y, 2011-03-08) @685-690: the
+        // Task "The Blood Pact" (346) comes once the scroll is closed.
+        let open = watch(engine, &mut client, 10);
+        for seen in [&t.packets, &open.packets] {
+            assert!(
+                !server::varcs(seen).contains(&(POPUP, 346)),
+                "the Task waits for the scroll"
+            );
+        }
+        engine.harness_close_modal(client.pid);
+        let closed = watch(engine, &mut client, 10);
+        assert!(
+            server::varcs(&closed.packets).contains(&(POPUP, 346)),
+            "the Task after the scroll"
+        );
         // G (mnW-_66CABo, 2011-05-20) @416: the scroll's heading and rewards; no arrow or rune
         // boxes by May 2011. Each scroll line is its own text.
         for line in [
@@ -919,5 +1110,475 @@ fn caitlin_attacks_a_player_across_the_chasm() {
         set_recording(false);
         assert!(!hits.is_empty(), "Caitlin casts at the player unprovoked");
         no_script_errors(engine, "Caitlin hunts");
+    });
+}
+
+/// One tick at a time, for `ticks`: the game messages and packets seen.
+fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
+    let mut out = Conversation::default();
+    for tick in 0..ticks {
+        if tick % 10 == 0 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
+        engine.cycle();
+        let packets = client.packets();
+        out.messages.extend(
+            HarnessClient::game_messages(&packets)
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+        out.packets.extend(packets);
+    }
+    out
+}
+
+/// Kayle's throws (seq 14867) while `ticks` pass; every other npc's animations are logged too.
+fn kayle_swings(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> usize {
+    forget_calls();
+    set_recording(true);
+    watch(engine, client, ticks);
+    let swings = calls_for("npc_anim")
+        .iter()
+        .filter(|a| a.starts_with("14867,"))
+        .count();
+    set_recording(false);
+    swings
+}
+
+/// Kayle's throw: seq 14867 (his own block, 14863-14867), and spotanim 2834, the stone, from him to
+/// the player (cache 786; seen in flight on LZPtFiPXWLk, 2011-07-02, 112.4-112.7 s). Nothing plays
+/// at the launch (113.7-114.1 s) or on the hit (112.8-113.4 s). At five tiles the stone leaves at
+/// cycle 35 and lands at 65, and the hit comes with it, two ticks on.
+#[test]
+fn kayle_slings_a_stone() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "bp_kayle_stone", 12);
+        enter(engine, &mut client, 3, |e, c, _| source(e, c).is_some());
+        let (x, z) = local(engine, &client, 37, 34);
+        engine.harness_telejump(client.pid, x, 1, z);
+        // dx, dz, then past the target: the spotanim, heights 40 and 36, cycles 35 to 65, angle 15.
+        let stone = |body: &[u8]| {
+            body.windows(14).any(|w| {
+                w[0] == ZoneProt::MapProjAnim as u8
+                    && w[2] == 0
+                    && w[3] == -5i8 as u8
+                    && w[6..8] == 2834u16.to_be_bytes()
+                    && w[8..13] == [40, 36, 0, 35, 0]
+                    && w[13] == 65
+            })
+        };
+        let mut thrown = None;
+        let mut hit = None;
+        let mut throws = 0;
+        // The whole world's npcs are in the log: a gfx of Kayle's would come at every throw.
+        let mut at_throw: Option<Vec<String>> = None;
+        for tick in 0..16 {
+            forget_calls();
+            set_recording(true);
+            let seen = watch(engine, &mut client, 1);
+            if thrown.is_none() && seen.packets.iter().any(|(_, body)| stone(body)) {
+                thrown = Some(tick);
+            }
+            if thrown.is_some() && hit.is_none() && !calls_for("damage").is_empty() {
+                hit = Some(tick);
+            }
+            if calls_for("npc_anim").contains(&"14867,0".to_string()) {
+                throws += 1;
+                let now = calls_for("spotanim_npc");
+                at_throw = Some(match at_throw {
+                    None => now,
+                    Some(was) => was.into_iter().filter(|g| now.contains(g)).collect(),
+                });
+            }
+            assert!(
+                calls_for("spotanim_pl").is_empty(),
+                "nothing on the hit: {:?}",
+                calls_for("spotanim_pl")
+            );
+            set_recording(false);
+        }
+        let thrown = thrown.expect("the stone flies");
+        assert!(throws >= 3, "{throws} throws");
+        assert_eq!(at_throw, Some(Vec::new()), "nothing at the launch");
+        assert_eq!(
+            hit.expect("the hit") - thrown,
+            2,
+            "it lands as the stone does"
+        );
+        no_script_errors(engine, "Kayle's stone");
+    });
+}
+
+/// Not before Xenia is wounded: the cutscene's end walks nobody into his slings.
+#[test]
+fn kayle_waits_until_xenia_is_wounded() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "bp_kayle_waits", 11);
+        enter(engine, &mut client, 3, |e, c, _| source(e, c).is_some());
+        assert!(in_square(source(engine, &client)));
+        let (x, z) = local(engine, &client, 37, 28);
+        engine.harness_telejump(client.pid, x, 1, z);
+        play(engine, &mut client, &[], 5, |e, c, t| {
+            stage(e, c) == 12 && t.said("I'll follow you")
+        });
+        assert_eq!(stage(engine, &client), 12);
+        settle(engine, &mut client, 8);
+        assert_eq!(kayle_swings(engine, &mut client, 12), 0, "left by the door");
+        let (x, z) = local(engine, &client, 37, 27);
+        engine.harness_telejump(client.pid, x, 1, z);
+        assert!(
+            kayle_swings(engine, &mut client, 20) >= 2,
+            "and now he attacks"
+        );
+        no_script_errors(engine, "Kayle waits");
+    });
+}
+
+/// P (boTundvanB4, 2011-03-09) @545: "You can't operate the winch while you are under attack.",
+/// with Caitlin already down.
+#[test]
+fn the_winch_is_refused_right_after_the_fight() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let (mut client, nid) = across_from_caitlin(engine, "bp_winch_busy");
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Magic as usize] = 99;
+        set_recording(true);
+        forget_calls();
+        for _ in 0..60 {
+            watch(engine, &mut client, 1);
+            if !calls_for("damage").is_empty() {
+                break;
+            }
+        }
+        set_recording(false);
+        set_stage(engine, &client, 30);
+        let winch = local(engine, &client, 31, 30);
+        let (x, z) = local(engine, &client, 31, 31);
+        engine.harness_telejump(client.pid, x, 1, z);
+        let loc = id(engine, "loc", "winch_48791");
+        client.op_loc(1, winch.0, winch.1, loc);
+        let t = watch(engine, &mut client, 7);
+        assert!(
+            t.messages
+                .iter()
+                .any(|m| m == "You can't operate the winch while you are under attack."),
+            "{:?}",
+            t.messages
+        );
+        assert_eq!(stage(engine, &client), 30);
+        no_script_errors(engine, "winch refused");
+    });
+}
+
+/// The Tasks 371 "Just Can't Get the Staff" and 374 "Reach Out and Touch Someone": G
+/// (mnW-_66CABo, 2011-05-20) @246 on wielding Caitlin's staff; F (trnXcXDKn6Y, 2011-03-08) @290
+/// on wielding Kayle's sling.
+#[test]
+fn wielding_the_cultists_weapons_completes_their_tasks() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "bp_tasks", 40);
+        for (obj, bit, task) in [("lumbcat_bow", 18, 374), ("lumbcat_staff", 15, 371)] {
+            let done = |e: &Engine, c: &HarnessClient| varp(e, c, "varplayer_1956") >> bit & 1;
+            assert_eq!(done(engine, &client), 0, "{obj}");
+            give(engine, &client, 0, obj, 1);
+            let o = id(engine, "obj", obj);
+            client.if_button(2, BACKPACK, 0, o);
+            let t = watch(engine, &mut client, 3);
+            assert_eq!(done(engine, &client), 1, "{obj}");
+            assert!(server::varcs(&t.packets).contains(&(POPUP, task)), "{obj}");
+        }
+        no_script_errors(engine, "weapon tasks");
+    });
+}
+
+/// Reese, killed: G (mnW-_66CABo, 2011-05-20) @370-381. His line opens by itself; the player
+/// strikes; Ilona calls out with the tomb still whole, and it breaks under her line.
+#[test]
+fn the_tomb_breaks_while_ilona_calls_out() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "bp_reese", 40);
+        enter(engine, &mut client, 3, |e, c, _| source(e, c).is_some());
+        {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            for s in [ATTACK, STRENGTH, DEFENCE] {
+                p.stats.levels[s] = 99;
+                p.stats.base_levels[s] = 99;
+            }
+        }
+        let door = local(engine, &client, 26, 23);
+        let (x, z) = local(engine, &client, 26, 24);
+        engine.harness_telejump(client.pid, x, 0, z);
+        settle(engine, &mut client, 2);
+        let loc = id(engine, "loc", "lumbcat_catacombs_tomb_door");
+        client.op_loc(1, door.0, door.1, loc);
+        play(
+            engine,
+            &mut client,
+            &["I'm your worst nightmare, Zamorakian scum!"],
+            8,
+            |e, c, _| stage(e, c) == 45,
+        );
+        let (nid, ..) = npc(engine, &client, &["reese_9624"]).expect("Reese fights");
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        client.op_npc(2, nid);
+        for _ in 0..60 {
+            if stage(engine, &client) == 50 {
+                break;
+            }
+            client.send(ClientProt::NoTimeout, &[]);
+            engine.cycle();
+            let _ = at(engine, &client);
+        }
+        assert_eq!(stage(engine, &client), 50);
+        let broken = id(engine, "loc", "lumbcat_catacombs_tomb_broken").to_string();
+        set_recording(true);
+        forget_calls();
+        let help = "Help! Untie me so we can get out of here!";
+        // Twice: he takes three ticks to die, with no box open.
+        for _ in 0..2 {
+            let t = converse_to(
+                engine,
+                &mut client,
+                &["Time for you to die!"],
+                Some(help),
+                80,
+            );
+            if t.said(help) {
+                break;
+            }
+        }
+        let broke = || calls_for("loc_change").iter().any(|l| *l == broken);
+        assert!(!broke(), "the tomb is whole yet");
+        let t = watch(engine, &mut client, 5);
+        assert!(broke(), "the tomb breaks under her line");
+        set_recording(false);
+        assert!(!server::varcs(&t.packets).contains(&(POPUP, 3527)));
+        let t = converse(engine, &mut client, &[], 20);
+        assert!(server::varcs(&t.packets).contains(&(POPUP, 3527)));
+        no_script_errors(engine, "Reese");
+    });
+}
+
+/// Walks to square 60_86's local tile (lx, lz) by clicking it, as a player does.
+fn walk(engine: &mut Engine, client: &mut HarnessClient, lx: u16, lz: u16) {
+    let (x, z) = local(engine, client, lx, lz);
+    client.move_gameclick(x, z);
+    for _ in 0..40 {
+        client.send(ClientProt::NoTimeout, &[]);
+        settle(engine, client, 1);
+        let (ax, _, az) = at(engine, client);
+        if (ax, az) == (x, z) {
+            return;
+        }
+    }
+    let here = source(engine, client).map(|(x, y, z)| (x - SQUARE.0, y, z - SQUARE.1));
+    panic!("walking to {lx},{lz}, stuck at {here:?}");
+}
+
+/// Attacks `nid`, again whenever the player has stopped, until the quest is at `want`.
+fn fight(engine: &mut Engine, client: &mut HarnessClient, nid: u16, want: i32) {
+    for tick in 0..240 {
+        if stage(engine, client) >= want {
+            return;
+        }
+        if tick % 12 == 0 {
+            client.op_npc(2, nid);
+        }
+        client.send(ClientProt::NoTimeout, &[]);
+        // One tick, with nothing read: what opens as he falls is left for the next talk.
+        engine.cycle();
+    }
+    panic!("still at {} in the fight for {want}", stage(engine, client));
+}
+
+/// Takes the weapon lying at (x, z) off the floor (G @172: "Take Kayle's sling") and wields it.
+fn take_and_wield(engine: &mut Engine, client: &mut HarnessClient, name: &str, x: u16, z: u16) {
+    let obj = id(engine, "obj", name);
+    assert_eq!(held(engine, client, name), 0, "{name} is on the floor");
+    client.op_obj(3, x, z, obj);
+    for _ in 0..40 {
+        client.send(ClientProt::NoTimeout, &[]);
+        settle(engine, client, 1);
+        if held(engine, client, name) == 1 {
+            break;
+        }
+    }
+    assert_eq!(held(engine, client, name), 1, "{name} taken");
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let slot = {
+        let p = engine.harness_player(client.pid).unwrap();
+        (0..28)
+            .find(|&s| p.invs[&inv].has_at(s, obj))
+            .expect("its slot")
+    };
+    client.if_button(2, BACKPACK, slot, obj);
+    settle(engine, client, 3);
+    let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+    let p = engine.harness_player(client.pid).unwrap();
+    assert!(p.invs[&worn].has_at(3, obj), "{name} wielded");
+}
+
+/// The quest from Xenia to the reward as a player plays it: every step is a click, a walk or a
+/// dialogue answer. Only the player's combat stats are given. The order is G's
+/// (mnW-_66CABo, 2011-05-20): Caitlin falls @211.5, the winch @217-222, round to her @224-228.
+#[test]
+fn the_whole_quest_is_played_by_walking_and_clicking() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "bp_whole", 0);
+        {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            for s in [ATTACK, STRENGTH, DEFENCE, RANGED, MAGIC] {
+                p.stats.levels[s] = 99;
+                p.stats.base_levels[s] = 99;
+            }
+        }
+        to_the_window(engine, &mut client);
+        window(engine, &mut client, "quest_intro:startyes_layer");
+        assert_eq!(stage(engine, &client), 10);
+
+        // Down, the cutscene, and on into the hall: Xenia is wounded.
+        enter(engine, &mut client, 60, |_, _, t| {
+            t.said("Looks like there's a guard in the room ahead.")
+        });
+        settle(engine, &mut client, 2);
+        walk(engine, &mut client, 37, 27);
+        let t = play(engine, &mut client, &[], 20, |_, _, t| {
+            t.said("The first cultist is using a ranged weapon") && t.unanswered.is_some()
+        });
+        says(&t, &["Ah..."]);
+        assert_eq!(stage(engine, &client), 12);
+
+        // Kayle. Walking on shuts her menu.
+        walk(engine, &mut client, 37, 30);
+        let (nid, kx, _, kz) = npc(engine, &client, &["kayle"]).expect("Kayle");
+        fight(engine, &mut client, nid, 20);
+        let t = play(
+            engine,
+            &mut client,
+            &["No. Just give me your stuff and get out of here."],
+            10,
+            |_, _, t| t.said("I think the second cultist was using magic."),
+        );
+        says(&t, &["Are - are you going to kill me?"]);
+        settle(engine, &mut client, 3);
+        assert_eq!(stage(engine, &client), 25);
+        take_and_wield(engine, &mut client, "lumbcat_bow", kx, kz);
+
+        // Caitlin, shot across the chasm.
+        walk(engine, &mut client, 33, 39);
+        walk(engine, &mut client, 31, 39);
+        walk(engine, &mut client, 29, 34);
+        let (nid, cx, _, cz) = npc(engine, &client, &["caitlin"]).expect("Caitlin");
+        fight(engine, &mut client, nid, 30);
+        // Out of combat, then the winch, which lets the player round to her.
+        watch(engine, &mut client, 10);
+        let winch = local(engine, &client, 31, 30);
+        let loc = id(engine, "loc", "winch_48791");
+        client.op_loc(1, winch.0, winch.1, loc);
+        let t = play(engine, &mut client, &[], 3, |_, _, t| {
+            t.said("You operate the winch. The gates creak open.")
+        });
+        says(&t, &["You operate the winch. The gates creak open."]);
+        assert_eq!(stage(engine, &client), 35);
+        walk(engine, &mut client, 30, 28);
+        walk(engine, &mut client, 30, 25);
+        walk(engine, &mut client, 22, 25);
+        walk(engine, &mut client, 22, 29);
+        let (nid, ..) = npc(engine, &client, &["lumbcat_mage_defeated"]).expect("Caitlin, down");
+        talk_to(&mut client, nid);
+        play(
+            engine,
+            &mut client,
+            &["Time for you to die!"],
+            12,
+            |_, _, t| t.said("I think the third cultist was a melee fighter."),
+        );
+        settle(engine, &mut client, 3);
+        assert_eq!(stage(engine, &client), 40);
+        take_and_wield(engine, &mut client, "lumbcat_staff", cx, cz);
+
+        // The stairs at the end of her room; Xenia stops him first (J @368, M @232).
+        let stairs = local(engine, &client, 18, 29);
+        let loc = id(engine, "loc", "lumbcat_grand_stairs_top");
+        for answer in ["Stay where you are.", "Go downstairs anyway."] {
+            client.op_loc(1, stairs.0, stairs.1, loc);
+            let t = play(engine, &mut client, &[answer], 4, |_, _, t| {
+                t.said("Come back here and I can help you.") && t.unanswered.is_none()
+            });
+            says(&t, &["The last cultist is a melee fighter"]);
+            settle(engine, &mut client, 3);
+            assert_eq!(
+                at(engine, &client).1,
+                u8::from(answer.starts_with("Stay")),
+                "{answer}"
+            );
+        }
+
+        // The tomb, Reese and Ilona.
+        walk(engine, &mut client, 23, 25);
+        let door = local(engine, &client, 26, 23);
+        let loc = id(engine, "loc", "lumbcat_catacombs_tomb_door");
+        client.op_loc(1, door.0, door.1, loc);
+        play(
+            engine,
+            &mut client,
+            &["I'm your worst nightmare, Zamorakian scum!"],
+            12,
+            |e, c, _| stage(e, c) == 45,
+        );
+        assert_eq!(stage(engine, &client), 45);
+        let (nid, ..) = npc(engine, &client, &["reese_9624"]).expect("Reese fights");
+        fight(engine, &mut client, nid, 50);
+        let t = play(
+            engine,
+            &mut client,
+            &["Time for you to die!"],
+            10,
+            |_, _, t| t.said("Help! Untie me so we can get out of here!"),
+        );
+        says(&t, &["You've beaten me, adventurer."]);
+        settle(engine, &mut client, 3);
+        assert_eq!(stage(engine, &client), 52);
+        let (nid, ..) = npc(engine, &client, &["lumbcat_prisoner_tied"]).expect("Ilona");
+        client.op_npc(1, nid);
+        let t = play(
+            engine,
+            &mut client,
+            &["It was nothing.", "I think I'll go now."],
+            30,
+            |e, c, _| stage(e, c) == 60,
+        );
+        says(&t, &["Gods...Saradomin...We're out."]);
+        assert_eq!(stage(engine, &client), 60);
+        assert_eq!(source(engine, &client), None);
+        no_script_errors(engine, "the whole quest");
+    });
+}
+
+/// 2011 wiki, The Blood Pact, rev 557205 (3 May 2011): "If you log out and back in during the
+/// quest, you would appear at the entrance". From there the way in is open again.
+#[test]
+fn a_relog_in_the_catacombs_comes_back_at_the_entrance() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "bp_relog", 30);
+        enter(engine, &mut client, 3, |e, c, _| source(e, c).is_some());
+        assert!(in_square(source(engine, &client)));
+        walk(engine, &mut client, 37, 29);
+        let mut client = engine
+            .harness_relog(client.pid, "bp_relog")
+            .expect("login again");
+        settle(engine, &mut client, 5);
+        assert_eq!(at(engine, &client), (OUTSIDE.0, 0, OUTSIDE.1));
+        assert_eq!(stage(engine, &client), 30, "the quest as it was");
+        enter(engine, &mut client, 3, |e, c, _| source(e, c).is_some());
+        assert!(in_square(source(engine, &client)), "in again");
+        assert!(npc(engine, &client, &["lumbcat_mage_defeated"]).is_some());
+        no_script_errors(engine, "relog");
     });
 }
