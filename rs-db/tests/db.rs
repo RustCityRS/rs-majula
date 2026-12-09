@@ -1,11 +1,11 @@
 use rs_db::{
     ACTIVITY_STEP_MS, AccountDeleted, AppealFiled, CROWDED_ADDRESS, CROWDED_BROWSER, ChatLog,
-    Claim, ClanFounded, ClanVar, Db, LobbyVisit, LogBatch, LoginAdmission, LoginDevice, MAX_OTHERS,
-    ModAction, NewAppeal, NewPlayer, NewRecovery, NewReplay, NewSnapshot, PlayerName, PlayerSave,
-    RECOVERIES_PER_ADDRESS, RECOVERIES_WAITING, RESET_LOCKED, Reconciled, RecoveryAnswers,
-    RecoveryDecided, RecoveryFiled, ReplayChunk, ReplayReport, ReplayStore, Sanctions, SavePoint,
-    SaveResult, ScriptErrorLog, SessionLog, TimelineCursor, Turns, WealthEvent, WorldEndpoint,
-    WorldStatus, log_type, refusal, transfer,
+    Claim, ClanFounded, ClanVar, Db, HISCORE_CATEGORIES, LobbyVisit, LogBatch, LoginAdmission,
+    LoginDevice, MAX_OTHERS, MIN_RANKED_LEVEL, ModAction, NewAppeal, NewPlayer, NewRecovery,
+    NewReplay, NewSnapshot, PlayerName, PlayerSave, RECOVERIES_PER_ADDRESS, RECOVERIES_WAITING,
+    RESET_LOCKED, Reconciled, RecoveryAnswers, RecoveryDecided, RecoveryFiled, ReplayChunk,
+    ReplayReport, ReplayStore, Sanctions, SavePoint, SaveResult, ScriptErrorLog, SessionLog,
+    TimelineCursor, Turns, WealthEvent, WorldEndpoint, WorldStatus, log_type, refusal, transfer,
 };
 use rs_util::base37::to_userhash;
 use sqlx::postgres::PgPoolOptions;
@@ -123,7 +123,7 @@ async fn players_see_change_export_and_delete_their_account(pool: PgPool) {
         "{json}"
     );
     assert!(!json.contains("argon2id"), "{json}");
-    assert!(json.contains(r#""email_status": 3"#), "{json}");
+    assert!(json.contains(r#""email_status": 0"#), "{json}");
     assert!(
         json.contains(r#""name": "Spoons""#) && json.contains(r#""friend": "Test 43""#),
         "{json}"
@@ -246,7 +246,9 @@ async fn new_accounts_get_lobby_details_that_staff_can_change(pool: PgPool) {
     assert_eq!(account.display_name, player(42).display_name);
     assert_eq!(account.gender, None);
     assert!(!account.subscribed && !account.underage && account.account_guardian);
-    assert_eq!(account.email_status, 3);
+    // Unregistered, as every account starts, and no recovery questions.
+    assert_eq!(account.email_status, 0);
+    assert_eq!(account.recovery_days, None);
     assert_eq!(
         (account.members_until_ms, account.date_of_birth_days),
         (None, None)
@@ -1176,8 +1178,15 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
     let db = Db::from_pool(pool.clone());
     // Attack 99 (13,034,431 XP) + Hitpoints 10.
     ranked(&db, 1, "Maxed", 0, &[(0, 130_344_310), (3, 11_540)]).await;
-    // Attack 40 + Runecrafting 2.
-    ranked(&db, 2, "Middle", 0, &[(0, 372_240), (3, 11_540), (20, 830)]).await;
+    // Attack 40 + Runecrafting 30.
+    ranked(
+        &db,
+        2,
+        "Middle",
+        0,
+        &[(0, 372_240), (3, 11_540), (20, 133_630)],
+    )
+    .await;
     // Same Attack as Middle, reached later.
     ranked(&db, 3, "Second", 0, &[(0, 372_240), (3, 11_540)]).await;
     // Never ranked: a J-Mod, and a banned player.
@@ -1196,11 +1205,12 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
     );
     assert_eq!(db.hiscores_count(1).await.unwrap(), 3);
 
-    // Overall: total level over the 19 skills (untrained ones count as 1).
+    // Overall: total level over every skill (untrained ones count as 1).
+    let skills = HISCORE_CATEGORIES.len() as i16 - 1;
     let overall = db.hiscores_page(0, 0, 10).await.unwrap();
     assert_eq!(names(&overall), ["Maxed", "Middle", "Second"]);
-    assert_eq!(overall[0].level, 99 + 10 + 17);
-    assert_eq!(overall[1].level, 40 + 10 + 2 + 16);
+    assert_eq!(overall[0].level, 99 + 10 + (skills - 2));
+    assert_eq!(overall[1].level, 40 + 10 + 30 + (skills - 3));
 
     // Untrained skills aren't ranked.
     assert_eq!(
@@ -1213,7 +1223,7 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
     assert!(second.rank(21).is_none());
 
     // Saving unchanged XP keeps your place; gaining XP moves you.
-    resave(&db, 2, &[(0, 372_240), (3, 11_540), (20, 830)]).await;
+    resave(&db, 2, &[(0, 372_240), (3, 11_540), (20, 133_630)]).await;
     assert_eq!(
         db.player_hiscores(2)
             .await
@@ -1238,7 +1248,7 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
 
     // An autosave doesn't touch the hiscores; the logout save does.
     db.claim_session(2, 1, 60).await.unwrap();
-    let more = stats_save(&[(0, 130_344_310), (3, 11_540), (20, 830)]);
+    let more = stats_save(&[(0, 130_344_310), (3, 11_540), (20, 133_630)]);
     assert_eq!(
         db.store_save(2, 1, &more).await.unwrap(),
         SaveResult::Stored
@@ -1261,7 +1271,42 @@ async fn hiscores_rank_saved_stats(pool: PgPool) {
     assert_eq!(tail.iter().map(|e| e.rank).collect::<Vec<_>>(), [2, 3]);
 }
 
-/// The migration's SQL backfill builds the same rows a save does.
+/// From 2011 a skill's table starts at level 30, as runescape.com's did; the
+/// earlier sites rank any trained skill. Overall has no floor.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn hiscores_rank_skills_from_their_floor(pool: PgPool) {
+    let db = Db::from_pool(pool.clone());
+    // Attack 30 (13,363 XP) and Defence 29 (12,031 XP).
+    ranked(
+        &db,
+        1,
+        "Thirty",
+        0,
+        &[(0, 133_630), (1, 120_310), (3, 11_540)],
+    )
+    .await;
+    assert_eq!(
+        names(&db.hiscores_page(1, 0, 10).await.unwrap()),
+        ["Thirty"]
+    );
+    let defence = db.hiscores_page(2, 0, 10).await.unwrap();
+    let ranks = db.player_hiscores(1).await.unwrap().unwrap();
+    assert!(ranks.rank(0).is_some());
+    assert!(ranks.rank(1).is_some());
+    if MIN_RANKED_LEVEL == 30 {
+        assert!(defence.is_empty());
+        assert_eq!(db.hiscores_count(2).await.unwrap(), 0);
+        assert!(ranks.rank(2).is_none());
+    } else {
+        assert_eq!(names(&defence), ["Thirty"]);
+        assert_eq!(ranks.rank(2).unwrap().rank, 1);
+    }
+}
+
+/// The migration's SQL backfill builds the same rows a save does. It knows
+/// the 2004 skills only, as the database it ran on held 2004 saves.
+#[cfg(before_647)]
 #[sqlx::test]
 #[ignore = "needs DATABASE_URL"]
 async fn hiscores_backfill_matches_saves(pool: PgPool) {
@@ -3230,7 +3275,8 @@ async fn staff_keep_players_off_the_hiscores(pool: PgPool) {
     // Player moderators are ranked; Jagex moderators and maintainers aren't.
     ranked(&db, 3, "Jmod", 2, &[(0, 200_000_000)]).await;
     ranked(&db, 4, "Dev", 3, &[(0, 200_000_000)]).await;
-    ranked(&db, 5, "Pmod", 1, &[(0, 100)]).await;
+    // Level 30: 2011's tables start there.
+    ranked(&db, 5, "Pmod", 1, &[(0, 133_630)]).await;
     assert_eq!(
         names(&db.hiscores_page(1, 0, 10).await.unwrap()),
         ["Maxed", "Cheater", "Pmod"]
@@ -4553,6 +4599,302 @@ async fn a_changed_display_name_is_held_for_35_days(pool: PgPool) {
         .unwrap();
     assert!(!db.name_taken(&held).await.unwrap());
     assert!(db.claim_display_name(43, &held).await.unwrap());
+}
+
+/// The player row `name_hash` was given.
+async fn player_id(pool: &PgPool, name_hash: u64) -> i64 {
+    sqlx::query_scalar("SELECT id FROM players WHERE name_hash = $1")
+        .bind(name_hash as i64)
+        .fetch_one(pool)
+        .await
+        .unwrap()
+}
+
+/// 2011's statuses: Unregistered, then Pending Confirmation once an address
+/// is entered, then Registered once its code is. Changing the address keeps
+/// the old one registered until the new code is entered.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn email_registration_moves_through_2011s_statuses(pool: PgPool) {
+    use rs_db::email_status::{PENDING, REGISTERED, UNREGISTERED};
+    let db = Db::from_pool(pool.clone());
+    db.create_player(&player(42)).await.unwrap();
+    let id = player_id(&pool, 42).await;
+    let reg = |db: Db| async move { db.email_registration(id).await.unwrap().unwrap() };
+
+    let fresh = reg(db.clone()).await;
+    assert_eq!(
+        (fresh.status, fresh.email, fresh.pending),
+        (UNREGISTERED, None, None)
+    );
+    assert_eq!((fresh.code_hash, fresh.sent_secs_ago), (None, None));
+    assert!(db.email_registration(id + 1).await.unwrap().is_none());
+
+    // The email says when its code runs out.
+    let expiry = db.email_code_expiry(48).await.unwrap();
+    let now: i64 = sqlx::query_scalar("SELECT extract(epoch FROM now())::bigint")
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert!((expiry.until - now - 48 * 3600).abs() <= 5, "{expiry:?}");
+    assert!(
+        expiry.says.ends_with(" UTC") && expiry.says.contains(" at "),
+        "{expiry:?}"
+    );
+    let until = expiry.until;
+
+    assert!(
+        db.begin_email_registration(id, "Zezima@Example.com", "hash1", until)
+            .await
+            .unwrap()
+    );
+    let pending = reg(db.clone()).await;
+    assert_eq!(pending.status, PENDING);
+    assert_eq!(pending.pending.as_deref(), Some("Zezima@Example.com"));
+    assert_eq!(pending.code_hash.as_deref(), Some("hash1"));
+    assert!(matches!(pending.sent_secs_ago, Some(0..=5)), "{pending:?}");
+    // enter_code.ws finds it by the address, in any case.
+    let found = db
+        .pending_email_codes("zezima@example.COM", 5)
+        .await
+        .unwrap();
+    assert_eq!(found.len(), 1);
+    assert_eq!(
+        (found[0].player_id, found[0].code_hash.as_str()),
+        (id, "hash1")
+    );
+    assert!(
+        db.pending_email_codes("other@example.com", 5)
+            .await
+            .unwrap()
+            .is_empty()
+    );
+
+    // Only the code still waiting registers it.
+    assert_eq!(db.confirm_email(id, "hash0").await.unwrap(), None);
+    assert_eq!(reg(db.clone()).await.status, PENDING);
+    assert_eq!(
+        db.confirm_email(id, "hash1").await.unwrap().as_deref(),
+        Some("Zezima@Example.com")
+    );
+    let registered = reg(db.clone()).await;
+    assert_eq!(registered.status, REGISTERED);
+    assert_eq!(registered.email.as_deref(), Some("Zezima@Example.com"));
+    assert_eq!((registered.pending, registered.code_hash), (None, None));
+    assert_eq!(db.confirm_email(id, "hash1").await.unwrap(), None);
+
+    // A new address: still Registered, with the old one, until its code.
+    db.begin_email_registration(id, "new@example.com", "hash2", until)
+        .await
+        .unwrap();
+    let changing = reg(db.clone()).await;
+    assert_eq!(changing.status, REGISTERED);
+    assert_eq!(changing.email.as_deref(), Some("Zezima@Example.com"));
+    assert_eq!(changing.pending.as_deref(), Some("new@example.com"));
+    assert_eq!(
+        db.confirm_email(id, "hash2").await.unwrap().as_deref(),
+        Some("new@example.com")
+    );
+
+    // A code that has run out does nothing, and isn't offered.
+    db.create_player(&player(43)).await.unwrap();
+    let other = player_id(&pool, 43).await;
+    db.begin_email_registration(other, "late@example.com", "hash3", now - 1)
+        .await
+        .unwrap();
+    let late = db.email_registration(other).await.unwrap().unwrap();
+    assert_eq!((late.status, late.code_hash), (PENDING, None));
+    assert_eq!(db.confirm_email(other, "hash3").await.unwrap(), None);
+    assert!(
+        db.pending_email_codes("late@example.com", 5)
+            .await
+            .unwrap()
+            .is_empty()
+    );
+    assert!(
+        !db.begin_email_registration(other + 100, "x@example.com", "h", until)
+            .await
+            .unwrap()
+    );
+
+    // Before November 2010 two accounts could share an address: both codes
+    // are offered, the newest first.
+    db.create_player(&player(44)).await.unwrap();
+    db.create_player(&player(45)).await.unwrap();
+    let (first, second) = (player_id(&pool, 44).await, player_id(&pool, 45).await);
+    for (player, hash) in [(first, "hash4"), (second, "hash5")] {
+        db.begin_email_registration(player, "Shared@example.com", hash, until)
+            .await
+            .unwrap();
+    }
+    let shared = db
+        .pending_email_codes("shared@example.com", 5)
+        .await
+        .unwrap();
+    let ids: Vec<_> = shared.iter().map(|c| c.player_id).collect();
+    assert_eq!(ids, [second, first]);
+    assert_eq!(
+        db.pending_email_codes("shared@example.com", 1)
+            .await
+            .unwrap()
+            .len(),
+        1
+    );
+
+    // The column only holds the client's five values.
+    assert!(
+        sqlx::query("UPDATE account_details SET email_status = 5")
+            .execute(&pool)
+            .await
+            .is_err()
+    );
+}
+
+/// 2011's recovery questions: a new account has none ("Not Set" in the
+/// lobby), the first set is in force at once, a change waits 14 days with the
+/// old set still in force and can be cancelled, and what the lobby reads is
+/// the day the set in force took effect, or while a change waits, the day it
+/// will.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn recovery_questions_are_not_set_until_the_player_sets_them(pool: PgPool) {
+    let db = Db::from_pool(pool.clone());
+    db.create_player(&NewPlayer {
+        staff_mod_level: 0,
+        ..player(42)
+    })
+    .await
+    .unwrap();
+    let id = player_id(&pool, 42).await;
+    let day = |db: Db| async move { db.lobby_account(42).await.unwrap().unwrap().recovery_days };
+    let today: i32 =
+        sqlx::query_scalar("SELECT (now() AT TIME ZONE 'UTC')::date - DATE '1970-01-01'")
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+    let sets = || async {
+        sqlx::query_scalar::<_, i64>("SELECT count(*) FROM recovery_question_sets")
+            .fetch_one(&pool)
+            .await
+            .unwrap()
+    };
+    let questions = |tag: &str| {
+        (1..=5)
+            .map(|n| format!("{tag} question {n}"))
+            .collect::<Vec<_>>()
+    };
+    let hashes = |tag: &str| {
+        (1..=5)
+            .map(|n| format!("$argon2id$secret-{tag}-{n}"))
+            .collect::<Vec<_>>()
+    };
+
+    // A brand-new account has none: the lobby is sent day 0, "Not Set".
+    let fresh = db.recovery_questions_state(id).await.unwrap();
+    assert_eq!((fresh.set_on, fresh.pending_on), (None, None));
+    assert_eq!(day(db.clone()).await, None);
+    assert!(!db.cancel_recovery_questions(id).await.unwrap());
+    assert!(
+        db.set_recovery_questions(id + 100, &questions("x"), &hashes("x"))
+            .await
+            .unwrap()
+            .is_none()
+    );
+
+    // The first set is in force at once: "Set", with today's date.
+    let first = db
+        .set_recovery_questions(id, &questions("first"), &hashes("first"))
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(!first.pending);
+    let state = db.recovery_questions_state(id).await.unwrap();
+    assert_eq!(state.set_on.as_deref(), Some(first.active_on.as_str()));
+    assert_eq!(state.pending_on, None);
+    assert_eq!(day(db.clone()).await, Some(today));
+
+    // A change waits 14 days: the lobby says "Changed" with the day it
+    // takes effect, and the first set stays in force until then.
+    let second = db
+        .set_recovery_questions(id, &questions("second"), &hashes("second"))
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(second.pending);
+    let state = db.recovery_questions_state(id).await.unwrap();
+    assert_eq!(state.set_on.as_deref(), Some(first.active_on.as_str()));
+    assert_eq!(state.pending_on.as_deref(), Some(second.active_on.as_str()));
+    assert_eq!(day(db.clone()).await, Some(today + 14));
+    assert_eq!(sets().await, 2);
+
+    // Another change replaces the one waiting; the one in force stays.
+    let third = db
+        .set_recovery_questions(id, &questions("third"), &hashes("third"))
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(third.pending);
+    assert_eq!(sets().await, 2);
+    let waiting: Vec<String> =
+        sqlx::query_scalar("SELECT questions[1] FROM recovery_question_sets ORDER BY active_at")
+            .fetch_all(&pool)
+            .await
+            .unwrap();
+    assert_eq!(waiting, ["first question 1", "third question 1"]);
+
+    // The export lists the questions and when they took effect, never the
+    // answers' hashes.
+    let json = db.export_account(42).await.unwrap().unwrap();
+    assert!(
+        json.contains("third question 1") && !json.contains("secret"),
+        "{json}"
+    );
+
+    // Cancelling drops what waits, and "Set" is back with its first date.
+    assert!(db.cancel_recovery_questions(id).await.unwrap());
+    assert!(!db.cancel_recovery_questions(id).await.unwrap());
+    assert_eq!(sets().await, 1);
+    let state = db.recovery_questions_state(id).await.unwrap();
+    assert_eq!(state.set_on.as_deref(), Some(first.active_on.as_str()));
+    assert_eq!(state.pending_on, None);
+    assert_eq!(day(db.clone()).await, Some(today));
+
+    // Once a waiting change's day comes, it is the set in force, dated then,
+    // and the next change pushes the old sets out.
+    db.set_recovery_questions(id, &questions("fourth"), &hashes("fourth"))
+        .await
+        .unwrap();
+    // (Back-dated: the first set has been in force for a month, and the
+    // waiting one's 14 days ended yesterday.)
+    sqlx::query("UPDATE recovery_question_sets SET active_at = now() - interval '30 days' WHERE questions[1] = 'first question 1'")
+        .execute(&pool)
+        .await
+        .unwrap();
+    sqlx::query("UPDATE recovery_question_sets SET active_at = now() - interval '1 day' WHERE questions[1] = 'fourth question 1'")
+        .execute(&pool)
+        .await
+        .unwrap();
+    let state = db.recovery_questions_state(id).await.unwrap();
+    assert!(state.set_on.is_some() && state.pending_on.is_none());
+    assert_eq!(day(db.clone()).await, Some(today - 1));
+    db.set_recovery_questions(id, &questions("fifth"), &hashes("fifth"))
+        .await
+        .unwrap();
+    assert_eq!(sets().await, 2);
+    let kept: Vec<String> =
+        sqlx::query_scalar("SELECT questions[1] FROM recovery_question_sets ORDER BY active_at")
+            .fetch_all(&pool)
+            .await
+            .unwrap();
+    assert_eq!(kept, ["fourth question 1", "fifth question 1"]);
+
+    // They go with the account.
+    sqlx::query("DELETE FROM players WHERE id = $1")
+        .bind(id)
+        .execute(&pool)
+        .await
+        .unwrap();
+    assert_eq!(sets().await, 0);
 }
 
 /// A clan is founded by one player, who owns it; no two share a name (whatever
