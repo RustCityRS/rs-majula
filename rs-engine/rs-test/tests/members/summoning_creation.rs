@@ -45,8 +45,10 @@ const CHARGED: [(&str, u16, u8, u16); 8] = [
     ("wolf_obelisk_druid_fishing_colony_01", 2332, 0, 10009),
 ];
 
-/// The small obelisks: all 59 of cache 786's placements (loc, x, level, z).
-const SMALL: [(&str, u16, u8, u16); 59] = [
+/// The small obelisks: all 58 placements in the 647 maps (loc, x, level, z). Not Draynor's
+/// instance copy (l33_76, 2134,4884): build 643's version (OpenRS2 cache 2075) has no small
+/// obelisk, 647's version has no public key, and the 2011 wiki lists only Draynor's own.
+const SMALL: [(&str, u16, u8, u16); 58] = [
     ("ess002_mini_obelisk_light_rock", 3032, 0, 9823),
     ("lore_mini_obelisk_jungle", 2851, 0, 3027),
     ("lore_mini_obelisk_lava", 2848, 0, 3161),
@@ -61,7 +63,6 @@ const SMALL: [(&str, u16, u8, u16); 59] = [
     ("lore_mini_obelisk_desert", 3333, 0, 3000),
     ("lore_mini_obelisk_desert", 3752, 0, 2968),
     ("lore_mini_obelisk_rocky", 2111, 0, 3917),
-    ("lore_mini_obelisk_rocky", 2134, 0, 4884),
     ("lore_mini_obelisk_rocky", 2455, 0, 9917),
     ("lore_mini_obelisk_rocky", 2593, 0, 3423),
     ("lore_mini_obelisk_rocky", 2606, 0, 3854),

@@ -1,0 +1,186 @@
+// FREAKY FORESTER RANDOM EVENT (2011)
+//
+// 2011's Freaky Forester (2011 wiki, Freaky Forester, revid 533062, 18 May
+// 2011): "Players are whisked away to a small clearing in a remote forest in
+// Gielinor where they are asked to kill a pheasant with a certain number of
+// tail feathers. The player must simply give the raw pheasant to the forester
+// and then they are able to leave the area via a portal. Players are rewarded
+// with a random event gift. However, if the player gives him the wrong
+// pheasant, they will be teleported to a different area and will not receive
+// a reward." "Attacking the pheasants always deals 50 life points, a one-hit
+// kill, and gives no experience." "You cannot kill another pheasant once you
+// have brought the correct pheasant to Freaky Forester."
+//
+// Cache 786: the clearing is map square 40_74, with the Freaky Forester (npc
+// 2458, map n40_74 at 39,39) and the exit portal (loc 15645
+// macro_forester_exitportal, at 52,40; RSBot's 2011 solver uses 15645). The
+// pheasants are npcs 4277 and 7445 (one tail feather, model 8840), 7446 and
+// 13246 (two, 8841), 13247 and 13248 (three, 8842), 13249 and 13250 (four,
+// 8843), seq 2373 pheasent_death. Their meat is obj 6178
+// raw_macro_pheasant_good or 6179 raw_macro_pheasant_bad, both "Raw pheasant".
+//
+// Recording: 1lw0xXUMT38 (uploaded 16 December 2010).
+//
+// No source found, so kept as small as the wiki allows: how he takes the
+// player away (here he appears beside them and they are teleported), the
+// player's tile in the clearing, how many pheasants there are and where (here
+// two of each kind near him), the hit itself (the player's attack anim and a
+// 50 hitsplat), what giving the wrong pheasant says, and the portal before
+// the right one is given (it does nothing).
+
+// %macro_event: ^macro_freaky_forester_hunt plus the tail feathers wanted
+// (1-4), and ^macro_freaky_forester_solved once the right pheasant is given.
+[proc,freaky_forester_tails]()(int)
+return(sub(%macro_event, ^macro_freaky_forester_hunt));
+
+[proc,freaky_forester_tails_name](int $tails)(string)
+switch_int ($tails) {
+    case 1 : return("one-tailed");
+    case 2 : return("two-tailed");
+    case 3 : return("three-tailed");
+    case 4 : return("four-tailed");
+}
+return("");
+
+// The world's Freaky Forester (2458), just added beside the player by
+// ~macro_event_general_spawn.
+[proc,macro_freaky_forester_spawn]
+spotanim_map(smokepuff, npc_coord, 124, 0);
+sound_synth(smokepuff, 1, 0);
+p_delay(1);
+npc_del;
+%macro_event_target_coord = coord;
+def_int $tails = add(random(4), 1);
+%macro_event = add(^macro_freaky_forester_hunt, $tails);
+p_teleport(0_40_74_39_37);
+~freaky_forester_pheasants;
+p_delay(0);
+// 2011's: recording 1lw0xXUMT38 @ 0:02-0:08: "Thank you for coming,
+// Starlife X." / "I won't keep you long.", the player's "So what do you
+// want?", then "Can you kill a three-tailed pheasant, please?" / "Bring me
+// the raw pheasant when you're done." The other numbers are not shown; they
+// follow "three-tailed".
+~chatnpc_specific(nc_name(freaky_forester), freaky_forester, "<p,neutral>Thank you for coming, <displayname>.|I won't keep you long.");
+~chatplayer("<p,neutral>So what do you want?");
+~freaky_forester_order;
+
+[proc,freaky_forester_order]
+~chatnpc_specific(nc_name(freaky_forester), freaky_forester, "<p,neutral>Can you kill a <~freaky_forester_tails_name(~freaky_forester_tails)> pheasant, please?|Bring me the raw pheasant when you're done.");
+
+// Two of each kind of pheasant near him; any killed come back for the next
+// player.
+[proc,freaky_forester_pheasants]
+~freaky_forester_pheasant(0_40_74_36_36, pheasant);
+~freaky_forester_pheasant(0_40_74_42_42, pheasant_7445);
+~freaky_forester_pheasant(0_40_74_36_42, pheasant_7446);
+~freaky_forester_pheasant(0_40_74_42_36, pheasant_13246);
+~freaky_forester_pheasant(0_40_74_35_39, pheasant_13247);
+~freaky_forester_pheasant(0_40_74_43_39, pheasant_13248);
+~freaky_forester_pheasant(0_40_74_39_35, pheasant_13249);
+~freaky_forester_pheasant(0_40_74_39_43, pheasant_13250);
+
+[proc,freaky_forester_pheasant](coord $coord, npc $npc)
+if (npc_find(0_40_74_39_39, $npc, 20, 0) = false) {
+    npc_add($coord, $npc, 6000);
+}
+
+[proc,freaky_forester_pheasant_tails](npc $npc)(int)
+switch_npc ($npc) {
+    case pheasant, pheasant_7445 : return(1);
+    case pheasant_7446, pheasant_13246 : return(2);
+    case pheasant_13247, pheasant_13248 : return(3);
+    case pheasant_13249, pheasant_13250 : return(4);
+}
+return(0);
+
+[opnpc2,pheasant] @freaky_forester_hit;
+[opnpc2,pheasant_7445] @freaky_forester_hit;
+[opnpc2,pheasant_7446] @freaky_forester_hit;
+[opnpc2,pheasant_13246] @freaky_forester_hit;
+[opnpc2,pheasant_13247] @freaky_forester_hit;
+[opnpc2,pheasant_13248] @freaky_forester_hit;
+[opnpc2,pheasant_13249] @freaky_forester_hit;
+[opnpc2,pheasant_13250] @freaky_forester_hit;
+
+[label,freaky_forester_hit]
+if (%macro_event = ^macro_freaky_forester_solved) {
+    // 2011's: recording 1lw0xXUMT38 @ 0:34, attacking a pheasant after.
+    ~chatnpc_specific(nc_name(freaky_forester), freaky_forester, "<p,neutral>You've already brought me the carcass I wanted. Use the glowing portal when you're ready to leave.");
+    return;
+}
+if (%macro_event < add(^macro_freaky_forester_hunt, 1) | %macro_event > add(^macro_freaky_forester_hunt, 4)) {
+    return;
+}
+// "Attacking the pheasants always deals 50 life points, a one-hit kill, and
+// gives no experience."
+anim(%com_attackanim, 0);
+sound_synth(%com_attacksound, 1, 0);
+npc_damage(^hitmark_melee, 50);
+def_int $tails = ~freaky_forester_pheasant_tails(npc_type);
+def_coord $coord = npc_coord;
+def_int $uid = npc_uid;
+npc_setmode(null);
+npc_anim(pheasent_death, 0);
+p_delay(1);
+if (npc_finduid($uid) = true) {
+    npc_del;
+}
+if ($tails = ~freaky_forester_tails) {
+    obj_add($coord, raw_macro_pheasant_good, 1, ^lootdrop_duration);
+} else {
+    obj_add($coord, raw_macro_pheasant_bad, 1, ^lootdrop_duration);
+}
+// 2011's: recording 1lw0xXUMT38 @ 0:16, right after the kill.
+~chatnpc_specific(nc_name(freaky_forester), freaky_forester, "<p,neutral>Collect the raw pheasant and bring it to me, please.");
+
+[opnpc1,freaky_forester]
+if (%macro_event = ^macro_freaky_forester_solved) {
+    @freaky_forester_leave;
+}
+if (%macro_event < add(^macro_freaky_forester_hunt, 1) | %macro_event > add(^macro_freaky_forester_hunt, 4)) {
+    return;
+}
+if (inv_total(inv, raw_macro_pheasant_good) > 0) {
+    ~freaky_forester_take_meat;
+    %macro_event = ^macro_freaky_forester_solved;
+    // 2011's: recording 1lw0xXUMT38 @ 0:20-0:24.
+    ~chatnpc_specific(nc_name(freaky_forester), freaky_forester, "<p,neutral>Well done, <displayname>, that's correct. Thank you.");
+    @freaky_forester_leave;
+}
+if (inv_total(inv, raw_macro_pheasant_bad) > 0) {
+    // "if the player gives him the wrong pheasant, they will be teleported to
+    // a different area and will not receive a reward". What he says, no
+    // source shows.
+    ~freaky_forester_take_meat;
+    queue(macro_event_fail_teleport, 0, 0);
+    return;
+}
+~freaky_forester_order;
+
+[label,freaky_forester_leave]
+// 2011's: recording 1lw0xXUMT38 @ 0:24.
+~chatnpc_specific(nc_name(freaky_forester), freaky_forester, "<p,neutral>Just step through the glowing portal when you're ready to leave, and I'll ensure you get a nice reward.");
+
+[oploc1,macro_forester_exitportal]
+if (%macro_event ! ^macro_freaky_forester_solved & %macro_event ! 0) {
+    return;
+}
+def_boolean $solved = false;
+if (%macro_event = ^macro_freaky_forester_solved) {
+    $solved = true;
+}
+~freaky_forester_take_meat;
+~macro_return_teleport;
+~macro_events_varps_reset;
+if ($solved = true) {
+    ~macro_event_give_gift(^macro_freaky_forester);
+}
+
+// The clearing's meat does not leave it.
+[proc,freaky_forester_take_meat]
+if (inv_total(inv, raw_macro_pheasant_good) > 0) {
+    inv_del(inv, raw_macro_pheasant_good, inv_total(inv, raw_macro_pheasant_good));
+}
+if (inv_total(inv, raw_macro_pheasant_bad) > 0) {
+    inv_del(inv, raw_macro_pheasant_bad, inv_total(inv, raw_macro_pheasant_bad));
+}
