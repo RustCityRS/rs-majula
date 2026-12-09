@@ -1,7 +1,8 @@
 // Gunnar's Ground's journal, View on the quest list's row (quest_list.rs2), its name the cache's
-// (quest 179). Void's, unconfirmed: void-634's GunnarsGround.kt, word for word (its "<navy>" as
+// (quest 179). Void's, unconfirmed, but for the end of the completed journal (below):
+// void-634's GunnarsGround.kt, word for word (its "<navy>" as
 // @dbl@, "<maroon>" as @dre@, "<str>" as @str@, a line each between |). No 2011 recording of
-// the journal has been found. Each step is struck through once passed, as void-634 does.
+// the journal before completion has been found. Each step is struck through once passed, as void-634 does.
 [label,questlist_romcom]
 def_string $text;
 if (%romcom_quest = ^romcom_not_started) {
@@ -54,5 +55,18 @@ if (%romcom_quest < ^romcom_poem) {
     return(append($text, "@dre@Dororan, @dbl@outside the @dre@barbarian village, @dbl@is going to try to write|@dbl@a poem to convince Gunthor. I should check how he's getting on.|"));
 }
 $text = append($text, "@str@Dororan, outside the barbarian village, is going to try to write|@str@a poem to convince Gunthor. I should check how he's getting on.|");
-// Later steps come with the recital.
-return(append($text, "@dbl@I need to take the poem to @dre@Gudrun @dbl@in the @dre@barbarian village|@dbl@and ask her to read it to her father."));
+if (%romcom_quest = ^romcom_poem) {
+    return(append($text, "@dbl@I need to take the poem to @dre@Gudrun @dbl@in the @dre@barbarian village|@dbl@and ask her to read it to her father."));
+}
+$text = append($text, "@str@I need to take the poem to Gudrun in the barbarian village|@str@and ask her to read it to her father.|");
+if (%romcom_quest = ^romcom_recital) {
+    return(append($text, "@dbl@I should talk to @dre@Gudrun @dbl@in the @dre@barbarian village|@dbl@once I'm ready for her to read the poem to her father."));
+}
+if (%romcom_quest = ^romcom_gunnars_ground) {
+    return(append($text, "@dbl@I should talk to @dre@Gudrun @dbl@or @dre@Dororan @dbl@in the|@dre@barbarian village @dbl@about how the recital went."));
+}
+// Complete. The end of it is 2011's: ZMMTaQDWxX8 @618.0s (2010-09-22) shows, from "QUEST
+// COMPLETE" (cut off at the top: its "!" is not seen) down, the rewards and the house, in these
+// colours. The struck line above it is void-634's.
+$text = append($text, "@str@I should talk to Gudrun or Dororan in the|@str@barbarian village about how the recital went.|");
+return(append($text, "@red@QUEST COMPLETE!||@dbl@For completing this quest I received:|@dre@5 Quest Points, 300 Crafting XP,|@dre@1 pair of swanky boots, 1 antique lamp,|@bla@Talk to Dororan for more Crafting tasks.||@bla@Dororan has moved into a large house, east of the|@bla@barbarian village and across the river. The house is north|@bla@of the road and has roses outside."));

@@ -88,6 +88,11 @@ const NOT_THE_BASE_S: &[(&str, &str, &str)] = &[
     ("icemt_monk", "opnpc3", "no Pickpocket op"),
     ("luc2_lucien_spy", "opnpc3", "no Pickpocket op"),
     ("luc2_spy2", "opnpc3", "no Pickpocket op"),
+    // The God Wars ogres clone Biohazard's training-camp ogre, whose Attack
+    // says the camp's ogres are for ranged combat only; cache 647 gives the
+    // God Wars ogres a plain Attack (op2), so that rule is not theirs.
+    ("godwars_ancient_ogre2", "opnpc2", "not a training-camp ogre"),
+    ("godwars_ancient_ogre3", "opnpc2", "not a training-camp ogre"),
 ];
 
 /// A pack registry (the rev's `pack/<kind>.pack`): name to id.

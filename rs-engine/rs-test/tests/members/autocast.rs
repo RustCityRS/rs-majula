@@ -19,6 +19,7 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
 use rs_test::names::com;
 use rs_test::runner;
@@ -38,6 +39,7 @@ const ALTERNATE_SPELLS: u16 = 439;
 const WIND_STRIKE_AUTOCAST: i32 = 3;
 /// Wind Strike's 289 experience (5.5), in tenths.
 const WIND_STRIKE_XP: i32 = 55;
+const OPTION_NODEF: u16 = 172;
 
 fn obj(engine: &Engine, name: &str) -> TypeId {
     engine
@@ -237,17 +239,29 @@ fn defensive_casting_trains_defence() {
         let (mut client, nid) = caster_by_a_cow(engine, "defcaster", 99);
         spellbook(engine, &mut client, "com_2");
         assert_eq!(varp(engine, &client, ALTERNATE_SPELLS) >> 8 & 1, 1, "on");
+        // Auto retaliate off (%option_nodef, varp 172; see combat_tab.rs): the
+        // cow fights back, and a melee reply would take its life points too.
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(OPTION_NODEF, VarValue::Int(1));
         let defence = xp(engine, &client, DEFENCE);
-        // Cast until one hits: the roll is the game's, the Defence xp is not.
+        // Cast until one hits: the roll is the game's, the Defence xp is not. A
+        // hit pays Magic for its damage on top of the cast's 5.5.
+        let mut hit = false;
         for _ in 0..20 {
             let before = hp(engine, nid);
+            let magic = xp(engine, &client, MAGIC);
             client.op_npc_t(nid, com("magic:sb0"), u16::MAX, TypeId::NULL);
             until_hit(engine, nid, before, 8);
-            if hp(engine, nid) < before {
+            if xp(engine, &client, MAGIC) - magic > WIND_STRIKE_XP {
+                hit = true;
                 break;
             }
         }
-        assert!(hp(engine, nid) < 80, "a Wind Strike hit");
+        assert!(hit, "a Wind Strike hit");
+        assert!(hp(engine, nid) < 80, "and took the cow's life points");
         assert!(xp(engine, &client, DEFENCE) > defence, "Defence xp");
         spellbook(engine, &mut client, "com_2");
         assert_eq!(varp(engine, &client, ALTERNATE_SPELLS) >> 8 & 1, 0, "off");

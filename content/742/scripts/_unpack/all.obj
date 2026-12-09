@@ -12129,6 +12129,12 @@ icursor2=cursor_wield
 desc=Second-rate crossbow; former property of the Phoenix Gang.
 param=equip_sound,equip_ranged
 weight=8lb
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them.
+// Reach 7 squares as at 647 (no 742 source). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,6
+param=attackrate,6
+param=attackrange,7
 
 // 768
 [cert_phoenix_crossbow]
@@ -15703,7 +15709,8 @@ desc=Opal tipped Bronze crossbow bolts.
 param=equip_sound,equip_bolt
 weight=18g
 category=bolts
-param=rangebonus,28
+// 742's: its cache's param_643 140, ranged strength x 10 (as on every 289 ranged obj it keeps) (289: 28)
+param=rangebonus,14
 param=levelrequire,1
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
@@ -15748,7 +15755,8 @@ desc=Pearl tipped Iron crossbow bolts.
 param=equip_sound,equip_bolt
 weight=18g
 category=bolts
-param=rangebonus,19
+// 742's: its cache's param_643 480, ranged strength x 10 (as on every 289 ranged obj it keeps) (289: 19)
+param=rangebonus,48
 param=levelrequire,1
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
@@ -15783,7 +15791,8 @@ desc=Great if you have a crossbow!
 param=equip_sound,equip_bolt
 weight=18g
 category=bolts
-param=rangebonus,46
+// 742's: its cache's param_643 120, ranged strength x 10 (as on every 289 ranged obj it keeps) (289: 46)
+param=rangebonus,12
 param=levelrequire,1
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
@@ -161742,6 +161751,12 @@ cursor3=cursor_take
 icursor2=cursor_wield
 tradeable=no
 desc=Blurite crossbow bolts.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,28
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9140
 [xbows_crossbow_bolts_iron]
@@ -161780,6 +161795,12 @@ param=param_750,26
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=Iron ammunition for crossbows.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,46
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9141
 [xbows_crossbow_bolts_steel]
@@ -161818,6 +161839,12 @@ param=param_750,31
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=Steel ammunition for crossbows.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,64
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9142
 [xbows_crossbow_bolts_mithril]
@@ -161856,6 +161883,12 @@ param=param_750,36
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=Mithril crossbow bolts.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,82
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9143
 [xbows_crossbow_bolts_adamantite]
@@ -161894,6 +161927,12 @@ param=param_750,46
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=Adamantite crossbow bolts.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,100
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9144
 [xbows_crossbow_bolts_runite]
@@ -161932,6 +161971,12 @@ param=param_750,61
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=Runite crossbow bolts.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,115
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9145
 [xbows_crossbow_bolts_silver]
@@ -162616,6 +162661,12 @@ cursor3=cursor_take
 icursor2=cursor_wield
 desc=A bronze crossbow.
 param=equip_sound,equip_ranged
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them.
+// Reach 7 squares as at 647 (no 742 source). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,18
+param=attackrate,6
+param=attackrange,7
 
 // 9175
 [cert_xbows_crossbow_bronze]
@@ -162663,6 +162714,12 @@ icursor2=cursor_wield
 tradeable=no
 desc=A blurite crossbow.
 param=equip_sound,equip_ranged
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them.
+// Reach 7 squares as at 647 (no 742 source). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,30
+param=attackrate,6
+param=attackrange,7
 
 // 9177
 [xbows_crossbow_iron]
@@ -162706,6 +162763,12 @@ cursor3=cursor_take
 icursor2=cursor_wield
 desc=An iron crossbow.
 param=equip_sound,equip_ranged
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them.
+// Reach 7 squares as at 647 (no 742 source). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,42
+param=attackrate,6
+param=attackrange,7
 
 // 9178
 [cert_xbows_crossbow_iron]
@@ -162754,6 +162817,12 @@ cursor3=cursor_take
 icursor2=cursor_wield
 desc=A steel crossbow.
 param=equip_sound,equip_ranged
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them.
+// Reach 7 squares as at 647 (no 742 source). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,54
+param=attackrate,6
+param=attackrange,7
 
 // 9180
 [cert_xbows_crossbow_steel]
@@ -162801,6 +162870,12 @@ param=param_750,36
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=A mithril crossbow.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them.
+// Reach 7 squares as at 647 (no 742 source). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,66
+param=attackrate,6
+param=attackrange,7
 
 // 9182
 [cert_xbows_crossbow_mithril]
@@ -162849,6 +162924,12 @@ cursor3=cursor_take
 icursor2=cursor_wield
 desc=An adamant crossbow.
 param=equip_sound,equip_ranged
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them.
+// Reach 7 squares as at 647 (no 742 source). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,78
+param=attackrate,6
+param=attackrange,7
 
 // 9184
 [cert_xbows_crossbow_adamantite]
@@ -162898,6 +162979,12 @@ cursor3=cursor_take
 icursor2=cursor_wield
 desc=A rune crossbow.
 param=equip_sound,equip_ranged
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them.
+// Reach 7 squares as at 647 (no 742 source). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,90
+param=attackrate,6
+param=attackrange,7
 
 // 9186
 [cert_xbows_crossbow_runite]
@@ -166425,6 +166512,12 @@ cursor3=cursor_take
 icursor2=cursor_wield
 tradeable=no
 desc=Jade tipped Blurite crossbow bolts.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,30
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9336
 [xbows_crossbow_bolts_steel_tipped_redtopaz]
@@ -166465,6 +166558,12 @@ param=param_750,31
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=Topaz tipped Steel crossbow bolts.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,66
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9337
 [xbows_crossbow_bolts_mithril_tipped_sapphire]
@@ -166505,6 +166604,12 @@ param=param_750,36
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=Sapphire tipped Mithril crossbow bolts.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,83
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9338
 [xbows_crossbow_bolts_mithril_tipped_emerald]
@@ -166545,6 +166650,12 @@ param=param_750,36
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=Emerald tipped Mithril crossbow bolts.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,85
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9339
 [xbows_crossbow_bolts_adamantite_tipped_ruby]
@@ -166585,6 +166696,12 @@ param=param_750,46
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=Ruby tipped Adamantite crossbow bolts.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,103
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9340
 [xbows_crossbow_bolts_adamantite_tipped_diamond]
@@ -166625,6 +166742,12 @@ param=param_750,46
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=Diamond tipped Adamantite crossbow bolts.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,105
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9341
 [xbows_crossbow_bolts_runite_tipped_dragonstone]
@@ -166665,6 +166788,12 @@ param=param_750,61
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=Dragonstone tipped Runite crossbow bolts.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,117
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9342
 [xbows_crossbow_bolts_runite_tipped_onyx]
@@ -166705,6 +166834,12 @@ param=param_750,61
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=Onyx tipped Runite crossbow bolts.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,120
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 9343
 [xbows_crossbow_bolts_blurite_tipped_jade_2]
@@ -236049,6 +236184,12 @@ cursor3=cursor_take
 icursor2=cursor_wield
 desc=A black crossbow.
 param=equip_sound,equip_ranged
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them.
+// Reach 7 squares as at 647 (no 742 source). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
+category=weapon_crossbow
+param=rangeattack,60
+param=attackrate,6
+param=attackrange,7
 
 // 13082
 [cert_trail_black_crossbow]
@@ -236094,6 +236235,12 @@ param=param_771,33
 cursor3=cursor_take
 icursor2=cursor_wield
 desc=Black crossbow bolts.
+// 742's: its cache's ranged attack (param 4), attack delay (param 14) and ranged strength (param 643 / 10), as clientscript 6111 shows them. Its slot comes from the cache.
+category=bolts
+param=rangebonus,75
+// Graphics as 289's bolts (launch spotanim 28, travel 27): an inference, not matched to footage.
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 
 // 13084
 [trail_black_crossbow_bolts_poison]

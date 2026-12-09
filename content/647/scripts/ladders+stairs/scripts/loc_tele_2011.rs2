@@ -72,6 +72,8 @@ if (db_getfield($row, loc_tele_2011:ladder, 0) = true) {
         $up = true;
     }
     ~climb_ladder($dest, $up);
+    ~task_lumbridge_climbed;
     return;
 }
 p_telejump($dest);
+~task_lumbridge_climbed;

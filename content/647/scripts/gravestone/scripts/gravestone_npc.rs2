@@ -1,0 +1,95 @@
+// Cache 786's gravestone npcs come in three looks each, named <type>_1 (standing),
+// <type>_2 ("Broken", op "Repair" added) and <type>_3 ("Collapsing"): the same
+// type at another phase of its life.
+[proc,gravestone_phase_npc](npc $type, int $phase)(npc)
+if ($type = gravestone_wood_1 | $type = gravestone_wood_2 | $type = gravestone_wood_3) {
+    if ($phase = 1) { return(gravestone_wood_1); }
+    if ($phase = 2) { return(gravestone_wood_2); }
+    return(gravestone_wood_3);
+}
+if ($type = gravestone_flag_1 | $type = gravestone_flag_2 | $type = gravestone_flag_3) {
+    if ($phase = 1) { return(gravestone_flag_1); }
+    if ($phase = 2) { return(gravestone_flag_2); }
+    return(gravestone_flag_3);
+}
+if ($type = gravestone_plainstone_1 | $type = gravestone_plainstone_2 | $type = gravestone_plainstone_3) {
+    if ($phase = 1) { return(gravestone_plainstone_1); }
+    if ($phase = 2) { return(gravestone_plainstone_2); }
+    return(gravestone_plainstone_3);
+}
+if ($type = gravestone_ornatestone_1 | $type = gravestone_ornatestone_2 | $type = gravestone_ornatestone_3) {
+    if ($phase = 1) { return(gravestone_ornatestone_1); }
+    if ($phase = 2) { return(gravestone_ornatestone_2); }
+    return(gravestone_ornatestone_3);
+}
+if ($type = gravestone_font_1 | $type = gravestone_font_2 | $type = gravestone_font_3) {
+    if ($phase = 1) { return(gravestone_font_1); }
+    if ($phase = 2) { return(gravestone_font_2); }
+    return(gravestone_font_3);
+}
+if ($type = gravestone_stele_1 | $type = gravestone_stele_2 | $type = gravestone_stele_3) {
+    if ($phase = 1) { return(gravestone_stele_1); }
+    if ($phase = 2) { return(gravestone_stele_2); }
+    return(gravestone_stele_3);
+}
+if ($type = gravestone_saradomin_1 | $type = gravestone_saradomin_2 | $type = gravestone_saradomin_3) {
+    if ($phase = 1) { return(gravestone_saradomin_1); }
+    if ($phase = 2) { return(gravestone_saradomin_2); }
+    return(gravestone_saradomin_3);
+}
+if ($type = gravestone_zamorak_1 | $type = gravestone_zamorak_2 | $type = gravestone_zamorak_3) {
+    if ($phase = 1) { return(gravestone_zamorak_1); }
+    if ($phase = 2) { return(gravestone_zamorak_2); }
+    return(gravestone_zamorak_3);
+}
+if ($type = gravestone_guthix_1 | $type = gravestone_guthix_2 | $type = gravestone_guthix_3) {
+    if ($phase = 1) { return(gravestone_guthix_1); }
+    if ($phase = 2) { return(gravestone_guthix_2); }
+    return(gravestone_guthix_3);
+}
+if ($type = gravestone_bandos_1 | $type = gravestone_bandos_2 | $type = gravestone_bandos_3) {
+    if ($phase = 1) { return(gravestone_bandos_1); }
+    if ($phase = 2) { return(gravestone_bandos_2); }
+    return(gravestone_bandos_3);
+}
+if ($type = gravestone_armadyl_1 | $type = gravestone_armadyl_2 | $type = gravestone_armadyl_3) {
+    if ($phase = 1) { return(gravestone_armadyl_1); }
+    if ($phase = 2) { return(gravestone_armadyl_2); }
+    return(gravestone_armadyl_3);
+}
+if ($type = gravestone_zaros_1 | $type = gravestone_zaros_2 | $type = gravestone_zaros_3) {
+    if ($phase = 1) { return(gravestone_zaros_1); }
+    if ($phase = 2) { return(gravestone_zaros_2); }
+    return(gravestone_zaros_3);
+}
+if ($type = gravestone_angelofdeath_1 | $type = gravestone_angelofdeath_2 | $type = gravestone_angelofdeath_3) {
+    if ($phase = 1) { return(gravestone_angelofdeath_1); }
+    if ($phase = 2) { return(gravestone_angelofdeath_2); }
+    return(gravestone_angelofdeath_3);
+}
+if ($type = gravestone_dwarf_1 | $type = gravestone_dwarf_2 | $type = gravestone_dwarf_3) {
+    if ($phase = 1) { return(gravestone_dwarf_1); }
+    if ($phase = 2) { return(gravestone_dwarf_2); }
+    return(gravestone_dwarf_3);
+}
+return($type);
+
+// The kind of a gravestone npc, the index of the gravestone choice (enum 1098's
+// keys, enum 1099's names: 0 Memorial plaque, 1 Flag, ... 13 Royal dwarven
+// gravestone) its npc types belong to.
+[proc,gravestone_kind](npc $type)(int)
+if ($type = gravestone_wood_1 | $type = gravestone_wood_2 | $type = gravestone_wood_3) { return(0); }
+if ($type = gravestone_flag_1 | $type = gravestone_flag_2 | $type = gravestone_flag_3) { return(1); }
+if ($type = gravestone_plainstone_1 | $type = gravestone_plainstone_2 | $type = gravestone_plainstone_3) { return(2); }
+if ($type = gravestone_ornatestone_1 | $type = gravestone_ornatestone_2 | $type = gravestone_ornatestone_3) { return(3); }
+if ($type = gravestone_font_1 | $type = gravestone_font_2 | $type = gravestone_font_3) { return(4); }
+if ($type = gravestone_stele_1 | $type = gravestone_stele_2 | $type = gravestone_stele_3) { return(5); }
+if ($type = gravestone_saradomin_1 | $type = gravestone_saradomin_2 | $type = gravestone_saradomin_3) { return(6); }
+if ($type = gravestone_zamorak_1 | $type = gravestone_zamorak_2 | $type = gravestone_zamorak_3) { return(7); }
+if ($type = gravestone_guthix_1 | $type = gravestone_guthix_2 | $type = gravestone_guthix_3) { return(8); }
+if ($type = gravestone_bandos_1 | $type = gravestone_bandos_2 | $type = gravestone_bandos_3) { return(9); }
+if ($type = gravestone_armadyl_1 | $type = gravestone_armadyl_2 | $type = gravestone_armadyl_3) { return(10); }
+if ($type = gravestone_zaros_1 | $type = gravestone_zaros_2 | $type = gravestone_zaros_3) { return(11); }
+if ($type = gravestone_angelofdeath_1 | $type = gravestone_angelofdeath_2 | $type = gravestone_angelofdeath_3) { return(12); }
+if ($type = gravestone_dwarf_1 | $type = gravestone_dwarf_2 | $type = gravestone_dwarf_3) { return(13); }
+return(0);
