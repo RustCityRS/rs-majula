@@ -165936,7 +165936,7 @@ op5=Demolish
 name=Grave marker
 model1=model_30231
 head1=model_30231
-param=param_356,500
+param=gravestone_time,500
 unknown119=1
 cursor1=1,cursor_read
 desc=Marks the place where someone died.
@@ -165991,7 +165991,7 @@ op5=Demolish
 name=Grave marker
 model1=model_30192
 head1=model_30192
-param=param_356,600
+param=gravestone_time,600
 unknown119=1
 cursor1=1,cursor_read
 desc=Marks the place where someone died.
@@ -166047,7 +166047,7 @@ op5=Demolish
 name=Gravestone
 model1=model_30228
 head1=model_30228
-param=param_356,600
+param=gravestone_time,600
 unknown119=1
 cursor1=1,cursor_read
 desc=Marks the place where someone died.
@@ -166101,7 +166101,7 @@ op5=Demolish
 name=Gravestone
 model1=model_30222
 head1=model_30222
-param=param_356,800
+param=gravestone_time,800
 unknown119=1
 cursor1=1,cursor_read
 desc=Marks the place where someone died.
@@ -166155,7 +166155,7 @@ op5=Demolish
 name=Gravestone
 model1=model_30217
 head1=model_30217
-param=param_356,1000
+param=gravestone_time,1000
 unknown119=1
 cursor1=1,cursor_read
 
@@ -166210,7 +166210,7 @@ op5=Demolish
 name=Stele
 model1=model_30211
 head1=model_30211
-param=param_356,1000
+param=gravestone_time,1000
 unknown119=1
 cursor1=1,cursor_read
 desc=A monolithic memorial to the person who died here.
@@ -166265,7 +166265,7 @@ name=Saradomin symbol
 model1=model_30200
 model2=model_30227
 head1=model_30190
-param=param_356,1000
+param=gravestone_time,1000
 unknown119=1
 cursor1=1,cursor_read
 
@@ -166323,7 +166323,7 @@ name=Zamorak symbol
 model1=model_30200
 model2=model_30224
 head1=model_30186
-param=param_356,1000
+param=gravestone_time,1000
 unknown119=1
 cursor1=1,cursor_read
 
@@ -166381,7 +166381,7 @@ name=Guthix symbol
 model1=model_30200
 model2=model_30216
 head1=model_30185
-param=param_356,1000
+param=gravestone_time,1000
 unknown119=1
 cursor1=1,cursor_read
 
@@ -166439,7 +166439,7 @@ name=Bandos symbol
 model1=model_30200
 model2=model_30209
 head1=model_30189
-param=param_356,1000
+param=gravestone_time,1000
 unknown119=1
 cursor1=1,cursor_read
 desc=An elegant monument to the person who died here.
@@ -166500,7 +166500,7 @@ name=Armadyl symbol
 model1=model_30200
 model2=model_30197
 head1=model_30188
-param=param_356,1000
+param=gravestone_time,1000
 unknown119=1
 cursor1=1,cursor_read
 
@@ -166558,7 +166558,7 @@ name=Memorial stone
 model1=model_30200
 model2=model_30198
 head1=model_30187
-param=param_356,1000
+param=gravestone_time,1000
 unknown119=1
 cursor1=1,cursor_read
 
@@ -166615,7 +166615,7 @@ op5=Demolish
 name=Memorial stone
 model1=model_30196
 head1=model_30196
-param=param_356,1200
+param=gravestone_time,1200
 unknown119=1
 cursor1=1,cursor_read
 
@@ -169822,6 +169822,19 @@ param=param_394,52
 param=param_1323,1
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_terrorbird_combat) combat level, 62.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=2330
+attack=62
+strength=62
+defence=62
+ranged=62
+magic=62
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6795
 [lore_terrorbird_combat]
@@ -169859,6 +169872,19 @@ head1=model_31251
 param=param_394,16
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_rock_crab_combat) combat level, 26.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=160
+attack=26
+strength=26
+defence=26
+ranged=26
+magic=26
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6797
 [lore_rock_crab_combat]
@@ -169896,6 +169922,19 @@ head1=model_31274
 param=param_394,75
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_praying_mantis_combat) combat level, 131.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=4280
+attack=131
+strength=131
+defence=131
+ranged=131
+magic=131
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6799
 [lore_praying_mantis_combat]
@@ -169935,6 +169974,19 @@ head1=model_31272
 param=param_394,78
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_ent_combat) combat level, 137.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=4670
+attack=137
+strength=137
+defence=137
+ranged=137
+magic=137
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6801
 [lore_ent_combat]
@@ -169972,6 +170024,19 @@ head1=model_31270
 param=param_394,63
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_snake_combat) combat level, 105.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=3140
+attack=105
+strength=105
+defence=105
+ranged=105
+magic=105
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6803
 [lore_snake_combat]
@@ -170008,6 +170073,19 @@ head1=model_31213
 param=param_394,83
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_dagganoth_combat) combat level, 148.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=5280
+attack=148
+strength=148
+defence=148
+ranged=148
+magic=148
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6805
 [lore_dagganoth_combat]
@@ -170045,6 +170123,19 @@ param=param_394,13
 param=param_1323,1
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_snail_combat) combat level, 26.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=280
+attack=26
+strength=26
+defence=26
+ranged=26
+magic=26
+maxrange=65535
+param=damagetype,^ranged_style
 
 // 6807
 [lore_snail_combat]
@@ -170104,6 +170195,19 @@ head1=model_31158
 param=param_394,58
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_karamthulhu_combat) combat level, 95.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=2760
+attack=95
+strength=95
+defence=95
+ranged=95
+magic=95
+maxrange=65535
+param=damagetype,^ranged_style
 
 // 6810
 [lore_karamthulhu_combat]
@@ -170143,6 +170247,19 @@ head1=model_31250
 param=param_394,80
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_hydra_combat) combat level, 141.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=4900
+attack=141
+strength=141
+defence=141
+ranged=141
+magic=141
+maxrange=65535
+param=damagetype,^ranged_style
 
 // 6812
 [lore_hydra_combat]
@@ -170179,6 +170296,19 @@ head1=model_31201
 param=param_394,68
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_bunyip_combat) combat level, 70.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=400
+attack=70
+strength=70
+defence=70
+ranged=70
+magic=70
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6814
 [lore_bunyip_combat]
@@ -170217,6 +170347,19 @@ param=param_394,67
 param=param_1323,1
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (war_tortoise_6816) combat level, 86.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=3480
+attack=86
+strength=86
+defence=86
+ranged=86
+magic=86
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6816
 [war_tortoise_6816]
@@ -170272,6 +170415,19 @@ head1=model_31167
 param=param_394,54
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_abyssal_leech_combat) combat level, 86.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=2340
+attack=86
+strength=86
+defence=86
+ranged=86
+magic=86
+maxrange=65535
+param=damagetype,^magic_style
 
 // 6819
 [lore_abyssal_leech_combat]
@@ -170310,6 +170466,19 @@ head1=model_31153
 param=param_394,62
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_abyssal_lurker_combat) combat level, 93.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=3080
+attack=93
+strength=93
+defence=93
+ranged=93
+magic=93
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6821
 [lore_abyssal_lurker_combat]
@@ -170348,6 +170517,19 @@ head1=model_31223
 param=param_394,88
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (unicorn_stallion_6823) combat level, 70.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1000
+attack=70
+strength=70
+defence=70
+ranged=70
+magic=70
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6823
 [unicorn_stallion_6823]
@@ -170403,6 +170585,19 @@ head1=model_31147
 param=param_394,4
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_dreadfowl_combat) combat level, 26.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=160
+attack=26
+strength=26
+defence=26
+ranged=26
+magic=26
+maxrange=65535
+param=damagetype,^magic_style
 
 // 6826
 [lore_dreadfowl_combat]
@@ -170441,6 +170636,19 @@ head1=model_31156
 param=param_394,80
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_stranger_plant_combat) combat level, 107.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=3220
+attack=107
+strength=107
+defence=107
+ranged=107
+magic=107
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6828
 [lore_stranger_plant_combat]
@@ -170479,6 +170687,19 @@ head1=model_31211
 param=param_394,1
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_wolf_combat) combat level, 26.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=150
+attack=26
+strength=26
+defence=26
+ranged=26
+magic=26
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6830
 [lore_wolf_combat]
@@ -170517,6 +170738,19 @@ head1=model_31217
 param=param_394,18
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_desert_worm_combat) combat level, 31.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=470
+attack=31
+strength=31
+defence=31
+ranged=31
+magic=31
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6832
 [lore_desert_worm_combat]
@@ -170555,6 +170789,19 @@ head1=model_31197
 param=param_394,42
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_turnip_combat) combat level, 62.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1670
+attack=62
+strength=62
+defence=62
+ranged=62
+magic=62
+maxrange=65535
+param=damagetype,^ranged_style
 
 // 6834
 [lore_turnip_combat]
@@ -170590,6 +170837,19 @@ head1=model_31209
 param=param_394,31
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (vampire_bat_6836) combat level, 44.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1050
+attack=44
+strength=44
+defence=44
+ranged=44
+magic=44
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6836
 [vampire_bat_6836]
@@ -170630,6 +170890,19 @@ head1=model_31273
 param=param_394,19
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (spirit_scorpion_6838) combat level, 51.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=670
+attack=51
+strength=51
+defence=51
+ranged=51
+magic=51
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6838
 [spirit_scorpion_6838]
@@ -170671,6 +170944,19 @@ head1=model_31205
 param=param_394,71
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (arctic_bear_6840) combat level, 122.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=3810
+attack=122
+strength=122
+defence=122
+ranged=122
+magic=122
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6840
 [arctic_bear_6840]
@@ -170707,6 +170993,19 @@ head1=model_31276
 param=param_394,10
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_spider_combat) combat level, 25.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=180
+attack=25
+strength=25
+defence=25
+ranged=25
+magic=25
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6842
 [lore_spider_combat]
@@ -170743,6 +171042,19 @@ head1=model_31232
 param=param_394,49
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_leech_combat) combat level, 76.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=2110
+attack=76
+strength=76
+defence=76
+ranged=76
+magic=76
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6844
 [lore_leech_combat]
@@ -170778,6 +171090,19 @@ head1=model_31194
 param=param_394,32
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_honey_badger_combat) combat level, 45.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1100
+attack=45
+strength=45
+defence=45
+ranged=45
+magic=45
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6846
 [lore_honey_badger_combat]
@@ -170814,6 +171139,19 @@ head1=model_31220
 param=param_394,23
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_giant_rat_combat) combat level, 37.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=680
+attack=37
+strength=37
+defence=37
+ranged=37
+magic=37
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6848
 [lore_giant_rat_combat]
@@ -170852,6 +171190,19 @@ head1=model_31275
 param=param_394,74
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_rock_lobster_combat) combat level, 129.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=4180
+attack=129
+strength=129
+defence=129
+ranged=129
+magic=129
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6850
 [lore_rock_lobster_combat]
@@ -170930,6 +171281,19 @@ head1=model_31193
 param=param_394,36
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_minotaur_combat) combat level, 50.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1330
+attack=50
+strength=50
+defence=50
+ranged=50
+magic=50
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6854
 [lore_minotaur_combat]
@@ -170990,6 +171354,19 @@ head1=model_31193
 param=param_394,46
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_minotaur_combat_2) combat level, 70.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1930
+attack=70
+strength=70
+defence=70
+ranged=70
+magic=70
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6856
 [lore_minotaur_combat_2]
@@ -171050,6 +171427,19 @@ head1=model_31193
 param=param_394,56
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_minotaur_combat_3) combat level, 90.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=2600
+attack=90
+strength=90
+defence=90
+ranged=90
+magic=90
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6858
 [lore_minotaur_combat_3]
@@ -171110,6 +171500,19 @@ head1=model_31193
 param=param_394,66
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_minotaur_combat_4) combat level, 112.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=3400
+attack=112
+strength=112
+defence=112
+ranged=112
+magic=112
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6860
 [lore_minotaur_combat_4]
@@ -171170,6 +171573,19 @@ head1=model_31193
 param=param_394,76
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_minotaur_combat_5) combat level, 133.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=4410
+attack=133
+strength=133
+defence=133
+ranged=133
+magic=133
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6862
 [lore_minotaur_combat_5]
@@ -171230,6 +171646,19 @@ head1=model_31193
 param=param_394,86
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_minotaur_combat_6) combat level, 154.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=5700
+attack=154
+strength=154
+defence=154
+ranged=154
+magic=154
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6864
 [lore_minotaur_combat_6]
@@ -171279,6 +171708,19 @@ head1=model_31192
 param=param_394,61
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_dust_devil_combat) combat level, 101.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=3000
+attack=101
+strength=101
+defence=101
+ranged=101
+magic=101
+maxrange=65535
+param=damagetype,^magic_style
 
 // 6866
 [lore_dust_devil_combat]
@@ -171318,6 +171760,19 @@ param=param_394,40
 param=param_1323,1
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_giant_ant_combat) combat level, 58.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1540
+attack=58
+strength=58
+defence=58
+ranged=58
+magic=58
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6868
 [lore_giant_ant_combat]
@@ -171355,6 +171810,19 @@ head1=model_31221
 param=param_394,92
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (wolpertinger_6870) combat level, 210.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=6510
+attack=210
+strength=210
+defence=210
+ranged=210
+magic=210
+maxrange=65535
+param=damagetype,^magic_style
 
 // 6870
 [wolpertinger_6870]
@@ -171391,6 +171859,19 @@ head1=model_31169
 param=param_394,28
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_compost_mound_combat) combat level, 37.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=930
+attack=37
+strength=37
+defence=37
+ranged=37
+magic=37
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6872
 [lore_compost_mound_combat]
@@ -171430,6 +171911,19 @@ param=param_394,96
 param=param_1323,1
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (pack_yak_6874) combat level, 175.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=7100
+attack=175
+strength=175
+defence=175
+ranged=175
+magic=175
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6874
 [pack_yak_6874]
@@ -171472,6 +171966,19 @@ head1=model_31264
 param=param_394,43
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_cockatrice_combat) combat level, 64.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1730
+attack=64
+strength=64
+defence=64
+ranged=64
+magic=64
+maxrange=65535
+param=damagetype,^magic_style
 
 // 6876
 [lore_cockatrice_combat]
@@ -171516,6 +172023,19 @@ head1=model_31263
 param=param_394,43
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_cockatrice_combat_2) combat level, 64.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1730
+attack=64
+strength=64
+defence=64
+ranged=64
+magic=64
+maxrange=65535
+param=damagetype,^magic_style
 
 // 6878
 [lore_cockatrice_combat_2]
@@ -171560,6 +172080,19 @@ head1=model_31267
 param=param_394,43
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_cockatrice_combat_3) combat level, 64.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1730
+attack=64
+strength=64
+defence=64
+ranged=64
+magic=64
+maxrange=65535
+param=damagetype,^magic_style
 
 // 6880
 [lore_cockatrice_combat_3]
@@ -171604,6 +172137,19 @@ head1=model_31269
 param=param_394,43
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_cockatrice_combat_4) combat level, 64.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1730
+attack=64
+strength=64
+defence=64
+ranged=64
+magic=64
+maxrange=65535
+param=damagetype,^magic_style
 
 // 6882
 [lore_cockatrice_combat_4]
@@ -171648,6 +172194,19 @@ head1=model_31266
 param=param_394,43
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_cockatrice_combat_5) combat level, 64.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1730
+attack=64
+strength=64
+defence=64
+ranged=64
+magic=64
+maxrange=65535
+param=damagetype,^magic_style
 
 // 6884
 [lore_cockatrice_combat_5]
@@ -171692,6 +172251,19 @@ head1=model_31260
 param=param_394,43
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_cockatrice_combat_6) combat level, 64.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1730
+attack=64
+strength=64
+defence=64
+ranged=64
+magic=64
+maxrange=65535
+param=damagetype,^magic_style
 
 // 6886
 [lore_cockatrice_combat_6]
@@ -171736,6 +172308,19 @@ head1=model_31262
 param=param_394,43
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_cockatrice_combat_7) combat level, 64.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1730
+attack=64
+strength=64
+defence=64
+ranged=64
+magic=64
+maxrange=65535
+param=damagetype,^magic_style
 
 // 6888
 [lore_cockatrice_combat_7]
@@ -171777,6 +172362,19 @@ head1=model_31258
 param=param_394,66
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_barker_toad_combat) combat level, 112.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=3400
+attack=112
+strength=112
+defence=112
+ranged=112
+magic=112
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6890
 [lore_barker_toad_combat]
@@ -174151,6 +174749,19 @@ head1=model_31256
 param=param_394,55
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (spirit_jelly_6993) combat level, 88.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=2550
+attack=88
+strength=88
+defence=88
+ranged=88
+magic=88
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6993
 [spirit_jelly_6993]
@@ -174190,6 +174801,19 @@ param=param_394,25
 param=param_1323,1
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (spirit_kalphite_6995) combat level, 39.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=770
+attack=39
+strength=39
+defence=39
+ranged=39
+magic=39
+maxrange=65535
+param=damagetype,^crush_style
 
 // 6995
 [spirit_kalphite_6995]
@@ -181134,6 +181758,19 @@ head1=model_31165
 param=param_394,85
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_swamp_titan_combat) combat level, 152.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=5660
+attack=152
+strength=152
+defence=152
+ranged=152
+magic=152
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7330
 [lore_swamp_titan_combat]
@@ -181169,6 +181806,19 @@ head1=model_31277
 param=param_394,17
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_mosquito_combat) combat level, 32.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=430
+attack=32
+strength=32
+defence=32
+ranged=32
+magic=32
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7332
 [lore_mosquito_combat]
@@ -181203,6 +181853,19 @@ head1=model_31235
 param=param_394,34
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_spinner_combat) combat level, 40.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=590
+attack=40
+strength=40
+defence=40
+ranged=40
+magic=40
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7334
 [lore_spinner_combat]
@@ -181239,6 +181902,19 @@ head1=model_31166
 param=param_394,76
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_flaming_prince_combat) combat level, 133.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=4410
+attack=133
+strength=133
+defence=133
+ranged=133
+magic=133
+maxrange=65535
+param=damagetype,^ranged_style
 
 // 7336
 [lore_flaming_prince_combat]
@@ -181276,6 +181952,19 @@ head1=model_31212
 param=param_394,57
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_larupita_combat) combat level, 93.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=2630
+attack=93
+strength=93
+defence=93
+ranged=93
+magic=93
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7338
 [lore_larupita_combat]
@@ -181313,6 +182002,19 @@ head1=model_31164
 param=param_394,89
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_geyser_titan_combat) combat level, 200.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=6100
+attack=200
+strength=200
+defence=200
+ranged=200
+magic=200
+maxrange=65535
+param=damagetype,^ranged_style
 
 // 7340
 [lore_geyser_titan_combat]
@@ -181351,6 +182053,19 @@ head1=model_31234
 param=param_394,83
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_lava_titan_combat) combat level, 148.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=5280
+attack=148
+strength=148
+defence=148
+ranged=148
+magic=148
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7342
 [lore_lava_titan_combat]
@@ -181388,6 +182103,19 @@ head1=model_31161
 param=param_394,99
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_steel_titan_combat) combat level, 230.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=7540
+attack=230
+strength=230
+defence=230
+ranged=230
+magic=230
+maxrange=65535
+param=damagetype,^ranged_style
 
 // 7344
 [lore_steel_titan_combat]
@@ -181425,6 +182153,19 @@ head1=model_30286
 param=param_394,73
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_obsidian_golem_combat) combat level, 126.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=4060
+attack=126
+strength=126
+defence=126
+ranged=126
+magic=126
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7346
 [lore_obsidian_golem_combat]
@@ -181462,6 +182203,19 @@ head1=model_31204
 param=param_394,77
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_nail_beast_combat) combat level, 135.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=4540
+attack=135
+strength=135
+defence=135
+ranged=135
+magic=135
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7348
 [lore_nail_beast_combat]
@@ -181499,6 +182253,19 @@ head1=model_31162
 param=param_394,93
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_abyssal_titan_combat) combat level, 215.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=6670
+attack=215
+strength=215
+defence=215
+ranged=215
+magic=215
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7350
 [lore_abyssal_titan_combat]
@@ -181536,6 +182303,19 @@ head1=model_31150
 param=param_394,34
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_torcher_combat) combat level, 46.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1210
+attack=46
+strength=46
+defence=46
+ranged=46
+magic=46
+maxrange=65535
+param=damagetype,^magic_style
 
 // 7352
 [lore_torcher_combat]
@@ -181571,6 +182351,19 @@ head1=model_31198
 param=param_394,29
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_chinchompa_combat) combat level, 42.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=970
+attack=42
+strength=42
+defence=42
+ranged=42
+magic=42
+maxrange=65535
+param=damagetype,^ranged_style
 
 // 7354
 [lore_chinchompa_combat]
@@ -181607,6 +182400,19 @@ head1=model_31255
 param=param_394,79
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_fire_titan_combat) combat level, 139.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=4760
+attack=139
+strength=139
+defence=139
+ranged=139
+magic=139
+maxrange=65535
+param=damagetype,^magic_style
 
 // 7356
 [lore_fire_titan_combat]
@@ -181644,6 +182450,19 @@ head1=model_31163
 param=param_394,79
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_moss_titan_combat) combat level, 139.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=4760
+attack=139
+strength=139
+defence=139
+ranged=139
+magic=139
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7358
 [lore_moss_titan_combat]
@@ -181680,6 +182499,19 @@ head1=model_45462
 param=param_394,79
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_ice_titan_combat) combat level, 139.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=4760
+attack=139
+strength=139
+defence=139
+ranged=139
+magic=139
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7360
 [lore_ice_titan_combat]
@@ -181716,6 +182548,19 @@ head1=model_31157
 param=param_394,22
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_tz_kih_combat) combat level, 36.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=630
+attack=36
+strength=36
+defence=36
+ranged=36
+magic=36
+maxrange=65535
+param=damagetype,^magic_style
 
 // 7362
 [lore_tz_kih_combat]
@@ -181752,6 +182597,19 @@ head1=model_31210
 param=param_394,57
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (spirit_graahk_7364) combat level, 93.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=2680
+attack=93
+strength=93
+defence=93
+ranged=93
+magic=93
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7364
 [spirit_graahk_7364]
@@ -181788,6 +182646,19 @@ head1=model_31195
 param=param_394,57
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_kyatt_combat) combat level, 93.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=2680
+attack=93
+strength=93
+defence=93
+ranged=93
+magic=93
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7366
 [lore_kyatt_combat]
@@ -181823,6 +182694,19 @@ head1=model_31233
 param=param_394,34
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_shifter_combat) combat level, 46.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1210
+attack=46
+strength=46
+defence=46
+ranged=46
+magic=46
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7368
 [lore_shifter_combat]
@@ -181882,6 +182766,19 @@ head1=model_31228
 param=param_394,34
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_ravager_combat) combat level, 46.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1210
+attack=46
+strength=46
+defence=46
+ranged=46
+magic=46
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7371
 [lore_ravager_combat]
@@ -181918,6 +182815,19 @@ head1=model_31278
 param=param_394,70
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_locust_combat) combat level, 120.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=3700
+attack=120
+strength=120
+defence=120
+ranged=120
+magic=120
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7373
 [lore_locust_combat]
@@ -181965,6 +182875,19 @@ head1=model_31159
 param=param_394,95
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_iron_titan_combat) combat level, 220.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=6940
+attack=220
+strength=220
+defence=220
+ranged=220
+magic=220
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7376
 [lore_iron_titan_combat]
@@ -182001,6 +182924,19 @@ head1=model_31254
 param=param_394,46
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (pyrelord_7378) combat level, 70.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1930
+attack=70
+strength=70
+defence=70
+ranged=70
+magic=70
+maxrange=65535
+param=damagetype,^crush_style
 
 // 7378
 [pyrelord_7378]
@@ -202978,6 +203914,19 @@ head1=model_45305
 param=param_394,72
 unknown119=1
 category=lore_familiar
+// Summoning familiar combat (Phase E), server keys:
+// - hitpoints: the 2011 wiki's life points (lore_familiar:hitpoints).
+// - No source found: attack, strength, defence, ranged and magic; each is the
+//   combat form's (lore_phoenix_combat) combat level, 124.
+// - maxrange: a familiar has no home square; it fights wherever its owner is.
+hitpoints=1530
+attack=124
+strength=124
+defence=124
+ranged=124
+magic=124
+maxrange=65535
+param=damagetype,^magic_style
 
 // 8576
 [lore_phoenix_combat]
@@ -280027,7 +280976,7 @@ op5=Demolish
 name=Memorial stone
 model1=model_62678
 head1=model_62678
-param=param_356,1500
+param=gravestone_time,1500
 unknown119=1
 cursor1=1,cursor_read
 desc=An awesome statue placed in memory of the person who died here.

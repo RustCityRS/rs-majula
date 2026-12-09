@@ -1,0 +1,229 @@
+// Summoning's familiars in combat: a combat familiar fights what its owner fights, in a
+// multi-combat area; the Attack button and Call Follower set it on a foe; the foe fights back
+// and can kill it; its hits pay its owner xp. Special moves and scrolls are not here.
+// 2011's:
+// - the 2011 wiki's Summoning (20 May 2011), "Fighter": combat familiars "will fight alongside a
+//   player"; "Until a recent update, a player had to be actively fighting and taking damage for
+//   his or her familiar to fight; but now it is possible to safespot with Ranged or Magic, and
+//   still have your familiar fight. Familiars will only fight in multi-combat areas." So the
+//   owner's attack is what sets the familiar on ([proc,npc_retaliate] calls lore_familiar_assist);
+// - the 2011 wiki's Multicombat area (30 Apr 2011): "Multicombat is also required for a Summoning
+//   familiar to assist in combat, since a player and their familiar both fight one enemy";
+// - the 2011 wiki's Summoning/Starting (22 Apr 2011), FAQ: "Certain familiars are non-combat,
+//   others will only fight to defend themselves; but the most common reason why familiars won't
+//   fight is because you are not in a multi-combat area" (lore_familiar's maxhit and
+//   defend_only); and "if you use a scroll attack on an enemy the enemy will switch aggression to
+//   you, and not the familiar": an enemy the familiar attacks turns on the familiar;
+// - gBWJsnYq6tM 2011-05-01 @660-690: a spirit wolf bites the level-21 guards its owner fights,
+//   by Falador's walls, the multi-combat swords on the screen.
+// Each familiar's max hit, life points and xp style are lore_familiar's (the 2011 wiki's pages).
+// No source found:
+// - its attack, defence, ranged and magic levels (its combat form's combat level is used, the
+//   npc's server keys in _unpack/all.npc), its attack speed (the param's default, 4 ticks), its
+//   melee type (crush), and its animations and sounds (none yet: the client-visuals work);
+// - ranged and magic familiars fight from beside their foe here, with no projectile;
+// - the hitmark of a familiar's hit (the plain one) and any line when it dies;
+// - the rate of its xp: a player's for the same style (combat.rs2, give_combat_experience),
+//   Constitution's share included;
+// - whether it ever took its combat form (cache 786 pairs each with one: Attack and a combat
+//   level); it keeps the npc it was summoned as, which players cannot attack.
+
+// The owner attacks the active npc: their familiar joins in. The active npc is kept.
+[proc,lore_familiar_assist]
+if (~lore_has_familiar = false) {
+    return;
+}
+if (~lore_familiar_fights(false) = false) {
+    return;
+}
+~lore_familiar_set_on(npc_uid);
+
+// Whether the familiar out fights: it has a max hit (a combat familiar), and fights of its own
+// accord unless it only defends itself.
+[proc,lore_familiar_fights](boolean $attacked)(boolean)
+def_dbrow $row = ~lore_familiar_row;
+if ($row = null) {
+    return(false);
+}
+if (db_getfield($row, lore_familiar:maxhit, 0) <= 0) {
+    return(false);
+}
+if ($attacked = false & db_getfield($row, lore_familiar:defend_only, 0) = true) {
+    return(false);
+}
+return(true);
+
+// Sets the owner's familiar (the active player's) on the npc $target, where both stand in a
+// multi-combat area. The active npc is $target on return; the secondary npc the familiar.
+[proc,lore_familiar_set_on](npc_uid $target)
+if (npc_finduid($target) = false) {
+    return;
+}
+// Never on a familiar, its own or another player's.
+if (npc_category = lore_familiar | npc_stat(hitpoints) <= 0) {
+    return;
+}
+if (.npc_finduid(%follower_uid) = false) {
+    return;
+}
+if (map_multiway(npc_coord) = false | map_multiway(.npc_coord) = false) {
+    return;
+}
+// The familiar's target is the active npc.
+.npc_setmode(opnpc2);
+
+// The familiar's attack: the active npc is the familiar, the secondary its foe.
+[ai_opnpc2,_lore_familiar]
+if (finduid(%npc_attacking_uid) = false) {
+    npc_del;
+    return;
+}
+if (~lore_familiar_fights(true) = false | map_multiway(npc_coord) = false | map_multiway(.npc_coord) = false) {
+    npc_setmode(playerfollow);
+    return;
+}
+if (%npc_action_delay > map_clock) {
+    return;
+}
+%npc_action_delay = calc(map_clock + npc_param(attackrate));
+def_int $maxhit = db_getfield(~lore_familiar_row, lore_familiar:maxhit, 0);
+def_int $damagetype = npc_param(damagetype);
+def_int $attack_roll = ~npc_attack_roll_specific($damagetype);
+npc_anim(npc_param(attack_anim), 0);
+// Its foe as the active npc, the familiar as the secondary.
+def_npc_uid $familiar = npc_uid;
+if (npc_finduid(.npc_uid) = false) {
+    return;
+}
+if (.npc_finduid($familiar) = false) {
+    return;
+}
+if (npc_stat(hitpoints) <= 0) {
+    .npc_setmode(playerfollow);
+    return;
+}
+def_int $damage = 0;
+if (randominc($attack_roll) > randominc(~npc_defence_roll_specific($damagetype))) {
+    $damage = min(randominc($maxhit), npc_stat(hitpoints));
+}
+if ($damage > 0) {
+    npc_heropoints($damage);
+    // Its owner's xp, as for their own hit on this npc (its xp multiplier).
+    queue(lore_familiar_xp, 0, scale(%npc_combat_xp_multiplier, 1000, $damage));
+}
+npc_anim(npc_param(defend_anim), 20);
+npc_queue(2, $damage, 0);
+// The foe turns on the familiar unless it is busy fighting (npc_combat.rs2, npc_retal_ready).
+if (~npc_retal_ready = true & npc_getmode ! opnpc2) {
+    %npc_action_delay = add(map_clock, divide(npc_param(attackrate), 2));
+    // Its target is the secondary npc, the familiar.
+    npc_setmode(opnpc2);
+}
+
+// The owner's xp for a hit of their familiar's ($damage life points, the foe's xp multiplier
+// applied).
+[queue,lore_familiar_xp](int $damage)
+def_dbrow $row = ~lore_familiar_row;
+if ($row = null | npc_finduid(%follower_uid) = false) {
+    return;
+}
+def_int $style = db_getfield($row, lore_familiar:xp_style, 0);
+if ($style = null) {
+    return;
+}
+~give_combat_experience($style, $damage, 1000);
+
+// An npc attacks a familiar that attacked it: the active npc is the attacker, the secondary the
+// familiar. It fights in melee (npc_combat_melee.rs2's rolls and max hit).
+[ai_opnpc2,_]
+if (.npc_category ! lore_familiar) {
+    npc_setmode(null);
+    return;
+}
+if (map_multiway(npc_coord) = false | map_multiway(.npc_coord) = false) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) {
+    return;
+}
+%npc_action_delay = calc(map_clock + npc_param(attackrate));
+def_int $damagetype = npc_param(damagetype);
+def_int $attack_roll = ~npc_attack_roll_specific($damagetype);
+def_int $maxhit = ~npc_melee_maxhit;
+npc_anim(npc_param(attack_anim), 0);
+// The familiar as the active npc, its attacker as the secondary.
+def_npc_uid $attacker = npc_uid;
+if (npc_finduid(.npc_uid) = false) {
+    return;
+}
+if (.npc_finduid($attacker) = false) {
+    return;
+}
+if (npc_stat(hitpoints) <= 0) {
+    .npc_setmode(null);
+    return;
+}
+def_int $damage = 0;
+if (randominc($attack_roll) > randominc(~npc_defence_roll_specific($damagetype))) {
+    $damage = randominc($maxhit);
+}
+npc_anim(npc_param(defend_anim), 20);
+npc_queue(2, ~combat_hit($damage, ^hitmark_melee, $maxhit), 0);
+// The familiar fights back if it is not fighting: one that only defends itself too.
+if (npc_getmode ! opnpc2 & finduid(%npc_attacking_uid) = true) {
+    if (~lore_familiar_fights(true) = true) {
+        npc_setmode(opnpc2);
+    }
+}
+
+// A familiar killed in combat: it goes as a dismissed one does, its load dropped where it stood
+// (the 2011 wiki's Beast of Burden, 17 Apr 2011, "Premature Death": "If a beast of burden dies
+// while carrying items, they will be dropped on the floor").
+[ai_queue3,_lore_familiar]
+npc_setmode(null);
+npc_anim(npc_param(death_anim), 0);
+if (finduid(%npc_attacking_uid) = true) {
+    queue(lore_familiar_died, 0, 0);
+}
+
+[queue,lore_familiar_died](int $_unused)
+~lore_dismiss;
+
+// The Attack button, on Follower Details and on the orb: the familiar attacks the npc aimed at.
+// 2011's: cache 786: 662:65 and 747:14 / 747:23 take an npc or a player as target, verb "Attack",
+// tooltip "Order your familiar to attack a target"; the 2011 wiki's Summoning screen (26 Mar 2011):
+// "Allows familiar to attack a target in a Multi-combat area".
+// No source found: a line when the familiar cannot (no familiar fighter, single combat); none is
+// given. A player as the target (Wilderness) is not here.
+[apnpct,lore_stats_side:attack_button]
+~lore_attack_npc;
+
+[opnpct,lore_stats_side:attack_button]
+~lore_attack_npc;
+
+[apnpct,topstat_lore:attack_layer]
+~lore_attack_npc;
+
+[opnpct,topstat_lore:attack_layer]
+~lore_attack_npc;
+
+[apnpct,topstat_lore:attack_op1]
+~lore_attack_npc;
+
+[opnpct,topstat_lore:attack_op1]
+~lore_attack_npc;
+
+// The active npc is the target.
+[proc,lore_attack_npc]
+p_stopaction;
+if (~lore_has_familiar = false) {
+    return;
+}
+if (~lore_familiar_fights(false) = false) {
+    return;
+}
+if (~npc_is_attackable = false) {
+    return;
+}
+~lore_familiar_set_on(npc_uid);

@@ -1,0 +1,249 @@
+// 2011's gravestones (wiki Gravestone, revid 535305, 2011-05-12; Death, revid 527879,
+// 2011-05-02; Items Kept on Death, revid 538433, 2011-05-15). A death outside the Wilderness
+// puts a gravestone npc (cache 786's gravestone_<type>_1, 2 and 3: standing, broken and
+// collapsing) where the player died. What the death drops stays under it, seen by its owner
+// only, until it collapses (the engine keeps a private obj hidden while a gravestone stands
+// on its tile: rs-engine core/objs.rs gravestone_remaining); then everyone sees it for one
+// minute and it is gone. The npc's despawn is its collapse, `npc_changetype` moves it.
+// The grave is the npc in the world: it stays when its owner logs out, and its timer runs on
+// (wiki: "Although a gravestone will remain intact if the player logs out or loses
+// connection, the timer will continue to count down").
+
+// What a death does for the gravestone, at the moment of death (2011-04-21 recording,
+// SWAtOlftPmM, 30s: the grave's message shows while the screen of what to keep is open and
+// the timer counts from then: "Damn limbo time counts as grave time" in its chat).
+[proc,gravestone_death]
+// "generated when a player dies via any means except in the wilderness": a death by
+// a player is a Wilderness one.
+if (findhero = true | ~deathkeep_in_wilderness = true) {
+    return;
+}
+~gravestone_collapse_old;
+def_npc $type = ~gravestone_choice_npc(%gravestone_type);
+def_int $life = nc_param($type, gravestone_time);
+npc_add(coord, $type, $life);
+// cache 786 leaves the npc's default mode at wander, and a grave must stay where it was put.
+npc_setmode(none);
+%gravestone_owner = uid;
+%gravestone_expiry = calc(map_clock + $life);
+%gravestone_died = map_clock;
+%gravestone_death_clock = map_clock;
+%gravestone_coord = coord;
+~gravestone_arm;
+// 2011-04-21 recording (SWAtOlftPmM, 30s): "Your gravestone has appeared and will last 8
+// minutes before crumbling to dust."
+mes("Your gravestone has appeared and will last <tostring(divide($life, ^gravestone_minute_ticks))> minutes before crumbling to dust.");
+runclientscript("gravestone_sync_timer($life)");
+
+// The standing npc of a gravestone choice: enum 1098 keys the choices after the Memorial plaque
+// (0), which is the wooden grave marker; the enum's default is that marker too, but an enum's
+// default for npcs is not read as one.
+[proc,gravestone_choice_npc](int $choice)(npc)
+if ($choice = 0) {
+    return(gravestone_wood_1);
+}
+return(enum(int, npc, enum_1098, $choice));
+
+// What the respawn does for it, with what the death dropped. Nothing dropped, no grave
+// ("Players must also have dropped at least one item upon death in order to receive a
+// gravestone", wiki Gravestone).
+[proc,gravestone_items](int $dropped)
+if (%gravestone_coord = null) {
+    return;
+}
+if ($dropped < 1) {
+    ~gravestone_remove;
+    return;
+}
+npc_findallany(%gravestone_coord, 0, ^vis_off);
+while (npc_findnext = true) {
+    if (~gravestone_is_mine = true) {
+        // 2011-04-21 recording (SWAtOlftPmM, 42s), the lines that follow the drop.
+        mes("Your items have been dropped at your gravestone, where they'll remain until it crumbles. Look at the world map to help find your gravestone.");
+        mes("It looks like it'll survive another <tostring(divide(calc(%gravestone_expiry - map_clock), ^gravestone_minute_ticks))> minutes.");
+        return;
+    }
+}
+
+// Whether the active gravestone npc is the player's own: the tick of the player's last death
+// (a perm varp, so it survives the logout) is the tick its owner's npc var holds, and the
+// player's grave stands where it was.
+[proc,gravestone_is_mine]()(boolean)
+// only a standing type (_1) carries the param in cache 786; the broken and collapsing looks
+// of a grave are its other types
+if (nc_param(~gravestone_phase_npc(npc_type, 1), gravestone_time) < 1) {
+    return(false);
+}
+if (%gravestone_died = %gravestone_death_clock & %gravestone_coord = npc_coord) {
+    return(true);
+}
+return(false);
+
+// The grave and its timer are gone (a demolition, or a death that dropped nothing).
+[proc,gravestone_remove]
+if (%gravestone_coord ! null) {
+    npc_findallany(%gravestone_coord, 0, ^vis_off);
+    while (npc_findnext = true) {
+        if (~gravestone_is_mine = true) {
+            npc_del;
+        }
+    }
+}
+%gravestone_coord = null;
+runclientscript("gravestone_sync_timer(0)");
+
+// One gravestone to a player in a world: a new death collapses the old one at once
+// (nothing in the sources says what 2011 did; the wiki's "A player's gravestone is only
+// present in one world" is all it has). Its items are shown to everyone within a few
+// seconds.
+[proc,gravestone_collapse_old]
+if (%gravestone_coord = null) {
+    return;
+}
+npc_findallany(%gravestone_coord, 0, ^vis_off);
+while (npc_findnext = true) {
+    if (~gravestone_is_mine = true) {
+        npc_changetype(npc_type, 2);
+    }
+}
+
+// Queues the next change of look of the active gravestone (see gravestone_refresh).
+[proc,gravestone_arm]
+def_int $remaining = calc(%gravestone_expiry - map_clock);
+if ($remaining > ^gravestone_broken_ticks) {
+    npc_queue(1, 0, calc($remaining - ^gravestone_broken_ticks));
+} else if ($remaining > ^gravestone_collapsing_ticks) {
+    npc_queue(1, 0, calc($remaining - ^gravestone_collapsing_ticks));
+}
+
+// The look of the active gravestone for the time it has left: standing, then broken for the
+// last minute and collapsing for the last 30 seconds (wiki Gravestone, revid 535305).
+// A repair or a blessing calls this too, so the grave stands again at once.
+[proc,gravestone_refresh]
+def_int $remaining = calc(%gravestone_expiry - map_clock);
+if ($remaining < 1) {
+    return;
+}
+def_int $phase = 1;
+if ($remaining <= ^gravestone_collapsing_ticks) {
+    $phase = 3;
+} else if ($remaining <= ^gravestone_broken_ticks) {
+    $phase = 2;
+}
+npc_changetype(~gravestone_phase_npc(npc_type, $phase), $remaining);
+// a change of type gives the new type's default mode back.
+npc_setmode(none);
+~gravestone_arm;
+
+[proc,gravestone_read]
+def_int $left = divide(calc(%gravestone_expiry - map_clock), ^gravestone_minute_ticks);
+if (~gravestone_is_mine = true) {
+    mes("It looks like it'll survive another <tostring($left)> minutes. Isn't there something a bit odd about reading your own gravestone?");
+    return;
+}
+if (.finduid(%gravestone_owner) = false) {
+    mes("The inscription is too unclear to read.");
+    return;
+}
+def_string $text = ~gravestone_text(~gravestone_kind(npc_type), .displayname, divide(calc(map_clock - %gravestone_died), ^gravestone_minute_ticks), .gender);
+if_openmain(gravestone_plaque);
+p_delay(0);
+if_settext(gravestone_plaque:text, $text);
+
+// What the grave reads, by its kind: the wiki's table (Gravestone, revid 535305), its lines
+// broken where the table breaks them. The royal dwarven gravestone's text is the one the
+// 2011-01-04 recording shows (JGf7EHMVpPQ, 75s: "Here lies Gizzy Gazza, friend of the
+// dwarves. Great in life, glorious in death. His name lives on in song and story."); the
+// wiki's "friend of dwarves" and "His/Her" are its paraphrase.
+[proc,gravestone_text](int $kind, string $name, int $minutes, int $gender)(string)
+if ($kind <= 1) {
+    return("In memory of <$name>,<br>who died here.");
+}
+if ($kind <= 3) {
+    return("In loving memory of our dear friend <$name>, who died in this place <tostring($minutes)> minutes ago.");
+}
+if ($kind <= 5) {
+    return("In your travels, pause awhile to remember <$name>,<br>who passed away at this spot.");
+}
+switch_int ($kind) {
+    case 6 : return("<$name>,<br>an enlightened servant of Saradomin,<br>perished in this place.");
+    case 7 : return("<$name>,<br>a most bloodthirsty follower of Zamorak,<br>perished in this place.");
+    case 8 : return("<$name>,<br>who walked with the Balance of Guthix,<br>perished in this place.");
+    case 9 : return("<$name>,<br>a vicious warrior dedicated to Bandos,<br>perished in this place.");
+    case 10 : return("<$name>,<br>a follower of the Law of Armadyl,<br>perished in this place.");
+    case 11 : return("<$name>,<br>servant of the Unknown Power,<br>perished in this place.");
+    case 12 : return("Ye frail mortals who gaze upon this sight, forget not<br>the fate of <$name>, once mighty, now<br>surrendered to the inescapable grasp of destiny.<br>Requiescat in pace.");
+}
+if ($gender = ^gender_female) {
+    return("Here lies <$name>, friend of the dwarves.<br>Great in life, glorious in death.<br>Her name lives on in song and story.");
+}
+return("Here lies <$name>, friend of the dwarves.<br>Great in life, glorious in death.<br>His name lives on in song and story.");
+
+// Repair: "extend the longevity of the gravestone by up to five minutes". Cache 786's skill
+// guide: Prayer level 2. "A gravestone may not be repaired or blessed if the owner is logged
+// out" (wiki, Gravestone trivia).
+[proc,gravestone_repair]
+if (stat(prayer) < ^gravestone_repair_prayer) {
+    mes("You need a Prayer level of <tostring(^gravestone_repair_prayer)> to repair a gravestone.");
+    return;
+}
+if (.finduid(%gravestone_owner) = false) {
+    return;
+}
+%gravestone_expiry = calc(%gravestone_expiry + ^gravestone_repair_ticks);
+~gravestone_refresh_owner;
+~gravestone_refresh;
+
+// Bless: Prayer 70, an hour. Its owner's lines are the wiki's and the 2011-01-04 recording's
+// (JGf7EHMVpPQ, 31s: "<name> has blessed your gravestone. It should survive another 59
+// minutes.").
+[proc,gravestone_bless]
+if (~gravestone_is_mine = true) {
+    mes("The gods don't seem to approve of people attempting to bless their own gravestones.");
+    return;
+}
+if (stat(prayer) < ^gravestone_bless_prayer) {
+    mes("You need a Prayer level of <tostring(^gravestone_bless_prayer)> to bless a gravestone.");
+    return;
+}
+if (.finduid(%gravestone_owner) = false) {
+    return;
+}
+if (calc(%gravestone_expiry - map_clock) < ^gravestone_bless_ticks) {
+    %gravestone_expiry = calc(map_clock + ^gravestone_bless_ticks);
+}
+.mes("<displayname> has blessed your gravestone. It should survive another <tostring(divide(calc(%gravestone_expiry - map_clock), ^gravestone_minute_ticks))> minutes.");
+~gravestone_refresh_owner;
+~gravestone_refresh;
+
+// Tells the owner's client the time left, for its timer.
+[proc,gravestone_refresh_owner]
+def_int $left = calc(%gravestone_expiry - map_clock);
+.runclientscript("gravestone_sync_timer($left)");
+
+[proc,gravestone_demolish]
+def_int $left = divide(calc(%gravestone_expiry - map_clock), ^gravestone_minute_ticks);
+if (~gravestone_is_mine = false) {
+    mes("It would be impolite to demolish someone else's gravestone.");
+    return;
+}
+mes("It looks like it'll survive another <tostring($left)> minutes. You demolish it anyway.");
+~gravestone_remove;
+
+// The login: the timer of the grave that outlived its owner's logout, and the grave bound to
+// the new session (its owner's uid names the slot the player has).
+[proc,gravestone_login]
+if (%gravestone_coord = null) {
+    return;
+}
+npc_findallany(%gravestone_coord, 0, ^vis_off);
+while (npc_findnext = true) {
+    if (~gravestone_is_mine = true) {
+        %gravestone_owner = uid;
+        def_int $left = calc(%gravestone_expiry - map_clock);
+        runclientscript("gravestone_sync_timer($left)");
+        return;
+    }
+}
+// It collapsed while the player was away.
+%gravestone_coord = null;
