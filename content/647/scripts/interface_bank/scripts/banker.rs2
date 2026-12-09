@@ -18,16 +18,34 @@ if (npc_range(coord) > 2) {
 }
 @openbank;
 
-[label,talk_to_banker]
-// todo: Confirm this for 2004.
-~chatnpcrange("<p,quiz>Good day, how may I help you?");
+// 2011: a banker's Collect (op4, cache 786) opens the Grand Exchange
+// collection box. Wiki "Bank" (rev 520675, 2011-05-21): "To open the
+// collection box, the "Collect" option is used on the bank booth or the
+// banker."
+[apnpc4,_bank_teller]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@stockcollect_open;
+[opnpc4,fairy_banker] @stockcollect_open;
+[opnpc4,shilobanker] @stockcollect_open;
 
-def_int $option = ~p_choice2("I'd like to access my bank account, please.", 1, "What is this place?", 2);
+[label,talk_to_banker]
+// 2011 (m1QiE5YwItY @33-41, 6 May 2011): the greeting, then four options under
+// "What would you like to say?". The PIN settings open with nothing more said.
+~chatnpcrange("<p,quiz>Good day. How may I help you?");
+
+def_int $option = ~p_choice4_header("I'd like to access my bank account, please.", 1, "I'd like to check my PIN settings.", 2, "I'd like to see my collection box.", 3, "What is this place?", 4, "What would you like to say?");
 switch_int ($option) {
     case 1 :
         ~chatplayer("<p,quiz>I'd like to access my bank account, please.");
         @openbank;
     case 2 :
+        @bankpin_settings;
+    case 3 :
+        @stockcollect_open;
+    case 4 :
         ~chatplayer("<p,neutral>What is this place?");
         ~chatnpcrange("<p,happy>This is a branch of the Bank of RuneScape. We have branches in many towns.");
         $option = ~p_choice2("And what do you do?", 1, "Didn't you used to be called the Bank of Varrock?", 2);

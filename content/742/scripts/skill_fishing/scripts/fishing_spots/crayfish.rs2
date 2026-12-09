@@ -1,0 +1,66 @@
+// Crayfish, as 2011 had them. Cache 786 spawns 0_50_50_crayfish (op1 Cage) at Fred the Farmer's pond (4,
+// maps/n49_51) and behind Lumbridge church (3, maps/n50_50). Its skill guide says Fishing 1 catches
+// crayfish with a crayfish cage ([proc,skill_advance_guide_entry_fishing]).
+// 2011's: wiki "Raw crayfish" rev 549331 (2011-03-25): level 1, a crayfish cage, 10 Fishing xp, no bait
+// ("Crayfish cage" rev 526980, 2011-04-15); "Crayfish" rev 526978 (2011-05-01): "the pond ... next to Fred
+// the Farmer's farm" and "behind the church in Lumbridge".
+// The flow is 289's lobster pot's (rarefish.rs2): a cage, no bait, one catch a roll.
+[opnpc1,0_50_50_crayfish] @attempt_fish_crayfish;
+
+// hidden op
+[opnpc4,0_50_50_crayfish] @fish_crayfish;
+
+[opnpcu,0_50_50_crayfish] @crayfish_spot_use(last_useitem);
+
+[label,crayfish_spot_use](obj $item)
+switch_obj($item) {
+    case crayfish_cage : @attempt_fish_crayfish;
+    case default : @fishing_wrong_spot_message($item);
+}
+
+[label,attempt_fish_crayfish]
+if (~check_fish_equipment(crayfish_cage) = false) {
+    return;
+}
+// No source found: 289's small-net words for a full backpack.
+if (inv_freespace(inv) < 1) {
+    anim(null, 0);
+    ~mesbox("You can't carry any more fish.");
+    return;
+}
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + 4);
+    p_opnpc(1);
+    return;
+} else if (%action_delay = calc(map_clock + 3)) {
+    // Void's, unconfirmed: fish_crayfish_cage is seq 10009. Cache 786's seq 10009 holds obj 13431, the
+    // crayfish cage, in the right hand (all.seq names it 12919, 13431 less 512).
+    anim(seq_10009, 0);
+    // Void's, unconfirmed: the crayfish cage's cast line.
+    mes("You attempt to catch a crayfish.");
+    p_opnpc(4);
+} else if (%action_delay = map_clock) {
+    anim(seq_10009, 0);
+    ~fish_roll(raw_crayfish, null, crayfish_cage, null);
+}
+
+if (afk_event = ^true & npc_param(is_whirlpool) = ^false) {
+    @macro_event_fishing(crayfish_cage);
+}
+
+[label,fish_crayfish]
+if (~check_fish_equipment(crayfish_cage) = false) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    anim(null, 0);
+    ~mesbox("You can't carry any more fish.");
+    return;
+}
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + 5);
+} else if (%action_delay = map_clock) {
+    anim(seq_10009, 0);
+    ~fish_roll(raw_crayfish, null, crayfish_cage, null);
+}
+p_opnpc(4);
