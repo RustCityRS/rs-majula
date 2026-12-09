@@ -51,12 +51,21 @@ impl MessageGame<'_> {
     /// request's) and its text. 289's client read a trade request off the
     /// end of a game message, `<name>:tradereq:`; 2011's is message type 100
     /// from that name, which its chat box offers to accept (clientscript 84,
-    /// "Accept trade"; void-634 `ChatType.TradeRequest`).
+    /// "Accept trade"; void-634 `ChatType.TradeRequest`). A duel challenge
+    /// (`<name>:duelreq:`) is type 101, which the same chat box gives the op
+    /// "Accept challenge" (clientscript rebuildchatbox, `chattype_challenge`);
+    /// its words follow the 2011 wiki's Duel Arena: "someone wishes to duel
+    /// with them".
     fn parts(&self) -> (i32, Option<&str>, Cow<'_, str>) {
         if self.kind == 0
             && let Some(name) = self.text.strip_suffix(":tradereq:")
         {
             return (100, Some(name), "wishes to trade with you.".into());
+        }
+        if self.kind == 0
+            && let Some(name) = self.text.strip_suffix(":duelreq:")
+        {
+            return (101, Some(name), "wishes to duel with you.".into());
         }
         (self.kind, None, markup(self.text))
     }
