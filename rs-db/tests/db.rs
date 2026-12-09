@@ -4328,6 +4328,59 @@ async fn lobby_and_world_share_an_atomic_address_limit(pool: PgPool) {
     }
 }
 
+/// A raised address limit (a test server's bots behind one address): three
+/// accounts from one address may play, the fourth is refused, and one leaving
+/// lets it in.
+#[sqlx::test]
+#[ignore = "needs DATABASE_URL"]
+async fn a_raised_address_limit_admits_that_many_players(pool: PgPool) {
+    let db = Db::from_pool(pool);
+    let names = ["Bot one", "Bot two", "Bot three", "Bot four"];
+    for (hash, name) in (60..).zip(names) {
+        db.create_player(&NewPlayer {
+            display_name: name,
+            ..player(hash)
+        })
+        .await
+        .unwrap();
+    }
+    db.report_world_status(10, 0, false).await.unwrap();
+    let admission = LoginAdmission {
+        ip: "203.0.113.7".parse().unwrap(),
+        max_per_ip: 3,
+        allow_direct: true,
+        visit: None,
+        lobby_instance: None,
+    };
+    for hash in 60..63 {
+        assert_eq!(
+            db.claim_login(hash, 10, 60, Some(admission)).await.unwrap(),
+            claimed(None),
+            "player {hash} plays"
+        );
+    }
+    assert_eq!(
+        db.claim_login(63, 10, 60, Some(admission)).await.unwrap(),
+        Claim::IpLimit
+    );
+    let other = LoginAdmission {
+        ip: "198.51.100.1".parse().unwrap(),
+        ..admission
+    };
+    assert_eq!(
+        db.claim_login(63, 10, 60, Some(other)).await.unwrap(),
+        claimed(None),
+        "another address keeps its own count"
+    );
+    assert!(db.release_session(63, 10).await.unwrap());
+    assert!(db.release_session(60, 10).await.unwrap());
+    assert_eq!(
+        db.claim_login(63, 10, 60, Some(admission)).await.unwrap(),
+        claimed(None),
+        "a player leaving frees a place"
+    );
+}
+
 #[sqlx::test]
 #[ignore = "needs DATABASE_URL"]
 async fn chat_filters_live_on_the_account(pool: PgPool) {
