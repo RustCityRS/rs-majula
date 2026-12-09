@@ -261,6 +261,65 @@ fn the_head_chef_and_cooked_meats_take_289s_configs() {
     });
 }
 
+/// 2011's crayfish cook at Cooking 1 for 30 xp, and a crayfish heals 20 life points (2011 wiki,
+/// "Crayfish" rev 526978, 2011-05-01). Its own cooking table says it stops burning at 29, so a
+/// level-29 cook never burns one: one raw crayfish on Lumbridge castle's range comes out cooked.
+#[cfg(since_647)]
+#[test]
+fn a_raw_crayfish_cooks_and_a_crayfish_heals_20() {
+    runner::on_loaded_engine(|engine| {
+        let raw = obj(engine, "raw_crayfish");
+        let cooked = obj(engine, "crayfish");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_returning("crayfish_cook")
+            .expect("login");
+        engine.cycle();
+        engine.harness_telejump(client.pid, 3211, 0, 3214);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.vars.set(COOKQUEST, VarValue::Int(COOK_COMPLETE));
+        player.invs.get_mut(&inv).unwrap().set(0, raw, 1);
+        player.stats.levels[COOKING] = 29;
+        player.stats.base_levels[COOKING] = 29;
+        let xp = player.stats.xp[COOKING];
+        engine.cycle();
+        client.packets();
+        let _ = engine.script_errors.take();
+
+        let (loc, x, z) = RANGE;
+        client.op_loc_t(x, z, TypeId::from_int(loc as i32), BACKPACK, 0, raw);
+        let said = ticks(engine, &mut client, 10);
+        let player = engine.harness_player(client.pid).unwrap();
+        let backpack = player.invs.get(&inv).unwrap();
+        assert_eq!(backpack.total(raw), 0, "the game said {said:?}");
+        assert_eq!(backpack.total(cooked), 1, "cooked; the game said {said:?}");
+        assert_eq!(player.stats.xp[COOKING] - xp, 300, "30 Cooking xp");
+        assert!(
+            said.iter()
+                .any(|m| m == "You successfully cook some crayfish."),
+            "{said:?}"
+        );
+
+        // Eat it: 50 life points become 70.
+        rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 50);
+        engine.cycle();
+        client.packets();
+        client.if_button(1, BACKPACK, 0, cooked);
+        let said = ticks(engine, &mut client, 3);
+        assert_eq!(rs_test::life::get(engine, client.pid), 70, "{said:?}");
+        assert!(
+            said.iter().any(|m| m == "You eat the crayfish."),
+            "{said:?}"
+        );
+        let player = engine.harness_player(client.pid).unwrap();
+        assert_eq!(player.invs.get(&inv).unwrap().total(cooked), 0);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
 /// One backpack slot `from` used on slot `to` (IF_BUTTONT, backpack on backpack).
 #[cfg(all(since_647, before_742))]
 fn use_on(client: &mut HarnessClient, from: (u16, TypeId), to: (u16, TypeId)) {

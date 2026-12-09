@@ -22,12 +22,18 @@ if (npc_range(coord) > 2) {
 // todo: Confirm this for 2004.
 ~chatnpcrange("<p,quiz>Good day, how may I help you?");
 
-def_int $option = ~p_choice2("I'd like to access my bank account, please.", 1, "What is this place?", 2);
+// The Bank PIN's settings from a banker: "I'd like to check my PIN settings.", in
+// 2011's words and 2009's three-option menu (RuneHQ Bank Guide; m1QiE5YwItY @35, 6 May
+// 2011, adds the collection box, which this server's 742 has not). They open with
+// nothing more said.
+def_int $option = ~p_choice3_header("I'd like to access my bank account, please.", 1, "I'd like to check my PIN settings.", 2, "What is this place?", 3, "What would you like to say?");
 switch_int ($option) {
     case 1 :
         ~chatplayer("<p,quiz>I'd like to access my bank account, please.");
         @openbank;
     case 2 :
+        @bankpin_settings;
+    case 3 :
         ~chatplayer("<p,neutral>What is this place?");
         ~chatnpcrange("<p,happy>This is a branch of the Bank of RuneScape. We have branches in many towns.");
         $option = ~p_choice2("And what do you do?", 1, "Didn't you used to be called the Bank of Varrock?", 2);

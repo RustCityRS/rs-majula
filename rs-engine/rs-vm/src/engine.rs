@@ -56,6 +56,21 @@ use std::sync::Arc;
 ///
 /// Implementors represent the game engine itself and are stored in thread-local
 /// storage during script execution via [`with_engine`].
+/// Rev-647: one Grand Exchange offer, as the client keeps it
+/// (`StockMarketOffer`).
+#[cfg(all(since_647, before_742))]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct StockmarketOffer {
+    /// The status in bits 0-2 (0 empty, 1 adding, 2 trading, 5 finished),
+    /// and 8 for a sell.
+    pub state: u8,
+    pub obj: u16,
+    pub price: i32,
+    pub count: i32,
+    pub completed_count: i32,
+    pub completed_gold: i32,
+}
+
 pub trait ScriptEngine {
     type Player: ScriptPlayer;
 
@@ -138,6 +153,10 @@ pub trait ScriptEngine {
     fn fonts(&self) -> &FontTypeProvider;
     /// Returns the cache's category types.
     fn categories(&self) -> &CategoryTypeProvider;
+    /// Rev-647: the Grand Exchange's guide price of `obj` (a note's is its
+    /// obj's), or `None` for an obj not on the exchange.
+    #[cfg(all(since_647, before_742))]
+    fn guide_price(&self, obj: TypeId) -> Option<i32>;
     /// Returns the cache's interface component types.
     fn interfaces(&self) -> &IfTypeProvider;
     /// Returns the cache's word filter, which censors chat.
@@ -1371,6 +1390,31 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
     /// Rev-647: returns to the previous suggestion page, if any.
     #[cfg(since_647)]
     fn prev_suggestion_page(&mut self);
+
+    /// Rev-647: the Grand Exchange offer in slot `slot` (0-5), as the client
+    /// shows it; `None` for a slot past the sixth.
+    #[cfg(all(since_647, before_742))]
+    fn stockmarket_offer(&self, slot: usize) -> Option<StockmarketOffer>;
+
+    /// Rev-647: places an offer in the empty slot `slot`, `count` of `obj` at
+    /// `price` gp each, to buy or to `sell`. The script has already taken the
+    /// coins or the items. Returns `false`, placing nothing, if the slot is
+    /// not empty or not one of the six.
+    #[cfg(all(since_647, before_742))]
+    fn stockmarket_place(
+        &mut self,
+        slot: usize,
+        sell: bool,
+        obj: TypeId,
+        count: i32,
+        price: i32,
+    ) -> bool;
+
+    /// Rev-647: aborts the offer in slot `slot`: it is finished, and what it
+    /// has not traded goes back to its collection box. Returns `false` if the
+    /// slot has no offer that is still trading.
+    #[cfg(all(since_647, before_742))]
+    fn stockmarket_abort(&mut self, slot: usize) -> bool;
 
     /// Sends a game message to the player's chatbox with automatic line wrapping.
     ///
