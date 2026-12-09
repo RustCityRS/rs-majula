@@ -269,7 +269,8 @@ pub struct PlayerCold {
     pub resume_buttons: Option<Vec<i32>>,
     pub tabs: [Option<u16>; 14],
     pub gender: u8,
-    pub headicons: u8,
+    /// The head icon bits scripts set (`headicon.constant`).
+    pub headicons: u16,
     #[cfg(since_254)]
     pub transmog: Option<u16>,
     pub body: [i32; 7],
