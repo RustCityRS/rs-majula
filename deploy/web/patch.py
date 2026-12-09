@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Patches a release for deploying: fresh login RSA keys, a login uid per
-browser in the older web clients, and their mouse in a stretched fullscreen.
+"""Patches a release for deploying: fresh login RSA keys.
 
 Run on the server from the extracted release directory (the one holding
 .keys/ and public/), before starting the world:
@@ -13,22 +12,6 @@ the new ones in every public/<rev>/client.js, so the web clients encrypt
 logins to the new keys. Clients before 647 use .keys/classic/; 647 and later
 use .keys/js5/. Only the keys a release's clients use are replaced. The server
 reads its key at startup, so restart the world afterwards.
-
-It also patches the older web clients' login uid. Out of the build every
-browser sends 1337, which the world ignores; patched, each browser sends its
-own random id, kept in its localStorage, which the world logs with each login
-so accounts played from the same browser link up in the staff console.
-Running it again on a patched client leaves the uid as it is.
-
-And it patches where the older web clients' mouse lands in fullscreen. Out of
-the build they assume anything fullscreen is a letterboxed canvas, so with
-Stretch to Fit (object-fit: fill), or the GPU scaling's fullscreen box, clicks
-land off target; patched, those map the mouse like a windowed canvas.
-
-The uid and fullscreen patches apply to the pre-530 clients that rs-lazarus
-didn't build. A client built by rs-lazarus keeps its uid in uid.dat, as the
-Java client does, so each browser has its own already, and maps the mouse from
-where its canvas is shown. 530 and later get only the new key.
 
 The Java clients (client.jar) keep the old keys and can't log in after this.
 """
@@ -51,32 +34,6 @@ FIRST_JS5 = 647
 # the repo's own js5 pair.
 KEY_BITS = {CLASSIC: 1024, JS5: 2048}
 
-# rs-lazarus's runtime keeps a client's files under this name; no other build has it.
-LAZARUS_BUILD = "lazarus-fs-"
-
-# What the built web client sends as its uid, and what replaces it: this
-# browser's id, made once and kept. 0 (storage blocked) and 1337 mean none to
-# the world.
-UNPATCHED_UID = "p4(1337)"
-PATCHED_UID = ("p4((()=>{try{let v=localStorage.getItem(\"rs-uid\")|0;"
-               "if(!v||v===1337){v=crypto.getRandomValues(new Int32Array(1))[0]||1;"
-               "localStorage.setItem(\"rs-uid\",String(v))}return v}catch{return 0}})())")
-
-# The client's fullscreen check for mapping the mouse, in each build's shape
-# (244 and 245.2 keep the method's name), and the same check only true when
-# the canvas itself is fullscreen and letterboxed. The browser gives whatever
-# goes fullscreen object-fit: contain, so the GPU scaling's fullscreen box has
-# it too, with the canvas already sized inside it.
-LETTERBOXED = ("&&document.fullscreenElement instanceof HTMLCanvasElement"
-               "&&\"contain\"===getComputedStyle(document.fullscreenElement).objectFit")
-FULLSCREEN_CHECKS = (
-    ("isFullScreen(){return document.fullscreenElement!==null}",
-     "isFullScreen(){return document.fullscreenElement!==null" + LETTERBOXED + "}"),
-    ("(){return null!==document.fullscreenElement}",
-     "(){return null!==document.fullscreenElement" + LETTERBOXED + "}"),
-)
-
-
 def revision(path):
     """The revision of public/<rev>/client.js."""
     name = os.path.basename(os.path.dirname(path))
@@ -89,11 +46,6 @@ def revision(path):
 def key_dir(path):
     """The key directory a client's logins are encrypted to."""
     return JS5 if revision(path) >= FIRST_JS5 else CLASSIC
-
-
-def gets_browser_patches(path, js):
-    """Whether a client gets the uid and fullscreen patches."""
-    return revision(path) < 530 and LAZARUS_BUILD not in js
 
 
 def der_read(data, i):
@@ -147,18 +99,6 @@ def swap_number(js, old, new):
     return number_pattern(old).subn(replace, js)
 
 
-def patch_once(js, shapes):
-    """Swaps the one unpatched shape in `js` for its patched form, or leaves an
-    already patched client as it is. None if neither is there exactly once."""
-    unpatched = [(old, new) for old, new in shapes if old in js]
-    if len(unpatched) == 1 and js.count(unpatched[0][0]) == 1:
-        old, new = unpatched[0]
-        return js.replace(old, new)
-    if not unpatched and sum(js.count(new) for _, new in shapes) == 1:
-        return js
-    return None
-
-
 def openssl(*args):
     result = subprocess.run(["openssl", *args], capture_output=True, text=True)
     if result.returncode != 0:
@@ -206,15 +146,7 @@ def stage(clients, staged):
         keys.append(directory)
 
     for path in clients:
-        js = sources[path]
-        if gets_browser_patches(path, js):
-            for what, shapes in (("login uid", ((UNPATCHED_UID, PATCHED_UID),)),
-                                 ("fullscreen check", FULLSCREEN_CHECKS)):
-                patched = patch_once(js, shapes)
-                if patched is None:
-                    sys.exit(f"{path}: expected its {what} once")
-                js = patched
-        staged.append(write_atomic(path, js))
+        staged.append(write_atomic(path, sources[path]))
     return keys
 
 
@@ -240,10 +172,7 @@ def main():
         openssl("pkey", "-in", private, "-pubout", "-out", os.path.join(directory, "public.pem"))
         os.chmod(private, 0o600)
 
-    browser = [path for path in clients if gets_browser_patches(path, open(path, encoding="utf-8").read())]
     print("New login keys: " + ", ".join(f"{d} ({KEY_BITS[d]}-bit)" for d in keys) + f"; patched {', '.join(clients)}.")
-    if browser:
-        print(f"Login uid and fullscreen patched in {', '.join(browser)}.")
     print("Restart the world to load it.")
 
 
