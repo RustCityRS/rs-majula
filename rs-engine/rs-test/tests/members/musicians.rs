@@ -248,6 +248,9 @@ fn a_rest_stops_at_full_energy() {
 /// The render anims (BAS) a seated player has (musician.rs2's rest_start).
 const SEATED: [u16; 3] = [1549, 1550, 1551];
 
+/// The seqs that stand him up from them.
+const STAND_UPS: [&str; 3] = ["5748", "11788", "2921"];
+
 fn seated(engine: &Engine, client: &HarnessClient) -> bool {
     let info = &engine.harness_player(client.pid).unwrap().info;
     info.readyanim.is_some_and(|bas| SEATED.contains(&bas.g2()))
@@ -277,12 +280,12 @@ fn stands_on_the_first_step(
     panic!("he never set off");
 }
 
-/// A click to walk stands the player up on the tick of his first step, with
-/// the orb back in its mode, and he arrives where he clicked: in recordings
-/// of 2010-11-20 (VT53-sjWAXQ, 27.5-28.7 s) and 2011-03-17 (uyt93ujCcPE, 43.37
-/// s) the pose, the orb and the first step change together.
+/// A click to walk stands the player up where he sits, with the pose's
+/// standing-up seq on a tick with no step (a step would cut it off at once),
+/// and he sets off the tick after and arrives where he clicked: a recording of
+/// 2009-06-13 (5RgtBEdrWkk, 123.2-125.2 s).
 #[test]
-fn a_walk_stands_him_up_on_the_first_step() {
+fn a_walk_stands_him_up_a_tick_before_the_first_step() {
     runner::on_loaded_engine(|engine| {
         for orb in [0, 1] {
             let (mut client, nid) = at(engine, "rest_musician_lumbridge_castle");
@@ -307,8 +310,20 @@ fn a_walk_stands_him_up_on_the_first_step() {
                 })
                 .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
                 .expect("a walkable tile 4 squares off");
+            set_recording(true);
+            forget_calls();
             client.move_gameclick(there.0, there.1);
-            stands_on_the_first_step(engine, &client, from, orb);
+            cycles(engine, 1);
+            assert_eq!(coord(engine, &client), from, "he rises on the spot");
+            let anims = calls_for("anim");
+            assert!(
+                anims.len() == 1 && STAND_UPS.contains(&anims[0].as_str()),
+                "the standing-up seq: {anims:?}"
+            );
+            assert_eq!(option_run(engine, &client), orb, "the orb still rests");
+            assert!(!seated(engine, &client));
+            cycles(engine, 1);
+            assert_ne!(coord(engine, &client), from, "he sets off the tick after");
             cycles(engine, 12);
             let now = coord(engine, &client);
             assert_eq!((now.x(), now.z()), there, "he arrives where he clicked");

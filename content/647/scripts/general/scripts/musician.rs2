@@ -318,9 +318,14 @@ return(^player_run_off);
 [timer,rest_was_running]
 return;
 
-// A click that sends the player off ends the rest on the tick of his first
-// step: in recordings of 2010-11-20 (VT53-sjWAXQ, 27.5-28.7 s) and 2011-03-17
-// (uyt93ujCcPE, 43.37 s) the pose, the orb and the first step change together.
+// A click on the ground or the minimap stands the player up on the spot, and he
+// sets off the tick after: in a recording of 2009-06-13 (5RgtBEdrWkk, three
+// times; the clearest 123.2-125.2 s) he rises where he sat and takes his first
+// step a tick later. Recordings of 2010-11-20 (VT53-sjWAXQ, 27.5-28.8 s) and
+// 2011-03-17 (uyt93ujCcPE, 43.3 s) show no rise; the seqs are the same bytes in
+// every cache from 2009-06-22 to 2011-11-26. A click that sends him off to an
+// npc, loc, obj or player ends the rest with his first step, without the rise:
+// no recording of one was found.
 // Talk-to must not end it (Rest 549877), but the engine fires the walktrigger
 // for that too, before it knows whether he will move. So the walktrigger arms
 // itself again, and goes by when it fires:
@@ -402,8 +407,10 @@ if (coord ! $start) {
     return;
 }
 if (gettimer(rest_ground) = map_clock & busy2 = true) {
-    // The pose's standing-up seq; the step that follows cuts it short
-    // (postanim_move=abortanim).
+    // The pose's standing-up seq. A step on the same tick cuts it off at once
+    // (postanim_move=abortanim), so the route is dropped and the walk to the
+    // tile clicked starts the tick after.
+    def_coord $click = last_coord;
     if ($pos = 1) {
         anim(seq_5748, 0);
     } else if ($pos = 2) {
@@ -412,6 +419,12 @@ if (gettimer(rest_ground) = map_clock & busy2 = true) {
         anim(seq_2921, 0);
     }
     ~rest_stand;
+    if ($click = null) {
+        return;
+    }
+    p_walk(coord);
+    p_delay(0);
+    p_walk($click);
     return;
 }
 def_int $agility = 1;
