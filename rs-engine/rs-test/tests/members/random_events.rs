@@ -1938,6 +1938,77 @@ fn pinball_takes_ten_tags_of_the_glowing_post_then_lets_the_player_out_with_a_gi
     });
 }
 
+/// The side tabs the arena leaves, and some of those it shuts.
+#[cfg(rev = "647")]
+fn assert_arena_tabs(engine: &Engine, pid: u16, shut: bool) {
+    let player = engine.harness_player(pid).unwrap();
+    for name in [
+        "combat_side",
+        "task_side",
+        "stats",
+        "questlist_v4",
+        "inventory",
+        "wornitems",
+        "prayer",
+        "magic",
+        "options",
+        "emotes",
+        "notes",
+    ] {
+        let open = player.is_interface_open(rs_test::names::iface(name));
+        assert_eq!(open, !shut, "{name} open");
+    }
+    for name in ["friends2", "friendschat", "clan_chat", "music_v3"] {
+        let open = player.is_interface_open(rs_test::names::iface(name));
+        assert!(open, "{name} open");
+    }
+}
+
+/// Runs `n` ticks and gives every MINIMAP_TOGGLE they sent.
+#[cfg(rev = "647")]
+fn minimap_over(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<u8> {
+    let mut out = Vec::new();
+    for _ in 0..n {
+        engine.cycle();
+        out.extend(rs_test::server::minimap_states(&client.packets()));
+    }
+    out
+}
+
+/// Recording jbvD7_HZBbQ (18 May 2011): from 0:30 to its end the minimap is
+/// black, the top row of tabs is bare and the Friends List shows; so too after
+/// the log in at 2:58.
+#[cfg(rev = "647")]
+#[test]
+fn pinball_blacks_out_the_minimap_and_shuts_the_side_tabs() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = developer(engine, "wizard");
+        assert_arena_tabs(engine, client.pid, false);
+        cheat(&mut client, PINBALL);
+        let arrival = talk::converse(engine, &mut client, &[], 20);
+        assert_eq!(rs_test::server::minimap_states(&arrival.packets), [2]);
+        assert_arena_tabs(engine, client.pid, true);
+        // A log in opens every tab, then the arena shuts them again.
+        cheat(&mut client, "~macro_event_relog");
+        assert_eq!(minimap_over(engine, &mut client, 5), [2]);
+        assert_arena_tabs(engine, client.pid, true);
+        // Turned back by the trolls: still in the arena.
+        client.op_loc(1, ARENA.0 + 51, ARENA.1 + 44, TypeId::from_int(15010));
+        assert!(minimap_over(engine, &mut client, 25).is_empty());
+        assert_arena_tabs(engine, client.pid, true);
+        // Out, after ten points: all back.
+        for _ in 0..10 {
+            let (current, _, _) = pinball(engine, client.pid);
+            tag(engine, &mut client, current);
+        }
+        client.op_loc(1, ARENA.0 + 51, ARENA.1 + 44, TypeId::from_int(15010));
+        assert_eq!(minimap_over(engine, &mut client, 25), [0]);
+        assert_ne!(mapsquare(engine, client.pid), (30, 78));
+        assert_arena_tabs(engine, client.pid, false);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
 #[cfg(rev = "647")]
 #[test]
 fn pinball_resets_the_score_on_a_post_without_rings_and_keeps_the_player_in() {
