@@ -446,7 +446,9 @@ fn talking_keeps_the_rest() {
 
 // ── What else ends a rest ──────────────────────────────────────────────────
 
-use rs_test::names::{BACKPACK, com};
+use rs_test::names::BACKPACK;
+#[cfg(before_742)]
+use rs_test::names::com;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 
 /// A walkable tile beside the tile (x, z).
