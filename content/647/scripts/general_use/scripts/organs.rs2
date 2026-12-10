@@ -41,6 +41,8 @@ p_delay($play_ticks);
 cam_reset;
 minimap_toggle(0);
 p_telejump($entry);
+// Tinkle the Ivories, "Play on the organ in Lumbridge's church" (cache 786 task 70).
+~task_lumbridge_complete(70);
 
 [proc,lumbridge_organ_scene]()(coord)
 region_create(4, 3, 3);

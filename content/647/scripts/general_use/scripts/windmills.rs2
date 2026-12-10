@@ -144,6 +144,9 @@ if(%hopper_full = ^true) {
     }
 
     mes("You operate the hopper. The grain slides down the chute.");
+    // Grinding My Gears, "Grind flour in Lumbridge's mill" (cache 786 task 68): the only hopper controls
+    // 2011 configures here are Lumbridge's (the others are commented out above).
+    ~task_lumbridge_complete(68);
     sound_synth(mill, 1, 0);
     sound_synth(lever, 1, 0); // this sound plays twice
 
