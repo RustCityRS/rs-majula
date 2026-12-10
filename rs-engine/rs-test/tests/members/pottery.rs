@@ -6,6 +6,7 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_protocol::network::game::server_prot::ServerProt;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_test::server;
@@ -224,8 +225,23 @@ fn the_oven_offers_what_is_carried_to_bake() {
             "How many do you wish to bake?<br>Click the item to begin."
         );
         assert_eq!(menu.verb, 6, "Bake");
-        let said = pick(engine, &mut client, "b", 12);
-        assert_eq!(said[0], "You put a bowl in the oven.");
+        client.resume_pausebutton(com("skillmulti2010:b"), NONE);
+        let mut packets = Vec::new();
+        for _ in 0..12 {
+            engine.cycle();
+            packets.extend(client.packets());
+        }
+        let said = HarnessClient::game_messages(&packets);
+        assert_eq!(said[0].1, "You put a bowl in the oven.");
+        // The animation block holds the seq four times, as two bytes each.
+        let seq = 899u16.to_be_bytes().repeat(4);
+        assert!(
+            packets
+                .iter()
+                .filter(|(op, _)| *op == ServerProt::PlayerInfo as u16)
+                .any(|(_, body)| body.windows(seq.len()).any(|w| w == seq)),
+            "the held items go out of sight while the pottery is put in"
+        );
         assert_eq!(held(engine, &client, "bowl_unfired"), 1);
         assert_eq!(held(engine, &client, "pot_unfired"), 1);
     });
