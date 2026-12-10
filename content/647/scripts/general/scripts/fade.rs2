@@ -1,0 +1,9 @@
+// The fade in (interface 170), which closes itself. Its animation is 17 frames of 5 client ticks
+// (seq 1378), 1.7 s: 3 game ticks. A soft timer runs under a chat box and doesn't hold the player.
+[proc,fade_in_and_close]
+if_openoverlay(fade_from_black);
+softtimer(fade_in_done, 3);
+
+[softtimer,fade_in_done]
+clearsofttimer(fade_in_done);
+if_openoverlay(null);

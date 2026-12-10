@@ -1057,6 +1057,10 @@ fn dororan_writes_the_poem_from_the_players_words() {
             matches!((to, from), (Some(a), Some(b)) if a < b),
             "the screen fades out and back (kkoN7TlJQuI @573-576s); {opened:?}"
         );
+        assert!(
+            rs_test::server::closed_after_opening(&poem.packets, FADE_FROM_BLACK),
+            "the fade in closes once the screen is back"
+        );
         assert_eq!(stage(engine, &client), POEM);
         assert_eq!(carried(engine, &client, "romcom_poem"), 1);
         no_script_errors(engine);
