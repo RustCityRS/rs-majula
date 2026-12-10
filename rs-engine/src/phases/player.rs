@@ -177,7 +177,7 @@ impl Engine {
         }
 
         // - run energy
-        if active.player.update_energy() {
+        if active.player.update_energy(!engine().members) {
             // energy hit zero: push the now-disabled run state to the client orb
             active.sync_run();
         }
