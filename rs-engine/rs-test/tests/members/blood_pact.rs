@@ -63,6 +63,7 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
         "npc" => engine.cache.npcs.get_by_debugname(name).map(|t| t.id),
         "loc" => engine.cache.locs.get_by_debugname(name).map(|t| t.id),
         "varp" => engine.cache.varps.get_by_debugname(name).map(|t| t.id),
+        "seq" => engine.cache.seqs.get_by_debugname(name).map(|t| t.id),
         _ => unreachable!(),
     };
     id.unwrap_or_else(|| panic!("no {kind} {name}"))
@@ -1476,6 +1477,76 @@ fn wielding_the_cultists_weapons_completes_their_tasks() {
             assert!(server::varcs(&t.packets).contains(&(POPUP, task)), "{obj}");
         }
         no_script_errors(engine, "weapon tasks");
+    });
+}
+
+/// The quest's melee weapons swing and block as weapons, not fists: Reese's sword has "the same
+/// stats as an Iron sword" and "attacks of a shortsword" (2011 wiki, rev 4156083, 16 April 2011);
+/// Caitlin's staff swings and blocks as the staff of air does (MkImnul3Qk8, 2010-03-27,
+/// @36.9-39.4).
+#[test]
+fn reeses_sword_and_caitlins_staff_are_not_fists() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        for (name, obj, param, swing, block) in [
+            (
+                "bp_sword",
+                "lumbcat_sword",
+                "stabattack_anim",
+                "human_sword_stab",
+                "human_sword_def",
+            ),
+            (
+                "bp_staff",
+                "lumbcat_staff",
+                "crushattack_anim",
+                "human_stafforb_pummel",
+                "human_stafforb_block",
+            ),
+        ] {
+            let seq = |e: &Engine, s: &str| id(e, "seq", s).index() as i32;
+            let o = id(engine, "obj", obj);
+            for (p, s) in [(param, swing), ("defend_anim", block)] {
+                let p = engine.cache.params.get_by_debugname(p).unwrap().id;
+                let objs = engine.cache.objs.get_by_debugname(obj).unwrap();
+                let got = objs.params.as_deref().and_then(|ps| ps.get(&p));
+                assert!(
+                    matches!(got, Some(ParamValue::Int(v)) if *v == seq(engine, s)),
+                    "{obj}: {got:?}, not {s}"
+                );
+            }
+            let mut client = login(engine, name, 60);
+            give(engine, &client, 0, obj, 1);
+            client.if_button(2, BACKPACK, 0, o);
+            settle(engine, &mut client, 2);
+            // A cow of the Lumbridge field, alive for the whole fight.
+            let cow = id(engine, "npc", "cow_12362");
+            let (nid, x, z) = engine
+                .npc_list
+                .npcs
+                .iter()
+                .flatten()
+                .map(|n| (n.npc.uid.nid(), n.npc.uid.id(), n.npc.pathing.coord))
+                .find(|(_, id, c)| *id == cow && (3256..3265).contains(&c.x()))
+                .map(|(nid, _, c)| (nid, c.x(), c.z()))
+                .expect("a cow");
+            engine.harness_telejump(client.pid, x - 2, 0, z);
+            settle(engine, &mut client, 3);
+            engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 3000;
+            set_recording(true);
+            forget_calls();
+            client.op_npc(2, nid);
+            settle(engine, &mut client, 20);
+            let played = calls_for("anim");
+            set_recording(false);
+            let plays = |s: &str| played.contains(&seq(engine, s).to_string());
+            assert!(plays(swing), "{obj} swings: {played:?}");
+            assert!(
+                !plays("human_unarmedpunch") && !plays("human_unarmedkick"),
+                "{obj} never punches: {played:?}"
+            );
+        }
+        no_script_errors(engine, "the cultists' weapons");
     });
 }
 
