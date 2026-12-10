@@ -50,6 +50,7 @@ const POPUP: u16 = 1425;
 const ATTACK: usize = 0;
 const DEFENCE: usize = 1;
 const STRENGTH: usize = 2;
+const HITPOINTS: usize = 3;
 const RANGED: usize = 4;
 const MAGIC: usize = 6;
 
@@ -1437,20 +1438,9 @@ fn wielding_the_cultists_weapons_completes_their_tasks() {
     });
 }
 
-/// Past the tomb door and through the fight: Reese is down on his knees. K (6DmJ0a_hqDk,
-/// 2011-03-18) @243.9-244.3 has him drop; nothing blocks the hit (K @235.0-235.75). The calls are
-/// being recorded when this returns.
-fn reese_down(engine: &mut Engine, name: &str) -> HarnessClient {
-    let mut client_ = login(engine, name, 40);
-    let client = &mut client_;
+/// Through the tomb door and the talk: Reese has been told to fight, the player at the door.
+fn through_the_tomb_door(engine: &mut Engine, client: &mut HarnessClient) -> u16 {
     enter(engine, client, 3, |e, c, _| source(e, c).is_some());
-    {
-        let p = engine.harness_player_mut(client.pid).unwrap();
-        for s in [ATTACK, STRENGTH, DEFENCE] {
-            p.stats.levels[s] = 99;
-            p.stats.base_levels[s] = 99;
-        }
-    }
     let door = local(engine, client, 26, 23);
     let (x, z) = local(engine, client, 26, 24);
     engine.harness_telejump(client.pid, x, 0, z);
@@ -1464,7 +1454,107 @@ fn reese_down(engine: &mut Engine, name: &str) -> HarnessClient {
         8,
         |e, c, _| stage(e, c) == 45,
     );
-    let (nid, ..) = npc(engine, client, &["reese_9624"]).expect("Reese fights");
+    npc(engine, client, &["reese_9624"])
+        .expect("Reese fights")
+        .0
+}
+
+/// Auto retaliate off (%option_nodef), before he swings: the player would kill him.
+fn no_retaliation(engine: &mut Engine, client: &HarnessClient) {
+    let nodef = id(engine, "varp", "option_nodef");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(nodef.g2(), VarValue::Int(1));
+}
+
+/// How often Reese swings in `ticks`, the player doing nothing, and the furthest north he stands
+/// (local z). The player is kept alive.
+fn reese_swings(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> (usize, u16) {
+    let (mut north, floor) = (0, local(engine, client, 0, 0).1);
+    set_recording(true);
+    forget_calls();
+    for _ in 0..ticks {
+        let p = engine.harness_player_mut(client.pid).unwrap();
+        p.stats.levels[HITPOINTS] = 99;
+        client.send(ClientProt::NoTimeout, &[]);
+        watch(engine, client, 1);
+        north = north.max(npc(engine, client, &["reese_9624"]).unwrap().3 - floor);
+    }
+    let swings = calls_for("npc_anim")
+        .iter()
+        .filter(|a| *a == "390,0")
+        .count();
+    set_recording(false);
+    (swings, north)
+}
+
+/// K (6DmJ0a_hqDk, 2011-03-18) @227.8-229.5 and M (LZPtFiPXWLk, 2011-07-02) @286-287: his last
+/// line closed, Reese walks out to the doorway (local 26,23) and fights a player who has done
+/// nothing. G (mnW-_66CABo, 2011-05-20) @338.4-340: he does not follow one who runs off, and goes
+/// back to his place; @369-370, the player back from Xenia, he comes out again before he is hit.
+#[test]
+fn reese_starts_the_fight() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "bp_rfight", 40);
+        no_retaliation(engine, &client);
+        through_the_tomb_door(engine, &mut client);
+        let (swings, north) = reese_swings(engine, &mut client, 30);
+        assert!(swings >= 3, "{swings} swings at the door");
+        assert_eq!(north, 23, "he fights from the doorway");
+        // Run off: he stays in, and is at his place again.
+        let to = |e: &mut Engine, c: &mut HarnessClient, lx, lz| {
+            let (x, z) = local(e, c, lx, lz);
+            e.harness_telejump(c.pid, x, 0, z);
+            settle(e, c, 1);
+        };
+        to(engine, &mut client, 26, 27);
+        let (swings, north) = reese_swings(engine, &mut client, 40);
+        assert_eq!(swings, 0, "out of his reach");
+        assert!(north <= 23, "he left the doorway: {north}");
+        let (_, x, _, z) = npc(engine, &client, &["reese_9624"]).unwrap();
+        assert_eq!((x, z), local(engine, &client, 25, 21), "back at his place");
+        // And back, unprovoked.
+        to(engine, &mut client, 26, 24);
+        let (swings, _) = reese_swings(engine, &mut client, 30);
+        assert!(swings >= 3, "{swings} swings on coming back");
+        no_script_errors(engine, "Reese's fight");
+    });
+}
+
+/// The same after leaving the catacombs mid-fight and coming in again.
+#[test]
+fn reese_fights_on_after_a_new_start() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "bp_ragain", 45);
+        no_retaliation(engine, &client);
+        enter(engine, &mut client, 3, |e, c, _| source(e, c).is_some());
+        let (x, z) = local(engine, &client, 26, 24);
+        engine.harness_telejump(client.pid, x, 0, z);
+        settle(engine, &mut client, 1);
+        let (swings, _) = reese_swings(engine, &mut client, 30);
+        assert!(swings >= 3, "{swings} swings");
+        no_script_errors(engine, "Reese again");
+    });
+}
+
+/// Past the tomb door and through the fight: Reese is down on his knees. K (6DmJ0a_hqDk,
+/// 2011-03-18) @243.9-244.3 has him drop; nothing blocks the hit (K @235.0-235.75). The calls are
+/// being recorded when this returns.
+fn reese_down(engine: &mut Engine, name: &str) -> HarnessClient {
+    let mut client_ = login(engine, name, 40);
+    let client = &mut client_;
+    {
+        let p = engine.harness_player_mut(client.pid).unwrap();
+        for s in [ATTACK, STRENGTH, DEFENCE] {
+            p.stats.levels[s] = 99;
+            p.stats.base_levels[s] = 99;
+        }
+    }
+    let nid = through_the_tomb_door(engine, client);
     engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
     set_recording(true);
     forget_calls();

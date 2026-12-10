@@ -222329,7 +222329,17 @@ cursor1=1,cursor_talkto
 // hitpoints=20 read as life points, a tenth of a level-2 fighter's), held where it is added.
 hitpoints=20
 wanderrange=0
-maxrange=1
+// He walks out to the doorway (local 26,23) and fights a player at 26,24, three tiles from his
+// place at 25,21, without being hit first (K, https://www.youtube.com/watch?v=6DmJ0a_hqDk,
+// 2011-03-18, @227.8-229.5; M, https://www.youtube.com/watch?v=LZPtFiPXWLk, 2011-07-02, @286-287).
+// One who runs on north he lets go, walking back to his place (G,
+// https://www.youtube.com/watch?v=mnW-_66CABo, 2011-05-20, @338.4-340), and he comes out again on
+// the return, before he is hit (@369-370). Wiki infobox 2011-05-21: "aggressive = Yes". A target
+// may stand maxrange + 1 from his place, so 2 is the one value that does both. The tomb's wall
+// stands between his place and 26,24, so the hunt is the one without the line-of-sight check.
+maxrange=2
+huntmode=aggressive_melee_extra
+huntrange=3
 attackrange=1
 param=damagetype,^slash_style
 // Wiki infobox 2011-05-21 (Reese oldid 549728): max hit 31, attack speed 7, examine as below.
