@@ -167,13 +167,11 @@ fn hank_restocks_at_289s_rates_and_leaves_crayfish_unrated() {
             .invs
             .get_by_debugname("fishingshop_lum")
             .expect("fishingshop_lum");
-        let rates: Vec<i32> = shop
+        let rates = shop
             .stockrate
             .as_deref()
             .expect("stock rates")
-            .iter()
-            .map(|&r| r as i32)
-            .collect();
+            .to_vec();
         assert_eq!(
             rates,
             [100, 100, 100, 0, 1, 1, 300, 600, 900, 1200, 1500, 1800, 2100, 0]

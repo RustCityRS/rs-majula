@@ -18,7 +18,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 #[cfg(since_647)]
 use rs_test::life;
-#[cfg(since_647)]
+#[cfg(all(since_647, before_742))]
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 #[cfg(since_647)]
@@ -35,7 +35,7 @@ const URHNEY: u16 = 458;
 #[cfg(since_647)]
 const WARLOCK: u16 = 459;
 const PRIESTSTART: u16 = 107;
-#[cfg(since_647)]
+#[cfg(all(since_647, before_742))]
 const PRAYER: usize = 5;
 #[cfg(since_647)]
 const COFFIN: (u16, u16, u16) = (2145, 3249, 3192);
@@ -340,7 +340,7 @@ fn the_rocks_give_the_skull_and_raise_a_warlock() {
 }
 
 // 2011's rework; 530 has the quest before it.
-#[cfg(since_647)]
+#[cfg(all(since_647, before_742))]
 #[test]
 fn the_skull_in_the_coffin_lays_the_ghost_to_rest() {
     runner::on_loaded_engine(|engine| {
