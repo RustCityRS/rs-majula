@@ -1,7 +1,9 @@
-//! Run energy back while standing or walking, not resting, at 2011: the
-//! Energy wiki page (Wayback, 2011-09-27) gives "0.45 per second" at agility
-//! 1, "no difference when walking or standing still". Energy counts 1/100ths
-//! of a percent and a tick is 0.6 s, so 0.45%/s is 27 a tick.
+//! Run energy back while standing or walking, not resting, at May 2011: the
+//! Energy wiki page (revisions 4281476, 2011-05-15, and 4295962, 2011-05-19)
+//! gives 0.45 a second at agility 1, full in 1 min 47 s at 70 and 1 min 27 s
+//! at 90. Energy counts 1/100ths of a percent and a tick is 0.6 s, so that is
+//! 27, 56.07 and 68.97 a tick. On a free world agility gives nothing, so the
+//! free suite (`free/idle_energy.rs` shares this file) asserts 27 at 70.
 
 #![cfg(since_647)]
 
@@ -24,18 +26,14 @@ fn gained_in_a_tick(engine: &mut Engine, agility: u16) -> u16 {
 }
 
 #[test]
-fn standing_at_agility_1_comes_back_at_045_percent_a_second() {
-    runner::on_loaded_engine(|engine| {
-        // 0.45%/s * 0.6 s = 0.27% = 27 of 10000
-        assert_eq!(gained_in_a_tick(engine, 1), 27);
-    });
-}
-
-#[test]
-fn a_higher_agility_comes_back_faster() {
-    runner::on_loaded_engine(|engine| {
-        let low = gained_in_a_tick(engine, 1);
-        let high = gained_in_a_tick(engine, 60);
-        assert!(high > low, "agility 60 gave {high}, agility 1 gave {low}");
+fn standing_comes_back_by_agility_on_a_members_world() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        if !crate::MEMBERS {
+            assert_eq!(gained_in_a_tick(engine, 70), 27, "free world, agility 70");
+            return;
+        }
+        assert_eq!(gained_in_a_tick(engine, 1), 27, "0.45%/s");
+        assert_eq!(gained_in_a_tick(engine, 70), 56, "full in 1 min 47 s");
+        assert_eq!(gained_in_a_tick(engine, 90), 69, "full in 1 min 27 s");
     });
 }
