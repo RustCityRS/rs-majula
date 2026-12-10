@@ -1,0 +1,227 @@
+// Skilling urns, formed from two soft clay on a potter's wheel and fired in a pottery oven
+// (Skill Bonanza, 2011-02-15). Runes, filling and the trip to Ernie aren't built yet.
+//
+// - Levels and xp (on the unfired objs in all.obj, xp in tenths): Jagex's Knowledge Base page,
+//   filmed at https://www.youtube.com/watch?v=iC1C9zpwdWE @356-378 (2011-02-15). The wiki's Urns
+//   (revid 4263176, 2011-05-10) differs on a few xp; the filmed page wins.
+// - The wheel's menus: https://www.youtube.com/watch?v=rMfCj85W28M @64-67 (2011-02-15),
+//   https://www.youtube.com/watch?v=Ku2YAAhGZ8A @36-54 (2011-03-13) and
+//   https://www.youtube.com/watch?v=arjU7p1MYTE @238-251 (2011-06-21).
+// - The oven's: https://www.youtube.com/watch?v=u6Y35rfBFCY @110 (2011-03-08),
+//   https://www.youtube.com/watch?v=AxN9tkJmCCk @170 (2011-05-24); an unfired urn used on it opens
+//   the same menu (https://www.youtube.com/watch?v=V9YKPRfwzkw @274-277).
+
+// The nth skill (Cooking, Fishing, Mining, Smelting, Woodcutting, Prayer), the menus' order, and
+// the tier'th of its unfired urns; null past its last, or for a members' urn on a free world.
+[proc,urn_unfired](int $skill, int $tier)(namedobj)
+def_namedobj $urn = ~urn_unfired_any($skill, $tier);
+if ($urn = null) {
+    return(null);
+}
+if (map_members = ^false & oc_members($urn) = true) {
+    return(null);
+}
+return($urn);
+
+[proc,urn_unfired_any](int $skill, int $tier)(namedobj)
+switch_int (calc($skill * 10 + $tier)) {
+    case 11 : return(urns_cooking1_unfired);
+    case 12 : return(urns_cooking2_unfired);
+    case 13 : return(urns_cooking3_unfired);
+    case 14 : return(urns_cooking4_unfired);
+    case 15 : return(urns_cooking5_unfired);
+    case 21 : return(urns_fishing1_unfired);
+    case 22 : return(urns_fishing2_unfired);
+    case 23 : return(urns_fishing3_unfired);
+    case 24 : return(urns_fishing4_unfired);
+    case 25 : return(urns_fishing5_unfired);
+    case 31 : return(urns_mining1_unfired);
+    case 32 : return(urns_mining2_unfired);
+    case 33 : return(urns_mining3_unfired);
+    case 34 : return(urns_mining4_unfired);
+    case 35 : return(urns_mining5_unfired);
+    case 41 : return(urns_smithing1_unfired);
+    case 42 : return(urns_smithing2_unfired);
+    case 43 : return(urns_smithing3_unfired);
+    case 44 : return(urns_smithing4_unfired);
+    case 51 : return(urns_woodcutting1_unfired);
+    case 52 : return(urns_woodcutting2_unfired);
+    case 53 : return(urns_woodcutting3_unfired);
+    case 54 : return(urns_woodcutting4_unfired);
+    case 61 : return(urns_prayer1_unfired);
+    case 62 : return(urns_prayer2_unfired);
+    case 63 : return(urns_prayer3_unfired);
+    case default : return(null);
+}
+
+// "Cracked cooking urn (unf)" without its " (unf)".
+[proc,urn_name](namedobj $urn)(string)
+return(~string_removeright(oc_name($urn), 6));
+
+// The nth kind of unfired urn carried, in the menus' order, or null.
+[proc,urn_carried](int $n)(namedobj)
+def_int $left = $n;
+def_int $skill = 1;
+while ($skill <= 6) {
+    def_int $tier = 1;
+    while ($tier <= 5) {
+        def_namedobj $urn = ~urn_unfired($skill, $tier);
+        if ($urn ! null) {
+            if (inv_total(inv, $urn) > 0) {
+                $left = sub($left, 1);
+                if ($left = 0) {
+                    return($urn);
+                }
+            }
+        }
+        $tier = add($tier, 1);
+    }
+    $skill = add($skill, 1);
+}
+return(null);
+
+// How many unfired urns are carried.
+[proc,urn_carried_total]()(int)
+def_int $total = 0;
+def_int $n = 1;
+def_namedobj $urn = ~urn_carried(1);
+while ($urn ! null) {
+    $total = add($total, inv_total(inv, $urn));
+    $n = add($n, 1);
+    $urn = ~urn_carried($n);
+}
+return($total);
+
+// The menu of skills, each with the icon of its best urn, on a free world too.
+[proc,urn_choose_skill](string $text, int $verb, int $max)(int)
+~pottery_menu_clear;
+%skill_multi_obj1 = urns_cooking5_unfired;
+%skill_multi_obj2 = urns_fishing5_unfired;
+%skill_multi_obj3 = urns_mining5_unfired;
+%skill_multi_obj4 = urns_smithing4_unfired;
+%skill_multi_obj5 = urns_woodcutting4_unfired;
+%skill_multi_obj6 = urns_prayer3_unfired;
+%varclient_1651 = "Cooking urns";
+%varclient_1652 = "Fishing urns";
+%varclient_1653 = "Mining urns";
+%varclient_1654 = "Smelting urns";
+%varclient_1655 = "Woodcutting urns";
+%varclient_1656 = "Prayer urns";
+switch_component (~skill_make_choose($text, $verb, $max)) {
+    case skillmulti2010:a : return(1);
+    case skillmulti2010:b : return(2);
+    case skillmulti2010:c : return(3);
+    case skillmulti2010:d : return(4);
+    case skillmulti2010:e : return(5);
+    case skillmulti2010:f : return(6);
+    case default : return(0);
+}
+
+// Urns on the wheel's menu. The amounts are sets of two clay.
+[label,craft_urns_interface]
+def_int $max = divide(inv_total(inv, softclay), 2);
+if ($max = 0) {
+    $max = 14;
+}
+def_int $skill = ~urn_choose_skill("Which skill would you like to make urns for?", ^skill_make_sets, $max);
+if ($skill = 0) {
+    return;
+}
+def_namedobj $obj1 = ~urn_unfired($skill, 1);
+def_namedobj $obj2 = ~urn_unfired($skill, 2);
+def_namedobj $obj3 = ~urn_unfired($skill, 3);
+def_namedobj $obj4 = ~urn_unfired($skill, 4);
+def_namedobj $obj5 = ~urn_unfired($skill, 5);
+~pottery_menu_clear;
+%skill_multi_obj1 = $obj1;
+%skill_multi_obj2 = $obj2;
+%skill_multi_obj3 = $obj3;
+%skill_multi_obj4 = $obj4;
+%skill_multi_obj5 = $obj5;
+if ($obj1 ! null) { %varclient_1651 = ~urn_name($obj1); }
+if ($obj2 ! null) { %varclient_1652 = ~urn_name($obj2); }
+if ($obj3 ! null) { %varclient_1653 = ~urn_name($obj3); }
+if ($obj4 ! null) { %varclient_1654 = ~urn_name($obj4); }
+if ($obj5 ! null) { %varclient_1655 = ~urn_name($obj5); }
+def_component $choice = ~skill_make_choose("Which urn would you like to make?", ^skill_make_sets, $max);
+def_int $count = %skill_creation_amount;
+def_namedobj $urn = null;
+switch_component ($choice) {
+    case skillmulti2010:a : $urn = $obj1;
+    case skillmulti2010:b : $urn = $obj2;
+    case skillmulti2010:c : $urn = $obj3;
+    case skillmulti2010:d : $urn = $obj4;
+    case skillmulti2010:e : $urn = $obj5;
+    case default : return;
+}
+if ($urn = null | $count < 1) {
+    return;
+}
+def_int $level = oc_param($urn, levelrequire);
+if (stat(crafting) < $level) {
+    ~mesbox("You need a Crafting skill of <tostring($level)> to make <~add_article(lowercase(~urn_name($urn)))>.");
+    return;
+}
+@process_craft_urn($urn, $count);
+
+[label,process_craft_urn](namedobj $urn, int $count)
+sound_synth(pottery, 1, 0);
+anim(human_potterywheel, 0);
+if (%action_delay < map_clock) {
+    %action_delay = add(map_clock, 2);
+}
+weakqueue*(craft_urn, sub(%action_delay, map_clock))($urn, $count);
+
+// An urn every two ticks (AxN9tkJmCCk). No source shows running out of clay: pots' message.
+[queue,craft_urn](namedobj $urn, int $count)
+if (inv_total(inv, softclay) < 2) {
+    mes("You have run out of soft clay.");
+    return;
+}
+inv_del(inv, softclay, 2);
+inv_add(inv, $urn, 1);
+~givexp(crafting, oc_param($urn, processexp));
+mes("You make the clay into <~add_article(lowercase(~urn_name($urn)))>.");
+if (sub($count, 1) < 1) {
+    return;
+}
+%action_delay = add(map_clock, 2);
+@process_craft_urn($urn, sub($count, 1));
+
+// Urns on the oven's menu with none to fire. No urn carried can be fired, so whichever skill is
+// chosen says so (https://www.youtube.com/watch?v=V9YKPRfwzkw @270). Its verb is an inference.
+[label,fire_urns_none]
+if (~urn_choose_skill("What skill would you like to fire urns for?", ^skill_make_make, 28) = 0) {
+    return;
+}
+mes("You don't have any urns in this skill that need firing.");
+
+[queue,process_fire_urn](namedobj $urn, int $count)
+if (inv_total(inv, $urn) = 0) {
+    return;
+}
+sound_synth(furnace, 1, 0);
+anim(seq_899, 0);
+%action_delay = add(map_clock, 5);
+mes("You put <~add_article(lowercase(~urn_name($urn)))> in the oven.");
+weakqueue*(fire_urn, sub(%action_delay, map_clock))($urn, $count);
+
+// No source found for whether an urn can crack: kept as 289's pots, which can't from level 13 or so.
+[queue,fire_urn](namedobj $urn, int $count)
+if (inv_total(inv, $urn) = 0) {
+    return;
+}
+def_string $name = lowercase(~urn_name($urn));
+inv_del(inv, $urn, 1);
+if (stat_random(crafting, 180, 800) = true) {
+    inv_add(inv, oc_param($urn, product), 1);
+    ~givexp(crafting, oc_param($urn, productexp));
+    mes("You remove the <$name> from the oven.");
+} else {
+    mes("The <$name> cracks in the oven.");
+}
+if (sub($count, 1) < 1) {
+    return;
+}
+%action_delay = add(map_clock, 1);
+weakqueue*(process_fire_urn, 0)($urn, sub($count, 1));
