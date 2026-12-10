@@ -13,9 +13,9 @@
 #[allow(dead_code)]
 const MEMBERS: bool = false;
 
+mod leprechaun_teleport;
 #[path = "../members/random_events.rs"]
 mod random_events;
 #[cfg(since_647)]
 #[path = "../members/ufoundations.rs"]
 mod ufoundations;
-mod leprechaun_teleport;
