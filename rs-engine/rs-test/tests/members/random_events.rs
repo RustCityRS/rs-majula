@@ -159,8 +159,6 @@ fn developer(engine: &mut Engine, name: &str) -> HarnessClient {
     client
 }
 
-/// A second developer beside the one [`developer`] logged in, on the same world.
-#[cfg(rev = "647")]
 /// Logs `pid` out and in again. The test set the staff level after the login, so the
 /// engine never counted it; drop it first or the log out would count one too few.
 #[cfg(rev = "647")]
@@ -169,6 +167,8 @@ fn relog(engine: &mut Engine, pid: u16, name: &str) -> HarnessClient {
     engine.harness_relog(pid, name).expect("relog")
 }
 
+/// A second developer beside the one [`developer`] logged in, on the same world.
+#[cfg(rev = "647")]
 fn second_pinball_player(engine: &mut Engine, name: &str) -> HarnessClient {
     let mut client = engine.harness_login_returning(name).expect("login");
     engine
