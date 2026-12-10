@@ -1444,8 +1444,7 @@ fn every_step_of_an_amulet_of_strength_in_lumbridge_completes_building_up_streng
                     let c = n.npc.pathing.coord;
                     (n.npc.uid.nid(), c.x(), c.z())
                 })
-                .filter(|&(_, x, z)| (3194..=3210).contains(&x) && (3265..=3274).contains(&z))
-                .next()
+                .find(|&(_, x, z)| (3194..=3210).contains(&x) && (3265..=3274).contains(&z))
                 .expect("an unshorn sheep in the pen");
             engine.harness_telejump(client.pid, x, 0, z + 1);
             tick_said(engine, &mut client, 3);
