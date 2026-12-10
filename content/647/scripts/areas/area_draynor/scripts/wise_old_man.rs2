@@ -1,0 +1,7 @@
+// The Wise Old Man's telescope, on his house's upper floor in Draynor.
+// Task 90, "Eye on the Prize": "Discover what the Wise Old Man is watching through his telescope." (cache 786
+// struct_1246). Observe opens interface 386, one full-screen model in cache 786: Jagex's own names for it are
+// wom_telescope, with lens_outer and lens_inner (OSRS gamevals), and for the loc wise_old_man_telescope.
+[oploc1,wise_old_man_telescope]
+if_openmain(wom_telescope);
+~task_lumbridge_complete(90);

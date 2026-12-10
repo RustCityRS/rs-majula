@@ -1,0 +1,17 @@
+// Task 65, "Raise the Roof": raise the flag on Lumbridge Castle's roof (cache 786; 2011 wiki Lumbridge and
+// Draynor Tasks revid 541288, 2011-05-21, and Lumbridge Castle revid 541240, 2011-05-08: players
+// "automatically exclaim 'All Hail the Duke!'").
+// Cache 786: seq_9977 (297 cycles) is the player winding, seq_9978 (54 cycles) the player's pose after it, and
+// seq_9979 the flag's rise.
+// The order and ticks are a 2011-06-29 recording's, at 10 frames a second
+// (https://www.youtube.com/watch?v=gTBLFXMMW14): the winding and the flag start at 440.85s, the player is upright
+// at 446.2s and idle from 446.8s, and at 447.4s the pose and the say come in the same frame: 6.55s, or 11 ticks,
+// after the start. In the chat the task's messages are above the say. A 2011-05-08 recording
+// (https://www.youtube.com/watch?v=4JP1Kbn4YFk at 86-94s) agrees.
+[oploc1,flag_37335]
+loc_anim(seq_9979);
+anim(seq_9977, 0);
+p_delay(10);
+~task_lumbridge_complete(65);
+anim(seq_9978, 0);
+say("All Hail the Duke!");

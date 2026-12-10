@@ -72,5 +72,6 @@ if ($low ! null & $high ! null & stat_random(crafting, $low, $high) = false) {
 
 mes("You cut the <$product_name>.");
 inv_add(inv, $cut_gem, 1);
+~task_lumbridge_strength_step($cut_gem);
 ~givexp(crafting, db_getfield($data, gem_cutting_table:experience, 0));
 //-----------------------

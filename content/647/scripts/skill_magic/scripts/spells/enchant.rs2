@@ -49,6 +49,7 @@ if (oc_members($final_obj) = true & map_members = ^false) {
 }
 // enchanting always sets slot instead of deleting
 inv_setslot(inv, $slot, $final_obj, 1);
+~task_lumbridge_strength_step($final_obj);
 ~delete_spell_runes($spell_data);
 ~give_spell_xp($spell_data);
 

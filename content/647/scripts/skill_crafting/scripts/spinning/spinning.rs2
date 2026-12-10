@@ -166,6 +166,7 @@ if(loc_find($coord, $loc) = true) {
 [queue,crafting_spinning](obj $spinning_obj, struct $struct, int $amt, loc $loc, coord $coord)
 inv_del(inv, struct_param($struct, ingredient), 1);
 inv_add(inv, struct_param($struct, product), 1);
+~task_lumbridge_strength_step(struct_param($struct, product));
 mes(struct_param($struct, processmessage));
 ~givexp(crafting, struct_param($struct, productexp));
 $amt = sub($amt, 1);
@@ -194,6 +195,7 @@ loc_anim(seq_466);
 sound_synth(spinning, 1, 0);
 inv_del(inv, struct_param($struct, ingredient), 1);
 inv_add(inv, struct_param($struct, product), 1);
+~task_lumbridge_strength_step(struct_param($struct, product));
 // The members' items have no message (see spinning.struct).
 if (string_length(struct_param($struct, productmessage)) > 0) {
     mes(struct_param($struct, productmessage));
