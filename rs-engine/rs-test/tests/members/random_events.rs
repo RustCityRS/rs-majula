@@ -3017,10 +3017,12 @@ fn suspects(
             if (3852..=3871).contains(&active.npc.base_type.raw()) {
                 active.npc.wander_range = 0;
                 active.npc.spawn_coord = active.npc.pathing.coord;
+                // A walk another suspect is blocking would go on later.
+                active.npc.pathing.clear_waypoints();
             }
         }
     };
-    // Twice: a step already queued is taken first.
+    // Twice: one who was mid-step has her place set again.
     hold(engine);
     ticks(engine, client, 8);
     hold(engine);
