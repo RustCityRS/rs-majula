@@ -169,7 +169,7 @@ fn relog(engine: &mut Engine, pid: u16, name: &str) -> HarnessClient {
     engine.harness_relog(pid, name).expect("relog")
 }
 
-fn another_developer(engine: &mut Engine, name: &str) -> HarnessClient {
+fn second_pinball_player(engine: &mut Engine, name: &str) -> HarnessClient {
     let mut client = engine.harness_login_returning(name).expect("login");
     engine
         .harness_player_mut(client.pid)
@@ -2054,7 +2054,7 @@ fn pinball_started_again_leaves_exactly_one_post_with_rings() {
 fn two_pinball_players_each_see_only_their_own_ring() {
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut one = developer(engine, "pinone");
-        let mut two = another_developer(engine, "pintwo");
+        let mut two = second_pinball_player(engine, "pintwo");
         one.packets();
         cheat(&mut one, PINBALL);
         talk::converse(engine, &mut one, &[], 20);
