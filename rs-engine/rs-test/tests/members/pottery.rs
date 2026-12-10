@@ -126,7 +126,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 }
 
 fn xp(engine: &Engine, client: &HarnessClient) -> i32 {
-    engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING] as i32
+    engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING]
 }
 
 fn run(f: impl FnOnce(&mut Engine) + Send + 'static) {
