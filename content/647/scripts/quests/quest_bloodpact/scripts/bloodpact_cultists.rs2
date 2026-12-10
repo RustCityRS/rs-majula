@@ -64,13 +64,15 @@ npc_setmode(applayer2);
 ~npc_cast_spell_with_forced_max_hit(^wind_strike, 4, 3);
 
 // Down, not dead: each cultist kneels as its defeated form, to be talked to (T: "After defeating
-// Kayle"; cache 786's lumbcat_*_defeated have Talk-to). The swap is at once: no source found for a
-// death animation first.
-[ai_queue3,kayle] ~bloodpact_defeat(lumbcat_ranger_defeated, ^bloodpact_kayle_defeated);
-[ai_queue3,caitlin] ~bloodpact_defeat(lumbcat_mage_defeated, ^bloodpact_caitlin_defeated);
-[ai_queue3,reese_9624] ~bloodpact_defeat(lumbcat_warrior_defeated, ^bloodpact_reese_defeated);
+// Kayle"; cache 786's lumbcat_*_defeated have Talk-to). The swap is at once, and the defeated
+// form plays the fall (77 cycles, the drop at about 50): Kayle G (mnW-_66CABo, 2011-05-20) @155.2-
+// 156.1, Caitlin G @210.8-211.7, Reese K (6DmJ0a_hqDk, 2011-03-18) @244.0-244.3. Each fall ends in
+// its own form's kneel: 3 to 9 model units off it, where any other is 39 or more.
+[ai_queue3,kayle] ~bloodpact_defeat(lumbcat_ranger_defeated, seq_12855, ^bloodpact_kayle_defeated);
+[ai_queue3,caitlin] ~bloodpact_defeat(lumbcat_mage_defeated, seq_12853, ^bloodpact_caitlin_defeated);
+[ai_queue3,reese_9624] ~bloodpact_defeat(lumbcat_warrior_defeated, seq_12851, ^bloodpact_reese_defeated);
 
-[proc,bloodpact_defeat](npc $defeated, int $stage)
+[proc,bloodpact_defeat](npc $defeated, seq $fall, int $stage)
 def_coord $c = npc_coord;
 if (npc_findhero = ^true) {
     queue(bloodpact_stage, 0, $stage);
@@ -78,6 +80,7 @@ if (npc_findhero = ^true) {
 npc_del;
 npc_add($c, $defeated, 0);
 npc_setmode(none);
+npc_anim($fall, 0);
 
 [queue,bloodpact_stage](int $stage)
 if ($stage > %lumbcat_quest) {
@@ -248,7 +251,10 @@ while (true) {
 //   fade in starts, and she walks up beside the player.
 //   Killed (G @235.4-239): the player strikes, a red 1, the cultist drops 1.6 s later as the fade
 //   starts, and then the same.
-// Pending visid: the cultist's fall and the spared one's standing up (human_death is a stand-in).
+// The death on the knees starts with the strike (Caitlin, G @235.3-236.8: up on the knees, then
+// down); the spared one gets up as the screen fades (Kayle, G @164.4-165.4). Kayle's death and
+// Caitlin's rise are on no recording: each is the one that starts from that cultist's own kneel
+// (3 to 10 model units off it; any other is 40 or more).
 [proc,bloodpact_dealt_with](namedobj $weapon, boolean $killed, int $stage)
 def_coord $c = npc_coord;
 def_npc_uid $cultist = npc_uid;
@@ -263,12 +269,21 @@ if ($stage = ^bloodpact_kayle_done) {
 if ($killed = true) {
     anim(%com_attackanim, 0);
     npc_damage(^hitmark_damage, 1);
-    p_delay(2);
-    if (npc_finduid($cultist) = true) {
-        npc_anim(human_death, 0);
+    if ($stage = ^bloodpact_kayle_done) {
+        npc_anim(seq_12880, 0);
+    } else {
+        npc_anim(seq_12882, 0);
     }
+    p_delay(2);
 } else {
     p_delay(0);
+    if (npc_finduid($cultist) = true) {
+        if ($stage = ^bloodpact_kayle_done) {
+            npc_anim(seq_12856, 0);
+        } else {
+            npc_anim(seq_12854, 0);
+        }
+    }
 }
 if_openoverlay(fade_to_black);
 p_delay(2);
@@ -351,12 +366,15 @@ while (true) {
 }
 
 // T: "Reese drinks or eats poisonous food, and dies. The fake tomb of Dragith Nurn breaks,
-// revealing stairs to the last level". No source found: his drink's animation. He leaves the
+// revealing stairs to the last level". He leaves the
 // sword (cache 786's lumbcat_sword, which Xenia names as his): the wiki infobox of 2011-05-21
 // (Reese oldid 549728) lists "always drops = Reese's sword" and nothing else, so no bones.
 // Killed, G (2011-05-20) @376-381: the player's line closes, he strikes and Reese's bar empties
 // @377, Reese falls, Ilona's line opens @379 with the tomb whole, and it breaks @380 under her line;
-// TASK COMPLETE as that closes. Pending visid: his fall (human_death is a stand-in).
+// TASK COMPLETE as that closes. He dies on his knees, from the strike (G @376.7-378.2).
+// Spared, M (LZPtFiPXWLk, 2011-07-02) @317.5-324.2, and P (boTundvanB4, 2011-03-09) @625.6-632.4
+// the same: he gets up (two ticks), drinks, doubles over, throws his head back, sinks and lies flat
+// (nine), and is gone as Ilona's line opens.
 [proc,bloodpact_reese_dies]
 def_coord $c = npc_coord;
 def_npc_uid $reese = npc_uid;
@@ -364,12 +382,16 @@ def_npc_uid $reese = npc_uid;
 if (%lumbcat_killed_fighter = 1) {
     anim(%com_attackanim, 0);
     npc_damage(^hitmark_damage, 1);
+    npc_anim(seq_12878, 0);
+    p_delay(4);
+} else {
+    npc_anim(seq_12852, 0);
+    p_delay(1);
+    if (npc_finduid($reese) = true) {
+        npc_anim(seq_12857, 0);
+    }
+    p_delay(8);
 }
-p_delay(1);
-if (npc_finduid($reese) = true) {
-    npc_anim(human_death, 0);
-}
-p_delay(2);
 if (npc_finduid($reese) = true) {
     npc_del;
 }

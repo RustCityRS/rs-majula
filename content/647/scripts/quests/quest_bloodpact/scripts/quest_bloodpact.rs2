@@ -255,16 +255,17 @@ if_openoverlay(fade_from_black);
 
 // After the cutscene Xenia is with the player in the front chamber (G @118, May 2011: A, B, D, E
 // for the line), and follows behind him (the sources' transcript, "with Xenia following behind
-// you"; G @124-126, one tile back).
+// you"; G @124-126, one tile back). She is upright there, as cache 786's xenia is; xenia_9636 is
+// the wounded one, which she becomes as the wound fades to black (G @124.75-127.3).
 [proc,bloodpact_add_follower]
-npc_add(~bloodpact_coord(1, 37, 22), xenia_9636, 0);
+npc_add(~bloodpact_coord(1, 37, 22), xenia, 0);
 npc_setmode(playerfollow);
 
 [proc,bloodpact_guard_ahead]
 if (region_findbycoord(coord) = false) {
     return;
 }
-if (npc_find(coord, xenia_9636, 10, 0) = false) {
+if (npc_find(coord, xenia, 10, 0) = false) {
     ~bloodpact_add_follower;
 }
 ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Looks like there's a guard in the room ahead. I think we should be able to overpower him. Speak to me if you have any questions.");
@@ -292,14 +293,14 @@ if (coordy(coord) = 1 & coordz(coord) >= coordz(~bloodpact_coord(1, 37, 27))) {
 // damage and her health bar is emptied"). G (2011-05-20) @127.4: the ranged hitmark's 1 on Xenia,
 // behind the player in the doorway, about three ticks after he stops; @127.8-130.5 the fade; @132
 // the player and Xenia stand in the front chamber, about 35-36,24-25; "Ah..." opens under the fade
-// in. The stone is the one he slings at the player (bloodpact_cultists.rs2). Xenia's slump is
-// pending visid (on the PR's list).
+// in. The stone is the one he slings at the player (bloodpact_cultists.rs2). Xenia flinches
+// with the hitmark (G @127.4-127.9: the default defend_anim, human_unarmed_def).
 [queue,bloodpact_wound]
 if (%lumbcat_quest ! ^bloodpact_cutscene_seen | region_findbycoord(coord) = false) {
     return;
 }
 def_int $duration = 0;
-if (npc_find(coord, xenia_9636, 15, 0) = true) {
+if (npc_find(coord, xenia, 15, 0) = true) {
     def_npc_uid $xenia = npc_uid;
     def_coord $kayle = ~bloodpact_coord(1, 37, 39);
     if (npc_findexact($kayle, kayle) = true) {
@@ -315,13 +316,14 @@ if (npc_find(coord, xenia_9636, 15, 0) = true) {
     }
     if (npc_finduid($xenia) = true) {
         npc_damage(^hitmark_ranged, 1);
+        npc_anim(npc_param(defend_anim), 0);
     }
 }
 ~bloodpact_set_progress(^bloodpact_xenia_wounded);
 p_delay(0);
 if_openoverlay(fade_to_black);
 p_delay(3);
-if (npc_find(coord, xenia_9636, 15, 0) = true) {
+if (npc_find(coord, xenia, 15, 0) = true) {
     npc_del;
 }
 // Xenia's tile is the one a new copy gives her at this stage (Void's, unconfirmed: 35,25); the

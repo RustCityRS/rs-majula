@@ -495,7 +495,7 @@ fn the_entrance_plays_the_cutscene_in_a_copy_of_the_catacombs() {
         assert_eq!(server::of(&t.packets, ServerProt::CamReset).count(), 1);
         let (px, _, pz) = at(engine, &client);
         assert_eq!((px, pz), local(engine, &client, 37, 23));
-        let (_, xx, _, xz) = npc(engine, &client, &["xenia_9636"]).expect("Xenia");
+        let (_, xx, _, xz) = npc(engine, &client, &["xenia"]).expect("Xenia");
         assert_eq!((xx, xz), local(engine, &client, 37, 22));
         assert!(npc(engine, &client, &["kayle"]).is_some(), "on guard");
         settle(engine, &mut client, 5);
@@ -560,7 +560,13 @@ fn walking_on_gets_xenia_wounded() {
             stage(e, c) == 12 && t.said("I'll follow you")
         });
         let damage = calls_for("npc_damage");
+        let moves = calls_for("npc_anim");
         set_recording(false);
+        // G @127.4-127.9: she flinches with the hitmark (human_unarmed_def), and is the wounded
+        // Xenia only after the fade.
+        assert!(moves.contains(&"425,0".to_string()), "{moves:?}");
+        assert!(npc(engine, &client, &["xenia"]).is_none());
+        assert!(npc(engine, &client, &["xenia_9636"]).is_some());
         // The ranged mark (hitmark 1), from his stone.
         assert!(damage.iter().any(|d| d == "1,1"), "{damage:?}");
         assert!(
@@ -595,12 +601,22 @@ fn xenia_follows_into_the_catacombs() {
         let (x, z) = local(engine, &client, 37, 26);
         engine.harness_telejump(client.pid, x, 1, z);
         settle(engine, &mut client, 8);
-        let (_, nx, _, nz) = npc(engine, &client, &["xenia_9636"]).expect("Xenia");
+        // Upright (G @124-127.3): the wounded stance, xenia_9636's, comes with the wound.
+        assert!(npc(engine, &client, &["xenia_9636"]).is_none());
+        let (nid, nx, _, nz) = npc(engine, &client, &["xenia"]).expect("Xenia");
         assert!(
             nx.abs_diff(x) + nz.abs_diff(z) <= 2,
             "beside him: {nx},{nz}"
         );
         assert_eq!(stage(engine, &client), 11, "the doorway is one square out");
+        talk_to(&mut client, nid);
+        let t = converse_until(
+            engine,
+            &mut client,
+            "The first cultist is using a ranged",
+            40,
+        );
+        says(&t, &["The first cultist is using a ranged weapon"]);
         no_script_errors(engine, "Xenia follows");
     });
 }
@@ -624,6 +640,8 @@ fn kayle_falls_and_drops_his_sling() {
         let (bx, bz) = beside(kx, ky, kz);
         engine.harness_telejump(client.pid, bx, ky, bz);
         settle(engine, &mut client, 2);
+        set_recording(true);
+        forget_calls();
         client.op_npc(2, nid);
         for _ in 0..60 {
             client.send(ClientProt::NoTimeout, &[]);
@@ -638,6 +656,11 @@ fn kayle_falls_and_drops_his_sling() {
             "Kayle is down"
         );
         assert_eq!(stage(engine, &client), 20);
+        // G @155.2-156.1: he goes down on his knees; no block under the hit.
+        let moves = calls_for("npc_anim");
+        assert!(moves.contains(&"12855,0".to_string()), "{moves:?}");
+        assert!(!blocked(&moves), "{moves:?}");
+        forget_calls();
 
         // G (mnW-_66CABo, 2011-05-20) @155: his first line opens by itself.
         let t = play(
@@ -654,6 +677,11 @@ fn kayle_falls_and_drops_his_sling() {
                 "I don't think that cultist will be any more trouble.",
             ],
         );
+        // G @164.4: spared, he gets up.
+        let moves = calls_for("npc_anim");
+        set_recording(false);
+        assert!(moves.contains(&"12856,0".to_string()), "{moves:?}");
+        assert!(!moves.contains(&"12880,0".to_string()), "{moves:?}");
         settle(engine, &mut client, 5);
         assert_eq!(stage(engine, &client), 25);
         // G @170: TASK COMPLETE, after her second line.
@@ -935,6 +963,16 @@ fn xenia_and_the_cultists_turn_to_the_player_when_spoken_to() {
     });
 }
 
+/// Whether an npc in `npc_anim`'s recorded calls blocked: human_unarmedblock, human_unarmed_def, or
+/// nothing at all (-1), which would cut short whatever it was doing. The calls are the whole
+/// world's; some npcs elsewhere fidget at delays 0 and 40, which no block here has.
+fn blocked(moves: &[String]) -> bool {
+    moves.iter().any(|m| match m.split_once(',') {
+        Some((seq, delay)) => ["424", "425", "-1"].contains(&seq) && !["0", "40"].contains(&delay),
+        None => false,
+    })
+}
+
 /// An int param of an npc type.
 fn npc_param(engine: &Engine, npc: &str, param: &str) -> Option<i32> {
     let p = engine.cache.params.get_by_debugname(param).unwrap().id;
@@ -1096,7 +1134,15 @@ fn the_sling_reaches_caitlin_across_the_chasm() {
             }
         }
         let shots = calls_for("npc_damage");
+        let throws = calls_for("anim");
+        let moves = calls_for("npc_anim");
         set_recording(false);
+        // G @200.6-201.2: the sling's own throw.
+        assert!(throws.contains(&"14867".to_string()), "{throws:?}");
+        // F @312.95-314.1: Caitlin's cast; P @542.0-542.4: hits leave her unmoved, and do not cut
+        // the cast short.
+        assert!(moves.contains(&"14221,0".to_string()), "{moves:?}");
+        assert!(!blocked(&moves), "{moves:?}");
         assert!(
             messages.iter().all(|m| !m.contains("reach that")),
             "{messages:?}"
@@ -1391,46 +1437,60 @@ fn wielding_the_cultists_weapons_completes_their_tasks() {
     });
 }
 
+/// Past the tomb door and through the fight: Reese is down on his knees. K (6DmJ0a_hqDk,
+/// 2011-03-18) @243.9-244.3 has him drop; nothing blocks the hit (K @235.0-235.75). The calls are
+/// being recorded when this returns.
+fn reese_down(engine: &mut Engine, name: &str) -> HarnessClient {
+    let mut client_ = login(engine, name, 40);
+    let client = &mut client_;
+    enter(engine, client, 3, |e, c, _| source(e, c).is_some());
+    {
+        let p = engine.harness_player_mut(client.pid).unwrap();
+        for s in [ATTACK, STRENGTH, DEFENCE] {
+            p.stats.levels[s] = 99;
+            p.stats.base_levels[s] = 99;
+        }
+    }
+    let door = local(engine, client, 26, 23);
+    let (x, z) = local(engine, client, 26, 24);
+    engine.harness_telejump(client.pid, x, 0, z);
+    settle(engine, client, 2);
+    let loc = id(engine, "loc", "lumbcat_catacombs_tomb_door");
+    client.op_loc(1, door.0, door.1, loc);
+    play(
+        engine,
+        client,
+        &["I'm your worst nightmare, Zamorakian scum!"],
+        8,
+        |e, c, _| stage(e, c) == 45,
+    );
+    let (nid, ..) = npc(engine, client, &["reese_9624"]).expect("Reese fights");
+    engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+    set_recording(true);
+    forget_calls();
+    client.op_npc(2, nid);
+    for _ in 0..60 {
+        if stage(engine, client) == 50 {
+            break;
+        }
+        client.send(ClientProt::NoTimeout, &[]);
+        engine.cycle();
+        let _ = at(engine, client);
+    }
+    assert_eq!(stage(engine, client), 50);
+    let moves = calls_for("npc_anim");
+    assert!(moves.contains(&"12851,0".to_string()), "{moves:?}");
+    assert!(!blocked(&moves), "{moves:?}");
+    client_
+}
+
 /// Reese, killed: G (mnW-_66CABo, 2011-05-20) @370-381. His line opens by itself; the player
 /// strikes; Ilona calls out with the tomb still whole, and it breaks under her line.
 #[test]
 fn the_tomb_breaks_while_ilona_calls_out() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_world(crate::MEMBERS, |engine| {
-        let mut client = login(engine, "bp_reese", 40);
-        enter(engine, &mut client, 3, |e, c, _| source(e, c).is_some());
-        {
-            let p = engine.harness_player_mut(client.pid).unwrap();
-            for s in [ATTACK, STRENGTH, DEFENCE] {
-                p.stats.levels[s] = 99;
-                p.stats.base_levels[s] = 99;
-            }
-        }
-        let door = local(engine, &client, 26, 23);
-        let (x, z) = local(engine, &client, 26, 24);
-        engine.harness_telejump(client.pid, x, 0, z);
-        settle(engine, &mut client, 2);
-        let loc = id(engine, "loc", "lumbcat_catacombs_tomb_door");
-        client.op_loc(1, door.0, door.1, loc);
-        play(
-            engine,
-            &mut client,
-            &["I'm your worst nightmare, Zamorakian scum!"],
-            8,
-            |e, c, _| stage(e, c) == 45,
-        );
-        let (nid, ..) = npc(engine, &client, &["reese_9624"]).expect("Reese fights");
-        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
-        client.op_npc(2, nid);
-        for _ in 0..60 {
-            if stage(engine, &client) == 50 {
-                break;
-            }
-            client.send(ClientProt::NoTimeout, &[]);
-            engine.cycle();
-            let _ = at(engine, &client);
-        }
-        assert_eq!(stage(engine, &client), 50);
+        let mut client = reese_down(engine, "bp_reese");
         let broken = id(engine, "loc", "lumbcat_catacombs_tomb_broken").to_string();
         set_recording(true);
         forget_calls();
@@ -1448,6 +1508,10 @@ fn the_tomb_breaks_while_ilona_calls_out() {
                 break;
             }
         }
+        // G @376.7-378.2: on his knees, struck, he rises and collapses.
+        let moves = calls_for("npc_anim");
+        assert!(moves.contains(&"12878,0".to_string()), "{moves:?}");
+        assert!(!moves.contains(&"12852,0".to_string()), "{moves:?}");
         let broke = || calls_for("loc_change").iter().any(|l| *l == broken);
         assert!(!broke(), "the tomb is whole yet");
         let t = watch(engine, &mut client, 5);
@@ -1457,6 +1521,102 @@ fn the_tomb_breaks_while_ilona_calls_out() {
         let t = converse(engine, &mut client, &[], 20);
         assert!(server::varcs(&t.packets).contains(&(POPUP, 3527)));
         no_script_errors(engine, "Reese");
+    });
+}
+
+/// Spared, Reese gets up, drinks and dies: M (LZPtFiPXWLk, 2011-07-02) @317.5-324.2 and P
+/// (boTundvanB4, 2011-03-09) @625.6-632.4. The rise is two ticks and the drink nine, and only then
+/// is he gone, with Ilona's line.
+#[test]
+fn reese_spared_gets_up_and_drinks_poison() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = reese_down(engine, "bp_reese_spared");
+        let choice = "I'm not killing you. Give me your stuff and get out of here.";
+        let (mut up, mut drinks, mut gone) = (None, None, None);
+        forget_calls();
+        let mut texts = Vec::new();
+        for tick in 0..200 {
+            client.send(ClientProt::NoTimeout, &[]);
+            let t = converse(engine, &mut client, &[choice], 1);
+            texts.extend(t.texts);
+            let moves = calls_for("npc_anim");
+            if up.is_none() && moves.contains(&"12852,0".to_string()) {
+                up = Some(tick);
+            }
+            if drinks.is_none() && moves.contains(&"12857,0".to_string()) {
+                drinks = Some(tick);
+            }
+            if npc(engine, &client, &["lumbcat_warrior_defeated"]).is_none() {
+                gone = Some(tick);
+                break;
+            }
+        }
+        set_recording(false);
+        let up = up.unwrap_or_else(|| panic!("he gets up: {texts:?}"));
+        let drinks = drinks.expect("he drinks");
+        let gone = gone.expect("he dies");
+        assert_eq!((drinks - up, gone - drinks), (2, 9));
+        let line = "Help! Quickly! Untie me so we can get out of here!";
+        if !texts.iter().any(|t| t.contains(line)) {
+            says(&converse_until(engine, &mut client, line, 20), &[line]);
+        }
+        no_script_errors(engine, "Reese spared");
+    });
+}
+
+/// The ways out that the other tests leave: Kayle killed on his knees, and Caitlin spared, who gets
+/// up (Kayle's rise: G, mnW-_66CABo, 2011-05-20, @164.4; hers is its pair by the pose it starts from).
+#[test]
+fn the_kneeling_cultists_die_or_get_up() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "bp_kneel", 20);
+        for (at_stage, name, choice, want, done) in [
+            (
+                20,
+                "lumbcat_ranger_defeated",
+                "Yes. Now die!",
+                "12880,0",
+                25,
+            ),
+            (
+                35,
+                "lumbcat_mage_defeated",
+                "I'm not killing you. Just give me your stuff and get out of here.",
+                "12854,0",
+                40,
+            ),
+        ] {
+            if at_stage == 35 {
+                client = login(engine, "bp_kneel2", at_stage);
+            }
+            enter(engine, &mut client, 3, |e, c, _| source(e, c).is_some());
+            let (nid, x, y, z) = npc(engine, &client, &[name]).expect(name);
+            let (bx, bz) = beside(x, y, z);
+            engine.harness_telejump(client.pid, bx, y, bz);
+            settle(engine, &mut client, 2);
+            set_recording(true);
+            forget_calls();
+            talk_to(&mut client, nid);
+            play(engine, &mut client, &[choice], 8, |e, c, _| {
+                stage(e, c) == done && npc(e, c, &[name]).is_none()
+            });
+            let moves = calls_for("npc_anim");
+            set_recording(false);
+            assert_eq!(stage(engine, &client), done, "{name}");
+            assert!(moves.contains(&want.to_string()), "{name}: {moves:?}");
+            no_script_errors(engine, name);
+        }
+    });
+}
+
+/// Reese swings his sword (human_sword_slash: K, 6DmJ0a_hqDk, 2011-03-18, @233.8-239.5).
+#[test]
+fn reese_slashes_with_his_sword() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        assert_eq!(npc_param(engine, "reese_9624", "attack_anim"), Some(390));
     });
 }
 
@@ -1571,7 +1731,12 @@ fn the_whole_quest_is_played_by_walking_and_clicking() {
         walk(engine, &mut client, 31, 39);
         walk(engine, &mut client, 29, 34);
         let (nid, cx, _, cz) = npc(engine, &client, &["caitlin"]).expect("Caitlin");
+        set_recording(true);
+        forget_calls();
         fight(engine, &mut client, nid, 30);
+        // G @210.8-211.7: down on her knees.
+        let moves = calls_for("npc_anim");
+        assert!(moves.contains(&"12853,0".to_string()), "{moves:?}");
         // Out of combat, then the winch, which lets the player round to her.
         watch(engine, &mut client, 10);
         let winch = local(engine, &client, 31, 30);
@@ -1587,6 +1752,8 @@ fn the_whole_quest_is_played_by_walking_and_clicking() {
         walk(engine, &mut client, 22, 25);
         walk(engine, &mut client, 22, 29);
         let (nid, ..) = npc(engine, &client, &["lumbcat_mage_defeated"]).expect("Caitlin, down");
+        set_recording(true);
+        forget_calls();
         talk_to(&mut client, nid);
         play(
             engine,
@@ -1595,6 +1762,9 @@ fn the_whole_quest_is_played_by_walking_and_clicking() {
             12,
             |_, _, t| t.said("I think the third cultist was a melee fighter."),
         );
+        // G @235.3-236.8: struck on her knees, she collapses.
+        let moves = calls_for("npc_anim");
+        assert!(moves.contains(&"12882,0".to_string()), "{moves:?}");
         settle(engine, &mut client, 3);
         assert_eq!(stage(engine, &client), 40);
         take_and_wield(engine, &mut client, "lumbcat_staff", cx, cz);
