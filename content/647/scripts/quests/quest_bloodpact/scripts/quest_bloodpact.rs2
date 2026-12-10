@@ -251,7 +251,7 @@ p_telejump(~bloodpact_coord(1, 37, 23));
 ~bloodpact_add_kayle;
 ~bloodpact_add_follower;
 p_delay(0);
-if_openoverlay(fade_from_black);
+~bloodpact_fade_in;
 
 // After the cutscene Xenia is with the player in the front chamber (G @118, May 2011: A, B, D, E
 // for the line), and follows behind him (the sources' transcript, "with Xenia following behind
@@ -333,7 +333,7 @@ p_telejump(~bloodpact_coord(1, 36, 25));
 if (npc_findexact(~bloodpact_coord(1, 37, 39), kayle) = true) {
     npc_sethuntmode(aggressive_ranged);
 }
-if_openoverlay(fade_from_black);
+~bloodpact_fade_in;
 // May 2011: A, D, E.
 ~chatnpc_specific("Xenia", xenia_9636, "<p,neutral>Ah...");
 if_openoverlay(null);
@@ -383,3 +383,14 @@ if (%lumbcat_quest = ^bloodpact_caitlin_done) {
 p_arrivedelay;
 p_telejump(movecoord(loc_coord, 5, 1, 3));
 ~task_lumbridge_climbed;
+
+// The fade in with a chat box opening under it. The overlay's animation is 17 frames of 5 client
+// ticks (seq 1378), 1.7 s: 3 game ticks, and then the overlay is closed. A soft timer runs with the
+// box open, and still closes it if the player walks away from the talk.
+[proc,bloodpact_fade_in]
+if_openoverlay(fade_from_black);
+softtimer(bloodpact_fade_done, 3);
+
+[softtimer,bloodpact_fade_done]
+clearsofttimer(bloodpact_fade_done);
+if_openoverlay(null);

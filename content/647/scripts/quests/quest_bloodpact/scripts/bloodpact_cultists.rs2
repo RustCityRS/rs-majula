@@ -305,7 +305,7 @@ if (region_findbycoord(coord) = true) {
     $xenia = npc_uid;
     npc_walk(movecoord(coord, 0, 0, -1));
 }
-if_openoverlay(fade_from_black);
+~bloodpact_fade_in;
 if ($stage = ^bloodpact_kayle_done) {
     ~bloodpact_xenia_after_kayle(true);
     ~bloodpact_task(3525);

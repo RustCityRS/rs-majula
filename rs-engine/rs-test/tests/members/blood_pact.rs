@@ -47,6 +47,9 @@ const SQUARE: (u16, u16) = (60 * 64, 86 * 64);
 /// The varclient that raises a Task's popup.
 const POPUP: u16 = 1425;
 
+/// The interface that fades the view in from black.
+const FADE_FROM_BLACK: u16 = 170;
+
 const ATTACK: usize = 0;
 const DEFENCE: usize = 1;
 const STRENGTH: usize = 2;
@@ -1199,6 +1202,44 @@ fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conve
         out.packets.extend(packets);
     }
     out
+}
+
+/// Outside with Ilona, the fade-in's screen closes by itself under her first line; left open, it
+/// stays over the view until the player logs out (black in the client's software renderer).
+#[test]
+fn the_fade_after_untying_ilona_closes() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "bp_fade", 52);
+        enter(engine, &mut client, 3, |e, c, _| source(e, c).is_some());
+        let (nid, ix, iy, iz) = npc(engine, &client, &["lumbcat_prisoner_tied"]).expect("Ilona");
+        let (bx, bz) = beside(ix, iy, iz);
+        engine.harness_telejump(client.pid, bx, iy, bz);
+        settle(engine, &mut client, 2);
+        client.op_npc(1, nid);
+        // When the fade opened, and where; when that slot was last closed.
+        let (mut opened, mut closed) = (None, None);
+        for tick in 0..20 {
+            let t = watch(engine, &mut client, 1);
+            for (sub, com, _) in server::sub_kinds(&t.packets) {
+                if sub == FADE_FROM_BLACK {
+                    opened = Some((tick, com));
+                }
+            }
+            if let Some((at, com)) = opened {
+                if tick > at && server::closes(&t.packets).contains(&com) {
+                    closed = Some(tick);
+                }
+            }
+        }
+        let (at, _) = opened.expect("the fade in opens");
+        assert_eq!(
+            closed,
+            Some(at + 3),
+            "the fade in, opened on tick {at}, closes"
+        );
+        no_script_errors(engine, "the fade");
+    });
 }
 
 /// Kayle's throws (seq 14867) while `ticks` pass; every other npc's animations are logged too.
