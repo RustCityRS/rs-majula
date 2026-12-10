@@ -222428,22 +222428,32 @@ cursor1=1,cursor_talkto
 [kayle]
 // The Blood Pact (quest_bloodpact). No source found for its stats: life points 20 (the summary's
 // hitpoints=20 read as life points, a tenth of a level-2 fighter's), held where it is added.
-// Ranged as guard_3229 (a stand-in: Kayle's sling anim and projectile are pending visid).
 hitpoints=20
 wanderrange=0
-maxrange=4
-attackrange=5
+// Wiki infobox 2011-04-17 (Kayle oldid 539455): "aggressive = Yes", and he attacks when the player
+// "enters the next chamber". Cache 786 (l60_86): that chamber is his own hall, its south wall on
+// local z26 with the doorway at 37,26 and its first row z27. He stands at 37,39, so a range of 12
+// is exactly z27, held there by his tile (maxrange 0, no move). Crossed with the recordings: G
+// (mnW-_66CABo, 2011-05-20) @141.5 he raises his arms with the player drawn in the doorway; P
+// (boTundvanB4, 2011-03-09) @505.8 and K (6DmJ0a_hqDk, 2011-03-18) about @90 the same, running.
+// quest_bloodpact.rs2 holds the hunt off until Xenia is wounded.
+maxrange=0
+attackrange=12
+huntrange=12
+huntmode=aggressive_ranged
+moverestrict=nomove
 // K (https://www.youtube.com/watch?v=6DmJ0a_hqDk, 2011-03-18): his hits on the player land
 // 2.41 s apart on average over 8 gaps (2.3-2.5 s), so 4 ticks of 0.6 s
 // (~/src/rs-majula-refs/visual-id/results/kayle/).
 param=attackrate,4
 param=damagetype,^ranged_style
-param=attack_anim,xbows_human_fire_and_reload
-param=proj_travel,crossbowbolt_travel
-param=proj_launch,crossbowbolt_launch
+// His throw is in his own seq block (14863-14867, 14863 his ready); 789, the same throw, can't be
+// told from it in footage. His stone is spotanim 2834 (model 61031, seq 14863; his sling is model
+// 61032): bloodpact_cultists.rs2. Nothing plays at the launch or on the hit.
+param=attack_anim,seq_14867
+param=proj_travel,spotanim_2834
 param=defend_anim,human_unarmedblock
 param=death_anim,human_death
-param=attack_sound,crossbow
 // Wiki infobox 2011-04-17 (Kayle oldid 539455): max hit 10, examine as below. Levels have no
 // source and stay at 1, so the bonus gives the max hit: (10 * (-32 + 64) + 320) / 64 = 10.
 param=rangebonus,-32

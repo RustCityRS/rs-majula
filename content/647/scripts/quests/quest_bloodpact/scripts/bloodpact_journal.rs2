@@ -45,7 +45,7 @@ if ($stage < ^bloodpact_caitlin_defeated) {
     return;
 }
 $text = "<$text>|@str@I defeated the second cultist.";
-if ($stage = ^bloodpact_caitlin_defeated) {
+if ($stage < ^bloodpact_caitlin_done) {
     $text = "<$text>||@dbl@I should either @red@kill @dbl@or @red@spare @dbl@the @red@second cultist@dbl@.";
     ~quest_journal("The Blood Pact", $text);
     return;

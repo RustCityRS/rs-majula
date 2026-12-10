@@ -85,6 +85,12 @@ if (~check_spell_requirements(~get_spell_data($spell)) = false) {
 }
 %autocast_spell = $key;
 %autocast_set = 1;
+// G (YouTube mnW-_66CABo, 2011-05-20) @252: this line as Wind Rush is picked, and The Blood Pact's
+// Task 3529 "Prepare to Cast" with it.
+mes("Autocast spell selected.");
+if ($spell = ^wind_strike & %lumbcat_quest >= ^bloodpact_started & %lumbcat_quest < ^bloodpact_complete & %task_tut4_prepare_wind_rush = 0) {
+    ~bloodpact_task(3529);
+}
 
 // The Defensive Casting toggle (magic:com_2, op1 "Defensive Casting" in cache
 // 786) sets varbit autocast_defmode (bit 8 of alternate_spells, varp 439),
