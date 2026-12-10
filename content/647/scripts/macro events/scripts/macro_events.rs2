@@ -121,11 +121,11 @@ if (~drill_demon_in_yard = true) {
 }
 // 2011's Pinball keeps its game over a log out (macro_event_pinball.rs2).
 if (%macro_pinball_started = 1) {
-    if (inzone(0_30_78_0_0, 3_30_78_63_63, coord) = true) {
+    if (~pinball_in_arena = true) {
         ~pinball_login;
         return;
     }
-    // Saved (varp 727), but not in the arena (map square 30_78): a game
+    // Saved (varp 727), but not at the arena's exit (map square 30_78): a game
     // left some other way, as by a staff teleport, is over.
     %macro_pinball_var = 0;
 }

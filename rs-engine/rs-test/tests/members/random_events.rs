@@ -159,6 +159,31 @@ fn developer(engine: &mut Engine, name: &str) -> HarnessClient {
     client
 }
 
+/// A second developer beside the one [`developer`] logged in, on the same world.
+#[cfg(rev = "647")]
+/// Logs `pid` out and in again. The test set the staff level after the login, so the
+/// engine never counted it; drop it first or the log out would count one too few.
+#[cfg(rev = "647")]
+fn relog(engine: &mut Engine, pid: u16, name: &str) -> HarnessClient {
+    engine.harness_player_mut(pid).unwrap().staff_mod_level = StaffModLevel::Normal;
+    engine.harness_relog(pid, name).expect("relog")
+}
+
+fn another_developer(engine: &mut Engine, name: &str) -> HarnessClient {
+    let mut client = engine.harness_login_returning(name).expect("login");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .staff_mod_level = StaffModLevel::Maintainer;
+    engine.cycle();
+    engine.harness_telejump(client.pid, HOME.0, 0, HOME.1);
+    for _ in 0..12 {
+        engine.cycle();
+    }
+    client.packets();
+    client
+}
+
 fn cheat(client: &mut HarnessClient, input: &str) {
     client.client_cheat(input);
 }
@@ -1815,9 +1840,59 @@ fn evil_bob_wants_one_more_fish_for_each_wrong_one() {
 #[cfg(rev = "647")]
 const PINBALL: &str = "~macro_event 13";
 
-/// The arena, map square 30_78's south-west corner, and its five posts.
+/// The arena's start tile in map square 30_78's local tiles: each player's copy of the arena
+/// is that square's 40-63, so a tile of the square is the copy's by the player's start tile.
 #[cfg(rev = "647")]
-const ARENA: (u16, u16) = (30 * 64, 78 * 64);
+const START: (u16, u16) = (52, 51);
+
+#[cfg(rev = "647")]
+thread_local! {
+    /// The copy's tile for the square's 0,0, set by [`mark`].
+    static ARENA: std::cell::Cell<(u16, u16)> = const { std::cell::Cell::new((0, 0)) };
+}
+
+/// Notes where the player's copy of the arena is: they stand on its start tile.
+#[cfg(rev = "647")]
+fn mark(engine: &Engine, pid: u16) -> (u16, u16) {
+    let (x, level, z) = coord(engine, pid);
+    assert_eq!(level, 0);
+    assert_ne!(
+        (x / 64, z / 64),
+        (30, 78),
+        "a copy of the arena, not the square"
+    );
+    let base = (x - START.0, z - START.1);
+    ARENA.with(|a| a.set(base));
+    base
+}
+
+/// The copy's tile for the square's local tile `x`, `z`.
+#[cfg(rev = "647")]
+fn at(x: u16, z: u16) -> (u16, u16) {
+    let (bx, bz) = ARENA.with(|a| a.get());
+    (bx + x, bz + z)
+}
+
+/// The posts that have rings in the copy marked, by number (1-5), read off the world.
+#[cfg(rev = "647")]
+fn ringed(engine: &Engine) -> Vec<usize> {
+    ringed_in(engine, ARENA.with(|a| a.get()))
+}
+
+/// The posts with rings in the arena whose square's 0,0 is `base`.
+#[cfg(rev = "647")]
+fn ringed_in(engine: &Engine, base: (u16, u16)) -> Vec<usize> {
+    (1..=5)
+        .filter(|&post| {
+            let (x, z) = POSTS[post - 1];
+            let (x, z) = (base.0 + x, base.1 + z);
+            engine.zones.zone(x, 0, z).is_some_and(|zone| {
+                zone.get_loc(x, z, TypeId::from_int(15000 + 2 * (post as i32 - 1)))
+                    .is_some()
+            })
+        })
+        .collect()
+}
 
 #[cfg(rev = "647")]
 const POSTS: [(u16, u16); 5] = [(47, 54), (49, 57), (52, 58), (55, 57), (57, 54)];
@@ -1850,7 +1925,8 @@ fn tag(engine: &mut Engine, client: &mut HarnessClient, post: usize) -> Vec<Stri
     let (current, _, _) = pinball(engine, client.pid);
     let id = 15000 + 2 * (post as i32 - 1) + i32::from(post != current);
     let (x, z) = POSTS[post - 1];
-    client.op_loc(1, ARENA.0 + x, ARENA.1 + z, TypeId::from_int(id));
+    let (x, z) = at(x, z);
+    client.op_loc(1, x, z, TypeId::from_int(id));
     texts(engine, client, 12)
 }
 
@@ -1861,11 +1937,12 @@ fn pinball_takes_ten_tags_of_the_glowing_post_then_lets_the_player_out_with_a_gi
         let mut client = developer(engine, "wizard");
         cheat(&mut client, PINBALL);
         let arrival = talk::converse(engine, &mut client, &[], 20);
+        mark(engine, client.pid);
+        assert_eq!(ringed(engine).len(), 1, "one post with rings");
         assert_eq!(
-            mapsquare(engine, client.pid),
-            (30, 78),
-            "{:?}",
-            arrival.texts
+            ringed(engine),
+            [pinball(engine, client.pid).0],
+            "the post the varp names"
         );
         for line in [
             "The rules of the game are quite simple.",
@@ -1910,7 +1987,8 @@ fn pinball_takes_ten_tags_of_the_glowing_post_then_lets_the_player_out_with_a_gi
             }
         }
         assert_eq!(pinball(engine, client.pid).2, 1);
-        client.op_loc(1, ARENA.0 + 51, ARENA.1 + 44, TypeId::from_int(15010));
+        let (x, z) = at(51, 44);
+        client.op_loc(1, x, z, TypeId::from_int(15010));
         ticks(engine, &mut client, 25);
         let (x, _, z) = coord(engine, client.pid);
         assert!(
@@ -1934,6 +2012,75 @@ fn pinball_takes_ten_tags_of_the_glowing_post_then_lets_the_player_out_with_a_gi
         );
         assert_eq!(varp(engine, client.pid, "macro_event"), 0);
         assert_eq!(varp(engine, client.pid, "macro_pinball_var"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Starting the game again leaves exactly one post with rings: the first game's copy is the
+/// player's own and gone, and the square's own posts are never touched.
+#[cfg(rev = "647")]
+#[test]
+fn pinball_started_again_leaves_exactly_one_post_with_rings() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = developer(engine, "restarter");
+        cheat(&mut client, PINBALL);
+        talk::converse(engine, &mut client, &[], 20);
+        mark(engine, client.pid);
+        assert_eq!(ringed(engine).len(), 1);
+        for _ in 0..3 {
+            let (current, _, _) = pinball(engine, client.pid);
+            tag(engine, &mut client, current);
+        }
+        cheat(&mut client, PINBALL);
+        talk::converse(engine, &mut client, &[], 20);
+        let base = mark(engine, client.pid);
+        assert_eq!(ringed_in(engine, base).len(), 1, "one post with rings");
+        assert_eq!(
+            ringed_in(engine, base),
+            [pinball(engine, client.pid).0],
+            "the post the varp names"
+        );
+        assert!(
+            ringed_in(engine, (30 * 64, 78 * 64)).is_empty(),
+            "the square's own posts are plain"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Two players in the arena each see only their own post with rings.
+#[cfg(rev = "647")]
+#[test]
+fn two_pinball_players_each_see_only_their_own_ring() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut one = developer(engine, "pinone");
+        let mut two = another_developer(engine, "pintwo");
+        one.packets();
+        cheat(&mut one, PINBALL);
+        talk::converse(engine, &mut one, &[], 20);
+        let base_one = mark(engine, one.pid);
+        cheat(&mut two, PINBALL);
+        talk::converse(engine, &mut two, &[], 20);
+        let base_two = mark(engine, two.pid);
+        assert_ne!(base_one, base_two, "two copies");
+        assert_eq!(
+            ringed_in(engine, base_one),
+            [pinball(engine, one.pid).0],
+            "one's ring"
+        );
+        assert_eq!(
+            ringed_in(engine, base_two),
+            [pinball(engine, two.pid).0],
+            "two's ring"
+        );
+        // One tags on: two's post stays.
+        let before = ringed_in(engine, base_two);
+        ARENA.with(|a| a.set(base_one));
+        let (current, _, _) = pinball(engine, one.pid);
+        tag(engine, &mut one, current);
+        assert_eq!(pinball(engine, one.pid).1, 1);
+        assert_eq!(ringed_in(engine, base_one).len(), 1);
+        assert_eq!(ringed_in(engine, base_two), before, "two's ring unmoved");
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -1987,13 +2134,16 @@ fn pinball_blacks_out_the_minimap_and_shuts_the_side_tabs() {
         cheat(&mut client, PINBALL);
         let arrival = talk::converse(engine, &mut client, &[], 20);
         assert_eq!(rs_test::server::minimap_states(&arrival.packets), [2]);
+        mark(engine, client.pid);
         assert_arena_tabs(engine, client.pid, true);
         // A log in opens every tab, then the arena shuts them again.
-        cheat(&mut client, "~macro_event_relog");
+        let mut client = relog(engine, client.pid, "wizard");
         assert_eq!(minimap_over(engine, &mut client, 5), [2]);
+        mark(engine, client.pid);
         assert_arena_tabs(engine, client.pid, true);
         // Turned back by the trolls: still in the arena.
-        client.op_loc(1, ARENA.0 + 51, ARENA.1 + 44, TypeId::from_int(15010));
+        let (x, z) = at(51, 44);
+        client.op_loc(1, x, z, TypeId::from_int(15010));
         assert!(minimap_over(engine, &mut client, 25).is_empty());
         assert_arena_tabs(engine, client.pid, true);
         // Out, after ten points: all back.
@@ -2001,9 +2151,9 @@ fn pinball_blacks_out_the_minimap_and_shuts_the_side_tabs() {
             let (current, _, _) = pinball(engine, client.pid);
             tag(engine, &mut client, current);
         }
-        client.op_loc(1, ARENA.0 + 51, ARENA.1 + 44, TypeId::from_int(15010));
+        let (x, z) = at(51, 44);
+        client.op_loc(1, x, z, TypeId::from_int(15010));
         assert_eq!(minimap_over(engine, &mut client, 25), [0]);
-        assert_ne!(mapsquare(engine, client.pid), (30, 78));
         assert_arena_tabs(engine, client.pid, false);
         assert!(engine.script_errors.take().is_empty());
     });
@@ -2016,6 +2166,7 @@ fn pinball_resets_the_score_on_a_post_without_rings_and_keeps_the_player_in() {
         let mut client = developer(engine, "tilter");
         cheat(&mut client, PINBALL);
         talk::converse(engine, &mut client, &[], 20);
+        mark(engine, client.pid);
         let (current, _, _) = pinball(engine, client.pid);
         tag(engine, &mut client, current);
         assert_eq!(pinball(engine, client.pid).1, 1);
@@ -2027,10 +2178,16 @@ fn pinball_resets_the_score_on_a_post_without_rings_and_keeps_the_player_in() {
         tag(engine, &mut client, current);
         assert_eq!(pinball(engine, client.pid).1, 1);
         // Leaving before ten points: back among the posts, with none.
-        client.op_loc(1, ARENA.0 + 51, ARENA.1 + 44, TypeId::from_int(15010));
+        let (x, z) = at(51, 44);
+        client.op_loc(1, x, z, TypeId::from_int(15010));
         ticks(engine, &mut client, 25);
-        assert_eq!(mapsquare(engine, client.pid), (30, 78));
+        assert_eq!(
+            coord(engine, client.pid),
+            (at(START.0, START.1).0, 0, at(START.0, START.1).1),
+            "back on the start tile"
+        );
         assert_eq!(pinball(engine, client.pid).1, 0);
+        assert_eq!(ringed(engine).len(), 1, "one post with rings");
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -2053,15 +2210,20 @@ fn pinball_keeps_the_game_over_a_log_out() {
         let mut client = developer(engine, "tilter");
         cheat(&mut client, PINBALL);
         talk::converse(engine, &mut client, &[], 20);
+        mark(engine, client.pid);
         for _ in 0..2 {
             let (current, _, _) = pinball(engine, client.pid);
             tag(engine, &mut client, current);
         }
         assert_eq!(pinball(engine, client.pid).1, 2);
+        let current_post = pinball(engine, client.pid).0;
+        assert_eq!(ringed(engine), [current_post]);
         // Logged out and in again: the score, and the game, go on.
-        cheat(&mut client, "~macro_event_relog");
+        let mut client = relog(engine, client.pid, "tilter");
         let said = texts(engine, &mut client, 5);
+        mark(engine, client.pid);
         assert_eq!(pinball(engine, client.pid).1, 2, "{said:?}");
+        assert_eq!(ringed(engine), [current_post], "the post with rings kept");
         assert!(
             said.iter()
                 .any(|t| t == "Well done! Now tag the next post."),
@@ -2081,6 +2243,7 @@ fn a_saved_pinball_game_ends_if_the_player_is_not_in_the_arena() {
         let mut client = developer(engine, "wanderer");
         cheat(&mut client, PINBALL);
         talk::converse(engine, &mut client, &[], 20);
+        mark(engine, client.pid);
         // Out of the arena some other way (a staff teleport), then a relog.
         engine.harness_telejump(client.pid, 3222, 0, 3218);
         ticks(engine, &mut client, 3);
