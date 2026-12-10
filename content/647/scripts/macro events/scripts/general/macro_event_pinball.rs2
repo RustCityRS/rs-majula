@@ -35,21 +35,39 @@
 // playbutton 412): "during the Pinball random event." No music square holds
 // it (30_78 has none), so the event plays it, as Vampire Slayer's scene does.
 //
+// Each player has their own copy of the arena (derived, not sourced: no
+// recording or page says whether 2011 gave each player one). The state that
+// says which post has rings is the player's own varp 727 and the posts are
+// plain locs, not multilocs, so two players sharing the square would each
+// change the other's posts, and the recording (jbvD7_HZBbQ @ 0:38-0:43) shows
+// rings round one post at a time, the rest with only their flashing green
+// collar. The copy is the arena's 24x24 of the square (its x 40-63, z 40-63),
+// as the Gravedigger's is of its graveyard; the copy's exit is the arena's own
+// exit tile, so a player who logs out in it comes back there, and logging in
+// builds the copy again, with the score and the post with rings kept.
+//
 // No source found, so kept as small as the wiki allows (each is marked): what
 // the Old Man says or does where he finds the player, the player's tile in the
 // arena, what a wrong tag says, the trolls' knock back (here the player is put
-// back among the posts with no points), what leaving says, and whether 2011
-// gave each player their own arena (here the posts glow for all players in
-// it).
+// back among the posts with no points), what leaving says, and where a player
+// who logs in is put (here the arena's start tile).
+
+// The copy's tile of the square's local tile ($x, $z): the copy starts at the
+// square's 40,40.
+[proc,pinball_square_coord](int $x, int $z)(coord)
+if (region_findbycoord(coord) = false) {
+    return(null);
+}
+return(region_getcoord(0, sub($x, 40), sub($z, 40)));
 
 // The posts, 1-5 (macro_pinball_current's values here).
 [proc,pinball_post_coord](int $post)(coord)
 switch_int ($post) {
-    case 1 : return(0_30_78_47_54);
-    case 2 : return(0_30_78_49_57);
-    case 3 : return(0_30_78_52_58);
-    case 4 : return(0_30_78_55_57);
-    case 5 : return(0_30_78_57_54);
+    case 1 : return(~pinball_square_coord(47, 54));
+    case 2 : return(~pinball_square_coord(49, 57));
+    case 3 : return(~pinball_square_coord(52, 58));
+    case 4 : return(~pinball_square_coord(55, 57));
+    case 5 : return(~pinball_square_coord(57, 54));
 }
 return(null);
 
@@ -83,19 +101,46 @@ while ($post <= 5) {
 }
 return(0);
 
+// The player's copy of the arena, with the player in it on the start tile
+// (the Gravedigger's pattern): the trolls are added by hand (npcs 3913 and
+// 3912, at the map's 50,46 and 53,46), standing still.
+[proc,pinball_build]
+region_create(1, 3, 3);
+region_set(0, 0, 0, 0_30_78_40_40, 0);
+region_set(0, 1, 0, 0_30_78_48_40, 0);
+region_set(0, 2, 0, 0_30_78_56_40, 0);
+region_set(0, 0, 1, 0_30_78_40_48, 0);
+region_set(0, 1, 1, 0_30_78_48_48, 0);
+region_set(0, 2, 1, 0_30_78_56_48, 0);
+region_set(0, 0, 2, 0_30_78_40_56, 0);
+region_set(0, 1, 2, 0_30_78_48_56, 0);
+region_set(0, 2, 2, 0_30_78_56_56, 0);
+region_setexitcoord(0_30_78_51_44);
+npc_add(region_getcoord(0, 10, 6), pinball_troll_rht, 0);
+npc_setmode(none);
+npc_add(region_getcoord(0, 13, 6), pinball_troll_lft, 0);
+npc_setmode(none);
+// The player's tile in the arena, no source shows: among the posts (the
+// square's 52,51).
+p_teleport(region_getcoord(0, 12, 11));
+
+// Whether the player is in the arena of map square 30_78 itself, where a log
+// out in the copy brings them back (the exit tile is there).
+[proc,pinball_in_arena]()(boolean)
+return(inzone(0_30_78_40_40, 0_30_78_63_63, coord));
+
 // Brought by the Mysterious Old Man (~macro_mysterious_old_man_spawn).
 [proc,start_macro_pinball]
 %macro_event = ^macro_pinball;
 %macro_event_target_coord = coord;
 %macro_pinball_var = 0;
 %macro_pinball_started = 1;
-// The player's tile in the arena, no source shows: among the posts.
-p_teleport(0_30_78_52_51);
+~pinball_build;
 ~pinball_tabs_shut;
 if_openoverlay(pinball_interface);
 ~music_unlock_play(music_Pinball_Wizard);
-~pinball_light_next;
 p_delay(0);
+~pinball_light_next;
 // 2011's: recording jbvD7_HZBbQ @ 0:23-0:30.
 ~chatnpc_specific("Mysterious Old Man", macro_mage, "<p,neutral>The rules of the game are quite simple. You have to score 10 points by tagging the flashing pillars.");
 ~chatnpc_specific("Mysterious Old Man", macro_mage, "<p,neutral>Don't tag the ones that do not have rings around the base, as that will reset your points, and don't try and get past those trolls until you are done!");
@@ -191,7 +236,7 @@ if (%macro_pinball_complete = 0) {
     // The trolls "knock the player back onto the pillars": how, no source
     // shows. Here the player is put back among the posts with no points.
     %macro_pinball_score = 0;
-    p_teleport(0_30_78_52_51);
+    p_teleport(~pinball_square_coord(52, 51));
     ~pinball_light_next;
     ~pinball_tell;
     return;
@@ -210,14 +255,23 @@ if_openoverlay(null);
 // a relog lost the score and left only the exit working.
 [proc,pinball_login]
 %macro_event = ^macro_pinball;
+// The copy is gone with the log out: built again, the player on its start
+// tile (where a login puts them, no source shows).
+~pinball_build;
 // Still shut after logging in (@ 2:58).
 ~pinball_tabs_shut;
 if_openoverlay(pinball_interface);
 // The arena's song again, as an area's plays on logging in there.
 ~music_unlock_play(music_Pinball_Wizard);
+p_delay(0);
 if (%macro_pinball_complete = 0) {
-    if (loc_find(~pinball_post_coord(%macro_pinball_current), ~pinball_post_glowing(%macro_pinball_current)) = false) {
-        %macro_pinball_current = 0;
+    // The post that had rings has them again; none had, a new one does.
+    def_int $current = %macro_pinball_current;
+    if ($current >= 1 & $current <= 5) {
+        if (loc_find(~pinball_post_coord($current), ~pinball_post_plain($current)) = true) {
+            loc_change(~pinball_post_glowing($current), 6000);
+        }
+    } else {
         ~pinball_light_next;
     }
 }
