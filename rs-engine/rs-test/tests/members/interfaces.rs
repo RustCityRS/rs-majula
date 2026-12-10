@@ -28,6 +28,7 @@ const MAGIC: u16 = 192;
 const RUN_ORB: u16 = 750;
 const BANK: u16 = 762;
 const BANK_SIDE: u16 = 763;
+const LOGOUT: u16 = 182;
 
 fn fresh(engine: &mut Engine, name: &str) -> HarnessClient {
     engine.harness_reset();
@@ -194,7 +195,7 @@ fn a_window_switch_carries_everything_across(engine: &mut Engine) {
 
     let player = engine.harness_player(client.pid).unwrap();
     assert_eq!(player.toplevel, RESIZABLE, "the resizable root");
-    for iface in [BACKPACK, MAGIC, RUN_ORB, BANK, BANK_SIDE] {
+    for iface in [BACKPACK, MAGIC, RUN_ORB, BANK, BANK_SIDE, LOGOUT] {
         assert!(open(engine, client.pid, iface), "{iface} moved across");
     }
     assert_eq!(
