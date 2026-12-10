@@ -1643,7 +1643,7 @@ fn the_tomb_breaks_while_ilona_calls_out() {
         let moves = calls_for("npc_anim");
         assert!(moves.contains(&"12878,0".to_string()), "{moves:?}");
         assert!(!moves.contains(&"12852,0".to_string()), "{moves:?}");
-        let broke = || calls_for("loc_change").iter().any(|l| *l == broken);
+        let broke = || calls_for("loc_change").contains(&broken);
         assert!(!broke(), "the tomb is whole yet");
         let t = watch(engine, &mut client, 5);
         assert!(broke(), "the tomb breaks under her line");
