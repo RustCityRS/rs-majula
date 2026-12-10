@@ -50,6 +50,8 @@ if(loc_type = viking_potteryoven) {
 switch_obj (last_useitem)
 {
     case bowl_unfired, piedish_unfired, pot_unfired, clay_ring_unfired, plantpot_unfired : @fire_pottery(last_useslot);
+    // https://www.youtube.com/watch?v=V9YKPRfwzkw @274-277.
+    case urns_cooking1_unfired, urns_cooking2_unfired, urns_cooking3_unfired, urns_cooking4_unfired, urns_cooking5_unfired, urns_fishing1_unfired, urns_fishing2_unfired, urns_fishing3_unfired, urns_fishing4_unfired, urns_fishing5_unfired, urns_mining1_unfired, urns_mining2_unfired, urns_mining3_unfired, urns_mining4_unfired, urns_mining5_unfired, urns_smithing1_unfired, urns_smithing2_unfired, urns_smithing3_unfired, urns_smithing4_unfired, urns_woodcutting1_unfired, urns_woodcutting2_unfired, urns_woodcutting3_unfired, urns_woodcutting4_unfired, urns_prayer1_unfired, urns_prayer2_unfired, urns_prayer3_unfired : @fire_pottery_interface;
     case default : ~displaymessage(^dm_default);
 }
 
@@ -78,23 +80,25 @@ p_delay(1); // 2 ticks
 // One line: https://www.youtube.com/watch?v=rld-FrqOOQc @76 (2011-07-02).
 mes("You mix the clay and water. You now have some soft, workable clay.");
 
-// The wheel's menu: Pot, Pie dish, Bowl and, on a members' world, Plantpot; its All is the number
-// the clay allows (https://www.youtube.com/watch?v=Ku2YAAhGZ8A @36-38, 2011-03-13, members;
-// https://www.youtube.com/watch?v=arjU7p1MYTE @240, 2011-06-21, without Plantpot). Urns, first in
-// both, aren't built yet, nor is Pot lid, sixth for some members (rMfCj85W28M @67): it needs One
-// Small Favour. No recording shows Form with no soft clay, so it opens the same menu and stops
-// at 289's "You have run out of soft clay."
+// The wheel's menu: Urns, Pot, Pie dish, Bowl and, on a members' world, Plantpot; its All is the
+// number the clay allows (https://www.youtube.com/watch?v=Ku2YAAhGZ8A @36-38, 2011-03-13, members;
+// https://www.youtube.com/watch?v=arjU7p1MYTE @240, 2011-06-21, without Plantpot). Pot lid, sixth
+// for some members (rMfCj85W28M @67), isn't built yet: it needs One Small Favour. No recording
+// shows Form with no soft clay, so it opens the same menu and stops at 289's "You have run out
+// of soft clay."
 [label,craft_pottery_interface]
 ~pottery_menu_clear;
-%skill_multi_obj1 = pot_unfired;
-%skill_multi_obj2 = piedish_unfired;
-%skill_multi_obj3 = bowl_unfired;
-%varclient_1651 = ~pottery_menu_name(pot_unfired);
-%varclient_1652 = ~pottery_menu_name(piedish_unfired);
-%varclient_1653 = ~pottery_menu_name(bowl_unfired);
+%skill_multi_obj1 = urns_fishing5_unfired;
+%skill_multi_obj2 = pot_unfired;
+%skill_multi_obj3 = piedish_unfired;
+%skill_multi_obj4 = bowl_unfired;
+%varclient_1651 = "Urns";
+%varclient_1652 = ~pottery_menu_name(pot_unfired);
+%varclient_1653 = ~pottery_menu_name(piedish_unfired);
+%varclient_1654 = ~pottery_menu_name(bowl_unfired);
 if (map_members = ^true) {
-    %skill_multi_obj4 = plantpot_unfired;
-    %varclient_1654 = ~pottery_menu_name(plantpot_unfired);
+    %skill_multi_obj5 = plantpot_unfired;
+    %varclient_1655 = ~pottery_menu_name(plantpot_unfired);
 }
 def_int $max = inv_total(inv, softclay);
 if ($max = 0) {
@@ -104,10 +108,11 @@ def_component $choice = ~skill_make_choose(^skill_make_text, ^skill_make_make, $
 def_int $count = %skill_creation_amount;
 def_namedobj $item;
 switch_component ($choice) {
-    case skillmulti2010:a : $item = pot_unfired;
-    case skillmulti2010:b : $item = piedish_unfired;
-    case skillmulti2010:c : $item = bowl_unfired;
-    case skillmulti2010:d :
+    case skillmulti2010:a : @craft_urns_interface;
+    case skillmulti2010:b : $item = pot_unfired;
+    case skillmulti2010:c : $item = piedish_unfired;
+    case skillmulti2010:d : $item = bowl_unfired;
+    case skillmulti2010:e :
         if (map_members = ^false) {
             return;
         }
@@ -134,7 +139,7 @@ switch_obj ($item) {
     case piedish_unfired : return("Pie dish");
     case bowl_unfired : return("Bowl");
     case plantpot_unfired : return("Plantpot");
-    case default : return(oc_name($item));
+    case default : return(~urn_name($item));
 }
 
 [proc,pottery_menu_clear]
@@ -181,19 +186,26 @@ if(sub($count, 1) < 1) {
 // @170, 2011-05-24, one urn; https://www.youtube.com/watch?v=rld-FrqOOQc @77, 2011-07-02, pots,
 // with this prompt and "Bake All"). With nothing to fire it is the whole list, in the order of
 // https://www.youtube.com/watch?v=rMfCj85W28M (2011-02-15): an inference, as is the list for two
-// kinds at once, since none shows either.
+// kinds at once, since none shows either. Urns carried come first, then pots; urns alone have their
+// own prompt (urns.rs2).
 [label,fire_pottery_interface]
 def_boolean $all = true;
 def_int $max = calc(inv_total(inv, pot_unfired) + inv_total(inv, clay_ring_unfired) + inv_total(inv, piedish_unfired) + inv_total(inv, bowl_unfired));
 if (map_members = ^true) {
     $max = add($max, inv_total(inv, plantpot_unfired));
 }
+def_int $urns = ~urn_carried_total;
 def_string $text = ^skill_make_text;
 def_int $verb = ^skill_make_make;
 if ($max > 0) {
     $all = false;
     $text = ^pottery_oven_text;
     $verb = ^skill_make_bake;
+    $max = add($max, $urns);
+} else if ($urns > 0) {
+    $all = false;
+    $text = ^urn_oven_text;
+    $max = $urns;
 } else {
     $max = 28;
 }
@@ -202,17 +214,36 @@ def_namedobj $obj2 = ~pottery_oven_item(2, $all);
 def_namedobj $obj3 = ~pottery_oven_item(3, $all);
 def_namedobj $obj4 = ~pottery_oven_item(4, $all);
 def_namedobj $obj5 = ~pottery_oven_item(5, $all);
+def_namedobj $obj6 = ~pottery_oven_item(6, $all);
+def_namedobj $obj7 = ~pottery_oven_item(7, $all);
+def_namedobj $obj8 = ~pottery_oven_item(8, $all);
+def_namedobj $obj9 = ~pottery_oven_item(9, $all);
+def_namedobj $obj10 = ~pottery_oven_item(10, $all);
 ~pottery_menu_clear;
 %skill_multi_obj1 = $obj1;
 %skill_multi_obj2 = $obj2;
 %skill_multi_obj3 = $obj3;
 %skill_multi_obj4 = $obj4;
 %skill_multi_obj5 = $obj5;
-if ($obj1 ! null) { %varclient_1651 = ~pottery_menu_name($obj1); }
+%skill_multi_obj6 = $obj6;
+%skill_multi_obj7 = $obj7;
+%skill_multi_obj8 = $obj8;
+%skill_multi_obj9 = $obj9;
+%skill_multi_obj10 = $obj10;
+if ($all = true) {
+    %varclient_1651 = "Urns";
+} else if ($obj1 ! null) {
+    %varclient_1651 = ~pottery_menu_name($obj1);
+}
 if ($obj2 ! null) { %varclient_1652 = ~pottery_menu_name($obj2); }
 if ($obj3 ! null) { %varclient_1653 = ~pottery_menu_name($obj3); }
 if ($obj4 ! null) { %varclient_1654 = ~pottery_menu_name($obj4); }
 if ($obj5 ! null) { %varclient_1655 = ~pottery_menu_name($obj5); }
+if ($obj6 ! null) { %varclient_1656 = ~pottery_menu_name($obj6); }
+if ($obj7 ! null) { %varclient_1799 = ~pottery_menu_name($obj7); }
+if ($obj8 ! null) { %varclient_1800 = ~pottery_menu_name($obj8); }
+if ($obj9 ! null) { %varclient_1801 = ~pottery_menu_name($obj9); }
+if ($obj10 ! null) { %varclient_1802 = ~pottery_menu_name($obj10); }
 def_component $choice = ~skill_make_choose($text, $verb, $max);
 def_int $count = %skill_creation_amount;
 def_namedobj $item = null;
@@ -222,12 +253,27 @@ switch_component ($choice) {
     case skillmulti2010:c : $item = $obj3;
     case skillmulti2010:d : $item = $obj4;
     case skillmulti2010:e : $item = $obj5;
+    case skillmulti2010:f : $item = $obj6;
+    case skillmulti2010:g : $item = $obj7;
+    case skillmulti2010:h : $item = $obj8;
+    case skillmulti2010:i : $item = $obj9;
+    case skillmulti2010:j : $item = $obj10;
     case default : return;
 }
 if ($item = null | $count < 1) {
     return;
 }
+if ($all = true & $item = urns_fishing5_unfired) {
+    @fire_urns_none;
+}
 def_struct $struct = oc_param($item, crafting_pottery_struct);
+if ($struct = null) {
+    if (%action_delay < map_clock) {
+        %action_delay = map_clock;
+    }
+    weakqueue*(process_fire_urn, sub(%action_delay, map_clock))($item, $count);
+    return;
+}
 if(inv_total(inv, $item) = 0) {
     // rld-FrqOOQc @77 shows it in the chatbox, not a box.
     mes("You don't have any <struct_param($struct, pottery_name)> which need firing.");
@@ -242,6 +288,19 @@ weakqueue*(process_fire_pottery, sub(%action_delay, map_clock))($item, $struct, 
 // The oven menu's nth item: of them all, or of those carried.
 [proc,pottery_oven_item](int $n, boolean $all)(namedobj)
 def_int $left = $n;
+if ($all = true) {
+    $left = sub($left, 1);
+    if ($left = 0) { return(urns_fishing5_unfired); }
+} else {
+    def_int $urn_n = 1;
+    def_namedobj $urn = ~urn_carried(1);
+    while ($urn ! null) {
+        $left = sub($left, 1);
+        if ($left = 0) { return($urn); }
+        $urn_n = add($urn_n, 1);
+        $urn = ~urn_carried($urn_n);
+    }
+}
 if ($all = true | inv_total(inv, pot_unfired) > 0) {
     $left = sub($left, 1);
     if ($left = 0) { return(pot_unfired); }
