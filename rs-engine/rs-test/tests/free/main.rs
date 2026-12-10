@@ -10,7 +10,7 @@
 //! - Random events: the events' squares that free2play.csv leaves out, a free
 //!   world loads from the server's own `maps/free2play_server.csv`.
 
-#[cfg(since_647)]
+#[cfg(all(since_647, before_742))]
 #[path = "water_altar.rs"]
 mod water_altar;
 
