@@ -3,7 +3,7 @@
 //! gives 0.45 a second at agility 1, full in 1 min 47 s at 70 and 1 min 27 s
 //! at 90. Energy counts 1/100ths of a percent and a tick is 0.6 s, so that is
 //! 27, 56.07 and 68.97 a tick. On a free world agility gives nothing, so the
-//! free suite (`free/idle_energy.rs` shares this file) asserts 27 at 70.
+//! free suite (`free/main.rs` runs this file too) asserts 27 at 70.
 
 #![cfg(since_647)]
 
