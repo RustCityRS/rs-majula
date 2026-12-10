@@ -17,6 +17,11 @@
 #[path = "water_altar.rs"]
 mod water_altar;
 
+// Pottery: the wheel's and oven's menus have no plant pot.
+#[cfg(since_647)]
+#[path = "../members/pottery.rs"]
+mod pottery;
+
 /// This binary's worlds are free-to-play.
 #[allow(dead_code)]
 const MEMBERS: bool = false;
