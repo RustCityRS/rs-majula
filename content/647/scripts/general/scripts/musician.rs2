@@ -301,7 +301,7 @@ if ($prev = ^player_run_on) {
     settimer(rest_was_running, 30000);
 }
 walktrigger(rest_clicked);
-settimer(rest, 1, coord, $mode, $pos, runenergy);
+settimer(rest, 1, coord, $mode, $pos, runenergy, map_clock);
 
 // The orb's mode before the rest (walk 0 or run 1). Resting again while
 // resting keeps the first rest's.
@@ -351,6 +351,14 @@ walktrigger(rest_clicked);
 
 [timer,rest_ground] cleartimer(rest_ground);
 
+// An action other than talking ends the rest (Rest 549877): the combat
+// scripts call this when the player starts an attack, which, on a target
+// beside him, never makes the walktrigger fire a second time.
+[proc,rest_end]
+if (gettimer(rest) ! -1) {
+    ~rest_stand;
+}
+
 // Ends the rest: the standing pose, and the orb its mode back.
 [proc,rest_stand]
 if (%option_run >= ^player_run_rest) {
@@ -375,7 +383,7 @@ walktrigger(null);
 //   2011-05-15).
 // Life points: one more each 10 ticks resting (twice the normal rate), two
 // more by a musician (three times; Minimap 543217).
-[timer,rest](coord $start, int $mode, int $pos, int $energy)
+[timer,rest](coord $start, int $mode, int $pos, int $energy, int $last)
 if (%option_run ! $mode) {
     cleartimer(rest);
     cleartimer(rest_was_running);
@@ -383,7 +391,14 @@ if (%option_run ! $mode) {
 }
 if (coord ! $start) {
     // Moved off the square without a click: a teleport, or a script's walk.
+    // The seated pose's seq still loops on the new square, so it is cleared.
+    // A timer skipped a tick ($last) means a script held him (a teleport
+    // spell's p_delay): it owns his anims, its arrival anim included, and is
+    // not cut off.
     ~rest_stand;
+    if (map_clock = calc($last + 1)) {
+        anim(null, 0);
+    }
     return;
 }
 if (gettimer(rest_ground) = map_clock & busy2 = true) {
@@ -417,7 +432,7 @@ def_int $target = calc(min($energy, runenergy) + $total);
 if (runenergy < $target) {
     healenergy(calc($target - runenergy));
 }
-settimer(rest, 1, $start, $mode, $pos, runenergy);
+settimer(rest, 1, $start, $mode, $pos, runenergy, map_clock);
 def_int $clock = modulo(map_clock, 10);
 if ($clock = 0 | ($mode = ^player_run_rest_musician & $clock = 5)) {
     ~heal_lifepoints(1);

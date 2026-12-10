@@ -428,3 +428,193 @@ fn talking_keeps_the_rest() {
         }
     });
 }
+
+// ── What else ends a rest ──────────────────────────────────────────────────
+
+use rs_test::names::{BACKPACK, com};
+use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
+
+/// A walkable tile beside the tile (x, z).
+fn next_to(x: u16, z: u16) -> (u16, u16) {
+    [(0, -1), (0, 1), (1, 0), (-1, 0)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
+        .expect("a walkable tile beside it")
+}
+
+/// A fresh player on (x, z), resting alone by the run orb.
+fn resting_on(engine: &mut Engine, x: u16, z: u16) -> HarnessClient {
+    engine.harness_reset();
+    let mut client = engine
+        .harness_login_returning("musician_listener")
+        .expect("login");
+    cycles(engine, 10);
+    engine.harness_telejump(client.pid, x, 0, z);
+    cycles(engine, 3);
+    client.if_button(2, RUN_ORB, NO_SLOT, TypeId::NULL);
+    cycles(engine, 4);
+    client.packets();
+    assert_eq!(option_run(engine, &client), 3, "he is resting");
+    assert!(seated(engine, &client));
+    client
+}
+
+fn rested_through(engine: &Engine, client: &HarnessClient) -> bool {
+    option_run(engine, client) >= 3 && seated(engine, client)
+}
+
+fn stood_up(engine: &Engine, client: &HarnessClient) -> bool {
+    option_run(engine, client) < 3 && !seated(engine, client)
+}
+
+/// A teleport leaves no seated animation playing at the new square: the last
+/// anim the player is given is the clearing one.
+#[test]
+fn a_teleport_clears_the_seated_animation() {
+    runner::on_loaded_engine(|engine| {
+        let client = resting_on(engine, 3222, 3218);
+        set_recording(true);
+        forget_calls();
+        engine.harness_telejump(client.pid, 3200, 0, 3200);
+        cycles(engine, 4);
+        assert!(stood_up(engine, &client));
+        assert_eq!(
+            calls_for("anim").last().map(String::as_str),
+            Some("-1"),
+            "{:?}",
+            calls_for("anim")
+        );
+    });
+}
+
+/// A teleport spell keeps its own animations: its landing anim is the last.
+#[cfg(before_742)]
+#[test]
+fn a_teleport_spell_keeps_its_landing_animation() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = resting_on(engine, 3222, 3218);
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let runes = [("firerune", 1), ("airrune", 3), ("lawrune", 1)];
+        let ids: Vec<_> = runes
+            .iter()
+            .map(|(n, _)| engine.cache.objs.get_by_debugname(n).unwrap().id)
+            .collect();
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.stats.base_levels[6] = 25;
+        player.stats.levels[6] = 25;
+        let backpack = player.invs.get_mut(&inv).unwrap();
+        for (slot, (&obj, (_, n))) in ids.iter().zip(&runes).enumerate() {
+            backpack.set(slot as u16, obj, *n);
+        }
+        cycles(engine, 1);
+        set_recording(true);
+        forget_calls();
+        client.if_button(1, com("magic:sb12"), u16::MAX, TypeId::NULL);
+        cycles(engine, 12);
+        let at = coord(engine, &client);
+        assert!(at.x() > 3000 && at.z() > 3400, "he did not teleport: {at:?}");
+        assert!(stood_up(engine, &client), "{:?}", calls_for("anim"));
+        let anims = calls_for("anim");
+        assert_ne!(anims.last().map(String::as_str), Some("-1"), "{anims:?}");
+    });
+}
+
+/// Attacking an adjacent npc ends the rest.
+#[test]
+fn attacking_ends_the_rest() {
+    runner::on_loaded_engine(|engine| {
+        let (nid, x, z) = beside(engine, "man");
+        let mut client = resting_on(engine, x, z);
+        client.op_npc(2, nid);
+        cycles(engine, 4);
+        assert!(stood_up(engine, &client), "attack: rested through");
+    });
+}
+
+/// Climbing an adjacent ladder ends the rest.
+#[test]
+fn climbing_ends_the_rest() {
+    runner::on_loaded_engine(|engine| {
+        let (x, z) = next_to(3539, 3543);
+        let mut client = resting_on(engine, x, z);
+        let ladder = engine.cache.locs.get_by_debugname("ladder").unwrap().id;
+        client.op_loc(1, 3539, 3543, ladder);
+        cycles(engine, 6);
+        assert_eq!(coord(engine, &client).y(), 1, "he did not climb");
+        assert!(stood_up(engine, &client), "ladder: rested through");
+    });
+}
+
+/// Taking the stairs ends the rest.
+#[test]
+fn taking_the_stairs_ends_the_rest() {
+    runner::on_loaded_engine(|engine| {
+        let (x, z) = next_to(3230, 3205);
+        let mut client = resting_on(engine, x, z);
+        let stairs = engine.cache.locs.get_by_debugname("stairs_45483").unwrap().id;
+        client.op_loc(1, 3230, 3205, stairs);
+        cycles(engine, 6);
+        assert_ne!(coord(engine, &client).y(), 0, "he did not climb");
+        assert!(stood_up(engine, &client), "stairs: rested through");
+    });
+}
+
+/// Opening an adjacent door ends the rest.
+#[test]
+fn opening_a_door_ends_the_rest() {
+    runner::on_loaded_engine(|engine| {
+        let (x, z) = next_to(3207, 3217);
+        let mut client = resting_on(engine, x, z);
+        let door = engine
+            .cache
+            .locs
+            .get_by_debugname("hundred_lumbridge_door")
+            .unwrap()
+            .id;
+        forget_calls();
+        client.op_loc(1, 3207, 3217, door);
+        cycles(engine, 4);
+        assert!(!calls_for("loc_change").is_empty(), "the door did not open");
+        assert!(stood_up(engine, &client), "door: rested through");
+    });
+}
+
+/// Taking an item from the square he sits on ends the rest.
+#[test]
+fn taking_an_item_ends_the_rest() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = resting_on(engine, 3222, 3218);
+        let bones = engine.cache.objs.get_by_debugname("bones").unwrap().id;
+        engine.harness_add_obj(3222, 0, 3218, bones, 1);
+        cycles(engine, 1);
+        client.op_obj(3, 3222, 3218, bones);
+        cycles(engine, 4);
+        assert!(stood_up(engine, &client), "take: rested through");
+    });
+}
+
+/// Using an inventory item ends the rest (Rest 549877: anything but talking).
+/// Open: no walktrigger or other hook fires for an inventory op, so ending
+/// the rest would mean a call in each item script; listed in the PR.
+#[test]
+#[ignore = "open: no generic hook for inventory ops"]
+fn using_an_item_ends_the_rest() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = resting_on(engine, 3222, 3218);
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let bones = engine.cache.objs.get_by_debugname("bones").unwrap().id;
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap()
+            .set(0, bones, 1);
+        cycles(engine, 1);
+        client.if_button(1, BACKPACK, 0, bones);
+        cycles(engine, 4);
+        assert!(stood_up(engine, &client), "item: rested through");
+        let _ = rested_through;
+    });
+}
