@@ -39,7 +39,7 @@ const XP_COUNTER: u16 = 1801;
 #[cfg(since_647)]
 const NONE: i32 = 0xFFFF;
 /// skillmulti2010's first item.
-#[cfg(since_647)]
+#[cfg(all(since_647, before_742))]
 fn first_item() -> i32 {
     com("skillmulti2010:a")
 }
