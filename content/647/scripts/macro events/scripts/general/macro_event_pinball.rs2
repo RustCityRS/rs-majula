@@ -24,7 +24,11 @@
 // macro_pinball_score (clientscript 87). RSBot's 2011 solver tags 15000,
 // 15002, 15004, 15006 and 15008, reads 263's score and leaves by 15010.
 //
-// Recording: jbvD7_HZBbQ (uploaded 18 May 2011), in the arena.
+// Recording: jbvD7_HZBbQ (uploaded 18 May 2011), in the arena. From 0:30 to
+// its end the minimap is black, the top row of side tabs is bare and the
+// Friends List shows: [proc,pinball_tabs_shut]. That is how 2011's cutscenes
+// leave the side panel ([proc,demon_slayer_cutscene_tabs]), which is taken for
+// the bottom row too: the recording's edge cuts it off.
 //
 // Its song is Pinball Wizard: the wiki's "The music tune Pinball Wizard, is
 // also unlocked", and cache 786's unlock hint for it (enum 952's partner,
@@ -87,6 +91,7 @@ return(0);
 %macro_pinball_started = 1;
 // The player's tile in the arena, no source shows: among the posts.
 p_teleport(0_30_78_52_51);
+~pinball_tabs_shut;
 if_openoverlay(pinball_interface);
 ~music_unlock_play(music_Pinball_Wizard);
 ~pinball_light_next;
@@ -97,6 +102,16 @@ p_delay(0);
 ~chatnpc_specific("Mysterious Old Man", macro_mage, "<p,neutral>See you later!");
 ~chatplayer("<p,neutral>Wait, I didn't ask to play this game!");
 ~pinball_tell;
+
+// The minimap and side tabs in the arena (the recording, above).
+[proc,pinball_tabs_shut]
+minimap_toggle(2);
+~demon_slayer_cutscene_tabs(true);
+
+// And back, on the way out.
+[proc,pinball_tabs_back]
+minimap_toggle(0);
+~demon_slayer_cutscene_tabs(false);
 
 // The box left open in the chat (no continue), as the recording shows it.
 [proc,pinball_tell]
@@ -185,6 +200,7 @@ if_close;
 if_openoverlay(null);
 %macro_pinball_var = 0;
 ~macro_return_teleport;
+~pinball_tabs_back;
 ~macro_events_varps_reset;
 ~macro_event_give_gift(^macro_pinball);
 
@@ -194,6 +210,8 @@ if_openoverlay(null);
 // a relog lost the score and left only the exit working.
 [proc,pinball_login]
 %macro_event = ^macro_pinball;
+// Still shut after logging in (@ 2:58).
+~pinball_tabs_shut;
 if_openoverlay(pinball_interface);
 // The arena's song again, as an area's plays on logging in there.
 ~music_unlock_play(music_Pinball_Wizard);
