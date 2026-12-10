@@ -21,6 +21,8 @@ mod blood_pact;
 #[path = "../members/random_events.rs"]
 mod random_events;
 #[cfg(since_647)]
+mod resting;
+#[cfg(since_647)]
 #[path = "../members/ufoundations.rs"]
 mod ufoundations;
 mod leprechaun_teleport;

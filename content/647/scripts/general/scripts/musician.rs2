@@ -298,66 +298,111 @@ readyanim($bas);
 buildappearance(worn);
 %option_run = $mode;
 if ($prev = ^player_run_on) {
-    walktrigger(rest_from_run);
-} else {
-    walktrigger(rest_from_walk);
+    settimer(rest_was_running, 30000);
 }
-settimer(rest, 1, coord, $mode, $pos, $prev);
+walktrigger(rest_clicked);
+settimer(rest, 1, coord, $mode, $pos, runenergy);
 
 // The orb's mode before the rest (walk 0 or run 1). Resting again while
-// resting keeps the first rest's, which the walktrigger remembers.
+// resting keeps the first rest's.
 [proc,rest_prev_run]()(int)
 if (%option_run < ^player_run_rest) {
     return(%option_run);
 }
-if (getwalktrigger = rest_from_run) {
+if (gettimer(rest_was_running) ! -1) {
     return(^player_run_on);
 }
 return(^player_run_off);
 
-// The engine fires a walktrigger on every click that sets the player going,
-// Talk-to included, before it knows whether he will move; talking must not
-// end the rest (Rest 549877). So the walktrigger only remembers the orb's
-// old mode and arms itself again; the rest's timer stands the player up
-// once he has left the square he sat on.
-[walktrigger,rest_from_walk] walktrigger(rest_from_walk);
-[walktrigger,rest_from_run] walktrigger(rest_from_run);
+// Set for as long as a rest that began in run mode lasts; it does nothing.
+[timer,rest_was_running]
+return;
 
-// Stands the player up and gives the orb back its mode.
-[proc,rest_end](int $pos, int $prev)
-cleartimer(rest);
-walktrigger(null);
-if (%option_run >= ^player_run_rest) {
-    %option_run = $prev;
+// A click that sends the player off ends the rest on the tick of his first
+// step: in recordings of 2010-11-20 (VT53-sjWAXQ, 27.5-28.7 s) and 2011-03-17
+// (uyt93ujCcPE, 43.37 s) the pose, the orb and the first step change together.
+// Talk-to must not end it (Rest 549877), but the engine fires the walktrigger
+// for that too, before it knows whether he will move. So the walktrigger arms
+// itself again, and goes by when it fires:
+// - before the rest's timer has run this tick: a click on the ground or the
+//   minimap. The timer, next in the tick and still ahead of the first step,
+//   stands him up if the click has a route (busy2; the engine finds it once
+//   the walktrigger has run).
+// - after it, a click on an npc, loc, obj or player: once when the engine
+//   tries the op where he stands, which Talk-to beside the musician gets no
+//   further than, and again as he sets off to reach it.
+// rest_ground and rest_op are only marks of the tick they were set on.
+[walktrigger,rest_clicked]
+if (gettimer(rest) = -1) {
+    return;
 }
-if ($pos = 1) {
-    anim(seq_5748, 0);
-} else if ($pos = 2) {
-    anim(seq_11788, 0);
+if (gettimer(rest) = map_clock & gettimer(rest_op) = map_clock) {
+    ~rest_stand;
+    return;
+}
+if (gettimer(rest) = map_clock) {
+    settimer(rest_op, 1);
 } else {
-    anim(seq_2921, 0);
+    settimer(rest_ground, 1);
 }
+walktrigger(rest_clicked);
+
+[timer,rest_op] cleartimer(rest_op);
+
+[timer,rest_ground] cleartimer(rest_ground);
+
+// Ends the rest: the standing pose, and the orb its mode back.
+[proc,rest_stand]
+if (%option_run >= ^player_run_rest) {
+    %option_run = ~rest_prev_run;
+}
+cleartimer(rest);
+cleartimer(rest_op);
+cleartimer(rest_ground);
+cleartimer(rest_was_running);
+walktrigger(null);
 ~update_bas;
 
-// Each tick of a rest. Run energy (units of 1/100%, a tick 0.6 s), as the
-// engine's own regen (agility / 6 + 8 a tick) plus this:
+// Each tick of a rest. Run energy (units of 1/100%, a tick 0.6 s) goes up to
+// $energy, what the last tick left him, plus the tick's total, so whatever
+// the engine's own regen gave him meanwhile is part of it:
 // - by a musician, from 2.28 a tick at agility 1 (3.8%/s, Rest 549877) to
 //   3.33 at 75 (full in 18 s, Musician 544568), then to 4.00 at 99 (full in
 //   about 15 s, Energy 530965), straight between those;
-// - resting alone, 28/38 of that (2.8%/s against 3.8%/s at agility 1).
+// - resting alone, 28/38 of that (2.8%/s against 3.8%/s at agility 1);
+// - on a free world as at agility 1: the update "caused Agility to
+//   offer no extra benefits on Free-to-play worlds" (Agility 4281185,
+//   2011-05-15).
 // Life points: one more each 10 ticks resting (twice the normal rate), two
 // more by a musician (three times; Minimap 543217).
-[timer,rest](coord $start, int $mode, int $pos, int $prev)
+[timer,rest](coord $start, int $mode, int $pos, int $energy)
 if (%option_run ! $mode) {
     cleartimer(rest);
+    cleartimer(rest_was_running);
     return;
 }
 if (coord ! $start) {
-    // Walked, ran or was moved off the square.
-    ~rest_end($pos, $prev);
+    // Moved off the square without a click: a teleport, or a script's walk.
+    ~rest_stand;
     return;
 }
-def_int $agility = stat_base(agility);
+if (gettimer(rest_ground) = map_clock & busy2 = true) {
+    // The pose's standing-up seq; the step that follows cuts it short
+    // (postanim_move=abortanim).
+    if ($pos = 1) {
+        anim(seq_5748, 0);
+    } else if ($pos = 2) {
+        anim(seq_11788, 0);
+    } else {
+        anim(seq_2921, 0);
+    }
+    ~rest_stand;
+    return;
+}
+def_int $agility = 1;
+if (map_members = ^true) {
+    $agility = stat_base(agility);
+}
 def_int $total;
 if ($agility <= 75) {
     $total = calc(228 + ($agility - 1) * 105 / 74);
@@ -367,7 +412,12 @@ if ($agility <= 75) {
 if ($mode = ^player_run_rest) {
     $total = calc($total * 28 / 38);
 }
-healenergy(calc($total - ($agility / 6 + 8)));
+// Energy lost since the last tick stays lost.
+def_int $target = calc(min($energy, runenergy) + $total);
+if (runenergy < $target) {
+    healenergy(calc($target - runenergy));
+}
+settimer(rest, 1, $start, $mode, $pos, runenergy);
 def_int $clock = modulo(map_clock, 10);
 if ($clock = 0 | ($mode = ^player_run_rest_musician & $clock = 5)) {
     ~heal_lifepoints(1);

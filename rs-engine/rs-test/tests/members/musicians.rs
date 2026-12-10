@@ -6,6 +6,7 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_grid::CoordGrid;
 use rs_test::runner;
 use rs_test::talk::{converse, explore, talk_to};
 use rs_ver::TypeId;
@@ -187,6 +188,193 @@ fn listening_rests_faster_than_resting() {
     });
 }
 
+/// Ten ticks' rest gives ten times the tick's total, however much the engine's
+/// own regen adds on top of it: here up to 20 a tick more than it does.
+#[test]
+fn a_rest_gives_its_total_whatever_the_engine_adds() {
+    runner::on_loaded_engine(|engine| {
+        for extra in [20, 7, 0] {
+            let (mut client, nid) = at(engine, "rest_musician_lumbridge_castle");
+            let pid = client.pid;
+            engine.harness_player_mut(pid).unwrap().runenergy = 0;
+            client.op_npc(3, nid);
+            let energy = |engine: &Engine| i32::from(engine.harness_player(pid).unwrap().runenergy);
+            let tick = |engine: &mut Engine| {
+                engine.cycle();
+                engine.harness_player_mut(pid).unwrap().runenergy += extra;
+            };
+            let mut before = energy(engine);
+            for _ in 0..6 {
+                tick(engine);
+                let now = energy(engine);
+                assert!(now - before <= 228 + 50, "jumped {before} -> {now}");
+                before = now;
+            }
+            assert_eq!(option_run(engine, &client), 4);
+            for _ in 0..10 {
+                tick(engine);
+            }
+            // 228 a tick by a musician at agility 1.
+            assert_eq!(energy(engine) - before, 2280, "extra {extra}");
+
+            // Energy lost while resting isn't given back.
+            engine.harness_player_mut(pid).unwrap().runenergy = 0;
+            engine.cycle();
+            assert!(energy(engine) <= 228 + 50, "{}", energy(engine));
+
+            // Standing up, he gets the engine's regen alone.
+            let p = coord(engine, &client);
+            client.move_gameclick(p.x() + 3, p.z());
+            let before = energy(engine);
+            engine.cycle();
+            assert!(energy(engine) - before <= 50, "{before}");
+        }
+    });
+}
+
+/// Run energy stops at 100%.
+#[test]
+fn a_rest_stops_at_full_energy() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at(engine, "rest_musician_lumbridge_castle");
+        engine.harness_player_mut(client.pid).unwrap().runenergy = 9_000;
+        client.op_npc(3, nid);
+        cycles(engine, 12);
+        assert_eq!(option_run(engine, &client), 4);
+        assert_eq!(engine.harness_player(client.pid).unwrap().runenergy, 10_000);
+    });
+}
+
+/// The render anims (BAS) a seated player has (musician.rs2's rest_start).
+const SEATED: [u16; 3] = [1549, 1550, 1551];
+
+fn seated(engine: &Engine, client: &HarnessClient) -> bool {
+    let info = &engine.harness_player(client.pid).unwrap().info;
+    info.readyanim.is_some_and(|bas| SEATED.contains(&bas.g2()))
+}
+
+fn coord(engine: &Engine, client: &HarnessClient) -> CoordGrid {
+    engine.harness_player(client.pid).unwrap().pathing.coord
+}
+
+/// Cycles until the player leaves `from`, and checks that he was seated until
+/// then and stood, with the orb back at `orb`, on the tick of the first step.
+fn stands_on_the_first_step(
+    engine: &mut Engine,
+    client: &HarnessClient,
+    from: CoordGrid,
+    orb: i32,
+) {
+    for _ in 0..4 {
+        assert!(seated(engine, client), "stood before he moved");
+        engine.cycle();
+        if coord(engine, client) != from {
+            assert_eq!(option_run(engine, client), orb, "the orb still rests");
+            assert!(!seated(engine, client), "he walks in the seated pose");
+            return;
+        }
+    }
+    panic!("he never set off");
+}
+
+/// A click to walk stands the player up on the tick of his first step, with
+/// the orb back in its mode, and he arrives where he clicked: in recordings
+/// of 2010-11-20 (VT53-sjWAXQ, 27.5-28.7 s) and 2011-03-17 (uyt93ujCcPE, 43.37
+/// s) the pose, the orb and the first step change together.
+#[test]
+fn a_walk_stands_him_up_on_the_first_step() {
+    runner::on_loaded_engine(|engine| {
+        for orb in [0, 1] {
+            let (mut client, nid) = at(engine, "rest_musician_lumbridge_castle");
+            if orb == 1 {
+                engine.harness_player_mut(client.pid).unwrap().runenergy = 10_000;
+                client.if_button(1, RUN_ORB, NO_SLOT, TypeId::NULL);
+                cycles(engine, 2);
+            }
+            assert_eq!(option_run(engine, &client), orb);
+            client.op_npc(3, nid);
+            cycles(engine, 4);
+            assert_eq!(option_run(engine, &client), 4);
+
+            let from = coord(engine, &client);
+            let there = [(4, 0), (-4, 0), (0, 4), (0, -4)]
+                .into_iter()
+                .map(|(dx, dz)| {
+                    (
+                        from.x().wrapping_add_signed(dx),
+                        from.z().wrapping_add_signed(dz),
+                    )
+                })
+                .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
+                .expect("a walkable tile 4 squares off");
+            client.move_gameclick(there.0, there.1);
+            stands_on_the_first_step(engine, &client, from, orb);
+            cycles(engine, 12);
+            let now = coord(engine, &client);
+            assert_eq!((now.x(), now.z()), there, "he arrives where he clicked");
+            assert_eq!(option_run(engine, &client), orb);
+            assert!(!seated(engine, &client));
+        }
+    });
+}
+
+/// Listen-to stops 3 squares off, and Talk-to from there, which has to walk,
+/// ends the rest on its first step too.
+#[test]
+fn listen_to_stops_three_squares_off_and_an_op_that_walks_stands_him_up() {
+    runner::on_loaded_engine(|engine| {
+        let mut tried = 0;
+        for (dx, dz) in [(7, 0), (-7, 0), (0, 7), (0, -7)] {
+            let (mut client, nid) = at(engine, "rest_musician_lumbridge_castle");
+            let npc = engine.npc_list.npcs[nid as usize].as_ref().unwrap();
+            let m = npc.npc.pathing.coord;
+            let (x, z) = (m.x().wrapping_add_signed(dx), m.z().wrapping_add_signed(dz));
+            if rsmod::is_flagged(x, z, 0, 0x100 | 0x200000) {
+                continue;
+            }
+            engine.harness_telejump(client.pid, x, 0, z);
+            cycles(engine, 3);
+            client.op_npc(3, nid);
+            let mut waited = 0;
+            while option_run(engine, &client) != 4 && waited < 30 {
+                engine.cycle();
+                waited += 1;
+            }
+            assert!(waited < 30, "({dx}, {dz}): never sat down");
+            let from = coord(engine, &client);
+            let off = m.x().abs_diff(from.x()).max(m.z().abs_diff(from.z()));
+            assert_eq!(off, 3, "({dx}, {dz})");
+
+            cycles(engine, 2);
+            talk_to(&mut client, nid);
+            stands_on_the_first_step(engine, &client, from, 0);
+            tried += 1;
+        }
+        assert!(tried >= 2, "only {tried} directions are open");
+    });
+}
+
+/// Being moved off the square (a teleport) ends the rest, and a click on the
+/// player's own square doesn't.
+#[test]
+fn a_teleport_ends_the_rest_and_his_own_square_does_not() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at(engine, "rest_musician_lumbridge_castle");
+        client.op_npc(3, nid);
+        cycles(engine, 4);
+        let from = coord(engine, &client);
+        client.move_gameclick(from.x(), from.z());
+        cycles(engine, 3);
+        assert_eq!(option_run(engine, &client), 4);
+        assert!(seated(engine, &client));
+
+        engine.harness_telejump(client.pid, 3222, 0, 3218);
+        cycles(engine, 2);
+        assert_eq!(option_run(engine, &client), 0);
+        assert!(!seated(engine, &client));
+    });
+}
+
 /// Walking ends the rest and gives the run orb back its mode; clicking the
 /// orb's toggle while resting does nothing.
 #[test]
@@ -231,5 +419,12 @@ fn talking_keeps_the_rest() {
         let said = converse(engine, &mut client, &["Who are you?"], 60);
         assert!(said.said("Me? I'm a musician!"), "{:?}", said.texts);
         assert_eq!(option_run(engine, &client), 4, "talking ended the rest");
+        // Nor does it leave a mark that a later tick takes for a walk.
+        for _ in 0..2 {
+            talk_to(&mut client, nid);
+            cycles(engine, 3);
+            assert_eq!(option_run(engine, &client), 4, "talking ended the rest");
+            assert!(seated(engine, &client));
+        }
     });
 }
