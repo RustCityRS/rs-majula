@@ -259356,7 +259356,9 @@ wearpos=righthand
 // have ammunition"). Shortbow's attackrate is the default, so it has none here. The ranged strength
 // is a whole number here: 6.5 is kept as 6 (on the PR's list). No source found: the attack range;
 // G (2011-05-20) @195 has the player hit Caitlin from the walkway four to six squares away, and it
-// takes the shortbow's 7. The attack anim, sound and stone are a stand-in, pending visid.
+// takes the shortbow's 7. The throw is seq 14867: G @200.6-201.2,
+// pose by pose, and of the set of its own render_emote (bas_1899: 14863-14867); 789 is the same
+// throw, from no config here. The sound and stone are a stand-in, pending visid.
 param=param_0,equip_ranged
 wearpos2=lefthand
 category=weapon_bow
@@ -259365,7 +259367,7 @@ param=rangeattack,5
 param=rangebonus,6
 param=levelrequire,1
 param=attackrange,7
-param=rangeattack_anim,human_bow
+param=rangeattack_anim,seq_14867
 param=defend_anim,human_unarmedblock
 param=damagetype,^ranged_style
 

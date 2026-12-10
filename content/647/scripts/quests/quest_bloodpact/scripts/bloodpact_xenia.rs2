@@ -177,7 +177,10 @@ while (true) {
 ~bloodpact_xenia_advice(1);
 
 // Xenia in the catacombs.
-[opnpc1,xenia_9636]
+[opnpc1,xenia] ~bloodpact_xenia_advises;
+[opnpc1,xenia_9636] ~bloodpact_xenia_advises;
+
+[proc,bloodpact_xenia_advises]
 ~bloodpact_turn_to_player;
 // May 2011: F, G, J, K, D. No source found: the amount; she heals to full.
 if (%life_points < calc(stat_base(hitpoints) * 10)) {
