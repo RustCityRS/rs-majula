@@ -559,3 +559,18 @@ switch_obj ($product) {
             ~task_lumbridge_complete(352);
         }
 }
+
+// Made to Order, "Craft a holy symbol in the Lumbridge furnace" (cache 786 task 114): wiki revid 541288 adds "the
+// unstrung symbol is all that is necessary", the one the furnace makes. Called by the silver casting after the
+// product is added.
+[proc,task_lumbridge_silver_crafted](namedobj $product)
+if ($product = nostringstar & inzone(^lumbridge_furnace_lower_bound, ^lumbridge_furnace_upper_bound, coord) = true) {
+    ~task_lumbridge_complete(114);
+}
+
+// Gods, Give Me Strength, "Pray at Lumbridge church's altar with the Mystic Might prayer enabled" (cache 786 task
+// 355). The church's altar is altar_36972 (cache 786's l50_50 places the one). Called when an altar's Pray is chosen.
+[proc,task_lumbridge_altar_prayed]
+if (loc_type = altar_36972 & %varplayerbit_5965 = ^true) {
+    ~task_lumbridge_complete(355);
+}

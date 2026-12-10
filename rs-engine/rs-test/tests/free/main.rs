@@ -17,3 +17,6 @@ mod random_events;
 #[cfg(since_647)]
 #[path = "../members/ufoundations.rs"]
 mod ufoundations;
+#[cfg(since_647)]
+#[path = "../members/lumbridge_tasks_3.rs"]
+mod lumbridge_tasks_3;

@@ -462,6 +462,8 @@ fn a_silver_bar_on_lumbridge_s_furnace_casts_holy_symbols() {
         assert_eq!(
             said,
             [
+                // The furnace is Lumbridge's: "Made to Order" (task 114) on the first symbol.
+                "You have completed the Task 'Made to Order'!",
                 "You make a Holy Symbol of Saradomin",
                 "You make a Holy Symbol of Saradomin"
             ],
