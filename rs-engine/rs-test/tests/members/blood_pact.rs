@@ -516,6 +516,28 @@ fn the_entrance_plays_the_cutscene_in_a_copy_of_the_catacombs() {
     });
 }
 
+/// With no Kayle to find there is no stone to wait for, and the wound still comes.
+#[test]
+fn xenia_is_wounded_with_no_kayle_to_find() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "bp_no_kayle", 11);
+        enter(engine, &mut client, 10, |_, _, t| {
+            t.said("Looks like there's a guard in the room ahead.")
+        });
+        let (nid, ..) = npc(engine, &client, &["kayle"]).expect("Kayle");
+        engine.remove_npc(nid);
+        let (x, z) = local(engine, &client, 37, 27);
+        engine.harness_telejump(client.pid, x, 1, z);
+        let t = play(engine, &mut client, &[], 5, |e, c, t| {
+            stage(e, c) == 12 && t.said("I'll follow you")
+        });
+        says(&t, &["Ah..."]);
+        assert_eq!(stage(engine, &client), 12);
+        no_script_errors(engine, "no Kayle");
+    });
+}
+
 /// Two squares out of the front chamber Kayle shoots Xenia for 1 (2011 wiki, The Blood Pact,
 /// rev 557205; Kayle, rev 539455); G @127.4-132: the fade, then the player beside her in the
 /// front chamber and "Ah...".
@@ -1145,6 +1167,45 @@ fn kayle_swings(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -
     swings
 }
 
+/// Kayle attacks the player who enters his hall, and only there (2011 wiki, Kayle, "aggressive =
+/// Yes"; he attacks on entering the next chamber). The hall's first row is local z27: the wall is
+/// on z26 and the doorway at 37,26 (cache 786, l60_86/m60_86). G (mnW-_66CABo, 2011-05-20)
+/// @141.5 and P (boTundvanB4, 2011-03-09) @505.8 have him arm as the player comes through it.
+#[test]
+fn kayle_attacks_from_the_hall() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "bp_kayle_hunts", 12);
+        // Auto retaliate off (%option_nodef, varp 172): else a hit walks the player back in to him.
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(172, VarValue::Int(1));
+        enter(engine, &mut client, 3, |e, c, _| source(e, c).is_some());
+        assert!(in_square(source(engine, &client)));
+        for round in ["first", "again"] {
+            let (x, z) = local(engine, &client, 37, 26);
+            engine.harness_telejump(client.pid, x, 1, z);
+            settle(engine, &mut client, 8);
+            assert_eq!(
+                kayle_swings(engine, &mut client, 12),
+                0,
+                "{round}: in the doorway he does nothing"
+            );
+            engine.harness_telejump(client.pid, x, 1, z + 1);
+            assert!(
+                kayle_swings(engine, &mut client, 20) >= 2,
+                "{round}: one step on, he attacks"
+            );
+        }
+        let (kx, kz) = local(engine, &client, 37, 39);
+        let (_, x, _, z) = npc(engine, &client, &["kayle"]).expect("Kayle");
+        assert_eq!((x, z), (kx, kz), "he holds his place");
+        no_script_errors(engine, "Kayle hunts");
+    });
+}
+
 /// Kayle's throw: seq 14867 (his own block, 14863-14867), and spotanim 2834, the stone, from him to
 /// the player (cache 786; seen in flight on LZPtFiPXWLk, 2011-07-02, 112.4-112.7 s). Nothing plays
 /// at the launch (113.7-114.1 s) or on the hit (112.8-113.4 s). At five tiles the stone leaves at
@@ -1269,6 +1330,42 @@ fn the_winch_is_refused_right_after_the_fight() {
         );
         assert_eq!(stage(engine, &client), 30);
         no_script_errors(engine, "winch refused");
+    });
+}
+
+/// G (mnW-_66CABo, 2011-05-20) @317: "Your health is low!" as a hit takes the player below 40 of
+/// 100 life points, once; hits above that line bring nothing.
+#[test]
+fn a_cultist_s_hit_warns_of_low_health_once() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let low = "Your health is low! Run away from your attacker and speak to Xenia.";
+        let (mut client, nid) = across_from_caitlin(engine, "bp_low");
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Magic as usize] = 99;
+        let lp = id(engine, "varp", "varplayer_1240");
+        let warned = |e: &mut Engine, c: &mut HarnessClient, from: i32| {
+            // Life points are bits 1 to 15 of the varp.
+            // To the first hit, and held there until it lands: life points come back too.
+            let mut said = 0;
+            for _ in 0..60 {
+                let old = varp(e, c, "varplayer_1240");
+                e.harness_player_mut(c.pid)
+                    .unwrap()
+                    .vars
+                    .set(lp.g2(), VarValue::Int((old & !0xFFFE) | from << 1));
+                let t = watch(e, c, 1);
+                said += t.messages.iter().filter(|m| *m == low).count();
+                if ((varp(e, c, "varplayer_1240") >> 1) & 0x7FFF) < from {
+                    return said;
+                }
+            }
+            panic!("{from}: Caitlin hit nothing");
+        };
+        assert_eq!(warned(engine, &mut client, 90), 0);
+        assert_eq!(warned(engine, &mut client, 41), 1);
+        assert_eq!(warned(engine, &mut client, 40), 0);
+        assert_eq!(warned(engine, &mut client, 30), 0);
+        no_script_errors(engine, "low health");
     });
 }
 

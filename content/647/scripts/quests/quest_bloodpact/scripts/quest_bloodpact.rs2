@@ -310,7 +310,9 @@ if (npc_find(coord, xenia_9636, 15, 0) = true) {
             $duration = ~npc_projectile($kayle, npc_uid, $stone, 40, 36, 35, 15, 5, 11, 5);
         }
     }
-    p_delay(calc($duration / 30 - 1));
+    if ($duration >= 30) {
+        p_delay(calc($duration / 30 - 1));
+    }
     if (npc_finduid($xenia) = true) {
         npc_damage(^hitmark_ranged, 1);
     }
