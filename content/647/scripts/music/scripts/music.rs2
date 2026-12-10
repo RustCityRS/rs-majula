@@ -171,10 +171,17 @@ if_settext(music_v3:now_playing_text, db_getfield($song, music:name, 0));
 // square, 29_80, plays Head to Head, the Evil Twin's (enum 1349; Head to
 // Head, revid 536759). The cafe is its walls, x 49-62 z 1-14 of 29_80 (the
 // map's ame_update_sandwich walls). musicregion.dbrow is client data, so the
-// room is here.
+// room is here, and so is the copy of it her event makes.
 [proc,music_region_song](coord $coord)(dbrow)
 if (inzone(0_29_80_49_1, 0_29_80_62_14, $coord) = true) {
     return(music_Snack_Attack);
+}
+if (%sandwich_lady_cafe_coord ! null) {
+    if (inzone(movecoord(%sandwich_lady_cafe_coord, 1, 0, 1), movecoord(%sandwich_lady_cafe_coord, 14, 0, 14), $coord) = true) {
+        if (~sandwich_lady_cafe_at($coord) = true) {
+            return(music_Snack_Attack);
+        }
+    }
 }
 def_int $map_x = calc(coordx($coord) / 64 * 64);
 def_int $map_z = calc(coordz($coord) / 64 * 64);
