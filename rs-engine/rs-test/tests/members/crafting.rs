@@ -288,8 +288,9 @@ fn soft_clay_on_a_potter_s_wheel_shapes_a_pot() {
                 .is_interface_open(905),
             "2011's make-X asks which; the game said {said:?}"
         );
-        // The second item: urns come first.
-        client.resume_pausebutton(com("skillmulti2010:b"), NONE as u16);
+        // At 647 the second item: urns come first.
+        let choice = if cfg!(before_742) { "b" } else { "a" };
+        client.resume_pausebutton(com(&format!("skillmulti2010:{choice}")), NONE as u16);
         let said = ticks(engine, &mut client, 8);
         let player = engine.harness_player(client.pid).unwrap();
         let backpack = player.invs.get(&inv).unwrap();
