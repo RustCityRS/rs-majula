@@ -56,8 +56,7 @@ if ($step > 17) {
     // go to "the centre of Lumbridge Castle, the same destination as Lumbridge Home Teleport".
     // Void's, unconfirmed: its lumbridge_teleport area, 3221-3222 x 3217-3220, lies inside.
     ~p_telejump_safe(map_findsquare(0_50_50_21_18, 0, 2, ^map_findsquare_lineofwalk));
-    %varplayerbit_8532 = 1;
-    ~task_complete(372);
+    ~task_lumbridge_beginner(372);
     return;
 }
 if ($step > 1) {

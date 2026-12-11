@@ -111,6 +111,10 @@ if (%varplayerbit_8601 > 1) {
 }
 %varclient_1425 = $index;
 ~task_refresh;
+// On Your Way ("Complete ten Tasks.").
+if (%varplayerbit_8601 >= 10) {
+    ~task_lumbridge_beginner(368);
+}
 
 // Task 425 "How To Train and Level" (struct 1758: "Reach level 2 in Mining.", its var varbit 9018 in
 // the client's task_get_progress): done at Mining 2, its popup once the level's boxes are closed

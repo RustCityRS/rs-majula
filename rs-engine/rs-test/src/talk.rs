@@ -69,6 +69,13 @@ impl Conversation {
     }
 }
 
+/// Whether `message` is a Task's completion line (content's `task_done.rs2`), which follows
+/// whatever the player did: tests of that other thing leave it out.
+pub fn is_task_line(message: &str) -> bool {
+    message.starts_with("You have completed the Task")
+        || message.starts_with("You have now completed")
+}
+
 /// Talk-to on npc `nid` (OPNPC1).
 pub fn talk_to(client: &mut HarnessClient, nid: u16) {
     client.op_npc(1, nid);

@@ -160,7 +160,8 @@ fn make_all_smiths_each_dagger_at_the_anvil_s_pace() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = make_daggers(engine, "anvilpace", 4, None);
-        let (came, said) = daggers_by_cycle(engine, &mut client, 30);
+        let (came, mut said) = daggers_by_cycle(engine, &mut client, 30);
+        said.retain(|m| !rs_test::talk::is_task_line(m));
         assert_eq!(
             came,
             (0..4).map(|i| FIRST + i * EVERY).collect::<Vec<_>>(),
