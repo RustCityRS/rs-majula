@@ -34,6 +34,7 @@ mod idle_energy;
 mod blood_pact;
 #[path = "../members/random_events.rs"]
 mod random_events;
+
 #[cfg(all(since_647, before_742))]
 #[path = "../members/christmas_2010.rs"]
 mod christmas_2010;

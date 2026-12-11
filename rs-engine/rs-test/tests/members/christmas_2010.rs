@@ -455,6 +455,12 @@ fn room3() {
         let mut slide = |engine: &mut Engine, presses: &[(u16, &str)]| {
             let p = click(engine, &mut client, "xmas10_seal_start", start, 6);
             assert!(open(engine, &client, "xmas10_steering"));
+            assert!(transmogrified(engine, &client));
+            assert_eq!(
+                stance(engine, &client),
+                Some(1933),
+                "a seal moves as the seals do"
+            );
             let lines = said(&p);
             steer(engine, &mut client, "xmas10_steering", presses, 70, |t| {
                 t.1 - 5760
@@ -473,6 +479,7 @@ fn room3() {
         ];
         let (end, _) = slide(engine, &on);
         assert_eq!(end, ROOM4);
+        assert_eq!(stance(engine, &client), Some(1426), "back on two feet");
         assert_eq!(bit(engine, &client, EMOTE), 1);
         assert!(!open(engine, &client, "xmas10_steering"));
         assert_eq!(errors(), before);
@@ -787,6 +794,12 @@ fn scoring_leaves_with_the_player() {
         assert!(!open(engine, &client, "xmas10_seal_scoring"));
         assert!(!server::closes(&p).is_empty());
     });
+}
+
+/// The base animation set the player's appearance sends.
+fn stance(engine: &Engine, client: &HarnessClient) -> Option<u16> {
+    let player = engine.harness_player(client.pid).unwrap();
+    player.info.readyanim.map(|bas| bas.g2())
 }
 
 fn transmogrified(engine: &Engine, client: &HarnessClient) -> bool {
