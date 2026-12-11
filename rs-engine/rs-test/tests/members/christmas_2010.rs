@@ -297,6 +297,9 @@ fn cupboards() {
 fn fremenniks() {
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         engine.harness_reset();
+        // Varrock's two come from Lumbridge's script, on the first tick.
+        engine.cycle();
+        engine.cycle();
         for name in ["xmas10_fremennik_man", "xmas10_fremennik_woman"] {
             let id = ty(engine, "npc", name);
             let n = engine.npc_list.npcs.iter().flatten();

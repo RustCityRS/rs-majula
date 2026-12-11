@@ -10,7 +10,13 @@
 %npc_start_coord = npc_coord;
 npc_settimer(20);
 switch_int (~xmas10_portal_near(npc_coord)) {
-    case 1 : loc_add(0_50_50_19_14, xmas10_portal, 3, centrepiece_straight, 0);
+    case 1 :
+        loc_add(0_50_50_19_14, xmas10_portal, 3, centrepiece_straight, 0);
+        // Daemonheim's and Varrock's npcs: their squares' npc files (n53_57, n50_53) are in the
+        // client's cache, so nothing may be added to them.
+        npc_add(0_53_57_53_51, xmas10_thorvar, 100000000);
+        npc_add(0_50_53_9_41, xmas10_fremennik_man, 100000000);
+        npc_add(0_50_53_9_44, xmas10_fremennik_woman, 100000000);
     case 2 : loc_add(0_46_52_19_59, xmas10_portal, 3, centrepiece_straight, 0);
     case 3 : loc_add(0_48_50_3_52, xmas10_portal, 3, centrepiece_straight, 0);
     // In place of a map loc: 0 would put the stall back at once.
