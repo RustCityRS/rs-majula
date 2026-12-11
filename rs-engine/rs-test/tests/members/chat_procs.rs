@@ -261,6 +261,32 @@ fn five_options_under_the_caller_s_header() {
     });
 }
 
+/// A choice leaves its options as the only buttons the script waits for. A box the script opens
+/// after a delay has buttons of its own.
+#[test]
+#[cfg(all(since_647, before_742))]
+fn a_box_after_a_choice_and_a_delay_goes_on() {
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = developer(engine, "choicebox", HOME.0);
+
+        cheat(&mut client, "~chat_choice_then_box");
+        ticks(engine, &mut client, 2);
+        assert!(is_open(engine, &client, 228), "multi2");
+        resume(&mut client, com("multi2:multi2b"));
+        ticks(engine, &mut client, 4);
+        assert!(is_open(engine, &client, 519), "objbox");
+
+        resume(&mut client, com_id(519, 2));
+        let packets = ticks(engine, &mut client, 2);
+        assert!(
+            messages(&packets).contains(&"chat_choice_then_box done".to_string()),
+            "{:?}",
+            messages(&packets)
+        );
+    });
+}
+
 #[test]
 fn obj_boxes_page_their_text_in_2011_s_one_text_component() {
     runner::on_loaded_engine(|engine| {

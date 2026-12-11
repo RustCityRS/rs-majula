@@ -881,6 +881,11 @@ impl Player {
         self.modal_chat = Some(com);
         self.refresh_modal = true;
         self.clear_suspended_script();
+        // A box opens with no buttons of its own yet: a last one's would refuse this one's click.
+        #[cfg(since_530)]
+        {
+            self.resume_buttons = None;
+        }
         needs_close
     }
 
@@ -911,6 +916,11 @@ impl Player {
         self.modal_side = Some(side);
         self.refresh_modal = true;
         self.clear_suspended_script();
+        // A box opens with no buttons of its own yet: a last one's would refuse this one's click.
+        #[cfg(since_530)]
+        {
+            self.resume_buttons = None;
+        }
         needs_close
     }
 
@@ -943,6 +953,11 @@ impl Player {
         self.modal_main = Some(com);
         self.refresh_modal = true;
         self.clear_suspended_script();
+        // A box opens with no buttons of its own yet: a last one's would refuse this one's click.
+        #[cfg(since_530)]
+        {
+            self.resume_buttons = None;
+        }
         needs_close
     }
 
@@ -963,6 +978,11 @@ impl Player {
         self.modal_side = Some(com);
         self.refresh_modal = true;
         self.clear_suspended_script();
+        // A box opens with no buttons of its own yet: a last one's would refuse this one's click.
+        #[cfg(since_530)]
+        {
+            self.resume_buttons = None;
+        }
     }
 
     /// Records a tutorial interface as the active tutorial modal.
