@@ -2,8 +2,7 @@
 // area_lumbridge/scripts/father_aereck.rs2), on the reworked Restless Ghost.
 // The flow and lines are void-634's (FatherAereck.kt); 289's lines, where
 // they are the same, are noted. void-634's gravestone shop is on at the end of
-// the quest (gravestone/scripts/gravestone_shop.rs2); its ring blessing is not 289's
-// and waits for its port.
+// the quest (gravestone/scripts/gravestone_shop.rs2); the ring blessing is below.
 
 [opnpc1,father_aereck]
 switch_int (%prieststart) {
@@ -115,20 +114,46 @@ if (inv_total(inv, ghostskull) > 0) {
     ~chatnpc("<p,neutral>Don't worry, I'm sure you'll find it again.");
 }
 
+// 2011-03-23 recording (https://www.youtube.com/watch?v=_q9FB4kCloM, 429-436s): the greeting, the menu and the ring.
 [label,father_aereck_completed]
-~chatnpc("<p,happy>Thank you for getting rid of that awful ghost for me! May Saradomin always smile upon you!");
-// The gravestone option and its lines are void-634's (FatherAereck.kt); the fund is the
-// wiki's (Father Aereck, revid 531937: "All of the proceeds from purchasing gravestones goes
-// to Varrockian Guards' Widows & Orphans Fund"). Its place in the list is void's.
-switch_int (~p_choice4("Can you change my gravestone now?", 4, "I'm looking for a new quest.", 1, "Who's Saradomin?", 2, "Nice place you've got here.", 3)) {
-    case 1 :
-        ~chatplayer("<p,happy>I'm looking for a new quest.");
-        ~chatnpc("<p,happy>Sorry, I only had the one quest.");
+~chatnpc("<p,happy>Welcome back to the church of holy Saradomin, my friend! What can I do for you today?");
+def_int $choice;
+if (inv_total(inv, clay_ring) > 0) {
+    $choice = ~p_choice4_header("Can you change my gravestone now?", 1, "Who's Saradomin?", 2, "Nice place you've got here.", 3, "Can you bless my ring?", 4, "What would you like to say?");
+} else {
+    $choice = ~p_choice3_header("Can you change my gravestone now?", 1, "Who's Saradomin?", 2, "Nice place you've got here.", 3, "What would you like to say?");
+}
+switch_int ($choice) {
+    case 1 : @father_aereck_gravestones;
     case 2 : @father_aereck_whos_saradomin;
     case 3 : @father_aereck_nice_place;
-    case 4 : @father_aereck_gravestones;
+    case 4 :
+        ~chatplayer("<p,quiz>Can you bless my ring?");
+        @father_aereck_bless_ring;
 }
 
+// The 2011 wiki (Clay ring, 2011-04-15): "right click on a clay ring in your inventory then right click on Father
+// Aereck to select the option 'Use clay ring -> Father Aereck'".
+[opnpcu,father_aereck]
+if (last_useitem = clay_ring) {
+    ~chatplayer("<p,quiz>Can you bless my ring?");
+    @father_aereck_bless_ring;
+}
+~displaymessage(^dm_default);
+
+[label,father_aereck_bless_ring]
+~chatnpc("<p,happy>Ah, you wish to show your devotion to Saradomin by dedicating a ring to him? Very well, it would be my pleasure to assist.");
+if (inv_total(inv, clay_ring) = 0) {
+    return;
+}
+inv_del(inv, clay_ring, 1);
+inv_add(inv, ring_of_prayer, 1);
+~task_lumbridge_complete(100);
+~mesbox("Father Aereck inscribes the symbol of Saradomin on your ring's signet face, and offers a brief benediction over it.");
+
+// The option's lines are void-634's (FatherAereck.kt); the fund is the wiki's (Father Aereck,
+// 2011-05-13: "All of the proceeds from purchasing gravestones goes to Varrockian Guards'
+// Widows & Orphans Fund").
 [label,father_aereck_gravestones]
 ~chatplayer("<p,quiz>Can you change my gravestone now?");
 ~chatnpc("<p,happy>Certainly! All proceeds will be donated to the Varrockian Guards' Widows & Orphans Fund.");
