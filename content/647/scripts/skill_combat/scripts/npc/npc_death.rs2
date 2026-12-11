@@ -27,6 +27,10 @@ switch_npc(npc_type) {
         if (npc_findhero = ^true) {
             ~task_lumbridge_zombie_killed(npc_coord);
         }
+    case giantrat, giant_rat_8828, giant_rat_8829, giant_rat_12348 :
+        if (npc_findhero = ^true) {
+            ~task_lumbridge_rat_killed(npc_coord);
+        }
     case cow_12362, cow_12363, cow_calf_12364, cow_12365, cow_calf_12366 :
         if (inzone(0_50_50_39_54, 0_51_51_3_36, npc_coord) = true & npc_findhero = ^true) {
             ~information_signs_new_day;
