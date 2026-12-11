@@ -8,7 +8,8 @@
 [ai_spawn,xmas10_fremennik_man]
 %npc_combat_xp_multiplier = npc_param(combat_xp_multiplier);
 %npc_start_coord = npc_coord;
-npc_settimer(20);
+// He shouts 5 ticks after her (Y9shPWZbF2M @164-230 s).
+npc_settimer(25);
 switch_int (~xmas10_portal_near(npc_coord)) {
     case 1 :
         loc_add(0_50_50_19_14, xmas10_portal, 3, centrepiece_straight, 0);
@@ -28,16 +29,22 @@ switch_int (~xmas10_portal_near(npc_coord)) {
 %npc_start_coord = npc_coord;
 npc_settimer(20);
 
-// The four shouts: runescape.wiki, rev 3642940.
-[ai_timer,xmas10_fremennik_man] ~xmas10_fremennik_shout;
+// The shouts: runescape.wiki, rev 3642940, and Y9shPWZbF2M @164-230 s, where each of the two
+// shouts every 20 ticks.
+[ai_timer,xmas10_fremennik_man]
+npc_settimer(20);
+~xmas10_fremennik_shout;
+
 [ai_timer,xmas10_fremennik_woman] ~xmas10_fremennik_shout;
 
 [proc,xmas10_fremennik_shout]
-switch_int (random(4)) {
+switch_int (random(6)) {
     case 0 : npc_say("Come, prove your strength at the Heimland Games!");
     case 1 : npc_say("The perfect time of year for battle!");
     case 2 : npc_say("Experience battle and glory at the Heimland Games!");
     case 3 : npc_say("Enter the portal for the Heimland Games!");
+    case 4 : npc_say("Craving excitement? Find adventure at the Heimland Games!");
+    case 5 : npc_say("Warm up at the Heimland Games!");
 }
 
 // 1 Lumbridge, 2 Falador, 3 Draynor, 4 Varrock, 0 none of them.
