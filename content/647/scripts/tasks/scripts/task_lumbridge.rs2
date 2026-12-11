@@ -18,6 +18,14 @@
 // add chocolate); 2011-08-27 agrees and adds that the cake itself, uncooked cake included, must be
 // made in the kitchen; 2010-11-27 says the chocolate must be used on the cake in the kitchen. The
 // mix and the bake set two bits of task_lumbridge_tracking; the chocolate step completes it.
+// Tasks 75, 78 and 92 to 96: the wiki page's revid 4281349 (2011-05-15, the day before this revision), the Wayback
+// capture of 2010-11-27 before it and revid 4439389 (2011-06-23) after. 75 "Enter the courtyard of Draynor Mansion"
+// and 78 "Visit Fred the Farmer's chicken and sheep farm" by the cache's own steps: "Walk through the gates to enter
+// the courtyard" and "When you reach the farm building, open the gate and enter through the door" (2010-11: "go into
+// Fred's hut"). 92 "Search the shed in Lumbridge Swamp. Members should not equip the Lunar staff or Dramen staff": walking
+// in is the search (nothing in the shed has an op); June's "even if you DO go to Zanaris" is later. 93 "Kill a giant
+// rat", 94 "Cut down a dead tree", 95 "Light a campfire using standard logs", 96 "Cook some rat meat on a campfire ...
+// completed even if the meat is burnt", each in Lumbridge Swamp. 77 (Draynor's market) is not wired: no source draws it.
 // Tasks 110 and 357: all three copies say the willow fire is on the gatehouse "at the front, not
 // behind the castle" (2010-11-27) and the yew fire on the top-most floor of the east gatehouse
 // (2010-11-27; 2011-08-27 "beside the Lumbridge wall gates ... climb to the very top"). The wiki's
@@ -367,9 +375,13 @@ if (npc_type = 0_50_49_saltfish & $fish = raw_shrimp) {
     ~task_lumbridge_complete(105);
 }
 
-// The logs a tree at <tree> has just given: Weeping Willow (willow logs from the willow east of
-// Lumbridge Castle, by the Doomsayer, cache loc 2372 at 3234,3230). Called by woodcut's get_logs.
-[proc,task_lumbridge_chopped](namedobj $logs, coord $tree)
+// The logs a tree <type> at <tree> has just given: Weeping Willow (willow logs from the willow east
+// of Lumbridge Castle, by the Doomsayer, cache loc 2372 at 3234,3230) and It Was Dead Already! (a dead
+// tree in Lumbridge Swamp: cache 786 places this loc nowhere else). Called by woodcut's get_logs.
+[proc,task_lumbridge_chopped](namedobj $logs, loc $type, coord $tree)
+if ($type = swamp_lumb_deadtree_small) {
+    ~task_lumbridge_complete(94);
+}
 if ($logs = willow_logs & inzone(^lumbridge_willow_lower_bound, ^lumbridge_willow_upper_bound, $tree) = true) {
     ~task_lumbridge_complete(106);
 }
@@ -432,9 +444,13 @@ if ($food = lobster) {
     %task_lumbridge_tracking = setbit(%task_lumbridge_tracking, ^task_lumbridge_cake_baked);
 }
 
-// A fire the player has just lit: Willow the Wisp of Smoke (a willow log fire) and Are Yew As Fired Up As I
+// A fire the player has just lit: Camping Trip (a normal log fire in Lumbridge Swamp), Willow the Wisp of Smoke (a willow log fire) and Are Yew As Fired Up As I
 // Am? (a yew log fire), both on top of the front (east) gatehouse. Called by firemaking_success.
 [proc,task_lumbridge_burnt](coord $fire_coord, namedobj $log)
+if ($log = logs & inzone(^lumbridge_swamp_lower_bound, ^lumbridge_swamp_upper_bound, $fire_coord) = true) {
+    ~task_lumbridge_complete(95);
+    return;
+}
 if (inzone(^lumbridge_gatehouse_top_lower_bound, ^lumbridge_gatehouse_top_upper_bound, $fire_coord) = false) {
     return;
 }
@@ -453,6 +469,55 @@ if (inzone(^draynor_sewers_zombie_lower_bound, ^draynor_sewers_zombie_upper_boun
 
 [queue,task_lumbridge_zombie_kill]
 ~task_lumbridge_complete(85);
+
+// A giant rat killed by the active player in Lumbridge Swamp: You Doity Rat. Called by npc_death, as the
+// zombies' is.
+[proc,task_lumbridge_rat_killed](coord $npc_coord)
+if (inzone(^lumbridge_swamp_lower_bound, ^lumbridge_swamp_upper_bound, $npc_coord) = true) {
+    queue(task_lumbridge_rat_kill, 0, 0);
+}
+
+[queue,task_lumbridge_rat_kill]
+~task_lumbridge_complete(93);
+
+// Raw rat meat the player has just cooked, nicely or not, on the fire or range at <source_coord>: Ratatouille
+// ("on a campfire in Lumbridge Swamp"). Called by cook_items.
+[proc,task_lumbridge_rat_cooked](obj $uncooked_item, loc $source, coord $source_coord)
+if ($uncooked_item = raw_rat_meat & lc_category($source) = cooking_fire & inzone(^lumbridge_swamp_lower_bound, ^lumbridge_swamp_upper_bound, $source_coord) = true) {
+    ~task_lumbridge_complete(96);
+}
+
+// Wait, That's Not a Sheep (inside Fred the Farmer's house) and In the Countyard (inside Draynor Mansion's
+// fence): places the player only has to enter. A zone can't tell the inside from the outside, so the zones
+// each way in lies in start a timer that looks every tick until the player leaves them or is in.
+[zone,0_49_51_48_8] ~task_lumbridge_watch;
+[zone,0_48_52_32_0] ~task_lumbridge_watch;
+[zone,0_48_52_40_0] ~task_lumbridge_watch;
+
+[proc,task_lumbridge_watch]
+if (inzone(^freds_house_zone_lower_bound, ^freds_house_zone_upper_bound, coord) = true) {
+    if (%task_lumbridge_wait_thats_not_a_sheep = 1) {
+        return;
+    }
+} else if (%task_lumbridge_in_the_countyard = 1) {
+    return;
+}
+settimer(task_lumbridge_place, 1);
+
+[timer,task_lumbridge_place]
+if (inzone(^freds_house_lower_bound, ^freds_house_upper_bound, coord) = true) {
+    cleartimer(task_lumbridge_place);
+    ~task_lumbridge_complete(78);
+    return;
+}
+if (inzone(^draynor_manor_courtyard_lower_bound, ^draynor_manor_courtyard_upper_bound, coord) = true) {
+    cleartimer(task_lumbridge_place);
+    ~task_lumbridge_complete(75);
+    return;
+}
+if (inzone(^freds_house_zone_lower_bound, ^freds_house_zone_upper_bound, coord) = false & inzone(^draynor_manor_gate_lower_bound, ^draynor_manor_gate_upper_bound, coord) = false) {
+    cleartimer(task_lumbridge_place);
+}
 
 // Have your Cake and Eat It, "from scratch in Lumbridge Castle's kitchen": the uncooked cake is mixed there
 // (called by make_uncooked_cake), the cake baked there (task_lumbridge_cooked), and the chocolate added there

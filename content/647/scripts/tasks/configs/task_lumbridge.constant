@@ -97,3 +97,23 @@
 ^task_lumbridge_strength_wool = 5
 ^task_lumbridge_strength_ball_of_wool = 6
 ^task_lumbridge_strength_strung_amulet = 7
+// You Doity Rat, Camping Trip and Ratatouille: Lumbridge Swamp. No source draws its edge, so the box is derived
+// from cache 786's maps: north to the graveyard's drystone wall (z 3198), west to Father Urhney's hut (3147,3174),
+// which the wiki places in the swamp, and the trees past it, east past the easternmost giant rat (3237), south to
+// the map square's edge. Its giant rats are all the surface ones of n49_49 and n50_49. World x 3136-3243, z 3136-3197.
+^lumbridge_swamp_lower_bound = 0_49_49_0_0
+^lumbridge_swamp_upper_bound = 0_50_49_43_61
+// Wait, That's Not a Sheep: Fred the Farmer's house. Tiles from cache 786 map l49_51.jm2: walls at x=47 and x=57
+// (z 5-12) and z=5 and z=12 (x 47-57); the one door in (53,12). The floor inside is x 48-56, z 6-11 (world
+// 3184-3192, 3270-3275), of which this box is the part in the door's own zone, the first a player comes to.
+^freds_house_lower_bound = 0_49_51_48_8
+^freds_house_upper_bound = 0_49_51_55_11
+^freds_house_zone_lower_bound = 0_49_51_48_8
+^freds_house_zone_upper_bound = 0_49_51_55_15
+// In the Countyard: Draynor Mansion's fence. Tiles from cache 786 map l48_52.jm2: its south side runs along the
+// north edge of z=2 (x 34-41), broken only between fai_draynor_fence_end_mirror (36,2) and fai_draynor_fence_end
+// (39,2): the open gateway, by Veronica. The courtyard box is inside it, in the gateway's two zones.
+^draynor_manor_courtyard_lower_bound = 0_48_52_34_3
+^draynor_manor_courtyard_upper_bound = 0_48_52_47_7
+^draynor_manor_gate_lower_bound = 0_48_52_32_0
+^draynor_manor_gate_upper_bound = 0_48_52_47_7

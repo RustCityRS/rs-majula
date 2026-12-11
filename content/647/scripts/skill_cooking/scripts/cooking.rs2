@@ -173,6 +173,7 @@ def_namedobj $burnt_item = db_getfield($data,cooking_generic:burnt,0);
 def_namedobj $additional_item = db_getfield($data,cooking_generic:additional,0);
 def_int $experience = db_getfield($data,cooking_generic:experience,0);
 ~cook_item($passes_roll, $anim, $cookmessage, $succesmessage, $burnmessage, $uncooked_item, $cooked_item, $burnt_item, $additional_item, $experience);
+~task_lumbridge_rat_cooked($uncooked_item, $source, $source_coord);
 if ($count > 1 & inv_total(inv, $uncooked_item) > 0) {
     p_delay(1);
     if (loc_find($source_coord, $source) = true) {

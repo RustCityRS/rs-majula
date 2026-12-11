@@ -137,6 +137,9 @@ if ($entering = true) {
         if (%zanaris = ^zanaris_staff_made) {
             queue(zanaris_quest_complete, 0, 0);
         }
+    } else {
+        // Nowt Tool Look At: into the shed itself.
+        ~task_lumbridge_complete(92);
     }
 }
 
