@@ -498,18 +498,23 @@ fn the_shed_takes_a_staff_wielder_to_zanaris_and_completes_the_quest() {
         // ZANARIS is the centre of the northern fairy ring (cache 786 loc fairy_mushroom_ring, an
         // active ground decoration, so blocked to walking): R 415s shows the player standing in
         // it, the Chicken Shrine to the north-east.
-        // From outside the shed, east of its door.
-        let mut client = login(engine, "lost_city_f", 5, (SHED_DOOR.0 + 1, 0, SHED_DOOR.1));
+        // From outside the shed: the door is on the east edge of its own tile, the floor past it.
+        let mut client = login(engine, "lost_city_f", 5, (SHED_DOOR.0, 0, SHED_DOOR.1));
         let door = ty(engine, "loc", "zanarisdoor");
 
         // Without the staff, the door only opens.
         client.op_loc(1, SHED_DOOR.0, SHED_DOOR.1, door);
         ticks(engine, &mut client, 8);
-        assert!(at(engine, &client).1 < 4000, "no staff, no Zanaris");
+        let inside = (SHED_DOOR.0 + 1, SHED_DOOR.1);
+        assert_eq!(at(engine, &client), inside, "no staff, only the shed");
 
-        engine.harness_telejump(client.pid, SHED_DOOR.0 + 1, 0, SHED_DOOR.1);
-        ticks(engine, &mut client, 3);
+        // Nor does the staff take a player who is walking out.
         give(engine, &client, "worn", 3, "dramen_staff");
+        client.op_loc(1, SHED_DOOR.0, SHED_DOOR.1, door);
+        ticks(engine, &mut client, 12);
+        assert_eq!(at(engine, &client), SHED_DOOR, "out of the shed");
+
+        ticks(engine, &mut client, 3);
         client.op_loc(1, SHED_DOOR.0, SHED_DOOR.1, door);
         let t = converse(engine, &mut client, &[], 30);
         assert!(
