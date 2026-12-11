@@ -3,6 +3,8 @@
 // Varrock's takes the place of the market stall by the staff shop: it is drawn there on the 2010
 // guide's map (kbase/guides/holiday/christmas_10/varrock.jpg), and a recording has no stall there.
 // Our cache's maps have no cupboards, so the Fremenniks beside each one put it up.
+// The holiday event icon beside each is in that cache too (loc 20132); its maps of Varrock can't be
+// read, so Varrock's icon stands a tile east of the cupboard, like Falador's and Draynor's.
 // "Near to each portal there will be two Fremenniks" (runescape.wiki, rev 3642940).
 
 [ai_spawn,xmas10_fremennik_man]
@@ -13,15 +15,22 @@ npc_settimer(25);
 switch_int (~xmas10_portal_near(npc_coord)) {
     case 1 :
         loc_add(0_50_50_19_14, xmas10_portal, 3, centrepiece_straight, 0);
+        loc_add(0_50_50_20_15, holiday_event_icon, 3, grounddecor, 0);
         // Daemonheim's and Varrock's npcs: their squares' npc files (n53_57, n50_53) are in the
         // client's cache, so nothing may be added to them.
         npc_add(0_53_57_53_51, xmas10_thorvar, 100000000);
         npc_add(0_50_53_9_41, xmas10_fremennik_man, 100000000);
         npc_add(0_50_53_9_44, xmas10_fremennik_woman, 100000000);
-    case 2 : loc_add(0_46_52_19_59, xmas10_portal, 3, centrepiece_straight, 0);
-    case 3 : loc_add(0_48_50_3_52, xmas10_portal, 3, centrepiece_straight, 0);
-    // In place of a map loc: 0 would put the stall back at once.
-    case 4 : loc_add(0_50_53_7_42, xmas10_portal, 3, centrepiece_straight, 100000000);
+    case 2 :
+        loc_add(0_46_52_19_59, xmas10_portal, 3, centrepiece_straight, 0);
+        loc_add(0_46_52_20_59, holiday_event_icon, 3, grounddecor, 0);
+    case 3 :
+        loc_add(0_48_50_3_52, xmas10_portal, 3, centrepiece_straight, 0);
+        loc_add(0_48_50_4_52, holiday_event_icon, 0, grounddecor, 0);
+    case 4 :
+        // In place of a map loc: 0 would put the stall back at once.
+        loc_add(0_50_53_7_42, xmas10_portal, 3, centrepiece_straight, 100000000);
+        loc_add(0_50_53_8_42, holiday_event_icon, 3, grounddecor, 100000000);
 }
 
 [ai_spawn,xmas10_fremennik_woman]
