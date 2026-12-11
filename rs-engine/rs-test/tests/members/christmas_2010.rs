@@ -325,7 +325,7 @@ fn icons() {
             (3208, 3434, 3),
         ] {
             let zone = engine.zones.zone(x, 0, z).unwrap();
-            let idx = zone.get_loc(x, z, TypeId::from(icon));
+            let idx = zone.get_loc(x, z, icon);
             let loc = &zone.locs[idx.unwrap_or_else(|| panic!("no icon at {x},{z}"))];
             assert_eq!(loc.angle() as u8, angle, "{x},{z}");
         }
