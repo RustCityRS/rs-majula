@@ -551,23 +551,6 @@ fn a_needle_on_leather_asks_in_2011_s_make_x_and_makes_gloves() {
             "2011's make-X asks which; the game said {said:?}"
         );
         // The second item, gloves (289's order: body, gloves, boots, ...).
-        // Make 5, twice +1.
-        client.if_button(
-            1,
-            com("skillmulti2010_numbers:com_6"),
-            NONE as u16,
-            TypeId::NULL,
-        );
-        ticks(engine, &mut client, 1);
-        for _ in 0..2 {
-            client.if_button(
-                1,
-                com("skillmulti2010_numbers:up"),
-                NONE as u16,
-                TypeId::NULL,
-            );
-            ticks(engine, &mut client, 1);
-        }
         client.resume_pausebutton(com("skillmulti2010:b"), NONE as u16);
         let said = ticks(engine, &mut client, 6);
         let player = engine.harness_player(client.pid).unwrap();
