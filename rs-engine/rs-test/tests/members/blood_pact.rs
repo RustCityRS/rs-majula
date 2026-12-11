@@ -1626,8 +1626,19 @@ fn reese_starts_the_fight() {
         let (swings, north) = reese_swings(engine, &mut client, 40);
         assert_eq!(swings, 0, "out of his reach");
         assert!(north <= 23, "he left the doorway: {north}");
-        let (_, x, _, z) = npc(engine, &client, &["reese_9624"]).unwrap();
-        assert_eq!((x, z), local(engine, &client, 25, 21), "back at his place");
+        // An npc with no target turns for home on one tick in eight, by chance.
+        let home = local(engine, &client, 25, 21);
+        let mut at = (0, 0);
+        for _ in 0..200 {
+            let (_, x, _, z) = npc(engine, &client, &["reese_9624"]).unwrap();
+            at = (x, z);
+            if at == home {
+                break;
+            }
+            client.send(ClientProt::NoTimeout, &[]);
+            watch(engine, &mut client, 1);
+        }
+        assert_eq!(at, home, "back at his place");
         // And back, unprovoked.
         to(engine, &mut client, 26, 24);
         let (swings, _) = reese_swings(engine, &mut client, 30);
