@@ -10,6 +10,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
+use rs_test::talk::task_done;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -27,18 +28,8 @@ const XP_99: i32 = 130_344_310;
 
 /// The only Task this game message list completes must be `task` (or none).
 fn assert_only(said: &[String], task: Option<&str>) {
-    let done: Vec<&String> = said
-        .iter()
-        .filter(|m| m.starts_with("You have completed the Task"))
-        .collect();
-    match task {
-        Some(task) => assert_eq!(
-            done,
-            [&format!("You have completed the Task '{task}'!")],
-            "{said:?}"
-        ),
-        None => assert!(done.is_empty(), "{said:?}"),
-    }
+    let done: Vec<&str> = said.iter().filter_map(|m| task_done(m)).collect();
+    assert_eq!(done, Vec::from_iter(task), "{said:?}");
 }
 
 /// task_progress_overall (varpbit 8601: varp 1958 bits 0-11).
@@ -512,11 +503,7 @@ fn leather_boots_and_gloves_complete_their_tasks() {
 
 /// The Tasks this game message list completes, in their names' order.
 fn assert_done(said: &[String], tasks: &[&str]) {
-    let mut done: Vec<&str> = said
-        .iter()
-        .filter_map(|m| m.strip_prefix("You have completed the Task '"))
-        .filter_map(|m| m.strip_suffix("'!"))
-        .collect();
+    let mut done: Vec<&str> = said.iter().filter_map(|m| task_done(m)).collect();
     done.sort_unstable();
     let mut tasks = tasks.to_vec();
     tasks.sort_unstable();
@@ -724,6 +711,10 @@ fn levels_complete_their_tasks() {
         let mut client = at_lumbridge(engine, "t6_lvl2", &[], &[]);
         let said = level_up(engine, &mut client, &[(ATTACK, LEVEL_11)]);
         assert_done(&said, &["On the Level"]);
+        assert!(
+            said.contains(&"Gaining a total of 10 levels has also completed a Task!".to_string()),
+            "{said:?}"
+        );
         let said = level_up(engine, &mut client, &[(ATTACK, LEVEL_26 - LEVEL_11)]);
         assert_done(&said, &["Quarter Centurion"]);
 
@@ -1001,7 +992,14 @@ fn the_tenth_task_completes_on_your_way() {
         let player = engine.harness_player_mut(client.pid).unwrap();
         player.vars.set(1958, VarValue::Int(9));
         let said = wear(engine, &mut client, 0, "leather_gloves");
-        assert_done(&said, &["Handy Dandy", "On Your Way"]);
+        assert_eq!(
+            said,
+            [
+                "You have completed ten Tasks in the Task System, which is a Task in itself!",
+                "You have completed the Task 'Handy Dandy'!",
+                "You have now completed 11 Tasks in total."
+            ]
+        );
         assert_eq!(overall(engine, &client), 11);
     });
 }

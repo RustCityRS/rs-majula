@@ -133,3 +133,6 @@ switch_int (~p_choice4("Can you change my gravestone now?", 4, "I'm looking for 
 ~chatplayer("<p,quiz>Can you change my gravestone now?");
 ~chatnpc("<p,happy>Certainly! All proceeds will be donated to the Varrockian Guards' Widows & Orphans Fund.");
 ~gravestone_shop_open;
+// Task 61, "A Grave Consideration": "Look through Father Aereck's selection of gravestones." (cache 786's
+// struct for it; the wiki's Lumbridge and Draynor Tasks of May 2011 has the same words).
+~task_lumbridge_complete(61);

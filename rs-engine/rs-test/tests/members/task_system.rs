@@ -236,7 +236,7 @@ fn five_plantation_bananas_complete_five_a_day() {
         assert!(
             messages
                 .iter()
-                .any(|m| m == "You have completed the Task 'Five a Day'!"),
+                .any(|m| m == "You have completed the Task 'Five a Day' in the Easy Karamja set!"),
             "the task's message: {messages:?}"
         );
         assert_eq!(overall(engine, &client), 1, "one task in total");

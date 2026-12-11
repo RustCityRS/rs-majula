@@ -13,8 +13,8 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
-use rs_test::world;
 use rs_test::talk::{converse, talk_to};
+use rs_test::world;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -66,8 +66,7 @@ fn xp_for(level: u16) -> i32 {
 }
 
 fn completed(messages: &[String], task: &str) -> bool {
-    let line = format!("You have completed the Task '{task}'!");
-    messages.contains(&line)
+    rs_test::talk::completed(messages, task)
 }
 
 /// The spawned npc `name` nearest the origin of the list: its nid, level and a walkable tile beside
@@ -459,11 +458,22 @@ fn at_loc(
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let ids: Vec<(TypeId, u16)> = items.iter().map(|&(n, c)| (obj_id(engine, n), c)).collect();
     let mut client = login(engine, name, 3222, 3218);
-    let (sx, sz) = [(0, -1), (-1, 0), (0, 1), (1, 0), (-1, -1), (1, 1), (0, -2), (-2, 0), (0, 2), (2, 0)]
-        .into_iter()
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
-        .expect("a walkable tile beside the loc");
+    let (sx, sz) = [
+        (0, -1),
+        (-1, 0),
+        (0, 1),
+        (1, 0),
+        (-1, -1),
+        (1, 1),
+        (0, -2),
+        (-2, 0),
+        (0, 2),
+        (2, 0),
+    ]
+    .into_iter()
+    .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+    .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
+    .expect("a walkable tile beside the loc");
     engine.harness_telejump(client.pid, sx, level, sz);
     let player = engine.harness_player_mut(client.pid).unwrap();
     let backpack = player.invs.get_mut(&inv).unwrap();
@@ -516,7 +526,10 @@ fn smelting_steel_and_silver_at_lumbridge_completes_their_tasks() {
             "skillmulti2010:d",
         );
         assert!(completed(&said, "Belter of a Smelter"), "{said:?}");
-        assert!(!completed(&said, "One Day, You Shall Be a Fork"), "{said:?}");
+        assert!(
+            !completed(&said, "One Day, You Shall Be a Fork"),
+            "{said:?}"
+        );
         let _ = client;
         let (client, said) = smelt_at_lumbridge(
             engine,
@@ -570,7 +583,11 @@ fn the_draynor_potter_s_house_completes_just_add_water_very_potter_and_hotpot() 
         );
         let said = tick_said(engine, &mut client, 6);
         let pl = engine.harness_player(client.pid).unwrap();
-        assert!(pl.is_interface_open(905), "{said:?} at {:?}", pl.pathing.coord);
+        assert!(
+            pl.is_interface_open(905),
+            "{said:?} at {:?}",
+            pl.pathing.coord
+        );
         client.resume_pausebutton(com("skillmulti2010:a"), 0xFFFF);
         let said = tick_said(engine, &mut client, 10);
         assert!(completed(&said, "Very Potter"), "{said:?}");
@@ -614,7 +631,12 @@ const CRAFTING: usize = 12;
 fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
     let id = obj_id(engine, name);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-    let backpack = engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap();
+    let backpack = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap();
     (0..28)
         .find(|&s| backpack.get(s).is_some_and(|o| o.obj == id))
         .unwrap_or_else(|| panic!("{name} in the backpack"))
@@ -627,8 +649,18 @@ fn the_draynor_sewers_anvil_completes_steel_justice_and_a_body_in_the_sewers() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         for (bar, bars, button, name) in [
-            ("steel_bar", 2, "smithing_new:smith_longsword_1", "Steel Justice"),
-            ("mithril_bar", 5, "smithing_new:smith_platebody_1", "A Body in the Sewers"),
+            (
+                "steel_bar",
+                2,
+                "smithing_new:smith_longsword_1",
+                "Steel Justice",
+            ),
+            (
+                "mithril_bar",
+                5,
+                "smithing_new:smith_platebody_1",
+                "A Body in the Sewers",
+            ),
         ] {
             let mut client = at_loc(
                 engine,
@@ -637,7 +669,14 @@ fn the_draynor_sewers_anvil_completes_steel_justice_and_a_body_in_the_sewers() {
                 &[("hammer", 1), (bar, bars)],
                 &[(SMITHING, 80)],
             );
-            client.op_loc_t(3112, 9689, TypeId::from_int(2783), BACKPACK, 1, obj_id(engine, bar));
+            client.op_loc_t(
+                3112,
+                9689,
+                TypeId::from_int(2783),
+                BACKPACK,
+                1,
+                obj_id(engine, bar),
+            );
             tick_said(engine, &mut client, 6);
             client.if_button(1, com(button), 0xFFFF, TypeId::NULL);
             let said = tick_said(engine, &mut client, 8);
@@ -792,7 +831,12 @@ const MAGIC: usize = 6;
 fn cooking_a_lobster_on_the_castle_range_completes_a_meal_fit_for_a_duke() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let range = engine.cache.locs.get_by_debugname("cooksquestrange").unwrap().id;
+        let range = engine
+            .cache
+            .locs
+            .get_by_debugname("cooksquestrange")
+            .unwrap()
+            .id;
         let mut client = at_loc(
             engine,
             "task_duke_meal",
@@ -801,7 +845,14 @@ fn cooking_a_lobster_on_the_castle_range_completes_a_meal_fit_for_a_duke() {
             &[(COOKING, 99)],
         );
         set_varp(engine, &client, "cookquest", 2);
-        client.op_loc_t(3212, 3215, range, BACKPACK, 0, obj_id(engine, "raw_lobster"));
+        client.op_loc_t(
+            3212,
+            3215,
+            range,
+            BACKPACK,
+            0,
+            obj_id(engine, "raw_lobster"),
+        );
         let said = tick_said(engine, &mut client, 20);
         assert!(completed(&said, "A Meal Fit For a Duke"), "{said:?}");
     });
@@ -874,7 +925,10 @@ fn burning_logs_below_the_gatehouse_completes_neither_task() {
     runner::on_loaded_engine(|engine| {
         let said = burn_at(engine, "task_wrong_floor", (3240, 0, 3226), "yew_logs");
         assert!(said.iter().any(|m| m.contains("fire catches")), "{said:?}");
-        assert!(!completed(&said, "Are Yew As Fired Up As I Am?"), "{said:?}");
+        assert!(
+            !completed(&said, "Are Yew As Fired Up As I Am?"),
+            "{said:?}"
+        );
     });
 }
 
@@ -883,9 +937,14 @@ fn burning_logs_below_the_gatehouse_completes_neither_task() {
 fn kill_zombie(name: &'static str, at: impl Fn(u16, u16) -> bool + Send + 'static, expect: bool) {
     runner::on_loaded_engine(move |engine| {
         let ids: Vec<TypeId> = [
-            "zombie_unarmed_sewer1", "zombie_unarmed_sewer2", "zombie_unarmed_sewer3",
-            "zombie_unarmed_sewer4", "zombie_armed_sewer1", "zombie_armed_sewer2",
-            "zombie_armed_sewer3", "zombie_armed_sewer4",
+            "zombie_unarmed_sewer1",
+            "zombie_unarmed_sewer2",
+            "zombie_unarmed_sewer3",
+            "zombie_unarmed_sewer4",
+            "zombie_armed_sewer1",
+            "zombie_armed_sewer2",
+            "zombie_armed_sewer3",
+            "zombie_armed_sewer4",
         ]
         .iter()
         .map(|n| engine.cache.npcs.get_by_debugname(n).unwrap().id)
@@ -976,7 +1035,12 @@ fn killing_a_zombie_elsewhere_in_the_sewers_completes_nothing() {
 /// Mixes an uncooked cake at `mix_at`, bakes it on the castle range and adds the chocolate bar,
 /// and says whether "Have your Cake and Eat It" (353) was completed.
 fn cake_from_scratch(engine: &mut Engine, name: &str, mix_at: (u16, u16)) -> bool {
-    let range = engine.cache.locs.get_by_debugname("cooksquestrange").unwrap().id;
+    let range = engine
+        .cache
+        .locs
+        .get_by_debugname("cooksquestrange")
+        .unwrap()
+        .id;
     let mut client = at_loc(
         engine,
         name,
@@ -1009,7 +1073,14 @@ fn cake_from_scratch(engine: &mut Engine, name: &str, mix_at: (u16, u16)) -> boo
     engine.harness_telejump(client.pid, back.x(), 0, back.z());
     said.extend(tick_said(engine, &mut client, 3));
     let raw = slot_of(engine, &client, "uncooked_cake");
-    client.op_loc_t(3212, 3215, range, BACKPACK, raw, obj_id(engine, "uncooked_cake"));
+    client.op_loc_t(
+        3212,
+        3215,
+        range,
+        BACKPACK,
+        raw,
+        obj_id(engine, "uncooked_cake"),
+    );
     said.extend(tick_said(engine, &mut client, 20));
     said.extend(tick_said(engine, &mut client, 10));
     let cake = slot_of(engine, &client, "cake");
@@ -1041,7 +1112,11 @@ fn a_chocolate_cake_made_in_the_castle_kitchen_completes_have_your_cake_and_eat_
 fn a_cake_mixed_outside_the_kitchen_completes_nothing() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        assert!(!cake_from_scratch(engine, "task_cake_outside", (3222, 3218)));
+        assert!(!cake_from_scratch(
+            engine,
+            "task_cake_outside",
+            (3222, 3218)
+        ));
     });
 }
 
@@ -1059,7 +1134,12 @@ fn bank_booth_opened(engine: &mut Engine, name: &str, (x, z): (u16, u16), booth:
 fn opening_the_draynor_bank_completes_money_down_the_drayn() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        assert!(bank_booth_opened(engine, "task_bank_draynor", (3091, 3243), 2213));
+        assert!(bank_booth_opened(
+            engine,
+            "task_bank_draynor",
+            (3091, 3243),
+            2213
+        ));
     });
 }
 
@@ -1068,7 +1148,12 @@ fn opening_the_draynor_bank_completes_money_down_the_drayn() {
 fn a_bank_booth_outside_draynor_completes_nothing() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        assert!(!bank_booth_opened(engine, "task_bank_elsewhere", (2131, 4905), 2214));
+        assert!(!bank_booth_opened(
+            engine,
+            "task_bank_elsewhere",
+            (2131, 4905),
+            2214
+        ));
     });
 }
 
@@ -1099,7 +1184,15 @@ fn climbed(
 fn climbing_to_the_castle_roof_completes_master_of_all_i_survey() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        assert!(climbed(engine, "task_roof", (3207, 2, 3223), (3208, 3223), 1, 36771, "Master of All I Survey"));
+        assert!(climbed(
+            engine,
+            "task_roof",
+            (3207, 2, 3223),
+            (3208, 3223),
+            1,
+            36771,
+            "Master of All I Survey"
+        ));
     });
 }
 
@@ -1108,7 +1201,15 @@ fn climbing_to_the_castle_roof_completes_master_of_all_i_survey() {
 fn climbing_a_ladder_that_does_not_reach_the_roof_completes_nothing() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        assert!(!climbed(engine, "task_roof_not", (3229, 0, 3213), (3229, 3212), 1, 36768, "Master of All I Survey"));
+        assert!(!climbed(
+            engine,
+            "task_roof_not",
+            (3229, 0, 3213),
+            (3229, 3212),
+            1,
+            36768,
+            "Master of All I Survey"
+        ));
     });
 }
 
@@ -1117,7 +1218,15 @@ fn climbing_a_ladder_that_does_not_reach_the_roof_completes_nothing() {
 fn climbing_the_wizards_tower_to_the_top_completes_tower_power() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        assert!(climbed(engine, "task_tower", (3103, 1, 3159), (3105, 3159), 2, 12537, "Tower Power"));
+        assert!(climbed(
+            engine,
+            "task_tower",
+            (3103, 1, 3159),
+            (3105, 3159),
+            2,
+            12537,
+            "Tower Power"
+        ));
     });
 }
 
@@ -1126,7 +1235,15 @@ fn climbing_the_wizards_tower_to_the_top_completes_tower_power() {
 fn climbing_the_wizards_tower_ground_floor_completes_nothing() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        assert!(!climbed(engine, "task_tower_low", (3103, 0, 3159), (3105, 3159), 1, 12536, "Tower Power"));
+        assert!(!climbed(
+            engine,
+            "task_tower_low",
+            (3103, 0, 3159),
+            (3105, 3159),
+            1,
+            12536,
+            "Tower Power"
+        ));
     });
 }
 
@@ -1144,7 +1261,12 @@ fn beside_npc(x: u16, y: u8, z: u16) -> (u16, u16) {
                     0x100 | 0x200000,
                 )
         })
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx as i16), z.wrapping_add_signed(dz as i16)))
+        .map(|(dx, dz)| {
+            (
+                x.wrapping_add_signed(dx as i16),
+                z.wrapping_add_signed(dz as i16),
+            )
+        })
         .expect("a tile beside the shopkeeper")
 }
 
@@ -1206,7 +1328,11 @@ fn sold_to(engine: &mut Engine, name: &str, shop_npc: &str, item: &str) -> bool 
     let mut said = Vec::new();
     for _ in 0..10 {
         said.extend(tick_said(engine, &mut client, 1));
-        if engine.harness_player(client.pid).unwrap().is_interface_open(620) {
+        if engine
+            .harness_player(client.pid)
+            .unwrap()
+            .is_interface_open(620)
+        {
             break;
         }
     }
@@ -1220,7 +1346,12 @@ fn sold_to(engine: &mut Engine, name: &str, shop_npc: &str, item: &str) -> bool 
 fn selling_raw_shrimp_to_hank_completes_the_fruit_of_the_sea() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        assert!(sold_to(engine, "task_fruit", "lum_fish_shopkeeper", "raw_shrimp"));
+        assert!(sold_to(
+            engine,
+            "task_fruit",
+            "lum_fish_shopkeeper",
+            "raw_shrimp"
+        ));
     });
 }
 
@@ -1229,8 +1360,18 @@ fn selling_raw_shrimp_to_hank_completes_the_fruit_of_the_sea() {
 fn selling_something_else_completes_nothing() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        assert!(!sold_to(engine, "task_fruit_item", "lum_fish_shopkeeper", "raw_herring"));
-        assert!(!sold_to(engine, "task_fruit_shop", "generalshopkeeper1", "raw_shrimp"));
+        assert!(!sold_to(
+            engine,
+            "task_fruit_item",
+            "lum_fish_shopkeeper",
+            "raw_herring"
+        ));
+        assert!(!sold_to(
+            engine,
+            "task_fruit_shop",
+            "generalshopkeeper1",
+            "raw_shrimp"
+        ));
     });
 }
 
@@ -1238,7 +1379,14 @@ fn selling_something_else_completes_nothing() {
 /// "Blast and Hellfire" was completed.
 fn fire_blast_goblin(engine: &mut Engine, name: &str, at: impl Fn(u16, u16) -> bool) -> bool {
     let ids: Vec<TypeId> = (12353..=12361)
-        .map(|n| engine.cache.npcs.get_by_debugname(&format!("goblin_{n}")).unwrap().id)
+        .map(|n| {
+            engine
+                .cache
+                .npcs
+                .get_by_debugname(&format!("goblin_{n}"))
+                .unwrap()
+                .id
+        })
         .collect();
     let mut client = login(engine, name, 3222, 3218);
     let (nid, x, z) = engine
@@ -1250,7 +1398,13 @@ fn fire_blast_goblin(engine: &mut Engine, name: &str, at: impl Fn(u16, u16) -> b
             let c = n.npc.pathing.coord;
             ids.contains(&n.npc.uid.id()) && c.y() == 0 && at(c.x(), c.z())
         })
-        .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+        .map(|n| {
+            (
+                n.npc.uid.nid(),
+                n.npc.pathing.coord.x(),
+                n.npc.pathing.coord.z(),
+            )
+        })
         .expect("a goblin there");
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -1310,7 +1464,9 @@ fn fire_blast_at_a_lumbridge_goblin_completes_blast_and_hellfire() {
 fn fire_blast_at_a_goblin_outside_lumbridge_completes_nothing() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        assert!(!fire_blast_goblin(engine, "task_blast_away", |x, z| x < 3150 && z < 4000));
+        assert!(!fire_blast_goblin(engine, "task_blast_away", |x, z| x
+            < 3150
+            && z < 4000));
     });
 }
 
@@ -1320,7 +1476,13 @@ const RUNECRAFT: usize = 20;
 
 /// Binds `essence` pure essence at the water altar at Runecrafting `level`, and gives what was said.
 fn bind_water_runes(engine: &mut Engine, name: &str, level: u16, essence: u16) -> Vec<String> {
-    let mut client = at_loc(engine, name, WATER_ALTAR, &[("blankrune", essence)], &[(RUNECRAFT, level)]);
+    let mut client = at_loc(
+        engine,
+        name,
+        WATER_ALTAR,
+        &[("blankrune", essence)],
+        &[(RUNECRAFT, level)],
+    );
     let slot = slot_of(engine, &client, "blankrune");
     client.op_loc_t(
         WATER_ALTAR.0,
@@ -1370,7 +1532,14 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
 /// Uses held obj `used` on held obj `on` (IF_BUTTONT).
 fn use_held(engine: &Engine, client: &mut HarnessClient, used: &str, on: &str) {
     let (us, os) = (slot_of(engine, client, used), slot_of(engine, client, on));
-    client.if_button_t(BACKPACK, us, obj_id(engine, used), BACKPACK, os, obj_id(engine, on));
+    client.if_button_t(
+        BACKPACK,
+        us,
+        obj_id(engine, used),
+        BACKPACK,
+        os,
+        obj_id(engine, on),
+    );
 }
 
 /// Casts Lvl-3 Enchant (magic:sb24) on the held strung ruby amulet.
@@ -1425,14 +1594,26 @@ fn every_step_of_an_amulet_of_strength_in_lumbridge_completes_building_up_streng
         assert_eq!(held(engine, &client, "ruby"), 1, "{all:?}");
 
         let slot = slot_of(engine, &client, "gold_bar");
-        client.op_loc_t(3226, 3256, TypeId::from_int(45310), BACKPACK, slot, obj_id(engine, "gold_bar"));
+        client.op_loc_t(
+            3226,
+            3256,
+            TypeId::from_int(45310),
+            BACKPACK,
+            slot,
+            obj_id(engine, "gold_bar"),
+        );
         all.extend(tick_said(engine, &mut client, 6));
         client.if_button(1, com("crafting_gold:ruby_amulet"), 0xFFFF, TypeId::NULL);
         all.extend(tick_said(engine, &mut client, 6));
         assert_eq!(held(engine, &client, "unstrung_ruby_amulet"), 1, "{all:?}");
 
         // A sheep of the pen (289's sheep get away one time in four).
-        let unshorn = engine.cache.npcs.get_by_debugname("sheepunsheered").unwrap().id;
+        let unshorn = engine
+            .cache
+            .npcs
+            .get_by_debugname("sheepunsheered")
+            .unwrap()
+            .id;
         for _ in 0..12 {
             let (nid, x, z) = engine
                 .npc_list
@@ -1459,7 +1640,14 @@ fn every_step_of_an_amulet_of_strength_in_lumbridge_completes_building_up_streng
         engine.harness_telejump(client.pid, 3209, 1, 3213);
         tick_said(engine, &mut client, 2);
         let slot = slot_of(engine, &client, "wool");
-        client.op_loc_t(3209, 3212, TypeId::from_int(36970), BACKPACK, slot, obj_id(engine, "wool"));
+        client.op_loc_t(
+            3209,
+            3212,
+            TypeId::from_int(36970),
+            BACKPACK,
+            slot,
+            obj_id(engine, "wool"),
+        );
         all.extend(tick_said(engine, &mut client, 8));
         assert_eq!(held(engine, &client, "ball_of_wool"), 1, "{all:?}");
 
@@ -1484,7 +1672,11 @@ fn enchanting_a_strung_ruby_amulet_alone_completes_nothing() {
             engine,
             "task_strength_none",
             (3226, 0, 3256),
-            &[("strung_ruby_amulet", 1), ("cosmicrune", 1), ("firerune", 5)],
+            &[
+                ("strung_ruby_amulet", 1),
+                ("cosmicrune", 1),
+                ("firerune", 5),
+            ],
             &[(MAGIC, 99)],
         );
         let said = enchant_ruby_amulet(engine, &mut client);
@@ -1510,7 +1702,11 @@ fn soft_clay_on_a_ring_mould_makes_an_unfired_clay_ring() {
             let xp = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING];
             use_held(engine, &mut client, "softclay", "ring_mould");
             let said = tick_said(engine, &mut client, 4);
-            assert_eq!(held(engine, &client, "clay_ring_unfired"), made, "{level}: {said:?}");
+            assert_eq!(
+                held(engine, &client, "clay_ring_unfired"),
+                made,
+                "{level}: {said:?}"
+            );
             assert_eq!(held(engine, &client, "softclay"), 1 - made, "{level}");
             let gained = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING] - xp;
             assert_eq!(gained, if made == 1 { 115 } else { 0 }, "{level}");
@@ -1546,7 +1742,10 @@ fn firing_a_clay_ring_completes_artisan_crafting() {
         );
         let said = tick_said(engine, &mut client, 12);
         assert_eq!(held(engine, &client, "clay_ring"), 1, "{said:?}");
-        assert_eq!(engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING] - xp, 85);
+        assert_eq!(
+            engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING] - xp,
+            85
+        );
         assert!(completed(&said, "Artisan Crafting"), "{said:?}");
     });
 }

@@ -15,7 +15,9 @@ static TURN: Mutex<()> = Mutex::new(());
 
 fn login(engine: &mut Engine, name: &str, x: u16, level: u8, z: u16) -> HarnessClient {
     engine.harness_reset();
-    let mut client = engine.harness_login_returning_at(name, x, z).expect("login");
+    let mut client = engine
+        .harness_login_returning_at(name, x, z)
+        .expect("login");
     for _ in 0..10 {
         engine.cycle();
     }
@@ -31,13 +33,17 @@ fn said_over(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> V
     let mut said = Vec::new();
     for _ in 0..ticks {
         engine.cycle();
-        said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
     }
     said
 }
 
 fn completed(said: &[String], task: &str) -> bool {
-    said.contains(&format!("You have completed the Task '{task}'!"))
+    rs_test::talk::completed(said, task)
 }
 
 /// Tower Power (76): from the ground floor, Climb-up the ground stairs (12536), then Climb-up
@@ -78,7 +84,12 @@ fn gate(name: &'static str, from: (u16, u16), loc: i32, at: (u16, u16)) {
     runner::on_loaded_engine(move |engine| {
         let mut client = login(engine, name, from.0, 0, from.1);
         client.op_loc(1, at.0, at.1, TypeId::from_int(loc));
-        let talk = converse(engine, &mut client, &["No thank you, I'll walk around."], 80);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["No thank you, I'll walk around."],
+            80,
+        );
         let mut said = talk.messages;
         said.extend(said_over(engine, &mut client, 6));
         assert!(completed(&said, "Passing Out"), "{said:?}");
@@ -108,8 +119,18 @@ fn a_draynor_banker_s_bank_op_completes_money_down_the_drayn() {
             .npcs
             .iter()
             .flatten()
-            .find(|n| n.npc.uid.id() == id && n.npc.pathing.coord.x() == 3090 && n.npc.pathing.coord.z() == 3245)
-            .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+            .find(|n| {
+                n.npc.uid.id() == id
+                    && n.npc.pathing.coord.x() == 3090
+                    && n.npc.pathing.coord.z() == 3245
+            })
+            .map(|n| {
+                (
+                    n.npc.uid.nid(),
+                    n.npc.pathing.coord.x(),
+                    n.npc.pathing.coord.z(),
+                )
+            })
             .expect("a Draynor banker");
         eprintln!("banker {nid:?}");
         let nid = nid.0;
@@ -130,13 +151,28 @@ fn talking_to_a_draynor_banker_completes_money_down_the_drayn() {
             .npcs
             .iter()
             .flatten()
-            .find(|n| n.npc.uid.id() == id && n.npc.pathing.coord.x() == 3090 && n.npc.pathing.coord.z() == 3245)
-            .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+            .find(|n| {
+                n.npc.uid.id() == id
+                    && n.npc.pathing.coord.x() == 3090
+                    && n.npc.pathing.coord.z() == 3245
+            })
+            .map(|n| {
+                (
+                    n.npc.uid.nid(),
+                    n.npc.pathing.coord.x(),
+                    n.npc.pathing.coord.z(),
+                )
+            })
             .expect("a Draynor banker");
         eprintln!("banker {nid:?}");
         let nid = nid.0;
         client.op_npc(1, nid);
-        let talk = converse(engine, &mut client, &["I'd like to access my bank account, please."], 80);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["I'd like to access my bank account, please."],
+            80,
+        );
         let mut said = talk.messages;
         said.extend(said_over(engine, &mut client, 10));
         assert!(completed(&said, "Money Down the Drayn"), "{said:?}");
