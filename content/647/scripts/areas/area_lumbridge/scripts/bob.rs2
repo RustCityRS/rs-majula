@@ -2,10 +2,14 @@
 // (cache 786: op1 Talk-to, op3 Trade) also trades from op3, which the
 // shopkeeper category answers (shop.rs2), from 289's axeshop. His 2011 page
 // (Bob (smith), 2011-05-18) adds work 289 has no part of: recharging Nex's
-// armour and the frozen key, and the Lumbridge and Draynor Tasks rewards.
-// They wait for those ports. The page quotes none of his lines.
+// armour and the frozen key, which wait for those ports (the page quotes none
+// of his lines), and the Easy Lumbridge and Draynor Tasks' rewards
+// (tasks/scripts/task_rewards.rs2).
 
 [opnpc1,bob]
+if (~taskmaster_topic(2) = true) {
+    return;
+}
 // This line isn't in OSRS (or launch? based on https://youtu.be/UJ94TeagEfE?si=MEO3k-HBgsEuKE2D&t=48), but exists in RSC
 // although RSC also wouldn't have the option for axe repairs
 ~chatnpc("<p,quiz>Hello. How can I help you?"); 
