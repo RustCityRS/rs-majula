@@ -21,7 +21,8 @@ if ($item = null) {
     return;
 }
 if (inv_freespace(inv) < 1) {
-    mes("You don't have enough inventory space.");
+    // Its words, and the option's: YovMmNiKzhU (January 2010), 15-39 s; minAaxfOHbE (October 2009), 102 s.
+    mes("You don't have sufficient room in your inventory to take this item.");
     return;
 }
 inv_add(inv, $item, 1);

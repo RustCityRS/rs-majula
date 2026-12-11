@@ -707,8 +707,15 @@ fn room4() {
                     &mut client,
                     "xmas10_ice_wall_hole",
                     (x, 5760 + z),
-                    12,
+                    3,
                 );
+                // No fade: the jump comes at once.
+                assert_ne!(
+                    at(engine, &client),
+                    (x, 5760 + z - 1),
+                    "z {z} place {place}"
+                );
+                ticks(engine, &mut client, 9);
                 let right = bit(engine, &client, 8692 + i as u16);
                 let led = at(engine, &client) == (x, 5760 + z);
                 assert_eq!(led, right == i32::from(place) + 1, "z {z} place {place}");
@@ -900,6 +907,20 @@ fn diango_returns_lost_items() {
             }
             assert_eq!(inv.get(offered.len() as u16).map(|i| i.obj), None);
 
+            if offered.len() == 2 {
+                for slot in 0..28 {
+                    give(engine, &client, slot, "bucket_empty", 1);
+                }
+                client.if_button(1, items, 0, hat);
+                let p = ticks(engine, &mut client, 1);
+                assert_said(
+                    &said(&p),
+                    "You don't have sufficient room in your inventory to take this item.",
+                );
+                let inv = ty(engine, "inv", "inv");
+                let player = engine.harness_player_mut(client.pid).unwrap();
+                player.invs.get_mut(&inv).unwrap().clear();
+            }
             for obj in &offered {
                 client.if_button(1, items, 0, *obj);
                 ticks(engine, &mut client, 1);
