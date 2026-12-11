@@ -153,6 +153,9 @@ if (%if2 = 1) {
 if (%temp = ^xplamp_lamp_romcom) {
     @romcom_lamp_confirm($stat);
 }
+if (%temp >= ^xplamp_lamp_explorer1 & %temp <= ^xplamp_lamp_explorer3) {
+    @explorers_lamp_confirm($stat);
+}
 
 if_close;
 inv_del(inv, macro_genilamp, 1);

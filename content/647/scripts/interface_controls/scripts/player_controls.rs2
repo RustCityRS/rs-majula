@@ -107,6 +107,17 @@ if(testbit(%emote_access, ^macro_mime_lean) = ^false) {
 [if_button,emotes:emote_ya_boo_sucks] @controls_emote(emote_raspberry);
 [if_button,emotes:emote_fremmenik_salute] @controls_emote(seq_2112);
 
+// Explore, the Beginner Lumbridge and Draynor Tasks' reward (tasks/scripts/task_rewards.rs2): map, telescope and
+// sextant, 5.2 seconds (B80EUs5ZI0w, 2008-09-13, seq_9990's 5,220 ms), with its telescope's spotanim (seq_9991).
+[if_button,emotes:com_43]
+if (%emote_atlum = 0) {
+    @lockemote_mime_event;
+}
+if (p_finduid(uid) = true & ~inzone_coord_pair_table(trawler_wreck_zones, coord) = false) {
+    spotanim_pl(spotanim_1734, 0, 0);
+}
+@controls_emote(seq_9990);
+
 // The goblin pair unlock with Lost Tribe's reward (cache 786's clientscript
 // emote_unlock lights them at %lost_tribe_quest >= 7). Locked, the click does
 // nothing: no source gives 2011's text for it.

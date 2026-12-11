@@ -99,6 +99,12 @@ inv_del(inv, blankrune, $total_ess);
 // later revs they just use oc_name($rune), i think after 2007 or so
 mes("You bind the temple's power into <db_getfield($data, runecraft_table:name, 0)> Runes.");
 inv_add(inv, $rune, calc($total_ess * $rune_count_per_ess));
+// The Explorer's rings' extra runes, each worth an essence's experience (2011 wiki, "Explorer's ring 2").
+def_int $extra = ~explorers_ring_extra_runes($rune, $total_ess);
+if ($extra > 0 & inv_itemspace(inv, $rune, $extra, inv_size(inv)) = true) {
+    ~givexp(runecraft, calc($extra * db_getfield($data, runecraft_table:experience, 0)));
+    inv_add(inv, $rune, $extra);
+}
 ~task_lumbridge_runes_crafted($rune, calc($total_ess * $rune_count_per_ess));
 p_delay(3);
 
