@@ -1,0 +1,113 @@
+// 2011's rules book, the Draynor town crier's: book_indexed (958), two pages of fifteen lines, a Contents page and an
+// Index button. Words, line breaks and page numbers as the 2011-02-10 recording shows them, each spread read full size
+// (YouTube qAgWJh4wpVc, 214-221 s); its Contents lines are under the mouse "Continue", a pause button's text. The Task
+// "The Rules of Engagement" (72) comes as the book closes there.
+// Not read for certain, on the TYLER LIST: the headings' shade of blue, and the last two lines' end marks.
+
+[label,rules_of_runescape_book]
+if_settext(book_indexed:book_title, "Rules of RuneScape");
+~rules_book_spread(0);
+if_openmain(book_indexed);
+@rules_book_wait(0);
+
+// The book waits on its spread for a pause button.
+[label,rules_book_wait](int $spread)
+p_pausebutton;
+switch_component (last_com) {
+    case book_indexed:left_arrow : $spread = max(0, sub($spread, 1));
+    case book_indexed:right_arrow : $spread = min(5, add($spread, 1));
+    case book_indexed:jumpindex : $spread = 0;
+    case book_indexed:button4 : $spread = 0;
+    case book_indexed:button6 : $spread = 2;
+    case book_indexed:button8 : $spread = 3;
+    case book_indexed:button10 : $spread = 5;
+}
+~rules_book_spread($spread);
+@rules_book_wait($spread);
+
+[if_button,book_indexed:close_btn]
+if_close;
+
+// Completed from a queue: a close trigger runs unprotected.
+[if_close,book_indexed]
+queue(rules_book_closed, 0, 0);
+
+[queue,rules_book_closed]
+~task_lumbridge_complete(72);
+
+[proc,rules_book_spread](int $spread)
+if_settext(book_indexed:pagenum_left, tostring(add(multiply($spread, 2), 1)));
+if_settext(book_indexed:pagenum_right, tostring(add(multiply($spread, 2), 2)));
+def_boolean $first = false;
+def_boolean $last = false;
+if ($spread = 0) {
+    $first = true;
+}
+if ($spread = 5) {
+    $last = true;
+}
+if_sethide(book_indexed:left_arrow, $first);
+if_sethide(book_indexed:right_arrow, $last);
+if ($first = true) {
+    if_settext(book_indexed:button4, "- Introduction");
+    if_settext(book_indexed:button6, "- Honour");
+    if_settext(book_indexed:button8, "- Respect");
+    if_settext(book_indexed:button10, "- Security");
+    if_sethide(book_indexed:buttons, false);
+} else {
+    if_sethide(book_indexed:buttons, true);
+}
+switch_int ($spread) {
+    case 0 :
+        ~rules_book_left("", "<col=000080>Contents</col>", "", "", "", "", "", "", "", "", "", "", "", "", "");
+        ~rules_book_right("<col=000080>Introduction</col>", "", "RuneScape is home to", "millions of people from many", "countries and walks of life", "and, like any community,", "there can be a few bad", "apples.  Just like in the real", "life, you are not always going", "to get along with everyone.", "You have tools such as the", "Ignore list and your chat", "settings that should enable", "you to deal with these", "situations.  In certain");
+    case 1 :
+        ~rules_book_left("circumstances, however, you", "may feel the need to use the", "Report Abuse feature.  If you", "do send in a report and the", "player is deemed to have", "broken a rule, we will take", "action to minimise the", "disruption caused by that", "player within the community.", "If a player commits a low", "level offence, they will get a", "temporary mute or ban.  If", "the same player persists with", "this type of rule breaking,", "they will find that the");
+        ~rules_book_right("punishments get longer and", "longer.", "If they keep going at this", "level, they may find", "themselves getting", "permanently banned or", "muted.", "Some players don't deserve a", "second chance, and if the", "offence is particularly bad, we", "will permanently ban or mute", "their account.", "We have divided the rules", "into three core areas: honour,", "respect and security.");
+    case 2 :
+        ~rules_book_left("<col=000080>Honour</col>", "", "We hate being cut up in", "traffic.  We hate people", "jumping their turn in a", "queue.  We hate people", "'borrowing' things and we", "never get them back, but", "most of all we get really", "wound up when we see", "cheaters.  In our games, you", "earn your levels; there's no", "room for cheats!", "Those who work hard in the", "game and master their");
+        ~rules_book_right("chosen skills should feel proud", "that their dedication has paid", "off.  No one likes cheaters", "and we are no different!  A", "few examples of things we", "hate more than bad drivers", "are:", "", "- Macroing/use of bots/third-", "party software;", "- Real-world trading/buying", "power-levelling;", "- Buying/selling/sharing an", "account;", "- Exploiting a bug;");
+    case 3 :
+        ~rules_book_left("- Jagex staff impersonation;", "- Password/account/bank", "PIN/item scamming;", "- Advert blocking  (the", "adverts pay for the games", "you play!);", "- Encouraging rule-breaking.", "", "", "", "", "", "", "", "");
+        ~rules_book_right("<col=000080>Respect</col>", "", "Imagine you own a bar and", "one of your regulars", "constantly gets a bit", "disruptive with the other", "customers - it's not good for", "business, because it's not a", "pleasant place for people to", "hang out and have a quiet", "drink with their mates.  You'd", "probably have a chat with the", "offender and ask him to stop,", "but if they continued you'd", "most likely bar them");
+    case 4 :
+        ~rules_book_left("altogether; our community is", "no different.", "It's not rocket science, but", "here are a few things that", "might get you 'barred':", "", "- Discrimination, e.g.", "insulting someone based on", "their race, nationality, gender,", "sexuality, religion or physical", "impairment;", "- A real-life extreme threat;", "- Sexual, obscene or", "inappropriate language;", "- Spamming;");
+        ~rules_book_right("- Referencing illegal drugs;", "- Bullying;", "- Misuse of forums.", "", "", "", "", "", "", "", "", "", "", "", "");
+    case 5 :
+        ~rules_book_left("<col=000080>Security</col>", "", "There's one golden rule:  if", "you wouldn't tell a stranger", "on the bus where you live,", "your telephone number or", "where you work, or other", "really personal details about", "yourself, then don't tell a", "stranger in RuneScape", "either.  We want you to have", "friends and have fun, just", "remember to be careful.  To", "make everyone feel safer and", "to keep things fun, please");
+        ~rules_book_right("don't do any of the following:", "", "- Asking for or providing", "contact information;", "- Breaking real-world laws;", "- Advertising websites.", "", "", "", "", "", "", "", "", "");
+}
+
+[proc,rules_book_left](string $linea, string $lineb, string $linec, string $lined, string $linee, string $linef, string $lineg, string $lineh, string $linei, string $linej, string $linek, string $linel, string $linem, string $linen, string $lineo)
+if_settext(book_indexed:line1a, $linea);
+if_settext(book_indexed:line1b, $lineb);
+if_settext(book_indexed:line1c, $linec);
+if_settext(book_indexed:line1d, $lined);
+if_settext(book_indexed:line1e, $linee);
+if_settext(book_indexed:line1f, $linef);
+if_settext(book_indexed:line1g, $lineg);
+if_settext(book_indexed:line1h, $lineh);
+if_settext(book_indexed:line1i, $linei);
+if_settext(book_indexed:line1j, $linej);
+if_settext(book_indexed:line1k, $linek);
+if_settext(book_indexed:line1l, $linel);
+if_settext(book_indexed:line1m, $linem);
+if_settext(book_indexed:line1n, $linen);
+if_settext(book_indexed:line1o, $lineo);
+
+[proc,rules_book_right](string $linea, string $lineb, string $linec, string $lined, string $linee, string $linef, string $lineg, string $lineh, string $linei, string $linej, string $linek, string $linel, string $linem, string $linen, string $lineo)
+if_settext(book_indexed:line2a, $linea);
+if_settext(book_indexed:line2b, $lineb);
+if_settext(book_indexed:line2c, $linec);
+if_settext(book_indexed:line2d, $lined);
+if_settext(book_indexed:line2e, $linee);
+if_settext(book_indexed:line2f, $linef);
+if_settext(book_indexed:line2g, $lineg);
+if_settext(book_indexed:line2h, $lineh);
+if_settext(book_indexed:line2i, $linei);
+if_settext(book_indexed:line2j, $linej);
+if_settext(book_indexed:line2k, $linek);
+if_settext(book_indexed:line2l, $linel);
+if_settext(book_indexed:line2m, $linem);
+if_settext(book_indexed:line2n, $linen);
+if_settext(book_indexed:line2o, $lineo);
