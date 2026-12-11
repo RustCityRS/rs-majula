@@ -721,7 +721,7 @@ fn hat_dance() {
             client.if_button(2, com("wornitems:hat"), NO_SLOT, TypeId::NULL);
             let packets = ticks(engine, &mut client, 2);
             // An animation goes out as its seq, once for each of four speeds.
-            let dance = 15120u16.to_be_bytes().repeat(4);
+            let dance = 329u16.to_be_bytes().repeat(4);
             let danced = packets
                 .iter()
                 .any(|(_, body)| body.windows(dance.len()).any(|w| w == dance));
