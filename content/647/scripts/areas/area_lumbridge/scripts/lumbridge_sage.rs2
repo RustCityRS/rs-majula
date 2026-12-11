@@ -1,0 +1,22 @@
+// The Lumbridge Sage, the Task "Sage Advice" (69): the 2011-02-12 recording, frame by frame (YouTube bVJyVGTsvg0,
+// 185-194 s). The Task's line follows "Good adventuring, traveller.". His answer to "Who are you?" is in no 2011
+// source and so left out, on the TYLER LIST.
+[opnpc1,lumbridge_guide]
+~chatnpc("<p,quiz>Greetings, adventurer. How may I help you?");
+switch_int (~p_choice3("Who are you?", 1, "Tell me about the town of Lumbridge.", 2, "I'm fine for now, thanks.", 3)) {
+    case 1 : ~chatplayer("<p,quiz>Who are you?");
+    case 2 :
+        ~chatplayer("<p,quiz>Tell me about the town of Lumbridge.");
+        ~chatnpc("<p,neutral>Lumbridge is one of the older towns in the human-controlled kingdoms. It was founded over two hundred years ago towards the end of the Fourth Age. It's called Lumbridge because of this bridge built over the River Lum. The town is governed by Duke Horacio, who is a good friend of our monarch, King Roald of Misthalin.");
+        if (~p_choice2("Who are you?", 1, "Goodbye.", 2) = 1) {
+            ~chatplayer("<p,quiz>Who are you?");
+            return;
+        }
+        ~chatplayer("<p,neutral>Goodbye.");
+        @lumbridge_sage_farewell;
+    case 3 : ~chatplayer("<p,neutral>I'm fine for now, thanks.");
+}
+
+[label,lumbridge_sage_farewell]
+~chatnpc("<p,happy>Good adventuring, traveller.");
+~task_lumbridge_complete(69);
