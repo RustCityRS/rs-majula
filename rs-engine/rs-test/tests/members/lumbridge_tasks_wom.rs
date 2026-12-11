@@ -58,14 +58,17 @@ fn observing_the_telescope_completes_eye_on_the_prize() {
             .expect("loc.pack names the telescope")
             .id;
         client.op_loc(1, 3089, 3251, loc);
-        let mut messages = Vec::new();
-        for _ in 0..6 {
+        let talk = rs_test::talk::converse(engine, &mut client, &[], 80);
+        assert!(talk.said("You look through the telescope..."), "{talk:?}");
+        assert!(
+            talk.said("So you're not planning to attack the Tower?"),
+            "{talk:?}"
+        );
+        let mut messages = talk.messages;
+        for _ in 0..3 {
             engine.cycle();
-            messages.extend(
-                HarnessClient::game_messages(&client.packets())
-                    .into_iter()
-                    .map(|(_, t)| t),
-            );
+            let said = HarnessClient::game_messages(&client.packets());
+            messages.extend(said.into_iter().map(|(_, t)| t));
         }
         assert!(completed(&messages, "Eye on the Prize"), "{messages:?}");
         assert!(done(engine, &client, 1257, 6));

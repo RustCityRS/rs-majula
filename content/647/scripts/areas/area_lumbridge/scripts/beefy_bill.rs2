@@ -1,6 +1,53 @@
 // Beefy Bill, in Lumbridge's cow field (cache 786's gnomecopter_merchant, "Beefy Bill").
-// His opening lines are a 2011-04-05 recording's (https://www.youtube.com/watch?v=rUmYx6TXKH4 at 202s). No 2011
-// source gives his menu, so task 111, "Where's The Beef?", cannot be done yet.
+// His lines and menus are a 2011-05-01 recording's (https://www.youtube.com/watch?v=lfX9SAFI4lE, 235-250s). What he
+// answers to the options it does not show is not known: those end on the player's line.
 [opnpc1,gnomecopter_merchant]
-~chatnpc("<p,happy>Beefy Bill at your service!");
-~chatnpc("<p,happy>I can bank your beef, your cowhides and your flour, and I've got other stuff for trade. What's it to be?");
+~chatnpc("<p,happy>Beefy Bill at your service!|I can bank your beef, your cowhides and your flour, and I've got other stuff for trade. What's it to be?");
+switch_int (~p_choice4_header("Let's trade.", 1, "I want you to bank things for me.", 2, "Who are you?", 3, "I'll have a think about it.", 4, "What would you like to say?")) {
+    case 1 : ~chatplayer("<p,happy>Let's trade.");
+    case 2 :
+        ~chatplayer("<p,happy>I want you to bank things for me.");
+        ~chatnpc("<p,happy>Excellent. Just hand me the items, and I'll work out a price for you. I charge a 10% commission.");
+    case 3 : ~chatplayer("<p,quiz>Who are you?");
+    case 4 : ~chatplayer("<p,neutral>I'll have a think about it.");
+}
+
+// The 2011 wiki (Beefy Bill, 2011-05-13): he takes "flour, cowhides, and raw beef to the bank, charging a 10%
+// commission, or for free if charmed with an activated Ring of Charos", and "If you use coins on him, he will say
+// 'Thanks!' and you will lose 1 coin."
+[opnpcu,gnomecopter_merchant]
+switch_obj (last_useitem) {
+    case coins :
+        inv_del(inv, coins, 1);
+        ~chatnpc("<p,happy>Thanks!");
+    case cow_hide, raw_beef, pot_flour : @beefy_bill_bank(last_useitem, last_useslot);
+    case default : ~displaymessage(^dm_default);
+}
+
+// One kept of every 10 begun: of one item he keeps it (the recording), and 10 or 20 are the best numbers (the wiki).
+[label,beefy_bill_bank](obj $obj, int $slot)
+def_int $keeps = 0;
+if (inv_total(worn, ring_of_charos_unlocked) = 0) {
+    $keeps = divide(add(inv_total(inv, $obj), 9), 10);
+    def_int $banks = sub(inv_total(inv, $obj), $keeps);
+    if (~p_choice2_header("Bank <tostring($banks)>, Bill keeps <tostring($keeps)>.", 1, "Forget it.", 2, "Bill keeps 1 item out of every 10:") = 2) {
+        return;
+    }
+}
+def_int $banked = sub(inv_total(inv, $obj), $keeps);
+if ($banked > 0) {
+    // He banks none of them when the bank is full (the wiki).
+    if (inv_itemspace2(bank, $obj, $banked, ^max_32bit_int) > 0) {
+        mes("You don't have enough space in your bank account.");
+        return;
+    }
+    if (~bank_deposit_request(inv, $obj, $banked, $slot, ^true) = false) {
+        return;
+    }
+}
+if ($keeps > 0) {
+    inv_del(inv, $obj, $keeps);
+}
+// Task 111, "Where's The Beef?": the recording's completes after his line, with one item used.
+~chatnpc("<p,happy>Pleasure doing business with ya, mate!");
+~task_lumbridge_complete(111);
