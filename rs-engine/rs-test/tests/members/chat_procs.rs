@@ -274,8 +274,13 @@ fn a_box_after_a_choice_and_a_delay_goes_on() {
         ticks(engine, &mut client, 2);
         assert!(is_open(engine, &client, 228), "multi2");
         resume(&mut client, com("multi2:multi2b"));
-        ticks(engine, &mut client, 4);
+        let packets = ticks(engine, &mut client, 4);
         assert!(is_open(engine, &client, 519), "objbox");
+        // The menu fills the chatbox and the box sits in the small slot: the menu goes.
+        assert!(
+            server::closes(&packets).contains(&com("chattop:chatmodallarge")),
+            "the menu is still up"
+        );
 
         resume(&mut client, com_id(519, 2));
         let packets = ticks(engine, &mut client, 2);
