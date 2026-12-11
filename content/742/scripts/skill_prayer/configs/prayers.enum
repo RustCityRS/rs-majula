@@ -16,6 +16,32 @@ val=^prayer_incrediblereflexes,12
 val=^prayer_protectfrommagic,12
 val=^prayer_protectfrommissiles,12
 val=^prayer_protectfrommelee,12
+// 2011's (wiki Prayer rev 547940's table, 1 point per 36/n seconds at this
+// drain): Sharp Eye and Mystic Will 12 s, Hawk Eye and Mystic Lore 6 s,
+// Eagle Eye and Mystic Might 3 s.
+val=^prayer_sharpeye,3
+val=^prayer_mysticwill,3
+val=^prayer_hawkeye,6
+val=^prayer_mysticlore,6
+val=^prayer_eagleeye,12
+val=^prayer_mysticmight,12
+// Retribution 12 s, Redemption 6 s (their 2011 pages, revs 549918 and
+// 549718, and the Prayer table); Smite 1.8 s by the Prayer table (rev
+// 547940), though its own page (rev 554091) says 2 s.
+val=^prayer_retribution,3
+val=^prayer_redemption,6
+val=^prayer_smite,20
+// Protect from Summoning: 3 s (its page, rev 548477, and the Prayer table).
+val=^prayer_protectfromsummoning,12
+// Chivalry 1.8 s, Rapid Renewal 2.4 s, Piety 1.5 s, Rigour 2 s and Augury
+// 1.8 s (the Prayer table, rev 547940; Chivalry's page, rev 525424, says 1.8 s
+// too, and Piety's, rev 547171, 1.5 s). Piety's castle wars halo slowing it to
+// 2.25 s (the table's note) is not applied.
+val=^prayer_chivalry,20
+val=^prayer_rapidrenewal,15
+val=^prayer_piety,24
+val=^prayer_rigour,18
+val=^prayer_augury,20
 
 [prayer_headicons]
 inputtype=int
@@ -23,3 +49,8 @@ outputtype=int
 val=^prayer_protectfrommagic,5
 val=^prayer_protectfrommissiles,4
 val=^prayer_protectfrommelee,3
+// headicon.constant's retribution, redemption and smite bits.
+val=^prayer_retribution,8
+val=^prayer_redemption,10
+val=^prayer_smite,9
+val=^prayer_protectfromsummoning,11

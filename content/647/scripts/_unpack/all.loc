@@ -646,6 +646,8 @@ model=1,model_14356
 name=Gate
 cursor1=1,cursor_open
 desc=It's locked.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=mcgrubor_gate
 
 // 53
 [mcgruborgater]
@@ -656,6 +658,8 @@ model=1,model_14356
 name=Gate
 cursor1=1,cursor_open
 desc=It's locked.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=mcgrubor_gate
 
 // 54
 [tunnelstairs]
@@ -765,6 +769,8 @@ model=0,model_1697
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 59
 [jewellersdoor]
@@ -1536,6 +1542,9 @@ model=8,model_2228
 name=Party Balloon
 occlude=yes
 desc=A party balloon.
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon_yellow_pop
 
 // 116
 [balloon_red]
@@ -1551,6 +1560,9 @@ model=8,model_2228
 name=Party Balloon
 occlude=yes
 desc=A party balloon.
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon_red_pop
 
 // 117
 [balloon_blue]
@@ -1566,6 +1578,9 @@ model=8,model_2228
 name=Party Balloon
 occlude=yes
 desc=A party balloon.
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon_blue_pop
 
 // 118
 [balloon_green]
@@ -1581,6 +1596,9 @@ model=8,model_2228
 name=Party Balloon
 occlude=yes
 desc=A party balloon.
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon_green_pop
 
 // 119
 [balloon_purple]
@@ -1596,6 +1614,9 @@ model=8,model_2228
 name=Party Balloon
 occlude=yes
 desc=A party balloon.
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon_purple_pop
 
 // 120
 [balloon_white]
@@ -1611,6 +1632,9 @@ model=8,model_2228
 name=Party Balloon
 occlude=yes
 desc=A party balloon.
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon_white_pop
 
 // 121
 [balloon2]
@@ -1622,6 +1646,9 @@ model=8,model_2226
 name=Party Balloon
 occlude=yes
 desc=Aren't they pretty?
+// Server keys: 289's game_partyroom/configs/partyroom.loc.
+category=party_balloon
+param=next_loc_stage,balloon2_pop
 
 // 122
 [balloon3]
@@ -2227,6 +2254,8 @@ model=1,model_25029
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+// 289's (quest_sheepherder.loc)
+category=sheepherder_gate
 
 // 167
 [plaguesheep_gater]
@@ -2249,6 +2278,8 @@ model=1,model_25030
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+// 289's (quest_sheepherder.loc)
+category=sheepherder_gate
 
 // 168
 [vampire_slayer_qip_basement_rug]
@@ -20981,6 +21012,8 @@ model=0,model_1561
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2014
 [baxtorian_chalice_waterfall_quest]
@@ -21281,6 +21314,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=It's closed.
+// 289's category and other form, which its script opens it by.
+category=double_door_open_and_close_left
+param=next_loc_stage,lathastraining_gatelopen
 
 // 2040
 [lathastraining_gatelopen]
@@ -21296,6 +21332,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=It's closed.
+// 289's category and other form, which its script opens it by.
+category=double_door_open_and_close_right
+param=next_loc_stage,lathastraining_gateropen
 
 // 2042
 [lathastraining_gateropen]
@@ -21355,6 +21394,9 @@ model=1,model_25029
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+op2=hidden
+// 289's category, which Varrock's south-east gate's script finds it by.
+category=varrock_gate
 
 // 2051
 [guidorgaterclosed]
@@ -21365,6 +21407,8 @@ model=1,model_25030
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+// 289's category, which Varrock's south-east gate's script finds it by.
+category=varrock_gate
 
 // 2052
 [guidorgatelopen]
@@ -21434,6 +21478,9 @@ name=Cupboard
 cursor1=1,cursor_open
 occlude=yes
 desc=It's closed.
+// 289's category and other form, which its script opens it by.
+category=cupboard_closed
+param=cupboard_other,jericoscupboardopen
 
 // 2057
 [jericoscupboardopen]
@@ -21453,6 +21500,9 @@ name=Cupboard
 cursor1=1,cursor_search
 occlude=yes
 desc=It's open.
+// 289's category and other form, which its script opens it by.
+category=cupboard_opened
+param=cupboard_other,jericoscupboardshut
 
 // 2058
 [mournerquaters_gatel]
@@ -21472,6 +21522,9 @@ model=1,model_27252
 name=Gate
 cursor1=1,cursor_open
 desc=It's closed.
+// 289's category and other form, which its script opens it by.
+category=double_door_open_and_close_left
+param=next_loc_stage,mournerquaters_gatelopen
 
 // 2059
 [mournerquaters_gatelopen]
@@ -21505,6 +21558,9 @@ model=1,model_27252
 name=Gate
 cursor1=1,cursor_open
 desc=It's closed.
+// 289's category and other form, which its script opens it by.
+category=double_door_open_and_close_right
+param=next_loc_stage,mournerquaters_gateropen
 
 // 2061
 [mournerquaters_gateropen]
@@ -21538,6 +21594,9 @@ name=Box
 cursor1=1,cursor_open
 occlude=yes
 desc=It's closed.
+// 289's category and other form, which its script opens it by.
+category=cupboard_closed
+param=cupboard_other,bionursescupboardopen
 
 // 2063
 [bionursescupboardopen]
@@ -21558,6 +21617,9 @@ name=Box
 cursor1=1,cursor_search
 occlude=yes
 desc=It's open.
+// 289's category and other form, which its script opens it by.
+category=cupboard_opened
+param=cupboard_other,bionursescupboardshut
 
 // 2064
 [mournercrateup]
@@ -26566,6 +26628,7 @@ name=Cupboard
 cursor1=1,cursor_open
 occlude=yes
 desc=This may be worth opening.
+param=cupboard_other,grandtree_cupboardopen
 
 // 2435
 [grandtree_cupboardopen]
@@ -26578,6 +26641,7 @@ name=Cupboard
 cursor1=2,cursor_search
 occlude=yes
 desc=This may be worth opening.
+param=cupboard_other,grandtree_cupboardclosed
 
 // 2436
 [grandtree_chestclosed]
@@ -26606,6 +26670,7 @@ model=5,model_968
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+category=shipyard_gate
 
 // 2439
 [grandtree_fencegate_r]
@@ -26618,6 +26683,7 @@ model=5,model_968
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+category=shipyard_gate
 
 // 2440
 [grandtree_pillart]
@@ -26627,6 +26693,7 @@ model=8,model_1310
 name=Pillar
 occlude=yes
 desc=Wonder what this pillar is for?
+category=grandtree_pillar
 
 // 2441
 [grandtree_pillaru]
@@ -26636,6 +26703,7 @@ model=8,model_1310
 name=Pillar
 occlude=yes
 desc=Wonder what this pillar is for?
+category=grandtree_pillar
 
 // 2442
 [grandtree_pillarz]
@@ -26645,6 +26713,7 @@ model=8,model_1310
 name=Pillar
 occlude=yes
 desc=Wonder what this pillar is for?
+category=grandtree_pillar
 
 // 2443
 [grandtree_pillaro]
@@ -26654,6 +26723,7 @@ model=8,model_1310
 name=Pillar
 occlude=yes
 desc=Wonder what this pillar is for?
+category=grandtree_pillar
 
 // 2444
 [grandtree_trapdoorclosed]
@@ -27833,6 +27903,9 @@ name=Wardrobe
 cursor1=1,cursor_open
 occlude=yes
 desc=I wonder what's inside?
+// 289's category and other form, which its script opens it by.
+category=cupboard_closed
+param=cupboard_other,alrenascupboardopen
 
 // 2525
 [alrenascupboardopen]
@@ -27856,6 +27929,9 @@ name=Wardrobe
 cursor1=1,cursor_search
 occlude=yes
 desc=It's open.
+// 289's category and other form, which its script opens it by.
+category=cupboard_opened
+param=cupboard_other,alrenascupboardshut
 
 // 2526
 [elenagateshut]
@@ -27874,6 +27950,9 @@ name=Door
 cursor1=1,cursor_open
 occlude=no
 desc=The door of a small prison.
+// 289's category and other form, which its script opens it by.
+category=door_open_and_close
+param=next_loc_stage,elenagateopen
 
 // 2527
 [elenagateopen]
@@ -27890,6 +27969,9 @@ model=1,model_27252
 name=Door
 occlude=no
 desc=The door of a small prison.
+// 289's category and other form, which its script opens it by.
+category=door_open_and_close
+param=next_loc_stage,elenagateshut
 
 // 2528
 [bravekdoorshut]
@@ -27902,6 +27984,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=948
 desc=The door is closed.
+// 289's open form, which the door's script opens it by.
+param=next_loc_stage,bravekdooropen
 
 // 2529
 [bravekdooropen]
@@ -28021,6 +28105,9 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=948
 desc=The door is closed.
+// 289's category and other form, which its script opens it by.
+category=door_open_and_close
+param=next_loc_stage,rehnisondooropen
 
 // 2538
 [rehnisondooropen]
@@ -28039,6 +28126,9 @@ name=Door
 occlude=yes
 unknown170=948
 desc=A door.
+// 289's category and other form, which its script opens it by.
+category=door_open_and_close
+param=next_loc_stage,rehnisondoorshut
 
 // 2539
 [rehnisonstairs]
@@ -28083,6 +28173,8 @@ name=Manhole
 cursor1=1,cursor_open
 occlude=yes
 desc=There's a cover over this manhole.
+// 289's other form, which the manhole's script swaps it by.
+param=next_loc_stage,plaguemanholeopen
 
 // 2544
 [plaguemanholeopen]
@@ -28096,6 +28188,8 @@ name=Manhole
 cursor1=1,cursor_climb_down
 occlude=yes
 desc=How dangerous, someone has left this manhole open.
+// 289's other form, which the manhole's script swaps it by.
+param=next_loc_stage,plaguemanholeclosed
 
 // 2545
 [plaguemanholecover]
@@ -29369,6 +29463,10 @@ unknown170=960
 desc=The entrance to the Heroes' Guild.
 
 // 2625
+// 289's (areas/areas_heroes_guild configs): the guild's double door opens by these.
+category=double_door_open_and_close_left
+param=next_loc_stage,inaccastledoubledoorl
+
 [herodoor_r]
 active=yes
 op1=Open
@@ -29385,6 +29483,10 @@ unknown170=960
 desc=The entrance to the Heroes' Guild.
 
 // 2626
+// 289's (areas/areas_heroes_guild configs): the guild's double door opens by these.
+category=double_door_open_and_close_right
+param=next_loc_stage,inaccastledoubledoorr
+
 [grubordoor]
 active=yes
 op1=Open
@@ -31737,6 +31839,8 @@ model=8,model_1746
 name=Sewer valve
 occlude=yes
 desc=This looks like it can be turned.
+// 289's category, which the valves' script finds them by.
+category=hazeelcult_valve
 
 // 2845
 [sewervalve2]
@@ -31747,6 +31851,8 @@ model=8,model_1746
 name=Sewer valve
 occlude=yes
 desc=This looks like it can be turned.
+// 289's category, which the valves' script finds them by.
+category=hazeelcult_valve
 
 // 2846
 [sewervalve3]
@@ -31757,6 +31863,8 @@ model=8,model_1746
 name=Sewer valve
 occlude=yes
 desc=This looks like it can be turned.
+// 289's category, which the valves' script finds them by.
+category=hazeelcult_valve
 
 // 2847
 [sewervalve4]
@@ -31767,6 +31875,8 @@ model=8,model_1746
 name=Sewer valve
 occlude=yes
 desc=This looks like it can be turned.
+// 289's category, which the valves' script finds them by.
+category=hazeelcult_valve
 
 // 2848
 [sewervalve5]
@@ -31777,6 +31887,8 @@ model=8,model_1746
 name=Sewer valve
 occlude=yes
 desc=This looks like it can be turned.
+// 289's category, which the valves' script finds them by.
+category=hazeelcult_valve
 
 // 2849
 [hazeelsewerraft]
@@ -31808,6 +31920,8 @@ name=Wardrobe
 cursor1=1,cursor_open
 occlude=yes
 desc=It's closed.
+// 289's other form, which the cupboards' script swaps it by.
+param=cupboard_other,hazeelcbopen
 
 // 2851
 [hazeelcbopen]
@@ -31830,6 +31944,8 @@ name=Wardrobe
 cursor1=1,cursor_search
 occlude=yes
 desc=It's open.
+// 289's other form, which the cupboards' script swaps it by.
+param=cupboard_other,hazeelcbshut
 
 // 2852
 [hazeelcultcave]
@@ -33587,6 +33703,8 @@ model=0,model_1638
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2990
 [red_worm_junction]
@@ -33602,6 +33720,8 @@ model=0,model_1631
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2991
 [red_worm_diag1]
@@ -33617,6 +33737,8 @@ model=0,model_1664
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2992
 [red_worm_diag3]
@@ -33632,6 +33754,8 @@ model=0,model_1587
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2993
 [red_worm_diagfiller]
@@ -33645,6 +33769,8 @@ model=0,model_1585
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2994
 [red_worm_end_diag]
@@ -33660,6 +33786,8 @@ model=0,model_1708
 name=Vine
 occlude=yes
 desc=Known commonly as Red worm vine.
+// 289's (areas/area_seers/configs/mcgrubors_wood.loc)
+category=red_vine
 
 // 2995
 [chestlocked]
@@ -37374,6 +37502,12 @@ model=8,model_64110
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+// 2011's: Lumbridge Swamp's swamp trees (wiki "Swamp tree" rev 556490, 2011-03-23: Woodcutting 1, 25 xp,
+// normal logs, "the equivalent of dead trees and normal trees"; released 15 March 2011). Cache 786 names
+// each one's stump after it (swamp_lumb_<tree>_stump).
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_medium_tree2_stump
 
 // 3294
 [furnace_upass]
@@ -37455,6 +37589,10 @@ name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=It's covered in strange writing.
+// No stump of its own in cache 786: medium_tree2's (2x2), whose trunk model 64118 this tree shares.
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_medium_tree2_stump
 
 // 3303
 [portcullis_upass]
@@ -38912,6 +39050,8 @@ model=1,model_27408
 name=Gate
 cursor1=1,cursor_open
 desc=A sturdy metal gate.
+// 289's other form, which its script opens it by.
+param=next_loc_stage,inacpip_underground_door
 
 // 3445
 [pip_underground_door2]
@@ -38931,6 +39071,8 @@ model=1,model_27408
 name=Gate
 cursor1=1,cursor_open
 desc=A sturdy metal gate.
+// 289's other form, which its script opens it by.
+param=next_loc_stage,inacpip_underground_door
 
 // 3446
 [inacpip_underground_door]
@@ -38985,6 +39127,9 @@ model=1,model_27408
 name=Cell door
 cursor1=1,cursor_open
 desc=A hastily constructed yet sturdy prison door.
+// 289's category and other form, which its script opens it by.
+category=door_open_and_close
+param=next_loc_stage,inactive_pipprisondoor
 
 // 3464
 [inactive_pipprisondoor]
@@ -39282,6 +39427,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=A wrought iron gate.
+// 289's category and open form (its loc of that id, named inacmetalgateopenl in cache 786), which the gate's script opens it by.
+category=double_door_open_and_close_left
+param=next_loc_stage,inacmetalgateopenl
 
 // 3507
 [mortmyre_metalgateclosed_r]
@@ -39294,6 +39442,9 @@ model=5,model_1511
 name=Gate
 cursor1=1,cursor_open
 desc=A wrought iron gate.
+// 289's category and open form (its loc of that id, named inacmetalgateopenr in cache 786), which the gate's script opens it by.
+category=double_door_open_and_close_right
+param=next_loc_stage,inacmetalgateopenr
 
 // 3508
 [log_druidicspirit]
@@ -39307,6 +39458,9 @@ model=8,model_3595
 name=Rotting log
 occlude=yes
 desc=Not sure if i should sit on that.
+// 289's bloomed form and sound, which the bloom spell's script changes it by.
+param=next_loc_stage,log_druidicspirit2
+param=open_sound,bloom_mushroom
 
 // 3509
 [log_druidicspirit2]
@@ -39331,6 +39485,9 @@ model=8,model_3592
 name=Rotting branch
 occlude=yes
 desc=Not sure if that's any use.
+// 289's bloomed form and sound, which the bloom spell's script changes it by.
+param=next_loc_stage,branch_druidicspirit2
+param=open_sound,bloom_branch
 
 // 3511
 [branch_druidicspirit2]
@@ -39350,6 +39507,9 @@ model=8,model_3601
 name=A small bush
 occlude=yes
 desc=It'll probably die soon.
+// 289's bloomed form and sound, which the bloom spell's script changes it by.
+param=next_loc_stage,peartree_druidicspirit2
+param=open_sound,bloom_pears
 
 // 3513
 [peartree_druidicspirit2]
@@ -45094,6 +45254,10 @@ model=8,model_4135
 name=Broken Wall
 occlude=yes
 desc=Looks like a pile of ancient rubble.
+category=category_226
+param=next_loc_stage,templewall_1
+param=temple_wall_level,0
+op3=hidden
 
 // 4069
 [templewall_1]
@@ -45103,6 +45267,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_2
+param=prev_loc_stage,templewall_base
+param=temple_wall_level,1
+op3=hidden
 
 // 4070
 [templewall_2]
@@ -45112,6 +45281,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_3
+param=prev_loc_stage,templewall_1
+param=temple_wall_level,2
+op3=hidden
 
 // 4071
 [templewall_3]
@@ -45121,6 +45295,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_4
+param=prev_loc_stage,templewall_2
+param=temple_wall_level,3
+op3=hidden
 
 // 4072
 [templewall_4]
@@ -45130,6 +45309,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_5
+param=prev_loc_stage,templewall_3
+param=temple_wall_level,4
+op3=hidden
 
 // 4073
 [templewall_5]
@@ -45139,6 +45323,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_6
+param=prev_loc_stage,templewall_4
+param=temple_wall_level,5
+op3=hidden
 
 // 4074
 [templewall_6]
@@ -45148,6 +45337,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_7
+param=prev_loc_stage,templewall_5
+param=temple_wall_level,6
+op3=hidden
 
 // 4075
 [templewall_7]
@@ -45157,6 +45351,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_8
+param=prev_loc_stage,templewall_6
+param=temple_wall_level,7
+op3=hidden
 
 // 4076
 [templewall_8]
@@ -45166,6 +45365,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=The starting of a wall.
+category=category_226
+param=next_loc_stage,templewall_9
+param=prev_loc_stage,templewall_7
+param=temple_wall_level,8
+op3=hidden
 
 // 4077
 [templewall_9]
@@ -45175,6 +45379,11 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=It's nearly a wall.
+category=category_226
+param=next_loc_stage,templewall_10
+param=prev_loc_stage,templewall_8
+param=temple_wall_level,9
+op3=hidden
 
 // 4078
 [templewall_10]
@@ -45184,6 +45393,10 @@ model=8,model_4134
 name=Temple wall
 occlude=yes
 desc=A rebuilt wall.
+category=category_226
+param=temple_wall_level,10
+param=prev_loc_stage,templewall_9
+op3=hidden
 
 // 4079
 [templewallcorner_base]
@@ -45192,6 +45405,10 @@ model=8,model_4137
 name=Broken Wall
 occlude=yes
 desc=The broken wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_1
+param=temple_wall_level,0
+op3=hidden
 
 // 4080
 [templewallcorner_1]
@@ -45201,6 +45418,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_2
+param=prev_loc_stage,templewallcorner_base
+param=temple_wall_level,1
+op3=hidden
 
 // 4081
 [templewallcorner_2]
@@ -45210,6 +45432,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_3
+param=prev_loc_stage,templewallcorner_1
+param=temple_wall_level,2
+op3=hidden
 
 // 4082
 [templewallcorner_3]
@@ -45219,6 +45446,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_4
+param=prev_loc_stage,templewallcorner_2
+param=temple_wall_level,3
+op3=hidden
 
 // 4083
 [templewallcorner_4]
@@ -45228,6 +45460,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_5
+param=prev_loc_stage,templewallcorner_3
+param=temple_wall_level,4
+op3=hidden
 
 // 4084
 [templewallcorner_5]
@@ -45237,6 +45474,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_6
+param=prev_loc_stage,templewallcorner_4
+param=temple_wall_level,5
+op3=hidden
 
 // 4085
 [templewallcorner_6]
@@ -45246,6 +45488,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_7
+param=prev_loc_stage,templewallcorner_5
+param=temple_wall_level,6
+op3=hidden
 
 // 4086
 [templewallcorner_7]
@@ -45255,6 +45502,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_8
+param=prev_loc_stage,templewallcorner_6
+param=temple_wall_level,7
+op3=hidden
 
 // 4087
 [templewallcorner_8]
@@ -45264,6 +45516,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The partially repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_9
+param=prev_loc_stage,templewallcorner_7
+param=temple_wall_level,8
+op3=hidden
 
 // 4088
 [templewallcorner_9]
@@ -45273,6 +45530,11 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The nearly repaired wall of a desicrated temple.
+category=category_226
+param=next_loc_stage,templewallcorner_10
+param=prev_loc_stage,templewallcorner_8
+param=temple_wall_level,9
+op3=hidden
 
 // 4089
 [templewallcorner_10]
@@ -45282,6 +45544,10 @@ model=8,model_4136
 name=Temple wall
 occlude=yes
 desc=The repaired wall of a temple.
+category=category_226
+param=prev_loc_stage,templewallcorner_9
+param=temple_wall_level,10
+op3=hidden
 
 // 4090
 [templefire_altar]
@@ -45302,6 +45568,7 @@ name=Fire altar
 cursor1=1,cursor_firemaking
 occlude=yes
 desc=An ancient fire altar.
+op3=hidden
 
 // 4092
 [templefire_altar_nofire_broken]
@@ -45319,6 +45586,7 @@ model=8,model_4138
 name=Funeral Pyre
 occlude=yes
 desc=A place to cremate the dead. Needs some wood.
+op4=hidden
 
 // 4094
 [temple_pyre_logs]
@@ -45328,6 +45596,8 @@ model=8,model_4138
 name=Funeral pyre
 occlude=yes
 desc=A place to cremate the dead. Needs a body.
+category=category_2051
+param=next_loc_stage,temple_pyre_bones_logs
 
 // 4095
 [temple_pyre_oak]
@@ -45341,6 +45611,8 @@ model=8,model_4138
 name=Funeral pyre
 occlude=yes
 desc=A place to cremate the dead. Needs a body.
+category=category_2051
+param=next_loc_stage,temple_pyre_bones_oak
 
 // 4096
 [temple_pyre_willow]
@@ -45350,6 +45622,8 @@ model=8,model_4138
 name=Funeral pyre
 occlude=yes
 desc=A place to cremate the dead. Needs a body.
+category=category_2051
+param=next_loc_stage,temple_pyre_bones_willow
 
 // 4097
 [temple_pyre_maple]
@@ -45363,6 +45637,8 @@ model=8,model_4138
 name=Funeral pyre
 occlude=yes
 desc=A place to cremate the dead. Needs a body.
+category=category_2051
+param=next_loc_stage,temple_pyre_bones_maple
 
 // 4098
 [temple_pyre_yew]
@@ -45372,6 +45648,8 @@ model=8,model_4138
 name=Funeral pyre
 occlude=yes
 desc=A place to cremate the dead. Needs a body.
+category=category_2051
+param=next_loc_stage,temple_pyre_bones_yew
 
 // 4099
 [afr_hotel_bed_multi]
@@ -45391,6 +45669,9 @@ name=Funeral pyre
 cursor1=1,cursor_firemaking
 occlude=yes
 desc=A place to cremate the dead. Needs a light.
+category=category_2052
+param=funeral_pyre_struct,pyre_logs
+op4=hidden
 
 // 4101
 [temple_pyre_bones_oak]
@@ -45405,6 +45686,9 @@ name=Funeral pyre
 cursor1=1,cursor_firemaking
 occlude=yes
 desc=A place to cremate the dead. Needs a light.
+category=category_2052
+param=funeral_pyre_struct,pyre_oak_logs
+op4=hidden
 
 // 4102
 [temple_pyre_bones_willow]
@@ -45415,6 +45699,9 @@ name=Funeral pyre
 cursor1=1,cursor_firemaking
 occlude=yes
 desc=A place to cremate the dead. Needs a light.
+category=category_2052
+param=funeral_pyre_struct,pyre_willow_logs
+op4=hidden
 
 // 4103
 [temple_pyre_bones_maple]
@@ -45429,6 +45716,9 @@ name=Funeral pyre
 cursor1=1,cursor_firemaking
 occlude=yes
 desc=A place to cremate the dead. Needs a light.
+category=category_2052
+param=funeral_pyre_struct,pyre_maple_logs
+op4=hidden
 
 // 4104
 [temple_pyre_bones_yew]
@@ -45439,6 +45729,9 @@ name=Funeral pyre
 cursor1=1,cursor_firemaking
 occlude=yes
 desc=A place to cremate the dead. Needs a light.
+category=category_2052
+param=funeral_pyre_struct,pyre_yew_logs
+op4=hidden
 
 // 4105
 [afr_hairdryer_multi]
@@ -47165,6 +47458,8 @@ model=1,model_4337
 name=Door
 cursor1=1,cursor_open
 desc=I'm sure the animal is glad its fur was put to good use.
+category=door_closed
+param=next_loc_stage,viking_fur_door_open
 
 // 4251
 [viking_fur_door_open]
@@ -47174,6 +47469,8 @@ active=yes
 model=1,model_4338
 name=Door
 desc=I'm sure the animal is glad its fur was put to good use.
+category=door_opened
+param=next_loc_stage,viking_fur_door
 
 // 4252
 [viking_chest_closed]
@@ -52033,6 +52330,7 @@ name=Maple tree
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=I bet this makes good syrup!
+op3=hidden
 
 // 4683
 [misc_harp]
@@ -52852,6 +53150,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, full of bananas.
+// 289's server keys (mm_bananatreefull, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreefour
 
 // 4750
 [mm_bananatreefour]
@@ -52866,6 +53167,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, with lots of bananas.
+// 289's server keys (mm_bananatreefour, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreethree
 
 // 4751
 [mm_bananatreethree]
@@ -52880,6 +53184,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, with many bananas.
+// 289's server keys (mm_bananatreethree, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreetwo
 
 // 4752
 [mm_bananatreetwo]
@@ -52894,6 +53201,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, with a few bananas.
+// 289's server keys (mm_bananatreetwo, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreeone
 
 // 4753
 [mm_bananatreeone]
@@ -52908,6 +53218,9 @@ name=Banana Tree
 cursor1=1,cursor_search
 occlude=yes
 desc=It's a banana tree, with but one banana.
+// 289's server keys (mm_bananatreeone, quests/quest_mm/configs/quest_mm.loc).
+category=banana_tree
+param=next_loc_stage,mm_bananatreeempty
 
 // 4754
 [mm_bananatreeempty]
@@ -55938,6 +56251,7 @@ recol1s=7296
 recol1d=32665
 model=8,model_1716
 occlude=yes
+op3=hidden
 
 // 5037
 [trollrescue_icy_rock_big]
@@ -56524,6 +56838,7 @@ blockwalk=yes
 model=8,model_63457
 name=Well
 occlude=yes
+category=well
 
 // 5087
 [pottery_oven_5087]
@@ -56879,6 +57194,7 @@ name=Vines
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=A closed overgrown dungeon entrance
+op3=hidden
 
 // 5104
 [karam_dungeon_vineblocking2]
@@ -56891,6 +57207,7 @@ name=Vines
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=A closed overgrown dungeon entrance
+op3=hidden
 
 // 5105
 [karam_dungeon_vineblocking3]
@@ -56903,6 +57220,7 @@ name=Vines
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=A closed overgrown dungeon entrance
+op3=hidden
 
 // 5106
 [karam_dungeon_vineblocking4]
@@ -56915,6 +57233,7 @@ name=Vines
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=A closed overgrown dungeon entrance
+op3=hidden
 
 // 5107
 [karam_dungeon_vineblocking5]
@@ -56927,6 +57246,7 @@ name=Vines
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=Thick vines blocking your way.
+op3=hidden
 
 // 5108
 [karam_cavewall_vine]
@@ -68038,6 +68358,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=369
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,dwarf_keldagrim_door_interior_poor_open
 
 // 6103
 [dwarf_keldagrim_door_interior_poor_open]
@@ -68050,6 +68372,8 @@ name=Door
 occlude=yes
 unknown170=369
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,dwarf_keldagrim_door_interior_poor
 
 // 6104
 [dwarf_keldagrim_door_interior]
@@ -68061,6 +68385,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=369
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,dwarf_keldagrim_door_interior_open
 
 // 6105
 [dwarf_keldagrim_door_interior_open]
@@ -68070,6 +68396,8 @@ model=1,model_5913
 name=Door
 occlude=yes
 unknown170=369
+category=door_opened
+param=next_loc_stage,dwarf_keldagrim_door_interior
 
 // 6106
 [dwarf_keldagrim_door]
@@ -68081,6 +68409,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=369
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,dwarf_keldagrim_door_open
 
 // 6107
 [dwarf_keldagrim_door_open]
@@ -68091,6 +68421,8 @@ name=Door
 occlude=yes
 unknown170=369
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,dwarf_keldagrim_door
 
 // 6108
 [dwarf_keldagrim_door_poor]
@@ -68106,6 +68438,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=369
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,dwarf_keldagrim_door_poor_open
 
 // 6109
 [dwarf_keldagrim_door_poor_open]
@@ -68120,6 +68454,8 @@ name=Door
 occlude=yes
 unknown170=369
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,dwarf_keldagrim_door_poor
 
 // 6110
 [dwarf_keldagrim_door_ornate]
@@ -68131,6 +68467,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=369
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,dwarf_keldagrim_door_ornate_open
 
 // 6111
 [dwarf_keldagrim_door_ornate_open]
@@ -68141,6 +68479,8 @@ name=Door
 occlude=yes
 unknown170=369
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,dwarf_keldagrim_door_ornate
 
 // 6112
 [dwarf_keldagrim_door_ornate_mirror]
@@ -68176,6 +68516,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=369
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,dwarf_keldagrim_door_palace_open
 
 // 6115
 [dwarf_keldagrim_door_palace_open]
@@ -68187,6 +68529,8 @@ model=1,model_5914
 name=Door
 occlude=yes
 unknown170=369
+category=door_opened
+param=next_loc_stage,dwarf_keldagrim_door_palace
 
 // 6117
 [dwarf_keldagrim_house_side_chimney]
@@ -119510,6 +119854,9 @@ model=8,model_64108
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall1_v2_stump
 
 // 9355
 [swamp_lumb_treesmall2_v2]
@@ -119525,6 +119872,9 @@ model=8,model_64122
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall2_v2_stump
 
 // 9356
 [cave_entrance_9356]
@@ -119591,6 +119941,9 @@ model=8,model_64144
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall3_v2_stump
 
 // 9368
 [tzhaar_fightpit_door_closed]
@@ -119865,6 +120218,9 @@ model=8,model_64109
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall1_1x1_stump
 
 // 9388
 [swamp_lumb_treesmall2_1x1]
@@ -119880,6 +120236,9 @@ model=8,model_64173
 name=Swamp tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall2_1x1_stump
 
 // 9389
 [swamp_lumb_tree_stump]
@@ -148771,6 +149130,7 @@ model=8,model_1410
 name=Well
 occlude=yes
 desc=Best used with a bucket.
+category=well
 
 // 11794
 [fai_falador_barbers_chair]
@@ -149646,6 +150006,10 @@ model=8,model_64108
 name=Dead tree
 cursor1=1,cursor_woodcutting
 occlude=yes
+// No stump of its own in cache 786: treesmall1_v2's, whose one model (64108) this dead tree shares.
+op3=hidden
+category=tree
+param=next_loc_stage,swamp_lumb_treesmall1_v2_stump
 
 // 11867
 [swamp_lumb_water_roots]
@@ -272490,6 +272854,7 @@ model=8,model_23444
 model=8,model_23448
 name=Range
 occlude=yes
+category=cooking_oven
 
 // 22714
 [dorgesh_cooking_range2]
@@ -272505,6 +272870,7 @@ model=8,model_23445
 model=8,model_23447
 name=Range
 occlude=yes
+category=cooking_oven
 
 // 22715
 [dorgesh_sink]
@@ -288221,6 +288587,7 @@ model=8,model_25044
 name=Well
 occlude=yes
 desc=Best used with a bucket.
+category=well
 
 // 24167
 [fai_varrock_spearwall]
@@ -289790,6 +290157,7 @@ model=8,model_12616
 model=8,model_25042
 name=Range
 occlude=yes
+category=cooking_oven
 
 // 24285
 [fireplace_24285]
@@ -346266,6 +346634,8 @@ recol2d=1451
 model=8,model_32061
 name=Funeral pyre
 occlude=yes
+category=category_2051
+param=next_loc_stage,temple_pyre_bones_magic
 
 // 29182
 [temple_pyre_bones_magic]
@@ -346279,6 +346649,9 @@ model=8,model_32061
 name=Funeral pyre
 cursor1=1,cursor_firemaking
 occlude=yes
+category=category_2052
+param=funeral_pyre_struct,pyre_magic_logs
+op4=hidden
 
 // 29183
 [loc_29183]
@@ -364370,6 +364743,9 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=960
 desc=Sturdy looking door.
+// 289's priestperiltempledoorl's category, and cache 786's open form of this door, which the temple doors' script opens it by.
+category=double_door_open_and_close_left
+param=next_loc_stage,inactive_fai_morytania_doorl
 
 // 30708
 [large_door_30708]
@@ -364384,6 +364760,9 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=960
 desc=Sturdy looking door.
+// 289's priestperiltempledoorr's category, and cache 786's open form of this door, which the temple doors' script opens it by.
+category=double_door_open_and_close_right
+param=next_loc_stage,inactive_fai_morytania_door
 
 // 30709
 [inactive_fai_morytania_doorl]
@@ -376909,6 +377288,9 @@ name=Large door
 occlude=yes
 unknown170=960
 desc=A sturdy wooden door.
+// large_door_33060 open (the Wizards' Tower basement's doors).
+category=door_opened
+param=next_loc_stage,large_door_33060
 
 // 31829
 [di2_cave_door_metal_open]
@@ -383944,6 +384326,8 @@ model=8,model_37215
 name=Root
 cursor1=1,cursor_search
 occlude=yes
+// 289's largeroot_gnome / largeroot2_gnome (The Grand Tree's roots; their ids are compost bins in cache 786).
+category=grandtree_root
 
 // 32320
 [di2_largeroot_gnome_02]
@@ -383959,6 +384343,8 @@ model=8,model_37201
 name=Root
 cursor1=1,cursor_search
 occlude=yes
+// 289's largeroot_gnome / largeroot2_gnome (The Grand Tree's roots; their ids are compost bins in cache 786).
+category=grandtree_root
 
 // 32321
 [di2_gargoyle]
@@ -394506,6 +394892,11 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=960
 desc=A sturdy wooden door.
+// The Wizards' Tower basement's three doors (l48_149). Cache 786's large_door_31828 is this door
+// open: the same model (616), recolours, name and examine, with op1 Close. 2011 wiki, Rune
+// Mysteries rev 550888: Sedridor, behind the 3108,9570 door, is to be found in the basement.
+category=door_closed
+param=next_loc_stage,large_door_31828
 
 // 33061
 [mirror_33061]
@@ -417701,6 +418092,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=945
 desc=The door is closed.
+category=door_closed
+param=next_loc_stage,door_34808
 
 // 34808
 [door_34808]
@@ -417726,6 +418119,8 @@ name=Door
 occlude=yes
 unknown170=945
 desc=The door is open.
+category=door_opened
+param=next_loc_stage,area_ardougne_door1_closed
 
 // 34809
 [area_ardougne_door1_closed_reverse]
@@ -467740,6 +468135,12 @@ model=8,model_64866
 name=Oak
 cursor1=1,cursor_woodcutting
 occlude=yes
+// 2011's: the graphically updated oaks north of Port Sarim (wiki "Oak tree" rev 545642, 2011-05-17) are
+// cache 786's oak_38731 and this, its twin (model 64866). Its stump is ffh_oak_tree_stump_var1 (model 64865),
+// as oak_38731's (64863) is ffh_oak_tree_stump (64864).
+op3=hidden
+category=tree
+param=next_loc_stage,ffh_oak_tree_stump_var1
 
 // 38733
 [clanwars_broken_wall01]
@@ -468010,6 +468411,13 @@ model=8,model_64873
 name=Yew
 cursor1=1,cursor_woodcutting
 occlude=yes
+// 2011's: "As of April 4th, all trees from Falador's south entrance to Rimmington have received a new
+// graphical look, including yew trees"; "four Yews" near Rimmington (wiki "Yew tree" rev 562413,
+// 2011-05-21). Cache 786 places this trunk there (yew_38758 is its canopy, a level up). Its stump is
+// ffh_yew_tree_stump (model 64872, beside this trunk's 64873).
+op3=hidden
+category=tree
+param=next_loc_stage,ffh_yew_tree_stump
 
 // 38756
 [clanwars_leaves_01]

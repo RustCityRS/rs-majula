@@ -1,0 +1,438 @@
+// Summoning's familiars: the summon, the familiar's timer, Renew, Dismiss, Call, the catch-up,
+// logout, login and death. Follower Details' and the orb's buttons are lore_orb.rs2's.
+// 2011's: cache 786: Follower Details is interface 662 (lore_stats_side), shown in side tab 95
+// (548:220 fixed, 746:104 resizable), whose "stone" is the Summoning orb (747). What it shows it
+// reads from vars (.claude/647-summoning-inventory.md, sections 1.2 and 2):
+//   follower_obj (448)      the familiar's pouch: its level (param_394) and scroll (enum 1283)
+//   lore_npc_head (1174)    the head, and the name (enum 1279)
+//   varbits 4534 / 4290     minutes left / the half minute (lore_timer_var, 1176)
+//   lore_spell_points (1177) the special move bar, 0-60
+//   varbit 4288             the special move's cost (lore_npc_stats, 1175)
+//   varcstr 204 / 205       the special move's name / description
+//   varc 1436               1 adds a plain "Cast" to the icon; 0 leaves it a target-only move
+// The pouch's own params and lore_familiar's row are what a familiar is: its level is the
+// pouch's param_394, the only level the client reads (inventory section 7).
+
+// Whether a Summoning familiar is out. The client reads 0 (hans) as none too
+// ([clientscript,lore_head_update]).
+[proc,lore_has_familiar]()(boolean)
+if (%lore_npc_head = null | %lore_npc_head = hans) {
+    return(false);
+}
+return(true);
+
+// The lore_familiar row of the familiar out.
+[proc,lore_familiar_row]()(dbrow)
+if (%follower_obj = null) {
+    return(null);
+}
+db_find(lore_familiar:pouch, %follower_obj);
+return(db_findnext);
+
+// The half minutes the familiar has left: varbit 4534's minutes and varbit 4290's half minute.
+// 2011's: cache 786: clientscript 752 (lore_timer_values_update) shows "M.00" or "M.30" from
+// the two, so the familiar's time is kept in half minutes.
+[proc,lore_time_left]()(int)
+return(calc(%varplayerbit_4534 * 2 + %varplayerbit_4290));
+
+[proc,lore_set_time_left](int $halves)
+%varplayerbit_4534 = calc($halves / 2);
+%varplayerbit_4290 = calc($halves % 2);
+
+// Summon on any of the 78 pouches (iop4).
+// 2011's: the pouch's ops are Use, Summon, Destroy, Examine (HemCMqn3Y3E 2009-11-20 @203;
+// JQZnlZk0KqE 2011-05-24 @406); cache 786 puts Summon at iop4.
+[opheld4,_lore_pouch]
+~lore_summon_pouch(last_item, last_slot);
+
+[proc,lore_summon_pouch](obj $pouch, int $slot)
+if (map_members = ^false) {
+    mes(^mes_members_do_that);
+    return;
+}
+db_find(lore_familiar:pouch, $pouch);
+def_dbrow $row = db_findnext;
+if ($row = null) {
+    return;
+}
+if (~lore_has_familiar = true | npc_finduid(%follower_uid) = true) {
+    // Void's, unconfirmed: the line (Summoning.kt, summonFamiliar). No recording has a second
+    // follower; the 2011 wiki's Summoning (20 May 2011): "Only one familiar can be summoned at a
+    // time".
+    mes("You already have a follower.");
+    return;
+}
+if (~lore_pouch_level_met($pouch) = false) {
+    // Void's, unconfirmed: the line (Summoning.kt, itemOption "Summon").
+    mes("You are not high enough level to use this pouch.");
+    return;
+}
+// 2011's: the 2011 wiki's Summoning points (12 Dec 2010): the familiar's point cost is taken
+// at once.
+if (stat(animallore) < db_getfield($row, lore_familiar:points, 0)) {
+    // Void's, unconfirmed: the line is only a TODO in Void (Summoning.kt, summonFamiliar).
+    mes("You don't have enough summoning energy to summon this familiar.");
+    return;
+}
+if (~lore_summoning_free(coord) = true) {
+    // 2011's: woiEaTARCqk 2011-01 @177; lJyvAI0efmA 2011-01-15 @110; HemCMqn3Y3E 2009-11-20
+    // @168, three times in the obelisk's cave.
+    mes("You are standing in a Summoning-free area. You must move out of this area to summon a familiar.");
+    return;
+}
+def_obj $scroll = db_getfield($row, lore_familiar:scroll, 0);
+if (~lore_summon($row, ~lore_special_name($scroll), "", false) = false) {
+    return;
+}
+inv_delslot(inv, $slot);
+
+// Whether the player meets the pouch's own level and gates.
+// 2011's: cache 786: the level is the pouch's param_394; param_770 / param_771 a stat and level
+// it also needs; param_764 / param_765 the quests it needs, by quest-list row (131 Wolf Whistle,
+// 146 In Pyre Need). The same gates as infusing it (lore_pouches_possible).
+// No source found: a line of its own for a quest the pouch needs; the level's line is used.
+// In Pyre Need is not in this server's content, so no one has done it.
+[proc,lore_pouch_level_met](obj $pouch)(boolean)
+if (stat_base(animallore) < oc_param($pouch, param_394)) {
+    return(false);
+}
+if (oc_param($pouch, param_770) ! null) {
+    if (stat_base(oc_param($pouch, param_770)) < oc_param($pouch, param_771)) {
+        return(false);
+    }
+}
+if (oc_param($pouch, param_764) = ^questlist_wolf & %wolf_quest < ^wolf_complete) {
+    return(false);
+}
+if (oc_param($pouch, param_765) ! -1) {
+    return(false);
+}
+return(true);
+
+// The special move's name: its scroll's, without " scroll" (cache 786: "Howl scroll" is the
+// spirit wolf's Howl, as the 2011 wiki's Special moves (17 Apr 2011) names the moves).
+// No source found: the special move's description (varcstr 205) for the skill's familiars. The
+// recordings show only the spirit wolf's ("Makes NPCs flee for a short time", HemCMqn3Y3E
+// 2009-11-20 @206); the moves themselves are the skill's later work.
+[proc,lore_special_name](obj $scroll)(string)
+if ($scroll = null) {
+    return("");
+}
+def_string $name = oc_name($scroll);
+def_int $length = string_length($name);
+if ($length > 7) {
+    if (compare(substring($name, calc($length - 7), $length), " scroll") = 0) {
+        return(substring($name, 0, calc($length - 7)));
+    }
+}
+return($name);
+
+// Summons the familiar of a lore_familiar row beside the player, as their follower, and shows
+// Follower Details. The caller checks what it must (level, points, place) and takes the pouch
+// when this returns true. $quest is Wolf Whistle's summon.
+[proc,lore_summon](dbrow $row, string $special_name, string $special_desc, boolean $quest)(boolean)
+if (~lore_has_familiar = true | npc_finduid(%follower_uid) = true) {
+    // Void's, unconfirmed: the line (Summoning.kt). No recording has a second follower.
+    mes("You already have a follower.");
+    return(false);
+}
+def_npc $npc = db_getfield($row, lore_familiar:npc, 0);
+~lore_spawn($npc);
+~lore_summon_graphic($npc);
+if ($quest = false) {
+    // 2011's: the 2011 wiki's Summoning familiars (23 May 2011): the points a summon takes and
+    // its xp (lore_familiar's points and summon_xp).
+    stat_sub(animallore, db_getfield($row, lore_familiar:points, 0), 0);
+    stat_advance(animallore, db_getfield($row, lore_familiar:summon_xp, 0));
+} else {
+    // 2011's: the bar reads "60/60 special move points remaining" on the quest's summon
+    // (HemCMqn3Y3E @208; JQZnlZk0KqE @410). It fills on its own while no familiar is out
+    // ([timer,lore_familiar_clock]), so a player reaching the attic has it full.
+    %lore_spell_points = 60;
+}
+// No source found: any points or xp for the quest's summon. Its points stand at 1/1 with the
+// wolf out (HemCMqn3Y3E 2009-11-20 @206) and no xp shows before the reward.
+
+// 2011's: the hourglass reads the familiar's minutes at the summon: "6.00" for the spirit wolf
+// (HemCMqn3Y3E @206; JQZnlZk0KqE @410); the minutes are the 2011 wiki's (lore_familiar).
+~lore_set_time_left(calc(db_getfield($row, lore_familiar:minutes, 0) * 2));
+%varplayerbit_4288 = db_getfield($row, lore_familiar:special_cost, 0);
+// 2011's: cache 786: the client takes the scroll (enum 1283), the level (param_394) and the
+// layer to show (familiar or pet) from follower_obj, and only the skill's own pouches are in
+// its enums: the quest's pouch (12526, wolf_wolf_pouch) is in none, and with it the panel would
+// show the pet layer and count bones. So the quest's wolf is sent as the skill's spirit wolf
+// pouch (12047, the row's pouch). With that the client counts Howl scrolls 12425, not the
+// quest's 12529: the count under the icon reads 0 and the icon draws greyed, where the
+// recordings show 10 (HemCMqn3Y3E @206).
+// No source found: how 2011 made the quest's scrolls count there. To be checked in the client.
+%follower_obj = db_getfield($row, lore_familiar:pouch, 0);
+%lore_npc_head = $npc;
+~lore_show_details($special_name, $special_desc);
+settimer(lore_familiar_clock, 50);
+return(true);
+
+// The familiar's npc beside the player, following them.
+[proc,lore_spawn](npc $npc)
+npc_add(coord, $npc, ^max_32bit_int);
+%follower_uid = npc_uid;
+%npc_attacking_uid = uid;
+npc_setmode(playerfollow);
+// Its catch-up ([ai_timer,_lore_familiar]) looks every tick.
+npc_settimer(1);
+
+// The active npc's summon graphic.
+// 2011's: the wolf appears inside a ring of pale blue sparkles rising from the floor
+// (HemCMqn3Y3E 2009-11-20 @204; JQZnlZk0KqE 2011-05-24 @408-410).
+// Void's, unconfirmed: the graphic's ids, 1314 for a one-tile familiar and 1315 for a larger
+// one (summoning.gfx.toml, summon_familiar_size_1 and _2).
+[proc,lore_summon_graphic](npc $npc)
+if (nc_size($npc) > 1) {
+    spotanim_npc(spotanim_1315, 0, 0);
+} else {
+    spotanim_npc(spotanim_1314, 0, 0);
+}
+
+// The special move's strings, then Follower Details.
+// The vars first, the name and description before the pouch: the client builds the special
+// move's icon when follower_obj or varcstr 205 arrives (clientscript 211, on both 662 and 747),
+// from what the others hold then.
+[proc,lore_show_details](string $special_name, string $special_desc)
+%varclient_1723 = $special_name;
+%varclient_1724 = $special_desc;
+// Target-only: Howl is aimed at an npc (f10: "aim it at the giant wolpertinger").
+// No source found: which of the skill's moves take a plain "Cast"; the moves are later work.
+%lore_spell_op_binary = 0;
+~lore_open_details;
+
+// Opens Follower Details in side tab 95 and turns the client to it.
+// 2011's: the side panel switches by itself to the Follower Details tab on a summon (all
+// years: HemCMqn3Y3E 2009-11-20 @204; 2EfU5Mrh8Kc 2011-05-24 @237; JQZnlZk0KqE 2011-05-24 @408).
+[proc,lore_open_details]
+// An npc target on the special move's icon (child 0, made by clientscript 606), on the panel
+// and on the orb: events follow the open, which drops those set before it.
+def_int $target = ~inv_useon(^no_op, ^useon_npc, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op);
+if (getwindowmode = ^windowmode_small) {
+    if_opensub(lore_stats_side, toplevel:side95);
+} else {
+    if_opensub(lore_stats_side, toplevel_fullscreen:side95);
+}
+if_setevents(lore_stats_side:spell_icon, 0, 0, ^no_op, $target, 0, false, false);
+if_setevents(topstat_lore:spell_icon, 0, 0, ^no_op, $target, 0, false, false);
+// The orb's own "Follower Details" turns to tab 95 the same way (clientscript
+// lore_switchside_op(95, ...) sets the client's selected side).
+if_settabactive(95);
+// inv 530 goes to the client with the panel, which keeps it up to date while a familiar is out:
+// Items Kept on Death reads it (cache 786, [proc,script4592]). The panel's backdrop takes no
+// clicks.
+inv_transmit(lore_bob, lore_stats_side:com_0);
+
+// The familiar's clock: every 30 seconds, as the hourglass counts.
+// 2011's:
+// - the 2011 wiki's Special moves (17 Apr 2011): the bar refills "15 points per every 30
+//   seconds" to its 60, and "the level of the special moves energy remains with the player even
+//   after a familiar is gone", so it fills with no familiar out too;
+// - the 2011 wiki's Summoning points (12 Dec 2010): a familiar drains, over its life, its level
+//   in points counting the summon's cost (a bunyip, level 68, takes 7 at once and 61 over its
+//   life); "the familiar is not dismissed when the player's points reach 0";
+// - the 2011 wiki's Beast of Burden (17 Apr 2011): "You have 1 minute before your familiar
+//   vanishes." and "You have 30 seconds before your familiar vanishes.", then it goes; the 2011
+//   wiki's Summoning/Starting (22 Apr 2011): the familiar disappears when its time runs out.
+// No source found: how the drain is spread; here evenly over the half minutes, the rest of the
+// division falling in the later ones. The warnings' tick-tock sound (Beast of Burden) has no
+// synth id yet.
+// A normal timer, not a soft one: it writes varbits, which needs protected access, so it waits
+// while a modal is open.
+[timer,lore_familiar_clock]
+if (%lore_spell_points < 60) {
+    %lore_spell_points = min(60, calc(%lore_spell_points + 15));
+}
+if (~lore_has_familiar = false) {
+    if (%lore_spell_points >= 60) {
+        cleartimer(lore_familiar_clock);
+    }
+    return;
+}
+def_int $left = ~lore_time_left;
+if ($left <= 0) {
+    ~lore_dismiss;
+    return;
+}
+$left = calc($left - 1);
+~lore_set_time_left($left);
+~lore_drain($left);
+if ($left = 2) {
+    mes("You have 1 minute before your familiar vanishes.");
+} else if ($left = 1) {
+    mes("You have 30 seconds before your familiar vanishes.");
+} else if ($left = 0) {
+    ~lore_dismiss;
+}
+
+// The points the familiar takes as its time reaches $left half minutes.
+[proc,lore_drain](int $left)
+def_dbrow $row = ~lore_familiar_row;
+if ($row = null) {
+    return;
+}
+def_int $life = calc(db_getfield($row, lore_familiar:minutes, 0) * 2);
+def_int $drain = calc(oc_param(%follower_obj, param_394) - db_getfield($row, lore_familiar:points, 0));
+if ($life <= 0 | $drain <= 0 | $left >= $life) {
+    return;
+}
+def_int $gone = calc($life - $left);
+def_int $points = calc(($gone * $drain) / $life - (($gone - 1) * $drain) / $life);
+$points = min($points, stat(animallore));
+if ($points > 0) {
+    stat_sub(animallore, $points, 0);
+}
+
+// Renew Familiar: another pouch of the same familiar puts its time back to full.
+// 2011's: the news post "Summoning Upgrade and Hairstyles" (28 Apr 2009): a familiar can be
+// renewed "when it has dropped below two and a half minutes"; the 2011 wiki's Summoning screen
+// (26 Mar 2011): "at 2:30 minutes or less", with an unnoted pouch of the same familiar, and the
+// timer goes back to 100%.
+// Void's, unconfirmed: the lines (Summoning.kt, renewFamiliar), and the summon graphic again.
+// Void's limit is 2:50; its line is given 2011's 2:30.
+// No source found: points or xp for a renew; none, as in Void.
+[proc,lore_renew]
+if (~lore_has_familiar = false) {
+    return;
+}
+def_dbrow $row = ~lore_familiar_row;
+if ($row = null) {
+    return;
+}
+if (~lore_time_left > 5) {
+    mes("You need to have 2:30 or less remaining before you can renew your familiar.");
+    return;
+}
+def_obj $pouch = db_getfield($row, lore_familiar:pouch, 0);
+if (inv_total(inv, $pouch) < 1) {
+    mes("You need a <lowercase(oc_name($pouch))> to renew your familiar's timer.");
+    return;
+}
+inv_del(inv, $pouch, 1);
+~lore_set_time_left(calc(db_getfield($row, lore_familiar:minutes, 0) * 2));
+if (npc_finduid(%follower_uid) = true) {
+    ~lore_summon_graphic(npc_type);
+}
+mes("You use your remaining pouch to renew your familiar.");
+
+// Call Follower: the familiar comes to the player's side.
+// 2011's: the 2011 wiki's Summoning/Starting (22 Apr 2011): the familiar reappears at the
+// player's side.
+// 2011's: NeKyVDCaLpA 2011-04-27 @78: the line when it does not fit (a war tortoise called into a
+// small hut; that the click was Call Follower is inferred).
+// Void's, unconfirmed: the summon graphic on a call (Summoning.kt, callFollower).
+// 2011's: the 2011 wiki's Summoning/Starting (22 Apr 2011): "While in combat when called it will
+// engage in the fight provided it is a multi-way combat zone." (the KB's "Summoning - The
+// Basics", Nov 2011, says the same). The player's foe is the npc fighting them, within combat's
+// eight ticks (npc_combat.rs2, npc_check_notcombat); lore_combat.rs2 sets the familiar on it.
+[proc,lore_call]
+if (~lore_has_familiar = false) {
+    return;
+}
+if (npc_finduid(%follower_uid) = false) {
+    ~lore_spawn(%lore_npc_head);
+}
+def_coord $to = map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk);
+if ($to = null) {
+    mes("Your familiar is too large to fit into the area you are standing in. Move into a larger space and try again.");
+    return;
+}
+npc_tele($to);
+npc_setmode(playerfollow);
+~lore_summon_graphic(npc_type);
+if (add(%lastcombat, 8) > map_clock & %aggressive_npc ! null & ~lore_familiar_fights(false) = true) {
+    ~lore_familiar_set_on(%aggressive_npc);
+}
+
+// The familiar keeps up with its owner: one left on another level or far behind (a teleport,
+// stairs) is put back beside them.
+// From 289's [ai_timer,_petcat] (quest_fluffs/scripts/pet.rs2).
+// No source found: the distance at which 2011's familiars caught up; 289's cat's 15 is used.
+[ai_timer,_lore_familiar]
+if (finduid(%npc_attacking_uid) = false) {
+    npc_del;
+    return;
+}
+if (%follower_uid ! npc_uid) {
+    // Not the owner's familiar any more.
+    npc_del;
+    return;
+}
+if (coordy(coord) ! coordy(npc_coord) | npc_range(coord) > 15) {
+    npc_tele(map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk));
+    npc_setmode(playerfollow);
+} else if (npc_getmode = null) {
+    // Its fight over (its foe dead or gone: lore_combat.rs2), it follows again.
+    npc_setmode(playerfollow);
+}
+
+// Sends the familiar away: the npc goes, Follower Details shuts and the orb is bare again. The
+// special move bar stays with the player ([timer,lore_familiar_clock]).
+[proc,lore_dismiss]
+if (~lore_has_familiar = false) {
+    return;
+}
+// A beast of burden's load falls where it stood (lore_bob.rs2).
+if (npc_finduid(%follower_uid) = true) {
+    ~lore_bob_drop(npc_coord);
+    npc_del;
+} else {
+    ~lore_bob_drop(coord);
+}
+%follower_uid = null;
+// 2011's: cache 786: clientscript 2471 (lore_hide_topstat) hides the orb's special icon and
+// its action layer; it reads lore_npc_head for the icon (enum 1092), so it runs before the vars
+// are cleared.
+runclientscript("lore_hide_topstat()");
+if (getwindowmode = ^windowmode_small) {
+    if_closesub(toplevel:side95);
+} else {
+    if_closesub(toplevel_fullscreen:side95);
+}
+%follower_obj = null;
+%lore_npc_head = null;
+%varplayerbit_4288 = 0;
+%varplayerbit_4534 = 0;
+%varplayerbit_4290 = 0;
+
+// A logout takes the familiar's npc; the familiar itself, its time and its bar are kept and
+// it comes back at the next login (lore_login).
+// Void's, unconfirmed: the familiar kept over a logout (Summoning.kt playerSpawn;
+// SummoningTimers.kt timerStop). No 2011 source says either way.
+[proc,lore_logout]
+~wolf_attic_logout;
+if (npc_finduid(%follower_uid) = true) {
+    npc_del;
+}
+%follower_uid = null;
+
+[proc,lore_login]
+if (~lore_has_familiar = true) {
+    def_dbrow $row = ~lore_familiar_row;
+    if ($row = null | ~lore_time_left <= 0) {
+        ~lore_dismiss;
+    } else {
+        ~lore_spawn(%lore_npc_head);
+        ~lore_show_details(~lore_special_name(db_getfield($row, lore_familiar:scroll, 0)), "");
+    }
+}
+if (~lore_has_familiar = true | %lore_spell_points < 60) {
+    settimer(lore_familiar_clock, 50);
+}
+
+// A death sends the familiar away and fills the special move bar.
+// 2011's: the 2011 wiki's Special moves (17 Apr 2011): a player's death fills the bar.
+// Void's, unconfirmed: the familiar dismissed on its owner's death (PlayerDeath.kt).
+[proc,lore_death]
+~lore_dismiss;
+%lore_spell_points = 60;
+
+// 2011's: cache 786: the spirit wolf (npc 6829) has Interact.
+[opnpc1,lore_wolf]
+if (~wolf_familiar_interact = true) {
+    return;
+}
+// The familiar's own talk is the skill's later work.

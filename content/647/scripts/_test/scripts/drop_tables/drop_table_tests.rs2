@@ -20,7 +20,7 @@ assert_true(obj_find($at, bones))
 assert_true(obj_find($at, raw_beef))
 assert_true(obj_find($at, cow_hide))
 
-// A chicken: its bones and raw chicken every time (feathers half the time).
+// A chicken: its bones and raw chicken every time (and feathers: 2011 wiki).
 [label,test_a_chicken_drops_bones_and_raw_chicken]
 setup_player("test_player")
 p_telejump(0_50_50_30_36)
@@ -110,3 +110,93 @@ npc_queue(3, 0, 0)
 test_tick(5)
 assert_true(obj_find($at, dragon_bones))
 assert_true(obj_find($at, steel_bar))
+
+// Lumbridge, wiki 2011 (Chicken rev 525370: Feather "Always", quantity 5, 10
+// or 15; Imp rev 537779: Impious ashes "Always"; Drake rev 529395: Bones
+// "Always").
+[label,test_a_chicken_always_drops_feathers]
+setup_player("test_player")
+p_telejump(0_50_50_30_48)
+def_int $i = 0;
+while ($i < 8) {
+    npc_add(movecoord(coord, 2, 0, $i), chicken, 50)
+    def_coord $at = npc_coord;
+    npc_heropoints(30)
+    npc_queue(3, 0, 0)
+    test_tick(5)
+    assert_true(obj_find($at, feather))
+    $i = calc($i + 1);
+}
+
+[label,test_an_imp_drops_impious_ashes]
+setup_player("test_player")
+p_telejump(0_50_50_30_52)
+npc_add(movecoord(coord, 2, 0, 0), imp, 50)
+def_coord $at = npc_coord;
+npc_heropoints(30)
+npc_queue(3, 0, 0)
+test_tick(5)
+// Impious ashes always drop. Plain ashes are a random roll too (2011 Imp wiki: Ashes, Uncommon),
+// so the test does not assert on them.
+assert_true(obj_find($at, impious_ashes))
+
+[label,test_a_drake_drops_bones]
+setup_player("test_player")
+p_telejump(0_50_50_30_56)
+npc_add(movecoord(coord, 2, 0, 0), duck_update_on_land_drake, 50)
+def_coord $at = npc_coord;
+npc_heropoints(30)
+npc_queue(3, 0, 0)
+test_tick(5)
+assert_true(obj_find($at, bones))
+
+// 2011's metal dragons drop real crossbow bolts, never 289's [bolts] (obj 3810, a dummyitem
+// projectile model). Kills 400 dragons of $npc a tile apart; their bolts (1 in about 21 kills)
+// must turn up, each pile of $min to $max, and none of 289's.
+[proc,test_metal_dragon_bolts](npc $npc, obj $bolts, int $min, int $max)
+p_telejump(0_50_50_10_10)
+def_int $i = 0;
+while ($i < 400) {
+    npc_add(movecoord(coord, calc($i % 20), 0, calc($i / 20)), $npc, 50)
+    npc_heropoints(100)
+    npc_queue(3, 0, 0)
+    $i = calc($i + 1);
+}
+test_tick(5)
+def_int $found = 0;
+$i = 0;
+while ($i < 400) {
+    def_coord $at = movecoord(coord, calc($i % 20), 0, calc($i / 20));
+    assert_false(obj_find($at, bolts))
+    if (obj_find($at, $bolts) = true) {
+        assert_true(obj_count >= $min)
+        assert_true(obj_count <= $max)
+        $found = calc($found + 1);
+    }
+    $i = calc($i + 1);
+}
+assert_true($found > 0)
+
+// 2011 wiki, Bronze dragon (revs 4247346, 6 May 2011, and 4287846, 17 May 2011): Mithril
+// bolts, 2-6, 8, 10, 11, 13 or 16.
+[label,test_a_bronze_dragon_drops_mithril_bolts]
+setup_player("test_player")
+~test_metal_dragon_bolts(bronze_dragon, xbows_crossbow_bolts_mithril, 2, 16)
+def_int $i = 0;
+while ($i < 200) {
+    def_int $n = ~bronze_dragon_mithril_bolts;
+    assert_true(($n >= 2 & $n <= 6) | $n = 8 | $n = 10 | $n = 11 | $n = 13 | $n = 16)
+    $i = calc($i + 1);
+}
+
+// 2011 wiki, Iron dragon (revs 4286233, 16 May 2011, and 4289871, 18 May 2011): Adamant
+// bolts, 2-12.
+[label,test_an_iron_dragon_drops_adamant_bolts]
+setup_player("test_player")
+~test_metal_dragon_bolts(iron_dragon, xbows_crossbow_bolts_adamantite, 2, 12)
+
+// 2011 wiki, Steel dragon (revs 4283988, 16 May 2011, and 4289916, 18 May 2011): Runite
+// bolts, 2-14.
+[label,test_a_steel_dragon_drops_runite_bolts]
+setup_player("test_player")
+~test_metal_dragon_bolts(steel_dragon, xbows_crossbow_bolts_runite, 2, 14)

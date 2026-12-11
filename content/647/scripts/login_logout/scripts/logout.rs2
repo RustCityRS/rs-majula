@@ -1,7 +1,12 @@
 [logout,_]()(boolean)
 // 289's logout hooks (login_logout/logout.rs2), as their systems are ported.
 ~set_antifire_logout; // TODO: should be timer
+~duel_arena_logout;
 ~macro_event_logout;
+// Unstable Foundations: the cellar tile left from, for the login to put the player back on.
+~uf_logout;
+// A Summoning familiar goes with its owner (skill_animallore/scripts/lore_familiar.rs2).
+~lore_logout;
 return(true);
 
 // 289's logout button (logout:try_logout) is two in 2011's logout tab (logout, 182): button1

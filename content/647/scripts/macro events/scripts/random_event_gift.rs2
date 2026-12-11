@@ -6,6 +6,13 @@
 // 2117). A choice is the layer com_15's slot `choice * 7`, op 1 Choose and op
 // 10 Examine (Explain on the emote and the costume point).
 //
+// Choosing is two clicks, as the cache's clientscripts have it: Choose only
+// marks the choice on the client (clientscript 2120, ame_rewards_select, shows
+// "Confirm:<br><category>" and a Confirm button on the layer `accept`, op 1
+// Confirm, its component slot the choice), and the Confirm click gives it.
+// Recording QJQxD2dJT_k (uploaded 26 June 2010) shows the same: "Choose
+// Crimson charm", then "Confirm", then the reward.
+//
 // Grade C beyond the wiki: how many of each reward (its range, by total
 // level), which rewards are offered, and the texts the wiki does not quote.
 
@@ -13,17 +20,46 @@
 %random_event_gift_event = $event;
 // "If you have a full inventory upon completing the random event, the gift
 // will appear on the ground beneath you"
+def_boolean $full = false;
 if (inv_freespace(inv) = 0) {
-    mes("A random event gift has been placed on the ground for you to take!");
+    $full = true;
 }
-inv_add(inv, macro_frog_token, 1);
+// 2011's new gift is obj 14664 (ame_reward_item), not 6183: cache 786 names
+// both "Random event gift", but only 14664 has the 2011 wiki's value (high
+// alch 60, low 40: cost 100; 6183 costs 0), and 6183 is the frog token that
+// the update of 25 February 2009 turned into a gift (2011 wiki, Frog token,
+// revid 533426, 2 April 2011: "all player-owned frog tokens ... were
+// automatically converted to Random event gifts"; Random event gift, revid
+// 549060, 20 April 2011: "The converted gifts can be withdrawn and restored at
+// will, though attempting to bank newly gotten gifts will simply result in: A
+// magical force prevents you from banking this item."). RSBot's 2011 gift
+// solver opens 14664 too.
+if ($full = true) {
+    // 2011 wiki, Random event gift (revid 549060): "If you have a full
+    // inventory upon completing the random event, the gift will appear on the
+    // ground beneath you" and "It will be right where you were standing when
+    // you were warped." How long it lies is no source's: the standard drop's.
+    obj_add(coord, ame_reward_item, 1, ^lootdrop_duration);
+    mes("A random event gift has been placed on the ground for you to take!");
+    return;
+}
+inv_add(inv, ame_reward_item, 1);
+// 2011's: recording vt02eG04yIM (uploaded 20 December 2010) @ 1:32, back from
+// the Mime: "You've received a random event gift!"
+mes("You've received a random event gift!");
 
-[opheld1,macro_frog_token]
+[opheld1,ame_reward_item] @random_event_gift_open;
+// A converted frog token (6183) opens the same way.
+[opheld1,macro_frog_token] @random_event_gift_open;
+
+[label,random_event_gift_open]
 if (add(%lastcombat, 8) > map_clock) {
     mes("You won't be able to choose a reward during combat.");
     return;
 }
 ~random_event_gift_fill;
+// 2011's: recording vt02eG04yIM @ 1:32, on opening it: "The box slowly opens..."
+mes("The box slowly opens...");
 // The client draws the choices from the inv's id, seven components a choice, and the one
 // clicked carries no obj: the click's slot is a component, not a slot of the inv. So the
 // inv is not bound to ame_rewards:menu, where the engine would read the click as one on a
@@ -31,8 +67,10 @@ if (add(%lastcombat, 8) > map_clock) {
 inv_transmit(macro_certer, ame_rewards:com_0);
 if_openmain(ame_rewards);
 // The choices are clientscript-built children of com_15 (choice * 7); the
-// client sends their ops only on the slots the server grants.
+// client sends their ops only on the slots the server grants. The Confirm
+// button is a child of the layer `accept`, in the slot of its choice.
 if_setevents(ame_rewards:menu, 0, 195, calc(^if_op1 + ^if_op10), 0, 0, ^false, ^false);
+if_setevents(ame_rewards:accept, 0, 27, ^if_op1, 0, 0, ^false, ^false);
 
 // "members are given a choice of 6-14 random items to choose from.
 // Non-members are given a choice of 4-11 items to choose from." 2011 offers
@@ -40,11 +78,15 @@ if_setevents(ame_rewards:menu, 0, 195, calc(^if_op1 + ^if_op10), 0, 0, ^false, ^
 // labels by slot (cache-786 enum 2238: 0 Cash, 1 Runes, 2 Coal, 3 Essence, 4
 // Ore, 5 Bars, 6 Gems, 7 Herbs, 8 Seeds, 9 Charms, 10 XP item, 24 Other, 25
 // Surprise, 26 Emote, 27 Costume); which categories, a random choice of that
-// many. Herbs, seeds and charms are members' (their objs are).
+// many. Herbs, seeds and charms are members' (their objs are). The XP item (a
+// lamp) and the Surprise (a mystery box) are offered like the others: the
+// recording LOm7RqevNTk (8 May 2011) shows "XP item: XP lamp" and "Surprise:
+// Mystery box" among a members' world's choices, and the 2011 wiki lists the
+// Mystery box, the Lamp and the Book of knowledge as the special rewards.
 [proc,random_event_gift_fill]
 inv_clear(macro_certer);
 def_int $choices = ~random_range(6, 14);
-def_int $categories = 8; // cash, runes, coal, essence, ore, bars, gems, other
+def_int $categories = 10; // cash, runes, coal, essence, ore, bars, gems, xp item, other, surprise
 if (map_members = ^false) {
     $choices = ~random_range(4, 11);
 } else {
@@ -55,13 +97,11 @@ if (~random_event_gift_has_emotes(%random_event_gift_event) = true) {
     inv_setslot(macro_certer, 27, macro_frog_token, 1);
     $choices = sub($choices, 2);
 }
-// The lamp (XP item) and the mystery box (Surprise) are not offered
-// (random_event_gift.dbrow), so a gift offers at most the other categories.
 $choices = min($choices, $categories);
 def_int $total_level = ~total_level;
 def_int $slot = 0;
 def_int $left = $categories;
-while ($slot <= 24 & $choices > 0) {
+while ($slot <= 25 & $choices > 0) {
     if (~random_event_gift_category($slot) = true) {
         // Each category in turn, kept with the odds of the choices still to
         // fill among the categories still to see: that many, all equally likely.
@@ -82,6 +122,12 @@ if ($slot = 7 | $slot = 8 | $slot = 9) {
     return(true);
 }
 if ($slot <= 6 | $slot = 24) {
+    return(true);
+}
+// The XP item and the Surprise. The wiki (Random event gift, revid 549060)
+// has no lamp from the Quiz Master, and the Surprise Exam's gift the Book of
+// knowledge for it; neither event is here yet.
+if ($slot = 10 | $slot = 25) {
     return(true);
 }
 return(false);
@@ -137,8 +183,13 @@ if ($event = ^macro_mime) {
 }
 return(false);
 
+// Choose: the client marks the choice and shows Confirm by itself (clientscript
+// 2120); the server has nothing to do until the Confirm click.
 [if_button1,ame_rewards:menu]
-def_int $choice = divide(last_slot, 7);
+return;
+
+[if_button1,ame_rewards:accept]
+def_int $choice = last_slot;
 if ($choice < 0 | $choice >= inv_size(macro_certer) | inv_getnum(macro_certer, $choice) <= 0) {
     return;
 }
@@ -153,17 +204,31 @@ if_close;
 if (p_finduid(uid) = false) {
     return;
 }
-if (inv_total(inv, macro_frog_token) = 0) {
+if (inv_total(inv, ame_reward_item) > 0) {
+    inv_del(inv, ame_reward_item, 1);
+} else if (inv_total(inv, macro_frog_token) > 0) {
+    inv_del(inv, macro_frog_token, 1);
+} else {
     return;
 }
-inv_del(inv, macro_frog_token, 1);
-// "When players have confirmed their selection a message in the chatbox
-// says: Enjoy your gift."
-mes("Enjoy your gift.");
+// 2011's: recording vt02eG04yIM @ 1:32: choosing the emote says only "You
+// can now use the Glass Wall emote!", no "Enjoy your gift.".
 if ($choice = 26) {
     ~unlock_mime_emote;
     return;
 }
+// 2011's XP item: the Genie comes and gives the lamp. 2011 wiki, Random
+// events (revid 549062), Genie: "After the update he still appears if the lamp
+// is chosen as the reward from a random event gift box, though now he
+// immediately puts the lamp in your inventory and vanishes."
+if ($choice = 10) {
+    inv_add(inv, macro_genilamp, 1);
+    ~random_event_gift_genie;
+    return;
+}
+// "When players have confirmed their selection a message in the chatbox
+// says: Enjoy your gift."
+mes("Enjoy your gift.");
 if ($choice = 27) {
     %macro_mime_costume_points = add(%macro_mime_costume_points, 1);
     // "Players who choose the Costume point award will receive a message
@@ -179,6 +244,25 @@ if ($count > 1 & oc_stackable($reward) = false) {
     $reward = oc_cert($reward);
 }
 inv_add(inv, $reward, $count);
+
+// Recording QJQxD2dJT_k (uploaded 26 June 2010), at the Confirm of the lamp:
+// the blue Genie stands beside the player with the lamp already in the
+// backpack, says "Greetings, <name>! Enjoy your gift." (no "master"), and
+// leaves in a puff of smoke about a second later (two ticks here).
+[proc,random_event_gift_genie]
+def_coord $genie_coord = map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk);
+if ($genie_coord = null) {
+    return;
+}
+npc_add($genie_coord, macro_geni, 10);
+spotanim_map(smokepuff, npc_coord, 124, 0);
+sound_synth(smokepuff, 1, 0);
+npc_facesquare(coord);
+npc_say("Greetings, <displayname>! Enjoy your gift.");
+npc_queue(7, 0, 2);
+
+[ai_queue7,macro_geni]
+~macro_event_disappear;
 
 [if_button10,ame_rewards:menu]
 def_int $choice = divide(last_slot, 7);

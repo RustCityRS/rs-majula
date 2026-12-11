@@ -1,6 +1,7 @@
 use crate::app::{App, AppError};
 use crate::news_render;
 use axum::extract::{Path, Query, State};
+use axum::http::HeaderMap;
 use axum::response::{IntoResponse, Redirect, Response};
 use minijinja::context;
 use minijinja::value::Serde;
@@ -21,6 +22,7 @@ pub struct NewsQuery {
 /// all of them).
 pub async fn index(
     State(app): State<Arc<App>>,
+    headers: HeaderMap,
     Query(q): Query<NewsQuery>,
 ) -> Result<Response, AppError> {
     let page = q.page.unwrap_or(1).max(1);
@@ -59,10 +61,13 @@ pub async fn index(
         "views/news/index.html",
         context! {
             heading,
+            page,
+            category_id,
             categories => Serde(categories),
             news => Serde(news),
             prev_href => (page > 1).then(|| href(page - 1)),
             next_href => more.then(|| href(page + 1)),
+            user => super::web_user(&app, &headers).await?,
         },
     )?;
     Ok(html.into_response())
@@ -70,6 +75,7 @@ pub async fn index(
 
 pub async fn post(
     State(app): State<Arc<App>>,
+    headers: HeaderMap,
     Path(id): Path<String>,
 ) -> Result<Response, AppError> {
     let Ok(id) = id.parse::<i32>() else {
@@ -93,6 +99,7 @@ pub async fn post(
             next_href => post.next_id.map(|id| format!("/news/{id}")),
             categories => Serde(categories),
             post => Serde(post),
+            user => super::web_user(&app, &headers).await?,
         },
     )?;
     Ok(html.into_response())

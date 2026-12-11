@@ -2301,6 +2301,7 @@ stock4=amulet_mould,2,100
 stock5=needle,3,100
 stock6=thread,100,5
 stock7=holy_symbol_mould,3,100
+stock8=tiara_mould,10,100
 
 // 147
 [craftingshop2_free]
@@ -2318,6 +2319,7 @@ stock4=amulet_mould,2,100
 stock5=needle,3,100
 stock6=thread,100,5
 stock7=holy_symbol_mould,3,100
+stock8=tiara_mould,10,100
 
 // 148
 [death_generalshop]
@@ -2849,30 +2851,70 @@ size=5
 // 221
 [reinitialisation_inv]
 size=25
+// Cache 786's sliding buttons (reinitialisation_01-24 and their _inactive) are dummyitem=1, which
+// only a dummyinv holds (as trail_puzzleinv); 289's are not. Server-only.
+dummyinv=yes
 
 // 222
 [reinitialisation_inv_inactive]
 size=25
+// Cache 786's sliding buttons (reinitialisation_01-24 and their _inactive) are dummyitem=1, which
+// only a dummyinv holds (as trail_puzzleinv); 289's are not. Server-only.
+dummyinv=yes
 
 // 223
 [mm_magic_shop]
 size=8
+// 289's stock (quests/quest_mm/configs/quest_mm.inv).
+stock1=firerune,1000,10
+stock2=waterrune,1000,10
+stock3=airrune,1000,10
+stock4=earthrune,1000,10
+stock5=lawrune,250,300
+stock6=mm_eye_of_gnome,10,100
+stock7=mm_monkey_dentures,100,100
+stock8=mm_monkey_talisman,50,100
 
 // 224
 [mm_scimitar_shop]
 size=4
+// 289's stock (quests/quest_mm/configs/quest_mm.inv).
+stock1=bronze_scimitar,10,100
+stock2=iron_scimitar,10,200
+stock3=steel_scimitar,8,600
+stock4=mithril_scimitar,6,400
 
 // 225
 [mm_food_shop]
 size=4
+// 289's stock (quests/quest_mm/configs/quest_mm.inv).
+stock1=mm_monkey_nuts,200,100
+stock2=banana,10,1000
+stock3=mm_banana_stew,10,100
+stock4=mm_monkey_bar,20,100
 
 // 226
 [mm_crafting_shop]
 size=8
+// 289's stock (quests/quest_mm/configs/quest_mm.inv).
+stock1=chisel,2,100
+stock2=ring_mould,4,100
+stock3=necklace_mould,2,100
+stock4=mm_monkey_amulet_mould,2,100
+stock5=needle,3,100
+stock6=thread,100,5
+stock7=ball_of_wool,100,5
 
 // 227
 [mm_general_shop]
 size=40
+// 289's stock (quests/quest_mm/configs/quest_mm.inv).
+stock1=pot_empty,3,50
+stock2=jug_empty,2,50
+stock3=rope,8,50
+stock4=bucket_empty,2,50
+stock5=tinderbox,2,50
+stock6=hammer,5,50
 
 // 228
 [rangingguild_trade_tickets]
@@ -2965,6 +3007,21 @@ size=1
 // 250
 [salesman_ranging]
 size=9
+scope=shared
+restock=yes
+stackall=yes
+allstock=no
+// 2011's: stock from the wiki's "Brian's Archery Supplies" rev 523250 (2011-04-17), as cache
+// 742 stocks it. No source found for the restock rates: Lowe's for the same items.
+stock1=steel_arrow,100,20
+stock2=mithril_arrow,30,100
+stock3=adamant_arrow,0,100
+stock4=oak_shortbow,10,200
+stock5=oak_longbow,10,200
+stock6=willow_shortbow,10,100
+stock7=willow_longbow,10,100
+stock8=maple_shortbow,10,100
+stock9=maple_longbow,10,100
 
 // 251
 [mm_scimitar_shop2]
@@ -4066,27 +4123,36 @@ size=1
 
 // 523
 [stockmarket_collect0]
+// 2011's: the collection box holds a stack of any obj: the client offers
+// "Collect-notes" for more than one of a notable obj in one space
+// (sm_updaterunninglayer, script 593).
 size=2
+stackall=yes
 
 // 524
 [stockmarket_collect1]
 size=2
+stackall=yes
 
 // 525
 [stockmarket_collect2]
 size=2
+stackall=yes
 
 // 526
 [stockmarket_collect3]
 size=2
+stackall=yes
 
 // 527
 [stockmarket_collect4]
 size=2
+stackall=yes
 
 // 528
 [stockmarket_collect5]
 size=2
+stackall=yes
 
 // 529
 [partyroom_chestinv]
@@ -4095,6 +4161,9 @@ size=216
 // 530
 [lore_bob]
 size=30
+// A beast of burden's load stays with its familiar over a logout, as the familiar does
+// (skill_animallore/scripts/lore_bob.rs2).
+scope=perm
 
 // 531
 [lore_pet_shop_supplies]
@@ -4102,7 +4171,24 @@ size=5
 
 // 532
 [lore_summoning_supplies]
+// Pikkupstix's shop. 2011's: the 2011 wiki's Pikkupstix (18 May 2011), its stock table in this
+// order: pouch 5,000; spirit shards 65,000; antlers 10; lizard skull 10; spirit shard pack
+// 65,000. Prices are the objs' own (1, 25, 100, 200 and 125,000 coins, as the wiki shows).
+// 2011's: the same page: stock is each player's own since 2 Sep 2009, as for every 647
+// shop (scope=temp).
+// Void's, unconfirmed: five feathered headdresses in the other slots at stock 0
+// (gu_tanoth.shops.toml); not added.
+// No source found: how fast it restocks (the shops' usual 100).
+scope=temp
 size=10
+restock=yes
+stackall=yes
+allstock=no
+stock1=lore_pouch,5000,100
+stock2=lore_spirit_shard,65000,100
+stock3=lore_antlers,10,100
+stock4=lore_lizard_skull,10,100
+stock5=lore_spirit_shard_pack,65000,100
 
 // 533
 [afr_giftshop]
@@ -4223,6 +4309,30 @@ size=2
 // 562
 [fishingshop_lum]
 size=18
+scope=shared
+restock=yes
+stackall=yes
+allstock=no
+// 2011's: stock (items and base counts) from the wiki's "Hank's Fishing Shop" rev 536539
+// (2011-04-10). Restock rates (third number) from 289's fishing shops, where each item has one
+// rate in every shop: net, rods 100; bait, feathers 1; raw shrimps 300, herring 900, anchovies
+// 1200, trout 1500, pike 1800, salmon 2100; raw sardine 600 (Catherby's, the 289 shop whose base
+// for it is 0 as here). 289 has no crayfish cage or raw crayfish and no dated source gives their
+// rates, so those two carry none (they never restock).
+stock1=net,5,100
+stock2=fishing_rod,10,100
+stock3=fly_fishing_rod,10,100
+stock4=crayfish_cage,10,0
+stock5=fishing_bait,1000,1
+stock6=feather,1000,1
+stock7=raw_shrimp,0,300
+stock8=raw_sardine,0,600
+stock9=raw_herring,0,900
+stock10=raw_anchovies,0,1200
+stock11=raw_trout,0,1500
+stock12=raw_pike,0,1800
+stock13=raw_salmon,0,2100
+stock14=raw_crayfish,0,0
 
 // 563
 [evq_inv_bow]

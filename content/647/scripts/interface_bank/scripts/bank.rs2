@@ -63,10 +63,16 @@ if(%bankinsert = 1) {
 // and messages stand. Messages from void-634 (grade B).
 [if_button,bank_v2_main:bank_inv_button] @bank_deposit_all(inv, "You have no items in your inventory to deposit.");
 [if_button,bank_v2_main:bank_worn_button] @bank_deposit_all(worn, "You have no equipped items to deposit.");
-// No familiars are ported (summoning, post-289): there is no beast of burden
-// to empty. void-634's own message for this is a placeholder (a TODO in
-// BankDeposit.kt); no source found for this one (grade C).
-[if_button,bank_v2_main:bank_bob_button] mes("You do not have a beast of burden.");
+// The beast of burden's load into the bank (skill_animallore/scripts/lore_bob.rs2).
+// 2011's: the 2011 wiki's Beast of Burden: the button moves the whole load to the bank.
+// Void's, unconfirmed: "Your familiar has no items to deposit." (BankDeposit.kt). Void's line for
+// no beast of burden is a placeholder (a TODO); no source found for this one.
+[if_button,bank_v2_main:bank_bob_button]
+if (~lore_bob_slots <= 0) {
+    mes("You do not have a beast of burden.");
+    return;
+}
+@bank_deposit_all(lore_bob, "Your familiar has no items to deposit.");
 // 2011: "Show Equipment Stats" (com117) swaps the bank for the Equipment
 // Stats screen (player/scripts/equip.rs2), whose "Show bank" brings it back.
 // Its client hides the bank on the click (clientscript 2318); with no screen
@@ -114,6 +120,13 @@ if ($inv = worn) {
 // [if_close,bank_main] @closebank;
 
 [label,openbank]
+// 2011: a set PIN keeps the bank shut until it is entered, once a login (Bank PIN,
+// bankpin.rs2).
+if (~bankpin_asks = true) {
+    @bankpin_enter(^bankpin_for_bank);
+}
+~bankpin_bank_button;
+~task_lumbridge_bank_opened;
 %bankcert = 0;
 // 2011: the bank opens on a tab, 1 for all of it (varbit 4893, void-634
 // open_bank_tab, default 1); at 0 its client shows a search's results

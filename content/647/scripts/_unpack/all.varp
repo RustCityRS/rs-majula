@@ -35,7 +35,11 @@ scope=perm
 [varplayer_8]
 
 // 9
-[varplayer_9]
+[beehive_free]
+// 289's beehive_free (areas/area_seers/configs/bees.varp) keeps 289's id, 9: cache 786 does
+// not transmit varp 9.
+type=boolean
+scope=perm
 
 // 10
 [cogquest]
@@ -287,11 +291,16 @@ scope=perm
 
 // 61
 [sheepherdervar]
+// Cache 786's varbits sheepherder_sheep_a..d on this varp show the
+// player's own sheep in the enclosure (herder_plaguesheep_N_enclosure), so
+// the client has to have it.
+transmit=yes
 scope=perm
 
 // 62
 [goblinquest]
 transmit=yes
+scope=perm
 
 // 63
 [runemysteries]
@@ -373,6 +382,7 @@ scope=perm
 // 77
 [barcrawl]
 transmit=yes
+scope=perm
 
 // 78
 [pk_skull]
@@ -558,6 +568,7 @@ protect=no
 
 // 109
 [trawler]
+scope=perm
 
 // 110
 [varplayer_110]
@@ -668,13 +679,19 @@ scope=perm
 scope=perm
 
 // 134
-[varplayer_134]
+[gravestone_coord]
+scope=perm
+type=coord
+// Server key: where the player's gravestone stands, for its timer at login (gravestone.rs2).
 
 // 135
 [itdigsitemulti]
 
 // 136
-[varplayer_136]
+[gravestone_death_clock]
+scope=perm
+// Server key: the tick of the player's last death with a gravestone, which that gravestone
+// npc's var gravestone_died holds too (gravestone.rs2).
 
 // 137
 [varplayer_137]
@@ -685,6 +702,7 @@ scope=perm
 // 139
 [legendsquest]
 transmit=yes
+scope=perm
 
 // 140
 [varplayer_140]
@@ -716,6 +734,7 @@ scope=perm
 // 147
 [zanaris]
 transmit=yes
+scope=perm
 
 // 148
 [crestquest]
@@ -745,6 +764,7 @@ transmit=yes
 
 // 154
 [shantay_jail_progress]
+scope=perm
 
 // 155
 [varplayer_155]
@@ -752,14 +772,17 @@ transmit=yes
 // 156
 [targetcount]
 transmit=yes
+scope=perm
 
 // 157
 [targetscore]
 transmit=yes
+scope=perm
 
 // 158
 [targethit]
 transmit=yes
+scope=perm
 
 // 159
 [seaslugquest]
@@ -798,6 +821,7 @@ scope=perm
 // 166
 [option_brightness]
 clientcode=1
+scope=perm
 
 // 167
 [option_jingles]
@@ -806,10 +830,12 @@ clientcode=2
 // 168
 [option_music]
 clientcode=3
+scope=perm
 
 // 169
 [option_sounds]
 clientcode=4
+scope=perm
 
 // 170
 [option_mouse]
@@ -858,10 +884,12 @@ scope=perm
 // 176
 [dragonquest]
 transmit=yes
+scope=perm
 
 // 177
 [dragonquestvar]
 transmit=yes
+scope=perm
 
 // 178
 [vampire]
@@ -941,6 +969,7 @@ scope=perm
 // 188
 [heroquest]
 transmit=yes
+scope=perm
 
 // 189
 [dragon_guildmaster]
@@ -1021,6 +1050,7 @@ scope=perm
 
 // 203
 [flour]
+scope=perm
 
 // 204
 [macro_event]
@@ -1430,7 +1460,10 @@ transmit=yes
 scope=perm
 
 // 303
-[varplayer_303]
+[priestperilvar]
+// 289's priestperilvar (the mausoleum monuments' layout and swaps) on its own id, 303: cache 786
+// does not transmit varp 303 and no 647 content read it.
+scope=perm
 
 // 304
 [bankinsert]
@@ -1456,6 +1489,7 @@ scope=perm
 // 309
 [agilityarena_varbit]
 transmit=yes
+scope=perm
 
 // 310
 [varplayer_310]
@@ -1592,6 +1626,9 @@ protect=no
 
 // 340
 [morttonmulti]
+// Sent to the client: cache 786's shades_razmire_multinpc and shades_ulsquire_multinpc pick their
+// form by its varbits razmire_visible and ulsquire_visible.
+transmit=yes
 scope=perm
 protect=no
 
@@ -1653,10 +1690,12 @@ scope=perm
 // 353
 [boardgames_runelink_rank]
 transmit=yes
+scope=perm
 
 // 354
 [boardgames_draughts_rank]
 transmit=yes
+scope=perm
 
 // 355
 [boardgames_varbit]
@@ -1675,20 +1714,24 @@ transmit=yes
 // 359
 [misc_quest]
 transmit=yes
+scope=perm
 
 // 360
 [varplayer_360]
 
 // 361
 [misc_varbit_1]
+scope=perm
 
 // 362
 [misc_varbit_2]
 transmit=yes
+scope=perm
 
 // 363
 [misc_varbit_3]
 transmit=yes
+scope=perm
 
 // 364
 [varplayer_364]
@@ -1696,15 +1739,22 @@ transmit=yes
 // 365
 [mm_main]
 transmit=yes
+// 289's scope (quest_mm.varp).
+scope=perm
 
 // 366
-[varplayer_366]
+// 289's mm_cutscene_part (Monkey Madness; 289's id): cache 786's varp 366 is unused and not transmitted.
+[mm_cutscene_part]
 
 // 367
-[varplayer_367]
+// 289's mm_cutscene_coord (Monkey Madness; 289's id): cache 786's varp 367 is unused and not transmitted.
+[mm_cutscene_coord]
+scope=perm
+type=coord
 
 // 368
-[varplayer_368]
+// 289's mm_guards_cooldown (Monkey Madness; 289's id): cache 786's varp 368 is unused and not transmitted.
+[mm_guards_cooldown]
 
 // 369
 [varplayer_369]
@@ -1713,16 +1763,24 @@ transmit=yes
 [varplayer_370]
 
 // 371
-[varplayer_371]
+// 289's mm_flags (Monkey Madness; 289's id): cache 786's varp 371 is unused and not transmitted.
+[mm_flags]
+scope=perm
 
 // 372
 [mm_gnomes]
+// 289's scope (quest_mm.varp); not transmitted in cache 786.
+scope=perm
 
 // 373
-[varplayer_373]
+// 289's mm_monkeys (Monkey Madness; 289's id): cache 786's varp 373 is unused and not transmitted.
+[mm_monkeys]
+scope=perm
 
 // 374
-[varplayer_374]
+// 289's mm_misc (Monkey Madness; 289's id): cache 786's varp 374 is unused and not transmitted.
+[mm_misc]
+scope=perm
 
 // 375
 [armourhitsound]
@@ -1754,10 +1812,12 @@ transmit=yes
 // 382
 [hauntedmine]
 transmit=yes
+scope=perm
 
 // 383
 [hauntedmine_bits]
 transmit=yes
+scope=perm
 
 // 384
 [varplayer_384]
@@ -1765,16 +1825,20 @@ transmit=yes
 // 385
 [troll_love]
 transmit=yes
+scope=perm
 
 // 386
-[varplayer_386]
+// 289's wearing_sled (Troll Romance; 289's id): cache 786's varp 386 is unused and not transmitted.
+[wearing_sled]
 
 // 387
 [routequest]
 transmit=yes
+scope=perm
 
 // 388
 [routequestmulti]
+scope=perm
 
 // 389
 [varplayer_389]
@@ -1787,17 +1851,27 @@ transmit=yes
 transmit=yes
 
 // 392
-[varplayer_392]
+[task_lumbridge_tracking]
+// Lumbridge and Draynor Tasks that need steps done first (tasks/scripts/task_lumbridge.rs2): bit 0
+// an uncooked cake mixed, bit 1 a cake baked, in Lumbridge Castle's kitchen. Saved with the player.
+// A server key on 392: cache 786 does not transmit it, no 647 content or varbit read it.
+// The name is ours: the OSRS and RS3 2026-06-02 gameval dumps both leave 392 as varplayer_392.
+scope=perm
 
 // 393
 [karam_dungeon_varbit]
+scope=perm
 
 // 394
 [slayer_count]
 transmit=yes
 
 // 395
-[varplayer_395]
+[waterfall_golrie_and_puzzle]
+// 289's waterfall_golrie_and_puzzle (varp 66 there). 647's varp 66 is taken (the starter
+// weapons' count, drop tables/starter_weapons.rs2), so it sits on 395: cache 786 does not
+// transmit varp 395, 289 has no varp of that id, and no 647 content read it.
+scope=perm
 
 // 396
 [waa_varbits]
@@ -1997,7 +2071,11 @@ transmit=yes
 
 // 448
 [follower_obj]
+scope=perm
 transmit=yes
+// Server key: the pouch of the familiar out (289 types its follower_obj the same).
+type=namedobj
+scope=perm
 
 // 449
 [tog_minigame]
@@ -2146,6 +2224,8 @@ transmit=yes
 
 // 491
 [abyssal_warp]
+transmit=yes
+scope=perm
 
 // 492
 [varplayer_492]
@@ -2730,6 +2810,11 @@ protect=no
 
 // 667
 [elenaquest_extra_bits]
+// Cache 786's Plague City varbits (plaguecity_dug_mud_pile, plaguecity_pipe,
+// plaguecity_can_see_edmond_up_top, plaguecity_elena_at_home) are on this varp, and its multilocs
+// and multinpcs read them in the client: it is sent, and kept.
+transmit=yes
+scope=perm
 
 // 668
 [ernestdoors]
@@ -2830,6 +2915,9 @@ transmit=yes
 
 // 696
 [macro_digger_var]
+// 2011 sent it: RSBot's 2011 Gravedigger solver (GraveDigger.java) knows the
+// event by setting 696 being nonzero (its graves and coffins, below).
+transmit=yes
 
 // 697
 [macro_digger_var_2]
@@ -2933,6 +3021,7 @@ transmit=yes
 // 727
 [macro_pinball_var]
 transmit=yes
+scope=perm
 
 // 728
 [restless_ghost_control]
@@ -3841,13 +3930,28 @@ transmit=yes
 [dream_main3]
 
 // 1006
-[varplayer_1006]
+[prayer_rapid_renewal_unlocked]
+// Server-only: varp 1006 has no data in cache 786 and no clientscript reads it.
+// 1 once the Scroll of renewal has been read, which unlocks the Rapid Renewal
+// prayer. No source says where 2011 kept the unlock.
+type=int
+scope=perm
 
 // 1007
-[varplayer_1007]
+[prayer_rigour_unlocked]
+// Server-only: varp 1007 has no data in cache 786 and no clientscript reads it.
+// 1 once the Scroll of rigour has been read, which unlocks the Rigour
+// prayer. No source says where 2011 kept the unlock.
+type=int
+scope=perm
 
 // 1008
-[varplayer_1008]
+[prayer_augury_unlocked]
+// Server-only: varp 1008 has no data in cache 786 and no clientscript reads it.
+// 1 once the Scroll of augury has been read, which unlocks the Augury
+// prayer. No source says where 2011 kept the unlock.
+type=int
+scope=perm
 
 // 1009
 [musicmulti_16]
@@ -3895,6 +3999,8 @@ transmit=yes
 // 1021
 [varplayer_1021]
 transmit=yes
+// Unstable Foundations' progress bits (the step hint, varbit 3756, and tutorial3_*), saved so a relog keeps them.
+scope=perm
 
 // 1022
 [varplayer_1022]
@@ -4203,7 +4309,10 @@ transmit=yes
 transmit=yes
 
 // 1109
+// The obj of the Grand Exchange offer being made, or null; the client's own
+// scripts read it as an obj (clientscripts 590, 865, 4112).
 [varplayer_1109]
+type=obj
 transmit=yes
 
 // 1110
@@ -4227,14 +4336,27 @@ transmit=yes
 transmit=yes
 
 // 1117
-[varplayer_1117]
+// Cache 786's varp 1117 has no fields and no script reads it; it sits in the
+// Grand Exchange's own block (1109-1118). Whether the player has had the
+// Grand Exchange lesson, from Brugsen Bursen or the Grand Exchange Tutor
+// (wiki "Brugsen Bursen", rev 523773, 2011-05-18: "Players must first talk to
+// him or the Grand Exchange tutor before they are able to use the Grand
+// Exchange."): 0 not yet, 1 had it.
+[exchange_tutorial]
+scope=perm
 
 // 1118
 [varplayer_1118]
 transmit=yes
 
 // 1119
-[varplayer_1119]
+// The Grand Exchange's price warning was shown for the sell offer on the
+// page (stockmarket_offers.rs2). Server-only: no 2011 clientscript, varbit
+// or server script uses varp 1119, and it is never sent.
+[stockmarket_warned]
+transmit=no
+scope=temp
+protect=no
 
 // 1120
 [varplayer_1120]
@@ -4319,6 +4441,7 @@ protect=no
 
 // 1146
 [gravestone]
+scope=perm
 transmit=yes
 
 // 1147
@@ -4428,23 +4551,30 @@ transmit=yes
 
 // 1174
 [lore_npc_head]
+scope=perm
 transmit=yes
+// Server key: the familiar whose head Follower Details shows.
+type=npc
 
 // 1175
 [lore_npc_stats]
+scope=perm
 transmit=yes
 
 // 1176
 [lore_timer_var]
+scope=perm
 transmit=yes
 
 // 1177
 [lore_spell_points]
+scope=perm
 transmit=yes
 
 // 1178
 [wolf_var]
 transmit=yes
+scope=perm
 
 // 1179
 [skill_stat_flash]
@@ -4724,6 +4854,8 @@ transmit=yes
 // 1254
 [tutorial2_tasks2]
 transmit=yes
+// Unstable Foundations' progress bits (the step hint, varbit 3756, and tutorial3_*), saved so a relog keeps them.
+scope=perm
 
 // 1255
 [tutorial2_tracking]
@@ -5560,6 +5692,7 @@ transmit=yes
 
 // 1493
 [lore_general_varp_1]
+scope=perm
 transmit=yes
 
 // 1494
@@ -6473,7 +6606,8 @@ transmit=yes
 transmit=yes
 
 // 1803
-[varplayer_1803]
+[prison_pete_logout]
+scope=perm
 
 // 1804
 [varplayer_1804]
@@ -6768,6 +6902,8 @@ transmit=yes
 // 1889
 [romcom_main]
 transmit=yes
+// Gunnar's Ground's progress, saved with the player (server key).
+scope=perm
 
 // 1890
 [vkq3_grid_1]
@@ -7699,14 +7835,23 @@ transmit=yes
 transmit=yes
 
 // 2150
-[varplayer_2150]
+[clan_charter_signatures_varp]
+// How many founders have signed the player's clan charter (0 to 4), kept by
+// the engine (rs-engine clan_founding.rs) for the Scribe's script. Cache 786
+// does not transmit varp 2150 and no clientscript reads it.
+transmit=no
+scope=temp
 
 // 2151
 [clan_rcw_transmit]
 transmit=yes
 
 // 2152
-[varplayer_2152]
+[clan_member_varp]
+// 1 while the player belongs to a clan, kept by the engine for the Scribe's
+// script (cache 786 does not transmit varp 2152 and no clientscript reads it).
+transmit=no
+scope=temp
 
 // 2153
 [varplayer_2153]
@@ -7731,31 +7876,45 @@ transmit=yes
 transmit=yes
 
 // 2160
-[varplayer_2160]
+// Bank PIN, server-only (the cache leaves 2160 empty): the PIN, four digits as one number.
+[bankpin_pin]
+scope=perm
 
 // 2161
-[varplayer_2161]
+// Bank PIN, server-only (the cache leaves 2161 empty): 0 none, 1 PIN coming soon, 2 a PIN, 3 a PIN being deleted.
+[bankpin_status]
+scope=perm
 
 // 2162
 [varplayer_2162]
 
 // 2163
-[varplayer_2163]
+// Bank PIN, server-only (the cache leaves 2163 empty): date_minutes when a coming PIN starts, or a PIN being deleted goes.
+[bankpin_due]
+scope=perm
 
 // 2164
-[varplayer_2164]
+// Bank PIN, server-only (the cache leaves 2164 empty): 1: the recovery delay is 7 days, else 3.
+[bankpin_long_recovery]
+scope=perm
 
 // 2165
-[varplayer_2165]
+// Bank PIN, server-only (the cache leaves 2165 empty): wrong PINs in a row.
+[bankpin_fails]
+scope=perm
 
 // 2166
-[varplayer_2166]
+// Bank PIN, server-only (the cache leaves 2166 empty): date_minutes, rounded up, when a lockout ends (after a logout).
+[bankpin_lockout]
+scope=perm
 
 // 2167
-[varplayer_2167]
+// Bank PIN, server-only (the cache leaves 2167 empty): 1 once the PIN is right, until logout.
+[bankpin_unlocked]
 
 // 2168
-[varplayer_2168]
+// Bank PIN, server-only (the cache leaves 2168 empty): map_clock when this session's lockout ends.
+[bankpin_lockout_clock]
 
 // 2169
 [easter11_base]
@@ -7784,7 +7943,10 @@ transmit=yes
 transmit=yes
 
 // 2176
-[varplayer_2176]
+// Cache 786's varp 2176 has no fields and no script reads it: the day (date_runeday) the
+// account first logged in, for the starting-area border (general_use/starting_area_border.rs2).
+[starting_area_account_day]
+scope=perm
 
 // 2177
 [varplayer_2177]
@@ -7796,7 +7958,12 @@ transmit=yes
 [varplayer_2179]
 
 // 2180
-[varplayer_2180]
+[uf_logout_tile]
+// Unstable Foundations: the cellar tile a player left the game on mid-tutorial, as square
+// 57_77's own tile (quest_unstable/uf_cellar.rs2). Server-side: cache 786 does not transmit
+// varp 2180, no clientscript, varbit, multiloc or quest reads it, and 289 has no such var.
+scope=perm
+type=coord
 
 // 0
 [varplayer_2181]
