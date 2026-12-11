@@ -4,7 +4,7 @@
 //! (rev 3789249, 23 January 2011); the December 2010 recordings kNWXMLSPGRY, o4yadAB8e34,
 //! 4D-YpghblE8, TkqhvoTBRQY and Y9shPWZbF2M; cache 786's locs, npcs and varbits.
 //!
-//! `%xmas10_main`: 0 not started, 1 in the dungeon, 40 Salty caught, 45 finished.
+//! `%xmas10_main`: 0 not started, 1 to 5 the furthest room of the dungeon, 40 Salty caught, 45 finished.
 
 #![cfg(all(since_647, before_742))]
 
@@ -12,6 +12,7 @@ use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::server_prot::ServerProt;
 use rs_test::names::{BACKPACK, com, iface};
 use rs_test::runner;
 use rs_test::server;
@@ -205,7 +206,9 @@ fn thorvar_starts_it() {
                 "You're Santa",
                 "You don't look",
                 "What's happened?",
+                "But you're wearing",
                 "What kind",
+                "Why don't you just",
             ],
             300,
         );
@@ -240,7 +243,12 @@ fn thorvar_refused() {
             engine,
             &mut client,
             "xmas10_thorvar",
-            &["Did I hear", "So, you", "What has this"],
+            &[
+                "Did I hear",
+                "So, you",
+                "What has this",
+                "Is there anything",
+            ],
         );
         assert!(open(engine, &client, "quest_intro"));
         client.if_button(1, com("quest_intro:startno_layer"), NO_SLOT, TypeId::NULL);
@@ -259,7 +267,26 @@ fn thorvar_rewards() {
         let mut client = login(engine, "xmasc", (THORVAR.0, THORVAR.1 - 2), 40);
         give(engine, &client, 0, "xmas10_bag_trinket", 1);
         give(engine, &client, 1, "xmas10_bucket_crab", 1);
-        let c = talk(engine, &mut client, "xmas10_thorvar", &["Yes, please!"]);
+        let c = talk(
+            engine,
+            &mut client,
+            "xmas10_thorvar",
+            &[
+                "Usually items",
+                "Why do you sound",
+                "I also have",
+                "Yes, please!",
+            ],
+        );
+        for line in [
+            "Ho ho ho no! These are perfectly safe.",
+            "Hmmm, a bit like you.",
+            "You unlock the Snowman Dance emote.",
+            "You unlock the Freeze emote.",
+            "You unlock the Dramatic Point emote.",
+        ] {
+            assert!(c.said(line), "{line}: {:?}", c.texts);
+        }
         assert!(c.said("A happy ending again!"), "{:?}", c.texts);
         ticks(engine, &mut client, 10);
         assert_eq!(bit(engine, &client, MAIN), 45);
@@ -361,8 +388,62 @@ const ICICLES: [(u16, u16); 6] = [
 /// The glow of each icicle: yellow, green, red, purple, blue and orange.
 const GLOWS: [u16; 6] = [15093, 15097, 15092, 15094, 15096, 15095];
 
-/// Room 1: four, five, then six icicles in the order shown; a wrong one starts it again; the
-/// door wants the three rounds and the snowman's accessories.
+/// What the view and the icicles do for `n` ticks: (tick, "move z height", "look z height",
+/// "reset", "all" or the icicle that glows).
+fn show(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<(usize, String)> {
+    let mut seen = Vec::new();
+    for tick in 0..n {
+        let p = ticks(engine, client, 1);
+        let area = &engine.harness_player(client.pid).unwrap().build_area;
+        let z = i32::from(area.origin.zone_origin_z()) - 5760;
+        for (_, at, height, _, _) in server::cam_movetos(&p) {
+            seen.push((tick, format!("move {} {height}", i32::from(at) + z)));
+        }
+        for (_, at, height, _, _) in server::cam_lookats(&p) {
+            seen.push((tick, format!("look {} {height}", i32::from(at) + z)));
+        }
+        if p.iter().any(|(op, _)| *op == ServerProt::CamReset as u16) {
+            seen.push((tick, "reset".into()));
+        }
+        match glows(&p)[..] {
+            [] => {}
+            [one] => seen.push((
+                tick,
+                format!("{}", GLOWS.iter().position(|g| *g == one).unwrap() + 1),
+            )),
+            ref all => {
+                assert_eq!(all.len(), 6);
+                seen.push((tick, "all".into()));
+            }
+        }
+    }
+    seen
+}
+
+/// The sequence shown, its ticks counted from the first of `seen`: the whole room in view, all
+/// six icicles, then one at a time, then the player again.
+#[track_caller]
+fn assert_shown(seen: &[(usize, String)], order: &[i32], all: usize) {
+    let mut want: Vec<(usize, String)> = vec![(all, "all".into())];
+    for (i, icicle) in order.iter().enumerate() {
+        want.push((all + 7 + 4 * i, icicle.to_string()));
+    }
+    want.push((all + 7 + 4 * order.len(), "reset".into()));
+    let got: Vec<_> = seen
+        .iter()
+        .filter(|(_, what)| !what.contains(' '))
+        .map(|(t, what)| (t - seen[0].0, what.clone()))
+        .collect();
+    assert_eq!(got, want, "{seen:?}");
+    let views: Vec<_> = seen.iter().map(|(_, what)| what.as_str()).collect();
+    for view in ["move 11 1000", "look 22 100"] {
+        assert!(views.contains(&view), "{view}: {seen:?}");
+    }
+}
+
+/// Room 1: the sequence shows itself on the way in; four, five, then six icicles in that order;
+/// a wrong one starts it again; each melts an icicle off the door, in view; the door wants the
+/// three rounds and the snowman's accessories.
 #[test]
 fn room1() {
     runner::on_loaded_world(crate::MEMBERS, |engine| {
@@ -370,36 +451,74 @@ fn room1() {
         let mut client = login(engine, "xmase", ROOM1, 1);
         let door = (2816 + 31, 5760 + 30);
         let switch = (2816 + 31, 5760 + 22);
+        let order = |engine: &Engine, client: &HarnessClient, n: usize| -> Vec<i32> {
+            (0..n as u16)
+                .map(|i| bit(engine, client, 8681 + i))
+                .collect()
+        };
+        client.move_gameclick(2816 + 31, 5760 + 17);
+        let seen = show(engine, &mut client, 45);
+        assert_shown(&seen, &order(engine, &client, 4), 5);
+
         let p = click(
             engine,
             &mut client,
             "xmas10_icicle_room_door_multi",
             door,
-            45,
+            25,
         );
         assert_said(&said(&p), "The door is blocked.");
-        for round in 0..3u16 {
-            click(engine, &mut client, "xmas10_icicle_switch", switch, 40);
+        let p = click(engine, &mut client, "xmas10_icicle_switch", switch, 50);
+        assert_said(&said(&p), "The sequence is reset.");
+        for round in 0..3usize {
             assert_eq!(bit(engine, &client, 8680), 1, "round {round}");
-            let order: Vec<i32> = (0..6).map(|i| bit(engine, &client, 8681 + i)).collect();
-            let mut sorted = order.clone();
-            sorted.sort_unstable();
-            assert_eq!(sorted, [1, 2, 3, 4, 5, 6]);
+            let order = order(engine, &client, 4 + round);
+            assert!(order.iter().all(|i| (1..=6).contains(i)), "{order:?}");
             if round == 0 {
-                let wrong = ICICLES[order[1] as usize - 1];
+                let wrong = (1..=6).find(|i| *i != order[0]).unwrap();
+                let wrong = ICICLES[wrong as usize - 1];
                 let p = click(engine, &mut client, "xmas10_icicle", wrong, 15);
                 assert_said(
                     &said(&p),
                     "The icicle cracks. You must restart the sequence.",
                 );
+                assert!(glows(&p).is_empty());
+                let shake = 15091u16.to_le_bytes();
+                assert!(
+                    p.iter()
+                        .any(|(_, body)| body.windows(2).any(|w| w == shake)),
+                    "the icicle shakes"
+                );
             }
-            for icicle in order.iter().take(4 + usize::from(round)) {
+            for icicle in &order[..3 + round] {
                 let tile = ICICLES[*icicle as usize - 1];
                 let p = click(engine, &mut client, "xmas10_icicle", tile, 15);
                 assert_eq!(glows(&p), [GLOWS[*icicle as usize - 1]], "icicle {icicle}");
                 assert!(animated(&p, 547), "human_opendoor");
             }
-            assert_eq!(bit(engine, &client, 8689), i32::from(round) + 1);
+            let last = order[3 + round];
+            let tile = ICICLES[last as usize - 1];
+            let loc = ty(engine, "loc", "xmas10_icicle");
+            client.op_loc(1, tile.0, tile.1, loc);
+            let seen = show(engine, &mut client, 70);
+            assert_eq!(bit(engine, &client, 8689), round as i32 + 1);
+            // The tap's own glow, then the door.
+            assert_eq!(seen[0].1, last.to_string(), "{seen:?}");
+            let seen = &seen[1..];
+            assert_eq!(seen[0].1, "move 22 650", "{seen:?}");
+            assert_eq!(seen[1].1, "look 30 120", "{seen:?}");
+            if round < 2 {
+                let order: Vec<i32> = (0..5 + round as u16)
+                    .map(|i| bit(engine, &client, 8681 + i))
+                    .collect();
+                assert_shown(seen, &order, 15);
+            } else {
+                let rest: Vec<_> = seen[2..]
+                    .iter()
+                    .map(|(t, what)| (t - seen[0].0, what.as_str()))
+                    .collect();
+                assert_eq!(rest, [(8, "reset"), (9, "all")]);
+            }
         }
         let p = click(
             engine,
@@ -421,6 +540,41 @@ fn room1() {
         ticks(engine, &mut client, 40);
         assert_eq!(at(engine, &client), ROOM2);
         assert!(open(engine, &client, "xmas10_snowangel_fixedscreen"));
+        assert_eq!(bit(engine, &client, MAIN), 2);
+        assert_eq!(errors(), before);
+    });
+}
+
+/// The switch restarts the sequence before it is shown, and it is shown once.
+#[test]
+fn room1_switch_before_the_first_sequence() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut client = login(engine, "xmasq", (2816 + 31, 5760 + 15), 1);
+        client.move_gameclick(2816 + 31, 5760 + 16);
+        ticks(engine, &mut client, 2);
+        let switch = ty(engine, "loc", "xmas10_icicle_switch");
+        engine.harness_telejump(client.pid, 2816 + 31, 0, 5760 + 21);
+        client.op_loc(1, 2816 + 31, 5760 + 22, switch);
+        let seen = show(engine, &mut client, 60);
+        let all = seen.iter().filter(|(_, what)| what == "all").count();
+        assert_eq!(all, 1, "{seen:?}");
+    });
+}
+
+/// Back to Thorvar part-way: the bag and bucket again, then the furthest room; no followers.
+#[test]
+fn thorvar_again() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let before = errors();
+        for (main, room) in [(1, ROOM1), (2, ROOM2), (3, ROOM3), (4, ROOM4), (5, ROOM5)] {
+            let mut client = login(engine, "xmasr", (THORVAR.0, THORVAR.1 - 2), main);
+            give(engine, &client, 0, "xmas10_bag", 1);
+            give(engine, &client, 1, "xmas10_bucket", 1);
+            let c = talk(engine, &mut client, "xmas10_thorvar", &["Yes."]);
+            assert!(c.said("Back so soon?"), "{:?}", c.texts);
+            // Before she looks, in room 2.
+            assert_eq!(at(engine, &client), room, "{main}");
+        }
         assert_eq!(errors(), before);
     });
 }
@@ -454,6 +608,7 @@ fn room2() {
         assert!(reached, "she was never touched");
         ticks(engine, &mut client, 3);
         assert!(!open(engine, &client, "xmas10_snowangel_fixedscreen"));
+        assert_eq!(bit(engine, &client, MAIN), 3);
         assert_eq!(errors(), before);
     });
 }
@@ -527,6 +682,7 @@ fn room3() {
         assert_eq!(stance(engine, &client), Some(1426), "back on two feet");
         assert_eq!(bit(engine, &client, EMOTE), 1);
         assert!(!open(engine, &client, "xmas10_steering"));
+        assert_eq!(bit(engine, &client, MAIN), 4);
         assert_eq!(errors(), before);
     });
 }
@@ -603,7 +759,9 @@ fn room4() {
             seen.texts,
             seen.unanswered
         );
+        assert!(menu.said("You remember the advice") || seen.said("You remember the advice"));
         assert!(open(engine, &client, "xmas10_salty_health"));
+        assert_eq!(bit(engine, &client, MAIN), 5);
         assert_eq!(errors(), before);
     });
 }
@@ -863,10 +1021,61 @@ fn snowballs() {
             TypeId::NULL,
         );
         let p = ticks(engine, &mut client, 6);
-        assert_said(&said(&p), "with a snowball.");
+        assert_said(&said(&p), "You throw a snowball.");
+        assert!(!said(&p).iter().any(|t| t.contains("pelt")));
         assert_eq!(bit(engine, &client, 8696), 1);
         assert_eq!(total(engine, &client, "xmas07_snowball"), had - 1);
         other.packets();
+
+        // A full inventory, and the last one.
+        for slot in 0..28 {
+            give(engine, &client, slot, "bucket_empty", 1);
+        }
+        let mound = (2688 + 22, 5696 + 20);
+        let p = click(engine, &mut client, "xmas07_snow_mound", mound, 12);
+        assert_said(&said(&p), "collect any snow.");
+        assert_said(&said(&p), "You have no more space for snowballs.");
+        give(engine, &client, 0, "xmas07_snowball", 1);
+        client.op_player_t(
+            other.pid,
+            com("xmas10_snowball:throw_operation"),
+            NO_SLOT,
+            TypeId::NULL,
+        );
+        let p = ticks(engine, &mut client, 6);
+        assert_said(&said(&p), "You have run out of snowballs.");
+        assert_eq!(errors(), before);
+    });
+}
+
+/// The woman by the cupboard, and the games' guests.
+#[test]
+fn guests() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let before = errors();
+        for (name, choices, line) in [
+            (
+                "xmas10_fremennik_woman",
+                &["What are", "How do I", "That's all"][..],
+                "take a step through this cupboard.",
+            ),
+            ("xmas10_bentnoze", &[][..], "What you want?"),
+            (
+                "xmas10_amik_varze",
+                &[][..],
+                "A terrible...hic...mishdeed has occurred here today.",
+            ),
+            (
+                "xmas10_rewards_trader",
+                &["What's wrong?"][..],
+                "I...uh...Christmas?",
+            ),
+        ] {
+            let (_, (x, z)) = npc_at(engine, name).unwrap_or_else(|| panic!("no {name}"));
+            let mut client = login(engine, "xmass", (x, z), 45);
+            let c = talk(engine, &mut client, name, choices);
+            assert!(c.said(line), "{name}: {:?}", c.texts);
+        }
         assert_eq!(errors(), before);
     });
 }

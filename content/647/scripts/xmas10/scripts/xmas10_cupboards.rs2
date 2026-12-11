@@ -96,7 +96,28 @@ if (%xmas10_main < 44) {
 if_openoverlay(fade_to_black);
 p_delay(2);
 p_telejump($to);
+if ($to = ^xmas10_room2) {
+    mes("The chill of this room makes you feel like you have lost all your energy.");
+}
 p_delay(0);
 if_openoverlay(fade_from_black);
 p_delay(1);
 if_openoverlay(null);
+
+// tIZzaezRh0k, 10-18 s. What she says of the cupboard, and to "No, thank you.", is in no recording found.
+[opnpc1,xmas10_fremennik_woman]
+~chatplayer("<p,happy>Hi!");
+~chatnpc("<p,quiz>Welcome, outlander. Are you interested in the Heimland Games?");
+def_int $ask = ~p_choice3("What are the Heimland Games?", 1, "How do I get to the Heimland Games?", 2, "No, thank you.", 3);
+while ($ask ! 3) {
+    if ($ask = 1) {
+        ~chatplayer("<p,quiz>What are the Heimland Games?");
+        ~chatnpc("<p,neutral>They are a celebration of glory in battle, to raise the spirits of those adventuring in Daemonheim.");
+        ~chatnpc("<p,neutral>These are tough times, outlander. We must take this chance to redouble our strength and morale.");
+        $ask = ~p_choice2("How do I get to the Heimland Games?", 2, "That's all for now, thank you.", 3);
+    } else {
+        ~chatplayer("<p,quiz>How do I get to the Heimland Games?");
+        ~chatnpc("<p,neutral>Prepare for adventure, and take a step through this cupboard.");
+        $ask = ~p_choice2("What are the Heimland Games?", 1, "That's all for now, thank you.", 3);
+    }
+}

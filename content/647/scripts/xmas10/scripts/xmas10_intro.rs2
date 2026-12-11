@@ -1,9 +1,8 @@
 // The event's start window, interface 178 (general/scripts/quest_intro.rs2), its text off the
 // 2010-12 recording kNWXMLSPGRY at 19.2 s. Cache 786 has no quest struct for it, so the text is here.
-// What the two "Click here to show" rows hold is shown in no recording found: they say "None." and
-// the three rewards of the completion scroll (o4yadAB8e34, 500 s), until one is found.
+// The two "Click here to show" rows: NEtGFV4kOf0, 50-60 s.
 [proc,xmas10_intro]()(boolean)
-def_string $rewards = "Salty Claws hat, snowman cannon and Seal of Approval emote.";
+def_string $rewards = "Salty Claws hat, Heimland Games souvenir, Seal of Approval emote.";
 def_string $none = "None.";
 def_string $text = "";
 if_openmain(quest_intro);
@@ -31,7 +30,7 @@ while (true) {
             if_close;
             return(false);
         case quest_intro:items_hidden_button_txt :
-            $text = $none;
+            $text = "None. You'll need at least two free inventory spaces.";
             if_sethide(quest_intro:items_hide_show_layer, true);
             if_sethide(quest_intro:items_text_details_layer, false);
             if_settext(quest_intro:items_field, $text);

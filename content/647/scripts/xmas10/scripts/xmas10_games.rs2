@@ -85,24 +85,22 @@ switch_int ($z) {
 
 [label,xmas10_collect]
 p_arrivedelay;
-if (inv_freespace(inv) = 0) {
-    mes("You don't have enough inventory space to collect any more.");
-    return;
-}
 mes("You begin to collect snowballs.");
 anim(gub_xmas_human_snowball_making, 0);
 weakqueue(xmas10_collect_snow, 3, 1);
 
-// A ball every 1.8 s or so, named only the first time (TkqhvoTBRQY, 585-599 s).
+// A ball every 1.8 s or so, named only the first time (TkqhvoTBRQY, 585-599 s; with a full
+// inventory, FQ2J_VSLs-I, 153-161 s).
 [queue,xmas10_collect_snow](int $first)
 if (inv_freespace(inv) > 0) {
     inv_add(inv, xmas07_snowball, 1);
     if ($first = 1) {
         mes("You collect a ball of snow.");
     }
-}
-if (inv_freespace(inv) = 0) {
-    mes("You don't have enough inventory space to collect any more.");
+} else if ($first = 1) {
+    mes("You don't have enough inventory space to collect any snow.");
+} else {
+    mes("You have no more space for snowballs.");
     return;
 }
 anim(gub_xmas_human_snowball_making, 0);
@@ -162,6 +160,10 @@ if (~xmas10_snowball_target = false) {
     return;
 }
 inv_del(inv, xmas07_snowball, 1);
+mes("You throw a snowball.");
+if (inv_total(inv, xmas07_snowball) = 0) {
+    mes("You have run out of snowballs.");
+}
 ~xmas10_snowball_throw;
 %xmas10_snowball_score = min(127, calc(%xmas10_snowball_score + 1));
 ~xmas10_snowball_score_show;
@@ -176,7 +178,6 @@ anim(gub_xmas_human_snowball_throw, 0);
 spotanim_pl(gub_xmas_2006_snowball_throw_spotanim, 0, 0);
 def_int $duration = ~player_projectile(coord, .coord, .uid, gub_xmas_2006_snowball_throw_proj_anim, 40, 36, 32, 15, 0, 11, 5);
 .spotanim_pl(gub_xmas_2006_snowball_impact_anim, 0, $duration);
-mes("You pelt <.displayname> with a snowball.");
 p_delay(1);
 
 // A wielded snowball gives "Pelt", first on the menu (4D-YpghblE8, 853 s).
@@ -195,8 +196,9 @@ p_stopaction;
 inv_del(worn, xmas07_snowball, 1);
 ~update_all(xmas07_snowball);
 buildappearance(worn);
-~xmas10_snowball_throw;
 mes("This won't add to your score. Perhaps you should find a throwing method endorsed by the Heimland Games.");
+mes("You pelt <.displayname> with a snowball.");
+~xmas10_snowball_throw;
 
 // --- Snowmen
 // Thirty balls on the first one make the snowman, the 31st of the wiki.
@@ -292,3 +294,30 @@ clearsofttimer(xmas10_rink_watch);
 ~update_bas;
 buildappearance(worn);
 softtimer(xmas10_rink_near, 1);
+
+// --- The guests. What each says to the rest of its menu is in no recording found.
+
+// FQ2J_VSLs-I, 164-165.5 s. He went on to a menu: "Are you enjoying the Heimland Games?", "What do
+// you think of the seals?", "Do you like the Christmas tree?" and "I should go...".
+[opnpc1,xmas10_bentnoze]
+~chatplayer("<p,happy>Merry Christmas!");
+~chatnpc("<p,quiz>What you want?");
+
+// tIZzaezRh0k, 299 s. His menu also had "Has it?", "Are you drunk?" and "Have you been here all year?".
+[opnpc1,xmas10_amik_varze]
+~chatnpc("<p,drunk>Good day, sir. A terrible...hic...mishdeed has occurred here today.");
+~chatplayer("<p,neutral>I have to go.");
+
+// -HlpCb5oJwQ, 198-215 s. The menu also had "Why don't you take part in the events?".
+[opnpc1,xmas10_rewards_trader]
+~chatplayer("<p,happy>Merry Christmas!");
+~chatnpc("<p,scared>Oh, I...uh...");
+~chatplayer("<p,neutral>I didn't mean to frighten you.");
+~chatnpc("<p,scared>Uh...It's...It was...");
+if (~p_choice2("What's wrong?", 1, "Never mind. Goodbye.", 2) = 1) {
+    ~chatplayer("<p,quiz>What's wrong?");
+    ~chatnpc("<p,scared>I...uh...Christmas?");
+    ~chatplayer("<p,neutral>Yes, it's Christmas.");
+} else {
+    ~chatplayer("<p,neutral>Never mind. Goodbye.");
+}
