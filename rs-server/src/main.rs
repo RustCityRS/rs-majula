@@ -15,8 +15,6 @@ use rs_db::{Db, DbConfig, LoginDevice, require_secret};
 #[cfg(since_647)]
 use rs_db::{Passwords, WorldEndpoint};
 #[cfg(since_647)]
-use rs_engine::prepare_schema;
-#[cfg(since_647)]
 use rs_engine::social::lobby_world;
 use rs_engine::watch::QUEUE;
 use rs_engine::{
@@ -24,6 +22,8 @@ use rs_engine::{
     EtherRegistration, LoginRequest, TickStats, db_client_task, ether_client_task, init_collision,
     replay_task, with_engine,
 };
+#[cfg(since_647)]
+use rs_engine::{MAX_PLAYING_PER_IP, prepare_schema};
 #[cfg(before_647)]
 use rs_lobby as _;
 #[cfg(since_647)]
@@ -832,6 +832,7 @@ async fn serve_lobby(args: Args, secrets: Secrets) -> Result<()> {
             capacity: usize::from(args.lobby_capacity),
             auto_register: args.auto_register,
             block_multilog: args.block_multilog,
+            max_playing_per_ip: MAX_PLAYING_PER_IP,
             passwords: Arc::new(Passwords::new(&secrets.pepper)),
             site_origin: lobby_site_origin(args.site_origin.as_deref()),
         },
