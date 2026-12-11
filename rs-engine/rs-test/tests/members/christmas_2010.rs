@@ -311,6 +311,27 @@ fn cupboards() {
     });
 }
 
+/// The holiday event icon beside each cupboard: the minimap's mark.
+#[test]
+fn icons() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        engine.harness_reset();
+        engine.cycle();
+        let icon = ty(engine, "loc", "holiday_event_icon");
+        for (x, z, angle) in [
+            (3220, 3215, 3),
+            (2964, 3387, 3),
+            (3076, 3252, 0),
+            (3208, 3434, 3),
+        ] {
+            let zone = engine.zones.zone(x, 0, z).unwrap();
+            let idx = zone.get_loc(x, z, TypeId::from(icon));
+            let loc = &zone.locs[idx.unwrap_or_else(|| panic!("no icon at {x},{z}"))];
+            assert_eq!(loc.angle() as u8, angle, "{x},{z}");
+        }
+    });
+}
+
 /// Beside each cupboard stand a Fremennik man and a Fremennik woman.
 #[test]
 fn fremenniks() {
