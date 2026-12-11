@@ -1,0 +1,148 @@
+// The first room of the Christmas dungeon: the icicles that chime.
+// runescape.wiki, 2010 Christmas event, rev 4264177 (10 May 2011); recording kNWXMLSPGRY, 34-220 s.
+// %varplayerbit_8689 icicles melted off the door (cache 786's multiloc: 3 is a clear door),
+// 8680 a sequence has been shown, 8681 to 8686 that sequence, 8687 how many of it are tapped.
+
+[oploc1,xmas10_dungeon_exit_portal]
+p_arrivedelay;
+~xmas10_fade_tele(^xmas10_daemonheim);
+
+[oploc1,xmas10_icicle_switch]
+p_arrivedelay;
+if (%varplayerbit_8689 >= 3) {
+    mes("The switch does not respond. The door is already open.");
+    return;
+}
+if (%varplayerbit_8680 = 1) {
+    mes("The sequence is reset.");
+}
+~xmas10_icicle_shuffle;
+%varplayerbit_8687 = 0;
+%varplayerbit_8680 = 1;
+// All six flash together, then one at a time about 2 s apart (kNWXMLSPGRY, 34-74 s).
+def_int $i = 1;
+while ($i <= 6) {
+    ~xmas10_icicle_flash($i);
+    $i = calc($i + 1);
+}
+$i = 1;
+while ($i <= ~xmas10_icicle_length) {
+    p_delay(2);
+    ~xmas10_icicle_flash(~xmas10_icicle_order($i));
+    $i = calc($i + 1);
+}
+
+[oploc1,xmas10_icicle]
+p_arrivedelay;
+def_int $icicle = ~xmas10_icicle_at(loc_coord);
+~xmas10_icicle_flash($icicle);
+if (%varplayerbit_8680 = 0 | %varplayerbit_8689 >= 3) {
+    return;
+}
+if ($icicle ! ~xmas10_icicle_order(calc(%varplayerbit_8687 + 1))) {
+    %varplayerbit_8687 = 0;
+    mes("The icicle cracks. You must restart the sequence.");
+    return;
+}
+%varplayerbit_8687 = calc(%varplayerbit_8687 + 1);
+if (%varplayerbit_8687 < ~xmas10_icicle_length) {
+    return;
+}
+%varplayerbit_8687 = 0;
+%varplayerbit_8680 = 0;
+%varplayerbit_8689 = calc(%varplayerbit_8689 + 1);
+switch_int (%varplayerbit_8689) {
+    case 1 : mes("One of the icicles covering the door melts away.");
+    case 2 : mes("Another icicle covering the door melts away.");
+    case 3 : mes("The final icicle covering the door melts away. The door is unlocked.");
+}
+
+// Four taps the first time, then five, then six.
+[proc,xmas10_icicle_length]()(int)
+return(calc(4 + %varplayerbit_8689));
+
+[proc,xmas10_icicle_coord](int $icicle)(coord)
+switch_int ($icicle) {
+    case 1 : return(0_44_90_27_21);
+    case 2 : return(0_44_90_28_24);
+    case 3 : return(0_44_90_31_18);
+    case 4 : return(0_44_90_34_22);
+    case 5 : return(0_44_90_34_25);
+    case default : return(0_44_90_36_21);
+}
+
+[proc,xmas10_icicle_at](coord $coord)(int)
+def_int $i = 1;
+while ($i < 6) {
+    if (~xmas10_icicle_coord($i) = $coord) {
+        return($i);
+    }
+    $i = calc($i + 1);
+}
+return(6);
+
+[proc,xmas10_icicle_flash](int $icicle)
+if (loc_find(~xmas10_icicle_coord($icicle), xmas10_icicle) = true) {
+    loc_anim(seq_15093);
+}
+
+[proc,xmas10_icicle_order](int $place)(int)
+switch_int ($place) {
+    case 1 : return(%varplayerbit_8681);
+    case 2 : return(%varplayerbit_8682);
+    case 3 : return(%varplayerbit_8683);
+    case 4 : return(%varplayerbit_8684);
+    case 5 : return(%varplayerbit_8685);
+    case default : return(%varplayerbit_8686);
+}
+
+// The six icicles in a random order.
+[proc,xmas10_icicle_shuffle]
+def_int $used = 0;
+def_int $place = 1;
+def_int $icicle;
+while ($place <= 6) {
+    $icicle = calc(random(6) + 1);
+    while (testbit($used, $icicle) = ^true) {
+        $icicle = calc($icicle % 6 + 1);
+    }
+    $used = setbit($used, $icicle);
+    switch_int ($place) {
+        case 1 : %varplayerbit_8681 = $icicle;
+        case 2 : %varplayerbit_8682 = $icicle;
+        case 3 : %varplayerbit_8683 = $icicle;
+        case 4 : %varplayerbit_8684 = $icicle;
+        case 5 : %varplayerbit_8685 = $icicle;
+        case 6 : %varplayerbit_8686 = $icicle;
+    }
+    $place = calc($place + 1);
+}
+
+[oploc1,xmas10_snowman_accs_loc]
+p_arrivedelay;
+%varplayerbit_8676 = 1;
+mes("You pick up the snowman accessories and put them in Thorvar's bag.");
+~objbox(xmas10_inv_snowman_accessories, "You collect some snowman accessories and put them in Thorvar's bag.", 250, 0, 0);
+
+[oploc1,xmas10_icicle_room_door_multi]
+p_arrivedelay;
+if (%varplayerbit_8689 < 3) {
+    mes("The door is blocked.");
+    return;
+}
+if (%varplayerbit_8676 = 0) {
+    mes("You feel like you're forgetting something.");
+    return;
+}
+// The menu: kNWXMLSPGRY, 231 s.
+if (~p_choice2("Go to the next room.", 1, "Leave the dungeon.", 2) = 2) {
+    ~xmas10_fade_tele(^xmas10_daemonheim);
+    return;
+}
+if (%xmas10_snowangel_run = 0) {
+    %xmas10_snowangel_run = 1;
+    ~xmas10_snowangel_cutscene;
+} else {
+    ~xmas10_fade_tele(^xmas10_room2);
+}
+~xmas10_room2_start;

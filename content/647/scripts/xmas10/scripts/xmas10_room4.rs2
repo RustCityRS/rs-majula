@@ -1,0 +1,117 @@
+// The fourth room of the Christmas dungeon: the portals.
+// runescape.wiki, 2010 Christmas event, rev 4264177 (10 May 2011): "Some portals teleport you
+// randomly within the room, and one in each set teleports you forward to the next set ... the
+// solution is different for each player". Recording kNWXMLSPGRY, 425-497 s.
+
+[oploc1,xmas10_snow_maker_loc]
+p_arrivedelay;
+%varplayerbit_8678 = 1;
+~objbox(xmas10_inv_snow_machine, "You collect the snowmaker and put it in Thorvar's bag.", 250, 0, 0);
+
+[oploc1,xmas10_skates_loc]
+p_arrivedelay;
+%varplayerbit_8679 = 1;
+~objbox(xmas10_inv_skates, "You collect some ice skates and put them in Thorvar's bag.", 250, 0, 0);
+
+// The portals stand on the south edge of their tile, so a player south of one is a tile below it.
+[oploc1,xmas10_ice_wall_hole]
+p_arrivedelay;
+// No source found for a portal taken back southwards: it goes through.
+if (coordz(coord) >= coordz(loc_coord)) {
+    ~xmas10_fade_tele(movecoord(loc_coord, 0, 0, -1));
+    return;
+}
+if (~xmas10_hole_right(loc_coord) = true) {
+    ~xmas10_fade_tele(loc_coord);
+    return;
+}
+~xmas10_fade_tele(~xmas10_room4_random);
+
+[proc,xmas10_hole_right](coord $hole)(boolean)
+if (%xmas10_icewall_hole1 = 0) {
+    %xmas10_icewall_hole1 = calc(random(4) + 1);
+    %xmas10_icewall_hole2 = calc(random(4) + 1);
+    %xmas10_icewall_hole3 = calc(random(4) + 1);
+    %xmas10_icewall_hole4 = calc(random(4) + 1);
+}
+switch_int (coordz($hole)) {
+    case 5777 : if (~xmas10_hole_place($hole, 2907) = %xmas10_icewall_hole1) return(true);
+    case 5781 : if (~xmas10_hole_place($hole, 2905) = %xmas10_icewall_hole2) return(true);
+    case 5785 : if (~xmas10_hole_place($hole, 2907) = %xmas10_icewall_hole3) return(true);
+    case 5789 : if (~xmas10_hole_place($hole, 2905) = %xmas10_icewall_hole4) return(true);
+}
+return(false);
+
+// 1 to 4 from the west: a set's portals are three tiles apart.
+[proc,xmas10_hole_place](coord $hole, int $west)(int)
+return(calc((coordx($hole) - $west) / 3 + 1));
+
+// Anywhere in the maze short of its last part, which would pass every portal.
+[proc,xmas10_room4_random]()(coord)
+def_coord $to = 0_45_90_30_14;
+def_int $tries = 0;
+while ($tries < 30) {
+    $to = movecoord(0_45_90_24_14, random(14), 0, random(15));
+    if (map_blocked($to) = false) {
+        return($to);
+    }
+    $tries = calc($tries + 1);
+}
+return(0_45_90_30_14);
+
+// The menu: kNWXMLSPGRY, 497 s.
+[oploc1,xmas10_icewall_room_door_closed]
+p_arrivedelay;
+if (coordz(coord) >= coordz(loc_coord)) {
+    // No source found for the way back: it goes through.
+    ~xmas10_fade_tele(movecoord(loc_coord, 0, 0, -1));
+    return;
+}
+// As the first room's door says it.
+if (%varplayerbit_8678 = 0 | %varplayerbit_8679 = 0) {
+    mes("You feel like you're forgetting something.");
+    return;
+}
+if (~p_choice2("Go to the next room.", 1, "Leave the dungeon.", 2) = 2) {
+    ~xmas10_fade_tele(^xmas10_daemonheim);
+    return;
+}
+// %varplayerbit_8690: Salty has been seen.
+if (%varplayerbit_8690 = 0) {
+    %varplayerbit_8690 = 1;
+    ~xmas10_salty_cutscene;
+} else {
+    ~xmas10_fade_tele(^xmas10_room5);
+}
+~xmas10_room5_start;
+
+// kNWXMLSPGRY, 497-511 s. The camera's path is in the client (xmas10_salty_cutscene_cs).
+[proc,xmas10_salty_cutscene]
+minimap_toggle(2);
+~demon_slayer_cutscene_tabs(true);
+~xmas10_overlay(xmas10_cutscene);
+%xmas10_salty_cutscene_tracker = 1;
+p_delay(2);
+~xmas10_copy_room(0_45_90_0_0);
+region_setexitcoord(^xmas10_room5);
+p_telejump(region_getcoord(0, 79, 65));
+npc_add(region_getcoord(0, 79, 79), xmas10_salty_claws, 60);
+npc_facesquare(region_getcoord(0, 79, 78));
+p_delay(1);
+%xmas10_salty_cutscene_tracker = 2;
+p_delay(2);
+// The door's menu is still up here, and only its own buttons would go on.
+if_addresumebutton(npcchat1:npcchat1next);
+~chatnpc_specific("Memory of Thorvar Crittersmash", xmas10_thorvar_sad, "<p,neutral>When you need it...you'll know.");
+mes("Is this Thorvar's ferocious creature?");
+p_delay(1);
+%xmas10_salty_cutscene_tracker = 3;
+p_delay(2);
+p_telejump(^xmas10_room5);
+minimap_toggle(0);
+~demon_slayer_cutscene_tabs(false);
+p_delay(1);
+%xmas10_salty_cutscene_tracker = 4;
+p_delay(1);
+%xmas10_salty_cutscene_tracker = 0;
+~xmas10_overlay_close;

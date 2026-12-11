@@ -1,0 +1,294 @@
+// The Heimland Games, in the Land of Snow.
+// runescape.wiki, Heimland Games, rev 3789249 (23 January 2011); recordings 4D-YpghblE8, 811-875 s,
+// and TkqhvoTBRQY, 575-660 s.
+
+[proc,xmas10_in_games]()(boolean)
+return(inzone(0_42_89_0_0, 0_43_89_63_63, coord));
+
+[oploc1,xmas10_gate_to_seal_sliding]
+p_arrivedelay;
+p_telejump(0_43_89_10_33);
+
+[oploc1,xmas10_gate_to_competition_grounds]
+p_arrivedelay;
+p_telejump(0_42_89_50_29);
+
+// --- Seal sliding
+// %varplayerbit_8699: the score, kept from one slide to the next.
+
+[zone,0_43_89_8_0] ~xmas10_seal_scoring_start;
+[zone,0_43_89_8_8] ~xmas10_seal_scoring_start;
+[zone,0_43_89_8_16] ~xmas10_seal_scoring_start;
+[zone,0_43_89_8_24] ~xmas10_seal_scoring_start;
+[zone,0_43_89_8_32] ~xmas10_seal_scoring_start;
+[zone,0_43_89_8_40] ~xmas10_seal_scoring_start;
+[zone,0_43_89_8_48] ~xmas10_seal_scoring_start;
+[zone,0_43_89_8_56] ~xmas10_seal_scoring_start;
+
+[proc,xmas10_in_seals]()(boolean)
+return(inzone(0_43_89_10_0, 0_43_89_63_63, coord));
+
+[proc,xmas10_seal_scoring_start]
+if (~xmas10_in_seals = false) {
+    return;
+}
+~xmas10_overlay(xmas10_seal_scoring);
+if_sethide(xmas10_seal_scoring:layer_5, true);
+~xmas10_seal_score_show;
+softtimer(xmas10_seal_scoring_watch, 1);
+
+[softtimer,xmas10_seal_scoring_watch]
+if (~xmas10_in_seals = true) {
+    return;
+}
+clearsofttimer(xmas10_seal_scoring_watch);
+~xmas10_overlay_close;
+
+[proc,xmas10_seal_score_show]
+if_settext(xmas10_seal_scoring:score_text, "Score: <tostring(%varplayerbit_8699)>");
+
+[if_button,xmas10_seal_scoring:reset_end1] ~xmas10_seal_score_reset;
+[if_button,xmas10_seal_scoring:reset_mid] ~xmas10_seal_score_reset;
+[if_button,xmas10_seal_scoring:reset_end2] ~xmas10_seal_score_reset;
+
+[proc,xmas10_seal_score_reset]
+%varplayerbit_8699 = 0;
+~xmas10_seal_score_show;
+
+[if_button,xmas10_seal_scoring:straight] %varplayerbit_8681 = 1;
+[if_button,xmas10_seal_scoring:left] %varplayerbit_8681 = 2;
+[if_button,xmas10_seal_scoring:right] %varplayerbit_8681 = 3;
+
+// Green holes score, 310 to 360 at a 50 (TkqhvoTBRQY); blue ones don't. Either way the slider
+// is put back outside the middle run.
+[proc,xmas10_seal_race_end](coord $portal)
+if ($portal ! null) {
+    %varplayerbit_8699 = min(2047, calc(%varplayerbit_8699 + ~xmas10_seal_points(calc(coordz($portal) % 64))));
+}
+~xmas10_seal_score_show;
+if_sethide(xmas10_seal_scoring:layer_5, true);
+p_telejump(0_43_89_12_31);
+
+// The numbers on the signs behind the holes of the three runs.
+[proc,xmas10_seal_points](int $z)(int)
+switch_int ($z) {
+    case 17, 29, 43 : return(50);
+    case 45 : return(30);
+    case 13, 27, 49 : return(20);
+    case default : return(10);
+}
+
+// --- Snowballs
+
+[oploc1,xmas07_snow_mound] @xmas10_collect;
+[oploc1,xmas07_snow_mound_forming] @xmas10_collect;
+
+[label,xmas10_collect]
+p_arrivedelay;
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space to collect any more.");
+    return;
+}
+mes("You begin to collect snowballs.");
+anim(gub_xmas_human_snowball_making, 0);
+weakqueue(xmas10_collect_snow, 3, 1);
+
+// A ball every 1.8 s or so, named only the first time (TkqhvoTBRQY, 585-599 s).
+[queue,xmas10_collect_snow](int $first)
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, xmas07_snowball, 1);
+    if ($first = 1) {
+        mes("You collect a ball of snow.");
+    }
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space to collect any more.");
+    return;
+}
+anim(gub_xmas_human_snowball_making, 0);
+weakqueue(xmas10_collect_snow, 3, 0);
+
+[zone,0_42_89_8_16] ~xmas10_snowball_start;
+[zone,0_42_89_8_24] ~xmas10_snowball_start;
+[zone,0_42_89_16_16] ~xmas10_snowball_start;
+[zone,0_42_89_16_24] ~xmas10_snowball_start;
+[zone,0_42_89_24_16] ~xmas10_snowball_start;
+[zone,0_42_89_24_24] ~xmas10_snowball_start;
+[zone,0_42_89_32_16] ~xmas10_snowball_start;
+[zone,0_42_89_32_24] ~xmas10_snowball_start;
+[zone,0_42_89_40_16] ~xmas10_snowball_start;
+[zone,0_42_89_40_24] ~xmas10_snowball_start;
+[zone,0_42_89_48_16] ~xmas10_snowball_start;
+[zone,0_42_89_48_24] ~xmas10_snowball_start;
+
+[proc,xmas10_in_snowballs](coord $coord)(boolean)
+return(inzone(0_42_89_14_16, 0_42_89_49_26, $coord));
+
+[proc,xmas10_snowball_start]
+softtimer(xmas10_snowball_near, 1);
+
+// Beside the field, until the player walks on to it.
+[softtimer,xmas10_snowball_near]
+if (~xmas10_in_snowballs(coord) = true) {
+    clearsofttimer(xmas10_snowball_near);
+    ~xmas10_overlay(xmas10_snowball);
+    ~xmas10_snowball_score_show;
+    softtimer(xmas10_snowball_watch, 1);
+    return;
+}
+if (inzone(0_42_89_8_16, 0_42_89_55_31, coord) = false) {
+    clearsofttimer(xmas10_snowball_near);
+}
+
+[softtimer,xmas10_snowball_watch]
+if (~xmas10_in_snowballs(coord) = true) {
+    return;
+}
+clearsofttimer(xmas10_snowball_watch);
+~xmas10_overlay_close;
+softtimer(xmas10_snowball_near, 1);
+
+[proc,xmas10_snowball_score_show]
+if_settext(xmas10_snowball:score_text, "Score: <tostring(%xmas10_snowball_score)>");
+
+// Only the button's throws score. No source found for the points of a hit: one each.
+[applayert,xmas10_snowball:throw_operation]
+if (inv_total(inv, xmas07_snowball) = 0) {
+    p_stopaction;
+    return;
+}
+p_stopaction;
+if (~xmas10_snowball_target = false) {
+    return;
+}
+inv_del(inv, xmas07_snowball, 1);
+~xmas10_snowball_throw;
+%xmas10_snowball_score = min(127, calc(%xmas10_snowball_score + 1));
+~xmas10_snowball_score_show;
+
+[proc,xmas10_snowball_target]()(boolean)
+return(~xmas10_in_snowballs(.coord));
+
+// The flight is the thrown weapons' (skill_combat/scripts/projectile.rs2).
+[proc,xmas10_snowball_throw]
+facesquare(.coord);
+anim(gub_xmas_human_snowball_throw, 0);
+spotanim_pl(gub_xmas_2006_snowball_throw_spotanim, 0, 0);
+def_int $duration = ~player_projectile(coord, .coord, .uid, gub_xmas_2006_snowball_throw_proj_anim, 40, 36, 32, 15, 0, 11, 5);
+.spotanim_pl(gub_xmas_2006_snowball_impact_anim, 0, $duration);
+mes("You pelt <.displayname> with a snowball.");
+p_delay(1);
+
+// A wielded snowball gives "Pelt", first on the menu (4D-YpghblE8, 853 s).
+[proc,xmas10_pelt_option]
+if (inv_getobj(worn, ^wearpos_rhand) = xmas07_snowball) {
+    set_player_op("Pelt", 8, ^true);
+    return;
+}
+set_player_op(null, 8, ^false);
+
+[applayer8,_]
+if (inv_getobj(worn, ^wearpos_rhand) ! xmas07_snowball) {
+    return;
+}
+p_stopaction;
+inv_del(worn, xmas07_snowball, 1);
+~update_all(xmas07_snowball);
+buildappearance(worn);
+~xmas10_snowball_throw;
+mes("This won't add to your score. Perhaps you should find a throwing method endorsed by the Heimland Games.");
+
+// --- Snowmen
+// Thirty balls on the first one make the snowman, the 31st of the wiki.
+// The spots: 4D-YpghblE8, 829 s.
+
+[ai_spawn,xmas10_olaf]
+%npc_combat_xp_multiplier = npc_param(combat_xp_multiplier);
+%npc_start_coord = npc_coord;
+loc_add(0_42_89_19_36, xmas07_snowman_basic_stage01, 0, centrepiece_straight, 0);
+loc_add(0_42_89_19_37, xmas07_snowman_basic_stage01, 0, centrepiece_straight, 0);
+loc_add(0_42_89_19_39, xmas07_snowman_basic_stage01, 0, centrepiece_straight, 0);
+loc_add(0_42_89_18_41, xmas07_snowman_basic_stage01, 0, centrepiece_straight, 0);
+loc_add(0_42_89_18_44, xmas07_snowman_basic_stage01, 0, centrepiece_straight, 0);
+
+[oploc1,xmas07_snowman_basic_stage01] @xmas10_snowman_add(xmas07_snowman_basic_stage02);
+[oploc1,xmas07_snowman_basic_stage02] @xmas10_snowman_add(xmas07_snowman_basic_stage03);
+[oploc1,xmas07_snowman_basic_stage03] @xmas10_snowman_add(xmas07_snowman_basic_stage04);
+[oploc1,xmas07_snowman_basic_stage04] @xmas10_snowman_add(xmas07_snowman_basic_stage05);
+[oploc1,xmas07_snowman_basic_stage05] @xmas10_snowman_add(xmas07_snowman_basic_stage06);
+[oploc1,xmas07_snowman_basic_stage06] @xmas10_snowman_add(xmas07_snowman_basic_stage07);
+[oploc1,xmas07_snowman_basic_stage07] @xmas10_snowman_add(xmas07_snowman_basic_stage08);
+[oploc1,xmas07_snowman_basic_stage08] @xmas10_snowman_add(xmas07_snowman_basic_stage09);
+[oploc1,xmas07_snowman_basic_stage09] @xmas10_snowman_add(xmas07_snowman_basic_stage10);
+[oploc1,xmas07_snowman_basic_stage10] @xmas10_snowman_add(xmas07_snowman_basic_stage11);
+[oploc1,xmas07_snowman_basic_stage11] @xmas10_snowman_add(xmas07_snowman_basic_stage12);
+[oploc1,xmas07_snowman_basic_stage12] @xmas10_snowman_add(xmas07_snowman_basic_stage13);
+[oploc1,xmas07_snowman_basic_stage13] @xmas10_snowman_add(xmas07_snowman_basic_stage14);
+[oploc1,xmas07_snowman_basic_stage14] @xmas10_snowman_add(xmas07_snowman_basic_stage15);
+[oploc1,xmas07_snowman_basic_stage15] @xmas10_snowman_add(xmas07_snowman_basic_stage16);
+[oploc1,xmas07_snowman_basic_stage16] @xmas10_snowman_add(xmas07_snowman_basic_stage17);
+[oploc1,xmas07_snowman_basic_stage17] @xmas10_snowman_add(xmas07_snowman_basic_stage18);
+[oploc1,xmas07_snowman_basic_stage18] @xmas10_snowman_add(xmas07_snowman_basic_stage19);
+[oploc1,xmas07_snowman_basic_stage19] @xmas10_snowman_add(xmas07_snowman_basic_stage20);
+[oploc1,xmas07_snowman_basic_stage20] @xmas10_snowman_add(xmas07_snowman_basic_stage21);
+[oploc1,xmas07_snowman_basic_stage21] @xmas10_snowman_add(xmas07_snowman_basic_stage22);
+[oploc1,xmas07_snowman_basic_stage22] @xmas10_snowman_add(xmas07_snowman_basic_stage23);
+[oploc1,xmas07_snowman_basic_stage23] @xmas10_snowman_add(xmas07_snowman_basic_stage24);
+[oploc1,xmas07_snowman_basic_stage24] @xmas10_snowman_add(xmas07_snowman_basic_stage25);
+[oploc1,xmas07_snowman_basic_stage25] @xmas10_snowman_add(xmas07_snowman_basic_stage26);
+[oploc1,xmas07_snowman_basic_stage26] @xmas10_snowman_add(xmas07_snowman_basic_stage27);
+[oploc1,xmas07_snowman_basic_stage27] @xmas10_snowman_add(xmas07_snowman_basic_stage28);
+[oploc1,xmas07_snowman_basic_stage28] @xmas10_snowman_add(xmas07_snowman_basic_stage29);
+[oploc1,xmas07_snowman_basic_stage29] @xmas10_snowman_add(xmas07_snowman_basic_stage30);
+[oploc1,xmas07_snowman_basic_stage30] @xmas10_snowman_add(null);
+
+[label,xmas10_snowman_add](loc $next)
+p_arrivedelay;
+if (inv_total(inv, xmas07_snowball) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, xmas07_snowball, 1);
+anim(gub_xmas_human_snowball_making, 0);
+if ($next ! null) {
+    loc_change($next, 0);
+    return;
+}
+// No source found for how long he lasts: a minute.
+npc_add(loc_coord, xmas10_snowman, 100);
+loc_change(xmas07_snowman_basic_stage01, 0);
+
+// --- Skating: "just click around the rink and skate" (wiki); arms out, 4D-YpghblE8, 857-863 s.
+
+[zone,0_42_89_32_32] ~xmas10_rink_start;
+[zone,0_42_89_32_40] ~xmas10_rink_start;
+[zone,0_42_89_40_32] ~xmas10_rink_start;
+[zone,0_42_89_40_40] ~xmas10_rink_start;
+
+[proc,xmas10_in_rink]()(boolean)
+return(inzone(0_42_89_34_33, 0_42_89_47_46, coord));
+
+[proc,xmas10_rink_start]
+softtimer(xmas10_rink_near, 1);
+
+[softtimer,xmas10_rink_near]
+if (~xmas10_in_rink = true) {
+    clearsofttimer(xmas10_rink_near);
+    def_int $bas = 1936;
+    readyanim($bas);
+    buildappearance(worn);
+    softtimer(xmas10_rink_watch, 1);
+    return;
+}
+if (inzone(0_42_89_32_32, 0_42_89_47_47, coord) = false) {
+    clearsofttimer(xmas10_rink_near);
+}
+
+[softtimer,xmas10_rink_watch]
+if (~xmas10_in_rink = true) {
+    return;
+}
+clearsofttimer(xmas10_rink_watch);
+~update_bas;
+buildappearance(worn);
+softtimer(xmas10_rink_near, 1);

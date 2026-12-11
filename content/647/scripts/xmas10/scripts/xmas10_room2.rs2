@@ -1,0 +1,164 @@
+// The second room of the Christmas dungeon: the snow angel.
+// runescape.wiki, 2010 Christmas event, rev 4264177 (10 May 2011); recording kNWXMLSPGRY, 258-384 s.
+
+// She turns by herself. Eleven turns of kNWXMLSPGRY, 272-382 s: turned away (green) 3.4 to 11.4 s,
+// watching (red) 1.8 to 3.8 s, with no set cycle. 6 to 19 and 3 to 6 ticks.
+// %npc_int: 0 watching the room, 1 turned away.
+[ai_spawn,xmas10_snow_angel]
+%npc_combat_xp_multiplier = npc_param(combat_xp_multiplier);
+%npc_start_coord = npc_coord;
+~xmas10_angel_watch;
+
+[ai_timer,xmas10_snow_angel]
+if (%npc_int = 1) {
+    ~xmas10_angel_watch;
+    return;
+}
+%npc_int = 1;
+npc_facesquare(movecoord(npc_coord, 0, 0, 1));
+npc_settimer(calc(6 + random(14)));
+
+[proc,xmas10_angel_watch]
+%npc_int = 0;
+npc_facesquare(movecoord(npc_coord, 0, 0, -1));
+npc_settimer(calc(3 + random(4)));
+
+// "turns when another player touches it" (wiki).
+[opnpc1,xmas10_snow_angel]
+~xmas10_angel_watch;
+~xmas10_fade_tele(^xmas10_room3);
+~xmas10_room2_end;
+
+// The camera's path is in the client (xmas10_snowangel_cutscene_cs), set from the corner of the
+// player's map square, so the copy puts this room's (16,32) on one.
+[proc,xmas10_snowangel_cutscene]
+mes("The chill of this room makes you feel like you have lost all your energy.");
+minimap_toggle(2);
+~demon_slayer_cutscene_tabs(true);
+~xmas10_overlay(xmas10_snowangel_cutscene);
+%xmas10_snowangel_cutscene_tracker = 1;
+p_delay(2);
+~xmas10_copy_room(0_44_90_0_0);
+region_setexitcoord(^xmas10_room2);
+p_telejump(region_getcoord(0, 79, 65));
+npc_add(region_getcoord(0, 79, 80), xmas10_snow_angel, 40);
+p_delay(1);
+%xmas10_snowangel_cutscene_tracker = 2;
+p_delay(8);
+%xmas10_snowangel_cutscene_tracker = 3;
+p_delay(8);
+%xmas10_snowangel_cutscene_tracker = 4;
+p_delay(1);
+p_telejump(^xmas10_room2);
+p_delay(1);
+%xmas10_snowangel_cutscene_tracker = 5;
+p_delay(1);
+%xmas10_snowangel_cutscene_tracker = 0;
+minimap_toggle(0);
+~demon_slayer_cutscene_tabs(false);
+~xmas10_overlay_close;
+
+// A copy of one map square with its (16,32) on the corner of a square: its tile x,z is then
+// region_getcoord(level, x + 48, z + 32).
+[proc,xmas10_copy_room](coord $source)
+region_create(4, 16, 16);
+def_int $level = 0;
+def_int $x;
+def_int $z;
+while ($level < 4) {
+    $x = 0;
+    while ($x < 8) {
+        $z = 0;
+        while ($z < 8) {
+            region_set($level, calc($x + 6), calc($z + 4), movecoord($source, calc($x * 8), $level, calc($z * 8)), 0);
+            $z = calc($z + 1);
+        }
+        $x = calc($x + 1);
+    }
+    $level = calc($level + 1);
+}
+
+[proc,xmas10_overlay](interface $interface)
+if (getwindowmode = 1) {
+    if_opensub($interface, toplevel:mainoverlay);
+} else {
+    if_opensub($interface, toplevel_fullscreen:mainoverlay);
+}
+
+[proc,xmas10_overlay_close]
+if (getwindowmode = 1) {
+    if_closesub(toplevel:mainoverlay);
+} else {
+    if_closesub(toplevel_fullscreen:mainoverlay);
+}
+
+// Anyone in the room is watched, also one who logs in there.
+[zone,0_44_90_16_32] ~xmas10_room2_start;
+[zone,0_44_90_24_32] ~xmas10_room2_start;
+[zone,0_44_90_32_32] ~xmas10_room2_start;
+[zone,0_44_90_40_32] ~xmas10_room2_start;
+[zone,0_44_90_16_40] ~xmas10_room2_start;
+[zone,0_44_90_24_40] ~xmas10_room2_start;
+[zone,0_44_90_32_40] ~xmas10_room2_start;
+[zone,0_44_90_40_40] ~xmas10_room2_start;
+[zone,0_44_90_16_48] ~xmas10_room2_start;
+[zone,0_44_90_24_48] ~xmas10_room2_start;
+[zone,0_44_90_32_48] ~xmas10_room2_start;
+[zone,0_44_90_40_48] ~xmas10_room2_start;
+
+[proc,xmas10_in_room2]()(boolean)
+return(inzone(0_44_90_16_32, 0_44_90_47_55, coord));
+
+[proc,xmas10_room2_start]
+if (~xmas10_in_room2 = false) {
+    return;
+}
+// The room takes all run energy, and everyone in it is on all fours (kNWXMLSPGRY, 272 s).
+healenergy(-10000);
+// Cache 786's bas_295, the one that crawls.
+def_int $crawl = 295;
+readyanim($crawl);
+buildappearance(worn);
+if_openoverlay(xmas10_snowangel_fixedscreen);
+softtimer(xmas10_room2_watch, 1);
+
+[proc,xmas10_room2_end]
+clearsofttimer(xmas10_room2_watch);
+if_openoverlay(null);
+~update_bas;
+
+[softtimer,xmas10_room2_watch]
+if (~xmas10_in_room2 = false) {
+    ~xmas10_room2_end;
+    return;
+}
+if (npc_find(0_44_90_31_48, xmas10_snow_angel, 3, 0) = false) {
+    return;
+}
+def_boolean $red = true;
+if (%npc_int = 1) {
+    $red = false;
+}
+// The light at the top left: cache 786's xmas10_snowangel_fixedscreen.
+def_boolean $green = true;
+if ($red = true) {
+    $green = false;
+}
+if_sethide(xmas10_snowangel_fixedscreen:red, $green);
+if_sethide(xmas10_snowangel_fixedscreen:grey, $red);
+if_sethide(xmas10_snowangel_fixedscreen:white, $red);
+if_sethide(xmas10_snowangel_fixedscreen:green_big, $red);
+if_sethide(xmas10_snowangel_fixedscreen:green_small, $red);
+// Behind a drift she cannot see you; nor in the corridor's mouth, where she sends you back to.
+if ($red = false | inzone(0_44_90_16_32, 0_44_90_47_34, coord) = true) {
+    return;
+}
+if (lineofsight(coord, npc_coord) = false) {
+    return;
+}
+if (p_finduid(uid) = false) {
+    return;
+}
+p_clearpendingaction;
+p_telejump(^xmas10_room2);
+spotanim_pl(spotanim_2951, 0, 0);

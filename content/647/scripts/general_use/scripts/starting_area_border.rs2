@@ -36,6 +36,13 @@
 // message"; the only source for this). They walk on to the wall, which stops them; the guards
 // wait for the answer. Coming back in, nobody is asked.
 //
+// Gap 9 is Daemonheim's, out of the Wilderness: one guard loc stands in the gateway itself. "This
+// guard was added to the game when the old-style Wilderness returned in 2011. He will not let
+// anyone into the Wilderness without a warning (and a warning screen) and not let anybody inside
+// Daemonheim that has been in combat for the past ten seconds. If not in combat, you can simply
+// walk past him, like past a Border guard." (2011 wiki, Guard (Daemonheim), rev 3867029,
+// 2011-02-08). No source found for anything he says when he refuses: he says nothing.
+//
 // The timer's mode: 0 watching, 1 clicked while standing at the wall, 2 walking through to $dest,
 // 3 through: carry on to the clicked tile.
 
@@ -55,6 +62,8 @@
 [zone,0_51_52_16_0] ~starting_area_border_watch;
 [zone,0_51_52_24_48] ~starting_area_border_watch;
 [zone,0_51_52_24_56] ~starting_area_border_watch;
+[zone,0_52_56_48_24] ~starting_area_border_watch;
+[zone,0_52_56_56_24] ~starting_area_border_watch;
 
 [proc,starting_area_border_watch]
 // A walk through the gap can cross a zone line: it keeps going.
@@ -103,7 +112,12 @@ if ($start = false) {
     settimer(starting_area_border, 1, coord, 0, null);
     return;
 }
-if ($leaving = true & ~starting_area_border_ask = true) {
+if ($gap = ^daemonheim_border_gap & $leaving = false & calc(map_clock - %lastcombat) < 17) {
+    // Ten seconds.
+    settimer(starting_area_border, 1, coord, 0, null);
+    return;
+}
+if ($leaving = true & ($gap = ^daemonheim_border_gap | ~starting_area_border_ask = true)) {
     // They walk on until the wall stops them; then they are asked.
     if ($back = 1) {
         queue*(starting_area_border_leave, 0)($gap, last_coord);
@@ -127,6 +141,12 @@ def_int $back;
 def_boolean $leaving;
 $at, $dx, $dz, $back, $leaving = ~starting_area_border_lane(coord);
 if ($at ! $gap | $back ! 1 | $leaving = false) {
+    return;
+}
+if ($gap = ^daemonheim_border_gap) {
+    if (~wilderness_warning = true) {
+        ~starting_area_border_cross($gap, ~starting_area_border_dest(coord, $dx, $dz, $back, $click));
+    }
     return;
 }
 // The prompt's words: a player's word-for-word copy dated 2010-04-17 (Yahoo Answers, qid
@@ -204,7 +224,7 @@ p_walk($click);
 // blocked. A click on the first tile past the wall in the lane is where the carry stops.
 [proc,starting_area_border_dest](coord $c, int $dx, int $dz, int $back, coord $click)(coord)
 def_coord $first = movecoord($c, calc($dx * $back), 0, calc($dz * $back));
-if ($click = $first) {
+if ($click = $first & map_blocked($first) = false) {
     return($first);
 }
 def_coord $dest = movecoord($c, calc($dx * ($back + 1)), 0, calc($dz * ($back + 1)));
@@ -222,6 +242,10 @@ return($dest);
 // are fitted to the footage. A guard already open is changed again, so it stays open while more
 // players cross (brWg6J4IOiI 122.1-124.8 s).
 [proc,starting_area_border_open](int $gap)
+if ($gap = ^daemonheim_border_gap) {
+    // The cache has no twin of Daemonheim's guard.
+    return;
+}
 def_coord $a;
 def_coord $b;
 def_loc $guard;
@@ -306,6 +330,16 @@ $d, $back, $leaving = ~starting_area_border_northedge($x, $z, 3385, 3291, 3294, 
 if ($back > 0) {
     return(8, 0, $d, $back, $leaving);
 }
+// 9: 3385,3614-3615, Daemonheim's gateway: the guard stands on the gap's own tiles, so the wall
+// is that whole column; inside east.
+if ($z >= 3614 & $z <= 3615) {
+    if ($x = 3383 | $x = 3384) {
+        return(^daemonheim_border_gap, 1, 0, calc(3385 - $x), false);
+    }
+    if ($x = 3386 | $x = 3387) {
+        return(^daemonheim_border_gap, -1, 0, calc($x - 3385), true);
+    }
+}
 return(0, 0, 0, 0, false);
 
 // A wall on the west edge of x = $wx, from $z1 to $z2: the x step through it from ($x, $z), how
@@ -385,6 +419,9 @@ if (inzone(0_51_52_16_0, 0_51_52_23_7, $c) = true) {
     return(true);
 }
 if (inzone(0_51_52_24_48, 0_51_52_31_63, $c) = true) {
+    return(true);
+}
+if (inzone(0_52_56_48_24, 0_52_56_63_31, $c) = true) {
     return(true);
 }
 return(false);
