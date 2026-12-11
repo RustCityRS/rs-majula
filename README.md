@@ -126,40 +126,11 @@ See [`rs-ether/README.md`](rs-ether/README.md) for more on the sidecar.
 
 ## Playing
 
-**In a browser (225–742).** Open http://localhost:8080/ in any browser with WebAssembly, phones
-included. Each revision's web client in `public/<REV>/` is built by
-[rs-lazarus](https://github.com/RustCityRS/rs-lazarus) from the original client.
-
-**With the original Java client (225–289).** Find `public/<REV>/client.jar` for your revision and run:
-
-```bash
-java -cp client.jar client 10 0 highmem members 10
-```
-
-The arguments are: node id, port offset, `lowmem` or `highmem`, `free` or `members`, store id.
-
-**With the original Java client (530).**
-
-```bash
-java -Xmx512m -jar public/530/launcher.jar 1 live english game0
-```
-
-**With the original Java client (647).**
-
-```bash
-java --add-opens=java.base/java.lang=ALL-UNNAMED -Xmx512m \
-  -cp public/647/client.jar client 1 1001 1 live english game0
-```
-
-This connects to world 1 at port 40001 and lobby 1001 at port 41001 on localhost.
-
-**With the original Java client (742).** The client is an applet, so start it from the world's
-`jav_config.ws`:
-
-```bash
-java --add-opens=java.base/java.lang=ALL-UNNAMED -Xmx512m \
-  deploy/client/AppletLoader.java http://127.0.0.1:8080/jav_config.ws
-```
+Open http://localhost:8080/ in any browser with WebAssembly, phones included. Every revision
+(225–742) plays in the browser: `public/<REV>/` holds the
+[rs-lazarus](https://github.com/RustCityRS/rs-lazarus) client's dist (`client.html`, `client.js`,
+`jav_config.ws` and any splash image it names), and the world serves that config with its own
+world id, lobby and membership filled in, as RuneScape's world pages did.
 
 **Lobbies for revisions 647 and 742.** Start the world and lobby in separate terminals with the
 same revision, content, login key, password pepper, cluster cookie and PostgreSQL database.
@@ -693,8 +664,7 @@ node, and the nodes join into one cluster for cross-world social features.
    `deploy/web/patch.py` to the server, and in each unpacked release, before starting the world, run
    `python3 /path/to/patch.py` (it needs `openssl`).
     - It writes a new key and patches `public/<rev>/client.js` to match. Run it on the server
-      only, and never commit or upload the key. The Java client keeps the old key, so it can't
-      log in afterwards.
+      only, and never commit or upload the key.
 
 5. **Name nodes by hosts they can reach.** Give each world `--node-host` (its private IP or
    hostname) and every world the same `--cluster` list, e.g.

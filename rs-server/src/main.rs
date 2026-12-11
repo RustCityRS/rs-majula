@@ -1234,10 +1234,6 @@ async fn bootstrap(
         content: Js5Service::World(js5_latest),
         jav_config: Some(
             http::client_config(
-                #[cfg(since_647)]
-                &args.world_address,
-                #[cfg(before_647)]
-                "",
                 #[cfg(since_530)]
                 world,
                 #[cfg(before_530)]
@@ -1302,11 +1298,6 @@ async fn bootstrap(
     if args.jaggrab_only {
         info!("--jaggrab-only: cache downloads over HTTP will 404 to force the JAGGRAB fallback");
     }
-    #[cfg(since_647)]
-    info!(
-        "Standalone client: java -cp client.jar client {} live english game0",
-        world
-    );
     #[cfg(since_647)]
     info!(
         "Client config available at: http://localhost:{}/jav_config.ws",
@@ -1791,6 +1782,10 @@ pub struct Socket {
     pub js5_guard: ConnectionGuard,
     /// What the client said about its device (the web client's browser).
     pub device: LoginDevice,
+    /// A world's browser socket's HTTP request head, kept to hand a lobby login on it to the
+    /// lobby (`http::relay_to_lobby`).
+    #[cfg(since_647)]
+    pub request_head: Option<String>,
 }
 
 enum SocketType {
@@ -1817,6 +1812,8 @@ impl Socket {
             guard,
             js5_guard,
             device: LoginDevice::default(),
+            #[cfg(since_647)]
+            request_head: None,
         }
     }
 
@@ -1835,6 +1832,20 @@ impl Socket {
             guard,
             js5_guard,
             device: LoginDevice::default(),
+            #[cfg(since_647)]
+            request_head: None,
+        }
+    }
+
+    /// The WebSocket under a browser's connection and the bytes read from it but not yet taken,
+    /// for relaying it elsewhere; the socket itself back when it is a TCP one.
+    #[cfg(since_647)]
+    pub fn into_websocket(
+        self,
+    ) -> std::result::Result<(WebSocketStream<TcpStream>, Vec<u8>), Box<Self>> {
+        match self.socket_type {
+            SocketType::WebSocket(ws) => Ok((*ws, self.read_buf)),
+            SocketType::Tcp(_) => Err(Box::new(self)),
         }
     }
 
