@@ -583,11 +583,7 @@ fn the_draynor_potter_s_house_completes_just_add_water_very_potter_and_hotpot() 
         );
         let said = tick_said(engine, &mut client, 6);
         let pl = engine.harness_player(client.pid).unwrap();
-        assert!(
-            pl.is_interface_open(905),
-            "{said:?} at {:?}",
-            pl.pathing.coord
-        );
+        assert!(pl.is_interface_open(905), "{said:?} at {:?}", pl.pathing.coord);
         client.resume_pausebutton(com("skillmulti2010:a"), 0xFFFF);
         let said = tick_said(engine, &mut client, 10);
         assert!(completed(&said, "Very Potter"), "{said:?}");
