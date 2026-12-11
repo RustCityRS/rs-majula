@@ -1,0 +1,20 @@
+// Draynor's town crier, the way to the Task "The Rules of Engagement" (72): the 2011-02-10 recording, frame by frame
+// (YouTube qAgWJh4wpVc, 208-222 s). Not in any 2011 source and so left out, on the TYLER LIST: his answers to
+// "Vampire? What vampire?", about Player Moderators and the handy tip.
+[opnpc1,pmod_town_crier_draynor]
+~chatnpc("<p,angry>BEWARE THE VAMPIRE, EVERYONE IN BY NIGHTFALL...");
+~chatnpc("<p,neutral>Oh, sorry for shouting right at you.");
+if (~p_choice2("Vampire? What vampire?", 1, "Talk about something else.", 2) = 1) {
+    ~chatplayer("<p,quiz>Vampire? What vampire?");
+    return;
+}
+~chatnpc("<p,angry>Hear ye! Hear ye! Player Moderators massive help to RuneSc-");
+~chatnpc("<p,quiz>Oh, hello citizen. Are you here to find out about Player Moderators? Or perhaps would you like to know about the laws of the land?");
+switch_int (~p_choice3("Tell me about Player Moderators.", 1, "Tell me about the Rules of RuneScape.", 2, "Can you give me a handy tip please?", 3)) {
+    case 1 : ~chatplayer("<p,quiz>Tell me about Player Moderators.");
+    case 2 :
+        ~chatplayer("<p,quiz>Tell me about the Rules of RuneScape.");
+        ~chatnpc("<p,neutral>At once. Take a look at my book here.");
+        @rules_of_runescape_book;
+    case 3 : ~chatplayer("<p,quiz>Can you give me a handy tip please?");
+}
