@@ -17,7 +17,9 @@ static TURN: Mutex<()> = Mutex::new(());
 
 fn login(engine: &mut Engine, name: &str, x: u16, level: u8, z: u16) -> HarnessClient {
     engine.harness_reset();
-    let mut client = engine.harness_login_returning_at(name, x, z).expect("login");
+    let mut client = engine
+        .harness_login_returning_at(name, x, z)
+        .expect("login");
     for _ in 0..10 {
         engine.cycle();
     }
@@ -33,23 +35,37 @@ fn tick_said(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<S
     let mut said = Vec::new();
     for _ in 0..n {
         engine.cycle();
-        said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
     }
     said
 }
 
 fn completed(said: &[String], task: &str) -> bool {
-    said.contains(&format!("You have completed the Task '{task}'!"))
+    rs_test::talk::completed(said, task)
 }
 
 fn obj_id(engine: &Engine, name: &str) -> TypeId {
-    engine.cache.objs.get_by_debugname(name).unwrap_or_else(|| panic!("no obj {name}")).id
+    engine
+        .cache
+        .objs
+        .get_by_debugname(name)
+        .unwrap_or_else(|| panic!("no obj {name}"))
+        .id
 }
 
 fn give(engine: &mut Engine, client: &HarnessClient, items: &[(&str, u16)]) {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let ids: Vec<_> = items.iter().map(|&(n, c)| (obj_id(engine, n), c)).collect();
-    let backpack = engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap();
+    let backpack = engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap();
     for (slot, (id, count)) in ids.into_iter().enumerate() {
         backpack.set(slot as u16, id, count as u32);
     }
@@ -57,7 +73,11 @@ fn give(engine: &mut Engine, client: &HarnessClient, items: &[(&str, u16)]) {
 
 fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
     let id = engine.cache.varps.get_by_debugname(name).unwrap().id;
-    engine.harness_player_mut(client.pid).unwrap().vars.set(id.g2(), VarValue::Int(value));
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(id.g2(), VarValue::Int(value));
 }
 
 // Grinding My Gears (68): the Lumbridge mill's hopper controls (2718 at 3166,3305), the top floor.
@@ -104,13 +124,20 @@ fn playing_the_church_organ_completes_tinkle_the_ivories() {
             client.send(ClientProt::NoTimeout, &[]);
             engine.cycle();
             let packets = client.packets();
-            if rs_test::server::of(&packets, rs_protocol::network::game::server_prot::ServerProt::RebuildRegion)
-                .next()
-                .is_some()
+            if rs_test::server::of(
+                &packets,
+                rs_protocol::network::game::server_prot::ServerProt::RebuildRegion,
+            )
+            .next()
+            .is_some()
             {
                 client.send(ClientProt::MapBuildComplete, &[]);
             }
-            said.extend(HarnessClient::game_messages(&packets).into_iter().map(|(_, t)| t));
+            said.extend(
+                HarnessClient::game_messages(&packets)
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
         }
         assert!(completed(&said, "Tinkle the Ivories"), "{said:?}");
     });
@@ -143,7 +170,13 @@ fn taunting_through_the_demon_cage_completes_come_in_here_and_say_that() {
 // Made to Order (114): a holy symbol cast at the Lumbridge furnace (45310 at 3226,3256).
 const CRAFTING: usize = 12;
 
-fn cast_symbol(engine: &mut Engine, name: &str, mould: &str, button: &str, move_to: Option<(u16, u16)>) -> Vec<String> {
+fn cast_symbol(
+    engine: &mut Engine,
+    name: &str,
+    mould: &str,
+    button: &str,
+    move_to: Option<(u16, u16)>,
+) -> Vec<String> {
     let mut client = login(engine, name, 3226, 0, 3255);
     give(engine, &client, &[("silver_bar", 1), (mould, 1)]);
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -165,7 +198,13 @@ fn cast_symbol(engine: &mut Engine, name: &str, mould: &str, button: &str, move_
 fn casting_a_holy_symbol_at_the_lumbridge_furnace_completes_made_to_order() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let said = cast_symbol(engine, "t3_holy", "holy_symbol_mould", "crafting_silver_casting:com_16", None);
+        let said = cast_symbol(
+            engine,
+            "t3_holy",
+            "holy_symbol_mould",
+            "crafting_silver_casting:com_16",
+            None,
+        );
         assert!(completed(&said, "Made to Order"), "{said:?}");
     });
 }
@@ -174,7 +213,13 @@ fn casting_a_holy_symbol_at_the_lumbridge_furnace_completes_made_to_order() {
 fn casting_a_holy_symbol_away_from_the_furnace_completes_nothing() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let said = cast_symbol(engine, "t3_holy_far", "holy_symbol_mould", "crafting_silver_casting:com_16", Some((3274, 3186)));
+        let said = cast_symbol(
+            engine,
+            "t3_holy_far",
+            "holy_symbol_mould",
+            "crafting_silver_casting:com_16",
+            Some((3274, 3186)),
+        );
         assert!(said.iter().any(|m| m.starts_with("You make")), "{said:?}");
         assert!(!completed(&said, "Made to Order"), "{said:?}");
     });
@@ -184,7 +229,13 @@ fn casting_a_holy_symbol_away_from_the_furnace_completes_nothing() {
 fn casting_an_unholy_symbol_at_the_lumbridge_furnace_completes_nothing() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let said = cast_symbol(engine, "t3_unholy", "unholy_symbol_mould", "crafting_silver_casting:com_23", None);
+        let said = cast_symbol(
+            engine,
+            "t3_unholy",
+            "unholy_symbol_mould",
+            "crafting_silver_casting:com_23",
+            None,
+        );
         assert!(said.iter().any(|m| m.starts_with("You make")), "{said:?}");
         assert!(!completed(&said, "Made to Order"), "{said:?}");
     });
