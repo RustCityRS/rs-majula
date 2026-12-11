@@ -7,6 +7,7 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_inv::{Inventory, StackMode};
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::BACKPACK;
@@ -251,7 +252,11 @@ fn the_wise_old_man_looks_through_the_bank() {
         let silverlight = obj_id(engine, "silverlight");
         let bank = engine.cache.invs.get_by_debugname("bank").unwrap().id;
         let player = engine.harness_player_mut(client.pid).unwrap();
-        player.invs.get_mut(&bank).unwrap().set(0, silverlight, 1);
+        let bank = player
+            .invs
+            .entry(bank)
+            .or_insert_with(|| Inventory::with_stack_mode(516, StackMode::Always));
+        bank.set(0, silverlight, 1);
         talk_to(&mut client, nid);
         let (talk, done) = talk(
             engine,

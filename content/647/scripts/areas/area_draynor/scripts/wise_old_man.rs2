@@ -20,24 +20,25 @@ if_close;
 
 // The Wise Old Man, downstairs: the same recording, 302-332s, word for word. What he answers to the options it does
 // not show is not known: those end on the player's line. Task 89, "Klept-Old-Man-ia", is done when he has looked.
-[opnpc1,wise_old_man]
-~chatnpc("<p,neutral>Greetings, <displayname>.");
+// The map's npc is wom_multi, shown as wise_old_man by the varp swansong; the engine runs the placed type's trigger.
+[opnpc1,wom_multi]
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Greetings, <displayname>.");
 ~chatplayer("<p,quiz>So you're a wise old man, huh?");
-~chatnpc("<p,angry>Less of the 'old' man, if you please!");
-~chatnpc("<p,neutral>But yes, I suppose you could say that. I prefer to think of myself as a sage.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,angry>Less of the 'old' man, if you please!");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>But yes, I suppose you could say that. I prefer to think of myself as a sage.");
 ~chatplayer("<p,quiz>So what's a sage doing here?");
-~chatnpc("<p,neutral>I've spent most of my life studying this world in which we live. I've strode through the depths of the deadliest dungeons, roamed the murky jungles of Karamja, meditated on the glories of Saradomin on Entrana,");
-~chatnpc("<p,neutral>and read dusty tomes in the Library of Varrock.");
-~chatnpc("<p,neutral>Now I'm not as young as I used to be, I'm settling here where it's peaceful.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>I've spent most of my life studying this world in which we live. I've strode through the depths of the deadliest dungeons, roamed the murky jungles of Karamja, meditated on the glories of Saradomin on Entrana,");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>and read dusty tomes in the Library of Varrock.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Now I'm not as young as I used to be, I'm settling here where it's peaceful.");
 ~chatplayer("<p,happy>That's quite an exciting life you've had.");
-~chatnpc("<p,neutral>Exciting? Yes, I suppose so.");
-~chatnpc("<p,quiz>Now I'm here, perhaps I could offer you the benefit of my experience and wisdom?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Exciting? Yes, I suppose so.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,quiz>Now I'm here, perhaps I could offer you the benefit of my experience and wisdom?");
 ~chatplayer("<p,quiz>Thanks! So how can you help me?");
-~chatnpc("<p,neutral>Well, I imagine you've gathered up quite a lot of stuff on your travels. Things you used for quests a long time ago that you don't need now.");
-~chatnpc("<p,neutral>If you like, I can look through your bank and see if there's anything you can chuck away.");
-~chatnpc("<p,neutral>Alternatively, you can bring items here and show them to me. If I see that it's something you don't need, I'll let you know. I might even be willing to buy it.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Well, I imagine you've gathered up quite a lot of stuff on your travels. Things you used for quests a long time ago that you don't need now.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>If you like, I can look through your bank and see if there's anything you can chuck away.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Alternatively, you can bring items here and show them to me. If I see that it's something you don't need, I'll let you know. I might even be willing to buy it.");
 ~chatplayer("<p,quiz>So you'll help me clear junk out of my bank?");
-~chatnpc("<p,happy>Yes, that's right. Or I'd be happy to chat with you about the wonders of this world!");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,happy>Yes, that's right. Or I'd be happy to chat with you about the wonders of this world!");
 switch_int (~p_choice5_header("Could I have some free stuff, please?", 1, "I'd just like to ask you something.", 2, "Is there anything I can do for you?", 3, "Could you check my bank for junk, please?", 4, "Thanks, maybe some other time.", 5, "What would you like to say?")) {
     case 1 : ~chatplayer("<p,quiz>Could I have some free stuff, please?");
     case 2 : ~chatplayer("<p,neutral>I'd just like to ask you something.");
@@ -50,7 +51,7 @@ switch_int (~p_choice5_header("Could I have some free stuff, please?", 1, "I'd j
 ~chatplayer("<p,quiz>Could you check my bank for junk, please?");
 // The recording is of a free world. His line on a members' world is not found in 2011.
 if (map_members = ^false) {
-    ~chatnpc("<p,neutral>Certainly, but I should warn you that I can only look for items from non-members' quests.");
+    ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Certainly, but I should warn you that I can only look for items from non-members' quests.");
 }
 ~mesbox("The Wise Old Man concentrates for a moment...");
 if (inv_total(bank, silverlight) > 0) {
