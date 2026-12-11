@@ -8,6 +8,11 @@
 //! - Random events: the events' squares that free2play.csv leaves out, a free
 //!   world loads from the server's own `maps/free2play_server.csv`.
 
+// Pottery: the wheel's and oven's menus have no plant pot.
+#[cfg(since_647)]
+#[path = "../members/pottery.rs"]
+mod pottery;
+
 /// This binary's worlds are free-to-play.
 #[allow(dead_code)]
 const MEMBERS: bool = false;
