@@ -1,6 +1,7 @@
 // Thorvar Crittersmash, outside Daemonheim. His words: the Dec 2010 recordings kNWXMLSPGRY,
-// zSXTO-itvzY, o4yadAB8e34 and TkqhvoTBRQY.
-// %xmas10_main: 0 not started, 1 in the dungeon, 40 Salty caught, 45 finished.
+// zSXTO-itvzY, o4yadAB8e34, TkqhvoTBRQY, tIZzaezRh0k, HuGZRTZyfTw, Bbtc6dbKwDw, Xi0P8a-hOhE,
+// OUetgrLdCac and KziFg4C8inU.
+// %xmas10_main: 0 not started, 1 to 5 the furthest room of the dungeon reached, 40 Salty caught, 45 finished.
 // Options whose answers are in no recording found are left out.
 [opnpc1,xmas10_thorvar]
 if (%xmas10_main = ^xmas10_finished) {
@@ -10,7 +11,7 @@ if (%xmas10_main >= ^xmas10_caught) {
     @xmas10_thorvar_back;
 }
 if (%xmas10_main > 0) {
-    @xmas10_thorvar_ready;
+    @xmas10_thorvar_again;
 }
 switch_int (~p_choice3("You look familiar. Have I seen you before?", 1, "You don't look as jolly as usual, is everything okay?", 2, "Did I hear something about the Heimland Games?", 3)) {
     case 1 : @xmas10_thorvar_familiar;
@@ -65,7 +66,14 @@ if (~p_choice2("What's happened?", 1, "That's too bad. So, where are the games?"
 ~chatplayer("<p,neutral>I can't see why they would say that.");
 ~chatnpc("<p,sad>Yes, well, they challenged me to complete a dungeon to prove my strength and bravery, and I couldn't say no.");
 ~chatnpc("<p,scared>I was doing well, but then I got attacked by a horrible cr...a horrible creature! It took my hat!");
-if (~p_choice2("What kind of creature was it?", 1, "What has this got to do with the Heimland Games?", 2) = 1) {
+def_int $ask = ~p_choice3("But you're wearing a hat! I don't suppose the lost hat is red?", 3, "What kind of creature was it?", 1, "What has this got to do with the Heimland Games?", 2);
+if ($ask = 3) {
+    ~chatplayer("<p,quiz>But you're wearing a hat! I don't suppose the lost hat is red?");
+    ~chatnpc("<p,shifty>Yes, well, it was my seasonal hat. And it is red. But I'm not Santa.");
+    ~chatplayer("<p,neutral>Of course you're not.");
+    $ask = ~p_choice2("What kind of creature was it?", 1, "What has this got to do with the Heimland Games?", 2);
+}
+if ($ask = 1) {
     ~chatplayer("<p,quiz>What kind of creature was it?");
     ~chatnpc("<p,scared>The biggest, most ferocious creature you've ever seen!");
     ~chatplayer("<p,neutral>I see...");
@@ -74,6 +82,11 @@ if (~p_choice2("What kind of creature was it?", 1, "What has this got to do with
 ~chatnpc("<p,sad>Everything! I was carrying all the materials we needed for the celebra...I mean, Heimland Games.");
 ~chatnpc("<p,sad>In my panic, I dropped them and left them scattered around the dungeon as I escaped!");
 ~chatnpc("<p,sad>Oh, if only I had put them in the bank!");
+if (~p_choice2("Is there anything I can do?", 1, "Why don't you just go back and get them?", 2) = 2) {
+    ~chatplayer("<p,quiz>Why don't you just go back and get them?");
+    ~chatnpc("<p,scared>Please don't tell anyone, I'm too scared to go back in there.");
+    ~chatnpc("<p,sad>I just wanted to bring happiness to the Freme...I mean, my people, at this time of year!");
+}
 ~chatplayer("<p,quiz>Is there anything I can do?");
 ~chatnpc("<p,happy>Oh, yes! You could travel through the dungeon for me to retrieve the items! And, more importantly, my hat!");
 ~chatnpc("<p,neutral>I shouldn't think you'll have to fight anything. I was finding it quite pleasant until that...thing came along.");
@@ -135,13 +148,67 @@ if (~p_choice2("Yes.", 1, "No, not yet.", 2) = 2) {
     return;
 }
 ~chatplayer("<p,neutral>Yes.");
+@xmas10_thorvar_send;
+
+// Back part-way through: Bbtc6dbKwDw, 4-28 s; Xi0P8a-hOhE, 58-66 s and 89-91 s.
+[label,xmas10_thorvar_again]
+~chatnpc("<p,quiz>Back so soon?");
+if (~xmas10_give_bag = false) {
+    return;
+}
+~chatnpc("<p,quiz>I see you are prepared, would you like a teleport to the dungeon?");
+if (~p_choice2("Yes.", 1, "No, not yet.", 2) = 2) {
+    return;
+}
+~chatplayer("<p,neutral>Yes.");
+@xmas10_thorvar_send;
+
+[label,xmas10_thorvar_send]
+if (~lore_has_familiar = true) {
+    ~chatnpc("<p,neutral>I can't possibly send your follower to its doom at the claws of that creature. Please, put it somewhere safe and come back.");
+    return;
+}
 ~chatnpc("<p,neutral>Rather you than me. Good luck!");
-~xmas10_fade_tele(^xmas10_room1);
+~xmas10_fade_tele(~xmas10_furthest_room);
+
+[proc,xmas10_furthest_room]()(coord)
+switch_int (%xmas10_main) {
+    case 2 : return(^xmas10_room2);
+    case 3 : return(^xmas10_room3);
+    case 4 : return(^xmas10_room4);
+    case 5 : return(^xmas10_room5);
+    case default : return(^xmas10_room1);
+}
+
+[proc,xmas10_reached](int $room)
+if (%xmas10_main < $room) {
+    %xmas10_main = $room;
+}
 
 [label,xmas10_thorvar_back]
 ~chatnpc("<p,shock>You're back! And alive!");
+def_int $say = ~p_choice3("Why do you sound so surprised that I came back?", 1, "I have the items here.", 2, "Usually items from Daemonheim are tainted. Aren't these dangerous?", 3);
+if ($say = 3) {
+    ~chatplayer("<p,quiz>Usually, items from Daemonheim are tainted. Aren't these dangerous?");
+    ~chatnpc("<p,laugh>Ho ho ho no! These are perfectly safe.");
+    ~chatplayer("<p,quiz>How do you know?");
+    ~chatnpc("<p,shifty>Perhaps this 'Santa' you seem so interested in had something to do with it?");
+    ~chatplayer("<p,quiz>What do you mean?");
+    ~chatnpc("<p,angry>Nothing. Stop asking questions. Santa...I mean I...I mean Santa...I don't appreciate it!");
+    $say = ~p_choice2("Why do you sound so surprised that I came back?", 1, "I have the items here.", 2);
+}
+if ($say = 1) {
+    ~chatplayer("<p,quiz>Why do you sound so surprised that I came back?");
+    ~chatnpc("<p,neutral>Because you do not have the natural bravery of the Fremennik, of course!");
+    ~chatplayer("<p,neutral>Hmmm, a bit like you.");
+}
 ~chatplayer("<p,happy>I have the items here.");
 ~chatnpc("<p,happy>Ho ho ho, excellent! As a reward, I've got a present for you.");
+if (~p_choice2("Why do you have so many presents with you?", 1, "I also have your hat.", 2) = 1) {
+    ~chatplayer("<p,quiz>Why do you have so many presents with you?");
+    ~chatnpc("<p,neutral>Because I'm a generous man, and I'm not going to leave them under trees or in stockings. That would be silly.");
+    ~chatplayer("<p,neutral>Of course.");
+}
 ~chatplayer("<p,neutral>I also have your hat.");
 ~chatnpc("<p,happy>Oh! How wonderful! Where is it?");
 ~chatplayer("<p,sad>I'm afraid I couldn't remove it from this ferocious creature.");
@@ -160,6 +227,18 @@ inv_add(inv, xmas10_salty_claws_hat, 1);
 session_log(^log_adventure, "Quest complete: O Little Town of Daemonheim");
 ~doubleobjbox(xmas10_snowman_cannon, xmas10_salty_claws_hat, "You receive a gift and Salty Claws from Thorvar.", 200);
 ~chatnpc("<p,happy>A happy ending again! This reminds me of last year.");
+if (%emote_xmas07 = 0) {
+    %emote_xmas07 = 1;
+    ~mesbox("You unlock the Snowman Dance emote.");
+}
+if (%emote_xmas08 = 0) {
+    %emote_xmas08 = 1;
+    ~mesbox("You unlock the Freeze emote.");
+}
+if (%xmas09_emote = 0) {
+    %xmas09_emote = 1;
+    ~mesbox("You unlock the Dramatic Point emote.");
+}
 ~chatplayer("<p,happy>So, you are Santa!");
 ~chatnpc("<p,happy>Yes, I must commend you; you've seen through my excellent disguise.");
 ~chatnpc("<p,neutral>Don't tell anyone, or you'll be receiving cabbage for Christmas from now on!");

@@ -76,6 +76,7 @@ if (~p_choice2("Go to the next room.", 1, "Leave the dungeon.", 2) = 2) {
     ~xmas10_fade_tele(^xmas10_daemonheim);
     return;
 }
+~xmas10_reached(5);
 // %varplayerbit_8690: Salty has been seen.
 if (%varplayerbit_8690 = 0) {
     %varplayerbit_8690 = 1;
@@ -101,6 +102,8 @@ p_delay(1);
 %xmas10_salty_cutscene_tracker = 2;
 p_delay(2);
 // The door's menu is still up here, and only its own buttons would go on.
+if_addresumebutton(message1:mes1next);
+~mesbox("You remember the advice of Thorvar Crittersmash...");
 if_addresumebutton(npcchat1:npcchat1next);
 ~chatnpc_specific("Memory of Thorvar Crittersmash", xmas10_thorvar_sad, "<p,neutral>When you need it...you'll know.");
 mes("Is this Thorvar's ferocious creature?");

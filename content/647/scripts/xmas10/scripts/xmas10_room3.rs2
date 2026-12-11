@@ -52,6 +52,7 @@ if ($games = true) {
 }
 ~xmas10_overlay_close;
 if ($portal ! null) {
+    ~xmas10_reached(4);
     ~xmas10_fade_tele(^xmas10_room4);
     return;
 }

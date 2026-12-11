@@ -152,6 +152,11 @@ if (~xmas10_on_ice(coord) = false) {
 [apnpc1,xmas10_fishing_spot12] @xmas10_scoop(11);
 
 [label,xmas10_scoop](int $pos)
+// VgYgY4RpdWM, 170 s.
+if (inv_total(inv, xmas10_bucket_crab) > 0) {
+    ~chatplayer("<p,neutral>My bucket already has a crab in. I can't crowd them!");
+    return;
+}
 if (%xmas10_salty_pos = 15 | %xmas10_main >= ^xmas10_caught) {
     return;
 }
@@ -165,7 +170,11 @@ if (%varplayerbit_8682 = 1) {
 def_coord $hole = npc_coord;
 ~xmas10_ice_run(~xmas10_ice_beside(coord, $hole));
 facesquare($hole);
-if (%xmas10_salty_pos = 15 | %varplayerbit_8682 = 1) {
+if (%xmas10_salty_pos = 15) {
+    mes("You were too late. The crab has gone.");
+    return;
+}
+if (%varplayerbit_8682 = 1) {
     return;
 }
 %varplayerbit_8682 = 1;

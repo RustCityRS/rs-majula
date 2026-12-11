@@ -1,7 +1,29 @@
 // The first room of the Christmas dungeon: the icicles that chime.
-// runescape.wiki, 2010 Christmas event, rev 4264177 (10 May 2011); recording kNWXMLSPGRY, 34-220 s.
+// runescape.wiki, 2010 Christmas event, rev 4264177 (10 May 2011); recordings kNWXMLSPGRY, 34-232 s, and
+// Xi0P8a-hOhE, 90-131 s, where nobody else is in the room.
 // %varplayerbit_8689 icicles melted off the door (cache 786's multiloc: 3 is a clear door),
 // 8680 a sequence has been shown, 8681 to 8686 that sequence, 8687 how many of it are tapped.
+
+// Out of the corridor and into the room: the first sequence shows itself (Xi0P8a-hOhE, 93 s;
+// kNWXMLSPGRY, 40.8 s). Not again for coming back from the corridor (tIZzaezRh0k, 55-60 s).
+[zone,0_44_90_24_16] ~xmas10_room1_start;
+[zone,0_44_90_32_16] ~xmas10_room1_start;
+
+[proc,xmas10_room1_start]
+if (%varplayerbit_8680 = 1 | %varplayerbit_8689 >= 3) {
+    return;
+}
+~xmas10_icicle_shuffle;
+~xmas10_icicle_overview;
+queue(xmas10_icicle_show, 4, 0);
+
+// The switch can still be reached before the first sequence is shown (kNWXMLSPGRY, 43.8 s).
+[queue,xmas10_icicle_show]
+if (inzone(0_44_90_16_8, 0_44_90_47_30, coord) = false) {
+    cam_reset;
+    return;
+}
+~xmas10_icicle_show;
 
 [oploc1,xmas10_dungeon_exit_portal]
 p_arrivedelay;
@@ -16,36 +38,78 @@ if (%varplayerbit_8689 >= 3) {
 if (%varplayerbit_8680 = 1) {
     mes("The sequence is reset.");
 }
+clearqueue(xmas10_icicle_show);
 ~xmas10_icicle_shuffle;
-%varplayerbit_8687 = 0;
-%varplayerbit_8680 = 1;
-// All six flash together, then one at a time about 2 s apart (kNWXMLSPGRY, 34-74 s).
+~xmas10_icicle_overview;
+p_delay(4);
+~xmas10_icicle_show;
+
+// From above the corridor, the whole room: measured off kNWXMLSPGRY, 99.8 s, laid over this one.
+[proc,xmas10_icicle_overview]
+cam_moveto(0_44_90_31_11, 1000, 2, 10);
+cam_lookat(0_44_90_31_22, 100, 2, 10);
+
+// All six glow together, 7 ticks later the first of the sequence, and one more every 4 ticks
+// (kNWXMLSPGRY, 92-110 s and 175.5-196 s).
+[proc,xmas10_icicle_show]
+~xmas10_icicle_flash_all;
+p_delay(6);
+def_int $i = 1;
+while ($i <= ~xmas10_icicle_length) {
+    ~xmas10_icicle_flash(~xmas10_icicle_order($i));
+    p_delay(3);
+    $i = calc($i + 1);
+}
+cam_reset;
+
+[proc,xmas10_icicle_flash_all]
 def_int $i = 1;
 while ($i <= 6) {
     ~xmas10_icicle_flash($i);
     $i = calc($i + 1);
 }
-$i = 1;
-while ($i <= ~xmas10_icicle_length) {
-    p_delay(2);
-    ~xmas10_icicle_flash(~xmas10_icicle_order($i));
-    $i = calc($i + 1);
+
+// The door from above the switch, 2 ticks after the message: an icicle fewer. The next sequence
+// follows by itself; after the last, all six glow (kNWXMLSPGRY, 81-92 s, 164-176 s, 217-226 s).
+[proc,xmas10_icicle_melted]
+p_delay(1);
+cam_moveto(0_44_90_31_22, 650, 2, 10);
+cam_lookat(0_44_90_31_30, 120, 2, 10);
+if (%varplayerbit_8689 >= 3) {
+    p_delay(7);
+    cam_reset;
+    p_delay(0);
+    ~xmas10_icicle_flash_all;
+    return;
 }
+p_delay(8);
+~xmas10_icicle_shuffle;
+// The view turns a tick before it moves: 88.3 and 88.8 s.
+cam_lookat(0_44_90_31_22, 100, 2, 10);
+p_delay(0);
+~xmas10_icicle_overview;
+p_delay(4);
+~xmas10_icicle_show;
 
 [oploc1,xmas10_icicle]
 p_arrivedelay;
 def_int $icicle = ~xmas10_icicle_at(loc_coord);
 // One arm held out for about 0.8 s, the other swung back: kNWXMLSPGRY, 47 s.
 anim(human_opendoor, 0);
-~xmas10_icicle_flash($icicle);
 if (%varplayerbit_8680 = 0 | %varplayerbit_8689 >= 3) {
+    ~xmas10_icicle_flash($icicle);
     return;
 }
 if ($icicle ! ~xmas10_icicle_order(calc(%varplayerbit_8687 + 1))) {
     %varplayerbit_8687 = 0;
+    // It shakes, and doesn't glow: kNWXMLSPGRY, 113 s.
+    if (loc_find(~xmas10_icicle_coord($icicle), xmas10_icicle) = true) {
+        loc_anim(seq_15091);
+    }
     mes("The icicle cracks. You must restart the sequence.");
     return;
 }
+~xmas10_icicle_flash($icicle);
 %varplayerbit_8687 = calc(%varplayerbit_8687 + 1);
 if (%varplayerbit_8687 < ~xmas10_icicle_length) {
     return;
@@ -58,6 +122,7 @@ switch_int (%varplayerbit_8689) {
     case 2 : mes("Another icicle covering the door melts away.");
     case 3 : mes("The final icicle covering the door melts away. The door is unlocked.");
 }
+~xmas10_icicle_melted;
 
 // Four taps the first time, then five, then six.
 [proc,xmas10_icicle_length]()(int)
@@ -108,27 +173,17 @@ switch_int ($place) {
     case default : return(%varplayerbit_8686);
 }
 
-// The six icicles in a random order.
+// Six icicles at random: the same one can come twice (kNWXMLSPGRY, 102-105 s; three times
+// running, 183-189 s).
 [proc,xmas10_icicle_shuffle]
-def_int $used = 0;
-def_int $place = 1;
-def_int $icicle;
-while ($place <= 6) {
-    $icicle = calc(random(6) + 1);
-    while (testbit($used, $icicle) = ^true) {
-        $icicle = calc($icicle % 6 + 1);
-    }
-    $used = setbit($used, $icicle);
-    switch_int ($place) {
-        case 1 : %varplayerbit_8681 = $icicle;
-        case 2 : %varplayerbit_8682 = $icicle;
-        case 3 : %varplayerbit_8683 = $icicle;
-        case 4 : %varplayerbit_8684 = $icicle;
-        case 5 : %varplayerbit_8685 = $icicle;
-        case 6 : %varplayerbit_8686 = $icicle;
-    }
-    $place = calc($place + 1);
-}
+%varplayerbit_8681 = calc(random(6) + 1);
+%varplayerbit_8682 = calc(random(6) + 1);
+%varplayerbit_8683 = calc(random(6) + 1);
+%varplayerbit_8684 = calc(random(6) + 1);
+%varplayerbit_8685 = calc(random(6) + 1);
+%varplayerbit_8686 = calc(random(6) + 1);
+%varplayerbit_8687 = 0;
+%varplayerbit_8680 = 1;
 
 [oploc1,xmas10_snowman_accs_loc]
 p_arrivedelay;
@@ -151,6 +206,7 @@ if (~p_choice2("Go to the next room.", 1, "Leave the dungeon.", 2) = 2) {
     ~xmas10_fade_tele(^xmas10_daemonheim);
     return;
 }
+~xmas10_reached(2);
 if (%xmas10_snowangel_run = 0) {
     %xmas10_snowangel_run = 1;
     ~xmas10_snowangel_cutscene;
