@@ -900,6 +900,20 @@ fn diango_returns_lost_items() {
             }
             assert_eq!(inv.get(offered.len() as u16).map(|i| i.obj), None);
 
+            if offered.len() == 2 {
+                for slot in 0..28 {
+                    give(engine, &client, slot, "bucket_empty", 1);
+                }
+                client.if_button(1, items, 0, hat);
+                let p = ticks(engine, &mut client, 1);
+                assert_said(
+                    &said(&p),
+                    "You don't have sufficient room in your inventory to take this item.",
+                );
+                let inv = ty(engine, "inv", "inv");
+                let player = engine.harness_player_mut(client.pid).unwrap();
+                player.invs.get_mut(&inv).unwrap().clear();
+            }
             for obj in &offered {
                 client.if_button(1, items, 0, *obj);
                 ticks(engine, &mut client, 1);
