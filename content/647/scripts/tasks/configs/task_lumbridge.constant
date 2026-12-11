@@ -117,3 +117,12 @@
 ^draynor_manor_courtyard_upper_bound = 0_48_52_47_7
 ^draynor_manor_gate_lower_bound = 0_48_52_32_0
 ^draynor_manor_gate_upper_bound = 0_48_52_47_7
+// Beware of Pigzilla: Draynor Village's market. No source draws its edge, so the box is derived from cache 786 map
+// l48_50.jm2: the toy stall (7,46), the two seed stalls (3,49) and (7,53) and the wine stall (11,51), closed in by the
+// willow-side fence on the south (z=44), the pig pen's fence on the north (z=56) and the houses' walls on the north-east
+// (z=55, x 11-15) and east (x=15, z 50-55). The wine merchant stands at (13,50) and the task's own arrow points at
+// (10,50). World 3074-3086, 3245-3254.
+^draynor_market_lower_bound = 0_48_50_2_45
+^draynor_market_upper_bound = 0_48_50_14_54
+^draynor_market_zones_lower_bound = 0_48_50_0_40
+^draynor_market_zones_upper_bound = 0_48_50_15_55
