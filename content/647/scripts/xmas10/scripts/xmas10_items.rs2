@@ -63,3 +63,12 @@ anim(seq_15105, 0);
 def_coord $to = movecoord(coord, $x, 0, $z);
 projanim_map(coord, $to, spotanim_1281, 40, 0, 36, 100, 15, 11);
 spotanim_map(spotanim_1282, $to, 0, 100);
+
+// The hat's Dance, "similar to a crab walking sideways" (runescape.wiki, Salty claws hat, 2011).
+[if_button2,wornitems:hat]
+if (inv_getobj(worn, ^hat_slot) ! xmas10_salty_claws_hat | p_finduid(uid) = false) {
+    return;
+}
+if_close;
+p_stopaction;
+anim(seq_15120, 0);

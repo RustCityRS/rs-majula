@@ -662,6 +662,75 @@ fn snowsplosion() {
     });
 }
 
+/// Diango gives back the hat and the souvenir to those who had them and have them no more.
+#[test]
+fn diango_returns_lost_items() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let before = errors();
+        let items = com("diango_iface:items");
+        let hat = ty(engine, "obj", "xmas10_salty_claws_hat");
+        let cannon = ty(engine, "obj", "xmas10_snowman_cannon");
+        let sack = ty(engine, "inv", "diango_hols_sack");
+        let (nid, (x, z)) = npc_at(engine, "aprilfoolshorsesalesman").expect("no Diango");
+
+        for (main, held, offered) in [
+            (40, None, vec![]),
+            (45, None, vec![hat, cannon]),
+            (45, Some("xmas10_salty_claws_hat"), vec![cannon]),
+        ] {
+            let mut client = login(engine, "xmasl", (x - 1, z), main);
+            if let Some(name) = held {
+                give(engine, &client, 5, name, 1);
+            }
+            client.op_npc(4, nid);
+            ticks(engine, &mut client, 6);
+            assert!(open(engine, &client, "diango_iface"), "{main} {held:?}");
+            let player = engine.harness_player(client.pid).unwrap();
+            let inv = player.invs.get(&sack).unwrap();
+            for (slot, obj) in offered.iter().enumerate() {
+                assert_eq!(inv.get(slot as u16).map(|i| i.obj), Some(*obj), "{main} {held:?}");
+            }
+            assert_eq!(inv.get(offered.len() as u16).map(|i| i.obj), None);
+
+            for obj in &offered {
+                client.if_button(1, items, 0, *obj);
+                ticks(engine, &mut client, 1);
+            }
+            let want = u32::from(main == 45);
+            assert_eq!(total(engine, &client, "xmas10_salty_claws_hat"), want);
+            assert_eq!(total(engine, &client, "xmas10_snowman_cannon"), want);
+            client.if_button(1, items, 0, hat);
+            ticks(engine, &mut client, 1);
+            assert_eq!(total(engine, &client, "xmas10_salty_claws_hat"), want);
+        }
+        assert_eq!(errors(), before);
+    });
+}
+
+/// The worn hat's Dance; any other hat has none.
+#[test]
+fn hat_dance() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let before = errors();
+        for (name, dances) in [("xmas10_salty_claws_hat", true), ("bronze_med_helm", false)] {
+            let mut client = login(engine, "xmasm", (3221, 3218), 45);
+            let obj = ty(engine, "obj", name);
+            let worn = ty(engine, "inv", "worn");
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.invs.get_mut(&worn).unwrap().set(0, obj, 1);
+            client.if_button(2, com("wornitems:hat"), NO_SLOT, TypeId::NULL);
+            let packets = ticks(engine, &mut client, 2);
+            // An animation goes out as its seq, once for each of four speeds.
+            let dance = 15120u16.to_be_bytes().repeat(4);
+            let danced = packets
+                .iter()
+                .any(|(_, body)| body.windows(dance.len()).any(|w| w == dance));
+            assert_eq!(danced, dances, "{name}");
+        }
+        assert_eq!(errors(), before);
+    });
+}
+
 /// The Heimland Games: the two gates, the seals' score, and a snowball's throw.
 #[test]
 fn games() {
