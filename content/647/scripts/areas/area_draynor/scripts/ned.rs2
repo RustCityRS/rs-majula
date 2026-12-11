@@ -1,4 +1,8 @@
 [opnpc1,ned]
+// The Medium Lumbridge and Draynor Tasks' rewards (tasks/scripts/task_rewards.rs2).
+if (~taskmaster_topic(3) = true) {
+    return;
+}
 // Treasure Trail
 if(map_members = ^true & inv_total(inv, trail_clue_easy_simple021) = 1) {
     @trail_ned;

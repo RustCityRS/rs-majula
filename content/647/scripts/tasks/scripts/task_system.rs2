@@ -128,6 +128,13 @@ if (%varplayerbit_8601 > 1) {
 }
 %varclient_1425 = $index;
 ~task_refresh;
+// The last of the Lumbridge and Draynor set's Tasks of its difficulty (task_rewards.rs2). A queue waits out a dialogue.
+if ($set = 1) {
+    def_int $difficulty = struct_param($task, param_1272);
+    if (~task_set_done(1, $difficulty) = true) {
+        queue(task_set_finished, 0, $difficulty);
+    }
+}
 
 // Task 425 "How To Train and Level" (struct 1758: "Reach level 2 in Mining.", its var varbit 9018 in
 // the client's task_get_progress): done at Mining 2, its popup once the level's boxes are closed
