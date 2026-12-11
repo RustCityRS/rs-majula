@@ -261,6 +261,7 @@ if ($deposit > 0) {
     if($inv = worn) {
         ~unequip_effect($obj, ^true);
     }
+    ~task_lumbridge_beginner(370);
 }
 return(true);
 

@@ -406,6 +406,7 @@ if (.finduid(%tradepartner) = true) {
         mes("Accepted trade.");
         .mes("Accepted trade.");
 
+        ~task_lumbridge_trading;
         both_moveinv(tradeoffer, inv);
         .both_moveinv(tradeoffer, inv);
 

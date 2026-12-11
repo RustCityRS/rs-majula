@@ -64,7 +64,9 @@ fn wield(engine: &mut Engine, name: &str, level: u16) -> bool {
 /// a level message, or for the dragonhide body the Dragon Slayer one that
 /// 289 checks first.
 fn refused() -> bool {
-    !calls_for("mes").is_empty()
+    calls_for("mes").iter().any(|m| {
+        !m.contains("You have completed the Task") && !m.contains("You have now completed")
+    })
 }
 
 #[cfg(since_647)]

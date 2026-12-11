@@ -559,6 +559,8 @@ fn a_needle_on_leather_asks_in_2011_s_make_x_and_makes_gloves() {
         assert_eq!(backpack.total(gloves), 1, "the game said {said:?}");
         assert_eq!(backpack.total(leather), 1, "one made");
         assert_eq!(player.stats.xp[CRAFTING] - xp, 138, "13.8 xp");
+        let mut said = said;
+        said.retain(|m| !rs_test::talk::is_task_line(m));
         assert_eq!(said, ["You make a pair of Leather Gloves."]);
     });
 }

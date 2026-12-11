@@ -74,6 +74,7 @@ if (inv_total(inv, pot_empty) < 1) {
         return;
     }
     inv_add(inv, pot_flour, 1);
+    ~task_lumbridge_obtained(pot_flour);
 
     if (%millcheck_multi > 1) {
         %millcheck_multi = sub(%millcheck_multi, 1);

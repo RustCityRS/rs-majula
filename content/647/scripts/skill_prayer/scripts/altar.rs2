@@ -17,6 +17,7 @@ if (stat(prayer) >= stat_base(prayer)) {
 } else {
     mes("You recharge your Prayer points.");
     sound_synth(prayer_recharge, 1, 0);
+    ~task_lumbridge_beginner(387);
 }
 anim(human_pray, 0);
 stat_add(prayer, calc($amount - stat(prayer)), 0);
