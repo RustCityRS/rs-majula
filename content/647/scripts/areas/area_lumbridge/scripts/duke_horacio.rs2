@@ -70,6 +70,17 @@ if(~obj_gettotal(air_talisman) = 0) {
 // the player's line, and No at "Well, are you sure?" ends the talk; 289 had none of them.
 [label,duke_of_lumbridge_shield]
 ~chatplayer("<p,neutral>I seek a shield that will protect me from dragonbreath.");
+// Once Elvarg is slain: 2011-05-01 recording (https://www.youtube.com/watch?v=lfX9SAFI4lE, 82-88s). Its only
+// answer to him is the one the player gives.
+if (%dragonquest >= ^dragon_complete) {
+    ~chatnpc("<p,quiz>What, another one? You adventurers do like to stockpile, don't you... any particular dragon in mind?");
+    ~chatplayer("<p,neutral>Oh, no dragon in particular. I just feel like killing a dragon.");
+    ~chatnpc("<p,happy>Of course. Now you've slain Elvarg, you've earned the right to it!");
+    inv_add(inv, antidragonbreathshield, 1);
+    ~objbox(antidragonbreathshield, "The Duke hands you the shield.", 250, 0, 0);
+    ~task_lumbridge_complete(107);
+    return;
+}
 ~chatnpc("<p,quiz>A knight going on a dragon quest, hmm? What dragon do you intend to slay?");
 if (~p_choice2("Elvarg, the dragon of Crandor island!", 1, "Oh, no dragon in particular.", 2) = 2) {
     ~chatplayer("<p,neutral>Oh, no dragon in particular.");

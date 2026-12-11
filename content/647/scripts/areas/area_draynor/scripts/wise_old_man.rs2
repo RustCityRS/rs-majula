@@ -2,6 +2,58 @@
 // Task 90, "Eye on the Prize": "Discover what the Wise Old Man is watching through his telescope." (cache 786
 // struct_1246). Observe opens interface 386, one full-screen model in cache 786: Jagex's own names for it are
 // wom_telescope, with lens_outer and lens_inner (OSRS gamevals), and for the loc wise_old_man_telescope.
+// The words are a 2011-03-23 recording's (https://www.youtube.com/watch?v=_q9FB4kCloM, 328-345s), where the box
+// stays for about 7.5 seconds.
 [oploc1,wise_old_man_telescope]
 if_openmain(wom_telescope);
+~mesbox_np("You look through the telescope...");
+p_delay(11);
+if_close;
+~chatplayer("<p,neutral>I see you've got your telescope pointing at the Wizards' Tower.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,quiz>Oh, do I? Well, why does that interest you?");
+~chatplayer("<p,neutral>It just seems a bit odd.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Odd? There's nothing odd about a fascination with the magical arts. Besides, the architecture of that Tower is truly remarkable, for one who studies such things.");
+~chatplayer("<p,quiz>So you're not planning to attack the Tower?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>No, I wouldn't dream of doing anything of the sort!");
+~chatplayer("<p,neutral>Hmmm...");
 ~task_lumbridge_complete(90);
+
+// The Wise Old Man, downstairs: the same recording, 302-332s, word for word. What he answers to the options it does
+// not show is not known: those end on the player's line. Task 89, "Klept-Old-Man-ia", is done when he has looked.
+[opnpc1,wise_old_man]
+~chatnpc("<p,neutral>Greetings, <displayname>.");
+~chatplayer("<p,quiz>So you're a wise old man, huh?");
+~chatnpc("<p,angry>Less of the 'old' man, if you please!");
+~chatnpc("<p,neutral>But yes, I suppose you could say that. I prefer to think of myself as a sage.");
+~chatplayer("<p,quiz>So what's a sage doing here?");
+~chatnpc("<p,neutral>I've spent most of my life studying this world in which we live. I've strode through the depths of the deadliest dungeons, roamed the murky jungles of Karamja, meditated on the glories of Saradomin on Entrana,");
+~chatnpc("<p,neutral>and read dusty tomes in the Library of Varrock.");
+~chatnpc("<p,neutral>Now I'm not as young as I used to be, I'm settling here where it's peaceful.");
+~chatplayer("<p,happy>That's quite an exciting life you've had.");
+~chatnpc("<p,neutral>Exciting? Yes, I suppose so.");
+~chatnpc("<p,quiz>Now I'm here, perhaps I could offer you the benefit of my experience and wisdom?");
+~chatplayer("<p,quiz>Thanks! So how can you help me?");
+~chatnpc("<p,neutral>Well, I imagine you've gathered up quite a lot of stuff on your travels. Things you used for quests a long time ago that you don't need now.");
+~chatnpc("<p,neutral>If you like, I can look through your bank and see if there's anything you can chuck away.");
+~chatnpc("<p,neutral>Alternatively, you can bring items here and show them to me. If I see that it's something you don't need, I'll let you know. I might even be willing to buy it.");
+~chatplayer("<p,quiz>So you'll help me clear junk out of my bank?");
+~chatnpc("<p,happy>Yes, that's right. Or I'd be happy to chat with you about the wonders of this world!");
+switch_int (~p_choice5_header("Could I have some free stuff, please?", 1, "I'd just like to ask you something.", 2, "Is there anything I can do for you?", 3, "Could you check my bank for junk, please?", 4, "Thanks, maybe some other time.", 5, "What would you like to say?")) {
+    case 1 : ~chatplayer("<p,quiz>Could I have some free stuff, please?");
+    case 2 : ~chatplayer("<p,neutral>I'd just like to ask you something.");
+    case 3 : ~chatplayer("<p,quiz>Is there anything I can do for you?");
+    case 4 : @wise_old_man_check_bank;
+    case 5 : ~chatplayer("<p,neutral>Thanks, maybe some other time.");
+}
+
+[label,wise_old_man_check_bank]
+~chatplayer("<p,quiz>Could you check my bank for junk, please?");
+// The recording is of a free world. His line on a members' world is not found in 2011.
+if (map_members = ^false) {
+    ~chatnpc("<p,neutral>Certainly, but I should warn you that I can only look for items from non-members' quests.");
+}
+~mesbox("The Wise Old Man concentrates for a moment...");
+if (inv_total(bank, silverlight) > 0) {
+    ~objbox(silverlight, "I see you've still got Silverlight, the mystical sword that aids you against demons. It could be useful if you've got no better weapons.", 250, 0, 0);
+}
+~task_lumbridge_complete(89);

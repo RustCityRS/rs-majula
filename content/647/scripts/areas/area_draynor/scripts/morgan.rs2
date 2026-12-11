@@ -67,3 +67,18 @@ if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
 [label,morgan_after_vampire_slayer]
 ~chatplayer("<p,happy>I have slain the foul creature!");
 ~chatnpc("<p,neutral>Thank you, thank you! You will always be a hero in our village!");
+
+// 2011-03-23 recording (https://www.youtube.com/watch?v=_q9FB4kCloM, 405-413s), with one ring carried. The price
+// is the 2011 wiki's (Morgan, 2011-04-20: he "buys clay rings for 10gp each but will not accept rings of
+// devotion"). Task 101 is cache 786's.
+[opnpc3,morgan]
+if (inv_total(inv, clay_ring) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,happy>I've brought clay rings for you.");
+~chatnpc("<p,happy>Ah, excellent. You can never be too careful, you know.");
+inv_del(inv, clay_ring, 1);
+inv_add(inv, coins, 10);
+~task_lumbridge_complete(101);
+~objbox(coins, "Morgan trades your ring for a small pile of coins, and stashes it safely away for later.", 250, 0, 0);
