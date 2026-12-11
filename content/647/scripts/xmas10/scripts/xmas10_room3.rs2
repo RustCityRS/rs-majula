@@ -59,7 +59,11 @@ p_telejump(^xmas10_room3);
 
 [proc,xmas10_seal_on](boolean $games)
 spotanim_pl(spotanim_2951, 0, 0);
-p_transmogrify(xmas10_seal);
+// Cache 786's bas_1933, the seals' own: a player goes by the set the appearance sends, not the
+// npc's. The seals in the film are of several colours (kNWXMLSPGRY, 400-414 s).
+def_int $bas = 1933;
+readyanim($bas);
+p_transmogrify(~xmas10_random_seal);
 buildappearance(worn);
 mes("You are transmogrified into a seal!");
 if (%varplayerbit_8688 = 0) {
@@ -76,7 +80,7 @@ if ($games = true) {
 
 [proc,xmas10_seal_off]
 p_transmogrify(null);
-buildappearance(worn);
+~update_bas;
 minimap_toggle(0);
 ~demon_slayer_cutscene_tabs(false);
 
