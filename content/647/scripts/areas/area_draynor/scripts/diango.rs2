@@ -1,0 +1,52 @@
+// Diango returns the untradeable holiday items a player was given and has lost, at no cost
+// (runescape.wiki, Diango, 26 April 2011). Of those, the 2010 Christmas event's two are in the game.
+[opnpc4,aprilfoolshorsesalesman]
+~diango_lost_items;
+inv_transmit(diango_hols_sack, diango_iface:items);
+if_openmain(diango_iface);
+// Eight to a row, 58 pixels apart, rows 44 apart and the bar's dragger 196 long: the window in
+// runescape.wiki's Diango picture of November 2010. Seven rows, scrolling to 297, give those.
+runclientscript("scrollbar_vertical(diango_iface:scrollbar, diango_iface:items)");
+runclientscript("setscrollheight(diango_iface:scrollbar, diango_iface:items, 44, 1)");
+runclientscript("interface_inv_init_big(diango_iface:items, diango_hols_sack, 8, 7, 0, null, \"Take\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\")");
+if_setevents(diango_iface:items, 0, 55, ~inv_ops(^if_op1, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^if_op10), 0, 0, ^false, ^false);
+
+[if_button1,diango_iface:items]
+if (p_finduid(uid) = false) {
+    return;
+}
+~diango_lost_items;
+def_obj $item = inv_getobj(diango_hols_sack, last_slot);
+if ($item = null) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, $item, 1);
+~diango_lost_items;
+
+[if_button10,diango_iface:items]
+def_obj $item = inv_getobj(diango_hols_sack, last_slot);
+if ($item ! null) {
+    mes(oc_desc($item));
+}
+
+[if_button1,diango_iface:close_button] if_close;
+
+[if_close,diango_iface]
+inv_stoptransmit(diango_iface:items);
+inv_clear(diango_hols_sack);
+
+[proc,diango_lost_items]
+inv_clear(diango_hols_sack);
+if (%xmas10_main = ^xmas10_finished) {
+    ~diango_lost_item(xmas10_salty_claws_hat);
+    ~diango_lost_item(xmas10_snowman_cannon);
+}
+
+[proc,diango_lost_item](obj $item)
+if (~obj_gettotal($item) = 0) {
+    inv_add(diango_hols_sack, $item, 1);
+}

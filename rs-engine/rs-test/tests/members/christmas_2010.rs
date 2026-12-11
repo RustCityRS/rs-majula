@@ -120,6 +120,25 @@ fn assert_said(lines: &[String], needle: &str) {
     );
 }
 
+/// Whether `packets` animate a player with `seq`, which goes out once for each of four speeds.
+fn animated(packets: &[(u16, Vec<u8>)], seq: u16) -> bool {
+    let anim = seq.to_be_bytes().repeat(4);
+    packets
+        .iter()
+        .any(|(_, body)| body.windows(anim.len()).any(|w| w == anim))
+}
+
+/// The glow of an icicle in `packets`, by its seq.
+fn glows(packets: &[(u16, Vec<u8>)]) -> Vec<u16> {
+    (15092..=15097u16)
+        .filter(|seq| {
+            packets
+                .iter()
+                .any(|(_, body)| body.windows(2).any(|w| w == seq.to_le_bytes()))
+        })
+        .collect()
+}
+
 /// Clicks `op` of the loc `name` at `tile`, and what follows for `n` ticks.
 fn click(
     engine: &mut Engine,
@@ -318,6 +337,9 @@ const ICICLES: [(u16, u16); 6] = [
     (2816 + 36, 5760 + 21),
 ];
 
+/// The glow of each icicle: yellow, green, red, purple, blue and orange.
+const GLOWS: [u16; 6] = [15093, 15097, 15092, 15094, 15096, 15095];
+
 /// Room 1: four, five, then six icicles in the order shown; a wrong one starts it again; the
 /// door wants the three rounds and the snowman's accessories.
 #[test]
@@ -352,7 +374,9 @@ fn room1() {
             }
             for icicle in order.iter().take(4 + usize::from(round)) {
                 let tile = ICICLES[*icicle as usize - 1];
-                click(engine, &mut client, "xmas10_icicle", tile, 15);
+                let p = click(engine, &mut client, "xmas10_icicle", tile, 15);
+                assert_eq!(glows(&p), [GLOWS[*icicle as usize - 1]], "icicle {icicle}");
+                assert!(animated(&p, 547), "human_opendoor");
             }
             assert_eq!(bit(engine, &client, 8689), i32::from(round) + 1);
         }
@@ -590,9 +614,10 @@ fn room5() {
             ticks(engine, &mut client, 1);
             client.op_npc(1, nid);
             for _ in 0..9 {
-                ticks(engine, &mut client, 1);
+                let p = ticks(engine, &mut client, 1);
                 if bit(engine, &client, 8682) == 1 {
                     grabs += 1;
+                    assert!(animated(&p, 895), "human_fillbucket_sandpit");
                     let me = at(engine, &client);
                     let off = me.0.abs_diff(x) + me.1.abs_diff(z);
                     assert_eq!(off, 1, "{me:?} {name}");
@@ -658,6 +683,74 @@ fn snowsplosion() {
         assert!(transmogrified(engine, &client));
         ticks(engine, &mut client, 6);
         assert!(!transmogrified(engine, &client));
+        assert_eq!(errors(), before);
+    });
+}
+
+/// Diango gives back the hat and the souvenir to those who had them and have them no more.
+#[test]
+fn diango_returns_lost_items() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let before = errors();
+        let items = com("diango_iface:items");
+        let hat = ty(engine, "obj", "xmas10_salty_claws_hat");
+        let cannon = ty(engine, "obj", "xmas10_snowman_cannon");
+        let sack = ty(engine, "inv", "diango_hols_sack");
+        let (nid, (x, z)) = npc_at(engine, "aprilfoolshorsesalesman").expect("no Diango");
+
+        for (main, held, offered) in [
+            (40, None, vec![]),
+            (45, None, vec![hat, cannon]),
+            (45, Some("xmas10_salty_claws_hat"), vec![cannon]),
+        ] {
+            let mut client = login(engine, "xmasl", (x - 1, z), main);
+            if let Some(name) = held {
+                give(engine, &client, 5, name, 1);
+            }
+            client.op_npc(4, nid);
+            ticks(engine, &mut client, 6);
+            assert!(open(engine, &client, "diango_iface"), "{main} {held:?}");
+            let player = engine.harness_player(client.pid).unwrap();
+            let inv = player.invs.get(&sack).unwrap();
+            for (slot, obj) in offered.iter().enumerate() {
+                assert_eq!(
+                    inv.get(slot as u16).map(|i| i.obj),
+                    Some(*obj),
+                    "{main} {held:?}"
+                );
+            }
+            assert_eq!(inv.get(offered.len() as u16).map(|i| i.obj), None);
+
+            for obj in &offered {
+                client.if_button(1, items, 0, *obj);
+                ticks(engine, &mut client, 1);
+            }
+            let want = u32::from(main == 45);
+            assert_eq!(total(engine, &client, "xmas10_salty_claws_hat"), want);
+            assert_eq!(total(engine, &client, "xmas10_snowman_cannon"), want);
+            client.if_button(1, items, 0, hat);
+            ticks(engine, &mut client, 1);
+            assert_eq!(total(engine, &client, "xmas10_salty_claws_hat"), want);
+        }
+        assert_eq!(errors(), before);
+    });
+}
+
+/// The worn hat's Dance; any other hat has none.
+#[test]
+fn hat_dance() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let before = errors();
+        for (name, dances) in [("xmas10_salty_claws_hat", true), ("bronze_med_helm", false)] {
+            let mut client = login(engine, "xmasm", (3221, 3218), 45);
+            let obj = ty(engine, "obj", name);
+            let worn = ty(engine, "inv", "worn");
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.invs.get_mut(&worn).unwrap().set(0, obj, 1);
+            client.if_button(2, com("wornitems:hat"), NO_SLOT, TypeId::NULL);
+            let packets = ticks(engine, &mut client, 2);
+            assert_eq!(animated(&packets, 329), dances, "{name}");
+        }
         assert_eq!(errors(), before);
     });
 }
