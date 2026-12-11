@@ -688,7 +688,11 @@ fn diango_returns_lost_items() {
             let player = engine.harness_player(client.pid).unwrap();
             let inv = player.invs.get(&sack).unwrap();
             for (slot, obj) in offered.iter().enumerate() {
-                assert_eq!(inv.get(slot as u16).map(|i| i.obj), Some(*obj), "{main} {held:?}");
+                assert_eq!(
+                    inv.get(slot as u16).map(|i| i.obj),
+                    Some(*obj),
+                    "{main} {held:?}"
+                );
             }
             assert_eq!(inv.get(offered.len() as u16).map(|i| i.obj), None);
 
