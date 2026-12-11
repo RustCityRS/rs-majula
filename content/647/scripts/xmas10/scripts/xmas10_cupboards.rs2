@@ -1,0 +1,80 @@
+// The Christmas cupboards of O Little Town of Daemonheim (20 Dec 2010 to 4 Jan 2011).
+// Three of the four are in the 26 Dec 2010 cache (OpenRS2 1224): Lumbridge, Falador and Draynor.
+// Varrock's takes the place of the market stall by the staff shop: it is drawn there on the 2010
+// guide's map (kbase/guides/holiday/christmas_10/varrock.jpg), and a recording has no stall there.
+// Our cache's maps have no cupboards, so the Fremenniks beside each one put it up.
+// "Near to each portal there will be two Fremenniks" (runescape.wiki, rev 3642940).
+
+[ai_spawn,xmas10_fremennik_man]
+%npc_combat_xp_multiplier = npc_param(combat_xp_multiplier);
+%npc_start_coord = npc_coord;
+npc_settimer(20);
+switch_int (~xmas10_portal_near(npc_coord)) {
+    case 1 : loc_add(0_50_50_19_14, xmas10_portal, 3, centrepiece_straight, 0);
+    case 2 : loc_add(0_46_52_19_59, xmas10_portal, 3, centrepiece_straight, 0);
+    case 3 : loc_add(0_48_50_3_52, xmas10_portal, 3, centrepiece_straight, 0);
+    // In place of a map loc: 0 would put the stall back at once.
+    case 4 : loc_add(0_50_53_7_42, xmas10_portal, 3, centrepiece_straight, 100000000);
+}
+
+[ai_spawn,xmas10_fremennik_woman]
+%npc_combat_xp_multiplier = npc_param(combat_xp_multiplier);
+%npc_start_coord = npc_coord;
+npc_settimer(20);
+
+// The four shouts: runescape.wiki, rev 3642940.
+[ai_timer,xmas10_fremennik_man] ~xmas10_fremennik_shout;
+[ai_timer,xmas10_fremennik_woman] ~xmas10_fremennik_shout;
+
+[proc,xmas10_fremennik_shout]
+switch_int (random(4)) {
+    case 0 : npc_say("Come, prove your strength at the Heimland Games!");
+    case 1 : npc_say("The perfect time of year for battle!");
+    case 2 : npc_say("Experience battle and glory at the Heimland Games!");
+    case 3 : npc_say("Enter the portal for the Heimland Games!");
+}
+
+// 1 Lumbridge, 2 Falador, 3 Draynor, 4 Varrock, 0 none of them.
+[proc,xmas10_portal_near](coord $coord)(int)
+if (distance($coord, 0_50_50_19_14) < 10) return(1);
+if (distance($coord, 0_46_52_19_59) < 10) return(2);
+if (distance($coord, 0_48_50_3_52) < 10) return(3);
+if (distance($coord, 0_50_53_7_42) < 10) return(4);
+return(0);
+
+// In front of each cupboard, on the side its door opens.
+[proc,xmas10_portal_exit](int $portal)(coord)
+switch_int ($portal) {
+    case 2 : return(0_46_52_21_59);
+    case 3 : return(0_48_50_5_52);
+    case 4 : return(0_50_53_9_42);
+    case default : return(0_50_50_21_14);
+}
+
+[oploc1,xmas10_portal]
+p_arrivedelay;
+def_int $portal = ~xmas10_portal_near(loc_coord);
+if ($portal = 0) {
+    ~xmas10_fade_tele(~xmas10_portal_exit(%xmas10_portal));
+    return;
+}
+%xmas10_portal = $portal;
+// Until the dungeon is done a cupboard leads to Thorvar, after it to the Heimland Games.
+if (%xmas10_main < 44) {
+    ~xmas10_fade_tele(^xmas10_daemonheim);
+    return;
+}
+~xmas10_games_enter;
+
+[proc,xmas10_games_enter]
+~xmas10_fade_tele(^xmas10_land_of_snow);
+%xmas10_land_of_snow_visit = 1;
+
+[proc,xmas10_fade_tele](coord $to)
+if_openoverlay(fade_to_black);
+p_delay(2);
+p_telejump($to);
+p_delay(0);
+if_openoverlay(fade_from_black);
+p_delay(1);
+if_openoverlay(null);

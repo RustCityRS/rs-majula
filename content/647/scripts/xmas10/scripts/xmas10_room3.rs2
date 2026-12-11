@@ -1,0 +1,184 @@
+// The third room of the Christmas dungeon: the ice, crossed as a seal.
+// runescape.wiki, 2010 Christmas event, rev 4264177 (10 May 2011); recording kNWXMLSPGRY, 384-425 s.
+
+[oploc1,xmas10_seal_amulet_loc]
+p_arrivedelay;
+%varplayerbit_8677 = 1;
+if (inv_total(inv, xmas10_bag) > 0) {
+    inv_del(inv, xmas10_bag, 1);
+    inv_add(inv, xmas10_bag_trinket, 1);
+}
+~objbox(xmas10_inv_seal_trinket, "You pick up the trinket of sealification and put it in Thorvar's bag.", 250, 0, 0);
+
+// In December 2010 the bag had a "Use trinket" option. Cache 786's bag has none, so once the
+// trinket is found the ice itself, or the bag used on it, makes the seal.
+[oploc1,xmas10_seal_start] @xmas10_seal_start;
+
+[oplocu,xmas10_seal_start]
+if (last_useitem ! xmas10_bag & last_useitem ! xmas10_bag_trinket) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@xmas10_seal_start;
+
+[label,xmas10_seal_start]
+p_arrivedelay;
+if (%varplayerbit_8677 = 0) {
+    mes("This ice looks too thin to hold your weight. Maybe there's something around here that could help.");
+    return;
+}
+// On to the ice over its low fence: north in the dungeon, east at the Heimland Games.
+def_int $fx = 0;
+def_int $fz = 1;
+def_boolean $games = ~xmas10_in_games;
+if ($games = true) {
+    $fx = 1;
+    $fz = 0;
+}
+def_coord $start = movecoord(loc_coord, calc(0 - $fx), 0, calc(0 - $fz));
+if (coord ! $start) {
+    p_teleport($start);
+    p_delay(0);
+}
+~xmas10_seal_on($games);
+p_teleport(movecoord(loc_coord, $fx, 0, $fz));
+p_delay(0);
+def_coord $portal = ~xmas10_seal_slide($fx, $fz);
+spotanim_pl(spotanim_2951, 0, 0);
+~xmas10_seal_off;
+if ($games = true) {
+    ~xmas10_seal_race_end($portal);
+    return;
+}
+~xmas10_overlay_close;
+if ($portal ! null) {
+    ~xmas10_fade_tele(^xmas10_room4);
+    return;
+}
+p_telejump(^xmas10_room3);
+
+[proc,xmas10_seal_on](boolean $games)
+spotanim_pl(spotanim_2951, 0, 0);
+p_transmogrify(xmas10_seal);
+buildappearance(worn);
+mes("You are transmogrified into a seal!");
+if (%varplayerbit_8688 = 0) {
+    %varplayerbit_8688 = 1;
+    mes("You unlock the Seal of Approval emote.");
+}
+minimap_toggle(2);
+~demon_slayer_cutscene_tabs(true);
+if ($games = true) {
+    if_sethide(xmas10_seal_scoring:layer_5, false);
+    return;
+}
+~xmas10_overlay(xmas10_steering);
+
+[proc,xmas10_seal_off]
+p_transmogrify(null);
+buildappearance(worn);
+minimap_toggle(0);
+~demon_slayer_cutscene_tabs(false);
+
+// One tile a tick; left and right go diagonally, and a button acts three ticks after it is
+// pressed (kNWXMLSPGRY, 395-425 s). Returns the green portal's corner reached, or null for a
+// blue one, or for ice that ends.
+// %varplayerbit_8681: the button last pressed, 1 straight on, 2 left, 3 right.
+[proc,xmas10_seal_slide](int $fx, int $fz)(coord)
+def_int $now = 1;
+def_int $next1 = 1;
+def_int $next2 = 1;
+def_int $next3 = 1;
+def_coord $to;
+def_coord $portal;
+def_boolean $leads_on;
+%varplayerbit_8681 = 1;
+while (1 = 1) {
+    $now = $next1;
+    $next1 = $next2;
+    $next2 = $next3;
+    $next3 = %varplayerbit_8681;
+    $to = ~xmas10_seal_step($fx, $fz, $now);
+    if ($to = null) {
+        return(null);
+    }
+    p_teleport($to);
+    p_delay(0);
+    $portal, $leads_on = ~xmas10_seal_portal_at(coord);
+    if ($portal ! null) {
+        if ($leads_on = true) {
+            return($portal);
+        }
+        return(null);
+    }
+}
+return(null);
+
+// The next tile: the way asked for, else round whatever blocks it.
+[proc,xmas10_seal_step](int $fx, int $fz, int $way)(coord)
+def_coord $ahead = movecoord(coord, $fx, 0, $fz);
+def_coord $left = movecoord($ahead, calc(0 - $fz), 0, $fx);
+def_coord $right = movecoord($ahead, $fz, 0, calc(0 - $fx));
+if ($way = 2 & map_blocked($left) = false) {
+    return($left);
+}
+if ($way = 3 & map_blocked($right) = false) {
+    return($right);
+}
+if (map_blocked($ahead) = false) {
+    return($ahead);
+}
+if (map_blocked($left) = false) {
+    return($left);
+}
+if (map_blocked($right) = false) {
+    return($right);
+}
+return(null);
+
+// The portal on a tile, two tiles by two: its south-west corner, and whether it leads on.
+// They are on cache 786's map (l43_89, l43_90), but the engine keeps no inactive scenery to find.
+[proc,xmas10_seal_portal_at](coord $coord)(coord, boolean)
+def_coord $corner = $coord;
+def_int $i = 0;
+def_int $kind = 0;
+while ($i < 4) {
+    $corner = movecoord($coord, calc(0 - modulo($i, 2)), 0, calc(0 - $i / 2));
+    $kind = ~xmas10_seal_portal($corner);
+    if ($kind > 0) {
+        if ($kind = 1) {
+            return($corner, true);
+        }
+        return($corner, false);
+    }
+    $i = calc($i + 1);
+}
+return(null, false);
+
+// 1 a portal that leads on (xmas10_seal_teleport_correct), 2 one that leads back, 0 none.
+[proc,xmas10_seal_portal](coord $corner)(int)
+switch_coord ($corner) {
+    case 0_43_89_51_13, 0_43_89_51_15, 0_43_89_51_17, 0_43_89_51_19, 0_43_89_51_21, 0_43_89_51_27,
+        0_43_89_51_29, 0_43_89_51_31, 0_43_89_51_33, 0_43_89_51_35, 0_43_89_51_41, 0_43_89_51_43,
+        0_43_89_51_45, 0_43_89_51_47, 0_43_89_51_49,
+        0_43_90_25_49, 0_43_90_27_49, 0_43_90_29_49, 0_43_90_31_49, 0_43_90_33_49, 0_43_90_35_49,
+        0_43_90_37_49 : return(1);
+    case 0_43_89_18_14, 0_43_89_18_19, 0_43_89_18_27, 0_43_89_18_35, 0_43_89_18_42, 0_43_89_19_31,
+        0_43_89_20_49, 0_43_89_21_13, 0_43_89_22_18, 0_43_89_22_45, 0_43_89_23_41, 0_43_89_24_15,
+        0_43_89_24_28, 0_43_89_24_35, 0_43_89_25_21, 0_43_89_26_48, 0_43_89_27_31, 0_43_89_28_18,
+        0_43_89_29_14, 0_43_89_30_42, 0_43_89_31_21, 0_43_89_31_27, 0_43_89_31_34, 0_43_89_31_49,
+        0_43_89_33_45, 0_43_89_34_15, 0_43_89_34_19, 0_43_89_34_41, 0_43_89_36_30, 0_43_89_36_46,
+        0_43_89_38_13, 0_43_89_38_33, 0_43_89_39_18, 0_43_89_40_43, 0_43_89_40_49, 0_43_89_41_21,
+        0_43_89_41_27, 0_43_89_42_15, 0_43_89_43_31, 0_43_89_43_35, 0_43_89_43_46, 0_43_89_44_18,
+        0_43_89_44_28, 0_43_89_44_41, 0_43_89_46_13, 0_43_89_47_21, 0_43_89_47_34, 0_43_89_47_49,
+        0_43_89_48_17, 0_43_89_48_29, 0_43_89_48_44,
+        0_43_90_25_17, 0_43_90_25_23, 0_43_90_25_34, 0_43_90_25_46, 0_43_90_26_27, 0_43_90_27_31,
+        0_43_90_27_42, 0_43_90_28_20, 0_43_90_28_37, 0_43_90_29_27, 0_43_90_31_17, 0_43_90_31_32,
+        0_43_90_31_41, 0_43_90_32_23, 0_43_90_33_37, 0_43_90_33_46, 0_43_90_34_26, 0_43_90_35_19,
+        0_43_90_35_43, 0_43_90_36_29, 0_43_90_36_34, 0_43_90_37_23, 0_43_90_37_39 : return(2);
+    case default : return(0);
+}
+
+[if_button,xmas10_steering:straight] %varplayerbit_8681 = 1;
+[if_button,xmas10_steering:left] %varplayerbit_8681 = 2;
+[if_button,xmas10_steering:right] %varplayerbit_8681 = 3;

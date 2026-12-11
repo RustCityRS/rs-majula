@@ -1,0 +1,53 @@
+// The event's start window, interface 178 (general/scripts/quest_intro.rs2), its text off the
+// 2010-12 recording kNWXMLSPGRY at 19.2 s. Cache 786 has no quest struct for it, so the text is here.
+// What the two "Click here to show" rows hold is shown in no recording found: they say "None." and
+// the three rewards of the completion scroll (o4yadAB8e34, 500 s), until one is found.
+[proc,xmas10_intro]()(boolean)
+def_string $rewards = "Salty Claws hat, snowman cannon and Seal of Approval emote.";
+def_string $none = "None.";
+def_string $text = "";
+if_openmain(quest_intro);
+if_settext(quest_intro:quest_field, "O Little Town of Daemonheim");
+if_settext(quest_intro:start_point_field, "Speak to Thorvar Crittersmash. You can find him by taking a Christmas cupboard portal.");
+if_settext(quest_intro:req_field, $none);
+runclientscript("script2827($none)");
+if_settext(quest_intro:combat_field, $none);
+if_addresumebutton(quest_intro:startyes_layer);
+if_addresumebutton(quest_intro:startno_layer);
+if_addresumebutton(quest_intro:items_hidden_button_txt);
+if_addresumebutton(quest_intro:hidden_button_txt);
+if_addresumebutton(quest_intro:objective_set);
+if_addresumebutton(quest_intro:objective_text);
+while (true) {
+    p_pausebutton;
+    switch_component (last_com) {
+        case quest_intro:startyes_layer :
+            if_close;
+            if (%varplayerbit_6924 = 1) {
+                mes("The quest area marking has been cleared.");
+            }
+            return(true);
+        case quest_intro:startno_layer :
+            if_close;
+            return(false);
+        case quest_intro:items_hidden_button_txt :
+            $text = $none;
+            if_sethide(quest_intro:items_hide_show_layer, true);
+            if_sethide(quest_intro:items_text_details_layer, false);
+            if_settext(quest_intro:items_field, $text);
+            runclientscript("script2828($text)");
+        case quest_intro:hidden_button_txt :
+            $text = $rewards;
+            if_sethide(quest_intro:hide_show_layer, true);
+            if_sethide(quest_intro:text_details_layer, false);
+            if_settext(quest_intro:rewards_field, $text);
+            runclientscript("script4074($text)");
+        case quest_intro:objective_set, quest_intro:objective_text :
+            if (%varplayerbit_6924 = 0) {
+                %varplayerbit_6924 = 1;
+            } else {
+                %varplayerbit_6924 = 0;
+            }
+    }
+}
+return(false);
