@@ -25,7 +25,8 @@
 // Fred's hut"). 92 "Search the shed in Lumbridge Swamp. Members should not equip the Lunar staff or Dramen staff": walking
 // in is the search (nothing in the shed has an op); June's "even if you DO go to Zanaris" is later. 93 "Kill a giant
 // rat", 94 "Cut down a dead tree", 95 "Light a campfire using standard logs", 96 "Cook some rat meat on a campfire ...
-// completed even if the meat is burnt", each in Lumbridge Swamp. 77 (Draynor's market) is not wired: no source draws it.
+// completed even if the meat is burnt", each in Lumbridge Swamp.
+// Task 77 "Visit Draynor Village market.": no source draws the market's edge, so its box is derived (see the constant).
 // Tasks 110 and 357: all three copies say the willow fire is on the gatehouse "at the front, not
 // behind the castle" (2010-11-27) and the yew fire on the top-most floor of the east gatehouse
 // (2010-11-27; 2011-08-27 "beside the Lumbridge wall gates ... climb to the very top"). The wiki's
@@ -493,10 +494,19 @@ if ($uncooked_item = raw_rat_meat & lc_category($source) = cooking_fire & inzone
 [zone,0_49_51_48_8] ~task_lumbridge_watch;
 [zone,0_48_52_32_0] ~task_lumbridge_watch;
 [zone,0_48_52_40_0] ~task_lumbridge_watch;
+// Beware of Pigzilla: the same, for the four zones Draynor's market lies across.
+[zone,0_48_50_0_40] ~task_lumbridge_watch;
+[zone,0_48_50_8_40] ~task_lumbridge_watch;
+[zone,0_48_50_0_48] ~task_lumbridge_watch;
+[zone,0_48_50_8_48] ~task_lumbridge_watch;
 
 [proc,task_lumbridge_watch]
 if (inzone(^freds_house_zone_lower_bound, ^freds_house_zone_upper_bound, coord) = true) {
     if (%task_lumbridge_wait_thats_not_a_sheep = 1) {
+        return;
+    }
+} else if (inzone(^draynor_market_zones_lower_bound, ^draynor_market_zones_upper_bound, coord) = true) {
+    if (%task_lumbridge_beware_of_pigzilla = 1) {
         return;
     }
 } else if (%task_lumbridge_in_the_countyard = 1) {
@@ -515,7 +525,12 @@ if (inzone(^draynor_manor_courtyard_lower_bound, ^draynor_manor_courtyard_upper_
     ~task_lumbridge_complete(75);
     return;
 }
-if (inzone(^freds_house_zone_lower_bound, ^freds_house_zone_upper_bound, coord) = false & inzone(^draynor_manor_gate_lower_bound, ^draynor_manor_gate_upper_bound, coord) = false) {
+if (inzone(^draynor_market_lower_bound, ^draynor_market_upper_bound, coord) = true) {
+    cleartimer(task_lumbridge_place);
+    ~task_lumbridge_complete(77);
+    return;
+}
+if (inzone(^freds_house_zone_lower_bound, ^freds_house_zone_upper_bound, coord) = false & inzone(^draynor_market_zones_lower_bound, ^draynor_market_zones_upper_bound, coord) = false & inzone(^draynor_manor_gate_lower_bound, ^draynor_manor_gate_upper_bound, coord) = false) {
     cleartimer(task_lumbridge_place);
 }
 
