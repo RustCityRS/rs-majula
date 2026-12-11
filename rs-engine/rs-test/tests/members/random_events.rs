@@ -3198,13 +3198,15 @@ fn molly_s_twin_caught_with_the_claw_brings_a_gift() {
         );
         assert_eq!(coord(engine, client.pid).0 - origin.0, 9, "still there");
 
-        // Grab on a suspect herself, over the railing.
+        // Grab on a suspect herself, over the railing: the one furthest from it, as the twin may
+        // have wandered into its corner, out of sight.
         let nid = engine
             .npc_list
             .npcs
             .iter()
             .flatten()
-            .find(|n| n.npc.base_type.raw() == twin)
+            .filter(|n| (3852..=3871).contains(&n.npc.base_type.raw()))
+            .min_by_key(|n| n.npc.pathing.coord.z())
             .map(|n| n.npc.uid.nid())
             .unwrap();
         client.op_npc(1, nid);

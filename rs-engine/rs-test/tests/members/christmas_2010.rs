@@ -120,6 +120,25 @@ fn assert_said(lines: &[String], needle: &str) {
     );
 }
 
+/// Whether `packets` animate a player with `seq`, which goes out once for each of four speeds.
+fn animated(packets: &[(u16, Vec<u8>)], seq: u16) -> bool {
+    let anim = seq.to_be_bytes().repeat(4);
+    packets
+        .iter()
+        .any(|(_, body)| body.windows(anim.len()).any(|w| w == anim))
+}
+
+/// The glow of an icicle in `packets`, by its seq.
+fn glows(packets: &[(u16, Vec<u8>)]) -> Vec<u16> {
+    (15092..=15097u16)
+        .filter(|seq| {
+            packets
+                .iter()
+                .any(|(_, body)| body.windows(2).any(|w| w == seq.to_le_bytes()))
+        })
+        .collect()
+}
+
 /// Clicks `op` of the loc `name` at `tile`, and what follows for `n` ticks.
 fn click(
     engine: &mut Engine,
@@ -318,6 +337,9 @@ const ICICLES: [(u16, u16); 6] = [
     (2816 + 36, 5760 + 21),
 ];
 
+/// The glow of each icicle: yellow, green, red, purple, blue and orange.
+const GLOWS: [u16; 6] = [15093, 15097, 15092, 15094, 15096, 15095];
+
 /// Room 1: four, five, then six icicles in the order shown; a wrong one starts it again; the
 /// door wants the three rounds and the snowman's accessories.
 #[test]
@@ -352,7 +374,9 @@ fn room1() {
             }
             for icicle in order.iter().take(4 + usize::from(round)) {
                 let tile = ICICLES[*icicle as usize - 1];
-                click(engine, &mut client, "xmas10_icicle", tile, 15);
+                let p = click(engine, &mut client, "xmas10_icicle", tile, 15);
+                assert_eq!(glows(&p), [GLOWS[*icicle as usize - 1]], "icicle {icicle}");
+                assert!(animated(&p, 547), "human_opendoor");
             }
             assert_eq!(bit(engine, &client, 8689), i32::from(round) + 1);
         }
@@ -590,9 +614,10 @@ fn room5() {
             ticks(engine, &mut client, 1);
             client.op_npc(1, nid);
             for _ in 0..9 {
-                ticks(engine, &mut client, 1);
+                let p = ticks(engine, &mut client, 1);
                 if bit(engine, &client, 8682) == 1 {
                     grabs += 1;
+                    assert!(animated(&p, 895), "human_fillbucket_sandpit");
                     let me = at(engine, &client);
                     let off = me.0.abs_diff(x) + me.1.abs_diff(z);
                     assert_eq!(off, 1, "{me:?} {name}");
@@ -724,12 +749,7 @@ fn hat_dance() {
             player.invs.get_mut(&worn).unwrap().set(0, obj, 1);
             client.if_button(2, com("wornitems:hat"), NO_SLOT, TypeId::NULL);
             let packets = ticks(engine, &mut client, 2);
-            // An animation goes out as its seq, once for each of four speeds.
-            let dance = 329u16.to_be_bytes().repeat(4);
-            let danced = packets
-                .iter()
-                .any(|(_, body)| body.windows(dance.len()).any(|w| w == dance));
-            assert_eq!(danced, dances, "{name}");
+            assert_eq!(animated(&packets, 329), dances, "{name}");
         }
         assert_eq!(errors(), before);
     });

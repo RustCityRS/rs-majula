@@ -35,6 +35,8 @@ while ($i <= ~xmas10_icicle_length) {
 [oploc1,xmas10_icicle]
 p_arrivedelay;
 def_int $icicle = ~xmas10_icicle_at(loc_coord);
+// One arm held out for about 0.8 s, the other swung back: kNWXMLSPGRY, 47 s.
+anim(human_opendoor, 0);
 ~xmas10_icicle_flash($icicle);
 if (%varplayerbit_8680 = 0 | %varplayerbit_8689 >= 3) {
     return;
@@ -81,9 +83,19 @@ while ($i < 6) {
 }
 return(6);
 
+// Each glows its own colour (kNWXMLSPGRY, 47-49 s: yellow, green, red, purple, blue, orange), the
+// colours that cache 786's six glows turn the blue icicle.
 [proc,xmas10_icicle_flash](int $icicle)
+def_seq $glow = seq_15093;
+switch_int ($icicle) {
+    case 2 : $glow = seq_15097;
+    case 3 : $glow = seq_15092;
+    case 4 : $glow = seq_15094;
+    case 5 : $glow = seq_15096;
+    case 6 : $glow = seq_15095;
+}
 if (loc_find(~xmas10_icicle_coord($icicle), xmas10_icicle) = true) {
-    loc_anim(seq_15093);
+    loc_anim($glow);
 }
 
 [proc,xmas10_icicle_order](int $place)(int)

@@ -169,6 +169,9 @@ if (%xmas10_salty_pos = 15 | %varplayerbit_8682 = 1) {
     return;
 }
 %varplayerbit_8682 = 1;
+// Bending down with a bucket in the hand and up again: kNWXMLSPGRY, 538.5-540 s; cache 786's one
+// bucket animation of that shape and length.
+anim(human_fillbucket_sandpit, 0);
 // Four grabs of kNWXMLSPGRY took about 9, 7, 8 and 6 of 30; the wiki has four to six of them.
 def_int $grab = calc(random(5) + 5);
 if (%xmas10_salty_pos ! $pos) {
