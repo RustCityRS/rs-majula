@@ -96,6 +96,8 @@ use crate::types::OndemandBlobs;
 use crate::unpack::model::load_existing_pack;
 use anyhow::Result;
 #[cfg(since_530)]
+use png as _;
+#[cfg(since_530)]
 use rayon::ThreadPoolBuilder;
 #[cfg(before_530)]
 use rs_io::crc;
@@ -118,6 +120,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 #[cfg(before_647)]
 use tracing::debug;
 use tracing::warn;
+#[cfg(since_530)]
+use zip as _;
 
 pub mod archive;
 pub mod back;
