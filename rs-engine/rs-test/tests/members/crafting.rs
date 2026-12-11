@@ -31,6 +31,8 @@ use rs_test::runner;
 #[cfg(since_647)]
 use rs_test::server;
 use rs_ver::TypeId;
+#[cfg(all(since_647, before_742))]
+use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 use std::sync::Mutex;
 
 const CRAFTING: usize = 12;
@@ -851,6 +853,70 @@ fn spin_on_a_wheel_offers_all_six_strings() {
                 .unwrap();
             assert_eq!(backpack.total(product), 1, "{entry}: {said:?}");
             assert_eq!(backpack.total(raw), 0, "{entry}");
+        }
+    });
+}
+
+/// A bag of flax on the wheel (Vqz6CMU9UPQ, 2010-12-24 @105-120): the player leans into the
+/// wheel (seq 896) at the start, the first bow string comes three ticks later and one every
+/// three after, and the lean plays again with every second one.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn spinning_flax_leans_into_the_wheel_with_every_second_bow_string() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let flax = obj(engine, "flax");
+        let string = obj(engine, "bow_string");
+        let mut client = beside(engine, "spinlean", (3209, 1, 3213), &[flax.g2(); 7]);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.stats.levels[CRAFTING] = 40;
+        player.stats.base_levels[CRAFTING] = 40;
+        client.op_loc(2, 3209, 3212, TypeId::from_int(36970));
+        ticks(engine, &mut client, 4);
+        // Make 5, twice +1.
+        client.if_button(
+            1,
+            com("skillmulti2010_numbers:com_6"),
+            NONE as u16,
+            TypeId::NULL,
+        );
+        ticks(engine, &mut client, 1);
+        for _ in 0..2 {
+            client.if_button(
+                1,
+                com("skillmulti2010_numbers:up"),
+                NONE as u16,
+                TypeId::NULL,
+            );
+            ticks(engine, &mut client, 1);
+        }
+        client.resume_pausebutton(com("skillmulti2010:b"), NONE as u16);
+
+        // Each tick from the lean: what was played, and the bow strings there are.
+        let mut played = Vec::new();
+        let mut strings = Vec::new();
+        set_recording(true);
+        for _ in 0..22 {
+            forget_calls();
+            ticks(engine, &mut client, 1);
+            let anims = calls_for("anim");
+            if played.is_empty() && anims.is_empty() {
+                continue;
+            }
+            let tick = played.len();
+            played.push(anims);
+            let player = engine.harness_player(client.pid).unwrap();
+            let made = player.invs.get(&inv).unwrap().total(string);
+            if made as usize > strings.len() {
+                strings.push(tick);
+            }
+        }
+        set_recording(false);
+        assert_eq!(strings[..6], [3, 6, 9, 12, 15, 18], "played {played:?}");
+        for (tick, anims) in played.iter().enumerate().take(19) {
+            let want: &[&str] = if tick % 6 == 0 { &["896"] } else { &[] };
+            assert_eq!(anims, want, "tick {tick}");
         }
     });
 }
