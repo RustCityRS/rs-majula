@@ -198,7 +198,8 @@ fn beefy_bill_banks_nine_hides_of_ten() {
             talk.said("Pleasure doing business with ya, mate!"),
             "{talk:?}"
         );
-        assert_eq!(done, ["Where's The Beef?"]);
+        // "Deposit an item into your bank." is a Task too.
+        assert_eq!(done, ["Hang on to Something", "Where's The Beef?"]);
         assert_eq!(total(engine, &client, "inv", "cow_hide"), 0);
         assert_eq!(total(engine, &client, "bank", "cow_hide"), 9);
     });
@@ -246,7 +247,7 @@ fn beefy_bill_takes_a_coin_and_lets_one_forget_it() {
 fn the_wise_old_man_looks_through_the_bank() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let (mut client, nid) = beside(engine, "t8_wom", "wise_old_man", &[]);
+        let (mut client, nid) = beside(engine, "t8_wom", "wom_multi", &[]);
         let silverlight = obj_id(engine, "silverlight");
         let bank = engine.cache.invs.get_by_debugname("bank").unwrap().id;
         let player = engine.harness_player_mut(client.pid).unwrap();
