@@ -1,8 +1,9 @@
 // 289's spinning (skill_crafting/scripts/spinning/spinning.rs2) on 2011's
-// spinning wheels (spinning_wheels.loc). 289's human_spinningwheel (seq 894)
-// and the wheel's turning (seq 466) keep their ids, which 2011's cache still
-// has, under their placeholder names (the unpacked seqs are keyed by them);
-// void-634 spins with seq 896, which is 289's human_cooking, so 289's stays.
+// spinning wheels (spinning_wheels.loc). The player's seq is 896: 289's 894 is
+// another animation in 2011's cache (Mavis Grey's drinking), and 896 is the
+// lean into the wheel of Vqz6CMU9UPQ (2010-12-24, @105-120, Lumbridge Castle).
+// The wheel's turning (seq 466) keeps its 289 id, which 2011's cache still has,
+// under its placeholder name (the unpacked seqs are keyed by them).
 // The sound is void-634's spinning (synth 2590, crafting.sounds.toml); sound
 // ids moved between 289 and 2011.
 [oplocu,_spinning_wheel]
@@ -36,7 +37,7 @@ switch_obj (last_useitem)
             mes(^mes_members_feature);
             return;
         }
-        anim(seq_894, 0);
+        anim(seq_896, 0);
         loc_anim(seq_466);
         sound_synth(spinning, 1, 0);
         inv_del(inv, viking_golden_fleece, 1);
@@ -146,24 +147,29 @@ if (afk_event = ^true) {
 }
 
 // play human animation
-anim(seq_894, 0);
+anim(seq_896, 0);
 loc_anim(seq_466);
 sound_synth(spinning, 1, 0);
-weakqueue*(crafting_spinning, 3)($obj, $struct, $amt, loc_type, loc_coord);
+weakqueue*(crafting_spinning, 3)($obj, $struct, $amt, loc_type, loc_coord, true);
 
-[label,process_spin](obj $spinning_obj, struct $struct, int $amt, loc $loc, coord $coord)
+[label,process_spin](obj $spinning_obj, struct $struct, int $amt, loc $loc, coord $coord, boolean $lean)
 if (inv_total(inv, $spinning_obj) = 0) {
     mes("You have run out of <lowercase(oc_name($spinning_obj))>.");
     return;
 }
 if(loc_find($coord, $loc) = true) {
-    anim(seq_894, 0);
+    // The player leans into the wheel at the start and with every second item, six ticks apart,
+    // and stands between (Vqz6CMU9UPQ: leans @105.7, 109.3, 112.9, 116.6, 120.2; bow strings
+    // @107.5, 109.3, 111.2, 112.9, 114.7, 116.6, 118.3, 120.2).
+    if ($lean = true) {
+        anim(seq_896, 0);
+    }
     loc_anim(seq_466);
     sound_synth(spinning, 1, 0);
-    weakqueue*(crafting_spinning, 2)($spinning_obj, $struct, $amt, $loc, $coord);
+    weakqueue*(crafting_spinning, 2)($spinning_obj, $struct, $amt, $loc, $coord, $lean);
 }
 
-[queue,crafting_spinning](obj $spinning_obj, struct $struct, int $amt, loc $loc, coord $coord)
+[queue,crafting_spinning](obj $spinning_obj, struct $struct, int $amt, loc $loc, coord $coord, boolean $lean)
 inv_del(inv, struct_param($struct, ingredient), 1);
 inv_add(inv, struct_param($struct, product), 1);
 mes(struct_param($struct, processmessage));
@@ -172,7 +178,10 @@ $amt = sub($amt, 1);
 if ($amt = 0) {
     return;
 }
-@process_spin($spinning_obj, $struct, $amt, $loc, $coord);
+if ($lean = true) {
+    @process_spin($spinning_obj, $struct, $amt, $loc, $coord, false);
+}
+@process_spin($spinning_obj, $struct, $amt, $loc, $coord, true);
 
 // delay spinning
 [label,craft_spinning](obj $spinning_obj)
@@ -189,7 +198,7 @@ if (afk_event = ^true) {
     return;
 }
 // play human animation
-anim(seq_894, 0);
+anim(seq_896, 0);
 loc_anim(seq_466);
 sound_synth(spinning, 1, 0);
 inv_del(inv, struct_param($struct, ingredient), 1);
