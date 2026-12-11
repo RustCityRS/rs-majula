@@ -104,17 +104,30 @@ if ($x >= 3072 & $x <= 3270 & $z >= 3136 & $z <= 3391) {
 // then @680 "You have completed the Task 'On the Run'!" / "You have now completed 2 Tasks in total."
 [proc,task_complete](int $index)
 def_struct $task = enum(int, struct, enum_3483, $index);
-mes("You have completed the Task '<struct_param($task, param_1266)>'!");
 %varplayerbit_8601 = add(%varplayerbit_8601, 1);
+// On Your Way ("Complete ten Tasks."), its line before the tenth's and one total for both: 4JP1Kbn4YFk (2011-05-08)
+// @76 "You have completed ten Tasks in the Task System, which is a Task in itself!" / "You have completed the Task
+// 'Master of All I Survey' in the Beginner Lumbridge/Draynor set!" / "You have now completed 11 Tasks in total."
+if (%varplayerbit_8601 >= 10 & %varplayerbit_8527 = 0 & %tutorial >= 1000) {
+    %varplayerbit_8527 = 1;
+    %varplayerbit_8601 = add(%varplayerbit_8601, 1);
+    mes("You have completed ten Tasks in the Task System, which is a Task in itself!");
+}
+// A Task of an area's set names the set (as above; "'It Was Dead Already!' in the Easy Lumbridge/Draynor set!",
+// S9BSQDzZoM4, 2011-05-08). On the Level has its own line (the same film @215).
+def_int $set = struct_param($task, param_1293);
+if ($index = 380) {
+    mes("Gaining a total of 10 levels has also completed a Task!");
+} else if ($set >= 1 & $set <= 7) {
+    mes("You have completed the Task '<struct_param($task, param_1266)>' in the <enum(int, string, enum_3488, struct_param($task, param_1272))> <enum(int, string, enum_3487, $set)> set!");
+} else {
+    mes("You have completed the Task '<struct_param($task, param_1266)>'!");
+}
 if (%varplayerbit_8601 > 1) {
     mes("You have now completed <tostring(%varplayerbit_8601)> Tasks in total.");
 }
 %varclient_1425 = $index;
 ~task_refresh;
-// On Your Way ("Complete ten Tasks.").
-if (%varplayerbit_8601 >= 10) {
-    ~task_lumbridge_beginner(368);
-}
 
 // Task 425 "How To Train and Level" (struct 1758: "Reach level 2 in Mining.", its var varbit 9018 in
 // the client's task_get_progress): done at Mining 2, its popup once the level's boxes are closed

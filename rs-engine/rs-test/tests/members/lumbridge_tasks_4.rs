@@ -48,7 +48,7 @@ fn tick_said(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<S
 }
 
 fn completed(said: &[String], task: &str) -> bool {
-    said.contains(&format!("You have completed the Task '{task}'!"))
+    rs_test::talk::completed(said, task)
 }
 
 fn at(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
@@ -228,7 +228,13 @@ fn a_dead_tree_in_the_swamp_completes_it_was_dead_already() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let said = chop(engine, "t4_dead", "swamp_lumb_deadtree_small", (3154, 3179));
-        assert!(completed(&said, "It Was Dead Already!"), "{said:?}");
+        let lines = [
+            "You have completed the Task 'Adventurer's Log'!",
+            "You have now completed 2 Tasks in total.",
+            "You have completed the Task 'It Was Dead Already!' in the Easy Lumbridge/Draynor set!",
+            "You have now completed 2 Tasks in total.",
+        ];
+        assert!(said.windows(4).any(|w| w == lines), "{said:?}");
     });
 }
 

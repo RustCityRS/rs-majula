@@ -435,8 +435,9 @@ fn the_party_completes_the_quest_and_a_balloon_bursts_for_the_task() {
         client.op_loc(1, x, z, id);
         let said = ticks(engine, &mut client, 15);
         assert!(
-            said.iter()
-                .any(|m| m == "You have completed the Task 'Party Pooper'!"),
+            said.iter().any(
+                |m| m == "You have completed the Task 'Party Pooper' in the Easy Ardougne set!"
+            ),
             "{said:?}"
         );
         let popped = engine

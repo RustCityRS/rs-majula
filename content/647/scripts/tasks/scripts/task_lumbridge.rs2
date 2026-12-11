@@ -437,11 +437,6 @@ switch_int ($index) {
             return;
         }
         %varplayerbit_8530 = 1;
-    case 368 :
-        if (%varplayerbit_8527 = 1) {
-            return;
-        }
-        %varplayerbit_8527 = 1;
     case 369 :
         if (%varplayerbit_8528 = 1) {
             return;
@@ -572,6 +567,26 @@ switch_int ($index) {
             return;
         }
         %varplayerbit_8567 = 1;
+    case 373 :
+        if (%varplayerbit_8533 = 1) {
+            return;
+        }
+        %varplayerbit_8533 = 1;
+    case 375 :
+        if (%varplayerbit_8535 = 1) {
+            return;
+        }
+        %varplayerbit_8535 = 1;
+    case 390 :
+        if (%varplayerbit_8550 = 1) {
+            return;
+        }
+        %varplayerbit_8550 = 1;
+    case 409 :
+        if (%varplayerbit_8570 = 1) {
+            return;
+        }
+        %varplayerbit_8570 = 1;
     case 410 :
         if (%varplayerbit_8571 = 1) {
             return;
@@ -650,10 +665,22 @@ if (npc_type = 0_50_49_saltfish & $fish = raw_shrimp) {
 // of Lumbridge Castle, by the Doomsayer, cache loc 2372 at 3234,3230) and It Was Dead Already! (a dead
 // tree in Lumbridge Swamp: cache 786 places this loc nowhere else). Called by woodcut's get_logs.
 [proc,task_lumbridge_chopped](namedobj $logs, loc $type, coord $tree)
-if ($logs = logs) {
-    ~task_lumbridge_beginner(412);
+// One log can do both: each then gives the total that counts the two (S9BSQDzZoM4, 2011-05-08: "'Adventurer's Log'!" /
+// "17 Tasks in total." / "'It Was Dead Already!' in the Easy Lumbridge/Draynor set!" / "17 Tasks in total.").
+def_boolean $dead = false;
+if ($type = swamp_lumb_deadtree_small & %task_lumbridge_it_was_dead_already = 0) {
+    $dead = true;
 }
-if ($type = swamp_lumb_deadtree_small) {
+if ($logs = logs & %varplayerbit_8523 = 0 & %tutorial >= 1000) {
+    if ($dead = true) {
+        %varplayerbit_8601 = add(%varplayerbit_8601, 1);
+    }
+    ~task_lumbridge_complete(412);
+    if ($dead = true) {
+        %varplayerbit_8601 = sub(%varplayerbit_8601, 1);
+    }
+}
+if ($dead = true) {
     ~task_lumbridge_complete(94);
 }
 if ($logs = willow_logs & inzone(^lumbridge_willow_lower_bound, ^lumbridge_willow_upper_bound, $tree) = true) {
@@ -1085,4 +1112,67 @@ queue(task_lumbridge_cow_kill, 0, 0);
 [proc,task_lumbridge_quest_points]
 if (%qp >= 4) {
     ~task_lumbridge_beginner(411);
+}
+
+// An npc killed by the active player, called by npc_death. The Tasks' words are cache 786's:
+// Come and Have a Go... ("Kill a warped fly while fighting in a style which gives Strength experience."), Three Rounds
+// Rapid, Men ("Kill warped bats in accurate, long-range and rapid styles."), Can't Touch This ("End a fight against a
+// skeleton in Lumbridge Catacombs with as many life points as you started it.") and Am I a Blademaster Yet? ("Kill a
+// Giant Rat in each of the melee combat stances (Aggressive, Defensive, Controlled and Accurate).").
+[proc,task_lumbridge_npc_killed]
+switch_npc (npc_type) {
+    case lumbcat_warped_insect : queue(task_lumbridge_fly_kill, 0, %damagestyle);
+    case warped_bat : queue(task_lumbridge_bat_kill, 0, %damagestyle);
+    case lumbcat_tomb_wraith_skeleton : queue(task_lumbridge_skeleton_kill, 0, %life_points);
+    case default :
+        if (compare(npc_name, "Giant rat") = 0) {
+            queue(task_lumbridge_stance_kill, 0, %damagestyle);
+        }
+}
+
+// Controlled shares its experience between Attack, Strength and Defence (give_combat_experience).
+[queue,task_lumbridge_fly_kill](int $style)
+if ($style = ^style_melee_aggressive | $style = ^style_melee_controlled) {
+    ~task_lumbridge_beginner(373);
+}
+
+[queue,task_lumbridge_bat_kill](int $style)
+if ($style < ^style_ranged_accurate | $style > ^style_ranged_longrange | %tutorial < 1000) {
+    return;
+}
+def_int $shot = calc(^task_lumbridge_shot + $style - ^style_ranged_accurate);
+if (testbit(%task_lumbridge_tracking, $shot) = true) {
+    return;
+}
+%task_lumbridge_tracking = setbit(%task_lumbridge_tracking, $shot);
+if (bitcount(getbit_range(%task_lumbridge_tracking, ^task_lumbridge_shot, ^task_lumbridge_shot_last)) = ^task_lumbridge_shots) {
+    ~task_lumbridge_beginner(375);
+} else {
+    // tQExzk5pLJE (2011-05-08) @130-170: on each style that is new.
+    mes("You have made progress towards completing the Task 'Three Rounds Rapid, Men'.");
+}
+
+[queue,task_lumbridge_stance_kill](int $style)
+if ($style > ^style_melee_controlled | %tutorial < 1000) {
+    return;
+}
+%task_lumbridge_tracking = setbit(%task_lumbridge_tracking, calc(^task_lumbridge_stance + $style));
+if (bitcount(getbit_range(%task_lumbridge_tracking, ^task_lumbridge_stance, ^task_lumbridge_stance_last)) = ^task_lumbridge_stances) {
+    ~task_lumbridge_beginner(390);
+}
+
+// Called as the player and the active npc are about to strike each other: keeps the life points a fight with a
+// catacombs skeleton begins with. A fight is new when neither has struck the other, or not for eight ticks (npc_check_notcombat's).
+[proc,task_lumbridge_fight]
+if (npc_type ! lumbcat_tomb_wraith_skeleton | %varplayerbit_8570 = 1) {
+    return;
+}
+if ((%npc_attacking_uid = uid | %npc_aggressive_player = uid) & (add(%lastcombat, 8) > map_clock | add(%npc_lastcombat, 8) > map_clock)) {
+    return;
+}
+%task_lumbridge_tracking = setbit_range_toint(%task_lumbridge_tracking, min(%life_points, 2047), ^task_lumbridge_fight_life, ^task_lumbridge_fight_life_last);
+
+[queue,task_lumbridge_skeleton_kill](int $life_points)
+if ($life_points >= getbit_range(%task_lumbridge_tracking, ^task_lumbridge_fight_life, ^task_lumbridge_fight_life_last)) {
+    ~task_lumbridge_beginner(409);
 }

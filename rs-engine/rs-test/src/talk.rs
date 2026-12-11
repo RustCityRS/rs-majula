@@ -74,6 +74,31 @@ impl Conversation {
 pub fn is_task_line(message: &str) -> bool {
     message.starts_with("You have completed the Task")
         || message.starts_with("You have now completed")
+        || message.starts_with("You have made progress towards completing the Task")
+        || task_done(message).is_some()
+}
+
+/// The Task `message` says is completed.
+pub fn task_done(message: &str) -> Option<&str> {
+    match message {
+        "You have completed ten Tasks in the Task System, which is a Task in itself!" => {
+            Some("On Your Way")
+        }
+        "Gaining a total of 10 levels has also completed a Task!" => Some("On the Level"),
+        _ => {
+            let rest = message.strip_prefix("You have completed the Task '")?;
+            // A Task of an area's set goes on to name the set.
+            rest.strip_suffix("'!").or_else(|| {
+                let (task, set) = rest.rsplit_once("' in the ")?;
+                set.ends_with(" set!").then_some(task)
+            })
+        }
+    }
+}
+
+/// Whether `messages` say `task` is completed.
+pub fn completed(messages: &[String], task: &str) -> bool {
+    messages.iter().any(|m| task_done(m) == Some(task))
 }
 
 /// Talk-to on npc `nid` (OPNPC1).
