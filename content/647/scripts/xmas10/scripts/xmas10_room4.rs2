@@ -16,16 +16,17 @@ p_arrivedelay;
 // The portals stand on the south edge of their tile, so a player south of one is a tile below it.
 [oploc1,xmas10_ice_wall_hole]
 p_arrivedelay;
+// A jump straight there, no fade: kNWXMLSPGRY, 436.5-437 s (the only black in this room is on the way in).
 // No source found for a portal taken back southwards: it goes through.
 if (coordz(coord) >= coordz(loc_coord)) {
-    ~xmas10_fade_tele(movecoord(loc_coord, 0, 0, -1));
+    p_telejump(movecoord(loc_coord, 0, 0, -1));
     return;
 }
 if (~xmas10_hole_right(loc_coord) = true) {
-    ~xmas10_fade_tele(loc_coord);
+    p_telejump(loc_coord);
     return;
 }
-~xmas10_fade_tele(~xmas10_room4_random);
+p_telejump(~xmas10_room4_random);
 
 [proc,xmas10_hole_right](coord $hole)(boolean)
 if (%xmas10_icewall_hole1 = 0) {

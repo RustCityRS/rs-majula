@@ -707,8 +707,15 @@ fn room4() {
                     &mut client,
                     "xmas10_ice_wall_hole",
                     (x, 5760 + z),
-                    12,
+                    3,
                 );
+                // No fade: the jump comes at once.
+                assert_ne!(
+                    at(engine, &client),
+                    (x, 5760 + z - 1),
+                    "z {z} place {place}"
+                );
+                ticks(engine, &mut client, 9);
                 let right = bit(engine, &client, 8692 + i as u16);
                 let led = at(engine, &client) == (x, 5760 + z);
                 assert_eq!(led, right == i32::from(place) + 1, "z {z} place {place}");
