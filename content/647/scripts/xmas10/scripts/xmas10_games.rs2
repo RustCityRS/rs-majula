@@ -253,6 +253,9 @@ if (inv_total(inv, xmas07_snowball) = 0) {
 inv_del(inv, xmas07_snowball, 1);
 anim(gub_xmas_human_snowball_making, 0);
 if ($next ! null) {
+    // Every ball added: iMmfQGzuJ7w (24 December 2010), 318-372 s. The same film shows "The snowman
+    // is almost complete!" once a snowman is nearly done, at a stage no film pins down, so not here.
+    mes("You add some snow to the snowman.");
     loc_change($next, 0);
     return;
 }

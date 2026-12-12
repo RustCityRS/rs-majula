@@ -992,6 +992,27 @@ fn hat_dance() {
     });
 }
 
+/// A snowball on one of the Games' snowmen (iMmfQGzuJ7w, 318-372 s).
+#[test]
+fn snowman_add() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let before = errors();
+        let mut client = login(engine, "xmasn", (2688 + 18, 5696 + 36), 45);
+        give(engine, &client, 0, "xmas07_snowball", 2);
+        ticks(engine, &mut client, 2);
+        let p = click(
+            engine,
+            &mut client,
+            "xmas07_snowman_basic_stage01",
+            (2688 + 19, 5696 + 36),
+            4,
+        );
+        assert_said(&said(&p), "You add some snow to the snowman.");
+        assert_eq!(total(engine, &client, "xmas07_snowball"), 1);
+        assert_eq!(errors(), before);
+    });
+}
+
 /// The Heimland Games: the two gates, the seals' score, and a snowball's throw.
 #[test]
 fn games() {
@@ -1115,7 +1136,7 @@ fn guests() {
             (
                 "xmas10_fremennik_woman",
                 &["What are", "How do I", "That's all"][..],
-                "take a step through this cupboard.",
+                "take a step through the cupboard.",
             ),
             ("xmas10_bentnoze", &[][..], "What you want?"),
             (
