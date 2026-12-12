@@ -13,6 +13,8 @@ if ($weapon ! null) {
     $bas = oc_param($weapon, render_emote);
 }
 readyanim($bas);
+// The kits worn items ask for (appearance_variant.rs2).
+~appearance_variants;
 buildappearance(worn);
 
 // 289's .update_bas: the same for the other player (`.`).
@@ -24,6 +26,7 @@ if ($weapon ! null) {
 }
 .readyanim($bas);
 .buildappearance(worn);
+.queue(appearance_variants, 0, 0);
 
 // The BAS 2011 gives 289's ready and walk seqs (bas_by_anims); a pair 2011
 // has no BAS for keeps the plain human one.
