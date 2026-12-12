@@ -651,6 +651,14 @@ fn from_the_pub(
     card: bool,
     choices: &[&str],
 ) -> Conversation {
+    // The bartender wanders behind the bar: wait until a row with floor across it.
+    for _ in 0..500 {
+        let (_, x, z, level) = keeper(engine, "bluemoon_bartender");
+        if walkable(x - 3, level, z) {
+            break;
+        }
+        engine.cycle();
+    }
     let (nid, x, z, level) = keeper(engine, "bluemoon_bartender");
     let at = (x - 3, z);
     assert!(walkable(at.0, level, at.1), "the pub floor at {at:?}");

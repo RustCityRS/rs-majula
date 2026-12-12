@@ -1,0 +1,74 @@
+// The destroy texts: runescape.wiki's item pages of May 2011.
+[opheld5,xmas10_bag] ~destroyslot_text(last_slot, "You should ask Thorvar about getting another one.");
+[opheld5,xmas10_bag_trinket] ~destroyslot_text(last_slot, "You should ask Thorvar about getting another one.");
+[opheld5,xmas10_bucket] ~destroyslot_text(last_slot, "Thorvar will have a spare.");
+[opheld5,xmas10_bucket_crab] ~destroyslot_text(last_slot, "You should see Thorvar to get this back.");
+[opheld5,xmas10_salty_claws_hat] ~destroyslot_text(last_slot, "You can get another from Diango in Draynor Village.");
+[opheld5,xmas10_snowman_cannon] ~destroyslot_text(last_slot, "You can get another from Diango in Draynor Village.");
+
+// Seal of Approval: kneels, a puff 0.6s on, a seal of any of the six colours from
+// 1.2s, a second puff at 3.7s and the player again at 4.1s (kNWXMLSPGRY, Dec 2010,
+// 654.0 to 658.5s at 12 frames a second; Y9shPWZbF2M 167 to 176s agrees).
+[label,xmas10_seal_of_approval]
+if_close;
+if (p_finduid(uid) = false) {
+    return;
+}
+p_stopaction;
+anim(seq_15104, 0);
+p_delay(0);
+spotanim_pl(spotanim_1287, 0, 0);
+p_delay(0);
+p_transmogrify(~xmas10_random_seal);
+anim(seq_15106, 0);
+p_delay(1);
+anim(seq_15108, 0);
+p_delay(1);
+spotanim_pl(spotanim_1287, 0, 0);
+p_delay(0);
+p_transmogrify(null);
+anim(seq_15105, 0);
+
+[proc,xmas10_random_seal]()(npc)
+switch_int (random(6)) {
+    case 1 : return(xmas10_seal_02);
+    case 2 : return(xmas10_seal_03);
+    case 3 : return(xmas10_seal_04);
+    case 4 : return(xmas10_seal_05);
+    case 5 : return(xmas10_seal_06);
+    case default : return(xmas10_seal);
+}
+
+// The souvenir: the player is a snowman, eight balls leave it 0.7s on and burst 2s
+// on, and at 2.2s the player is back, rising (Y9shPWZbF2M, Dec 2010, 228.4 to 232.6s
+// at 6 frames a second). The balls land two tiles off in a line with the snowman, one
+// off at its corners, as near as the frames show.
+[opheld1,xmas10_snowman_cannon]
+p_stopaction;
+p_transmogrify(xmas10_snowman);
+anim(seq_15098, 0);
+~xmas10_snowsplosion_ball(0, 2);
+~xmas10_snowsplosion_ball(1, 1);
+~xmas10_snowsplosion_ball(2, 0);
+~xmas10_snowsplosion_ball(1, -1);
+~xmas10_snowsplosion_ball(0, -2);
+~xmas10_snowsplosion_ball(-1, -1);
+~xmas10_snowsplosion_ball(-2, 0);
+~xmas10_snowsplosion_ball(-1, 1);
+p_delay(3);
+p_transmogrify(null);
+anim(seq_15105, 0);
+
+[proc,xmas10_snowsplosion_ball](int $x, int $z)
+def_coord $to = movecoord(coord, $x, 0, $z);
+projanim_map(coord, $to, spotanim_1281, 40, 0, 36, 100, 15, 11);
+spotanim_map(spotanim_1282, $to, 0, 100);
+
+// The hat's Dance, "similar to a crab walking sideways" (runescape.wiki, Salty claws hat, 2011).
+[if_button2,wornitems:hat]
+if (inv_getobj(worn, ^hat_slot) ! xmas10_salty_claws_hat | p_finduid(uid) = false) {
+    return;
+}
+if_close;
+p_stopaction;
+anim(seq_329, 0);
