@@ -106,7 +106,7 @@ if ($gender ! gender) {
 }
 setskincolour($skin);
 // Back under the hat, if one is worn.
-~hat_hair;
+~appearance_variants;
 buildappearance(worn);
 if (npc_find(coord, make_over_mage_2676, 5, 0) = false & npc_find(coord, make_over_mage, 5, 0) = false) {
     return;
@@ -143,8 +143,8 @@ switch_int(random(4)) {
 // has no beard (setgender leaves the jaw empty).
 [proc,makeover_mage_swap_gender](int $gender)
 // The style's own hair first: the lists below know only that, not a hat's version of it
-// (hat_hair.rs2). ~hat_hair_base mirrors the kits into the playerdesign3 varcs.
-~hat_hair_base;
+// (appearance_variant.rs2). ~appearance_base_kits mirrors the kits into the playerdesign3 varcs.
+~appearance_base_kits;
 def_idkit $head = %playerdesign3_head;
 def_idkit $torso = %playerdesign3_torso;
 def_idkit $arms = %playerdesign3_arms;
