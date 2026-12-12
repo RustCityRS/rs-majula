@@ -4043,6 +4043,12 @@ impl ActivePlayer {
                     *wear = Wear::Obj(item.obj.g2());
                 }
             } else if let Some(kit) = self.body_kit(slot) {
+                #[cfg(all(since_647, before_742))]
+                let kit = if slot == HAIR_WEARPOS {
+                    hat_hair(kit, worn)
+                } else {
+                    kit
+                };
                 *wear = Wear::Kit(kit);
             }
         }
@@ -5208,5 +5214,76 @@ impl SocialClient for ActivePlayer {
     #[cfg(all(since_647, before_742))]
     fn clan_changed(&mut self, in_clan: bool) {
         crate::clan_founding::clan_changed(self, in_clan);
+    }
+}
+
+/// The wear position the hair kit is shown in.
+#[cfg(all(since_647, before_742))]
+const HAIR_WEARPOS: usize = 8;
+
+/// The hair a hat leaves. Cache 786 gives each hairstyle (a struct of enum_2338 and enum_2341)
+/// two versions for under a hat: param_790, pressed down to the skull, and param_791, trimmed at
+/// the front and back (its base kit is param_788). An item with param_624 asks for the first and
+/// one with param_625 for the second; the 2011 client draws whatever kit the appearance sends, so
+/// the server swaps it. Both kinds worn: the pressed-down one, as no source says otherwise.
+/// First in cache 786's build 502 (2 July 2008); "punk hair no longer sticks through hats"
+/// (patch notes, 14 December 2010).
+#[cfg(all(since_647, before_742))]
+fn hat_hair(kit: u16, worn: Option<&Inventory>) -> u16 {
+    use rs_pack::ParamValue;
+    use std::sync::OnceLock;
+    static UNDER_HATS: OnceLock<FxHashMap<u16, (u16, u16)>> = OnceLock::new();
+    let param = |name: &str| engine().params().get_by_debugname(name).map(|p| p.id);
+    let int_param = |params: Option<&FxHashMap<TypeId, ParamValue>>, id: Option<TypeId>| match id
+        .and_then(|id| params?.get(&id))
+    {
+        Some(ParamValue::Int(v)) => Some(*v),
+        _ => None,
+    };
+    let (Some(low), Some(mid)) = (param("param_624"), param("param_625")) else {
+        return kit;
+    };
+    let (mut flat, mut trim) = (false, false);
+    let objs = engine().objs();
+    for item in worn.into_iter().flat_map(|inv| inv.slots.iter().flatten()) {
+        if let Some(obj) = objs.get_by_id(item.obj) {
+            let params = obj.params.as_deref();
+            flat |= int_param(params, Some(low)) == Some(1);
+            trim |= int_param(params, Some(mid)) == Some(1);
+        }
+    }
+    if !flat && !trim {
+        return kit;
+    }
+    let under_hats = UNDER_HATS.get_or_init(|| {
+        let (base, flat, trim) = (param("param_788"), param("param_790"), param("param_791"));
+        let structs = engine().structs();
+        let mut map = FxHashMap::default();
+        for id in 0..u16::try_from(structs.count()).unwrap_or(u16::MAX) {
+            let Some(st) = structs.get_by_id(TypeId::new(id)) else {
+                continue;
+            };
+            let params = st.params.as_deref();
+            let kits = (
+                int_param(params, base),
+                int_param(params, flat),
+                int_param(params, trim),
+            );
+            if let (Some(b), Some(f), Some(t)) = kits {
+                let (Ok(b), Ok(f), Ok(t)) = (u16::try_from(b), u16::try_from(f), u16::try_from(t))
+                else {
+                    continue;
+                };
+                for k in [b, f, t] {
+                    map.entry(k).or_insert((f, t));
+                }
+            }
+        }
+        map
+    });
+    match under_hats.get(&kit) {
+        Some(&(f, _)) if flat => f,
+        Some(&(_, t)) => t,
+        None => kit,
     }
 }
