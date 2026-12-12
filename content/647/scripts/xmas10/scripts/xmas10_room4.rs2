@@ -73,7 +73,11 @@ if (%varplayerbit_8678 = 0 | %varplayerbit_8679 = 0) {
     mes("You feel like you're forgetting something.");
     return;
 }
-if (~p_choice2("Go to the next room.", 1, "Leave the dungeon.", 2) = 2) {
+def_int $go = ~p_choice2("Go to the next room.", 1, "Leave the dungeon.", 2);
+// The menu goes once a choice is made: left open, it would stay up through the room's start, and
+// the snow angel can't catch a player with a menu open.
+if_close;
+if ($go = 2) {
     ~xmas10_fade_tele(^xmas10_daemonheim);
     return;
 }
@@ -102,7 +106,6 @@ npc_facesquare(region_getcoord(0, 79, 78));
 p_delay(1);
 %xmas10_salty_cutscene_tracker = 2;
 p_delay(2);
-// The door's menu is still up here, and only its own buttons would go on.
 if_addresumebutton(message1:mes1next);
 ~mesbox("You remember the advice of Thorvar Crittersmash...");
 if_addresumebutton(npcchat1:npcchat1next);

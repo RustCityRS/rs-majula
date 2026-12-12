@@ -86,11 +86,21 @@ if (getwindowmode = 1) {
     if_opensub($interface, toplevel_fullscreen:mainoverlay);
 }
 
+// The steering buttons: in resizable mode over the game view only, above the chat box and left
+// of the side panel, where KziFg4C8inU (resizable, 2010) has them at 232-236 s.
+[proc,xmas10_overlay_clipped](interface $interface)
+if (getwindowmode = 1) {
+    if_opensub($interface, toplevel:mainoverlay);
+} else {
+    if_opensub($interface, toplevel_fullscreen:mainoverlay_clipped);
+}
+
 [proc,xmas10_overlay_close]
 if (getwindowmode = 1) {
     if_closesub(toplevel:mainoverlay);
 } else {
     if_closesub(toplevel_fullscreen:mainoverlay);
+    if_closesub(toplevel_fullscreen:mainoverlay_clipped);
 }
 
 // Anyone in the room is watched, also one who logs in there.

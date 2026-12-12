@@ -77,7 +77,7 @@ if ($games = true) {
     if_sethide(xmas10_seal_scoring:layer_5, false);
     return;
 }
-~xmas10_overlay(xmas10_steering);
+~xmas10_overlay_clipped(xmas10_steering);
 
 [proc,xmas10_seal_off]
 p_transmogrify(null);
@@ -85,24 +85,18 @@ p_transmogrify(null);
 minimap_toggle(0);
 ~demon_slayer_cutscene_tabs(false);
 
-// One tile a tick; left and right go diagonally, and a button acts three ticks after it is
-// pressed (kNWXMLSPGRY, 395-425 s). Returns the green portal's corner reached, or null for a
+// One tile a tick; left and right go diagonally (kNWXMLSPGRY, 395-425 s). A button acts on the
+// next tile: the film shows the cursor on the buttons but not the moment of a click. Returns the green portal's corner reached, or null for a
 // blue one, or for ice that ends.
 // %varplayerbit_8681: the button last pressed, 1 straight on, 2 left, 3 right.
 [proc,xmas10_seal_slide](int $fx, int $fz)(coord)
 def_int $now = 1;
-def_int $next1 = 1;
-def_int $next2 = 1;
-def_int $next3 = 1;
 def_coord $to;
 def_coord $portal;
 def_boolean $leads_on;
 %varplayerbit_8681 = 1;
 while (1 = 1) {
-    $now = $next1;
-    $next1 = $next2;
-    $next2 = $next3;
-    $next3 = %varplayerbit_8681;
+    $now = %varplayerbit_8681;
     $to = ~xmas10_seal_step($fx, $fz, $now);
     if ($to = null) {
         return(null);

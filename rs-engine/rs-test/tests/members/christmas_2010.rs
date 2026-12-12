@@ -540,7 +540,16 @@ fn room1() {
         ticks(engine, &mut client, 40);
         assert_eq!(at(engine, &client), ROOM2);
         assert!(open(engine, &client, "xmas10_snowangel_fixedscreen"));
+        assert!(!open(engine, &client, "multi2"), "the door's menu closes");
         assert_eq!(bit(engine, &client, MAIN), 2);
+        // Then she sees whoever stands in her sight.
+        engine.harness_telejump(client.pid, 2816 + 30, 0, 5760 + 46);
+        let mut caught = false;
+        for _ in 0..40 {
+            ticks(engine, &mut client, 1);
+            caught |= at(engine, &client) == ROOM2;
+        }
+        assert!(caught, "not caught after the door");
         assert_eq!(errors(), before);
     });
 }
@@ -672,10 +681,10 @@ fn room3() {
         assert!(lines.iter().any(|t| t.contains("seal")), "{lines:?}");
         // Right of one, then left again before the next.
         let on = [
-            (18, "right"),
-            (19, "straight"),
-            (26, "left"),
-            (27, "straight"),
+            (21, "right"),
+            (22, "straight"),
+            (29, "left"),
+            (30, "straight"),
         ];
         let (end, _) = slide(engine, &on);
         assert_eq!(end, ROOM4);
@@ -973,7 +982,7 @@ fn games() {
         ticks(engine, &mut client, 3);
         assert!(open(engine, &client, "xmas10_seal_scoring"));
         // Straight on ends in a blue portal; steered round them, on the green one for 10.
-        let on = [(41, "right"), (42, "straight")];
+        let on = [(44, "right"), (45, "straight")];
         for (presses, score) in [(&[][..], 0), (&on[..], 10)] {
             engine.harness_telejump(client.pid, 2752 + 14, 0, 5696 + 17);
             ticks(engine, &mut client, 2);
