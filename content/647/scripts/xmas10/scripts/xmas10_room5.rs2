@@ -46,6 +46,9 @@ if (~xmas10_in_room5 = false) {
     clearsofttimer(xmas10_room5_watch);
     %xmas10_salty_pos = 15;
     ~xmas10_overlay_close;
+    // Out of the room however you left it, on two feet again: catching Salty out on the ice sends
+    // you to Daemonheim still skating otherwise.
+    ~update_bas;
     return;
 }
 def_int $clock = calc(map_clock % 30);

@@ -862,6 +862,12 @@ fn room5() {
         assert_eq!(total(engine, &client, "xmas10_bucket"), 0);
         assert_eq!(total(engine, &client, "xmas10_bucket_crab"), 1);
         assert_eq!(at(engine, &client), DAEMONHEIM);
+        ticks(engine, &mut client, 2);
+        assert_eq!(
+            stance(engine, &client),
+            Some(1426),
+            "skating after the room"
+        );
         assert_eq!(errors(), before);
     });
 }
