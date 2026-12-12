@@ -58988,6 +58988,8 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A wooden helmet.
 wearpos=hat
+// Hides hair: derived. Same worn and chathead models as Splitbark helm (e) and (charged), which build 712 has hiding hair; 3385 lost model 215 only in November 2011.
+wearpos2=head
 param=param_0,equip_wood
 param=absorbmelee,3
 param=absorbmagic,1
@@ -65810,6 +65812,8 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=This helmet is worn by berserkers.
 wearpos=hat
+// Hides hair: the same player's July 2011 wiki pictures (21 July 2011) show his goatee under it; the helm draws the stock short-hair model 215.
+wearpos2=head
 param=param_0,equip_helmet
 param=absorbmelee,1
 param=absorbranged,3
@@ -65850,6 +65854,8 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=This helmet is worn by warriors.
 wearpos=hat
+// Hides hair: the same player's July 2011 wiki pictures (21 July 2011) show his goatee under it; the helm draws the stock short-hair model 215.
+wearpos2=head
 param=param_0,equip_helmet
 param=absorbmelee,1
 param=absorbranged,3
@@ -191123,6 +191129,9 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Protects your head and looks impressive too.
 wearpos=hat
+// Hides hair and beard: derived. The worn helm reaches below every beard kit, as on the proven full helms (21 July 2011 wiki pictures); build 712 and OSRS agree.
+wearpos2=head
+wearpos3=jaw
 param=absorbmelee,2
 param=absorbranged,4
 
@@ -211800,6 +211809,9 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A full-face helmet.
 wearpos=hat
+// Hides hair and beard: the same player's July 2011 wiki pictures (21 July 2011) show his goatee under the warrior and berserker helms and none under the rune and adamant full helm (charged); the shared full-helm model 218.
+wearpos2=head
+wearpos3=jaw
 param=param_0,equip_helmet
 
 // 12659
@@ -211830,6 +211842,9 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A full-face helmet.
 wearpos=hat
+// Hides hair and beard: the same player's July 2011 wiki pictures (21 July 2011) show his goatee under the warrior and berserker helms and none under the rune and adamant full helm (charged); the shared full-helm model 218.
+wearpos2=head
+wearpos3=jaw
 param=param_0,equip_helmet
 
 // 12660
@@ -211979,6 +211994,9 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A full-face helmet.
 wearpos=hat
+// Hides hair and beard: the same player's July 2011 wiki pictures (21 July 2011) show his goatee under the warrior and berserker helms and none under the rune and adamant full helm (charged); the shared full-helm model 218.
+wearpos2=head
+wearpos3=jaw
 param=param_0,equip_helmet
 
 // 12665
@@ -212009,6 +212027,9 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A full-face helmet.
 wearpos=hat
+// Hides hair and beard: the same player's July 2011 wiki pictures (21 July 2011) show his goatee under the warrior and berserker helms and none under the rune and adamant full helm (charged); the shared full-helm model 218.
+wearpos2=head
+wearpos3=jaw
 param=param_0,equip_helmet
 
 // 12666
@@ -212304,6 +212325,8 @@ cursor1=3,cursor_take
 tradeable=no
 desc=This helmet is worn by berserkers.
 wearpos=hat
+// Hides hair: the same player's July 2011 wiki pictures (21 July 2011) show his goatee under it; the helm draws the stock short-hair model 215.
+wearpos2=head
 param=param_0,equip_helmet
 
 // 12675
@@ -212346,6 +212369,8 @@ cursor1=3,cursor_take
 tradeable=no
 desc=This helmet is worn by berserkers.
 wearpos=hat
+// Hides hair: the same player's July 2011 wiki pictures (21 July 2011) show his goatee under it; the helm draws the stock short-hair model 215.
+wearpos2=head
 param=param_0,equip_helmet
 
 // 12676
@@ -212373,6 +212398,8 @@ cursor1=3,cursor_take
 tradeable=no
 desc=This helmet is worn by warriors.
 wearpos=hat
+// Hides hair: the same player's July 2011 wiki pictures (21 July 2011) show his goatee under it; the helm draws the stock short-hair model 215.
+wearpos2=head
 param=param_0,equip_helmet
 
 // 12677
@@ -212415,6 +212442,8 @@ cursor1=3,cursor_take
 tradeable=no
 desc=This helmet is worn by warriors.
 wearpos=hat
+// Hides hair: the same player's July 2011 wiki pictures (21 July 2011) show his goatee under it; the helm draws the stock short-hair model 215.
+wearpos2=head
 param=param_0,equip_helmet
 
 // 12678
@@ -218827,11 +218856,17 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A coif made of black dragonhide.
 wearpos=hat
+// Hides hair: wiki 'Green d'hide coif player' (9 April 2011), the same coif model, shows a full beard.
+wearpos2=head
 param=absorbmagic,3
 param=absorbranged,1
 
 // 12958
 [hvh_black_dhide_coif_80]
+// Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), same id; its model was reworked in March 2012, its slot not.
+wearpos=hat
+// Hides hair: wiki 'Green d'hide coif player' (9 April 2011), the same coif model, shows a full beard.
+wearpos2=head
 cost=5500
 model=model_33171
 2dxof=3
@@ -218859,6 +218894,10 @@ param=absorbranged,1
 
 // 12959
 [hvh_black_dhide_coif_60]
+// Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), same id; its model was reworked in March 2012, its slot not.
+wearpos=hat
+// Hides hair: wiki 'Green d'hide coif player' (9 April 2011), the same coif model, shows a full beard.
+wearpos2=head
 cost=5500
 model=model_33171
 2dxof=3
@@ -218886,6 +218925,10 @@ param=absorbranged,1
 
 // 12960
 [hvh_black_dhide_coif_40]
+// Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), same id; its model was reworked in March 2012, its slot not.
+wearpos=hat
+// Hides hair: wiki 'Green d'hide coif player' (9 April 2011), the same coif model, shows a full beard.
+wearpos2=head
 cost=5500
 model=model_33171
 2dxof=3
@@ -218913,6 +218956,10 @@ param=absorbranged,1
 
 // 12961
 [hvh_black_dhide_coif_20]
+// Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), same id; its model was reworked in March 2012, its slot not.
+wearpos=hat
+// Hides hair: wiki 'Green d'hide coif player' (9 April 2011), the same coif model, shows a full beard.
+wearpos2=head
 cost=5500
 model=model_33171
 2dxof=3
@@ -218968,6 +219015,8 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A worn-out coif made of black dragonhide.
 wearpos=hat
+// Hides hair: wiki 'Green d'hide coif player' (9 April 2011), the same coif model, shows a full beard.
+wearpos2=head
 param=absorbmagic,3
 param=absorbranged,1
 
@@ -229970,6 +230019,7 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Comes with goggles, for extra safety while Runecrafting.
 wearpos=hat
+// Hides nothing: wiki picture of 13 September 2010 shows the player's own long hair under the goggles hat.
 
 // 13622
 [rcguild_robebottom_green]
@@ -233788,6 +233838,8 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=This item degrades in combat, and will turn to dust.
 wearpos=hat
+// Hides hair: wiki 'Zuriel's hood chathead' (31 December 2011, before the 6 March 2012 rework) shows the beard in the hood; build 712 agrees.
+wearpos2=head
 param=param_0,equip_helmet
 param=absorbmelee,6
 param=absorbmagic,3
@@ -233823,6 +233875,8 @@ cursor1=3,cursor_take
 tradeable=no
 desc=This item degrades in combat, and will turn to dust.
 wearpos=hat
+// Hides hair: wiki 'Zuriel's hood chathead' (31 December 2011, before the 6 March 2012 rework) shows the beard in the hood; build 712 agrees.
+wearpos2=head
 
 // 13867
 [pvpw_staff]
@@ -235337,6 +235391,8 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=This item degrades while worn, and will turn to dust.
 wearpos=hat
+// Hides hair: wiki 'Zuriel's hood chathead' (31 December 2011, before the 6 March 2012 rework) shows the beard in the hood; build 712 agrees.
+wearpos2=head
 param=param_0,equip_helmet
 param=absorbmelee,6
 param=absorbmagic,3
@@ -235372,6 +235428,8 @@ cursor1=3,cursor_take
 tradeable=no
 desc=This item degrades while worn, and will turn to dust.
 wearpos=hat
+// Hides hair: wiki 'Zuriel's hood chathead' (31 December 2011, before the 6 March 2012 rework) shows the beard in the hood; build 712 agrees.
+wearpos2=head
 param=param_0,equip_helmet
 
 // 13941
@@ -243457,6 +243515,9 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=A full face helmet, and elite.
 wearpos=hat
+// Hides hair and beard: derived. The worn helm reaches below every beard kit, as on the proven full helms (21 July 2011 wiki pictures); build 712 and OSRS agree.
+wearpos2=head
+wearpos3=jaw
 param=param_0,equip_helmet
 param=absorbmelee,1
 param=absorbranged,3
@@ -247636,6 +247697,11 @@ tradeable=no
 
 // 14731
 [dummy_elite_black_full_helm]
+// Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), same id; its model was reworked in March 2012, its slot not.
+wearpos=hat
+// Hides hair and beard: derived. The worn helm reaches below every beard kit, as on the proven full helms (21 July 2011 wiki pictures); build 712 and OSRS agree.
+wearpos2=head
+wearpos3=jaw
 cost=35200
 iop2=Wear
 members=yes
@@ -328173,6 +328239,9 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Dragon full helm with an ornate decoration.
 wearpos=hat
+// Hides hair and beard: derived. The worn helm reaches below every beard kit, as on the proven full helms (21 July 2011 wiki pictures); build 712 and OSRS agree.
+wearpos2=head
+wearpos3=jaw
 param=absorbmelee,2
 param=absorbranged,4
 
@@ -328306,6 +328375,9 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Dragon full helm with a spiky decoration.
 wearpos=hat
+// Hides hair and beard: derived. The worn helm reaches below every beard kit, as on the proven full helms (21 July 2011 wiki pictures); build 712 and OSRS agree.
+wearpos2=head
+wearpos3=jaw
 param=absorbmelee,2
 param=absorbranged,4
 
@@ -335495,6 +335567,9 @@ quest=vkq3_lie_in_ruins
 tradeable=no
 desc=This armour has been modified to track your movements.
 wearpos=hat
+// Hides hair and beard: the same player's July 2011 wiki pictures (21 July 2011) show his goatee under the warrior and berserker helms and none under the rune and adamant full helm (charged); the shared full-helm model 218.
+wearpos2=head
+wearpos3=jaw
 param=param_0,equip_helmet
 
 // 19784
