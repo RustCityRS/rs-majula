@@ -32,7 +32,7 @@ return(inzone(0_43_89_10_0, 0_43_89_63_63, coord));
 if (~xmas10_in_seals = false) {
     return;
 }
-~xmas10_overlay(xmas10_seal_scoring);
+~xmas10_overlay_clipped(xmas10_seal_scoring);
 if_sethide(xmas10_seal_scoring:layer_5, true);
 ~xmas10_seal_score_show;
 softtimer(xmas10_seal_scoring_watch, 1);

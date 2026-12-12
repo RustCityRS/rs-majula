@@ -202,7 +202,11 @@ if (%varplayerbit_8676 = 0) {
     return;
 }
 // The menu: kNWXMLSPGRY, 231 s.
-if (~p_choice2("Go to the next room.", 1, "Leave the dungeon.", 2) = 2) {
+def_int $go = ~p_choice2("Go to the next room.", 1, "Leave the dungeon.", 2);
+// The menu goes once a choice is made: left open, it would stay up through the room's start, and
+// the snow angel can't catch a player with a menu open.
+if_close;
+if ($go = 2) {
     ~xmas10_fade_tele(^xmas10_daemonheim);
     return;
 }
