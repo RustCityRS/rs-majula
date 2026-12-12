@@ -232,9 +232,13 @@ if ($maxhit ! null) {
     // damage npc
     // mes("Duration: <tostring($duration)>, Duration (ticks): <tostring(calc($duration / 30))>");
     npc_queue(2, ~combat_hit($damage, ^hitmark_magic, $maxhit), calc($duration / 30 + 1)); // delayed an extra tick in osrs
-    // npcs didnt have a flinch anim until sept 20 2006. https://youtu.be/UFgMqvI4to8
-    // https://oldschool.runescape.wiki/w/Update:Slug_Menace
-    // npc_anim(npc_param(defend_anim), $duration); // delay npc this tick
+    // 2011's: recording 4UQRBvZyN1Q (24 Jun 2010, scorpion, wind bolt): the scorpion's claws rise from
+    // about half a second after the hitsplat, so npcs flinch on a landed spell. The delay (the
+    // projectile's flight, with the impact graphic) is the commented line's, not measured.
+    // https://oldschool.runescape.wiki/w/Update:Slug_Menace is the 2006 flinch update.
+    if (npc_param(defend_anim) ! null) {
+        npc_anim(npc_param(defend_anim), $duration);
+    }
     // npc sound
     if (npc_param(defend_sound) ! null) {
         sound_synth(npc_param(defend_sound), 1, $duration); // delay 1 client tick for the hit queue
