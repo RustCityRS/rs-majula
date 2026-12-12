@@ -18,6 +18,7 @@ use rs_test::runner;
 use rs_test::server;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_ver::TypeId;
+use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 
 // This suite runs in both test binaries: `crate::MEMBERS` says whether its worlds are
 // members' worlds. tests/free/main.rs runs it on a free-to-play world, as World 1 runs
@@ -596,12 +597,33 @@ fn room2() {
         let mut client = login(engine, "xmasf", (2816 + 30, 5760 + 46), 1);
         let mut caught = false;
         let mut lines = Vec::new();
+        let mut spots = Vec::new();
+        set_recording(true);
+        forget_calls();
         for _ in 0..40 {
             let p = ticks(engine, &mut client, 1);
             lines.extend(said(&p));
+            spots.extend(calls_for("spotanim_pl"));
+            forget_calls();
             caught |= at(engine, &client) == ROOM2;
         }
+        set_recording(false);
         assert!(caught, "stood in her sight for 40 ticks: {lines:?}");
+        // Sent back by the standard teleport: kNWXMLSPGRY, 326.9-327.6 s.
+        for name in ["teleport_modern", "teleport_land_modern"] {
+            let id = engine
+                .cache
+                .spotanims
+                .get_by_debugname(name)
+                .unwrap()
+                .id
+                .int();
+            let named = |s: &String| {
+                s.split(|c: char| !c.is_alphanumeric() && c != '_')
+                    .any(|part| part == id.to_string() || part == name)
+            };
+            assert!(spots.iter().any(named), "{name}: {spots:?}");
+        }
 
         let (nid, _) = npc_at(engine, "xmas10_snow_angel").unwrap();
         let mut reached = false;
