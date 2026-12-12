@@ -222325,6 +222325,33 @@ cursor1=1,cursor_talkto
 
 // 9624
 [reese_9624]
+// The Blood Pact (quest_bloodpact). No source found for its stats: life points 20 (the summary's
+// hitpoints=20 read as life points, a tenth of a level-2 fighter's), held where it is added.
+hitpoints=20
+wanderrange=0
+// He walks out to the doorway (local 26,23) and fights a player at 26,24, three tiles from his
+// place at 25,21, without being hit first (K, https://www.youtube.com/watch?v=6DmJ0a_hqDk,
+// 2011-03-18, @227.8-229.5; M, https://www.youtube.com/watch?v=LZPtFiPXWLk, 2011-07-02, @286-287).
+// One who runs on north he lets go, walking back to his place (G,
+// https://www.youtube.com/watch?v=mnW-_66CABo, 2011-05-20, @338.4-340), and he comes out again on
+// the return, before he is hit (@369-370). Wiki infobox 2011-05-21: "aggressive = Yes". A target
+// may stand maxrange + 1 from his place, so 2 is the one value that does both. The tomb's wall
+// stands between his place and 26,24, so the hunt is the one without the line-of-sight check.
+maxrange=2
+huntmode=aggressive_melee_extra
+huntrange=3
+attackrange=1
+param=damagetype,^slash_style
+// Wiki infobox 2011-05-21 (Reese oldid 549728): max hit 31, attack speed 7, examine as below.
+// Levels stay at 1: (10 * (103 + 64) + 320) / 64 = 31.
+param=strengthbonus,103
+param=attackrate,7
+// His swing: K (6DmJ0a_hqDk, 2011-03-18) @233.8-239.5, sword down, arm out and raised, bent
+// forward. The stab and spike (386, 400) never raise the arm, 395 never bends, 391 starts with the
+// sword upright. No block: K @235.0-235.75, M (LZPtFiPXWLk, 2011-07-02) @300.0-303.25.
+param=attack_anim,human_sword_slash
+param=defend_anim,null
+desc=It looks like he's scarred his face deliberately.
 bas=bas_1381
 size=1
 ambient=25
@@ -222354,6 +222381,28 @@ cursor1=1,cursor_talkto
 
 // 9626
 [caitlin]
+// The Blood Pact (quest_bloodpact). No source found for its stats: life points 20 (the summary's
+// hitpoints=20 read as life points, a tenth of a level-2 fighter's), held where it is added.
+// Casts Wind Strike (quest_bloodpact: Xenia, "the second cultist was using magic").
+hitpoints=20
+wanderrange=0
+maxrange=5
+attackrange=5
+magic=1
+// Her cast: F (trnXcXDKn6Y, 2011-03-08) @312.95-314.1, staff low, both arms up, a hop with the
+// staff straight out, a lunge. Its neighbours 14220, 14222 and 14223 and human_caststrike hold the
+// staff otherwise. No block: hits leave her unmoved (P, boTundvanB4, 2011-03-09, @542.0-542.4; F
+// @312.5-312.9 and 314.2-315.1).
+param=magicattack_anim,seq_14221
+param=defend_anim,null
+// Wiki infobox 2011-04-17 (Caitlin oldid 524288): "aggressive = Yes"; she "attacks the player
+// from across a small chasm". The range is derived: G (mnW-_66CABo) @195.5 has her first spell
+// land with the player at local x28-30 (TYLER list: one recording).
+huntmode=aggressive_ranged
+huntrange=5
+// Wiki infobox 2011-04-17 (Caitlin oldid 524288): examine as below; max hit 3 is forced where
+// she casts (bloodpact_cultists.rs2).
+desc=A cruel-looking wizard.
 bas=bas_28
 size=1
 ambient=25
@@ -222398,6 +222447,39 @@ cursor1=1,cursor_talkto
 
 // 9628
 [kayle]
+// The Blood Pact (quest_bloodpact). No source found for its stats: life points 20 (the summary's
+// hitpoints=20 read as life points, a tenth of a level-2 fighter's), held where it is added.
+hitpoints=20
+wanderrange=0
+// Wiki infobox 2011-04-17 (Kayle oldid 539455): "aggressive = Yes", and he attacks when the player
+// "enters the next chamber". Cache 786 (l60_86): that chamber is his own hall, its south wall on
+// local z26 with the doorway at 37,26 and its first row z27. He stands at 37,39, so a range of 12
+// is exactly z27, held there by his tile (maxrange 0, no move). Crossed with the recordings: G
+// (mnW-_66CABo, 2011-05-20) @141.5 he raises his arms with the player drawn in the doorway; P
+// (boTundvanB4, 2011-03-09) @505.8 and K (6DmJ0a_hqDk, 2011-03-18) about @90 the same, running.
+// quest_bloodpact.rs2 holds the hunt off until Xenia is wounded.
+maxrange=0
+attackrange=12
+huntrange=12
+huntmode=aggressive_ranged
+moverestrict=nomove
+// K (https://www.youtube.com/watch?v=6DmJ0a_hqDk, 2011-03-18): his hits on the player land
+// 2.41 s apart on average over 8 gaps (2.3-2.5 s), so 4 ticks of 0.6 s
+// (~/src/rs-majula-refs/visual-id/results/kayle/).
+param=attackrate,4
+param=damagetype,^ranged_style
+// His throw is in his own seq block (14863-14867, 14863 his ready); 789, the same throw, can't be
+// told from it in footage. His stone is spotanim 2834 (model 61031, seq 14863; his sling is model
+// 61032): bloodpact_cultists.rs2. Nothing plays at the launch or on the hit.
+param=attack_anim,seq_14867
+param=proj_travel,spotanim_2834
+// No block: he stands still under hits (P, boTundvanB4, 2011-03-09, @509.4-510.0; G, mnW-_66CABo,
+// 2011-05-20, @150.7 and 153.0). His fall is in bloodpact_cultists.rs2.
+param=defend_anim,null
+// Wiki infobox 2011-04-17 (Kayle oldid 539455): max hit 10, examine as below. Levels have no
+// source and stay at 1, so the bonus gives the max hit: (10 * (-32 + 64) + 320) / 64 = 10.
+param=rangebonus,-32
+desc=He holds his sling a little nervously.
 bas=bas_1899
 size=1
 vislevel=0

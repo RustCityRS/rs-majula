@@ -1,0 +1,82 @@
+// The Blood Pact's journal, View on the quest list's row 170 (quest_list.rs2).
+// Void's, unconfirmed: every line below (BloodPact.kt, questJournalOpen), set in the 2011 journal
+// style of wolf_journal.rs2 (struck past entries, blue text, names in red). No 2011 frame of this
+// journal was found in the recordings (A to Q) or on the wiki mirror.
+[label,questlist_bloodpact]
+def_int $stage = %lumbcat_quest;
+def_string $text;
+if ($stage = ^bloodpact_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Xenia @dbl@in the @red@Lumbridge @dbl@cemetery.";
+    ~quest_journal("The Blood Pact", $text);
+    return;
+}
+def_string $start = "@str@Xenia, an old adventurer, said she had seen some Zamorakian cultists entering the catacombs beneath Lumbridge Church. She asked me to go with her into the catacombs to deal with them.";
+if ($stage = ^bloodpact_started) {
+    $text = "@red@Xenia@dbl@, an old adventurer, said she had seen some Zamorakian cultists entering the catacombs beneath Lumbridge Church. She asked me to go with her into the @red@catacombs @dbl@to deal with them.";
+    ~quest_journal("The Blood Pact", $text);
+    return;
+}
+$text = "<$start>|@str@Inside the catacombs, Xenia and I overheard the cultists talking about a blood pact.";
+if ($stage = ^bloodpact_cutscene_seen) {
+    $text = "<$text>||@dbl@I should accompany @red@Xenia @dbl@to fight the @red@first cultist@dbl@.";
+    ~quest_journal("The Blood Pact", $text);
+    return;
+}
+$text = "<$text>|@str@The first cultist shot Xenia, wounding her badly. She will not be able to fight.";
+if ($stage < ^bloodpact_kayle_defeated) {
+    $text = "<$text>||@dbl@I need to defeat the @red@first cultist@dbl@.";
+    ~quest_journal("The Blood Pact", $text);
+    return;
+}
+$text = "<$text>|@str@I defeated the first cultist.";
+if ($stage = ^bloodpact_kayle_defeated) {
+    $text = "<$text>||@dbl@I should either @red@kill @dbl@or @red@spare @dbl@the @red@first cultist@dbl@.";
+    ~quest_journal("The Blood Pact", $text);
+    return;
+}
+if (%lumbcat_killed_ranger = 1) {
+    $text = "<$text>|@str@I killed the first cultist.";
+} else {
+    $text = "<$text>|@str@I spared the first cultist.";
+}
+if ($stage < ^bloodpact_caitlin_defeated) {
+    $text = "<$text>||@dbl@I need to defeat the @red@second cultist@dbl@.";
+    ~quest_journal("The Blood Pact", $text);
+    return;
+}
+$text = "<$text>|@str@I defeated the second cultist.";
+if ($stage < ^bloodpact_caitlin_done) {
+    $text = "<$text>||@dbl@I should either @red@kill @dbl@or @red@spare @dbl@the @red@second cultist@dbl@.";
+    ~quest_journal("The Blood Pact", $text);
+    return;
+}
+if (%lumbcat_killed_mage = 1) {
+    $text = "<$text>|@str@I killed the second cultist.";
+} else {
+    $text = "<$text>|@str@I spared the second cultist.";
+}
+if ($stage < ^bloodpact_reese_defeated) {
+    $text = "<$text>||@dbl@I need to defeat the @red@third cultist@dbl@.";
+    ~quest_journal("The Blood Pact", $text);
+    return;
+}
+$text = "<$text>|@str@I defeated the third cultist.";
+if ($stage = ^bloodpact_reese_defeated) {
+    $text = "<$text>||@dbl@I should either @red@kill @dbl@or @red@spare @dbl@the @red@third cultist@dbl@.";
+    ~quest_journal("The Blood Pact", $text);
+    return;
+}
+$text = "<$text>|@str@The death of the third cultist completed the ritual. A tomb in the catacombs collapsed, revealing a staircase.";
+if ($stage < ^bloodpact_untied) {
+    $text = "<$text>||@dbl@I should untie the @red@prisoner @dbl@and escape.";
+    ~quest_journal("The Blood Pact", $text);
+    return;
+}
+$text = "<$text>|@str@I untied the prisoner and escaped from the catacombs.";
+if ($stage < ^bloodpact_complete) {
+    $text = "<$text>||@dbl@I should speak to @red@Xenia@dbl@.";
+    ~quest_journal("The Blood Pact", $text);
+    return;
+}
+$text = "<$text>|@str@Xenia thanked me for my help.||@red@QUEST COMPLETE!";
+~quest_journal("The Blood Pact", $text);

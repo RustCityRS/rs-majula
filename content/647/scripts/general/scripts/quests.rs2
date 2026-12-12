@@ -294,6 +294,9 @@ if (%mm_main >= ^mm_complete) {
 if (%wolf_quest = ^wolf_complete) {
     $questpoints = add($questpoints, ^wolf_questpoints);
 }
+if (%lumbcat_quest = ^bloodpact_complete) {
+    $questpoints = add($questpoints, ^bloodpact_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
