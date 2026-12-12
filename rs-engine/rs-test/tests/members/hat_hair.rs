@@ -1,4 +1,4 @@
-//! The hair under a hat (player/scripts/hat_hair.rs2): cache 786's hairstyles each have a
+//! The hair under a hat (player/scripts/appearance_variant.rs2): cache 786's hairstyles each have a
 //! pressed-down version (param_790) for hats with param_624 and a trimmed one (param_791) for
 //! hats with param_625, and the server sends it in the appearance's hair slot (the client draws
 //! whatever kit it is sent).

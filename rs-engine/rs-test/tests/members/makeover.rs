@@ -578,7 +578,7 @@ fn the_gender_change_keeps_the_head_and_moves_each_kit_to_the_other_list() {
 }
 
 /// A man with Wild spikes under a partyhat, whose saved hair is the hat's version (kit 181,
-/// hat_hair.rs2), turned into a woman: her hair is the style at the same place, Close-cropped
+/// appearance_variant.rs2), turned into a woman: her hair is the style at the same place, Close-cropped
 /// (kit 52), and under the partyhat its pressed-down version (kit 205).
 #[test]
 fn the_mage_keeps_the_style_under_a_hat() {
