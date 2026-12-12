@@ -167,9 +167,19 @@ if ($red = false | inzone(0_44_90_16_32, 0_44_90_47_34, coord) = true) {
 if (lineofsight(coord, npc_coord) = false) {
     return;
 }
-if (p_finduid(uid) = false) {
+if (p_finduid(uid) = false | getqueue(xmas10_angel_sendback) > 0) {
     return;
 }
 p_clearpendingaction;
+queue(xmas10_angel_sendback, 0, 0);
+
+// Sent back as a teleport: the standard teleport's ribbons where she saw you, then at the start, with the
+// standard teleport's timing (kNWXMLSPGRY, 326.9-327.6 s: the ribbons round a player still on all fours, so
+// no teleport arm movement).
+[queue,xmas10_angel_sendback]
+spotanim_pl(teleport_modern, 0, 0);
+p_delay(1);
+p_delay(0);
 p_telejump(^xmas10_room2);
-spotanim_pl(spotanim_2951, 0, 0);
+p_delay(0);
+spotanim_pl(teleport_land_modern, 0, 0);
