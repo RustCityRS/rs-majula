@@ -234,3 +234,27 @@ fn wearing_the_elemental_shield_plays_its_shimmer() {
         assert!(worn_shield, "the shield is worn");
     });
 }
+
+/// What a worn item hides of the body under it (`wearpos2`/`wearpos3`), server-side
+/// data the 2011 cache doesn't carry. The values come from the first dated cache that has
+/// them, RuneScape build 712 (14 April 2012, openrs2 cache 299), on items whose models match
+/// cache 786; wizards_robe's is derived from cache 786 (its worn model includes the stock arms).
+#[cfg(since_647)]
+#[test]
+fn worn_items_hide_the_body_under_them() {
+    use rs_pack::types::WearPos;
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let hides = |name: &str| {
+            let obj = engine.cache.objs.get_by_id(id(engine, name)).unwrap();
+            (obj.wearpos2, obj.wearpos3)
+        };
+        assert_eq!(hides("khazard_helmet"), (Some(WearPos::Head), None));
+        assert_eq!(hides("gasmask"), (Some(WearPos::Head), Some(WearPos::Jaw)));
+        assert_eq!(hides("plague_jacket"), (Some(WearPos::Arms), Some(WearPos::Hands)));
+        assert_eq!(hides("white_claws"), (Some(WearPos::LeftHand), None));
+        assert_eq!(hides("wizards_robe"), (Some(WearPos::Arms), None));
+        // Hats that leave the hair showing, in build 712 as in the 2013 wiki picture.
+        assert_eq!(hides("xmas10_salty_claws_hat"), (None, None));
+        assert_eq!(hides("santa_hat"), (None, None));
+    });
+}
