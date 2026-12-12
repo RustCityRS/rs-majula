@@ -117,7 +117,7 @@ while ($ask ! 3) {
         $ask = ~p_choice2("How do I get to the Heimland Games?", 2, "That's all for now, thank you.", 3);
     } else {
         ~chatplayer("<p,quiz>How do I get to the Heimland Games?");
-        ~chatnpc("<p,neutral>Prepare for adventure, and take a step through this cupboard.");
+        ~chatnpc("<p,neutral>Prepare for adventure, and take a step through the cupboard.");
         $ask = ~p_choice2("What are the Heimland Games?", 1, "That's all for now, thank you.", 3);
     }
 }
