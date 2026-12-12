@@ -576,3 +576,36 @@ fn the_gender_change_keeps_the_head_and_moves_each_kit_to_the_other_list() {
         );
     });
 }
+
+/// A man with Wild spikes under a partyhat, whose saved hair is the hat's version (kit 181,
+/// hat_hair.rs2), turned into a woman: her hair is the style at the same place, Close-cropped
+/// (kit 52), and under the partyhat its pressed-down version (kit 205).
+#[test]
+fn the_mage_keeps_the_style_under_a_hat() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(
+            engine,
+            "make_over_mage_2676",
+            "magehat",
+            &[("coins", 3000)],
+            false,
+            3,
+        );
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let hat = obj(engine, "red_partyhat");
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.invs.get_mut(&worn).unwrap().set(0, hat, 1);
+        player.body[0] = 181;
+        talk_to_mage(engine, &mut client, nid);
+        click(&mut client, "makeover_mage:choosefemale");
+        tick(engine, &mut client);
+        click(&mut client, "makeover_mage:confirm");
+        talk::converse(engine, &mut client, &[], 40);
+        let player = engine.harness_player(client.pid).unwrap();
+        assert_eq!(player.gender, 1, "now a woman");
+        assert_eq!(
+            player.body[0], 205,
+            "Close-cropped, pressed down under the partyhat"
+        );
+    });
+}
