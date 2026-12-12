@@ -9,6 +9,9 @@
 //! From rev 530: the test commands are declared by the content's
 //! `engine.rs2`, and the harness is built on the 530, 647 and 742 login paths.
 
+#[cfg(before_530)]
+use rs_engine as _;
+
 #[cfg(since_530)]
 pub mod life;
 #[cfg(since_530)]

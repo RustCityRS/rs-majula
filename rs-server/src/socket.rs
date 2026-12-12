@@ -323,6 +323,24 @@ async fn process_login(mut client: Socket, kind: HandshakeType) -> anyhow::Resul
     if matches!(kind, HandshakeType::LobbyLogin)
         != matches!(client.server_io.content, Js5Service::Lobby(_))
     {
+        // A lobby login on a world's browser socket: the client picked its lobby by address and
+        // port, which the browser can't tell from the world's in live mode, so the lobby takes it.
+        if matches!(kind, HandshakeType::LobbyLogin)
+            && let Some(lobby) = crate::http::LOBBY_HTTP.get()
+            && let Some(head) = client.request_head.take()
+        {
+            match client.into_websocket() {
+                Ok((ws, rest)) => {
+                    let mut sent = vec![HandshakeType::LobbyLogin as u8];
+                    sent.extend(rest);
+                    // the lobby wants the key exchange (answered `[0]` from 647) before a login
+                    let exchange = [HandshakeType::InitGameConnection as u8];
+                    return crate::http::relay_to_lobby(ws, &exchange, &[0], sent, &head, lobby)
+                        .await;
+                }
+                Err(socket) => client = *socket,
+            }
+        }
         client.write(&[LoginResponse::BadSession as u8]).await?;
         return Ok(());
     }
