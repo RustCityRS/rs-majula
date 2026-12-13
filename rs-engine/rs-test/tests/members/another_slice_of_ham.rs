@@ -104,8 +104,12 @@ fn login(engine: &mut Engine, name: &str, stage: i32, at_: (u16, u8, u16)) -> Ha
     set_varp(engine, &client, "itexamlevel", 9);
     set_varp(engine, &client, "giantdwarf_main", 50);
     set_varp(engine, &client, "dttd_base", 13);
-    engine.harness_add_xp(client.pid, ATTACK, 100_000);
-    engine.harness_add_xp(client.pid, PRAYER, 100_000);
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    for skill in [ATTACK, PRAYER] {
+        player.stats.levels[skill] = 40;
+        player.stats.base_levels[skill] = 40;
+        player.stats.xp[skill] = 380_000;
+    }
     engine.harness_telejump(client.pid, at_.0, at_.1, at_.2);
     settle(engine, &mut client, 3);
     client
