@@ -18,6 +18,7 @@ use rs_ver::TypeId;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
+const BACKPACK: i32 = 149 << 16;
 
 const STARTED: i32 = 10;
 const ARRAV_MET: i32 = 20;
