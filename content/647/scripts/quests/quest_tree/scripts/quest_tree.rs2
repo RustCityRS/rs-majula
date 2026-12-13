@@ -88,8 +88,8 @@ if(npc_find(coord, khazard_commander, 5, 0) = true) {
 
 [oploc1,chestopen_khazard]
 if(%treequest < ^tree_ballista_fired | %treequest > ^tree_retrieved_orb | inv_total(inv, orb_of_protection) > 0 | inv_total(bank, orb_of_protection) > 0) {
-    mes("You search the chest, but find nothing.");
-    return;
+    // Tree Gnome Village and Fight Arena share this loc in 647, so the Arena armour search is chained from here
+    @arena_khazard_chest;
 }
 if(%treequest = ^tree_ballista_fired) {
     %treequest = ^tree_retrieved_orb;
