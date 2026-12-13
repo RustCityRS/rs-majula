@@ -14,7 +14,13 @@ switch_int(%arenaquest) {
         ~chatnpc("<p,angry>I don't know you stranger. Get off our land.");
 }
 
-[opnpc1,arena_guard3] 
+[opnpc1,arena_guard3]
+@arena_guard3_talk;
+
+[opnpc1,arena_guard_attackable]
+@arena_guard3_talk;
+
+[label,arena_guard3_talk]
 switch_int(%arenaquest) {
     case ^arena_freed_servils, ^arena_complete, ^arena_complete_defeated_genkhazard :
         ~chatplayer("<p,happy>Hi.");

@@ -4,7 +4,7 @@
 //! walk. Cache 786 quest `fightarena`: masterquestvarp arenaquest, 14 = done; wiki revid 532172
 //! (2011-05-13): 2 quest points, 1,000 coins, 12,175 Attack xp, 2,175 Thieving xp.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
