@@ -58,7 +58,7 @@ fn kittens(engine: &mut rs_engine::Engine, name: &str, stage: i32, crate_xz: (u1
         .collect();
     let pl = engine.harness_player(client.pid).unwrap();
     eprintln!("DIAG {name} said={said:?} pos={:?}", pl.pathing.coord);
-    let o = ty(engine, "obj", "gertrudekittens");
+    let o = ty(engine, "obj", "kittenobject");
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     engine
         .harness_player(client.pid)
