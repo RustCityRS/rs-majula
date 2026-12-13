@@ -94,7 +94,7 @@ fn priest_starts_the_quest_and_hands_over_the_tools() {
             600,
         );
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
-        assert!(talk.said("It is the roost of the legendary firebird, the phoenix!"));
+        assert!(talk.said("It is the roost of the legendary firebird, the phoenix!"), "{:?} {:?}", talk.texts, talk.unanswered);
         assert!(talk.said("You should now have all the tools you need for the ritual."));
         assert_eq!(varbit_stage(engine, &client), 10);
         for tool in ["secateurs", "knife", "tinderbox"] {
@@ -129,13 +129,14 @@ fn priest_ends_it_with_the_reward() {
         let nid = priest(engine);
         talk_to(&mut client, nid);
         let talk = converse(engine, &mut client, &[], 600);
-        assert!(talk.said("Here is your reward!"));
+        assert!(talk.said("Here is your reward!"), "{:?} {:?}", talk.texts, talk.unanswered);
         for _ in 0..5 {
             engine.cycle();
         }
         client.packets();
         assert_eq!(varbit_stage(engine, &client), 30);
-        assert_eq!(held(engine, &client, "lore_phoenix_pinion"), 5);
+        // The quills are the reborn phoenix's gift, given before the priest ends it.
+        assert_eq!(held(engine, &client, "lore_phoenix_pinion"), 0);
         let after: Vec<i32> = [FIREMAKING, FLETCHING, CRAFTING]
             .iter()
             .map(|&s| engine.harness_player(client.pid).unwrap().stats.xp[s])

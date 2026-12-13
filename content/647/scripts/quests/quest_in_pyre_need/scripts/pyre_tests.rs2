@@ -21,15 +21,15 @@ while ($slot < 5) {
     $sum = calc($sum + $piece);
     $squares = calc($squares + $piece * $piece);
     // The exit refuses without this cave's twig.
-    test_op(oploc1, phoenix_cave_exit, movecoord(coord, 1, 0, 0));
+    test_op(oploc1, phoenix_cave_exit, ~pyre_loc_coord($slot, 1, phoenix_cave_exit));
     test_tick(2);
     assert_eq(~pyre_slot, $slot);
-    test_op(oploc1, ~pyre_tree_loc($slot), movecoord(coord, 1, 0, 0));
+    test_op(oploc1, ~pyre_tree_loc($slot), ~pyre_slotcoord($slot, 0, $piece, ~pyre_piece_xz($piece, 3)));
     test_tick(2);
     assert_eq(inv_total(inv, ~pyre_twig($slot)), 1);
     ~pyre_fletch_test($slot);
     assert_eq(inv_total(inv, ~pyre_fletched($slot)), 1);
-    test_op(oploc1, phoenix_cave_exit, movecoord(coord, 1, 0, 0));
+    test_op(oploc1, phoenix_cave_exit, ~pyre_loc_coord($slot, 1, phoenix_cave_exit));
     test_tick(2);
     $slot = calc($slot + 1);
 }
@@ -52,7 +52,7 @@ assert_eq(%phoenix_pyre_multivar, 4);
 assert_true(npc_find(coord, phoenix_questphoenix_reborn, 30, 0));
 assert_false(npc_find(coord, phoenix_questphoenix, 30, 0));
 // And out.
-test_op(oploc2, phoenix_cave_escape, movecoord(coord, 1, 0, 0));
+test_op(oploc2, phoenix_cave_escape, ~pyre_loc_coord(5, 2, phoenix_cave_escape));
 test_tick(2);
 assert_false(region_findbycoord(coord));
 assert_eq(coordx(coord), coordx(^pyre_outside));
@@ -68,3 +68,16 @@ assert_false(region_findbycoord(coord));
 [proc,pyre_fletch_test](int $slot)
 inv_del(inv, ~pyre_twig($slot), 1);
 inv_add(inv, ~pyre_fletched($slot), 1);
+
+// Where a loc of this type stands in the slot's piece: searched from the piece's own point (which 1 or 2).
+[proc,pyre_loc_coord](int $slot, int $which, loc $type)(coord)
+def_int $piece = ~pyre_piece($slot);
+def_coord $at = ~pyre_slotcoord($slot, 0, $piece, ~pyre_piece_xz($piece, $which));
+def_coord $found = $at;
+loc_findallzone($at);
+while (.loc_findnext = true) {
+    if (.loc_type = $type) {
+        $found = .loc_coord;
+    }
+}
+return($found);
