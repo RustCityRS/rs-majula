@@ -1,0 +1,204 @@
+// A Rum Deal's tasks: the Blindweed patch, the stagnant lake, the hopper, the sluglings and the
+// pressure barrel, the brewing controls and their spirit, the fever spiders, the tap, the gate.
+// 2011's: the 2011 wiki quest page (8 May 2011, revision 550814) and cache 786's locs and npcs.
+// No source found: any animation (no rake, plant, pick or fishing sequence of the quest is dated);
+// none is played.
+
+// ---- The Blindweed patch: deal_farming (cache 786's varbit): 0 to 2 weeds, 3 raked, 4 seed
+// planted, 5 fully grown.
+[oploc1,deal_blindweed_weeds3]
+~deal_patch_rake(1);
+[oploc1,deal_blindweed_weeds2]
+~deal_patch_rake(2);
+[oploc1,deal_blindweed_weeds1]
+~deal_patch_rake(3);
+
+[proc,deal_patch_rake](int $to)
+if (inv_total(inv, rake) = 0) {
+    mes("You need a rake to clear the weeds.");
+    return;
+}
+p_delay(2);
+%deal_farming = $to;
+mes("You rake some weeds.");
+
+// Raking: after the patch is cleared the seed goes in. 2011's: the wiki: 4 minutes 35 seconds to
+// grow (275 seconds = 458 ticks).
+[oplocu,deal_blindweed_empty]
+if (last_useitem ! deal_blindweed_seed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, deal_blindweed_seed, 1);
+%deal_farming = 4;
+settimer(deal_blindweed_grow, ^rum_deal_grow_ticks);
+mes("You plant the Blindweed seed in the patch.");
+// No source found: when "I wonder how my Blindweed is coming along?" shows; here, once at planting.
+mes("I wonder how my Blindweed is coming along?");
+
+[timer,deal_blindweed_grow]
+if (%deal_farming = 4) {
+    %deal_farming = 5;
+}
+
+[oploc1,deal_blindweed_fullygrown]
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+p_delay(2);
+inv_add(inv, deal_blindweed, 1);
+%deal_farming = 3;
+mes("You pick some Blindweed.");
+
+// ---- The stagnant lake: a bucket dipped in it.
+[oplocu,deal_stagnant]
+if (last_useitem ! bucket_empty) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, bucket_empty, 1);
+inv_add(inv, deal_stagnant_bucket, 1);
+mes("You fill the bucket with stagnant water.");
+if (%rum_deal_quest = ^rum_deal_water_task) {
+    ~deal_set_progress(^rum_deal_water_shown);
+}
+
+// ---- The Intake Hopper.
+[oplocu,deal_hopper]
+if (last_useitem = deal_blindweed & (%rum_deal_quest = ^rum_deal_seed_given | %rum_deal_quest = ^rum_deal_blindweed_shown)) {
+    inv_del(inv, deal_blindweed, 1);
+    ~deal_set_progress(^rum_deal_blindweed_in);
+    mes("You shove the Blindweed into the hopper.");
+} else if (last_useitem = deal_stagnant_bucket & (%rum_deal_quest = ^rum_deal_water_task | %rum_deal_quest = ^rum_deal_water_shown)) {
+    inv_del(inv, deal_stagnant_bucket, 1);
+    inv_add(inv, bucket_empty, 1);
+    ~deal_set_progress(^rum_deal_water_in);
+    mes("You pour the stagnant water into the hopper.");
+} else if (last_useitem = deal_spider_body & %rum_deal_quest = ^rum_deal_spider_task) {
+    inv_del(inv, deal_spider_body, 1);
+    ~deal_set_progress(^rum_deal_spider_in);
+    mes("You put the fever spider body into the hopper.");
+} else {
+    ~displaymessage(^dm_default);
+}
+
+// ---- The squid spots: sluglings, fished with a fishbowl and a net. 2011's: the wiki: the
+// ability to fish sluglings is the quest's reward; it is used during it from the task on.
+// No source found: the catch rate (one slugling a cast here) and the fishbowl being used up.
+[opnpc1,deal_squid]
+if (%rum_deal_quest < ^rum_deal_slug_task) {
+    mes("You can't fish here yet.");
+    return;
+}
+if (inv_total(inv, fishbowl_empty) = 0) {
+    mes("You need a fishbowl to catch the sluglings in.");
+    return;
+}
+if (inv_total(inv, net) = 0) {
+    mes("You need a net to catch sluglings.");
+    return;
+}
+p_delay(4);
+inv_del(inv, fishbowl_empty, 1);
+inv_add(inv, deal_slugling, 1);
+mes("You catch a slugling.");
+
+// ---- The pressure barrel: sluglings in, five loads, then the lever.
+[oplocu,deal_pressure]
+if (last_useitem ! deal_slugling | %rum_deal_quest ! ^rum_deal_slug_task) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%deal_barrel >= ^rum_deal_loads) {
+    mes("The barrel is full.");
+    return;
+}
+inv_del(inv, deal_slugling, 1);
+inv_add(inv, fishbowl_empty, 1);
+%deal_barrel = calc(%deal_barrel + 1);
+mes("You tip the slugling into the pressure barrel.");
+
+// No source found: the wording of the count.
+[oploc2,deal_pressure]
+mes("There are <tostring(%deal_barrel)> loads of sluglings in the barrel.");
+
+[oploc1,deal_lever_up]
+~deal_pull_lever;
+[oploc1,deal_lever_down]
+~deal_pull_lever;
+
+[proc,deal_pull_lever]
+if (%deal_barrel < ^rum_deal_loads) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (%rum_deal_quest = ^rum_deal_slug_task) {
+    ~deal_set_progress(^rum_deal_pressurised);
+}
+mes("You pull the lever. The brewing pressure builds.");
+
+// ---- The brewing controls: the Evil Spirit. 2011's: the wrench blessed by Davey; the spirit is
+// level 150.
+[oplocu,deal_multicontrol]
+if (last_useitem ! deal_wrench_blessed | %rum_deal_quest ! ^rum_deal_wrench_blessed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (npc_find(coord, deal_evil_spirit, 8, 0) = true) {
+    return;
+}
+%deal_multi_hopper = 1;
+npc_add(movecoord(coord, 1, 0, 0), deal_evil_spirit, 500);
+mes("An Evil Spirit bursts out of the controls!");
+
+[ai_queue3,deal_evil_spirit]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    if (%rum_deal_quest = ^rum_deal_wrench_blessed) {
+        ~deal_set_progress(^rum_deal_spirit_dead);
+    }
+    %deal_multi_hopper = 0;
+}
+
+// ---- The fever spiders: the body for the hopper. 2011's: the wiki: the spiders carry a disease
+// slayer gloves guard against.
+[ai_queue3,deal_fever_spiders1]
+gosub(npc_death);
+if (npc_findhero = ^true & %rum_deal_quest = ^rum_deal_spider_task & inv_total(inv, deal_spider_body) = 0) {
+    obj_add(npc_coord, deal_spider_body, 1, ^lootdrop_duration);
+}
+
+// ---- The tap.
+[oploc1,deal_brewvat_tap]
+if (inv_total(inv, bucket_empty) = 0 | %rum_deal_quest ! ^rum_deal_brewed) {
+    mes("Nothing interesting happens.");
+    return;
+}
+inv_del(inv, bucket_empty, 1);
+inv_add(inv, deal_bucket_swill, 1);
+~deal_set_progress(^rum_deal_swill_taken);
+mes("You fill the bucket with 'rum'.");
+
+// ---- The cupboard: opened and left open for a while. No source found: its contents.
+[oploc1,deal_broomcupboard]
+loc_change(deal_broomcupboard_open, 100);
+
+// ---- Luke's gate. 2011's: the transcript's "Attempting to open the gate" and "Going back
+// through the gate". No source found: the gate's own passing and the deal_diversion varbit; the
+// gate does not open here.
+[oploc1,deal_gate_closed]
+~chatnpc_specific("50% Luke", deal_50luke, "<p,neutral>Arr! Tryin' ter get away eh? Well ye'll never sneak past me, I'm the best lookout this crew has ever seen!");
+def_int $c = ~p_choice5("Hey you! Look over there!", 1, "Who's that making faces behind you?", 2, "Oh my! Is that a genuine 3rd Age Diversion?", 3, "Is that your distraction?", 4, "That is the most amazing thing I have ever seen!", 5);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>Hey you! Look over there!");
+} else if ($c = 2) {
+    ~chatplayer("<p,neutral>Who's that making faces behind you?");
+} else if ($c = 3) {
+    ~chatplayer("<p,neutral>Oh my! Is that a genuine 3rd Age Diversion?");
+} else if ($c = 4) {
+    ~chatplayer("<p,neutral>Is that your distraction?");
+} else {
+    ~chatplayer("<p,neutral>That is the most amazing thing I have ever seen!");
+}
+~chatnpc_specific("50% Luke", deal_50luke, "<p,neutral>Where?");

@@ -209,7 +209,7 @@ if (inv_total(worn, deal_slayer_gloves) > 0) {
 ~deal_bd("<p,neutral>Rabid Jack! THE Rabid Jack! Egad... I haven't heard that name... before.");
 ~chatplayer("<p,neutral>So, who is he?");
 ~deal_bd("<p,neutral>Dunno <text_gender("lad", "lass")>. Almost as if I aren't changing subjects, well done! With those rottin' dogs legless they'll never keep fighting us now, so we've decided to stay here and keep the 'rum' flowin! Thanks, <text_gender("lad", "lass")>. We'd never have managed without ye!");
-queue(deal_quest_complete, 0);
+queue(deal_quest_complete, 0, 0);
 
 // 2011's: the wiki transcript's post-quest Captain Braindeath line (the wiki's own spelling
 // "fresh0ish").
