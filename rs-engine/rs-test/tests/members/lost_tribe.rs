@@ -73,7 +73,7 @@ fn setup(engine: &mut Engine, name: &str, ready: bool) -> (HarnessClient, u16) {
         let gobdip = player.vars.get(62).as_int();
         player.vars.set(62, VarValue::Int((gobdip & !0x3f) | 6));
         player.vars.set(63, VarValue::Int(6));
-        for stat in [9usize, 11, 14] {
+        for stat in [14usize, 16, 17] {
             player.stats.levels[stat] = 60;
             player.stats.base_levels[stat] = 60;
             player.stats.xp[stat] = 273_742;
