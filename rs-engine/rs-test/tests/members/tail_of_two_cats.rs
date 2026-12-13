@@ -168,7 +168,8 @@ fn unferth_present_completes_the_quest() {
         set_var(engine, &client, "twocats_varbit", CUTSCENE_SEEN);
         let before = var(engine, &client, "qp");
         let name = "twocats_unferth";
-        talk(engine, &mut client, name, 2919, 3555, &[]);
+        let t = talk(engine, &mut client, name, 2919, 3555, &[]);
+        eprintln!("DBG texts={:?} msgs={:?} alive={}", t.texts, t.messages, engine.harness_player(client.pid).is_some());
         settle(engine, &mut client, 10);
         assert_eq!((var(engine, &client, "twocats_varbit") & 127), COMPLETE);
         assert_eq!(var(engine, &client, "qp"), before + 2);
