@@ -371,9 +371,7 @@ fn chop(case: Chop) {
             })
         );
         // A Lumbridge task's message may come after it: "It Was Dead Already!" for the swamp's dead tree.
-        let last = said
-            .iter()
-            .rfind(|m| !m.starts_with("You have completed the Task"));
+        let last = said.iter().rfind(|m| !rs_test::talk::is_task_line(m));
         assert_eq!(last.map(String::as_str), Some(case.said));
         if let Some(stump) = case.falls_to {
             assert!(!loc_here(engine, tree, x, z), "{} still stands", case.tree);

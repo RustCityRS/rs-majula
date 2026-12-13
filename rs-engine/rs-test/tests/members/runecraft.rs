@@ -161,6 +161,7 @@ fn runecrafting_at_2011s_air_temple() {
         // Entering the temple's square also unlocks its track (Serene), from
         // 2011's area music (music/scripts/move.rs2), which this case doesn't check.
         said.retain(|m| !m.contains("You have unlocked a new music track"));
+        said.retain(|m| !rs_test::talk::is_task_line(m));
         assert_eq!(said, ["You bind the temple's power into Air Runes."]);
 
         // The portal leads back out beside 2011's ruins, once the binding's

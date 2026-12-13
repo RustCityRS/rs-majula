@@ -139,10 +139,9 @@ fn bury(engine: &mut Engine) {
     );
 
     engine.cycle();
-    assert_eq!(
-        HarnessClient::game_messages(&client.packets()),
-        [(0, "You bury the bones.".to_string())]
-    );
+    let mut said = HarnessClient::game_messages(&client.packets());
+    said.retain(|(_, m)| !rs_test::talk::is_task_line(m));
+    assert_eq!(said, [(0, "You bury the bones.".to_string())]);
     let player = engine.harness_player(client.pid).unwrap();
     assert!(
         player.invs.get(&inv).unwrap().get(0).is_none(),
@@ -182,7 +181,9 @@ fn pray(engine: &mut Engine, client: &mut HarnessClient) -> String {
     client.op_loc(1, 3243, 3206, TypeId::from_int(36972));
     for _ in 0..10 {
         engine.cycle();
-        if let Some((_, text)) = HarnessClient::game_messages(&client.packets()).pop() {
+        let mut said = HarnessClient::game_messages(&client.packets());
+        said.retain(|(_, m)| !rs_test::talk::is_task_line(m));
+        if let Some((_, text)) = said.pop() {
             return text;
         }
     }
@@ -837,6 +838,7 @@ fn falador_castle_s_altar_recharges_prayer() {
                 break;
             }
         }
+        said.retain(|m| !rs_test::talk::is_task_line(m));
         assert_eq!(said, ["You recharge your Prayer points."]);
         let player = engine.harness_player(client.pid).unwrap();
         assert_eq!(player.stats.levels[PRAYER], 20, "back to the base level");
@@ -896,7 +898,9 @@ fn bones_bury_for_2011s_xp() {
             }
             // The xp adds up over the bones, so some of them level Prayer up
             // (levelup.rs2's "You've just advanced a Prayer level!").
-            said.retain(|(_, m)| !m.starts_with("You've just advanced"));
+            said.retain(|(_, m)| {
+                !m.starts_with("You've just advanced") && !rs_test::talk::is_task_line(m)
+            });
             let player = engine.harness_player(client.pid).unwrap();
             assert!(
                 player.invs.get(&inv).unwrap().get(0).is_none(),

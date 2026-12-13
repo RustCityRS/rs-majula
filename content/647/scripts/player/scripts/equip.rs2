@@ -142,6 +142,7 @@ if (p_finduid(uid) = true) {
     if (%tutorial >= 20 & %tutorial <= 30) {
         ~uf_gear_worn($obj);
     }
+    ~task_lumbridge_worn($obj);
 }
 
 [proc,unequip](int $slot)

@@ -26,6 +26,7 @@ if ($random < 32) {       // The least common music that plays when completing a
     ~music_jingle("quest complete 1");
 }
 ~update_questpoints;
+~task_lumbridge_quest_points;
 // Send Quest Scroll: the quest's own points first among the rewards, the rest
 // below it, and the total (277's "Quest Points:", com7), as every 2011 scroll
 // found shows (Doric's, Cook's, Imp Catcher's, ...; void-634's Cook.kt too).
