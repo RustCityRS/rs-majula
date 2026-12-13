@@ -222,7 +222,7 @@ fn sergeants_join_and_the_swamp_ladder_opens() {
         assert_eq!(stage(engine, &client), 9);
         engine.harness_telejump(client.pid, SWAMP_LADDER.0, 0, SWAMP_LADDER.1 - 1);
         settle(engine, &mut client, 3);
-        op_loc(engine, &mut client, SWAMP_LADDER, "slice_ladder_swamp", 8);
+        op_loc(engine, &mut client, SWAMP_LADDER, "slice_ladder_laddertop_swamp", 8);
         let (x, _, z) = at(engine, &client);
         assert_eq!((x, z), TUNNEL, "the ladder leads to the tunnel");
         no_script_errors(engine, "sergeants");
@@ -240,7 +240,7 @@ fn untying_zanik_completes_the_quest() {
         let t = play(engine, &mut client, 30, |e, c| stage(e, c) == 11);
         says(
             &t,
-            &["It is my great pleasure to declare this new train link open!"],
+            &["As a reward, I suggest you keep the ancient goblin"],
         );
         assert_eq!(stage(engine, &client), 11);
         let p = engine.harness_player(client.pid).unwrap();

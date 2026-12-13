@@ -20,7 +20,7 @@ if (%slice_quest ! ^slice_kidnapped) {
 ~chatnpc_specific("Sergeant Mossfists", slice_sergeant_mossfists_swamp, "<p,neutral>We distract guards for you. If we see them, we attack them so you get past while we fighting!");
 ~slice_set_progress(^slice_sergeants);
 
-[oploc1,slice_ladder_swamp]
+[oploc1,slice_ladder_laddertop_swamp]
 if (%slice_quest < ^slice_kidnapped | %slice_quest > ^slice_beaten) {
     return;
 }
