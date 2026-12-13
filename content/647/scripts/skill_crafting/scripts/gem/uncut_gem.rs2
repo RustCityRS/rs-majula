@@ -16,6 +16,8 @@ switch_obj (last_useitem)
     // Gunnar's Ground: the ring used on the chisel (romcom_engrave.rs2).
     case romcom_quest_ring : ~romcom_engrave_wrong_way;
     // case bone_beads : @craft_ivorybeads;
+    // Enakhra's Lament: the statue's sandstone (quest_enakhras_lament/scripts/lazim.rs2).
+    case sandstone__32kg, enakh_sandstone_huge_body : @enakh_chisel_stone(last_useitem);
     case default :
         if(oc_category(last_useitem) = category_3) @craft_snelm(last_useitem);
         ~displaymessage(^dm_default);

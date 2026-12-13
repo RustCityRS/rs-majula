@@ -1,0 +1,20 @@
+// Enakhra's Lament's journal. No 2011 page or recording shows the journal text, so the lines
+// are the wiki walkthrough's tasks (Qact templates in the transcript, oldid=9179113).
+[label,questlist_enakhras_lament]
+def_string $x;
+if(%enakh_quest = ^enakh_not_started) {
+    $x = append($x, "@dbl@I can start this quest by speaking to @dre@Lazim@dbl@, in the desert quarry area south of the @dre@Bandit Camp@dbl@.");
+    $x = append($x, "|@dbl@I need @dre@level 50 Crafting@dbl@, @dre@45 Firemaking@dbl@, @dre@43 Prayer@dbl@ and @dre@39 Magic@dbl@.");
+    ~quest_journal("Enakhra's Lament", $x);
+    return;
+}
+$x = append($x, "@str@I agreed to help Lazim build a statue.|");
+if(%enakh_quest = ^enakh_started) {
+    $x = append($x, "@dbl@I need to bring Lazim @dre@32 kg of sandstone@dbl@ for the base.");
+} else if(%enakh_quest = ^enakh_base_given) {
+    $x = append($x, "@dbl@I need to @dre@chisel@dbl@ the block into a base and put it on the flat ground by Lazim.");
+}
+if(%enakh_quest = ^enakh_complete) {
+    $x = append($x, "|@red@QUEST COMPLETE!");
+}
+~quest_journal("Enakhra's Lament", $x);
