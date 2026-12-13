@@ -114,11 +114,11 @@ if (%chosen_quest = ^chosen_started) {
     ~chosen_set_progress(^chosen_questioning_children);
 }
 
-[opnpc1,chosen_sick_child_1_appearance]
+[opnpc1,chosen_sick_child_1]
 @chosen_child_andil;
-[opnpc1,chosen_sick_child_2_appearance]
+[opnpc1,chosen_sick_child_2]
 @chosen_child_delgon;
-[opnpc1,chosen_sick_child_3_appearance]
+[opnpc1,chosen_sick_child_3]
 @chosen_child_gerdi;
 
 [label,chosen_child_andil]
@@ -200,7 +200,7 @@ if (%chosen_quest = ^chosen_markog_asked) {
 }
 
 // Merchant Walton, merchant 1 (T's "Agent Unmasked").
-[opnpc1,chosen_merchant_ham_appearance]
+[opnpc1,chosen_merchant_1]
 if (%chosen_quest ! ^chosen_vendors_asked) {
     ~chatnpc("<p,neutral>What do you want?");
     return;

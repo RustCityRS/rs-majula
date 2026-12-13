@@ -93,15 +93,23 @@ fn talk(
             (n.npc.uid.nid(), c.x(), c.y(), c.z())
         })
         .unwrap_or_else(|| panic!("{npc} is spawned"));
-    let (bx, bz) = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
-        .into_iter()
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
-        .unwrap_or_else(|| panic!("a tile beside {npc}"));
-    engine.harness_telejump(client.pid, bx, level, bz);
-    settle(engine, client, 2);
-    talk_to(client, nid);
-    let t = converse(engine, client, choices, 400);
+    // Walls can stand between an npc and a free neighbour tile: the first one that gets a talk wins.
+    let mut last = None;
+    for (dx, dz) in [(1i16, 0i16), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)] {
+        let (bx, bz) = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+        if rsmod::is_flagged(bx, bz, level, 0x100 | 0x200000) {
+            continue;
+        }
+        engine.harness_telejump(client.pid, bx, level, bz);
+        settle(engine, client, 2);
+        talk_to(client, nid);
+        let t = converse(engine, client, choices, 60);
+        if !t.texts.is_empty() {
+            last = Some(t);
+            break;
+        }
+    }
+    let t = last.unwrap_or_else(|| panic!("no tile beside {npc} reaches it"));
     assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
     t
 }
