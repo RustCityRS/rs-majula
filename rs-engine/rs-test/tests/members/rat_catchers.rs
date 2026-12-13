@@ -17,6 +17,7 @@ static TURN: Mutex<()> = Mutex::new(());
 /// Jimmy Dazzler (n40_51 tile 2,56) and Hooknosed Jack (n51_53 tile 4,8), cache 786's spawns.
 const JIMMY: (u16, u16) = (2562, 3320);
 const JACK: (u16, u16) = (3268, 3400);
+const JOE: (u16, u16) = (2930, 10213);
 
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     let id = match kind {
@@ -124,5 +125,15 @@ fn hooknosed_jack_sets_the_poison_job() {
         let mut client = start_at(engine, "rc_jack", 30, JACK);
         talk(engine, &mut client, "vc_hooknosed_jack");
         assert_eq!(ratcatch(engine, &client), 35, "poison job set");
+    });
+}
+
+#[test]
+fn smokin_joe_takes_the_report_after_the_two_cat_job() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = start_at(engine, "rc_joe", 70, JOE);
+        talk(engine, &mut client, "vc_smokin_joe");
+        assert_eq!(ratcatch(engine, &client), 75, "sent to The Face");
     });
 }
