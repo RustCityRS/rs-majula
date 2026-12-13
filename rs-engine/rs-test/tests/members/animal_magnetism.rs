@@ -80,7 +80,7 @@ fn said(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
 }
 
 fn use_on(client: &mut HarnessClient, a: (TypeId, u16), b: (TypeId, u16)) {
-    let pack = i32::from(BACKPACK);
+    let pack = BACKPACK;
     client.if_button_t(pack, a.1, a.0, pack, b.1, b.0);
 }
 
@@ -126,7 +126,7 @@ fn notes_translate() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "anma_notes", 180);
         let notes = give(engine, &client, 0, "anma_garb_notes", 1);
-        client.if_button(1, i32::from(BACKPACK), 0, notes);
+        client.if_button(1, BACKPACK, 0, notes);
         let said = said(engine, &mut client);
         assert!(said.iter().any(|t| t == "It suddenly all makes sense."), "{said:?}");
         assert_eq!(total(engine, &client, "anma_trans_notes"), 1);
