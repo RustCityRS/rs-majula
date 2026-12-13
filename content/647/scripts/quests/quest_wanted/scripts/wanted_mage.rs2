@@ -2,7 +2,13 @@
 // section (runescape.wiki Transcript:Wanted!). The "RuneCrafting" option is marked non-quest
 // dialogue there, so it is not offered. wanted_zammy_mage_hint: 0 not asked, 1 asked (the price
 // is known), 2 paid (the cache names the 2 bit varpbit wanted_zammy_mage_hint; values are ours).
-[opnpc1,mage_of_zamorak]
+// The npc the Varrock map spawns is npc_2260, a multinpc on varplayer_492 (1 to 4 show
+// mage_of_zamorak_2261, 0 hides it); the three names share this talk.
+[opnpc1,npc_2260] @wanted_mage_talk;
+[opnpc1,mage_of_zamorak] @wanted_mage_talk;
+[opnpc1,mage_of_zamorak_2261] @wanted_mage_talk;
+
+[label,wanted_mage_talk]
 if (%wanted_main < ^wanted_savant | %wanted_main = ^wanted_complete) {
     // Not the quest: no source found for the mage's other talk.
     ~mesbox("The mage is busy with his research and ignores you.");

@@ -96,28 +96,28 @@ fn visitor(engine: &mut Engine, npc: &str, raw: i32) -> (HarnessClient, u16) {
         engine.cycle();
     }
     let id = engine.cache.npcs.get_by_debugname(npc).expect("npc").id;
-    let (nid, x, z) = engine
+    let (nid, x, y, z) = engine
         .npc_list
         .npcs
         .iter()
         .flatten()
         .find(|n| n.npc.uid.id() == id)
-        .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+        .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord.x(), n.npc.pathing.coord.y(), n.npc.pathing.coord.z()))
         .unwrap_or_else(|| panic!("{npc} is spawned"));
     let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
         .find(|&(dx, dz)| {
-            rsmod::can_travel(0, x, z, dx, dz, 1, 0, CollisionType::Normal)
+            rsmod::can_travel(y, x, z, dx, dz, 1, 0, CollisionType::Normal)
                 && !rsmod::is_flagged(
                     x.wrapping_add_signed(dx as i16),
                     z.wrapping_add_signed(dz as i16),
-                    0,
+                    y,
                     0x100 | 0x200000,
                 )
         })
         .map(|(dx, dz)| (x.wrapping_add_signed(dx as i16), z.wrapping_add_signed(dz as i16)))
         .expect("a walkable tile beside the npc");
-    engine.harness_telejump(client.pid, sx, 0, sz);
+    engine.harness_telejump(client.pid, sx, y, sz);
     set_quest(engine, &client, raw);
     for _ in 0..3 {
         engine.cycle();
@@ -132,7 +132,7 @@ fn talk(engine: &mut Engine, npc: &str, raw: i32, objs: &[(&str, u32)], choices:
         give(engine, &client, o, *n);
     }
     talk_to(&mut client, nid);
-    let t = converse(engine, &mut client, choices, 400);
+    let t = converse(engine, &mut client, choices, 1500);
     let _ = settexts;
     (client, t)
 }
@@ -163,7 +163,7 @@ fn mage_takes_twenty_essence_and_sends_the_player_to_canifis() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let raw = SAVANT | CONTACTED | (1 << MAGE_SHIFT);
-        let (c, t) = talk(engine, "mage_of_zamorak", raw, &[("blankrune", 20)], &["Solus Dellagar"]);
+        let (c, t) = talk(engine, "npc_2260", raw, &[("blankrune", 20)], &["Solus Dellagar"]);
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         assert_eq!(carried(engine, &c, "blankrune"), 0, "20 essence taken");
         assert_eq!(main_stage(engine, &c), CANIFIS);
@@ -177,7 +177,7 @@ fn mage_keeps_the_quest_while_the_essence_is_short() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let raw = SAVANT | CONTACTED | (1 << MAGE_SHIFT);
-        let (c, _t) = talk(engine, "mage_of_zamorak", raw, &[("blankrune", 5)], &["Solus Dellagar"]);
+        let (c, _t) = talk(engine, "npc_2260", raw, &[("blankrune", 5)], &["Solus Dellagar"]);
         assert_eq!(carried(engine, &c, "blankrune"), 5);
         assert_eq!(main_stage(engine, &c), SAVANT);
         no_errors(engine);
