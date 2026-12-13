@@ -1,0 +1,53 @@
+// The enemy cannon: fuse the powder barrel, then light it.
+[oplocu,fever_gunpowder_barrel]
+@fever_fuse_barrel;
+[oplocu,fever_gunpowder_barrel_exploded]
+@fever_fuse_barrel;
+
+[label,fever_fuse_barrel]
+if (last_useitem ! fever_fuse) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%fever_gunpowder_barrel ! 0) {
+    mes("There is nothing more to do with that barrel.");
+    return;
+}
+inv_del(inv, fever_fuse, 1);
+%fever_gunpowder_barrel = 2;
+%fever_fuse_1 = 1;
+%fever_fuse_2 = 1;
+mes("You push the fuse into the barrel of powder.");
+
+[oplocu,toms_fever_cannon_fused]
+if (last_useitem ! fever_tinderbox) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_delay(0);
+spotanim_pl(fever_fuse_light, 100, 0);
+mes("You light the fuse.");
+p_delay(4);
+%fever_gunpowder_barrel = 1;
+%fever_fuse_1 = 0;
+%fever_fuse_2 = 0;
+%fever_enemy_cannon = 1;
+if (%varplayer_655 = ^cabinfever_boarded) {
+    %varplayer_655 = ^cabinfever_enemy_cannon_down;
+    ~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
+}
+mes("The powder explodes and the enemy cannon is destroyed.");
+
+[oploc1,fever_gunpowder_barrel]
+@fever_take_powder;
+[oploc1,fever_your_gunpowder_barrel]
+@fever_take_powder;
+
+[label,fever_take_powder]
+if (inv_freespace(inv) < 1) {
+    mes("You have no room for that.");
+    return;
+}
+p_delay(0);
+inv_add(inv, fever_gunpowder, 1);
+mes("You take some powder from the barrel.");

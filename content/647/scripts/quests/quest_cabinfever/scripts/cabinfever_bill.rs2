@@ -1,0 +1,273 @@
+// Bill Teach. Dialogue is the runescape.wiki "Transcript:Cabin Fever" page, oldid 10623027 (2014-05-15),
+// the earliest revision of it; no 2011 capture of the dialogue was found. The page lacks the cutscene
+// lines (it says so itself), so those are not here. Mesanims are this port's choice, as the page has none.
+// Port Phasmatys inn and the Adventurous's deck are one npc type: the deck is east of x=3712 (region 58_54).
+[opnpc1,bill_teach_3156]
+if (coordx(coord) >= 3712) {
+    @fever_bill_deck;
+}
+@fever_bill_inn;
+
+[label,fever_bill_inn]
+if (%varplayer_655 = ^cabinfever_not_started) {
+    @fever_bill_start;
+}
+// 289 has no Cabin Fever; 2014 transcript, "Port Phasmatys inn" under "After abandoning ship"
+if (%varplayer_655 = ^cabinfever_started) {
+    ~chatnpc("<p,angry>Let me finish my drink, landlubber!");
+    ~chatnpc("<p,angry>If ye ain't up te scratch as a pirate I may not get another one.");
+    ~chatplayer("<p,neutral>Aye aye Cap'n!");
+    ~chatnpc("<p,sad>Just remember, <text_gender("he's", "she's")> all ye could get, Bill, and maybe ye'll get through it...");
+    return;
+}
+~chatnpc("<p,neutral>Well, as much as this is an interestin' break, why don't ye head back to the ship and we'll see if we can beat them this time?");
+~chatplayer("<p,happy>Aye aye Cap'n!");
+~chatnpc("<p,angry>Stop sayin' that!");
+
+[label,fever_bill_start]
+~chatnpc("<p,sad>Mumblelandlubbermumblemumble...");
+~chatplayer("<p,happy>Hello!");
+~chatnpc("<p,angry>What right have ye to be so happy, landlubber?");
+~chatplayer("<p,happy>Well, it is quite a nice day.");
+~chatnpc("<p,neutral>Aye, that it is.");
+~chatnpc("<p,sad>Will ye forgive an old sailor for his temper <text_gender("lad", "lass")>? I'm in dire straits indeed.");
+~chatplayer("<p,quiz>What's the problem? I may be able to help.");
+~chatnpc("<p,sad>I dunno, <text_gender("lad", "lass")>, I need a pirate to help me with my problem, but none will sail with me.");
+~chatnpc("<p,quiz>Well, ye look like ye might have the right stuff, tell me would ye like te be a pirate?");
+def_int $choice = ~p_choice2("Yes, I've always wanted to be a pirate!", 1, "No thanks, it sounds quite dangerous.", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>No thanks, it sounds quite dangerous.");
+    ~chatnpc("<p,neutral>Aye, that it be. Come back when yer liver ain't so lily-like, <text_gender("lad", "lass")>.");
+    return;
+}
+~chatplayer("<p,happy>Yes, I've always wanted to be a pirate!");
+~chatplayer("<p,happy>A life on the open waves, swinging on the rigging, walking the plank...");
+~chatplayer("<p,happy>I'd love to be a pirate!");
+~chatnpc("<p,neutral>Well I dunno... it takes more grit than most have te be a pirate.");
+~chatnpc("<p,quiz>Tell me, be ye as agile as a cat on a hot tin roof?");
+~chatplayer("<p,neutral>Well, I am quite agile...");
+~chatnpc("<p,quiz>Be ye a smith and craftsman/woman of great renown?");
+~chatplayer("<p,happy>Arr! That I be!");
+~chatnpc("<p,quiz>Be ye the kind of keen-eyed archer that can hit an albatross at one hundred paces?");
+~chatplayer("<p,happy>Aye! Ye point me te the Albatross and I'll bring it down Cap'n!");
+~chatnpc("<p,quiz>Have ye rendered great services to pirates in the past?");
+~chatplayer("<p,happy>Arr! I be the least land-lubberin' landlubber that ye ever did see!");
+~chatplayer("<p,happy>I'll send those scurvy-riddled bilge-dogs to the bottom of the sea!");
+~chatplayer("<p,happy>Fire another broadside Mr Bosun!");
+~chatplayer("<p,happy>Flog 'em fer bein' lazy sons of whelks!");
+~chatplayer("<p,happy>Arr! Arr!");
+~chatnpc("<p,neutral>Well <text_gender("lad", "lass")>, I don't think ye could pirate yer way out of a chest full of piracy.");
+~chatplayer("<p,sad>Awww...");
+~chatnpc("<p,neutral>But since nobody else will risk the trip ye'll do!");
+~chatnpc("<p,happy>Well <text_gender("lad", "lass")>, I be Bill Teach, the Captain of the Adventurous, one of the finest ships ever to sail these waters.");
+~chatnpc("<p,neutral>I'm in port doin' some legitimate tradin' before headin' back to Mos Le'Harmless.");
+~chatplayer("<p,quiz>Mos Le'Harmless? Where is that?");
+~chatnpc("<p,neutral>It's a pirate stronghold off the southern coast of Morytania.");
+~chatnpc("<p,neutral>Been in existence for years it has, the best place for pirates to relax with the exception of Brimhaven.");
+~chatnpc("<p,neutral>Would be THE best, but we don't have their fancy Agility Arena.");
+~chatplayer("<p,quiz>Will it be OK for me to go there if I am not a pirate?");
+~chatnpc("<p,neutral>Of course <text_gender("lad", "lass")>, once we make landfall ye'll have worked as a sailor on a pirate vessel, which is one of the easiest ways to become a true pirate.");
+~chatnpc("<p,neutral>This brings me back to the reason I'm stuck here of course, and the reason I need your help.");
+~chatnpc("<p,angry>Last night I got into' a war o' words with another Cap'n, and he has vowed to sink my ship and put all of my crew to the sword.");
+~chatplayer("<p,shock>How horrible! How did your crew react?");
+~chatnpc("<p,angry>By desertin'.");
+~chatplayer("<p,shock>All of them?");
+~chatnpc("<p,angry>Every last one!");
+~chatnpc("<p,sad>The second I leave port I'll come under attack. I think I'll be able te make it if I have another person helpin' out, but I wouldn't stand a chance by me self.");
+~chatnpc("<p,quiz>Ye said ye would help me out <text_gender("lad", "lass")>, will ye stand by yer word?");
+$choice = ~p_choice2("Yes, I am a <text_gender("man", "woman")> of my word.", 1, "No, if it's so dangerous your crew left, count me out.", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>No, if it's so dangerous your crew left, count me out.");
+    ~chatnpc("<p,neutral>Well, that doesn't surprise me much.");
+    ~chatnpc("<p,angry>On yer way <text_gender("lad", "lass")>, leave me be.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I am a <text_gender("man", "woman")> of my word.");
+if (~fever_requirements_met = false) {
+    // the transcript has no refusal line; the requirements are the wiki's, see the PR's list for Tyler
+    mes("Bill can tell you are not ready: Pirate's Treasure, A Rum Deal, 42 Agility, 45 Crafting, 50 Smithing and 40 Ranged.");
+    return;
+}
+~chatnpc("<p,happy>Arr! Ye struck me as a <text_gender("man", "woman")> of integrity!");
+~chatnpc("<p,neutral>My ship is the Adventurous, and she's at the east dock.");
+~chatnpc("<p,neutral>I'm all ready te get underway, and I'll see ye onboard when yer ready te go too.");
+~chatplayer("<p,happy>You won't... err... I mean ye'll not regret it Cap'n!");
+~chatnpc("<p,neutral>I'm sure I won't.");
+%varplayer_655 = ^cabinfever_started;
+~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
+
+// requirements (runescape.wiki Cabin Fever, rev 524234): Pirate's Treasure, A Rum Deal, 42 Agility,
+// 45 Crafting, 50 Smithing and 40 Ranged, all from base levels. A Rum Deal's stage varp is the cache's
+// varplayer_600 (quest config, masterquestvarp=varplayer_600,1,19).
+[proc,fever_requirements_met]()(boolean)
+if (%hunt < ^hunt_complete) {
+    return(false);
+}
+if (%varplayer_600 < 19) {
+    return(false);
+}
+if (stat_base(agility) < 42 | stat_base(crafting) < 45 | stat_base(smithing) < 50 | stat_base(ranged) < 40) {
+    return(false);
+}
+return(true);
+
+[label,fever_bill_deck]
+if (%varplayer_655 = ^cabinfever_not_started) {
+    @fever_bill_start;
+}
+// the boarding dialogue, "On board the ship"
+~chatnpc("<p,happy>Ye came!");
+~chatplayer("<p,quiz>You seem rather surprised.");
+~chatnpc("<p,neutral>Well, I had the feelin' ye might have run off when ye realised how much of a task ye had ahead of ye.");
+~chatplayer("<p,happy>Don't ye worry about me, Cap'n! I'm the scurviest, throat-cuttinest pirate to ever walk the mainplank! Arr!");
+~chatnpc("<p,neutral>Aye, I should have remembered ye was eager.");
+if (%varplayer_655 > ^cabinfever_started) {
+    ~chatnpc("<p,angry>All right <text_gender("lad", "lass")>, let's try this again. This time, try not te run away!");
+} else {
+    ~chatnpc("<p,quiz>Ye all ready to go <text_gender("lad", "lass")>?");
+}
+def_int $choice = ~p_choice2("Let's go Cap'n!", 1, "Can I just go grab something?", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,quiz>Can I just go grab something?");
+    ~chatnpc("<p,neutral>Aye <text_gender("lad", "lass")>, take yer time, I'm not goin' anywhere without ye.");
+    return;
+}
+~chatplayer("<p,happy>Let's go Cap'n!");
+if (%varplayer_655 = ^cabinfever_started) {
+    %varplayer_655 = ^cabinfever_boarded;
+    ~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
+}
+// 2014 transcript: the sailing cutscene's dialogue is missing from it, and no 2011 recording was found
+p_teleport(^fever_start_deck);
+mes("The Adventurous sails out of port, and an enemy ship closes in.");
+
+// the post-quest Bill on the deck is the multi's 140 form (npc_3157 -> 3160, op Travel)
+[opnpc1,bill_teach_3160]
+~chatnpc("<p,happy>Thanks <displayname>. If ye need a lift back, just come see me.");
+@multi2("Take me to Mos Le'Harmless.", fever_bill_to_mos, "No thanks.", fever_bill_no_thanks);
+
+[opnpc3,bill_teach_3160]
+if (coordz(coord) < 3300) {
+    @fever_bill_to_pp;
+}
+@fever_bill_to_mos;
+
+[label,fever_bill_to_mos]
+~chatplayer("<p,neutral>Take me to Mos Le'Harmless.");
+p_teleport(^fever_mos_dock);
+
+[label,fever_bill_to_pp]
+~chatplayer("<p,neutral>Take me back to Port Phasmatys.");
+p_teleport(^fever_pp_dock);
+
+[label,fever_bill_no_thanks]
+~chatplayer("<p,neutral>No thanks.");
+
+// the minigame's Bill: the ship in the fight (npc 3158, ops Talk-to and Return-Home)
+[opnpc1,bill_teach_3158]
+switch_int(%varplayer_655) {
+    case ^cabinfever_boarded : @fever_bill_boarded;
+    case ^cabinfever_enemy_cannon_down : @fever_bill_holes;
+    case ^cabinfever_holes_plugged : @fever_bill_plunder;
+    case ^cabinfever_plundered : @fever_bill_cannon;
+    case ^cabinfever_cannon_fixed : @fever_bill_fire;
+    case ^cabinfever_cannon_fired : @fever_bill_sink;
+    case default : @fever_bill_boarded;
+}
+
+[opnpc3,bill_teach_3158] @fever_bill_return;
+
+[label,fever_bill_boarded]
+~chatplayer("<p,quiz>Just to clear everything up, what is it you want me to do?");
+~chatnpc("<p,neutral>Well, ye'll need to silence their cannon before it sinks us. Before ye do that though, ye'll need to swing over to their ship.");
+@multi2("How do I make a rope swing?", fever_bill_swing, "How can I blow up their cannon?", fever_bill_blow);
+
+[label,fever_bill_swing]
+~chatplayer("<p,quiz>How do I make a rope swing?");
+~chatnpc("<p,angry>Yer not much of a pirate are ye <text_gender("lad", "lass")>?");
+~chatnpc("<p,neutral>Ye climb up the mast and use a rope on the sails up there.");
+~chatnpc("<p,neutral>Then ye climb down and ye swing on the rope.");
+~chatnpc("<p,angry>If I have te explain how ye do THAT then I might as well just send out some biscuit weevils to do the job instead.");
+~chatplayer("<p,happy>Aye aye Cap'n! One rope swing coming right up!");
+~chatnpc("<p,sad>Egad...");
+
+[label,fever_bill_blow]
+~chatplayer("<p,quiz>How can I blow up their cannon?");
+~chatnpc("<p,neutral>Well, ye'll need some fuse from the cannon locker below decks.");
+~chatnpc("<p,neutral>Swing over to the enemy ship and put the fuse in the barrel of gunpowder they'll have next to the cannon to speed up their firin'.");
+~chatnpc("<p,neutral>Then, use something on the fuse te get it lit. A tinderbox, candle or any sort of flame will do.");
+~chatnpc("<p,neutral>After that ye just step back and let it burn by its self.");
+~chatplayer("<p,happy>Arr! I'll blow that cannon sky high, sez I!");
+~chatnpc("<p,sad>Give me strength...");
+
+[label,fever_bill_holes]
+if (%fever_holes_proofed = 3) {
+    return;
+}
+~chatplayer("<p,sad>Errr... I may well have been caught up in the whole 'pirate' thing, and I can't seem to remember what I need to do now...");
+~chatnpc("<p,angry>Zounds...");
+~chatnpc("<p,angry>Pay attention!");
+~chatnpc("<p,neutral>Ye'll need to get some planks from the repair locker and tack them in place. Then ye smear swamp paste over the planks to seal the hole.");
+~chatplayer("<p,happy>Arr! I be rememberin' now Cap'n!");
+~chatnpc("<p,sad>This is what I get when I ask random strangers for help...");
+
+[label,fever_bill_plunder]
+~chatplayer("<p,quiz>So... how many loads of plunder did you want me to get?");
+~chatnpc("<p,angry>Ten! Can't ye count that high?");
+~chatplayer("<p,angry>Of course I can!");
+~chatplayer("<p,quiz>What happens if I take all the plunder I find and there is less than ten loads?");
+~chatnpc("<p,neutral>Then ye wait for the pirates to stash some more in the hold. Since they are under attack they'll be dumpin' their gold and stuff in there every chance they get.");
+~chatnpc("<p,neutral>Just give it a minute and head back!");
+~chatplayer("<p,happy>Arr! I'll keep plunderin' till the hold be full of booty!");
+~chatnpc("<p,angry>Yer not makin' any friends here <text_gender("lad", "lass")>, just go and do it.");
+
+[label,fever_bill_cannon]
+~chatplayer("<p,quiz>What was I doing again?");
+~chatnpc("<p,angry>If ye know what is good for ye, yer off to fix the cannon!");
+~chatplayer("<p,quiz>How was I going to do that again?");
+~chatnpc("<p,angry>By replacing the broken barrel with a new one! Hop to it <text_gender("lad", "lass")>, the salt air is clearly eatin' into yer brains!");
+
+[label,fever_bill_fire]
+~chatnpc("<p,quiz>I can guess from the lack of an explosion that ye haven't fired the cannon yet, correct?");
+~chatplayer("<p,neutral>Well, not as such no.");
+~chatnpc("<p,quiz>And I'll bet ye want a quick recap of how to do it, correct?");
+~chatplayer("<p,neutral>That would help to be honest.");
+~fever_cannon_recap;
+~chatnpc("<p,quiz>Ye got all that this time?");
+~chatplayer("<p,happy>Aye Cap'n!");
+~chatnpc("<p,angry>Yer still not a pirate, so cut that out!");
+
+[label,fever_bill_sink]
+~chatplayer("<p,neutral>Cap'n, I know I need to load and fire the cannon at the enemy ship...");
+~chatnpc("<p,quiz>Aye <text_gender("lad", "lass")>?");
+~chatplayer("<p,neutral>And I know I do this by adding powder to the cannon, tamping the charge with a ramrod, adding a cannonball, adding some fuse and then lighting it...");
+~chatnpc("<p,quiz>Aye <text_gender("lad", "lass")>?");
+~chatplayer("<p,neutral>And I also remembered your warning about cleaning the barrel after every shot to avoid the cannon exploding...");
+~chatnpc("<p,quiz>Aye <text_gender("lad", "lass")>?");
+~chatplayer("<p,sad>But I've forgotten how many times I'm supposed to shoot the enemy ship...");
+~chatnpc("<p,angry>Three! Three times <text_gender("lad", "lass")>! Three! One more than two, one less than four! Got it!");
+~chatplayer("<p,sad>There is no need to shout...");
+
+[proc,fever_cannon_recap]
+~chatnpc("<p,neutral>First, ye take some powder from the powder keg.");
+~chatnpc("<p,neutral>Then ye use a ramrod from the gun locker on the powder to tamp the charge.");
+~chatnpc("<p,neutral>Then ye use a canister round on the cannon.");
+~chatnpc("<p,neutral>Finally ye use some fuse on the cannon, and light it like ye did the fuse on the barrel earlier.");
+~chatnpc("<p,neutral>Then ye'll need to use the ramrod on the cannon to clean it out for the next shot.");
+
+[label,fever_bill_return]
+~chatplayer("<p,quiz>Err, Cap'n, can we go back to port?");
+~chatnpc("<p,quiz>Go back?");
+~chatnpc("<p,angry>Got a little scared now have we?");
+~chatplayer("<p,sad>It's not that, I just need to grab something from the bank, that's all...");
+~chatnpc("<p,neutral>A likely story.");
+~chatnpc("<p,quiz>Are ye sure ye can't get by without it?");
+def_int $choice = ~p_choice2("No, I need to go back now.", 1, "I'll try...", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>I'll try...");
+    ~chatnpc("<p,happy>That's the spirit!");
+    return;
+}
+~chatplayer("<p,neutral>No, I need to go back now.");
+~chatnpc("<p,neutral>I thought as much.");
+p_teleport(^fever_pp_inn);

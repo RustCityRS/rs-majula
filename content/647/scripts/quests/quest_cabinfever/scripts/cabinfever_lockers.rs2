@@ -1,0 +1,41 @@
+// The two lockers. Each opens an interface with a button per item. Quantities are the wiki's
+// (one source); the "enough" messages are paraphrased.
+[oploc1,fever_repair_locker]
+if_openmain(quest_fever_repair_locker);
+[oploc1,fever_repair_locker_open]
+if_openmain(quest_fever_repair_locker);
+[oploc1,fever_weapons_locker]
+if_openmain(quest_fever_gun_locker);
+[oploc1,fever_weapons_locker_open]
+if_openmain(quest_fever_gun_locker);
+
+[proc,fever_locker_give](namedobj $o, int $max)
+if (inv_total(inv, $o) >= $max) {
+    mes("You already have enough of those.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You have no room for that.");
+    return;
+}
+inv_add(inv, $o, 1);
+
+[if_button,quest_fever_repair_locker:rope_button] ~fever_locker_give(fever_rope, 6);
+[if_button,quest_fever_repair_locker:hammer_button] ~fever_locker_give(hammer, 1);
+[if_button,quest_fever_repair_locker:tack_button] ~fever_locker_tacks;
+[if_button,quest_fever_repair_locker:plank_button] ~fever_locker_give(fever_repair_plank, 6);
+[if_button,quest_fever_repair_locker:swamp_paste_button] ~fever_locker_give(swamppaste, 3);
+[if_button,quest_fever_repair_locker:close] if_close;
+[if_button,quest_fever_gun_locker:cannon_barrel_button] ~fever_locker_give(fever_cannon, 1);
+[if_button,quest_fever_gun_locker:fuse_button] ~fever_locker_give(fever_fuse, 3);
+[if_button,quest_fever_gun_locker:ramrod_button] ~fever_locker_give(fever_cannon_prod, 1);
+[if_button,quest_fever_gun_locker:cannon_canister_button] ~fever_locker_give(fever_cannister, 1);
+[if_button,quest_fever_gun_locker:cannon_ball_button] ~fever_locker_give(fever_cannon_ball, 3);
+[if_button,quest_fever_gun_locker:close] if_close;
+
+[proc,fever_locker_tacks]
+if (inv_total(inv, fever_tack) >= 30) {
+    mes("You already have enough of those.");
+    return;
+}
+inv_add(inv, fever_tack, 10);
