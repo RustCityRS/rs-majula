@@ -1,0 +1,52 @@
+// The Great Brain Robbery's stages: brain_quest_var (varp 980), quest config masterquestvarp=brain_quest_var,10,130
+// (cache 786 all.quest line 553; rs-majula-spec 647/quests/brain_quest.toml). Three values are anchored in the
+// cache: Fenkenstrain on the island (npc brain_island_fenkenstrain) shows from 70, Tranquility's human form
+// (brain_brother_tranquility_human) from 100, and the quest is complete at 130 (^brain_complete, general/configs/quest.constant).
+^brain_not_started = 0
+^brain_started = 10
+// No source found: our own stage values, 20 to 120 (except 70, 100 and 130 above), each a step of the wiki's walkthrough
+// (the 2011 wiki, The Great Brain Robbery, oldid 557305; the Wayback copy of Transcript:The_Great_Brain_Robbery).
+// Peered through the spyhole.
+^brain_spied = 20
+// Told Tranquility of the gas; sent for the prayer book.
+^brain_book_sent = 30
+// Has the book from the Edgeville Monastery's shelf.
+^brain_has_book = 40
+// Gas ward recited; sent for Fenkenstrain.
+^brain_gas_warded = 50
+// Fenkenstrain agreed; Rufus and the crate.
+^brain_fenk_agreed = 60
+// The crate shipped; Fenkenstrain is on the island.
+^brain_fenk_shipped = 70
+// Fenkenstrain's equipment list given.
+^brain_list_given = 80
+// All equipment handed over.
+^brain_equipped = 90
+// Surgery done.
+^brain_operated = 100
+// Told of the secret room's battle.
+^brain_told_battle = 110
+// The Barrelchest killed.
+^brain_barrelchest_dead = 120
+^brain_complete_stage = 130
+
+// Requirements: cache 786 struct_631 (quest list row 120): Prayer 50, Crafting 16, Construction 30.
+^brain_req_prayer = 50
+^brain_req_crafting = 16
+// Wiki: "6,000 Prayer experience, 3,000 Crafting experience, 2,000 Construction experience", the blessed lamp's 5,000.
+^brain_xp_prayer = 60000
+^brain_xp_crafting = 30000
+^brain_xp_lamp = 50000
+
+// No source found: our own counts for the crate (Rufus gives "six crate parts"; wiki).
+^brain_crate_parts = 6
+^brain_cats_wanted = 10
+^brain_equip_jars = 3
+^brain_equip_staples = 30
+
+// Where the teleports land. No source found: both are our pick (Tranquility stands at local 11,8 in n59_44 on the island; Mos Le'Harmless in n57_46).
+^brain_harmony_coord = 0_59_44_12_9
+^brain_mos_coord = 0_57_46_31_36
+
+// No source found: the crate's nails (the wiki says to bring a hammer and nails).
+^brain_crate_nails = 20

@@ -1,0 +1,354 @@
+// The Great Brain Robbery (cache 786: quest config struct_631, quest list row 120, brain_quest_var 10 to 130).
+// Sources: the quest's dialogue is the Transcript:The_Great_Brain_Robbery, RuneScape Wiki, web.archive.org/web/20201129174909 (a 2020
+// copy, newer than May 2011); the steps are the wiki's Great Brain Robbery at oldid 557305 (23 May 2011), rs-majula-spec
+// 647/quests/brain_quest.toml. The stage numbers between the three the cache anchors (70, 100, 130) are ours.
+// No source found: every stage number but 70/100/130, the arrival coordinates (brain_quest.constant), the first menu's wording.
+
+[proc,brain_set_progress](int $stage)
+%brain_quest_var = $stage;
+~send_quest_progress(^questlist_brain, %brain_quest_var, ^brain_complete);
+
+[proc,brain_to_harmony]
+p_telejump(^brain_harmony_coord);
+
+[proc,brain_to_mos]
+p_telejump(^brain_mos_coord);
+
+// The offer to take the player to Harmony (transcript lines 58-63).
+[proc,brain_offer_harmony]
+~chatnpc("<p,neutral>Would you like me to transport you to Harmony?");
+def_int $c = ~p_choice2("Yes, please.", 1, "Not at the moment, thanks.", 2);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>Yes, please.");
+    ~brain_to_harmony;
+    return;
+}
+~chatplayer("<p,neutral>Not at the moment, thanks.");
+
+// The pitch menu: three lines to ask (transcript lines 26-31). The first two come back round.
+// No source found: the menu's wording; it is the first words of the player's lines.
+[proc,brain_pitch]
+def_int $a = 0;
+def_int $b = 0;
+while (true) {
+    def_int $c = 0;
+    if ($a = 0 & $b = 0) {
+        $c = ~p_choice3("Well you've found one...", 1, "Is there any part of your problem you can tell me?", 2, "Undead pirates? Why didn't you say so earlier?", 3);
+    } else if ($a = 1 & $b = 0) {
+        $c = ~p_choice2("Is there any part of your problem you can tell me?", 2, "Undead pirates? Why didn't you say so earlier?", 3);
+    } else if ($a = 0 & $b = 1) {
+        $c = ~p_choice2("Well you've found one...", 1, "Undead pirates? Why didn't you say so earlier?", 3);
+    } else {
+        $c = 3;
+    }
+    if ($c = 1) {
+        $a = 1;
+~chatplayer("<p,neutral>Well you've found one... Say, you don't look much like a pirate. In fact, you look a little ill. A little more than ill, in fact...");
+~chatnpc("<p,neutral>Shhh! That's all part of the problem... and we can't talk here.");
+    } else if ($c = 2) {
+        $b = 1;
+~chatplayer("<p,neutral>This is all starting to sound a little bit dodgy, and I do appreciate I'm in a hive of scum and villainy as I say this. Is there any part of your problem you can tell me?");
+~chatnpc("<p,neutral>Well, all I can say is that I am from a small, cloistered order of monks from a tiny island nearby, and that we have a problem with undead pirates...");
+    } else {
+~chatplayer("<p,neutral>Undead pirates? Why didn't you say so earlier? Let me at em!");
+~chatnpc("<p,neutral>Oh, you'll help? Wonderful! Now, I'll just transport us to the island...");
+        // The Scared emote (transcript line 32) is not played: No source found for the seq (the wolf quest's is Void's).
+~chatplayer("<p,neutral>No hitting! No hitting!");
+~chatnpc("<p,neutral>Are you all right, my child?");
+~chatplayer("<p,neutral>Sorry, sorry. I just get this thumping pain in the back of my head whenever I think about travelling to an island full of undead pirates. I have no idea why.");
+~chatnpc("<p,neutral>Hmm, that is odd. Have you considered seeing a doctor?");
+~chatplayer("<p,neutral>No, but I might well do soon if it keeps up.");
+~chatnpc("<p,neutral>Anyway, I'll just use the teleport spell I created. Let's go!");
+        // No source found: the wording of the accepting line.
+        def_int $go = ~p_choice2("Okay, let's go!", 1, "Oh, what a pity! Tell me how it all works out.", 2);
+        if ($go = 1) {
+            ~chatplayer("<p,neutral>Okay, let's go!");
+            ~brain_set_progress(^brain_started);
+            ~brain_to_harmony;
+            return;
+        }
+~chatplayer("<p,neutral>Oh, what a pity! Tell me how it all works out.");
+~chatnpc("<p,neutral>But... but... aren't you an adventurer?");
+~chatplayer("<p,neutral>Yes, but you see today I have to go...");
+        def_int $e = random(3);
+        if ($e = 0) {
+            ~chatplayer("<p,neutral>...polish my runestones.");
+        } else if ($e = 1) {
+            ~chatplayer("<p,neutral>...hammer a couple of trees together.");
+        } else {
+            ~chatplayer("<p,neutral>...make enough vials to crush a goblin to death.");
+        }
+~chatplayer("<p,neutral>I mean, once I'm done, I'll pop back and help. Possibly.");
+~chatnpc("<p,neutral>*Sigh* Oh well. Saradomin be with you.");
+~chatplayer("<p,neutral>Well, I can see a bit of a resemblance.");
+~chatnpc("<p,neutral>What was that?");
+~chatplayer("<p,neutral>Nothing.");
+~chatnpc("<p,neutral>... Well, as I was saying, our island has come under attack from undead pirates...");
+        %brain_extra_var = 1;
+        return;
+    }
+}
+
+// Brother Tranquility in Mos Le'Harmless.
+[proc,brain_mos_talk]
+if (%brain_quest_var = ^brain_not_started) {
+    if (%brain_extra_var = 1) {
+~chatnpc("<p,neutral>Excuse me... oh, it's you. Have you thought any more about helping our order?");
+~chatplayer("<p,neutral>Er, I might have done. What was the problem again?");
+~chatnpc("<p,neutral>Our island has been overrun by undead pirates.");
+        ~brain_pitch;
+        return;
+    }
+~chatnpc("<p,neutral>Excuse me...");
+~chatplayer("<p,neutral>Yes? Can I help you?");
+~chatnpc("<p,neutral>I'm looking for a bold and true adventurer to help me with a... a... a little problem?");
+    ~brain_pitch;
+    return;
+}
+if (%brain_quest_var = ^brain_complete) {
+    ~brain_offer_harmony;
+    return;
+}
+if (%brain_quest_var = ^brain_book_sent | %brain_quest_var = ^brain_has_book) {
+    // The book check (transcript lines 117-145).
+~chatnpc("<p,neutral>Do you have the book?");
+    if (inv_total(inv, brain_inv_saradomin_book) = 0) {
+        def_int $c = ~p_choice2("No, I don't.", 1, "Yes, in my bank.", 2);
+        if ($c = 1) {
+~chatplayer("<p,neutral>No, I don't.");
+~chatnpc("<p,neutral>Oh, well hurry to the Edgeville Monastery and get it. We haven't got a moment to lose!");
+        } else {
+~chatplayer("<p,neutral>Yes, in my bank.");
+~chatnpc("<p,neutral>What use is it there? Go get it and hurry back. We haven't got a moment to lose!");
+        }
+        return;
+    }
+~chatplayer("<p,neutral>Yes, I have your book here.");
+~chatnpc("<p,neutral>When you took the book from the shelf, did you say the words?");
+~chatplayer("<p,neutral>Words? What words?");
+~chatnpc("<p,neutral>The words! The words of power that would prevent... Wait a moment, I forgot to tell you them, didn't I?");
+~chatplayer("<p,neutral>Yes! There were no words! What were they supposed to prevent?");
+~chatnpc("<p,neutral>Oh dear... In all the excitement I completely forgot about them... I do hope that we can fix things before the locusts arrive... Silly me, all this excitement - and likely that crude brain-operation - made me totally forget. I'm sure it'll all work out somehow.");
+~chatplayer("<p,neutral>LOCUSTS?");
+~chatnpc("<p,neutral>Oh, don't worry, it'll only be a little swarm. Now, back to business. So have you read the book?");
+    if (%brain_read_prayers = 0) {
+~chatplayer("<p,neutral>No, not yet.");
+~chatnpc("<p,neutral>Well, you should give it a try now, just in case there is anything else you need. No point in going all the way to Harmony and then back because you need something else.");
+        return;
+    }
+~chatplayer("<p,neutral>Yes, I have.");
+~chatnpc("<p,neutral>Great! Do you have everything you'll need?");
+    if (inv_total(worn, blessedstar) = 0 & inv_total(inv, blessedstar) = 0) {
+~chatplayer("<p,neutral>No, I need to go and get a holy symbol.");
+~chatnpc("<p,neutral>Well, hurry! Who knows what depredations are going on back at Harmony!");
+        return;
+    }
+~chatplayer("<p,neutral>Yes, I have the book and the holy symbol I need.");
+~chatnpc("<p,neutral>Excellent! Back to Harmony!");
+    ~brain_set_progress(^brain_has_book);
+    ~brain_to_harmony;
+    return;
+}
+if (%brain_quest_var = ^brain_gas_warded) {
+~chatnpc("<p,neutral>What did the doctor say?");
+~chatplayer("<p,neutral>I haven't been to see him yet.");
+~chatnpc("<p,neutral>Well, when you do, try your best to persuade him to help.");
+    return;
+}
+if (%brain_quest_var = ^brain_fenk_agreed) {
+~chatnpc("<p,neutral>How goes the plan?");
+~chatplayer("<p,neutral>I'm currently creating a dummy crate filled with fake cats that I will use to trick the werewolves...");
+~chatplayer("<p,neutral>And, you know, thats not the weirdest thing I've ever done...");
+~chatnpc("<p,neutral>Well, I trust you, but this does sound a little...unusual.");
+~chatnpc("<p,neutral>Would you like me to take you to Harmony?");
+    ~brain_offer_harmony;
+    return;
+}
+if (%brain_quest_var = ^brain_fenk_shipped) {
+~chatnpc("<p,neutral>The doctor was delivered safely, although it seems like a bunch of pirates have stolen your cats. Would you like me to take you to Harmony?");
+    ~brain_to_harmony;
+    return;
+}
+if (%brain_quest_var = ^brain_list_given & %brain_barrel_setup = 4) {
+~chatnpc("<p,neutral>So, when will the doctor be ready?");
+~chatplayer("<p,neutral>He'll be ready just as soon as I've killed enough of those sorebones to provide all the equipment he needs.");
+~chatnpc("<p,neutral>Oh, okay. I take it that that explosion was the doors?");
+~chatplayer("<p,neutral>Yes, sorry about that.");
+~chatnpc("<p,neutral>How bad does it look?");
+~chatplayer("<p,neutral>Errrr... Be right back!");
+    return;
+}
+if (%brain_quest_var = ^brain_list_given) {
+~chatnpc("<p,neutral>So, when will the doctor be ready?");
+~chatplayer("<p,neutral>Just as soon as I blow the doors open and get all the things he needs.");
+~chatnpc("<p,neutral>Oh well, that shouldn't... Blow the doors off!?!?");
+~chatplayer("<p,neutral>Only a little. Nothing to worry about, really.");
+~chatnpc("<p,neutral>But...");
+~chatplayer("<p,neutral>Be right back!");
+~chatnpc("<p,neutral>Wait! Do you want me to take you back to the island?");
+    def_int $c = ~p_choice2("Yes, please.", 1, "Not right now, thanks.", 2);
+    if ($c = 1) {
+        ~chatplayer("<p,neutral>Yes, please.");
+        ~brain_to_harmony;
+    } else {
+        ~chatplayer("<p,neutral>Not right now, thanks.");
+    }
+    return;
+}
+~brain_offer_harmony;
+
+[opnpc1,brain_tranquility]
+~brain_mos_talk;
+
+[opnpc3,brain_tranquility]
+if (%brain_quest_var >= ^brain_started) {
+    ~brain_to_harmony;
+}
+
+// Brother Tranquility on Harmony Island (transcript lines 64-89, 104-115, 146-165, 360-389).
+[proc,brain_island_talk]
+if (%brain_quest_var = ^brain_started) {
+    if (%brain_tranquility_intro_chat = 0) {
+~chatplayer("<p,neutral>Zombies! Back away from those monks now!");
+~chatnpc_specific("Zombie monk", brain_zombie_monk_1, "<p,neutral>Wait! Wait! We ARE monks!");
+~chatplayer("<p,neutral>What? Seriously? Zombie monks?");
+~chatnpc_specific("Monk", brain_real_monk_1, "<p,neutral>Honestly, they are with us, and they aren't zombies. Sort of, at any rate.");
+~chatnpc("<p,neutral>It's true. We need your help... will you at least listen to us?");
+~chatplayer("<p,neutral>Okay, but the first one of you that lunges for my brain will be strung up and beaten until they are dead... or very, very sorry.");
+~chatnpc("<p,neutral>Oh, but of course. I understand that this is very confusing. We are a cloistered order of Saradominist monks. We use the island's relative isolation to translate and illuminate books. We even have a treaty with the pirates; they leave us alone and we provide the occasional blessing they might need.");
+~chatnpc("<p,neutral>This morning, however, we were awakened by the sound of a ship running aground and, as we readied ourselves to venture out to look for survivors, zombie pirates poured into the monastery.");
+~chatplayer("<p,neutral>Were they particularly drunken-looking?");
+~chatnpc("<p,neutral>Not that we could tell. They seemed to be being given orders by a twisted little zombie called Mi-Gor and his cadre of sorebones. Some of us, like myself, were dragged away.");
+~chatnpc("<p,neutral>I remember a terrible pain, and then woke up in this body with Mi-Gor nearby, gloating about having 'enhanced' a zombie with a non-rotting brain.");
+~chatnpc("<p,neutral>I laid low, pretending to still be unconscious and, after a while, made my move, freeing the others that had been 'enhanced'. We fought our way to the granary and have barred the doors. We stored our now brainless bodies downstairs in case we can be put back to normal.");
+~chatplayer("<p,neutral>And what have they done as a result?");
+~chatnpc("<p,neutral>It looked like they were going to storm the doors, but then Mi-Gor called them off.");
+~chatplayer("<p,neutral>Called them off? Any idea why?");
+~chatnpc("<p,neutral>No, none whatsoever. Now that you know our plight, will you help us?");
+~chatplayer("<p,neutral>Of course!");
+~chatnpc("<p,neutral>Saradomin be praised! There is a secret tunnel into the monastery under the statue in the garden. If you get inside, you can find out what they are planning and we can counter it.");
+        %brain_tranquility_intro_chat = 1;
+        return;
+    }
+~chatnpc("<p,neutral>So, have you found anything out about the pirates' plans?");
+    def_int $c = ~p_choice2("Could you take me back to port?", 1, "No, nothing yet. What would you recommend doing again?", 2);
+    if ($c = 1) {
+        ~chatplayer("<p,neutral>Could you take me back to port?");
+        ~brain_to_mos;
+    } else {
+~chatplayer("<p,neutral>No, nothing yet. What would you recommend doing again?");
+~chatnpc("<p,neutral>Well, the secret passage into the monastery is located in the gardens. If you pull the statue out of the way you'll be able to get into the tunnels, and from there into the monastery.");
+~chatnpc("<p,neutral>We haven't been down there in a while, so you might want to take some gear to rebuild the stairs in case they have collapsed.");
+~chatplayer("<p,neutral>Thanks!");
+    }
+    return;
+}
+if (%brain_quest_var = ^brain_spied) {
+~chatnpc("<p,neutral>So, have you found anything out about the pirates' plans?");
+~chatplayer("<p,neutral>The pirates are planning on using some sort of sleeping gas to knock you all out! When everyone is unconscious, they are going to come in and take you away for brain-swaps!");
+~chatnpc("<p,neutral>Fiendish! We have to prepare our defence against this threat. I recall something that might well help...");
+~chatplayer("<p,neutral>Is it some sort of potion to counteract the poison?");
+~chatnpc("<p,neutral>No, no. You see, the gas will work on us faster than a normal poison, and a potion would take too long to diffuse through the stomach. No, what I'm thinking of is a prayer written centuries ago by one of the abbots at the Edgeville Monastery.");
+~chatnpc("<p,neutral>He developed a prayer to Saradomin for deliverance from pestilences, plagues and other assorted ills, as he was going deep into the Wilderness where the fumes and brimstone would have choked him if he was not protected.");
+~chatplayer("<p,neutral>Hmm, how come I've never heard of this prayer?");
+~chatnpc("<p,neutral>Well, the abbot was slain by a group of raiders. Apparently his faith was little protection against their repeated sword blows.");
+~chatplayer("<p,neutral>Ouch!");
+~chatnpc("<p,neutral>Anyway, the book of prayers he wrote was stored in the Edgeville Monastery, so you will need to go there and retrieve it. And quickly! Here, I'll take you straight back to Mos Le'Harmless.");
+    ~brain_set_progress(^brain_book_sent);
+    ~brain_to_mos;
+    return;
+}
+if (%brain_quest_var = ^brain_book_sent | %brain_quest_var = ^brain_has_book) {
+~chatnpc("<p,neutral>Quickly, the pirates have released the gas! Use the prayer. The other brothers will help make it powerful enough to cover the whole of the granary.");
+    return;
+}
+if (%brain_quest_var = ^brain_gas_warded) {
+    ~brain_tell_gas_done;
+    return;
+}
+if (%brain_quest_var >= ^brain_fenk_agreed & %brain_quest_var < ^brain_barrelchest_dead) {
+    if (%brain_quest_var = ^brain_operated) {
+~chatnpc("<p,neutral>Owwwww...");
+~chatplayer("<p,neutral>How's the... brain?");
+~chatnpc("<p,neutral>Hurts...");
+~chatplayer("<p,neutral>I guessed. Look, I'm going to head out and kill this Mi-Gor joker before he can get his crew together and sail away. You going to be okay?");
+~chatnpc("<p,neutral>Yeah... wow... spinny room... W-wait... I have a bad feeling about this... The pirates m-must have moved something large into the s-secret room to b-block it, and Mi-Gor mentioned he had a bodyguard. You should be prepared for a f-fierce battle. Have a word with the others.");
+~chatnpc("<p,neutral>They will bless you before you leave. D-do you want me to take you back to the island?");
+        ~brain_set_progress(^brain_told_battle);
+        return;
+    }
+    ~brain_offer_mos;
+    return;
+}
+if (%brain_quest_var = ^brain_barrelchest_dead) {
+~chatplayer("<p,neutral>Well, you'll not have to worry about Mi-Gor anymore. I defeated his creation and he seems to have slipped away.");
+~chatnpc("<p,neutral>Yes, one of the brothers observed him and a few of his sorebones slipping into the water shortly after there was a loud bang from inside the building. It is a pity he escaped, but Saradomin's justice will find him in the end.");
+~chatplayer("<p,neutral>One thing does strike me as odd. He mentioned the name Rabid Jack, which I have heard in connection to zombie pirates before. Can you tell me who that is?");
+~chatnpc("<p,neutral>I cannot, but I do recall hearing it before. One of the pirates on the island said it while in the grip of a terrible fever. The others quietened him down and refused to answer any questions about it. I have no doubt they know who it is, but I get the feeling that they will not tell you.");
+~chatplayer("<p,neutral>Hmm... I'm sure I might be able to get them to say if I persuade them. Still, that's a job for another time. After all that work, I think I might take a bit of a rest.");
+~chatnpc("<p,neutral>Certainly! Saradomin blesses you for your valiant effort! I have a blessed lamp of Saradomin here for you as a reward.");
+    ~mesbox("A buzzing sound comes from nearby.");
+~chatplayer("<p,neutral>Did you hear that?");
+~chatnpc("<p,neutral>Hear what?");
+    ~mesbox("The buzzing sound persists.");
+~chatnpc("<p,neutral>Oh, that? Sounds a little like locusts.");
+~chatplayer("<p,neutral>Er, time for me to be off, I think.");
+    ~brain_finish;
+    return;
+}
+~brain_offer_mos;
+
+// The lines after the prayer (transcript lines 151-165).
+[proc,brain_tell_gas_done]
+if (%brain_extra_var_2 = 0) {
+~chatnpc("<p,neutral>Well done! The power of Saradomin will keep the poison from affecting anyone within these walls.");
+~chatplayer("<p,neutral>So what now? Want me to go and kill the zombies?");
+~chatnpc("<p,neutral>Well, fun as that would be, I was wondering if you could help us get our brains back into the right bodies.");
+~chatplayer("<p,neutral>You know, that was what I was going to suggest next. So what do you want me to do, scrub up and grab a pair of pliers or something?");
+~chatnpc("<p,neutral>No. Just... no. While I trust your skills in all other areas, I can state without fear of contradiction when I say that you are not a brain surgeon.");
+~chatplayer("<p,neutral>Fair enough.");
+~chatnpc("<p,neutral>No, what we want you to do is bring Doctor Fenkenstrain to us to do the operation.");
+~chatplayer("<p,neutral>That evil, demented, eye-rollingly insane butcher? What could you want with him and his twisted... ...brain transplanting... ...cutting edge medical practices?");
+~chatnpc("<p,neutral>In addition to wanting him to come here and help us, we also would like to let the poor soul atone for his sins and for his attempts to meddle in domains into which man was never meant to pry.");
+~chatnpc("<p,neutral>Basically, I think when you tell him we have a werewolf-free place for him here on the island, I'm sure he'll agree to come.");
+~chatplayer("<p,neutral>Well, I can't say I agree with this... but I do appreciate that he's likely the only person that knows his way around the inside of someone's skull.");
+~chatnpc("<p,neutral>You have my word that he will not be able to continue his depraved experiments here on this island and will instead be moulded into a useful and faithful follower of Saradomin. Tell him that he is welcome here in exchange for his help. Want me to take you back to Mos Le'Harmless?");
+    %brain_extra_var_2 = 1;
+}
+~brain_offer_mos;
+
+[proc,brain_offer_mos]
+def_int $c = ~p_choice2("Yes, please.", 1, "Not at the moment, thanks.", 2);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>Yes, please.");
+    ~brain_to_mos;
+} else {
+    ~chatplayer("<p,neutral>Not at the moment, thanks.");
+}
+
+[opnpc1,brain_island_tranquility]
+~brain_island_talk;
+
+// Reciting the prayer book on the island (transcript lines 146-150).
+[opheld2,brain_inv_saradomin_book]
+if (%brain_quest_var ! ^brain_has_book | ~in_brain_island = false) {
+    // No source found: what the book says anywhere else.
+    ~mesbox("Nothing interesting happens.");
+    return;
+}
+if (inv_total(worn, blessedstar) = 0) {
+    // No source found: the wording; the transcript has the player carry a holy symbol (line 139-144).
+    ~mesbox("You need to wear your holy symbol to recite the prayer.");
+    return;
+}
+~mesbox("You recite the prayer and the monks chant along with you.");
+~mesbox("The smell of gas vanishes; the granary has been warded against the knockout effect.");
+~brain_set_progress(^brain_gas_warded);
+~brain_tell_gas_done;
+
+[proc,in_brain_island]()(boolean)
+// Harmony Island is map square n59_44.
+if (coordx(coord) >= 3776 & coordx(coord) < 3840 & coordz(coord) >= 2816 & coordz(coord) < 2880) {
+    return(true);
+}
+return(false);
