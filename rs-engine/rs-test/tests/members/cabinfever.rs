@@ -23,8 +23,40 @@ fn varp(engine: &Engine, name: &str) -> TypeId {
         .id
 }
 
+/// A varbit's base varp and bits, from the cache's varpbit config (fever_* on fever_cannon_var and
+/// fever_extra_var); a plain varp name has none.
+fn bits(name: &str) -> Option<(&'static str, u32, u32)> {
+    Some(match name {
+        "fever_cannon" => ("fever_cannon_var", 1, 4),
+        "fever_cannon_ammo" => ("fever_cannon_var", 7, 8),
+        "fever_holes_in_the_hull" => ("fever_cannon_var", 28, 31),
+        "fever_hole_1" => ("fever_extra_var", 2, 3),
+        "fever_hole_2" => ("fever_extra_var", 6, 7),
+        "fever_hole_3" => ("fever_extra_var", 8, 9),
+        _ => return None,
+    })
+}
+
+fn raw(engine: &Engine, client: &HarnessClient, base: &str) -> i32 {
+    let id = varp(engine, base);
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(id.g2())
+        .as_int()
+}
+
 fn set(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
-    let id = varp(engine, name);
+    let (base, value) = match bits(name) {
+        Some((base, start, end)) => {
+            let mask = (((1u64 << (end - start + 1)) - 1) as i32) << start;
+            let old = raw(engine, client, base);
+            (base, (old & !mask) | ((value << start) & mask))
+        }
+        None => (name, value),
+    };
+    let id = varp(engine, base);
     engine
         .harness_player_mut(client.pid)
         .unwrap()
@@ -33,13 +65,13 @@ fn set(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
 }
 
 fn get(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
-    let id = varp(engine, name);
-    engine
-        .harness_player(client.pid)
-        .unwrap()
-        .vars
-        .get(id.g2())
-        .as_int()
+    match bits(name) {
+        Some((base, start, end)) => {
+            let mask = ((1u64 << (end - start + 1)) - 1) as i32;
+            (raw(engine, client, base) >> start) & mask
+        }
+        None => raw(engine, client, name),
+    }
 }
 
 fn total(engine: &Engine, client: &HarnessClient, obj: &str) -> u32 {
