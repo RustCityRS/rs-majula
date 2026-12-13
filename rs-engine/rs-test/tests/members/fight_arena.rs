@@ -315,20 +315,9 @@ fn fight_arena_fights() {
         assert!(npc_nid(engine, "general_khazard").is_some(), "the General steps in");
 
         // The General frees the Servils (12) and is fought.
-        for tick in 0..400 {
-            engine.cycle();
-            assert!(
-                engine.harness_player(client.pid).is_some(),
-                "the player is gone at wait tick {tick}: {:?}",
-                engine.script_errors.take()
-            );
-            if tick % 20 == 0 {
-                client.send(rs_protocol::network::game::client_prot::ClientProt::NoTimeout, &[]);
-            }
-            if stage(engine, &client) == 12 {
-                break;
-            }
-        }
+        // The General's speech after Bouncer: read on to the end.
+        let t = converse(engine, &mut client, &[], 400);
+        assert!(t.said("They may go."), "{:?}", t.texts);
         let mut now = stage(engine, &client);
         if now == 11 {
             let _ = talk(engine, &mut client, "justin_servil", &[]);
