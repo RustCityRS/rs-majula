@@ -182,7 +182,9 @@ fn back_to_my_roots_from_start_to_sealed_pot() {
         for stat in [16usize, 19, 18, 8] {
             // Agility, Farming, Slayer, Woodcutting.
             let level = [55, 53, 59, 72][[16usize, 19, 18, 8].iter().position(|&s| s == stat).unwrap()];
-            engine.harness_player_mut(client.pid).unwrap().stats.levels[stat] = level;
+            let stats = &mut engine.harness_player_mut(client.pid).unwrap().stats;
+            stats.levels[stat] = level;
+            stats.base_levels[stat] = level;
         }
 
         let opening = talk(
