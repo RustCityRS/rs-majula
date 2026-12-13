@@ -176,14 +176,71 @@ fn set_xp(engine: &mut Engine, client: &HarnessClient, skill: usize, xp: i32) {
     player.stats.xp[skill] = xp;
 }
 
+/// Puts one of the quest's npcs next to the player with the test cheat.
+fn spawn(engine: &mut Engine, client: &mut HarnessClient, which: u8) {
+    engine.harness_player_mut(client.pid).unwrap().staff_mod_level =
+        rs_entity::player::StaffModLevel::Maintainer;
+    client.client_cheat(&format!("glo3_spawn {which}"));
+    settle(engine, client, 3);
+}
+
+fn talk(engine: &mut Engine, client: &mut HarnessClient, name: &str, choices: &[&str]) -> Conversation {
+    let (nid, ..) = npcs(engine, name).into_iter().next().unwrap_or_else(|| panic!("{name} is spawned"));
+    talk_to(client, nid);
+    let c = converse(engine, client, choices, 400);
+    assert!(c.unanswered.is_none(), "{:?}", c.unanswered);
+    settle(engine, client, 4);
+    c
+}
+
+fn stats(engine: &mut Engine, client: &HarnessClient, level: i32) {
+    for skill in [THIEVING, AGILITY, RUNECRAFT, CONSTRUCTION] {
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.stats.levels[skill] = level as u8;
+        player.stats.base_levels[skill] = level as u8;
+    }
+}
+
 /// Without the requirements Golrie does not start the quest.
 #[test]
 fn golrie_wants_the_requirements() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "glo_req", 0);
-        talk_near(engine, &mut client, "glo3_golrie_tgv", &[]);
-        assert_eq!(stage(engine, &client), 0);
+        let t = talk_near(engine, &mut client, "golrie_waterfall_quest", &[]);
+        assert_eq!(stage(engine, &client), 0, "{:?}", t.texts);
+        assert!(!t.said("letter"), "{:?}", t.texts);
+        no_errors(engine);
+    });
+}
+
+/// From Golrana to the quiz: the Golrana scene, the mountains, Ilfeen, the quiz, the reunion.
+#[test]
+fn the_quest_runs_from_the_letter_to_the_reunion() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "glo_run", 0);
+        stats(engine, &client, 70);
+        set_var(engine, &client, "glo3_var1", 10);
+        spawn(engine, &mut client, 0);
+        let t = talk(engine, &mut client, "glo3_golrana_tgv", &[]);
+        assert_eq!(stage(engine, &client), 15, "{:?}", t.texts);
+        assert!(t.said("quest apprentice"), "{:?}", t.texts);
+
+        set_var(engine, &client, "glo3_var1", 31);
+        spawn(engine, &mut client, 2);
+        talk(engine, &mut client, "glo3_ilfeen", &[]);
+        assert_eq!(stage(engine, &client), 32);
+
+        set_var(engine, &client, "glo3_var1", 85);
+        spawn(engine, &mut client, 3);
+        talk(
+            engine,
+            &mut client,
+            "glo3_bolrie_arpos_sitting",
+            &["fell down the shaft", "Ilfeen", "Gena", "42", "The Grand Tree"],
+        );
+        assert_eq!(stage(engine, &client), 95);
         no_errors(engine);
     });
 }
@@ -197,7 +254,8 @@ fn the_reunion_completes_the_quest() {
         for skill in [THIEVING, AGILITY, RUNECRAFT, CONSTRUCTION] {
             set_xp(engine, &client, skill, 0);
         }
-        let t = talk_near(engine, &mut client, "glo3_bolrie_tgv", &[]);
+        spawn(engine, &mut client, 4);
+        let t = talk(engine, &mut client, "glo3_bolrie_tgv", &[]);
         settle(engine, &mut client, 8);
         assert_eq!(stage(engine, &client), COMPLETE, "{:?}", t.texts);
         assert_eq!(xp(engine, &client, THIEVING), 600_000, "60,000 Thieving xp");
