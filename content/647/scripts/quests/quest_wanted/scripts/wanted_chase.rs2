@@ -132,7 +132,7 @@ if ($done = 6) return(~wanted_square(0_45_75_0_0));
 return(~wanted_square(~wanted_clue_zone(~wanted_clue_get)));
 
 [proc,wanted_give](namedobj $obj, int $count)
-if (inv_freespace(inv) < 1 & oc_stackable($obj) = ^false) {
+if (inv_freespace(inv) < 1 & oc_stackable($obj) = false) {
     obj_add(coord, $obj, $count, 300);
     mes("Your inventory is full, so it falls to the ground.");
     return;
@@ -228,8 +228,8 @@ p_delay(2);
 // Returns true when the scan was at the right place and has been handled.
 [proc,wanted_chase_scan]()(boolean)
 def_int $done = ~wanted_scans_done;
-if ($done = 0 | %wanted_mission19 = 1 | %wanted_mission19complete = 1) return(^false);
-if (~wanted_clue_here($done) = ^false) return(^false);
+if ($done = 0 | %wanted_mission19 = 1 | %wanted_mission19complete = 1) return(false);
+if (~wanted_clue_here($done) = false) return(false);
 ~wanted_scan_mark(add($done, 1));
 if ($done = 1) {
     ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>You again???");
@@ -254,7 +254,7 @@ if ($done = 1) {
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I'm not sure how much help in tracking him that is.");
     ~chatplayer("<p,neutral>More than you might think Savant. This type of cape used to be called the Cape of Champions...");
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well I still don't know what help that is, but if you have an idea where he might be you should head there immediately.");
-    return(^true);
+    return(true);
 }
 if ($done = 2) {
     ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Well now, I am beginning to get sick of your constant interference!");
@@ -269,7 +269,7 @@ if ($done = 2) {
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Let's see if I grabbed anything useful from him while he was teleporting...");
     ~wanted_clue_random;
     ~chatplayer("<p,neutral>Okay, I'm on my way. This Solus guy is really beginning to get on my nerves!");
-    return(^true);
+    return(true);
 }
 if ($done = 3) {
     ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>This is getting very tiresome!");
@@ -305,7 +305,7 @@ if ($done = 3) {
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>You should probably take a minute to restock on supplies and heal up though <displayname>.");
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I know we can find him and bring him to justice, but we don't want you dying while doing so!");
     ~chatplayer("<p,neutral>Okay Savant, I'll heal up, then go looking for him amongst the Dorgeshuun.");
-    return(^true);
+    return(true);
 }
 if ($done = 4) {
     ~chatnpc_specific("Woman", wanted_solus_fake_woman, "<p,happy>Oh thank you, you have freed me!");
@@ -334,7 +334,7 @@ if ($done = 4) {
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Let's see what we managed to snag in the scan this time!");
     ~wanted_clue_random;
     ~chatplayer("<p,neutral>Okay, I'm on my way - and Solus had better watch out, I am up to here with his annoying tricks!");
-    return(^true);
+    return(true);
 }
 if ($done = 5) {
     ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Well you ARE a persistent <text_gender("fellow", "madam")> aren't you?");
@@ -346,7 +346,7 @@ if ($done = 5) {
     npc_setmode(opplayer2);
     %wanted_mission18 = 1;
     ~chatnpc_specific("Black Knight", wanted_summoned_black_knight, "<p,angry>Solus commands you to die now!");
-    return(^true);
+    return(true);
 }
 // The seventh scan, at the Rune Essence mine.
 %wanted_mission19 = 1;
@@ -369,7 +369,7 @@ while ($i < 15) {
 ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>You'll never take me alive!");
 spotanim_pl(wanted_teleport, 0, 0);
 npc_findallany(coord, 10, ^vis_off);
-while (npc_findnext = ^true) {
+while (npc_findnext = true) {
     if (npc_type = wanted_white_ranger) npc_del;
 }
 ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>You... You meddlesome... You meddlesome freak!");
@@ -378,12 +378,12 @@ while (npc_findnext = ^true) {
 npc_add(map_findsquare(coord, 0, 3, ^map_findsquare_lineofsight), wanted_solus_attackable, 1000);
 %npc_aggressive_player = uid;
 npc_setmode(opplayer2);
-return(^true);
+return(true);
 
 [ai_queue3,wanted_summoned_black_knight]
 gosub(npc_death);
-if (p_finduid(%npc_aggressive_player) = ^true) {
-    queue(wanted_knight_dead, 0);
+if (p_finduid(%npc_aggressive_player) = true) {
+    queue(wanted_knight_dead, 0, 0);
 }
 
 [queue,wanted_knight_dead]
@@ -396,8 +396,8 @@ if (p_finduid(%npc_aggressive_player) = ^true) {
 
 [ai_queue3,wanted_solus_attackable]
 gosub(npc_death);
-if (p_finduid(%npc_aggressive_player) = ^true) {
-    queue(wanted_solus_dead, 0);
+if (p_finduid(%npc_aggressive_player) = true) {
+    queue(wanted_solus_dead, 0, 0);
 }
 
 [queue,wanted_solus_dead]

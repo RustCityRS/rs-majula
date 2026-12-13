@@ -168,7 +168,7 @@ if (inv_total(inv, wanted_solus_trophy) > 0) {
     ~chatplayer("<p,happy>Well of course I do! I have it right here!");
     ~chatnpc("<p,neutral>Well hand it over then, and let's see it!");
     inv_del(inv, wanted_solus_trophy, 1);
-    queue(wanted_complete, 0);
+    queue(wanted_complete, 0, 0);
     ~chatnpc("<p,neutral>Now that you are a White Knight I should perhaps explain a little about how our system works.");
     ~chatnpc("<p,neutral>Sadly we are not as rich as we once were, and there are many White Knights who foolishly lose their combat equipment.");
     ~chatnpc("<p,neutral>We do not think it fair to make a profit from our brethren, so we will sell you equipment at cost, and rebuy it at the same cost, but we will only sell equipment to those we consider responsible enough to wield it correctly.");

@@ -62,7 +62,7 @@ if (%wanted_daquarius_hint = 1) {
 
 // The black knights' kill message of the transcript ("Upon killing a Black Knight").
 [proc,wanted_black_knight_killed]
-if (npc_findhero = ^false) {
+if (npc_findhero = false) {
     return;
 }
 if (%wanted_main >= ^wanted_savant & %wanted_main < ^wanted_complete & %wanted_daquarius_hint = 1 & %wanted_black_knight_dead = 0) {

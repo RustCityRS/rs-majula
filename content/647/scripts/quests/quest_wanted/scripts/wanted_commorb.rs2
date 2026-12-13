@@ -13,7 +13,7 @@ if (%wanted_main < ^wanted_savant | %wanted_main >= ^wanted_complete) {
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I can't run a scan until I have been given an assignment, <displayname>. Savant out.");
     return;
 }
-if (~wanted_in_canifis = ^true & %wanted_main = ^wanted_canifis) {
+if (~wanted_in_canifis = true & %wanted_main = ^wanted_canifis) {
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Okay <displayname>, I'm going to begin a low level scan for Solus now...");
     ~chatplayer("<p,quiz>Any signs?");
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Hmmm... These readings are very strange... There's... SOMETHING here... You know, I'm sure I've seen readings like this somewhere before...");
@@ -53,7 +53,7 @@ if (~wanted_in_canifis = ^true & %wanted_main = ^wanted_canifis) {
     ~wanted_set_progress(^wanted_arrived);
     return;
 }
-if (~wanted_in_canifis = ^true & %wanted_main = ^wanted_arrived) {
+if (~wanted_in_canifis = true & %wanted_main = ^wanted_arrived) {
     ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,quiz>What the...?");
     ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Well well well! I was wondering when the White Knights would come looking for me!");
     ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Well you'll have to be quicker than that, my friend!");
@@ -73,7 +73,7 @@ if (~wanted_in_canifis = ^true & %wanted_main = ^wanted_arrived) {
     return;
 }
 if (%wanted_main = ^wanted_scanned1) {
-    if (~wanted_chase_scan = ^true) {
+    if (~wanted_chase_scan = true) {
         return;
     }
 }
@@ -213,7 +213,7 @@ def_int $option = ~p_choice3("Solus Observation Record 1", 1, "Solus Observation
 if ($option = 3) {
     return;
 }
-if (~wanted_in_castle = ^false) {
+if (~wanted_in_castle = false) {
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Our observation records are classified, you can't go viewing them in unsecure areas. I recommend you secure youself within the White Knights' Castle if you want to watch it.");
     return;
 }

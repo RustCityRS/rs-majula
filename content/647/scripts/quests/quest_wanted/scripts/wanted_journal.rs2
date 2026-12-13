@@ -19,7 +19,7 @@ if (%wanted_main = ^wanted_not_started) {
 } else if (%wanted_mission19complete = 1) {
     $text = "@str@I defeated Solus Dellagar.|@dbl@I must take his hat to @dre@Sir Amik Varze@dbl@ to be made a White Knight.";
 } else if (%wanted_main = ^wanted_scanned1) {
-    $text = "@dbl@I have scanned @dre@" + tostring(~wanted_scans_done) + "@dbl@ of Solus Dellagar's locations with my @dre@Communication Orb@dbl@. I must keep chasing him.";
+    $text = "@dbl@I have scanned @dre@<tostring(~wanted_scans_done)>@dbl@ of Solus Dellagar's locations with my @dre@Communication Orb@dbl@. I must keep chasing him.";
 } else {
     $text = "@dbl@I am tracking down @dre@Solus Dellagar@dbl@ with @dre@Savant@dbl@ and my @dre@Communication Orb@dbl@.";
 }
