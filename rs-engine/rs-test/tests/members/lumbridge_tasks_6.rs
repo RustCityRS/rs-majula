@@ -432,6 +432,9 @@ fn a_cooked_crayfish_or_herring_completes_its_task_and_a_burnt_one_does_not() {
             let (fire, id) = (loc_id(engine, "fire"), obj_id(engine, raw));
             let (mut burnt, mut done) = (0, 0);
             for _ in 0..20 {
+                // Each cook's xp must not carry the cook to level 6: that level-up queues the level
+                // Tasks, which would then land in this cook's messages.
+                engine.harness_player_mut(client.pid).unwrap().stats.xp[COOKING] = 4000;
                 give(engine, &client, &[(raw, 1)]);
                 let held = total(engine, &client, cooked);
                 client.op_loc_t(LUMBRIDGE.0, LUMBRIDGE.1, fire, BACKPACK, 0, id);
