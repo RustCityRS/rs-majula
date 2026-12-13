@@ -16,6 +16,9 @@ if(%phoenixgang = ^phoenixgang_started) {
     return;
 }
 ~chatnpc("<p,neutral>Hello stranger.");
+if (%lost_tribe_quest = ^lost_tribe_brooch_shown) {
+    @lost_tribe_reldo;
+}
 if(%squire = ^squire_started & %phoenixgang = ^phoenixgang_not_started) { // knights sword started and arrav not started
     @multi4("I'm in search of a quest.", reldo_phoenixstart, "Do you have anything to trade?", reldo_trade, "What do you do?", reldo_what_do, "What do you know about the Imcando dwarves?", reldo_imcando_dwaves);
 } else if(%squire = ^squire_started) { // knights sword started and arrav in progress

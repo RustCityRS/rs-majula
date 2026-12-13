@@ -1,0 +1,478 @@
+// The Lost Tribe (2011, rev 647). Sources:
+//   T = the wiki's dialogue transcript, "The Lost Tribe/Transcript", oldid=6655700 (2012-11-22).
+//   Q = the wiki's quest page, "The Lost Tribe", oldid=557353 (2011).
+//   C = cache 786: struct_580 (requirements, start tile), quest config 37, the multiloc and
+//       multinpc tables that show what each stage looks like.
+// Stage numbers are ours (see quest_lost_tribe.constant); lines with no source are marked.
+
+// Speakers.
+[proc,lost_tribe_sigmund_says](string $line)
+~chatnpc_specific("Sigmund", lost_tribe_sigmund, $line);
+
+[proc,lost_tribe_duke_says](string $line)
+~chatnpc_specific("Duke Horacio", duke_of_lumbridge, $line);
+
+[proc,lost_tribe_mistag_says](string $line)
+~chatnpc_specific("Mistag", lost_tribe_mistag, $line);
+
+[proc,lost_tribe_urtag_says](string $line)
+~chatnpc_specific("Ur-tag", lost_tribe_cutscene_urtag, $line);
+
+// No source found: which citizen saw it. T says only "one of these people". Ours: the player's uid
+// picks one of the four, fixed per player.
+[proc,lost_tribe_witness]()(int)
+return(modulo(uid, 4));
+
+[proc,lost_tribe_witness_name]()(string)
+def_int $w = ~lost_tribe_witness;
+if ($w = 0) {
+    return("Cook");
+} else if ($w = 1) {
+    return("Hans");
+} else if ($w = 2) {
+    return("Father Aereck");
+}
+return("Bob");
+
+// Start of the quest (Sigmund). T "Basement Intruder"; the requirements are struct_580 (C).
+[proc,lost_tribe_requirements_met]()(boolean)
+if (%gobdip_main ! ^gobdip_complete | %runemysteries ! ^runemysteries_complete) {
+    return(false);
+}
+if (stat(mining) < 17 | stat(agility) < 13 | stat(thieving) < 13) {
+    return(false);
+}
+return(true);
+
+[label,lost_tribe_start]
+~chatplayer("<p,quiz>Do you have any quests for me?");
+if (~lost_tribe_requirements_met = false) {
+    // 289's line (kept from the old stub).
+    ~chatnpc("<p,neutral>Not really. I suppose if you want to make yourself|useful, there are always evil monsters to slay.");
+    ~mesbox("You do not meet all of the requirements to start|The Lost Tribe quest.");
+    return;
+}
+~chatnpc("<p,neutral>There was recently some damage to the castle cellar. Part of the wall has collapsed. The Duke insists that it was an earthquake, but I think some kind of monsters are to blame. You should ask other people around the town if they saw anything.");
+if (~quest_intro(struct_580) = true) {
+    %lost_tribe_quest = ^lost_tribe_started;
+    ~send_quest_progress(^questlist_lost_tribe, %lost_tribe_quest, ^lost_tribe_complete);
+    return;
+}
+// No source found for the line after declining; 289's wording.
+~chatplayer("<p,neutral>Not right now.");
+
+// Questioning the citizens (T "Questioning the Citizens"). Returns true if the player asked about
+// the cellar. No source found: how the question is offered; ours is a menu at stage 1 beside "I'd
+// like to talk about something else."
+[proc,lost_tribe_citizen](int $who)(boolean)
+if (%lost_tribe_quest ! ^lost_tribe_started) {
+    return(false);
+}
+if (~p_choice2("Do you know what happened in the castle cellar?", 1, "I'd like to talk about something else.", 2) = 2) {
+    return(false);
+}
+if ($who = 0) {
+    ~chatplayer("<p,quiz>Do you know what happened in the castle cellar?");
+} else if ($who = 1) {
+    ~chatplayer("<p,quiz>Do you know what happened in the cellar?");
+} else {
+    ~chatplayer("<p,quiz>Do you know what happened in the castle cellar?");
+}
+if (~lost_tribe_witness ! $who) {
+    if ($who = 0) {
+        ~chatnpc("<p,sad>Oh no, it's terrible, isn't it? There was rock dust everywhere, it got on all my ingredients!");
+    } else if ($who = 1) {
+        ~chatnpc("<p,angry>The wall collapsed. I had to spend all day clearing it up! The Duke says it was an earthquake.");
+    } else if ($who = 2) {
+        ~chatnpc("<p,sad>It's a shame, isn't it? The castle is even older than this church, and so it's terrible that it would be damaged, even if it's only the cellar.");
+    } else {
+        ~chatnpc("<p,angry>No. But we should find whoever is responsible and slay them! With an axe!");
+    }
+    return(true);
+}
+~chatnpc("<p,neutral>Last night I was in the kitchen and I heard a noise from the cellar. I opened the trapdoor and saw a creature dart into a hole in the wall. It looked a bit like a goblin, but it had big bulging eyes. It wasn't wearing armour, but it had this odd helmet with a light on it. The tunnel was too dark for me to follow it, so I went to tell the Duke. But when we went down to the cellar the hole had been blocked up, and no one believes me.");
+~chatplayer("<p,happy>I believe you.");
+~chatnpc("<p,happy>Thank you, <displayname>! If you can convince the Duke I'm telling the truth then we can get to the bottom of this mystery.");
+%lost_tribe_quest = ^lost_tribe_witness_believed;
+return(true);
+
+// The Duke's extra menu option for the stage, as the number of its scene (0: none). T "Notifying
+// the Duke", "The Brooch", "War?", "Stolen Silverware", "Sigmund's Sacking".
+[proc,lost_tribe_duke_scene]()(int)
+if (%lost_tribe_quest = ^lost_tribe_witness_believed) {
+    return(1);
+}
+if (%lost_tribe_quest = ^lost_tribe_tunnel_dug & inv_total(inv, lost_tribe_brooch) > 0) {
+    return(2);
+}
+if (%lost_tribe_quest = ^lost_tribe_emotes_taught) {
+    return(3);
+}
+if (%lost_tribe_quest = ^lost_tribe_war_warned) {
+    if (%lost_tribe_contact = ^lost_tribe_contact_mistag) {
+        return(4);
+    }
+    if (%lost_tribe_contact = ^lost_tribe_contact_silverware & inv_total(inv, lost_tribe_silverware) > 0) {
+        return(5);
+    }
+}
+if (%lost_tribe_quest = ^lost_tribe_treaty_given & inv_total(inv, lost_tribe_treaty) = 0) {
+    return(6);
+}
+return(0);
+
+[proc,lost_tribe_duke_option](int $scene)(string)
+if ($scene = 1) {
+    def_string $w = ~lost_tribe_witness_name;
+    return("<$w> says he saw something in the cellar. Like a goblin, with big eyes.");
+} else if ($scene = 2) {
+    return("I dug through the rubble in the cellar and found a tunnel! On the ground I found this brooch.");
+} else if ($scene = 3) {
+    return("I spoke to the generals in the Goblin Village. They told me about an ancient goblin tribe that went to live underground.");
+} else if ($scene = 4) {
+    return("I've made contact with the cave goblins. They say they were following a seam and broke into the cellar by mistake.");
+} else if ($scene = 5) {
+    return("I found the missing silverware in the HAM cave!");
+}
+// No source found: the line to ask for another treaty.
+return("I lost the peace treaty.");
+
+[label,lost_tribe_duke_talk](int $scene)
+def_string $w = ~lost_tribe_witness_name;
+if ($scene = 1) {
+    ~chatplayer("<p,neutral><$w> says he saw something in the cellar. Like a goblin, with big eyes.");
+    ~lost_tribe_duke_says("<p,neutral>Yes, he mentioned that to me. But I think he was imagining things. Goblins live in natural caves but everyone knows they don't have the wit to make their own tunnels.");
+    ~lost_tribe_sigmund_says("<p,angry>Yes your grace, but if there is any possibility that this is a goblin incursion then we should take that possibility very seriously!");
+    ~chatplayer("<p,neutral>I think we should at least investigate.");
+    if (%dragonquest >= ^dragon_complete) {
+        def_string $him = text_gender("him", "her");
+        ~lost_tribe_sigmund_says("<p,neutral>Your grace, this is the adventurer who defeated the dragon Elvarg. I think you should listen to <$him>.");
+    }
+    ~lost_tribe_duke_says("<p,neutral>Hmm, very well. I give you permission to investigate this mystery. If there is a blocked tunnel then perhaps you should try to un-block it.");
+    %lost_tribe_quest = ^lost_tribe_duke_permission;
+} else if ($scene = 2) {
+    ~chatplayer("<p,neutral>I dug through the rubble in the cellar and found a tunnel! On the ground I found this brooch.");
+    ~lost_tribe_duke_says("<p,neutral>I've never seen anything like that before. It doesn't come from Lumbridge. What do you think, Sigmund?");
+    ~lost_tribe_sigmund_says("<p,neutral>It is unknown to me, your grace. But the fact is there is enough to prove <displayname>'s story. It must have been dropped by a goblin as it fled.");
+    ~lost_tribe_duke_says("<p,neutral>I've never heard of a goblin wearing something so well-crafted.");
+    ~lost_tribe_sigmund_says("<p,angry>Then it must have been stolen!");
+    ~lost_tribe_duke_says("<p,neutral>But it wasn't stolen from us. Where could it be from?");
+    ~lost_tribe_sigmund_says("<p,angry>That doesn't matter! You said yourself that goblins couldn't have made that, so they must have stolen it from somewhere. Horrible, thieving goblins have broken into our cellar! We must retaliate immediately! First we should wipe out the goblins east of the river, then we can march on the goblin village to the north-west...");
+    ~lost_tribe_duke_says("<p,neutral>I will not commit troops until I have proof that goblins are behind this. <displayname>, please find out what you can about this brooch. The librarian in Varrock might be able to help identify the symbol.");
+    %lost_tribe_quest = ^lost_tribe_brooch_shown;
+} else if ($scene = 3) {
+    ~chatplayer("<p,neutral>I spoke to the generals in the Goblin Village. They told me about an ancient goblin tribe that went to live underground.");
+    ~lost_tribe_sigmund_says("<p,angry>What more proof do we need? Nasty, smelly goblins have been living under our feet all this time! We must crush them at once!");
+    ~lost_tribe_duke_says("<p,neutral>Hmm, perhaps you are right. I will send word to the army to prepare for an underground assault. <displayname>, I would still like you to find out more about this tribe. It cannot hurt to know one's enemy.");
+    %lost_tribe_quest = ^lost_tribe_war_warned;
+} else if ($scene = 4) {
+    ~chatplayer("<p,neutral>I've made contact with the cave goblins. They say they were following a seam and broke into the cellar by mistake.");
+    ~lost_tribe_sigmund_says("<p,angry>And I suppose you believe them, goblin-lover?");
+    ~chatplayer("<p,neutral>Well, they seemed friendlier than most goblins, and nothing was taken from the cellar.");
+    ~lost_tribe_duke_says("<p,neutral>Actually, something was taken. Sigmund has informed me that some of the castle silverware is missing from the cellar. Unless it is returned, I am afraid I will have no option but war.");
+    %lost_tribe_contact = ^lost_tribe_contact_silverware;
+} else if ($scene = 5) {
+    ~chatplayer("<p,happy>I found the missing silverware in the HAM cave!");
+    ~lost_tribe_duke_says("<p,angry>Sigmund! Is this your doing?");
+    ~lost_tribe_sigmund_says("<p,sad>Of...of course not! The goblins must have, um, dropped the silverware as they ran away.");
+    ~lost_tribe_duke_says("<p,angry>Don't lie to me! I knew you were a HAM member but I didn't think you would stoop to this. You are dismissed from my service.");
+    ~lost_tribe_sigmund_says("<p,angry>But don't you see it was for the best? For goblins to be living under our feet like this... ugh. It doesn't matter how civilized they are: all sub-human species must be wiped out!");
+    ~lost_tribe_duke_says("<p,angry>That's enough! Get out of my castle now! I see I was ill-advised. Unless there is an act of aggression by the cave goblins there is no need for war.");
+    inv_del(inv, lost_tribe_silverware, 1);
+    %lost_tribe_sigmund_leaving = 1;
+    %lost_tribe_quest = ^lost_tribe_treaty_given;
+    ~mesbox("The Duke writes a document and signs it.");
+    inv_add(inv, lost_tribe_treaty, 1);
+    ~lost_tribe_duke_says("<p,neutral>This peace treaty specifies the border between Lumbridge and the Cave Goblin realm. Please take it to the cave goblins and tell them I would like to meet with their leader to sign it.");
+} else {
+    // No source found: the replacement treaty; ours (the Duke gives the same document again).
+    ~chatplayer("<p,sad>I lost the peace treaty.");
+    ~lost_tribe_duke_says("<p,neutral>Then I will write another. Please take it to the cave goblins and tell them I would like to meet with their leader to sign it.");
+    inv_add(inv, lost_tribe_treaty, 1);
+}
+
+// Sigmund: the stage's own talk (T), below the greeting.
+[label,lost_tribe_sigmund_talk]
+if (%lost_tribe_quest = ^lost_tribe_not_started) {
+    if (~p_choice2("Do you have any quests for me?", 1, "Who are you?", 2) = 1) {
+        @lost_tribe_start;
+    }
+    ~chatplayer("<p,quiz>Who are you?");
+    ~chatnpc("<p,neutral>I'm the Duke's advisor.");
+    ~chatplayer("<p,quiz>Can you give me any advice then?");
+    ~chatnpc("<p,neutral>I only advise the Duke. But if you want to make|yourself useful, there are evil goblins to slay on the|other side of the river.");
+    return;
+}
+def_string $report = "";
+def_string $w = ~lost_tribe_witness_name;
+if (%lost_tribe_quest = ^lost_tribe_witness_believed) {
+    $report = "<$w> says he saw something in the cellar. Like a goblin, with big eyes.";
+} else if (%lost_tribe_quest = ^lost_tribe_tunnel_dug) {
+    $report = "I dug through the rubble in the cellar and found a tunnel!";
+} else if (%lost_tribe_quest = ^lost_tribe_emotes_taught) {
+    $report = "I spoke to the generals in the Goblin Village. They told me about an ancient goblin tribe that went to live underground.";
+} else if (%lost_tribe_quest = ^lost_tribe_war_warned & %lost_tribe_contact = ^lost_tribe_contact_mistag) {
+    $report = "I've made contact with the cave goblins. They say they were following a seam and broke into the cellar by mistake.";
+}
+if (string_length($report) = 0) {
+    // No source found: Sigmund's lines at the other stages.
+    ~chatnpc("<p,neutral>Have you found out anything yet?");
+    return;
+}
+if (~p_choice2($report, 1, "Who are you?", 2) = 2) {
+    ~chatplayer("<p,quiz>Who are you?");
+    ~chatnpc("<p,neutral>I'm the Duke's advisor.");
+    return;
+}
+~chatplayer("<p,neutral><$report>");
+if (%lost_tribe_quest = ^lost_tribe_witness_believed) {
+    ~chatnpc("<p,angry>A goblin? This validates my suspicion! We should tell the Duke!");
+} else if (%lost_tribe_quest = ^lost_tribe_tunnel_dug) {
+    ~chatnpc("<p,angry>See, it was goblins! You should tell the Duke.");
+} else if (%lost_tribe_quest = ^lost_tribe_emotes_taught) {
+    ~chatnpc("<p,angry>I don't see how there can be any more doubt. You should tell the Duke at once!");
+} else {
+    ~chatnpc("<p,angry>And I suppose you believe them, goblin-lover?");
+}
+
+// Rubble in the cellar (Mine, C: lost_tribe_cellar_hole_blocking). Q/T: "You dig a narrow tunnel
+// through the rocks." No source found: the refusals below, and that the pickaxe is only checked
+// for being held.
+[oploc1,lost_tribe_cellar_hole_blocking]
+if (%lost_tribe_quest < ^lost_tribe_duke_permission) {
+    mes("You have no reason to dig through this rubble.");
+    return;
+}
+if (~pickaxe_checker = null) {
+    mes("You need a pickaxe to dig through the rubble.");
+    return;
+}
+mes("You dig a narrow tunnel through the rocks.");
+p_delay(2);
+if (%lost_tribe_quest = ^lost_tribe_duke_permission) {
+    %lost_tribe_quest = ^lost_tribe_tunnel_dug;
+}
+
+// The hole between the cellar and the cave (Squeeze-through, 13 Agility from struct_580). The
+// tiles are our reading of the maps (l50_150): the cellar floor at 18,18 and the cave floor at
+// 22,18, either side of the hole at 20,18.
+[oploc1,lost_tribe_cavewall_hole_walldecor]
+if (stat(agility) < 13) {
+    mes("You need an Agility level of 13 to squeeze through the hole.");
+    return;
+}
+mes("You squeeze through the hole.");
+p_delay(2);
+if (modulo(coordx(coord), 64) < 20) {
+    p_telejump(0_50_150_22_18);
+} else {
+    p_telejump(0_50_150_18_18);
+}
+
+// The second tunnel, south of the cave (C: lost_tribe_hole_2 and varbit hole_2_dug). No source
+// found: the messages.
+[oploc1,lost_tribe_hole_2]
+if (%lost_tribe_hole_2_dug = 0) {
+    if (~pickaxe_checker = null) {
+        mes("You need a pickaxe to dig through the rubble.");
+        return;
+    }
+    mes("You dig through the rubble.");
+    p_delay(2);
+    %lost_tribe_hole_2_dug = 1;
+    return;
+}
+mes("You squeeze through the hole.");
+
+// The library book (T "Reldo"): "You take the book from the bookcase."
+[oploc1,lost_tribe_bookcase]
+if (%lost_tribe_quest ! ^lost_tribe_brooch_shown) {
+    mes("You search the bookcase but find nothing of interest.");
+    return;
+}
+~chatplayer("<p,neutral>'A History of the Goblin Race'. This must be the goblin book I was looking for.");
+inv_add(inv, lost_tribe_book, 1);
+mes("You take the book from the bookcase.");
+%lost_tribe_quest = ^lost_tribe_book_taken;
+
+// The generals (T "The Goblin Generals"), at the stage the book was taken. Player lines that
+// the transcript leaves without a reply loop back to the menu.
+[label,lost_tribe_generals]
+~chatplayer("<p,quiz>Have you ever heard of the Dorgeshuun?");
+~gobdip_bentnoze("<p,goblinchat>Dorgeshuun? That old goblin legend. Lost tribe.");
+~gobdip_wartface("<p,goblinchat>In time of much-war there many tribes. Big High War-God send Dorgesh tribe to fight beardy-short-people in mountains.");
+~gobdip_bentnoze("<p,goblinchat>No no, he send them to fight tall people with biting blades, that what I hear.");
+~gobdip_wartface("<p,goblinchat>It was beardy-short-people, that how legend go.");
+def_int $done = 0;
+while ($done = 0) {
+    def_int $c = ~p_choice3("Make up your minds!", 1, "Do you want me to decide for you again?", 2, "It doesn't really matter. What happened to them?", 3);
+    if ($c = 1) {
+        ~chatplayer("<p,angry>Make up your minds!");
+    } else if ($c = 2) {
+        ~chatplayer("<p,quiz>Do you want me to decide for you again?");
+    } else {
+        $done = 1;
+    }
+}
+~chatplayer("<p,quiz>It doesn't really matter. What happened to them?");
+~gobdip_wartface("<p,goblinchat>Well, they say, 'We not want to fight,' so god punish them.");
+~gobdip_bentnoze("<p,goblinchat>That silly. No goblin ever say that.");
+~gobdip_wartface("<p,goblinchat>What happen then?");
+~gobdip_bentnoze("<p,goblinchat>They lose battle, that why god punish them.");
+~gobdip_wartface("<p,goblinchat>Ha ha! If they lost battle they all be dead!");
+~gobdip_bentnoze("<p,goblinchat>No no, they losing so they run away, and Big High War-God punish them for running away.");
+$done = 0;
+while ($done = 0) {
+    def_int $c = ~p_choice3("Who were they fighting again?", 1, "Well either way they refused to fight.", 2, "What kind of god would punish them for refusing to fight?", 3);
+    if ($c = 1) {
+        ~chatplayer("<p,quiz>Who were they fighting again?");
+    } else if ($c = 3) {
+        ~chatplayer("<p,quiz>What kind of god would punish them for refusing to fight?");
+        ~gobdip_bentnoze("<p,goblinchat>Shh! Must not question Big High War-God!");
+        ~gobdip_wartface("<p,goblinchat>No, because he much bigger than us.");
+    } else {
+        $done = 1;
+    }
+}
+~chatplayer("<p,neutral>Well either way they refused to fight.");
+~gobdip_wartface("<p,goblinchat>Yeah I suppose so.");
+~gobdip_bentnoze("<p,goblinchat>Anyway then Big High War-God punish them. He turn their insides to stone.");
+~gobdip_wartface("<p,goblinchat>Ha ha ha! That silly!");
+~gobdip_bentnoze("<p,goblinchat>Not as silly as green armour! What happen then?");
+~gobdip_wartface("<p,goblinchat>He put them inside stone! Big hole open in ground and they all go into cave.");
+~gobdip_bentnoze("<p,goblinchat>That not punishment! Caves nice and cool.");
+~gobdip_wartface("<p,goblinchat>But then he close cave so they not get out! You not want to stay in cave all the time.");
+$done = 0;
+while ($done = 0) {
+    def_int $c = ~p_choice3("Why were they punished again?", 1, "So do goblins make their own tunnels?", 2, "Well I found a brooch underground, and I looked up the symbol and it was the symbol of the Dorgeshuun.", 3);
+    if ($c = 1) {
+        ~chatplayer("<p,quiz>Why were they punished again?");
+    } else if ($c = 2) {
+        ~chatplayer("<p,quiz>So do goblins make their own tunnels?");
+        ~gobdip_bentnoze("<p,goblinchat>What? Make out own tunnels?");
+        ~gobdip_wartface("<p,goblinchat>We hadn't thought of that.");
+    } else {
+        $done = 1;
+    }
+}
+~chatplayer("<p,neutral>Well I found a brooch underground, and I looked up the symbol and it was the symbol of the Dorgeshuun.");
+~gobdip_bentnoze("<p,goblinchat>That not look like goblin brooch.");
+~gobdip_wartface("<p,goblinchat>Goblins not wear jewellery.");
+~gobdip_bentnoze("<p,goblinchat>Well if it Dorgeshuun tribe they not know who won big wars. You should greet them with goblin victory dance!");
+~gobdip_wartface("<p,goblinchat>No no, you greet them with goblin tribe bow.");
+~gobdip_bentnoze("<p,goblinchat>Doing bow make you look like a wimp.");
+~gobdip_wartface("<p,goblinchat>It how tribes greet each other in old days.");
+~gobdip_bentnoze("<p,goblinchat>Only if they wimpy tribes! Goblin salute strong!");
+$done = 0;
+while ($done = 0) {
+    def_int $c = ~p_choice3("So why is the Dorgeshuun tribe underground?", 1, "Wait, you say YOU won the big wars?", 2, "Well why not show me both greetings?", 3);
+    if ($c = 1) {
+        ~chatplayer("<p,quiz>So why is the Dorgeshuun tribe underground?");
+    } else if ($c = 2) {
+        ~chatplayer("<p,quiz>Wait, you say YOU won the big wars?");
+    } else {
+        $done = 1;
+    }
+}
+~chatplayer("<p,quiz>Well why not show me both greetings?");
+~gobdip_wartface("<p,goblinchat>That good idea. Watch.");
+anim(seq_2128, 0);
+p_delay(3);
+anim(seq_2127, 0);
+p_delay(3);
+~mesbox("The goblins show you the Goblin Victory Salute and Goblin Bow.");
+~chatplayer("<p,happy>Thanks.");
+~gobdip_bentnoze("<p,goblinchat>Bye then.");
+~gobdip_wartface("<p,goblinchat>Bye.");
+%lost_tribe_quest = ^lost_tribe_emotes_taught;
+
+// Reldo with the brooch (T "Reldo"). No source found: that it runs by itself when he is spoken to
+// at this stage, without a menu.
+[label,lost_tribe_reldo]
+~chatplayer("<p,quiz>What can you tell me about this brooch?");
+~chatnpc("<p,neutral>I've never seen that symbol before. Where did you find it?");
+~chatplayer("<p,neutral>In a cave beneath Lumbridge.");
+~chatnpc("<p,quiz>Very odd. Have you any idea how it got there?");
+~chatplayer("<p,neutral>A goblin might have dropped it.");
+~chatnpc("<p,neutral>I've never heard of a goblin carrying a brooch like this. But just a minute... The other day I filed a book about ancient goblin tribes. It's somewhere at the west end of the library, I think. Maybe that will be of some use.");
+
+// Mistag, met by bowing (T "The Dorgeshuun"). No source found: the bow as what starts it.
+[proc,lost_tribe_bow_to_mistag]()(boolean)
+if (%lost_tribe_quest ! ^lost_tribe_war_warned | %lost_tribe_contact ! ^lost_tribe_contact_none) {
+    return(false);
+}
+return(npc_find(coord, lost_tribe_mistag, 3, 0));
+
+[label,lost_tribe_mistag_greets]
+~lost_tribe_mistag_says("<p,goblinchat>A human knows ancient greeting? Perhaps you are friend after all! Greetings, friend. I am sorry I panicked when I saw you. Our legends tell of the surface as a place of horror and violence, where the gods forced us to fight in terrible battles. When I saw a surface-dweller appear I was afraid it was a return to the old days!");
+~chatplayer("<p,quiz>Did you break into the castle cellar?");
+~lost_tribe_mistag_says("<p,goblinchat>It was an accident. We were following a seam of iron and suddenly we found ourselves in a room! We blocked up our tunnel behind us and ran back here. Then we did what cave goblins always do when there is a problem: we hid and hoped it would go away. We meant no harm! Please tell the ruler of the above-people that we want to make peace.");
+%lost_tribe_contact = ^lost_tribe_contact_mistag;
+
+[opnpc1,lost_tribe_mistag]
+if (%lost_tribe_quest = ^lost_tribe_treaty_given & inv_total(inv, lost_tribe_treaty) > 0) {
+    @lost_tribe_envoy;
+}
+~lost_tribe_mistag_says("<p,goblinchat>Hello, friend?");
+
+// "Ask Mistag to lead you back to the cellar" (T); Follow is op3 (C).
+[opnpc3,lost_tribe_mistag]
+~mesbox_np("Mistag shows you the way through the tunnels");
+p_delay(2);
+p_telejump(0_50_150_18_18);
+
+// An envoy of peace (T), then the signing. No source found: the signing as dialogue only.
+[label,lost_tribe_envoy]
+~lost_tribe_mistag_says("<p,goblinchat>Hello, friend?");
+~chatplayer("<p,neutral>I have a peace treaty from the Duke of Lumbridge.");
+~lost_tribe_mistag_says("<p,goblinchat>A peace treaty? Then you will not invade?");
+~chatplayer("<p,neutral>No. As long as you stick to the terms of this treaty there will be no conflict. The Duke of Lumbridge wants to meet your ruler to sign it.");
+~lost_tribe_mistag_says("<p,goblinchat>I will summon Ur-tag, our headman, at once.");
+%lost_tribe_quest = ^lost_tribe_treaty_shown;
+~chatplayer("<p,neutral>Your grace, I present Ur-tag, headman of the Dorgeshuun.");
+~lost_tribe_duke_says("<p,neutral>Welcome, Ur-tag. I am sorry that your race came under suspicion. I assure you that the warmongering element has been dealt with.");
+~lost_tribe_urtag_says("<p,goblinchat>I apologize for the damage to your cellar. I will send workers to repair the hole.");
+~lost_tribe_duke_says("<p,neutral>No, let it stay. It can be a route of commerce between our lands. <displayname>, Lumbridge is in your debt. Please accept this ring as a token of my thanks. It is enchanted to save you in your hour of need.");
+~lost_tribe_urtag_says("<p,goblinchat>I too thank you. Accept the freedom of the Dorgeshuun mines. These are strange times. I never dreamed that I would see the surface, still less that I would be on friendly terms with its people.");
+~lost_tribe_sigmund_says("<p,angry>Prattle on, goblin. Soon you will be destroyed!");
+inv_del(inv, lost_tribe_treaty, 1);
+queue(lost_tribe_complete_quest, 0, 0);
+
+// Sigmund's key and chest, and the H.A.M. dungeon (T "Stolen Silverware", "H.A.M. Hideout").
+// No source found: that the pickpocket always works.
+[opnpc3,lost_tribe_sigmund]
+if (%lost_tribe_quest = ^lost_tribe_war_warned & %lost_tribe_contact = ^lost_tribe_contact_silverware & inv_total(inv, lost_tribe_chest_key) = 0 & %lost_tribe_ham = 0) {
+    inv_add(inv, lost_tribe_chest_key, 1);
+    mes("You steal a little key.");
+    return;
+}
+mes("Sigmund doesn't seem to have anything of value.");
+
+[oploc1,lost_tribe_crate]
+if (%lost_tribe_quest = ^lost_tribe_war_warned & %lost_tribe_contact = ^lost_tribe_contact_silverware & inv_total(inv, lost_tribe_silverware) = 0) {
+    inv_add(inv, lost_tribe_silverware, 1);
+    mes("You find the Lumbridge Silverware!");
+    return;
+}
+mes("You search the crate but find nothing interesting.");
+
+[label,lost_tribe_chest_open]
+if (inv_total(inv, lost_tribe_chest_key) = 0) {
+    ~mesbox("You don't have the key to open this chest.");
+    return;
+}
+// No source found: which pieces make the set; ours are the robe top and the hood.
+inv_add(inv, ham_robe, 1);
+inv_add(inv, ham_hood, 1);
+%lost_tribe_ham = 1;
+~mesbox("In the chest you find a set of H.A.M. robes!");
+~chatplayer("<p,shock>Sigmund must be a member of the Humans Against Monsters cult!");
+
+[queue,lost_tribe_complete_quest]
+%lost_tribe_quest = ^lost_tribe_complete;
+stat_advance(mining, 30000);
+inv_add(inv, ring_of_life, 1);
+session_log(^log_adventure, "Quest complete: The Lost Tribe");
+// Q: 1 Quest Point, 3,000 Mining XP, a ring of life, access to the Dorgeshuun Mine, and the goblin
+// bow and goblin salute emotes. The scroll's picture is our choice (the ring).
+~send_quest_complete2(^questlist_lost_tribe, ring_of_life, 250, ^lost_tribe_questpoints, "You have completed The Lost Tribe!", "1 Quest Point|3,000 Mining XP|A ring of life|Access to the Dorgeshuun Mine|Goblin bow and goblin salute emotes");
