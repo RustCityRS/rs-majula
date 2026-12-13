@@ -117,6 +117,21 @@ fn visitor(engine: &mut Engine, npc: &str, raw: i32) -> (HarnessClient, u16) {
         })
         .map(|(dx, dz)| (x.wrapping_add_signed(dx as i16), z.wrapping_add_signed(dz as i16)))
         .expect("a walkable tile beside the npc");
+    if npc == "lord_daquarius" {
+        // The dungeon's aggressive Black Knights would interrupt the talk with a fight.
+        let aggressive = engine.cache.npcs.get_by_debugname("aggressive_black_knight").unwrap().id;
+        let near: Vec<u16> = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .filter(|n| n.npc.uid.id() == aggressive)
+            .map(|n| n.npc.uid.nid())
+            .collect();
+        for knight in near {
+            engine.remove_npc(knight);
+        }
+    }
     engine.harness_telejump(client.pid, sx, y, sz);
     set_quest(engine, &client, raw);
     if npc == "npc_2260" {
