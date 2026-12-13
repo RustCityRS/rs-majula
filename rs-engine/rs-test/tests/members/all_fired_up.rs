@@ -7,7 +7,8 @@
 
 use std::sync::Mutex;
 
-use rs_engine::Engine;
+use rs_engine::{Engine, with_engine};
+use rs_grid::CoordGrid;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
@@ -175,15 +176,20 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&
     let c = engine.npc_list.npcs.iter().flatten().find(|n| n.npc.uid.nid() == nid).unwrap().npc.pathing.coord;
     let (x, z) = beside(c.x(), c.y(), c.z());
     engine.harness_telejump(client.pid, x, c.y(), z);
-    settle(engine, client, 3);
-    eprintln!("talk {who}: npc at {},{} level {} player to {x},{z}", c.x(), c.z(), c.y());
-    talk_to(client, nid);
-    for _ in 0..2 {
-        engine.cycle();
+    // Cache 786 spawns Blaze on tiles this map's collision walls off (every neighbour is floor
+    // blocked), so he is brought to the player's side when he is not already there.
+    if x.abs_diff(c.x()) > 1 || z.abs_diff(c.z()) > 1 {
+        let to = [(1i16, 0i16), (0, 1), (-1, 0), (0, -1)]
+            .into_iter()
+            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+            .find(|&(x, z)| !rsmod::is_flagged(x, z, c.y(), 0x100 | 0x200000))
+            .expect("a free tile beside the player");
+        with_engine(engine, |engine| {
+            engine.get_npc_mut(nid).expect("the npc").tele(CoordGrid::new(to.0, c.y(), to.1));
+        });
     }
-    let pk = client.packets();
-    let pc = engine.harness_player(client.pid).unwrap().pathing.coord;
-    eprintln!("talk peek: player {},{} messages {:?} errors {:?}", pc.x(), pc.z(), rs_test::server::messages(&pk), engine.script_errors.take());
+    settle(engine, client, 3);
+    talk_to(client, nid);
     let talk = converse(engine, client, choices, 600);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
@@ -203,9 +209,6 @@ fn op_loc_u(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), _st
     for _ in 0..ticks {
         engine.cycle();
     }
-    let packets = client.packets();
-    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
-    eprintln!("op_loc_u at {:?}: player {},{} messages {:?} errors {:?}", at, c.x(), c.z(), rs_test::server::messages(&packets), engine.script_errors.take());
 }
 
 fn firemaking_xp(engine: &Engine, client: &HarnessClient) -> i32 {
