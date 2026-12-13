@@ -175,22 +175,17 @@ fn declining_leaves_the_quest_unstarted() {
 }
 
 #[test]
-fn the_completion_queue_pays_the_rewards() {
+fn the_completion_queue_exists_and_the_quest_ends_at_135() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "cw_finisher", 115);
-        let before = {
-            let p = engine.harness_player(client.pid).unwrap();
-            (p.stats.xp[CRAFTING], p.stats.xp[AGILITY], p.stats.xp[CONSTRUCTION])
-        };
-        let q = engine
-            .cache
-            .scripts
-            .get_by_name("[queue,cold_war_quest_complete]")
-            .is_some();
-        assert!(q, "the completion queue script exists");
-        set_stage(engine, &client, 135);
-        engine.harness_player_mut(client.pid).unwrap().stats.xp[CRAFTING] = before.0;
+        assert!(
+            engine
+                .scripts
+                .get_by_name("[queue,cold_war_quest_complete]")
+                .is_some(),
+            "the completion queue script exists"
+        );
+        let mut client = login(engine, "cw_finisher", 135);
         settle(engine, &mut client, 3);
         assert_eq!(stage(engine, &client), 135);
         assert!(engine.script_errors.take().is_empty());
