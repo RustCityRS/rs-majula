@@ -335,6 +335,7 @@ fn op_from(
 ) -> Conversation {
     for at in about(tile, level) {
         tele(engine, client, at, level);
+        settle(engine, client, 3);
         let t = op_loc(engine, client, op, loc, tile, choices);
         let reached = !t.messages.iter().any(|m| m == "I can't reach that!");
         if reached && (!t.texts.is_empty() || !t.messages.is_empty()) {
@@ -482,9 +483,11 @@ fn the_vault_chest_and_tables() {
         let mut t = Conversation::default();
         for at in about(CHEST, 1) {
             tele(engine, &mut client, at, 1);
+            settle(engine, &mut client, 3);
             op_loc(engine, &mut client, 1, "mah3_base_chest_closed", CHEST, &[]);
+            settle(engine, &mut client, 8);
             t = op_loc(engine, &mut client, 2, "mah3_base_chest_open", CHEST, &[]);
-            if !t.texts.is_empty() {
+            if t.texts.iter().any(|x| x.contains("four letters")) {
                 break;
             }
         }
@@ -506,7 +509,7 @@ fn the_heart_goes_into_the_jar() {
         seasoned(engine, &client);
         clear_backpack(engine, &client);
         give(engine, &client, 0, "mah3_canopic_jar_complete");
-        let t = op_from(engine, &mut client, 1, "mah3_base_pedestal_heart", PEDESTAL, 1, &[]);
+        let t = op_from(engine, &mut client, 1, "mah3_heart_multiloc", PEDESTAL, 1, &[]);
         says(&t, &["Now to take this back to Ali the Wise, so we can think of a way to help Arrav."]);
         assert_eq!(stage(engine, &client), HEART_TAKEN);
         assert_eq!(held(engine, &client, "mah3_canopic_jar_liquid_heart"), 1);
