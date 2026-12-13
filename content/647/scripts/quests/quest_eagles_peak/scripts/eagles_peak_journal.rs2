@@ -1,0 +1,14 @@
+// Eagles' Peak's journal, View on quest list row 36 (struct_547).
+// No source found: our wording for every stage (no recording or source of the journal's text).
+[label,questlist_eagles_peak]
+def_string $text;
+if (%eaglepeak_quest = ^eagles_peak_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Charlie @dbl@at @red@Ardougne Zoo@dbl@. I will need @red@level 27 Hunter@dbl@.";
+} else if (%eaglepeak_quest < ^eagles_peak_ferret_caught) {
+    $text = "@dbl@Charlie, the zookeeper at Ardougne Zoo, wants me to find a huntsman called @red@Nickolaus@dbl@, last heard of in the @red@mountains west of the Gnome Stronghold@dbl@.";
+} else if (%eaglepeak_quest = ^eagles_peak_ferret_caught) {
+    $text = "@dbl@I have a @red@ferret@dbl@. I should take it to @red@Charlie @dbl@at @red@Ardougne Zoo@dbl@.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Eagles' Peak", $text);

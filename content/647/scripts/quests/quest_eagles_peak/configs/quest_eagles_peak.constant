@@ -1,0 +1,21 @@
+// Eagles' Peak's stages: varpbit eaglepeak_quest (bits 0-5 of varp eaglepeak).
+// 2011's: cache 786: quest config 149 (masterquestvarpbit=eaglepeak_quest,5,40) starts the quest at 5
+// and completes it at 40; Nickolaus (multinpc 5124) shows his Shout-to form at 15, Talk-to at 20 and
+// the disguise form at 25; the camp is messy at 5-20 and tidy at 0 and 25+; the cave entrance is open
+// from 15.
+^eagles_peak_not_started = 0
+^eagles_peak_started = 5
+// No source found: our own stage values for 10, 30 and 35 (and what each stands for).
+// Found the camp (the cave entrance is shut).
+^eagles_peak_found_camp = 10
+// The entrance open (cache: from 15); Nickolaus is shouted to from the ledge.
+^eagles_peak_shout = 15
+// Spoken to Nickolaus in the nest; the costumes wanted.
+^eagles_peak_talk = 20
+// Disguise handed over.
+^eagles_peak_disguised = 25
+// Back at the camp for the ferret lesson.
+^eagles_peak_ferret_lesson = 30
+// Ferret caught, to take to Charlie.
+^eagles_peak_ferret_caught = 35
+^eagles_peak_complete = 40
