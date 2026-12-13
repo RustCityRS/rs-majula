@@ -1,0 +1,26 @@
+// No source found for the journal wording: the cache has no journal text and the transcript has
+// none. Stage order follows quest_wanted.constant.
+[label,questlist_wanted]
+def_string $text;
+if (%wanted_main = ^wanted_not_started) {
+    $text = "@dbl@I can start this quest by talking to @dre@Sir Tiffy Cashien@dbl@ in @dre@Falador Park@dbl@.";
+} else if (%wanted_main = ^wanted_complete) {
+    $text = "@str@I helped Sir Tiffy Cashien become a White Knight and tracked down Solus Dellagar.||@red@QUEST COMPLETE!";
+} else if (%wanted_main <= ^wanted_declined) {
+    $text = "@dbl@Sir Tiffy wants me to tell @dre@Sir Amik Varze@dbl@ I am not joining the Temple Knights, and to ask to be deputised.";
+} else if (%wanted_main = ^wanted_crisis) {
+    $text = "@dbl@I must report to @dre@Sir Amik Varze@dbl@ and be deputised, then return to @dre@Sir Tiffy Cashien@dbl@.";
+} else if (%wanted_main = ^wanted_deputised) {
+    $text = "@str@Sir Amik has deputised me.|@dbl@I must return to @dre@Sir Tiffy Cashien@dbl@ for my mission details.";
+} else if (%wanted_main = ^wanted_briefed) {
+    $text = "@dbl@I need a @dre@Communication Orb@dbl@ from @dre@Sir Tiffy Cashien@dbl@: 10,000 coins, or a law rune, a slayer gem and molten glass.";
+} else if (%wanted_main = ^wanted_orb) {
+    $text = "@dbl@I should contact @dre@Savant@dbl@ with my @dre@Communication Orb@dbl@.";
+} else if (%wanted_mission19complete = 1) {
+    $text = "@str@I defeated Solus Dellagar.|@dbl@I must take his hat to @dre@Sir Amik Varze@dbl@ to be made a White Knight.";
+} else if (%wanted_main = ^wanted_scanned1) {
+    $text = "@dbl@I have scanned @dre@<tostring(~wanted_scans_done)>@dbl@ of Solus Dellagar's locations with my @dre@Communication Orb@dbl@. I must keep chasing him.";
+} else {
+    $text = "@dbl@I am tracking down @dre@Solus Dellagar@dbl@ with @dre@Savant@dbl@ and my @dre@Communication Orb@dbl@.";
+}
+~quest_journal("Wanted!", $text);

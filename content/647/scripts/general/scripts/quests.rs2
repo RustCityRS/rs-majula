@@ -322,6 +322,9 @@ if (%fairy_farmers_quest = ^fairytale1_complete) {
 if (%ken_main = ^ken_complete) {
     $questpoints = add($questpoints, ^ken_questpoints);
 }
+if (%wanted_main = ^wanted_complete) {
+    $questpoints = add($questpoints, ^wanted_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
