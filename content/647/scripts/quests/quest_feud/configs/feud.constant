@@ -1,0 +1,9 @@
+// The Feud (cache 786 quest 136, the_feud). %feud_var (main_feud_var bits 0-5) holds the stage.
+// The cache's quest config completes it at 28 (masterquestvarpbit=feud_var,1,28); the client's
+// quest list (ql4_getprogress, case 45) and lvl_quest_check read above 27 as complete.
+// The stages between are the server's own: no 2011 source gives the numbers. Their order is the
+// transcript's (runescape.wiki Transcript:The Feud, rev 9602129).
+^feud_not_started = 0
+// Ali Morrisane has asked the player to fetch his nephew from Pollnivneach.
+^feud_started = 1
+^feud_complete = 28

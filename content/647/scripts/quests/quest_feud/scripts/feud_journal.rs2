@@ -1,0 +1,12 @@
+// The Feud's journal. No 2011 recording or dump of the journal text is found: the lines are the
+// server's own, built from the transcript's events, and are on the PR's For-Tyler list.
+[label,questlist_the_feud]
+def_string $text;
+if (%feud_var = ^feud_not_started) {
+    $text = "@dbl@I can start this quest by speaking to Ali Morrisane in Al Kharid.||@dbl@I need level 30 Thieving to complete it.";
+} else if (%feud_var < ^feud_complete) {
+    $text = "@str@I have spoken to Ali Morrisane.||@dbl@I need to find Ali Morrisane's nephew in Pollnivneach.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("The Feud", $text);
