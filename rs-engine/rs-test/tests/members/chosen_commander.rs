@@ -64,6 +64,31 @@ fn set_stage(engine: &mut Engine, client: &HarnessClient, stage: i32) {
         .set(v.g2(), VarValue::Int((old & !0xFF) | stage));
 }
 
+/// Sets a varpbit by name: this quest's npcs are multinpcs that show by these.
+fn set_bit(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let (base, start, end) = {
+        let b = engine
+            .cache
+            .varpbits
+            .get_by_debugname(name)
+            .unwrap_or_else(|| panic!("no varpbit {name}"));
+        (b.basevar, i32::from(b.start_bit), i32::from(b.end_bit))
+    };
+    let mask = ((1i32 << (end - start + 1)) - 1) << start;
+    let key = TypeId::new(base).g2();
+    let old = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(key)
+        .as_int();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(key, VarValue::Int((old & !mask) | ((value << start) & mask)));
+}
+
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
         engine.cycle();
@@ -77,6 +102,16 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     let mut client = engine.harness_login_returning(name).expect("login");
     settle(engine, &mut client, 10);
     set_stage(engine, &client, stage);
+    // Where the multinpcs stand for that stage.
+    let (zanik, undak) = match stage {
+        ARRESTED | ZANIK_TOLD => (1, 0),
+        ZANIK_FLED | SEARCHING => (2, 2),
+        ZANIK_RETURNED => (3, 2),
+        BANISHED | HAM_TASK => (0, 2),
+        _ => (0, 0),
+    };
+    set_bit(engine, &client, "chosen_zanik_location", zanik);
+    set_bit(engine, &client, "chosen_undak_location", undak);
     client
 }
 
