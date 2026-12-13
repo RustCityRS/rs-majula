@@ -77,6 +77,17 @@ if ($games = true) {
     if_sethide(xmas10_seal_scoring:layer_5, false);
     return;
 }
+// xmas10_steering's button row is 167 wide inside a layer that is 4871/16384 of the width: 152
+// in the fixed 512-wide view, which cut the right button off. Fixed mode takes the cache's other
+// copy of the same three buttons, in xmas10_seal_scoring's 190-wide layer (also the Games'), with
+// the score and reset left hidden; resizable keeps the steering interface over the game view.
+if (getwindowmode = 1) {
+    ~xmas10_overlay(xmas10_seal_scoring);
+    if_sethide(xmas10_seal_scoring:reset_button_layer, true);
+    if_sethide(xmas10_seal_scoring:score_text, true);
+    if_sethide(xmas10_seal_scoring:layer_5, false);
+    return;
+}
 ~xmas10_overlay_clipped(xmas10_steering);
 
 [proc,xmas10_seal_off]
