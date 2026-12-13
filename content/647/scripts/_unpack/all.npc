@@ -51268,9 +51268,22 @@ model1=model_26861
 unknown119=3
 cursorattack=cursor_attack
 desc=A large boisterous bird, a delicacy for ogres.
-param=attack_anim,jubbly_update_attack
-param=defend_anim,jubbly_update_defend
-param=death_anim,jubster_update_death
+// Big Chompy Bird Hunting. Stats, ranges and sounds are 289's chompy_bird
+// (content/289 quest_chompybird.npc); the anims are this npc's own bas_1052
+// chompy_update_* set, where the cache params named the jubbly/jubster anims.
+wanderrange=3
+attack=5
+defence=3
+strength=5
+hitpoints=10
+huntrange=7
+timer=3
+param=attack_anim,chompy_update_attack
+param=defend_anim,chompy_update_defend
+param=death_anim,chompy_update_death
+param=attack_sound,chompy_bird_attack
+param=defend_sound,chompy_bird_hit
+param=death_sound,chompy_bird_death
 
 // 1551
 [hauntedmine_cheeky_ghost]
