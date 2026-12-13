@@ -32,7 +32,7 @@ fn varp(engine: &Engine, name: &str) -> TypeId {
 
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     let id = varp(engine, "roots");
-    engine.harness_player(client.pid).unwrap().vars.get(id).as_int() & 0xff
+    engine.harness_player(client.pid).unwrap().vars.get(id.g2()).as_int() & 0xff
 }
 
 fn set_stage(engine: &mut Engine, client: &HarnessClient, value: i32) {
@@ -41,7 +41,7 @@ fn set_stage(engine: &mut Engine, client: &HarnessClient, value: i32) {
         .harness_player_mut(client.pid)
         .unwrap()
         .vars
-        .set(id, VarValue::Int(value));
+        .set(id.g2(), VarValue::Int(value));
 }
 
 /// Sets varpbit `name` in its varp.
@@ -175,7 +175,7 @@ fn back_to_my_roots_from_start_to_sealed_pot() {
                 .harness_player_mut(client.pid)
                 .unwrap()
                 .vars
-                .set(id, VarValue::Int(value));
+                .set(id.g2(), VarValue::Int(value));
         }
         set_bit(engine, &client, "fairy_farmers_quest", 90);
         set_bit(engine, &client, "handsand_quest", 160);
