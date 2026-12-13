@@ -11,8 +11,13 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
+
+/// interface 178, quest_intro, and its Yes button (startyes_layer).
+const QUEST_INTRO: u16 = 178;
+const START_YES: i32 = (178 << 16) | 73;
 
 static TURN: Mutex<()> = Mutex::new(());
 
@@ -160,20 +165,23 @@ fn back_to_my_roots_from_start_to_sealed_pot() {
             engine.harness_player_mut(client.pid).unwrap().stats.levels[stat] = level;
         }
 
-        let start = talk(
+        let opening = talk(
             engine,
             &mut client,
             "horacio",
-            &["So... who are you?", "Do you need any help?", "Accept Quest"],
+            &["So... who are you?", "Do you need any help?"],
         );
-        expect(
-            &start,
-            &[
-                "I'm going to improve the garden around the house.",
-                "One that only grows wild in one place on Karamja just east of Shilo Village",
-                "go talk to that mad Wizard Cromperty.",
-            ],
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(QUEST_INTRO),
+            "2011's quest-start window opens; {:?}",
+            opening.texts
         );
+        assert_eq!(stage(engine, &client), 0, "not started before Yes");
+        client.if_button(1, START_YES, 0xFFFF, TypeId::NULL);
+        let start = converse(engine, &mut client, &[], 600);
         assert_eq!(stage(engine, &client), 1, "Horacio starts the quest");
 
         let again = talk(engine, &mut client, "horacio", &[]);
