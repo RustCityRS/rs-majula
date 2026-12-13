@@ -110,11 +110,23 @@ fn lost_tribe_starts_with_sigmund() {
             "{:?}",
             talk.texts
         );
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(178),
+            "the quest-start window is open; {:?}",
+            talk.texts
+        );
         client.if_button(1, (178 << 16) | 73, 0xFFFF, TypeId::NULL);
-        for _ in 0..4 {
-            engine.cycle();
-        }
-        assert_eq!(stage(engine, &client), 1, "{:?}", talk.texts);
+        let after = converse(engine, &mut client, &[], 12);
+        assert_eq!(
+            stage(engine, &client),
+            1,
+            "{:?} then {:?}",
+            talk.texts,
+            after.texts
+        );
     });
 }
 
