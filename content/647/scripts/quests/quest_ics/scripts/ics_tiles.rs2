@@ -46,12 +46,12 @@ if (%ics_tilechecker = 33554431) {
     if (%ics_little_var = ^ics_sophanem) {
         mes("The last tile turns gold and the way opens.");
         stat_heal(hitpoints, 0, 100);
+        %ics_little_var = ^ics_flashback1_done;
+        p_telejump(0_51_43_30_24);
         p_delay(2);
         ~chatplayer("<p,sad>Ahh my poor head.");
         mes("Your head feels a little clearer as you pick yourself up.");
         ~chatplayer("<p,confused>What in the name of Guthix is going on? Was I just dreaming there?");
-        %ics_little_var = ^ics_flashback1_done;
-        p_telejump(0_51_43_30_24);
     } else {
         mes("The last tile turns gold and the way opens.");
     }
