@@ -111,10 +111,10 @@ fn no_script_errors(engine: &mut Engine, what: &str) {
 }
 
 /// The nearest walkable tile within four of (x, z); beacons (3x3, forceapproach south) are
-/// approached from the row south of them, so that row is tried first.
+/// approached from the row north of them (forceapproach south bars the south side), so that row is tried first.
 fn beside(x: u16, z: u16) -> (u16, u16) {
     let free = |x: u16, z: u16| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000);
-    if let Some(t) = (0..3u16).map(|d| (x + d, z - 1)).find(|&(x, z)| free(x, z)) {
+    if let Some(t) = (0..3u16).map(|d| (x + d, z + 3)).find(|&(x, z)| free(x, z)) {
         if (x, z) == BEACON1 || (x, z) == BEACON2 {
             return t;
         }
@@ -146,17 +146,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32, at: (u16, u16)) -> Harness
     player.stats.levels[FIREMAKING] = 43;
     player.stats.base_levels[FIREMAKING] = 43;
     give(engine, &client, 0, "tinderbox", 1);
-    for dz in (-6i16..=8).rev() {
-        let row: String = (-6i16..=8)
-            .map(|dx| {
-                let (x, z) = (at.0.wrapping_add_signed(dx), at.1.wrapping_add_signed(dz));
-                if rsmod::is_flagged(x, z, 0, 0x100 | 0x200000) { '#' } else { '.' }
-            })
-            .collect();
-        eprintln!("grid {} {row}", at.1.wrapping_add_signed(dz));
-    }
     let (x, z) = beside(at.0, at.1);
-    eprintln!("beside {:?} -> {:?}", at, (x, z));
     engine.harness_telejump(client.pid, x, 0, z);
     settle(engine, &mut client, 3);
     client
