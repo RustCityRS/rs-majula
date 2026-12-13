@@ -173,7 +173,7 @@ fn drezel_gives_the_library_key_once_pressed() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "myreque_helper", 380);
-        let t = talk(engine, &mut client, "drezel", &["Veliaf told me about Ivandis."]);
+        let _t = talk(engine, &mut client, "drezel", &["Veliaf told me about Ivandis."]);
         assert_eq!(held(engine, &client, "burgh_key"), 1, "the strange key");
         assert_eq!(stage(engine, &client), 400, "key given");
     });
