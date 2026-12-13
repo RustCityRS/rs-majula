@@ -47,17 +47,9 @@ fn kittens(engine: &mut rs_engine::Engine, name: &str, stage: i32, crate_xz: (u1
     client.packets();
     let l = ty(engine, "loc", "gertrudeempty_crate");
     client.op_loc(1, crate_xz.0, crate_xz.1, l);
-    let mut pk = Vec::new();
     for _ in 0..16 {
         engine.cycle();
-        pk.extend(client.packets());
     }
-    let said: Vec<String> = rs_engine::harness::HarnessClient::game_messages(&pk)
-        .into_iter()
-        .map(|(_, t)| t)
-        .collect();
-    let pl = engine.harness_player(client.pid).unwrap();
-    eprintln!("DIAG {name} said={said:?} pos={:?}", pl.pathing.coord);
     let o = ty(engine, "obj", "kittenobject");
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     engine
