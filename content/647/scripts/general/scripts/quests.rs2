@@ -310,6 +310,9 @@ if (%ics_little_var = ^ics_complete) {
 if (%varplayerbit_6307 = ^furnseek_complete) {
     $questpoints = add($questpoints, ^furnseek_questpoints);
 }
+if (%golem_a = ^golem_complete) {
+    $questpoints = add($questpoints, ^golem_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
