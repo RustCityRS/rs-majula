@@ -150,7 +150,26 @@ fn talk_near(
         last = Conversation::default();
         last.messages = chat;
         if !first.is_empty() {
-            let more = converse(engine, client, choices, 300);
+            // With no choices to make, one tick at a time, so the talk stops the moment the
+            // quest window opens: the window waits on its buttons, and idling beside it is not
+            // the player's click.
+            let mut more = Conversation::default();
+            if choices.is_empty() {
+                for _ in 0..300 {
+                    if is_open(engine, client, 178) {
+                        break;
+                    }
+                    let step = converse(engine, client, &[], 1);
+                    more.unanswered = step.unanswered;
+                    more.texts.extend(step.texts);
+                    more.messages.extend(step.messages);
+                    if more.unanswered.is_some() {
+                        break;
+                    }
+                }
+            } else {
+                more = converse(engine, client, choices, 300);
+            }
             assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
             first.extend(more.texts);
             last.texts = first;
