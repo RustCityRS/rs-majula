@@ -1,7 +1,7 @@
 //! In Pyre Need at 2011: quest config 87 (`phoenix_quest_var` 10 to 30), row 146 of the quest
 //! list. The priest's lines are the wiki transcript's (oldid 8454380); the rewards are the spec's
 //! (1 quest point, 14,400 Firemaking, 12,500 Fletching, 11,556 Crafting xp, 5 phoenix quills).
-//! The lair, pyre and phoenix are not built yet (see the PR), so stage 20 is set directly.
+//! The lair is run by the #testscript labels in quest_in_pyre_need/scripts/pyre_tests.rs2.
 
 #![cfg(all(since_647, before_742))]
 
@@ -144,4 +144,19 @@ fn priest_ends_it_with_the_reward() {
         assert_eq!(after[1] - before[1], 125_000);
         assert_eq!(after[2] - before[2], 115_560);
     });
+}
+
+#[test]
+fn the_lair_runs_from_the_cave_mouth_to_the_reborn_phoenix() {
+    let _t = runner::take_turn(&TURN);
+    let passed = runner::on_loaded_engine(|engine| {
+        let labels = runner::discover_labels(
+            &runner::content_dir().join("scripts"),
+            Some("test_pyre_lair"),
+        );
+        assert_eq!(labels.len(), 2, "{labels:?}");
+        let results: Vec<_> = labels.iter().map(|l| runner::run_label(engine, l)).collect();
+        runner::report(&results)
+    });
+    assert!(passed, "a lair label failed; see the report above");
 }

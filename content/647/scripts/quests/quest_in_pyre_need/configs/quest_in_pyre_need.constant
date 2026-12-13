@@ -19,3 +19,12 @@
 ^pyre_reward_fletching = 125000
 ^pyre_reward_crafting = 115560
 ^pyre_reward_quills = 5
+
+// The lair: a 128x128 region of 16x16 zones holding six 32x32 pieces, three by two, 4x4 zones each.
+// Slots 0-4 hold the five cave pieces (shuffled), slot 5 the pyre cave. Region tiles: slot k starts at
+// x = (k % 3) * 32, z = (k / 3) * 32. No source found for the shuffle: our own affine order.
+^pyre_slots = 6
+^pyre_slot_tiles = 32
+^pyre_pyre_slot = 5
+// No source found: where the player is put on leaving the lair (beside cave_entrance_41900, 0 53 43 in n35_56).
+^pyre_outside = 0_35_56_53_42

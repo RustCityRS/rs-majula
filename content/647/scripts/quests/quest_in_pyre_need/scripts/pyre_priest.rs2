@@ -131,7 +131,6 @@ queue(pyre_quest_complete, 0, 0);
 ~chatnpc("<p,neutral>The phoenix is saved. Thank you again, <displayname>.");
 
 [queue,pyre_quest_complete]
-inv_add(inv, lore_phoenix_pinion, ^pyre_reward_quills);
 ~pyre_set_progress(^pyre_complete);
 stat_advance(firemaking, ^pyre_reward_firemaking);
 stat_advance(fletching, ^pyre_reward_fletching);
