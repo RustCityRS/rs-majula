@@ -1,0 +1,40 @@
+// The Curse of Arrav's stages: varbit mah3_main (bits 0-7 of varp mah3_base1).
+// 2011's: cache 786: quest config 117 (masterquestvarpbit=mah3_main,10,240) starts the quest at 10
+// and completes it at 240 (^curse_of_arrav_complete, general/configs/quest.constant). The pedestal
+// (mah3_heart_multiloc) shows mah3_base_pedestal_no_heart at 230 and 240, so 230 is "the heart has
+// been taken".
+^coa_not_started = 0
+^coa_started = 10
+// No source found: our own stage values 20, 30, 40 and 50, each the step the transcript's
+// dialogue gives (runescape.wiki Transcript:The Curse of Arrav).
+// Arrav met, the tapestry to be searched.
+^coa_arrav_met = 20
+// The plans shown to Ali, Senliten to be seen.
+^coa_plans_shown = 30
+// Senliten's jar handed over.
+^coa_jar_given = 40
+// The prepared jar shown to Ali, the plan devised.
+^coa_plan_made = 50
+// Cache 786: the heart taken.
+^coa_heart_taken = 230
+
+// 2011's: spec 647/quests/curse_of_arrav.toml (wiki revid 557230, 2011-05-22): stat_advance is in tenths.
+^coa_xp_mining = 300000
+^coa_xp_thieving = 140000
+^coa_xp_ranged = 90000
+^coa_xp_agility = 90000
+^coa_xp_strength = 90000
+^coa_xp_summoning = 40000
+^coa_xp_slayer = 25000
+
+// No source found: the Chaos Temple arrival tile and the tunnel and cellar tiles beside their locs
+// (cache 786 gives the locs, not where they lead).
+^coa_base_arrival = 0_50_156_57_23
+^coa_tunnel_inside = 0_43_160_4_18
+^coa_tunnel_outside = 0_43_60_56_21
+^coa_cellar_top = 0_43_160_60_24
+^coa_cellar_bottom = 0_44_60_23_16
+^coa_sewer_in1 = 0_52_156_29_48
+^coa_sewer_in2 = 0_52_156_29_30
+^coa_sewer_out1 = 1_51_156_26_39
+^coa_sewer_out2 = 1_51_156_26_18

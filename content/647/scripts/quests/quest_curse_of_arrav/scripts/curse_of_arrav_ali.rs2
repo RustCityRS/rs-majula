@@ -1,0 +1,155 @@
+// Ali the Wise in Nardah (npc mah3_ali_the_wise_multi, cache 786; shown only when mah1_quest >= 250).
+// Every line is T (see quest_curse_of_arrav.rs2).
+// No source found: any chathead expression; every line is neutral.
+[opnpc1,mah3_ali_the_wise_multi]
+switch_int (%mah3_main) {
+    case ^coa_not_started : @coa_ali_start;
+    case ^coa_started, ^coa_arrav_met : @coa_ali_tunnels;
+    case ^coa_plans_shown, ^coa_jar_given : @coa_ali_jar;
+    case ^coa_plan_made : @coa_ali_plan_again;
+    case ^coa_heart_taken : @coa_ali_heart;
+    case default : if_close;
+}
+
+[label,coa_ali_start]
+~chatnpc("<p,neutral>Ah, Player, there you are. I've been doing some research since we last spoke, and one of my contacts has found something very interesting. Would you like to go on a mission that would aid me in my work researching these mysterious Mahjarrat creatures?");
+// T: the quest overview's two buttons.
+def_int $option = ~p_choice2("Accept Quest", 1, "Not Right Now", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Not right now, sorry.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, that sounds interesting.");
+~coa_set_progress(^coa_started);
+~chatnpc("<p,neutral>Excellent. Now, one of my other contacts has been doing some exploring - he found an entrance to some tunnels. They seem to head directly under that plateau where Jhallan said the Ritual will happen.");
+@coa_ali_menu;
+
+[label,coa_ali_menu]
+def_int $option = ~p_choice4("Are you sure these tunnels are related to the Ritual?", 1, "Did your contact explore the tunnels much?", 2, "Where is the tunnel entrance?", 3, "Well, I must be going.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Are you sure these tunnels are related to the Ritual?");
+    ~chatnpc("<p,neutral>Not entirely, but it seems quite likely. It doesn't look like these are naturally occurring caves - someone's deliberately tunnelled under that plateau.");
+    @coa_ali_menu;
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Did your contact explore the tunnels much?");
+    ~chatnpc("<p,neutral>No, there appears to have been a number of cave-ins. He didn't have the mining expertise to get through.");
+    @coa_ali_menu;
+} else if ($option = 3) {
+    @coa_ali_entrance;
+}
+~chatplayer("<p,neutral>Well, I must be going.");
+
+[label,coa_ali_entrance]
+~chatplayer("<p,neutral>Where is the tunnel entrance?");
+~chatnpc("<p,neutral>It's at the top of an area called Trollweiss Mountain. You'll have to pass through some ice troll tunnels north-west of Trollheim.");
+// T: only if Troll Romance has been completed.
+if (%troll_love = ^troll_love_complete) {
+    ~chatplayer("<p,neutral>Ah, yes, I'm familiar with it, I've been tobogganing there.");
+    ~chatnpc("<p,neutral>Really? It hadn't struck me as a tourist area. A bit too troll-ridden. You won't need a toboggan this time, anyway.");
+}
+~chatnpc("<p,neutral>The cave is right at the top.");
+@coa_ali_entrance_menu;
+
+[label,coa_ali_entrance_menu]
+def_int $option = ~p_choice3("Are you sure these tunnels are related to the Ritual?", 1, "Did your contact explore the tunnels much?", 2, "Time for me to go to Trollweiss, then.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Are you sure these tunnels are related to the Ritual?");
+    ~chatnpc("<p,neutral>Not entirely, but it seems quite likely. It doesn't look like these are naturally occurring caves - someone's deliberately tunnelled under that plateau.");
+    @coa_ali_entrance_menu;
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Did your contact explore the tunnels much?");
+    ~chatnpc("<p,neutral>No, there appears to have been a number of cave-ins. He didn't have the mining expertise to get through.");
+    @coa_ali_entrance_menu;
+}
+~chatplayer("<p,neutral>Time for me to go to Trollweiss, then.");
+~chatnpc("<p,neutral>Good luck, adventurer. I look forward to hearing what you find.");
+
+// Started or Arrav met: the tunnels, or the plans.
+[label,coa_ali_tunnels]
+if (inv_total(inv, mah3_base_plans) > 0) {
+    @coa_ali_plans;
+}
+~chatnpc("<p,neutral>Have you managed to explore those tunnels yet?");
+~chatplayer("<p,neutral>No, not yet");
+def_int $option = ~p_choice4("Are you sure these tunnels are related to the Ritual?", 1, "Did your contact explore the tunnels much?", 2, "Where is the tunnel entrance?", 3, "Time for me to go to Trollweiss, then.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Are you sure these tunnels are related to the Ritual?");
+    ~chatnpc("<p,neutral>Not entirely, but it seems quite likely. It doesn't look like these are naturally occurring caves - someone's deliberately tunnelled under that plateau.");
+    @coa_ali_menu;
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Did your contact explore the tunnels much?");
+    ~chatnpc("<p,neutral>No, there appears to have been a number of cave-ins. He didn't have the mining expertise to get through.");
+    @coa_ali_menu;
+} else if ($option = 3) {
+    @coa_ali_entrance;
+}
+~chatplayer("<p,neutral>Time for me to go to Trollweiss, then.");
+~chatnpc("<p,neutral>Good luck, adventurer. I look forward to hearing what you find.");
+
+// T: "Returning to Nardah" and the plans cutscene (told as dialogue: no source for its camera).
+[label,coa_ali_plans]
+~chatnpc("<p,neutral>Have you found the tunnel yet?");
+~chatplayer("<p,neutral>Yes, I found some plans in them, too. I think they are plans of Zemouregal's base in the south of the Wilderness. I've been there before, but there's more of that area I've not been able to get into. I also found a key, which I think might help me get into the deeper chambers.");
+~chatnpc("<p,neutral>That does sound interesting! Shall we have a look at those plans, then? I always say it's best to be prepared before plunging blind into the depths of evil villains' hideouts.");
+~mesbox("You show Ali the plans.");
+~chatnpc("<p,neutral>Hmm... there seems to be something on here marked as the heart of Arrav.");
+~chatplayer("<p,neutral>Really? That sounds interesting. Arrav did say that these plans could help both of us. Maybe if I can find his heart I can help poor Arrav.");
+~chatnpc("<p,neutral>That sounds like a very noble quest. I think there may be a few significant problems in reaching the heart, though.");
+~chatnpc("<p,neutral>Looking at the plans it seems that Zemouregal's inner base has state of the art secret hideout security. The corridor into the area is filled to the brim with human detection spells. These will set off the alarm.");
+~chatnpc("<p,neutral>In the kitchen there is an entrance to a sewage system that runs under some parts of the base.");
+~chatnpc("<p,neutral>Unfortunately, surges of energy are periodically sent through the water there.");
+~chatnpc("<p,neutral>The inner corridor is patrolled by zombies. As they're zombies, they don't have need for a shift change, but their patrolling patterns mean there can be five minute periods when they're not covering certain areas. If they see an intruder they will set off the alarm.");
+~chatnpc("<p,neutral>If the alarm is sounded, a gas will fill the area incapacitating all living things in the area.");
+~chatnpc("<p,neutral>The vault door is made of five-inch thick runite-enforced steel, with a four digit access code. When the code is entered incorrectly more than twice, the alarm will be set off.");
+~chatnpc("<p,neutral>Inside the vault there is a criss-cross of special fire ray enchantments that Zemouregal has made. Touching any of these will do significant damage and set off the alarm.");
+~chatnpc("<p,neutral>At the back of the vault is Arrav's heart - in the middle of a continuous Mahjarrat spell. Simply removing the heart would kill Arrav.");
+~chatplayer("<p,neutral>Well, that sounds an awful lot to get past. It sounds like an impossible mission!");
+~chatnpc("<p,neutral>It does sound a bit of a challenge, but if we engage in a bit of cunning it may not be as impossible as you might think. Now, let me think... The trickiest bit seems to me to be moving Arrav's heart while keeping it alive - unless you want to just put him out of his misery.");
+~chatplayer("<p,neutral>If there is a way to save him without killing him, that'd be nice, plus I'm sure he has lots of useful information. I've had experience elsewhere with preserved organs of various sorts, too, which should come in handy.");
+~chatnpc("<p,neutral>Goodness, you adventurer types do get up to some strange stuff. So, do you have an idea how to move the heart?");
+~chatplayer("<p,neutral>Not as such, but I know someone who might be able to help. I'm off to talk to a mummy.");
+~chatnpc("<p,neutral>Ooh, so your mother dabbles in that kind of thing. I see now.");
+~chatplayer("<p,neutral>Yes, that's precisely what I didn't mean. No, I'm talking about an ancient pharoah queen called Senliten.");
+~chatnpc("<p,neutral>Ooh, right, that sounds like a good idea, too.");
+~coa_set_progress(^coa_plans_shown);
+
+// Plans shown or jar given: the jar.
+[label,coa_ali_jar]
+if (inv_total(inv, mah3_canopic_jar_complete) > 0) {
+    ~chatnpc("<p,neutral>Have you spoken to your mummy yet?");
+    ~chatplayer("<p,neutral>I have spoken to a mummy and she taught me how to make a special liquid to preserve the heart.");
+    ~chatnpc("<p,neutral>Intriguing... So, there's a liquid that can do such things. Well, that's one step dealt with.");
+    ~coa_set_progress(^coa_plan_made);
+    ~chatplayer("<p,neutral>Great! Now what about everything else?");
+    ~chatnpc("<p,neutral>Well, I've had a little think about things and I think you're going to have to be inventive and resourceful, to an extent.");
+    ~chatplayer("<p,neutral>Inventive? I thought people planned meticulously when raiding high security areas?");
+    ~chatnpc("<p,neutral>If you bring the correct equipment, you should be able to increase your odds of getting through. First of all, you'll need some kind of insulation to protect yourself from the electric shocks in the sewer. Then you'll need to consider surveillance.");
+    ~chatplayer("<p,neutral>Sir Veylantz? Is he one of the Temple Knights?");
+    ~chatnpc("<p,neutral>What? No, I said surveillance. Some way of remotely viewing what is happening in secure areas. Oh, and no great heist is complete with out the use of a rope and grappling hook.");
+    ~chatplayer("<p,neutral>So, to summarise, I need some sort of insulated protection, some way of remote viewing, and a rope and grappling hook. I'll need a crossbow to fire the grappling hook, too. Then I need to head to Zemouregal's base under the Chaos Temple in the south-east of the Wilderness.");
+    ~chatnpc("<p,neutral>Yes, I seem to remember that one of the guards in Varrock knows the way to the Chaos Temple. You should speak to him.");
+    return;
+}
+~chatnpc("<p,neutral>Have you spoken to your mummy yet?");
+~chatplayer("<p,neutral>What? Oh, right, the mummy. No, I haven't spoken to Senliten yet.");
+
+[label,coa_ali_plan_again]
+~chatnpc("<p,neutral>Have you made much progress into Zemouregal's base yet?");
+~chatplayer("<p,neutral>Not yet; can we go over the plan of action again?");
+~chatnpc("<p,neutral>Of course. You'll need some sort of insulated protection, some way of remote viewing, and a rope and grappling hook. You will need a crossbow to fire the grappling hook, too. When you have all of that, head to Zemouregal's base.");
+~chatplayer("<p,neutral>Ah, yes, and I can speak to Hartwin in Varrock to get to Zemouregal's base in the Chaos Temple.");
+
+// Heart taken: the mission is complete.
+[label,coa_ali_heart]
+~chatnpc("<p,neutral>So, how is the grand heart robbery coming along?");
+// No source found: what he says if the jar is not with the player; nothing follows.
+if (inv_total(inv, mah3_canopic_jar_liquid_heart) < 1) {
+    return;
+}
+~chatplayer("<p,neutral>I've done it, Ali, I've got the heart! I'm not sure what to do with it, mind you.");
+~chatnpc("<p,neutral>That is excellent news! Let's have a look at it.");
+~objbox(mah3_canopic_jar_liquid_heart, "You hand the heart over to Ali.", 250, 0, 0);
+~chatnpc("<p,neutral>Wow! This is really interesting - it's still beating perfectly. Well, you've done lots of the hard work so far, I suppose it's my turn to do lots of research and figure out how to get this back inside Arrav, so that he can finally escape Zemouregal.");
+~chatplayer("<p,neutral>That's very good of you.");
+~chatnpc("<p,neutral>It's the least I can do. Arrav is a great hero, after all. Anyway, we're making a great team. You've done really well. I feel we're making great progress bringing those nasty Mahjarrat down a peg or two.");
+queue(curse_of_arrav_quest_complete, 0, 0);
