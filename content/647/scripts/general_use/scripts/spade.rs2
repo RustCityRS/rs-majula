@@ -12,6 +12,11 @@ if(inzone(0_45_46_40_54, 0_45_46_43_55, coord) = true) {
     }
 }
 
+// Fairy Tale I: the skull from the grave mound at Draynor Manor
+if (%fairy_farmers_quest = ^fairytale1_skull_asked & inv_total(inv, fairy_skull) = 0 & (coord = ^fairytale1_mound_a | coord = ^fairytale1_mound_b)) {
+    @fairytale1_dig_skull;
+}
+
 // Everything else
 p_arrivedelay;
 p_stopaction;

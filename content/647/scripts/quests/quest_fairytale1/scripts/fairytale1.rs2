@@ -1,0 +1,88 @@
+// Fairy Tale I - Growing Pains. Sources are named in configs/fairytale1.constant.
+
+[proc,fairytale1_set_progress](int $stage)
+%fairy_farmers_quest = $stage;
+~send_quest_progress(^questlist_fairytale1, %fairy_farmers_quest, ^fairytale1_complete);
+
+// Whether the quest is under way.
+[proc,fairytale1_in_progress]()(boolean)
+if (%fairy_farmers_quest = ^fairytale1_not_started | %fairy_farmers_quest >= ^fairytale1_complete) {
+    return(false);
+}
+return(true);
+
+// The Tanglefoot (cache 786 npc 3313, level 111). W: "unaffected by poison"; it "can be harmed by
+// neither might nor magic": only the Magic secateurs hurt it, and "make sure you are wielding them
+// or you will not attack" (W, Walkthrough). Nothing is said when they are not wielded.
+// The Tanglefoot's own npc keys are in _unpack/all.npc.
+[opnpc2,fairy_tanglefoot]
+if (inv_total(worn, fairy_enchanted_secateurs) = 0) {
+    return;
+}
+@player_combat_start;
+
+[apnpc2,fairy_tanglefoot]
+if (inv_total(worn, fairy_enchanted_secateurs) = 0) {
+    return;
+}
+@player_combat_start_ap;
+
+// W: "Grab the Queen's secateurs that the tanglefoot drops." Dropped for a hero whose quest is at
+// the enchanted secateurs or later (a hero who lost them kills it again for another pair).
+[ai_queue3,fairy_tanglefoot]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    if (%fairy_farmers_quest = ^fairytale1_enchanted | %fairy_farmers_quest = ^fairytale1_have_queens) {
+        if (~obj_gettotal(fairy_queen_secateurs) = 0) {
+            obj_add(npc_coord, fairy_queen_secateurs, 1, ^lootdrop_duration);
+        }
+        queue(fairytale1_defeat_tanglefoot, 0, 0);
+    }
+}
+
+[queue,fairytale1_defeat_tanglefoot]
+if (%fairy_farmers_quest = ^fairytale1_enchanted) {
+    ~fairytale1_set_progress(^fairytale1_have_queens);
+}
+
+// W: Zandar teleports the player to Lumbridge swamp's shed; the way in is the shed's, then the
+// Gatekeeper. The grove's entrance (cache 786 loc 33416) shows open from stage 60 (W: "he will
+// tell you that he has been given orders to let you through").
+// No source found for what "Investigate" on the closed entrance does: nothing is said.
+[oploc1,fairykit_tanglefoot_outside_entrance_closed]
+mes("Nothing interesting happens.");
+
+[oploc1,fairykit_tanglefoot_outside_entrance_open]
+if (%fairy_farmers_quest < ^fairytale1_items_named) {
+    return;
+}
+p_delay(0);
+// T, Shady Grove: the Gate Keeper lets the player through.
+~chatnpc_specific("Gatekeeper", fairy_mindslayer_guard, "<p,neutral>I've received orders to let you through if you want. Good luck.");
+p_telejump(^fairytale1_grove_inside);
+
+[oploc1,fairykit_wall_entrance]
+p_delay(0);
+p_telejump(^fairytale1_grove_outside);
+
+// The finish: the Fairy Godfather takes the Queen's secateurs (T, Finishing Up).
+[queue,fairytale1_quest_complete]
+~fairytale1_set_progress(^fairytale1_complete);
+stat_advance(farming, ^fairytale1_reward_farming);
+stat_advance(attack, ^fairytale1_reward_attack);
+stat_advance(magic, ^fairytale1_reward_magic);
+// W, Adventurer's Log.
+session_log(^log_adventure, "My travels in Zanaris led me to a fight with a tanglefoot! I finished it off with ease and returned to the Fairy Godfather for my reward.");
+// 2011's reward lines: W lists 2 quest points, the Magic secateurs, 3,500 Farming, 2,000 Attack and 1,000 Magic experience.
+// No source found: the scroll's own wording, taken from the other quests' form.
+~send_quest_complete2(^questlist_fairytale1, fairy_enchanted_secateurs, 250, ^fairytale1_questpoints, "You have completed Fairy Tale I - Growing Pains!", "3,500 Farming XP|2,000 Attack XP|1,000 Magic XP|Magic secateurs");
+
+// No source: the wording of the dig; T/W say only that the skull comes from a grave at the manor.
+[label,fairytale1_dig_skull]
+p_arrivedelay;
+p_stopaction;
+anim(human_dig, 0);
+mes("You dig a hole in the ground...");
+p_delay(1);
+inv_add(inv, fairy_skull, 1);
+mes("You find a skull.");
