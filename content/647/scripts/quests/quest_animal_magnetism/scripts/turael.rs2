@@ -1,0 +1,110 @@
+// Animal Magnetism: Turael (npc turael_8461 at Burthorpe) and the undead trees.
+// Lines: Transcript:Animal_Magnetism (RuneScape Wiki, revision 33416290). Turael's own Slayer
+// dialogue ("I need another assignment", trade, rewards) has no script in this tree and is
+// not built here; only the quest's options are.
+[opnpc1,turael_8461]
+if (%anma_main < ^anma_hatchet_bounced) {
+    ~chatnpc("<p,neutral>'Ello, and what are you after, then?");
+    return;
+}
+~chatnpc("<p,neutral>'Ello, and what are you after, then?");
+if (%anma_main = ^anma_hatchet_bounced) {
+    switch_int (~p_choice2("I'm here about a quest.", 1, "Err...nothing...", 2)) {
+        case 1 :
+            ~chatplayer("<p,neutral>I'm here about a quest. Ava said she saw you hanging around the moving trees near Draynor Manor.");
+            ~chatnpc("<p,happy>Ahh, you came to the right place; odd things, those trees. What is it you are needing exactly?");
+            ~chatplayer("<p,neutral>I think I need some of the wood from them, but my hatchet just bounced off the trunk.");
+            ~chatnpc("<p,neutral>Sounds like you need a blessed hatchet. No one really makes them, though, these days. Blessed hatchets are too soft to cut normal wood since the hatchet's edge must be replaced by holy silver. I can do you a favour, though. If you can give me a mithril hatchet and a holy symbol of Saradomin I can let you have my hatchet. I'll make myself a new one when no one is pestering me for Slayer tasks.");
+            ~chatplayer("<p,happy>Okay, so I'll see whether I can spare a hatchet and a symbol. Thanks.");
+            %anma_main = ^anma_turael_spoken;
+        case 2 : ~chatplayer("<p,neutral>Err...nothing...");
+    }
+    return;
+}
+switch_int (~p_choice2("Hello, I'm here about the blessed hatchet again.", 1, "Err...nothing...", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Hello, I'm here about the blessed hatchet again.");
+        if (inv_total(inv, anma_axe) + inv_total(worn, anma_axe) > 0) {
+            ~chatnpc("<p,quiz>You already have a hatchet in your bag but you want another?");
+        } else {
+            ~chatnpc("<p,quiz>I suppose you want a new hatchet?");
+        }
+        switch_int (~p_choice2("Actually, yes.", 1, "Not right now.", 2)) {
+            case 1 : @anma_turael_hatchet;
+            case 2 :
+                ~chatplayer("<p,neutral>Not right now.");
+                ~chatnpc("<p,neutral>Goodbye, then. You may, of course, return if you decide you want a new hatchet.");
+        }
+    case 2 : ~chatplayer("<p,neutral>Err...nothing...");
+}
+
+[label,anma_turael_hatchet]
+~chatplayer("<p,happy>I'd love one, thanks.");
+if (inv_total(inv, mithril_axe) = 0) {
+    ~chatnpc("<p,neutral>You'll need to hand over both a mithril hatchet and a holy symbol of Saradomin. You don't have a hatchet in your pack, so I'm not able to help.");
+    return;
+}
+if (inv_total(inv, blessedstar) = 0) {
+    ~chatnpc("<p,neutral>You'll need to hand over both a mithril hatchet and holy symbol of Saradomin. You don't have a symbol in your pack, so I'm not able to help.");
+    return;
+}
+inv_del(inv, mithril_axe, 1);
+inv_del(inv, blessedstar, 1);
+inv_add(inv, anma_axe, 1);
+if (%anma_main = ^anma_turael_spoken) {
+    ~chatnpc("<p,happy>Here's a new hatchet; may it serve you well.");
+} else {
+    ~chatnpc("<p,neutral>Here's the replacement; be more careful with this one, eh?");
+}
+
+// The undead trees (cache 786: nasty_tree turns choppable from stage 150). Any other hatchet
+// bounces; the blessed one, wielded, with 18 Slayer (the quest's own requirement) cuts twigs.
+[opnpc1,nasty_tree]
+if (%anma_main < ^anma_trees_open) {
+    return;
+}
+if (inv_total(worn, anma_axe) = 0) {
+    mes("The hatchet bounces off the undead wood. I should report this to Ava.");
+    if (%anma_main = ^anma_trees_open) {
+        %anma_main = ^anma_hatchet_bounced;
+    }
+    return;
+}
+if (stat(slayer) < 18) {
+    mes("The hatchet bounces off the undead wood. I should report this to Ava.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("Your inventory is too full to hold any more undead twigs.");
+    return;
+}
+inv_add(inv, anma_wood, 1);
+mes("You cut some undead twigs.");
+
+// Notes, translated; and the container.
+[opheld1,anma_garb_notes]
+// The nine-button puzzle on interface 480 (anma_rgb) has no sourced rules; see the PR.
+mes("You fiddle with the notes.");
+inv_del(inv, anma_garb_notes, 1);
+inv_add(inv, anma_trans_notes, 1);
+mes("It suddenly all makes sense.");
+
+[opheldu,anma_pattern]
+if (last_useitem = hard_leather | last_useitem = anma_p_buttons) {
+    @anma_make_container;
+}
+~displaymessage(^dm_default);
+
+[label,anma_make_container]
+if (inv_total(inv, hard_leather) = 0) {
+    mes("You need hard leather as well as these 2 items.");
+    return;
+}
+if (inv_total(inv, anma_p_buttons) = 0) {
+    mes("You need polished buttons as well as these 2 items.");
+    return;
+}
+inv_del(inv, hard_leather, 1);
+inv_del(inv, anma_p_buttons, 1);
+inv_del(inv, anma_pattern, 1);
+inv_add(inv, anma_container, 1);

@@ -1,0 +1,274 @@
+// Animal Magnetism: Ava (npc anma_assistant, spawned as anma_assistant_multi from Ernest the
+// Chicken's end, varp haunted = 3).
+// Lines: the RuneScape Wiki's Transcript:Animal_Magnetism (revision 33416290, Wayback capture
+// 2020-11-25). The 2011 wiki (oldid 518958) has the quest's steps and rewards. The transcript
+// is a later one; Spria replacing Turael and RS3's template are left out. Lines the
+// transcript marks as incomplete ("many different convos for Ava") are not built.
+[opnpc1,anma_assistant_multi]
+switch_int (%anma_main) {
+    case ^anma_not_started : @anma_start;
+    case ^anma_started : @anma_ava_chickens;
+    case ^anma_one_chicken : @anma_ava_chickens;
+    case ^anma_both_chickens : @anma_ava_helda;
+    case ^anma_selected_iron : @anma_ava_helda;
+    case ^anma_magnet_made : @anma_ava_magnet;
+    case ^anma_trees_open : @anma_ava_trees;
+    case ^anma_hatchet_bounced : @anma_ava_bounce;
+    case ^anma_turael_spoken : @anma_ava_twigs;
+    case ^anma_twigs_delivered : @anma_ava_notes;
+    case ^anma_pattern_given : @anma_ava_container;
+    case ^anma_complete : @anma_ava_postquest;
+    case default : @anma_ava_chickens;
+}
+
+[label,anma_start]
+if (%haunted < ^haunted_complete) {
+    return;
+}
+~chatnpc("<p,happy>Hello there and welcome to my humble abode. It's sadly rather more humble than I'd like, to be honest, although perhaps you can help with that?");
+switch_int (~p_choice3("I would be happy to make your home a better place.", 1, "I'm not much into interior design, to tell the truth.", 2, "What's a nice girl like you doing in a place like this?", 3)) {
+    case 1 :
+        ~chatplayer("<p,happy>I would be happy to make your home a better place.");
+        if (~quest_intro(struct_529) = true) {
+            %anma_main = ^anma_started;
+            ~send_quest_progress(^questlist_animal_magnetism, %anma_main, ^anma_complete);
+            ~chatnpc("<p,laugh>Yay, I didn't even have to talk about a reward; you're more gullible than most adventurers, that's for sure. Don't worry, though; I just need you to help fix this vile old bed for me. Then I'll find a suitable reward for you.");
+            ~chatplayer("<p,quiz>Great, will I be able to take a nap in it?");
+            ~chatnpc("<p,neutral>Don't be silly; everyone knows that true warriors don't ever sleep...or perform many other bodily functions, for that matter. I'll come up with something, though.");
+            ~chatplayer("<p,quiz>I'm not convinced by just a vague something; can you be a slight bit more inspiring in your offer?");
+            ~chatnpc("<p,neutral>What I need is simple: a couple of undead chickens. You should be able to pick some up at the farm near Port Phasmatys. I'll use one for my bed, then see what I can make from the other in the way of a reward. I have some ideas involving infinite feathers.");
+            ~chatplayer("<p,happy>Very well then, I shall await my mystery prize with bated breath.");
+        }
+    case 2 :
+        ~chatplayer("<p,neutral>I'm not much into interior design, to tell the truth.");
+        ~chatnpc("<p,neutral>Very well, I suppose I'll just have to resort to the Professor's patented sleeping aid in order to get some rest. It does so bruise my head, though.");
+    case 3 :
+        ~chatplayer("<p,quiz>What's a nice girl like you doing in a place like this?");
+        ~chatnpc("<p,neutral>I'm not a nice girl, I'm a respectable scientist researching the interactions between ghosts and the forces of pure science. I took over the position of assistant to the Professor upstairs, although, to be honest, his methods are somewhat eccentric. Did you hear about that Ernest scandal?");
+        ~chatplayer("<p,happy>Ahh yes, I helped sort that out; he did seem a bit odd.");
+        ~chatnpc("<p,laugh>You don't know the half of it - can you believe that he thinks he has proven Goldbach's First Conjecture using an optimised segmented sieve?");
+        ~chatplayer("<p,neutral>Er, quite. Yes.");
+}
+
+// Stages 10 and 100: the chickens. A chicken in the pack is handed over here; stage 10 takes
+// the first, 100 the second.
+[label,anma_ava_chickens]
+if (inv_total(inv, anma_chicken_sack_full) > 0) {
+    @anma_ava_hand_chicken;
+}
+~chatnpc("<p,quiz>Do you need a reminder what you are supposed to do? I know you must have shiny beads distracting you, but it is an important job you are doing for me.");
+switch_int (~p_choice2("Yes, please.", 1, "No, thank you, I just came to gossip with you.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Yes, please.");
+        ~chatnpc("<p,neutral>...And people say we scientists are absent minded... You need to fetch 2 undead chickens for me to use in my redecoration. It's not rocket science.");
+        ~chatplayer("<p,quiz>Rocket?");
+        ~chatnpc("<p,neutral>If they existed, they would be like arrows but much, much bigger. Considering the mess you rangers make with small bits of stick, we scientists have decided they don't exist. Now get chicken hunting.");
+    case 2 :
+        ~chatplayer("<p,neutral>No thank you; I just came to gossip with you.");
+        ~chatnpc("<p,neutral>Well, the Witch next door has been cooking some rather nice gingerbread, but I don't think that counts as gossip. Can you head off and do adventurous stuff, please? I hear the Wilderness is fun this time of year.");
+}
+
+[label,anma_ava_hand_chicken]
+if (%anma_main = ^anma_started) {
+    ~chatplayer("<p,happy>Here's one.");
+    inv_del(inv, anma_chicken_sack_full, 1);
+    %anma_main = ^anma_one_chicken;
+    ~chatnpc("<p,happy>Thanks! This is great for me, although I'll need another one if you want any sort of reward.");
+    if (inv_total(inv, anma_chicken_sack_full) = 0) {
+        return;
+    }
+    ~chatplayer("<p,happy>Here's the second one for my reward.");
+}
+inv_del(inv, anma_chicken_sack_full, 1);
+%anma_main = ^anma_both_chickens;
+~chatnpc("<p,happy>Amazing! Success! I can look forward to some good nights' sleep after all.");
+~chatplayer("<p,quiz>Can I ask exactly how an undead chicken will help you sleep?");
+~chatnpc("<p,neutral>Well, I need the feathers to make my bed more comfortable. A comfortable bed will help me sleep. Obvious, really.");
+~chatplayer("<p,quiz>Obvious, yes, but why on Gielinor would you need an undead chicken when there are perfectly good live chickens just down the road?");
+~chatnpc("<p,neutral>Well, for a start, undead feathers are much cleaner than living ones; no dust mites or anything. Secondly, I always think of Ernest when I see a chicken, so my nerves can't take killing them.");
+~chatplayer("<p,quiz>Then why do I need a chicken for my reward; we already established that I don't use a bed?");
+~chatnpc("<p,neutral>Seeing as how you ranger types use so many feathers in your arrows, I was thinking I could harness an undead chicken to make an unending supply of arrow flights for you.");
+~chatplayer("<p,neutral>Beats chicken slaying or hanging around in fishing shops, I suppose. So, what next?");
+~chatnpc("<p,neutral>We'll need a magnet next, one with purely natural fields and made from a carefully selected iron bar. A firm impact when the iron is parallel to Gielinor's field will stabilise this field in the rod. Go and talk to the Witch next door.");
+
+[label,anma_ava_helda]
+if (%anma_main = ^anma_selected_iron) {
+    ~chatplayer("<p,neutral>I've talked to the Witch and now I've given her some iron bars.");
+    ~chatnpc("<p,angry>I'm thrilled for you. What about my magnet?");
+    ~chatplayer("<p,neutral>The process is subject to some unexpected delays.");
+    ~chatnpc("<p,angry>I can see now why Fenkenstrain prefers to work with dead folk. It can't be more frustrating than working with you.");
+    return;
+}
+~chatnpc("<p,quiz>My spiritometric devices show that you have been in close contact with ghostly animals. Are we closer to success?");
+~chatplayer("<p,neutral>I've talked to the Witch and she has asked me for some iron bars.");
+~chatnpc("<p,quiz>Do I resemble an iron-bar merchant?");
+~chatplayer("<p,quiz>Er, maybe. I've never met one.");
+~chatnpc("<p,happy>An entirely logical answer; you'll make a scientist yet.");
+~chatnpc("<p,neutral>Go and talk to the Witch next door. She'd talk the hind legs off a donkey but she can select the iron with which it is suitable for the chicken to interact. Despite my extensive studies, her years of experience make her better at instinctive magico-mystical interaction. Oh well, at least I'm cleverer, prettier and will have a better bed.");
+~chatplayer("<p,neutral>Okay, okay, you're great. Yes, I'll go and talk to her when you've finished praising yourself.");
+
+// The wiki's lines for items used on her.
+[opnpcu,anma_assistant_multi]
+switch_obj (last_useitem) {
+    case anma_chicken_sack_full :
+        if (%anma_main = ^anma_started | %anma_main = ^anma_one_chicken) {
+            @anma_ava_hand_chicken;
+        }
+        ~chatnpc("<p,neutral>What are you doing?");
+    case raw_chicken : ~chatnpc("<p,sad>What are you doing? Yuck, dead things.");
+    case cooked_chicken : ~chatnpc("<p,quiz>What are you doing? Do I look that thin?");
+    case feather : ~chatnpc("<p,laugh>What are you doing? I'm not ticklish.");
+    case anma_magnet :
+        if (%anma_main = ^anma_magnet_made) {
+            @anma_ava_magnet;
+        }
+        @anma_ava_confused;
+    case default : @anma_ava_confused;
+}
+
+[label,anma_ava_confused]
+~chatnpc("<p,quiz>I'm not sure what you are trying to do; are you sure you aren't slightly deranged?");
+
+// Stage 130 (magnet made) and the hand-in.
+[label,anma_ava_magnet]
+if (inv_total(inv, anma_magnet) = 0) {
+    ~chatnpc("<p,quiz>Where is that magnet?");
+    ~chatplayer("<p,neutral>I'm working on it.");
+    return;
+}
+~chatplayer("<p,happy>I've manufactured the magnet; here it is.");
+inv_del(inv, anma_magnet, 1);
+%anma_main = ^anma_trees_open;
+~chatnpc("<p,happy>Great stuff! With the Witch's influence within the magnet, the undead chicken can use this, I'm sure. The plan is that the chicken will operate the magnet to attract bits of iron and steel, maybe even your own recently fired arrows. There are plenty of totally lost arrowheads lying about in the fields of Gielinor, I bet. In addition, arrows which you fire should be able to be attracted back to your quiver by the cunning avian.");
+~chatplayer("<p,quiz>I begin to understand your plan. We've covered feathers and arrowheads now; what next?");
+~chatnpc("<p,neutral>We need a source of wood, but one which is spiritually active and can regenerate itself. That will save you some hatchetwork in the future. Try using a hatchet on the pesky trees in the garden here, the ones that attack rather than the really dead ones. They are probably just the sort of thing we could use.");
+~chatplayer("<p,shock>They will try to kill me, though, and I can't fight back!");
+~chatnpc("<p,laugh>Now you know how those poor guards feel when you hide behind mushrooms and fences and attack them from afar! Anyway, I reckon you'll need to try a mithril or better hatchet on the trees. At least the trees are pretty close.");
+
+[label,anma_ava_trees]
+~chatnpc("<p,quiz>So, what terrible hitch have you encountered now?");
+~chatplayer("<p,neutral>Nothing really; I just decided to talk to you in case you have any great advice for me.");
+~chatnpc("<p,neutral>Well, I've heard that all kinds of dragons and even basilisks can drop mithril hatchets, if that's why you are delaying. Most of these creatures are silly enough that you can even hide behind something and plink them to death in that brave ranger way.");
+
+[label,anma_ava_bounce]
+~chatplayer("<p,neutral>Well, I tried to hack the trees with my hatchet, but it just bounced off the trunk! It did all seem all-too-convenient to work on the first try.");
+~chatnpc("<p,neutral>Fortunately for you, I've done some research and it seems to suggest that there are two choices open to you.");
+~chatplayer("<p,sad>Tell me the worst.");
+~chatnpc("<p,laugh>The first is more interesting. We cut off your arms, have them reanimated as undead, reattach them and then you should be able to cut the trees normally. Of course, you won't be able to pick your nose any more, so I suppose you'll want to try the second option.");
+~chatplayer("<p,neutral>I'm not exactly addicted to picking my nose, but I do think I'll pass on that method.");
+~chatnpc("<p,neutral>Well, in that case, I think it may have something to do with Slayer abilities. After all, I did see Turael and his daughter poking around the trees while I was moving in. As he's not known for his random touristic activities, you should try chatting with Turael. He's the Slayer Master near Burthorpe. Maybe one day I'll head out too - to test my experimental weapons on fearsome foes.");
+~chatplayer("<p,sad>Oh dear, I hope he doesn't want me to buy one of his ridiculous fashion accessories. Those earmuffs he sells make heroic adventurers into a laughing stock.");
+
+// Stage 170 (Turael has spoken) is the twigs: Ava takes them at 170, notes follow at 180.
+[label,anma_ava_twigs]
+if (inv_total(inv, anma_wood) = 0) {
+    ~chatplayer("<p,neutral>I think I'm ready to cut those trees now.");
+    ~chatnpc("<p,angry>What do you want? A prize? Go and get the wood; it's not as if the trees are wandering about and hard to find.");
+    return;
+}
+~chatplayer("<p,happy>I have that undead wood at last. Well, twigs anyway.");
+inv_del(inv, anma_wood, 1);
+%anma_main = ^anma_twigs_delivered;
+~chatnpc("<p,neutral>You certainly took your time.");
+~chatplayer("<p,laugh>I'd say they didn't grow on trees, but I guess you'd just be sarcastic about my sense of humour.");
+~chatnpc("<p,neutral>Quite. Now that we have all the ingredients for infinite arrows, we just need a container in which we can keep the components in the correct mutual alignment. I've gathered together some research notes from various sources but I can't quite make out what they mean. If you want to have a go at making them out, just ask me for a copy.");
+
+[label,anma_ava_notes]
+if (inv_total(inv, anma_trans_notes) > 0) {
+    @anma_ava_trans_notes;
+}
+if (inv_total(inv, anma_garb_notes) > 0) {
+    ~chatplayer("<p,quiz>I have the notes but haven't translated them yet. Any hints?");
+    ~chatnpc("<p,angry>I know you have the notes; I gave them to you, in case you forgot! Furthermore, if I had hints, I'd have translated those notes myself. So, take the hint and go off and translate them. If it's too hard, you can always go and shoot demons in cages.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~mesbox("You don't have enough space in your backpack.");
+    return;
+}
+~chatplayer("<p,quiz>I'd like to look at those research notes now, unless you have translated them without me?");
+~chatnpc("<p,neutral>They are still stumping me. Here are the notes; I really hope your head doesn't explode from reading them.");
+~chatplayer("<p,neutral>I'd find it slightly inconvenient, I'm sure.");
+~chatnpc("<p,laugh>It wouldn't be all bad as your body would be useful for research after death. What I'd be upset about was if bits of you landed in my nice new bed.");
+~chatplayer("<p,neutral>Your concern is touching.");
+inv_add(inv, anma_garb_notes, 1);
+
+[label,anma_ava_trans_notes]
+~chatplayer("<p,happy>I've translated those notes. See? I'm not just a thuggish moron like you seem to think.");
+if (inv_freespace(inv) = 0) {
+    ~mesbox("You don't have enough space in your backpack.");
+    return;
+}
+~chatnpc("<p,neutral>For all I know, it was pure luck, so don't jump to any conclusions about your mighty intellect.");
+~chatplayer("<p,angry>I can see why you don't have any assistants; you're not exactly easy to work with.");
+~chatnpc("<p,neutral>Let's get back to the work we're doing, then. Remember, this is all a favour to you; I could have just decided to fob you off with a feather duster. I've given you a pattern for the container; you'll need to combine them with some polished buttons and hard leather. Then we're almost done. Good news, eh? If you are having trouble finding buttons, I've heard rumours that the H.A.M. society carry this sort of stuff more than most.");
+~chatplayer("<p,quiz>Really? How would you know this strange detail?");
+~chatnpc("<p,neutral>I hear they lose their clothes a lot to thieves so they have to make do with shoddy goods. Whatever the reason, they seem to carry buttons about in their pockets.");
+inv_del(inv, anma_trans_notes, 1);
+inv_add(inv, anma_pattern, 1);
+%anma_main = ^anma_pattern_given;
+
+[label,anma_ava_container]
+if (inv_total(inv, anma_container) > 0) {
+    @anma_ava_finish;
+}
+if (inv_total(inv, anma_pattern) = 0) {
+    ~chatplayer("<p,sad>The pattern seems to have vanished from my pack...not my fault, of course.");
+    ~chatnpc("<p,angry>You're pretty careless, aren't you. I assume you're the type who leaves a trail of arrows and knives behind them when they train? Here's a replacement; perhaps if I charged for them, you'd be more careful.");
+    inv_add(inv, anma_pattern, 1);
+    return;
+}
+~chatplayer("<p,quiz>So what do I do with this pattern again?");
+~chatnpc("<p,angry>Your short-term memory loss worries me. Combine the pattern with hard leather and some polished buttons, then hand the resulting container to me.");
+
+[label,anma_ava_finish]
+inv_del(inv, anma_container, 1);
+~chatnpc("<p,happy>Wow, great, now the arrow manufacturer is ready for use...there you are! Talk to me if you need more information later.");
+if (stat_base(ranged) >= 50) {
+    ~chatnpc("<p,happy>You are also skilled enough that I'm rewarding you with the upgraded version right away. Congratulations.");
+    inv_add(inv, anma_50_reward, 1);
+} else {
+    inv_add(inv, anma_30_reward, 1);
+}
+@anma_complete_quest;
+
+[label,anma_complete_quest]
+%anma_main = ^anma_complete;
+stat_advance(crafting, 10000);
+stat_advance(fletching, 10000);
+stat_advance(slayer, 10000);
+stat_advance(woodcutting, 25000);
+session_log(^log_adventure, "Quest complete: Animal Magnetism");
+~send_quest_complete2(^questlist_animal_magnetism, anma_50_reward, 200, ^anma_questpoints, "You have completed the<br>Animal Magnetism Quest!", "1 Quest Point|1,000 Crafting XP|1,000 Fletching XP|1,000 Slayer XP|2,500 Woodcutting XP|Ava's device|A blessed hatchet");
+
+// After the quest: a lost device is replaced, and the attractor becomes the accumulator for 75
+// steel arrows once the player has 50 Ranged (the 2011 wiki's Ava's attractor page).
+[label,anma_ava_postquest]
+~chatnpc("<p,happy>Hello again. Can I help you with my device?");
+if (inv_total(inv, anma_30_reward) > 0 & stat_base(ranged) >= 50) {
+    switch_int (~p_choice2("Can I upgrade my attractor?", 1, "No, thank you.", 2)) {
+        case 1 :
+            ~chatplayer("<p,quiz>Can I upgrade my attractor?");
+            if (inv_total(inv, steel_arrow) < 75) {
+                ~chatnpc("<p,neutral>I need 75 steel arrows for that.");
+                return;
+            }
+            inv_del(inv, steel_arrow, 75);
+            inv_del(inv, anma_30_reward, 1);
+            inv_add(inv, anma_50_reward, 1);
+            ~chatnpc("<p,happy>There you are. Congratulations.");
+        case 2 : ~chatplayer("<p,neutral>No, thank you.");
+    }
+    return;
+}
+if (inv_total(inv, anma_30_reward) + inv_total(inv, anma_50_reward) + inv_total(worn, anma_30_reward) + inv_total(worn, anma_50_reward) = 0 & inv_total(bank, anma_30_reward) + inv_total(bank, anma_50_reward) = 0) {
+    ~chatplayer("<p,sad>I seem to have lost my device.");
+    ~chatnpc("<p,neutral>Here is another one.");
+    if (stat_base(ranged) >= 50) {
+        inv_add(inv, anma_50_reward, 1);
+    } else {
+        inv_add(inv, anma_30_reward, 1);
+    }
+    return;
+}
+~chatplayer("<p,neutral>No, I'm fine, thanks.");
