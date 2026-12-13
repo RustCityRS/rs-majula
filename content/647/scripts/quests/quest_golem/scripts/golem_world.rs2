@@ -1,0 +1,200 @@
+// The Golem's places: Elissa, the curator, the museum case, the temple basement and the throne
+// room. Sources as quest_golem.rs2; coordinates are cache 786's maps' (l42_76 the basement,
+// l54_48 Uzer, l55_77 the throne room), and where a landing tile is ours it is on the PR.
+
+// Elissa at the Dig Site (Transcript's lines; her extra branches are the 2011 wiki's).
+[opnpc1,golem_elissa]
+~chatnpc("<p,neutral>Hello there.");
+def_int $option = ~p_choice3("What do you do here?", 1, "What is this place?", 2, "I found a letter in the desert with your name on.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>What do you do here?");
+    ~chatnpc("<p,neutral>I am helping with the dig. I am an expert in Third Age architecture.");
+} else if ($option = 2) {
+    ~chatplayer("<p,quiz>What is this place?");
+    ~chatnpc("<p,happy>In the Third Age, this was a great city! Look at these giant walls! They put Varrock to shame!");
+    def_int $second = ~p_choice2("I don't know, Varrock is pretty impressive.", 1, "What happened to the city?", 2);
+    if ($second = 1) {
+        ~chatplayer("<p,neutral>I don't know, Varrock is pretty impressive.");
+        ~chatnpc("<p,angry>Hmph. I don't think it will look this good when it's buried in the ground for three thousand years!");
+    } else {
+        ~chatplayer("<p,quiz>What happened to the city?");
+        ~chatnpc("<p,sad>No one knows for sure. The Third Age was a time of destruction, when the gods were violently at war. Many great civilisations were destroyed then.");
+    }
+} else {
+    ~chatplayer("<p,neutral>I found a letter in the desert with your name on.");
+    ~chatnpc("<p,happy>Ah, so you've found the ruins of Uzer. I wrote that letter to my late husband when he was exploring there. That was a great city as well, but the museum could only fund one excavation and this one was closer to home. If you're interested in his expedition, the notes he made are in the library at the Exam Centre.");
+}
+
+// Varmen's notes in the Exam Centre's south-eastern bookcase (W); the bookcase label is empty in
+// bookcases.rs2 and now ends here.
+[label,golem_varmen_notes]
+if (%golem_a = ^golem_not_started | inv_total(inv, golem_notes) > 0 | loc_coord ! 0_52_52_38_4) @search_bookcase;
+mes("You search the bookcase...");
+p_delay(1);
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+inv_add(inv, golem_notes, 1);
+mes("You find Varmen's notes.");
+
+// The curator: asked about the statuette, he refuses (Transcript), and can be pickpocketed for
+// the display cabinet key once refused (W). 
+[label,curator_golem]
+~chatplayer("<p,quiz>I'm looking for a statuette recovered from the city of Uzer.");
+if (%golem_retrieved_statuette = 1) {
+    ~chatnpc("<p,neutral>That statuette was recently returned to its case upstairs.");
+} else {
+    ~chatnpc("<p,happy>Ah yes, a very impressive artefact. The people of that city were excellent sculptors. It's in the display case upstairs.");
+}
+~chatplayer("<p,neutral>No, I need to take it away with me.");
+~chatnpc("<p,quiz>What do you want it for?");
+def_int $option = ~p_choice2("I want to open a portal to the lair of an elder-demon.", 1, "Well, I, er, just want it.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>I want to open a portal to the lair of an elder-demon.");
+    ~chatnpc("<p,shock>Good heavens! I'd never let you do such a dangerous thing.");
+} else {
+    ~chatplayer("<p,neutral>Well, I, er, just want it.");
+    ~chatnpc("<p,neutral>I'm afraid I cannot let you have it.");
+}
+if (%golem_a = ^golem_told_of_demon) %golem_a = ^golem_curator_refused;
+
+[opnpc3,curator]
+if (%golem_a < ^golem_curator_refused | %golem_a >= ^golem_portal_open) {
+    @attempt_pick_pocket(npc_type);
+}
+if (inv_total(inv, golem_statuettekey) > 0 | inv_total(inv, golem_statuette) > 0) {
+    mes("You have no reason to pick the curator's pocket again.");
+    return;
+}
+if (stat(thieving) < 25) {
+    mes("You need a Thieving level of 25 to do that.");
+    return;
+}
+mes("You attempt to pick the curator's pocket.");
+p_delay(0);
+if (stat_random(thieving, 128, 255) = false) {
+    ~fail_pick_pocket(0, 5, "curator's pocket");
+    return;
+}
+anim(human_pickpocket, 0);
+inv_add(inv, golem_statuettekey, 1);
+mes("You pick the curator's pocket.");
+
+// Museum display case 30 (W; vm_timeline_terracotta_statue at 50_53 1 55,61): the key opens it
+// once; a lost statuette is taken again with the key on the emptied case.
+[oploc2,vm_timeline_terracotta_statue_multi]
+@golem_open_case;
+
+[oplocu,vm_timeline_terracotta_statue_multi]
+if (last_useitem = golem_statuettekey) @golem_open_case;
+~displaymessage(^dm_default);
+
+[oplocu,vm_timeline_no_display]
+if (last_useitem = golem_statuettekey & loc_coord = 1_50_53_55_61) @golem_open_case;
+~displaymessage(^dm_default);
+
+[label,golem_open_case]
+if (inv_total(inv, golem_statuettekey) = 0) {
+    mes("The display case is locked.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+if (%golem_a < ^golem_curator_refused | inv_total(inv, golem_statuette) > 0) {
+    mes("Nothing interesting happens.");
+    return;
+}
+mes("You unlock the display case and take the statuette.");
+inv_add(inv, golem_statuette, 1);
+%golem_retrieved_statuette = 1;
+
+// The stairs between Uzer's surface (l54_48) and the basement (l42_76).
+[oploc1,golem_insidestairs_top_custom]
+p_telejump(0_42_76_36_20);
+
+[oploc1,golem_insidestairs_base]
+p_telejump(0_54_48_34_16);
+
+// The statuette in the empty alcove, then turning the four (W: the west two face left, the east
+// two face right, towards the double doors).
+[oplocu,golem_statuette_missing]
+if (last_useitem ! golem_statuette) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, golem_statuette, 1);
+%golem_statuettestatusd = 1;
+mes("You place the statuette in the alcove.");
+~golem_check_pattern;
+
+[oploc1,golem_statuette_facing_right]
+~golem_turn_statuette;
+
+[oploc1,golem_statuette_facing_left]
+~golem_turn_statuette;
+
+[proc,golem_turn_statuette]
+def_coord $at = loc_coord;
+if ($at = 0_42_76_30_35) {
+    %golem_statuettestatusa = calc(1 - %golem_statuettestatusa);
+} else if ($at = 0_42_76_30_32) {
+    %golem_statuettestatusb = calc(1 - %golem_statuettestatusb);
+} else if ($at = 0_42_76_37_35) {
+    %golem_statuettestatusc = calc(1 - %golem_statuettestatusc);
+} else if ($at = 0_42_76_37_32) {
+    if (%golem_statuettestatusd = 1) %golem_statuettestatusd = 2;
+    else %golem_statuettestatusd = 1;
+}
+mes("You turn the statuette.");
+~golem_check_pattern;
+
+[proc,golem_check_pattern]
+if (%golem_a >= ^golem_portal_open) return;
+if (%golem_statuettestatusa = 1 & %golem_statuettestatusb = 1 & %golem_statuettestatusc = 0 & %golem_statuettestatusd = 2) {
+    %golem_a = ^golem_portal_open;
+    mes("You hear a loud rumble as the doors open.");
+}
+
+// The double doors lead to the throne room, the portal out of it back to the basement.
+[oploc1,golem_demon_door_always_open]
+@golem_enter_throne;
+
+[oploc1,golem_demon_door]
+mes("The doors are shut fast.");
+
+[label,golem_enter_throne]
+if (%golem_a = ^golem_portal_open) %golem_a = ^golem_saw_demon;
+%golem_seen_underground = 1;
+p_telejump(0_55_77_31_46);
+
+[oploc1,golem_demon_portal]
+p_telejump(0_42_76_32_45);
+
+// The throne, chiselled with a hammer in the pack for two each of ruby, emerald and sapphire
+// (W: 20 Crafting).
+[oplocu,golem_throne_withgems]
+if (last_useitem ! chisel) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, hammer) = 0) {
+    mes("You need a hammer to get the gems out of the throne.");
+    return;
+}
+if (stat(crafting) < 20) {
+    mes("You need a Crafting level of 20 to do that.");
+    return;
+}
+if (inv_freespace(inv) < 3) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+p_delay(1);
+inv_add(inv, ruby, 2);
+inv_add(inv, emerald, 2);
+inv_add(inv, sapphire, 2);
+%golem_throne_gems = 1;
+mes("You chisel some gems out of the throne.");
