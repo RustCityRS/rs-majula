@@ -1,0 +1,224 @@
+// In Aid of the Myreque, Veliaf Hurtz. Source: the 2016 wikia transcript (oldid=16604548),
+// http://web.archive.org/web/20160501072941id_/http://runescape.wikia.com:80/wiki/Transcript:In_Aid_of_the_Myreque
+// Which of the two Veliaf npcs stands where is not shown by the transcript: both run the same dialogue.
+[opnpc1,route_veliaf_hurtz]
+@myreque2_veliaf;
+
+[opnpc1,veliaf_hurtz_3539]
+@myreque2_veliaf;
+
+[label,myreque2_veliaf]
+def_int $stage = %myreque2_multivar;
+if (%routequest < ^routequest_complete) {
+    // In Search of the Myreque is not built here: its own Veliaf lines are not part of this quest.
+    return;
+}
+if ($stage = ^myreque2_not_started) {
+    @myreque2_start;
+}
+if ($stage = ^myreque2_ivan_escorting | $stage = ^myreque2_ivan_ready | $stage = ^myreque2_told_band) {
+    @myreque2_veliaf_escort;
+}
+if ($stage < ^myreque2_fight_won) {
+    ~chatnpc("<p,neutral>Indeed, well met <text(displayname)>.");
+    @myreque2_veliaf_topics;
+}
+if ($stage = ^myreque2_fight_won) {
+    @myreque2_veliaf_escort;
+}
+if ($stage = ^myreque2_ivan_at_temple) {
+    ~chatnpc("<p,neutral>Thanks for getting Ivan to the temple and letting Polmafi and Radigad know about the new base. Remember, if you get any information about Ivandis, please let me know.");
+    @myreque2_veliaf_ivandis_menu;
+}
+if ($stage = ^myreque2_key_given | $stage = ^myreque2_library_opened) {
+    @myreque2_veliaf_library;
+}
+if ($stage = ^myreque2_tomb_found) {
+    @myreque2_veliaf_tomb;
+}
+if ($stage < ^myreque2_complete) {
+    @myreque2_veliaf_rod;
+}
+// complete: the transcript has no lines for Veliaf after the quest.
+~chatnpc("<p,neutral>Hey there, how's it going?");
+
+[label,myreque2_start]
+~chatnpc("<p,neutral>That murderer Vanstrom has killed Sani and Harold! He came in and killed them right in front of our eyes.");
+~chatnpc("<p,neutral>And that beast he summoned probably would have killed the rest of us if it wasn't for you!");
+~chatplayer("<p,neutral>It was the least I could do! After all, I was the one he followed here, I'm sort of responsible.");
+~chatnpc("<p,neutral>That is for your conscience to bear, but now perhaps you can understand why we fight for our freedom?");
+~chatplayer("<p,neutral>Yes, I think I understand now.");
+~chatplayer("<p,neutral>I want to join your organisation.");
+~chatnpc("<p,neutral>Hmm, well, thanks for your support. But I'll need to talk to my superior first.");
+~chatplayer("<p,quiz>Isn't there something I can do in the meantime to help out a bit?");
+~chatnpc("<p,neutral>Hmm, well, perhaps there is my friend, but I also have some information which I should like to impart to you first.");
+@multi2("Nope, sorry not interested.", myreque2_start_decline, "Ok, tell me this information you have to impart.", myreque2_start_history);
+
+[label,myreque2_start_decline]
+~chatplayer("<p,neutral>Nope, sorry not interested.");
+
+[label,myreque2_start_history]
+~chatplayer("<p,neutral>Ok, tell me this information you have to impart.");
+~chatnpc("<p,neutral>You may know a brief history of Morytania already, if not then this will possibly mean little to you. I will let you into my confidence in this matter. With this knowledge you may serve us well in the future. I pray that you share with us as I will share with you now.");
+~chatplayer("<p,happy>I'll do my best!");
+@myreque2_veliaf_history;
+
+[label,myreque2_veliaf_history]
+~chatnpc("<p,neutral>In the early history of Morytania seven warrior priests helped to drive the darkness back from Misthalin into what we now call Morytania. And the priests of Saradomin would have you believe that all seven are buried within the holy temple on the Salve. Information I have leads me to believe that one warrior priest, so bent on the destruction of evil, made countless charges deep into Morytania. His name was Ivandis and we believe that he perished within the lands now spoilt by Lowerniel Drakan.");
+~chatplayer("<p,quiz>In what way will this impact on our struggle?");
+~chatnpc("<p,neutral>I have long believed that the warrior priests that fought so bravely had aid from the gods. Perhaps not directly, but in some hidden form. Perhaps an item of some usefulness which may have been used against the foe. It's clear to me that these priestly warriors were powerful but perhaps may have mainly fought weaker minions of darkness. Foes which a trained and brave adventurer could dispatch.");
+~chatplayer("<p,quiz>So you think that the warrior priests also suffered defeat by the vampyres?");
+~chatnpc("<p,neutral>Perhaps they did, eventually. But I like to consider that they may have found some ways to combat this evil. There is much history in this land, much that we may make use of to fight our cause. My wish is that you keep your eyes open for information which may give us a clue to Ivandis' resting place. It is said he had an item of no small power. This would be a great artefact to reclaim, if, in fact it still exists.");
+if (%myreque2_multivar = ^myreque2_not_started) {
+    ~chatplayer("<p,quiz>Can you tell me about the job?");
+    ~chatnpc("<p,neutral>Certainly, but the information I have to impart is of importance, please I beg you, ask me about it when you're ready. I can understand your impatience for action, I feel it myself, but forewarned is forearmed as Sani used to say.");
+    ~chatplayer("<p,neutral>Ok, I'll keep that in mind, now, what's the job?");
+    @myreque2_start_job;
+}
+
+[label,myreque2_start_job]
+~chatnpc("<p,neutral>Very well. Seeing as our base of operations has been discovered by Vanstrom and we need to evacuate before the entire Vyrewatch descends on us, we'll need to relocate. We've been hiding in the caves to avoid detection for sometime, but now we need to move on.");
+~chatplayer("<p,neutral>Seems like a wise move, what part do I play?");
+~chatnpc("<p,neutral>To the south of Mort'ton we've become aware of a nearly deserted township known as Burgh De Rott. It's a ghastly place where the few escapees from the Sanguinesti region have collected. Please go down to this town and try to establish a new base of operations for us.");
+~chatplayer("<p,quiz>Hmm, check out a place for a new base for the Myreque, that sounds interesting.");
+~chatnpc("<p,neutral>Please do not underestimate the importance of this request. In addition to founding the base, we need to ensure that the township can help to support our cause. Help the locals with as many requests as you can in order that they may be well disposed to our efforts.");
+~chatplayer("<p,neutral>Ok, I'll do the job.");
+~chatnpc("<p,happy>That is great news my friend, and very good luck to you.");
+%myreque2_multivar = ^myreque2_started;
+
+// The menu after the job is taken: "Tell me about the information you have to impart..." and "Sorry, not interested."
+[label,myreque2_veliaf_topics]
+def_int $stage = %myreque2_multivar;
+if ($stage = ^myreque2_started) {
+    @multi4("What should I do again?", myreque2_veliaf_again, "Can you tell me about the priestly warriors again?", myreque2_veliaf_history, "Ok, thanks.", myreque2_veliaf_thanks, "What do you know about Ivandis?", myreque2_veliaf_know_ivandis);
+}
+@multi3("What should I do again?", myreque2_veliaf_again, "Can you tell me about the priestly warriors again?", myreque2_veliaf_history, "Ok, thanks.", myreque2_veliaf_thanks);
+
+[label,myreque2_veliaf_thanks]
+~chatplayer("<p,neutral>Ok, thanks.");
+
+[label,myreque2_veliaf_again]
+~chatplayer("<p,quiz>What should I do again?");
+~chatnpc("<p,neutral>Please go to Burgh De Rott and endeavour to resource a new base camp for us. Please afford the locals any help and assistance you can muster so that they may be persuaded to help us in our fight.");
+
+[label,myreque2_veliaf_know_ivandis]
+~chatplayer("<p,quiz>What do you know about Ivandis?");
+~chatnpc("<p,neutral>Ivandis was a priestly warrior, somehow he found a way, along with six others, to fight against the evil that was spewing forth from Morytania. He held aloft a great rod of power which rendered the being useless and lame for a short period. There are stories that he did something else but he is credited with the restoring of what is called, 'Guthix balance'.");
+~chatplayer("<p,quiz>You mean that he helped to fight against the evil so that Misthalin could remain in Saradomin's control?");
+~chatnpc("<p,neutral>That is my interpretation on the meaning of it. Guthix will try to restore power in which ever way he can. He will certainly fight the minions of Zamorak if they trespass into Saradomins land, however, he will also battle Saradomins forces should they be gaining in Zamoraks land. Since the time of the god wars Guthix has sought peace and fights to maintain a balance. Guthix doesn't see that Drakan is evil, or that the Myreque are good. He just sees two sides of opposed forces trying to outdo the other one.");
+
+[label,myreque2_veliaf_ivandis_menu]
+@multi3("Where else might I look for information about Ivandis?", myreque2_veliaf_where, "What do you know about Ivandis?", myreque2_veliaf_know_ivandis, "Ok, thanks.", myreque2_veliaf_thanks);
+
+[label,myreque2_veliaf_where]
+~chatplayer("<p,quiz>Where else might I look for information about Ivandis?");
+~chatnpc("<p,neutral>I can give you no specifics my friend. All around us are details of historical importance, any of which might lead us to a significant advantage in our struggle against Drakan. Always be hopeful, always keep your wits about you and double check anything which you think might be important.");
+~chatplayer("<p,neutral>Hmm, yes, well I'm doing that already to be honest. I just wondered if you knew anyone who might actually know something?");
+~chatnpc("<p,neutral>You may like to check with Drezel, though I know he isn't keen on discussing such issues. He firmly believes what he's been told by his fellow priests and so I doubt you'll have much luck in gaining information from him.");
+~chatplayer("<p,sad>I've been talking to Drezel but he doesn't seem responsive.");
+~chatnpc("<p,neutral>That doesn't surprise me at all my friend. On matters such as this you'll find him incredibly stubborn. However, he is still probably the most likely person to know something about Ivandis and the not so well known history of Morytania.");
+
+// After the fight: the stage is ^myreque2_fight_won while Veliaf is the one who sent the player on.
+[label,myreque2_veliaf_escort]
+def_int $stage = %myreque2_multivar;
+~chatnpc("<p,neutral>Hey there, how's it going?");
+@multi4("What should I do again?", myreque2_veliaf_escort_again, "Why are Polmafi and Radigad to go down to the Inn?", myreque2_veliaf_why_inn, "What do you make of what Gadderanks said?", myreque2_veliaf_gadderanks, "Why should I take Ivan to the temple?", myreque2_veliaf_why_temple);
+
+[label,myreque2_veliaf_escort_again]
+~chatplayer("<p,quiz>What should I do again?");
+~chatnpc("<p,neutral>After you've informed Radigad and Polmafi that our new base is in Burgh de Rott, please take Ivan to the temple for his own safety. I've already discussed this with him. Just explain when you're ready and he'll go with you.");
+
+[label,myreque2_veliaf_why_inn]
+~chatplayer("<p,quiz>Why are Polmafi and Radigad to go down to the Inn?");
+~chatnpc("<p,neutral>The Inn is to be our new base. We've struck a blow against Vanstrom. A small one admittedly, but we should now disappear for while. The inn basement you dug out seems functional enough to me. When we get down there, we'll clean it up a bit more and get it functional and I want Polmafi and Radigad down there for backup.");
+
+[label,myreque2_veliaf_gadderanks]
+~chatplayer("<p,quiz>What do you make of what Gadderanks said?");
+~chatnpc("<p,neutral>It could be a load of rubbish, but it may be worth looking into. I recognise at least two of those items as ingredients for a potion. Though why he would mention garlic and silver is not really apparent at the moment. Perhaps the vampyres have a strong reaction against those two items as well?");
+~chatplayer("<p,shock>What? Garlic and silver? How would I test that?");
+~chatnpc("<p,neutral>A good question my friend, but I have no answer for you. Perhaps you can experiment?");
+
+[label,myreque2_veliaf_why_temple]
+~chatplayer("<p,quiz>Why should I take Ivan to the temple?");
+~chatnpc("<p,neutral>He'll be safer there under the eye of Drezel, I don't have the time to watch over him while we're in this sort of area. You may have noticed that Ivan has special talents. Vanstrom would dearly love to get his hands on Ivan, I believe that Drakan would also.");
+~chatplayer("<p,quiz>What are you going to do now?");
+~chatnpc("<p,neutral>I'm going to return to the new base in Burgh de Rott. That will be our best plan for the time being. From there, we may be able to plunge further into the darkness of Morytania and reveal the true horror of what has befallen the peoples of our land.");
+~chatplayer("<p,neutral>Ok, thanks.");
+
+[label,myreque2_veliaf_library]
+~chatnpc("<p,neutral>Thanks for getting this base dug out, it's really serving our purposes very well. Do you have any information about Ivandis yet?");
+~chatplayer("<p,neutral>I've found a library in the temple.");
+~chatnpc("<p,happy>Oh yes. That's great news... have you had a good look around? Did you find anything interesting? If so, please show it to me, I'd be very grateful to read anything which might related to Ivandis.");
+@multi3("Do you know where Ivandis' tomb might be?", myreque2_veliaf_tomb_where, "What do you know about Ivandis?", myreque2_veliaf_know_ivandis, "Ok, thanks.", myreque2_veliaf_thanks);
+
+[label,myreque2_veliaf_tomb_where]
+~chatplayer("<p,quiz>Do you know where Ivandis' tomb might be?");
+~chatnpc("<p,quiz>Of course not! I would be there now wouldn't I?");
+~chatplayer("<p,neutral>No, I mean just roughly? Is it in the east of Morytania, the west. Do you think it's in Mort'ton, Burgh de Rott...any of these places?");
+~chatnpc("<p,neutral>Oh, I see what you're asking now. Sorry my friend, I've explored for it extensively and still haven't found it's whereabouts. Though I would suggest that it wouldn't be too far from the temple. Even an enthusiastic fighter like Ivandis wouldn't forget that tactically he would be outnumbered if he pressed too deeply into Morytania.");
+
+[label,myreque2_veliaf_tomb]
+~chatnpc("<p,neutral>Hey there, how's it going?");
+~chatplayer("<p,neutral>I think I've found Ivandis' tomb.");
+~chatnpc("<p,happy>That's great news... where did you find it? Oh never mind, did you find anything useful? If so show it to me won't you?");
+@multi2("Sure, but I need to ask a few questions first.", myreque2_veliaf_tomb_questions, "Ok, thanks.", myreque2_veliaf_thanks);
+
+[label,myreque2_veliaf_tomb_questions]
+~chatplayer("<p,neutral>Sure, but I need to ask a few questions first.");
+@multi3("What should I be looking for in Ivandis' tomb?", myreque2_veliaf_tomb_looking, "What do you know about Ivandis?", myreque2_veliaf_know_ivandis, "Ok, thanks.", myreque2_veliaf_thanks);
+
+[label,myreque2_veliaf_tomb_looking]
+~chatplayer("<p,quiz>What should I be looking for in Ivandis' tomb?");
+~chatnpc("<p,neutral>The main thing should be the rod which he used to combat the evil minions. Perhaps it has some effect on the vampyres.");
+~chatplayer("<p,neutral>There is only a coffin in there and the rod is fused to the top of it. There doesn't seem to be a way of removing the rod from the coffin lid.");
+~chatnpc("<p,sad>Perhaps it's fate that we're not supposed to gain the Rod of Ivandis, if so then our destiny is cast! It's such a pity that we cannot break the mould of our historical defeats and take the fight to Drakan.");
+
+// The mould is made: the stage stays at ^myreque2_tomb_found and the clay mould is in the pack.
+[label,myreque2_veliaf_rod]
+~chatnpc("<p,neutral>Hey there, how's it going?");
+if (inv_total(inv, burgh_rod_command_final_10) > 0 | inv_total(worn, burgh_rod_command_final_10) > 0) {
+    @myreque2_veliaf_give_rod;
+}
+if (inv_total(inv, burgh_rod_clay) > 0 | inv_total(inv, burgh_rod_command1) > 0 | inv_total(inv, burgh_rod_command2) > 0) {
+    ~chatplayer("<p,happy>Well thanks...I think I've found out how to make a rod like Ivandis used to own?");
+    ~chatnpc("<p,happy>Wow, you'll have to show me that if you ever manage to make one.");
+    ~chatplayer("<p,happy>Don't worry, I will!");
+    @myreque2_veliaf_rod_menu;
+}
+~chatplayer("<p,happy>I think I've found a way to make the Rod of Ivandis!");
+~chatnpc("<p,quiz>Truly? Are you certain? Tell me more!");
+~chatplayer("<p,happy>I made a clay mould of the rod on Ivandis' coffin!");
+~chatnpc("<p,happy>How clever you are!");
+@myreque2_veliaf_rod_menu;
+
+[label,myreque2_veliaf_rod_menu]
+@multi4("Do you know which metal is used to make the rod?", myreque2_veliaf_which_metal, "Do you know what the rod does?", myreque2_veliaf_rod_does, "What do you know about Ivandis?", myreque2_veliaf_know_ivandis, "Ok, thanks.", myreque2_veliaf_thanks);
+
+[label,myreque2_veliaf_which_metal]
+~chatplayer("<p,quiz>Do you know which metal is used to make the rod?");
+~chatnpc("<p,neutral>I do not I'm afraid, but perhaps you can get some ideas by researching historical tomes, or even studying the rod itself.");
+
+[label,myreque2_veliaf_rod_does]
+~chatplayer("<p,quiz>Do you know what the rod does?");
+~chatnpc("<p,sad>Unfortunately my friend, I do not, I would suggest that some time be spent researching the subject. Perhaps there are some tomes which might point you in the right direction? You could also spend some time studying the rod itself.");
+
+[label,myreque2_veliaf_give_rod]
+~chatplayer("<p,happy>I have brought you the Rod of Ivandis!");
+~chatnpc("<p,quiz>Very impressive <text(displayname)>, are you sure you wish to part with it though?");
+@multi2("Yes, I've come to give the Rod of Ivandis to you!", myreque2_veliaf_rod_yes, "Hmm, I'll keep hold of it for the time being.", myreque2_veliaf_rod_keep);
+
+[label,myreque2_veliaf_rod_keep]
+~chatplayer("<p,neutral>Hmm, I'll keep hold of it for the time being.");
+~chatnpc("<p,neutral>Very well <text(displayname)>, simply bring me a fully charged rod when you get the opportunity and you'll have my gratitude.");
+@myreque2_veliaf_rod_menu;
+
+[label,myreque2_veliaf_rod_yes]
+~chatplayer("<p,happy>Yes, I've come to give the Rod of Ivandis to you!");
+if (inv_total(inv, burgh_rod_command_final_10) = 0) {
+    // Only a rod in the worn slot: Veliaf will not take it from the hand.
+    ~chatnpc("<p,neutral>Hmmm, well, I can't take it off your hands while you're still using it. If you want to offer it to me, place it in your inventory.");
+    return;
+}
+inv_del(inv, burgh_rod_command_final_10, 1);
+~chatnpc("<p,shock>I... I don't believe it! Could this truly be the Rod as used by Ivandis Seergaze? I do believe it is. Well, <text(displayname)>, you have certainly excelled yourself in this task. I believe you may be Myreque material even yet.");
+queue(myreque2_complete, 0, 0);

@@ -261,6 +261,9 @@ if (%priestperil >= ^priestperil_complete) {
 if (%druidspirit = ^druidspirit_complete) {
     $questpoints = add($questpoints, ^druidspirit_questpoints); 
 }
+if (%myreque2_multivar = ^myreque2_complete) {
+    $questpoints = add($questpoints, ^myreque2_questpoints);
+}
 if (%death_equiproom = ^death_complete) {
     $questpoints = add($questpoints, ^death_questpoints); 
 }
