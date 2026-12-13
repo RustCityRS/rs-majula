@@ -1,0 +1,35 @@
+// Death to the Dorgeshuun's journal, View on the quest list's row 28 (quest_list.rs2).
+// No source found: the 2011 journal wording for every stage. Ours, each the shortest line the
+// transcript's own steps give (who sent the player where). Stages 2 to 12 are our numbers.
+[label,questlist_dttd]
+def_string $text;
+if (%dttd_main = ^dttd_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Mistag @dbl@in the @red@Dorgeshuun mines@dbl@.|@dbl@I must have completed @red@The Lost Tribe@dbl@, and have @red@23 Thieving @dbl@and @red@23 Agility@dbl@.";
+} else if (%dttd_main = ^dttd_started) {
+    $text = "@dbl@I have agreed to guide a Dorgeshuun agent around the surface. I need two full sets of @red@HAM robes@dbl@, then I must meet the agent in the @red@Lumbridge Castle cellar@dbl@.";
+} else if (%dttd_main = ^dttd_touring) {
+    $text = "@dbl@I am showing @red@Zanik @dbl@around @red@Lumbridge@dbl@. I should talk to the people there, then ask her if she has seen enough.";
+} else if (%dttd_main = ^dttd_tour_done) {
+    $text = "@str@I have shown Zanik around Lumbridge.||@dbl@I should take @red@Zanik @dbl@to the @red@HAM hideout@dbl@.";
+} else if (%dttd_main = ^dttd_in_hideout) {
+    $text = "@str@I have shown Zanik around Lumbridge.||@dbl@I am in the @red@HAM hideout @dbl@with Zanik. We need to look around the @red@store rooms@dbl@.";
+} else if (%dttd_main = ^dttd_storerooms) {
+    $text = "@str@I have shown Zanik around Lumbridge.||@dbl@We need to find out what the @red@HAM @dbl@group are planning. I should listen at the @red@door@dbl@.";
+} else if (%dttd_main = ^dttd_listened) {
+    $text = "@str@I have shown Zanik around Lumbridge.||@dbl@I have overheard the @red@HAM @dbl@group's plans.";
+} else if (%dttd_main = ^dttd_jailed) {
+    $text = "@dbl@I have been thrown into a @red@HAM jail cell@dbl@. I need to escape.";
+} else if (%dttd_main = ^dttd_found_body) {
+    $text = "@dbl@I have found @red@Zanik's body@dbl@. I should take it to @red@Juna@dbl@.";
+} else if (%dttd_main = ^dttd_juna) {
+    $text = "@dbl@I should talk to @red@Juna @dbl@about reviving @red@Zanik@dbl@, and collect @red@tears @dbl@for her.";
+} else if (%dttd_main = ^dttd_revived) {
+    $text = "@dbl@Zanik has been revived. We must stop @red@Sigmund @dbl@and the @red@HAM @dbl@group's plan.";
+} else if (%dttd_main = ^dttd_mill) {
+    $text = "@dbl@I must get into the @red@Lumbridge mill @dbl@and stop @red@Sigmund@dbl@.";
+} else if (%dttd_main = ^dttd_machine) {
+    $text = "@dbl@I have defeated @red@Sigmund@dbl@. I must destroy the @red@drilling machine@dbl@.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Death to the Dorgeshuun", $text);

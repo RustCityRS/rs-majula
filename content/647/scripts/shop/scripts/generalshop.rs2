@@ -1,5 +1,13 @@
-[opnpc1,generalshopkeeper1] @generalshop_help; //Lumbridge
-[opnpc1,generalassistant1] @generalshop_help; //Lumbridge
+[opnpc1,generalshopkeeper1]
+if (~dttd_touring = true) {
+    @dttd_tour_shop;
+}
+@generalshop_help;
+[opnpc1,generalassistant1]
+if (~dttd_touring = true) {
+    @dttd_tour_shop;
+}
+@generalshop_help;
 [opnpc1,generalshopkeeper2] @generalshop_help; //Varrock
 [opnpc1,generalassistant2] @generalshop_help; //Varrock
 [opnpc1,generalshopkeeper4] @generalshop_help; //Falador

@@ -6,6 +6,9 @@
 // and waits for its port.
 
 [opnpc1,father_aereck]
+if (~dttd_touring = true) {
+    @dttd_tour_priest;
+}
 switch_int (%prieststart) {
     case ^priest_not_started : @father_aereck_default;
     case ^priest_started : @father_aereck_started;

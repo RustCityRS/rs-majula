@@ -1,0 +1,60 @@
+// Death to the Dorgeshuun's stages: varbit 2258 dttd_main (bits 0-10 of varp 794 dttd_base).
+// 2011's: cache 786 fixes three values. Quest config 13 (masterquestvarpbit=dttd_main,1,13) starts
+// the quest at 1 and completes it at 13 (^dttd_complete, general/configs/quest.constant); 0 is not
+// started.
+// No source found: our own stage values 2 to 12; each is the point in the transcript
+// (RuneScape wiki, Transcript:Death to the Dorgeshuun) where the quest's own text changes what the
+// player is told to do next.
+^dttd_not_started = 0
+^dttd_started = 1
+// Robes handed to Zanik: the Lumbridge tour, Zanik following.
+^dttd_touring = 2
+// Tour done, the forehead mark told: on to the hideout.
+^dttd_tour_done = 3
+// Inside the HAM hideout with Zanik.
+^dttd_in_hideout = 4
+// The trapdoor picked: the store rooms.
+^dttd_storerooms = 5
+// The guard Zanik shot: through the crack to the door to listen at.
+^dttd_listened = 6
+// Caught and in the jail, Jimmy the Chisel.
+^dttd_jailed = 7
+// Out of the jail: Zanik's body found.
+^dttd_found_body = 8
+// Juna told: the tears to collect.
+^dttd_juna = 9
+// Zanik back to life, the mill next.
+^dttd_revived = 10
+// In the mill: the crate, the trapdoor, Sigmund.
+^dttd_mill = 11
+// Sigmund fled: the drilling machine to smash.
+^dttd_machine = 12
+
+// The robes the tour needs, two sets (transcript: "shirt, robe, hood, cloak, gloves, boots and
+// badge").
+^dttd_thieving = 23
+^dttd_agility = 23
+^dttd_lost_tribe_complete = 11
+// A tour NPC within this many tiles of Lumbridge's castle keeps Zanik content.
+// No source found: any distance; "a bit far away from Lumbridge" is all the transcript says.
+^dttd_tour_radius = 60
+
+// No source found: the castle's ground floor (the sun line), the goblin range and the tour's own
+// timer period. Ours.
+^dttd_castle_sw = 0_50_50_5_8
+^dttd_castle_ne = 0_50_50_17_27
+^dttd_goblin_range = 5
+^dttd_tour_timer = 5
+
+// The HAM hideout's cave (the trapdoor loc is on map 49_150), and the places the cache's own
+// locs and npcs sit at: Jimmy the Chisel's cell (n49_150), the store rooms (l40_81), the cave
+// exit's corpse (l49_50 26,46), the mill trapdoor (l50_51 30,22) and basement (l31_79).
+// No source found: the bounds of the hideout, and the exact tiles a player is put on; ours.
+^dttd_ham_sw = 0_49_150_0_0
+^dttd_ham_ne = 0_49_150_63_63
+^dttd_cell = 0_49_150_47_10
+^dttd_storerooms_arrive = 0_40_81_8_2
+^dttd_ham_exit = 0_49_50_26_45
+^dttd_mill_basement = 0_31_79_39_31
+^dttd_mill_arrive = 0_50_51_29_22
+^dttd_tears_needed = 20
