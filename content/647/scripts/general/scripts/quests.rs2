@@ -294,6 +294,9 @@ if (%mm_main >= ^mm_complete) {
 if (%wolf_quest = ^wolf_complete) {
     $questpoints = add($questpoints, ^wolf_questpoints);
 }
+if (%catcon_main = ^catapult_construction_complete) {
+    $questpoints = add($questpoints, ^catapult_construction_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
