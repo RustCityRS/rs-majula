@@ -1,0 +1,149 @@
+// Pyramid flashbacks, the pit, the jar return, the Possessed Priest fight and quest completion.
+// Text: 2016 Wayback copy of the RuneScape Wiki transcript. Gaps (no RuneScript for them, no spawn or
+// puzzle data): flashback 1's crushers/traps and tile puzzle, flashback 2's guardian god fight.
+// Wake, chamber and exit tiles are this port's: no source gives them (PR list).
+
+// Pyramid door, flashback 1: touching the door with a cat. The walk (crushers, pit traps, mummies, scarabs)
+// is not built: no source gives its coordinates. The tile puzzle (interface 147) is.
+[oploc1,icthalarins_temple_door]
+if (%ics_little_var = ^ics_sophanem) {
+    if (~ics_has_any_cat = false) {
+        mes("The door is firmly shut.");
+        return;
+    }
+    ~chatplayer("<p,quiz>Hey puss! What do you reckon about that cat on the door? Do you think you can open it?");
+    mes("Cat: Meeeow.");
+    mes("The door of the temple opens and you step through.");
+    p_delay(1);
+    mes("A sense of deja-vu swamps you as you touch the pyramid's door.");
+    mes("Your vision begins to swim before you collapse.");
+    p_delay(2);
+    mes("Before you can settle, you feel your body moving as if it were on strings.");
+    p_telejump(0_51_143_36_43);
+    ~chatplayer("<p,sad>I must go to the heart of the pyramid. Did I say that? Something strange is going on. Perhaps I should just go with it...for now.");
+    ~ics_tile_open;
+    return;
+}
+if (%ics_little_var = ^ics_flashback2_done & inv_total(inv, ics_little_canopic_jar_liver) > 0) {
+    ~ics_tile_open;
+    return;
+}
+if (%ics_little_var >= ^ics_priest_told & ~ics_has_any_cat = false) {
+    mes("The door is firmly shut. Perhaps a cat could open it.");
+    return;
+}
+mes("The door is firmly shut.");
+
+// The pit in the burial chamber: jump across; stage decides the flashback
+[oploc2,ics_little_pit_to]
+if (%ics_little_var = ^ics_priest_told | %ics_little_var = ^ics_flashback2_active) {
+    // Flashback 2: the liver jar is taken and its guardian (Het, from the jar's lid) attacks. Only the liver jar is given by the Wanderer.
+    mes("You can feel the flashback coming on as you reach for the jar.");
+    if (inv_total(inv, ics_little_canopic_jar_liver) > 0) {
+        inv_del(inv, ics_little_canopic_jar_liver, 1);
+    }
+    %ics_little_var = ^ics_flashback2_active;
+    npc_add(movecoord(coord, 1, 0, 0), ics_little_het, 500);
+    npc_setmode(opplayer2);
+    return;
+} else if (%ics_little_var = ^ics_have_symbol) {
+    mes("You can feel the now familiar feeling of a flashback coming on again.");
+    ~chatplayer("<p,neutral>I must hide the mistress's symbol somewhere in the ceremonial room so that she can enter the pyramid whenever she pleases.");
+    inv_add(inv, ics_little_unholy_symbol, 1);
+    %ics_little_var = ^ics_flashback3_active;
+    return;
+}
+if (coordx(coord) < 33) {
+    p_telejump(movecoord(coord, 8, 0, 0));
+} else {
+    p_telejump(movecoord(coord, -8, 0, 0));
+}
+
+[ai_queue3,ics_little_het]
+gosub(npc_death);
+if (npc_findhero = ^true & %ics_little_var = ^ics_flashback2_active) {
+    inv_add(inv, ics_little_canopic_jar_liver, 1);
+    ~chatplayer("<p,sad>Oh no, what have I done? I really did steal that jar. I had better return it quickly before more harm is done.");
+    %ics_little_var = ^ics_flashback2_done;
+}
+
+// Flashback 3: hide the unholy symbol in a sarcophagus
+[oplocu,ics_sarcophigi_door_2]
+if (%ics_little_var = ^ics_flashback3_active & last_useitem = ics_little_unholy_symbol) {
+    inv_del(inv, ics_little_unholy_symbol, 1);
+    mes("You hide the unholy symbol in a sarcophagus.");
+    ~chatplayer("<p,happy>Ha! Those foolish priests will never find this here. She will be able to enter the Pyramid now at her whim. Those preposterous priests won't know what hit them. I must now return to the mistress.");
+    ~chatplayer("<p,angry>Noooo. This is ridiculous even my memory is working against me. I have to warn the priests about the Devourer. I hope I'm not too late already.");
+    %ics_little_var = ^ics_flashback3_done;
+    return;
+}
+mes("Nothing interesting happens.");
+
+// Returning the jar: use it on the ceremonial table (the wiki says "drop the jar where you found it")
+[oplocu,ics_ceremtable]
+if (%ics_little_var = ^ics_flashback2_done & last_useitem = ics_little_canopic_jar_liver) {
+    inv_del(inv, ics_little_canopic_jar_liver, 1);
+    %ics_liverpot_vis = 0;
+    mes("You place the canopic jar back where it belongs.");
+    ~chatplayer("<p,neutral>I should return to the high priest and tell him that I have returned the jar.");
+    mes("You hear a faint voice inside your head.");
+    ~chatnpc_specific("Klenter", ics_little_spectre_vis, "<p,happy>Thank you adventurer, you have given my soul some respite, I will cease to haunt you and the plague creatures will no longer seek you out.");
+    ~chatplayer("<p,quiz>Wait I want to ask you a question.");
+    mes("The voice in your head doesn't reply. It must be gone.");
+    %ics_specvis = 0;
+    %ics_little_var = ^ics_jar_returned;
+    return;
+}
+mes("Nothing interesting happens.");
+
+// The east chamber door at stage 19: the ceremony, Amascut, the Possessed Priest
+[label,ics_ceremony]
+~chatnpc_specific("High Priest", high_priest_1986, "<p,happy>Mighty Icthlarin, set Klenter's soul to rest.");
+~chatplayer("<p,shock>Wait, wait, wait, there's something wrong!");
+~chatnpc_specific("High Priest", high_priest_1986, "<p,angry>Don't interrupt adventurer.");
+~chatplayer("<p,shock>But the devourer, she's coming!");
+~chatnpc_specific("High Priest", high_priest_1986, "<p,angry>You will not as long as I draw breath.");
+~chatplayer("<p,angry>Your spells won't work on me again now that I see you for what you are.");
+~chatnpc_specific("High Priest", high_priest_1986, "<p,neutral>Adventurer, protect us so we may finish the ceremony.");
+mes("The Wanderer's voice echoes in your mind: Kill them all.");
+mes("The final battle begins...");
+%ics_little_var = ^ics_priest_fight;
+npc_add(movecoord(coord, 1, 0, 0), ics_little_possessedpriest, 500);
+npc_setmode(opplayer2);
+
+[ai_queue3,ics_little_possessedpriest]
+gosub(npc_death);
+if (npc_findhero = ^true & %ics_little_var = ^ics_priest_fight) {
+    %ics_little_var = ^ics_priest_dead;
+}
+
+// Flashback 4, from the High Priest's talk at stage 21
+[label,ics_flashback4]
+p_delay(2);
+~chatplayer("<p,angry>I must return the jar to the mistress.");
+~mesbox("Icthlarin: What's this? A mortal thieving from my domain? This will not do. I command you to halt.");
+~chatplayer("<p,angry>Never! The mistress will have the jar and the high priest's soul.");
+~mesbox("Icthlarin: This is no mere mortal in front of me. Amascut, release your hold on this human.");
+~chatplayer("<p,shock>Aghhhh!!! Nooo.");
+~mesbox("Icthlarin: Arise, spirit of Klenter, protect your soul.");
+mes("You despairingly reach for the ladder before your vision fades out.");
+p_telejump(0_51_143_36_43);
+%ics_little_var = ^ics_back_in_chamber;
+
+[oploc1,icthalarins_ancient_temple_door]
+if (%ics_little_var = ^ics_flashback3_done) {
+    @ics_ceremony;
+}
+mes("The door is firmly shut.");
+
+[oploc1,ics_ladder]
+p_telejump(0_51_43_30_25);
+
+[queue,ics_quest_complete]
+session_log(^log_adventure, "Quest complete: Icthlarin's Little Helper");
+%ics_little_var = ^ics_complete;
+inv_add(inv, ics_little_amulet_of_catspeak, 1);
+stat_advance(thieving, 45000);
+stat_advance(agility, 40000);
+stat_advance(woodcutting, 40000);
+~send_quest_complete2(^questlist_ics, ics_little_amulet_of_catspeak, 250, ^ics_questpoints, "You have completed<br>Icthlarin's Little Helper!", "2 Quest Points|4,500 Thieving XP|4,000 Agility XP|4,000 Woodcutting XP|Amulet of Catspeak|Access to Sophanem");
