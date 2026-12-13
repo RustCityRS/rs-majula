@@ -1,0 +1,154 @@
+// Our cannon. Load order: powder, tamp with the ramrod, ammunition, fuse, then light it. A wrong
+// order, or firing again without cleaning with the ramrod, wrecks it. The order and the
+// clean-after-every-shot rule are from the wiki and Bill's transcript lines (oldid 10623027).
+[oploc1,fever_cannon]
+if (%fever_cannon_powder = 0) {
+    mes("The cannon is empty.");
+    return;
+}
+mes("The cannon holds some powder.");
+
+[oploc2,fever_cannon]
+~fever_cannon_reset;
+mes("You empty out the cannon.");
+
+[proc,fever_cannon_reset]
+%fever_cannon_powder = 0;
+%fever_cannon_tamp = 0;
+%fever_cannon_ammo = ^fever_ammo_none;
+%fever_cannon_fuse = 0;
+
+[proc,fever_cannon_wreck]
+~fever_cannon_reset;
+%fever_cannon_gonna_blow = 0;
+%fever_cannon = ^fever_cannon_broken;
+mes("Something is wrong: the cannon blows apart!");
+
+[oplocu,fever_cannon]
+switch_obj (last_useitem) {
+    case fever_gunpowder :
+        if (%fever_cannon_powder = 1) {
+            mes("There is already powder in the cannon.");
+            return;
+        }
+        p_delay(0);
+        anim(fever_load_cannon1, 0);
+        inv_del(inv, fever_gunpowder, 1);
+        %fever_cannon_powder = 1;
+        mes("You pour the powder into the cannon.");
+    case fever_cannon_prod :
+        if (%fever_cannon_gonna_blow = 1) {
+            p_delay(0);
+            anim(fever_prod_cannon1, 0);
+            %fever_cannon_gonna_blow = 0;
+            mes("You clean out the cannon with the ramrod.");
+            return;
+        }
+        if (%fever_cannon_powder = 0) {
+            ~fever_cannon_wreck;
+            return;
+        }
+        if (%fever_cannon_tamp = 1) {
+            mes("The charge is already tamped.");
+            return;
+        }
+        p_delay(0);
+        anim(fever_prod_cannon1, 0);
+        %fever_cannon_tamp = 1;
+        mes("You tamp the charge down with the ramrod.");
+    case fever_cannister, fever_cannister_load :
+        if (%fever_cannon_tamp = 0 | %fever_cannon_ammo ! ^fever_ammo_none) {
+            ~fever_cannon_wreck;
+            return;
+        }
+        p_delay(0);
+        anim(fever_load_cannon1_cannister, 0);
+        inv_del(inv, last_useitem, 1);
+        %fever_cannon_ammo = ^fever_ammo_canister;
+        mes("You load the canister into the cannon.");
+    case fever_cannon_ball, fever_cannon_balls :
+        if (%fever_cannon_tamp = 0 | %fever_cannon_ammo ! ^fever_ammo_none) {
+            ~fever_cannon_wreck;
+            return;
+        }
+        p_delay(0);
+        anim(fever_load_cannon2, 0);
+        inv_del(inv, last_useitem, 1);
+        %fever_cannon_ammo = ^fever_ammo_ball;
+        mes("You load the cannonball into the cannon.");
+    case fever_fuse :
+        if (%fever_cannon_ammo = ^fever_ammo_none | %fever_cannon_fuse = 1) {
+            ~fever_cannon_wreck;
+            return;
+        }
+        inv_del(inv, fever_fuse, 1);
+        %fever_cannon_fuse = 1;
+        mes("You push the fuse into the cannon.");
+    case fever_tinderbox :
+        if (%fever_cannon_fuse = 0) {
+            mes("There is no fuse to light.");
+            return;
+        }
+        p_delay(0);
+        spotanim_pl(fever_fuse_light, 100, 0);
+        %fever_cannon = ^fever_cannon_loaded;
+        mes("You light the fuse. The cannon is ready to fire!");
+    case default : ~displaymessage(^dm_default);
+}
+
+[oploc1,fever_cannon_loaded]
+if (%fever_cannon_gonna_blow = 1) {
+    ~fever_cannon_wreck;
+    return;
+}
+def_int $ammo = %fever_cannon_ammo;
+p_delay(0);
+spotanim_pl(fever_cannon_blast, 100, 0);
+~fever_cannon_reset;
+%fever_cannon = ^fever_cannon_ok;
+%fever_cannon_gonna_blow = 1;
+mes("The cannon fires.");
+if ($ammo = ^fever_ammo_canister) {
+    if (%varplayer_655 = ^cabinfever_cannon_fixed) {
+        %varplayer_655 = ^cabinfever_cannon_fired;
+        ~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
+        mes("The canister rips through the enemy ship's sails.");
+    }
+    return;
+}
+if (%varplayer_655 ! ^cabinfever_cannon_fired) {
+    mes("The shot splashes harmlessly into the sea.");
+    return;
+}
+%fever_holes_in_the_hull = add(%fever_holes_in_the_hull, 1);
+mes("The cannonball punches a hole through the enemy ship's hull!");
+if (%fever_holes_in_the_hull >= ^fever_holes_to_sink) {
+    p_delay(2);
+    %varplayer_655 = ^cabinfever_sunk;
+    mes("The enemy ship begins to sink!");
+    p_teleport(^fever_mos_inn);
+    queue(cabinfever_quest_complete, 0, 0);
+}
+
+// repairing the cannon: take the wreck apart, then fit the barrel from the gun locker
+[oploc1,fever_cannon_destroyed]
+if (%fever_cannon = ^fever_cannon_broken) {
+    p_delay(0);
+    inv_add(inv, fever_broken_cannon, 1);
+    %fever_cannon = ^fever_cannon_no_barrel;
+    mes("You remove the broken barrel.");
+}
+
+[oploc1,fever_cannon_no_barrel]
+if (inv_total(inv, fever_cannon) < 1) {
+    mes("You need a new cannon barrel from the gun locker.");
+    return;
+}
+p_delay(0);
+inv_del(inv, fever_cannon, 1);
+%fever_cannon = ^fever_cannon_ok;
+mes("You fit the new barrel to the cannon.");
+if (%varplayer_655 = ^cabinfever_plundered) {
+    %varplayer_655 = ^cabinfever_cannon_fixed;
+    ~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
+}
