@@ -1,0 +1,209 @@
+//! Contact! (quest, rev 647): the priest's offer, Kaleef's scroll, Maisa's questions, Osman's wedge
+//! idea at Al Kharid, and the reward.
+//!
+//! Sources: runescape.wiki Transcript:Contact! (oldid 10313168, 2014-03-23); cache 786 locs, npcs and
+//! maps; rs-majula-spec 647/quests/contact_qh.toml. Stage numbers are ours (no source).
+
+#![cfg(all(since_647, before_742))]
+
+use rs_engine::Engine;
+use rs_engine::counters::{self, COUNTERS};
+use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
+use rs_test::runner;
+use rs_test::talk::{Conversation, converse, talk_to};
+use rs_ver::TypeId;
+
+const THIEVING: usize = 17;
+
+fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
+    let map = match kind {
+        "obj" => &engine.cache.objs.debugnames,
+        "npc" => &engine.cache.npcs.debugnames,
+        "loc" => &engine.cache.locs.debugnames,
+        "varp" => &engine.cache.varps.debugnames,
+        "inv" => &engine.cache.invs.debugnames,
+        _ => unreachable!(),
+    };
+    *map.get(name).unwrap_or_else(|| panic!("no {kind} {name}"))
+}
+
+fn set(engine: &mut Engine, client: &HarnessClient, varp: &str, value: i32) {
+    let v = id(engine, "varp", varp);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(value));
+}
+
+fn get(engine: &Engine, client: &HarnessClient, varp: &str) -> i32 {
+    let v = id(engine, "varp", varp);
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+}
+
+fn login(engine: &mut Engine, name: &str, contact: i32) -> HarnessClient {
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning(name).expect("login");
+    engine.cycle();
+    set(engine, &client, "contact", contact);
+    engine.cycle();
+    client.packets();
+    client
+}
+
+fn total(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
+    let o = id(engine, "obj", name);
+    let inv = id(engine, "inv", "inv");
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(o)
+}
+
+/// Talks to the first spawn of an npc, from the tile beside it that the engine lets us reach.
+fn talk(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let want = id(engine, "npc", npc);
+    let (nid, x, z, level) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.z(), c.y())
+        })
+        .next()
+        .unwrap_or_else(|| panic!("{npc} is spawned"));
+    for (dx, dz) in [(1i16, 0i16), (-1, 0), (0, 1), (0, -1), (2, 0), (-2, 0), (0, 2), (0, -2)] {
+        let at = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+        if rsmod::is_flagged(at.0, at.1, level, 0x100 | 0x200000) {
+            continue;
+        }
+        engine.harness_telejump(client.pid, at.0, level, at.1);
+        engine.cycle();
+        client.packets();
+        talk_to(client, nid);
+        let t = converse(engine, client, choices, 400);
+        if !t.texts.is_empty() {
+            return t;
+        }
+    }
+    panic!("could not talk to {npc}");
+}
+
+fn no_errors(before: u64) {
+    assert_eq!(counters::get(&COUNTERS.script_errors) - before, 0, "script errors");
+}
+
+#[test]
+fn priest_offers_and_starts() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_a", 0);
+        let t = talk(engine, &mut client, "priest_5291", &["Sounds like a quest"]);
+        assert!(t.said("Klenter"), "{:?}", t.texts);
+        assert_eq!(get(engine, &client, "contact"), 10);
+        no_errors(errs);
+    });
+}
+
+#[test]
+fn maisa_turns_away_before_the_scroll() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_b", 20);
+        let t = talk(engine, &mut client, "contact_maisa_multi", &[]);
+        assert!(t.said("You're not Kaleef!"), "{:?}", t.texts);
+        assert_eq!(get(engine, &client, "contact"), 20);
+        no_errors(errs);
+    });
+}
+
+#[test]
+fn kaleefs_body_gives_the_scroll() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_c", 20);
+        // l50_144 (39, 27): the body, stood beside.
+        let (x, z) = (50 * 64 + 39, 144 * 64 + 27);
+        engine.harness_telejump(client.pid, x, 0, z + 1);
+        engine.cycle();
+        client.packets();
+        let loc = id(engine, "loc", "contact_dead_body_kaleef");
+        client.op_loc(1, x, z, loc);
+        for _ in 0..8 {
+            engine.cycle();
+        }
+        assert_eq!(total(engine, &client, "contact_kaleef_scroll"), 1);
+        assert_eq!(get(engine, &client, "contact"), 30);
+        no_errors(errs);
+    });
+}
+
+#[test]
+fn maisa_quiz_passes_on_the_right_answers() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_d", 30);
+        let t = talk(
+            engine,
+            &mut client,
+            "contact_maisa_multi",
+            &["I first ran into", "Ozan and Leela"],
+        );
+        assert!(t.said("Bring Osman here"), "{:?}", t.texts);
+        assert_eq!(get(engine, &client, "contact"), 40);
+        no_errors(errs);
+    });
+}
+
+#[test]
+fn osman_agrees_to_the_wedge() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_e", 40);
+        set(engine, &client, "princequest", 110);
+        let t = talk(
+            engine,
+            &mut client,
+            "npc_5282",
+            &["I want to talk about Sophanem", "drive a wedge"],
+        );
+        assert!(t.said("Leverage"), "{:?}", t.texts);
+        assert_eq!(get(engine, &client, "contact"), 70);
+        no_errors(errs);
+    });
+}
+
+#[test]
+fn the_priest_completes_the_quest() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_f", 90);
+        let before = engine.harness_player(client.pid).unwrap().stats.xp[THIEVING];
+        talk(engine, &mut client, "priest_5291", &[]);
+        for _ in 0..10 {
+            engine.cycle();
+        }
+        assert_eq!(get(engine, &client, "contact"), 130);
+        let after = engine.harness_player(client.pid).unwrap().stats.xp[THIEVING];
+        assert_eq!(after - before, 70000, "7,000 Thieving XP");
+        assert_eq!(total(engine, &client, "contact_lantern"), 1, "the lamp");
+        no_errors(errs);
+    });
+}
