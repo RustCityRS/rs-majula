@@ -39,15 +39,9 @@ assert_eq($squares, 30);
 assert_eq(~pyre_slot, 5);
 assert_true(npc_find(coord, phoenix_questphoenix, 30, 0));
 // All five fletched twigs are carried; the pyre takes them one by one.
-~pyre_place_twig(0, phoenix_twigsfletched_cinnamon);
-~pyre_place_twig(1, phoenix_twigsfletched_sassafras);
-~pyre_place_twig(2, phoenix_twigsfletched_ailanthus);
-~pyre_place_twig(3, phoenix_twigsfletched_cedar);
-assert_eq(%phoenix_pyre_multivar, 1);
-~pyre_place_twig(4, phoenix_twigsfletched_mastic);
-assert_eq(%phoenix_floors_complete, 5);
-assert_eq(%phoenix_pyre_multivar, 2);
-~pyre_light;
+// Varbit writes need protected access, which a queued script has.
+queue(pyre_test_pyre, 0, 0)
+test_tick(12)
 assert_eq(%phoenix_pyre_multivar, 4);
 assert_true(npc_find(coord, phoenix_questphoenix_reborn, 30, 0));
 assert_false(npc_find(coord, phoenix_questphoenix, 30, 0));
@@ -81,3 +75,14 @@ while (.loc_findnext = true) {
     }
 }
 return($found);
+
+[queue,pyre_test_pyre]
+~pyre_place_twig(0, phoenix_twigsfletched_cinnamon);
+~pyre_place_twig(1, phoenix_twigsfletched_sassafras);
+~pyre_place_twig(2, phoenix_twigsfletched_ailanthus);
+~pyre_place_twig(3, phoenix_twigsfletched_cedar);
+assert_eq(%phoenix_pyre_multivar, 1);
+~pyre_place_twig(4, phoenix_twigsfletched_mastic);
+assert_eq(%phoenix_floors_complete, 5);
+assert_eq(%phoenix_pyre_multivar, 2);
+~pyre_light;

@@ -55,6 +55,13 @@ fn login(engine: &mut Engine, name: &str, levels: bool) -> HarnessClient {
             engine.harness_add_xp(client.pid, stat, 1_700_000);
         }
     }
+    if levels {
+        // The level-up boxes are read and closed before the priest is spoken to.
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        let _ = converse(engine, &mut client, &[], 100);
+    }
     engine.harness_telejump(client.pid, PRIEST.0, 0, PRIEST.1 + 1);
     for _ in 0..3 {
         engine.cycle();
