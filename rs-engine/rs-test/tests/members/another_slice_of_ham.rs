@@ -232,7 +232,7 @@ fn sergeants_join_and_the_swamp_ladder_opens() {
         let (bx, bz) = beside(SWAMP_LADDER.0, 0, SWAMP_LADDER.1);
         engine.harness_telejump(client.pid, bx, 0, bz);
         settle(engine, &mut client, 3);
-        op_loc(engine, &mut client, SWAMP_LADDER, "slice_ladder_laddertop_swamp", 8);
+        op_loc(engine, &mut client, SWAMP_LADDER, "slice_ladder_swamp", 8);
         let (x, _, z) = at(engine, &client);
         assert_eq!((x, z), TUNNEL, "the ladder leads to the tunnel");
         no_script_errors(engine, "sergeants");
