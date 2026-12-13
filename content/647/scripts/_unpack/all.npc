@@ -93289,6 +93289,19 @@ model1=model_57328
 unknown119=3
 cursorattack=cursor_attack
 desc=A walking thorn bush!
+// No source for any Tanglefoot stat or animation (the spec's Void data is not allowed): these are
+// guesses, hitpoints at ten times the combat level, the melee stats at the combat level, and the
+// baby's animations reused. See the PR's list.
+respawnrate=50
+hitpoints=1110
+attack=111
+strength=111
+defence=111
+param=damagetype,^crush_style
+param=attack_anim,seq_13873
+param=defend_anim,seq_13874
+param=death_anim,seq_13878
+param=death_drop,null
 
 // 3314
 [fairy_queen_multi]
@@ -93370,6 +93383,14 @@ desc=An animated shrub.
 param=attack_anim,seq_13873
 param=defend_anim,seq_13874
 param=death_anim,seq_13878
+// No source for the baby tanglefoot's stats (guess: hitpoints at ten times the combat level).
+respawnrate=50
+hitpoints=450
+attack=45
+strength=45
+defence=45
+param=damagetype,^crush_style
+param=death_drop,null
 
 // 3320
 [fairy_tanglefoot_sml2]
@@ -93386,6 +93407,14 @@ desc=An aggressive bush.
 param=attack_anim,seq_13873
 param=defend_anim,seq_13874
 param=death_anim,seq_13878
+// No source for the baby tanglefoot's stats (guess: hitpoints at ten times the combat level).
+respawnrate=50
+hitpoints=450
+attack=45
+strength=45
+defence=45
+param=damagetype,^crush_style
+param=death_drop,null
 
 // 3321
 [fairy_mindslayer_guard]
