@@ -159,6 +159,10 @@ fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
 
 fn talk(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&str]) -> Conversation {
     let nid = npc(engine, client, who);
+    let c = engine.npc_list.npcs.iter().flatten().find(|n| n.npc.uid.nid() == nid).unwrap().npc.pathing.coord;
+    let (x, z) = beside(c.x(), c.z());
+    engine.harness_telejump(client.pid, x, 0, z);
+    settle(engine, client, 3);
     talk_to(client, nid);
     let talk = converse(engine, client, choices, 600);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
@@ -176,7 +180,12 @@ fn op_loc_u(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), _st
     let obj = id(engine, "obj", item);
     let slot = if item == "tinderbox" { 0 } else { 1 };
     client.op_loc_t(at.0, at.1, loc, BACKPACK, slot, obj);
-    settle(engine, client, ticks);
+    for _ in 0..ticks {
+        engine.cycle();
+    }
+    let packets = client.packets();
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    eprintln!("op_loc_u at {:?}: player {},{} messages {:?} errors {:?}", at, c.x(), c.z(), rs_test::server::messages(&packets), engine.script_errors.take());
 }
 
 fn firemaking_xp(engine: &Engine, client: &HarnessClient) -> i32 {
