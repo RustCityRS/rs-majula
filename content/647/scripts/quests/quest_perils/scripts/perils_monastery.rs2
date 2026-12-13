@@ -1,0 +1,187 @@
+// The Monastery of Saradomin's Brother Bordiss and Brother Althric: the letter, the dying roses, and later
+// Bordiss's key and plans. Dialogue: Transcript:Perils_of_Ice_Mountain ("Delivering the letter", "Warmer mountain",
+// "Speaking with Althric again", "Cutscene", "Back to the Monastery").
+// No source found: how the transcript's blank lines of Bordiss, who has taken a vow of silence, are shown
+// ("..."); the transcript's extraction lost them.
+[opnpc1,icemt_bordiss_in_monastery]
+if (%icemt_quest = ^perils_letter_taken & inv_total(inv, icemt_letter) > 0) {
+    @perils_bordiss_letter;
+}
+if (%icemt_quest >= ^perils_nurmof_told) {
+    @perils_bordiss_plans;
+}
+@perils_bordiss_silent;
+
+[label,perils_bordiss_letter]
+def_npc $althric = brother_althric;
+~perils_say($althric, "Brother Althric", "<p,neutral>I'm afraid Brother Bordiss has taken a vow of silence.");
+~chatnpc("<p,neutral>...");
+~chatplayer("<p,neutral>I have a letter for you.");
+inv_del(inv, icemt_letter, 1);
+~mesbox("Brother Bordiss reads the letter with growing anger.");
+~chatnpc("<p,angry>Zamorak's fiery hooves!");
+~perils_say($althric, "Brother Althric", "<p,shock>Brother Bordiss! Your vow of silence!");
+~chatnpc("<p,angry>It's Drorkar! First he builds his great Zamorakian smoke-machine, and now he's sent me this letter taunting me about it! That filthy little-");
+~perils_say($althric, "Brother Althric", "<p,shock>Bordiss! Language!");
+~chatnpc("<p,angry>Look what he's written! 'My coal-dragon power station is now running at full capacity. You said this could never be done, but I have proved to be the better dwarf.' Lies! I didn't say it couldn't be done, I said it shouldn't be done! This power station will be a disaster for dwarves and everyone else.");
+~perils_say($althric, "Brother Althric", "<p,neutral>Brother, you are letting Zamorak's anger overtake you. You have been such a pious servant of Saradomin; do not stray from the path now.");
+~chatnpc("<p,sad>I...I am sorry, Brother Althric. I will renew my vow of silence.");
+~perils_say($althric, "Brother Althric", "<p,neutral>I am sorry for my brother's outburst. The path of the Saradominist monk is a demanding one and Brother Bordiss is one of our newest acolytes, so I am sure you will forgive him. Once my brother has achieved true peace and serenity he will never make similar- Great Saradomin!");
+~chatplayer("<p,quiz>What's the matter?");
+~perils_say($althric, "Brother Althric", "<p,shock>My roses! Look! They're dying!");
+~perils_set_progress(^perils_roses_withering);
+
+// The vow of silence: Bordiss answers nothing.
+[label,perils_bordiss_silent]
+~chatplayer("<p,quiz>So, you've taken a vow of silence, then?");
+~chatnpc("<p,neutral>...");
+~chatplayer("<p,neutral>How's that working out for you?");
+~chatnpc("<p,neutral>...");
+~chatplayer("<p,neutral>Well, I suppose I'll leave you to it, then.");
+~chatnpc("<p,neutral>...");
+~perils_say(brother_althric, "Brother Althric", "<p,angry>Will you two keep it down? I'm trying to concentrate.");
+
+// After Nurmof has told of the plans: Bordiss speaks, shows his key's loss and takes the key back.
+[label,perils_bordiss_plans]
+if (%icemt_bordiss_shown_items = 1) {
+    ~chatnpc("<p,happy>I'm not a failure. I didn't lose that key: Drorkar stole it! You've got to get those plans and give them to Nurmof.");
+    return;
+}
+~chatnpc("<p,neutral>...");
+~chatplayer("<p,neutral>Nurmof says you made plans for an alternative power station.");
+~chatnpc("<p,neutral>...");
+~chatplayer("<p,neutral>I ask because an alternative power station would be kind of useful right now.");
+~chatnpc("<p,neutral>...");
+~chatplayer("<p,sad>Can't you tell me about it?");
+~chatnpc("<p,angry>Gah! I can't keep quiet any more!");
+~perils_say(brother_althric, "Brother Althric", "<p,shock>Brother Bordiss! Your vow!");
+~chatnpc("<p,neutral>Yes, I made plans for a different power station. One that wouldn't need replacement dragons and wouldn't create that infernal smoke like Drorkar's Zamorakian-");
+~perils_say(brother_althric, "Brother Althric", "<p,shock>Language, brother!");
+~chatplayer("<p,quiz>So, what happened to these plans?");
+~chatnpc("<p,sad>The night before I was meant to present the plans, Drorkar and I had some drinks together, but I drank too much. When I woke up the next morning, I had a terrible headache and I couldn't remember what happened the night before. I couldn't find the key to my chest anywhere! I was sure I had the key on me when I met Drorkar but, afterwards, it was gone. I asked Drorkar if he'd seen it but he just kind of smiled and said 'no'. My plans were in the chest and, without the key, I couldn't get at them. I was a failure as a dwarf. So, I came to the Monastery to atone. I vowed to never drink or speak again. Now, I've failed at that, as well.");
+~chatplayer("<p,angry>We have to find the plans! The dragon power station will destroy the world, but Nurmof won't consider changing it without the plans.");
+~chatnpc("<p,neutral>They're still within my chest in the Dwarven Mine, near Drogo's shop. But the chest is warded with magic - there's just no way to open it without the key.");
+if (inv_total(inv, icemt_key) = 0) {
+    return;
+}
+def_int $choice = ~p_choice2("Is this your key?", 1, "I'll look for the key.", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>I'll look for the key.");
+    return;
+}
+~chatplayer("<p,quiz>Is this your key?");
+~mesbox("You show the key to Bordiss.");
+%icemt_bordiss_shown_items = 1;
+~chatnpc("<p,happy>Saradomin be praised! That's the key! Where did you find it?");
+~chatplayer("<p,neutral>It was in Drorkar's pocket.");
+~chatnpc("<p,angry>Drorkar! Why, that-");
+~perils_say(brother_althric, "Brother Althric", "<p,shock>Language, brother!");
+~chatnpc("<p,angry>I ought to go over there and-");
+~perils_say(brother_althric, "Brother Althric", "<p,neutral>Brother! Your vows.");
+~chatnpc("<p,neutral>I'm sorry, brother, but this changes everything. I'm not a failure. I didn't lose that key: Drorkar stole it! You've got to get those plans and give them to Nurmof. I'll pack my things - I'm going back to the Dwarven Mine!");
+
+// Brother Althric.
+[opnpc1,brother_althric]
+if (%icemt_quest >= ^perils_arblenap_arrived) {
+    ~chatplayer("<p,happy>Very nice rosebushes you have here.");
+    ~chatnpc("<p,happy>Yes, they are. Thank you so much for helping me to save them.");
+    return;
+}
+if (%icemt_quest = ^perils_roses_composted | %icemt_quest = ^perils_roses_watered) {
+    // No source found: the line before the roses are watered.
+    ~chatnpc("<p,neutral>Thank you so much! Now the roses just need watering.");
+    return;
+}
+if (%icemt_quest = ^perils_roses_dead) {
+    ~chatnpc("<p,sad>My poor red roses! Have you fetched the compost for them yet?");
+    if (inv_total(inv, bucket_compost) = 0) {
+        return;
+    }
+    ~chatplayer("<p,neutral>I have some compost here.");
+    ~chatnpc("<p,happy>Oh! Thank you! Could you apply it to the red roses, please?");
+    return;
+}
+if (%icemt_quest ! ^perils_roses_withering) {
+    // No source found: Althric before the letter is read.
+    mes("Nothing interesting happens.");
+    return;
+}
+~chatnpc("<p,sad>My poor red roses! Look at them. They're dying!");
+def_int $loop = 0;
+while ($loop = 0) {
+    def_int $choice = ~p_choice3("Why are they dying?", 1, "Can I help?", 2, "I don't care about your red roses!", 3);
+    if ($choice = 1) {
+        ~chatplayer("<p,quiz>Why are they dying?");
+        ~chatnpc("<p,sad>These red roses were imported from a cold northern island. It was already warmer than they're used to and now it's getting so hot that it's too much for them! The other roses look like they're safe, for now, but if it keeps on getting hotter I think they might die too.");
+        ~chatplayer("<p,neutral>Yes, it does feel a bit hotter.");
+        ~chatnpc("<p,quiz>I don't understand it. The wind from Ice Mountain has always given us a nice cool climate. Recently, it seems to have been getting hotter, for some reason. Actually, it started getting hotter when Brother Bordiss joined us. Obviously, I don't think he's to blame!");
+    } else if ($choice = 2) {
+        ~chatplayer("<p,neutral>Can I help?");
+        ~chatnpc("<p,happy>Could you? Thank you so much! If you applied some compost and then watered the roses, they would recover, at least for now.");
+        ~chatplayer("<p,neutral>I'll go and get some compost.");
+        ~perils_set_progress(^perils_roses_dead);
+        return;
+    } else {
+        ~chatplayer("<p,angry>I don't care about your red roses!");
+        ~chatnpc("<p,sad>*sniff* May the peace of Saradomin...sniff...go with you brother.");
+        return;
+    }
+}
+
+// Compost, then the watering can, on the red roses (the spec: "Compost goes on the dying red roses, not the
+// ground. Then the player waters them with a watering can. Farming 10 is needed.").
+[oplocu,garden_roses_red]
+if (last_useitem = bucket_compost & %icemt_quest = ^perils_roses_dead) {
+    if (stat(farming) < 10) {
+        mes("You need a Farming level of 10 to do this.");
+        return;
+    }
+    inv_del(inv, bucket_compost, 1);
+    inv_add(inv, bucket_empty, 1);
+    mes("You apply the compost to the red roses.");
+    ~perils_set_progress(^perils_roses_composted);
+    return;
+}
+if (%icemt_quest = ^perils_roses_composted) {
+    def_obj $can = last_useitem;
+    def_int $slot = last_useslot;
+    if ($can = watering_can_1) {
+        inv_setslot(inv, $slot, watering_can_0, 1);
+    } else if ($can = watering_can_2) {
+        inv_setslot(inv, $slot, watering_can_1, 1);
+    } else if ($can = watering_can_3) {
+        inv_setslot(inv, $slot, watering_can_2, 1);
+    } else if ($can = watering_can_4) {
+        inv_setslot(inv, $slot, watering_can_3, 1);
+    } else if ($can = watering_can_5) {
+        inv_setslot(inv, $slot, watering_can_4, 1);
+    } else if ($can = watering_can_6) {
+        inv_setslot(inv, $slot, watering_can_5, 1);
+    } else if ($can = watering_can_7) {
+        inv_setslot(inv, $slot, watering_can_6, 1);
+    } else if ($can = watering_can_8) {
+        inv_setslot(inv, $slot, watering_can_7, 1);
+    } else {
+        mes("Nothing interesting happens.");
+        return;
+    }
+    mes("You water the red roses.");
+    ~perils_set_progress(^perils_roses_watered);
+    @perils_roses_cutscene;
+}
+mes("Nothing interesting happens.");
+
+// Arblenap falls from the sky into the monastery. No source found: the camera, his parachute (loc
+// icemt_arblenap_parachute) and where the three stand; the dialogue alone is the transcript's.
+[label,perils_roses_cutscene]
+~chatplayer("<p,happy>There we go!");
+~perils_say(brother_althric, "Brother Althric", "<p,quiz>What's that?");
+~perils_say(brother_bordiss, "Brother Bordiss", "<p,shock>Holy, flaming-");
+~perils_say(brother_althric, "Brother Althric", "<p,shock>Bordiss! Language!");
+~perils_say(icemt_cutscene_arblenap, "Professor Arblenap", "<p,shock>Where am I? Where's the mountain? How do I get to the mountain?");
+~perils_say(brother_althric, "Brother Althric", "<p,neutral>Um, hello? Welcome to the Monastery of Saradomin.");
+~perils_say(icemt_cutscene_arblenap, "Professor Arblenap", "<p,shock>The mountain! How do I get to it?");
+~perils_say(brother_althric, "Brother Althric", "<p,neutral>Just go out of the main doors to the south and then head west-");
+~perils_say(icemt_cutscene_arblenap, "Professor Arblenap", "<p,happy>Thank you! Got to go!");
+~perils_say(brother_althric, "Brother Althric", "<p,quiz>What an odd little man. Perhaps you should see what he wants.");
+~perils_set_progress(^perils_arblenap_arrived);

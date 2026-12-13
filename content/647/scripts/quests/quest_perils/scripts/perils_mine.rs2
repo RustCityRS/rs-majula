@@ -1,0 +1,72 @@
+// Nurmof, Bordiss's chest and the end of Perils of Ice Mountain. Dialogue: Transcript:Perils_of_Ice_Mountain
+// ("Nurmof", "Opening the chest", "Presenting the plans to Nurmof", "Final Cutscene").
+// No source found: the final cutscene's camera, where its four speakers stand and the power station's change
+// (loc multi icemt_powergenerator_multi); Nurmof's line when the player comes back for the plans without them.
+[label,perils_nurmof]
+~chatnpc("<p,happy>Greetings and welcome to my pickaxe shop. Do you want to buy my premium quality pickaxes?");
+if (%icemt_quest = ^perils_plans & inv_total(inv, icemt_plans) > 0) {
+    @perils_nurmof_plans;
+}
+def_int $choice = ~p_choice2("You've got to shut down the power station!", 1, "Never mind.", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>Never mind.");
+    return;
+}
+~chatplayer("<p,angry>You've got to shut down the power station!");
+if (%icemt_quest >= ^perils_nurmof_told) {
+    ~chatnpc("<p,sad>I know, but what can I do? I need to keep this pickaxe machine running and coal-dragon power is the only way. If only Bordiss hadn't left before he presented his alternative power source.");
+    return;
+}
+~chatnpc("<p,quiz>What? What are you talking about?");
+~chatplayer("<p,angry>It's making Ice Mountain heat up! First the monks' flowers died, then the icefiends started melting and then an avalanche ruined the Oracle's tent.");
+~chatnpc("<p,sad>Oh dear. Bordiss thought this might happen.");
+~chatplayer("<p,quiz>He did?");
+~chatnpc("<p,neutral>Yes. He said he had an idea for a different kind of power source, one that wouldn't cause problems. He never presented it to me, though. I set a date for Bordiss and Drorkar to present their ideas, but Bordiss didn't turn up. On the day of the presentation he suddenly up and left.");
+~chatplayer("<p,quiz>What was this other power source?");
+~chatnpc("<p,neutral>I still don't know. Bordiss was very secretive about his plans; he seemed to think that Drorkar or someone else would steal them. I do know that it wouldn't use fuel and wouldn't require any replacement parts from Keldagrim. That's sounding good to me now. The Consortium have doubled the price of dragon eggs, but I have to keep buying them.");
+~chatplayer("<p,quiz>Why did he leave?");
+~chatnpc("<p,neutral>He didn't say. On the morning before the presentation he just left without a word. I eventually found he'd joined the Monastery, but when I went there he wouldn't talk to me. The monks said he'd taken a vow of silence. He seemed very upset, though.");
+~chatplayer("<p,angry>You've still got to shut down the power station!");
+~chatnpc("<p,angry>I can't shut it down! My business would be destroyed. Without this machine, I can't produce enough pickaxes to meet demand. Then the miners would start going to Keldagrim to buy the inferior pickaxes from Tati.");
+~chatplayer("<p,quiz>But Tati's pickaxes are the same as yours.");
+~chatnpc("<p,angry>It takes a dwarf to appreciate the difference. I create my pickaxes to a very exacting standard and the only way to maintain that standard is with my machine.");
+if (%icemt_quest < ^perils_nurmof_told) {
+    ~perils_set_progress(^perils_nurmof_told);
+}
+
+[label,perils_nurmof_plans]
+def_int $choice = ~p_choice2("You've got to shut down the power station!", 1, "I have the plans to the alternative power station here.", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,angry>You've got to shut down the power station!");
+    ~chatnpc("<p,sad>I know, but what can I do? I need to keep this pickaxe machine running and coal-dragon power is the only way. If only Bordiss hadn't left before he presented his alternative power source.");
+}
+~chatplayer("<p,happy>I have the plans to the alternative power station here.");
+~chatnpc("<p,shock>You do? Let me see them!");
+~mesbox("Nurmof reads through the plans.");
+~chatnpc("<p,happy>You know...I think this would actually work. In fact, I'm sure it would! This is brilliant!");
+~mesbox("Some time later...");
+~perils_say(icemt_cutscene_drorkar, "Drorkar", "<p,angry>The wind power station will never work! Windmills are only good for grinding flour! Wind could never generate the power required.");
+~perils_say(brother_bordiss, "Bordiss", "<p,happy>Nurmof, the wind power station is attached to your pickaxe machine and both are running smoothly.");
+~perils_say(icemt_cutscene_nurmof, "Nurmof", "<p,happy>Thank you, Bordiss.");
+~perils_say(icemt_cutscene_drorkar, "Drorkar", "<p,angry>You fools! Don't you see that, um, my power station was staving off a new ice age? Yes! You have doomed yourselves!");
+~perils_say(icemt_cutscene_nurmof, "Nurmof", "<p,angry>Shut up, Drorkar! Go back to Keldagrim and tell your masters not to interfere with us any more. Thank you, <text_gender("sir", "madam")>. I cannot reward you financially, but I think I have a better reward. Let me show you the workings of my pickaxe machine. You will learn a secret technique rarely taught to non-dwarves: how to make pickaxes.");
+queue(perils_quest_complete, 0, 0);
+
+// Bordiss's chest: opened with the key stolen from Drorkar, once Bordiss has been shown it.
+[oploc1,icemt_mine_chest_closed]
+if (%icemt_quest < ^perils_nurmof_told | %icemt_quest >= ^perils_plans) {
+    ~open_chest(loc_param(chest_other));
+    return;
+}
+if (inv_total(inv, icemt_key) = 0) {
+    mes("The chest is locked by magic. You need the key to open it.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You have no room to take the plans.");
+    return;
+}
+mes("The key you stole from Drorkar's pocket fits into the lock. You press the hidden catch, like Bordiss told you, and the chest opens.");
+inv_add(inv, icemt_plans, 1);
+~perils_set_progress(^perils_plans);
+mes("Inside the chest you find a bundle of technical diagrams.");
