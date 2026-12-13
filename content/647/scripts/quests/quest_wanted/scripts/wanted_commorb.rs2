@@ -1,0 +1,256 @@
+// Commorb (cache obj wanted_crystal_ball, iop1 Scan, iop2 Contact, iop4 Playback, iop5 Destroy):
+// the transcript's "Talking to Savant", "CommOrb Files", "Canifis" and "Failing Scans" sections
+// (runescape.wiki Transcript:Wanted!, the current RS3 version). The Canifis and White Knights'
+// Castle areas are whole map squares (54_54 and 46_52), our own choice (For-Tyler list).
+[proc,wanted_in_canifis]()(boolean)
+return(inzone(0_54_54_0_0, movecoord(0_54_54_0_0, 63, 0, 63), coord));
+
+[proc,wanted_in_castle]()(boolean)
+return(inzone(0_46_52_0_0, movecoord(0_46_52_0_0, 63, 0, 63), coord));
+
+[opheld1,wanted_crystal_ball]
+if (%wanted_main < ^wanted_savant | %wanted_main >= ^wanted_complete) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I can't run a scan until I have been given an assignment, <displayname>. Savant out.");
+    return;
+}
+if (~wanted_in_canifis = ^true & %wanted_main = ^wanted_canifis) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Okay <displayname>, I'm going to begin a low level scan for Solus now...");
+    ~chatplayer("<p,quiz>Any signs?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Hmmm... These readings are very strange... There's... SOMETHING here... You know, I'm sure I've seen readings like this somewhere before...");
+    ~chatplayer("<p,quiz>What's wrong?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Just give me a minute to cross reference the records in the Library, I KNOW that I've seen readings like this before... GAH! This is infuriating! It's on the tip of my tongue...");
+    ~chatplayer("<p,quiz>Well, that Zamorakian mage mentioned that he had a strong magical aura, perhaps that is it?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>No... no, it is something... Oh my! I know what it is!");
+    ~chatplayer("<p,quiz>Savant...?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Many years ago the Temple Knights were studying teleportation techniques, and found a strange dimension that was accessed when teleporting..");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>We stopped the research as it was too dangerous to be practically useful, but our initial studies showed that we could use the entire dimension as a kind of scrying glass to see a precise point where we wished to teleport to, then teleport extremely slowly between two points.");
+    ~chatplayer("<p,quiz>How is teleporting really slowly particularly useful?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well, basically, you are stretched so thinly between dimensions that you effectively become invisible!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>From your perspective you can see three places simultaneously, and can choose to move between all three at will!");
+    ~chatplayer("<p,neutral>I'm... not sure I follow...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Let me give you an example: If you were in Falador castle, and you wished to teleport to Varrock, then you could use this 'slow-teleport' technique to be in both places simultaneously, but invisible to anyone in either.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>You could also move freely between the two invisibly and then choose which place you wished to end up, simply by concentrating on the location you wanted to appear in.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Needless to say, in our line of work this could come in very handy for sneaking around unobserved...");
+    ~chatplayer("<p,quiz>But you abandoned this research? Why?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It is far too dangerous. In my example I only used two places, but in practice there is a third place involved. It is a strange, empty dimension that teleports seem to pass through.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Frankly, the human mind isn't equipped to cope with processing so much information simultaneously, and the test subjects started to display... behavioural problems...");
+    ~chatplayer("<p,neutral>Er... That doesn't sound good...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>No, it wasn't: Aggressiveness was highly increased, and there were numerous perceptual faults, hallucinations and the like.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>We ceased experimentation immediately, there are enough things in this world to haunt a Temple Knight, we did not see the need to create anymore.");
+    ~chatplayer("<p,quiz>But this signature you are finding is the same as this 'slow-teleport' experiment created?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>No... it is not exactly the same... But it is close enough to be a cause of concern.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Either someone else has found this strange dimension and begun their own research, and reached the same conclusions that we did... Or...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>We have had a security leak within the Temple Knights and abandoned research has been sold to our enemies!");
+    ~chatplayer("<p,quiz>Well, I can see how that might be a cause for concern, but right now our priority is Solus, right?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Yes <displayname>, you're right. But if he is using this 'slow-teleport' technique, then that means it is going to be a lot harder to catch him!");
+    ~chatplayer("<p,quiz>Because he is invisible and in three separate places simultaneously?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Exactly.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Listen, I might be able to block his teleportation magics using your CommOrb, but I will need you to get close to him, and if we're unlucky then he will end up teleporting to the point away from you instead of appearing in front of you.");
+    ~chatplayer("<p,quiz>Well, we have nothing else to try, right? What will I have to do?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Use the 'Scan' function of your CommOrb, if he is in the vicinity it should knock him out of his 'in-between' state, and make him appear.");
+    ~chatplayer("<p,quiz>So I should try a scan here in Canifis?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>That would seem best... Savant over and out.");
+    ~wanted_set_progress(^wanted_arrived);
+    return;
+}
+if (~wanted_in_canifis = ^true & %wanted_main = ^wanted_arrived) {
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,quiz>What the...?");
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Well well well! I was wondering when the White Knights would come looking for me!");
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Well you'll have to be quicker than that, my friend!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Argh! He got away...");
+    ~chatplayer("<p,quiz>So what can we do now?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Wait a second...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>There was another item in the teleport with him...");
+    ~chatplayer("<p,quiz>What does that mean?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well, I might be able to retrieve it from the slow-teleport!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It might give us a clue as to the second location Solus is in!");
+    ~chatplayer("<p,neutral>Well what are you waiting for? Try and get it!");
+    ~wanted_set_progress(^wanted_scanned1);
+    return;
+}
+def_int $r = random(11);
+if ($r = 0) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>There doesn't seem to be anything unusual about these readings <displayname>... Looks like your hunch was wrong. Savant out.");
+} else if ($r = 1) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Negative result, <displayname>. Looks like you're barking up the wrong tree. Savant out.");
+} else if ($r = 2) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Scan results are negative, <displayname>. Savant out.");
+} else if ($r = 3) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Background magical levels all seem within normal tolerable limits <displayname>... I don't think this can be the right place... Savant out.");
+} else if ($r = 4) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Checking incoming data... Nope, all clear here. Savant out.");
+} else if ($r = 5) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Nope... I'm not picking up anything unusual near here... Savant out.");
+} else if ($r = 6) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Analysis is negative I'm afraid, <displayname>. Savant out.");
+} else if ($r = 7) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>The background magical levels are slightly above average here, but not enough to signify anything. I think you're in the wrong place. Savant out.");
+} else if ($r = 8) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I think you're in the wrong place. Savant out.");
+} else if ($r = 9) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Not picking up any unusual readings here, <displayname>... Savant out.");
+} else {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Results are all-clear <displayname>. Savant out.");
+}
+
+[opheld2,wanted_crystal_ball]
+if (%wanted_main < ^wanted_orb | %wanted_main >= ^wanted_complete) {
+    ~mesbox("Nobody answers the Commorb.");
+    return;
+}
+if (%wanted_contacted_savant = 0) {
+    ~chatplayer("<p,quiz>Hello...?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,quiz>Well, hello! You must be <displayname>? Sir Tiffy told me to expect you to call in on this frequency! So what do you think? Pretty nifty little piece of kit this crystal, huh?");
+    ~chatplayer("<p,neutral>Yeah, it must be very useful.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,quiz>Oh, trust me you'll find out exactly how useful! Now, was there something you wanted?");
+    %wanted_contacted_savant = 1;
+    if (%wanted_main = ^wanted_orb) {
+        ~wanted_set_progress(^wanted_savant);
+    }
+} else {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,quiz>Hello there <displayname>. What can I help you with?");
+}
+def_int $option = ~p_choice4("Current Assignment", 1, "Savant", 2, "The Temple Knights", 3, "Nothing", 4);
+if ($option = 1) {
+    if (%wanted_main = ^wanted_savant & %wanted_daquarius_hint = 0 & %wanted_zammy_mage_hint = 0) {
+        ~chatplayer("<p,quiz>Hi Savant! I was wondering if you could give me details on my current assignment?");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,quiz>Okaaaaay... Bringing up your current assignment details... Oh! You're chasing Solus Dellagar?");
+        ~chatplayer("<p,quiz>Oh yeah! So any information you can give me?");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Listen <displayname>. Solus is an incredibly dangerous criminal, and I don't think his grasp on reality is too tight, if you understand what I'm saying. You really need to take care with this one.");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I'm amazed you got an assignment as tough as this one as a first assignment to be honest!");
+        ~chatplayer("<p,quiz>So, how would you suggest I go about finding him?");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well, this CommOrb can use the scan function to find him, but its range is very limited.");
+        ~chatplayer("<p,quiz>So I have to just wander around the place looking for him?");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>No, that would take far too long... Listen, I am going to transfer all information on Solus that we currently have to your CommOrb.");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>You should be able to find a hint of where to find him by examining it. The Library tells me that we have two visual recordings from SpyOrbs available to you, as well as a standard dossier.");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I would suggest the people that the SpyOrbs were observing, when they picked up records of Solus, would be a good place to start your investigation.");
+        ~chatplayer("<p,quiz>Who are these people then?");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Okay, just checking now... Record one is from a routine monitoring of Lord Daquarius. In case you haven't heard of him, he is the leader of the Kinshra, also known as the Black Knights.");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>As a major enemy of the White Knights we have had him under observation for some time now, so it was pretty lucky that Solus decided to visit him.");
+        ~chatplayer("<p,quiz>So where would I find this Lord Daquarius?");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>He has a secret Black Knight training ground deep in the heart of Taverley dungeon, along with holding facilities for prisoners who they wish to interrogate later.");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>He is almost certain to be found thereabouts.");
+        ~chatplayer("<p,quiz>And what is Record 2 about?");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Just checking... Ah yes. This shady fellow is a member of the Zamorakian Magical Institute.");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>We suspect them to be the group responsible for destroying the Wizards Tower all of those years ago, as well as other more recent acts of sabotage.");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>We also suspect that they have been responsible for a number of thefts of a mysterious rock that the Wizards Tower has started producing, but don't have much intelligence about that.");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>We set up an observation SpyOrb in a known Zamorakian shrine in south-east Varrock, but he moves between there and the wilderness just north of Edgeville quite frequently.");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>He doesn't seem much of a threat, but we placed him under observation anyway, which seems to have paid off by getting some more information about Solus.");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>From the look of the record, he would be worth talking to as well.");
+        ~chatplayer("<p,neutral>Thanks Savant!");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Any time, <displayname>. Over and out.");
+    } else {
+        ~chatplayer("<p,quiz>Hi Savant! Any ideas on how I should track down Solus?");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Yes, you should investigate the two people in the observation records I sent you!");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Record 1 shows Lord Daquarius in his lair in Taverley Dungeon and Record 2 is some Zamorakian mage that runs a rune-smuggling business between the wilderness north of Edgeville and Varrock.");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>They are the last known people to have seen Solus, so they must have some information about where he is hiding out!");
+        ~chatplayer("<p,neutral>Okay, thanks Savant.");
+    }
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>So... Savant... That's an unusual name...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well, obviously it's not my real name! My real name is Elyssa Van Lendes, but for operational purposes I am called Savant.");
+    ~chatplayer("<p,quiz>So what exactly do you do for the Temple Knights?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I am the S.M.R and Chief Librarian for the Temple Knights.");
+    ~chatplayer("<p,quiz>S.M.R? What's that?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It stands for Senior Mystical Researcher. The Temple Knights have a world class research team investigating new types of magic constantly.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>As senior researcher, and field liaison, I can pass on information to the rest of the Temple Knights.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Many of the devices used by the Temple Knights such as our CommOrbs and SpyOrbs were first designed by my team as experimental devices, and have since become standard field equipment!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I have always had a gift for magic, and have spent most of my life trying to find applications for it that would serve our order and give us an edge over our opponents.");
+    ~chatplayer("<p,quiz>Your opponents?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Oh yes, don't think for a second that we are the only secret organisation in Gielinor! There are many factions in these lands, some almost as magically advanced and organised as ourselves!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It is a constant struggle to keep our operatives with advanced magical equipment that our opponents don't have - this is why we have the self-destruct safeguards, to prevent our equipment ever falling into unfriendly hands.");
+    ~chatplayer("<p,neutral>So how did you end up working for the Temple Knights? I would have thought someone like you would have ended up researching at the Wizards' Tower or something instead...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Oh yes... The Wizards' Tower... Let me tell you something, the mages who work there are idiots!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>They told me that magical research wasn't suitable for 'just a girl' and that I would be 'too scared' to research for them effectively!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Luckily the Temple Knights are far more open minded about things, and I really feel like my work is making a difference to them!");
+    ~chatplayer("<p,neutral>Ok, thanks Savant, that was very interesting.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Hey, we're all Temple Knights here, right? Glad I could help, <displayname> Savant over and out.{{sic}}");
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>Hi Savant. I was just wondering if you could give me a little information about the Temple Knights? I've just realised that I really don't know very much about them...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,quiz>Well, you are not yet officially a full fledged Temple Knight now, are you Initiate <displayname>?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I am afraid that means for security reasons I can only give you a brief overview of the organisation...");
+    ~chatplayer("<p,quiz>Well, that's better than nothing right?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>That is usually the case, yes, I agree. Well, let's see if I remember how this goes...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>'Legends tell us that Lord Saradomin once walked these lands amongst us, and delivered his wisdom unto us personally, so that we could grow wise in his honour.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>But then came the war, that shattered our lands, and the interloper banished our land from us!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>But the wisdom of Saradomin knew that such events might occur, and he laid plans in secret amongst his most devout followers!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Those warriors whose hearts were as pure as their minds were sharp were called to him, and were made into his Temple Knights, for they were the Knights that guarded his very first Temple.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>All who dwelled in his lands knew that the Temple Knights were the honoured, the blessed, the personally chosen warriors of Saradomin, and thus were they given great freedom and authority in all of our Lords lands.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>But with Saradomin no longer with us, the Temple Knights were no longer honoured and respected by all!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Rather, they were made targets by Saradomins{{sic}} enemies, and driven from the lands unjustly!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Thus it was that they became a secret force, hidden from the eyes of Saradomins{{sic}} enemies, that could strike against evil in his name swiftly and quietly whenever they may be needed.' Something like that I think, it's been a long time since I heard it last...");
+    ~chatplayer("<p,neutral>Okay, thanks Savant.");
+} else {
+    ~chatplayer("<p,neutral>Nothing thanks Savant, I was just checking this thing still worked!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>You shouldn't really waste my time like this, <displayname>... Still no harm done, I guess! Call me if you need me!");
+    ~chatplayer("<p,neutral>Okay Savant, will do.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Savant out.");
+}
+
+[opheld4,wanted_crystal_ball]
+if (%wanted_main < ^wanted_savant | %wanted_main >= ^wanted_complete) {
+    ~mesbox("You have no information recorded for playback.");
+    return;
+}
+def_int $option = ~p_choice3("Solus Observation Record 1", 1, "Solus Observation Record 2", 2, "Cancel", 3);
+if ($option = 3) {
+    return;
+}
+if (~wanted_in_castle = ^false) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Our observation records are classified, you can't go viewing them in unsecure areas. I recommend you secure youself within the White Knights' Castle if you want to watch it.");
+    return;
+}
+if ($option = 1) {
+    ~mesbox("Observation Orb #BK-LD-577786");
+    ~mesbox("Record begins...");
+    ~mesbox("Solus Dellagar: Lord Daquarius! Still festering in your pathetic little dungeon, I see.");
+    ~mesbox("Lord Daquarius: Solus. I thought you dead many moons past...");
+    ~mesbox("Solus Dellagar: Ha! Wishful thinking, perhaps?");
+    ~mesbox("Lord Daquarius: Cut the banter, Solus. What do you want? You know you are not welcome here.");
+    ~mesbox("Solus Dellagar: Now is that any way to talk to a fellow Zamorakian?");
+    ~mesbox("Lord Daquarius: You are not a Zamorakian! You worship nothing but your own selfish greed.");
+    ~mesbox("Solus Dellagar: Ah... Such mistrust of your forgotten ally! Why did I ever leave these lands?");
+    ~mesbox("Lord Daquarius: You left because your own stupidity brought the wrath of the Temple Knights upon you. Now I ask you a final time before I draw my blade: WHAT do you WANT?");
+    ~mesbox("Solus Dellagar: Oh... nothing much. I just thought you would like to know that I have returned as your new master.");
+    ~mesbox("Lord Daquarius: The Kinshra are not your personal soldiers Solus! I will not waste any of my warriors in your foolish schemes!");
+    ~mesbox("Solus Dellagar: And that is your final answer Daquarius?");
+    ~mesbox("Lord Daquarius: Leave. Now. Or there will be blood shed between us.");
+    ~mesbox("Solus Dellagar: You would threaten Solus Dellagar? Have you forgotten just who I am? Perhaps you need reminding!");
+    ~mesbox("Solus casts ice barrage, killing two black knights and greatly wounding Lord Daquarius.");
+    ~mesbox("Solus Dellagar: Still alive Daquarius? Good! I won't have to remind you of my power again next time!");
+    ~mesbox("Make sure you are more prepared to follow orders next time I come to your little Taverley hideout!");
+    ~mesbox("Solus teleports out.");
+    ~mesbox("Lord Daquarius: I swear... in the name of *cough* Zamorak... I will see you rot for this Solus...");
+} else {
+    ~mesbox("Observation Orb #VA-ZM-000964");
+    ~mesbox("Record begins...");
+    ~mesbox("Mage of Zamorak: What? Who dares... Oh no. Oh no, no, no.");
+    ~mesbox("Solus Dellagar: Well, what have we here? A shrine to Zamorak in the middle of Varrock?");
+    ~mesbox("Mage of Zamorak: S-S-Solus???");
+    ~mesbox("Solus Dellagar: I assume my reputation precedes me!");
+    ~mesbox("Mage of Zamorak: Please. Please don't kill me. I have no riches, I am but a magical researcher...");
+    ~mesbox("Solus Dellagar: Kill you? HAH HAH HAH! My dear fellow, if I wanted you dead, you ALREADY WOULD BE!");
+    ~mesbox("Mage of Zamorak: I... I don't know w-what you want Solus...but whatever it is, please, just t-take it and leave, please.");
+    ~mesbox("Solus Dellagar: Well I am particularly interested in your brains at the moment! But you wouldn't want me taking those and leaving, now would you?");
+    ~mesbox("Mage of Zamorak: My b-brains? I... I don't understand...");
+    ~mesbox("Solus Dellagar: I am interested in your research!");
+    ~mesbox("Mage of Zamorak: My... r-research? I c-cannot let you have my research it is being done in order to assist my lord Zamorak.");
+    ~mesbox("Solus Dellagar: Ah! But he is not here, is he?");
+    ~mesbox("Mage of Zamorak: No...I...");
+    ~mesbox("Solus Dellagar: Ah-ah-ah!");
+    ~mesbox("Solus casts a binding spell on the Mage of Zamorak.");
+    ~mesbox("Solus Dellagar: You are going nowhere just yet sir.");
+    ~mesbox("Mage of Zamorak: P-please I meant no disrespect Solus, please do not kill me...");
+    ~mesbox("Solus Dellagar: With your most interesting research! No, I will be content with simply taking your money sir!");
+    ~mesbox("Mage of Zamorak: Take it, take it all!");
+    ~mesbox("Solus Dellagar: Well a most productive trip on all accounts! I will see you again...Very soon!");
+}
+
+[opheld5,wanted_crystal_ball]
+// The confirmation wording is not sourced (For-Tyler list).
+~mesbox("Are you sure you want to destroy the Commorb?");
+def_int $option = ~p_choice2("Yes, destroy it.", 1, "No.", 2);
+if ($option = 1) {
+    inv_delslot(inv, last_slot);
+    mes("You destroy the Commorb.");
+}

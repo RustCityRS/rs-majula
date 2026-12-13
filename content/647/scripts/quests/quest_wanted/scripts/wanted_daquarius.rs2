@@ -1,0 +1,75 @@
+// Lord Daquarius, Taverley Dungeon (cache npc 200 lord_daquarius): the transcript's "Lord
+// Daquarius" section (runescape.wiki Transcript:Wanted!). The 225 script for him is a comment
+// saying he had no dialogue, so these are the only lines he has. Outside the quest he has none.
+// wanted_daquarius_hint: 0 not met, 1 refused, 2 told of the fur (the cache names the varpbit
+// wanted_daquarius_hint, 2 bits; the values are this file's own).
+[opnpc1,lord_daquarius]
+if (%wanted_main < ^wanted_savant | %wanted_main = ^wanted_complete) {
+    // Not the quest: no source found for what he says; his 225 script is a comment ("no dialogue").
+    ~mesbox("Lord Daquarius is not interested in talking to you.");
+    return;
+}
+if (%wanted_daquarius_hint = 0) {
+    ~chatplayer("<p,neutral>Hello.");
+    ~chatnpc("<p,angry>What want you, with the Lord of the Kinshra? Speak!");
+    ~chatplayer("<p,neutral>I am here on behalf of the White Knights...");
+    ~chatnpc("<p,angry>Pah! Begone, fool, or prepare to taste my blade!");
+    ~chatplayer("<p,neutral>Now wait a minute, this concerns a friend of yours...");
+    ~chatnpc("<p,quiz>A friend of mine? What friend of mine would the Temple Knights show any intere- Oh. This... This is about Solus, isn't it?");
+    ~chatplayer("<p,neutral>Bingo.");
+    ~chatnpc("<p,angry>Then let me assure you, that monster is no 'friend' of mine - if indeed such a creature even has 'friends'! No, that man is certainly no friend of mine nor of the Kinshra.");
+    ~chatplayer("<p,quiz>So you will help me find him?");
+    ~chatnpc("<p,neutral>No fool... You and your White Knight cronies are no friend of the Kinshra either. I will help neither of you, and I wish you all a slow and painful death.");
+    ~chatplayer("<p,neutral>You know... I'm sure I could MAKE you tell me where he is...");
+    ~chatnpc("<p,angry>Is that a threat, whelp? Do your worst. I care not for my own life, I stand only for the protection of the Kinshra!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral><displayname>? I've been monitoring you. He's telling the truth, so don't try to bluff him by starting a fight.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>All of our records show that the only thing he will make a stand for is the protection of his men, and he has little regard for his own safety in comparison.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>You're going to have to find some other way to intimidate him into giving you the information we need.");
+    ~chatplayer("<p,neutral>Understood. <displayname> out.");
+    %wanted_daquarius_hint = 1;
+    return;
+}
+if (%wanted_black_knight_dead = 0) {
+    ~chatplayer("<p,neutral>Hello.");
+    ~chatnpc("<p,angry>What want you, with the Lord of the Kinshra? Speak!");
+    ~chatplayer("<p,neutral>I still want to know the whereabouts of Solus Dellagar!");
+    ~chatnpc("<p,angry>Well you will not hear that from me, White Knight dog! And you can threaten me all you want, I care for nothing in this world save the welfare of my Kinshra brothers!");
+    return;
+}
+if (%wanted_daquarius_hint = 1) {
+    ~chatplayer("<p,neutral>Hello.");
+    ~chatnpc("<p,angry>What want you, with the Lord of the Kinshra? Speak!");
+    ~chatplayer("<p,neutral>Okay Daquarius, you tell me the whereabouts of Solus Dellagar right now, or I will put every Black Knight here to their death in front of you!");
+    ~chatnpc("<p,neutral>*sigh* I should have known the White Knights would be my ruin once again... I do not know his exact whereabouts, and when last we met we did not leave... on the best of terms.");
+    ~chatnpc("<p,neutral>All I know is that he left behind some fur when he left, I would expect him to be in an area with furred creatures of some sort.");
+    ~chatplayer("<p,quiz>What kind of fur? Dog? Bear? Wolf?");
+    ~chatnpc("<p,neutral>I do not know, I am a warrior, not a zookeeper. It was not bear fur, I know that much.");
+    ~chatplayer("<p,neutral>That's it? That's your help? You'd better not be lying Daquarius, or...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Calm yourself <displayname>, he is telling the truth.");
+    ~chatplayer("<p,quiz>How do you know?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I am monitoring your conversation through the CommOrb, his physiology shows none of the changes we usually get when someone lies to us.");
+    ~chatplayer("<p,neutral>So this CommOrb thing can work as a lie-detector? That's pretty useful!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Yes, it is, but back to the task at hand. I suggest you head to the next subject of our observations, he might be more help in locating Solus.");
+    ~chatplayer("<p,quiz>You mean that Zamorakian mage in Varrock?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Yes, he would seem a likely bet. Savant out.");
+    %wanted_daquarius_hint = 2;
+    return;
+}
+    ~chatplayer("<p,neutral>Hello.");
+    ~chatnpc("<p,angry>What want you, with the Lord of the Kinshra? Speak!");
+    ~chatplayer("<p,neutral>Okay Daquarius, tell me all that you know of Solus, or I will kill some more Black Knights!");
+    ~chatnpc("<p,angry>I have already told you, I know nothing except that he left some fur behind. Now leave me and my men be, or it will be the worse for you!");
+
+// The black knights' kill message of the transcript ("Upon killing a Black Knight").
+[proc,wanted_black_knight_killed]
+if (npc_findhero = ^false) {
+    return;
+}
+if (%wanted_main >= ^wanted_savant & %wanted_main < ^wanted_complete & %wanted_daquarius_hint = 1 & %wanted_black_knight_dead = 0) {
+    %wanted_black_knight_dead = 1;
+    mes("Lord Daquarius shouts: Stop! I will tell you what you want! Please... leave my men be...");
+}
+
+[ai_queue3,black_knight]
+~wanted_black_knight_killed;
+@black_knight_drops;
