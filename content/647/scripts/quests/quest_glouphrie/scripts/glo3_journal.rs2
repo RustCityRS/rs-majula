@@ -1,0 +1,68 @@
+// The Prisoner of Glouphrie's journal, View on the quest list's row (quest_list.rs2). No dated source of the
+// journal's text was found: the lines are written from the dialogue and the 2011 wiki's walkthrough
+// (oldid 557397), the colours as the other journals here do, and are on the PR's For Tyler list.
+[label,questlist_prisoner_of_glouphrie]
+def_string $text;
+if (%glo3_main = ^glo3_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Golrie@dbl@ in the jail of the|";
+    $text = append($text, "@dre@Gnome Village Dungeon@dbl@, beneath the @dre@Tree Gnome Village@dbl@.||");
+    $text = append($text, "@dbl@Requirements:|");
+    if (%waterfall_quest < ^waterfall_complete) {
+        $text = append($text, "@dbl@Must have completed @dre@Waterfall Quest|");
+    } else {
+        $text = append($text, "@str@Must have completed Waterfall Quest|");
+    }
+    if (%grandtree < ^grandtree_complete) {
+        $text = append($text, "@dbl@Must have completed @dre@The Grand Tree|");
+    } else {
+        $text = append($text, "@str@Must have completed The Grand Tree|");
+    }
+    if (stat_base(agility) < 64) {
+        $text = append($text, "@dre@Level 64 Agility|");
+    } else {
+        $text = append($text, "@str@Level 64 Agility|");
+    }
+    if (stat_base(construction) < 62) {
+        $text = append($text, "@dre@Level 62 Construction|");
+    } else {
+        $text = append($text, "@str@Level 62 Construction|");
+    }
+    if (stat_base(runecraft) < 61) {
+        $text = append($text, "@dre@Level 61 Runecrafting|");
+    } else {
+        $text = append($text, "@str@Level 61 Runecrafting|");
+    }
+    if (stat_base(thieving) < 64) {
+        $text = append($text, "@dre@Level 64 Thieving|");
+    } else {
+        $text = append($text, "@str@Level 64 Thieving|");
+    }
+    ~quest_journal("The Prisoner of Glouphrie", $text);
+    return;
+}
+if (%glo3_main >= ^glo3_complete) {
+    $text = "@str@Golrie found a letter from his grandfather Bolrie.|";
+    $text = append($text, "@str@Golrana and I travelled through the Galarpos Mountains to Lletya,|");
+    $text = append($text, "@str@built an anti-illusion device, and found Arposandra.|");
+    $text = append($text, "@str@We rescued Bolrie and took him home to the Tree Gnome Village.||");
+    $text = append($text, "@red@QUEST COMPLETE!");
+    ~quest_journal("The Prisoner of Glouphrie", $text);
+    return;
+}
+$text = "@str@Golrie found a letter from his grandfather Bolrie.|";
+if (%glo3_main < ^glo3_meet_at_mountains) {
+    $text = append($text, "@dbl@I should talk to @dre@Golrie@dbl@ and his mother @dre@Golrana@dbl@ in the|@dre@Tree Gnome Village@dbl@.");
+} else if (%glo3_main < ^glo3_reached_lletya) {
+    $text = append($text, "@dbl@Golrana will meet me west of the observatory, south of the lava|fields, before the @dre@Galarpos Mountains@dbl@.");
+} else if (%glo3_main < ^glo3_gathered) {
+    $text = append($text, "@dbl@I have reached @dre@Lletya@dbl@. I should speak to @dre@Ilfeen@dbl@ and use @dre@Bolrie's|@dre@lab@dbl@ to gather what I need to build a portable anti-illusion device.");
+} else if (%glo3_main < ^glo3_ready_to_go) {
+    $text = append($text, "@dbl@I should build and calibrate the @dre@anti-illusion device@dbl@, then meet|@dre@Golrana@dbl@ at the Lletya bank.");
+} else if (%glo3_main < ^glo3_downstairs) {
+    $text = append($text, "@dbl@The device revealed an @dre@air vent@dbl@. I should climb down it with Golrana.");
+} else if (%glo3_main < ^glo3_reunion) {
+    $text = append($text, "@dbl@I am in @dre@Arposandra@dbl@. I need to find and free @dre@Bolrie@dbl@.");
+} else {
+    $text = append($text, "@dbl@Bolrie is free. I should go to the @dre@Tree Gnome Village@dbl@.");
+}
+~quest_journal("The Prisoner of Glouphrie", $text);

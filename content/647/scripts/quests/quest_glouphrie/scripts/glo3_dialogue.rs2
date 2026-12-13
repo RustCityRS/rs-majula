@@ -1,0 +1,204 @@
+// The Prisoner of Glouphrie: the npc dialogue. Source for every line: runescape.wiki
+// Transcript:The Prisoner of Glouphrie, oldid 6991216 (2012-12-30; earliest revision, no 2011 transcript found).
+// The transcript's [He/She] is dropped; the chat faces (<p,...>) are chosen from the line's mood, no video checked.
+
+[opnpc1,glo3_golrie_tgv]
+~glo3_golrana_scene;
+
+[opnpc1,glo3_golrana_tgv]
+if (%glo3_main < ^glo3_meet_at_mountains) {
+    ~glo3_golrana_scene;
+    return;
+}
+if (%glo3_main >= ^glo3_complete) {
+    @glo3_golrana_after;
+}
+~chatnpc("<p,neutral>I'll meet you just before the Galarpos Mountains. They're the mountain range to the west of here.");
+
+[proc,glo3_golrana_scene]
+%glo3_main = ^glo3_golrana_met;
+~glo3_golrana_lines;
+%glo3_main = ^glo3_meet_at_mountains;
+~send_quest_progress(^questlist_prisoner_of_glouphrie, %glo3_main, ^glo3_complete);
+
+[opnpc1,glo3_golrana_mountains]
+if (%glo3_main = ^glo3_meet_at_mountains) {
+    ~chatnpc("<p,happy>Ah, you! I hope you've done your stretches; it's going to be quite the climb. I've had a quick look around the area and I think we can squeeze between these plants. Ready to go?");
+    def_int $c = ~p_choice2("Yes, let's go.", 1, "I have a few things to do first.", 2);
+    if ($c = 1) {
+        ~chatplayer("<p,happy>Yes, let's go.");
+        ~chatnpc("<p,happy>To Lletya!");
+        %glo3_main = ^glo3_through_plants;
+    } else {
+        ~chatplayer("<p,neutral>I have a few things to do first.");
+    }
+} else if (%glo3_main >= ^glo3_reached_lletya & %glo3_main < ^glo3_gathered) {
+    ~chatnpc("<p,neutral>Ilfeen is waiting; you know the way.");
+} else if (%glo3_main = ^glo3_told_golrana | %glo3_main = ^glo3_ready_to_go) {
+    ~glo3_golrana_ready;
+} else {
+    ~chatnpc("<p,neutral>Onwards! It can't be far to the other side.");
+}
+
+[opnpc1,glo3_golrana_arpos]
+if (%glo3_main = ^glo3_told_golrana | %glo3_main = ^glo3_ready_to_go) {
+    ~glo3_golrana_ready;
+} else if (%glo3_main = ^glo3_device_calibrated) {
+    ~chatplayer("<p,happy>Finished! I've followed the instructions carefully. It should work!");
+    ~chatnpc("<p,shock>By Oaknock's saw! I feel I've misjudged you. In several lifetimes, I could never have constructed that. Anyway, we have to push on: I'll strap this onto my back and meet you at the Lletya bank. You may be a master craftsman, but I'm pretty sure I'll beat you in a footrace!");
+    %glo3_main = ^glo3_told_golrana;
+} else if (%glo3_main = ^glo3_reunion) {
+    ~glo3_reunion_scene;
+} else {
+    ~glo3_golrana_after;
+}
+
+[proc,glo3_golrana_ready]
+~chatnpc("<p,happy>Right, you ready to go? Feeling limber?");
+def_int $c = ~p_choice2("Yes, let's go.", 1, "I have a few things to do first.", 2);
+if ($c = 1) {
+    ~chatplayer("<p,happy>Yes, let's go.");
+    ~chatnpc("<p,happy>I'm right behind you.");
+    %glo3_main = ^glo3_ready_to_go;
+} else {
+    ~chatplayer("<p,neutral>I have a few things to do first.");
+}
+
+[proc,glo3_golrana_after]
+~chatnpc("<p,happy>Hey! Have you come to bring me some spirit tree seeds? I'll keep them for you.");
+~chatplayer("<p,neutral>No, I just came to see how things were.");
+~chatnpc("<p,happy>How very unlike an adventurer! It's appreciated, of course. Dad's well; he's upstairs, recovering from his ordeal in Arposandra, and he's already planning the next step of his revenge, bless him.");
+
+[opnpc1,glo3_ilfeen]
+if (%glo3_main = ^glo3_reached_lletya) {
+    ~glo3_ilfeen_lines;
+    %glo3_main = ^glo3_ilfeen_met;
+} else if (%glo3_main >= ^glo3_ilfeen_met & %glo3_main < ^glo3_reunion) {
+    ~chatnpc("<p,neutral>There you go! I'll be in the village if you need me.");
+    if (%glo3_main = ^glo3_ilfeen_met) {
+        %glo3_main = ^glo3_ilfeen_directed;
+    }
+} else if (%glo3_main >= ^glo3_complete) {
+    ~chatplayer("<p,neutral>Hello again. Are you still offering to chant seeds?");
+    ~chatnpc("<p,neutral>I am, but you'll need your own seed. After I've made you a new bow or shield once, I'll be able to chant your old bows and shields back to full charges.");
+    ~chatplayer("<p,neutral>There is something I meant to ask you about. Do you remember Oaknock? He was a gnome inventor.");
+    ~chatnpc("<p,happy>Of course! I remember him from when I was living in the eastern lands. He was just a budding engineer then. I rather liked the young gnome: he was rather loud, but he had a good soul. He was very interested in elven magic. Last time we spoke, not so long ago, he was very interested in illusion magic and how to dispel it. I gave him some advice and a few pieces of equipment to help him.");
+    ~chatplayer("<p,neutral>I think Oaknock died of old age a few hundred years ago now...");
+    ~chatnpc("<p,neutral>I keep forgetting - a hundred years is a long time for you.");
+    ~chatplayer("<p,neutral>Did you ever give him a seed?");
+    ~chatnpc("<p,happy>Of course. It grew into a saw. I hope he found it useful.");
+    ~chatplayer("<p,happy>I think he did! Thanks.");
+}
+
+// Bolrie in the prison: the quiz, in the transcript's order and with its answers.
+[opnpc1,glo3_bolrie_arpos_sitting]
+if (%glo3_main < ^glo3_spoke_bolrie) {
+    ~glo3_bolrie_intro;
+}
+if (%glo3_main = ^glo3_spoke_bolrie) {
+    ~glo3_bolrie_quiz;
+} else if (%glo3_main >= ^glo3_quiz_passed & %glo3_main < ^glo3_reunion) {
+    ~chatplayer("<p,neutral>Could you stay in this alcove for a minute while I go and get Golrana? I want to make sure the coast is clear.");
+    if (%glo3_main = ^glo3_quiz_passed) {
+        %glo3_main = ^glo3_bolrie_waiting;
+    }
+}
+
+[proc,glo3_bolrie_intro]
+~chatnpc("<p,angry>A human, Glouck? What do you hope to achieve? The illusion's life-like, though, I must say. A little podgy around the edges, but still pretty good.");
+~chatplayer("<p,neutral>Are you Bolrie?");
+~chatnpc("<p,angry>Pffrt! You know full well that I'm Bolrie! Look, I'm not in the mood for you today. Leave me here to rot? Fine. Just leave me to rot in peace.");
+~chatplayer("<p,angry>Will you snap out of it and let me speak? I'm getting you out of here.");
+~chatnpc("<p,angry>Ha! You thought this would work, Glouck? Or were you just bored? You know me better than this; I'd rather take orders from a warped terrorbird than a human.");
+~chatplayer("<p,confused>Who's this Glouck you keep talking about? I thought Glouphrie was in charge of this place?");
+~chatnpc("<p,neutral>I'm surprised: no-one has mentioned that traitor's name in years, least of all Glouck. Okay, I'll humour you. Perhaps you are who you say you are.");
+~chatplayer("<p,neutral>I travelled with your daughter to rescue you after your grandson, Golrie, found your last letter.");
+~chatnpc("<p,shock>You say I have a grandson? How could I possibly...? And little Golrana, my princess... No, snap out of it Bolrie! My daughter would never trust a human to save me! What have you done with her?");
+def_int $c = ~p_choice3("I fell down the shaft and we got separated. We should go and find her.", 1, "We decided to split up, so that we would find you quicker.", 2, "She is waiting for us somewhere safe. I'll take you there.", 3);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>I fell down the shaft and we got separated. I landed in what looked like a mine, while she came out on this level, the prison level, I think. We should go and find her.");
+    ~chatnpc("<p,angry>What? You clumsy oaf! You left my little Golrana alone?");
+    ~chatplayer("<p,angry>Hey, I'm not clumsy! She pushed me down accidentally - I think. And she can certainly handle herself. If you are so worried about your daughter, we should go and look for her as soon as possible.");
+} else if ($c = 2) {
+    ~chatplayer("<p,neutral>We decided to split up, so that we would find you quicker.");
+} else {
+    ~chatplayer("<p,neutral>She is waiting for us somewhere safe. I'll take you there.");
+}
+~chatnpc("<p,angry>Woah! Wait a minute! How do I know you're not one of Glouck's tricks?");
+~chatplayer("<p,neutral>For one, I don't know who Glouck is...");
+~chatnpc("<p,neutral>*sigh* Glouck's the leader of this place. He looks a lot like Glouphrie the Untrusted did, back in the dark days, but Glouck's forbidden everyone from so much as uttering Glouphrie's name. It's so extreme that most have never even heard of it.");
+~chatplayer("<p,neutral>You know, you could always ask me questions that Glouck couldn't answer. If he's spent his life in Arposandra, there must be plenty he doesn't know.");
+~chatnpc("<p,neutral>Questions, huh? I think I can do that.");
+%glo3_main = ^glo3_spoke_bolrie;
+
+// "I don't remember" is allowed; the transcript does not say what happens after it, so it asks again.
+[proc,glo3_bolrie_quiz]
+def_int $a = 0;
+while ($a ! 1) {
+    ~chatnpc("<p,neutral>What's the name of the elf mentioned in the letter that brought you here?");
+    $a = ~p_choice5("Teclyn.", 0, "Ilfeen.", 1, "Arianwyn.", 0, "Oronwen.", 0, "I don't remember.", 0);
+    if ($a = 1) {
+        ~chatplayer("<p,neutral>Ilfeen.");
+    } else {
+        ~chatnpc("<p,neutral>That is not right. Think again.");
+    }
+}
+$a = 0;
+while ($a ! 1) {
+    ~chatnpc("<p,neutral>Who was the letter addressed to?");
+    $a = ~p_choice5("Golrie.", 0, "Golrana.", 0, "Gena.", 1, "Bolren.", 0, "I don't remember.", 0);
+    if ($a = 1) {
+        ~chatplayer("<p,neutral>Gena.");
+    } else {
+        ~chatnpc("<p,neutral>That is not right. Think again.");
+    }
+}
+~chatnpc("<p,neutral>How did you find Arposandra?");
+~chatplayer("<p,neutral>We followed the instructions in your lab, made a portable anti-illusion device and scouted the west of the mountains. There, we found an aeration vent that wasn't there before. We tied up a rope and came down.");
+$a = 0;
+while ($a ! 1) {
+    ~chatnpc("<p,neutral>If, as you say, you made an anti-illusion device, how many different types of coloured crystal coins can be made with the singing bowl?");
+    $a = ~p_choice5("28.", 0, "35.", 0, "42.", 1, "64.", 0, "I don't remember.", 0);
+    if ($a = 1) {
+        ~chatplayer("<p,neutral>42.");
+    } else {
+        ~chatnpc("<p,neutral>That is not right. Think again.");
+    }
+}
+$a = 0;
+while ($a ! 1) {
+    ~chatnpc("<p,neutral>In my lab, there's a picture on the wall. What is it of?");
+    $a = ~p_choice5("The Grand Tree.", 1, "Mountains.", 0, "Gena.", 0, "The sea.", 0, "I don't remember.", 0);
+    if ($a = 1) {
+        ~chatplayer("<p,neutral>The Grand Tree.");
+    } else {
+        ~chatnpc("<p,neutral>That is not right. Think again.");
+    }
+}
+~chatnpc("<p,happy>Not one answer wrong! I'm sorry for being so rude, human. Let's go and find my daughter.");
+%glo3_main = ^glo3_quiz_passed;
+
+// The reunion at the Tree Gnome Village and the quest's completion.
+[proc,glo3_reunion_scene]
+~glo3_reunion_lines;
+queue(glo3_quest_complete, 0, 0);
+
+[queue,glo3_quest_complete]
+session_log(^log_adventure, "Quest complete: The Prisoner of Glouphrie");
+%glo3_main = ^glo3_complete;
+// Rewards: the 2011 wiki (oldid 557397): 1 quest point, 60,000 Thieving, 60,000 Agility, 50,000 Construction,
+// 45,000 Runecrafting experience. xp is in tenths.
+stat_advance(thieving, 600000);
+stat_advance(agility, 600000);
+stat_advance(construction, 500000);
+stat_advance(runecraft, 450000);
+// The scroll's sentence and reward lines are not sourced to a 2011 capture.
+~send_quest_complete2(^questlist_prisoner_of_glouphrie, glo3_research_notes, 250, ^glo3_questpoints, "You have completed The Prisoner of Glouphrie!", "1 Quest Point|60,000 Thieving XP|60,000 Agility XP|50,000 Construction XP|45,000 Runecrafting XP");
+
+[opnpc1,glo3_bolrie_tgv]
+if (%glo3_main = ^glo3_reunion) {
+    ~glo3_reunion_scene;
+} else {
+    ~chatnpc("<p,neutral>Greetings. I was...rude to you in the dungeons of Arposandra, and never gave you the thanks you deserved. What can I say - they were an old man's prejudices. Thank you. A warning, though: this isn't over. I'm going to find another way into Arposandra to have my revenge, if my legs will carry me. Blast it, I'll learn to glide there if I have to! When that day comes, I may ask for your help.");
+    ~chatplayer("<p,happy>I'll help, you can count on that. You're not the only one who wants to get to the bottom of this.");
+}

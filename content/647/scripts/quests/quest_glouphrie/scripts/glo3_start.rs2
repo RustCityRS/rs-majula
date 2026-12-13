@@ -1,0 +1,82 @@
+// The Prisoner of Glouphrie: the start. Dialogue from runescape.wiki Transcript:The Prisoner of Glouphrie,
+// oldid 6991216 (2012-12-30, the earliest revision; no 2011 transcript was found). The player's
+// gender word the transcript writes as [He/She] is dropped. Golrie is the Waterfall Quest's Golrie, in the
+// Gnome Village Dungeon jail (2011 wiki, "Start: Beneath the Tree Gnome Village, speak to Golrie").
+
+// 1 if the player may start: the stat levels the 2011 wiki lists (64 Agility, 62 Construction, 61 Runecrafting,
+// 64 Thieving) and the requirement quests this server has built (Waterfall Quest, The Grand Tree).
+// The Path of Glouphrie, The Eyes of Glouphrie, Roving Elves and Regicide are not built, so are not checked.
+[proc,glo3_can_start](int)
+if (stat_base(agility) < 64 | stat_base(construction) < 62 | stat_base(runecraft) < 61 | stat_base(thieving) < 64) {
+    return(0);
+}
+if (%waterfall_quest < ^waterfall_complete | %grandtree < ^grandtree_complete) {
+    return(0);
+}
+return(1);
+
+// Called first by golrie_waterfall_quest's talk; 1 means this quest handled the conversation.
+[proc,glo3_golrie_jail](int)
+if (%glo3_main = ^glo3_not_started) {
+    if (~glo3_can_start = 0) {
+        return(0);
+    }
+    return(~glo3_start_letter);
+}
+if (%glo3_main >= ^glo3_complete) {
+    ~chatnpc("<p,happy>Hello, you. Did you come to tell me about Gramps?");
+    def_int $c = ~p_choice2("Talk about Prisoner of Glouphrie", 1, "Actually, I came for Glarial's pebble.", 2);
+    if ($c = 2) {
+        ~chatplayer("<p,neutral>Actually, I came for Glarial's pebble.");
+        return(0);
+    }
+    ~chatnpc("<p,happy>I can't thank you enough for getting Gramps out of that pickle! You can't imagine the trouble you would have been in if anything had happened to him. Can't believe you left that letter in a book.");
+    ~chatplayer("<p,neutral>It's okay, Golrie. It all worked out in the end. Although, I'm fairly certain your granddad hasn't given up with his plans to bring down Glouphrie and Arposandra. Keep an eye on him and make sure he doesn't go and do anything silly, will you?");
+    ~chatnpc("<p,neutral>Mum will help with that, don't you worry. I'll keep doing what I do. You know, cataloguing and stuff.");
+    ~chatplayer("<p,neutral>I heard your mum's staying around the village now, to train as a tree whisperer. Your mum is full of surprises.");
+    ~chatnpc("<p,happy>Yeah? Well, your mum... Naah, just kidding! Anyway! Thanks again! I'll see you around!");
+    ~chatplayer("<p,happy>Bye!");
+    return(1);
+}
+return(0);
+
+[proc,glo3_start_letter](int)
+~chatplayer("<p,happy>Hey Golrie! How are you doing?");
+~chatnpc("<p,happy>Hey, there! Nice of you to come down for a natter. Actually, I wanted to talk to you. Remember how I said I was going to sort all this junk out? Well, I started on it, and, while I was taking a break with a book, I realised that my bookmark was a letter from Gramps. It might be the last one he sent, and, well, have a look: I don't know what to do.");
+def_int $c = ~p_choice2("Actually, I came here for Glarial's pebble.", 1, "Look at the letter.", 2);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>Actually, I came here for Glarial's pebble.");
+    return(0);
+}
+mes("Golrie shows you the letter.");
+~mesbox("Dear Gena,|If you are reading this, then it has been two months since I left Lletya in my search for Arposandra, and I have failed to restore our honour by defeating Glouphrie. I have not returned, and the elves have acted on my instructions to deliver this to you. It may not be the end just yet, as an old fool like me can admit defeat when help is needed.");
+~mesbox("Gena, if you still love me, after all these years, could you employ a brave gnome to come for me?|They will need to visit my cave in Lletya. I got there through the Galarpos Mountains, west of the Priw Gnomo Andralo. It was a long time ago, but the path I cleared may remain. When they arrive in Lletya, they should show this letter to the elf Ilfeen. She will know what to do.|Love always, Bolrie");
+~chatnpc("<p,neutral>So, you're going to help, right?");
+~chatplayer("<p,happy>Sure, I'll help you out. First, I have a few questions.");
+~chatnpc("<p,happy>Fire away!");
+def_int $q = ~p_choice4("Can you show me the letter again?", 1, "Who's Gena?", 2, "How long have you had the letter?", 3, "What should we do next?", 4);
+while ($q ! 0) {
+    if ($q = 1) {
+        ~mesbox("Dear Gena,|If you are reading this, then it has been two months since I left Lletya in my search for Arposandra, and I have failed to restore our honour by defeating Glouphrie. I have not returned, and the elves have acted on my instructions to deliver this to you. It may not be the end just yet, as an old fool like me can admit defeat when help is needed.");
+        ~mesbox("Gena, if you still love me, after all these years, could you employ a brave gnome to come for me?|They will need to visit my cave in Lletya. I got there through the Galarpos Mountains, west of the Priw Gnomo Andralo. It was a long time ago, but the path I cleared may remain. When they arrive in Lletya, they should show this letter to the elf Ilfeen. She will know what to do.|Love always, Bolrie");
+    } else if ($q = 2) {
+        ~chatplayer("<p,neutral>Who's Gena?");
+        ~chatnpc("<p,neutral>That's grandma. She died like seven years ago. She smelt of worm crunchies and confused me with Gramps a lot.");
+    } else if ($q = 3) {
+        ~chatplayer("<p,neutral>How long have you had the letter?");
+        ~chatnpc("<p,angry>I don't know! It would've been years, but I don't know how long. There have been so many of them. I'm not the family's secretary! Why should it be my fault if Gramps is in trouble?");
+        ~chatplayer("<p,shock>Woah, nobody said it was your fault. Don't worry, we'll get to the bottom of it.");
+    } else if ($q = 4) {
+        ~chatplayer("<p,neutral>What should we do next?");
+        ~chatnpc("<p,happy>We're going to need an adventurer, someone who will recklessly bound into Arposandra, vanquish an army of gnomes, throw Gramps over their shoulder and be back home in time for cocktails. We're going to need... my mum.");
+        ~chatplayer("<p,confused>Your mum?");
+        %glo3_main = ^glo3_letter_read;
+        ~send_quest_progress(^questlist_prisoner_of_glouphrie, %glo3_main, ^glo3_complete);
+        return(1);
+    }
+    $q = ~p_choice4("Can you show me the letter again?", 1, "Who's Gena?", 2, "How long have you had the letter?", 3, "That'll be all, thanks.", 5);
+    if ($q = 5) {
+        return(1);
+    }
+}
+return(1);
