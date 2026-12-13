@@ -8,7 +8,16 @@ if((npc_findcat(coord, desert_mine_mercenary, 5, 0) = true | npc_findcat(coord, 
     @mining_camp_caught;
 }
 
-[opnpc1,mining_slave_male]
+[opnpc1,mining_slave_male] @mining_slave_talk;
+// 2011 (cache 786): the clothes-trade slave is the multinpc tourtrap_qip_mineslave_clothes_multi (mining_slave_male
+// at 0, escaped_slave at 1 of tourtrap_qip_mineslave); the engine runs the spawned type's triggers.
+[opnpc1,tourtrap_qip_mineslave_clothes_multi]
+if(%tourtrap_qip_mineslave = 0) {
+    @mining_slave_talk;
+}
+@escaped_slave_talk;
+
+[label,mining_slave_talk]
 if(inzone(0_51_147_0_0, 0_51_147_63_63, coord) = true) {
     @standard_camp_slave;
 }
@@ -221,7 +230,9 @@ npc_changetype_keepall(escaped_slave, 200); // 200t in osrs
 ~chatplayer("<p,neutral>Well I suppose I'd better be getting on my way now...");
 ~chatnpc("<p,idle>@dbl@-- The slave nods in agreement and goes back to@dbl@work.");
 
-[opnpc1,escaped_slave]
+[opnpc1,escaped_slave] @escaped_slave_talk;
+
+[label,escaped_slave_talk]
 if(%desertrescue >= ^desertrescue_traded_clothes) {
     // this only checks worn
     if(inv_total(worn, slave_shirt) = 0 | inv_total(worn, slave_robe) = 0 | inv_total(worn, slave_boots) = 0) {

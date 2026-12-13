@@ -1,4 +1,10 @@
-[opnpc1,ana]
+// 2011 (cache 786): Ana is spawned as multinpcs (tourtrap_qip_ana_multi, tourtrap_qip_ana_shanty_multi); the engine
+// runs the spawned type's triggers.
+[opnpc1,ana] @ana_talk;
+[opnpc1,tourtrap_qip_ana_multi] @ana_talk;
+[opnpc1,tourtrap_qip_ana_shanty_multi] @ana_talk;
+
+[label,ana_talk]
 if(%desertrescue = ^desertrescue_saved_ana & inzone(0_51_48_36_37, 0_51_48_50_50, coord) = true) {
     ~chatnpc("<p,happy>Great! Thanks for getting me out of that mine! And that barrel wasn't too bad anyway! Pop by again sometime, I'm sure we'll have a barrel of laughs!");
     if(inv_total(inv, thgoodminekey) = 0) {
@@ -53,7 +59,11 @@ switch_int(~p_choice2("No, I'm new here!", 1, "What's your name.", 2)) {
         @multi2("What kind of surprise did you get?", ana_surprise, "Do you want to go back to Al-Kharid?", ana_alkharid);
 }
 
-[opnpcu,ana]
+[opnpcu,ana] @ana_useitem;
+[opnpcu,tourtrap_qip_ana_multi] @ana_useitem;
+[opnpcu,tourtrap_qip_ana_shanty_multi] @ana_useitem;
+
+[label,ana_useitem]
 if(last_useitem = thminebarrel_empty) {
     if(%desertrescue >= ^desertrescue_saved_ana) {
         mes("You have already completed this quest.");

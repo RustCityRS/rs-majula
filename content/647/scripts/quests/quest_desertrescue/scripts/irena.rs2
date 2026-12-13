@@ -1,4 +1,10 @@
-[opnpc1,irena]
+// 2011 (cache 786): Irena is spawned as the multinpcs tourtrap_qip_irena_multi_sad / _happy, and the engine runs
+// the spawned type's triggers, so each gets the dialogue too.
+[opnpc1,irena] @irena_talk;
+[opnpc1,tourtrap_qip_irena_multi_sad] @irena_talk;
+[opnpc1,tourtrap_qip_irena_multi_happy] @irena_talk;
+
+[label,irena_talk]
 if(%desertrescue = ^desertrescue_not_started) {
         ~mesbox("Irena seems to be very upset and cries as you approach her.");
         ~chatnpc("<p,sad>Boo hoo! Oh dear, my only daughter....");
