@@ -1,0 +1,14 @@
+// In Pyre Need's journal, View on quest list row 146.
+// No source found: every wording here is ours, built from the transcript's facts.
+[label,questlist_in_pyre_need]
+def_string $text;
+if (%phoenix_quest_var = ^pyre_not_started) {
+    $text = "@dbl@I can start this quest by speaking to the @red@Priest of Guthix @dbl@at a cave south-west of the @red@Piscatoris Fishing Colony@dbl@.||@dbl@I need @red@55 Firemaking@dbl@, @red@52 Crafting @dbl@and @red@53 Fletching@dbl@, none of them boosted.";
+} else if (%phoenix_quest_var = ^pyre_started) {
+    $text = "@str@I have promised the @red@Priest of Guthix @str@that I will complete the @red@phoenix's @str@rebirth ritual.||@dbl@I need to enter the cave, collect @red@twigs @dbl@from the five trees, fletch them, weave a @red@basket @dbl@and light the @red@pyre@dbl@.";
+} else if (%phoenix_quest_var = ^pyre_ritual_done) {
+    $text = "@str@I have completed the phoenix's ritual.||@dbl@I should tell the @red@Priest of Guthix @dbl@that the phoenix is saved.";
+} else {
+    $text = "@str@I helped the phoenix to be reborn and told the Priest of Guthix.||@red@QUEST COMPLETE!";
+}
+~quest_journal("In Pyre Need", $text);

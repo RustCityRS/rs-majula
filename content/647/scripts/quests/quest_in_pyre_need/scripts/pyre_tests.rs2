@@ -1,0 +1,88 @@
+#testscript
+
+// The whole lair in one run: in at the cave mouth, five caves (a twig each, the exit gated on it), the pyre built,
+// lit, the phoenix reborn, and the way out. Fletching and the use-on-pyre ops are the procs' own (a use-item op
+// has no test_op), called as the ops call them.
+[label,test_pyre_lair_full_path]
+setup_player("pyre_t");
+%phoenix_quest_var = ^pyre_started;
+inv_add(inv, secateurs, 1);
+inv_add(inv, knife, 1);
+inv_add(inv, tinderbox, 1);
+p_telejump(0_35_56_52_43);
+test_op(oploc1, cave_entrance_41900, 0_35_56_53_43);
+test_tick(2);
+def_int $sum = 0;
+def_int $squares = 0;
+def_int $slot = 0;
+while ($slot < 5) {
+    assert_eq(~pyre_slot, $slot);
+    def_int $piece = ~pyre_piece($slot);
+    $sum = calc($sum + $piece);
+    $squares = calc($squares + $piece * $piece);
+    // The exit refuses without this cave's twig.
+    test_op(oploc1, phoenix_cave_exit, ~pyre_loc_coord($slot, 1, phoenix_cave_exit));
+    test_tick(2);
+    assert_eq(~pyre_slot, $slot);
+    test_op(oploc1, ~pyre_tree_loc($slot), ~pyre_slotcoord($slot, 0, $piece, ~pyre_piece_xz($piece, 3)));
+    test_tick(2);
+    assert_eq(inv_total(inv, ~pyre_twig($slot)), 1);
+    ~pyre_fletch_test($slot);
+    assert_eq(inv_total(inv, ~pyre_fletched($slot)), 1);
+    test_op(oploc1, phoenix_cave_exit, ~pyre_loc_coord($slot, 1, phoenix_cave_exit));
+    test_tick(2);
+    $slot = calc($slot + 1);
+}
+// A permutation of 0-4: sum 10, squares 30.
+assert_eq($sum, 10);
+assert_eq($squares, 30);
+assert_eq(~pyre_slot, 5);
+assert_true(npc_find(coord, phoenix_questphoenix, 30, 0));
+// All five fletched twigs are carried; the pyre takes them one by one.
+// Varbit writes need protected access, which a queued script has.
+queue(pyre_test_pyre, 0, 0)
+test_tick(12)
+assert_eq(%phoenix_pyre_multivar, 4);
+assert_true(npc_find(coord, phoenix_questphoenix_reborn, 30, 0));
+assert_false(npc_find(coord, phoenix_questphoenix, 30, 0));
+// And out.
+test_op(oploc2, phoenix_cave_escape, ~pyre_loc_coord(5, 2, phoenix_cave_escape));
+test_tick(2);
+assert_false(region_findbycoord(coord));
+assert_eq(coordx(coord), coordx(^pyre_outside));
+
+// Nothing is let in before the priest has been spoken to.
+[label,test_pyre_lair_shut_before_the_quest]
+setup_player("pyre_t2");
+p_telejump(0_35_56_52_43);
+test_op(oploc1, cave_entrance_41900, 0_35_56_53_43);
+test_tick(2);
+assert_false(region_findbycoord(coord));
+
+[proc,pyre_fletch_test](int $slot)
+inv_del(inv, ~pyre_twig($slot), 1);
+inv_add(inv, ~pyre_fletched($slot), 1);
+
+// Where a loc of this type stands in the slot's piece: searched from the piece's own point (which 1 or 2).
+[proc,pyre_loc_coord](int $slot, int $which, loc $type)(coord)
+def_int $piece = ~pyre_piece($slot);
+def_coord $at = ~pyre_slotcoord($slot, 0, $piece, ~pyre_piece_xz($piece, $which));
+def_coord $found = $at;
+loc_findallzone($at);
+while (.loc_findnext = true) {
+    if (.loc_type = $type) {
+        $found = .loc_coord;
+    }
+}
+return($found);
+
+[queue,pyre_test_pyre]
+~pyre_place_twig(0, phoenix_twigsfletched_cinnamon);
+~pyre_place_twig(1, phoenix_twigsfletched_sassafras);
+~pyre_place_twig(2, phoenix_twigsfletched_ailanthus);
+~pyre_place_twig(3, phoenix_twigsfletched_cedar);
+assert_eq(%phoenix_pyre_multivar, 1);
+~pyre_place_twig(4, phoenix_twigsfletched_mastic);
+assert_eq(%phoenix_floors_complete, 5);
+assert_eq(%phoenix_pyre_multivar, 2);
+~pyre_light;

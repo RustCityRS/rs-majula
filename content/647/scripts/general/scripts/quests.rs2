@@ -297,6 +297,8 @@ if (%wolf_quest = ^wolf_complete) {
 }
 if (%lumbcat_quest = ^bloodpact_complete) {
     $questpoints = add($questpoints, ^bloodpact_questpoints);
+if (%phoenix_quest_var = ^pyre_complete) {
+    $questpoints = add($questpoints, ^pyre_questpoints);
 }
 return ($questpoints);
 
