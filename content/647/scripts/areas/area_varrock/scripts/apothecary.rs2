@@ -1,9 +1,14 @@
 [opnpc1,apothecary]
 if(%twocats_quest >= ^twocats_ill & %twocats_quest <= ^twocats_hat) {
     @twocats_apothecary;
+} else if(%rjquest = ^romeojuliet_spoken_father) {
+    @apothecary_lawrence_sent;
+} else if(%rjquest = ^romeojuliet_spoken_apothecary) {
+    @apothecary_make_cadava;
+} else {
+    // referncing https://www.youtube.com/watch?v=-tUhc9naLbo for start and str potion option
+    @apothecary_standard;
 }
-// referncing https://www.youtube.com/watch?v=-tUhc9naLbo for start and str potion option
-@apothecary_standard;
 
 [label,apothecary_standard]
 ~chatnpc("<p,neutral>I am the Apothecary.");
@@ -50,3 +55,29 @@ switch_int(~p_choice3("Can you make a strength potion?", 1, "Do you know any pot
             ~chatnpc("<p,sad>Sorry, charity is not my strong point.");
         }
 }
+
+[label,apothecary_make_cadava]
+if(inv_total(inv, cadava) > 0) {
+    @apothecary_standard;
+}
+if(inv_total(inv, cadavaberries) > 0) {
+    ~chatnpc("<p,happy>Well done. You have the berries.");
+    ~mesbox("You hand over the berries,|which the Apothecary shakes up in|a vial of strange liquid.");
+    ~chatnpc("<p,happy>Here is what you need.");
+    inv_del(inv, cadavaberries, 1);
+    inv_add(inv, cadava, 1);
+    ~mesbox("The Apothecary gives you a Cadava potion.");
+} else {
+    ~chatnpc("<p,neutral>Keep searching for the berries.|They are needed for the potion.");
+}
+
+[label,apothecary_lawrence_sent]
+~chatplayer("<p,neutral>Apothecary. Father Lawrence sent me.");
+~chatplayer("<p,neutral>I need a Cadava potion to help Romeo and Juliet.");
+~chatnpc("<p,neutral>Cadava potion. It's pretty nasty. And hard to make.");
+~chatnpc("<p,neutral>Wing of rat, tail of frog.|Ear of snake and horn of dog.");
+// https://web.archive.org/web/*/http://runeweb.net/images/site/guides/rs2/quests/romeojuliet/6.jpg
+~chatnpc("<p,neutral>I have all of that, but I need some Cadava berries.");
+~chatnpc("<p,neutral>You will have to find them while I get the rest ready.");
+~chatnpc("<p,neutral>Bring them here when you have them.|But be careful. They are nasty.");
+%rjquest = ^romeojuliet_spoken_apothecary;

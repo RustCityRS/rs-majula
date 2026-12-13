@@ -3,8 +3,7 @@
 // The nose has eight seqs in the cache (bob_locator_nose_north ... northwest), so eight directions are used; the 10-tile "very close" distance is unsourced.
 [opheld3,twocats_amuletofcatspeak]
 if (%twocats_quest < ^twocats_enchanted | %twocats_quest >= ^twocats_complete) {
-    // Unsourced: the amulet before and after the quest.
-    mes("Nothing interesting happens.");
+    // The amulet before and after the quest is not built (no source).
     return;
 }
 %twocats_locator_direction = 0;

@@ -4,8 +4,7 @@
 if (%twocats_quest = ^twocats_told_bob) {
     @twocats_sphinx;
 }
-// Unsourced: the Sphinx outside the quest.
-~chatnpc("<p,neutral>What is it human?");
+// The Sphinx outside the quest is not built (no source).
 
 [label,twocats_sphinx]
 def_int $option = ~p_choice2("Ask the Sphinx for help.", 1, "Talk about something else.", 2);

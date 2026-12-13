@@ -12,14 +12,11 @@ switch_int (%twocats_quest) {
         ~tc_cat("<p,neutral>Bye, for now Bob. We're going to speak to the Sphinx.");
     case ^twocats_cured : @twocats_bob_cutscene;
     case ^twocats_cutscene_seen, ^twocats_complete : @twocats_bob_after;
-    case default :
-        // Unsourced: Bob's talk outside the quest, or while he is away.
-        ~tc_bob("<p,neutral>Meow.");
+    // Bob's talk outside the quest is not built (no source).
+    case default : return;
 }
 
-[opnpc1,twocats_niete_]
-// Unsourced: Neite's talk outside the cutscenes.
-~chatnpc("<p,neutral>Hello. Bob and I are rather busy.");
+// Neite's talk outside the cutscenes is not built (no source), so Neite has no opnpc1 script.
 
 [label,twocats_bob_found]
 ~chatplayer("<p,happy>Bob! I've found you at last!");

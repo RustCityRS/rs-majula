@@ -43,20 +43,15 @@ switch_int (%twocats_quest) {
 
 [label,twocats_unferth_start]
 if (%fluffs ! ^fluffs_complete) {
-    // Unsourced: the wiki gives Gertrude's Cat as a requirement, not Unferth's reply.
-    ~chatnpc("<p,neutral>Hello there. I'm afraid I'm rather busy right now.");
+    // Unferth's reply without Gertrude's Cat is not built (no source).
     return;
 }
 if (~tc_cat_out = false) {
-    // Unsourced: the wiki says only that a cat or kitten is needed.
-    ~chatnpc("<p,neutral>Hello there. I like cats, you know. Do you have one?");
+    // Unferth's reply without a cat out is not built (no source).
     return;
 }
 if (~tc_amulet_worn = false) {
-    // Unsourced: the wiki says only that the Catspeak amulet must be worn to complete the dialogue.
-    ~chatnpc("<p,neutral>Hello, I see you have a cat.");
-    ~tc_cat("<p,neutral>Meow.");
-    ~chatplayer("<p,confused>My cat is trying to say something, but I'm not wearing my Amulet of Catspeak.");
+    // The dialogue without the Amulet of Catspeak worn is not built (no source).
     return;
 }
 ~chatnpc("<p,neutral>Hello, I see you have a cat.");
@@ -114,10 +109,8 @@ settimer(twocats_tick, 10);
 [opnpc1,death_woman_indoors1]
 switch_int (%twocats_quest) {
     case ^twocats_started : @twocats_hild_start;
-    case ^twocats_not_started :
-        // Unsourced: Hild's idle talk outside the quest.
-        ~chatnpc("<p,neutral>Greetings Adventurer, why have you come to me in my abode?");
-        ~chatplayer("<p,neutral>Just passing through.");
+    // Hild's talk outside the quest is not built (no source).
+    case ^twocats_not_started : return;
     case default : @twocats_hild_again;
 }
 
@@ -137,14 +130,12 @@ switch_int (%twocats_quest) {
 ~chatnpc("<p,neutral>I am sorry <displayname>. I will help Unferth find Bob, he has been a friend of mine for many years.");
 ~chatplayer("<p,happy>Ah... good! He could be anywhere though!");
 if (~tc_amulet_worn = false & inv_total(inv, ics_little_amulet_of_catspeak) = 0) {
-    // Unsourced: the wiki says only that she sees the amulet.
-    ~chatnpc("<p,neutral>I do not see an Amulet of Catspeak. Bring it to me and I may be able to help.");
+    // Hild's reply without the amulet is not built (no source).
     return;
 }
 ~chatnpc("<p,neutral>I see you have an Amulet of Catspeak. If you open the amulet up, you will see contained inside is a mechanism. If this is enchanted correctly it can be used to locate a cat, in our case Bob. If you bring me five death runes then I will be able to perform the enchantment for you.");
 if (inv_total(inv, deathrune) < 5) {
-    // Unsourced: Hild's reply to a player without the runes.
-    ~chatplayer("<p,sad>I don't have the death runes with me.");
+    // Hild's reply without the runes is not built (no source).
     return;
 }
 if (inv_total(inv, ics_little_amulet_of_catspeak) = 0) {

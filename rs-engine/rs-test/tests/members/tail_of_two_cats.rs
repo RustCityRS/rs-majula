@@ -161,7 +161,6 @@ fn apothecary_gives_the_doctors_hat() {
 
 /// Unferth hands over the present, which ends the quest with 2 quest points.
 #[test]
-#[ignore = "harness: an Option::unwrap panics after the talk; cause not yet found"]
 fn unferth_present_completes_the_quest() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
