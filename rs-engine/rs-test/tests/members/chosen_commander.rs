@@ -310,7 +310,7 @@ fn zanik_returns_the_council_meets_and_she_runs() {
             "chosen_zanik_20",
             &[
                 "I was so worried",
-                "months",
+                "You've been gone for months",
                 "Yes! What happened",
                 "Let's go",
                 "What would happen",
@@ -357,8 +357,8 @@ fn zanik_in_the_cave_comes_back_and_is_banished() {
             "chosen_zanik_40",
             &[
                 "Sit down next to Zanik",
-                "Say nothing",
-                "Say nothing",
+                "(Say nothing",
+                "(Say nothing",
                 "Yes, and you did the right thing",
                 "What did you wish",
                 "Someday, we'll build that world",
