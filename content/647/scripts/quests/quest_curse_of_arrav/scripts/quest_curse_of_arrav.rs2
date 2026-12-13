@@ -1,0 +1,33 @@
+// The Curse of Arrav (2011, members; not in 289). Sources:
+//   S = ~/src/rs-majula-spec 647/quests/curse_of_arrav.toml (wiki revid 557230, 2011-05-22): the
+//       quest point and the experience.
+//   T = runescape.wiki Transcript:The Curse of Arrav, revid 37098222 (2026-07-14, NOT a 2011
+//       revision): every line of dialogue and every message.
+//   C = cache 786: quest config 117, varbit mah3_main, the locs and npcs by their debugnames.
+// Files: curse_of_arrav_ali.rs2, _arrav.rs2, _senliten.rs2, _locs.rs2, _base.rs2, _journal.rs2.
+
+[proc,coa_set_progress](int $stage)
+%mah3_main = $stage;
+~send_quest_progress(^questlist_curse_of_arrav, %mah3_main, ^curse_of_arrav_complete);
+
+// Whether the quest is under way.
+[proc,coa_in_progress]()(boolean)
+if (%mah3_main = ^coa_not_started | %mah3_main = ^curse_of_arrav_complete) {
+    return(false);
+}
+return(true);
+
+// 2011's: S for the experience and the point, T: "You hand the heart over to Ali."
+[queue,curse_of_arrav_quest_complete]
+inv_del(inv, mah3_canopic_jar_liquid_heart, inv_total(inv, mah3_canopic_jar_liquid_heart));
+~coa_set_progress(^curse_of_arrav_complete);
+stat_advance(mining, ^coa_xp_mining);
+stat_advance(thieving, ^coa_xp_thieving);
+stat_advance(ranged, ^coa_xp_ranged);
+stat_advance(agility, ^coa_xp_agility);
+stat_advance(strength, ^coa_xp_strength);
+stat_advance(animallore, ^coa_xp_summoning);
+stat_advance(slayer, ^coa_xp_slayer);
+session_log(^log_adventure, "Quest complete: The Curse of Arrav");
+// No source found: which item the scroll shows, and its zoom.
+~send_quest_complete2(^questlist_curse_of_arrav, mah3_canopic_jar_complete, 250, ^curse_of_arrav_questpoints, "You have completed The Curse of Arrav!", "30,000 Mining XP.|14,000 Thieving XP.|9,000 Ranged XP.|9,000 Agility XP.|9,000 Strength XP.|4,000 Summoning XP.|2,500 Slayer XP.");

@@ -1,0 +1,13 @@
+// Arrav in the fort (npc arrav_8169, cache 786). T lines.
+// No source found: Arrav's combat stats, so there is no fight; the talk runs the transcript's
+// lines with his hits and his 75% stop as the lines between them, and he is not removed after.
+[opnpc1,arrav_8169]
+if (%mah3_main ! ^coa_started) {
+    return;
+}
+~chatplayer("<p,neutral>Arrav, it's me, Player. Are you able to talk at the moment, or does Zemouregal have too great a hold on you?");
+~chatnpc("<p,neutral>Arrgh! I really don't wish to attack you, but my master compels me to.");
+~chatnpc("<p,neutral>I am terribly sorry, but it is not I who controls my actions.");
+~chatplayer("<p,neutral>Arrav, I want to help you. Please try to fight against Zemouregal's control!");
+~chatnpc("<p,neutral>If you go to the room to the south and look behind the...arrrgh...flame tapestry, you might be able to find something that can...arrgh...help both of us. My master calls. At last I can cease this battle! Good luck, Player.");
+~coa_set_progress(^coa_arrav_met);

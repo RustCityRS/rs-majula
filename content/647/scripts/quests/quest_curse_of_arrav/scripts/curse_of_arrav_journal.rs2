@@ -1,0 +1,23 @@
+// The journal, View on the quest list's row 156 (quest_list.rs2).
+// No source found: every line of it (the transcript has dialogue, not the journal); our wording,
+// each the shortest line the quest's own steps give.
+[label,questlist_curse_of_arrav]
+def_string $text;
+if (%mah3_main = ^coa_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Ali the Wise @dbl@in @red@Nardah@dbl@.";
+} else if (%mah3_main = ^coa_started) {
+    $text = "@dbl@I need to find the entrance to the tunnels at the top of @red@Trollweiss Mountain @dbl@and speak to @red@Arrav@dbl@.";
+} else if (%mah3_main = ^coa_arrav_met) {
+    $text = "@dbl@@red@Arrav @dbl@told me to search behind the @red@flame tapestry @dbl@in the room to the south. Then I should show what I find to @red@Ali the Wise@dbl@.";
+} else if (%mah3_main = ^coa_plans_shown) {
+    $text = "@dbl@I need to speak to @red@Senliten @dbl@about how to move @red@Arrav@dbl@'s heart.";
+} else if (%mah3_main = ^coa_jar_given) {
+    $text = "@dbl@I need to fill the @red@canopic jar @dbl@with @red@sacred oil@dbl@, three @red@dwellberries @dbl@and a @red@ring of life@dbl@, then show it to @red@Ali the Wise@dbl@.";
+} else if (%mah3_main = ^coa_plan_made) {
+    $text = "@dbl@I need @red@insulated protection@dbl@, a way of @red@remote viewing@dbl@, and a @red@rope and grappling hook@dbl@ with a @red@crossbow@dbl@. Then @red@Hartwin @dbl@in Varrock can take me to @red@Zemouregal@dbl@'s base.";
+} else if (%mah3_main = ^coa_heart_taken) {
+    $text = "@dbl@I have @red@Arrav@dbl@'s heart in the jar. I should take it to @red@Ali the Wise@dbl@.";
+} else {
+    $text = "@str@I helped Ali the Wise rescue the heart of Arrav.||@red@QUEST COMPLETE!";
+}
+~quest_journal("The Curse of Arrav", $text);

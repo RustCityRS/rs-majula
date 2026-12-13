@@ -451,7 +451,7 @@ fn ali_starts_the_quest() {
             engine,
             &mut client,
             "mah3_ali_the_wise_multi",
-            &["Yes, that sounds interesting.", "Well, I must be going."],
+            &["Accept Quest", "Well, I must be going."],
         );
         says(&t, &["Excellent. Now, one of my other contacts has been doing some exploring"]);
         assert_eq!(stage(engine, &client), STARTED);
@@ -569,8 +569,8 @@ fn the_vault_chest_and_tables() {
         let mut client = login(engine, "coa_vault", PLAN_MADE);
         seasoned(engine, &client);
         clear_backpack(engine, &client);
-        op_from(engine, &mut client, 2, "mah3_base_chest_closed", CHEST, 1, &[]);
-        let t = op_from(engine, &mut client, 1, "mah3_base_chest_open", CHEST, 1, &[]);
+        op_from(engine, &mut client, 1, "mah3_base_chest_closed", CHEST, 1, &[]);
+        let t = op_from(engine, &mut client, 2, "mah3_base_chest_open", CHEST, 1, &[]);
         says(&t, &["You find a piece of card with four letters on it."]);
         assert_eq!(held(engine, &client, "mah3_code_key"), 1);
         let t = op_from(engine, &mut client, 1, "mah3_base_table_charts1", TABLE, 1, &[]);

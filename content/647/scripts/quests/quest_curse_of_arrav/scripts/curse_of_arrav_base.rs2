@@ -1,0 +1,124 @@
+// Zemouregal's base under the Chaos Temple. T lines; locs by their cache 786 debugnames.
+// Hartwin (npc zemo_hartwin_pq_visible, Varrock).
+[opnpc1,zemo_hartwin_pq_visible]
+if (%mah3_main < ^coa_plan_made | %mah3_main = ^curse_of_arrav_complete) {
+    // No source found: what he says outside the quest.
+    return;
+}
+~chatplayer("<p,neutral>Hi, do you think you could take me back to Zemouregal's base?");
+~chatnpc("<p,neutral>Yes, I can take you there, but I'm very busy, so don't expect me to hang around!");
+~chatnpc("<p,neutral>Are you ready to go?");
+def_int $option = ~p_choice2("Yes.", 1, "No.", 2);
+if ($option = 2) {
+    return;
+}
+// No source found: the arrival tile (^coa_base_arrival) and the fade.
+p_telejump(^coa_base_arrival);
+
+// The kitchen's wall entrance to the sewers (two of them, with an exit each).
+// No source found: the boots' absence message, and which entrance leads to which exit.
+[oploc1,mah3_sewer_wall_entrance]
+~coa_sewer_enter(^coa_sewer_in1);
+[oploc1,mah3_sewer_wall_entrance2]
+~coa_sewer_enter(^coa_sewer_in2);
+
+[proc,coa_sewer_enter](coord $to)
+if (inv_total(worn, slayer_boots) < 1) {
+    mes("You need something to protect you from the electricity.");
+    return;
+}
+mes("You squeeze through the pipe. It's rather smelly.");
+p_telejump($to);
+mes("Your boots protect you from the electricity.");
+
+[oploc1,mah3_sewer_wall_exit1]
+p_telejump(^coa_sewer_out1);
+[oploc1,mah3_sewer_wall_exit2]
+p_telejump(^coa_sewer_out2);
+
+[oploc1,mah3_sewer_killerwatt_cage]
+mes("You find a label that reads 'Oddenstein Labs security systems'. Well, this explains how Zemouregal has made electricity run through his sewers.");
+
+// The pipe at the end of the sewers. T: with no remote-view familiar the player says why not.
+// No source found: where the pipe leads, the ravenous locust's line and the macaw's expression;
+// the macaw is not a familiar the zombies' patrols act on (they are not built).
+[oploc1,mah3_base_pipe_junction]
+~coa_pipe;
+[oploc1,mah3_base_pipe_junction2]
+~coa_pipe;
+
+[proc,coa_pipe]
+if (~lore_has_familiar = false | (%lore_npc_head ! lore_macaw & %lore_npc_head ! lore_locust)) {
+    ~chatplayer("<p,neutral>I need some way to remotely see if there are any patrolling zombies at the other end of this pipe. I don't want to set the alarm off.");
+    return;
+}
+if (%lore_npc_head = lore_macaw) {
+    ~mesbox("Awk! Landlubber. Be ye sending me first cos it be real dangerous up that there pipe?");
+    ~chatplayer("<p,neutral>I wouldn't worry. Nobody is going to notice a little macaw flying around a dungeon.");
+}
+mes("You wait until the patrolling zombies have moved away from the other end of the pipe...");
+mes("...And then climb through the pipe.");
+
+// The vault's chest: Open, then Search.
+// No source found: the key the chest needs, and Pick-lock.
+[oploc1,mah3_base_chest_closed]
+loc_change(mah3_base_chest_open, 100);
+
+[oploc2,mah3_base_chest_open]
+if (inv_total(inv, mah3_code_key) > 0) {
+    mes("The chest is empty.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, mah3_code_key, 1);
+~objbox(mah3_code_key, "You find a piece of card with four letters on it.", 250, 0, 0);
+
+// No source found: which table holds which (the strips on charts1, the notes on charts2), and that
+// charts3 and charts4 hold nothing.
+[oploc1,mah3_base_table_charts1]
+if (inv_total(inv, mah3_decoder_strips) > 0) {
+    mes("You already have some strips.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, mah3_decoder_strips, 1);
+~objbox(mah3_decoder_strips, "You find some strange pieces of paper with holes in.", 250, 0, 0);
+
+[oploc1,mah3_base_table_charts2]
+if (inv_total(inv, mah3_ritual_notes2) > 0) {
+    mes("You don't find anything interesting.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, mah3_ritual_notes2, 1);
+~objbox(mah3_ritual_notes2, "You find some interesting-looking notes.", 250, 0, 0);
+
+[oploc1,mah3_base_table_charts3]
+mes("You don't find anything interesting.");
+[oploc1,mah3_base_table_charts4]
+mes("You don't find anything interesting.");
+
+// The heart (cache 786: the pedestal shows mah3_base_pedestal_no_heart at 230 and 240).
+// No source found: the message without the prepared jar.
+[oploc1,mah3_base_pedestal_heart]
+if (inv_total(inv, mah3_canopic_jar_complete) < 1) {
+    mes("You need a jar prepared with the preservatives to carry the heart.");
+    return;
+}
+inv_del(inv, mah3_canopic_jar_complete, 1);
+inv_add(inv, mah3_canopic_jar_liquid_heart, 1);
+~coa_set_progress(^coa_heart_taken);
+mes("You very, very carefully put the heart in the jar.");
+~chatplayer("<p,neutral>Now to take this back to Ali the Wise, so we can think of a way to help Arrav.");
+
+[oploc2,mah3_base_pedestal_no_heart]
+mes("You have already taken the heart. There is nothing else here.");

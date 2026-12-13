@@ -1,0 +1,85 @@
+// Senliten (npc mom2_pharaohess1, cache 786). T lines.
+// No source found: where she stands (cache 786 spawns her nowhere) and that this npc is hers; and
+// the stage she is first spoken to at (here, once Ali has sent the player: plans shown).
+[opnpc1,mom2_pharaohess1]
+if (%mah3_main < ^coa_plans_shown | %mah3_main = ^coa_heart_taken | %mah3_main = ^curse_of_arrav_complete) {
+    return;
+}
+~chatnpc("<p,neutral>Greetings, traveller.");
+if (%mah3_main = ^coa_plans_shown) {
+    @coa_senliten_first;
+}
+~chatnpc("<p,neutral>Have you managed to help that poor soul with his heart condition?");
+// T: the replacement.
+// No source found: that any form of the jar counts as owning it (T says "the empty canopic jar").
+if (~coa_has_jar = false) {
+    ~chatplayer("<p,neutral>Unfortunately, I lost that jar you gave me.");
+    ~chatnpc("<p,neutral>It is fortunate for you that I have many more.");
+    if (inv_freespace(inv) < 1) {
+        // No source found: this case; the first handing's line is reused.
+        ~chatnpc("<p,neutral>I wish to give you something that will help, but you have no inventory space.");
+        return;
+    }
+    inv_add(inv, mah3_canopic_jar_empty, 1);
+    ~mesbox("The mummy hands you a canopic jar.");
+    return;
+}
+~chatplayer("<p,neutral>Not yet, but I'm working on it.");
+
+[proc,coa_has_jar]()(boolean)
+if (inv_total(inv, mah3_canopic_jar_empty) > 0 | inv_total(inv, mah3_canopic_jar_oil) > 0 | inv_total(inv, mah3_canopic_jar_oil_berries) > 0 | inv_total(inv, mah3_canopic_jar_complete) > 0 | inv_total(inv, mah3_canopic_jar_liquid_heart) > 0) {
+    return(true);
+}
+return(false);
+
+[label,coa_senliten_first]
+~chatplayer("<p,neutral>I don't suppose you could help me? During my travels, I've run into a tricky conundrum I hoped you might be able to help with.");
+~chatnpc("<p,neutral>State your questions and I will try to help where possible.");
+~chatplayer("<p,neutral>I have found a place where a great hero's heart is being kept alive outside of his body by magical means. I need to bring the heart back to the hero, but I am worried about killing him in the process.");
+~chatnpc("<p,neutral>What you say is indeed strange. Let me think upon how this can have come about... Well, one can bind parts of a body while preventing the rest from dying. This renders the person an immortal servant. If the heart continues beating, this prevents the remaining person from having the 'spirit' that would otherwise compel them to fight against it.");
+~chatplayer("<p,neutral>That sounds precisely like the situation I have discovered. The hero has been the slave of an evil necromancer for many centuries.");
+~chatnpc("<p,neutral>I have heard theories of this practice, but it is very dark magic. The heart should stay in the body; it is not removed during the usual process of mummification. I did not conceive that anyone would actually do something like this to another. You live in dark times, traveller.");
+~chatplayer("<p,neutral>Do you have any idea how I can set things right?");
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,neutral>I wish to give you something that will help, but you have no inventory space.");
+    return;
+}
+~chatnpc("<p,neutral>This is a canopic jar, used for carrying organs. You will store the heart in this, but you must supply the preservatives that will keep the heart alive. You will need to first fill it with some sacred oil, then three dwellberries and finally a ring of life.");
+inv_add(inv, mah3_canopic_jar_oil, 1);
+~objbox(mah3_canopic_jar_oil, "The mummy hands you a canopic jar of sacred oil.", 250, 0, 0);
+~chatplayer("<p,neutral>What are the dwellberries for?");
+~chatnpc("<p,neutral>My people have long considered dwellberries a fruit with a strong link to the heart. We feed them to people with more conventional heart problems, too.");
+~chatplayer("<p,neutral>Thank you very much. I just hope this works.");
+~coa_set_progress(^coa_jar_given);
+
+// T: three dwellberries on the oil jar, then a ring of life on that.
+// No source found: use with fewer berries than three, or the items used the other way about
+// (both directions run the same).
+[opheldu,mah3_canopic_jar_oil]
+~coa_jar_use(last_useitem);
+
+[opheldu,dwellberries]
+~coa_jar_use(dwellberries);
+
+[opheldu,mah3_canopic_jar_oil_berries]
+~coa_jar_use(last_useitem);
+
+[opheldu,ring_of_life]
+~coa_jar_use(ring_of_life);
+
+[proc,coa_jar_use](obj $item)
+if ($item = dwellberries & inv_total(inv, mah3_canopic_jar_oil) > 0 & inv_total(inv, dwellberries) >= 3) {
+    inv_del(inv, dwellberries, 3);
+    inv_del(inv, mah3_canopic_jar_oil, 1);
+    inv_add(inv, mah3_canopic_jar_oil_berries, 1);
+    ~objbox(mah3_canopic_jar_oil_berries, "You put some berries into the jar.", 250, 0, 0);
+    return;
+}
+if ($item = ring_of_life & inv_total(inv, mah3_canopic_jar_oil_berries) > 0) {
+    inv_del(inv, ring_of_life, 1);
+    inv_del(inv, mah3_canopic_jar_oil_berries, 1);
+    inv_add(inv, mah3_canopic_jar_complete, 1);
+    ~objbox(mah3_canopic_jar_complete, "You put a ring of life into the jar.", 250, 0, 0);
+    return;
+}
+~displaymessage(^dm_default);
