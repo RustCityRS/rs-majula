@@ -146,7 +146,17 @@ fn login(engine: &mut Engine, name: &str, stage: i32, at: (u16, u16)) -> Harness
     player.stats.levels[FIREMAKING] = 43;
     player.stats.base_levels[FIREMAKING] = 43;
     give(engine, &client, 0, "tinderbox", 1);
+    for dz in (-6i16..=8).rev() {
+        let row: String = (-6i16..=8)
+            .map(|dx| {
+                let (x, z) = (at.0.wrapping_add_signed(dx), at.1.wrapping_add_signed(dz));
+                if rsmod::is_flagged(x, z, 0, 0x100 | 0x200000) { '#' } else { '.' }
+            })
+            .collect();
+        eprintln!("grid {} {row}", at.1.wrapping_add_signed(dz));
+    }
     let (x, z) = beside(at.0, at.1);
+    eprintln!("beside {:?} -> {:?}", at, (x, z));
     engine.harness_telejump(client.pid, x, 0, z);
     settle(engine, &mut client, 3);
     client
