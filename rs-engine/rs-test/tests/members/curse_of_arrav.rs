@@ -323,6 +323,15 @@ fn about((x, z): (u16, u16), level: u8) -> Vec<(u16, u16)> {
 
 /// With Death Plateau and Troll Stronghold done and 31 Herblore, Sanfew asks for goutweed.
 
+/// The loc is on the map at its tile (a failed op then is the script's, not the map's).
+fn on_map(engine: &Engine, loc: &str, (x, z): (u16, u16), level: u8) {
+    let ty = id(engine, "loc", loc);
+    assert!(
+        engine.zones.loc_at(x, level, z, ty).is_some(),
+        "{loc} is placed at ({x}, {z}) on level {level}"
+    );
+}
+
 /// An op on a loc from each walkable tile about it in turn, until it is reached.
 fn op_from(
     engine: &mut Engine,
@@ -333,6 +342,7 @@ fn op_from(
     level: u8,
     choices: &[&str],
 ) -> Conversation {
+    on_map(engine, loc, tile, level);
     for at in about(tile, level) {
         tele(engine, client, at, level);
         settle(engine, client, 3);
@@ -481,6 +491,7 @@ fn the_vault_chest_and_tables() {
         seasoned(engine, &client);
         clear_backpack(engine, &client);
         let mut t = Conversation::default();
+        on_map(engine, "mah3_base_chest_closed", CHEST, 1);
         for at in about(CHEST, 1) {
             tele(engine, &mut client, at, 1);
             settle(engine, &mut client, 3);
