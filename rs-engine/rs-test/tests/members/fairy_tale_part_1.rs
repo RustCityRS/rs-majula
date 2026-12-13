@@ -38,13 +38,14 @@ fn loc_id(engine: &Engine, name: &str) -> TypeId {
 }
 
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
-    let v = id(engine, "varp", "fairy_farmers_quest");
+    let v = id(engine, "varp", "fairytale_multi");
     engine
         .harness_player(client.pid)
         .unwrap()
         .vars
         .get(v.g2())
         .as_int()
+        & 0x7f // varpbit fairy_farmers_quest: bits 0-6 of fairytale_multi
 }
 
 fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
@@ -93,7 +94,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     settle(engine, &mut client, 10);
-    let v = id(engine, "varp", "fairy_farmers_quest");
+    let v = id(engine, "varp", "fairytale_multi");
     engine
         .harness_player_mut(client.pid)
         .unwrap()
