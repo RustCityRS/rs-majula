@@ -41,7 +41,7 @@ if (%ratcatch_var < ^ratcatch_poison_job | last_useitem ! ratcatchers_poisonedch
     mes("Nothing interesting happens.");
     return;
 }
-if (band(%ratcatch_ratholes, $bit) > 0) {
+if (and(%ratcatch_ratholes, $bit) > 0) {
     mes("You have already poisoned this hole.");
     return;
 }
