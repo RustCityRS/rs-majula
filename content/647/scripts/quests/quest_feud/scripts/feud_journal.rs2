@@ -1,0 +1,22 @@
+// The Feud's journal. No 2011 recording or dump of the journal text is found: the lines are the
+// server's own, built from the transcript's events, and are on the PR's For-Tyler list.
+[label,questlist_the_feud]
+def_string $text;
+if (%feud_var = ^feud_not_started) {
+    $text = "@dbl@I can start this quest by speaking to Ali Morrisane in Al Kharid.||@dbl@I need level 30 Thieving to complete it.";
+} else if (%feud_var < ^feud_pick1_done) {
+    $text = "@str@I have spoken to Ali Morrisane.||@dbl@I need to find Ali Morrisane's nephew in Pollnivneach.";
+} else if (%feud_var < ^feud_jewel_job) {
+    $text = "@str@I have spoken to Ali Morrisane.||@dbl@I need to learn to pickpocket and knock out the villagers of Pollnivneach to prove my worth to the Operator.";
+} else if (%feud_var < ^feud_operator_told) {
+    $text = "@str@I have spoken to Ali Morrisane.||@dbl@I have been set jobs by the Operator, and need to find the traitor among the Menaphites.";
+} else if (%feud_var < ^feud_meet_leader) {
+    $text = "@str@I have spoken to Ali Morrisane.||@dbl@I need to poison the drink of the Bandit gang's leader.";
+} else if (%feud_var < ^feud_mayor_told) {
+    $text = "@str@I have spoken to Ali Morrisane.||@dbl@I need to deal with the gang leaders and speak to the mayor.";
+} else if (%feud_var < ^feud_complete) {
+    $text = "@str@I have spoken to Ali Morrisane.||@dbl@I need to tell Ali Morrisane what became of his nephew.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("The Feud", $text);
