@@ -110,13 +110,26 @@ fn no_script_errors(engine: &mut Engine, what: &str) {
     assert!(errors.is_empty(), "{what}: {errors:?}");
 }
 
-/// A walkable tile beside (x, z).
+/// The nearest walkable tile within four of (x, z); beacons (3x3, forceapproach south) are
+/// approached from the row south of them, so that row is tried first.
 fn beside(x: u16, z: u16) -> (u16, u16) {
-    [(0i16, -1i16), (1, 0), (-1, 0), (0, 1)]
-        .into_iter()
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
-        .unwrap_or_else(|| panic!("a walkable tile beside {x}, {z}"))
+    let free = |x: u16, z: u16| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000);
+    if let Some(t) = (0..3u16).map(|d| (x + d, z - 1)).find(|&(x, z)| free(x, z)) {
+        if (x, z) == BEACON1 || (x, z) == BEACON2 {
+            return t;
+        }
+    }
+    let mut best: Option<(u32, (u16, u16))> = None;
+    for dx in -4i16..=4 {
+        for dz in -4i16..=4 {
+            let t = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+            let d = dx.unsigned_abs() as u32 + dz.unsigned_abs() as u32;
+            if d > 0 && free(t.0, t.1) && best.is_none_or(|(bd, _)| d < bd) {
+                best = Some((d, t));
+            }
+        }
+    }
+    best.map(|(_, t)| t).unwrap_or_else(|| panic!("a walkable tile near {x}, {z}"))
 }
 
 /// Logs in with Priest in Peril done, 43 Firemaking, a tinderbox and the quest at `stage`,
