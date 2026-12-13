@@ -28,7 +28,9 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     *map.get(name).unwrap_or_else(|| panic!("no {kind} {name}"))
 }
 
+/// %contact is bits 0-7 of the varp contact_master (cache 786 varpbit "contact").
 fn set(engine: &mut Engine, client: &HarnessClient, varp: &str, value: i32) {
+    let varp = if varp == "contact" { "contact_master" } else { varp };
     let v = id(engine, "varp", varp);
     engine
         .harness_player_mut(client.pid)
@@ -38,6 +40,8 @@ fn set(engine: &mut Engine, client: &HarnessClient, varp: &str, value: i32) {
 }
 
 fn get(engine: &Engine, client: &HarnessClient, varp: &str) -> i32 {
+    let mask = if varp == "contact" { 0xFF } else { -1 };
+    let varp = if varp == "contact" { "contact_master" } else { varp };
     let v = id(engine, "varp", varp);
     engine
         .harness_player(client.pid)
@@ -45,6 +49,7 @@ fn get(engine: &Engine, client: &HarnessClient, varp: &str) -> i32 {
         .vars
         .get(v.g2())
         .as_int()
+        & mask
 }
 
 fn login(engine: &mut Engine, name: &str, contact: i32) -> HarnessClient {
