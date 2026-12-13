@@ -171,7 +171,7 @@ fn martin_starts_the_quest() {
 fn the_godfather_takes_the_secateurs_and_pays_the_reward() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "fairy_helper", 80 | (1 << 24)) // fairy_godfather_check 1: the Godfather shows;
+        let mut client = login(engine, "fairy_helper", 80 | (1 << 24)); // godfather_check 1 shows him
         give(engine, &client, 0, "fairy_queen_secateurs");
         let t = talk(engine, &mut client, "fairy_godfather_multi", &[]);
         says(&t, &["Grazie infinite!"]);
