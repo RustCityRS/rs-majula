@@ -9,9 +9,13 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_inv::{Inventory, StackMode};
 use rs_pack::cache::VarValue;
-use rs_test::names::{BACKPACK, com};
+use rs_test::names::BACKPACK;
+#[cfg(before_742)]
+use rs_test::names::com;
 use rs_test::runner;
-use rs_test::talk::{Conversation, converse, explore, settexts, talk_to};
+#[cfg(before_742)]
+use rs_test::talk::settexts;
+use rs_test::talk::{Conversation, converse, explore, talk_to};
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -481,6 +485,8 @@ fn fred_answers_every_branch_at_every_stage() {
 
 /// The wool's Destroy box: the 2011 wiki's lines (Black wool, rev 522152,
 /// 2011-03-27; Black ball of wool, rev 520452, 2011-04-20).
+// 2011's content, which 742 doesn't have yet.
+#[cfg(before_742)]
 #[test]
 fn the_black_wool_s_destroy_lines() {
     let _turn = runner::take_turn(&TURN);
@@ -518,6 +524,8 @@ fn the_black_wool_s_destroy_lines() {
 
 /// Every ram has the 2011 wiki's (Ram, rev 549001, 2011-05-20) examine and 80
 /// life points.
+// 2011's content, which 742 doesn't have yet.
+#[cfg(before_742)]
 #[test]
 fn the_rams_are_level_2_with_80_life_points() {
     let _turn = runner::take_turn(&TURN);
@@ -531,6 +539,8 @@ fn the_rams_are_level_2_with_80_life_points() {
 }
 
 /// The Thing's Talk-to (void-634's line, unconfirmed).
+// 2011's content, which 742 doesn't have yet.
+#[cfg(before_742)]
 #[test]
 fn the_thing_will_not_talk() {
     let _turn = runner::take_turn(&TURN);
@@ -557,6 +567,8 @@ fn the_thing_will_not_talk() {
 
 /// Fred's stile climbs as 289's fullstyle on the same tile: from the south
 /// onto the stile's north end and a step on, and back.
+// 2011's content, which 742 doesn't have yet.
+#[cfg(before_742)]
 #[test]
 fn fred_s_stile_climbs_both_ways() {
     let _turn = runner::take_turn(&TURN);

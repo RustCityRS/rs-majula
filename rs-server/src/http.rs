@@ -3,6 +3,8 @@ use crate::REVISION;
 use crate::device;
 use crate::socket::handshake;
 use crate::{ConnectionGuard, ServerIO, Socket};
+#[cfg(since_647)]
+use futures_util::{SinkExt, StreamExt};
 use rs_db::LoginDevice;
 #[cfg(before_647)]
 use rs_io::crc::getcrc;
@@ -16,12 +18,13 @@ use std::net::{IpAddr, SocketAddr};
 #[cfg(before_647)]
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
-#[cfg(since_647)]
 use tokio::fs;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::time::{sleep, timeout};
 use tokio_tungstenite::accept_hdr_async_with_config;
+#[cfg(since_647)]
+use tokio_tungstenite::tungstenite::Message;
 use tokio_tungstenite::tungstenite::handshake::server::{ErrorResponse, Request, Response};
 use tokio_tungstenite::tungstenite::http::StatusCode;
 use tokio_tungstenite::tungstenite::protocol::WebSocketConfig;
@@ -226,6 +229,11 @@ async fn handle_connection(
                 debug!("WebSocket handshake complete for {}", addr);
                 let mut connection = Socket::from_ws(ws, addr, server_state, guard, js5_guard);
                 connection.device = login_device(&raw);
+                // kept for handing a lobby login on this socket to the lobby (socket.rs)
+                #[cfg(since_647)]
+                if LOBBY_HTTP.get().is_some() {
+                    connection.request_head = Some(raw.clone());
+                }
                 if let Err(e) = handshake(connection).await {
                     debug!("Connection {} closed: {}", addr, e);
                 }
@@ -317,10 +325,116 @@ async fn handle_connection(
 #[cfg(since_647)]
 pub static LOBBY_HTTP: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 
-/// The revision's applet parameters: the web client reads the `param=` lines of the world's
-/// `/jav_config.ws` (its page's query can override them), and from 647 the desktop client starts
-/// from the whole file.
+/// Relays a browser's lobby login, made on this world's socket, to the lobby: a WebSocket to the
+/// lobby asking for the same address and headers (its device checks read them, and its origin
+/// check compares the browser's Origin with its Host), the key exchange the world already did
+/// with the browser done again with the lobby (`exchange`: the lobby wants it before a login; its
+/// reply, `exchanged`, is not passed on, as the browser had it from the world, unless the lobby
+/// answers anything else, which is its refusal), the bytes the world already read, then every
+/// message either way until one side closes. The client picks the lobby by address and port,
+/// and in live mode (43594/443) the browser can't tell its lobby from its world, so the lobby
+/// login reaches the world (as `/lobby` takes the office ports' one).
+#[cfg(since_647)]
+pub(crate) async fn relay_to_lobby(
+    mut browser: tokio_tungstenite::WebSocketStream<TcpStream>,
+    exchange: &[u8],
+    exchanged: &[u8],
+    first: Vec<u8>,
+    head: &str,
+    lobby: &str,
+) -> anyhow::Result<()> {
+    use tokio_tungstenite::tungstenite::client::IntoClientRequest;
+    use tokio_tungstenite::tungstenite::http::{HeaderName, HeaderValue};
+
+    let target = head
+        .lines()
+        .next()
+        .and_then(|line| line.split(' ').nth(1))
+        .unwrap_or("/");
+    let mut request = format!("ws://{lobby}{target}").into_client_request()?;
+    for line in head.lines().skip(1).take_while(|line| !line.is_empty()) {
+        let Some((name, value)) = line.split_once(':') else {
+            continue;
+        };
+        let lower = name.trim().to_ascii_lowercase();
+        if matches!(
+            lower.as_str(),
+            "connection"
+                | "upgrade"
+                | "content-length"
+                | "sec-websocket-key"
+                | "sec-websocket-version"
+                | "sec-websocket-extensions"
+        ) {
+            continue;
+        }
+        let (Ok(name), Ok(value)) = (
+            HeaderName::from_bytes(lower.as_bytes()),
+            HeaderValue::from_str(value.trim()),
+        ) else {
+            continue;
+        };
+        if lower == "host" {
+            request.headers_mut().insert(name, value);
+        } else {
+            request.headers_mut().append(name, value);
+        }
+    }
+    let upstream = TcpStream::connect(lobby).await?;
+    let (mut lobby_ws, _) =
+        tokio_tungstenite::client_async_with_config(request, upstream, Some(ws_config())).await?;
+    lobby_ws
+        .send(Message::Binary(exchange.to_vec().into()))
+        .await?;
+    loop {
+        match timeout(HANDSHAKE_TIMEOUT, lobby_ws.next()).await? {
+            Some(Ok(Message::Binary(reply))) if reply.as_ref() == exchanged => break,
+            Some(Ok(Message::Binary(refusal))) => {
+                browser.send(Message::Binary(refusal)).await?;
+                let _ = tokio_tungstenite::WebSocketStream::close(&mut browser, None).await;
+                return Ok(());
+            }
+            Some(Ok(Message::Close(_))) | None => return Ok(()),
+            Some(Err(e)) => return Err(e.into()),
+            Some(Ok(_)) => {}
+        }
+    }
+    lobby_ws.send(Message::Binary(first.into())).await?;
+    loop {
+        tokio::select! {
+            message = browser.next() => match message {
+                Some(Ok(message @ (Message::Binary(_) | Message::Text(_)))) => lobby_ws.send(message).await?,
+                Some(Ok(Message::Close(_))) | None | Some(Err(_)) => break,
+                Some(Ok(_)) => {}
+            },
+            message = lobby_ws.next() => match message {
+                Some(Ok(message @ (Message::Binary(_) | Message::Text(_)))) => browser.send(message).await?,
+                Some(Ok(Message::Close(_))) | None | Some(Err(_)) => break,
+                Some(Ok(_)) => {}
+            },
+        }
+    }
+    let _ = tokio_tungstenite::WebSocketStream::close(&mut browser, None).await;
+    let _ = tokio_tungstenite::WebSocketStream::close(&mut lobby_ws, None).await;
+    Ok(())
+}
+
+/// The revision's applet parameters: the lazarus client's own `jav_config.ws` (public/<REV>, from
+/// its dist). The web client reads its `param=` lines from the world's `/jav_config.ws`; the
+/// page's query can override them.
 const JAV_CONFIG: &str = include_str!(concat!("../../public/", env!("REV"), "/jav_config.ws"));
+
+/// The splash image the config names (`param=image=`), which the lazarus dist ships beside it in
+/// public/<REV>; the page shows it until the client draws. A bare file name only.
+fn splash_image() -> Option<&'static str> {
+    JAV_CONFIG
+        .lines()
+        .find_map(|line| line.strip_prefix("param=image="))
+        .map(str::trim)
+        .filter(|name| {
+            !name.is_empty() && *name != "." && *name != ".." && !name.contains(['/', '\\', ':'])
+        })
+}
 
 /// `worldflags` for a world, as May 2011's world pages gave it: world1, a free world, `0`; the
 /// members worlds 66 and 42 `1`; world39, members with LootShare, `9`. Members is bit 1. No world
@@ -331,16 +445,14 @@ fn world_flags(members: bool) -> u8 {
     u8::from(members)
 }
 
-/// This world's `jav_config.ws`: the revision's own, with this world's address, ids and
-/// membership in place of the ones it ships with.
-pub fn client_config(
-    world: &str,
-    id: u16,
-    nodeid: &str,
-    lobby: &str,
-    lobby_id: u16,
-    members: bool,
-) -> String {
+/// Where the client thinks it runs (`modewhere`; 742's param 11): 4, local, in debug builds, so
+/// the developer console's commands (`tk5`, ...) work for everyone; 0, live, in release builds,
+/// where they are for staff level 2 and up.
+const MODEWHERE: &str = if cfg!(debug_assertions) { "4" } else { "0" };
+
+/// This world's `jav_config.ws`: the revision's own, with what RuneScape's world pages set per
+/// world (its ids, lobby and membership) and `MODEWHERE` in place of the ones it ships with.
+pub fn client_config(id: u16, nodeid: &str, lobby: &str, lobby_id: u16, members: bool) -> String {
     let mut config = String::new();
     for line in JAV_CONFIG.lines() {
         let (prefix, value) = match line.split_once('=') {
@@ -348,10 +460,6 @@ pub fn client_config(
             _ if line.starts_with("param=free=") => {
                 ("param=free=", if members { "0" } else { "1" }.to_owned())
             }
-            Some(("codebase", _)) if world.contains(':') => {
-                ("codebase=", format!("http://[{world}]"))
-            }
-            Some(("codebase", _)) => ("codebase=", format!("http://{world}")),
             _ if line.starts_with("param=worldid=") => ("param=worldid=", id.to_string()),
             _ if line.starts_with("param=18=") => ("param=18=", id.to_string()),
             _ if line.starts_with("param=lobbyid=") => ("param=lobbyid=", lobby_id.to_string()),
@@ -360,7 +468,9 @@ pub fn client_config(
                 ("param=lobbyaddress=", lobby.to_owned())
             }
             _ if line.starts_with("param=10=") => ("param=10=", lobby.to_owned()),
-            _ if line.starts_with("param=gameaddress=") => ("param=gameaddress=", world.to_owned()),
+            _ if line.starts_with("param=modewhere=") => ("param=modewhere=", MODEWHERE.to_owned()),
+            #[cfg(rev = "742")]
+            _ if line.starts_with("param=11=") => ("param=11=", MODEWHERE.to_owned()),
             #[cfg(since_647)]
             _ if line.starts_with("param=worldflags=") => {
                 ("param=worldflags=", world_flags(members).to_string())
@@ -520,15 +630,11 @@ async fn route(
     let _ = jaggrab_only;
     #[cfg(before_647)]
     let cache = state.cache;
-    // Test hook: refusing cache downloads over HTTP makes a stock desktop
-    // client toggle its archive loader onto the JAGGRAB fallback.
+    // Test hook: refusing cache downloads over HTTP makes the client
+    // toggle its archive loader onto the JAGGRAB fallback.
     #[cfg(before_530)]
     if jaggrab_only && matches_cache(path) {
         return not_found();
-    }
-    #[cfg(rev = "647")]
-    if let Some(response) = world_host_page(path) {
-        return response;
     }
     let Some(config) = &state.jav_config else {
         return not_found();
@@ -576,18 +682,6 @@ async fn route(
                 ),
                 Body::Owned(bytes),
             ),
-            Err(_) => not_found(),
-        },
-        #[cfg(since_647)]
-        "/client.jar" => match fs::read(concat!("public/", env!("REV"), "/client.jar")).await {
-            Ok(bytes) => {
-                let len = bytes.len();
-                (
-                    "200 OK",
-                    format!("Content-Type: application/java-archive\r\nContent-Length: {len}\r\n"),
-                    Body::Owned(bytes),
-                )
-            }
             Err(_) => not_found(),
         },
         #[cfg(before_530)]
@@ -672,6 +766,29 @@ async fn route(
             }
             None => not_found(),
         },
+        p if splash_image().is_some_and(|name| p.strip_prefix('/') == Some(name)) => {
+            let name = &p[1..];
+            match fs::read(format!("public/{}/{name}", env!("REV"))).await {
+                Ok(bytes) => {
+                    let content_type = match name
+                        .rsplit_once('.')
+                        .map(|(_, ext)| ext.to_ascii_lowercase())
+                        .as_deref()
+                    {
+                        Some("png") => "image/png",
+                        Some("jpg" | "jpeg") => "image/jpeg",
+                        _ => "image/gif",
+                    };
+                    let len = bytes.len();
+                    (
+                        "200 OK",
+                        format!("Content-Type: {content_type}\r\nContent-Length: {len}\r\n"),
+                        Body::Owned(bytes),
+                    )
+                }
+                Err(_) => not_found(),
+            }
+        }
         _ => bad_request(),
     }
 }
@@ -982,52 +1099,6 @@ fn asset_version(cache: &CacheStore, path: &str) -> Option<u32> {
     Some(getcrc(data, 0, data.len()) as u32)
 }
 
-/// The pages a May 2011 world host (`world<N>.runescape.com`) served beside the game: `blank.ws`,
-/// the black page the world page, the error pages' advert frame and the client open, and the
-/// `error_game_<name>.ws` pages the client sends the browser to when it stops (its codebase is
-/// the world host, so they are relative to it). Each is in `world_pages/`, from the Wayback
-/// Machine: `blank.ws` verbatim (world1, 16 March 2011); the error pages on the 26 May 2011
-/// `error_game_crash.ws` (world100), which they all shared, each with its own heading and text
-/// from its nearest capture. Changed from the captures: no Google Analytics, and the Jagex hosts
-/// are this site's paths. 2011 links put `a=<affiliate>/`, `c=<token>/`, `k=3/` or `l=<lang>/`
-/// in front; any such prefix serves the same page. Names never captured (alreadyloaded,
-/// invalidhost, js5proxy_*) get `None`, and the old answer.
-#[cfg(rev = "647")]
-fn world_host_page(path: &str) -> Option<(&'static str, String, Body)> {
-    let mut rest = path.strip_prefix('/')?;
-    while let Some((segment, tail)) = rest.split_once('/') {
-        let bytes = segment.as_bytes();
-        if bytes.len() < 2 || !bytes[0].is_ascii_lowercase() || bytes[1] != b'=' {
-            return None;
-        }
-        rest = tail;
-    }
-    let page: &[u8] = match rest {
-        "blank.ws" => include_bytes!("../world_pages/blank.ws"),
-        "error_game_crash.ws" => include_bytes!("../world_pages/error_game_crash.ws"),
-        "error_game_js5connect.ws" => include_bytes!("../world_pages/error_game_js5connect.ws"),
-        "error_game_js5connect_full.ws" => {
-            include_bytes!("../world_pages/error_game_js5connect_full.ws")
-        }
-        "error_game_js5connect_outofdate.ws" => {
-            include_bytes!("../world_pages/error_game_js5connect_outofdate.ws")
-        }
-        "error_game_js5crc.ws" => include_bytes!("../world_pages/error_game_js5crc.ws"),
-        "error_game_js5io.ws" => include_bytes!("../world_pages/error_game_js5io.ws"),
-        "error_game_wrongjava.ws" => include_bytes!("../world_pages/error_game_wrongjava.ws"),
-        _ => return None,
-    };
-    // The headers the captures show (JAGeX/3.1): never cached.
-    Some((
-        "200 OK",
-        format!(
-            "Content-Type: text/html; charset=ISO-8859-1\r\nCache-Control: no-cache\r\nPragma: no-cache\r\nExpires: Thu, 01-Jan-1970 00:00:00 GMT\r\nContent-Length: {}\r\n",
-            page.len()
-        ),
-        Body::Owned(page.to_vec()),
-    ))
-}
-
 fn bad_request() -> (&'static str, String, Body) {
     (
         "400 Bad Request",
@@ -1044,82 +1115,15 @@ fn not_found() -> (&'static str, String, Body) {
 mod tests {
     use super::*;
 
-    #[cfg(rev = "647")]
-    #[test]
-    fn world_hosts_serve_2011_s_blank_and_error_pages() {
-        let page = |path: &str| {
-            world_host_page(path).map(|(status, headers, body)| {
-                assert_eq!(status, "200 OK", "{path}");
-                assert!(
-                    headers.contains("Content-Type: text/html; charset=ISO-8859-1\r\n"),
-                    "{path}: {headers}"
-                );
-                assert!(headers.contains("Cache-Control: no-cache\r\n"), "{path}");
-                String::from_utf8_lossy(body.as_bytes()).into_owned()
-            })
-        };
-        assert_eq!(
-            page("/blank.ws").as_deref(),
-            Some(
-                "<html><head><style>body{background-color:black;}</style></head><body></body></html>"
-            )
-        );
-        for (name, heading) in [
-            (
-                "crash",
-                "Error_game_crash - A problem has occurred while running the game.",
-            ),
-            (
-                "js5connect",
-                "Error_game_js5connect - Unable to connect to update server.",
-            ),
-            ("js5connect_outofdate", "RuneScape has been updated"),
-            ("js5connect_full", "World full"),
-            ("js5crc", "Error_game_js5crc - CRC error."),
-            ("js5io", "Error_game_js5io - I/O error."),
-            ("wrongjava", "Error_game_wrongjava - Java is out of date."),
-        ] {
-            let html = page(&format!("/error_game_{name}.ws")).unwrap_or_else(|| panic!("{name}"));
-            assert!(
-                html.contains(&format!("<div class=\"subsectionHeader\">{heading}</div>")),
-                "{name}"
-            );
-            assert!(
-                html.contains("<h1 class=\"plaque\">\nAn error occurred\n</h1>"),
-                "{name}"
-            );
-            assert!(html.contains("@import url(/css/global-39.css)"), "{name}");
-            assert!(!html.contains("google-analytics"), "{name}");
-        }
-        // 2011's prefixed forms (world1 `c=TfF73zF-H7A/`, May 2011; world2 `k=3/`).
-        assert_eq!(page("/c=TfF73zF-H7A/blank.ws"), page("/blank.ws"));
-        assert_eq!(
-            page("/k=3/error_game_crash.ws"),
-            page("/error_game_crash.ws")
-        );
-        // Never captured, or not a 2011 path: the old answer.
-        for path in [
-            "/error_game_alreadyloaded.ws",
-            "/error_game_.ws",
-            "/blank.html",
-            "/x/blank.ws",
-            "blank.ws",
-            "/rs2.cgi",
-        ] {
-            assert!(page(path).is_none(), "{path}");
-        }
-    }
-
     /// May 2011's world pages: world1 (free) `worldflags` 0, the members worlds 1; the main
-    /// site's `affid` 0 and `sitesettings_member` 0. 647's jav_config shipped Miniclip's affid 13,
-    /// member 1 and LootShare (8) on every world.
+    /// site's `affid` 0 and `sitesettings_member` 0, which the lazarus client's config carries.
     #[cfg(rev = "647")]
     #[test]
     fn each_world_s_config_has_2011_s_flags() {
         let param =
             |config: &str, name: &str| param(config, name).unwrap_or_else(|| panic!("no {name}"));
-        let world1 = client_config("world1.example", 1, "10", "world1.example", 1001, false);
-        let world2 = client_config("world2.example", 2, "11", "world1.example", 1001, true);
+        let world1 = client_config(1, "10", "world1.example", 1001, false);
+        let world2 = client_config(2, "11", "world1.example", 1001, true);
         assert_eq!(param(&world1, "worldflags"), "0", "World 1 is free");
         assert_eq!(param(&world2, "worldflags"), "1", "World 2 is members");
         for config in [&world1, &world2] {
@@ -1127,7 +1131,7 @@ mod tests {
             assert_eq!(param(config, "sitesettings_member"), "0");
         }
         assert_eq!(param(&world2, "worldid"), "2");
-        assert_eq!(param(&world2, "gameaddress"), "world2.example");
+        assert_eq!(param(&world1, "modewhere"), MODEWHERE);
     }
     use crate::device::tests::query;
     use rs_db::DeviceCheck;
@@ -1162,8 +1166,8 @@ mod tests {
     #[cfg(before_530)]
     #[test]
     fn config_carries_the_worlds_node_and_membership() {
-        let free = client_config("", 11, "11", "", 0, false);
-        let members = client_config("", 10, "10", "", 0, true);
+        let free = client_config(11, "11", "", 0, false);
+        let members = client_config(10, "10", "", 0, true);
         assert_eq!(param(&free, "nodeid").as_deref(), Some("11"));
         assert_eq!(param(&free, "free").as_deref(), Some("1"));
         assert_eq!(param(&members, "nodeid").as_deref(), Some("10"));
@@ -1175,9 +1179,9 @@ mod tests {
     #[cfg(rev = "530")]
     #[test]
     fn config_carries_the_world_id() {
-        let config = client_config("", 301, "10", "", 0, true);
+        let config = client_config(301, "10", "", 0, true);
         assert_eq!(param(&config, "worldid").as_deref(), Some("301"));
-        assert_eq!(param(&config, "modewhere").as_deref(), Some("1"));
+        assert_eq!(param(&config, "modewhere").as_deref(), Some(MODEWHERE));
         assert_eq!(param(&config, "modewhat").as_deref(), Some("0"));
     }
 

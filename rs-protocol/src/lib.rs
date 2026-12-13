@@ -1,3 +1,8 @@
+#[cfg(before_530)]
+use anyhow as _;
+#[cfg(before_530)]
+use rs_util as _;
+
 pub mod login;
 pub mod network;
 
