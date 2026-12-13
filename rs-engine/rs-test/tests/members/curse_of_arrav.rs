@@ -342,10 +342,12 @@ fn op_from(
     level: u8,
     choices: &[&str],
 ) -> Conversation {
-    on_map(engine, loc, tile, level);
-    for at in about(tile, level) {
+    for (n, at) in about(tile, level).into_iter().enumerate() {
         tele(engine, client, at, level);
         settle(engine, client, 3);
+        if n == 0 {
+            on_map(engine, loc, tile, level);
+        }
         let t = op_loc(engine, client, op, loc, tile, choices);
         let reached = !t.messages.iter().any(|m| m == "I can't reach that!");
         if reached && (!t.texts.is_empty() || !t.messages.is_empty()) {
@@ -491,10 +493,12 @@ fn the_vault_chest_and_tables() {
         seasoned(engine, &client);
         clear_backpack(engine, &client);
         let mut t = Conversation::default();
-        on_map(engine, "mah3_base_chest_closed", CHEST, 1);
-        for at in about(CHEST, 1) {
+        for (n, at) in about(CHEST, 1).into_iter().enumerate() {
             tele(engine, &mut client, at, 1);
             settle(engine, &mut client, 3);
+            if n == 0 {
+                on_map(engine, "mah3_base_chest_closed", CHEST, 1);
+            }
             op_loc(engine, &mut client, 1, "mah3_base_chest_closed", CHEST, &[]);
             settle(engine, &mut client, 8);
             t = op_loc(engine, &mut client, 2, "mah3_base_chest_open", CHEST, &[]);
