@@ -19,7 +19,7 @@ if (npc_findhero = ^false) {
 }
 obj_add(npc_coord, contact_keris, 1, ^lootdrop_duration);
 %contact = ^contact_boss_dead;
-queue(contact_osman_thanks, 0);
+queue(contact_osman_thanks, 0, 0);
 
 [queue,contact_osman_thanks]
 ~chatnpc_specific("Osman", osman, "<p,shifty><displayname>, what are you doing here!");

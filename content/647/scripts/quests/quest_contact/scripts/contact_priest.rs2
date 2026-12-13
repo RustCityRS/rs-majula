@@ -116,7 +116,7 @@ if ($option = 1) {
 ~chatnpc("<p,neutral>I don't know how you managed to get word to our citizens, but I am very grateful.");
 ~chatplayer("<p,neutral>No problem; I had some outside help.");
 ~chatnpc("<p,neutral>If you rub this lamp, it will increase your combat stats. Be aware that it only has two wishes, rather than the traditional three.");
-queue(contact_complete, 0);
+queue(contact_complete, 0, 0);
 
 [label,contact_priest_after]
 ~chatplayer("<p,neutral>Greetings, cleric. Hello, cleric. Might I impose upon your time?");
