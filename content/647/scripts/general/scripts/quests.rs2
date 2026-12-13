@@ -307,6 +307,9 @@ if (%phoenix_quest_var = ^pyre_complete) {
 if (%ics_little_var = ^ics_complete) {
     $questpoints = add($questpoints, ^ics_questpoints);
 }
+if (%varplayerbit_6307 = ^furnseek_complete) {
+    $questpoints = add($questpoints, ^furnseek_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

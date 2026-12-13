@@ -1,0 +1,16 @@
+// Fur 'n' Seek's stages: varbit 6307 (varplayerbit_6307, bits 3-6 of varp 714, rag_quest). Quest
+// config 33 (masterquestvarpbit=varplayerbit_6307,1,5) starts the quest at 1 and completes it at 5.
+// Source for the two ends: cache 647 quest config. Nothing is known of 2 to 4, so the quest uses
+// only 0, 1 and 5.
+^furnseek_not_started = 0
+^furnseek_started = 1
+// Reward: 2 quest points (2011 wiki, Fur 'n' Seek, oldid 533607).
+^furnseek_questpoints = 2
+// The rack and fire pit's state (varbit rag2_ribrack, 0-25): 0 empty, 1 logs on the pit, then for
+// fur k (0 to 7) the three states 2+3k (stretched), 3+3k (burning), 4+3k (tanned).
+^furnseek_rack_empty = 0
+^furnseek_rack_logs = 1
+// Ticks a skin burns for. No source found: the 2011 wiki says about 12 seconds; 20 ticks.
+^furnseek_burn_ticks = 20
+// Slayer level to start (2011 wiki, Fur 'n' Seek).
+^furnseek_slayer = 25
