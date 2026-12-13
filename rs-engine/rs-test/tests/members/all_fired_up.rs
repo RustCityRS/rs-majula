@@ -112,8 +112,8 @@ fn no_script_errors(engine: &mut Engine, what: &str) {
 
 /// The nearest walkable tile within four of (x, z); beacons (3x3, forceapproach south) are
 /// approached from the row north of them (forceapproach south bars the south side), so that row is tried first.
-fn beside(x: u16, z: u16) -> (u16, u16) {
-    let free = |x: u16, z: u16| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000);
+fn beside(x: u16, y: u8, z: u16) -> (u16, u16) {
+    let free = |x: u16, z: u16| !rsmod::is_flagged(x, z, y, 0x100 | 0x200000);
     if let Some(t) = (0..3u16).map(|d| (x + d, z + 3)).find(|&(x, z)| free(x, z)) {
         if (x, z) == BEACON1 || (x, z) == BEACON2 {
             return t;
@@ -146,7 +146,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32, at: (u16, u16)) -> Harness
     player.stats.levels[FIREMAKING] = 43;
     player.stats.base_levels[FIREMAKING] = 43;
     give(engine, &client, 0, "tinderbox", 1);
-    let (x, z) = beside(at.0, at.1);
+    let (x, z) = beside(at.0, 0, at.1);
     engine.harness_telejump(client.pid, x, 0, z);
     settle(engine, &mut client, 3);
     client
@@ -173,19 +173,10 @@ fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
 fn talk(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&str]) -> Conversation {
     let nid = npc(engine, client, who);
     let c = engine.npc_list.npcs.iter().flatten().find(|n| n.npc.uid.nid() == nid).unwrap().npc.pathing.coord;
-    let (x, z) = beside(c.x(), c.z());
-    engine.harness_telejump(client.pid, x, 0, z);
+    let (x, z) = beside(c.x(), c.y(), c.z());
+    engine.harness_telejump(client.pid, x, c.y(), z);
     settle(engine, client, 3);
-    for dz in (-4i16..=4).rev() {
-        let row: String = (-6i16..=6)
-            .map(|dx| {
-                let (gx, gz) = (c.x().wrapping_add_signed(dx), c.z().wrapping_add_signed(dz));
-                if dx == 0 && dz == 0 { 'N' } else if rsmod::is_flagged(gx, gz, 0, 0x200000) { 'F' } else if rsmod::is_flagged(gx, gz, 0, 0x100) { 'L' } else if rsmod::is_flagged(gx, gz, 0, 0xFF) { 'w' } else { '.' }
-            })
-            .collect();
-        eprintln!("ngrid {row}");
-    }
-    eprintln!("talk {who}: npc at {},{} player to {x},{z}", c.x(), c.z());
+    eprintln!("talk {who}: npc at {},{} level {} player to {x},{z}", c.x(), c.z(), c.y());
     talk_to(client, nid);
     for _ in 0..2 {
         engine.cycle();
