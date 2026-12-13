@@ -1,0 +1,18 @@
+// Test helper for the Prisoner of Glouphrie play-through: puts one of the quest's npcs next to the player,
+// since their spawn tiles (the Tree Gnome Village, Lletya, Arposandra) are not sourced yet.
+// Run ::glo3_spawn <0 Golrana, 1 Golrie, 2 Ilfeen, 3 Bolrie in the cell, 4 Bolrie at the village, 5 Golrana at the mountains>.
+[debugproc,glo3_spawn](int $which)
+def_coord $at = movecoord(coord, 1, 0, 0);
+if ($which = 0) {
+    npc_add($at, glo3_golrana_tgv, 500);
+} else if ($which = 1) {
+    npc_add($at, glo3_golrie_tgv, 500);
+} else if ($which = 2) {
+    npc_add($at, glo3_ilfeen, 500);
+} else if ($which = 3) {
+    npc_add($at, glo3_bolrie_arpos_sitting, 500);
+} else if ($which = 4) {
+    npc_add($at, glo3_bolrie_tgv, 500);
+} else {
+    npc_add($at, glo3_golrana_mountains, 500);
+}
