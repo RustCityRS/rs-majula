@@ -58,7 +58,7 @@ fn no_errors(engine: &mut Engine) {
     assert!(errors.is_empty(), "no script errors: {errors:?}");
 }
 
-fn skills(engine: &mut Engine, client: &HarnessClient, construction: u8, fletching: u8) {
+fn skills(engine: &mut Engine, client: &HarnessClient, construction: u16, fletching: u16) {
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.base_levels[CONSTRUCTION] = construction;
     player.stats.levels[CONSTRUCTION] = construction;
