@@ -1,0 +1,141 @@
+// The Priest of Guthix (Brian Twitcher) outside the phoenix's lair, south-west of the Piscatoris
+// Fishing Colony. Every line is from the wiki transcript "In Pyre Need" (oldid 8454380, 20 Jul 2013),
+// which post-dates May 2011; the 2016+ "Attempting to enter the cave first" section is left out.
+// No source found: any chathead expression (all neutral), and the stage values between 10 and 30.
+// The map spawns multinpc phoenix_guthix_priest (n35_56 52,42), phoenix_guthix_priest_noname until
+// phoenix_knows_priestname is set, then _name; the trigger is the spawned type's, as Wolf Whistle's.
+
+[proc,pyre_set_progress](int $stage)
+%phoenix_quest_var = $stage;
+~send_quest_progress(^questlist_in_pyre_need, %phoenix_quest_var, ^pyre_complete);
+
+[opnpc1,phoenix_guthix_priest]
+@pyre_priest_talk;
+
+[label,pyre_priest_talk]
+switch_int (%phoenix_quest_var) {
+    case ^pyre_not_started : @pyre_priest_start;
+    case ^pyre_started : @pyre_priest_questions;
+    case ^pyre_ritual_done : @pyre_priest_thanks;
+    case default : @pyre_priest_done;
+}
+
+[label,pyre_priest_start]
+~chatplayer("<p,neutral>Hello, there.");
+~chatnpc("<p,neutral>Please, adventurer, I beg you. You must help her!");
+~chatplayer("<p,neutral>Woah, hold your unicorns! Help who?");
+~chatnpc("<p,neutral>I...I'm sorry. My emotions have run away with me. Allow me to explain. This cave is a place of great significance. Do you know why?");
+~chatplayer("<p,neutral>I can't say I do.");
+~chatnpc("<p,neutral>It is the roost of the legendary firebird, the phoenix!");
+~chatplayer("<p,neutral>Really? But wait, how is this related to who I have to help?");
+~chatnpc("<p,neutral>It is related because it is the phoenix that is in need of your assistance.");
+~chatplayer("<p,neutral>You're starting to confuse me. Perhaps you should take a deep breath and start from the beginning.");
+~chatnpc("<p,neutral>Okay... *sigh* I have been studying the phoenix for some time now, out of curiosity and admiration. While not truly immortal, the phoenix has the capacity to live forever if certain... conditions... are met.");
+~chatplayer("<p,neutral>Conditions?");
+~chatnpc("<p,neutral>The phoenix has a natural lifespan of 500 years. There is a set ritual it must go through when its life is ending, in order for it to be reborn and live for another five centuries. The end of the phoenix's current lifespan is nigh and it has returned to its roost to complete this ritual. I came here to witness this once in a lifetime event.");
+~chatplayer("<p,neutral>So, the phoenix has returned to its roost and you came to watch it be reborn. I fail to see the problem.");
+~chatnpc("<p,neutral>The phoenix was gravely wounded on its way back to its roost. It barely managed to reach its lair. It now rests there, slowly slipping from this world and soon it will be gone forever, incapable of completing its rebirth ritual owing to its wounds.");
+~chatplayer("<p,neutral>A tragic tale, but what can I do about it?");
+~chatnpc("<p,neutral>I know the ritual the must be completed. To save the phoenix, you must go into the cave and perform it. Completing the ritual before the phoenix takes its last breath will ensure its revival, and continue the potentially eternal life of this magnificent beast.");
+~chatplayer("<p,neutral>If you know the ritual, why can't you venture forth and help the phoenix yourself?");
+~chatnpc("<p,neutral>Because I am an old man whose mind and fingers lack the necessary skill to complete the ritual... and whose body lacks the necessary heat-resistance.");
+~chatplayer("<p,neutral>...");
+~chatnpc("<p,neutral>The task I ask of you will not take long, and you will be well rewarded for your efforts. Will you please complete the phoenix's ritual?");
+def_int $option = ~p_choice2("Yes, I will help.", 1, "No, I have other things to do.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>No, I have other things to do.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I will help.");
+// No source found: a refusal for missing levels; the transcript has none. Levels are base levels
+// (the wiki: "may not be boosted").
+if (stat_base(firemaking) < ^pyre_req_firemaking | stat_base(crafting) < ^pyre_req_crafting | stat_base(fletching) < ^pyre_req_fletching) {
+    mes("You need level 55 Firemaking, 52 Crafting and 53 Fletching, unboosted, to complete this quest.");
+    return;
+}
+~chatnpc("<p,neutral>You'll help? Oh, praise be to Guthix! I knew I could trust you from the moment I saw you. What is your name, adventurer?");
+~chatplayer("<p,neutral>You can call me <displayname>.");
+~pyre_set_progress(^pyre_started);
+~chatnpc("<p,neutral>Well, <displayname>, it's nice to meet you. No doubt you have questions about the task at hand. What would you like to ask about?");
+@pyre_priest_menu;
+
+[label,pyre_priest_questions]
+~chatnpc("<p,neutral>What would you like to ask about?");
+@pyre_priest_menu;
+
+[label,pyre_priest_menu]
+def_int $option = ~p_choice4("Could you tell me about the phoenix?", 1, "Could you tell me about the phoenix's rebirth ritual?", 2, "Could you tell me about the phoenix's lair?", 3, "No more questions.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Could you tell me about the phoenix?");
+    ~chatnpc("<p,neutral>The phoenix is an ancient creature.... Older than either of us can comprehend. It is a large and powerful avian creature, surrounded by flames and covered in a fiery plumage. It also has strong magical abilities. Every five hundred years, as it reaches the limits of its lifespan, it returns to its roost to complete a ritual and be reborn. You see, while not truly immortal, the phoenix can be reborn any number of times, so long as it completes its rebirth ritual. But, thanks to its wounds, the phoenix could soon be gone from this world forever.");
+    ~chatplayer("<p,neutral>Thanks for the information. Now, back to my other questions.");
+    ~chatnpc("<p,neutral>What would you like to ask about?");
+    @pyre_priest_menu;
+} else if ($option = 2) {
+    @pyre_priest_ritual;
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>Could you tell me about the phoenix's lair?");
+    ~chatnpc("<p,neutral>The phoenix's lair is a lava-filled cave, guarded by its thralls. You see, the phoenix has power over life and death that is not limited to itself. It has the ability to resurrect lesser creatures. These revived creatures now roam the phoenix's lair, guarding it from interlopers during the phoenix's long absences. They usually attack anyone who enters, weeding out the weaklings to ensure only the worthy reach the phoenix in its roost, deep inside the lair. I have had a peek inside, however, and the creatures seem unusually passive at the moment. Standing out here, I occasionally hear them cry out, as if in pain.");
+    ~chatplayer("<p,neutral>Thanks for the information. Now, back to my other questions.");
+    ~chatnpc("<p,neutral>What would you like to ask about?");
+    @pyre_priest_menu;
+} else {
+    ~chatplayer("<p,neutral>No more questions.");
+}
+
+[label,pyre_priest_ritual]
+~chatplayer("<p,neutral>Could you tell me about the phoenix's rebirth ritual?");
+~chatnpc("<p,neutral>The ritual is not that complicated, really; it just requires certain ingredients and a set of dexterous hands. In order to be reborn, the phoenix must be burnt alive on a funeral pyre woven from the wood of five particular trees. You must weave a basket from the fletched twigs of cinnamon, sassafras, ailanthis, cedar and mastic trees. This basket must be placed on the base of the pyre in the phoenix's roost, and then it must be lit. Usually, you would also need to best the phoenix in combat to weaken it, so that it can succumb to the flames. This time, however, the phoenix is already weak and dying. The phoenix will enter the pyre and be burnt to ashes. From these ashes, it will be reborn - young and strong again.");
+%phoenix_knows_ritual = 1;
+~chatplayer("<p,neutral>Oh, I see. I need to search the four corners of the world for five trees. Well, I suppose I'd best get packing-");
+~chatnpc("<p,neutral>While I understand your concern, that won't be a problem at all.");
+~chatplayer("<p,neutral>How so?");
+~chatnpc("<p,neutral>As I have said, the phoenix is an ancient creature with some limited power over life and death. The trees you require are growing inside its very lair, and have been for millennia! The phoenix revives them from their own ashes each time they die.");
+~chatplayer("<p,neutral>That's amazing. What a foresighted creature the phoenix is!");
+~chatnpc("<p,neutral>Each tree is on a separate level of the lair. You must collect the twigs before moving on. It's pointless to continue on to a deeper level without having the twigs from all the levels before it. Only fresh twigs will suffice for the ritual. If you leave the lair at any time, you will have to go through and collect fresh twigs from every tree. There are some other items required for the ritual that you cannot get from inside the lair.");
+~chatplayer("<p,neutral>Oh? What would those be then?");
+~chatnpc("<p,neutral>Tools. Secateurs, to prune the trees and gather the twigs, a knife to fletch them and a tinderbox to light the pyre. Given the circumstances, I'd be happy to give you the necessary tools for free. I brought a set to complete the ritual myself, but I'm too old.");
+def_int $option = ~p_choice2("Yes, please give me the tools I need.", 1, "No thank you, I will gather the tools myself.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Yes, please give me the tools I need.");
+    // No source found: what happens with a full backpack; inv_add's overflow lies on the floor.
+    inv_add(inv, secateurs, 1);
+    inv_add(inv, knife, 1);
+    inv_add(inv, tinderbox, 1);
+    ~mesbox("The priest hands you some secateurs.|The priest hands you a knife.|The priest hands you a tinderbox.");
+    ~chatnpc("<p,neutral>You should now have all the tools you need for the ritual.");
+    ~chatplayer("<p,neutral>Thank you! Now, back to my other questions.");
+    ~chatnpc("<p,neutral>What would you like to ask about?");
+} else {
+    ~chatplayer("<p,neutral>No thank you, I will gather the tools myself.");
+}
+@pyre_priest_menu;
+
+// "A Dream Fulfilled" (same transcript), after the phoenix is reborn.
+[label,pyre_priest_thanks]
+~chatnpc("<p,neutral><displayname>! I saw everything through a small vent in the roof of the phoenix's roost! You have succeeded!");
+~chatplayer("<p,neutral>Yes, I have!");
+~chatnpc("<p,neutral>The phoenix is saved and you, <displayname>, are a hero of nature! As an added bonus, I got to see it. My 50 years of waiting were not in vain after all!");
+~chatplayer("<p,neutral>Yes, I'm glad you watched all my hard work from a comfortable vantage point outside of the lair.");
+~chatnpc("<p,neutral>Come now, <displayname>. It wasn't like that. I'm a frail old man! What possible good could I have done?");
+~chatplayer("<p,neutral>I suppose you're right.");
+~chatnpc("<p,neutral>Besides, the most important point is that the phoenix is saved!");
+~chatplayer("<p,neutral>Oh, that reminds me - she also said to thank you for the shrine, and asks when you plan to return her trinkets.");
+~chatnpc("<p,neutral>She... she knew about me? I should have known. Had I not been welcome in the lair, I would have ended up like the rest of them. I was a fool to think it was my skill that kept me alive. Anyway, <displayname>, I wouldn't expect you to help for mere thanks. Here is your reward!");
+// No source found: when the priest takes his name (the multinpc's switch is phoenix_knows_priestname).
+%phoenix_knows_priestname = 1;
+queue(pyre_quest_complete, 0, 0);
+
+// No source found: anything he says once the quest is done (the transcript has no such talk).
+[label,pyre_priest_done]
+~chatnpc("<p,neutral>The phoenix is saved. Thank you again, <displayname>.");
+
+[queue,pyre_quest_complete]
+~pyre_set_progress(^pyre_complete);
+stat_advance(firemaking, ^pyre_reward_firemaking);
+stat_advance(fletching, ^pyre_reward_fletching);
+stat_advance(crafting, ^pyre_reward_crafting);
+session_log(^log_adventure, "Quest complete: In Pyre Need");
+// No source found: the scroll's item and wording; the spec lists the rewards only.
+~send_quest_complete2(^questlist_in_pyre_need, lore_phoenix_pinion, 250, ^pyre_questpoints, "You have completed In Pyre Need!", "14,400 Firemaking XP.|12,500 Fletching XP.|11,556 Crafting XP.|5 Phoenix quills.");
+if_settext(questscroll_ver3:quest_reward1_ver3, "1 Quest Point.");

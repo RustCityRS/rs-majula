@@ -1,0 +1,119 @@
+// The pyre and the phoenix in the last cave. Sources: the cache (phoenix_pyre_multivar: loc phoenix_pyre_basket_multi
+// shows helper/building/breaking by value, the logs multis normal/basket/burnt logs, so 0 empty, 1 building,
+// 2 basket placed, 3 burning, 4 burnt) and the priest's transcript (a basket of the fletched twigs of all five trees
+// placed on the pyre and lit; the phoenix burns and is reborn) and "Bond of Friendship" (oldid 8454380).
+// No source found: the order of placing the twigs, the burn's length, every message here, the phoenix's tile.
+// Which twigs are placed is kept in phoenix_floor_tile_0-4 and their count in phoenix_floors_complete: our own use.
+
+[proc,pyre_place_twig](int $slot, namedobj $fletched)
+if (inv_total(inv, $fletched) < 1) {
+    return;
+}
+if (%phoenix_pyre_multivar >= 2) {
+    mes("The pyre is already built.");
+    return;
+}
+switch_int ($slot) {
+    case 0 : if (%phoenix_floor_tile_0 = 1) { mes("You have already placed those twigs."); return; } %phoenix_floor_tile_0 = 1;
+    case 1 : if (%phoenix_floor_tile_1 = 1) { mes("You have already placed those twigs."); return; } %phoenix_floor_tile_1 = 1;
+    case 2 : if (%phoenix_floor_tile_2 = 1) { mes("You have already placed those twigs."); return; } %phoenix_floor_tile_2 = 1;
+    case 3 : if (%phoenix_floor_tile_3 = 1) { mes("You have already placed those twigs."); return; } %phoenix_floor_tile_3 = 1;
+    case default : if (%phoenix_floor_tile_4 = 1) { mes("You have already placed those twigs."); return; } %phoenix_floor_tile_4 = 1;
+}
+inv_del(inv, $fletched, 1);
+%phoenix_floors_complete = calc(%phoenix_floors_complete + 1);
+%phoenix_pyre_multivar = 1;
+if (%phoenix_floors_complete >= 5) {
+    %phoenix_pyre_multivar = 2;
+    mes("You weave the twigs into a basket and set it on the pyre.");
+} else {
+    mes("You place the twigs on the pyre.");
+}
+
+// The tinderbox lights a built pyre: it burns, then the phoenix is reborn.
+[proc,pyre_light]
+if (%phoenix_pyre_multivar < 2) {
+    mes("The pyre is not ready to be lit.");
+    return;
+}
+if (%phoenix_pyre_multivar > 2) {
+    return;
+}
+if (npc_find(coord, phoenix_questphoenix, 20, 0) = false) {
+    return;
+}
+%phoenix_pyre_multivar = 3;
+mes("You light the pyre.");
+def_coord $at = npc_coord;
+npc_del;
+p_delay(4);
+%phoenix_pyre_multivar = 4;
+npc_add($at, phoenix_questphoenix_reborn, 0);
+mes("The phoenix rises from the ashes.");
+
+[oplocu,phoenix_pyre_basket_multi]
+if (%phoenix_quest_var != ^pyre_started) {
+    return;
+}
+switch_obj (last_useitem) {
+    case phoenix_twigsfletched_cinnamon : ~pyre_place_twig(0, phoenix_twigsfletched_cinnamon);
+    case phoenix_twigsfletched_sassafras : ~pyre_place_twig(1, phoenix_twigsfletched_sassafras);
+    case phoenix_twigsfletched_ailanthus : ~pyre_place_twig(2, phoenix_twigsfletched_ailanthus);
+    case phoenix_twigsfletched_cedar : ~pyre_place_twig(3, phoenix_twigsfletched_cedar);
+    case phoenix_twigsfletched_mastic : ~pyre_place_twig(4, phoenix_twigsfletched_mastic);
+    case tinderbox : ~pyre_light;
+    case default : ~displaymessage(^dm_default);
+}
+
+// The wounded phoenix: lighting it direct points the player at the pyre.
+[opnpcu,phoenix_questphoenix]
+if (last_useitem = tinderbox) {
+    mes("You should light the pyre, not the phoenix.");
+} else {
+    ~displaymessage(^dm_default);
+}
+
+// "Bond of Friendship": the reborn phoenix thanks the player and gives five quills.
+[opnpc1,phoenix_questphoenix_reborn]
+if (%phoenix_quest_var != ^pyre_started) {
+    mes("The phoenix is resting.");
+    return;
+}
+~chatplayer("<p,neutral>H...hello?");
+~chatnpc("<p,neutral>(Hello, human. So, it is you whom I owe a great deal of thanks.)");
+~chatplayer("<p,neutral>Oh, it was nothing, really.");
+~chatnpc("<p,neutral>(Ah, such modesty. In that case, I shall withhold the reward I planned for you, and send you away with my thanks.)");
+~chatplayer("<p,neutral>Well, actually, it was an arduous trek through a confusing and inhospitably hot cave, coupled with a rather difficult Crafting task. And I burned my fingers lighting the pyre.");
+~chatnpc("<p,neutral>(Heh hah hah! Well, say what you mean in the future, not what makes you sound best, lest you really miss out on what you're due! In all seriousness, I would not have you walk out of here with merely my thanks.)");
+inv_add(inv, lore_phoenix_pinion, ^pyre_reward_quills);
+~mesbox("The phoenix plucks five large quills from its wings and gives them to you.");
+~chatnpc("<p,neutral>(Those feathers are, as you plainly saw, a part of me. When combined with other ingredients and energies, they can be used to summon me to your location temporarily.)");
+~chatplayer("<p,neutral>I can use them to make a Summoning pouch, in other words.");
+~chatnpc("<p,neutral>(Correct. So, you have learned the ways of the summoner already. How fortunate! Now, on to the second part of your reward. I grant you the right to challenge me.)");
+~chatplayer("<p,neutral>Huh?");
+~chatnpc("<p,neutral>(Once a day, you may enter my lair, brave your way through it and challenge me in combat, starting from now. If you defeat me, I will give you five more quills, plucked from me, by me.)");
+~chatplayer("<p,neutral>Forgive me, but I fail to see the advantage this presents you. Why would you offer me this as a reward?");
+~chatnpc("<p,neutral>(You, my friend, will be completing my rebirth ritual. Each time you defeat me, my life will extend further. My recent near-death has somewhat shaken me. I wish to stay in my lair for a while. I need to keep at least one friend close at all times to ensure my continued existence. You must be an accomplished Slayer before you can challenge me, though. Our arrangement is no good to either of us if you lose.)");
+~chatplayer("<p,neutral>I see, and in return for my friendship, I gain yours.");
+~chatnpc("<p,neutral>(An agreeable situation, is it not? Anyway, my friend, I fear I must ask you to leave me for a while. I am still quite fatigued from my ordeal, and would like some peace and quiet to rest.)");
+~chatplayer("<p,neutral>I understand. The priest will want to know you're alright, anyway.");
+~chatnpc("<p,neutral>(Priest? What priest?)");
+~chatplayer("<p,neutral>There is a priest who has been studying you unseen for quite some time. If it was not for him, I would not have known the ritual and would have been powerless to help you.");
+~chatnpc("<p,neutral>(Oh, THAT priest. While I am aware he has been studying me, he has not done so unseen. Thank him for the shrine for me. Also, ask him when I can have my trinkets back. Heh heh heh!)");
+~chatplayer("<p,neutral>I'll do that for you. Rest well; I'm sure you'll be seeing me soon.");
+~chatnpc("<p,neutral>(Farewell, <displayname>.)");
+~chatplayer("<p,neutral>Farewell!");
+~pyre_set_progress(^pyre_ritual_done);
+
+// The challenge: the phoenix of the daily fight; five more quills on a kill, once a day (phoenix_last_completed
+// holds the runeday). No source found: its drops beyond the quills, its fight's mechanics, the messages.
+[ai_queue1,phoenix_bossphoenix] ~npc_default_retaliate_ap;
+
+[ai_queue3,phoenix_bossphoenix]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    inv_add(inv, lore_phoenix_pinion, ^pyre_reward_quills);
+    %phoenix_last_completed = date_runeday;
+    %phoenix_boss_killed = 1;
+    mes("The phoenix plucks five large quills from its wings and gives them to you.");
+}

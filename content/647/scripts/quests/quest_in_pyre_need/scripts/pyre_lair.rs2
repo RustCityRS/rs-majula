@@ -1,0 +1,295 @@
+// The phoenix's lair: six map pieces from squares 54_81 and 55_81 copied into a region, shuffled per region.
+// Sources: the map squares 54_81 and 55_81 (the piece borders, entrance/exit/escape locs, as found in them) and
+// the priest's transcript (oldid 8454380): five trees each on a separate level, the twigs of every level before
+// the next, fresh twigs after leaving, tools secateurs/knife/tinderbox. Every tile of a tree, thrall and the
+// phoenix, and the shuffle, is ours (listed in the PR as unsourced).
+
+// A piece's south-west corner within its map square, as a coord whose x/z are the offsets. 0-4 cave pieces, 5 pyre.
+[proc,pyre_piece_off](int $piece)(coord)
+switch_int ($piece) {
+    case 0 : return(0_0_0_0_32);
+    case 1 : return(0_0_0_32_32);
+    case 2 : return(0_0_0_0_0);
+    case 3 : return(0_0_0_32_0);
+    case 4 : return(0_0_0_0_32);
+    case default : return(0_0_0_0_0);
+}
+
+// The piece's source: the zone-aligned south-west corner on level 0.
+[proc,pyre_piece_src](int $piece)(coord)
+switch_int ($piece) {
+    case 0 : return(0_54_81_0_32);
+    case 1 : return(0_54_81_32_32);
+    case 2 : return(0_54_81_0_0);
+    case 3 : return(0_54_81_32_0);
+    case 4 : return(0_55_81_0_32);
+    case default : return(0_55_81_0_0);
+}
+
+// Piece data, local to the map square. which: 0 arrival, 1 exit loc approach, 2 escape loc, 3 tree's south-west,
+// 4-6 thralls. Pieces 0-4 are the caves; the pyre piece 5 has only an arrival and its escape.
+[proc,pyre_piece_xz](int $piece, int $which)(coord)
+switch_int (calc($piece * 10 + $which)) {
+    case 0 : return(0_0_0_5_34);
+    case 1 : return(0_0_0_2_53);
+    case 2 : return(0_0_0_5_33);
+    case 3 : return(0_0_0_17_46);
+    case 4 : return(0_0_0_3_45);
+    case 5 : return(0_0_0_16_46);
+    case 6 : return(0_0_0_12_56);
+    case 10 : return(0_0_0_61_40);
+    case 11 : return(0_0_0_38_61);
+    case 12 : return(0_0_0_62_40);
+    case 13 : return(0_0_0_40_42);
+    case 14 : return(0_0_0_50_39);
+    case 15 : return(0_0_0_40_41);
+    case 16 : return(0_0_0_37_50);
+    case 20 : return(0_0_0_20_2);
+    case 21 : return(0_0_0_10_29);
+    case 22 : return(0_0_0_20_1);
+    case 23 : return(0_0_0_13_17);
+    case 24 : return(0_0_0_15_7);
+    case 25 : return(0_0_0_13_15);
+    case 26 : return(0_0_0_9_21);
+    case 30 : return(0_0_0_37_2);
+    case 31 : return(0_0_0_47_29);
+    case 32 : return(0_0_0_37_1);
+    case 33 : return(0_0_0_49_18);
+    case 34 : return(0_0_0_43_10);
+    case 35 : return(0_0_0_50_17);
+    case 36 : return(0_0_0_56_25);
+    case 40 : return(0_0_0_23_34);
+    case 41 : return(0_0_0_26_61);
+    case 42 : return(0_0_0_23_33);
+    case 43 : return(0_0_0_27_45);
+    case 44 : return(0_0_0_27_38);
+    case 45 : return(0_0_0_26_45);
+    case 46 : return(0_0_0_26_53);
+    case 50 : return(0_0_0_15_2);
+    case 52 : return(0_0_0_15_1);
+    case default : return(0_0_0_0_0);
+}
+
+// The region tile of a piece's local tile, for the slot holding the piece (the region must be selected).
+[proc,pyre_slotcoord](int $slot, int $level, int $piece, coord $local)(coord)
+def_coord $off = ~pyre_piece_off($piece);
+return(region_getcoord($level, calc(($slot % 3) * ^pyre_slot_tiles + coordx($local) - coordx($off)), calc(($slot / 3) * ^pyre_slot_tiles + coordz($local) - coordz($off))));
+
+// The piece in a slot of the selected region: slots 0-4 shuffled from the region's origin, slot 5 the pyre.
+[proc,pyre_piece](int $slot)(int)
+if ($slot >= ^pyre_pyre_slot) {
+    return(5);
+}
+def_coord $o = region_getcoord(0, 0, 0);
+def_int $r = calc((coordx($o) / 128 + coordz($o) / 128) % 5);
+def_int $m = calc((coordz($o) / 128) % 4 + 1);
+return(calc(($r + $m * $slot) % 5));
+
+// The slot of the player's tile, with the region selected; -1 if the player is in no region.
+[proc,pyre_slot]()(int)
+if (region_findbycoord(coord) = false) {
+    return(-1);
+}
+def_coord $o = region_getcoord(0, 0, 0);
+def_int $x = calc((coordx(coord) - coordx($o)) / ^pyre_slot_tiles);
+def_int $z = calc((coordz(coord) - coordz($o)) / ^pyre_slot_tiles);
+return(calc($z * 3 + $x));
+
+[proc,pyre_tree_loc](int $slot)(loc)
+switch_int ($slot) {
+    case 0 : return(phoenix_tree_cinnamon);
+    case 1 : return(phoenix_tree_sassafras);
+    case 2 : return(phoenix_tree_ailanthus);
+    case 3 : return(phoenix_tree_cedar);
+    case default : return(phoenix_tree_mastic);
+}
+
+[proc,pyre_twig](int $slot)(namedobj)
+switch_int ($slot) {
+    case 0 : return(phoenix_twigs_cinnamon);
+    case 1 : return(phoenix_twigs_sassafras);
+    case 2 : return(phoenix_twigs_ailanthus);
+    case 3 : return(phoenix_twigs_cedar);
+    case default : return(phoenix_twigs_mastic);
+}
+
+[proc,pyre_fletched](int $slot)(namedobj)
+switch_int ($slot) {
+    case 0 : return(phoenix_twigsfletched_cinnamon);
+    case 1 : return(phoenix_twigsfletched_sassafras);
+    case 2 : return(phoenix_twigsfletched_ailanthus);
+    case 3 : return(phoenix_twigsfletched_cedar);
+    case default : return(phoenix_twigsfletched_mastic);
+}
+
+// The thralls: lesser and greater warriors, rangers, mages (the transcript's "reborn" shouts the mistress lines).
+[proc,pyre_thrall](int $n)(npc)
+switch_int (calc($n % 6)) {
+    case 0 : return(phoenix_lesser_reborn_warrior_quest);
+    case 1 : return(phoenix_lesser_reborn_ranger_quest);
+    case 2 : return(phoenix_lesser_reborn_mage_quest);
+    case 3 : return(phoenix_greater_reborn_warrior_quest);
+    case 4 : return(phoenix_greater_reborn_ranger_quest);
+    case default : return(phoenix_greater_reborn_mage_quest);
+}
+
+[proc,pyre_clear_twigs]
+inv_del(inv, phoenix_twigs_cinnamon, 28);
+inv_del(inv, phoenix_twigs_sassafras, 28);
+inv_del(inv, phoenix_twigs_ailanthus, 28);
+inv_del(inv, phoenix_twigs_cedar, 28);
+inv_del(inv, phoenix_twigs_mastic, 28);
+inv_del(inv, phoenix_twigsfletched_cinnamon, 28);
+inv_del(inv, phoenix_twigsfletched_sassafras, 28);
+inv_del(inv, phoenix_twigsfletched_ailanthus, 28);
+inv_del(inv, phoenix_twigsfletched_cedar, 28);
+inv_del(inv, phoenix_twigsfletched_mastic, 28);
+
+[proc,pyre_reset_state]
+%phoenix_floors_complete = 0;
+%phoenix_floor_tile_0 = 0;
+%phoenix_floor_tile_1 = 0;
+%phoenix_floor_tile_2 = 0;
+%phoenix_floor_tile_3 = 0;
+%phoenix_floor_tile_4 = 0;
+%phoenix_pyre_multivar = 0;
+
+// Build the lair and put the player in its first cave. The region has two levels: the pyre's basket is on
+// level 1 of the pyre piece.
+[proc,pyre_enter_lair]
+~pyre_clear_twigs;
+~pyre_reset_state;
+def_coord $origin = region_create(2, 16, 16);
+region_setexitcoord(^pyre_outside);
+def_int $slot = 0;
+while ($slot < ^pyre_slots) {
+    def_int $piece = ~pyre_piece($slot);
+    def_coord $src = ~pyre_piece_src($piece);
+    def_int $level = 0;
+    while ($level < 2) {
+        def_int $zx = 0;
+        while ($zx < 4) {
+            def_int $zz = 0;
+            while ($zz < 4) {
+                region_set($level, calc(($slot % 3) * 4 + $zx), calc(($slot / 3) * 4 + $zz), movecoord($src, calc($zx * 8), $level, calc($zz * 8)), 0);
+                $zz = calc($zz + 1);
+            }
+            $zx = calc($zx + 1);
+        }
+        $level = calc($level + 1);
+    }
+    if ($slot < ^pyre_pyre_slot) {
+        loc_add(~pyre_slotcoord($slot, 0, $piece, ~pyre_piece_xz($piece, 3)), ~pyre_tree_loc($slot), 0, centrepiece_straight, 0);
+        def_int $thrall = 0;
+        while ($thrall < 3) {
+            npc_add(~pyre_slotcoord($slot, 0, $piece, ~pyre_piece_xz($piece, calc(4 + $thrall))), ~pyre_thrall(calc($slot * 3 + $thrall)), 0);
+            npc_settimer(15);
+            $thrall = calc($thrall + 1);
+        }
+    }
+    $slot = calc($slot + 1);
+}
+// The pyre cave: the dying phoenix, or the challenge's phoenix once the quest is done.
+def_int $pyrepiece = ~pyre_piece(^pyre_pyre_slot);
+if (%phoenix_quest_var = ^pyre_started) {
+    npc_add(~pyre_slotcoord(^pyre_pyre_slot, 0, $pyrepiece, 0_0_0_19_19), phoenix_questphoenix, 0);
+} else {
+    npc_add(~pyre_slotcoord(^pyre_pyre_slot, 0, $pyrepiece, 0_0_0_19_19), phoenix_bossphoenix, 0);
+}
+p_telejump(~pyre_slotcoord(0, 0, ~pyre_piece(0), ~pyre_piece_xz(~pyre_piece(0), 0)));
+
+[oploc1,cave_entrance_41900]
+if (%phoenix_quest_var = ^pyre_not_started) {
+    // No source found: the wording; the transcript has the priest ask for help at the cave.
+    mes("You should speak to the priest outside before going in.");
+    return;
+}
+if (%phoenix_quest_var > ^pyre_started) {
+    if (stat(slayer) < ^pyre_req_slayer) {
+        // No source found: the wording (the phoenix: "You must be an accomplished Slayer before you can challenge me").
+        mes("You need a Slayer level of 51 to challenge the phoenix.");
+        return;
+    }
+    if (%phoenix_last_completed = date_runeday) {
+        // No source found: the wording ("Once a day").
+        mes("You have already challenged the phoenix today.");
+        return;
+    }
+}
+~pyre_enter_lair;
+
+// Escape: back outside, the twigs gone ("If you leave the lair at any time, you will have to ... collect fresh twigs").
+[oploc2,phoenix_cave_escape]
+~pyre_clear_twigs;
+~pyre_reset_state;
+p_telejump(^pyre_outside);
+
+// The exit deeper needs this cave's twig ("You must collect the twigs before moving on").
+[oploc1,phoenix_cave_exit]
+def_int $slot = ~pyre_slot;
+if ($slot < 0 | $slot >= ^pyre_pyre_slot) {
+    return;
+}
+if (inv_total(inv, ~pyre_twig($slot)) < 1 & inv_total(inv, ~pyre_fletched($slot)) < 1) {
+    // No source found: the wording.
+    mes("You must collect a twig from this cave's tree before going deeper.");
+    return;
+}
+def_int $next = calc($slot + 1);
+def_int $piece = ~pyre_piece($next);
+p_telejump(~pyre_slotcoord($next, 0, $piece, ~pyre_piece_xz($piece, 0)));
+
+[proc,pyre_harvest](namedobj $twig)
+if (inv_total(inv, secateurs) < 1) {
+    // No source found: the wording (the priest: "Secateurs, to prune the trees and gather the twigs").
+    mes("You need secateurs to prune the tree.");
+    return;
+}
+if (inv_total(inv, $twig) > 0) {
+    mes("You already have twigs from this tree.");
+    return;
+}
+inv_add(inv, $twig, 1);
+mes("You prune some twigs from the tree.");
+
+[oploc1,phoenix_tree_cinnamon] ~pyre_harvest(phoenix_twigs_cinnamon);
+[oploc1,phoenix_tree_sassafras] ~pyre_harvest(phoenix_twigs_sassafras);
+[oploc1,phoenix_tree_ailanthus] ~pyre_harvest(phoenix_twigs_ailanthus);
+[oploc1,phoenix_tree_cedar] ~pyre_harvest(phoenix_twigs_cedar);
+[oploc1,phoenix_tree_mastic] ~pyre_harvest(phoenix_twigs_mastic);
+
+[proc,pyre_fletch](namedobj $twig, namedobj $fletched)
+if (last_useitem = knife) {
+    inv_del(inv, $twig, 1);
+    inv_add(inv, $fletched, 1);
+    mes("You fletch the twigs.");
+} else {
+    ~displaymessage(^dm_default);
+}
+
+[opheldu,phoenix_twigs_cinnamon] ~pyre_fletch(phoenix_twigs_cinnamon, phoenix_twigsfletched_cinnamon);
+[opheldu,phoenix_twigs_sassafras] ~pyre_fletch(phoenix_twigs_sassafras, phoenix_twigsfletched_sassafras);
+[opheldu,phoenix_twigs_ailanthus] ~pyre_fletch(phoenix_twigs_ailanthus, phoenix_twigsfletched_ailanthus);
+[opheldu,phoenix_twigs_cedar] ~pyre_fletch(phoenix_twigs_cedar, phoenix_twigsfletched_cedar);
+[opheldu,phoenix_twigs_mastic] ~pyre_fletch(phoenix_twigs_mastic, phoenix_twigsfletched_mastic);
+
+// The thralls call out for their mistress (transcript: "Possible dialogue from the Reborn").
+[proc,pyre_thrall_shout]
+if (random(3) > 0) {
+    return;
+}
+switch_int (random(6)) {
+    case 0 : npc_say("The mistress is fading!");
+    case 1 : npc_say("You must help the mistress!");
+    case 2 : npc_say("Save the mistress!");
+    case 3 : npc_say("The mistress is in pain!");
+    case 4 : npc_say("Please, help the mistress!");
+    case default : npc_say("You must save the mistress!");
+}
+
+[ai_timer,phoenix_lesser_reborn_warrior_quest] ~pyre_thrall_shout;
+[ai_timer,phoenix_lesser_reborn_ranger_quest] ~pyre_thrall_shout;
+[ai_timer,phoenix_lesser_reborn_mage_quest] ~pyre_thrall_shout;
+[ai_timer,phoenix_greater_reborn_warrior_quest] ~pyre_thrall_shout;
+[ai_timer,phoenix_greater_reborn_ranger_quest] ~pyre_thrall_shout;
+[ai_timer,phoenix_greater_reborn_mage_quest] ~pyre_thrall_shout;
