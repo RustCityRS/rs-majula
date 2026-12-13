@@ -2,14 +2,14 @@
 // Stage values other than 0, 20 and 430 are this build's own (see myreque2.constant).
 
 [opnpc1,florin]
-if (%myreque2_multivar < ^myreque2_started) {
+if (%myreque_2_quest < ^myreque2_started) {
     ~chatnpc("<p,angry>Get out of it! You'se aint commin' in in 'ere to get our's blood or's our food!");
     return;
 }
 @myreque2_florin_menu;
 
 [label,myreque2_florin_menu]
-if (%myreque2_multivar < ^myreque2_chest_filled) {
+if (%myreque_2_quest < ^myreque2_chest_filled) {
     @multi3("What is this place?", myreque2_florin_place, "Why would I want your blood?", myreque2_florin_blood, "Ok, goodbye.", myreque2_florin_bye);
 }
 @multi3("How come you have no food?", myreque2_florin_food, "Are there any 'out of the way' places in here?", myreque2_florin_hideout, "Ok, goodbye.", myreque2_florin_bye);
@@ -45,7 +45,7 @@ if (%myreque2_multivar < ^myreque2_chest_filled) {
 @myreque2_chest_food;
 
 [label,myreque2_chest_food]
-if (%myreque2_multivar < ^myreque2_started | %myreque2_multivar >= ^myreque2_chest_filled) {
+if (%myreque_2_quest < ^myreque2_started | %myreque_2_quest >= ^myreque2_chest_filled) {
     ~mesbox("Nothing interesting happens.");
     return;
 }
@@ -55,12 +55,12 @@ if (~is_food_item(last_useitem) = false) {
 }
 inv_del(inv, last_useitem, 1);
 ~mesbox("You gingerly place the food item into the chest.");
-%myreque2_multivar = ^myreque2_chest_filled;
+%myreque_2_quest = ^myreque2_chest_filled;
 ~chatnpc_specific("Florin", florin, "<p,happy>Blimey, did you see that, someone put some food into the casket for us! They're probably not after anything!");
 
 // Aurel, the general store owner.
 [opnpc1,burgh_general_store_owner]
-if (%myreque2_multivar < ^myreque2_basement_cleared) {
+if (%myreque_2_quest < ^myreque2_basement_cleared) {
     ~chatplayer("<p,happy>Hello!");
     ~chatnpc("<p,neutral>Yeah, what can I do ya for?");
     ~chatplayer("<p,neutral>Can you open the shop for me please?");
@@ -68,22 +68,22 @@ if (%myreque2_multivar < ^myreque2_basement_cleared) {
     return;
 }
 if (%burgh_store_roof = 0 | %burgh_store_wall = 0) {
-    if (%myreque2_multivar < ^myreque2_store_started) {
-        %myreque2_multivar = ^myreque2_store_started;
+    if (%myreque_2_quest < ^myreque2_store_started) {
+        %myreque_2_quest = ^myreque2_store_started;
     }
     ~chatplayer("<p,neutral>What should I do now?");
     ~chatnpc("<p,neutral>I thought you were fixing up my general store? First fix the roof, then the walls. After that, come and have a chat with me.");
     return;
 }
-if (%myreque2_multivar < ^myreque2_store_fixed) {
-    %myreque2_multivar = ^myreque2_store_fixed;
+if (%myreque_2_quest < ^myreque2_store_fixed) {
+    %myreque_2_quest = ^myreque2_store_fixed;
 }
 if (%burgh_store_stocked = 0) {
-    if (%myreque2_multivar < ^myreque2_crate_given) {
+    if (%myreque_2_quest < ^myreque2_crate_given) {
         ~chatnpc("<p,happy>Hi there...you've done a good job on my store! It's starting to look great!");
         ~chatnpc("<p,neutral>How about a nice bit of stock in order to get the punters in? Just some basic commodities, nothing too fancy like.");
         inv_add(inv, burgh_generalstore_crate, 1);
-        %myreque2_multivar = ^myreque2_crate_given;
+        %myreque_2_quest = ^myreque2_crate_given;
         ~objbox(burgh_generalstore_crate, "Aurel gives you a crate.", 250, 0, 0);
         return;
     }
@@ -101,8 +101,8 @@ if (%burgh_store_stocked = 0) {
 if (%burgh_bank_booth_open >= 1 & %burgh_bank_wall >= 1) {
     ~chatplayer("<p,neutral>Do you fancy the job?");
     %burgh_bank_teller = 1;
-    if (%myreque2_multivar < ^myreque2_teller_hired) {
-        %myreque2_multivar = ^myreque2_teller_hired;
+    if (%myreque_2_quest < ^myreque2_teller_hired) {
+        %myreque_2_quest = ^myreque2_teller_hired;
     }
 }
 
@@ -128,7 +128,7 @@ if (last_useitem = coal) {
 [oplocu,burgh_furnace_coal_loaded]
 if (last_useitem = tinderbox) {
     %burgh_furnace_fix = 3;
-    %myreque2_multivar = ^myreque2_tithe_station;
+    %myreque_2_quest = ^myreque2_tithe_station;
     %blood_tithe_visible = 1;
     ~mesbox("You light the furnace.");
 } else {

@@ -1,7 +1,7 @@
 // Journal text is this build's wording: no dated source shows the 2011 journal.
 [label,questlist_myreque2]
 def_string $text;
-def_int $s = %myreque2_multivar;
+def_int $s = %myreque_2_quest;
 if ($s = ^myreque2_not_started) {
     $text = "@dbl@I can start this quest by speaking to @dre@Veliaf Hurtz@dbl@ in @dre@Burgh de Rott@dbl@.";
     ~quest_journal("In Aid of the Myreque", $text);
@@ -32,7 +32,7 @@ if ($s < ^myreque2_chest_filled) {
 ~quest_journal("In Aid of the Myreque", $text);
 
 [queue,myreque2_complete]
-%myreque2_multivar = ^myreque2_complete;
+%myreque_2_quest = ^myreque2_complete;
 stat_advance(attack, 20000);
 stat_advance(strength, 20000);
 stat_advance(crafting, 20000);

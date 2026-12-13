@@ -8,7 +8,7 @@
 @myreque2_veliaf;
 
 [label,myreque2_veliaf]
-def_int $stage = %myreque2_multivar;
+def_int $stage = %myreque_2_quest;
 if (%routequest < ^routequest_complete) {
     // In Search of the Myreque is not built here: its own Veliaf lines are not part of this quest.
     return;
@@ -69,7 +69,7 @@ if ($stage < ^myreque2_complete) {
 ~chatnpc("<p,neutral>I have long believed that the warrior priests that fought so bravely had aid from the gods. Perhaps not directly, but in some hidden form. Perhaps an item of some usefulness which may have been used against the foe. It's clear to me that these priestly warriors were powerful but perhaps may have mainly fought weaker minions of darkness. Foes which a trained and brave adventurer could dispatch.");
 ~chatplayer("<p,quiz>So you think that the warrior priests also suffered defeat by the vampyres?");
 ~chatnpc("<p,neutral>Perhaps they did, eventually. But I like to consider that they may have found some ways to combat this evil. There is much history in this land, much that we may make use of to fight our cause. My wish is that you keep your eyes open for information which may give us a clue to Ivandis' resting place. It is said he had an item of no small power. This would be a great artefact to reclaim, if, in fact it still exists.");
-if (%myreque2_multivar = ^myreque2_not_started) {
+if (%myreque_2_quest = ^myreque2_not_started) {
     ~chatplayer("<p,quiz>Can you tell me about the job?");
     ~chatnpc("<p,neutral>Certainly, but the information I have to impart is of importance, please I beg you, ask me about it when you're ready. I can understand your impatience for action, I feel it myself, but forewarned is forearmed as Sani used to say.");
     ~chatplayer("<p,neutral>Ok, I'll keep that in mind, now, what's the job?");
@@ -84,11 +84,11 @@ if (%myreque2_multivar = ^myreque2_not_started) {
 ~chatnpc("<p,neutral>Please do not underestimate the importance of this request. In addition to founding the base, we need to ensure that the township can help to support our cause. Help the locals with as many requests as you can in order that they may be well disposed to our efforts.");
 ~chatplayer("<p,neutral>Ok, I'll do the job.");
 ~chatnpc("<p,happy>That is great news my friend, and very good luck to you.");
-%myreque2_multivar = ^myreque2_started;
+%myreque_2_quest = ^myreque2_started;
 
 // The menu after the job is taken: "Tell me about the information you have to impart..." and "Sorry, not interested."
 [label,myreque2_veliaf_topics]
-def_int $stage = %myreque2_multivar;
+def_int $stage = %myreque_2_quest;
 if ($stage = ^myreque2_started) {
     @multi4("What should I do again?", myreque2_veliaf_again, "Can you tell me about the priestly warriors again?", myreque2_veliaf_history, "Ok, thanks.", myreque2_veliaf_thanks, "What do you know about Ivandis?", myreque2_veliaf_know_ivandis);
 }
@@ -120,7 +120,7 @@ if ($stage = ^myreque2_started) {
 
 // After the fight: the stage is ^myreque2_fight_won while Veliaf is the one who sent the player on.
 [label,myreque2_veliaf_escort]
-def_int $stage = %myreque2_multivar;
+def_int $stage = %myreque_2_quest;
 ~chatnpc("<p,neutral>Hey there, how's it going?");
 @multi4("What should I do again?", myreque2_veliaf_escort_again, "Why are Polmafi and Radigad to go down to the Inn?", myreque2_veliaf_why_inn, "What do you make of what Gadderanks said?", myreque2_veliaf_gadderanks, "Why should I take Ivan to the temple?", myreque2_veliaf_why_temple);
 

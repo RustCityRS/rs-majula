@@ -167,3 +167,18 @@ fn aurel_sends_the_player_to_fix_the_store() {
         assert_eq!(stage(engine, &client), 80, "store work started");
     });
 }
+
+#[test]
+fn drezel_gives_the_library_key_once_pressed() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myreque_helper", 380);
+        let t = talk(engine, &mut client, "drezel", &["Veliaf told me about Ivandis."]);
+        says(
+            &t,
+            &["Very well, but there is only so much I can do...I am still a priest of Saradomin remember. I know not if this will help, but please take this key, it will allow you access to a secret library. In there you may find what you're looking for, but I pray you never reveal this to me."],
+        );
+        assert_eq!(held(engine, &client, "burgh_key"), 1, "the strange key");
+        assert_eq!(stage(engine, &client), 400, "key given");
+    });
+}
