@@ -190,9 +190,9 @@ const KANDARIN: [(&str, u32, u16, u8, u16); 27] = [
     ("firerune", 2, 2768, 1, 3500),
 ];
 
-/// Spawns per map square: (mx, mz, spawns). The zeros are 289's squares left out: Castle Wars
-/// (37_48: its tools are the minigame's, which 647's Castle Wars does not hand out yet) and the
-/// Sinclair Mansion (42_55: Murder Mystery's items, left for that quest's port).
+/// Spawns per map square: (mx, mz, spawns). The zero is a 289 square left out: Castle Wars
+/// (37_48: its tools are the minigame's, which 647's Castle Wars does not hand out yet). The
+/// Sinclair Mansion (42_55) holds Murder Mystery's two spawns, 289's tiles (no 2011 tile source).
 const KANDARIN_SQUARES: [(u16, u16, usize); 29] = [
     (36, 51, 3),
     (37, 48, 0),
@@ -220,7 +220,7 @@ const KANDARIN_SQUARES: [(u16, u16, usize); 29] = [
     (42, 52, 1),
     (42, 53, 1),
     (42, 54, 1),
-    (42, 55, 0),
+    (42, 55, 2),
     (43, 51, 3),
     (43, 54, 1),
 ];
