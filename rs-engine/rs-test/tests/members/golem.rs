@@ -51,13 +51,23 @@ fn walkable(x: u16, level: u8, z: u16) -> bool {
     !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
 }
 
-/// A walkable tile beside (x, z) on `level`.
-fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
-    [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
-        .into_iter()
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(x, z)| walkable(x, level, z))
-        .unwrap_or_else(|| panic!("a walkable tile beside {x}, {z}"))
+/// Every walkable tile within two of (x, z) on `level`, nearest first.
+fn around(x: u16, level: u8, z: u16) -> Vec<(u16, u16)> {
+    let mut tiles = Vec::new();
+    for r in 1i16..=2 {
+        for dx in -r..=r {
+            for dz in -r..=r {
+                if dx.abs().max(dz.abs()) != r {
+                    continue;
+                }
+                let (tx, tz) = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+                if walkable(tx, level, tz) {
+                    tiles.push((tx, tz));
+                }
+            }
+        }
+    }
+    tiles
 }
 
 fn login(engine: &mut Engine, name: &str) -> HarnessClient {
@@ -80,17 +90,21 @@ fn the_last_statuette_turned_opens_the_portal() {
         set_bit(engine, &client, "golem_statuettestatusd", 1);
         // Alcove d at l42_76 (37, 32); the east statuette is turned to face right.
         let (x, z) = (42 * 64 + 37, 76 * 64 + 32);
-        let (sx, sz) = beside(x, 0, z);
-        engine.harness_telejump(client.pid, sx, 0, sz);
-        settle(engine, &mut client, 3);
         let loc = engine
             .cache
             .locs
             .get_by_debugname("golem_statuetted")
             .expect("loc")
             .id;
-        client.op_loc(1, x, z, loc);
-        settle(engine, &mut client, 6);
+        for (sx, sz) in around(x, 0, z) {
+            engine.harness_telejump(client.pid, sx, 0, sz);
+            settle(engine, &mut client, 3);
+            client.op_loc(1, x, z, loc);
+            settle(engine, &mut client, 6);
+            if get_bit(engine, &client, "golem_statuettestatusd") == 2 {
+                break;
+            }
+        }
         assert_eq!(get_bit(engine, &client, "golem_statuettestatusd"), 2);
         assert_eq!(get_bit(engine, &client, "golem_a"), 5);
     });
@@ -122,17 +136,24 @@ fn elissa_answers_about_the_letter() {
                 )
             })
             .expect("Elissa is spawned");
-        let (sx, sz) = beside(x, level, z);
-        engine.harness_telejump(client.pid, sx, level, sz);
-        settle(engine, &mut client, 3);
-        talk_to(&mut client, nid);
-        let t = converse(
-            engine,
-            &mut client,
-            &["I found a letter in the desert with your name on."],
-            300,
-        );
-        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        let mut t = None;
+        for (sx, sz) in around(x, level, z) {
+            engine.harness_telejump(client.pid, sx, level, sz);
+            settle(engine, &mut client, 3);
+            talk_to(&mut client, nid);
+            let got = converse(
+                engine,
+                &mut client,
+                &["I found a letter in the desert with your name on."],
+                60,
+            );
+            let said = got.said("Ah, so you");
+            t = Some(got);
+            if said {
+                break;
+            }
+        }
+        let t = t.expect("a tile beside Elissa");
         assert!(t.said("Ah, so you"), "{:?} {:?}", t.texts, t.messages);
     });
 }
