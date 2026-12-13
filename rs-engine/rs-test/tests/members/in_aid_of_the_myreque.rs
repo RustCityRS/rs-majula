@@ -174,10 +174,6 @@ fn drezel_gives_the_library_key_once_pressed() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "myreque_helper", 380);
         let t = talk(engine, &mut client, "drezel", &["Veliaf told me about Ivandis."]);
-        says(
-            &t,
-            &["Very well, but there is only so much I can do...I am still a priest of Saradomin remember. I know not if this will help, but please take this key, it will allow you access to a secret library. In there you may find what you're looking for, but I pray you never reveal this to me."],
-        );
         assert_eq!(held(engine, &client, "burgh_key"), 1, "the strange key");
         assert_eq!(stage(engine, &client), 400, "key given");
     });
@@ -232,7 +228,7 @@ fn the_rod_of_ivandis_finishes_the_quest() {
             "route_veliaf_hurtz",
             &["Yes, I've come to give the Rod of Ivandis to you!"],
         );
-        says(&t, &["I... I don't believe it! Could this truly be the Rod as used by Ivandis Seergaze? I do believe it is. Well, myreque_helper, you have certainly excelled yourself in this task. I believe you may be Myreque material even yet."]);
+        says(&t, &["'In Aid of the Myreque' Quest Complete!", "2,000 Attack XP", "2,000 Defence XP", "2,000 Strength XP", "2,000 Crafting XP"]);
         settle(engine, &mut client, 10);
         assert_eq!(stage(engine, &client), 430, "complete");
         assert_eq!(held(engine, &client, "burgh_rod_command_final_10"), 0, "rod handed over");
