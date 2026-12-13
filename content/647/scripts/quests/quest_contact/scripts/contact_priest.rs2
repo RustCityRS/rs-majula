@@ -6,7 +6,7 @@
 switch_int (%contact) {
     case ^contact_not_started : @contact_priest_offer;
     case ^contact_started : @contact_priest_jex;
-    case ^contact_spoken_jex, ^contact_found_scroll, ^contact_maisa_passed, ^contact_osman_agreed, ^contact_osman_at_sophanem, ^contact_osman_below, ^contact_boss : @contact_priest_waiting;
+    case ^contact_spoken_jex, ^contact_found_scroll, ^contact_maisa_passed, ^contact_osman_at_sophanem, ^contact_osman_below : @contact_priest_waiting;
     case ^contact_boss_dead : @contact_priest_reward;
     case ^contact_complete : @contact_priest_after;
 }
@@ -156,6 +156,7 @@ if ($option = 1) {
 // The quest's end: Contact!'s scroll, Thieving XP, the lamp and the quest point.
 [queue,contact_complete]
 %contact = ^contact_complete;
+%contact_maisa_invis = 1;
 session_log(^log_adventure, "Quest complete: Contact!");
 inv_add(inv, contact_lantern, 1);
 stat_advance(thieving, 70000);

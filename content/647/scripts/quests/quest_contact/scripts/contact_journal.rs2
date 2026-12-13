@@ -20,7 +20,7 @@ if (%contact = ^contact_not_started) {
                 $text = append($text, "@dbl@I should find @dre@Maisa@dbl@, Kaleef's contact.");
             } else {
                 $text = append($text, "@str@Maisa will talk to the Sophanites if Osman comes in person.|");
-                if (%contact < ^contact_osman_agreed) {
+                if (%contact < ^contact_osman_at_sophanem) {
                     $text = append($text, "@dbl@I should convince @dre@Osman@dbl@ in @dre@Al Kharid@dbl@ to come to Sophanem.");
                 } else if (%contact < ^contact_osman_below) {
                     $text = append($text, "@dbl@I should meet @dre@Osman@dbl@ close to @dre@Sophanem@dbl@.");
