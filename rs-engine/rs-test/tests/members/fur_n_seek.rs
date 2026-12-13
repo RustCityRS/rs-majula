@@ -124,7 +124,7 @@ fn visitor(engine: &mut Engine, name: &str) -> (HarnessClient, u16) {
         .expect("the Odd Old Man is spawned");
     engine.harness_telejump(client.pid, x, 0, z - 1);
     set_bits(engine, &client, "rag_quest", 0, 3, 4);
-    engine.harness_add_xp(client.pid, SLAYER, 9000);
+    engine.harness_add_xp(client.pid, SLAYER, 90_000);
     settle(engine, &mut client, 3);
     (client, nid)
 }
@@ -240,7 +240,8 @@ fn a_fur_goes_from_pit_and_rack_to_tanned() {
         let tinder = obj(engine, "tinderbox").int() as u16;
 
         // The skin cannot be stretched before the logs are on.
-        client.op_loc(1, RACK.0, RACK.1, TypeId::from_int(44349));
+        let scrubbed = obj(engine, "rag2_scrubbed_fox_fur").int() as u16;
+        use_on_loc(&mut client, 44348, RACK, scrubbed, 2);
         let said = messages(engine, &mut client, 6);
         assert!(
             said.iter().any(|m| m == "You must place logs on the fire pit first."),
