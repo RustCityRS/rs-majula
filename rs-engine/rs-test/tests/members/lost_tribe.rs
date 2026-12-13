@@ -8,9 +8,9 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
-use rs_test::names::com;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
+use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
 
@@ -57,7 +57,13 @@ fn beside(engine: &Engine, name: &str) -> (u16, u16, u8, u16) {
 }
 
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
-    engine.harness_player(client.pid).unwrap().vars.get(465).as_int() & 0x7ff
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(465)
+        .as_int()
+        & 0x7ff
 }
 
 fn setup(engine: &mut Engine, name: &str, ready: bool) -> (HarnessClient, u16) {
@@ -104,7 +110,7 @@ fn lost_tribe_starts_with_sigmund() {
             "{:?}",
             talk.texts
         );
-        client.resume_pausebutton(com("quest_intro:startyes_layer"), u16::MAX);
+        client.if_button(1, (178 << 16) | 73, 0xFFFF, TypeId::NULL);
         for _ in 0..4 {
             engine.cycle();
         }
@@ -118,7 +124,12 @@ fn lost_tribe_refuses_without_the_requirements() {
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = setup(engine, "lost_tribe_b", false);
         talk_to(&mut client, nid);
-        let talk = converse(engine, &mut client, &["Do you have any quests for me?"], 400);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["Do you have any quests for me?"],
+            400,
+        );
         assert!(
             talk.said("You do not meet all of the requirements"),
             "{:?}",
