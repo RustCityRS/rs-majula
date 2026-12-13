@@ -176,7 +176,14 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&
     let (x, z) = beside(c.x(), c.z());
     engine.harness_telejump(client.pid, x, 0, z);
     settle(engine, client, 3);
+    eprintln!("talk {who}: npc at {},{} player to {x},{z}", c.x(), c.z());
     talk_to(client, nid);
+    for _ in 0..2 {
+        engine.cycle();
+    }
+    let pk = client.packets();
+    let pc = engine.harness_player(client.pid).unwrap().pathing.coord;
+    eprintln!("talk peek: player {},{} messages {:?} errors {:?}", pc.x(), pc.z(), rs_test::server::messages(&pk), engine.script_errors.take());
     let talk = converse(engine, client, choices, 600);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
