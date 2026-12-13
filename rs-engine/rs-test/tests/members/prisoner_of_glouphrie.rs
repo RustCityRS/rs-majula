@@ -196,8 +196,8 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, name: &str, choices: &[
 fn stats(engine: &mut Engine, client: &HarnessClient, level: i32) {
     for skill in [THIEVING, AGILITY, RUNECRAFT, CONSTRUCTION] {
         let player = engine.harness_player_mut(client.pid).unwrap();
-        player.stats.levels[skill] = level as u8;
-        player.stats.base_levels[skill] = level as u8;
+        player.stats.levels[skill] = level;
+        player.stats.base_levels[skill] = level;
     }
 }
 
