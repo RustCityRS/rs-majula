@@ -1,0 +1,105 @@
+// 2011's: Smokin' Joe's weed pot: a pot, weeds, light it, use it on a rat hole (the wiki, rev 4300454).
+[opheldu,weeds]
+if (last_useitem = pot_empty) {
+    inv_del(inv, weeds, 1);
+    inv_del(inv, pot_empty, 1);
+    inv_add(inv, ratcatchers_weedpot, 1);
+    mes("You fill the pot with weeds.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[opheldu,ratcatchers_weedpot]
+if (last_useitem = tinderbox) {
+    inv_del(inv, ratcatchers_weedpot, 1);
+    inv_add(inv, ratcatchers_smokey_weedpot, 1);
+    mes("You light the weeds in the pot.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[oplocu,ratcatchers_rathole5]
+if (last_useitem ! ratcatchers_smokey_weedpot | %ratcatch_var ! ^ratcatch_smoking) {
+    mes("Nothing interesting happens.");
+    return;
+}
+inv_del(inv, ratcatchers_smokey_weedpot, 1);
+inv_add(inv, pot_empty, 1);
+if (%ratcatch_catknowsdrill = 0 | inv_total(worn, twocats_amuletofcatspeak) = 0) {
+    mes("The rats quickly scamper back into their hole as soon as the smoke clears.");
+    return;
+}
+// No source found: the two-cat drill's exact steps; the cat's lesson sets ratcatch_catknowsdrill.
+%ratcatch_var = ^ratcatch_to_face;
+
+[opnpc1,vc_smokin_joe]
+if (%ratcatch_var < ^ratcatch_king_dead) {
+    ~chatnpc("<p,neutral>I have no work for you yet.");
+} else if (%ratcatch_var = ^ratcatch_king_dead) {
+    ~chatnpc("<p,neutral>Fill a pot with weeds, light it and use it on a rat hole.");
+    %ratcatch_var = ^ratcatch_smoking;
+} else if (%ratcatch_var = ^ratcatch_smoking) {
+    ~chatnpc("<p,neutral>Use the smoking pot on the rat hole.");
+} else if (%ratcatch_var = ^ratcatch_to_face) {
+    ~chatnpc("<p,happy>Look for 'The Face' in Port Sarim.");
+} else {
+    ~chatnpc("<p,happy>Thanks for your help.");
+}
+
+[opnpc1,vc_face]
+if (%ratcatch_var = ^ratcatch_to_face) {
+    ~chatnpc("<p,neutral>Felkrash wants to speak to you.");
+    %ratcatch_var = ^ratcatch_felkrash;
+} else if (%ratcatch_var = ^ratcatch_felkrash_task | %ratcatch_var = ^ratcatch_story) {
+    ~chatnpc("<p,neutral>Belle was a snake charmer's friend. The snake charmer in Pollnivneach can help.");
+    %ratcatch_var = ^ratcatch_story;
+} else {
+    ~chatnpc("<p,neutral>Hello there.");
+}
+
+[opnpc1,vc_felkrash_the_bard]
+if (%ratcatch_var = ^ratcatch_felkrash) {
+    ~chatnpc("<p,neutral>I need the port rid of every rat with one action.");
+    %ratcatch_var = ^ratcatch_felkrash_task;
+} else if (%ratcatch_var = ^ratcatch_played) {
+    ~chatnpc("<p,happy>I can only train overgrown cats into wilycats.");
+    queue(rat_catchers_complete, 0, 0);
+    %ratcatch_var = ^ratcatch_complete;
+    ~send_quest_progress(^questlist_rat_catchers, %ratcatch_var, ^rat_catchers_complete);
+} else {
+    ~chatnpc("<p,neutral>Hello.");
+}
+
+// 2011's: haggled music scroll price: coins in the pouch + 1; 100 after walking away; 50 with a ring of charos (a).
+[opnpc1,ali_the_snake_charmer]
+if (%ratcatch_var ! ^ratcatch_story) {
+    ~chatnpc("<p,neutral>The snake charmer plays on.");
+    return;
+}
+def_int $price = calc(inv_total(inv, coins) + 1);
+if (inv_total(worn, ring_of_charos) > 0) {
+    $price = ^ratcatch_charos_price;
+} else if (~p_choice2(append(append("Pay ", tostring($price)), " coins."), 1, "Walk away slowly.", 2) = 2) {
+    $price = ^ratcatch_haggle_price;
+}
+if (inv_total(inv, coins) < $price) {
+    ~chatnpc("<p,neutral>You do not have enough coins.");
+    return;
+}
+inv_del(inv, coins, $price);
+inv_add(inv, ratcatchers_music, 1);
+if (inv_total(inv, snake_flute) = 0) {
+    inv_add(inv, snake_flute, 1);
+}
+%ratcatch_var = ^ratcatch_scroll;
+
+// Playing the flute near Felkrash. No source found: the 282/283 composer is not built, so Play is the outcome.
+[opheld1,snake_flute]
+if (%ratcatch_var = ^ratcatch_scroll & inv_total(inv, ratcatchers_music) > 0 & distance(coord, ^ratcatch_quay) <= 20) {
+    mes("Rats start appearing out of nowhere, seemingly drawn to your music.");
+    p_delay(3);
+    mes("Each rat in turn throws itself into the water and drowns.");
+    %ratcatch_var = ^ratcatch_played;
+    return;
+}
+mes("You play a tune on the flute.");

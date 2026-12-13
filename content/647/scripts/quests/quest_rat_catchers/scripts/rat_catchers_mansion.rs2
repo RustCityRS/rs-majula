@@ -1,0 +1,101 @@
+// 2011's: reading the directions only works from Ardougne; "Follow the directions to the house."
+[opheld1,ratcatchers_party_directions]
+if (%ratcatch_var < ^ratcatch_directions) {
+    mes("You can't make sense of the directions.");
+    return;
+}
+if (~p_choice2("Follow the directions to the house.", 1, "Follow the directions another time.", 2) = 2) {
+    return;
+}
+// No source found: the Ardougne zone for the directions.
+if (inzone(0_40_50_0_0, 0_41_53_63_63, coord) = false) {
+    mes("You must be in Ardougne to follow the directions.");
+    return;
+}
+~p_telejump_safe(^ratcatch_gates);
+settimer(rat_catchers_guard, 1);
+
+[timer,rat_catchers_guard]
+if (inzone(^ratcatch_manor_sw, ^ratcatch_manor_ne, coord) = false | %ratcatch_var >= ^ratcatch_manor_clear) {
+    cleartimer(rat_catchers_guard);
+    return;
+}
+// No source found: the guards' facing (a quarter turn every ^ratcatch_guard_turn ticks) and reach.
+def_int $dir = modulo(divide(map_clock, ^ratcatch_guard_turn), 4);
+def_coord $me = coord;
+npc_huntall($me, ^ratcatch_guard_reach, 0);
+while (npc_findnext = true) {
+    if (~rat_catchers_is_guard(npc_type) = false) {
+        continue;
+    }
+    def_coord $g = npc_coord;
+    def_int $dx = calc(coordx($me) - coordx($g));
+    def_int $dz = calc(coordz($me) - coordz($g));
+    // 100 degree field of view (+/-50): facing component positive and cos^2(50) >= 0.413449.
+    def_int $dot = 0;
+    if ($dir = 0) { $dot = $dz; }
+    else if ($dir = 1) { $dot = $dx; }
+    else if ($dir = 2) { $dot = calc(0 - $dz); }
+    else { $dot = calc(0 - $dx); }
+    if ($dot > 0 & calc($dot * $dot * 1000000) >= calc(413449 * ($dx * $dx + $dz * $dz)) & lineofsight($g, $me) = true) {
+        npc_say("Halt thief!");
+        mes("You've been spotted and teleported a small distance away.");
+        ~p_telejump_safe(^ratcatch_gates);
+        return;
+    }
+}
+
+[proc,rat_catchers_is_guard](npc $type)(boolean)
+return($type = ratcatcher_chiefguard | $type = ratcatcher_staticguard | $type = ratcatcher_guard_left_back | $type = ratcatcher_guard_left_front | $type = ratcatcher_guard_left_fullback | $type = ratcatcher_guard_left_inside | $type = ratcatcher_guard_left_mid | $type = ratcatcher_guard_right_back | $type = ratcatcher_guard_right_front | $type = ratcatcher_guard_right_fullback | $type = ratcatcher_guard_right_inside | $type = ratcatcher_guard_right_mid);
+
+// Cat hunt hooks called from the pet cat's "chase vermin" op (quest_fluffs/pet.rs2).
+[proc,ratcatch_sewer_kill]
+if (%ratcatch_var = ^ratcatch_task8 & %ratcatch_ometer < ^ratcatch_sewer_rats) {
+    %ratcatch_ometer = calc(%ratcatch_ometer + 1);
+}
+
+[proc,ratcatch_cat_hunt]()(boolean)
+// 2011's: the king rat is fought from the broken wall in the warehouse.
+if (%ratcatch_var = ^ratcatch_king_rat & distance(coord, 1_51_52_6_52) <= 3) {
+    return(~ratcatch_king_rat_start);
+}
+if (%ratcatch_var ! ^ratcatch_directions | inzone(^ratcatch_manor_sw, ^ratcatch_manor_ne, coord) = false) {
+    return(false);
+}
+def_int $i = 1;
+while ($i <= ^ratcatch_manor_rats) {
+    def_npc $type = vc_partyrat_multi1;
+    def_int $off = %vc_raton_off1;
+    switch_int ($i) {
+        case 2 : $type = vc_partyrat_multi2; $off = %vc_raton_off2;
+        case 3 : $type = vc_partyrat_multi3; $off = %vc_raton_off3;
+        case 4 : $type = vc_partyrat_multi4; $off = %vc_raton_off4;
+        case 5 : $type = vc_partyrat_multi5; $off = %vc_raton_off5;
+        case 6 : $type = vc_partyrat_multi6; $off = %vc_raton_off6;
+    }
+    if ($off = 0 & .npc_find(coord, $type, 10, 1) = true) {
+        if (random(2) ! 0) {
+            mes("The rat manages to get away!");
+            return(true);
+        }
+        say("Hey well done puss, you got it!");
+        switch_int ($i) {
+            case 1 : %vc_raton_off1 = 1;
+            case 2 : %vc_raton_off2 = 1;
+            case 3 : %vc_raton_off3 = 1;
+            case 4 : %vc_raton_off4 = 1;
+            case 5 : %vc_raton_off5 = 1;
+            case 6 : %vc_raton_off6 = 1;
+        }
+        if (~p_choice2("Do you want to add a rat to the pole?", 1, "No", 2) = 1) {
+            mes("You add a rat to the pole.");
+        }
+        if (%vc_raton_off1 + %vc_raton_off2 + %vc_raton_off3 + %vc_raton_off4 + %vc_raton_off5 + %vc_raton_off6 >= ^ratcatch_manor_rats) {
+            %ratcatch_var = ^ratcatch_manor_clear;
+            ~p_telejump_safe(^ratcatch_gates);
+        }
+        return(true);
+    }
+    $i = calc($i + 1);
+}
+return(false);

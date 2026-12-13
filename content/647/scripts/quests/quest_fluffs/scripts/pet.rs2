@@ -194,6 +194,10 @@ if (oc_category(nc_param(npc_type, pet_item_id)) = overgrown) {
     mes("The cat is just too big to catch vermin.");
     return;
 }
+// Rat Catchers: the manor's rats and the king rat are not category rat.
+if (~ratcatch_cat_hunt = true) {
+    return;
+}
 if (.npc_find(coord, rat, 10, 1) = true) {  
     def_int $chance = random(2); //50%
     def_int $vermin = getbit_range(%cat_growth, 20, 26);
@@ -221,6 +225,7 @@ if (.npc_find(coord, rat, 10, 1) = true) {
         return;
     }
     .npc_del;
+    ~ratcatch_sewer_kill;
     npc_say("MeeeoooooW!");
     say("Hey well done kitty, you got it!"); //"kitty" guessed
     %cat_growth = setbit_range_toint(%cat_growth, min(100,max(calc($vermin + 1),-1)), 20, 26);

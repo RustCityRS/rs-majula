@@ -1,0 +1,30 @@
+[label,questlist_rat_catchers]
+def_string $text;
+// No source found: the journal wording; stage order from the 2011 wiki (revision 4300454).
+if (%ratcatch_var = ^ratcatch_not_started) {
+    $text = "@dbl@I can start this quest by talking to @dre@Gertrude@dbl@ in the house west of Varrock, once I have@dre@ a cat@dbl@.";
+} else if (%ratcatch_var >= ^ratcatch_complete) {
+    $text = "@str@I caught rats for Phingspet and Grimesquit, Jimmy Dazzler, Hooknosed Jack,|";
+    $text = append($text, "@str@Smokin' Joe and Felkrash, and the rats of Port Sarim drowned to a tune.||");
+    $text = append($text, "@red@QUEST COMPLETE!");
+} else {
+    $text = "@str@Gertrude told me of the Ratcatchers' work.||";
+    if (%ratcatch_var < ^ratcatch_pole) {
+        $text = append($text, "@dbl@I need my cat to @dre@catch eight rats@dbl@ in the @dre@sewers@dbl@ below Varrock.");
+    } else if (%ratcatch_var < ^ratcatch_to_jack) {
+        $text = append($text, "@dbl@I need to catch the rats in the @dre@mansion@dbl@ with my cat, as @dre@Jimmy Dazzler@dbl@ told me.");
+    } else if (%ratcatch_var < ^ratcatch_king_dead) {
+        $text = append($text, "@dbl@I need to help @dre@Hooknosed Jack@dbl@ rid the @dre@warehouse@dbl@ of rats.");
+    } else if (%ratcatch_var < ^ratcatch_to_face) {
+        $text = append($text, "@dbl@I need to help @dre@Smokin' Joe@dbl@ in @dre@Keldagrim@dbl@.");
+    } else {
+        $text = append($text, "@dbl@I need to rid @dre@Port Sarim@dbl@ of rats for @dre@Felkrash@dbl@.");
+    }
+}
+~quest_journal("Rat Catchers", $text);
+
+[queue,rat_catchers_complete]
+session_log(^log_adventure, "Quest complete: Rat Catchers");
+%qp = calc(%qp + ^rat_catchers_questpoints);
+stat_advance(thieving, calc(^ratcatch_reward_xp * 10));
+~send_quest_complete(^questlist_rat_catchers, null, 0, ^rat_catchers_questpoints, null);
