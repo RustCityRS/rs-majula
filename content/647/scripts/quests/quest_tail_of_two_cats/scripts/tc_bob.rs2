@@ -1,0 +1,200 @@
+// Bob is death_growncat_black ("Bob"), Neite twocats_niete_ ("Neite", visible from stage 60). Dialogue: wiki transcript oldid 10276741 (2014-03-16, closest available).
+[opnpc1,death_growncat_black]
+switch_int (%twocats_quest) {
+    case ^twocats_enchanted : @twocats_bob_found;
+    case ^twocats_found_bob, ^twocats_asked_gertrude :
+        ~chatplayer("<p,happy>Hi Bob!");
+        ~tc_bob("<p,neutral>Did you find out who my parents are?");
+        ~chatplayer("<p,neutral>Not yet. We're still looking.");
+    case ^twocats_reldo_done : @twocats_bob_robert;
+    case ^twocats_told_bob :
+        ~chatplayer("<p,happy>Hi Bob!");
+        ~tc_cat("<p,neutral>Bye, for now Bob. We're going to speak to the Sphinx.");
+    case ^twocats_cured : @twocats_bob_cutscene;
+    case ^twocats_cutscene_seen, ^twocats_complete : @twocats_bob_after;
+    // Bob's talk outside the quest is not built (no source).
+    case default : return;
+}
+
+// Neite's talk outside the cutscenes is not built (no source), so Neite has no opnpc1 script.
+
+[label,twocats_bob_found]
+~chatplayer("<p,happy>Bob! I've found you at last!");
+~tc_cat("<p,happy>Hi Bob!");
+~tc_bob("<p,neutral>Hi there, son.");
+~chatplayer("<p,angry>Don't start that again!");
+~tc_cat("<p,neutral>The humans have been looking for you. They get worried too easily.");
+~tc_bob("<p,sad>Ah, I should've realised Unferth would miss me.");
+~tc_cat("<p,quiz>What's up?");
+~tc_bob("<p,sad>Sigh. I can't believe it but I've fallen for Neite.");
+~chatplayer("<p,confused>Neite...now, I'm sure I've heard that name before...");
+~tc_bob("<p,happy>What a beauty she is. It's the way the shimmer from the hot sand makes her eyes sparkle, the way she flicks her tail as she leaps gracefully across the pyramids, the way she cleans herself after a good rat. As you humans would say, she's the cat's whiskers. Oh, how I long to be curled up with her in front of a log fire and a big bowl of tuna. Menaphos would be a great place to start a family.");
+~tc_cat("<p,shock>Wow! He's got it bad - real bad! I never thought I'd see the day.");
+~tc_bob("<p,sad>I know, but there is something about her. The way she...well, it's everything! Oh, the hidden pain of love. Love lies not with the eyes but with the mind, and therefore is the winged Cupid painted blind.");
+~chatplayer("<p,sad>I'm starting to feel sick...");
+~tc_bob("<p,sad>I haven't been home because I wanted to be alone.");
+~tc_cat("<p,quiz>Does Neite feel the same way about you?");
+~tc_bob("<p,sad>She said she has feelings for me, but would never get involved with anyone with no family or status.");
+~tc_cat("<p,quiz>Don't you know who your parents are?");
+~tc_bob("<p,sad>All I know is that Gertrude found me on her doorstep one day. She looked after me when I was a kitten.");
+~chatplayer("<p,quiz>The crazy cat lady?");
+~tc_cat("<p,quiz>Don't you have any memory of your parents?");
+~tc_bob("<p,sad>Nothing! The farthest back I can remember is Gertrude looking after me.");
+~tc_cat("<p,neutral>Player, let's go and talk to Gertrude; perhaps she knows who Bob's parents are.");
+~chatplayer("<p,confused>Do I look like a matchmaker?");
+~tc_cat("<p,neutral>Come on! We can help Bob.");
+%twocats_quest = ^twocats_found_bob;
+~send_quest_progress(^questlist_twocats, %twocats_quest, ^twocats_complete);
+
+[label,twocats_bob_robert]
+~chatplayer("<p,happy>Hi Bob!");
+~tc_bob("<p,quiz>Did you find out who my parents are?");
+~chatplayer("<p,neutral>Not exactly...");
+~tc_cat("<p,happy>We think you are, or used to be, Robert the Strong!");
+~tc_bob("<p,confused>Robert the who?");
+~chatplayer("<p,bored>I thought this was stupid.");
+~tc_cat("<p,neutral>Robert the Strong was a great hero. You have no memory of him?");
+~tc_bob("<p,neutral>No, I'm afraid not.");
+~tc_cat("<p,quiz>Does a black panther called Odysseus ring any bells?");
+~tc_bob("<p,neutral>No...");
+~tc_cat("<p,quiz>What about the dragonkin? A vicious race of bird-like creatures?");
+~tc_bob("<p,neutral>Nothing...");
+~chatplayer("<p,sad>Looks like there's nothing else we can do, puss.");
+~tc_cat("<p,angry>I'm not done yet!");
+~tc_cat("<p,quiz>Do you remember when you were hypnotised by the Devourer?");
+~chatplayer("<p,confused>Well no... I was hypnotised!");
+~tc_cat("<p,laugh>Hehe!");
+~tc_cat("<p,neutral>The Sphinx understood how, if you were hypnotised, it might be possible to access Bob's memories of Robert the Strong.");
+~chatplayer("<p,confused>Sounds crazy... guess it might work!");
+~tc_cat("<p,neutral>Bye, for now Bob. We're going to speak to the Sphinx.");
+~tc_bob("<p,neutral>Bye.");
+%twocats_quest = ^twocats_told_bob;
+~send_quest_progress(^questlist_twocats, %twocats_quest, ^twocats_complete);
+
+// Bob's tale of his travels with Neite. The wiki describes a cutscene (camera, magic carpet, King Black Dragon, ship); the spoken lines are given
+// here without the camera work, which RuneScript cannot stage (named gap in the PR).
+[label,twocats_bob_cutscene]
+~chatplayer("<p,happy>Hi Bob! How's it hang... going?");
+~tc_bob("<p,happy>Wonderful! Neite and I have been all over RuneScape! We 'borrowed' a magic carpet...");
+~mesbox("At Sophanem.");
+~tc_bob("<p,quiz>Where do we turn here?");
+~chatnpc_specific("Neite", twocats_niete_, "<p,neutral>North, I think.");
+~tc_bob("<p,quiz>You think?");
+~chatnpc_specific("Neite", twocats_niete_, "<p,angry>Yes. North.");
+~chatnpc_specific("Neite", twocats_niete_, "<p,shock>Slow down!");
+~tc_bob("<p,quiz>For what?");
+~chatnpc_specific("Neite", twocats_niete_, "<p,shock>That camel!");
+~tc_bob("<p,confused>What camel?");
+~mesbox("At the King Black Dragon's lair.");
+~chatnpc_specific("Neite", twocats_niete_, "<p,worried>Are you sure this is a good idea?");
+~tc_bob("<p,happy>Yeah, the old King and I go way back.");
+~tc_bob("<p,happy>Hey, old King! How's things?");
+~chatnpc_specific("King Black Dragon", king_black_dragon_2642, "<p,bored>Same as always: adventurers trying to kill me.");
+~tc_bob("<p,neutral>There, there. Could be worse.");
+~chatnpc_specific("King Black Dragon", king_black_dragon_2642, "<p,neutral>I guess... one moment...");
+~chatnpc_specific("R4ng3rNo0b889", twocats_adventurer_cutscene, "<p,laugh>Lolz die noob!");
+~mesbox("The ranger gets killed.");
+~chatnpc_specific("King Black Dragon", king_black_dragon_2642, "<p,bored>See what I mean?");
+~tc_bob("<p,neutral>Mate! You need a new line of work.");
+~mesbox("At Sophanem again.");
+~chatnpc_specific("Neite", twocats_niete_, "<p,angry>I said left at the camel.");
+~tc_bob("<p,confused>What camel?");
+~chatnpc_specific("Neite", twocats_niete_, "<p,shock>You're too close to the pyramid!");
+~tc_bob("<p,angry>Do you want to drive?");
+~chatnpc_specific("Neite", twocats_niete_, "<p,confused>I think we're lost.");
+~tc_bob("<p,angry>No, I know where I'm going.");
+~chatnpc_specific("Neite", twocats_niete_, "<p,bored>Are we there yet?");
+~tc_bob("<p,neutral>No.");
+~chatnpc_specific("Neite", twocats_niete_, "<p,bored>Are we there yet?");
+~tc_bob("<p,angry>No!");
+~mesbox("At a ship in the sea.");
+~tc_bob("<p,laugh>I'm the King of RuneScape!");
+~chatplayer("<p,shock>Phew!");
+%twocats_quest = ^twocats_cutscene_seen;
+~send_quest_progress(^questlist_twocats, %twocats_quest, ^twocats_complete);
+@twocats_bob_menu;
+
+[label,twocats_bob_after]
+~chatplayer("<p,happy>Hi Bob!");
+@twocats_bob_menu;
+
+[label,twocats_bob_menu]
+def_int $option = ~p_choice2("Hi Bob, how's tricks?", 1, "Speak to me, Bob! Give me some wise words of advice!", 2);
+if ($option = 1) {
+    ~chatplayer("<p,happy>Hi Bob, how's tricks?");
+    ~tc_bob("<p,happy>Couldn't be better. Neite and I are happy as can be.");
+    return;
+}
+~chatplayer("<p,happy>Speak to me, Bob! Give me some wise words of advice!");
+~chatnpc_specific("Love Cats", death_growncat_black, "<p,neutral>Advice you want eh? Well, I could just enlighten you with a snippet of my vast knowledge.");
+~chatplayer("<p,happy>That would be fantastic! I heard you were very very wise indeed.");
+~chatnpc_specific("Love Cats", death_growncat_black, "<p,neutral>Well, I think I will let you decide that.");
+~chatplayer("<p,happy>OK, bamboozle me with your intelligence!");
+~chatnpc_specific("Love Cats", death_growncat_black, "<p,angry>Don't get distracted so easily! See, I'm distracting you right now!");
+
+// Gertrude: reached through gertrude.rs2 at stage 15.
+[label,twocats_gertrude]
+def_int $option = ~p_choice2("Ask about Bob's parents.", 1, "Talk about something else.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Hello again Gertrude.");
+    return;
+}
+~chatplayer("<p,happy>Hello again Gertrude!");
+~chatnpc("<p,happy>Welcome back adventurer! How is your cat?");
+~tc_cat("<p,neutral>I'm fine, thanks.");
+~chatplayer("<p,neutral>He says he's fine.");
+~chatnpc("<p,quiz>What can I do for you then? I hope it's not about death runes. I heard a terrible rumour you know.");
+~chatplayer("<p,confused>Death runes? No idea.... No, it's not that. I, erm...");
+~chatnpc("<p,neutral>Come on, spit it out.");
+~chatplayer("<p,sad>This is going to sound silly...");
+~chatnpc("<p,quiz>Why, are you going to talk in a stupid accent? Go on, try me.");
+~chatplayer("<p,neutral>Ok... Well... Do you know who Bob's parents are?");
+~chatnpc("<p,quiz>Bob.... you mean the big tomcat who hangs around the Heroes' guild? No, I'm afraid I don't know a lot about him. People round here know I care for sick and abandoned animals, and one day I found a basket with a kitten inside left on my doorstep. I brought him up as best I could and he soon learnt to take care of himself. He really was an amazing little thing. There was this one time when.....");
+~tc_cat("<p,angry>We don't have time for this - Bob could be in trouble! Tell her to get on with it.");
+~chatnpc("<p,shock>Crumbs! Your cat's quite noisy isn't it? Is everything OK?");
+~chatplayer("<p,shock>No, it's erm... It needs to be taken to the vets, URGENTLY. For an emergency AMPUTATION!");
+~tc_cat("<p,angry>I do hope you're joking. These claws are real, you know; none of your bronze nonsense.");
+~chatplayer("<p,neutral>See, it just can't stop howling. Allergic to cat hair apparently. Anyway, you were talking about Bob's parents.");
+~chatnpc("<p,confused>Oh was I... Oh yes, well, I'm afraid I don't know anything about them adventurer.");
+~tc_cat("<p,quiz>Hang on, maybe this is something to do with the legend. Yes, it just might! Have you ever heard of Robert the Strong?");
+~chatplayer("<p,confused>Vaguely?");
+~tc_cat("<p,neutral>Ask Gertrude if she knows anything.");
+~chatplayer("<p,quiz>Hmm... Gertrude, do you know anything of the legend, Robert the Strong?");
+~chatnpc("<p,neutral>No, sorry. If it's a legend, it's Reldo you need to talk to. He's in Varrock palace library, knows all about that kind of thing.");
+~tc_cat("<p,happy>Good old Gertrude! Come on, lets go.");
+~chatplayer("<p,confused>But...");
+~tc_cat("<p,neutral>I'll explain later.");
+%twocats_quest = ^twocats_asked_gertrude;
+// Reldo holds a book (npc reldo_withbook) while the legend is being researched; the trigger is ours.
+%twocats_reldo = 1;
+~send_quest_progress(^questlist_twocats, %twocats_quest, ^twocats_complete);
+
+// Reldo: reached through reldo.rs2 at stage 20.
+[label,twocats_reldo]
+~chatnpc("<p,neutral>Hello.");
+~chatplayer("<p,neutral>Hello Reldo.");
+~tc_cat("<p,neutral>Go on, ask him.");
+~chatplayer("<p,neutral>Ok, ok. I'm on it.");
+~chatplayer("<p,quiz>Do you know anything about Robert the Strong?");
+~chatnpc("<p,quiz>Hmm... wow... let me see... there is a mention of him in one of my books on the history of RuneScape.");
+~chatnpc("<p,neutral>Fourth Age... Popular Lore... Ah here we are, Robert the Strong! 'Not much is known about the hero called by the people of Asgarnia: Robert the Strong. Most folk tales describe him as being taller than the tallest human and far stronger than the strongest man. He wields a six foot tall longbow and travels with his faithful panther Odysseus. He is said to have had a personal crusade against the Dragonkin...'");
+~chatplayer("<p,quiz>Dragonkin?");
+~chatnpc("<p,neutral>I'm coming to that. 'The stories tell of the Dragonkin being an intelligent race of bird like creatures that walked rather than used their wings. They are said to be immortal but cannot reproduce, because of this they became very afraid of death and shunned all other races. The Dragonkin made corrupted versions of themselves for protection, what we now know as dragons.'");
+~chatnpc("<p,neutral>Well that's everything we know about him and that is from folk tales.");
+~chatplayer("<p,confused>Doesn't sound very believable.");
+~chatnpc("<p,neutral>Very little is known about this early part of RuneScape, but unlike many scholars, I believe that folk tales are based on events that actually happened. It is the way history has been passed down generations before we had a way of recording it.");
+~chatplayer("<p,neutral>Thank you Reldo, you've been most... helpful.");
+~chatplayer("<p,confused>That was a nice tale for mothers to tell their children but I don't see how this helps Bob?");
+~tc_cat("<p,quiz>Don't you think it's odd that no one knows where Bob came from?");
+~chatplayer("<p,confused>I guess, but he's just a cat... right?");
+~tc_cat("<p,angry>I hoped that you would've realised that there's more to cats than humans believe!");
+~chatplayer("<p,angry>Ok, ok! I get your point, after all I'm being dragged round RuneScape by... my cat!");
+~tc_cat("<p,neutral>I wouldn't say dragged, let's call it a partnership.");
+~chatplayer("<p,neutral>Ok!");
+~chatplayer("<p,quiz>So you are saying that Robert the Strong is... is...");
+~chatplayer("<p,shock>Bob?!");
+~tc_cat("<p,happy>Let's ask Bob!");
+~chatplayer("<p,happy>Let's go!");
+%twocats_quest = ^twocats_reldo_done;
+%twocats_reldo = 0;
+~send_quest_progress(^questlist_twocats, %twocats_quest, ^twocats_complete);

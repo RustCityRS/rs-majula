@@ -1,0 +1,35 @@
+// The Apothecary and the hats. Dialogue: wiki transcript oldid 10276741 ("Talking to the Apothecary").
+[label,twocats_apothecary]
+def_int $option = ~p_choice2("Tell the Apothecary that Unferth is ill.", 1, "Talk about something else.", 2);
+if ($option = 2) {
+    @apothecary_standard;
+}
+~chatplayer("<p,sad>Hello Apothecary, Unferth has fallen ill. Could you go and see him please?");
+~chatnpc("<p,angry>That Unferth! Honestly, I have been to see him more times than my Mother's hair has fallen out!");
+~tc_cat("<p,angry>I never did like that guy.");
+~chatplayer("<p,happy>I'm beginning to agree with you!");
+~chatplayer("<p,quiz>What can I do with Unferth?");
+~tc_cat("<p,neutral>I have a few suggestions.");
+~chatnpc("<p,neutral>It's quite simple. Unferth is what we call a hypochondriac; he isn't ill but he thinks he is. All you need to do is convince him you are a Doctor or a Nurse and give him a potion to make him 'better'.");
+~chatplayer("<p,quiz>How do I make Unferth believe I am a Doctor or Nurse?");
+~chatnpc("<p,neutral>Easy, make sure you are dressed in white robes and take one of these hats to wear.");
+def_int $hat = ~p_choice2("Nurse's hat.", 1, "Doctor's hat.", 2);
+// Taking the other hat swaps it: the one you hold is handed back.
+inv_del(inv, twocats_nurses_hat, 1);
+inv_del(inv, twocats_doctors_hat, 1);
+if ($hat = 1) {
+    inv_add(inv, twocats_nurses_hat, 1);
+    ~mesbox("The Apothecary has given you a Nurse's Hat.");
+} else {
+    inv_add(inv, twocats_doctors_hat, 1);
+    ~mesbox("The Apothecary has given you a Doctor's Hat.");
+}
+%twocats_quest = ^twocats_hat;
+~send_quest_progress(^questlist_twocats, %twocats_quest, ^twocats_complete);
+~chatnpc("<p,neutral>Then all you need to do is give him a vial of water and he'll take it thinking it's a cure potion.");
+~chatplayer("<p,laugh>Haha!");
+if ($hat = 1) {
+    ~chatplayer("<p,happy>I always wanted to be a Nurse!");
+} else {
+    ~chatplayer("<p,happy>I always wanted to be a Doctor!");
+}

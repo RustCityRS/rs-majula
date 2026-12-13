@@ -7,6 +7,21 @@
 // after the quest's start and "About that book... where is it again?" before the book is read
 // (neither in 289). 2011 wraps the lines itself (289's | breaks dropped).
 [opnpc1,reldo_normal]
+@reldo_talk;
+
+[opnpc1,reldo_withbook]
+@reldo_talk;
+
+[label,reldo_talk]
+if (%twocats_quest = ^twocats_asked_gertrude) {
+    if (~p_choice2("Ask about Robert the Strong.", 1, "Talk about something else.", 2) = 1) {
+        @twocats_reldo;
+    }
+    @reldo_talk_other;
+}
+@reldo_talk_other;
+
+[label,reldo_talk_other]
 if(%phoenixgang = ^phoenixgang_read_book) {
     @reldo_read_book;
 }

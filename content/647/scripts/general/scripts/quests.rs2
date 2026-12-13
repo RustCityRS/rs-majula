@@ -136,6 +136,9 @@ if (%sheep = ^sheep_complete) {
 if (%fluffs = ^fluffs_complete) {
     $questpoints = add($questpoints, ^fluffs_questpoints); 
 }
+if (%twocats_quest = ^twocats_complete) {
+    $questpoints = add($questpoints, ^twocats_questpoints);
+}
 if (%demonslayer_main = ^demon_complete) {
     $questpoints = add($questpoints, ^demon_questpoints); 
 }

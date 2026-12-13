@@ -1,0 +1,54 @@
+// The enchanted Catspeak amulet: interface bob_locator_amulet. Whiskers (op1) rotate the nose anticlockwise / clockwise;
+// the eyes and mouth light when the nose faces Bob or when Bob is close (wiki, quest guide and Hild's instructions).
+// The nose has eight seqs in the cache (bob_locator_nose_north ... northwest), so eight directions are used; the 10-tile "very close" distance is unsourced.
+[opheld3,twocats_amuletofcatspeak]
+if (%twocats_quest < ^twocats_enchanted | %twocats_quest >= ^twocats_complete) {
+    // The amulet before and after the quest is not built (no source).
+    return;
+}
+%twocats_locator_direction = 0;
+if_openmain(bob_locator_amulet);
+if_setevents(bob_locator_amulet:bob_locator_l_whisker, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(bob_locator_amulet:bob_locator_r_whisker, -1, -1, ^if_op1, 0, 0, false, false);
+~tc_locator_refresh;
+settimer(twocats_tick, 10);
+
+[if_button1,bob_locator_amulet:bob_locator_l_whisker]
+%twocats_locator_direction = modulo(calc(%twocats_locator_direction + 7), 8);
+~tc_locator_refresh;
+
+[if_button1,bob_locator_amulet:bob_locator_r_whisker]
+%twocats_locator_direction = modulo(calc(%twocats_locator_direction + 1), 8);
+~tc_locator_refresh;
+
+[if_button1,bob_locator_amulet:bob_locator_close_button]
+if_close;
+
+[proc,tc_locator_refresh]
+def_seq $nose = bob_locator_nose_north;
+switch_int (%twocats_locator_direction) {
+    case 1 : $nose = bob_locator_nose_northeast;
+    case 2 : $nose = bob_locator_nose_east;
+    case 3 : $nose = bob_locator_nose_southeast;
+    case 4 : $nose = bob_locator_nose_south;
+    case 5 : $nose = bob_locator_nose_southwest;
+    case 6 : $nose = bob_locator_nose_west;
+    case 7 : $nose = bob_locator_nose_northwest;
+}
+if_setanim(bob_locator_amulet:bob_locator_nose_lights, $nose);
+~tc_bob_place;
+def_coord $bob = ~tc_bob_coord;
+def_boolean $lit = false;
+if (distance(coord, $bob) <= 10) {
+    $lit = true;
+}
+if (~tc_octant(calc(coordx($bob) - coordx(coord)), calc(coordz($bob) - coordz(coord))) = %twocats_locator_direction) {
+    $lit = true;
+}
+def_boolean $hide = true;
+if ($lit = true) {
+    $hide = false;
+}
+if_sethide(bob_locator_amulet:bob_locator_l_eye, $hide);
+if_sethide(bob_locator_amulet:bob_locator_r_eye, $hide);
+if_sethide(bob_locator_amulet:bob_locator_mouth, $hide);

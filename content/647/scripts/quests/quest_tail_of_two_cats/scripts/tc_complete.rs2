@@ -1,0 +1,145 @@
+// Unferth after Bob leaves: the illness, the doctor visit and the present. Dialogue: wiki transcript oldid 10276741.
+[label,twocats_unferth_ill]
+~chatplayer("<p,neutral>Hi Unferth, is there anything I can do for you?");
+~chatnpc("<p,sad>Ugh...");
+~tc_cat("<p,quiz>Now what?");
+~chatnpc("<p,sad>I don't feel so good...");
+~chatplayer("<p,sad>Oh dear! What's up?");
+~tc_cat("<p,neutral>Nothing, I bet.");
+~chatplayer("<p,angry>Shh!");
+~chatnpc("<p,sad>I think I need the Doctor...ugh...");
+~chatplayer("<p,quiz>What Doctor is that?");
+~chatnpc("<p,sad>Just a Doctor... please hurry... I don't think I'll last long...");
+~tc_cat("<p,angry>Snarl!");
+~chatplayer("<p,shock>We can't let Bob see him like this!");
+~tc_cat("<p,neutral>I guess you're right, there is the Apothecary in Varrock.");
+~chatplayer("<p,happy>Good idea!");
+
+[label,twocats_unferth_doctor]
+def_boolean $hat = false;
+def_obj $worn_hat = inv_getobj(worn, ^wearpos_hat);
+if ($worn_hat = twocats_doctors_hat | $worn_hat = twocats_nurses_hat) {
+    $hat = true;
+}
+// Unsourced: any torso and legs item counts as the white robes, hands must be empty (spec) and a vial of water is carried.
+def_boolean $robes = false;
+if (inv_getobj(worn, ^wearpos_torso) ! null & inv_getobj(worn, ^wearpos_legs) ! null) {
+    $robes = true;
+}
+def_boolean $ready = false;
+if ($hat = true & $robes = true & inv_getobj(worn, ^wearpos_rhand) = null & inv_getobj(worn, ^wearpos_lhand) = null & inv_total(inv, vial_water) > 0) {
+    $ready = true;
+}
+if ($ready = false) {
+    if ($worn_hat = twocats_nurses_hat) {
+        ~chatplayer("<p,happy>Good day Unferth, I am Nurse <displayname>.");
+        ~chatnpc("<p,angry>No you're not! A Nurse wouldn't be holding that!");
+        return;
+    }
+    ~chatplayer("<p,happy>Good day Unferth, I am Doctor <displayname>.");
+    ~chatnpc("<p,angry>No you're not! A Doctor wouldn't be holding that!");
+    return;
+}
+if ($worn_hat = twocats_nurses_hat) {
+    ~chatplayer("<p,happy>Good day Unferth, I am Nurse <displayname>.");
+    ~chatnpc("<p,happy>I am glad to see you Nurse!");
+} else {
+    ~chatplayer("<p,happy>Good day Unferth, I am Doctor <displayname>.");
+    ~chatnpc("<p,happy>I am glad to see you Doctor!");
+}
+~chatnpc("<p,sad>I am not a well man!");
+~chatplayer("<p,quiz>What seems to be the problem?");
+if (~tc_cat_out = true) {
+    if (~tc_amulet_worn = true) {
+        ~tc_cat("<p,neutral>There's something wrong with his head.");
+    } else {
+        ~tc_cat("<p,neutral>Meow, meow.");
+        ~chatplayer("<p,confused>Hmm... My cat is trying to say something but I'm not wearing the Amulet of Catspeak.");
+    }
+}
+~chatnpc("<p,sad>My back hurts!");
+~chatplayer("<p,neutral>No problem...");
+~chatnpc("<p,sad>I think my arm is broken!");
+~chatplayer("<p,neutral>We can...");
+~chatnpc("<p,sad>Then there's my spleen!");
+~chatplayer("<p,confused>Your what...?");
+~chatnpc("<p,sad>My liver has packed in!");
+~chatplayer("<p,neutral>All you need to do is take this potion.");
+inv_del(inv, vial_water, 1);
+~mesbox("You give Unferth the 'potion'.");
+~chatnpc("<p,angry>Is that it?! I'm much more ill than that!");
+~tc_cat("<p,laugh>We could offer to bonk him on the head with a big hammer?");
+~chatplayer("<p,laugh>Hehe!");
+~chatnpc("<p,angry>Doctor Please take this seriously! I demand treatment!");
+~chatplayer("<p,happy>Of course sir! The potion I have given you is the latest technology. It cures all known illnesses, and a few unknown ones. It's what we call in the trade a 'miracle cure'.");
+~chatnpc("<p,shock>Wow! What can I say... I feel special!");
+~mesbox("Unferth drinks the 'potion'.");
+~chatplayer("<p,quiz>Do you feel better?");
+~chatnpc("<p,confused>I'm not sure...");
+~tc_cat("<p,shock>Argh!");
+~chatnpc("<p,shock>Wait! I feel something!");
+~chatnpc("<p,happy>Yes! I can feel the potion working...");
+~chatnpc("<p,happy>The pain has gone... I can walk on my leg...");
+~chatnpc("<p,happy>Doctor! I'm cured!");
+~chatplayer("<p,happy>That's... great!");
+~chatplayer("<p,sad>Phew!");
+~tc_cat("<p,neutral>Indeed. Bob should be back by now; let's go find him.");
+%twocats_quest = ^twocats_cured;
+~send_quest_progress(^questlist_twocats, %twocats_quest, ^twocats_complete);
+
+[label,twocats_unferth_present]
+~chatplayer("<p,happy>Hi Unferth!");
+~chatnpc("<p,happy>Hello! Bob came home today! I'm so happy!");
+~chatplayer("<p,happy>That's good news!");
+~chatnpc("<p,angry>Fat lot of use you were! He came home on his own!");
+~chatplayer("<p,confused>Er...");
+~tc_cat("<p,bored>This guy is unbelievable.");
+~chatplayer("<p,neutral>You're not wrong.");
+~chatnpc("<p,angry>Of course I'm not wrong.");
+~chatplayer("<p,neutral>I'll be going now.");
+~chatnpc("<p,neutral>Before you go, I found the strangest thing. There was a package left under the bed, it's addressed to you.");
+if (inv_freespace(inv) < 1) {
+    ~mesbox("You need some free space to take the package.");
+    return;
+}
+inv_add(inv, twocats_present, 1);
+~mesbox("Unferth gives you a package.");
+queue(twocats_complete, 0, 0);
+
+[queue,twocats_complete]
+session_log(^log_adventure, "Quest complete: A Tail of Two Cats");
+%twocats_quest = ^twocats_complete;
+%qp = calc(%qp + ^twocats_questpoints);
+~send_quest_complete2(^questlist_twocats, twocats_present, 0, ^twocats_questpoints, "You have completed A Tail of Two Cats!", "2 Antique lamps|Mouse toy|Enchanted Amulet of Catspeak");
+
+// The present (obj twocats_present): wiki oldid 517237 gives 2 antique lamps and a mouse toy.
+[opheld1,twocats_present]
+if (inv_freespace(inv) < 2) {
+    mes("You need more free inventory space.");
+    return;
+}
+inv_del(inv, twocats_present, 1);
+inv_add(inv, twocats_rewardlamp, 2);
+inv_add(inv, twocats_mouse_toy, 1);
+~mesbox("You open the package and find two antique lamps and a mouse toy.");
+
+// Antique lamp: 2500 XP in a stat above level 30 (wiki oldid 517237), through the genie lamp interface like romcom_lamp.rs2.
+[opheld1,twocats_rewardlamp]
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_twocats;
+if_openmain(interface_134);
+
+[label,twocats_lamp_confirm](stat $stat)
+if (stat_base($stat) <= 30) {
+    ~mesbox("@red@This skill is not high enough to gain experience from this lamp.");
+    return;
+}
+if_close;
+inv_del(inv, twocats_rewardlamp, 1);
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_genie;
+stat_advance($stat, 25000);
+sound_synth(found_gem, 1, 0);
+~mesbox("@dbl@Your wish has been granted!|You have been awarded 2500 <enum(stat, string, stat_names, $stat)> experience!");

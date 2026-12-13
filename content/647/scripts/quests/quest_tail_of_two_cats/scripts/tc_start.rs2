@@ -1,0 +1,169 @@
+// Dialogue: the wiki "A Tail of Two Cats/Transcript" (oldid 10276741, 2014-03-16, closest available; it post-dates 2011) and the quest guide, rs-majula-spec 647/quests/tail_of_two_cats.toml.
+// Unferth is a multinpc on varbit twocats_chores_tidyhuman; every hair variant opens the same dialogue.
+[opnpc1,twocats_unferth] @twocats_unferth;
+[opnpc1,twocats_unferth_bald] @twocats_unferth;
+[opnpc1,twocats_unferth_shorthair] @twocats_unferth;
+[opnpc1,twocats_unferth_mediumhair] @twocats_unferth;
+[opnpc1,twocats_unferth_spikeyhair] @twocats_unferth;
+[opnpc1,twocats_unferth_longhair] @twocats_unferth;
+
+[label,twocats_unferth]
+switch_int (%twocats_quest) {
+    case ^twocats_not_started : @twocats_unferth_start;
+    case ^twocats_started, ^twocats_enchanted, ^twocats_found_bob, ^twocats_asked_gertrude, ^twocats_reldo_done, ^twocats_told_bob :
+        ~chatplayer("<p,neutral>Hi Unferth.");
+        ~chatnpc("<p,sad>Have you found Bob yet? I haven't seen him for a week!");
+        ~tc_cat("<p,bored>What a wet blanket.");
+        ~chatplayer("<p,neutral>Not yet, but I'm working on it.");
+    case ^twocats_chores :
+        ~chatplayer("<p,neutral>Hi Unferth, I'm doing some ch...");
+        ~tc_cat("<p,angry>Hiss!");
+        ~chatplayer("<p,shock>What?!");
+        ~tc_cat("<p,neutral>Don't tell him you're doing his chores.");
+        ~tc_cat("<p,neutral>Part of the cat-human relationship is to let them believe they are in control.");
+        ~chatplayer("<p,neutral>Ah... OK.");
+        ~chatplayer("<p,neutral>Never mind.");
+        ~chatnpc("<p,angry>Hmph.");
+    case ^twocats_ill : @twocats_unferth_ill;
+    case ^twocats_hat : @twocats_unferth_doctor;
+    case ^twocats_cured :
+        ~chatplayer("<p,happy>Hi Unferth! How are you feeling?");
+        ~chatnpc("<p,happy>Much better, thank you Doctor!");
+    case ^twocats_cutscene_seen : @twocats_unferth_present;
+    case default :
+        ~chatplayer("<p,happy>Hi Unferth!");
+        ~chatnpc("<p,happy>Hello! Bob came home today! I'm so happy!");
+        ~chatplayer("<p,happy>That's good news!");
+        ~chatnpc("<p,angry>Fat lot of use you were! He came home on his own!");
+        ~chatplayer("<p,confused>Er...");
+        ~tc_cat("<p,bored>This guy is unbelievable.");
+        ~chatplayer("<p,neutral>You're not wrong.");
+        ~chatnpc("<p,angry>Of course I'm not wrong.");
+        ~chatplayer("<p,neutral>I'll be going now.");
+}
+
+[label,twocats_unferth_start]
+if (%fluffs ! ^fluffs_complete) {
+    // Unferth's reply without Gertrude's Cat is not built (no source).
+    return;
+}
+if (~tc_cat_out = false) {
+    // Unferth's reply without a cat out is not built (no source).
+    return;
+}
+if (~tc_amulet_worn = false) {
+    // The dialogue without the Amulet of Catspeak worn is not built (no source).
+    return;
+}
+~chatnpc("<p,neutral>Hello, I see you have a cat.");
+~tc_cat("<p,neutral>Meow.");
+~chatplayer("<p,happy>Indeed I do! Do you have a cat?");
+~chatnpc("<p,happy>I do! His name is Bob but I can't find him!");
+~chatplayer("<p,sad>Oh dear...");
+~chatnpc("<p,sad>I haven't seen him for a week! What am I to do?!");
+~tc_cat("<p,bored>What a wet blanket. Bob can look after himself.");
+~chatplayer("<p,neutral>I know puss, but he is in distress.");
+~chatnpc("<p,confused>Whaa...");
+~chatplayer("<p,neutral>Never mind.");
+def_int $option = ~p_choice2("I'll help you.", 1, "Good bye.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Good bye.");
+    return;
+}
+~chatplayer("<p,happy>Tell you what. I'll help you!");
+~chatnpc("<p,happy>Would you? Oh that would be so great!");
+~chatnpc("<p,sad>I don't want to leave the house in case Bob comes back.");
+~chatnpc("<p,sad>He must be hungry by now!");
+~tc_cat("<p,angry>This guy gets on my nerves.");
+~chatplayer("<p,angry>Shh!");
+~chatnpc("<p,confused>Huh?");
+~chatplayer("<p,neutral>Er... Where did you see Bob last?");
+~chatnpc("<p,neutral>Well he usually comes back to me once a week. Usually a Monday.");
+~chatplayer("<p,quiz>Wonder why on a Monday?");
+~chatnpc("<p,angry>Hmph, well this week he hasn't come back for his food and I'm worried.");
+~chatplayer("<p,quiz>So he could be anywhere?");
+~chatnpc("<p,neutral>I guess so.");
+~chatnpc("<p,happy>I've just had an idea!");
+~tc_cat("<p,laugh>Oh my, you win...a biscuit!");
+~chatplayer("<p,angry>Puss!");
+~chatnpc("<p,angry>Do you want to help or not?!");
+~chatplayer("<p,neutral>I said I would, didn't I?");
+~chatnpc("<p,neutral>Ok.");
+~chatnpc("<p,neutral>My friend Hild is cleverer than me...");
+~tc_cat("<p,bored>ANYONE would be 'cleverer'.");
+~chatplayer("<p,laugh>Hehe!");
+~chatnpc("<p,angry>This isn't funny!");
+~chatplayer("<p,sad>Sorry!");
+~chatnpc("<p,neutral>Where was I? Oh yes... my friend Hild might be able to locate where Bob is, she lives in the house just up the road.");
+~chatplayer("<p,happy>Ok. I'll go speak to her!");
+~chatnpc("<p,sad>Please hurry!");
+%twocats_quest = ^twocats_started;
+%twocats_chores_tidyhouse = 0;
+%twocats_chores_warmhuman = 0;
+%twocats_chores_feedhuman = 1;
+%twocats_chores_tidyhuman = 4;
+%twocats_chores_tidygarden = 0;
+~send_quest_progress(^questlist_twocats, %twocats_quest, ^twocats_complete);
+settimer(twocats_tick, 10);
+
+// Hild (npc death_woman_indoors1, cache name "Hild").
+[opnpc1,death_woman_indoors1]
+switch_int (%twocats_quest) {
+    case ^twocats_started : @twocats_hild_start;
+    // Hild's talk outside the quest is not built (no source).
+    case ^twocats_not_started : return;
+    case default : @twocats_hild_again;
+}
+
+[label,twocats_hild_start]
+~chatnpc("<p,neutral>Greetings Adventurer, why have you come to me in my abode?");
+~chatplayer("<p,neutral>Greetings Hild, I am trying to find Unferth's cat...");
+~tc_cat("<p,angry>Unferth's cat? Pfft! Unferth is Bob's human!");
+~chatplayer("<p,confused>What are you talking about?");
+~chatnpc("<p,neutral>Your cat speaks some truth, it is humans that misinterpret their relationship with cats.");
+~chatplayer("<p,shock>You understand what my cat is saying?!");
+~chatnpc("<p,neutral>Indeed.");
+~chatplayer("<p,confused>Er...");
+~tc_cat("<p,neutral>Bob didn't come home this week.");
+~chatnpc("<p,quiz>Hmm. This is not like Bob, I wonder what could be the problem?");
+~tc_cat("<p,neutral>I don't think there is a problem, Bob is probably chasing females again.");
+~chatplayer("<p,angry>Hello? I'm still here!");
+~chatnpc("<p,neutral>I am sorry <displayname>. I will help Unferth find Bob, he has been a friend of mine for many years.");
+~chatplayer("<p,happy>Ah... good! He could be anywhere though!");
+if (~tc_amulet_worn = false & inv_total(inv, ics_little_amulet_of_catspeak) = 0) {
+    // Hild's reply without the amulet is not built (no source).
+    return;
+}
+~chatnpc("<p,neutral>I see you have an Amulet of Catspeak. If you open the amulet up, you will see contained inside is a mechanism. If this is enchanted correctly it can be used to locate a cat, in our case Bob. If you bring me five death runes then I will be able to perform the enchantment for you.");
+if (inv_total(inv, deathrune) < 5) {
+    // Hild's reply without the runes is not built (no source).
+    return;
+}
+if (inv_total(inv, ics_little_amulet_of_catspeak) = 0) {
+    // The amulet is worn; the wiki has the player hand it over.
+    ~chatnpc("<p,neutral>Take the amulet off and give it to me, so that I may perform the enchantment.");
+    return;
+}
+~chatplayer("<p,happy>I have the death runes with me now.");
+~chatnpc("<p,happy>Good. Give me the amulet so that I may perform the enchantment.");
+inv_del(inv, deathrune, 5);
+inv_del(inv, ics_little_amulet_of_catspeak, 1);
+~mesbox("You pass Hild the amulet.");
+inv_add(inv, twocats_amuletofcatspeak, 1);
+~mesbox("Hild gives you the enchanted amulet.");
+%twocats_quest = ^twocats_enchanted;
+~send_quest_progress(^questlist_twocats, %twocats_quest, ^twocats_complete);
+@twocats_hild_instructions;
+
+[label,twocats_hild_instructions]
+~chatnpc("<p,neutral>Using the enchanted amulet is easy; open up the amulet and you'll see a cat's face, use the whiskers to rotate the cat's nose. You'll see the nose move and the new direction highlighted. When the nose points in the direction that Bob is in, the eyes will light up and the mouth will open. You'll need to head in that direction and then check the direction again. If you are very close to Bob then the eyes and mouth will animate no matter which way the nose is pointing. That's all there is to it, good luck!");
+~chatplayer("<p,happy>Thanks!");
+
+[label,twocats_hild_again]
+~chatnpc("<p,neutral>Greetings Adventurer, how may I help you?");
+def_int $option = ~p_choice2("How do I use the enchanted amulet again?", 1, "Good bye.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>How do I use the enchanted amulet again?");
+    @twocats_hild_instructions;
+}
+~chatplayer("<p,neutral>Good bye.");
