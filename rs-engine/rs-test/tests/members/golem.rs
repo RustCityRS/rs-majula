@@ -10,7 +10,6 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
-use rs_ver::TypeId;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -48,6 +47,19 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     client.packets();
 }
 
+fn walkable(x: u16, level: u8, z: u16) -> bool {
+    !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
+}
+
+/// A walkable tile beside (x, z) on `level`.
+fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
+    [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| walkable(x, level, z))
+        .unwrap_or_else(|| panic!("a walkable tile beside {x}, {z}"))
+}
+
 fn login(engine: &mut Engine, name: &str) -> HarnessClient {
     let _ = engine.script_errors.take();
     engine.harness_reset();
@@ -68,7 +80,8 @@ fn the_last_statuette_turned_opens_the_portal() {
         set_bit(engine, &client, "golem_statuettestatusd", 1);
         // Alcove d at l42_76 (37, 32); the east statuette is turned to face right.
         let (x, z) = (42 * 64 + 37, 76 * 64 + 32);
-        engine.harness_telejump(client.pid, x - 1, 0, z);
+        let (sx, sz) = beside(x, 0, z);
+        engine.harness_telejump(client.pid, sx, 0, sz);
         settle(engine, &mut client, 3);
         let loc = engine
             .cache
@@ -109,7 +122,8 @@ fn elissa_answers_about_the_letter() {
                 )
             })
             .expect("Elissa is spawned");
-        engine.harness_telejump(client.pid, x + 1, level, z);
+        let (sx, sz) = beside(x, level, z);
+        engine.harness_telejump(client.pid, sx, level, sz);
         settle(engine, &mut client, 3);
         talk_to(&mut client, nid);
         let t = converse(
@@ -120,6 +134,5 @@ fn elissa_answers_about_the_letter() {
         );
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         assert!(t.said("Ah, so you've found the ruins of Uzer."), "{:?}", t.texts);
-        let _: Option<TypeId> = None;
     });
 }
