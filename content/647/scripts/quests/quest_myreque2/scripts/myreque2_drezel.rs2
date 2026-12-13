@@ -1,0 +1,90 @@
+// Drezel after Ivan reaches the temple (wiki transcript "In Aid of the Myreque", 2016 wikia copy).
+// The transcript lists the lines as one run; which lines are menu options, and their order, is not shown,
+// so the persuasion is built in the transcript's order behind a menu of its topics (listed for Tyler).
+[label,myreque2_drezel]
+def_int $stage = %myreque_2_quest;
+if ($stage >= ^myreque2_key_given) {
+    ~chatnpc("<p,neutral>Greetings again adventurer. How go your travels in Morytania? Is it as evil as I have heard?");
+    if (inv_total(inv, burgh_key) = 0 & inv_total(bank, burgh_key) = 0) {
+        @multi2("I've lost my library key.", myreque2_drezel_lost_key, "Thanks very much for your help so far, I really appreciate it.", myreque2_drezel_thanks);
+    }
+    @myreque2_drezel_thanks;
+}
+~chatnpc("<p,neutral>Greetings again adventurer. How go your travels in Morytania? Is it as evil as I have heard? Well done for bringing Ivan to the temple, <displayname>, he will be much safer here.");
+~chatplayer("<p,neutral>Yes, it seems to be getting more dangerous in Morytania all the time doesn't it?");
+~chatnpc("<p,neutral>Indeed it does my friend, but thanks to you, and the Myreque, we have at least the hope of finding salvation in this dark and oppressive land.");
+~chatplayer("<p,neutral>It's interesting that you talk about salvation, it appears we may find it in the most unlikely of places. Perhaps even in the history of this rotten land we could find some clue to aid us in our attempts to defeat Lowerniel and his Drakan clan.");
+~chatnpc("<p,neutral>Indeed my friend, history could be a good teacher for the best of us. Would that I had more knowledge on the subject, and perhaps a hint of the information which you have already found.");
+@multi5("Veliaf told me about Ivandis.", myreque2_drezel_veliaf, "I found out some things about Efaritay.", myreque2_drezel_efaritay, "What happened before in Morytania?", myreque2_drezel_before, "Can you give me more information about Veliaf?", myreque2_drezel_about_veliaf, "Ok, thanks.", myreque2_drezel_ok);
+
+[label,myreque2_drezel_ok]
+~chatplayer("<p,neutral>Ok, thanks.");
+
+[label,myreque2_drezel_thanks]
+~chatplayer("<p,happy>Thanks very much for your help so far, I really appreciate it.");
+~chatnpc("<p,neutral>I just hope that all our sacrifices are worth it and prove fruitful in the end.");
+
+[label,myreque2_drezel_lost_key]
+~chatplayer("<p,sad>I've lost my library key.");
+~chatnpc("<p,neutral>Ok, here's another one for you.");
+inv_add(inv, burgh_key, 1);
+~objbox(burgh_key, "Drezel gives you a strange key.", 250, 0, 0);
+~chatplayer("<p,happy>Thanks for that!");
+@myreque2_drezel_thanks;
+
+[label,myreque2_drezel_efaritay]
+~chatplayer("<p,neutral>I found out some things about Efaritay.");
+~chatnpc("<p,neutral>I'm sure that's fascinating for you my friend, but I'm not sure how that helps our situation here.");
+~chatplayer("<p,quiz>Do you know anything about it?");
+~chatnpc("<p,neutral>Nothing relevant. It is not pertinent to our problems.");
+@myreque2_drezel_ok;
+
+[label,myreque2_drezel_before]
+~chatplayer("<p,quiz>What happened before in Morytania?");
+~chatnpc("<p,neutral>Well it's certainly a colourful past, but I prefer to look to the future.");
+@myreque2_drezel_ok;
+
+[label,myreque2_drezel_about_veliaf]
+~chatplayer("<p,quiz>Can you give me more information about Veliaf?");
+~chatnpc("<p,neutral>He's certainly a good leader, but it's a tough job he has to do.");
+@myreque2_drezel_ok;
+
+[label,myreque2_drezel_veliaf]
+~chatplayer("<p,neutral>Veliaf told me about Ivandis.");
+~chatnpc("<p,neutral>Hmmm, how can I say this diplomatically, Veliaf is a good leader, but perhaps shouldn't be voicing ideas about religious history.");
+~chatplayer("<p,quiz>But you don't even know what he said about Ivandis?");
+~chatnpc("<p,neutral>I assume he's made suggestions that Ivandis isn't actually buried in this temple along with the other six priestly warriors? If he has made such a claim, it's not something I'm prepared to talk about.");
+~chatplayer("<p,quiz>So, you're sure Ivandis is buried here then?");
+~chatnpc("<p,neutral>If you don't mind me saying, that is a bit of a redundant question. Of course Ivandis and the rest of the seven priestly warriors are buried here.");
+~chatplayer("<p,quiz>So where did this rumour come from then?");
+~chatnpc("<p,angry>I don't have time to consider such pointless concerns. I am sorry to be so blunt, but it offends me that you challenge me on this. Please, unless you have something else to talk about, leave me alone.");
+~chatplayer("<p,quiz>What proof do you have that Ivandis is buried here?");
+~chatnpc("<p,angry>Servants of Saradomin are not concerned with trifling matters such as proof. We have our faith, and our faith guides us.");
+~chatplayer("<p,quiz>So you don't actually know for sure then that he is buried here then?");
+~chatnpc("<p,angry>Leave me now! Do not challenge me on matters of faith, it will be your undoing.");
+~chatplayer("<p,quiz>What do you know about the history of this area?");
+~chatnpc("<p,neutral>I know that this temple is built on the place where the holy seven warrior priests defended Misthalin against the encroaching evil of Morytania. I also know that their sanctified and holy remains rest peacefully in holy Saradomin's house.");
+~chatplayer("<p,quiz>Have you checked that then, have you seen their remains with your own eyes.");
+~chatnpc("<p,neutral>Well, not exactly...a pious follower of my Saradomin needs only the truth of his faith.");
+~chatplayer("<p,quiz>Is there somewhere that I might get more information about Ivandis?");
+~chatnpc("<p,neutral>What little information there is, is probably already known, to you.");
+~chatplayer("<p,quiz>So you have no further information on Ivandis that could possibly help me with my quest? Remember that this could potentially release the poor peoples of Morytania from their ill fated ends.");
+~chatnpc("<p,neutral>I have told you all I know...that is as much as I, or anyone, can do.");
+~chatplayer("<p,quiz>Will you let me check Ivandis' tomb in this temple?");
+~chatnpc("<p,angry>Absolutely not! What a disgrace that you should even ask! His remains pure and undisturbed beneath this hallowed earth! How could you even ask!");
+~chatplayer("<p,angry>We need to consider every possible thing which could help us!");
+~chatnpc("<p,angry>I don't see how that can help you! And if you continue in this vein, it will certainly hinder you for you shall not have my support!");
+~chatplayer("<p,quiz>Why are you so resistant to talking about history?");
+~chatnpc("<p,neutral>I am not resistant my friend, I just cannot see the use of it. I know only what I know and that is most likely what you know already!");
+~chatplayer("<p,angry>I think you're holding something back! We really need all the help we can get!");
+~chatnpc("<p,neutral>I understand that my friend, but digging up the remains of saintly heroes will not aid us in any way I can assure you!");
+~chatplayer("<p,sad>The lives of those pitiful few left in Morytania could rest on this!");
+~chatnpc("<p,sad>I would do all I could to help those...");
+~chatplayer("<p,neutral>Yes, so would I, so please, please, help me as much as you can.");
+~chatnpc("<p,sad>Very well, but there is only so much I can do...I am still a priest of Saradomin remember. I know not if this will help, but please take this key, it will allow you access to a secret library. In there you may find what you're looking for, but I pray you never reveal this to me.");
+inv_add(inv, burgh_key, 1);
+%myreque_2_quest = ^myreque2_key_given;
+~objbox(burgh_key, "Drezel gives you a strange key.", 250, 0, 0);
+~chatplayer("<p,sad>Very well then, Morytania is lost to ignorance.");
+~chatnpc("<p,angry>Not ignorance my friend, and if you give in so easily, perhaps the Myreque had better search for someone of more conviction.");
+~chatplayer("<p,neutral>Ok, thanks.");
