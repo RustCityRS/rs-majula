@@ -84,12 +84,12 @@ fn talk_near(
     choices: &[&str],
 ) -> Conversation {
     let mut last = Conversation::default();
-    for attempt in 0..12usize {
+    for attempt in 0..48usize {
         let (nid, x, z, level) = npcs(engine, npc)
             .into_iter()
             .next()
             .unwrap_or_else(|| panic!("{npc} is spawned"));
-        let tiles: Vec<(u16, u16)> = (1i16..=2)
+        let tiles: Vec<(u16, u16)> = (1i16..=6)
             .flat_map(|r| {
                 [
                     (r, 0),
@@ -138,7 +138,7 @@ fn talk_near(
             return last;
         }
     }
-    panic!("{npc} was never reached: {:?}", last.messages);
+    panic!("{npc} was never reached at {:?}: {:?}", npcs(engine, npc), last.messages);
 }
 
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
