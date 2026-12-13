@@ -8,7 +8,7 @@
 
 // The start requirements (the spec's requirements section: the wiki's quest page, revid 520352; the
 // cache's quest config 49 gives the same quests' varp values; struct_639 the four levels).
-[proc,roots_requirements](boolean)
+[proc,roots_requirements]()(boolean)
 if (%priestperil < ^priestperil_complete | %prieststart < ^priest_complete) {
     return(false);
 }
