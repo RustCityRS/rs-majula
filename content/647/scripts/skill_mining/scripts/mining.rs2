@@ -327,6 +327,15 @@ test_op(oploc1, loc_2311, 0_51_51_28_35);
 wait_for("mes", 10);
 assert_called_with("mes", "You swing your pick at the rock.");
 wait_for("mes", 100);
+// get_ore_normal rolls a 1-in-256 gem first, and a gem ends the swing with no ore, so swing again
+// until the silver comes (the roll depends on where the engine's random stands, not on this rock).
+def_int $tries = 0
+while (inv_total(inv, silver_ore) = 0 & $tries < 20) {
+    test_op(oploc1, loc_2311, 0_51_51_28_35);
+    wait_for("mes", 10);
+    wait_for("mes", 100);
+    $tries = calc($tries + 1);
+}
 assert_called_with("mes", "You manage to mine some silver.");
 assert_eq(inv_total(inv, silver_ore), 1)
 assert_eq(%mining_alkharid_silver_exhausted, 1)
