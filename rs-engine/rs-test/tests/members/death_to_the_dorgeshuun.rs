@@ -67,7 +67,7 @@ fn to_mistag(engine: &mut Engine, client: &HarnessClient) -> u16 {
 fn death_to_the_dorgeshuun_starts_at_mistag_after_the_lost_tribe() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let lost_tribe = varp(engine, "lost_tribe_quest");
+        let lost_tribe = varp(engine, "lost_tribe");
         let _ = engine.script_errors.take();
         engine.harness_reset();
         let mut client: HarnessClient = engine.harness_login_returning("dttd_2011").expect("login");
