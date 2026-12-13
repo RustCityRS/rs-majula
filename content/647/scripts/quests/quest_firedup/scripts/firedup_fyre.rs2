@@ -1,8 +1,7 @@
 // Squire Fyre (firedup_tender2), tender of the second beacon. Lines are T's.
 // No source found: Fyre's talk outside stages 30-80 (before the quest, after it); she gives her
 // first-talk menu.
-[opnpc1,firedup_tender2_child_pre] @firedup_fyre;
-[opnpc1,firedup_tender2_child_post] @firedup_fyre;
+[opnpc1,firedup_tender2] @firedup_fyre;
 
 [label,firedup_fyre]
 if (%firedup_quest >= ^firedup_lit_second & %firedup_quest <= ^firedup_topped_up) {

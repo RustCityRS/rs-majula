@@ -176,6 +176,15 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&
     let (x, z) = beside(c.x(), c.z());
     engine.harness_telejump(client.pid, x, 0, z);
     settle(engine, client, 3);
+    for dz in (-4i16..=4).rev() {
+        let row: String = (-6i16..=6)
+            .map(|dx| {
+                let (gx, gz) = (c.x().wrapping_add_signed(dx), c.z().wrapping_add_signed(dz));
+                if dx == 0 && dz == 0 { 'N' } else if rsmod::is_flagged(gx, gz, 0, 0x200000) { 'F' } else if rsmod::is_flagged(gx, gz, 0, 0x100) { 'L' } else if rsmod::is_flagged(gx, gz, 0, 0xFF) { 'w' } else { '.' }
+            })
+            .collect();
+        eprintln!("ngrid {row}");
+    }
     eprintln!("talk {who}: npc at {},{} player to {x},{z}", c.x(), c.z());
     talk_to(client, nid);
     for _ in 0..2 {

@@ -1,11 +1,10 @@
-// Blaze Sharpeye, head fire tender (firedup_tender1, C: _pre until quest completion, then _post
+// Blaze Sharpeye, head fire tender (firedup_tender1: the engine keys the click on the parent multinpc; its _pre form until completion, then _post
 // with Talk-to and Information). Every line is T's.
 // No source found: any chathead expression (T gives none); all use the neutral one.
 // No source found: what Blaze says to a player who has not been sent by King Roald (stage 0): he
 // gives his first talk.
 // No source found: Information (op3 of the _post form), the minigame's.
-[opnpc1,firedup_tender1_child_pre] @firedup_blaze;
-[opnpc1,firedup_tender1_child_post] @firedup_blaze;
+[opnpc1,firedup_tender1] @firedup_blaze;
 
 [label,firedup_blaze]
 if (%firedup_quest <= ^firedup_started) {
