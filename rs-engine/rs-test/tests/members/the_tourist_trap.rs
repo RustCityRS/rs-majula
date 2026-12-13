@@ -37,7 +37,7 @@ fn visitor(engine: &mut Engine, stage: i32) -> (HarnessClient, u16) {
                 n.npc.uid.nid(),
                 n.npc.pathing.coord.x(),
                 n.npc.pathing.coord.z(),
-                n.npc.pathing.coord.level(),
+                n.npc.pathing.coord.y(),
             )
         })
         .expect("Irena is spawned");
