@@ -1,0 +1,21 @@
+// In Pyre Need's stages: varbit phoenix_quest_var (bits 0-4 of varp phoenix_main_var).
+// 2011's: cache 786 quest config 87 (masterquestvarpbit=phoenix_quest_var,10,30) fixes 10 (started)
+// and 30 (complete) (^pyre_complete, general/configs/quest.constant); quest list row 146.
+^pyre_not_started = 0
+^pyre_started = 10
+// No source found: our own stage, between the ritual done and the priest's thanks.
+^pyre_ritual_done = 20
+
+// 2011's: spec 647/quests/in_pyre_need (wiki, 18 May 2011): Firemaking 55, Crafting 52, Fletching 53,
+// none boostable; Slayer 51 only for challenging the phoenix again.
+^pyre_req_firemaking = 55
+^pyre_req_crafting = 52
+^pyre_req_fletching = 53
+^pyre_req_slayer = 51
+
+// Rewards (wiki, 18 May 2011): 14,400 Firemaking, 12,500 Fletching, 11,556 Crafting xp, 5 quills.
+// stat_advance takes tenths of an xp.
+^pyre_reward_firemaking = 144000
+^pyre_reward_fletching = 125000
+^pyre_reward_crafting = 115560
+^pyre_reward_quills = 5
