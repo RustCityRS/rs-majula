@@ -91,7 +91,7 @@ if (%ics_little_var = ^ics_back_in_chamber) {
     ~chatnpc("<p,happy>Ah, there you are, <displayname>. I've been waiting for you. I must thank you again; your victory over The Devourer's beast was magnificent. It's only a pity that we haven't won an outright victory over her. Well, I'll just have to get used to these spots and the sour milk the cows are producing, not to mention those darned frogs outside.");
     ~chatplayer("<p,happy>I'm sure the frog problem could be solved easily enough. A few cats could go a long way in reducing their numbers.");
     ~chatnpc("<p,happy>You're right, of course. Anyway, where did I put that trinket I promised you? Ah, yes, I have it here. I'm sure you'll get a huge amount of enjoyment out of it.");
-    queue(ics_quest_complete, 0);
+    queue(ics_quest_complete, 0, 0);
     return;
 }
 if (%ics_little_var = ^ics_priest_dead) {
