@@ -313,6 +313,7 @@ fn zanik_returns_the_council_meets_and_she_runs() {
                 "You've been gone for months",
                 "Yes! What happened",
                 "Let's go",
+                "Zanik and I brought him down",
                 "What would happen",
                 "You should hand him over",
                 "She means well",
