@@ -303,7 +303,7 @@ fn the_first_beacon_dies_down_and_five_logs_restore_it() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "afu_topup", 50, BEACON1);
         set_bits(engine, &client, "firedup_2", 0, 2, 2);
-        let t = talk(engine, &mut client, "firedup_tender1", &["Oh, alright, then.", "When's all this to take place?"]);
+        let t = talk(engine, &mut client, "firedup_tender1", &["Oh, alright, then."]);
         says(&t, &["Do you see how the fire has died down?"]);
         assert_eq!(stage(engine, &client), 60);
         assert_eq!(loc1(engine, &client), 3, "the beacon is dying");
@@ -312,7 +312,7 @@ fn the_first_beacon_dies_down_and_five_logs_restore_it() {
         assert_eq!(held(engine, &client, "logs"), 0);
         assert_eq!(loc1(engine, &client), 2);
         assert_eq!(stage(engine, &client), 70);
-        let t = talk(engine, &mut client, "firedup_tender1", &[]);
+        let t = talk(engine, &mut client, "firedup_tender1", &["When's all this to take place?"]);
         says(&t, &["Brilliant work; an incandescent effort."]);
         assert_eq!(stage(engine, &client), 80);
         no_script_errors(engine, "topping up");
