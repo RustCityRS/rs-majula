@@ -255,6 +255,11 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> String {
                 log.push_str(&format!("(hp {})", engine.get_npc(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize]));
                 if !seen {
                     seen = true;
+                    if name == "general_khazard" {
+                        let c = engine.get_npc(nid).unwrap().npc.pathing.coord;
+                        let (sx, sz) = beside(c.x(), c.z(), c.y());
+                        engine.harness_telejump(client.pid, sx, c.y(), sz);
+                    }
                     engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
                 }
                 if tick % 15 == 0 {
