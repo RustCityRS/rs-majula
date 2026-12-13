@@ -203,7 +203,7 @@ fn back_to_my_roots_from_start_to_sealed_pot() {
         );
         assert_eq!(stage(engine, &client), 0, "not started before Yes");
         client.if_button(1, START_YES, 0xFFFF, TypeId::NULL);
-        converse(engine, &mut client, &[], 600);
+        converse(engine, &mut client, &[], 120);
         assert_eq!(stage(engine, &client), 1, "Horacio starts the quest");
 
         let again = talk(engine, &mut client, "horacio", &[]);
