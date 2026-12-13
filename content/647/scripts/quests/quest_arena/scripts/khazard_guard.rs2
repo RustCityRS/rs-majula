@@ -120,6 +120,7 @@ switch_int(%arenaquest) {
 ~chatnpc("<p,happy>Blimey this stuff is pretty good. It's not too strong is it?");
 ~chatplayer("<p,happy>No, not at all. You'll be fine.");
 ~mesbox("The guard quickly finishes the rest of the bottle and begins to sway slightly.");
+%arena_lazy_guard = 1; // cache multinpc fight_arena_lazy_multi_npc: 1 = khali_brew; derived, no recording
 ~chatnpc("<p,happy>That is some gooood stuff... yeah... wooh yeah!");
 ~chatplayer("<p,quiz>Are you alright?");
 ~chatnpc("<p,drunk>Yeesshh, hiccup! Oooh, maybe I sshould relax for a while.");
@@ -127,6 +128,7 @@ switch_int(%arenaquest) {
 %arenaquest = ^arena_given_khali_brew;
 inv_del(inv, khali_brew, 1);
 inv_add(inv, khazard_cellkeys, 1);
+%arena_lazy_guard = 3; // cache multinpc: 3 = out_cold_no_keys (keys handed over); derived, no recording
 ~chatnpc("<p,drunk>Yeesh, yes that shounds reasonable. Here, 'hiccup', take the keysch. Any trouble, you give... you givem a good beating.");
 ~chatplayer("<p,happy>No problem, I'll keep them in line.");
 

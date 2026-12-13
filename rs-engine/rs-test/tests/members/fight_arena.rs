@@ -1,7 +1,7 @@
 //! Fight Arena at 647: the player path from Lady Servil's request (arenaquest 0 -> 1), the guard's
 //! chest, the drunk guard and the Khali brew for the cell keys, to Lady Servil's reward. The fights
-//! between are set by stage (arenaquest 6..12) since their kill hooks need the arena's cutscene
-//! walk. Cache 786 quest `fightarena`: masterquestvarp arenaquest, 14 = done; wiki revid 532172
+//! between are played in `fight_arena_fights` (scorpion, Bouncer, General Khazard); the ogre fight
+//! is set by stage. Cache 786 quest `fightarena`: masterquestvarp arenaquest, 14 = done; wiki revid 532172
 //! (2011-05-13): 2 quest points, 1,000 coins, 12,175 Attack xp, 2,175 Thieving xp.
 
 #![cfg(all(since_647, before_742))]
@@ -9,6 +9,8 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcStat;
+use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_ver::TypeId;
@@ -212,6 +214,119 @@ fn fight_arena_player_path() {
             "2,175 Thieving xp (tenths)"
         );
         assert_eq!(p.vars.get(qp.g2()).as_int() - qp0, 2, "2 quest points");
+        assert_eq!(engine.script_errors.take().len(), 0);
+    });
+}
+
+fn npc_nid(engine: &Engine, name: &str) -> Option<u16> {
+    let want = id(engine, "npc", name);
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| n.npc.uid.nid())
+}
+
+/// Fights the named npc to the death: a hit or two from beaten, as the harness player's max hit is
+/// its login one. Returns the game messages.
+fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
+    let mut seen = false;
+    for tick in 0..600 {
+        engine.cycle();
+        if tick % 20 == 0 {
+            client.send(rs_protocol::network::game::client_prot::ClientProt::NoTimeout, &[]);
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            life::set(player, 99 * life::SCALE);
+        }
+        client.packets();
+        match npc_nid(engine, name) {
+            Some(nid) => {
+                if !seen {
+                    seen = true;
+                    engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+                }
+                if tick % 15 == 0 {
+                    client.op_npc(2, nid);
+                }
+            }
+            None if seen => {
+                for _ in 0..10 {
+                    engine.cycle();
+                }
+                return;
+            }
+            None => {}
+        }
+    }
+    panic!("{name} was not killed (seen {seen})");
+}
+
+#[test]
+fn fight_arena_fights() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("fightarenab").expect("login");
+        for _ in 0..10 {
+            engine.cycle();
+        }
+        for stat in ["attack", "strength", "defence"] {
+            client.client_cheat(&format!("setstat {stat} 99"));
+            for _ in 0..2 {
+                engine.cycle();
+            }
+        }
+        let qp = id(engine, "varp", "qp");
+        let qp0 = engine
+            .harness_player(client.pid)
+            .unwrap()
+            .vars
+            .get(qp.g2())
+            .as_int();
+
+        // Sent to the cells (9): Justin frees the scorpion.
+        set_stage(engine, &client, 9);
+        let t = talk(engine, &mut client, "justin_servil", &[]);
+        assert!(t.said("Don't worry, I'll get us out of here."), "{:?}", t.texts);
+        assert!(npc_nid(engine, "arena_scorpion").is_some(), "the scorpion is loosed");
+        kill(engine, &mut client, "arena_scorpion");
+        assert_eq!(stage(engine, &client), 10, "defeated the scorpion");
+
+        // Then Bouncer.
+        let t = talk(engine, &mut client, "justin_servil", &[]);
+        assert!(t.said("Come on, we only have to fight a creature called bouncer now."), "{:?}", t.texts);
+        assert!(npc_nid(engine, "arena_bouncer").is_some(), "Bouncer is loosed");
+        kill(engine, &mut client, "arena_bouncer");
+        assert_eq!(stage(engine, &client), 11, "defeated Bouncer");
+        assert!(npc_nid(engine, "general_khazard").is_some(), "the General steps in");
+
+        // The General frees the Servils (12) and is fought.
+        for _ in 0..400 {
+            engine.cycle();
+            if stage(engine, &client) == 12 {
+                break;
+            }
+        }
+        let mut now = stage(engine, &client);
+        if now == 11 {
+            let _ = talk(engine, &mut client, "justin_servil", &[]);
+            now = stage(engine, &client);
+        }
+        assert_eq!(now, 12, "the Servils are freed");
+        kill(engine, &mut client, "general_khazard");
+        assert_eq!(stage(engine, &client), 13, "defeated General Khazard");
+
+        // Lady Servil's reward.
+        let t = talk(engine, &mut client, "lady_servil", &[]);
+        assert!(t.said("Please take these coins as a sign of my gratitude."), "{:?}", t.texts);
+        for _ in 0..10 {
+            engine.cycle();
+        }
+        assert_eq!(stage(engine, &client), 15, "complete");
+        assert_eq!(engine.harness_player(client.pid).unwrap().vars.get(qp.g2()).as_int() - qp0, 2);
         assert_eq!(engine.script_errors.take().len(), 0);
     });
 }
