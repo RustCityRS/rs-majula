@@ -73,7 +73,7 @@ if (stat(thieving) < 25) {
 }
 mes("You attempt to pick the curator's pocket.");
 p_delay(0);
-if (stat_random(thieving, 100) = false) {
+if (stat_random(thieving, 128, 255) = false) {
     ~fail_pick_pocket(0, 5, "curator's pocket");
     return;
 }

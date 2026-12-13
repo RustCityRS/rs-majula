@@ -105,7 +105,7 @@ switch_obj(last_useitem) {
         %golem_head_open = 0;
         inv_del(inv, golem_program, 1);
         ~chatnpc("<p,neutral>New instructions... Updating program... Task complete! Thank you. Now my mind is at rest.");
-        queue(golem_quest_complete, 0);
+        queue(golem_quest_complete, 0, 0);
     case default : ~displaymessage(^dm_default);
 }
 
@@ -117,7 +117,7 @@ switch_obj(last_useitem) {
 stat_advance(thieving, 10000);
 stat_advance(crafting, 10000);
 session_log(^log_adventure, "Quest complete: The Golem");
-~send_quest_complete2(^questlist_golem, ruby, 220, ^golem_questpoints, "You have completed The Golem!", "1,000 Thieving XP|1,000 Crafting XP");
+~send_quest_complete2(^questlist_golem, ruby, 220, ^golem_questpoints, "You have completed The Golem!", "1,000 Thieving XP, 1,000 Crafting XP");
 
 // The letter and Varmen's notes. No source found gives their text: the Letter page only says it
 // is the next step, Elissa's line that it was written by her to her late husband, and the notes'
@@ -200,7 +200,7 @@ if (inv_freespace(inv) = 0) {
 }
 mes("You attempt to grab a feather from the phoenix's tail.");
 p_delay(0);
-if (stat_random(thieving, 80) = false) {
+if (stat_random(thieving, 128, 255) = false) {
     ~fail_pick_pocket(10, 8, "phoenix's tail");
     return;
 }
