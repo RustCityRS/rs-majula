@@ -14,6 +14,10 @@ const MEMBERS: bool = false;
 
 #[path = "../members/random_events.rs"]
 mod random_events;
+
+#[cfg(all(since_647, before_742))]
+#[path = "../members/christmas_2010.rs"]
+mod christmas_2010;
 #[cfg(since_647)]
 #[path = "../members/ufoundations.rs"]
 mod ufoundations;

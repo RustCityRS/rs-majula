@@ -120,6 +120,12 @@ if (%lost_tribe_quest >= 7) {
     @controls_emote(seq_2128);
 }
 
+// Seal of Approval, the 2010 Christmas event's. Locked, as above.
+[if_button,emotes:emote_seal]
+if (%varplayerbit_8688 = 1) {
+    @xmas10_seal_of_approval;
+}
+
 [label,controls_emote](seq $anim)
 if_close;
 if (p_finduid(uid) = false) {

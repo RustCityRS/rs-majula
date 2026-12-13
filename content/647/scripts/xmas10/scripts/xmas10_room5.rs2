@@ -1,0 +1,207 @@
+// The fifth room of the Christmas dungeon: Salty Claws.
+// runescape.wiki, 2010 Christmas event, rev 4264177 (10 May 2011); recording kNWXMLSPGRY, 511-600 s.
+// %xmas10_salty_pos: 0 to 11, the hole Salty is up at (cache 786's fishing spots), 15 none up.
+// %xmas10_salty_health: 30 to 0, a bar of 8 px each (cache 786's xmas10_create_bar).
+// %varplayerbit_8682: he has been grabbed at since he came up.
+
+[zone,0_45_90_16_32] ~xmas10_room5_start;
+[zone,0_45_90_16_40] ~xmas10_room5_start;
+[zone,0_45_90_16_48] ~xmas10_room5_start;
+[zone,0_45_90_16_56] ~xmas10_room5_start;
+[zone,0_45_90_24_32] ~xmas10_room5_start;
+[zone,0_45_90_24_40] ~xmas10_room5_start;
+[zone,0_45_90_24_48] ~xmas10_room5_start;
+[zone,0_45_90_24_56] ~xmas10_room5_start;
+[zone,0_45_90_32_32] ~xmas10_room5_start;
+[zone,0_45_90_32_40] ~xmas10_room5_start;
+[zone,0_45_90_32_48] ~xmas10_room5_start;
+[zone,0_45_90_32_56] ~xmas10_room5_start;
+[zone,0_45_90_40_32] ~xmas10_room5_start;
+[zone,0_45_90_40_40] ~xmas10_room5_start;
+[zone,0_45_90_40_48] ~xmas10_room5_start;
+[zone,0_45_90_40_56] ~xmas10_room5_start;
+
+[proc,xmas10_in_room5]()(boolean)
+return(inzone(0_45_90_16_34, 0_45_90_47_57, coord));
+
+[proc,xmas10_room5_start]
+if (~xmas10_in_room5 = false) {
+    return;
+}
+if (%xmas10_main >= ^xmas10_caught) {
+    %xmas10_salty_pos = 15;
+    return;
+}
+if (%xmas10_salty_health = 0) {
+    %xmas10_salty_pos = 15;
+    %xmas10_salty_health = 30;
+}
+~xmas10_overlay(xmas10_salty_health);
+softtimer(xmas10_room5_watch, 1);
+
+// Up at 535.0, 553.3, 571.6 and 590 s for 6.5 s each, everyone in the room running for them at
+// once: a cycle of 30 ticks for the whole world, up for 11.
+[softtimer,xmas10_room5_watch]
+if (~xmas10_in_room5 = false) {
+    clearsofttimer(xmas10_room5_watch);
+    %xmas10_salty_pos = 15;
+    ~xmas10_overlay_close;
+    // Out of the room however you left it, on two feet again: catching Salty out on the ice sends
+    // you to Daemonheim still skating otherwise.
+    ~update_bas;
+    return;
+}
+def_int $clock = calc(map_clock % 30);
+if ($clock = 0 & %xmas10_main < ^xmas10_caught) {
+    %varplayerbit_8682 = 0;
+    %xmas10_salty_pos = random(12);
+} else if ($clock = 11) {
+    %xmas10_salty_pos = 15;
+}
+if (%xmas10_salty_pos = 15 & ~xmas10_on_ice(coord) = true) {
+    weakqueue*(xmas10_ice_leave, 0);
+}
+
+// kNWXMLSPGRY, 543-546 s: with Salty gone they all run back to the rim.
+[queue,xmas10_ice_leave]
+if (~xmas10_on_ice(coord) = false) {
+    return;
+}
+~xmas10_ice_run(~xmas10_ice_rim(coord));
+
+[proc,xmas10_on_ice](coord $at)(boolean)
+return(inzone(0_45_90_24_42, 0_45_90_37_52, $at));
+
+// The nearest tile of the rim.
+[proc,xmas10_ice_rim](coord $at)(coord)
+def_int $west = calc(coordx($at) - coordx(0_45_90_23_42));
+def_int $east = calc(coordx(0_45_90_38_42) - coordx($at));
+def_int $south = calc(coordz($at) - coordz(0_45_90_24_41));
+def_int $north = calc(coordz(0_45_90_24_53) - coordz($at));
+def_int $least = min(min($west, $east), min($south, $north));
+if ($least = $south) {
+    return(movecoord($at, 0, 0, calc(0 - $south)));
+}
+if ($least = $north) {
+    return(movecoord($at, 0, 0, $north));
+}
+if ($least = $west) {
+    return(movecoord($at, calc(0 - $west), 0, 0));
+}
+return(movecoord($at, $east, 0, 0));
+
+// The tile beside a hole on the side the player comes from.
+[proc,xmas10_ice_beside](coord $from, coord $hole)(coord)
+if (distance($from, $hole) <= 1) {
+    return($from);
+}
+def_int $dx = calc(coordx($from) - coordx($hole));
+def_int $dz = calc(coordz($from) - coordz($hole));
+if (abs($dx) >= abs($dz)) {
+    return(movecoord($hole, ~xmas10_towards($dx, 1), 0, 0));
+}
+return(movecoord($hole, 0, 0, ~xmas10_towards($dz, 1)));
+
+// $n, kept within $most of nothing.
+[proc,xmas10_towards](int $n, int $most)(int)
+return(max(calc(0 - $most), min($most, $n)));
+
+// Run there in a straight line, two tiles a tick, skating while on the ice.
+[proc,xmas10_ice_run](coord $to)
+def_int $bas = 1936;
+def_int $dx;
+def_int $dz;
+if (coord ! $to & ~xmas10_on_ice(coord) = false) {
+    readyanim($bas);
+    buildappearance(worn);
+}
+while (coord ! $to) {
+    $dx = ~xmas10_towards(calc(coordx($to) - coordx(coord)), 2);
+    $dz = ~xmas10_towards(calc(coordz($to) - coordz(coord)), 2);
+    p_teleport(movecoord(coord, $dx, 0, $dz));
+    p_delay(0);
+}
+if (~xmas10_on_ice(coord) = false) {
+    ~update_bas;
+    buildappearance(worn);
+}
+
+[opnpc1,xmas10_fishing_spot1] @xmas10_scoop(0);
+[opnpc1,xmas10_fishing_spot2] @xmas10_scoop(1);
+[opnpc1,xmas10_fishing_spot3] @xmas10_scoop(2);
+[opnpc1,xmas10_fishing_spot4] @xmas10_scoop(3);
+[opnpc1,xmas10_fishing_spot5] @xmas10_scoop(4);
+[opnpc1,xmas10_fishing_spot6] @xmas10_scoop(5);
+[opnpc1,xmas10_fishing_spot7] @xmas10_scoop(6);
+[opnpc1,xmas10_fishing_spot8] @xmas10_scoop(7);
+[opnpc1,xmas10_fishing_spot9] @xmas10_scoop(8);
+[opnpc1,xmas10_fishing_spot10] @xmas10_scoop(9);
+[opnpc1,xmas10_fishing_spot11] @xmas10_scoop(10);
+[opnpc1,xmas10_fishing_spot12] @xmas10_scoop(11);
+
+// The lake is blocked floor on cache 786's map (m45_90), so Salty is called from the rim and the
+// script runs the player out: kNWXMLSPGRY, 537 s, they all run straight over the ice.
+[apnpc1,xmas10_fishing_spot1] @xmas10_scoop(0);
+[apnpc1,xmas10_fishing_spot2] @xmas10_scoop(1);
+[apnpc1,xmas10_fishing_spot3] @xmas10_scoop(2);
+[apnpc1,xmas10_fishing_spot4] @xmas10_scoop(3);
+[apnpc1,xmas10_fishing_spot5] @xmas10_scoop(4);
+[apnpc1,xmas10_fishing_spot6] @xmas10_scoop(5);
+[apnpc1,xmas10_fishing_spot7] @xmas10_scoop(6);
+[apnpc1,xmas10_fishing_spot8] @xmas10_scoop(7);
+[apnpc1,xmas10_fishing_spot9] @xmas10_scoop(8);
+[apnpc1,xmas10_fishing_spot10] @xmas10_scoop(9);
+[apnpc1,xmas10_fishing_spot11] @xmas10_scoop(10);
+[apnpc1,xmas10_fishing_spot12] @xmas10_scoop(11);
+
+[label,xmas10_scoop](int $pos)
+// VgYgY4RpdWM, 170 s.
+if (inv_total(inv, xmas10_bucket_crab) > 0) {
+    ~chatplayer("<p,neutral>My bucket already has a crab in. I can't crowd them!");
+    return;
+}
+if (%xmas10_salty_pos = 15 | %xmas10_main >= ^xmas10_caught) {
+    return;
+}
+if (inv_total(inv, xmas10_bucket) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%varplayerbit_8682 = 1) {
+    return;
+}
+def_coord $hole = npc_coord;
+~xmas10_ice_run(~xmas10_ice_beside(coord, $hole));
+facesquare($hole);
+if (%xmas10_salty_pos = 15) {
+    mes("You were too late. The crab has gone.");
+    return;
+}
+if (%varplayerbit_8682 = 1) {
+    return;
+}
+%varplayerbit_8682 = 1;
+// Bending down with a bucket in the hand and up again: kNWXMLSPGRY, 538.5-540 s; cache 786's one
+// bucket animation of that shape and length.
+anim(human_fillbucket_sandpit, 0);
+// Four grabs of kNWXMLSPGRY took about 9, 7, 8 and 6 of 30; the wiki has four to six of them.
+def_int $grab = calc(random(5) + 5);
+if (%xmas10_salty_pos ! $pos) {
+    mes("This crab doesn't have Thorvar's hat! You throw it back. Salty has time to rest!");
+    // No source found for how much he gets back: a grab's worth.
+    %xmas10_salty_health = min(30, calc(%xmas10_salty_health + $grab));
+    return;
+}
+%xmas10_salty_health = max(0, calc(%xmas10_salty_health - $grab));
+if (%xmas10_salty_health > 0) {
+    mes("You attempt to scoop Salty in to the bucket, but he escapes!");
+    return;
+}
+inv_del(inv, xmas10_bucket, 1);
+inv_add(inv, xmas10_bucket_crab, 1);
+%xmas10_main = ^xmas10_caught;
+%xmas10_salty_pos = 15;
+mes("You scoop Salty into the bucket.");
+p_delay(4);
+~xmas10_fade_tele(^xmas10_daemonheim);
+~chatplayer("<p,neutral>That crab will have my fingers if I try to take its hat. I'd better just give it to Thorvar.");

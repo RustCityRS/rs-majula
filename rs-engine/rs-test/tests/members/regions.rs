@@ -17,8 +17,9 @@ use rs_vm::engine::ScriptEngine;
 use rsmod::rsmod::flag::zone_flag::ZoneFlag;
 
 /// Lumbridge castle: a 4x4 zone area of mapsquare 50_50, walls, doors and
-/// furniture throughout.
-const SOURCE: (u16, u16) = (3200, 3200);
+/// furniture throughout. It starts north of the Christmas cupboard, which a
+/// script adds: a copied zone takes the map's locs only.
+const SOURCE: (u16, u16) = (3200, 3216);
 const TILES: u16 = 32;
 
 /// The npc and player blocking flags, which stand for whoever is there.
@@ -305,10 +306,10 @@ fn players_get_a_region_map_and_leave_with_the_region() {
         let keys = rebuild.len() - 7 - bytes;
         assert_eq!(keys, 16, "one key, for mapsquare 50_50");
         // The player's zone, area zone (1, 1) turned once, came from area
-        // zone (2, 1): zone 402, 401 of level 0, turned once.
+        // zone (2, 1): zone 402, 403 of level 0, turned once.
         assert_eq!(
             templates[6 * 13 + 6],
-            Some((402 << 14) | (401 << 3) | (1 << 1))
+            Some((402 << 14) | (403 << 3) | (1 << 1))
         );
         assert_eq!(templates.iter().flatten().count(), 16);
 
