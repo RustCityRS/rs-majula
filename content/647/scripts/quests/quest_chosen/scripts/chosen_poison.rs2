@@ -122,7 +122,7 @@ if (%chosen_quest = ^chosen_started) {
 @chosen_child_gerdi;
 
 [label,chosen_child_andil]
-~chatnpc("<p,neutral>Are you <p_name>? Zanik's friend?");
+~chatnpc("<p,neutral>Are you <displayname>? Zanik's friend?");
 if (%chosen_quest < ^chosen_questioning_children) {
     return;
 }
@@ -220,7 +220,7 @@ if ($s = 2) {
 }
 ~chatplayer("<p,neutral>Yes, I'm sure.");
 ~chatnpc_specific("Captain Undak", chosen_undak_0, "<p,neutral>Very well. Merchant, you are under arrest for the suspected poisoning of the city's food supply.");
-~chatnpc_specific("H.A.M. agent Walton", chosen_merchant_ham_arrested, "<p,neutral>Get your hands off me, goblin! I heard about you, <p_name>. You're a traitor to Saradomin.");
+~chatnpc_specific("H.A.M. agent Walton", chosen_merchant_ham_arrested, "<p,neutral>Get your hands off me, goblin! I heard about you, <displayname>. You're a traitor to Saradomin.");
 def_int $r = ~p_choice3("How could you do this?", 1, "I never claimed to worship Saradomin.", 2, "You think Saradomin wants you to poison children?", 3);
 if ($r = 1) {
     ~chatplayer("<p,neutral>How could you do this?");
