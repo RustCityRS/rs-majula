@@ -109,10 +109,16 @@ if (npc_find(movecoord(coord, 8, 0, 0), general_khazard, 15, 0) = false | ~npc_r
 gosub(npc_death);
 if(npc_findhero = ^true) {
     if_close;
+    if(p_finduid(uid) = true) { // get protected access, if not then queue
+        @defeat_general_khazard;
+    }
     queue(queue_defeat_general_khazard, 0, 0);
 }
 
 [queue,queue_defeat_general_khazard]
+@defeat_general_khazard;
+
+[label,defeat_general_khazard]
 if (inzone(^arena_lower_coord, ^arena_upper_coord, coord) = true & %arenaquest = ^arena_freed_servils) {
     %arenaquest = ^arena_defeated_genkhazard;
 }
