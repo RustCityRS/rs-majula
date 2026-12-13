@@ -7,7 +7,6 @@
 
 #![cfg(all(since_647, before_742))]
 
-use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_ver::TypeId;

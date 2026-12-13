@@ -276,8 +276,8 @@ if(loc_coord = 0_51_54_45_47 & inv_total(inv, trail_clue_hard_map001) > 0) {
 mes("You search the crate.");
 p_delay(4);
 if (loc_coord = %fluffs_crate & %fluffs = ^fluffs_gave_sardine & inv_total(inv, gertrudekittens) = 0 & inv_total(bank, gertrudekittens) = 0) {
-    ~mesbox("You find a kitten!");
     inv_add(inv, gertrudekittens, 1);
+    ~mesbox("You find a kitten!");
     return;
 }
 mes("You find nothing.");
