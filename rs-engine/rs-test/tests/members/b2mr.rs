@@ -21,13 +21,13 @@ const START_YES: i32 = (178 << 16) | 73;
 
 static TURN: Mutex<()> = Mutex::new(());
 
-fn varp(engine: &Engine, name: &str) -> u16 {
+fn varp(engine: &Engine, name: &str) -> TypeId {
     engine
         .cache
         .varps
         .get_by_debugname(name)
         .unwrap_or_else(|| panic!("no varp {name}"))
-        .id as u16
+        .id
 }
 
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
@@ -108,13 +108,13 @@ fn talk(
     converse(engine, client, answers, 600)
 }
 
-fn obj(engine: &Engine, name: &str) -> u16 {
+fn obj(engine: &Engine, name: &str) -> TypeId {
     engine
         .cache
         .objs
         .get_by_debugname(name)
         .unwrap_or_else(|| panic!("no obj {name}"))
-        .id as u16
+        .id
 }
 
 fn holds(engine: &Engine, client: &HarnessClient, name: &str) -> bool {
@@ -201,7 +201,7 @@ fn back_to_my_roots_from_start_to_sealed_pot() {
         );
         assert_eq!(stage(engine, &client), 0, "not started before Yes");
         client.if_button(1, START_YES, 0xFFFF, TypeId::NULL);
-        let start = converse(engine, &mut client, &[], 600);
+        converse(engine, &mut client, &[], 600);
         assert_eq!(stage(engine, &client), 1, "Horacio starts the quest");
 
         let again = talk(engine, &mut client, "horacio", &[]);
@@ -243,13 +243,14 @@ fn back_to_my_roots_from_start_to_sealed_pot() {
         assert_eq!(stage(engine, &client), 40, "the maze opens");
 
         // The sealed pot in the pack; Garth sends you to Horacio, who has you plant it.
+        let pot = obj(engine, "roots_sealed_pot");
         engine
             .harness_player_mut(client.pid)
             .unwrap()
             .invs
             .get_mut(&inv)
             .unwrap()
-            .set(1, obj(engine, "roots_sealed_pot").into(), 1);
+            .set(1, pot, 1);
         set_stage(engine, &client, 45);
         let done = talk(engine, &mut client, "garth", &["Talk about the Back to my Roots quest."]);
         expect(&done, &["Yes, it was a case of trowel and error."]);
