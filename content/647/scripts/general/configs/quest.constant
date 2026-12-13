@@ -158,3 +158,10 @@
 // The Golem (not in 289): quest config 3, questpoints=1, masterquestvarpbit=golem_a,1,10.
 ^golem_questpoints = 1
 ^golem_complete = 10
+
+// Perils of Ice Mountain (2011; not in 289): questpoints=1. The cache's own client scripts complete it
+// at 150 (ql4/global/[proc,ql4_getprogress].gs2 case 136: ~ql4_getprogress_basic(%icemt_quest, 150);
+// lvl/client/[proc,lvl_quest_check].cs2: %icemt_quest = 150); the quest config's
+// masterquestvarpbit=icemt_quest,10,140 disagrees.
+^perils_questpoints = 1
+^perils_complete = 150

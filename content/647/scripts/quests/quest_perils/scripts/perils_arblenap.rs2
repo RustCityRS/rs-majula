@@ -1,0 +1,124 @@
+// Professor Arblenap on Ice Mountain, the baby icefiends and the avalanche. Dialogue:
+// Transcript:Perils_of_Ice_Mountain ("On the brink of extinction", "After catching the icefiends",
+// "Cutscene starts", "After cutscene").
+// No source found: which of the four baby icefiends' variables means "catchable" (we take icemt_icefiend_n = 1,
+// the value whose npc has the Catch option), the net being wielded to catch (the 2011 wiki's "Wield the Icefiend
+// net"), the camera of the avalanche's cutscene, and the message on a catch.
+[opnpc1,icemt_arblenap_on_mountain]
+if (%icemt_quest = ^perils_net_given) {
+    @perils_arblenap_return;
+}
+if (%icemt_quest ! ^perils_arblenap_arrived) {
+    mes("Nothing interesting happens.");
+    return;
+}
+~chatnpc("<p,shock>Hold still!");
+~chatplayer("<p,quiz>What?");
+~chatnpc("<p,shock>Oh! Not you - them!");
+~chatplayer("<p,quiz>What are you doing?");
+~chatnpc("<p,neutral>Trying to catch baby icefiends.");
+~chatplayer("<p,quiz>Why?");
+~chatnpc("<p,quiz>What?");
+~chatplayer("<p,quiz>Why are you trying to catch icefiends?");
+~chatnpc("<p,neutral>Oh! Too hot. Dying. Spirit tree told me. Icefiends are already at the limits of their, um, tolerance. For temperature. Now it's getting hotter, for some reason. They'll die. So, I'm collecting some. Baby ones that is. I'm going to take them to a cold island. Otherwise they go extinct.");
+~chatplayer("<p,quiz>Why is it so hot?");
+~chatnpc("<p,shock>What? I don't know! It's not balanced. Not Guthix. At least I don't think so; I don't see how it is. It's not natural. We don't have time to worry about why. We've got to save the icefiends!");
+~chatplayer("<p,quiz>But why do you want to save the icefiends?");
+~chatnpc("<p,shock>Because - because otherwise they'll go extinct!");
+~chatplayer("<p,quiz>But why does it matter if they go extinct?");
+~chatnpc("<p,angry>The extinction of a species is a loss to the whole world! Nature is a delicate balance. If one thing changes, it could have an effect on something else. The icefiends need to keep cool, but they also help keep the world cool. If they're gone, it'll get even hotter. Everywhere!");
+def_int $choice = ~p_choice2("Can I help?", 1, "Leave me alone, you crazy gnome!", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,angry>Leave me alone, you crazy gnome!");
+    return;
+}
+~chatplayer("<p,quiz>Can I help?");
+~chatnpc("<p,quiz>I don't know. Can you help?");
+~chatplayer("<p,happy>I could help you catch icefiends.");
+~chatnpc("<p,happy>Oh! Could you? Thank you! I can't seem to catch them on my own. Take this net. Catch four baby icefiends and give them to me.");
+~chatplayer("<p,neutral>Okay.");
+~perils_give_net;
+
+[proc,perils_give_net]
+if (inv_total(inv, icemt_net) = 0 & inv_total(worn, icemt_net) = 0) {
+    if (inv_freespace(inv) = 0) {
+        mes("You have no room to carry the net.");
+        return;
+    }
+    inv_add(inv, icemt_net, 1);
+}
+%icemt_icefiend_1 = 1;
+%icemt_icefiend_2 = 1;
+%icemt_icefiend_3 = 1;
+%icemt_icefiend_4 = 1;
+~perils_set_progress(^perils_net_given);
+
+[label,perils_arblenap_return]
+def_int $caught = inv_total(inv, icemt_baby_ice_fiend);
+if ($caught < ^perils_net_icefiends) {
+    ~chatnpc("<p,sad>I still can't catch the icefiends. Have you had any luck?");
+    if (inv_total(inv, icemt_net) = 0 & inv_total(worn, icemt_net) = 0) {
+        // No source found: replacing a lost net.
+        ~chatplayer("<p,sad>I've lost the net.");
+        ~chatnpc("<p,neutral>Take another. Catch four baby icefiends and give them to me.");
+        inv_add(inv, icemt_net, 1);
+        return;
+    }
+    ~chatplayer("<p,sad>Not yet.");
+    return;
+}
+~chatnpc("<p,sad>I still can't catch the icefiends. Have you had any luck?");
+~chatplayer("<p,happy>I've caught 4 baby icefiends!");
+~chatnpc("<p,happy>Thank you!");
+inv_del(inv, icemt_baby_ice_fiend, ^perils_net_icefiends);
+inv_del(inv, icemt_net, 1);
+inv_del(worn, icemt_net, 1);
+%icemt_oracle_tent = 1;
+%icemt_oracle_tent_top = 1;
+~perils_set_progress(^perils_avalanche);
+~chatnpc("<p,shock>What was that? Ground shaking. Not good! I, well, um, I think I've got enough icefiends anyway. Got to go!");
+~mesbox("The ground shakes as an avalanche falls on the northern side of the mountain.");
+~chatplayer("<p,quiz>The avalanche seemed to be centred on the northern end of the mountain. Maybe I should see if it has done any damage there.");
+
+// Catching a baby icefiend (the adults, icefiend_7715, only have Attack).
+[opnpc1,icemt_baby_ice_fiend_1] ~perils_catch(1);
+[opnpc1,icemt_baby_ice_fiend_2] ~perils_catch(2);
+[opnpc1,icemt_baby_ice_fiend_3] ~perils_catch(3);
+[opnpc1,icemt_baby_ice_fiend_4] ~perils_catch(4);
+
+[proc,perils_catch](int $n)
+if (%icemt_quest ! ^perils_net_given) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (inv_total(worn, icemt_net) = 0) {
+    mes("You need to wield the icefiend net to catch the baby icefiend.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You have no room to carry the baby icefiend.");
+    return;
+}
+if ($n = 1) {
+    if (%icemt_icefiend_1 = 0) {
+        return;
+    }
+    %icemt_icefiend_1 = 0;
+} else if ($n = 2) {
+    if (%icemt_icefiend_2 = 0) {
+        return;
+    }
+    %icemt_icefiend_2 = 0;
+} else if ($n = 3) {
+    if (%icemt_icefiend_3 = 0) {
+        return;
+    }
+    %icemt_icefiend_3 = 0;
+} else {
+    if (%icemt_icefiend_4 = 0) {
+        return;
+    }
+    %icemt_icefiend_4 = 0;
+}
+inv_add(inv, icemt_baby_ice_fiend, 1);
+mes("You catch a baby icefiend in the net.");

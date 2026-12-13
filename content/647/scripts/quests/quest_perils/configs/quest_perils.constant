@@ -1,0 +1,40 @@
+// Perils of Ice Mountain's stages: varbit icemt_quest (varp icemt_base).
+// 2011's: cache 786 fixes these values. Quest config 109 (masterquestvarpbit=icemt_quest,10,140) starts the
+// quest at 10; the cache's client scripts complete it at 150 (^perils_complete, general/configs/quest.constant).
+// The loc and npc multis give the others: the roses are healthy to 20, withering at 30 and dead at 40, 45 and 49;
+// Arblenap is on the mountain from 50 to 90 and the snow locs and the tent change from 100; the monastery's
+// Bordiss and Drorkar stand through 140 and Bordiss leaves at 150.
+// No source found: what each of those stages means beyond that, from the 2011 wiki's walkthrough and the
+// transcript's order (see the PR's For Tyler list).
+^perils_not_started = 0
+^perils_started = 10
+// The crate is in the pack.
+^perils_crate_found = 15
+// The crate is delivered and the letter taken.
+^perils_letter_taken = 20
+// Bordiss has read the letter; the red roses wither.
+^perils_roses_withering = 30
+// Althric asked for compost; the red roses are dead.
+^perils_roses_dead = 40
+// Compost applied.
+^perils_roses_composted = 45
+// Watered: the cutscene plays and Arblenap appears on the mountain.
+^perils_roses_watered = 49
+^perils_arblenap_arrived = 50
+^perils_net_given = 60
+// Four baby icefiends handed over; the avalanche has fallen.
+^perils_avalanche = 100
+// The tent's remains are in the pack.
+^perils_tent_remains = 110
+// The tent is fixed and the Oracle has warned the player.
+^perils_oracle_warned = 120
+// Drorkar has sent the player to Nurmof.
+^perils_drorkar_argued = 130
+// Nurmof has told of Bordiss's plans.
+^perils_nurmof_told = 135
+// The plans are in the pack.
+^perils_plans = 140
+// 2011's: ^perils_complete is in general/configs/quest.constant.
+
+^perils_reward_xp = 5000
+^perils_net_icefiends = 4
