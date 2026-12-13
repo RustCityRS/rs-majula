@@ -141,6 +141,9 @@ if (%demonslayer_main = ^demon_complete) {
 if (%princequest = ^prince_complete) {
     $questpoints = add($questpoints, ^prince_questpoints); 
 }
+if (%contact = ^contact_complete) {
+    $questpoints = add($questpoints, ^contact_questpoints);
+}
 if (%spy = ^blackknight_complete) {
     $questpoints = add($questpoints, ^blackknight_questpoints); 
 }
