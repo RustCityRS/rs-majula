@@ -44,6 +44,23 @@ fn set_stage(engine: &mut Engine, client: &HarnessClient, value: i32) {
         .set(id, VarValue::Int(value));
 }
 
+/// Sets varpbit `name` in its varp.
+fn set_bit(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let (base, start, end) = {
+        let bit = engine
+            .cache
+            .varpbits
+            .get_by_debugname(name)
+            .unwrap_or_else(|| panic!("no varpbit {name}"));
+        (bit.basevar, u32::from(bit.start_bit), u32::from(bit.end_bit))
+    };
+    let mask = (u32::MAX >> (31 - (end - start))) << start;
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    let now = player.vars.get(base).as_int() as u32;
+    let next = (now & !mask) | (((value as u32) << start) & mask);
+    player.vars.set(base, VarValue::Int(next as i32));
+}
+
 fn beside(engine: &Engine, name: &str) -> (u16, u16, u8, u16) {
     let id = engine
         .cache
@@ -151,6 +168,7 @@ fn back_to_my_roots_from_start_to_sealed_pot() {
             ("zombiequeen", 15),
             ("druidquest", 4),
             ("druidspirit", 110),
+            ("varplayer_416", 285),
         ] {
             let id = varp(engine, name);
             engine
@@ -159,6 +177,8 @@ fn back_to_my_roots_from_start_to_sealed_pot() {
                 .vars
                 .set(id, VarValue::Int(value));
         }
+        set_bit(engine, &client, "fairy_farmers_quest", 90);
+        set_bit(engine, &client, "handsand_quest", 160);
         for stat in [16usize, 19, 18, 8] {
             // Agility, Farming, Slayer, Woodcutting.
             let level = [55, 53, 59, 72][[16usize, 19, 18, 8].iter().position(|&s| s == stat).unwrap()];
