@@ -1,0 +1,29 @@
+// Perils of Ice Mountain's journal.
+// No source found: our wording at every stage, each the shortest line the transcript and the 2011 wiki's
+// walkthrough give (who sent the player where).
+[label,questlist_perils]
+def_string $text;
+if (%icemt_quest = ^perils_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Lakki the delivery dwarf @dbl@on the road south of @red@Ice Mountain@dbl@.";
+} else if (%icemt_quest < ^perils_letter_taken) {
+    $text = "@dbl@Lakki has lost a crate on the road to the west. I need to find it and take it to @red@Drorkar @dbl@in the @red@power station@dbl@.";
+} else if (%icemt_quest < ^perils_roses_dead) {
+    $text = "@str@I found the crate for Drorkar.||@dbl@Drorkar gave me a letter to take to @red@Brother Bordiss @dbl@in the @red@Monastery@dbl@.";
+} else if (%icemt_quest < ^perils_arblenap_arrived) {
+    $text = "@str@I found the crate for Drorkar and took his letter to Bordiss.||@dbl@The monks' red roses are dying. I need to apply @red@compost @dbl@and then @red@water @dbl@the @red@red roses@dbl@ for @red@Brother Althric@dbl@.";
+} else if (%icemt_quest < ^perils_avalanche) {
+    $text = "@str@I saved Brother Althric's roses.||@dbl@A gnome, @red@Professor Arblenap@dbl@, ran off to @red@Ice Mountain@dbl@. I should find out what he is up to. He wants me to catch @red@four baby icefiends@dbl@ with his net.";
+} else if (%icemt_quest < ^perils_oracle_warned) {
+    $text = "@str@I caught the baby icefiends for Professor Arblenap.||@dbl@An avalanche has fallen on the north of the mountain. I need to repair the @red@Oracle's tent@dbl@ with @red@2 planks@dbl@, @red@2 nails@dbl@, a @red@hammer @dbl@and a @red@saw@dbl@.";
+} else if (%icemt_quest < ^perils_drorkar_argued) {
+    $text = "@str@I repaired the Oracle's tent.||@dbl@The Oracle foresaw the world burning. I need to make @red@Drorkar @dbl@shut down his @red@power station@dbl@.";
+} else if (%icemt_quest < ^perils_nurmof_told) {
+    $text = "@str@I told Drorkar the power station must close.||@dbl@Drorkar sent me to @red@Nurmof @dbl@in the @red@Dwarven Mine@dbl@.";
+} else if (%icemt_quest < ^perils_plans) {
+    $text = "@str@Nurmof told me of Bordiss's alternative power station.||@dbl@I need @red@Drorkar's key @dbl@(@red@pickpocket @dbl@him), then open @red@Bordiss's chest @dbl@in the @red@Dwarven Mine @dbl@for the plans. Bordiss will want to see the key.";
+} else if (%icemt_quest = ^perils_plans) {
+    $text = "@str@I found Bordiss's plans.||@dbl@I should take the plans to @red@Nurmof@dbl@.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Perils of Ice Mountain", $text);
