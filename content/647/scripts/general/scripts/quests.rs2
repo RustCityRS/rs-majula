@@ -138,6 +138,9 @@ if (%fluffs = ^fluffs_complete) {
 if (%demonslayer_main = ^demon_complete) {
     $questpoints = add($questpoints, ^demon_questpoints); 
 }
+if (%zemo_main = ^zemo_complete) {
+    $questpoints = add($questpoints, ^zemo_questpoints);
+}
 if (%princequest = ^prince_complete) {
     $questpoints = add($questpoints, ^prince_questpoints); 
 }

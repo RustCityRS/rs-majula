@@ -1,0 +1,224 @@
+// Defender of Varrock: Thurgo, the descendants of the founding elders, Dimintheis.
+// Lines: RS3 wiki transcript (Wayback 2025-08-20 of revision 36664020), not a dated 2011 source.
+// During the invasion (stage 70) each citizen offers "Talk about the zombie invasion."; the
+// transcript's other menu entries are those npcs' normal talk, which the hooks fall through to.
+
+// --- Thurgo (hooked from areas/area_port_sarim/scripts/thurgo.rs2) ---
+[proc,defender_thurgo_choice]()(boolean)
+if (%zemo_main < ^zemo_thurgo | %zemo_main >= ^zemo_complete) {
+    return(false);
+}
+if (~p_choice2("I'd like to ask about the Shield of Arrav.", 1, "Something else.", 2) = 2) {
+    ~chatplayer("<p,neutral>Something else.");
+    return(false);
+}
+return(true);
+
+[label,defender_thurgo]
+if (%zemo_main >= ^zemo_forge_lead) {
+    ~chatplayer("<p,quiz>So, any more information on how to find Camdozaal?");
+    ~chatnpc("<p,neutral>It's buried in the snow on Ice Mountain. That scrap of paper I gave you should reveal its location.");
+    if (inv_total(inv, zemo_camdozaal_coords) = 0 & inv_total(bank, zemo_camdozaal_coords) = 0) {
+        ~chatplayer("<p,sad>I've lost that piece of paper that shows the location of Camdozaal.");
+        ~chatnpc("<p,neutral>Good job I gave you a copy, then.");
+        inv_add(inv, zemo_camdozaal_coords, 1);
+        ~objbox(zemo_camdozaal_coords, "Thurgo hands you a scrap of paper.", 250, 0, 0);
+    }
+    return;
+}
+~chatplayer("<p,quiz>I'd like to ask about the Shield of Arrav. I've heard that the imcando dwarves know about this item.");
+~chatnpc("<p,neutral>I have heard of the artefact of which you speak. I believe it currently resides in the city of Varrock.");
+~chatplayer("<p,neutral>I know that - I've just come from there. There are, however, legends that say it can be powerful, if used correctly. I need to know how to unlock that power to defend Varrock from a deadly foe.");
+~chatnpc("<p,neutral>Unfortunately, the properties of the shield are as shrouded in legend for me as they are for the people of Varrock.");
+~chatnpc("<p,quiz>I have an idea though. No, it's silly.");
+~chatplayer("<p,quiz>What? What? Tell me.");
+~chatnpc("<p,neutral>Well, you could go to Camdozaal.");
+~chatplayer("<p,quiz>What on RuneScape is Camdozaal?");
+~chatnpc("<p,neutral>It was a great hall under Ice Mountain that used to belong to us, the imcando dwarves. We lost it many years ago in the time of my great-grandfather. When barbarians brutally attacked the imcando dwarves, they caused a huge cave-in. Those few imcando dwarves left alive fled the area, due to the many rampaging barbarians around there. There was a Sacred Forge in Camdozaal. Our sages would look into it and find all sorts of useful information.");
+~chatnpc("<p,neutral>The sages used to come down here to get blurite to power the forge with. Maybe it still exists, if it didn't get destroyed in the cave-in.");
+~chatplayer("<p,quiz>Have you not looked for it yourself?");
+~chatnpc("<p,neutral>Oh, I've tried, but it's really a mess in the entrance tunnel. It's thoroughly blocked. I'm more of a smith than a miner myself and I didn't really have the proper digging tools or a light source. Maybe you'll fare better, though.");
+~chatnpc("<p,neutral>It's a little hard to find because it often gets covered in snow, but I do have its location on this piece of paper here.");
+inv_add(inv, zemo_camdozaal_coords, 1);
+~objbox(zemo_camdozaal_coords, "Thurgo hands you a scrap of paper.", 250, 0, 0);
+~chatnpc("<p,happy>Good luck with finding the forge. I've always thought it a shame that its knowledge has been lost to the world.");
+%zemo_main = ^zemo_forge_lead;
+~send_quest_progress(^questlist_defender, %zemo_main, ^zemo_complete);
+
+// --- the invasion: citizens ---
+// True when the player picked the invasion topic (stage 70 only).
+[proc,defender_invasion_choice]()(boolean)
+if (%zemo_main ! ^zemo_descendant_hunt) {
+    return(false);
+}
+if (~p_choice2("Talk about the zombie invasion.", 1, "Talk about something else.", 2) = 2) {
+    ~chatplayer("<p,neutral>Talk about something else.");
+    return(false);
+}
+return(true);
+
+// The transcript says one of the four adopted descendants reveals the Fitzharmon marriage, at
+// random: %zemo_descendant 0 = not drawn yet, 1 Prysin, 2 Aeonisig, 3 Haig Halen, 4 Horvik.
+[proc,defender_reveal_draw]()
+if (%zemo_descendant = 0) {
+    %zemo_descendant = add(random(4), 1);
+}
+
+[label,defender_roald]
+~chatnpc("<p,neutral>I'm rather busy right now. In case you hadn't noticed, there are zombies all over the palace.");
+if (inv_total(inv, the_shield_of_arrav) = 0) {
+    ~chatplayer("<p,neutral>I'm sorry, Your Majesty. I'm trying to get rid of them.");
+    ~chatnpc("<p,angry>Well, help get rid of them, rather than standing there yapping at me.");
+    return;
+}
+~chatplayer("<p,neutral>So I can see. We might have a solution with this shield, though.");
+~chatnpc("<p,quiz>No one has figured out how to unlock the powers of the shield in hundreds of years - are we so desperate that we are relying on legends?");
+~chatplayer("<p,neutral>I have a reason to believe that you are descended from an original elder of Varrock.");
+~chatnpc("<p,happy>That's right. Would you expect anything less of the man who is king?");
+~chatplayer("<p,neutral>No, Your Majesty, but it might mean that you can use the shield to defeat the zombies. Here, hold the shield and see if anything happens.");
+~chatnpc("<p,neutral>Well, I have held the shield before, but I'll give it a go.");
+~mesbox("You pass the shield to King Roald.");
+~chatnpc("<p,neutral>It doesn't seem to be doing anything special.");
+~chatplayer("<p,neutral>It must be someone else who is descended from the correct elder, then. Ah, well, thank you for your time.");
+
+[label,defender_prysin]
+~chatnpc("<p,shock>Where did all these zombies come from?");
+if (inv_total(inv, the_shield_of_arrav) = 0) {
+    ~chatplayer("<p,neutral>It's an invasion by Zemouregal.");
+    ~chatnpc("<p,shock>The gods preserve us!");
+    ~chatplayer("<p,neutral>I am working on a plan to get rid of them, fingers crossed.");
+    ~chatnpc("<p,sad>We're doomed.");
+    return;
+}
+~chatplayer("<p,neutral>I need your help with this shield.");
+~chatnpc("<p,quiz>What shield?");
+~chatplayer("<p,neutral>It's the Shield of Arrav. A descendant of an original elder of Varrock can apparently use it to stop the zombie army. You're one of those descendants, although I'm not sure if you're the right one.");
+~chatnpc("<p,neutral>Well, I suppose anything is worth a try.");
+~mesbox("Sir Prysin tries holding the shield.");
+~chatnpc("<p,neutral>No, nothing special seems to be happening.");
+~defender_reveal_draw;
+if (%zemo_descendant ! 1) {
+    ~chatplayer("<p,neutral>It must be someone else who is descended from the correct elder then. Ah, well, Prysin, thank you for your time.");
+    return;
+}
+~chatnpc("<p,quiz>Why did you think I was descended from an original elder of Varrock, anyway?");
+~chatplayer("<p,neutral>Well, your surname is Prysin. It matches the name of an early elder called Khom Prysin.");
+~chatnpc("<p,neutral>Well, it's good thinking, but I'm not actually a blood descendant of the Prysins. My great-grandfather was adopted into the Prysin family.");
+~chatplayer("<p,quiz>So, are there any genuine Prysins about?");
+~chatnpc("<p,neutral>Well, none with the name Prysin. The last blood descendant of the Prysin line was a lady named Rhee Prysin. She married into the Fitzharmon family.");
+~chatplayer("<p,happy>Well, that's handy to know. Thank you for your help.");
+
+[label,defender_aeonisig]
+~chatnpc("<p,quiz>What's going on? Where have all these zombies come from?");
+~chatplayer("<p,neutral>They're an army belonging to Zemouregal.");
+~chatnpc("<p,shock>Zemouregal? Saradomin preserve us!");
+if (inv_total(inv, the_shield_of_arrav) = 0) {
+    return;
+}
+~chatplayer("<p,neutral>You might be able to help with this shield, though.");
+~chatnpc("<p,neutral>Ahh, the legend of the shield. We don't really know how to use its power, though.");
+~chatplayer("<p,neutral>I have reason to believe you are descended from an original elder of Varrock, which might mean that you have the ability to use the shield to defeat the zombies. Here, hold the shield and see if anything happens.");
+~chatnpc("<p,neutral>Well, I suppose it's worth a try.");
+~mesbox("Aeonisig tries holding the shield.");
+~chatnpc("<p,neutral>No, nothing special seems to be happening.");
+~defender_reveal_draw;
+if (%zemo_descendant ! 2) {
+    ~chatplayer("<p,neutral>It must be someone else who is descended from the correct elder then. Ah, well, Aeonisig, thank you for your time.");
+    return;
+}
+~chatnpc("<p,quiz>Why do you think I'm descended from an original elder of Varrock, anyway?");
+~chatplayer("<p,neutral>Well, your surname is Raispher. It matches the name of an early elder called Dathero Raispher.");
+~chatnpc("<p,happy>That's smart thinking, I like it. Unfortunately, it's also flawed, because I'm not actually a blood descendant of the Raispher family. My great-grandfather was adopted into the Raispher family.");
+~chatplayer("<p,quiz>So, are there any genuine Raisphers around?");
+~chatnpc("<p,neutral>Well, none with the name Raispher. The last descendant of the Raispher line was a lady named Lucinda Raispher. She married into the Fitzharmon family.");
+~chatplayer("<p,happy>Well that's handy to know. Thank you for your help.");
+
+[label,defender_curator]
+~chatplayer("<p,neutral>Hi. I need to speak to you. A zombie army invaded the palace and you might be the one who is able to stop them.");
+~chatnpc("<p,neutral>I'm flattered, but I'm sure I don't have the combat prowess for those kinds of shenanigans.");
+if (inv_total(inv, the_shield_of_arrav) = 0) {
+    ~chatplayer("<p,neutral>I'll see what I can do about them, then.");
+    return;
+}
+~chatplayer("<p,neutral>Ah, but the Shield of Arrav may be able to help here.");
+~chatnpc("<p,neutral>I'm not sure the shield, nice as it is, will make that much difference.");
+~chatplayer("<p,neutral>I have reason to believe that you are descended from an original elder of Varrock, which might mean you have the ability to use the shield to defeat the zombies. Here, hold the shield and see if anything happens.");
+~chatnpc("<p,neutral>Well, I've held it a few times in the course of my curator job, but I'll give it a go.");
+~mesbox("You pass the shield to Haig.");
+~chatnpc("<p,neutral>No, nothing special seems to be happening.");
+~defender_reveal_draw;
+if (%zemo_descendant ! 3) {
+    ~chatplayer("<p,neutral>It must be someone else who is descended from the correct elder then. Ah, well, thank you for your time.");
+    return;
+}
+~chatnpc("<p,quiz>Why do you think I'm descended from an original elder of Varrock, anyway?");
+~chatplayer("<p,neutral>Well, your surname is Halen. It matches the name of an early elder called Marv Halen.");
+~chatnpc("<p,happy>Now, that is smart thinking. Unfortunately, it's also flawed, because I'm not actually a blood descendant of the original Halen family. My great-grandfather was adopted.");
+~chatplayer("<p,quiz>So, are there any genuine Halens around?");
+~chatnpc("<p,neutral>Well, I'm the only one I know of with the Halen surname. The last descendant of the Halen line, that I know of, was a lady named Edwina. She married into the Fitzharmon family.");
+~chatplayer("<p,happy>Well that's handy to know. Thank you for your help.");
+
+[label,defender_horvik]
+~chatplayer("<p,neutral>Horvik, I need to speak to you about a matter of some urgency. A zombie army invaded the palace and you might be the one who is able to stop them.");
+~chatnpc("<p,neutral>I like to think I'm good in a fight, but a whole zombie army seems a bit much for me to take on.");
+if (inv_total(inv, the_shield_of_arrav) = 0) {
+    ~chatplayer("<p,neutral>I'm sure it would be.");
+    return;
+}
+~chatplayer("<p,happy>I'm sure it would be - but I have here the Shield of Arrav!");
+~chatnpc("<p,neutral>I've seen the shield; a good bit of workmanship.");
+~chatplayer("<p,neutral>I have reason to believe that you are descended from an original elder of Varrock, which might mean you have the ability to use the shield to defeat the zombies. Here, hold the shield and see if anything happens.");
+~chatnpc("<p,neutral>It all seems a bit unlikely to me, but I'll give it a go.");
+~mesbox("You pass the shield to Horvik.");
+~chatnpc("<p,neutral>It doesn't seem to be doing anything exciting.");
+~defender_reveal_draw;
+if (%zemo_descendant ! 4) {
+    ~chatplayer("<p,neutral>It must be someone else who is descended from the correct elder then. Ah, well, thank you for your time.");
+    return;
+}
+~chatnpc("<p,quiz>Why do you think I'm descended from an original elder of Varrock, anyway?");
+~chatplayer("<p,neutral>Well, your surname is Ravitz. It matches the name of an early elder called Ramone Ravitz.");
+~chatnpc("<p,happy>Now, that is smart thinking. Unfortunately, it's also flawed, because I'm not actually a blood descendant of the original Ravitz family. My great-grandfather was adopted.");
+~chatplayer("<p,quiz>So, are there any genuine Ravitz's around?");
+~chatnpc("<p,neutral>Well, I'm the only one I know of with the Ravitz surname. The last descendant of the Ravitz line, that I know of, was a lady named Shauna Ravitz. She married into the Fitzharmon family.");
+~chatplayer("<p,happy>Well that's handy to know. Thank you for your help.");
+
+[label,defender_reldo]
+~chatnpc("<p,quiz>What's going on? Where did all these zombies come from?");
+~chatplayer("<p,neutral>Reldo, I need your help. I must find out if there are any living descendants of the founder of Varrock.");
+~chatnpc("<p,neutral>Normally, I'm the first person to chat about local history, but you may have noticed that there are zombies all over the place.");
+~chatplayer("<p,neutral>Reldo, this information may help us to defeat the zombies. Now, I know that the founder of Varrock became an elder of the town during the same time of the legendary Arrav. That's as much as I know.");
+~chatnpc("<p,neutral>I did have an old document pertaining to that time. It had a list of the elders who sent Arrav on the quest for the shield. I think it was on my desk before a zombie knocked it onto the floor.");
+~chatplayer("<p,neutral>Well, I'm sure I'll find it. Once I've found the names, I still need to find who is descended from them.");
+~chatnpc("<p,neutral>Well, I suppose you could consult the old census; see if any of the surnames on the census match those on the list.");
+~chatplayer("<p,happy>Thanks, Reldo, you've been very helpful.");
+
+[opnpc1,myq3_aeonisig_roalds_advisor]
+if (~defender_invasion_choice = true) {
+    @defender_aeonisig;
+}
+~displaymessage(^dm_default);
+
+// --- Dimintheis: the shield answers him; the zombies fall (cutscene not built) ---
+[opnpc1,dimintheis]
+if (%zemo_main ! ^zemo_descendant_hunt) {
+    ~mesbox("Dimintheis is not interested in talking right now.");
+    return;
+}
+~chatplayer("<p,neutral>Dimintheis, I need to speak with you about a matter of some urgency. Zombies have invaded the palace and you might be the only one able to stop them.");
+~chatnpc("<p,neutral>Well, I suppose I could help. I'm getting on a bit now, though; I'm not quite the warrior I used to be.");
+if (inv_total(inv, the_shield_of_arrav) = 0) {
+    ~chatplayer("<p,neutral>I'll come back when I have the Shield of Arrav.");
+    return;
+}
+~chatplayer("<p,neutral>I'm hoping the Shield of Arrav may help a little.");
+~chatnpc("<p,neutral>Ahh, yes, I know of the shield's legend. I don't understand why you need me, though.");
+~chatplayer("<p,neutral>I have reason to believe that you're descended from one of the original elders of Varrock, which might mean you have the ability to use the shield to defeat the zombies. Here, hold the shield, see if anything happens.");
+~chatnpc("<p,neutral>That doesn't sound entirely convincing, but I'll give it a go.");
+~mesbox("Dimintheis equips the shield.");
+~chatnpc("<p,shock>That's impressive.");
+~chatplayer("<p,shock>It's never done anything like that before! I think you might be the one - a descendant of the founder of Varrock.");
+~chatnpc("<p,neutral>Well, that lighting coming from the shield did seem pretty unusual.");
+~chatplayer("<p,happy>Quick, let's go to the palace and see what the shield does to zombies.");
+%zemo_main = ^zemo_defeated;
+~send_quest_progress(^questlist_defender, %zemo_main, ^zemo_complete);

@@ -1,0 +1,166 @@
+// Captain Rovin's Defender of Varrock lines: RS3 wiki transcript (Wayback 2025-08-20 of
+// revision 36664020), not a dated 2011 source.
+// Requirements (spec 647/quests/defender_of_varrock.toml): skills may be boosted.
+[proc,defender_requirements_met]()(boolean)
+if (stat(agility) < 51 | stat(hunter) < 51 | stat(smithing) < 54 | stat(mining) < 59) {
+    return(false);
+}
+if (%squire ! ^squire_complete | %demonslayer_main ! ^demon_complete | %crestquest ! ^crest_complete) {
+    return(false);
+}
+if (%ikov < ^ikov_completed_armadyl) {
+    return(false);
+}
+if (%blackarmgang ! ^blackarmgang_complete & %phoenixgang ! ^phoenixgang_complete) {
+    return(false);
+}
+if (%runemysteries ! ^runemysteries_complete) {
+    return(false);
+}
+return(true);
+
+[label,defender_rovin_exploring]
+~chatplayer("<p,neutral>Just exploring, really.");
+if (~defender_requirements_met = false) {
+    ~chatnpc("<p,angry>Well go and do it somewhere else!");
+    return;
+}
+~chatnpc("<p,quiz>Hmmm, an explorer, eh? I might have a little task for you if you're interested.");
+switch_int (~p_choice3("Ooh, good, sounds like a quest.", 1, "What sort of task are we talking about here?", 2, "I've got other things I'd rather be doing.", 3)) {
+    case 1 :
+        ~chatplayer("<p,happy>Ooh, good, sounds like a quest.");
+        ~chatnpc("<p,neutral>Yes, 'quest' would be an apt description, if that appeals more to you adventurer types.");
+    case 2 :
+        ~chatplayer("<p,quiz>What sort of task are we talking about here?");
+    case 3 :
+        ~chatplayer("<p,neutral>I've got other things I'd rather be doing.");
+        ~chatnpc("<p,angry>If you're so busy, stop wasting time up here. This room is still off-limits, you know.");
+        return;
+}
+~chatnpc("<p,neutral>I'd use my own guards for this but, for some reason, I have a high staff turnover and I don't have the men to spare. Anyway, I've recently been receiving reports of zombies organising in the Wilderness.");
+~chatplayer("<p,quiz>Zombies in the Wilderness? That doesn't seem all that unusual to me.");
+~chatnpc("<p,neutral>The concept of zombies in the Wilderness I'm not worried about, but one of my scouts has reported large numbers of them forming ranks. Zombies don't naturally organise themselves, so someone must be organising them. There are necromancers in the Wilderness who've caused problems with zombie armies in the past. I need you to find out what's going on and whether or not it's a threat to the security of Varrock.");
+~chatplayer("<p,quiz>Where in the Wilderness have these zombies been spotted?");
+~chatnpc("<p,neutral>The scout who reported the zombies will be able to tell you that. HARTWIN, GET UP HERE!");
+~defender_hartwin("<p,neutral>Yessir!");
+~chatnpc("<p,neutral>Hartwin, tell us about the zombies you witnessed in the Wilderness.");
+~defender_hartwin("<p,neutral>Yessir. I was scouting north of Varrock and the creepy building surrounded by lava, sir. There's an old graveyard there, often with zombies shuffling about it.");
+~chatnpc("<p,neutral>Yes, yes, the Graveyard of Shadows, I know of it. Get to the point please.");
+~defender_hartwin("<p,neutral>Well, this time there were more zombies than usual. It looked like an army; they were even standing in lines. Better equipped too, sir. It looked like they were all facing a shadowy figure, but I didn't investigate further for fear of being discovered.");
+~chatnpc("<p,neutral>Right, well, <displayname> is more experienced in combat than you. I want the two of you to go up there and investigate further, to find out who this 'shadowy figure' is and what they're planning.");
+if (~quest_intro(struct_655) = false) {
+    ~chatplayer("<p,neutral>I've got other things I'd rather be doing.");
+    ~chatnpc("<p,angry>If you're so busy, stop wasting time up here. This room is still off-limits, you know.");
+    return;
+}
+%zemo_main = ^zemo_started;
+~send_quest_progress(^questlist_defender, %zemo_main, ^zemo_complete);
+@defender_rovin_ready;
+
+[label,defender_rovin_ready]
+~defender_hartwin("<p,neutral><displayname>, are you ready to get going?");
+if (~p_choice2("Okay, let's get going.", 1, "No, I need to do some things first.", 2) = 2) {
+    ~chatplayer("<p,neutral>No, I need to do some things first.");
+    ~defender_hartwin("<p,neutral>Okay, come back and talk to Rovin when you're ready. I've got other things to be getting on with for now.");
+    return;
+}
+~chatplayer("<p,happy>Okay, let's get going.");
+%zemo_main = ^zemo_hartwin;
+~defender_hartwin("<p,neutral>I can teleport us both to the Graveyard of Shadows in the Wilderness. It's a dangerous area, but I can cover our track so that we only encounter brainless zombies.");
+
+[label,defender_rovin_progress]
+if (%zemo_main = ^zemo_started) {
+    ~chatnpc("<p,quiz>Are you ready to get going on your mission to the Wilderness yet?");
+    switch_int (~p_choice2("Yes, I'm ready now.", 1, "No, I'm not ready yet.", 2)) {
+        case 1 : ~chatplayer("<p,happy>Yes, I'm ready now."); @defender_rovin_ready;
+        case 2 : ~chatplayer("<p,neutral>No, I'm not ready yet."); ~chatnpc("<p,angry>Well, I hope you're ready soon. We've not got all day.");
+    }
+    return;
+}
+if (%zemo_main = ^zemo_hartwin) {
+    ~chatnpc("<p,quiz>Haven't you two made it to the Graveyard of Shadows yet?");
+    ~chatplayer("<p,neutral>No. We are on our way, though.");
+    return;
+}
+if (%zemo_main = ^zemo_scouted) {
+    @defender_rovin_report;
+}
+if (%zemo_main < ^zemo_vision_done) {
+    @defender_rovin_thurgo;
+}
+if (%zemo_main < ^zemo_defeated) {
+    @defender_rovin_shield;
+}
+@defender_rovin_finish;
+
+// Hartwin has no spawned npc in the palace (no map work in this PR), so his chat head is the
+// cache's zemo_hartwin_static head1, model_42334.
+[proc,defender_hartwin](string $line)
+~chatnpc_model("Hartwin", 42334, $line);
+
+[label,defender_rovin_report]
+~chatnpc("<p,quiz>So, what news from your scouting mission?");
+~chatplayer("<p,neutral>Well, we managed to track down the zombie army. What's more, we discovered that they're being commanded by a mahjarrat going by the name of Zemouregal.");
+~chatnpc("<p,shock>Zemouregal! Are you sure? That's bad news. For as long as the people of Varrock can remember, Zemouregal has been talked about in hushed tones as one to be feared. Zemouregal attacking Varrock again is people's greatest fear and worst nightmare.");
+~defender_hartwin("<p,neutral>The legends are true, sir! We saw Arrav too: undead and under the control of Zemouregal, just like the legends say, sir.");
+~chatnpc("<p,shock>Wow, this is quite some news you bring, and not of the happy sort. I'm almost afraid to ask, but any news on Zemouregal's plans?");
+~chatplayer("<p,neutral>Yes, he plans for Arrav to lead the zombie army in an attack on Varrock, and he plans it soon.");
+~chatnpc("<p,sad>It's almost too frightening to contemplate that the fall of Varrock could come to pass in our lifetime. What can we do to stop this?");
+~defender_hartwin("<p,neutral>We have the shield, sir! The legends say that's how Zemouregal was stopped last time.");
+~chatnpc("<p,neutral>The Shield of Arrav? Hmm, yes, but is it really any use? The legends say the son of the founder held the shield and the zombies fell before him, but, in recent years, we have not been able to unlock such power. We had thought that maybe the legends were exaggerated and it was just an ordinary shield.");
+~defender_hartwin("<p,neutral>The imcando dwarves are said to know the secrets of the shield, but I've not heard much mention of them in recent years, sir. I've even heard they may be extinct.");
+~chatplayer("<p,neutral>At least one exists. In my travels I've met an imcando called Thurgo, living in southern Asgarnia.");
+~chatnpc("<p,neutral>Then, <displayname>, I entrust you to speak to this Thurgo and seek his advice on how to use the shield to defend our city. In the meantime, I shall move the shield into the palace - it will be better defended here than in the museum.");
+%zemo_main = ^zemo_thurgo;
+~send_quest_progress(^questlist_defender, %zemo_main, ^zemo_complete);
+
+[label,defender_rovin_thurgo]
+~chatnpc("<p,quiz>Have you spoken to that dwarf yet?");
+if (%zemo_main < ^zemo_forge_lead) {
+    ~chatplayer("<p,neutral>No, not yet. I'll be on my way shortly.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, he didn't know a lot. Not to worry, though: he gave me another lead. I may be able to discover what we need if I can find a lost imcando 'Sacred Forge'.");
+~chatnpc("<p,quiz>So, what are you doing back here?");
+~chatplayer("<p,neutral>Err, I thought I'd report back on my progress.");
+~chatnpc("<p,angry>We haven't got time for that. See if you can find that forge.");
+
+[label,defender_rovin_shield]
+if (%zemo_main = ^zemo_descendant_hunt) {
+    ~chatnpc("<p,quiz>Any progress on finding the descendant of the founder of Varrock? These zombies are ripping the place apart.");
+    ~chatplayer("<p,neutral>Not yet, no.");
+    ~chatnpc("<p,sad>Please try to make some progress; I quite like Varrock.");
+    if (inv_total(inv, the_shield_of_arrav) = 0 & inv_total(bank, the_shield_of_arrav) = 0) {
+        ~chatnpc("<p,neutral>Here, I have the Shield of Arrav; you'd better take it with you.");
+        inv_add(inv, the_shield_of_arrav, 1);
+        ~objbox(the_shield_of_arrav, "Captain Rovin hands you the Shield of Arrav.", 250, 0, 0);
+    }
+    return;
+}
+~chatnpc("<p,shock>There are zombies all over the palace! I hope you bear good news or we're all doomed. It can't be long until they move on the rest of Varrock.");
+~chatplayer("<p,neutral>Sort of. I know that only someone of a certain bloodline can use the shield: a descendant of one of the first elders of Varrock. I'm not sure how I'd find someone of that lineage still alive today, though.");
+~chatnpc("<p,neutral>I'm not sure myself. There are various census records and the like in the Palace Library downstairs. I'd start by looking there.");
+~chatnpc("<p,neutral>I brought the shield up here for its protection; here, you'd better take it with you.");
+inv_add(inv, the_shield_of_arrav, 1);
+~objbox(the_shield_of_arrav, "Captain Rovin hands you the Shield of Arrav.", 250, 0, 0);
+%zemo_main = ^zemo_descendant_hunt;
+~send_quest_progress(^questlist_defender, %zemo_main, ^zemo_complete);
+
+[label,defender_rovin_finish]
+~chatnpc("<p,happy>Wow, you did it! The zombies have all gone and you've saved Varrock! The beacon network you helped to test also saved a lot of lives.");
+~chatplayer("<p,happy>Dimintheis Fitzharmon helped as well.");
+~chatnpc("<p,happy>Well, thanks to you both. This victory will go down in Varrock history.");
+~chatplayer("<p,sad>It's a pity that we didn't catch any of the leaders. Zemouregal, Sharathteerk and Arrav are all still at large.");
+~chatnpc("<p,neutral>Yes, I doubt it's the last we've heard of them; hopefully, it will be a long, long time before they can rebuilt their forces and cause us much harm.");
+queue(defender_quest_complete, 0, 0);
+
+// Rewards: spec 647/quests/defender_of_varrock.toml (single source, wiki revid 528073).
+[queue,defender_quest_complete]
+%zemo_main = ^zemo_complete;
+stat_advance(hunter, 150000);
+stat_advance(smithing, 100000);
+stat_advance(mining, 100000);
+stat_advance(defence, 100000);
+stat_advance(agility, 20000);
+session_log(^log_adventure, "Quest complete: Defender of Varrock");
+~send_quest_complete2(^questlist_defender, the_shield_of_arrav, 250, ^zemo_questpoints, "You have completed Defender of Varrock!", "2 Quest Points|15,000 Hunter XP|10,000 Smithing XP|10,000 Mining XP|10,000 Defence XP|2,000 Agility XP");

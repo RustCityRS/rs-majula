@@ -1,0 +1,20 @@
+// Journal lines are written from the transcript's objectives (RS3 wiki transcript, Wayback
+// 2025-08-20 of revision 36664020); 2011's own journal text is not sourced.
+[label,questlist_defender]
+def_string $text;
+if (%zemo_main = ^zemo_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Captain Rovin@dbl@ at the|@dbl@top of @dre@Varrock Palace@dbl@.||@dbl@To complete this quest I need to have completed:|@dbl@@dre@Shield of Arrav, The Knight's Sword, Demon Slayer, Temple of Ikov,|@dre@Family Crest, What Lies Below and Garden of Tranquillity@dbl@.||@dbl@I need level @dre@51 Agility@dbl@, @dre@51 Hunter@dbl@, @dre@54 Smithing@dbl@ and @dre@59 Mining@dbl@.";
+} else if (%zemo_main = ^zemo_complete) {
+    $text = "@str@Captain Rovin asked me to look into zombies organising in|@str@the Wilderness. They were led by Zemouregal.|@str@With the Shield of Arrav and Dimintheis Fitzharmon, a descendant|@str@of the founder of Varrock, I drove the zombies out of Varrock.|@red@QUEST COMPLETE!";
+} else if (%zemo_main < ^zemo_scouted) {
+    $text = "@dbl@Captain Rovin has asked me to find out why zombies are|@dbl@organising in the Wilderness. I should go to the @dre@Graveyard of|@dre@Shadows@dbl@ with @dre@Hartwin@dbl@, a scout.";
+} else if (%zemo_main < ^zemo_thurgo) {
+    $text = "@str@I scouted the zombies with Hartwin.|@dbl@Zemouregal plans to attack Varrock with Arrav's zombie army. I|@dbl@should tell @dre@Captain Rovin@dbl@.";
+} else if (%zemo_main < ^zemo_descendant_hunt) {
+    $text = "@str@I scouted the zombies with Hartwin.|@dbl@I should ask @dre@Thurgo@dbl@, the imcando dwarf in southern Asgarnia, how to use the|@dre@Shield of Arrav@dbl@, and find the lost @dre@Sacred Forge@dbl@.";
+} else if (%zemo_main < ^zemo_defeated) {
+    $text = "@dbl@Only a descendant of one of the first elders of Varrock can use the|@dre@Shield of Arrav@dbl@. I should search the @dre@Palace Library@dbl@ for the census.";
+} else {
+    $text = "@dbl@The zombies are gone. I should tell @dre@Captain Rovin@dbl@.";
+}
+~quest_journal("Defender of Varrock", $text);
