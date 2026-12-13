@@ -20,7 +20,7 @@ if ($stage = ^myreque2_ivan_escorting | $stage = ^myreque2_ivan_ready | $stage =
     @myreque2_veliaf_escort;
 }
 if ($stage < ^myreque2_fight_won) {
-    ~chatnpc("<p,neutral>Indeed, well met <text(displayname)>.");
+    ~chatnpc("<p,neutral>Indeed, well met <displayname>.");
     @myreque2_veliaf_topics;
 }
 if ($stage = ^myreque2_fight_won) {
@@ -33,7 +33,7 @@ if ($stage = ^myreque2_ivan_at_temple) {
 if ($stage = ^myreque2_key_given | $stage = ^myreque2_library_opened) {
     @myreque2_veliaf_library;
 }
-if ($stage = ^myreque2_tomb_found) {
+if ($stage = ^myreque2_tomb_found & inv_total(inv, burgh_rod_clay) = 0 & inv_total(inv, burgh_rod_command1) = 0 & inv_total(inv, burgh_rod_command2) = 0 & inv_total(inv, burgh_rod_command_final_10) = 0 & inv_total(worn, burgh_rod_command_final_10) = 0) {
     @myreque2_veliaf_tomb;
 }
 if ($stage < ^myreque2_complete) {
@@ -204,12 +204,12 @@ if (inv_total(inv, burgh_rod_clay) > 0 | inv_total(inv, burgh_rod_command1) > 0 
 
 [label,myreque2_veliaf_give_rod]
 ~chatplayer("<p,happy>I have brought you the Rod of Ivandis!");
-~chatnpc("<p,quiz>Very impressive <text(displayname)>, are you sure you wish to part with it though?");
+~chatnpc("<p,quiz>Very impressive <displayname>, are you sure you wish to part with it though?");
 @multi2("Yes, I've come to give the Rod of Ivandis to you!", myreque2_veliaf_rod_yes, "Hmm, I'll keep hold of it for the time being.", myreque2_veliaf_rod_keep);
 
 [label,myreque2_veliaf_rod_keep]
 ~chatplayer("<p,neutral>Hmm, I'll keep hold of it for the time being.");
-~chatnpc("<p,neutral>Very well <text(displayname)>, simply bring me a fully charged rod when you get the opportunity and you'll have my gratitude.");
+~chatnpc("<p,neutral>Very well <displayname>, simply bring me a fully charged rod when you get the opportunity and you'll have my gratitude.");
 @myreque2_veliaf_rod_menu;
 
 [label,myreque2_veliaf_rod_yes]
@@ -220,5 +220,5 @@ if (inv_total(inv, burgh_rod_command_final_10) = 0) {
     return;
 }
 inv_del(inv, burgh_rod_command_final_10, 1);
-~chatnpc("<p,shock>I... I don't believe it! Could this truly be the Rod as used by Ivandis Seergaze? I do believe it is. Well, <text(displayname)>, you have certainly excelled yourself in this task. I believe you may be Myreque material even yet.");
+~chatnpc("<p,shock>I... I don't believe it! Could this truly be the Rod as used by Ivandis Seergaze? I do believe it is. Well, <displayname>, you have certainly excelled yourself in this task. I believe you may be Myreque material even yet.");
 queue(myreque2_complete, 0, 0);
