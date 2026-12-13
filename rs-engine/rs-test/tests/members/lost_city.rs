@@ -427,9 +427,13 @@ fn the_dramen_tree_is_guarded_until_its_spirit_is_beaten() {
         stats[NpcStat::Defence as usize] = 1;
         client.op_npc(2, nid);
         let mut texts = Vec::new();
-        for tick in 0..300 {
+        for tick in 0..600 {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
+            }
+            // A miss is a dice roll: keep attacking until a hit lands.
+            if tick % 10 == 9 && stage(engine, &client) != 3 {
+                client.op_npc(2, nid);
             }
             engine.cycle();
             texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
