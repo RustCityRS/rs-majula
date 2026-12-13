@@ -18,6 +18,10 @@ switch_int (%chosen_quest) {
     case ^chosen_questioning_children : @chosen_undak_foods;
     case ^chosen_foods_known : @chosen_undak_vendors;
     case ^chosen_vendors_asked : @chosen_undak_vendors_done;
+    case ^chosen_zanik_fled : @chosen_undak_search;
+    case ^chosen_searching : @chosen_undak_search_again;
+    case ^chosen_zanik_banished : @chosen_undak_objective;
+    case ^chosen_ham_task : @chosen_undak_ham_task_again;
     case default : @chosen_undak_idle;
 }
 
@@ -232,6 +236,9 @@ if ($r = 1) {
     ~chatplayer("<p,neutral>You think Saradomin wants you to poison children?");
     ~chatnpc_specific("H.A.M. agent Walton", chosen_merchant_ham_arrested, "<p,neutral>They're not children! They're goblins!");
 }
+// Zanik steps out of the portal beside the arrested agent (cache npc chosen_zanik_20: she is shown
+// at chosen_zanik_location 1 (pendant) or 5).
+%chosen_zanik_location = 1;
 ~chosen_set_progress(^chosen_walton_arrested);
 
 // The five other merchants: accusing one is wrong and costs 5,000 coins (T, S).

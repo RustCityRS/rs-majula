@@ -19,3 +19,25 @@
 ^chosen_walton_arrested = 20
 
 ^chosen_accusation_fine = 5000
+
+// A Hero Returns. No source gives these stage values (cache npc names mark 20, 40, 44 and 72 only); they
+// are our own, between the cache's.
+// Zanik has told her tale, the council is next.
+^chosen_zanik_told = 30
+// Zanik has killed the agent and fled (cache npc chosen_zanik_40, undak_40).
+^chosen_zanik_fled = 40
+// Undak is told the player will look for her.
+^chosen_searching = 41
+// Zanik is back before the council (cache npc chosen_zanik_44).
+^chosen_zanik_returned = 44
+// Zanik is banished; Undak has a new task.
+^chosen_zanik_banished = 50
+// Undak has set the H.A.M. base task and given the robes.
+^chosen_ham_task = 60
+
+// chosen_zanik_location / chosen_undak_location values (the cache's multinpc rows).
+^chosen_zanik_at_portal = 1
+^chosen_zanik_in_cave = 2
+^chosen_zanik_at_council = 3
+^chosen_zanik_gone = 0
+^chosen_undak_at_council = 2
