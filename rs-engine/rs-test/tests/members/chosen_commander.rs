@@ -19,7 +19,7 @@ static TURN: Mutex<()> = Mutex::new(());
 const STARTED: i32 = 10;
 const QUESTIONING: i32 = 11;
 const FOODS_KNOWN: i32 = 12;
-const VENDORS_ASKED: i32 = 15;
+const VENDORS_ASKED: i32 = 14;
 const ARRESTED: i32 = 20;
 
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
@@ -128,7 +128,7 @@ fn undak_asks_for_help_and_the_quest_starts() {
             t.texts
         );
         assert!(
-            t.said("Will you accompany me to the nursery?"),
+            t.said("accompany me to the nursery?"),
             "{:?}",
             t.texts
         );

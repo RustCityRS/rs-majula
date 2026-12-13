@@ -114,11 +114,11 @@ if (%chosen_quest = ^chosen_started) {
     ~chosen_set_progress(^chosen_questioning_children);
 }
 
-[opnpc1,chosen_sick_child_1]
+[opnpc1,chosen_sick_child_1_appearance]
 @chosen_child_andil;
-[opnpc1,chosen_sick_child_2]
+[opnpc1,chosen_sick_child_2_appearance]
 @chosen_child_delgon;
-[opnpc1,chosen_sick_child_3]
+[opnpc1,chosen_sick_child_3_appearance]
 @chosen_child_gerdi;
 
 [label,chosen_child_andil]
@@ -177,11 +177,9 @@ if ($o = 2) {
 }
 ~chatplayer("<p,neutral>Which merchants have you bought ingredients from?");
 ~chatnpc("<p,neutral>Yuir and Walton.");
-// No source found: the two vendors may be asked in either order; 13 and 14 are ours.
+// No source found: 13 and 14 are our own stages.
 if (%chosen_quest = ^chosen_foods_known) {
     ~chosen_set_progress(^chosen_markog_asked);
-} else if (%chosen_quest = ^chosen_turgok_asked) {
-    ~chosen_set_progress(^chosen_vendors_asked);
 }
 
 [opnpc1,dorgesh_market_male1]
@@ -197,14 +195,12 @@ if ($o = 2) {
 }
 ~chatplayer("<p,neutral>Which merchants have you bought ingredients from?");
 ~chatnpc("<p,neutral>Walton and Xenia.");
-if (%chosen_quest = ^chosen_foods_known) {
-    ~chosen_set_progress(^chosen_turgok_asked);
-} else if (%chosen_quest = ^chosen_markog_asked) {
+if (%chosen_quest = ^chosen_markog_asked) {
     ~chosen_set_progress(^chosen_vendors_asked);
 }
 
 // Merchant Walton, merchant 1 (T's "Agent Unmasked").
-[opnpc1,chosen_merchant_1]
+[opnpc1,chosen_merchant_ham_appearance]
 if (%chosen_quest ! ^chosen_vendors_asked) {
     ~chatnpc("<p,neutral>What do you want?");
     return;
