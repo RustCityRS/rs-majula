@@ -200,7 +200,6 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
         .total(o) as i32
 }
 
-
 /// Lakki asks for help with the missing crate; agreeing starts the quest.
 #[test]
 fn lakki_starts_the_quest() {
@@ -211,7 +210,10 @@ fn lakki_starts_the_quest() {
             engine,
             &mut client,
             "icemt_delivery_guy",
-            &["I could help you find the crate.", "I don't have the time to talk to you."],
+            &[
+                "I could help you find the crate.",
+                "I don't have the time to talk to you.",
+            ],
         );
         assert!(t.said("I could help you find the crate."), "{:?}", t.texts);
         assert_eq!(stage(engine, &client), STARTED);
