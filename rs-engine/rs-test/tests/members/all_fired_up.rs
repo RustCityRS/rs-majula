@@ -112,7 +112,7 @@ fn no_script_errors(engine: &mut Engine, what: &str) {
 
 /// A walkable tile beside (x, z).
 fn beside(x: u16, z: u16) -> (u16, u16) {
-    [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+    [(0i16, -1i16), (1, 0), (-1, 0), (0, 1)]
         .into_iter()
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
         .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
@@ -171,8 +171,8 @@ fn says(t: &Conversation, lines: &[&str]) {
     }
 }
 
-fn op_loc_u(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), loc: &str, item: &str, ticks: usize) {
-    let loc = id(engine, "loc", loc);
+fn op_loc_u(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), _state: &str, item: &str, ticks: usize) {
+    let loc = id(engine, "loc", if at == BEACON1 { "loc_38448" } else { "loc_38449" });
     let obj = id(engine, "obj", item);
     let slot = if item == "tinderbox" { 0 } else { 1 };
     client.op_loc_t(at.0, at.1, loc, BACKPACK, slot, obj);
@@ -200,7 +200,7 @@ fn blaze_sends_you_to_the_beacon() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "afu_blaze", 5, BEACON1);
-        let t = talk(engine, &mut client, "firedup_tender1_child_pre", &["Okay."]);
+        let t = talk(engine, &mut client, "firedup_tender1", &["Okay."]);
         says(&t, &["Our technique is super-secret, but quite effective."]);
         assert_eq!(stage(engine, &client), 10);
         no_script_errors(engine, "blaze");
@@ -241,7 +241,7 @@ fn blaze_after_the_first_beacon_points_to_fyre() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "afu_next", 20, BEACON1);
-        let t = talk(engine, &mut client, "firedup_tender1_child_pre", &[]);
+        let t = talk(engine, &mut client, "firedup_tender1", &[]);
         says(&t, &["My colleague, Squire Fyre, is tending that beacon."]);
         assert_eq!(stage(engine, &client), 30);
         no_script_errors(engine, "blaze after lighting");
@@ -253,7 +253,7 @@ fn fyre_meets_you_and_the_second_beacon_lights() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "afu_fyre", 30, BEACON2);
-        let t = talk(engine, &mut client, "firedup_tender2_child_pre", &["Okay, thanks."]);
+        let t = talk(engine, &mut client, "firedup_tender2", &["Okay, thanks."]);
         says(&t, &["Of course I can see it."]);
         assert_eq!(stage(engine, &client), 40);
         give(engine, &client, 1, "logs", 20);
@@ -271,7 +271,7 @@ fn the_first_beacon_dies_down_and_five_logs_restore_it() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "afu_topup", 50, BEACON1);
         set_bits(engine, &client, "firedup_2", 0, 2, 2);
-        let t = talk(engine, &mut client, "firedup_tender1_child_pre", &["Oh, alright, then."]);
+        let t = talk(engine, &mut client, "firedup_tender1", &["Oh, alright, then."]);
         says(&t, &["Do you see how the fire has died down?"]);
         assert_eq!(stage(engine, &client), 60);
         assert_eq!(loc1(engine, &client), 3, "the beacon is dying");
@@ -280,7 +280,7 @@ fn the_first_beacon_dies_down_and_five_logs_restore_it() {
         assert_eq!(held(engine, &client, "logs"), 0);
         assert_eq!(loc1(engine, &client), 2);
         assert_eq!(stage(engine, &client), 70);
-        let t = talk(engine, &mut client, "firedup_tender1_child_pre", &[]);
+        let t = talk(engine, &mut client, "firedup_tender1", &[]);
         says(&t, &["Brilliant work; an incandescent effort."]);
         assert_eq!(stage(engine, &client), 80);
         no_script_errors(engine, "topping up");
