@@ -330,7 +330,19 @@ fn fight_arena_fights() {
         }
         assert_eq!(now, 12, "the Servils are freed");
         kill(engine, &mut client, "general_khazard");
-        assert_eq!(stage(engine, &client), 13, "defeated General Khazard");
+        for _ in 0..30 {
+            engine.cycle();
+        }
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!(
+            stage(engine, &client),
+            13,
+            "defeated General Khazard (player at {},{},{}) {:?}",
+            c.x(),
+            c.y(),
+            c.z(),
+            engine.script_errors.take()
+        );
 
         // Lady Servil's reward.
         let t = talk(engine, &mut client, "lady_servil", &[]);
