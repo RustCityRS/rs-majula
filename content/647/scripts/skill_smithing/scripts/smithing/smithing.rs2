@@ -220,7 +220,8 @@ if(loc_type = viking_anvil) {
 
 // Legends' Quest's golden bowl waits for the quest's port.
 // if (last_useitem = gold_bar & %legendsquest >= ^legends_asked_gujuo_holy_water) @make_golden_bowl;
-if (oc_category(last_useitem) = category_151) @smithing_anvil_interface(last_useitem);
+if (last_useitem = gold_bar & %dwarfrock_quest >= 60 & %dwarfrock_quest < 110) @dwarfrock_make_helmet;
+else if (oc_category(last_useitem) = category_151) @smithing_anvil_interface(last_useitem);
 else if (last_useitem = dragonshield_a | last_useitem = dragonshield_b) @make_dragon_sq;
 else ~displaymessage(^dm_default);
 

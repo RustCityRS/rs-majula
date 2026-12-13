@@ -1,0 +1,304 @@
+// Between a Rock... as of May 2011 (cache 786 quest 19, varp dwarfrock_main, progress bits
+// dwarfrock_quest: 0 not started, 10 started, 110 complete). Sources:
+//   T = the 2013-06-23 wiki transcript (oldid 8273542), word for word; its gaps are listed
+//       in the PR's "For Tyler" list.
+//   Q = the 2011-05-19 wiki quest page (revid 521543).
+// The stages between 10 and 110 are content's own:
+//   10 started, 20 Rolad has sent the player for the pages, 30 Rolad has bound the book,
+//   40 Dondakan has been told what the book says, 50 the gold cannonball has been fired,
+//   60 Dondakan has given his schematic, 90 the Arzinian avatar is dead, 110 complete.
+// Not built yet: the trip inside the rock (stages 70-90) and the page drops from scorpions
+// and mining; see the PR.
+
+[opnpc1,dwarfrock_multi_dondakan]
+if (%dwarfrock_quest = 0) {
+    @dondakan_intro;
+}
+if (%dwarfrock_quest = 10 | %dwarfrock_quest = 20) {
+    @dondakan_started;
+}
+if (%dwarfrock_quest = 30) {
+    @dondakan_book;
+}
+if (%dwarfrock_quest = 40) {
+    @dondakan_struggles_menu;
+}
+if (%dwarfrock_quest = 50) {
+    @dondakan_schematics;
+}
+if (%dwarfrock_quest = 90) {
+    @dondakan_victory;
+}
+if (%dwarfrock_quest >= 60 & %dwarfrock_quest < 90) {
+    @dondakan_fire_when_ready;
+}
+// T has no lines for a finished quest beyond the reward talk.
+~chatnpc("<p,neutral>Whenever you want to back in there, let me know... just don't forget to bring your helmet!");
+
+[opnpc3,dwarfrock_multi_dondakan]
+if (%dwarfrock_quest >= 60 & %dwarfrock_quest < 90) {
+    @dondakan_fire_when_ready;
+}
+~chatnpc("<p,neutral>Yes yes, well, get going now, why don't you? I'll guard the cannon while you're away.");
+
+[label,dondakan_intro]
+~chatplayer("<p,happy>Hello!");
+~chatnpc("<p,confused>What?");
+~chatplayer("<p,angry>I said hello!");
+~chatnpc("<p,angry>Hello!");
+switch_int (~p_choice4("Who are you?", 1, "Why are you firing a cannon at a wall?", 2, "Bit noisy here, isn't it?", 3, "Goodbye!", 4)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Who are you?");
+    case 2 :
+        ~chatplayer("<p,quiz>Why are you firing a cannon at a wall?");
+        ~chatnpc("<p,angry>It's not a wall! It's a rock!");
+        ~chatplayer("<p,quiz>What's the difference?");
+        ~chatnpc("<p,angry>It's a very special rock!");
+        ~chatplayer("<p,confused>I still don't quite follow...");
+        ~chatnpc("<p,angry>Oh, for Guthix's sake, it's perfectly simple! See, that rock over there, it's impenetrable!");
+        ~chatplayer("<p,quiz>Have you tried taking a pickaxe to it?");
+        ~chatnpc("<p,angry>Of course I have. I'm holding this rune pickaxe, aren't I? We've been trying to mine through it for years!");
+        ~chatplayer("<p,confused>We? I don't see anyone else.");
+        ~chatnpc("<p,sad>Well, I'm the only one left... all the others gave up. Said it wasn't worth their while anymore. Wouldn't have a good return profit on their time investment. At first we thought there might be a huge treasure behind the rock, you see.");
+        ~chatplayer("<p,quiz>Isn't there?");
+        ~chatnpc("<p,sad>Until we had a look further down the stream, around the rock... no there's no treasure there, just a dead end.");
+        if (~p_choice2("So why were you trying to get through the rock again?", 1, "So you found a hard place huh?", 2) = 2) {
+            ~chatplayer("<p,happy>So you found a hard place huh?");
+            return;
+        }
+        ~chatplayer("<p,quiz>So why were you trying to get through the rock again?");
+        ~chatnpc("<p,happy>Because obviously there are vast deposits of minerals inside the rock! And if not, I want to harness the extreme hardness of the rock itself! The only problem is that I have run out of ideas on how to do it. Perhaps a young adventurer like you is willing to help out an old dwarf like me? Want to find out what's inside the rock?");
+        switch_int (~p_choice4("Sounds interesting!", 1, "No thanks, I do enough mining on my own.", 2, "I'm not so young!", 3, "You're not so old!", 4)) {
+            case 1 :
+                ~chatplayer("<p,happy>Sounds interesting!");
+                ~chatnpc("<p,happy>Welcome aboard then!");
+                %dwarfrock_quest = 10;
+                %dwarfrock_lookingforinfo = 1;
+                ~send_quest_progress(^questlist_betweenarock, %dwarfrock_quest, ^betweenarock_complete);
+                @dondakan_started_menu;
+            case 2 :
+                ~chatplayer("<p,neutral>No thanks, I do enough mining on my own.");
+            case 3 :
+                ~chatplayer("<p,angry>I'm not so young!");
+            case 4 :
+                ~chatplayer("<p,happy>You're not so old!");
+        }
+    case 3 :
+        ~chatplayer("<p,quiz>Bit noisy here, isn't it?");
+    case 4 :
+        ~chatplayer("<p,neutral>Goodbye!");
+}
+
+[label,dondakan_started]
+// T has no greeting for a player who has started; the menu below is the one T shows after
+// "Welcome aboard then!".
+@dondakan_started_menu;
+
+[label,dondakan_started_menu]
+switch_int (~p_choice3("Any idea on what's inside the rock?", 1, "What did you need me to do?", 2, "I'll be back later.", 3)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Any idea on what's inside the rock?");
+        ~chatnpc("<p,happy>No, but that's where you come in!");
+        ~chatplayer("<p,quiz>How so?");
+        ~chatnpc("<p,happy>I want you to find out some more information on the rock.");
+        ~chatplayer("<p,quiz>Now where would I do that?");
+        ~chatnpc("<p,confused>I don't know! Wish I knew! But we have to get some better understanding of what this thing actually is. Maybe then we can find a way to break it open.");
+        ~chatplayer("<p,quiz>And what are you going to do while I go running across half of RuneScape, I'll wager?");
+        ~chatnpc("<p,happy>I'll guard my cannon and fire more cannonballs at it, of course! Wish I had your job, mine's a tough one!");
+        ~chatplayer("<p,quiz>Want to trade places?");
+        ~chatnpc("<p,happy>My legs are too old and worn to do much running around anymore, I'm afraid. Well, off you go now! Start running, start talking!");
+        ~chatplayer("<p,confused>But I still don't know where!");
+        ~chatnpc("<p,angry>Oh, why so difficult? Look, try the city, further down the stream here. There's bound to be someone there who knows something. If you still can't find anyone, go to the librarian, he knows a lot.");
+    case 2 :
+        ~chatplayer("<p,quiz>What did you need me to do?");
+    case 3 :
+        ~chatplayer("<p,neutral>I'll be back later.");
+}
+
+// T: "Rolad gave me a book that was quite interesting to read!"
+[label,dondakan_book]
+~chatplayer("<p,happy>Rolad gave me a book that was quite interesting to read! I think I know what's inside it!");
+~chatnpc("<p,shock>What? What? Tell me!");
+~chatplayer("<p,confused>Ehm, well... a demon's spirit for one...");
+~chatnpc("<p,confused>A what?");
+~chatplayer("<p,happy>A demonic spirit! And apparently the inside of the rock is lined with gold!");
+~chatnpc("<p,shock>Gold? Did you say gold?");
+~chatplayer("<p,neutral>Yes... and a de-");
+~chatnpc("<p,happy>Gold! I knew it! I struck gold! I'm set for life! What's left of it anyway... Now, tell me, how do I break open the rock?");
+~chatplayer("<p,confused>I'm not sure... It mentions something about a yellow material. But it doesn't seem to be particularly concerned with actually breaking open the rock. You seem the demon spirit is being kept inside it.");
+~chatnpc("<p,angry>Yes, yes, I heard you the first time. Well, we're not very much closer to a solution then, are we?");
+%dwarfrock_quest = 40;
+%dwarfrock_dondakan_inside_heardof = 1;
+~send_quest_progress(^questlist_betweenarock, %dwarfrock_quest, ^betweenarock_complete);
+@dondakan_struggles_menu;
+
+[label,dondakan_struggles_menu]
+switch_int (~p_choice4("What have you tried so far?", 1, "So the book mentioned a yellow material...", 2, "Maybe we need to set up another cannon?", 3, "I'll be back later.", 4)) {
+    case 1 :
+        ~chatplayer("<p,quiz>What have you tried so far?");
+        ~chatnpc("<p,neutral>Well, let's see... At one time, we had a hundred dwarves in here, all picking away at the rock. Didn't do a thing. Then there was the time when we set fire to this whole section of the cave. What a smell that made!");
+        ~chatplayer("<p,quiz>Any effect?");
+        ~chatnpc("<p,neutral>Apart from coating the rock with soot? Not really, no. I was able to borrow a cannon from the Black Guard, my son was able to pull some strings you know. Of course, steel cannonballs didn't make a dent. But then ol' Donnie had a clever idea.");
+        ~chatplayer("<p,quiz>Oh, really?");
+        ~chatnpc("<p,happy>I made this adamantite cannonball, you see! Cost me quite a pile of coins too!");
+        ~chatplayer("<p,happy>Wow! That must have made quite an impact!");
+        ~chatnpc("<p,sad>Well, yes, it did... when it bounced back onto the ground it did.");
+        if (~p_choice2("What else did you try?", 1, "I'm tired of these stories.", 2) = 2) {
+            ~chatplayer("<p,bored>I'm tired of these stories.");
+            return;
+        }
+        ~chatplayer("<p,quiz>What else did you try?");
+        ~chatnpc("<p,happy>Well, then I had an even more clever idea! I put an even bigger pile of coins together to get some rune cannonballs! Good idea, right?");
+        ~chatplayer("<p,happy>Yeah, great!");
+        ~chatnpc("<p,angry>No, it wasn't. Didn't do anything! Nothing at all! Latest thing I've tried are these boots.");
+        ~chatplayer("<p,quiz>Nice boots... but what about them?");
+        ~chatnpc("<p,happy>They're made out of granite! I don't have enough money to make granite cannonballs though. But see!");
+        ~chatnpc("<p,quiz>Did you see? Did you?");
+        ~chatplayer("<p,confused>I er... didn't see anything.");
+        ~chatnpc("<p,angry>That's because there wasn't anything to see! Even granite doesn't do anything to it!");
+        ~chatplayer("<p,quiz>And now I have to come up with a material that will affect it somehow?");
+        ~chatnpc("<p,happy>You got it!");
+        if (~p_choice2("Some kind of new material that no one has ever found before but which I am supposed to accidently stumble upon, perhaps?", 1, "Don't be silly, I'm sure there must be some known material that will affect it.", 2) = 1) {
+            ~chatplayer("<p,quiz>Some kind of new material that no one has ever found before but which I am supposed to accidently stumble upon, perhaps?");
+        } else {
+            ~chatplayer("<p,neutral>Don't be silly, I'm sure there must be some known material that will affect it.");
+        }
+    case 2 :
+        ~chatplayer("<p,quiz>So the book mentioned a yellow material...");
+        ~chatnpc("<p,quiz>And?");
+        ~chatplayer("<p,happy>Well it strikes me that we need to find something yellow to fire.");
+        ~chatnpc("<p,quiz>Like what?");
+        ~chatplayer("<p,quiz>Hmmm... bananas? Buttercups? Lemons?");
+        ~chatnpc("<p,angry>Don't be ridiculous.");
+        ~chatplayer("<p,angry>I was thinking out loud!");
+        ~chatnpc("<p,angry>Well in future please don't.");
+    case 3 :
+        ~chatplayer("<p,quiz>Maybe we need to set up another cannon?");
+    case 4 :
+        ~chatplayer("<p,neutral>I'll be back later.");
+}
+
+// T "Throwing Money": the gold cannonball used on Dondakan.
+[opnpcu,dwarfrock_multi_dondakan]
+if (last_useitem = dwarf_rock_cannonball_gold & %dwarfrock_quest = 40) {
+    ~chatplayer("<p,happy>I've got a golden cannonball you might want to try on the rock.");
+    ~chatnpc("<p,shock>That... that... that's an amazing looking cannonball! Are you sure you want me to fire it at the rock? It's going to make a nasty dent in it. In the cannonball that is.");
+    if (~p_choice2("Yes, I'm sure this will crack open the rock.", 1, "No, I'd rather sell it for a huge profit.", 2) = 2) {
+        ~chatplayer("<p,neutral>No, I'd rather sell it for a huge profit.");
+        return;
+    }
+    ~chatplayer("<p,happy>Yes, I'm sure this will crack open the rock.");
+    ~chatnpc("<p,sad>It breaks my heart to ruin such a fine piece of crafting, but it's your gold... Alright, let's load it up then.");
+    // T: a cutscene where the golden cannonball is shot into the rock, then the talk below.
+    inv_del(inv, dwarf_rock_cannonball_gold, 1);
+    %dwarfrock_fired_gold_cannonball = 1;
+    %dwarfrock_quest = 50;
+    ~send_quest_progress(^questlist_betweenarock, %dwarfrock_quest, ^betweenarock_complete);
+    ~chatnpc("<p,shock>Did... did... did you see that?");
+    ~chatplayer("<p,shock>The cannonball went right through it!");
+    ~chatnpc("<p,shock>I don't believe it! All this time, I've been spending all my gold on opening the rock... I could've just thrown it at it!");
+    ~chatplayer("<p,confused>But... the rock didn't actually break, did it?");
+    ~chatnpc("<p,confused>No, it seemed more like it... gave way for a second... That's interesting...");
+    ~chatplayer("<p,quiz>So how does this help us?");
+    ~chatnpc("<p,happy>Why, I'll just shoot you through it so you can have a look, won't I?");
+    ~chatplayer("<p,shock>Shoot me... through it? Errr... what exactly do you mean?");
+    ~chatnpc("<p,happy>Very simple. I'll have to make a few modifications to my cannon so that it can fire a human, and you'll need a golden helmet of course. Then I'll fire you at the rock so you can do a little reconnaissance. Don't worry, you should land safely on the other side of the rock. Might want to pick up that cannonball again while you're at it!");
+    ~chatplayer("<p,shock>But... what if I bump into that demon, the one from the book?");
+    ~chatnpc("<p,angry>Don't be silly now. It's just a rock... just a rock with lots of gold in it!");
+    @dondakan_schematics;
+}
+~displaymessage(^dm_default);
+
+[label,dondakan_schematics]
+if (~p_choice2("So you want to... fire me into the rock?", 1, "My head's spinning, I have to go for a bit.", 2) = 2) {
+    ~chatplayer("<p,confused>My head's spinning, I have to go for a bit.");
+    return;
+}
+~chatplayer("<p,quiz>So you want to... fire me into the rock?");
+~chatnpc("<p,happy>Yes, just to see what's inside... to see if all that gold is really embedded inside it.");
+~chatplayer("<p,shock>Are you sure that it's safe?");
+~chatnpc("<p,confused>No, but then we'll never know until we've tried it, right?");
+if (~p_choice2("Find some else for your bizarre experiment!", 1, "I can't argue with that, shoot me in!", 2) = 1) {
+    ~chatplayer("<p,angry>Find some else for your bizarre experiment!");
+    return;
+}
+~chatplayer("<p,happy>I can't argue with that, shoot me in!");
+~chatnpc("<p,confused>Well, it's not so simple... like I said, I need to make some modifications to my cannon. They're not really designed to fire humans, you know.");
+~chatplayer("<p,quiz>Okay, I'll just wait right here until you've made them.");
+~chatnpc("<p,sad>I don't really know how, actually. Never been much of an engineer. If I had the right schematics for it, I could probably work with that. But I don't.");
+~chatplayer("<p,quiz>Okay, so you want me to look for the schematics for you, is that it?");
+~chatnpc("<p,happy>That's it, yes! Here, I have one part of the schematics, sent to me by some prankster dwarf, I don't even remember his name. You'll have to find the rest on your own. Oh, and you'll also need a golden helmet of course. Would hurt quite a bit otherwise.");
+if (inv_total(inv, dwarf_rock_schematic1) = 0 & inv_total(inv, dwarf_rock_schematic_assembled) = 0 & %dwarfrock_quest = 50) {
+    if (inv_freespace(inv) > 0) {
+        inv_add(inv, dwarf_rock_schematic1, 1);
+    } else {
+        obj_add(coord, dwarf_rock_schematic1, 1, ^lootdrop_duration);
+    }
+}
+%dwarfrock_quest = 60;
+~send_quest_progress(^questlist_betweenarock, %dwarfrock_quest, ^betweenarock_complete);
+~chatplayer("<p,quiz>Won't a gold-plated helmet do?");
+~chatnpc("<p,angry>No, it has to be a helmet made out of solid gold. Gold plated helmets contain so little actual gold, it'd be a bit dangerous. Unless you want to die when I shoot you at the rock?");
+~chatplayer("<p,neutral>No no, I'll get you a helmet made out of solid gold. Although that will be a horrendously heavy thing to actually wear.");
+~chatnpc("<p,angry>Yes yes, well, get going now, why don't you? I'll guard the cannon while you're away.");
+~chatplayer("<p,sad>That's what I thought you'd say.");
+
+// T "Fire When Ready". The trip inside the rock is not built yet (see the PR), so the talk
+// ends where T's "Right, sitting comfortably?" lines end.
+[label,dondakan_fire_when_ready]
+if (inv_total(inv, dwarf_rock_schematic_assembled) = 0 | (inv_total(inv, dwarf_goldrock_helmet) = 0 & inv_total(worn, dwarf_goldrock_helmet) = 0)) {
+    ~chatnpc("<p,neutral>Yes yes, well, get going now, why don't you? I'll guard the cannon while you're away.");
+    return;
+}
+~chatplayer("<p,happy>I've got your schematics all assembled, and I have that golden helmet as well!");
+if (inv_total(worn, dwarf_goldrock_helmet) = 0) {
+    ~chatnpc("<p,happy>Well, go ahead and wear your helmet! Won't do you much good while you're holding it in your hands!");
+    return;
+}
+~chatnpc("<p,happy>Wonderful! These schematics look simple enough... are you ready for your quick trip through the rock then?");
+switch_int (~p_choice3("You may fire when ready!", 1, "Ready as I'll ever be.", 2, "Err... maybe another time.", 3)) {
+    case 1 :
+        ~chatplayer("<p,happy>You may fire when ready!");
+        ~chatnpc("<p,happy>Ah, such enthusiasm! Okay, here we go, let me have a look at those schematics and we'll get started.");
+    case 2 :
+        ~chatplayer("<p,neutral>Ready as I'll ever be.");
+        ~chatnpc("<p,happy>Okay, here we go, let me have a look at those schematics and we'll get started.");
+    case 3 :
+        ~chatplayer("<p,neutral>Err... maybe another time.");
+        return;
+}
+~chatnpc("<p,happy>Right, sitting comfortably?");
+~chatplayer("<p,confused>Er, not really, no...");
+~chatnpc("<p,happy>Excellent, excellent, I'll get the cannon ready to fire then!");
+~chatplayer("<p,shock>I'm starting to get second thoughts about this!");
+~chatnpc("<p,happy>Just think of all that gold!");
+~chatplayer("<p,confused>I'm thinking of that demon...");
+~chatnpc("<p,happy>Don't worry, it'll all be over in a moment.");
+~chatplayer("<p,shock>That's what I'm afraid of.");
+
+// T "A Breath of Fresh Air".
+[label,dondakan_victory]
+~chatnpc("<p,shock>The whole cave was shaking! What happened in there?");
+~chatplayer("<p,confused>I em... let me just collect my thoughts. It all seems like a sort of distant dream now. I... believe I killed that... what was it? That Arzinian being. That demon.");
+~chatnpc("<p,shock>What, you actually killed him?");
+~chatplayer("<p,neutral>Well, I killed its avatar. I'm not sure what happened to the demon itself.");
+~chatnpc("<p,happy>Probably banished it to some hellish realm or other. He'll be back, but not for a few thousand years, I'm sure. But in the mean time, there's plenty of gold for me!");
+~chatplayer("<p,neutral>For us.");
+~chatnpc("<p,happy>Of course, of course! Whenever you want to back in there, let me know... just don't forget to bring your helmet! And here, have this rune pickaxe as well, I can just use a normal one now anyway.");
+~chatplayer("<p,happy>Great, thanks a lot!");
+~chatnpc("<p,happy>No no, thank you! After all these years, the riddle of the rock has finally been cracked!");
+queue(betweenarock_complete, 0, 0);
+
+// Q: 2 quest points, 5,000 Defence, Mining and Smithing xp, a rune pickaxe.
+[queue,betweenarock_complete]
+%dwarfrock_quest = ^betweenarock_complete;
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, rune_pickaxe, 1);
+} else {
+    obj_add(coord, rune_pickaxe, 1, ^lootdrop_duration);
+}
+stat_advance(defence, 50000);
+stat_advance(mining, 50000);
+stat_advance(smithing, 50000);
+session_log(^log_adventure, "Quest complete: Between a Rock...");
+~send_quest_complete2(^questlist_betweenarock, rune_pickaxe, 250, ^betweenarock_questpoints, "You have completed Between a Rock...!", "2 Quest Points|5000 Defence XP|5000 Mining XP|5000 Smithing XP|Rune pickaxe");
