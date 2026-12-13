@@ -95,7 +95,7 @@ if (stat(smithing) < ^devious_smithing_level) {
     mes("You need a Smithing level of <tostring(^devious_smithing_level)> to grind this sword.");
     return;
 }
-p_animate(devious_human_whetstone, 0);
+anim(devious_human_whetstone, 0);
 sound_synth(devious_grind, 0, 0);
 p_delay(2);
 inv_del(inv, mithril_2h_sword, 1);
@@ -288,7 +288,7 @@ if_openoverlay(null);
 ~chatnpc("<p,laugh>Ha ha ha, no. At least not yet anyway, we need to know more about what we're dealing with. We still don't know who the monk was and where he got that orb from.");
 ~chatplayer("<p,quiz>Is there anything I can do to help?");
 ~chatnpc("<p,neutral>Not yet, but we'll be in touch. Oh and don't worry about that relic, we'll get it back somehow!");
-queue(devious_quest_complete, 0);
+queue(devious_quest_complete, 0, 0);
 
 // 5,000 Fletching, 5,000 Runecrafting and 6,500 Smithing experience and 1 quest point (the 2011
 // wiki). What the scroll shows, and what the dead monk and the altar are after it, is not known:
