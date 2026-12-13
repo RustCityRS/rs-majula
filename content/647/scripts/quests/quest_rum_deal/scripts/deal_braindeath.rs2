@@ -1,0 +1,218 @@
+// Captain Braindeath (npc captain_braindeath, on the first floor of the brewery): the quest's
+// guide. His lines are the wiki transcript's; the stage each belongs to follows the wiki's order
+// of tasks (the stages themselves are ours, quest_rum_deal.constant).
+[opnpc1,captain_braindeath]
+switch_int (%rum_deal_quest) {
+    case ^rum_deal_started : @deal_bd_wake;
+    case ^rum_deal_seed_given : @deal_bd_blindweed;
+    case ^rum_deal_blindweed_shown : @deal_bd_blindweed;
+    case ^rum_deal_blindweed_in : @deal_bd_water_task;
+    case ^rum_deal_water_task, ^rum_deal_water_shown : @deal_bd_water_remind;
+    case ^rum_deal_water_in : @deal_bd_slug_task;
+    case ^rum_deal_slug_task : @deal_bd_slug_remind;
+    case ^rum_deal_pressurised : @deal_bd_spirit_task;
+    case ^rum_deal_wrench_given, ^rum_deal_wrench_blessed : @deal_bd_spirit_remind;
+    case ^rum_deal_spirit_dead : @deal_bd_spider_task;
+    case ^rum_deal_spider_task : @deal_bd_spider_remind;
+    case ^rum_deal_spider_in : @deal_bd_brewed;
+    case ^rum_deal_brewed, ^rum_deal_swill_taken : @deal_bd_donnie_remind;
+    case ^rum_deal_donnie_fed : @deal_bd_finish;
+    case ^rum_deal_complete : @deal_bd_after;
+    case default : if_close;
+}
+
+// Gives the player a bucket if they carry none ("the captain gives one", 2011 wiki).
+[proc,deal_give_bucket]
+if (inv_total(inv, bucket_empty) = 0 & inv_total(inv, deal_stagnant_bucket) = 0 & inv_total(inv, deal_bucket_swill) = 0) {
+    inv_add(inv, bucket_empty, 1);
+}
+
+[label,deal_bd_wake]
+~chatnpc_specific("Captain Braindeath", captain_braindeath, "<p,neutral>Are ye alright, <text_gender("lad", "lass")>?");
+~chatplayer("<p,neutral>Ohhh... My head... It feels like someone has smacked me one with a bottle...");
+~deal_bd("<p,neutral>Arr... Those devils gave ye a nasty knock when ye came to aid us. But now yer here we'll run those evil brain-eatin' dogs off the island fer good!");
+~chatplayer("<p,neutral>What? What is going on here? I can't seem to remember anything beyond chatting to a man at the docks.");
+~deal_bd("<p,neutral>Arr. Well, <text_gender("lad", "lass")>, that would be Pete, one of my men. He's been out lookin' fer heroes like yerself to aid us in our peril. When ye arrived ye took a nasty knock to the head, so ye probably don't remember agreein' to help us out. But I swear to ye that ye did.");
+~chatplayer("<p,neutral>Okay... I'll buy that. It sounds like something I would do. So where am I, and what is going on?");
+~deal_bd("<p,neutral>Yer on Braindeath Island! Where it lies is a secret, because ye are standin' in the brewery of Cap'n Braindeath, purveyor of the most vitriolic alcoholic beverages in the world!");
+~chatplayer("<p,neutral>Wow!");
+~deal_bd("<p,neutral>I am the notorious alchemist Cap'n Braindeath, and this whole operation be my idea! With my crew of sturdy, upright pirate brewers, we sail the seven seas, distributing cheap 'alcohol' to all and sundry. Well, fer a price, at any rate.");
+~chatplayer("<p,neutral>Oooh!");
+~deal_bd("<p,neutral>These be dark times, though, <text_gender("lad", "lass")>. See, a week ago we awoke to find ourselves besieged. The lads and I have held them off so far, but 'tis only a matter of time before they sweep through the buildin' and put us all to the sword.");
+~chatplayer("<p,neutral>Who?");
+~deal_bd("<p,neutral>Them!");
+~mesbox("The Captain points out of the window.");
+~chatplayer("<p,neutral>Are they... protesting?");
+~deal_bd("<p,neutral>Arr, <text_gender("lad", "lass")>! That they are! Day and night they seek to break our will with their chantin', and their singin' and their passive resistance! Seems they lost their fightin' spirit after the first few days. Now most of them just protest all the time.");
+~chatplayer("<p,neutral>So, what do you want me to do?");
+~deal_bd("<p,neutral>Well, me and the lads got our heads together and decided that if we can get their Cap'n drunk enough, perhaps they'll stop protestin'. If that happens, we'll slip out the back and set up shop somewhere else.");
+~chatplayer("<p,neutral>Well, how can I help?");
+~deal_bd("<p,neutral>Well, first of all, we need someone to go out the front and grow us some Blindweed. 'Tis one of the ingredients of our 'rum'. The only problem is that those rottin' fiends have torn up and destroyed all but one of the Blindweed Patches. Here, <text_gender("lad", "lass")>, I'll give ye the seed you'll need fer growin' the herb. Help yerself to the gardenin' equipment in the basement. I'll warn ye again that those devils are sat right on top of the patch. Try hecklin' 'em from a distance. Those Swabs may talk a good fight, but if ye can put a scare in 'em they'll keep out of yer way!");
+// 2011's: the wiki: the Captain gives the seed.
+// No source found: an item box for it.
+inv_add(inv, deal_blindweed_seed, 1);
+~deal_set_progress(^rum_deal_seed_given);
+
+// "Talking to Cap'n Braindeath again": the first task's menu.
+[label,deal_bd_blindweed]
+if (%rum_deal_quest = ^rum_deal_seed_given & inv_total(inv, deal_blindweed) > 0) {
+    // 2011's: "Reportin' Back".
+    ~chatplayer("<p,neutral>Here! I have your Blindweed!");
+    ~deal_bd("<p,neutral>Splendid, <text_gender("lad", "lass")>! Go shove it in the Intake Hopper upstairs. We'll beat them zombies yet! Arr!");
+    ~deal_set_progress(^rum_deal_blindweed_shown);
+    return;
+}
+~chatplayer("<p,neutral>So...");
+def_int $c = ~p_choice3("What exactly do you want me to do?", 1, "Why do you talk like a pirate? Didn't you tell me you were an alchemist?", 2, "So what do you make here anyway?", 3);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>What exactly do you want me to do?");
+    ~deal_bd("<p,neutral>Arr, well I want ye to get outside and grow some Blindweed. Best be careful, <text_gender("lad", "lass")>, fer them pirates will skin ye alive if they catch ye.");
+} else if ($c = 2) {
+    ~chatplayer("<p,neutral>Why do you talk like a pirate? Didn't you tell me you were an alchemist?");
+    ~deal_bd("<p,neutral>Arr, <text_gender("lad", "lass")>, 'tis true. However, 'tis also true that I stumbled across the basic recipe fer my most potent of brews in a terrible alchemical accident. See, 'twas a dark and stormy night, and the wind was howlin' around the trees as I worked late into the night. Steppin' too close to a candle with my flask in my hand, I was suddenly swept up in a terrible, yet potentially alcoholic, explosion.");
+    ~chatplayer("<p,neutral>And?");
+    ~deal_bd("<p,neutral>Well' <text_gender("lad", "lass")>, it seems the fumes from that first batch of me 'rum' did strange things to me brain. I don't remember the exact words the healers used, but apparently the stuff burned out the tiny, specialised part of me brain that tells me not to talk like a pirate.");
+    ~chatplayer("<p,neutral>That... that... that sounds utterly impossible!");
+    ~deal_bd("<p,neutral>Arr! That be what I told them!");
+} else {
+    ~chatplayer("<p,neutral>So what do you make here anyway?");
+    ~deal_bd("<p,neutral>'Rum', <text_gender("lad", "lass")>! The finest, most potent, most flammable and most debilitatin' 'rum' in the whole of RuneScape!");
+    ~chatplayer("<p,neutral>Rum, eh?");
+    ~deal_bd("<p,neutral>No, <text_gender("lad", "lass")>, 'rum'!");
+    ~chatplayer("<p,neutral>What's the difference?");
+    ~deal_bd("<p,neutral>Well, see, it's like this. If we called the stuff we make 'rum' without makin' the little quote gestures every time, then the Cookin' Guild has promised to do entertainingly painful things to us with whisks. See, technically - And by that I mean technically according to the Disposal of Hazardous Waste Act and the Health and Safety Laws - technically, what we're brewin' here is Artificially Produced Hyper Condensed Sweetened 'Rum' Flavour Distillate.");
+    ~chatplayer("<p,neutral>Riiiiiiiiiiight...");
+    ~deal_bd("<p,neutral>So ye see, <text_gender("lad", "lass")>, we just call it 'rum' because the real name be a bit of a mouthful. Want a drop?");
+    ~chatplayer("<p,neutral>No thanks... I think I'll skip it for now.");
+}
+
+// "Yer Next Task": the stagnant water.
+[label,deal_bd_water_task]
+~chatplayer("<p,neutral>Well, that takes care of the Blindweed. What now?");
+~deal_bd("<p,neutral>Well, now ye've shoved the Blindweed into the mix, what we need is a bucket of stagnant water.");
+~chatplayer("<p,neutral>Where can I get some of that?");
+~deal_bd("<p,neutral>Ye won't have to go far, <text_gender("lad", "lass")>, we have a pool of the stuff here!");
+~chatplayer("<p,neutral>Here in the brewery?");
+~deal_bd("<p,neutral>No, <text_gender("lad", "lass")>, that would be a strange thing to have in a brewery! It's up the mountain to the north.");
+~chatplayer("<p,neutral>Up a mountain?");
+~deal_bd("<p,neutral>Well, 'tis technically a volcano, but ye get the general idea.");
+~chatplayer("<p,neutral>And I assume the place is crawling with these zombies?");
+~deal_bd("<p,neutral>No <text_gender("lad", "lass")>, there be not a zombie in sight.");
+~chatplayer("<p,neutral>Oh, good!");
+~deal_bd("<p,neutral>All ye have to do is get past the keen-eyed look-out that's been spottin' my men when I send 'em. I'll tell ye that it won't be easy!");
+~chatplayer("<p,neutral>When is it ever...");
+// 2011's: the wiki: "If you do not have a bucket, the captain will give you one".
+~deal_give_bucket;
+~deal_set_progress(^rum_deal_water_task);
+
+[label,deal_bd_water_remind]
+~chatplayer("<p,neutral>What exactly do you want me to do?");
+if (%rum_deal_quest = ^rum_deal_water_shown) {
+    ~deal_bd("<p,neutral>I want ye to go pour yer bucket into yonder hopper. Take yer time, <text_gender("lad", "lass")>, we're only bein' besieged by zombies.");
+} else {
+    ~deal_bd("<p,neutral>To get off yer lazy behind and head out to the stagnant lake on top of the volcano. Chop chop, <text_gender("lad", "lass")>.");
+}
+
+// "Sluggy Brethren".
+[label,deal_bd_slug_task]
+~chatplayer("<p,neutral>So is that everything?");
+~deal_bd("<p,neutral>No, <text_gender("lad", "lass")>, next ye'll need to go outside and catch five loads of Sluglings fer the brew.");
+~chatplayer("<p,neutral>What? Sluglings? That's disgusting!");
+~deal_bd("<p,neutral>Arr, <text_gender("lad", "lass")>, that it be. To a weak-stomached, knock-kneed landlubber...");
+~chatplayer("<p,neutral>Why Sluglings?");
+~deal_bd("<p,neutral>'Cos, <text_gender("lad", "lass")> they're one of our super-secret ingredients! Yer not too susceptible to mind control are ye <text_gender("lad", "lass")>?");
+~chatplayer("<p,neutral>Why?");
+~deal_bd("<p,neutral>Because they have been known te, well, influence people every now and again. I'm sure ye've got nothing te worry about!");
+~chatplayer("<p,neutral>They aren't related to those Seaslugs are they?");
+~deal_bd("<p,neutral>No <text_gender("lad", "lass")>, we just call them 'Sluglings' 'cos of a long and convoluted story involvin' a metal pipe and three dead seagulls. Aye they're related! Tis a good job they'll starve if they tried te eat yer brains!");
+~chatplayer("<p,neutral>So what should I do with these Sluglings anyway?");
+~deal_bd("<p,neutral>Well, ye shove them in the Pressure Barrel in the attic. And then ye...");
+~chatplayer("<p,neutral>And then I...");
+~deal_bd("<p,neutral>And then ye... Pressurise 'em.");
+~chatplayer("<p,neutral>Pressurise them?!");
+~deal_bd("<p,neutral>Just a little. Look, we don't have all day, get movin'. Here. Ye'll need this to catch them.");
+~chatplayer("<p,neutral>What should I do with it?");
+~deal_bd("<p,neutral>Just dunk it in the water. I'm sure a clever <text_gender("lad", "lass")> like yerself will have no problem. Oh, and if ye haul up some squiddy-looking things, don't hesitate to shove 'em in the barrel too. They add a special, fishy texture to the drink.");
+// 2011's: the wiki: the fishbowl and net are given here.
+if (inv_total(inv, fishbowl_empty) = 0) {
+    inv_add(inv, fishbowl_empty, 1);
+}
+if (inv_total(inv, fishbowl_net) = 0) {
+    inv_add(inv, fishbowl_net, 1);
+}
+%deal_barrel = 0;
+%deal_slug = 0;
+%deal_thulhu = 0;
+~deal_set_progress(^rum_deal_slug_task);
+
+[label,deal_bd_slug_remind]
+~chatplayer("<p,neutral>What exactly do you want me to do?");
+~deal_bd("<p,neutral>I want ye to go outside and catch five sea creatures from the squid fishin' spot. When ye've grabbed them, jam 'em in the barrel in the attic and pressurise 'em.");
+
+// "Spiritual Critical Mass".
+[label,deal_bd_spirit_task]
+~chatplayer("<p,neutral>How could I kill my sluggy brethren...?");
+~deal_bd("<p,neutral>Snap out of it, <text_gender("lad", "lass")>! Yer in slug-shock!");
+~chatplayer("<p,neutral>What? Who? Gah! Sorry about that.");
+~deal_bd("<p,neutral>No problem. Well, now ye have just one more ingredient to grab, and then we can get this 'rum' flowin!");
+~chatplayer("<p,neutral>Well, how far away will I have to go to grab it?");
+~deal_bd("<p,neutral>Not far at all, <text_gender("lad", "lass")>. Ye've just got to get it from the basement!");
+~chatplayer("<p,neutral>Great! What is it?");
+~deal_bd("<p,neutral>Hold yer horses, <text_gender("lad", "lass")>! While ye was off gallivantin' with yer slimy aquatic playmates, the 'rum' achieved spiritual critical mass. To put it in terms ye'll understand, the brewin' equipment is possessed.");
+~chatplayer("<p,neutral>Possessed!");
+~deal_bd("<p,neutral>Don't ye worry yerslf about it! This happens all the time. Well, to tell the truth, my lads are a little quicker off the mark, so it only happens occasionally. Not that I'm criticisin' yer performance, <text_gender("lad", "lass")>. Give the controls a couple of belts with this wrench. One of the lads did a little priestin' on the side before he came here. Get him to bless it and ye'll do fine.");
+inv_add(inv, deal_wrench, 1);
+~deal_set_progress(^rum_deal_wrench_given);
+
+[label,deal_bd_spirit_remind]
+~chatplayer("<p,neutral>What exactly do you want me to do?");
+~deal_bd("<p,neutral>I want ye to go clear the Evil Spirit out of the brewin' controls. Use the wrench I gave ye, but get it blessed first.");
+
+// "Basement Fever".
+[label,deal_bd_spider_task]
+~deal_bd("<p,neutral>Well, now that ye've got that spirit out of there ye can dump in the final ingredient.");
+~chatplayer("<p,neutral>And that is?");
+~deal_bd("<p,neutral>We need the body of a diseased Fever Spider!");
+~chatplayer("<p,neutral>Remind me never to drink anything you have ever made. Or touched.");
+~deal_bd("<p,neutral>When yer quite done flappin' yer lips, go down into the basement and whack spiders until ye find a fever spider body. Shove it in the hopper and then we're in business.");
+if (inv_total(worn, deal_slayer_gloves) > 0) {
+    ~deal_bd("<p,neutral>I see yer already wearin' some Slayer Gloves. That'll keep the Fever Spiders from gnawin' yer hands off!");
+}
+// No source found: what he says to a player without the gloves (the wiki marks the line
+// [Missing]); he says nothing more.
+~deal_set_progress(^rum_deal_spider_task);
+
+[label,deal_bd_spider_remind]
+~chatplayer("<p,neutral>What exactly do you want me to do?");
+~deal_bd("<p,neutral>I want ye to go kill a Fever Spider and jam its body in the hopper. Whenever yer ready, <text_gender("lad", "lass")>.");
+
+// "The Glory of Brewin'".
+[label,deal_bd_brewed]
+~chatplayer("<p,neutral>Well, I stuck your spider in the hopper, what now?");
+~deal_bd("<p,neutral>Now ye stand well back and watch the glory of brewin' at its best!");
+~chatplayer("<p,neutral>Is that it?");
+~deal_bd("<p,neutral>Aye <text_gender("lad", "lass")>! Now get outside and feed that stuff to the pirates. Try givin' it to the Captain, he's in charge. Get him bladdered and the rest will fall! Ye'll need to use that bucket of yours. Most stuff can't stand bein' in contact with our 'rum' fer too long. Took us a lot of dissolvin' to work that one out.");
+~deal_give_bucket;
+~deal_set_progress(^rum_deal_brewed);
+
+[label,deal_bd_donnie_remind]
+~deal_bd("<p,neutral>So, what did he say?");
+~chatplayer("<p,neutral>Who?");
+~deal_bd("<p,neutral>The Cap'n!");
+~chatplayer("<p,neutral>Oh! I haven't spoken to him yet!");
+~deal_bd("<p,neutral>Well, get a move on! And don't ferget the 'rum'!");
+
+// "Crisis Averted".
+[label,deal_bd_finish]
+~deal_bd("<p,neutral>So, what did he say?");
+~chatplayer("<p,neutral>Not much that was coherent. Who is Rabid Jack?");
+~deal_bd("<p,neutral>Rabid Jack! THE Rabid Jack! Egad... I haven't heard that name... before.");
+~chatplayer("<p,neutral>So, who is he?");
+~deal_bd("<p,neutral>Dunno <text_gender("lad", "lass")>. Almost as if I aren't changing subjects, well done! With those rottin' dogs legless they'll never keep fighting us now, so we've decided to stay here and keep the 'rum' flowin! Thanks, <text_gender("lad", "lass")>. We'd never have managed without ye!");
+queue(deal_quest_complete, 0);
+
+// 2011's: the wiki transcript's post-quest Captain Braindeath line (the wiki's own spelling
+// "fresh0ish").
+[label,deal_bd_after]
+~chatnpc("<p,neutral>Fancy some 'rum', <text_gender("lad", "lass")>? It's still fresh. Well, fresh0ish.");
+~chatplayer("<p,neutral>No, I think I'll pass.");
