@@ -1,0 +1,26 @@
+// The Great Brain Robbery's journal (quest list row 120, quest_list.rs2).
+// No source found: every line of it; our wording, each the shortest line the quest's sourced facts give.
+[label,questlist_brain]
+def_string $text;
+if (%brain_quest_var < ^brain_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Brother Tranquility @dbl@on @red@Harmony Island@dbl@, reached by a boat from @red@Port Phasmatys@dbl@.";
+} else if (%brain_quest_var < ^brain_book_sent) {
+    $text = "@dbl@I should find out what is going on in the @red@monastery @dbl@on Harmony Island.";
+} else if (%brain_quest_var < ^brain_has_book) {
+    $text = "@dbl@I should fetch a @red@prayer book @dbl@from the @red@Edgeville Monastery @dbl@and bring it to Brother Tranquility on @red@Mos Le'Harmless@dbl@.";
+} else if (%brain_quest_var < ^brain_fenk_agreed) {
+    $text = "@dbl@I should recite the @red@prayers @dbl@against the gas, then speak to @red@Doctor Fenkenstrain @dbl@in @red@Canifis@dbl@.";
+} else if (%brain_quest_var < ^brain_fenk_shipped) {
+    $text = "@dbl@I need to build a @red@crate @dbl@with the @red@wolf whistle @dbl@and ship @red@ten wooden cats @dbl@to Doctor Fenkenstrain.";
+} else if (%brain_quest_var < ^brain_equipped) {
+    $text = "@dbl@I need to bring Doctor Fenkenstrain his @red@equipment@dbl@ and blow the @red@doors @dbl@of the monastery.";
+} else if (%brain_quest_var < ^brain_told_battle) {
+    $text = "@dbl@I should speak to @red@Brother Tranquility@dbl@ about the operation.";
+} else if (%brain_quest_var < ^brain_barrelchest_dead) {
+    $text = "@dbl@I should speak to @red@Mi-Gor @dbl@and defeat the @red@Barrelchest@dbl@.";
+} else if (%brain_quest_var < ^brain_complete_stage) {
+    $text = "@dbl@I should tell @red@Brother Tranquility @dbl@that the Barrelchest is dead.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Great Brain Robbery", $text);

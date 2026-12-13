@@ -1,0 +1,469 @@
+// The Great Brain Robbery: the places (statue, tunnel, peephole, ladders, bookcase, door, crate, Rufus, the doctor, the fight).
+// Sources as brain_quest.rs2. No source found: where each ladder or tunnel lands (the underground square of a ladder pair is the
+// map square plus 100 in z, as the granary ladders brain_granery_basement_ladder_top/bottom are placed in n59_44/n59_144), and the
+// placement of the peephole (l59_44.jm2).
+
+// The statue in the garden (transcript line 84-89, wiki "pull the statue"): varbit brain_statue_pushed 0, 1 opening, 2 open.
+[oploc1,brain_statue_saradomin]
+if (%brain_quest_var < ^brain_started) {
+    ~mesbox("Nothing interesting happens.");
+    return;
+}
+if (%brain_statue_pushed < 2) {
+    %brain_statue_pushed = 1;
+    p_delay(1);
+    %brain_statue_pushed = 2;
+    // No source found: the wording.
+    ~mesbox("You pull the statue out of the way.");
+    return;
+}
+p_telejump(0_59_144_19_28);
+
+[oploc1,brain_mon_ladder_top]
+p_telejump(movecoord(coord, 0, -1, 0));
+
+[oploc1,brain_mon_ladder_bottom]
+p_telejump(movecoord(coord, 0, 1, 0));
+
+[oploc1,brain_mon_ladder_top_secret_room]
+p_telejump(movecoord(coord, 0, 0, 6400));
+
+[oploc1,brain_granery_basement_ladder_top]
+p_telejump(movecoord(coord, 0, 0, 6400));
+
+[oploc1,brain_granery_basement_ladder_bottom]
+p_telejump(movecoord(coord, 0, 0, -6400));
+
+// The peephole in the secret room (transcript lines 90-103).
+[oploc1,brain_secret_room_spyhole]
+if (%brain_quest_var ! ^brain_started) {
+    // No source found: the wording, for the player who has been through it.
+    ~mesbox("You look through the peephole but there is nothing more to see.");
+    return;
+}
+~mesbox("You look through the peephole in the wall into the main body of the monastery and overhear the following conversation:");
+~chatnpc("<p,neutral>*Wheeze* I have received a summons to attend to the Captain and so will be 'down below' for a while.");
+~mesbox("That voice can't help but make you shudder. It sounds like the speaker is trying to talk through a throat filled with mud.");
+~chatnpc("<p,neutral>*Wheeze* How is the gas production progressing?");
+~chatnpc_specific("Sorebones", brain_sawbones_1, "<p,neutral>Arr, it be progressin' well...");
+~chatnpc("<p,neutral>*Wheeze* What is it? I can smell your lie, whelp.");
+~chatnpc_specific("Sorebones", brain_sawbones_1, "<p,neutral>No, no! 'Tis just that we need more ingredients fer enough te blanket the island! If ye'd just let us storm the granary we'd be able te take them monks out real easy like. Why, that thing of yers could hammer the wall down...");
+~chatnpc("<p,neutral>*Wheeze* Silence! I will not be questioned by underlings! *Wheeze* If you or the others do not consider yourself capable of carrying out Rabid Jack's orders, then perhaps you need to spend some time in 'The Box'!");
+~chatplayer("<p,neutral>Rabid Jack! That name again...");
+~mesbox("You peer back through the peep-hole.");
+~chatnpc_specific("Sorebones", brain_sawbones_1, "<p,neutral>Please, no! Not 'The Box'! The sleeping gas will be ready as planned, Surgeon General. Those monks will be takin' a nap for a week when they get a whiff of it, and the experiments will not stand a chance.");
+~chatnpc("<p,neutral>*Wheeze* Excellent... the gas will leave the brain intact for the next stage. *Wheeze* This time there will be no rebellion amongst the subjects. *Wheeze* Rabid Jack will have his crew of enhanced zombies and I will have as many test subjects as I can vivisect! *Wheeze* Hekhekhekhek!");
+~chatplayer("<p,neutral>Sleeping gas! I have to tell the monks about this right now! I only hope I have the time...");
+~brain_set_progress(^brain_spied);
+
+// The prayer book (transcript line 148-150; wiki: the bookshelf at the south-west of the Edgeville Monastery ground floor).
+[oploc1,bookcase_30817]
+if (%brain_quest_var < ^brain_book_sent | inv_total(inv, brain_inv_saradomin_book) > 0) {
+    ~mesbox("Nothing interesting happens.");
+    return;
+}
+if (coordx(coord) < 3049 | coordx(coord) > 3054 | coordz(coord) ! 3483) {
+    ~mesbox("Nothing interesting happens.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, brain_inv_saradomin_book, 1);
+// No source found: the wording.
+~mesbox("You take a prayer book from the shelf.");
+
+[opheld1,brain_inv_saradomin_book]
+// No source found: the book's text; the wiki says only that reading it is part of the quest.
+%brain_read_prayers = 1;
+~mesbox("You read the prayers. There is a prayer to Saradomin for deliverance from pestilences and plagues.");
+
+// Rufus (transcript lines 189-218): the ring of Charos is worn to understand him (wiki).
+[opnpc1,werewolfshopkeeper3]
+if (%brain_quest_var ! ^brain_fenk_agreed | inv_total(worn, ring_of_charos) = 0) {
+    return;
+}
+if (%brain_crate > 0) {
+    // No source found: what he says when the player returns.
+    ~chatnpc("<p,neutral>You have the crrrate parrrts, frrriend. Go and fill it!");
+    return;
+}
+if (inv_freespace(inv) < 2) {
+    ~mesbox("You need two free backpack spaces.");
+    return;
+}
+~chatplayer("<p,neutral>Hey, Rufus, I heard that you do deliveries of meat. Could you send me a crate of supplies to Mos Le'Harmless?");
+~chatnpc("<p,neutral>Well, it's a bit of a way to go, but for you, I'd wrrrite up a shipping orderrr. What do you want to send?");
+~chatplayer("<p,neutral>Er, some meat?");
+~chatnpc("<p,neutral>Well, I didn't think you wanted to send shoes, frrriend; this is a meat shop. What I mean is, what KIND of meat do you want to send?");
+~chatplayer("<p,neutral>Oh, don't worry about it, I'll be providing the meat myself. It's a treat for some werewolves down there, you see.");
+~chatnpc("<p,neutral>Hmm, I hadn't hearrrd about any packs running with the pirrrates... still, I trust you. Look, I aprrreciate you'rrre wanting to catch the meat yourrrself, I mean that's the sort of wolf I am too, but therrre is one thing.");
+~chatnpc("<p,neutral>I'll gladly give you a crate for the meat, but I'll have to inspect it beforrre you send it over. I don't want my name associated with anything less than 100% frrresh, you understand.");
+~chatplayer("<p,neutral>Oh sure, that's entirely reasonable.");
+inv_add(inv, brain_inv_crate_part, ^brain_crate_parts);
+~objbox(brain_inv_crate_part, "You receive six crate parts.", 250, 0, 0);
+~chatnpc("<p,neutral>Grrreat! Here's the parrrts of the crrrate. Sorrrry, but I seem to be out of nails. So, can I get a hint as to what you arrre sending? Rrrabbits? Ducks? Sheep?");
+~chatplayer("<p,neutral>Oh, I'm sure that I'll be able to find some good meat from somewhere.");
+~chatnpc("<p,neutral>Wait, you are sending it live, rrright? I mean it is going to take a while to get therrre, so I'm not going to ship it unless it's at least a little alive.");
+~chatplayer("<p,neutral>What? Err, I mean, what do you mean only a little alive? Of course a good werewolf like me will be sending the food live.");
+~chatnpc("<p,neutral>Ha, ha, ha! Of courrrse, of course! So, what can I expect to see when I inspect this shipment of yourrrs?");
+~chatplayer("<p,neutral>Errr, you know, something... special...");
+~chatnpc("<p,neutral>It's cats isn't it?");
+~chatplayer("<p,neutral>Cats?");
+~chatnpc("<p,neutral>Oh, don't worrrry, you sly dog, I'll not tell anyone. Tell you what, I'll get the shipping order for a crrrate of cats wrrritten up rrright now. You just provide the meat.");
+~chatplayer("<p,neutral>But...");
+~chatnpc("<p,neutral>No buts, frrriend, you get going. I know how trrricky those things are to grab!");
+inv_add(inv, brain_inv_silver_whistle, 1);
+~objbox(brain_inv_silver_whistle, "You receive a wolf whistle.", 250, 0, 0);
+~chatnpc("<p,neutral>Here, when you need me to inspect the meat, give this a blow and we'll get those tasty kitties of yours shipped off lickety split!");
+~chatplayer("<p,neutral>Of course! I'll make some fake cats from wood and fur! With a little help from the Ring of Charos, he'll never know the difference. It's just crazy enough to work...");
+~mesbox("You can now craft wooden cats in the workshop of a player-owned house! Note: This need not be your own house.");
+%brain_crate = 1;
+
+// Dr Fenkenstrain in the Canifis tower (transcript lines 170-188; 225-245).
+[opnpc1,fenk_fenkenstrain_in_tower]
+if (%brain_quest_var = ^brain_has_book | %brain_quest_var = ^brain_gas_warded) {
+~chatnpc("<p,neutral>Are they here yet? I can hear them... howling!");
+~chatplayer("<p,neutral>For all the things you've done, I'd like to put barbecue sauce on your head and pitch you out that window. Instead, I've come to offer you a way out of this castle.");
+~chatnpc("<p,neutral>Anything, anything. I will do anything to escape the wolves!");
+~chatplayer("<p,neutral>Would you perform multiple brain surgeries on a number of zombie monks?");
+~chatnpc("<p,neutral>What?");
+~chatplayer("<p,neutral>I think you heard me. A number of monks on an island off the coast of Mos Le'Harmless have had their brains placed in zombie pirate bodies, and vice versa, and they want you to switch them back.");
+~chatnpc("<p,neutral>I see... and how long have you been hearing these 'monks' talking to you?");
+~chatplayer("<p,neutral>Hands up, everyone who is being hunted by packs of ravenous killer werewolves! Oh, why, that would be you, doctor.");
+~chatnpc("<p,neutral>Alright, alright! Whatever you say! I mean, you have to admit that this is a little... unlikely a scenario.");
+~chatplayer("<p,neutral>Oh yes, I'm sure that a man that stitches corpses together for a living would be a good judge of rationality.");
+~chatnpc("<p,neutral>Did you come here to ask me something or just to insult me? And my medical practice was my living. The corpses thing was just a hobby.");
+~chatplayer("<p,neutral>Yes, I came here to tell you that a group of monks need your services, and that they are willing to shelter you from the werewolves if you will use your medical skills to help them.");
+~chatnpc("<p,neutral>Hmm, sounds like an offer I'd have to be really mad to refuse... I accept, but you'll have to get me past those werewolves.");
+~chatplayer("<p,neutral>Well, you've lived here long enough. Is there some way I can smuggle you past?");
+~chatnpc("<p,neutral>Hmm, their sense of smell is quite acute, so no disguise would work. And I have a slight... reaction... to teleporting. Wait... Rufus might be able to help.");
+~chatplayer("<p,neutral>How do you mean?");
+~chatnpc("<p,neutral>Well, he occasionally delivers meat to clients if they are too far away to come and get it themselves. If I were inside a crate of meat then he'd be unable to smell me and you'd be able to get me past.");
+~chatplayer("<p,neutral>Okay, that seems sensible. I'll be right back.");
+    ~brain_set_progress(^brain_fenk_agreed);
+    return;
+}
+if (%brain_quest_var ! ^brain_fenk_agreed) {
+    return;
+}
+if (%brain_crate <= 1) {
+~chatnpc("<p,neutral>So how is the plan progressing?");
+~chatplayer("<p,neutral>I have got Rufus to agree to let me ship some meat, but I have to build the crate and fill it with fake cats first.");
+~chatnpc("<p,neutral>Cats? He thought you were shipping cats? Well, I don't know... if you were a werewolf, I can see you would strike him as THAT sort of person.");
+~chatplayer("<p,neutral>What? Wait? What sort of person?");
+~chatnpc("<p,neutral>Oh, it's nothing to worry about. Hahahahahahahahahaha! Cats... it all makes sense...");
+~chatplayer("<p,neutral>I get the feeling I'm being maligned...");
+} else if (%brain_crate = 2) {
+~chatnpc("<p,neutral>Well, that's a nice crate, but unless you want me to sit under a layer of (heh heh) cats, I think it'll need a false bottom.");
+~chatplayer("<p,neutral>Fine. And if you keep up the cat remarks I'm going to make sure the crate is shipped upside down, and not give you any padding.");
+~chatnpc("<p,neutral>Fine. *cough* Catlover *cough*.");
+~chatplayer("<p,neutral>Don't make me hurt you!");
+} else if (%brain_crate = 3) {
+~chatnpc("<p,neutral>Well, it'll be a tight fit, but I'm sure I'll be able to squeeze in. Now all you have to do is go and get your little kitty friends!");
+~chatplayer("<p,neutral>Be quiet or I'm going to post this thing direct to Canifis! What is with this whole cat thing anyway?");
+~chatnpc("<p,neutral>Nothing you need to worry about. Hahaha - nothing - hehehehe - at all. Mwuhahahahahahaha! Oh, it's so apt, I can't stop laughing!");
+~chatplayer("<p,neutral>That does it, I'm leaving some nails in the bottom of the crate for him to sit on...");
+} else {
+~chatnpc("<p,neutral>Well, you certainly seem to know what you are doing when it comes to rounding up cats. You must get a lot of practice!");
+~chatplayer("<p,neutral>Urge to kill... rising!");
+~chatnpc("<p,neutral>Well, regardless, everything seems to be ready for you to call Rufus. Blow the whistle and I'll get in the crate while we wait.");
+}
+
+// The crate (wiki: build it with the six parts, a hammer and nails; false bottom; fill it with ten wooden cats).
+// No source found: the nail and plank counts, and the wording of every line.
+[oploc1,brain_fenk_crate]
+if (%brain_quest_var ! ^brain_fenk_agreed) {
+    return;
+}
+if (%brain_crate = 1) {
+    if (inv_total(inv, hammer) = 0 | inv_total(inv, nails) < ^brain_crate_nails | inv_total(inv, brain_inv_crate_part) < ^brain_crate_parts) {
+        ~mesbox("You need a hammer, the crate parts and some nails to build the crate.");
+        return;
+    }
+    inv_del(inv, nails, ^brain_crate_nails);
+    inv_del(inv, brain_inv_crate_part, ^brain_crate_parts);
+    %brain_crate = 2;
+    ~mesbox("You build the crate.");
+} else if (%brain_crate = 2) {
+    if (inv_total(inv, hammer) = 0 | inv_total(inv, woodplank) < 2 | inv_total(inv, nails) < 8) {
+        ~mesbox("You need a hammer, two planks and some nails to add a false bottom.");
+        return;
+    }
+    inv_del(inv, woodplank, 2);
+    inv_del(inv, nails, 8);
+    %brain_crate = 3;
+    ~mesbox("You add a false bottom to the crate.");
+} else if (%brain_crate = 3) {
+    if (inv_total(inv, brain_inv_wooden_cat) < ^brain_cats_wanted) {
+        ~mesbox("You need ten wooden cats to fill the crate.");
+        return;
+    }
+    inv_del(inv, brain_inv_wooden_cat, ^brain_cats_wanted);
+    %brain_crate = 4;
+    ~mesbox("You fill the crate with wooden cats.");
+}
+
+// Wooden cats (wiki: made from planks and fur in a player-owned house workshop; there is no house here).
+// No source found: crafting them with fur on a plank away from a house.
+[opheldu,fur]
+if (last_useitem = woodplank & %brain_quest_var >= ^brain_fenk_agreed) {
+    inv_del(inv, fur, 1);
+    inv_del(inv, woodplank, 1);
+    inv_add(inv, brain_inv_wooden_cat, 1);
+    ~mesbox("You craft a wooden cat.");
+    return;
+}
+~displaymessage(^dm_default);
+
+// The whistle (transcript lines 246-278).
+[opheld1,brain_inv_silver_whistle]
+if (%brain_crate ! 4 | inv_total(worn, ring_of_charos) = 0) {
+    // No source found: the wording.
+    ~mesbox("Nothing interesting happens.");
+    return;
+}
+~chatplayer("<p,neutral>Okay, Doctor, time to get in the crate. Let's hope this works...");
+~chatnpc("<p,neutral>Well, frrriend, I take it you have-");
+~mesbox("Rufus pauses and looks around in shock.");
+~chatnpc("<p,neutral>What are you doing herrre of all places? Don't you smell that weedy human, Fenkenstrrrain?");
+~chatplayer("<p,neutral>Well yeah, but this was the only place I could think of to store the cats.");
+~chatnpc("<p,neutral>Well, I know I wouldn't want anyone to find out I had a habit like yourrrs, but still... I take it this is the crrrate?");
+~chatplayer("<p,neutral>That it is!");
+~chatnpc("<p,neutral>looks at the crate and does the Think emote.");
+~chatnpc("<p,neutral>You know, they look verrry still...");
+~chatplayer("<p,neutral>They must be pining.");
+~chatnpc("<p,neutral>Pining?");
+~chatplayer("<p,neutral>Yes. Pining.");
+~chatnpc("<p,neutral>Seems rrreasonable. Is that why they arrren't making any noise?");
+~chatnpc_specific("Box of cats", brain_box_of_cats, "<p,neutral>Err... meow?");
+~chatplayer("<p,neutral>See, they made a noise.");
+~chatnpc("<p,neutral>You know, I think therrre might be...");
+~chatplayer("<p,neutral>Nothing wrong whatsoever.");
+~chatnpc("<p,neutral>...nothing wrrrrong whatsoever!");
+~chatnpc_specific("Box of cats", brain_box_of_cats, "<p,neutral>Meow?");
+~chatplayer("<p,neutral>I think the meowing point has been more than made.");
+~chatnpc("<p,neutral>Herrre is the shipping orderrr. Just paste it to send that crrrate on its way! Although I'd prefer it if you took yourrr cat habit elsewherrre in futurrre. You understand, rrright?");
+~chatplayer("<p,neutral>I don't, but I'll promise you this is the last time I do this.");
+~chatnpc("<p,neutral>That's good. You should rrreally kick the habit beforrre it gets too late. See you laterrr, frrriend!");
+~chatplayer("<p,neutral>Yeah, Rufus, see you around!");
+~chatnpc("<p,neutral>does the Wave emote and disappears.");
+~chatnpc_specific("Dr Fenkenstrain", brain_island_fenkenstrain, "<p,neutral>Has he gone?");
+~chatplayer("<p,neutral>Yes, he's gone.");
+~chatnpc_specific("Dr Fenkenstrain", brain_island_fenkenstrain, "<p,neutral>I liked the part where he asked you to keep your cat habit to yourself.");
+~chatplayer("<p,neutral>Bear in mind I can still post you to Canifis if I choose! Gah... let's get this over with...");
+inv_add(inv, brain_inv_shipping_order, 1);
+%brain_crate = 5;
+
+[oplocu,brain_fenk_crate]
+if (last_useitem ! brain_inv_shipping_order | %brain_crate ! 5) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, brain_inv_shipping_order, 1);
+%brain_crate = 0;
+~chatplayer("<p,neutral>It teleported... but didn't he say he was allergic... Oh dear, I do hope the doctor's reaction is not too violent.");
+~brain_set_progress(^brain_fenk_shipped);
+p_telejump(0_59_44_14_11);
+
+// Dr Fenkenstrain on the island (transcript lines 283-301, 328-358).
+[opnpc1,brain_island_fenkenstrain]
+if (%brain_quest_var = ^brain_fenk_shipped) {
+~chatnpc("<p,neutral>You teleported me! Twice!");
+~chatplayer("<p,neutral>I was entirely unaware of at least one of those teleports.");
+~chatnpc("<p,neutral>I told you I reacted badly to teleportation! Well, on the plus side, there was plenty of water to clean my clothing with afterwards...");
+~chatplayer("<p,neutral>Too... much... information! Mind... reeling!");
+~chatnpc("<p,neutral>Aside from that, I seem to have arrived in one piece. I apologise for not believing you earlier. Brother Tranquility has told me the full story and I am prepared to help. However, I am going to need a few things.");
+~chatplayer("<p,neutral>Okay, what do you need?");
+~chatnpc("<p,neutral>I will need a cranial clamp, a pair of brain tongs, three bell jars and at least thirty skull staples. Oh, and a hammer.");
+~chatplayer("<p,neutral>Brain tongs? Skull staples? Where do you suggest I get these things, 'Unusual Implements R Us'?");
+~chatnpc("<p,neutral>Well, the zombies holed up in the main monastery must have at least one set of those items; otherwise, how did they perform the operation in the first place?");
+~chatplayer("<p,neutral>A fair point. I'll pop back through that secret passage and ambush them.");
+~chatnpc("<p,neutral>That won't work. Apparently they have sealed off that passage. The monks heard some explosions and saw the zombies moving something off the ship. It seems they found the passage as they did a little interior rearranging.");
+~chatplayer("<p,neutral>Well then, it looks like I'll go in through the front door.");
+~chatnpc("<p,neutral>Hah, only if you can walk through wood! They sealed it with planks.");
+~chatplayer("<p,neutral>Okay, that does it. I'll... I'll... Wait a moment... That ship has cannons, right?");
+~chatnpc("<p,neutral>I believe so.");
+~chatplayer("<p,neutral>Then I'll storm on board, grab some gunpowder and blow those doors off their hinges!");
+~chatnpc("<p,neutral>That sounds pretty dangerous.");
+~chatplayer("<p,neutral>Oh, this is nothing. All in a day's work for me. See you later, doctor. Whatever party they are planning in there, I have to go pick up my invitation.");
+    ~brain_set_progress(^brain_list_given);
+    return;
+}
+if (%brain_quest_var ! ^brain_list_given & %brain_quest_var ! ^brain_equipped) {
+    // No source found: the wording.
+    ~chatnpc("<p,neutral>The operation went well.");
+    return;
+}
+if (%brain_clamp_given = 0 & inv_total(inv, brain_inv_cranial_clamp) > 0) {
+    inv_del(inv, brain_inv_cranial_clamp, 1);
+    %brain_clamp_given = 1;
+~chatplayer("<p,neutral>I have a cranial clamp for you, doctor.");
+~chatnpc("<p,neutral>Excellent, this will come in handy.");
+}
+if (%brain_tongs_given = 0 & inv_total(inv, brain_inv_tongs) > 0) {
+    inv_del(inv, brain_inv_tongs, 1);
+    %brain_tongs_given = 1;
+~chatplayer("<p,neutral>I have some brain tongs for you, doctor.");
+~chatnpc("<p,neutral>Wonderful... and they even have easy-grip handles, too.");
+}
+if (%brain_hammer_given = 0 & inv_total(inv, hammer) > 0) {
+    inv_del(inv, hammer, 1);
+    %brain_hammer_given = 1;
+~chatplayer("<p,neutral>I have a hammer for you, doctor.");
+~chatnpc("<p,neutral>Very nice. Although, a sterilised one would be better.");
+}
+if (%brain_jars_given = 0 & inv_total(inv, brain_inv_bell_jar) >= ^brain_equip_jars) {
+    inv_del(inv, brain_inv_bell_jar, ^brain_equip_jars);
+    %brain_jars_given = 1;
+~chatplayer("<p,neutral>I have some bell jars for you, doctor.");
+~chatnpc("<p,neutral>It's exactly this style of jar that I need, thank you.");
+}
+if (%brain_staples_given = 0 & inv_total(inv, brain_inv_skull_staple) >= ^brain_equip_staples) {
+    inv_del(inv, brain_inv_skull_staple, ^brain_equip_staples);
+    %brain_staples_given = 1;
+~chatplayer("<p,neutral>I have some skull staples for you, doctor.");
+~chatnpc("<p,neutral>Hmmm, size 3 staples. Interesting...");
+}
+if (%brain_clamp_given = 0 | %brain_tongs_given = 0 | %brain_hammer_given = 0 | %brain_jars_given = 0 | %brain_staples_given = 0) {
+~chatnpc("<p,neutral>When you have all the equipment I asked for, come and see me so we can begin the procedure.");
+    return;
+}
+~chatnpc("<p,neutral>Well, that's all of the items I'll need to get this situation fixed up.");
+~chatplayer("<p,neutral>So we can begin immediately?");
+~chatnpc("<p,neutral>That's right. Could you please keep notes of what I do, for posterity?");
+~chatplayer("<p,neutral>Certainly. That and I'll be keeping an eye on you to make sure nothing 'untoward' happens to those brains.");
+~chatnpc("<p,neutral>Well, that is your prerogative. Let us get this operation started. I'll begin by using the...");
+~mesbox("The previous scene was replaced with a picture of a kitten and some soothing music. We now return you to the adventure in progress.");
+~chatplayer("<p,neutral>I don't want my eyes anymore!");
+~chatnpc("<p,neutral>Pah, you have no stomach for science.");
+~chatplayer("<p,neutral>I think I'm going to be sick...");
+~chatnpc("<p,neutral>Well, if you are, do it in a bucket. This is a sterile environment, after all.");
+~chatplayer("<p,neutral>But, but, it fell on the floor!");
+~chatnpc("<p,neutral>Only a little, and the sawdust scraped right off with that cheese grater. Now, why not follow them upstairs while I clean up. I'm sure as soon as their headaches fade, they will want to talk to you.");
+%brain_operation = 1;
+~brain_set_progress(^brain_operated);
+
+// The door (transcript lines 312-315; wiki: the keg and the fuse are on the ship).
+[oplocu,brain_mon_entrance_door_multi]
+if (last_useitem = brain_inv_gun_powder_barrel & %brain_quest_var = ^brain_list_given & %brain_barrel_setup < 2) {
+    inv_del(inv, brain_inv_gun_powder_barrel, 1);
+    %brain_barrel_setup = 2;
+    ~mesbox("You wedge the barrel of gunpowder between a pair of boards. It looks like it will do the most damage there. You should get some fuse and attach it to the barrel so you can blow the doors safely.");
+    return;
+}
+if (last_useitem = brain_fuse & %brain_barrel_setup = 2) {
+    inv_del(inv, brain_fuse, 1);
+    %brain_barrel_setup = 3;
+    // No source found: the wording of attaching the fuse.
+    ~mesbox("You attach the fuse to the barrel.");
+    return;
+}
+if (last_useitem = tinderbox & %brain_barrel_setup = 3) {
+    %brain_barrel_setup = 4;
+    ~mesbox("You safely blow the doors clean off!");
+    return;
+}
+~displaymessage(^dm_default);
+
+[oploc1,brain_mon_entrance_door_multi]
+if (%brain_barrel_setup < 4) {
+    ~mesbox("The door is barred with planks.");
+}
+
+// The ship's keg and fuse (wiki: the upper deck's keg; the fuse in the ground-floor locker).
+// No source found: that the keg and fuse are taken by hand with one click.
+[oploc2,brain_deck_gun_powder_barrel]
+if (%brain_quest_var ! ^brain_list_given | inv_total(inv, brain_inv_gun_powder_barrel) > 0) {
+    return;
+}
+inv_add(inv, brain_inv_gun_powder_barrel, 1);
+~mesbox("You take a keg of gunpowder.");
+
+[oploc1,brain_boat_locker]
+if (%brain_quest_var ! ^brain_list_given | inv_total(inv, brain_fuse) > 0) {
+    ~mesbox("The locker is empty.");
+    return;
+}
+inv_add(inv, brain_fuse, 1);
+~mesbox("You find some fuse in the locker.");
+
+// Sorebones drop the equipment (wiki).
+[ai_queue3,brain_sawbones_1]
+~brain_sawbones_drop;
+gosub(npc_default_death);
+
+[ai_queue3,brain_sawbones_2]
+~brain_sawbones_drop;
+gosub(npc_default_death);
+
+// No source found: the drop table; each piece the player still lacks drops once, the staples two at a time.
+[proc,brain_sawbones_drop]
+if (%brain_quest_var ! ^brain_list_given | npc_findhero = ^false) {
+    return;
+}
+def_int $r = random(5);
+if ($r = 0 & inv_total(inv, brain_inv_cranial_clamp) = 0 & %brain_clamp_given = 0) {
+    obj_add(npc_coord, brain_inv_cranial_clamp, 1, ^lootdrop_duration);
+} else if ($r = 1 & inv_total(inv, brain_inv_tongs) = 0 & %brain_tongs_given = 0) {
+    obj_add(npc_coord, brain_inv_tongs, 1, ^lootdrop_duration);
+} else if ($r = 2 & inv_total(inv, brain_inv_bell_jar) < ^brain_equip_jars & %brain_jars_given = 0) {
+    obj_add(npc_coord, brain_inv_bell_jar, 1, ^lootdrop_duration);
+} else {
+    obj_add(npc_coord, brain_inv_skull_staple, 5, ^lootdrop_duration);
+}
+
+// Mi-Gor and the Barrelchest (transcript lines 367-375).
+[opnpc1,brain_mi_gor]
+if (%brain_quest_var ! ^brain_told_battle) {
+    return;
+}
+~chatnpc("<p,neutral>*Wheeze* You! I will peel you like a grape for your interference!");
+~chatplayer("<p,neutral>That's pretty big talk for someone who can't even breathe properly!");
+~chatnpc("<p,neutral>*Wheeze* Filthy little insect! Wretched little vermin! Let us see how witty you feel after my barrel-chested bodyguard has beaten you to paste!");
+~chatplayer("<p,neutral>Hah, I don't care how muscular your bodyguard is. I'll still defeat them!");
+def_coord $spawn = map_findsquare(coord, 0, 5, ^map_findsquare_lineofsight);
+npc_add($spawn, brain_barrel_chest, 500);
+%npc_aggressive_player = uid;
+npc_setmode(opplayer2);
+~chatnpc("<p,neutral>*Wheeze* And now I will take my leave.");
+
+[ai_queue3,brain_barrel_chest]
+if (%brain_quest_var = ^brain_told_battle) {
+    obj_add(npc_coord, brain_broken_anchor, 1, ^lootdrop_duration);
+    ~brain_set_progress(^brain_barrelchest_dead);
+~mesbox("The Barrelchest has dropped its anchor! If you could get it fixed, then it would make a formidable weapon...");
+}
+gosub(npc_default_death);
+
+// The ending (transcript lines 376-389).
+[proc,brain_finish]
+inv_add(inv, brain_blessed_lamp, 1);
+~brain_set_progress(^brain_complete);
+stat_advance(prayer, ^brain_xp_prayer);
+stat_advance(crafting, ^brain_xp_crafting);
+session_log(^log_adventure, "Quest complete: The Great Brain Robbery");
+~send_quest_complete2(^questlist_brain, brain_blessed_lamp, 250, ^brain_questpoints, "You have completed The Great Brain Robbery!", "6,000 Prayer XP.|3,000 Crafting XP.|A blessed lamp of Saradomin.");
+if_settext(questscroll_ver3:quest_reward1_ver3, "2 Quest Points.");
+
+// The blessed lamp (like romcom_lamp.rs2): the genie lamp's interface 134.
+[opheld1,brain_blessed_lamp]
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_brain;
+if_openmain(interface_134);
+
+[label,brain_lamp_confirm](stat $stat)
+if (stat_base($stat) < 30) {
+    // No source found: the level the lamp needs; this is the wiki's "level 30 or more in the stat".
+    ~mesbox("@red@This skill is not high enough to gain experience from this lamp.");
+    return;
+}
+if_close;
+inv_del(inv, brain_blessed_lamp, 1);
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_genie;
+stat_advance($stat, ^brain_xp_lamp);
+~mesbox("@dbl@Your wish has been granted!|You have been awarded 5,000 <enum(stat, string, stat_names, $stat)> experience!");
