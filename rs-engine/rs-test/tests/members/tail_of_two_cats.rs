@@ -167,13 +167,7 @@ fn unferth_present_completes_the_quest() {
         let mut client = login(engine, "tc_done");
         set_var(engine, &client, "twocats_varbit", CUTSCENE_SEEN);
         let before = var(engine, &client, "qp");
-        let name = ["twocats_unferth_longhair", "twocats_unferth_spikeyhair", "twocats_unferth_mediumhair", "twocats_unferth_shorthair", "twocats_unferth_bald"]
-            .into_iter()
-            .find(|n| {
-                let want = id(engine, "npc", n);
-                engine.npc_list.npcs.iter().flatten().any(|s| s.npc.uid.id() == want)
-            })
-            .expect("an Unferth is spawned");
+        let name = "twocats_unferth";
         talk(engine, &mut client, name, 2919, 3555, &[]);
         settle(engine, &mut client, 10);
         assert_eq!((var(engine, &client, "twocats_varbit") & 127), COMPLETE);
