@@ -1,0 +1,152 @@
+// The iceberg's entrance: the KGP agent at the avalanche, Noodle the black marketeer, and the
+// debriefing inside. Lines: W = wiki oldid 6552410 (13 Nov 2012), "Entry Prohibited", "Noodle" and
+// "Debriefing". The 2012 text may carry post-2011 wording (no 2011 transcript was found).
+
+// Whether the talk with a suited-penguin npc may go on: the player must wear the suit and have
+// done the greeting (the transcript's "I'd better do the greeting before I speak to him").
+// No source found: what the player says without the suit.
+[proc,cold_war_talk_gate]()(boolean)
+if (~cold_war_suited = false) {
+    ~chatplayer("<p,neutral>I should put on the penguin suit before I talk to him.");
+    return(false);
+}
+if (~cold_war_greeted = false) {
+    ~chatplayer("<p,neutral>This guy looks official. I'd better do the greeting before I speak to him.");
+    return(false);
+}
+%peng_emote_chat = 0;
+return(true);
+
+// Inside the base (map square 41_162, z from 10368).
+[proc,cold_war_inside_base]()(boolean)
+if (coordz(coord) >= 10000) {
+    return(true);
+}
+return(false);
+
+[opnpc1,peng_kgp] @cold_war_kgp;
+[opnpc1,peng_multi_kgp_booth] @cold_war_kgp;
+[opnpc1,peng_multi_kgp_avalanche] @cold_war_kgp;
+
+[label,cold_war_kgp]
+if (~cold_war_in_progress = false | %peng_quest < ^cold_war_gear_up) {
+    // No source found: a player outside the quest talking to the agent.
+    ~chatnpc("<p,neutral>Move along, citizen.");
+    return;
+}
+if (~cold_war_talk_gate = false) {
+    return;
+}
+if (~cold_war_inside_base = true) {
+    if (%peng_quest = ^cold_war_inside) {
+        @cold_war_debrief;
+    }
+    // No source found: the agent's talk to a debriefed player.
+    ~chatnpc("<p,neutral>Carry on, agent.");
+    return;
+}
+if (%peng_quest = ^cold_war_gear_up) {
+    ~chatnpc("<p,neutral>Password?");
+    ~chatplayer("<p,neutral>Cabbage.");
+    ~chatnpc("<p,neutral>Let's see your ID and you can go through.");
+    ~chatplayer("<p,neutral>ID? No one told me anything about ID.");
+    ~chatnpc("<p,neutral>No ID, no entry!");
+    return;
+}
+if (%peng_quest = ^cold_war_have_id) {
+    ~chatnpc("<p,neutral>Let's see your ID and you can go through.");
+    ~chatnpc("<p,neutral>All right, you can go in. The entrance is hidden under that avalanche. Once inside, go into the room on the left. You'll be debriefed there. No dawdling!");
+    ~cold_war_set_progress(^cold_war_inside);
+    return;
+}
+// No source found: the agent's talk once the player has been let in.
+~chatnpc("<p,neutral>Move along, agent.");
+
+// 2011's: W "Enter the outpost" (the entrance is hidden under the avalanche); C: loc peng_aval_l
+// (op1 Investigate).
+[oploc1,peng_aval_l]
+if (~cold_war_in_progress = false | %peng_quest < ^cold_war_inside | ~cold_war_suited = false) {
+    // No source found: the avalanche for a player the agent has not let in.
+    mes("You find nothing of interest.");
+    return;
+}
+p_telejump(^cold_war_inside_coord);
+mes("You enter the secret lair.");
+
+// 2011's: W "Debriefing". Peach for a male player, Pablo for a female one (gender 0 taken as
+// male: No source found).
+[label,cold_war_debrief]
+~chatnpc("<p,neutral>Welcome back agent....");
+if (gender() = 0) {
+    ~chatnpc("<p,neutral>Peach? But, aren't you... male?");
+    ~chatplayer("<p,neutral>It was either that or Pear.");
+    ~chatnpc("<p,neutral>Ah. Of course.");
+} else {
+    ~chatnpc("<p,neutral>Pablo? But, aren't you... female?");
+    ~chatplayer("<p,neutral>Hippie parents, sir. They had weird ideas about names.");
+}
+~chatnpc("<p,neutral>So you have just returned from your mission?");
+~chatplayer("<p,neutral>Yes, and I have my mission report. I also have the mission reports from the operatives in the Ardougne Zoo and the Lumbridge sheep field.");
+inv_del(inv, peng_report_1, 1);
+inv_del(inv, peng_report_2, 1);
+inv_del(inv, peng_report_3, 1);
+~chatnpc("<p,neutral>How very industrious of you, agent. Please hand them over. Hmm, these reports are... intriguing. It says here you jumped off a hill and flew? Without assistance?");
+~chatplayer("<p,neutral>Oh yeah. It was amazing. You know, I just... flapped. Really fast.");
+~chatnpc("<p,neutral>Hmm, we shall have to research this. I am satisfied with your reports. You just need to complete a physical and you will be free to roam at your leisure.");
+~chatplayer("<p,neutral>A physical? What, are they going to examine my body?");
+~chatnpc("<p,neutral>Oh, no. It's an agility course to make sure you're still fit and able to serve. Don't worry, I'm sure you won't have any difficulty getting through it. Just go through the door at the end of the room.");
+~cold_war_set_progress(^cold_war_course);
+
+// ---------------------------------------------------------------- Noodle
+[opnpc1,peng_noodle]
+if (~cold_war_in_progress = false | %peng_quest < ^cold_war_gear_up) {
+    // No source found: a player outside the quest.
+    ~chatnpc("<p,neutral>Oi, mate, 'u innerested i' sum 'wares?");
+    return;
+}
+if (%peng_quest = ^cold_war_gear_up) {
+    if (inv_total(inv, swamp_tar) >= 1 & inv_total(inv, feather) >= ^cold_war_feathers) {
+        @cold_war_noodle_trade;
+    }
+    @cold_war_noodle_intro;
+}
+// No source found: Noodle's talk once the player has the ID.
+~chatnpc("<p,neutral>Oi, mate, 'u innerested i' sum 'wares?");
+
+// 2011's: W "Noodle".
+[label,cold_war_noodle_intro]
+~chatnpc("<p,neutral>Oi, mate, 'u innerested i' sum 'wares?");
+~chatplayer("<p,neutral>Uh... maybe?");
+~chatnpc("<p,neutral>I go' me sum hot 'wares, mate. Wotcha need?");
+~chatplayer("<p,neutral>Well, I've misplaced me, I mean my, ID card.");
+~chatnpc("<p,neutral>Ah, frisky nigh' on leave, eh? Betcha furgo' yur missin repor' 'oo.");
+~chatplayer("<p,neutral>Yeah, my missin repor'. I think I need one of them too.");
+~chatnpc("<p,neutral>Well, amte. 'U scratch me back, I stab urs, right?");
+~chatplayer("<p,neutral>What? No, no stabbing.");
+~chatnpc("<p,neutral>I men' in a good way. I wan' sumpin in exy-change. Ima in need of sum swamp tur.");
+~chatplayer("<p,neutral>Tur? Do you mean tar?");
+~chatnpc("<p,neutral>Thas wha' I sed, innit? I need sum feathers 'oo. Foive of 'em.");
+~chatplayer("<p,neutral>So, you need swamp tar and five feathers. Will chicken feathers do?");
+~chatnpc("<p,neutral>Yea, begreat. Then I'll guv yea 'ur stuff.");
+
+[label,cold_war_noodle_trade]
+~chatnpc("<p,neutral>Yuv go' the stuff?");
+def_int $option = ~p_choice4("Yeah, I got it.", 1, "What did you need?", 2, "Never mind.", 3, "Tell me about this black market.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Yeah, I got it.");
+    inv_del(inv, swamp_tar, 1);
+    inv_del(inv, feather, ^cold_war_feathers);
+    inv_add(inv, peng_id, 1);
+    inv_add(inv, peng_report_3, 1);
+    ~chatnpc("<p,neutral>Oi, cheers. 'Ers 'ur stuff, now git outta 'ere.");
+    ~cold_war_set_progress(^cold_war_have_id);
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>What did you need?");
+    ~chatnpc("<p,neutral>Ima in need of sum swamp tur, and foive feathers 'oo.");
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>Never mind.");
+} else {
+    // No source found: Noodle's answer (the transcript lists the option only).
+    ~chatplayer("<p,neutral>Tell me about this black market.");
+    ~chatnpc("<p,neutral>I go' me sum hot 'wares, mate. Wotcha need?");
+}

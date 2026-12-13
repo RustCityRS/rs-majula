@@ -1,0 +1,34 @@
+// The war room, the cage and the escape. Lines: W = wiki oldid 6552410 (13 Nov 2012),
+// "Captured!" and "Preparing for Action". Cache: loc peng_base_war_door (op1 Open), npc
+// peng_pescaling_cutscene, loc peng_base_door_icelords (op1 Open), the cage at
+// ^cold_war_cage_coord.
+// No source found: where the cage's exit is (the cache has no loc reading "crack" inside the base;
+// the Icelords' door beside the cage stands for it here), the camera of the cutscene, and an
+// Icelord fight (the transcript gives only "Ice Lord... hit me... ow...").
+
+[oploc1,peng_base_war_door]
+if (~cold_war_in_progress = false | %peng_quest ! ^cold_war_war_room | ~cold_war_suited = false) {
+    // No source found: the door for a player not sent in.
+    mes("The door is locked.");
+    return;
+}
+mes("You open the large doors and enter the war room.");
+p_delay(1);
+def_coord $at = movecoord(coord, 0, 0, 1);
+npc_add($at, peng_pescaling_cutscene, 30);
+def_npc $pax = npc_find($at, peng_pescaling_cutscene, 1, 0);
+~chatnpc_specific("Pescaling Pax", $pax, "<p,happy>And we'll move this little penguin here... and KABLOOM! Heee hee. It appears we have a visitor! Haa haa! I am glad we installed that anti-magic security. What have we here? What an ingenious little device. This will solve all our problems. Scientists! Come examine this; we have much work to do.");
+~chatplayer("<p,neutral>What about me?");
+~chatnpc_specific("Pescaling Pax", $pax, "<p,happy>Hmm, take that human to the Ice Lords. They'll enjoy the exercise.");
+~cold_war_suit_off;
+p_telejump(^cold_war_cage_coord);
+~cold_war_set_progress(^cold_war_icelords);
+
+[oploc1,peng_base_door_icelords]
+if (~cold_war_in_progress = false | %peng_quest ! ^cold_war_icelords) {
+    mes("The door is locked.");
+    return;
+}
+p_telejump(^cold_war_ice_coord);
+mes("You escape back to the surface.");
+~cold_war_set_progress(^cold_war_larry_final);
