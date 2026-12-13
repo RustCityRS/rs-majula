@@ -1,0 +1,347 @@
+// The Chosen Commander, "A Hero Returns" to "Banished": Zanik's tale, the council, the hunt for Zanik,
+// Lending an Ear, the sentence, Saying Goodbye, and Undak's new objective. Lines are T's
+// (Transcript:The Chosen Commander, oldid 7000070, 2012-12-31, later than 2011); the places are the
+// cache's npc rows (chosen_zanik_20/40/44, chosen_undak_40) and S's steps.
+// No source found: any chathead expression (neutral), the council members' chatheads (they have no npc
+// in the cache, so their lines are plain message boxes headed with their names), every reply T does
+// not give, the Walton fight (Zanik joins at the arrest here), the cutscenes and Zanik's scenes inside
+// Yu'biusk, and the council's sentence past "It is the decision of this council that".
+
+[opnpc1,chosen_zanik_20]
+@chosen_zanik_talk;
+
+[label,chosen_zanik_talk]
+if (%chosen_quest = ^chosen_walton_arrested) {
+    @chosen_zanik_tale;
+} else if (%chosen_quest = ^chosen_zanik_told) {
+    @chosen_zanik_go_to_council;
+}
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>I'm back! Did you miss me?");
+
+[label,chosen_zanik_tale]
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>I'm back! Did you miss me?");
+def_int $o = ~p_choice3("I was so worried about you.", 1, "I thought you were dead!", 2, "I knew you'd find your way back.", 3);
+if ($o = 1) {
+    ~chatplayer("<p,neutral>I was so worried about you.");
+} else if ($o = 2) {
+    ~chatplayer("<p,neutral>I thought you were dead!");
+} else {
+    ~chatplayer("<p,neutral>I knew you'd find your way back.");
+}
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>Thanks, <displayname>. Wait - how long was I gone for?");
+// No source found: Zanik's answer to "days" and "a few hours"; she asks again.
+def_int $gone = 0;
+while ($gone ! 1) {
+    $gone = ~p_choice3("You've been gone for months.", 1, "You've been gone for days.", 2, "You've been gone for a few hours.", 3);
+    if ($gone = 1) {
+        ~chatplayer("<p,neutral>You've been gone for months.");
+    } else if ($gone = 2) {
+        ~chatplayer("<p,neutral>You've been gone for days.");
+    } else {
+        ~chatplayer("<p,neutral>You've been gone for a few hours.");
+    }
+}
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>Months! But... I must have been unconscious for all that time. I'd better tell you what happened.");
+// No source found: Zanik's reply to "Not right now." and "Shouldn't you tell the council?".
+def_int $s = ~p_choice3("Yes! What happened?", 1, "Not right now.", 2, "Shouldn't you tell the council?", 3);
+if ($s = 2) {
+    ~chatplayer("<p,neutral>Not right now.");
+    return;
+}
+if ($s = 3) {
+    ~chatplayer("<p,neutral>Shouldn't you tell the council?");
+    return;
+}
+~chatplayer("<p,neutral>Yes! What happened?");
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>After I was pulled into that box on Yu'biusk, I lost consciousness. It only seemed like a few minutes, but I must have lost months. I woke up in this huge room. From the smell of the air I was still in Yu'biusk. It was cold and very still... I managed to climb onto the goblin statue and balance on its head. I found I could jump between the statues' heads! That proved to be the key to getting out of there... From the top of this statue I could see into the bowl. It was clearly magical - some sort of scrying bowl.");
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>That was my house! Why would the scrying pool be focused there? Woah... Hey! Can anyone hear me?");
+~chatnpc_specific("Andil", chosen_sick_child_1_appearance, "<p,neutral>Who's that?");
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>You can hear me! Listen, I'm trapped in Yu'biusk, but I'm alive! Please tell the council, and get a message to <displayname>...");
+~chatnpc_specific("Andil", chosen_sick_child_1_appearance, "<p,neutral>Zanik? I can't make out what you're saying.");
+~chatnpc_specific("Torzek", chosen_torzek_appearance, "<p,neutral>Who are you talking to?");
+~chatnpc_specific("Andil", chosen_sick_child_1_appearance, "<p,neutral>It's Zanik! But I don't know what she's saying.");
+~chatnpc_specific("Torzek", chosen_torzek_appearance, "<p,neutral>You must be imagining things. Zanik's gone.");
+~chatnpc_specific("Andil", chosen_sick_child_1_appearance, "<p,neutral>I heard her! I'm sure I did.");
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>I found my crossbow! There were no enemies around, but I could the crossbow with a grappling hook to get to places. I grappled on to the huge statue and swung across to the throne. The pendant was... powerful - I could feel it even before I touched it. It was the same feeling I had when I drank the Tears of Guthix for the first time, and when you brought me back to life, and when we opened the box... I was that same feeling, but even more intense. I put it on.");
+~chatnpc_specific("H.A.M. agent Walton", chosen_merchant_ham_arrested, "<p,neutral>I heard about you, <displayname>. You're a traitor to Saradomin.");
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>...and when I emerged from the portal I saw you fighting that H.A.M. agent, so naturally I joined in! I suppose we should go and talk to the council. They'll want to know what happened to me.");
+~chosen_set_progress(^chosen_zanik_told);
+@chosen_zanik_go_to_council;
+
+[label,chosen_zanik_go_to_council]
+def_int $o = ~p_choice3("Let's go.", 1, "I need to do something else.", 2, "You don't sound very enthusiastic.", 3);
+if ($o = 2) {
+    ~chatplayer("<p,neutral>I need to do something else.");
+    return;
+}
+if ($o = 3) {
+    // No source found: Zanik's reply.
+    ~chatplayer("<p,neutral>You don't sound very enthusiastic.");
+    return;
+}
+~chatplayer("<p,neutral>Let's go.");
+@chosen_council;
+
+// "Council Session". Captain Undak's own opening lines are T's "Zanik" (stop, thanks) at the arrest.
+[label,chosen_council]
+~mesbox("Ur-taal: Zanik! It's good to see you! Captain Undak told us you were back.");
+~mesbox("Ur-pel: Are you alright? We thought you were dead!");
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>I'm fine. I'll tell you what happened later. Right now we should deal with the H.A.M. agent.");
+~mesbox("Ur-taal: He has admitted his guilt, so all that remains is to choose a suitable punishment.");
+~chatnpc_specific("H.A.M. agent Walton", chosen_merchant_ham_arrested, "<p,neutral>You'll pay for this, goblins. You too, traitor.");
+~chatnpc_specific("Captain Undak", chosen_undak_appearance, "<p,neutral>No one said you could talk!");
+~mesbox("Ur-taal: <displayname>, did you have a hand in apprehending this man?");
+def_int $h = ~p_choice3("I captured him single-handedly.", 1, "Zanik and I brought him down together.", 2, "No, it was Zanik who captured him.", 3);
+if ($h = 1) {
+    ~chatplayer("<p,neutral>I captured him single-handedly.");
+} else if ($h = 2) {
+    ~chatplayer("<p,neutral>Zanik and I brought him down together.");
+    ~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>Just like old times, <displayname>.");
+} else {
+    ~chatplayer("<p,neutral>No, it was Zanik who captured him.");
+}
+~mesbox("Ur-lun: Hmm, Since a surface-dweller was involved in his capture, the Lumbridge-Dorgeshuun treaty requires us to hand him over to the Misthalin authorities.");
+~mesbox("Ur-vass: Hand him over? How do we know the surface-dwellers won't just let him free?");
+~mesbox("Ur-taal: I have Duke Horacio's assurance that any H.A.M. agents caught attacking the city will be dealt with.");
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>You're not going to execute him?");
+~mesbox("Ur-taal: Execute him?");
+~mesbox("Ur-taal: Zanik, Dorgesh-kaan does not practice the death penalty. Even if we did not have to hand him over, we would have to imprison him here.");
+// No source found: the council's reply to "Zanik is right. You should kill him." and "I'll kill him for you!".
+def_int $d = 0;
+while ($d ! 2) {
+    $d = ~p_choice4("What would happen to him after you handed him over?", 1, "You should hand him over.", 2, "Zanik is right. You should kill him.", 3, "I'll kill him for you!", 4);
+    if ($d = 1) {
+        ~chatplayer("<p,neutral>What would happen to him after you handed him over?");
+        ~mesbox("Ur-zek: Since we do not practice the death penalty, we cannot hand him over to be executed. He will most likely be sent to the prison near Draynor Village, or the one in Port Sarim.");
+    } else if ($d = 3) {
+        ~chatplayer("<p,neutral>Zanik is right. You should kill him.");
+    } else if ($d = 4) {
+        ~chatplayer("<p,neutral>I'll kill him for you!");
+    }
+}
+~chatplayer("<p,neutral>You should hand him over.");
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>It's not right, <displayname>! He needs to pay for what he did!");
+~mesbox("Ur-lun: He will pay, Zanik, but according to the law.");
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>This is pointless! This man tried to poison the children! He deserves to die!");
+~mesbox("Ur-zek: That girl is too hot-headed.");
+// No source found: the replies to "I'll talk to her." and "You should have listened to her.".
+def_int $e = ~p_choice3("She means well.", 1, "I'll talk to her.", 2, "You should have listened to her.", 3);
+if ($e = 1) {
+    ~chatplayer("<p,neutral>She means well.");
+    ~mesbox("Ur-zek: Yes, I'm sure she does. She'll learn restraint in time.");
+} else if ($e = 2) {
+    ~chatplayer("<p,neutral>I'll talk to her.");
+} else {
+    ~chatplayer("<p,neutral>You should have listened to her.");
+}
+~mesbox("Ur-taal: Captain Undak, escort the prisoner to the surface.");
+// S: Zanik kills the agent and runs away (the cutscene is not built); T "Tracking Down Zanik".
+~chatnpc_specific("Captain Undak", chosen_undak_appearance, "<p,neutral>Zanik! Guards, after her!");
+%chosen_zanik_location = ^chosen_zanik_in_cave;
+%chosen_undak_location = ^chosen_undak_at_council;
+~chosen_set_progress(^chosen_zanik_fled);
+
+// "Tracking Down Zanik".
+[label,chosen_undak_search]
+~chatnpc("<p,neutral><displayname>. Zanik has got away from us. Will you help us find her?");
+def_int $o = ~p_choice4("Where should I look?", 1, "Why can't you find her?", 2, "What will you do if you catch her?", 3, "I won't betray her!", 4);
+@chosen_undak_search_option($o);
+
+[label,chosen_undak_search_again]
+~chatnpc("<p,neutral>Please be careful, <displayname>. I think she is somewhere in the caves to the south of the city.");
+def_int $o = ~p_choice5("Where should I look?", 1, "Why can't you find her?", 2, "What will you do if you catch her?", 3, "I won't betray her!", 4, "I'll start looking now.", 5);
+@chosen_undak_search_option($o);
+
+// No source found: Undak's reply to "Why can't you find her?" and "I won't betray her!".
+[label,chosen_undak_search_option](int $o)
+if ($o = 1) {
+    ~chatplayer("<p,neutral>Where should I look?");
+    ~chatnpc("<p,neutral>I have the guards searching the city, but Zanik may have escaped into the caves to the south. No one knows those caves better than she does.");
+} else if ($o = 2) {
+    ~chatplayer("<p,neutral>Why can't you find her?");
+} else if ($o = 3) {
+    ~chatplayer("<p,neutral>What will you do if you catch her?");
+    ~chatnpc("<p,neutral>She'll have to stand before the council. If it was me, I'd be lenient, but they'll have to do something.");
+} else if ($o = 4) {
+    ~chatplayer("<p,neutral>I won't betray her!");
+}
+if ($o ! 5) {
+    def_int $n = ~p_choice5("Where should I look?", 1, "Why can't you find her?", 2, "What will you do if you catch her?", 3, "I won't betray her!", 4, "I'll start looking now.", 5);
+    if ($n ! 5) {
+        @chosen_undak_search_option($n);
+        return;
+    }
+}
+~chatplayer("<p,neutral>I'll start looking now.");
+~chatnpc("<p,neutral>Thank you. I think she is somewhere in the caves to the south of the city. No one wants either of you to be hurt, though, so please be careful.");
+~chosen_set_progress(^chosen_searching);
+
+// "Lending an Ear": Zanik in the cave (cache chosen_zanik_40).
+[opnpc1,chosen_zanik_40]
+@chosen_zanik_cave;
+[opnpc1,chosen_zanik_40_b]
+@chosen_zanik_cave;
+[opnpc1,chosen_zanik_40_c]
+@chosen_zanik_cave;
+
+[label,chosen_zanik_cave]
+if (%chosen_quest ! ^chosen_searching) {
+    return;
+}
+// No source found: Zanik's replies to the first three options before sitting down.
+def_int $o = 0;
+while ($o ! 4) {
+    $o = ~p_choice4("Are you alright?", 1, "You need to come back to the city.", 2, "Why did you do it?", 3, "Sit down next to Zanik.", 4);
+    if ($o = 1) {
+        ~chatplayer("<p,neutral>Are you alright?");
+    } else if ($o = 2) {
+        ~chatplayer("<p,neutral>You need to come back to the city.");
+    } else if ($o = 3) {
+        ~chatplayer("<p,neutral>Why did you do it?");
+    }
+}
+mes("You sit with Zanik.");
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>What happened, <displayname>?");
+// "Say nothing" is the fourth option each time; the other three have no reply in T.
+~chosen_zanik_say_nothing;
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>I just... I don't know what came over me.");
+~chosen_zanik_say_nothing;
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>I was so angry. I mean, he was trying to kill the children! All I could think of was that he was trying to kill the children and he deserved to die, and the council wouldn't do it.");
+def_int $r = ~p_choice3("Yes, but you should have respected the council.", 1, "No, the council did the right thing.", 2, "Yes, and you did the right thing.", 3);
+if ($r = 1) {
+    ~chatplayer("<p,neutral>Yes, but you should have respected the council.");
+    ~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>You don't really think that, <displayname>. In the meeting, you said that they should hand him over. Did he really deserve to die?");
+} else if ($r = 2) {
+    ~chatplayer("<p,neutral>No, the council did the right thing.");
+    ~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>I should have listened to you in the meeting, <displayname>. I... wish I hadn't done it.");
+} else {
+    ~chatplayer("<p,neutral>Yes, and you did the right thing.");
+}
+def_int $w = 0;
+while ($w ! 5) {
+    $w = ~p_choice5("You've killed H.A.M. agents before.", 1, "You wish he was still alive?", 2, "You wish the council had executed him?", 3, "You wish I had killed him?", 4, "What did you wish had happened?", 5);
+    if ($w = 1) {
+        ~chatplayer("<p,neutral>You've killed H.A.M. agents before.");
+    } else if ($w = 2) {
+        ~chatplayer("<p,neutral>You wish he was still alive?");
+        ~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>No. I'm glad he's dead.");
+    } else if ($w = 3) {
+        ~chatplayer("<p,neutral>You wish the council had executed him?");
+    } else if ($w = 4) {
+        ~chatplayer("<p,neutral>You wish I had killed him?");
+    }
+}
+~chatplayer("<p,neutral>What did you wish had happened?");
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>I don't know. I wish... I wish none of this had happened. I wish there weren't any people who wanted to kill us. I wish we lived in a world where everyone could be happy and not fight one another.");
+// No source found: Zanik's replies to the other two options; she asks again.
+def_int $z = 0;
+while ($z ! 1) {
+    $z = ~p_choice3("Someday, we'll build that world.", 1, "That world will never exist.", 2, "That world would be boring!", 3);
+    if ($z = 2) {
+        ~chatplayer("<p,neutral>That world will never exist.");
+    } else if ($z = 3) {
+        ~chatplayer("<p,neutral>That world would be boring!");
+    }
+}
+~chatplayer("<p,neutral>Someday, we'll build that world.");
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>Yeah, maybe. It's just hard to stay positive sometimes. *sigh* Alright, <displayname>. I'm ready. Let's go back to the council.");
+%chosen_zanik_location = ^chosen_zanik_at_council;
+~chosen_set_progress(^chosen_zanik_returned);
+
+[proc,chosen_zanik_say_nothing]
+def_int $o = 0;
+while ($o ! 4) {
+    $o = ~p_choice4("You killed the H.A.M. agent.", 1, "Are you alright?", 2, "You need to come back to the city.", 3, "(Say nothing.)", 4);
+    if ($o = 1) {
+        ~chatplayer("<p,neutral>You killed the H.A.M. agent.");
+    } else if ($o = 2) {
+        ~chatplayer("<p,neutral>Are you alright?");
+    } else if ($o = 3) {
+        ~chatplayer("<p,neutral>You need to come back to the city.");
+    }
+}
+
+// "Banished": Zanik at the council (cache chosen_zanik_44).
+[opnpc1,chosen_zanik_44]
+if (%chosen_quest ! ^chosen_zanik_returned) {
+    return;
+}
+~mesbox("Ur-taal: Zanik. The council has discussed your crime. If you have anything to say in your defence, you may say it now.");
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>I don't know what happened. I was overtaken by emotion. I know that's not an excuse. I'll accept whatever sentence you decide on.");
+~mesbox("Ur-taal: <displayname>, do you have anything to say?");
+def_int $o = 0;
+while ($o ! 4) {
+    $o = ~p_choice4("Zanik is a hero of the city.", 1, "Zanik is a good person.", 2, "Zanik did the right thing! Why don't you see that?", 3, "I have nothing to say.", 4);
+    if ($o = 1) {
+        ~chatplayer("<p,neutral>Zanik is a hero of the city.");
+        ~mesbox("Ur-taal: We shall bear in mind Zanik's services to the city. Whatever happens, she will always be a hero, but that does not put her above the law.");
+    } else if ($o = 2) {
+        ~chatplayer("<p,neutral>Zanik is a good person.");
+        ~mesbox("Ur-taal: Zanik's character has been taken into account. We believe she had good intentions. Nevertheless, we must take action.");
+    } else if ($o = 3) {
+        ~chatplayer("<p,neutral>Zanik did the right thing! Why don't you see that?");
+        ~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>Please don't, <displayname>.");
+        ~mesbox("Ur-taal: However much you disagree with our laws, Zanik had broken them, and there must be consequences.");
+    }
+}
+~chatplayer("<p,neutral>I have nothing to say.");
+~mesbox("Ur-taal: Very well. Zanik, your achievements have already earned you a place in this city's history books. You have been our first explorer, our protector, and the favourite daughter of Dorgesh-Kaan. You have, however, broken our laws and risked a diplomatic incident with the surface people. The council is not above the law; justice must be done.");
+// "Saying Goodbye". T ends the sentence after "It is the decision of this council that"; S: she is banished.
+~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>So... I suppose this is goodbye, <displayname>.");
+def_int $g = 0;
+while ($g ! 4) {
+    $g = ~p_choice4("I could come with you...", 1, "Where will you go?", 2, "Will you be alright?", 3, "Goodbye, Zanik.", 4);
+    if ($g = 1) {
+        ~chatplayer("<p,neutral>I could come with you...");
+        ~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>No, <displayname>. I think I need to be on my own for a while... get things sorted in my head... think about my destiny. I'm sure I'll see you again... someday.");
+    } else if ($g = 2) {
+        ~chatplayer("<p,neutral>Where will you go?");
+        ~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>I'm not sure. I might go to live with the surface goblins or I might just wander around looking for adventures.");
+    } else if ($g = 3) {
+        ~chatplayer("<p,neutral>Will you be alright?");
+        ~chatnpc_specific("Zanik", chosen_zanik_noncombat, "<p,neutral>Oh, I'll be fine. I've visited the surface on my own a few times since I went there with you. I can take care of myself.");
+    }
+}
+~chatplayer("<p,neutral>Goodbye, Zanik.");
+%chosen_zanik_location = ^chosen_zanik_gone;
+~chosen_set_progress(^chosen_zanik_banished);
+
+// "New Objective".
+[label,chosen_undak_objective]
+~chatnpc("<p,neutral><displayname>. Thank you for your help in bringing Zanik in. I have another task for you if you're interested.");
+def_int $o = ~p_choice3("What is this task?", 1, "Can't you do anything for yourself?", 2, "I won't help you any more.", 3);
+if ($o = 2) {
+    // No source found: Undak's reply.
+    ~chatplayer("<p,neutral>Can't you do anything for yourself?");
+    return;
+}
+if ($o = 3) {
+    ~chatplayer("<p,neutral>I won't help you any more.");
+    return;
+}
+~chatplayer("<p,neutral>What is this task?");
+~chatnpc("<p,neutral>In all the excitement surrounding Zanik, people seem to have forgotten that someone tried to poison us. We need to know whether he was working alone or whether he was part of an organised plot. I would like you to infiltrate the H.A.M. base near Lumbridge and find out what Sigmund is planning now.");
+def_int $t = ~p_choice2("I'll do it.", 1, "I won't help you any more.", 2);
+if ($t = 2) {
+    ~chatplayer("<p,neutral>I won't help you any more.");
+    return;
+}
+~chatplayer("<p,neutral>I'll do it.");
+~chatnpc("<p,neutral>Thank you. You will need to talk to people in the H.A.M. base until you get to the bottom of their plans. Here is a set of H.A.M. robes we have acquired. You may find them useful.");
+// S: "He will give you a set of H.A.M. robes". The pieces are the cache's ham_* worn items.
+if (inv_freespace(inv) < 7) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, ham_hood, 1);
+inv_add(inv, ham_cloak, 1);
+inv_add(inv, ham_shirt, 1);
+inv_add(inv, ham_robe, 1);
+inv_add(inv, ham_gloves, 1);
+inv_add(inv, ham_boots, 1);
+inv_add(inv, ham_badge, 1);
+%chosen_undak_location = ^chosen_zanik_gone;
+~chosen_set_progress(^chosen_ham_task);
+
+[label,chosen_undak_ham_task_again]
+~chatnpc("<p,neutral>You will need to talk to people in the H.A.M. base until you get to the bottom of their plans.");
