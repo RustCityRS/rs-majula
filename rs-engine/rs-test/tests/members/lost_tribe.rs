@@ -161,3 +161,39 @@ fn lost_tribe_refuses_without_the_requirements() {
         assert_eq!(stage(engine, &client), 0);
     });
 }
+
+#[test]
+fn lost_tribe_completes_with_the_treaty() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("lost_tribe_c").expect("login");
+        for _ in 0..10 {
+            engine.cycle();
+        }
+        let (nid, x, y, z) = beside(engine, "lost_tribe_mistag");
+        engine.harness_telejump(client.pid, x, y, z);
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let treaty = engine.cache.objs.get_by_debugname("lost_tribe_treaty").unwrap().id;
+        let ring = engine.cache.objs.get_by_debugname("ring_of_life").unwrap().id;
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        let raw = player.vars.get(465).as_int();
+        player.vars.set(465, VarValue::Int((raw & !0x7ff) | 9));
+        player.invs.get_mut(&inv).unwrap().set(0, treaty, 1);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 400);
+        assert!(talk.said("I have a peace treaty from the Duke"), "{:?}", talk.texts);
+        for _ in 0..10 {
+            engine.cycle();
+        }
+        assert_eq!(stage(engine, &client), 11, "{:?}", talk.texts);
+        let player = engine.harness_player(client.pid).unwrap();
+        assert_eq!(player.invs.get(&inv).unwrap().total(ring), 1);
+        assert_eq!(player.invs.get(&inv).unwrap().total(treaty), 0);
+    });
+}
