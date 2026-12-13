@@ -241,18 +241,18 @@ fn a_fur_goes_from_pit_and_rack_to_tanned() {
 
         // The skin cannot be stretched before the logs are on.
         let scrubbed = obj(engine, "rag2_scrubbed_fox_fur").int() as u16;
-        use_on_loc(&mut client, 44348, RACK, scrubbed, 2);
+        use_on_loc(&mut client, 44347, RACK, scrubbed, 2);
         let said = messages(engine, &mut client, 6);
         assert!(
             said.iter().any(|m| m == "You must place logs on the fire pit first."),
             "{said:?}"
         );
 
-        use_on_loc(&mut client, 44347, PIT, logs, 0);
+        use_on_loc(&mut client, 44366, PIT, logs, 0);
         let _ = messages(engine, &mut client, 6);
         assert_eq!(bits(engine, &client, "rag_bone_2", 24, 5), 1, "logs on the pit");
 
-        client.op_loc(1, RACK.0, RACK.1, TypeId::from_int(44349));
+        client.op_loc(1, RACK.0, RACK.1, TypeId::from_int(44347));
         let _ = messages(engine, &mut client, 6);
         assert_eq!(bits(engine, &client, "rag_bone_2", 24, 5), 20, "fox stretched");
 
@@ -262,7 +262,7 @@ fn a_fur_goes_from_pit_and_rack_to_tanned() {
         let _ = messages(engine, &mut client, 25);
         assert_eq!(bits(engine, &client, "rag_bone_2", 24, 5), 22, "tanned");
 
-        client.op_loc(1, RACK.0, RACK.1, TypeId::from_int(44363));
+        client.op_loc(1, RACK.0, RACK.1, TypeId::from_int(44347));
         let _ = messages(engine, &mut client, 6);
         assert_eq!(held(engine, &client, "rag2_tanned_fox_fur"), 1);
         assert_eq!(bits(engine, &client, "rag_bone_2", 24, 5), 0, "rack empty");
