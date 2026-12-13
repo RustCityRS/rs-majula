@@ -47,7 +47,18 @@ fn larrissa_starts_horror_from_the_deep() {
             &["With what?", "But how can I help?", "Okay, I'll help!"],
             60,
         );
-        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        // The conversation ends on the follow-up menu once the quest has begun.
+        assert_eq!(
+            talk.unanswered.as_deref(),
+            Some(
+                &[
+                    "Where is your cousin?".to_string(),
+                    "How can I fix the bridge?".to_string(),
+                    "I'll see what I can do".to_string(),
+                ][..]
+            ),
+            "the menu after accepting"
+        );
         let varp = engine.cache.varps.get_by_debugname("deephorror").unwrap().id;
         let raw = engine
             .harness_player(client.pid)
