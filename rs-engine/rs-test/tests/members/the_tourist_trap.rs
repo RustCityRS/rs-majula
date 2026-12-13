@@ -25,7 +25,7 @@ fn visitor(engine: &mut Engine, stage: i32) -> (HarnessClient, u16) {
     for _ in 0..10 {
         engine.cycle();
     }
-    let irena = engine.cache.npcs.get_by_debugname("irena").unwrap().id;
+    let irena = engine.cache.npcs.get_by_debugname("tourtrap_qip_irena_multi_sad").unwrap().id;
     let (nid, x, z, level) = engine
         .npc_list
         .npcs
