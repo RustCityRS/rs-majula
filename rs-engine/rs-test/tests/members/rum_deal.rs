@@ -62,6 +62,7 @@ fn pete_starts_the_quest_and_ships_the_player_to_the_island() {
             &[
                 "Yes! Your uncorroborated sob story has touched my heart. When do we set off?",
                 "Of course, I fear no demon!",
+                "Nonsense! Keep the money! I will dispose of this evil half-brother of yours and leave you what little money is left to feed your family.",
             ],
             400,
         );
