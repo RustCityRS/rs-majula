@@ -59,7 +59,10 @@ fn pete_starts_the_quest_and_ships_the_player_to_the_island() {
         let talk = converse(
             engine,
             &mut client,
-            &["Yes! Your uncorroborated sob story has touched my heart. When do we set off?"],
+            &[
+                "Yes! Your uncorroborated sob story has touched my heart. When do we set off?",
+                "Of course, I fear no demon!",
+            ],
             400,
         );
         assert!(talk.said("Good news Cap'n! I found us a hero down by the docks!"), "{:?}", talk.texts);
