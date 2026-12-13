@@ -6,7 +6,7 @@
 // 1 if the player may start: the stat levels the 2011 wiki lists (64 Agility, 62 Construction, 61 Runecrafting,
 // 64 Thieving) and the requirement quests this server has built (Waterfall Quest, The Grand Tree).
 // The Path of Glouphrie, The Eyes of Glouphrie, Roving Elves and Regicide are not built, so are not checked.
-[proc,glo3_can_start](int)
+[proc,glo3_can_start]()(int)
 if (stat_base(agility) < 64 | stat_base(construction) < 62 | stat_base(runecraft) < 61 | stat_base(thieving) < 64) {
     return(0);
 }
@@ -16,7 +16,7 @@ if (%waterfall_quest < ^waterfall_complete | %grandtree < ^grandtree_complete) {
 return(1);
 
 // Called first by golrie_waterfall_quest's talk; 1 means this quest handled the conversation.
-[proc,glo3_golrie_jail](int)
+[proc,glo3_golrie_jail]()(int)
 if (%glo3_main = ^glo3_not_started) {
     if (~glo3_can_start = 0) {
         return(0);
@@ -40,7 +40,7 @@ if (%glo3_main >= ^glo3_complete) {
 }
 return(0);
 
-[proc,glo3_start_letter](int)
+[proc,glo3_start_letter]()(int)
 ~chatplayer("<p,happy>Hey Golrie! How are you doing?");
 ~chatnpc("<p,happy>Hey, there! Nice of you to come down for a natter. Actually, I wanted to talk to you. Remember how I said I was going to sort all this junk out? Well, I started on it, and, while I was taking a break with a book, I realised that my bookmark was a letter from Gramps. It might be the last one he sent, and, well, have a look: I don't know what to do.");
 def_int $c = ~p_choice2("Actually, I came here for Glarial's pebble.", 1, "Look at the letter.", 2);

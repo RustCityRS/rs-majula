@@ -11,7 +11,8 @@ if (%glo3_main < ^glo3_meet_at_mountains) {
     return;
 }
 if (%glo3_main >= ^glo3_complete) {
-    @glo3_golrana_after;
+    ~glo3_golrana_after;
+    return;
 }
 ~chatnpc("<p,neutral>I'll meet you just before the Galarpos Mountains. They're the mountain range to the west of here.");
 

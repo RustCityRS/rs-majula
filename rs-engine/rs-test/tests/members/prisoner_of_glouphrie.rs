@@ -165,11 +165,6 @@ fn xp(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
     engine.harness_player(client.pid).unwrap().stats.xp[skill]
 }
 
-
-fn xp(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
-    engine.harness_player(client.pid).unwrap().stats.xp[skill]
-}
-
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     var(engine, client, "glo3_var1") & 0x7f
 }
