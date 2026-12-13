@@ -316,6 +316,9 @@ if (%golem_a = ^golem_complete) {
 if (%icemt_quest = ^perils_complete) {
     $questpoints = add($questpoints, ^perils_questpoints);
 }
+if (%fairy_farmers_quest = ^fairytale1_complete) {
+    $questpoints = add($questpoints, ^fairytale1_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
