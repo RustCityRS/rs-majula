@@ -3,6 +3,9 @@
 // The transcript's indent tree is ambiguous at the accept/decline branch; the shape built is
 // noted in the PR's For-Tyler list.
 [opnpc1,feud_ali_m]
+if (%feud_var = ^feud_mayor_told) {
+    @feud_realisation;
+}
 if (%feud_var > ^feud_not_started) {
     ~chatnpc("<p,happy>Good day and welcome back to Al Kharid."); // T
     ~chatplayer("<p,happy>Hello to you too."); // T

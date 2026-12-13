@@ -55,6 +55,9 @@ if (last_useitem = beer & %feud_var = ^feud_started) {
 [opnpc1,feud_arabian_guard1_2] @feud_bandit_talk;
 
 [label,feud_menaphite_talk]
+if (%feud_var >= ^feud_traitor_job & %feud_var < ^feud_complete) {
+    @feud_gossip;
+}
 if (%feud_var < ^feud_drunken_told) {
     ~chatplayer("<p,happy>Hello.");
     ~chatnpc("<p,angry>What do you want?"); // T
