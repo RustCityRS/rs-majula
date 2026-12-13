@@ -493,11 +493,11 @@ fn the_vault_chest_and_tables() {
         seasoned(engine, &client);
         clear_backpack(engine, &client);
         let mut t = Conversation::default();
-        for (n, at) in about(CHEST, 1).into_iter().enumerate() {
-            tele(engine, &mut client, at, 1);
+        for (n, at) in about(CHEST, 0).into_iter().enumerate() {
+            tele(engine, &mut client, at, 0);
             settle(engine, &mut client, 3);
             if n == 0 {
-                on_map(engine, "mah3_base_chest_closed", CHEST, 1);
+                on_map(engine, "mah3_base_chest_closed", CHEST, 0);
             }
             op_loc(engine, &mut client, 1, "mah3_base_chest_closed", CHEST, &[]);
             settle(engine, &mut client, 8);
@@ -508,7 +508,7 @@ fn the_vault_chest_and_tables() {
         }
         says(&t, &["You find a piece of card with four letters on it."]);
         assert_eq!(held(engine, &client, "mah3_code_key"), 1);
-        let t = op_from(engine, &mut client, 1, "mah3_base_table_charts1", TABLE, 1, &[]);
+        let t = op_from(engine, &mut client, 1, "mah3_base_table_charts1", TABLE, 0, &[]);
         says(&t, &["You find some strange pieces of paper with holes in."]);
         assert_eq!(held(engine, &client, "mah3_decoder_strips"), 1);
         no_errors(engine);
@@ -524,7 +524,7 @@ fn the_heart_goes_into_the_jar() {
         seasoned(engine, &client);
         clear_backpack(engine, &client);
         give(engine, &client, 0, "mah3_canopic_jar_complete");
-        let t = op_from(engine, &mut client, 1, "mah3_heart_multiloc", PEDESTAL, 1, &[]);
+        let t = op_from(engine, &mut client, 1, "mah3_heart_multiloc", PEDESTAL, 0, &[]);
         says(&t, &["Now to take this back to Ali the Wise, so we can think of a way to help Arrav."]);
         assert_eq!(stage(engine, &client), HEART_TAKEN);
         assert_eq!(held(engine, &client, "mah3_canopic_jar_liquid_heart"), 1);
