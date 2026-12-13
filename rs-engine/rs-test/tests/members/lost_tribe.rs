@@ -123,9 +123,20 @@ fn lost_tribe_starts_with_sigmund() {
         assert_eq!(
             stage(engine, &client),
             1,
-            "{:?} then {:?}",
+            "{:?} then {:?}; raw {} open {} errors {}",
             talk.texts,
-            after.texts
+            after.texts,
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .vars
+                .get(465)
+                .as_int(),
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(178),
+            rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors)
         );
     });
 }
