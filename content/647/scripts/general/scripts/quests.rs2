@@ -319,6 +319,9 @@ if (%icemt_quest = ^perils_complete) {
 if (%fairy_farmers_quest = ^fairytale1_complete) {
     $questpoints = add($questpoints, ^fairytale1_questpoints);
 }
+if (%ken_main = ^ken_complete) {
+    $questpoints = add($questpoints, ^ken_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
