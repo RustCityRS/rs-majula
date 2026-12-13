@@ -1,0 +1,119 @@
+// Kennith's Concerns as of May 2011 (cache 786): the Witchaven quest after Slug Menace. 289 has no
+// version of it. Sources:
+//   S = rs-majula-spec 647/quests/kennithsconcerns.toml (the 2011 wiki walkthrough, wiki revid 539561
+//       of 2011-05-07: requirements, rewards, the three rooms).
+//   T = the RuneScape Wiki's transcript, Wayback copy of oldid 36244625 (page saved 28 Nov 2023, so
+//       later than 2011: every line cites it, and the For Tyler list says so).
+//   C = cache 786: quest row 96, varbits 4505-4516 on ken_var1, npcs 7159-7190, locs 29740-29815,
+//       objs ken_inv_*, skill_advance_guide_entry_mining.cs2 and _herblore.cs2.
+// The quest's files: ken_witchaven.rs2 (the talks above ground and the lures), ken_mines.rs2 (the
+// dungeon), ken_journal.rs2.
+
+[proc,ken_set_progress](int $stage)
+%ken_main = $stage;
+~send_quest_progress(^questlist_kennithsconcerns, %ken_main, ^ken_complete);
+
+// Whether the quest is under way.
+[proc,ken_in_progress]()(boolean)
+if (%ken_main = ^ken_not_started | %ken_main = ^ken_complete) {
+    return(false);
+}
+return(true);
+
+// 2011's: C: ken_kennith_house (multinpc 7193) shows Kennith in his house only while
+// ken_kennith_poshouse is 1 and ken_kent_house (7176) shows Kent while ken_kent_poshouse is 1; both
+// are 0 until a script sets them. T: Kennith is at home from the start talk until the dungeon scene
+// (Kent takes him away at the end), Kent is out of the house while he waits outside the church or
+// at the Legends Guild (stages 20 to 30, C: ken_kent_outsidehouse and ken_kent_legendsguild).
+// No source found: that Kennith is in his house the moment Slug Menace is done (C: slug2_main 14),
+// and Kent's hours; the rest follows from the transcript.
+[proc,ken_sync_house]
+if (%slug2_main < 14) {
+    return;
+}
+if (%ken_main = ^ken_complete | %ken_main >= ^ken_lever_pulled) {
+    %ken_kennith_poshouse = 0;
+    %ken_kent_poshouse = 0;
+    return;
+}
+%ken_kennith_poshouse = 1;
+if (%ken_main >= ^ken_told_kennith & %ken_main <= ^ken_kent_heard) {
+    %ken_kent_poshouse = 0;
+} else {
+    %ken_kent_poshouse = 1;
+}
+
+[proc,ken_login]
+~ken_sync_house;
+// 2011's: C: ken_logincheck is the varbit the quest itself set once the houses were synced.
+%ken_logincheck = 1;
+// A lure lost to a logout is started over: the villagers are not saved.
+if (%ken_siege = ^ken_siege_lure_one) {
+    %ken_siege = ^ken_siege_none;
+}
+if (%ken_siege = ^ken_siege_lure_two) {
+    %ken_siege = ^ken_siege_at_kennith;
+}
+
+// The reward (S; the scroll, as every quest's): 1 quest point, 12,000 Mining xp, 5,000 Agility xp,
+// the right to mine rubium and to sell it to Ezekial.
+[queue,ken_quest_complete]
+~ken_set_progress(^ken_complete);
+%ken_siege = ^ken_siege_none;
+~ken_sync_house;
+stat_advance(mining, ^ken_reward_mining_xp);
+stat_advance(agility, ^ken_reward_agility_xp);
+session_log(^log_adventure, "Quest complete: Kennith's Concerns");
+// No source found: the scroll's picture, the quest's own obj ken_inv_toy_train, and its scale.
+~send_quest_complete2(^questlist_kennithsconcerns, ken_inv_toy_train, 250, ^ken_questpoints, "You have completed Kennith's Concerns!", "12,000 Mining XP.|5,000 Agility XP.|Access to the Witchaven rubium mine.");
+if_settext(questscroll_ver3:quest_reward1_ver3, "1 Quest Point.");
+
+// The fades and the hidden side tabs of the scenes (the same as Wolf Whistle's, which this quest does not wait on).
+[proc,ken_fade_out]
+if_openoverlay(fade_to_black);
+p_delay(3);
+
+[proc,ken_fade_in]
+if_openoverlay(fade_from_black);
+p_delay(3);
+if_openoverlay(null);
+
+[proc,ken_cutscene_open]
+minimap_toggle(2);
+~ken_cutscene_tabs(true);
+
+[proc,ken_cutscene_close]
+cam_reset;
+minimap_toggle(0);
+~ken_cutscene_tabs(false);
+
+[proc,ken_cutscene_tabs](boolean $shut)
+if ($shut = false) {
+    ~initalltabs;
+    return;
+}
+if (getwindowmode = ^windowmode_small) {
+    if_closesub(toplevel:side0);
+    if_closesub(toplevel:side1);
+    if_closesub(toplevel:side2);
+    if_closesub(toplevel:side3);
+    if_closesub(toplevel:side4);
+    if_closesub(toplevel:side5);
+    if_closesub(toplevel:side6);
+    if_closesub(toplevel:side7);
+    if_closesub(toplevel:side12);
+    if_closesub(toplevel:side13);
+    if_closesub(toplevel:side15);
+} else {
+    if_closesub(toplevel_fullscreen:side0);
+    if_closesub(toplevel_fullscreen:side1);
+    if_closesub(toplevel_fullscreen:side2);
+    if_closesub(toplevel_fullscreen:side3);
+    if_closesub(toplevel_fullscreen:side4);
+    if_closesub(toplevel_fullscreen:side5);
+    if_closesub(toplevel_fullscreen:side6);
+    if_closesub(toplevel_fullscreen:side7);
+    if_closesub(toplevel_fullscreen:side12);
+    if_closesub(toplevel_fullscreen:side13);
+    if_closesub(toplevel_fullscreen:side15);
+}
