@@ -59,6 +59,10 @@ switch_int (%fluffs) {
         p_delay(3);
         queue(fluffs_complete, 0, 0);
     case ^fluffs_complete :
+        // Rat Catchers: the 2011 menu's "Talk about the 'Ratcatchers' quest." option.
+        if (~p_choice2("Talk about the 'Ratcatchers' quest.", 1, "Something else.", 2) = 1) {
+            @rat_catchers_gertrude;
+        }
         if (getbit_range(%cat_growth, 20, 26) = 100 & inv_total(inv, felinemedal) = 0) {
             ~chatplayer("<p,happy>Hello again Gertrude!");
             ~chatnpc("<p,neutral>Well, hello adventurer! How are you?");

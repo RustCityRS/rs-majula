@@ -1,0 +1,71 @@
+// Rat Catchers' stages: varbit ratcatch_var (bits 0-7 of main_ratcatch_var).
+// 2011's: the spec (rs-majula-spec 647/quests/rat_catchers.toml) and the cache quest config
+// (rat_catchers: masterquestvarpbit=ratcatch_var,5,127): started at 5, complete at 127.
+^ratcatch_not_started = 0
+^ratcatch_started = 5
+// No source found: our own stage values from here to ^ratcatch_played; the wiki's order of events
+// (2011 revision 4300454 of Rat Catchers) fixes only their sequence.
+// Phingspet and Grimesquit set the task: eight rats caught by the cat (ratcatch_ometer).
+^ratcatch_task8 = 10
+// The eight are caught and the rat pole given; Jimmy Dazzler is next.
+^ratcatch_pole = 15
+// Jimmy gave the directions: the manor's rats are the task.
+^ratcatch_directions = 20
+// All six manor rats caught.
+^ratcatch_manor_clear = 25
+// Jimmy done; Hooknosed Jack is next.
+^ratcatch_to_jack = 30
+// Jack gave the warehouse job: poison the four holes.
+^ratcatch_poison_job = 35
+// All four holes poisoned; report to Jack.
+^ratcatch_holes_done = 40
+// Pox is sick; the Apothecary is next.
+^ratcatch_pox_sick = 45
+// Jack has the antipoison; the king rat is the job.
+^ratcatch_king_rat = 55
+// The king rat is dead; Smokin' Joe is next.
+^ratcatch_king_dead = 60
+// Joe set the smoking task.
+^ratcatch_smoking = 65
+// Joe thanked: the Face in Port Sarim is next.
+^ratcatch_smoked = 70
+^ratcatch_to_face = 75
+// The Face passed Felkrash's message.
+^ratcatch_felkrash = 80
+// Felkrash set the one-action task.
+^ratcatch_felkrash_task = 85
+// The Face's story told: Ali the snake charmer is next.
+^ratcatch_story = 90
+// The music scroll bought.
+^ratcatch_scroll = 95
+// The rats drowned: Felkrash is last.
+^ratcatch_played = 100
+^ratcatch_complete = 127
+
+// 2011's: the wiki's: eight rats for Phingspet and Grimesquit.
+^ratcatch_sewer_rats = 8
+// 2011's: cache 786 spawns six vc_partyrat_multi1 to 6 in the manor.
+^ratcatch_manor_rats = 6
+// 2011's: the wiki: "100 coins" for the haggled price, "50 coins" with a ring of charos (a).
+^ratcatch_haggle_price = 100
+^ratcatch_charos_price = 50
+// 2011's: the cache quest config questpoints=2.
+// No source found: Thieving xp; the wiki lists 4,500 Thieving experience.
+^ratcatch_reward_xp = 4500
+
+// No source found: the guards' sweep and their reach; the wiki gives only the 100 degree field of
+// view (9 June 2009 update). Each guard turns a quarter every 8 ticks and sees 5 tiles.
+^ratcatch_guard_turn = 8
+^ratcatch_guard_reach = 5
+// No source found: the manor's mapsquare bounds are the cache's (n44_79); the gates' tile.
+^ratcatch_manor_sw = 0_44_79_0_0
+^ratcatch_manor_ne = 1_44_79_63_63
+^ratcatch_gates = 0_44_79_32_4
+// No source found: Port Sarim's quay, taken as 20 tiles round Felkrash's spawn.
+^ratcatch_quay = 0_47_50_8_34
+// Unsourced fight values: see the PR's For Tyler list.
+^ratcatch_king_rat_tile = 1_51_52_6_55
+^ratcatch_cat_hp = 20
+^ratcatch_cat_hit = 8
+^ratcatch_rat_hit = 5
+^ratcatch_rat_hp = 30

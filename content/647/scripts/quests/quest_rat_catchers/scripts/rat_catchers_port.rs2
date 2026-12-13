@@ -1,0 +1,154 @@
+// 2011's: Smokin' Joe's weed pot: a pot, weeds, light it, use it on a rat hole (the wiki, rev 4300454).
+[opheldu,weeds]
+if (last_useitem = pot_empty) {
+    inv_del(inv, weeds, 1);
+    inv_del(inv, pot_empty, 1);
+    inv_add(inv, ratcatchers_weedpot, 1);
+    mes("You fill the pot with weeds.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[opheldu,ratcatchers_weedpot]
+if (last_useitem = tinderbox) {
+    inv_del(inv, ratcatchers_weedpot, 1);
+    inv_add(inv, ratcatchers_smokey_weedpot, 1);
+    mes("You light the weeds in the pot.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[oplocu,ratcatchers_rathole5]
+if (last_useitem ! ratcatchers_smokey_weedpot | %ratcatch_var ! ^ratcatch_smoking) {
+    mes("Nothing interesting happens.");
+    return;
+}
+inv_del(inv, ratcatchers_smokey_weedpot, 1);
+inv_add(inv, pot_empty, 1);
+// 2011's two-cat drill (wiki oldid 4300454, "Trying smoking again"). Where the cat waits, and any timing, are unsourced.
+if (%follower_uid = null | npc_finduid(%follower_uid) = false) {
+    mes("The rats quickly scamper back into their hole as soon as the smoke clears.");
+    ~chatplayer("<p,confused>This isn't working the way I thought it would.");
+    return;
+}
+if (%ratcatch_catknowsdrill = 0) {
+    if (inv_total(worn, twocats_amuletofcatspeak) = 0) {
+        mes("Your cat gives you a look of disgust. It makes as if it wants to talk to you.");
+        ~chatplayer("<p,angry>Hush! Kitty I'm adventuring.");
+        mes("The rats quickly scamper back into their hole as soon as the smoke clears.");
+        return;
+    }
+    ~chatnpc("<p,neutral>Hey <displayname>, hey talk to me.");
+    ~chatplayer("<p,confused>What's that cat? Can't you see I'm adventuring?");
+    ~chatnpc("<p,neutral>Look I can't let you keep doing this, you're doing it all wrong.");
+    ~chatplayer("<p,confused>I am? Well then smarty pants what should I be doing?");
+    ~chatnpc("<p,neutral>What we have here is a two cat job.");
+    ~chatnpc("<p,neutral>Every time you try smoke those rats out they run out of the hole, the only problem is the smoke clears fast enough for them to run back in before you can get over to them.");
+    ~chatplayer("<p,neutral>I know that.");
+    ~chatnpc("<p,neutral>Well then why don't you let me help out. Tell me when you're going to start the fire and I'll race over and get the rats, while you're smoking them out.");
+    ~chatplayer("<p,happy>Great idea puss. I'll get right to it.");
+    %ratcatch_catknowsdrill = 1;
+    mes("The rats quickly scamper back into their hole as soon as the smoke clears.");
+    return;
+}
+if (inv_total(worn, twocats_amuletofcatspeak) = 0) {
+    mes("Your cat gives you a look of disgust. It makes as if it wants to talk to you.");
+    ~chatplayer("<p,angry>Hush! Kitty I'm adventuring.");
+    mes("The rats quickly scamper back into their hole as soon as the smoke clears.");
+    return;
+}
+~chatplayer("<p,happy>Hey cat, you know the drill, get going.");
+~chatnpc("<p,angry>Exterminate! Exterminate!");
+~chatplayer("<p,confused>What?");
+~chatnpc("<p,neutral>Sorry, I got a little carried away.");
+~chatplayer("<p,happy>Hey cat, great job. What an ambush!");
+~chatnpc("<p,happy>Hu-ha!");
+~chatplayer("<p,confused>....?");
+~chatplayer("<p,neutral>You know you really scare me sometimes.");
+%ratcatch_var = ^ratcatch_smoked;
+
+[opnpc1,vc_smokin_joe]
+if (%ratcatch_var < ^ratcatch_king_dead) {
+    ~chatnpc("<p,neutral>An extra pair of eyes or set of claws can often come in handy.");
+    ~chatplayer("<p,confused>What do you mean by that?");
+    mes("Joe just shakes his head.");
+} else if (%ratcatch_var = ^ratcatch_king_dead) {
+    ~chatnpc("<p,neutral>Fill a pot with weeds, light it and use it on a rat hole.");
+    %ratcatch_var = ^ratcatch_smoking;
+} else if (%ratcatch_var = ^ratcatch_smoking) {
+    ~chatnpc("<p,neutral>Use the smoking pot on the rat hole.");
+} else if (%ratcatch_var = ^ratcatch_smoked) {
+    ~chatplayer("<p,happy>I got them.");
+    if (inv_total(worn, twocats_amuletofcatspeak) = 0) {
+        mes("Joe's ears start to wiggle a little, and wears a look of grim determination on his face.");
+        ~chatnpc("<p,neutral>Ya, and your cat tells me that you don't deserve all the credit.");
+        ~chatplayer("<p,surprised>Wow, you've got a amulet of catspeak too?");
+    } else {
+        ~chatnpc("<p,neutral>You got them? I think I may have had something to do with it.");
+        mes("Joe screws his face up tightly and his ears start to wiggle a little.");
+        ~chatnpc("<p,neutral>Did you now?");
+        ~chatplayer("<p,confused>What, what's going on? Do you have an amulet of catspeak as well?");
+        ~chatnpc("<p,neutral>No, I don't need such trinkets. See these ears? I can tune them to any language I like.");
+        ~chatplayer("<p,confused>But you were responding in cat.");
+    }
+    ~chatnpc("<p,neutral>Ya well that's not too difficult, it's just really a case of trial and error and being a good mimic. Tuning your ears is the hardest part.");
+    ~chatplayer("<p,neutral>Maybe you could show me how to do that?");
+    ~chatnpc("<p,neutral>I just don't think you've got the ears for it.");
+    ~chatnpc("<p,happy>Well good show. Good *Wheeze* Bluaaghhaha. *Wheeze* good show.");
+    %ratcatch_var = ^ratcatch_to_face;
+} else if (%ratcatch_var = ^ratcatch_to_face) {
+    ~chatnpc("<p,happy>Look for 'The Face' in Port Sarim.");
+} else {
+    ~chatnpc("<p,happy>Thanks for your help.");
+}
+
+[opnpc1,vc_face]
+if (%ratcatch_var = ^ratcatch_to_face) {
+    ~chatnpc("<p,neutral>Felkrash wants to speak to you.");
+    %ratcatch_var = ^ratcatch_felkrash;
+} else if (%ratcatch_var = ^ratcatch_felkrash_task | %ratcatch_var = ^ratcatch_story) {
+    ~chatnpc("<p,neutral>Belle was a snake charmer's friend. The snake charmer in Pollnivneach can help.");
+    %ratcatch_var = ^ratcatch_story;
+} else {
+    ~chatnpc("<p,neutral>Hello there.");
+}
+
+[opnpc1,vc_felkrash_the_bard]
+if (%ratcatch_var = ^ratcatch_felkrash) {
+    ~chatnpc("<p,neutral>I need the port rid of every rat with one action.");
+    %ratcatch_var = ^ratcatch_felkrash_task;
+} else if (%ratcatch_var = ^ratcatch_played) {
+    ~chatnpc("<p,happy>I can only train overgrown cats into wilycats.");
+    queue(rat_catchers_complete, 0, 0);
+    %ratcatch_var = ^ratcatch_complete;
+    ~send_quest_progress(^questlist_rat_catchers, %ratcatch_var, ^rat_catchers_complete);
+} else {
+    ~chatnpc("<p,neutral>Hello.");
+}
+
+// 2011's: haggled music scroll price: coins in the pouch + 1; 100 after walking away; 50 with a ring of charos (a).
+[opnpc1,ali_the_snake_charmer]
+if (%ratcatch_var ! ^ratcatch_story) {
+    ~chatnpc("<p,neutral>The snake charmer plays on.");
+    return;
+}
+def_int $price = calc(inv_total(inv, coins) + 1);
+if (inv_total(worn, ring_of_charos) > 0) {
+    $price = ^ratcatch_charos_price;
+} else if (~p_choice2(append(append("Pay ", tostring($price)), " coins."), 1, "Walk away slowly.", 2) = 2) {
+    $price = ^ratcatch_haggle_price;
+}
+if (inv_total(inv, coins) < $price) {
+    ~chatnpc("<p,neutral>You do not have enough coins.");
+    return;
+}
+inv_del(inv, coins, $price);
+inv_add(inv, ratcatchers_music, 1);
+if (inv_total(inv, snake_flute) = 0) {
+    inv_add(inv, snake_flute, 1);
+}
+%ratcatch_var = ^ratcatch_scroll;
+
+// The flute composer (interfaces 282/283) is not built: only 7 of the 8 notes are decoded, see the PR's For Tyler list.
+[opheld1,snake_flute]
+mes("Nothing interesting happens.");

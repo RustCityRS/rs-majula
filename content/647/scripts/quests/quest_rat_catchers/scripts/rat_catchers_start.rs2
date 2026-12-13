@@ -1,0 +1,66 @@
+// 2011's: Gertrude's menu (felinemedal branch aside) offers "Talk about the 'Ratcatchers' quest."
+[label,rat_catchers_gertrude]
+if (%ratcatch_var = ^ratcatch_not_started) {
+    ~chatplayer("<p,happy>I want to talk about the 'Ratcatchers' quest.");
+    ~chatnpc("<p,neutral>The sisters Phingspet and Grimesquit in the sewers have work for a cat and its owner.");
+    def_int $c = ~p_choice2("Accept Quest", 1, "Not Right Now", 2);
+    if ($c = 1) {
+        %ratcatch_var = ^ratcatch_started;
+        ~send_quest_progress(^questlist_rat_catchers, %ratcatch_var, ^rat_catchers_complete);
+        ~chatnpc("<p,happy>Good, find Phingspet and Grimesquit in the sewers.");
+    }
+} else if (%ratcatch_var < ^ratcatch_complete) {
+    ~chatnpc("<p,neutral>Have you finished the Ratcatchers' work yet?");
+} else {
+    ~chatnpc("<p,happy>Thank you for ridding the Port of its rats.");
+}
+
+[opnpc1,vc_grimesquit]
+@rat_catchers_sisters;
+[opnpc1,vc_phingspet]
+@rat_catchers_sisters;
+
+[label,rat_catchers_sisters]
+if (%ratcatch_var < ^ratcatch_started) {
+    ~chatnpc("<p,neutral>Dey ain't got work for you.");
+    return;
+}
+if (%ratcatch_var = ^ratcatch_started) {
+    ~chatnpc("<p,neutral>Catch 8 rats with your fuzzy.");
+    %ratcatch_var = ^ratcatch_task8;
+    return;
+}
+if (%ratcatch_var = ^ratcatch_task8) {
+    if (%ratcatch_ometer = 0) {
+        ~chatnpc("<p,neutral>No dey asn't caught any.");
+    } else if (%ratcatch_ometer < ^ratcatch_sewer_rats) {
+        ~chatnpc("<p,neutral>No deys only gots <tostring(%ratcatch_ometer)> of 'em.");
+    } else {
+        inv_add(inv, vc_rat_pole, 1);
+        %ratcatch_var = ^ratcatch_pole;
+        %ratcatch_ometer = 0;
+        ~mesbox("The sisters give you a rat pole. Jimmy Dazzler in Ardougne knows of the rat pits.");
+    }
+    return;
+}
+~chatnpc("<p,neutral>Go see Jimmy Dazzler.");
+
+[opnpc1,vc_jimmy_dazzler]
+if (%ratcatch_var < ^ratcatch_pole) {
+    ~chatnpc("<p,neutral>Come back when you have a rat pole.");
+} else if (%ratcatch_var = ^ratcatch_pole) {
+    ~chatnpc("<p,neutral>Take these directions. The spell wipes your memory and teleports you when you are spotted.");
+    inv_add(inv, ratcatchers_party_directions, 1);
+    %ratcatch_var = ^ratcatch_directions;
+} else if (%ratcatch_var = ^ratcatch_directions) {
+    ~chatnpc("<p,neutral>Read the directions to follow them to the house.");
+    if (inv_total(inv, ratcatchers_party_directions) = 0) {
+        inv_add(inv, ratcatchers_party_directions, 1);
+    }
+} else if (%ratcatch_var = ^ratcatch_manor_clear) {
+    ~chatnpc("<p,happy>Well done. Hooknosed Jack in Varrock wants your help now.");
+    inv_add(inv, ratpits_manual, 1);
+    %ratcatch_var = ^ratcatch_to_jack;
+} else {
+    ~chatnpc("<p,neutral>Hooknosed Jack in Varrock is waiting for you.");
+}

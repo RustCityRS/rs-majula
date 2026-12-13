@@ -1,0 +1,132 @@
+// 2011's: rat poison is made from kwuarm, red spiders' eggs and an empty vial (the wiki, rev 4300454).
+[opheldu,kwuarm]
+@rat_catchers_make_poison;
+[opheldu,red_spiders_eggs]
+@rat_catchers_make_poison;
+[opheldu,vial_empty]
+@rat_catchers_make_poison;
+
+[label,rat_catchers_make_poison]
+if (inv_total(inv, kwuarm) = 0 | inv_total(inv, red_spiders_eggs) = 0 | inv_total(inv, vial_empty) = 0) {
+    mes("Nothing interesting happens.");
+    return;
+}
+inv_del(inv, kwuarm, 1);
+inv_del(inv, red_spiders_eggs, 1);
+inv_del(inv, vial_empty, 1);
+inv_add(inv, rat_poison, 1);
+mes("You mix the ingredients into a rat poison.");
+
+[opheldu,rat_poison]
+if (last_useitem = cheese) {
+    inv_del(inv, cheese, 1);
+    inv_add(inv, ratcatchers_poisonedcheese, 1);
+    mes("You pour a tiny drop of rat poison on the cheese.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[oplocu,ratcatchers_rathole1]
+@rat_catchers_poison_hole(1);
+[oplocu,ratcatchers_rathole2]
+@rat_catchers_poison_hole(2);
+[oplocu,ratcatchers_rathole3]
+@rat_catchers_poison_hole(4);
+[oplocu,ratcatchers_rathole4]
+@rat_catchers_poison_hole(8);
+
+// ratcatch_ratholes is the 4-bit group of ratcatch_rathole_1 to 4: one bit per poisoned hole.
+[label,rat_catchers_poison_hole](int $bit)
+if (%ratcatch_var < ^ratcatch_poison_job | last_useitem ! ratcatchers_poisonedcheese) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (and(%ratcatch_ratholes, $bit) > 0) {
+    mes("You have already poisoned this hole.");
+    return;
+}
+inv_del(inv, ratcatchers_poisonedcheese, 1);
+mes("You place the poisoned cheese near the rat hole.");
+p_delay(2);
+mes("You hear the scuttling of little animal feet, followed quickly by the sounds of something devouring the cheese.");
+%ratcatch_ratholes = calc(%ratcatch_ratholes + $bit);
+if (%ratcatch_ratholes = 15 & %ratcatch_var = ^ratcatch_poison_job) {
+    %ratcatch_var = ^ratcatch_holes_done;
+}
+
+[opnpc1,vc_hooknosed_jack]
+if (%ratcatch_var < ^ratcatch_to_jack) {
+    ~chatnpc("<p,neutral>I have no work for you yet.");
+} else if (%ratcatch_var = ^ratcatch_to_jack) {
+    ~chatnpc("<p,neutral>Make rat poison from kwuarm, red spiders' eggs and an empty vial, pour it on cheese and put the cheese by each rat hole.");
+    inv_add(inv, ratpits_manual, 1);
+    %ratcatch_var = ^ratcatch_poison_job;
+} else if (%ratcatch_var = ^ratcatch_poison_job) {
+    ~chatnpc("<p,neutral>Four holes upstairs in the warehouse need poisoned cheese.");
+} else if (%ratcatch_var = ^ratcatch_holes_done) {
+    ~chatnpc("<p,worried>Pox is sick!");
+    %ratcatch_var = ^ratcatch_pox_sick;
+} else if (%ratcatch_var = ^ratcatch_pox_sick) {
+    ~chatnpc("<p,neutral>The Apothecary can make an antipoison for your cat.");
+} else if (%ratcatch_var = ^ratcatch_king_rat) {
+    ~chatnpc("<p,neutral>One rat survived, the king rat. Your cat can reach it through the broken wall upstairs.");
+} else if (%ratcatch_var = ^ratcatch_king_dead) {
+    ~chatnpc("<p,happy>The king rat is dead! Smokin' Joe in Keldagrim needs you now.");
+} else {
+    ~chatnpc("<p,happy>Thanks for your help.");
+}
+
+[opnpc1,apothecary]
+if (%ratcatch_var = ^ratcatch_pox_sick) {
+    ~chatnpc("<p,neutral>For a cat antipoison I need a bucket of milk, unicorn horn dust and marrentill.");
+    if (inv_total(inv, bucket_milk) > 0 & inv_total(inv, unicorn_horn_dust) > 0 & inv_total(inv, marentill) > 0) {
+        inv_del(inv, bucket_milk, 1);
+        inv_del(inv, unicorn_horn_dust, 1);
+        inv_del(inv, marentill, 1);
+        inv_add(inv, ratcatchers_cat_antipoison, 1);
+        %ratcatch_var = ^ratcatch_king_rat;
+        ~mesbox("The Apothecary makes a cat antipoison.");
+    }
+} else {
+    // No source found: the Apothecary's ordinary talk is not part of this quest.
+    ~chatnpc("<p,neutral>I mix potions.");
+}
+
+// 2011's: going after the king rat (wiki oldid 4300454, "Going after the king rat"). Spawn tile, hit values, the cat's
+// strength and feeding the cat food (unbuilt) are unsourced: see the PR's For Tyler list.
+[proc,ratcatch_king_rat_start]()(boolean)
+if (%ratcatch_var ! ^ratcatch_king_rat | inv_total(inv, ratcatchers_cat_antipoison) = 0) {
+    return(false);
+}
+~mesbox("The rat inside the room looks very vicious. It could definitely hold its own against any cat.");
+if (~p_choice2("Yes", 1, "No", 2) = 2) {
+    mes("You change your mind, deciding not to risk your cat's life.");
+    return(true);
+}
+mes("Your cat squeezes through the broken wall.");
+mes("Perhaps you could also supply your cat with food through this opening.");
+if (~p_choice2("Be careful in there, cat!", 1, "Go get that nasty rat!", 2) = 1) {
+    ~chatplayer("<p,neutral>Be careful in there, cat!");
+}
+npc_say("Hisss!");
+.npc_add(^ratcatch_king_rat_tile, vc_kingrat, 300);
+.npc_say("Pfssst!");
+~chatplayer("<p,neutral>Go get him kitty.");
+def_int $cat = ^ratcatch_cat_hp;
+def_int $rat = ^ratcatch_rat_hp;
+while ($rat > 0 & $cat > 0) {
+    p_delay(2);
+    $rat = calc($rat - random(^ratcatch_cat_hit));
+    $cat = calc($cat - random(^ratcatch_rat_hit));
+}
+.npc_del;
+if ($rat > 0) {
+    mes("Your cat comes back out, beaten.");
+    return(true);
+}
+mes("The rat is dead!");
+~chatplayer("<p,happy>Come here kitty.");
+npc_say("Miaow!");
+inv_del(inv, ratcatchers_cat_antipoison, 1);
+%ratcatch_var = ^ratcatch_king_dead;
+return(true);
