@@ -169,18 +169,18 @@ if (coordz(coord) >= 6400 | coordy(coord) ! 0) {
     return;
 }
 if (distance(coord, ^lumbridge_spawn) > ^dttd_tour_radius) {
-    queue(dttd_tour_far, 0);
+    queue(dttd_tour_far, 0, 0);
     return;
 }
 if (%dttd_tour_sun = 0 & inzone(^dttd_castle_sw, ^dttd_castle_ne, coord) = false) {
-    queue(dttd_tour_sun, 0);
+    queue(dttd_tour_sun, 0, 0);
     return;
 }
 if (%dttd_tour_goblins = 0) {
     npc_findallany(coord, ^dttd_goblin_range, ^vis_off);
     while (npc_findnext = true) {
         if (npc_type = goblin_12353 | npc_type = goblin_12354 | npc_type = goblin_12355 | npc_type = goblin_12356 | npc_type = goblin_12357 | npc_type = goblin_12358) {
-            queue(dttd_tour_goblin, 0);
+            queue(dttd_tour_goblin, 0, 0);
             return;
         }
     }

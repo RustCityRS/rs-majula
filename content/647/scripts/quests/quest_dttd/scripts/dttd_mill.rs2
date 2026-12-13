@@ -253,7 +253,7 @@ npc_findallany(coord, 15, ^vis_off);
 while (npc_findnext = true) {
     if (npc_type = dttd_sigmund_melee | npc_type = dttd_sigmund_ranged | npc_type = dttd_sigmund_magic) {
         if (npc_stat(hitpoints) <= 10) {
-            queue(dttd_sigmund_flees, 0);
+            queue(dttd_sigmund_flees, 0, 0);
             return;
         }
     }
@@ -315,7 +315,7 @@ mes("~ <displayname> and Zanik return victorious to the Dorgeshuun mine ~");
 ~dttd_zanik("<p,happy>Come find me in the city if you ever want to chat, <displayname>. I'm going to go and think about what Juna said about my destiny. I don't know what it will involve, but I have a feeling we will adventure together again!");
 if_openoverlay(fade_from_black);
 ~dttd_remove_zanik;
-queue(dttd_complete, 0);
+queue(dttd_complete, 0, 0);
 
 [queue,dttd_complete]
 ~dttd_set_progress(^dttd_complete);
