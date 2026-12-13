@@ -18,7 +18,6 @@ use rs_ver::TypeId;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
-const BACKPACK: i32 = 149 << 16;
 
 const STARTED: i32 = 10;
 const ARRAV_MET: i32 = 20;
@@ -290,76 +289,6 @@ fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> C
     t
 }
 
-fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
-    let o = id(engine, "obj", name);
-    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
-    let player = engine.harness_player(client.pid).unwrap();
-    let inv = player.invs.get(&inv).unwrap();
-    (0..28)
-        .find(|&s| inv.has_at(s, o))
-        .unwrap_or_else(|| panic!("{name} is held")) as i32
-}
-
-/// What the chat is told over `ticks` (an op that opens no box).
-fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
-    let mut t = Conversation::default();
-    for _ in 0..ticks {
-        engine.cycle();
-        let packets = client.packets();
-        t.texts
-            .extend(settexts(&packets).into_iter().map(|(_, text)| text));
-        t.messages.extend(
-            HarnessClient::game_messages(&packets)
-                .into_iter()
-                .map(|(_, m)| m),
-        );
-    }
-    t
-}
-
-/// `OPLOC1` on a loc, and what the chat is told over `ticks`.
-fn search(
-    engine: &mut Engine,
-    client: &mut HarnessClient,
-    loc: &str,
-    (x, z): (u16, u16),
-    ticks: usize,
-) -> Conversation {
-    let loc = id(engine, "loc", loc);
-    let mut p = ClientPacket::new();
-    p.p2_alt1(z as i32)
-        .p2_alt1(loc.int())
-        .p1(0)
-        .p2_alt2(x as i32);
-    client.send(ClientProt::OpLoc1, &p.finish());
-    watch(engine, client, ticks)
-}
-
-/// Uses the backpack's `obj` on a loc (`OPLOCT`: `p2_alt2(obj) p2_alt2(slot) p2(z)
-/// p4_alt2(component) p2_alt2(x) p1_alt1(ctrl) p2_alt1(loc)`), and what the chat is told over
-/// `ticks`.
-fn use_on(
-    engine: &mut Engine,
-    client: &mut HarnessClient,
-    obj: &str,
-    loc: &str,
-    (x, z): (u16, u16),
-    ticks: usize,
-) -> Conversation {
-    let slot = slot_of(engine, client, obj);
-    let (obj, loc) = (id(engine, "obj", obj), id(engine, "loc", loc));
-    let mut p = ClientPacket::new();
-    p.p2_alt2(obj.int())
-        .p2_alt2(slot)
-        .p2(z as i32)
-        .p4_alt2(BACKPACK)
-        .p2_alt2(x as i32)
-        .p1_alt1(0)
-        .p2_alt1(loc.int());
-    client.send(ClientProt::OpLocT, &p.finish());
-    watch(engine, client, ticks)
-}
-
 /// Level 99 in every skill (its xp, in tenths): no level-up box follows a reward.
 fn seasoned(engine: &mut Engine, client: &HarnessClient) {
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -390,26 +319,6 @@ fn about((x, z): (u16, u16), level: u8) -> Vec<(u16, u16)> {
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
         .filter(|&(ax, az)| walkable(ax, level, az))
         .collect()
-}
-
-/// The backpack's `obj` on a loc from each tile about it in turn, until it is reached.
-fn use_from(
-    engine: &mut Engine,
-    client: &mut HarnessClient,
-    obj: &str,
-    loc: &str,
-    tile: (u16, u16),
-    level: u8,
-) -> Conversation {
-    for at in about(tile, level) {
-        tele(engine, client, at, level);
-        use_on(engine, client, obj, loc, tile, 0);
-        let t = shown(engine, client, &[]);
-        if !t.messages.iter().any(|m| m == "I can't reach that!") {
-            return t;
-        }
-    }
-    panic!("{loc} at {tile:?} on level {level} was never reached with {obj}");
 }
 
 /// With Death Plateau and Troll Stronghold done and 31 Herblore, Sanfew asks for goutweed.
