@@ -1,0 +1,29 @@
+[opheld1,dwarf_rock_book]
+mes("You read the book and study the schematic inside.");
+inv_del(inv, dwarf_rock_book, 1);
+inv_add(inv, dwarf_rock_base_schematic, 1);
+
+[proc,dwarfrock_give_missing_page]
+if (inv_total(inv, dwarf_rock_page1) = 0) {
+    inv_add(inv, dwarf_rock_page1, 1);
+} else if (inv_total(inv, dwarf_rock_page2) = 0) {
+    inv_add(inv, dwarf_rock_page2, 1);
+} else if (inv_total(inv, dwarf_rock_page3) = 0) {
+    inv_add(inv, dwarf_rock_page3, 1);
+} else {
+    return;
+}
+mes("You find a page from a book.");
+
+[oploc1,dwarfrock_book_cart]
+if (%dwarfrock_quest ! 20) {
+    mes("You search the cart but find nothing of interest.");
+    return;
+}
+~dwarfrock_give_missing_page;
+
+[ai_queue3,scorpion]
+gosub(npc_default_death);
+if (npc_findhero = ^true & %dwarfrock_quest = 20) {
+    ~dwarfrock_give_missing_page;
+}

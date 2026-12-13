@@ -1,0 +1,24 @@
+// Between a Rock... journal. Wording is content's own, from the quest page (wiki revid 521543, 2011-05-19).
+[label,questlist_betweenarock]
+def_string $text;
+def_int $stage = %dwarfrock_quest;
+
+if ($stage = 0) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Dondakan@dbl@ in the|@dbl@Dwarven Mine.||@dbl@I need level 50 Smithing, 40 Defence and 40 Mining, and|@dbl@must be able to defeat a level 80ish enemy.";
+} else if ($stage = 10) {
+    $text = "@str@I have spoken to Dondakan.||@dbl@I should find @dre@Rolad@dbl@ and ask him about the schematics.";
+} else if ($stage = 20) {
+    $text = "@str@I have spoken to Dondakan and Rolad.||@dbl@I need to find three missing pages of a book for @dre@Rolad@dbl@.";
+} else if ($stage = 30) {
+    $text = "@str@I found the missing pages and Rolad bound the book.||@dbl@I should show the book to @dre@Dondakan@dbl@.";
+} else if ($stage = 40) {
+    $text = "@str@I have studied the book with Dondakan.||@dbl@I need a gold cannonball to impress @dre@Dondakan@dbl@.";
+} else if ($stage = 50) {
+    $text = "@str@I fired a gold cannonball into the rock.||@dbl@I should speak to @dre@Dondakan@dbl@ about the schematics.";
+} else if ($stage < 110) {
+    $text = "@str@I have collected the schematics.||@dbl@I need to assemble them, forge a golden helmet and fire|@dbl@the cannon at the rock.";
+} else {
+    $text = "@str@I defeated the avatar inside the rock.||@red@QUEST COMPLETE!";
+}
+
+~quest_journal("Between a Rock...", $text);
