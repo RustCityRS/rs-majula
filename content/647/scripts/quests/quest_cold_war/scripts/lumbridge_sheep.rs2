@@ -1,0 +1,122 @@
+// The two penguins disguised as a sheep in Fred the Farmer's field (C: npc 3579, the cache's
+// 'The Thing', op3 Talk-to) and Fred's own talk. Lines: W = wiki oldid 6552410 (13 Nov 2012),
+// "First Impressions", "Triple Agent", "Farmer Fred", "Reporting Back". The 'secret handshake' is
+// the same three-emote greeting as at the Zoo (C: peng_emote_*).
+// No source found: what the sheep say outside these stages.
+
+[opnpc3,sheep_shearer_the_thing]
+if (~cold_war_in_progress = false | %peng_quest < ^cold_war_phrase) {
+    // Outside the quest the talk option is the sheep's own (Sheep Shearer's The Thing); 289 and the
+    // cache have no line for it here.
+    ~chatnpc("<p,neutral>Baa.");
+    return;
+}
+if (~cold_war_suited = false) {
+    ~chatplayer("<p,neutral>I should probably do the secret handshake before I try talking to these penguins.");
+    return;
+}
+if (~cold_war_greeted = false) {
+    ~chatplayer("<p,neutral>I should probably do the secret handshake before I try talking to these penguins.");
+    return;
+}
+%peng_emote_chat = 0;
+switch_int (%peng_quest) {
+    case ^cold_war_phrase : @cold_war_sheep_refuse;
+    case ^cold_war_fred : @cold_war_sheep_fred;
+    case ^cold_war_password : @cold_war_sheep_report;
+    case default : ~chatnpc("<p,neutral>Move along, comrade.");
+}
+
+[label,cold_war_sheep_refuse]
+~chatnpc("<p,neutral>What do you think you are doing? You're going to blow our cover. Get away.");
+~chatplayer("<p,neutral>But I gave the correct greeting. You have to talk to me.");
+~chatnpc("<p,neutral>Every two-bit soldier knows that salute. We won't give you the time of day without the secret phrase. Now GO AWAY.");
+~chatplayer("<p,neutral>But the penguins at the Zoo sent me. They spoke to me without some phrase.");
+~chatnpc("<p,neutral>They are lazy, good for nothing, codfish addicts. GO AWAY.");
+
+// 2011's: W "Triple Agent": the phrase, then the task.
+[label,cold_war_sheep_fred]
+~chatplayer("<p,neutral>Do not trust the walrus.");
+~chatnpc("<p,neutral>Fine. What do you want?");
+~chatplayer("<p,neutral>The penguin at the Zoo told me to see if you had any news.");
+~chatnpc("<p,neutral>We can't get any news in this field! All these humans keep trying to shear us! We think the Farmer may be an agent for the other side, trying to have us assassinated by all these foolish humans. If you investigate him for us, we can finish our mission report and you can go on your way.");
+~chatplayer("<p,neutral>You want me to disguise myself as a human and talk to the Farmer? Seems like a tough request. I'll only do it if you tell me how to get to the outpost.");
+~chatnpc("<p,neutral>What do you mean 'How to get to the outpost'? Any intelligent penguin knows that.");
+~chatplayer("<p,neutral>Are you calling me dumb? Fine. You can talk to the Farmer yourself, and compromise your mission.");
+~chatnpc("<p,neutral>No, no, we'll tell you. You just deal with the Farmer.");
+~cold_war_set_progress(^cold_war_password);
+
+// 2011's: W "Reporting Back".
+[label,cold_war_sheep_report]
+if (%peng_farmer = 0) {
+    // No source found: what the sheep say before the Farmer is seen.
+    ~chatnpc("<p,neutral>Have you investigated the Farmer yet?");
+    return;
+}
+~chatnpc("<p,neutral>Is the Farmer an agent for the other side?");
+def_int $option = ~p_choice2("The Farmer is definitely an enemy. High ranking too. I think. He might even be the King of Lumbridge in disguise!", 1, "The Farmer is harmless. The sheep, however... now they seem pretty crafty.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>The Farmer is definitely an enemy. High ranking too. I think. He might even be the King of Lumbridge in disguise!");
+    ~chatnpc("<p,neutral>King? I thought there was a duke, not a king.");
+    ~chatplayer("<p,neutral>Well, that's why he's in disguise. Duh.");
+    ~chatnpc("<p,neutral>This is an amazing revelation. We must include it in our report. Thank you, we'll mention your bravery.");
+    %peng_dwarf_fly = 1;
+} else {
+    ~chatplayer("<p,neutral>The Farmer is harmless. The sheep, however... now they seem pretty crafty.");
+    ~chatnpc("<p,neutral>The sheep? But... They just wander around in the field all day. Trust us, we know.");
+    ~chatplayer("<p,neutral>Exactly! So you don't suspect them! That's why they are so cunning. Watch your back.");
+    ~chatnpc("<p,neutral>You have a good point. Yes, we must warn Pescaling Pax of this new threat. We'll put it in the report and you can give it to them.");
+    %peng_dwarf_fly = 0;
+}
+~chatnpc("<p,neutral>Well, off you go now!");
+~chatplayer("<p,neutral>Hey, wait, you said you'd tell me where the outpost is!");
+~chatnpc("<p,neutral>You are one clueless penguin. The outpost is the iceberg to the North. The entrance is concealed by what looks like an avalanche. When you try and go through a guard will stop you and ask for the password. The password is cabbage. Don't forget it.");
+if (inv_total(inv, peng_report_2) = 0) {
+    inv_add(inv, peng_report_2, 1);
+}
+%peng_farmer = 0;
+~cold_war_set_progress(^cold_war_to_iceberg);
+
+// 2011's: W "Farmer Fred": the talk, at the stage where the sheep want him investigated, for the
+// player in the suit. Fred's own Sheep Shearer talk is in area_lumbridge/fred_the_farmer.rs2.
+[label,cold_war_fred]
+~chatnpc("<p,angry>What are you doing on my land?");
+def_int $option = ~p_choice4("I'm looking for something to kill.", 1, "I'm lost.", 2, "Fred! Fred! I've seen 'The Thing'!", 3, "I need to talk to you about penguins.", 4);
+if ($option = 1) {
+    // No source found: what Fred says to the first two; his Sheep Shearer replies (fred_the_farmer.rs2).
+    @fred_something_to_kill;
+}
+if ($option = 2) {
+    @fred_im_lost;
+}
+if ($option = 3) {
+    // No source found: Fred's answer to this option (the transcript lists it only).
+    ~chatplayer("<p,neutral>Fred! Fred! I've seen 'The Thing'!");
+    ~chatnpc("<p,neutral>About what now? What do penguins have to do with anything?");
+}
+if ($option = 4) {
+    ~chatplayer("<p,neutral>I need to talk to you about penguins.");
+    ~chatnpc("<p,neutral>About what now? What do penguins have to do with anything?");
+}
+def_int $how = ~p_choice2("Hey Fred! You've been messing with the wrong people. You better leave the penguins alone... OR ELSE!", 1, "You know that 'Thing' out in your field? It's two penguins in disguise.", 2);
+if ($how = 2) {
+    ~chatplayer("<p,neutral>You know that 'Thing' out in your field? It's two penguins in disguise.");
+    ~chatnpc("<p,neutral>Like I haven't heard that before.");
+    ~chatplayer("<p,neutral>No, really, it is! They're trying to observe humans to learn our weaknesses.");
+    ~chatnpc("<p,neutral>Then why are they disguised as sheep?");
+    ~chatplayer("<p,neutral>They probably thought they'd blend in better. Anyway, I came to warn you to not annoy them too much. They're funny little guys but they seem to have a grudge against you.");
+    ~chatnpc("<p,neutral>You talk to these penguins?");
+    ~chatplayer("<p,neutral>Yes, I have a penguin suit and I know the secret greeting. I'm infiltrating them because this crazy guy Larry is convinced they are trying to take over the world or something.");
+    ~chatnpc("<p,neutral>Look, when these voices in your head start talking to you again, you might want to ignore them.");
+    ~chatplayer("<p,neutral>HEY! I'm not crazy! Larry's a little left of centre, but I'm just helping him out. The penguins really can talk.");
+    ~chatnpc("<p,neutral>Right, right. I believe you, sure. Maybe on your way out you could ask the sheep to herd themselves for me.");
+    ~chatplayer("<p,neutral>Fine. Don't believe me. Larry and I will prove you wrong. Just don't go near the penguins, Fred, not if you value your life.");
+    %peng_farmer = 1;
+    return;
+}
+~chatplayer("<p,neutral>Hey Fred! You've been messing with the wrong people. You better leave the penguins alone... OR ELSE!");
+~chatnpc("<p,neutral>What are you shouting about? Don't you come into my house shouting at me.");
+~chatplayer("<p,neutral>I mean it Fred, I don't know whose side you're working for, but assassinating the penguin operatives is going to get you in trouble. To think you'd even stoop to sending others to try and 'shear' them. Be careful, or you might find you've been shorn.");
+~chatnpc("<p,neutral>Is this some kind of joke? I'm a SHEEP farmer. That means I need to shear sheep. What are these penguins you keep talking about?");
+~chatplayer("<p,neutral>Don't play neutral with me, Fred. I see right through you. You're probably working for the squirrels, aren't you? I'll be watching Fred. I'm always watching.");
+%peng_farmer = 1;

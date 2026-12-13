@@ -328,6 +328,9 @@ if (%ken_main = ^ken_complete) {
 if (%wanted_main = ^wanted_complete) {
     $questpoints = add($questpoints, ^wanted_questpoints);
 }
+if (%peng_quest = ^cold_war_complete) {
+    $questpoints = add($questpoints, ^cold_war_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

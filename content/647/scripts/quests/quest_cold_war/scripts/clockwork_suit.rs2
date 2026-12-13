@@ -1,0 +1,59 @@
+// The clockwork penguin suit. W = wiki oldid 6552410 (13 Nov 2012); S = spec: a normal plank, a
+// silk and a steel bar or a clockwork mechanism, made on a Crafting table 3 in a player owned house.
+// C: objs peng_book (iop1 Read), peng_suit_unwound (iop1 Wind), peng_suit_wound (iop4 Release),
+// interface peng_clockwork_book_interface (503).
+// No source found: the Crafting table 3 loc (the cache has the item poh_crafting_table_3 but no
+// loc), so the suit is made by using a silk on a plank here (For Tyler); the Crafting xp, if
+// any; the messages of Wind and Release.
+
+[opheld1,peng_book]
+if_openmain(peng_clockwork_book_interface);
+
+[opheld5,peng_book]
+inv_del(inv, peng_book, 1);
+mes("You destroy the book.");
+
+[label,cold_war_make_suit]
+if (%peng_quest < ^cold_war_craft_suit) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (stat(crafting) < ^cold_war_req_crafting) {
+    mes("You need level 30 Crafting to make the suit.");
+    return;
+}
+if (inv_total(inv, woodplank) = 0 | inv_total(inv, silk) = 0 | (inv_total(inv, steel_bar) = 0 & inv_total(inv, poh_clockwork_mechanism) = 0)) {
+    mes("You need a plank, a silk and a steel bar or clockwork mechanism to make the suit.");
+    return;
+}
+inv_del(inv, woodplank, 1);
+inv_del(inv, silk, 1);
+if (inv_total(inv, poh_clockwork_mechanism) > 0) {
+    inv_del(inv, poh_clockwork_mechanism, 1);
+} else {
+    inv_del(inv, steel_bar, 1);
+}
+inv_add(inv, peng_suit_unwound, 1);
+mes("You make a clockwork penguin suit.");
+
+[opheldu,silk]
+if (last_useitem = woodplank) {
+    @cold_war_make_suit;
+}
+~displaymessage(^dm_default);
+
+[opheldu,woodplank]
+if (last_useitem = silk) {
+    @cold_war_make_suit;
+}
+~displaymessage(^dm_default);
+
+[opheld1,peng_suit_unwound]
+inv_del(inv, peng_suit_unwound, 1);
+inv_add(inv, peng_suit_wound, 1);
+mes("You wind up the suit.");
+
+[opheld4,peng_suit_wound]
+inv_del(inv, peng_suit_wound, 1);
+inv_add(inv, peng_suit_unwound, 1);
+mes("You let the suit unwind.");
