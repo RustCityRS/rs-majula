@@ -90,6 +90,9 @@ def_int $questpoints = 0;
 if (%tutorial >= 1000) {
     $questpoints = add($questpoints, 1);
 }
+if (%devious_main = ^devious_complete) {
+    $questpoints = add($questpoints, ^devious_questpoints);
+}
 if (%runemysteries = ^runemysteries_complete) {
     $questpoints = add($questpoints, ^runemysteries_questpoints); 
 }
