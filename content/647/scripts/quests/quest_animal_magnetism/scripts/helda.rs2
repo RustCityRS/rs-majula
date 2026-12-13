@@ -1,0 +1,62 @@
+// Animal Magnetism: Helda the witch (npc anma_witch) and the hammer step.
+// Lines: Transcript:Animal_Magnetism (RuneScape Wiki, revision 33416290).
+[opnpc1,anma_witch_multi]
+switch_int (%anma_main) {
+    case ^anma_both_chickens : @anma_helda_bars;
+    case ^anma_selected_iron : @anma_helda_again;
+    case ^anma_magnet_made : @anma_helda_done;
+    case default : ~chatnpc("<p,happy>Hello, hello, my poppet. What brings you to my little room?");
+}
+
+[label,anma_helda_bars]
+if (inv_total(inv, iron_bar) < 5) {
+    // Not told yet if no bars were ever asked for; the first visit is the same dialogue.
+    ~chatnpc("<p,happy>Hello, hello, my poppet. What brings you to my little room?");
+    ~chatplayer("<p,quiz>Ava told me to ask you about making magnets. Something about natural fields and other stuff. Sounded like she needed a farmer, to be honest.");
+    ~chatnpc("<p,happy>Don't worry, deary, I can tell you just what to do and you won't have to worry your pretty head about the complicated bits.");
+    ~chatplayer("<p,angry>No need to patronise me quite so much, you know.");
+    ~chatnpc("<p,happy>I went to anger management classes, my lambkin; that's why I was treating you so kindly. It's either this way of talking or I'll go back to shoving children into ovens. Just bring me 5 iron bars, though, and you're well on the way to never having to talk to me again.");
+    ~chatplayer("<p,neutral>I'll be back.");
+    return;
+}
+~chatnpc("<p,happy>Great, you'll go far! I made some nice painted metal toys for you, snookums.");
+~chatplayer("<p,angry>Toys? Snookums? What are you on about, you deranged old bat?");
+~chatnpc("<p,angry>Oh, forget it, then. If you won't react to kindness, I'm back to luring infants into my oven. You'll have it on your conscience. Go to the mine just north-east of Rimmington and hit the bar with a plain old smithing hammer while facing north. Then take your new magnet to Ava. Poor girl, having to deal with whippersnappers like you.");
+inv_del(inv, iron_bar, 5);
+inv_add(inv, anma_iron_bar, 1);
+%anma_main = ^anma_selected_iron;
+
+[label,anma_helda_again]
+if (inv_total(inv, anma_iron_bar) = 0) {
+    ~chatplayer("<p,sad>I seem to have lost the selected iron.");
+    ~chatnpc("<p,angry>I can't say I didn't expect this; you'd lose your head if it weren't glued on. Lucky I made some replacements. Take this one and leave me in peace.");
+    inv_add(inv, anma_iron_bar, 1);
+    return;
+}
+~chatplayer("<p,neutral>I am back.");
+~chatnpc("<p,angry>You were sent to try my patience, weren't you? Go away and make that magnet, then hand it to Ava.");
+
+[label,anma_helda_done]
+~chatnpc("<p,happy>Hoorah for you, you have the magnet. Just hand it over to Ava. I'm working on my new recipe for spit-roast adventurer, so disturbing me isn't wise.");
+
+// The hammer on the selected iron, in the mine north-east of Rimmington. The mine's box is
+// derived from the map's ore rocks (l46_50: rocks_9708-9722, x 2968-2987, z 3233-3248); no
+// source draws it. The wiki's "while facing north" cannot be checked: no RuneScript command
+// reads the player's facing.
+[opheldu,anma_iron_bar]
+if (last_useitem ! hammer) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%anma_main ! ^anma_selected_iron) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inzone(0_46_50_24_33, 0_46_50_43_48, coord) = false) {
+    mes("You aren't in the right area for this to work.");
+    return;
+}
+inv_del(inv, anma_iron_bar, 1);
+inv_add(inv, anma_magnet, 1);
+%anma_main = ^anma_magnet_made;
+mes("You hammer the iron bar and create a magnet.");
