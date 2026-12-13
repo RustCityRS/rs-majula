@@ -1,0 +1,49 @@
+// No source gives the 2011 journal text of Icthlarin's Little Helper (the 2016 Wayback transcript has
+// none, wiki revid 537715 has none); these lines paraphrase the dialogue of each stage. For Tyler's list.
+[label,questlist_ics]
+def_string $text;
+
+switch_int(%ics_little_var) {
+    case ^ics_not_started :
+        $text = "@dbl@I can start this quest by talking to the @dre@Wanderer@dbl@ in the @dre@desert@dbl@, near @dre@Sophanem@dbl@.||";
+        $text = append($text, "@dbl@I will need a @dre@cat@dbl@, a @dre@full waterskin@dbl@ and a @dre@tinderbox@dbl@.");
+    case ^ics_started :
+        $text = "@dbl@I met a wanderer who fears cats. She will tell me the way into Sophanem if I bring her a @dre@full waterskin@dbl@ and a @dre@tinderbox@dbl@.";
+    case ^ics_sophanem :
+        $text = "@str@I brought the wanderer her supplies.|@dbl@Now I am in Sophanem, with a burial jar I cannot get rid of, and the ghost of Klenter is calling me a thief.||";
+        $text = append($text, "@dbl@I should talk to the @dre@Sphinx@dbl@, and touch the door of the @dre@pyramid@dbl@ with my @dre@cat@dbl@.");
+    case ^ics_flashback1_done :
+        $text = "@str@I remembered stealing from the pyramid.|@dbl@The Sphinx may help me if I can answer her @dre@riddle@dbl@.";
+    case ^ics_have_token :
+        $text = "@str@I answered the Sphinx's riddle.|@dbl@I should take the @dre@Sphinx's token@dbl@ to the @dre@High Priest@dbl@, south-west of town.";
+    case ^ics_priest_told :
+        $text = "@str@The High Priest told me I need a cat to open the pyramid door.|@dbl@I must @dre@return the burial jar@dbl@ to the pyramid.";
+    case ^ics_flashback2_done :
+        $text = "@str@I remember stealing the jar.|@dbl@I must @dre@put it back@dbl@ where I found it.";
+    case ^ics_jar_returned :
+        $text = "@str@I returned the burial jar.|@dbl@I should tell the @dre@High Priest@dbl@.";
+    case ^ics_ceremony_prep :
+        $text = "@str@I returned the burial jar.|@dbl@The High Priest wants me to help the @dre@Carpenter@dbl@ and the @dre@Embalmer@dbl@ with the final ceremony.||";
+        if (%ics_gotlinen = 1) { $text = append($text, "@str@I gave the Embalmer linen.|"); } else { $text = append($text, "@dbl@The Embalmer needs @dre@linen@dbl@ (Raetul sells it).|"); }
+        if (%ics_gotsalt = 1) { $text = append($text, "@str@I gave the Embalmer salt.|"); } else { $text = append($text, "@dbl@The Embalmer needs @dre@salt@dbl@ from the salt lake.|"); }
+        if (%ics_gotsap = 1) { $text = append($text, "@str@I gave the Embalmer sap.|"); } else { $text = append($text, "@dbl@The Embalmer needs a @dre@bucket of sap@dbl@.|"); }
+        if (%ics_little_carpenter_multi = 1) { $text = append($text, "@dbl@The Carpenter is making the @dre@holy symbol@dbl@."); } else { $text = append($text, "@dbl@The Carpenter needs @dre@willow logs@dbl@ for the holy symbol."); }
+    case ^ics_have_symbol :
+        $text = "@str@I helped the Carpenter and the Embalmer.|@dbl@I have the @dre@holy symbol@dbl@. The ceremony is starting in the pyramid.";
+    case ^ics_flashback3_done :
+        $text = "@str@I remembered hiding the unholy symbol.|@dbl@I must @dre@warn the priests@dbl@ about the Devourer.";
+    case ^ics_priest_fight :
+        $text = "@dbl@The Devourer has set a @dre@possessed priest@dbl@ on us. I must protect the priests.";
+    case ^ics_priest_dead :
+        $text = "@str@I defeated the possessed priest.|@dbl@I should talk to the @dre@High Priest@dbl@.";
+    case ^ics_flashback4 :
+        $text = "@str@I defeated the possessed priest.|@dbl@Memories are coming back to me.";
+    case ^ics_back_in_chamber :
+        $text = "@str@The ceremony is over.|@dbl@The High Priest has a gift for me in @dre@town@dbl@.";
+    case ^ics_complete :
+        $text = "@str@I helped the High Priest of Sophanem lay Klenter to rest,|";
+        $text = append($text, "@str@and defeated the Devourer's possessed priest.||");
+        $text = append($text, "@red@QUEST COMPLETE!");
+}
+
+~quest_journal("Icthlarin's Little Helper", $text);

@@ -301,6 +301,9 @@ if (%lumbcat_quest = ^bloodpact_complete) {
 if (%phoenix_quest_var = ^pyre_complete) {
     $questpoints = add($questpoints, ^pyre_questpoints);
 }
+if (%ics_little_var = ^ics_complete) {
+    $questpoints = add($questpoints, ^ics_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
