@@ -1,0 +1,68 @@
+// Cabin Fever's journal. The stage wording is this port's, from the runescape.wiki quest page
+// (oldid 524234 and its transcript, 10623027); no 2011 capture of the journal was found.
+[label,questlist_cabinfever]
+def_string $x;
+if (%varplayer_655 = ^cabinfever_not_started) {
+    $x = append($x, "@dbl@I can start this quest by talking to @dre@Bill Teach@dbl@ in the @dre@Green Ghost Inn@dbl@ in @dre@Port Phasmatys|");
+    $x = append($x, "@dbl@I must have completed @dre@Pirate's Treasure@dbl@ and @dre@A Rum Deal|");
+    $x = append($x, "@dbl@I must have @dre@42 Agility@dbl@, @dre@45 Crafting@dbl@, @dre@50 Smithing@dbl@ and @dre@40 Ranged");
+    ~quest_journal("Cabin Fever", $x);
+    return;
+}
+$x = append($x, "@str@I agreed to help Captain Bill Teach sail the Adventurous|");
+$x = append($x, "@str@from Port Phasmatys to Mos Le'Harmless.|");
+if (%varplayer_655 = ^cabinfever_started) {
+    $x = append($x, "|@dbl@I should board the @dre@Adventurous@dbl@ at the east dock and speak to @dre@Bill Teach");
+    ~quest_journal("Cabin Fever", $x);
+    return;
+}
+if (%varplayer_655 < ^cabinfever_enemy_cannon_down) {
+    $x = append($x, "|@dbl@An enemy ship is attacking. I must swing across and use a @dre@fuse@dbl@ and a flame to destroy their @dre@cannon");
+    ~quest_journal("Cabin Fever", $x);
+    return;
+}
+$x = append($x, "|@str@I destroyed the enemy ship's cannon.|");
+if (%varplayer_655 < ^cabinfever_holes_plugged) {
+    $x = append($x, "|@dbl@I must @dre@tack planks@dbl@ over the holes in our hull and seal them with @dre@swamp paste");
+    ~quest_journal("Cabin Fever", $x);
+    return;
+}
+$x = append($x, "|@str@I plugged the holes in the hull.|");
+if (%varplayer_655 < ^cabinfever_plundered) {
+    $x = append($x, "|@dbl@I must @dre@plunder ten loads@dbl@ from the enemy ship and store them in our hold");
+    ~quest_journal("Cabin Fever", $x);
+    return;
+}
+$x = append($x, "|@str@I plundered the enemy ship.|");
+if (%varplayer_655 < ^cabinfever_cannon_fixed) {
+    $x = append($x, "|@dbl@Our cannon is broken. I must replace its @dre@barrel");
+    ~quest_journal("Cabin Fever", $x);
+    return;
+}
+$x = append($x, "|@str@I repaired our cannon.|");
+if (%varplayer_655 < ^cabinfever_cannon_fired) {
+    $x = append($x, "|@dbl@I must load and fire the @dre@cannon@dbl@ at the enemy ship");
+    ~quest_journal("Cabin Fever", $x);
+    return;
+}
+if (%varplayer_655 < ^cabinfever_complete) {
+    $x = append($x, "|@dbl@I must hole the enemy ship @dre@three times@dbl@ with cannonballs, cleaning the cannon after every shot");
+    ~quest_journal("Cabin Fever", $x);
+    return;
+}
+$x = append($x, "|@str@I sank the enemy ship.|");
+$x = append($x, "|@red@QUEST COMPLETE!");
+$x = append($x, "|@dbl@Reward: @dre@2 Quest Points, 7,000 Agility, Crafting and Smithing xp, a book o' piracy and the right to 10,000 coins from Bill Teach");
+~quest_journal("Cabin Fever", $x);
+
+[queue,cabinfever_quest_complete]
+%varplayer_655 = ^cabinfever_complete;
+stat_advance(agility, 70000);
+stat_advance(crafting, 70000);
+stat_advance(smithing, 70000);
+if (%fever_given_book = 0) {
+    inv_add(inv, fever_piracy_book, 1);
+    %fever_given_book = 1;
+}
+session_log(^log_adventure, "Quest complete: Cabin Fever");
+~send_quest_complete2(^questlist_cabinfever, fever_piracy_book, 250, ^cabinfever_questpoints, "You have completed the<br>Cabin Fever Quest!", "7,000 xp in Agility, Crafting and Smithing.");

@@ -1,0 +1,80 @@
+// Plundering the enemy ship's hold, and storing the loads on ours.
+[oploc1,fever_crate]
+@fever_loot_crate;
+[oploc1,fever_crate_empty]
+@fever_loot_crate;
+[label,fever_loot_crate]
+if (%fever_crate = 1) {
+    mes("You find nothing of value; the crate is empty.");
+    return;
+}
+%fever_crate = 1;
+~fever_take_plunder;
+
+[oploc1,fever_chestclosed]
+@fever_loot_chest;
+[oploc1,fever_chestopen]
+@fever_loot_chest;
+[label,fever_loot_chest]
+if (%fever_chest = 1) {
+    mes("The chest is empty.");
+    return;
+}
+%fever_chest = 1;
+~fever_take_plunder;
+
+[oploc1,fever_barrel_full]
+@fever_loot_barrel;
+[oploc1,fever_barrel_empty]
+@fever_loot_barrel;
+[label,fever_loot_barrel]
+if (%fever_barrel = 1) {
+    mes("The barrel is empty.");
+    return;
+}
+%fever_barrel = 1;
+~fever_take_plunder;
+
+[proc,fever_take_plunder]
+if (inv_freespace(inv) < 1) {
+    mes("You have no room for any plunder.");
+    return;
+}
+p_delay(0);
+inv_add(inv, fever_plunder, 1);
+mes("You find some plunder.");
+// the pirates restock the hold after a while
+queue(fever_plunder_refill, 50, 0);
+
+[queue,fever_plunder_refill]
+%fever_crate = 0;
+%fever_chest = 0;
+%fever_barrel = 0;
+
+[oploc2,fever_plunder_deposit]
+def_int $have = inv_total(inv, fever_plunder);
+if ($have < 1) {
+    mes("You have no plunder to store.");
+    return;
+}
+def_int $room = sub(^fever_plunder_needed, %fever_plunder_points);
+if ($room < 1) {
+    mes("The hold is already full of plunder.");
+    return;
+}
+if ($have > $room) {
+    $have = $room;
+}
+p_delay(0);
+inv_del(inv, fever_plunder, $have);
+%fever_plunder_points = add(%fever_plunder_points, $have);
+mes("You store <tostring($have)> loads of plunder in the hold.");
+if (%fever_plunder_points >= ^fever_plunder_needed & %varplayer_655 = ^cabinfever_holes_plugged) {
+    %varplayer_655 = ^cabinfever_plundered;
+    %fever_cannon = ^fever_cannon_broken;
+    ~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
+    mes("That is all the plunder Bill wanted. A shot from the enemy ship has broken our cannon!");
+}
+
+[oploc1,fever_plunder_deposit]
+mes("The hold holds <tostring(%fever_plunder_points)> of the <tostring(^fever_plunder_needed)> loads of plunder needed.");
