@@ -1,0 +1,23 @@
+// The Chosen Commander's journal, the quest list's row 152.
+// No source found: any journal wording (the 2011 wiki quest page has none); every line is ours, the
+// shortest each stage's sourced facts give.
+[label,questlist_chosen]
+def_string $text;
+if (%chosen_quest = ^chosen_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Captain Undak @dbl@in @red@Dorgesh-Kaan@dbl@.";
+} else if (%chosen_quest = ^chosen_started) {
+    $text = "@dbl@Captain Undak thinks the sick children in the @red@nursery @dbl@may have been poisoned by the @red@H.A.M. @dbl@movement. I should go up the stairs to the @red@nursery@dbl@.";
+} else if (%chosen_quest = ^chosen_questioning_children) {
+    $text = "@dbl@I should ask the @red@sick children @dbl@what they ate yesterday, to find the two @red@poisoned foods@dbl@.";
+} else if (%chosen_quest = ^chosen_foods_known) {
+    $text = "@dbl@I know which foods are poisoned. I should ask their @red@vendors @dbl@which @red@merchants @dbl@they bought ingredients from.";
+} else if (%chosen_quest = ^chosen_markog_asked | %chosen_quest = ^chosen_turgok_asked) {
+    $text = "@dbl@One of the two @red@vendors @dbl@has named his suppliers. I should ask the other.";
+} else if (%chosen_quest = ^chosen_vendors_asked) {
+    $text = "@dbl@The merchant both vendors bought from is the @red@H.A.M. agent@dbl@. I should accuse him to @red@Captain Undak@dbl@. A wrong accusation costs @red@5,000 coins@dbl@.";
+} else if (%chosen_quest = ^chosen_walton_arrested) {
+    $text = "@dbl@I have unmasked the @red@H.A.M. agent Walton@dbl@.";
+} else if (%chosen_quest = ^chosen_complete) {
+    $text = "@str@QUEST COMPLETE!";
+}
+~quest_journal("The Chosen Commander", $text);

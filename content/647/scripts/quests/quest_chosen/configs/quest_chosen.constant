@@ -1,0 +1,22 @@
+// The Chosen Commander's stages: varpbit chosen_quest (master quest varpbit, base varp chosen_base).
+// 2011's: cache 786: quest config 114 (masterquestvarpbit=chosen_quest,10,110) starts the quest at 10
+// and completes it at 110 (^chosen_complete, general/configs/quest.constant). Torzek, the four sick
+// children and merchant 1 (Walton's H.A.M.-agent look, 0 and 10-14) show only at 10-19.
+^chosen_not_started = 0
+^chosen_started = 10
+// No source found: our own stage values from here (the transcript, oldid 7000070, 2012-12-31, gives
+// only the order of events).
+// Torzek has been spoken to; the children can be questioned.
+^chosen_questioning_children = 11
+// The two poisoned foods are worked out; the vendors are next.
+^chosen_foods_known = 12
+// Markog has named his suppliers.
+^chosen_markog_asked = 13
+// Turgok has named his.
+^chosen_turgok_asked = 14
+// Both have.
+^chosen_vendors_asked = 15
+// Walton is arrested (the fight with him and Zanik's arrival are not built).
+^chosen_walton_arrested = 20
+
+^chosen_accusation_fine = 5000

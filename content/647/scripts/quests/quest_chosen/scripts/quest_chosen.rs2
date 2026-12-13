@@ -1,0 +1,19 @@
+// The Chosen Commander (2011): part 1 only, "Undak's Request" to "Agent Unmasked". Sources:
+//   T = runescape.wiki Transcript:The Chosen Commander, oldid 7000070 (2012-12-31; the earliest revision;
+//       it is later than 2011, so it is a caveat);
+//   S = rs-majula-spec 647/quests/chosen_commander.toml;
+//   C = cache 786: quest config 114, varpbits, npcs.
+
+[proc,chosen_set_progress](int $stage)
+%chosen_quest = $stage;
+~send_quest_progress(^questlist_chosen, %chosen_quest, ^chosen_complete);
+
+[proc,chosen_in_progress]()(boolean)
+if (%chosen_quest = ^chosen_not_started | %chosen_quest = ^chosen_complete) {
+    return(false);
+}
+return(true);
+
+// The three sick children whose foods T gives (Andil, Delgon, Gerdi) are each marked once spoken to.
+[proc,chosen_children_questioned]()(boolean)
+return(%chosen_talked_to_child_sick_1 = 1 & %chosen_talked_to_child_sick_2 = 1 & %chosen_talked_to_child_sick_3 = 1);
