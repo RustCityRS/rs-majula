@@ -1,0 +1,251 @@
+//! The Chosen Commander at 2011, part 1: Undak's request to Walton's arrest (cache 786's quest
+//! config 114, `chosen_quest` 10 to 110). Lines are Transcript:The Chosen Commander, oldid 7000070
+//! (runescape.wiki, 2012-12-31); the stage values between 10 and 110 are content's own
+//! (`quests/quest_chosen`).
+
+#![cfg(all(since_647, before_742))]
+
+use std::sync::Mutex;
+
+use rs_engine::Engine;
+use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
+use rs_test::runner;
+use rs_test::talk::{Conversation, converse, talk_to};
+use rs_ver::TypeId;
+
+static TURN: Mutex<()> = Mutex::new(());
+
+const STARTED: i32 = 10;
+const QUESTIONING: i32 = 11;
+const FOODS_KNOWN: i32 = 12;
+const VENDORS_ASKED: i32 = 15;
+const ARRESTED: i32 = 20;
+
+fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
+    let id = match kind {
+        "npc" => engine.cache.npcs.get_by_debugname(name).map(|t| t.id),
+        "varp" => engine.cache.varps.get_by_debugname(name).map(|t| t.id),
+        _ => unreachable!(),
+    };
+    id.unwrap_or_else(|| panic!("no {kind} {name}"))
+}
+
+/// `chosen_quest` is bits 0-7 of varp `chosen_base`.
+fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
+    let v = id(engine, "varp", "chosen_base");
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+        & 0xFF
+}
+
+fn set_stage(engine: &mut Engine, client: &HarnessClient, stage: i32) {
+    let v = id(engine, "varp", "chosen_base");
+    let old = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int((old & !0xFF) | stage));
+}
+
+fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
+    for _ in 0..ticks {
+        engine.cycle();
+    }
+    client.packets();
+}
+
+fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
+    let _ = engine.script_errors.take();
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning(name).expect("login");
+    settle(engine, &mut client, 10);
+    set_stage(engine, &client, stage);
+    client
+}
+
+/// Talks to the first spawned npc of that name, from a walkable tile beside it.
+fn talk(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let want = id(engine, "npc", npc);
+    let (nid, x, level, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.y(), c.z())
+        })
+        .unwrap_or_else(|| panic!("{npc} is spawned"));
+    let (bx, bz) = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
+        .unwrap_or_else(|| panic!("a tile beside {npc}"));
+    engine.harness_telejump(client.pid, bx, level, bz);
+    settle(engine, client, 2);
+    talk_to(client, nid);
+    let t = converse(engine, client, choices, 400);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    t
+}
+
+fn no_script_errors(engine: &mut Engine) {
+    let errors = engine.script_errors.take();
+    assert!(errors.is_empty(), "{errors:?}");
+}
+
+#[test]
+fn undak_asks_for_help_and_the_quest_starts() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "chosen_start", 0);
+        let t = talk(
+            engine,
+            &mut client,
+            "chosen_undak_0",
+            &["Can I help", "Yes.", "That's horrible", "Let's go"],
+        );
+        assert!(
+            t.said("do you know how we Dorgeshuun raise our children?"),
+            "{:?}",
+            t.texts
+        );
+        assert!(
+            t.said("Will you accompany me to the nursery?"),
+            "{:?}",
+            t.texts
+        );
+        assert!(
+            t.said("The nursery is at the top of the nearby stairs."),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(stage(engine, &client), STARTED);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn declining_leaves_the_quest_unstarted() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "chosen_decline", 0);
+        talk(
+            engine,
+            &mut client,
+            "chosen_undak_0",
+            &["Can I help", "Yes.", "Okay. What", "Not now"],
+        );
+        assert_eq!(stage(engine, &client), 0);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn torzek_and_the_children_name_the_foods() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "chosen_children", STARTED);
+        let t = talk(
+            engine,
+            &mut client,
+            "chosen_torzek",
+            &["Have they eaten", "What did they have"],
+        );
+        assert!(
+            t.said("Each of them had two different things."),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(stage(engine, &client), QUESTIONING);
+        let a = talk(engine, &mut client, "chosen_sick_child_1", &["What food"]);
+        assert!(
+            a.said("green gloop soup and the *cough* frogspawn gumbo"),
+            "{:?}",
+            a.texts
+        );
+        let d = talk(engine, &mut client, "chosen_sick_child_2", &["What food"]);
+        assert!(
+            d.said("I had the frogburger and... oooh... the green gloop soup."),
+            "{:?}",
+            d.texts
+        );
+        let g = talk(engine, &mut client, "chosen_sick_child_3", &["What food"]);
+        assert!(
+            g.said("I had the frogburger and the frogspawn gumbo."),
+            "{:?}",
+            g.texts
+        );
+        let u = talk(
+            engine,
+            &mut client,
+            "chosen_undak_0",
+            &["I've worked out", "Green gloop"],
+        );
+        assert!(
+            u.said("Good. I hope you are right about which ones."),
+            "{:?}",
+            u.texts
+        );
+        assert_eq!(stage(engine, &client), FOODS_KNOWN);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn the_vendors_and_the_accusation() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "chosen_vendors", FOODS_KNOWN);
+        let m = talk(
+            engine,
+            &mut client,
+            "dorgesh_market_male2",
+            &["Which merchants"],
+        );
+        assert!(m.said("Yuir and Walton."), "{:?}", m.texts);
+        let t = talk(
+            engine,
+            &mut client,
+            "dorgesh_market_male1",
+            &["Which merchants"],
+        );
+        assert!(t.said("Walton and Xenia."), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), VENDORS_ASKED);
+        let w = talk(
+            engine,
+            &mut client,
+            "chosen_merchant_1",
+            &["This is the one", "Yes, I'm sure", "How could you"],
+        );
+        assert!(
+            w.said("you are under arrest for the suspected poisoning"),
+            "{:?}",
+            w.texts
+        );
+        assert!(
+            w.said("These goblins will poison our society with their godless ways!"),
+            "{:?}",
+            w.texts
+        );
+        assert_eq!(stage(engine, &client), ARRESTED);
+        no_script_errors(engine);
+    });
+}
