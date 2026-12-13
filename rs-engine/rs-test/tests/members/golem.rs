@@ -1,0 +1,125 @@
+//! The Golem at 647 (`quests/quest_golem`): the statuette puzzle in the temple basement, which
+//! opens the demon's portal once the two west statuettes face left and the two east ones right
+//! (spec 647/quests/thegolem_quest.toml; cache 786's varbits on varp golem_quest), and Elissa's
+//! answer about the letter (2013 Transcript, the wiki's revision 8971026).
+
+#![cfg(since_530)]
+
+use rs_engine::Engine;
+use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
+use rs_test::runner;
+use rs_test::talk::{converse, talk_to};
+use rs_ver::TypeId;
+use std::sync::Mutex;
+
+static TURN: Mutex<()> = Mutex::new(());
+
+fn set_bit(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let bit = engine
+        .cache
+        .varpbits
+        .get_by_debugname(name)
+        .unwrap_or_else(|| panic!("no varbit {name}"));
+    let (base, start, end) = (bit.basevar, bit.start_bit as u32, bit.end_bit as u32);
+    let p = engine.harness_player_mut(client.pid).unwrap();
+    let cur = p.vars.get(base).as_int() as u32;
+    let mask = (u32::MAX >> (31 - (end - start))) << start;
+    let next = (cur & !mask) | (((value as u32) << start) & mask);
+    p.vars.set(base, VarValue::Int(next as i32));
+}
+
+fn get_bit(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let bit = engine.cache.varpbits.get_by_debugname(name).unwrap();
+    let cur = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(bit.basevar)
+        .as_int() as u32;
+    let mask = u32::MAX >> (31 - (bit.end_bit as u32 - bit.start_bit as u32));
+    ((cur >> bit.start_bit) & mask) as i32
+}
+
+fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
+    for _ in 0..ticks {
+        engine.cycle();
+    }
+    client.packets();
+}
+
+fn login(engine: &mut Engine, name: &str) -> HarnessClient {
+    let _ = engine.script_errors.take();
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning(name).expect("login");
+    settle(engine, &mut client, 10);
+    client
+}
+
+#[test]
+fn the_last_statuette_turned_opens_the_portal() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "golem_turner");
+        set_bit(engine, &client, "golem_a", 4);
+        set_bit(engine, &client, "golem_statuettestatusa", 1);
+        set_bit(engine, &client, "golem_statuettestatusb", 1);
+        set_bit(engine, &client, "golem_statuettestatusc", 0);
+        set_bit(engine, &client, "golem_statuettestatusd", 1);
+        // Alcove d at l42_76 (37, 32); the east statuette is turned to face right.
+        let (x, z) = (42 * 64 + 37, 76 * 64 + 32);
+        engine.harness_telejump(client.pid, x - 1, 0, z);
+        settle(engine, &mut client, 3);
+        let loc = engine
+            .cache
+            .locs
+            .get_by_debugname("golem_statuette_facing_left")
+            .expect("loc")
+            .id;
+        client.op_loc(1, x, z, loc);
+        settle(engine, &mut client, 6);
+        assert_eq!(get_bit(engine, &client, "golem_statuettestatusd"), 2);
+        assert_eq!(get_bit(engine, &client, "golem_a"), 5);
+    });
+}
+
+#[test]
+fn elissa_answers_about_the_letter() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "golem_reader");
+        let want = engine
+            .cache
+            .npcs
+            .get_by_debugname("golem_elissa")
+            .expect("npc")
+            .id;
+        let (nid, level, x, z) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| {
+                (
+                    n.npc.uid.nid(),
+                    n.npc.pathing.coord.y(),
+                    n.npc.pathing.coord.x(),
+                    n.npc.pathing.coord.z(),
+                )
+            })
+            .expect("Elissa is spawned");
+        engine.harness_telejump(client.pid, x + 1, level, z);
+        settle(engine, &mut client, 3);
+        talk_to(&mut client, nid);
+        let t = converse(
+            engine,
+            &mut client,
+            &["I found a letter in the desert with your name on."],
+            300,
+        );
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        assert!(t.said("Ah, so you've found the ruins of Uzer."), "{:?}", t.texts);
+        let _: Option<TypeId> = None;
+    });
+}
