@@ -21,6 +21,12 @@ const QUESTIONING: i32 = 11;
 const FOODS_KNOWN: i32 = 12;
 const VENDORS_ASKED: i32 = 14;
 const ARRESTED: i32 = 20;
+const ZANIK_TOLD: i32 = 30;
+const ZANIK_FLED: i32 = 40;
+const SEARCHING: i32 = 41;
+const ZANIK_RETURNED: i32 = 44;
+const BANISHED: i32 = 50;
+const HAM_TASK: i32 = 60;
 
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     let id = match kind {
@@ -254,6 +260,102 @@ fn the_vendors_and_the_accusation() {
             w.texts
         );
         assert_eq!(stage(engine, &client), ARRESTED);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn zanik_returns_the_council_meets_and_she_runs() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "chosen_hero", ARRESTED);
+        let t = talk(
+            engine,
+            &mut client,
+            "chosen_zanik_20",
+            &[
+                "I was so worried",
+                "months",
+                "Yes! What happened",
+                "Let's go",
+                "What would happen",
+                "You should hand him over",
+                "She means well",
+            ],
+        );
+        assert!(t.said("I'm back! Did you miss me?"), "{:?}", t.texts);
+        assert!(
+            t.said("does not practice the death penalty"),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(stage(engine, &client), ZANIK_FLED);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn undak_sends_the_player_after_zanik() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "chosen_search", ZANIK_FLED);
+        let t = talk(
+            engine,
+            &mut client,
+            "chosen_undak_40",
+            &["Where should I look", "I'll start looking now"],
+        );
+        assert!(t.said("Zanik has got away from us"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), SEARCHING);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn zanik_in_the_cave_comes_back_and_is_banished() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "chosen_cave", SEARCHING);
+        let t = talk(
+            engine,
+            &mut client,
+            "chosen_zanik_40",
+            &[
+                "Sit down next to Zanik",
+                "Say nothing",
+                "Say nothing",
+                "Yes, and you did the right thing",
+                "What did you wish",
+                "Someday, we'll build that world",
+            ],
+        );
+        assert!(t.said("What happened,"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), ZANIK_RETURNED);
+        let b = talk(
+            engine,
+            &mut client,
+            "chosen_zanik_44",
+            &["I have nothing to say", "Goodbye, Zanik"],
+        );
+        assert!(b.said("this is goodbye"), "{:?}", b.texts);
+        assert_eq!(stage(engine, &client), BANISHED);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn undak_gives_the_ham_robes() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "chosen_robes", BANISHED);
+        let t = talk(
+            engine,
+            &mut client,
+            "chosen_undak_40",
+            &["What is this task", "I'll do it"],
+        );
+        assert!(t.said("set of H.A.M. robes"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), HAM_TASK);
         no_script_errors(engine);
     });
 }
