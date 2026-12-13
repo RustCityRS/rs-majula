@@ -235,6 +235,11 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
     let mut seen = false;
     for tick in 0..600 {
         engine.cycle();
+        assert!(
+            engine.harness_player(client.pid).is_some(),
+            "the player is gone at tick {tick} fighting {name} (seen {seen}): {:?}",
+            engine.script_errors.take()
+        );
         if tick % 20 == 0 {
             client.send(rs_protocol::network::game::client_prot::ClientProt::NoTimeout, &[]);
             let player = engine.harness_player_mut(client.pid).unwrap();
@@ -304,8 +309,16 @@ fn fight_arena_fights() {
         assert!(npc_nid(engine, "general_khazard").is_some(), "the General steps in");
 
         // The General frees the Servils (12) and is fought.
-        for _ in 0..400 {
+        for tick in 0..400 {
             engine.cycle();
+            assert!(
+                engine.harness_player(client.pid).is_some(),
+                "the player is gone at wait tick {tick}: {:?}",
+                engine.script_errors.take()
+            );
+            if tick % 20 == 0 {
+                client.send(rs_protocol::network::game::client_prot::ClientProt::NoTimeout, &[]);
+            }
             if stage(engine, &client) == 12 {
                 break;
             }
