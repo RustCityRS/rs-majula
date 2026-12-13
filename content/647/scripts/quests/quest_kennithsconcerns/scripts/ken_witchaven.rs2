@@ -1,0 +1,311 @@
+// Kennith's Concerns above ground: Kennith, Kent and Caroline, Kimberly and the lures, the note.
+// Every line is T (see ken_quest.rs2) unless a comment says "No source found".
+
+// 2011's: T: the villagers' lines "Leave this place!" ... "You're not wanted!" as they follow the
+// player; the second lure's villagers at Kennith's house say "Nobody can protect you..." and,
+// per T, "same as previous" for the rest.
+[proc,ken_villager_line](int $lure)(string)
+if ($lure = ^ken_siege_lure_two) {
+    def_int $n = random(6);
+    if ($n = 0) {
+        return("Nobody can protect you...");
+    }
+}
+def_int $r = random(5);
+if ($r = 0) {
+    return("Leave this place!");
+} else if ($r = 1) {
+    return("We'll get you!");
+} else if ($r = 2) {
+    return("We will hurt you!");
+} else if ($r = 3) {
+    return("This isn't your fight!");
+}
+return("You're not wanted!");
+
+// The villagers come out and follow the player.
+// 2011's: T: "After exiting the house, when the villagers follow you".
+// No source found: how many there are, where they appear and how long they last.
+[proc,ken_lure_begin](int $siege)
+%ken_siege = $siege;
+def_int $i = 0;
+while ($i < ^ken_lure_villagers) {
+    npc_add(movecoord(coord, 1, 0, $i), ken_siege_villager, 3000);
+    npc_setmode(playerfollow);
+    $i = add($i, 1);
+}
+settimer(ken_lure, 2);
+
+[timer,ken_lure]
+if (%ken_siege ! ^ken_siege_lure_one & %ken_siege ! ^ken_siege_lure_two) {
+    cleartimer(ken_lure);
+    return;
+}
+def_int $inchurch = ~ken_in_church;
+npc_huntall(coord, 20, ^vis_off);
+while (npc_findnext = true) {
+    if (npc_type ! ken_siege_villager) {
+        // another npc
+    } else if ($inchurch = true) {
+        npc_del;
+    } else if (random(4) = 0) {
+        npc_say(~ken_villager_line(%ken_siege));
+    }
+}
+if ($inchurch = true) {
+    // No source found: the villagers are locked in at the church's door; ours has them go in.
+    cleartimer(ken_lure);
+    %ken_siege = add(%ken_siege, 1);
+}
+
+[proc,ken_in_church]()(boolean)
+return(inzone(^ken_church_sw, ^ken_church_ne, coord));
+
+// Kennith.
+[opnpc1,ken_kennith]
+if (%slug2_main < 14 & %ken_main = ^ken_not_started) {
+    // No source found: Kennith before Slug Menace is done.
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%ken_main = ^ken_not_started) {
+    // 2011's: T "Witchaven" opening.
+    ~chatplayer("<p,neutral>Hello, Kennith. How are you doing today?");
+    ~chatnpc("<p,neutral>Hello, Player. I'm okay...I guess.");
+    ~chatplayer("<p,neutral>You don't sound so sure.");
+    ~chatnpc("<p,neutral>Well, I don't know. It's just that the villagers are acting weird again.");
+    ~chatplayer("<p,neutral>Doesn't everyone act weird in Witchaven? You know, what with most of the population being possessed by sea slugs.");
+    ~chatnpc("<p,neutral>Well, yes, but they are being MORE weird that usual. They seem to be digging under the shrine to the west of town again, but the Slug Queen's lair.");
+    ~chatplayer("<p,neutral>Really, that doesn't sound good at all.");
+    ~chatnpc("<p,neutral>I'm really worries, especialy after what happened to me on the Fishing Platform. Will you go and have a look to see what they're doing?");
+    def_int $choice = ~p_choice2("Sure thing.", 1, "Not right now.", 2);
+    if ($choice = 1) {
+        ~chatplayer("<p,neutral>Sure thing.");
+        ~chatnpc("<p,neutral>Thank you, Player. I just know I'm going to be safe with you looking after me.");
+        ~ken_set_progress(^ken_started);
+        ~ken_sync_house;
+    } else {
+        ~chatplayer("<p,neutral>Not right now, Kennith.");
+        ~chatnpc("<p,neutral>Awww... Well, I guess I'll just fend for myself and hope they don't come to take me away again.");
+    }
+} else if (%ken_main = ^ken_started | %ken_main = ^ken_guard_talked) {
+    ~chatplayer("<p,neutral>Hello again.");
+    ~chatnpc("<p,neutral>Hi! Have you been to investigate what the villagers are up to yet?");
+    ~chatplayer("<p,neutral>No, not yet, I'm sorry. Actually, can you remind me where they are?");
+    ~chatnpc("<p,neutral>Of course! If you go into the shrine to the west of Witchaven you'll find yourself in a chamber. There's a hidden door there that you opened last time, when you were looking for the Slug Queen, remember?");
+    ~chatplayer("<p,neutral>Ah, yes, I think so.");
+} else if (%ken_main = ^ken_rockfall_seen) {
+    ~chatplayer("<p,neutral>If looks like there is something going on under the shrine but the villagers wouldn't let me into the mines.");
+    ~chatnpc("<p,neutral>Really? That's interesting. Were there any surprises? An accident, maybe?");
+    ~chatplayer("<p,neutral>Well, yes, now that you mention it, there was a rockfall. Thankfull, it missed me.");
+    ~chatnpc("<p,neutral>Oh, yes, I'm thankful too. It would have been terrible if you were squished flat. Like a pancake. Maybe you should go back down there to investigate more? I'm sure there won't be any more accidents.");
+    ~chatplayer("<p,neutral>I'm not sure that will do any good. The villagers were pretty adamant that I wasn't allowed in.");
+    ~chatnpc("<p,neutral>That's sad. Oh well, it doesn't matter. It's been nice talking to you again, Player. Have you seen my parents anywhere? I'm bored, I NEED them here now to play with me.");
+    ~chatplayer("<p,neutral>Excuse me? I thought you were concerned about the sea slugs? Don't you have any ideas what to do next?");
+    ~chatnpc("<p,neutral>Sorry, I don't know what to do. Perhaps you should go and find another adventure. Now, tell me: have you seen my mum and dad?");
+    ~chatplayer("<p,neutral>Erm, no, sorry. I don't know where they are. Erm, I guess I'll see you around Kennith.");
+    ~chatnpc("<p,neutral>Bye!");
+    ~ken_set_progress(^ken_told_kennith);
+    ~ken_sync_house;
+} else if (%ken_main = ^ken_told_kennith) {
+    ~chatplayer("<p,neutral>Hello again. Have you had any more ideas about the sea slugs?");
+    ~chatnpc("<p,neutral>No, stop going on about the sea slugs. Have you seen my parents anywhere? I'm bored.");
+    ~chatplayer("<p,neutral>No, I haven't seen them anywhere. If I do, I'll tell them you're looking for them.");
+} else if (%ken_main = ^ken_note_given | %ken_main = ^ken_note_read) {
+    ~chatplayer("<p,neutral>Hey, Kennith.");
+    ~chatnpc("<p,neutral>Oh, hello, Player. Have you seen my mum and dad yet?");
+    ~chatplayer("<p,neutral>I think they just need some time away from the house at the moment.");
+    ~chatnpc("<p,neutral>What? Away from here? AWAY FROM THEIR SON?");
+    ~chatplayer("<p,neutral>Erm...maybe... Well, if I see them, I'll tell them that you were asking after them.");
+} else if (%ken_main = ^ken_kent_heard) {
+    ~chatplayer("<p,neutral>Hi, Kennith. Do you know where Kimberly lives? I'm trying to find her.");
+    ~chatnpc("<p,neutral>What do you want HER for? She's horrid! A horrid little girl.");
+    ~chatplayer("<p,neutral>I'm just checking up on her. With all this sea slug activity around, it makes sense to make sure that she's okay.");
+    ~chatnpc("<p,neutral>FINE! Go see your beloved Kimberly! She lives in the house at the north of Witchaven.");
+    ~chatplayer("<p,neutral>Thanks, that's all I needed to know. I'll see you later.");
+} else if (%ken_main = ^ken_kimberly_agreed) {
+    if (%ken_siege < ^ken_siege_at_kennith) {
+        // No source found: Kennith before Kimberly has reached his house.
+        ~displaymessage(^dm_default);
+    } else if (%ken_siege = ^ken_siege_at_kennith) {
+        // 2011's: T "If talking to Kennith before Kimberly arrives" is the lure's first stage; the
+        // same lines are used with Kimberly present for the next ones.
+        ~chatnpc("<p,neutral>Oh, hello, Player. Have you gone back into the mines yet? I really think you should.");
+        ~chatplayer("<p,neutral>Not yet. I'm just waiting for Kimberly to get here - she's got something to ask you.");
+        ~chatnpc("<p,neutral>You are NOT bringing that horrible monster over here!");
+        ~chatplayer("<p,neutral>It's very important, Kennith. Now, behave yourself and wait for her to arrive.");
+    } else {
+        ~chatplayer("<p,neutral>Have you got any idea why all of this is happening, Kennith?");
+        ~chatnpc("<p,neutral>I have no idea; no sir. Kimberly is such a wimp though - they're only silly villagers!");
+        ~chatnpc_specific("Kimberly", ken_kimberly, "<p,neutral>I am not a wimp!");
+        ~chatnpc("<p,neutral>Are too!");
+        ~chatplayer("<p,neutral>Stop it, both of you! I think there are slightly more important things at hand here.");
+    }
+} else if (%ken_main = ^ken_at_ezekial) {
+    ~chatplayer("<p,neutral>Are you alright staying here, Kennith? Maybe you should come with us to Ezekial's place.");
+    ~chatnpc("<p,neutral>No, I'm fine here! You just run along with your little friend.");
+} else {
+    // No source found: Kennith outside the lines the transcript gives him.
+    ~displaymessage(^dm_default);
+}
+
+// Kent and Caroline above ground and in the mines.
+[opnpc1,kent]
+@ken_kent_talk;
+
+[opnpc1,ken_kent_no_oar]
+@ken_kent_talk;
+
+[label,ken_kent_talk]
+if (%ken_main = ^ken_not_started | %ken_main = ^ken_complete) {
+    ~displaymessage(^dm_default);
+} else if (%ken_main = ^ken_started | %ken_main = ^ken_guard_talked | %ken_main = ^ken_rockfall_seen) {
+    ~chatplayer("<p,neutral>Hello again, Kent. Do you know anything about the new sea slug activity going on below Witchaven?");
+    ~chatnpc("<p,neutral>No, I'm sorry, I don't know anything about that...only that Kennith is quite preoccupied by it all. I really hope there's nothing sinister going on, but the villagers are acting very strange.");
+    ~chatplayer("<p,neutral>Don't worry, I'll soon find out what's going on.");
+    ~chatnpc("<p,neutral>Oh, really? That's excellent news. I feel better already, knowing that you are on the case.");
+} else if (%ken_main = ^ken_told_kennith) {
+    ~chatplayer("<p,neutral>Hello, you two, what's up?");
+    ~chatnpc("<p,neutral>We're fine!");
+    ~chatnpc_specific("Caroline", caroline, "<p,neutral>Everything is fine!");
+    ~chatplayer("<p,neutral>I'm pleased to hear it. Did you know Kennith is looking for you?");
+    ~chatnpc("<p,neutral>Kennith? Oh, really? Player...have you noticed what a....wonderful son our Kennith is?");
+    ~chatnpc_specific("Caroline", caroline, "<p,neutral>So wonderful!");
+    ~chatplayer("<p,neutral>Yes, Kennith is...wonderful.");
+    ~chatnpc("<p,neutral>We're glad  you agree. I'm sorry, Player, but I nned to be going...somewhere. Maybe I'll see you later.");
+    // 2011's: T "Kent apruptly stops talking, slips a piece of paper into your hand and runs away"
+    // after the screen fades out.
+    // No source found: a full pack: the note is then dropped under the player.
+    p_delay(0);
+    ~ken_fade_out;
+    inv_add(inv, ken_inv_kents_note, 1);
+    ~ken_set_progress(^ken_note_given);
+    ~ken_sync_house;
+    ~ken_fade_in;
+    mes("Kent slips a piece of paper into your hand and runs away.");
+} else if (%ken_main = ^ken_note_given | %ken_main = ^ken_note_read) {
+    ~chatplayer("<p,neutral>Hello, Kent.");
+    ~chatnpc("<p,neutral>Oh, hi, Player. Thanks for coming. I'm sorry for running off earlier - you must have thought it rather odd, but it's difficult to talk openly in Witchaven.");
+    ~chatplayer("<p,neutral>Really? I know there's a bit of a sea slug problem, but Witchaven always seemed a nice enough place to me.");
+    ~chatnpc("<p,neutral>Well, it's not that - I just didn't want to disturb Kennith. He has quite a temper at times and he doesn't like us talking to other people too much. Bringing up such a...talented child can be something of a challenge, especially if you live in Witchaven.");
+    ~chatplayer("<p,neutral>He does seem a little demanding, but he;s been through a lot for someone so young, I guess he's just very needy.");
+    ~chatnpc("<p,neutral>Yes, that's right, Player. That's exactly the right word. He is demanding. Wonderful, but demanding. That's why I had to take him to the Fishing Platform that time - he was just so demanding. Sometimes its just too hard for Caroline to cope when I'm away.");
+    ~chatplayer("<p,neutral>I think you're getting a bit carried away, Kent. Sure, Kennith might be a bit of a handful, but he can't be that bad! Anyway, lets move on from Kennith for a second - what has all this got to do with the sea slugs?");
+    ~chatnpc("<p,neutral>Ah, well, nothing directly, but with all this new slug activity I am worries about a little girl in the village called Kimberly. She and Kennith became friends when her family moved to Witchaven, but then one day she lost his favorite toy train and now Kennith is obsessed with getting revenge. He would get quite...upset if I went to check on her, so I was wondering if you could go and make sure she is safe?");
+    ~chatplayer("<p,neutral>Well, we wouldn't want you upsetting Kennith. Okay, leave it with me; I'll go and check that she's alright.");
+    ~chatnpc("<p,neutral>Thank you, Player. I am, once more, indebted to you.");
+    ~ken_set_progress(^ken_kent_heard);
+    ~ken_sync_house;
+} else if (%ken_main = ^ken_kent_heard | %ken_main = ^ken_kimberly_agreed) {
+    ~chatplayer("<p,neutral>Hi again. Sorry, but can you remind what you wanted me to do?");
+    ~chatnpc("<p,neutral>Getting forgetful are you, Player? All I wanted you to do was to go and check up on a little girl called Kimberly who lives in Witchaven.");
+    ~chatplayer("<p,neutral>Ah yes, that was it.");
+} else {
+    @ken_kent_mines;
+}
+
+[opnpc1,caroline]
+if (%ken_main = ^ken_started | %ken_main = ^ken_guard_talked | %ken_main = ^ken_rockfall_seen | %ken_main = ^ken_told_kennith | %ken_main = ^ken_note_given | %ken_main = ^ken_note_read) {
+    // No source found: Caroline's own talk; T has her speak only beside Kent, so Kent answers.
+    ~chatnpc("<p,neutral>Kennith!");
+} else if (%ken_main >= ^ken_lever_pulled & %ken_main < ^ken_complete) {
+    @ken_kent_mines;
+} else {
+    ~displaymessage(^dm_default);
+}
+
+// Kent's note.
+// No source found: the note's words (T says only that Kent "slips a piece of paper into your hand";
+// S: "It will tell you to meet Kent at the entra[nce of the Legends Guild]"); ours is the shortest
+// text that sends the player there.
+[opheld1,ken_inv_kents_note]
+mes("Meet me outside the Legends Guild. Tell no one. - Kent");
+if (%ken_main = ^ken_note_given) {
+    ~ken_set_progress(^ken_note_read);
+}
+
+// Kimberly in her house.
+[opnpc1,ken_kimberly]
+@ken_kimberly;
+
+[label,ken_kimberly]
+if (%ken_main = ^ken_at_ezekial | %ken_main = ^ken_ezekial_ahead) {
+    @ken_kimberly_ezekial;
+} else if (%ken_main = ^ken_kent_heard) {
+    ~chatplayer("<p,neutral>Hello? Kimberly...are you okay?");
+    ~chatnpc("<p,neutral>W-w-who are you?");
+    ~chatplayer("<p,neutral>I'm Player; I've been sent to help you. So,  please, tell me what's wrong.");
+    ~chatnpc("<p,neutral>Ah... The villagers keep k-k-knocking on the windows and chanting my name! I'm really scared!");
+    ~chatplayer("<p,neutral>Where are your parents?");
+    ~chatnpc("<p,neutral>I d-d-don't know, I haven't seen them for a few hours. They said they were going out to meet the neighbours. There were also noises under the house - banging, digging - there must be m-m-monsters down there!");
+    ~chatplayer("<p,neutral>Don't be scared, Kimberly, I'm here to protect you. Nothing's getting you without going through me first.");
+    ~chatnpc("<p,neutral>Thank you! Actually, if you really mean it, will you come with me around Witchaven while I look for my parents?");
+    def_int $choice = ~p_choice2("Of course I will.", 1, "Not right now.", 2);
+    if ($choice = 1) {
+        ~chatplayer("<p,neutral>Of course I will.");
+        ~chatnpc("<p,neutral>Oh, you're my hero! Okay, let's go! Wait...what's that noise...? There's something outside!");
+        ~chatplayer("<p,neutral>Come on Kimberly, we've got to get out of here!");
+        ~chatnpc("<p,neutral>ACK! I'm scared! Can you get them to go away first?");
+        ~chatplayer("<p,neutral>Ah...well...I'm not to sure about that.");
+        ~chatnpc("<p,neutral>I know! Lock them in the church! The power of Saradomin is the only thing that can save their souls!");
+        ~chatplayer("<p,neutral>Let me get this straight. You want me to use myself as bait to lure a group of angry, sea-slug possessed villagers into the church in order to 'save' them?");
+        ~chatnpc("<p,neutral>Yes! And I'm not moving until you do.");
+        ~ken_set_progress(^ken_kimberly_agreed);
+        p_delay(0);
+        ~ken_lure_begin(^ken_siege_lure_one);
+    } else {
+        ~chatplayer("<p,neutral>Not right now.");
+        ~chatnpc("<p,neutral>Oh. Okay then... I'll just wait here and see if my parents come back.");
+    }
+} else if (%ken_main = ^ken_kimberly_agreed) {
+    if (%ken_siege = ^ken_siege_lure_one | %ken_siege = ^ken_siege_lure_two) {
+        def_int $choice = ~p_choice2("What did I have to do again?", 1, "Okay, I've locked them all up.", 2);
+        if ($choice = 1) {
+            ~chatplayer("<p,neutral>What was it I had to do again?");
+            // No source found: the second lure's reminder (T: "missing"); the first lure's is used.
+            ~chatnpc("<p,neutral>Lure them to the church and lock them in! The power of Saradomin is the only thing that can save their souls!");
+        } else {
+            ~chatplayer("<p,neutral>Okay, I've got them all locked in the church.");
+            ~chatnpc("<p,neutral>No you have not, you big liar! They're still out there... I can hear them!");
+        }
+    } else if (%ken_siege = ^ken_siege_lure_one_done) {
+        ~chatplayer("<p,neutral>Okay, I've locked them all up in the church.");
+        ~chatnpc("<p,neutral>Well done! I feel much braver now. Let's go to Kennith's house first to see if he has seen my parents.");
+        // 2011's: T: Kimberly goes with the player to Kennith's house.
+        // No source found: how she gets there; she is replaced by a Kimberly at his door.
+        %ken_siege = ^ken_siege_at_kennith;
+        npc_add(movecoord(^ken_kennith_house_coord, 1, 0, 1), ken_kimberly, 3000);
+    } else if (%ken_siege = ^ken_siege_at_kennith) {
+        if (npc_type = ken_kimberly & inzone(movecoord(^ken_kennith_house_coord, -6, 0, -6), movecoord(^ken_kennith_house_coord, 6, 0, 6), coord) = true) {
+            ~chatplayer("<p,neutral>Go ahead and ask him.");
+            ~chatnpc_specific("Kennith", ken_kennith, "<p,neutral>What do you want?");
+            ~chatnpc("<p,neutral>Well, my parents have disappeared, so I was wondering if your might have seen them anywhere.");
+            ~chatnpc_specific("Kennith", ken_kennith, "<p,neutral>No, I haven't seen them anywhere. Stop being such a wimp and look after yourself. My own parents are erm...indisposed, but you don't see me crying about it.");
+            ~chatplayer("<p,neutral>Indisposed?");
+            ~chatnpc_specific("Kennith", ken_kennith, "<p,neutral>They've disappeared, just like Kimberly's.");
+            ~chatplayer("<p,neutral>Aren't you worried?");
+            ~chatnpc_specific("Kennith", ken_kennith, "<p,neutral>No, because I'm not a silly little wimp like she is.");
+            ~chatnpc("<p,neutral>Player! Player! Erm, do you hear something outside?");
+            mes("Villagers appear outside banging on the walls.");
+            ~chatnpc("<p,neutral>Oh no, they're back! Can you get rid of them again? Please?");
+            ~chatnpc_specific("Kennith", ken_kennith, "<p,neutral>You are such a wimp!");
+            ~chatplayer("<p,neutral>Ignore him. Don't worry, I'll get rid of the villagers.");
+            p_delay(0);
+            ~ken_lure_begin(^ken_siege_lure_two);
+        } else {
+            ~chatnpc("<p,neutral>Come on! I'm sure Kennith will know where my parents are.");
+        }
+    } else if (%ken_siege = ^ken_siege_lure_two_done) {
+        ~chatplayer("<p,neutral>Okay, I've locked them all up in the church.");
+        ~chatnpc("<p,neutral>Thank you, Player, you're my hero! Let's leave this horrid little boy and go see Ezekial. Maybe he's seen my parents.");
+        %ken_siege = ^ken_siege_none;
+        ~ken_set_progress(^ken_at_ezekial);
+        npc_del;
+    } else {
+        ~displaymessage(^dm_default);
+    }
+} else if (%ken_main = ^ken_at_ezekial) {
+    ~chatnpc("<p,neutral>Hurry up! We've got to find Ezekial - he is our only hope.");
+} else {
+    ~displaymessage(^dm_default);
+}
