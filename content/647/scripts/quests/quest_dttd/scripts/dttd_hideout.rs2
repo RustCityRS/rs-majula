@@ -18,8 +18,8 @@ if (%dttd_main = ^dttd_in_hideout) {
         ~dttd_zanik("<p,neutral>It's got to be somewhere. Down there is worth a try!");
         return;
     }
-    if (%dttd_tour_deacon = 1) {
-        if (%dttd_tour_johanhus = 1) {
+    if (%dttd_tour_ham_deacon = 1) {
+        if (%dttd_tour_ham_johanhus = 1) {
             ~dttd_zanik("<p,neutral>Let's have another look around the main area. Maybe there's something we missed.");
             ~dttd_zanik_hideout_options("Not yet. There must be another area where HAM people make their plans. We should try to find it.");
             return;
@@ -61,7 +61,7 @@ if ($o = 1) {
 if (%dttd_main = ^dttd_in_hideout) {
     ~dttd_zanik("<p,shock>Listen to what that speaker's saying, <displayname>!");
     ~dttd_zanik("<p,angry>And they're all lapping it up! No one challenges him or even asks questions. They're just sitting there while he fills their minds with hate!");
-    %dttd_tour_deacon = 1;
+    %dttd_tour_ham_deacon = 1;
     return;
 }
 mes("Nothing interesting happens.");
@@ -86,7 +86,7 @@ if (%dttd_main = ^dttd_in_hideout) {
     } else {
         ~chatplayer("<p,happy>That's good.");
     }
-    %dttd_tour_johanhus = 1;
+    %dttd_tour_ham_johanhus = 1;
     return;
 }
 if (%dttd_main = ^dttd_jailed | %dttd_main = ^dttd_found_body) {
