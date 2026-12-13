@@ -27,3 +27,52 @@ gosub(npc_default_death);
 if (npc_findhero = ^true & %dwarfrock_quest = 20) {
     ~dwarfrock_give_missing_page;
 }
+
+// Q "Firing the Cannon": a gold cannonball from 1 gold bar and the ammo mould at a furnace,
+// one carried at a time ("One gold cannonball is enough!"). Smithing level and xp for it are
+// unsourced (PR For-Tyler list); no xp is paid.
+[label,dwarfrock_smelt_gold_cannonball]
+if (inv_total(inv, gold_bar) < 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%dwarfrock_quest < 40 | %dwarfrock_quest >= 110) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, dwarf_rock_cannonball_gold) > 0) {
+    mes("One gold cannonball is enough!");
+    return;
+}
+anim(seq_899, 0);
+sound_synth(furnace, 1, 0);
+p_delay(4);
+inv_del(inv, gold_bar, 1);
+inv_add(inv, dwarf_rock_cannonball_gold, 1);
+mes("You make a gold cannonball.");
+
+// Q: the gold helmet is 3 gold bars on an anvil with a hammer, one carried at a time. The
+// Smithing level shown is the quest's 50 requirement; the helmet's own level, xp and the
+// messages are unsourced (PR For-Tyler list).
+[label,dwarfrock_make_helmet]
+if (inv_total(inv, gold_bar) < 3) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, hammer) < 1) {
+    ~mesbox("You need a hammer to work the metal with.");
+    return;
+}
+if (stat(smithing) < 50) {
+    ~mesbox("You need a Smithing level of at least 50 to work a gold helmet.");
+    return;
+}
+if (inv_total(inv, dwarf_goldrock_helmet) > 0 | inv_total(worn, dwarf_goldrock_helmet) > 0) {
+    mes("One gold helmet is enough!");
+    return;
+}
+anim(human_smithing, 0);
+p_delay(4);
+inv_del(inv, gold_bar, 3);
+inv_add(inv, dwarf_goldrock_helmet, 1);
+mes("You make a gold helmet.");
