@@ -34,7 +34,12 @@ fn varp(engine: &Engine, name: &str) -> u16 {
 
 /// A player beside Captain Rovin with the requirements met (`ready`) and zemo_main at `stage`.
 fn visit(engine: &mut Engine, ready: bool, stage: i32) -> HarnessClient {
-    let id = engine.cache.npcs.get_by_debugname("captain_rovin").unwrap().id;
+    visit_npc(engine, "captain_rovin", ready, stage)
+}
+
+/// The same player, beside the spawned npc `name`.
+fn visit_npc(engine: &mut Engine, name: &str, ready: bool, stage: i32) -> HarnessClient {
+    let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
     let (nid, x, y, z) = engine
         .npc_list
         .npcs
@@ -45,7 +50,7 @@ fn visit(engine: &mut Engine, ready: bool, stage: i32) -> HarnessClient {
             let c = n.npc.pathing.coord;
             (n.npc.uid.nid(), c.x(), c.y(), c.z())
         })
-        .expect("Rovin is spawned");
+        .unwrap_or_else(|| panic!("{name} is spawned"));
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning("defender").expect("login");
@@ -156,6 +161,62 @@ fn rovin_completes_the_quest_with_2011_rewards() {
         for (s, xp) in [(HUNTER, 150_000), (SMITHING, 100_000), (MINING, 100_000), (DEFENCE, 100_000), (AGILITY, 20_000)] {
             assert_eq!(after[s] - before[s], xp, "skill {s}");
         }
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+fn has_item(engine: &Engine, client: &HarnessClient, name: &str) -> bool {
+    let o = engine.cache.objs.get_by_debugname(name).unwrap().id;
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap().total(o) > 0
+}
+
+fn give(engine: &mut Engine, client: &HarnessClient, name: &str) {
+    let o = engine.cache.objs.get_by_debugname(name).unwrap().id;
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap().set(5, o, 1);
+}
+
+#[test]
+fn quest_runs_from_the_scouting_report_to_completion() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        // 30 -> 40: Rovin hears the Zemouregal report (the dungeon part sets 30; not built).
+        let mut client = visit(engine, true, 30);
+        let talk = converse(engine, &mut client, &[], 600);
+        assert!(talk.said("Zemouregal! Are you sure?"), "{:?}", talk.texts);
+        assert_eq!(stage(engine, &client), 40);
+        // 40 -> 50: Thurgo hands out the scrap of paper.
+        let mut client = visit_npc(engine, "thurgo", true, 40);
+        let talk = converse(engine, &mut client, &["I'd like to ask about the Shield"], 900);
+        assert!(talk.said("Well, you could go to Camdozaal."), "{:?}", talk.texts);
+        assert_eq!(stage(engine, &client), 50);
+        assert!(has_item(engine, &client, "zemo_camdozaal_coords"));
+        // 60 -> 70: Rovin gives the shield (the forge vision part sets 60; not built).
+        let mut client = visit(engine, true, 60);
+        converse(engine, &mut client, &[], 600);
+        assert_eq!(stage(engine, &client), 70);
+        assert!(has_item(engine, &client, "the_shield_of_arrav"));
+        // 70: each descendant tries the shield without result; the Fitzharmon hint comes out.
+        for (npc, opts) in [
+            ("king_roald", vec!["Talk about the zombie"]),
+            ("horvik_the_armourer", vec!["Talk about the zombie"]),
+            ("curator", vec!["Talk about the zombie"]),
+            ("reldo_normal", vec!["Talk about the zombie"]),
+        ] {
+            let mut client = visit_npc(engine, npc, true, 70);
+            give(engine, &client, "the_shield_of_arrav");
+            let talk = converse(engine, &mut client, &opts, 900);
+            assert!(talk.texts.iter().any(|t| t.contains("zombie") || t.contains("Zombie")), "{npc}: {:?}", talk.texts);
+            assert_eq!(stage(engine, &client), 70, "{npc}");
+            assert!(engine.script_errors.take().is_empty(), "{npc}");
+        }
+        // 70 -> 200: the shield answers Dimintheis.
+        let mut client = visit_npc(engine, "dimintheis", true, 70);
+        give(engine, &client, "the_shield_of_arrav");
+        let talk = converse(engine, &mut client, &[], 900);
+        assert!(talk.said("That's impressive."), "{:?}", talk.texts);
+        assert_eq!(stage(engine, &client), 200);
         assert!(engine.script_errors.take().is_empty());
     });
 }

@@ -7,6 +7,9 @@
 // after the quest's start and "About that book... where is it again?" before the book is read
 // (neither in 289). 2011 wraps the lines itself (289's | breaks dropped).
 [opnpc1,reldo_normal]
+if (~defender_invasion_choice = true) {
+    @defender_reldo;
+}
 if(%phoenixgang = ^phoenixgang_read_book) {
     @reldo_read_book;
 }
