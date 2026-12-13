@@ -11,6 +11,7 @@ use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{converse, settexts, talk_to};
 use rs_ver::TypeId;
+use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -57,11 +58,12 @@ fn visitor(engine: &mut Engine, npc: &str, stage: i32, objs: &[(&str, u32)]) -> 
             )
         })
         .unwrap_or_else(|| panic!("{npc} is spawned"));
-    let (sx, sz) = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+    let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .filter(|&(dx, dz)| rsmod::can_travel(0, x, z, dx, dz, 1, 0, CollisionType::Normal))
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx as i16), z.wrapping_add_signed(dz as i16)))
         .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
-        .expect("a walkable tile beside the npc");
+        .expect("a reachable tile beside the npc");
     engine.harness_telejump(client.pid, sx, 0, sz);
     let varp = varp_id(engine);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
