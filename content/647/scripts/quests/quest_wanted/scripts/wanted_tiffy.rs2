@@ -280,6 +280,14 @@ if (inv_total(inv, wanted_crystal_ball) < 1) {
 ~chatnpc("<p,neutral>I suggest you contact Savant through your CommOrb and see if she can send you any relevant information about your assignment.");
 
 [label,wanted_tiffy_after_savant]
+if (%wanted_mission19complete = 1 & %wanted_main < ^wanted_complete) {
+    ~chatplayer("<p,happy>I did it Tiffy! I brought Solus in for capture!");
+    ~chatnpc("<p,neutral>Had a little help doing it though, didn't you, what?");
+    ~chatplayer("<p,neutral>Yes... But I did all the legwork...");
+    ~chatnpc("<p,happy>Haw Haw Haw! That you did Initiate, that you did. Now take that hat of Solus over to Sir Amik, and we can begin to process your application form as a Temple Knight again, what?");
+    ~chatplayer("<p,happy>Okay Tiffy, I'll be back in a jiffy!");
+    return;
+}
 ~chatplayer("<p,quiz>Hi Tiffy. What am I supposed to be doing again?");
 ~chatnpc("<p,neutral>Liase with Savant about the best way to track Solus, what? And... good luck.");
 

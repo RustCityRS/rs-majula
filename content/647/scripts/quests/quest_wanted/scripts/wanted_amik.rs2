@@ -14,7 +14,7 @@ switch_int (%wanted_main) {
     case ^wanted_started : ~wanted_amik_first;
     case ^wanted_declined : ~wanted_amik_all_well;
     case ^wanted_crisis : ~wanted_amik_crisis;
-    case default : ~wanted_amik_loose;
+    case default : ~wanted_amik_chase;
 }
 return(true);
 
@@ -155,3 +155,33 @@ if ($option = 1) {
 ~chatnpc("<p,neutral>We have no idea where he might be now... His magic is too powerful for us, I do not know how to stop him...");
 ~chatplayer("<p,neutral>Hum.");
 ~chatnpc("<p,quiz>I wonder if Sir Tiffy might be able to help?");
+
+[proc,wanted_amik_chase]()
+if (%wanted_mission19complete = 0 | %wanted_main >= ^wanted_complete) {
+    ~wanted_amik_loose;
+    return;
+}
+~chatnpc("<p,angry>You are supposed to be looking for Solus Dellagar! The insane magician who is loose once more upon these lands? Remember?");
+~chatplayer("<p,neutral>But... I've already done that!");
+~chatnpc("<p,shock>You have??? Then you must have some proof of your encounter! A weapon perhaps, or an item of clothing?");
+if (inv_total(inv, wanted_solus_trophy) > 0) {
+    ~chatplayer("<p,happy>Well of course I do! I have it right here!");
+    ~chatnpc("<p,neutral>Well hand it over then, and let's see it!");
+    inv_del(inv, wanted_solus_trophy, 1);
+    queue(wanted_complete, 0);
+    ~chatnpc("<p,neutral>Now that you are a White Knight I should perhaps explain a little about how our system works.");
+    ~chatnpc("<p,neutral>Sadly we are not as rich as we once were, and there are many White Knights who foolishly lose their combat equipment.");
+    ~chatnpc("<p,neutral>We do not think it fair to make a profit from our brethren, so we will sell you equipment at cost, and rebuy it at the same cost, but we will only sell equipment to those we consider responsible enough to wield it correctly.");
+    ~chatnpc("<p,neutral>By killing Black Knights, you will increase your reputation with us, by killing White Knights we will obviously think less of you.");
+    ~chatnpc("<p,neutral>You can check your White Knight reputation level by looking at your quest journal for the Wanted! Quest, or Sir Vyvin will let you know what level you are at when you go to purchase equipment.");
+    ~chatnpc("<p,neutral>Sir Vyvin can be found in Falador Castle, and he will sell you any equipment appropriate to your reputation level.");
+    ~chatnpc("<p,happy>Have fun, and go kill some Black Knights for me!");
+    ~chatplayer("<p,happy>Okay Amik, thanks for explaining!");
+} else if (inv_total(bank, wanted_solus_trophy) > 0) {
+    ~chatplayer("<p,neutral>Well of course I do! I just happened to think it would be a good idea to leave it in the bank for safe keeping.");
+    ~chatnpc("<p,neutral>Well bring it here so that I can authenticate your claim and make you a White Knight!");
+} else {
+    ~chatplayer("<p,angry>Well of course I do! I mean I did...Look, I lost it okay? Stop hassling me!");
+    ~chatnpc("<p,neutral>Look, I am very sorry <displayname>, but if you have no proof of your encounter, I can hardly promote you to be a full White Knight, now can I?");
+    ~chatplayer("<p,sad>Oh man...I think I've messed up...Maybe Savant can help me out somehow? I'd better speak to her.");
+}

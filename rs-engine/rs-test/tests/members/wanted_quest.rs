@@ -34,6 +34,15 @@ fn set_quest(engine: &mut Engine, client: &HarnessClient, raw: i32) {
         .set(v.g2(), VarValue::Int(raw));
 }
 
+fn set_quest2(engine: &mut Engine, client: &HarnessClient, raw: i32) {
+    let v = engine.cache.varps.get_by_debugname("quest_wanted2").unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(raw));
+}
+
 fn quest(engine: &Engine, client: &HarnessClient) -> i32 {
     let v = engine.cache.varps.get_by_debugname("quest_wanted").unwrap().id;
     engine
@@ -204,6 +213,56 @@ fn tiffy_asks_for_the_quest_when_started() {
         let (c, t) = talk(engine, "rd_teleporter_guy", STARTED, &[], &["Ask about the Wanted! quest"]);
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         assert!(main_stage(engine, &c) >= STARTED);
+        no_errors(engine);
+    });
+}
+
+const SCANNED1: i32 = 10;
+/// `wanted_mission19complete`, bit 23 of `quest_wanted2`.
+const SOLUS_DEFEATED: i32 = 1 << 23;
+
+#[test]
+fn amik_takes_the_hat_and_completes_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "sir_amik_varze", SCANNED1);
+        set_quest2(engine, &client, SOLUS_DEFEATED);
+        give(engine, &client, "wanted_solus_trophy", 1);
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &["Speak about the Wanted! quest."], 400);
+        assert!(t.said("Well hand it over then, and let's see it!"), "{:?}", t.texts);
+        for _ in 0..5 {
+            engine.cycle();
+        }
+        assert_eq!(carried(engine, &client, "wanted_solus_trophy"), 0, "hat handed over");
+        assert_eq!(main_stage(engine, &client), COMPLETE);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn amik_refuses_the_promotion_without_the_hat() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "sir_amik_varze", SCANNED1);
+        set_quest2(engine, &client, SOLUS_DEFEATED);
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &["Speak about the Wanted! quest."], 400);
+        assert!(t.said("if you have no proof of your encounter"), "{:?}", t.texts);
+        assert_eq!(main_stage(engine, &client), SCANNED1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn tiffy_sends_the_player_to_amik_once_solus_is_defeated() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "rd_teleporter_guy", SCANNED1);
+        set_quest2(engine, &client, SOLUS_DEFEATED);
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &["Ask about the Wanted! quest"], 400);
+        assert!(t.said("I brought Solus in for capture!"), "{:?}", t.texts);
         no_errors(engine);
     });
 }

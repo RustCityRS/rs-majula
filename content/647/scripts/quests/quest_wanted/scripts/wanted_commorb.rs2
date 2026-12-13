@@ -66,7 +66,16 @@ if (~wanted_in_canifis = ^true & %wanted_main = ^wanted_arrived) {
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It might give us a clue as to the second location Solus is in!");
     ~chatplayer("<p,neutral>Well what are you waiting for? Try and get it!");
     ~wanted_set_progress(^wanted_scanned1);
+    ~wanted_scan_mark(1);
+    ~wanted_clue_random;
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Player, I want you to search for him, and use your CommOrb to scan for him if you think he is nearby!");
+    ~chatplayer("<p,neutral>Okay I'll head off immediately. Let's hope we're not too late.");
     return;
+}
+if (%wanted_main = ^wanted_scanned1) {
+    if (~wanted_chase_scan = ^true) {
+        return;
+    }
 }
 def_int $r = random(11);
 if ($r = 0) {
@@ -111,7 +120,15 @@ if (%wanted_contacted_savant = 0) {
     ~chatnpc_specific("Savant", wanted_savant, "<p,quiz>Hello there <displayname>. What can I help you with?");
 }
 def_int $option = ~p_choice4("Current Assignment", 1, "Savant", 2, "The Temple Knights", 3, "Nothing", 4);
-if ($option = 1) {
+if ($option = 1 & %wanted_mission19complete = 1) {
+    ~chatplayer("<p,quiz>Hi Savant. Where am I supposed to be looking for Solus again?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>You're not looking for Solus <displayname>, you are supposed to be taking his hat to Sir Amik of the White Knights as proof that you have defeated him.");
+    if (inv_total(inv, wanted_solus_trophy) = 0 & inv_total(worn, wanted_solus_trophy) = 0 & inv_total(bank, wanted_solus_trophy) = 0) {
+        ~chatplayer("<p,sad>But I lost his hat...");
+        ~wanted_give(wanted_solus_trophy, 1);
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I have sent you a duplicate, try not to lose it. Go and take it to Sir Amik so that he can make you a full-fledged White Knight!");
+    }
+} else if ($option = 1) {
     if (%wanted_main = ^wanted_savant & %wanted_daquarius_hint = 0 & %wanted_zammy_mage_hint = 0) {
         ~chatplayer("<p,quiz>Hi Savant! I was wondering if you could give me details on my current assignment?");
         ~chatnpc_specific("Savant", wanted_savant, "<p,quiz>Okaaaaay... Bringing up your current assignment details... Oh! You're chasing Solus Dellagar?");

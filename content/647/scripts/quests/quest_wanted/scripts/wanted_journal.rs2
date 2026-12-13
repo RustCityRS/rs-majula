@@ -16,6 +16,10 @@ if (%wanted_main = ^wanted_not_started) {
     $text = "@dbl@I need a @dre@Communication Orb@dbl@ from @dre@Sir Tiffy Cashien@dbl@: 10,000 coins, or a law rune, a slayer gem and molten glass.";
 } else if (%wanted_main = ^wanted_orb) {
     $text = "@dbl@I should contact @dre@Savant@dbl@ with my @dre@Communication Orb@dbl@.";
+} else if (%wanted_mission19complete = 1) {
+    $text = "@str@I defeated Solus Dellagar.|@dbl@I must take his hat to @dre@Sir Amik Varze@dbl@ to be made a White Knight.";
+} else if (%wanted_main = ^wanted_scanned1) {
+    $text = "@dbl@I have scanned @dre@" + tostring(~wanted_scans_done) + "@dbl@ of Solus Dellagar's locations with my @dre@Communication Orb@dbl@. I must keep chasing him.";
 } else {
     $text = "@dbl@I am tracking down @dre@Solus Dellagar@dbl@ with @dre@Savant@dbl@ and my @dre@Communication Orb@dbl@.";
 }
