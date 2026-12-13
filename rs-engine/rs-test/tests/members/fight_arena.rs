@@ -231,8 +231,9 @@ fn npc_nid(engine: &Engine, name: &str) -> Option<u16> {
 
 /// Fights the named npc to the death: a hit or two from beaten, as the harness player's max hit is
 /// its login one. Returns the game messages.
-fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
+fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> String {
     let mut seen = false;
+    let mut log = String::new();
     for tick in 0..600 {
         engine.cycle();
         assert!(
@@ -245,9 +246,13 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
             let player = engine.harness_player_mut(client.pid).unwrap();
             life::set(player, 99 * life::SCALE);
         }
-        client.packets();
+        let packets = client.packets();
+        for (_, m) in HarnessClient::game_messages(&packets) {
+            log.push_str(&format!("[{tick}] {m}; "));
+        }
         match npc_nid(engine, name) {
             Some(nid) => {
+                log.push_str(&format!("(hp {})", engine.get_npc(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize]));
                 if !seen {
                     seen = true;
                     engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
@@ -257,10 +262,11 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
                 }
             }
             None if seen => {
+                log.push_str(&format!("(gone at {tick})"));
                 for _ in 0..10 {
                     engine.cycle();
                 }
-                return;
+                return log;
             }
             None => {}
         }
@@ -329,7 +335,7 @@ fn fight_arena_fights() {
             now = stage(engine, &client);
         }
         assert_eq!(now, 12, "the Servils are freed");
-        kill(engine, &mut client, "general_khazard");
+        let log = kill(engine, &mut client, "general_khazard");
         for _ in 0..30 {
             engine.cycle();
         }
@@ -337,7 +343,7 @@ fn fight_arena_fights() {
         assert_eq!(
             stage(engine, &client),
             13,
-            "defeated General Khazard (player at {},{},{}) {:?}",
+            "defeated General Khazard (player at {},{},{}) {:?} {log}",
             c.x(),
             c.y(),
             c.z(),
