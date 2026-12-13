@@ -238,7 +238,7 @@ fn the_quest_runs_from_the_letter_to_the_reunion() {
             engine,
             &mut client,
             "glo3_bolrie_arpos_sitting",
-            &["fell down the shaft", "Ilfeen", "Gena", "42", "The Grand Tree"],
+            &["I fell down the shaft", "Ilfeen", "Gena", "42", "The Grand Tree"],
         );
         assert_eq!(stage(engine, &client), 95);
         no_errors(engine);
