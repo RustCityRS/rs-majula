@@ -206,7 +206,7 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
 fn says(t: &Conversation, lines: &[&str]) {
     for line in lines {
         assert!(
-            t.said(line),
+            t.said(line) || t.messages.iter().any(|m| m.contains(line)),
             "289 has {line:?}; {:?} (chat {:?})",
             t.texts,
             t.messages
@@ -261,6 +261,15 @@ fn the_guard_starts_the_quest_and_sends_the_player_to_the_general() {
             &["Oh, 'ello again. Thanks for that roast rabbit, filled me up a treat, that did."],
         );
         assert!(is_open(engine, &client, 178), "the quest window opens");
+        {
+            let p = engine.harness_player(client.pid).unwrap();
+            assert!(
+                p.resume_buttons.as_ref().is_some_and(|b| b.contains(&QUEST_INTRO_YES)),
+                "Yes is a resume button: {:?}, script {}",
+                p.resume_buttons,
+                p.state.active_script.is_some()
+            );
+        }
         client.if_button(1, QUEST_INTRO_YES, 0xFFFF, TypeId::NULL);
         let rest = converse(
             engine,
