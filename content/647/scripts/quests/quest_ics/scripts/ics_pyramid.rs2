@@ -3,7 +3,8 @@
 // puzzle data): flashback 1's crushers/traps and tile puzzle, flashback 2's guardian god fight.
 // Wake, chamber and exit tiles are this port's: no source gives them (PR list).
 
-// Pyramid door, flashback 1: touching the door with a cat
+// Pyramid door, flashback 1: touching the door with a cat. The walk (crushers, pit traps, mummies, scarabs)
+// is not built: no source gives its coordinates. The tile puzzle (interface 147) is.
 [oploc1,icthalarins_temple_door]
 if (%ics_little_var = ^ics_sophanem) {
     if (~ics_has_any_cat = false) {
@@ -20,13 +21,11 @@ if (%ics_little_var = ^ics_sophanem) {
     mes("Before you can settle, you feel your body moving as if it were on strings.");
     p_telejump(0_51_143_36_43);
     ~chatplayer("<p,sad>I must go to the heart of the pyramid. Did I say that? Something strange is going on. Perhaps I should just go with it...for now.");
-    mes("On opening the door a healing spell is cast on you.");
-    stat_heal(hitpoints, 0, 100);
-    p_delay(2);
-    ~chatplayer("<p,sad>Ahh my poor head.");
-    mes("Your head feels a little clearer as you pick yourself up.");
-    ~chatplayer("<p,confused>What in the name of Guthix is going on? Was I just dreaming there?");
-    %ics_little_var = ^ics_flashback1_done;
+    ~ics_tile_open;
+    return;
+}
+if (%ics_little_var = ^ics_flashback2_done & inv_total(inv, ics_little_canopic_jar_liver) > 0) {
+    ~ics_tile_open;
     return;
 }
 if (%ics_little_var >= ^ics_priest_told & ~ics_has_any_cat = false) {
@@ -37,22 +36,48 @@ mes("The door is firmly shut.");
 
 // The pit in the burial chamber: jump across; stage decides the flashback
 [oploc2,ics_little_pit_to]
-if (%ics_little_var = ^ics_priest_told) {
-    ~chatplayer("<p,sad>Oh no, what have I done? I really did steal that jar. I had better return it quickly before more harm is done.");
-    %ics_little_var = ^ics_flashback2_done;
+if (%ics_little_var = ^ics_priest_told | %ics_little_var = ^ics_flashback2_active) {
+    // Flashback 2: the liver jar is taken and its guardian (Het, from the jar's lid) attacks. Only the liver jar is given by the Wanderer.
+    mes("You can feel the flashback coming on as you reach for the jar.");
+    if (inv_total(inv, ics_little_canopic_jar_liver) > 0) {
+        inv_del(inv, ics_little_canopic_jar_liver, 1);
+    }
+    %ics_little_var = ^ics_flashback2_active;
+    npc_add(movecoord(coord, 1, 0, 0), ics_little_het, 500);
+    npc_setmode(opplayer2);
+    return;
 } else if (%ics_little_var = ^ics_have_symbol) {
     mes("You can feel the now familiar feeling of a flashback coming on again.");
     ~chatplayer("<p,neutral>I must hide the mistress's symbol somewhere in the ceremonial room so that she can enter the pyramid whenever she pleases.");
-    mes("You hide the unholy symbol in a sarcophagus.");
-    ~chatplayer("<p,happy>Ha! Those foolish priests will never find this here. She will be able to enter the Pyramid now at her whim. Those preposterous priests won't know what hit them. I must now return to the mistress with the jar.");
-    ~chatplayer("<p,angry>Noooo. This is ridiculous even my memory is working against me. I have to warn the priests about the Devourer. I hope I'm not too late already.");
-    %ics_little_var = ^ics_flashback3_done;
+    inv_add(inv, ics_little_unholy_symbol, 1);
+    %ics_little_var = ^ics_flashback3_active;
+    return;
 }
 if (coordx(coord) < 33) {
     p_telejump(movecoord(coord, 8, 0, 0));
 } else {
     p_telejump(movecoord(coord, -8, 0, 0));
 }
+
+[ai_queue3,ics_little_het]
+gosub(npc_death);
+if (npc_findhero = ^true & %ics_little_var = ^ics_flashback2_active) {
+    inv_add(inv, ics_little_canopic_jar_liver, 1);
+    ~chatplayer("<p,sad>Oh no, what have I done? I really did steal that jar. I had better return it quickly before more harm is done.");
+    %ics_little_var = ^ics_flashback2_done;
+}
+
+// Flashback 3: hide the unholy symbol in a sarcophagus
+[oplocu,ics_sarcophigi_door_2]
+if (%ics_little_var = ^ics_flashback3_active & last_useitem = ics_little_unholy_symbol) {
+    inv_del(inv, ics_little_unholy_symbol, 1);
+    mes("You hide the unholy symbol in a sarcophagus.");
+    ~chatplayer("<p,happy>Ha! Those foolish priests will never find this here. She will be able to enter the Pyramid now at her whim. Those preposterous priests won't know what hit them. I must now return to the mistress.");
+    ~chatplayer("<p,angry>Noooo. This is ridiculous even my memory is working against me. I have to warn the priests about the Devourer. I hope I'm not too late already.");
+    %ics_little_var = ^ics_flashback3_done;
+    return;
+}
+mes("Nothing interesting happens.");
 
 // Returning the jar: use it on the ceremonial table (the wiki says "drop the jar where you found it")
 [oplocu,ics_ceremtable]

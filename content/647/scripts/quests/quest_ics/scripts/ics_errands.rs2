@@ -84,6 +84,12 @@ if (%ics_gotsalt = 0 & inv_total(inv, slayer_bag_of_salt) > 0) {
     mes("You hand the embalmer a bag of salt.");
     %ics_gotsalt = 1;
 }
+if (%ics_gotsalt = 0 & inv_total(inv, ics_little_pileofsalt) > 0) {
+    ~chatnpc("<p,quiz>Have you got the salt I asked for?");
+    inv_del(inv, ics_little_pileofsalt, 1);
+    mes("You hand the embalmer the salt.");
+    %ics_gotsalt = 1;
+}
 if (%ics_gotsap = 0 & inv_total(inv, ics_little_sap_bucket) > 0) {
     ~chatnpc("<p,quiz>Have you got the sap I asked for?");
     inv_del(inv, ics_little_sap_bucket, 1);
@@ -185,3 +191,43 @@ inv_add(inv, ics_little_holy_symbol, 1);
 // Sap: a bucket used on a coniferous tree needs a knife in the inventory (transcript: "something to cut
 // the tree's bark and something else to collect the sap in"). Tree locs, salt-lake font and the salt
 // bucket are not scripted: no source here names them. See the PR list.
+
+// Sap: a knife used on an evergreen tree while holding an empty bucket (spec line 122). Tree names: the cache's evergreens.
+[oplocu,evergreen] @ics_sap(last_useitem);
+[oplocu,evergreen_large] @ics_sap(last_useitem);
+[oplocu,evergreen_snowy_large] @ics_sap(last_useitem);
+[oplocu,evergreen_vsnowy_large] @ics_sap(last_useitem);
+
+[label,ics_sap](obj $item)
+if ($item ! knife | %ics_little_var < ^ics_ceremony_prep) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (inv_total(inv, bucket_empty) < 1) {
+    mes("You need an empty bucket to collect the sap.");
+    return;
+}
+inv_del(inv, bucket_empty, 1);
+inv_add(inv, ics_little_sap_bucket, 1);
+mes("You cut the tree and collect the sap in your bucket.");
+
+// Salt: pour the salt water bucket into the font (the centrepiece in the south-east of Sophanem), then search it.
+// The lake that fills the bucket is not placed: no source gives its loc (PR list).
+[oplocu,icthalarins_suntrap_centre]
+if (last_useitem = ics_little_saltwaterbucket) {
+    inv_del(inv, ics_little_saltwaterbucket, 1);
+    inv_add(inv, bucket_empty, 1);
+    %ics_suntrapgotsalt = 1;
+    mes("You pour the bucket of water into the font, and the water evaporates, leaving salt behind.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[oploc1,icthalarins_suntrap_centre]
+if (%ics_suntrapgotsalt = 1) {
+    %ics_suntrapgotsalt = 0;
+    inv_add(inv, ics_little_pileofsalt, 1);
+    mes("You search the font and take the salt.");
+    return;
+}
+mes("You search the font but find nothing.");
