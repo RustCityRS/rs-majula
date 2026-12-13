@@ -1,0 +1,28 @@
+// All Fired Up's journal, View on the quest list's row 142 (struct_653, quest_list.rs2).
+// No source found: the wording of every stage; each is the shortest line the transcript's own
+// facts give (who sent the player where and what is wanted). Cache 786: the row's requirements
+// are Firemaking 43 (param_871, param_872) and Priest in Peril.
+[label,questlist_firedup]
+def_string $text;
+if (%firedup_quest = ^firedup_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@King Roald @dbl@in @red@Varrock Palace@dbl@. I will need to have completed @red@Priest in Peril@dbl@, have @red@level 43 Firemaking@dbl@ and have at least @red@45 logs @dbl@of one type and a @red@tinderbox@dbl@.";
+} else if (%firedup_quest = ^firedup_started) {
+    $text = "@dbl@King Roald wants me to help test his network of beacons. I should talk to @red@Blaze Sharpeye@dbl@, south of the @red@Temple of Paterdomus@dbl@.";
+} else if (%firedup_quest = ^firedup_met_blaze) {
+    $text = "@str@I have agreed to help King Roald test his beacons.||@dbl@Blaze Sharpeye wants me to light the beacon beside him with @red@twenty logs @dbl@of one type and a @red@tinderbox@dbl@.";
+} else if (%firedup_quest = ^firedup_lit_first) {
+    $text = "@str@I have agreed to help King Roald test his beacons.||@str@I have lit the beacon beside Blaze.||@dbl@I should tell @red@Blaze Sharpeye@dbl@.";
+} else if (%firedup_quest = ^firedup_to_fyre | %firedup_quest = ^firedup_met_fyre) {
+    $text = "@str@I have agreed to help King Roald test his beacons.||@str@I have lit the beacon beside Blaze.||@dbl@Blaze wants me to light the beacon to the west, near the limestone quarry north-east of Varrock, where @red@Squire Fyre @dbl@tends it.";
+} else if (%firedup_quest = ^firedup_lit_second) {
+    $text = "@str@I have agreed to help King Roald test his beacons.||@str@I have lit the beacon beside Blaze.||@str@I have lit the beacon to the west.||@dbl@I should tell @red@Blaze Sharpeye@dbl@.";
+} else if (%firedup_quest = ^firedup_top_up) {
+    $text = "@str@I have agreed to help King Roald test his beacons.||@str@I have lit the beacons beside Blaze and to the west.||@dbl@The beacon beside Blaze is dying down. I should add @red@five logs @dbl@of one type to it.";
+} else if (%firedup_quest = ^firedup_topped_up) {
+    $text = "@str@I have agreed to help King Roald test his beacons.||@str@I have lit the beacons beside Blaze and to the west.||@str@I have added logs to the dying beacon.||@dbl@I should tell @red@Blaze Sharpeye@dbl@.";
+} else if (%firedup_quest = ^firedup_reported) {
+    $text = "@str@I have agreed to help King Roald test his beacons.||@str@I have lit the beacons beside Blaze and to the west.||@str@I have added logs to the dying beacon.||@dbl@Blaze says the test went well. I should report to @red@King Roald@dbl@.";
+} else {
+    $text = "@str@I have agreed to help King Roald test his beacons.||@str@I have lit the beacons beside Blaze and to the west.||@str@I have added logs to the dying beacon.||@str@I have reported to King Roald.||@red@QUEST COMPLETE!";
+}
+~quest_journal("All Fired Up", $text);
