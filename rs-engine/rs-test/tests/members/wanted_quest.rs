@@ -119,6 +119,15 @@ fn visitor(engine: &mut Engine, npc: &str, raw: i32) -> (HarnessClient, u16) {
         .expect("a walkable tile beside the npc");
     engine.harness_telejump(client.pid, sx, y, sz);
     set_quest(engine, &client, raw);
+    if npc == "npc_2260" {
+        // The Varrock spawn is a multinpc on varplayer_492 (cache): 0 hides the mage, 1 to 4 show him.
+        let v = engine.cache.varps.get_by_debugname("varplayer_492").unwrap().id;
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(v.g2(), VarValue::Int(4));
+    }
     for _ in 0..3 {
         engine.cycle();
     }
@@ -153,7 +162,7 @@ fn daquarius_first_meeting_sets_the_hint() {
     runner::on_loaded_engine(|engine| {
         let (c, t) = talk(engine, "lord_daquarius", SAVANT, &[], &[]);
         assert!(t.said("What want you, with the Lord of the Kinshra? Speak!"), "{:?}", t.texts);
-        assert_eq!((quest(engine, &c) >> DAQUARIUS_SHIFT) & 3, 1);
+        assert_eq!((quest(engine, &c) >> DAQUARIUS_SHIFT) & 3, 1, "{:?}", t.texts);
         no_errors(engine);
     });
 }
