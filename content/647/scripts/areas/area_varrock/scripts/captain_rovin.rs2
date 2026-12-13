@@ -4,17 +4,22 @@
 // reluctantly give you the key"). His lines are void-634's (CaptainRovin.kt).
 [opnpc1,captain_rovin]
 ~chatnpc("<p,angry>What are you doing up here? Only the palace guards are allowed up here.");
+if (%zemo_main >= ^zemo_started & %zemo_main < ^zemo_complete) {
+    @defender_rovin_progress;
+}
 if (%demonslayer_main ! ^demon_not_started) {
-    switch_int (~p_choice3("I am one of the palace guards.", 1, "What about the king?", 2, "Yes, I know, but this is important.", 3)) {
+    switch_int (~p_choice4("I am one of the palace guards.", 1, "What about the king?", 2, "Yes, I know, but this is important.", 3, "Just exploring, really.", 4)) {
         case 1 : @captain_rovin_palace_guard;
         case 2 : @captain_rovin_what_about_king;
         case 3 : @captain_rovin_its_important;
+        case 4 : @defender_rovin_exploring;
     }
     return;
 }
-switch_int (~p_choice2("I am one of the palace guards.", 1, "What about the king?", 2)) {
+switch_int (~p_choice3("I am one of the palace guards.", 1, "What about the king?", 2, "Just exploring, really.", 3)) {
     case 1 : @captain_rovin_palace_guard;
     case 2 : @captain_rovin_what_about_king;
+    case 3 : @defender_rovin_exploring;
 }
 
 [label,captain_rovin_palace_guard]

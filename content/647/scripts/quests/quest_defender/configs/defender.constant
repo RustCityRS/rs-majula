@@ -1,0 +1,13 @@
+// %zemo_main (varpbit zemo_main, varp zemo_base1 bits 0-7): the cache's masterquestvarpbit is
+// zemo_main,10,250 so 0 = not started, 10 = started and 250 = complete are from the cache.
+// Every stage between 10 and 250 below is NOT sourced: the cache lists only those two values.
+^zemo_not_started = 0
+^zemo_started = 10
+^zemo_hartwin = 20 // accepted Hartwin as a companion (unsourced value)
+^zemo_scouted = 30 // scouting done, reporting to Rovin (unsourced value)
+^zemo_thurgo = 40 // sent to Thurgo (unsourced value)
+^zemo_forge_lead = 50 // Thurgo's lead, the Sacred Forge (unsourced value)
+^zemo_descendant_hunt = 70 // has the shield, looking for the descendant (unsourced value)
+^zemo_defeated = 200 // zombies gone, report to Rovin (unsourced value)
+^zemo_complete = 250
+^zemo_questpoints = 2
