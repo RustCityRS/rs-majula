@@ -173,7 +173,8 @@ fn xp(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
 }
 
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
-    var(engine, client, "icemt_base")
+    // `icemt_quest` is bits 0 to 7 of `icemt_base`; the crate and delivery bits sit above.
+    var(engine, client, "icemt_base") & 0xff
 }
 
 fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
