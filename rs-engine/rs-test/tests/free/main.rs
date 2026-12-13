@@ -13,7 +13,7 @@
 //!   world loads from the server's own `maps/free2play_server.csv`.
 //! - A tool leprechaun's Teleport: Vinesweeper is in a members' square.
 
-#[cfg(since_647)]
+#[cfg(all(since_647, before_742))]
 #[path = "water_altar.rs"]
 mod water_altar;
 
