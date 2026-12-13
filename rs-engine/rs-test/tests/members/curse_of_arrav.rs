@@ -27,13 +27,13 @@ const PLAN_MADE: i32 = 50;
 const HEART_TAKEN: i32 = 230;
 const COMPLETE: i32 = 240;
 
-const MINING: usize = 13;
-const THIEVING: usize = 10;
-const RANGED: usize = 3;
-const AGILITY: usize = 8;
+const MINING: usize = 14;
+const THIEVING: usize = 17;
+const RANGED: usize = 4;
+const AGILITY: usize = 16;
 const STRENGTH: usize = 2;
-const SUMMONING: usize = 24;
-const SLAYER: usize = 20;
+const SUMMONING: usize = 23;
+const SLAYER: usize = 18;
 
 /// Cache 786's map: the fort's tapestry (l44_60), the vault's chest, a table and the pedestal.
 const TAPESTRY: (u16, u16) = (2836, 3849);
@@ -336,7 +336,8 @@ fn op_from(
     for at in about(tile, level) {
         tele(engine, client, at, level);
         let t = op_loc(engine, client, op, loc, tile, choices);
-        if !t.messages.iter().any(|m| m == "I can't reach that!") {
+        let reached = !t.messages.iter().any(|m| m == "I can't reach that!");
+        if reached && (!t.texts.is_empty() || !t.messages.is_empty()) {
             return t;
         }
     }
@@ -478,8 +479,15 @@ fn the_vault_chest_and_tables() {
         let mut client = login(engine, "coa_vault", PLAN_MADE);
         seasoned(engine, &client);
         clear_backpack(engine, &client);
-        op_from(engine, &mut client, 1, "mah3_base_chest_closed", CHEST, 1, &[]);
-        let t = op_from(engine, &mut client, 2, "mah3_base_chest_open", CHEST, 1, &[]);
+        let mut t = Conversation::default();
+        for at in about(CHEST, 1) {
+            tele(engine, &mut client, at, 1);
+            op_loc(engine, &mut client, 1, "mah3_base_chest_closed", CHEST, &[]);
+            t = op_loc(engine, &mut client, 2, "mah3_base_chest_open", CHEST, &[]);
+            if !t.texts.is_empty() {
+                break;
+            }
+        }
         says(&t, &["You find a piece of card with four letters on it."]);
         assert_eq!(held(engine, &client, "mah3_code_key"), 1);
         let t = op_from(engine, &mut client, 1, "mah3_base_table_charts1", TABLE, 1, &[]);
