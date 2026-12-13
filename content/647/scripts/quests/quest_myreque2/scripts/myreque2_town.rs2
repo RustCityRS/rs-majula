@@ -142,7 +142,11 @@ p_telejump(movecoord(coord, 0, -1, 0));
 @myreque2_plank(last_useitem, ^myreque2_bank_wall, 3, 10);
 
 [label,myreque2_plank](obj $with, int $part, int $planks, int $nails)
-if ($with ! woodplank & !($part = ^myreque2_bank_booth & $with = swamppaste)) {
+if ($with ! woodplank & $with ! swamppaste) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if ($with = swamppaste & $part ! ^myreque2_bank_booth) {
     ~displaymessage(^dm_default);
     return;
 }
