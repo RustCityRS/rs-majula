@@ -685,7 +685,10 @@ fn room3() {
         // Straight on ends in a blue portal.
         let mut slide = |engine: &mut Engine, presses: &[(u16, &str)]| {
             let p = click(engine, &mut client, "xmas10_seal_start", start, 6);
-            assert!(open(engine, &client, "xmas10_steering"));
+            // Fixed mode (the harness's) steers from xmas10_seal_scoring's wider layer, as the
+            // steering interface's own button row is cropped there; resizable keeps steering.
+            assert!(open(engine, &client, "xmas10_seal_scoring"));
+            assert!(!open(engine, &client, "xmas10_steering"));
             assert!(transmogrified(engine, &client));
             assert_eq!(
                 stance(engine, &client),
@@ -693,7 +696,7 @@ fn room3() {
                 "a seal moves as the seals do"
             );
             let lines = said(&p);
-            steer(engine, &mut client, "xmas10_steering", presses, 70, |t| {
+            steer(engine, &mut client, "xmas10_seal_scoring", presses, 70, |t| {
                 t.1 - 5760
             });
             (at(engine, &client), lines)
@@ -712,7 +715,7 @@ fn room3() {
         assert_eq!(end, ROOM4);
         assert_eq!(stance(engine, &client), Some(1426), "back on two feet");
         assert_eq!(bit(engine, &client, EMOTE), 1);
-        assert!(!open(engine, &client, "xmas10_steering"));
+        assert!(!open(engine, &client, "xmas10_seal_scoring"));
         assert_eq!(bit(engine, &client, MAIN), 4);
         assert_eq!(errors(), before);
     });
