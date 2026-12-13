@@ -172,6 +172,15 @@ fn op_loc(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), loc: 
     settle(engine, client, ticks);
 }
 
+/// A walkable tile beside (x, z) on `level`.
+fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
+    [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
+        .unwrap_or_else(|| panic!("a walkable tile beside {x}, {z}"))
+}
+
 #[test]
 fn start_needs_the_requirements() {
     let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
@@ -220,7 +229,8 @@ fn sergeants_join_and_the_swamp_ladder_opens() {
         let t = talk(engine, &mut client, "slice_sergeant_slimetoes_swamp", &[]);
         says(&t, &["Generals say we help you rescue Chosen Commander."]);
         assert_eq!(stage(engine, &client), 9);
-        engine.harness_telejump(client.pid, SWAMP_LADDER.0, 0, SWAMP_LADDER.1 - 1);
+        let (bx, bz) = beside(SWAMP_LADDER.0, 0, SWAMP_LADDER.1);
+        engine.harness_telejump(client.pid, bx, 0, bz);
         settle(engine, &mut client, 3);
         op_loc(engine, &mut client, SWAMP_LADDER, "slice_ladder_laddertop_swamp", 8);
         let (x, _, z) = at(engine, &client);
