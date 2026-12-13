@@ -182,3 +182,62 @@ fn drezel_gives_the_library_key_once_pressed() {
         assert_eq!(stage(engine, &client), 400, "key given");
     });
 }
+
+fn xp(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
+    engine.harness_player(client.pid).unwrap().stats.xp[skill]
+}
+
+fn finished_routes(engine: &mut Engine, client: &HarnessClient) {
+    let v = id(engine, "varp", "routequest");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(105));
+}
+
+#[test]
+fn radigad_is_told_about_the_new_base() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myreque_helper", 300);
+        let t = talk(engine, &mut client, "radigad_ponfit", &[]);
+        says(&t, &["Ok then, I will."]);
+        assert_eq!(stage(engine, &client), 320, "band told");
+    });
+}
+
+#[test]
+fn ivan_sets_off_for_the_temple() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myreque_helper", 320);
+        let t = talk(engine, &mut client, "ivan", &[]);
+        says(&t, &["Very well, I'm ready, lead the way."]);
+        assert_eq!(stage(engine, &client), 360, "escorting");
+    });
+}
+
+#[test]
+fn the_rod_of_ivandis_finishes_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myreque_helper", 420);
+        finished_routes(engine, &client);
+        give(engine, &client, 0, "burgh_rod_command_final_10");
+        let before = [0usize, 1, 2, 12].map(|s| xp(engine, &client, s));
+        let t = talk(
+            engine,
+            &mut client,
+            "route_veliaf_hurtz",
+            &["Yes, I've come to give the Rod of Ivandis to you!"],
+        );
+        says(&t, &["I... I don't believe it! Could this truly be the Rod as used by Ivandis Seergaze? I do believe it is. Well, myreque_helper, you have certainly excelled yourself in this task. I believe you may be Myreque material even yet."]);
+        settle(engine, &mut client, 10);
+        assert_eq!(stage(engine, &client), 430, "complete");
+        assert_eq!(held(engine, &client, "burgh_rod_command_final_10"), 0, "rod handed over");
+        for (i, s) in [0usize, 1, 2, 12].into_iter().enumerate() {
+            assert_eq!(xp(engine, &client, s) - before[i], 20000, "2000 xp in skill {s}");
+        }
+    });
+}
