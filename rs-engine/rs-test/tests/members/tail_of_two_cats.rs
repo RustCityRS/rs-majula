@@ -152,9 +152,9 @@ fn apothecary_gives_the_doctors_hat() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "tc_apoth");
-        set_var(engine, &client, "twocats_quest", ILL);
+        set_var(engine, &client, "twocats_varbit", ILL);
         talk(engine, &mut client, "apothecary", 3196, 3404, &["Tell the Apothecary that Unferth is ill.", "Doctor's hat."]);
-        assert_eq!(var(engine, &client, "twocats_quest"), HAT);
+        assert_eq!((var(engine, &client, "twocats_varbit") & 127), HAT);
         assert_eq!(held(engine, &client, "twocats_doctors_hat"), 1);
     });
 }
@@ -165,7 +165,7 @@ fn unferth_present_completes_the_quest() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "tc_done");
-        set_var(engine, &client, "twocats_quest", CUTSCENE_SEEN);
+        set_var(engine, &client, "twocats_varbit", CUTSCENE_SEEN);
         let before = var(engine, &client, "qp");
         let name = ["twocats_unferth_longhair", "twocats_unferth_spikeyhair", "twocats_unferth_mediumhair", "twocats_unferth_shorthair", "twocats_unferth_bald"]
             .into_iter()
@@ -176,7 +176,7 @@ fn unferth_present_completes_the_quest() {
             .expect("an Unferth is spawned");
         talk(engine, &mut client, name, 2919, 3555, &[]);
         settle(engine, &mut client, 10);
-        assert_eq!(var(engine, &client, "twocats_quest"), COMPLETE);
+        assert_eq!((var(engine, &client, "twocats_varbit") & 127), COMPLETE);
         assert_eq!(var(engine, &client, "qp"), before + 2);
         assert_eq!(held(engine, &client, "twocats_present"), 1);
     });
