@@ -8,6 +8,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_test::names::com;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
@@ -95,7 +96,7 @@ fn lost_tribe_starts_with_sigmund() {
         let talk = converse(
             engine,
             &mut client,
-            &["Do you have any quests for me?", "Yes"],
+            &["Do you have any quests for me?"],
             400,
         );
         assert!(
@@ -103,6 +104,10 @@ fn lost_tribe_starts_with_sigmund() {
             "{:?}",
             talk.texts
         );
+        client.resume_pausebutton(com("quest_intro:startyes_layer"), u16::MAX);
+        for _ in 0..4 {
+            engine.cycle();
+        }
         assert_eq!(stage(engine, &client), 1, "{:?}", talk.texts);
     });
 }
