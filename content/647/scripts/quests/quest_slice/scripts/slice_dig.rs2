@@ -1,0 +1,242 @@
+// The dig: Tegdak, the six hotspots, trowel and brush, and the six deliveries.
+// Lines are the 2011 wiki transcript's "Excavation". "[Adventurer]" is the player's name, "[he/she]" the player's gender.
+// 2011's: cache 786: Tegdak (slice_goblin_archaeologist, 5868), the hotspots slice_artifact_hotspot_01-06
+// (n39_86 at 17,59 / 15,57 / 17,46 / 15,43 / 16,40 / 17,35), the objs slice_artifact_N_dirty and _clean.
+// No source found: how a hotspot is dug (trowel used on the spot is taken), the brush used on a dirty find,
+// the time each takes, what Tegdak says between talks, a lost find's replacement; the hotspots give one
+// find each, in the order of their numbers, as many times as the player holds neither.
+[opnpc1,slice_goblin_archaeologist]
+switch_int (%slice_quest) {
+    case ^slice_started : @slice_tegdak_intake;
+    case ^slice_tools : @slice_tegdak_deliver;
+    case default : return;
+}
+
+[label,slice_tegdak_intake]
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>Oh, hello surface-dweller. I'm afraid we're a bit busy cleaning specimens at the moment so I can't help you.");
+~chatplayer("<p,happy>Ur-tag asked me to help out with the dig. I have an archaeological qualification!");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,happy>Oh! In that case we could use your help. There are some ancient goblin artefacts buried in the ground around here. We want to extract them, but we don't have much experience and could end up breaking them. Could you extract them, clean them, and then give them to me please?");
+~chatplayer("<p,neutral>Okay.");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>Here, take this trowel and specimen brush.");
+inv_add(inv, trowel, 1);
+inv_add(inv, specimen_brush, 1);
+~slice_set_progress(^slice_tools);
+
+[label,slice_tegdak_deliver]
+// No source found: Tegdak when the player lacks a find, and a lost trowel or brush; he waits for all six.
+if (inv_total(inv, slice_artifact_1_clean) = 0 | inv_total(inv, slice_artifact_2_clean) = 0 | inv_total(inv, slice_artifact_3_clean) = 0 | inv_total(inv, slice_artifact_4_clean) = 0 | inv_total(inv, slice_artifact_5_clean) = 0 | inv_total(inv, slice_artifact_6_clean) = 0) {
+    ~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>Please extract, clean and bring me all six of the artefacts. Use the trowel on the dig spots and the brush on what you find.");
+    return;
+}
+// Tegdak is given all six at once (no source for a separate hand-over of each).
+inv_del(inv, slice_artifact_1_clean, 1);
+inv_del(inv, slice_artifact_2_clean, 1);
+inv_del(inv, slice_artifact_3_clean, 1);
+inv_del(inv, slice_artifact_4_clean, 1);
+inv_del(inv, slice_artifact_5_clean, 1);
+inv_del(inv, slice_artifact_6_clean, 1);
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,happy>Thank you, <displayname>.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>What is it?");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>It looks like a fragment of armour.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,happy>Look at the design! That's a lot like the design of the goblin armour I saw on the surface.");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>That confirms that our ancestors retained a lot of customs from the surface even after they came down here. Our guards didn't start wearing lighter chainmail until after the Civil War.");
+~chatplayer("<p,neutral>I have another one.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>What is it?");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>It looks like a piece of a shield.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>Look at that stress fracture. It looks like this shield broke pretty easily.");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>I would guess that this shield was made during the Dorgeshuun Civil War and not handed down from the time on the surface. It seems that even by the time of the Civil War, our ancestors were beginning to lose their skills at making weapons.");
+~chatplayer("<p,neutral>I have another one.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>What is it?");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>It looks like a piece of a helmet.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>A helmet? So those are eye-holes? They look too small.");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>This was from the early days of Dorgesh-Kaan. It must have been before our ancestors' eyes reached their current size.");
+~chatplayer("<p,neutral>I have another one.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>What is it?");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>I'm not sure. What do you think?");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>It looks a bit like a sword, doesn't it? I saw some people using them on the surface.");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>The early Dorgeshuun must have used a much larger variety of weapons than we do now.");
+~chatplayer("<p,neutral>I have another one.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>What is it?");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>I'm not sure. It's got some kind of blade... Is it a spear tip?");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,happy>Oh, I know what it is! It's a hatchet head! Hatchets are these things they use on the surface for cutting down trees. I think they can be used as weapons too.");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,happy>Our ancestors must have brought it down from the surface, then. There would be no need for them to make hatchets when they were down here, as there are no trees. It's amazing to think that we're handling objects that date back to the time of the war of the gods!");
+~chatplayer("<p,neutral>I have another one.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>What is it?");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>It's... Actually, what is it? It's a sort of stick with a lump on the end.");
+~chatplayer("<p,neutral>I think it's a mace.");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,neutral>A mace?");
+~chatplayer("<p,neutral>A kind of weapon.");
+~chatnpc_specific("Tegdak", slice_goblin_archaeologist, "<p,happy>That's all the artefacts we needed to extract. Thanks again, <displayname>! Now, the most interesting one is this ancient mace. It's the only intact weapon, and I'm pretty sure it dates back to the time when the Dorgeshuun were on the surface. It's covered in symbols, but I can't decipher them. Zanik, could you take it to the scribe? He might know what they mean. I'll finish up here.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,happy>Sure thing! Come on, <displayname>, let's go talk to the scribe!");
+// The mace goes to Zanik (the transcript: Tegdak asks her to take it), so the player has none until the generals give it.
+~slice_set_progress(^slice_delivered);
+
+// Dig: use the trowel on a hotspot; brush a find clean.
+
+[oplocu,slice_artifact_hotspot_01]
+if (last_useitem ! trowel | %slice_quest ! ^slice_tools) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, slice_artifact_1_dirty) > 0 | inv_total(inv, slice_artifact_1_clean) > 0) {
+    // No source found: the message for a hotspot already dug.
+    mes("You have already found the armour shard.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, slice_artifact_1_dirty, 1);
+// No source found: the message on digging one.
+mes("You dig up a dirty artefact.");
+
+[opheldu,slice_artifact_1_dirty]
+if (last_useitem ! specimen_brush) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, slice_artifact_1_dirty, 1);
+inv_add(inv, slice_artifact_1_clean, 1);
+// No source found: the message on brushing one.
+mes("You brush the artefact clean: it is the armour shard.");
+
+[oplocu,slice_artifact_hotspot_02]
+if (last_useitem ! trowel | %slice_quest ! ^slice_tools) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, slice_artifact_2_dirty) > 0 | inv_total(inv, slice_artifact_2_clean) > 0) {
+    // No source found: the message for a hotspot already dug.
+    mes("You have already found the shield fragment.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, slice_artifact_2_dirty, 1);
+// No source found: the message on digging one.
+mes("You dig up a dirty artefact.");
+
+[opheldu,slice_artifact_2_dirty]
+if (last_useitem ! specimen_brush) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, slice_artifact_2_dirty, 1);
+inv_add(inv, slice_artifact_2_clean, 1);
+// No source found: the message on brushing one.
+mes("You brush the artefact clean: it is the shield fragment.");
+
+[oplocu,slice_artifact_hotspot_03]
+if (last_useitem ! trowel | %slice_quest ! ^slice_tools) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, slice_artifact_3_dirty) > 0 | inv_total(inv, slice_artifact_3_clean) > 0) {
+    // No source found: the message for a hotspot already dug.
+    mes("You have already found the helmet fragment.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, slice_artifact_3_dirty, 1);
+// No source found: the message on digging one.
+mes("You dig up a dirty artefact.");
+
+[opheldu,slice_artifact_3_dirty]
+if (last_useitem ! specimen_brush) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, slice_artifact_3_dirty, 1);
+inv_add(inv, slice_artifact_3_clean, 1);
+// No source found: the message on brushing one.
+mes("You brush the artefact clean: it is the helmet fragment.");
+
+[oplocu,slice_artifact_hotspot_04]
+if (last_useitem ! trowel | %slice_quest ! ^slice_tools) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, slice_artifact_4_dirty) > 0 | inv_total(inv, slice_artifact_4_clean) > 0) {
+    // No source found: the message for a hotspot already dug.
+    mes("You have already found the sword fragment.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, slice_artifact_4_dirty, 1);
+// No source found: the message on digging one.
+mes("You dig up a dirty artefact.");
+
+[opheldu,slice_artifact_4_dirty]
+if (last_useitem ! specimen_brush) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, slice_artifact_4_dirty, 1);
+inv_add(inv, slice_artifact_4_clean, 1);
+// No source found: the message on brushing one.
+mes("You brush the artefact clean: it is the sword fragment.");
+
+[oplocu,slice_artifact_hotspot_05]
+if (last_useitem ! trowel | %slice_quest ! ^slice_tools) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, slice_artifact_5_dirty) > 0 | inv_total(inv, slice_artifact_5_clean) > 0) {
+    // No source found: the message for a hotspot already dug.
+    mes("You have already found the hatchet head.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, slice_artifact_5_dirty, 1);
+// No source found: the message on digging one.
+mes("You dig up a dirty artefact.");
+
+[opheldu,slice_artifact_5_dirty]
+if (last_useitem ! specimen_brush) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, slice_artifact_5_dirty, 1);
+inv_add(inv, slice_artifact_5_clean, 1);
+// No source found: the message on brushing one.
+mes("You brush the artefact clean: it is the hatchet head.");
+
+[oplocu,slice_artifact_hotspot_06]
+if (last_useitem ! trowel | %slice_quest ! ^slice_tools) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, slice_artifact_6_dirty) > 0 | inv_total(inv, slice_artifact_6_clean) > 0) {
+    // No source found: the message for a hotspot already dug.
+    mes("You have already found the mace.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, slice_artifact_6_dirty, 1);
+// No source found: the message on digging one.
+mes("You dig up a dirty artefact.");
+
+[opheldu,slice_artifact_6_dirty]
+if (last_useitem ! specimen_brush) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, slice_artifact_6_dirty, 1);
+inv_add(inv, slice_artifact_6_clean, 1);
+// No source found: the message on brushing one.
+mes("You brush the artefact clean: it is the mace.");

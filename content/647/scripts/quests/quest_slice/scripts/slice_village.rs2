@@ -1,0 +1,109 @@
+// The Goblin Village: the sphere, the generals' meeting, and Sigmund's kidnapping.
+// Lines are the 2011 wiki transcript's "A Visit to the Village" and "Another Slice of H.A.M.".
+// No source found: the village tile (^slice_village_coord) and the city tile (^slice_city_coord) the
+// spheres land on, Zanik is not spawned (her lines are spoken by name), the camera cutscenes.
+[opheld1,slice_teleport_artifact]
+inv_del(inv, slice_teleport_artifact, 1);
+if (coordz(coord) > 5000) {
+    // From the surface to the city (the "one to bring you back here").
+    p_telejump(^slice_city_coord);
+    return;
+}
+p_telejump(^slice_village_coord);
+if (%slice_quest ! ^slice_spheres) {
+    return;
+}
+@slice_village_meeting;
+
+[label,slice_village_meeting]
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,sad>Ow, my eyes... So this is the Goblin Village! It's so different from Dorgesh-Kaan, isn't it, <displayname>? <displayname>, where are you? <displayname>?");
+~chatplayer("<p,shock>Aaah!");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,sad>Sorry about that, <displayname>! Oldak's calculations aren't always exact!");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,angry>Who you?");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>I'm Zanik of the Dorgeshuun!");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,neutral>Lost tribe?");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,happy>That's right! We've been cut off from the outside world for thousands of years but now we're back!");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,shock>So legend true!");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,neutral>What you want?");
+~chatplayer("<p,neutral>Can you tell us anything about this mace?");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,neutral>That holy mace of Big High War God.");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,neutral>In time of great war, strongest goblin warriors carry maces like this.");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,neutral>They use them to take favour of gods away from enemy. If another god protecting enemy, goblin warrior use this mace and favour of god is stolen away!");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>Oh. A holy mace of the War God.");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,neutral>You not look very happy.");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,angry>You should praise Big High War God for giving you holy mace!");
+~chatplayer("<p,neutral>The Dorgeshuun don't have quite the same attitude to the gods as you on the surface do.");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,angry>All goblins worship Big High War God! Without him we nothing!");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,angry>You not real goblin! You filthy human!");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,angry>I am a goblin!");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,angry>You not even look like goblin! You have big eyes and wrong colour skin!");
+~chatnpc_specific("Grubfoot", slice_cutscene_grubfoot, "<p,angry>She is goblin!");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,angry>Shut up Grubfoot!");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,neutral>No let him speak.");
+~chatnpc_specific("Grubfoot", slice_cutscene_grubfoot, "<p,neutral>She is goblin. And she more than that... Last night I have dream. I see this new goblin come into village, holding up holy mace. All goblins gather around her. Not just from village, from all over world. She is Chosen Commander!");
+~chatplayer("<p,confused>Chosen Commander?");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,neutral>That story from goblin holy book. We not had Commander of all goblins since time of great war. Holy book say someday Big High War God send Chosen Commander to lead us to victory over whole world.");
+~chatnpc_specific("Grubfoot", slice_cutscene_grubfoot, "<p,neutral>That what I see in dream. It her destiny.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,sad>My destiny...");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,angry>That not true! She cannot be Chosen Commander! She not proper goblin! She not worship Big High War God!");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,neutral>But what if she is? If we ignore her, Big High War God strike us down!");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,neutral>All right. I not believe you Chosen Commander. But we let you talk to people in village.");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,angry>Grubfoot! Tell people in village to gather around! Dorgesh goblin will speak to us all!");
+mes("The goblins gather round.");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,angry>Goblins listen up! This Zanik, she from Dorgeshuun tribe!");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,angry>She say she Chosen Commander!");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>No, I-");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,angry>We not know what she have to say. But in case she Chosen Commander, we let her speak. Speak, Zanik!");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,shock>Help, <displayname>! What should I say?");
+~chatplayer("<p,sad>I don't know!");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>Goblins... goblins of the Goblin Village. I'm Zanik of the Dorgeshuun. You may know the legend of the Dorgeshuun, but let me tell you our own version. Thousands of years ago, the Big High War God forced all goblins to fight in a terrible war.");
+mes("Goblins: Big High War God! Big High War God!");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,angry>No! Listen! The god commanded the Dorgeshuun to fight a battle they could not win!");
+mes("Goblin: You weak! You hide instead of fight!");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>You don't need to think in those terms! We've lived for centuries without war and without gods, and-");
+mes("Goblin: Aaaargh!");
+mes("Goblin: Unk!");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,shock>We under attack!");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,shock>Scatter!");
+mes("The goblins scatter into buildings.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,shock>The shots came from the top of that tower, <displayname>! Can you see anything?");
+~chatplayer("<p,shock>There are two snipers up there.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>I can't get anywhere without coming into their line of fire, but I think you could get around the side of the buildings to the ladder.");
+~slice_set_progress(^slice_village);
+~slice_spawn_snipers;
+
+// A second sphere lets a player who fled try again; the generals repeat nothing.
+// No source found: the generals' talk outside the scenes.
+[opnpc1,general_wartface_green]
+if (%slice_quest = ^slice_snipers) {
+    ~slice_kidnap_scene;
+    return;
+}
+~chatnpc("<p,neutral>You help Chosen Commander. Big High War God watching.");
+
+// Sigmund seizes Zanik once both snipers fall (queued from slice_sniper_dead).
+// 2011's: transcript "Another Slice of H.A.M.": Sigmund's speech, the generals, the gift of the mace.
+[proc,slice_kidnap_scene]
+~chatnpc_specific("Sigmund", slice_sigmund_village, "<p,angry>You can never defeat me! I've been training my Combat by killing goblins around Lumbridge!");
+~chatnpc_specific("Zanik", slice_zanik_hostage, "<p,angry>You... you murderer! Quick, <displayname>! Shoot him while I have him distracted!");
+~chatnpc_specific("Sigmund", slice_sigmund_village, "<p,angry>Don't even think about it, <displayname>! Make one move and I'll slit her throat!");
+~chatnpc_specific("Sigmund", slice_sigmund_village, "<p,angry>Your little goblin friend has a role in my plan! I'm taking her to the tunnel we've built from the Lumbridge Swamp Caves to the new dwarven train track.");
+~chatnpc_specific("Sigmund", slice_sigmund_village, "<p,angry>When the cave goblins find that the dwarven train has killed their hero, there will be war between them! Saradomin's chosen children can watch as two vile underground races wipe each other out! A-ha-ha-ha-ha-haaa!");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,shock>Are they gone?");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,shock>What happen?");
+~chatplayer("<p,shock>Sigmund has kidnapped Zanik!");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,shock>He kidnap Chosen Commander? You must rescue her!");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,neutral>Human will need help. You take our best warrior, Sergeant Mossfists.");
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,angry>No! Sergeant Slimetoes best warrior! Take him!");
+~chatplayer("<p,angry>We don't have time for this! Why don't I take both warriors?");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,neutral>Okay. Grubfoot! Fetch Mossfists and Slimetoes and tell them to meet <displayname> in Lumbridge Swamp!");
+~chatnpc_specific("General Bentnoze", general_bentnoze_red, "<p,neutral>You take ancient goblin mace. Maybe it be useful.");
+// The mace: the cache's slice_received_mace flag keeps it from being given twice.
+if (%slice_received_mace = 0) {
+    if (inv_total(inv, ancient_goblin_mace) = 0 & inv_total(worn, ancient_goblin_mace) = 0) {
+        inv_add(inv, ancient_goblin_mace, 1);
+    }
+    %slice_received_mace = 1;
+}
+~chatnpc_specific("General Wartface", general_wartface_green, "<p,happy>You rescue Chosen Commander and she lead us all to glory!");
+~slice_set_progress(^slice_kidnapped);

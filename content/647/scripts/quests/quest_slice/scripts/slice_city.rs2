@@ -1,0 +1,42 @@
+// The city: the scribe and Oldak. Lines are the 2011 wiki transcript's "The Goblin Scribe".
+// No source found: Zanik is not spawned beside the player (her lines are spoken by name); Oldak giving
+// two spheres is the transcript's "one to get you to the Goblin Village and one to bring you back".
+[opnpc1,dorgesh_male_scribe]
+if (%slice_quest ! ^slice_delivered) {
+    // No source found: the scribe's talk outside the quest.
+    ~chatnpc("<p,neutral>Hello. I am busy with my writing.");
+    return;
+}
+~chatnpc("<p,neutral>Ah, hello Zanik, hello <displayname>. How is the dig going?");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,happy><displayname> helped us to finish the dig! Look what <text_gender("he","she")> dug up!");
+mes("Zanik shows the mace to the scribe.");
+~chatnpc("<p,neutral>Hmm... that is interesting. What do you think it is?");
+~chatplayer("<p,neutral>It's a mace.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>The adventurer says that's a kind of weapon.");
+~chatnpc("<p,happy>I can see how. I certainly wouldn't want to be hit with it!");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>We think it's a magical weapon from the surface. Can you decipher the symbols on it?");
+~chatnpc("<p,sad>Hmm... No. I'm afraid not. Our written language has developed so much since then that it's totally indecipherable to me.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,sad>Oh well.");
+~chatnpc("<p,neutral>Wait a moment. <displayname>, didn't you say you talked to some surface goblins when you were trying to find your way through to our mines?");
+~chatplayer("<p,neutral>Yes, I talked to the generals in the Goblin Village.");
+~chatnpc("<p,neutral>Perhaps you could talk to them again. They might know more about weapons than we do.");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,happy>Good idea! I'd rather not travel all that way over the surface, though. I wonder if Oldak could use magic to help us get there?");
+~slice_set_progress(^slice_scribe);
+
+[opnpc1,dorgesh_oldak]
+if (%slice_quest ! ^slice_scribe) {
+    // No source found: Oldak's talk outside this stage is any other quest's, not built here.
+    ~chatnpc("<p,neutral>Hello, <displayname>. I am busy with my research.");
+    return;
+}
+~chatnpc("<p,happy>Ah, Zanik. Would you like to see the results of my experiment with nature runes?");
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,neutral>Not right now, Oldak. We wanted to see if you could make Moving-Over-Distance Spheres to somewhere other than the city.");
+~chatnpc("<p,happy>Oh yes. My research along those lines has been coming along very well. I think I could make a Moving-Over-Distance Sphere to anywhere you like, given a little work.");
+~chatplayer("<p,neutral>We're trying to take this ancient goblin mace to the Goblin Village on the surface. Do you think you could help us to get there?");
+~chatnpc("<p,neutral>Hmm. The Goblin Village, you say? I think I could do that. Just a moment.");
+mes("Oldak carefully measures out some crushed runes and makes a glass sphere around them.");
+~chatnpc("<p,happy>There you go. I've made you each one to get you to the Goblin Village and one to bring you back here.");
+// The player gets both spheres; Zanik's are abstracted (no source for a second set held by the player).
+inv_add(inv, slice_teleport_artifact, 2);
+~chatnpc_specific("Zanik", slice_zanik_follower, "<p,happy>Thanks Oldak! Okay, <displayname>, let's go!");
+~slice_set_progress(^slice_spheres);

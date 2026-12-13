@@ -1,0 +1,50 @@
+// The Lumbridge Swamp tunnel and the train: sergeants, ladders, the crate and Sigmund's arrival.
+// 2011's: cache 786 (the swamp ladder opens at stage 8; the cave sergeants show at stage 9);
+// the wiki transcript "Damsel in Distress"; quest page: hiding behind a crate.
+// No source found: the arrival tiles, a guard sight-line (thrown back to the swamp), the sergeants
+// fighting the guards, and the lines of the sergeants outside the stages (not built).
+[opnpc1,slice_sergeant_slimetoes_swamp] @slice_sergeants_talk;
+[opnpc1,slice_sergeant_mossfists_swamp] @slice_sergeants_talk;
+
+[label,slice_sergeants_talk]
+if (%slice_quest ! ^slice_kidnapped) {
+    ~chatnpc("<p,neutral>We help you rescue Chosen Commander.");
+    return;
+}
+~chatnpc_specific("Sergeant Slimetoes", slice_sergeant_slimetoes_swamp, "<p,neutral>You <displayname>?");
+~chatplayer("<p,neutral>Yes.");
+~chatnpc_specific("Sergeant Mossfists", slice_sergeant_mossfists_swamp, "<p,neutral>Generals say we help you rescue Chosen Commander.");
+~chatnpc_specific("Sergeant Slimetoes", slice_sergeant_slimetoes_swamp, "<p,angry>It too important for puny human to do on own. You just get killed.");
+~chatnpc_specific("Sergeant Mossfists", slice_sergeant_mossfists_swamp, "<p,neutral>So we come to look after you so you not die.");
+~chatnpc_specific("Sergeant Slimetoes", slice_sergeant_slimetoes_swamp, "<p,neutral>Grubfoot say pink robe man take Chosen Commander down this hole into new tunnel.");
+~chatnpc_specific("Sergeant Mossfists", slice_sergeant_mossfists_swamp, "<p,neutral>We distract guards for you. If we see them, we attack them so you get past while we fighting!");
+~slice_set_progress(^slice_sergeants);
+
+[oploc1,slice_ladder_swamp]
+if (%slice_quest < ^slice_kidnapped | %slice_quest > ^slice_beaten) {
+    return;
+}
+p_telejump(^slice_tunnel_coord);
+
+[oploc1,slice_ladder]
+p_telejump(^slice_tunnel_top_coord);
+
+// Hide behind the stacked crates: the snipers and the guards cannot see the player (the flag is read
+// by the sniper scripts).
+[oploc1,slice_stealth_crate_stacked]
+if (%slice_hiding = 0) {
+    %slice_hiding = 1;
+    mes("You hide behind the crates.");
+} else {
+    %slice_hiding = 0;
+    mes("You step out from behind the crates.");
+}
+
+// The train's ladder: Sigmund waits above the track, tied Zanik at his side.
+[oploc1,slice_ladder_train]
+p_telejump(^slice_train_coord);
+if (%slice_quest = ^slice_sergeants) {
+    npc_add(^slice_sigmund_coord, slice_sigmund_showdown, 2000);
+    %npc_aggressive_player = uid;
+    npc_setmode(applayer2);
+}
