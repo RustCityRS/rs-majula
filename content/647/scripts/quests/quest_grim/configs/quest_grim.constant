@@ -1,0 +1,28 @@
+// Grim Tales, cache 786: quest config 32 (grim_quest), questpoints=1,
+// masterquestvarpbit=grim_quest,1,60; the varpbit is bits 0-7 of grim_main.
+// The cache gives only 0, 1 and 60 as the master's stages. No source numbers any between: the
+// quest's later steps are the quest's other varpbits on grim_main and grim_second (grim_storyline,
+// grim_dwarfquest, grim_given_feather, grim_given_helmet, grim_stalk_cut, ...), as the cache
+// has them, so the master stays at 1 from the start to the reward.
+^grim_not_started = 0
+^grim_started = 1
+^grim_complete = 60
+
+^grim_questpoints = 1
+
+// The quest's requirements: the 2011 wiki's Grim Tales (revid 535624, 2011-05-21): Witch's House,
+// 45 Farming, 52 Herblore, 58 Thieving, 59 Agility, 71 Woodcutting; "temporary boosts are
+// possible for all skill requirements".
+^grim_req_farming = 45
+^grim_req_herblore = 52
+^grim_req_thieving = 58
+^grim_req_agility = 59
+^grim_req_woodcutting = 71
+
+// The reward, same page: experience in tenths, as stat_advance takes it.
+^grim_reward_farming = 40000
+^grim_reward_herblore = 50000
+^grim_reward_hitpoints = 50000
+^grim_reward_woodcutting = 140000
+^grim_reward_agility = 60000
+^grim_reward_thieving = 60000

@@ -1,0 +1,19 @@
+// Grim Tales' journal, View on the quest list's row 125 (quest_list.rs2; ql4_getprogress's case
+// 125 is grim_quest 0-60). No recording or page found shows 2011's journal: every line is our
+// wording, from the facts T and W give, and the colours are the other 647 journals'.
+// No source found: the journal's text at any stage after the start; the master stays at 1 to the
+// reward (quest_grim.constant), so one entry covers the quest until later parts have their own.
+[label,questlist_grim]
+def_string $text;
+
+switch_int (%grim_quest) {
+    case ^grim_not_started :
+        $text = "@dbl@I can start this quest by speaking to @dre@Sylas@dbl@ in @dre@Taverley@dbl@.";
+        $text = append($text, "|@dbl@I need to have completed @dre@Witch's House@dbl@, and to have @dre@45 Farming@dbl@, @dre@52 Herblore@dbl@, @dre@58 Thieving@dbl@, @dre@59 Agility@dbl@ and @dre@71 Woodcutting@dbl@.");
+    case ^grim_complete :
+        $text = "@str@Sylas, a collector of rare and unusual things, gave me his magic beans in return for a griffin's feather and Rupert's helmet.|";
+        $text = append($text, "@str@I climbed the beanstalk, took the golden goblin from the giant and cut the stalk down.||");
+        $text = append($text, "@red@QUEST COMPLETE!");
+    case default :
+        $text = "@dbl@Sylas will trade me his @dre@magic beans@dbl@ for a @dre@griffin feather@dbl@ from @dre@Grimgnash@dbl@, on @dre@White Wolf Mountain@dbl@, and @dre@Rupert's helmet@dbl@, from a dwarf in a tower between the @dre@Goblin Village@dbl@ and @dre@Ice Mountain@dbl@.";
+}

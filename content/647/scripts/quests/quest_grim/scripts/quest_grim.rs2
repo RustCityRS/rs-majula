@@ -1,0 +1,44 @@
+// Grim Tales (not in 289), as of May 2011. Sources: C is cache 786 (quest 32, varpbit grim_quest,
+// the npcs and objs by name), W the 2011 wiki's Grim Tales (revid 535624, 2011-05-21;
+// rs-majula-spec 647/quests/grim_quest.toml), T the quest's transcript page (the wiki's
+// Transcript:Grim Tales, undated, the only source for the lines: no 2011 version found).
+// The quest's files: sylas.rs2 (the start and the talks), grim_journal.rs2; the later parts add
+// the rest.
+
+[proc,grim_set_progress](int $stage)
+%grim_quest = $stage;
+~send_quest_progress(^questlist_grim, %grim_quest, ^grim_complete);
+
+// W: "Requirements: Quests: Witch's House; 45 Farming; 52 Herblore; 58 Thieving; 59 Agility; 71
+// Woodcutting; (temporary boosts are possible for all skill requirements)", so stat, the
+// boosted level, is what is compared.
+[proc,grim_has_requirements]()(boolean)
+if (%ballquest ! ^ball_complete) {
+    return(false);
+}
+if (stat(farming) < ^grim_req_farming | stat(herblore) < ^grim_req_herblore | stat(thieving) < ^grim_req_thieving) {
+    return(false);
+}
+if (stat(agility) < ^grim_req_agility | stat(woodcutting) < ^grim_req_woodcutting) {
+    return(false);
+}
+return(true);
+
+// The reward: W: "1 Quest Point, 4,000 Farming Experience, 5,000 Herblore Experience, 5,000
+// Constitution Experience, 14,000 Woodcutting Experience, 6,000 Agility Experience, 6,000
+// Thieving Experience, Dwarven helmet".
+// Part 5 queues it from Sylas's victory talk (T: "you may keep the helmet along with your
+// rewards"), after the golden goblin is taken; the helmet is the player's own Rupert's helmet
+// (C: grim_helmet), so none is added here.
+// No source found: the scroll's picture and the lines it shows; its wording is the other
+// 647 quests' and the reward lines are W's.
+[queue,grim_quest_complete]
+~grim_set_progress(^grim_complete);
+stat_advance(farming, ^grim_reward_farming);
+stat_advance(herblore, ^grim_reward_herblore);
+stat_advance(hitpoints, ^grim_reward_hitpoints);
+stat_advance(woodcutting, ^grim_reward_woodcutting);
+stat_advance(agility, ^grim_reward_agility);
+stat_advance(thieving, ^grim_reward_thieving);
+session_log(^log_adventure, "Quest complete: Grim Tales");
+~send_quest_complete2(^questlist_grim, grim_helmet, 200, ^grim_questpoints, "You have completed Grim Tales!", "4,000 Farming XP|5,000 Herblore XP|5,000 Constitution XP|14,000 Woodcutting XP|6,000 Agility XP|6,000 Thieving XP|Dwarven helmet");
