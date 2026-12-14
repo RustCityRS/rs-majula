@@ -1,0 +1,19 @@
+// Lunar Diplomacy's journal, row 70 of the quest list (cache 786 struct_581 param_847 = 70).
+// No source found: the cache quest struct has no stage text; every line is our wording, from the
+// sourced facts (the 2011 wiki's start point and requirements, the 2013 transcript's Lokar and Brundt).
+[label,questlist_lunar_diplomacy]
+def_string $text;
+if (%lunar_quest_main = 0) {
+    $text = "@dbl@I can start this quest by speaking to @red@Lokar Searunner @dbl@in @red@Rellekka@dbl@, near the western dock.||@dbl@To start I need @red@Lost City@dbl@, @red@The Fremennik Trials@dbl@, @red@Rune Mysteries @dbl@and @red@Shilo Village @dbl@complete, and @red@level 61 Crafting@dbl@, @red@40 Defence@dbl@, @red@49 Firemaking@dbl@, @red@60 Mining@dbl@, @red@5 Herblore@dbl@, @red@65 Magic @dbl@and @red@55 Woodcutting@dbl@.";
+} else if (%lunar_quest_main = ^lunar_diplomacy_started) {
+    if (inv_total(inv, lunar_seal_of_passage) > 0 | inv_total(worn, lunar_seal_of_passage) > 0) {
+        $text = "@dbl@I have a @red@Seal of Passage @dbl@from @red@Brundt the Chieftain@dbl@. I should take it to @red@Lokar Searunner @dbl@in @red@Rellekka @dbl@so he can sail me to the @red@Pirates' Cove@dbl@.";
+    } else {
+        $text = "@dbl@@red@Lokar Searunner @dbl@says I can reach the @red@Moon Clan @dbl@safely if I carry a @red@Seal of Passage@dbl@. I should ask @red@Brundt the Chieftain @dbl@in @red@Rellekka @dbl@for one.";
+    }
+} else if (%lunar_quest_main = ^lunar_diplomacy_complete) {
+    $text = "@red@QUEST COMPLETE!";
+} else {
+    $text = "@dbl@I have sailed to the @red@Pirates' Cove @dbl@with @red@Lokar Searunner@dbl@. The @red@captain @dbl@is on board.";
+}
+~quest_journal("Lunar Diplomacy", $text);

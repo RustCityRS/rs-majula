@@ -1,0 +1,104 @@
+// Lokar Searunner, Rellekka's west dock (cache 786 struct_581 param_850 = 0_40_57_60_40): the
+// start, the seal check and the sail to the Pirates' Cove. Dialogue: 2013 transcript, rev 8495653
+// ("Scourge of the Seas", "Setting Sail"); the quest is not known to have changed since 2011.
+// Requirements: cache 786 struct_581 params 871-884 (unboosted levels and the four quests).
+// No source found: Runecrafting at Lokar (the wiki says a talisman or Runecrafting 14, left to
+// the altar), Lokar's failure line for a missing quest (the skills one is the wiki's, reused),
+// his talk without a seal, the reply to "You don't look like a Fremennik yourself...", and the
+// sailing visuals (the player is moved at once).
+
+[proc,lunar_requirements_met]()(boolean)
+if (stat_base(crafting) < 61 | stat_base(defence) < 40 | stat_base(firemaking) < 49 | stat_base(mining) < 60 | stat_base(herblore) < 5 | stat_base(magic) < 65 | stat_base(woodcutting) < 55) {
+    return(false);
+}
+if (%zanaris ! ^zanaris_complete | %viking ! ^viking_complete | %runemysteries ! ^runemysteries_complete | %zombiequeen < ^zombiequeen_complete) {
+    return(false);
+}
+return(true);
+
+[opnpc1,lokar_searunner]
+if (%lunar_quest_main = 0) {
+    @lunar_lokar_start;
+}
+if (%lunar_quest_main = ^lunar_diplomacy_started) {
+    @lunar_lokar_sail;
+}
+// No source found: his talk after the sail (part 3).
+return;
+
+[label,lunar_lokar_start]
+if (~lunar_requirements_met = false) {
+    ~chatnpc("<p,neutral>Your skills are blatantly lacking. You need to go practice more!");
+    return;
+}
+~chatplayer("<p,neutral>Hello there.");
+~chatnpc("<p,neutral>Don't talk to me outerlander! I don't have time for the likes of you!");
+~chatplayer("<p,neutral>Hey! Don't call me outerlander! I'm known as the mighty <~get_viking_name>!");
+~chatnpc("<p,neutral>Can't say I've heard of you. So they let your sort into the clan nowadays? Wow. Things have really changed since I've been gone...");
+def_int $first = ~p_choice3("You don't look like a Fremennik yourself...", 1, "You've been away from these parts a while?", 2, "'Bye then.", 3);
+if ($first ! 2) {
+    // No source found: the reply to the first option; both end the talk.
+    return;
+}
+~chatplayer("<p,neutral>You've been away from these parts a while?");
+~chatnpc("<p,neutral>Oh, you haven't heard of the infamous Lokar, scourge of the northern seas?");
+~chatplayer("<p,neutral>Erm... no... That's you then, is it?");
+~chatnpc("<p,neutral>Forgotten already? Tch! I have no regrets about why I left!");
+def_int $second = ~p_choice2("Why did you leave?", 1, "'Bye then.", 2);
+if ($second = 2) {
+    return;
+}
+~chatplayer("<p,neutral>Why did you leave?");
+~chatnpc("<p,neutral>As a young man, I learnt that the Fremennik way of life was too slow for me... Oh, sure, every so often we got to go on big raiding parties, looting and pillaging the weaker islands around here for food and profit, but... Well, after a while, that was all I looked forward to doing. Growing crops, milking cows, catching and cooking food, the day to day activities of our life... THEY'RE SO BORING! No, I knew what I wanted to do, and that was attack innocent people going about their daily business, steal all their money, then spend it on wine, women and song!");
+~chatplayer("<p,neutral>Oh..... Kaaaaay.....");
+~chatnpc("<p,neutral>So I ran away from Rellekka to become a PIRATE! It's way more fun. Plus you get to see the world.");
+~chatplayer("<p,neutral>Was the world good then? Only, you seem to have returned to Rellekka after all.");
+~chatnpc("<p,neutral>Yes, I have returned here, but that's only because we're short on supplies.");
+~chatplayer("<p,neutral>I see. So where are you and your scurvy seadogs headed to next? Arrr shiver-me timbers!");
+~chatnpc("<p,neutral>You're trying my patience...");
+~chatplayer("<p,neutral>Sorry, got caught up in the moment.");
+~chatnpc("<p,neutral>Indeed. Well, the rest of the group are at Lunar Isle at the moment. It's where the Moon Clan live.");
+~chatplayer("<p,neutral>The Moon Clan... I think I've heard of them...");
+~chatnpc("<p,neutral>I'd be surprised if you hadn't, they're the Fremenniks' most hated enemy! They've been at war with them for hundreds of years! Hmmm. Actually, that might be a problem for you then.");
+~chatplayer("<p,neutral>A problem?");
+~chatnpc("<p,neutral>Yeah, they're a really powerful race of mages. They'd read your mind and see that you're a Fremennik straight away, then probably turn you inside out and feed you to the birds.");
+~chatplayer("<p,neutral>Cosmic. But you went there okay?");
+~chatnpc("<p,neutral>Yeah, but I think the Fremenniks are a bunch of losers. They probably picked up on that. Look, I know a way you'll be able to travel there without, you know, getting killed and that, if you fancy a trip!");
+def_int $third = ~p_choice2("Why not, I've always wondered what the state of my innards are!", 1, "No thanks, I'd like to live.", 2);
+if ($third = 2) {
+    return;
+}
+~chatplayer("<p,neutral>Why not, I've always wondered what the state of my innards are!");
+~chatnpc("<p,neutral>That's the spirit! Well, what you want to do is go and talk to Brundt the Chieftain and get a Seal of Passage from him.");
+~chatplayer("<p,neutral>A Seal of Passage? What's that?");
+~chatnpc("<p,neutral>Well, it shows that you're a diplomat for the Fremennik, so you'll have immunity from being killed and stuff. It's an ancient tradition not to attack anyone bearing a Seal of Passage, because they're probably on a diplomatic mission. Or well connected with powerful allies. Either way, killing them is usually a bad idea.");
+~chatplayer("<p,neutral>So I have to try and bring peace to two warring nations who have been fighting for centuries?!?!");
+~chatnpc("<p,neutral>What? I never said you had to bother trying to do that, you just have to pretend like you might. No skin off my nose if those losers want to get slaughtered by the Moon Clan, just more stuff for me to loot when they're all dead.");
+~chatplayer("<p,neutral>Well, I will try. I am the mighty <~get_viking_name>, after all!");
+~chatnpc("<p,neutral>Yes.....");
+~chatplayer("<p,neutral>So I just have to go talk to Brundt the Chieftain and tell him I want a Seal of Passage? That's it? Because in my experience simple tasks like that always seem to take longer than I expect...");
+~chatnpc("<p,neutral>Yeah, just go over and talk to the chief loser. You might have to tell him some rubbish he wants to hear, but that's it. Come back here when you got it, my supplies are loaded and I'm good to head back to our ship.");
+~chatplayer("<p,neutral>Okay, I'll be right back.");
+%lunar_quest_main = ^lunar_diplomacy_started;
+
+[label,lunar_lokar_sail]
+~chatnpc("<p,neutral>So you got that seal yet from Brundt the Chieftain? Can I leave this dump of a town?");
+if (~lunar_seal_held = false) {
+    // No source found: Lokar's talk without a seal; the talk ends after his question.
+    return;
+}
+~chatplayer("<p,neutral>Yup, I've got it right here!");
+~chatnpc("<p,neutral>Great! Then let's head back to my ship! You ready to go now?");
+def_int $ready = ~p_choice2("Arrr! Yar! Let's be on our way, yar!", 1, "Not just yet...", 2);
+if ($ready = 2) {
+    return;
+}
+~chatplayer("<p,neutral>Arrr! Yar! Let's be on our way, yar!");
+~chatnpc("<p,neutral>...Why are you talking like that?");
+~chatplayer("<p,neutral>Um... isn't that how pirates talk?");
+~chatnpc("<p,neutral>Only the very stupid ones... I suggest you DON'T talk like that to my crew. They will probably assume you are mocking them and kill you. So let's start again: Are you ready to go?");
+~chatplayer("<p,neutral>Why yes! Tally-ho!");
+~chatnpc("<p,neutral>I suppose that will have to do.");
+p_telejump(^lunar_cove_arrival);
+settimer(lunar_seal, 5);
+~chatnpc("<p,neutral>Here we are at the Pirates' Cove! You'll find the captain already on board.");
