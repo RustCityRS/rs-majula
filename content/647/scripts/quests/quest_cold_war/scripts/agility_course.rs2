@@ -1,0 +1,48 @@
+// The base's agility course and the Army Commander / Agility Instructor talks. Lines: W = wiki
+// oldid 6552410 (13 Nov 2012), "Agility Course". Cache: npcs peng_commander, peng_agility_instructor
+// (op1 Talk-to), varbit peng_agility_state (2 bits of peng_var).
+// No source found: the course's obstacles. The cache's only op'd course loc is peng_agility_steps01
+// (op1 Climb, "Ice steps"); it stands for the lap here, setting peng_agility_state to 1.
+
+[opnpc1,peng_commander]
+if (~cold_war_in_progress = false | %peng_quest < ^cold_war_course) {
+    // No source found: a player outside the quest.
+    ~chatnpc("<p,neutral>Move along!");
+    return;
+}
+if (~cold_war_talk_gate = false) {
+    return;
+}
+~chatplayer("<p,neutral>All those penguins, what are they doing?");
+~chatnpc("<p,neutral>Ah, they are doing drills! Getting ready for the invasion. What a glorious day that will be!");
+~chatplayer("<p,neutral>Invasion? Of...");
+~chatnpc("<p,neutral>Yes, yes, I know we all get excited. But, I need you to get out of the way. Move along!");
+
+[oploc1,peng_agility_steps01]
+if (~cold_war_in_progress = false | %peng_quest ! ^cold_war_course) {
+    mes("Nothing interesting happens.");
+    return;
+}
+%peng_agility_state = 1;
+mes("You complete a lap of the course.");
+
+[opnpc1,peng_agility_instructor]
+if (~cold_war_in_progress = false | %peng_quest < ^cold_war_course) {
+    // No source found: a player outside the quest.
+    ~chatnpc("<p,neutral>Keep moving, soldier!");
+    return;
+}
+if (~cold_war_talk_gate = false) {
+    return;
+}
+if (%peng_quest = ^cold_war_course & %peng_agility_state = 0) {
+    // No source found: the instructor's talk before a lap.
+    ~chatnpc("<p,neutral>Complete a lap of the course, soldier!");
+    return;
+}
+~chatnpc("<p,neutral>Well done soldier! You've successfully completed the physical. You're free to do as you like.");
+~chatplayer("<p,neutral>What do I do now?");
+~chatnpc("<p,neutral>Just go through the gate in the fence and use the same door you came out of. You can come back whenever you like to tone up your body.");
+if (%peng_quest = ^cold_war_course) {
+    ~cold_war_set_progress(^cold_war_next_step);
+}
