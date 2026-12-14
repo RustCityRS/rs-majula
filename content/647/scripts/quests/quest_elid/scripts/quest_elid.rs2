@@ -13,7 +13,7 @@ session_log(^log_adventure, "Quest complete: Spirits of the Elid");
 if (last_useitem = elid_statuette & %elidquest = ^elid_has_statuette) {
     inv_del(inv, elid_statuette, 1);
     mes("You place the statuette on the plinth.");
-    queue(elid_quest_complete, 0);
+    queue(elid_quest_complete, 0, 0);
     return;
 }
 ~displaymessage(^dm_default);
@@ -77,12 +77,16 @@ mes("You climb down the crevice.");
 p_telejump(0_52_145_43_32);
 
 // Golem doors: the golem guards its door.
-[oploc1,elid_golem_door_black]
-if (npc_find(coord, elid_golem_black, 5, 0) = true) {
-    return;
-}
-npc_add(coord, elid_golem_black, 500);
-~chatnpc_specific("Golem", elid_golem_black, "<p,angry>You may not pass!");
+[oploc1,elid_blackgolem_door] ~elid_golem_guard(elid_golem_black, 0_52_149_44_20);
+[oploc1,elid_whitegolem_door] ~elid_golem_guard(elid_golem_white, 0_52_149_37_6);
+[oploc1,elid_greygolem_door] ~elid_golem_guard(elid_golem_grey, 0_52_149_46_11);
 
-[ai_queue4,elid_golem_black]
+[proc,elid_golem_guard](npc $golem, coord $at)
+npc_add($at, $golem, 500);
+~chatnpc_specific("Golem", $golem, "<p,angry>You may not pass!");
+
+[ai_queue4,elid_golem_black] @elid_golem_gone;
+[ai_queue4,elid_golem_white] @elid_golem_gone;
+[ai_queue4,elid_golem_grey] @elid_golem_gone;
+[label,elid_golem_gone]
 mes("The Golem disappears, but will be back to defend his door.");
