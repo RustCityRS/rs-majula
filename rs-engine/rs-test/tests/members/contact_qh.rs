@@ -10,6 +10,7 @@ use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_ver::TypeId;
@@ -244,6 +245,77 @@ fn the_priest_completes_the_quest() {
         let after = engine.harness_player(client.pid).unwrap().stats.xp[THIEVING];
         assert_eq!(after - before, 70000, "7,000 Thieving XP");
         assert_eq!(total(engine, &client, "contact_lantern"), 1, "the lamp");
+        no_errors(errs);
+    });
+}
+
+fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.y(), c.z())
+}
+
+/// l43_80 (14, 10): the barricaded trapdoor in Sophanem. Jex's trick (stage 20) opens it onto
+/// the dungeon's entrance, 2_51_144_55_58.
+#[test]
+fn the_barricaded_trapdoor_stays_shut_until_jex_shows_the_trick() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let (x, z) = (43 * 64 + 14, 80 * 64 + 10);
+        let loc = id(engine, "loc", "contact_ladder_barricaded");
+
+        let mut client = login(engine, "contact_t1", 10);
+        engine.harness_telejump(client.pid, x - 1, 0, z);
+        engine.cycle();
+        client.packets();
+        client.op_loc(1, x, z, loc);
+        let t = converse(engine, &mut client, &[], 60);
+        assert!(t.said("barricaded shut"), "{:?}", t.texts);
+        assert_eq!(get(engine, &client, "contact_been_downstairs"), 0);
+        assert_ne!(coord(engine, &client).1, 2);
+
+        let mut client = login(engine, "contact_t2", 20);
+        engine.harness_telejump(client.pid, x - 1, 0, z);
+        engine.cycle();
+        client.packets();
+        client.op_loc(1, x, z, loc);
+        let t = converse(engine, &mut client, &[], 60);
+        assert!(t.said("trick that Jex showed you"), "{:?}", t.texts);
+        for _ in 0..4 {
+            engine.cycle();
+        }
+        assert_eq!(get(engine, &client, "contact_been_downstairs"), 1);
+        assert_eq!(coord(engine, &client), (51 * 64 + 55, 2, 144 * 64 + 58));
+        no_errors(errs);
+    });
+}
+
+/// l51_144 plane 2 (26, 56): a spike trap. Unsearched it hits for 140-180 life points (wiki,
+/// Contact! dungeon step); the avoiding roll is the build's own, so retry until one lands.
+#[test]
+fn a_spike_trap_costs_140_to_180_life_points() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let (x, z) = (51 * 64 + 26, 144 * 64 + 56);
+        let loc = id(engine, "loc", "contact_spiketrap_floor");
+        let mut client = login(engine, "contact_t3", 20);
+        let mut lost = None;
+        for _ in 0..30 {
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.stats.levels[16] = 1;
+            player.stats.base_levels[16] = 1;
+            life::set(player, 990);
+            engine.harness_telejump(client.pid, x, 2, z + 2);
+            engine.cycle();
+            client.packets();
+            client.op_loc(1, x, z, loc);
+            let t = converse(engine, &mut client, &[], 60);
+            if t.said("You trigger a spike trap!") {
+                lost = Some(990 - life::get(engine, client.pid));
+                break;
+            }
+        }
+        let lost = lost.expect("a trap in thirty searches");
+        assert!((140..=180).contains(&lost), "lost {lost}");
         no_errors(errs);
     });
 }
