@@ -141,6 +141,8 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Co
     settle(engine, client, 3);
     talk_to(client, nid);
     let talk = converse(engine, client, choices, 300);
+    let errors = engine.script_errors.take();
+    assert!(errors.is_empty(), "script errors: {errors:?}; {:?}", talk.texts);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
 }
@@ -261,7 +263,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     engine
         .harness_player(client.pid)
-        .unwrap()
+        .expect("the player is still on")
         .invs
         .get(&inv)
         .unwrap()
@@ -326,6 +328,8 @@ fn talk_npc(
     settle(engine, client, 3);
     talk_to(client, nid);
     let talk = converse(engine, client, choices, 300);
+    let errors = engine.script_errors.take();
+    assert!(errors.is_empty(), "script errors: {errors:?}; {:?}", talk.texts);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
 }
