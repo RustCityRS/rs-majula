@@ -50,9 +50,14 @@ if (inv_getobj(worn, ^wearpos_rhand) ! null | inv_getobj(worn, ^wearpos_lhand) !
 }
 ~mesbox("You tell Juna some stories of your adventures.");
 ~tog_juna("<p,neutral>Your stories have entertained me. I will let you into the cave for a short time.");
-if (~quest_intro(struct_616) = false) {
+// The cache has no quest-start window text for this quest (struct_616 has no param_948 to
+// param_952, which the window needs), so the start is asked in the chat box. The question's wording
+// is unsourced.
+if (~p_choice2_header("Yes.", 1, "No.", 2, "Start the Tears of Guthix quest?") = 2) {
+    ~chatplayer("<p,neutral>No.");
     return;
 }
+~chatplayer("<p,neutral>Yes.");
 %tog_juna_bowl = ^tog_started;
 ~tog_juna("<p,neutral>But first you will need to make a bowl in which to collect the tears.");
 ~tog_juna("<p,neutral>There is a cave on the south side of the chasm that is similarly infused with the power of Guthix. The stone in that cave is the only substance that can catch the Tears of Guthix.");

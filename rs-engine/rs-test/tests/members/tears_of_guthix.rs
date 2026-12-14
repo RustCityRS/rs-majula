@@ -8,7 +8,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
-use rs_test::names::{BACKPACK, com};
+use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse};
 use rs_ver::TypeId;
@@ -158,11 +158,11 @@ fn item_on_item(engine: &mut Engine, client: &mut HarnessClient, a: (u16, &str),
 }
 
 #[test]
-fn juna_starts_the_quest_after_a_story_and_the_window() {
+fn juna_starts_the_quest_after_a_story() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "tog_starter", 0);
-        let t = talk(engine, &mut client, &["Okay..."]);
+        let t = talk(engine, &mut client, &["Okay...", "Yes."]);
         says(
             &t,
             &[
@@ -173,15 +173,6 @@ fn juna_starts_the_quest_after_a_story_and_the_window() {
                 "Your stories have entertained me. I will let you into the cave for a short time.",
             ],
         );
-        assert!(
-            engine
-                .harness_player(client.pid)
-                .unwrap()
-                .is_interface_open((com("quest_intro:startyes_layer") >> 16) as u16),
-            "the quest-start window opens"
-        );
-        client.resume_pausebutton(com("quest_intro:startyes_layer"), 0xFFFF);
-        let t = converse(engine, &mut client, &[], 60);
         says(
             &t,
             &[
