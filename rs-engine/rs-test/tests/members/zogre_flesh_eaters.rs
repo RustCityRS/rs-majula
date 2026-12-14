@@ -139,7 +139,7 @@ fn grish_turns_away_a_player_who_is_too_green() {
             engine,
             &mut client,
             "zogre_ogre_shaman",
-            &["Can I help in any way?"],
+            &["What are Zogres?", "Can I help in any way?"],
         );
         says(
             &t,
@@ -162,7 +162,7 @@ fn grish_offers_the_quest_and_gives_food_and_potions_on_yes() {
             engine,
             &mut client,
             "zogre_ogre_shaman",
-            &["Can I help in any way?"],
+            &["What are Zogres?", "Can I help in any way?"],
         );
         says(
             &t,
