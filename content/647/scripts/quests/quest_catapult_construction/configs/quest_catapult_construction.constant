@@ -1,0 +1,63 @@
+// Catapult Construction's stages: varbit catcon_main (bits 0-5 of varp catcon_1).
+// 2011's: cache 786 fixes the end values (quest config: ^catapult_construction_complete in
+// general/configs/quest.constant) and the multinpc rows: the catapult engineer (catcon_catapult_engineer)
+// shows at stages 10, 15, 16, 18, 19, 20, 25, 30 and 35 and the drunken sailor stands at 20 and
+// sleeps from 25 to 60, so every stage below is one of those.
+// No source found: what each stage means. The names and meanings are our own, taken from the order
+// of Transcript:Catapult Construction (runescape.wiki rev 36858469).
+^catcon_not_started = 0
+// Accepted at the quest-start window.
+^catcon_accepted = 2
+// Agreed to go and speak to General Hining.
+^catcon_agreed = 5
+// General Hining gave permission and the engineer's letter.
+^catcon_permission = 10
+// Letter delivered to the catapult engineer.
+^catcon_letter_delivered = 15
+// Told the engineer that General Hining asked for him.
+^catcon_told_engineer = 16
+// Reached the engineer's "complicated" line.
+^catcon_complicated = 18
+// Catapult schematics received.
+^catcon_schematics = 20
+// Rolad has sent the player to Port Sarim for Thaki.
+^catcon_rolad = 25
+// Thaki refused the player for want of a sailor's hat.
+^catcon_thaki_refused = 30
+// Metal catapult parts received.
+^catcon_metal_parts = 35
+// Catapult repaired.
+^catcon_repaired = 40
+// Catapult testing started.
+^catcon_testing = 45
+// All three boulders hit: the reward waits.
+^catcon_tested = 50
+
+// Making the wooden parts (Transcript: "It looks like you will need 10 planks ... 90 nails").
+// No source found: the levels asked (Construction and Fletching) and the saw; the wiki transcript
+// says only that the quest asks for "good Construction and Fletching skills".
+^catcon_planks = 10
+^catcon_nails = 90
+^catcon_construction_level = 44
+^catcon_fletching_level = 42
+
+// No source found: the catapult test's start values and the three boulders' (power, aim) pairs.
+// The power is catcon_2x1_x (0-6, the power bar's six segments); the aim is catcon_2x1_y.
+^catcon_power_start = 0
+^catcon_power_max = 6
+^catcon_aim_start = 5
+^catcon_aim_min = 0
+^catcon_aim_max = 10
+^catcon_rock1_power = 2
+^catcon_rock1_aim = 3
+^catcon_rock2_power = 4
+^catcon_rock2_aim = 7
+^catcon_rock3_power = 6
+^catcon_rock3_aim = 5
+
+// The reward: the wiki's "2,000 coins, 30 noted teak planks and an adamant halberd", 15,000
+// Construction xp and 5,000 Fletching xp (quest points: ^catapult_construction_questpoints).
+^catcon_reward_coins = 2000
+^catcon_reward_planks = 30
+^catcon_reward_construction_xp = 150000
+^catcon_reward_fletching_xp = 50000
