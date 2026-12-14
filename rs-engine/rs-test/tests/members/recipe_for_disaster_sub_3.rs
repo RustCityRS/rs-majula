@@ -11,8 +11,10 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
-use rs_test::names::BACKPACK;
+use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
+use rs_test::server;
+use rs_test::talk::converse;
 use rs_ver::TypeId;
 
 /// Pirate Pete's loc (`hundred_pirate_base`), map l29_83 tile 6,11.
@@ -137,5 +139,65 @@ fn fishcake_before_the_quest_does_nothing() {
             varpbit_named(engine, &client, "hundred_pirate_quest_var"),
             0
         );
+    });
+}
+
+fn qp(engine: &Engine, client: &HarnessClient) -> i32 {
+    let v = engine.cache.varps.get_by_debugname("qp").unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+}
+
+/// Inspecting Pete at the start (0) has Aris explain the fishcakes and starts
+/// the quest (10).
+#[test]
+fn inspecting_pete_starts_the_quest() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rfd_pete_start", 0);
+        let pete = engine
+            .cache
+            .locs
+            .get_by_debugname("hundred_pirate_base")
+            .unwrap()
+            .id;
+        client.op_loc(1, PETE.0, PETE.1, pete);
+        converse(engine, &mut client, &[], 80);
+        assert_eq!(
+            varpbit_named(engine, &client, "hundred_pirate_quest_var"),
+            10
+        );
+    });
+}
+
+/// Finishing the quest pays its one quest point.
+#[test]
+fn completion_pays_one_quest_point() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rfd_pete_qp", 60);
+        let before = qp(engine, &client);
+        feed_pete(engine, &mut client);
+        assert_eq!(qp(engine, &client) - before, 1);
+    });
+}
+
+/// The quest list's row 164 (View) opens the quest's journal, started and
+/// complete.
+#[test]
+fn the_quest_list_row_opens_the_journal() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rfd_pete_journal", 110);
+        client.if_button(1, com("questlist_v4:quests"), 164, rs_ver::TypeId::NULL);
+        let mut texts = Vec::new();
+        for _ in 0..3 {
+            engine.cycle();
+            texts.extend(server::settexts(&client.packets()));
+        }
+        let all: String = texts.iter().map(|(_, t)| t.as_str()).collect::<Vec<_>>().join(" ");
+        assert!(all.contains("Recipe for Disaster: Freeing Pirate Pete"), "{all:?}");
+        assert!(all.contains("QUEST COMPLETE"), "{all:?}");
     });
 }
