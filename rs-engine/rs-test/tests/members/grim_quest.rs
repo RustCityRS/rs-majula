@@ -111,6 +111,16 @@ fn login(engine: &mut Engine, name: &str) -> HarnessClient {
 
 /// Talks to Sylas, taking `choices`.
 fn talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    talk_for(engine, client, choices, 300)
+}
+
+/// As [`talk`], for at most `ticks`: a talk with nothing to say must not idle the player out.
+fn talk_for(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    choices: &[&str],
+    ticks: usize,
+) -> Conversation {
     let want = engine
         .cache
         .npcs
@@ -140,9 +150,15 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Co
     engine.harness_telejump(client.pid, at.0, 0, at.1);
     settle(engine, client, 3);
     talk_to(client, nid);
-    let talk = converse(engine, client, choices, 300);
+    let talk = converse(engine, client, choices, ticks);
     let errors = engine.script_errors.take();
     assert!(errors.is_empty(), "script errors: {errors:?}; {:?}", talk.texts);
+    assert!(
+        engine.harness_player(client.pid).is_some(),
+        "the player was gone after {:?} {:?}",
+        talk.texts,
+        talk.messages
+    );
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
 }
@@ -330,6 +346,12 @@ fn talk_npc(
     let talk = converse(engine, client, choices, 300);
     let errors = engine.script_errors.take();
     assert!(errors.is_empty(), "script errors: {errors:?}; {:?}", talk.texts);
+    assert!(
+        engine.harness_player(client.pid).is_some(),
+        "the player was gone after {:?} {:?}",
+        talk.texts,
+        talk.messages
+    );
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
 }
@@ -423,7 +445,7 @@ fn sylas_wants_the_feather_only_once() {
         let t = talk(engine, &mut client, &["I should be off, I think."]);
         says(&t, &["Ah! Good work."]);
         give_feather(engine, &client);
-        let t = talk(engine, &mut client, &["I should be off, I think."]);
+        let t = talk_for(engine, &mut client, &["I should be off, I think."], 40);
         assert!(!t.said("Ah! Good work."), "{:?}", t.texts);
         assert_eq!(held(engine, &client, "grim_griffin_feather"), 1);
         no_errors(engine);
