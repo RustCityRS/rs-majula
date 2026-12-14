@@ -132,11 +132,20 @@ fn set_stage(engine: &mut Engine, client: &HarnessClient, stage: i32) {
         .set(v.g2(), VarValue::Int((old & !0x3F) | stage));
 }
 
+const HUNTER: usize = 21;
+
 fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
+    login_hunter(engine, name, stage, 27)
+}
+
+fn login_hunter(engine: &mut Engine, name: &str, stage: i32, hunter: u8) -> HarnessClient {
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     settle(engine, &mut client, 10);
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.stats.levels[HUNTER] = hunter;
+    player.stats.base_levels[HUNTER] = hunter;
     set_stage(engine, &client, stage);
     let (x, z) = beside(CHARLIE.0, 0, CHARLIE.1);
     engine.harness_telejump(client.pid, x, 0, z);
@@ -205,5 +214,33 @@ fn without_a_ferret_charlie_only_asks() {
         let t = talk(engine, &mut client, &[]);
         says(&t, &["Ah, hello again. Have you had any luck finding a clue as to Nickloaus' whereabouts yet?"]);
         assert_eq!(stage(engine, &client), 5);
+    });
+}
+
+#[test]
+fn charlie_will_not_start_below_hunter_27() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_hunter(engine, "ep_lowhunter", 0, 26);
+        let t = talk(engine, &mut client, &["Ah, you sound like someone who needs a quest doing!"]);
+        assert!(!t.said("Okay, thanks."), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 0);
+        no_script_errors(engine, "low hunter");
+    });
+}
+
+#[test]
+fn charlie_after_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_done", 40);
+        let t = talk(engine, &mut client, &[]);
+        says(
+            &t,
+            &[
+                "Hi, how are you getting on with that ferret?",
+                "Well he seems to be just as vicious as the one we lost, but we're still very grateful for your help in acquiring him.",
+            ],
+        );
     });
 }
