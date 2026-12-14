@@ -178,7 +178,7 @@ fn loc_name(engine: &Engine, x: u16, z: u16) -> Option<String> {
         .locs
         .iter()
         .find(|loc| loc.visible() && loc.is_at(x, z))?;
-    engine.cache.locs.get_by_id(loc.id()).map(|t| t.debugname.clone())
+    engine.cache.locs.get_by_id(loc.id()).and_then(|t| t.debugname.as_ref().map(|n| n.to_string()))
 }
 
 fn tree_id(engine: &Engine, name: &str) -> TypeId {
