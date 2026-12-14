@@ -1,0 +1,12 @@
+// Missing My Mummy's stages: varbit mom2_main (bits 0-5 of mom2_base1). Quest config 77
+// (masterquestvarpbit=mom2_main,10,60) starts the quest at 10 and completes it at 60.
+^mom2_not_started = 0
+^mom2_started = 10
+// Leela has been shown the scroll of the dead (inferred from mom2_completion.cs2: "if mom2_main = 20 & pct > 75 then 50").
+^mom2_translated = 20
+// More than 75% of Senliten's mummy restored: back to Leela for the reward.
+^mom2_restored = 50
+
+// 2011 wiki (Missing My Mummy, 13 May 2011): the rewards.
+^mom2_reward_coins = 5000
+^mom2_reward_xp = 70000

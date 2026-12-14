@@ -1,0 +1,25 @@
+// Missing My Mummy's journal, View on the quest list's row 155 (quest_list.rs2).
+// No source found: the wording of every stage (the 2011 journal text was not read). Each line is
+// the shortest the quest's own sourced facts give (2011 wiki: start point Leela in Draynor
+// Village, the skill and quest requirements, Leela's briefing in the start dialogue).
+[label,questlist_mom2]
+def_string $text;
+if (%mom2_main = ^mom2_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Leela @dbl@in @red@Draynor Village@dbl@.||@dbl@To complete this quest I need:|<~mom2_req_text(stat_base(magic) >= 35)>Level 35 Magic|<~mom2_req_text(stat_base(crafting) >= 35)>Level 35 Crafting|<~mom2_req_text(stat_base(prayer) >= 35)>Level 35 Prayer|<~mom2_req_text(stat_base(cooking) >= 35)>Level 35 Cooking|<~mom2_req_text(stat_base(construction) >= 35)>Level 35 Construction|<~mom2_req_text(%princequest = ^prince_complete)>Prince Ali Rescue|<~mom2_req_text(%prieststart = ^priest_complete)>The Restless Ghost";
+} else if (%mom2_main = ^mom2_complete) {
+    $text = "@str@I went to the pyramid near Uzer, put the Pharaoh Queen back together and told Leela.||@red@QUEST COMPLETE!";
+} else if (%mom2_main >= ^mom2_restored) {
+    $text = "@str@I went to the pyramid near Uzer and put the Pharaoh Queen back together.||@dbl@I should tell @red@Leela @dbl@in @red@Draynor Village @dbl@that my task is done.";
+} else if (%mom2_main >= ^mom2_translated) {
+    $text = "@dbl@@red@Leela @dbl@knows what the scroll says. I need to restore the @red@Pharaoh Queen @dbl@in the pyramid near @red@Uzer@dbl@.";
+} else {
+    $text = "@dbl@@red@Leela @dbl@wants me to head to an ancient pyramid on the coast, close to @red@Uzer@dbl@, and talk to the mummy who was buried there.";
+}
+~quest_journal("Missing My Mummy", $text);
+
+// The requirement list's strikethrough tag when met.
+[proc,mom2_req_text](boolean $met)(string)
+if ($met = true) {
+    return("@str@");
+}
+return("@dbl@");

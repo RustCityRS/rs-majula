@@ -1,0 +1,70 @@
+// Missing My Mummy's start and end at Leela, Draynor Village (2011 wiki, 13 May 2011; the
+// transcript's "Talking to Leela").
+// Pending their PRs: The Golem, Icthlarin's Little Helper and Gertrude's Cat are also required;
+// their varps are not on this base, so the check leaves them out for now.
+[proc,mom2_leela_available](boolean)
+if (%prieststart ! ^priest_complete) {
+    return(false);
+}
+if (%mom2_main = ^mom2_not_started) {
+    if (stat_base(magic) >= 35 & stat_base(crafting) >= 35 & stat_base(prayer) >= 35 & stat_base(cooking) >= 35 & stat_base(construction) >= 35) {
+        return(true);
+    }
+    return(false);
+}
+if (%mom2_main = ^mom2_started | %mom2_main = ^mom2_translated | %mom2_main = ^mom2_restored) {
+    return(true);
+}
+return(false);
+
+[label,mom2_leela]
+if (%mom2_main = ^mom2_not_started) {
+    ~chatnpc("<p,happy>Thank you. Al Kharid will forever owe you a debt for your help. In fact, I have something else I am working on, and you seem to have the first-hand knowledge of desert religions and burial rites to help me.");
+    ~chatnpc("<p,quiz>Would you be interested in this quest?");
+    if (~quest_intro(struct_160) = false) {
+        ~chatplayer("<p,neutral>I'd rather not be involved in another quest just now.");
+        ~chatnpc("<p,neutral>Maybe later then.");
+        return;
+    }
+    ~chatplayer("<p,happy>Yes, I am glad all my time wandering around pyramids was useful. Another quest seems just about right for me now.");
+    ~chatnpc("<p,neutral>Well, I guess you want instructions then. I want you to head off to an ancient pyramid and talk to the inhabitant.");
+    ~chatplayer("<p,quiz>Sounds simple enough, if a less than complete description. Where is this pyramid situated and what sort of information do you want from the inhabitant?");
+    ~chatnpc("<p,neutral>The pyramid we are after is on the coast, close to Uzer; in fact, it pre-dates Uzer, so is very ancient indeed.");
+    ~chatnpc("<p,neutral>In those days, the pyramids did not have tops so are more properly called mastaba. We will stick with pyramid though, it is easier that way.");
+    ~chatplayer("<p,quiz>And the inhabitant?");
+    ~chatnpc("<p,neutral>That could be more of a problem, I admit. The inhabitant I wish for you to contact is the mummy who was buried there, or whatever part of her turns out to be capable of communication.");
+    ~chatnpc("<p,neutral>She is an ancient, wise Pharaoh Queen and I guess that she will be well guarded in the usual fiendish ways.");
+    ~chatplayer("<p,quiz>How can you be sure that this mummy won't decide to dismember me?");
+    ~chatnpc("<p,neutral>I do not think I ever mentioned that it would be totally safe, that is why I am offering a nice cash bounty for you if you can make satisfactory contact.");
+    ~chatnpc("<p,neutral>You will find that I have enabled you to access some doors and passages that mere robbers would not be able to use, though, so it should be relatively easy where entry is concerned.");
+    ~chatplayer("<p,quiz>How can you be sure of that?");
+    ~chatnpc("<p,neutral>Worry about it not - trust me when I say it has been sorted out. Enough chit-chat, though, you have a journey to make.");
+    %mom2_main = ^mom2_started;
+    ~send_quest_progress(^questlist_mom2, %mom2_main, ^mom2_complete);
+    return;
+}
+if (%mom2_main = ^mom2_restored) {
+    ~chatplayer("<p,happy>I have reconstructed the Pharaoh Queen; my task is done.");
+    ~chatnpc("<p,happy>That you have; she contacted me in a vision and seems most lucid. The information she will be able to impart will be of incalculable value. As promised, there is a reward for you.");
+    queue(mom2_quest_complete, 0, 0);
+    return;
+}
+// Stages 10 and 20: only "Ah, you are back..." and the no-item answer are in the transcript;
+// part 2 adds the item branches. No source found: 20's greeting beyond the transcript's.
+if (%mom2_main = ^mom2_started) {
+    ~chatnpc("<p,neutral>Ah, you are back. Do you have any news of the pyramid and its inhabitant?");
+    ~chatplayer("<p,sad>Nothing yet, sorry.");
+    return;
+}
+~chatnpc("<p,happy>Hello again. Now we know what we are doing, things should progress speedily.");
+
+[queue,mom2_quest_complete]
+inv_add(inv, coins, ^mom2_reward_coins);
+stat_advance(hitpoints, ^mom2_reward_xp);
+%mom2_main = ^mom2_complete;
+~send_quest_progress(^questlist_mom2, %mom2_main, ^mom2_complete);
+session_log(^log_adventure, "Quest complete: Missing My Mummy");
+// No source found: the scroll's picture and zoom, and the Constitution XP lamp (no such object in
+// the cache), so the experience is given directly.
+~send_quest_complete2(^questlist_mom2, coins, 250, ^mom2_questpoints, "You have completed Missing My Mummy!", "5,000 coins.|7,000 Constitution XP.");
+if_settext(questscroll_ver3:quest_reward1_ver3, "1 Quest Point.");
