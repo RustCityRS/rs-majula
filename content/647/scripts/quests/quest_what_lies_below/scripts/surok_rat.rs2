@@ -1,0 +1,189 @@
+// What Lies Below, part one: Rat Burgiss's camp, the folder and Surok's library.
+// Dialogue: the RuneScape Wiki's Transcript:What_Lies_Below (action=raw; page created 2014, so
+// revisions after May 2011 may differ; the 2020 and later edits are not separable here).
+// Not ported: the Task System's "About the Task System..." option (as every Task System npc here).
+
+[proc,surok_set_progress](int $stage)
+%surok_quest = $stage;
+~send_quest_progress(^questlist_what_lies_below, %surok_quest, ^surok_complete);
+
+[opnpc1,surok_rat]
+switch_int (%surok_quest) {
+    case ^surok_not_started : @surok_rat_start;
+    case ^surok_started : @surok_rat_folder;
+    case ^surok_letter_given : @surok_rat_letter;
+    case default : @surok_rat_after;
+}
+
+[label,surok_rat_start]
+~chatplayer("<p,neutral>Hello there!");
+~chatnpc("<p,neutral>Oh, hello. I'm Rat.");
+~chatplayer("<p,neutral>You're a what?");
+~chatnpc("<p,neutral>No, no. My name is Rat. Rat Burgiss.");
+~chatplayer("<p,neutral>Ohhhhh, well, what's up, Ratty?");
+~chatnpc("<p,neutral>It's Rat, thank you. And I, uh...heh...I seem to be in a bit of trouble here, as you can probably see.");
+~chatplayer("<p,neutral>Why, what seems to be the matter?");
+~chatnpc("<p,neutral>Well, I'm a trader by nature and I was on the way to Varrock with my cart here when I was set upon by outlaws! They ransacked my cart and stole some very important papers that I must get back.");
+def_int $option = ~p_choice4("That's awful! You're lucky to be alive!", 1, "The papers were the only valuable thing you had?", 2, "Shall I get them back for you?", 3, "Oh dear. Well, I hope you get to Varrock okay!", 4);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>That's awful! You're lucky to be alive!");
+    ~chatnpc("<p,neutral>Yes, I know! I don't know how I survived.");
+    ~chatplayer("<p,neutral>Maybe you weren't worth killing?");
+    ~chatnpc("<p,neutral>...");
+    ~chatnpc("<p,neutral>Look, do you want to help me or not?");
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>The papers were the only valuable thing you had?");
+    ~chatnpc("<p,neutral>Uh...yes. I guess so.");
+    ~chatplayer("<p,neutral>So you don't sell anything worth having?");
+    ~chatnpc("<p,neutral>Ah! Uhh...no, not really.");
+    ~chatplayer("<p,neutral>You're not much of a trader are you?");
+    ~chatnpc("<p,neutral>No...I mean yes... Look, that's besides the point. Can you help me?");
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>Shall I get them back for you?");
+    ~chatnpc("<p,neutral>You mean you want to help?");
+} else {
+    ~chatplayer("<p,neutral>Oh dear. Well, I hope you get to Varrock okay!");
+    ~chatnpc("<p,neutral>Uh...so you can't help me?");
+    ~chatplayer("<p,neutral>Sorry. I'm a bit busy right now.");
+    ~chatnpc("<p,neutral>Don't you want another quest?");
+    ~chatplayer("<p,neutral>No thanks. I'm too busy right now.");
+    ~chatnpc("<p,neutral>Well, fine!");
+    ~chatplayer("<p,neutral>Fine!");
+    ~chatnpc("<p,neutral>Good!");
+    ~chatplayer("<p,neutral>Good!!");
+    ~chatnpc("<p,neutral>So go then!");
+    ~chatplayer("<p,neutral>I'm going!");
+    ~chatnpc("<p,neutral>Go then!");
+    ~chatplayer("<p,neutral>I'm gone!");
+    return;
+}
+// No source found: the quest overview scroll; a plain two-option menu stands in for it.
+def_int $accept = ~p_choice2("Accept Quest", 1, "Not Right Now", 2);
+if ($accept = 2) {
+    ~chatplayer("<p,neutral>No, sorry, I have to go!");
+    ~chatnpc("<p,neutral>Oh well. I'll just wait here then and maybe some nice person will help me. Perhaps...one day...");
+    ~chatplayer("<p,neutral>Uh, are you guilt tripping me?");
+    ~chatnpc("<p,neutral>No! Not at all! Nuh-uh! Nope! Hardly! Noooo, no no no! Well, maybe a bit...");
+    ~chatplayer("<p,neutral>Well, good luck with that!");
+    ~chatnpc("<p,neutral>Thanks!");
+    ~chatplayer("<p,neutral>No, that's not what...oh, never mind!");
+    return;
+}
+~chatplayer("<p,neutral>Of course! Tell me what you need me to do.");
+~chatnpc("<p,neutral>Right, now I heard those outlaws say something about having a small campsite somewhere to the west of the Grand Exchange. They headed off to the north-west of here, taking five pages with them.");
+~surok_set_progress(^surok_started);
+%surok_foldercheck = 0;
+~surok_give_folder;
+~chatnpc("<p,neutral>Kill the outlaws and get those papers back from them for me. Here's a folder in which you can put the pages. Be careful, though; those outlaws are tough. When you find all 5 pages, put them in the folder and bring them back to me!");
+~chatplayer("<p,neutral>Don't worry, Ratty! I won't let you down!");
+~chatnpc("<p,neutral>...");
+
+[proc,surok_give_folder]
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, surok_rat_emptyfolder, 1);
+mes("Rat gives you an empty folder.");
+
+[label,surok_rat_folder]
+~chatplayer("<p,neutral>Hello there!");
+if (inv_total(inv, surok_rat_fullfolder) > 0) {
+    ~chatnpc("<p,neutral>Ah, hello again.");
+    ~chatplayer("<p,neutral>I got your pages back!");
+    ~chatnpc("<p,neutral>Excellent! I knew you could help! Let me take those from you, there.");
+    inv_del(inv, surok_rat_fullfolder, 1);
+    inv_del(inv, surok_paper, inv_total(inv, surok_paper));
+    ~chatnpc("<p,neutral>Now, I liked the way you handled yourself on that last little 'mission' I gave you there, so I'm going to let you in on a little secret!");
+    ~chatplayer("<p,neutral>Wait! Wait! Let me guess! You're actually a rich prince in disguise who wants to help poor people like me!?");
+    ~chatnpc("<p,neutral>Uhhh...no. No, that's not it. You know, on second thought, I think I'll keep my secret for now. Look, instead, you can do another job for me.");
+    ~chatplayer("<p,neutral>All work and no play makes Player a dull adventurer!");
+    ~surok_set_progress(^surok_letter_given);
+    %surok_foldercheck = 0;
+    inv_add(inv, surok_letter1, 1);
+    ~chatnpc("<p,neutral>Yes, well, I'm sure that may be the case. However, what I want you to do is take this letter to someone for me. It's in a different language so, trust me, you won't be able to read it. Take it to a wizard named Surok Magis who resides in the Varrock Palace Library. I'll see about some sort of reward for your work when I get myself sorted out here.");
+    ~chatplayer("<p,neutral>Letter. Wizard. Varrock. Library. Got it!");
+    ~chatnpc("<p,neutral>Yes, good luck then.");
+    return;
+}
+~chatnpc("<p,neutral>Hello again! How are things going?");
+~chatplayer("<p,neutral>I can't remember what I am supposed to do!");
+~chatnpc("<p,neutral>Head north-west from here into the forest west of the Grand Exchange. Find the camp of outlaws and kill them. Collect the pages of my document for me and put them into the folder I gave you. When the folder contains five pages, bring it back to me.");
+if (inv_total(inv, surok_rat_emptyfolder) = 0 & inv_total(inv, surok_rat_halffolder) = 0) {
+    ~chatplayer("<p,neutral>I lost the folder you gave me. Do you have another one?");
+    // The folder holds %surok_foldercheck pages when it is lost; a new empty one starts again.
+    %surok_foldercheck = 0;
+    ~surok_give_folder;
+    ~chatnpc("<p,neutral>Sure. Here you go. I'll add it to your account.");
+    ~chatplayer("<p,neutral>My account? Am I in debt?");
+    ~chatnpc("<p,neutral>No, it's just the way you're standing!");
+}
+~chatplayer("<p,neutral>Okay, thanks!");
+
+[label,surok_rat_letter]
+~chatplayer("<p,neutral>Hello there!");
+~chatnpc("<p,neutral>Ah, hello. How is your task going?");
+if (inv_total(inv, surok_letter1) > 0) {
+    ~chatplayer("<p,neutral>What am I doing again?");
+    ~chatnpc("<p,neutral>Take that letter I gave you to Surok Magis, the wizard found in the Varrock Palace Library.");
+    ~chatplayer("<p,neutral>Oh yes! It's all flooding back now!");
+    ~chatnpc("<p,neutral>I see. Well, try not to drown yourself with all that brain usage!");
+    return;
+}
+~chatplayer("<p,neutral>I think I lost that letter you gave me!");
+inv_add(inv, surok_letter1, 1);
+~chatnpc("<p,neutral>Goodness me! Not much of a messenger, are you? Here's another one; try not to lose it this time! I've charged the parchment to your account.");
+~chatplayer("<p,neutral>Will you take a cheque?");
+~chatnpc("<p,neutral>No thanks. I prefer tartan.");
+
+[label,surok_rat_after]
+~chatplayer("<p,neutral>Hello there!");
+~chatnpc("<p,neutral>Ah, Player! Good to see you! I heard you got my letter to Surok. Well done!");
+~chatplayer("<p,neutral>That's right! I did your leg work. Now, how about a reward?");
+~chatnpc("<p,neutral>Yes, of course! I'd be happy to give you a reward, but I have a lot on my mind with...you know...trader...stuff!");
+~chatplayer("<p,neutral>Indeed!");
+
+[opnpcu,surok_rat]
+if (last_useitem = surok_metalwand) {
+    ~chatnpc("<p,neutral>You're going to poke someone's eye out, waving that around like that!");
+    return;
+}
+~displaymessage(^dm_default);
+
+[oploc1,surok_rat_cart]
+mes("You search the cart but are surprised to find very little there. It's a little odd for a travelling trader not to have anything to trade.");
+
+// The outlaws' pages: one from each kill while the folder is still short of five.
+[ai_queue1,surok_outlaw1] gosub(npc_default_retaliate);
+[ai_queue1,surok_outlaw2] gosub(npc_default_retaliate);
+[ai_queue1,surok_outlaw3] gosub(npc_default_retaliate);
+[ai_queue1,surok_outlaw4] gosub(npc_default_retaliate);
+[ai_queue1,surok_outlaw5] gosub(npc_default_retaliate);
+[ai_queue1,surok_outlaw6] gosub(npc_default_retaliate);
+[ai_queue1,surok_outlaw7] gosub(npc_default_retaliate);
+[ai_queue1,surok_outlaw8] gosub(npc_default_retaliate);
+[ai_queue1,surok_outlaw9] gosub(npc_default_retaliate);
+[ai_queue1,surok_outlaw10] gosub(npc_default_retaliate);
+[ai_queue3,surok_outlaw1] gosub(surok_outlaw_death);
+[ai_queue3,surok_outlaw2] gosub(surok_outlaw_death);
+[ai_queue3,surok_outlaw3] gosub(surok_outlaw_death);
+[ai_queue3,surok_outlaw4] gosub(surok_outlaw_death);
+[ai_queue3,surok_outlaw5] gosub(surok_outlaw_death);
+[ai_queue3,surok_outlaw6] gosub(surok_outlaw_death);
+[ai_queue3,surok_outlaw7] gosub(surok_outlaw_death);
+[ai_queue3,surok_outlaw8] gosub(surok_outlaw_death);
+[ai_queue3,surok_outlaw9] gosub(surok_outlaw_death);
+[ai_queue3,surok_outlaw10] gosub(surok_outlaw_death);
+
+[proc,surok_outlaw_death]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+if (%surok_quest ! ^surok_started) {
+    return;
+}
+if (add(%surok_foldercheck, inv_total(inv, surok_paper)) >= ^surok_pages) {
+    return;
+}
+obj_add(npc_coord, surok_paper, 1, ^lootdrop_duration);
