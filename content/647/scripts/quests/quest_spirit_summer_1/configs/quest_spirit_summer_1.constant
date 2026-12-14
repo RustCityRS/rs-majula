@@ -1,0 +1,17 @@
+// Spirit of Summer: sum1_quest (varpbit 5032, bits 0-6 of sum1_var1), masterquestvarpbit=sum1_quest,5,75
+// (cache 786 quest 14). The cache's map elements switch at 0 and at 63 (mapelement_652/653), so
+// 63 is a stage boundary for later parts.
+^sum1_not_started = 0
+^sum1_started = 5
+
+// No source found: both arrival tiles are our picks, inside the regions the cache's quest maps
+// use: the Wilderness village l46_57 (log multi at 2967,3698) and the spirit village l44_66
+// (log multi at 2839,4270).
+^sum1_real_village = 0_46_57_22_49
+^sum1_spirit_village = 0_44_66_22_44
+
+// Requirements: cache 786 struct_651 (param_859 = quest 11, The Restless Ghost; skills below).
+^sum1_req_summoning = 19
+^sum1_req_farming = 26
+^sum1_req_prayer = 35
+^sum1_req_construction = 40

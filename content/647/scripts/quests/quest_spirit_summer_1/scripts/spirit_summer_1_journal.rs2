@@ -1,0 +1,13 @@
+// Spirit of Summer's journal, View on the quest list's row 140 (quest_list.rs2).
+// No source found: all wording (our own, from the quest's sourced facts: start point and
+// requirements from cache 786 struct_651, the spirit's request from the wiki transcript oldid 10803848).
+[label,questlist_spirit_summer_1]
+def_string $text;
+if (%sum1_quest = ^sum1_not_started) {
+    $text = "@dbl@I can start this quest by speaking to the @red@spirit @dbl@outside the @red@Wilderness wall @dbl@north-east of @red@Varrock@dbl@.||@dbl@To start, I need @red@The Restless Ghost@dbl@ completed and @red@19 Summoning@dbl@, @red@26 Farming@dbl@, @red@35 Prayer @dbl@and @red@40 Construction@dbl@.";
+} else if (%sum1_quest < ^sum1_complete) {
+    $text = "@dbl@A @red@spirit @dbl@wants me to go with her. She has drawn me into the @red@spirit realm@dbl@.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Spirit of Summer", $text);
