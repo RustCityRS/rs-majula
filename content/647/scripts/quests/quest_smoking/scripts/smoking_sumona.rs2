@@ -47,7 +47,7 @@ queue(smoking_quest_complete, 0, 0);
 stat_advance(slayer, 50000);
 session_log(^log_adventure, "Quest complete: Smoking Kills");
 // The wiki's rewards list (2011 quest page): 1 quest point, 5,000 Slayer experience, Sumona as a Slayer master.
-~send_quest_complete2(^questlist_smoking, ring_of_slaying_8, 250, ^smoking_questpoints, "You have completed Smoking Kills!", "5,000 Slayer XP|Access to Sumona|Slayer Rewards");
+~send_quest_complete2(^questlist_smoking, slayer_facemask, 250, ^smoking_questpoints, "You have completed Smoking Kills!", "5,000 Slayer XP|Access to Sumona|Slayer Rewards");
 
 [label,smoking_sumona_post]
 ~chatnpc("<p,neutral>'Ello. I'm a Slayer master now.");
