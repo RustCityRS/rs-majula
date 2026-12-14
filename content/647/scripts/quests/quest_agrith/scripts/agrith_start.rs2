@@ -10,10 +10,10 @@ if (stat_base(crafting) < 30 | %demonslayer_main ! ^demon_complete | %golem_a ! 
 }
 return(true);
 
-[opnpc1,agrith_reen]
-if (%agrith_reen_uzer = 1 & %agrith_quest >= ^agrith_joined) {
-    @agrith_reen_uzer_talk;
-}
+[opnpc1,agrith_reen_uzer]
+@agrith_reen_uzer_talk;
+
+[opnpc1,agrith_reen_alkharid]
 if (%agrith_quest = ^agrith_not_started) {
     if (~agrith_can_start = false) {
         // Unsourced: the 2011 wiki's requirements, with no line for missing them.
@@ -67,7 +67,7 @@ while (true) {
     }
 }
 
-[opnpc1,agrith_badden]
+[opnpc1,agrith_badden_uzer]
 if (%agrith_quest = ^agrith_started) {
     @agrith_badden_first;
 }
