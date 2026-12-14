@@ -1,0 +1,59 @@
+// Smoking Kills' Ali Cat and the well. Dialogue: Transcript:Smoking Kills (revid 10313136, 2014).
+[opnpc1,smki_ali_cat] @smoking_ali_cat;
+[opnpc1,smki_ali_cat_multi] @smoking_ali_cat;
+
+[label,smoking_ali_cat]
+if (%smki >= ^smoking_complete) {
+    ~chatnpc("<p,neutral>So, you've finished Sumona's mission and you're now using her to your advantage. Well done.");
+    ~chatplayer("<p,neutral>Well, I wouldn't put it quite like that.");
+    ~chatnpc("<p,neutral>Oh, but I would. Using folk who think they're superior, but you know are not, is a useful life skill. You're becoming ever more feline, which is a good thing - trust me.");
+    ~chatplayer("<p,neutral>I think that was a compliment, so thanks.");
+} else if (%smki >= ^smoking_told) {
+    ~chatnpc("<p,neutral>Word on the street is that you rescued the damsel and are due a hefty reward.");
+    ~chatplayer("<p,neutral>That's what I'm hoping.");
+    ~chatnpc("<p,neutral>Well, she's the sort to keep her promises, so you should be fine. Don't expect her to be gracious about it, though.");
+    ~chatplayer("<p,neutral>I'll bear that in mind.");
+} else if (%smki >= ^smoking_earmuffs) {
+    ~chatplayer("<p,neutral>Hello, Ali. I made myself masked earmuffs, so I'm safe in that vile dungeon.");
+    ~chatnpc("<p,neutral>Good for you. I hope the hunting is great down there. If only there were more mouse-sized monsters, I'd be heroic too.");
+} else if (%smki >= ^smoking_warned) {
+    ~chatnpc("<p,neutral>Hello again, human. There's still no way you'd survive in there, so you can't go in.");
+    ~chatplayer("<p,neutral>Can you remind me what I was supposed to be doing?");
+    @smoking_ali_directions;
+    ~chatnpc("<p,neutral>My pleasure. A warning: don't trust any redheads. Oh, take your cat friends.");
+} else {
+    ~chatnpc("<p,neutral>Stop, stop. Silly human.");
+}
+
+[label,smoking_ali_directions]
+~chatnpc("<p,neutral>You need to seek out Catolax, a Slayer master who died ages ago, and have a chat with him. He was buried in the desert, so he may be hard to talk to.");
+~chatplayer("<p,neutral>The desert's a big place, any better directions?");
+~chatnpc("<p,neutral>A deity told me to look near the ruins of Ullek. That's some-way east of what you humans call the Agility Pyramid. There are some old tombs in the valley walls there, which are only openable if you know the trick.");
+~chatplayer("<p,neutral>Okay, the tombs east of the Agility Pyramid, talk to dead Slayer guy, learn the 'trick' and I can be off. Oh, and thanks, too.");
+
+// The well. Ali Cat intercepts the player the first time (stage 10), warns them and gives the insight.
+[oploc1,smki_pol_well]
+if (%smki = ^smoking_started) {
+    mes("As you approach the well, a stray cat darts out and intercepts you.");
+    ~chatnpc_specific("Ali Cat", smki_ali_cat, "<p,neutral>Stop, stop. Silly human.");
+    ~chatplayer("<p,neutral>Not now puss. I have important work to do.");
+    ~chatnpc_specific("Ali Cat", smki_ali_cat, "<p,neutral>I said stop. Don't you understand?");
+    ~chatplayer("<p,neutral>Don't you have an owner or something? Get away!");
+    ~chatnpc_specific("Ali Cat", smki_ali_cat, "<p,neutral>I have no owner, for I am a free cat. Listen to me or die horribly!");
+    ~chatplayer("<p,neutral>Look, fleabag, I need to go down here to rescue a damsel in distress. I know it's dangerous.");
+    ~chatnpc_specific("Ali Cat", smki_ali_cat, "<p,neutral>You think you can fight banshees while surrounded by smoke? More skilled folk than you have died horribly in there.");
+    ~chatplayer("<p,neutral>Smoke and banshees? Well, I'm sure I'll prevail.");
+    ~chatnpc_specific("Ali Cat", smki_ali_cat, "<p,neutral>Try wearing your earmuffs and a face mask at the same time, bonehead, it can't be done. You'd be as helpless as a newborn kitten thrown into the Fight Pits. Luckily, I know a solution to this problem.");
+    ~chatplayer("<p,neutral>I suppose you'll have me travelling the globe on some epic quest?");
+    ~chatnpc_specific("Ali Cat", smki_ali_cat, "<p,neutral>Oh, no. All you need to do is seek out Catolax, a Slayer master who died ages ago, and have a chat with him. He was buried in the desert, so he may be hard to talk to.");
+    ~chatplayer("<p,neutral>The desert's a big place, any better directions?");
+    ~chatnpc_specific("Ali Cat", smki_ali_cat, "<p,neutral>A deity told me to look near the ruins of Ullek. That's some-way east of what you humans call the Agility Pyramid. There are some old tombs in the valley walls there, which are only openable if you know the trick.");
+    ~chatplayer("<p,neutral>Okay, the tombs east of the Agility Pyramid, talk to dead Slayer guy, learn the 'trick' and I can be off. Oh, and thanks, too.");
+    ~chatnpc_specific("Ali Cat", smki_ali_cat, "<p,neutral>My pleasure. A warning: don't trust any redheads. Oh, take your cat friend and this...");
+    %smki = ^smoking_warned;
+    ~send_quest_progress(^questlist_smoking, %smki, ^smoking_complete);
+    mes("You have a momentary insight, from a source that is completely unknown. You feel you know how to enter one of the tombs of Ullek.");
+    return;
+}
+// Climb-down: the well's bottom is the surface square's z + 6400, the usual underground offset (derived, unchecked).
+p_telejump(movecoord(loc_coord, 0, 0, 6400));

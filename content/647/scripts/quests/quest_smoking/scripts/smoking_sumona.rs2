@@ -1,0 +1,80 @@
+// Smoking Kills' Sumona. Dialogue: runescape.wiki Transcript:Smoking Kills, oldest revision
+// (revid 10313136, 2014-03-23; no 2011 transcript exists). Chathead moods are not sourced: neutral.
+[opnpc1,smki_sumona] @smoking_sumona;
+[opnpc1,smki_sumona_multi] @smoking_sumona;
+
+[label,smoking_sumona]
+if (%smki = 0) {
+    @smoking_sumona_start;
+}
+if (%smki < ^smoking_told) {
+    ~chatplayer("<p,neutral>Hello again. Do you have any news for me?");
+    ~chatnpc("<p,neutral>No news. My sister is still rapped in the bowels of the earth, awaiting your rescue.");
+    ~chatplayer("<p,neutral>So, nothing I should know?");
+    ~chatnpc("<p,neutral>Nothing. Could you get down there and rescue her? I'm sick with worry, don't you know.");
+    return;
+}
+if (%smki = ^smoking_told) {
+    @smoking_sumona_reward;
+}
+@smoking_sumona_post;
+
+[label,smoking_sumona_start]
+~chatplayer("<p,neutral>Hello, there. I have a strange feeling that you are important. Have you any idea why this might be?");
+~chatnpc("<p,neutral>Oh, I'd have no clue, unless the gods themselves have taken an interest in my plight. Would you be the sort of hero who could rescue a damsel in distress?");
+~chatplayer("<p,neutral>I've had some mixed experiences with this sort of thing in the past. Give me some more details and I'll consider it.");
+~chatnpc("<p,neutral>Very well. It's a simple tale: my twin sister has been captured by fiendish monsters and is held down the town well. I need a hero to rescue her. Can you help me? If you live, I give a solemn vow to reward you greatly.");
+if (~p_choice2("I'd rather not.", 1, "Certainly. I can help.", 2) = 1) {
+    ~chatplayer("<p,neutral>I'd rather not.");
+    return;
+}
+~chatplayer("<p,neutral>Certainly. I can help.");
+~chatnpc("<p,happy>Great! All you need to do is to jump down the well in the centre of Pollnivneach and save my sister. Get to it.");
+%smki = ^smoking_started;
+~send_quest_progress(^questlist_smoking, %smki, ^smoking_complete);
+
+[label,smoking_sumona_reward]
+~chatplayer("<p,neutral>I rescued your sister or, at least, it seems she escaped. I assume you have some sort of psychic link and know that she is safe.");
+~chatnpc("<p,neutral>Yes, of course. I am delighted, happy, ecstatic.");
+~chatplayer("<p,neutral>I'll have some questions afterwards, but do I get a nice reward? You swore, quite definitely, to recompense me.");
+~chatnpc("<p,neutral>As you seem so good at killing things, I can give you some of these 'Slayer tasks' I hear about. I can even offer rewards if you kill enough to please me. My powers are such that you will be able to explore the areas beyond the barriers, down below the well, since I have weakened them for you.");
+~chatplayer("<p,neutral>Thanks. I hope you weren't too distressed by the whole affair.");
+~chatnpc("<p,neutral>Oh, I was more heartbroken than you can ever comprehend.");
+queue(smoking_quest_complete, 0, 0);
+
+[queue,smoking_quest_complete]
+%smki = ^smoking_complete;
+stat_advance(slayer, 50000);
+session_log(^log_adventure, "Quest complete: Smoking Kills");
+// The wiki's rewards list (2011 quest page): 1 quest point, 5,000 Slayer experience, Sumona as a Slayer master.
+~send_quest_complete2(^questlist_smoking, ring_of_slaying_8, 250, ^smoking_questpoints, "You have completed Smoking Kills!", "5,000 Slayer XP|Access to Sumona|Slayer Rewards");
+
+[label,smoking_sumona_post]
+~chatnpc("<p,neutral>'Ello. I'm a Slayer master now.");
+// The transcript's first three options (assignment, trade, rewards) need the Slayer system, which
+// 647 does not have yet: they are left out of the menu until it exists.
+switch_int (~p_choice2("I have some questions about your sister.", 1, "Er, nothing.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>I have some questions about your sister.");
+        ~chatnpc("<p,neutral>There's not much to say. She's back in a safe place, where no one will see her again.");
+        ~chatplayer("<p,neutral>She started incinerating things when I freed her, and she said some pretty odd things. I'd prefer it if you gave me some answers.");
+        ~chatnpc("<p,neutral>Am I my sister's keeper? Some things must remain a mystery, known only to the gods.");
+        switch_int (~p_choice4("I'd like to know about the inhabitants of the dungeons.", 1, "Why are you so shifty when I talk about your sister?", 2, "The barriers in the dungeon confuse me.", 3, "I'm not after anything, in fact.", 4)) {
+            case 1 :
+                ~chatplayer("<p,neutral>I'd like to know about the inhabitants of the dungeons.");
+                ~chatnpc("<p,neutral>They are monsters, so they are fit only for slaying. With no thoughts of an afterlife, they live a simple life of kill and be killed. You should strive for such an existence, for therein lies happiness.");
+                ~chatplayer("<p,neutral>That's quite a grim philosophy.");
+            case 2 :
+                ~chatplayer("<p,neutral>Why are you so shifty when I talk about your sister?");
+                ~chatnpc("<p,neutral>Shifty? Me? I'm protecting her and leaving no clues to her location.");
+                ~chatplayer("<p,neutral>But why not tell me?");
+                ~chatnpc("<p,neutral>There has already been a kidnap attempt and there may be another. Now, I shall be silent, in case I reveal too much.");
+            case 3 :
+                ~chatplayer("<p,neutral>The barriers in the dungeon confuse me.");
+                ~chatnpc("<p,neutral>Well, they should be mostly passable. I weakened them for you after you rescued Jesmona. You should be able to sate your destructive appetite upon these creatures.");
+            case 4 :
+                ~chatplayer("<p,neutral>I'm not after anything, in fact.");
+        }
+    case 2 :
+        ~chatplayer("<p,neutral>Er, nothing.");
+}
