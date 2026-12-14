@@ -50,11 +50,9 @@ if ($skill = 1) {
 if ($word ! 4 | $skill ! 4) {
     return;
 }
-// No source found: where 2011's quest-start window opens (the transcript has none); it opens
-// here, where the hire becomes the quest.
-if (~quest_intro(struct_537) = false) {
-    return;
-}
+// No source found: 2011's quest-start window for this quest. Cache 786's struct_537 has no
+// param_948 .. param_952 (the window's start point, requirements, combat note, rewards and
+// icon), so ~quest_intro cannot show it and no text is invented; the hire starts the quest.
 ~chatnpc("<p,neutral>Looks like you're just the <text_gender("man", "woman")> for the job! Welcome aboard!");
 %fenk_quest = ^fenk_started;
 ~send_quest_progress(^questlist_fenk, %fenk_quest, ^fenk_complete);

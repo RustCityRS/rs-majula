@@ -21,7 +21,6 @@ static TURN: Mutex<()> = Mutex::new(());
 
 const LIFE: u16 = 1240;
 const SIGNPOST: (u16, u16) = (3488, 3485);
-const QUEST_INTRO: i32 = 178;
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
@@ -274,7 +273,7 @@ fn the_signpost_is_read_and_sets_its_flag() {
 }
 
 #[test]
-fn the_interview_opens_the_window_and_yes_starts_the_quest() {
+fn a_correct_interview_starts_the_quest() {
     let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = ready(engine, "fenk_start", 0);
@@ -286,33 +285,8 @@ fn the_interview_opens_the_window_and_yes_starts_the_quest() {
             300,
         );
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
-        assert!(
-            engine
-                .harness_player(client.pid)
-                .unwrap()
-                .is_interface_open(QUEST_INTRO as u16),
-            "the quest-start window opens; {:?}",
-            t.texts
-        );
-        assert_eq!(var(engine, &client, "fenk_quest"), 0);
-        client.if_button(1, (QUEST_INTRO << 16) | 73, 0xFFFF, TypeId::NULL);
-        for _ in 0..2 {
-            engine.cycle();
-        }
-        let more = converse(engine, &mut client, &[], 60);
-        let errors = engine.script_errors.take();
-        assert_eq!(
-            var(engine, &client, "fenk_quest"),
-            1,
-            "texts {:?} chat {:?} errors {errors:?} window {}",
-            more.texts,
-            more.messages,
-            engine
-                .harness_player(client.pid)
-                .unwrap()
-                .is_interface_open(QUEST_INTRO as u16)
-        );
-        assert!(more.said("just the"), "{:?}", more.texts);
+        assert_eq!(var(engine, &client, "fenk_quest"), 1, "texts {:?}", t.texts);
+        assert!(t.said("just the"), "{:?}", t.texts);
         no_errors(engine);
     });
 }
