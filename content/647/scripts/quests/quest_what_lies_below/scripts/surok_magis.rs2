@@ -1,0 +1,157 @@
+// Surok Magis in the Varrock palace library (Transcript:What_Lies_Below, RuneScape Wiki), up to
+// the wand and the diary. He is the cache's luc2_surok, spawned in the library by n50_54 (8,40).
+[opnpc1,luc2_surok]
+switch_int (%surok_quest) {
+    case ^surok_letter_given : @surok_surok_letter;
+    case ^surok_wand_given : @surok_surok_wand;
+    case default : ~mesbox("Surok has nothing to say to you."); // No source found.
+}
+
+[label,surok_surok_letter]
+if (inv_total(inv, surok_letter1) = 0) {
+    if (%surok_spoken = 0) {
+        ~chatnpc("<p,neutral>Hah! Come for my Aphro-Dizzy-Yak spell! Want someone to fall madly in love with you, eh? Not surprised with a face like that, to be honest!");
+        ~chatplayer("<p,neutral>I didn't come here to be insulted!");
+        ~chatnpc("<p,neutral>Really? Well, with ears like that, you do surprise me!");
+        ~chatplayer("<p,neutral>No, look. I have a letter for you.");
+        return;
+    }
+    // The letter is already destroyed; he offers the secret again.
+    @surok_secret_offer;
+}
+~chatnpc("<p,neutral>Hah! Come for my Aphro-Dizzy-Yak spell! Want someone to fall madly in love with you, eh? Not surprised with a face like that, to be honest!");
+~chatplayer("<p,neutral>I didn't come here to be insulted!");
+~chatnpc("<p,neutral>Really? Well, with ears like that, you do surprise me!");
+~chatplayer("<p,neutral>No, look. I have a letter for you.");
+~chatnpc("<p,neutral>Really? Well then, let me see it!");
+~chatplayer("<p,neutral>Here it is!");
+inv_del(inv, surok_letter1, 1);
+%surok_spoken = 1;
+// No source found: the spell's animation and graphic (the transcript only says he destroys it).
+mes("Surok destroys the letter with a spell.");
+~chatnpc("<p,neutral>Of all the luck!");
+~chatplayer("<p,neutral>Why did you destroy the letter?");
+~chatnpc("<p,neutral>None of your business! It's a secret!");
+~chatplayer("<p,neutral>Yes, there seems to be a lot of them going around at the moment.");
+~chatnpc("<p,neutral>Of course. Hmmm. However, I could let you in on another secret, if you like?");
+@surok_secret_offer;
+
+[label,surok_secret_offer]
+def_int $option = ~p_choice3("Go on, then!", 1, "Is it a BIG secret?", 2, "No thanks. I have other things to do for now!", 3);
+if ($option = 3) {
+    ~chatplayer("<p,neutral>No thanks. I have other things to do for now!");
+    ~chatnpc("<p,neutral>Very well, then. I hope these other matters of 'great' importance outweigh the need to make a LOT of gold. A WHOLE lot of gold. Gold. Yes, gold.");
+    ~chatplayer("<p,neutral>Uh, why are you repeating yourself like that?");
+    ~chatnpc("<p,neutral>Dramatic effect.");
+    ~chatplayer("<p,neutral>Oh.");
+    return;
+}
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Is it a BIG secret?");
+    ~chatnpc("<p,neutral>It's a very big secret!");
+    ~chatplayer("<p,neutral>Bigger than a house?");
+    ~chatnpc("<p,neutral>Er, yes! It's...");
+    ~chatplayer("<p,neutral>Bigger than a volcano??");
+    ~chatnpc("<p,neutral>Yes. Look, it's big, alright? Now listen and I'll tell you.");
+} else {
+    ~chatplayer("<p,neutral>Go on, then!");
+}
+~chatnpc("<p,neutral>My secret is this. I have been spending time here in the palace library trying to discover some ancient spells and magics. In my research, I have uncovered a most astounding spell that will allow me to transform simple clay into solid gold bars! Now I am ready to use the spell to create all the gold I...uh...the city wants. I would gladly share this gold with you; I simply need a few more things!");
+~chatplayer("<p,neutral>Okay, what do you need?");
+~chatnpc("<p,neutral>I will only need a couple of items. The first is very simple: an ordinary bowl to use as a casting vessel. You should be able to find one of these at any local store here in Varrock. I would go myself but I am...uh...busy with my research. The other item is much harder. I need a metal wand infused with chaos magic.");
+~chatplayer("<p,neutral>How would I get something like that?");
+~surok_set_progress(^surok_wand_given);
+inv_add(inv, surok_metalwand, 1);
+inv_add(inv, surok_diary, 1);
+~surok_wand_talk;
+~chatnpc("<p,neutral>It is an old tome...a history book of sorts. It's somewhere here in the library. I forget where I left it, but it should be easy enough for you to find. I have also given you a copy of a diary I...uh...acquired. It may also help you to find that which you seek.");
+
+[proc,surok_wand_talk]
+~chatnpc("<p,neutral>Take this metal wand. You will also need 15 chaos runes. When you get to the Chaos Altar, use the wand on the altar itself. This should infuse the runes into the wand.");
+~chatplayer("<p,neutral>How on earth do you know about Runecrafting? I thought only a few people knew of it.");
+~chatnpc("<p,neutral>Hah! Don't presume to think that those wizards in their fancy tower are the only people to have heard of Runecrafting! Now pay attention! You will need to have the 15 chaos runes in your inventory. Make sure you also have either a chaos talisman or chaos tiara to complete the infusion.");
+~chatplayer("<p,neutral>Where can I get a talisman or a tiara?");
+~chatnpc("<p,neutral>I'm afraid I don't know. You will need to search for one. Bring the infused wand and a bowl back to me and I will make us both rich! One more thing. I have uncovered information here in the library which may be of use to you. It tells of a safe route to the Chaos Altar that avoids the Wilderness.");
+~chatplayer("<p,neutral>Great! What is it?");
+
+[label,surok_surok_wand]
+~chatnpc("<p,neutral>Ah! You're back. Have you found the things I need yet?");
+def_int $option = ~p_choice5("Remind me what I am doing again?", 1, "I lost the wand!", 2, "How much gold will I get?", 3, "Can I ask about the diary?", 4, "Where is that tome you mentioned again?", 5);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Remind me what I am doing again?");
+    ~surok_wand_talk;
+    ~chatnpc("<p,neutral>It is an old tome...a history book of sorts. It's somewhere here in the library. I forget where I left it, but it should be easy enough for you to find. I have also given you a copy of a diary I...uh...acquired. It may also help you to find that which you seek.");
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>I lost the wand!");
+    ~chatnpc("<p,neutral>Somehow, I knew that would happen so I have made a few spares for just such an occasion!");
+    if (inv_total(inv, surok_metalwand) > 0) {
+        ~chatnpc("<p,neutral>Here you g...hang on! There's one still in your inventory! I just saw it! You don't need two and they're not worth anything...yet! Now get going already; there's not much time!");
+    } else if (inv_total(bank, surok_metalwand) > 0) {
+        ~chatnpc("<p,neutral>You would lie to an arch-wizard? There is one in your bank! I can sense it! Go and retrieve that one first!");
+    } else {
+        inv_add(inv, surok_metalwand, 1);
+        ~chatnpc("<p,neutral>Here you are. Try not to lose this one!");
+    }
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>How much gold will I get?");
+    ~chatnpc("<p,neutral>Hmmmm. That all depends on how quickly you get me that infused wand! Work fast and well for me, Player, and I will make you rich, famous and powerful!");
+    ~chatplayer("<p,neutral>Really? Powerful, eh? How powerful?");
+    ~chatnpc("<p,neutral>That depends.");
+    ~chatplayer("<p,neutral>Depends on what?");
+    ~chatnpc("<p,neutral>On how soon you stop yapping and get me that wand! Now get moving!");
+} else if ($option = 4) {
+    ~chatplayer("<p,neutral>Can I ask about the diary?");
+    ~chatnpc("<p,neutral>Of course. What would you like to know?");
+    @surok_diary_menu;
+} else {
+    ~chatplayer("<p,neutral>Where is that tome you mentioned, again?");
+    ~chatnpc("<p,neutral>Like I said, it's lying around here in the library somewhere. It should be easy enough to find.");
+}
+
+[label,surok_diary_menu]
+def_int $q = ~p_choice5("Who is this Sin'keth?", 1, "Where did it come from?", 2, "Where is the safe route?", 3, "Can I have another one?", 4, "Never mind, I forgot the question.", 5);
+if ($q = 1) {
+    ~chatplayer("<p,neutral>Who is this Sin'keth?");
+    ~chatnpc("<p,neutral>Sin'keth Magis? From what I have read, it would appear he was a great leader of the Dagon'hai Mages.");
+    ~chatplayer("<p,neutral>The Dagon-what?");
+    ~chatnpc("<p,neutral>Hmph! If you read the diary or perused that tome I mentioned, you would know who they are.");
+    ~chatplayer("<p,neutral>Hey, wait! Isn't your last name Magis too? Are you related to him?");
+    ~chatnpc("<p,neutral>No. Not at all. Purely coincidence! Now, haven't you got work to do already?");
+    @surok_diary_menu;
+} else if ($q = 2) {
+    ~chatplayer("<p,neutral>Where did it come from?");
+    ~chatnpc("<p,neutral>How I came to have the diary is of no concern to you!");
+    ~chatplayer("<p,neutral>Oooo, tetchy!");
+    ~chatnpc("<p,neutral>I suggest that you concentrate on getting the things I need and stop asking pointless questions!");
+    @surok_diary_menu;
+} else if ($q = 3) {
+    ~chatplayer("<p,neutral>Where is the safe route?");
+    ~chatnpc("<p,neutral>I could tell you, of course; I know more or less exactly where it is. However, that would take all the fun out of this, wouldn't it?");
+    ~chatplayer("<p,neutral>No, really! It's okay! You can tell me where it is!");
+    ~chatnpc("<p,neutral>No, I think you should see if you can find it for yourself. I have given you the diary and, along with the tome around here, you should be able to find that alternate route easily enough on your own!");
+    @surok_diary_menu;
+} else if ($q = 4) {
+    ~chatplayer("<p,neutral>Can I have another one?");
+    ~chatnpc("<p,neutral>You want another copy of the diary?");
+    ~chatplayer("<p,neutral>Yes, I seem to have misplaced the last one.");
+    if (inv_total(inv, surok_diary) > 0) {
+        ~chatnpc("<p,neutral>Hang on! I can see the last copy I gave you in your inventory there! You don't need another one!");
+    } else {
+        inv_add(inv, surok_diary, 1);
+        ~chatnpc("<p,neutral>Fine, but this diary is important you know! It has secrets that you should not share around with just anybody!");
+    }
+    @surok_diary_menu;
+} else {
+    ~chatplayer("<p,neutral>Never mind, I forgot the question.");
+    ~chatnpc("<p,neutral>Fair enough. Go then. I expect you have a lot of work to do!");
+}
+
+[opnpcu,luc2_surok]
+if (last_useitem = surok_metalwand) {
+    ~chatnpc("<p,neutral>Yes, I just gave that to you. Don't break it already!");
+    return;
+}
+if (last_useitem = bowl_empty) {
+    @surok_surok_wand;
+}
+~chatnpc("<p,neutral>No thanks, I don't need that.");

@@ -1,0 +1,18 @@
+// What Lies Below's journal, View on the quest list's row 121 (quest_list.rs2).
+// No source found: every line below is our wording, the shortest line each stage's sourced facts
+// give (the transcript's dialogue); no recording or journal screenshot has been found.
+[label,questlist_what_lies_below]
+def_string $text;
+def_string $rat = "@str@I met Rat Burgiss, a trader whose papers were stolen by outlaws.|";
+if (%surok_quest = ^surok_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Rat Burgiss@dbl@, north-west of @red@Varrock@dbl@, who was robbed on the way to the city.";
+} else if (%surok_quest = ^surok_started) {
+    $text = "@dbl@Rat Burgiss was robbed by outlaws. I need to kill the @red@outlaws @dbl@in their camp west of the Grand Exchange, put his five @red@pages @dbl@in the @red@folder @dbl@and take it back to @red@Rat@dbl@.";
+} else if (%surok_quest = ^surok_letter_given) {
+    $text = "@str@<$rat>@str@I returned the five pages.|@dbl@I need to take @red@Rat's letter @dbl@to @red@Surok Magis @dbl@in the @red@Varrock Palace Library@dbl@.";
+} else if (%surok_quest = ^surok_wand_given) {
+    $text = "@str@<$rat>@str@I delivered the letter to Surok.|@dbl@I need to take the @red@metal wand @dbl@to the @red@Chaos Altar@dbl@ with @red@15 chaos runes@dbl@, then bring it back to @red@Surok @dbl@with a @red@bowl@dbl@.";
+} else {
+    $text = "@dbl@QUEST COMPLETE!";
+}
+~quest_journal("What Lies Below", $text);
