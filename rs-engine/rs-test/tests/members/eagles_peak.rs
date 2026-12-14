@@ -87,8 +87,9 @@ fn no_script_errors(engine: &mut Engine, what: &str) {
 
 /// A walkable tile beside (x, z) on `level`.
 fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
-    [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
-        .into_iter()
+    (-3i16..=3)
+        .flat_map(|dx| (-3i16..=3).map(move |dz| (dx, dz)))
+        .filter(|&(dx, dz)| dx != 0 || dz != 0)
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
         .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
         .unwrap_or_else(|| panic!("a walkable tile beside {x}, {z}"))
