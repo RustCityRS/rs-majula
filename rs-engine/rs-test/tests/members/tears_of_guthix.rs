@@ -1,0 +1,352 @@
+//! Tears of Guthix at 647 (`quests/quest_tog`, Juna in the chasm at 50_148). Dialogue is the
+//! runescape.wiki transcript (oldid 10124374, 2014-02-17, the earliest) with the current
+//! transcript's line splits; the walkthrough, rewards and requirements are the 2011 wiki
+//! (oldid 556944, 2011-05-18); the quest's numbers are rs-majula-spec 647/quests/tears_of_guthix.toml.
+
+#![cfg(all(since_647, before_742))]
+
+use rs_engine::Engine;
+use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
+use rs_test::names::BACKPACK;
+use rs_test::runner;
+use rs_test::talk::{Conversation, converse};
+use rs_ver::TypeId;
+use std::sync::Mutex;
+
+static TURN: Mutex<()> = Mutex::new(());
+
+const CRAFTING: usize = 12;
+/// Juna's loc and the chasm's floor (maps/l50_148.jm2: `2 52 44: tog_juna`).
+const JUNA: (u16, u16) = (3252, 9516);
+/// A stone rock (l50_148.jm2: 2 15 17).
+const ROCK: (u16, u16) = (3215, 9489);
+
+fn tid(engine: &Engine, kind: &str, name: &str) -> TypeId {
+    let id = match kind {
+        "obj" => engine.cache.objs.get_by_debugname(name).map(|t| t.id),
+        "npc" => engine.cache.npcs.get_by_debugname(name).map(|t| t.id),
+        "loc" => engine.cache.locs.get_by_debugname(name).map(|t| t.id),
+        "varp" => engine.cache.varps.get_by_debugname(name).map(|t| t.id),
+        _ => unreachable!(),
+    };
+    id.unwrap_or_else(|| panic!("no {kind} {name}"))
+}
+
+/// tog_juna_bowl: bits 0-1 of varp tog_minigame.
+fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
+    let v = tid(engine, "varp", "tog_minigame");
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+        & 3
+}
+
+fn set_stage(engine: &mut Engine, client: &HarnessClient, value: i32) {
+    let v = tid(engine, "varp", "tog_minigame");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(value));
+}
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = tid(engine, "obj", name);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, 1);
+}
+
+fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = tid(engine, "obj", name);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(o) as i32
+}
+
+fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
+    for _ in 0..ticks {
+        engine.cycle();
+    }
+    client.packets();
+}
+
+fn walkable(x: u16, level: u8, z: u16) -> bool {
+    !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
+}
+
+fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
+    let mut around: Vec<(i16, i16)> = (-12i16..=12).flat_map(|dx| (-12i16..=12).map(move |dz| (dx, dz))).collect();
+    around.sort_by_key(|&(dx, dz)| dx.abs().max(dz.abs()));
+    around
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| walkable(x, level, z))
+        .unwrap_or_else(|| panic!("a walkable tile beside {x}, {z}"))
+}
+
+fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.z())
+}
+
+fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
+    let _ = engine.script_errors.take();
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning(name).expect("login");
+    settle(engine, &mut client, 10);
+    set_stage(engine, &client, stage);
+    client
+}
+
+/// Stands beside Juna and clicks her (op 1), answering `choices`.
+fn talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    let (sx, sz) = beside(JUNA.0, 2, JUNA.1);
+    engine.harness_telejump(client.pid, sx, 2, sz);
+    settle(engine, client, 3);
+    let juna = tid(engine, "loc", "tog_juna");
+    client.op_loc(1, JUNA.0, JUNA.1, juna);
+    let t = converse(engine, client, choices, 400);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    t
+}
+
+fn says(t: &Conversation, lines: &[&str]) {
+    for line in lines {
+        assert!(t.said(line), "transcript has {line:?}; {:?} (chat {:?})", t.texts, t.messages);
+    }
+}
+
+fn mine(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
+    let (sx, sz) = beside(ROCK.0, 2, ROCK.1);
+    engine.harness_telejump(client.pid, sx, 2, sz);
+    settle(engine, client, 3);
+    let rock = tid(engine, "loc", "tog_blue_stone_rocks1");
+    client.op_loc(1, ROCK.0, ROCK.1, rock);
+    let mut said = Vec::new();
+    for _ in 0..12 {
+        engine.cycle();
+        said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    said
+}
+
+fn item_on_item(engine: &mut Engine, client: &mut HarnessClient, a: (u16, &str), b: (u16, &str)) -> Vec<String> {
+    let oa = tid(engine, "obj", a.1);
+    let ob = tid(engine, "obj", b.1);
+    client.if_button_t(BACKPACK, a.0, oa, BACKPACK, b.0, ob);
+    let mut said = Vec::new();
+    for _ in 0..6 {
+        engine.cycle();
+        said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    said
+}
+
+#[test]
+fn juna_starts_the_quest_after_a_story() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_starter", 0);
+        let t = talk(engine, &mut client, &["Okay...", "Yes."]);
+        says(
+            &t,
+            &[
+                "Tell me... a story...",
+                "A story?",
+                "I have been waiting here three thousand years, guarding the Tears of Guthix.",
+                "You tell Juna some stories of your adventures.",
+                "Your stories have entertained me. I will let you into the cave for a short time.",
+            ],
+        );
+        says(
+            &t,
+            &[
+                "But first you will need to make a bowl in which to collect the tears.",
+                "Mine some stone from that cave, make it into a bowl, and bring it to me, and then I will let you catch the tears.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 1, "tog_juna_bowl is 1 once started");
+    });
+}
+
+#[test]
+fn juna_tells_the_story_of_the_tears_and_of_the_light_creatures() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_listener", 0);
+        let t = talk(engine, &mut client, &["What are the Tears of Guthix?"]);
+        says(
+            &t,
+            &["So He set me, His servant, to guard the cave, and He entrusted to me the task of judging who was and was not worthy to access the tears."],
+        );
+        assert_eq!(stage(engine, &client), 0);
+
+        set_stage(engine, &client, 1);
+        let t = talk(engine, &mut client, &["But I don't know how to reach the cave!"]);
+        says(
+            &t,
+            &[
+                "Before you can collect the Tears of Guthix you must make a bowl out of the stone in the cave on the south of the chasm.",
+                "I will tell you the story of the light creatures.",
+                "The creatures you see floating in this chasm are the last sorry remnants of that age.",
+            ],
+        );
+    });
+}
+
+#[test]
+fn the_stone_is_mined_once_and_chiselled_into_a_bowl() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_miner", 1);
+        let said = mine(engine, &mut client);
+        assert!(said.iter().any(|m| m.contains("You manage to mine some stone.")), "{said:?}");
+        assert_eq!(held(engine, &client, "tog_stone"), 1);
+
+        let said = mine(engine, &mut client);
+        assert!(
+            said.iter().any(|m| m.contains("You have already mined some stone. You don't need any more.")),
+            "{said:?}"
+        );
+        assert_eq!(held(engine, &client, "tog_stone"), 1);
+
+        give(engine, &client, 1, "chisel");
+        let slot = 0;
+        let said = item_on_item(engine, &mut client, (1, "chisel"), (slot, "tog_stone"));
+        assert!(said.iter().any(|m| m.contains("You make a stone bowl.")), "{said:?}");
+        assert_eq!(held(engine, &client, "tog_stone"), 0);
+        assert_eq!(held(engine, &client, "tog_bowl"), 1);
+    });
+}
+
+#[test]
+fn a_full_backpack_cannot_hold_the_stone() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_full", 1);
+        for slot in 0..28 {
+            give(engine, &client, slot, "bronze_pickaxe");
+        }
+        let said = mine(engine, &mut client);
+        assert!(said.iter().any(|m| m.contains("Your inventory is too full to hold any stone.")), "{said:?}");
+        assert_eq!(held(engine, &client, "tog_stone"), 0);
+    });
+}
+
+#[test]
+fn a_sapphire_swaps_the_bullseye_lanterns_lens() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_lens", 1);
+        give(engine, &client, 0, "bullseye_lantern_unlit");
+        give(engine, &client, 1, "sapphire");
+        let said = item_on_item(engine, &mut client, (1, "sapphire"), (0, "bullseye_lantern_unlit"));
+        assert!(said.iter().any(|m| m.contains("You swap the lantern's lens for a sapphire.")), "{said:?}");
+        assert_eq!(held(engine, &client, "tog_sapphire_lantern_unlit"), 1);
+        assert_eq!(held(engine, &client, "bullseye_lantern_unlit"), 0);
+        assert_eq!(held(engine, &client, "sapphire"), 0);
+    });
+}
+
+fn creature(engine: &Engine) -> u16 {
+    let want = tid(engine, "npc", "light_creature");
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| n.npc.uid.nid())
+        .expect("a light creature is spawned")
+}
+
+/// Stands on a walkable tile beside the creature, wherever it has drifted to.
+fn stand_by(engine: &mut Engine, client: &mut HarnessClient, nid: u16) {
+    let c = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.nid() == nid)
+        .map(|n| n.npc.pathing.coord)
+        .expect("the creature");
+    let (sx, sz) = beside(c.x(), 2, c.z());
+    engine.harness_telejump(client.pid, sx, 2, sz);
+    settle(engine, client, 1);
+}
+
+#[test]
+fn a_light_creature_carries_a_lit_sapphire_lantern_south_and_ignores_anything_else() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_rider", 1);
+        let nid = creature(engine);
+        stand_by(engine, &mut client, nid);
+
+        give(engine, &client, 0, "tog_sapphire_lantern_unlit");
+        client.op_npc_t(nid, BACKPACK, 0, tid(engine, "obj", "tog_sapphire_lantern_unlit"));
+        let mut said = Vec::new();
+        for _ in 0..8 {
+            engine.cycle();
+            said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+        }
+        assert!(said.iter().any(|m| m.contains("The creature appears to ignore you.")), "{said:?}");
+        assert_eq!(coord(engine, &client).1 > 9510, true);
+
+        stand_by(engine, &mut client, nid);
+        give(engine, &client, 0, "tog_sapphire_lantern_lit");
+        client.op_npc_t(nid, BACKPACK, 0, tid(engine, "obj", "tog_sapphire_lantern_lit"));
+        let mut said = Vec::new();
+        for _ in 0..20 {
+            engine.cycle();
+            said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+        }
+        assert!(
+            said.iter().any(|m| m.contains("The light-creature is attracted to your beam and comes towards you...")),
+            "{said:?}"
+        );
+        assert!(coord(engine, &client).1 < 9500, "carried to the south ledge: {:?}", coord(engine, &client));
+    });
+}
+
+#[test]
+fn the_bowl_completes_the_quest_for_a_quest_point_and_crafting_xp() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_finisher", 1);
+        give(engine, &client, 0, "tog_bowl");
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING];
+        let t = talk(engine, &mut client, &[]);
+        says(
+            &t,
+            &[
+                "I have a bowl.",
+                "I will keep your bowl for you, so that you may collect the tears many times in the future.",
+                "I suggest you keep the lantern you used to attract the light creatures. I foresee a time when you will need it again.",
+                "Now, tell me another story, and I will let you collect the tears for the first time.",
+            ],
+        );
+        for _ in 0..10 {
+            engine.cycle();
+        }
+        assert_eq!(stage(engine, &client), 2, "tog_juna_bowl is 2 when complete");
+        assert_eq!(held(engine, &client, "tog_bowl"), 0);
+        let gained = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING] - xp;
+        assert_eq!(gained, 10000, "1,000 Crafting xp (tenths)");
+    });
+}

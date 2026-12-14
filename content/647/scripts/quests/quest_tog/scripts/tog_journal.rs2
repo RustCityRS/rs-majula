@@ -1,0 +1,31 @@
+// Tears of Guthix's journal. No source found shows the journal's text, so these lines are written
+// from the walkthrough's steps (2011 wiki, Tears of Guthix, oldid 556944), not from the game.
+[label,questlist_tog]
+def_string $text;
+
+if (%tog_juna_bowl = ^tog_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Juna|";
+    $text = append($text, "@dbl@in the chasm of the @dre@Tears of Guthix.||");
+    $text = append($text, "@dbl@I must have @dre@44 Quest Points@dbl@, @dre@49 Firemaking@dbl@,|");
+    $text = append($text, "@dre@20 Mining@dbl@ and @dre@20 Crafting@dbl@.");
+    ~quest_journal("Tears of Guthix", $text);
+    return;
+}
+
+$text = "@str@I told Juna some stories of my adventures.||";
+if (%tog_juna_bowl = ^tog_started) {
+    $text = append($text, "@dbl@Juna wants me to make a @dre@stone bowl@dbl@ from the stone in the|");
+    $text = append($text, "@dbl@cave on the south side of the chasm, and bring it to her.||");
+    if (inv_total(inv, tog_bowl) > 0) {
+        $text = append($text, "@dbl@I have made a @dre@stone bowl@dbl@. I should take it to @dre@Juna@dbl@.");
+    } else if (inv_total(inv, tog_stone) > 0) {
+        $text = append($text, "@dbl@I have mined some @dre@stone@dbl@. I should use a @dre@chisel@dbl@ on it.");
+    } else {
+        $text = append($text, "@dbl@I need to reach the cave with the help of the @dre@light creatures@dbl@,|");
+        $text = append($text, "@dbl@mine some @dre@stone@dbl@ there and make it into a bowl.");
+    }
+} else {
+    $text = append($text, "@str@I made a stone bowl and gave it to Juna.||");
+    $text = append($text, "@red@QUEST COMPLETE!");
+}
+~quest_journal("Tears of Guthix", $text);
