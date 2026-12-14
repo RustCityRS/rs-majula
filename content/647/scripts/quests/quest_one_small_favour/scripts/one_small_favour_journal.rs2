@@ -1,0 +1,60 @@
+// One Small Favour's journal, View on the quest list's row (quest_list.rs2). No 2011 recording or
+// page found shows the journal's words: they are written from the wiki's walkthrough and
+// transcript of the quest (rs-majula-spec 647/quests/one_small_favour.toml), the not-started text
+// in the style of 289's other quests. Stages after Brian's good news are one line until the
+// favours between them are built.
+[label,questlist_one_small_favour]
+def_string $text;
+def_int $stage = %one_small_favour;
+
+if ($stage = ^one_small_favour_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Yanni Salika|";
+    $text = append($text, "@dbl@in @dre@Shilo Village@dbl@ on the island of @dre@Karamja.||");
+    $text = append($text, "@dbl@I will need to have completed the @dre@Rune Mysteries@dbl@,|");
+    $text = append($text, "@dre@Druidic Ritual@dbl@, @dre@Jungle Potion@dbl@ and @dre@Shilo Village@dbl@ quests.||");
+    $text = append($text, "@dbl@I will also need @dre@36 Agility@dbl@, @dre@25 Crafting@dbl@,|");
+    $text = append($text, "@dre@18 Herblore@dbl@ and @dre@30 Smithing@dbl@.");
+    ~quest_journal("One Small Favour", $text);
+    return;
+}
+
+if ($stage >= ^one_small_favour_complete) {
+    $text = "@str@Yanni Salika asked me for a piece of red mahogany.||";
+    $text = append($text, "@str@I did a great many small favours to get it for him.||");
+    $text = append($text, "@red@QUEST COMPLETE!");
+    ~quest_journal("One Small Favour", $text);
+    return;
+}
+
+$text = "@str@Yanni Salika, in Shilo Village, asked me to get him a|";
+$text = append($text, "@str@piece of red mahogany from the jungle forester.||");
+
+if ($stage = ^one_small_favour_started) {
+    $text = append($text, "@dbl@I need to speak to the @dre@jungle forester@dbl@ south of|");
+    $text = append($text, "@dre@Shilo Village@dbl@.");
+} else {
+    $text = append($text, "@str@The forester needs his hatchet sharpened first.||");
+    if ($stage < ^one_small_favour_shanks) {
+        $text = append($text, "@dbl@I need to take the @dre@blunt hatchet@dbl@ to @dre@Captain Shanks@dbl@.");
+    } else if ($stage < ^one_small_favour_brian) {
+        $text = append($text, "@str@Captain Shanks will not take the hatchet.||");
+        $text = append($text, "@dbl@I need to take the @dre@blunt hatchet@dbl@ to @dre@Brian's Axes@dbl@|");
+        $text = append($text, "@dbl@in @dre@Port Sarim@dbl@ myself.");
+    } else if ($stage < ^one_small_favour_aggie_back) {
+        $text = append($text, "@str@Brian will sharpen the hatchet if I ask Aggie to be a|");
+        $text = append($text, "@str@character witness for his friend.||");
+        $text = append($text, "@dbl@Brian has the hatchet. I need to help @dre@Aggie@dbl@ in|");
+        $text = append($text, "@dre@Draynor Village@dbl@ agree to be his friend's witness.");
+    } else if ($stage < ^one_small_favour_brian_back) {
+        $text = append($text, "@str@Aggie has agreed to be a character witness.||");
+        $text = append($text, "@dbl@I need to tell @dre@Brian@dbl@ in @dre@Port Sarim@dbl@ the good news.");
+    } else if ($stage < ^one_small_favour_forester_back) {
+        $text = append($text, "@str@Brian has sharpened the hatchet.||");
+        $text = append($text, "@dbl@I need to take the @dre@sharpened hatchet@dbl@ to the|");
+        $text = append($text, "@dre@jungle forester@dbl@.");
+    } else {
+        $text = append($text, "@str@The jungle forester gave me the red mahogany.||");
+        $text = append($text, "@dbl@I need to take the @dre@red mahogany@dbl@ to @dre@Yanni Salika@dbl@.");
+    }
+}
+~quest_journal("One Small Favour", $text);

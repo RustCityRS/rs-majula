@@ -1,0 +1,137 @@
+// The jungle forester's part of One Small Favour (rs-majula-spec 647/quests/one_small_favour.toml;
+// words from the wiki's transcript of the quest, a later revision than 2011's). The forester's
+// other options in that transcript (the jungle, "What do you do here?", "Who are you?", the Task
+// System) have no 2011 source and are not built: the quest option, when there is one, comes
+// straight after the greeting.
+[opnpc1,jungleforester_m]
+@jungleforester_talk;
+
+[opnpc1,jungleforester_f]
+@jungleforester_talk;
+
+[label,jungleforester_talk]
+~chatnpc("<p,neutral>Hello friend. You're a long way from civilisation!");
+def_int $stage = %one_small_favour;
+if($stage = ^one_small_favour_started) {
+    @forester_red_mahogany;
+}
+if($stage >= ^one_small_favour_forester_axe & $stage < ^one_small_favour_brian) {
+    if(inv_total(inv, favour_jungleforesteraxe_blunt) > 0) {
+        @forester_again;
+    }
+    @forester_lost_blunt;
+}
+if($stage >= ^one_small_favour_brian_back & $stage < ^one_small_favour_forester_back & inv_total(inv, favour_jungleforesteraxe_sharp) > 0) {
+    @forester_sharpened;
+}
+if($stage >= ^one_small_favour_forester_back) {
+    if($stage = ^one_small_favour_forester_back & inv_total(inv, favour_mahogany_log) = 0) {
+        if(~p_choice2("Hi again, thanks for the red mahogany.", 1, "I've lost that red mahogany you gave me!", 2) = 2) {
+            @forester_lost_mahogany;
+        }
+    }
+    @forester_thanks;
+}
+
+[label,forester_red_mahogany]
+~chatplayer("<p,neutral>I need to talk to you about red mahogany.");
+~chatnpc("<p,neutral>Oh, yes, well I can get you a piece but I need my hatchet sharpening...Do me a small favour would you and take it to Captain Shanks for me won't you?");
+@forester_menu_take;
+
+[label,forester_menu_take]
+@multi4("Ok, I'll take your hatchet to get it sharpened.", forester_take, "Why should I take it to Captain Shanks?", forester_why_shanks, "Where is Captain Shanks?", forester_where_shanks, "Ok, thanks.", forester_thanks_player);
+
+[label,forester_take]
+~chatplayer("<p,neutral>Ok, I'll take your hatchet to get it sharpened.");
+if(inv_freespace(inv) < 1) {
+    // Unsourced: 2011's words for a full backpack here. The stage waits until the hatchet is taken.
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, favour_jungleforesteraxe_blunt, 1);
+%one_small_favour = ^one_small_favour_forester_axe;
+~objbox(favour_jungleforesteraxe_blunt, "The Jungle Forester hands you the blunt hatchet.", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,happy>Great, here you go! If you could ask the Captain to pop it into Brian's Axes for resharpening when he's next in Port Sarim, that would be really helpful.");
+
+[label,forester_why_shanks]
+~chatplayer("<p,quiz>Why should I take it to Captain Shanks?");
+~chatnpc("<p,neutral>He's the Captain of the 'Lady of the Waves', he goes to Port Sarim quite often. Could you ask the Captain to drop the hatchet in at Brian's Axes the next time he's in Port Sarim? I'm sure he won't mind!");
+@forester_menu_take;
+
+[label,forester_where_shanks]
+~chatplayer("<p,quiz>Where is Captain Shanks?");
+~chatnpc("<p,quiz>Wow, you're really not from around here are you? The Captain is to the west of here, follow the northern edge of the Kharazi Jungle, he's usually on board his ship!");
+@forester_menu_take;
+
+[label,forester_thanks_player]
+~chatplayer("<p,neutral>Ok, thanks.");
+
+[label,forester_again]
+~chatplayer("<p,quiz>What did you want me to do again?");
+~chatnpc("<p,neutral>I gave you my blunt hatchet to give it to Captain Shanks. I was hoping that he would be able to pop it into Brian's Axes in Port Sarim to get it sharpened. I do hope nothing bad has happened to my hatchet, I am very partial to it!");
+~chatplayer("<p,happy>Oh, yes...Ok! No, I'm sure that nothing bad has happened to it, I mean, you gave it to me, I'm really dependable!");
+@forester_menu_again;
+
+[label,forester_menu_again]
+@multi4("What am I supposed to do again?", forester_again_what, "Who is it that I'm supposed to meet?", forester_again_who, "Do you really actually need that hatchet?", forester_again_need, "Ok, thanks.", forester_thanks_player);
+
+[label,forester_again_what]
+~chatplayer("<p,quiz>What am I supposed to do again?");
+~chatnpc("<p,neutral>Take the blunt hatchet to Captain Shanks and ask him to take it to Brian's Axes.");
+@forester_menu_again;
+
+[label,forester_again_who]
+~chatplayer("<p,quiz>Who is it that I'm supposed to meet?");
+~chatnpc("<p,neutral>You're supposed to take the hatchet to Captain Shanks and ask him to take it Brian's Axes in Port Sarim. I'm sure he won't mind.");
+@forester_menu_again;
+
+[label,forester_again_need]
+~chatplayer("<p,quiz>Do you really actually need that hatchet?");
+~chatnpc("<p,neutral>Well, yes, actually. It's my favourite! I've been training with that hatchet since I started my profession as a jungle forester.");
+@forester_menu_again;
+
+[label,forester_lost_blunt]
+~chatplayer("<p,sad>I've lost your unsharpened hatchet, I need a new one.");
+if(inv_freespace(inv) < 1) {
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+~chatnpc("<p,neutral>I know, another jungle forester found it and returned it to me. Here, take it again and this time don't lose it!");
+inv_add(inv, favour_jungleforesteraxe_blunt, 1);
+~chatplayer("<p,happy>Ok, I promise to be more careful.");
+
+[label,forester_sharpened]
+~chatplayer("<p,happy>Good news, I have your sharpened hatchet!");
+~chatnpc("<p,happy>Ah Great!");
+~chatplayer("<p,happy>Yep, here it is...at long last!");
+~chatnpc("<p,neutral>Yeah, you've been a while...I mean, I could have just gone and done it myself! It probably wouldn't have taken so long.");
+~chatplayer("<p,angry>Why you ungrateful...");
+~chatnpc("<p,shock>Hang on a minute...there's no need to get so angry...here's that red mahogany you wanted.");
+inv_del(inv, favour_jungleforesteraxe_sharp, 1);
+inv_add(inv, favour_mahogany_log, 1);
+%one_small_favour = ^one_small_favour_forester_back;
+~objbox(favour_mahogany_log, "The jungle forester shows you the red mahogany log.", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,happy>Ok, thanks for getting my hatchet sharpened for me!");
+
+[label,forester_thanks]
+~chatplayer("<p,happy>Hi again, thanks for the red mahogany.");
+~chatnpc("<p,happy>No problem, one good turn deserves another as far as I'm concerned!");
+
+[label,forester_lost_mahogany]
+~chatplayer("<p,sad>I've lost that red mahogany you gave me!");
+~chatnpc("<p,neutral>Well, I can get you another piece but you're going to have to pay for my time...200 gp I work for.");
+if(inv_total(inv, coins) < 200) {
+    ~chatplayer("<p,sad>But I do not have 200 gold!");
+    ~chatnpc("<p,neutral>Sorry friend, I know you did me a small favour, but I have to earn a crust too!");
+    return;
+}
+if(~p_choice2("Ok, here's 200 gold for some red mahogany.", 1, "I won't pay you 200 gold for a piece of wood!", 2) = 2) {
+    ~chatplayer("<p,angry>I won't pay you 200 gold for a piece of wood!");
+    ~chatnpc("<p,neutral>Well, suit yourself, I can always find other customers.");
+    return;
+}
+~chatplayer("<p,neutral>Ok, here's 200 gold for some red mahogany.");
+inv_del(inv, coins, 200);
+inv_add(inv, favour_mahogany_log, 1);
+~objbox(favour_mahogany_log, "The jungle forester gives you a red mahogany log.", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,happy>Many thanks my friend!");

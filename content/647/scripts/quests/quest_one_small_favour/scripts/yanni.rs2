@@ -1,0 +1,263 @@
+// Yanni Salika (shiloantiques) and One Small Favour's start and end (rs-majula-spec
+// 647/quests/one_small_favour.toml; words from the wiki's transcript of the quest, a later revision
+// than 2011's). His antiques talk is 289's (content/289 areas/area_shilo yanni_salika.rs2). The
+// transcript's "Do you have any interesting items for sale?" has no 2011 source and is not built.
+[opnpc1,shiloantiques]
+def_int $stage = %one_small_favour;
+def_int $lost = ~yanni_lost_lamps;
+// The quest options, at most one of each of these four at a time.
+def_int $start = 0;
+if($stage = ^one_small_favour_not_started) {
+    $start = 1;
+}
+def_int $remind = 0;
+if($stage >= ^one_small_favour_started & $stage < ^one_small_favour_complete) {
+    $remind = 1;
+}
+def_int $handin = 0;
+if($stage = ^one_small_favour_forester_back & inv_total(inv, favour_mahogany_log) > 0) {
+    $handin = 1;
+    $remind = 0;
+}
+if($start = 0 & $remind = 0 & $handin = 0 & $lost = 0) {
+    @yanni_antiques_hello;
+}
+def_int $option = 0;
+if($start = 1) {
+    $option = ~p_choice2("Tell me about this antiques business.", 1, "Is there anything else interesting to do around here?", 2);
+} else if($remind = 1) {
+    $option = ~p_choice2("Tell me about this antiques business.", 1, "What was I supposed to do again?", 3);
+} else if($handin = 1) {
+    $option = ~p_choice2("Tell me about this antiques business.", 1, "Here's the red mahogany you asked for.", 4);
+} else {
+    $option = ~p_choice2("Tell me about this antiques business.", 1, "I've lost <~yanni_lamp_words($lost)>.", 5);
+}
+switch_int($option) {
+    case 1 : @yanni_antiques;
+    case 2 : @yanni_start;
+    case 3 : @yanni_remind;
+    case 4 : @yanni_handin;
+    case 5 : @yanni_lamps;
+}
+
+[proc,yanni_lamp_words](int $lost)(string)
+if($lost = 1) {
+    return("one of my lamps");
+}
+return("my two lamps");
+
+// The lamps still owed: two, less those rubbed (the varpbit reward_lamps_used) and those held.
+[proc,yanni_lost_lamps]()(int)
+if(%one_small_favour < ^one_small_favour_complete) {
+    return(0);
+}
+def_int $owed = sub(sub(2, %reward_lamps_used), add(inv_total(inv, thosf_reward_lamp), inv_total(bank, thosf_reward_lamp)));
+if($owed < 1) {
+    return(0);
+}
+return($owed);
+
+[label,yanni_antiques_hello]
+~chatplayer("<p,neutral>Hello there!");
+@yanni_antiques_body;
+
+[label,yanni_antiques]
+~chatplayer("<p,neutral>Tell me about this antiques business.");
+@yanni_antiques_body;
+
+[label,yanni_antiques_body]
+// https://web.archive.org/web/20050204071450im_/http://www.runehq.com//images/cityguides/shilo9.jpg
+~chatnpc("<p,neutral>Greetings Bwana!|My name is Yanni and I buy and sell antiques|and other interesting items.|If you have any interesting items that you might");
+~chatnpc("<p,neutral>want to sell me, please let me see them and I'll|offer you a fair price.");
+~chatnpc("<p,neutral>Would you like me to have a look at your items|and give you a quote?");
+switch_int(~p_choice2("Yes please!", 1, "Maybe some other time?", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Yes please!");
+        ~mesbox("Yanni looks through your items...");
+        def_int $item_count = 0;
+        if(inv_total(inv, zqbonekey) > 0) {
+            ~chatnpc("<p,neutral>I'll give you 100 Gold for the Bone Key.");
+            $item_count = add($item_count,1);
+        }
+        if(inv_total(inv, zqplaque) > 0) {
+            ~chatnpc("<p,neutral>I'll give you 100 Gold for the Stone Plaque.");
+            $item_count = add($item_count,1);
+        }
+        if(inv_total(inv, zqberviriusscroll) > 0) {
+            ~chatnpc("<p,neutral>I'll give you 100 Gold for the tattered scroll.");
+            $item_count = add($item_count,1);
+        }
+        if(inv_total(inv, zqrashiliyiascroll) > 0) {
+            ~chatnpc("<p,neutral>I'll give you 100 Gold for the crumpled scroll.");
+            $item_count = add($item_count,1);
+        }
+        if(inv_total(inv, zqberviriusscroll2) > 0) {
+            ~chatnpc("<p,neutral>I'll give you 100 Gold for the crumpled scroll."); // intentional
+            $item_count = add($item_count,1);
+        }
+        if(inv_total(inv, zqcrystal) > 0) {
+            ~chatnpc("<p,neutral>I'll give you 500 Gold for your locating crystal.");
+            $item_count = add($item_count,1);
+        }
+        if(inv_total(inv, zqdeadbeads) > 0) {
+            ~chatnpc("<p,neutral>I'll give you 1000 Gold for your 'Beads of the Dead'.");
+            $item_count = add($item_count,1);
+        }
+        if($item_count = 0) {
+            ~chatnpc("<p,neutral>Sorry Bwana, you have nothing I am interested in.");
+        } else if($item_count = 1) {
+            ~chatnpc("<p,neutral>And that's the only item I am interested in.|If you want to sell me that item, simply show it to me.");
+        } else {
+            ~chatnpc("<p,neutral>Those are the items I am interested in Bwana. If you want to sell me those items, simply show them to me.");
+        }
+    case 2 :
+        ~chatplayer("<p,neutral>Maybe some other time?");
+        ~chatnpc("<p,neutral>Sure thing.|Have a nice day Bwana.");
+}
+
+
+[label,yanni_start]
+~chatplayer("<p,quiz>Is there anything else interesting to do around here?");
+~chatnpc("<p,quiz>You sound a bit bored of Shilo Village...what's wrong?");
+~chatplayer("<p,neutral>Nothing, I was just wondering if there was anything else to do?");
+~chatnpc("<p,happy>Well, if you're bored, you could do me a small favour and nip to see the jungle forester. I need a piece of red mahogany to resurface an antique wardrobe.");
+@yanni_start_menu;
+
+[label,yanni_start_menu]
+// "Ok, see you in a tick!" opens the Quest Overview. No source says what a player short of the
+// requirements is told or shown, so the option is offered only to those who meet them.
+if(~one_small_favour_requirements = ^true) {
+    @multi5("You want me to do you a favour?", yanni_favour, "An adventurer of my calibre, isn't that overkill.", yanni_overkill, "What are you going to give me if I do it?", yanni_give, "Nah thanks, I've got bigger fish to fry.", yanni_decline, "Ok, see you in a tick!", yanni_accept);
+}
+@multi4("You want me to do you a favour?", yanni_favour, "An adventurer of my calibre, isn't that overkill.", yanni_overkill, "What are you going to give me if I do it?", yanni_give, "Nah thanks, I've got bigger fish to fry.", yanni_decline);
+
+[proc,one_small_favour_requirements]()(int)
+// Quests: Rune Mysteries, Druidic Ritual, Jungle Potion, Shilo Village. Boosted skills: Agility
+// 36, Crafting 25, Herblore 18, Smithing 30 (spec one_small_favour.toml).
+if(%runemysteries < ^runemysteries_complete | %druidquest < ^druid_complete | %junglepotion < ^junglepotion_complete | %zombiequeen < ^zombiequeen_complete) {
+    return(^false);
+}
+if(stat(agility) < 36 | stat(crafting) < 25 | stat(herblore) < 18 | stat(smithing) < 30) {
+    return(^false);
+}
+return(^true);
+
+[label,yanni_favour]
+~chatplayer("<p,quiz>You want me to do you a favour?");
+~chatnpc("<p,neutral>Well, if you've got nothing better to do...I mean, you looked bored.");
+@yanni_start_menu;
+
+[label,yanni_overkill]
+~chatplayer("<p,neutral>An adventurer of my calibre, isn't that overkill.");
+~chatnpc("<p,angry>Coooiii! Sorry your most amazingness, didn't realise you were too above it all to do someone a favour!");
+@yanni_start_menu;
+
+[label,yanni_give]
+~chatplayer("<p,quiz>What are you going to give me if I do it?");
+~chatnpc("<p,angry>Give you? I don't think you heard me...I asked for a favour! It means that I'll 'owe you one' when you need something doing. That's what a favour is!");
+@yanni_start_menu;
+
+[label,yanni_decline]
+~chatplayer("<p,neutral>Nah thanks, I've got bigger fish to fry.");
+~chatnpc("<p,neutral>Fair enough! Hope it all goes well...but, you know, you looked bored so I just thought I'd suggest it.");
+
+[label,yanni_accept]
+~chatplayer("<p,happy>Ok, see you in a tick!");
+%one_small_favour = ^one_small_favour_started;
+~chatnpc("<p,happy>Great, nice of you to do it for me.");
+@yanni_accepted_menu;
+
+[label,yanni_accepted_menu]
+@multi2("I'll get going then!", yanni_going, "Where do I meet this jungle forester?", yanni_where);
+
+[label,yanni_going]
+~chatplayer("<p,happy>I'll get going then!");
+~chatnpc("<p,happy>That'd be helpful!");
+
+[label,yanni_where]
+~chatplayer("<p,quiz>Where do I meet this jungle forester?");
+~chatnpc("<p,neutral>Oh, sorry, I thought you knew the area. You'll find a jungle forester in between the southern edge of Shilo Village and the Kharazi Jungle.");
+~chatnpc("<p,neutral>They're always trying to find ways into that place.");
+~chatnpc("<p,neutral>I hear that some old timer from the Legends Guild keeps sending new recruits down there..only Zamorak knows why.");
+
+[label,yanni_remind]
+~chatplayer("<p,quiz>What was I supposed to do again?");
+~chatnpc("<p,quiz>What do you mean?");
+@yanni_remind_menu;
+
+[label,yanni_remind_menu]
+@multi4("I've forgotten what to do, can you remind me?", yanni_remind_forgot, "This is taking longer than I expected!", yanni_remind_longer, "Is there an easier way of getting this exotic wood?", yanni_remind_easier, "Ok, thanks.", yanni_remind_thanks);
+
+[label,yanni_remind_forgot]
+~chatplayer("<p,quiz>I've forgotten what to do, can you remind me?");
+~chatnpc("<p,angry>Tsk....It's only a little job bwana, I ask you to do me one small favour! Go to the jungle forester and get me a piece of red mahogany. It can't be that difficult can it?");
+@yanni_remind_menu;
+
+[label,yanni_remind_longer]
+~chatplayer("<p,sad>This is taking longer than I expected!");
+~chatnpc("<p,angry>You're telling me bwana, I was supposed to have this wardrobe finished before now! Hurry it up will you, I don't have all day!");
+@yanni_remind_menu;
+
+[label,yanni_remind_easier]
+~chatplayer("<p,quiz>Is there an easier way of getting this exotic wood?");
+~chatnpc("<p,angry>Huh! You make it sound like a major undertaking! I should have just done it myself!");
+~chatplayer("<p,angry>Everyone is asking me to do them favours now! It seems like I've opened the floodgates!");
+~chatnpc("<p,quiz>Well, can't you just do my favour and forget about theirs?");
+@yanni_remind_menu;
+
+[label,yanni_remind_thanks]
+~chatplayer("<p,neutral>Ok, thanks.");
+
+[label,yanni_handin]
+~chatplayer("<p,neutral>Here's the red mahogany you asked for.");
+// The key ring and two lamps take three slots; the logs go first and free theirs.
+if(add(inv_freespace(inv), inv_total(inv, favour_mahogany_log)) < 3) {
+    // Unsourced: 2011's words for a full backpack here. Nothing is taken until there is room.
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+~chatnpc("<p,happy>Well, that's absolutely wonderful my friend! Many thanks!");
+~chatplayer("<p,quiz>Wait, that's it?");
+~chatnpc("<p,quiz>Well...what were you expecting? I mean, it took you so long I could have gone and got it myself!");
+~chatplayer("<p,angry>What! I've traipsed halfway around Gielinor...");
+~chatplayer("<p,angry>I've negotiated with fanatics, dwarven gangsters and arrogant gnomes.");
+~chatplayer("<p,angry>I've fixed ancient weather vanes and gnomish landing lights and fought supernatural rock monsters...");
+~chatplayer("<p,angry>I've filled stodgy mattresses with feathers, made pot lids to help cure an ailing metal-smith....and that's all the thanks I get? 'Thanks!'");
+~chatnpc("<p,shock>Well, you didn't have to go to so much trouble...");
+~chatplayer("<p,angry>Raarrrhhhh!");
+~chatnpc("<p,neutral>Look, I can see that you're quite upset about this...so here, have this.");
+~objbox(favour_key_ring, "Yanni shows you a small metallic ring.", 250, 0, divide(^objbox_height, 2));
+~chatplayer("<p,quiz>What is it?");
+~chatnpc("<p,happy>It's a key ring, you can store some of your most valuable keys on it... helps to keep things organised! It goes on your toolbelt!");
+~chatplayer("<p,quiz>A key ring? That's it?");
+~chatnpc("<p,neutral>Well, I only asked you to do me one small favour...");
+~chatplayer("<p,angry>Groan! Yeah, so did everyone else!");
+~chatnpc("<p,sad>Oh....ok, I guess I could offer you these lamps...I'm not sure what they're worth, but you can have them.");
+~doubleobjbox(thosf_reward_lamp, thosf_reward_lamp, "Yanni offers you two unusual looking lamps.", 200);
+inv_del(inv, favour_mahogany_log, ^max_32bit_int);
+inv_add(inv, favour_key_ring, 1);
+inv_add(inv, thosf_reward_lamp, 2);
+queue(one_small_favour_quest_complete, 0, 0);
+
+[queue,one_small_favour_quest_complete]
+%one_small_favour = ^one_small_favour_complete;
+session_log(^log_adventure, "Quest complete: One Small Favour");
+// Unsourced: the scroll's two lines (no recording found shows it); the key ring is the picture.
+~send_quest_complete2(^questlist_one_small_favour, favour_key_ring, 220, ^one_small_favour_questpoints, "You have completed the One Small Favour Quest!", "A key ring and two antique lamps");
+
+[label,yanni_lamps]
+def_int $lost = ~yanni_lost_lamps;
+if($lost = 0) {
+    return;
+}
+~chatplayer("<p,sad>I've lost <~yanni_lamp_words($lost)>.");
+if(inv_freespace(inv) < $lost) {
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+if($lost = 1) {
+    ~chatnpc("<p,neutral>Here you go, don't lose it again.");
+} else {
+    ~chatnpc("<p,neutral>Here you go, don't lose them again.");
+}
+inv_add(inv, thosf_reward_lamp, $lost);
