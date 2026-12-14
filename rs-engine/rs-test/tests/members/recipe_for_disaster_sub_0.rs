@@ -31,7 +31,20 @@ fn ty(engine: &Engine, kind: &str, name: &str) -> TypeId {
     id.unwrap_or_else(|| panic!("no {kind} {name}"))
 }
 
+/// A varp, or a varpbit when `name` is one (hundred_main_quest_var is a varpbit).
 fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, v: i32) {
+    if let Some(bit) = engine.cache.varpbits.get_by_debugname(name) {
+        let (basevar, start) = (bit.basevar, u32::from(bit.start_bit));
+        let width = u32::from(bit.end_bit - bit.start_bit) + 1;
+        let mask = (((1u64 << width) - 1) as u32) << start;
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        let old = player.vars.get(basevar).as_int() as u32;
+        player.vars.set(
+            basevar,
+            VarValue::Int(((old & !mask) | ((v as u32) << start)) as i32),
+        );
+        return;
+    }
     let id = ty(engine, "varp", name);
     engine
         .harness_player_mut(client.pid)
@@ -41,6 +54,16 @@ fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, v: i32) {
 }
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    if let Some(bit) = engine.cache.varpbits.get_by_debugname(name) {
+        let value = engine
+            .harness_player(client.pid)
+            .unwrap()
+            .vars
+            .get(bit.basevar)
+            .as_int() as u32;
+        let width = u32::from(bit.end_bit - bit.start_bit) + 1;
+        return ((value >> bit.start_bit) & ((1u64 << width) - 1) as u32) as i32;
+    }
     let id = ty(engine, "varp", name);
     engine
         .harness_player(client.pid)
