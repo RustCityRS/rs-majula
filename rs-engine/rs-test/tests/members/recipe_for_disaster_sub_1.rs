@@ -98,7 +98,7 @@ fn by_the_dwarf(engine: &mut Engine, name: &str, stage: i32, dad: i32) -> (Harne
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     engine.cycle();
-    let ids: Vec<u16> = ["an_old_dwarf", "hundred_dwarf_dad_rohak", "hundred_dwarf_dad_drunk"]
+    let ids: Vec<TypeId> = ["an_old_dwarf", "hundred_dwarf_dad_rohak", "hundred_dwarf_dad_drunk"]
         .iter()
         .filter_map(|n| engine.cache.npcs.get_by_debugname(n).map(|t| t.id))
         .collect();

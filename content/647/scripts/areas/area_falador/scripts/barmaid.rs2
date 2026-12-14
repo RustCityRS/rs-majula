@@ -3,6 +3,10 @@
 if(testbit(%barcrawl, ^risingsun_index) = ^false & inv_total(inv, barcrawl_card) > 0) {
     @risingsun_barmaid_barcrawl_dialogue;
 }
+// Recipe for Disaster: Freeing the Mountain Dwarf's menu (rfd_dwarf.rs2).
+if (%hundred_dwarf_quest >= ^rfd_sub1_started & %hundred_dwarf_quest < ^rfd_sub1_complete) {
+    @rfd_dwarf_barmaid;
+}
 @risingsun_barmaid_what_ales;
 
 [opnpcu,risingsun_barmaid]
@@ -17,6 +21,10 @@ if(testbit(%barcrawl, ^risingsun_index) = ^false & last_useitem = barcrawl_card)
 if(testbit(%barcrawl, ^risingsun_index) = ^false & inv_total(inv, barcrawl_card) > 0) {
     @risingsun_barmaid_barcrawl_dialogue;
 }
+// Recipe for Disaster: Freeing the Mountain Dwarf's menu (rfd_dwarf.rs2).
+if (%hundred_dwarf_quest >= ^rfd_sub1_started & %hundred_dwarf_quest < ^rfd_sub1_complete) {
+    @rfd_dwarf_barmaid;
+}
 @risingsun_barmaid_what_ales;
 
 [opnpcu,risingsun_barmaid2]
@@ -27,6 +35,10 @@ if(testbit(%barcrawl, ^risingsun_index) = ^false & last_useitem = barcrawl_card)
 [opnpc1,risingsun_barmaid3]
 if(testbit(%barcrawl, ^risingsun_index) = ^false & inv_total(inv, barcrawl_card) > 0) {
     @risingsun_barmaid_barcrawl_dialogue;
+}
+// Recipe for Disaster: Freeing the Mountain Dwarf's menu (rfd_dwarf.rs2).
+if (%hundred_dwarf_quest >= ^rfd_sub1_started & %hundred_dwarf_quest < ^rfd_sub1_complete) {
+    @rfd_dwarf_barmaid;
 }
 @risingsun_barmaid_what_ales;
 
