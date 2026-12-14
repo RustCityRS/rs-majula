@@ -15,7 +15,6 @@ use std::sync::Mutex;
 static TURN: Mutex<()> = Mutex::new(());
 
 /// interface 178, quest_intro, and its Yes button (startyes_layer).
-const START_YES: i32 = (178 << 16) | 73;
 /// The progress varpbit zogre is bits 0-4 of the varp zombie_ogre.
 const MASK: i32 = 31;
 
@@ -139,7 +138,7 @@ fn grish_turns_away_a_player_who_is_too_green() {
             engine,
             &mut client,
             "zogre_ogre_shaman",
-            &["What are Zogres?", "Can I help in any way?"],
+            &["What are Zogres?", "Can I help in any way?", "Yes, I'm really sure!"],
         );
         says(
             &t,
@@ -162,7 +161,7 @@ fn grish_offers_the_quest_and_gives_food_and_potions_on_yes() {
             engine,
             &mut client,
             "zogre_ogre_shaman",
-            &["What are Zogres?", "Can I help in any way?"],
+            &["What are Zogres?", "Can I help in any way?", "Yes, I'm really sure!"],
         );
         says(
             &t,
@@ -170,10 +169,6 @@ fn grish_offers_the_quest_and_gives_food_and_potions_on_yes() {
                 "Yes creatures...yous does good fings for Grish and learn why Zogries at Jiggig and den get da Zogries back in da ground.",
             ],
         );
-        assert!(engine.harness_player(client.pid).unwrap().is_interface_open(178), "DBG window {:?}", t.texts);
-        assert_eq!(stage(engine, &client), 0, "not started before Yes");
-        client.if_button(1, START_YES, 0xFFFF, TypeId::NULL);
-        let t = converse(engine, &mut client, &[], 60);
         says(&t, &["Yes, I'm really sure!"]);
         assert_eq!(stage(engine, &client), 1, "started");
         assert_eq!(held(engine, &client, "cooked_chompy"), 3);

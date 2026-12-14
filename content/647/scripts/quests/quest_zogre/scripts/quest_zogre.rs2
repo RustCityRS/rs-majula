@@ -104,7 +104,10 @@ if (~zogre_has_requirements = false) {
 @zogre_grish_overview;
 
 [label,zogre_grish_overview]
-if (~quest_intro(struct_536) = true) {
+// The cache's struct_536 has no window text (param_948 to param_952), unlike the quests that open
+// quest_intro, so the offer is a plain choice here.
+def_int $sure = ~p_choice2("Yes, I'm really sure!", 1, "Hmm, sorry, it sounds a bit too dangerous.", 2);
+if ($sure = 1) {
     ~chatplayer("<p,happy>Yes, I'm really sure!");
     ~chatnpc("<p,neutral>Dats da good fing yous creature...yous does Grish a good fing. But yous know dat yous get sickies and mebe get dead!");
     ~chatplayer("<p,confused>If that's your idea of a pep talk, I have to say that it leaves a lot to be desired.");
