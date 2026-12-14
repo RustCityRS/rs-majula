@@ -170,6 +170,7 @@ fn grish_offers_the_quest_and_gives_food_and_potions_on_yes() {
                 "Yes creatures...yous does good fings for Grish and learn why Zogries at Jiggig and den get da Zogries back in da ground.",
             ],
         );
+        assert!(engine.harness_player(client.pid).unwrap().is_interface_open(178), "DBG window {:?}", t.texts);
         assert_eq!(stage(engine, &client), 0, "not started before Yes");
         client.if_button(1, START_YES, 0xFFFF, TypeId::NULL);
         let t = converse(engine, &mut client, &[], 60);
