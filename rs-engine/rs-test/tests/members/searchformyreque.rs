@@ -113,12 +113,12 @@ fn in_search_of_the_myreque_starts_and_pays_out() {
             .unwrap()
             .vars
             .set(druidspirit, VarValue::Int(110));
-        // Nature Spirit's 2 quest points are already counted, so only this quest's 2 move %qp.
+        // Already counted: Nature Spirit's 2 and Unstable Foundations' 1, so only this quest's 2 move %qp.
         engine
             .harness_player_mut(client.pid)
             .unwrap()
             .vars
-            .set(qp, VarValue::Int(2));
+            .set(qp, VarValue::Int(3));
 
         reach_vanstrom(engine, &mut client);
         let start = converse(
