@@ -43,11 +43,11 @@ fn visitor(engine: &mut Engine, stage: i32, objs: &[&str]) -> (HarnessClient, u1
     let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
         .find(|&(dx, dz)| {
-            rsmod::can_travel(2, x, z, dx, dz, 1, 0, CollisionType::Normal)
+            rsmod::can_travel(0, x, z, dx, dz, 1, 0, CollisionType::Normal)
                 && !rsmod::is_flagged(
                     x.wrapping_add_signed(dx as i16),
                     z.wrapping_add_signed(dz as i16),
-                    2,
+                    0,
                     0x100 | 0x200000,
                 )
         })
@@ -58,7 +58,7 @@ fn visitor(engine: &mut Engine, stage: i32, objs: &[&str]) -> (HarnessClient, u1
             )
         })
         .expect("a walkable tile beside Auguste");
-    engine.harness_telejump(client.pid, sx, 2, sz);
+    engine.harness_telejump(client.pid, sx, 0, sz);
     let varp = engine.cache.varps.get_by_debugname("zep_var").unwrap().id;
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let ids: Vec<TypeId> = objs
