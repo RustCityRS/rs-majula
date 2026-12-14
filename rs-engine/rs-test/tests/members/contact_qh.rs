@@ -99,14 +99,10 @@ fn talk(
         if rsmod::is_flagged(at.0, at.1, level, 0x100 | 0x200000) {
             continue;
         }
-        eprintln!("DBG before tele present={} coord={:?}", engine.harness_player(client.pid).is_some(), ());
         engine.harness_telejump(client.pid, at.0, level, at.1);
-        for i in 0..6 {
+        for _ in 0..6 {
             engine.cycle();
             client.packets();
-            if engine.harness_player(client.pid).is_none() {
-                eprintln!("DBG player gone at cycle {i} after tele to {at:?} level {level}; npc at {x},{z}");
-            }
         }
         talk_to(client, nid);
         let t = converse(engine, client, choices, 400);
@@ -128,7 +124,7 @@ fn priest_offers_and_starts() {
         let mut client = login(engine, "contact_a", 0);
         set(engine, &client, "princequest", 110);
         set(engine, &client, "main_ics_var", 26);
-        let t = talk(engine, &mut client, "priest_5291", &["Sounds like a quest"]);
+        let t = talk(engine, &mut client, "ics_little_hipriest_town", &["Sounds like a quest"]);
         assert!(t.said("Klenter"), "{:?}", t.texts);
         assert_eq!(get(engine, &client, "contact"), 10);
         no_errors(errs);
@@ -142,12 +138,12 @@ fn priest_refuses_without_the_requirements() {
         let mut client = login(engine, "contact_g", 0);
         set(engine, &client, "princequest", 110);
         // Icthlarin's Little Helper unfinished.
-        let t = talk(engine, &mut client, "priest_5291", &["Sounds like a quest"]);
+        let t = talk(engine, &mut client, "ics_little_hipriest_town", &["Sounds like a quest"]);
         assert!(t.said("no quests available"), "{:?}", t.texts);
         assert_eq!(get(engine, &client, "contact"), 0);
         set(engine, &client, "princequest", 0);
         set(engine, &client, "main_ics_var", 26);
-        let t = talk(engine, &mut client, "priest_5291", &["Sounds like a quest"]);
+        let t = talk(engine, &mut client, "ics_little_hipriest_town", &["Sounds like a quest"]);
         assert!(t.said("no quests available"), "{:?}", t.texts);
         assert_eq!(get(engine, &client, "contact"), 0);
         no_errors(errs);
@@ -240,7 +236,7 @@ fn the_priest_completes_the_quest() {
         let errs = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "contact_f", 90);
         let before = engine.harness_player(client.pid).unwrap().stats.xp[THIEVING];
-        talk(engine, &mut client, "priest_5291", &[]);
+        talk(engine, &mut client, "ics_little_hipriest_town", &[]);
         for _ in 0..10 {
             engine.cycle();
         }

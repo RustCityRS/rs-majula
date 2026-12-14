@@ -1,7 +1,8 @@
-// The High Priest of Sophanem (priest_5291). Dialogue: the runescape.wiki "Transcript:Contact!"
-// (oldid=10313168, 2014-03-23: the earliest revision; none near May 2011 exists).
+// The High Priest of Sophanem (cache npc high_priest_1986 "High Priest", the multi child of ics_little_hipriest_town; the cache has no other talkable priest).
+// Merge note: PR #314 (Icthlarin's Little Helper) also defines [opnpc1,high_priest_1986]; merge the two handlers.
+// Dialogue: the runescape.wiki "Transcript:Contact!" (oldid=10313168, 2014-03-23: the earliest revision; none near May 2011 exists).
 
-[opnpc1,priest_5291]
+[opnpc1,high_priest_1986]
 ~chatnpc("<p,neutral>Good day, <displayname>.");
 switch_int (%contact) {
     case ^contact_not_started : @contact_priest_offer;
