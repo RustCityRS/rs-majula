@@ -42,8 +42,8 @@ fn player(engine: &mut Engine, levels: [i32; 4], priest: i32) -> HarnessClient {
     let p = engine.harness_player_mut(client.pid).unwrap();
     // animallore (Summoning) 23, farming 19, prayer 5, construction 22.
     for (stat, level) in [23usize, 19, 5, 22].into_iter().zip(levels) {
-        p.stats.base_levels[stat] = level as u8;
-        p.stats.levels[stat] = level as u8;
+        p.stats.base_levels[stat] = level as u16;
+        p.stats.levels[stat] = level as u16;
     }
     p.vars.set(PRIESTSTART, VarValue::Int(priest));
     for _ in 0..3 {
