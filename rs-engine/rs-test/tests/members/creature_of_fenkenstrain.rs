@@ -366,18 +366,20 @@ fn the_ghostspeaking_gardener_agrees_to_show_the_place() {
             .filter(|&(ax, az)| walkable(ax, level, az))
             .collect();
         let mut t = Conversation::default();
+        let mut tiles_tried = 0;
         for at in tiles {
+            tiles_tried += 1;
             engine.harness_telejump(client.pid, at.0, level, at.1);
             settle(engine, &mut client, 2);
             talk_to(&mut client, nid);
-            t = converse(engine, &mut client, &["What happened to your head?"], 25);
+            t = converse(engine, &mut client, &["What happened to your head?"], 8);
             if !t.texts.is_empty() {
                 let more = converse(engine, &mut client, &[], 300);
                 t.texts.extend(more.texts);
                 break;
             }
         }
-        assert!(engine.harness_player(client.pid).is_some(), "player gone: {:?}", t.messages);
+        assert!(engine.harness_player(client.pid).is_some(), "player gone after {} tiles: {:?} npc at {:?}", tiles_tried, t.messages, (x, z, level));
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         assert!(t.said("ten minutes to spare"), "{:?}", t.texts);
         assert_eq!((var(engine, &client, "fenk_flags") >> 31) & 1, 1);
