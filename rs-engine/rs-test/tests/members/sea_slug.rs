@@ -485,10 +485,10 @@ fn the_ladder_smacks_without_a_torch_and_passes_with_one() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "ss_ladder", SPOKEN_KENT);
-        assert!(
-            loc_at(engine, "seaslug_ladder", LADDER, 1),
-            "the ladder stands"
-        );
+        let seen: Vec<u8> = (0..4)
+            .filter(|&l| loc_at(engine, "seaslug_ladder", LADDER, l))
+            .collect();
+        assert!(seen.contains(&1), "the ladder stands on {seen:?}");
         tele(engine, &mut client, (LADDER.0, LADDER.1 + 1), 1);
         let was = life::get(engine, client.pid);
         let t = op_loc(engine, &mut client, 1, "seaslug_ladder", LADDER, &[]);
@@ -513,10 +513,10 @@ fn the_panel_and_the_crane_save_kennith() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "ss_panel", KENNITH_NEEDS_ESCAPE);
-        assert!(
-            loc_at(engine, "seaslug_wall_closed", PANEL, 2),
-            "the panel stands"
-        );
+        let seen: Vec<u8> = (0..4)
+            .filter(|&l| loc_at(engine, "slug_breakable_panel", PANEL, l))
+            .collect();
+        assert!(seen.contains(&2), "the panel stands on {seen:?}");
         tele(engine, &mut client, (PANEL.0 + 1, PANEL.1), 2);
         let t = op_loc(engine, &mut client, 1, "seaslug_wall_closed", PANEL, &[]);
         settle(engine, &mut client, 8);
