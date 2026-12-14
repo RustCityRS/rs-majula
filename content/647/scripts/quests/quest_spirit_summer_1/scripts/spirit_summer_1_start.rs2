@@ -41,7 +41,7 @@ if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
 p_telejump(^sum1_spirit_village);
 // The real village lies in the Wilderness: leaving it queues wilderness_exit, which closes the one
 // overlay slot a tick later, so the spirit overlay goes up after it.
-queue(sum1_open_spirit_overlay, 2);
+queue(sum1_open_spirit_overlay, 2, 0);
 
 [queue,sum1_open_spirit_overlay]
 if_openoverlay(sum1_spirit_overlay);
