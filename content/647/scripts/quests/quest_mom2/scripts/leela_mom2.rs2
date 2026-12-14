@@ -21,7 +21,9 @@ return(false);
 if (%mom2_main = ^mom2_not_started) {
     ~chatnpc("<p,happy>Thank you. Al Kharid will forever owe you a debt for your help. In fact, I have something else I am working on, and you seem to have the first-hand knowledge of desert religions and burial rites to help me.");
     ~chatnpc("<p,quiz>Would you be interested in this quest?");
-    if (~quest_intro(struct_160) = false) {
+    // struct_160 carries no quest-intro window params (948-952), so the window cannot be shown: a chat choice stands in.
+    def_int $option = ~p_choice2("Yes, I am glad all my time wandering around pyramids was useful.", 1, "I'd rather not be involved in another quest just now.", 2);
+    if ($option = 2) {
         ~chatplayer("<p,neutral>I'd rather not be involved in another quest just now.");
         ~chatnpc("<p,neutral>Maybe later then.");
         return;

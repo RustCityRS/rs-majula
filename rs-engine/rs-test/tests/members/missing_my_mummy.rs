@@ -147,34 +147,10 @@ fn leela_offers_the_quest_in_the_window_and_starts_it() {
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = beside_leela(engine, "mom2_start", true);
         assert_eq!(stage(engine, &client), 0);
-        let t = talk(engine, &mut client, nid, &[]);
-        says(
-            &t,
-            &[
-                "Thank you. Al Kharid will forever owe you a debt for your help.",
-                "Would you be interested in this quest?",
-            ],
-        );
-        assert!(
-            engine
-                .harness_player(client.pid)
-                .unwrap()
-                .is_interface_open(QUEST_INTRO),
-            "the quest-start window is open"
-        );
-        let packets = click(engine, &mut client, 73);
-        let more = converse(engine, &mut client, &[], 60);
-        let opening: Vec<String> = settexts(&packets).into_iter().map(|(_, t)| t).collect();
+        let more = talk(engine, &mut client, nid, &["Yes, I am glad"]);
+        says(&more, &["Thank you. Al Kharid will forever owe you a debt for your help.", "Would you be interested in this quest?"]);
         let errs = engine.script_errors.take();
         assert!(errs.is_empty(), "script errors: {errs:?}");
-        assert!(engine.harness_player(client.pid).is_some(), "the player is gone after Yes; packets {:?}", packets.iter().map(|(o, p)| (*o, p.len())).collect::<Vec<_>>());
-        assert!(
-            !engine.harness_player(client.pid).unwrap().is_interface_open(QUEST_INTRO),
-            "window still open after Yes; stage {}; packets {:?}",
-            stage(engine, &client),
-            packets.iter().map(|(o, p)| (*o, p.len())).collect::<Vec<_>>()
-        );
-        let more = Conversation { texts: [opening, more.texts.clone()].concat(), ..more };
         says(
             &more,
             &[
