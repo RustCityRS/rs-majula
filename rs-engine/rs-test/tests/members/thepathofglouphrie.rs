@@ -128,7 +128,12 @@ fn talk_near(
         let mut first: Vec<String> = Vec::new();
         for _ in 0..10 {
             engine.cycle();
-            first.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+            first.extend(
+                settexts(&client.packets())
+                    .into_iter()
+                    .map(|(_, t)| t)
+                    .filter(|t| !t.starts_with("Congratulations!") && !t.starts_with("You have now reached")),
+            );
             if !first.is_empty() {
                 break;
             }
