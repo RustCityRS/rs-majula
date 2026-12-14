@@ -23,6 +23,8 @@ const MAGIC: usize = 6;
 const SMITHING: usize = 13;
 /// `elemental_workshop_bits` bit 20: Elemental Workshop I complete.
 const EW1_COMPLETE: i32 = 1 << 20;
+const QUEST_INTRO: u16 = 178;
+const START_YES: i32 = 73;
 const BOOKCASE: (u16, u16) = (3366, 3335);
 const BOILER: (u16, u16) = (2715, 9902);
 const HATCH: (u16, u16) = (2719, 9890);
@@ -226,7 +228,19 @@ fn bookcase(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
         .p1(0)
         .p2_alt2(BOOKCASE.0 as i32);
     client.send(ClientProt::OpLoc1, &p.finish());
-    converse(engine, client, &[], 30)
+    let mut t = watch(engine, client, 4);
+    let open = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .is_interface_open(QUEST_INTRO);
+    if open {
+        // The quest-start window (interface 178): "Yes".
+        client.if_button(1, (i32::from(QUEST_INTRO) << 16) | START_YES, 0xFFFF, TypeId::NULL);
+        let rest = converse(engine, client, &[], 30);
+        t.texts.extend(rest.texts);
+        t.messages.extend(rest.messages);
+    }
+    t
 }
 
 fn read(engine: &mut Engine, client: &mut HarnessClient, obj: &str) -> Conversation {
