@@ -312,7 +312,7 @@ fn the_guard_captain_soaks_the_hand_in_beer() {
 }
 
 #[test]
-fn the_guard_captain_and_bert_reissue_a_lost_beer_soaked_hand() {
+fn the_guard_captain_reissues_a_lost_beer_soaked_hand() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "hs_captain_c", 20, CAPTAIN);
@@ -333,8 +333,13 @@ fn the_guard_captain_and_bert_reissue_a_lost_beer_soaked_hand() {
             &["I think I should go talk to the wizards in the guild before he makes me buy him more beer!"],
         );
         assert_eq!(held(engine, &client, "handsand_beerhand"), 1);
+    });
+}
 
-        // Bert re-issues it too, when a full backpack has made the Captain refuse.
+#[test]
+fn bert_will_not_reissue_the_beer_soaked_hand_to_a_full_backpack() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "hs_bert_c", 20, BERT);
         fill(engine, &client);
         let t = talk(engine, &mut client, BERT, &[]);
@@ -348,6 +353,13 @@ fn the_guard_captain_and_bert_reissue_a_lost_beer_soaked_hand() {
             ],
         );
         assert_eq!(held(engine, &client, "handsand_beerhand"), 0);
+    });
+}
+
+#[test]
+fn bert_reissues_a_lost_beer_soaked_hand() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "hs_bert_d", 20, BERT);
         let t = talk(engine, &mut client, BERT, &[]);
         says(
