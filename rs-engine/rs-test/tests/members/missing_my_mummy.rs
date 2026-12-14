@@ -165,6 +165,8 @@ fn leela_offers_the_quest_in_the_window_and_starts_it() {
         let packets = click(engine, &mut client, 73);
         let more = converse(engine, &mut client, &[], 200);
         let opening: Vec<String> = settexts(&packets).into_iter().map(|(_, t)| t).collect();
+        let errs = engine.script_errors.take();
+        assert!(errs.is_empty(), "script errors: {errs:?}");
         let more = Conversation { texts: [opening, more.texts.clone()].concat(), ..more };
         says(
             &more,
