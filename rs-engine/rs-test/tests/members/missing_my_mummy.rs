@@ -127,10 +127,7 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, nid: u16, choices: &[&s
 
 fn click(engine: &mut Engine, client: &mut HarnessClient, c: u16) {
     client.if_button(1, (i32::from(QUEST_INTRO) << 16) | i32::from(c), 0xFFFF, TypeId::NULL);
-    for _ in 0..2 {
-        engine.cycle();
-    }
-    client.packets();
+    // Leave the packets for `converse`: the next dialogue line is among them.
 }
 
 fn says(t: &Conversation, lines: &[&str]) {
@@ -207,7 +204,7 @@ fn leela_rewards_the_restored_mummy() {
         assert_eq!(stage(engine, &client), 60, "Missing My Mummy complete");
         assert_eq!(xp(engine, &client, CONSTITUTION) - con, 70_000, "7,000 Constitution xp");
         assert_eq!(coins(engine, &client) - gp, 5000, "5,000 coins");
-        assert_eq!(get_varp(engine, &client, "qp"), 5, "Prince Ali 3 + Restless Ghost 1 + 1 quest point");
+        assert_eq!(get_varp(engine, &client, "qp"), 6, "Unstable Foundations 1 + Prince Ali 3 + Restless Ghost 1 + 1 quest point");
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
     });
