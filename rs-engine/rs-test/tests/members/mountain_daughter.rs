@@ -182,9 +182,6 @@ fn hamal_sends_the_player_to_look_for_asleif() {
             "mdaughter_hamal",
             &[
                 "Why is everyone being so hostile to me?",
-                "So, what are you lot all doing up here in the mountains?",
-                "So why are you still here?",
-                "And?",
                 "A damsel in distress! I will search for her!",
             ],
         );
