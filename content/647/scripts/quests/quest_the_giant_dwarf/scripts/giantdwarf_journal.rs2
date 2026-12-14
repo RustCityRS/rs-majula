@@ -1,0 +1,15 @@
+// The Giant Dwarf's journal, View on the quest list's row 54 (quest_list.rs2).
+// No source found: the journal's text in 2011 (no recording of it was found); every line is
+// ours, the shortest the quest's own sourced facts give. Modern stage wording not used.
+[label,questlist_giantdwarf]
+def_string $text;
+if (%giantdwarf_quest = ^giantdwarf_not_started) {
+    $text = "@dbl@I can start this quest by speaking to the @red@Dwarven Boatman @dbl@in the @red@mines @dbl@north of @red@White Wolf Mountain@dbl@. I will need @red@12 Crafting@dbl@, @red@16 Firemaking@dbl@, @red@33 Magic @dbl@and @red@14 Thieving@dbl@, and to be using the @red@normal spellbook@dbl@.";
+} else if (%giantdwarf_quest = ^giantdwarf_started) {
+    $text = "@dbl@I knocked over the statue of King Alvis on my way into @red@Keldagrim@dbl@. @red@Commander Veldaban @dbl@wants me to help @red@Blasidar the sculptor @dbl@rebuild it. He lives in @red@Keldagrim-East@dbl@, north-west of the brewery.";
+} else if (%giantdwarf_quest = ^giantdwarf_complete) {
+    $text = "@red@QUEST COMPLETE!";
+} else {
+    $text = "@dbl@I am helping @red@Blasidar the sculptor @dbl@rebuild the statue of King Alvis. He needs a pair of @red@boots@dbl@, some @red@clothes @dbl@like the king's and a @red@battleaxe @dbl@to base it on.";
+}
+~quest_journal("The Giant Dwarf", $text);
