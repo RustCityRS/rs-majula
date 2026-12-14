@@ -160,37 +160,37 @@ if(%routequest >= ^routequest_introduced_veliaf) {
         // This was likely moved there then.
         // I currently occupy varp 389 which stood unused for this purpose.
 
-        if(testbit(%routequest_myreque_bits, ^route_myreque_sani) = 1) {
+        if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_sani) = 1) {
             $text = append($text, "|@str@Sani Piliu");
         } else {
             $text = append($text, "|@dre@Sani Piliu");
         }
 
-        if(testbit(%routequest_myreque_bits, ^route_myreque_harold) = 1) {
+        if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_harold) = 1) {
             $text = append($text, "|@str@Harold Evans");
         } else {
             $text = append($text, "|@dre@Harold Evans");
         }
 
-        if(testbit(%routequest_myreque_bits, ^route_myreque_radigrad) = 1) {
+        if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_radigrad) = 1) {
             $text = append($text, "|@str@Radigad Ponfit");
         } else {
             $text = append($text, "|@dre@Radigad Ponfit");
         }
 
-        if(testbit(%routequest_myreque_bits, ^route_myreque_polmafi) = 1) {
+        if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_polmafi) = 1) {
             $text = append($text, "|@str@Polmafi Fredygris");
         } else {
             $text = append($text, "|@dre@Polmafi Fredygris");
         }
 
-        if(testbit(%routequest_myreque_bits, ^route_myreque_ivan) = 1) {
+        if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_ivan) = 1) {
             $text = append($text, "|@str@Ivan Strom");
         } else {
             $text = append($text, "|@dre@Ivan Strom");
         }
 
-        if(bitcount(%routequest_myreque_bits) >= 5) {
+        if(bitcount(%thsfm_spoken_allmyreque) >= 5) {
             $text = append($text, "|@str@Veliaf was busy, so I introduced myself to the other|@str@members of the Myreque.");
             $text = append($text, "|@dbl@I've introduced myself to all the members now|@dbl@perhaps I should talk to @dre@Veliaf @dbl@again.");
         }

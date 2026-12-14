@@ -161,8 +161,8 @@ if(%routequest < ^routequest_ambush) {
 if(%routequest < ^routequest_introduced_veliaf) {
     ~chatnpc("<p,happy>Hi there...you're new here, aren't you? You'd best go and talk with Veliaf. But afterwards, I'd love to introduce myself properly.");
 } else if(%routequest < ^routequest_enter_cutscene) {
-    if(testbit(%routequest_myreque_bits, ^route_myreque_sani) = 0) {
-        %routequest_myreque_bits = setbit(%routequest_myreque_bits, ^route_myreque_sani);
+    if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_sani) = 0) {
+        %thsfm_spoken_allmyreque = setbit(%thsfm_spoken_allmyreque, ^route_myreque_sani);
         // Sourced from a 2007 video - https://youtu.be/9FWqA3_PG0c
         ~chatnpc("<p,happy>Hello...very nice to meet you! My name is Sani Piliu, what's yours?");
         ~chatplayer("<p,neutral>I am known as <displayname> nice to meet you Sani.");
@@ -213,8 +213,8 @@ while($op ! null) {
 if(%routequest < ^routequest_introduced_veliaf) {
     ~chatnpc("<p,happy>Hail and well met, friend! You'd better go and introduce yourself to Veliaf. But after come and have a chat if you've a mind to.");
 } else if(%routequest < ^routequest_enter_cutscene) {
-    if(testbit(%routequest_myreque_bits, ^route_myreque_harold) = 0) {
-        %routequest_myreque_bits = setbit(%routequest_myreque_bits, ^route_myreque_harold);
+    if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_harold) = 0) {
+        %thsfm_spoken_allmyreque = setbit(%thsfm_spoken_allmyreque, ^route_myreque_harold);
         // Sourced from a 2007 video
         ~chatnpc("<p,happy>Well met friend! My name's Harold...nice to meet a fellow solider. Just joined us have you?");
         ~chatplayer("<p,neutral>Not exactly! I'd like to ask a few questions if that's Ok?");
@@ -260,8 +260,8 @@ while($op ! null) {
 if(%routequest < ^routequest_introduced_veliaf) {
     ~chatnpc("<p,happy>Greetings, friend! Once you've introduced yourself to Veliaf please feel free to chat with me...");
 } else if(%routequest < ^routequest_enter_cutscene) {
-    if(testbit(%routequest_myreque_bits, ^route_myreque_radigrad) = 0) {
-        %routequest_myreque_bits = setbit(%routequest_myreque_bits, ^route_myreque_radigrad);
+    if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_radigrad) = 0) {
+        %thsfm_spoken_allmyreque = setbit(%thsfm_spoken_allmyreque, ^route_myreque_radigrad);
         // Sourced from a 2011 video - https://www.youtube.com/watch?v=hX65UDk-Vy8
         ~chatnpc("<p,neutral>Ah, it's <displayname>.|I see you've introduced yourself to Veliaf, good! Now, how can I be of service to you?");
         ~chatplayer("<p,neutral>Do you mind if I ask a few questions?");
@@ -308,8 +308,8 @@ while($op ! null) {
 if(%routequest < ^routequest_introduced_veliaf) {
     ~chatnpc("<p,happy>Good day. You should quickly introduce yourself to Veliaf - after that I'll be happy to have a chat with you.");
 } else if(%routequest < ^routequest_enter_cutscene) {
-    if(testbit(%routequest_myreque_bits, ^route_myreque_polmafi) = 0) {
-        %routequest_myreque_bits = setbit(%routequest_myreque_bits, ^route_myreque_polmafi);
+    if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_polmafi) = 0) {
+        %thsfm_spoken_allmyreque = setbit(%thsfm_spoken_allmyreque, ^route_myreque_polmafi);
         // Sourced from a 2011 video.
         ~chatnpc("<p,neutral>Good! Now that you've introduced yourself to Veliaf and observed proper protocol, I'll be happy to chat with you. Now, please tell me, what can I do for you?");
         ~chatplayer("<p,neutral>Do you mind if I ask a few questions?");
@@ -360,8 +360,8 @@ while($op ! null) {
 if(%routequest < ^routequest_introduced_veliaf) {
     ~chatnpc("<p,happy>Oh--er... hello... greetings that is... sorry... you need to speak to Veliaf first. I'm not sure if I'm supposed to be talking to you.");
 } else if(%routequest < ^routequest_enter_cutscene) {
-    if(testbit(%routequest_myreque_bits, ^route_myreque_ivan) = 0) {
-        %routequest_myreque_bits = setbit(%routequest_myreque_bits, ^route_myreque_ivan);
+    if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_ivan) = 0) {
+        %thsfm_spoken_allmyreque = setbit(%thsfm_spoken_allmyreque, ^route_myreque_ivan);
         // Sourced from a 2011 video.
         ~chatplayer("<p,neutral>Greetings! My name is <displayname>. Veliaf said that I should introduce myself to all members of the Myreque.");
         ~chatnpc("<p,neutral>Veliaf says it's okay for me to talk to you. My name is Ivan, nice to meet you.");
@@ -415,7 +415,7 @@ if(%routequest < ^routequest_introduced_veliaf) {
     %routequest = ^routequest_introduced_veliaf;
     @route_veliaf_intro_multi;
 } else if(%routequest = ^routequest_introduced_veliaf) {
-    if(bitcount(%routequest_myreque_bits) >= 5) {
+    if(bitcount(%thsfm_spoken_allmyreque) >= 5) {
         ~chatnpc("<p,neutral>Hello again...so, You've introduced yourself to the team have you? Good. Now, let's have a look at those weapons you brought us.");
         if(~routequest_has_weapons = true) {
             ~chatnpc("<p,neutral>These weapons look great! Many thanks.");
@@ -528,19 +528,19 @@ while($op ! null) {
 
 [label,veliaf_intro_list]
 def_string $list = "You must introduce yourself to the follow people:";
-if(testbit(%routequest_myreque_bits, ^route_myreque_sani) > 0) $list = append($list, "|@str@- Sani");
+if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_sani) > 0) $list = append($list, "|@str@- Sani");
 else $list = append($list, "|- Sani");
 
-if(testbit(%routequest_myreque_bits, ^route_myreque_harold) > 0) $list = append($list, "|@str@- Harold");
+if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_harold) > 0) $list = append($list, "|@str@- Harold");
 else $list = append($list, "|- Harold");
 
-if(testbit(%routequest_myreque_bits, ^route_myreque_radigrad) > 0) $list = append($list, "|@str@- Radigad");
+if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_radigrad) > 0) $list = append($list, "|@str@- Radigad");
 else $list = append($list, "|- Radigad");
 
-if(testbit(%routequest_myreque_bits, ^route_myreque_polmafi) > 0) $list = append($list, "|@str@- Polmafi");
+if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_polmafi) > 0) $list = append($list, "|@str@- Polmafi");
 else $list = append($list, "|- Polmafi");
 
-if(testbit(%routequest_myreque_bits, ^route_myreque_ivan) > 0) $list = append($list, "|@str@- Ivan");
+if(testbit(%thsfm_spoken_allmyreque, ^route_myreque_ivan) > 0) $list = append($list, "|@str@- Ivan");
 else $list = append($list, "|- Ivan");
 ~mesbox("<$list>");
 
