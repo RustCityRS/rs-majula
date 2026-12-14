@@ -1,0 +1,16 @@
+// Cache 786: quest 68 rag_and_bone_man, masterquestvarpbit=varplayerbit_6178 (varp rag_quest, bits 0-2).
+^rag_not_started = 0
+^rag_started = 1
+^rag_complete = 4
+
+// The boiler's states (cache varbit rag_boiler, bits 21-23 of rag_bone_2), read off the multiloc
+// rag_multi_potboiler's multiloc lines.
+^rag_boiler_nologs = 0
+^rag_boiler_nopot = 1
+^rag_boiler_with_pot = 2
+^rag_boiler_onfire = 3
+^rag_boiler_boiled = 4
+
+// 12 seconds a bone (2011 wiki "Rag and Bone Man" oldid 548965), 0.6s a tick.
+^rag_boil_ticks = 20
+^rag_questpoints = 2

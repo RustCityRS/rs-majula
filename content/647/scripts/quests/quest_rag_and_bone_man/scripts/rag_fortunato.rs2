@@ -1,0 +1,39 @@
+// Fortunato (rag_wine_merchant), Draynor market. His lines are the wiki's "Transcript:Rag and Bone
+// Man" (rev 12167455, 2014-12-26, later than 2011). Stock is the 2011 wiki's "Fortunato" page: free
+// players jugs and jugs of wine, members bottles of wine too, and jugs of vinegar once the quest is
+// started. 289 has no Fortunato.
+[opnpc1,rag_wine_merchant]
+~chatnpc("<p,quiz>Can I help you at all?");
+if (%varplayerbit_6178 ! ^rag_started) {
+    return;
+}
+~chatplayer("<p,quiz>Have you got any vinegar?");
+~chatnpc("<p,angry>Vinegar? Vinegar! The very idea! My wines are the finest in the district!");
+~chatplayer("<p,sad>Sorry, I was told to come and speak with a wine merchant about getting some vinegar. I must have the wrong person.");
+~chatnpc("<p,quiz>Wait! Did 'he' send you?");
+~chatplayer("<p,neutral>If by 'he' you mean the old man with the sack of bones, then yes.");
+~chatnpc("<p,happy>Ah, say no more, <text_gender("sir", "m'lady")>. I have some in specially.");
+
+[opnpc3,rag_wine_merchant]
+~rag_open_shop;
+
+[proc,rag_open_shop]
+def_inv $stock = wine_merchant_free;
+if (map_members = ^true) {
+    $stock = wine_merchant;
+    if (%varplayerbit_6178 = ^rag_started) {
+        $stock = wine_vinegar_merchant;
+    }
+}
+~openshop($stock, npc_param(shop_buy_multiplier), npc_param(shop_sell_multiplier), npc_param(shop_delta), npc_param(shop_title));
+
+// Fortunato buys empty wine bottles for 2 coins each; it comes up in no dialogue, a player uses
+// the bottle on him (2011 wiki "Fortunato").
+[opnpcu,rag_wine_merchant]
+if (last_useitem ! rag_bottle_empty) {
+    mes("Nothing interesting happens.");
+    return;
+}
+def_int $n = inv_total(inv, rag_bottle_empty);
+inv_del(inv, rag_bottle_empty, $n);
+inv_add(inv, coins, calc($n * 2));
