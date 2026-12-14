@@ -1,0 +1,19 @@
+// Ragnar (npc mdaughter_ragnar): Transcript:Mountain Daughter's "Still Holding Out" (rev 8377239).
+[opnpc1,mdaughter_ragnar]
+if (%mdaughter_quest_var = ^mdaughter_not_started) {
+    // No source found: what he says before Hamal has sent the player.
+    return;
+}
+~chatnpc("<p,neutral>So, you are the outerlander whom Hamal said would look for Asleif.");
+~chatplayer("<p,neutral>Who?");
+~chatnpc("<p,neutral>You don't even know her name!");
+~chatnpc("<p,neutral>I am sorry outerlander, I have not spoken with your kind for a long time and I'm not feeling so well. You see, I was set to marry Asleif, the most beautiful woman ever to grace this world.");
+~chatplayer("<p,neutral>Do you have any idea where she might be?");
+~chatnpc("<p,neutral>She used to come here every day, you know, whenever our camp was set up in the vicinity. She would come to sing, her voice reflecting on the mountains and falling into the pool like sparkling silver. Sometimes I think I can hear her singing, but when I follow the sound around the pool I just end up here again.");
+~chatplayer("<p,neutral>So... do you have any idea where she might be now?");
+~chatnpc("<p,neutral>We were supposed to meet here, at the tree by the pool. I think if I wait long enough maybe she will show up again.");
+~chatplayer("<p,neutral>But... you don't actually have any idea where she is right at the moment?");
+~chatnpc("<p,neutral>If I knew I wouldn't be standing here, would I?");
+if (%mdaughter_quest_var = ^mdaughter_started) {
+    ~mdaughter_set_progress(^mdaughter_met_ragnar);
+}

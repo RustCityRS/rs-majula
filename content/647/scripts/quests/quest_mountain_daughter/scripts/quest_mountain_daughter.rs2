@@ -1,0 +1,9 @@
+// Mountain Daughter as of May 2011 (cache 786): no 289 version. Sources: the wiki's Transcript:Mountain
+// Daughter (rev 8377239, 2013; the page says it is incomplete), the 2011 wiki (rev 544285), the
+// cache's npcs, locs, objs, varpbits and quest config. Files: mountain_daughter_hamal.rs2,
+// mountain_daughter_ragnar.rs2, mountain_daughter_journal.rs2.
+// Built so far: the start with Hamal, Ragnar's talk and the journal.
+
+[proc,mdaughter_set_progress](int $stage)
+%mdaughter_quest_var = $stage;
+~send_quest_progress(^questlist_mountain_daughter, %mdaughter_quest_var, ^mdaughter_complete);
