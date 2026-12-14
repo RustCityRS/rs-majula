@@ -31,7 +31,11 @@ fn set_bit(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) 
 }
 
 fn get_bit(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
-    let bit = engine.cache.varpbits.get_by_debugname(name).unwrap();
+    let bit = engine
+        .cache
+        .varpbits
+        .get_by_debugname(name)
+        .unwrap_or_else(|| panic!("no varbit {name}"));
     let cur = engine
         .harness_player(client.pid)
         .unwrap()
