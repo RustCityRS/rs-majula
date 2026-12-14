@@ -17,6 +17,10 @@ if ($option = 2) {
     // No source found: the second option's text and what follows.
     return;
 }
+if (stat(hunter) < 27) {
+    // No source found: Charlie's refusal text for a Hunter level under 27 (the wiki's requirement only).
+    return;
+}
 ~chatplayer("<p,neutral>Ah, you sound like someone who needs a quest doing!");
 ~chatnpc("<p,neutral>Actually, now that you come to mention it, you might be able to help me. A few weeks ago we had a delivery of a northern ferret. They're funny little creatures. Turns out they're tricksy little blighters too. Whilst we were unloading him from the cart he managed to escape his cage. What's more he gave the driver a nasty nip on the way out too. This was obviously a bit of a blow, you can't make a new attraction without any animals. We got in contact with one of our associates, a huntsman called Nickolaus, who agreed to capture us another. Funny thing is we haven't heard from him for some time now. I don't suppose you'd mind having a look for him?");
 ~chatplayer("<p,neutral>Sure. Any idea where I should start looking?");
@@ -36,8 +40,8 @@ if (%eaglepeak_quest < ^eagles_peak_ferret_caught | inv_total(inv, hunting_ferre
 ~chatnpc("<p,neutral>You do? Ah, yes, wonderful, I never doubted you for a second. That'll make an excellent addition to the zoo.");
 // 2011's: the 2011 wiki (spec reward-3): the box trap stays with the player; the ferret goes.
 inv_del(inv, hunting_ferret, 1);
-queue(eagles_peak_quest_complete, 0);
+queue(eagles_peak_quest_complete, 0, 0);
 
 [label,eagles_peak_charlie_done]
 ~chatplayer("<p,neutral>Hi, how are you getting on with that ferret?");
-// No source found: Charlie's reply after the quest (T gives only the player's line).
+~chatnpc("<p,neutral>Well he seems to be just as vicious as the one we lost, but we're still very grateful for your help in acquiring him.");

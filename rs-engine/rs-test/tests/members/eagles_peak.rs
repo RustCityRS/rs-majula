@@ -138,7 +138,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     login_hunter(engine, name, stage, 27)
 }
 
-fn login_hunter(engine: &mut Engine, name: &str, stage: i32, hunter: u8) -> HarnessClient {
+fn login_hunter(engine: &mut Engine, name: &str, stage: i32, hunter: u16) -> HarnessClient {
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
