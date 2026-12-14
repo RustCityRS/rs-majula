@@ -229,7 +229,6 @@ fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
     (c.x(), c.z())
 }
 
-
 /// Ali the Wise starts the quest and sends the player to Dr Nabanik.
 #[test]
 fn ali_starts_the_quest() {
@@ -301,7 +300,12 @@ fn assassin_gives_the_relic() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "sn_relic", ITEMS_HANDED);
-        talk_near(engine, &mut client, "mah4_devious_assassin_multi", &["Mask or no mask, I remember you."]);
+        talk_near(
+            engine,
+            &mut client,
+            "mah4_devious_assassin_multi",
+            &["Mask or no mask, I remember you."],
+        );
         assert_eq!(stage(engine, &client), GOT_RELIC);
         assert_eq!(held(engine, &client, "mah4_artefact_assassin"), 1);
         no_errors(engine);
