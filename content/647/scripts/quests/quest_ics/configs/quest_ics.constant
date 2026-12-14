@@ -1,0 +1,26 @@
+// Icthlarin's Little Helper: quest config 141 (questlist 63), questpoints=2, progress varbit
+// ics_little_var (main_ics_var bits 0-4): 0 not started, 1 started, 26 complete (cache).
+// Stages 19-25 are the ones the cache's multinpcs use (the temple High Priest 19-24, the temple
+// priests 19-25, Icthlarin 24). The numbers between are this port's: no source gives them.
+^ics_not_started = 0
+^ics_started = 1          // Wanderer wants a full waterskin and a tinderbox
+^ics_sophanem = 2         // hypnotised, in Sophanem with a canopic jar
+^ics_flashback1_done = 3  // Sphinx's riddle is open
+^ics_have_token = 4       // Sphinx's token in hand
+^ics_priest_told = 5      // High Priest told you to use your cat on the temple door
+^ics_flashback2_done = 6  // the jar must go back
+^ics_jar_returned = 7     // Klenter at peace; tell the High Priest
+^ics_ceremony_prep = 8    // carpenter and embalmer errands
+^ics_have_symbol = 18     // holy symbol made: pit jump starts flashback 3
+^ics_flashback3_done = 19 // the unholy symbol is hidden; the ceremony is under way
+^ics_priest_fight = 20    // the possessed priest
+^ics_priest_dead = 21     // priest down; talk to the High Priest
+^ics_flashback4 = 24      // Icthlarin's cutscene
+^ics_back_in_chamber = 25 // back in the burial chamber; High Priest in town waits
+^ics_complete = 26
+^ics_flashback2_active = 27 // port-own: guardian fight under way (jar taken)
+^ics_flashback3_active = 28 // port-own: unholy symbol in hand, to be hidden
+^ics_questpoints = 2
+
+// ics_little_embalmer_multi (ics_little_multi bits 5-7): flags gotlinen/gotsap/gotsalt
+// ics_little_carpenter_multi (bit 3): 0 not asked, 1 asked for willow; log handed in is stage-local.

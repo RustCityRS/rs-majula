@@ -1,10 +1,7 @@
 // The Sphinx in Sophanem. Dialogue: wiki transcript oldid 10276741. The desert cutscene (camera, fade, Robert and the dragonkin) is given as dialogue
 // and descriptive boxes only; RuneScript cannot stage the camera (named gap in the PR).
-[opnpc1,sphinx]
-if (%twocats_quest = ^twocats_told_bob) {
-    @twocats_sphinx;
-}
-// The Sphinx outside the quest is not built (no source).
+// Reached from the one [opnpc1,sphinx] (quest_ics/scripts/ics_sphinx.rs2) while %twocats_quest = ^twocats_told_bob.
+// The Sphinx outside the quests is Icthlarin's Little Helper's.
 
 [label,twocats_sphinx]
 def_int $option = ~p_choice2("Ask the Sphinx for help.", 1, "Talk about something else.", 2);
