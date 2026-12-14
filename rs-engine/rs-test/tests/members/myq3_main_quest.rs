@@ -7,6 +7,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
+use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_ver::TypeId;
@@ -303,5 +304,129 @@ fn the_chute_is_fixed_then_the_boat_pushed() {
         let m = at_loc(engine, &mut client, BOAT, "sang_boat_broken_multiloc", 2, None);
         said(&m, "You prepare to push the boat down the slipway.");
         assert_eq!(flags(engine, &client) >> 3 & 1, 1, "boat in the water");
+    });
+}
+
+// Part 2: Meiyerditch town (wikia transcript: citizens, Old Man Ral, vyrewatch).
+
+fn chat_value(engine: &Engine, client: &HarnessClient) -> i32 {
+    // varbit myq3_chat_value: bits 21-23 of myreque_3_main_var.
+    (stage(engine, client) >> 21) & 7
+}
+
+#[test]
+fn a_citizen_points_the_way_to_old_man_ral() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_helper", 10);
+        let t = talk(
+            engine,
+            &mut client,
+            "myreque_pt3_male_citizen7",
+            &[
+                "Do you know about the Myreque?",
+                "(whisper) Do you know about the Myreque?",
+                "(whisper) I really need to meet the Myreque.",
+                "Can you introduce me to Old Man Ral?",
+                "Okay, thanks.",
+            ],
+        );
+        says(
+            &t,
+            &[
+                "It's probably best not to talk about that, friend.",
+                "As are we all, but I really can't talk about them. It's not a subject easily broached here.",
+                "Yes... but I really can't talk about them.",
+                "I understand, but you may not like what you find. Go and talk to Old Man Ral - he might help you. He lives in the centre of sector one.",
+                "Well, I don't need to do that. Just tell him that a friend has recommended you to him. It makes him feel important.",
+            ],
+        );
+        assert_eq!(chat_value(engine, &client), 4, "told a friend recommended you");
+    });
+}
+
+#[test]
+fn a_citizen_answers_the_first_questions() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_helper", 10);
+        let t = talk(
+            engine,
+            &mut client,
+            "myreque_pt3_female_citizen3",
+            &["I'm lost... Can you help me?", "What's a blood tithing?", "Okay, thanks."],
+        );
+        says(&t, &["You must be new here, else you'd know for sure. It's where we have to give a blood tithe to the vampyres. They do it on a weekly basis, a different sector each week so they don't kill us all off."]);
+    });
+}
+
+#[test]
+fn old_man_ral_gives_the_hideout_clue_for_the_right_name() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_helper", 10);
+        let t = talk(
+            engine,
+            &mut client,
+            "sanguinesti_old_man_ral",
+            &[
+                "Someone said you could help me.",
+                "Old Man Ral, he's a very good pal.",
+                "Old Man Ral, the nefarious rascal.",
+                "Old Man Ral, the Meiyerditch snitch.",
+                "Old Man Ral, the sage of Sanguinesti.",
+            ],
+        );
+        says(
+            &t,
+            &[
+                "Hmph! Nope, that can't be me they're talking about, must be someone else.",
+                "Hmph! A snitch! Are you trying to insult me? Get out! Go on!",
+                "Hmph. Myreque, eh? Well, it'll take a lot to find them. It's not an easy route up to sector three, but that's where they are. You'll need to follow the symbols in order to get there. And, now, you should leave - I have little tolerance for people and talking to you has tired me out.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 20, "Ral has told the way");
+    });
+}
+
+#[test]
+fn a_vyrewatch_will_not_chat() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_helper", 0);
+        let t = talk(engine, &mut client, "sang_myq3_male_flying_ns_vyrewatch_2", &[]);
+        says(&t, &["Hello?", "Go about your business, meat sack, before I perforate you real good!"]);
+    });
+}
+
+#[test]
+fn a_vyrewatch_takes_a_bite_out_of_the_player() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_helper", 10);
+        let want = id(engine, "npc", "sang_myq3_male_flying_ns_vyrewatch_2");
+        let (level, x, z) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want && n.npc.pathing.coord.x() == 3595)
+            .map(|n| (n.npc.pathing.coord.y(), n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+            .expect("the vyrewatch over the ghetto is spawned");
+        let (sx, sz) = beside(x, level, z);
+        engine.harness_telejump(client.pid, sx, level, sz);
+        let before = life::get(engine, client.pid);
+        let t = converse(engine, &mut client, &["Okay, have a bite"], 400);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        says(
+            &t,
+            &[
+                "Slurp! You look positively delicious! Let me help you lose a bit of weight. Either I get a bite or you do my bidding. Which is it to be, meat sack?",
+                "Okay, have a bite.",
+            ],
+        );
+        assert!(t.messages.iter().any(|m| m == "The Vyrewatch nearly takes a chunk out of your neck!"), "{:?}", t.messages);
+        let after = life::get(engine, client.pid);
+        assert!((40..=60).contains(&(before - after)), "lost {} life points", before - after);
     });
 }
