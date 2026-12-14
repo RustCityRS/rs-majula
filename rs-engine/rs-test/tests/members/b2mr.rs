@@ -113,6 +113,7 @@ fn talk(
         let n = engine.npc_list.npcs.iter().flatten().find(|n| n.npc.uid.nid() == nid).map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()));
         eprintln!("DIAG {npc}: player {:?} npc {:?} open {:?} from ({x},{y})", (pl.pathing.coord.x(), pl.pathing.coord.z()), n, open);
     }
+    eprintln!("DIAG packets {:?} messages {:?}", said.packets.iter().rev().take(14).map(|(o, d)| (*o, d.len())).collect::<Vec<_>>(), said.messages);
     assert_eq!(errors, 0, "script errors talking to {npc}; {:?}", said.texts);
     said
 }
