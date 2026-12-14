@@ -9,6 +9,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_ver::TypeId;
@@ -240,6 +241,187 @@ fn sylas_after_the_quest() {
             ],
         );
         assert_eq!(stage(engine, &client), COMPLETE);
+        no_errors(engine);
+    });
+}
+
+// ---- Part 2: Grimgnash and the feather ----
+
+fn grim_obj(engine: &Engine, name: &str) -> TypeId {
+    engine
+        .cache
+        .objs
+        .get_by_debugname(name)
+        .unwrap_or_else(|| panic!("no obj {name}"))
+        .id
+}
+
+fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = grim_obj(engine, name);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(o) as i32
+}
+
+fn give_feather(engine: &mut Engine, client: &HarnessClient) {
+    let o = grim_obj(engine, "grim_griffin_feather");
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(0, o, 1);
+}
+
+/// Full life points: 647 takes hits off `%life_points`, and a run of pecks must not kill the
+/// player.
+fn full_life(engine: &mut Engine, client: &HarnessClient) {
+    let p = engine.harness_player_mut(client.pid).unwrap();
+    p.stats.levels[3] = 99;
+    p.stats.base_levels[3] = 99;
+    life::set(p, 99 * life::SCALE);
+}
+
+/// Talks to the first spawned npc named `name`, standing beside it.
+fn talk_npc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    name: &str,
+    choices: &[&str],
+) -> Conversation {
+    let want = engine
+        .cache
+        .npcs
+        .get_by_debugname(name)
+        .unwrap_or_else(|| panic!("no npc {name}"))
+        .id;
+    let (nid, x, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            (
+                n.npc.uid.nid(),
+                n.npc.pathing.coord.x(),
+                n.npc.pathing.coord.z(),
+            )
+        })
+        .next()
+        .unwrap_or_else(|| panic!("{name} is spawned"));
+    let at = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
+        .expect("a walkable tile beside the npc");
+    engine.harness_telejump(client.pid, at.0, 0, at.1);
+    settle(engine, client, 3);
+    talk_to(client, nid);
+    let talk = converse(engine, client, choices, 300);
+    assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+    talk
+}
+
+const STORY: [&str; 7] = [
+    "I heard you were a great and mighty Griffin!",
+    "There once was a graveyard filled with undead.",
+    "There lived a skeleton named Skullrot.",
+    "Skullrot was insane!",
+    "Skullrot hungrily grabbed the gnome's hair.",
+    "Started to strangle the poor gnome.",
+    "He saw a big axe leaning on the wall.",
+];
+
+/// A wrong answer in the story costs 100-200 life points and the story is not told.
+#[test]
+fn grimgnash_pecks_a_wrong_answer() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_peck");
+        set_stage(engine, &client, STARTED);
+        full_life(engine, &client);
+        let before = life::get(engine, client.pid);
+        let t = talk_npc(
+            engine,
+            &mut client,
+            "grim_grimgnash_awake",
+            &["I have come for your magic feather!"],
+        );
+        says(&t, &["Grimgnash's feather? Human come to steal feather?"]);
+        let lost = before - life::get(engine, client.pid);
+        assert!((100..=200).contains(&lost), "the peck took {lost}");
+        assert_eq!(varp(engine, &client, "grim_second") >> 20 & 1, 0);
+        no_errors(engine);
+    });
+}
+
+/// The right story puts Grimgnash to sleep, a feather comes off the pile and Sylas takes it.
+#[test]
+fn the_story_puts_grimgnash_to_sleep_and_sylas_takes_the_feather() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_story");
+        set_stage(engine, &client, STARTED);
+        full_life(engine, &client);
+        let before = life::get(engine, client.pid);
+        let t = talk_npc(engine, &mut client, "grim_grimgnash_awake", &STORY);
+        says(
+            &t,
+            &[
+                "Grimgnash like stories!",
+                "Yes, insane! Grimgnash like that word!",
+                "Zzzzzz.....zzzz.....zzz...",
+                "It looks like that did the trick.",
+            ],
+        );
+        assert_eq!(life::get(engine, client.pid), before, "no peck");
+        assert_eq!(varp(engine, &client, "grim_second") >> 20 & 1, 1, "asleep");
+
+        // The pile is next to his nest, at (2864,3510).
+        engine.harness_telejump(client.pid, 2864, 0, 3509);
+        settle(engine, &mut client, 3);
+        let pile = engine.cache.locs.get_by_debugname("grim_feather_pile").unwrap().id;
+        client.op_loc(1, 2864, 3510, pile);
+        let t = converse(engine, &mut client, &[], 40);
+        says(&t, &["You quickly take a feather while Grimgnash is sleeping."]);
+        assert_eq!(held(engine, &client, "grim_griffin_feather"), 1);
+
+        let t = talk(engine, &mut client, &["I should be off, I think."]);
+        says(
+            &t,
+            &[
+                "I have Grimgnash's feather for you.",
+                "Ah! Good work. Let me take that from you then.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "grim_griffin_feather"), 0);
+        assert_eq!(varp(engine, &client, "grim_second") >> 22 & 1, 1, "given");
+        no_errors(engine);
+    });
+}
+
+/// A player with no feather to give gets no hand-over.
+#[test]
+fn sylas_wants_the_feather_only_once() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_once");
+        set_stage(engine, &client, STARTED);
+        give_feather(engine, &client);
+        let t = talk(engine, &mut client, &["I should be off, I think."]);
+        says(&t, &["Ah! Good work."]);
+        give_feather(engine, &client);
+        let t = talk(engine, &mut client, &["I should be off, I think."]);
+        assert!(!t.said("Ah! Good work."), "{:?}", t.texts);
+        assert_eq!(held(engine, &client, "grim_griffin_feather"), 1);
         no_errors(engine);
     });
 }
