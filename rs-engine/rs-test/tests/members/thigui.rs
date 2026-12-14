@@ -19,22 +19,26 @@ static TURN: Mutex<()> = Mutex::new(());
 const DARREN: u16 = 11273;
 
 fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
-    let varp = engine.cache.varps.get_by_debugname(name).unwrap().id;
-    engine
-        .harness_player_mut(client.pid)
-        .unwrap()
-        .vars
-        .set(varp.g2(), VarValue::Int(value));
+    let bit = engine.cache.varpbits.get_by_debugname(name).unwrap();
+    let (base, lo, hi) = (bit.basevar, bit.start_bit, bit.end_bit);
+    let vars = &mut engine.harness_player_mut(client.pid).unwrap().vars;
+    let width = u32::from(hi - lo) + 1;
+    let mask = (((1u64 << width) - 1) as u32) << lo;
+    let old = vars.get(base).as_int() as u32;
+    let new = (old & !mask) | (((value as u32) << lo) & mask);
+    vars.set(base, VarValue::Int(new as i32));
 }
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
-    let varp = engine.cache.varps.get_by_debugname(name).unwrap().id;
-    engine
+    let bit = engine.cache.varpbits.get_by_debugname(name).unwrap();
+    let value = engine
         .harness_player(client.pid)
         .unwrap()
         .vars
-        .get(varp.g2())
-        .as_int()
+        .get(bit.basevar)
+        .as_int() as u32;
+    let width = u32::from(bit.end_bit - bit.start_bit) + 1;
+    ((value >> bit.start_bit) & ((1u64 << width) - 1) as u32) as i32
 }
 
 fn carried(engine: &Engine, client: &HarnessClient, obj: &str) -> i64 {
@@ -178,10 +182,14 @@ fn the_trapdoor_arrivals_are_walkable() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|_engine| {
         // thigui_surface_arrive 0_50_51_23_5 and thigui_cellar_arrive 0_72_92_56_3.
-        for (x, z) in [(3223u16, 3269u16), (4666, 5891)] {
+        for (x, z) in [(3223u16, 3269u16), (4664, 5891)] {
+            let open: Vec<(u16, u16)> = (x - 6..=x + 6)
+                .flat_map(|a| (z - 6..=z + 6).map(move |b| (a, b)))
+                .filter(|&(a, b)| !rsmod::is_flagged(a, b, 0, 0x100 | 0x200000))
+                .collect();
             assert!(
                 !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000),
-                "arrival {x},{z} is blocked"
+                "arrival {x},{z} is blocked; open nearby: {open:?}"
             );
         }
     });
