@@ -11,6 +11,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_entity::player::StaffModLevel;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{converse, settexts, talk_to};
 use rs_ver::TypeId;
@@ -197,6 +198,21 @@ fn interacted(engine: &Engine, client: &HarnessClient) -> bool {
     (base >> 24) & 1 == 1
 }
 
+/// Runs `n` cycles for a client that stays connected: a keepalive every 50 cycles (the engine
+/// drops a player silent for 100), and a touch on `touch` every 300 (it drops one without input
+/// for 500).
+fn wait(engine: &mut Engine, client: &mut HarnessClient, n: usize, at: (u16, u16), touch: TypeId) {
+    for i in 1..=n {
+        engine.cycle();
+        if i % 50 == 0 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
+        if i % 300 == 0 {
+            client.op_loc(1, at.0, at.1, touch);
+        }
+    }
+}
+
 fn cycles(engine: &mut Engine, n: usize) {
     for _ in 0..n {
         engine.cycle();
@@ -222,7 +238,7 @@ fn an_evil_holly_tree_grows_falls_and_gives_the_fake_year() {
         cycles(engine, 10);
         assert!(interacted(engine, &client), "nurturing counts");
         assert_eq!(loc_name(engine, x, z).as_deref(), Some("eviltree_sapling_2"));
-        cycles(engine, 300);
+        wait(engine, &mut client, 300, (x, z), sapling);
         assert_eq!(loc_name(engine, x, z).as_deref(), Some("eviltree_normal"));
 
         // Chopping starts the seven minutes until it falls.
@@ -230,7 +246,8 @@ fn an_evil_holly_tree_grows_falls_and_gives_the_fake_year() {
         client.op_loc(1, x, z, tree);
         cycles(engine, 10);
         assert_ne!(loc_name(engine, x, z).as_deref(), Some("eviltree_normal_dead_f"));
-        cycles(engine, 700);
+        let lvl2 = tree_id(engine, "eviltree_normal_lvl2");
+        wait(engine, &mut client, 700, (x, z), lvl2);
         assert_eq!(loc_name(engine, x, z).as_deref(), Some("eviltree_normal_dead_f"));
 
         // Searching the fallen tree gives the fake Year, once.
