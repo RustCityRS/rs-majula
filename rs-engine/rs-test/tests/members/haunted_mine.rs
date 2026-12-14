@@ -48,9 +48,15 @@ fn op_loc1(engine: &mut Engine, client: &mut HarnessClient, loc: &str, (x, z): (
     settle(engine, client, 12);
 }
 
-fn enter(name: &str, outside: &str, inside: &str, out: (u16, u16), inn: (u16, u16)) {
+fn enter(
+    name: &'static str,
+    outside: &'static str,
+    inside: &'static str,
+    out: (u16, u16),
+    inn: (u16, u16),
+) {
     let _turn = runner::take_turn(&TURN);
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_engine(move |engine| {
         let _ = engine.script_errors.take();
         engine.harness_reset();
         let mut client = engine.harness_login_returning(name).expect("login");
