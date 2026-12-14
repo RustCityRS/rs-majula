@@ -1,0 +1,283 @@
+// Recipe for Disaster: Another Cook's Quest (the cache's "Recipe for Disaster: Starting Out"),
+// the first subquest of Recipe for Disaster. Quest 87 (struct_598), progress %hundred_main_quest_var
+// (cache all.quest entry 84: masterquestvarpbit=hundred_main_quest_var,1,2): 0 not started,
+// 1 started, 2 done. Cooking 10 to start (struct_598 param_871/param_872; lvl_quest_check case 78).
+// Dialogue and rewards: the RuneScape Wiki's transcript "Recipe for Disaster/Another Cook's
+// Quest" and quest page (modern wiki; not checked against a 2011 recording), the 2011 wiki's
+// Recipe for Disaster (oldid 549470, 2011-05-21) for the stages. The dining-room cutscene that
+// follows (Chef Surprize) is the main quest's chapter and is not built here.
+
+// The cook's menu once Cook's Assistant is done (quest_cook.rs2 offers it at Cooking 10).
+[label,rfd_cook_start]
+~chatplayer("<p,quiz>Do you have any other quests for me?");
+~chatplayer("<p,happy>That last one of yours was so much fun, I was hoping you would!");
+~chatnpc("<p,sad>Ooooh dear, I might have, but it's all very embarrassing...");
+~chatplayer("<p,quiz>Embarrassing? How do you mean?");
+~chatnpc("<p,sad>Weeellll... You know I told you that it was the Duke's birthday?");
+~chatplayer("<p,quiz>Yup, that's why I had to go and collect you things to make a cake with wasn't it?");
+~chatnpc("<p,sad>Yeeeesssss... Weeeelllll...");
+~chatnpc("<p,sad>It isn't. I don't even know when his birthday is!");
+def_int $feel = ~p_choice2("Angry! It makes me angry!", 1, "I don't really care to be honest.", 2);
+if ($feel = 1) {
+    ~chatplayer("<p,angry>GRRRR! Why did you have me running around finding ingredients for you then?!?!");
+} else {
+    ~chatplayer("<p,neutral>So you lied to me to get me to do you a favour?");
+    ~chatplayer("<p,neutral>Fair enough, you're not the first, but why lie? You could have just asked me, I'd have been happy to help.");
+}
+~chatnpc("<p,sad>I needed to test you and see if I could trust you...");
+~chatnpc("<p,sad>I am in a terrible pickle, and I desperately need somebody trustworthy to help me out!");
+def_int $option = ~p_choice3("What seems to be the problem?", 1, "No thanks, I don't want to help.", 2, "How do you still have a job?", 3);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>You know... Thinking about it...");
+    ~chatplayer("<p,neutral>I just can't be bothered to help you out. You'll have to find some other adventurer to do your little quest for you.");
+    ~chatnpc("<p,sad>I guess I don't have anything more to say to you then.");
+    ~chatplayer("<p,neutral>I guess you don't.");
+    return;
+}
+if ($option = 3) {
+    ~chatplayer("<p,quiz>I'm curious... How exactly do you still have a job?");
+    ~chatnpc("<p,quiz>I'm sorry? How do you mean?");
+    ~chatplayer("<p,neutral>It's just surprising that you would still have employment as head cook of Lumbridge castle, given how obviously bad at your job you are.");
+    ~chatnpc("<p,angry>WHAT?");
+    ~chatplayer("<p,neutral>Well, things you would expect every kitchen to have... Eggs, milk, flour... You know... But you don't.");
+    ~chatplayer("<p,neutral>And what is worse, you don't even go off and get them yourself, you expect people like me to run around after you!");
+    ~chatnpc("<p,sad>I know I'm such a failure... I bring shame to my honourable ancestor, and now I need help again...");
+    ~chatplayer("<p,quiz>Help again?");
+    @rfd_cook_problem;
+}
+~chatplayer("<p,quiz>You need help AGAIN? Well, what seems to be the problem?");
+@rfd_cook_problem;
+
+[label,rfd_cook_problem]
+~chatnpc("<p,sad>Well, you're obviously trustworthy, I guess I could tell you...");
+~chatplayer("<p,happy>Please do. The suffering of others always seems to turn out very profitable for me.");
+~chatnpc("<p,sad>Well... It's like this...");
+~chatnpc("<p,quiz>Did you ever hear of Franizzard Van Lumbcook?");
+~chatplayer("<p,quiz>Erm... Can't say I have.");
+~chatplayer("<p,neutral>And with a name like that, I'm sure I would remember.");
+~chatnpc("<p,happy>Well, he was a great chef, and also my ancestor.");
+~chatnpc("<p,happy>One hundred years ago there was a very important meeting held here in Lumbridge Castle, and he cooked a banquet for the meeting, which was so stupendously amazing that he was offered a job for life, along with all of his descendants.");
+~chatplayer("<p,neutral>So you have your job because a hundred years ago your ancestor was a very good cook.");
+~chatplayer("<p,neutral>I don't see how that's much of a problem for you...");
+~chatplayer("<p,neutral>In fact I would say you are a VERY LUCKY man indeed. Frankly, I'd have fired you by now if you worked for me.");
+~chatnpc("<p,sad>Oooooh no.... You don't understand...");
+~chatnpc("<p,sad>This big important secret meeting that Franizzard cooked for is held here in Lumbridge castle every 10 years, and tonight will be the tenth anniversary of it!");
+~chatplayer("<p,neutral>Still not seeing the problem...");
+~chatnpc("<p,sad>Well, I have always felt like a failure as a cook, and that my job here is down to the skills of my ancestor.");
+~chatnpc("<p,sad>I want to prove to the world that I am a great cook too!");
+~chatnpc("<p,sad>But to do that... (sigh) No, it just won't work...");
+~chatplayer("<p,angry>What won't? Come on man, pull yourself together and speak to me!");
+~chatnpc("<p,sad>(sniff) Weeeelll... I thought that I would recreate the meal Franizzard cooked all of those years ago, the one that impressed everybody so much... There's just this small problem though...");
+~chatplayer("<p,quiz>Let me take a wild guess: You have the recipe but you don't have any of the ingredients, and OBVIOUSLY you can't just go and get them yourself?");
+~chatnpc("<p,quiz>Yes! However did you know?");
+~chatplayer("<p,neutral>Call it a hunch.");
+~chatplayer("<p,neutral>Okay, tell me what you're after and then I'll decide if I want to help you or not.");
+~chatnpc("<p,neutral>Well, they are common enough ingredients, although I must admit the recipe I am following is very strange indeed...");
+~chatnpc("<p,neutral>I will pay you upfront for any expenses you may incur while obtaining them, and of course you may keep the change for being so helpful to me.");
+~chatnpc("<p,sad>Please can you help me? The feast is scheduled to start very soon, and I simply cannot leave!");
+if (~quest_intro(struct_598) = true) {
+    ~chatplayer("<p,happy>I would love to help you! What do I have to do?");
+    %hundred_main_quest_var = 1;
+    ~send_quest_progress(^questlist_recipe_for_disaster, %hundred_main_quest_var, ^rfd_sub0_complete);
+    ~chatnpc("<p,neutral>Well, I have an incredibly important banquet that I have to prepare for, and I am using an ancient cookbook to recreate the meal my famous ancestor made a hundred years ago.");
+    ~chatnpc("<p,neutral>Most of the ingredients I was able to obtain fairly easily, but there were some... oddities... that I have been unable to lay my hands on.");
+    ~chatplayer("<p,quiz>Like what?");
+    ~chatnpc("<p,neutral>I need the following ingredients as soon as possible!");
+    ~chatnpc("<p,neutral>One Eye Of Newt|A freshly made 'Dirty Blast'|A rotten tomato");
+    ~chatnpc("<p,neutral>And a glass of greenman's ale.");
+    inv_add(inv, coins, 100);
+    ~chatnpc("<p,happy>I have given you 100 coins to cover any expenses you may incur, feel free to keep the change.");
+    ~chatplayer("<p,happy>I'll go look for those for you then!");
+    return;
+}
+~chatplayer("<p,neutral>To be honest... I just can't be bothered.");
+~chatplayer("<p,neutral>Sorry about that.");
+~chatnpc("<p,sad>Oh nooooo... What am I going to do now?");
+~chatplayer("<p,neutral>Dunno. Maybe I'll change my mind and come back later and help you.");
+~chatnpc("<p,sad>Oooohhh... I really hope you do...");
+
+// Talking to the cook again while the quest runs.
+[label,rfd_cook_inprogress]
+~chatnpc("<p,happy>Great! You're back!");
+~chatnpc("<p,quiz>Did you bring the ingredients I asked for?");
+~chatnpc("<p,quiz>Remember, I need an eye of newt, a glass of greenman's ale, a rotten tomato, and a 'Dirty Blast'!");
+def_int $newt = inv_total(inv, eye_of_newt);
+def_int $ale = inv_total(inv, greenmans_ale);
+def_int $tomato = inv_total(inv, rotten_tomato);
+def_int $blast = inv_total(inv, hundred_fruit_blast);
+if ($newt > 0 & $ale > 0 & $tomato > 0 & $blast > 0) {
+    ~chatplayer("<p,happy>You will be happy to know... I have all of that with me!");
+    inv_del(inv, eye_of_newt, 1);
+    inv_del(inv, hundred_fruit_blast, 1);
+    inv_del(inv, rotten_tomato, 1);
+    inv_del(inv, greenmans_ale, 1);
+    %hundred_main_quest_var = 2;
+    ~send_quest_progress(^questlist_recipe_for_disaster, %hundred_main_quest_var, ^rfd_sub0_complete);
+    mes("Congratulations! You have completed: 'Recipe for Disaster: Another Cook's Quest' - Complete this Novice quest.");
+    mes("Honestly, you must go and look at the amazing feast that's been prepared!");
+    ~chatnpc("<p,happy>You absolutely MUST go through into the dining room just there and see the feast I have prepared.");
+    ~chatnpc("<p,happy>I simply won't take no for an answer!");
+    queue(rfd_sub0_complete, 0, 0);
+    return;
+}
+if ($newt = 0 & $ale = 0 & $tomato = 0 & $blast = 0) {
+    ~chatplayer("<p,sad>Erm... Sorry, I don't have any of that with me...");
+    ~chatnpc("<p,angry>Well come back when you have all of them! And hurry! It is a VERY important meeting!");
+    @rfd_cook_help;
+}
+if ($newt > 0 & $ale > 0 & $tomato > 0) {
+    ~chatplayer("<p,sad>I have some of that stuff with me, but not all of it... I've got you a Greenman's ale, the rotten tomato and the eye of newt, but haven't had any luck on the 'Dirty Blast'");
+    ~chatnpc("<p,neutral>Come back and see me when you've got everything I need!");
+    @rfd_cook_help_nodirty;
+}
+if ($blast > 0 & $ale > 0 & $tomato > 0) {
+    ~chatplayer("<p,sad>I've got a 'Dirty Blast', a Greenman's ale and a rotten tomato, I just need to get the eye of newt!");
+    ~chatnpc("<p,neutral>Come back and see me when you've got everything I need!");
+    @rfd_cook_help;
+}
+if ($blast > 0 & $newt > 0 & $tomato > 0) {
+    ~chatplayer("<p,sad>I managed to find a 'Dirty Blast', a rotten tomato and an eye of newt, but I didn't manage to get a hold of a Greenman's ale yet...");
+    ~chatnpc("<p,neutral>Come back and see me when you've got everything I need!");
+    @rfd_cook_help;
+}
+if ($blast > 0 & $ale > 0 & $newt > 0) {
+    ~chatplayer("<p,sad>I've got the 'Dirty Blast', a Greenman's ale and the eye of newt, I just have to find myself a rotten tomato...");
+    ~chatnpc("<p,neutral>Come back and see me when you've got everything I need!");
+    @rfd_cook_help;
+}
+// One or two of the ingredients.
+def_string $have = "";
+def_int $count = 0;
+if ($newt > 0) {
+    $have = "an eye of newt";
+    $count = 1;
+}
+if ($ale > 0) {
+    if ($count > 0) {
+        $have = append($have, " and ");
+    }
+    $have = append($have, "a Greenman's ale");
+    $count = add($count, 1);
+}
+if ($tomato > 0) {
+    if ($count > 0) {
+        $have = append($have, " and ");
+    }
+    $have = append($have, "a rotten tomato");
+    $count = add($count, 1);
+}
+if ($blast > 0) {
+    if ($count > 0) {
+        $have = append($have, " and ");
+    }
+    $have = append($have, "a 'Dirty Blast'");
+}
+~chatplayer("<p,neutral>Weeelll... I have some of that stuff with me, but not all of it...");
+~chatplayer("<p,neutral>I'm afraid I only have <$have> with me...");
+~chatnpc("<p,neutral>Come back and see me when you've got everything I need!");
+if ($blast > 0) {
+    @rfd_cook_help_nodirty;
+}
+@rfd_cook_help;
+
+// "Okay then." menu, with the dirty blast question.
+[label,rfd_cook_help]
+def_int $option = ~p_choice5("Okay then.", 1, "Where do I get an eye of newt?", 2, "Where do I get a rotten tomato?", 3, "Where do I get a greenman's ale?", 4, "Where do I get a 'Dirty Blast'?", 5);
+if ($option = 5) {
+    ~chatplayer("<p,quiz>Where would I find a 'Dirty Blast'? I've never heard of it before.");
+    ~chatnpc("<p,neutral>Yes, I must admit I had never heard of it either until reading through my ancestor's cookbook.");
+    ~chatnpc("<p,quiz>Tell me, do you know how to make a Fruit Blast?");
+    def_int $knows = ~p_choice2("YES", 1, "NO", 2);
+    if ($knows = 1) {
+        ~chatplayer("<p,quiz>A Fruit Blast? Sure, like they sell at Blurberry's Bar, right?");
+        ~chatnpc("<p,happy>Ah, so you've heard of it then? But for this recipe I'd need a fresh one; you can't just buy me one from a shop or from your friends.");
+        ~chatnpc("<p,neutral>Well, a 'Dirty Blast' is a freshly made Fruit Blast, but then for some reason you add ash at the end!");
+        ~chatplayer("<p,quiz>Freshly made? Why did you specify that?");
+        ~chatnpc("<p,neutral>Apparently the ash reacts with the freshly squeezed juice in the glass. It means you can't just buy one Blurberry made earlier, you'll have to make it yourself.");
+        ~chatplayer("<p,neutral>Oh. Well, it shouldn't take that long.");
+        ~chatnpc("<p,happy>That's the spirit!");
+    } else {
+        ~chatplayer("<p,quiz>A Fruit Blast? Can't say I've ever heard of it...");
+        ~chatnpc("<p,neutral>Ah, well, they're a popular Gnomic delicacy served at the Blurberry bar. But for this recipe I'd need a fresh one; you can't just buy me one from a shop or from your friends.");
+        ~chatnpc("<p,neutral>Basically, what you do is juice a pineapple, an orange and a lemon, then put them all into a cocktail shaker.");
+        ~chatnpc("<p,neutral>Pour that into a glass, then top with a slice of lemon.");
+        ~chatplayer("<p,neutral>Okaaaay... So what's a 'Dirty Blast'?");
+        ~chatnpc("<p,neutral>Well, apparently after you have done the above then by adding ashes you create a unique new drink.");
+        ~chatplayer("<p,sad>Sounds horrible..");
+        ~chatnpc("<p,neutral>I agree, but it's what the recipe specifically needs.");
+        ~chatnpc("<p,neutral>Bear in mind it will only work with very fresh ingredients, so you will have to make your own cocktail, not rely on one of the pre made ones Blurberry sells.");
+    }
+    @rfd_cook_help_nodirty;
+}
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Okay then. I'll get on it.");
+    return;
+}
+~rfd_cook_help_answer($option);
+@rfd_cook_help;
+
+[label,rfd_cook_help_nodirty]
+def_int $option = ~p_choice4("Okay then.", 1, "Where do I get an eye of newt?", 2, "Where do I get a rotten tomato?", 3, "Where do I get a greenman's ale?", 4);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Okay then. I'll get on it.");
+    return;
+}
+~rfd_cook_help_answer($option);
+@rfd_cook_help_nodirty;
+
+// Answers one of the "Where do I get" questions.
+[proc,rfd_cook_help_answer](int $option)
+if ($option = 2) {
+    ~chatplayer("<p,quiz>Where would I find an eye of newt?");
+    ~chatnpc("<p,neutral>I don't know. A newt's face?");
+    ~chatplayer("<p,neutral>Thank you so much for that help.");
+    ~chatnpc("<p,neutral>Ah, I don't know where they get them, they usually have them at herblore and magic shops.");
+} else if ($option = 3) {
+    ~chatplayer("<p,quiz>Where would I find a rotten tomato?");
+    ~chatnpc("<p,neutral>I'm not entirely sure, but I hear they're sold for public spectacles.");
+    ~chatplayer("<p,quiz>Public spectacles?");
+    ~chatnpc("<p,neutral>Yeah. Pre-arranged combats, caught thieves on show, that sort of thing.");
+} else if ($option = 4) {
+    ~chatplayer("<p,quiz>Where would I find a greenman's ale?");
+    ~chatnpc("<p,neutral>Well, as the official sponsored drink of Castle Wars it might be worth looking around there.");
+}
+
+// After the quest.
+[label,rfd_cook_after]
+~chatnpc("<p,happy>Hello again adventurer! How's the adventuring going?");
+~chatnpc("<p,quiz>And why haven't you gone and looked at the feast I have prepared yet?");
+~chatnpc("<p,happy>Trust me, it will be a sight the likes of which you will never see again!");
+~chatplayer("<p,neutral>I don't know... I'm a busy <text_gender("guy", "gal")>...");
+~chatnpc("<p,angry>No, honestly, you MUST go in there!");
+~chatnpc("<p,angry>GO IN THERE!");
+
+[queue,rfd_sub0_complete]
+session_log(^log_adventure, "Quest complete: Recipe for Disaster: Another Cook's Quest");
+~send_quest_complete2(^questlist_recipe_for_disaster, fruit_blast, 250, ^rfd_sub0_questpoints, "You have completed Recipe for Disaster: Another Cook's Quest!", "1 Quest Point|An invitation to the feast");
+
+// Ashes on a fresh fruit blast make the dirty blast; a premade one does not.
+[opheldu,fruit_blast]
+switch_obj(last_useitem) {
+    case ashes :
+        inv_del(inv, ashes, 1);
+        inv_del(inv, fruit_blast, 1);
+        inv_add(inv, hundred_fruit_blast, 1);
+        ~chatplayer("<p,sad>That looks disgusting, but it's what the cook asked for...");
+    case default : ~displaymessage(^dm_default);
+}
+
+[opheld1,hundred_fruit_blast]
+~chatplayer("<p,sad>No thanks, that looks DISGUSTING! I won't drink that!");
+
+// 2011's journal for the subquest. No source for stages 0 and 1: our wording from the
+// quest's own facts (who starts it, what he asks for). Stage 2's is the same.
+[label,questlist_recipe_for_disaster]
+def_string $text;
+if (%hundred_main_quest_var = 0) {
+    $text = "@dbl@I can start this quest by speaking to the @red@Cook @dbl@in @red@Lumbridge Castle@dbl@. I need @red@level 10 Cooking @dbl@and to have completed @red@Cook's Assistant@dbl@.";
+} else if (%hundred_main_quest_var = 1) {
+    $text = "@dbl@The @red@Cook @dbl@wants @red@an eye of newt@dbl@, @red@a greenman's ale@dbl@, @red@a rotten tomato @dbl@and @red@a 'Dirty Blast' @dbl@(a fresh @red@fruit blast @dbl@with @red@ashes @dbl@added).";
+} else {
+    $text = "@dbl@I gave the @red@Cook @dbl@his ingredients. He wants me to see the @red@feast @dbl@in the @red@dining room@dbl@.||@red@QUEST COMPLETE!";
+}
+~quest_journal("Recipe for Disaster: Another Cook's Quest", $text);
