@@ -1,0 +1,231 @@
+// Rocking Out, part 1: the wiring, Bill Teach's start, the Rimmington Customs Office (notice
+// board, locker, Customs Sergeant) and the arrest into the cell on Rock Island.
+// Sources: rs-majula-spec 647/quests/rocking_out.toml; cache 786 (varbits 4794-4832, npcs 7830-7840,
+// locs rocko_customs_officer_snooze, rocko_customs_office_locker, rocko_rimmington_notice_board,
+// objs rocko_prison_top and rocko_prison_legs); the dialogue is the current wiki's transcript.
+// No source found: any dialogue wording of 2011 (the wiki's is today's), the refusal message, the
+// arrest cell's tile (3033,2987; derived from the walls and the door of map square 47_46), and
+// which ship the Sergeant asks about (taken from rocko_pirate_ship_q_1: 0 is the Saucy Wench).
+
+[proc,rocko_set_progress](int $stage)
+%rocko_quest = $stage;
+~send_quest_progress(^questlist_rocking_out, %rocko_quest, ^rocko_complete);
+
+// Bill Teach, in the Green Ghost in Port Phasmatys.
+// No source found: his spawn tile (32,40 of map square 57_54); the wiki says the inn.
+[opnpc1,bill_teach]
+if (%rocko_quest = ^rocko_not_started) {
+    if (%brain_quest_var < 130) {
+        // No source found: the refusal wording; the requirements are the spec's (the wiki's).
+        mes("You need to have completed The Great Brain Robbery to start this quest.");
+        return;
+    }
+    if (stat_base(agility) < 60 | stat_base(thieving) < 63 | stat_base(crafting) < 66 | stat_base(smithing) < 69) {
+        mes("You need 60 Agility, 63 Thieving, 66 Crafting and 69 Smithing to start this quest.");
+        return;
+    }
+    @rocko_teach_start;
+}
+if (%rocko_quest = ^rocko_complete) {
+    return;
+}
+~chatplayer("<p,neutral>So, can you at least hint at what is going on?");
+~chatnpc("<p,neutral>I wish I could, but an oath is an oath. All I can say is yer better off goin' to the Rimmington Customs Office and trying te see Young Ralph there.");
+
+[label,rocko_teach_start]
+~chatplayer("<p,neutral>Bill, I have to ask you something about Rabid Jack.");
+~chatnpc("<p,neutral>Quiet there, <text_gender("lad", "lass")>! Don't say that sea-devil's name.");
+~chatplayer("<p,neutral>I'll say it all I like, until I get an explanation as to who he is.");
+~chatnpc("<p,neutral>Yer a hard one alright, <displayname>, but you'll not get that story out of me.");
+~chatplayer("<p,neutral>Oh, come on! So far, I've run into his lackeys twice, and I get the feeling he'll keep coming back until I stop him! Can't you see that telling me might save lives?");
+~chatnpc("<p,neutral>Aye, that I can, but 'tis not my place to tell ye.");
+~chatplayer("<p,neutral>Who can I ask, then?");
+~chatnpc("<p,neutral>The man that killed him - Young Ralph.");
+~chatplayer("<p,neutral>Killed him? Can't you just tell me what I want to know?");
+~chatnpc("<p,neutral>I want te <text_gender("lad", "lass")>, but we all- we all swore an oath not te tell anyone about This Albatross and That Butcher.");
+~chatplayer("<p,neutral>Great. Well, will this Young Ralph be able to tell me what I need to know?");
+~chatnpc("<p,neutral>Aye, he will. But ye'll have te get te him first.");
+~chatplayer("<p,neutral>And is his location a secret too?");
+~chatnpc("<p,neutral>No, no! He's had himself locked up protective-like in the Customs and Excise prison! 'Tis the big rock off the coast of Karamja. Ye can't miss it, even with a two-cannon broadside.");
+~chatplayer("<p,neutral>Great! So, when are visiting hours?");
+~chatnpc("<p,neutral>Quarter-past never, 'til half-past sometime. The only way to get into prison is fer piracy, and there ain't no way back.");
+~chatplayer("<p,neutral>That's what they think! I have to get to the bottom of this, and if getting locked up is the only way to do it, then so be it.");
+~chatnpc("<p,neutral>Aye <text_gender("lad", "lass")>, these be strange times, and I wish ye luck. Yer best bet is te go te the Office in Rimmington and see if ye can get yerself arrested there.");
+~chatplayer("<p,neutral>Thanks. I'm sure, with my acting skills, I'll be able to get arrested in no time.");
+~chatnpc("<p,neutral>Yer performance as a pirate is pretty criminal, I'll allow that.");
+~chatplayer("<p,neutral>See! It'll be a doddle.");
+~rocko_set_progress(^rocko_started);
+
+// The notice board in the Customs Office.
+[oploc1,rocko_rimmington_notice_board]
+~mesbox("There is a note pinned here:");
+~mesbox("Congratulations to the crew of The Reaver. Last week, they successfully sank The Gnome's Promise, and carried out a boarding of The Saucy Wench, off the coast of Port Khazard, although the latter managed to disengage. Drinks are on us, lads!");
+
+// The locker: the bank's deposit box, for the arrested only.
+[oploc1,rocko_customs_office_locker]
+if (%rocko_quest ! ^rocko_under_arrest) {
+    ~chatnpc_specific("Customs Officer", rocko_customs_officer_male, "<p,neutral>Hey! Nobody stores anything in there unless they are under arrest.");
+    return;
+}
+@deposit_box_open;
+
+// Whether nothing is left in the backpack or worn.
+[proc,rocko_all_stored]()(boolean)
+if (inv_freespace(inv) = inv_size(inv) & inv_freespace(worn) = inv_size(worn)) {
+    return(true);
+}
+return(false);
+
+// Pieces of pirate clothing worn: hat, torso, legs, feet.
+[proc,rocko_pirate_pieces]()(int)
+def_int $n = 0;
+def_obj $hat = inv_getobj(worn, ^wearpos_hat);
+def_obj $torso = inv_getobj(worn, ^wearpos_torso);
+def_obj $legs = inv_getobj(worn, ^wearpos_legs);
+def_obj $feet = inv_getobj(worn, ^wearpos_feet);
+if ($hat = pirate_bandanna | $hat = pirate_bandana_red | $hat = pirate_bandana_blue | $hat = pirate_bandana_brown) {
+    $n = add($n, 1);
+}
+if ($torso = pirate_torso | $torso = pirate_torso_red | $torso = pirate_torso_blue | $torso = pirate_torso_brown) {
+    $n = add($n, 1);
+}
+if ($legs = pirate_legs | $legs = pirate_legs_red | $legs = pirate_legs_blue | $legs = pirate_legs_brown) {
+    $n = add($n, 1);
+}
+if ($feet = pirate_boots) {
+    $n = add($n, 1);
+}
+return($n);
+
+// The Customs Sergeant, asleep.
+[oploc1,rocko_customs_officer_snooze]
+if (%rocko_quest = ^rocko_under_arrest) {
+    @rocko_sergeant_arrested;
+}
+~chatnpc_specific("Customs Sergeant", rocko_customs_officer_snooze_chat, "<p,neutral>Zzzzzzzzzzzzzzzzzzz.");
+if (%rocko_quest < ^rocko_started | %rocko_quest >= ^rocko_in_cell) {
+    return;
+}
+~chatplayer("<p,neutral>Excuse me.");
+~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>This had better be important.");
+def_int $title = ~p_choice3("I'm a mighty pirate.", 1, "I'm a reaving corsair.", 2, "I'm a plundering scallywag.", 3);
+def_string $name = "mighty pirate";
+if ($title = 2) {
+    $name = "reaving corsair";
+} else if ($title = 3) {
+    $name = "plundering scallywag";
+}
+if (%rocko_quest = ^rocko_started) {
+    ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Huh? What? Who?");
+    ~chatplayer("<p,neutral>...and I've come to be arrested.");
+    %rocko_quest = ^rocko_met_sergeant;
+} else {
+    ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Oh, it's you. The <$name>.");
+    ~chatplayer("<p,neutral>That's me!");
+}
+mes("The Customs Officer looks you up and down warily.");
+if (~rocko_pirate_pieces < 3) {
+    ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Pull the other one-it's got bells on. You don't even look like a pirate.");
+    ~chatplayer("<p,neutral>Well, I am.");
+    ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Yeah, whatever.");
+    ~chatplayer("<p,neutral>I am! Arr! Shiver the mainsails! Splice the gunwalls, cap'n!");
+    ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_snooze_chat, "<p,neutral>Zzzzzzzzzzzzzzzzzzz.");
+    ~chatplayer("<p,neutral>Awww. I'd best get dressed up like a pirate, so he believes me next time.");
+    return;
+}
+~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Well, well, a <$name>, eh? You certainly look the part.");
+~chatplayer("<p,neutral>Well, of course!");
+// No source found: which ship he asks about (rocko_pirate_ship_q_1: 0 the Saucy Wench) and which
+// ship he then says the player served on (rocko_pirate_ship_q_2: 0 the Reaver).
+if (%rocko_pirate_ship_q_1 = 0) {
+    ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Okay then, <text_gender("Mr", "Mrs")> 'mighty pirate', if you are a pirate, you'll no doubt have heard about how our forces boarded The Saucy Wench.");
+    def_int $answer = ~p_choice3("Heard about it? I was there!", 1, "Is this a trick? That ship was sunk!", 2, "That's one of your ships!", 3);
+    if ($answer ! 3) {
+        @rocko_sergeant_wrong;
+    }
+    def_string $ship = "Reaver";
+    if (%rocko_pirate_ship_q_2 ! 0) {
+        $ship = "Gnome's Promise";
+    }
+    ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Okay, you got me! Well, if you know that, you must have served on The <$ship>, right?");
+    def_int $served = ~p_choice2("Yes, that's right, I served on her.", 1, "Don't try and fool me...she sank.", 2);
+    if ($served ! 1) {
+        @rocko_sergeant_wrong;
+    }
+    @rocko_sergeant_arrests;
+}
+~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Okay then, <text_gender("Mr", "Mrs")> 'mighty pirate', if you are a pirate, you'll no doubt have heard about how our forces boarded The Gnome's Promise.");
+def_int $answer2 = ~p_choice3("Heard about it? I was there!", 1, "Is this a trick? That ship was sunk!", 2, "That's one of your ships!", 3);
+if ($answer2 ! 2) {
+    @rocko_sergeant_wrong;
+}
+~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Lucky guess. Well, The Saucy Wench sent it down to the bottom nice and easy.");
+def_int $served2 = ~p_choice2("Not likely, I served on that fine pirate vessel.", 1, "She gave a good account against your Customs tub.", 2);
+if ($served2 ! 1) {
+    @rocko_sergeant_wrong;
+}
+@rocko_sergeant_arrests;
+
+[label,rocko_sergeant_wrong]
+~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Close, but not quite! Nice disguise, but you can't talk the talk.");
+~chatplayer("<p,neutral>Curses. There has to be something around here I can use to outsmart him.");
+return;
+
+[label,rocko_sergeant_arrests]
+~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>You ARE a pirate!");
+~chatplayer("<p,neutral>That's what I keep telling you!");
+~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>I'm arresting you under Article 4 of Maritime Law! It's prison for you.");
+~chatplayer("<p,neutral>Great!");
+~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>What?");
+~chatplayer("<p,neutral>Errr. Great blistering barracudas! I've been caught.");
+~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>There'll be a promotion in this for me! Now, put all of your belongings into that locker as evidence. I can't transport you if you have anything that might help you escape. It will all go into the bank. We can ask the bankers to list all of the items they think are stolen, ready for your trial.");
+~rocko_set_progress(^rocko_under_arrest);
+return;
+
+// Arrested: the Sergeant sends the player back to the locker until nothing is left.
+[label,rocko_sergeant_arrested]
+if (~rocko_all_stored = false) {
+    ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>I said store ALL of it, prisoner.");
+    ~chatplayer("<p,neutral>Okay, okay, I'll store everything.");
+    return;
+}
+@rocko_cell;
+
+// Everything stored: into the cell on Rock Island.
+// No source found: the cell's tile and Harry's position; the camera is not done.
+[label,rocko_cell]
+~chatplayer("<p,neutral>That's the last of it.");
+~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Let's see how chirpy you are when Heavy-Handed Harry has had a go at you. Now, let's put you in the cage where you belong, pirate.");
+if_close;
+p_teleport(0_47_46_25_43);
+inv_setslot(worn, ^wearpos_torso, rocko_prison_top, 1);
+inv_setslot(worn, ^wearpos_legs, rocko_prison_legs, 1);
+buildappearance(worn);
+~rocko_set_progress(^rocko_in_cell);
+~chatnpc_specific("Heavy-Handed Harry", rocko_customs_officer_male_scene, "<p,neutral>Hahahahahahahaha! Your pirating days are over, scum! Nobody escapes from the Rock. Nobody escapes from Heavy-Handed Harry! Now, get in your cage, you animal.");
+~chatplayer("<p,neutral>This one here?");
+~chatnpc_specific("Heavy-Handed Harry", rocko_customs_officer_male_scene, "<p,neutral>Yes, and double-time it, maggot.");
+~chatplayer("<p,neutral>Err, alright.");
+~chatnpc_specific("Heavy-Handed Harry", rocko_customs_officer_male_scene, "<p,neutral>You turn my stomach, you filth. Let's see how long you last before the grinding prison life breaks you.");
+
+// The locker closed with nothing left on the arrested: the cutscene follows.
+[queue,rocko_stored]
+if (%rocko_quest = ^rocko_under_arrest & ~rocko_all_stored = true) {
+    @rocko_cell;
+}
+
+[label,questlist_rocking_out]
+def_string $text;
+if (%rocko_quest = ^rocko_not_started) {
+    // No source found: our wording of every journal entry.
+    $text = "@dbl@I can start this quest by speaking to @red@Bill Teach @dbl@in the @red@Green Ghost @dbl@in @red@Port Phasmatys@dbl@.";
+} else if (%rocko_quest < ^rocko_under_arrest) {
+    $text = "@dbl@Bill Teach told me to get arrested at the @red@Customs Office @dbl@in @red@Rimmington@dbl@, so I can see @red@Young Ralph@dbl@.";
+} else if (%rocko_quest = ^rocko_under_arrest) {
+    $text = "@str@Bill Teach told me to get arrested at the Customs Office in Rimmington, so I can see Young Ralph.@dbl@||I have been arrested. I must put everything I have in the @red@locker@dbl@.";
+} else if (%rocko_quest < ^rocko_complete) {
+    $text = "@str@Bill Teach told me to get arrested at the Customs Office in Rimmington, so I can see Young Ralph.||I have been arrested.@dbl@||I am in a cell on @red@Rock Island@dbl@.";
+} else {
+    $text = "@str@Rocking Out is complete.";
+}
+~quest_journal("Rocking Out", $text);

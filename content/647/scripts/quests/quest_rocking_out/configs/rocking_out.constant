@@ -1,0 +1,16 @@
+// Rocking Out's stages: varbit 4797, rocko_quest (bits 0-10 of varp 1236, rocko_var_1).
+// Source: cache 786 (varbit 4797); rs-majula-spec 647/quests/rocking_out.toml.
+// No source found: every stage value except 0, 10 and the completion; our own.
+^rocko_not_started = 0
+// Bill Teach has sent the player to the Rimmington Customs Office (2011's: cache 786, the quest
+// config's start value).
+^rocko_started = 10
+// The Customs Sergeant has been spoken to once ("Huh? What? Who?" then "Oh, it's you.").
+^rocko_met_sergeant = 11
+// Arrested: everything must go in the locker.
+^rocko_under_arrest = 12
+// In the cell on Rock Island.
+^rocko_in_cell = 20
+// No source found: the cache and the spec say 90 for the quest config's completion, but the
+// client's ql4_getprogress (row 139) and lvl_quest_check use 100.
+^rocko_complete = 100
