@@ -1,0 +1,43 @@
+// Animal Magnetism: the old crone (npc old_crone) makes the crone-made amulet.
+// Lines: Transcript:Animal_Magnetism (RuneScape Wiki, revision 33416290). The Ghosts Ahoy
+// branch is the transcript's own: it is shown when the player has finished that quest, and the
+// var for that is left to the quest's own scripts, so the line is shown always at a stage where
+// the crone agrees (listed in the PR as a gap).
+[opnpc1,old_crone]
+if (%anma_main < ^anma_witch_hint | %anma_main >= ^anma_chickens_for_sale) {
+    ~chatnpc("<p,neutral>Yes?");
+    return;
+}
+~chatplayer("<p,neutral>I'm here about the farmers east of here.");
+if (%anma_main = ^anma_have_amulet) {
+    @anma_crone_made;
+}
+~chatnpc("<p,quiz>Ah, I know them; shame about those cows. Why would they think that I could help?");
+~chatplayer("<p,neutral>Alice seems to think you could alter a ghostspeak amulet in order to allow them to communicate.");
+~chatnpc("<p,happy>Well, the poor young lady has such family problems; I quite feel her pain. I'd be happy to help. You seem to have one of her golden hairs on your shoulder, so I can use that...");
+mes("In a flash, the crone whisks away an unseen hair from your shoulder.");
+~chatnpc("<p,neutral>Talk to me again with a ghostspeak amulet and some space in your backpack and I'll be ready to work on this little good deed. The way I plan is quite simple, really. I can mirror part of the unused mystical essence of the ghostspeak amulet, bind it with Alice's hair and thus create a second amulet.");
+%anma_main = ^anma_have_amulet;
+
+[label,anma_crone_made]
+if (inv_total(inv, amulet_of_humanspeak) > 0 | inv_total(worn, amulet_of_humanspeak) > 0) {
+    ~chatnpc("<p,angry>Yes?");
+    ~chatplayer("<p,neutral>Well, to tell the truth, I just came back to chat with you. Any news?");
+    ~chatnpc("<p,angry>Disgraceful! Deliver that amulet; a young lady's happiness depends upon it.");
+    return;
+}
+if (inv_total(inv, amulet_of_ghostspeak) = 0 & inv_total(worn, amulet_of_ghostspeak) = 0) {
+    ~chatplayer("<p,quiz>I'm here to see if you are ready to do your mystical stuff with my ghostspeak amulet.");
+    ~chatnpc("<p,neutral>I most certainly am, but you don't have an ghostspeak amulet.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~chatplayer("<p,quiz>I'm here to see if you are ready to do your mystical stuff with my ghostspeak amulet.");
+    ~chatnpc("<p,neutral>I most certainly am, but you don't have space in your backpack.");
+    return;
+}
+~chatplayer("<p,quiz>I'm here to see if you are ready to do your mystical stuff with my ghostspeak amulet.");
+~chatnpc("<p,happy>I most certainly am; there you go.");
+inv_add(inv, amulet_of_humanspeak, 1);
+~chatplayer("<p,happy>Wow, that was quick and painless.");
+~chatnpc("<p,happy>Just being a good neighbour.");

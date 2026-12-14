@@ -1,0 +1,46 @@
+// Animal Magnetism's stage values (varpbit anma_main, cache 786). Cache fixes only three: the
+// ghost farmer's amulet form from 80 (anma_ghost_farmer_multi), the choppable undead tree from
+// 150 (nasty_tree_choppable) and the comfortable bed from 180 (anma_multi_bed). The cache's
+// values run 0, 10 .. 70, 73, 76, 80, 90 .. 240; which step takes which number between them is
+// not sourced, so the numbering below is this port's own (listed in the PR).
+^anma_not_started = 0
+// Ava's offer accepted
+^anma_started = 10
+// the husband has been spoken to (ghostspeak worn)
+^anma_spoke_husband = 20
+// the husband's love message is with Alice
+^anma_gave_love_message = 30
+// the husband said the cash is in the bank
+^anma_cash_in_bank = 40
+// Alice wants his bank pass
+^anma_needs_pass = 50
+// the husband refused the pass
+^anma_pass_refused = 60
+// Alice's hint of a witch who alters amulets
+^anma_witch_hint = 70
+// the husband likes the amulet idea
+^anma_husband_likes_idea = 73
+// the crone has agreed and hands out the crone-made amulet (humanspeak)
+^anma_have_amulet = 76
+// amulet delivered, cutscene done, chickens for sale
+^anma_chickens_for_sale = 80
+// Ava holds one undead chicken
+^anma_one_chicken = 100
+// Ava holds both, go to Helda
+^anma_both_chickens = 110
+// Helda gave the selected iron
+^anma_selected_iron = 120
+// magnet made
+^anma_magnet_made = 130
+// magnet handed to Ava, the undead trees can be tried
+^anma_trees_open = 150
+// the hatchet bounced off the undead wood
+^anma_hatchet_bounced = 160
+// Turael told what the wood needs
+^anma_turael_spoken = 170
+// the twigs are with Ava
+^anma_twigs_delivered = 180
+// translated notes handed in, pattern given
+^anma_pattern_given = 190
+^anma_complete = 240
+^anma_questpoints = 1
