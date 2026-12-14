@@ -1,0 +1,15 @@
+// Myths of the White Lands' stages: varbit 5733, motwl_main (bits 0-6 of varp 1365, motwl_xmas08).
+// 2011's: cache 786. Quest config 74 (masterquestvarpbit=motwl_main,5,60) starts the quest at 5 and
+// completes it at 60. The stages between (10 to 50) are the content parts' own, defined with them.
+^motwl_not_started = 0
+^motwl_started = 5
+^motwl_complete = 60
+
+// 2011's: cache 786, quest config 74: questpoints=2 (the wiki's "1 or 2" depends on the quest
+// points of removed quests; the cache says 2).
+^motwl_questpoints = 2
+
+// No source found: where Isidor takes the player (the wiki: "teleport the player to the Land of
+// Snow", no tile). The map's snow cave l32_90 (the frozen lake, level 0): a free tile on the floor
+// below the cave entrance crevice (level 1, 46,35).
+^motwl_arrival = 0_32_90_44_35

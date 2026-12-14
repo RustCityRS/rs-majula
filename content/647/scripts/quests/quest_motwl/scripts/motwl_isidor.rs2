@@ -1,0 +1,29 @@
+// Isidor, in the Wizards' Tower's basement beside Sedridor (n48_149): the teleport phrase.
+// 2011's: the lines are the RuneScape Wiki's "Transcript:Myths of the White Lands" (oldid 32992590,
+// 2020-06-07), LATER than 2011: every line below is the 2020 transcript's. The 2011 wiki
+// (revid 544800): "Speak to him and he will teleport the player to the Land of Snow."
+// No source found: the menu's own option texts (the transcript gives the player's lines, not the
+// buttons; the phrase's is shortened to the phrase), that the phrase option shows at every stage,
+// any chathead expression, and Isidor's teleport animation and graphic.
+[opnpc1,motwl_isidor]
+~chatnpc("<p,happy>Oh, hello there! Can I do anything for you?");
+@motwl_isidor_menu;
+
+[label,motwl_isidor_menu]
+switch_int (~p_choice4("What do you do?", 1, "Can you teleport me anywhere?", 2, "Ectosum glissendo.", 3, "Never mind.", 4)) {
+    case 1 :
+        ~chatplayer("<p,quiz>What do you do?");
+        ~chatnpc("<p,neutral>I'm a wizard, obviously. I work on portals and teleportation.");
+    case 2 :
+        ~chatplayer("<p,quiz>Can you teleport me anywhere?");
+        ~chatnpc("<p,neutral>In theory I could, if I had a precise means of fixing the destination - a teleport phrase, for example. Right now I'm working on something else, though.");
+    case 3 :
+        ~chatplayer("<p,happy>I'm a friend of Explorer Jack and need teleporting somewhere. The phrase is 'Ectosum glissendo'. Could you help me, please?");
+        ~chatnpc("<p,happy>Oh, very well then! Here you go... Ectossum glissendo!");
+        p_telejump(^motwl_arrival);
+        return;
+    case 4 :
+        ~chatplayer("<p,neutral>Never mind.");
+        return;
+}
+@motwl_isidor_menu;

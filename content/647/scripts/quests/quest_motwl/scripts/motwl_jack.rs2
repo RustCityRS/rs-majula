@@ -1,0 +1,69 @@
+// Explorer Jack's quest talk: the "Myths of the White Lands." option of his menu (tasks/scripts/
+// task_rewards.rs2 [opnpc1,atlum_explorer_jack]).
+// 2011's: the lines are the RuneScape Wiki's "Transcript:Myths of the White Lands" (oldid 32992590,
+// 2020-06-07). It is LATER than 2011: every line below is the 2020 transcript's, not 2011-dated.
+// The menu option's text is the existing menu's own ("Myths of the White Lands.").
+// No source found: the accept and decline options' text, and any chathead expression (the
+// transcript has none).
+[proc,motwl_set_progress](int $stage)
+%motwl_main = $stage;
+~send_quest_progress(^questlist_motwl, %motwl_main, ^motwl_complete);
+
+[label,motwl_jack_menu]
+def_int $choice = ~p_choice3_header("About the Task System...", 1, "Myths of the White Lands.", 2, "Actually, never mind.", 3, "What do you wish to ask about?");
+if ($choice = 3) {
+    ~chatplayer("<p,neutral>Actually, never mind.");
+    return;
+}
+if ($choice = 1) {
+    ~taskmaster_claim(1);
+    return;
+}
+~chatplayer("<p,quiz>You mentioned a quest?");
+if (%motwl_main = ^motwl_not_started) {
+    @motwl_jack_offer;
+}
+// No source found: the transcript has the Q&A only straight after the offer is accepted; the
+// same line leads into it again here.
+~chatnpc("<p,happy>Now, do you have any questions?");
+@motwl_jack_questions;
+
+[label,motwl_jack_offer]
+~chatnpc("<p,happy>Ah, spiffing. I can see the exploring fibre in you!");
+~chatplayer("<p,neutral>Er...");
+~chatnpc("<p,happy>Oh, that exploring flame in your eyes! Just like me in my young days - eager to discover and take on new challenges, eh?");
+~chatplayer("<p,quiz>Um... so you're going to give me a quest?");
+~chatnpc("<p,happy>A quest? But indeed! A tale of riches is what you need, what?");
+~chatplayer("<p,quiz>Is it?");
+~chatnpc("<p,happy>Yes, and I have just the thing. A snow imp wandered through my door one day and I, curious about foreign lands, as every good explorer should be, asked him for tales of his homeland.");
+~chatplayer("<p,quiz>And?");
+~chatnpc("<p,happy>What a tale! He told me of priceless riches and knowledge hidden in the frozen caves of the Land of Snow; he also mentioned dark sleek stones protected by a fearsome creature. Apparently they are very precious, and would make a fine addition to any explorer's collection. So, what do you say, chum? Will you get those precious stones for me?");
+if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
+    ~chatnpc("<p,neutral>Oh, don't underestimate yourself. Do come back if you change your mind, eh?");
+    return;
+}
+~motwl_set_progress(^motwl_started);
+~chatnpc("<p,happy>Splendid! Now, do you have any questions?");
+@motwl_jack_questions;
+
+[label,motwl_jack_questions]
+switch_int (~p_choice5("How do I get to the Land of Snow?", 1, "What teleport phrase?", 2, "Are there any rewards?", 3, "How do you know the imp's tale is true?", 4, "Actually, never mind.", 5)) {
+    case 1 :
+        ~chatplayer("<p,quiz>How do I get to the Land of Snow?");
+        ~chatnpc("<p,happy>Ah, a good question indeed! I have an acquaintance who now lives in the Wizards' Tower. He's called Isidor. He'll take you there as long as you give him the teleport phrase, but you'll have to remind him everytime. The poor chap has a memory like a sieve! That's what you get for experimenting with magic all day, eh?");
+    case 2 :
+        ~chatplayer("<p,quiz>What teleport phrase?");
+        ~chatnpc("<p,happy>Oh, yes, of course. \"Ectosum glissendo\". That's what the snow imp said.");
+    case 3 :
+        ~chatplayer("<p,quiz>Are there any rewards?");
+        ~chatnpc("<p,happy>Yes, indeed. I have a whole pile of old lamps I got from a certain Ali. I can probably give you one if you're into antiques.");
+        ~chatplayer("<p,quiz>Is that all? For stones so precious?");
+        ~chatnpc("<p,neutral>We'll see, once I see how valuable they are - if you do manage to find them.");
+    case 4 :
+        ~chatplayer("<p,quiz>How do you know the imp's tale is true?");
+        ~chatnpc("<p,happy>Ah, I could see the truthfulness in his eyes - plus he explained how to get to the place. If the place exists, so must the riches. Could it have been greed in his eyes? Well, if it was greed, then those riches are definitely valuable. Bring them back, eh?");
+    case 5 :
+        ~chatplayer("<p,neutral>Actually, never mind.");
+        return;
+}
+@motwl_jack_questions;
