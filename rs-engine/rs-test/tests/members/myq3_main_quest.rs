@@ -213,8 +213,11 @@ fn at_loc(
         }
     }
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    let found: Vec<u8> = (0u8..4)
+        .filter(|&y| engine.zones.loc_at(at.0, y, at.1, l).is_some())
+        .collect();
     panic!(
-        "{loc} op {op} at {at:?}: no message from any stand tile; last at {},{},{}; script errors {}",
+        "{loc} (levels with it {found:?}) op {op} at {at:?}: no message from any stand tile; last at {},{},{}; script errors {}",
         c.x(),
         c.y(),
         c.z(),
