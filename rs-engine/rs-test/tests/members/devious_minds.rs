@@ -139,6 +139,15 @@ fn the_monk_gives_the_quest() {
         assert_eq!(stage(engine, &client), 0, "not started before Yes");
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "the window: {errors:?}");
+        {
+            let p = engine.harness_player(client.pid).unwrap();
+            assert!(
+                p.resume_buttons.is_some(),
+                "the window waits on its buttons; script {:?}, texts {:?}",
+                p.state.active_script.as_ref().map(|s| format!("{:?}", s.execution)),
+                opening.texts
+            );
+        }
         client.if_button(1, START_YES, 0xFFFF, TypeId::NULL);
         let t = converse(engine, &mut client, &[], 120);
         said(&t, &["Our warriors are facing new and dangerous threats, we need a specially designed weapon to be victorious. If you could help by building one of these weapons you will help to ensure victory is ours."]);
@@ -216,7 +225,7 @@ fn sir_tiffy_completes_the_quest_with_the_2011_rewards() {
         talk_to(&mut client, nid);
         let mut t = converse(engine, &mut client, &[], 120);
         for _ in 0..3 {
-            let more = converse(engine, &mut client, &[], 120);
+            let more = converse(engine, &mut client, &[], 25);
             t.texts.extend(more.texts);
         }
         for _ in 0..20 {
