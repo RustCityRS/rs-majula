@@ -38,11 +38,14 @@ if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
     return;
 }
 // No source found: the teleport's animation and graphic.
-if_openoverlay(sum1_spirit_overlay);
 p_telejump(^sum1_spirit_village);
+// The real village lies in the Wilderness: leaving it queues wilderness_exit, which closes the one
+// overlay slot a tick later, so the spirit overlay goes up after it.
+p_delay(2);
+if_openoverlay(sum1_spirit_overlay);
 
-// For later parts: back to the real world, closing the overlay.
+// For later parts: back to the real world. The real village is in the Wilderness, whose
+// wilderness_enter then replaces this overlay in the one overlay slot.
 [proc,sum1_leave_spirit_realm]
 if_openoverlay(sum1_spirit_overlay_fade_out);
 p_telejump(^sum1_real_village);
-if_openoverlay(null);
