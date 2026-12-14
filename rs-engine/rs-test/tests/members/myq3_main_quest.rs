@@ -181,26 +181,38 @@ fn at_loc(
     item: Option<&str>,
 ) -> Vec<String> {
     let l = loc_id(engine, loc);
-    let (sx, sz) = beside(at.0, 1, at.1);
-    engine.harness_telejump(client.pid, sx, 1, sz);
-    settle(engine, client, 3);
-    match item {
-        Some(name) => {
-            let o = id(engine, "obj", name);
-            client.op_loc_t(at.0, at.1, l, BACKPACK, 0, o);
+    let mut stands = Vec::new();
+    for dz in -3i16..=3 {
+        for dx in -3i16..=3 {
+            let (x, z) = (at.0.wrapping_add_signed(dx), at.1.wrapping_add_signed(dz));
+            if !rsmod::is_flagged(x, z, 1, 0x100 | 0x200000) {
+                stands.push((x, z));
+            }
         }
-        None => client.op_loc(op, at.0, at.1, l),
     }
-    let mut said = Vec::new();
-    for _ in 0..12 {
-        engine.cycle();
-        said.extend(
-            HarnessClient::game_messages(&client.packets())
-                .into_iter()
-                .map(|(_, t)| t),
-        );
+    stands.sort_by_key(|&(x, z)| (x.abs_diff(at.0) + z.abs_diff(at.1)));
+    let o = item.map(|name| id(engine, "obj", name));
+    for (sx, sz) in stands {
+        engine.harness_telejump(client.pid, sx, 1, sz);
+        settle(engine, client, 2);
+        match o {
+            Some(o) => client.op_loc_t(at.0, at.1, l, BACKPACK, 0, o),
+            None => client.op_loc(op, at.0, at.1, l),
+        }
+        let mut said = Vec::new();
+        for _ in 0..8 {
+            engine.cycle();
+            said.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
+        }
+        if !said.is_empty() {
+            return said;
+        }
     }
-    said
+    Vec::new()
 }
 
 fn fill(engine: &mut Engine, client: &HarnessClient) {
