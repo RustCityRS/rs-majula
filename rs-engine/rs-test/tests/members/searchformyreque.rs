@@ -118,7 +118,11 @@ fn in_search_of_the_myreque_starts_and_pays_out() {
         let start = converse(
             engine,
             &mut client,
-            &["Perhaps I could help you out here.", "Yes, I'll do it!"],
+            &[
+                "Why do they need help? Are they in trouble?",
+                "Perhaps I could help you out here.",
+                "Yes, I'll do it!",
+            ],
             400,
         );
         assert_eq!(start.unanswered, None, "{:?}", start.texts);
