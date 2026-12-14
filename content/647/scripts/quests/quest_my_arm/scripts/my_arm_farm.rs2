@@ -241,7 +241,7 @@ if (npc_finduid($npc) = true) {
 ~mesbox("My Arm tells you a secret about herbs.");
 ~chatplayer("<p,happy>Aha!");
 ~my_arm_say("<p,happy>Now you know more 'bout herbs. Also, I made a new farming patch like you showed me. Whatever you plant in it, I make sure it don't get disease.");
-queue(my_arm_quest_complete, 0);
+queue(my_arm_quest_complete, 0, 0);
 
 [queue,my_arm_quest_complete]
 ~my_arm_set(^my_arm_complete);
