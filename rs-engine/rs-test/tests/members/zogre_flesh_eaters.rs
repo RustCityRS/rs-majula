@@ -14,7 +14,6 @@ use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
 
-/// interface 178, quest_intro, and its Yes button (startyes_layer).
 /// The progress varpbit zogre is bits 0-4 of the varp zombie_ogre.
 const MASK: i32 = 31;
 
