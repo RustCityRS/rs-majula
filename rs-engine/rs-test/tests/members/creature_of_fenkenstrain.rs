@@ -359,8 +359,24 @@ fn the_ghostspeaking_gardener_agrees_to_show_the_place() {
     runner::on_loaded_engine(|engine| {
         let mut client = ready(engine, "fenk_garden", 1);
         kit(engine, &client, &[], Some("amulet_of_ghostspeak"));
-        approach(engine, &mut client, "fenk_gardener_multi_2");
-        let t = converse(engine, &mut client, &["What happened to your head?"], 400);
+        let (nid, x, z, level) = npcs(engine, "fenk_gardener_multi_2")[0];
+        let tiles: Vec<(u16, u16)> = (1i16..=2)
+            .flat_map(|r| [(r, 0), (-r, 0), (0, r), (0, -r), (r, r), (-r, -r), (r, -r), (-r, r)])
+            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+            .filter(|&(ax, az)| walkable(ax, level, az))
+            .collect();
+        let mut t = Conversation::default();
+        for at in tiles {
+            engine.harness_telejump(client.pid, at.0, level, at.1);
+            settle(engine, &mut client, 2);
+            talk_to(&mut client, nid);
+            t = converse(engine, &mut client, &["What happened to your head?"], 25);
+            if !t.texts.is_empty() {
+                let more = converse(engine, &mut client, &[], 300);
+                t.texts.extend(more.texts);
+                break;
+            }
+        }
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         assert!(t.said("ten minutes to spare"), "{:?}", t.texts);
         assert_eq!((var(engine, &client, "fenk_flags") >> 31) & 1, 1);
@@ -426,26 +442,16 @@ fn the_bookcases_give_both_amulets_and_they_join_into_the_star() {
         let mut client = ready(engine, "fenk_books", 1);
         engine.harness_telejump(client.pid, 3555, 1, 3557);
         settle(engine, &mut client, 3);
-        let t = op_loc(
-            engine,
-            &mut client,
-            1,
-            "fenk_bookcase",
-            (3555, 3558),
-            &["Handy Maggot Avoidance Techniques"],
-        );
+        let loc = id(engine, "loc", "fenk_bookcase");
+        client.op_loc(1, 3555, 3558, loc);
+        let t = converse(engine, &mut client, &["Handy Maggot Avoidance Techniques"], 300);
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         assert_eq!(held(engine, &client, "fenk_obsidian_amulet"), 1, "{:?}", t.texts);
         engine.harness_telejump(client.pid, 3542, 1, 3557);
         settle(engine, &mut client, 3);
-        let t = op_loc(
-            engine,
-            &mut client,
-            1,
-            "fenk_bookcase",
-            (3542, 3558),
-            &["The Joy of Gravedigging"],
-        );
+        let loc = id(engine, "loc", "fenk_bookcase");
+        client.op_loc(1, 3542, 3558, loc);
+        let t = converse(engine, &mut client, &["The Joy of Gravedigging"], 300);
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         assert_eq!(held(engine, &client, "fenk_marble_amulet"), 1, "{:?}", t.texts);
         let (m, o) = (id(engine, "obj", "fenk_marble_amulet"), id(engine, "obj", "fenk_obsidian_amulet"));
