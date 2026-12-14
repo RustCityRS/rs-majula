@@ -1,0 +1,138 @@
+// Vyrewatch and juvinates in Meiyerditch (wikia transcript "Talking to a vyrewatch" and "Being
+// spotted by a vyrewatch").
+[proc,myq3_is_vyrewatch](npc $npc)(boolean)
+if ($npc = sang_myq3_male_flying_ns_vyrewatch_1 | $npc = sang_myq3_male_flying_ns_vyrewatch_2 | $npc = sang_myq3_male_flying_ns_vyrewatch_3 | $npc = sang_myq3_male_flying_ns_vyrewatch_4) {
+    return(true);
+}
+if ($npc = sang_myq3_female_flying_ns_vyrewatch_1 | $npc = sang_myq3_female_flying_ns_vyrewatch_2 | $npc = sang_myq3_female_flying_ns_vyrewatch_3 | $npc = sang_myq3_female_flying_ns_vyrewatch_4) {
+    return(true);
+}
+if ($npc = sang_myq3_male_walk_ns_vyrewatch_1 | $npc = sang_myq3_male_walk_ns_vyrewatch_2 | $npc = sang_myq3_male_walk_ns_vyrewatch_3 | $npc = sang_myq3_male_walk_ns_vyrewatch_4) {
+    return(true);
+}
+if ($npc = sang_myq3_female_walk_ns_vyrewatch_1 | $npc = sang_myq3_female_walk_ns_vyrewatch_2 | $npc = sang_myq3_female_walk_ns_vyrewatch_3 | $npc = sang_myq3_female_walk_ns_vyrewatch_4) {
+    return(true);
+}
+return(false);
+
+[opnpc1,sang_myq3_male_flying_ns_vyrewatch_1]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_male_flying_ns_vyrewatch_2]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_male_flying_ns_vyrewatch_3]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_male_flying_ns_vyrewatch_4]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_female_flying_ns_vyrewatch_1]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_female_flying_ns_vyrewatch_2]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_female_flying_ns_vyrewatch_3]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_female_flying_ns_vyrewatch_4]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_male_walk_ns_vyrewatch_1]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_male_walk_ns_vyrewatch_2]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_male_walk_ns_vyrewatch_3]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_male_walk_ns_vyrewatch_4]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_female_walk_ns_vyrewatch_1]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_female_walk_ns_vyrewatch_2]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_female_walk_ns_vyrewatch_3]
+@myq3_vyrewatch_talk;
+[opnpc1,sang_myq3_female_walk_ns_vyrewatch_4]
+@myq3_vyrewatch_talk;
+
+[label,myq3_vyrewatch_talk]
+~chatplayer("<p,quiz>Hello?");
+~chatnpc("<p,angry>Go about your business, meat sack, before I perforate you real good!");
+
+// The juvinates and juveniles the player meets by the eastern castle (the transcript's line).
+[opnpc1,sang_myq3_male_juvinate]
+@myq3_juvinate_talk;
+[opnpc1,sang_myq3_female_juvinate]
+@myq3_juvinate_talk;
+[opnpc1,sang_myq3_male_juvenile]
+@myq3_juvinate_talk;
+[opnpc1,sang_myq3_female_juvenile]
+@myq3_juvinate_talk;
+
+[label,myq3_juvinate_talk]
+~chatnpc("<p,angry>What's your problem, food sack? Better move on before I perforate you real good!");
+
+// UNSOURCED: when a vyrewatch notices the player (here: within 5 tiles, in sight, on the player's
+// level or the one above, where most of them fly), how long the stun lasts, and the interval.
+[timer,myq3_vyrewatch]
+if (%myq3_main_quest < ^myq3_started | %myq3_main_quest >= ^myq3_complete) {
+    cleartimer(myq3_vyrewatch);
+    return;
+}
+settimer(myq3_vyrewatch, 5);
+if (%stunned > map_clock) {
+    return;
+}
+def_coord $above = movecoord(coord, 0, 1, 0);
+npc_huntall(coord, 5, 0);
+while (npc_findnext = true) {
+    if (~myq3_is_vyrewatch(npc_type) = true & lineofsight(npc_coord, coord) = true) {
+        @myq3_vyrewatch_spot;
+    }
+}
+npc_huntall($above, 5, 0);
+while (npc_findnext = true) {
+    if (~myq3_is_vyrewatch(npc_type) = true) {
+        @myq3_vyrewatch_spot;
+    }
+}
+
+[label,myq3_vyrewatch_spot]
+mes("A vyrewatch takes an interest in you. You are stunned!");
+%stunned = calc(map_clock + 6);
+walktrigger(stunned);
+p_delay(0);
+if (random(2) = 0) {
+    ~chatnpc("<p,angry>Halt! Halt, I say!");
+} else {
+    ~chatnpc("<p,angry>Stand where you are!");
+}
+~chatnpc("<p,happy>Slurp! You look positively delicious! Let me help you lose a bit of weight. Either I get a bite or you do my bidding. Which is it to be, meat sack?");
+settimer(myq3_vyrewatch, 30);
+if (%myq3_main_quest >= ^myq3_hideout_found) {
+    @multi3("Okay, have a bite.", myq3_vyre_bite, "Send me to the mines!", myq3_vyre_mines, "Hey, look over there!", myq3_vyre_distract);
+}
+@multi3("Okay, have a bite.", myq3_vyre_bite, "Give me your best shot, you evil bloodsucker!", myq3_vyre_fight, "Hey, look over there!", myq3_vyre_distract);
+
+[label,myq3_vyre_bite]
+~chatplayer("<p,neutral>Okay, have a bite.");
+npc_anim(myq3_neck_bite, 0);
+anim(myq3_human_neck_bitten, 0);
+p_delay(1);
+// The wiki: "approximately 60" life points; not an exact 2011 value.
+queue(damage_player, 0, 60);
+mes("The Vyrewatch nearly takes a chunk out of your neck!");
+
+[label,myq3_vyre_fight]
+~chatplayer("<p,angry>Give me your best shot, you evil bloodsucker!");
+~chatnpc("<p,happy>Impressive. Not many of you have the spine for it these days!");
+
+// UNSOURCED: the destination tile (beside the mine ladder) and the length of the stay.
+[label,myq3_vyre_mines]
+~chatplayer("<p,neutral>Send me to the mines!");
+~chatnpc("<p,neutral>Very well...");
+%myq3_vampyre_mine_punish = 1;
+p_telejump(0_56_51_38_57);
+
+// UNSOURCED: the success chance; here the Thieving level in a hundred.
+[label,myq3_vyre_distract]
+~chatplayer("<p,happy>Hey, look over there!");
+~chatnpc("<p,quiz>What? What? Where?");
+if (random(100) < stat_base(thieving)) {
+    mes("You manage to distract the vampyre and sneak away.");
+    return;
+}
+@myq3_vyre_bite;

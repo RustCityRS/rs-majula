@@ -262,3 +262,7 @@ if_setevents(prayer:prayer_buttons, 0, 29, ^if_op1, 0, 0, ^false, ^false)
 if_setevents(music_v3:jukebox, 0, 1959, or(^if_op1, ^if_op2), 0, 0, ^false, ^false)
 
 ~update_all(inv_getobj(worn, ^wearpos_rhand));
+// The Darkness of Hallowvale: vyrewatch notice the player in Meiyerditch (quests/quest_myq3).
+if (%myq3_main_quest >= ^myq3_started & %myq3_main_quest < ^myq3_complete) {
+    settimer(myq3_vyrewatch, 5);
+}

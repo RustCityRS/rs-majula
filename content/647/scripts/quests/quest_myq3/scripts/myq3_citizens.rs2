@@ -1,0 +1,360 @@
+// Meiyerditch citizens, children, cats and Trader Sven (wikia transcript "Talking to a Meiyerditch
+// citizen" and following). %myq3_chat_value (cache varbit, bits 21-23 of myreque_3_main_var):
+// 0 nothing asked, 1 asked about the Myreque, 2 whispered, 3 got the hint about Old Man Ral,
+// 4 told that "a friend recommended you". UNSOURCED: that the value persists between talks and
+// where each option sits in the menus; the sector is always "one" (no sector boundaries are given).
+
+[opnpc1,myreque_pt3_male_citizen1]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_male_citizen2]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_male_citizen3]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_male_citizen4]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_male_citizen5]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_male_citizen6]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_male_citizen7]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_male_citizen8]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_male_looking_out1]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_male_looking_out2]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_male_huddled1]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_male_huddled2]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_female_citizen1]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_female_citizen2]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_female_citizen3]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_female_citizen4]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_female_citizen5]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_female_citizen6]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_female_citizen7]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_female_citizen8]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_female_citizen9]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_female_citizen10]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_female_huddled1]
+@myq3_citizen;
+
+[opnpc1,myreque_pt3_female_huddled2]
+@myq3_citizen;
+
+[opnpc1,myq3_citizen_male_old_1]
+@myq3_citizen;
+
+[opnpc1,myq3_citizen_male_old_2]
+@myq3_citizen;
+
+[opnpc1,myq3_black_market_trader]
+@myq3_citizen;
+
+[opnpc1,myq3_child_male_1]
+@myq3_child;
+
+[opnpc1,myq3_child_male_2]
+@myq3_child;
+
+[opnpc1,myq3_child_male_3]
+@myq3_child;
+
+[opnpc1,myq3_child_male_4]
+@myq3_child;
+
+[opnpc1,myq3_child_male_5]
+@myq3_child;
+
+[opnpc1,myq3_child_male_6]
+@myq3_child;
+
+[opnpc1,myq3_child_female_1]
+@myq3_child;
+
+[opnpc1,myq3_child_female_2]
+@myq3_child;
+
+[opnpc1,myq3_child_female_3]
+@myq3_child;
+
+[opnpc1,myq3_child_female_4]
+@myq3_child;
+
+[opnpc1,myq3_cat_01]
+@myq3_cat;
+
+[opnpc1,myq3_cat_02]
+@myq3_cat;
+
+[label,myq3_citizen]
+def_int $v = random(4);
+if (%myq3_main_quest >= ^myq3_ral_told) {
+    if ($v = 0) {
+        ~chatnpc("<p,neutral>Hello?");
+        ~chatplayer("<p,neutral>Hello, I wonder if I could ask some questions.");
+    } else if ($v = 1) {
+        ~chatnpc("<p,angry>Hey, don't sneak up on me like that!");
+        ~chatplayer("<p,neutral>Sorry, didn't mean to scare you. I just wanted to ask a question.");
+    } else if ($v = 2) {
+        ~chatnpc("<p,happy>Oh, hello. How's everything?");
+        ~chatplayer("<p,neutral>Not too bad thanks, but I wanted to ask a question.");
+    } else {
+        ~chatnpc("<p,quiz>What? What's wrong?");
+        ~chatplayer("<p,neutral>Nothing, I just need to ask a couple of questions.");
+    }
+} else {
+    if ($v = 0) {
+        ~chatnpc("<p,scared>Argghghhh!");
+        ~chatplayer("<p,neutral>Hey, don't be scared, I just want to talk to you.");
+    } else if ($v = 1) {
+        ~chatnpc("<p,scared>Get off me! I haven't got anything!");
+        ~chatplayer("<p,neutral>Hey, calm down, I'm not going to hurt you. I just want to ask a few questions.");
+    } else if ($v = 2) {
+        ~chatnpc("<p,scared>He-he-hello?");
+        ~chatplayer("<p,neutral>Hello, I wondered if I could have a chat.");
+    } else {
+        ~chatnpc("<p,angry>Leave me alone!");
+        ~chatplayer("<p,neutral>Sorry but I need to ask a couple of questions.");
+    }
+}
+~chatnpc("<p,neutral>Well, I guess so.");
+@myq3_citizen_menu;
+
+[label,myq3_citizen_menu]
+if (%myq3_chat_value = 0) {
+    @multi5("What do you do here?", myq3_cit_do, "I'm lost... Can you help me?", myq3_cit_lost, "Do you know about the Myreque?", myq3_cit_myreque, "- More questions -", myq3_cit_more1, "Okay, thanks.", myq3_cit_thanks);
+} else if (%myq3_chat_value = 1) {
+    @multi5("What do you do here?", myq3_cit_do, "I'm lost... Can you help me?", myq3_cit_lost, "(whisper) Do you know about the Myreque?", myq3_cit_whisper, "- More questions -", myq3_cit_more1, "Okay, thanks.", myq3_cit_thanks);
+} else if (%myq3_chat_value = 2) {
+    @multi5("What do you do here?", myq3_cit_do, "I'm lost... Can you help me?", myq3_cit_lost, "(whisper) I really need to meet the Myreque.", myq3_cit_need, "- More questions -", myq3_cit_more1, "Okay, thanks.", myq3_cit_thanks);
+} else if (%myq3_chat_value = 3) {
+    @multi5("What do you do here?", myq3_cit_do, "I'm lost... Can you help me?", myq3_cit_lost, "Can you introduce me to Old Man Ral?", myq3_cit_introduce, "- More questions -", myq3_cit_more1, "Okay, thanks.", myq3_cit_thanks);
+}
+@multi5("What do you do here?", myq3_cit_do, "I'm lost... Can you help me?", myq3_cit_lost, "How can Old Man Ral help me?", myq3_cit_ralhelp, "- More questions -", myq3_cit_more1, "Okay, thanks.", myq3_cit_thanks);
+
+[label,myq3_cit_thanks]
+~chatplayer("<p,neutral>Okay, thanks.");
+
+[label,myq3_cit_do]
+~chatplayer("<p,quiz>What do you do here?");
+if (npc_type = myq3_black_market_trader) {
+    ~chatnpc("<p,neutral>I'm a black-market trader... Fancy taking a look at my wares?");
+    @multi2("What sort of stuff have you got?", myq3_sven_stuff, "No, I want to ask more questions.", myq3_citizen_menu);
+}
+def_int $v = random(6);
+if ($v = 0) {
+    ~chatnpc("<p,sad>I just try to make a living the best way I can. You haven't got some food have you?");
+} else if ($v = 1) {
+    ~chatnpc("<p,sad>I'm barely surviving...");
+} else if ($v = 2) {
+    ~chatnpc("<p,sad>Like everyone else we just survive here. Just try to keep alive till the next blood tithe - that's when they feed us.");
+} else if ($v = 3) {
+    ~chatnpc("<p,sad>When I'm not being drained of blood I'm fixing up the ghetto.");
+} else if ($v = 4) {
+    ~chatnpc("<p,sad>When I'm not being drained of blood, the vyrewatch force me to repair the walls.");
+} else {
+    ~chatnpc("<p,quiz>Why do you wanna know?");
+    ~chatplayer("<p,neutral>Just curious, that's all.");
+    ~chatnpc("<p,neutral>I dunno. I don't know if I can trust you...");
+}
+@myq3_citizen_menu;
+
+[label,myq3_sven_stuff]
+~chatplayer("<p,quiz>What sort of stuff have you got?");
+~chatnpc("<p,happy>Well then, young <text_gender("lad", "lass")>, that is a good question. In fact, I specifically deal in vyrewatch uniforms - they might leave you alone a bit more if they think you're one of them! Makes it easier to move around the sectors without them demanding a blood tithe every time you dare breathe. So then, do you wanna have a look at my stuff?");
+// UNSOURCED: the shop's stock and prices. The cache inv meiyerditch_black_market holds none, so no shop opens.
+@multi2("Yes, I'll take a look at your wares!", myq3_sven_yes, "No, I want to ask more questions.", myq3_citizen_menu);
+
+[label,myq3_sven_yes]
+~chatplayer("<p,happy>Yes, I'll take a look at your wares!");
+~chatnpc("<p,happy>Good on ya, <text_gender("lad", "lass")>. Good on ya.");
+
+[label,myq3_cit_lost]
+~chatplayer("<p,sad>I'm lost... Can you help me?");
+~chatnpc("<p,sad>Well, you're in sector one, but if you were hoping for any other help then I'm very sorry. I find it hard enough to help myself. Life's so very hard here. Before too long they'll be wanting to have another blood tithing and then I'll feel just awful again.");
+~chatplayer("<p,quiz>What's a blood tithing?");
+~chatnpc("<p,neutral>You must be new here, else you'd know for sure. It's where we have to give a blood tithe to the vampyres. They do it on a weekly basis, a different sector each week so they don't kill us all off.");
+@myq3_citizen_menu;
+
+[label,myq3_cit_myreque]
+~chatplayer("<p,quiz>Do you know about the Myreque?");
+~chatnpc("<p,sad>It's probably best not to talk about that, friend.");
+~chatplayer("<p,neutral>I need to make contact with them. Please don't worry - I'm on their side.");
+~chatnpc("<p,sad>As are we all, but I really can't talk about them. It's not a subject easily broached here.");
+%myq3_chat_value = 1;
+@myq3_citizen_menu;
+
+[label,myq3_cit_whisper]
+~chatplayer("<p,quiz>Do you know about the Myreque?");
+~chatnpc("<p,sad>Yes... but I really can't talk about them.");
+%myq3_chat_value = 2;
+@myq3_citizen_menu;
+
+[label,myq3_cit_need]
+~chatplayer("<p,sad>I really need to meet the Myreque. If you can't talk to me about them, maybe you know someone who will?");
+~chatnpc("<p,neutral>I understand, but you may not like what you find. Go and talk to Old Man Ral - he might help you. He lives in the centre of sector one.");
+%myq3_chat_value = 3;
+@myq3_citizen_menu;
+
+[label,myq3_cit_introduce]
+~chatplayer("<p,quiz>Can you introduce me to Old Man Ral?");
+~chatnpc("<p,neutral>Well, I don't need to do that. Just tell him that a friend has recommended you to him. It makes him feel important.");
+%myq3_chat_value = 4;
+@myq3_citizen_menu;
+
+[label,myq3_cit_ralhelp]
+~chatplayer("<p,quiz>Do you know how Old Man Ral can help me?");
+~chatnpc("<p,neutral>He should be able to give you some background information on this place and perhaps put you in touch with people of the same way of thinking as yourself... Hope that helps. See you around.");
+@myq3_citizen_menu;
+
+[label,myq3_cit_more1]
+@multi5("Can you tell me about the Sanguinesti region?", myq3_cit_region, "What do you know about the vampyres?", myq3_cit_vampyres, "What do you know about Drakan?", myq3_cit_drakan, "- More questions -", myq3_cit_more2, "Okay, thanks.", myq3_cit_thanks);
+
+[label,myq3_cit_region]
+~chatplayer("<p,quiz>Can you tell me about the Sanguinesti region?");
+~chatnpc("<p,neutral>Yep, that's where we are at the moment. This place, Meiyerditch, is just one large ghetto. The city is sectioned off so that the vampyres can collect blood tithes on a rotational basis. That way they don't kill us all off in one go.");
+@myq3_cit_more1;
+
+[label,myq3_cit_vampyres]
+~chatplayer("<p,quiz>What do you know about the vampyres?");
+~chatnpc("<p,sad>They're monsters, I know that much. I've never known anything else, but I have a feeling it might be nice to not have to live in fear the whole time. Worrying if I'm going to make the next blood tithe quota. I know that the juveniles are the lowest form of the vampyres, most likely converted from some sort of bipedal creature, probably human. Juvinates are initiated juveniles who've had some training and are starting to get some special powers. After that you have the vyrewatch - they're nasty... really nasty.");
+@myq3_cit_more1;
+
+[label,myq3_cit_drakan]
+~chatplayer("<p,quiz>What do you know about Drakan?");
+~chatnpc("<p,quiz>Drakan? Which one: Ranis or Vanescula?");
+~chatplayer("<p,neutral>Well, I was referring to the main Drakan, you know, the overlord of Morytania.");
+~chatnpc("<p,neutral>Hmm, nothing has been seen of him for many years now. Some people say they occasionally see Ranis or Vanescula flying about, but it's not too often.");
+@myq3_cit_more1;
+
+[label,myq3_cit_more2]
+@multi4("What is there to do around here?", myq3_cit_todo, "Is there anything I can do to help?", myq3_cit_help, "- Initial questions -", myq3_citizen_menu, "Okay, thanks.", myq3_cit_thanks);
+
+[label,myq3_cit_todo]
+~chatplayer("<p,quiz>What is there to do around here?");
+~chatnpc("<p,sad>To do? Around here? Survive! Eke out an existence and just live for another day, that's it really. The juvinates organise work crews to mine the daeyalt, fix the walls, the castles and so on. If we refuse to do the work they put us on double tithes and you can't do that for long before you dry up.");
+@myq3_cit_more2;
+
+[label,myq3_cit_help]
+~chatplayer("<p,quiz>Is there anything I can do to help?");
+~chatnpc("<p,sad>It's very nice of you to offer, my friend, but I shouldn't expect that you could do anything. The vampyres are just too powerful to overcome. Anyone who has challenged their power in the past, like that poor Queen Effaritay, came undone.");
+@myq3_cit_more2;
+
+// Children (wikia transcript "Talking to a Meiyerditch child").
+[label,myq3_child]
+def_int $v = random(4);
+if ($v = 0) {
+    ~chatnpc("<p,scared>Argghghhh!");
+    ~chatplayer("<p,neutral>Hey, don't be scared, I just want to talk to you.");
+} else if ($v = 1) {
+    ~chatnpc("<p,scared>Get off me, I haven't got anything!");
+    ~chatplayer("<p,neutral>Hey, calm down, I'm not going to hurt you. I just want to ask a few questions.");
+} else if ($v = 2) {
+    ~chatnpc("<p,scared>He-he-hello?");
+    ~chatplayer("<p,neutral>Hello, I wondered if I could have a chat.");
+} else {
+    ~chatnpc("<p,angry>Leave me alone!");
+    ~chatplayer("<p,neutral>Sorry, but I need to ask a couple of questions.");
+}
+~chatnpc("<p,neutral>Well, I guess so.");
+@myq3_child_menu;
+
+// UNSOURCED: whether the whispered question is a separate option for children.
+[label,myq3_child_menu]
+@multi5("What do you do here?", myq3_child_do, "I'm lost, can you help me?", myq3_child_lost, "Do you know about the Myreque?", myq3_child_myreque, "(whisper) Do you know about the Myreque?", myq3_child_whisper, "Okay, thanks.", myq3_child_thanks);
+
+[label,myq3_child_thanks]
+~chatplayer("<p,neutral>Okay, thanks.");
+
+[label,myq3_child_do]
+~chatplayer("<p,quiz>What do you do here?");
+def_int $v = random(4);
+if ($v = 0) {
+    ~chatnpc("<p,sad>I 'elp wiv building fings an' da wall. But mainly I is hiding from da vyresies. I don't like dem vyresies.");
+} else if ($v = 1) {
+    ~chatnpc("<p,sad>I was playin', but den da flapsies came so I was hidin'. Don't want da flapsies to bit me.");
+} else if ($v = 2) {
+    ~chatnpc("<p,quiz>I'm not supposed to talk to strangers, and you sure are strange...");
+} else {
+    ~chatnpc("<p,angry>Nuffin', I wasn't doin' nuffin'! Yous ain't my dad, I'm tellin' on you!");
+}
+@myq3_child_menu;
+
+[label,myq3_child_lost]
+~chatplayer("<p,sad>I'm lost, can you help me?");
+~chatnpc("<p,sad>Urm, well I fink we're in sector one. Not sure what else to say. I'm only a kid ya know!");
+@myq3_child_menu;
+
+[label,myq3_child_myreque]
+~chatplayer("<p,quiz>Do you know about the Myreque?");
+~chatnpc("<p,scared>Err, me dad says I'm not allowed to talk about that. Do you have any sweets?");
+~chatplayer("<p,neutral>No, sorry, but please can you answer my questions?");
+@myq3_child_menu;
+
+[label,myq3_child_whisper]
+~chatplayer("<p,quiz>(whisper) Do you know about the Myreque?");
+~chatnpc("<p,scared>Err, no! I'm not allowed to say any thingies about dem; but they're the good 'uns what can help us.");
+@myq3_child_menu;
+
+// Cats (wikia transcript "Cats": the dialogue starts with the options).
+[label,myq3_cat]
+@multi5("What is this place?", myq3_cat_place, "How are you doing?", myq3_cat_doing, "What's that awful smell?", myq3_cat_smell, "How long have you been here?", myq3_cat_long, "Okay, thanks.", myq3_cat_thanks);
+
+[label,myq3_cat_thanks]
+~chatplayer("<p,neutral>Okay, thanks.");
+
+[label,myq3_cat_place]
+~chatplayer("<p,quiz>What is this place?");
+~chatnpc("<p,sad>It's a desolate, sad place... The peoples here seldom feed me - take me with you!");
+~chatplayer("<p,sad>I'm sorry, I can't take you with me, but I will help if I can.");
+@myq3_cat;
+
+[label,myq3_cat_doing]
+~chatplayer("<p,quiz>How are you doing?");
+~chatnpc("<p,sad>Not well, I have to ssssssay, but you look healthy. I wish I were healthy like you.");
+@myq3_cat;
+
+[label,myq3_cat_smell]
+~chatplayer("<p,quiz>What's that awful smell?");
+~chatnpc("<p,neutral>*Sniff, sniff* I don't think it's me. All I can smell is dirty vyrewatches tithing the poor humans.");
+@myq3_cat;
+
+[label,myq3_cat_long]
+~chatplayer("<p,quiz>How long have you been here?");
+~chatnpc("<p,sad>As long as I can remember. So far we've not found any way out of this place, and after all, we couldn't leave these poor humans to fend for themselves.");
+@myq3_cat;

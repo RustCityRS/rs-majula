@@ -106,6 +106,7 @@ mes("You manage to fix the chute. You feel it's a good job, well done.");
 [oploc1,sang_boat_water_multiloc]
 mes("You dock the boat at a portion of wall that looks climbable.");
 p_telejump(0_56_49_21_25);
+settimer(myq3_vyrewatch, 5);
 
 [oploc1,sang_boat_edge_jump]
 mes("You sail back to Burgh de Rott.");
