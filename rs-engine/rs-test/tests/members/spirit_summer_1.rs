@@ -96,7 +96,8 @@ fn the_spirit_takes_a_player_with_the_requirements_into_the_spirit_realm() {
                 .harness_player(client.pid)
                 .unwrap()
                 .is_interface_open(SPIRIT_OVERLAY),
-            "the spirit overlay"
+            "the spirit overlay; open subs {:?}",
+            engine.harness_player(client.pid).unwrap().subs.open
         );
     });
 }
