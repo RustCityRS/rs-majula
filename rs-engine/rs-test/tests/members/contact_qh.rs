@@ -122,9 +122,42 @@ fn priest_offers_and_starts() {
     runner::on_loaded_engine(|engine| {
         let errs = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "contact_a", 0);
+        set(engine, &client, "princequest", 110);
+        set(engine, &client, "main_ics_var", 26);
         let t = talk(engine, &mut client, "priest_5291", &["Sounds like a quest"]);
         assert!(t.said("Klenter"), "{:?}", t.texts);
         assert_eq!(get(engine, &client, "contact"), 10);
+        no_errors(errs);
+    });
+}
+
+#[test]
+fn priest_refuses_without_the_requirements() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_g", 0);
+        set(engine, &client, "princequest", 110);
+        // Icthlarin's Little Helper unfinished.
+        let t = talk(engine, &mut client, "priest_5291", &["Sounds like a quest"]);
+        assert!(t.said("no quests available"), "{:?}", t.texts);
+        assert_eq!(get(engine, &client, "contact"), 0);
+        set(engine, &client, "princequest", 0);
+        set(engine, &client, "main_ics_var", 26);
+        let t = talk(engine, &mut client, "priest_5291", &["Sounds like a quest"]);
+        assert!(t.said("no quests available"), "{:?}", t.texts);
+        assert_eq!(get(engine, &client, "contact"), 0);
+        no_errors(errs);
+    });
+}
+
+#[test]
+fn jex_sends_you_down_and_the_stage_moves() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_h", 10);
+        let t = talk(engine, &mut client, "jex", &[]);
+        assert!(t.said("Climb down the ladder"), "{:?}", t.texts);
+        assert_eq!(get(engine, &client, "contact"), 20);
         no_errors(errs);
     });
 }

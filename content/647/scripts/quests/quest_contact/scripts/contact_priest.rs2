@@ -11,7 +11,13 @@ switch_int (%contact) {
     case ^contact_complete : @contact_priest_after;
 }
 
+// Requirements (wiki, oldid 526384 / spec wiki-requirements): Prince Ali Rescue and Icthlarin's Little Helper.
+// The refusal text is the priest's own line from the transcript's "Do you have any quests" answer (placement unsourced).
 [label,contact_priest_offer]
+if (%princequest < ^prince_complete | %ics_little_var < ^contact_req_ics_complete) {
+    ~chatnpc("<p,neutral>I have no quests available to you until you've increased your skills and performed more tasks for other folk.");
+    return;
+}
 ~chatplayer("<p,neutral>Hello there. How goes the fight for Klenter's soul?");
 ~chatnpc("<p,neutral>It never ends; as soon as I think we have it won, The Devourer catches us off our guard again.");
 ~chatplayer("<p,neutral>I wish you luck in your attempts.");
