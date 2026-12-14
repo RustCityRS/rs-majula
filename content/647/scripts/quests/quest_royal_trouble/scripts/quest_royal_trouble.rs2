@@ -62,7 +62,7 @@ if (%royal_quest = ^royal_has_letter) {
     inv_del(inv, royal_letter, 1);
     ~chatnpc("<p,neutral>In the meantime, <~get_viking_name>, you have managed to avert a war and bring the culprits to light.");
     ~chatnpc("<p,neutral>The kingdom of Miscellania will have to reward you for this.");
-    queue(royal_quest_complete, 0);
+    queue(royal_quest_complete, 0, 0);
     return;
 }
 ~chatnpc("<p,neutral>Do you have the missing goods with you, <~get_viking_name>?");
