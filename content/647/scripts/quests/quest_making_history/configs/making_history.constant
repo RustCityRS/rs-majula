@@ -1,0 +1,40 @@
+// Making History's stages. Cache 786 fixes only makinghistory_prog (bits 0-2 of varp 604
+// makinghistory; quest config 124: masterquestvarpbit=makinghistory_prog,1,4): 0 not started,
+// 1 started, 4 complete. The three branches' stages (makinghistory_trader_prog bits 3-5,
+// makinghistory_warr_prog bits 6-8, makinghistory_ghost_prog bits 9-12) are in no source: the
+// values here are our own, one step per sourced event in the transcript.
+^making_history_not_started = 0
+^making_history_started = 1
+
+// Erin's branch (the trader).
+^making_history_trader_none = 0
+// Erin has lent the enchanted key.
+^making_history_trader_key = 1
+// The chest is dug up.
+^making_history_trader_chest = 2
+// The journal is in the backpack.
+^making_history_trader_journal = 3
+// Jorral has read the journal.
+^making_history_trader_done = 4
+
+// Dron's branch (the warrior).
+^making_history_warr_none = 0
+// Dron has sent the player to his brother Blanin.
+^making_history_warr_blanin = 1
+// Blanin has given the facts.
+^making_history_warr_facts = 2
+// Dron's questions are answered and the story told.
+^making_history_warr_story = 3
+// Jorral has heard the story.
+^making_history_warr_done = 4
+
+// Droalak's branch (the ghost).
+^making_history_ghost_none = 0
+// Droalak has been spoken to.
+^making_history_ghost_spoken = 1
+// The strung sapphire amulet is given to Melina.
+^making_history_ghost_amulet = 2
+// Droalak has given the scroll.
+^making_history_ghost_scroll = 3
+// Jorral has read the scroll.
+^making_history_ghost_done = 4

@@ -1,0 +1,16 @@
+// Making History's journal, View on the quest list's row 71 (quest_list.rs2).
+// No 2011 recording or page found shows the journal. The wording is ours, from the quest's own
+// sourced facts: the 2011 wiki's start ("Talk to Jorral in the outpost south of the Tree Gnome
+// Stronghold") and the transcript's lines (Jorral's three helpers). The wiki's quest-action
+// line for the first stage is "Speak to Jorral again" (2012-11 transcript, {{qact}}).
+[label,questlist_making_history]
+def_string $text;
+if (%makinghistory_prog = ^making_history_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Jorral @dbl@in the @dre@outpost @dbl@south of the @dre@Tree Gnome Stronghold@dbl@.";
+} else if (%makinghistory_prog = ^making_history_started) {
+    $text = "@str@I have agreed to help Jorral uncover the history of the outpost,|@str@to save it from King Lathas' new alchemists' lab.||";
+    $text = append($text, "@dbl@Jorral thinks @dre@Erin@dbl@, a silver trader in @dre@East Ardougne@dbl@, @dre@Droalak@dbl@, a ghost in @dre@Port Phasmatys@dbl@, and @dre@Dron@dbl@, a warrior in @dre@Rellekka@dbl@, may be able to help.");
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Making History", $text);

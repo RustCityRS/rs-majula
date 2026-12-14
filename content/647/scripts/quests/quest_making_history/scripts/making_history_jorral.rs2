@@ -1,0 +1,101 @@
+// Jorral, at the outpost (2437,3347; cache 786's map n38_52): Making History's start and hub.
+// Lines are the 2012-11 runescape.wiki transcript's ("Transcript:Making History", The Outpost),
+// which is after the 2011 build: no earlier transcript was found, so every line is a candidate
+// to check. The transcript's curly quotes are plain here and its en dash is a hyphen.
+// Requirements (2011 wiki, Template:Questreq revid 592591): The Restless Ghost, Priest in Peril.
+// No source found: what Jorral says to a player who lacks them; the offer is not made.
+// No source found: the cutscene "Viewing the outpost" (skipped; its line is spoken in place).
+// No source found: whether the three helpers' menu is left after one choice (it repeats until all
+// three are heard); the "What do I need to do now?" answer (taken as the same three helpers).
+// Stages after the first are the later parts' (Erin, Droalak, Dron, the letters).
+[opnpc1,makinghistory_jorral]
+switch_int (%makinghistory_prog) {
+    case ^making_history_not_started : @making_history_jorral_start;
+    case ^making_history_started : @making_history_jorral_hub;
+    case default : return;
+}
+
+[label,making_history_jorral_start]
+~chatplayer("<p,neutral>Hi there.");
+~chatnpc("<p,neutral>All is lost!");
+~chatplayer("<p,neutral>Sorry?");
+~chatnpc("<p,neutral>Just look around you! This great building will soon be in ruin.");
+~chatplayer("<p,neutral>Great building?");
+~chatnpc("<p,neutral>Of course! This building has a history spanning generations!");
+~chatplayer("<p,neutral>Ah, I see, a great history. But why will it be in ruin?");
+~chatnpc("<p,neutral>It's to be ripped apart to make way for King Lathas' new alchemists' lab.");
+~chatplayer("<p,neutral>Does the king not respect the outpost's G R E A T history?");
+~chatnpc("<p,neutral>Well, actually nobody knows what the history is. But there must be something. Wait a minute. You could help me!");
+~chatplayer("<p,neutral>Me?");
+if (%haunted ! ^haunted_complete | %priestperil < ^priestperil_complete) {
+    return;
+}
+~chatnpc("<p,neutral>Yes! Uncover the history of this building to convince King Lathas to leave it alone. Do you want to know more?");
+def_int $more = ~p_choice2("Tell me more.", 1, "I don't care about some dusty building.", 2);
+if ($more = 2) {
+    ~chatplayer("<p,neutral>I don't care about some dusty building.");
+    return;
+}
+~chatplayer("<p,neutral>Tell me more.");
+~chatnpc("<p,neutral>That's what I like to hear.");
+~chatnpc("<p,neutral>With many occupants over the years, the building has seen much action. It started life as an outpost. Its sole purpose: to see incoming armies before they saw the city of Ardougne.");
+~chatnpc("<p,neutral>If all goes well, I hope to be able to turn it into a museum as a monument to the area's history. What do you think?");
+def_int $think = ~p_choice2("OK - I will make a stand for history!", 1, "I don't care about some dusty building.", 2);
+if ($think = 2) {
+    ~chatplayer("<p,neutral>I don't care about some dusty building.");
+    return;
+}
+~chatplayer("<p,neutral>OK - I will make a stand for history!");
+~chatnpc("<p,neutral>Oh, thank you so much, you really are my saviour!");
+%makinghistory_prog = ^making_history_started;
+~send_quest_progress(^questlist_making_history, %makinghistory_prog, ^making_history_complete);
+~chatplayer("<p,neutral>But where should I start? What do I need to do now?");
+@making_history_jorral_helpers;
+
+// The three people who may help, one menu entry each; every entry is heard before the talk ends.
+[label,making_history_jorral_helpers]
+~chatnpc("<p,neutral>There are three people that may be able to help:");
+def_int $trader = 0;
+def_int $ghost = 0;
+def_int $warrior = 0;
+while ($trader = 0 | $ghost = 0 | $warrior = 0) {
+    def_int $who = ~p_choice3("A trader in Ardougne", 1, "A ghost in Port Phasmatys", 2, "A warrior in Rellekka", 3);
+    if ($who = 1) {
+        $trader = 1;
+        ~chatplayer("<p,neutral>A trader in Ardougne");
+        ~chatnpc("<p,neutral>There is a silver trader in East Ardougne called Erin, who I believe can help.");
+        ~chatplayer("<p,neutral>In what way can he help?");
+        ~chatnpc("<p,neutral>His Great Grandfather lived in this outpost according to the records. He must know something!");
+        ~chatplayer("<p,neutral>OK, I'll see what he has to say.");
+    } else if ($who = 2) {
+        $ghost = 1;
+        ~chatplayer("<p,neutral>A ghost in Port Phasmatys");
+        ~chatnpc("<p,neutral>I've been told that there's a ghost far off in Port Phasmatys that moans of losing his life to this place.");
+        ~chatplayer("<p,neutral>Sounds ominous. Does he have a name?");
+        ~chatnpc("<p,neutral>He does indeed. It's Droalak.");
+        ~chatplayer("<p,neutral>I'll track him down.");
+        ~chatnpc("<p,neutral>It might not be so simple! You'll need an amulet of ghostspeak to talk to him!");
+        ~chatplayer("<p,neutral>I've conversed with the undead before, that shouldn't be too much of a problem.");
+    } else {
+        $warrior = 1;
+        ~chatplayer("<p,neutral>A warrior in Rellekka");
+        ~chatnpc("<p,neutral>Up near the mountains, in Rellekka there is a warrior called Dron whom I have spoken to in the past. He is always on the lookout for information that can improve his fighting and commanding skills.");
+        ~chatplayer("<p,neutral>And how's he related to this outpost?");
+        ~chatnpc("<p,neutral>He isn't directly, but he's studied many wars, and as this used to be an outpost it should have been involved in some war.");
+        ~chatplayer("<p,neutral>That sounds simple enough.");
+        ~chatnpc("<p,neutral>He isn't the easiest person to talk to so you may need to speak to his brother, Blanin, first.");
+    }
+}
+
+// "Speak to Jorral again" (quest action in the transcript): the hub while the quest runs.
+[label,making_history_jorral_hub]
+def_int $choice = ~p_choice3("What's the story so far?", 1, "What do I need to do now?", 2, "Got to go, bye!", 3);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>What's the story so far?");
+    ~chatnpc("<p,neutral>What do you mean? You've discovered nothing!");
+} else if ($choice = 2) {
+    ~chatplayer("<p,neutral>What do I need to do now?");
+    @making_history_jorral_helpers;
+} else {
+    ~chatplayer("<p,neutral>Got to go, bye!");
+}
