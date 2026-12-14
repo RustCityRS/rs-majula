@@ -3,7 +3,7 @@
 // scripts call into here from beside their lines.
 
 // Returns true when the quest handled King Bolren's talk.
-[proc,pog_bolren]
+[proc,pog_bolren]()(int)
 switch_int (%pog_main) {
     case ^pog_not_started :
         if (%treequest ! ^tree_complete | %waterfall_quest ! ^waterfall_complete | %eyeglo_quest ! ^pog_eyes_complete) {
@@ -81,7 +81,7 @@ return(^true);
 %pog_main = ^pog_gianne;
 
 // Returns true when the quest handled Golrie's talk.
-[proc,pog_golrie]
+[proc,pog_golrie]()(int)
 if (%pog_main ! ^pog_started) {
     return(^false);
 }
@@ -100,7 +100,7 @@ if (%pog_main ! ^pog_started) {
 return(^true);
 
 // Returns true when the quest handled Gianne jnr.'s talk.
-[proc,pog_gianne]
+[proc,pog_gianne]()(int)
 if (%pog_main ! ^pog_gianne) {
     return(^false);
 }
