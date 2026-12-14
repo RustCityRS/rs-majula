@@ -340,6 +340,9 @@ if (%slice_quest = ^slice_complete) {
 if (%firedup_quest = ^firedup_complete) {
     $questpoints = add($questpoints, ^firedup_questpoints);
 }
+if (%dttd_main = ^dttd_complete) {
+    $questpoints = add($questpoints, ^dttd_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

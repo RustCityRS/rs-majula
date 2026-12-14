@@ -1,4 +1,7 @@
 [opnpc1,duke_of_lumbridge]
+if (~dttd_touring = true) {
+    @dttd_tour_duke;
+}
 ~chatnpc("<p,neutral>Greetings. Welcome to my castle.");
 // 2011's Task System: speaking to the Duke completes "Hail to the Duke, Baby" (task 66, "Speak to
 // Horacio, the Duke of Lumbridge.", cache 786's struct_1197).

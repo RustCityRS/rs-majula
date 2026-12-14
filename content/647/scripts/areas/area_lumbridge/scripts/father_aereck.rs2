@@ -9,6 +9,9 @@
 if (~lost_tribe_citizen(2) = true) {
     return;
 }
+if (~dttd_touring = true) {
+    @dttd_tour_priest;
+}
 switch_int (%prieststart) {
     case ^priest_not_started : @father_aereck_default;
     case ^priest_started : @father_aereck_started;
