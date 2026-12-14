@@ -51,6 +51,10 @@ if ($op = 4) {
 // 2010-11's: UK2KVL9KY @ 109-112 (2010-02-25), M4Sl3DsTtio @ 57, 145
 // (2010-05-20, "madam"), QQIu-18wID8 @ 247-258 (2011-01-08).
 ~chatplayer("<p,neutral>Hi there.");
+if (%ra3_quest = ^forgiveness_slip_taken & inv_total(inv, ra3_note) > 0) {
+    ~chatnpcrange("<p,happy>Good day to you, <text_gender("sir", "madam")>. How can I help you?");
+    @forgiveness_ge_slip;
+}
 ~chatnpcrange("<p,happy>Good day to you, <text_gender("sir", "madam")>. How can I help?");
 def_int $option = ~p_choice5("I want to access the Grand Exchange, please.", 1, "I want to collect my items.", 2, "Can I see a history of my offers?", 3, "Can you help me with item sets?", 4, "I'm fine, actually.", 5);
 switch_int ($option) {

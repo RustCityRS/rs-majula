@@ -291,6 +291,9 @@ if (%troll_love = ^troll_love_complete) {
 if (%mm_main >= ^mm_complete) {
     $questpoints = add($questpoints, ^mm_questpoints); 
 }
+if (%ra3_quest = ^forgiveness_complete) {
+    $questpoints = add($questpoints, ^forgiveness_questpoints);
+}
 if (%wolf_quest = ^wolf_complete) {
     $questpoints = add($questpoints, ^wolf_questpoints);
 }
