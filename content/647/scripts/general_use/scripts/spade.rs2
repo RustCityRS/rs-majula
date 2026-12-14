@@ -12,6 +12,11 @@ if(inzone(0_45_46_40_54, 0_45_46_43_55, coord) = true) {
     }
 }
 
+// Making History: the enchanted key's chest (quest_making_history/scripts/making_history_key.rs2)
+if (%makinghistory_trader_prog = ^making_history_trader_key & distance(coord, 0_38_49_10_3) <= 4) {
+    @making_history_dig;
+}
+
 // Everything else
 p_arrivedelay;
 p_stopaction;

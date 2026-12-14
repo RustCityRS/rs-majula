@@ -1,0 +1,40 @@
+// Erin, the silver merchant in East Ardougne (npc 569): Making History's trader branch.
+// Lines are the 2012-11 runescape.wiki transcript's ("Transcript:Making History", Silver Merchant),
+// which is after the 2011 build. Unsourced for 2011: the refusal to a thief (289's
+// silver_merchant.rs2 line; the 2011 wiki says only that Erin will not talk until the theft
+// timeout is over), what Erin says to a player who lost the key, and "Yes please." (647 has no
+// silver merchant shop, so Trade is not built).
+[opnpc1,silver_merchant]
+// The thieving timeout (skill_thieving/scripts/stalls/stealing.rs2).
+if (%marketthief_silver = 1) {
+    npc_say("You stole from me. Talk to me when you've considered your actions!");
+    return;
+}
+~chatnpc("<p,happy>Silver! Silver!|Best prices for buying and selling in all Kandarin!");
+if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog = ^making_history_trader_none) {
+    def_int $option = ~p_choice3("Yes please.", 1, "No, thank you.", 2, "Are you Erin?", 3);
+    if ($option = 3) {
+        @making_history_erin_key;
+    }
+} else {
+    def_int $option = ~p_choice2("Yes please.", 1, "No thank you.", 2);
+}
+if ($option = 2) {
+    ~chatplayer("<p,neutral>No thank you.");
+}
+
+[label,making_history_erin_key]
+~chatplayer("<p,neutral>Are you Erin?");
+~chatnpc("<p,neutral>That I am. What do you want? You realise I'm working here.");
+~chatplayer("<p,neutral>This shouldn't take too long. I just wanted to ask you a bit about your great Grandfather, the one who lived in the outpost?");
+~chatnpc("<p,neutral>What's it to you?");
+~chatplayer("<p,neutral>I'm doing some research for a man called Jorral. Apparently the King is going to make the outpost into his very own alchemists' lab.");
+~chatnpc("<p,neutral>That can only cause chaos! Well, my great-grandfather lived and died there according to my mother, but even she knows very little about him.");
+~chatplayer("<p,neutral>I see.");
+~chatnpc("<p,neutral>The only thing I have of his is a key. It's a strange key, it changes temperature by itself as you walk around. I'm afraid I don't know what it's for, though.");
+~chatplayer("<p,neutral>No idea at all?");
+~chatnpc("<p,neutral>Well, I imagine it's to some sort of chest of his belongings as it's too small for a door. Perhaps if you find some of his belongings you will discover some clues amongst them.");
+~chatplayer("<p,neutral>It's better than nothing. Will you lend it to me then?");
+~chatnpc("<p,neutral>Why not, I can't use it anyway. Try feeling its change in temperature as you walk around.");
+inv_add(inv, makinghistory_key, 1);
+%makinghistory_trader_prog = ^making_history_trader_key;

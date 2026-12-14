@@ -1,0 +1,20 @@
+// Drozal's journal (Making History). The text is the current wiki's transcript (Transcript:Journal
+// (Making History), 2026): the March 2011 patch updated the journal, so the 2011 text is unknown.
+// The layout is 289's Grand Tree book (quest_grandtree/scripts/gloughs_journal.rs2): one spread per entry.
+[opheld1,makinghistory_journal]
+%book_page = 0;
+%open_book = makinghistory_journal;
+@open_drozals_journal;
+
+[label,open_drozals_journal]
+@book_flip_page(0, 0, 5, drozal_book);
+
+[proc,drozal_book]
+switch_int (%book_page) {
+    case 0 : ~book("Journal", "@red@1st Bennath@bla@||My life is full of changes at the moment. I've met a great and powerful follower of Zamorak, whom has offered me the chance to join him and others in the quest for ultimate power and desolation of others. This is just the opportunity I've been looking for! I move into the old outpost north of Ardougne at the end of this week.|I can hardly wait!");
+    case 1 : ~book("Journal", "@red@15th Bennath@bla@||Been here a few days now. I'm overwhelmed on just how evil the other 8 are. I suppose this is amplified by living in such a small building.");
+    case 2 : ~book("Journal", "@red@20th Bennath@bla@||Started causing havoc to the people of Ardougne today. We poisoned the water supply with a strange concoction which caused everyone to break out in boils! Very funny. The others have been stealthily setting fire to some people and laughing at their conclusion of spontaneous combustion.|I think I shall have to come up with something more evil for tomorrow.");
+    case 3 : ~book("Journal", "@red@32nd Bennath@bla@||Following my genius plan to make all the children invisible, the city is now in total chaos as the kids test their freedom by putting adults into a panic.|Honestly, some of the tricks the kids play are better than anything I could invent.");
+    case 4 : ~book("Journal", "@red@20th Raktuber@bla@||Sadly things have calmed down in the city, and they've started to realise that we're the cause of all the tragedy. Luckily, the people don't have enough power to get past our defences, and even if they did, they would wish they hadn't thought of such an attack.");
+    case 5 : ~book("Journal", "@red@28th Raktuber@bla@||We have been told to 'beware for your days are numbered' by the people of Ardougne. It seems the city has asked for some external help, which will be upon us some time soon. I'm sure we will eliminate such a threat though.");
+}

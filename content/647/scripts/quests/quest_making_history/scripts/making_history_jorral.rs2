@@ -9,6 +9,9 @@
 // three are heard); the "What do I need to do now?" answer (taken as the same three helpers).
 // Stages after the first are the later parts' (Erin, Droalak, Dron, the letters).
 [opnpc1,makinghistory_jorral]
+if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog = ^making_history_trader_journal & inv_total(inv, makinghistory_journal) > 0) {
+    @making_history_jorral_journal;
+}
 switch_int (%makinghistory_prog) {
     case ^making_history_not_started : @making_history_jorral_start;
     case ^making_history_started : @making_history_jorral_hub;
@@ -99,3 +102,17 @@ if ($choice = 1) {
 } else {
     ~chatplayer("<p,neutral>Got to go, bye!");
 }
+
+// Returning to Jorral with Drozal's journal (the transcript's "Returning to Jorral").
+[label,making_history_jorral_journal]
+~chatplayer("<p,neutral>Hi there.");
+~chatnpc("<p,neutral>How's it going?");
+~chatplayer("<p,neutral>I found a journal!");
+~chatnpc("<p,neutral>Good work. Let's see what it says.");
+mes("Jorral reads through the journal.");
+~chatnpc("<p,neutral>The person who wrote the journal spent time living in the outpost, following the order of Zamorak.");
+~chatplayer("<p,neutral>I see.");
+~chatnpc("<p,neutral>He talks of all the nasty things they did to the people of Ardougne, which I don't care to mention! It looks like they were stopped by someone. But it doesn't say who.");
+~chatplayer("<p,neutral>Interesting.");
+inv_del(inv, makinghistory_journal, 1);
+%makinghistory_trader_prog = ^making_history_trader_done;

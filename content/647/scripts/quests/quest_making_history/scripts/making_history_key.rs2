@@ -1,0 +1,75 @@
+// The enchanted key, the chest it finds and the journal inside (Making History's trader branch).
+// Sources: 2011 wiki for the stage messages and the dig; the 2012-11 transcript for the dig and
+// chest lines. No source for 2011: the chest's tile (2442,3139 is the current wiki's), the
+// distance bands and message texts of the temperature (collapsed to the six synths), the hotter
+// and colder wording, and a full backpack when the chest or journal is added.
+
+// The key's Feel.
+[opheld1,makinghistory_key]
+switch_int (%makinghistory_trader_prog) {
+    case ^making_history_trader_chest : mes("You have already found the chest."); return;
+    case ^making_history_trader_journal : mes("You have already found the journal."); return;
+    case ^making_history_trader_done : mes("You've already delivered the journal."); return;
+    case default : @making_history_feel;
+}
+
+[label,making_history_feel]
+def_int $distance = distance(coord, 0_38_49_10_3);
+if ($distance > 1000) {
+    sound_synth(history_key_freezing, 1, 0);
+    mes("It's freezing.");
+} else if ($distance > 400) {
+    sound_synth(history_key_cold, 1, 0);
+    mes("It's cold.");
+} else if ($distance > 100) {
+    sound_synth(history_key_warm, 1, 0);
+    mes("It's warm.");
+} else if ($distance > 30) {
+    sound_synth(history_key_hot, 1, 0);
+    mes("It's very hot.");
+} else if ($distance > 4) {
+    sound_synth(history_key_burning, 1, 0);
+    mes("Ouch! It's burning hot.");
+} else {
+    sound_synth(history_key_steaming, 1, 0);
+    mes("The key is steaming.");
+}
+if (%makinghistory_key_last > 0) {
+    if ($distance < calc(%makinghistory_key_last - 1)) {
+        mes("The key feels a bit hotter.");
+    } else if ($distance > calc(%makinghistory_key_last - 1)) {
+        mes("The key feels a bit colder.");
+    }
+}
+%makinghistory_key_last = calc($distance + 1);
+
+// Digging near the chest with the spade (general_use/scripts/spade.rs2 sends it here).
+[label,making_history_dig]
+p_arrivedelay;
+p_stopaction;
+anim(human_dig, 0);
+mes("You dig a hole in the ground...");
+p_delay(1);
+inv_add(inv, makinghistory_chest, 1);
+%makinghistory_trader_prog = ^making_history_trader_chest;
+~mesbox("You use the spade and find a chest. Wonder what's inside?");
+
+// The key used on the chest, from either side.
+[opheldu,makinghistory_key]
+if (last_useitem = makinghistory_chest) {
+    @making_history_open_chest;
+}
+
+[opheldu,makinghistory_chest]
+if (last_useitem = makinghistory_key) {
+    @making_history_open_chest;
+}
+
+[label,making_history_open_chest]
+if (%makinghistory_trader_prog ! ^making_history_trader_chest) {
+    return;
+}
+inv_del(inv, makinghistory_chest, 1);
+inv_add(inv, makinghistory_journal, 1);
+%makinghistory_trader_prog = ^making_history_trader_journal;
+~mesbox("You look in the chest and find a journal, and then you throw away the chest.");
