@@ -84,20 +84,24 @@ if (%contact < ^contact_found_scroll) {
 }
 ~mesbox("You search the corpse and find a piece of parchment covered in blood.");
 
-// Traps. No source found: the success rolls, the damage (the wiki gives 140-180 life points for floor and
-// wall traps, scaled by 10 here), to be checked in the client.
+// Traps. Wiki, Contact! dungeon step (oldid 526384): the floor trap is avoided with Agility by 'Search floor',
+// the wall trap with Thieving by 'Search Odd markings'; set off, either hits for 140-180 life points.
+// No source found: the success rolls (the 100-200 of the 289 trap rolls) and the messages.
+[proc,contact_trap_hit]
+~damage_self(add(140, random(41)));
+
 [oploc1,contact_spiketrap_floor]
-if (stat_random(thieving, 100, 200) = true) {
+if (stat_random(agility, 100, 200) = true) {
     ~mesbox("You search the floor and avoid the spike trap.");
     return;
 }
+~contact_trap_hit;
 ~mesbox("You trigger a spike trap!");
-~damage_self(14);
 
 [oploc1,contact_speartrap]
 if (stat_random(thieving, 100, 200) = true) {
     ~mesbox("You notice odd markings and avoid the spear trap.");
     return;
 }
+~contact_trap_hit;
 ~mesbox("A spear shoots out of the wall!");
-~damage_self(16);
