@@ -123,6 +123,13 @@ if (p_finduid(uid) = true & ~inzone_coord_pair_table(trawler_wreck_zones, coord)
 // nothing: no source gives 2011's text for it.
 [if_button,emotes:emote_goblin_bow]
 if (%lost_tribe_quest >= 7) {
+    // The Lost Tribe: bowing to Mistag in the cave greets him (no source for the trigger).
+    if (~lost_tribe_bow_to_mistag = true) {
+        if_close;
+        anim(seq_2127, 0);
+        p_delay(3);
+        @lost_tribe_mistag_greets;
+    }
     @controls_emote(seq_2127);
 }
 
