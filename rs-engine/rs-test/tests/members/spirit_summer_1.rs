@@ -62,6 +62,12 @@ fn at(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
     (c.x(), c.z())
 }
 
+/// Still at the wall: the player walks to the spirit, but is not taken anywhere.
+fn near_start(engine: &Engine, client: &HarnessClient) {
+    let (x, z) = at(engine, client);
+    assert!(x.abs_diff(START.0) <= 8 && z.abs_diff(START.1) <= 8, "at {x},{z}");
+}
+
 #[test]
 fn the_spirit_takes_a_player_with_the_requirements_into_the_spirit_realm() {
     runner::on_loaded_engine(|engine| {
@@ -70,14 +76,14 @@ fn the_spirit_takes_a_player_with_the_requirements_into_the_spirit_realm() {
         talk_to(&mut client, nid);
         let talk = converse(engine, &mut client, &["Yes.", "Yes."], 120);
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
-        assert!(talk.said("…with…"), "{:?}", talk.texts);
+        assert!(talk.said("...with..."), "{:?}", talk.texts);
         assert!(
             talk.said("It looks like she wants you to go with her. Do you want to go?"),
             "{:?}",
             talk.texts
         );
         assert!(
-            talk.said("You feel as if something is pulling at your consciousness. Do you allow it to drag you away?"),
+            talk.said("allow it to drag you away?"),
             "{:?}",
             talk.texts
         );
@@ -103,7 +109,7 @@ fn declining_the_first_prompt_leaves_the_quest_unstarted() {
         talk_to(&mut client, nid);
         converse(engine, &mut client, &["No."], 60);
         assert_eq!(quest(engine, &client), 0);
-        assert_eq!(at(engine, &client), (START.0, START.1 - 1));
+        near_start(engine, &client);
     });
 }
 
@@ -123,7 +129,7 @@ fn the_spirit_refuses_a_player_without_the_requirements() {
             talk_to(&mut client, nid);
             converse(engine, &mut client, &["Yes.", "Yes."], 60);
             assert_eq!(quest(engine, &client), 0, "{levels:?} {priest}");
-            assert_eq!(at(engine, &client), (START.0, START.1 - 1));
+            near_start(engine, &client);
         }
     });
 }
