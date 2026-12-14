@@ -251,7 +251,7 @@ fn the_potion_is_made_from_a_star_flower_and_a_ground_claw() {
         give(engine, &client, 3, "pestle_and_mortar");
         use_on(engine, &mut client, (3, "pestle_and_mortar"), (2, "fairytale2_gorak_claws"));
         assert_eq!(held(engine, &client, "fairytale2_ground_gorak_claws"), 1);
-        use_on(engine, &mut client, (1, "fairytale2_starflowervial"), (2, "fairytale2_ground_gorak_claws"));
+        use_on(engine, &mut client, (0, "fairytale2_starflowervial"), (1, "fairytale2_ground_gorak_claws"));
         assert_eq!(held(engine, &client, "4dosemagicess"), 1);
         assert!(engine.script_errors.take().is_empty());
     });
