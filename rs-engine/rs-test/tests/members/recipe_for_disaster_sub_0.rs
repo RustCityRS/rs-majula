@@ -74,7 +74,7 @@ fn total(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
 }
 
 /// A player beside Lumbridge's cook, Cook's Assistant done, the quest at `stage`.
-fn by_the_cook(engine: &mut Engine, name: &str, stage: i32, cooking: u8) -> (HarnessClient, u16) {
+fn by_the_cook(engine: &mut Engine, name: &str, stage: i32, cooking: u16) -> (HarnessClient, u16) {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     engine.cycle();
