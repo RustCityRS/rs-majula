@@ -5,7 +5,7 @@
 switch_int(%fairy_farmers_quest) {
     case ^fairytale1_not_started : @fairytale1_martin_start;
     case ^fairytale1_started : @fairytale1_martin_progress;
-    case default : mes("Nothing interesting happens.");
+    case default : @fairytale2_martin;
 }
 
 [label,fairytale1_martin_start]

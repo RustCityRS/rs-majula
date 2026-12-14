@@ -1,0 +1,23 @@
+// The Fairy Queen's XP lamp (S: rs-majula-spec 647/quests/fairytale_part2.toml: an XP lamp worth 2,500 XP
+// in a skill of level 30 or more). The lamp obj (elid_genilamp) is our choice: the 647 cache has no
+// identifiable Fairy Tale II lamp. The interface is 2011's lamp, 134, as the other lamps use it.
+
+[opheld1,elid_genilamp]
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_fairy2;
+if_openmain(interface_134);
+
+[label,fairytale2_lamp_confirm](stat $stat)
+if (stat_base($stat) < 30) {
+    ~mesbox("@red@This skill is not high enough to gain experience from this lamp.");
+    return;
+}
+if_close;
+inv_del(inv, elid_genilamp, 1);
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_genie;
+stat_advance($stat, ^fairytale2_lamp_xp);
+sound_synth(found_gem, 1, 0);
+~mesbox("@dbl@Your wish has been granted!|You have been awarded 2,500 <enum(stat, string, stat_names, $stat)> experience!");

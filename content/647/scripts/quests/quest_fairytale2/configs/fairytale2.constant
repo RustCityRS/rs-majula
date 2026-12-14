@@ -1,0 +1,53 @@
+// Fairy Tale II - Cure a Queen, May 2011 (cache 786). Sources:
+//   T  = the wiki's transcript of the quest (oldid 8647872, 2013-08-14): the lines. No 2011 revision
+//        was fetched, so no line here is checked against 2011's wording.
+//   J  = the wiki's quest journal (oldid 30026150): the journal's steps.
+//   C  = cache 786: quest config (masterquestvarpbit=fairy2_queencure_quest,10,90), the varpbit
+//        fields of queencure_multi (varp 810) and fairy_godfather_check, npcs 4418, 4419, 4432-4455,
+//        locs fairykit_floor_house_door and the fairytale2_shelf multis, objs 9016-9025, the quest
+//        list row struct_554 (id 43).
+//   S  = rs-majula-spec 647/quests/fairytale_part2.toml: requirements and rewards.
+// The quest's files: fairytale2.rs2 (the stages, Martin, the house, the finish), fairytale2_zanaris.rs2
+// (the Godfather, the co-ordinator, Fixit, the orks), fairytale2_hideout.rs2 (Nuff, Very Wise, the
+// Queen, the Cosmic Being), fairytale2_potion.rs2 (the Magic essence potion), fairytale2_journal.rs2.
+
+// Fairy Tale II's stages: varpbit fairy2_queencure_quest (bits 0-6 of queencure_multi).
+// C: the quest config starts the quest at 10 and completes it at 90.
+^fairytale2_not_started = 0
+^fairytale2_started = 10
+// No source found: our own stage values between 10 and 90, from what the cache's multis switch on
+// (fairytale2_shelf_multi shows its broken shelf from 20, fairy_nuff_multi2 shows Nuff from 40 to 100).
+// The house door opened: Nuff's house trashed.
+^fairytale2_trashed = 20
+// The Godfather gave leave to use the fairy rings.
+^fairytale2_permission = 30
+// Nuff and Very Wise spoke, the secateurs to be taken back.
+^fairytale2_secateurs_asked = 50
+// The secateurs handed over, the potion explained.
+^fairytale2_potion_explained = 60
+// The Magic essence potion made.
+^fairytale2_potion_made = 70
+// Nuff told to give the potion to the Queen: the Queen's conversation.
+^fairytale2_queen_waking = 80
+^fairytale2_complete = 90
+
+// S: 2 quest points.
+^fairytale2_questpoints = 2
+
+// S: the reward is 3,500 Herblore, 2,500 Thieving and 2,500 experience in a stat of level 30 or more (the
+// lamp); stat_advance takes tenths of an experience point.
+^fairytale2_reward_herblore = 35000
+^fairytale2_reward_thieving = 25000
+^fairytale2_lamp_xp = 25000
+// S: the requirements.
+^fairytale2_req_farming = 49
+^fairytale2_req_herblore = 57
+^fairytale2_req_thieving = 40
+
+// C: fairy_godfather_check (varpbit 1808): 1 godfather, 2 godfather2 (Pick-pocket), 3 queen2.
+^fairy_godfather_check_godfather = 1
+^fairy_godfather_check_godfather2 = 2
+^fairy_godfather_check_queen = 3
+
+// How long Martin makes the player wait after Fairy Tale I (T: "after around 5 minutes"): game ticks.
+^fairytale2_martin_wait = 500

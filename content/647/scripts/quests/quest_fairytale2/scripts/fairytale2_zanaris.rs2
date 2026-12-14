@@ -1,0 +1,109 @@
+// Fairy Tale II in Zanaris: the Fairy Godfather, the co-ordinator, Fairy Fixit. Sources: T = the wiki's
+// transcript (oldid 8647872), see configs/fairytale2.constant. Part 1's [opnpc1,fairy_godfather_multi]
+// sends the finished Fairy Tale I here.
+
+[label,fairytale2_godfather]
+if (%fairy2_queencure_quest = ^fairytale2_trashed) {
+    // T: the options are "Where is the Fairy Queen?", "Where have all the fairies gone?" and
+    // "Show the Godfather the Certificate!". No source for the replies to the last two.
+    def_int $choice = ~p_choice3("Where is the Fairy Queen?", 1, "Where have all the fairies gone?", 2, "Show the Godfather the Certificate!", 3);
+    if ($choice = 1) {
+        @fairytale2_godfather_queen;
+    }
+    return;
+}
+if (%fairy2_queencure_quest >= ^fairytale2_permission & %fairy2_queencure_quest < ^fairytale2_complete) {
+    // T: "(If talking to the Fairy Godfather without having found the Fairy Queen)".
+    ~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,angry>Player, you are-a back! Have-a you found da Queen Bee?");
+    ~chatplayer("<p,sad>Err, no, not yet.");
+    ~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,angry>Den whatta are you doing-a back here? Go and-a search for her!");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[label,fairytale2_godfather_queen]
+~chatplayer("<p,angry>Godfather! Where is the Fairy Queen?");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,quiz>Whata are you-a talking about?");
+~chatplayer("<p,angry>I've just been to Fairy Nuff's house and when I got there I found it ransacked! Everything has been broken and the Fairy Queen and Fairy Nuff are missing!");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,shock>Essere nel panico! You-a say datta da Queen Bee, she izza meesing? Theez izza terreeble! Who could-a have done such a theeng? We musta find her! I weel organise a search-a party right-a-way!");
+~chatplayer("<p,neutral>Calm down! Let's think this through carefully.");
+@fairytale2_godfather_ideas;
+
+[label,fairytale2_godfather_ideas]
+def_int $choice = ~p_choice2("Do you have any idea who could have done this?", 1, "Where could she have been taken to?", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,quiz>Do you have any idea who could have done this?");
+    ~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,shock>Errm...no! None atta all! Da Queen Bee, she izza well liked by-a everyone.");
+    ~chatplayer("<p,sad>That's not very helpful.");
+    @fairytale2_godfather_ideas;
+}
+~chatplayer("<p,quiz>Where could she have been taken to?");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Ze keednapper must-a have taken her through-a da fairyreengs. Dey weel-a be long gone by now.");
+~chatplayer("<p,angry>We must go after them!");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Yes! We must-a, but most-a of da folk are away from Zanaris atta the momento.");
+~chatplayer("<p,neutral>Well tell me what to do and I'll go myself.");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Ye-es, dat izza good idea. Hokay, you may use-a da fairyreengs. Talk-a to da co-ordinator, she will-a explain-a to you how to use-a da reengs, but you must-a promees me dat you weel come-a back-a here, eef you find-a her.");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Whoever keednapped her must-a be very powerful. You find-a da Queen Bee and den-a yous come right back here and we will-a rescue her together. Hokay?");
+def_int $choice2 = ~p_choice2("Yes, okay.", 1, "No, I'll rescue her myself.", 2);
+if ($choice2 = 2) {
+    // T gives no reply to this option.
+    return;
+}
+~chatplayer("<p,neutral>Yes, okay.");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,happy>Good. Now-a yous talk-a to da co-ordinator. She will-a tell you how-a da fairyreengs work.");
+// C: fairyring_permission is the varpbit of the Godfather's leave (bits 10-11 of queencure_multi).
+%fairyring_permission = 1;
+~fairytale2_set_progress(^fairytale2_permission);
+
+// T: "When pickpocketing the Fairy Godfather". Fairy Very Wise warns of "keen eyes" (T).
+// No source found for the chance of success or for what failing does (the spec's walkthrough says the
+// player is thrown out of Zanaris): the chance is one in the player's Thieving level out of 99, the
+// failure only says so.
+[opnpc3,fairy_godfather_multi]
+if (%fairy2_queencure_quest ! ^fairytale2_secateurs_asked) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (inv_total(inv, fairy_queen_secateurs2) > 0) {
+    return;
+}
+mes("You attempt to pick the Fairy Godfather's pocket...");
+p_delay(2);
+if (random(99) < stat(thieving)) {
+    inv_add(inv, fairy_queen_secateurs2, 1);
+    mes("You pick-pocket the Fairy Godfather and get the Queen's enchanted secateurs!");
+    return;
+}
+mes("You fail to pick the Fairy Godfather's pocket.");
+
+// T: the co-ordinator.
+[opnpc1,fairy_coordinator]
+if (%fairy2_queencure_quest < ^fairytale2_trashed) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (inv_total(inv, fairytale2_nuffs_certificate) > 0) {
+    def_int $choice = ~p_choice2("Fairy Nuff's certificate.", 1, "The fairy rings.", 2);
+    if ($choice = 1) {
+        mes("You show the certificate to the coordinator.");
+        ~chatplayer("<p,quiz>Do you know what these strange marks mean?");
+        ~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>They look familiar, but I can't think where I've seen marks like that. Try asking around, maybe somebody else will recognise them.");
+        return;
+    }
+}
+~chatplayer("<p,neutral>Hi, the Godfather said I should ask you to explain how the fairy rings work.");
+~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,angry>Goodness! As if I don't have enough to do already without giving every adventurer that comes along a history lesson! Let's get this over with quickly. Zanaris is an extremely old place, it was here long before we fairyfolk came to");
+~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>live here. In fact it is rumoured to be the nexus of all planes. When we arrived here we found many of the magical properties of this place to be dormant. One of these was the ability to jump between planes using a");
+~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>powerful portal that had been sealed by centuries. The Fairy Queen harnessed that magic and created the fairy rings, these are not as powerful as the original portal would have been, but are very effective nonetheless.");
+~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>There are 3 fairy rings in Zanaris, the one in the market and the one near the evil chicken's shrine will only take users to one specific place. However the third fairy ring, near the fountains, is a major portal. Anybody who");
+~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>activates that fairy ring will find themselves able to dial in a 3 digit code. These codes will all take the user to different locations. Some of the codes no longer work and other codes go to extremely dangerous places, so be");
+~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>careful. Fortunately the fairy rings are imbued with a powerful protective magic and as long as you stand in the middle of them nothing will be able to attack you. Remember, because you are a human, you will need to be");
+~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>holding your dramen staff to activate the rings. Now I must get back to work, there is so much to do and so few fairies left to do it.");
+
+// T: Fairy Fixit.
+[opnpc1,fairy2_repair]
+~chatplayer("<p,quiz>Why are you carrying that toolbox?");
+~chatnpc_specific("Fairy Fixit", fairy2_repair, "<p,angry>It's the fizgog! It's picking up cable again!");
+~chatplayer("<p,confused>Uh, right. So is it safe to use the fairy rings then?");
+~chatnpc_specific("Fairy Fixit", fairy2_repair, "<p,neutral>Sure, as long as you have been given permission to use them. You should just be aware that using the fairy rings sometimes has strange results - the locations that you have been to may affect the locations you are");
+~chatnpc_specific("Fairy Fixit", fairy2_repair, "<p,neutral>trying to reach. I could fix it by replacing the fizgog and the whosprangit; I've put in a request for some new parts, but they're pretty hard to get hold of it seems.");
