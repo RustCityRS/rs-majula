@@ -1,0 +1,341 @@
+// Observatory Quest (289's quests/quest_itgronigen). Ladders and stairs are in ladders+stairs/configs/loc_tele_2011.dbrow.
+// Spec: rs-majula-spec 647/quests/observatory_quest.toml
+
+// The three dungeon chests (spider, antipoison, nothing). 647's closed chests open with op1, the open ones search with op1 and close with op2.
+[oploc1,qip_obs_dungeon_chest_closed]
+mes("You open the chest.");
+~open_chest(qip_obs_dungeon_chest_open);
+
+[oploc1,qip_obs_dungeon_chest_closed2]
+mes("You open the chest.");
+~open_chest(qip_obs_dungeon_chest_open2);
+
+[oploc1,qip_obs_dungeon_chest_closed3]
+mes("You open the chest.");
+~open_chest(qip_obs_dungeon_chest_open3);
+
+[oploc1,qip_obs_keep_chest_closed]
+mes("You open the chest.");
+~open_chest(qip_obs_keep_chest_open);
+
+[oploc2,qip_obs_dungeon_chest_open]
+mes("You close the chest.");
+~close_chest(qip_obs_dungeon_chest_closed);
+
+[oploc2,qip_obs_dungeon_chest_open2]
+mes("You close the chest.");
+~close_chest(qip_obs_dungeon_chest_closed2);
+
+[oploc2,qip_obs_dungeon_chest_open3]
+mes("You close the chest.");
+~close_chest(qip_obs_dungeon_chest_closed3);
+
+[oploc2,qip_obs_keep_chest_open]
+mes("You close the chest.");
+~close_chest(qip_obs_keep_chest_closed);
+
+[oploc1,qip_obs_dungeon_chest_open]
+mes("You search the chest.");
+mes("The chest contains a poisonous spider.");
+npc_add(map_findsquare(coord, 0, 1, ^map_findsquare_lineofwalk), dungeonspider, 500);
+npc_setmode(opplayer2);
+~npc_retaliate(0);
+queue(poison_player, 0, 15);
+loc_change(qip_obs_dungeon_chest_closed, 300);
+
+[oploc1,qip_obs_dungeon_chest_open2]
+mes("You search the chest.");
+mes("The chest contains some antipoison.");
+loc_change(qip_obs_dungeon_chest_closed2, 300);
+if(inv_freespace(inv) = 0) {
+    mes("But you don't have space to carry it.");
+    return;
+}
+inv_add(inv, 1doseantipoison, 1);
+
+[oploc1,qip_obs_dungeon_chest_open3]
+mes("You search the chest.");
+mes("The chest contains nothing.");
+
+// The seven keep chests: one holds the kitchen key, found once per player. Every chest a player has not yet searched
+// has an equal chance, so the last unsearched chest always holds it (the 647 cache has only 2 chestchoice bits for 7 chests).
+[oploc1,qip_obs_keep_chest_open]
+mes("You search the chest.");
+def_int $slot = ~observatory_keep_chest_slot(loc_coord);
+def_int $seen = ~observatory_chest_seen($slot);
+~observatory_set_chest_seen($slot);
+if(~obj_gettotal(keep_key) > 0 | %observatory_gatelock = 1) {
+    ~observatory_keep_chest_other;
+    return;
+}
+def_int $unsearched = sub(7, ~observatory_chests_seen_count);
+if($seen = 0 & random($unsearched) = 0) {
+    if(inv_freespace(inv) = 0) {
+        mes("There's a key in there, but you don't have space to carry it.");
+        return;
+    }
+    inv_add(inv, keep_key, 1);
+    ~objbox(keep_key, "You find a kitchen key.", 250, 0, 0);
+    loc_change(qip_obs_keep_chest_closed, 300);
+    return;
+}
+~observatory_keep_chest_other;
+loc_change(qip_obs_keep_chest_closed, 300);
+
+[proc,observatory_keep_chest_other]
+switch_int(random(3)) {
+    case 0 :
+        mes("The chest contains a poisonous spider.");
+        npc_add(map_findsquare(coord, 0, 1, ^map_findsquare_lineofwalk), dungeonspider, 500);
+        npc_setmode(opplayer2);
+        ~npc_retaliate(0);
+        queue(poison_player, 0, 15);
+    case 1 :
+        mes("The chest contains some antipoison.");
+        if(inv_freespace(inv) = 0) {
+            mes("But you don't have space to carry it.");
+            return;
+        }
+        inv_add(inv, 1doseantipoison, 1);
+    case default : mes("The chest contains nothing.");
+}
+
+[proc,observatory_keep_chest_slot](coord $c)(int)
+switch_coord($c) {
+    case 0_36_146_6_30 : return(0);
+    case 0_36_146_8_56 : return(1);
+    case 0_36_146_22_16 : return(2);
+    case 0_36_146_29_61 : return(3);
+    case 0_36_146_31_30 : return(4);
+    case 0_36_146_44_39 : return(5);
+    case default : return(6);
+}
+
+[proc,observatory_chest_seen](int $slot)(int)
+switch_int($slot) {
+    case 0 : return(%observatory_chest1_seen);
+    case 1 : return(%observatory_chest2_seen);
+    case 2 : return(%observatory_chest3_seen);
+    case 3 : return(%observatory_chest4_seen);
+    case 4 : return(%observatory_chest5_seen);
+    case 5 : return(%observatory_chest6_seen);
+    case default : return(%observatory_chest7_seen);
+}
+
+[proc,observatory_set_chest_seen](int $slot)
+switch_int($slot) {
+    case 0 : %observatory_chest1_seen = 1;
+    case 1 : %observatory_chest2_seen = 1;
+    case 2 : %observatory_chest3_seen = 1;
+    case 3 : %observatory_chest4_seen = 1;
+    case 4 : %observatory_chest5_seen = 1;
+    case 5 : %observatory_chest6_seen = 1;
+    case default : %observatory_chest7_seen = 1;
+}
+
+[proc,observatory_chests_seen_count]()(int)
+return(calc(%observatory_chest1_seen + %observatory_chest2_seen + %observatory_chest3_seen + %observatory_chest4_seen + %observatory_chest5_seen + %observatory_chest6_seen + %observatory_chest7_seen));
+
+[oplocu,keepgate_closed]
+if(last_useitem = keep_key) {
+    @open_keep_gate;
+}
+[oplocu,keepgate_closed_left]
+if(last_useitem = keep_key) {
+    @open_keep_gate;
+}
+[oploc1,keepgate_closed] @observatory_gate_op;
+[oploc1,keepgate_closed_left] @observatory_gate_op;
+
+[label,observatory_gate_op]
+if(%observatory_gatelock = 0 & coordz(coord) > coordz(loc_coord)) {
+    mes("The gate is locked.");
+    return;
+}
+@open_keep_gate;
+
+[label,open_keep_gate]
+// 289: some guides mention you have to kill the goblin and some don't, RSC just has it aggro you.
+if(npc_find(coord, goblin_guard, 8, 0) = true) {
+    ~npc_retaliate(0);
+}
+if(coordz(coord) > coordz(loc_coord)) {
+    p_teleport(movecoord(coord, 0, 0, -1));
+} else {
+    p_teleport(movecoord(coord, 0, 0, 1));
+}
+def_coord $initial_coord = loc_coord;
+loc_findallzone(coord);
+while(loc_findnext = true) {
+    if(loc_type = keepgate_closed | loc_type = keepgate_closed_left) {
+        loc_del(3);
+    }
+}
+sound_synth(iron_door_open, 1, 0);
+if(%observatory_gatelock = 0) {
+    %observatory_gatelock = 1;
+    mes("The gate unlocks.");
+    mes("The key is useless now. You discard it.");
+    inv_del(inv, keep_key, 1);
+}
+if(coordz(coord) <= coordz($initial_coord)) {
+    ~chatplayer("<p,neutral>I'd better be quick,|there may be more guards about.");
+}
+
+// The goblins' stove holds the lens mould.
+[oploc1,qip_obs_dungeon_stove]
+if(~obj_gettotal(lens_mould) > 0) {
+    mes("Just a plain stove. Nothing there.");
+    return;
+}
+mes("The goblins appear to have been using the lens mould to cook their stew!");
+if(inv_freespace(inv) = 0) {
+    mes("You don't have space to carry it.");
+    return;
+}
+mes("You shake out its contents and take it with you.");
+inv_add(inv, lens_mould, 1);
+%observatory_mould_pres = 1;
+mes("Euuuw, that smells awful!");
+
+[oploc1,qip_obs_dungeon_stove_empty]
+mes("Just a plain stove. Nothing there.");
+
+[opheldu,lens_mould]
+if (last_useitem = molten_glass) @craft_telescope_disc;
+
+[label,craft_telescope_disc]
+if(inv_total(inv, lens) > 0) {
+    mes("You already have a lens made.");
+    return;
+}
+mes("You pour the molten glass into the mould.");
+mes("You clasp it together.");
+inv_del(inv, molten_glass, 1);
+inv_add(inv, lens, 1);
+~objbox(lens, "It has produced a small, convex glass disc.", 250, 0, 0);
+
+// The dome telescope.
+[oploc1,observatory_telescope]
+if(%itgronigen < ^itgronigen_sent_telescope) {
+    mes("It seems the telescope is not operational at the moment.");
+    return;
+}
+mes("You look through the telescope.");
+if_openmain(qip_obs_telescope);
+if(%itgronigen = ^itgronigen_sent_telescope) {
+    %observatory_scopelooked = 1;
+    %observatory_starsign = random(12);
+}
+
+// The dome professor (cache 6120: stages 6 to 8).
+[opnpc1,observatory_professor_multi2]
+if(%itgronigen >= ^itgronigen_complete) {
+    ~chatnpc("<p,happy>Hello friend.|The stars hold many secrets.");
+    ~chatnpc("<p,happy>The moon rises in Scorpio...");
+    return;
+}
+~chatnpc("<p,quiz>What would you like to talk about?");
+if(~p_choice2("Talk about the Observatory Quest.", 1, "Talk about Treasure Trails.", 2) = 2) {
+    @professor_trails;
+}
+~chatnpc("<p,happy>Hello, friend.");
+if(%observatory_scopelooked = 0) {
+    ~chatplayer("<p,happy>Hi, this really is impressive.");
+    ~chatnpc("<p,happy>Certainly is. Please, take a look through the telescope and tell me what you see.");
+    return;
+}
+~chatplayer("<p,happy>I've had a look through the telescope.");
+~chatnpc("<p,quiz>What did you see? If you're not sure, you can find out by looking at the star charts on the walls downstairs.");
+~chatplayer("<p,quiz>It was...");
+@observatory_pick_sign(0);
+
+// Signs by observatory_starsign value (server-chosen order, see the PR's For-Tyler list).
+[label,observatory_pick_sign](int $page)
+def_int $guess;
+switch_int($page) {
+    case 0 : $guess = ~p_choice4("Aquarius", 3, "Capricorn", 0, "Scorpio", 4, "~ next ~", 100);
+    case 1 : $guess = ~p_choice5("~ previous ~", 101, "Libra", 2, "Virgo", 1, "Leo", 5, "~ next ~", 100);
+    case 2 : $guess = ~p_choice5("~ previous ~", 101, "Cancer", 11, "Gemini", 8, "Taurus", 10, "~ next ~", 100);
+    case default : $guess = ~p_choice3("~ previous ~", 101, "Aries", 6, "Pisces", 9);
+}
+if($guess = 100) {
+    @observatory_pick_sign(calc($page + 1));
+}
+if($guess = 101) {
+    @observatory_pick_sign(calc($page - 1));
+}
+~chatplayer("<p,happy><~observatory_sign_name($guess)>!");
+if($guess ! %observatory_starsign) {
+    ~chatnpc("<p,neutral>I'm afraid not. Have another look. Remember, you can check the star charts on the walls for reference.");
+    return;
+}
+~chatnpc("<p,happy>That's exactly it!");
+~chatplayer("<p,happy>Yes! Woo hoo!");
+@constellation_reward($guess);
+
+[proc,observatory_sign_name](int $sign)(string)
+switch_int($sign) {
+    case ^sign_capricorn : return("Capricorn");
+    case ^sign_virgo : return("Virgo");
+    case ^sign_libra : return("Libra");
+    case ^sign_aquarius : return("Aquarius");
+    case ^sign_scorpio : return("Scorpio");
+    case ^sign_leo : return("Leo");
+    case ^sign_aries : return("Aries");
+    case ^sign_sagittarius : return("Sagittarius");
+    case ^sign_gemini : return("Gemini");
+    case ^sign_pisces : return("Pisces");
+    case ^sign_taurus : return("Taurus");
+    case default : return("Cancer");
+}
+
+[label,constellation_reward](int $sign)
+switch_int($sign) {
+    case ^sign_capricorn :
+        ~chatnpc("<p,happy>That's Capricorn, the goat. Capricorn will surely reward your insight with an increase to your Strength.");
+        stat_advance(strength, 8750);
+    case ^sign_virgo :
+        ~chatnpc("<p,happy>That's Virgo, the virtuous. Virgo will surely provide you with an increase to Defense.");
+        stat_advance(defence, 8750);
+    case ^sign_libra :
+        ~chatnpc("<p,happy>That's Libra, the scales. Hmmm, balance, law, order - I shall award you with law runes!");
+        inv_add(inv, lawrune, 3);
+    case ^sign_aquarius :
+        ~chatnpc("<p,happy>That's Aquarius, the water-bearer. It seems suitable, then, to award you with water runes!");
+        inv_add(inv, waterrune, 30);
+    case ^sign_scorpio :
+        ~chatnpc("<p,happy>That's Scorpio, the scorpion. I think weapon poison would make a suitable reward.");
+        inv_add(inv, weapon_poison, 1);
+    case ^sign_leo :
+        ~chatnpc("<p,happy>That's Leo, the lion. I think the majestic power of the lion will improve your Constitution.");
+        stat_advance(hitpoints, 8750);
+    case ^sign_aries :
+        ~chatnpc("<p,happy>That's Aries, the ram. A fierce fighter. I'm sure he'll look down on you and improve your Attack for such insight.");
+        stat_advance(attack, 8750);
+    case ^sign_sagittarius :
+        ~chatnpc("<p,happy>That's Sagittarius, the centaur. As you've spotted the archer, I shall reward you with a maple longbow.");
+        inv_add(inv, maple_longbow, 1);
+    case ^sign_gemini :
+        ~chatnpc("<p,happy>That's Gemini, the twins. With the double nature of Gemini, I can't offer you anything more suitable than a two-handed weapon.");
+        inv_add(inv, black_2h_sword, 1);
+    case ^sign_pisces :
+        ~chatnpc("<p,happy>That's Pisces, the fish. What's more suitable as a reward than some tuna?");
+        inv_add(inv, tuna, 3);
+    case ^sign_taurus :
+        ~chatnpc("<p,happy>That's Taurus, the bull. This Strength potion should be a suitable reward.");
+        inv_add(inv, 1dose2strength, 1);
+    case default :
+        ~chatnpc("<p,happy>That's Cancer, the crab. An armoured creature - I think I shall reward you with an amulet of protection.");
+        inv_add(inv, amulet_of_defence, 1);
+}
+stat_advance(crafting, 22500);
+inv_add(inv, uncut_sapphire, 1);
+%itgronigen = ^itgronigen_complete;
+~send_quest_progress(^questlist_itgronigen, %itgronigen, ^itgronigen_complete);
+queue(itgronigen_quest_complete, 0, 0);
+@professor_friend_of_gods;
+
+[queue,itgronigen_quest_complete]
+session_log(^log_adventure, "Quest complete: Observatory Quest");
+~send_quest_complete2(^questlist_itgronigen, uncut_sapphire, 250, ^itgronigen_questpoints, "You have completed the Observatory Quest!", "2 Quest Points|2250 Crafting XP|An uncut sapphire|A reward from the constellation");
