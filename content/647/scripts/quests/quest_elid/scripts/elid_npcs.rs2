@@ -139,17 +139,21 @@ if (%elidquest >= ^elid_deal_made & %elidquest < ^elid_has_statuette) {
 [label,elid_genie_unaware]
 ~chatplayer("<p,neutral>I'm not sure they know you're down here.");
 ~chatnpc("<p,angry>Silence cur! They fear and respect me and that's an end to it.");
+@elid_genie_deal;
 
 [label,elid_genie_deal]
 ~chatplayer("<p,quiz>Maybe I can make a deal for the statuette?");
 ~chatnpc("<p,quiz>Hmm a deal eh? I think we can come to a sort of arrangement. I'll give you the valuable statuette in return for, let me think...");
 ~chatnpc("<p,happy>How about I give you the statue in exchange for the sole of the major of Nardah?");
+@elid_genie_menu;
+
 [label,elid_genie_menu]
 @multi4("Isn't that a little harsh?", elid_genie_harsh, "How am I meant to remove someone's soul?", elid_genie_remove_loop, "Ok I agree to the deal.", elid_genie_agree, "No way am I agreeing to that.", elid_genie_no);
 
 [label,elid_genie_harsh]
 ~chatplayer("<p,quiz>Isn't that a little harsh?");
 ~chatnpc("<p,neutral>I wouldn't have said so. It seems a perfectly reasonable thing to request to me. I can think of many things a lot worse I could have asked for.");
+@elid_genie_menu;
 
 [label,elid_genie_remove_loop]
 ~chatplayer("<p,quiz>How am I meant to remove someone's soul?");
@@ -264,6 +268,7 @@ if (%elidquest >= ^elid_spoke_spirits) {
 [label,elid_spirits_little]
 ~chatplayer("<p,angry>Who are you calling little?");
 ~chatnpc_specific("Nirrie", elid_waterspirit, "<p,neutral>You are little in power compared to us.");
+@elid_spirits_just_tell;
 
 [label,elid_spirits_just_tell]
 ~chatplayer("<p,neutral>Just tell me what it takes to get Nardah some water.");
@@ -302,6 +307,8 @@ if (%elidquest < ^elid_spoke_spirits) {
 
 [label,elid_spirits_again]
 ~chatplayer("<p,quiz>What did the townspeople need to do again?");
+@elid_spirits_again_text;
+
 [label,elid_spirits_again_text]
 ~chatnpc_specific("Nirrie", elid_waterspirit, "<p,neutral>As long as they do not have their statuette of Elidinis to pray to, then we");
 ~chatnpc_specific("Tirrie", elid_waterspirit_sitting, "<p,neutral>must consider them turned away from her and the curse shalt stand.");
