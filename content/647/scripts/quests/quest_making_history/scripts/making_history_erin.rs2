@@ -11,13 +11,14 @@ if (%marketthief_silver = 1) {
     return;
 }
 ~chatnpc("<p,happy>Silver! Silver!|Best prices for buying and selling in all Kandarin!");
+def_int $option = 0;
 if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog = ^making_history_trader_none) {
-    def_int $option = ~p_choice3("Yes please.", 1, "No, thank you.", 2, "Are you Erin?", 3);
+    $option = ~p_choice3("Yes please.", 1, "No, thank you.", 2, "Are you Erin?", 3);
     if ($option = 3) {
         @making_history_erin_key;
     }
 } else {
-    def_int $option = ~p_choice2("Yes please.", 1, "No thank you.", 2);
+    $option = ~p_choice2("Yes please.", 1, "No thank you.", 2);
 }
 if ($option = 2) {
     ~chatplayer("<p,neutral>No thank you.");
