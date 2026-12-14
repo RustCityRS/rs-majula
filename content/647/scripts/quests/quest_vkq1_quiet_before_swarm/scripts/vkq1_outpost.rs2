@@ -17,13 +17,17 @@ if (%vkq1_quest = ^vkq1_started) {
     ~chatplayer("<p,neutral>I've been sent here by Sir Tiffy of the Temple Knights. There have been reports of a pest being sighted south of Falador and he wants me to investigate the truth of the sightings.");
     ~chatnpc("<p,angry>Then why are you here? Shouldn't you be investigating the sightings near Falador?");
     ~chatplayer("<p,neutral>Sir Tiffy has knights doing that already. He wants me to investigate if the pest may have come from here. I just want to interview the people on the island and see if anyone knows anything.");
-    ~chatnpc("<p,angry>No one under my command would let a pest escape. But, go ahead and waste your time investigating, if it keeps us on good terms with the Temple Knights. I don't have time to deal with you myself, though. Speak to my second in command, Captain Tyr. He's around here somewhere...big bloke with floppy hair.");
+    ~chatnpc("<p,angry>No one under my command would let a pest escape.");
+    ~chatnpc("<p,angry>But, go ahead and waste your time investigating, if it keeps us on good terms with the Temple Knights.");
+    ~chatnpc("<p,angry>I don't have time to deal with you myself, though. Speak to my second in command, Captain Tyr.");
+    ~chatnpc("<p,angry>He's around here somewhere...big bloke with floppy hair.");
     %vkq1_quest = ^vkq1_sent_to_tyr;
     ~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
     return;
 }
 ~chatplayer("<p,neutral>Commodore, I...");
-~chatnpc("<p,angry>Look, I don't like you investigating my people, but I respect Sir Tiffy and I'm not going to get on his bad side. Investigate your case, but don't bother me unless you've run it by Captain Tyr first.");
+~chatnpc("<p,angry>Look, I don't like you investigating my people, but I respect Sir Tiffy and I'm not going to get on his bad side.");
+~chatnpc("<p,angry>Investigate your case, but don't bother me unless you've run it by Captain Tyr first.");
 
 [opnpc1,vkq1_tyr_multi]
 if (%vkq1_quest = ^vkq1_started) {

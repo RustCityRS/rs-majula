@@ -32,9 +32,11 @@ if (stat_base(strength) < ^vkq1_req_strength | stat_base(attack) < ^vkq1_req_att
 }
 ~chatnpc("<p,happy>Spiffing! You are eager, aren't you? As a matter of fact, I do have a small assignment for you.");
 ~chatplayer("<p,quiz>What do I have to do?");
-~chatnpc("<p,neutral>Should be straightforward. We've had a few reports of a strange, pest-like creature being sighted south of Falador. It's probably nothing; the locals might just have an infestation of large cockroaches.");
+~chatnpc("<p,neutral>Should be straightforward. We've had a few reports of a strange, pest-like creature being sighted south of Falador.");
+~chatnpc("<p,neutral>It's probably nothing; the locals might just have an infestation of large cockroaches.");
 ~chatplayer("<p,quiz>So, I have to exterminate some cockroaches?");
-~chatnpc("<p,quiz>What, what? No, my <text_gender("lad", "lass")>. I already have some agents in the field following up the reports, but I'd like you to head over to the Void Knight Outpost and investigate the possibility of a pest escaping from the island.");
+~chatnpc("<p,quiz>What, what? No, my <text_gender("lad", "lass")>.");
+~chatnpc("<p,quiz>I already have some agents in the field following up the reports, but I'd like you to head over to the Void Knight Outpost and investigate the possibility of a pest escaping from the island.");
 def_int $accept = ~p_choice2("Not Right Now", 1, "Accept Quest", 2);
 if ($accept = 1) {
     ~chatplayer("<p,neutral>Hmm, I don't really have time to do that right now. Maybe some other time.");
@@ -50,4 +52,5 @@ if ($accept = 1) {
 [label,vkq1_tiffy_again]
 ~chatnpc("<p,quiz>Find out anything at the Void Knight Outpost?");
 ~chatplayer("<p,neutral>Err, not yet. I haven't exactly spoken to anyone.");
-~chatnpc("<p,quiz>What ho? Well, that's no good. Time is of the essence! Go to the outpost, a ship from Port Sarim will take you there. Speak to Commodore Matthias when you get there. It couldn't be simpler, whippersnapper!");
+~chatnpc("<p,quiz>What ho? Well, that's no good. Time is of the essence! Go to the outpost, a ship from Port Sarim will take you there.");
+~chatnpc("<p,quiz>Speak to Commodore Matthias when you get there. It couldn't be simpler, whippersnapper!");
