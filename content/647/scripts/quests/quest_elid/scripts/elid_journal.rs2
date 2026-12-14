@@ -1,0 +1,35 @@
+// Spirits of the Elid's journal. The stage wording is built from the wiki transcript (revid
+// 9602144); the stage numbers are content's own.
+[label,questlist_elid]
+def_string $x;
+if (%elidquest = ^elid_not_started) {
+    $x = append($x, "@dbl@I can start this quest by talking to @dre@Awusah the Mayor@dbl@ in @dre@Nardah@dbl@, in the desert.");
+    ~quest_journal("Spirits of the Elid", $x);
+    return;
+}
+$x = append($x, "@str@I spoke to Awusah the Mayor of Nardah. The town is cursed|");
+$x = append($x, "@str@and its water dries up.|");
+if (%elidquest < ^elid_spoke_spirits) {
+    $x = append($x, "@dbl@I should look around the town for the cause of the curse.");
+    ~quest_journal("Spirits of the Elid", $x);
+    return;
+}
+$x = append($x, "@str@The water spirits at the source of the river are angry.|");
+if (%elidquest < ^elid_deal_made) {
+    $x = append($x, "@dbl@I should tell the @dre@mayor@dbl@ and find the statuette in the @dre@crevice@dbl@ to the west.");
+    ~quest_journal("Spirits of the Elid", $x);
+    return;
+}
+if (%elidquest < ^elid_has_statuette) {
+    $x = append($x, "@dbl@The @dre@genie@dbl@ wants a @dre@sole@dbl@ in exchange for the statuette.");
+    ~quest_journal("Spirits of the Elid", $x);
+    return;
+}
+if (%elidquest < ^elid_complete) {
+    $x = append($x, "@dbl@I have the statuette. I should place it in the @dre@temple@dbl@ in Nardah.");
+    ~quest_journal("Spirits of the Elid", $x);
+    return;
+}
+$x = append($x, "@str@I returned the statuette to the temple.|");
+$x = append($x, "|@red@QUEST COMPLETE!");
+~quest_journal("Spirits of the Elid", $x);

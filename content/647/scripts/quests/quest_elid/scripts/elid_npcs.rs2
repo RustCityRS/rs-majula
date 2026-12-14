@@ -1,0 +1,119 @@
+// Ghaslor.
+[opnpc1,elid_ghaslor]
+if (%elidquest >= ^elid_spoke_spirits) {
+    ~chatnpc("<p,quiz>Any progress with the curse?");
+    ~chatplayer("<p,neutral>I'm working on it.");
+    return;
+}
+~chatnpc("<p,neutral>Hello there.");
+@multi2("I'm trying to find out the cause of this town's curse.", elid_ghaslor_curse, "How are things?", elid_ghaslor_things);
+
+[label,elid_ghaslor_curse]
+~chatplayer("<p,neutral>I'm trying to find out the cause of this town's curse.");
+~chatnpc("<p,neutral>Ah, the priest told me of the river spirits. Take this ballad, it may help you.");
+if (%elidquest = ^elid_started) {
+    %elidquest = ^elid_ballad_given;
+}
+if (inv_total(inv, elid_ballad) = 0) {
+    inv_add(inv, elid_ballad, 1);
+}
+@multi2("River spirits, what are they?", elid_ghaslor_spirits, "Thanks for your help.", elid_ghaslor_thanks);
+
+[label,elid_ghaslor_spirits]
+~chatplayer("<p,quiz>River spirits, what are they?");
+~chatnpc("<p,neutral>Read the ballad, it tells of them.");
+
+[label,elid_ghaslor_thanks]
+~chatplayer("<p,happy>Thanks for your help.");
+
+[label,elid_ghaslor_things]
+~chatplayer("<p,quiz>How are things?");
+~chatnpc("<p,sad>Not good, with the water gone.");
+
+// Villagers.
+[opnpc1,elid_villager1] @elid_villager;
+[opnpc1,elid_villager3] @elid_villager;
+[opnpc1,elid_villager6] @elid_villager;
+[label,elid_villager]
+if (%elidquest >= ^elid_spoke_spirits) {
+    ~chatplayer("<p,neutral>I heard the people of Nardah threw their statue of Elidinis away.");
+    ~chatnpc("<p,sad>Yes, the priest of Saradomin told us to.");
+    return;
+}
+~chatnpc("<p,neutral>Hello.");
+
+// Shiratti.
+[opnpc1,elid_shiratti]
+~chatnpc("<p,neutral>Hello there.");
+if (%elidquest = ^elid_has_statuette) {
+    ~chatplayer("<p,happy>I have got the statuette.");
+    ~chatnpc("<p,happy>Place it on the plinth in the temple.");
+    return;
+}
+if (%elidquest >= ^elid_spoke_spirits & %elidquest < ^elid_has_statuette) {
+    ~chatplayer("<p,neutral>I've been told that a statuette was removed from this temple.");
+    ~chatnpc("<p,sad>Yes, the villagers threw it away.");
+}
+
+// Rokuh.
+[opnpc1,elid_choc_ice_seller]
+~chatnpc("<p,happy>Would you like a choc ice?");
+@multi2("Yes please.", elid_rokuh_buy, "No thanks.", elid_rokuh_no);
+[label,elid_rokuh_buy]
+~chatplayer("<p,happy>Yes please.");
+~openshop_activenpc;
+[label,elid_rokuh_no]
+~chatplayer("<p,neutral>No thanks.");
+
+// Genie.
+[opnpc1,elid_genie]
+~chatnpc("<p,neutral>Who disturbs my slumber?");
+if (%elidquest = ^elid_has_statuette | %elidquest = ^elid_complete) {
+    return;
+}
+if (%elidquest = ^elid_deal_made) {
+    if (inv_total(inv, elid_sole) > 0) {
+        ~chatplayer("<p,happy>Yes I have it here.");
+        inv_del(inv, elid_sole, 1);
+        inv_add(inv, elid_statuette, 1);
+        %elidquest = ^elid_has_statuette;
+        ~chatnpc("<p,happy>Then the statuette is yours.");
+        return;
+    }
+    ~chatplayer("<p,neutral>I don't have it yet.");
+    return;
+}
+@multi4("I'm after a statue that was thrown down here.", elid_genie_statue, "You're a genie, grant me a wish.", elid_genie_wish, "Why are you sitting here in the dark?", elid_genie_dark, "I'm just looking around.", elid_genie_looking);
+
+[label,elid_genie_statue]
+~chatplayer("<p,quiz>I'm after a statue that was thrown down here.");
+~chatnpc("<p,neutral>I will trade it for the soul of the mayor of Nardah.");
+@multi4("Isn't that a little harsh?", elid_genie_harsh, "How am I meant to remove someone's soul?", elid_genie_remove, "Ok I agree to the deal.", elid_genie_agree, "No way am I agreeing to that.", elid_genie_no);
+[label,elid_genie_harsh]
+~chatplayer("<p,quiz>Isn't that a little harsh?");
+[label,elid_genie_remove]
+~chatplayer("<p,quiz>How am I meant to remove someone's soul?");
+~chatnpc("<p,neutral>With a knife, of course.");
+[label,elid_genie_agree]
+~chatplayer("<p,neutral>Ok I agree to the deal.");
+if (%elidquest < ^elid_deal_made) {
+    %elidquest = ^elid_deal_made;
+}
+[label,elid_genie_no]
+~chatplayer("<p,angry>No way am I agreeing to that.");
+[label,elid_genie_wish]
+~chatplayer("<p,neutral>You're a genie, grant me a wish.");
+~chatnpc("<p,neutral>I grant no wishes.");
+[label,elid_genie_dark]
+~chatplayer("<p,quiz>Why are you sitting here in the dark?");
+[label,elid_genie_looking]
+~chatplayer("<p,neutral>I'm just looking around.");
+
+// Knife on the shoes outside gives the sole.
+[opobju,elid_shoes]
+if (last_useitem = knife & %elidquest = ^elid_deal_made) {
+    inv_add(inv, elid_sole, 1);
+    mes("You cut a sole off the shoe.");
+    return;
+}
+~displaymessage(^dm_default);

@@ -1,0 +1,88 @@
+// Spirits of the Elid: rewards. The wiki (revid 9602144, 2013) lists 2 quest points, 8,000
+// Prayer, 1,000 Thieving and 1,000 Magic experience. Experience is x10 in stat_advance.
+[queue,elid_quest_complete]
+%elidquest = ^elid_complete;
+stat_advance(prayer, 80000);
+stat_advance(thieving, 10000);
+stat_advance(magic, 10000);
+session_log(^log_adventure, "Quest complete: Spirits of the Elid");
+~send_quest_complete2(^questlist_elid, elid_statuette, 260, ^elid_questpoints, "You have completed the<br>Spirits of the Elid Quest!", "2 Quest points|8,000 Prayer XP|1,000 Thieving XP|1,000 Magic XP|Access to Nardah's fountain and shrine");
+
+// The statuette back on its plinth.
+[oplocu,elid_statuette_base]
+if (last_useitem = elid_statuette & %elidquest = ^elid_has_statuette) {
+    inv_del(inv, elid_statuette, 1);
+    mes("You place the statuette on the plinth.");
+    queue(elid_quest_complete, 0);
+    return;
+}
+~displaymessage(^dm_default);
+
+// Praying at the restored statuette.
+[oploc1,elid_statuette_placed]
+anim(human_pray, 0);
+stat_heal(hitpoints, 0, 100);
+stat_heal(prayer, 0, 100);
+mes("You pray at the statuette and feel refreshed.");
+
+// The ballad.
+[opheld1,elid_ballad]
+if_openmain(elid_ballad);
+
+// Cupboards give the torn robes.
+[oploc1,elid_cupboard_closed]
+loc_change(elid_cupboard_open, 100);
+[oploc1,elid_cupboard_open]
+if (%elidquest >= ^elid_started & inv_total(inv, elid_robetop_torn) = 0 & inv_total(inv, elid_robetop) = 0 & %elidquest < ^elid_robes_made) {
+    mes("You search the cupboard and find some torn robes.");
+    inv_add(inv, elid_robetop_torn, 1);
+    inv_add(inv, elid_robebottoms_torn, 1);
+    return;
+}
+mes("You find nothing.");
+
+// Needle and thread on the torn robes make the robes.
+[opheldu,elid_robetop_torn]
+if (last_useitem = needle & inv_total(inv, thread) > 0) {
+    inv_del(inv, elid_robetop_torn, 1);
+    inv_del(inv, elid_robebottoms_torn, 1);
+    inv_add(inv, elid_robetop, 1);
+    inv_add(inv, elid_robebottoms, 1);
+    mes("You mend the torn robes.");
+    if (%elidquest < ^elid_robes_made) {
+        %elidquest = ^elid_robes_made;
+    }
+    return;
+}
+~displaymessage(^dm_default);
+
+// The robe door opens for the robed with the key.
+[oploc1,elid_underground_robe_door]
+if (inv_total(worn, elid_robetop) > 0 & inv_total(worn, elid_robebottoms) > 0) {
+    if (%elidquest < ^elid_robe_door_open) {
+        %elidquest = ^elid_robe_door_open;
+    }
+    mes("The door opens.");
+    return;
+}
+mes("The door is locked. Only the robed may pass.");
+
+// Rope into the crevice.
+[oploc1,elid_crevice_clickzone]
+if (inv_total(inv, rope) = 0) {
+    mes("You need a rope to climb down.");
+    return;
+}
+mes("You climb down the crevice.");
+p_telejump(0_52_145_43_32);
+
+// Golem doors: the golem guards its door.
+[oploc1,elid_golem_door_black]
+if (npc_find(coord, elid_golem_black, 5, 0) = true) {
+    return;
+}
+npc_add(coord, elid_golem_black, 500);
+~chatnpc_specific("Golem", elid_golem_black, "<p,angry>You may not pass!");
+
+[ai_queue4,elid_golem_black]
+mes("The Golem disappears, but will be back to defend his door.");
