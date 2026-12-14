@@ -1,0 +1,19 @@
+// Ghosts Ahoy's journal, as 647's quest list opens it (quest_list.rs2). The wording is our own,
+// written plainly from the wiki's step list (2011); no recording of the journal is found.
+[label,questlist_ghosts_ahoy]
+def_string $text;
+
+if(%ahoy_questvar = ^ahoy_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Velorina@dbl@ in @dre@Port Phasmatys@dbl@.||@dbl@To start I will need to have completed @dre@Priest in Peril@dbl@ and @dre@The Restless Ghost@dbl@, and have @dre@Agility 25@dbl@ and @dre@Cooking 20@dbl@.";
+} else if(%ahoy_questvar = ^ahoy_started) {
+    $text = "@str@I have spoken to Velorina.||@dbl@I should plead her cause with @dre@Necrovarus@dbl@.";
+} else if(%ahoy_questvar = ^ahoy_refused) {
+    $text = "@str@I have spoken to Velorina.|@str@Necrovarus will not let the ghosts pass on.||@dbl@I should tell @dre@Velorina@dbl@ what he said.";
+} else if(%ahoy_questvar = ^ahoy_crone_told) {
+    $text = "@str@I have spoken to Velorina.|@str@Necrovarus will not let the ghosts pass on.||@dbl@Velorina spoke of a former disciple of Necrovarus, living in a small wooden shack on the coast of Morytania. I should find her and bring her a @dre@cup of milky nettle tea@dbl@ in her own @dre@porcelain cup@dbl@.";
+} else if(%ahoy_questvar < ^ahoy_complete) {
+    $text = "@str@I have spoken to Velorina.|@str@Necrovarus will not let the ghosts pass on.|@str@I found the old crone and gave her her milky nettle tea.||@dbl@The old crone can enchant a @dre@ghostspeak amulet@dbl@ to command Necrovarus, but she needs the @dre@Robes of Necrovarus@dbl@, the @dre@Book of Haricanto@dbl@ and something to @dre@translate the book@dbl@.";
+} else {
+    $text = "@str@I helped Velorina and the ghosts of Port Phasmatys pass on.||@red@QUEST COMPLETE!";
+}
+~quest_journal("Ghosts Ahoy", $text);
