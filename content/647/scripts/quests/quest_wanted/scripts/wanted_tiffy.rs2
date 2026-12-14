@@ -13,7 +13,7 @@ if (%wanted_main = ^wanted_not_started) {
 if (%wanted_main = ^wanted_complete) {
     // No source found: what he says after the quest; the transcript has none.
     ~chatnpc("<p,neutral>What ho! Jolly good show on that Solus business, what?");
-    return;
+    @slug2_tiffy_menu;
 }
 def_int $option = ~p_choice2("Ask about the Wanted! quest", 1, "Goodbye.", 2);
 if ($option = 2) {

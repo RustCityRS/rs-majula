@@ -1,0 +1,127 @@
+// Commorb v2 (cache obj slug2_crystal_ball, iop1 Scan, iop2 Contact, iop4 Playback, iop5 Destroy).
+// Contact and Playback are the runescape.wiki transcripts "Transcript:The Slug Menace" (Contact
+// with commorb v2, Playback with commorb v2) and "Transcript:Commorb v2" (the dossiers). Both are
+// single-source and written after 2011. Unsourced: Scan (no part-1 source gives a general scan
+// reply, later parts add the Hobb and door scans), Destroy, and the stage that triggers the second
+// contact conversation (the transcript says "after talking to Col. O'Niall"; this is ^slug2_asked_people).
+[opheld2,slug2_crystal_ball]
+if (%slug2_main < ^slug2_started | %slug2_main >= ^slug2_complete) {
+    ~mesbox("Nobody answers the Commorb.");
+    return;
+}
+if (%slug2_main < ^slug2_asked_people) {
+    ~chatplayer("<p,happy>Hey, Savant!|Good to speak to you again!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Player, I am so glad you've been assigned this mission.");
+    ~chatplayer("<p,neutral>Me too. So, do you have anything you can tell me?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Only what is already available through your CommOrb I'm afraid. I'm currently collating a lot of other data pertaining to Witchaven.|I'll keep you updated if anything turns up.");
+    ~chatplayer("<p,neutral>Thanks Savant. I know I can count on you.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Savant out.");
+    return;
+}
+~chatplayer("<p,quiz>So, Savant, what do you think?");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Hmm, sounds like Witchaven has some problems at the moment.");
+~chatplayer("<p,quiz>Yes, it does look a little unloved. What do you think could be the problem?");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I really don't know at this point, Player.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>You really need to investigate that area further.");
+~chatplayer("<p,neutral>Well, that's what Colonel O'Niall suggested. Best get on with it then.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Good luck, Player.|Savant out.");
+
+[opheld4,slug2_crystal_ball]
+def_int $info = ~p_choice2("Current Assignment", 1, "Previous Assignments", 2);
+if ($info = 1) {
+    if (%slug2_main < ^slug2_started | %slug2_main >= ^slug2_complete) {
+        ~mesbox("You have no information recorded for playback.");
+        return;
+    }
+    def_int $log = ~p_choice2("Witchaven", 1, "Cancel", 2);
+    if ($log = 2) {
+        return;
+    }
+    def_int $entry = ~p_choice3("Dossier on Witchaven", 1, "Related Information", 2, "Cancel", 3);
+    if ($entry = 1) {
+        @slug2_dossier_witchaven;
+    } else if ($entry = 2) {
+        def_int $dossier = ~p_choice2("Col O'Niall", 1, "Cancel", 2);
+        if ($dossier = 1) {
+            @slug2_dossier_oniall;
+        }
+    }
+    return;
+}
+~mesbox("You have one previous assignment with recorded information.");
+def_int $past = ~p_choice2("Solus Dellagar", 1, "Cancel", 2);
+if ($past = 2) {
+    return;
+}
+// The transcript sends Solus Dellagar to Wanted!'s CommOrb Files (the observation records, not
+// replayed here: they sit inline in wanted_commorb.rs2); these are the Commorb v2 dossiers.
+def_int $doc = ~p_choice3("Dossier on Solus Dellagar", 1, "Lord Daquarius", 2, "Zamorakian Research Mage", 3);
+if ($doc = 1) {
+    @slug2_dossier_solus;
+} else if ($doc = 2) {
+    @slug2_dossier_daquarius;
+}
+@slug2_dossier_mage;
+
+[label,slug2_dossier_witchaven]
+~mesbox("CLASSIFIED");
+~mesbox("Witchaven|Pop: 23|Location: East of Ardougne|Demographics:|Fishing 20%, Cooking 5%, Smithing 5%, Theological 5%, Unemployment 65%");
+~mesbox("Area History:|Witchaven was once a prosperous fishing town on the coast of Ardougne. With the construction of the Fishing Platform, most of this trade has been diverted to Catherby, Brimhaven and Rimmington.");
+~mesbox("Historically, this area has *CLASSIFIED* with *CLASSIFIED*. It should also be noted that *CLASSIFIED* and under no circumstances should *CLASSIFIED*.");
+~mesbox("End of Report.");
+
+[label,slug2_dossier_oniall]
+~mesbox("CLASSIFIED");
+if (%slug2_main >= ^slug2_complete) {
+    ~mesbox("Col O'Niall|Age: 52|Place of Birth: Draynor Village|Clearance Level: Revoked");
+} else {
+    ~mesbox("Col O'Niall|Age: 52|Place of Birth: Draynor Village|Clearance Level: Violet");
+}
+~mesbox("Known History:|Col. Jake O'Niall is one of the longest serving officers within the Temple Knights.");
+~mesbox("Recruited from the White Knights at the age of 15, he has served with distinction in over thirty separate campaigns. Forced into retirement due to the *CLASSIFIED* incident, he assists in an information gathering role.");
+if (%slug2_main >= ^slug2_complete) {
+    ~mesbox("Security clearance: Revoked");
+} else {
+    ~mesbox("Security clearance: Active");
+}
+~mesbox("End of Report.");
+
+[label,slug2_dossier_solus]
+~mesbox("CLASSIFIED");
+~mesbox("Solus Dellagar|Age: Unknown|Place of Birth: Unknown|Known aliases:|Solus Darkheart, The Murder-mage, 'Mad Solus', Stealthy Pete");
+~mesbox("Known affiliates:|Solus Dellagar has shown time and time again that he considers others to be mere pawns in his scemes, and will discard them at the first viable opportunity.");
+~mesbox("Despite having been associated with many criminal and undesirable elements known to us, these will not be listed as affiliates, because as a general rule, if you have worked with Solus once you are unlikely to ever do so again.");
+~mesbox("The only loyalty he has ever managed to inspire in others is through threat of force, and he is indeed powerful, but the general hatred of him amongst those he has encountered means that an experienced field operative will find opportunities to turn associates against him.");
+~mesbox("Known History:|Solus' exact history is still unknown to us, but we suspect he originated in or close to the city of Ardougne.");
+~mesbox("He was first brought to our attention as a possible threat in the infamous zombie attack of Varrock masterminded by the Mahjarrat Lucien, but did not serve a particularly key role.");
+~mesbox("Reports of his whereabouts after that are somewhat sketchy, but he seems to have trained a quite formidable magical aptitude in the decades immediately following.");
+~mesbox("Although he has kept a low profile from conventional authorities, he has made quite a name for himself amongst various underworld circles, especially amongst Zamorakians, where his particularly brutal method have been cause from some concern.");
+~mesbox("He earned the nickname 'Murder-mage' and 'Mad Solus' in the incident at Edgeville where he was eventually apprehended by one of our field teams, but not before the wilful slaughter of over 800 civilians, as well as an equal number of White and Black Knights - we are still unsure as to why Lord Daquarius allowed his men to be involved in this affair, because it was distinctly against his usual methods, and this is the only report on file of him making an action under someone else's direct command.");
+~mesbox("Solus' reputation as an evil, bloodthirsty, greedy and dangerous individual is well deserved, and field operatives should avoid direct confrontation at all costs.");
+~mesbox("Standard observation rules apply, and if you find yourself in a position where confrontation seems likely, then guidelines suggest you immediately contact your handler who will provide you ample backup - your chances of surviving a one on one assault are slim to none.");
+~mesbox("End of Report.");
+
+[label,slug2_dossier_daquarius]
+~mesbox("CLASSIFIED");
+~mesbox("Lord Daquarius|Age: 34|Place of Birth: Falador|Known aliases:|Lord of the Kinshra, Daquarius Rennard");
+~mesbox("Known affiliates:|Leader of the Kinshra, commonly known as the Black Knights. Has occasional ties to various other Zamorakian agencies. Has been linked with the Witch Lensig most recently.");
+~mesbox("Has a number of jail guards in his employ deep in the Taverley dungeon, where enemies of the Kinshra are often imprisoned.");
+~mesbox("Known History:|The charismatic Lord Daquarius was the youngest Black Knight to ever take lead of the Kinshra, being unanimously voted into leadership after the exile of Lord Sulla.");
+~mesbox("As leader of the Kinshra, he has been a high priority threat to the White Knights, and his activities with the Black Knights have been a constant thorn in both the side of the White Knights and of the Temple Knights.");
+~mesbox("However, while the White Knights still actively seek his capture and execution for crimes against the state, the Temple Knights have taken a more reactive position of observation.");
+~mesbox("Those of us who survived the Edgeville incident and recall what the Black Knights activities under Lord Shadwell were like, can see that Lord Daquarius is better to keep around than risk another fanatical extremist taking his place.");
+~mesbox("For all of his misguided belief in Zamorak, Daquarius is an undeniably noble man; we have numerous reports of him risking personal injury so that he may save a fellow Kinshra from harm or death.");
+~mesbox("His belief in his men as more than simply subjects to be used in war against the White Knights makes him a predictable and easily manipulated enemy that is worth keeping in place, and also accounts for the high regard in which he is held by the rest of the Kinshra.");
+~mesbox("End of Report.");
+
+[label,slug2_dossier_mage]
+~mesbox("CLASSIFIED");
+~mesbox("Name Unknown|Age: Unknown|Place of Birth: Unknown|Known aliases:|Unknown");
+~mesbox("Known affiliates:|The Zamorakian Magical Institute, a research group that we have classified as fairly innocuous that primarily focuses on magical research dedicated to assisting Zamorak.");
+~mesbox("Observation suggests that the Z.M.I. is the same faction of Zamorakians that burnt down the Wizards' Tower in Operation: Phoenix, but firm conclusions as to the reason for this remain at best sketchy and unsupported by evidence.");
+~mesbox("It is certainly worthwhile to keep any known members of the Z.M.I. under observation, however.");
+~mesbox("Known History:|Recently this unidentified mage has begun to base his activities in and around the area of Varrock, specifically the Temple of Zamorak that was foolishly allowed to be built there.");
+~mesbox("We have some evidence that this Mage also works as a rune-dealer in the vicinity of Edgeville, but preventing his operations in the Wilderness is far beyond our jurisdiction, and any actions taken there would bring unwanted attention to our own order by various entities.");
+~mesbox("We have installed standard observation devices in the Zamorakian temple, but his activities have apparently been limited to a small degree of smuggling and the purchasing and resale of various pieces of contraband.");
+~mesbox("Although no obvious threat from his presence has been detected, we will continue standard observation in case he turns out to be a bigger fish than he at first glance seems.");
+~mesbox("End of Report.");

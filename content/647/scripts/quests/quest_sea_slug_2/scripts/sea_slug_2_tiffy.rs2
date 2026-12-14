@@ -1,0 +1,84 @@
+// Sir Tiffy Cashien's part of The Slug Menace: the start and the Commorb v2. Every line is the
+// runescape.wiki transcript "Transcript:The Slug Menace" (a single source, written after 2011).
+// Requirements: runescape.wiki The Slug Menace revisions 557440 and Template:Questreq 592591 give
+// Sea Slug, Wanted!, 30 Crafting, Runecrafting, Slayer and Thieving; the cache's quest list row
+// (struct_606) gives the same four levels. Unsourced: the message to a player short of them, and the
+// "Gaze of Saradomin" / "Can I buy some armour?" options (the transcript marks them non-quest).
+[label,slug2_tiffy_menu]
+~chatnpc("<p,neutral>Now, how can I help you, young <text_gender("fellow", "mistress")>?");
+if (%slug2_main >= ^slug2_complete) {
+    // No source found: what Tiffy says once the quest is done.
+    ~chatplayer("<p,neutral>Goodbye.");
+    return;
+}
+def_int $option = ~p_choice2("The Slug Menace.", 1, "Goodbye.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Goodbye.");
+    return;
+}
+if (%slug2_main = ^slug2_not_started) {
+    @slug2_tiffy_start;
+}
+~chatplayer("<p,neutral>Hey, Sir Tiffy.");
+~chatnpc("<p,neutral>Greetings, <displayname>. Anything to report?");
+~chatplayer("<p,neutral>Not yet, sir, but I'm working on it.");
+~chatnpc("<p,happy>Good show! That's the spirit.");
+if (inv_total(inv, slug2_crystal_ball) < 1 & inv_total(bank, slug2_crystal_ball) < 1) {
+    // Wiki Commorb v2: "Sir Tiffy will give the player a new one"; no transcript line, so no speech.
+    ~slug2_give_commorb;
+}
+@slug2_tiffy_end;
+
+[label,slug2_tiffy_start]
+~chatplayer("<p,neutral>Okay...");
+~chatplayer("<p,quiz>So when can I start doing missions for the Temple Knights, and get some better Temple Knight armour and weapons and stuff?");
+if (%seaslugquest ! ^seaslug_complete | stat_base(crafting) < 30 | stat_base(runecraft) < 30 | stat_base(slayer) < 30 | stat_base(thieving) < 30) {
+    // No source found: Tiffy's words to a player short of the requirements.
+    mes("You need to have completed Sea Slug and Wanted!, and have 30 Crafting, Runecrafting, Slayer and Thieving to start this quest.");
+    return;
+}
+def_int $accept = ~p_choice2("Not Right Now", 1, "Accept Quest", 2);
+if ($accept = 1) {
+    return;
+}
+~chatnpc("<p,neutral>Well, now that you are a White Knight we can process your application form correctly.");
+~chatplayer("<p,quiz>And how long will that take?");
+~chatnpc("<p,happy>Already done, old bean! The scales of justice never sleep.");
+~chatplayer("<p,neutral>Uh, right.");
+~chatnpc("<p,neutral>So then, dear <text_gender("boy", "gal")>; with that in mind, we have a mission for you.");
+~chatplayer("<p,happy>Really? Great!|Am I to be flung to some far off and exotic land to defeat some evil genius?");
+~chatnpc("<p,quiz>What? Ah, no actually. We're sending you to Ardougne.");
+~chatplayer("<p,quiz>Ardougne?");
+~chatnpc("<p,quiz>Hmm, what's happening in Ardougne?");
+~chatplayer("<p,neutral>I don't know, you were about to tell me.");
+~chatnpc("<p,neutral>No, no, no, nothing happening in Ardougne.|However, there is something going on in Witchaven, to the east of Ardougne.");
+~chatplayer("<p,quiz>Are you sure? I mean, you're not a little... senile, maybe?");
+~chatnpc("<p,happy>Haw, Haw, Haw, very funny old bean. I need you to report to Col O'Niall in Witchaven.|He's a retired Temple Knight, but his clearance is still active. He will be able to fill you in.");
+~chatnpc("<p,neutral>Remember to use the Temple Knight code phrase: 'In Falador, the geese fly backwards on Tuesdays'.");
+~chatplayer("<p,neutral>You know, I'm still not sure this isn't some giant wind up.");
+~chatnpc("<p,neutral>Nonsense, my <text_gender("man", "gal")>, we take our work very seriously. The fate of the world rests in our hands, don't you know.");
+~chatnpc("<p,neutral>Oh, I'll need to update your CommOrb with the new mission parameters.");
+%slug2_main = ^slug2_started;
+~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
+if (inv_total(inv, wanted_crystal_ball) > 0) {
+    inv_del(inv, wanted_crystal_ball, 1);
+    ~slug2_give_commorb;
+    ~mesbox("Sir Tiffy updates your CommOrb.");
+} else {
+    ~slug2_give_commorb;
+    ~mesbox("Sir Tiffy hands you a new CommOrb.");
+}
+@slug2_tiffy_end;
+
+[label,slug2_tiffy_end]
+~chatnpc("<p,quiz>Now, is there anything else I can do for you?");
+~chatplayer("<p,neutral>Well, see you around, Tiffy.");
+~chatnpc("<p,happy>Ta-ta for now, old bean!");
+
+[proc,slug2_give_commorb]
+if (inv_freespace(inv) < 1) {
+    obj_add(coord, slug2_crystal_ball, 1, 300);
+    mes("Your inventory is full, so it falls to the ground.");
+    return;
+}
+inv_add(inv, slug2_crystal_ball, 1);

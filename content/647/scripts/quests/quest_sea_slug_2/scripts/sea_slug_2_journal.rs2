@@ -1,0 +1,16 @@
+// No source found for the journal wording: the cache has no journal text and the transcript has
+// none. Stages follow quest_sea_slug_2.constant.
+[label,questlist_slug2]
+def_string $text;
+if (%slug2_main = ^slug2_not_started) {
+    $text = "@dbl@I can start this quest by talking to @dre@Sir Tiffy Cashien@dbl@ in @dre@Falador Park@dbl@.||@dbl@Requirements:|@dbl@Completion of @dre@Sea Slug@dbl@ and @dre@Wanted!@dbl@.|@dbl@Level 30 @dre@Crafting@dbl@, @dre@Runecrafting@dbl@, @dre@Slayer@dbl@ and @dre@Thieving@dbl@.";
+} else if (%slug2_main = ^slug2_complete) {
+    $text = "@str@I uncovered the slug menace in Witchaven.||@red@QUEST COMPLETE!";
+} else if (%slug2_main = ^slug2_started) {
+    $text = "@dbl@Sir Tiffy Cashien has sent me to report to @dre@Col. O'Niall@dbl@ in @dre@Witchaven@dbl@, east of Ardougne.";
+} else if (%slug2_main = ^slug2_met_oniall) {
+    $text = "@str@I have met Col. O'Niall in Witchaven.|@dbl@I should ask him who the important people in @dre@Witchaven@dbl@ are.";
+} else {
+    $text = "@str@Col. O'Niall has told me who is important in Witchaven.|@dbl@I should investigate @dre@Witchaven@dbl@.";
+}
+~quest_journal("The Slug Menace", $text);

@@ -1,0 +1,98 @@
+// Col. O'Niall in Witchaven (cache npc slug2_oniall, a multinpc on slug2_main). Lines are the
+// runescape.wiki transcript "Transcript:The Slug Menace", Talking to Col. O'Niall.
+[opnpc1,slug2_oniall] @slug2_oniall_talk;
+[opnpc1,slug2_oniall_stage1] @slug2_oniall_talk;
+[opnpc1,slug2_oniall_stage2] @slug2_oniall_talk;
+
+[label,slug2_oniall_talk]
+if (%slug2_main = ^slug2_not_started) {
+    // No source found: what he says to a player Tiffy has not sent.
+    ~chatnpc("<p,neutral>I have nothing to say to you.");
+    return;
+}
+if (%slug2_main = ^slug2_started) {
+    ~chatplayer("<p,quiz>Excuse me sir, would you be Col. O'Niall?");
+    ~chatnpc("<p,quiz>I might. Who's asking?");
+    ~chatplayer("<p,neutral>Player, sir. Sir Tiffy Cashien sent me.");
+    ~chatnpc("<p,quiz>And?");
+    ~chatplayer("<p,quiz>Umm... In Falador the geese fly backwards on Tuesdays?");
+    ~chatnpc("<p,angry>What? Are you mad <text_gender("boy", "girl")>?");
+    ~chatplayer("<p,neutral>Uhh. I thought it was a Temple Knight, secret code phrase.");
+    ~chatnpc("<p,neutral>I see Sir Tiffy still has his fun with the Initiates.|Sigh, I asked for a Knight and I get a whelp.");
+    ~chatplayer("<p,angry>Whelp? I am a full member of the Temple Knights, sir!");
+    ~chatnpc("<p,neutral>Like I said, a whelp. And don't 'Sir' me <text_gender("boy", "girl")>, I work for a living.");
+    ~chatplayer("<p,neutral>Right sir, I mean Colonel.");
+    ~chatnpc("<p,neutral>Jake will do fine <text_gender("boy", "girl")>.");
+    ~chatnpc("<p,neutral>Now what do you want to know.");
+    %slug2_main = ^slug2_met_oniall;
+    ~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
+} else if (%slug2_main = ^slug2_met_oniall) {
+    ~chatplayer("<p,neutral>Excuse me Col. O'Niall. I need some more information.");
+    ~chatnpc("<p,quiz>What do you want to know?");
+} else {
+    ~chatnpc("<p,quiz>Anything new to report?");
+    ~chatplayer("<p,quiz>Not yet, but I was wondering if I could ask you some more questions?");
+}
+@slug2_oniall_options;
+
+[label,slug2_oniall_options]
+def_int $option = ~p_choice4("What's the mission?", 1, "Tell me about Witchaven.", 2, "Who are the important people in Witchaven?", 3, "That's enough for now.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>What's the mission?");
+    ~chatnpc("<p,neutral>Well, I started to notice something about three weeks ago.");
+    ~chatnpc("<p,neutral>The Mayor called a meeting of the town council. Nothing too strange about that, in and of itself.");
+    ~chatnpc("<p,neutral>He was acting a bit strange, like he'd taken a blow to the head or something.|At the end of the meeting he announces that he's going to be renovating the shrine just west of the town.");
+    ~chatnpc("<p,neutral>Now, I thought that was a bit off since he's about as religious as a dead dog on a termite mound.");
+    ~chatplayer("<p,shock>Eeew!");
+    ~chatnpc("<p,angry>Quiet down, I'm talking here.");
+    ~chatnpc("<p,neutral>I could have let that slip, save for the things he's been bringing in.");
+    ~chatplayer("<p,quiz>What, like surface to air ballistas, intercontinental exploding fireballs and quasi-futuristic henchman uniforms?");
+    ~chatplayer("<p,quiz>The essential tools for world domination?");
+    ~chatnpc("<p,neutral>No, mining equipment.");
+    ~chatplayer("<p,quiz>That doesn't sound very evil?");
+    ~chatnpc("<p,neutral>As well as the mining equipment, he's been bringing in rune essence in large quantities.");
+    ~chatnpc("<p,neutral>Far beyond what's needed for a small village such as this.");
+    ~chatplayer("<p,neutral>Okay, that sounds suspicious. I'll look into it.");
+    ~chatplayer("<p,quiz>Anything else?");
+    ~chatnpc("<p,neutral>Yes, some of the villagers have been disappearing overnight and reappearing the next day in a dazed and confused state.");
+    ~chatplayer("<p,quiz>Are you sure they're not just getting drunk?");
+    ~chatnpc("<p,neutral>They could be I suppose, but I'd rather you made sure.");
+    ~chatplayer("<p,happy>Sure thing.");
+    ~chatnpc("<p,quiz>Anything else you need to know?");
+    @slug2_oniall_options;
+} else if ($option = 2) {
+    ~chatplayer("<p,quiz>Tell me about Witchaven.");
+    ~chatnpc("<p,neutral>Well, what's to say. This place is falling apart.");
+    ~chatplayer("<p,neutral>I noticed it's a bit run down.");
+    ~chatnpc("<p,angry>Run down? Hah! This place used to be a bustling hive of industry.");
+    ~chatplayer("<p,quiz>What happened to it?");
+    ~chatnpc("<p,neutral>The Fishing Platform happened to it.");
+    ~chatnpc("<p,neutral>When you introduce a large scale operation like the Fishing Platform, it takes away the business from the little guy.");
+    ~chatnpc("<p,neutral>Almost overnight Witchaven became a ghost town.");
+    ~chatplayer("<p,neutral>That's very sad. However, you can't stand in the way of progress.");
+    ~chatnpc("<p,angry>I'm going to pretend you didn't say that <text_gender("boy", "girl")>.");
+    ~chatnpc("<p,neutral>Remember, bigger is not always better.");
+    @slug2_oniall_options;
+} else if ($option = 3) {
+    ~chatplayer("<p,quiz>Who are the important people in Witchaven?");
+    ~chatnpc("<p,quiz>Hmm. There are only three people I recommend speaking to.");
+    ~chatplayer("<p,quiz>Right, who would that be?");
+    ~chatnpc("<p,neutral>Firstly go speak to Mayor Hobb. He was the first to be acting strangely.");
+    ~chatnpc("<p,neutral>As well as that, he isn't looking too healthy.");
+    ~chatplayer("<p,neutral>Speak to the Mayor, check.");
+    ~chatnpc("<p,neutral>Next, speak to Brother Maledict at the church.");
+    ~chatnpc("<p,neutral>He speaks to a lot of the villagers and has a good feel for what's going on in town.");
+    ~chatplayer("<p,neutral>Brother Maledict, right.");
+    ~chatnpc("<p,neutral>Finally, speak to Holgart the fisherman. I haven't seen him sailing in a while.|That is definitely a bit off.");
+    ~chatplayer("<p,neutral>Holgart, oh yes I've spoken to him before.");
+    ~chatnpc("<p,neutral>That covers about everyone, but don't just limit yourself to those three.|Others may have some insight into what's been happening.");
+    ~chatplayer("<p,happy>Will do Col. O'Niall. Thanks for the advice.");
+    if (%slug2_main = ^slug2_met_oniall) {
+        %slug2_main = ^slug2_asked_people;
+        ~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
+    }
+    @slug2_oniall_options;
+} else {
+    ~chatplayer("<p,neutral>That's enough for now.");
+    ~chatnpc("<p,neutral>Stay sharp <text_gender("boy", "girl")>.");
+}

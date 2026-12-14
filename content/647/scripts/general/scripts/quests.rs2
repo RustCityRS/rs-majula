@@ -297,6 +297,9 @@ if (%wolf_quest = ^wolf_complete) {
 if (%wanted_main = ^wanted_complete) {
     $questpoints = add($questpoints, ^wanted_questpoints);
 }
+if (%slug2_main = ^slug2_complete) {
+    $questpoints = add($questpoints, ^slug2_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
