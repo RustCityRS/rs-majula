@@ -261,7 +261,7 @@ inv_add(inv, mah4_reward_lamp, 1);
 inv_add(inv, mah4_reward_lamp_combat, 2);
 inv_add(inv, mah4_zaros_hymnal, 1);
 stat_advance(prayer, 100000);
-queue(senntisten_quest_complete, 0);
+queue(senntisten_quest_complete, 0, 0);
 
 [queue,senntisten_quest_complete]
 session_log(^log_adventure, "Quest complete: The Temple at Senntisten");
