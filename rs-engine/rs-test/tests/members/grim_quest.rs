@@ -74,8 +74,8 @@ fn set_stage(engine: &mut Engine, client: &HarnessClient, value: i32) {
 fn set_levels(engine: &mut Engine, client: &HarnessClient, levels: [(usize, i32); 5]) {
     let player = engine.harness_player_mut(client.pid).unwrap();
     for (skill, level) in levels {
-        player.stats.levels[skill] = level as u8;
-        player.stats.base_levels[skill] = level as u8;
+        player.stats.levels[skill] = level as u16;
+        player.stats.base_levels[skill] = level as u16;
     }
 }
 
