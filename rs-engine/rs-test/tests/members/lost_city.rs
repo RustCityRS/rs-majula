@@ -404,15 +404,8 @@ fn the_dramen_tree_is_guarded_until_its_spirit_is_beaten() {
         says(&t, &["The tree seems to have a ominous aura to it."]);
         assert_eq!(find_npc(engine, "tree_spirit"), None);
 
-        // After Shamus: the spirit appears (R 325s).
-        set_stage(engine, &client, 2);
-        client.op_loc(1, DRAMEN_TREE.0, DRAMEN_TREE.1, tree);
-        ticks(engine, &mut client, 6);
-        let (nid, _, _) = find_npc(engine, "tree_spirit").expect("the spirit appears");
-        assert_eq!(total(engine, &client, "inv", "dramen_branch"), 0);
-
-        // Beaten, it lets the tree be cut: 1 life point and defence 1, so the first hit that
-        // lands beats it (the test is the defeat's trigger, not the fight's dice).
+        // Strong and at full life before it appears: it is aggressive, and a fresh player can die
+        // in the ticks the appearing takes, which leaves %death set and the spirit idle for good.
         {
             let player = engine.harness_player_mut(client.pid).unwrap();
             for skill in [0, 1, 2, 3] {
@@ -422,6 +415,15 @@ fn the_dramen_tree_is_guarded_until_its_spirit_is_beaten() {
             }
             life::set(player, 99 * life::SCALE);
         }
+        // After Shamus: the spirit appears (R 325s).
+        set_stage(engine, &client, 2);
+        client.op_loc(1, DRAMEN_TREE.0, DRAMEN_TREE.1, tree);
+        ticks(engine, &mut client, 6);
+        let (nid, _, _) = find_npc(engine, "tree_spirit").expect("the spirit appears");
+        assert_eq!(total(engine, &client, "inv", "dramen_branch"), 0);
+
+        // Beaten, it lets the tree be cut: 1 life point and defence 1, so the first hit that
+        // lands beats it (the test is the defeat's trigger, not the fight's dice).
         let stats = &mut engine.get_npc_mut(nid).unwrap().npc.stats.levels;
         stats[NpcStat::Hitpoints as usize] = 1;
         stats[NpcStat::Defence as usize] = 1;
