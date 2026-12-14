@@ -104,8 +104,16 @@ fn velorina_starts_the_quest() {
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
         assert!(
             engine.harness_player(client.pid).unwrap().is_interface_open(178),
-            "the quest-start window; {:?}",
-            talk.texts
+            "the quest-start window; {:?} msgs {:?}",
+            talk.texts,
+            talk.messages
+        );
+        assert_eq!(
+            counters::get(&COUNTERS.script_errors),
+            0,
+            "errors before the click; {:?} msgs {:?}",
+            talk.texts,
+            talk.messages
         );
         client.if_button(1, (178 << 16) | 73, 0xFFFF, TypeId::NULL);
         let talk = converse(engine, &mut client, &[], 30);
