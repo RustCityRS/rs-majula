@@ -24,8 +24,8 @@ return(true);
 [proc,rak_larry](string $string)
 ~chatnpc_specific("Larry", peng_rak_larry_zoo_insane, $string);
 
+[proc,rak_keeper](string $string)
 ~chatnpc_specific("Chief Zookeeper", peng_rak_zoo_keeper, $string);
-~rak_keeper($string);
 
 [opnpc1,peng_rak_multi_larry_zoo] @red_raktuber_larry;
 
