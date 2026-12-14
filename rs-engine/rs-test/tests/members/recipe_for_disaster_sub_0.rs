@@ -6,6 +6,7 @@
 #![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
+use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
@@ -113,6 +114,7 @@ fn by_the_cook(engine: &mut Engine, name: &str, stage: i32, cooking: u16) -> (Ha
 fn handing_over_all_four_ingredients_completes_the_quest() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
+        let errors_before = counters::get(&COUNTERS.script_errors);
         let (mut client, nid) = by_the_cook(engine, "rfd_done", 1, 10);
         give(engine, &client, 0, "eye_of_newt", 1);
         give(engine, &client, 1, "greenmans_ale", 1);
@@ -134,7 +136,7 @@ fn handing_over_all_four_ingredients_completes_the_quest() {
         ] {
             assert_eq!(total(engine, &client, o), 0, "{o} is handed over");
         }
-        assert_eq!(rs_engine::COUNTERS.script_errors.load(std::sync::atomic::Ordering::Relaxed), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
     });
 }
 
@@ -183,6 +185,7 @@ fn ashes_on_the_fruit_blast_make_the_disgusting_one() {
 fn the_cook_offers_the_quest_at_cooking_ten_and_the_window_starts_it() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
+        let errors_before = counters::get(&COUNTERS.script_errors);
         let (mut client, nid) = by_the_cook(engine, "rfd_start10", 0, 10);
         talk_to(&mut client, nid);
         let talk = converse(
@@ -212,7 +215,7 @@ fn the_cook_offers_the_quest_at_cooking_ten_and_the_window_starts_it() {
         converse(engine, &mut client, &[], 60);
         assert_eq!(var(engine, &client, "hundred_main_quest_var"), 1);
         assert_eq!(total(engine, &client, "coins"), 100);
-        assert_eq!(rs_engine::COUNTERS.script_errors.load(std::sync::atomic::Ordering::Relaxed), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
     });
 }
 
