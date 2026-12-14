@@ -164,7 +164,7 @@ fn the_leprechaun_explains_evil_trees() {
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = visitor(engine, "easter11_eviltree_leprechaun", 1);
         talk_to(&mut client, nid);
-        let talk = converse(engine, &mut client, &["What are these evil trees?", "Legs?"], 80);
+        let talk = converse(engine, &mut client, &["What are these evil trees?", "Legs?", "I'm off now."], 80);
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
         assert!(talk.said("Anything else I can 'elp ya with?"), "{:?}", talk.texts);
         assert!(talk.said("Just look at ya'self"), "{:?}", talk.texts);
