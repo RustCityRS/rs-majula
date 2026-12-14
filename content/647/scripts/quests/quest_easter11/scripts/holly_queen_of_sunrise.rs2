@@ -4,6 +4,12 @@
 // chathead expressions; every line uses the neutral one.
 // Once Holly is started (easter11_miniquest > 0) her later talks belong to the later parts.
 [opnpc1,easter11_queen_of_sunrise]
+if (%easter11_miniquest = ^easter11_started & inv_total(inv, easter11_year_fake) > 0) {
+    @holly_queen_handover;
+}
+if (%easter11_miniquest = ^easter11_year_failed) {
+    @holly_queen_after_cutscene;
+}
 if (%easter11_miniquest ! ^easter11_not_started) {
     return;
 }
@@ -150,3 +156,42 @@ if ($start = 0) {
 ~chatnpc("<p,neutral>I knew you would!");
 ~chatnpc("<p,neutral>I need you to kill an evil holly tree! Don't kill the evil hawthorn trees, they're mine.");
 ~chatnpc("<p,neutral>You can get a hatchet and tinderbox from the Easter Bunny.");
+
+// The fake Year: "Talking to the Queen of Sunrise with the Year", then the first cutscene
+// (the wiki's Holly transcript). The transcript's camera and the Queen lifting the Year are
+// not written: no camera path is sourced. The Year is handed over, and it fails.
+[label,holly_queen_handover]
+~chatnpc("<p,neutral>You've got the Year! We can do the handover right now.");
+inv_del(inv, easter11_year_fake, 1);
+if_openoverlay(fade_to_black);
+p_delay(2);
+~chatnpc("<p,neutral>Snowie! <displayname> got the Year from your eeevil holly tree!");
+~chatnpc_specific(nc_name(easter11_queen_of_snow), easter11_queen_of_snow, "<p,neutral>I am soundly defeated, O Queen of Sunrise. The year is yours.");
+~chatnpc("<p,neutral>Thanks, Snowie! It was fun!");
+~chatnpc("<p,neutral>Stones, shoulder this cold globe; turn it to me. Stream, swallow your cracked ice; run fast; run free.");
+~chatnpc("<p,neutral>Cloud, cast your vital rain on this grey ground And conjure forth all nature's hue and sound.");
+~chatnpc("<p,neutral>All spirits, join my alchemy, and sing This leaden winter into golden spring!");
+def_int $option = ~p_choice2("Right, where's my reward?", 1, "Should something have happened there?", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Right, where's my reward?");
+} else {
+    ~chatplayer("<p,neutral>Should something have happened there?");
+}
+~chatnpc("<p,neutral>I don't understand it! This is terrible and awful and bad!");
+~chatnpc("<p,neutral>Okay, okay, okay, don't panic. Don't panic, Sunny...");
+%easter11_miniquest = ^easter11_year_failed;
+if_openoverlay(fade_from_black);
+p_delay(1);
+if_openoverlay(null);
+
+// "After the cutscene": she sends the player to find the true Year.
+[label,holly_queen_after_cutscene]
+~chatnpc("<p,neutral>That must not have been the real Year, or not the whole Year. If it had been the real, whole Year, something would have happened.");
+~chatnpc("<p,neutral>Will you find it for me? Please? If we can't find it, spring will never come and it will be winter forever!");
+def_int $option = ~p_choice2("Where should I look for it?", 1, "Look for it yourself!", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Where should I look for it?");
+    ~chatnpc("<p,neutral>I don't know. It's somewhere in the Land of Holly and Hawthorn, but I don't know where. Maybe you should ask people around here.");
+}
+// Transcript missing: "Look for it yourself!".
+if_close;

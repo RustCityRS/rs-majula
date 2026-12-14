@@ -1,0 +1,84 @@
+// The evil holly tree (the wiki's "An Evil holly tree", 2011 Easter event): a seedling grows
+// for three minutes (nurturing it counts), a grown tree falls seven minutes after it is first
+// interacted with (chopped, burned or nurtured, `easter11_holly_tree_interacted`), and the
+// fallen tree is searched for the Year. No experience. The cache has no holly-named evil tree
+// loc, so the generic Evil Tree locs stand in (see the PR's For-Tyler list); no message text
+// for nurturing, chopping or burning was found, so none is written.
+// The timers are the interacting player's queues; the tree's lifecycle is a loc change
+// (the changed loc is what players see, and reverts or lapses when its time is up).
+
+// Every interaction counts toward the reward, for a player who has started Holly.
+[proc,holly_tree_touch]
+if (%easter11_miniquest = ^easter11_started) {
+    %easter11_holly_tree_interacted = 1;
+}
+
+// Nurturing a seedling starts its three minutes of growth.
+[oploc1,eviltree_sapling_1]
+~holly_tree_touch;
+def_coord $tree = loc_coord;
+loc_change(eviltree_sapling_2, calc(^easter11_tree_grow_ticks + 10));
+queue(easter11_holly_tree_grown, ^easter11_tree_grow_ticks, $tree);
+
+[oploc1,eviltree_sapling_2]
+~holly_tree_touch;
+
+[queue,easter11_holly_tree_grown](coord $tree)
+if (loc_find($tree, eviltree_sapling_2) = true) {
+    loc_change(eviltree_normal, calc(^easter11_tree_fall_ticks + ^easter11_tree_fallen_ticks + 10));
+}
+
+// The first chop or fire on a grown tree starts its seven minutes.
+[oploc1,eviltree_normal]
+if (~has_axe = false) {
+    return;
+}
+~holly_tree_felling;
+
+[oploc2,eviltree_normal]
+if (inv_total(inv, tinderbox) < 1) {
+    return;
+}
+~holly_tree_felling;
+
+[proc,holly_tree_felling]
+~holly_tree_touch;
+def_coord $tree = loc_coord;
+loc_change(eviltree_normal_lvl2, calc(^easter11_tree_fall_ticks + ^easter11_tree_fallen_ticks + 10));
+queue(easter11_holly_tree_fall, ^easter11_tree_fall_ticks, $tree);
+
+[oploc1,eviltree_normal_lvl2]
+if (~has_axe = false) {
+    return;
+}
+~holly_tree_touch;
+
+[oploc2,eviltree_normal_lvl2]
+if (inv_total(inv, tinderbox) < 1) {
+    return;
+}
+~holly_tree_touch;
+
+[queue,easter11_holly_tree_fall](coord $tree)
+if (loc_find($tree, eviltree_normal_lvl2) = true) {
+    loc_change(eviltree_normal_dead_f, ^easter11_tree_fallen_ticks);
+    queue(easter11_holly_tree_regrow, calc(^easter11_tree_fallen_ticks + 1), $tree);
+}
+
+// A seedling takes the place of the fallen tree.
+[queue,easter11_holly_tree_regrow](coord $tree)
+if (loc_find($tree, eviltree_normal_dead_f) = false) {
+    loc_add($tree, eviltree_sapling_1, 0, centrepiece_straight, 0);
+}
+
+// Searching the fallen tree: the fake Year, for a player who has interacted with this tree.
+[oploc1,eviltree_normal_dead_f]
+if (%easter11_miniquest ! ^easter11_started | %easter11_holly_tree_interacted = 0) {
+    return;
+}
+if (inv_total(inv, easter11_year_fake) > 0 | inv_freespace(inv) < 1) {
+    return;
+}
+%easter11_holly_tree_interacted = 0;
+inv_add(inv, easter11_year_fake, 1);
+mes("You find the Year in the trunk of the evil holly tree.");

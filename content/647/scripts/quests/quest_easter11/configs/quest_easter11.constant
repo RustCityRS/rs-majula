@@ -4,3 +4,13 @@
 // The stages between are the later parts' own.
 ^easter11_not_started = 0
 ^easter11_started = 1
+// 2: the handover with the fake Year failed (the first cutscene is seen). The wiki gives no
+// number for it; the cache's multiloc stages put the stone key at 30, so the stages before
+// it are the builders' own and 2 is the first.
+^easter11_year_failed = 2
+// How long the evil holly tree takes, in ticks (0.6 seconds): 3 minutes to grow and 7 minutes
+// from the first interaction until it falls (the wiki's "An Evil holly tree").
+^easter11_tree_grow_ticks = 300
+^easter11_tree_fall_ticks = 700
+// No source found: how long the fallen tree stays before a seedling grows beside it again.
+^easter11_tree_fallen_ticks = 100
