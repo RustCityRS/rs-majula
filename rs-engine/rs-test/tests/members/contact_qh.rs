@@ -319,6 +319,10 @@ fn a_spike_trap_costs_140_to_180_life_points() {
             engine.cycle();
             client.packets();
             client.op_loc(1, x, z, loc);
+            for _ in 0..6 {
+                engine.cycle();
+                client.packets();
+            }
             let t = converse(engine, &mut client, &[], 60);
             seen.push(format!("{:?} {:?}", t.texts, coord(engine, &client)));
             if life::get(engine, client.pid) < 990 {
