@@ -75,7 +75,7 @@ fn the_spirit_takes_a_player_with_the_requirements_into_the_spirit_realm() {
         let nid = ghost(engine);
         talk_to(&mut client, nid);
         let talk = converse(engine, &mut client, &["Yes.", "Yes."], 120);
-        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        assert!(talk.unanswered.is_none(), "{:?} {:?}", talk.unanswered, talk.texts);
         assert!(talk.said("...with..."), "{:?}", talk.texts);
         assert!(
             talk.said("It looks like she wants you to go with her. Do you want to go?"),
