@@ -27,6 +27,7 @@ use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_protocol::network::game::server_prot::ServerProt;
 use rs_protocol::network::game::zone_prot::ZoneProt;
+use rs_test::life;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::server;
@@ -1590,6 +1591,10 @@ fn reese_swings(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -
     for _ in 0..ticks {
         let p = engine.harness_player_mut(client.pid).unwrap();
         p.stats.levels[HITPOINTS] = 99;
+        p.stats.base_levels[HITPOINTS] = 99;
+        // 647 takes hits off %life_points (damage.rs2), not the hitpoints level: keep them full, or
+        // a run of high rolls kills the player and Reese rightly stops.
+        life::set(p, 99 * life::SCALE);
         client.send(ClientProt::NoTimeout, &[]);
         watch(engine, client, 1);
         north = north.max(npc(engine, client, &["reese_9624"]).unwrap().3 - floor);
