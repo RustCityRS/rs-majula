@@ -99,6 +99,7 @@ fn talk(
         if rsmod::is_flagged(at.0, at.1, level, 0x100 | 0x200000) {
             continue;
         }
+        eprintln!("DBG before tele present={} coord={:?}", engine.harness_player(client.pid).is_some(), engine.harness_player(client.pid).map(|p| p.pathing.coord));
         engine.harness_telejump(client.pid, at.0, level, at.1);
         for i in 0..6 {
             engine.cycle();
