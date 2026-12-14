@@ -1,0 +1,115 @@
+// Hunt for Red Raktuber, part 1: Larry's start, the footprint and the release.
+// Dialogue wording is the later wiki's (Hunt for Red Raktuber, rev 37051625), not a 2011 source.
+
+[proc,red_raktuber_set_progress](int $stage)
+%peng_rak_quest = $stage;
+~send_quest_progress(^questlist_red_raktuber, %peng_rak_quest, ^red_raktuber_complete);
+
+// Cold War and Sea Slug done, Thieving 38, Construction 45, Hunter 45 (all unboosted).
+[proc,red_raktuber_requirements_met]()(boolean)
+if (%peng_quest < ^red_raktuber_req_cold_war) {
+    return(false);
+}
+if (%seaslugquest < ^seaslug_complete) {
+    return(false);
+}
+if (stat_base(thieving) < ^red_raktuber_req_thieving | stat_base(construction) < ^red_raktuber_req_construction | stat_base(hunter) < ^red_raktuber_req_hunter) {
+    return(false);
+}
+return(true);
+
+[opnpc1,peng_rak_larry_zoo_insane] @red_raktuber_larry;
+[opnpc1,peng_rak_larry_zoo_insane_gag] @red_raktuber_larry;
+
+[label,red_raktuber_larry]
+if (%peng_rak_quest < ^red_raktuber_started) {
+    @red_raktuber_larry_start;
+} else if (%peng_rak_quest = ^red_raktuber_started) {
+    ~chatnpc("<p,angry>What are you doing here? Go to Witchaven and prove I'm not crazy!");
+    ~chatplayer("<p,neutral>Alright, already. I'm going, I'm going.");
+} else {
+    @red_raktuber_larry_release;
+}
+
+[label,red_raktuber_larry_start]
+~chatnpc("<p,happy>Ah, good. I knew you'd hear my mental anguish and come help me! The penguins are beginning their invasion! The time to act is now!");
+~chatplayer("<p,confused>Larry, what are you doing in that jacket? What's going on?");
+~chatnpc("<p,neutral>The other zookeepers put me in this jacket to 'protect myself'. Ha! They're the ones who need protection. I'll explain everything if you promise to help me. You're the only one I can trust; will you help me?");
+def_int $choice = ~p_choice2("Not Right Now", 1, "Accept Quest", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>No.");
+    return;
+}
+if (~red_raktuber_requirements_met = false) {
+    mes("You do not meet the requirements to start : 'Hunt for Red Raktuber'.");
+    return;
+}
+~chatplayer("<p,happy>Okay, I'll help you. Although I think this jacket suits you. It brings out the colour in your eyes.");
+~chatnpc("<p,angry>Keep your voice down! The other zookeepers don't know I've escaped from my cage. I'm going to hide out here, while you get proof that I'm not crazy!");
+~chatplayer("<p,confused>I'm not sure proof of that exists, Larry.");
+~chatnpc("<p,angry>Listen to me! I went on holiday to do some fishing. My therapist said it would calm my nerves. Anyway, while I was fishing, a GIANT penguin surfaced out of the water. I ran away to alert the local authorities, of course, but by the time I returned with reinforcements, the penguin was gone. They handed me over to the zookeepers, and that's how I ended up in this jacket.");
+~chatplayer("<p,confused>Where were you when this happened? Maybe I could investigate the area and see if there's any physical proof of the penguin. Or any other witnesses.");
+~chatnpc("<p,happy>I was at the coast of Witchaven. The atmosphere there is so calming.");
+if (%slug2_main < ^red_raktuber_salt_complete) {
+    ~chatplayer("<p,confused>You went on holiday to Witchaven? Larry, they're all crazy there! There's some weird breed of slug and...");
+    ~chatnpc("<p,angry>They're not crazy! I felt right at home there. I feel the locals and I connected on many levels.");
+    ~chatnpc("<p,angry>Besides, slugs aren't a threat, penguins are!");
+} else {
+    ~chatplayer("<p,confused>You went on holiday to Witchaven? Not exactly a holiday hot spot. I dealt with this slug problem they had, not long ago...");
+    ~chatnpc("<p,angry>What are you muttering about slugs for? We're dealing with a REAL penguin threat here!");
+}
+~chatplayer("<p,neutral>If you say so, Larry. I'll go investigate and see if I can find a way to prove you're not insane.");
+~chatnpc("<p,angry>WAIT! Before you go, can you scratch my nose? It's been driving me insane. But not literally.");
+mes("You scratch Larry's nose for him.");
+~red_raktuber_set_progress(^red_raktuber_started);
+
+[label,red_raktuber_larry_release]
+~chatplayer("<p,happy>I've seen a footprint! It's huge, you weren't kidding when you said a 'giant' penguin.");
+~chatnpc("<p,angry>Of course I wasn't kidding! I don't have a sense of humour.");
+~chatnpc("<p,scared>It was the scariest thing I've ever witnessed. It beached on the shore, then righted itself and walked towards me. I ran awa...I mean, I went for backup, so I don't know what happened to it after that.");
+~chatplayer("<p,confused>What could it be? It can't be alive, there aren't any penguins that size.");
+~chatnpc("<p,neutral>It moved a great deal like your penguin suit. I think they've taken that technology and modified it to make a giant submersible penguin. A pengmersible, if you will.");
+~chatplayer("<p,confused>Otherwise known as a submarine, Larry?");
+~chatnpc("<p,angry>It doesn't matter what it's called. Can you prove to the zookeepers it was there?");
+~chatnpc_specific("Chief Zookeeper", peng_rak_zoo_keeper, "<p,angry>There you are! You shouldn't be talking to members of the public! Don't make me put you back in the monkey cage, Larry.");
+~chatplayer("<p,angry>Excuse me? You're going to cage him? He doesn't deserve to be caged!");
+~chatnpc_specific("Chief Zookeeper", peng_rak_zoo_keeper, "<p,angry>It's Larry, he's crazy. He's a danger to himself and to the public. He's always lying about penguins and conspiracies. I'd hoped the jacket would keep him out of trouble, but obviously with people like you encouraging him, he's escaped!");
+~chatplayer("<p,angry>He's not crazy! He really did see a gigantic penguin in Witchaven, and if you had even taken a second to check out his story you would already know that.");
+~chatnpc_specific("Chief Zookeeper", peng_rak_zoo_keeper, "<p,angry>I don't have time to scamper all over RuneScape checking out Larry's stories. Don't you have better things to do with your time?");
+~chatnpc("<p,scared>You have to believe me, Chief. Listen to <text_gender("him", "her")>, <text_gender("he", "she")> went to Witchaven and found conclusive evidence that peng...that something happened there.");
+~chatnpc_specific("Chief Zookeeper", peng_rak_zoo_keeper, "<p,neutral>Okay, Larry, but this is the last time. If there is proof that something happened, then I'll let you out, but I don't want you handing around the Zoo anymore. You're giving the place a bad name.");
+~chatnpc_specific("Chief Zookeeper", peng_rak_zoo_keeper, "<p,angry>But if there isn't proof - well, I'm afraid you know what I'll have to do...");
+p_delay(2);
+~chatnpc_specific("Chief Zookeeper", peng_rak_zoo_keeper, "<p,neutral>Well, I have never seen a footprint like that. I can't deny that something happened here. Although the citizens of this town didn't seem...quite right. They may have been up to something.");
+~chatnpc_specific("Chief Zookeeper", peng_rak_zoo_keeper, "<p,neutral>Still, a deal is a deal. You're free to go, Larry.");
+~chatnpc("<p,happy>SEE! I told you they were up to something, and now you've seen proof and you have to believe me. I think we should take action against those penguins in the zoo first, Chief; you know I've been saying for years that they're spies and they are a danger to the community...");
+~chatnpc_specific("Chief Zookeeper", peng_rak_zoo_keeper, "<p,angry>Larry!");
+~chatplayer("<p,neutral>Larry, I don't think right now is the time to gloat. How about you get out of that jacket, and then we'll talk penguins. Okay?");
+~chatnpc_specific("Chief Zookeeper", peng_rak_zoo_keeper, "<p,angry>Yes, take him away! Feed him to the penguins, for all I care.");
+~red_raktuber_set_progress(^red_raktuber_released);
+
+[opnpc3,peng_rak_larry_zoo_insane] ~chatnpc("<p,angry>You don't need to be a penguin right now!");
+[opnpc3,peng_rak_larry_zoo_insane_gag] ~chatnpc("<p,angry>You don't need to be a penguin right now!");
+
+[opnpc1,peng_rak_zoo_keeper]
+~chatnpc("<p,neutral>Can I help you, <text_gender("sir", "madam")>?");
+~chatplayer("<p,neutral>Err, no. Never mind, I don't need anything.");
+~chatplayer("<p,confused>What was I thinking? I need to talk to Larry first.");
+~chatnpc("<p,confused>What was that? Did you say 'Larry'?");
+~chatplayer("<p,happy>No, I said hairy. Monkeys are hairy.");
+~chatnpc("<p,neutral>Hmph. Very well.");
+
+[oploc1,peng_rak_footprint_front] @red_raktuber_footprint;
+[oploc1,peng_rak_footprint_back] @red_raktuber_footprint;
+[oploc1,peng_rak_footprint_left] @red_raktuber_footprint;
+[oploc1,peng_rak_footprint_right] @red_raktuber_footprint;
+
+[label,red_raktuber_footprint]
+if (%peng_rak_quest = ^red_raktuber_started) {
+    ~chatplayer("<p,shocked>This is a massive footprint! It's got three claws... I think it's a penguin-like footprint. Larry wasn't kidding when he said a 'giant' penguin.");
+    ~chatplayer("<p,happy>I better go tell Larry that I've found proof he isn't crazy!");
+    stat_advance(hunter, ^red_raktuber_footprint_xp);
+    ~red_raktuber_set_progress(^red_raktuber_footprint);
+} else {
+    ~chatplayer("<p,neutral>I need to tell Larry what I've found here. Maybe it will convince the zookeepers to release him.");
+}

@@ -1,0 +1,27 @@
+// Hunt for Red Raktuber, part 1. Cache 786: quest config red_raktuber, questpoints=1,
+// masterquestvarpbit=peng_rak_quest,10,140 (bits 0-7 of varp peng_rak_main).
+// The stages come from the cache's multinpc and multiloc ranges on peng_rak_quest: Larry in the
+// jacket (peng_rak_larry_zoo_insane) at 1/5/10/15/20, the footprints at 10/15/20, the Chief
+// Zookeeper at 15/20. 15 (footprint inspected) and 25 (Larry released) are our picks inside those
+// ranges; the numbers themselves have no dated source.
+^red_raktuber_shown = 1
+^red_raktuber_started = 10
+^red_raktuber_footprint = 15
+^red_raktuber_released = 25
+^red_raktuber_complete = 140
+^red_raktuber_questpoints = 1
+
+// Quest list struct_695 (param_847 = 151): requires Cold War (row 117) and Sea Slug (row 94),
+// Thieving 38, Construction 45, Hunter 45.
+^red_raktuber_req_thieving = 38
+^red_raktuber_req_construction = 45
+^red_raktuber_req_hunter = 45
+// Cold War's complete value on peng_quest (bits 0-7 of peng_var), per cache 786's multinpc
+// peng_multi_larry_zoo, which hides Larry at 135.
+^red_raktuber_req_cold_war = 135
+
+// 300 Hunter experience (x10 internally), from the later wiki (rev 37051625).
+^red_raktuber_footprint_xp = 3000
+// Salt in the Wound's complete value (quest config masterquestvarpbit=slug2_main,1,14), for Larry's
+// Witchaven lines.
+^red_raktuber_salt_complete = 14

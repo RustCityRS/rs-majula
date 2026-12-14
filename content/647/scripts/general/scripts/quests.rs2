@@ -294,6 +294,9 @@ if (%mm_main >= ^mm_complete) {
 if (%wolf_quest = ^wolf_complete) {
     $questpoints = add($questpoints, ^wolf_questpoints);
 }
+if (%peng_rak_quest = ^red_raktuber_complete) {
+    $questpoints = add($questpoints, ^red_raktuber_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
