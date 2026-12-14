@@ -352,7 +352,7 @@ fn grimgnash_pecks_a_wrong_answer() {
         let t = talk_npc(
             engine,
             &mut client,
-            "grim_grimgnash_awake",
+            "grim_grimgnash",
             &["I have come for your magic feather!"],
         );
         says(&t, &["Grimgnash's feather? Human come to steal feather?"]);
@@ -372,7 +372,7 @@ fn the_story_puts_grimgnash_to_sleep_and_sylas_takes_the_feather() {
         set_stage(engine, &client, STARTED);
         full_life(engine, &client);
         let before = life::get(engine, client.pid);
-        let t = talk_npc(engine, &mut client, "grim_grimgnash_awake", &STORY);
+        let t = talk_npc(engine, &mut client, "grim_grimgnash", &STORY);
         says(
             &t,
             &[

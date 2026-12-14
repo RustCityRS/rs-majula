@@ -101,6 +101,15 @@ switch_int (~p_choice5("What do you need the feather for?", 1, "How do I find Gr
 // T: the quest's talks between the start and the end are the later parts'.
 // No source found yet: Sylas's talk while the quest is under way (the later parts fill it).
 [label,grim_sylas_progress]
+if (%grim_given_feather = 0 & inv_total(inv, grim_griffin_feather) > 0) {
+    ~chatplayer("<p,neutral>Hi, Sylas. I have Grimgnash's feather for you.");
+    inv_del(inv, grim_griffin_feather, 1);
+    %grim_given_feather = 1;
+    ~chatnpc("<p,neutral>Ah! Good work. Let me take that from you then. I still need you to find Rupert the Beard's Helmet for me.");
+    ~chatplayer("<p,neutral>Ok, I'll get that next. I have a question or two I would like to ask you.");
+    ~chatnpc("<p,neutral>Of course. Go ahead.");
+    @grim_sylas_menu;
+}
 if_close;
 
 [label,grim_sylas_after]
