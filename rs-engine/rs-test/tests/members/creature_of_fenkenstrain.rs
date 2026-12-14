@@ -4,6 +4,8 @@
 #![cfg(all(since_647, before_742))]
 
 
+use crate::client_packet;
+
 use client_packet::ClientPacket;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
@@ -230,7 +232,7 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
 }
 
 fn ready(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
-    let mut client = login(engine, name, stage);
+    let client = login(engine, name, stage);
     seasoned(engine, &client);
     set_var(engine, &client, "priestperil", 61);
     set_var(engine, &client, "haunted", 5);
