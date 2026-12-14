@@ -1,0 +1,144 @@
+// The balloon's flight: interface 470 (zep_interface, the 13 by 20 grid of the sky) and 471
+// (zep_interface_side, the controls), cache 786. Route and fuel: rs-majula-spec 647/quests/
+// led_zep.toml (the Taverley route over three screens); the dialogue: T (runescape.wiki, oldid
+// 12963474, 2015).
+// Every action moves the balloon one column right; the route is 57 actions. The balloon
+// is steered with: Logs (up 1), Sandbags (up 2), Tug (down 1), Emergency tug (down 2), Relax
+// (stay on the row). Fuel is 8 sandbags and 10 logs.
+// No source found: the obstacles' grid (rs-majula-spec gives only the route that threads them); a
+// move off the route is taken to hit something and the balloon crashes.
+// 2011's: cache 786, varbits zep_if_screen_dist (6 bits: the step here), zep_if_balloon_height (4
+// bits: the row), zep_if_current_map (4 bits: the screen), zep_if_logs, zep_if_sandbags.
+
+// The route's action at a step. Screen 1: steps 0-19; screen 2: 20-38; screen 3: 39-56.
+// Spec: s1 up2, up1, right x9, down2, right x3, down1, right x4; s2 up1, right, up1, right x10,
+// up1, right x5; s3 right x7, down2 (red rope), down1, right x3, up1, right x4, down1.
+[proc,zep_route](int $step)(int)
+switch_int ($step) {
+    case 0 : return(^zep_act_sandbags);
+    case 1, 20, 22, 33, 51 : return(^zep_act_logs);
+    case 11, 46 : return(^zep_act_emerg);
+    case 15, 47, 56 : return(^zep_act_tug);
+    case default : return(^zep_act_relax);
+}
+
+// The row each action changes the balloon's height by.
+[proc,zep_rise](int $act)(int)
+switch_int ($act) {
+    case ^zep_act_logs : return(1);
+    case ^zep_act_sandbags : return(2);
+    case ^zep_act_tug : return(-1);
+    case ^zep_act_emerg : return(-2);
+    case default : return(0);
+}
+
+// Draws the balloon on its cell.
+[proc,zep_place_balloon]
+def_int $step = %zep_if_screen_dist;
+def_int $col = $step;
+if ($step >= add(^zep_screen1, ^zep_screen2)) {
+    $col = sub($step, add(^zep_screen1, ^zep_screen2));
+} else if ($step >= ^zep_screen1) {
+    $col = sub($step, ^zep_screen1);
+}
+if_setposition(zep_interface:zep_if_balloon, add(^zep_grid_x, calc($col * ^zep_cell)), sub(^zep_grid_y, calc(%zep_if_balloon_height * ^zep_cell)));
+
+// Fly (the basket's Use): ten logs and a tinderbox, not over 40 kg.
+// T: "The balloon needs ten normal logs for fuel ... you must not have more than 40kg with you ...
+// bring [a tinderbox]. We need it to light the fire."
+// No source found: the messages.
+[oploc1,zep_basket_entrana]
+if (%zep_quest ! ^zep_instructions) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (inv_total(inv, tinderbox) < 1) {
+    mes("You need a tinderbox to light the fire.");
+    return;
+}
+if (inv_total(inv, logs) < ^zep_logs) {
+    mes("You need ten logs for the fire.");
+    return;
+}
+// Inventory weight counts the logs still in the backpack; they burn in the balloon's bowl.
+if (sub(weight(), calc(^zep_logs * 2000)) > ^zep_max_weight) {
+    mes("You are carrying too much for the balloon to lift.");
+    return;
+}
+inv_del(inv, logs, ^zep_logs);
+%zep_if_logs = ^zep_logs;
+%zep_if_sandbags = ^zep_sandbags;
+%zep_if_screen_dist = 0;
+%zep_if_current_map = 0;
+%zep_if_balloon_height = ^zep_start_row;
+if_openmain_side(zep_interface, zep_interface_side);
+~zep_place_balloon;
+
+// One action. Only while the interface is open, i.e. flying.
+[proc,zep_act](int $act)
+if (%zep_quest ! ^zep_instructions) {
+    return;
+}
+// No logs or sandbags left: "you will not be able to go up any longer".
+if ($act = ^zep_act_logs & %zep_if_logs < 1) {
+    return;
+}
+if ($act = ^zep_act_sandbags & %zep_if_sandbags < 1) {
+    return;
+}
+def_int $step = %zep_if_screen_dist;
+if ($act ! ~zep_route($step)) {
+    queue(zep_crash, 0, 0);
+    return;
+}
+if ($act = ^zep_act_logs) {
+    %zep_if_logs = sub(%zep_if_logs, 1);
+}
+if ($act = ^zep_act_sandbags) {
+    %zep_if_sandbags = sub(%zep_if_sandbags, 1);
+}
+%zep_if_balloon_height = add(%zep_if_balloon_height, ~zep_rise($act));
+$step = add($step, 1);
+if ($step >= ^zep_steps) {
+    queue(zep_landed, 0, 0);
+    return;
+}
+%zep_if_screen_dist = $step;
+if ($step >= add(^zep_screen1, ^zep_screen2)) {
+    %zep_if_current_map = 2;
+} else if ($step >= ^zep_screen1) {
+    %zep_if_current_map = 1;
+}
+~zep_place_balloon;
+
+[if_button1,zep_interface_side:zep_btn_logs] ~zep_act(^zep_act_logs);
+[if_button1,zep_interface_side:zep_btn_sandbags] ~zep_act(^zep_act_sandbags);
+[if_button1,zep_interface_side:zep_btn_tug] ~zep_act(^zep_act_tug);
+[if_button1,zep_interface_side:zep_btn_tug_emerg] ~zep_act(^zep_act_emerg);
+[if_button1,zep_interface_side:zep_btn_relax] ~zep_act(^zep_act_relax);
+
+// Bail: "Just make sure you come back to Entrana so we can try again." The logs are lost.
+[if_button1,zep_interface_side:zep_btn_close]
+if_close;
+p_telejump(^zep_entrana);
+
+// A crash: Auguste's line and the walk back (T, Crash Site).
+// No source found: where the crash site is (T: "I'm near Falador!"); the player is put back on
+// Entrana at once.
+[queue,zep_crash]
+if_close;
+~mesbox("The balloon crashes.");
+~chatnpc_specific("Auguste", zep_piccard, "<p,neutral>Well, that didn't go as planned.");
+~chatplayer("<p,neutral>So what now? How will we get the balloon back?");
+~chatnpc_specific("Auguste", zep_piccard, "<p,neutral>I'll have to get one of the monks to come pick it up. You head back on your own; just follow the path. I'll meet you back at Entrana.");
+mes("You walk away from the crash site.");
+~chatplayer("<p,neutral>The crash must have really sent us off course. I'm near Falador!");
+p_telejump(^zep_entrana);
+
+// The landing: the quest moves to its finish.
+// 2011's: cache 786, varbit zep_multi_piccard: the Taverley basket and balloon show at 1 and 2.
+[queue,zep_landed]
+if_close;
+%zep_multi_piccard = 2;
+~zep_set_progress(^zep_flown);
+p_telejump(^zep_entrana);

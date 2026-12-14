@@ -1,0 +1,73 @@
+// Enlightened Journey's stages: varbit zep_quest (bits 0-7 of varp zep_var).
+// 2011's: cache 786, quest config 107 (masterquestvarpbit=zep_quest,5,200): started at 5, complete
+// at 200; questpoints=1; quest list row 40 (ql4_getprogress's `case 40` reads %zep_quest, 200).
+^zep_not_started = 0
+^zep_started = 5
+// No source found: our own stage values from here to ^zep_flown (the wiki's transcript gives the
+// order, not the numbers).
+// Materials for the origami balloon shown.
+^zep_origami = 10
+// First test done: the second needs 2 papyrus and the sack of potatoes.
+^zep_second_test = 15
+// Both tests done: the balloon's materials and the willow wanted.
+^zep_materials = 20
+// Materials handed over: the willow branches wanted.
+^zep_willow = 25
+// Basket built: the flight is next (10 logs, a tinderbox, 40 kg).
+^zep_instructions = 30
+// Landed: Auguste's thanks and the reward wait.
+^zep_flown = 35
+^zep_complete = 200
+^zep_questpoints = 1
+
+// Start requirements: 647's quest config 107 (rs-majula-spec 647/quests/led_zep.toml).
+^zep_req_qp = 21
+^zep_req_firemaking = 20
+^zep_req_farming = 30
+^zep_req_crafting = 36
+
+// Rewards: rs-majula-spec 647/quests/led_zep.toml, in tenths of an xp point.
+^zep_reward_crafting = 20000
+^zep_reward_farming = 30000
+^zep_reward_woodcutting = 15000
+^zep_reward_firemaking = 40000
+
+// Transcript (runescape.wiki, oldid 12963474, 2015): the test balloons, the balloon's materials
+// and the flight's fuel. "ten pieces of silk", "eight sandbags", "ten normal logs", "not more than
+// 40kg" (40000 grams here).
+^zep_test_papyrus = 3
+^zep_silk = 10
+^zep_sandbags = 8
+^zep_logs = 10
+^zep_max_weight = 40000
+// 2015 transcript: "you'll have to pay me 30,000 coins for a new one".
+^zep_sapling_cost = 30000
+// T: "cut twelve branches from it using secateurs".
+^zep_branches = 12
+
+// The flight: the interface has a 13 by 20 grid, rows 0-12 from the bottom, 20 columns, cells
+// 24 px, first cell at x=13 and y=296 (cache interface 470).
+^zep_cell = 24
+^zep_grid_x = 13
+^zep_grid_y = 296
+// Actions on the route: each moves the balloon one column right (rs-majula-spec 647/quests/
+// led_zep.toml). 20, 19 and 18 columns on the three screens: 57 in all.
+^zep_screen1 = 20
+^zep_screen2 = 19
+^zep_screen3 = 18
+^zep_steps = 57
+// No source found: derived from the route's net altitude change of 0 and "one space above the
+// landing pad": the balloon starts on row 1, the pad is row 0.
+^zep_start_row = 1
+
+// The actions: logs (up 1), sandbags (up 2), tug (down 1), emergency tug (down 2), relax (right).
+^zep_act_relax = 0
+^zep_act_logs = 1
+^zep_act_sandbags = 2
+^zep_act_tug = 3
+^zep_act_emerg = 4
+
+// Where the flight starts and ends the player: Entrana beside Auguste (he spawns at 2808,3355, square
+// 43_52 tile 56,27). No source found: the tile beside him; the transcript only has the crash walk
+// end near Falador and "I'll meet you back at Entrana".
+^zep_entrana = 0_43_52_55_27

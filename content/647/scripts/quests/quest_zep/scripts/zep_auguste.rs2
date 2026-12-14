@@ -1,0 +1,212 @@
+// Auguste (zep_piccard, npc 5049), on Entrana (2808,3355): the quest's talks. Every line is the
+// transcript's (T: runescape.wiki, "Transcript: Enlightened Journey", oldid 12963474, 2015, the
+// oldest revision there is). No 2011 recording of it was found.
+// No source found: any chathead expression (every line is neutral).
+// No source found: what Auguste says to a player short of the start requirements or of an item
+// (the transcript has only the lists he gives); those lines are ours and are marked.
+[opnpc1,zep_piccard]
+switch_int (%zep_quest) {
+    case ^zep_not_started : @zep_start;
+    case ^zep_started : @zep_collect;
+    case ^zep_origami : @zep_origami_talk;
+    case ^zep_second_test : @zep_second_test_talk;
+    case ^zep_materials : @zep_materials_talk;
+    case ^zep_willow : @zep_willow_talk;
+    case ^zep_instructions : @zep_instructions_talk;
+    case ^zep_flown : @zep_finish;
+    case default : @zep_after;
+}
+
+[label,zep_start]
+~chatnpc("<p,neutral>Greetings! Would you like to be my number one accomplice? I mean, assistant?");
+~chatplayer("<p,neutral>Who are you?");
+~chatnpc("<p,neutral>I am Auguste. I am going to be the first balloonist in all of Runescape!");
+~chatplayer("<p,neutral>Balloo - what? I thought only monks lived on Entrana.");
+~chatnpc("<p,neutral>Well, they do..I was a monk. But I'm so sick of living on this island! I want to explore new frontiers!");
+~chatplayer("<p,neutral>And go where no man has gone before?");
+~chatnpc("<p,neutral>Maybe! That sounds good. I was thinking just over to Taverley, though.");
+~chatplayer("<p,neutral>Why not take the boat then?");
+~chatnpc("<p,neutral>Ugh! Ocean! Don't talk to me about the ocean..oh..dear..I think I feel ill.");
+~chatplayer("<p,neutral>Whoa, ok, no ocean. How exactly are you going to get off the island, then?");
+~chatnpc("<p,neutral>I have devised a new way to travel. But I need an assistant balloonist to help me build my design. Are you an experienced adventurer willing to help me?");
+def_int $option = ~p_choice2("Yes! Sign me up.", 1, "No, thanks.", 2);
+if ($option = 2) {
+    return;
+}
+// Quest config 107's start requirements: rs-majula-spec 647/quests/led_zep.toml.
+// No source found: the refusal's wording.
+if (%qp < ^zep_req_qp | stat(firemaking) < ^zep_req_firemaking | stat_base(farming) < ^zep_req_farming | stat(crafting) < ^zep_req_crafting) {
+    ~chatnpc("<p,neutral>Hmm, you don't look experienced enough. Come back with 21 quest points, 20 Firemaking, 30 Farming (unboosted) and 36 Crafting.");
+    return;
+}
+~chatplayer("<p,neutral>Yes! Sign me up.");
+~chatnpc("<p,neutral>Wonderful! Let's get started.");
+~chatplayer("<p,neutral>Wait. I still don't know exactly what we're doing.");
+~chatnpc("<p,neutral>Of course, of course, how foolish of me. Well, we are going to make a balloon.");
+~chatplayer("<p,neutral>Which is what exactly?");
+~chatnpc("<p,neutral>Let me show you!");
+~chatplayer("<p,neutral>How exactly do you plan to get to Taverley in that? How will it work?");
+~chatnpc("<p,neutral>Have you noticed how ashes float above fires for long periods of time?");
+~chatplayer("<p,neutral>Err, no. I can't see that kind of detail.");
+~chatnpc("<p,neutral>You don't? Oh...well...it's just, they rise, you know, from the fire... Maybe you should pay more attention to things!");
+~chatplayer("<p,neutral>What's your point?");
+~chatnpc("<p,neutral>Don't you see? It's the hot air! It rises, taking the ashes with it. I had this epiphany while I was at the glass blower's house. If we pump hot air into an envelope it will rise because it is lighter than the cold air around it.");
+~chatplayer("<p,neutral>Come again?");
+~chatnpc("<p,neutral>We are going to sew a big sack and light a fire under it. Once the sack fills with hot air it will begin to rise, taking us along with it in the basket.");
+~chatplayer("<p,neutral>You seem pretty confident about this. Have you tested it?");
+~chatnpc("<p,neutral>Well, no. You see, I don't have the materials here to make any test balloons. That's where you come in! You are going to collect materials for two test runs of the balloon. You will need to get three sheets of papyrus, one ball of wool, one full sack of potatoes, and one unlit candle.");
+~chatplayer("<p,neutral>What am I supposed to do with all that junk?");
+~chatnpc("<p,neutral>When you have all of it, bring it to me and I'll explain what to do next. Any questions?");
+~chatplayer("<p,neutral>Where do I get all this stuff?");
+~chatnpc("<p,neutral>You're the adventurer, you should know! Think of logical places, like, churches; they have tons of candles.");
+~zep_set_progress(^zep_started);
+
+// Origami Experiments, first half.
+[label,zep_collect]
+~chatnpc("<p,neutral>Have you gotten the materials?");
+if (inv_total(inv, papyrus) < ^zep_test_papyrus | inv_total(inv, ball_of_wool) < 1 | inv_total(inv, sack_potato_10) < 1 | inv_total(inv, unlit_candle) < 1) {
+    ~chatplayer("<p,neutral>Not yet.");
+    // No source found: this line (T has "Where do I get all this stuff?" and its answer).
+    ~chatnpc("<p,neutral>You will need three sheets of papyrus, one ball of wool, one full sack of potatoes, and one unlit candle.");
+    return;
+}
+~chatplayer("<p,neutral>Yes.");
+~chatnpc("<p,neutral>Good, you have everything! Now, I need you to create an origami balloon.");
+~chatplayer("<p,neutral>How do you make the origami balloon?");
+~chatnpc("<p,neutral>First, use the papyrus on the ball of wool. The papyrus is folded into an origami box and the yarn will support the heat source. Next, add the unlit candle to the balloon structure. It will act as the heat source. Once you have done that let me know and we will begin our experiment.");
+~zep_set_progress(^zep_origami);
+
+[label,zep_origami_talk]
+if (inv_total(inv, zep_test_balloon) < 1) {
+    // No source found: this line.
+    ~chatnpc("<p,neutral>Use the papyrus on the ball of wool, then add the unlit candle to the balloon structure, and let me know.");
+    return;
+}
+~chatplayer("<p,neutral>I finished the origami balloon!");
+~chatnpc("<p,neutral>Wonderful! I'll take that, and we'll conduct our first experiment.");
+inv_del(inv, zep_test_balloon, 1);
+// T's "[Cutscene]": the origami balloon's flight is not sourced beyond the words after it.
+~chatnpc("<p,neutral>That was perfect. My hypothesis was right!");
+~chatplayer("<p,neutral>Did you not see the burning?");
+~chatnpc("<p,neutral>One more test. Then we shall proceed.");
+~chatplayer("<p,neutral>Burning? Fire? Hello?");
+~chatnpc("<p,neutral>We shall meekly go! No...no...it needs to sound grander. We shall cautiously go...");
+~chatplayer("<p,neutral>We're doomed.");
+~zep_set_progress(^zep_second_test);
+@zep_second_test_talk;
+
+[label,zep_second_test_talk]
+~chatnpc("<p,neutral>Do you have the other two sheets of papyrus and a full sack of potatoes?");
+if (inv_total(inv, papyrus) < 2 | inv_total(inv, sack_potato_10) < 1) {
+    // No source found: the player's refusal.
+    ~chatplayer("<p,neutral>Not yet.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I have them here.");
+~chatnpc("<p,neutral>Commendable. If I may have those, I will construct this experiment.");
+inv_del(inv, papyrus, 2);
+inv_del(inv, sack_potato_10, 1);
+// T's "[Cutscene]": "Angry mob: Destroy the floating thing!" and the mob destroying the balloon.
+// The cutscene's sets (npcs 5058-5061, seqs 5109-5157) are not sourced as a scene.
+~mesbox("Angry mob: Destroy the floating thing!");
+~chatplayer("<p,neutral>Well, that went down like a lead balloon.");
+~chatplayer("<p,neutral>Those peasants... where did they come from?");
+~chatnpc("<p,neutral>Ahh, the flash mob phenomenon. Many have hypothesized that they are beings of great power sent to smite those who question the gods.");
+~chatplayer("<p,neutral>And this isn't worrying because...?");
+~chatnpc("<p,neutral>Don't worry! I know exactly what I'm doing. Those experiments went extraordinarily well.");
+~chatplayer("<p,neutral>Was I the ONLY one who saw them burning? BURNING???");
+~chatnpc("<p,neutral>Yes, very well indeed. Now we will start building the balloon that will carry us off the island. This task will be much greater than the last two. I hope you are prepared for it.");
+~chatplayer("<p,neutral>This is madness.");
+~chatnpc("<p,neutral>You need to get the following items: yellow dye, red dye, ten pieces of silk, a clay bowl and eight sandbags.");
+~chatnpc("<p,neutral>Sandbags can be made by getting empty sacks and filling them at the sand pit here on Entrana. However, there are other sand pits around the world that will work as well; there is one in Yanille, Rellekka, and Zanaris. You can bring items back to me as you get them, while you are waiting for the tree to grow.");
+~chatplayer("<p,neutral>What tree?");
+~chatnpc("<p,neutral>I am going to give you a willow sapling and a basket of apples. You must plant the willow sapling at a tree patch. If you give the basket of apples to the gardener near the patch, he will look after the tree for you while it grows. Don't lose the sapling! It took me a long time to save up enough for one. If you do, you'll have to pay me 30,000 coins for a new one. Once the tree is fully grown, cut twelve branches from it using secateurs. Bring the branches back here and use them on the metal frame on the platform to create the basket. Here you go. Now be very careful not to lose it!");
+inv_add(inv, zep_plantpot_willow_sapling, 1);
+inv_add(inv, basket_apple_5, 1);
+~zep_set_progress(^zep_materials);
+
+// Making the Balloon / Getting the Materials.
+[label,zep_materials_talk]
+~chatnpc("<p,neutral>Do you have anything for me?");
+def_int $option = ~p_choice2("Yes, I want to give you some items.", 1, "I'm having some trouble finding some of the items.", 2);
+if ($option = 2) {
+    @zep_help;
+}
+~chatplayer("<p,neutral>Yes, I want to give you some items.");
+// No source found: the order, or whether partial hand-ins are kept (no varbit or varp for them was
+// found); he takes everything at once.
+if (inv_total(inv, yellowdye) < 1 | inv_total(inv, reddye) < 1 | inv_total(inv, silk) < ^zep_silk | inv_total(inv, bowl_empty) < 1 | inv_total(inv, zep_sandbag) < ^zep_sandbags) {
+    ~chatnpc("<p,neutral>I still need yellow dye, red dye, ten pieces of silk, a clay bowl and eight sandbags, all together.");
+    return;
+}
+inv_del(inv, yellowdye, 1);
+inv_del(inv, reddye, 1);
+inv_del(inv, silk, ^zep_silk);
+inv_del(inv, bowl_empty, 1);
+inv_del(inv, zep_sandbag, ^zep_sandbags);
+~chatplayer("<p,neutral>Here's the dye.");
+~chatnpc("<p,neutral>Ah, wonderful, yellow dye. Thank you. Red dye! Thank you.");
+~chatplayer("<p,neutral>Here are the sandbags.");
+~chatnpc("<p,neutral>Sandbags, thank you. This will allow us to change height.");
+~chatplayer("<p,neutral>Here's the silk.");
+~chatnpc("<p,neutral>Silk for the balloon, thank you.");
+~chatplayer("<p,neutral>Here's the bowl.");
+~chatnpc("<p,neutral>Ah the bowl. This will be used to hold the fuel while it heats the air in the balloon. That's the last of it! You just need to build the basket and I can finish the balloon! How are you getting on with the willow?");
+if (inv_total(inv, willow_branch) < ^zep_branches) {
+    ~chatplayer("<p,neutral>Fine thanks.");
+    ~zep_set_progress(^zep_willow);
+    // No source found: this line.
+    ~chatnpc("<p,neutral>Great! Bring me the branches when the tree is grown.");
+    return;
+}
+~chatplayer("<p,neutral>Fine thanks.");
+~zep_set_progress(^zep_willow);
+~chatnpc("<p,neutral>Great! Bring the branches back here and use them on the metal frame on the platform to create the basket.");
+
+[label,zep_help]
+~chatplayer("<p,neutral>I'm having some trouble finding some of the items.");
+def_int $item = ~p_choice4("Dye", 1, "Sandbags", 2, "Silk", 3, "Bowl", 4);
+switch_int ($item) {
+    case 1 : ~chatnpc("<p,neutral>I was told a while ago that there was a witch who made dye in Draynor Village. Maybe you should start by looking there.");
+    case 2 : ~chatnpc("<p,neutral>Sandbags can be made by getting empty sacks and filling them at the sandpit here on Entrana. However, there are other sand pits around the world that will work as well; there is one in Yanille, Rellekka, and Zanaris.");
+    case 3 : ~chatnpc("<p,neutral>Hmm, I believe silk is imported from the desert. Perhaps someone there can tell you where to find it.");
+    case 4 : ~chatnpc("<p,neutral>I think there is a spare one in the glass blower's house. I rent a room from him there, so I don't think he'll mind you taking it.");
+}
+
+[label,zep_willow_talk]
+~chatnpc("<p,neutral>How are you getting on with the willow?");
+// No source found: this answer and Auguste's reply.
+~chatplayer("<p,neutral>Still growing.");
+~chatnpc("<p,neutral>Once the tree is fully grown, cut twelve branches from it using secateurs. Bring the branches back here and use them on the metal frame on the platform to create the basket.");
+
+// Instructions.
+[label,zep_instructions_talk]
+~chatnpc("<p,neutral>Well, let's get going!");
+~chatplayer("<p,neutral>Wait; tell me what we're doing.");
+~chatnpc("<p,neutral>Theoretically, we are ready for the maiden voyage.");
+~chatplayer("<p,neutral>Theoretically?");
+~chatnpc("<p,neutral>Well, of course. With you piloting I am sure we will survive.");
+~chatplayer("<p,neutral>WHAT!? This is your balloon! Why aren't you going to pilot it? And what do mean 'survive'? You never said anything about me flying this bird!");
+~chatnpc("<p,neutral>Don't be silly. I'm not going to pilot it. We will be safe in the basket, the only thing we will lose are the logs. You will pilot it, won't you?");
+~chatplayer("<p,neutral>Fine, I will. So how do I control the balloon?");
+~chatnpc("<p,neutral>Wonderful! Let me explain my hypothesis on how to control a balloon.");
+~chatplayer("<p,neutral>Oh no, not another hypothesis!");
+~chatnpc("<p,neutral>The balloon needs ten normal logs for fuel. I believe the balloon will be controlled based on weight, so you must not have more than 40kg with you. Also, I seem to have lost my tinderbox, do you think you could bring one? We need it to light the fire.");
+~chatplayer("<p,neutral>And here, I thought all the legwork was done. Fine, I'll bring a tinderbox.");
+~chatnpc("<p,neutral>Right! So, the balloon mechanics. Your prime direction will always be to land the balloon on the target at the end of our route. I've written to some friends in Taverley who have kindly painted one on the ground there. We must avoid everything, because the balloon is very fragile. Even clouds will be dangerous! But if my calculations are correct, we will be able to squeeze through some surprising spaces, if you pilot it well. Those sandbags you made earlier will give the balloon a big lift when dropped, whereas adding the logs will only make it rise a little bit. But don't use them up too quickly! We have no way of replenishing them. If you do run out of logs and sandbags you will not be able to go up any longer. Just make the best of it and hope we can make it to our destination without going upwards. I've added two ropes, the red one is an emergency rope, it will let the hot air out of the balloon and we will drop quickly. The other rope will only drop us a little. If we get into tribb...beg your pardon, trouble, in all likelihood we will crash. But do not fear! We should be fine. Just make sure you come back to Entrana so we can try again.");
+~chatplayer("<p,neutral>Okay.");
+// The balloon on the platform is the way to fly.
+// No source found: this line (the flight starts at the basket).
+~chatnpc("<p,neutral>Use the basket on the platform when you are ready, with ten logs, your tinderbox and no more than 40kg on you.");
+
+// Finishing.
+[label,zep_finish]
+~chatnpc("<p,neutral>We have traveled in a way that no man has traveled before! The next step will be to go where no men have gone before. Player, it has been a privilege flying with you. For all your hard work, I give you this jacket and cap for future ballooning adventures.");
+queue(zep_quest_complete, 0, 0);
+
+// After the quest.
+[label,zep_after]
+~chatplayer("<p,neutral>So what are you going to do now?");
+~chatnpc("<p,neutral>I am considering starting a balloon enterprise. People all over Runescape will be able to travel in a new, exciting way. As my first assistant, you will always be welcome to use a balloon. You'll have to bring your own fuel, though.");
+~chatplayer("<p,neutral>Thanks!");
+~chatnpc("<p,neutral>I will base my operations in Entrana. If you'd like to travel to new places, come see me there. Do you want to use the balloon? Just so you know, some locations require special logs and high Firemaking skills.");
