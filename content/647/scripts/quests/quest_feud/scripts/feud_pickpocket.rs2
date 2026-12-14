@@ -1,0 +1,109 @@
+// The Feud: the three pickpockets and the street urchin. The success roll and the messages of
+// the villagers are not in the transcript and are on the PR's For-Tyler list. Source tags:
+// T = runescape.wiki Transcript:The Feud rev 9602129.
+[opnpc3,feud_villager_1_1] @feud_pickpocket;
+[opnpc3,feud_villager_1_2] @feud_pickpocket;
+[opnpc3,feud_villager_1_3] @feud_pickpocket;
+[opnpc3,feud_villager_2_1] @feud_pickpocket;
+[opnpc3,feud_villager_2_2] @feud_pickpocket;
+[opnpc3,feud_villager_2_3] @feud_pickpocket;
+[opnpc3,feud_villager_3_1] @feud_pickpocket;
+[opnpc3,feud_villager_3_2] @feud_pickpocket;
+[opnpc3,feud_villager_3_3] @feud_pickpocket;
+[opnpc4,feud_villager_1_2] @feud_lure;
+[opnpc4,feud_villager_1_3] @feud_lure;
+[opnpc4,feud_villager_2_2] @feud_lure;
+[opnpc4,feud_villager_2_3] @feud_lure;
+[opnpc4,feud_villager_3_2] @feud_lure;
+[opnpc4,feud_villager_3_3] @feud_lure;
+[opnpc5,feud_villager_1_3] @feud_knockout;
+[opnpc5,feud_villager_2_3] @feud_knockout;
+[opnpc5,feud_villager_3_3] @feud_knockout;
+
+[label,feud_pickpocket]
+if (%feud_var < ^feud_pickpocket_job | %feud_var >= ^feud_pick3_done) {
+    mes("You don't need to pickpocket the villagers."); 
+    return;
+}
+if (%feud_var = ^feud_pick2_done) {
+    mes("The villagers have wised up to that. Perhaps a spot of cunning and a bit of brute force would work better.");
+    return;
+}
+if (%feud_var = ^feud_pick1_done & %feud_distracted = 0) {
+    mes("The villager is watching too closely. Perhaps he could be distracted.");
+    return;
+}
+anim(human_pickpocket, 0);
+p_delay(2);
+if (%feud_var = ^feud_pickpocket_job) {
+    %feud_var = ^feud_pick1_done;
+    %feud_npc_multi = 1;
+} else {
+    %feud_var = ^feud_pick2_done;
+    %feud_distracted = 0;
+}
+mes("You pick the villager's pocket.");
+~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);
+
+[label,feud_lure]
+if (%feud_var < ^feud_pickpocket_job | %feud_var >= ^feud_pick3_done) {
+    return;
+}
+~chatplayer("<p,quiz>Psst. Come here, I want to show you something."); // T
+~chatnpc("<p,quiz>What is it?"); // T
+~chatplayer("<p,happy>It's a surprise! Follow me."); // T
+%feud_distracted = 1;
+
+[label,feud_knockout]
+if (%feud_var ! ^feud_pick2_done) {
+    mes("There is no need to knock out the villagers.");
+    return;
+}
+if (inv_total(worn, blackjack_oak) = 0 & inv_total(worn, blackjack_willow) = 0) {
+    mes("You need to wield a blackjack to knock out the villager.");
+    return;
+}
+anim(human_pickpocket, 0);
+p_delay(2);
+%feud_var = ^feud_pick3_done;
+mes("You knock out the villager and pick his pocket.");
+~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);
+
+// The street urchin distracts a villager for 10 coins.
+[opnpc1,feud_street_urchin]
+if (%feud_var < ^feud_pickpocket_job) {
+    ~chatplayer("<p,happy>Hello.");
+    return;
+}
+if (%feud_var ! ^feud_pick1_done) {
+    ~chatplayer("<p,happy>Hey there!"); // T
+    ~chatnpc("<p,happy>Did you see the way I distracted that guy? Man I'm one smooth operator."); // T
+    return;
+}
+if (%feud_urchin_again = 1) {
+    ~chatplayer("<p,happy>Hey there!"); // T
+    ~chatnpc("<p,happy>Hi! Do you want to go rob some more people? I could do with some more money."); // T
+    ~chatplayer("<p,happy>Ok, let's do it again."); // T
+    @feud_urchin_pay;
+}
+~chatplayer("<p,quiz>Hey kid, come here!"); // T
+~chatnpc("<p,quiz>What do you want?"); // T
+~chatplayer("<p,quiz>I need a little help, do you want to make some easy money?"); // T
+~chatnpc("<p,neutral>That depends."); // T
+~chatplayer("<p,neutral>Do you see that villager over there? Well if you could distract him for a bit I'll give you 10 gold coins."); // T
+~chatnpc("<p,quiz>Is that it?"); // T
+~chatplayer("<p,neutral>Ya it's simple but just do it and do it right."); // T
+~chatnpc("<p,neutral>Ya, I see them. Give me a sec."); // T
+@feud_urchin_pay;
+
+[label,feud_urchin_pay]
+if (inv_total(inv, coins) < 10) {
+    ~chatnpc("<p,neutral>So where's my money?"); // T
+    ~mesbox("You need 10 coins.");
+    return;
+}
+inv_del(inv, coins, 10);
+%feud_distracted = 1;
+%feud_urchin_again = 1;
+~chatnpc("<p,happy>Hey you, camel features! Come here."); // T
+~chatnpc("<p,quiz>What me?"); // T

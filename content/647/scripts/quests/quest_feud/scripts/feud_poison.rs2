@@ -1,0 +1,229 @@
+// The Feud: the poison chain (snake charmer, kebab seller, camel dung, hag, barman, the beer).
+// Source tags: T = runescape.wiki Transcript:The Feud rev 9602129. The order of the chain follows
+// the spec's wiki-derived text (snake, poisoned dung, poison, beer).
+
+// Ali the Hag.
+[opnpc1,ali_the_hag]
+if (%feud_var < ^feud_operator_told | %feud_var >= ^feud_beer_poisoned) {
+    ~chatplayer("<p,happy>Good day, Ali.");
+    ~chatnpc("<p,neutral>Good day to you too adventurer."); // T
+    return;
+}
+switch_int (%feud_var) {
+    case ^feud_operator_told : @feud_hag_services;
+    case ^feud_hag_asked : @feud_hag_snake;
+    case ^feud_snake_given : @feud_hag_poison;
+    case default :
+        ~chatplayer("<p,happy>Good day, Ali.");
+        ~chatnpc("<p,neutral>Good day to you too adventurer."); // T
+}
+
+[opnpcu,ali_the_hag] @feud_hag_use;
+
+[label,feud_hag_services]
+~chatplayer("<p,happy>Good day, old hag."); // T
+~chatnpc("<p,angry>Old hag indeed! I have a name you know!"); // T
+~chatplayer("<p,quiz>Let me guess it wouldn't be Ali would it?"); // T
+~chatnpc("<p,angry>Well how else would you abbreviate Alice then? And no, you can't call me Al! Now what do you want from me then? A hex? A spot potion? Power, beauty, eternal youth or something else drab like that?"); // T
+~chatplayer("<p,neutral>Actually I just want your help to, erm, remove someone. It's simple enough!"); // T
+~chatnpc("<p,neutral>Ahh, I see. But that is rarely a simple matter. Extinguishing the flame of life is simple, but people rarely wish to face the consequences, and I doubt you are any different."); // T
+~chatplayer("<p,neutral>Well, yes, I would like it carried out in a manner which would draw no suspicion to me."); // T
+~chatnpc("<p,happy>Well now this is getting interesting. I'd recommend a poisoning. Who do you wish dead? I need to know so that I can tailor a poison to their specific needs!"); // T
+~chatplayer("<p,neutral>'Traitorous Ali' please."); // T
+~chatnpc("<p,angry>Please? Never have I heard a more inappropriate use of that foul word. Traitorous Ali you say... I believe he should be easily gotten rid of."); // T
+~chatplayer("<p,quiz>So what payment do you require?"); // T
+~chatnpc("<p,happy>None, I will extract much pleasure from his passing, just bring me the ingredients I require."); // T
+~chatplayer("<p,quiz>So what do you need?"); // T
+~chatnpc("<p,neutral>Ah, impatience! Traitorous Ali's time is indeed nigh. Firstly bring me some snake venom, which will act as the main toxin."); // T
+~chatplayer("<p,quiz>Where would I get some snake poison?"); // T
+~chatnpc("<p,neutral>From a snake perhaps?"); // T
+~chatplayer("<p,quiz>What I meant was how do I extract the poison from the snake?"); // T
+~chatnpc("<p,angry>Sheesh! You'd never make a chemist, never mind an alchemist. Just bring me a snake, with teeth in its head and don't even think of giving me that snake charmer's pet worm, it's about as dangerous as a rubber knife."); // T
+%feud_var = ^feud_hag_asked;
+%feud_metwitch = 1;
+~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);
+
+[label,feud_hag_snake]
+if (inv_total(inv, basket_with_snake) = 0) {
+    ~chatnpc("<p,neutral>Just bring me a snake, with teeth in its head and don't even think of giving me that snake charmer's pet worm, it's about as dangerous as a rubber knife."); // T
+    return;
+}
+~chatplayer("<p,happy>Good day, Ali."); // T
+~chatnpc("<p,neutral>Good day to you too adventurer."); // T
+~chatplayer("<p,neutral>Ok I have the snake, now what else do you need?"); // T
+@feud_hag_take_snake;
+
+[label,feud_hag_take_snake]
+~chatnpc("<p,happy>Ah yes that snake will do just fine, a nice agonising death for Ali of course. I'd never kill a fellow vindictive, nasty soul such as Snuggles the snake here!"); // T
+~chatplayer("<p,neutral>Am, yes, well is there anything else I can get?"); // T
+~chatnpc("<p,neutral>Ah yes, now that I have the toxin I need something to hide its trace, fresh camel dung should do the job."); // T
+~chatplayer("<p,shock>What? That's disgusting."); // T
+~chatnpc("<p,angry>Do you want the poison or not?"); // T
+~chatplayer("<p,neutral>Ok ok, I'll get some."); // T
+~chatnpc("<p,neutral>And don't forget it has to be fresh. Now are you going to give me the snake or not?"); // T
+~chatplayer("<p,neutral>Oops I almost forgot."); // T
+inv_del(inv, basket_with_snake, 1);
+mes("You hand over the basket with the charmed snake over to the old hag."); // T
+%feud_var = ^feud_snake_given;
+~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);
+
+[label,feud_hag_poison]
+if (inv_total(inv, feud_camel_poison_pooh_bucket) = 0) {
+    ~chatnpc("<p,neutral>Ah yes, now that I have the toxin I need something to hide its trace, fresh camel dung should do the job."); // T
+    return;
+}
+@feud_hag_swap;
+
+[label,feud_hag_swap]
+~chatplayer("<p,happy>Good day, Ali."); // T
+~chatnpc("<p,happy>Good day to you too adventurer. I have the poison already mixed, I just needed the ingredients to prepare another batch, you wouldn't believe the demand, its been murder."); // T
+~chatplayer("<p,angry>That's not even remotely funny."); // T
+~chatnpc("<p,happy>Sorry, I've been dying to say that for ages."); // T
+~chatplayer("<p,angry>Just stop. Thanks for the potion and good day to you."); // T
+~chatnpc("<p,neutral>Now remember. This poison isn't designed to be used on a weapon. In fact it's not a contact poison at all. You'll have to do more than just smear it on a blade!"); // T
+~chatplayer("<p,happy>Ok, and thanks again."); // T
+inv_del(inv, feud_camel_poison_pooh_bucket, 1);
+inv_add(inv, poison_from_hag, 1);
+mes("You receive a vial of poison from the witch in return for the bucket of fresh camel dung."); // T
+%feud_var = ^feud_poison_got;
+~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);
+
+[label,feud_hag_use]
+if (last_useitem = basket_with_snake & %feud_var = ^feud_hag_asked) {
+    @feud_hag_take_snake;
+}
+if (last_useitem = feud_camel_poison_pooh_bucket & %feud_var = ^feud_snake_given) {
+    @feud_hag_swap;
+}
+~chatnpc("<p,neutral>No thanks, I don't want that right now.");
+
+// Ali the Snake Charmer.
+[opnpc1,ali_the_snake_charmer]
+~chatplayer("<p,happy>Wow a snake charmer. Can I have a go? Can I have a go? Please?"); // T
+mes("The snake charmer fails to acknowledge you, he seems too deep into the music to notice you."); // T
+
+[oplocu,feud_money_bowl]
+if (last_useitem ! coins | %feud_var < ^feud_hag_asked) {
+    return;
+}
+if (inv_total(inv, snake_flute) > 0 | inv_total(inv, basket_for_snake) > 0 | inv_freespace(inv) < 2) {
+    return;
+}
+mes("The snake charmer snaps out of his trance and directs his full attention to you."); // T
+~chatplayer("<p,happy>Wow a snake charmer. Can I have a go? Can I have a go? Please?"); // T
+~chatnpc("<p,neutral>If it means that you'll leave me alone, I would give you my snake charming super starter kit complete with flute and basket."); // T
+inv_add(inv, snake_flute, 1);
+inv_add(inv, basket_for_snake, 1);
+mes("The snake charmer gives you a snake charming flute and basket."); // T
+
+[opnpcu,feud_desert_snake]
+if (last_useitem = snake_flute & inv_total(inv, basket_for_snake) > 0 & %feud_var >= ^feud_hag_asked) {
+    inv_del(inv, basket_for_snake, 1);
+    inv_add(inv, basket_with_snake, 1);
+    mes("You charm the snake into the basket.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+// Ali the Kebab seller.
+[opnpc1,feud_kebabman]
+~chatplayer("<p,happy>Hello."); // T
+~chatnpc("<p,happy>Hello. What can I do for you?"); // T
+~chatplayer("<p,quiz>I don't know, what can you do for me?"); // T
+~chatnpc("<p,neutral>Well, that depends."); // T
+~chatplayer("<p,quiz>Depends on what?"); // T
+~chatnpc("<p,neutral>It depends on whether you like kebabs or not."); // T
+~chatplayer("<p,quiz>Why is that?"); // T
+~chatnpc("<p,neutral>Seeing as I'm in the kebab construction industry, I mainly help people who have want of a kebab."); // T
+~chatplayer("<p,quiz>Well then, what kind of kebabs do you, erm, construct?"); // T
+~chatnpc("<p,neutral>I offer two different types of kebabs: the standard run-of-the-mill kebab seen throughout Runescape and enjoyed by many an intoxicated dwarf, and my specialty, the extra-hot kebab. So which shall it be? Or are my services even required?"); // T
+~chatplayer("<p,neutral>Yes, thanks."); // T
+if (~p_choice2("Would you sell me that bottle of special kebab sauce?", 1, "I need some information.", 2) = 2) {
+    ~chatplayer("<p,neutral>I need some information."); // T
+    return;
+}
+~chatplayer("<p,quiz>Would you sell me that bottle of special kebab sauce?"); // T
+~chatnpc("<p,quiz>Well, that depends on what you have in mind."); // T
+~chatplayer("<p,neutral>Set yourself at ease, I have no intention of setting up a rival kebab shop."); // T
+~chatnpc("<p,quiz>Well then, what do you want it for?"); // T
+~chatplayer("<p,neutral>I don't know, but I think I could have a bit of fun with it."); // T
+~chatnpc("<p,quiz>You're not going to put it in drunken Ali's drink now, are you? That's what happened the last time I gave someone the sauce."); // T
+~chatplayer("<p,happy>No, that would be a bit cliché. I think I'll come up with something more original."); // T
+~chatnpc("<p,neutral>Just be careful with it, it's potent enough to give a camel the runs."); // T
+~chatplayer("<p,happy>Thank you very much."); // T
+if (inv_total(inv, superhot_kebab_sauce) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, superhot_kebab_sauce, 1);
+    %feud_kebab_again = 1;
+}
+
+// The troughs and the dung.
+[oplocu,feud_foodtrough] @feud_trough_sauce;
+[oplocu,feud_foodtrough2] @feud_trough_sauce;
+
+[label,feud_trough_sauce]
+if (last_useitem ! superhot_kebab_sauce | %feud_var < ^feud_hag_asked) {
+    mes("Nothing interesting happens.");
+    return;
+}
+inv_del(inv, superhot_kebab_sauce, 1);
+%feud_used_sauce = 1;
+mes("You pour the sauce on the camel's food.");
+loc_add(movecoord(loc_coord, 0, 0, 1), feud_ugthanki_pooh_poisoned, 0, centrepiece_straight, 500);
+
+[oplocu,feud_ugthanki_pooh_poisoned] @feud_dung_bucket;
+[oplocu,feud_ugthanki_pooh] @feud_dung_bucket;
+[oploc1,feud_ugthanki_pooh_poisoned] mes("You need a bucket to pick up the dung.");
+[oploc1,feud_ugthanki_pooh] mes("You need a bucket to pick up the dung.");
+
+[label,feud_dung_bucket]
+if (last_useitem ! bucket_empty) {
+    mes("Nothing interesting happens.");
+    return;
+}
+inv_del(inv, bucket_empty, 1);
+if (%feud_used_sauce = 1) {
+    inv_add(inv, feud_camel_poison_pooh_bucket, 1);
+} else {
+    inv_add(inv, feud_camel_pooh_bucket, 1);
+}
+loc_del(500);
+mes("You scoop the dung into the bucket.");
+
+// The barman.
+[opnpc1,ali_the_barman]
+~chatplayer("<p,happy>Hello there."); // T
+~chatnpc("<p,happy>Good day. Can I help you with anything?"); // T
+if (%feud_var >= ^feud_operator_told & %feud_var < ^feud_complete) {
+    if (~p_choice2("Yes, I'd like a drink please.", 1, "I'm looking for Traitorous Ali.", 2) = 2) {
+        ~chatplayer("<p,quiz>I'm looking for Traitorous Ali."); // T
+        ~chatnpc("<p,neutral>He is here, actually he was here! He's just nipped out to go to the toilet a few minutes ago. His drink is over there on the table by those barrels. The only problem is that no one has ever actually seen a toilet in RuneScape so he may take a little while. Is there anything else I can help you with?"); // T
+        return;
+    }
+}
+~chatplayer("<p,happy>Yes, I'd like a drink please."); // T
+def_int $cost = oc_cost(beer);
+if (inv_total(inv, coins) < $cost | inv_freespace(inv) < 1) {
+    return;
+}
+inv_del(inv, coins, $cost);
+inv_add(inv, beer, 1);
+mes("You buy a beer.");
+
+// The beer on the table.
+[oploc1,feud_poison_beer_table]
+if (inv_freespace(inv) < 1) {
+    return;
+}
+inv_add(inv, beer, 1);
+mes("You take a beer from the table.");
+
+[oplocu,feud_poison_beer_table]
+if (last_useitem = poison_from_hag & %feud_var = ^feud_poison_got) {
+    inv_del(inv, poison_from_hag, 1);
+    inv_add(inv, vial_empty, 1);
+    mes("You pour the poison into the beer.");
+    %feud_var = ^feud_beer_poisoned;
+    ~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);
+    return;
+}
+mes("Nothing interesting happens.");

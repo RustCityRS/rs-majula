@@ -1,0 +1,126 @@
+// The Feud: Ali the Operator, Menaphite side. Source tags: T = runescape.wiki Transcript:The Feud
+// rev 9602129 (2013-12-17). The advice text of stages 4-5 is on the PR's For-Tyler list.
+[opnpc1,feud_egyptian_minder]
+if (%feud_var < ^feud_gangs_refused) {
+    @feud_menaphite_talk;
+}
+switch_int (%feud_var) {
+    case ^feud_gangs_refused : @feud_operator_offer;
+    case ^feud_pickpocket_job, ^feud_pick1_done : @feud_operator_problems;
+    case ^feud_pick2_done : @feud_operator_blackjack;
+    case ^feud_pick3_done : @feud_operator_keys;
+    case ^feud_jewel_job : @feud_operator_jewels;
+    case ^feud_traitor_found : @feud_operator_reveal;
+    case ^feud_beer_poisoned : @feud_operator_deed;
+    case default :
+        ~chatnpc("<p,neutral>Can I help you with anything?");
+}
+
+[opnpcu,feud_egyptian_minder] @feud_menaphite_receipt;
+
+[label,feud_operator_offer]
+~chatnpc("<p,neutral>You seem to be a <text_gender("man", "woman")> of action. We could do with more people like you to sort those despicable bandits out."); // T
+~chatplayer("<p,happy>Yeah, those pesky bandits!"); // T
+~chatnpc("<p,quiz>So will you join us in our fight to wipe them out?"); // T
+if (~p_choice2("Yes, of course, those bandits should be taught a lesson.", 1, "Perhaps later, I'm quite busy at the moment.", 2) = 2) {
+    ~chatplayer("<p,neutral>Perhaps later, I'm quite busy at the moment."); // T
+    return;
+}
+~chatplayer("<p,happy>Yes, of course, those bandits should be taught a lesson."); // T
+~chatnpc("<p,happy>Good choice my friend, together we will crush them."); // T
+~chatplayer("<p,quiz>So when do we start?"); // T
+~chatnpc("<p,neutral>Slow down, slow down. First you must prove yourself capable and trustworthy."); // T
+~chatplayer("<p,quiz>How will I manage that?"); // T
+~chatnpc("<p,neutral>Don't worry about that, I'll just set you a few jobs to do. As you might have gathered we have the reputation for being less than scrupulous, something with good foundation. So I want you to foster this reputation and grow it."); // T
+~chatplayer("<p,quiz>What exactly does that mean?"); // T
+~chatnpc("<p,neutral>It means that I want you to go out into the town and pickpocket 3 villagers and then report back to me. If you have any problems don't be afraid to ask for some advice."); // T
+~chatplayer("<p,happy>Oh right, thanks."); // T
+~chatnpc("<p,neutral>Can I help you with anything else?"); // T
+%feud_var = ^feud_pickpocket_job;
+%feud_npc_multi = 0;
+~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);
+
+[label,feud_operator_problems]
+// The advice for the first and second pickpockets is not in the transcript: only the question.
+~chatnpc("<p,quiz>Having problems?"); // T
+
+[label,feud_operator_blackjack]
+~chatnpc("<p,quiz>Having problems?"); // T
+if (~p_choice2("Yeah, I could do with a bit of advice.", 1, "Nah, no problems here. I want to ask you about something else.", 2) = 2) {
+    ~chatplayer("<p,neutral>Nah, no problems here. I want to ask you about something else."); // T
+    return;
+}
+~chatplayer("<p,neutral>Yeah, I could do with a bit of advice."); // T
+~chatnpc("<p,quiz>The distraction tactic isn't working any more?"); // T
+~chatplayer("<p,neutral>No they seem to have figured that one out already."); // T
+~chatnpc("<p,neutral>It is a small town, news spreads fast. Perhaps using a spot of cunning and a bit of brute force might work better."); // T
+if (inv_total(inv, blackjack_oak) = 0 & inv_total(worn, blackjack_oak) = 0) {
+    if (inv_freespace(inv) < 1) {
+        ~mesbox("You need a free inventory space.");
+        return;
+    }
+    inv_add(inv, blackjack_oak, 1);
+}
+mes("Ali 'The Operator' hands you a Blackjack made out of oak."); // T
+%feud_npc_multi = 2;
+
+[label,feud_operator_keys]
+~chatnpc("<p,happy>Well done! You have finished your first trial."); // T
+~chatplayer("<p,quiz>First trial?"); // T
+~chatnpc("<p,neutral>You hardly think that a couple of pick-pocketings would do, did you?"); // T
+~chatplayer("<p,neutral>Ah, of course not."); // T
+~chatnpc("<p,neutral>Good, now the next thing you have to do is a spot of burglary. The only place worth pilfering is the mayor's villa. I want you to retrieve the mayor's wife's jewels."); // T
+~chatplayer("<p,quiz>Got any advice?"); // T
+~chatnpc("<p,neutral>Well I think that a disguise would be a good start. After that I would definitely stake out the place to make sure the mayor is not in. You'll need a key to the front door too."); // T
+if (inv_freespace(inv) < 1) {
+    ~mesbox("You need a free inventory space.");
+    return;
+}
+inv_add(inv, feud_mayors_house_keys, 1);
+mes("Ali the Operator hands you a set of keys."); // T
+%feud_var = ^feud_jewel_job;
+~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);
+~chatplayer("<p,quiz>Anything else?"); // T
+~chatnpc("<p,angry>No! Now get going."); // T
+
+[label,feud_operator_jewels]
+if (inv_total(inv, feud_mayors_jewels) = 0) {
+    if (inv_total(inv, feud_mayors_house_keys) = 0) {
+        if (inv_freespace(inv) > 0) {
+            // The transcript does not cover losing the keys.
+            inv_add(inv, feud_mayors_house_keys, 1);
+        }
+    }
+    ~chatnpc("<p,angry>No! Now get going."); // T
+    return;
+}
+~chatplayer("<p,happy>I completed your task."); // T
+~chatnpc("<p,quiz>Impressive, I didn't expect you to succeed so soon with cracking that safe. Did you have help?"); // T
+~chatplayer("<p,neutral>Of course not, although the mayor did leave a number of hints lying around."); // T
+~chatnpc("<p,neutral>That mayor is a fool. Now give me the jewels."); // T
+inv_del(inv, feud_mayors_jewels, 1);
+mes("You hand Ali the Operator the jewels."); // T
+~chatnpc("<p,neutral>Now your final task is one of the upmost importance. It has come to my attention that there is a traitor in our midst."); // T
+~chatplayer("<p,quiz>Oh really?"); // T
+~chatnpc("<p,neutral>Yes and I want you to root them out."); // T
+~chatplayer("<p,quiz>Why me?"); // T
+~chatnpc("<p,neutral>Because I feel like I can trust you. You don't have all the baggage that comes with being a villain your entire life."); // T
+~chatplayer("<p,happy>You can count on me to find out."); // T
+~chatnpc("<p,neutral>Well then get to it."); // T
+%feud_var = ^feud_traitor_job;
+~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);
+
+[label,feud_operator_reveal]
+~chatplayer("<p,happy>I have discovered the identity of the traitor, strangely enough it was traitorous Ali!"); // T
+~chatnpc("<p,shock>No! I would never have suspected that 'Traitorous Ali' would betray us. Actually... what am I saying! Of course it would have been him. He betrayed his family for a sandpit and an umbrella! I'm sure he sold us out for much more. Actually he sold you out for..."); // T
+~chatnpc("<p,angry>Stop, I don't want to know. It hurts too much already. Find him and then kill him, but do it quietly, I don't want a fuss. Can I help you with anything else?"); // T
+%feud_var = ^feud_operator_told;
+~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);
+
+[label,feud_operator_deed]
+~chatnpc("<p,quiz>Is the deed done?"); // T
+~chatplayer("<p,neutral>Almost, his drink is poisoned, as soon as he gets back, he'll be done for."); // T
+~chatnpc("<p,happy>You have proven yourself to be worthy of the bosses presence. He wants to see you now to discuss the future direction of the gang."); // T
+%feud_var = ^feud_meet_leader;
+%feud_boss_vis = 1;
+~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);
