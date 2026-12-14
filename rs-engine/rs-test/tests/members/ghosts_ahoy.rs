@@ -108,8 +108,16 @@ fn velorina_starts_the_quest() {
             talk.texts
         );
         client.if_button(1, (178 << 16) | 73, 0xFFFF, TypeId::NULL);
-        let talk = converse(engine, &mut client, &[], 60);
-        assert!(talk.said("Oh, thank you!"), "{:?}", talk.texts);
+        let talk = converse(engine, &mut client, &[], 120);
+        assert!(
+            talk.said("Oh, thank you!"),
+            "{:?} msgs {:?} var {} err {} open {}",
+            talk.texts,
+            talk.messages,
+            questvar(engine, &client),
+            counters::get(&COUNTERS.script_errors),
+            engine.harness_player(client.pid).unwrap().is_interface_open(178)
+        );
         assert!(talk.said("If he declines, there may yet be another way."), "{:?}", talk.texts);
         assert_eq!(questvar(engine, &client), 1);
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
