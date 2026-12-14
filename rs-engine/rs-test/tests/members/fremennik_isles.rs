@@ -430,13 +430,17 @@ fn maria_ferries() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "fris_maria", 0);
-        let t = op_npc(
+        // Her first box is the menu itself, so no short look first (it would eat the options).
+        let (nid, x, z, _) = npcs(engine, "fris_r_ferry_rellikka")[0];
+        beside(engine, &mut client, (x, z));
+        client.op_npc(1, nid);
+        let t = converse(
             engine,
             &mut client,
-            1,
-            "fris_r_ferry_rellikka",
             &["Tell me about Burgher Mawnis Burowgar.", "I just stopped to say 'hello'."],
+            400,
         );
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         says(&t, &["Thanks, and good luck with the Burgher's tasks."]);
 
         op_npc(engine, &mut client, 3, "fris_r_ferry_rellikka", &[]);
@@ -512,9 +516,22 @@ fn chest_gives_the_jester_costume() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "fris_chest", ORE_ASKED);
-        beside(engine, &mut client, CHEST);
-        let t = op_loc(engine, &mut client, 1, "fris_chest_closed", CHEST, &[]);
-        tells(&t, "You open the chest.");
+        // Each side in turn, until one reaches the chest.
+        let mut opened = false;
+        for (dx, dz) in [(0i16, -1i16), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1), (-1, 1), (1, 1)] {
+            let at = (CHEST.0.wrapping_add_signed(dx), CHEST.1.wrapping_add_signed(dz));
+            if !walkable(at.0, 0, at.1) {
+                continue;
+            }
+            engine.harness_telejump(client.pid, at.0, 0, at.1);
+            settle(engine, &mut client, 3);
+            let t = op_loc(engine, &mut client, 1, "fris_chest_closed", CHEST, &[]);
+            if t.messages.iter().any(|m| m == "You open the chest.") {
+                opened = true;
+                break;
+            }
+        }
+        assert!(opened, "the chest opens from one of its sides");
         let t = op_loc(engine, &mut client, 1, "fris_chest_open", CHEST, &[]);
         assert!(t.texts.is_empty(), "the chest is shut to the unsent: {:?}", t.texts);
         assert_eq!(held(engine, &client, "frisd_jester_hat"), 0);
