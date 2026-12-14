@@ -43,3 +43,27 @@ if (%soulbane_prog = ^souls_bane_not_started) {
     mes("You must speak to Launa first.");
     return;
 }
+// Wiki 517232: "Take a rope and use it on the rift, then climb down into the rift."
+if (%soulbane_riftrope_pres = 0) {
+    return;
+}
+~soulbane_enter_rift;
+
+[oplocu,soulbane_falloff2_rope_multi]
+if (%soulbane_prog = ^souls_bane_not_started) {
+    mes("You must speak to Launa first.");
+    return;
+}
+// Whether the rope is consumed is unsourced (For-Tyler list); it is taken here.
+if (last_useitem = rope & %soulbane_riftrope_pres = 0) {
+    inv_del(inv, rope, 1);
+    %soulbane_riftrope_pres = 1;
+}
+
+// The first room (rage) holds the weapon rack at l47_81 4,59; the entry tile beside it is unsourced (For-Tyler list).
+[proc,soulbane_enter_rift]
+p_telejump(0_47_81_5_58);
+
+// The rope in the Dungeon of Tolna (l51_153 33,31) climbs back to the rift's surface edge (tile unsourced).
+[oploc1,soulbane_rope_up]
+p_telejump(0_51_53_46_59);
