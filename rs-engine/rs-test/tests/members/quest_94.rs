@@ -322,6 +322,7 @@ fn the_book_the_scroll_and_the_key() {
             t.messages
         );
         assert_eq!(held(engine, &client, "elemental_workshop_2_note"), 1);
+        read(engine, &mut client, "elemental_workshop_2_note");
         assert_ne!(bits(engine, &client) & HIDE_KEY, 0, "the key is hidden");
 
         stand_by(engine, &mut client, BOILER, 0);
