@@ -1,0 +1,83 @@
+// Catapult Construction as of May 2011 (cache 786). Sources:
+//   T = runescape.wiki Transcript:Catapult Construction (rev 36858469, 2025-11-04), the whole of
+//       the dialogue; the 2011 wiki page (rev 4264137, 2011-05-10) agrees with its rewards.
+//   C = cache 786: quest list row 133, struct_644, varp catcon_1 (catcon_main bits 0-5), the npcs
+//       regicide_tyras_lazy_guard, catcon_catapult_engineer (multinpc), regicide_general_hining,
+//       dwarfrock_rolad, catcon_npc_delivery_dwarf, catcon_sleeping_drunken_sailor, the objs
+//       catcon_*, interfaces 239, 680-683 and the client scripts 856-860.
+// Files: catcon_guard.rs2, catcon_hining.rs2, catcon_engineer.rs2, catcon_dwarves.rs2 (Rolad,
+// Thaki, the sailor), catcon_schematics.rs2 (making the wooden parts), catcon_repair.rs2 (the repair
+// puzzle and the catapult test), catcon_journal.rs2.
+
+[proc,catcon_set_progress](int $stage)
+%catcon_main = $stage;
+~send_quest_progress(^questlist_catapult_construction, %catcon_main, ^catapult_construction_complete);
+
+// Moves the quest on to $stage, never back.
+[proc,catcon_raise](int $stage)
+if (%catcon_main < $stage) {
+    ~catcon_set_progress($stage);
+}
+
+[proc,catcon_has_wooden_parts]()(boolean)
+if (inv_total(inv, catcon_wooden_part_1) < 1 | inv_total(inv, catcon_wooden_part_2) < 1 | inv_total(inv, catcon_wooden_part_3) < 1 | inv_total(inv, catcon_wooden_part_4) < 1 | inv_total(inv, catcon_wooden_part_5) < 1) {
+    return(false);
+}
+if (inv_total(inv, catcon_wooden_part_6) < 1 | inv_total(inv, catcon_wooden_part_7) < 1 | inv_total(inv, catcon_wooden_part_8) < 1 | inv_total(inv, catcon_wooden_part_9) < 1 | inv_total(inv, catcon_wooden_part_10) < 1) {
+    return(false);
+}
+return(true);
+
+[proc,catcon_give_wooden_parts]
+inv_add(inv, catcon_wooden_part_1, 1);
+inv_add(inv, catcon_wooden_part_2, 1);
+inv_add(inv, catcon_wooden_part_3, 1);
+inv_add(inv, catcon_wooden_part_4, 1);
+inv_add(inv, catcon_wooden_part_5, 1);
+inv_add(inv, catcon_wooden_part_6, 1);
+inv_add(inv, catcon_wooden_part_7, 1);
+inv_add(inv, catcon_wooden_part_8, 1);
+inv_add(inv, catcon_wooden_part_9, 1);
+inv_add(inv, catcon_wooden_part_10, 1);
+
+[proc,catcon_take_wooden_parts]
+inv_del(inv, catcon_wooden_part_1, 1);
+inv_del(inv, catcon_wooden_part_2, 1);
+inv_del(inv, catcon_wooden_part_3, 1);
+inv_del(inv, catcon_wooden_part_4, 1);
+inv_del(inv, catcon_wooden_part_5, 1);
+inv_del(inv, catcon_wooden_part_6, 1);
+inv_del(inv, catcon_wooden_part_7, 1);
+inv_del(inv, catcon_wooden_part_8, 1);
+inv_del(inv, catcon_wooden_part_9, 1);
+inv_del(inv, catcon_wooden_part_10, 1);
+
+// T, "Talking to the Tyras guard after hitting all rocks": the reward is 2,000 coins, 30 noted teak
+// planks and an adamant halberd, and "Congratulations! You have completed: 'Catapult
+// Construction'". The 2011 wiki adds 2 quest points, 15,000 Construction xp and 5,000 Fletching xp.
+// The sailor's hat is kept (the spec lists it as a reward; T does not).
+[queue,catcon_quest_complete]
+inv_add(inv, coins, ^catcon_reward_coins);
+inv_add(inv, cert_plank_teak, ^catcon_reward_planks);
+inv_add(inv, adamant_halberd, 1);
+~catcon_set_progress(^catapult_construction_complete);
+stat_advance(construction, ^catcon_reward_construction_xp);
+stat_advance(fletching, ^catcon_reward_fletching_xp);
+session_log(^log_adventure, "Quest complete: Catapult Construction");
+// No source found: the scroll's reward lines and the halberd's zoom.
+~send_quest_complete2(^questlist_catapult_construction, adamant_halberd, 180, ^catapult_construction_questpoints, "You have completed Catapult Construction!", "15,000 Construction XP.|5,000 Fletching XP.|2,000 coins.|30 noted teak planks.|An adamant halberd.");
+
+// C: interface 681 (catcon_repair_puzzle) with the side buttons 683 (catcon_repair_puzzle_side) in
+// its side_button_layer.
+// No source found: 683's parent (we use side_button_layer, the only layer the interface has for it).
+[proc,catcon_open_repair]
+if_openmain(catcon_repair_puzzle);
+if_opensub(catcon_repair_puzzle_side, catcon_repair_puzzle:side_button_layer);
+
+// C: interface 680 (catcon_calibration_puzzle) with the controls 682 in its main_layer.
+// No source found: 682's parent, and the start values (see the constant file).
+[proc,catcon_open_calibration]
+%catcon_2x1_x = ^catcon_power_start;
+%catcon_2x1_y = ^catcon_aim_start;
+if_openmain(catcon_calibration_puzzle);
+if_opensub(catcon_calibration_puzzle_control, catcon_calibration_puzzle:main_layer);

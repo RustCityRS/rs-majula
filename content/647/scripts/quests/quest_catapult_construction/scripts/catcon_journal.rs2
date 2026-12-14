@@ -1,0 +1,25 @@
+// Catapult Construction's journal, View on the quest list's row 133 (quest_list.rs2).
+// No source found: all of its wording. Each entry is the shortest line the quest's own sourced
+// facts give (who sent the player where); T = Transcript:Catapult Construction names the people.
+[label,questlist_catapult_construction]
+def_string $text;
+if (%catcon_main = ^catcon_not_started) {
+    $text = "@dbl@I can start this quest by speaking to the @red@Catapult Guard @dbl@outside @red@Tyras Camp@dbl@.";
+} else if (%catcon_main < ^catcon_agreed) {
+    $text = "@dbl@The @red@Tyras Camp catapult @dbl@is broken, and the guard may lose his job. I should speak to @red@General Hining @dbl@inside the camp.";
+} else if (%catcon_main < ^catcon_permission) {
+    $text = "@dbl@I should ask @red@General Hining @dbl@if I can help repair the catapult.";
+} else if (%catcon_main < ^catcon_schematics) {
+    $text = "@dbl@I should take @red@General Hining@dbl@'s letter to the @red@catapult engineer @dbl@in the forest and get the @red@schematics@dbl@.";
+} else if (%catcon_main < ^catcon_metal_parts) {
+    $text = "@dbl@I have the @red@catapult schematics@dbl@. I need the @red@metal parts @dbl@from @red@Rolad @dbl@and @red@Thaki the delivery dwarf @dbl@at @red@Port Sarim@dbl@, and @red@10 planks @dbl@and @red@90 nails @dbl@for the wooden parts.";
+} else if (%catcon_main < ^catcon_repaired) {
+    $text = "@dbl@I have the @red@metal parts@dbl@. I need all the @red@wooden parts @dbl@too, then I can repair the catapult with the @red@Catapult Guard@dbl@.";
+} else if (%catcon_main < ^catcon_tested) {
+    $text = "@dbl@I have repaired the catapult. I should test it with the @red@Catapult Guard@dbl@.";
+} else if (%catcon_main < ^catapult_construction_complete) {
+    $text = "@dbl@I tested the catapult. I should speak to the @red@Catapult Guard @dbl@for my reward.";
+} else {
+    $text = "@str@I repaired the Tyras Camp catapult.||@red@QUEST COMPLETE!";
+}
+~quest_journal("Catapult Construction", $text);

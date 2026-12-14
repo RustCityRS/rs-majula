@@ -343,6 +343,9 @@ if (%firedup_quest = ^firedup_complete) {
 if (%dttd_main = ^dttd_complete) {
     $questpoints = add($questpoints, ^dttd_questpoints);
 }
+if (%catcon_main = ^catapult_construction_complete) {
+    $questpoints = add($questpoints, ^catapult_construction_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

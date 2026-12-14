@@ -1,0 +1,76 @@
+// The repair puzzle (interface 681). The client runs the puzzle and presses completed_close_button
+// (681:112) when it is solved; we take the parts and move the stage on then.
+// T: "there's two sides for ya to repair ... use all of the parts ya have".
+// No source found: any server-side check of the solution (the server trusts the button).
+[if_button1,catcon_repair_puzzle:completed_close_button]
+if (%catcon_main = ^catcon_metal_parts & ~catcon_has_wooden_parts = true & inv_total(inv, catcon_metal_parts) > 0) {
+    ~catcon_take_wooden_parts;
+    inv_del(inv, catcon_metal_parts, 1);
+    // C: catcon_catapult_state 2 is the mahogany frame.
+    %catcon_catapult_state = 2;
+    ~catcon_set_progress(^catcon_repaired);
+}
+if_close;
+
+[if_button1,catcon_repair_puzzle:close_button]
+if_close;
+
+// The calibration (interfaces 680 and 682). The buttons run the client's own scripts
+// (856 to 860) first, then the varbits move.
+// T: "Ya can aim the catapult left and right, and use the counterweight to change how far the shot
+// goes."
+[if_button1,catcon_calibration_puzzle_control:catcon_catapult_up]
+if (%catcon_main < ^catcon_testing | %catcon_2x1_x >= ^catcon_power_max) {
+    return;
+}
+runclientscript("script856()");
+%catcon_2x1_x = calc(%catcon_2x1_x + 1);
+
+[if_button1,catcon_calibration_puzzle_control:catcon_catapult_down]
+if (%catcon_main < ^catcon_testing | %catcon_2x1_x <= 0) {
+    return;
+}
+runclientscript("script857()");
+%catcon_2x1_x = calc(%catcon_2x1_x - 1);
+
+[if_button1,catcon_calibration_puzzle_control:com_9]
+if (%catcon_main < ^catcon_testing | %catcon_2x1_y <= ^catcon_aim_min) {
+    return;
+}
+runclientscript("script858()");
+%catcon_2x1_y = calc(%catcon_2x1_y - 1);
+
+[if_button1,catcon_calibration_puzzle_control:com_11]
+if (%catcon_main < ^catcon_testing | %catcon_2x1_y >= ^catcon_aim_max) {
+    return;
+}
+runclientscript("script859()");
+%catcon_2x1_y = calc(%catcon_2x1_y + 1);
+
+[if_button1,catcon_calibration_puzzle:close_button]
+if_close;
+
+[if_button1,catcon_calibration_puzzle_control:com_3]
+if (%catcon_main < ^catcon_testing) {
+    return;
+}
+runclientscript("script860()");
+if (%catcon_target_rock1 = 0 & %catcon_2x1_x = ^catcon_rock1_power & %catcon_2x1_y = ^catcon_rock1_aim) {
+    %catcon_target_rock1 = 1;
+} else if (%catcon_target_rock2 = 0 & %catcon_2x1_x = ^catcon_rock2_power & %catcon_2x1_y = ^catcon_rock2_aim) {
+    %catcon_target_rock2 = 1;
+} else if (%catcon_target_rock3 = 0 & %catcon_2x1_x = ^catcon_rock3_power & %catcon_2x1_y = ^catcon_rock3_aim) {
+    %catcon_target_rock3 = 1;
+} else {
+    // No source found: the miss message.
+    mes("Your shot misses the target.");
+    return;
+}
+if (%catcon_target_rock1 = 1 & %catcon_target_rock2 = 1 & %catcon_target_rock3 = 1) {
+    mes("Right on target!<br>The catapult is fully tested.");
+    ~catcon_set_progress(^catcon_tested);
+    if_close;
+    ~chatnpc("<p,happy>That's right on target, mate. Come and have a word when yer not busy.");
+    return;
+}
+mes("Target hit! The rock shatters as your shot smashes down.");

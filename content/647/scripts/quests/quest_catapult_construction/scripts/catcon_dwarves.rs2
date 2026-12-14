@@ -1,0 +1,99 @@
+// Rolad, Thaki the delivery dwarf and the drunken sailor. T = Transcript:Catapult Construction,
+// rev 36858469. Rolad's two long lines marked (garbled) are the transcript's own text word for
+// word: the wiki page has the damage, not us.
+// No source found: Rolad's and Thaki's lines at stages below the one the transcript talks about
+// (Rolad says only "Oh, hello...can I help you?").
+[opnpc1,dwarfrock_rolad]
+if (%catcon_main < ^catcon_schematics | %catcon_main >= ^catcon_repaired) {
+    ~chatnpc("<p,neutral>Oh, hello...can I help you?");
+    return;
+}
+if (%catcon_main > ^catcon_schematics) {
+    ~chatnpc("<p,quiz>Oh, hello... did you find Thaki the delivery dwarf?");
+    ~chatplayer("<p,quiz>Where did you say he would be?");
+    ~chatnpc("<p,neutral>He was sent to Port Sarim to put the metal catapult parts on a ship.");
+    ~chatplayer("<p,neutral>In that case, I'll go and have a look for him.");
+    return;
+}
+~chatnpc("<p,neutral>Oh, hello...can I help you?");
+~chatplayer("<p,neutral>I'm looking for some metal catapult parts that were meant to be sent to the Tyras Camp.");
+~chatnpc("<p,happy>Ah, yes, I remember that order; oversaw the production myself.");
+def_int $option = ~p_choice2("I see. So, are you an engineer?", 1, "Can I have the metal parts for the Tyras Camp catapult please?", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>I see. So, are you an engineer?");
+    // (garbled in T)
+    ~chatnpc("<p,neutral>Why, no, I'm a scholar. catapults are quite advanced devices, so I often get orders for siege weapons. stronger parts because I dedicate time to researching new designs.");
+    ~chatplayer("<p,neutral>Catapults do seem pretty complicated.");
+    ~chatnpc("<p,neutral>I imagine they do, but compared to, say, a cannon, catapults are quite simple, really.");
+    ~chatplayer("<p,quiz>Can I have the metal parts for the Tyras Camp catapult, please?");
+} else {
+    ~chatplayer("<p,quiz>Can I have the metal parts for the Tyras Camp catapult, please?");
+}
+// (garbled in T)
+~chatnpc("<p,neutral>They've already been dispatched I'm afraid. a delivery dwarf, down to Port Sarim with them to put them on a ship heading to the Tyras dock.");
+~chatplayer("<p,neutral>But the pieces haven't arrived.");
+~catcon_raise(^catcon_rolad);
+~chatnpc("<p,neutral>Thaki hasn't returned yet, perhaps something is holding him up.");
+~chatplayer("<p,neutral>In that case, I'll go and have a look for him at Port Sarim.");
+
+[opnpc1,catcon_npc_delivery_dwarf]
+if (%catcon_main < ^catcon_schematics | %catcon_main >= ^catcon_repaired) {
+    // No source found: Thaki's talk outside the quest's stages.
+    ~chatnpc("<p,neutral>Wassat? Yer, that's me alright, Thaki the delivery dwarf. What yer want?");
+    return;
+}
+~chatplayer("<p,quiz>Hi there, are you a delivery dwarf?");
+~chatnpc("<p,quiz>Wassat? Yer, that's me alright, Thaki the delivery dwarf. What yer want?");
+~chatplayer("<p,neutral>I'm looking for some metal parts to be delivered to the Tyras Camp.");
+~chatnpc("<p,neutral>Ah, yer, the special delivery, I gots to keep it safe, Rolad said. Make sure yer puts it on a ship, he said.");
+if (inv_total(worn, catcon_sailor_hat) = 0) {
+    ~chatplayer("<p,happy>That's wonderful. Can I have the parts, please?");
+    ~chatnpc("<p,angry>You ain't no sailor! Comin' in here trying to trick me!");
+    def_int $option = ~p_choice2("I am a sailor, honest.", 1, "You're right, I'm not a sailor.", 2);
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>I am a sailor, honest.");
+        ~chatnpc("<p,laugh>Tha's a laugh, you ain't even got the right hat on!");
+    } else {
+        ~chatplayer("<p,neutral>You're right, I'm not a sailor.");
+        ~chatnpc("<p,angry>'S what I thought, yer can't fool me!");
+    }
+    ~chatplayer("<p,sad>I don't think I'm getting through to this guy.");
+    if (%catcon_main < ^catcon_thaki_refused) {
+        ~catcon_raise(^catcon_thaki_refused);
+    }
+    return;
+}
+~chatplayer("<p,neutral>(I'd better convince the dwarf that I'm a sailor if I want to get those catapult parts...) Yarr! I be seaman Player, an' I come for the special delivery.");
+~chatnpc("<p,neutral>Took yer time, didn't yer?");
+~chatplayer("<p,sad>Uh... yes, sorry about that, it took a while to find you.");
+~chatnpc("<p,quiz>Eh...? That don't sound like sailor talk to me.");
+~chatplayer("<p,sad>Oh...I mean, Yarr! I hads to weigh anchor...And splice the mainbrace... and...uh...shiver the timbers?");
+~chatnpc("<p,neutral>Well, yer has a sailor hat, and that's good enough for me.");
+~chatplayer("<p,happy>Great! I mean, Yarr!");
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,laugh>Ha ha! You haven't even got any space to carry the parts, come back when you have a free inventory slot.");
+    ~chatplayer("<p,sad>Oh, yes, silly me. I'll come back later.");
+    return;
+}
+// No source found: giving the parts again if the player has lost them (stage 35 and none held).
+if (%catcon_main < ^catcon_metal_parts | inv_total(inv, catcon_metal_parts) = 0) {
+    inv_add(inv, catcon_metal_parts, 1);
+}
+~catcon_raise(^catcon_metal_parts);
+~chatnpc("<p,happy>Here's the special delivery, take good care of it, Rolad says.");
+~chatplayer("<p,happy>Don't worry, I'll have these catapult parts delivered in no time at all.");
+
+[opnpc1,catcon_sleeping_drunken_sailor]
+mes("You shake the snoring sailor by the shoulder. It doesn't look like he's going to wake up any time soon.");
+
+[opnpc3,catcon_sleeping_drunken_sailor]
+if (inv_total(inv, catcon_sailor_hat) > 0 | inv_total(worn, catcon_sailor_hat) > 0) {
+    mes("You search the sailor's pockets but find nothing.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You find the sailor's hat in one of his pockets. You don't have room in your inventory for it.");
+    return;
+}
+inv_add(inv, catcon_sailor_hat, 1);
+mes("You find the sailor's hat in one of his pockets. You put it in your inventory.");
