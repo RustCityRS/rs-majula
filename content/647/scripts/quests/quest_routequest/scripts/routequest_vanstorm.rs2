@@ -1,16 +1,9 @@
-[opnpc1,route_vanstrom_klause_sitting]
+// Cache 786 places multi_vanstrom_stranger_entity (n54_54 47,21), drawn as Vanstrom or the stranger by thsfm_vanstrom_hide.
+[opnpc1,multi_vanstrom_stranger_entity]
 if(%routequest >= ^routequest_ambush) {
-    %thsfm_vanstrom_hide = 1;
     @canafis_stranger_dialogue;
 }
 @vanstrom_sitting_dialogue;
-
-[opnpc1,canafis_stranger]
-if(%routequest < ^routequest_ambush) {
-    %thsfm_vanstrom_hide = 0;
-    @vanstrom_sitting_dialogue;
-}
-@canafis_stranger_dialogue;
 
 [label,canafis_stranger_dialogue]
 if(%routequest = ^routequest_complete) {
