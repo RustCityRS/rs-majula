@@ -91,8 +91,10 @@ fn walkable(x: u16, level: u8, z: u16) -> bool {
 }
 
 fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
-    (1i16..=6)
-        .flat_map(|d| [(d, 0i16), (-d, 0), (0, d), (0, -d)])
+    let mut around: Vec<(i16, i16)> = (-12i16..=12).flat_map(|dx| (-12i16..=12).map(move |dz| (dx, dz))).collect();
+    around.sort_by_key(|&(dx, dz)| dx.abs().max(dz.abs()));
+    around
+        .into_iter()
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
         .find(|&(x, z)| walkable(x, level, z))
         .unwrap_or_else(|| panic!("a walkable tile beside {x}, {z}"))
@@ -179,7 +181,7 @@ fn juna_starts_the_quest_after_a_story_and_the_window() {
                 .is_interface_open((com("quest_intro:startyes_layer") >> 16) as u16),
             "the quest-start window opens"
         );
-        client.if_button(1, com("quest_intro:startyes_layer"), 0xFFFF, TypeId::NULL);
+        client.resume_pausebutton(com("quest_intro:startyes_layer"), 0xFFFF);
         let t = converse(engine, &mut client, &[], 60);
         says(
             &t,
