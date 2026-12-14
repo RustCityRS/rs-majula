@@ -171,6 +171,39 @@ fn talk_near(
     panic!("{npc} was never reached: {:?}", last.messages);
 }
 
+/// Talks to the first spawn of an npc from the tile beside it that the engine lets us reach
+/// (the same approach as the Contact! tests).
+fn talk(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let want = id(engine, "npc", npc);
+    let (nid, x, z, level) = npcs(engine, npc)
+        .into_iter()
+        .next()
+        .unwrap_or_else(|| panic!("{npc} is spawned"));
+    let _ = want;
+    for (dx, dz) in [(1i16, 0i16), (-1, 0), (0, 1), (0, -1), (2, 0), (-2, 0), (0, 2), (0, -2)] {
+        let at = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+        if rsmod::is_flagged(at.0, at.1, level, 0x100 | 0x200000) {
+            continue;
+        }
+        engine.harness_telejump(client.pid, at.0, level, at.1);
+        for _ in 0..6 {
+            engine.cycle();
+            client.packets();
+        }
+        talk_to(client, nid);
+        let t = converse(engine, client, choices, 400);
+        if !t.texts.is_empty() {
+            return t;
+        }
+    }
+    panic!("could not talk to {npc}");
+}
+
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     let map = match kind {
         "obj" => &engine.cache.objs.debugnames,
@@ -327,7 +360,7 @@ fn the_high_priest_offers_the_quest() {
         let mut client = login(engine, "sc_start", 0);
         seasoned(engine, &client);
         // "What news?" opens the quest window: no choice is left to make, so the talk stops there.
-        let t = talk_near(engine, &mut client, "priest_5291", &["What news?"]);
+        let t = talk(engine, &mut client, "priest_5291", &["What news?"]);
         says(&t, &["I have grave news for you."]);
         assert_eq!(stage(engine, &client), 0);
         click_yes(engine, &mut client);
@@ -344,7 +377,7 @@ fn the_high_priest_wants_the_levels() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "sc_low", 0);
-        let t = talk_near(engine, &mut client, "priest_5291", &[]);
+        let t = talk(engine, &mut client, "priest_5291", &[]);
         assert!(!t.said("I have grave news for you."), "{:?}", t.texts);
         assert_eq!(stage(engine, &client), 0);
         no_errors(engine);
