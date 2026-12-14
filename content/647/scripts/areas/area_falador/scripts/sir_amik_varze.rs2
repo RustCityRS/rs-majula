@@ -7,6 +7,11 @@
 // third option "Do you know anything about the siege of Falador?" (no source shows its answer:
 // left out), the lines while the quest is under way, and after it.
 [opnpc1,sir_amik_varze]
+if (%wanted_main > ^wanted_not_started & %wanted_main < ^wanted_complete) {
+    if (~wanted_amik) {
+        return;
+    }
+}
 switch_int (%spy) {
     case 0 : @black_knights_fortress_sir_amik_prequest;
     case 1,2 : @black_knights_fortress_sir_amik_in_progress;

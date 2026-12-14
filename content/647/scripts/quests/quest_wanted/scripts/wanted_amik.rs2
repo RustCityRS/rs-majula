@@ -1,0 +1,187 @@
+// Sir Amik Varze during Wanted!: the transcript's "Falador Castle: First visit to Sir Amik",
+// "Talking to Sir Amik after becoming his squire", "Bringing him some Asgarnian ale", "Second visit"
+// and "Speaking with Sir Amik again" (runescape.wiki Transcript:Wanted!). The transcript's other
+// options ("Who are you?", Temple Knights, siege of Falador) are marked non-quest dialogue, so the
+// menu instead offers "Speak about something else" into the Black Knights' Fortress dialogue
+// this npc already had. Not built: the "wearing initiate Temple Knight armour" lines, because no
+// obj of that armour was found in the cache.
+[proc,wanted_amik]()(boolean)
+def_int $option = ~p_choice2("Speak about the Wanted! quest.", 1, "Speak about something else.", 2);
+if ($option = 2) {
+    return(false);
+}
+switch_int (%wanted_main) {
+    case ^wanted_started : ~wanted_amik_first;
+    case ^wanted_declined : ~wanted_amik_all_well;
+    case ^wanted_crisis : ~wanted_amik_crisis;
+    case default : ~wanted_amik_chase;
+}
+return(true);
+
+[proc,wanted_amik_first]()
+~chatplayer("<p,quiz>Got any jobs for me to do today?");
+if (%wanted_joke_option = 1) {
+    ~wanted_amik_errand;
+    return;
+}
+~chatnpc("<p,neutral>Well, I did have something you may have been interested in, but I've been given orders not to-");
+~chatplayer("<p,quiz>Can I just stop you right there?");
+~chatplayer("<p,neutral>I am no longer a member of the Temple Knights, I have entirely renounced my application because after many hours of soul searching I have come to the conclusion that I desperately want to become a White Knight instead!");
+~chatnpc("<p,quiz>I'm not sure I understand... You wish to desert the Temple Knights in favour of my own humble White Knights?");
+~chatplayer("<p,neutral>Absolutely! And this is definitely not some kind of elaborate hoax to get my application processed faster.");
+~chatnpc("<p,quiz>I'm sorry, did you say something just then?");
+~chatplayer("<p,neutral>No... Not if you didn't hear it...");
+if (%spy = 4) {
+    ~chatnpc("<p,neutral>... Well anyway, I would be honoured to accept you as my Squire.");
+} else {
+    ~chatnpc("<p,neutral>...Well anyway, for the fine work you achieved at that incident in the Black Knights Fortress, I would be honoured to accept you as my squire.");
+}
+~chatnpc("<p,quiz>What do you say?");
+~wanted_amik_squire_menu;
+
+[proc,wanted_amik_squire_menu]()
+def_int $option = ~p_choice3("What does being a Squire entail?", 1, "Yes please!", 2, "No, not right now...", 3);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>So what exactly does being a squire consist of, then?");
+    ~chatnpc("<p,neutral>You will spend the next five years of your life running various errands for me.");
+    ~chatnpc("<p,neutral>If I consider you to have done a more than adequate job of this, then I will begin to consider possibly moving your name forwards to becoming a full-fledged member of the Order of the White Knights.");
+    ~chatplayer("<p,quiz>So... No killing stuff for you, or anything fun like that...?");
+    ~chatnpc("<p,quiz>Not as such, no. Unless you consider killing time by running errands fun...?");
+    ~chatplayer("<p,neutral>Well, erm...");
+    ~chatnpc("<p,quiz>So what say you <displayname>?");
+    ~chatnpc("<p,quiz>Spend five long years of your life doing pointless busywork without pay for me, on the off chance that at some point in the future I may put your name forward as a novice White Knight?");
+    def_int $again = ~p_choice2("Yes please!", 1, "No, not right now...", 2);
+    if ($again = 1) {
+        ~wanted_amik_become_squire;
+        return;
+    }
+    ~wanted_amik_not_now;
+    return;
+} else if ($option = 2) {
+    ~wanted_amik_become_squire;
+    return;
+}
+~wanted_amik_not_now;
+
+[proc,wanted_amik_become_squire]()
+~chatplayer("<p,neutral>Yes please! I would LOVE to be your squire! Wait... Didn't Sir Tiffy tell me to decline...? Nah, Squire me up, Amik!");
+~chatnpc("<p,happy>As you wish, from this day forth you are my Squire!");
+%wanted_joke_option = 1;
+
+[proc,wanted_amik_not_now]()
+~chatplayer("<p,neutral>Um... As tempting an offer as that sounds Sir Amik, I am really not a fan of waiting around...");
+~chatplayer("<p,neutral>Now I heard from some completely random stranger that was definitely not Sir Tiffy Cashien as part of an elaborate ruse to fast track my application into the White Knights, that I could be deputised directly as a White Knight, and entirely bypass that while boring waiting for five year thing...");
+~chatnpc("<p,neutral>That is entirely correct <displayname>, but I have no idea where you might have heard that for it is a secret guarded only to members of our order!");
+~chatplayer("<p,quiz>Right. Well, Can I do that instead?");
+~chatnpc("<p,neutral>Well, a fine adventurer would be a perfect candidate as a deputy in my eyes, but fortunately this can only be done in a time of crisis, and all is currently well.");
+~chatplayer("<p,neutral>All is well huh? I'll be right back, I just have to go ask... nobody in particular if they can organise...nothing at all to happen.");
+~chatnpc("<p,neutral>You are a strange one <displayname>...");
+~wanted_set_progress(^wanted_declined);
+
+// The squire's errand: first visit gives the request, later visits take the ale.
+[proc,wanted_amik_errand]()
+if (inv_total(inv, asgarnian_ale) >= 1) {
+    ~chatplayer("<p,neutral>Hi boss.");
+    ~chatnpc("<p,neutral>Call me Sir Amik, or liege.");
+    ~chatplayer("<p,neutral>Sure thing, boss. I brought you a beer.");
+    inv_del(inv, asgarnian_ale, 1);
+    ~chatplayer("<p,quiz>Anything else you want boss?");
+    ~chatnpc("<p,neutral>Well, another Asgarnian Ale would be greatly appreciated. And stop calling me Boss.");
+    ~chatplayer("<p,neutral>Sure thing boss!");
+    return;
+}
+~chatplayer("<p,quiz>So do you have any squiring for me today Amik?");
+~chatnpc("<p,neutral>Yes, yes in fact I do. I would like you to bring me an Asgarnian Ale. No matured Ale, no other brand, simply an Asgarnian Ale.");
+~chatplayer("<p,neutral>Okay boss.");
+~chatnpc("<p,neutral>That is 'Sir Amik' or 'My Liege' - not 'Boss'.");
+~chatplayer("<p,neutral>Gotcha, boss.");
+
+[proc,wanted_amik_all_well]()
+~chatplayer("<p,quiz>Got any jobs for me to do today?");
+~wanted_amik_not_now_repeat;
+
+[proc,wanted_amik_not_now_repeat]()
+// No source found: the transcript has no line for asking again after declining; Amik repeats that all is well.
+~chatnpc("<p,neutral>Well, a fine adventurer would be a perfect candidate as a deputy in my eyes, but fortunately this can only be done in a time of crisis, and all is currently well.");
+
+[proc,wanted_amik_crisis]()
+~chatnpc("<p,neutral>Thank Saradomin you have come back here! We have received word from one of our scouts that the evil Solus Dellagar has returned to Asgarnia!");
+~chatnpc("<p,neutral>What is worse, it seems he is in possession of dangerous new magics that we are powerless against!");
+~chatnpc("<p,neutral>Please, I implore you in the name of all that is holy, assist us in banishing him from our kingdom once more! I cannot bear to think of the troubles he may bring us...");
+~wanted_amik_crisis_menu;
+
+[proc,wanted_amik_crisis_menu]()
+def_int $option = ~p_choice4("Who is Solus?", 1, "What will I get for helping?", 2, "Sure, I'll help you!", 3, "I don't feel like helping right now.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>Solus Dellagar? Who - or what - is that?");
+    ~chatnpc("<p,quiz>You have not heard of the infamous murder-mage?");
+    ~chatnpc("<p,neutral>He terrorised these lands many years past, thinking himself above the law with his powerful enchantments, but the White Knights finally managed to bring him to justice and he was permanently exiled.");
+    ~chatplayer("<p,quiz>Exiled? Why didn't you just kill him? Or, you know, imprison him or whatever?");
+    ~chatnpc("<p,neutral>Kill an unarmed foe? That is not the way of Saradomin, nor of the White Knights. As for imprisonment...");
+    ~chatnpc("<p,neutral>Solus is a highly dangerous man not just because of his mastery of the magical arts, but for his uncanny resourcefulness.");
+    ~chatnpc("<p,neutral>To tell you the truth, I fear that I would be unable to guarantee his captivity in any holding cell belonging to us...");
+    ~chatplayer("<p,quiz>So if you can't imprison him, and exile obviously didn't work, you want me to kill him?");
+    ~chatnpc("<p,neutral>I did not say that. I did not say that at all. That is against all of our codes of honour.");
+    ~chatnpc("<p,quiz>However, should you find yourself in combat with him, and there is no other way, then perhaps for him to die would be best for us all. You understand me, <displayname>?");
+    ~chatplayer("<p,neutral>Oh yes. You've made yourself very clear.");
+    ~chatnpc("<p,quiz>So will you aid us in this fight?");
+    ~wanted_amik_crisis_menu;
+    return;
+} else if ($option = 2) {
+    ~chatplayer("<p,quiz>So what will I get if I help you out against this, er, solus doolalala guy then?");
+    ~chatnpc("<p,neutral>Why, you will help keep Asgarnia free of malicious influence, and perform a good deed in the name of King Vallance and of the White Knights!");
+    ~chatplayer("<p,quiz>Yes, yes I see. So... No monetary compensation or other actual reward then?");
+    ~chatnpc("<p,neutral>As Saradomin has told us, 'a good deed is its own reward'.");
+    ~chatplayer("<p,quiz>So I don't actually get anything out of this then?");
+    ~chatnpc("<p,neutral>Nothing tangible, no, but you will be deputised to act as a White Knight, and you will feel a warm glow inside of having done the right thing.");
+    ~chatplayer("<p,neutral>But you can't buy things with a warm glow...");
+    ~chatnpc("<p,quiz>So what say you <displayname>? Fight with honour in the name of the White Knights against the terrible Solus?");
+    ~wanted_amik_crisis_menu;
+    return;
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>Hey, there's nothing I like more than fighting! Deputise me up, and I'll go get this guy for you!");
+    ~chatnpc("<p,neutral>Very well then; In the name of King Vallance, and for the honour of Saradomin, I now pronounce you a fully deputised White Knight. May honour and glory follow you in every action.");
+    ~chatplayer("<p,quiz>So where should I start looking for this Solus guy anyway?");
+    ~chatnpc("<p,happy>I haven't the faintest idea. Good luck!");
+    ~wanted_set_progress(^wanted_deputised);
+    return;
+}
+~chatplayer("<p,neutral>A scary mage huh? Sounds like I could get KILLED! Forget that, and forget you! No way am I risking my neck unless there's a big fat reward on the table for it! And sometimes not even then...");
+~chatnpc("<p,neutral>It is a tragedy to hear you speak so, but we must trust in our valour and the wisdom of Saradomin to protect us from this evil man if we cannot enlist help against him.");
+
+[proc,wanted_amik_loose]()
+~chatnpc("<p,neutral>Solus Dellagar is still loose... Please, for the safety of my lands you must find him immediately...");
+~chatplayer("<p,quiz>Any hints on where he might be?");
+~chatnpc("<p,neutral>We have no idea where he might be now... His magic is too powerful for us, I do not know how to stop him...");
+~chatplayer("<p,neutral>Hum.");
+~chatnpc("<p,quiz>I wonder if Sir Tiffy might be able to help?");
+
+[proc,wanted_amik_chase]()
+if (%wanted_mission19complete = 0 | %wanted_main >= ^wanted_complete) {
+    ~wanted_amik_loose;
+    return;
+}
+~chatnpc("<p,angry>You are supposed to be looking for Solus Dellagar! The insane magician who is loose once more upon these lands? Remember?");
+~chatplayer("<p,neutral>But... I've already done that!");
+~chatnpc("<p,shock>You have??? Then you must have some proof of your encounter! A weapon perhaps, or an item of clothing?");
+if (inv_total(inv, wanted_solus_trophy) > 0) {
+    ~chatplayer("<p,happy>Well of course I do! I have it right here!");
+    ~chatnpc("<p,neutral>Well hand it over then, and let's see it!");
+    inv_del(inv, wanted_solus_trophy, 1);
+    queue(wanted_complete, 0, 0);
+    ~chatnpc("<p,neutral>Now that you are a White Knight I should perhaps explain a little about how our system works.");
+    ~chatnpc("<p,neutral>Sadly we are not as rich as we once were, and there are many White Knights who foolishly lose their combat equipment.");
+    ~chatnpc("<p,neutral>We do not think it fair to make a profit from our brethren, so we will sell you equipment at cost, and rebuy it at the same cost, but we will only sell equipment to those we consider responsible enough to wield it correctly.");
+    ~chatnpc("<p,neutral>By killing Black Knights, you will increase your reputation with us, by killing White Knights we will obviously think less of you.");
+    ~chatnpc("<p,neutral>You can check your White Knight reputation level by looking at your quest journal for the Wanted! Quest, or Sir Vyvin will let you know what level you are at when you go to purchase equipment.");
+    ~chatnpc("<p,neutral>Sir Vyvin can be found in Falador Castle, and he will sell you any equipment appropriate to your reputation level.");
+    ~chatnpc("<p,happy>Have fun, and go kill some Black Knights for me!");
+    ~chatplayer("<p,happy>Okay Amik, thanks for explaining!");
+} else if (inv_total(bank, wanted_solus_trophy) > 0) {
+    ~chatplayer("<p,neutral>Well of course I do! I just happened to think it would be a good idea to leave it in the bank for safe keeping.");
+    ~chatnpc("<p,neutral>Well bring it here so that I can authenticate your claim and make you a White Knight!");
+} else {
+    ~chatplayer("<p,angry>Well of course I do! I mean I did...Look, I lost it okay? Stop hassling me!");
+    ~chatnpc("<p,neutral>Look, I am very sorry <displayname>, but if you have no proof of your encounter, I can hardly promote you to be a full White Knight, now can I?");
+    ~chatplayer("<p,sad>Oh man...I think I've messed up...Maybe Savant can help me out somehow? I'd better speak to her.");
+}
