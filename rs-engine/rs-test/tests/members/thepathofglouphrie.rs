@@ -66,6 +66,7 @@ fn login(engine: &mut Engine, name: &str, var1: i32, ready: bool) -> HarnessClie
         for stat in [2usize, 4, 16, 17, 18] {
             engine.harness_add_xp(client.pid, stat, 14_000_000);
         }
+        settle(engine, &mut client, 20);
     }
     client
 }
