@@ -62,7 +62,7 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     client.packets();
 }
 
-fn set_level(engine: &mut Engine, client: &HarnessClient, stat: usize, level: u8) {
+fn set_level(engine: &mut Engine, client: &HarnessClient, stat: usize, level: u16) {
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.levels[stat] = level;
     player.stats.base_levels[stat] = level;
