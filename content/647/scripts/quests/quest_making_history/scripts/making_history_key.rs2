@@ -2,7 +2,8 @@
 // Sources: 2011 wiki for the stage messages and the dig; the 2012-11 transcript for the dig and
 // chest lines. No source for 2011: the chest's tile (2442,3139 is the current wiki's), the
 // distance bands and message texts of the temperature (collapsed to the six synths), the hotter
-// and colder wording, and a full backpack when the chest or journal is added.
+// and colder wording, the last reading kept in the shared scratch varp %temp (a new varp would change
+// the client's varp CRC), and a full backpack when the chest or journal is added.
 
 // The key's Feel.
 [opheld1,makinghistory_key]
@@ -34,14 +35,14 @@ if ($distance > 1000) {
     sound_synth(history_key_steaming, 1, 0);
     mes("The key is steaming.");
 }
-if (%makinghistory_key_last > 0) {
-    if ($distance < calc(%makinghistory_key_last - 1)) {
+if (%temp > 0) {
+    if ($distance < calc(%temp - 1)) {
         mes("The key feels a bit hotter.");
-    } else if ($distance > calc(%makinghistory_key_last - 1)) {
+    } else if ($distance > calc(%temp - 1)) {
         mes("The key feels a bit colder.");
     }
 }
-%makinghistory_key_last = calc($distance + 1);
+%temp = calc($distance + 1);
 
 // Digging near the chest with the spade (general_use/scripts/spade.rs2 sends it here).
 [label,making_history_dig]
