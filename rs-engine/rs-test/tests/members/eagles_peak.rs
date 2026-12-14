@@ -8,7 +8,6 @@ use crate::client_packet;
 
 use client_packet::ClientPacket;
 use rs_protocol::network::game::client_prot::ClientProt;
-use rs_test::talk::settexts;
 use std::sync::Mutex;
 
 use rs_engine::Engine;
@@ -268,16 +267,6 @@ fn stand_by(engine: &mut Engine, client: &mut HarnessClient, level: u8, (x, z): 
     settle(engine, client, 3);
 }
 
-fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
-    let mut texts = Vec::new();
-    for _ in 0..ticks {
-        engine.cycle();
-        let packets = client.packets();
-        texts.extend(settexts(&packets).into_iter().map(|(_, t)| t));
-    }
-    texts
-}
-
 fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let o = id(engine, "obj", name);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -355,7 +344,7 @@ fn the_metal_feather_opens_the_cave() {
         assert_eq!(stage(engine, &client), 15);
         op_loc1(engine, &mut client, "eaglepeak_entrance_cave_multi", OUTCROP);
         settle(engine, &mut client, 4);
-        let (_, _, level) = at(engine, &client);
+        let (_, level, _) = at(engine, &client);
         assert_eq!(level, 3, "the cave is the nest's level");
         no_script_errors(engine, "cave");
     });
