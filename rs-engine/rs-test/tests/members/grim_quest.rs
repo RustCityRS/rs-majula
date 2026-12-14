@@ -346,9 +346,11 @@ fn talk_npc(
     let talk = converse(engine, client, choices, 300);
     let errors = engine.script_errors.take();
     assert!(errors.is_empty(), "script errors: {errors:?}; {:?}", talk.texts);
+    let player = engine.harness_player(client.pid).expect("the player is on");
+    let open: Vec<u16> = (0..1000u16).filter(|i| player.is_interface_open(*i)).collect();
     assert!(
-        engine.harness_player(client.pid).is_some(),
-        "the player was gone after {:?} {:?}",
+        talk.unanswered.is_some() || open.is_empty() || talk.texts.len() > 7,
+        "open interfaces {open:?} after {:?} {:?}",
         talk.texts,
         talk.messages
     );
