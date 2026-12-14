@@ -231,11 +231,25 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     *map.get(name).unwrap_or_else(|| panic!("no {kind} {name}"))
 }
 
+/// Stands beside the npc and starts the talk; the caller converses (nothing is drained first).
+fn approach(engine: &mut Engine, client: &mut HarnessClient, npc: &str) {
+    let (nid, x, z, level) = npcs(engine, npc)[0];
+    let at = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(ax, az)| walkable(ax, level, az))
+        .expect("a tile beside the npc");
+    engine.harness_telejump(client.pid, at.0, level, at.1);
+    settle(engine, client, 2);
+    talk_to(client, nid);
+}
+
 fn ready(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
-    let client = login(engine, name, stage);
+    let mut client = login(engine, name, stage);
     seasoned(engine, &client);
     set_var(engine, &client, "priestperil", 61);
     set_var(engine, &client, "haunted", 5);
+    settle(engine, &mut client, 5);
     client
 }
 
@@ -264,12 +278,14 @@ fn the_interview_opens_the_window_and_yes_starts_the_quest() {
     let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = ready(engine, "fenk_start", 0);
-        let t = talk_near(
+        approach(engine, &mut client, "fenk_fenkenstrain");
+        let t = converse(
             engine,
             &mut client,
-            "fenk_fenkenstrain",
             &["Yes, if it pays well.", "Braindead.", "Grave-digging."],
+            300,
         );
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         assert!(
             engine
                 .harness_player(client.pid)
@@ -322,15 +338,7 @@ fn the_started_repeat_menu_answers_and_loops() {
     let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = ready(engine, "fenk_repeat", 1);
-        let (nid, x, z, level) = npcs(engine, "fenk_fenkenstrain")[0];
-        let at = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
-            .into_iter()
-            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-            .find(|&(ax, az)| walkable(ax, level, az))
-            .expect("a tile beside Fenkenstrain");
-        engine.harness_telejump(client.pid, at.0, level, at.1);
-        settle(engine, &mut client, 2);
-        talk_to(&mut client, nid);
+        approach(engine, &mut client, "fenk_fenkenstrain");
         // The menu is the first box: its options are set on the tick it opens, so converse
         // takes it from the start. Option 3 ends the talk.
         let t = converse(engine, &mut client, &["Why do you want to make a creature?"], 300);
