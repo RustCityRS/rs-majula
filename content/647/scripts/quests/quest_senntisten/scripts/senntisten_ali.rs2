@@ -1,6 +1,6 @@
 // Ali the Wise starts the quest (rs-majula-spec 647/quests/senntisten.toml; dialogue: runescape.wiki
 // Transcript:The_Temple_at_Senntisten oldid=8364301, 2013-07-04). The transcript is a 2013 text.
-[opnpc1,mah1_ali_the_wise]
+[opnpc1,mah1_ali_the_wise_multi]
 // The 50 Prayer and quest requirements (spec fact wiki-requirements) are not enforced: no source
 // gives what Ali says to a player who lacks them.
 if (%mah4_main >= ^senntisten_started) {
@@ -10,34 +10,34 @@ if (%mah4_main >= ^senntisten_started) {
 
 [label,senntisten_ali_start]
 ~chatplayer("<p,neutral>How goes the research?");
-~chatnpc("<p,neutral>Well, all of our research seems to point to the fact that there are two factions of these Mahjarrat. There are those who are loyal to an ancient and mostly forgotten god called Zaros, and those who are loyal to Zamorak.");
-~chatnpc("<p,quiz>What is your perception? Do we treat these two factions differently? Where do you stand on these matters?");
+~senntisten_ali_say("<p,neutral>Well, all of our research seems to point to the fact that there are two factions of these Mahjarrat. There are those who are loyal to an ancient and mostly forgotten god called Zaros, and those who are loyal to Zamorak.");
+~senntisten_ali_say("<p,quiz>What is your perception? Do we treat these two factions differently? Where do you stand on these matters?");
 def_int $c = ~p_choice4("Well, I certainly don't like those of the Zamorakian faction.", 1, "Religion isn't something I much care about - I just fight.", 2, "Zaros sounds like a worthy deity to me.", 3, "I am a true follower of Zamorak!", 4);
 if ($c = 1) {
     ~chatplayer("<p,neutral>Well, I certainly don't like those of the Zamorakian faction.");
-    ~chatnpc("<p,neutral>They do seem to follow a self-proclaimed god of chaos. Zamorakian Mahjarrat, such as Lucien and Zemouregal, clearly pose a significant threat to human civilisation.");
-    ~chatnpc("<p,neutral>But what of the Mahjarrat who follow Zaros?");
+    ~senntisten_ali_say("<p,neutral>They do seem to follow a self-proclaimed god of chaos. Zamorakian Mahjarrat, such as Lucien and Zemouregal, clearly pose a significant threat to human civilisation.");
+    ~senntisten_ali_say("<p,neutral>But what of the Mahjarrat who follow Zaros?");
 } else if ($c = 2) {
     ~chatplayer("<p,neutral>Religion isn't something I much care about - I just fight.");
-    ~chatnpc("<p,neutral>They follow a self-proclaimed god of chaos. Is that something that appeals to the warmonger in you?");
+    ~senntisten_ali_say("<p,neutral>They follow a self-proclaimed god of chaos. Is that something that appeals to the warmonger in you?");
     ~chatplayer("<p,neutral>At least the Zamorakians offer a fight, unlike Zarosians.");
-    ~chatnpc("<p,neutral>Hmmm... Zamorakian Mahjarrat, such as Lucien and Zemouregal, clearly offer an opportunity for a battle or two. By comparison, the Mahjarrat who follow Zaros must seem a bit dull to you.");
-    ~chatnpc("<p,neutral>But, tell me, what do you make of the god Zaros?");
+    ~senntisten_ali_say("<p,neutral>Hmmm... Zamorakian Mahjarrat, such as Lucien and Zemouregal, clearly offer an opportunity for a battle or two. By comparison, the Mahjarrat who follow Zaros must seem a bit dull to you.");
+    ~senntisten_ali_say("<p,neutral>But, tell me, what do you make of the god Zaros?");
 } else if ($c = 3) {
     ~chatplayer("<p,happy>Zaros sounds like a worthy deity to me.");
-    ~chatnpc("<p,neutral>Yes, nothing we've discovered proves that the followers of Zaros are out to cause evil.");
-    ~chatnpc("<p,neutral>If these Zarosian Mahjarrat are opposed to Zamorak, that seems a good thing to me at least.");
-    ~chatnpc("<p,neutral>I'd still be wary of publicly stating loyalty to such a misunderstood deity, though.");
+    ~senntisten_ali_say("<p,neutral>Yes, nothing we've discovered proves that the followers of Zaros are out to cause evil.");
+    ~senntisten_ali_say("<p,neutral>If these Zarosian Mahjarrat are opposed to Zamorak, that seems a good thing to me at least.");
+    ~senntisten_ali_say("<p,neutral>I'd still be wary of publicly stating loyalty to such a misunderstood deity, though.");
 } else {
     ~chatplayer("<p,angry>I am a true follower of Zamorak!");
-    ~chatnpc("<p,neutral>Zamorakians follow a self-proclaimed god of chaos. Is that something that appeals to the warmonger in you?");
+    ~senntisten_ali_say("<p,neutral>Zamorakians follow a self-proclaimed god of chaos. Is that something that appeals to the warmonger in you?");
     ~chatplayer("<p,neutral>Yes. I know of the power that chaos brings.");
-    ~chatnpc("<p,neutral>Well, I must warn you that following Zamorak will not cause his other followers to show you mercy. His minions rise to power by slaying those who trust them.");
-    ~chatnpc("<p,neutral>But what do you make of Zaros and the Mahjarrat who follow him?");
+    ~senntisten_ali_say("<p,neutral>Well, I must warn you that following Zamorak will not cause his other followers to show you mercy. His minions rise to power by slaying those who trust them.");
+    ~senntisten_ali_say("<p,neutral>But what do you make of Zaros and the Mahjarrat who follow him?");
 }
 ~chatplayer("<p,neutral>I don't think we have enough information to know yet.");
-~chatnpc("<p,neutral>Oh, actually, when I think about it, there is something that may be of interest to you. I've just been up to an archaeological digsite east of Varrock. I ran into an old contact of mine: Dr Nabanik.");
-~chatnpc("<p,neutral>When I mentioned that I was working with someone called <displayname>, he seemed to have heard of you. He asked if you could head over to the Digsite Exam Centre as he has some work for you.");
+~senntisten_ali_say("<p,neutral>Oh, actually, when I think about it, there is something that may be of interest to you. I've just been up to an archaeological digsite east of Varrock. I ran into an old contact of mine: Dr Nabanik.");
+~senntisten_ali_say("<p,neutral>When I mentioned that I was working with someone called <displayname>, he seemed to have heard of you. He asked if you could head over to the Digsite Exam Centre as he has some work for you.");
 ~chatplayer("<p,quiz>Dr Nabanik? The name doesn't ring any bells, I have to say. I suppose I could head over and see what he wants.");
 %mah4_main = ^senntisten_started;
 %mah4_azza_topvis = 1;
@@ -49,18 +49,18 @@ if ($c = 1) {
 def_int $c = ~p_choice3("Remind me where the Digsite Exam Centre is.", 1, "Can you help me get to the Digsite Exam Centre?", 2, "See you later, then.", 3);
 if ($c = 1) {
     ~chatplayer("<p,neutral>Remind me where the Digsite Exam Centre is.");
-    ~chatnpc("<p,neutral>You will find it to the south-east of Varrock, south of the actual Digsite.");
+    ~senntisten_ali_say("<p,neutral>You will find it to the south-east of Varrock, south of the actual Digsite.");
 } else if ($c = 2) {
     ~chatplayer("<p,neutral>Can you help me get to the Digsite Exam Centre?");
     if (%mah4_ali_pendant_taken = 1 & inv_total(inv, mah4_necklace_of_digsite_5) > 0) {
-        ~chatnpc("<p,neutral>You already have my pendant.");
+        ~senntisten_ali_say("<p,neutral>You already have my pendant.");
         return;
     }
     if (inv_freespace(inv) = 0) {
         ~mesbox("You have no room for the pendant.");
         return;
     }
-    ~chatnpc("<p,neutral>I do have one item that may be of use to you. It will take you to the Digsite just north of the Exam Centre. Here...");
+    ~senntisten_ali_say("<p,neutral>I do have one item that may be of use to you. It will take you to the Digsite just north of the Exam Centre. Here...");
     inv_add(inv, mah4_necklace_of_digsite_5, 1);
     %mah4_ali_pendant_taken = 1;
     ~objbox(mah4_necklace_of_digsite_5, "Ali gives you a pendant.", 250, 0, 0);
@@ -68,3 +68,12 @@ if ($c = 1) {
 } else {
     ~chatplayer("<p,neutral>See you later, then.");
 }
+
+// The spawned npc is the multinpc, which has no name or head of its own (see
+// areas/area_gnome/scripts/hazelmere.rs2), so the lines are said as mah1_ali_the_wise.
+[proc,senntisten_ali_say](string $string)
+facesquare(npc_coord);
+if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) {
+    npc_setmode(playerfaceclose);
+}
+~chatnpc_specific("Ali the Wise", mah1_ali_the_wise, $string);

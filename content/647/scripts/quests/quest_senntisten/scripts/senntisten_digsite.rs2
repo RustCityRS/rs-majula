@@ -2,7 +2,7 @@
 // Senntisten oldid=8364301, 2013-07-04). The expert's answers are stored in mah4_azza_qualifications
 // (what Nabanik studies) and mah4_azza_resources (his background) for Nabanik's reply.
 
-[opnpc1,dr_nabanik]
+[opnpc1,mah4_azzanadra_digsite_top]
 if (%mah4_main < ^senntisten_started) {
     return;
 }
@@ -11,99 +11,99 @@ if (%mah4_main = ^senntisten_started) {
 }
 if (%mah4_main = ^senntisten_told_of_nabanik) {
     ~chatplayer("<p,neutral>Where do I ask for the certificate again?");
-    ~chatnpc("<p,neutral>I was told to contact the archaeological expert - he's the senior person here.");
+    ~senntisten_nabanik_say("<p,neutral>I was told to contact the archaeological expert - he's the senior person here.");
     return;
 }
 if (%mah4_main = ^senntisten_got_certificate) {
     @senntisten_nabanik_certificate;
 }
-~chatnpc("<p,neutral>Could you meet me down in the temple beneath the Digsite? Use the winch at the north-west of the Digsite to descend.");
+~senntisten_nabanik_say("<p,neutral>Could you meet me down in the temple beneath the Digsite? Use the winch at the north-west of the Digsite to descend.");
 
 [label,senntisten_nabanik_meet]
 ~chatplayer("<p,quiz>Dr Nabanik, I presume?");
-~chatnpc("<p,neutral>Yes, yes, old friend. I've changed a bit since we last met in that pyramid, so I can understand your surprise.");
+~senntisten_nabanik_say("<p,neutral>Yes, yes, old friend. I've changed a bit since we last met in that pyramid, so I can understand your surprise.");
 mes("The doctor's voice certainly seems familiar. You quickly realise that he is speaking softly.");
 def_int $c = ~p_choice2("(Whisper) Why are we speaking so quietly?", 1, "Hey, don't I know you from somewhere?", 2);
 if ($c = 1) {
     ~chatplayer("<p,quiz>(Whisper) Why are we speaking so quietly?");
-    ~chatnpc("<p,neutral>I don't want to attract undue attention.");
+    ~senntisten_nabanik_say("<p,neutral>I don't want to attract undue attention.");
 } else {
     ~chatplayer("<p,quiz>Hey, don't I know you from somewhere?");
-    ~chatnpc("<p,angry>Shhh! I need you to be more discrete than this. I thought I could count on you, <displayname>.");
+    ~senntisten_nabanik_say("<p,angry>Shhh! I need you to be more discrete than this. I thought I could count on you, <displayname>.");
     ~chatplayer("<p,quiz>(Whisper) Okay, then, why are we speaking so quietly?");
-    ~chatnpc("<p,neutral>I don't want to attract undue attention.");
+    ~senntisten_nabanik_say("<p,neutral>I don't want to attract undue attention.");
 }
-~chatnpc("<p,happy>Hehe, last time we met I was in a form that might frighten these peasants. I'll give you a hint: how are those Ancient Magicks working for you?");
+~senntisten_nabanik_say("<p,happy>Hehe, last time we met I was in a form that might frighten these peasants. I'll give you a hint: how are those Ancient Magicks working for you?");
 ~chatplayer("<p,happy>Azzanadra? You are quite the master of disguise.");
-~chatnpc("<p,neutral>I suppose you'll want to know what's going on here and why Ali has sent you to me.");
-~chatnpc("<p,quiz>So, where do you want me to start?");
+~senntisten_nabanik_say("<p,neutral>I suppose you'll want to know what's going on here and why Ali has sent you to me.");
+~senntisten_nabanik_say("<p,quiz>So, where do you want me to start?");
 @senntisten_nabanik_menu;
 
 [label,senntisten_nabanik_menu]
 def_int $c = ~p_choice5("Why are you here, away from the pyramid?", 1, "What's Ali's part in this?", 2, "Why all the secrecy?", 3, "Just tell me what you want.", 4, "Never mind.", 5);
 if ($c = 1) {
     ~chatplayer("<p,quiz>Why are you here, away from the pyramid?");
-    ~chatnpc("<p,neutral>Although I was unaware of time passing, it seems I was there for rather longer than you have lived; a change of scene seemed in order.");
-    ~chatnpc("<p,neutral>Though, I did have a visitor after you left - some fool who thought to come and gloat at my predicament. The look on his face made it all worthwhile, while it lasted.");
-    ~chatnpc("<p,happy>While his face lasted, that is.");
+    ~senntisten_nabanik_say("<p,neutral>Although I was unaware of time passing, it seems I was there for rather longer than you have lived; a change of scene seemed in order.");
+    ~senntisten_nabanik_say("<p,neutral>Though, I did have a visitor after you left - some fool who thought to come and gloat at my predicament. The look on his face made it all worthwhile, while it lasted.");
+    ~senntisten_nabanik_say("<p,happy>While his face lasted, that is.");
     ~chatplayer("<p,quiz>I see, but what is so special about here?");
-    ~chatnpc("<p,sad>The one I adore was torn from me and is resting beyond the veil of life. I simply wish for us to be reunited and the altar here will allow for this.");
-    ~chatnpc("<p,neutral>You could call it a tale of simple devotion over the ages, an old fool's dream.");
+    ~senntisten_nabanik_say("<p,sad>The one I adore was torn from me and is resting beyond the veil of life. I simply wish for us to be reunited and the altar here will allow for this.");
+    ~senntisten_nabanik_say("<p,neutral>You could call it a tale of simple devotion over the ages, an old fool's dream.");
     @senntisten_nabanik_menu;
 } else if ($c = 2) {
     ~chatplayer("<p,quiz>What's Ali's part in this?");
-    ~chatnpc("<p,neutral>Oh, we met while he was researching the Digsite and he mentioned your name. With you being involved in both our lives, it seems that maybe you are fated to help us.");
+    ~senntisten_nabanik_say("<p,neutral>Oh, we met while he was researching the Digsite and he mentioned your name. With you being involved in both our lives, it seems that maybe you are fated to help us.");
     @senntisten_nabanik_menu;
 } else if ($c = 3) {
     ~chatplayer("<p,quiz>Why all the secrecy?");
-    ~chatnpc("<p,neutral>That's quite the question after you have seen me in my true form. My folk have something of a deservedly bad reputation, due to the actions of a headstrong minority.");
-    ~chatnpc("<p,neutral>I'd rather not use mind control of mass slaughter here, when diplomacy can be just as beneficial to my aims.");
+    ~senntisten_nabanik_say("<p,neutral>That's quite the question after you have seen me in my true form. My folk have something of a deservedly bad reputation, due to the actions of a headstrong minority.");
+    ~senntisten_nabanik_say("<p,neutral>I'd rather not use mind control of mass slaughter here, when diplomacy can be just as beneficial to my aims.");
     ~chatplayer("<p,neutral>That's a good point, but where do I fit in?");
-    ~chatnpc("<p,neutral>You have the trust of these dabblers. Use your influence and persuade them that I'm trustworthy.");
+    ~senntisten_nabanik_say("<p,neutral>You have the trust of these dabblers. Use your influence and persuade them that I'm trustworthy.");
     @senntisten_nabanik_menu;
 } else if ($c = 5) {
     ~chatplayer("<p,neutral>Never mind.");
     return;
 }
 ~chatplayer("<p,neutral>Just tell me what you want.");
-~chatnpc("<p,neutral>I wish for your aid in getting a restoration certificate which will grant me permission to perform some restorations to the temple beneath these ruins.");
-~chatnpc("<p,neutral>Those who have authority here do not trust my motives. I need to repair an altar below ground and use it for a while, after which they can display it to paying visitors. Everyone wins.");
-~chatnpc("<p,neutral>All you need to do is persuade the curators that I have the cash to rebuild the place and the historical knowledge to do it properly, and they should issue a certificate for me.");
+~senntisten_nabanik_say("<p,neutral>I wish for your aid in getting a restoration certificate which will grant me permission to perform some restorations to the temple beneath these ruins.");
+~senntisten_nabanik_say("<p,neutral>Those who have authority here do not trust my motives. I need to repair an altar below ground and use it for a while, after which they can display it to paying visitors. Everyone wins.");
+~senntisten_nabanik_say("<p,neutral>All you need to do is persuade the curators that I have the cash to rebuild the place and the historical knowledge to do it properly, and they should issue a certificate for me.");
 ~chatplayer("<p,quiz>I hope I won't be required to lie. You do have both of those things, right?");
-~chatnpc("<p,neutral>I'm older than any of your human kingdoms and more powerful than you can imagine. My knowledge could wreck civilizations and my wealth rebuild them in splendour.");
-~chatnpc("<p,neutral>Be thankful I am also both fair and merciful. Oh, and don't tell them the awkward details of my background, obviously, make up something believable.");
+~senntisten_nabanik_say("<p,neutral>I'm older than any of your human kingdoms and more powerful than you can imagine. My knowledge could wreck civilizations and my wealth rebuild them in splendour.");
+~senntisten_nabanik_say("<p,neutral>Be thankful I am also both fair and merciful. Oh, and don't tell them the awkward details of my background, obviously, make up something believable.");
 ~chatplayer("<p,quiz>One last thing: whom should I ask?");
-~chatnpc("<p,neutral>I was told to contact the archaeological expert - he's the senior person here. He seems to have the authority, but not the will to aid me.");
+~senntisten_nabanik_say("<p,neutral>I was told to contact the archaeological expert - he's the senior person here. He seems to have the authority, but not the will to aid me.");
 %mah4_main = ^senntisten_told_of_nabanik;
 ~send_quest_progress(^questlist_senntisten, %mah4_main, ^senntisten_complete);
 
 [label,senntisten_nabanik_certificate]
 ~chatplayer("<p,happy>I've talked to the powers that be and they say you are allowed to do your restoration.");
-~chatnpc("<p,quiz>You have the restoration certificate?");
+~senntisten_nabanik_say("<p,quiz>You have the restoration certificate?");
 if (inv_total(inv, mah4_digsite_certificate) = 0) {
     ~chatplayer("<p,sad>I seem to have lost it.");
     return;
 }
 ~chatplayer("<p,happy>Yes, I have the certificate here.");
-~chatnpc("<p,neutral>Good. I overheard your comments about me to that supposed expert.");
+~senntisten_nabanik_say("<p,neutral>Good. I overheard your comments about me to that supposed expert.");
 ~chatplayer("<p,happy>I think I did pretty well at making you seem a worthy person to do this restoration.");
 if (%mah4_azza_qualifications = 1) {
-    ~chatnpc("<p,neutral>Although my time in the pyramid was not pleasant, you used it to our advantage in your explanations.");
+    ~senntisten_nabanik_say("<p,neutral>Although my time in the pyramid was not pleasant, you used it to our advantage in your explanations.");
 } else if (%mah4_azza_qualifications = 2) {
-    ~chatnpc("<p,neutral>I am delighted to know of your realisation that matters of religion are important to me - more, perhaps, than you realize.");
+    ~senntisten_nabanik_say("<p,neutral>I am delighted to know of your realisation that matters of religion are important to me - more, perhaps, than you realize.");
 } else {
-    ~chatnpc("<p,neutral>You displayed no more or less skill than I would expect from a mortal.");
+    ~senntisten_nabanik_say("<p,neutral>You displayed no more or less skill than I would expect from a mortal.");
 }
-~chatnpc("<p,neutral>In any case, I need that certificate you have.");
+~senntisten_nabanik_say("<p,neutral>In any case, I need that certificate you have.");
 inv_del(inv, mah4_digsite_certificate, 1);
 mes("You hand Azzanadra the restoration certificate.");
-~chatnpc("<p,neutral>At last my lackeys can start on the restoration work, which is good. Could you meet me down in the temple beneath the Digsite so we can discuss the next steps?");
-~chatnpc("<p,neutral>Use the winch at the north-west of the Digsite to descend.");
+~senntisten_nabanik_say("<p,neutral>At last my lackeys can start on the restoration work, which is good. Could you meet me down in the temple beneath the Digsite so we can discuss the next steps?");
+~senntisten_nabanik_say("<p,neutral>Use the winch at the north-west of the Digsite to descend.");
 if (inv_total(inv, rope) > 0) {
     ~chatplayer("<p,neutral>Certainly, I'll see you there. I recall needing a rope to descend, so it's a good thing I have one with me.");
 } else {
     ~chatplayer("<p,neutral>Certainly, I'll see you there. I recall needing a rope to descend...");
-    ~chatnpc("<p,neutral>It would be remiss of me not to carry a spare rope in this splendid backpack of mine. Here...");
+    ~senntisten_nabanik_say("<p,neutral>It would be remiss of me not to carry a spare rope in this splendid backpack of mine. Here...");
     if (inv_freespace(inv) > 0) {
         inv_add(inv, rope, 1);
         %mah4_given_rope = 1;
@@ -208,3 +208,12 @@ inv_add(inv, mah4_digsite_certificate, 1);
 ~objbox(mah4_digsite_certificate, "The archaeology expert hands you a restoration certificate.", 250, 0, 0);
 ~chatplayer("<p,happy>Thanks.");
 ~send_quest_progress(^questlist_senntisten, %mah4_main, ^senntisten_complete);
+
+// The spawned npc is the multinpc, which has no name or head of its own (see
+// areas/area_gnome/scripts/hazelmere.rs2), so the lines are said as dr_nabanik.
+[proc,senntisten_nabanik_say](string $string)
+facesquare(npc_coord);
+if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) {
+    npc_setmode(playerfaceclose);
+}
+~chatnpc_specific("Dr Nabanik", dr_nabanik, $string);

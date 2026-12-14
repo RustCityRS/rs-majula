@@ -283,7 +283,10 @@ fn artefacts_are_handed_in() {
             engine,
             &mut client,
             "azzanadra_9047",
-            &["I have something here for you."],
+            &[
+                "I have something here for you.",
+                "What does the Frostenhorn do?",
+            ],
         );
         assert_eq!(stage(engine, &client), ITEMS_HANDED);
         assert_eq!(held(engine, &client, "mah4_artefact_barrows"), 0);
@@ -319,6 +322,7 @@ fn relic_returned_completes_the_quest() {
             &[
                 "Anyway, what now?",
                 "I'm not interested, I just want a reward.",
+                "Boring! Get on with it!",
                 "I'm glad I could help.",
             ],
         );
