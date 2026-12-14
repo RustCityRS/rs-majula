@@ -330,7 +330,7 @@ fn the_guard_captain_and_bert_reissue_a_lost_beer_soaked_hand() {
         let t = talk(engine, &mut client, CAPTAIN, &[]);
         says(
             &t,
-            &["I think I should talk to the wizards in the guild before he makes me buy him more beer!"],
+            &["I think I should go talk to the wizards in the guild before he makes me buy him more beer!"],
         );
         assert_eq!(held(engine, &client, "handsand_beerhand"), 1);
 
