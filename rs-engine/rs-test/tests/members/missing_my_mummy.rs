@@ -167,6 +167,7 @@ fn leela_offers_the_quest_in_the_window_and_starts_it() {
         let opening: Vec<String> = settexts(&packets).into_iter().map(|(_, t)| t).collect();
         let errs = engine.script_errors.take();
         assert!(errs.is_empty(), "script errors: {errs:?}");
+        assert!(engine.harness_player(client.pid).is_some(), "the player is gone after Yes; packets {:?}", packets.iter().map(|(o, p)| (*o, p.len())).collect::<Vec<_>>());
         assert!(
             !engine.harness_player(client.pid).unwrap().is_interface_open(QUEST_INTRO),
             "window still open after Yes; stage {}; packets {:?}",
