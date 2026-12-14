@@ -6,6 +6,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
@@ -192,5 +193,44 @@ fn launa_reminds_a_started_player() {
         let mut client = login(engine, "sb_again", 1);
         let t = talk_near(engine, &mut client, "soulbane_launa_young", &[]);
         says(&t, &["Go into the rift beside me and find my husband and son!"]);
+    });
+}
+
+/// The rift rope (`soulbane_falloff2_rope_multi`, l51_53 46,60): a rope used on the rift
+/// is tied on (`soulbane_riftrope_pres`), then Enter climbs down into the first room.
+#[test]
+fn rope_down_after_start() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "sb_rope", 1);
+        let rift = id(engine, "loc", "soulbane_falloff2_rope_multi");
+        let rope = *engine.cache.objs.debugnames.get("rope").expect("rope");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let (rx, rz) = (51 * 64 + 46, 53 * 64 + 60);
+        let at = [(-1i16, 0i16), (1, 0), (0, -1), (0, 1), (-2, 0), (0, -2)]
+            .into_iter()
+            .map(|(dx, dz)| (rx.wrapping_add_signed(dx), rz.wrapping_add_signed(dz)))
+            .find(|&(x, z)| walkable(x, 0, z))
+            .expect("a tile beside the rift");
+        engine.harness_telejump(client.pid, at.0, 0, at.1);
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap()
+            .set(0, rope, 1);
+        settle(engine, &mut client, 2);
+        // Entering before the rope is tied does nothing.
+        client.op_loc(1, rx, rz, rift);
+        settle(engine, &mut client, 8);
+        assert_eq!(var(engine, &client, "soulbane2") >> 11 & 1, 0);
+        client.op_loc_t(rx, rz, rift, BACKPACK, 0, rope);
+        settle(engine, &mut client, 8);
+        assert_eq!(var(engine, &client, "soulbane2") >> 11 & 1, 1, "rope tied");
+        client.op_loc(1, rx, rz, rift);
+        settle(engine, &mut client, 12);
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x() >> 6, c.z() >> 6, c.y()), (47, 81, 0), "in the rage room");
     });
 }
