@@ -24,7 +24,7 @@ return(true);
 [proc,rak_larry](string $string)
 ~chatnpc_specific("Larry", peng_rak_larry_zoo_insane, $string);
 
-[proc,rak_keeper](string $string)
+~chatnpc_specific("Chief Zookeeper", peng_rak_zoo_keeper, $string);
 ~rak_keeper($string);
 
 [opnpc1,peng_rak_multi_larry_zoo] @red_raktuber_larry;
@@ -113,7 +113,7 @@ p_delay(2);
 
 [label,red_raktuber_footprint]
 if (%peng_rak_quest = ^red_raktuber_started) {
-    ~chatplayer("<p,shocked>This is a massive footprint! It's got three claws... I think it's a penguin-like footprint. Larry wasn't kidding when he said a 'giant' penguin.");
+    ~chatplayer("<p,shock>This is a massive footprint! It's got three claws... I think it's a penguin-like footprint. Larry wasn't kidding when he said a 'giant' penguin.");
     ~chatplayer("<p,happy>I better go tell Larry that I've found proof he isn't crazy!");
     stat_advance(hunter, ^red_raktuber_footprint_xp);
     ~red_raktuber_set_progress(^red_raktuber_footprint);
