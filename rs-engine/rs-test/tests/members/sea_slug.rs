@@ -41,7 +41,7 @@ const NEED_KENNITH_PATH: i32 = 10;
 const SAVED_KENNITH: i32 = 11;
 const COMPLETE: i32 = 12;
 
-/// Cache 786's map (region 43_51; the ladder is forced to be approached from the north, the
+/// Cache 786's map (region 43_51, its levels one lower in the engine than the map file's; the ladder is forced to be approached from the north, the
 /// panel from the east): the platform's arrival, the ladder up (level 1) and its top
 /// (level 2), the breakable panel and the crane, both on level 2.
 const PLATFORM: (u16, u16) = (2782, 3273);
@@ -488,20 +488,20 @@ fn the_ladder_smacks_without_a_torch_and_passes_with_one() {
         let seen: Vec<u8> = (0..4)
             .filter(|&l| loc_at(engine, "seaslug_ladder", LADDER, l))
             .collect();
-        assert!(seen.contains(&1), "the ladder stands on {seen:?}");
-        tele(engine, &mut client, (LADDER.0, LADDER.1 + 1), 1);
+        assert!(seen.contains(&0), "the ladder stands on {seen:?}");
+        tele(engine, &mut client, (LADDER.0, LADDER.1 + 1), 0);
         let was = life::get(engine, client.pid);
         let t = op_loc(engine, &mut client, 1, "seaslug_ladder", LADDER, &[]);
         settle(engine, &mut client, 6);
         tells(&t, "and smack you on the head with a fishing rod!");
         assert_eq!(was - life::get(engine, client.pid), 40);
-        assert_eq!(level_of(engine, &client), 1);
+        assert_eq!(level_of(engine, &client), 0);
 
         give(engine, &client, 0, "torch_lit");
         let t = op_loc(engine, &mut client, 1, "seaslug_ladder", LADDER, &[]);
         settle(engine, &mut client, 6);
         tells(&t, "The fishermen seem afraid of your torch.");
-        assert_eq!(level_of(engine, &client), 2);
+        assert_eq!(level_of(engine, &client), 1);
         no_errors(engine);
     });
 }
@@ -516,15 +516,15 @@ fn the_panel_and_the_crane_save_kennith() {
         let seen: Vec<u8> = (0..4)
             .filter(|&l| loc_at(engine, "slug_breakable_panel", PANEL, l))
             .collect();
-        assert!(seen.contains(&2), "the panel stands on {seen:?}");
-        tele(engine, &mut client, (PANEL.0 + 1, PANEL.1), 2);
+        assert!(seen.contains(&1), "the panel stands on {seen:?}");
+        tele(engine, &mut client, (PANEL.0 + 1, PANEL.1), 1);
         let t = op_loc(engine, &mut client, 1, "seaslug_wall_closed", PANEL, &[]);
         settle(engine, &mut client, 8);
         tells(&t, "You kick the loose panel.");
         assert_eq!(var(engine, &client, "seaslugquest"), PANEL_OPENED);
 
         set_var(engine, &client, "seaslugquest", NEED_KENNITH_PATH);
-        tele(engine, &mut client, AT_CRANE, 2);
+        tele(engine, &mut client, AT_CRANE, 1);
         let t = op_loc(engine, &mut client, 1, "seaslug_crane", CRANE, &[]);
         settle(engine, &mut client, 10);
         tells(&t, "You rotate the crane around.");
