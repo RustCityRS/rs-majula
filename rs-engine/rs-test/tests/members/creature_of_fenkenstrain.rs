@@ -21,9 +21,6 @@ const LIFE: u16 = 1240;
 const SIGNPOST: (u16, u16) = (3488, 3485);
 const QUEST_INTRO: i32 = 178;
 
-/// 2011's troll arena, where Arrg's fight is (`^troll_arena_dad`).
-const ARENA: (u16, u16) = (2921, 3613);
-
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
     engine
@@ -31,7 +28,7 @@ fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
         .unwrap()
         .vars
         .get(v.g2())
-
+        .as_int()
 }
 
 fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
@@ -40,7 +37,7 @@ fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) 
         .harness_player_mut(client.pid)
         .unwrap()
         .vars
-
+        .set(v.g2(), VarValue::Int(value));
 }
 
 fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
@@ -49,19 +46,12 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     let mut client = engine.harness_login_returning(name).expect("login");
     settle(engine, &mut client, 10);
     set_var(engine, &client, "fenk_quest", stage);
-
     client
 }
 
 fn no_errors(engine: &mut Engine) {
     let errors = engine.script_errors.take();
     assert!(errors.is_empty(), "no script errors: {errors:?}");
-}
-
-        "({x}, {z}) on level {level} is walkable"
-    );
-    engine.harness_telejump(client.pid, x, level, z);
-    settle(engine, client, 3);
 }
 
 /// Every spawned npc of that name: its nid, tile and level.
@@ -147,17 +137,6 @@ fn talk_near(
 }
 
 
-    let map = match kind {
-        "obj" => &engine.cache.objs.debugnames,
-        "npc" => &engine.cache.npcs.debugnames,
-        "loc" => &engine.cache.locs.debugnames,
-        "varp" => &engine.cache.varps.debugnames,
-        _ => unreachable!(),
-    };
-    *map.get(name).unwrap_or_else(|| panic!("no {kind} {name}"))
-}
-
-
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
         engine.cycle();
@@ -165,7 +144,7 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     client.packets();
 }
 
-/// p1_alt2(ctrl) p2_alt2(z) p2_alt3(x)`) on a loc, taking `choices`.
+/// `OPLOC1`/`OPLOC2` on a loc, taking `choices`.
 fn op_loc(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -224,14 +203,7 @@ fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> C
     t
 }
 
-/// What the chat is told over `ticks` (an op that opens no box).
-fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
-    let mut t = Conversation::default();
-    for _ in 0..ticks {
-        engine.cycle();
-        let packets = client.packets();
-
-/// and a fall is survived.
+/// Level 99 in every skill and full life.
 fn seasoned(engine: &mut Engine, client: &HarnessClient) {
     let player = engine.harness_player_mut(client.pid).unwrap();
     for skill in 0..player.stats.levels.len() {
