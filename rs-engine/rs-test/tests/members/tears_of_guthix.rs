@@ -19,8 +19,7 @@ static TURN: Mutex<()> = Mutex::new(());
 const CRAFTING: usize = 12;
 /// Juna's loc and the chasm's floor (maps/l50_148.jm2: `2 52 44: tog_juna`).
 const JUNA: (u16, u16) = (3252, 9516);
-/// A tile of the light creatures' ledge (n50_148.jm2) and a stone rock (l50_148.jm2: 2 15 17).
-const LEDGE: (u16, u16) = (3224, 9516);
+/// A stone rock (l50_148.jm2: 2 15 17).
 const ROCK: (u16, u16) = (3215, 9489);
 
 fn tid(engine: &Engine, kind: &str, name: &str) -> TypeId {
@@ -285,15 +284,28 @@ fn creature(engine: &Engine) -> u16 {
         .expect("a light creature is spawned")
 }
 
+/// Stands on a walkable tile beside the creature, wherever it has drifted to.
+fn stand_by(engine: &mut Engine, client: &mut HarnessClient, nid: u16) {
+    let c = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.nid() == nid)
+        .map(|n| n.npc.pathing.coord)
+        .expect("the creature");
+    let (sx, sz) = beside(c.x(), 2, c.z());
+    engine.harness_telejump(client.pid, sx, 2, sz);
+    settle(engine, client, 1);
+}
+
 #[test]
 fn a_light_creature_carries_a_lit_sapphire_lantern_south_and_ignores_anything_else() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "tog_rider", 1);
         let nid = creature(engine);
-        let (sx, sz) = beside(LEDGE.0, 2, LEDGE.1);
-        engine.harness_telejump(client.pid, sx, 2, sz);
-        settle(engine, &mut client, 3);
+        stand_by(engine, &mut client, nid);
 
         give(engine, &client, 0, "tog_sapphire_lantern_unlit");
         client.op_npc_t(nid, BACKPACK, 0, tid(engine, "obj", "tog_sapphire_lantern_unlit"));
@@ -305,6 +317,7 @@ fn a_light_creature_carries_a_lit_sapphire_lantern_south_and_ignores_anything_el
         assert!(said.iter().any(|m| m.contains("The creature appears to ignore you.")), "{said:?}");
         assert_eq!(coord(engine, &client).1 > 9510, true);
 
+        stand_by(engine, &mut client, nid);
         give(engine, &client, 0, "tog_sapphire_lantern_lit");
         client.op_npc_t(nid, BACKPACK, 0, tid(engine, "obj", "tog_sapphire_lantern_lit"));
         let mut said = Vec::new();
