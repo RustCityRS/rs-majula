@@ -32,6 +32,7 @@ if (%hundred_pirate_quest_var >= ^rfd_pete_started) {
     ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>And try not to forget this time!");
 } else {
     %hundred_pirate_quest_var = ^rfd_pete_started;
+    ~send_quest_progress(^questlist_rfd_pete, %hundred_pirate_quest_var, ^rfd_pete_complete);
 }
 
 // Using a fishcake on Pete finishes the quest.
@@ -54,7 +55,7 @@ stat_advance(cooking, ^rfd_pete_reward_xp);
 stat_advance(crafting, ^rfd_pete_reward_xp);
 stat_advance(fishing, ^rfd_pete_reward_xp);
 stat_advance(smithing, ^rfd_pete_reward_xp);
-~update_questpoints;
+~send_quest_complete2(^questlist_rfd_pete, hundred_pirate_fishcake, 250, ^rfd_pete_questpoints, "You have completed Recipe for Disaster: Freeing Pirate Pete!", "1,000 Cooking XP|1,000 Crafting XP|1,000 Fishing XP|1,000 Smithing XP");
 session_log(^log_adventure, "Quest complete: Recipe for Disaster: Freeing Pirate Pete");
 // No source found: the number of council members she says are left to protect; the line is given without it.
 ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>Good work adventurer, I've teleported them away to safety!");

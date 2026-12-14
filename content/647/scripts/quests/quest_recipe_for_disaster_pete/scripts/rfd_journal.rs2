@@ -1,0 +1,14 @@
+// Recipe for Disaster: Freeing Pirate Pete's journal, View on the quest list's row 164 (quest_list.rs2).
+// No source found: the 2011 journal text of every stage (no dated recording or wiki revision before
+// 2011-05-23 found). The wording below is ours, built from the quest page's own facts (who to see,
+// what to make). The stage numbers 15-60 are ours too (quest.constant).
+[label,questlist_rfd_pete]
+def_string $text;
+if (%hundred_pirate_quest_var = 0) {
+    $text = "@dbl@I can start this quest by speaking to @red@Aris@dbl@ in the @red@Lumbridge Council Chamber@dbl@.";
+} else if (%hundred_pirate_quest_var < ^rfd_pete_complete) {
+    $text = "@dbl@Aris has told me that I need to feed @red@Pirate Pete @dbl@some @red@fishcakes @dbl@to protect him from the @red@culinaromancer@dbl@.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Recipe for Disaster: Freeing Pirate Pete", $text);
