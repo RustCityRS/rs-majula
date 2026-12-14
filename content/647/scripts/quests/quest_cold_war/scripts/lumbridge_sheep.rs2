@@ -4,13 +4,9 @@
 // the same three-emote greeting as at the Zoo (C: peng_emote_*).
 // No source found: what the sheep say outside these stages.
 
-[opnpc3,sheep_shearer_the_thing]
-if (~cold_war_in_progress = false | %peng_quest < ^cold_war_phrase) {
-    // Outside the quest the talk option is the sheep's own: Sheep Shearer's The Thing line
-    // (general_use/scripts/shear_sheep.rs2, same op3), which this trigger replaces for everyone.
-    ~chatplayer("<p,neutral>That's a sheep...I think. I can't talk to sheep.");
-    return;
-}
+// Reached from the base [opnpc3,sheep_shearer_the_thing] (general_use/scripts/shear_sheep.rs2) while
+// the quest is at the phrase stage or later; outside it the base handler keeps its own line.
+[label,cold_war_sheep_talk]
 if (~cold_war_suited = false) {
     ~chatplayer("<p,neutral>I should probably do the secret handshake before I try talking to these penguins.");
     return;
