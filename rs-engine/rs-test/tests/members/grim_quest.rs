@@ -239,7 +239,7 @@ fn sylas_after_the_quest() {
         says(
             &t,
             &[
-                "Ah, Player! Good to see you again.",
+                "Good to see you again.",
                 "Thank you for finding the golden goblin for me.",
             ],
         );
