@@ -4,6 +4,11 @@
 
 #![cfg(all(since_647, before_742))]
 
+use crate::client_packet;
+
+use client_packet::ClientPacket;
+use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::talk::settexts;
 use std::sync::Mutex;
 
 use rs_engine::Engine;
@@ -242,5 +247,171 @@ fn charlie_after_the_quest() {
                 "Well he seems to be just as vicious as the one we lost, but we're still very grateful for your help in acquiring him.",
             ],
         );
+    });
+}
+
+const BACKPACK: i32 = 149 << 16;
+/// The camp's books (l36_54 15,50), the Rocky outcrop (24,38).
+const BOOKS: (u16, u16) = (2319, 3506);
+const OUTCROP: (u16, u16) = (2328, 3494);
+/// A giant feather pile of the nest (l31_77 19,41, level 3) and Nickolaus (22,31).
+const PILE: (u16, u16) = (2003, 4969);
+const NICKOLAUS: (u16, u16) = (2006, 4959);
+
+fn stand_by(engine: &mut Engine, client: &mut HarnessClient, level: u8, (x, z): (u16, u16)) {
+    let (bx, bz) = beside(x, level, z);
+    engine.harness_telejump(client.pid, bx, level, bz);
+    settle(engine, client, 3);
+}
+
+fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
+    let mut texts = Vec::new();
+    for _ in 0..ticks {
+        engine.cycle();
+        let packets = client.packets();
+        texts.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+    }
+    texts
+}
+
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let player = engine.harness_player(client.pid).unwrap();
+    let inv = player.invs.get(&inv).unwrap();
+    (0..28).find(|&s| inv.has_at(s, o)).unwrap_or_else(|| panic!("{name} is held")) as i32
+}
+
+/// OPLOC1 on a loc.
+fn op_loc1(engine: &mut Engine, client: &mut HarnessClient, loc: &str, (x, z): (u16, u16)) {
+    let loc = id(engine, "loc", loc);
+    let mut p = ClientPacket::new();
+    p.p2_alt1(z as i32).p2_alt1(loc.int()).p1(0).p2_alt2(x as i32);
+    client.send(ClientProt::OpLoc1, &p.finish());
+    settle(engine, client, 8);
+}
+
+/// OPLOCT: the backpack's `obj` used on a loc.
+fn use_on(engine: &mut Engine, client: &mut HarnessClient, obj: &str, loc: &str, (x, z): (u16, u16)) {
+    let slot = slot_of(engine, client, obj);
+    let (obj, loc) = (id(engine, "obj", obj), id(engine, "loc", loc));
+    let mut p = ClientPacket::new();
+    p.p2_alt2(obj.int())
+        .p2_alt2(slot)
+        .p2(z as i32)
+        .p4_alt2(BACKPACK)
+        .p2_alt2(x as i32)
+        .p1_alt1(0)
+        .p2_alt1(loc.int());
+    client.send(ClientProt::OpLocT, &p.finish());
+    settle(engine, client, 8);
+}
+
+/// IF_BUTTON1 on a backpack item (its first option).
+fn op_held(engine: &mut Engine, client: &mut HarnessClient, obj: &str) {
+    let slot = slot_of(engine, client, obj);
+    let o = id(engine, "obj", obj);
+    let mut p = ClientPacket::new();
+    p.p4(BACKPACK).p2_alt3(o.int()).p2_alt1(slot);
+    client.send(ClientProt::IfButton1, &p.finish());
+    settle(engine, client, 4);
+}
+
+fn talk_nickolaus(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    let (nid, ..) = npc(engine, client, "eaglepeak_nickolaus").expect("Nickolaus is spawned");
+    talk_to(client, nid);
+    let talk = converse(engine, client, choices, 400);
+    assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+    talk
+}
+
+#[test]
+fn the_camp_books_give_the_metal_feather() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_books", 5);
+        stand_by(engine, &mut client, 0, BOOKS);
+        op_loc1(engine, &mut client, "eaglepeak_books_multi", BOOKS);
+        assert_eq!(held(engine, &client, "hunting_book_of_birds"), 1);
+        op_held(engine, &mut client, "hunting_book_of_birds");
+        assert_eq!(held(engine, &client, "eaglepeak_metal_feather"), 1);
+        assert_eq!(stage(engine, &client), 10);
+        no_script_errors(engine, "books");
+    });
+}
+
+#[test]
+fn the_metal_feather_opens_the_cave() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_cave", 10);
+        give(engine, &client, 0, "eaglepeak_metal_feather", 1);
+        stand_by(engine, &mut client, 0, OUTCROP);
+        use_on(engine, &mut client, "eaglepeak_metal_feather", "eaglepeak_new_cave_entrance", OUTCROP);
+        assert_eq!(stage(engine, &client), 15);
+        op_loc1(engine, &mut client, "eaglepeak_new_cave_entrance_open", OUTCROP);
+        settle(engine, &mut client, 4);
+        let (_, _, level) = at(engine, &client);
+        assert_eq!(level, 3, "the cave is the nest's level");
+        no_script_errors(engine, "cave");
+    });
+}
+
+#[test]
+fn the_giant_feathers_are_taken() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_pile", 20);
+        stand_by(engine, &mut client, 3, PILE);
+        op_loc1(engine, &mut client, "eaglepeak_feather_pile", PILE);
+        op_loc1(engine, &mut client, "eaglepeak_feather_pile", PILE);
+        assert_eq!(held(engine, &client, "hunting_eagle_feather"), 2);
+        no_script_errors(engine, "feathers");
+    });
+}
+
+#[test]
+fn nickolaus_answers_the_shout_rescue_route() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_shout", 15);
+        stand_by(engine, &mut client, 3, NICKOLAUS);
+        let t = talk_nickolaus(engine, &mut client, &["Oh, but I'd come to rescue you."]);
+        says(
+            &t,
+            &[
+                "Hello? Er..excuse me?",
+                "Hello, are you Nickolaus?",
+                "How very kind of you. But Nickolaus Farrick never needs rescuing. I may apparently be trapped in a giant eagle's nest, but it is all a cunning ruse to put the beast at ease.",
+                "I think you're trapped.",
+                "Could I help at all?",
+                "That's a good idea. There are plenty of feathers around here. I'll see what I can do.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 20);
+        no_script_errors(engine, "shout");
+    });
+}
+
+#[test]
+fn nickolaus_answers_the_shout_zookeeper_route() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_shout2", 15);
+        stand_by(engine, &mut client, 3, NICKOLAUS);
+        let t = talk_nickolaus(
+            engine,
+            &mut client,
+            &["The Ardougne zookeeper sent me to find you.", "Trapped?"],
+        );
+        says(
+            &t,
+            &[
+                "Well if you gave me a ferret I could take it back for you.",
+                "Well I think trapped is quite a negative way of looking at it. I will admit however that getting out of here may be a little tricky. I did have a plan, but unfortunately it didn't involve being stuck in this nest.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 20);
+        no_script_errors(engine, "shout 2");
     });
 }
