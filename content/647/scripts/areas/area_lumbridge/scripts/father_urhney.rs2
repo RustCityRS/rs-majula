@@ -6,6 +6,15 @@
 [opnpc1,father_urhney]
 // 289, void-634
 ~chatnpc("<p,angry>Go away! I'm meditating!");
+if (%thigui_quest = ^thigui_started & %thigui_humble >= ^thigui_humble_briefed) {
+    // Buyers and Cellars' option, beside the others (quest_thigui/scripts/thigui_urhney.rs2).
+    if (%prieststart = ^priest_started) {
+        @multi4("Well, that's friendly.", father_urhney_well_thats_friendly, "Father Aereck sent me to talk to you.", father_urhney_priest_father_aereck_sent_me, "I've come to repossess your house.", father_urhney_repossess_house, "Nice chalice.", thigui_urhney_nice_chalice);
+    } else if (%prieststart >= ^priest_spoken_urhney) {
+        @multi4("Well, that's friendly.", father_urhney_well_thats_friendly, "I've lost the Amulet of Ghostspeak.", father_urhney_priest_lost_amulet, "I've come to repossess your house.", father_urhney_repossess_house, "Nice chalice.", thigui_urhney_nice_chalice);
+    }
+    @multi3("Well, that's friendly.", father_urhney_well_thats_friendly, "I've come to repossess your house.", father_urhney_repossess_house, "Nice chalice.", thigui_urhney_nice_chalice);
+}
 if (%prieststart = ^priest_started) {
     @multi3("Well, that's friendly.", father_urhney_well_thats_friendly, "Father Aereck sent me to talk to you.", father_urhney_priest_father_aereck_sent_me, "I've come to repossess your house.", father_urhney_repossess_house);
 } else if (%prieststart >= ^priest_spoken_urhney) {

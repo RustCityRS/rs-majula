@@ -1,0 +1,94 @@
+// Father Urhney's part in Buyers and Cellars: "Nice chalice." (the option is added in
+// areas/area_lumbridge/scripts/father_urhney.rs2) and his pocket. The lines are T's.
+[label,thigui_urhney_nice_chalice]
+~chatplayer("<p,neutral>That's a nice chalice.");
+if (%thigui_humble >= ^thigui_humble_chalice) {
+    // T: "After stealing the chalice". The option does not open a menu then.
+    ~chatplayer("<p,neutral>Nice... um... never mind. Bye!");
+    return;
+}
+if (%thigui_humble >= ^thigui_humble_fire) {
+    def_int $fire_option = ~p_choice4("Aren't you afraid it will be taken in lieu of mortgage payments?", 1, "The bailiffs are coming!", 2, "Can I have a look at it?", 3, "Fire! Fire!", 4);
+    if ($fire_option = 4) {
+        @thigui_urhney_fire;
+    }
+    @thigui_urhney_chalice_option($fire_option);
+}
+def_int $option = ~p_choice4("Aren't you afraid it will be taken in lieu of mortgage payments?", 1, "The bailiffs are coming!", 2, "Can I have a look at it?", 3, "Bye, then.", 4);
+@thigui_urhney_chalice_option($option);
+
+[label,thigui_urhney_chalice_option](int $option)
+if ($option = 1) {
+    ~chatplayer("<p,quiz>Aren't you afraid it will be taken in lieu of mortgage payments?");
+    ~chatnpc("<p,angry>Are you just here to bother me?");
+} else if ($option = 2) {
+    ~chatplayer("<p,shock>The bailiffs are coming! Quick: hide the valuables!");
+    ~chatnpc("<p,angry>The thoughts I am entertaining about you are worth another three months' mediation, young <text_gender("man", "lady")>.");
+} else if ($option = 3) {
+    ~chatplayer("<p,quiz>Can I have a look at that chalice?");
+    ~chatnpc("<p,angry>If you must. It's in the display case over there.");
+    ~chatplayer("<p,neutral>I meant...a closer look.");
+    ~chatnpc("<p,angry>It's only a couple of inches from the glass.");
+    ~chatplayer("<p,quiz>Can I hold it?");
+    ~chatnpc("<p,angry>And get grubby fingermarks over it? I think not.");
+    mes("Perhaps you should ask Robin how best to distract the priest.");
+    if (%thigui_humble = ^thigui_humble_briefed) {
+        ~thigui_set_humble(^thigui_humble_looked);
+    }
+    ~chatplayer("<p,neutral>Hmm, I'll need something more urgent to draw his eye. Perhaps Robin can help.");
+    ~chatnpc("<p,quiz>What was that?");
+    ~chatplayer("<p,neutral>Mumble mumble mumble!");
+    ~chatnpc("<p,neutral>Quite.");
+} else {
+    ~chatplayer("<p,neutral>Bye then.");
+    ~chatnpc("<p,angry>Bah.");
+}
+
+[label,thigui_urhney_fire]
+~chatplayer("<p,shock>Fire! FIRE!");
+if (~thigui_fire_lit = false) {
+    ~chatnpc("<p,angry>Don't be foolish.");
+    return;
+}
+%thigui_firefire = 1;
+~chatnpc("<p,shock>Oh, no! My house...that I built with my own two hands!");
+~chatplayer("<p,happy>Ha, now's my chance to pick his pocket while he's distracted...");
+
+// Whether a fire the player lit burns outside his house. 289 and 2011 lit fires are locs of
+// category cooking_fire. No source found: how far the search reaches; it is the nine 8x8 zones
+// around his own (Urhney is at 3208,3150).
+[proc,thigui_fire_lit]()(boolean)
+def_coord $centre = 0_50_49_8_14;
+def_int $dx = -8;
+while ($dx <= 8) {
+    def_int $dz = -8;
+    while ($dz <= 8) {
+        loc_findallzone(movecoord($centre, $dx, 0, $dz));
+        while (loc_findnext = true) {
+            if (lc_category(loc_type) = cooking_fire) {
+                return(true);
+            }
+        }
+        $dz = calc($dz + 8);
+    }
+    $dx = calc($dx + 8);
+}
+return(false);
+
+[opnpc3,father_urhney]
+if (%thigui_quest = ^thigui_started & %thigui_humble >= ^thigui_humble_fire & %thigui_humble < ^thigui_humble_key & %thigui_firefire = 1 & ~thigui_fire_lit = true) {
+    %thigui_firefire = 0;
+    mes("You take advantage of Urhney's panic to lift a complex-looking key from his pocket.");
+    inv_add(inv, thigui_chalice_key, 1);
+    ~thigui_set_humble(^thigui_humble_key);
+    // 2011 wiki (S) gives "if I find them"; T gives "when I find them" and "a lesson": S's is kept.
+    ~chatnpc("<p,angry>Accursed kids. Light a fire under my window? I'll teach them if I find them...");
+    return;
+}
+if (%thigui_quest = ^thigui_started & %thigui_firefire = 1 & %thigui_humble >= ^thigui_humble_fire & %thigui_humble < ^thigui_humble_key) {
+    // 2011 wiki (S): "If he says, 'Accursed kids...' you are too late": the fire has gone out.
+    %thigui_firefire = 0;
+    ~chatnpc("<p,angry>Accursed kids. Light a fire under my window? I'll teach them if I find them...");
+    return;
+}
+mes("For an old man, he's very alert. You can't get an opportunity to pick his pocket.");

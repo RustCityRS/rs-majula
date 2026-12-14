@@ -1,0 +1,37 @@
+// Buyers and Cellars (cache 786's thigui), the first of the Thieves' Guild quests. Sources:
+//   S = rs-majula-spec 647/quests/thigui.toml: the 2011 wiki, Buyers and Cellars (revid 524112,
+//       2011-04-18): the steps and the rewards.
+//   T = the RuneScape Wiki's transcript of the quest (Transcript:Buyers_and_Cellars, oldid
+//       36077417, 8 June 2023, via the Wayback Machine 2025-09-17): the lines. It is later than
+//       2011, so its flyer start (the Man and the dodgy flyer) is not built; the 2011 wiki starts
+//       with Darren.
+//   C = cache 786: quest config 174, varpbits thigui_quest, thigui_humble, thigui_firefire,
+//       thigui_chaliceheld and thigui_beingtrained, npcs 11269-11299, objs 18645-18648.
+// The quest's files: thigui_darren.rs2, thigui_robin.rs2, thigui_urhney.rs2, thigui_world.rs2
+// (the dummy, the case, the trapdoor, the pamphlet) and thigui_journal.rs2.
+
+[proc,thigui_set_humble](int $stage)
+%thigui_humble = $stage;
+~send_quest_progress(^questlist_thigui, %thigui_humble, ^thigui_humble_done);
+
+// Whether the quest is under way.
+[proc,thigui_in_progress]()(boolean)
+if (%thigui_quest = ^thigui_started) {
+    return(true);
+}
+return(false);
+
+[queue,thigui_quest_complete]
+%thigui_quest = ^thigui_complete;
+%thigui_chaliceheld = 0;
+~thigui_set_humble(^thigui_humble_done);
+inv_add(inv, thigui_pamphlet, 3);
+session_log(^log_adventure, "Quest complete: Buyers and Cellars");
+// S: 1 Quest Point, access to the Thieves' Guild and 3 Thieves' guild pamphlets (175 Thieving
+// experience each).
+// No source found: the scroll's layout, the pamphlet's zoom and the reward lines' wording.
+~send_quest_complete2(^questlist_thigui, thigui_pamphlet, 200, ^thigui_questpoints, "You have completed Buyers and Cellars!", "3 Thieves' guild pamphlets|Access to the Thieves' Guild");
+
+// T: the player appears on the surface world next to the trapdoor.
+[proc,thigui_to_surface]
+p_telejump(^thigui_surface_arrive);

@@ -1,0 +1,45 @@
+// Buyers and Cellars: varpbit thigui_quest (bits 0-5 of varp thigui_main).
+// 2011's: cache 786 quest config 174: masterquestvarpbit=thigui_quest,5,10, so 0 is not
+// started, 5 started and 10 complete (rs-majula-spec 647/quests/thigui.toml varp-progress).
+^thigui_not_started = 0
+^thigui_started = 5
+
+// The steps in between are varpbit thigui_humble (bits 6-10 of thigui_main). 2011's: cache 786:
+// the client's quest list (ql4_getprogress 167) reads thigui_humble with 30 as complete, and
+// Robin at the castle (multinpc 11268) shows at 7, 10, 15, 20, 22 and 25, so those are steps.
+// No source found: which step each value is; these are our own, in the order of the wiki's flow.
+// Accepted at Darren's; the dummy is to be picked.
+^thigui_humble_accepted = 1
+// The dummy picked once.
+^thigui_humble_picked_once = 2
+// The dummy picked at Thieving 5 or more: Darren to talk to again.
+^thigui_humble_picked = 3
+// Darren said to talk to him again.
+^thigui_humble_word = 5
+// Darren sent the player to Robin at the castle.
+^thigui_humble_sent = 7
+// Robin has said Father Urhney has the chalice.
+^thigui_humble_briefed = 10
+// Asked Father Urhney about the chalice.
+^thigui_humble_looked = 15
+// Robin suggested the fire.
+^thigui_humble_fire = 20
+// Complex key taken from Father Urhney.
+^thigui_humble_key = 22
+// Golden chalice taken from the display case.
+^thigui_humble_chalice = 25
+// Complete: the client's quest list reads 30.
+^thigui_humble_done = 30
+
+// 2011's: the 2011 wiki (Buyers and Cellars, revid 524112): 8 experience a pickpocket of the dummy
+// until Thieving 5; 175 experience a pamphlet; 2,000 experience for the repeat at Thieving 61.
+^thigui_dummy_xp = 80
+^thigui_pamphlet_xp = 1750
+^thigui_repeat_xp = 20000
+^thigui_repeat_level = 61
+^thigui_min_level = 5
+
+// The cellar (cache 786: region 72_92, Darren at 54,15) and the trapdoor (region 50_51, 23,4).
+^thigui_trapdoor = 0_50_51_23_4
+^thigui_cellar_arrive = 0_72_92_56_3
+^thigui_surface_arrive = 0_50_51_23_5
