@@ -3,9 +3,9 @@
 // cache struct_633. Stage numbers 10 and 20 are content's own.
 [opnpc1,olaf]
 switch_int (%olaf_quest_var) {
-    case ^olaf_not_started : @olaf_start;
-    case ^olaf_started : @olaf_logs;
-    case ^olaf_carvings_given : @olaf_carvings;
+    case ^olafq_not_started : @olaf_start;
+    case ^olafq_started : @olaf_logs;
+    case ^olafq_carvings_given : @olaf_carvings;
     case default : return;
 }
 
@@ -25,8 +25,8 @@ switch_int (%olaf_quest_var) {
 ~chatnpc("<p,sad>I've been sitting here ever since, trying to think of a way to make my family proud, and if you will help me...I think I have a way.");
 if (~quest_intro(struct_633) = true) {
     ~chatplayer("<p,happy>Okay, I'll help you out.");
-    %olaf_quest_var = ^olaf_started;
-    ~send_quest_progress(^questlist_olaf, %olaf_quest_var, ^olaf_complete);
+    %olaf_quest_var = ^olafq_started;
+    ~send_quest_progress(^questlist_olaf, %olaf_quest_var, ^olafq_complete);
     ~chatnpc("<p,happy>Thank you! I don't have much apart from my carvings, some driftwood and the map that I was following when I had my little...");
     ~chatnpc("<p,sad>...accident.");
     ~chatnpc("<p,neutral>If you help me out, then I'll gladly hand it over.");
@@ -65,8 +65,8 @@ if (inv_freespace(inv) > 0) {
 } else {
     obj_add(coord, olaf_woodcarvingb, 1, 200);
 }
-%olaf_quest_var = ^olaf_carvings_given;
-~send_quest_progress(^questlist_olaf, %olaf_quest_var, ^olaf_complete);
+%olaf_quest_var = ^olafq_carvings_given;
+~send_quest_progress(^questlist_olaf, %olaf_quest_var, ^olafq_complete);
 ~chatnpc("<p,happy>Done!");
 ~chatplayer("<p,quiz>That's it?");
 ~chatnpc("<p,happy>Yep!");

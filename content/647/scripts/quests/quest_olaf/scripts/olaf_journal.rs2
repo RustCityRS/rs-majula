@@ -2,11 +2,11 @@
 // every stage, each the shortest line the quest's own sourced facts give.
 [label,questlist_olaf]
 def_string $text;
-if (%olaf_quest_var = ^olaf_not_started) {
+if (%olaf_quest_var = ^olafq_not_started) {
     $text = "@dbl@I can start this quest by speaking to @red@Olaf Hradson @dbl@at the shipwreck north-west of @red@Rellekka@dbl@.";
-} else if (%olaf_quest_var = ^olaf_started) {
+} else if (%olaf_quest_var = ^olafq_started) {
     $text = "@dbl@Olaf needs some wood from the @red@windswept tree @dbl@east of here, up the cliff, to carve with.";
-} else if (%olaf_quest_var = ^olaf_carvings_given) {
+} else if (%olaf_quest_var = ^olafq_carvings_given) {
     $text = "@dbl@I have two carvings: one for Olaf's wife @red@Ingrid @dbl@and one for his son @red@Volf@dbl@, in @red@Rellekka@dbl@.";
 } else {
     $text = "@dbl@Olaf's Quest is under way.";
