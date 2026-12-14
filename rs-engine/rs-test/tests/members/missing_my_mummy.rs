@@ -9,7 +9,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
-use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -125,9 +125,14 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, nid: u16, choices: &[&s
     t
 }
 
-fn click(engine: &mut Engine, client: &mut HarnessClient, c: u16) {
+fn click(engine: &mut Engine, client: &mut HarnessClient, c: u16) -> Vec<(u16, Vec<u8>)> {
     client.if_button(1, (i32::from(QUEST_INTRO) << 16) | i32::from(c), 0xFFFF, TypeId::NULL);
-    // Leave the packets for `converse`: the next dialogue line is among them.
+    let mut packets = Vec::new();
+    for _ in 0..2 {
+        engine.cycle();
+        packets.extend(client.packets());
+    }
+    packets
 }
 
 fn says(t: &Conversation, lines: &[&str]) {
@@ -157,8 +162,10 @@ fn leela_offers_the_quest_in_the_window_and_starts_it() {
                 .is_interface_open(QUEST_INTRO),
             "the quest-start window is open"
         );
-        click(engine, &mut client, 73);
+        let packets = click(engine, &mut client, 73);
         let more = converse(engine, &mut client, &[], 200);
+        let opening: Vec<String> = settexts(&packets).into_iter().map(|(_, t)| t).collect();
+        let more = Conversation { texts: [opening, more.texts.clone()].concat(), ..more };
         says(
             &more,
             &[
