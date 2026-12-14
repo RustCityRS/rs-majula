@@ -1,0 +1,27 @@
+// A Rum Deal's journal, View on the quest list's row 92 (quest_list.rs2).
+// No source found: the wording of every entry (2011's wiki gives the walkthrough only); each is
+// the quest's own tasks, in the Captain's order.
+[label,questlist_rum_deal]
+def_string $text;
+if (%rum_deal_quest = ^rum_deal_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Pirate Pete @dbl@at a dock due north of @red@Port Phasmatys@dbl@.|||@dbl@To complete this quest I need:|@red@40 Farming|@red@42 Crafting|@red@42 Slayer|@red@47 Prayer|@red@50 Fishing|@dbl@and the ability to defeat a @red@level 150 monster@dbl@.|@dbl@Slayer gloves are needed.";
+} else if (%rum_deal_quest = ^rum_deal_started) {
+    $text = "@dbl@I woke up on @red@Braindeath Island@dbl@. I should speak to @red@Captain Braindeath@dbl@.";
+} else if (%rum_deal_quest < ^rum_deal_blindweed_in) {
+    $text = "@dbl@The @red@Captain @dbl@wants me to grow some @red@Blindweed@dbl@ outside, past the @red@Zombie swabs@dbl@, and put it in the @red@Intake Hopper@dbl@ upstairs.";
+} else if (%rum_deal_quest < ^rum_deal_water_in) {
+    $text = "@str@I grew the Blindweed.||@dbl@I need a @red@bucket of stagnant water @dbl@from the @red@lake on top of the volcano@dbl@ to the north, past @red@50% Luke@dbl@, for the hopper.";
+} else if (%rum_deal_quest < ^rum_deal_pressurised) {
+    $text = "@str@I grew the Blindweed.|@str@I fetched stagnant water.||@dbl@I need to catch @red@five loads of Sluglings @dbl@at the @red@squid fishing spot@dbl@ and @red@pressurise @dbl@them in the barrel in the attic.";
+} else if (%rum_deal_quest < ^rum_deal_spirit_dead) {
+    $text = "@str@I grew the Blindweed.|@str@I fetched stagnant water.|@str@I pressurised the Sluglings.||@dbl@The @red@brewing controls @dbl@are possessed. I need to have @red@Davey @dbl@bless my @red@wrench @dbl@and use it on them.";
+} else if (%rum_deal_quest < ^rum_deal_brewed) {
+    $text = "@str@I grew the Blindweed.|@str@I fetched stagnant water.|@str@I pressurised the Sluglings.|@str@I cleared the Evil Spirit.||@dbl@I need a @red@fever spider body @dbl@from the @red@basement @dbl@in the hopper.";
+} else if (%rum_deal_quest < ^rum_deal_donnie_fed) {
+    $text = "@str@I made the brew.||@dbl@I need to take the @red@Unsanitary swill @dbl@from the @red@tap @dbl@in a bucket to @red@Captain Donnie@dbl@.";
+} else if (%rum_deal_quest < ^rum_deal_complete) {
+    $text = "@str@I gave Captain Donnie the brew.||@dbl@I should tell @red@Captain Braindeath@dbl@.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("A Rum Deal", $text);
