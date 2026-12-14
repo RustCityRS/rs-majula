@@ -71,6 +71,13 @@ fn visitor(engine: &mut Engine, stage: i32, objs: &[(&str, u32)]) -> (HarnessCli
         .get_by_debugname("smki_1")
         .unwrap()
         .id;
+    // Sumona's multinpc shows her only at ics_little_var 26 (Icthlarin's Little Helper done; cache 786).
+    let ics = engine
+        .cache
+        .varps
+        .get_by_debugname("main_ics_var")
+        .unwrap()
+        .id;
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let ids: Vec<(TypeId, u32)> = objs
         .iter()
@@ -78,6 +85,7 @@ fn visitor(engine: &mut Engine, stage: i32, objs: &[(&str, u32)]) -> (HarnessCli
         .collect();
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.vars.set(varp.g2(), VarValue::Int(stage));
+    player.vars.set(ics.g2(), VarValue::Int(26));
     let backpack = player.invs.get_mut(&inv).unwrap();
     let mut slot = 0u16;
     for (id, n) in ids {
