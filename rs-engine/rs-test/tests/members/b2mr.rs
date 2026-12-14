@@ -111,6 +111,7 @@ fn talk(
     if let Some(pl) = engine.harness_player(client.pid) {
         let open: Vec<u16> = (0..700u16).filter(|i| pl.is_interface_open(*i)).collect();
         let n = engine.npc_list.npcs.iter().flatten().find(|n| n.npc.uid.nid() == nid).map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()));
+        eprintln!("DIAG state active_script {} delayed {} protect {}", pl.state.active_script.is_some(), pl.state.delayed, pl.state.protect);
         eprintln!("DIAG {npc}: player {:?} npc {:?} open {:?} from ({x},{y})", (pl.pathing.coord.x(), pl.pathing.coord.z()), n, open);
     }
     eprintln!("DIAG packets {:?} messages {:?}", said.packets.iter().rev().take(14).map(|(o, d)| (*o, d.len())).collect::<Vec<_>>(), said.messages);
