@@ -508,10 +508,8 @@
 [command,p_teleport](coord $coord)
 // info: Requires protected access - teleport the secondary player to $coord, short distances (1-2 tiles) will visually walk/run
 [command,.p_teleport](coord $coord)
-// info: Set the player's base ready animation
-[command,readyanim](seq $seq)
-// info: Set the secondary player's base ready animation
-[command,.readyanim](seq $seq)
+// info: Set the secondary player's render anim (BAS), as readyanim does for the player
+[command,.readyanim](int $bas)
 // info: Set the player's base turn-on-spot animation
 [command,turnanim](seq $seq)
 // info: Set the secondary player's base turn-on-spot animation
