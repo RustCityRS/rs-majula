@@ -1,0 +1,32 @@
+// No source found: the 2011 journal's wording (no recording or page of it). The lines below say
+// only what S (the 2011 wiki's walkthrough) and T (the transcript) say of each step.
+[label,questlist_thigui]
+def_string $text;
+def_int $stage = %thigui_humble;
+
+if (%thigui_quest = ^thigui_not_started) {
+    $text = "@dbl@I can start this quest by talking to @dre@Darren Lightfinger@dbl@ in his @dre@cellar@dbl@ north of the @dre@Lumbridge furnace@dbl@.";
+} else if (%thigui_quest = ^thigui_started) {
+    $text = "@str@I have agreed to help Darren Lightfinger.||";
+    if ($stage < ^thigui_humble_picked) {
+        $text = append($text, "@dbl@Darren wants me to pick the pocket of the @dre@training dummy@dbl@.");
+    } else if ($stage < ^thigui_humble_sent) {
+        $text = append($text, "@str@I have picked the pocket of the training dummy.|@dbl@I should talk to @dre@Darren Lightfinger@dbl@ again.");
+    } else if ($stage < ^thigui_humble_briefed) {
+        $text = append($text, "@str@I have picked the pocket of the training dummy.|@dbl@I should find @dre@Chief Thief Robin@dbl@ at @dre@Lumbridge Castle@dbl@.");
+    } else if ($stage < ^thigui_humble_looked) {
+        $text = append($text, "@str@Robin says Father Urhney has the golden chalice.|@dbl@I should go to @dre@Father Urhney's house@dbl@ in @dre@Lumbridge Swamp@dbl@ and ask about the chalice.");
+    } else if ($stage < ^thigui_humble_fire) {
+        $text = append($text, "@str@Father Urhney will not let me touch the chalice.|@dbl@I should ask @dre@Robin@dbl@ how to distract him.");
+    } else if ($stage < ^thigui_humble_key) {
+        $text = append($text, "@dbl@I should light a @dre@fire@dbl@ outside Father Urhney's window, then shout @dre@Fire! Fire!@dbl@ and pick his pocket for the @dre@key@dbl@.");
+    } else if ($stage < ^thigui_humble_chalice) {
+        $text = append($text, "@str@I have the complex key.|@dbl@I should open the @dre@display case@dbl@ in Father Urhney's house.");
+    } else {
+        $text = append($text, "@str@I have the golden chalice.|@dbl@I should give it to @dre@Darren Lightfinger@dbl@.");
+    }
+} else {
+    $text = "@str@I have agreed to help Darren Lightfinger.||@str@I stole Father Urhney's golden chalice for him.||@red@QUEST COMPLETE!";
+}
+
+~quest_journal("Buyers and Cellars", $text);

@@ -1,0 +1,101 @@
+// Chief Thief Robin: in the cellar (npc 11279, a multinpc on thigui_humble) and in Lumbridge
+// Castle's courtyard (npc 11268). The lines are T's (see quest_thigui.rs2).
+[opnpc1,thigui_robin]
+@thigui_robin_talk;
+
+[opnpc1,thigui_robin_multi]
+@thigui_robin_talk;
+
+[label,thigui_robin_talk]
+if (%thigui_quest = ^thigui_started & %thigui_humble >= ^thigui_humble_sent) {
+    @thigui_robin_castle;
+}
+~chatplayer("<p,neutral>Hello there.");
+if (%thigui_quest = ^thigui_started & %thigui_humble >= ^thigui_humble_picked) {
+    ~chatnpc("<p,happy>The Guildmaster wanted me to be on hand in case you needed some more hints on picking pockets. Now, what can I do for you?");
+    @thigui_robin_trained_menu;
+}
+~chatnpc("<p,happy>Greetings. I'm Robin, the Guildmaster's assistant. Now, what can I do for you?");
+@thigui_robin_menu;
+
+[label,thigui_robin_menu]
+def_int $option = ~p_choice3("That's an appropriate name.", 1, "How long have you known the Guildmaster?", 2, "Bye for now.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>That's an appropriate name.");
+    ~chatnpc("<p,happy>Yes, I've never heard that one before. Still, it's not so bad... If I hadn't been mocked for my name as a lad, I might never have decided in a fit of ironic pique to learn how to rob from the rich and give to the poor.");
+    ~chatplayer("<p,quiz>Are you the poor in question?");
+    ~chatnpc("<p,neutral>Well, I was. Having given myself the goods stolen from several rich people, I'm now of limited but comfortable means. Now, what can I do for you?");
+    @thigui_robin_menu;
+} else if ($option = 2) {
+    ~chatplayer("<p,quiz>How long have you known the Guildmaster?");
+    ~chatnpc("<p,neutral>Oh, some time now. We started in business together when he was a con artist, talking people into handing over their hard-earned valuables with lies and vague promises of reward. Obviously, that's all behind us now. Now, what can I do for you?");
+    @thigui_robin_menu;
+}
+~chatplayer("<p,neutral>Bye for now.");
+
+// No source found: the options T lists once the dummy is picked are four of the six the cellar
+// menu could then hold ("Shows the initial options"); the interface holds five, so the two
+// about his name and the Guildmaster are not offered beside these.
+[label,thigui_robin_trained_menu]
+def_int $option = ~p_choice4("I'm always willing to learn.", 1, "I've got it, thanks.", 2, "Any advice for me?", 3, "Bye for now.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,happy>I'm always willing to learn.");
+    ~chatnpc("<p,neutral>When you're on the prowl for pickpocketing targets, it should be fairly obvious who's not paying enough attention to the world around them. Just saunter up to them all casual-like, then dip your hand into their wallets as gently and as neatly as you can. If you succeed, you'll get some of the contents of their pockets; it not, they'll likely punch you in the face, so be warned. It stings, and you'll need a moment to gather your wits.");
+    ~chatplayer("<p,happy>Thanks, Robin.");
+    ~chatnpc("<p,neutral>You can use the training dummy if you'd like, but after a while you'll need to switch to real marks if you want to improve. Now, what can I do for you?");
+    @thigui_robin_trained_menu;
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>I've got it, thanks.");
+    ~chatnpc("<p,neutral>You can use the training dummy if you'd like, but after a while you'll need to switch to real marks if you want to improve. Now, what can I do for you?");
+    @thigui_robin_trained_menu;
+} else if ($option = 3) {
+    ~chatplayer("<p,quiz>Any advice for me? The guildmaster says you'll be shadowing me on this operation.");
+    ~chatnpc("<p,neutral>Yes, I'm heading out to the castle shortly to pick up any information that might help you.");
+    ~chatplayer("<p,quiz>Anything I should know?");
+    ~chatnpc("<p,neutral>This caper should be simple enough, since your mark won't be on his guard. I'll be able to tell you more once I've had a chance to look around, but it should be a matter of finding the chalice's owner, stealing the key, and taking the chalice out of the bank.");
+    ~chatplayer("<p,neutral>See you there, then.");
+    return;
+}
+~chatplayer("<p,neutral>Bye for now.");
+
+// The courtyard, from the briefing on.
+[label,thigui_robin_castle]
+if (%thigui_humble >= ^thigui_humble_chalice) {
+    ~chatplayer("<p,happy>I stole Father Urhney's chalice!");
+    ~chatnpc("<p,happy>You might want to deliver it, then. I'll see you there.");
+    return;
+}
+// No source found: Robin's lines once the fire is advised; T's suggestion is repeated.
+if (%thigui_humble >= ^thigui_humble_looked) {
+    @thigui_robin_fiendly_suggestion;
+}
+~chatnpc("<p,neutral>The purple owl croaks at dawn...");
+~chatplayer("<p,quiz>Um, does it?");
+~chatnpc("<p,happy>Oh, never mind. I've some information for you.");
+def_int $option = ~p_choice2("Go ahead.", 1, "Not right now.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Not right now.");
+    return;
+}
+~chatplayer("<p,neutral>Go ahead.");
+~chatnpc("<p,neutral>The chalice is no longer being held by the bank. Seems that the owner withdrew it a couple of days ago and wandered off in the direction of Lumbridge Swamp...a wild-haired old man with a bad temper.");
+~chatplayer("<p,quiz>Who'd want to live in a swamp?");
+~chatnpc("<p,neutral>Someone who wants to be left alone, I imagine.");
+~chatplayer("<p,neutral>Looks like that's my next stop, anyway.");
+~chatnpc("<p,neutral>No violence, if you please. We're thieves, not muggers, and priests tend to be well in with the gods. Be subtle...if an adventurer can be subtle. See if you can pick his pocket for the key. Good luck.");
+if (%thigui_humble = ^thigui_humble_sent) {
+    ~thigui_set_humble(^thigui_humble_briefed);
+}
+
+[label,thigui_robin_fiendly_suggestion]
+~chatplayer("<p,neutral>Father Urhney over in the swamp has the chalice in his hut, but I can't get the key off him.");
+~chatnpc("<p,neutral>You might have to engineer a crisis, then. Don't go setting fire to his house, though! A fire outside his window should do the trick.");
+~chatplayer("<p,quiz>Is that not highly irresponsible?");
+~chatnpc("<p,neutral>Normally I'd say yes, but that swamp is so marshy there's little danger of burning his house down and rendering him homeless. There should be some nice damp wood in that swamp.");
+if (%thigui_humble = ^thigui_humble_looked) {
+    ~thigui_set_humble(^thigui_humble_fire);
+    // S: "Go back to Robin and he will give you a tinderbox". No source found: the words of it.
+    if (inv_total(inv, tinderbox) = 0) {
+        inv_add(inv, tinderbox, 1);
+    }
+}

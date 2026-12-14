@@ -1,0 +1,80 @@
+// Buyers and Cellars' scenery and items: the training dummy, the display case, the trapdoor and
+// ladder, and the pamphlet. See quest_thigui.rs2 for the sources.
+
+// T: Darren speaks as "Guildmaster Darren Lightfinger" while the player trains.
+[proc,thigui_darren_says](string $text)
+~chatnpc_specific(nc_name(thigui_gm3), thigui_gm3, $text);
+
+[oploc1,thigui_dummy_mk1]
+~thigui_darren_says("<p,neutral>Now, you see, that's the thing you don't want to be doing if you want to avoid notice.");
+
+[oploc3,thigui_dummy_mk1]
+anim(human_pickpocket, 0);
+p_delay(1);
+// S: the dummy gives 8 Thieving experience.
+~givexp(thieving, ^thigui_dummy_xp);
+sound_synth(pick, 1, 0);
+if (%thigui_quest = ^thigui_started) {
+    if (%thigui_humble = ^thigui_humble_accepted) {
+        ~thigui_set_humble(^thigui_humble_picked_once);
+        ~thigui_darren_says("<p,happy>Remember: loose fingers, tight wrists! Do it again. Again!");
+        return;
+    }
+    if (%thigui_humble = ^thigui_humble_picked_once) {
+        if (stat(thieving) >= ^thigui_min_level) {
+            ~thigui_set_humble(^thigui_humble_picked);
+        }
+        ~thigui_darren_says("<p,happy>Calm but quick it, that's the ticket. Again!");
+        return;
+    }
+}
+// S: with 61 Thieving, being trained by Darren a second time pays 2,000 experience.
+if (%thigui_beingtrained = 1 & stat(thieving) >= ^thigui_repeat_level) {
+    %thigui_beingtrained = 0;
+    ~givexp(thieving, ^thigui_repeat_xp);
+}
+// No source found: T lists the cycle of lines in order but no counter var is known, so after the
+// second the rest are picked at random.
+def_int $line = random(4);
+if ($line = 0) {
+    ~thigui_darren_says("<p,happy>It's the eye of the kyat, it's the will of the heist... Again!");
+} else if ($line = 1) {
+    ~thigui_darren_says("<p,happy>Handkerchief on, handkerchief off. Well, no, just handkerchief off, actually. Again!");
+} else if ($line = 2) {
+    ~thigui_darren_says("<p,happy>Oom-pah-pah! Oom... Wait, no, that's the second act.");
+} else {
+    ~thigui_darren_says("<p,happy>Once more with feeling!");
+}
+
+// The display case.
+[oploc1,thigui_case_chalice]
+@thigui_case_open;
+
+[oplocu,thigui_case_chalice]
+if (last_useitem = thigui_chalice_key) {
+    @thigui_case_open;
+}
+~displaymessage(^dm_default);
+
+[label,thigui_case_open]
+if (%thigui_quest = ^thigui_started & inv_total(inv, thigui_chalice_key) > 0) {
+    mes("You quietly unlock the display case and remove the golden chalice from it.");
+    inv_del(inv, thigui_chalice_key, 1);
+    inv_add(inv, thigui_chalice, 1);
+    %thigui_chaliceheld = 0;
+    ~thigui_set_humble(^thigui_humble_chalice);
+    return;
+}
+mes("The golden chalice is firmly locked inside this sturdy display case.");
+
+// The trapdoor outside the cellar and its ladder.
+[oploc1,trapdoor_52309]
+p_telejump(^thigui_cellar_arrive);
+
+[oploc1,thigui_ladder]
+p_telejump(^thigui_surface_arrive);
+
+// S: 175 Thieving experience each.
+[opheld1,thigui_pamphlet]
+inv_del(inv, thigui_pamphlet, 1);
+~givexp(thieving, ^thigui_pamphlet_xp);
