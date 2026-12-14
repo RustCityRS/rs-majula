@@ -81,11 +81,7 @@ fn carried(engine: &Engine, client: &HarnessClient, obj: &str) -> u32 {
         .invs
         .get(&inv)
         .unwrap()
-        .iter()
-        .flatten()
-        .filter(|o| o.id == id)
-        .map(|o| o.count)
-        .sum()
+        .total(id) as u32
 }
 
 #[test]
