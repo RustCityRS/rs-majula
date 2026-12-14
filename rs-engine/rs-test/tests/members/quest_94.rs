@@ -12,7 +12,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
-use rs_test::talk::{Conversation, converse, settexts};
+use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -380,5 +380,242 @@ fn the_key_opens_the_hatch() {
         assert_ne!(bits(engine, &client) & HATCH_OPEN, 0);
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "no script errors: {errors:?}");
+    });
+}
+
+// Part 2: the crane and the cart. Region l30_80 on level 2 is (1920, 5120) plus the local tile.
+const CRATE: (u16, u16) = (1952, 5148);
+const JIG_LEVER: (u16, u16) = (1953, 5151);
+/// `elem2_fire_lever_1`: rotates the arm; `elem2_fire_lever_2`: lowers and raises the claw.
+const ROTATE_LEVER: (u16, u16) = (1955, 5148);
+const CLAW_LEVER: (u16, u16) = (1953, 5148);
+const CRANE: (u16, u16) = (1952, 5143);
+const CART: (u16, u16) = (1954, 5147);
+const WORKBENCH: (u16, u16) = (2717, 9887);
+const CRANE_LEVEL: u8 = 2;
+// `elemental_quest_2_bits` fields: jig_pos 7-8, jig_state 9-11, fire_state 12-13, fire_pos 14-15.
+const JIG_POS: (i32, i32) = (7, 2);
+const JIG_STATE: (i32, i32) = (9, 3);
+const FIRE_STATE: (i32, i32) = (12, 2);
+const FIRE_POS: (i32, i32) = (14, 2);
+const CLAW_DOWN: i32 = 1;
+const OVER_LAVA: i32 = 2;
+
+fn field(engine: &Engine, client: &HarnessClient, (shift, width): (i32, i32)) -> i32 {
+    (bits(engine, client) >> shift) & ((1 << width) - 1)
+}
+
+fn set_field(engine: &mut Engine, client: &HarnessClient, (shift, width): (i32, i32), v: i32) {
+    let mask = ((1 << width) - 1) << shift;
+    let now = bits(engine, client);
+    set_var(engine, client, "elemental_quest_2_bits", (now & !mask) | (v << shift));
+}
+
+/// The crane loc the map shows before anything is pulled.
+const CRANE_MAP: &str = "elem2_crane_lava_down_broken";
+
+fn crane_name(engine: &Engine, client: &HarnessClient) -> String {
+    let pos = field(engine, client, FIRE_POS);
+    let state = ["broken", "empty", "cool_bar", "hot_bar"][field(engine, client, FIRE_STATE) as usize];
+    format!(
+        "elem2_crane_{}_{}_{}",
+        if pos & OVER_LAVA != 0 { "lava" } else { "track" },
+        if pos & CLAW_DOWN != 0 { "down" } else { "up" },
+        state
+    )
+}
+
+fn pull(engine: &mut Engine, client: &mut HarnessClient, loc: &str, at: (u16, u16)) -> Conversation {
+    stand_by(engine, client, at, CRANE_LEVEL);
+    search(engine, client, loc, at, 8)
+}
+
+fn claw_lever(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    pull(engine, client, "elem2_fire_lever_2", CLAW_LEVER)
+}
+
+fn rotate_lever(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    pull(engine, client, "elem2_fire_lever_1", ROTATE_LEVER)
+}
+
+fn repaired(engine: &mut Engine, client: &HarnessClient) {
+    set_field(engine, client, FIRE_STATE, 1);
+}
+
+/// The schematic crate offers two schematics and gives a copy of the one chosen.
+#[test]
+fn the_schematic_crate_gives_a_copy() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_crate");
+        stand_by(engine, &mut client, CRATE, CRANE_LEVEL);
+        let loc = id(engine, "loc", "elem2_maintenance_book_crate");
+        let mut p = ClientPacket::new();
+        p.p2_alt1(CRATE.1 as i32).p2_alt1(loc.int()).p1(0).p2_alt2(CRATE.0 as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+        let t = converse(engine, &mut client, &["Crane schematic."], 30);
+        assert!(said(&t, "There are two schematics here..."), "{:?} {:?}", t.texts, t.messages);
+        assert!(
+            said(&t, "You take a copy of the schematic drawing."),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
+        assert_eq!(held(engine, &client, "elemental_workshop_claw_book"), 1);
+        assert_eq!(held(engine, &client, "elemental_workshop_lever_book"), 0);
+
+        // With the pack full, nothing is taken.
+        let mut client = login(engine, "q94_crate_full");
+        for s in 0..28 {
+            give(engine, &client, s, "logs");
+        }
+        stand_by(engine, &mut client, CRATE, CRANE_LEVEL);
+        let mut p = ClientPacket::new();
+        p.p2_alt1(CRATE.1 as i32).p2_alt1(loc.int()).p1(0).p2_alt2(CRATE.0 as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+        let t = converse(engine, &mut client, &["Lever schematic."], 30);
+        assert!(
+            said(
+                &t,
+                "You don't have space in your inventory to take a copy of the schematic drawing."
+            ),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
+        assert_eq!(held(engine, &client, "elemental_workshop_lever_book"), 0);
+    });
+}
+
+/// With the crane schematic in the pack, a bar on the workbench is smithed into a crane claw.
+#[test]
+fn the_workbench_smiths_a_claw() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_claw");
+        qualified(engine, &client);
+        give(engine, &client, 0, "elemental_workshop_bar");
+        give(engine, &client, 1, "elemental_workshop_claw_book");
+        stand_by(engine, &mut client, WORKBENCH, 0);
+        let t = use_on(
+            engine,
+            &mut client,
+            "elemental_workshop_bar",
+            "elemental_workshop_workbench",
+            WORKBENCH,
+            10,
+        );
+        assert!(
+            said(&t, "Following the instructions from the schematic, you make an elemental claw."),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
+        assert_eq!(held(engine, &client, "elem_broken_finger"), 1);
+        assert_eq!(held(engine, &client, "elemental_workshop_bar"), 0);
+    });
+}
+
+/// The claw goes on the crane only while the claw is lowered.
+#[test]
+fn the_claw_repairs_the_crane() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_repair");
+        qualified(engine, &client);
+        give(engine, &client, 0, "elem_broken_finger");
+        stand_by(engine, &mut client, CRANE, CRANE_LEVEL);
+        let t = use_on(engine, &mut client, "elem_broken_finger", CRANE_MAP, CRANE, 6);
+        assert!(said(&t, "You can't reach that at the moment."), "{:?} {:?}", t.texts, t.messages);
+        assert_eq!(held(engine, &client, "elem_broken_finger"), 1);
+
+        claw_lever(engine, &mut client);
+        assert_eq!(field(engine, &client, FIRE_POS), CLAW_DOWN);
+        let name = crane_name(engine, &client);
+        let t = use_on(engine, &mut client, "elem_broken_finger", &name, CRANE, 6);
+        assert!(said(&t, "You replace the broken claw."), "{:?} {:?}", t.texts, t.messages);
+        assert_eq!(held(engine, &client, "elem_broken_finger"), 0);
+        assert_eq!(field(engine, &client, FIRE_STATE), 1);
+    });
+}
+
+/// The arm will not rotate with the claw down; the claw lever works the claw.
+#[test]
+fn the_arm_rotates_only_with_the_claw_up() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_rotate");
+        qualified(engine, &client);
+        repaired(engine, &client);
+        claw_lever(engine, &mut client);
+        assert_eq!(field(engine, &client, FIRE_POS), CLAW_DOWN);
+        let t = rotate_lever(engine, &mut client);
+        assert!(
+            said(&t, "The arm cannot be rotated while the claw is down."),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
+        assert_eq!(field(engine, &client, FIRE_POS), CLAW_DOWN);
+        claw_lever(engine, &mut client);
+        assert_eq!(field(engine, &client, FIRE_POS), 0);
+        rotate_lever(engine, &mut client);
+        assert_eq!(field(engine, &client, FIRE_POS), OVER_LAVA);
+        rotate_lever(engine, &mut client);
+        assert_eq!(field(engine, &client, FIRE_POS), 0);
+    });
+}
+
+/// A bar on the cart is picked up, dipped in the lava, dropped back and moved on by the jig lever.
+#[test]
+fn the_bar_is_lifted_heated_dropped_and_moved_on() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_bar");
+        qualified(engine, &client);
+        repaired(engine, &client);
+        set_field(engine, &client, JIG_STATE, 1);
+
+        claw_lever(engine, &mut client); // down: takes the bar off the cart
+        assert_eq!(field(engine, &client, FIRE_STATE), 2, "a cool bar in the claw");
+        assert_eq!(field(engine, &client, JIG_STATE), 0);
+        claw_lever(engine, &mut client); // up
+        rotate_lever(engine, &mut client); // over the lava
+        claw_lever(engine, &mut client); // down: the bar is dipped
+        assert_eq!(field(engine, &client, FIRE_STATE), 3, "a hot bar in the claw");
+        claw_lever(engine, &mut client);
+        rotate_lever(engine, &mut client); // back over the track
+        claw_lever(engine, &mut client); // down: the bar is dropped on the cart
+        assert_eq!(field(engine, &client, FIRE_STATE), 1);
+        assert_eq!(field(engine, &client, JIG_STATE), 2, "a hot bar on the cart");
+        claw_lever(engine, &mut client);
+
+        let before = field(engine, &client, JIG_POS);
+        pull(engine, &mut client, "elem2_lever_3way", JIG_LEVER);
+        assert_eq!(field(engine, &client, JIG_POS), (before + 1) & 3);
+    });
+}
+
+/// The jig cart stands under the crane, and a hot bar on it cannot be taken.
+#[test]
+fn the_cart_holds_the_bar() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_cart");
+        qualified(engine, &client);
+        let want = id(engine, "npc", "elem2_cart_npc");
+        let cart = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| n.npc.uid.nid())
+            .expect("the jig cart is spawned");
+        stand_by(engine, &mut client, CART, CRANE_LEVEL);
+        set_field(engine, &client, JIG_STATE, 2);
+        talk_to(&mut client, cart);
+        let t = watch(engine, &mut client, 8);
+        assert!(said(&t, "The bar is too hot to touch."), "{:?} {:?}", t.texts, t.messages);
     });
 }
