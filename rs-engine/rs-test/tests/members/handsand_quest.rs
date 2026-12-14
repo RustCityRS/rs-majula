@@ -372,3 +372,269 @@ fn bert_reissues_a_lost_beer_soaked_hand() {
         assert_eq!(held(engine, &client, "handsand_beerhand"), 1);
     });
 }
+
+const ZAVISTIC: &str = "zogre_human_zavistic_rarve";
+const SANDY: &str = "handsand_sandy";
+/// `zogre_outdoor_bell` (6847) at (2598, 3085, 0); `handsand_desk` (10805) at (2788, 3174, 0).
+const BELL: (i32, u16, u16) = (6847, 2598, 3085);
+const DESK: (i32, u16, u16) = (10805, 2788, 3174);
+
+/// Stands the player beside the loc and uses its first option, then runs the dialogue out.
+fn use_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    (loc, x, z): (i32, u16, u16),
+) -> Conversation {
+    let (bx, bz) = beside(x, 0, z);
+    engine.harness_telejump(client.pid, bx, 0, bz);
+    settle(engine, client, 3);
+    client.op_loc(1, x, z, TypeId::from_int(loc));
+    let t = converse(engine, client, &[], 400);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    let errors = engine.script_errors.take();
+    assert!(errors.is_empty(), "{errors:?}");
+    t
+}
+
+#[test]
+fn the_bell_calls_zavistic_before_the_hand() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_bell_a", 0, BERT);
+        let t = use_loc(engine, &mut client, BELL);
+        says(
+            &t,
+            &[
+                "What are you doing ringing that bell?! Don't you think some of us have work to do?",
+                "But I was told to ring the bell if I wanted some attention.",
+                "Well...anyway...we're very busy here, hurry up what do you want?",
+            ],
+        );
+    });
+}
+
+#[test]
+fn zavistic_takes_the_beer_soaked_hand() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_zav_a", 20, BERT);
+        give(engine, &client, 0, "handsand_beerhand", 1);
+        let t = use_loc(engine, &mut client, BELL);
+        says(
+            &t,
+            &[
+                "You wave the hand at the wizard.",
+                "Ummm... Do you have all your wizards?",
+                "That's silly! No one would kill a wizard... would they?",
+                "You hand it over.",
+                "Oh my! This is most definitely Clarence, my most able student! You must find out who did this!",
+                "Well.... Ask Bert about the long hours he's been working, that sounds suspicious to me. Digging things up at all hours of the day isn't natural.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "handsand_beerhand"), 0);
+        assert_eq!(stage(engine, &client), 30);
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(
+            &t,
+            &[
+                "Did you find out who killed Clarence yet?",
+                "Not yet, but don't lose your head over it.",
+            ],
+        );
+    });
+}
+
+#[test]
+fn zavistic_wants_the_hand_with_you() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_zav_b", 20, BERT);
+        let t = use_loc(engine, &mut client, BELL);
+        says(
+            &t,
+            &["Maybe you should have the hand with you before speaking to Zavistic."],
+        );
+        assert_eq!(stage(engine, &client), 20);
+    });
+}
+
+#[test]
+fn bert_gives_his_rota() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_rota_a", 30, BERT);
+        let t = talk(engine, &mut client, BERT, &[]);
+        says(
+            &t,
+            &[
+                "I dug up quite a lot about the hand. Can you tell me about your job?",
+                "Nae! See fer yersel', here's a copy o' me rota tha' be held a' head office - yer can looksee iffin ye talk t' Sandy, me boss.",
+                "Thanks for the Rota Bert. I'll go check for the original with Sandy in Brimhaven.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "handsand_rota_bert"), 1);
+        assert_eq!(stage(engine, &client), 40);
+    });
+}
+
+#[test]
+fn bert_will_not_give_his_rota_to_a_full_backpack() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_rota_b", 30, BERT);
+        fill(engine, &client);
+        let t = talk(engine, &mut client, BERT, &[]);
+        says(
+            &t,
+            &["Yer coul' see fer yerself iffen yer had space in yorn invent'ry, come back when yer do."],
+        );
+        assert_eq!(held(engine, &client, "handsand_rota_bert"), 0);
+        assert_eq!(stage(engine, &client), 30);
+    });
+}
+
+#[test]
+fn bert_reissues_a_lost_rota() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_rota_c", 40, BERT);
+        let t = talk(engine, &mut client, BERT, &[]);
+        says(
+            &t,
+            &[
+                "Err, no, I kind of... lost it...",
+                "Lucky fer yorn tha' I's made a copy then ain't it, 'ere 'ave another.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "handsand_rota_bert"), 1);
+    });
+}
+
+#[test]
+fn sandy_gets_you_out_of_his_office() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_sandy_a", 40, SANDY);
+        let t = talk(engine, &mut client, SANDY, &[]);
+        says(
+            &t,
+            &[
+                "Hello Sir, do you run the Sand Corp?",
+                "Who wants to know?",
+                "Sandy seems very keen to get you out of the office, perhaps you should take a look around.",
+            ],
+        );
+        set_stage(engine, &client, 45);
+        let t = talk(engine, &mut client, SANDY, &[]);
+        says(&t, &["Perhaps you should look around Sandy's office a bit."]);
+        give(engine, &client, 0, "handsand_rota_sandy", 1);
+        let t = talk(engine, &mut client, SANDY, &[]);
+        says(
+            &t,
+            &["You already have the rota, perhaps you should take both rotas back to Bert in Yanille."],
+        );
+    });
+}
+
+#[test]
+fn the_desk_gives_sandys_rota_after_berts() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_desk_a", 30, SANDY);
+        let t = use_loc(engine, &mut client, DESK);
+        says(&t, &["You find nothing of interest."]);
+        assert_eq!(held(engine, &client, "handsand_rota_sandy"), 0);
+        set_stage(engine, &client, 40);
+        fill(engine, &client);
+        let t = use_loc(engine, &mut client, DESK);
+        says(&t, &["I'd better make room in my inventory first!"]);
+        assert_eq!(held(engine, &client, "handsand_rota_sandy"), 0);
+        give(engine, &client, 0, "handsand_rota_bert", 1);
+        let t = use_loc(engine, &mut client, DESK);
+        says(
+            &t,
+            &["You quickly sift through some of the papers on Sandy's desk and find a work rota for Bert."],
+        );
+        assert_eq!(held(engine, &client, "handsand_rota_sandy"), 1);
+        assert_eq!(stage(engine, &client), 45);
+        let t = use_loc(engine, &mut client, DESK);
+        says(&t, &["You already have Sandy's original work rota."]);
+    });
+}
+
+#[test]
+fn bert_swaps_both_rotas_for_the_scroll() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_scroll_a", 45, BERT);
+        give(engine, &client, 0, "handsand_rota_bert", 1);
+        let t = talk(engine, &mut client, BERT, &[]);
+        says(
+            &t,
+            &["Maybe you should have the rota from Sandy's desk with you before confronting Bert."],
+        );
+        give(engine, &client, 1, "handsand_rota_sandy", 1);
+        let t = talk(engine, &mut client, BERT, &[]);
+        says(
+            &t,
+            &[
+                "I managed to get a copy of the original rota. Your hours changed a week ago!",
+                "A scroll appeared? Can I take a look at it while you look at the rotas?",
+            ],
+        );
+        assert_eq!(held(engine, &client, "handsand_rota_bert"), 0);
+        assert_eq!(held(engine, &client, "handsand_rota_sandy"), 0);
+        assert_eq!(held(engine, &client, "handsand_scroll_magic"), 1);
+        assert_eq!(stage(engine, &client), 50);
+    });
+}
+
+#[test]
+fn bert_reissues_a_lost_scroll() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_scroll_b", 50, BERT);
+        let t = talk(engine, &mut client, BERT, &[]);
+        says(&t, &["Err, no, I kind of... lost the scroll...", "I's be seein' ya drop it on tha' way out, 'ere 'tis."]);
+        assert_eq!(held(engine, &client, "handsand_scroll_magic"), 1);
+    });
+}
+
+#[test]
+fn sandys_pocket_gives_sand_to_a_gloved_thief() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_pick_a", 40, SANDY);
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let gloves = id(engine, "obj", "leather_gloves");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&worn)
+            .unwrap()
+            .set(9, gloves, 1);
+        let (nid, ..) = spawn(engine, SANDY);
+        let mut got = false;
+        for _ in 0..40 {
+            client.op_npc(3, nid);
+            let t = converse(engine, &mut client, &[], 400);
+            assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+            if held(engine, &client, "handsand_sand") > 0 {
+                says(
+                    &t,
+                    &[
+                        "You rummage around in Sandy's pockets.....",
+                        "You find a small amount of sand.",
+                    ],
+                );
+                got = true;
+                break;
+            }
+            says(&t, &["You felt something but it slipped through your fingers..."]);
+        }
+        assert!(got, "forty tries and no sand");
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
