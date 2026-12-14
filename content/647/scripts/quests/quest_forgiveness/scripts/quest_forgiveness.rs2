@@ -1,0 +1,105 @@
+// Forgiveness of a Chaos Dwarf (2011). Dialogue: RuneScape Wiki "Transcript:Forgiveness of a Chaos
+// Dwarf" (oldid 17047580, Wayback 2018-10-15; later than 2011). Requirements and reward: wiki rev
+// 532780 (2011-05-21) and cache 786 (quest config 35, struct_738). Rewards: 2 quest points, 30,000
+// Hunter, Firemaking and Strength experience each.
+[proc,forgiveness_set_progress](int $stage)
+%ra3_quest = $stage;
+~send_quest_progress(^questlist_forgiveness, %ra3_quest, ^forgiveness_complete);
+
+[opnpc1,dwarf_city_black_guard_leader] @forgiveness_veldaban;
+[opnpc1,commander_veldaban_8821] @forgiveness_veldaban;
+
+[label,forgiveness_veldaban]
+switch_int (%ra3_quest) {
+    case ^forgiveness_not_started : @forgiveness_start;
+    case ^forgiveness_started : @forgiveness_ready;
+    case ^forgiveness_at_tower : ~chatnpc("<p,angry>You said you'd deal with that chaos dwarf! Get to it, soldier.");
+    case ^forgiveness_cannoneer_dead : @forgiveness_slip_talk;
+    case default : ~chatnpc("<p,neutral>Yes, what is it human?");
+}
+
+[label,forgiveness_start]
+~chatnpc("<p,angry>Yes, what is it human?");
+~chatplayer("<p,sad>There's no need to be rude.");
+~chatnpc("<p,sad>I'm sorry, <displayname>, I'm just a bit stressed at the moment. I'm trying to conduct an investigation and the Supreme Commander won't release any guardsmen to help me.");
+def_int $option = ~p_choice3("Why don't we go for a beer and a kebab?", 1, "Do you have a quest for me?", 2, "Good luck with that.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,happy>Why don't we go for a beer and a kebab?");
+    ~chatnpc("<p,sad>Not now, <displayname>. I'm trying to conduct an investigation and the Supreme Commander won't release any guardsmen to help me.");
+    return;
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>Good luck with that.");
+    return;
+}
+~chatplayer("<p,neutral>Do you have a quest for me?");
+~chatnpc("<p,neutral>Actually, there is something, <displayname>. I'm trying to conduct an investigation and the Supreme Commander won't release any guardsmen to help me.");
+def_int $help = ~p_choice2("Let me help.", 1, "Good luck with that.", 2);
+if ($help = 2) {
+    ~chatplayer("<p,neutral>Good luck with that.");
+    return;
+}
+~chatplayer("<p,neutral>Let me help.");
+~chatnpc("<p,happy>That's very good of you, <displayname>. Let me explain what's happening. People have been going missing from Keldagrim East, too many for it to just be coincidence. Someone must be abducting them.");
+~chatplayer("<p,quiz>Who's gone missing?");
+~chatplayer("<p,quiz>Do you think the Red Axe is behind it?");
+~chatplayer("<p,quiz>Were there signs of a struggle?");
+~chatnpc_specific("Black Guard", dwarf_city_black_guard_leader, "<p,angry>Commander Veldaban! We're under attack!");
+~chatnpc("<p,shock>Under attack? Where? By whom?");
+~chatnpc_specific("Black Guard", dwarf_city_black_guard_leader, "<p,angry>Chaos dwarves, by the watchtower in the south mines! Colonel Grenda is engaging them but requests reinforcements.");
+~chatnpc("<p,shock>Old Battleaxe needs reinforcements? It must be serious. <displayname>, welcome to the Black Guard. Let's go.");
+~forgiveness_set_progress(^forgiveness_started);
+
+[label,forgiveness_ready]
+~chatnpc("<p,quiz>Are you ready, <displayname>?");
+def_int $option = ~p_choice2("I'm ready.", 1, "I'll go and get ready.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>I'll go and get ready.");
+    return;
+}
+~chatplayer("<p,neutral>I'm ready.");
+~forgiveness_set_progress(^forgiveness_at_tower);
+p_telejump(0_44_158_56_58);
+// The chaos dwarf holed up in the watchtower (transcript, "Attack on the Watchtower").
+npc_add(0_44_158_55_60, ra3_arquebusier_part1, 500);
+
+// The hand cannoneer: the transcript's one chaos dwarf left. It drops the order slip.
+[ai_queue3,ra3_arquebusier_part1]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+if (%ra3_quest = ^forgiveness_at_tower) {
+    ~forgiveness_set_progress(^forgiveness_cannoneer_dead);
+}
+obj_add(npc_coord, ra3_note, 1, ^lootdrop_duration);
+
+[label,forgiveness_slip_talk]
+~chatnpc("<p,sad>I don't like this, <displayname>. Chaos dwarves aren't known for their inventiveness. For them to have a new weapon like this...");
+if (inv_total(inv, ra3_note) = 0) {
+    ~chatplayer("<p,quiz>What was that weapon?");
+    ~chatnpc("<p,neutral>It looks like it's basically a miniature cannon. The mining companies have been trying to develop them for a while, but I didn't think they'd had any luck.");
+    return;
+}
+~chatplayer("<p,neutral>The chaos dwarf dropped a slip of paper.");
+~chatnpc("<p,quiz>Let me see that... This is a Grand Exchange order slip. The companies use them to trade with other cities. This slip will represent an order that's being held at the Grand Exchange in Varrock. But I don't understand this note on the other side. 'I forgive you.' Who is forgiving whom? And what's a chaos dwarf doing with this slip anyway? <displayname>, could you do me a favour? Take this slip to the Grand Exchange and see what they know about it. I need to report back to the Supreme Commander in Keldagrim. You can get to the Grand Exchange using the mine cart system in Keldagrim.");
+~chatplayer("<p,neutral>I'll take the slip to the Grand Exchange now.");
+~chatnpc("<p,happy>Thanks. There's a cart that goes straight from Keldagrim to the Grand Exchange; you can use that to get there. I'll be back in the Black Guard HQ if you need me.");
+~forgiveness_set_progress(^forgiveness_slip_taken);
+
+// The reward (wiki rev 532780; cache 786 questpoints=2).
+[queue,forgiveness_quest_complete]
+%ra3_quest = ^forgiveness_complete;
+stat_advance(hunter, 300000);
+stat_advance(firemaking, 300000);
+stat_advance(strength, 300000);
+~send_quest_complete2(^questlist_forgiveness, ra3_boot, 200, ^forgiveness_questpoints, "You have completed Forgiveness of a Chaos Dwarf!", "2 Quest Points|30,000 Hunter XP|30,000 Firemaking XP|30,000 Strength XP");
+
+// The order slip handed in at the Grand Exchange clerk (transcript, "The Order Slip").
+[label,forgiveness_ge_slip]
+~chatplayer("<p,neutral>I have this dwarven order slip...");
+~chatnpcrange("<p,happy>Your order has completed. Here are your items.");
+inv_del(inv, ra3_note, 1);
+inv_add(inv, ra3_package, 1);
+~mesbox("The clerk takes the note and hands you a package.");
+~forgiveness_set_progress(^forgiveness_package);
