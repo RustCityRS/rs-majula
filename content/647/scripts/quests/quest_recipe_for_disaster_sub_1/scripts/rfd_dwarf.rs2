@@ -169,12 +169,9 @@ switch_obj (last_useitem) {
 // The old dwarf in the tunnel under White Wolf Mountain: "An old Dwarf" until met, then Rohak,
 // and Rohak drunk (hundred_dwarf_multi_dad 0, 1, 2).
 // ---------------------------------------------------------------------------------------------
-[opnpc1,an_old_dwarf] @rfd_dwarf_talk;
-[opnpc1,hundred_dwarf_dad_rohak] @rfd_dwarf_talk;
-[opnpc1,hundred_dwarf_dad_drunk] @rfd_dwarf_talk;
-[opnpcu,an_old_dwarf] @rfd_dwarf_use;
-[opnpcu,hundred_dwarf_dad_rohak] @rfd_dwarf_use;
-[opnpcu,hundred_dwarf_dad_drunk] @rfd_dwarf_use;
+// The map spawns the multinpc npc_3401 (all.npc: multinpc 0 an_old_dwarf, 1 hundred_dwarf_dad_rohak).
+[opnpc1,npc_3401] @rfd_dwarf_talk;
+[opnpcu,npc_3401] @rfd_dwarf_use;
 
 [label,rfd_dwarf_talk]
 // No source found: what he says before the quest is started or once it is done.
