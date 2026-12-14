@@ -331,7 +331,7 @@ fn the_key_feels_hotter_and_colder() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "mh_feel", true, STARTED | (TRADER_KEY << 3));
         give(engine, &client, 0, "makinghistory_key");
-        let mut feel = |engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16| {
+        let feel = |engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16| {
             tele(engine, client, x, z);
             op_held1(engine, client, "makinghistory_key", 0);
             messages(engine, client, 3)
@@ -360,16 +360,16 @@ fn digging_finds_the_chest_and_the_key_opens_it() {
         give(engine, &client, 1, "spade");
         // Away from the chest the spade finds nothing.
         tele(engine, &mut client, CHEST.0 + 10, CHEST.1);
-        op_held1(engine, &client, "spade", 1);
+        op_held1(engine, &mut client, "spade", 1);
         messages(engine, &mut client, 8);
         assert_eq!(held(engine, &client, "makinghistory_chest"), 0);
         tele(engine, &mut client, CHEST.0, CHEST.1);
-        op_held1(engine, &client, "spade", 1);
+        op_held1(engine, &mut client, "spade", 1);
         messages(engine, &mut client, 8);
         assert_eq!(held(engine, &client, "makinghistory_chest"), 1);
         assert_eq!(trader(engine, &client), TRADER_CHEST);
         // The key says so.
-        op_held1(engine, &client, "makinghistory_key", 0);
+        op_held1(engine, &mut client, "makinghistory_key", 0);
         let m = messages(engine, &mut client, 3);
         assert!(m.iter().any(|s| s.contains("already found the chest")), "{m:?}");
         // The key used on the chest.
@@ -381,7 +381,7 @@ fn digging_finds_the_chest_and_the_key_opens_it() {
         assert_eq!(held(engine, &client, "makinghistory_chest"), 0);
         assert_eq!(held(engine, &client, "makinghistory_key"), 1, "the key is kept");
         assert_eq!(trader(engine, &client), TRADER_JOURNAL);
-        op_held1(engine, &client, "makinghistory_key", 0);
+        op_held1(engine, &mut client, "makinghistory_key", 0);
         let m = messages(engine, &mut client, 3);
         assert!(m.iter().any(|s| s.contains("already found the journal")), "{m:?}");
         no_errors(engine);
@@ -394,7 +394,7 @@ fn the_journal_reads_and_jorral_takes_it() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "mh_journal", true, STARTED | (TRADER_JOURNAL << 3));
         give(engine, &client, 0, "makinghistory_journal");
-        op_held1(engine, &client, "makinghistory_journal", 0);
+        op_held1(engine, &mut client, "makinghistory_journal", 0);
         engine.cycle();
         let texts: Vec<String> = settexts(&client.packets()).into_iter().map(|(_, t)| t).collect();
         assert!(texts.iter().any(|t| t.contains("Bennath")), "{texts:?}");
@@ -410,7 +410,7 @@ fn the_journal_reads_and_jorral_takes_it() {
 
         let mut client = login(engine, "mh_journal3", true, STARTED | (TRADER_DONE << 3));
         give(engine, &client, 0, "makinghistory_key");
-        op_held1(engine, &client, "makinghistory_key", 0);
+        op_held1(engine, &mut client, "makinghistory_key", 0);
         let m = messages(engine, &mut client, 3);
         assert!(m.iter().any(|s| s.contains("already delivered the journal")), "{m:?}");
         no_errors(engine);
