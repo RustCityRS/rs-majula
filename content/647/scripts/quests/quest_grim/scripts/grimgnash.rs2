@@ -25,10 +25,12 @@
 
 // A Grimgnash line: the box does not need him to be the active npc, so the loc reaches it too.
 [proc,grim_gnash](string $string)
+mes("DBG enter");
 split_init($string, 380, 4, q8_full)
 def_int $page = 0
 def_int $pagetotal = split_pagecount
 while ($page < $pagetotal) {
+    mes("DBG page <tostring($page)> of <tostring($pagetotal)> lines <tostring(split_linecount($page))>");
     ~chatnpc_page("Grimgnash", grim_grimgnash_awake, $page)
     p_pausebutton
     if_close
