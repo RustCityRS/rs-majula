@@ -11,9 +11,6 @@ if (stat_base(crafting) < 30 | %demonslayer_main ! ^demon_complete | %golem_a ! 
 return(true);
 
 [opnpc1,agrith_reen]
-if (~agrith_in_lair = true) {
-    @agrith_lair_reen;
-}
 if (%agrith_reen_uzer = 1 & %agrith_quest >= ^agrith_joined) {
     @agrith_reen_uzer_talk;
 }
@@ -42,9 +39,6 @@ if (%agrith_quest = ^agrith_not_started) {
 ~chatnpc("<p,neutral>You should go to Uzer and find Badden at once. I'll follow once I've finished some business here.");
 
 [label,agrith_reen_uzer_talk]
-if (%agrith_quest = ^agrith_gathering | %agrith_quest = ^agrith_all_convinced) {
-    @agrith_convince_reen;
-}
 ~chatnpc("<p,sad>Phew! It's too hot for me out here. But at least I found my way through the desert!");
 def_int $option;
 while (true) {
@@ -74,12 +68,6 @@ while (true) {
 }
 
 [opnpc1,agrith_badden]
-if (~agrith_in_lair = true) {
-    @agrith_lair_badden;
-}
-if (%agrith_quest = ^agrith_gathering | %agrith_quest = ^agrith_all_convinced) {
-    @agrith_convince_badden;
-}
 if (%agrith_quest = ^agrith_started) {
     @agrith_badden_first;
 }
