@@ -225,6 +225,7 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
         "npc" => &engine.cache.npcs.debugnames,
         "loc" => &engine.cache.locs.debugnames,
         "varp" => &engine.cache.varps.debugnames,
+        "obj" => &engine.cache.objs.debugnames,
         _ => unreachable!(),
     };
     *map.get(name).unwrap_or_else(|| panic!("no {kind} {name}"))
@@ -319,6 +320,141 @@ fn the_started_repeat_menu_answers_and_loops() {
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         assert!(!t.texts.is_empty());
         assert_eq!(var(engine, &client, "fenk_quest"), 1);
+        no_errors(engine);
+    });
+}
+
+const BACKPACK: i32 = 149 << 16;
+
+/// Puts `(obj, count)` pairs in the backpack from slot 0, and `worn` in the amulet slot.
+fn kit(engine: &mut Engine, client: &HarnessClient, objs: &[(&str, i32)], worn: Option<&str>) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let worn_inv = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+    let ids: Vec<(TypeId, i32)> = objs.iter().map(|(o, n)| (id(engine, "obj", o), *n)).collect();
+    let worn_id = worn.map(|o| id(engine, "obj", o));
+    let p = engine.harness_player_mut(client.pid).unwrap();
+    let backpack = p.invs.get_mut(&inv).unwrap();
+    for (slot, (o, n)) in ids.into_iter().enumerate() {
+        backpack.set(slot as u16, o, n as u32);
+    }
+    if let Some(w) = worn_id {
+        p.invs.get_mut(&worn_inv).unwrap().set(2, w, 1);
+    }
+}
+
+fn held(engine: &Engine, client: &HarnessClient, obj: &str) -> i64 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(id(engine, "obj", obj)) as i64
+}
+
+#[test]
+fn the_ghostspeaking_gardener_agrees_to_show_the_place() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_garden", 1);
+        kit(engine, &client, &[], Some("amulet_of_ghostspeak"));
+        approach(engine, &mut client, "fenk_gardener_multi_2");
+        let t = converse(engine, &mut client, &["What happened to your head?"], 400);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        assert!(t.said("ten minutes to spare"), "{:?}", t.texts);
+        assert_eq!((var(engine, &client, "fenk_flags") >> 31) & 1, 1);
+        assert_eq!((var(engine, &client, "fenk_flags") >> 9) & 1, 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn digging_the_right_grave_in_the_woods_gives_the_empty_head() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_dig", 1);
+        kit(engine, &client, &[("spade", 1)], None);
+        engine.harness_telejump(client.pid, 3608, 0, 3490);
+        settle(engine, &mut client, 3);
+        let read = op_loc(engine, &mut client, 1, "fenk_grave_poor", (3608, 3491), &[]);
+        assert!(read.said("Ed Lestwit"), "{:?} {:?}", read.texts, read.messages);
+        assert_eq!(held(engine, &client, "fenk_head_empty"), 0);
+        op_loc(engine, &mut client, 2, "fenk_grave_poor", (3608, 3491), &[]);
+        settle(engine, &mut client, 12);
+        assert_eq!(held(engine, &client, "fenk_head_empty"), 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn roavar_sells_a_pickled_brain_for_fifty_coins() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_brain", 1);
+        kit(engine, &client, &[("coins", 50)], None);
+        approach(engine, &mut client, "werewolfinnkeeper");
+        let t = converse(engine, &mut client, &["I'll buy one, please."], 400);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        assert!(t.said("wise choice"), "{:?}", t.texts);
+        assert_eq!(held(engine, &client, "fenk_brain"), 1);
+        assert_eq!(held(engine, &client, "coins"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_brain_goes_in_the_empty_head() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_headfull", 1);
+        kit(engine, &client, &[("fenk_brain", 1), ("fenk_head_empty", 1)], None);
+        let (brain, head) = (id(engine, "obj", "fenk_brain"), id(engine, "obj", "fenk_head_empty"));
+        client.if_button_t(BACKPACK, 0, brain, BACKPACK, 1, head);
+        settle(engine, &mut client, 6);
+        assert_eq!(held(engine, &client, "fenk_head_full"), 1);
+        assert_eq!(held(engine, &client, "fenk_brain"), 0);
+        assert_eq!(held(engine, &client, "fenk_head_empty"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_bookcases_give_both_amulets_and_they_join_into_the_star() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_books", 1);
+        engine.harness_telejump(client.pid, 3555, 1, 3557);
+        settle(engine, &mut client, 3);
+        let t = op_loc(
+            engine,
+            &mut client,
+            1,
+            "fenk_bookcase",
+            (3555, 3558),
+            &["Handy Maggot Avoidance Techniques"],
+        );
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        assert_eq!(held(engine, &client, "fenk_obsidian_amulet"), 1, "{:?}", t.texts);
+        engine.harness_telejump(client.pid, 3542, 1, 3557);
+        settle(engine, &mut client, 3);
+        let t = op_loc(
+            engine,
+            &mut client,
+            1,
+            "fenk_bookcase",
+            (3542, 3558),
+            &["The Joy of Gravedigging"],
+        );
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        assert_eq!(held(engine, &client, "fenk_marble_amulet"), 1, "{:?}", t.texts);
+        let (m, o) = (id(engine, "obj", "fenk_marble_amulet"), id(engine, "obj", "fenk_obsidian_amulet"));
+        // The obsidian amulet came first: slot 0, then the marble in slot 1.
+        let (ms, os) = (1u16, 0u16);
+        client.if_button_t(BACKPACK, ms, m, BACKPACK, os, o);
+        settle(engine, &mut client, 6);
+        assert_eq!(held(engine, &client, "fenk_star_amulet"), 1);
+        assert_eq!(held(engine, &client, "fenk_marble_amulet"), 0);
         no_errors(engine);
     });
 }
