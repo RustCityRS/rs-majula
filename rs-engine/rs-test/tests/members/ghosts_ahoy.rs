@@ -24,8 +24,8 @@ const HAUNTED_COMPLETE: i32 = 3;
 const AGILITY: usize = 16;
 const COOKING: usize = 7;
 
-fn npc_id(engine: &Engine, name: &str) -> u16 {
-    engine.cache.npcs.get_by_debugname(name).expect(name).id.into()
+fn npc_id(engine: &Engine, name: &str) -> TypeId {
+    engine.cache.npcs.get_by_debugname(name).expect(name).id
 }
 
 fn questvar(engine: &Engine, client: &HarnessClient) -> i32 {
@@ -40,7 +40,7 @@ fn questvar(engine: &Engine, client: &HarnessClient) -> i32 {
 }
 
 fn beside(engine: &Engine, npc: &str) -> (u16, (u16, u16)) {
-    let want = TypeId::new(npc_id(engine, npc));
+    let want = npc_id(engine, npc);
     let (nid, x, z) = engine
         .npc_list
         .npcs
@@ -83,7 +83,7 @@ fn player(engine: &mut Engine, npc: &str, met: bool, quest: i32, items: &[(&str,
     }
     let backpack = p.invs.get_mut(&inv).unwrap();
     for (slot, (id, n)) in ids.into_iter().enumerate() {
-        backpack.set(slot as u16, id, n as i32);
+        backpack.set(slot as u16, id, n as u32);
     }
     for _ in 0..3 {
         engine.cycle();
