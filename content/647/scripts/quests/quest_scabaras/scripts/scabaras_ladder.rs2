@@ -1,0 +1,36 @@
+// Sophanem temple's ladders (loc contact_ladder up, contact_ladder_top down). Which of the two stands
+// "directly east of the altar" is not sourced; the one at x 20 (east of the priest at x 17) shows the
+// scene. Scene lines: the wiki transcript "Climbing the ladder in the temple".
+[oploc1,contact_ladder]
+p_arrivedelay;
+p_telejump(~contact_ladder_dest(1));
+if (loc_coord = 0_51_43_20_16 & %scab = ^scabaras_started & %scab_maisa_invis = 0) {
+    @scabaras_ladder_scene;
+}
+
+[oploc1,contact_ladder_top]
+p_arrivedelay;
+p_telejump(~contact_ladder_dest(-1));
+
+[label,scabaras_ladder_scene]
+%scab_maisa_invis = 1;
+~chatnpc_specific("High Priest", priest_5291, "<p,neutral>Here is the young lady whose corpse you are supposed to see. Go closer and see if you can identify her. If we know her name, Icthlarin's blessings will come to her faster.");
+~chatplayer("<p,neutral>Are you sure I should know her? She doesn't look at all familiar, to be honest.");
+~chatnpc_specific("High Priest", priest_5291, "<p,neutral>I was afraid that might be the case. I suppose we should start the embalming process with all haste. Until it is complete we can't be sure that her spirit is at rest.");
+~chatnpc_specific("High Priest", priest_5291, "<p,neutral>Indeed, I have a feeling as if her spirit could be in some great anguish.");
+~chatplayer("<p,neutral>Is there anything I could do to help?");
+~chatnpc_specific("High Priest", priest_5291, "<p,neutral>I wouldn't have thought so. The process of embalming is extremely grisly. I will have to replace her internal organs with herbs, spices, and resin.");
+~chatnpc_specific("High Priest", priest_5291, "<p,neutral>It's certainly not a job for an amateur. I'll start with the brain...");
+~chatnpc_specific("Maisa", scab_maisa, "<p,neutral>Uuurgh... Don't pull my brain out... I still need it.");
+~chatplayer("<p,shock>It's a miracle! She lives!");
+~chatnpc_specific("High Priest", priest_5291, "<p,shock>It's a disaster! Icthlarin promotes peaceful death.");
+~chatplayer("<p,neutral>But this young lady can go on to enjoy a rich and fulfilling life.");
+~chatnpc_specific("High Priest", priest_5291, "<p,sad>I'll be defrocked for promoting revivification! Woe is me!");
+~chatplayer("<p,neutral>You are the High Priest. Just exert your religious prerogatives on your minions.");
+~chatnpc_specific("High Priest", priest_5291, "<p,neutral>I'm not sure what that means but it sounds promising.");
+~chatnpc_specific("Maisa", scab_maisa, "<p,neutral>Would you two argue more quietly. I'm not feeling so good here.");
+~chatnpc_specific("High Priest", priest_5291, "<p,neutral>Why couldn't you just be dead? The youth of today are always causing trouble.");
+~chatnpc_specific("Maisa", scab_maisa, "<p,neutral>Can't you just let me recover? Those cadavaberries aren't exactly good for the digestion.");
+~chatnpc_specific("Maisa", scab_maisa, "<p,neutral>Plus, I have a terrible headache, my clothes have been ruined and this priest is gibbering like a loon.");
+~chatplayer("<p,neutral>Maisa?");
+~chatnpc_specific("High Priest", priest_5291, "<p,neutral>I can tell when I'm not wanted. I shall leave you two to your delightful reunion.");

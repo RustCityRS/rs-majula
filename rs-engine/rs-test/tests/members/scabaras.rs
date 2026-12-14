@@ -377,7 +377,7 @@ fn maisa_sends_the_player_east() {
         let t = talk_near(
             engine,
             &mut client,
-            "scab_maisa",
+            "scab_maisa_multi",
             &["Why are you here?", "Actually, I don't have any more questions."],
         );
         says(&t, &["Excuse my vagueness, but I have just awoken from a drug-induced stupor."]);

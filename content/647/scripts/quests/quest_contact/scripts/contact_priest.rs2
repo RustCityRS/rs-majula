@@ -8,7 +8,7 @@ switch_int (%contact) {
     case ^contact_started : @contact_priest_jex;
     case ^contact_spoken_jex, ^contact_found_scroll, ^contact_maisa_passed, ^contact_osman_at_sophanem, ^contact_osman_below : @contact_priest_waiting;
     case ^contact_boss_dead : @contact_priest_reward;
-    case ^contact_complete : @contact_priest_after;
+    case ^contact_complete : @scabaras_priest;
 }
 
 [label,contact_priest_offer]

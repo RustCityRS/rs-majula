@@ -1,0 +1,66 @@
+// The High Priest of Sophanem (priest_5291) after Contact!: the start of Dealing with Scabaras.
+// Dialogue: the runescape.wiki "Transcript:Dealing with Scabaras" (a 2016 revision; none near
+// May 2011 is found). The start requirements are the cache's struct_641 (scabaras.toml): Contact!
+// complete, 21 Firemaking, 50 Agility, 60 Thieving, 60 Strength.
+
+[label,scabaras_priest]
+if (%scab = ^scabaras_not_started) {
+    if (stat_base(firemaking) < 21 | stat_base(agility) < 50 | stat_base(thieving) < 60 | stat_base(strength) < 60) {
+        @contact_priest_after;
+    }
+    @scabaras_priest_offer;
+}
+if (%scab >= ^scabaras_priest_approved) {
+    @contact_priest_after;
+}
+~chatplayer("<p,neutral>Greetings, cleric.");
+if (%scab_maisa_invis = 0) {
+    ~chatnpc("<p,neutral>I'll meet you up the ladder directly east of my altar. I'd prefer not to keep this corpse waiting any longer.");
+    return;
+}
+~chatnpc("<p,neutral>Did you talk with that odd woman?");
+if (%scab < ^scabaras_maisa_talked) {
+    ~chatplayer("<p,neutral>Not at great length, why?");
+    ~chatnpc("<p,neutral>Well, I'd try again then if I were you. Mysteries are an affront to my studious nature.");
+    ~chatplayer("<p,neutral>I'll go and be nosy for you, then.");
+    return;
+}
+~chatplayer("<p,neutral>I did, and she suggested I talk to you about the mission she gave me.");
+~chatnpc("<p,neutral>I'm pleased that she realises my importance.");
+~chatplayer("<p,neutral>Well, it's certainly the case she didn't want to upset you...");
+~chatnpc("<p,neutral>Good, good. But why would I be upset? I pride myself on my humility and pleasant nature.");
+~chatplayer("<p,neutral>Well, would you object if I were to slay a bunch of Scabarites to the east?");
+~chatnpc("<p,neutral>I heard from some so-called archaeologists who were investigating to the east that there might be Scabarites. I have no qualms about you sending them to Icthlarin's deathly care. However...");
+~chatplayer("<p,neutral>What's the catch?");
+~chatnpc("<p,neutral>I must remind you, before you do so, that the Scabaras religion has a very useful, specific reason for existence. Should you run into the High Priest of Scabaras, try to pacify him rather than just brutally slaying him.");
+~chatnpc("<p,neutral>I'm sure that this is all just some sort of misunderstanding and that we can eventually have peace.");
+~chatplayer("<p,neutral>I'll be sure to take into account your naively optimistic reading of the situation.");
+~chatnpc("<p,neutral>Well, anyway, those archaeologists headed east. I'd leave in that direction if I were you.");
+%scab = ^scabaras_priest_approved;
+
+[label,scabaras_priest_offer]
+~chatplayer("<p,neutral>Greetings, cleric.");
+~chatnpc("<p,neutral>I have grave news for you.");
+def_int $option = ~p_choice2("What news?", 1, "Can't we talk about happier things?", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Can't we talk about happier things?");
+    ~chatnpc("<p,neutral>Well, I'm shocked at your Scabarite-like habit of denying the existence of problems, but how can I help you otherwise?");
+    @contact_priest_menu;
+}
+~chatplayer("<p,neutral>What news?");
+if (~quest_intro(struct_641) = false) {
+    return;
+}
+%scab = ^scabaras_started;
+~send_quest_progress(^questlist_scabaras, %scab, ^scabaras_complete);
+session_log(^log_adventure, "Quest started: Dealing with Scabaras");
+~chatplayer("<p,neutral>What news? Sophanem and Menaphos are to be reunited at last?");
+~chatnpc("<p,neutral>Oh no, nothing like that. I have a corpse for you to identify. It came over from Menaphos for funeral preparation in the traditional fashion.");
+~chatplayer("<p,neutral>What? I haven't killed anyone!|Well, no one important...|...not recently, anyway...");
+~chatplayer("<p,neutral>...at least, I think...");
+~chatplayer("<p,neutral>Err...");
+~chatnpc("<p,neutral>No, no, it's not like that! In this case it's someone I think you might know. A strange-looking woman.");
+~chatplayer("<p,neutral>With red hair?");
+~chatnpc("<p,neutral>It looks like it was once blonde rather than red, but has recently been dyed black. So, not a local, but someone who wanted to look like a local. More to the point, we found a note on the body saying...");
+~chatplayer("<p,neutral>Saying?");
+~chatnpc("<p,neutral>...saying to talk to you before embalming. In this heat, you're lucky we didn't just start without you. You should go up the ladder directly east of my altar and see if you recognise the corpse.");

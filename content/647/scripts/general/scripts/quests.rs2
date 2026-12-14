@@ -144,6 +144,9 @@ if (%princequest = ^prince_complete) {
 if (%contact = ^contact_complete) {
     $questpoints = add($questpoints, ^contact_questpoints);
 }
+if (%scab = ^scabaras_complete) {
+    $questpoints = add($questpoints, ^scabaras_questpoints);
+}
 if (%spy = ^blackknight_complete) {
     $questpoints = add($questpoints, ^blackknight_questpoints); 
 }

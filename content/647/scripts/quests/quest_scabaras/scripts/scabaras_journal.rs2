@@ -1,0 +1,24 @@
+[label,questlist_scabaras]
+def_string $text;
+
+// No source gives the journal's wording; these lines follow the transcript's scenes.
+if (%scab = ^scabaras_not_started) {
+    $text = "@dbl@I can start this quest by speaking to the @dre@High Priest@dbl@ in @dre@Sophanem@dbl@.||Requirements: @dre@Contact!@dbl@, level 21 @dre@Firemaking@dbl@, level 50 @dre@Agility@dbl@, level 60 @dre@Thieving@dbl@ and level 60 @dre@Strength@dbl@.";
+} else if (%scab >= ^scabaras_complete) {
+    $text = "@red@QUEST COMPLETE!";
+} else {
+    $text = "@str@The High Priest of Sophanem asked me to identify a corpse.|";
+    if (%scab < ^scabaras_maisa_talked) {
+        $text = append($text, "@dbl@I should climb the ladder east of the altar and talk to @dre@Maisa@dbl@.");
+    } else {
+        $text = append($text, "@str@The corpse was Maisa, alive. She wants me to look into the|@str@tunnels east of the desert.|");
+        if (%scab < ^scabaras_priest_approved) {
+            $text = append($text, "@dbl@I should talk to the @dre@High Priest@dbl@ before I go.");
+        } else if (%scab < ^scabaras_maths_passed) {
+            $text = append($text, "@dbl@I should talk to the @dre@archaeologists@dbl@ east of Sophanem and pass their mathematics test.");
+        } else {
+            $text = append($text, "@str@I passed the archaeologists' mathematics test.|@dbl@I should gather the items for @dre@Simon Templeton@dbl@ and use the crate the @dre@archaeologists@dbl@ gave me.");
+        }
+    }
+}
+~quest_journal("Dealing with Scabaras", $text);
