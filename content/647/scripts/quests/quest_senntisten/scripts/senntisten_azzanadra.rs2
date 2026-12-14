@@ -1,0 +1,271 @@
+// Azzanadra in the temple under the Digsite (dialogue: runescape.wiki Transcript:The_Temple_at_
+// Senntisten oldid=8364301, 2013-07-04). Missions, advice, hand-ins, the relic and the rewards.
+
+[opnpc1,azzanadra_9047]
+if (%mah4_main < ^senntisten_in_temple) {
+    return;
+}
+if (%mah4_main = ^senntisten_in_temple) {
+    @senntisten_azza_missions;
+}
+if (%mah4_main = ^senntisten_missions_given) {
+    ~chatnpc("<p,quiz>So, how are the missions going?");
+    @senntisten_azza_menu;
+}
+if (%mah4_main = ^senntisten_items_handed) {
+    ~chatnpc("<p,neutral>Fear not, there is no more gathering of items for you. Another of my illustrious contacts is making their way here with the final item.");
+    ~chatnpc("<p,neutral>I want you to go topside and collect the delivery. The contact should be waiting by the winch that leads down here.");
+    return;
+}
+if (%mah4_main = ^senntisten_got_relic) {
+    @senntisten_azza_relic;
+}
+if (%mah4_main = ^senntisten_gave_relic) {
+    @senntisten_azza_cutscene;
+}
+if (%mah4_main = ^senntisten_rewards) {
+    @senntisten_azza_rewards;
+}
+@senntisten_azza_menu;
+
+[label,senntisten_azza_missions]
+~chatnpc("<p,happy>As you have gained the permission we needed, my lackeys can start on the restoration work now, which is good.");
+~chatplayer("<p,quiz>So, what next?");
+~chatnpc("<p,neutral>It will take some time for them to accomplish this, even under my superb direction.");
+def_int $c = ~p_choice2("Is there anything I can do to help?", 1, "I'll come back later, then.", 2);
+if ($c = 2) {
+    ~chatplayer("<p,neutral>I'll come back later, then.");
+    return;
+}
+~chatplayer("<p,quiz>Is there anything I can do to help?");
+~chatnpc("<p,neutral>Actually, I could make good use of your services in the interim.");
+$c = ~p_choice2("Okay, what do I need to do?", 1, "No, I can't help you any more now.", 2);
+if ($c = 2) {
+    ~chatplayer("<p,neutral>No, I can't help you any more now.");
+    return;
+}
+~chatplayer("<p,neutral>Okay, what do I need to do?");
+~chatnpc("<p,neutral>While the construction continues, I have some rather more dangerous challenges for you.");
+~chatnpc("<p,neutral>More accurately, it is a pair of challenges: one in Morytania and the other in the far north. In both cases, I need an object of ancient power.");
+~chatplayer("<p,neutral>Tell me about the mission in Morytania.");
+~senntisten_barrows_brief;
+%mah4_barrows_mission_brief = 1;
+~chatplayer("<p,neutral>Okay.");
+~chatplayer("<p,neutral>Tell me about the mission in the north.");
+~senntisten_fort_brief;
+~chatplayer("<p,quiz>Snow-buried? That sounds cold.");
+~chatnpc("<p,neutral>Indeed, and ice can form a barrier so impenetrable that it may as well be iron.");
+~chatnpc("<p,neutral>The last thing I received from my unfortunate contact was from a messenger who delivered his ruined backpack to me. Here...");
+~chatnpc("<p,neutral>Take a look at the contents and tell me what you make of it.");
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, mah4_fort_backpack, 1);
+}
+%mah4_fort_mission_brief = 1;
+~objbox(mah4_fort_backpack, "Azzanadra carefully hands you the ruined backpack, which is falling to pieces.", 250, 0, 0);
+%mah4_main = ^senntisten_missions_given;
+~send_quest_progress(^questlist_senntisten, %mah4_main, ^senntisten_complete);
+
+[proc,senntisten_barrows_brief]
+~chatnpc("<p,neutral>You need to get an ancient icon from the Barrows. It absorbs the power of prayer.");
+~chatnpc("<p,neutral>Imagine, with so many deperate adventurers passing through there, how many prayers have been uttered within those gloom-ridden tombs.");
+~chatnpc("<p,neutral>After all this time in that foul place, the icon will surely be a powerful article of prayer by now. Retrieve it!");
+
+[proc,senntisten_fort_brief]
+~chatnpc("<p,neutral>The mission in the north has already bested one of my most loyal contacts. He was sent to retrieve an ancient item, the Frostenhorn, from a snow-buried fortress.");
+~chatnpc("<p,neutral>To get to the fortress, I believe you can take transport from the West side of a peninsula in the North of the Fremennik Province.");
+
+[label,senntisten_azza_menu]
+def_int $c = ~p_choice4("I have some questions about the mission in Morytania.", 1, "I have some questions about the mission in the north.", 2, "Tell me about the artefacts you need.", 3, "I have something here for you.", 4);
+if ($c = 1) {
+    ~chatplayer("<p,quiz>What do I need to do in Morytania?");
+    ~senntisten_barrows_brief;
+    ~chatplayer("<p,quiz>Do you have any advice for me?");
+    ~chatnpc("<p,neutral>The Barrows Brothers are unlikely to yield the icon freely. They have been told to guard it well.");
+    ~chatnpc("<p,neutral>It is fascinating how mindlessly they follow Zarosian orders since they became cursed. If only their orders had included returning the icon peacefully when asked, your task would be a lot simpler.");
+    ~chatnpc("<p,neutral>To ensure you get the icon, you should defeat every brother before raiding their chest. That way, none of them will be able to conceal it.");
+    %mah4_barrows_mission_advice = 1;
+} else if ($c = 2) {
+    ~chatplayer("<p,quiz>What do I need to do in the north?");
+    ~senntisten_fort_brief;
+    ~chatplayer("<p,quiz>Do you have any advice for me?");
+    ~chatnpc("<p,neutral>I'm uncertain what perils you'll face, but I did notice that the backpack I gave you was charred. Could there be dragons near the frozen fortress?");
+    if (%mah4_read_fort_letter = 0) {
+        ~chatnpc("<p,neutral>Perhaps the backpack holds more information.");
+    } else {
+        ~chatplayer("<p,neutral>I've read the letter. It seems your contact needed to draw nearby heat globes towards him. He also wrote that he didn't have the necessary runes.");
+        ~chatnpc("<p,neutral>That's certainly something to think about, then. I know he was well stocked with combat runes, so he must have needed runes for something else.");
+        %mah4_read_fort_letter_advice = 1;
+    }
+    %mah4_fort_mission_advice = 1;
+} else if ($c = 3) {
+    ~chatplayer("<p,quiz>Tell me about the artefacts you need.");
+    ~chatnpc("<p,neutral>I cannot divulge too much at present, but which artefact would you like to know about?");
+    def_int $a = ~p_choice2("Tell me about the fortress artefact.", 1, "Tell me about the Barrows artefact.", 2);
+    if ($a = 1) {
+        ~chatplayer("<p,neutral>Tell me about the fortress artefact.");
+        ~chatnpc("<p,neutral>Ah, the Frostenhorn. The knowledge of its power is something to be earned, not freely given.");
+        ~chatnpc("<p,neutral>If you return here with it then I will reward your effort and explain its cosmic purpose to you.");
+    } else {
+        ~chatplayer("<p,neutral>Tell me about the Barrows artefact.");
+        ~chatnpc("<p,neutral>The fearsome Barrows Brothers have for so many centuries been the sentinels of a holy icon. Let us call it the Barrows icon, for, in truth, I do not think the artefact has a human name.");
+        ~chatnpc("<p,neutral>It is a powerful artefact of prayer, but I will explain more of its purpose when you return with it.");
+    }
+} else if ($c = 4 & %mah4_main = ^senntisten_missions_given) {
+    ~chatplayer("<p,neutral>I have something here for you.");
+    @senntisten_azza_handin;
+}
+
+[label,senntisten_azza_handin]
+~chatnpc("<p,happy>How splendid. Let me see what you have.");
+def_int $gave = 0;
+if (inv_total(inv, mah4_artefact_barrows) > 0 & %mah4_barrows_progress & 1 = 0) {
+    inv_del(inv, mah4_artefact_barrows, 1);
+    %mah4_barrows_progress = add(%mah4_barrows_progress, 1);
+    $gave = 1;
+    mes("You give the Barrows icon to Azzanadra.");
+    ~chatnpc("<p,happy>Splendid! The Barrows Brothers will be furious with you, of course. They have guarded it well, and for so long, but you can clearly handle them without concern.");
+    ~chatnpc("<p,happy>A magnificent effort on your part, <displayname>!");
+    ~chatnpc("<p,neutral>Now, let me see...");
+    ~chatnpc("<p,happy>Oh my, it is better than I had hoped... I knew that, under the protection of the Barrows Brothers, the power of this icon would not fade.");
+    ~chatnpc("<p,neutral>But it is now much stronger than I recall. A great many adventurers must have uttered their dying prayers in the Barrows, and the icon has drawn all that holy power in.");
+    ~chatnpc("<p,happy>Wonderful! This shall be an irresistible beacon unto my Lord!");
+}
+if (inv_total(inv, mah4_artefact_fort) > 0 & %mah4_barrows_progress < 2) {
+    inv_del(inv, mah4_artefact_fort, 1);
+    %mah4_barrows_progress = add(%mah4_barrows_progress, 2);
+    $gave = 1;
+    mes("You give the Frostenhorn to Azzanadra.");
+    ~chatnpc("<p,neutral>So...here it is. The Frostenhorn has proved so troublesome to obtain.");
+    ~chatnpc("<p,neutral>So many of my contacts have tried, and failed, to bring it to me.");
+    ~chatnpc("<p,happy>Yet you, <displayname>, have proven yourself skilled beyond any mere adventurer. My eternal thanks.");
+    ~chatnpc("<p,neutral>Now, let me see... Yes, it shall do the task it was designed to do, as I expected.");
+    def_int $a = ~p_choice2("What does the Frostenhorn do?", 1, "Why is it called the Frostenhorn?", 2);
+    if ($a = 1) {
+        ~chatplayer("<p,quiz>What does the Frostenhorn do?");
+        ~chatnpc("<p,neutral>How can I explain this in human terms? It's like a magnifying glass for power.");
+        ~chatnpc("<p,neutral>It was in an icy area, up in the north, and so it magnified that, allowing the fortress to remain frozen.");
+        ~chatnpc("<p,neutral>I dare say that were you to return to the fortress you would find it thawing.");
+        ~chatnpc("<p,neutral>In any case, I shall need this power of magnification to reach out to my Lord.");
+    } else {
+        ~chatplayer("<p,quiz>Why is it called the Frostenhorn?");
+        ~chatnpc("<p,neutral>That is the human name for it. Or rather, the Fremennik name. Humans have only ever witnessed its power in frozen lands, so they assumed the power it hold is that of ice.");
+        ~chatnpc("<p,neutral>However, we Mahjarrat know better. Not only do we know what it does, we also know how to harness its power.");
+    }
+}
+if ($gave = 0) {
+    ~chatplayer("<p,sad>Actually, I don't have what you need yet.");
+    return;
+}
+if (%mah4_barrows_progress = 3) {
+    ~chatnpc("<p,happy>How wonderful. Now, almost all we need is gathered.");
+    ~chatplayer("<p,quiz>Okay, what do I need to obtain next?");
+    ~chatnpc("<p,neutral>Fear not, there is no more gathering of items for you. Another of my illustrious contacts is making their way here with the final item.");
+    ~chatplayer("<p,neutral>So, the final item you need is being delivered by another of your contacts. Do we just wait for them to arrive?");
+    ~chatnpc("<p,neutral>No such luck. I want you to go topside and collect the delivery. I can't risk going out, and the contact isn't one I'd like poking about in here.");
+    ~chatnpc("<p,neutral>The contact should be waiting by the winch that leads down here.");
+    ~chatplayer("<p,neutral>Sounds simple enough. I'll be back with this item.");
+    %mah4_main = ^senntisten_items_handed;
+    ~send_quest_progress(^questlist_senntisten, %mah4_main, ^senntisten_complete);
+}
+
+[label,senntisten_azza_relic]
+~chatnpc("<p,happy>Ah! You have the relic?");
+if (inv_total(inv, mah4_artefact_assassin) = 0) {
+    ~chatplayer("<p,sad>Not yet.");
+    return;
+}
+inv_del(inv, mah4_artefact_assassin, 1);
+mes("You give Azzanadra the relic.");
+~chatnpc("<p,quiz>What is this?");
+mes("Azzanadra runs his fingers down the Saradomin symbol carved into the relic.");
+~chatnpc("<p,angry>Those power-grabbing buffoons! See how they have desecrated this relic?");
+~chatnpc("<p,angry>Carving the insidious mark of their idiot god into this venerable stone? They never miss a trick, those Saradominists.");
+def_int $c = ~p_choice4("I can see why you didn't want your contact coming down here.", 1, "Your choice in agents leaves something to be desired.", 2, "You sent me to collect a stolen relic!", 3, "Anyway, what now?", 4);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>I can see why you didn't want your contact coming down here.");
+    ~chatnpc("<p,neutral>Indeed. I'm sure he's an honourable agent, but why take the risk?");
+    ~chatnpc("<p,neutral>The less he knows about the artefacts down here, the less likely he is to be tempted.");
+} else if ($c = 2) {
+    ~chatplayer("<p,neutral>Your choice in agents leaves something to be desired.");
+    ~chatnpc("<p,neutral>He was not my choice, <displayname>. Indeed, it was one of my Zarosian brothers who comissioned him to retrieve our relic from Entrana.");
+    ~chatnpc("<p,neutral>Who would you have chosen for the task? Did the assassin not manage to complete his mission? It seems to me he was the perfect choice for the job.");
+} else if ($c = 3) {
+    ~chatplayer("<p,angry>You sent me to collect a stolen relic!");
+    ~chatnpc("<p,neutral>Yes, you are quite right.");
+    ~chatnpc("<p,neutral>Of course. I am happy to admit that the relic was stolen from this very temple long ago.");
+    ~chatnpc("<p,neutral>This age-battered stone belongs only to Zaros. The assassin deserves our thanks for liberating it from those light-fingered Saradominists.");
+    ~chatnpc("<p,neutral>My only regret is that we did not recover it before those imbeciles decided to carve Saradomin's crude mark upon it.");
+    ~chatnpc("<p,neutral>When Zaros sees that, well...let's just say it would be a good day to be a great distance away from any Saradominist lands.");
+}
+~chatplayer("<p,quiz>Anyway, what now?");
+%mah4_main = ^senntisten_gave_relic;
+@senntisten_azza_cutscene;
+
+[label,senntisten_azza_cutscene]
+~chatnpc("<p,happy><displayname>, how well you have done to congregate these relics in this place.");
+~chatnpc("<p,happy>And now you shall see the fruits of your labour.");
+def_int $c = ~p_choice2("Why, what's going to happen?", 1, "I'm not interested, I just want a reward.", 2);
+if ($c = 1) {
+    ~chatplayer("<p,quiz>Why, what's going to happen?");
+    ~chatnpc("<p,neutral>It is simpler to show you than to explain it.");
+}
+// The cutscene's camera and its client script are not sourced; its lines are the transcript's, as chat.
+~chatnpc("<p,neutral>Empty your mind of all your concerns and watch what unfolds before you.");
+~chatnpc("<p,happy>Oh, fortuitous day! The years I have waited!");
+~chatnpc("<p,happy>Accept theses sacraments, Lord, as keystones to your might.");
+~chatnpc("<p,neutral>We gather here that thou may gaze upon our insignificance, and take pity upon thy servants.");
+~chatnpc("<p,neutral>We beseech thee, reach out to this plane, thy plane, and once again restore thy order, thy justice, and thy might.");
+~mesbox("Communion portal: ...zzaannaaa..rraaa...");
+$c = ~p_choice3("Are you sure this is a wise thing to be doing?", 1, "Yes! Reach out to us, oh great Lord!", 2, "Boring! Get on with it!", 3);
+if ($c = 1) {
+    ~chatplayer("<p,quiz>Are you sure this is a wise thing to be doing?");
+    ~chatnpc("<p,neutral>Be not afraid, <displayname>. The true Lord will favour you well, I am certain.");
+} else if ($c = 2) {
+    ~chatplayer("<p,happy>Yes! Reach out to us, oh great Lord!");
+    ~chatnpc("<p,neutral>Very good, <displayname>. The true Lord will favour you well, I am certain.");
+} else {
+    ~chatplayer("<p,angry>Boring! Get on with it!");
+    ~chatnpc("<p,angry>Hold thy tongue, <displayname>! I will not have you ruin centuries of planning!");
+}
+~chatnpc("<p,neutral>In this, thy temple, we submit these tithes of power. Accept these humble offerings and commune with us once more.");
+~mesbox("Communion portal: ...aazzaannaaaddra...|Azzanadra... have I found my faithful?");
+~chatnpc("<p,happy>My Lord Zaros! The link is finally restored!");
+~mesbox("Communion portal: I did not... doubt your.. dedication. What of... your brothers?");
+~chatnpc("<p,neutral>Scattered, Lord, across the lands, while Zamorak maintains a stranglehold on the turncoats.");
+~mesbox("Communion portal: Azzanadra... your good work here... will have attracted attention.");
+~chatnpc("<p,neutral>...");
+~chatnpc("<p,neutral>You are right, Lord. It won't be long before the whole world knows the link has been restored. We must move swiftly.");
+~mesbox("Communion portal: Come closer... that I may give your instructions... which others must not know of.");
+~mesbox("Dark mage: The portal seems a little... unsettled today.|Oh! What? The portal...|That was a close one. Nearly lost the universe there.");
+~mesbox("Monk of Zamorak: Ah, brother, is it not a fine day to scheme against our enemies?|Is it? I have been kept up half the night by those idiot goblins.|Must they make so much noise as they squabble? They make terrible neighbours.");
+~mesbox("Monk of Zamorak: Zamorak would delight in your anger brother!|Brother, the very earth shakes!|What has befallen us? The statue of Zamorak...|It is ruined! This is clearly the work of the Saradominists.|Well, we shall have our revenge, brother. Come, we have plans to make.");
+%mah4_main = ^senntisten_rewards;
+@senntisten_azza_rewards;
+
+[label,senntisten_azza_rewards]
+~chatnpc("<p,happy>Oh, fortuitous day! To commune with my true Lord once more! My boundless appreciation is yours.");
+def_int $c = ~p_choice2("I'm glad I could help.", 1, "It's been a bit of a hassle, actually.", 2);
+if ($c = 1) {
+    ~chatplayer("<p,happy>I'm glad I could help.");
+    ~chatnpc("<p,happy>And it is time to give you rewards befitting such noble and honourable service.");
+} else {
+    ~chatplayer("<p,neutral>It's been a bit of a hassle, actually.");
+    ~chatnpc("<p,neutral>Of course... You do not have the same dedication to my Lord as I do.");
+    ~chatnpc("<p,neutral>No matter, it is time to give you rewards befitting such dutiful service.");
+}
+if (inv_freespace(inv) < 4) {
+    ~mesbox("You need 4 free inventory spaces to receive your rewards.");
+    return;
+}
+inv_add(inv, mah4_reward_lamp, 1);
+inv_add(inv, mah4_reward_lamp_combat, 2);
+inv_add(inv, mah4_zaros_hymnal, 1);
+stat_advance(prayer, 100000);
+queue(senntisten_quest_complete, 0);
+
+[queue,senntisten_quest_complete]
+session_log(^log_adventure, "Quest complete: The Temple at Senntisten");
+%mah4_main = ^senntisten_complete;
+%mah4_temple_complete = 1;
+// The scroll's sentence and reward lines are not sourced; the rewards are the spec's (wiki-quest).
+~send_quest_complete2(^questlist_senntisten, mah4_artefact_assassin, 250, ^senntisten_questpoints, "You have completed The Temple at Senntisten!", "2 Quest points|23,000 XP lamp|2 combat lamps|10,000 Prayer XP|Ancient hymnal");

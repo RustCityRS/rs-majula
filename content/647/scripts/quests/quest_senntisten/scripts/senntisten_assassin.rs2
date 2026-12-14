@@ -1,0 +1,38 @@
+// The assassin by the winch gives the relic (runescape.wiki Transcript:The_Temple_at_Senntisten
+// oldid=8364301). The multiloc/npc is visible from 65 to 70 (cache mah4_devious_assassin_multi).
+[opnpc1,mah4_devious_assassin]
+if (%mah4_main ! ^senntisten_items_handed) {
+    return;
+}
+~chatnpc("<p,neutral>Well, well. Aren't you popping up all over the place?");
+def_int $c = ~p_choice2("Mask or no mask, I remember you.", 1, "Er...remind me who you are again.", 2);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>Mask or no mask, I remember you.");
+    ~chatnpc("<p,neutral>As well you should. Despite my stealth, I cannot conceal my reputation as a master assassin and burglar extraordinaire.");
+    ~chatplayer("<p,angry>You tricked me into helping you, and then you took the relic in broad daylight!");
+    ~chatnpc("<p,neutral>Ah, still bitter about the Entrana relic?");
+} else {
+    ~chatplayer("<p,quiz>Er...remind me who you are again.");
+    ~chatnpc("<p,angry>Oh, the very nerve! To fein ignorance of my skill and reputation.");
+    ~chatnpc("<p,neutral>Unless... do you truly not recall our last encounter?");
+    ~chatnpc("<p,neutral>Or are you just bitter about the Entrana relic?");
+    ~chatplayer("<p,angry>You tricked me into helping you, and then you took the relic in broad daylight!");
+    ~chatnpc("<p,neutral>So, you do remember. Then listen well to what I say.");
+    ~chatnpc("<p,neutral>Those fools on Entrana would not know the power of this relic if it split their petty island in two!");
+}
+~chatplayer("<p,neutral>Enough of this.");
+~chatnpc("<p,neutral>Very well, think fast!");
+if (inv_freespace(inv) = 0) {
+    ~mesbox("You have no room for the relic.");
+    return;
+}
+inv_add(inv, mah4_artefact_assassin, 1);
+%mah4_main = ^senntisten_got_relic;
+~send_quest_progress(^questlist_senntisten, %mah4_main, ^senntisten_complete);
+if (stat_base(agility) >= 99) {
+    ~mesbox("The assassin tries to carelessly toss you the relic, but you're so agile that you anticipate his move, and pluck the relic straight from his fingers.");
+    ~chatnpc("<p,shock>Wow! I wasn't expecting that!");
+} else {
+    ~mesbox("The assassin carelessly tosses you the relic, but you're easily agile enough to catch it gracefully.");
+    ~chatnpc("<p,happy>Smoothly done. I shall have to keep my eye on you...");
+}

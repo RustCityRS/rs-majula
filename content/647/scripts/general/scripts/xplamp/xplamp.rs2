@@ -153,6 +153,12 @@ if (%if2 = 1) {
 if (%temp = ^xplamp_lamp_romcom) {
     @romcom_lamp_confirm($stat);
 }
+if (%temp = ^xplamp_lamp_senntisten) {
+    @senntisten_lamp_confirm($stat);
+}
+if (%temp = ^xplamp_lamp_senntisten_combat) {
+    @senntisten_combat_lamp_confirm($stat);
+}
 
 if_close;
 inv_del(inv, macro_genilamp, 1);
