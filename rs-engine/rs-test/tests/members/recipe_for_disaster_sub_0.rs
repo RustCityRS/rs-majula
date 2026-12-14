@@ -235,8 +235,15 @@ fn the_cook_offers_the_quest_at_cooking_ten_and_the_window_starts_it() {
         for _ in 0..3 {
             engine.cycle();
         }
-        converse(engine, &mut client, &[], 60);
-        assert_eq!(var(engine, &client, "hundred_main_quest_var"), 1);
+        let after = converse(engine, &mut client, &[], 60);
+        assert_eq!(
+            var(engine, &client, "hundred_main_quest_var"),
+            1,
+            "after Yes: {:?} {:?} {:?}",
+            after.texts,
+            after.messages,
+            after.unanswered
+        );
         assert_eq!(total(engine, &client, "coins"), 100);
         assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
     });
