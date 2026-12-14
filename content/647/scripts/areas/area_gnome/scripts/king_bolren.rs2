@@ -7,6 +7,9 @@ if(inv_total(inv, trail_clue_medium_anagram011) > 0) {
     ~progress_clue_medium(trail_clue_medium_anagram011, "The king has given you another clue scroll!");
     return;
 }
+if(~pog_bolren = ^true) {
+    return;
+}
 switch_int(%treequest) {
     case ^tree_not_started :
         ~chatplayer("<p,neutral>Hello.");
@@ -137,13 +140,13 @@ switch_int(%treequest) {
 }
 
 [proc,gnome_chant](coord $coord1, coord $coord2, string $message)
-if (npc_findexact($coord1, chantergnome) = true) {
+if (npc_findexact($coord1, chantergnome) = ^true) {
     npc_facesquare(movecoord(coord, 2, 0, 0));
     npc_say($message);
     npc_anim(seq_197, 0);
 }
 
-if (npc_findexact($coord2, chantergnome) = true) {
+if (npc_findexact($coord2, chantergnome) = ^true) {
     npc_facesquare(movecoord(coord, 2, 0, 0));
     npc_say($message);
     npc_anim(seq_197, 0);

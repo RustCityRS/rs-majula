@@ -186,6 +186,9 @@ if (%arthur = ^arthur_complete) {
 if (%treequest = ^tree_complete) {
     $questpoints = add($questpoints, ^tree_questpoints); 
 }
+if (%pog_main = ^pog_complete) {
+    $questpoints = add($questpoints, ^pog_questpoints);
+}
 if (%waterfall_quest = ^waterfall_complete) {
     $questpoints = add($questpoints, ^waterfall_questpoints); 
 }
