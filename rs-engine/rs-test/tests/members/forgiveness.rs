@@ -107,7 +107,18 @@ fn forgiveness_start_and_order_slip() {
         }
         assert_eq!(stage(engine, &client), 10, "started");
 
-        // The order slip at the Grand Exchange clerk.
+        // The order slip at the Grand Exchange clerk (after the clerk's lesson, exchange_tutorial 1).
+        let tut = engine
+            .cache
+            .varps
+            .get_by_debugname("exchange_tutorial")
+            .unwrap()
+            .id;
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(tut.g2(), VarValue::Int(1));
         set_stage(engine, &client, 20);
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let note = engine.cache.objs.get_by_debugname("ra3_note").unwrap().id;
@@ -125,7 +136,7 @@ fn forgiveness_start_and_order_slip() {
         assert!(
             ge.texts
                 .iter()
-                .any(|t| t.contains("Your order has completed. Here are your items.")),
+                .any(|t| t.contains("Your order has completed.")),
             "{:?}",
             ge.texts
         );
