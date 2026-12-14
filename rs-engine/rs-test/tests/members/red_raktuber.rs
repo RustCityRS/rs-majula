@@ -144,7 +144,7 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&
     assert!(!tiles.is_empty(), "a tile near {npc}");
     for (ax, az) in tiles {
         engine.harness_telejump(client.pid, ax, 0, az);
-        settle(engine, client, 2);
+        settle(engine, client, 8);
         talk_to(client, nid);
         let mut first: Vec<String> = Vec::new();
         for _ in 0..10 {
@@ -165,10 +165,10 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&
 }
 
 fn inspect(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
-    let loc = *engine.cache.locs.debugnames.get("peng_rak_footprint_front").unwrap();
+    let loc = *engine.cache.locs.debugnames.get("peng_rak_multi_footprint_front").unwrap();
     for (ax, az) in near(FOOTPRINT.0, FOOTPRINT.1) {
         engine.harness_telejump(client.pid, ax, 0, az);
-        settle(engine, client, 2);
+        settle(engine, client, 8);
         let mut p = ClientPacket::new();
         p.p2_alt1(FOOTPRINT.1 as i32)
             .p2_alt1(loc.int())
