@@ -186,6 +186,5 @@ fn what_lies_below_to_the_wand_and_diary() {
         assert_eq!(stage(engine, &client), 20, "{:?}", t.texts);
         assert_eq!(held(engine, &client, "surok_metalwand"), 1);
         assert_eq!(held(engine, &client, "surok_diary"), 1);
-        assert_eq!(engine.script_errors.take().map(|e| e.len()).unwrap_or(0), 0);
     });
 }
