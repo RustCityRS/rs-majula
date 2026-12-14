@@ -80,6 +80,7 @@ fn in_search_of_the_myreque_starts_and_pays_out() {
             })
             .expect("Vanstrom is spawned");
                 let mut reached = false;
+        let mut msgs = Vec::new();
         for attempt in 0..12usize {
             let tiles: Vec<(u16, u16)> = (1i16..=2)
                 .flat_map(|r| [(r, 0), (-r, 0), (0, r), (0, -r), (r, r), (-r, -r), (r, -r), (-r, r)])
@@ -96,7 +97,9 @@ fn in_search_of_the_myreque_starts_and_pays_out() {
             let mut seen = false;
             for _ in 0..10 {
                 engine.cycle();
-                if !rs_test::talk::settexts(&client.packets()).is_empty() {
+                let packets = client.packets();
+                msgs.extend(HarnessClient::game_messages(&packets));
+                if !rs_test::talk::settexts(&packets).is_empty() {
                     seen = true;
                     break;
                 }
@@ -106,7 +109,12 @@ fn in_search_of_the_myreque_starts_and_pays_out() {
                 break;
             }
         }
-        assert!(reached, "Vanstrom was never reached");
+        assert!(
+            reached,
+            "Vanstrom was never reached: {:?} {:?}",
+            engine.script_errors.take(),
+            msgs
+        );
         let start = converse(
             engine,
             &mut client,
