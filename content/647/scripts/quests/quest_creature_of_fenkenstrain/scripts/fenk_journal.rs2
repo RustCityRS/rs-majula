@@ -1,0 +1,27 @@
+// Creature of Fenkenstrain's journal, View on the quest list's row 26 (quest_list.rs2).
+// No 2011 recording or page found shows the journal: our wording for every stage, from the
+// chapters of Transcript:Creature_of_Fenkenstrain (runescape.wiki oldid=12401228) and the 2011 wiki
+// (Creature of Fenkenstrain, oldid=526999: "Read the sign in the middle of Canifis or talk to Dr
+// Fenkenstrain"; requirements Priest in Peril, The Restless Ghost, 20 Crafting, 25 Thieving).
+[label,questlist_fenk]
+def_string $text;
+if (%fenk_quest = ^fenk_not_started) {
+    $text = "@dbl@I can start this quest by reading the @red@signpost @dbl@in @red@Canifis @dbl@or by speaking to @red@Dr. Fenkenstrain @dbl@at his @red@castle @dbl@north-east of Canifis.||@dbl@I must have completed @red@Priest in Peril @dbl@and @red@The Restless Ghost@dbl@, and have @red@20 Crafting @dbl@and @red@25 Thieving@dbl@.";
+} else if (%fenk_quest = ^fenk_started) {
+    $text = "@str@I applied for the job of @str@Dr. Fenkenstrain's butler and was hired.||@dbl@He wants me to find enough @red@dead body parts @dbl@to stitch together a complete body. I could dig up graves in the @red@Haunted Woods @dbl@or at the @red@mausoleum @dbl@west of the castle.";
+} else if (%fenk_quest = ^fenk_parts_in) {
+    $text = "@str@I have found all the body parts Dr. Fenkenstrain wanted.||@dbl@He needs a @red@needle @dbl@and @red@5 lots of thread @dbl@to sew them together.";
+} else if (%fenk_quest = ^fenk_sewn) {
+    $text = "@str@The body is sewn together.||@dbl@Dr. Fenkenstrain wants me to repair the @red@lightning conductor @dbl@on the balcony above, so that lightning can bring the creature to life.";
+} else if (%fenk_quest = ^fenk_conductor_repaired) {
+    $text = "@str@The lightning conductor is repaired.||@dbl@The creature is alive. I should speak to @red@Dr. Fenkenstrain@dbl@.";
+} else if (%fenk_quest = ^fenk_tower_key_given) {
+    $text = "@dbl@Dr. Fenkenstrain has given me the key to the @red@tower@dbl@, where the creature is kept.";
+} else if (%fenk_quest = ^fenk_truth_heard) {
+    $text = "@dbl@The creature has told me the truth about @red@Dr. Fenkenstrain@dbl@. I should go back to him.";
+} else if (%fenk_quest = ^fenk_ring_task) {
+    $text = "@dbl@I must take the @red@Ring of Charos @dbl@from @red@Dr. Fenkenstrain@dbl@. I will need @red@25 Thieving @dbl@to pickpocket him.";
+} else {
+    $text = "@str@I stole the Ring of Charos from Dr. Fenkenstrain.||@red@QUEST COMPLETE!";
+}
+~quest_journal("Creature of Fenkenstrain", $text);

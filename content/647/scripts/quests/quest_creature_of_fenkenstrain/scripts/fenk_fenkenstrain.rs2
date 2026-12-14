@@ -1,0 +1,107 @@
+// Dr. Fenkenstrain (3551,3550 on the castle's ground floor: n55_55). Every line is
+// Transcript:Creature_of_Fenkenstrain, runescape.wiki oldid=12401228 ("The Interview", "Talking to
+// Fenkenstrain again", "Pickpocketing Dr. Fenkenstrain"), with plain ASCII dashes and ellipses.
+// A multinpc's trigger is its own type's (as Pikkupstix's, npc_6988).
+// No source found: any chathead expression (the transcript has none), so every line is neutral.
+[opnpc1,fenk_fenkenstrain]
+switch_int (%fenk_quest) {
+    case ^fenk_not_started : @fenk_fenky_apply;
+    case ^fenk_started : @fenk_fenky_repeat;
+    case default : return;
+}
+
+// "The Interview".
+[label,fenk_fenky_apply]
+~chatnpc("<p,neutral>Have you come to apply for the job?");
+def_int $apply = ~p_choice2("Yes, if it pays well.", 1, "No.", 2);
+if ($apply = 2) {
+    ~chatplayer("<p,neutral>No.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, if it pays well.");
+~chatnpc("<p,neutral>I'll have to ask you some questions first.");
+~chatplayer("<p,neutral>Okay...");
+~chatnpc("<p,neutral>How would you describe yourself in one word?");
+def_int $word = ~p_choice4("Stunning.", 1, "Awe-inspiring.", 2, "Breathtaking.", 3, "Braindead.", 4);
+if ($word = 1) {
+    ~chatplayer("<p,neutral>Stunning.");
+} else if ($word = 2) {
+    ~chatplayer("<p,neutral>Awe-inspiring.");
+} else if ($word = 3) {
+    ~chatplayer("<p,neutral>Breathtaking.");
+} else {
+    ~chatplayer("<p,neutral>Braindead.");
+    ~chatnpc("<p,neutral>Mmmm, I see.");
+}
+~chatnpc("<p,neutral>Just one more question. What would you say is your greatest skill?");
+def_int $skill = ~p_choice4("Combat.", 1, "Magic.", 2, "Cooking.", 3, "Grave-digging.", 4);
+if ($skill = 1) {
+    ~chatplayer("<p,neutral>Combat.");
+} else if ($skill = 2) {
+    ~chatplayer("<p,neutral>Magic.");
+} else if ($skill = 3) {
+    ~chatplayer("<p,neutral>Cooking.");
+} else {
+    ~chatplayer("<p,neutral>Grave-digging.");
+    ~chatnpc("<p,neutral>Mmmm, I see.");
+}
+// The transcript: "[If you answered the questions correctly]" the hire follows. No source found:
+// what a wrong answer says; it ends the talk with nothing said.
+if ($word ! 4 | $skill ! 4) {
+    return;
+}
+// No source found: where 2011's quest-start window opens (the transcript has none); it opens
+// here, where the hire becomes the quest.
+if (~quest_intro(struct_537) = false) {
+    return;
+}
+~chatnpc("<p,neutral>Looks like you're just the <text_.("man", "woman")> for the job! Welcome aboard!");
+%fenk_quest = ^fenk_started;
+~send_quest_progress(^questlist_fenk, %fenk_quest, ^fenk_complete);
+~chatplayer("<p,neutral>Is there anything you'd like me to do for you, sir?");
+~chatnpc("<p,neutral>Yes, there is. You're highly skilled at grave-digging, yes?");
+~chatplayer("<p,neutral>Err...yes, that's what I said.");
+~chatnpc("<p,neutral>Excellent. Now listen carefully. I need you to find some...stuff...for me.");
+~chatplayer("<p,neutral>Stuff?");
+~chatnpc("<p,neutral>That's what I said...stuff.");
+~chatplayer("<p,neutral>What kind of stuff?");
+~chatnpc("<p,neutral>Well...dead stuff.");
+~chatplayer("<p,neutral>Go on...");
+~chatnpc("<p,neutral>I need you to get me enough dead body parts for me to stitch together a complete body, which I plan to bring to life.");
+~chatplayer("<p,neutral>Right...okay...if you insist.");
+
+// "Talking to Fenkenstrain again".
+// No source found: which options end the talk and which return to the menu (the transcript lists
+// each option with its answer and no more).
+[label,fenk_fenky_repeat]
+def_int $option = ~p_choice5("Do you know where I could find body parts?", 1, "What do you want me to do again?", 2, "Why do you want to make a creature?", 3, "Will this creature put me out of a job?", 4, "I must get back to work, sir.", 5);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Do you know where I could find body parts?");
+    ~chatnpc("<p,neutral>The soil of Morytania is unique in its ability to preserve the bodies of the dead, which is one reason why I have chosen to carry out my experiments here. I recommend digging up some graves in the local area. To the south-east you will find the Haunted Woods; I believe there are many graves there. There is also a mausoleum on an island west of this castle. I expect the bodies that are buried there to be extremely well preserved, as they were wealthy in life.");
+    @fenk_fenky_repeat;
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>What do you want me to do again?");
+    ~chatnpc("<p,neutral>I need you to get me enough dead body parts for me to stitch together a complete body, which I plan to bring to life.");
+    ~chatplayer("<p,neutral>Right...okay...if you insist.");
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>Why do you want to make a creature?");
+    ~chatnpc("<p,neutral>I came to the land of Morytania many years ago, to find a safe sanctuary for my experiments. This abandoned castle suited my purposes exactly.");
+    ~chatplayer("<p,neutral>What were you experimenting in?");
+    ~chatnpc("<p,neutral>Oh, perfectly innocent experiments - for the good of mankind.");
+    ~chatplayer("<p,neutral>Then why did you need to come to Morytania?");
+    ~chatnpc("<p,neutral>Enough questions, now. Get back to your work.");
+} else if ($option = 4) {
+    ~chatplayer("<p,neutral>Will this creature put me out of a job?");
+    ~chatnpc("<p,neutral>No, my friend. I have a very special purpose in mind for this creature.");
+    @fenk_fenky_repeat;
+} else {
+    ~chatplayer("<p,neutral>I must get back to work, sir.");
+}
+
+// "Pickpocketing Dr. Fenkenstrain": the transcript's only line before the ring is asked for; the
+// pickpocket itself (Thieving 25, the Ring of Charos) is the quest's last part.
+// No source found: at which stages the line is all he says.
+[opnpc3,fenk_fenkenstrain]
+if (%fenk_quest < ^fenk_ring_task) {
+    ~chatnpc("<p,neutral>What do you think you're doing???");
+}

@@ -1,0 +1,21 @@
+// Creature of Fenkenstrain's stages: varp 399, fenk_quest (cache 786).
+// 2011's: cache 786 fixes only 0 (not started), 1 (started) and 8 (complete): quest config 92
+// (masterquestvarp=fenk_quest,1,8), and Fenkenstrain's multinpc (fenk_fenkenstrain) shows one form
+// at each of 0-7.
+// No source found: our own numbers for 2 to 7, in the order of the 2011 wiki transcript's
+// chapters (Transcript:Creature_of_Fenkenstrain, oldid=12401228).
+^fenk_not_started = 0
+// Hired as the butler: the body parts are to be found.
+^fenk_started = 1
+// Every body part handed in; the needle and thread are wanted.
+^fenk_parts_in = 2
+// Body sewn together; the lightning conductor is to be repaired.
+^fenk_sewn = 3
+// Conductor repaired; the monster is alive.
+^fenk_conductor_repaired = 4
+// Tower key given.
+^fenk_tower_key_given = 5
+// The monster's truth heard (Rologarth).
+^fenk_truth_heard = 6
+// Told Fenkenstrain off; the ring is to be stolen.
+^fenk_ring_task = 7
