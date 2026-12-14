@@ -55,7 +55,7 @@ if ($word ! 4 | $skill ! 4) {
 if (~quest_intro(struct_537) = false) {
     return;
 }
-~chatnpc("<p,neutral>Looks like you're just the <text_.("man", "woman")> for the job! Welcome aboard!");
+~chatnpc("<p,neutral>Looks like you're just the <text_gender("man", "woman")> for the job! Welcome aboard!");
 %fenk_quest = ^fenk_started;
 ~send_quest_progress(^questlist_fenk, %fenk_quest, ^fenk_complete);
 ~chatplayer("<p,neutral>Is there anything you'd like me to do for you, sir?");

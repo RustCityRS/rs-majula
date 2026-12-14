@@ -299,7 +299,7 @@ fn a_wrong_interview_answer_does_not_start_it() {
             engine,
             &mut client,
             "fenk_fenkenstrain",
-            &["Yes, if it pays well.", "Cleverness.", "Grave-digging."],
+            &["Yes, if it pays well.", "Stunning.", "Combat."],
         );
         assert_eq!(var(engine, &client, "fenk_quest"), 0);
         no_errors(engine);
@@ -311,12 +311,19 @@ fn the_started_repeat_menu_answers_and_loops() {
     let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = ready(engine, "fenk_repeat", 1);
-        let t = talk_near(
-            engine,
-            &mut client,
-            "fenk_fenkenstrain",
-            &["Why do you want to make a creature?"],
-        );
+        let (nid, x, z, level) = npcs(engine, "fenk_fenkenstrain")[0];
+        let at = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+            .into_iter()
+            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+            .find(|&(ax, az)| walkable(ax, level, az))
+            .expect("a tile beside Fenkenstrain");
+        engine.harness_telejump(client.pid, at.0, level, at.1);
+        settle(engine, &mut client, 2);
+        talk_to(&mut client, nid);
+        // The menu is the first box: its options are set on the tick it opens, so converse
+        // takes it from the start. Option 3 ends the talk.
+        let t = converse(engine, &mut client, &["Why do you want to make a creature?"], 300);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         assert!(!t.texts.is_empty());
         assert_eq!(var(engine, &client, "fenk_quest"), 1);
         no_errors(engine);
