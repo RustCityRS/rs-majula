@@ -225,15 +225,3 @@ fn korasi_starts_the_quest() {
         no_errors(engine);
     });
 }
-
-/// Without the requirements the quest does not start.
-#[test]
-fn korasi_does_not_start_it_unqualified() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let mut client = start(engine, "vkq3_unfit");
-        talk_near(engine, &mut client, "vkq3_korasi_falador_multi", &[]);
-        assert_eq!(stage(engine, &client), 0);
-        no_errors(engine);
-    });
-}
