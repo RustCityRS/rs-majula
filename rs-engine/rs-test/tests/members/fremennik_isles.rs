@@ -1,0 +1,535 @@
+//! The Fremennik Isles at 647 (`quests/quest_fremennik_isles`), Part 1: the start at Mord, the
+//! ferries, the King of Jatizso's tuna and ore, and the jester's chest. Stage values above 5 are
+//! ours (no source gives them); the lines are the 2013 transcript's.
+
+#![cfg(all(since_647, before_742))]
+
+use crate::client_packet;
+
+use client_packet::ClientPacket;
+use rs_engine::Engine;
+use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::runner;
+use rs_test::talk::{Conversation, converse, settexts};
+use rs_ver::TypeId;
+use std::sync::Mutex;
+
+static TURN: Mutex<()> = Mutex::new(());
+
+/// The life points' varp (bit 0 is another's).
+const LIFE: u16 = 1240;
+
+const STARTED: i32 = 5;
+const CAT_WANTS_TUNA: i32 = 10;
+const ORE_ASKED: i32 = 20;
+const ORE_PAID: i32 = 25;
+
+/// Cache 786's map: the chest (l37_59), and the ferrymen's tiles.
+const CHEST: (u16, u16) = (2407, 3800);
+const JATIZSO_DOCK: (u16, u16) = (2421, 3781);
+const NEITIZNOT_DOCK: (u16, u16) = (2311, 3781);
+const RELLEKKA_DOCK: (u16, u16) = (2644, 3709);
+
+fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let v = id(engine, "varp", name);
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+}
+
+fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let v = id(engine, "varp", name);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(value));
+}
+
+fn no_errors(engine: &mut Engine) {
+    let errors = engine.script_errors.take();
+    assert!(errors.is_empty(), "no script errors: {errors:?}");
+}
+
+fn walkable(x: u16, level: u8, z: u16) -> bool {
+    !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
+}
+
+/// Every spawned npc of that name: its nid, tile and level.
+fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+    let want = id(engine, "npc", name);
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.z(), c.y())
+        })
+        .collect()
+}
+
+/// Talks to an npc that wanders or stands in a cell: from each walkable tile near it in turn,
+/// until one reaches it.
+fn talk_near(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let mut last = Conversation::default();
+    for attempt in 0..12usize {
+        let (nid, x, z, level) = npcs(engine, npc)
+            .into_iter()
+            .next()
+            .unwrap_or_else(|| panic!("{npc} is spawned"));
+        let tiles: Vec<(u16, u16)> = (1i16..=2)
+            .flat_map(|r| {
+                [
+                    (r, 0),
+                    (-r, 0),
+                    (0, r),
+                    (0, -r),
+                    (r, r),
+                    (-r, -r),
+                    (r, -r),
+                    (-r, r),
+                ]
+            })
+            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+            .filter(|&(ax, az)| walkable(ax, level, az))
+            .collect();
+        assert!(!tiles.is_empty(), "a tile near {npc}");
+        let at = tiles[attempt % tiles.len()];
+        engine.harness_telejump(client.pid, at.0, level, at.1);
+        settle(engine, client, 2);
+        talk_to(client, nid);
+        // A short look first: a talk that never starts must not idle the client out. The
+        // first box's lines are kept for what the talk said.
+        let mut first: Vec<String> = Vec::new();
+        let mut chat: Vec<String> = Vec::new();
+        for _ in 0..10 {
+            engine.cycle();
+            let packets = client.packets();
+            first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+            chat.extend(
+                HarnessClient::game_messages(&packets)
+                    .into_iter()
+                    .map(|(_, m)| m),
+            );
+            if !first.is_empty() {
+                break;
+            }
+        }
+        last = Conversation::default();
+        last.messages = chat;
+        if !first.is_empty() {
+            let more = converse(engine, client, choices, 300);
+            assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
+            first.extend(more.texts);
+            last.texts = first;
+            last.messages.extend(more.messages);
+            return last;
+        }
+    }
+    panic!("{npc} was never reached: {:?}", last.messages);
+}
+
+fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
+    let map = match kind {
+        "obj" => &engine.cache.objs.debugnames,
+        "npc" => &engine.cache.npcs.debugnames,
+        "loc" => &engine.cache.locs.debugnames,
+        "varp" => &engine.cache.varps.debugnames,
+        _ => unreachable!(),
+    };
+    *map.get(name).unwrap_or_else(|| panic!("no {kind} {name}"))
+}
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, 1);
+}
+
+fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(o) as i32
+}
+
+fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
+    for _ in 0..ticks {
+        engine.cycle();
+    }
+    client.packets();
+}
+
+fn says(t: &Conversation, lines: &[&str]) {
+    for line in lines {
+        assert!(
+            t.said(line),
+            "289 has {line:?}; {:?} (chat {:?})",
+            t.texts,
+            t.messages
+        );
+    }
+}
+
+fn tells(t: &Conversation, line: &str) {
+    assert!(
+        t.messages.iter().any(|m| m == line),
+        "289 has {line:?}; chat {:?} (texts {:?})",
+        t.messages,
+        t.texts
+    );
+}
+
+fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.z())
+}
+
+/// `OPLOC1` (`p2_alt1(z) p2_alt1(loc) p1(ctrl) p2_alt2(x)`) or `OPLOC2` (`p2_alt1(loc)
+/// p1_alt2(ctrl) p2_alt2(z) p2_alt3(x)`) on a loc, taking `choices`.
+fn op_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    op: u8,
+    loc: &str,
+    (x, z): (u16, u16),
+    choices: &[&str],
+) -> Conversation {
+    let loc = id(engine, "loc", loc);
+    let mut p = ClientPacket::new();
+    if op == 1 {
+        p.p2_alt1(z as i32)
+            .p2_alt1(loc.int())
+            .p1(0)
+            .p2_alt2(x as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+    } else {
+        p.p2_alt1(loc.int())
+            .p1_alt2(0)
+            .p2_alt2(z as i32)
+            .p2_alt3(x as i32);
+        client.send(ClientProt::OpLoc2, &p.finish());
+    }
+    shown(engine, client, choices)
+}
+
+/// What an op shows: a short look first (an op that only writes to the chat must not idle the
+/// client out), then the boxes, taking `choices`.
+fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    let mut first: Vec<String> = Vec::new();
+    let mut chat: Vec<String> = Vec::new();
+    for _ in 0..12 {
+        engine.cycle();
+        let packets = client.packets();
+        first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+        chat.extend(
+            HarnessClient::game_messages(&packets)
+                .into_iter()
+                .map(|(_, m)| m),
+        );
+        if !first.is_empty() {
+            break;
+        }
+    }
+    let mut t = Conversation {
+        messages: chat,
+        ..Default::default()
+    };
+    if !first.is_empty() {
+        let more = converse(engine, client, choices, 400);
+        assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
+        first.extend(more.texts);
+        t.messages.extend(more.messages);
+    }
+    t.texts = first;
+    t
+}
+
+/// What the chat is told over `ticks` (an op that opens no box).
+fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
+    let mut t = Conversation::default();
+    for _ in 0..ticks {
+        engine.cycle();
+        let packets = client.packets();
+        t.texts
+            .extend(settexts(&packets).into_iter().map(|(_, text)| text));
+        t.messages.extend(
+            HarnessClient::game_messages(&packets)
+                .into_iter()
+                .map(|(_, m)| m),
+        );
+    }
+    t
+}
+
+/// Level 99 in every skill (its xp, in tenths) and full life: no level-up box follows a reward,
+/// and a fall is survived.
+fn seasoned(engine: &mut Engine, client: &HarnessClient) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    for skill in 0..player.stats.levels.len() {
+        player.stats.levels[skill] = 99;
+        player.stats.base_levels[skill] = 99;
+        player.stats.xp[skill] = 130_344_310;
+    }
+    let bit0 = player.vars.get(LIFE).as_int() & 1;
+    player.vars.set(LIFE, VarValue::Int((990 << 1) | bit0));
+}
+
+
+/// Whole value of `fris_r1`: the quest's bits are 0-9 and the rest are 0.
+fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
+    var(engine, client, "fris_r1") & 0x3ff
+}
+
+fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
+    let _ = engine.script_errors.take();
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning(name).expect("login");
+    settle(engine, &mut client, 10);
+    set_var(engine, &client, "fris_r1", stage);
+    // Trials of the Fremennik done (`^viking_complete`).
+    set_var(engine, &client, "viking", 10);
+    seasoned(engine, &client);
+    client
+}
+
+fn give_n(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, n: u32) {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, n as _);
+}
+
+/// Stands beside `(x, z)` on level 0.
+fn beside(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
+    let at = [(0i16, -1i16), (0, 1), (-1, 0), (1, 0)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(ax, az)| walkable(ax, 0, az))
+        .expect("a tile beside");
+    engine.harness_telejump(client.pid, at.0, 0, at.1);
+    settle(engine, client, 3);
+}
+
+/// `op` on the first spawned `npc`, from beside it, and what it shows.
+fn op_npc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    op: u8,
+    npc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let (nid, x, z, _) = npcs(engine, npc)
+        .into_iter()
+        .next()
+        .unwrap_or_else(|| panic!("{npc} is spawned"));
+    beside(engine, client, (x, z));
+    client.op_npc(op, nid);
+    shown(engine, client, choices)
+}
+
+/// With Trials done, Mord tells of the King and the quest starts.
+#[test]
+fn mord_starts_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_start", 0);
+        let t = talk_near(
+            engine,
+            &mut client,
+            "fris_r_ferryman_rellekka",
+            &["I'm too busy to help your King."],
+        );
+        says(
+            &t,
+            &[
+                "The King of Jatizso has requested that I take you to him, as he has an important task for you.",
+                "I guess I won't be getting paid for finding you then.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), STARTED);
+        no_errors(engine);
+    });
+}
+
+/// Without Trials done, Mord says nothing and the quest stays unstarted.
+#[test]
+fn mord_waits_for_the_trials() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_notrials", 0);
+        set_var(engine, &client, "viking", 5);
+        let (nid, x, z, _) = npcs(engine, "fris_r_ferryman_rellekka")[0];
+        beside(engine, &mut client, (x, z));
+        client.op_npc(1, nid);
+        let t = watch(engine, &mut client, 10);
+        assert!(t.texts.is_empty(), "no talk: {:?}", t.texts);
+        assert_eq!(stage(engine, &client), 0);
+        no_errors(engine);
+    });
+}
+
+/// Mord's menu ferries to Jatizso, and his Travel option goes both ways.
+#[test]
+fn mord_ferries() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_ferry", STARTED);
+        let t = talk_near(
+            engine,
+            &mut client,
+            "fris_r_ferryman_rellekka",
+            &["Can you ferry me to Jatizso?"],
+        );
+        says(&t, &["Of course."]);
+        assert_eq!(coord(engine, &client), JATIZSO_DOCK);
+
+        op_npc(engine, &mut client, 3, "fris_r_ferryman_izso", &[]);
+        settle(engine, &mut client, 3);
+        assert_eq!(coord(engine, &client), RELLEKKA_DOCK);
+
+        op_npc(engine, &mut client, 3, "fris_r_ferryman_rellekka", &[]);
+        settle(engine, &mut client, 3);
+        assert_eq!(coord(engine, &client), JATIZSO_DOCK);
+        no_errors(engine);
+    });
+}
+
+/// Maria ferries to Neitiznot and back, and tells of the Burgher.
+#[test]
+fn maria_ferries() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_maria", 0);
+        let t = op_npc(
+            engine,
+            &mut client,
+            1,
+            "fris_r_ferry_rellikka",
+            &["Tell me about Burgher Mawnis Burowgar.", "I just stopped to say 'hello'."],
+        );
+        says(&t, &["Thanks, and good luck with the Burgher's tasks."]);
+
+        op_npc(engine, &mut client, 3, "fris_r_ferry_rellikka", &[]);
+        settle(engine, &mut client, 3);
+        assert_eq!(coord(engine, &client), NEITIZNOT_DOCK);
+
+        op_npc(engine, &mut client, 3, "fris_r_ferry_iznot", &[]);
+        settle(engine, &mut client, 3);
+        assert_eq!(coord(engine, &client), RELLEKKA_DOCK);
+        no_errors(engine);
+    });
+}
+
+/// The King asks for tuna, and takes the player's fish for Hrafn when it comes.
+#[test]
+fn king_asks_for_tuna_and_hrafn_is_fed() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_king", STARTED);
+        let t = op_npc(engine, &mut client, 1, "fris_r_king", &[]);
+        says(&t, &["Hrafn will only eat raw tuna."]);
+        assert_eq!(stage(engine, &client), CAT_WANTS_TUNA);
+
+        let t = op_npc(engine, &mut client, 1, "fris_r_king", &[]);
+        says(&t, &["Do you have a piece of raw tuna for Hrafn?"]);
+        assert_eq!(stage(engine, &client), CAT_WANTS_TUNA);
+
+        give_n(engine, &client, 0, "raw_tuna", 1);
+        let t = op_npc(engine, &mut client, 1, "fris_r_king", &[]);
+        says(
+            &t,
+            &["One is satisfied with the freshness of the tuna. The humans have acted satisfactorily in this matter."],
+        );
+        tells(&t, "You feed Hrafn the tuna.");
+        assert_eq!(held(engine, &client, "raw_tuna"), 0);
+        assert_eq!(stage(engine, &client), ORE_ASKED);
+        no_errors(engine);
+    });
+}
+
+/// The ore is taken for 5000 coins, from the bank-less inventory as plain ore or as notes.
+#[test]
+fn ore_is_paid_for() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_ore", ORE_ASKED);
+        let t = op_npc(engine, &mut client, 1, "fris_r_king", &[]);
+        says(&t, &["Not yet."]);
+        assert_eq!(stage(engine, &client), ORE_ASKED);
+
+        give_n(engine, &client, 0, "mithril_ore", 6);
+        let t = op_npc(engine, &mut client, 1, "fris_r_king", &[]);
+        says(&t, &["Thank you "]);
+        tells(&t, "Thorkel Silkbeard hands you 5000 coins.");
+        assert_eq!(held(engine, &client, "mithril_ore"), 0);
+        assert_eq!(held(engine, &client, "coins"), 5000);
+        assert_eq!(stage(engine, &client), ORE_PAID);
+        no_errors(engine);
+
+        let mut client = login(engine, "fris_ore_noted", ORE_ASKED);
+        give_n(engine, &client, 0, "cert_mithril_ore", 6);
+        op_npc(engine, &mut client, 1, "fris_r_king", &[]);
+        assert_eq!(held(engine, &client, "cert_mithril_ore"), 0);
+        assert_eq!(held(engine, &client, "coins"), 5000);
+        assert_eq!(stage(engine, &client), ORE_PAID);
+        no_errors(engine);
+    });
+}
+
+/// The chest opens and gives the jester's four pieces once the king has sent the player to it.
+#[test]
+fn chest_gives_the_jester_costume() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_chest", ORE_ASKED);
+        beside(engine, &mut client, CHEST);
+        let t = op_loc(engine, &mut client, 1, "fris_chest_closed", CHEST, &[]);
+        tells(&t, "You open the chest.");
+        let t = op_loc(engine, &mut client, 1, "fris_chest_open", CHEST, &[]);
+        assert!(t.texts.is_empty(), "the chest is shut to the unsent: {:?}", t.texts);
+        assert_eq!(held(engine, &client, "frisd_jester_hat"), 0);
+
+        set_var(engine, &client, "fris_r1", ORE_PAID);
+        for (choice, obj, line) in [
+            ("Take the jester's hat.", "frisd_jester_hat", "You take the jester's hat. It's pointy."),
+            ("Take the jester's top.", "frisd_jester_top", "You take the jester's top. It's top."),
+            ("Take the jester's tights.", "frisd_jester_legs", "You take the jester's tights. They're tight."),
+            ("Take the jester's boots.", "frisd_jester_boots", "You take the jester's boots. They're, err, booty!"),
+        ] {
+            let t = op_loc(engine, &mut client, 1, "fris_chest_open", CHEST, &[choice]);
+            tells(&t, line);
+            assert_eq!(held(engine, &client, obj), 1, "{obj}");
+        }
+        no_errors(engine);
+    });
+}
