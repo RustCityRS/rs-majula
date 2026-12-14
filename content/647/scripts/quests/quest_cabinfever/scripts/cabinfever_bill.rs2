@@ -98,12 +98,12 @@ if (~fever_requirements_met = false) {
 
 // requirements (runescape.wiki Cabin Fever, rev 524234): Pirate's Treasure, A Rum Deal, 42 Agility,
 // 45 Crafting, 50 Smithing and 40 Ranged, all from base levels. A Rum Deal's stage varp is the cache's
-// varplayer_600 (quest config, masterquestvarp=varplayer_600,1,19).
+// rum_deal_quest, varp 600 (quest config, masterquestvarp=varplayer_600,1,19).
 [proc,fever_requirements_met]()(boolean)
 if (%hunt < ^hunt_complete) {
     return(false);
 }
-if (%varplayer_600 < 19) {
+if (%rum_deal_quest < 19) {
     return(false);
 }
 if (stat_base(agility) < 42 | stat_base(crafting) < 45 | stat_base(smithing) < 50 | stat_base(ranged) < 40) {

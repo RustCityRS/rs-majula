@@ -8,6 +8,7 @@
 
 [opnpc1,bob]
 if (~taskmaster_topic(2) = true) {
+    return;
 }
 // The Lost Tribe: questioning the citizens.
 if (~lost_tribe_citizen(3) = true) {
