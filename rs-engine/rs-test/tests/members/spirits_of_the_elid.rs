@@ -223,7 +223,7 @@ fn the_genie_makes_his_offer() {
             "elid_genie",
             &[
                 "I'm after a statue that was thrown down here.",
-                "Maybe I can make a deal for the statuette?",
+                "Maybe I can make a deal for it?",
                 "Ok I agree to the deal.",
             ],
         );
@@ -261,7 +261,7 @@ fn the_statuette_on_its_plinth_completes_the_quest() {
         give(engine, &client, 0, "elid_statuette", 1);
         let qp = varp(engine, &client, "qp");
         let statuette = id(engine, "obj", "elid_statuette");
-        let plinth = id(engine, "loc", "elid_statuette_base");
+        let plinth = id(engine, "loc", "elid_statuette_multiloc");
         client.op_loc_t(PLINTH.0, PLINTH.1, plinth, BACKPACK, 0, statuette);
         for _ in 0..30 {
             engine.cycle();
