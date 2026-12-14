@@ -315,8 +315,12 @@ fn erin_will_not_talk_to_a_thief() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "mh_erin_thief", true, STARTED);
-        // marketthief_silver: bit 4 of the marketthief varp.
-        set_raw(engine, &client, "marketthief", 1 << 4);
+        // marketthief_silver: bit 4 of the marketthief varp (cache 786's varp 174).
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(174, VarValue::Int(1 << 4));
         let t = talk_erin(engine, &mut client, &["Are you Erin?"]);
         assert!(!t.said("That I am."), "{:?}", t.texts);
         assert_eq!(trader(engine, &client), 0);
