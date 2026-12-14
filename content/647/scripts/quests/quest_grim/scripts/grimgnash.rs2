@@ -57,8 +57,11 @@ if (%grim_griffin_asleep = 1) {
 if (%grim_storyline = 0) {
     ~chatplayer("<p,neutral>Uh...hello?");
     ~grim_gnash("<p,neutral>Human? Human come to Grimgnash? Grimgnash pleased! Grimgnash hungry!");
+    mes("DBG a");
     ~chatplayer("<p,neutral>No, wait! I didn't come to be eaten!");
+    mes("DBG b");
     ~grim_gnash("<p,neutral>What human come for then? Grimgnash tired and hungry. Be quick, human. Answer Grimgnash before Grimgnash eats your legs!");
+    mes("DBG c");
     ~chatplayer("<p,neutral>Uh...uh...");
     @grim_grimgnash_first;
 }
