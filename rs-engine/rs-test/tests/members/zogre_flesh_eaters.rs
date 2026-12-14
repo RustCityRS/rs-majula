@@ -119,7 +119,7 @@ fn talk(
     engine.harness_telejump(client.pid, sx, 0, sz);
     settle(engine, client, 3);
     talk_to(client, nid);
-    let talk = converse(engine, client, choices, 300);
+    let talk = converse(engine, client, choices, 60);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
 }
@@ -172,7 +172,7 @@ fn grish_offers_the_quest_and_gives_food_and_potions_on_yes() {
         );
         assert_eq!(stage(engine, &client), 0, "not started before Yes");
         client.if_button(1, START_YES, 0xFFFF, TypeId::NULL);
-        let t = converse(engine, &mut client, &[], 120);
+        let t = converse(engine, &mut client, &[], 60);
         assert!(t.said("Yes, I.m really sure!"), "DBG {:?} {:?} {:?} {}", t.texts, t.messages, t.unanswered, stage(engine, &client));
         says(&t, &["Yes, I'm really sure!"]);
         assert_eq!(stage(engine, &client), 1, "started");
