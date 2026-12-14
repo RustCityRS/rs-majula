@@ -76,7 +76,7 @@ if_setevents(bank_deposit_box:icons, 0, 27, ~inv_ops(^if_op1, ^if_op2, ^if_op3, 
 inv_stoptransmit(bank_deposit_box:icons);
 // Rocking Out: the arrested player's locker closes with everything stored.
 if (%rocko_quest = ^rocko_under_arrest) {
-    queue(rocko_stored, 0);
+    queue(rocko_stored, 0, 0);
 }
 
 // The bank's own deposit (bank_deposit.rs2): its amounts, its X (asked, and
