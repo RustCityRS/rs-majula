@@ -72,10 +72,6 @@ switch_int (%book_page) {
 
 // The machinery in the Elemental Workshop: the third pipe hides the key once the scroll is read.
 [oploc1,elemental_workshop_2_boiler_for_key]
-if (%elemental_quest_2_main = 0 | %elemental_quest_2_hide_key = 0) {
-    mes("The machinery cannot be selected.");
-    return;
-}
 if (inv_freespace(inv) = 0) {
     mes("You find a key hidden in the third pipe but leave it there as you have no space in your inventory.");
     return;
@@ -83,6 +79,10 @@ if (inv_freespace(inv) = 0) {
 %elemental_quest_2_hide_key = 0;
 inv_add(inv, elemental_workshop_2_key, 1);
 mes("You find a key hidden in the third pipe.");
+
+// Used with anything, the machinery "cannot be selected" (the transcript; its trigger is not known).
+[oplocu,elemental_boiler]
+mes("The machinery cannot be selected.");
 
 // The hatch beside the machinery: locked until the key is used on it.
 [oploc1,elem2_stairs_door_close]
@@ -96,6 +96,11 @@ if (last_useitem = elemental_workshop_2_key & %elemental_quest_2_main ! 0) {
     return;
 }
 mes("Nothing interesting happens.");
+
+// The opened hatch leads down into the Elemental Workshop II. Arrival tile: no source gives it
+// (For-Tyler list); this is level 0 of region l30_80 beside elem2_stairs2.
+[oploc1,elem2_stairs_door_open]
+p_teleport(0_30_80_28_41);
 
 // Journal.
 [label,questlist_quest_94]

@@ -288,7 +288,7 @@ fn the_bookcase_checks_the_requirements() {
         assert!(
             said(
                 &t,
-                "You do not meet the requirements to start : 'Elemental Workshop II'."
+                "<col=ff0000>You do not meet the requirements to start : 'Elemental Workshop II'.</col>"
             ),
             "{:?} {:?}",
             t.texts,
@@ -311,7 +311,7 @@ fn the_book_the_scroll_and_the_key() {
 
         // Before the scroll the machinery gives nothing.
         stand_by(engine, &mut client, BOILER, 0);
-        let t = search(engine, &mut client, "elemental_boiler", BOILER, 4);
+        let t = search(engine, &mut client, "elemental_workshop_2_boiler_multi", BOILER, 4);
         assert_eq!(held(engine, &client, "elemental_workshop_2_key"), 0, "{:?}", t.messages);
 
         let t = read(engine, &mut client, "elemental_workshop_helm_book");
@@ -328,7 +328,7 @@ fn the_book_the_scroll_and_the_key() {
         let t = search(
             engine,
             &mut client,
-            "elemental_workshop_2_boiler_for_key",
+            "elemental_workshop_2_boiler_multi",
             BOILER,
             4,
         );
@@ -351,7 +351,7 @@ fn the_key_opens_the_hatch() {
         qualified(engine, &client);
         set_var(engine, &client, "elemental_quest_2_bits", 1);
         stand_by(engine, &mut client, HATCH, 0);
-        let t = search(engine, &mut client, "elem2_stairs_door_close", HATCH, 4);
+        let t = search(engine, &mut client, "elem2_stairs_door", HATCH, 4);
         assert!(
             said(&t, "You're unable to open the locked hatch."),
             "{:?} {:?}",
@@ -365,7 +365,7 @@ fn the_key_opens_the_hatch() {
             engine,
             &mut client,
             "elemental_workshop_2_key",
-            "elem2_stairs_door_close",
+            "elem2_stairs_door",
             HATCH,
             4,
         );
