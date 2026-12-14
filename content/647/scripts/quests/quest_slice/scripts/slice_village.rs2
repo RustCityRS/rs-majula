@@ -74,7 +74,9 @@ mes("The goblins scatter into buildings.");
 
 // A second sphere lets a player who fled try again; the generals repeat nothing.
 // No source found: the generals' talk outside the scenes.
-[opnpc1,general_wartface_green]
+// Reached from the base [opnpc1,general_wartface_green] (area_falador/scripts/goblin_village/general_wartface.rs2)
+// while the quest is under way; otherwise Goblin Diplomacy's talk stays.
+[label,slice_wartface_talk]
 if (%slice_quest = ^slice_snipers) {
     ~slice_kidnap_scene;
     return;
