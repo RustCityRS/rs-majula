@@ -79,10 +79,10 @@ if (inv_freespace(inv) < 1) {
     return;
 }
 inv_add(inv, contact_kaleef_scroll, 1);
-~mesbox("You search the corpse and find a piece of parchment covered in blood.");
 if (%contact < ^contact_found_scroll) {
     %contact = ^contact_found_scroll;
 }
+~mesbox("You search the corpse and find a piece of parchment covered in blood.");
 
 // Traps. No source found: the success rolls, the damage (the wiki gives 140-180 life points for floor and
 // wall traps, scaled by 10 here), to be checked in the client.

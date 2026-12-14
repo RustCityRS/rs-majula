@@ -187,7 +187,7 @@ fn osman_agrees_to_the_wedge() {
             engine,
             &mut client,
             "npc_5282",
-            &["I want to talk about Sophanem", "drive a wedge"],
+            &["I want to talk to you about Sophanem", "drive a wedge"],
         );
         assert!(t.said("Leverage"), "{:?}", t.texts);
         assert_eq!(get(engine, &client, "contact"), 70);
