@@ -270,7 +270,8 @@ fn op_held1(engine: &Engine, client: &mut HarnessClient, name: &str, slot: u16) 
     client.if_button(1, BACKPACK, slot, obj_id(engine, name));
 }
 
-fn talk_erin(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+/// Walks beside Erin and talks to her; returns her nid.
+fn talk_erin_start(engine: &mut Engine, client: &mut HarnessClient) -> u16 {
     let want = id(engine, "npc", "silver_merchant");
     let (nid, x, z) = engine
         .npc_list
@@ -286,7 +287,13 @@ fn talk_erin(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) 
         .expect("Erin is spawned");
     engine.harness_telejump(client.pid, x, 0, z - 1);
     settle(engine, client, 2);
+    client.packets();
     talk_to(client, nid);
+    nid
+}
+
+fn talk_erin(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    talk_erin_start(engine, client);
     converse(engine, client, choices, 400)
 }
 
@@ -321,8 +328,17 @@ fn erin_will_not_talk_to_a_thief() {
             .unwrap()
             .vars
             .set(174, VarValue::Int(1 << 4));
-        let t = talk_erin(engine, &mut client, &["Are you Erin?"]);
-        assert!(!t.said("That I am."), "{:?}", t.texts);
+        // Erin only calls out overhead: no dialogue opens, so there is nothing to converse with.
+        let t = talk_erin_start(engine, &mut client);
+        let _ = t;
+        for _ in 0..6 {
+            engine.cycle();
+        }
+        let texts: Vec<String> = settexts(&client.packets()).into_iter().map(|(_, x)| x).collect();
+        assert!(
+            !texts.iter().any(|x| x.contains("Silver! Silver!") || x.contains("That I am")),
+            "{texts:?}"
+        );
         assert_eq!(trader(engine, &client), 0);
         assert_eq!(held(engine, &client, "makinghistory_key"), 0);
         no_errors(engine);
