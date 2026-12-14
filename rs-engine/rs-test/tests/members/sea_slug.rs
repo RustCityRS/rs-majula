@@ -278,6 +278,15 @@ fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
     (c.x(), c.z())
 }
 
+/// Whether a loc of that name stands on the tile, on that level.
+fn loc_at(engine: &Engine, name: &str, (x, z): (u16, u16), level: u8) -> bool {
+    let loc = id(engine, "loc", name);
+    engine
+        .zones
+        .zone(x, level, z)
+        .is_some_and(|zone| zone.get_loc(x, z, loc).is_some())
+}
+
 /// `OPLOC1` (`p2_alt1(z) p2_alt1(loc) p1(ctrl) p2_alt2(x)`) or `OPLOC2` (`p2_alt1(loc)
 /// p1_alt2(ctrl) p2_alt2(z) p2_alt3(x)`) on a loc, taking `choices`.
 fn op_loc(
@@ -476,6 +485,10 @@ fn the_ladder_smacks_without_a_torch_and_passes_with_one() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "ss_ladder", SPOKEN_KENT);
+        assert!(
+            loc_at(engine, "seaslug_ladder", LADDER, 1),
+            "the ladder stands"
+        );
         tele(engine, &mut client, (LADDER.0, LADDER.1 + 1), 1);
         let was = life::get(engine, client.pid);
         let t = op_loc(engine, &mut client, 1, "seaslug_ladder", LADDER, &[]);
@@ -500,6 +513,10 @@ fn the_panel_and_the_crane_save_kennith() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "ss_panel", KENNITH_NEEDS_ESCAPE);
+        assert!(
+            loc_at(engine, "seaslug_wall_closed", PANEL, 2),
+            "the panel stands"
+        );
         tele(engine, &mut client, (PANEL.0 + 1, PANEL.1), 2);
         let t = op_loc(engine, &mut client, 1, "seaslug_wall_closed", PANEL, &[]);
         settle(engine, &mut client, 8);
