@@ -1,0 +1,176 @@
+//! The 2011 Easter event's Holly: the Queen of Sunrise starts it (`easter11_miniquest` = 1) and
+//! the Easter Bunny hands out the tools. Lines are the wiki transcript's (Transcript:Holly,
+//! 2011 Easter event); the NPCs are spawned beside the player since no spawn tiles are sourced.
+
+// 647 only: the Easter 2011 content lives in content/647 alone.
+#![cfg(all(since_647, before_742))]
+
+use std::sync::Mutex;
+
+use rs_engine::Engine;
+use rs_engine::harness::HarnessClient;
+use rs_entity::player::StaffModLevel;
+use rs_pack::cache::VarValue;
+use rs_test::runner;
+use rs_test::talk::{converse, talk_to};
+use rs_ver::TypeId;
+
+static TURN: Mutex<()> = Mutex::new(());
+
+/// Lumbridge, east of the castle.
+const HOME: (u16, u16) = (3222, 3218);
+
+fn visitor(engine: &mut Engine, npc: &str, stage: i32) -> (HarnessClient, u16) {
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning("holly_hunter").expect("login");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .staff_mod_level = StaffModLevel::Maintainer;
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    engine.harness_telejump(client.pid, HOME.0, 0, HOME.1);
+    for _ in 0..12 {
+        engine.cycle();
+    }
+    set_stage(engine, &client, stage);
+    client.client_cheat(&format!("npcadd {npc}"));
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    client.packets();
+    let ty = engine.cache.npcs.get_by_debugname(npc).expect("npc").id;
+    let nid = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == ty)
+        .map(|n| n.npc.uid.nid())
+        .unwrap_or_else(|| panic!("{npc} spawned"));
+    (client, nid)
+}
+
+/// `easter11_miniquest`: bits 18-23 of varp `easter11_base`.
+fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
+    let v = engine.cache.varps.get_by_debugname("easter11_base").unwrap().id;
+    let base = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int();
+    (base >> 18) & 0x3f
+}
+
+fn set_stage(engine: &mut Engine, client: &HarnessClient, stage: i32) {
+    let v = engine.cache.varps.get_by_debugname("easter11_base").unwrap().id;
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    let base = player.vars.get(v.g2()).as_int();
+    let base = (base & !(0x3f << 18)) | (stage << 18);
+    player.vars.set(v.g2(), VarValue::Int(base));
+}
+
+fn carried(engine: &Engine, client: &HarnessClient, obj: &str) -> u32 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let id: TypeId = engine.cache.objs.get_by_debugname(obj).unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .iter()
+        .flatten()
+        .filter(|o| o.id == id)
+        .map(|o| o.count)
+        .sum()
+}
+
+#[test]
+fn the_queen_of_sunrise_starts_holly() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "easter11_queen_of_sunrise", 0);
+        talk_to(&mut client, nid);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["Do you have a task for me?", "I'll help you.", "Yes"],
+            80,
+        );
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        for line in [
+            "Oh! I haven't met you before!",
+            "Ooh! Yes!",
+            "I want you to kill an evil holly tree and bring me the Year!",
+            "I knew you would!",
+            "Don't kill the evil hawthorn trees, they're mine.",
+            "You can get a hatchet and tinderbox from the Easter Bunny.",
+        ] {
+            assert!(talk.said(line), "missing {line:?}; said {:?}", talk.texts);
+        }
+        assert_eq!(stage(engine, &client), 1, "Holly started");
+    });
+}
+
+#[test]
+fn declining_does_not_start_holly() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "easter11_queen_of_sunrise", 0);
+        talk_to(&mut client, nid);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["Do you have a task for me?", "I'll help you.", "No"],
+            80,
+        );
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        assert_eq!(stage(engine, &client), 0, "Holly not started");
+    });
+}
+
+#[test]
+fn the_easter_bunny_gives_a_hatchet_and_tinderbox_once() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "easter11_easter_bunny", 1);
+        talk_to(&mut client, nid);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["Can you give me a hatchet and tinderbox?"],
+            80,
+        );
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        assert!(talk.said("You're gonna cut down evil holly trees?"), "{:?}", talk.texts);
+        assert_eq!(carried(engine, &client, "bronze_axe"), 1);
+        assert_eq!(carried(engine, &client, "tinderbox"), 1);
+
+        talk_to(&mut client, nid);
+        let again = converse(
+            engine,
+            &mut client,
+            &["Can you give me a hatchet and tinderbox?"],
+            80,
+        );
+        assert!(again.said("You've already got a hatchet."), "{:?}", again.texts);
+        assert_eq!(carried(engine, &client, "bronze_axe"), 1);
+        assert_eq!(carried(engine, &client, "tinderbox"), 1);
+    });
+}
+
+#[test]
+fn the_leprechaun_explains_evil_trees() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "easter11_eviltree_leprechaun", 1);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["What are these evil trees?", "Legs?"], 80);
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        assert!(talk.said("Anything else I can 'elp ya with?"), "{:?}", talk.texts);
+        assert!(talk.said("Just look at ya'self"), "{:?}", talk.texts);
+    });
+}
