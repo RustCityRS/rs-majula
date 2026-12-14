@@ -377,6 +377,7 @@ fn the_ghostspeaking_gardener_agrees_to_show_the_place() {
                 break;
             }
         }
+        assert!(engine.harness_player(client.pid).is_some(), "player gone: {:?}", t.messages);
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         assert!(t.said("ten minutes to spare"), "{:?}", t.texts);
         assert_eq!((var(engine, &client, "fenk_flags") >> 31) & 1, 1);
