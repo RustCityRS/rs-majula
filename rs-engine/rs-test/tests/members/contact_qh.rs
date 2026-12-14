@@ -100,9 +100,12 @@ fn talk(
             continue;
         }
         engine.harness_telejump(client.pid, at.0, level, at.1);
-        for _ in 0..6 {
+        for i in 0..6 {
             engine.cycle();
             client.packets();
+            if engine.harness_player(client.pid).is_none() {
+                eprintln!("DBG player gone at cycle {i} after tele to {at:?} level {level}; npc at {x},{z}");
+            }
         }
         talk_to(client, nid);
         let t = converse(engine, client, choices, 400);
