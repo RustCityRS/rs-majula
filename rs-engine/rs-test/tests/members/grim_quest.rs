@@ -9,6 +9,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_engine::counters::{self, COUNTERS};
 use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
@@ -342,15 +343,17 @@ fn talk_npc(
         .expect("a walkable tile beside the npc");
     engine.harness_telejump(client.pid, at.0, 0, at.1);
     settle(engine, client, 3);
+    let faults = counters::get(&COUNTERS.script_errors);
     talk_to(client, nid);
     let talk = converse(engine, client, choices, 300);
     let errors = engine.script_errors.take();
     assert!(errors.is_empty(), "script errors: {errors:?}; {:?}", talk.texts);
+    let faults = counters::get(&COUNTERS.script_errors) - faults;
     let player = engine.harness_player(client.pid).expect("the player is on");
     let open: Vec<u16> = (0..1000u16).filter(|i| player.is_interface_open(*i)).collect();
     assert!(
         talk.unanswered.is_some() || open.is_empty() || talk.texts.len() > 7,
-        "open interfaces {open:?} after {:?} {:?}",
+        "{faults} script errors; open interfaces {open:?} after {:?} {:?}",
         talk.texts,
         talk.messages
     );
