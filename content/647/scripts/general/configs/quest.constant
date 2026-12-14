@@ -143,3 +143,17 @@
 // Wolf Whistle (2008; not in 289): quest config 52, questpoints=1, masterquestvarpbit=wolf_quest,10,110.
 ^wolf_questpoints = 1
 ^wolf_complete = 110
+
+// Recipe for Disaster: Freeing Pirate Pete (2011; sub-quest of Recipe for Disaster), varpbit hundred_pirate_quest_var (cache 647: 10 and 110 are the masterquestvarpbit's start and end).
+// No source found: the values between 10 and 110; they only order the steps of the quest.
+^rfd_pete_questpoints = 1
+// 1,000 xp in each of Cooking, Crafting, Fishing and Smithing (the engine counts tenths of xp).
+^rfd_pete_reward_xp = 10000
+^rfd_pete_started = 10
+^rfd_pete_recipe = 15
+^rfd_pete_murphy = 20
+^rfd_pete_nung_asked = 30
+^rfd_pete_hides = 40
+^rfd_pete_wire = 50
+^rfd_pete_cook_ready = 60
+^rfd_pete_complete = 110

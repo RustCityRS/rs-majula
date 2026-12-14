@@ -1,0 +1,127 @@
+// Recipe for Disaster: Freeing Pirate Pete, Murphy of Port Khazard. Source: the modern wiki's transcript (Murphy Ahoy, All Geared Up, the spare-gear talks, Diving), not checked against 2011.
+// No source found: anything Murphy says before the cook has sent the player (the stage before ^rfd_pete_recipe); he is left silent then.
+// No source found: the screen fade the transcript shows on diving, the greeting-then-menu of a later dive, the "no familiar" and cape rules of the modern quest page.
+[opnpc1,murphy]
+if (%hundred_pirate_quest_var < ^rfd_pete_recipe) {
+    return;
+}
+if (%hundred_pirate_quest_var = ^rfd_pete_recipe) {
+    ~chatplayer("<p,neutral>Murphy, what can you tell me about giant crabs?");
+    ~chatnpc("<p,neutral>Giant Crabs? Why, I used to haul up a few of those whenever I set my nets around Rimmington.");
+    ~chatnpc("<p,neutral>Why the interest?");
+    ~chatplayer("<p,neutral>I need to get some Giant Crab Meat and Kelp. Can you tell me where I can get some?");
+    ~chatnpc("<p,neutral>Well, the only thing I can think to do is to go down there and look to see if there are any left.");
+    ~chatplayer("<p,neutral>Go down there? What do you mean?");
+    ~chatnpc("<p,neutral>As in under the water!");
+    ~chatnpc("<p,neutral>Tell me, can you get your hands on a fishbowl?");
+    ~chatplayer("<p,neutral>I'm sure I will be able to if I put my mind to it, why do you ask?");
+    ~chatnpc("<p,neutral>Well, I know how to ring up a handy set of breathing gear that can allow you to keep air inside the fishbowl.");
+    ~chatnpc("<p,neutral>You just put the barrel of air on your back, with the fishbowl over your head, and then dive over the side.");
+    ~chatnpc("<p,neutral>It should hold enough air to keep you alive for quite some time.");
+    ~chatplayer("<p,neutral>That sounds pretty dangerous...");
+    ~chatnpc("<p,neutral>Not at all. I'll even weigh anchor with the chain somewhere easy to reach so you can climb out easily enough if you run into trouble.");
+    ~chatplayer("<p,neutral>I'm still not happy about this...");
+    ~chatnpc("<p,neutral>Well, I can't think of any other way to check if you come up with a better plan then feel free to tell me.");
+    ~chatnpc("<p,neutral>In the meantime I'll wait, and if you want me to take you diving I'll be ready.");
+    ~chatnpc("<p,neutral>By the way, why are you so interested in crabs all of a sudden?");
+    ~chatplayer("<p,neutral>I can't tell you I'm afraid. The very fabric of space and time could collapse!");
+    ~chatnpc("<p,neutral>O...k...");
+    ~chatnpc("<p,neutral>Well, I guess some people will do anything for a bit of fresh seafood.");
+    %hundred_pirate_quest_var = ^rfd_pete_murphy;
+    return;
+}
+def_boolean $helmet = false;
+def_boolean $pack = false;
+if (inv_total(inv, hundred_pirate_diving_helmet) > 0 | inv_total(worn, hundred_pirate_diving_helmet) > 0) {
+    $helmet = true;
+}
+if (inv_total(inv, hundred_pirate_diving_backpack) > 0 | inv_total(worn, hundred_pirate_diving_backpack) > 0) {
+    $pack = true;
+}
+if (%hundred_pirate_first_dive = 0) {
+    ~chatnpc("<p,neutral>Ahoy there! Up for a bit of a swim?");
+    if (inv_total(inv, fishbowl_empty) = 0) {
+        ~chatplayer("<p,neutral>Not just yet.");
+        ~chatnpc("<p,neutral>Well, whenever you want me to get you some diving gear, just come and see me with a fishbowl.");
+        return;
+    }
+    ~chatplayer("<p,neutral>I certainly am.");
+    ~chatnpc("<p,neutral>Great! I'll sort that fishbowl out for you.");
+    inv_del(inv, fishbowl_empty, 1);
+    inv_add(inv, hundred_pirate_diving_backpack, 1);
+    inv_add(inv, hundred_pirate_diving_helmet, 1);
+    %hundred_pirate_first_dive = 1;
+    ~mesbox("Murphy attaches some tubes to the backpack and the fishbowl and puts a rubber hood inside.");
+    ~chatnpc("<p,neutral>There you go.");
+    ~chatplayer("<p,neutral>Are you sure this is safe?");
+    ~chatnpc("<p,neutral>Sure! It's as sound as my ship!");
+    ~chatnpc("<p,neutral>Want me to take you out now?");
+    @rfd_murphy_dive_menu;
+}
+if ($helmet = false & $pack = false) {
+    ~chatplayer("<p,neutral>Hello Murphy. Do you have a spare set of diving gear?");
+    ~chatnpc("<p,neutral>Here you are. I'm sure the previous owner won't be needing this now, anyway.");
+    inv_add(inv, hundred_pirate_diving_backpack, 1);
+    inv_add(inv, hundred_pirate_diving_helmet, 1);
+    ~chatplayer("<p,neutral>Thanks!");
+    ~chatplayer("<p,neutral>Wait... Why won't the previous owner be needing it?");
+    ~chatnpc("<p,neutral>He... Erm...");
+    ~chatnpc("<p,neutral>He's given up diving to follow his childhood dream of becoming a circus performer.");
+    ~chatplayer("<p,neutral>That's it?");
+    ~chatnpc("<p,neutral>Yep. He most definitely didn't die in a horrific diving incident whilst wearing that diving suit, anyway.");
+    ~chatplayer("<p,neutral>...");
+    return;
+}
+if ($helmet = false) {
+    ~chatplayer("<p,neutral>Murphy, can I get another diving helmet?");
+    ~chatnpc("<p,neutral>Sure, here you go. Try not to lose this one, I'm not a very good glassblower.");
+    inv_add(inv, hundred_pirate_diving_helmet, 1);
+    ~chatplayer("<p,neutral>What do you mean?");
+    ~chatnpc("<p,neutral>Well, the bowls I make tend to shatter under pressure into razor-sharp shards of lethal, face shredding shrapnel.");
+    ~chatnpc("<p,neutral>Don't let it bother you, I think I know what I'm doing wrong now.");
+    ~chatplayer("<p,neutral>O...k...");
+    return;
+}
+if ($pack = false) {
+    ~chatplayer("<p,neutral>Hello Murphy. Do you have a spare diving backpack?");
+    ~chatnpc("<p,neutral>Sure, I have plenty after the...little incident.");
+    ~chatplayer("<p,neutral>What 'little incident'?");
+    ~chatnpc("<p,neutral>Nothing to worry yourself about.");
+    ~chatnpc("<p,neutral>Here, have this one. Only dropped once!");
+    inv_add(inv, hundred_pirate_diving_backpack, 1);
+    ~chatplayer("<p,neutral>Is that blood?");
+    ~chatnpc("<p,neutral>No, no.");
+    ~chatnpc("<p,neutral>Well, yes.");
+    ~chatnpc("<p,neutral>But seriously, what are the chances of getting a jellyfish jammed in there again?");
+    return;
+}
+~chatnpc("<p,neutral>Ahoy there! Up for a bit of a swim?");
+@rfd_murphy_dive_menu;
+
+[label,rfd_murphy_dive_menu]
+def_int $option = ~p_choice2("Yes. Let's go diving.", 1, "Not just yet.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Not just yet.");
+    ~chatnpc("<p,neutral>Ok, well I'll be here if you change your mind.");
+    return;
+}
+~chatplayer("<p,neutral>Yes. Let's go diving.");
+if (inv_total(worn, hundred_pirate_diving_helmet) = 0 | inv_total(worn, hundred_pirate_diving_backpack) = 0) {
+    ~chatnpc("<p,neutral>Well I can't take you out until you are properly geared up.");
+    ~chatnpc("<p,neutral>We lost three diving parties that way!");
+    ~chatplayer("<p,neutral>Ok, well I'll just put my diving helmet and diving backpack on.");
+    return;
+}
+if (weight() > 27000) {
+    ~chatnpc("<p,neutral>Well that's the sort of spirit I like to see. However you are far too heavy to go diving right now.");
+    ~chatplayer("<p,neutral>What do you mean?");
+    ~chatnpc("<p,neutral>Well, I can't take you diving if you are carrying more than 27kg worth of equipment. We arrived at that number through trial and error, and the errors were not pretty let me assure you.");
+    ~chatplayer("<p,neutral>So what can I do?");
+    ~chatnpc("<p,neutral>Well, if you pop over to a bank and leave all your heavy equipment behind then I'll take you out.");
+    ~chatnpc("<p,neutral>See you then!");
+    return;
+}
+~chatnpc("<p,neutral>Ok, let's be off then.");
+~chatplayer("<p,neutral>Ok, see you soon Murphy!");
+~chatnpc("<p,neutral>Good luck, I'll weigh anchor. Climb up the chain to get aboard.");
+@rfd_dive;

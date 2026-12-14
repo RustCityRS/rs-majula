@@ -1,0 +1,92 @@
+// Recipe for Disaster: Freeing Pirate Pete, the Mogres under the sea. Source: the modern wiki's transcript (The Mogre Guards, Mogre Madness, Dangerous for a Fishy, Good Little Fishy), not checked against 2011.
+// No source found: what Nung says before the quest has reached him, and once the quest is done; he says the last talk then.
+[opnpc1,100_pirate_mogre_guard]
+~chatnpc("<p,neutral>Silly fishy! You lookin' like likkle Mogre wid your likkle arms an' wid your likkle legs!");
+~chatnpc("<p,neutral>Swim along silly round head fishy!");
+~chatnpc("<p,neutral>Dont let dem big skippies eat you!");
+
+[opnpc1,100_pirate_mogre_nung]
+if (%hundred_pirate_quest_var < ^rfd_pete_murphy) {
+    return;
+}
+if (%hundred_pirate_quest_var = ^rfd_pete_murphy) {
+    ~chatnpc("<p,neutral>Hey, silly fishy wit da round head!");
+    ~chatplayer("<p,neutral>Me?");
+    ~chatnpc("<p,neutral>Ya! What kinda fishy you's tinkin you are?");
+    ~chatplayer("<p,neutral>I'm not any kind of fishy, err, fish.");
+    ~chatnpc("<p,neutral>Well what you doin' here if you's no a fishy?");
+    ~chatplayer("<p,neutral>Well I'm trying to get some Giant Crab meat.");
+    ~chatnpc("<p,neutral>Dis fishy is a funny fishy!");
+    ~chatnpc("<p,neutral>Whats this fishy wanting?");
+    ~chatplayer("<p,neutral>You see those big crabs? I want one of those.");
+    ~chatnpc("<p,neutral>You's here to stealin' my big crunchy claws?");
+    ~chatnpc("<p,neutral>Nung should smash your stooped round head!");
+    ~chatnpc("<p,neutral>Always the big nettings was taking my big crunchy claws, I put them in the cages, and now you's come to get them.");
+    ~chatnpc("<p,neutral>Swim away little fishy or I eat you till you's dead!");
+    ~chatplayer("<p,neutral>Wait, could I buy some of the crab meat?");
+    ~chatnpc("<p,neutral>Silly round head fishy want to swaps big crunchy claws?");
+    ~chatnpc("<p,neutral>Naaah... you no real deal. I bet you no do Nung big favour.");
+    ~chatplayer("<p,neutral>Seriously, I need to get that meat. I'll do your big favour if you want.");
+    ~chatnpc("<p,neutral>Hah! Silly round head fishy! If you get Nung 5 big skippy skins, den maybe Nung thinking you ok.");
+    ~chatplayer("<p,neutral>Big skippy skins?");
+    ~chatnpc("<p,neutral>Ya, da big skippies live over dere.");
+    ~chatnpc("<p,neutral>You need lotsa big stones to get down dere. Den you kill da big skippies and bring da skins to Nung.");
+    ~chatnpc("<p,neutral>You do dis, den maybe Nung let you swaps da big crunchy claws.");
+    %hundred_pirate_quest_var = ^rfd_pete_nung_asked;
+    return;
+}
+if (%hundred_pirate_quest_var = ^rfd_pete_nung_asked) {
+    if (inv_total(inv, hundred_pirate_mudskipper_hide) < 5) {
+        ~chatnpc("<p,neutral>Hey fishy! You gots da skippy skins?");
+        ~chatplayer("<p,neutral>Not yet.");
+        ~chatnpc("<p,neutral>Den no crunchy claws for you!");
+        return;
+    }
+    ~chatplayer("<p,neutral>Nung, I have your giant Mudskipper Skins.");
+    ~chatnpc("<p,neutral>What you say? Has da silly round headed fishy got da big skippy skins?");
+    ~chatplayer("<p,neutral>Sigh...");
+    ~chatplayer("<p,neutral>Yes, I have the big skippy skins.");
+    ~chatnpc("<p,neutral>Silly round head fishy done good! Gimme!");
+    inv_del(inv, hundred_pirate_mudskipper_hide, inv_total(inv, hundred_pirate_mudskipper_hide));
+    mes("You hand over all the mudskipper hides.");
+    ~chatnpc("<p,neutral>Ya, da round head fishy does a good big favour for Nung.");
+    ~chatnpc("<p,neutral>I am thinkin you's ok enough to swaps the giant crunchy claws now.");
+    ~chatplayer("<p,neutral>Great! How much do you want for them?");
+    ~chatnpc("<p,neutral>You's gotta get me somefing to make dese hides to a cloak and flippers and hat, den I lets you have all the big crunchy claws you can get.");
+    ~chatnpc("<p,neutral>But it not be easy.");
+    ~chatplayer("<p,neutral>Well I'll do it. What do I need? An item of ancient power? Something from the deepest, darkest dungeon in the world?");
+    ~chatplayer("<p,neutral>What sort of monsters will I need to fight? I'd best grab myself some potions too.");
+    ~chatplayer("<p,neutral>Will there be traps? Should I bring cakes?");
+    ~chatnpc("<p,neutral>Ya, it real dangerous for a fishy.");
+    ~chatnpc("<p,neutral>You's gotta go up to da topsides, and your gotta get a needly-thing and some wirey stuff.");
+    ~chatplayer("<p,neutral>A needle.");
+    ~chatnpc("<p,neutral>Ya.");
+    ~chatplayer("<p,neutral>And bronze wire.");
+    ~chatnpc("<p,neutral>Ya. Tree wirey stuffs.");
+    ~chatplayer("<p,neutral>So, all I have to do is bring you three rolls of bronze wire and a needle, and I can have all the Giant Crabs I can kill?");
+    ~chatnpc("<p,neutral>Ya, but be a sneaky round head fishy. Da topsides has not water for a little fishy like you to breathing.");
+    ~chatnpc("<p,neutral>It REAL dangerous.");
+    ~chatplayer("<p,neutral>Yeah, sounds it.");
+    %hundred_pirate_quest_var = ^rfd_pete_hides;
+    return;
+}
+if (%hundred_pirate_quest_var = ^rfd_pete_hides) {
+    if (inv_total(inv, needle) < 1 | inv_total(inv, bronzecraftwire) < 3) {
+        ~chatnpc("<p,neutral>Has da fish brung Nung the wiry stuff and the needly thing?");
+        ~chatplayer("<p,neutral>Not yet.");
+        ~chatnpc("<p,neutral>Nung not supprised, the upsies is real scaredy for da little fishies like you.");
+        return;
+    }
+    ~chatplayer("<p,neutral>Nung, I have the needle and wire.");
+    ~chatnpc("<p,neutral>Nung thinks this is a useful fishy he finds. Gimme!");
+    inv_del(inv, needle, 1);
+    inv_del(inv, bronzecraftwire, 3);
+    ~chatnpc("<p,neutral>Nung have all da wiry stuff and needly things he needs to make da biggestest skippy skin hat ever!");
+    ~chatnpc("<p,neutral>You's a good little fishy, you eat as many big crunchy claws as you want.");
+    ~chatnpc("<p,neutral>Maybe you get big and strong like Nung!");
+    ~chatplayer("<p,neutral>Thanks!");
+    %hundred_pirate_quest_var = ^rfd_pete_wire;
+    return;
+}
+~chatnpc("<p,neutral>Hey fishy. If you's a good fishy I might sell yous bitses of skippy skin clothes.");
+~chatnpc("<p,neutral>But Nung needs time to makes them first.");

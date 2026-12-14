@@ -12,6 +12,10 @@ def_int $bas = 1426;
 if ($weapon ! null) {
     $bas = oc_param($weapon, render_emote);
 }
+// Recipe for Disaster: Freeing Pirate Pete, swimming on the sea bed's level (bas 152, human_swim) until the player stands on it.
+if (~rfd_underwater_zone(coord) = true & %hundred_pirate_underwater_onfloor = 0) {
+    $bas = 152;
+}
 readyanim($bas);
 buildappearance(worn);
 

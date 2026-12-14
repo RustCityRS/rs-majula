@@ -1,0 +1,60 @@
+// Recipe for Disaster: Freeing Pirate Pete. Source: the modern wiki's transcript of the quest (Transcript:Recipe for Disaster/Freeing Pirate Pete), not checked against 2011;
+// the varpbit hundred_pirate_quest_var is the cache's (10 start, 110 end). No source found: the stage numbers between them (quest.constant).
+// The transcript calls Aris "Fortuneteller"; she is gypsy_aris here.
+
+// Inspect Pete: Aris explains the fishcakes.
+[oploc1,hundred_pirate_base]
+if (%hundred_pirate_quest_var = ^rfd_pete_complete) {
+    return;
+}
+if (inv_total(inv, hundred_pirate_fishcake) > 0) {
+    // No source found: what she says to a player holding fishcakes; the line is the one the quest page gives for it.
+    ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>Stop messing about and use the fishcakes on him!");
+    return;
+}
+~chatplayer("<p,neutral>How would I go about protecting this nautical fellow from the curse of the culinaromancer then?");
+if (%hundred_pirate_quest_var >= ^rfd_pete_started) {
+    ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>Err... have you forgotten about the fishcakes already?");
+    ~chatplayer("<p,neutral>I might have, I might not have. This time-travelling stuff just has me a little worn out ok?");
+    ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>To immunise him from the culinaromancer's attack, you will need to feed him fishcakes.");
+} else {
+    ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>Hmmm... Wait a moment, my future-sense is tingling...");
+    ~chatplayer("<p,neutral>Erm... okay...");
+    ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>Ah yes. To immunise him from the culinaromancer's attack, you will need to feed him fishcakes.");
+}
+~chatplayer("<p,neutral>Fishcakes? What, like chocolate cake with fish instead of chocolate?");
+~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>No... Like small bread crumbed fishy delicacies.");
+~chatplayer("<p,neutral>Um... So how would I make those then?");
+~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>I don't know. I am a fortuneteller, not a cook.");
+~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>I don't suppose it occurred to you to ask the actual cook in the room right next door to us?");
+~chatplayer("<p,neutral>Ooooh yeah... I'll be right back!");
+if (%hundred_pirate_quest_var >= ^rfd_pete_started) {
+    ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>And try not to forget this time!");
+} else {
+    %hundred_pirate_quest_var = ^rfd_pete_started;
+}
+
+// Using a fishcake on Pete finishes the quest.
+[oplocu,hundred_pirate_base]
+if (last_useitem ! hundred_pirate_fishcake) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (%hundred_pirate_quest_var >= ^rfd_pete_complete) {
+    return;
+}
+if (%hundred_pirate_quest_var < ^rfd_pete_cook_ready) {
+    // No source found: using a fishcake on Pete before the quest reaches the cook's recipe; one cannot hold a fishcake then.
+    mes("Nothing interesting happens.");
+    return;
+}
+inv_del(inv, hundred_pirate_fishcake, 1);
+%hundred_pirate_quest_var = ^rfd_pete_complete;
+stat_advance(cooking, ^rfd_pete_reward_xp);
+stat_advance(crafting, ^rfd_pete_reward_xp);
+stat_advance(fishing, ^rfd_pete_reward_xp);
+stat_advance(smithing, ^rfd_pete_reward_xp);
+~update_questpoints;
+session_log(^log_adventure, "Quest complete: Recipe for Disaster: Freeing Pirate Pete");
+// No source found: the number of council members she says are left to protect; the line is given without it.
+~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>Good work adventurer, I've teleported them away to safety!");

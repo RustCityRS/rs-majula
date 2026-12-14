@@ -1,0 +1,139 @@
+// Recipe for Disaster: Freeing Pirate Pete, the sea bed. Source: the modern wiki's transcript (Under the Sea) and quest page, not checked against 2011.
+// The underwater map is region (46,148) (cache 647 maps l46_148/m46_148): the kelp, cave, pen doors and chain stand on its level 1.
+// No source found: the player's arrival tile, the tiles the rocks lie on and last, the tile of the return to port, the pen's and cave's inside tiles, the bas (human_swim, bas 152) kept while swimming,
+// and how the rocks are made to be had (the cache has no rock loc nor spawn).
+
+// Arrival: one tile off the chain.
+[label,rfd_dive]
+%hundred_pirate_underwater_onfloor = 0;
+p_telejump(1_46_148_19_6);
+~update_bas;
+~rfd_spawn_rocks;
+
+// Rocks lie on the sea bed for the diver alone: obj_add shows a ground item to the player it is run for.
+[proc,rfd_spawn_rocks]
+def_int $x = 3;
+while ($x < 9) {
+    obj_add(movecoord(1_46_148_0_41, $x, 0, 0), hundred_pirate_rock, 1, 3000);
+    $x = calc($x + 1);
+}
+
+[opobj3,hundred_pirate_rock]
+if (~pickup_obj_check_for_space(obj_type, obj_count) = false) {
+    return;
+}
+anim(null, 0);
+if (distance(coord, obj_coord) ! 0) {
+    p_delay(0);
+    anim(human_pickuptable, 0);
+}
+if (~pickup_obj_take = false) {
+    return;
+}
+sound_synth(pick2, 1, 0);
+mes("You pick up a rock and put it in your pocket.");
+
+[proc,rfd_underwater_zone](coord $c)(boolean)
+return (inzone(0_46_148_0_0, 3_46_148_63_63, $c));
+
+// Chain: climbing back to the boat needs the rocks dropped.
+[oploc1,anchor_middle]
+if (inv_total(inv, hundred_pirate_rock) > 0) {
+    mes("You have to drop all of your rocks to surface.");
+    return;
+}
+mes("You return to port.");
+%hundred_pirate_underwater_onfloor = 0;
+p_telejump(0_41_49_44_27);
+~update_bas;
+
+[oploc1,kelp_pickingpoint]
+if (inv_itemspace(inv, hundred_pirate_kelp, 1, inv_size(inv)) = false) {
+    mes("You don't have enough inventory space to hold that item.");
+    return;
+}
+inv_add(inv, hundred_pirate_kelp, 1);
+mes("You take some kelp.");
+
+// The pen's doors (Pirate pen walls, level 1, z 42): the player passes by being moved, not through the door.
+[oploc1,pen_wall_doorl]
+@rfd_pen_door;
+
+[oploc1,pen_wall_doorr]
+@rfd_pen_door;
+
+[label,rfd_pen_door]
+def_int $loc_z = coordz(loc_coord);
+if (coordz(coord) >= $loc_z) {
+    // Inside: swim out.
+    mes("You kick off the sea bed and begin swimming again.");
+    %hundred_pirate_underwater_onfloor = 0;
+    p_telejump(movecoord(loc_coord, 0, -1, 0));
+    ~update_bas;
+    return;
+}
+if (%hundred_pirate_quest_var < ^rfd_pete_wire) {
+    ~chatnpc_specific("Mogre Guard", 100_pirate_mogre_guard, "<p,neutral>Hey! Nung says no fishies in da big crunchy claws!");
+    ~chatnpc_specific("Mogre Guard", 100_pirate_mogre_guard, "<p,neutral>You want crunchies, you talk to him, an' hope he not hungry!");
+    return;
+}
+if (%hundred_pirate_spoken_to_guards = 0) {
+    ~chatnpc_specific("Mogre Guard", 100_pirate_mogre_guard, "<p,neutral>Hey! Nung says no fishies...");
+    ~chatplayer("<p,neutral>I just spoke to Nung, he said it was ok.");
+    ~chatnpc_specific("Mogre Guard", 100_pirate_mogre_guard, "<p,neutral>Well... if Nung say it ok, den go ahead.");
+    %hundred_pirate_spoken_to_guards = 1;
+}
+if (inv_total(inv, hundred_pirate_rock) < 5) {
+    mes("You try to enter the pen, but the current is too strong.");
+    mes("You need to collect 5 rocks to get into the pen.");
+    return;
+}
+mes("With the rocks in your pocket you can quite easily land on the sea bed.");
+mes("It is a little slippery, but you should be able to fight normally.");
+%hundred_pirate_underwater_onfloor = 1;
+p_telejump(movecoord(loc_coord, 0, 1, 0));
+~update_bas;
+
+// The mudskipper cave: Enter at z 44, Exit at z 47.
+[oploc1,seabed2_cavewall_mudskipper_caveentrancel]
+@rfd_cave_enter;
+
+[oploc1,seabed2_cavewall_mudskipper_caveentrancer]
+@rfd_cave_enter;
+
+[label,rfd_cave_enter]
+if (inv_total(inv, hundred_pirate_rock) < 5) {
+    mes("You won't be able to fight in there while swimming.");
+    mes("You need to collect 5 rocks to get into the cave.");
+    return;
+}
+mes("You enter the cave...");
+%hundred_pirate_underwater_onfloor = 1;
+p_telejump(movecoord(loc_coord, 0, 4, 0));
+~update_bas;
+
+[oploc1,seabed2_cavewall_mudskipper_caveexitl]
+@rfd_cave_exit;
+
+[oploc1,seabed2_cavewall_mudskipper_caveexitr]
+@rfd_cave_exit;
+
+[label,rfd_cave_exit]
+mes("You exit the cave...");
+mes("You kick off the sea bed and begin swimming again.");
+%hundred_pirate_underwater_onfloor = 0;
+p_telejump(movecoord(loc_coord, 0, -4, 0));
+~update_bas;
+
+// The mudskippers drop their hides.
+[ai_queue3,hundred_pirate_giant_mudskipper]
+@rfd_mudskipper_death;
+
+[ai_queue3,hundred_pirate_giant_mudskipper_2]
+@rfd_mudskipper_death;
+
+[label,rfd_mudskipper_death]
+gosub(npc_default_death);
+if (npc_findhero = ^true) {
+    obj_add(npc_coord, hundred_pirate_mudskipper_hide, 1, ^lootdrop_duration);
+}

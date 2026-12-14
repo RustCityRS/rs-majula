@@ -4,6 +4,11 @@ if(map_members = ^true &inv_total(inv, trail_clue_medium_anagram002) > 0) {
     @trail_cook;
 }
 
+// Recipe for Disaster: Freeing Pirate Pete, once Aris has sent the player to the cook.
+if(%cookquest = ^cook_complete & %hundred_pirate_quest_var >= ^rfd_pete_started & %hundred_pirate_quest_var < ^rfd_pete_complete) {
+    @rfd_pete_cook;
+}
+
 if(%cookquest = 0) {
     ~chatnpc("<p,sad>What am I to do?");
     @cooks_assistant_start;

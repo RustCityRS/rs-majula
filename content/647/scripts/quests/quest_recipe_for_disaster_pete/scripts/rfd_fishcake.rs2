@@ -1,0 +1,70 @@
+// Recipe for Disaster: Freeing Pirate Pete, making the fishcake. Source: the modern wiki's transcript, where the cook says to grind the cod, kelp and crab meat with a
+// pestle and mortar, slice bread with a knife, use the ingredients on each other and cook the fishcakes on a range (not checked against 2011).
+// No source found: that each ingredient waits on the cook having told the player of it (the cod_intro, kelp_intro, meat_intro and crumb_intro bits); the message and animation of each step;
+// the Cooking xp, level and burn chance of the fishcake. A locked step shows the engine's usual "Nothing interesting happens.".
+
+[opheldu,raw_cod]
+~rfd_grind(last_useitem, last_useslot, last_slot, %hundred_pirate_cod_intro, hundred_pirate_ground_cod);
+
+[opheldu,hundred_pirate_kelp]
+~rfd_grind(last_useitem, last_useslot, last_slot, %hundred_pirate_kelp_intro, hundred_pirate_ground_kelp);
+
+[opheldu,hundred_pirate_giant_crab_meat]
+~rfd_grind(last_useitem, last_useslot, last_slot, %hundred_pirate_meat_intro, hundred_pirate_ground_giant_crab_meat);
+
+[proc,rfd_grind](obj $used, int $use_slot, int $slot, int $told, namedobj $ground)
+if ($used ! pestle_and_mortar | $told = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, inv_getobj(inv, $slot), 1);
+inv_add(inv, $ground, 1);
+anim(human_herbing_grind, 0);
+sound_synth(vial_empty, 1, 0);
+
+// The knife on bread.
+[label,rfd_slice_bread]
+if (%hundred_pirate_crumb_intro = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, bread, 1);
+inv_add(inv, hundred_pirate_breadcrumbs, 1);
+
+// The four ground ingredients used on each other make the raw fishcake.
+[opheldu,hundred_pirate_ground_cod]
+~rfd_combine(last_useitem);
+
+[opheldu,hundred_pirate_ground_kelp]
+~rfd_combine(last_useitem);
+
+[opheldu,hundred_pirate_ground_giant_crab_meat]
+~rfd_combine(last_useitem);
+
+[opheldu,hundred_pirate_breadcrumbs]
+~rfd_combine(last_useitem);
+
+[proc,rfd_combine](obj $used)
+if ($used ! hundred_pirate_ground_cod & $used ! hundred_pirate_ground_kelp & $used ! hundred_pirate_ground_giant_crab_meat & $used ! hundred_pirate_breadcrumbs) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, hundred_pirate_ground_cod) = 0 | inv_total(inv, hundred_pirate_ground_kelp) = 0 | inv_total(inv, hundred_pirate_ground_giant_crab_meat) = 0 | inv_total(inv, hundred_pirate_breadcrumbs) = 0) {
+    // No source found: what is shown while an ingredient is still missing.
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, hundred_pirate_ground_cod, 1);
+inv_del(inv, hundred_pirate_ground_kelp, 1);
+inv_del(inv, hundred_pirate_ground_giant_crab_meat, 1);
+inv_del(inv, hundred_pirate_breadcrumbs, 1);
+inv_add(inv, hundred_pirate_raw_fishcake, 1);
+
+// Cooking the raw fishcake (called from cooking.rs2's attempt_cook_item): always cooked, no xp, no level needed.
+[label,rfd_cook_fishcake]
+def_category $source = lc_category(loc_type);
+def_seq $anim = human_firecooking;
+if ($source = cooking_oven) {
+    $anim = human_fai_furnace;
+}
+~cook_item(true, $anim, "You cook the fishcake.", "The fishcake is now nicely cooked.", "You accidentally burn the fishcake.", hundred_pirate_raw_fishcake, hundred_pirate_fishcake, hundred_pirate_burned_fishcake, null, 0);
