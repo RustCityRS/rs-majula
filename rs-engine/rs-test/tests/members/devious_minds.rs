@@ -137,6 +137,8 @@ fn the_monk_gives_the_quest() {
             "the quest-start window opens"
         );
         assert_eq!(stage(engine, &client), 0, "not started before Yes");
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "the window: {errors:?}");
         client.if_button(1, START_YES, 0xFFFF, TypeId::NULL);
         let t = converse(engine, &mut client, &[], 120);
         said(&t, &["Our warriors are facing new and dangerous threats, we need a specially designed weapon to be victorious. If you could help by building one of these weapons you will help to ensure victory is ours."]);
@@ -180,7 +182,7 @@ fn the_dead_monk_is_searched() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = visitor(engine, MONK, 30 | (1 << 27), &[]);
-        let nid = npc(engine, MONK, &["devious_monk_dead", "devious_monk_dead_visable", "devious_monk_hooded"]);
+        let nid = npc(engine, MONK, &["devious_monk_dead", "devious_monk_dead_visable"]);
         let t = talk(engine, &mut client, nid, &[]);
         said(&t, &["The poor guy appears to have been killed by powerful magic!"]);
         assert_eq!(stage(engine, &client), 40);
@@ -241,10 +243,13 @@ fn the_whetstone_grinds_a_mithril_two_hander() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = visitor(engine, WHETSTONE, 10, &["mithril_2h_sword"]);
+        // forceapproach=south: the stone is used from the tile below it.
+        engine.harness_telejump(client.pid, WHETSTONE.0, 0, WHETSTONE.1 - 1);
+        settle(engine, &mut client, 2);
         let sword = id(engine, "obj", "mithril_2h_sword");
         let stone = id(engine, "loc", "devious_whetstone");
         client.op_loc_t(WHETSTONE.0, WHETSTONE.1, stone, BACKPACK, 0, sword);
-        settle(engine, &mut client, 8);
+        settle(engine, &mut client, 14);
         assert_eq!(held(engine, &client, "devious_slenderblade"), 1);
         assert_eq!(held(engine, &client, "mithril_2h_sword"), 0);
         no_errors(engine, "the whetstone");
