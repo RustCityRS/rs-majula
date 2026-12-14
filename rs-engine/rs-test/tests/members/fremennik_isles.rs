@@ -204,8 +204,13 @@ fn tells(t: &Conversation, line: &str) {
     );
 }
 
+#[track_caller]
 fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
-    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    let c = engine
+        .harness_player(client.pid)
+        .expect("the player is still in the world")
+        .pathing
+        .coord;
     (c.x(), c.z())
 }
 
