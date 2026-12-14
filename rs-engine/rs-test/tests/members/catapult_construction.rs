@@ -155,11 +155,20 @@ fn talk_near(
             // the player's click.
             let mut more = Conversation::default();
             if choices.is_empty() {
+                let mut quiet = 0;
                 for _ in 0..300 {
                     if is_open(engine, client, 178) {
                         break;
                     }
                     let step = converse(engine, client, &[], 1);
+                    quiet = if step.texts.is_empty() && step.messages.is_empty() {
+                        quiet + 1
+                    } else {
+                        0
+                    };
+                    if quiet >= 6 {
+                        break;
+                    }
                     more.unanswered = step.unanswered;
                     more.texts.extend(step.texts);
                     more.messages.extend(step.messages);
