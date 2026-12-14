@@ -104,7 +104,7 @@ fn carried(engine: &Engine, client: &HarnessClient, obj: &str) -> i64 {
 }
 
 #[test]
-fn professor_starts_the_quest() {
+fn observatory_quest_professor_starts_the_quest() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = visitor(engine, "observatory_professor_multi", 0, 0, &[]);
@@ -124,7 +124,7 @@ fn professor_starts_the_quest() {
 }
 
 #[test]
-fn professor_takes_three_planks() {
+fn observatory_quest_professor_takes_three_planks() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) =
@@ -137,7 +137,7 @@ fn professor_takes_three_planks() {
 }
 
 #[test]
-fn professor_takes_the_lens_and_the_mould() {
+fn observatory_quest_professor_takes_the_lens_and_the_mould() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = visitor(
@@ -156,7 +156,7 @@ fn professor_takes_the_lens_and_the_mould() {
 }
 
 #[test]
-fn correct_constellation_completes_the_quest() {
+fn observatory_quest_correct_constellation_completes_the_quest() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         // itkeepgatelock: scopelooked (bit 14) and starsign 3 (bits 3-6).
@@ -180,7 +180,7 @@ fn correct_constellation_completes_the_quest() {
 }
 
 #[test]
-fn wrong_constellation_does_not_complete() {
+fn observatory_quest_wrong_constellation_does_not_complete() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let lock = (1 << 14) | (3 << 3);
