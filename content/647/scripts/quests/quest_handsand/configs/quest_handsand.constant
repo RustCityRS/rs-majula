@@ -1,0 +1,16 @@
+// The Hand in the Sand's stages: varbit 1527, handsand_quest (bits 0-8 of varp 635, handsand).
+// 2011's: cache 786 fixes three values. Quest config 150 (masterquestvarpbit=handsand_quest,10,160)
+// starts the quest at 10 and completes it at 160 (^handsand_complete, general/configs/quest.constant).
+^handsand_not_started = 0
+^handsand_started = 10
+// No source found: our own stage values, from here to ^handsand_complete. The Guard Captain has
+// soaked the hand in his beer and sent the player to the wizards.
+^handsand_beer_hand = 20
+
+// The backpack space that the objbox pictures: the same scale as the other quests' item boxes.
+^handsand_objbox_scale = 250
+
+// 2011's: the 2011 wiki, The Hand in the Sand (revid 557315, 2011-05-22): "Requirements: 17
+// Thieving; 49 Crafting (Can NOT be boosted)".
+^handsand_req_thieving = 17
+^handsand_req_crafting = 49

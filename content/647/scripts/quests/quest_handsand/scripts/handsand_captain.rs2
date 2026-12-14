@@ -1,0 +1,55 @@
+// The Guard Captain, drunk in the Dragon Inn in Yanille (npc 3109): the beer and the hand.
+// T: every line below is the transcript's. No source found: any chathead expression, so each
+// line is neutral; and, before the quest, whether he says anything (he is treated as at the
+// start of it: the hand is wanted).
+[opnpc1,handsand_guard_captain]
+if (%handsand_quest < ^handsand_beer_hand) {
+    @handsand_captain_before;
+}
+@handsand_captain_after;
+
+[label,handsand_captain_before]
+// T: Talking to the Guard Captain, before giving the sandy hand to him.
+if (inv_total(inv, handsand_sandyhand) < 1) {
+    ~mesbox("Perhaps you should be carrying the hand that Bert gave you as evidence of the crime.");
+    return;
+}
+if (inv_total(inv, beer) < 1) {
+    ~chatnpc("<p,neutral>Need more beer...");
+    return;
+}
+~chatplayer("<p,neutral>Sir? I have some more beer for you...");
+~mesbox("You give the beer to the Guard Captain who takes a large gulp.");
+inv_del(inv, beer, 1);
+sound_synth(handsand_gulp, 1, 0);
+~chatnpc("<p,neutral>Ahh... jus' wha' I need, now, wha' did you wanna know?");
+~chatplayer("<p,neutral>I've come to report that Bert, the sandman, found a hand in the sand pit.");
+~chatnpc("<p,neutral>Lucky for him, means he can get even more work done.");
+~chatplayer("<p,neutral>But aren't you going to find out who it ... belonged to?");
+inv_del(inv, handsand_sandyhand, 1);
+inv_add(inv, handsand_beerhand, 1);
+sound_synth(handsand_drop_hand, 1, 0);
+~handsand_set_progress(^handsand_beer_hand);
+~objbox(handsand_beerhand, "You hand the... hand... to the Guard Captain, he fumbles with it, drops it in his beer, fishes it out and hands it back.", ^handsand_objbox_scale, 0, ^objbox_height);
+~chatnpc("<p,neutral>Oops, No 'arm done. S'prob'ly a wizard, i's always the wizards fault, go ask them, jus' ring the bell outshide the guild and talk to the first pointy hatted ninny you shee!");
+~chatplayer("<p,neutral>Err... ok, I'll go ring the bell and talk to a wizard then.");
+
+[label,handsand_captain_after]
+// T: Talking to the Guard Captain, after giving the sandy hand to him.
+~chatplayer("<p,neutral>Hello Sir!");
+~chatnpc("<p,neutral>Go 'way! This pint'sh nearly finished! Unnlessh you got more that ish....? Wizards, s'all the wizard's fault...prob'ly that Zavistic one, he'sh the worsht!");
+if (%handsand_quest ! ^handsand_beer_hand) {
+    return;
+}
+if (inv_total(inv, handsand_beerhand) > 0) {
+    ~chatplayer("<p,neutral>I think I should go talk to the wizards in the guild before he makes me buy him more beer!");
+    return;
+}
+~chatnpc("<p,neutral>E're, you left this 'and in me beer!");
+if (~handsand_has_room = false) {
+    ~chatnpc("<p,neutral>No good if you don' have space fer it in yer invent'ry, come back when you do.");
+    return;
+}
+inv_add(inv, handsand_beerhand, 1);
+sound_synth(handsand_take_hand, 1, 0);
+~mesbox("The Guard Captain fishes the hand out of his beer and hands it to you.");

@@ -1,0 +1,27 @@
+// The Hand in the Sand's journal, View on the quest list's row 57 (quest_list.rs2).
+// No source found: any recording of the journal. The wording of every page is ours, each the
+// shortest line the transcript's steps give. The requirements are the wiki's (W: 17 Thieving,
+// 49 Crafting), struck through once reached as Lost City's are.
+[label,questlist_handsand]
+def_string $text;
+if (%handsand_quest = ^handsand_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Bert @dbl@by the sand pit in @red@Yanille@dbl@.|@dbl@To complete this quest I need:|";
+    if (stat_base(thieving) < ^handsand_req_thieving) {
+        $text = append($text, "@dre@Level 17 Thieving|");
+    } else {
+        $text = append($text, "@str@Level 17 Thieving|");
+    }
+    if (stat_base(crafting) < ^handsand_req_crafting) {
+        $text = append($text, "@dre@Level 49 Crafting|");
+    } else {
+        $text = append($text, "@str@Level 49 Crafting|");
+    }
+} else if (%handsand_quest = ^handsand_started) {
+    $text = "@str@Bert found a hand in the sand pit in Yanille.|@dbl@I should take the @red@sandy hand @dbl@to the @red@Guard Captain @dbl@in the pub with some @red@beer@dbl@.";
+} else if (%handsand_quest = ^handsand_beer_hand) {
+    $text = "@str@Bert found a hand in the sand pit in Yanille.|@str@The Guard Captain said it was the wizards' fault.|@dbl@I should ring the bell outside the @red@Wizards' Guild @dbl@and talk to a @red@wizard@dbl@.";
+} else {
+    // No source found: the pages of the later stages are written with them.
+    $text = "@dbl@I am helping @red@Bert @dbl@find who the hand in the sand belonged to.";
+}
+~quest_journal("The Hand in the Sand", $text);

@@ -1,0 +1,19 @@
+// The Hand in the Sand as of May 2011 (cache 786): not in 289. Sources:
+//   T  = the 2011 wiki's transcript, The Hand in the Sand (revid 557315, 2011-05-22), every line
+//        and message of the talks.
+//   W  = the 2011 wiki, The Hand in the Sand (revid 557315, 2011-05-22): requirements, items.
+//   C  = cache 786: quest config 150, quest list struct 568, varp 635/636, varbits 1527-1537,
+//        npcs 3108-3116, objs 6945-6960, synths handsand_*.
+// The quest's files: bert.rs2 (his talks), handsand_captain.rs2 (the Guard Captain's),
+// handsand_journal.rs2.
+
+[proc,handsand_set_progress](int $stage)
+%handsand_quest = $stage;
+~send_quest_progress(^questlist_handsand, %handsand_quest, ^handsand_complete);
+
+// Whether the backpack has a free slot for an item that is not stackable.
+[proc,handsand_has_room]()(boolean)
+if (inv_freespace(inv) < 1) {
+    return(false);
+}
+return(true);

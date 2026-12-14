@@ -1,0 +1,78 @@
+// Bert, the sandman at the sand pit in Yanille (npc 3108): the quest's start and his repeats.
+// T: every line below is the transcript's, in its order.
+// No source found: any chathead expression (the transcript gives none), so each line is neutral.
+// No source found: which sound the hand makes when Bert gives it over; the cache's synths
+// handsand_take_hand, handsand_drop_hand and handsand_gulp have names but no recorded place.
+[opnpc1,bert]
+switch_int (%handsand_quest) {
+    case ^handsand_not_started : @handsand_bert_start;
+    case ^handsand_started : @handsand_bert_started;
+    case ^handsand_beer_hand : @handsand_bert_beer_hand;
+}
+
+[label,handsand_bert_start]
+// T: Talking to Bert, before accepting the quest.
+~chatnpc("<p,neutral>Eeee, wha' shall I do! I'll mos' certainly lose tha job...");
+~chatplayer("<p,neutral>Lose your job? What's wrong, why?");
+~chatnpc("<p,neutral>I w-w-work... over yon sand pit... and weeell... I found... this... hand! T'were buried in't Sand!");
+def_int $option = ~p_choice2("Oh, you found a hand in the sand - that's nice for you.", 1, "Eww a hand, in the sand! Why haven't you told the authorities?", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Oh, you found a hand in the sand - that's nice for you.");
+    return;
+}
+~chatplayer("<p,neutral>Eww a hand, in the sand! Why haven't you told the authorities?");
+~chatnpc("<p,neutral>They's no' wha' they once was. Tha cap'ain o'the Guard spends near all o'the time drunk in yon pub.");
+~chatplayer("<p,neutral>Oh? The Guard Captain is drunk in the pub you say? That's not good, what will you do?");
+~chatnpc("<p,neutral>Weeellll... do yer think yer could 'elp me?");
+// T: the choice is the quest overview, with "Not Right Now" and "Accept Quest". The overview
+// interface itself is not rebuilt: the same two options in a choice box.
+def_int $accept = ~p_choice2_header("Not Right Now", 1, "Accept Quest", 2, "Quest Overview");
+if ($accept = 1) {
+    ~chatplayer("<p,neutral>I want no part in this!");
+    return;
+}
+~chatplayer("<p,neutral>Sure, I'll give you a hand.");
+~chatnpc("<p,neutral>..... Nae, ye can 'have the 'and as h'evidence.");
+if (~handsand_has_room = false) {
+    ~chatnpc("<p,neutral>I's would be givin' yer tha 'and, but yer can no' be carryin' it. Come back when ye can.");
+    return;
+}
+inv_add(inv, handsand_sandyhand, 1);
+sound_synth(handsand_take_hand, 1, 0);
+~handsand_set_progress(^handsand_started);
+~objbox(handsand_sandyhand, "Bert gives you a rather smelly, sand covered hand.", ^handsand_objbox_scale, 0, ^objbox_height);
+~chatnpc("<p,neutral>P'raps tha smell will get t'Guard Cap'ain's nose out o'his beer fer 2 seconds!");
+
+[label,handsand_bert_started]
+// T: Talking to Bert, after accepting the quest.
+~chatnpc("<p,neutral>Did ye see yon Guard Capt'n 'bout hand?");
+if (inv_total(inv, handsand_sandyhand) > 0) {
+    ~chatplayer("<p,neutral>Not at the moment, but I will be seeing him soon.");
+    return;
+}
+~chatplayer("<p,neutral>Err, I kind of... lost my grip on it...");
+if (~handsand_has_room = false) {
+    ~chatnpc("<p,neutral>Tha's no' surprisin' with yer bag so full, come back when s'not.");
+    return;
+}
+inv_add(inv, handsand_sandyhand, 1);
+sound_synth(handsand_take_hand, 1, 0);
+~chatnpc("<p,neutral>Thank t'gods! I tho' I searched up another when I been pickin' this'un up outside... Take tha' blasted thing to yon Guard Captain quick sharp.");
+~chatplayer("<p,neutral>Thanks Bert, I'll go see the Guard Captain right now.");
+
+[label,handsand_bert_beer_hand]
+// T: Talking to Bert after giving the Guard Captain the sandy hand.
+~chatnpc("<p,neutral>Did ye see yon Guard Capt'n 'bout hand?");
+~chatplayer("<p,neutral>Yes, the Guard Captain said to see the wizards in the guild.");
+~chatnpc("<p,neutral>So why you hangin' abou' 'ere then? Go ring t'bell at t'mage guild just over yonder!");
+if (inv_total(inv, handsand_beerhand) < 1) {
+    ~chatplayer("<p,neutral>It seems to have slipped through my fingers!");
+    if (~handsand_has_room = false) {
+        ~chatnpc("<p,neutral>Tha's no' surprisin' with yer bag so full, come back when s'not.");
+        return;
+    }
+    inv_add(inv, handsand_beerhand, 1);
+    sound_synth(handsand_take_hand, 1, 0);
+    ~chatnpc("<p,neutral>Thank t'gods! I tho' I was bein invaded by undead 'ands from t'sand when I found this'un! Take i' to tha mage guild and ring tha' bell to talk ta someone.");
+}
+~chatplayer("<p,neutral>Thanks Bert, I'm off to see the wizards, the wonderful wizards of Yanille!");
