@@ -353,9 +353,10 @@ fn talk_npc(
     let open: Vec<u16> = (0..1000u16).filter(|i| player.is_interface_open(*i)).collect();
     assert!(
         talk.unanswered.is_some() || open.is_empty() || talk.texts.len() > 7,
-        "{faults} script errors; open interfaces {open:?} after {:?} {:?}",
+        "{faults} script errors; open interfaces {open:?} after {:?} {:?} packets {:?}",
         talk.texts,
-        talk.messages
+        talk.messages,
+        talk.packets.iter().rev().take(14).map(|(o, p)| (*o, p.len())).collect::<Vec<_>>()
     );
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
