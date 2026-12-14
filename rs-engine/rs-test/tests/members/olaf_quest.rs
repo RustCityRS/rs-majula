@@ -10,6 +10,7 @@
 use std::sync::Mutex;
 
 use rs_engine::Engine;
+use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
@@ -158,6 +159,7 @@ fn chop(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<St
 fn olaf_start_to_carvings() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
+        let errors_before = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "olaf_a");
         go(engine, &client, (OLAF.0 + 1, OLAF.1));
         settle(engine, &mut client, 2);
@@ -188,6 +190,12 @@ fn olaf_start_to_carvings() {
             TypeId::NULL,
         );
         let t = converse(engine, &mut client, &[], 200);
+        assert_eq!(
+            counters::get(&COUNTERS.script_errors),
+            errors_before,
+            "script errors in the start: {:?}",
+            t.messages
+        );
         says(
             &t,
             &[
