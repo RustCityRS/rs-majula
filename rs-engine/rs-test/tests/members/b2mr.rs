@@ -104,8 +104,12 @@ fn talk(
         engine.cycle();
     }
     client.packets();
+    let before = rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors);
     talk_to(client, nid);
-    converse(engine, client, answers, 400)
+    let said = converse(engine, client, answers, 400);
+    let errors = rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors) - before;
+    assert_eq!(errors, 0, "script errors talking to {npc}; {:?}", said.texts);
+    said
 }
 
 fn obj(engine: &Engine, name: &str) -> TypeId {
