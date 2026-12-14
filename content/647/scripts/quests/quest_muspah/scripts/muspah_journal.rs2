@@ -1,0 +1,15 @@
+// The Tale of the Muspah's journal, View on the quest list's row 150 (quest_list.rs2).
+// 2011's: cache 786 has the quest's list row and requirements only; the journal's words are not in
+// it. The wording below is the OSRS wiki's journal (rev 31961386, 2020), not 2011-confirmed.
+// No source found: the wording of the not-started entry, and which stages each later entry
+// belongs to (the later parts add theirs).
+[label,questlist_muspah]
+def_string $text;
+if (%mah1_quest = ^muspah_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Erjolf @dbl@outside the cave in the @red@Rellekka Hunter area@dbl@. I will need @red@6 Firemaking@dbl@, @red@8 Mining@dbl@, @red@10 Magic @dbl@and @red@10 Woodcutting@dbl@.";
+} else if (%mah1_quest = ^muspah_complete) {
+    $text = "@red@QUEST COMPLETE!";
+} else {
+    $text = "@dbl@I promised to keep @red@Erjolf@dbl@'s secret so he led me into the @red@cave@dbl@. I should follow him through the cave then speak to him.";
+}
+~quest_journal("The Tale of the Muspah", $text);

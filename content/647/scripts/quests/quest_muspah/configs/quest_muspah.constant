@@ -1,0 +1,27 @@
+// The Tale of the Muspah's stages: varbit 6048, mah1_quest (bits 0-9 of varp 1407, mah1_perm1).
+// 2011's: cache 786, quest config 18 (masterquestvarpbit=mah1_quest,5,250, questpoints=1) starts the
+// quest at 5 and completes it at 250 (^muspah_complete), and quest list row 150 (struct_696)
+// lists its requirements.
+^muspah_not_started = 0
+^muspah_started = 5
+// No source found: our own stage values from here to ^muspah_complete; the cache bounds only 5 and
+// 250. Part 1 uses 10; the later parts add theirs between 10 and 250.
+// Erjolf's secret kept and the cave entered.
+^muspah_entered_cave = 10
+
+// 2011's: cache 786, struct_696 (row 150): Firemaking 6, Mining 8, Magic 10, Woodcutting 10.
+^muspah_req_firemaking = 6
+^muspah_req_mining = 8
+^muspah_req_magic = 10
+^muspah_req_woodcutting = 10
+
+// Places. Cache 786's maps: the cave opening (l42_58, loc 42793) at 2737,3729, Erjolf (n42_58) at
+// 2736,3730 and the cave under it in square 53_86.
+// No source found: the two tiles the openings lead to, the first walkable tiles in front of each
+// way out (footage not found for either).
+^muspah_cave_arrival = 0_53_86_29_7
+^muspah_surface_return = 0_42_58_48_16
+// The flat rocks of the weir's stream (l53_86, locs 'mah1_rock_flat_agility_weir_north/south'), the
+// tiles a jump leaves from and lands on.
+^muspah_rock_north = 0_53_86_30_11
+^muspah_rock_south = 0_53_86_30_14
