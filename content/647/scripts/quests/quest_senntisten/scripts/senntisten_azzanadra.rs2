@@ -118,7 +118,7 @@ if ($c = 1) {
 [label,senntisten_azza_handin]
 ~chatnpc("<p,happy>How splendid. Let me see what you have.");
 def_int $gave = 0;
-if (inv_total(inv, mah4_artefact_barrows) > 0 & %mah4_barrows_progress & 1 = 0) {
+if (inv_total(inv, mah4_artefact_barrows) > 0 & (%mah4_barrows_progress = 0 | %mah4_barrows_progress = 2)) {
     inv_del(inv, mah4_artefact_barrows, 1);
     %mah4_barrows_progress = add(%mah4_barrows_progress, 1);
     $gave = 1;

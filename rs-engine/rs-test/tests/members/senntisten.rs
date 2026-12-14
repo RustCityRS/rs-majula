@@ -239,10 +239,10 @@ fn ali_starts_the_quest() {
         let t = talk_near(
             engine,
             &mut client,
-            "mah1_ali_the_wise",
+            "mah1_ali_the_wise_multi",
             &[
                 "Zaros sounds like a worthy deity to me.",
-                "Zaros sounds like a worthy deity to me.",
+                "See you later, then.",
             ],
         );
         says(&t, &["How goes the research?"]);
@@ -257,9 +257,16 @@ fn azzanadra_gives_the_missions() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "sn_missions", IN_TEMPLE);
-        let t = talk_near(engine, &mut client, "azzanadra_9047", &[]);
-        assert!(!t.texts.is_empty(), "Azzanadra spoke");
-        assert!(stage(engine, &client) >= IN_TEMPLE);
+        let t = talk_near(
+            engine,
+            &mut client,
+            "azzanadra_9047",
+            &[
+                "Is there anything I can do to help?",
+                "Okay, what do I need to do?",
+            ],
+        );
+        assert_eq!(stage(engine, &client), MISSIONS_GIVEN, "{:?}", t.texts);
         no_errors(engine);
     });
 }
@@ -272,7 +279,12 @@ fn artefacts_are_handed_in() {
         let mut client = login(engine, "sn_items", MISSIONS_GIVEN);
         give(engine, &client, 0, "mah4_artefact_barrows");
         give(engine, &client, 1, "mah4_artefact_fort");
-        talk_near(engine, &mut client, "azzanadra_9047", &[]);
+        talk_near(
+            engine,
+            &mut client,
+            "azzanadra_9047",
+            &["I have something here for you."],
+        );
         assert_eq!(stage(engine, &client), ITEMS_HANDED);
         assert_eq!(held(engine, &client, "mah4_artefact_barrows"), 0);
         assert_eq!(held(engine, &client, "mah4_artefact_fort"), 0);
@@ -286,7 +298,7 @@ fn assassin_gives_the_relic() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "sn_relic", ITEMS_HANDED);
-        talk_near(engine, &mut client, "mah4_devious_assassin", &[]);
+        talk_near(engine, &mut client, "mah4_devious_assassin_multi", &[]);
         assert_eq!(stage(engine, &client), GOT_RELIC);
         assert_eq!(held(engine, &client, "mah4_artefact_assassin"), 1);
         no_errors(engine);
@@ -300,7 +312,16 @@ fn relic_returned_completes_the_quest() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "sn_done", GOT_RELIC);
         give(engine, &client, 0, "mah4_artefact_assassin");
-        talk_near(engine, &mut client, "azzanadra_9047", &[]);
+        talk_near(
+            engine,
+            &mut client,
+            "azzanadra_9047",
+            &[
+                "Anyway, what now?",
+                "I'm not interested, I just want a reward.",
+                "I'm glad I could help.",
+            ],
+        );
         assert_eq!(stage(engine, &client), COMPLETE);
         assert_eq!(held(engine, &client, "mah4_reward_lamp"), 1);
         assert_eq!(held(engine, &client, "mah4_reward_lamp_combat"), 2);
