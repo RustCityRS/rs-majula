@@ -206,7 +206,7 @@ fn rope_down_after_start() {
         let rift = id(engine, "loc", "soulbane_falloff2_rope_multi");
         let rope = *engine.cache.objs.debugnames.get("rope").expect("rope");
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-        let (rx, rz) = (51 * 64 + 46, 53 * 64 + 60);
+        let (rx, rz): (u16, u16) = (51 * 64 + 46, 53 * 64 + 60);
         let at = [(-1i16, 0i16), (1, 0), (0, -1), (0, 1), (-2, 0), (0, -2)]
             .into_iter()
             .map(|(dx, dz)| (rx.wrapping_add_signed(dx), rz.wrapping_add_signed(dz)))
