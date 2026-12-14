@@ -106,7 +106,6 @@ fn talk(
         }
         talk_to(client, nid);
         let t = converse(engine, client, choices, 400);
-        eprintln!("DBG attempt {at:?} texts={:?} msgs={:?} ops={:?} errs={}", t.texts, t.messages, t.packets.iter().map(|p| p.0).collect::<Vec<_>>().iter().take(40).collect::<Vec<_>>(), counters::get(&COUNTERS.script_errors));
         if !t.texts.is_empty() {
             return t;
         }
