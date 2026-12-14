@@ -411,10 +411,10 @@ fn kerner_gives_one_crate() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "sc_kerner", CRATE_GIVEN);
-        let t = talk_near(engine, &mut client, "scab_archaeo_2", &["Indeed, I am."]);
+        let t = talk_near(engine, &mut client, "scab_archaeo_2", &["Indeed, I am.", "Not really. I just wanted to say 'Hello', which I now have."]);
         says(&t, &["Here you are. My boss will tell you what to do with it."]);
         assert_eq!(held(engine, &client, "scab_crate_empty"), 1);
-        talk_near(engine, &mut client, "scab_archaeo_2", &["Indeed, I am."]);
+        talk_near(engine, &mut client, "scab_archaeo_2", &["Indeed, I am.", "Not really. I just wanted to say 'Hello', which I now have."]);
         assert_eq!(held(engine, &client, "scab_crate_empty"), 1);
         no_errors(engine);
     });
