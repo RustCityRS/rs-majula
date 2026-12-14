@@ -117,8 +117,12 @@ fn talk_until(
         engine.harness_telejump(client.pid, sx, level, sz);
         settle(engine, client, 3);
         talk_to(client, nid);
-        converse(engine, client, choices, 120);
-        settle(engine, client, 5);
+        let c = converse(engine, client, choices, 40);
+        eprintln!("DBG {name} at ({sx},{sz}) npc ({x},{z}) texts={} msgs={:?}", c.texts.len(), c.messages);
+        settle(engine, client, 1);
+        if engine.harness_player(client.pid).is_none() {
+            panic!("player logged out");
+        }
         if done(engine, client) {
             return true;
         }
