@@ -427,6 +427,7 @@ fn the_dramen_tree_is_guarded_until_its_spirit_is_beaten() {
         stats[NpcStat::Defence as usize] = 1;
         client.op_npc(2, nid);
         let mut texts = Vec::new();
+        let mut msgs: Vec<String> = Vec::new();
         for tick in 0..600 {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
@@ -436,12 +437,16 @@ fn the_dramen_tree_is_guarded_until_its_spirit_is_beaten() {
                 client.op_npc(2, nid);
             }
             engine.cycle();
-            texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+            let pk = client.packets();
+            msgs.extend(HarnessClient::game_messages(&pk).into_iter().map(|(_, t)| t));
+            texts.extend(settexts(&pk).into_iter().map(|(_, t)| t));
             if stage(engine, &client) == 3 {
                 break;
             }
         }
-        assert_eq!(stage(engine, &client), 3, "the spirit is beaten: {texts:?}");
+        let hp = engine.get_npc_mut(nid).map(|n| (n.npc.active, n.npc.stats.levels[NpcStat::Hitpoints as usize]));
+        let pl = engine.harness_player_mut(client.pid).map(|p| (p.stats.levels[3], p.pathing.coord.x(), p.pathing.coord.z()));
+        assert_eq!(stage(engine, &client), 3, "the spirit is beaten: {texts:?} msgs {msgs:?} npc {hp:?} {:?} player {pl:?}", find_npc(engine, "tree_spirit"));
         let t = converse(engine, &mut client, &[], 40);
         texts.extend(t.texts);
         assert!(
