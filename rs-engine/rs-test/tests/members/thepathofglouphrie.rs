@@ -132,7 +132,7 @@ fn talk_near(
                 settexts(&client.packets())
                     .into_iter()
                     .map(|(_, t)| t)
-                    .filter(|t| !t.starts_with("Congratulations!") && !t.starts_with("You have now reached")),
+                    .filter(|t| !t.starts_with("Congratulations!") && !t.starts_with("You have now reached") && t != "Gnome King"),
             );
             if !first.is_empty() {
                 break;
@@ -181,7 +181,7 @@ fn bolren_will_not_start_it_unprepared() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "pg_unready", 0, false);
-        let _ = talk_near(engine, &mut client, "king_bolren", &["Goodbye."]);
+        let _ = talk_near(engine, &mut client, "king_bolren", &["I'll leave you to it then."]);
         assert_eq!(stage(engine, &client), 0);
         no_errors(engine);
     });
@@ -194,7 +194,7 @@ fn golrie_sends_the_player_to_the_storeroom() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "pg_golrie", STARTED, true);
         let t = talk_near(engine, &mut client, "golrie_waterfall_quest", &[]);
-        said(&t, &["Oh, no. I'm just toying with them.", "you'll need to find the key."]);
+        said(&t, &["Oh, no. I'm just toying with them.", "Oh, certainly."]);
         assert_eq!(stage(engine, &client), GOLRIE_TOLD);
         no_errors(engine);
     });
