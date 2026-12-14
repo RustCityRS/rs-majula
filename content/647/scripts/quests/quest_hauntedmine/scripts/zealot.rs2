@@ -1,0 +1,228 @@
+// The Saradominist Zealot (npc 1528, ops Talk-to and Pickpocket in cache 786).
+// Every line below is the 2025 RuneScape wiki transcript (runescape.wiki Transcript:Haunted_Mine,
+// oldid 36509946, fetched via the Wayback Machine, snapshot 2025-09-06). That is not a 2011
+// source: no 2010-2011 recording or page of the dialogue was found. Listed on the PR for Tyler.
+// The branch of "have I asked about a way in" is the cache's own bit hauntedmine_heardaboutkey
+// (varbit 2397), which the pickpocket needs; no other bit is in the cache for "asked".
+[opnpc1,saradominist_zealot]
+~chatplayer("<p,neutral>Hello there.");
+if (%hauntedmine >= ^hauntedmine_complete) {
+    @hauntedmine_zealot_after;
+}
+if (%hauntedmine = ^hauntedmine_not_started) {
+    @hauntedmine_zealot_first;
+}
+~chatnpc("<p,neutral>Hello again. I'm afraid I'm rather preoccupied. What was it you wanted?");
+@hauntedmine_zealot_menu;
+
+[label,hauntedmine_zealot_first]
+~chatnpc("<p,neutral>State thy allegiance stranger.");
+switch_int (~p_choice4("I follow the path of Saradomin.", 1, "I serve only Zamorak.", 2, "My beliefs are in accord with the teachings of Guthix.", 3, "I have no particular allegiance.", 4)) {
+    case 1 :
+        ~chatplayer("<p,neutral>I follow the path of Saradomin, Strength through wisdom.");
+        ~chatnpc("<p,neutral>Ah, a wise choice my friend. But if you truly follow Saradomin, what brings you to these evil lands?");
+        switch_int (~p_choice2("I come seeking challenges and quests.", 1, "Ok I lied.", 2)) {
+            case 1 :
+                ~chatplayer("<p,neutral>I come seeking challenges and quests.");
+                ~chatnpc("<p,neutral>A noble cause indeed. One that I can sympathise with, for I myself am upon a quest. One that will allow Saradomin to be glorified even in these dark lands.");
+                @hauntedmine_zealot_offer;
+            case 2 :
+                ~chatplayer("<p,neutral>Ok I lied, I don't support Saradomin. I'm only here for dastardly evil purposes.");
+                ~chatnpc("<p,neutral>Then leave me, I have no time to listen to your poisonous tongue.");
+                return;
+        }
+    case 2 :
+        ~chatplayer("<p,neutral>I serve only Zamorak. Strength through chaos.");
+        ~chatnpc("<p,neutral>Then begone. Normally I would strike you down in an instant, but for now I have no time. I am on a quest of the utmost importance.");
+        switch_int (~p_choice2("What is this quest of which you speak?", 1, "Fine, I didn't want to talk to you either.", 2)) {
+            case 1 :
+                ~chatplayer("<p,neutral>What is this quest of which you speak?");
+                ~chatnpc("<p,neutral>It is no concern of yours, but rest assured it will help in crushing you and those others who serve your vile master.");
+                ~chatplayer("<p,neutral>I doubt that.");
+                ~chatnpc("<p,neutral>I would expect nothing less of you, misguided as you already are.");
+            case 2 :
+                ~chatplayer("<p,neutral>Fine, I didn't want to talk to you either.");
+                ~chatnpc("<p,neutral>Fear not fiend, even though I may leave you be, you shall not escape justice at the hands of the righteous.");
+        }
+    case 3 :
+        ~chatplayer("<p,neutral>My beliefs are in accord with the teachings of Guthix. Balance is power.");
+        ~chatnpc("<p,neutral>A wishy washy set of beliefs. You should follow Saradomin and find a real purpose in your life.");
+        switch_int (~p_choice2("And what sort of purpose would that be?", 1, "I can make my own choices.", 2)) {
+            case 1 :
+                ~chatplayer("<p,neutral>And what sort of purpose would that be?");
+                ~chatnpc("<p,neutral>To further the glory of Saradomin of course. Take myself, I am upon a quest that will allow Saradomin to be glorified even in these dark lands.");
+                @hauntedmine_zealot_offer;
+            case 2 :
+                ~chatplayer("<p,neutral>I can make my own choices, who are you to dispute them?");
+                ~chatnpc("<p,neutral>I look only to help those who are misguided.");
+        }
+    case 4 :
+        ~chatplayer("<p,neutral>I have no particular allegiance.");
+        ~chatnpc("<p,neutral>Then your life is without reason or direction. I would talk to you further on this matter, but for now my attentions must be elsewhere.");
+        switch_int (~p_choice2("Then I shall leave you to your business.", 1, "Why, what are you doing?", 2)) {
+            case 1 :
+                ~chatplayer("<p,neutral>Then I shall leave you to your business.");
+                ~chatnpc("<p,neutral>I shall pray that Saradomin grants you the wisdom to see through your folly.");
+            case 2 :
+                ~chatplayer("<p,neutral>Why, what are you doing?");
+                ~chatnpc("<p,neutral>I am upon a quest. One that will allow Saradomin to be glorified even in these dark lands.");
+                @hauntedmine_zealot_offer;
+        }
+}
+
+[label,hauntedmine_zealot_offer]
+if (~p_choice2("Accept quest", 1, "Not right now", 2) = 2) {
+    ~chatplayer("<p,neutral>I hope it goes well. Goodbye.");
+    ~chatnpc("<p,neutral>Goodbye, and may Saradomin give you strength through wisdom.");
+    return;
+}
+// 2011's requirements (spec 647/quests/haunted_mine.toml, wiki oldid 536696): Priest in Peril,
+// 15 Agility, 35 Crafting. No source found for the refusal wording: none is invented here, the
+// quest does not start.
+if (%priestperil < ^priestperil_complete | stat_base(agility) < 15 | stat_base(crafting) < 35) {
+    ~mesbox("You do not meet the requirements for this quest.");
+    return;
+}
+%hauntedmine = ^hauntedmine_started;
+~send_quest_progress(^questlist_hauntedmine, %hauntedmine, ^hauntedmine_complete);
+~chatplayer("<p,neutral>What quest is that then?");
+~chatnpc("<p,neutral>Well, below the very ground you stand upon lies an intricate network on tunnels that make up the abandoned Mort Ridge mines. These mines used to be a valuable resource to the inhabitants of Morytania.");
+~chatnpc("<p,neutral>As with many things, this changed when Misthalin was finally able to push the minions of Morytania back, and Saradomin himself blessed the river Salve.");
+~chatnpc("<p,neutral>The mines are also the site where the legendary artefact, the salve amulet, was thought to have been carved from the crystals that grow in the lower levels of the mine. These crystals are thought to be formed by the blessed water of the river Salve as it percolates through the rocks to the lower levels of the mine.");
+~chatnpc("<p,neutral>It is not known what happened to the salve amulet, but it is generally believed that by encapsulating within it some of the goodness of Saradomin himself, it afforded the bearer power over evil.");
+~chatnpc("<p,neutral>Saradomin has entrusted me alone with the task of regaining access to the mines, whatever the dangers.");
+~chatplayer("<p,neutral>How can an abandoned mine be dangerous?");
+~chatnpc("<p,neutral>Because the mines are said to be haunted. The crystals and the ridge used to be protected by Zamorak's mage, Treus Dayth. Dayth failed and fell during an incursion by Saradominists, who then made it into the mines and were able to remove a shard of crystal. Zamorak, furious at his mage, condemned Dayth's soul indefinitely to an existence of turmoil in the mines. Dayth's soul is bound to prevent the crystals from ever being reached again.");
+~chatnpc("<p,neutral>Further, Zamorak's then ruler upon the land ordered the slaughter of anyone within the mines and that the mines be sealed.");
+@hauntedmine_zealot_menu;
+
+// The topics, each back to the list until "I must be going now".
+[label,hauntedmine_zealot_menu]
+def_int $choice;
+if (%hauntedmine_heardaboutkey = 0) {
+    $choice = ~p_choice5("Can you explain the history of these mines again?", 1, "Is there any other way into the mines?", 2, "How does a lost artefact that was only legendary help?", 3, "Why was everyone in the mines slaughtered?", 4, "I must be going now.", 7);
+} else {
+    $choice = ~p_choice5("Can you explain the history of these mines again?", 1, "Where is the second entrance to the mines?", 5, "Can I borrow your key?", 6, "How does a lost artefact that was only legendary help?", 3, "Why was everyone in the mines slaughtered?", 4);
+}
+switch_int ($choice) {
+    case 1 :
+        ~chatplayer("<p,neutral>Can you explain the history of these mines again?");
+        ~chatnpc("<p,neutral>Below the very ground you stand upon lies an intricate network of tunnels that make up the abandoned Mort Ridge mines. The crystals and the ridge used to be protected by Zamorak's mage, Treus Dayth, whose soul is now bound to prevent the crystals from ever being reached again.");
+        @hauntedmine_zealot_menu;
+    case 2 :
+        ~chatplayer("<p,neutral>Is there any other way into the mines?");
+        ~chatnpc("<p,neutral>Indeed I have found hope that this may be so. By making discreet inquiries I have been led to believe that a second entrance may exist into the mines.");
+        ~chatnpc("<p,neutral>Further, I have come into possession of a key that will apparently afford entrance to the lower levels of the mines once inside.");
+        %hauntedmine_heardaboutkey = 1;
+        switch_int (~p_choice3("Where is the second entrance to the mines?", 1, "How can you be discreet with THAT star emblazoned on your robes?", 2, "Can I borrow your key?", 3)) {
+            case 1 : @hauntedmine_zealot_where;
+            case 2 : @hauntedmine_zealot_star;
+            case 3 : @hauntedmine_zealot_borrow;
+        }
+    case 3 :
+        ~chatplayer("<p,neutral>How does a lost artefact that was only legendary help?");
+        ~chatnpc("<p,neutral>Although the amulet was lost, it is my hope that if I can make into the mines I can craft another.");
+        @hauntedmine_zealot_menu;
+    case 4 :
+        ~chatplayer("<p,neutral>Why was everyone in the mines slaughtered? Surely, it wasn't their fault that the crystals formed?");
+        ~chatnpc("<p,neutral>It is said that some of the workers in the mines, merely from being in the presence of these crystals, found themselves bestowed with the love of Saradomin. The advantage to our cause was considered too great by some within Morytania. They set about mercilessly and brutally killed everyone in the mines rather than risk losing them to us. Such is the treachery of the servants of evil, that they even destroy their own kind without a moments thought. The mines are now rumoured to be haunted by the souls of all those brutally and needlessly killed.");
+        @hauntedmine_zealot_menu;
+    case 5 : @hauntedmine_zealot_where;
+    case 6 : @hauntedmine_zealot_borrow;
+    case 7 :
+        ~chatplayer("<p,neutral>I must be going now, good luck on your quest.");
+        ~chatnpc("<p,neutral>You should believe not in luck, but in the protection of Saradomin. Farewell.");
+}
+
+[label,hauntedmine_zealot_where]
+~chatplayer("<p,neutral>Where is the second entrance to the mines?");
+~chatnpc("<p,neutral>Of this I am not yet sure. From what I have been able to gather, it was not originally built for humans to enter by. Where it may be, I am still endeavoring to find out.");
+@hauntedmine_zealot_menu;
+
+[label,hauntedmine_zealot_star]
+~chatplayer("<p,neutral>How can you be discreet with THAT star emblazoned on your robes?");
+~chatnpc("<p,neutral>Saradomin watches over me, I am not troubled by those who are not meant to notice.");
+~chatplayer("<p,neutral>Even so, you're not exactly keeping quiet about your allegiance are you?");
+~chatnpc("<p,neutral>Saradomin will protect me. Even if I should fall there are many behind me who would stand in my place.");
+switch_int (~p_choice3("Is that much consolation?", 1, "I can't see anyone behind you.", 2, "You're right, I was wrong to doubt Saradomin.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Is that much consolation when you get chopped up into little pieces?");
+        ~chatnpc("<p,neutral>I would rather be cut into little pieces whilst proclaiming the goodness of Saradomin than hiding my faith.");
+    case 2 :
+        ~chatplayer("<p,neutral>I can't see anyone behind you.");
+        ~chatnpc("<p,neutral>Although you may not realise it, Saradomin works quietly in many people, such is the folly of looking with your eyes and not your heart.");
+    case 3 :
+        ~chatplayer("<p,neutral>You're right, I was wrong to doubt Saradomin.");
+        ~chatnpc("<p,neutral>Let not your faith in Saradomin falter, for all else is insignificant.");
+}
+@hauntedmine_zealot_menu;
+
+[label,hauntedmine_zealot_borrow]
+~chatplayer("<p,neutral>Can I borrow your key?");
+~chatnpc("<p,neutral>I am afraid my task can be entrusted to nobody else. Saradomin has asked me alone to do this. I cannot take the slightest risk of losing this key. The stakes are too high.");
+switch_int (~p_choice3("Please? I'll be very careful with it.", 1, "I'll trade for it.", 2, "Pretty pretty please?", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Please? I'll be very careful with it.");
+        ~chatnpc("<p,neutral>You know not what you deal with. There is evil in that mine and, whatever your assurances, I cannot risk you falling to the creatures within.");
+        ~chatplayer("<p,neutral>And you think you'll be safer in the mine than me?");
+        ~chatnpc("<p,neutral>Of course I'll be safe, my faith in Saradomin protects me.");
+    case 2 :
+        ~chatplayer("<p,neutral>I'll trade for it.");
+        ~chatnpc("<p,neutral>Saradomin provides for my every need. There is nothing you could offer me.");
+    case 3 :
+        ~chatplayer("<p,neutral>Pretty pretty please?");
+        ~chatnpc("<p,neutral>Saradomin grant me patience. The answer is no.");
+}
+~chatplayer("<p,neutral>I didn't want that key anyway.");
+~chatnpc("<p,neutral>Witness the goodness of Saradomin, that he has granted you the wisdom to see our positions in perspective.");
+@hauntedmine_zealot_menu;
+
+// Talk-to after the quest.
+[label,hauntedmine_zealot_after]
+~chatnpc("<p,neutral>Hello again. I'm afraid I'm rather preoccupied. What was it you wanted?");
+switch_int (~p_choice2("I've done it, I've managed to recreate the salve amulet!", 1, "What powers does the salve amulet have?", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>I've done it. I've managed to recreate the salve amulet that you spoke of.");
+        ~chatnpc("<p,neutral>That hardly seems likely. There is no way you could have made it to the bottom of the mines without the key which is in my possession.");
+        if (~p_choice2("I found another way down.", 1, "Correction, the key that was in your possession.", 2) = 1) {
+            ~chatplayer("<p,neutral>I, er... found another way down.");
+            ~chatnpc("<p,neutral>Mock me not, this is a serious task I am undertaking. I don't have the time for your halfwitted attempt at humour.");
+            return;
+        }
+        ~chatplayer("<p,neutral>Correction, the key that was in your possession.");
+        ~chatnpc("<p,neutral>My key, where is it? You stole it?");
+        ~chatnpc("<p,neutral>Return that key to me now!");
+        if (inv_total(inv, hauntedmine_lift_key) < 1) {
+            ~chatplayer("<p,neutral>I seem to have misplaced it, sorry.");
+            ~chatnpc("<p,neutral>Arrrrrrrgh, you're unbelievable. Get out of my sight.");
+            return;
+        }
+        if (~p_choice2("Ok, I've finished with it now anyway.", 1, "Actually maybe I'll just keep hold of it for now.", 2) = 1) {
+            ~chatplayer("<p,neutral>Ok, I've finished with it now anyway.");
+            inv_del(inv, hauntedmine_lift_key, 1);
+            ~chatnpc("<p,neutral>Good, maybe all is not lost, despite your apparent lack of common sense.");
+            ~chatplayer("<p,neutral>Er... you're welcome?");
+        } else {
+            ~chatplayer("<p,neutral>Actually maybe I'll just keep hold of it for now.");
+            ~chatnpc("<p,neutral>Meddling fool, there are bigger things at stake here than you and your petty thieving intellect can understand.");
+            ~chatplayer("<p,neutral>Fine, don't believe me.");
+        }
+    case 2 :
+        ~chatplayer("<p,neutral>What powers does the salve amulet have?");
+        ~chatnpc("<p,neutral>From what I have heard they would be put to best use in the slaying of the evil undead, the zombies and skeletons that walk this land.");
+        ~chatplayer("<p,neutral>Thanks for the tip.");
+}
+
+// Pickpocket. No roll, no stun: the transcript shows only these three outcomes; no source found
+// for a failure.
+[opnpc3,saradominist_zealot]
+if (inv_total(inv, hauntedmine_lift_key) > 0) {
+    mes("I've already picked his pockets.");
+    return;
+}
+if (%hauntedmine_heardaboutkey = 0) {
+    mes("I doubt he's got much of value on him.");
+    return;
+}
+inv_add(inv, hauntedmine_lift_key, 1);
+mes("You pick the zealot's pocket and retrieve a small silvery key.");
