@@ -16,6 +16,9 @@ use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
 
+/// interface 178, quest_intro, and its Yes button (startyes_layer).
+const QUEST_INTRO: u16 = 178;
+const START_YES: i32 = (178 << 16) | 73;
 const FLETCHING: usize = 9;
 const SMITHING: usize = 13;
 const RUNECRAFT: usize = 20;
@@ -126,8 +129,17 @@ fn the_monk_gives_the_quest() {
     runner::on_loaded_engine(|engine| {
         let mut client = visitor(engine, MONK, 0, &[]);
         let nid = npc(engine, MONK, &["devious_monk_hooded", "devious_monk_hooded_visable"]);
-        let t = talk(engine, &mut client, nid, &["Accept Quest"]);
-        said(&t, &["Good day to you, adventurer. Could you spare the time to help me?"]);
+        talk_to(&mut client, nid);
+        let opening = converse(engine, &mut client, &[], 120);
+        said(&opening, &["Good day to you, adventurer. Could you spare the time to help me?"]);
+        assert!(
+            engine.harness_player(client.pid).unwrap().is_interface_open(QUEST_INTRO),
+            "the quest-start window opens"
+        );
+        assert_eq!(stage(engine, &client), 0, "not started before Yes");
+        client.if_button(1, START_YES, 0xFFFF, TypeId::NULL);
+        let t = converse(engine, &mut client, &[], 120);
+        said(&t, &["Our warriors are facing new and dangerous threats, we need a specially designed weapon to be victorious. If you could help by building one of these weapons you will help to ensure victory is ours."]);
         assert_eq!(stage(engine, &client), 10, "Devious Minds started");
         no_errors(engine, "the start");
     });
@@ -167,7 +179,7 @@ fn the_orb_goes_in_a_pouch_and_the_pouch_is_checked() {
 fn the_dead_monk_is_searched() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let mut client = visitor(engine, MONK, 30, &[]);
+        let mut client = visitor(engine, MONK, 30 | (1 << 27), &[]);
         let nid = npc(engine, MONK, &["devious_monk_dead", "devious_monk_dead_visable", "devious_monk_hooded"]);
         let t = talk(engine, &mut client, nid, &[]);
         said(&t, &["The poor guy appears to have been killed by powerful magic!"]);
@@ -201,6 +213,10 @@ fn sir_tiffy_completes_the_quest_with_the_2011_rewards() {
         };
         talk_to(&mut client, nid);
         let mut t = converse(engine, &mut client, &[], 120);
+        for _ in 0..3 {
+            let more = converse(engine, &mut client, &[], 120);
+            t.texts.extend(more.texts);
+        }
         for _ in 0..20 {
             engine.cycle();
             let packets = client.packets();

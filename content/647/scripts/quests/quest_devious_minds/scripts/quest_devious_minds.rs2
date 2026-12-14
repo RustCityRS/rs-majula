@@ -10,6 +10,9 @@
 [opnpc1,devious_monk_hooded_visable] @devious_monk_talk;
 
 [label,devious_monk_talk]
+if (%devious_monk = ^devious_monk_dead) {
+    @devious_monk_search;
+}
 if (%devious_main = ^devious_not_started) {
     ~chatnpc("<p,neutral>Good day to you, adventurer. Could you spare the time to help me?");
     ~chatplayer("<p,quiz>That depends. What's in it for me?");
