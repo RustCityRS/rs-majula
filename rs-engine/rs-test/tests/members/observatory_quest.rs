@@ -46,7 +46,7 @@ fn visitor(
                 n.npc.uid.nid(),
                 n.npc.pathing.coord.x(),
                 n.npc.pathing.coord.z(),
-                n.npc.pathing.coord.level(),
+                n.npc.pathing.coord.y(),
             )
         })
         .expect("npc is spawned");
