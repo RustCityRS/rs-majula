@@ -1,0 +1,390 @@
+// Lunar Diplomacy: the Lady Zay voyage. Every line is the 2013 transcript's (rev 8495653; the quest
+// is unchanged since 2011). Stage numbers, who stays silent when, and which menu options are left
+// out are ours (no source): see ^lunar_aboard and the following constants.
+
+[proc,lunar_chatnpc](string $name, npc $npc, string $string)
+facesquare(npc_coord);
+if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) {
+    npc_setmode(playerfaceclose);
+}
+~chatnpc_specific($name, $npc, $string);
+
+[proc,lunar_bentley](string $string)
+~lunar_chatnpc("Captain Bentley", lunar_pirate_captain_1op, $string);
+
+[proc,lunar_parrot](string $string)
+~lunar_chatnpc("Parrot", lunar_captains_parrot, $string);
+
+[proc,lunar_jack](string $string)
+~lunar_chatnpc("'Bird's-Eye' Jack", lunar_pirate_navigator, $string);
+
+[opnpc1,lunar_pirate_captain]
+def_int $stage = %lunar_quest_main;
+if ($stage = ^lunar_aboard) {
+    @lunar_bentley_stowaway;
+} else if ($stage = ^lunar_circled) {
+    @lunar_bentley_circles;
+} else if ($stage = ^lunar_met_jack) {
+    @lunar_bentley_again;
+} else if ($stage = ^lunar_symbols_done) {
+    @lunar_bentley_sail;
+}
+
+[label,lunar_bentley_stowaway]
+~chatplayer("<p,neutral>Aye-aye cap'n!");
+~lunar_bentley("<p,neutral>Hmmmm? I don't recognise you as one of my men, what are you doing aboard by ship?");
+~lunar_parrot("<p,neutral>Stowaway! Stowaway! *Squark*");
+~chatplayer("<p,neutral>Oh, Lokar offered me a journey. He said you could take me to the island of the Moon Clan.");
+~lunar_bentley("<p,neutral>Oh he DID, did he? (sigh) I sometimes regret ever allowing that vagabond to join the crew. He has a very bad work ethic, and I have to say his attitude can be very confrontational.");
+~lunar_parrot("<p,neutral>Lokar's a loser! *Brakawk*!");
+~chatplayer("<p,neutral>So... You won't take me to Lunar Isle?");
+~lunar_bentley("<p,neutral>Well now, I didn't say that. We are returning there again soon anyway, as our last visit was most profitable. In fact as soon as our boys are finished loading stocks we should be ready to depart! Now, as captain of this ship I feel I must play host, even if you aren't exactly a welcome guest, so was there anything you wished to know?");
+@lunar_bentley_menu;
+
+[label,lunar_bentley_menu]
+switch_int(~p_choice4("What can you tell me something about this 'Moon Clan'?", 1, "I was hoping you could tell me a bit about your ship.", 2, "Can we sail to Lunar Isle now?", 3, "No, actually. I don't really want to know anything that you can tell me.", 4)) {
+    case 1 : @lunar_bentley_moon_clan;
+    case 2 : @lunar_bentley_ship;
+    case 3 : @lunar_bentley_set_sail;
+    case default : return;
+}
+
+[label,lunar_bentley_moon_clan]
+~chatplayer("<p,neutral>So... What can you tell me something about this 'Moon Clan'? It all seems very mysterious I must say...");
+~lunar_bentley("<p,neutral>The Moon Clan? Oh, very fine people. Very hospitable. We had heard that they are very wary of strangers, and dislike people just showing up on their island, but when we sent a landing party aboard they all seemed more than happy to see us. Well, they even threw a big festival in our honour! Anyway, they had a large supply of items that we felt we could use on the high seas, so we made a few trades with them, and were on our way.");
+~chatplayer("<p,neutral>What kinds of items?");
+~lunar_bentley("<p,neutral>Well, I'm not sure how much you've heard about them, but they are magical experts. They sold us many runestones, as well as a few good luck charms and talismans and such to help us on our voyage. Yes, they might have been a little secretive about that strange temple, and the old lodge of their in town, and I must say they certainly have the strangest house I have ever seen in my life in their little village, but it was a pleasant trip all round, and I look forward to trading there again in the future. After all, it's not everywhere that a pirate captain and his crew can rest ashore without having to worry about the authorities catching them, is it?");
+~lunar_parrot("<p,neutral>Fight the law! *Squawk*");
+~chatplayer("<p,neutral>No, I guess it isn't.");
+~lunar_bentley("<p,neutral>Was there anything else you wished to ask me about while I'm not busy?");
+@lunar_bentley_menu;
+
+[label,lunar_bentley_ship]
+~chatplayer("<p,neutral>I was hoping you could tell me a bit about your ship. I must say, it's really very impressive.");
+~lunar_bentley("<p,neutral>Ah, a connoisseur! Yes, she's named the Lady Zay, and I may say, is one of the finest ships to ever sail the seas! It was a steal from the Karamjan shipyards. And when I say it was a steal, I mean to say that myself and some of the lads broke in and stole it one night. I don't know who they were building these warships for, but whoever it was seemed to be a little on the short side. We had to do a little remodelling of the doors and rooms so that we didn't have to crouch around everywhere, but I've finally got here just how I want her, and we have enough cannons down below decks to bombard a small town I'd wager!");
+~lunar_parrot("<p,neutral>*Brawwwwwwk* I want guns, lots of guns! I want guns, lots of guns!");
+~chatplayer("<p,neutral>I used to own my own ship you know... It was called the Lady Lumbridge if I remember correctly... I wonder what happened to it...");
+~lunar_bentley("<p,neutral>Interesting. You never struck me as being Captain material, but I guess there's a ship out there for everyone... The Lady Zay is certainly a big step up from my last ship anyway.");
+~chatplayer("<p,neutral>Your last ship? Why, what was wrong with it?");
+~lunar_bentley("<p,neutral>Well, it just wasn't sturdy enough! I was on a perfectly routine raiding expedition to the east of here, when we ran into a squall, that pushed us towards the rocky shore. A few select men and myself managed to escape with our lives intact on a small row boat, but the rest of my crew were washed ashore as the ship was wrecked on those jagged rocks. Ah yes, it was a tragedy... To lose such a fine ship in such an insulting manner...");
+~chatplayer("<p,neutral>And of course the rest of your crew...");
+~lunar_bentley("<p,neutral>Who? Oh. Yes. The crew. Yes, it was a tragedy. I'd paid them in advance you know, I'll never see that money again!");
+~chatplayer("<p,neutral>Um... no, I actually meant it was a shame that so many of your crew must have died in the shipwreck.");
+~lunar_bentley("<p,neutral>Was it? Well, if you say so. Actually, the last I had heard quite a few of them had survived, and had set up a little hideaway next to the remains of the shipwreck. If you're particularly worried about them, perhaps you might like to go and pay them a visit someday, and make sure to bring a lot of easily transferable wealth with you. They love people visiting with easily transferable wealth. Now, was there something you wished to talk to me about? Time is pressing on and we really need to set sail soon if we want to make the most of the winds.");
+~lunar_parrot("<p,neutral>*Squawk* Move it or lose it, move it or lose it.");
+@lunar_bentley_menu;
+
+[label,lunar_bentley_set_sail]
+~chatplayer("<p,neutral>Can we sail to Lunar Isle now? I must say, it all sounds very intriguing over there...");
+~lunar_bentley("<p,neutral>As long as you keep your Seal of Passage with you at all times while you are on the island you should be okay, even if you are a Fremennik. I'm not kidding, they are a very dangerous people, and it would NOT be wise for you to travel there without your Seal Of Passage marking you as a diplomat.");
+~chatplayer("<p,neutral>Okay, keep my Seal with me at all times, check. Can we go now?");
+~lunar_bentley("<p,neutral>Ah, yes indeed! The winds seem good, so let's make a move!");
+~lunar_parrot("<p,neutral>She's blowing a storm, cap'n! *Brarrrrrrk*");
+~lunar_bentley("<p,neutral>Well... THAT was deduced strange!");
+~chatplayer("<p,neutral>Um... Way to sail a boat?");
+~lunar_parrot("<p,neutral>*Squawk* Way to sail a boat! Way to sail a boat! *Brarrrk*");
+~lunar_bentley("<p,neutral>This... This is VERY strange!");
+%lunar_quest_main = ^lunar_circled;
+
+[label,lunar_bentley_circles]
+~lunar_bentley("<p,neutral>I... I don't understand... This is all very strange...");
+~chatplayer("<p,neutral>That was possibly the most pointless journey I have ever taken in my life.");
+~lunar_bentley("<p,neutral>That course was plotted, we had a fair tailwind the whole journey... BUT WE HAVEN'T BUDGED AN INCH! I just don't understand it... Maybe you should speak with Jack.");
+~chatplayer("<p,neutral>Who?");
+~lunar_bentley("<p,neutral>Our navigator. He's at the rear of the ship, one floor below deck.");
+~lunar_parrot("<p,neutral>Below deck, below deck.");
+
+[label,lunar_bentley_again]
+~lunar_bentley("<p,neutral>Hello again.");
+~chatplayer("<p,neutral>Hey there captain.");
+~lunar_bentley("<p,neutral>What are you wanting now?");
+~chatplayer("<p,neutral>Perhaps the navigator made a mistake when he plotted the course?");
+~lunar_bentley("<p,neutral>Hmmm, you think so? Perhaps I'd better ask him about that... But... His course looked true... I just don't understand...");
+~chatplayer("<p,neutral>I'll go ask him what happened for you, Captain.");
+~lunar_bentley("<p,neutral>You will? Well, thank you! You're very helpful for a stowaway! He's one floor below deck. To the rear of the ship.");
+~lunar_parrot("<p,neutral>Stowaway! Stowaway! *Squark*");
+~chatplayer("<p,shock>I'M NOT A STOWAWAY! GAH!");
+%lunar_quest_main = ^lunar_asked_bentley;
+
+[label,lunar_bentley_sail]
+~chatplayer("<p,neutral>The jinx should be gone now!");
+~lunar_bentley("<p,neutral>Really? Good work, landlubber!");
+~chatplayer("<p,neutral>No worries. It was all down to the cabin boy, it seems.");
+~lunar_bentley("<p,neutral>Pesky kid. Ah, but I remember when I was a cabin boy. Many years ago, I started off as...");
+~chatplayer("<p,neutral>Spare me the life story, can we go now?");
+~lunar_bentley("<p,neutral>No need to be rude.");
+~chatplayer("<p,neutral>Sorry.");
+~lunar_bentley("<p,neutral>Very well. It's off we go!");
+p_telejump(^lunar_isle_ship_arrival);
+~lunar_bentley("<p,neutral>Here we are! Lunar Isle!");
+~chatplayer("<p,neutral>Thanks Cap'n.");
+%lunar_quest_main = ^lunar_at_isle;
+
+[opnpc1,lunar_pirate_navigator_multi]
+def_int $stage = %lunar_quest_main;
+if ($stage = ^lunar_circled | $stage = ^lunar_met_jack) {
+    ~chatplayer("<p,neutral>Hey, are you the navigator?");
+    ~lunar_jack("<p,neutral>That I am. Why?");
+    ~chatplayer("<p,neutral>Think you can navigate us a course on this ship that isn't a BIG STUPID CIRCLE?");
+    ~lunar_jack("<p,neutral>I'm SURE I don't know what you mean!");
+    ~chatplayer("<p,neutral>C'mon now... If you're the navigator, then it stands to reason it's your fault we didn't sail anywhere!");
+    ~lunar_jack("<p,neutral>Now listen here bucko, my course was true, like all my others, and if you have a problem with how I do my job, then you'd better go and speak to the Captain about it, because I don't appreciate a stowaway wandering in here and criticising me!");
+    ~chatplayer("<p,neutral>Well maybe I will go and talk to the Captain about you.");
+    ~lunar_jack("<p,neutral>You'd better do that then.");
+    ~chatplayer("<p,neutral>Fine, I will.");
+    ~lunar_jack("<p,neutral>Well do it.");
+    ~chatplayer("<p,neutral>I am, watch, here I go.");
+    ~lunar_jack("<p,neutral>Oh, I'm sooooo scared now.");
+    ~chatplayer("<p,neutral>Yeah, you'd better be.");
+    ~lunar_jack("<p,neutral>But you're still here.");
+    ~chatplayer("<p,neutral>Yeah, but not for long.");
+    ~lunar_jack("<p,neutral>Well you better go then.");
+    ~chatplayer("<p,neutral>Fine, I'm gone.");
+    if ($stage = ^lunar_circled) {
+        %lunar_quest_main = ^lunar_met_jack;
+    }
+} else if ($stage >= ^lunar_asked_bentley & $stage < ^lunar_at_isle) {
+    @lunar_jack_jinx;
+}
+
+[label,lunar_jack_jinx]
+~chatplayer("<p,neutral>So... Call yourself a navigator huh? Way to plot a course that's a big circle!");
+~lunar_jack("<p,neutral>Frankly sirrah your rudeness is quite appalling! My calculations and plotted course were expertly calculated, and there can be only one reason why the ship has failed to arrive at its expected destination.");
+~chatplayer("<p,neutral>Oh really? What's that then? Wrong kind of waves? Your steering wheel got stuck?");
+~lunar_jack("<p,neutral>I do not have to take this kind of abuse from a common stowaway.");
+~chatplayer("<p,neutral>I'll have you know that I am a personal friend of the Captain, and he himself invited me aboard for a small cruise around Lunar Isle along with a variety of local delicacies and beverages!");
+~lunar_jack("<p,neutral>Really? You don't seem like the type he would make friends with.");
+~chatplayer("<p,neutral>Oh, absolutely. Me and him go way back. Waaaaaay back. We're like... apples and custard. Everybody says so. Yup, me and Captain Renney, we're a team.");
+~lunar_jack("<p,neutral>You mean Captain Bentley?");
+~chatplayer("<p,neutral>Right. Bentley. That's what I said.");
+~lunar_jack("<p,neutral>No you didn't. You called him Captain Renney.");
+~chatplayer("<p,neutral>Oh, yeah, it's like a nickname. Only his friends are allowed to call him that.");
+~lunar_jack("<p,neutral>Yet I have known him for over 20 years and he has never asked to be referred to as anything except Captain Bentley.");
+~chatplayer("<p,neutral>Wow, he must hate you.");
+~lunar_jack("<p,neutral>And indeed, he has never mentioned any stowaway looking vagabonds as friends.");
+~chatplayer("<p,neutral>Well, that's all beside the point. It's all your fault and I'm going to make sure the Captain fizzles your gizzard, or whatever it is you pirate types do to each other.");
+~lunar_jack("<p,neutral>But it wasn't my fault! Look, see for yourself! All co-ordinates for the journey are carefully plotted to all visible waypoints and landmasses! There can be only one POSSIBLE explanation why the ship hasn't reached its destination, as I mentioned before!");
+~chatplayer("<p,neutral>Oh really? And what would that be then? And you had better be good, or Captain Renney is going to shiver your timbers for good!");
+~lunar_jack("<p,neutral>You mean Captain Bentley?");
+~chatplayer("<p,neutral>Right. Whatever. Carry on.");
+~lunar_jack("<p,neutral>Magic. It must be magic. Somebody must have jinxed our ship, but I have no idea who would have done that or why. Although your highly suspicious behaviour towards me, and the mysterious sudden appearance on board at the *exact time* that this jinx appears to have been brought upon us would seem to make you the obvious candidate. And we all know what we do to someone who is a jinx.");
+~chatplayer("<p,neutral>Uh... We do?");
+~lunar_jack("<p,neutral>Oh, I'm sure your good friend Captain Bentley has told you all about the last jinx we had on board.");
+~chatplayer("<p,neutral>Oh, absolutely he did, yes. I just uh, have these lapses in memory occasionally.");
+~lunar_jack("<p,neutral>Oh, it was horrible. I never knew the human body could contain so many mackerel. And then that thing they did with the tinderbox and the cheese... I still wake up with nightmares about that sometimes...");
+~chatplayer("<p,neutral>Er... Right. I'd better go find that jinx before someone else accuses me of this being my fault.");
+if (%lunar_quest_main = ^lunar_asked_bentley) {
+    %lunar_quest_main = ^lunar_jinx_told;
+}
+
+[opnpc1,lunar_pirate_lookout]
+if (%lunar_quest_main < ^lunar_jinx_told | %lunar_quest_main >= ^lunar_at_isle) {
+    return;
+}
+~chatplayer("<p,neutral>Hello there. So, I'm wondering if you know anything about a jinx at all?");
+~lunar_chatnpc("'Eagle-eye' Shultz", lunar_pirate_lookout, "<p,neutral>A jinx you say? Argh, those are evil things!");
+~chatplayer("<p,neutral>Quick question: What exactly is a jinx anyway?");
+~lunar_chatnpc("'Eagle-eye' Shultz", lunar_pirate_lookout, "<p,neutral>Ah, well they take many forms. Sometimes it just be a person with such staggeringly bad luck that everything they do or say invariably leads them into trouble and commotion, through no fault of their own. Everything they touch will always bring them misery, and everything they think they have achieved will always end in disaster.");
+~chatplayer("<p,neutral>Hmmm.");
+~lunar_chatnpc("'Eagle-eye' Shultz", lunar_pirate_lookout, "<p,neutral>But then there is the other kind of jinx, the even worse kind. It is a curse put upon someone, often attached to an object of some kind, and is done deliberately, so that misfortune will always follow the owner of that object.");
+~chatplayer("<p,neutral>So why is it such a big deal to sailors?");
+~lunar_chatnpc("'Eagle-eye' Shultz", lunar_pirate_lookout, "<p,neutral>Ah, well now. When you're on land, bad luck can be an annoyance, and possibly even bring you grief, but is rarely deadly. A jinx on land may fall over tree roots, or lose their coins down a drain, or some other irritation. But at sea! With nothing saving you from the cold murky death of drowning except the wood below your feet? Why, jinxes can kill not just you, but the entire crew of a ship! They are an evil thing indeed, and the only thing you can do to save yourself and your crew is to forcibly remove the jinx from the ship as soon as possible. Dead or alive. Or casting some kind of anti-curse magic upon the jinxed item might work, but to be honest, throwing them over board is quicker.");
+~chatplayer("<p,neutral>Wait, so someone with magical powers can deliberately place a jinx upon someone or something?");
+~lunar_chatnpc("'Eagle-eye' Shultz", lunar_pirate_lookout, "<p,neutral>Oh, yes. But they would have to be a very magical and very evil person to risk the lives of an entire ship over some trivial matter.");
+~chatplayer("<p,neutral>Someone highly magical like, oh, let's say for the sake of argument, the inhabitants of Lunar Isle, a.k.a. the Moon Clan?");
+~lunar_chatnpc("'Eagle-eye' Shultz", lunar_pirate_lookout, "<p,neutral>Well, I suppose so... But for them to curse our entire boat? Someone from the landing party must have done something highly offensive to them at the feast for them to place such an evil enchantment that risks the lives of the entire crew.");
+~chatplayer("<p,neutral>So somebody from the landing party must have gotten themselves jinxed... Thanks a lot 'Eagle-eye', you've been extremely helpful.");
+if (%lunar_quest_main = ^lunar_jinx_told) {
+    %lunar_quest_main = ^lunar_shultz_done;
+}
+
+[opnpc1,lunar_pirate_cook]
+if (%lunar_quest_main < ^lunar_shultz_done | %lunar_quest_main >= ^lunar_at_isle) {
+    return;
+}
+~chatplayer("<p,neutral>Hello there!");
+~lunar_chatnpc("'Beefy' Burns", lunar_pirate_cook, "<p,neutral>Sorry, the galley's closed for restockings! Yer'll hafta come back later if'n ye be wanting food!");
+~chatplayer("<p,neutral>Actually, I'm not after food, I'm after information...");
+~lunar_chatnpc("'Beefy' Burns", lunar_pirate_cook, "<p,neutral>Wussat? Some kind of alkyhol? If'n it ain't grog I don't be stocking it!");
+~chatplayer("<p,neutral>...Can I just ask you a few questions?");
+~lunar_chatnpc("'Beefy' Burns", lunar_pirate_cook, "<p,neutral>Aye, that yer may, long'n as yer don't mind me carrying on with me restockings while we talk.");
+~chatplayer("<p,neutral>No, that's fine. I appreciate your time. So... I have reason to believe that a jinx has befallen the ship due to someone offending the Moon Clan somehow... I was wondering if you knew anything about that...");
+~lunar_chatnpc("'Beefy' Burns", lunar_pirate_cook, "<p,neutral>The Moon Clan yer say? Ah, well I dinna know much about them folks, when everyone else went to that there big old feast I stayed aboard the ship... I gots ter be honest, I never trust any food I ain't prepared meself!");
+~chatplayer("<p,neutral>Wait... So the whole crew except yourself were at a big feast on Lunar Isle? Was there drink involved at this feast?");
+~lunar_chatnpc("'Beefy' Burns", lunar_pirate_cook, "<p,neutral>Aye, ter be sure!");
+~chatplayer("<p,neutral>So a bunch of drunk pirates feasting on Lunar Isle. I think I have my suspect for when the Moon Clan were offended. Thanks for the help there, Beefy!");
+if (%lunar_quest_main = ^lunar_shultz_done) {
+    %lunar_quest_main = ^lunar_beefy_done;
+}
+
+[opnpc1,lunar_pirate_generic_pirate_9]
+if (%lunar_quest_main < ^lunar_beefy_done | %lunar_quest_main >= ^lunar_at_isle) {
+    return;
+}
+~chatplayer("<p,neutral>I have a couple of question to ask you about the big feast on Lunar Isle you went to last time you went there.");
+~lunar_chatnpc("'Lecherous' Lee", lunar_pirate_generic_pirate_9, "<p,neutral>Aaaahhhh yes... I was quite taken with their hospitality!");
+~chatplayer("<p,neutral>Did you see anyone being rude to the Moon Clan at all?");
+~lunar_chatnpc("'Lecherous' Lee", lunar_pirate_generic_pirate_9, "<p,neutral>Well, we were all in high spirits, but I certainly didn't see anything like that going on.");
+~chatplayer("<p,neutral>And I don't suppose you saw anyone slip away in the middle of the festival or anything?");
+~lunar_chatnpc("'Lecherous' Lee", lunar_pirate_generic_pirate_9, "<p,neutral>Other than the First Mate, no I didn't see anyone slip away from the feast.");
+~chatplayer("<p,neutral>Okay, tha- Wait, you say you saw the First Mate slip away in the middle of the feast?");
+~lunar_chatnpc("'Lecherous' Lee", lunar_pirate_generic_pirate_9, "<p,neutral>That I did. I don't think he saw me see him leave, but it was definitely him. I watched him head towards our ship, and he came back, oh, I don't know, twenty minutes later or so. I doubt anyone else saw it, he just slipped away in the midst of the festivities.");
+~chatplayer("<p,neutral>Thank you, you've been very helpful.");
+~lunar_chatnpc("'Lecherous' Lee", lunar_pirate_generic_pirate_9, "<p,neutral>No problem.");
+if (%lunar_quest_main = ^lunar_beefy_done) {
+    %lunar_quest_main = ^lunar_lee_done;
+}
+
+[opnpc1,lunar_pirate_first_mate]
+if (%lunar_quest_main < ^lunar_lee_done | %lunar_quest_main >= ^lunar_at_isle) {
+    return;
+}
+~chatplayer("<p,neutral>So... Finally we get to the truth... MISTER Davey-boy. IF that's even your REAL name.");
+~lunar_chatnpc("First mate 'Davey-boy'", lunar_pirate_first_mate, "<p,neutral>Hmmm? You're finally confessing to being a stowaway and a jinx?");
+~chatplayer("<p,neutral>What? NO. No, Davey, this is about YOU! This is about your LIES and your BAD behaviour!");
+~lunar_chatnpc("First mate 'Davey-boy'", lunar_pirate_first_mate, "<p,neutral>Oh, what on Gielinor are you on about now?");
+~chatplayer("<p,neutral>I know your SECRET Mr first mate! I know that you are a PHONY! I know that you were NOT where you claimed to be on the night in question!");
+~lunar_chatnpc("First mate 'Davey-boy'", lunar_pirate_first_mate, "<p,neutral>Night in question? Phony? Secret? What ARE you blathering about now?");
+~chatplayer("<p,neutral>Oh, come come, Davey-boy! It is too late to weasel your way out of this one!");
+~lunar_chatnpc("First mate 'Davey-boy'", lunar_pirate_first_mate, "<p,neutral>I have absolutely no idea what on earth you are talking about.");
+~chatplayer("<p,neutral>Oh, you know... your ALIBI?!?!");
+~lunar_chatnpc("First mate 'Davey-boy'", lunar_pirate_first_mate, "<p,neutral>Alibi?");
+~chatplayer("<p,neutral>YOU know. How you told me that you were at that feast on Lunar Isle ALL night? Well, let me tell YOU that you are a LIAR! I have an eyewitness that SAW you leave the feast, and go off and do who-know-what for a good TWENTY MINUTES! I think it is time to come clean, Davey-boy. I think we should hear the truth.");
+~lunar_chatnpc("First mate 'Davey-boy'", lunar_pirate_first_mate, "<p,neutral>What? Well of COURSE I was at that feast all ni... Hmmmm. You know, now that you come to mention it, you are correct, I did leave the feast.");
+~chatplayer("<p,neutral>AH-HA! I KNEW IT!");
+~lunar_chatnpc("First mate 'Davey-boy'", lunar_pirate_first_mate, "<p,neutral>Oh, do calm down, it was nothing particularly interesting. I merely had to inspect the rigging was secure before the ship was docked securely for the night. It's one of those things you have to do, in case a storm blows up while we're asleep and yanks the ship off to sea unattended.");
+~chatplayer("<p,neutral>So why didn't you tell me this before?");
+~lunar_chatnpc("First mate 'Davey-boy'", lunar_pirate_first_mate, "<p,neutral>Well, clearly it slipped my mind. It's not one of my usual responsibilities, so obviously I didn't think much of it.");
+~chatplayer("<p,neutral>Wait, what do you mean it's not one of your usual responsibilities?");
+~lunar_chatnpc("First mate 'Davey-boy'", lunar_pirate_first_mate, "<p,neutral>It's the cabin boys' job to make sure that the rigging and sails have been safely secured before disembarking the ship. Pirates Regulation #445-328.");
+~chatplayer("<p,neutral>So why didn't he?");
+~lunar_chatnpc("First mate 'Davey-boy'", lunar_pirate_first_mate, "<p,neutral>I have no idea. I couldn't find him at the feast, so I left to secure them myself.");
+~chatplayer("<p,neutral>Wait, so he wasn't even at the feast?");
+~lunar_chatnpc("First mate 'Davey-boy'", lunar_pirate_first_mate, "<p,neutral>Not that I could see, no. And I do recall I spent some good time looking for him.");
+~chatplayer("<p,neutral>So the cabin boy wasn't at the feast at all? WHY DIDN'T YOU TELL ME EARLIER?!?!");
+~lunar_chatnpc("First mate 'Davey-boy'", lunar_pirate_first_mate, "<p,neutral>I suppose it slipped my mid. Surely it can't be of any importance, a runt like that?");
+~chatplayer("<p,neutral>It's only the single most important thing you've said to me since I've met you!");
+~lunar_chatnpc("First mate 'Davey-boy'", lunar_pirate_first_mate, "<p,neutral>If you say so.");
+~chatplayer("<p,neutral>Well, I guess this explains why the Cabin Boy's been acting so suspiciously... I'd better go and have a word with him!");
+if (%lunar_quest_main = ^lunar_lee_done) {
+    %lunar_quest_main = ^lunar_davey_done;
+}
+
+[opnpc1,lunar_pirate_cabin_boy]
+def_int $stage = %lunar_quest_main;
+if ($stage = ^lunar_davey_done) {
+    ~chatplayer("<p,neutral>It was you!");
+    ~lunar_chatnpc("Cabin boy", lunar_pirate_cabin_boy_base_config, "<p,neutral>Me?");
+    ~chatplayer("<p,neutral>Yes, you left in the middle of the feast, what did you do? You're a spy for the Moon Clan aren't you.");
+    ~lunar_chatnpc("Cabin boy", lunar_pirate_cabin_boy_base_config, "<p,neutral>No!");
+    ~chatplayer("<p,neutral>Admit it!");
+    ~lunar_chatnpc("Cabin boy", lunar_pirate_cabin_boy_base_config, "<p,neutral>But...");
+    ~chatplayer("<p,neutral>I'll go get the captain, a plank and a hungry shark!");
+    ~lunar_chatnpc("Cabin boy", lunar_pirate_cabin_boy_base_config, "<p,neutral>Ok, OK! I confess.");
+    ~chatplayer("<p,neutral>Yes! 1-nil to the <displayname()>!");
+    ~lunar_chatnpc("Cabin boy", lunar_pirate_cabin_boy_base_config, "<p,neutral>There's no need to brag! Yes, I left the feast. I was lured by a girl from the Moon Clan, she promised me control of the ship if I did this simple task for her. I couldn't resist. Have you any idea how hard it is being a boy on a ship full of pirates?! I had no idea it would turn out how it has.");
+    ~chatplayer("<p,neutral>What did you ask her to do?");
+    ~lunar_chatnpc("Cabin boy", lunar_pirate_cabin_boy_base_config, "<p,neutral>She showed me some symbols, she then asked me to draw five of them throughout the ship. Some kind of magic jinx. Please don't tell the Captain! He'll kill me! If I ever get to that island again, I'm going to see what she has to say for herself.");
+    ~chatplayer("<p,neutral>I dunno. Some people! I will see what I can do.");
+    ~lunar_chatnpc("Cabin boy", lunar_pirate_cabin_boy_base_config, "<p,neutral>You'll need a special kind of lantern to see them, there are five symbols in total I think. I vaguely remember what I put them on. One was up on a wall. One was on a container. One was on a box of some sort. One was on a support. The last one is hazy, all I remember is that it was big and metal.");
+    ~chatplayer("<p,neutral>You best not be lying!");
+    ~lunar_chatnpc("Cabin boy", lunar_pirate_cabin_boy_base_config, "<p,neutral>I'm not! Honest. Look, I have a lantern and lens here, put them together then light it with a tinderbox. Then you can use it to search the ship for the symbols.");
+    if (inv_freespace(inv) < 2) {
+        // No source for a full backpack: the items are not handed over, the stage stays.
+        mes("You need two free backpack spaces.");
+        return;
+    }
+    inv_add(inv, bullseye_lantern_unlit, 1);
+    inv_add(inv, bullseye_lantern_lens_lunar_quest, 1);
+    %lunar_quest_symbolpres1 = 1;
+    %lunar_quest_symbolpres2 = 1;
+    %lunar_quest_symbolpres3 = 1;
+    %lunar_quest_symbolpres4 = 1;
+    %lunar_quest_symbolpres5 = 1;
+    %lunar_quest_main = ^lunar_confessed;
+}
+// No source for a player who lost the lantern or lens: he hands them over again (ours).
+if ($stage >= ^lunar_confessed & $stage < ^lunar_symbols_done) {
+    if (inv_total(inv, bullseye_lantern_unlit) + inv_total(inv, bullseye_lantern_unlit_lunar_quest) + inv_total(inv, bullseye_lantern_lit_lunar_quest) = 0 & inv_freespace(inv) > 0) {
+        inv_add(inv, bullseye_lantern_unlit, 1);
+    }
+    if (inv_total(inv, bullseye_lantern_lens_lunar_quest) + inv_total(inv, bullseye_lantern_unlit_lunar_quest) + inv_total(inv, bullseye_lantern_lit_lunar_quest) = 0 & inv_freespace(inv) > 0) {
+        inv_add(inv, bullseye_lantern_lens_lunar_quest, 1);
+    }
+}
+
+// The lens in the lantern: the two orders of use (ours: the cache gives no recipe).
+[opheldu,bullseye_lantern_lens_lunar_quest]
+if (last_useitem = bullseye_lantern_unlit) {
+    @lunar_fit_lens(last_slot, last_useslot);
+} else {
+    ~displaymessage(^dm_default);
+}
+
+[opheldu,bullseye_lantern_unlit]
+if (last_useitem = bullseye_lantern_lens_lunar_quest) {
+    @lunar_fit_lens(last_useslot, last_slot);
+} else {
+    ~displaymessage(^dm_default);
+}
+
+[label,lunar_fit_lens](int $lens_slot, int $lantern_slot)
+inv_delslot(inv, $lens_slot);
+inv_delslot(inv, $lantern_slot);
+inv_add(inv, bullseye_lantern_unlit_lunar_quest, 1);
+
+// The tinderbox lights the quest lantern (no product param on it, so firemaking.rs2's own label).
+[label,lunar_light_lantern]
+if (stat(firemaking) < 49) {
+    mes("You need to have a Firemaking level of 49.");
+    return;
+}
+inv_del(inv, bullseye_lantern_unlit_lunar_quest, 1);
+inv_add(inv, bullseye_lantern_lit_lunar_quest, 1);
+mes("You light the lantern.");
+
+// Rubbing out a symbol: the lit lantern on the loc. The 2013 transcript's All Purpose Jinx-Remover.
+[oplocu,quest_lunar_support_symbol_multi] @lunar_rub_symbol(1);
+[oplocu,quest_lunar_cannon_symbol_multi] @lunar_rub_symbol(2);
+[oplocu,quest_lunar_sack_pile_symbol_multi] @lunar_rub_symbol(3);
+[oplocu,quest_lunar_wallchart_symbol_multi] @lunar_rub_symbol(4);
+[oplocu,quest_lunar_chest_symbol_multi] @lunar_rub_symbol(5);
+
+[label,lunar_rub_symbol](int $which)
+def_int $seen = 0;
+switch_int($which) {
+    case 1 : $seen = %lunar_quest_symbolpres1;
+    case 2 : $seen = %lunar_quest_symbolpres2;
+    case 3 : $seen = %lunar_quest_symbolpres3;
+    case 4 : $seen = %lunar_quest_symbolpres4;
+    case 5 : $seen = %lunar_quest_symbolpres5;
+}
+if (last_useitem ! bullseye_lantern_lit_lunar_quest | $seen ! 1 | %lunar_quest_main < ^lunar_confessed | %lunar_quest_main >= ^lunar_symbols_done) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>Ah-ha! I've found one!");
+if (~p_choice2("Rub away!", 1, "I'm no cleaner!", 2) ! 1) {
+    return;
+}
+switch_int($which) {
+    case 1 : %lunar_quest_symbolpres1 = 2;
+    case 2 : %lunar_quest_symbolpres2 = 2;
+    case 3 : %lunar_quest_symbolpres3 = 2;
+    case 4 : %lunar_quest_symbolpres4 = 2;
+    case 5 : %lunar_quest_symbolpres5 = 2;
+}
+def_int $done = 0;
+if (%lunar_quest_symbolpres1 = 2) { $done = calc($done + 1); }
+if (%lunar_quest_symbolpres2 = 2) { $done = calc($done + 1); }
+if (%lunar_quest_symbolpres3 = 2) { $done = calc($done + 1); }
+if (%lunar_quest_symbolpres4 = 2) { $done = calc($done + 1); }
+if (%lunar_quest_symbolpres5 = 2) { $done = calc($done + 1); }
+%lunar_quest_main = calc(^lunar_confessed + $done * 2);
+switch_int($done) {
+    case 1 : ~chatplayer("<p,neutral>One down, four more to go!");
+    case 2 : ~chatplayer("<p,neutral>Two down, three more to go!");
+    case 3 : ~chatplayer("<p,neutral>Three down, only two more to go!");
+    case 4 : ~chatplayer("<p,neutral>Four down, only one more to go!");
+    case 5 : ~chatplayer("<p,neutral>That's it, I've removed all the symbols, and hopefully the jinx.");
+}

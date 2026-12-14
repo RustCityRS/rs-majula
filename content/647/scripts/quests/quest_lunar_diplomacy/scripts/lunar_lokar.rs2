@@ -100,5 +100,6 @@ if ($ready = 2) {
 ~chatplayer("<p,neutral>Why yes! Tally-ho!");
 ~chatnpc("<p,neutral>I suppose that will have to do.");
 p_telejump(^lunar_cove_arrival);
+%lunar_quest_main = ^lunar_aboard;
 settimer(lunar_seal, 5);
 ~chatnpc("<p,neutral>Here we are at the Pirates' Cove! You'll find the captain already on board.");

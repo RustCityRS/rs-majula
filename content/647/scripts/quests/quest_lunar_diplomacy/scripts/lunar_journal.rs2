@@ -13,7 +13,17 @@ if (%lunar_quest_main = 0) {
     }
 } else if (%lunar_quest_main = ^lunar_diplomacy_complete) {
     $text = "@red@QUEST COMPLETE!";
+} else if (%lunar_quest_main = ^lunar_aboard) {
+    $text = "@dbl@I have sailed to the @red@Pirates' Cove @dbl@with @red@Lokar Searunner@dbl@. I should speak to the @red@captain @dbl@on board.";
+} else if (%lunar_quest_main < ^lunar_asked_bentley) {
+    $text = "@dbl@The ship sailed in a circle and went nowhere. @red@Captain Bentley @dbl@says I should speak to @red@Jack the navigator@dbl@, below deck at the rear of the ship.";
+} else if (%lunar_quest_main < ^lunar_confessed) {
+    $text = "@dbl@Jack thinks the ship has been @red@jinxed@dbl@. I should question the crew about who might have offended the @red@Moon Clan@dbl@ at their feast.";
+} else if (%lunar_quest_main < ^lunar_symbols_done) {
+    $text = "@dbl@The @red@cabin boy @dbl@confessed to drawing five symbols about the ship. I can find them with the @red@lantern @dbl@and @red@lens @dbl@he gave me, lit with a @red@tinderbox@dbl@, and rub them out.";
+} else if (%lunar_quest_main = ^lunar_symbols_done) {
+    $text = "@dbl@I have rubbed out all five symbols. I should tell @red@Captain Bentley @dbl@so we can sail to @red@Lunar Isle@dbl@.";
 } else {
-    $text = "@dbl@I have sailed to the @red@Pirates' Cove @dbl@with @red@Lokar Searunner@dbl@. The @red@captain @dbl@is on board.";
+    $text = "@dbl@I have sailed to @red@Lunar Isle @dbl@with @red@Captain Bentley@dbl@. I must keep my @red@Seal of Passage @dbl@with me at all times.";
 }
 ~quest_journal("Lunar Diplomacy", $text);
