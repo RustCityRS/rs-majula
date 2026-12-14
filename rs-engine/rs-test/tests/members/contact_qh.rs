@@ -41,8 +41,16 @@ fn set(engine: &mut Engine, client: &HarnessClient, varp: &str, value: i32) {
 }
 
 fn get(engine: &Engine, client: &HarnessClient, varp: &str) -> i32 {
-    let mask = if varp == "contact" { 0xFF } else { -1 };
-    let varp = if varp == "contact" { "contact_master" } else { varp };
+    let mask = match varp {
+        "contact" => 0xFF,
+        "contact_been_downstairs" => 1 << 13,
+        _ => -1,
+    };
+    let varp = if varp.starts_with("contact_been") || varp == "contact" {
+        "contact_master"
+    } else {
+        varp
+    };
     let v = id(engine, "varp", varp);
     engine
         .harness_player(client.pid)
@@ -283,7 +291,7 @@ fn the_barricaded_trapdoor_stays_shut_until_jex_shows_the_trick() {
         for _ in 0..4 {
             engine.cycle();
         }
-        assert_eq!(get(engine, &client, "contact_been_downstairs"), 1);
+        assert_eq!(get(engine, &client, "contact_been_downstairs"), 1 << 13);
         assert_eq!(coord(engine, &client), (51 * 64 + 55, 2, 144 * 64 + 58));
         no_errors(errs);
     });
@@ -299,6 +307,7 @@ fn a_spike_trap_costs_140_to_180_life_points() {
         let loc = id(engine, "loc", "contact_spiketrap_floor");
         let mut client = login(engine, "contact_t3", 20);
         let mut lost = None;
+        let mut seen = Vec::new();
         for _ in 0..30 {
             let player = engine.harness_player_mut(client.pid).unwrap();
             player.stats.levels[16] = 1;
@@ -309,12 +318,14 @@ fn a_spike_trap_costs_140_to_180_life_points() {
             client.packets();
             client.op_loc(1, x, z, loc);
             let t = converse(engine, &mut client, &[], 60);
-            if t.said("You trigger a spike trap!") {
+            seen.push(format!("{:?} {:?}", t.texts, coord(engine, &client)));
+            if life::get(engine, client.pid) < 990 {
+                assert!(t.said("You trigger a spike trap!"), "{:?}", t.texts);
                 lost = Some(990 - life::get(engine, client.pid));
                 break;
             }
         }
-        let lost = lost.expect("a trap in thirty searches");
+        let lost = lost.unwrap_or_else(|| panic!("a trap in thirty searches: {seen:?}"));
         assert!((140..=180).contains(&lost), "lost {lost}");
         no_errors(errs);
     });
