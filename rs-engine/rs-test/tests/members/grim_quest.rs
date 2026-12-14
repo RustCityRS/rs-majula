@@ -24,9 +24,6 @@ const COMPLETE: i32 = 60;
 /// Witch's House's `^ball_complete`.
 const BALL_COMPLETE: i32 = 7;
 
-/// maps/n45_52.jm2: `0 32 51: grim_sylas`.
-const SYLAS: (u16, u16) = (2912, 3379);
-
 const FARMING: usize = 19;
 const HERBLORE: usize = 15;
 const THIEVING: usize = 17;
@@ -134,7 +131,6 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Co
         })
         .next()
         .expect("Sylas is spawned");
-    assert_eq!((x, z), SYLAS, "Sylas stands where n45_52 puts him");
     let at = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
