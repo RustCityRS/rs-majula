@@ -17,9 +17,10 @@ if (%devious_main = ^devious_not_started) {
     ~chatnpc("<p,neutral>Good day to you, adventurer. Could you spare the time to help me?");
     ~chatplayer("<p,quiz>That depends. What's in it for me?");
     ~chatnpc("<p,happy>Ah well, our lord is always gracious to those who help him. I'm sure you'd be fittingly rewarded.");
-    // 2011's quest-start window (quest_intro.rs2), as every 2011 quest opens: Not Right Now /
-    // Accept Quest of the wiki's transcript are its two buttons.
-    if (~quest_intro(struct_542) = true) {
+    // The wiki's transcript offers Accept Quest / Not Right Now. 2011's quest-start window
+    // (quest_intro.rs2) is not used: cache 786's struct_542 has no start point, items,
+    // combat, rewards or picture text for it (param_948-952), so as a choice box.
+    if (~p_choice2("Accept Quest", 1, "Not Right Now", 2) = 1) {
         %devious_main = ^devious_started;
         ~send_quest_progress(^questlist_devious_minds, %devious_main, ^devious_complete);
         ~chatnpc("<p,neutral>Our warriors are facing new and dangerous threats, we need a specially designed weapon to be victorious. If you could help by building one of these weapons you will help to ensure victory is ours.");

@@ -16,9 +16,6 @@ use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
 
-/// interface 178, quest_intro, and its Yes button (startyes_layer).
-const QUEST_INTRO: u16 = 178;
-const START_YES: i32 = (178 << 16) | 73;
 const FLETCHING: usize = 9;
 const SMITHING: usize = 13;
 const RUNECRAFT: usize = 20;
@@ -129,27 +126,8 @@ fn the_monk_gives_the_quest() {
     runner::on_loaded_engine(|engine| {
         let mut client = visitor(engine, MONK, 0, &[]);
         let nid = npc(engine, MONK, &["devious_monk_hooded", "devious_monk_hooded_visable"]);
-        talk_to(&mut client, nid);
-        let opening = converse(engine, &mut client, &[], 120);
-        said(&opening, &["Good day to you, adventurer. Could you spare the time to help me?"]);
-        assert!(
-            engine.harness_player(client.pid).unwrap().is_interface_open(QUEST_INTRO),
-            "the quest-start window opens"
-        );
-        assert_eq!(stage(engine, &client), 0, "not started before Yes");
-        let errors = engine.script_errors.take();
-        assert!(errors.is_empty(), "the window: {errors:?}");
-        {
-            let p = engine.harness_player(client.pid).unwrap();
-            assert!(
-                p.resume_buttons.is_some(),
-                "the window waits on its buttons; script {:?}, texts {:?}",
-                p.state.active_script.as_ref().map(|s| format!("{:?}", s.execution)),
-                opening.texts
-            );
-        }
-        client.if_button(1, START_YES, 0xFFFF, TypeId::NULL);
-        let t = converse(engine, &mut client, &[], 120);
+        let t = talk(engine, &mut client, nid, &["Accept Quest"]);
+        said(&t, &["Good day to you, adventurer. Could you spare the time to help me?"]);
         said(&t, &["Our warriors are facing new and dangerous threats, we need a specially designed weapon to be victorious. If you could help by building one of these weapons you will help to ensure victory is ours."]);
         assert_eq!(stage(engine, &client), 10, "Devious Minds started");
         no_errors(engine, "the start");
