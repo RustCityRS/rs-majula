@@ -1,0 +1,15 @@
+// The Fremennik Isles' journal, row 118 of the quest list (struct_629).
+// 2011's: cache 786 struct_629 param_845 "The Fremennik Isles".
+// No source found: every line of journal wording; each stage's line is to be written with its stage.
+[label,questlist_fris]
+def_string $text;
+if (%fris_quest = ^fris_not_started) {
+    // No source found: our wording (transcript: Mord Gunnars asks the player to see King Sorvott).
+    $text = "@dbl@I can start this quest by speaking to @red@Mord Gunnars @dbl@or @red@Maria Gunnars@dbl@, the ferry crew at @red@Rellekka@dbl@.";
+} else if (%fris_quest = ^fris_started) {
+    $text = "@dbl@@red@Mord Gunnars @dbl@says the King of @red@Jatizso @dbl@has an important task for me, and will ferry me to him.";
+} else {
+    // No source found: the completed journal.
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("The Fremennik Isles", $text);

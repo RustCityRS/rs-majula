@@ -1,0 +1,7 @@
+// The Fremennik Isles' stages: varbit fris_quest (bits 0-9 of varp fris_r1).
+// 2011's: cache 786 quest config 148 (masterquestvarpbit=fris_quest,5,340) starts the quest at 5
+// and completes it at 340 (^fris_complete, general/configs/quest.constant).
+// 2011's: rs-majula-spec 647/quests/fremennik_isles.toml: 0 not started, 5 started, 340 complete.
+^fris_not_started = 0
+^fris_started = 5
+// No source found: every stage value between 5 and 340 is still to be chosen.

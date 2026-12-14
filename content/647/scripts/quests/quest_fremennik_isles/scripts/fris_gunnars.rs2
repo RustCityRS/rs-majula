@@ -1,0 +1,16 @@
+// Mord Gunnars at Rellekka, the Fremennik Isles' start.
+// 2011's: rs-majula-spec 647/quests/fremennik_isles.toml and the transcript (runescape.wiki
+// Transcript:The_Fremennik_Isles oldid 8381263, 2013-07-06; later than 2011, so any line may have
+// changed after 2011-05).
+// No source found: any chathead expression (neutral); the Fremennik name, which no Trials script
+// stores, so the player's display name stands in; the ferry's destination tile.
+[opnpc1,fris_r_ferryman_rellekka]
+~chatplayer("<p,neutral>Hello Mord.");
+~chatnpc("<p,neutral>Hello, are you <displayname()> by any chance?");
+~chatplayer("<p,neutral>Well my name is <displayname()>, but I am known as <displayname()> by the Fremennik. May I ask who you are?");
+~chatnpc("<p,neutral>Of course, I am Mord Gunnars, a humble ferryman. I come from an island north of here called Jatizso, while my wife Maria is from Neitiznot.");
+~chatnpc_specific(nc_name(fris_r_ferry_rellikka), fris_r_ferry_rellikka, "<p,neutral>Hello.");
+~chatnpc("<p,neutral>The King of Jatizso has requested that I take you to him, as he has an important task for you.");
+if (%fris_quest = ^fris_not_started) {
+    %fris_quest = ^fris_started;
+}
