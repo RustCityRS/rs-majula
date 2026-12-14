@@ -297,31 +297,40 @@ fn the_barricaded_trapdoor_stays_shut_until_jex_shows_the_trick() {
     });
 }
 
-/// l51_144 plane 2 (26, 56): a spike trap. Unsearched it hits for 140-180 life points (wiki,
-/// Contact! dungeon step); the avoiding roll is the build's own, so retry until one lands.
+/// l51_144 plane 2 (26..27, 56): a pair of spike traps, angles 3 and 1, each approached from its
+/// outer side. Unsearched they hit for 140-180 life points (wiki, Contact! dungeon step); the
+/// avoiding roll is the build's own, so retry until one lands.
 #[test]
 fn a_spike_trap_costs_140_to_180_life_points() {
     runner::on_loaded_engine(|engine| {
         let errs = counters::get(&COUNTERS.script_errors);
         let (x, z) = (51 * 64 + 26, 144 * 64 + 56);
         let loc = id(engine, "loc", "contact_spiketrap_floor");
-        let (z, zone_has) = (z + 1, engine.zones.zone(x, 2, z + 1).and_then(|zn| zn.get_loc(x, z + 1, loc)).is_some());
-        assert!(zone_has, "the spike trap loc is on the map");
+        for dx in [0, 1] {
+            assert!(
+                engine
+                    .zones
+                    .zone(x + dx, 2, z)
+                    .and_then(|zn| zn.get_loc(x + dx, z, loc))
+                    .is_some(),
+                "the spike trap loc is on the map"
+            );
+        }
         let mut client = login(engine, "contact_t3", 20);
         let mut lost = None;
         let mut seen = Vec::new();
-        for _ in 0..30 {
+        for n in 0..30u16 {
+            let (stand, click) = if n % 2 == 0 { (x - 1, x) } else { (x + 2, x + 1) };
             let player = engine.harness_player_mut(client.pid).unwrap();
             player.stats.levels[16] = 1;
             player.stats.base_levels[16] = 1;
             life::set(player, 990);
-            engine.harness_telejump(client.pid, x, 2, z + 2);
+            engine.harness_telejump(client.pid, stand, 2, z);
             engine.cycle();
             client.packets();
-            client.op_loc(1, x, z, loc);
+            client.op_loc(1, click, z, loc);
             for _ in 0..6 {
                 engine.cycle();
-                client.packets();
             }
             let t = converse(engine, &mut client, &[], 60);
             seen.push(format!("{:?} {:?}", t.texts, coord(engine, &client)));
