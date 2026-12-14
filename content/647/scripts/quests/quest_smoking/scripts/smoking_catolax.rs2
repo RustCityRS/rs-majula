@@ -1,0 +1,60 @@
+// Smoking Kills' Catolax and the masked earmuffs. Dialogue: Transcript:Smoking Kills
+// (revid 10313136, 2014). The tomb that leads to him is not built (see the PR).
+[opnpc1,smki_catolax] @smoking_catolax;
+[opnpc1,smki_catolax_multi] @smoking_catolax;
+
+[label,smoking_catolax]
+if (%smki < ^smoking_warned) {
+    ~chatnpc("<p,neutral>Woo woo.");
+    return;
+}
+if (inv_total(worn, amulet_of_ghostspeak) = 0) {
+    ~chatnpc("<p,neutral>Woo woo.");
+    ~chatplayer("<p,neutral>Now, where did I leave my amulet of ghostspeak?");
+    return;
+}
+if (%smki < ^smoking_catolax) {
+    ~chatplayer("<p,neutral>At last, I reach you. I was told that you could help me in a quest.");
+    ~chatnpc("<p,neutral>Indeed I can. The master of the dead told me of your need.");
+    ~chatplayer("<p,neutral>Master of the dead? I'm already a bit confused, so some clarifications would be handy.");
+    ~chatnpc("<p,neutral>I am dead, so my appetite for conversation is not large. I will give you the knowledge, but will not submit to further examination. You already know the answers to your own questions.");
+    %smki = ^smoking_catolax;
+    ~send_quest_progress(^questlist_smoking, %smki, ^smoking_complete);
+    mes("You have a momentary insight, from a source that is completely unknown. You feel you know how to combine earmuffs with a Slayer face mask.");
+    return;
+}
+~chatnpc("<p,neutral>Why must you pester me now? Combine your earmuffs and Slayer face mask, then go forth and rescue your damsel in distress. Anything more?");
+if (~p_choice2("Could you tell me what to expect during the rescue?", 1, "I'm not after anything, in fact.", 2) = 2) {
+    ~chatplayer("<p,neutral>I'm not after anything, in fact.");
+    return;
+}
+~chatplayer("<p,neutral>Could you tell me what to expect during the rescue?");
+~chatnpc("<p,neutral>Indeed I can, for it was there that I died, many years ago.");
+~chatplayer("<p,neutral>Really? I'm sorry to hear that.");
+~chatnpc("<p,neutral>It is no matter, as my life would have passed by now. As for the area beneath the well, it is the source of some creatures sought by slayers.");
+~chatplayer("<p,neutral>I'd wondered where these came from, but I thought it was spontaneous generation, or something.");
+~chatnpc("<p,neutral>Many of the perils of this world are there by design, not by accident. You will find, however, that much of the dungeon you intend to visit is sealed off. Only by successfully rescuing Jesmona and weakening the barriers will you be able to access the whole area.");
+~chatplayer("<p,neutral>It sounds simple enough.");
+~chatnpc("<p,neutral>Be warned, however, this Sumona might not be expecting for you to succeed. Also, there is a monstrous banshee there which has a scream capable of penetrating earmuffs, so you will simply have to tolerate its attacks. Luckily, the effect of this scream is more awkward than deadly in effect.");
+
+// The masked earmuffs: earmuffs and a Slayer face mask, used either way round, once Catolax has taught it.
+[opheldu,slayer_earmuffs] @smoking_mask_combine(slayer_facemask, slayer_earmuffs);
+[opheldu,slayer_facemask] @smoking_mask_combine(slayer_earmuffs, slayer_facemask);
+
+[label,smoking_mask_combine](namedobj $other, namedobj $this)
+if (last_useitem ! $other) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%smki < ^smoking_catolax) {
+    mes("You don't know how to combine these.");
+    return;
+}
+inv_del(inv, slayer_earmuffs, 1);
+inv_del(inv, slayer_facemask, 1);
+inv_add(inv, smki_earmuff_mask, 1);
+if (%smki = ^smoking_catolax) {
+    %smki = ^smoking_earmuffs;
+    ~send_quest_progress(^questlist_smoking, %smki, ^smoking_complete);
+}
+mes("You combine the earmuffs and the Slayer face mask.");
