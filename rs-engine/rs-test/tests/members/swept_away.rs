@@ -155,7 +155,7 @@ fn maggie_offers_the_quest_and_hands_over_the_broom() {
         let more = converse(engine, &mut client, &["Sure, I can do that for you."], 120);
         assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
         assert!(
-            more.said("Why yes, come to think of it"),
+            more.said("So it happens, I have a broom right here!"),
             "{:?}",
             more.texts
         );
