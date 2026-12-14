@@ -1,0 +1,48 @@
+// Maisa upstairs in the temple (transcript "Talking to Maisa"). The multi-npc scab_maisa_multi shows
+// scab_maisa while varbit scab_maisa_invis is 1.
+[opnpc1,scab_maisa_multi]
+~chatplayer("<p,neutral>I know it's an obvious question, Maisa, but what is going on here? Why were you dead? And...did you have to be so rude to the priest?");
+~chatnpc("<p,neutral>Excuse my vagueness, but I have just awoken from a drug-induced stupor. Could you limit yourself to one question at a time?");
+@scabaras_maisa_menu;
+
+[label,scabaras_maisa_menu]
+def_int $option = ~p_choice5("Why are you here?", 1, "Why did you pretend to be dead?", 2, "How did you get here?", 3, "What has been going on since we last met?", 4, "Actually, I don't have any more questions.", 5);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Why are you here?");
+    ~chatnpc("<p,neutral>Well, you know that my partner, Kaleef, was slain below the city by those foul Scabaras creatures.");
+    ~chatplayer("<p,neutral>Yes?");
+    ~chatnpc("<p,neutral>Since then, I have been researching how to take my revenge upon them. I think I may have a lead or two, now. Unfortunately, I have other jobs to do, so I have to ask you a favour.");
+    ~chatplayer("<p,neutral>Ask away.");
+    ~chatnpc("<p,neutral>I have learned that there is a quite extensive tunnel system above the area we investigated, though quite why this is, I am not sure. What I do know is that the entrances near here have been sealed up for ages, probably because of the Scabarites.");
+    ~chatplayer("<p,neutral>How does that help us to gain revenge?");
+    ~chatnpc("<p,neutral>Not in the slightest. What may be useful is that I have also discovered there are tunnels leading from the east coast of the desert into those below Sophanem.");
+    ~chatplayer("<p,neutral>I see. So, you want me to look into these tunnels?");
+    ~chatnpc("<p,neutral>Oh, yes! Then kill anything that looks even a tiny bit like a beetle!");
+    ~chatplayer("<p,neutral>Now, that's the sort of task I can relate to.");
+    ~chatnpc("<p,neutral>I suppose you should talk to the High Priest of Icthlarin first, though. I wouldn't want to cause too much of a diplomatic incident. I don't want my job to be harder than it is already.");
+    if (%scab = ^scabaras_started) {
+        %scab = ^scabaras_maisa_talked;
+    }
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Why did you pretend to be dead?");
+    ~chatnpc("<p,neutral>Well, as you know, passage between the cities is still rather restricted and I'm not exactly keen to be searched, prodded or investigated too closely. Our mutual friend's agents aren't exactly popular here.");
+    ~chatplayer("<p,neutral>I suppose his job makes him plenty of enemies.");
+    ~chatnpc("<p,neutral>More his personality. He sent Kaleef to his doom without a single qualm. He's up to far more bad than good. I sometimes regret having made my vows to the service of Al Kharid.");
+    ~chatplayer("<p,neutral>Up to no good, you say?");
+    ~chatnpc("<p,neutral>I'm still loyal to Al Kharid, if not the big 'O', so I'll not speak any more. In fact, it is better you forget even what little I said.");
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>How did you get here?");
+    ~chatnpc("<p,neutral>I pretended to be dead by using a cadavaberry potion.");
+} else if ($option = 4) {
+    ~chatplayer("<p,neutral>What has been going on since we last met?");
+    ~chatnpc("<p,neutral>Not much that I can tell you, in reality.");
+    ~chatplayer("<p,neutral>No news as to when Menaphos might be opened up?");
+    ~chatnpc("<p,neutral>Well, some say that the Pharaoh is intending to make the town more self-sufficient, which might be a sign that he is aiming for more, rather than less isolation in future.");
+    ~chatplayer("<p,neutral>What do you say, though?");
+    ~chatnpc("<p,neutral>I say what I'm told to say, which in this case is very little indeed.");
+    ~chatplayer("<p,neutral>I suppose I won't carry on asking about current affairs, then.");
+} else {
+    ~chatplayer("<p,neutral>Actually, I don't have any more questions.");
+    return;
+}
+@scabaras_maisa_menu;

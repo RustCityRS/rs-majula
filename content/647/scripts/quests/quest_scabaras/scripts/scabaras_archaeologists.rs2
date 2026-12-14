@@ -1,0 +1,175 @@
+// Lead archaeologist Abigail (scab_archaeo_1) and Assistant archaeologist Kerner (scab_archaeo_2)
+// in their camp (transcript "The Cliffs of Ullek"). The maths test's number ranges and which bronze
+// item (scab_st_item 1-12) goes with which number are not sourced.
+
+[opnpc1,scab_archaeo_1]
+@scabaras_abigail;
+
+[opnpc1,scab_archaeo_2]
+if (%scab < ^scabaras_priest_approved | %scab = ^scabaras_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%scab < ^scabaras_maths_passed) {
+    ~chatnpc("<p,neutral>Hello there. It's quite a surprise to see a stranger in our camp. I'm not the practical one, though. You should probably talk to my supervisor.");
+    ~chatnpc_specific("Lead archaeologist Abigail", scab_archaeo_1, "<p,neutral>Aha, yes. All communications should go through the correct channels. That is to say, me.");
+    @scabaras_abigail;
+}
+@scabaras_kerner_menu;
+
+[label,scabaras_abigail]
+if (%scab < ^scabaras_priest_approved | %scab = ^scabaras_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%scab >= ^scabaras_maths_passed) {
+    @scabaras_abigail_passed;
+}
+if (%scab = ^scabaras_priest_approved) {
+    ~chatnpc("<p,neutral>Greetings, wanderer. Is there any particular reason you have come to visit our humble camp?");
+    ~chatplayer("<p,neutral>I'm just exploring, really. I've been asked to find a way into the areas beneath this region. Perhaps you could help?");
+    ~chatnpc("<p,neutral>Hmm, well, we might be able to help. Even though your appearance isn't quite that of a professional researcher, we have need of someone to perform some business with a wily dealer in artefacts. In return, we'll help you out.");
+    ~chatplayer("<p,neutral>Wily folks cannot outsmart me. What is it you need?");
+    ~chatnpc("<p,neutral>We need you to talk to a certain Simon Templeton but, first, we require you to prove your mathematical competence.");
+    %scab = ^scabaras_met_abigail;
+} else {
+    ~chatnpc("<p,neutral>We need you to talk to a certain Simon Templeton but, first, we require you to prove your mathematical competence.");
+    ~chatplayer("<p,neutral>Oh, I've met him before - shiftly bloke who hangs around the Agility Pyramid, just west of here.");
+    ~chatnpc("<p,neutral>So, you think you can deal with him without being swindled?");
+}
+if (~p_choice2("I've had dealings with his sort before; feel free to test me.", 1, "I'm not quite ready for this test, whatever it might be.", 2) = 2) {
+    ~chatplayer("<p,neutral>I'm not quite ready for this test, whatever it might be.");
+    return;
+}
+~chatplayer("<p,neutral>I've had dealings with his sort before. Feel free to test me.");
+~chatnpc("<p,neutral>As a general rule, always round down to the nearest whole number. So, 17 divided by 10 would equal 1 in this trial.");
+~chatnpc("<p,neutral>Firstly, tell me which is the largest of these three numbers. If there is more than one possible answer, just tell me one of them.");
+def_int $a = add(random(40), 2);
+def_int $b = add(random(40), 2);
+def_int $c = add(random(40), 2);
+def_int $d = add(random(40), 2);
+def_int $v1 = add($a, $b);
+def_int $v2 = divide(multiply($c, 3), 2);
+def_int $v3 = divide(multiply($d, 5), 2);
+def_int $largest = $v1;
+if ($v2 > $largest) {
+    $largest = $v2;
+}
+if ($v3 > $largest) {
+    $largest = $v3;
+}
+def_int $pick = ~p_choice3("<tostring($a)> added to <tostring($b)>.", 1, "<tostring($c)> multiplied by 1.5.", 2, "<tostring($d)> multiplied by 2.5", 3);
+def_int $chosen = $v1;
+if ($pick = 2) {
+    $chosen = $v2;
+} else if ($pick = 3) {
+    $chosen = $v3;
+}
+if ($chosen < $largest) {
+    ~chatnpc("<p,neutral>Incorrect, incorrect. When you're ready, we'll have to start again.");
+    return;
+}
+def_int $e = add(random(40), 2);
+def_int $f = add(random(40), 2);
+def_int $g = add(random(40), 2);
+~chatnpc("<p,neutral>Correct! <tostring($chosen)> was the largest of those. Next, something a bit more routine. What is <tostring($e)> plus <tostring($f)> plus <tostring($g)>?");
+p_countdialog;
+def_int $sum = add(add($e, $f), $g);
+if (last_int ! $sum) {
+    ~chatnpc("<p,neutral>Incorrect, incorrect. When you're ready, we'll have to start again.");
+    return;
+}
+def_int $h = add(random(40), 2);
+def_int $i = add(random(40), 2);
+def_int $half = add($h, divide($i, 2));
+~chatnpc("<p,neutral>Great stuff! The answer was indeed <tostring($sum)>. Remembering that you should round down to the nearest whole number, can you now calculate <tostring($h)> plus half of <tostring($i)>?");
+p_countdialog;
+if (last_int ! $half) {
+    ~chatnpc("<p,neutral>Incorrect, incorrect. When you're ready, we'll have to start again.");
+    return;
+}
+def_int $j = add(random(200), 4);
+def_int $quarter = divide($j, 4);
+~chatnpc("<p,neutral>Awesome! The answer was <tostring($half)>. I nearly trust you. Just one final calculation to go. Remembering that you should round down, what is <tostring($j)> divided by 4?");
+p_countdialog;
+if (last_int ! $quarter) {
+    ~chatnpc("<p,neutral>Incorrect, incorrect. When you're ready, we'll have to start again.");
+    return;
+}
+~chatnpc("<p,neutral>Great, great. The final answer was <tostring($quarter)>. I wonder if it has any significance... I'll give you a few minutes to relax, then we can deal with the matter of Mr. Templeton.");
+%scab = ^scabaras_maths_passed;
+
+[label,scabaras_abigail_passed]
+if (%scab_st_item = 0) {
+    %scab_st_item = add(random(12), 1);
+}
+~chatnpc("<p,neutral>Hello there, <displayname>. So, you are ready to head off to Templeton for us. Good, good.");
+if (%scab < ^scabaras_crate_explained) {
+    ~chatplayer("<p,neutral>What exactly is it he wants?");
+} else {
+    ~chatplayer("<p,neutral>What exactly is it he wants again?");
+}
+~chatnpc("<p,neutral>He wants 6 ancient bronze <~scabaras_item_name(%scab_st_item)>.");
+~chatnpc("<p,neutral>Also, you still need to deliver one golden artefact from the top of the Agility Pyramid and ten gold objects from Pyramid Plunder in Sophanem.");
+~chatplayer("<p,neutral>Well, the golden Agility Pyramid artefact and the ten gold objects from Pyramid Plunder are obvious enough, but what about the bronze antiquities?");
+~chatnpc("<p,neutral>These are more of an issue, but we have a plan. You take modern bronze items, distress them, then pass them on to Simon as antiques.");
+~chatplayer("<p,neutral>Distress?");
+~chatnpc("<p,neutral>It's the technical term for making a new object look older. You can do it with some camel dung. Just rub it into the object while under the hot desert sun and it'll be done in no time.");
+~mesbox("To distress objects: you will need a Crafting level of at least 60, be under the hot sun of the desert and have some camel dung.");
+~chatplayer("<p,neutral>Is there any other way?");
+~chatnpc("<p,neutral>We could distress the items for you; however, we are not skilled enough to do it quickly, so this would take some time.");
+~chatplayer("<p,neutral>So, I just hand the items to you?");
+if (inv_total(inv, scab_crate_empty) > 0) {
+    ~chatnpc("<p,neutral>It seems you've obtained a crate. Either distress the items and add them to the crate yourself, or fill it with new bronze items and hand it to my assistant along with a bucket of dung.");
+} else if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,neutral>My assistant will supply you with a crate when you have space. Either distress the items and add them to the crate yourself, or fill it with new bronze items and hand it to my assistant, along with a bucket of dung.");
+} else {
+    ~chatnpc("<p,neutral>Here, take this crate. Either distress the items and add them to the crate yourself or, if you can't do it yourself, just add the new items to the crate instead. My assistant can then distress the crate of new items for you, but it will take some time and you will also have to give him a bucket of dung.");
+    inv_add(inv, scab_crate_empty, 1);
+    mes("The archaeologist gives you an empty crate.");
+}
+~chatplayer("<p,neutral>So, what should I do if I lose the crate?");
+~chatnpc("<p,neutral>I'll not think very highly of you, for one, but if you need another crate, just ask my assistant for a replacement.");
+if (%scab < ^scabaras_crate_explained) {
+    %scab = ^scabaras_crate_explained;
+}
+
+[label,scabaras_kerner_menu]
+~chatnpc("<p,neutral>Hello there. Are you here regarding crates for storing antiquities?");
+def_int $option = ~p_choice3("Indeed, I am.", 1, "Where can I get camel dung?", 2, "Not really. I just wanted to say 'Hello', which I now have.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Indeed, I am.");
+    if (inv_total(inv, scab_crate_empty) > 0) {
+        ~chatnpc("<p,neutral>You already have one. You've no need for another.");
+    } else if (inv_freespace(inv) < 1) {
+        ~chatnpc("<p,neutral>I'm afraid you have no space.");
+    } else {
+        inv_add(inv, scab_crate_empty, 1);
+        mes("The archaeologist gives you an empty crate.");
+        ~chatnpc("<p,neutral>Here you are. My boss will tell you what to do with it. I'm just here for the dull work, it seems.");
+    }
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Where can I get camel dung?");
+    ~chatnpc("<p,neutral>Sami the Camel Man has camels behind his tent in Pollnivneach, and buckets within. They'll likely need a little digestive encouragement. Isma'il the nearby kebab seller can source that for you.");
+} else {
+    ~chatplayer("<p,neutral>Not really. I just wanted to say 'Hello', which I now have.");
+    return;
+}
+@scabaras_kerner_menu;
+
+// The twelve bronze items cache objs scab_bronze_* name; which one each scab_st_item value is has no source.
+[proc,scabaras_item_name](int $item)(string)
+switch_int ($item) {
+    case 1 : return("daggers");
+    case 2 : return("medium helms");
+    case 3 : return("swords");
+    case 4 : return("scimitars");
+    case 5 : return("longswords");
+    case 6 : return("full helms");
+    case 7 : return("square shields");
+    case 8 : return("chainbodies");
+    case 9 : return("kiteshields");
+    case 10 : return("two-handed swords");
+    case 11 : return("platelegs");
+    case default : return("plateskirts");
+}
