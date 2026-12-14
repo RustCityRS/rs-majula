@@ -310,6 +310,9 @@ fn talk_near(
             last.messages.extend(more.messages);
             return last;
         }
+        if last.messages.iter().any(|m| m.starts_with("You need ")) {
+            return last;
+        }
     }
     panic!("{npc} was never reached: {:?}", last.messages);
 }
