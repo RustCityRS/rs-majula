@@ -1,0 +1,81 @@
+// The Void Stares Back's journal, View on the quest list's row 174 (quest_list.rs2).
+// 2011's: cache 786, quest row struct_1152: "Speak to Captain Korasi in Falador Park." (start),
+// the stat requirements, and "Combat level of 100 or higher is recommended."
+// No source found: any journal text for a stage after the start (no recording or 2011 page shows
+// it), so the started entry gives only the opening step's own sourced facts.
+[label,questlist_vkq3]
+def_string $text;
+
+if (%vkq3_quest = ^vkq3_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Captain Korasi@dbl@ in @dre@Falador Park@dbl@.||";
+    $text = append($text, "@dbl@Requirements:|");
+    if (%vkq2_quest < 63) {
+        $text = append($text, "@dbl@Must have completed @dre@A Void Dance|");
+    } else {
+        $text = append($text, "@str@Must have completed A Void Dance|");
+    }
+    if (%druidquest < ^druid_complete) {
+        $text = append($text, "@dbl@Must have completed @dre@Druidic Ritual|");
+    } else {
+        $text = append($text, "@str@Must have completed Druidic Ritual|");
+    }
+    if (%wolf_quest < ^wolf_complete) {
+        $text = append($text, "@dbl@Must have completed @dre@Wolf Whistle|");
+    } else {
+        $text = append($text, "@str@Must have completed Wolf Whistle|");
+    }
+    if (stat_base(attack) < ^vkq3_req_attack) {
+        $text = append($text, "@dre@Level 78 Attack|");
+    } else {
+        $text = append($text, "@str@Level 78 Attack|");
+    }
+    if (stat_base(strength) < ^vkq3_req_strength) {
+        $text = append($text, "@dre@Level 78 Strength|");
+    } else {
+        $text = append($text, "@str@Level 78 Strength|");
+    }
+    if (stat_base(defence) < ^vkq3_req_defence) {
+        $text = append($text, "@dre@Level 10 Defence|");
+    } else {
+        $text = append($text, "@str@Level 10 Defence|");
+    }
+    if (stat_base(magic) < ^vkq3_req_magic) {
+        $text = append($text, "@dre@Level 80 Magic|");
+    } else {
+        $text = append($text, "@str@Level 80 Magic|");
+    }
+    if (stat_base(firemaking) < ^vkq3_req_firemaking) {
+        $text = append($text, "@dre@Level 71 Firemaking|");
+    } else {
+        $text = append($text, "@str@Level 71 Firemaking|");
+    }
+    if (stat_base(construction) < ^vkq3_req_construction) {
+        $text = append($text, "@dre@Level 70 Construction|");
+    } else {
+        $text = append($text, "@str@Level 70 Construction|");
+    }
+    if (stat_base(crafting) < ^vkq3_req_crafting) {
+        $text = append($text, "@dre@Level 70 Crafting|");
+    } else {
+        $text = append($text, "@str@Level 70 Crafting|");
+    }
+    if (stat_base(smithing) < ^vkq3_req_smithing) {
+        $text = append($text, "@dre@Level 70 Smithing|");
+    } else {
+        $text = append($text, "@str@Level 70 Smithing|");
+    }
+    if (stat_base(animallore) < ^vkq3_req_summoning) {
+        $text = append($text, "@dre@Level 55 Summoning|");
+    } else {
+        $text = append($text, "@str@Level 55 Summoning|");
+    }
+    $text = append($text, "|@dbl@A combat level of 100 or higher is recommended.");
+    ~quest_journal("The Void Stares Back", $text);
+    return;
+}
+
+if (%vkq3_quest = ^vkq3_complete) {
+    ~quest_journal("The Void Stares Back", "@str@I spoke to Captain Korasi in Falador Park.||@red@QUEST COMPLETE!");
+    return;
+}
+~quest_journal("The Void Stares Back", "@str@I spoke to Captain Korasi in Falador Park.");
