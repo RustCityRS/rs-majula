@@ -16,7 +16,7 @@ use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
 
-/// King Vargas in the Miscellania castle, level 1 (n39_60.jm2: 1 5 19).
+/// King Vargas in the Miscellania castle, level 1 (n39_60.jm2: 1 5 19); Advisor Ghrim stands at 2499,3857.
 const VARGAS: (u16, u16) = (2501, 3859);
 
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
@@ -50,6 +50,12 @@ fn coins(engine: &Engine, client: &HarnessClient) -> i32 {
     engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap().total(o) as i32
 }
 
+fn give_letter(engine: &mut Engine, client: &HarnessClient) {
+    let o = id(engine, "obj", "royal_letter");
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap().set(0, o, 1);
+}
+
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
         engine.cycle();
@@ -68,8 +74,8 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     client
 }
 
-fn vargas(engine: &Engine) -> u16 {
-    let want = id(engine, "npc", "misc_king_vargas");
+fn npc_nid(engine: &Engine, name: &str) -> u16 {
+    let want = id(engine, "npc", name);
     engine
         .npc_list
         .npcs
@@ -77,7 +83,7 @@ fn vargas(engine: &Engine) -> u16 {
         .flatten()
         .find(|n| n.npc.uid.id() == want)
         .map(|n| n.npc.uid.nid())
-        .expect("King Vargas is spawned")
+        .unwrap_or_else(|| panic!("{name} is spawned"))
 }
 
 #[test]
@@ -86,9 +92,9 @@ fn king_vargas_starts_the_quest() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "royal_a", 0);
         assert_eq!(stage(engine, &client), 0);
-        let nid = vargas(engine);
+        let nid = npc_nid(engine, "misc_advisor_ghrim");
         talk_to(&mut client, nid);
-        converse(engine, &mut client, &["Yes", "Yes", "Yes"], 400);
+        converse(engine, &mut client, &["Accept Quest"], 400);
         assert!(stage(engine, &client) >= 10, "the quest is started");
     });
 }
@@ -97,9 +103,10 @@ fn king_vargas_starts_the_quest() {
 fn finishing_pays_the_rewards() {
     let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "royal_b", 25);
+        let mut client = login(engine, "royal_b", 20);
+        give_letter(engine, &client);
         let before = coins(engine, &client);
-        let nid = vargas(engine);
+        let nid = npc_nid(engine, "misc_king_vargas");
         talk_to(&mut client, nid);
         converse(engine, &mut client, &[], 400);
         settle(engine, &mut client, 10);
