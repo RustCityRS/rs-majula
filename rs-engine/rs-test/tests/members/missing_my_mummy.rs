@@ -120,7 +120,7 @@ fn beside_leela(engine: &mut Engine, name: &str, ready: bool) -> (HarnessClient,
 
 fn talk(engine: &mut Engine, client: &mut HarnessClient, nid: u16, choices: &[&str]) -> Conversation {
     talk_to(client, nid);
-    let t = converse(engine, client, choices, 200);
+    let t = converse(engine, client, choices, 60);
     assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
     t
 }
@@ -163,7 +163,7 @@ fn leela_offers_the_quest_in_the_window_and_starts_it() {
             "the quest-start window is open"
         );
         let packets = click(engine, &mut client, 73);
-        let more = converse(engine, &mut client, &[], 200);
+        let more = converse(engine, &mut client, &[], 60);
         let opening: Vec<String> = settexts(&packets).into_iter().map(|(_, t)| t).collect();
         let errs = engine.script_errors.take();
         assert!(errs.is_empty(), "script errors: {errs:?}");
