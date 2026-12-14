@@ -142,6 +142,7 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&
     let (nid, x, z) = npc_nid(engine, npc);
     let tiles = near(x, z);
     assert!(!tiles.is_empty(), "a tile near {npc}");
+    let mut seen: Vec<String> = Vec::new();
     for (ax, az) in tiles {
         engine.harness_telejump(client.pid, ax, 0, az);
         settle(engine, client, 8);
@@ -149,11 +150,18 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&
         let mut first: Vec<String> = Vec::new();
         for _ in 0..10 {
             engine.cycle();
-            first.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
-            if !first.is_empty() {
+            let packets = client.packets();
+            first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+            seen.extend(
+                HarnessClient::game_messages(&packets)
+                    .into_iter()
+                    .map(|(_, m)| format!("({ax},{az}) {m}")),
+            );
+            if first.iter().any(|t| !t.contains("Ballad")) {
                 break;
             }
         }
+        first.retain(|t| !t.contains("Ballad"));
         if !first.is_empty() {
             let mut out = converse(engine, client, choices, 400);
             first.extend(out.texts);
@@ -161,11 +169,12 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&
             return out;
         }
     }
-    panic!("{npc} was never reached");
+    panic!("{npc} at ({x},{z}) was never reached: {seen:?} {:?}", engine.script_errors.take());
 }
 
 fn inspect(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
     let loc = *engine.cache.locs.debugnames.get("peng_rak_multi_footprint_front").unwrap();
+    let mut seen: Vec<String> = Vec::new();
     for (ax, az) in near(FOOTPRINT.0, FOOTPRINT.1) {
         engine.harness_telejump(client.pid, ax, 0, az);
         settle(engine, client, 8);
@@ -178,12 +187,19 @@ fn inspect(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
         let mut out = Conversation::default();
         for _ in 0..12 {
             engine.cycle();
+            let packets = client.packets();
             out.texts
-                .extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
-            if !out.texts.is_empty() {
+                .extend(settexts(&packets).into_iter().map(|(_, t)| t));
+            seen.extend(
+                HarnessClient::game_messages(&packets)
+                    .into_iter()
+                    .map(|(_, m)| format!("({ax},{az}) {m}")),
+            );
+            if out.texts.iter().any(|t| !t.contains("Ballad")) {
                 break;
             }
         }
+        out.texts.retain(|t| !t.contains("Ballad"));
         if !out.texts.is_empty() {
             let more = converse(engine, client, &[], 300);
             out.texts.extend(more.texts);
@@ -191,7 +207,7 @@ fn inspect(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
             return out;
         }
     }
-    panic!("the footprint was never reached");
+    panic!("the footprint was never reached: {seen:?} {:?}", engine.script_errors.take());
 }
 
 fn says(t: &Conversation, lines: &[&str]) {
