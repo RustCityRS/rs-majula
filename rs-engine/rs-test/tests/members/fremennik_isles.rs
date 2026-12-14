@@ -452,7 +452,10 @@ fn maria_ferries() {
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         says(&t, &["Thanks, and good luck with the Burgher's tasks."]);
 
-        op_npc(engine, &mut client, 3, "fris_r_ferry_rellikka", &[]);
+        let before = coord(engine, &client);
+        let t = op_npc(engine, &mut client, 3, "fris_r_ferry_rellikka", &[]);
+        eprintln!("maria: from {before:?}, chat {:?} texts {:?}", t.messages, t.texts);
+        assert!(engine.harness_player(client.pid).is_some(), "the player is gone after the op");
         settle(engine, &mut client, 3);
         assert_eq!(coord(engine, &client), NEITIZNOT_DOCK);
 
