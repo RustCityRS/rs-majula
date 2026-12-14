@@ -32,6 +32,11 @@ if (%agrith_quest = ^agrith_not_started) {
     ~chatnpc("<p,angry>Stop him? No! We want you to wait until Agrith-Naar is summoned and then kill him once and for all! Let me explain. Agrith-Naar is not an ordinary demon. He has immense magical powers, and he can use these powers to influence the mortal plane. This summoning is our chance to rid the world of his evil influence! You should go to Uzer and find Badden at once. I'll follow once I've finished some business here.");
     %agrith_quest = ^agrith_started;
     %agrith_badden_uzer = 1;
+    ~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
+    // 2011 wiki: a player who lost Silverlight gets another from Father Reen at the start.
+    if (inv_total(inv, silverlight) = 0 & inv_total(worn, silverlight) = 0) {
+        inv_add(inv, silverlight, 1);
+    }
     return;
 }
 ~chatnpc("<p,neutral>You should go to Uzer and find Badden at once. I'll follow once I've finished some business here.");
@@ -134,6 +139,7 @@ while (true) {
         ~chatplayer("<p,angry>I'd never take part in a demonic ritual!");
         ~chatnpc("<p,angry>Oh don't be so simple-minded! You'll be summoning a demon in order to kill it, to rid the world of great evil! You won't really be joining the group, just infiltrating it!");
         %agrith_quest = ^agrith_badden;
+        ~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
         return;
     }
 }

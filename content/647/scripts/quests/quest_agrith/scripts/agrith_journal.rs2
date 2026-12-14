@@ -29,9 +29,6 @@ if ($stage = ^agrith_not_started) {
     $text = "@dbl@I have joined Denath's group. I need a @dre@demonic sigil@dbl@, and@dre@|@dre@Jennifer@dbl@ has the @dre@mould@dbl@. The others may know what happened to|@dre@Josef@dbl@.";
 } else if ($stage >= ^agrith_badden) {
     $text = "@dbl@Father Badden wants me to infiltrate Denath's group in the|@dbl@temple of Uzer. @dre@Evil Dave@dbl@ guards the portal, and I must look|@dbl@evil: @dre@three black items@dbl@ and a @dre@black Silverlight@dbl@.";
-    if (%agrith_kiln >= 0) {
-        $text = append($text, "|@dbl@A group member made black robes from @dre@black mushrooms@dbl@.");
-    }
 } else {
     $text = "@dbl@Father Reen wants me to go to @dre@Uzer@dbl@ and find @dre@Father Badden@dbl@.|@dbl@Denath may summon @dre@Agrith-Naar@dbl@, and I must be ready with|@dre@Silverlight@dbl@.";
 }
