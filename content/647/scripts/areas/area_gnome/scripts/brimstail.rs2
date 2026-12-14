@@ -6,6 +6,12 @@ if(inv_total(inv, trail_clue_medium_anagram014) > 0) {
     return;
 }
 ~chatnpc("<p,neutral>Hello adventurer, what can I do for you?");
+if(%eyeglo_quest = ^eyeglo_not_started) {
+    @eyeglo_brimstail_start;
+}
+if(%eyeglo_quest < ^eyeglo_complete) {
+    @eyeglo_brimstail_stage;
+}
 if(%runemysteries = ^runemysteries_complete) {
     def_int $option = ~p_choice2("Can you teleport me to the Rune Essence?", 1, "Nothing for now, thanks!", 2);
     if ($option = 1) {
