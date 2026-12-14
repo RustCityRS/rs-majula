@@ -1,0 +1,553 @@
+//! Sea Slug at 647 (`quests/quest_seaslug`; Caroline and Holgart at Witchaven, Kent on his
+//! island, Bailey, Kennith and the fishermen on the platform): 289's quest built from
+//! rs-majula-spec 647/quests/sea_slug.toml (2011 wiki, Sea Slug Quest, 2011-05-13). 2011
+//! counts life points (the spec's 30 and 40), and Holgart, handed the paste early, says "unless
+//! me nose be mistaken". Reward: 1 quest point, 7,175 Fishing xp and an oyster pearl.
+
+#![cfg(all(since_647, before_742))]
+
+use crate::client_packet;
+
+use client_packet::ClientPacket;
+use rs_engine::Engine;
+use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::life;
+use rs_test::runner;
+use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_ver::TypeId;
+use std::sync::Mutex;
+
+static TURN: Mutex<()> = Mutex::new(());
+
+/// View on the quest list's row (questlist_v4:quests) and the journal's first line (qj1).
+const QUEST_LIST: i32 = 190 << 16 | 18;
+const SEA_SLUG: i32 = 94;
+const JOURNAL_LINE_1: u32 = 275 << 16 | 16;
+const BACKPACK: i32 = 149 << 16;
+const FISHING: usize = 10;
+const FIREMAKING: usize = 11;
+
+/// `^seaslug_started` .. `^seaslug_complete`.
+const STARTED: i32 = 1;
+const SPOKEN_HOLGART: i32 = 2;
+const BOAT_REPAIRED: i32 = 3;
+const SPOKEN_KENT: i32 = 6;
+const LIT_TORCH: i32 = 7;
+const KENNITH_NEEDS_ESCAPE: i32 = 8;
+const PANEL_OPENED: i32 = 9;
+const NEED_KENNITH_PATH: i32 = 10;
+const SAVED_KENNITH: i32 = 11;
+const COMPLETE: i32 = 12;
+
+/// Cache 786's map (region 43_51): the platform's arrival, the ladder up (level 1) and its top
+/// (level 2), the breakable panel and the crane, both on level 2.
+const PLATFORM: (u16, u16) = (2782, 3273);
+const LADDER: (u16, u16) = (2784, 3286);
+const PANEL: (u16, u16) = (2768, 3289);
+const CRANE: (u16, u16) = (2770, 3287);
+const AT_CRANE: (u16, u16) = (2770, 3290);
+
+fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let v = id(engine, "varp", name);
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+}
+
+fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let v = id(engine, "varp", name);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(value));
+}
+
+fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
+    let _ = engine.script_errors.take();
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning(name).expect("login");
+    settle(engine, &mut client, 10);
+    set_var(engine, &client, "seaslugquest", stage);
+    client
+}
+
+fn no_errors(engine: &mut Engine) {
+    let errors = engine.script_errors.take();
+    assert!(errors.is_empty(), "no script errors: {errors:?}");
+}
+
+fn walkable(x: u16, level: u8, z: u16) -> bool {
+    !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
+}
+
+fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
+    assert!(
+        walkable(x, level, z),
+        "({x}, {z}) on level {level} is walkable"
+    );
+    engine.harness_telejump(client.pid, x, level, z);
+    settle(engine, client, 3);
+}
+
+/// Every spawned npc of that name: its nid, tile and level.
+fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+    let want = id(engine, "npc", name);
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.z(), c.y())
+        })
+        .collect()
+}
+/// Talks to an npc that wanders or stands in a cell: from each walkable tile near it in turn,
+/// until one reaches it.
+fn talk_near(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let mut last = Conversation::default();
+    for attempt in 0..12usize {
+        let (nid, x, z, level) = npcs(engine, npc)
+            .into_iter()
+            .next()
+            .unwrap_or_else(|| panic!("{npc} is spawned"));
+        let tiles: Vec<(u16, u16)> = (1i16..=2)
+            .flat_map(|r| {
+                [
+                    (r, 0),
+                    (-r, 0),
+                    (0, r),
+                    (0, -r),
+                    (r, r),
+                    (-r, -r),
+                    (r, -r),
+                    (-r, r),
+                ]
+            })
+            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+            .filter(|&(ax, az)| walkable(ax, level, az))
+            .collect();
+        assert!(!tiles.is_empty(), "a tile near {npc}");
+        let at = tiles[attempt % tiles.len()];
+        engine.harness_telejump(client.pid, at.0, level, at.1);
+        settle(engine, client, 2);
+        talk_to(client, nid);
+        // A short look first: a talk that never starts must not idle the client out. The
+        // first box's lines are kept for what the talk said.
+        let mut first: Vec<String> = Vec::new();
+        let mut chat: Vec<String> = Vec::new();
+        for _ in 0..10 {
+            engine.cycle();
+            let packets = client.packets();
+            first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+            chat.extend(
+                HarnessClient::game_messages(&packets)
+                    .into_iter()
+                    .map(|(_, m)| m),
+            );
+            if !first.is_empty() {
+                break;
+            }
+        }
+        last = Conversation::default();
+        last.messages = chat;
+        if !first.is_empty() {
+            let more = converse(engine, client, choices, 300);
+            assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
+            first.extend(more.texts);
+            last.texts = first;
+            last.messages.extend(more.messages);
+            return last;
+        }
+    }
+    panic!("{npc} was never reached: {:?}", last.messages);
+}
+/// The journal's text once View is clicked on the quest's row, its colour tags taken off.
+fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
+    let mut p = ClientPacket::new();
+    p.p4(QUEST_LIST).p2_alt3(-1).p2_alt1(SEA_SLUG);
+    client.send(ClientProt::IfButton1, &p.finish());
+    let mut texts = Vec::new();
+    for _ in 0..3 {
+        engine.cycle();
+        texts.extend(settexts(&client.packets()));
+    }
+    engine.harness_close_modal(client.pid);
+    let mut plain = String::new();
+    for line in 0..40 {
+        let text = texts
+            .iter()
+            .find(|(c, _)| *c == JOURNAL_LINE_1 + line)
+            .map_or("", |(_, t)| t.as_str());
+        let mut tag = false;
+        for ch in text.chars() {
+            match ch {
+                '<' => tag = true,
+                '>' => tag = false,
+                _ if !tag => plain.push(ch),
+                _ => {}
+            }
+        }
+        plain.push(' ');
+    }
+    plain
+}
+
+fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
+    let map = match kind {
+        "obj" => &engine.cache.objs.debugnames,
+        "npc" => &engine.cache.npcs.debugnames,
+        "loc" => &engine.cache.locs.debugnames,
+        "varp" => &engine.cache.varps.debugnames,
+        _ => unreachable!(),
+    };
+    *map.get(name).unwrap_or_else(|| panic!("no {kind} {name}"))
+}
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, 1);
+}
+
+fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(o) as i32
+}
+
+fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
+    for _ in 0..ticks {
+        engine.cycle();
+    }
+    client.packets();
+}
+
+fn says(t: &Conversation, lines: &[&str]) {
+    for line in lines {
+        assert!(
+            t.said(line),
+            "289 has {line:?}; {:?} (chat {:?})",
+            t.texts,
+            t.messages
+        );
+    }
+}
+
+fn tells(t: &Conversation, line: &str) {
+    assert!(
+        t.messages.iter().any(|m| m == line),
+        "{line:?} expected; chat {:?} (texts {:?})",
+        t.messages,
+        t.texts
+    );
+}
+
+fn level_of(engine: &Engine, client: &HarnessClient) -> u8 {
+    engine.harness_player(client.pid).unwrap().pathing.coord.y()
+}
+
+fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.z())
+}
+
+/// Stands the player on a walkable tile within three of a loc's tile, nearest first.
+fn stand_by(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
+    let mut tiles: Vec<(i16, i16)> = (-3i16..=3)
+        .flat_map(|dx| (-3i16..=3).map(move |dz| (dx, dz)))
+        .filter(|&(dx, dz)| (dx, dz) != (0, 0))
+        .collect();
+    tiles.sort_by_key(|&(dx, dz)| dx.abs() + dz.abs());
+    let at = tiles
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(ax, az)| walkable(ax, level, az))
+        .unwrap_or_else(|| panic!("a tile by ({x}, {z})"));
+    tele(engine, client, at, level);
+}
+
+/// `OPLOC1` (`p2_alt1(z) p2_alt1(loc) p1(ctrl) p2_alt2(x)`) or `OPLOC2` (`p2_alt1(loc)
+/// p1_alt2(ctrl) p2_alt2(z) p2_alt3(x)`) on a loc, taking `choices`.
+fn op_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    op: u8,
+    loc: &str,
+    (x, z): (u16, u16),
+    choices: &[&str],
+) -> Conversation {
+    let loc = id(engine, "loc", loc);
+    let mut p = ClientPacket::new();
+    if op == 1 {
+        p.p2_alt1(z as i32)
+            .p2_alt1(loc.int())
+            .p1(0)
+            .p2_alt2(x as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+    } else {
+        p.p2_alt1(loc.int())
+            .p1_alt2(0)
+            .p2_alt2(z as i32)
+            .p2_alt3(x as i32);
+        client.send(ClientProt::OpLoc2, &p.finish());
+    }
+    shown(engine, client, choices)
+}
+
+/// What an op shows: a short look first (an op that only writes to the chat must not idle the
+/// client out), then the boxes, taking `choices`.
+fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    let mut first: Vec<String> = Vec::new();
+    let mut chat: Vec<String> = Vec::new();
+    for _ in 0..12 {
+        engine.cycle();
+        let packets = client.packets();
+        first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+        chat.extend(
+            HarnessClient::game_messages(&packets)
+                .into_iter()
+                .map(|(_, m)| m),
+        );
+        if !first.is_empty() {
+            break;
+        }
+    }
+    let mut t = Conversation {
+        messages: chat,
+        ..Default::default()
+    };
+    if !first.is_empty() {
+        let more = converse(engine, client, choices, 400);
+        assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
+        first.extend(more.texts);
+        t.messages.extend(more.messages);
+    }
+    t.texts = first;
+    t
+}
+
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let player = engine.harness_player(client.pid).unwrap();
+    let inv = player.invs.get(&inv).unwrap();
+    (0..28)
+        .find(|&s| inv.has_at(s, o))
+        .unwrap_or_else(|| panic!("{name} is held")) as i32
+}
+
+/// The backpack's first button op on an obj (`[if_button1,inventory:inv]` runs `opheld1`):
+/// Blow, Ring, Blow-on.
+fn use_item(engine: &mut Engine, client: &mut HarnessClient, obj: &str) -> Conversation {
+    let slot = slot_of(engine, client, obj);
+    let obj = id(engine, "obj", obj);
+    let mut p = ClientPacket::new();
+    p.p4(BACKPACK).p2_alt3(obj.int()).p2_alt1(slot);
+    client.send(ClientProt::IfButton1, &p.finish());
+    shown(engine, client, &[])
+}
+
+fn xp(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
+    engine.harness_player(client.pid).unwrap().stats.xp[skill]
+}
+
+fn set_level(engine: &mut Engine, client: &HarnessClient, skill: usize, level: u8) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.stats.levels[skill] = level;
+    player.stats.base_levels[skill] = level;
+}
+
+/// Caroline asks for help; agreeing starts the quest.
+#[test]
+fn caroline_starts_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ss_start", 0);
+        let lines = journal(engine, &mut client);
+        assert!(lines.contains("Caroline"), "{lines}");
+        let t = talk_near(
+            engine,
+            &mut client,
+            "caroline_multi",
+            &["I suppose so, how do I get there?"],
+        );
+        says(
+            &t,
+            &[
+                "Is there any chance you could help me?",
+                "My friend Holgart will take you there.",
+            ],
+        );
+        assert_eq!(var(engine, &client, "seaslugquest"), STARTED);
+        no_errors(engine);
+    });
+}
+
+/// With the paste already packed, Holgart says the wiki's line, takes it and mends the boat;
+/// the crossing lands on the platform.
+#[test]
+fn holgart_smells_the_paste_and_sails() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ss_holgart", STARTED);
+        give(engine, &client, 0, "swamppaste");
+        let t = talk_near(engine, &mut client, "holgartland", &["Okay, lets do it."]);
+        says(
+            &t,
+            &["In fact, unless me nose be mistaken, you've got some in yer pack."],
+        );
+        settle(engine, &mut client, 6);
+        assert_eq!(var(engine, &client, "seaslugquest"), BOAT_REPAIRED);
+        assert_eq!(held(engine, &client, "swamppaste"), 0);
+        assert_eq!(coord(engine, &client), PLATFORM);
+        no_errors(engine);
+    });
+}
+
+/// Without the paste, Holgart asks for it and the quest moves to his talk.
+#[test]
+fn holgart_asks_for_paste() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ss_nopaste", STARTED);
+        let t = talk_near(engine, &mut client, "holgartland", &[]);
+        says(&t, &["To fill the holes I'll need some swamp paste."]);
+        assert_eq!(var(engine, &client, "seaslugquest"), SPOKEN_HOLGART);
+        no_errors(engine);
+    });
+}
+
+/// Bailey hands over a torch once Kent has spoken.
+#[test]
+fn bailey_gives_the_torch() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ss_bailey", SPOKEN_KENT);
+        let t = talk_near(engine, &mut client, "bailey", &[]);
+        says(&t, &["Bailey gives you a torch."]);
+        assert_eq!(held(engine, &client, "torch_unlit"), 1);
+        no_errors(engine);
+    });
+}
+
+/// The dry sticks light a torch at 30 Firemaking; Kent's stage then moves to the lit torch.
+#[test]
+fn dry_sticks_light_the_torch() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ss_sticks", SPOKEN_KENT);
+        give(engine, &client, 0, "torch_unlit");
+        give(engine, &client, 1, "dry_sticks");
+        set_level(engine, &client, FIREMAKING, 1);
+        let t = use_item(engine, &mut client, "dry_sticks");
+        tells(&t, "You need a Firemaking level of 30 or above.");
+        assert_eq!(var(engine, &client, "seaslugquest"), SPOKEN_KENT);
+
+        set_level(engine, &client, FIREMAKING, 30);
+        for _ in 0..80 {
+            if var(engine, &client, "seaslugquest") == LIT_TORCH {
+                break;
+            }
+            use_item(engine, &mut client, "dry_sticks");
+            settle(engine, &mut client, 2);
+        }
+        assert_eq!(var(engine, &client, "seaslugquest"), LIT_TORCH);
+        assert_eq!(held(engine, &client, "torch_lit"), 1);
+        no_errors(engine);
+    });
+}
+
+/// The fishermen smack the player off the ladder for 40 life points; with a lit torch they
+/// keep away and the ladder is climbed.
+#[test]
+fn the_ladder_smacks_without_a_torch_and_passes_with_one() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ss_ladder", SPOKEN_KENT);
+        stand_by(engine, &mut client, LADDER, 1);
+        let was = life::get(engine, client.pid);
+        let t = op_loc(engine, &mut client, 1, "seaslug_ladder", LADDER, &[]);
+        settle(engine, &mut client, 6);
+        tells(&t, "and smack you on the head with a fishing rod!");
+        assert_eq!(was - life::get(engine, client.pid), 40);
+        assert_eq!(level_of(engine, &client), 1);
+
+        give(engine, &client, 0, "torch_lit");
+        let t = op_loc(engine, &mut client, 1, "seaslug_ladder", LADDER, &[]);
+        settle(engine, &mut client, 6);
+        tells(&t, "The fishermen seem afraid of your torch.");
+        assert_eq!(level_of(engine, &client), 2);
+        no_errors(engine);
+    });
+}
+
+/// Kicking the panel opens it for Kennith, and the crane lowers him: the quest is ready for
+/// Caroline.
+#[test]
+fn the_panel_and_the_crane_save_kennith() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ss_panel", KENNITH_NEEDS_ESCAPE);
+        stand_by(engine, &mut client, PANEL, 2);
+        let t = op_loc(engine, &mut client, 1, "seaslug_wall_closed", PANEL, &[]);
+        settle(engine, &mut client, 8);
+        tells(&t, "You kick the loose panel.");
+        assert_eq!(var(engine, &client, "seaslugquest"), PANEL_OPENED);
+
+        set_var(engine, &client, "seaslugquest", NEED_KENNITH_PATH);
+        tele(engine, &mut client, AT_CRANE, 2);
+        let t = op_loc(engine, &mut client, 1, "seaslug_crane", CRANE, &[]);
+        settle(engine, &mut client, 10);
+        tells(&t, "You rotate the crane around.");
+        assert_eq!(var(engine, &client, "seaslugquest"), SAVED_KENNITH);
+        no_errors(engine);
+    });
+}
+
+/// Caroline's reward: one quest point, 7,175 Fishing xp and an oyster pearl.
+#[test]
+fn caroline_rewards_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ss_reward", SAVED_KENNITH);
+        let (qp, fishing) = (var(engine, &client, "qp"), xp(engine, &client, FISHING));
+        let t = talk_near(engine, &mut client, "caroline_multi", &[]);
+        says(&t, &["Here, take these Oyster pearls as a reward."]);
+        settle(engine, &mut client, 3);
+        assert_eq!(var(engine, &client, "seaslugquest"), COMPLETE);
+        assert_eq!(var(engine, &client, "qp") - qp, 1);
+        assert_eq!(xp(engine, &client, FISHING) - fishing, 71_750);
+        assert_eq!(held(engine, &client, "bigoysterpearls"), 1);
+        engine.harness_close_modal(client.pid);
+        settle(engine, &mut client, 2);
+        let lines = journal(engine, &mut client);
+        assert!(lines.contains("QUEST COMPLETE!"), "{lines}");
+        no_errors(engine);
+    });
+}
