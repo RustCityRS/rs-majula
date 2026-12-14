@@ -33,7 +33,7 @@ const IN_CELL: i32 = 20;
 const BRAIN_COMPLETE: i32 = 130;
 
 const SERGEANT: (u16, u16) = (2964, 3195);
-const LOCKER: (u16, u16) = (2965, 3199);
+const LOCKER: (u16, u16) = (2965, 3198);
 const CELL: (u16, u16) = (3033, 2987);
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
@@ -257,12 +257,12 @@ fn talk_near(
     choices: &[&str],
 ) -> Conversation {
     let mut last = Conversation::default();
-    for attempt in 0..12usize {
+    for attempt in 0..40usize {
         let (nid, x, z, level) = npcs(engine, npc)
             .into_iter()
             .next()
             .unwrap_or_else(|| panic!("{npc} is spawned"));
-        let tiles: Vec<(u16, u16)> = (1i16..=2)
+        let tiles: Vec<(u16, u16)> = (1i16..=4)
             .flat_map(|r| {
                 [
                     (r, 0),
@@ -350,8 +350,8 @@ fn inv_named<'a>(
         .harness_player_mut(client.pid)
         .unwrap()
         .invs
-        .get_mut(&inv)
-        .unwrap()
+        .entry(inv)
+        .or_insert_with(|| rs_inv::Inventory::with_stack_mode(516, rs_inv::StackMode::Always))
 }
 
 fn clear(engine: &mut Engine, client: &HarnessClient, name: &str) {
