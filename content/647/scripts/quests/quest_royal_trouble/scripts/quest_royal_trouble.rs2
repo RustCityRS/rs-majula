@@ -1,0 +1,68 @@
+// Royal Trouble as of May 2011 (cache 786). Sources:
+//   T = runescape.wiki Transcript:Royal_Trouble (Wayback 2025-09-17; newer than 2011, so its Task
+//       System lines, treasury lines and crate hand-in are left out).
+//   W = the 2011 wiki, Royal Trouble (oldid=550654, 21 May 2011): the rewards.
+//   C = cache 786: quest 127 (royal_quest 10 to 30), questlist row 91, npcs misc_advisor_ghrim,
+//       misc_king_vargas, evq_queen_sigrid, obj royal_letter.
+// Built here: the start (Advisor Ghrim), the letter (Queen Sigrid), the finale (King Vargas).
+
+[proc,royal_set_progress](int $stage)
+%royal_quest = $stage;
+~send_quest_progress(^questlist_royal, %royal_quest, ^royal_complete);
+
+[queue,royal_quest_complete]
+inv_add(inv, coins, ^royal_reward_coins);
+stat_advance(agility, ^royal_reward_xp);
+stat_advance(slayer, ^royal_reward_xp);
+stat_advance(hitpoints, ^royal_reward_xp);
+~royal_set_progress(^royal_complete);
+session_log(^log_adventure, "Quest complete: Royal Trouble");
+~send_quest_complete2(^questlist_royal, coins, 250, ^royal_questpoints, "You have completed Royal Trouble!", "1 Quest Point.|5,000 Agility, Slayer and Constitution XP.|20,000 coins.|Increased Miscellania resources.");
+
+// Advisor Ghrim starts it (T, "Furious Penpals").
+[opnpc1,misc_advisor_ghrim]
+if (%royal_quest = ^royal_complete) {
+    ~chatnpc("<p,neutral>Greetings, Your Royal Highness.");
+    return;
+}
+if (%royal_quest > ^royal_not_started) {
+    ~chatplayer("<p,neutral>What am I meant to be doing again?");
+    if (%royal_quest = ^royal_has_letter) {
+        ~chatnpc("<p,neutral>I believe there was a letter Queen Sigrid wanted you to deliver to King Vargas, your Royal Highness.");
+    } else {
+        ~chatnpc("<p,neutral>Dealing with all the little troubles that come up from time to time, your Royal Highness. Such as the predicament we are now in.");
+    }
+    return;
+}
+~chatnpc("<p,neutral>Greetings, Your Royal Highness.");
+~chatnpc("<p,neutral>Interesting that you should ask that, Your Royal Highness. You see, the people are worried that war will break out again.");
+~chatnpc("<p,neutral>Your Royal Highness, I suggest that you deal with this matter and reconcile the two of them again. Such a quarrel is not good for Miscellania.");
+def_int $go = ~p_choice2("Accept Quest", 1, "Not right now", 2);
+if ($go = 2) {
+    ~chatplayer("<p,neutral>No, I don't have the time at the moment.");
+    ~chatnpc("<p,neutral>You are the regent of this kingdom, Your Royal Highness. I would urge you to reconsider. However, you are also a busy hero, and thus I understand your reluctance.");
+    return;
+}
+~chatplayer("<p,neutral>Very well, I'll sort it out.");
+~chatnpc("<p,neutral>Thank you, Your Royal Highness. I suggest you talk to the prince and princess to find out more about the situation.");
+~royal_set_progress(^royal_started);
+
+// King Vargas ends it (T, "A Brighter Future").
+[opnpc1,misc_king_vargas]
+if (%royal_quest = ^royal_has_letter) {
+    ~chatnpc("<p,neutral>How are your investigations going, <~get_viking_name>?");
+    ~chatplayer("<p,neutral>She gave me a letter for you, which she said was a formal apology.");
+    ~chatnpc("<p,neutral>Oh? Do you have this letter with you?");
+    if (inv_total(inv, royal_letter) = 0) {
+        ~chatplayer("<p,neutral>Er, I had it, but I seem to have lost it.");
+        ~chatnpc("<p,neutral>You'd better ask Sigrid to write you another one, then.");
+        return;
+    }
+    ~chatplayer("<p,neutral>Of course, Your Majesty. Here you are.");
+    inv_del(inv, royal_letter, 1);
+    ~chatnpc("<p,neutral>In the meantime, <~get_viking_name>, you have managed to avert a war and bring the culprits to light.");
+    ~chatnpc("<p,neutral>The kingdom of Miscellania will have to reward you for this.");
+    queue(royal_quest_complete, 0, 0);
+    return;
+}
+~chatnpc("<p,neutral>Do you have the missing goods with you, <~get_viking_name>?");
