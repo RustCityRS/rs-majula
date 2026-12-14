@@ -86,7 +86,7 @@ fn walkable(x: u16, level: u8, z: u16) -> bool {
     !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
 }
 
-fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
+fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u16) {
     assert!(
         walkable(x, level, z),
         "({x}, {z}) on level {level} is walkable"
@@ -278,7 +278,7 @@ fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
 }
 
 /// Stands the player on a walkable tile within three of a loc's tile, nearest first.
-fn stand_by(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
+fn stand_by(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u16) {
     let mut tiles: Vec<(i16, i16)> = (-3i16..=3)
         .flat_map(|dx| (-3i16..=3).map(move |dz| (dx, dz)))
         .filter(|&(dx, dz)| (dx, dz) != (0, 0))
@@ -377,7 +377,7 @@ fn xp(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
     engine.harness_player(client.pid).unwrap().stats.xp[skill]
 }
 
-fn set_level(engine: &mut Engine, client: &HarnessClient, skill: usize, level: u8) {
+fn set_level(engine: &mut Engine, client: &HarnessClient, skill: usize, level: u16) {
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.levels[skill] = level;
     player.stats.base_levels[skill] = level;
