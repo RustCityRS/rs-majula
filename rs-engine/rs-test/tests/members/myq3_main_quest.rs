@@ -185,7 +185,7 @@ fn at_loc(
     for dz in -3i16..=3 {
         for dx in -3i16..=3 {
             let (x, z) = (at.0.wrapping_add_signed(dx), at.1.wrapping_add_signed(dz));
-            if !rsmod::is_flagged(x, z, 1, 0x100 | 0x200000) {
+            if !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000) {
                 stands.push((x, z));
             }
         }
@@ -193,7 +193,7 @@ fn at_loc(
     stands.sort_by_key(|&(x, z)| (x.abs_diff(at.0) + z.abs_diff(at.1)));
     let o = item.map(|name| id(engine, "obj", name));
     for (sx, sz) in stands {
-        engine.harness_telejump(client.pid, sx, 1, sz);
+        engine.harness_telejump(client.pid, sx, 0, sz);
         settle(engine, client, 2);
         match o {
             Some(o) => client.op_loc_t(at.0, at.1, l, BACKPACK, 0, o),
