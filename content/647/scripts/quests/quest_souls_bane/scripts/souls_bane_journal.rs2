@@ -1,0 +1,18 @@
+// A Soul's Bane journal (wiki oldid 517232 quest page). Started stage only; later stages follow the room scripts.
+[label,questlist_souls_bane]
+def_string $x;
+if (%soulbane_prog = ^souls_bane_not_started) {
+    $x = append($x, "@dbl@I can start this quest by talking to @dre@Launa@dbl@ beside the @dre@rift|");
+    $x = append($x, "@dbl@south of @dre@Varrock@dbl@ near the @dre@Digsite.");
+    ~quest_journal("A Soul's Bane", $x);
+    return;
+}
+$x = append($x, "@str@I spoke to Launa beside the rift and agreed to look|");
+$x = append($x, "@str@for her husband and son, Tolna.|");
+if (%soulbane_prog < ^souls_bane_complete) {
+    $x = append($x, "|@dbl@I should use the @dre@rope@dbl@ beside @dre@Launa@dbl@ to enter the rift.");
+    ~quest_journal("A Soul's Bane", $x);
+    return;
+}
+$x = append($x, "|@red@QUEST COMPLETE!");
+~quest_journal("A Soul's Bane", $x);
