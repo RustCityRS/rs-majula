@@ -48,7 +48,6 @@ const PLATFORM: (u16, u16) = (2782, 3273);
 const LADDER: (u16, u16) = (2784, 3286);
 const PANEL: (u16, u16) = (2768, 3289);
 const CRANE: (u16, u16) = (2770, 3287);
-const AT_CRANE: (u16, u16) = (2770, 3290);
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
@@ -526,7 +525,13 @@ fn the_panel_and_the_crane_save_kennith() {
         assert_eq!(var(engine, &client, "seaslugquest"), PANEL_OPENED);
 
         set_var(engine, &client, "seaslugquest", NEED_KENNITH_PATH);
-        tele(engine, &mut client, AT_CRANE, 1);
+        // The crane wants a player three tiles or more north of it.
+        let at_crane = (-2i16..=2)
+            .flat_map(|dx| (3i16..=4).map(move |dz| (dx, dz)))
+            .map(|(dx, dz)| (CRANE.0.wrapping_add_signed(dx), CRANE.1 + dz as u16))
+            .find(|&(x, z)| walkable(x, 1, z))
+            .expect("a tile north of the crane");
+        tele(engine, &mut client, at_crane, 1);
         let t = op_loc(engine, &mut client, 1, "seaslug_crane", CRANE, &[]);
         settle(engine, &mut client, 10);
         tells(&t, "You rotate the crane around.");
