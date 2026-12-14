@@ -305,6 +305,8 @@ fn a_spike_trap_costs_140_to_180_life_points() {
         let errs = counters::get(&COUNTERS.script_errors);
         let (x, z) = (51 * 64 + 26, 144 * 64 + 56);
         let loc = id(engine, "loc", "contact_spiketrap_floor");
+        let (z, zone_has) = (z + 1, engine.zones.zone(x, 2, z + 1).and_then(|zn| zn.get_loc(x, z + 1, loc)).is_some());
+        assert!(zone_has, "the spike trap loc is on the map");
         let mut client = login(engine, "contact_t3", 20);
         let mut lost = None;
         let mut seen = Vec::new();
