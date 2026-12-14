@@ -41,7 +41,8 @@ const NEED_KENNITH_PATH: i32 = 10;
 const SAVED_KENNITH: i32 = 11;
 const COMPLETE: i32 = 12;
 
-/// Cache 786's map (region 43_51): the platform's arrival, the ladder up (level 1) and its top
+/// Cache 786's map (region 43_51; the ladder is forced to be approached from the north, the
+/// panel from the east): the platform's arrival, the ladder up (level 1) and its top
 /// (level 2), the breakable panel and the crane, both on level 2.
 const PLATFORM: (u16, u16) = (2782, 3273);
 const LADDER: (u16, u16) = (2784, 3286);
@@ -277,21 +278,6 @@ fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
     (c.x(), c.z())
 }
 
-/// Stands the player on a walkable tile within three of a loc's tile, nearest first.
-fn stand_by(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
-    let mut tiles: Vec<(i16, i16)> = (-3i16..=3)
-        .flat_map(|dx| (-3i16..=3).map(move |dz| (dx, dz)))
-        .filter(|&(dx, dz)| (dx, dz) != (0, 0))
-        .collect();
-    tiles.sort_by_key(|&(dx, dz)| dx.abs() + dz.abs());
-    let at = tiles
-        .into_iter()
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(ax, az)| walkable(ax, level, az))
-        .unwrap_or_else(|| panic!("a tile by ({x}, {z})"));
-    tele(engine, client, at, level);
-}
-
 /// `OPLOC1` (`p2_alt1(z) p2_alt1(loc) p1(ctrl) p2_alt2(x)`) or `OPLOC2` (`p2_alt1(loc)
 /// p1_alt2(ctrl) p2_alt2(z) p2_alt3(x)`) on a loc, taking `choices`.
 fn op_loc(
@@ -490,7 +476,7 @@ fn the_ladder_smacks_without_a_torch_and_passes_with_one() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "ss_ladder", SPOKEN_KENT);
-        stand_by(engine, &mut client, LADDER, 1);
+        tele(engine, &mut client, (LADDER.0, LADDER.1 + 1), 1);
         let was = life::get(engine, client.pid);
         let t = op_loc(engine, &mut client, 1, "seaslug_ladder", LADDER, &[]);
         settle(engine, &mut client, 6);
@@ -514,7 +500,7 @@ fn the_panel_and_the_crane_save_kennith() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "ss_panel", KENNITH_NEEDS_ESCAPE);
-        stand_by(engine, &mut client, PANEL, 2);
+        tele(engine, &mut client, (PANEL.0 + 1, PANEL.1), 2);
         let t = op_loc(engine, &mut client, 1, "seaslug_wall_closed", PANEL, &[]);
         settle(engine, &mut client, 8);
         tells(&t, "You kick the loose panel.");
