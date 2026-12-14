@@ -17,7 +17,13 @@ static TURN: Mutex<()> = Mutex::new(());
 
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     let varp = engine.cache.varps.get_by_debugname("ra3_base").unwrap().id;
-    engine.harness_player(client.pid).unwrap().vars.get(varp.g2()).as_int() & 0xffff
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(varp.g2())
+        .as_int()
+        & 0xffff
 }
 
 fn set_stage(engine: &mut Engine, client: &HarnessClient, v: i32) {
@@ -32,7 +38,13 @@ fn set_stage(engine: &mut Engine, client: &HarnessClient, v: i32) {
 fn held(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
     let o = engine.cache.objs.get_by_debugname(name).unwrap().id;
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-    engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap().total(o)
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(o)
 }
 
 /// Moves the player beside the first spawned npc of `name` and returns its nid.
