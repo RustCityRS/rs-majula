@@ -410,6 +410,10 @@ return(npc_find(coord, lost_tribe_mistag, 3, 0));
 %lost_tribe_contact = ^lost_tribe_contact_mistag;
 
 [opnpc1,lost_tribe_mistag]
+// Death to the Dorgeshuun starts here once The Lost Tribe is done.
+if (%lost_tribe_quest = ^dttd_lost_tribe_complete) {
+    @dttd_mistag_talk;
+}
 if (%lost_tribe_quest = ^lost_tribe_treaty_given & inv_total(inv, lost_tribe_treaty) > 0) {
     @lost_tribe_envoy;
 }

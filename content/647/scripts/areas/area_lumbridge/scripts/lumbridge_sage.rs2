@@ -2,6 +2,10 @@
 // 185-194 s). The Task's line follows "Good adventuring, traveller.". His answer to "Who are you?" is in no 2011
 // source and so left out, on the TYLER LIST.
 [opnpc1,lumbridge_guide]
+// Death to the Dorgeshuun: Zanik is along on the tour.
+if (~dttd_touring = true) {
+    @dttd_tour_sage;
+}
 ~chatnpc("<p,quiz>Greetings, adventurer. How may I help you?");
 switch_int (~p_choice3("Who are you?", 1, "Tell me about the town of Lumbridge.", 2, "I'm fine for now, thanks.", 3)) {
     case 1 : ~chatplayer("<p,quiz>Who are you?");

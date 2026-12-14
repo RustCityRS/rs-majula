@@ -70,6 +70,10 @@ return($r1);
 // Xenia by the church: lumbcat_xenia_at_entrance shows as xenia_11476 at 0-11 and 55, and as
 // xenia at 60 (cache 786's multinpc), and as nothing while she is down in the catacombs.
 [opnpc1,lumbcat_xenia_at_entrance]
+// Death to the Dorgeshuun: Zanik is along on the tour.
+if (~dttd_touring = true) {
+    @dttd_tour_xenia;
+}
 ~bloodpact_turn_to_player;
 if (%lumbcat_quest = ^bloodpact_not_started) {
     ~bloodpact_xenia_start;

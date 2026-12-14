@@ -68,11 +68,9 @@ if ($o = 1) {
 @dttd_zanik_mill_options;
 
 // The cellar's Zanik after the revival: the same talk, and the hideout again.
-[opnpc1,dttd_zanik_cellar]
-if (%dttd_main = ^dttd_revived | %dttd_main = ^dttd_mill) {
-    ~dttd_spawn_zanik;
-    @dttd_zanik_mill_talk;
-}
+[label,dttd_zanik_cellar_revived]
+~dttd_spawn_zanik;
+@dttd_zanik_mill_talk;
 
 [proc,dttd_wearing_ham_outfit]()(boolean)
 return(~dttd_wearing_ham);
