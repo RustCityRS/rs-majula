@@ -95,7 +95,7 @@ fn forgiveness_start_and_order_slip() {
         );
         assert_eq!(start.unanswered, None, "{:?}", start.texts);
         for line in [
-            "I'm just a bit stressed at the moment.",
+            "I'm sorry, Forgive A, I'm just a bit stressed at the",
             "That's very good of you",
             "Chaos dwarves, by the watchtower in the south mines!",
         ] {
