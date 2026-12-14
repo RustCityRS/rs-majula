@@ -1,0 +1,53 @@
+// Another Slice of H.A.M.'s stages: varbit 3550, slice_quest (bits 0-10 of varp 997, slice_base).
+// 2011's: cache 786: quest config 155 (masterquestvarpbit=slice_quest,1,11) starts the quest at 1 and
+// completes it at 11 (^slice_complete, general/configs/quest.constant). The cache's multinpcs and
+// multilocs fix more of them: the swamp sergeants (Slimetoes and Mossfists) show at 8 and 9, the cave
+// sergeants at 9 only, the swamp ladder opens at 8 (rocks at 0-7, a ladder at 8-10, filled in at 11),
+// Alvijar is "there" at 0-10 and Tegdak changes form at 11.
+// No source found: our own stage values 2-7, in the order of the 2011 wiki's walkthrough (and 8, 9
+// by the cache above).
+^slice_not_started = 0
+^slice_started = 1
+// Tegdak gave the trowel and brush.
+^slice_tools = 2
+// The six artefacts are delivered; Zanik follows.
+^slice_delivered = 3
+// The scribe could not read the mace.
+^slice_scribe = 4
+// Oldak gave the spheres.
+^slice_spheres = 5
+// The village's cutscene is done and the snipers are on the tower.
+^slice_village = 6
+// The snipers are dead.
+^slice_snipers = 7
+// Sigmund took Zanik; the generals gave the mace; the swamp ladder is open (cache 786).
+^slice_kidnapped = 8
+// The sergeants joined; the tunnel's cave.
+^slice_sergeants = 9
+// Sigmund is beaten.
+^slice_beaten = 10
+
+// 2011's: quest config 155 and the other quests' cache entries. Requirements, spec
+// another_slice_of_ham.toml wiki-requirements: Death to the Dorgeshuun (dttd_main complete),
+// The Giant Dwarf (giantdwarf_quest complete), Digsite Quest (itexamlevel complete), 15 Attack, 25 Prayer.
+// No source found: the two quests' complete values are read from their own varbit (571, 2258) configs.
+^slice_req_giantdwarf = 50
+^slice_req_dttd = 13
+^slice_req_attack = 15
+^slice_req_prayer = 25
+
+// 2011's: spec another_slice_of_ham.toml, Rewards: 3000 Mining XP and 3000 Prayer XP (xp is stored x10).
+^slice_reward_xp = 30000
+
+// 2011's: cache 786: the pickup maps. Dorgesh-Kaan's Oldak is at 0_42_83_16_54, the dig site's Tegdak at
+// 0_39_86_15_59, the village's generals at 0_46_54_13_57 and 0_46_54_14_57.
+// No source found: the sphere's landing tile in the village, the sphere's tile back in Dorgesh-Kaan, the
+// snipers' tiles, the tunnel's arrival tiles and Sigmund's. Our guesses, each beside a tile that is sourced.
+^slice_village_coord = 0_46_54_13_55
+^slice_city_coord = 0_42_83_17_54
+^slice_archer_coord = 0_46_54_10_56
+^slice_mage_coord = 0_46_54_11_56
+^slice_tunnel_coord = 0_37_86_29_52
+^slice_tunnel_top_coord = 0_37_86_45_22
+^slice_train_coord = 0_39_86_46_10
+^slice_sigmund_coord = 0_39_86_46_12

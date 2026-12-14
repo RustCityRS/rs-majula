@@ -334,6 +334,9 @@ if (%peng_quest = ^cold_war_complete) {
 if (%rum_deal_quest = ^rum_deal_complete) {
     $questpoints = add($questpoints, ^rum_deal_questpoints);
 }
+if (%slice_quest = ^slice_complete) {
+    $questpoints = add($questpoints, ^slice_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
