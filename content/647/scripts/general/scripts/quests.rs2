@@ -264,6 +264,9 @@ if (%druidspirit = ^druidspirit_complete) {
 if (%myreque_2_quest = ^myreque2_complete) {
     $questpoints = add($questpoints, ^myreque2_questpoints);
 }
+if (%myq3_main_quest = ^myq3_complete) {
+    $questpoints = add($questpoints, ^myq3_questpoints);
+}
 if (%death_equiproom = ^death_complete) {
     $questpoints = add($questpoints, ^death_questpoints); 
 }

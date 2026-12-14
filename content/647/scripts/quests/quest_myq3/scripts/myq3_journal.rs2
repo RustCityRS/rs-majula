@@ -1,0 +1,20 @@
+// Journal text is this build's wording: no dated source shows the 2011 journal.
+[label,questlist_myq3]
+def_string $text;
+def_int $s = %myq3_main_quest;
+if ($s = ^myq3_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Veliaf Hurtz@dbl@ in @dre@Burgh de Rott@dbl@.";
+    ~quest_journal("The Darkness of Hallowvale", $text);
+    return;
+}
+if ($s >= ^myq3_complete) {
+    $text = "@red@QUEST COMPLETE!";
+    ~quest_journal("The Darkness of Hallowvale", $text);
+    return;
+}
+$text = "@str@I spoke to Veliaf Hurtz in Burgh de Rott.|@dbl@I need to find a way into the @dre@Sanguinesti region@dbl@ and make contact with|@dbl@the Sanguinesti order of the @dre@Myreque@dbl@.|";
+~quest_journal("The Darkness of Hallowvale", $text);
+
+[proc,myq3_set_progress](int $stage)
+%myq3_main_quest = $stage;
+~send_quest_progress(^questlist_myq3, %myq3_main_quest, ^myq3_complete);

@@ -1,0 +1,73 @@
+// Veliaf Hurtz: "The Next Phase" (wikia transcript of the quest).
+[label,myq3_veliaf]
+if (%myq3_main_quest ! ^myq3_not_started) {
+    ~chatplayer("<p,neutral>Hey, what should I do again?");
+    ~chatnpc("<p,neutral>Well, we need you to find a way into the Sanguinesti region and see if you can make contact with any members of the Sanguinesti order of the Myreque.");
+    return;
+}
+~chatplayer("<p,neutral>Hello again, how's things?");
+~chatnpc("<p,neutral>I'd say we've achieved a successful mission. This will be our new command base. I've scheduled some recon missions for the area. Secondary phase of operations will involve intelligence missions in the Sanguinesti region. We may need your help with that. We'll also need to extend a diplomatic mission into Misthalin in an effort to secure allies in our fight against Drakan.");
+@myq3_veliaf_menu;
+
+[label,myq3_veliaf_menu]
+@multi4("What will you do here in Burgh de Rott?", myq3_veliaf_here, "Why check in the Sanguinesti region?", myq3_veliaf_check, "Why ask Misthalin for some help?", myq3_veliaf_misthalin, "Is there something I can do to help out?", myq3_veliaf_help);
+
+[label,myq3_veliaf_here]
+~chatplayer("<p,quiz>What will you do here in Burgh de Rott?");
+~chatnpc("<p,neutral>Oh, the usual. Keep a low profile and keep an eye on what the Vampyres are up to. We've come across a lot of information recently about what went on in Morytania before Drakan came here, mainly thanks to you. We'll need to spend some time looking through that and seeing if it's of any use to us.");
+@myq3_veliaf_menu;
+
+[label,myq3_veliaf_check]
+~chatplayer("<p,quiz>Why check in the Sanguinesti region?");
+~chatnpc("<p,neutral>It's where most of us came from. Many of us still have friends or relatives there. And we presume that they're still being farmed for blood in the Ghetto's of the Sanguinesti region.");
+~chatplayer("<p,sad>That sounds awful!");
+~chatnpc("<p,neutral>That's why we fight the vampyres, even though the odds are stacked against us. If we do find any members of the Myreque, we'll see if we can help out and join forces.");
+@myq3_veliaf_menu;
+
+[label,myq3_veliaf_misthalin]
+~chatplayer("<p,quiz>Why ask Misthalin for some help?");
+~chatnpc("<p,neutral>We can't hope to fight the power of the Vampyres alone. They're the most fearsome supernatural entity you could hope to come up against. We'll need help from Misthalin by the bucket load if we're to stand a chance against them.");
+@myq3_veliaf_menu;
+
+// The transcript shows a Quest Overview interface here; this build offers the two choices as a menu.
+[label,myq3_veliaf_help]
+~chatplayer("<p,quiz>Is there something I can do to help out?");
+~chatnpc("<p,neutral>Well, we've been thinking of scouting a route into the Sanguinesti region for some time now. Are you interested to learn more details? Would you like to take this quest on?");
+@multi2("Accept Quest", myq3_veliaf_accept, "Not Right Now", myq3_veliaf_decline);
+
+[label,myq3_veliaf_decline]
+return;
+
+[label,myq3_veliaf_accept]
+~myq3_set_progress(^myq3_started);
+~chatplayer("<p,happy>Yes, please tell me more.");
+~chatnpc("<p,neutral>Well, we need you to find a way into the Sanguinesti region. It's important that we find out if there are any members of the Myreque still active there.");
+~chatplayer("<p,quiz>How should I get into the Sanguinesti region?");
+~chatnpc("<p,neutral>There is a wall to the east that you would find impossible to get past. It's higher than any building in Burgh de Rott and it's patrolled by the vyrewatch. The wall extends all the way out to sea, but you may be able to find a way around it. Search around Burgh de Rott; you may find something to help you.");
+@myq3_veliaf_info;
+
+[label,myq3_veliaf_info]
+@multi5("What is the Sanguinesti region?", myq3_veliaf_region, "How can I search for the Sanguinesti order of the Myreque?", myq3_veliaf_search, "Can you tell me about the Sanguinesti Myreque?", myq3_veliaf_myreque, "Tell me again how I get into the Sanguinesti region.", myq3_veliaf_again, "Okay, thanks.", myq3_veliaf_thanks);
+
+[label,myq3_veliaf_region]
+~chatplayer("<p,quiz>What is the Sanguinesti region?");
+~chatnpc("<p,neutral>It's the region to the east that is mainly controlled by the vampyres. People live there in ghettos - it's pretty terrible. If you look around Burgh de Rott, and if you're resourceful enough, you'll probably find something to help you gain entrance into that dark land. The wall is best avoided as there are too many juves in that area to work safely. If you find a way in, beware of the vyrewatch - they're powerful vampyres, a bane on the living! They're also invulnerable to every weapon we know of, including the Rod of Ivandis!");
+@myq3_veliaf_info;
+
+[label,myq3_veliaf_search]
+~chatplayer("<p,quiz>How can I search for the Sanguinesti order of the Myreque?");
+~chatnpc("<p,neutral>The Myreque has sympathisers everywhere, especially in that drab and horrible place. You'll need to talk to some people and ask them about the Myreque. Hopefully, you'll get some information that will help you to track them down. But be aware, the Myreque are very good at hiding their locations... it's why they've survived so long. And beware, <displayname>, the vyrewatch cannot be harmed, even by the Rod of Ivandis!");
+@myq3_veliaf_info;
+
+[label,myq3_veliaf_myreque]
+~chatplayer("<p,quiz>Can you tell me about the Sanguinesti Myreque?");
+~chatnpc("<p,neutral>Certainly. The Myreque, or at least the resistance that has now become the Myreque, originated there. Previously there was nothing. It was many years ago that some very brave people, led by Safalaan Hallow, managed to escape from the ghettos of the Sanguinesti region. They got information out about what was happening and helped to organise the resistance, which today is called the Myreque. The name was given to us by the locals, who named us after the place where we hid in Mort Myre.");
+@myq3_veliaf_info;
+
+[label,myq3_veliaf_again]
+~chatplayer("<p,quiz>Tell me again how I get into the Sanguinesti region.");
+~chatnpc("<p,neutral>There is a wall to the east that you would find impossible to get past. It's higher than any building in Burgh de Rott and it's patrolled by the vyrewatch. The wall extends all the way out to sea, but you may be able to find a way around it. Search around Burgh de Rott; you may find something to help you.");
+@myq3_veliaf_info;
+
+[label,myq3_veliaf_thanks]
+~chatplayer("<p,neutral>Okay, thanks.");

@@ -1,0 +1,112 @@
+// Boat de Ruin: the broken boat, its chute and the sea boat (wikia transcript "Boat de Ruin").
+// Messages are the transcript's. No hammer is shown in it, so none is asked for.
+
+// Any plank of the four kinds.
+[proc,myq3_is_plank](obj $obj)(boolean)
+if ($obj = woodplank | $obj = plank_oak | $obj = plank_teak | $obj = plank_mahogany) {
+    return(true);
+}
+return(false);
+
+// The nail type the player holds in the needed amount: any metal but rune (wiki: "except rune nails").
+[proc,myq3_nails](int $count)(namedobj)
+if (inv_total(inv, nails_bronze) >= $count) {
+    return(nails_bronze);
+}
+if (inv_total(inv, nails_iron) >= $count) {
+    return(nails_iron);
+}
+if (inv_total(inv, nails_black) >= $count) {
+    return(nails_black);
+}
+if (inv_total(inv, nails_mithril) >= $count) {
+    return(nails_mithril);
+}
+if (inv_total(inv, nails_adamant) >= $count) {
+    return(nails_adamant);
+}
+if (inv_total(inv, nails) >= $count) {
+    return(nails);
+}
+return(null);
+
+// Takes one plank and four nails: false when the player lacks them.
+[proc,myq3_take_repair](obj $with)(boolean)
+def_namedobj $nail = ~myq3_nails(4);
+if ($nail = null) {
+    return(false);
+}
+inv_del(inv, $with, 1);
+inv_del(inv, $nail, 4);
+return(true);
+
+[oploc1,sang_boat_broken_multiloc]
+if (%myq3_boat_broken = 1) {
+    mes("This boat looks like it's been fixed.");
+    return;
+}
+if (%myq3_main_quest < ^myq3_started) {
+    mes("This boat looks pretty broken.");
+    return;
+}
+mes("This boat looks pretty broken and in need of a serious overhaul. It's missing a plank and four nails.");
+
+[oplocu,sang_boat_broken_multiloc]
+if (~myq3_is_plank(last_useitem) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%myq3_main_quest < ^myq3_started) {
+    mes("Perhaps you should get permission before you start to tinker with people's things.");
+    return;
+}
+if (%myq3_boat_broken = 1 | ~myq3_take_repair(last_useitem) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%myq3_boat_broken = 1;
+mes("You manage to fix the boat. You feel it's a good job, well done.");
+
+[oploc2,sang_boat_broken_multiloc]
+if (%myq3_boat_broken = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%myq3_chute_broken = 0) {
+    mes("The boat slipway down to the sea looks like it will break the boat.");
+    return;
+}
+mes("You prepare to push the boat down the slipway.");
+%myq3_sea_boat_visible = 1;
+
+[oploc1,sang_boathouse_chute_broken_multiloc]
+if (%myq3_chute_broken = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%myq3_boat_broken = 0) {
+    mes("This chute looks like it's in pretty poor condition. You see no reason to fix it at this time.");
+    return;
+}
+mes("This chute looks like it's in pretty poor condition. You don't think you'll get the boat down it in this state. It looks like it might need one plank and four nails to repair.");
+
+[oplocu,sang_boathouse_chute_broken_multiloc]
+if (~myq3_is_plank(last_useitem) = false | %myq3_boat_broken = 0 | %myq3_chute_broken = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~myq3_take_repair(last_useitem) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%myq3_chute_broken = 1;
+mes("You manage to fix the chute. You feel it's a good job, well done.");
+
+// Boarding docks at the Meiyerditch wall. The arrival tile is the edge-jump loc's: no source gives it.
+[oploc1,sang_boat_water_multiloc]
+mes("You dock the boat at a portion of wall that looks climbable.");
+p_telejump(1_56_49_21_25);
+
+[oploc1,sang_boat_edge_jump]
+mes("You sail back to Burgh de Rott.");
+p_telejump(1_55_49_2_33);

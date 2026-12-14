@@ -39,6 +39,10 @@ if ($stage = ^myreque2_tomb_found & inv_total(inv, burgh_rod_clay) = 0 & inv_tot
 if ($stage < ^myreque2_complete) {
     @myreque2_veliaf_rod;
 }
+// The Darkness of Hallowvale follows In Aid of the Myreque (transcript "The Next Phase").
+if (%myq3_main_quest < ^myq3_complete) {
+    @myq3_veliaf;
+}
 // complete: the transcript has no lines for Veliaf after the quest.
 ~chatnpc("<p,neutral>Hey there, how's it going?");
 
