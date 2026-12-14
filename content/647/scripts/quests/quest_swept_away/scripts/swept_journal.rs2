@@ -1,0 +1,15 @@
+// Swept Away's journal, View on the quest list's row 153 (quest_list.rs2).
+// No source found: the wording of every entry (no recording or transcript shows the journal);
+// each is the shortest line Q's steps give.
+[label,questlist_swept]
+def_string $text;
+if (%swept_quest = ^swept_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Maggie@dbl@, the travelling witch, at her caravan south of @red@Draynor Village@dbl@.";
+} else if (%swept_quest = ^swept_complete) {
+    $text = "@red@QUEST COMPLETE!";
+} else if (%swept_quest = ^swept_stir) {
+    $text = "@dbl@Maggie's broom is enchanted. I should stir the @red@cauldron @dbl@with it and speak to @red@Maggie@dbl@.";
+} else {
+    $text = "@dbl@Maggie needs her broom enchanted by her three friends: @red@Hetty @dbl@in @red@Rimmington@dbl@, @red@Betty @dbl@in @red@Port Sarim @dbl@and @red@Aggie @dbl@in @red@Draynor Village@dbl@.";
+}
+~quest_journal("Swept Away", $text);

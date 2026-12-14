@@ -1,0 +1,8 @@
+// Swept Away's stages: varbit 5448, swept_quest (bits 0-5 of varp 1327, swept1).
+// 2011's: cache 786. Quest config 20 (masterquestvarpbit=swept_quest,5,50) starts the quest at 5
+// and completes it at 50 (^swept_complete, general/configs/quest.constant).
+^swept_not_started = 0
+^swept_started = 5
+// No source found: our own stage value, from here until ^swept_complete. Every enchant is done
+// and the cauldron waits to be stirred (part 5).
+^swept_stir = 40

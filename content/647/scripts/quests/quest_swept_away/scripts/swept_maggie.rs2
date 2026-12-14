@@ -1,0 +1,96 @@
+// Maggie, at her caravan south of Draynor Village (npc 8078). Every line is T's, "Talking to
+// Maggie".
+[opnpc1,swept_maggie]
+if (%swept_quest = ^swept_complete) {
+    // No source found: what Maggie says once the quest is done (part 5 writes the transcript's
+    // finish).
+    return;
+}
+~chatnpc("<p,neutral>Welcome, traveller! What can I do for you, this fine day, cha?");
+// No source found: the talk while the quest is under way, past this greeting (T has the
+// greeting and the menus once only, before the quest). The same menu is shown.
+@swept_maggie_menu;
+
+[label,swept_maggie_menu]
+switch_int (~p_choice3("Oo, something smells rather ... interesting!", 1, "Your house appears to be on wheels.", 2, "So, about those oxen.", 3)) {
+    case 1 : @swept_maggie_smell;
+    case 2 : @swept_maggie_wheels;
+    case 3 : @swept_maggie_oxen;
+}
+
+[label,swept_maggie_smell]
+~chatplayer("<p,happy>Oo, something smells rather ... interesting around here.");
+~chatnpc("<p,happy>Cha! That would be the cauldron, that would. I'm brewing up a mean batch of good stuff, don'tcha know.");
+~chatplayer("<p,quiz>What's that then?");
+~chatnpc("<p,happy>Oh, it'll be the most top-notch, bees-knees, sock-off-knockin' premium batcheroo you ever did see. But, such an extraordinary brew isn't easy to make, don'tchaknow. What it really needs is some sparkle - some pizzazz. Some of the old razzle-dazzle.");
+~chatplayer("<p,quiz>Razzle-dazzle?");
+~chatnpc("<p,happy>Classic, old-school enchantment, that's what I'm talking about, cha! Without a bit of witchly charm, this slop will be about as useful as an axe made out of toadstools. Only thing is, ol' Babe over there has the sniffles, so I'm not sure I'm going to be able to finish it off. I don't want to leave her alone in this condition.");
+@swept_maggie_help;
+
+[label,swept_maggie_wheels]
+~chatnpc("<p,happy>How observant you are, cha! Of course it's on wheels - how would I get around otherwise?");
+~chatplayer("<p,quiz>Get around?");
+~chatnpc("<p,happy>Oh yes, I like to keep moving, don'tchaknow. There's nothing I hate more than being stuck in the same place for too long.");
+@swept_maggie_menu2;
+
+[label,swept_maggie_oxen]
+~chatnpc("<p,sad>Yes, poor ol' Babe, cha. I hope she gets over her sniffles soon. After all, I could hardly ask her to pull this ol' caravan in the condition she's in, cha!");
+@swept_maggie_menu2;
+
+// The second menu (T: "Select an option"); the quest's offer is its first option.
+[label,swept_maggie_menu2]
+switch_int (~p_choice3("Is there any way I could help?", 1, "Well, good luck with that.", 2, "But aren't you a witch?", 3)) {
+    case 1 : @swept_maggie_help;
+    case 2 : @swept_maggie_luck;
+    case 3 : @swept_maggie_witch;
+}
+
+[label,swept_maggie_luck]
+~chatplayer("<p,neutral>Well, good luck with that.");
+~chatnpc("<p,happy>Thanks, cha.");
+
+[label,swept_maggie_witch]
+~chatnpc("<p,happy>That I am, cha! However, a brew this goods needs the help of at least three experienced witches, not including the cook.");
+@swept_maggie_menu2;
+
+// T: "Is there any way I could help?", then the quest-start window (quest_intro.rs2; cache
+// struct_659).
+[label,swept_maggie_help]
+if (%swept_quest = ^swept_not_started) {
+    ~chatplayer("<p,quiz>Is there any way I could help?");
+    if (~quest_intro(struct_659) = false) {
+        // T: "Not right now".
+        ~chatplayer("<p,neutral>Well, good luck with that.");
+        ~chatnpc("<p,happy>Thanks, cha.");
+        return;
+    }
+    ~swept_set_progress(^swept_started);
+    ~chatnpc("<p,happy>Why yes, come to think of it, there is something you could do, cha. Really, the only thing left to finish off this old brewerooni is to give it a stir with an enchanted broomstick. Adds a bit of flavour and spark, don'tchaknow. So it happens, I have a broom right here!");
+    ~chatplayer("<p,quiz>Well, what's the problem then?");
+    ~chatnpc("<p,neutral>Well, the broom hasn't been properly enchanted, that's what. Good stuff like this will only come out when there are several witches involved. Hetty, Betty, and Aggie are the perfect ladies for the job. We've worked together before and, if you can get them to work their magic on this ol' broom of mine, we'll have a cauldron fill o' something quite spectacular when all is said and done. If I gave you my broom, could you take it to Hetty in Rimmington, Betty in Port Sarim, and Aggie in Draynor, and ask each of them to enchant it for me? In return, I'd be more than willing to share the good stuff all around!");
+}
+@swept_maggie_broom;
+
+// T's last menu. "Sure" hands the broom over.
+// No source found: whether the quest starts at the window's Yes (taken here, as every 2011 quest
+// window) or at "Sure"; and what Maggie does for a player who says no to this menu after
+// starting (it stays started, the menu asked again at the next talk).
+[label,swept_maggie_broom]
+switch_int (~p_choice3("Sure, I can do that for you.", 1, "What actually are you brewing?", 2, "Sorry, I'm a bit short of time right now.", 3)) {
+    case 1 :
+        ~chatnpc("<p,happy>Excellent. Here's my broom then, cha. Hurry back once that's enchanted, won't you?");
+        // No source found: a backpack too full for the broom (inv_add's overflow lies on the
+        // floor).
+        if (inv_total(inv, swept_broom) = 0 & inv_total(worn, swept_broom) = 0) {
+            inv_add(inv, swept_broom, 1);
+        }
+        ~chatplayer("<p,happy>Of course.");
+    case 2 :
+        ~chatplayer("<p,quiz>What actually are you brewing?");
+        ~chatnpc("<p,happy>Didn't I tell you? I'm only brewing the best of the best of the most spectacular of brewifications, cha!");
+        ~chatplayer("<p,quiz>But what does it do?");
+        ~chatnpc("<p,shock>Do? Ye blazes, man! There's not time in the day to describe the glory of the good stuff! So are you in or not? Can I count on you to get my broom enchanted so that we can finish this thing off?");
+        @swept_maggie_broom;
+    case 3 :
+        ~chatnpc("<p,sad>Shame, cha. Well, you know where to find me if you change your mind.");
+}

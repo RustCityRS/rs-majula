@@ -1,0 +1,19 @@
+// Swept Away (the 2008 Hallowe'en quest; not in 289). Sources:
+//   T = the quest's dialogue transcript, runescape.wiki Transcript:Swept Away (a later revision
+//       than May 2011; the transcript marks itself incomplete).
+//   Q = the quest's wiki page, revision 556520 (2011-05-21): the steps and the rewards.
+//   C = cache 786: quest config 20 (swept_quest 5 to 50, 2 quest points), quest list row 153
+//       (struct_659; the list's row is the struct's param_847, as Wolf Whistle's), varbits 5448+,
+//       varps 1327 and 1328, npc 8078 (Maggie), obj 14057 (swept_broom).
+// The quest's files: swept_maggie.rs2 (the start and Maggie's talks), swept_journal.rs2.
+
+[proc,swept_set_progress](int $stage)
+%swept_quest = $stage;
+~send_quest_progress(^questlist_swept, %swept_quest, ^swept_complete);
+
+// Whether the quest is under way.
+[proc,swept_in_progress]()(boolean)
+if (%swept_quest = ^swept_not_started | %swept_quest = ^swept_complete) {
+    return(false);
+}
+return(true);
