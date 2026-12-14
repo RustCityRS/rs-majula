@@ -1,0 +1,39 @@
+// Joining the quest's items.
+// 2011's: the items fenk_marble_amulet, fenk_obsidian_amulet and fenk_star_amulet, fenk_brain,
+// fenk_head_empty and fenk_head_full (cache 786); Transcript:Creature_of_Fenkenstrain
+// oldid=12401228 ("Using the empty head on Dr. Fenkenstrain": the head is missing "the old grey
+// matter"; the brain is bought from Roavar).
+// No source found: the message when the pieces are joined (none is shown).
+[opheldu,fenk_marble_amulet]
+switch_obj(last_useitem) {
+    case fenk_obsidian_amulet : @fenk_join_amulets;
+    case default : ~displaymessage(^dm_default);
+}
+
+[opheldu,fenk_obsidian_amulet]
+switch_obj(last_useitem) {
+    case fenk_marble_amulet : @fenk_join_amulets;
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,fenk_join_amulets]
+inv_del(inv, fenk_marble_amulet, 1);
+inv_del(inv, fenk_obsidian_amulet, 1);
+inv_add(inv, fenk_star_amulet, 1);
+
+[opheldu,fenk_brain]
+switch_obj(last_useitem) {
+    case fenk_head_empty : @fenk_fill_head;
+    case default : ~displaymessage(^dm_default);
+}
+
+[opheldu,fenk_head_empty]
+switch_obj(last_useitem) {
+    case fenk_brain : @fenk_fill_head;
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,fenk_fill_head]
+inv_del(inv, fenk_brain, 1);
+inv_del(inv, fenk_head_empty, 1);
+inv_add(inv, fenk_head_full, 1);

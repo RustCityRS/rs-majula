@@ -16,6 +16,7 @@ settimer(health_regen, 10);
 // so the multiplier keeps decaying with cumulative game-time during the event —
 // relogging must NOT reset it back to 2.7x. The timer no-ops while the event is off.
 settimer(doublexp_elapsed, 100);
+%fenk_gardener_directions = 0;
 // Seed/clamp current life points (granular varbit life_points 7198; persists
 // via varplayer_1240). New players (and stale/invalid values) start full; a valid
 // persisted HP value is kept.

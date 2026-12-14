@@ -1,0 +1,85 @@
+// The Gardener Ghost (fenk_gardener, shown by two multinpcs on fenk_gardener_directions: the
+// castle's gardener at 3551,3561 while it is 0, the follower copy while it is 1). Speaking to him
+// takes the Amulet of Ghostspeak worn.
+// 2011's: Transcript:Creature_of_Fenkenstrain oldid=12401228, "Grave-digging Gardener" (the menu
+// "Can you tell me anything about Fenkenstrain?" / "What happened to your head?" / "What's your
+// name?", the lines of each, "You need to head off to them Haunted Woods, mate.") and "Headless
+// Hunt" ("Go [direction], mate." and "This is the place where I met me' maker.").
+// No source found: his speech without the amulet worn (nothing is said), at stage 0, the menu of
+// the "Would you show me where the place was?" step (one line, the transcript has no
+// alternatives), which topic sets fenk_spoken_to_gardener (the head story does), the follow
+// (a 1000-tick copy of fenk_gardener_multi; the timer ends it and the castle one shows again),
+// the "[direction]" (derived: the way to the grave, north/south/east/west from the player's tile)
+// and the distance (2 tiles) of "the right spot".
+[opnpc1,fenk_gardener_multi_2]
+@fenk_gardener_talk;
+
+[opnpc1,fenk_gardener_multi]
+@fenk_gardener_talk;
+
+[label,fenk_gardener_talk]
+if (%fenk_quest < ^fenk_started) {
+    return;
+}
+if (inv_total(worn, amulet_of_ghostspeak) < 1) {
+    return;
+}
+if (%fenk_gardener_directions = 1) {
+    @fenk_gardener_leading;
+}
+switch_int (~p_choice3("Can you tell me anything about Fenkenstrain?", 1, "What happened to your head?", 2, "What's your name?", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Can you tell me anything about Fenkenstrain?");
+        ~chatnpc("<p,neutral>Oi could tell you a few things about old Fenky, yeah.");
+        ~chatplayer("<p,neutral>Go on.");
+        ~chatnpc("<p,neutral>Once, this castle were full o' good folk - my friends. Fenky was just the castle doctor, you know, to the lord and the castle folk. I don't know what happened to them all, but one by one they all disappeared. When they were gone a while, I went an dug graves for 'em in the forest. After a while there weren't no one left, but the lord, Fenkenstrain and meself. Old Fenky sent me into the forest to dig 'im a pit - never said what for - then would you believe it, someone chops me 'ead off.");
+        ~chatplayer("<p,quiz>Did you see who did it...before...?");
+        ~chatnpc("<p,neutral>Before oi kicked the bucket, you mean?");
+        ~chatplayer("<p,confused>Umm...");
+        ~chatnpc("<p,neutral>Don't worry yerself. I'm not worried about bein' dead. Worse things could happen, I suppose. One thing I do know is, there ain't no lord of the castle anymore, 'cept for old Fenky. Makes ya think a bit, don't it?");
+    case 2 :
+        ~chatplayer("<p,quiz>What happened to your head?");
+        ~mesbox("You feel power emanate from the Amulet of Ghostspeak and the air around you vibrates with the ghostly voice of the headless gardener.");
+        ~chatnpc("<p,neutral>Oi was in the old 'aunted Forest to the south, diggin' a pit for moi old master, old Fenkenstrain, when would you believe it, someone chops me head off. Awful bad luck weren't it?");
+        ~chatplayer("<p,neutral>Oh yes, dreadful bad luck.");
+        ~chatnpc("<p,neutral>So oi thinks to meself, I don't needs any 'ead to be getting on with me gardenin', long as I got me hands and me spade.");
+        ~chatplayer("<p,quiz>Would you show me where the place was?");
+        ~chatnpc("<p,neutral>Well, oi s'pose oi've got ten minutes to spare.");
+        %fenk_spoken_to_gardener = 1;
+        // The castle's gardener hides and a copy follows the player for 1000 ticks.
+        %fenk_gardener_directions = 1;
+        npc_add(coord, fenk_gardener_multi, 1000);
+        npc_setmode(playerfollow);
+        settimer(fenk_gardener_follow, 1000);
+    case 3 :
+        ~chatplayer("<p,quiz>What's your name?");
+        ~chatnpc("<p,neutral>Me name? It's been a moivellous long while, mate, since I had any use for such a thing as a name.");
+        ~chatplayer("<p,neutral>Don't worry, I was just trying to make conversation.");
+        ~chatnpc("<p,neutral>No, no, I can't be havin' that. I'll remember in a minute...");
+        ~chatplayer("<p,neutral>Please, don't worry.");
+        ~chatnpc("<p,happy>Lestwit, that's it! Ed Lestwit.");
+}
+
+// While he follows: where the Haunted Woods grave is.
+[label,fenk_gardener_leading]
+if (~fenk_in_haunted_woods = false) {
+    ~chatnpc("<p,neutral>You need to head off to them Haunted Woods, mate.");
+    return;
+}
+if (distance(coord, ^fenk_ed_grave) <= 2) {
+    ~chatnpc("<p,neutral>This is the place where I met me' maker.");
+    return;
+}
+switch_int (~coord_direction(coord, ^fenk_ed_grave)) {
+    case ^exact_north : ~chatnpc("<p,neutral>Go north, mate.");
+    case ^exact_south : ~chatnpc("<p,neutral>Go south, mate.");
+    case ^exact_east : ~chatnpc("<p,neutral>Go east, mate.");
+    case ^exact_west : ~chatnpc("<p,neutral>Go west, mate.");
+}
+
+// The copy's time is up (or the player is gone): the castle's gardener shows again.
+[timer,fenk_gardener_follow]
+%fenk_gardener_directions = 0;
+
+[proc,fenk_in_haunted_woods]()(boolean)
+return (inzone(0_55_54_0_0, 0_57_54_63_63, coord));

@@ -1,0 +1,45 @@
+// The two first-floor bookcases of Fenkenstrain's castle (fenk_bookcase, op1 Search): the east
+// room's (3555,3558) hides the obsidian amulet behind "Handy Maggot Avoidance Techniques", the
+// west room's (3542,3558) the marble amulet behind "The Joy of Gravedigging".
+// 2011's: Transcript:Creature_of_Fenkenstrain oldid=12401228, "Limbs and Larceny": "Which book
+// would you like to read?", the four books of each room and what each says.
+// No source found: the ground floor's two bookcases (nothing happens), the amulets taken again
+// (they are given only while the pack has none of the amulets and the cavern door is not
+// opened), and the bookcase's opening animation length.
+[oploc1,fenk_bookcase]
+if (loc_coord = 1_55_55_22_38) {
+    @fenk_bookcase_west;
+}
+if (loc_coord = 1_55_55_35_38) {
+    @fenk_bookcase_east;
+}
+
+[label,fenk_bookcase_east]
+switch_int (~p_choice4_header("Men are from Morytania, Women are from Lumbridge", 1, "Chimney Sweeping on a Budget", 2, "Handy Maggot Avoidance Techniques", 3, "My Family and Other Zombies", 4, "Which book would you like to read?")) {
+    case 1 : ~mesbox("You discover some fascinating insights into the mind of the male kind.");
+    case 2 :
+        ~mesbox("Page 26");
+        ~mesbox("that sometimes a sweep may find themselves brushless and without the funds to purchase the one tool that is most essential to their trade. What is a chimney sweep without his or her brush? In this kind of situation any normal long-handled brush might be a suitable replacement, although when attaching extensions to the handle make sure to use something sturdy like wire, otherwise a sweep may find themselves losing their brush and livelihood to the forces of gravity");
+    case 3 : ~fenk_take_amulet(fenk_obsidian_amulet, "an obsidian");
+    case 4 : ~mesbox("The book is mildly amusing.");
+}
+
+[label,fenk_bookcase_west]
+switch_int (~p_choice4_header("1001 Ways To Eat Fried Gizzards", 1, "Practical Gardening For The Headless", 2, "Human Taxidermy for Nincompoops", 3, "The Joy of Gravedigging", 4, "Which book would you like to read?")) {
+    case 1 : ~mesbox("This book leaves you contemplating vegetarianism.");
+    case 2 : ~mesbox("This book has some very enlightening points to make, but you are at a loss to know how anyone without a head could possibly read it.");
+    case 3 : ~mesbox("This book seems to have been read hundreds of times, and has scribbles and formulae on every page. One such scribble says 'None good enough - have to lock them in the caverns...'");
+    case 4 : ~fenk_take_amulet(fenk_marble_amulet, "a marble");
+}
+
+[proc,fenk_take_amulet](obj $amulet, string $name)
+if (%fenk_quest < ^fenk_started | %fenk_unlocked_cavern = 1 | inv_total(inv, $amulet) > 0 | inv_total(inv, fenk_star_amulet) > 0) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+loc_anim(fenk_bookcase_open);
+inv_add(inv, $amulet, 1);
+~mesbox("As you pull the book a hidden latch springs into place, and the bookcase swings open, revealing a secret compartment. You find <$name> amulet in the secret compartment.");
