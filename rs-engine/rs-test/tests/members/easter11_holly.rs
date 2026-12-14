@@ -13,7 +13,7 @@ use rs_entity::player::StaffModLevel;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
-use rs_test::talk::{converse, settexts, talk_to};
+use rs_test::talk::{converse, talk_to};
 use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -256,7 +256,7 @@ fn an_evil_holly_tree_grows_falls_and_gives_the_fake_year() {
         client.op_loc(1, x, z, fallen);
         cycles(engine, 12);
         assert_eq!(carried(engine, &client, "easter11_year_fake"), 1);
-        let msgs: Vec<String> = settexts(&client.packets()).into_iter().map(|t| t.1).collect();
+        let msgs: Vec<String> = HarnessClient::game_messages(&client.packets()).into_iter().map(|m| m.1).collect();
         assert!(
             msgs.iter()
                 .any(|m| m.contains("You find the Year in the trunk of the evil holly tree.")),
