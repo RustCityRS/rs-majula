@@ -216,9 +216,14 @@ fn op_loc(
     client: &mut HarnessClient,
     op: u8,
     loc: &str,
-    (x, z): (u16, u16),
+    at: (u16, u16),
     choices: &[&str],
 ) -> Conversation {
+    send_loc(engine, client, op, loc, at);
+    shown(engine, client, choices)
+}
+
+fn send_loc(engine: &Engine, client: &mut HarnessClient, op: u8, loc: &str, (x, z): (u16, u16)) {
     let loc = id(engine, "loc", loc);
     let mut p = ClientPacket::new();
     if op == 1 {
@@ -234,7 +239,6 @@ fn op_loc(
             .p2_alt3(x as i32);
         client.send(ClientProt::OpLoc2, &p.finish());
     }
-    shown(engine, client, choices)
 }
 
 /// What an op shows: a short look first (an op that only writes to the chat must not idle the
@@ -438,7 +442,7 @@ fn maria_ferries() {
             engine,
             &mut client,
             &["Tell me about Burgher Mawnis Burowgar.", "I just stopped to say 'hello'."],
-            400,
+            40,
         );
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         says(&t, &["Thanks, and good luck with the Burgher's tasks."]);
@@ -543,7 +547,10 @@ fn chest_gives_the_jester_costume() {
             ("Take the jester's tights.", "frisd_jester_legs", "You take the jester's tights. They're tight."),
             ("Take the jester's boots.", "frisd_jester_boots", "You take the jester's boots. They're, err, booty!"),
         ] {
-            let t = op_loc(engine, &mut client, 1, "fris_chest_open", CHEST, &[choice]);
+            // The menu is the first box, so no short look first.
+            send_loc(engine, &mut client, 1, "fris_chest_open", CHEST);
+            let t = converse(engine, &mut client, &[choice], 40);
+            assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
             tells(&t, line);
             assert_eq!(held(engine, &client, obj), 1, "{obj}");
         }
