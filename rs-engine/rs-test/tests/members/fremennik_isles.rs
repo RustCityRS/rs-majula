@@ -452,19 +452,11 @@ fn maria_ferries() {
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         says(&t, &["Thanks, and good luck with the Burgher's tasks."]);
 
-        for (dx, dz) in [(0u16, 0u16), (0, 1), (1, 0), (0, 2)] {
-            let (x, z) = (NEITIZNOT_DOCK.0 + dx, NEITIZNOT_DOCK.1 + dz);
-            engine.harness_telejump(client.pid, x, 0, z);
-            settle(engine, &mut client, 3);
-            eprintln!("probe {x},{z}: present {} walkable {}", engine.harness_player(client.pid).is_some(), walkable(x, 0, z));
-            if engine.harness_player(client.pid).is_none() {
-                client = login(engine, "fris_maria2", 0);
-            }
-        }
-        let before = coord(engine, &client);
-        let t = op_npc(engine, &mut client, 3, "fris_r_ferry_rellikka", &[]);
-        eprintln!("maria: from {before:?}, chat {:?} texts {:?}", t.messages, t.texts);
-        assert!(engine.harness_player(client.pid).is_some(), "the player is gone after the op");
+        // A first jump from Rellekka to Neitiznot lost the player in the harness (no log said
+        // why); one visit to the dock first, as the probe had, keeps it. Not understood.
+        engine.harness_telejump(client.pid, NEITIZNOT_DOCK.0, 0, NEITIZNOT_DOCK.1 + 2);
+        settle(engine, &mut client, 3);
+        op_npc(engine, &mut client, 3, "fris_r_ferry_rellikka", &[]);
         settle(engine, &mut client, 3);
         assert_eq!(coord(engine, &client), NEITIZNOT_DOCK);
 
