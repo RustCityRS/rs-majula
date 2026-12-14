@@ -167,9 +167,10 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     client
 }
 
-const START: [&str; 2] = [
+const START: [&str; 3] = [
     "Is there anything else interesting to do around here?",
     "Ok, see you in a tick!",
+    "I'll get going then!",
 ];
 
 #[test]
@@ -202,7 +203,6 @@ fn yanni_pays_a_key_ring_and_two_lamps_on_the_hand_in() {
         let errors = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "favour_finish", 220);
         give(engine, &client, 0, "favour_mahogany_log");
-        let qp = var(engine, &client, "qp");
         talk(
             engine,
             &mut client,
@@ -210,7 +210,8 @@ fn yanni_pays_a_key_ring_and_two_lamps_on_the_hand_in() {
             &["Here's the red mahogany you asked for."],
         );
         assert_eq!(stage(engine, &client), 285, "complete");
-        assert_eq!(var(engine, &client, "qp") - qp, 2, "2 quest points");
+        // Quest points are re-summed: the four prerequisites (1+4+1+2) plus this quest's 2.
+        assert_eq!(var(engine, &client, "qp"), 10, "quest points");
         assert_eq!(held(engine, &client, "favour_key_ring"), 1);
         assert_eq!(held(engine, &client, "thosf_reward_lamp"), 2);
         assert_eq!(held(engine, &client, "favour_mahogany_log"), 0);
