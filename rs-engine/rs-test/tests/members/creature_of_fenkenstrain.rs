@@ -284,7 +284,18 @@ fn the_interview_opens_the_window_and_yes_starts_the_quest() {
             engine.cycle();
         }
         let more = converse(engine, &mut client, &[], 60);
-        assert_eq!(var(engine, &client, "fenk_quest"), 1);
+        let errors = engine.script_errors.take();
+        assert_eq!(
+            var(engine, &client, "fenk_quest"),
+            1,
+            "texts {:?} chat {:?} errors {errors:?} window {}",
+            more.texts,
+            more.messages,
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(QUEST_INTRO as u16)
+        );
         assert!(more.said("just the"), "{:?}", more.texts);
         no_errors(engine);
     });
