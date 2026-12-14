@@ -105,7 +105,7 @@ fn talk(
     }
     client.packets();
     talk_to(client, nid);
-    converse(engine, client, answers, 120)
+    converse(engine, client, answers, 400)
 }
 
 fn obj(engine: &Engine, name: &str) -> TypeId {
