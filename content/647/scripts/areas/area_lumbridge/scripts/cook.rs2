@@ -10,6 +10,11 @@ if(%cookquest = 0) {
 } else if(%cookquest = 1) {
     @cooks_assistant_inprogress;
 } else if(%cookquest = ^cook_complete) {
+    if (%hundred_main_quest_var = 1) {
+        @rfd_cook_inprogress;
+    } else if (%hundred_main_quest_var >= 2) {
+        @rfd_cook_after;
+    }
     // 2011's (void-634 Cook, the quest's rework of 15 December 2009): his range
     // is the Cook-o-Matic 25, and its manual is his to give (2011 wiki, Range,
     // 2011-05-21).
