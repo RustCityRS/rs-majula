@@ -212,7 +212,14 @@ fn at_loc(
             return said;
         }
     }
-    Vec::new()
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    panic!(
+        "{loc} op {op} at {at:?}: no message from any stand tile; last at {},{},{}; script errors {}",
+        c.x(),
+        c.y(),
+        c.z(),
+        rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors)
+    );
 }
 
 fn fill(engine: &mut Engine, client: &HarnessClient) {
