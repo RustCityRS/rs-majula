@@ -1,0 +1,152 @@
+// The Queen of Sunrise, Land of Holly and Hawthorn: Holly's start. Every line is the wiki's
+// Holly transcript ("Holly - Starting off", 2011 Easter event). Branches the transcript marks
+// "Transcript missing" end the talk: no line is written for them. No source found: the
+// chathead expressions; every line uses the neutral one.
+// Once Holly is started (easter11_miniquest > 0) her later talks belong to the later parts.
+[opnpc1,easter11_queen_of_sunrise]
+if (%easter11_miniquest ! ^easter11_not_started) {
+    return;
+}
+~chatnpc("<p,neutral>Oh! I haven't met you before!");
+@holly_queen_first;
+
+[label,holly_queen_first]
+def_int $option = ~p_choice4("Who are you?", 1, "What is this place?", 2, "Do you have a task for me?", 3, "Goodbye.", 4);
+if ($option = 1) {
+    @holly_queen_who;
+} else if ($option = 2) {
+    @holly_queen_place;
+} else if ($option = 3) {
+    @holly_queen_task;
+}
+if_close;
+
+[label,holly_queen_who]
+~chatplayer("<p,neutral>Who are you?");
+~chatnpc("<p,neutral>I'm the Queen of Sunrise! But please, don't bother with the Queen part. My friends just call me Sunny.");
+~chatnpc("<p,neutral>Isn't this exciting? We're in for a magical year, I just know it.");
+def_int $option = ~p_choice3("What is this place?", 1, "Do you have a task for me?", 2, "Goodbye.", 3);
+if ($option = 1) {
+    @holly_queen_place;
+} else if ($option = 2) {
+    @holly_queen_task;
+}
+if_close;
+
+[label,holly_queen_place]
+~chatplayer("<p,neutral>What is this place?");
+~chatnpc("<p,neutral>This is the Land of Holly and Hawthorn!");
+~chatnpc("<p,neutral>It's a sort of separate plane of existence from...what's it called? The name of your world?");
+def_int $name = ~p_choice3("RuneScape.", 1, "Gielinor.", 2, "Earth.", 3);
+if ($name ! 2) {
+    // Transcript missing: the player's and her replies to "RuneScape." and "Earth.".
+    if_close;
+    return;
+}
+~chatplayer("<p,neutral>Gielinor.");
+~chatnpc("<p,neutral>Yes! Gielinor! That's it!");
+~chatnpc("<p,neutral>Anyway, yes. The Land of Holly and Hawthorn! It's on the border between the Land of Snow and the Land of Sunlight. It's where the handover of the Year takes place!");
+def_int $option = ~p_choice3("Who are you?", 1, "Do you have a task for me?", 2, "Goodbye.", 3);
+if ($option = 1) {
+    @holly_queen_who;
+} else if ($option = 2) {
+    @holly_queen_task;
+}
+if_close;
+
+[label,holly_queen_task]
+~chatplayer("<p,neutral>Do you have a task for me?");
+~chatnpc("<p,neutral>Ooh! Yes!");
+~chatnpc("<p,neutral>This year, Snowie and I are fighting for the Year using evil trees!");
+~chatnpc("<p,neutral>That's why we've brought you here! I want you to kill an evil holly tree and bring me the Year!");
+~chatnpc("<p,neutral>Will you help me? Ooh, there's a reward, too! You'll get a shiny hat!");
+def_int $option = ~p_choice5("Evil trees?", 1, "The Year?", 2, "You and the Queen of Snow are fighting?", 3, "I'll help you.", 4, "Back to my other questions...", 5);
+if ($option = 1) {
+    @holly_queen_evil_trees;
+} else if ($option = 2) {
+    @holly_queen_year;
+} else if ($option = 3) {
+    @holly_queen_fighting;
+} else if ($option = 4) {
+    @holly_queen_help;
+}
+// Transcript missing: "Back to my other questions...".
+if_close;
+
+[label,holly_queen_evil_trees]
+~chatplayer("<p,neutral>Evil trees?");
+~chatnpc("<p,neutral>Yes! You know! Evil trees! Like regular trees, but eeeeevil.");
+~chatnpc("<p,neutral>They're pretty tough; but, if you team up with other adventurers, you should be able to kill one in no time.");
+~chatnpc("<p,neutral>You'll need a hatchet and a tinderbox. You can get them from the Easter Bunny if you don't already have them.");
+~chatnpc("<p,neutral>There's a leprechaun around here somewhere. Leprechauns are experts on evil trees! You should ask him if you need any help.");
+@holly_queen_menu_after_evil_trees;
+
+[label,holly_queen_menu_after_evil_trees]
+def_int $option = ~p_choice5("The Year?", 1, "You and the Queen of Snow are fighting?", 2, "I'll help you.", 3, "Back to my other questions...", 4, "Goodbye.", 5);
+if ($option = 1) {
+    @holly_queen_year;
+} else if ($option = 2) {
+    @holly_queen_fighting;
+} else if ($option = 3) {
+    @holly_queen_help;
+}
+// Transcript missing: "Back to my other questions..." and "Goodbye.".
+if_close;
+
+[label,holly_queen_year]
+~chatplayer("<p,neutral>The Year?");
+~chatnpc("<p,neutral>Yes! The Year!");
+~chatnpc("<p,neutral>How to explain... It's, like, we're in a land of symbols. This isn't really the real world, not like you normally understand it.");
+~chatnpc("<p,neutral>So, here, the Year isn't just an amount of time, it's also, like, a thing. Something you can pick up and hold.");
+~chatnpc("<p,neutral>So, in winter, Snowie is in charge of the Year, and then in spring I get it. It's symbolic, but it's not just symbolic, because we're in a place where symbols are real. Do you see?");
+def_int $see = ~p_choice2("I see.", 1, "Not really.", 2);
+if ($see = 1) {
+    ~chatplayer("<p,neutral>I see.");
+    ~chatnpc("<p,neutral>Really? Oh, good! I'm not sure even I understand it sometimes.");
+}
+// Transcript missing: the player's and her lines after "Not really."; the menu follows.
+def_int $option = ~p_choice5("Evil trees?", 1, "You and the Queen of Snow are fighting?", 2, "I'll help you.", 3, "Back to my other questions...", 4, "Goodbye.", 5);
+if ($option = 1) {
+    @holly_queen_evil_trees;
+} else if ($option = 2) {
+    @holly_queen_fighting;
+} else if ($option = 3) {
+    @holly_queen_help;
+}
+if_close;
+
+[label,holly_queen_fighting]
+~chatplayer("<p,neutral>You and the Queen of Snow are fighting?");
+~chatnpc("<p,neutral>Yes! And with your help I'm going to kick her frozen butt!");
+~chatnpc("<p,neutral>Oh! You meant really fighting?");
+~chatnpc("<p,neutral>No, we're not really fighting. I love Snowie. It's all a game. I've got to defeat her to bring in the spring, and then at the autumn equinox she defeats me. You see?");
+def_int $see = ~p_choice2("I see.", 1, "I think that's silly.", 2);
+if ($see = 1) {
+    ~chatplayer("<p,neutral>I see.");
+    ~chatnpc("<p,neutral>Will you help me, then?");
+}
+// Transcript missing: the player's and her lines after "I think that's silly."; the menu follows.
+def_int $option = ~p_choice5("Evil trees?", 1, "The Year?", 2, "I'll help you.", 3, "Back to my other questions...", 4, "Goodbye.", 5);
+if ($option = 1) {
+    @holly_queen_evil_trees;
+} else if ($option = 2) {
+    @holly_queen_year;
+} else if ($option = 3) {
+    @holly_queen_help;
+}
+if_close;
+
+// "Start this quest?" Yes/No. Holly has no quest struct in the cache (no list row), so the
+// ~quest_intro window is not used; a plain Yes/No box asks.
+[label,holly_queen_help]
+~chatplayer("<p,neutral>I'll help you.");
+def_int $start = ~p_choice2_header("Yes", 1, "No", 0, "Start this quest?");
+if ($start = 0) {
+    // Transcript missing: "No".
+    if_close;
+    return;
+}
+%easter11_miniquest = ^easter11_started;
+~chatnpc("<p,neutral>I knew you would!");
+~chatnpc("<p,neutral>I need you to kill an evil holly tree! Don't kill the evil hawthorn trees, they're mine.");
+~chatnpc("<p,neutral>You can get a hatchet and tinderbox from the Easter Bunny.");

@@ -1,0 +1,66 @@
+// The Easter Bunny and Jack Frost, arguing (the wiki's Holly transcript, "Standard dialogue of
+// NPCs" and "Talking to Easter Bunny after starting Holly"). Once Holly is started the Bunny
+// gives out the tools. No source found: chathead expressions (neutral throughout).
+[opnpc1,easter11_easter_bunny]
+~chatnpc("<p,neutral>You're going down, Frosty! We're in charge of the Year now! And your ice sculptures? Yeah, your ice sculptures? They're gonna MELT.");
+~chatnpc_specific("Jack Frost", easter11_jack_frost, "<p,neutral>You leave my ice sculptures alone!");
+~chatnpc("<p,neutral>Cry me a glacier, ice boy!");
+if (%easter11_miniquest = ^easter11_not_started) {
+    def_int $option = ~p_choice2("Why are you arguing?", 1, "Goodbye.", 2);
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>Why are you arguing?");
+        ~chatnpc("<p,neutral>He started it!");
+        return;
+    }
+    ~chatplayer("<p,neutral>Goodbye.");
+    return;
+}
+def_int $option = ~p_choice3("Why are you arguing?", 1, "Can you give me a hatchet and tinderbox?", 2, "Goodbye.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Why are you arguing?");
+    ~chatnpc("<p,neutral>He started it!");
+    return;
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>Goodbye.");
+    return;
+}
+~chatplayer("<p,neutral>Can you give me a hatchet and tinderbox?");
+~chatnpc("<p,neutral>You're gonna cut down evil holly trees?");
+~chatnpc("<p,neutral>Ha! In your FACE, ice boy!");
+~chatnpc("<p,neutral><displayname> is gonna cut down your evil holly trees and then the Year will be OURS.");
+if (~has_axe = true) {
+    ~chatnpc("<p,neutral>You've already got a hatchet.");
+} else {
+    // The wiki's Easter Bunny page: he gives out bronze hatchets and tinderboxes.
+    // No source found: the message when the pack is full.
+    if (inv_freespace(inv) < 1) {
+        ~mesbox("You don't have enough inventory space to take the hatchet.");
+        return;
+    }
+    inv_add(inv, bronze_axe, 1);
+    ~mesbox("The Easter Bunny gives you a hatchet.");
+}
+// Transcript missing: what he says when the player already has a tinderbox.
+if (inv_total(inv, tinderbox) > 0) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~mesbox("You don't have enough inventory space to take the tinderbox.");
+    return;
+}
+inv_add(inv, tinderbox, 1);
+~mesbox("The Easter Bunny hands you a tinderbox.");
+
+[opnpc1,easter11_jack_frost]
+~chatnpc("<p,neutral>Shouldn't you be back at your workshop, bunny? Or does no one WANT your dumb chocolate eggs this year?");
+~chatnpc_specific("Easter Bunny", easter11_easter_bunny, "<p,neutral>People want eggs more than they want frost on their windows! When did YOU last do something people wanted?");
+~chatnpc("<p,neutral>Yeah? I heard people don't even eat easter eggs! They just leave them in their banks for years. How's that make you feel?");
+def_int $option = ~p_choice2("Why are you arguing?", 1, "Goodbye.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Why are you arguing?");
+    ~chatnpc("<p,neutral>He started it!");
+    return;
+}
+// Transcript missing: "Goodbye.".
+if_close;

@@ -1,0 +1,133 @@
+// The Land of Holly and Hawthorn's standard talks (the wiki's Holly transcript, "Standard
+// dialogue of NPCs"): the squirrel, snowman, snow imp and leprechaun. Branches the transcript
+// marks "Transcript missing" end the talk, no line written. No source found: chathead
+// expressions (neutral throughout). "[Player]" is read as the player's name and "[Snow imp]"
+// as the npc's name; the leprechaun's "I'd ike" as "I'd like".
+[opnpc1,easter11_antipodean_squirrel]
+~chatnpc("<p,neutral>This is an outrage! An outrage!");
+def_int $option = ~p_choice2("G'day, mate.", 1, "What are you upset about?", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>G'day, mate.");
+    ~chatnpc("<p,neutral>Oh, shut up. What do you think I am, some kind of stereotype?");
+    def_int $next = ~p_choice2("What are you upset about?", 1, "Goodbye.", 2);
+    if ($next = 1) {
+        @holly_squirrel_upset;
+    }
+    // Transcript missing: "Goodbye.".
+    if_close;
+    return;
+}
+if ($option = 2) {
+    @holly_squirrel_upset;
+}
+// The transcript's third option, "Goodbye.", is missing its lines.
+if_close;
+
+[label,holly_squirrel_upset]
+~chatplayer("<p,neutral>What are you upset about?");
+~chatnpc("<p,neutral>This holiday event is northern-hemisphere-centric!");
+~chatnpc("<p,neutral>It's all about spring! But, in the southern hemisphere, it's autumn now! Why aren't we having an autumn event?");
+def_int $option = ~p_choice5("You have a point.", 1, "No one cares what you think, you ridiculous squirrel.", 2, "Stop breaking the fourth wall!", 3, "So, what are you going to do about it?", 4, "Goodbye.", 5);
+if ($option = 3) {
+    ~chatplayer("<p,neutral>Stop breaking the fourth wall!");
+    ~chatnpc("<p,neutral>Yeah, like you stay in character all the time!");
+    $option = ~p_choice4("You have a point.", 1, "No one cares what you think, you ridiculous squirrel.", 2, "So, what are you going to do about it?", 4, "Goodbye.", 5);
+}
+if ($option = 4) {
+    ~chatplayer("<p,neutral>So, what are you going to do about it?");
+    ~chatnpc("<p,neutral>I'm going to...why, I'm going to...");
+    ~chatnpc("<p,neutral>I'm going to...");
+    ~chatnpc("<p,neutral>...stand here...");
+    ~chatnpc("<p,neutral>...and keep shouting.");
+    return;
+}
+// Transcript missing: "You have a point.", "No one cares what you think, you ridiculous squirrel." and "Goodbye.".
+if_close;
+
+[opnpc1,easter11_snowman]
+~chatnpc("<p,neutral>I wish they'd get it over with! I can't stand here forever.");
+def_int $option = ~p_choice2("Will you melt when spring comes?", 1, "Goodbye.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Will you melt when spring comes?");
+    ~chatnpc("<p,neutral>Oh, no. Haven't you heard? Snowmen don't melt away. They go back to the Land of Snow!");
+    return;
+}
+// Transcript missing: "Goodbye.".
+if_close;
+
+[opnpc1,easter11_snow_imp]
+~chatnpc("<p,neutral>'Allo again, <displayname>!");
+def_int $option = ~p_choice3("Snow imp! Nice to see you!", 1, "What are you doing here?", 2, "Goodbye.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Snow imp! Nice to see you!");
+    ~chatnpc("<p,neutral>Nice ta see ya too! I missed ya a bit. It's nice of ya to pay me a little visit!");
+    ~chatplayer("<p,neutral>Well that's the least I could do for a friend!");
+    ~chatnpc("<p,neutral>Ya! Best ooman mate eva!");
+    return;
+}
+if ($option = 2) {
+    ~chatplayer("<p,neutral>What are you doing here?");
+    ~chatnpc("<p,neutral>I'm here for the handover. Her Majesty brought me as part of her on-torr-arge.");
+    ~chatnpc("<p,neutral>It's nice ta get out an' about now an' then!");
+    return;
+}
+// Transcript missing: "Goodbye.".
+if_close;
+
+[opnpc1,easter11_eviltree_leprechaun]
+~chatnpc("<p,neutral>'Ello, 'ello, legs. You want any 'elp dealing with these evil trees?");
+@holly_leprechaun_options;
+
+[label,holly_leprechaun_options]
+def_int $option = ~p_choice5("Who are you?", 1, "What are these evil trees?", 2, "What should I do?", 3, "Legs?", 4, "I'm off now.", 5);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>What are these evil trees?");
+    ~chatnpc("<p,neutral>The cunnin' geezer starts off lookin' like an innocent sapling.");
+    ~chatnpc("<p,neutral>Later on, though - ooh! - it grows into a frightenin' beast, all lashin' roots and 'Look at me nasty teef!'");
+    ~chatnpc("<p,neutral>There's evil trees all over the world, all year round! Some folks go hunting for 'em.");
+    ~chatnpc("<p,neutral>These trees 'ere won't teach ya much, but reg'lar ones give tons and tons of Woodcutting 'sperience. Plus you get logs an' stuff, an' a magic wossname that makes logs go straight to your bank!");
+    ~chatnpc("<p,neutral>Once you've 'elped Sunny, she's got a reward that 'elps you find evil trees easier. I think Snowie - sorry, the Queen o' Snow - has something like that too.");
+    ~mesbox("Evil Trees are a members-only feature.");
+    ~chatnpc("<p,neutral>Anything else I can 'elp ya with?");
+    @holly_leprechaun_options;
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>What should I do?");
+    ~chatnpc("<p,neutral>If you find a sapling, you gotta nurture it. That's easy, just interact with it. Makes it grow faster. Then it'll sprout roots and turn into a full-sized evil tree.");
+    ~chatnpc("<p,neutral>You can't get near the tree while those roots are thrashin' about, so you'll have to cut them with a hatchet. Once they're gone, you can attack the tree itself. 'Cos it's a tree, it don't like hatchets or fire.");
+    ~chatnpc("<p,neutral>Use any kindling you get off the roots to set fires at the base of the tree. The fires will keep burning and doing damage to the tree while you whack it with a hatchet.");
+    ~chatnpc("<p,neutral>Do ya need more information?");
+    def_int $more = ~p_choice2("Yes.", 1, "No.", 2);
+    if ($more = 1) {
+        ~chatplayer("<p,neutral>Yes, I'd like some more information.");
+        @holly_leprechaun_more;
+    }
+    // Transcript missing: "No.".
+    if_close;
+    return;
+}
+if ($option = 4) {
+    ~chatplayer("<p,neutral>Legs?");
+    ~chatnpc("<p,neutral>Just look at ya'self, legs a mile high, innit!");
+    ~chatplayer("<p,neutral>Aren't you just short?");
+    ~chatnpc("<p,neutral>Short? I'm the right size, me!");
+    @holly_leprechaun_options;
+}
+// Transcript missing: "Who are you?" and "I'm off now.".
+if_close;
+
+[label,holly_leprechaun_more]
+def_int $topic = ~p_choice5_header("How do I cut the tree?", 1, "How do I light fires on the tree?", 2, "How do I deal with the roots?", 3, "How do I know how much damage I'm doing to the tree?", 4, "How long will this take?", 5, "What do you want to know more about?");
+if ($topic = 4) {
+    ~chatplayer("<p,neutral>How do I know how much damage I'm doing to the tree?");
+    ~chatnpc("<p,neutral>If ya 'Inspect' the tree, ya can find out how much damage you've done, as well as a few other bits of useful info.");
+    ~chatnpc("<p,neutral>Ya should also see bark fly off as you cut it, and the fires will flare up when they do damage. Ya should see the tree lookin' weaker the more damage you do.");
+    @holly_leprechaun_more;
+}
+if ($topic = 5) {
+    ~chatplayer("<p,neutral>How long will this take?");
+    ~chatnpc("<p,neutral>Depends on how many mates you got helping you! If yer on yer own, it could be up to quarter've an hour.");
+    @holly_leprechaun_more;
+}
+// Transcript missing: the first three topics.
+if_close;
