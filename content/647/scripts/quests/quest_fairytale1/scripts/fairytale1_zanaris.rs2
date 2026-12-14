@@ -13,7 +13,7 @@ switch_int(%fairy_farmers_quest) {
     case ^fairytale1_to_zanaris : @fairytale1_godfather_start;
     case ^fairytale1_have_list, ^fairytale1_zandar_read, ^fairytale1_skull_asked, ^fairytale1_items_named, ^fairytale1_enchanted : @fairytale1_godfather_busy;
     case ^fairytale1_have_queens : @fairytale1_godfather_finish;
-    case default : mes("Nothing interesting happens.");
+    case default : @fairytale2_godfather;
 }
 
 [label,fairytale1_godfather_busy]
@@ -88,8 +88,8 @@ queue(fairytale1_quest_complete, 0, 0);
 [label,fairytale1_nuff]
 switch_int(%fairy_farmers_quest) {
     case ^fairytale1_to_zanaris : @fairytale1_nuff_list;
-    case ^fairytale1_complete : @fairytale1_nuff_after;
-    case default : mes("Nothing interesting happens.");
+    case ^fairytale1_complete : @fairytale2_nuff;
+    case default : @fairytale2_nuff;
 }
 
 [label,fairytale1_nuff_after]

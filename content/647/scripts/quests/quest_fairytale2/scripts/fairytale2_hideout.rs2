@@ -1,0 +1,140 @@
+// Fairy Tale II in the fairy resistance stronghold. Sources: T = the wiki's transcript (oldid 8647872).
+
+[label,fairytale2_nuff]
+if (%fairy2_queencure_quest = ^fairytale2_not_started) {
+    // Part 1 is finished and Part 2 not begun: Part 1's own after-quest talk.
+    @fairytale1_nuff_after;
+}
+if (%fairy2_queencure_quest >= ^fairytale2_permission & %fairy2_queencure_quest < ^fairytale2_secateurs_asked) {
+    @fairytale2_nuff_found_us;
+}
+if (%fairy2_queencure_quest = ^fairytale2_secateurs_asked) {
+    if (inv_total(inv, fairy_queen_secateurs2) = 0) {
+        // No source for what Nuff says to a player who has not got the secateurs.
+        mes("Fairy Nuff is waiting for you to bring back the Queen's enchanted secateurs.");
+        return;
+    }
+    @fairytale2_nuff_secateurs;
+}
+if (%fairy2_queencure_quest = ^fairytale2_potion_explained) {
+    if (inv_total(inv, 4dosemagicess) = 0) {
+        // No source for what Nuff says to a player who has not got the potion.
+        mes("Fairy Nuff is waiting for you to bring a potion of magic essence.");
+        return;
+    }
+    ~chatplayer("<p,happy>I've got it, I've made a potion of magic essence!");
+    ~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,happy>Oh, Player that's fantastic! Please give it to Her Majesty immediately.");
+    ~fairytale2_set_progress(^fairytale2_potion_made);
+    return;
+}
+if (%fairy2_queencure_quest = ^fairytale2_potion_made) {
+    ~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,happy>Please give the potion to Her Majesty immediately.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[label,fairytale2_nuff_found_us]
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,happy>Player! You found us! I'm so glad, I was afraid you wouldn't get my message.");
+~chatplayer("<p,quiz>Fairy Nuff, what happened?");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,sad>After you brought back the Queen's enchanted secateurs and gave them to the Fairy Godfather, I went to him to ask for them so that I could wake Her Majesty up, but he refused to give them to me. Then I");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,sad>noticed that lots of my friends were missing, when I asked him about them he said they were off working for him and then he threatened to have his bodyguards pull my wings off! I was scared for the Queen, and so I");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,sad>moved her here.");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,sad>When I returned to Zanaris I found my house ransacked! There were other fairies that had been attacked by the Godfather and so we fled the city and came here. I managed to hide a note that I hoped you");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,neutral>would find...");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,neutral>... obviously you did.");
+~chatplayer("<p,quiz>But why would the Godfather do this?");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,angry>Isn't it obvious? He wants to rule Zanaris instead of the Fairy Queen. The latest fairies to arrive have even reported that he has invited all sorts of monsters to the Lost City.");
+~chatplayer("<p,quiz>So what should we do about it do you think?");
+~mesbox("You see a fairy approaching ...");
+~chatnpc_specific("Fairy Very Wise", fairy2_advisor, "<p,shock>Ive got terrible news! One of our spies has just returned from Zanaris and has reported that the Godfather has enlisted an army of orks! Apparently they are wandering freely around our homes!");
+~chatplayer("<p,quiz>I'm sorry, but who are you?");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,happy>Oh, how rude of me! Player this is Fairy Very Wise, advisor to the Queen. Fairy Very Wise, this is Player.");
+~chatnpc_specific("Fairy Very Wise", fairy2_advisor, "<p,neutral>Oh, I've heard of you. You're the young adventurer that defeated the Tanglefoot.");
+~chatplayer("<p,happy>Yes, that's me.");
+~chatnpc_specific("Fairy Very Wise", fairy2_advisor, "<p,angry>So you're also the idiot who gave that Godfather maniac the Fairy Queen's magic secateurs!");
+~chatplayer("<p,sad>But that was a mistake! I thought he was trying to help the Fairy Queen!");
+~chatnpc_specific("Fairy Very Wise", fairy2_advisor, "<p,neutral>So you're not evil, you're just not too bright. Well I'm glad you found this place, although if you can find it it's obviously not much of a hiding place, now you can help fix the damage you've done!");
+~chatplayer("<p,neutral>Alright, what do I need to do?");
+~chatnpc_specific("Fairy Very Wise", fairy2_advisor, "<p,neutral>The first thing we have to do is wake up the Fairy Queen. You will have to go back to Zanaris and find a way to get those magical secateurs back from the Godfather!");
+~chatplayer("<p,happy>That's easy. I'll just pickpocket them off of him, I'm really good at that.");
+~chatnpc_specific("Fairy Very Wise", fairy2_advisor, "<p,neutral>Ok, just be careful, his henchmen have keen eyes and will be watching out for him.");
+%fairy_godfather_check = ^fairy_godfather_check_godfather2;
+~fairytale2_set_progress(^fairytale2_secateurs_asked);
+
+[label,fairytale2_nuff_secateurs]
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,happy>Oh, Player, you're back! I'm so glad. Did you manage to get the secateurs?");
+~chatplayer("<p,happy>You should have seen me! The Godfather didn't even know I was going through his pockets! Here they are.");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,neutral>Fantastic! Let's just hope that it's not too late ...");
+inv_del(inv, fairy_queen_secateurs2, 1);
+mes("You hand fairy Nuff the Queen's enchanted secateurs.");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,shock>Oh no! It didn't work! She's been asleep for too long!");
+~chatplayer("<p,angry>Calm down! There's got to be something that we can do. After all, we've given her back her magical essence, right?");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,sad>Yes, we have. There is one small chance that we might be able to wake her up still, but I'd need a potion of Magic Essence.");
+~chatplayer("<p,quiz>Well that doesn't seem too bad, what do I need to do to make one?");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,neutral>A potion of magic essence is made in the same way as any other potion, first you mix a vial of water with a base herb, in this case a Star Flower. Star Flowers are rich in magic essence and are excellent for curing");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,neutral>poisons and that's what the Queen is suffering from - a poisoning of her life essence. Then we need to add the catalyst ingredient; a powdered Gorak's claw. Goraks drain the life from their prey, so by using one of their");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,neutral>claws we are hoping to draw the Queen's life essence back.");
+~chatplayer("<p,neutral>Thanks for the lecture, but where do I get one of these Star Flowers and where can I find a Gorak?");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,neutral>Star Flowers only grow on the higher planes and even there they are extremely difficult to find. You should be able to access some of the higher planes by using the fairy rings. Goraks also live on a different plane. They");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,neutral>are vicious creatures that draw the life essence from any living thing they find. It seems that in drawing the life force from the world that they live on they have trapped themselves on a small plane, as far as I am");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,neutral>aware, the only way onto or off of their world is through the fairy rings.");
+~fairytale2_set_progress(^fairytale2_potion_explained);
+
+// T: "(After applying the magic essence potion on the Fairy Queen)". The loc is a multiloc: the cache
+// shows the stretcher Queen (fairy2_stretcher_queen) at stages 40 to 70 of queencure_multi.
+// The potion is used up whole; no source says whether it is one dose or all four.
+[oplocu,fairy_queen_sleeping_multi2]
+if (last_useitem ! 4dosemagicess | %fairy2_queencure_quest ! ^fairytale2_potion_made) {
+    mes("Nothing interesting happens.");
+    return;
+}
+inv_del(inv, 4dosemagicess, 1);
+~chatnpc_specific("Fairy Queen", fairy_queen2, "<p,sad>...Urgh! Wh... what happened? ... Why do I feel so awful?");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,happy>Your majesty! You're awake!");
+~chatnpc_specific("Fairy Queen", fairy_queen2, "<p,quiz>Wh... what happened? The last thing I remember was confronting that Tanglefoot with the aid of the Godfather.");
+~chatplayer("<p,shock>THE GODFATHER?");
+~chatnpc_specific("Fairy Queen", fairy_queen2, "<p,quiz>Yes, that's what I said... oh, hello Player. Please excuse me for not having noticed you earlier, I'm not feeling quite myself. Why did you shout about the Godfather?");
+~chatplayer("<p,sad>I'm not really sure how to tell you this, your majesty... It seems as though you've fallen foul of a clever scheme of the Godfather's...");
+~chatnpc_specific("Fairy Queen", fairy_queen2, "<p,shock>That's absurd, why would the Godfather want to hurt me?");
+~chatnpc_specific("Fairy Very Wise", fairy2_advisor, "<p,sad>I'm afraid it's true your majesty. You see nobody knew that the Godfather was with you when you fought the Tanglefoot...");
+~chatnpc_specific("Fairy Queen", fairy_queen2, "<p,neutral>But that's the point, I didn't fight the Tanglefoot. We had only just entered its lair and sensing the danger to itself, the Tanglefood flied down a passage, then... blackness!");
+~chatnpc_specific("Fairy Very Wise", fairy2_advisor, "<p,sad>Then, Your Majesty, I think it may be worse than I imagined. I suspect the Fairy Godfather attacked you from behind and left you for dead. He has taken over control of Zanaris whilst you were, er...sleeping. He has");
+~chatnpc_specific("Fairy Very Wise", fairy2_advisor, "<p,sad>enlisted the aid of orks and other assorted ruffians, if any of your subjects dared to question him they were assaulted. I very much suspect that if it wasn't for the quick thinking of Fairy Nuff here you would be dead!");
+~chatnpc_specific("Fairy Very Wise", fairy2_advisor, "<p,neutral>She fled here with you and as many of your loyal fairies as she could gather. We've been in hiding ever since, until this brave adventurer managed to awaken you.");
+~chatnpc_specific("Fairy Queen", fairy_queen2, "<p,shock>I can't believe it!");
+~chatnpc_specific("Fairy Queen", fairy_queen2, "<p,angry>He shan't get away with this, how do I get back to Zanaris? The Godfather shall answer for his crimes!");
+~chatnpc_specific("Fairy Very Wise", fairy2_advisor, "<p,shock>No! Stop your majesty!");
+~chatnpc_specific("Fairy Queen", fairy_queen2, "<p,quiz>Why, old friend?");
+~chatnpc_specific("Fairy Very Wise", fairy2_advisor, "<p,neutral>The Godfather has recruited an army of villains, whilst we just have the few fairies who escaped and although they would gladly follow you into battle, many are still wounded from their treatment at the tyrant's hands. I");
+~chatnpc_specific("Fairy Very Wise", fairy2_advisor, "<p,neutral>must counsel caution, lest this brave hero's efforts are all wasted and the godfather captures you. He won't let you survive a second time.");
+~chatnpc_specific("Fairy Queen", fairy_queen2, "<p,neutral>There is wisdom in what you say. I shall ponder your words before I act rashly. As for you, Player, how can I reward you? You have done the fairy people a great favour that shall not be forgotten. I'm afraid you");
+~chatnpc_specific("Fairy Queen", fairy_queen2, "<p,happy>find us in trying times, but please accept this magic lamp as a sign of our thanks.");
+mes("The Fairy Queen gives you an XP lamp.");
+~fairytale2_set_progress(^fairytale2_queen_waking);
+queue(fairytale2_quest_complete, 0, 0);
+
+// T: "Fairy (Fairy resistance stronghold)".
+[opnpc1,fairyresistance_multi] ~chatnpc("<p,angry>The Fairy Queen is the true ruler of Zanaris, not that wicked Godfather!");
+[opnpc1,fairyresistance_multi2] ~chatnpc("<p,angry>The Fairy Queen is the true ruler of Zanaris, not that wicked Godfather!");
+[opnpc1,fairyresistance_multi3] ~chatnpc("<p,angry>The Fairy Queen is the true ruler of Zanaris, not that wicked Godfather!");
+[opnpc1,fairyresistance_multi4] ~chatnpc("<p,angry>The Fairy Queen is the true ruler of Zanaris, not that wicked Godfather!");
+[opnpc1,fairyresistance_multi5] ~chatnpc("<p,angry>The Fairy Queen is the true ruler of Zanaris, not that wicked Godfather!");
+
+// T: the Cosmic Being. The random phrases of the transcript were put on the wiki and are not in the
+// fetched text: the "just looking around" and "mystery" options end after the sourced lines.
+[opnpc1,fairytale2_cosmic_entity]
+~chatplayer("<p,happy>Hello there.");
+~chatnpc_specific("Cosmic Being", fairytale2_cosmic_entity, "<p,happy>Salutations traveller! It is unusual for one of the creatures called 'humans' to visit this plane. How can I assist you?");
+def_int $first = ~p_choice3("I'm just looking around, thanks.", 1, "Who are you?", 2, "I'm looking for a Star Flower.", 3);
+if ($first = 1) {
+    ~chatplayer("<p,neutral>I'm just looking around, thanks.");
+    ~chatnpc_specific("Cosmic Being", fairytale2_cosmic_entity, "<p,happy>I hope the beauty of my world brings you great joy.");
+} else if ($first = 2) {
+    ~chatplayer("<p,quiz>Who are you?");
+    ~chatnpc_specific("Cosmic Being", fairytale2_cosmic_entity, "<p,happy>My name, in your language, would be Bubrezankaldargarez'jk, but you can just call me Bub. This small plane is my home, here I study and ponder the mysteries of existence.");
+    ~chatplayer("<p,quiz>Mysteries of existence, eh? Like what?");
+} else {
+    ~chatplayer("<p,neutral>I'm looking for a Star Flower.");
+    ~chatnpc_specific("Cosmic Being", fairytale2_cosmic_entity, "<p,happy>Then you've come to the right place. Star Flower, which is much prized for its magical properties, only grows on this plane. It has a very short life-span, plants grow, flower and die in the space of minutes! If you search");
+    ~chatnpc_specific("Cosmic Being", fairytale2_cosmic_entity, "<p,happy>around you might find some growing somewhere.");
+}

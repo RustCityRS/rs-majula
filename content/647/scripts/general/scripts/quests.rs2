@@ -297,6 +297,9 @@ if (%wolf_quest = ^wolf_complete) {
 if (%fairy_farmers_quest = ^fairytale1_complete) {
     $questpoints = add($questpoints, ^fairytale1_questpoints);
 }
+if (%fairy2_queencure_quest = ^fairytale2_complete) {
+    $questpoints = add($questpoints, ^fairytale2_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

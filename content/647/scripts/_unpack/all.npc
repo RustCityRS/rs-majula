@@ -116790,6 +116790,16 @@ desc=Gorak by name, Gorak by nature.
 param=attack_anim,gorak_attack
 param=defend_anim,gorak_defend
 param=death_anim,gorak_death
+// No source for any Gorak stat (the spec's Void data is not allowed): guesses, hitpoints at ten times
+// the combat level and the melee stats at the combat level. The animations above are the cache's own.
+// See the PR's list.
+respawnrate=50
+hitpoints=1450
+attack=145
+strength=145
+defence=145
+param=damagetype,^crush_style
+param=death_drop,null
 
 // 4419
 [fairytale2_cosmic_entity]

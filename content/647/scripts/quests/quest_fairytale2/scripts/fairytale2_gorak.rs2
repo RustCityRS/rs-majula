@@ -1,0 +1,16 @@
+// The Gorak (cache 786 npc 4418, level 145), whose claw is the catalyst of the potion of magic essence
+// (T: "a powdered Gorak's claw"). No source for its stats or for how often it drops a claw.
+[opnpc2,fairytale2_gorak]
+@player_combat_start;
+
+[apnpc2,fairytale2_gorak]
+@player_combat_start_ap;
+
+// The claw drops for a hero who has been told of the potion and has not got one.
+[ai_queue3,fairytale2_gorak]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    if (%fairy2_queencure_quest = ^fairytale2_potion_explained & ~obj_gettotal(fairytale2_gorak_claws) = 0 & inv_total(inv, fairytale2_gorak_claws) = 0 & inv_total(inv, fairytale2_ground_gorak_claws) = 0 & inv_total(inv, 4dosemagicess) = 0) {
+        obj_add(npc_coord, fairytale2_gorak_claws, 1, ^lootdrop_duration);
+    }
+}

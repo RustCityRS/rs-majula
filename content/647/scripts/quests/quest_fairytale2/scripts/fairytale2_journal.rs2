@@ -1,0 +1,53 @@
+// Fairy Tale II - Cure a Queen journal, View on the quest list's row (quest_list.rs2).
+// J = the wiki's quest journal (oldid 30026150): the lines of each step are J's, with its typos
+// ("Oueen", "Fairv") corrected. Each step's lines are struck through once the next is reached.
+// No source found for the not-started line: the wording is ours, in Fairy Tale I's form.
+[label,questlist_fairytale2]
+def_string $text;
+switch_int(%fairy2_queencure_quest) {
+    case ^fairytale2_not_started :
+        $text = "@dbl@I can start this quest by speaking to @dre@Martin the Master Gardener@dbl@ near the @dre@Draynor Village@dbl@ market, once I have finished @dre@Fairy Tale I - Growing Pains@dbl@.";
+    case ^fairytale2_started :
+        $text = "@dbl@I have spoken to @dre@Martin@dbl@. He told me that his crops are still not growing.";
+    case ^fairytale2_trashed :
+        $text = "@str@I have spoken to Martin. He told me that his crops are still not growing.|";
+        $text = append($text, "@dbl@I returned to @dre@Zanaris@dbl@ and found @dre@Fairy Nuff's@dbl@ grotto ransacked and Fairy Nuff and the Fairy Queen missing!");
+    case ^fairytale2_permission :
+        $text = "@str@I have spoken to Martin. He told me that his crops are still not growing.|";
+        $text = append($text, "@str@I returned to Zanaris and found Fairy Nuff's grotto ransacked and Fairy Nuff and the Fairy Queen missing!|");
+        $text = append($text, "@dbl@I spoke to the @dre@Fairy Godfather@dbl@, he has told me I can use the @dre@fairy rings@dbl@ to look for the Fairy Queen.");
+    case ^fairytale2_secateurs_asked :
+        $text = "@str@I have spoken to Martin. He told me that his crops are still not growing.|";
+        $text = append($text, "@str@I returned to Zanaris and found Fairy Nuff's grotto ransacked and Fairy Nuff and the Fairy Queen missing!|");
+        $text = append($text, "@str@I spoke to the Fairy Godfather, he has told me I can use the fairy rings to look for the Fairy Queen.|");
+        $text = append($text, "@str@I found a secret message on the back of Fairy Nuff's certificate and used it to get to the fairies' hideout, where I found Fairy Nuff and the Fairy Queen.|");
+        $text = append($text, "@dbl@Fairy Nuff sent me back to Zanaris where I must @dre@steal the Fairy Queen's enchanted secateurs@dbl@ back from the Godfather.");
+    case ^fairytale2_potion_explained :
+        $text = "@str@I have spoken to Martin. He told me that his crops are still not growing.|";
+        $text = append($text, "@str@I returned to Zanaris and found Fairy Nuff's grotto ransacked and Fairy Nuff and the Fairy Queen missing!|");
+        $text = append($text, "@str@I spoke to the Fairy Godfather, he has told me I can use the fairy rings to look for the Fairy Queen.|");
+        $text = append($text, "@str@I found a secret message on the back of Fairy Nuff's certificate and used it to get to the fairies' hideout, where I found Fairy Nuff and the Fairy Queen.|");
+        $text = append($text, "@str@Fairy Nuff sent me back to Zanaris where I stole the Fairy Queen's enchanted secateurs back from the Godfather.|");
+        $text = append($text, "@str@I took the enchanted secateurs back to Fairy Nuff and she cast a spell of awakening on the Fairy Queen, however too much time had lapsed and so it didn't work.|");
+        $text = append($text, "@dbl@After that Fairy Nuff asked me to mix up a @dre@potion of Magic Essence@dbl@, from a @dre@Star flower@dbl@, a @dre@vial of water@dbl@ and a powdered @dre@Gorak claw@dbl@.");
+    case ^fairytale2_potion_made, ^fairytale2_queen_waking :
+        $text = "@str@I have spoken to Martin. He told me that his crops are still not growing.|";
+        $text = append($text, "@str@I returned to Zanaris and found Fairy Nuff's grotto ransacked and Fairy Nuff and the Fairy Queen missing!|");
+        $text = append($text, "@str@I spoke to the Fairy Godfather, he has told me I can use the fairy rings to look for the Fairy Queen.|");
+        $text = append($text, "@str@I found a secret message on the back of Fairy Nuff's certificate and used it to get to the fairies' hideout, where I found Fairy Nuff and the Fairy Queen.|");
+        $text = append($text, "@str@Fairy Nuff sent me back to Zanaris where I stole the Fairy Queen's enchanted secateurs back from the Godfather.|");
+        $text = append($text, "@str@I took the enchanted secateurs back to Fairy Nuff and she cast a spell of awakening on the Fairy Queen, however too much time had lapsed and so it didn't work.|");
+        $text = append($text, "@str@After that Fairy Nuff asked me to mix up a potion of Magic Essence.|");
+        $text = append($text, "@dbl@I should give the potion to the @dre@Fairy Queen@dbl@.");
+    case ^fairytale2_complete :
+        $text = "@str@I have spoken to Martin. He told me that his crops are still not growing.|";
+        $text = append($text, "@str@I returned to Zanaris and found Fairy Nuff's grotto ransacked and Fairy Nuff and the Fairy Queen missing!|");
+        $text = append($text, "@str@I spoke to the Fairy Godfather, he has told me I can use the fairy rings to look for the Fairy Queen.|");
+        $text = append($text, "@str@I found a secret message on the back of Fairy Nuff's certificate and used it to get to the fairies' hideout, where I found Fairy Nuff and the Fairy Queen.|");
+        $text = append($text, "@str@Fairy Nuff sent me back to Zanaris where I stole the Fairy Queen's enchanted secateurs back from the Godfather.|");
+        $text = append($text, "@str@I took the enchanted secateurs back to Fairy Nuff and she cast a spell of awakening on the Fairy Queen, however too much time had lapsed and so it didn't work.|");
+        $text = append($text, "@str@After that Fairy Nuff asked me to mix up a potion of Magic Essence, which I gave to the Fairy Queen.|");
+        $text = append($text, "@str@The Fairy Queen has been awakened.||");
+        $text = append($text, "@red@QUEST COMPLETE!");
+}
+~quest_journal("Fairy Tale II - Cure a Queen", $text);
