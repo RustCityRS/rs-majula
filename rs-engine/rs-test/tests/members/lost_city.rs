@@ -432,6 +432,9 @@ fn the_dramen_tree_is_guarded_until_its_spirit_is_beaten() {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
+            // 647 takes hits off %life_points, not the hitpoints level: keep them full, or a run
+            // of high rolls kills the player and the spirit rightly stops.
+            life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
             // A miss is a dice roll: keep attacking until a hit lands.
             if tick % 10 == 9 && stage(engine, &client) != 3 {
                 client.op_npc(2, nid);
