@@ -1,0 +1,374 @@
+//! Family Crest at 647 (`quests/quest_crest`): 289's quest on cache 786's npcs, locs and
+//! objs. The spec is rs-majula-spec 647/quests/family_crest.toml; its dialogue is 289's
+//! (no dated 647 recording of the lines is on file).
+
+#![cfg(all(since_647, before_742))]
+
+use crate::client_packet;
+
+use client_packet::ClientPacket;
+use rs_engine::harness::HarnessClient;
+use rs_engine::Engine;
+use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::runner;
+use rs_test::talk::{Conversation, converse, talk_to};
+use rs_ver::TypeId;
+use rsmod::rsmod::collision::collision_strategy::CollisionType;
+use std::sync::Mutex;
+
+static TURN: Mutex<()> = Mutex::new(());
+
+const BACKPACK: i32 = 149 << 16;
+
+fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let v = id(engine, "varp", name);
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+}
+
+fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let v = id(engine, "varp", name);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(value));
+}
+
+
+fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
+    let _ = engine.script_errors.take();
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning(name).expect("login");
+    settle(engine, &mut client, 10);
+    set_var(engine, &client, "crestquest", stage);
+    client
+}
+
+fn no_errors(engine: &mut Engine) {
+    let errors = engine.script_errors.take();
+    assert!(errors.is_empty(), "no script errors: {errors:?}");
+}
+
+/// Talks to the npc of that name, taking `choices`.
+fn talk(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let (nid, x, z) = npcs(engine, npc)
+        .into_iter()
+        .next()
+        .unwrap_or_else(|| panic!("{npc} is spawned"));
+    // A tile beside the npc with no wall between them.
+    let at = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .map(|(dx, dz)| {
+            (
+                x.wrapping_add_signed(dx as i16),
+                z.wrapping_add_signed(dz as i16),
+                dx,
+                dz,
+            )
+        })
+        .find(|&(ax, az, dx, dz)| {
+            walkable(ax, 0, az)
+                && rsmod::can_travel(0, ax, az, -dx, -dz, 1, 0, CollisionType::Normal)
+        })
+        .map(|(ax, az, ..)| (ax, az))
+        .expect("a tile beside the npc");
+    tele(engine, client, at);
+    talk_to(client, nid);
+    let talk = converse(engine, client, choices, 300);
+    assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+    talk
+}
+
+/// Prod (`OPNPC1`) on a sheep, and what it shows. The sheep wanders while the player is
+fn npc_at(engine: &Engine, nid: u16) -> Option<(u16, u16)> {
+    engine
+        .get_npc(nid)
+        .map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+}
+
+fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
+    let map = match kind {
+        "obj" => &engine.cache.objs.debugnames,
+        "npc" => &engine.cache.npcs.debugnames,
+        "loc" => &engine.cache.locs.debugnames,
+        "varp" => &engine.cache.varps.debugnames,
+        _ => unreachable!(),
+    };
+    *map.get(name).unwrap_or_else(|| panic!("no {kind} {name}"))
+}
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, 1);
+}
+
+fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(o) as i32
+}
+
+fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
+    for _ in 0..ticks {
+        engine.cycle();
+    }
+    client.packets();
+}
+
+fn walkable(x: u16, level: u8, z: u16) -> bool {
+    !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
+}
+
+fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.z())
+}
+
+fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
+    assert!(walkable(x, 0, z), "({x}, {z}) is walkable");
+    engine.harness_telejump(client.pid, x, 0, z);
+    settle(engine, client, 3);
+}
+
+/// Every spawned npc of that name: its nid and tile.
+fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16)> {
+    let want = id(engine, "npc", name);
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            (
+                n.npc.uid.nid(),
+                n.npc.pathing.coord.x(),
+                n.npc.pathing.coord.z(),
+            )
+        })
+        .collect()
+}
+
+fn says(t: &Conversation, lines: &[&str]) {
+    for line in lines {
+        assert!(
+            t.said(line),
+            "289 has {line:?}; {:?} (chat {:?})",
+            t.texts,
+            t.messages
+        );
+    }
+}
+
+#[allow(dead_code)]
+fn tells(t: &Conversation, line: &str) {
+    assert!(
+        t.messages.iter().any(|m| m == line),
+        "289 has {line:?}; chat {:?} (texts {:?})",
+        t.messages,
+        t.texts
+    );
+}
+
+fn op_loc1(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    (x, z): (u16, u16),
+) -> Conversation {
+    let loc = id(engine, "loc", loc);
+    let mut p = ClientPacket::new();
+    p.p2_alt1(z as i32)
+        .p2_alt1(loc.int())
+        .p1(0)
+        .p2_alt2(x as i32);
+    client.send(ClientProt::OpLoc1, &p.finish());
+    converse(engine, client, &[], 12)
+}
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let bag = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap();
+    (0..28)
+        .find(|&slot| bag.has_at(slot, o))
+        .unwrap_or_else(|| panic!("{name} is held")) as i32
+}
+
+/// An item used on an npc (`OPNPCT`), and what it shows.
+fn use_on_npc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    nid: u16,
+) -> Conversation {
+    let slot = slot_of(engine, client, obj);
+    let mut p = ClientPacket::new();
+    p.p2_alt2(id(engine, "obj", obj).int())
+        .p2_alt2(slot)
+        .p2_alt1(nid as i32)
+        .p4_alt3(BACKPACK)
+        .p1_alt2(0);
+    client.send(ClientProt::OpNpcT, &p.finish());
+    converse(engine, client, &[], 12)
+}
+
+/// Councillor Halgrive gives the job and the feed, and Doctor Orbon sells the suit for 100
+/// coins, with 289's lines.
+const DIMINTHEIS: &str = "zemo_dimintheis_original";
+
+#[test]
+fn dimintheis_sends_the_player_to_caleb_who_trades_the_crest_for_fish() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "cr_start", 0);
+        let t = talk(
+            engine,
+            &mut client,
+            DIMINTHEIS,
+            &[
+                "Hi, I am a bold adventurer.",
+                "So where is this crest?",
+                "Ok, I will help you.",
+            ],
+        );
+        says(&t, &["I thank you greatly adventurer!"]);
+        assert_eq!(var(engine, &client, "crestquest"), 1);
+
+        let t = talk(
+            engine,
+            &mut client,
+            "caleb_fitzharmon",
+            &[
+                "Are you Caleb Fitzharmon?",
+                "So can I have your bit?",
+                "Ok, I will get those.",
+            ],
+        );
+        says(&t, &["You will? It would help me a lot!"]);
+        assert_eq!(var(engine, &client, "crestquest"), 2);
+
+        for (slot, fish) in ["swordfish", "bass", "tuna", "salmon", "shrimp"]
+            .iter()
+            .enumerate()
+        {
+            give(engine, &client, slot as u16, fish);
+        }
+        let t = talk(
+            engine,
+            &mut client,
+            "caleb_fitzharmon",
+            &["Thank you very much!"],
+        );
+        says(&t, &["Got them all with me."]);
+        assert_eq!(var(engine, &client, "crestquest"), 3);
+        assert_eq!(held(engine, &client, "avan_crest"), 1);
+        assert_eq!(held(engine, &client, "swordfish"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn avan_johnathon_and_the_crest_pieces() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        // Avan takes the perfect gold jewellery for his piece.
+        let mut client = login(engine, "cr_avan", 7);
+        give(engine, &client, 0, "perfect_ruby_ring");
+        give(engine, &client, 1, "perfect_ruby_necklace");
+        let t = talk(engine, &mut client, "avan", &[]);
+        says(&t, &["These... these are exquisite!"]);
+        assert_eq!(var(engine, &client, "crestquest"), 8);
+        assert_eq!(held(engine, &client, "caleb_crest"), 1);
+        assert_eq!(held(engine, &client, "perfect_ruby_ring"), 0);
+
+        // Johnathon is cured by an antipoison used on him.
+        let mut client = login(engine, "cr_john", 9);
+        give(engine, &client, 0, "4doseantipoison");
+        let (nid, x, z) = npcs(engine, "johnathon_fitzharmon")[0];
+        let t = {
+            tele_level(engine, &mut client, (x, z), 1);
+            use_on_npc(engine, &mut client, "4doseantipoison", nid)
+        };
+        says(&t, &["That's completely cured me!"]);
+        assert_eq!(var(engine, &client, "crestquest"), 10);
+
+        // The three pieces are combined by using one on another.
+        let mut client = login(engine, "cr_combine", 10);
+        give(engine, &client, 0, "avan_crest");
+        give(engine, &client, 1, "caleb_crest");
+        give(engine, &client, 2, "johnathon_crest");
+        use_item_on_item(engine, &mut client, "avan_crest", "caleb_crest");
+        assert_eq!(held(engine, &client, "family_crest"), 1);
+        assert_eq!(held(engine, &client, "avan_crest"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_finished_crest_completes_the_quest_and_the_gauntlets_are_offered_again() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "cr_done", 10);
+        give(engine, &client, 0, "family_crest");
+        let t = talk(engine, &mut client, DIMINTHEIS, &[]);
+        says(&t, &["I have retrieved your crest."]);
+        assert_eq!(var(engine, &client, "crestquest"), 11);
+        assert_eq!(held(engine, &client, "steel_gauntlets"), 1);
+        assert_eq!(held(engine, &client, "family_crest"), 0);
+
+        // Caleb makes the steel gauntlets cooking gauntlets.
+        let t = talk(
+            engine,
+            &mut client,
+            "caleb_fitzharmon",
+            &["Yes, please do that for me."],
+        );
+        says(&t, &["I can slightly alter these gauntlets"]);
+        assert_eq!(held(engine, &client, "gauntlets_of_cooking"), 1);
+        assert_eq!(held(engine, &client, "steel_gauntlets"), 0);
+        no_errors(engine);
+    });
+}
+
+fn tele_level(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
+    engine.harness_telejump(client.pid, x, level, z);
+    settle(engine, client, 3);
+}
+
+/// An item used on another item (`OPHELDT`).
+fn use_item_on_item(engine: &mut Engine, client: &mut HarnessClient, obj: &str, on: &str) {
+    let slot = slot_of(engine, client, obj);
+    let on_slot = slot_of(engine, client, on);
+    let (o, w) = (id(engine, "obj", obj), id(engine, "obj", on));
+    client.if_button_t(BACKPACK, slot as u16, o, BACKPACK, on_slot as u16, w);
+    converse(engine, client, &[], 12);
+}
