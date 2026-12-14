@@ -197,7 +197,18 @@ mes("You swap the lantern's lens for a sapphire.");
 
 // T: the light creature. The ride's tiles and timing have no source (the landing is a ledge tile
 // by the rocks of the south cave, 2_50_148_26_25).
-[opnpcu,light_creature]
+// The creatures hover over the pit, so the player cannot walk up to one: the beam reaches across
+// (the range of 10 is unsourced).
+[apnpcu,light_creature]
+if (npc_range(coord) > 10) {
+    p_aprange(10);
+    return;
+}
+@tog_ride;
+
+[opnpcu,light_creature] @tog_ride;
+
+[label,tog_ride]
 if (last_useitem ! tog_sapphire_lantern_lit) {
     mes("The creature appears to ignore you.");
     return;
