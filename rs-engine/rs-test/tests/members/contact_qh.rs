@@ -100,8 +100,10 @@ fn talk(
             continue;
         }
         engine.harness_telejump(client.pid, at.0, level, at.1);
-        engine.cycle();
-        client.packets();
+        for _ in 0..6 {
+            engine.cycle();
+            client.packets();
+        }
         talk_to(client, nid);
         let t = converse(engine, client, choices, 400);
         if !t.texts.is_empty() {
@@ -187,7 +189,7 @@ fn osman_agrees_to_the_wedge() {
             engine,
             &mut client,
             "npc_5282",
-            &["I want to talk to you about Sophanem", "drive a wedge"],
+            &["I want to talk to you about Sophanem", "I have it, if Al Kharid"],
         );
         assert!(t.said("Leverage"), "{:?}", t.texts);
         assert_eq!(get(engine, &client, "contact"), 70);
