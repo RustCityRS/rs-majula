@@ -116,38 +116,82 @@ fn npc_nid(engine: &Engine, name: &str) -> (u16, u16, u16) {
         .unwrap_or_else(|| panic!("{name} is spawned"))
 }
 
+fn walkable(x: u16, z: u16) -> bool {
+    !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000)
+}
+
+/// Walkable tiles within two of (x, z), nearest first.
+fn near(x: u16, z: u16) -> Vec<(u16, u16)> {
+    let mut tiles: Vec<(i16, i16)> = Vec::new();
+    for dx in -2i16..=2 {
+        for dz in -2i16..=2 {
+            if dx != 0 || dz != 0 {
+                tiles.push((dx, dz));
+            }
+        }
+    }
+    tiles.sort_by_key(|&(dx, dz)| dx.abs().max(dz.abs()));
+    tiles
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .filter(|&(ax, az)| walkable(ax, az))
+        .collect()
+}
+
 fn talk(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&str]) -> Conversation {
     let (nid, x, z) = npc_nid(engine, npc);
-    engine.harness_telejump(client.pid, x, 0, z - 1);
-    settle(engine, client, 3);
-    talk_to(client, nid);
-    converse(engine, client, choices, 400)
+    let tiles = near(x, z);
+    assert!(!tiles.is_empty(), "a tile near {npc}");
+    for (ax, az) in tiles {
+        engine.harness_telejump(client.pid, ax, 0, az);
+        settle(engine, client, 2);
+        talk_to(client, nid);
+        let mut first: Vec<String> = Vec::new();
+        for _ in 0..10 {
+            engine.cycle();
+            first.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+            if !first.is_empty() {
+                break;
+            }
+        }
+        if !first.is_empty() {
+            let mut out = converse(engine, client, choices, 400);
+            first.extend(out.texts);
+            out.texts = first;
+            return out;
+        }
+    }
+    panic!("{npc} was never reached");
 }
 
 fn inspect(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
     let loc = *engine.cache.locs.debugnames.get("peng_rak_footprint_front").unwrap();
-    engine.harness_telejump(client.pid, FOOTPRINT.0, 0, FOOTPRINT.1 - 3);
-    settle(engine, client, 3);
-    let mut p = ClientPacket::new();
-    p.p2_alt1(FOOTPRINT.1 as i32)
-        .p2_alt1(loc.int())
-        .p1(0)
-        .p2_alt2(FOOTPRINT.0 as i32);
-    client.send(ClientProt::OpLoc1, &p.finish());
-    let mut out = Conversation::default();
-    for _ in 0..12 {
-        engine.cycle();
-        let packets = client.packets();
-        out.texts
-            .extend(settexts(&packets).into_iter().map(|(_, t)| t));
+    for (ax, az) in near(FOOTPRINT.0, FOOTPRINT.1) {
+        engine.harness_telejump(client.pid, ax, 0, az);
+        settle(engine, client, 2);
+        let mut p = ClientPacket::new();
+        p.p2_alt1(FOOTPRINT.1 as i32)
+            .p2_alt1(loc.int())
+            .p1(0)
+            .p2_alt2(FOOTPRINT.0 as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+        let mut out = Conversation::default();
+        for _ in 0..12 {
+            engine.cycle();
+            out.texts
+                .extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+            if !out.texts.is_empty() {
+                break;
+            }
+        }
         if !out.texts.is_empty() {
-            break;
+            let more = converse(engine, client, &[], 300);
+            out.texts.extend(more.texts);
+            out.messages.extend(more.messages);
+            return out;
         }
     }
-    let more = converse(engine, client, &[], 300);
-    out.texts.extend(more.texts);
-    out.messages.extend(more.messages);
-    out
+    panic!("the footprint was never reached");
 }
 
 fn says(t: &Conversation, lines: &[&str]) {
