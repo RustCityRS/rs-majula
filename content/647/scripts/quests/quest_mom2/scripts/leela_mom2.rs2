@@ -2,7 +2,7 @@
 // transcript's "Talking to Leela").
 // Pending their PRs: The Golem, Icthlarin's Little Helper and Gertrude's Cat are also required;
 // their varps are not on this base, so the check leaves them out for now.
-[proc,mom2_leela_available](boolean)
+[proc,mom2_leela_available]()(boolean)
 if (%prieststart ! ^priest_complete) {
     return(false);
 }
