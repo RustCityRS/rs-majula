@@ -91,8 +91,8 @@ fn walkable(x: u16, level: u8, z: u16) -> bool {
 }
 
 fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
-    [(1i16, 0i16), (-1, 0), (0, 1), (0, -1), (-2, 0), (2, 0)]
-        .into_iter()
+    (1i16..=6)
+        .flat_map(|d| [(d, 0i16), (-d, 0), (0, d), (0, -d)])
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
         .find(|&(x, z)| walkable(x, level, z))
         .unwrap_or_else(|| panic!("a walkable tile beside {x}, {z}"))
@@ -117,7 +117,7 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Co
     let (sx, sz) = beside(JUNA.0, 2, JUNA.1);
     engine.harness_telejump(client.pid, sx, 2, sz);
     settle(engine, client, 3);
-    let juna = tid(engine, "loc", if stage(engine, client) < 2 { "juna" } else { "juna_31303" });
+    let juna = tid(engine, "loc", "tog_juna");
     client.op_loc(1, JUNA.0, JUNA.1, juna);
     let t = converse(engine, client, choices, 400);
     assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
