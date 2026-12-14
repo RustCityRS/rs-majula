@@ -87,6 +87,10 @@ fn the_spirit_takes_a_player_with_the_requirements_into_the_spirit_realm() {
             "{:?}",
             talk.texts
         );
+        // The overlay goes up two ticks after the teleport.
+        for _ in 0..6 {
+            engine.cycle();
+        }
         assert_eq!(quest(engine, &client), 5);
         let (x, z) = at(engine, &client);
         // Spirit realm: the cache's spirit village, regions 44..46 by 66..68 (z from 4224).
