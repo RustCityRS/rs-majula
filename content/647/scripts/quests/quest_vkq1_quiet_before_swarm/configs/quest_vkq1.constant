@@ -1,0 +1,20 @@
+// Quiet Before the Swarm's stages: varbit 7958, vkq1_quest (bits 0-7 of varp 1844, vkq1_varp1).
+// 2011's: cache 786 fixes quest config 177 (masterquestvarpbit=vkq1_quest,5,90): started at 5,
+// complete at 90 (^vkq1_complete, general/configs/quest.constant). The Matthias, Tyr and Korasi
+// multis list 10 between them (vkq1_matthias_multi, vkq1_tyr_multi, vkq1_korasi_vkpost_multi).
+^vkq1_not_started = 0
+^vkq1_started = 5
+// Spoke to Commodore Matthias, who sent the player to Captain Tyr.
+^vkq1_sent_to_tyr = 10
+
+// Requirements: the 2011 wiki's (Quiet Before the Swarm, 2011-05) Strength 42 and Attack 35,
+// and Imp Catcher and Wanted! (spec 647/quests/vkq1_quiet_before_swarm.toml).
+^vkq1_req_strength = 42
+^vkq1_req_attack = 35
+// Wanted!'s wanted_main value for a finished quest (quest_wanted.constant, own copy: that file is
+// not on every branch).
+^vkq1_wanted_complete = 11
+
+// No source found: the Outpost landing (world 2681, 2664) and the three spawn tiles in
+// content/647/maps/n41_41.jm2, and the Port Sarim squire's ferry.
+^vkq1_outpost = 0_41_41_57_40

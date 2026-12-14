@@ -1,0 +1,21 @@
+// Quiet Before the Swarm's journal, View on the quest list's row 171 (quest_list.rs2).
+// 2011's: the wiki (2011-05) gives the start point (Sir Tiffy Cashien), the first errand (the
+// Outpost, Commodore Matthias) and the next (Captain Tyr, from Matthias's own line).
+// No source found: the journal wording of every stage; each is the shortest line the quest's own
+// sourced facts give. No recording of the 2011 journal was found.
+[label,questlist_vkq1]
+def_string $text;
+if (%vkq1_quest = ^vkq1_not_started) {
+    // No source found: our wording (wiki: "Speak to Sir Tiffy Cashien to start the quest").
+    $text = "@dbl@I can start this quest by speaking to @red@Sir Tiffy Cashien @dbl@in @red@Falador Park@dbl@.";
+} else if (%vkq1_quest = ^vkq1_started) {
+    // No source found: our wording (Tiffy: "speak to Commodore Matthias").
+    $text = "@dbl@Sir Tiffy has asked me to go to the @red@Void Knight Outpost @dbl@and speak to @red@Commodore Matthias @dbl@about a @red@pest @dbl@that may have escaped. A ship from @red@Port Sarim @dbl@goes there.";
+} else if (%vkq1_quest = ^vkq1_sent_to_tyr) {
+    // No source found: our wording (Matthias: "Speak to my second in command, Captain Tyr").
+    $text = "@str@I have spoken to Commodore Matthias.||@dbl@He told me to speak to his second in command, @red@Captain Tyr@dbl@.";
+} else {
+    // No source found: the journal of the stages after 10, which later parts of the quest fill.
+    $text = "@str@I have spoken to Commodore Matthias.||@dbl@I am investigating the escaped @red@pest@dbl@.";
+}
+~quest_journal("Quiet Before the Swarm", $text);

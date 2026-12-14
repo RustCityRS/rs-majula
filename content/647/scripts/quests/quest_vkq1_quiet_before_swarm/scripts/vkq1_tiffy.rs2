@@ -1,0 +1,53 @@
+// Sir Tiffy Cashien (cache npc rd_teleporter_guy) starting Quiet Before the Swarm. Every line is
+// the runescape.wiki transcript's ("Transcript:Quiet Before the Swarm", "The Escaped Pest").
+// Dropped: the "Good day, Proselyte" greeting and the Slug Menace line, which are later than 2011.
+// No source found: what he says to a player short of the requirements, and what he says once the
+// quest is done. The "More..." option, which the transcript lists with nothing under it, just
+// ends the talk.
+// Wanted! (open PR, quest_wanted) defines [opnpc1,rd_teleporter_guy] as well: its handler has to
+// call @vkq1_tiffy_topics for its "Void Knights." topic once both are on main.
+[opnpc1,rd_teleporter_guy]
+@vkq1_tiffy_topics;
+
+[label,vkq1_tiffy_topics]
+def_int $option = ~p_choice2("Void Knights.", 1, "More...", 2);
+if ($option = 2) {
+    return;
+}
+switch_int (%vkq1_quest) {
+    case ^vkq1_not_started : @vkq1_tiffy_offer;
+    case ^vkq1_started : @vkq1_tiffy_again;
+    case default :
+        // No source found: his words once the player is further in the quest.
+        ~chatnpc("<p,neutral>Carry on with your investigation, what?");
+}
+
+[label,vkq1_tiffy_offer]
+~chatplayer("<p,quiz>Do you have any new jobs for me?");
+// 2011's wiki says nothing of a gate on this line; the requirements are the quest page's.
+if (stat_base(strength) < ^vkq1_req_strength | stat_base(attack) < ^vkq1_req_attack | %imp ! ^imp_complete | %wanted_main ! ^vkq1_wanted_complete) {
+    // No source found: Tiffy's words to a player short of the requirements.
+    mes("You need 42 Strength, 35 Attack and to have completed Imp Catcher and Wanted! to start this quest.");
+    return;
+}
+~chatnpc("<p,happy>Spiffing! You are eager, aren't you? As a matter of fact, I do have a small assignment for you.");
+~chatplayer("<p,quiz>What do I have to do?");
+~chatnpc("<p,neutral>Should be straightforward. We've had a few reports of a strange, pest-like creature being sighted south of Falador. It's probably nothing; the locals might just have an infestation of large cockroaches.");
+~chatplayer("<p,quiz>So, I have to exterminate some cockroaches?");
+~chatnpc("<p,quiz>What, what? No, my <text_gender("lad", "lass")>. I already have some agents in the field following up the reports, but I'd like you to head over to the Void Knight Outpost and investigate the possibility of a pest escaping from the island.");
+def_int $accept = ~p_choice2("Not Right Now", 1, "Accept Quest", 2);
+if ($accept = 1) {
+    ~chatplayer("<p,neutral>Hmm, I don't really have time to do that right now. Maybe some other time.");
+    ~chatnpc("<p,neutral>What ho, if that's how you feel.");
+    return;
+}
+~chatplayer("<p,neutral>That seems pretty unlikely, but it shouldn't take too long to verify.");
+~chatnpc("<p,happy>That's the spirit! When you get to the outpost, speak to Commodore Matthias. Report back to me here, once you have found anything.");
+~chatplayer("<p,happy>Yes, sir!");
+%vkq1_quest = ^vkq1_started;
+~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+
+[label,vkq1_tiffy_again]
+~chatnpc("<p,quiz>Find out anything at the Void Knight Outpost?");
+~chatplayer("<p,neutral>Err, not yet. I haven't exactly spoken to anyone.");
+~chatnpc("<p,quiz>What ho? Well, that's no good. Time is of the essence! Go to the outpost, a ship from Port Sarim will take you there. Speak to Commodore Matthias when you get there. It couldn't be simpler, whippersnapper!");

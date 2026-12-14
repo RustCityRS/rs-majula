@@ -1,0 +1,56 @@
+// The Void Knight Outpost's greeters at the start of Quiet Before the Swarm: Commodore Matthias,
+// Captain Tyr and Commander Korasi. Lines are the runescape.wiki transcript's ("Transcript:Quiet
+// Before the Swarm": "Talking to Commodore Matthias", "...again", "Talking to Tyr", "Talking to
+// Korasi"). The npcs are the cache's multis, which show as the real npc at the stages they list.
+// Dropped: Kenton Decarte and the Abyssal Knight Quartermaster, which are later than 2011.
+// Tyr's and Korasi's talk from stage 10 is the investigation (the quest's next part): they say
+// nothing more here.
+[opnpc1,vkq1_matthias_multi]
+if (%vkq1_quest = ^vkq1_not_started) {
+    // No source found: what Matthias says to a player the quest has not sent.
+    ~chatnpc("<p,neutral>Can I help you?");
+    return;
+}
+if (%vkq1_quest = ^vkq1_started) {
+    ~chatplayer("<p,quiz>Hi, are you Commodore Matthias?");
+    ~chatnpc("<p,neutral>I am.");
+    ~chatplayer("<p,neutral>I've been sent here by Sir Tiffy of the Temple Knights. There have been reports of a pest being sighted south of Falador and he wants me to investigate the truth of the sightings.");
+    ~chatnpc("<p,angry>Then why are you here? Shouldn't you be investigating the sightings near Falador?");
+    ~chatplayer("<p,neutral>Sir Tiffy has knights doing that already. He wants me to investigate if the pest may have come from here. I just want to interview the people on the island and see if anyone knows anything.");
+    ~chatnpc("<p,angry>No one under my command would let a pest escape. But, go ahead and waste your time investigating, if it keeps us on good terms with the Temple Knights. I don't have time to deal with you myself, though. Speak to my second in command, Captain Tyr. He's around here somewhere...big bloke with floppy hair.");
+    %vkq1_quest = ^vkq1_sent_to_tyr;
+    ~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+    return;
+}
+~chatplayer("<p,neutral>Commodore, I...");
+~chatnpc("<p,angry>Look, I don't like you investigating my people, but I respect Sir Tiffy and I'm not going to get on his bad side. Investigate your case, but don't bother me unless you've run it by Captain Tyr first.");
+
+[opnpc1,vkq1_tyr_multi]
+if (%vkq1_quest = ^vkq1_started) {
+    ~chatplayer("<p,quiz>Hello, I'm looking for Commodore Matthias. Could you point him out to me?");
+    ~chatnpc("<p,happy>Sure! He's in the building behind me; the man with the white hair.");
+    ~chatplayer("<p,happy>Thanks!");
+    return;
+}
+if (%vkq1_quest = ^vkq1_not_started) {
+    // No source found: what Tyr says to a player the quest has not sent.
+    ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+// No source found: Tyr's talk from stage 10 (the investigation) is the next part's.
+~chatnpc("<p,neutral>Carry on with your investigation.");
+
+[opnpc1,vkq1_korasi_vkpost_multi]
+if (%vkq1_quest = ^vkq1_started) {
+    ~chatplayer("<p,quiz>Hello, I'm looking for Commodore Matthias. Could you point him out to me?");
+    ~chatnpc("<p,happy>Certainly. He's to the east of here in the command hut. He has white hair and a beard; you can't miss him.");
+    ~chatplayer("<p,happy>Thanks!");
+    return;
+}
+if (%vkq1_quest = ^vkq1_not_started) {
+    // No source found: what Korasi says to a player the quest has not sent.
+    ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+~chatplayer("<p,quiz>Hi, I'm investigating the possibility of a pest escaping from these islands. Do you know anything?");
+~chatnpc("<p,angry>I know it's not possible! We Void Knights are loyal to the cause and would never allow something like that to happen. You're just wasting your time.");
