@@ -135,6 +135,7 @@ if (p_finduid(uid) = true) {
     }
 
     ~update_all($previous)
+    ~task_equip_weapon($obj);
     if (oc_wearpos($obj) = ^wearpos_hat) {
         ~rc_tiara_ruins(null);
     }

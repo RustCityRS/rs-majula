@@ -259310,6 +259310,22 @@ tradeable=no
 desc=Old, battered, and not very sharp.
 wearpos=righthand
 param=param_0,equip_sword
+// 2011's: wiki "Reese's sword" rev 4156083 (2011-04-16): "has the same stats as an Iron sword",
+// "attacks of a shortsword (stab, lunge, slash, and block, respectively)", 1.8 kg: the iron
+// sword's bonuses, swings, block and sounds.
+category=weapon_stab
+weight=1800g
+param=stabattack,6
+param=slashattack,4
+param=crushattack,-2
+param=slashdefence,2
+param=crushdefence,1
+param=strengthbonus,7
+param=stabattack_anim,human_sword_stab
+param=slashattack_anim,human_sword_slash
+param=defend_anim,human_sword_def
+param=stab_sound,farmersfork_stab
+param=slash_sound,armed_skeleton
 
 // 15597
 [lumbcat_bow]
@@ -259347,8 +259363,29 @@ param=param_1397,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 tradeable=no
-desc=A brightly coloured chargebow that fires magical arrows.
+desc=A brightly coloured sling.
 wearpos=righthand
+// The Blood Pact's sling as of May 2011. The 2011 wiki, Kayle's sling (rev 4162816, 17 April 2011):
+// examine "A brightly coloured sling.", two-handed, 1 Ranged to hold, +5 ranged attack, +6.5 ranged
+// strength, weight 0.2, "the same speed as a shortbow", no ammunition (also the 2011 knowledge base,
+// Ranged - Alternative Weapons, Slings, Wayback 2010-12-27: +5 and +6.5, "they do not require you to
+// have ammunition"). Shortbow's attackrate is the default, so it has none here. The ranged strength
+// is a whole number here: 6.5 is kept as 6 (on the PR's list). No source found: the attack range;
+// G (2011-05-20) @195 has the player hit Caitlin from the walkway four to six squares away, and it
+// takes the shortbow's 7. The throw is seq 14867: G @200.6-201.2,
+// pose by pose, and of the set of its own render_emote (bas_1899: 14863-14867); 789 is the same
+// throw, from no config here. The sound and stone are a stand-in, pending visid.
+param=param_0,equip_ranged
+wearpos2=lefthand
+category=weapon_bow
+weight=200g
+param=rangeattack,5
+param=rangebonus,6
+param=levelrequire,1
+param=attackrange,7
+param=rangeattack_anim,seq_14867
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 
 // 15598
 [lumbcat_staff]
@@ -259381,6 +259418,12 @@ param=slashdefence,2
 param=crushdefence,1
 param=magicdefence,9
 param=attackrate,5
+// 2011's: the swing and block are the staff of air's, pose by pose (MkImnul3Qk8, 2010-03-27: block
+// @36.9-38.0, swing @38.1-39.4); wiki rev 4274584 (2011-05-13): it acts as a staff of air.
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 15599
 [300_reward_helm]

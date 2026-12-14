@@ -1,0 +1,490 @@
+// The three cultists, the winch and the tomb door. Sources as in quest_bloodpact.rs2. The
+// defeated cultists' lines and menus are T's (2014), each read in a 2011 recording unless marked;
+// T's chargebow is 2011's sling (Kayle's sling, lumbcat_bow, cache 786).
+
+// Kayle: ranged (Xenia, May 2011: "The first cultist is using a ranged weapon").
+// He holds his place at the end of the hall (all.npc): no running off when shot from out of range.
+[ai_queue1,kayle]
+~npc_default_retaliate_ap;
+if (npc_getmode = playerescape) {
+    npc_setmode(null);
+}
+[ai_opplayer2,kayle] npc_setmode(applayer2);
+[ai_applayer2,kayle] ~bloodpact_kayle_attack;
+
+// Kayle's turn: ~npc_rangeattack's, with his own stone. It is spotanim 2834 (all.npc), seen flying
+// on LZPtFiPXWLk (2011-07-02) @112.4-112.7, with nothing at the launch (@113.7-114.1) or on the
+// hit (@112.8-113.4). Its flight is that of the player's matching stone, fitted on FJREl-8sGiA
+// (2011-12-22): heights 40 and 36 (4 either way), away at cycle 35 and 30 cycles in the air at
+// five tiles (2 either way). The hit comes as the stone lands.
+[proc,bloodpact_kayle_attack]
+if (%npc_action_delay > map_clock) {
+    npc_setmode(applayer2);
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+def_int $attack_roll = ~npc_ranged_attack_roll;
+def_int $defence_roll = ~player_defence_roll_specific(npc_param(damagetype));
+def_int $damage = 0;
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    $damage = randominc(~npc_ranged_maxhit);
+}
+npc_anim(npc_param(attack_anim), 0);
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+def_int $duration = ~player_projectile(npc_coord, coord, uid, npc_param(proj_travel), 40, 36, 35, 15, 5, 11, 5);
+~playerhit_n_ranged(true, $damage, $duration, npc_param(attackrate));
+
+// Caitlin: magic (Xenia, May 2011: "the second cultist was using magic"); the dark wizards' turn.
+// 2011's spell is Wind Rush (Xenia's staff tips, F and D); its engine row is ^wind_strike.
+[ai_queue1,caitlin] ~npc_default_retaliate_ap;
+[ai_opplayer2,caitlin] ~bloodpact_caitlin_attack;
+[ai_applayer2,caitlin] ~bloodpact_caitlin_attack;
+
+[proc,bloodpact_caitlin_attack]
+if (%npc_action_delay > map_clock) {
+    npc_setmode(applayer2);
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+npc_setmode(applayer2);
+// Every 4 ticks: her hits land @305.8, 308.4, 310.6, 313.0 and 315.6 on F (trnXcXDKn6Y, 2011-03-08),
+// 2.45 s apart; on G (2011-05-20) @197.8-208.6 five gaps average 2.2 s.
+~npc_cast_spell_with_forced_max_hit(^wind_strike, 4, 3);
+
+// Down, not dead: each cultist kneels as its defeated form, to be talked to (T: "After defeating
+// Kayle"; cache 786's lumbcat_*_defeated have Talk-to). The swap is at once, and the defeated
+// form plays the fall (77 cycles, the drop at about 50): Kayle G (mnW-_66CABo, 2011-05-20) @155.2-
+// 156.1, Caitlin G @210.8-211.7, Reese K (6DmJ0a_hqDk, 2011-03-18) @244.0-244.3. Each fall ends in
+// its own form's kneel: 3 to 9 model units off it, where any other is 39 or more.
+[ai_queue3,kayle] ~bloodpact_defeat(lumbcat_ranger_defeated, seq_12855, ^bloodpact_kayle_defeated);
+[ai_queue3,caitlin] ~bloodpact_defeat(lumbcat_mage_defeated, seq_12853, ^bloodpact_caitlin_defeated);
+[ai_queue3,reese_9624] ~bloodpact_defeat(lumbcat_warrior_defeated, seq_12851, ^bloodpact_reese_defeated);
+
+[proc,bloodpact_defeat](npc $defeated, seq $fall, int $stage)
+def_coord $c = npc_coord;
+if (npc_findhero = ^true) {
+    queue(bloodpact_stage, 0, $stage);
+}
+npc_del;
+npc_add($c, $defeated, 0);
+npc_setmode(none);
+npc_anim($fall, 0);
+
+[queue,bloodpact_stage](int $stage)
+if ($stage > %lumbcat_quest) {
+    ~bloodpact_set_progress($stage);
+}
+switch_int ($stage) {
+    case ^bloodpact_kayle_defeated :
+        // G (2011-05-20) @155 and F (2011-03-08) @213: his first line opens by itself as he goes
+        // down, the player beside him.
+        if (npc_find(coord, lumbcat_ranger_defeated, 1, 0) = true) {
+            ~bloodpact_kayle_talk;
+        }
+    case ^bloodpact_caitlin_defeated :
+        // G @211.5: TASK COMPLETE as she falls.
+        ~bloodpact_task(3526);
+    case ^bloodpact_reese_defeated :
+        // G @370, as Kayle's.
+        if (npc_find(coord, lumbcat_warrior_defeated, 1, 0) = true) {
+            ~bloodpact_reese_talk;
+        }
+}
+
+// The quest's own Tasks (enum_3483 3525-3530): the popup alone, no chat line and no count (G
+// 2011-05-20: @170, @211.5, @222, @252, @381). F (2011-03-08) has none of them.
+[proc,bloodpact_task](int $task)
+switch_int ($task) {
+    case 3525 : %task_tut4_defeat_ranger = 1;
+    case 3526 : %task_tut4_defeat_mage = 1;
+    case 3527 : %task_tut4_defeat_warrior = 1;
+    case 3528 : %task_tut4_cross_balcony = 1;
+    case 3529 : %task_tut4_prepare_wind_rush = 1;
+}
+%varclient_1425 = $task;
+
+// G (2011-05-20) @317: the hit that takes the player from 49 of 100 life points to 38 brings "Your
+// health is low!..." in the chat, once; 51 and 49 bring nothing, nor do 16 and 9 after it. F
+// (2011-03-08) has it at 69, so the line moved before May, and lies from 38 to 48: 40 in 100.
+[proc,bloodpact_low_health](int $before)
+def_int $low = calc(stat_base(hitpoints) * 4);
+if (%life_points <= 0 | %life_points > $low | $before <= $low) {
+    return;
+}
+if (npc_finduid(%aggressive_npc) = false) {
+    return;
+}
+if (npc_type = kayle | npc_type = caitlin | npc_type = reese_9624) {
+    mes("Your health is low! Run away from your attacker and speak to Xenia.");
+}
+
+// Kayle down.
+[opnpc1,lumbcat_ranger_defeated] ~bloodpact_kayle_talk;
+
+[proc,bloodpact_kayle_talk]
+~bloodpact_turn_to_player;
+~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>Are - are you going to kill me?");
+while (true) {
+    switch_int (~p_choice3("I have some questions.", 1, "Yes. Now die!", 2, "No. Just give me your stuff and get out of here.", 3)) {
+        case 1 :
+            ~chatplayer("<p,neutral>I have some questions.");
+            ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>Y-yes! I'll tell you anything!");
+            ~bloodpact_kayle_questions;
+            ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>Are - are you going to kill me now?");
+        case 2 :
+            ~chatplayer("<p,neutral>Yes. Now die!");
+            ~bloodpact_dealt_with(lumbcat_bow, true, ^bloodpact_kayle_done);
+            return;
+        case 3 :
+            ~chatplayer("<p,neutral>No. Just give me your stuff and get out of here.");
+            ~bloodpact_dealt_with(lumbcat_bow, false, ^bloodpact_kayle_done);
+            return;
+    }
+}
+
+// Once the plan is told, "And you just went along with this?" leads the menu (T 1.3.1).
+[proc,bloodpact_kayle_questions]
+def_boolean $planned = false;
+def_int $choice = 0;
+while (true) {
+    if ($planned = false) {
+        $choice = ~p_choice4("Who are you?", 1, "Who are the others?", 2, "What were you planning to do down here?", 3, "Enough questions.", 5);
+    } else {
+        $choice = ~p_choice4("And you just went along with this?", 4, "Who are you?", 1, "Who are the others?", 2, "Enough questions.", 5);
+    }
+    switch_int ($choice) {
+        case 1 :
+            ~chatplayer("<p,neutral>Who are you?");
+            ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>I- My name's Kayle. I'm a ranger. Well, I'd been practising the sling...I guess I wasn't as good as I'd thought.");
+        case 2 :
+            ~chatplayer("<p,neutral>Who are the others?");
+            ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>Reese is the leader. All this, the blood pact, it was his idea. He doesn't know magic but he's a strong fighter.");
+            ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>Caitlin is a wizard. She was a student at the Wizards' Tower, but she left. She wanted to study dark magic.");
+        case 3 :
+            ~chatplayer("<p,neutral>What were you planning to do down here?");
+            ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>I - I don't really know! Honestly!");
+            ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>Listen...Reese used to be an acolyte at the church here. He discovered something about these catacombs; I don't know what. Something about how they were built, I think.");
+            ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>Caitlin was a student at the Wizards' Tower. She found something too, in the ruins of the old tower, from back when Zamorakian wizards used it.");
+            ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>Caitlin and Reese put what they'd found together. They said they'd discovered a ritual they could perform, something that could give them power over life and death.");
+            ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>We made a blood pact, the three of us. So that we'd be in it together, whatever happened.");
+            ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>Then we kidnapped Ilona. She was another apprentice from the Wizards' Tower, someone Caitlin had known there.");
+            ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>Reese and Caitlin are going down there to perform the ritual. I don't - I don't know what it involves.");
+            $planned = true;
+        case 4 :
+            ~chatplayer("<p,neutral>And you just went along with this?");
+            ~chatnpc_specific("Kayle", lumbcat_ranger_defeated, "<p,neutral>The blood pact! We'd made a blood pact, and Reese said that bound me to him. It meant I had to do anything he said. He...he said he could curse me.");
+        case default :
+            ~chatplayer("<p,neutral>Enough questions.");
+            return;
+    }
+}
+
+// Caitlin down.
+[opnpc1,lumbcat_mage_defeated]
+~bloodpact_turn_to_player;
+~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>What are you waiting for? Finish me!");
+while (true) {
+    switch_int (~p_choice3("I have some questions.", 1, "Time for you to die!", 2, "I'm not killing you. Just give me your stuff and get out of here.", 3)) {
+        case 1 :
+            ~chatplayer("<p,neutral>I have some questions.");
+            ~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>What?");
+            ~bloodpact_caitlin_questions;
+            ~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>All right. Now finish me!");
+        case 2 :
+            ~chatplayer("<p,neutral>Time for you to die!");
+            ~bloodpact_dealt_with(lumbcat_staff, true, ^bloodpact_caitlin_done);
+            return;
+        case 3 :
+            ~chatplayer("<p,neutral>I'm not killing you. Just give me your stuff and get out of here.");
+            ~bloodpact_dealt_with(lumbcat_staff, false, ^bloodpact_caitlin_done);
+            return;
+    }
+}
+
+[proc,bloodpact_caitlin_questions]
+while (true) {
+    switch_int (~p_choice4("Who are you?", 1, "Who are the others?", 2, "What were you planning to do down here?", 3, "Enough questions.", 4)) {
+        case 1 :
+            ~chatplayer("<p,neutral>Who are you?");
+            ~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>I am the wizard Caitlin.");
+        case 2 :
+            ~chatplayer("<p,neutral>Who are the others?");
+            ~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>Reese used to be an acolyte at Lumbridge Church. He and I came up with this whole idea.");
+            if (%lumbcat_killed_ranger = 0) {
+                ~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>Kayle's just some idiot Reese roped into helping us. I heard you let him go. It's more than he deserved. He's useless.");
+            }
+        case 3 :
+            ~chatplayer("<p,neutral>What were you planning to do down here?");
+            ~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>Idiot hero! You don't even know what this place is, do you?");
+            ~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>This is the tomb of Dragith Nurn!");
+            ~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>Dragith Nurn was a necromancer. He lived in Lumbridge decades ago.");
+            ~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>He kept his necromancy secret. Everyone thought he was just a wealthy nobleman and wizard. He paid for these catacombs to be built, and he's interred here in a special tomb.");
+            ~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>I was a student at the Wizards' Tower. I discovered the note Dragith Nurn had made while he was a wizard there.");
+            ~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>Reese was an acolyte here at the church. He learned that Dragith Nurn was buried here.");
+            ~chatnpc_specific("Caitlin", lumbcat_mage_defeated, "<p,neutral>The body of a necromancer contains powerful magic. We learned we could perform a ritual on his tomb to unlock the secrets of his work. We would have gained mastery over life and death!");
+            // Cache 786's varbit: Xenia's "Who was Dragith Nurn?" (B 2010-03-17) follows this.
+            %lumbcat_dragith_nurn_mentioned = 1;
+        case default :
+            ~chatplayer("<p,neutral>Enough questions.");
+            return;
+    }
+}
+
+// Killed or spared, the cultist goes and leaves only the weapon: G (2011-05-20) @172 and @242 has
+// "Take Kayle's sling / 2 more options" and "Take Caitlin's staff / 2 more options" on an otherwise
+// clear floor, F (2011-03-08) @279 the same, where the wiki infoboxes of 2011-04-17 still list
+// bones, arrows and runes. Cache 786's lumbcat_killed_ranger/mage hold which way it went.
+//   Spared (G @164.5, F @266.5): the line closes, half a second, the fade to black; black to 2.4 s
+//   after the close, the cultist gone and the weapon on the floor; Xenia's first line opens as the
+//   fade in starts, and she walks up beside the player.
+//   Killed (G @235.4-239): the player strikes, a red 1, the cultist drops 1.6 s later as the fade
+//   starts, and then the same.
+// The death on the knees starts with the strike (Caitlin, G @235.3-236.8: up on the knees, then
+// down); the spared one gets up as the screen fades (Kayle, G @164.4-165.4). Kayle's death and
+// Caitlin's rise are on no recording: each is the one that starts from that cultist's own kneel
+// (3 to 10 model units off it; any other is 40 or more).
+[proc,bloodpact_dealt_with](namedobj $weapon, boolean $killed, int $stage)
+def_coord $c = npc_coord;
+def_npc_uid $cultist = npc_uid;
+if ($stage = ^bloodpact_kayle_done) {
+    if ($killed = true) {
+        %lumbcat_killed_ranger = 1;
+    }
+} else if ($killed = true) {
+    %lumbcat_killed_mage = 1;
+}
+~bloodpact_set_progress($stage);
+if ($killed = true) {
+    anim(%com_attackanim, 0);
+    npc_damage(^hitmark_damage, 1);
+    if ($stage = ^bloodpact_kayle_done) {
+        npc_anim(seq_12880, 0);
+    } else {
+        npc_anim(seq_12882, 0);
+    }
+    p_delay(2);
+} else {
+    p_delay(0);
+    if (npc_finduid($cultist) = true) {
+        if ($stage = ^bloodpact_kayle_done) {
+            npc_anim(seq_12856, 0);
+        } else {
+            npc_anim(seq_12854, 0);
+        }
+    }
+}
+if_openoverlay(fade_to_black);
+p_delay(2);
+if (npc_finduid($cultist) = true) {
+    npc_del;
+}
+obj_add($c, $weapon, 1, ^lootdrop_duration);
+def_npc_uid $xenia = null;
+if (region_findbycoord(coord) = true) {
+    if (npc_find(coord, xenia_9636, 15, 0) = true) {
+        npc_del;
+    }
+    // Where she is first seen coming from: up the hall's aisle (F @268), the west gate (G @239.8).
+    if ($stage = ^bloodpact_kayle_done) {
+        ~bloodpact_add_still(1, 37, 34, xenia_9636);
+    } else {
+        ~bloodpact_add_still(1, 22, 27, xenia_9636);
+    }
+    $xenia = npc_uid;
+    npc_walk(movecoord(coord, 0, 0, -1));
+}
+~bloodpact_fade_in;
+if ($stage = ^bloodpact_kayle_done) {
+    ~bloodpact_xenia_after_kayle(true);
+    ~bloodpact_task(3525);
+} else {
+    ~bloodpact_xenia_after_caitlin(true);
+}
+// She faces the player and stays there (G @248-251).
+if ($xenia ! null) {
+    if (npc_finduid($xenia) = true) {
+        npc_facesquare(coord);
+    }
+}
+
+// Reese down.
+[opnpc1,lumbcat_warrior_defeated] ~bloodpact_reese_talk;
+
+[proc,bloodpact_reese_talk]
+~bloodpact_turn_to_player;
+~chatnpc_specific("Reese", lumbcat_warrior_defeated, "<p,neutral>You've beaten me, adventurer.");
+~chatnpc_specific("Reese", lumbcat_warrior_defeated, "<p,neutral>Now strike the final blow! End the blood pact in this tomb.");
+while (true) {
+    switch_int (~p_choice3("I have some questions.", 1, "Time for you to die!", 2, "I'm not killing you. Give me your stuff and get out of here.", 3)) {
+        case 1 :
+            ~chatplayer("<p,neutral>I have some questions.");
+            ~chatnpc_specific("Reese", lumbcat_warrior_defeated, "<p,neutral>Ask your questions.");
+            ~bloodpact_reese_questions;
+            ~chatnpc_specific("Reese", lumbcat_warrior_defeated, "<p,neutral>Then finish me! End the blood pact in this tomb.");
+        case 2 :
+            ~chatplayer("<p,neutral>Time for you to die!");
+            %lumbcat_killed_fighter = 1;
+            ~bloodpact_reese_dies;
+            return;
+        case 3 :
+            ~chatplayer("<p,neutral>I'm not killing you. Give me your stuff and get out of here.");
+            ~chatnpc_specific("Reese", lumbcat_warrior_defeated, "<p,neutral>No! There must be a death! The blood pact must be complete!");
+            ~bloodpact_reese_dies;
+            return;
+    }
+}
+
+[proc,bloodpact_reese_questions]
+while (true) {
+    switch_int (~p_choice4("Who are you?", 1, "Who were the others?", 2, "What were you planning to do down here?", 3, "Enough questions.", 4)) {
+        case 1 :
+            ~chatplayer("<p,neutral>Who are you?");
+            ~chatnpc_specific("Reese", lumbcat_warrior_defeated, "<p,neutral>I am Reese! Warrior of Zamorak and leader of the blood pact!");
+        case 2 :
+            ~chatplayer("<p,neutral>Who were the others?");
+            ~chatnpc_specific("Reese", lumbcat_warrior_defeated, "<p,neutral>Faithful servants of Zamorak! We bound ourselves together in the great god's service with the blood pact!");
+        case 3 :
+            ~chatplayer("<p,neutral>What were you planning to do down here?");
+            ~chatnpc_specific("Reese", lumbcat_warrior_defeated, "<p,neutral>End the weak god Saradomin's dominance over Lumbridge!");
+            ~chatnpc_specific("Reese", lumbcat_warrior_defeated, "<p,neutral>With the blood pact, and the power of the tomb of Dragith Nurn, we would send an army of the dead to claim this town for Zamorak!");
+        case default :
+            ~chatplayer("<p,neutral>Enough questions.");
+            return;
+    }
+}
+
+// T: "Reese drinks or eats poisonous food, and dies. The fake tomb of Dragith Nurn breaks,
+// revealing stairs to the last level". He leaves the
+// sword (cache 786's lumbcat_sword, which Xenia names as his): the wiki infobox of 2011-05-21
+// (Reese oldid 549728) lists "always drops = Reese's sword" and nothing else, so no bones.
+// Killed, G (2011-05-20) @376-381: the player's line closes, he strikes and Reese's bar empties
+// @377, Reese falls, Ilona's line opens @379 with the tomb whole, and it breaks @380 under her line;
+// TASK COMPLETE as that closes. He dies on his knees, from the strike (G @376.7-378.2).
+// Spared, M (LZPtFiPXWLk, 2011-07-02) @317.5-324.2, and P (boTundvanB4, 2011-03-09) @625.6-632.4
+// the same: he gets up (two ticks), drinks, doubles over, throws his head back, sinks and lies flat
+// (nine), and is gone as Ilona's line opens.
+[proc,bloodpact_reese_dies]
+def_coord $c = npc_coord;
+def_npc_uid $reese = npc_uid;
+~bloodpact_set_progress(^bloodpact_reese_done);
+if (%lumbcat_killed_fighter = 1) {
+    anim(%com_attackanim, 0);
+    npc_damage(^hitmark_damage, 1);
+    npc_anim(seq_12878, 0);
+    p_delay(4);
+} else {
+    npc_anim(seq_12852, 0);
+    p_delay(1);
+    if (npc_finduid($reese) = true) {
+        npc_anim(seq_12857, 0);
+    }
+    p_delay(8);
+}
+if (npc_finduid($reese) = true) {
+    npc_del;
+}
+obj_add($c, lumbcat_sword, 1, ^lootdrop_duration);
+softtimer(bloodpact_tomb_breaks, 2);
+// "Help! Quickly! Untie me..." where Reese was spared, "Help! Untie me..." where he was killed:
+// the rule that fits every recording (derived).
+if (%lumbcat_killed_fighter = 1) {
+    ~chatnpc_specific("Ilona", lumbcat_prisoner_tied, "<p,neutral>Help! Untie me so we can get out of here!");
+} else {
+    ~chatnpc_specific("Ilona", lumbcat_prisoner_tied, "<p,neutral>Help! Quickly! Untie me so we can get out of here!");
+}
+~bloodpact_task(3527);
+
+// The tomb, a second into Ilona's line: a soft timer runs with her line open.
+[softtimer,bloodpact_tomb_breaks]
+clearsofttimer(bloodpact_tomb_breaks);
+if (region_findbycoord(coord) = false) {
+    return;
+}
+if (loc_find(~bloodpact_coord(0, 25, 20), lumbcat_catacombs_tomb_normal) = true) {
+    loc_change(lumbcat_catacombs_tomb_broken, ^bloodpact_duration);
+}
+
+// The winch: "You operate the winch. The gates creak open." (T), and the spear walls go.
+[oploc1,winch_48791]
+// P (2011-03-09) @545: refused with Caitlin already down, so it is the recent combat that counts
+// (the wiki: "You cannot do so while she is maging you."). Eight ticks, as 289's other checks.
+if (add(%lastcombat, 8) > map_clock) {
+    mes("You can't operate the winch while you are under attack.");
+    return;
+}
+// No source found for what it says before Caitlin falls or once the gates are down.
+if (%lumbcat_quest ! ^bloodpact_caitlin_defeated) {
+    return;
+}
+if (region_findbycoord(coord) = false) {
+    return;
+}
+if (loc_find(~bloodpact_coord(1, 30, 27), lumbcat_catacombs_spear_wall_up) = true) {
+    loc_del(^bloodpact_duration);
+}
+if (loc_find(~bloodpact_coord(1, 22, 27), lumbcat_catacombs_spear_wall_up) = true) {
+    loc_del(^bloodpact_duration);
+}
+~bloodpact_set_progress(^bloodpact_winch);
+// G @222, as the gates drop.
+~bloodpact_task(3528);
+~mesbox("You operate the winch. The gates creak open.");
+
+// The tomb door: Reese and Ilona (T; every line read in May 2011 unless marked), then the fight.
+[oploc1,lumbcat_catacombs_tomb_door]
+if (%lumbcat_quest < ^bloodpact_caitlin_done) {
+    return;
+}
+loc_del(^bloodpact_duration);
+~chatnpc_specific("Reese", reese, "<p,neutral>The potion is complete. Where are they? The whole group should be present.");
+~chatnpc_specific("Ilona", lumbcat_prisoner_tied, "<p,neutral>Let me go, you-");
+~chatnpc_specific("Reese", reese, "<p,neutral>Shut up!");
+~chatnpc_specific("Reese", reese, "<p,neutral>Who are you? What are you doing here?");
+// Option 3 by the kills: both spared, May 2011 (A, F, G, D); one killed, May 2011; both killed,
+// E (2011-10-07) and O only.
+def_string $third = "I let both the others live. This doesn't have to end in violence.";
+if (%lumbcat_killed_ranger = 1 & %lumbcat_killed_mage = 1) {
+    $third = "I'm the one who killed your lackeys. Think you can do better?";
+} else if (%lumbcat_killed_ranger = 1 | %lumbcat_killed_mage = 1) {
+    $third = "I'm the one who defeated your lackeys. Think you can do better?";
+}
+switch_int (~p_choice4("My name's <displayname>. I'm an adventurer.", 1, "I'm <displayname>. Don't worry, Ilona, I'm here to rescue you.", 2, $third, 3, "I'm your worst nightmare, Zamorakian scum!", 4)) {
+    case 1 :
+        ~chatplayer("<p,neutral>My name's <displayname>. I'm an adventurer.");
+        ~chatnpc_specific("Reese", reese, "<p,neutral>This will be your tomb, adventurer. The blood pact will prevail!");
+    case 2 :
+        ~chatplayer("<p,neutral>I'm <displayname>. Don't worry, Ilona, I'm here to rescue you.");
+        // After May only (TYLER list).
+        ~chatnpc_specific("Ilona", lumbcat_prisoner_tied, "<p,neutral>Thank Saradomin! He's insane! He's going to kill me!");
+        ~chatnpc_specific("Reese", reese, "<p,neutral>Maybe you can take her place as the sacrifice, adventurer. Stand and fight!");
+    case 3 :
+        ~chatplayer("<p,neutral><$third>");
+        if (%lumbcat_killed_ranger = 0 & %lumbcat_killed_mage = 0) {
+            // A (2010-03-15) @148.9.
+            ~chatnpc_specific("Reese", reese, "<p,neutral>They were weak. Zamorak will turn his face away from them - but he will smile on me when I offer him your blood!");
+        }
+    case 4 :
+        ~chatplayer("<p,neutral>I'm your worst nightmare, Zamorakian scum!");
+}
+if (region_findbycoord(coord) = false) {
+    return;
+}
+if (npc_findexact(~bloodpact_coord(0, 25, 21), reese) = true) {
+    npc_del;
+}
+npc_add(~bloodpact_coord(0, 25, 21), reese_9624, 0);
+%npc_aggressive_player = uid;
+npc_setmode(opplayer2);
+~bloodpact_set_progress(^bloodpact_reese_fighting);

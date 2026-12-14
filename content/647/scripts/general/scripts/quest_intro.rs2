@@ -15,8 +15,16 @@
 // Every button on it is a resume button of the paused dialogue. "Click here to show" and "Mark on
 // map" are answered here and the window waits again; Yes returns true and No false, the window
 // closed. (A separate [if_button] script could not run: the paused dialogue keeps its protected
-// access.) What "Mark on map" marks is not known; its tick is %varplayerbit_6924, which the window's own
-// [clientscript,quest_intro_tickbox] draws (0 ticked, as both recordings open it; Ernest's player has it off).
+// access.) The tick is %varplayerbit_6924, which the window's own [clientscript,quest_intro_tickbox]
+// draws (0 ticked, as both recordings open it; Ernest's player has it off). Ticked, Yes marks the
+// quest's area on the minimap: %varplayerbit_6913 takes the quest's quest-list id, its struct's
+// param_847 (struct_512 Cook's Assistant 1, struct_968 The Blood Pact 170). Cache 786's
+// mapelement_932 (the Blood Pact's catacomb highlight) shows only while 6913 = 170 and
+// lumbcat_quest is 1..59, the Cook's kitchen mel while 6913 = 1, and the client's ql4_sort colours
+// the quest whose id 6913 holds cyan in the quest list. The Blood Pact recordings show the window,
+// then the highlighted catacombs and the cyan quest: 2011-03-08 (YouTube trnXcXDKn6Y, 106s and
+// 120s), 2011-04-18 (29wcuG37aWE, 27s), 2011-05-20 (mnW-_66CABo, 84s and 90.5s). Unticked, the
+// mark is cleared and the message says so (Ernest the Chicken, 2011-05-04).
 [proc,quest_intro](struct $quest)(boolean)
 if_openmain(quest_intro);
 if_settext(quest_intro:quest_field, struct_param($quest, param_845));
@@ -47,7 +55,10 @@ while (true) {
             if_close;
             // Ernest the Chicken, 2011-05-04 (38.1s): with "Mark on map" off, the quest starts
             // with this message. With it on (Cook's Assistant, 2011-05-20) nothing is said.
-            if (%varplayerbit_6924 = 1) {
+            if (%varplayerbit_6924 = 0) {
+                %varplayerbit_6913 = struct_param($quest, param_847);
+            } else {
+                %varplayerbit_6913 = 0;
                 mes("The quest area marking has been cleared.");
             }
             return(true);
