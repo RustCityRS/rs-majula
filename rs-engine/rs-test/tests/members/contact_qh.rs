@@ -105,6 +105,13 @@ fn talk(
             client.packets();
         }
         talk_to(client, nid);
+        for i in 0..40 {
+            engine.cycle();
+            let pk = client.packets();
+            let here = engine.harness_player(client.pid).is_some();
+            eprintln!("DBG c{i} present={here} packets={:?} errs={}", pk.iter().map(|p| p.0).collect::<Vec<_>>(), counters::get(&COUNTERS.script_errors));
+            if !here { break; }
+        }
         let t = converse(engine, client, choices, 400);
         if !t.texts.is_empty() {
             return t;
