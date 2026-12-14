@@ -1,0 +1,69 @@
+// The Land of Snow's ice (map square l32_90), the cave entrance crevice, the rooms' tracking
+// (varpbit motwl_room) and the two exits.
+// 2011's: the RuneScape Wiki (revid 544800): the player slides over the ice until something stops
+// them, diagonals included; the crevice is squeezed through to enter the caves; Exit-cave on an
+// archway leaves the caves; the exit portal leads back to the Wizards' Tower.
+// No source found: the exact stopping rules per tile (here: the player keeps the direction of the
+// step a click made, until the next tile is blocked or out of line of walk), the slide's sound and
+// animation, and the destination tiles (the constants' comments).
+
+// A click on the ice: a tick later the step it made is the direction the ice carries on in.
+[walktrigger,motwl_slide]
+if (inzone(0_32_90_0_0, 0_32_90_63_63, coord) = true) {
+    walktrigger(motwl_slide);
+    queue(motwl_slide_dir, 1, calc(coordx(coord) * 16384 + coordz(coord)));
+}
+
+[queue,motwl_slide_dir](int $from)
+def_int $dx = calc(coordx(coord) - $from / 16384);
+def_int $dz = calc(coordz(coord) - $from % 16384);
+if ($dx = 0 & $dz = 0) {
+    return;
+}
+if ($dx > 1) {
+    $dx = 1;
+}
+if ($dx < -1) {
+    $dx = -1;
+}
+if ($dz > 1) {
+    $dz = 1;
+}
+if ($dz < -1) {
+    $dz = -1;
+}
+def_coord $dest = coord;
+def_int $steps = 0;
+while ($steps < ^motwl_slide_max) {
+    def_coord $next = movecoord($dest, $dx, 0, $dz);
+    if (map_blocked($next) = true | lineofwalk($dest, $next) = false) {
+        $steps = ^motwl_slide_max;
+    } else {
+        $dest = $next;
+        $steps = calc($steps + 1);
+    }
+}
+p_walk($dest);
+
+// Armed wherever the player enters or logs in on the ice.
+[proc,motwl_slide_arm]
+if (inzone(0_32_90_0_0, 0_32_90_63_63, coord) = true) {
+    walktrigger(motwl_slide);
+}
+
+[proc,motwl_set_room](int $room)
+%motwl_room = $room;
+
+[oploc1,motwl_crevice_entrance]
+~motwl_set_room(1);
+p_telejump(^motwl_room1_start);
+
+// Exit-room (op1) is the rooms' own (a later part).
+[oploc2,motwl_archway]
+~motwl_set_room(0);
+p_telejump(^motwl_cave_exit);
+~motwl_slide_arm;
+
+[oploc1,motwl_exit_portal]
+~motwl_set_room(0);
+p_telejump(^motwl_tower_exit);

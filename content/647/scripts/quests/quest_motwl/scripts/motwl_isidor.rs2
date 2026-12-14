@@ -21,6 +21,7 @@ switch_int (~p_choice4("What do you do?", 1, "Can you teleport me anywhere?", 2,
         ~chatplayer("<p,happy>I'm a friend of Explorer Jack and need teleporting somewhere. The phrase is 'Ectosum glissendo'. Could you help me, please?");
         ~chatnpc("<p,happy>Oh, very well then! Here you go... Ectossum glissendo!");
         p_telejump(^motwl_arrival);
+        ~motwl_slide_arm;
         return;
     case 4 :
         ~chatplayer("<p,neutral>Never mind.");
