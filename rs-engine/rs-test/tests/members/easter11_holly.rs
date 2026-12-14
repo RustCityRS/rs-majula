@@ -12,7 +12,7 @@ use rs_engine::harness::HarnessClient;
 use rs_entity::player::StaffModLevel;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
-use rs_test::talk::{converse, talk_to};
+use rs_test::talk::{converse, settexts, talk_to};
 use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -168,5 +168,114 @@ fn the_leprechaun_explains_evil_trees() {
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
         assert!(talk.said("Anything else I can 'elp ya with?"), "{:?}", talk.texts);
         assert!(talk.said("Just look at ya'self"), "{:?}", talk.texts);
+    });
+}
+
+/// The type of the loc standing on `x`, `z` at level 0, by debugname.
+fn loc_name(engine: &Engine, x: u16, z: u16) -> Option<String> {
+    let zone = engine.zones.zone(x, 0, z)?;
+    let loc = zone
+        .locs
+        .iter()
+        .find(|loc| loc.visible() && loc.is_at(x, z))?;
+    engine.cache.locs.get_by_id(loc.id()).map(|t| t.debugname.clone())
+}
+
+fn tree_id(engine: &Engine, name: &str) -> TypeId {
+    engine.cache.locs.get_by_debugname(name).expect(name).id
+}
+
+/// `easter11_holly_tree_interacted`: bit 24 of varp `easter11_base`.
+fn interacted(engine: &Engine, client: &HarnessClient) -> bool {
+    let v = engine.cache.varps.get_by_debugname("easter11_base").unwrap().id;
+    let base = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int();
+    (base >> 24) & 1 == 1
+}
+
+fn cycles(engine: &mut Engine, n: usize) {
+    for _ in 0..n {
+        engine.cycle();
+    }
+}
+
+#[test]
+fn an_evil_holly_tree_grows_falls_and_gives_the_fake_year() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _nid) = visitor(engine, "easter11_queen_of_sunrise", 1);
+        client.client_cheat("give bronze_axe");
+        client.client_cheat("locadd eviltree_sapling_1");
+        cycles(engine, 3);
+        let (x, z) = HOME;
+        assert_eq!(loc_name(engine, x, z).as_deref(), Some("eviltree_sapling_1"));
+        engine.harness_telejump(client.pid, x + 4, 0, z);
+        cycles(engine, 3);
+
+        // Nurturing starts the three minutes of growth; any interaction counts.
+        let sapling = tree_id(engine, "eviltree_sapling_1");
+        client.op_loc(1, x, z, sapling);
+        cycles(engine, 10);
+        assert!(interacted(engine, &client), "nurturing counts");
+        assert_eq!(loc_name(engine, x, z).as_deref(), Some("eviltree_sapling_2"));
+        cycles(engine, 300);
+        assert_eq!(loc_name(engine, x, z).as_deref(), Some("eviltree_normal"));
+
+        // Chopping starts the seven minutes until it falls.
+        let tree = tree_id(engine, "eviltree_normal");
+        client.op_loc(1, x, z, tree);
+        cycles(engine, 10);
+        assert_ne!(loc_name(engine, x, z).as_deref(), Some("eviltree_normal_dead_f"));
+        cycles(engine, 700);
+        assert_eq!(loc_name(engine, x, z).as_deref(), Some("eviltree_normal_dead_f"));
+
+        // Searching the fallen tree gives the fake Year, once.
+        let fallen = tree_id(engine, "eviltree_normal_dead_f");
+        client.packets();
+        client.op_loc(1, x, z, fallen);
+        cycles(engine, 12);
+        assert_eq!(carried(engine, &client, "easter11_year_fake"), 1);
+        let msgs: Vec<String> = settexts(&client.packets()).into_iter().map(|t| t.1).collect();
+        assert!(
+            msgs.iter()
+                .any(|m| m.contains("You find the Year in the trunk of the evil holly tree.")),
+            "{msgs:?}"
+        );
+    });
+}
+
+#[test]
+fn the_queen_takes_the_fake_year_and_the_handover_fails() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "easter11_queen_of_sunrise", 1);
+        client.client_cheat("give easter11_year_fake");
+        cycles(engine, 3);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["Right, where's my reward?"], 120);
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        for line in [
+            "You've got the Year! We can do the handover right now.",
+            "I am soundly defeated, O Queen of Sunrise. The year is yours.",
+            "I don't understand it! This is terrible and awful and bad!",
+        ] {
+            assert!(talk.said(line), "missing {line:?}; said {:?}", talk.texts);
+        }
+        assert_eq!(stage(engine, &client), 2, "the cutscene is seen");
+        assert_eq!(carried(engine, &client, "easter11_year_fake"), 0, "the Year is handed over");
+
+        talk_to(&mut client, nid);
+        let again = converse(engine, &mut client, &["Where should I look for it?"], 80);
+        assert!(again.unanswered.is_none(), "{:?}", again.unanswered);
+        assert!(
+            again.said("That must not have been the real Year, or not the whole Year."),
+            "{:?}",
+            again.texts
+        );
+        assert!(again.said("Maybe you should ask people around here."), "{:?}", again.texts);
     });
 }
