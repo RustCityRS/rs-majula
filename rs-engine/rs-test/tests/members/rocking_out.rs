@@ -334,7 +334,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     client
 }
 
-fn set_level(engine: &mut Engine, client: &HarnessClient, skill: usize, level: u8) {
+fn set_level(engine: &mut Engine, client: &HarnessClient, skill: usize, level: u16) {
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.levels[skill] = level;
     player.stats.base_levels[skill] = level;
