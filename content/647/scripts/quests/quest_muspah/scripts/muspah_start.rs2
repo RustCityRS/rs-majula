@@ -8,9 +8,15 @@
 // Right Now"; it is a two-option choice here. The Fremennik Name Erjolf uses after The Fremennik
 // Trials (T13 header note). The fade out and in as the cave is entered (T13, TC).
 
-// 2011's: C: npc 7404, the outside Erjolf, is a multinpc whose 0 and 5 stages show npc 7462, so
-// the talk is 7462's.
+// 2011's: C: npc 7404, the outside Erjolf, is a multinpc (as Pikkupstix's 6988) whose triggers are
+// its own type's; its stages 0 and 5 show npc 7462, the cave's Erjolf, so both share the talk.
+[opnpc1,mah1_erjolf_outside_multi]
+@muspah_erjolf_talk;
+
 [opnpc1,mah1_erjolf]
+@muspah_erjolf_talk;
+
+[label,muspah_erjolf_talk]
 switch_int (%mah1_quest) {
     case ^muspah_not_started : @muspah_erjolf_secret;
     case ^muspah_started : @muspah_erjolf_follow;
