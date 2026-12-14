@@ -40,14 +40,6 @@ fn xp(engine: &Engine, client: &HarnessClient, stat: usize) -> i32 {
     engine.harness_player(client.pid).unwrap().stats.xp[stat] as i32
 }
 
-fn beside(x: u16, z: u16, level: u8) -> (u16, u16) {
-    [(1i16, 0i16), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)]
-        .into_iter()
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
-        .unwrap_or_else(|| panic!("a walkable tile beside {x},{z} level {level}"))
-}
-
 #[test]
 fn in_search_of_the_myreque_starts_and_pays_out() {
     let _turn = runner::take_turn(&TURN);
@@ -87,13 +79,34 @@ fn in_search_of_the_myreque_starts_and_pays_out() {
                 (n.npc.uid.nid(), c.x(), c.y(), c.z())
             })
             .expect("Vanstrom is spawned");
-        let (sx, sz) = beside(x, z, y);
-        engine.harness_telejump(client.pid, sx, y, sz);
-        for _ in 0..3 {
-            engine.cycle();
+                let mut reached = false;
+        for attempt in 0..12usize {
+            let tiles: Vec<(u16, u16)> = (1i16..=2)
+                .flat_map(|r| [(r, 0), (-r, 0), (0, r), (0, -r), (r, r), (-r, -r), (r, -r), (-r, r)])
+                .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+                .filter(|&(ax, az)| !rsmod::is_flagged(ax, az, y, 0x100 | 0x200000))
+                .collect();
+            let at = tiles[attempt % tiles.len()];
+            engine.harness_telejump(client.pid, at.0, y, at.1);
+            for _ in 0..3 {
+                engine.cycle();
+            }
+            client.packets();
+            talk_to(&mut client, nid);
+            let mut seen = false;
+            for _ in 0..10 {
+                engine.cycle();
+                if !rs_test::talk::settexts(&client.packets()).is_empty() {
+                    seen = true;
+                    break;
+                }
+            }
+            if seen {
+                reached = true;
+                break;
+            }
         }
-        client.packets();
-        talk_to(&mut client, nid);
+        assert!(reached, "Vanstrom was never reached");
         let start = converse(
             engine,
             &mut client,
