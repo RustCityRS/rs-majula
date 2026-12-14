@@ -32,13 +32,15 @@ if (%eaglepeak_quest = ^eagles_peak_started) {
 
 // The Rocky outcrop's hidden door: the metal feather opens it (the outcrop turns into the open cave
 // at stage 15, cache multiloc).
-[oplocu,eaglepeak_new_cave_entrance]
+[oplocu,eaglepeak_entrance_cave_multi]
 if (last_useitem = eaglepeak_metal_feather & %eaglepeak_quest = ^eagles_peak_found_camp) {
     ~eagles_peak_set_progress(^eagles_peak_shout);
 }
 
-[oploc1,eaglepeak_new_cave_entrance_open]
-p_telejump(^eagles_peak_cave_start);
+[oploc1,eaglepeak_entrance_cave_multi]
+if (%eaglepeak_quest >= ^eagles_peak_shout) {
+    p_telejump(^eagles_peak_cave_start);
+}
 
 // Giant feathers in the nest: one each take, they stay (No source found: a count or a respawn).
 [oploc1,eaglepeak_feather_pile]

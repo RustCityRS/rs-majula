@@ -87,9 +87,12 @@ fn no_script_errors(engine: &mut Engine, what: &str) {
 
 /// A walkable tile beside (x, z) on `level`.
 fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
-    (-3i16..=3)
+    let mut ring: Vec<(i16, i16)> = (-3i16..=3)
         .flat_map(|dx| (-3i16..=3).map(move |dz| (dx, dz)))
         .filter(|&(dx, dz)| dx != 0 || dz != 0)
+        .collect();
+    ring.sort_by_key(|&(dx, dz)| dx.abs() + dz.abs());
+    ring.into_iter()
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
         .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
         .unwrap_or_else(|| panic!("a walkable tile beside {x}, {z}"))
@@ -348,9 +351,9 @@ fn the_metal_feather_opens_the_cave() {
         let mut client = login(engine, "ep_cave", 10);
         give(engine, &client, 0, "eaglepeak_metal_feather", 1);
         stand_by(engine, &mut client, 0, OUTCROP);
-        use_on(engine, &mut client, "eaglepeak_metal_feather", "eaglepeak_new_cave_entrance", OUTCROP);
+        use_on(engine, &mut client, "eaglepeak_metal_feather", "eaglepeak_entrance_cave_multi", OUTCROP);
         assert_eq!(stage(engine, &client), 15);
-        op_loc1(engine, &mut client, "eaglepeak_new_cave_entrance_open", OUTCROP);
+        op_loc1(engine, &mut client, "eaglepeak_entrance_cave_multi", OUTCROP);
         settle(engine, &mut client, 4);
         let (_, _, level) = at(engine, &client);
         assert_eq!(level, 3, "the cave is the nest's level");
