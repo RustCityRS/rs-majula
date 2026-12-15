@@ -524,7 +524,7 @@ fn the_claw_repairs_the_crane() {
         let mut client = login(engine, "q94_repair");
         qualified(engine, &client);
         give(engine, &client, 0, "elem_broken_finger");
-        stand_by(engine, &mut client, CART, CRANE_LEVEL);
+        stand_by(engine, &mut client, CLAW_LEVER, CRANE_LEVEL);
         let t = use_on(engine, &mut client, "elem_broken_finger", CRANE_MAP, CRANE, 6);
         assert!(said(&t, "You can't reach that at the moment."), "{:?} {:?}", t.texts, t.messages);
         assert_eq!(held(engine, &client, "elem_broken_finger"), 1);
