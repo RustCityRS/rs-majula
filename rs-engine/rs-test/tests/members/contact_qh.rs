@@ -418,7 +418,16 @@ fn killing_the_giant_scarab_drops_the_keris_and_sets_stage_90() {
             engine.cycle();
             client.packets();
         }
-        assert_eq!(get(engine, &client, "contact"), 90, "the scarab died");
+        let dbg = engine.get_npc_mut(nid).map(|n| {
+            (n.npc.stats.levels[NpcStat::Hitpoints as usize], n.npc.pathing.coord.x(), n.npc.pathing.coord.z())
+        });
+        assert_eq!(
+            get(engine, &client, "contact"),
+            90,
+            "the scarab died: npc {dbg:?} player {:?} want {:?}",
+            coord(engine, &client),
+            (cx, cy, cz)
+        );
         no_errors(errs);
     });
 }
