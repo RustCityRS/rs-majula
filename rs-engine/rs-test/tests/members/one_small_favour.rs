@@ -237,3 +237,124 @@ fn yanni_reissues_a_lost_lamp() {
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
     });
 }
+
+const AGGIE_TALK: &str = "Talk about One Small Favour.";
+
+#[test]
+fn aggie_johanhus_fred_and_seth_pass_the_favour_along() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_chain", 20);
+        talk(
+            engine,
+            &mut client,
+            "aggie",
+            &[
+                AGGIE_TALK,
+                "Let me guess, you're going to ask me to do you a favour?",
+                "No way...I've had enough of doing favours for people.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 20, "declined");
+        talk(
+            engine,
+            &mut client,
+            "aggie",
+            &[
+                AGGIE_TALK,
+                "Let me guess, you're going to ask me to do you a favour?",
+                "Oh, Ok, I'll see if I can find Jimmy.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 25, "agreed to find Jimmy");
+
+        talk(
+            engine,
+            &mut client,
+            "favour_johanhus_ulsbrecht",
+            &[
+                "I'm looking for Jimmy the Chisel.",
+                "And I suppose you need me to do you a favour?",
+                "Ok, Jimmy has to be worth more than a few scrawny chickens!",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 30, "agreed to Johanhus's deal");
+
+        talk(
+            engine,
+            &mut client,
+            "fred_the_farmer",
+            &["I need to talk to you about Jimmy."],
+        );
+        assert_eq!(stage(engine, &client), 35, "told Fred");
+
+        talk(
+            engine,
+            &mut client,
+            "favour_seth_groats",
+            &["Oh, ok! I guess it's not that much further to Varrock!"],
+        );
+        assert_eq!(stage(engine, &client), 40, "sent to Horvik");
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+#[test]
+fn seth_takes_five_chicken_cages_and_the_news_runs_back_to_aggie() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_return", 195);
+        talk(engine, &mut client, "favour_seth_groats", &[]);
+        assert_eq!(stage(engine, &client), 195, "no cages");
+        for slot in 0..4 {
+            give(engine, &client, slot, "favour_chicken_cage");
+        }
+        talk(engine, &mut client, "favour_seth_groats", &[]);
+        assert_eq!(stage(engine, &client), 195, "four cages");
+        assert_eq!(held(engine, &client, "favour_chicken_cage"), 4);
+        give(engine, &client, 4, "favour_chicken_cage");
+        talk(engine, &mut client, "favour_seth_groats", &[]);
+        assert_eq!(stage(engine, &client), 200, "Seth has the cages");
+        assert_eq!(held(engine, &client, "favour_chicken_cage"), 0);
+
+        talk(
+            engine,
+            &mut client,
+            "favour_johanhus_ulsbrecht",
+            &["You're in luck, I've managed to swing that chicken deal for you."],
+        );
+        assert_eq!(stage(engine, &client), 205, "Jimmy released");
+
+        talk(engine, &mut client, "aggie", &[AGGIE_TALK]);
+        assert_eq!(stage(engine, &client), 210, "Aggie told");
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+#[test]
+fn the_ham_trapdoor_climbs_down_and_the_ladder_climbs_back() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_trapdoor", 0);
+        // The trapdoor stands open once its multivar (marketthief bits 14-15) reads 1.
+        set_var(engine, &client, "marketthief", 1 << 14);
+        let (sx, sz) = beside(3165, 0, 3252);
+        engine.harness_telejump(client.pid, sx, 0, sz);
+        settle(engine, &mut client, 3);
+        let open = loc_id(engine, "osf_trapdoor_open");
+        client.op_loc(1, 3165, 3252, open);
+        settle(engine, &mut client, 8);
+        let (_, z) = coord(engine, &client);
+        assert!(z > 9000, "down in the HAM cellar, at z {z}");
+
+        let ladder = loc_id(engine, "osf_ham_ladder");
+        client.op_loc(1, 3149, 9653, ladder);
+        settle(engine, &mut client, 8);
+        let (_, z) = coord(engine, &client);
+        assert!(z < 4000, "back on the surface, at z {z}");
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
