@@ -1,0 +1,171 @@
+// Elemental Workshop II, part 3: the junction box over the press and the press lever. Sources: the
+// runescape.wiki Transcript of Elemental Workshop II ("Junction box": the player's line on placing
+// the pipes and the three lever messages) and the quest_94.toml step "step-press-repairs" (the
+// arrangement: pipe 1 joins TOP 1 and BOTTOM 3, pipe 2 TOP 2 and TOP 3, pipe 3 BOTTOM 1 and
+// BOTTOM 2; the lever needs the water wheel and the bellows running).
+// Interface elem_magicpress_pipes (cache 262): the top inlets are a, b, c (components inletam,
+// inletbm, inletcm) and the bottom inlets 1, 2, 3 (inlet1m, inlet2m, inlet3m). The 15 pipe pieces
+// connectionX_Y_l (hidden layers) are the 15 pairs of inlets. Our own encoding (the cache gives
+// only names): each of earth_pipe_1/2/3_state holds 0 for no pipe, else the piece's number
+// 1 to 15 in component order; elemental_if_2 (the spare pipes drawn at the right) is 3 minus the
+// pipes placed; the first inlet clicked waits in bits 6 to 8 of the temp varp (1 a, 2 b, 3 c,
+// 4 to 6 the bottom 1 to 3).
+
+// The inlet pair as a piece number: $a and $b are inlets 1 to 6 with $a smaller.
+[proc,elem2_pipe_piece](int $a, int $b)(int)
+switch_int (calc($a * 10 + $b)) {
+    case 14 : return(1);
+    case 25 : return(2);
+    case 36 : return(3);
+    case 45 : return(4);
+    case 46 : return(5);
+    case 56 : return(6);
+    case 15 : return(7);
+    case 16 : return(8);
+    case 12 : return(9);
+    case 13 : return(10);
+    case 24 : return(11);
+    case 26 : return(12);
+    case 23 : return(13);
+    case 34 : return(14);
+    case 35 : return(15);
+}
+return(0);
+
+// Shows or hides the pipe piece's layer.
+[proc,elem2_pipe_show](int $piece, boolean $hide)
+switch_int ($piece) {
+    case 1 : if_sethide(elem_magicpress_pipes:connectiona_1_l, $hide);
+    case 2 : if_sethide(elem_magicpress_pipes:connectionb_2_l, $hide);
+    case 3 : if_sethide(elem_magicpress_pipes:connectionc_3_l, $hide);
+    case 4 : if_sethide(elem_magicpress_pipes:connection1_2_l, $hide);
+    case 5 : if_sethide(elem_magicpress_pipes:connection1_3_l, $hide);
+    case 6 : if_sethide(elem_magicpress_pipes:connection2_3_l, $hide);
+    case 7 : if_sethide(elem_magicpress_pipes:connectiona_2_l, $hide);
+    case 8 : if_sethide(elem_magicpress_pipes:connectiona_3_l, $hide);
+    case 9 : if_sethide(elem_magicpress_pipes:connectiona_b_l, $hide);
+    case 10 : if_sethide(elem_magicpress_pipes:connectiona_c_l, $hide);
+    case 11 : if_sethide(elem_magicpress_pipes:connectionb_1_l, $hide);
+    case 12 : if_sethide(elem_magicpress_pipes:connectionb_3_l, $hide);
+    case 13 : if_sethide(elem_magicpress_pipes:connectionb_c_l, $hide);
+    case 14 : if_sethide(elem_magicpress_pipes:connectionc_1_l, $hide);
+    case 15 : if_sethide(elem_magicpress_pipes:connectionc_2_l, $hide);
+}
+
+// The spare pipes drawn at the right: 3 minus the pipes placed.
+[proc,elem2_pipe_spares]
+def_int $placed = 0;
+if (%elemental_quest_2_earth_pipe_1_state ! 0) {
+    $placed = calc($placed + 1);
+}
+if (%elemental_quest_2_earth_pipe_2_state ! 0) {
+    $placed = calc($placed + 1);
+}
+if (%elemental_quest_2_earth_pipe_3_state ! 0) {
+    $placed = calc($placed + 1);
+}
+%elemental_if_2 = calc(3 - $placed);
+
+[oploc1,elem2_press_junction_box]
+%elemental_quest_2_temp = setbit_range_toint(%elemental_quest_2_temp, 0, 6, 8);
+if_openmain(elem_magicpress_pipes);
+~elem2_pipe_spares;
+~elem2_pipe_show(%elemental_quest_2_earth_pipe_1_state, false);
+~elem2_pipe_show(%elemental_quest_2_earth_pipe_2_state, false);
+~elem2_pipe_show(%elemental_quest_2_earth_pipe_3_state, false);
+
+// "Attach/Detach Pipe": the first click picks an inlet, the second joins it to the first (or takes
+// the pipe between them away again).
+[label,elem2_pipe_click](int $inlet)
+def_int $first = getbit_range(%elemental_quest_2_temp, 6, 8);
+if ($first = 0) {
+    %elemental_quest_2_temp = setbit_range_toint(%elemental_quest_2_temp, $inlet, 6, 8);
+    return;
+}
+%elemental_quest_2_temp = setbit_range_toint(%elemental_quest_2_temp, 0, 6, 8);
+if ($first = $inlet) {
+    return;
+}
+def_int $piece = 0;
+if ($first < $inlet) {
+    $piece = ~elem2_pipe_piece($first, $inlet);
+} else {
+    $piece = ~elem2_pipe_piece($inlet, $first);
+}
+if (%elemental_quest_2_earth_pipe_1_state = $piece) {
+    %elemental_quest_2_earth_pipe_1_state = 0;
+} else if (%elemental_quest_2_earth_pipe_2_state = $piece) {
+    %elemental_quest_2_earth_pipe_2_state = 0;
+} else if (%elemental_quest_2_earth_pipe_3_state = $piece) {
+    %elemental_quest_2_earth_pipe_3_state = 0;
+} else if (%elemental_quest_2_earth_pipe_1_state = 0) {
+    %elemental_quest_2_earth_pipe_1_state = $piece;
+    ~elem2_pipe_show($piece, false);
+    ~elem2_pipe_spares;
+    return;
+} else if (%elemental_quest_2_earth_pipe_2_state = 0) {
+    %elemental_quest_2_earth_pipe_2_state = $piece;
+    ~elem2_pipe_show($piece, false);
+    ~elem2_pipe_spares;
+    return;
+} else if (%elemental_quest_2_earth_pipe_3_state = 0) {
+    %elemental_quest_2_earth_pipe_3_state = $piece;
+    ~elem2_pipe_show($piece, false);
+    ~elem2_pipe_spares;
+    return;
+} else {
+    // All three pipes are placed.
+    return;
+}
+~elem2_pipe_show($piece, true);
+~elem2_pipe_spares;
+
+[if_button,elem_magicpress_pipes:inletam] @elem2_pipe_click(1);
+[if_button,elem_magicpress_pipes:inletbm] @elem2_pipe_click(2);
+[if_button,elem_magicpress_pipes:inletcm] @elem2_pipe_click(3);
+[if_button,elem_magicpress_pipes:inlet1m] @elem2_pipe_click(4);
+[if_button,elem_magicpress_pipes:inlet2m] @elem2_pipe_click(5);
+[if_button,elem_magicpress_pipes:inlet3m] @elem2_pipe_click(6);
+[if_button1,elem_magicpress_pipes:closewin] if_close;
+
+// Closing the box with a pipe placed.
+[if_close,elem_magicpress_pipes]
+%elemental_quest_2_temp = setbit_range_toint(%elemental_quest_2_temp, 0, 6, 8);
+if (%elemental_quest_2_earth_pipe_state_all ! 0) {
+    ~chatplayer("<p,neutral>I hope I got that right.");
+}
+
+// The three pipes join TOP 1 to BOTTOM 3 (piece 8), TOP 2 to TOP 3 (13) and BOTTOM 1 to BOTTOM 2 (4).
+[proc,elem2_pipe_held](int $piece)(int)
+if (%elemental_quest_2_earth_pipe_1_state = $piece | %elemental_quest_2_earth_pipe_2_state = $piece | %elemental_quest_2_earth_pipe_3_state = $piece) {
+    return(1);
+}
+return(0);
+
+[proc,elem2_pipes_right]()(boolean)
+if (~elem2_pipe_held(4) = 1 & ~elem2_pipe_held(8) = 1 & ~elem2_pipe_held(13) = 1) {
+    return(true);
+}
+return(false);
+
+// The press lever, beside the three small pipes.
+[oploc1,elem2_earth_lever_1]
+if (%elemental_quest_2_earth_pipe_state_all = 0) {
+    mes("You pull the lever but nothing happens. Maybe it's broken.");
+    return;
+}
+if (~elem2_pipes_right = false) {
+    mes("You pull the lever but nothing happens. Maybe the pipes are connected the wrong way round.");
+    return;
+}
+if (testbit(%elemental_workshop_bits, ^elemental_workshop_water_flowing) = ^false | testbit(%elemental_workshop_bits, ^elemental_workshop_air_blowing) = ^false) {
+    mes("The system is not pressurized.");
+    return;
+}
+// A hot bar on the cart at the press (jig_pos 1, jig_state 2) is flattened.
+if (%elemental_quest_2_jig_pos = 1 & %elemental_quest_2_jig_state = 2) {
+    %elemental_quest_2_jig_state = 3;
+    mes("You pull the lever and the press responds. The hardy comes down, hitting the elemental bar. The bar has been flattened.");
+    return;
+}
+mes("You pull the lever and the press responds.");
