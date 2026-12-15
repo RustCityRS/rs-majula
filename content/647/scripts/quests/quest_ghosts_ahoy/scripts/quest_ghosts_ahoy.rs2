@@ -116,6 +116,9 @@ switch_int (~p_choice3("Do you know where I can find the Book of Haricanto?", 1,
 // ---- Necrovarus ----
 // Before the quest nothing is sourced, so he says nothing.
 [opnpc1,ahoy_necrovarus]
+if (~ahoy_necrovarus_petition = true) {
+    return;
+}
 if (%ahoy_questvar = ^ahoy_started) {
     ~chatplayer("<p,neutral>I must speak with you on behalf of Velorina.");
     ~chatnpc("<p,angry>You dare to speak that name in this place?????");

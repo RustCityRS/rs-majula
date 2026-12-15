@@ -1,0 +1,356 @@
+// Ghosts Ahoy, part 3: the Robes of Necrovarus. The Temple door, the bedsheet and ectoplasm, Gravingas's
+// petition, the ten signatures, the bone key and the coffin. Every line is the wiki's step list (2011).
+// Our own, with no source: the bedsheet's wear toggle, the villagers' even odds, ahoy_disguise and
+// ahoy_last_villager (temp varps), and ahoy_petition_given (temp, the form handed out this session).
+
+// ---- The Temple door ----
+// The door of the Temple's first floor (map l57_54: 3656,3514); every other ahoy_harbour_door opens as usual.
+[oploc1,ahoy_harbour_door]
+if (loc_coord ! 1_57_54_8_58 | %ahoy_templedoor_unlocked = 1) {
+    ~open_door(500);
+    return;
+}
+if (inv_total(worn, amulet_of_ghostspeak) = 0) {
+    ~chatnpc_specific("Ghost disciple", ahoy_disciple, "<p,neutral>Woooo wooooo woooo");
+    mes("You get the general impression that the ghost doesn't want you to open the door.");
+    return;
+}
+~chatnpc_specific("Ghost disciple", ahoy_disciple, "<p,quiz>What are you doing going in there?");
+~chatplayer("<p,neutral>Err, I was just curious...");
+~chatnpc_specific("Ghost disciple", ahoy_disciple, "<p,neutral>Inside that room is a coffin, inside which lie the mortal remains of our most glorious master, Necrovarus. None may enter.");
+
+[oplocu,ahoy_harbour_door]
+if (last_useitem = ahoy_bone_key & loc_coord = 1_57_54_8_58) {
+    %ahoy_templedoor_unlocked = 1;
+    mes("You unlock the door.");
+    return;
+}
+~displaymessage(^dm_default);
+
+// ---- Necrovarus's coffin ----
+[oploc1,ahoy_coffin]
+mes("The coffin creaks open...");
+loc_del(500);
+loc_add(loc_coord, ahoy_coffin_open, loc_angle, loc_shape, 500);
+
+[oploc1,ahoy_coffin_open]
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, ahoy_robes_of_necrovarus, 1);
+~objbox(ahoy_robes_of_necrovarus, "You take the Robes of Necrovarus from the remains of his mortal body.", 250, 0, 0);
+mes("Nothing interesting happens.");
+
+[oploc2,ahoy_coffin_open]
+mes("You close the coffin.");
+loc_del(500);
+loc_add(loc_coord, ahoy_coffin, loc_angle, loc_shape, 500);
+
+// ---- Laundry duty: the innkeeper and Robin ----
+[opnpc1,ahoy_ghost_innkeeper]
+~chatplayer("<p,happy>Hello there!");
+~chatnpc("<p,happy>Greetings, traveller. Welcome to 'The Green Ghost' Tavern. What can I do you for?");
+// The wiki's "Can I buy a beer?" and "Nothing, thanks." are not part of the quest and have no text.
+switch_int (~p_choice4("Can I hear some gossip?", 1, "What happened to the folk of this town?", 2, "Do you have any jobs I can do?", 3, "Nothing, thanks.", 4)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Can I hear some gossip?");
+        ~chatnpc("<p,neutral>I suppose, as long as you keep it to yourself...");
+        ~chatnpc("<p,neutral>You see Gravingas out there in the marketplace? He speaks for the silent majority of Port Phasmatys, for those of us who would prefer to pass over into the next world.");
+    case 2 :
+        @ahoy_innkeeper_history;
+    case 3 :
+        ~chatplayer("<p,quiz>Do you have any jobs I can do?");
+        if (inv_total(inv, ahoy_bedsheet) > 0 | inv_total(inv, ahoy_bedsheetgreen) > 0) {
+            ~chatnpc("<p,neutral>Well, you could take that bedsheet through to Robin like I asked.");
+            return;
+        }
+        ~chatnpc("<p,neutral>Yes, actually, I do. We have a very famous Master Bowman named Robin staying with us at the moment. Could you take him some clean bed linen for me?");
+        if (~p_choice2("Yes, I'd be delighted.", 1, "No, I didn't mean a job like that.", 2) = 2) {
+            ~chatplayer("<p,neutral>No, I didn't mean a job like that.");
+            return;
+        }
+        ~chatplayer("<p,happy>Yes, I'd be delighted.");
+        if (inv_freespace(inv) = 0) {
+            mes("You don't have enough inventory space.");
+            return;
+        }
+        inv_add(inv, ahoy_bedsheet, 1);
+        ~chatnpc("<p,happy>Oh, thank you. Be careful with that Robin, though - he's far too full of himself, that one.");
+}
+
+[label,ahoy_innkeeper_history]
+~chatplayer("<p,quiz>What happened to the folk of this town?");
+~chatnpc("<p,neutral>That's a long story, my friend, but you look like you have the time...");
+~chatnpc("<p,quiz>Do you know why ghosts exist?");
+~chatplayer("<p,neutral>A ghost is a soul left in limbo, unable to pass over to the next world; they might have something left to do in this world that torments them, or they might just have died in a state of confusion.");
+~chatnpc("<p,neutral>Yes, that is normally the case. But here in Port Phasmatys, we of this town once chose freely to become ghosts!");
+~chatplayer("<p,shock>Why on earth would you do such a thing?");
+~chatnpc("<p,neutral>It is a long story. Many years ago, this was a thriving port, a trading centre to the eastern lands. We became rich on the profits made from the traders that came across the eastern seas.");
+~chatnpc("<p,sad>We were very happy... until Lord Drakan noticed us.");
+~chatnpc("<p,neutral>He sent unholy creatures to demand that a blood-tithe be paid to the Lord Vampyre, as is required from all in the domain of Morytania. We had no choice but to agree to his demands.");
+~chatnpc("<p,neutral>As the years went by, our numbers dwindled and many spoke of abandoning the town for safer lands. Then, Necrovarus came to us.");
+~chatnpc("<p,neutral>He came from the eastern lands, but of more than that, little is known. Some say he was once a mage, some say a priest. Either way, he was in possession of knowledge totally unknown to even the most learned among us.");
+~chatnpc("<p,neutral>Necrovarus told us that he had been brought by a vision he'd had of an underground source of power. He inspired us to delve beneath the town, promising us the power to repel the vampyres.");
+~chatnpc("<p,neutral>Deep underneath Phasmatys, we found a pool of green slime that Necrovarus called ectoplasm. He showed us how to build the Ectofuntus, which would turn the ectoplasm into the power he had promised us.");
+~chatnpc("<p,neutral>Indeed, this Ectopower did repel the vampyres; they would not enter Phasmatys once the Ectofuntus began working. But little did we know that we had exchanged one evil for yet another - Ectopower.");
+~chatnpc("<p,sad>Little by little, we began to lose any desire for food or water, and our desire for the Ectopower grew until it dominated our thoughts entirely. Our bodies shrivelled and, one by one, we died.");
+~chatnpc("<p,neutral>The Ectofuntus and the power it emanates keeps us here as ghosts - some, like myself, content to remain in this world; some becoming tortured souls who we do not allow to pass our gates.");
+~chatnpc("<p,neutral>We would be able to pass over into the next world but Necrovarus has used his power to create a psychic barrier, preventing us.");
+~chatnpc("<p,sad>We must remain here for all eternity, even unto the very end of the world.");
+
+// The wiki's menu has "About the Task System..." (not 2011) and "Talk about something else."; the rest of
+// the menu is not sourced, so the sourced talk runs straight. Robin's request is part 4's.
+[opnpc1,ahoy_robin]
+if (inv_total(inv, ahoy_bedsheet) = 0) {
+    return;
+}
+~chatplayer("<p,neutral>I've brought you a clean bedsheet, Robin.");
+~chatnpc("<p,neutral>Well it's about time. Run along now, I need some Robin time.");
+inv_del(inv, ahoy_bedsheet, 1);
+
+// ---- The bedsheet ----
+// Wearing it turns the player into a ghost villager (a disguise npc); wearing it again takes it off.
+[opheld2,ahoy_bedsheet] ~ahoy_disguise_toggle(1, ahoy_ghost_disguise);
+[opheld2,ahoy_bedsheetgreen] ~ahoy_disguise_toggle(2, ahoy_ghost_disguise_green);
+
+[proc,ahoy_disguise_toggle](int $kind, npc $disguise)
+if (%ahoy_disguise = $kind) {
+    %ahoy_disguise = 0;
+    p_transmogrify(null);
+    return;
+}
+%ahoy_disguise = $kind;
+p_transmogrify($disguise);
+
+// Dipping the sheet: in a bucket of ectoplasm or the pool of slime.
+[opheldu,ahoy_bedsheet]
+if (last_useitem = bucket_ectoplasm) {
+    inv_del(inv, ahoy_bedsheet, 1);
+    inv_add(inv, ahoy_bedsheetgreen, 1);
+    mes("You dip the bedsheet in the bucket of ectoplasm.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[oplocu,ahoy_gloopbubbles] ~ahoy_pool_dip;
+[oplocu,ahoy_gloopbubbles_large] ~ahoy_pool_dip;
+[oplocu,ahoy_gloopbubbles_larger] ~ahoy_pool_dip;
+[oplocu,ahoy_new_green_floor] ~ahoy_pool_dip;
+
+[proc,ahoy_pool_dip]
+if (last_useitem ! ahoy_bedsheet) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, ahoy_bedsheet, 1);
+inv_add(inv, ahoy_bedsheetgreen, 1);
+~objbox(ahoy_bedsheetgreen, "You dip the bedsheet into the pool of ectoplasm, and it comes out dripping with green slime.", 250, 0, 0);
+
+// ---- The petition form ----
+[opheld1,ahoy_petition]
+if (%ahoy_signaturecounter = 0) {
+    mes("You haven't got any signatures yet.");
+    return;
+}
+mes("You have obtained <tostring(%ahoy_signaturecounter)> signatures.");
+
+[opheld5,ahoy_petition]
+inv_del(inv, ahoy_petition, 1);
+%ahoy_signaturecounter = 0;
+mes("You drop the petition form; it blows away in the wind.");
+
+// ---- Gravingas ----
+// He is spawned as either protester (one speaks ghostspeak, one does not); both are Gravingas.
+[opnpc1,protester_ghostspeak_multi] @ahoy_gravingas;
+[opnpc1,protester_standardspeak_multi] @ahoy_gravingas;
+
+[label,ahoy_gravingas]
+if (%ahoy_questvar < ^ahoy_crone_remembers | %ahoy_questvar >= ^ahoy_complete) {
+    return;
+}
+if (inv_total(inv, ahoy_petition) > 0) {
+    @ahoy_gravingas_progress;
+}
+if (%ahoy_petition_given = 0) {
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,neutral>Will you join with me and protest against the evil desires of Necrovarus and his disciples?");
+    if (~p_choice2("After hearing Velorina's story I will be happy to help out.", 1, "I'm sorry, I don't really think I should get involved.", 2) = 2) {
+        ~chatplayer("<p,sad>I'm sorry, I don't really think I should get involved.");
+        return;
+    }
+    ~chatplayer("<p,happy>After hearing Velorina's story I will be happy to help out.");
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,happy>Excellent, excellent!! Here - take this petition form, and try and get 10 signatures from the townsfolk.");
+    if (inv_freespace(inv) = 0) {
+        ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,neutral>Hmm, speak to me again whe you have more space. You can't carry it right now.");
+        return;
+    }
+    ~ahoy_petition_hand_out;
+    ~objbox(ahoy_petition, "The ghost hands you a petition.", 250, 0, 0);
+    return;
+}
+// Burnt: he has the ten signatures' fate from the player.
+if (%ahoy_signaturecounter = 10) {
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,quiz>So have you presented the petition to Necrovarus?");
+    ~chatplayer("<p,neutral>Yes. He burned it.");
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,neutral>That's exactly what I thought he would do.");
+    ~chatplayer("<p,angry>Well, if you knew that he would do that, why have I been wasting my time running around after ghosts for signatures?");
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,happy>It never hurts to get involved in politics.");
+    return;
+}
+// The form is gone from the pack.
+if (inv_total(bank, ahoy_petition) > 0) {
+    ~chatplayer("<p,sad>I'm sorry, I seem to have lost my petition form.");
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,quiz>Are you sure? Have another look in the bank - you might be mistaken.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,neutral>Blown away in the sea breeze, hey? Oh well, can't be helped. I'd give you another one, but you look like you're carrying too much already.");
+    return;
+}
+~ahoy_petition_hand_out;
+~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,neutral>Blown away in the sea breeze, hey? Oh well, can't be helped. Here's another one, but you'll have to start from scratch again.");
+
+[proc,ahoy_petition_hand_out]
+inv_add(inv, ahoy_petition, 1);
+%ahoy_petition_given = 1;
+%ahoy_signaturecounter = 0;
+
+[label,ahoy_gravingas_progress]
+def_int $count = %ahoy_signaturecounter;
+def_int $left = calc(10 - $count);
+if ($count = 0) {
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,neutral>Come on - you haven't even started yet! You need 10 more signatures.");
+} else if ($count <= 3) {
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,neutral>Well, that's a start I suppose<br>You need <tostring($left)> more signatures.");
+} else if ($count <= 6) {
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,happy>Not doing too badly I see!<br>You need <tostring($left)> more signatures.");
+} else if ($count <= 8) {
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,quiz>Are you sure you haven't done this type of thing before?<br>You need <tostring($left)> more signatures.");
+} else if ($count = 9) {
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,happy>Very nearly there!! Only 1 more signature to go.");
+} else {
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,happy>You've got them all! Now go and present it to Necrovarus!!");
+}
+
+// ---- The ghost villagers ----
+[opnpc1,ahoy_ghost_villager]
+if (inv_total(inv, ahoy_petition) = 0) {
+    return;
+}
+~chatplayer("<p,quiz>Would you sign this petition form, please?");
+if (%ahoy_disguise = 0) {
+    ~chatnpc("<p,sad>I'm sorry, but it's hard to believe that a mortal could be interested in helping us.");
+    return;
+}
+if (%ahoy_disguise = 1) {
+    ~chatnpc("<p,angry>Why are you wearing that bedsheet? If you're trying to pretend to be one of us, you're not fooling anybody - you're not even green!");
+    return;
+}
+if (%ahoy_last_villager = npc_uid) {
+    ~chatnpc("<p,angry>You only just asked me the same thing! Leave me alone - I've had my say!");
+    return;
+}
+%ahoy_last_villager = npc_uid;
+// Even odds between the three kinds (our own, no source).
+switch_int (random(3)) {
+    case 0 :
+        switch_int (random(5)) {
+            case 0 : ~chatnpc("<p,angry>I will have you know that I am a fervent supporter of Necrovarus.");
+            case 1 : ~chatnpc("<p,angry>My answer is no.");
+            case 2 : ~chatnpc("<p,angry>How dare you accost me in the street?");
+            case 3 : ~chatnpc("<p,angry>I don't have time for this nonsense.");
+            case 4 : ~chatnpc("<p,angry>Get lost.");
+        }
+    case 1 :
+        switch_int (random(4)) {
+            case 0 : ~chatnpc("<p,happy>Most certainly, I will.");
+            case 1 : ~chatnpc("<p,happy>I'll do anything that annoys Necrovarus.");
+            case 2 : ~chatnpc("<p,happy>Yes! It's about time somebody did something about Necrovarus.");
+            case 3 : ~chatnpc("<p,happy>Yes, of course.");
+        }
+        ~ahoy_sign;
+    case 2 :
+        switch_int (random(3)) {
+            case 0 : ~chatnpc("<p,neutral>I will if you make it worth my while...");
+            case 1 : ~chatnpc("<p,neutral>You scratch my back and I'll scratch yours...");
+            case 2 : ~chatnpc("<p,neutral>It'll cost you...");
+        }
+        ~chatplayer("<p,quiz>How much?");
+        def_int $cost = calc(random(3) + 1);
+        if ($cost = 1) {
+            ~chatnpc("<p,neutral>Oh, it'll cost you 1 ecto-token.");
+        } else {
+            ~chatnpc("<p,neutral>Oh, it'll cost you <tostring($cost)> ecto-tokens.");
+        }
+        if (inv_total(inv, ectotoken) < $cost) {
+            ~chatplayer("<p,sad>I don't have that many on me.");
+            ~chatnpc("<p,neutral>No tokens, no signature.");
+            return;
+        }
+        if (~p_choice2("Okay, if you insist.", 1, "There's no way I'm giving in to corruption.", 2) = 2) {
+            ~chatplayer("<p,angry>There's no way I'm giving in to corruption.");
+            ~chatnpc("<p,neutral>Suit yourself.");
+            return;
+        }
+        ~chatplayer("<p,neutral>Okay, if you insist.");
+        inv_del(inv, ectotoken, $cost);
+        ~ahoy_sign;
+}
+
+// One signature: the box, and the tenth's own box and thanks.
+[proc,ahoy_sign]
+%ahoy_signaturecounter = calc(%ahoy_signaturecounter + 1);
+if (%ahoy_signaturecounter >= 10) {
+    ~objbox(ahoy_petition, "You have succeeded in obtaining 10 signatures on the petition form!", 250, 0, 0);
+    ~chatplayer("<p,happy>Thank you for your kind support.");
+    return;
+}
+if (%ahoy_signaturecounter = 1) {
+    ~objbox(ahoy_petition, "The ghost signs your petition.<br>You have obtained 1 signature so far.", 250, 0, 0);
+    return;
+}
+~objbox(ahoy_petition, "The ghost signs your petition.<br>You have obtained <tostring(%ahoy_signaturecounter)> signatures so far.", 250, 0, 0);
+
+// ---- Necrovarus and the petition ----
+// Called first by [opnpc1,ahoy_necrovarus]; true when it has spoken.
+[proc,ahoy_necrovarus_petition]()(boolean)
+if (%ahoy_questvar < ^ahoy_crone_remembers | %ahoy_questvar >= ^ahoy_complete) {
+    return(false);
+}
+if (inv_total(inv, ahoy_petition) > 0) {
+    if (%ahoy_signaturecounter < 10) {
+        ~chatplayer("<p,neutral>I must let you know, Necrovarus, that I am collecting signatures from the citizens of Port Phasmatys.");
+        ~chatnpc("<p,neutral>Oh, I do admire an activist. Do let me know when you're finished, and I'll give it my fullest consideration.");
+        return(true);
+    }
+    ~chatplayer("<p,neutral>Necrovarus, I am presenting you with a petition form that has been signed by 10 citizens of Port Phasmatys.");
+    ~chatnpc("<p,quiz>A petition you say?<br>Continue, mortal.");
+    ~chatplayer("<p,neutral>It says that the citizens of Port Phasmatys should have the right to choose whether they pass over into the next world or not, and not have this decided by the powers that be on their behalf.");
+    ~chatnpc("<p,neutral>I see.");
+    ~chatplayer("<p,quiz>So you will let them pass over if they wish?");
+    ~chatnpc("<p,neutral>Oh yes.");
+    ~chatplayer("<p,quiz>Really?");
+    ~chatnpc("<p,angry>NO!!!!! Get out of my sight before I burn every ounce of flesh from your bones!!!!!");
+    inv_del(inv, ahoy_petition, 1);
+    inv_add(inv, ashes, 1);
+    mes("The petition form turns to ashes in your hand.");
+    ~ahoy_drop_bone_key;
+    return(true);
+}
+if (%ahoy_signaturecounter = 10) {
+    if (obj_find(npc_coord, ahoy_bone_key) = true) {
+        ~chatplayer("<p,angry>It matters not that you ignore your citizens' wishes, Necrovarus. Wheels have been set in motion, wheels that will set them free.");
+        ~chatnpc("<p,angry>I have almost completely lost patience with you, mortal. Another word, and every threat I have uttered will be made real for you.");
+        return(true);
+    }
+    ~chatplayer("<p,quiz>So, have you changed your mind yet?");
+    ~chatnpc("<p,angry>NEVER!!!!!");
+    ~chatnpc("<p,angry>WHICH IS A VERY LONG TIME!!!!!!");
+    ~ahoy_drop_bone_key;
+    return(true);
+}
+return(false);
+
+[proc,ahoy_drop_bone_key]
+mes("In his rage, Necrovarus drops a key on the floor.");
+obj_add(npc_coord, ahoy_bone_key, 1, ^lootdrop_duration);
