@@ -35,3 +35,17 @@
 ^red_raktuber_ice_coord = 1_41_62_36_22
 ^red_raktuber_rell_coord = 0_42_58_20_22
 ^red_raktuber_inside_coord = 0_41_162_31_38
+
+// Part 3 stages (Ping and Pong asked 45, guard questioned 50, lyrics chosen 55, guard asleep 60,
+// blast doors open 65, dwarves' proof given 70, thrown out to Larry 75). Only 60 has a cache source
+// (peng_rak_multi_kgp_booth_asleep and the dwarf multis start there); the rest sit inside the
+// cache's 5-step multinpc ranges on peng_rak_quest and have no dated source.
+^red_raktuber_asked = 45
+^red_raktuber_questioned = 50
+^red_raktuber_lyrics = 55
+^red_raktuber_asleep = 60
+^red_raktuber_doors_open = 65
+^red_raktuber_proven = 70
+^red_raktuber_thrown_out = 75
+// Blast door (32,41) of region l41_162: the guard's side is below this z, the war room's side above.
+^red_raktuber_door_z = 10409

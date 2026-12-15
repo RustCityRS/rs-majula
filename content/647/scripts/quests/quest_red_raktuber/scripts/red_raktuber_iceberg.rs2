@@ -120,8 +120,10 @@ if (%peng_rak_quest = ^red_raktuber_released) {
     ~chatplayer("<p,neutral>No, he'd been captured a while ago, I'm sure the sub has moved on since then.");
     ~red_raktuber_set_progress(^red_raktuber_reported);
     @red_raktuber_larry_gossip;
-} else {
+} else if (%peng_rak_quest = ^red_raktuber_reported) {
     ~rak_larry_ice("<p,neutral>Try speaking to penguins around the base. Find out what the gossip is, you may be able to piece together useful information from that.");
+} else {
+    @red_raktuber_larry_lullaby;
 }
 
 [label,red_raktuber_larry_gossip]
