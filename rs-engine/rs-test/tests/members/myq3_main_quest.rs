@@ -399,7 +399,8 @@ fn old_man_ral_gives_the_hideout_clue_for_the_right_name() {
             &[
                 "Hmph! Nope, that can't be me they're talking about, must be someone else.",
                 "Hmph! A snitch! Are you trying to insult me? Get out! Go on!",
-                "Hmph. Myreque, eh? Well, it'll take a lot to find them. It's not an easy route up to sector three, but that's where they are. You'll need to follow the symbols in order to get there. And, now, you should leave - I have little tolerance for people and talking to you has tired me out.",
+                "Hmph. Myreque, eh? Well, it'll take a lot to find them. It's not an easy route up to sector three, but that's where they are. You'll need to follow the symbols in order to get there. And, now, you should leave - I have",
+                "little tolerance for people and talking to you has tired me out.",
             ],
         );
         assert_eq!(stage(engine, &client), 20, "Ral has told the way");
