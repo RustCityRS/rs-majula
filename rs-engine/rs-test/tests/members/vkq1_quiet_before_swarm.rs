@@ -253,6 +253,7 @@ fn tyr_and_korasi_point_to_matthias() {
 
 const THANKS: &str = "That's all, thanks.";
 const CONFRONT: &str = "Confront about misdeeds.";
+const CONFRONT_JESSIKA: &str = "Confront about a crime.";
 
 /// The nine residents, in `vkq1_usualsus1..9` order.
 const NINE: [&str; 9] = [
@@ -285,6 +286,8 @@ fn go(engine: &mut Engine, client: &mut HarnessClient, who: &str) {
 }
 
 fn talk_at(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&str]) -> Conversation {
+    // The residents wander, so close up on where `who` has got to.
+    go(engine, client, who);
     go(engine, client, who);
     talk(engine, client, who, choices)
 }
@@ -391,7 +394,7 @@ fn wrong_accusations_leave_the_stage() {
             engine,
             &mut client,
             "vkq1_jessika_vkpost_multi",
-            &[CONFRONT, "You have broken Mrs Gord's vase."],
+            &[CONFRONT_JESSIKA, "You have broken Mrs Gord's vase."],
         );
         says(&t, &["No, I didn't. I haven't been to Mrs Gord's in weeks."]);
         assert_eq!(stage(engine, &client), 17, "wrong guesses loop");
@@ -408,7 +411,7 @@ fn accusing_jessika_of_the_pest_advances_and_tyr_sends_the_player_on() {
             engine,
             &mut client,
             "vkq1_jessika_vkpost_multi",
-            &[CONFRONT, "You let a pest escape to the mainland."],
+            &[CONFRONT_JESSIKA, "You let a pest escape to the mainland."],
         );
         says(
             &t,
