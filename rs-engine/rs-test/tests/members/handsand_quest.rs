@@ -11,6 +11,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::cache::varp::VarPlayerScope;
+use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_ver::TypeId;
@@ -649,5 +650,238 @@ fn the_desk_will_not_give_sandys_rota_to_a_full_backpack() {
         says(&t, &["I'd better make room in my inventory first!"]);
         assert_eq!(held(engine, &client, "handsand_rota_sandy"), 0);
         assert_eq!(stage(engine, &client), 40);
+    });
+}
+
+// Part 3: the orb, the teleport, Betty's serum and the lens.
+
+const BETTY: &str = "betty";
+const BETTY_OPTION: &str = "Talk to Betty about The Hand in the Sand.";
+const DOORWAY: (u16, u16) = (3017, 3259);
+const COUNTER: (u16, u16) = (3013, 3258);
+
+/// A field of the `handsand` varp: `(varp >> shift) & mask`.
+fn bits(engine: &Engine, client: &HarnessClient, shift: u32, mask: i32) -> i32 {
+    (varp(engine, client, "handsand") >> shift) & mask
+}
+
+fn set_bits(engine: &mut Engine, client: &HarnessClient, shift: u32, mask: i32, value: i32) {
+    let v = id(engine, "varp", "handsand");
+    let old = varp(engine, client, "handsand");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int((old & !(mask << shift)) | (value << shift)));
+}
+
+fn at(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.z())
+}
+
+/// Uses the backpack item in slot `from` on the one in slot `to`, then lets it play out.
+fn use_on(engine: &mut Engine, client: &mut HarnessClient, from: (u16, &str), to: (u16, &str)) -> Vec<String> {
+    let (a, b) = (id(engine, "obj", from.1), id(engine, "obj", to.1));
+    client.if_button_t(BACKPACK, from.0, a, BACKPACK, to.0, b);
+    let mut out = Vec::new();
+    for _ in 0..4 {
+        engine.cycle();
+        out.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    let errors = engine.script_errors.take();
+    assert!(errors.is_empty(), "{errors:?}");
+    out
+}
+
+#[test]
+fn zavistic_swaps_the_scroll_for_the_orb() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_orb_a", 50, ZAVISTIC);
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(&t, &["Perhaps you should have the scroll from Bert with you before you speak to Zavistic."]);
+        assert_eq!(stage(engine, &client), 50);
+        give(engine, &client, 0, "handsand_scroll_magic", 1);
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(
+            &t,
+            &[
+                "I talked to Bert and found something very strange about his hours.",
+                "Oh? Did he kill Clarence?",
+                "Then you will be equipped to ask Sandy a few questions. Oh Clarence, I will find your murderer!",
+            ],
+        );
+        assert_eq!(held(engine, &client, "handsand_scroll_magic"), 0);
+        assert_eq!(held(engine, &client, "handsand_orb_storage"), 1);
+        assert_eq!(stage(engine, &client), 60);
+    });
+}
+
+#[test]
+fn zavistic_reissues_a_lost_orb() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_orb_b", 60, ZAVISTIC);
+        fill(engine, &client);
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(&t, &["I'd give you another magical scrying orb if you had some space in your inventory."]);
+        assert_eq!(held(engine, &client, "handsand_orb_storage"), 0);
+        give(engine, &client, 0, "vial_empty", 1);
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(&t, &["No matter, here, have another and please hurry, whoever killed Clarence must pay!"]);
+        assert_eq!(held(engine, &client, "handsand_orb_storage"), 1);
+    });
+}
+
+#[test]
+fn zavistic_teleports_to_port_sarim_once() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_tele", 60, ZAVISTIC);
+        give(engine, &client, 0, "handsand_orb_storage", 1);
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(&t, &["Bring me a vial and I'll help you a little more."]);
+        assert_eq!(bits(engine, &client, 12, 1), 0);
+        give(engine, &client, 1, "vial_empty", 1);
+        let t = talk(engine, &mut client, ZAVISTIC, &["No, I prefer using my legs, thanks all the same."]);
+        says(&t, &["Ok, suit yourself!"]);
+        assert_eq!(held(engine, &client, "vial_empty"), 1);
+        assert_eq!(bits(engine, &client, 12, 1), 0);
+        let t = talk(engine, &mut client, ZAVISTIC, &["Yes, that would be great!"]);
+        says(&t, &["Off you go then, break a leg!"]);
+        settle(engine, &mut client, 3);
+        assert_eq!(held(engine, &client, "vial_empty"), 0);
+        assert_eq!(bits(engine, &client, 12, 1), 1);
+        let (x, z) = at(engine, &client);
+        assert!((3012..=3017).contains(&x) && (3256..=3262).contains(&z), "{x},{z}");
+        // The second ask: the teleport is used up.
+        let mut client = login(engine, "hs_tele", 60, ZAVISTIC);
+        give(engine, &client, 0, "handsand_orb_storage", 1);
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(&t, &["Unfortunately I've already helped you with one teleport, get some exercise - your legs won't fall off!"]);
+    });
+}
+
+#[test]
+fn betty_swaps_a_vial_for_bottled_water() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_betty_a", 60, BETTY);
+        let t = talk(engine, &mut client, BETTY, &[BETTY_OPTION]);
+        says(
+            &t,
+            &[
+                "I've come from Yanille, the wizard says you can make Truth Serum?",
+                "This is true deary, I'll need an empty vial.",
+                "I'll have to go find one then, I'll be back!",
+            ],
+        );
+        give(engine, &client, 0, "vial_empty", 1);
+        let t = talk(engine, &mut client, BETTY, &[BETTY_OPTION]);
+        says(&t, &["I have one here!"]);
+        assert_eq!(held(engine, &client, "vial_empty"), 0);
+        assert_eq!(held(engine, &client, "handsand_bottle_water"), 1);
+        assert_eq!(bits(engine, &client, 13, 7), 1);
+        // Lost the bottle: Betty gives another.
+        give(engine, &client, 0, "bread", 1);
+        let t = talk(engine, &mut client, BETTY, &[BETTY_OPTION, "I've lost my bottle!"]);
+        says(&t, &["Here, have another."]);
+        assert_eq!(held(engine, &client, "handsand_bottle_water"), 1);
+    });
+}
+
+#[test]
+fn berries_dye_and_a_bullseye_lens_make_the_rose_lens() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_craft", 60, BETTY);
+        give(engine, &client, 0, "handsand_bottle_water", 1);
+        give(engine, &client, 1, "white_berries", 1);
+        give(engine, &client, 2, "redberries", 1);
+        give(engine, &client, 3, "bullseye_lantern_lens", 1);
+        let m = use_on(engine, &mut client, (1, "white_berries"), (0, "handsand_bottle_water"));
+        assert!(m.iter().any(|l| l == "You'll need to use red berries first."), "{m:?}");
+        let m = use_on(engine, &mut client, (2, "redberries"), (0, "handsand_bottle_water"));
+        assert!(m.iter().any(|l| l == "Now you just need to add white berries to make the pink dye."), "{m:?}");
+        assert_eq!(held(engine, &client, "handsand_redberry_juice"), 1);
+        assert_eq!(held(engine, &client, "handsand_bottle_water"), 0);
+        use_on(engine, &mut client, (1, "white_berries"), (0, "handsand_redberry_juice"));
+        assert_eq!(held(engine, &client, "handsand_pink_dye"), 1);
+        assert_eq!(held(engine, &client, "white_berries"), 0);
+        // Dye on the lens, in the other order from the berries.
+        let (dye, lens) = (id(engine, "obj", "handsand_pink_dye"), id(engine, "obj", "bullseye_lantern_lens"));
+        client.if_button_t(BACKPACK, 0, dye, BACKPACK, 3, lens);
+        converse(engine, &mut client, &[], 400);
+        assert_eq!(held(engine, &client, "handsand_rose_lens"), 1);
+        assert_eq!(held(engine, &client, "bullseye_lantern_lens"), 0);
+        assert_eq!(held(engine, &client, "handsand_pink_dye"), 0);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+#[test]
+fn the_rose_lens_on_the_counter_from_the_doorway_gives_the_serum() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_serum", 60, BETTY);
+        set_bits(engine, &client, 13, 7, 1);
+        give(engine, &client, 0, "handsand_rose_lens", 1);
+        let t = talk(engine, &mut client, BETTY, &[BETTY_OPTION]);
+        says(&t, &["Wonderful deary. When you're ready, just stand in the open doorway and focus the light on the empty vial on my desk and I'll pour the serum into it."]);
+        let lens = id(engine, "obj", "handsand_rose_lens");
+        let counter = engine.cache.locs.get_by_debugname("handsand_counter_multiloc").unwrap().id;
+        // Not in the doorway: nothing.
+        client.op_loc_t(COUNTER.0, COUNTER.1, counter, BACKPACK, 0, lens);
+        converse(engine, &mut client, &[], 400);
+        assert_eq!(held(engine, &client, "handsand_truthserum"), 0);
+        assert_eq!(held(engine, &client, "handsand_rose_lens"), 1);
+        engine.harness_telejump(client.pid, DOORWAY.0, 0, DOORWAY.1);
+        settle(engine, &mut client, 3);
+        client.op_loc_t(COUNTER.0, COUNTER.1, counter, BACKPACK, 0, lens);
+        converse(engine, &mut client, &[], 400);
+        assert_eq!(held(engine, &client, "handsand_truthserum"), 1);
+        assert_eq!(held(engine, &client, "handsand_rose_lens"), 0);
+        assert_eq!(bits(engine, &client, 13, 7), 2);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+#[test]
+fn betty_adds_sandys_sand_and_reissues_a_lost_serum() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_sand", 60, BETTY);
+        set_bits(engine, &client, 13, 7, 2);
+        let t = talk(engine, &mut client, BETTY, &[BETTY_OPTION]);
+        says(&t, &["I've lost it!", "That's not a problem, I kept some of it here just in case, here you are!"]);
+        assert_eq!(held(engine, &client, "handsand_truthserum"), 1);
+        let t = talk(engine, &mut client, BETTY, &[BETTY_OPTION]);
+        says(
+            &t,
+            &[
+                "Ok, now the last ingredient, something personal from the person you need to tell the truth, else it won't work!",
+                "Ok, I'll see if I can find something.",
+            ],
+        );
+        give(engine, &client, 1, "handsand_sand", 1);
+        let m = use_on(engine, &mut client, (1, "handsand_sand"), (0, "handsand_truthserum"));
+        assert!(m.iter().all(|l| !l.is_empty()), "{m:?}");
+        assert_eq!(held(engine, &client, "handsand_sand"), 1);
+        let t = talk(engine, &mut client, BETTY, &[BETTY_OPTION]);
+        says(
+            &t,
+            &[
+                "What about this sand straight from his pocket?",
+                "That's excellent deary!",
+                "Don't forget to dilute it in something like tea or coffee.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "handsand_sand"), 0);
+        assert_eq!(bits(engine, &client, 13, 7), 3);
+        let t = talk(engine, &mut client, BETTY, &[BETTY_OPTION]);
+        says(&t, &["Hello deary! How did the serum work?", "Well.... bits might drop off."]);
     });
 }
