@@ -1,0 +1,155 @@
+// The Queen of Snow and the Stone, River and Cloud spirits of the Land of Holly and Hawthorn
+// (the wiki's Holly transcript, "Search for the true Year"). Every line is the transcript's.
+// Branches the transcript marks "Transcript missing" are not written. No source found: the
+// chathead expressions (neutral throughout), whether a key lost or destroyed can be had again
+// (the Stone and Cloud spirits give one only while the player carries none), the pack-full
+// message, and the Queen of Snow's standard talks (the transcript says "Standard dialogue"
+// and gives no lines). The cloud spirit's "him/her" is read from the player's gender.
+[opnpc1,easter11_queen_of_snow]
+~chatnpc("<p,neutral>Welcome to the Land of Holly and Hawthorn, noble visitor.");
+def_int $option = ~p_choice5("Where should I look for the true Year?", 1, "Who are you?", 2, "What is this place?", 3, "Do you have a task for me?", 4, "Goodbye.", 5);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Where should I look for the true Year?");
+    ~chatnpc("<p,neutral>Yes... I suppose you must find the true Year.");
+    ~chatnpc("<p,neutral>Question the rocks; question the water; question the cloud. They know who holds them back from the spring.");
+    return;
+}
+// Transcript missing: the Queen of Snow's "Standard dialogue" for the other options.
+if_close;
+
+// The menu every spirit offers, in the transcript's order: "Where can I find the true Year?"
+// only once Holly is started, and the topic just talked about left out ($exclude).
+// Returns 1 where, 2 wow, 3 how, 4 goodbye.
+[proc,holly_spirit_menu](int $exclude, string $wow, string $how)(int)
+if (%easter11_miniquest = ^easter11_not_started) {
+    if ($exclude = 2) {
+        return(~p_choice2($how, 3, "Goodbye.", 4));
+    }
+    if ($exclude = 3) {
+        return(~p_choice2($wow, 2, "Goodbye.", 4));
+    }
+    return(~p_choice3($wow, 2, $how, 3, "Goodbye.", 4));
+}
+if ($exclude = 1) {
+    return(~p_choice3($wow, 2, $how, 3, "Goodbye.", 4));
+}
+if ($exclude = 2) {
+    return(~p_choice3("Where can I find the true Year?", 1, $how, 3, "Goodbye.", 4));
+}
+if ($exclude = 3) {
+    return(~p_choice3("Where can I find the true Year?", 1, $wow, 2, "Goodbye.", 4));
+}
+return(~p_choice4("Where can I find the true Year?", 1, $wow, 2, $how, 3, "Goodbye.", 4));
+
+// The key and its message. No source found for a full pack.
+[proc,holly_give_key](obj $key, string $message)
+if (inv_total(inv, $key) > 0) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~mesbox("You don't have enough inventory space to take the key.");
+    return;
+}
+inv_add(inv, $key, 1);
+~mesbox($message);
+
+[opnpc1,easter11_spirit_stone]
+~chatnpc("<p,neutral>What...");
+~chatnpc("<p,neutral>...would...you...");
+~chatnpc("<p,neutral>...human...");
+~chatnpc("<p,neutral>...visitor...?");
+def_int $topic = ~holly_spirit_menu(0, "Wow! A talking stone!", "How are you doing, stone spirit?");
+while ($topic ! 4) {
+    if ($topic = 1) {
+        ~chatplayer("<p,neutral>Where can I find the true Year?");
+        ~chatnpc("<p,neutral>The...true...Year...");
+        ~chatnpc("<p,neutral>I...sense it...");
+        ~chatnpc("<p,neutral>...deep...");
+        ~chatnpc("<p,neutral>...beneath...");
+        ~chatnpc("<p,neutral>...the earth.");
+        ~chatnpc("<p,neutral>Find it...human...");
+        ~chatnpc("<p,neutral>...so...I may...");
+        ~chatnpc("<p,neutral>...be warm.");
+        ~holly_give_key(easter11_key_stone, "The stone spirit gives you a key.");
+    } else if ($topic = 2) {
+        ~chatplayer("<p,neutral>Wow! A talking stone!");
+        ~chatnpc("<p,neutral>Hah...hah...hah...");
+        ~chatnpc("<p,neutral>How...marvellous...");
+        ~chatnpc("<p,neutral>...a...talking...");
+        ~chatnpc("<p,neutral>...piece...");
+        ~chatnpc("<p,neutral>...of meat!");
+    } else {
+        ~chatplayer("<p,neutral>How are you doing, stone spirit?");
+        ~chatnpc("<p,neutral>I...wish...");
+        ~chatnpc("<p,neutral>...to grow moss...");
+        ~chatnpc("<p,neutral>...feel...");
+        ~chatnpc("<p,neutral>...the heat...");
+        ~chatnpc("<p,neutral>...of the sun...");
+        ~chatnpc("<p,neutral>...but I cannot.");
+        ~chatnpc("<p,neutral>...Something...");
+        ~chatnpc("<p,neutral>...holds back...");
+        ~chatnpc("<p,neutral>...the spring.");
+    }
+    $topic = ~holly_spirit_menu($topic, "Wow! A talking stone!", "How are you doing, stone spirit?");
+}
+~chatplayer("<p,neutral>Goodbye.");
+
+[opnpc1,easter11_spirit_river]
+~chatnpc("<p,neutral>Oh! A human! A human, talking to me! I like humans talking! I like talking to humans!");
+def_int $topic = ~holly_spirit_menu(0, "Wow! A talking stream!", "How are you doing, water spirit?");
+while ($topic ! 4) {
+    if ($topic = 1) {
+        ~chatplayer("<p,neutral>Where can I find the true Year?");
+        ~chatnpc("<p,neutral>The true Year. It's in the water. It's under the water. It's downstream. It's in a place where the water flows into the rocks.");
+        if (inv_total(inv, easter11_key_water) > 0) {
+            ~chatnpc("<p,neutral>I gave you my key. You have my key.");
+        } else {
+            ~chatnpc("<p,neutral>You'll need a key. I'll give you a key. Take this key.");
+            ~holly_give_key(easter11_key_water, "The water spirit gives you a key.");
+        }
+    } else if ($topic = 2) {
+        ~chatplayer("<p,neutral>Wow! A talking stream!");
+        ~chatnpc("<p,neutral>Look at you! You're not so different! You're water. Water in a bag of tubes!");
+    } else {
+        ~chatplayer("<p,neutral>How are you doing, water spirit?");
+        ~chatnpc("<p,neutral>Not well. Not feeling well. Not feeling warm. Feeling cold. Still ice in me. No meltwater yet. Spring has not come.");
+    }
+    $topic = ~holly_spirit_menu($topic, "Wow! A talking stream!", "How are you doing, water spirit?");
+}
+~chatplayer("<p,neutral>Goodbye.");
+
+[opnpc1,easter11_spirit_cloud]
+if (gender() = 0) {
+    ~chatnpc("<p,neutral>A human! Shall I lower myself to talk to him?");
+    ~chatnpc("<p,neutral>Yes! Yes, I believe I shall talk to him!");
+} else {
+    ~chatnpc("<p,neutral>A human! Shall I lower myself to talk to her?");
+    ~chatnpc("<p,neutral>Yes! Yes, I believe I shall talk to her!");
+}
+~chatnpc("<p,neutral>Rejoice, human, for I have decided to talk to you!");
+~chatnpc("<p,neutral>What do you wish to talk about with me?");
+def_int $topic = ~holly_spirit_menu(0, "Wow! A talking cloud!", "How are you doing, cloud spirit?");
+while ($topic ! 4) {
+    if ($topic = 1) {
+        ~chatplayer("<p,neutral>Where can I find the true Year?");
+        ~chatnpc("<p,neutral>Ahaha! You are wise to come to me with your question! I see all things!");
+        ~chatnpc("<p,neutral>Shall I help the human? Yes! I believe I shall help the human!");
+        ~chatnpc("<p,neutral>Human! In my overflowing generosity, I shall grant you the fruits of my omniscience and tell you where is this thing that you seek!");
+        ~chatnpc("<p,neutral>It is high in the air! High above the land of Holly and Hawthorn in which I reside! Oh yes.");
+        ~chatnpc("<p,neutral>Furthermore, in my infinite benevolence, I shall grant you a boon to help you on your quest!");
+        ~chatnpc("<p,neutral>No, there is no need to supplicate yourself in gratitude. It is a gift freely given out of the overflowing goodness of my heart. My generosity expands to fill whatever bounds it!");
+        ~holly_give_key(easter11_key_cloud, "The cloud spirit gives you a key.");
+    } else if ($topic = 2) {
+        ~chatplayer("<p,neutral>Wow! A talking cloud!");
+        ~chatnpc("<p,neutral>Ahaha! You are rightly amazed by my marvellous magnificence!");
+        ~chatnpc("<p,neutral>Yes, truly am I a wonder of creation! A sprite of living air!");
+        ~chatnpc("<p,neutral>Nothing gross or solid is there in my being, but only the purest vapour - and yet, without mouth or vocal cords, I speak!");
+    } else {
+        ~chatplayer("<p,neutral>How are you doing, cloud spirit?");
+        ~chatnpc("<p,neutral>Oh! I am not well! Oh no! My innermost vortex roils with a tempest of despair! Oh!");
+        ~chatnpc("<p,neutral>I have had my fill of winter! For months I have blown sharp breezes, made snowflakes dance before the pale sun, and formed white mist from mortals' words!");
+        ~chatnpc("<p,neutral>I desire spring - I require spring - but spring does not come!");
+    }
+    $topic = ~holly_spirit_menu($topic, "Wow! A talking cloud!", "How are you doing, cloud spirit?");
+}
+~chatplayer("<p,neutral>Goodbye.");
