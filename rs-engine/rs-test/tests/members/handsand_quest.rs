@@ -727,9 +727,11 @@ fn zavistic_reissues_a_lost_orb() {
         let t = talk(engine, &mut client, ZAVISTIC, &[]);
         says(&t, &["I'd give you another magical scrying orb if you had some space in your inventory."]);
         assert_eq!(held(engine, &client, "handsand_orb_storage"), 0);
-        // Make room: one slot empty.
-        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-        engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap().set(0, TypeId::from_int(-1), 0);
+        // Make room: a player with one slot free.
+        let mut client = login(engine, "hs_orb_c", 60, ZAVISTIC);
+        for slot in 1..28 {
+            give(engine, &client, slot, "bread", 1);
+        }
         let t = talk(engine, &mut client, ZAVISTIC, &[]);
         says(&t, &["No matter, here, have another and please hurry, whoever killed Clarence must pay!"]);
         assert_eq!(held(engine, &client, "handsand_orb_storage"), 1);
@@ -838,12 +840,15 @@ fn the_rose_lens_on_the_counter_from_the_doorway_gives_the_serum() {
         // Not in the doorway: nothing.
         client.op_loc_t(COUNTER.0, COUNTER.1, counter, BACKPACK, 0, lens);
         converse(engine, &mut client, &[], 400);
+        assert!(engine.harness_player(client.pid).is_some(), "gone after the first use");
         assert_eq!(held(engine, &client, "handsand_truthserum"), 0);
         assert_eq!(held(engine, &client, "handsand_rose_lens"), 1);
         engine.harness_telejump(client.pid, DOORWAY.0, 0, DOORWAY.1);
         settle(engine, &mut client, 3);
+        assert!(engine.harness_player(client.pid).is_some(), "gone after the telejump");
         client.op_loc_t(COUNTER.0, COUNTER.1, counter, BACKPACK, 0, lens);
         converse(engine, &mut client, &[], 400);
+        assert!(engine.harness_player(client.pid).is_some(), "gone after the doorway use");
         assert_eq!(held(engine, &client, "handsand_truthserum"), 1);
         assert_eq!(held(engine, &client, "handsand_rose_lens"), 0);
         assert_eq!(bits(engine, &client, 13, 7), 2);
