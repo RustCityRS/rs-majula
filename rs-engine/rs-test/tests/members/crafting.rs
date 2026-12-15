@@ -829,6 +829,7 @@ fn spin_on_a_wheel_offers_all_six_strings() {
         );
         // Each entry spins what it names, here from a backpack of that one fibre.
         for (entry, raw, product) in [
+            ("skillmulti2010:b", "flax", "bow_string"),
             ("skillmulti2010:c", "xbows_sinew", "xbows_crossbow_string"),
             ("skillmulti2010:d", "willow_roots", "xbows_crossbow_string"),
             ("skillmulti2010:e", "magic_roots", "magic_string"),
@@ -851,6 +852,8 @@ fn spin_on_a_wheel_offers_all_six_strings() {
                 .unwrap();
             assert_eq!(backpack.total(product), 1, "{entry}: {said:?}");
             assert_eq!(backpack.total(raw), 0, "{entry}");
+            // Flax says nothing either (Vqz6CMU9UPQ, 2010-12-24, the chat box from @105).
+            assert!(said.is_empty(), "{entry}: {said:?}");
         }
     });
 }
