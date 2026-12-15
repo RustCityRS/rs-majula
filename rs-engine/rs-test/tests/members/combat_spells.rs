@@ -61,6 +61,7 @@ struct Calls {
     spotanim_pl: Vec<String>,
     spotanim_npc: Vec<String>,
     npc_hit_by: Vec<String>,
+    npc_anim: Vec<String>,
     packets: Vec<(u16, Vec<u8>)>,
     /// Script errors during the cast. The harness has no database, so
     /// `engine.script_errors` keeps none: count them with the engine's
@@ -135,6 +136,7 @@ fn cast_at_cow(engine: &mut Engine, name: &str, spell: &Spell) -> Calls {
         calls.spotanim_pl.extend(calls_for("spotanim_pl"));
         calls.spotanim_npc.extend(calls_for("spotanim_npc"));
         calls.npc_hit_by.extend(calls_for("npc_hit_by"));
+        calls.npc_anim.extend(calls_for("npc_anim"));
         forget_calls();
     }
     set_recording(false);
@@ -206,6 +208,28 @@ fn check(spells: Vec<(&'static str, Spell)>) {
             assert!(
                 !calls.npc_hit_by.is_empty(),
                 "{s}: the cow takes the hit: {calls:?}"
+            );
+            // 2011's npcs flinch on a landed spell: the cow plays its block
+            // animation as the impact graphic lands (same delay). The
+            // recorder sees every npc, and the player's melee follow-up plays
+            // the block at delay 20: match the impact's own delay.
+            let block = engine
+                .cache
+                .seqs
+                .get_by_debugname("cow_update_defend")
+                .expect("cow_update_defend")
+                .id;
+            let delay = calls
+                .spotanim_npc
+                .iter()
+                .find(|c| c.starts_with(&format!("{},124,", spell.impact)))
+                .and_then(|c| c.rsplit(',').next())
+                .expect("impact delay")
+                .to_string();
+            assert!(
+                calls.npc_anim.contains(&format!("{block},{delay}")),
+                "{s}: the cow plays its block animation {block} at the impact's delay {delay}: {:?}",
+                calls.npc_anim
             );
         }
         }
