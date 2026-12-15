@@ -13,6 +13,7 @@ use rs_test::talk::{Conversation, converse, talk_to};
 use rs_test::world;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_ver::TypeId;
+use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -112,7 +113,11 @@ fn npc_near(engine: &Engine, name: &str, x: u16, z: u16) -> (u16, u16, u16) {
     ]
     .into_iter()
     .map(|(dx, dz)| (nx.wrapping_add_signed(dx), nz.wrapping_add_signed(dz)))
-    .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
+    .find(|&(x, z)| {
+        // A wall can stand between two neighbouring tiles, so the tile must open onto the npc.
+        !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000)
+            && rsmod::can_travel(0, x, z, (nx as i32 - x as i32).signum() as i8, (nz as i32 - z as i32).signum() as i8, 1, 0, CollisionType::Normal)
+    })
     .unwrap_or_else(|| panic!("a walkable tile beside {name}"));
     (nid, sx, sz)
 }
