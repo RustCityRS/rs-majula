@@ -172,7 +172,7 @@ if (%mah1_ice_solid_nnw = 1) {
     %mah1_ice_solid_nnw = 0;
 }
 
-[proc,muspah_ice_left](int)
+[proc,muspah_ice_left]()(int)
 return(calc(%mah1_ice_solid_nne + %mah1_ice_solid_ne + %mah1_ice_solid_ene + %mah1_ice_solid_ese + %mah1_ice_solid_se + %mah1_ice_solid_sse + %mah1_ice_solid_ssw + %mah1_ice_solid_sw + %mah1_ice_solid_wsw + %mah1_ice_solid_wnw + %mah1_ice_solid_nw + %mah1_ice_solid_nnw));
 
 // 2011's: C: loc 42803, "Driftwood" (Take); obj mah1_driftwood.
