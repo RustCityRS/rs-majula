@@ -1,0 +1,422 @@
+// Hunt for Red Raktuber, part 2: the boat, the penguin suit, the iceberg and the interrogation.
+// Dialogue wording is the later wiki's (Hunt for Red Raktuber, rev 37051625), not a 2011 source.
+// Stages 30/35/40, the boat/avalanche/crate fallback messages, taking the suit off and the
+// Tuxedo-time and Travel options are unsourced picks (see the PR body).
+
+[proc,rak_larry_ice](string $string)
+~chatnpc_specific("Larry", peng_larry_ice, $string);
+
+[proc,rak_interrogator](string $string)
+~chatnpc_specific("KGP Interrogator", peng_rak_penguin_interrogator, $string);
+
+// The prisoner wears the hat chosen when the suit went on (1 to 4).
+[proc,rak_captive](string $string)
+def_npc $npc = peng_rak_penguin_pufferfish;
+if (%peng_rak_hat = 2) {
+    $npc = peng_rak_penguin_octopus;
+} else if (%peng_rak_hat = 3) {
+    $npc = peng_rak_penguin_monkfish;
+} else if (%peng_rak_hat = 4) {
+    $npc = peng_rak_penguin_stingray;
+}
+~chatnpc_specific("Captured penguin", $npc, $string);
+
+[proc,rak_emote_name](int $emote)(string)
+if ($emote = 1) {
+    return("shiver");
+} else if ($emote = 2) {
+    return("spin");
+} else if ($emote = 3) {
+    return("clap");
+} else if ($emote = 4) {
+    return("bow");
+} else if ($emote = 5) {
+    return("cheer");
+} else if ($emote = 6) {
+    return("wave");
+} else if ($emote = 7) {
+    return("preen");
+}
+return("flap");
+
+[proc,rak_suit_on]
+%peng_transmog = 1;
+p_transmogrify(peng_suit_npc);
+mes("You shrink and Larry puts you in the penguin suit.");
+if (%peng_rak_hat = 0) {
+    %peng_rak_hat = add(random(4), 1);
+}
+if (%peng_rak_quest < ^red_raktuber_interrogated) {
+    %peng_rak_interro_table = 1;
+}
+if (%peng_rak_quest < ^red_raktuber_suited) {
+    ~red_raktuber_set_progress(^red_raktuber_suited);
+}
+
+[proc,rak_suit_off]
+%peng_transmog = 0;
+p_transmogrify(null);
+mes("The spell wears off as you climb out of the suit, growing back to normal size.");
+
+// Boats.
+[oploc1,peng_boat_rell]
+if (%peng_rak_quest >= ^red_raktuber_released) {
+    p_telejump(^red_raktuber_ice_coord);
+} else {
+    mes("Nothing interesting happens.");
+}
+
+[oploc1,peng_boat_ice] p_telejump(^red_raktuber_rell_coord);
+[oploc1,peng_row_boat_clickzone] p_telejump(^red_raktuber_rell_coord);
+
+// The avalanche is the way into the lair, in the suit only.
+[oploc1,peng_aval_l]
+if (%peng_rak_quest >= ^red_raktuber_released & %peng_transmog = 1) {
+    p_telejump(^red_raktuber_inside_coord);
+    mes("You enter the secret lair.");
+} else {
+    mes("You find nothing of interest.");
+}
+
+// Larry at the iceberg.
+[opnpc1,peng_rak_multi_larry_ice] @red_raktuber_larry_ice;
+[opnpc3,peng_rak_multi_larry_ice]
+if (%peng_transmog = 1) {
+    ~rak_suit_off;
+} else if (%peng_rak_quest >= ^red_raktuber_released & inv_total(inv, peng_suit_wound) > 0) {
+    ~rak_suit_on;
+} else {
+    ~rak_larry_ice("<p,angry>You don't need to be a penguin right now!");
+}
+[opnpc4,peng_rak_multi_larry_ice]
+if (%peng_transmog = 1) {
+    ~rak_suit_off;
+}
+p_telejump(^red_raktuber_rell_coord);
+
+[label,red_raktuber_larry_ice]
+if (%peng_rak_quest = ^red_raktuber_released) {
+    ~rak_larry_ice("<p,happy>Let's begin our espionage. I hope you brought your penguin suit with you?");
+    if (inv_total(inv, peng_suit_wound) > 0) {
+        ~chatplayer("<p,happy>Of course I did.");
+        ~rak_larry_ice("<p,happy>Good! Then we can begin. Your mission is a vital one. Now that we know we're dealing with some sort of submersible vessel, we need as much information about it as you can find.");
+        ~rak_larry_ice("<p,neutral>But, most importantly, we need to know how to stop it.");
+        ~chatplayer("<p,confused>Shouldn't we find out what they're planning to do with it, before we learn how to stop it?");
+        ~rak_larry_ice("<p,angry>What good could come of the penguins having a submarine? No, our first priority is to disable it, then perhaps destroy it.");
+        ~rak_larry_ice("<p,neutral>To summarise, in case you weren't paying attention while spouting your penguin sympathies: We need to know where the submarine is, how to board it, and how to sabotage it.");
+        ~chatplayer("<p,confused>How do you expect me to find all that out? They're not just going to tell me!");
+        ~rak_larry_ice("<p,angry>Improvise! Explore and ask questions. I'm sure you'll find it out somehow. Now, are you ready to be a penguin?");
+        @red_raktuber_ready;
+    }
+    ~chatplayer("<p,sad>Umm, I didn't bring it with me.");
+    ~rak_larry_ice("<p,angry>Well, you'd better go retrieve it then, shouldn't you?");
+} else if (%peng_rak_quest < ^red_raktuber_interrogated) {
+    ~rak_larry_ice("<p,neutral>Ready to begin spying on the penguins?");
+    @red_raktuber_ready;
+} else if (%peng_rak_quest = ^red_raktuber_interrogated) {
+    ~chatplayer("<p,happy>I finished interrogating the penguin. I've found out how to call the submarine and how to signal to be let on board.");
+    ~rak_larry_ice("<p,neutral>I know it couldn't have been easy for you. But sometimes these things must be done for the greater good.");
+    ~rak_larry_ice("<p,neutral>Now you just need to find out how to sabotage the sub and where its last known location was. I don't suppose the captured penguin knew?");
+    ~chatplayer("<p,neutral>No, he'd been captured a while ago, I'm sure the sub has moved on since then.");
+    ~red_raktuber_set_progress(^red_raktuber_reported);
+    @red_raktuber_larry_gossip;
+} else {
+    ~rak_larry_ice("<p,neutral>Try speaking to penguins around the base. Find out what the gossip is, you may be able to piece together useful information from that.");
+}
+
+[label,red_raktuber_larry_gossip]
+~rak_larry_ice("<p,neutral>Try speaking to penguins around the base. Find out what the gossip is, you may be able to piece together useful information from that.");
+~chatplayer("<p,neutral>I'll see what I can do.");
+
+[label,red_raktuber_ready]
+def_int $choice = ~p_choice2("Alright, I guess so.", 1, "No.", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>No.");
+} else {
+    ~chatplayer("<p,happy>Alright, I guess so.");
+    ~chatplayer("<p,happy>Penguin time!");
+    if (inv_total(inv, peng_suit_wound) = 0) {
+        ~rak_larry_ice("<p,angry>You need to have the suit with you if we are going to use it.");
+    } else if (inv_getobj(worn, ^wearpos_rhand) ! null | inv_getobj(worn, ^wearpos_lhand) ! null) {
+        ~rak_larry_ice("<p,angry>You will need your hands free to operate the suit.");
+    } else if (inv_getobj(worn, ^wearpos_back) ! null) {
+        ~rak_larry_ice("<p,angry>You can't wear a cape inside the suit, it might get caught.");
+    } else {
+        ~rak_suit_on;
+    }
+}
+
+// The interrogator.
+[opnpc1,peng_rak_penguin_interrogator]
+if (%peng_rak_quest >= ^red_raktuber_interrogated) {
+    ~rak_interrogator("<p,angry>Move along, nothing to see here.");
+} else if (%peng_rak_temp2 = 0) {
+    ~rak_interrogator("<p,angry>Where have you been, trainee? We should have started this interrogation hours ago! I won't abide lateness in my students.");
+    ~chatplayer("<p,confused>Uh, what am I being trained in?");
+    ~rak_interrogator("<p,angry>Forgetful, too? It's outrageous I'm expected to train such penguins!");
+    ~rak_interrogator("<p,neutral>I am teaching you the art of interrogation. It's a delicate art, full of finesse and shouting. I hope you have not forgotten our previous lessons on the steps of interrogating. We shall find out soon enough, as this is your first practical exam. Are you ready?");
+    def_int $choice = ~p_choice2("Yes, I am.", 1, "No, I'm not ready yet.", 2);
+    if ($choice = 2) {
+        ~chatplayer("<p,neutral>No, I'm not ready yet.");
+        ~rak_interrogator("<p,neutral>Very well. I can't teach an unwilling student. Speak to me when you are ready.");
+    } else {
+        ~chatplayer("<p,happy>Yes, I am.");
+        ~rak_interrogator("<p,happy>Good show. Now, let's begin.");
+        @red_raktuber_interrogation;
+    }
+} else {
+    ~rak_interrogator("<p,angry>Where did you wander off to? We must begin this interrogation.");
+    ~chatplayer("<p,neutral>Err, sorry. I'm ready now.");
+    @red_raktuber_interrogation;
+}
+
+[label,red_raktuber_interrogation]
+~rak_interrogator("<p,neutral>Our subject today was once a loyal comrade. He was a shipmate on our new submarine. We lost contact a while ago, and he suddenly appeared on our doorstep with a message. The captain of the submarine told us, 'No more waiting. The time to strike is now. A higher power commands it.'");
+~rak_interrogator("<p,neutral>We can track where the submarine is, but every time we try to make contact it disappears. We believe there is some sort of code or signal to board the sub. You may question this penguin and attempt to find out the signal.");
+~rak_interrogator("<p,neutral>It will require trickery, so be careful how hard you press him and how you answer his statements. Try to shake his confidence.");
+~rak_interrogator("<p,neutral>You may proceed.");
+~chatplayer("<p,neutral>Comrade, I'd like to hear your side of the story.");
+~rak_captive("<p,neutral>My captain trusted me above all other shipmates, to deliver his message to the Pescaling.");
+~rak_captive("<p,neutral>Though my captain loves all penguins, he's found a greater leader than the Pescaling.");
+~rak_captive("<p,neutral>My captain will bring unity to all creatures of the sea by destroying the humans.");
+~rak_captive("<p,neutral>Nothing can be done to stop him, because they'll never be able to find him.");
+~rak_captive("<p,neutral>We took the submarine to benefit all penguinkind. Our sacrifice will be remembered.");
+@red_raktuber_press;
+
+[proc,rak_solved]()(int)
+return(add(add(add(add(%peng_rak_inter_1, %peng_rak_inter_2), %peng_rak_inter_3), %peng_rak_inter_4), %peng_rak_inter_5));
+
+[label,red_raktuber_press]
+def_int $pick = 0;
+if (~rak_solved = 4) {
+    // The last remaining subject is continued with.
+    if (%peng_rak_inter_1 = 0) {
+        $pick = 1;
+    } else if (%peng_rak_inter_2 = 0) {
+        $pick = 2;
+    } else if (%peng_rak_inter_3 = 0) {
+        $pick = 3;
+    } else if (%peng_rak_inter_4 = 0) {
+        $pick = 4;
+    } else {
+        $pick = 5;
+    }
+} else {
+    $pick = ~p_choice5_header("My captain trusted me to deliver the message.", 1, "My captain found a greater leader.", 2, "He will bring unity by destroying the humans.", 3, "Nothing can stop him.", 4, "Our sacrifice will be remembered.", 5, "Which statement would you like to press him on?");
+}
+switch_int ($pick) {
+    case 1 : @red_raktuber_s1;
+    case 2 : @red_raktuber_s2;
+    case 3 : @red_raktuber_s3;
+    case 4 : @red_raktuber_s4;
+    case default : @red_raktuber_s5;
+}
+
+[label,red_raktuber_s1]
+~rak_captive("<p,neutral>My captain trusted me above all other shipmates, to deliver his message to the Pescaling.");
+def_int $choice = ~p_choice2("That doesn't sound like trust.", 1, "Your captain must trust you a great deal.", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,angry>That doesn't sound like trust. That sounds like you're disposable. He sent you here and will abandon you.");
+    ~rak_captive("<p,angry>You do not know of what you speak. We are all his sons, and he will not abandon me.");
+    @red_raktuber_wrong;
+}
+~chatplayer("<p,neutral>Your captain must trust you a great deal. You're so trustworthy you're worth coming back for.");
+~rak_captive("<p,happy>Yes, yes he will come back. And then we will all celebrate his victory.");
+~chatplayer("<p,neutral>Or he will come back for you and will be caught, all because you didn't help us. You will be his downfall.");
+~rak_captive("<p,sad>No...no, that will not happen. I, I will not betray him.");
+%peng_rak_inter_1 = 1;
+@red_raktuber_right;
+
+[label,red_raktuber_s2]
+~rak_captive("<p,neutral>Though my captain loves all penguins, he's found a greater leader than the Pescaling.");
+def_int $choice = ~p_choice3("He's betraying everything the penguins have worked for.", 1, "Your captain is a traitor.", 2, "What leader could possibly be greater than the Pescaling?", 3);
+if ($choice = 1) {
+    ~chatplayer("<p,angry>He's betraying everything the penguins have worked for.");
+    ~rak_captive("<p,angry>It's not betrayal. What he does, he does for all of us.");
+    @red_raktuber_wrong;
+} else if ($choice = 2) {
+    ~chatplayer("<p,angry>Your captain is a traitor.");
+    ~rak_captive("<p,angry>Some call them traitors, others call them fighters of what is right. Perhaps your perspective is wrong.");
+    @red_raktuber_wrong;
+}
+~chatplayer("<p,confused>What leader could possibly be greater than the Pescaling?");
+~rak_captive("<p,neutral>Our leader controls all. Our leader is The Sea. It is eternal and far more powerful than the Pescaling.");
+def_int $sub = ~p_choice2("Sounds like you swallowed a little too much sea water.", 1, "The sea may control your Captain, but he controls your life.", 2);
+if ($sub = 1) {
+    ~chatplayer("<p,laugh>Sounds like you swallowed a little too much sea water.");
+    ~rak_captive("<p,angry>Do not mock me. I am one with the sea, and it will punish you for your humour.");
+    @red_raktuber_wrong;
+}
+~chatplayer("<p,neutral>The sea may control your Captain, but he controls your life. He sent you here to take his punishment for being a traitor. Even if he does come back for you, you will suffer greatly for his misdeeds.");
+~rak_captive("<p,sad>But, why? Am I not still a comrade? I brought good news! News of our imminent victory.");
+~chatplayer("<p,neutral>The KGP must make an example of you. All because your captain wasn't brave enough to come himself.");
+~rak_captive("<p,sad>...");
+%peng_rak_inter_2 = 1;
+@red_raktuber_right;
+
+[label,red_raktuber_s3]
+~rak_captive("<p,neutral>My captain will bring unity to all creatures of the sea by destroying the humans.");
+def_int $choice = ~p_choice3("But your life will be destroyed in the process.", 1, "Where will he strike?", 2, "Why not unite all penguins to The Sea, first?", 3);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>But your life will be destroyed in the process.");
+    ~rak_captive("<p,neutral>It is a small price to pay for the greater good.");
+    @red_raktuber_wrong;
+} else if ($choice = 2) {
+    ~chatplayer("<p,confused>Where will he strike?");
+    ~rak_captive("<p,angry>Why would I tell you that? Even if I did know, I would not tell you.");
+    @red_raktuber_wrong;
+}
+~chatplayer("<p,confused>Wouldn't it be better to spread the word of The Sea to all penguins, first?");
+~rak_captive("<p,neutral>His demonstration of our strength will spread the word more quickly.");
+def_int $sub = ~p_choice2("Strength is demonstrated through unity, according to penguin doctrine.", 1, "He's only demonstrating his impatience.", 2);
+if ($sub = 1) {
+    ~chatplayer("<p,neutral>Strength is demonstrated through unity, according to penguin doctrine.");
+    ~rak_captive("<p,angry>But...he is loyal to the doctrine. He will bring unity through strength!");
+    ~chatplayer("<p,angry>He's not unifying you. He's dividing you, and an iceberg divided will melt twice as fast.");
+    @red_raktuber_wrong;
+}
+~chatplayer("<p,neutral>He's only demonstrating his impatience. He'll bring all humans down upon penguins and they'll be destroyed.");
+~rak_captive("<p,angry>Humans are not clever enough to destroy us.");
+~chatplayer("<p,neutral>Oh, really? They do a pretty good job of destroying themselves, what will happen when they focus all their strength against you?");
+~rak_captive("<p,sad>I'm...I'm sure the Captain has considered this. He must have.");
+%peng_rak_inter_3 = 1;
+@red_raktuber_right;
+
+[label,red_raktuber_s4]
+~rak_captive("<p,neutral>Nothing can be done to stop him, because they'll never be able to find him.");
+def_int $choice = ~p_choice3("But, according to the KGP, the submarine can be tracked.", 1, "If he comes to rescue you, he'll be captured.", 2, "The submarine will have to surface at some point.", 3);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>But, according to the KGP, the submarine can be tracked. It's only a matter of time till he's found.");
+    ~rak_captive("<p,neutral>Tracked, perhaps. But captured, no. My Captain is too clever to be captured.");
+    @red_raktuber_wrong;
+} else if ($choice = 3) {
+    ~chatplayer("<p,neutral>Why can't he be found? The submarine will have to surface at some point.");
+    ~rak_captive("<p,neutral>The submarine will surface, but you don't know how to signal it correctly to board it.");
+    def_int $sub = ~p_choice2("So, there is a secret signal.", 1, "You know what the signal is, and will have to do it to be rescued.", 2);
+    if ($sub = 1) {
+        ~chatplayer("<p,happy>So, there is a secret signal. Thanks for confirming that. Why don't you go ahead and tell us what it is?");
+        ~rak_captive("<p,angry>No.");
+    } else {
+        ~chatplayer("<p,neutral>But you obviously know what the signal is. You'll have to do it once he comes to rescue you, so you can board. The KGP will be waiting eagerly to see what you do.");
+        ~rak_captive("<p,angry>Then I will sacrifice myself and not give away the signal. My Captain is more important than me.");
+    }
+    @red_raktuber_wrong;
+}
+~chatplayer("<p,neutral>But you said he'd come back for you. If he does that, the KGP will apprehend him.");
+~rak_captive("<p,neutral>I'm sure he can manage to come get me without being caught. He is clever.");
+~chatplayer("<p,neutral>Perhaps he's clever, but a submarine is rather conspicuous. Face it, he's not coming for you, it's too dangerous for him.");
+~rak_captive("<p,sad>...");
+%peng_rak_inter_4 = 1;
+@red_raktuber_right;
+
+[label,red_raktuber_s5]
+~rak_captive("<p,neutral>We took the submarine to benefit all penguinkind. Our sacrifice will be remembered.");
+def_int $choice = ~p_choice2("'Our sacrifice'? Only you appear to be making the sacrifice.", 1, "The KGP will never allow anyone to know what you have done.", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>The KGP will never allow anyone to know what you have done.");
+    ~rak_captive("<p,neutral>Then the unity of the penguins was already broken. We cannot have secrets between each other if we are equal.");
+    @red_raktuber_wrong;
+}
+~chatplayer("<p,neutral>'Our sacrifice'? Only you appear to be making the sacrifice. Your captain and shipmates are safely hidden on the submarine, while you will be imprisoned here.");
+~rak_captive("<p,neutral>It was an honour to be chosen. He did not make the choice lightly, he told me.");
+~chatplayer("<p,neutral>Yes, I'm sure he spent a great deal of time pondering which minion to get rid of. What were you, a cook's assistant? Messenger?");
+~rak_captive("<p,neutral>Cabin cleaner.");
+~chatplayer("<p,neutral>So it's no great loss to the sub that you're gone.");
+~rak_captive("<p,sad>...");
+%peng_rak_inter_5 = 1;
+@red_raktuber_right;
+
+[label,red_raktuber_wrong]
+%peng_rak_inter_fail = add(%peng_rak_inter_fail, 1);
+if (%peng_rak_inter_fail >= 6) {
+    ~rak_captive("<p,angry>I will never tell you anything! NEVER!");
+    ~rak_interrogator("<p,angry>That's enough, trainee. You've worked him into a state. Take a break while I calm him down and we'll try again.");
+    %peng_rak_temp2 = 0;
+} else {
+    if (%peng_rak_inter_fail <= 3) {
+        ~rak_interrogator("<p,neutral>Hmm, that didn't seem to have much effect on him. Try a different tact.");
+    } else {
+        ~rak_interrogator("<p,angry>Be careful, trainee. I think you may be pushing him too far. You don't want to work him into a state.");
+    }
+    @red_raktuber_press;
+}
+
+[label,red_raktuber_right]
+def_int $solved = ~rak_solved;
+if ($solved = 1) {
+    ~rak_interrogator("<p,neutral>Hmm, you're getting somewhere. But you need to shake his confidence more!");
+} else if ($solved = 2) {
+    ~rak_interrogator("<p,happy>Good, good. You're making progress. Keep pressing him.");
+} else if ($solved = 3) {
+    ~rak_interrogator("<p,happy>Keep going, he's very close to breaking. A few more tough questions and I think you'll have him, comrade.");
+} else if ($solved = 4) {
+    ~rak_interrogator("<p,happy>He's nearly broken! One more push and I think we'll get the information we need.");
+} else {
+    @red_raktuber_finale;
+}
+@red_raktuber_press;
+
+[label,red_raktuber_finale]
+~rak_captive("<p,sad>Enough! I can't take it anymore. I do not wish to betray my Captain, but perhaps he has chosen the wrong course. You must save him, no harm must come to him!");
+~chatplayer("<p,neutral>I'll do my best. But I must know how to board the submarine if I am to help him at all.");
+if (%peng_emote_1 = 0) {
+    %peng_emote_1 = add(random(8), 1);
+    %peng_emote_2 = add(random(8), 1);
+    %peng_emote_3 = add(random(8), 1);
+}
+@red_raktuber_dance;
+
+[label,red_raktuber_dance]
+~rak_captive("<p,neutral>You must call him with the horn of the sea. Then you must dance the dance of the sea.");
+def_string $first = ~rak_emote_name(%peng_emote_1);
+def_string $second = ~rak_emote_name(%peng_emote_2);
+def_string $third = ~rak_emote_name(%peng_emote_3);
+~rak_captive("<p,neutral>Dance with a <$first>");
+~rak_captive("<p,neutral>Then groove with a <$second>");
+~rak_captive("<p,neutral>Finish with a <$third>");
+if (%peng_rak_quest < ^red_raktuber_interrogated) {
+    ~chatplayer("<p,neutral>Thank you, comrade, you did the right thing.");
+    ~chatplayer("<p,happy>Now I know how to call the submarine; I better note it down.");
+    ~red_raktuber_set_progress(^red_raktuber_interrogated);
+    ~rak_interrogator("<p,happy>Well done, comrade. I'll take over from here. You passed your test with flying colours.");
+    ~rak_interrogator("<p,neutral>Fascinating, what he said about the horn of the sea and the dance. I wonder if any of it has to do with the strange shell he was carrying.");
+    ~rak_interrogator("<p,neutral>Ah, which reminds me, comrade. Don't disturb the prisoner's belongings on the crate there. They are evidence in the case against him and are now property of the Pescaling.");
+}
+
+// The prisoner in the chair, one child per hat.
+[oploc1,peng_rak_interrogation_chair_pufferfish] @red_raktuber_chair;
+[oploc1,peng_rak_interrogation_chair_octopus] @red_raktuber_chair;
+[oploc1,peng_rak_interrogation_chair_monkfish] @red_raktuber_chair;
+[oploc1,peng_rak_interrogation_chair_stingray] @red_raktuber_chair;
+
+[label,red_raktuber_chair]
+if (%peng_rak_quest >= ^red_raktuber_interrogated) {
+    ~chatplayer("<p,confused>What's the dance I need to do to enter the submarine, shipmate?");
+    @red_raktuber_dance;
+} else {
+    mes("The prisoner is being questioned.");
+}
+
+// The crate with the prisoner's belongings.
+[oploc1,peng_rak_crate] @red_raktuber_crate;
+[oploc1,peng_rak_crate_fish] @red_raktuber_crate;
+
+[label,red_raktuber_crate]
+if (%peng_rak_interro_table = 0 | %peng_rak_quest < ^red_raktuber_suited) {
+    mes("You search the crate but find nothing of interest.");
+} else if (%peng_rak_quest < ^red_raktuber_interrogated) {
+    ~rak_interrogator("<p,angry>Stay away from there. That's evidence!");
+} else {
+    ~chatplayer("<p,neutral>The KGP seems busy with the prisoner. I think I can risk it.");
+    if (inv_freespace(inv) < 5) {
+        ~chatplayer("<p,sad>You don't have enough inventory space.");
+    } else {
+        inv_add(inv, peng_rak_conch, 1);
+        inv_add(inv, peng_rak_hat_pufferfish, 1);
+        inv_add(inv, peng_rak_hat_octopus, 1);
+        inv_add(inv, peng_rak_hat_monkfish, 1);
+        inv_add(inv, peng_rak_hat_stingray, 1);
+        %peng_rak_interro_table = 0;
+        mes("You steal a conch shell and various sealife from the table.");
+    }
+}

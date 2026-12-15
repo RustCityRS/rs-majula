@@ -35,7 +35,7 @@ if (%peng_rak_quest < ^red_raktuber_started) {
 } else if (%peng_rak_quest = ^red_raktuber_started) {
     ~rak_larry("<p,angry>What are you doing here? Go to Witchaven and prove I'm not crazy!");
     ~chatplayer("<p,neutral>Alright, already. I'm going, I'm going.");
-} else {
+} else if (%peng_rak_quest < ^red_raktuber_released) {
     @red_raktuber_larry_release;
 }
 
@@ -95,6 +95,20 @@ p_delay(2);
 ~chatplayer("<p,neutral>Larry, I don't think right now is the time to gloat. How about you get out of that jacket, and then we'll talk penguins. Okay?");
 ~rak_keeper("<p,angry>Yes, take him away! Feed him to the penguins, for all I care.");
 ~red_raktuber_set_progress(^red_raktuber_released);
+~rak_larry("<p,happy>Okay, <displayname>, just let me slip into something more comfortable and we'll be on our way.");
+p_delay(2);
+~rak_larry("<p,happy>Aaah, that's better. Now I can scratch my own nose.");
+~rak_larry("<p,neutral>We must go to the Iceberg and discover what the penguins are up to. We need to gather information about this giant underwater penguin.");
+~chatplayer("<p,neutral>Okay, I'll meet you at the boat.");
+~rak_larry("<p,neutral>I have an errand I need to run first. You've travelled there enough to do it on your own now.");
+~rak_larry("<p,neutral>Just take the boat from Rellekka. Remember, it's near the rock crabs.");
+~rak_larry("<p,happy>Oh, I nearly forgot!");
+~rak_larry("<p,neutral>Remember to bring your penguin suit with you. What good will you be as a spy if you're not dressed for it?");
+if (inv_total(inv, peng_suit_wound) > 0) {
+    ~chatplayer("<p,happy>No problem, I have it with me.");
+} else {
+    ~chatplayer("<p,confused>Hmm, I better dig it out. Hope I can remember where I stored it!");
+}
 
 [opnpc3,peng_rak_multi_larry_zoo] ~rak_larry("<p,angry>You don't need to be a penguin right now!");
 
