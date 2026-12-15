@@ -1,4 +1,5 @@
-//! Olaf's Quest at 2011: the start, the windswept tree and Olaf's carvings.
+//! Olaf's Quest at 2011: the start, the windswept tree, Olaf's carvings, the delivery to Ingrid and
+//! Volf, the fire and Sven's last map.
 //!
 //! Lines and messages are the 2011 wiki's (Olaf's Quest, dialogue transcript). Stage numbers
 //! 10 (started) and 20 (carvings given) are content's own; the finished stage 80 is the cache's
@@ -12,9 +13,19 @@ use std::sync::Mutex;
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
+use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_ver::TypeId;
+
+/// Ingrid, n41_57 local (46, 14).
+const INGRID: (u16, u16) = (2670, 3662);
+/// Volf, n41_57 local (35, 50).
+const VOLF: (u16, u16) = (2659, 3698);
+/// The fire pit, l42_58 local (36, 16).
+const FIRE: (u16, u16) = (2724, 3728);
+const TREASURE_MAP_IF: u16 = 254;
 
 static TURN: Mutex<()> = Mutex::new(());
 
@@ -121,7 +132,16 @@ fn go(engine: &mut Engine, client: &HarnessClient, at: (u16, u16)) {
 }
 
 fn talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
-    let nid = npc_nid(engine, "olaf");
+    talk_npc(engine, client, "olaf", choices)
+}
+
+fn talk_npc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let nid = npc_nid(engine, npc);
     talk_to(client, nid);
     let talk = converse(engine, client, choices, 400);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
@@ -253,5 +273,229 @@ fn olaf_start_to_carvings() {
         assert_eq!(held(engine, &client, "olaf_woodcarvingb"), 1);
         assert_eq!(stage(engine, &client), 20);
         no_script_errors(engine, "olaf_start_to_carvings");
+    });
+}
+
+/// Sets a varp to `value`.
+fn set_varp(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let v = id(engine, "varp", name);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(value));
+}
+
+/// The bits `lo..=hi` of olaf_extra_var.
+fn extra_bits(engine: &Engine, client: &HarnessClient, lo: u32, hi: u32) -> i32 {
+    (varp(engine, client, "olaf_extra_var") >> lo) & ((1 << (hi - lo + 1)) - 1)
+}
+
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
+    let o = id(engine, "obj", name);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let backpack = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap();
+    (0..28u16)
+        .find(|&s| backpack.get(s).is_some_and(|i| i.obj == o))
+        .unwrap_or_else(|| panic!("{name} in the backpack"))
+}
+
+fn fill_backpack(engine: &mut Engine, client: &HarnessClient) {
+    for s in 0..28 {
+        give(engine, client, s, "logs", 1);
+    }
+}
+
+fn clear_backpack(engine: &mut Engine, client: &HarnessClient) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let inv = engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap();
+    inv.clear();
+}
+
+#[test]
+fn olaf_delivery_fire_map() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "olaf_b");
+        set_varp(engine, &client, "olaf_var", 20);
+        give(engine, &client, 0, "olaf_woodcarvinga", 1);
+        give(engine, &client, 1, "olaf_woodcarvingb", 1);
+        assert_eq!(extra_bits(engine, &client, 2, 3), 0);
+        assert_eq!(extra_bits(engine, &client, 4, 5), 0);
+
+        // Ingrid.
+        go(engine, &client, (INGRID.0 + 1, INGRID.1));
+        settle(engine, &mut client, 2);
+        let t = talk_npc(engine, &mut client, "olaf_ingrid", &[]);
+        says(
+            &t,
+            &[
+                "Excuse me, but are you Ingrid? The same Ingrid that is married to Olaf Hradson?",
+                "How wonderful! I assumed from the way the big oaf always referred to the rigging as 'big strings' that he couldn't navigate his way out of a soggy paper bag. So, can I see the gift he sent?",
+                "It's tribal! Very tribal! I watched the natives carve it myself.",
+                "Well, since you have come such a long way, you can have this. I baked it this morning, so it's still nice and fresh.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "olaf_woodcarvinga"), 0);
+        assert_eq!(held(engine, &client, "bread"), 1);
+        assert_eq!(extra_bits(engine, &client, 2, 3), 1);
+
+        // Volf, first without the carving.
+        give(engine, &client, 1, "bread", 1);
+        go(engine, &client, (VOLF.0 + 1, VOLF.1));
+        settle(engine, &mut client, 2);
+        let t = talk_npc(engine, &mut client, "olaf_volf", &[]);
+        says(&t, &["Well, I'm sure it's around here somewhere. I'll get back to you later when I find where I left it."]);
+        assert_eq!(extra_bits(engine, &client, 4, 5), 0);
+        assert_eq!(held(engine, &client, "shark"), 0);
+        give(engine, &client, 1, "olaf_woodcarvingb", 1);
+        let t = talk_npc(engine, &mut client, "olaf_volf", &[]);
+        says(
+            &t,
+            &[
+                "Volf? Son of Olaf Hradson?",
+                "Wait! Here, take this. I was going to have it for my lunch, but I suppose you can have it in payment.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "olaf_woodcarvingb"), 0);
+        assert_eq!(held(engine, &client, "shark"), 1);
+        assert_eq!(extra_bits(engine, &client, 4, 5), 1);
+
+        // Olaf with a full backpack: no planks.
+        go(engine, &client, (OLAF.0 + 1, OLAF.1));
+        settle(engine, &mut client, 2);
+        let kept = held(engine, &client, "shark");
+        fill_backpack(engine, &client);
+        let t = talk(engine, &mut client, &[]);
+        says(
+            &t,
+            &[
+                "So...cold...need...fire.",
+                "Just get the...fire burning again. I have...some driftwood...you can use...when you can carry it.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "olaf_woodplank"), 0);
+        assert_eq!(stage(engine, &client), 20);
+        clear_backpack(engine, &client);
+        give(engine, &client, 0, "shark", kept as u32);
+        give(engine, &client, 1, "bread", 1);
+        give(engine, &client, 2, "tinderbox", 1);
+
+        // With space: the planks.
+        let t = talk(engine, &mut client, &[]);
+        says(
+            &t,
+            &[
+                "Just get the...fire burning. Use...these.",
+                "Well, at least give me the map like you promised!",
+                "Too...cold...to...hear...whining.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "olaf_woodplank"), 1);
+        assert_eq!(stage(engine, &client), 30);
+
+        // Dropped planks: Olaf gives more.
+        let slot = slot_of(engine, &client, "olaf_woodplank");
+        give(engine, &client, slot, "logs", 1);
+        let t = talk(engine, &mut client, &[]);
+        says(
+            &t,
+            &["Well, here, have another load. And get it right this time."],
+        );
+        assert_eq!(held(engine, &client, "olaf_woodplank"), 1);
+        let t = talk(engine, &mut client, &[]);
+        says(
+            &t,
+            &["So...very...cold. Almost cold enough to tear up an old map with my fevered shivering."],
+        );
+
+        // The planks on the embers.
+        assert_eq!(extra_bits(engine, &client, 0, 1), 1, "the fire is out");
+        let fire = id(engine, "loc", "olaf_multi_fire");
+        let plank = id(engine, "obj", "olaf_woodplank");
+        let slot = slot_of(engine, &client, "olaf_woodplank");
+        client.op_loc_t(FIRE.0, FIRE.1, fire, BACKPACK, slot, plank);
+        let mut msgs = Vec::new();
+        for _ in 0..12 {
+            engine.cycle();
+            msgs.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
+        }
+        assert!(
+            msgs.iter().any(|m| m == "You managed to get the fire going!"),
+            "{msgs:?}"
+        );
+        assert_eq!(held(engine, &client, "olaf_woodplank"), 0);
+        assert_eq!(extra_bits(engine, &client, 0, 1), 0, "the fire burns");
+        assert_eq!(stage(engine, &client), 40);
+
+        // Olaf after the fire: food first (the shark in the backpack), then the map.
+        let t = talk(
+            engine,
+            &mut client,
+            &["Alright, here, have some food. Now give me the map."],
+        );
+        says(
+            &t,
+            &[
+                "Ahhhhhhhh... Much better.",
+                "Well, okay...but could I have a little of that food first? I've had nothing but seaweed and biscuits for the past week.",
+                "Oh... That was a banquet compared to the stuff I've been living off.",
+                "I think that the map may well be cursed.",
+                "It was the last one my grandfather, Sven the Helmsman, ever made.",
+                "That or bring me some food before I starve. Whichever.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "olaf_treasuremap"), 1);
+        assert_eq!(
+            held(engine, &client, "shark") + held(engine, &client, "bread"),
+            1,
+            "Olaf ate one piece of food"
+        );
+        assert_eq!(stage(engine, &client), 50);
+
+        // With the map in hand.
+        let t = talk(engine, &mut client, &[]);
+        says(&t, &["Hey! I'm trying to carve and you're standing in my light! Move it!"]);
+
+        // Lost the map, no space then space.
+        let slot = slot_of(engine, &client, "olaf_treasuremap");
+        client.if_button(1, BACKPACK, slot, id(engine, "obj", "olaf_treasuremap"));
+        settle(engine, &mut client, 2);
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(TREASURE_MAP_IF),
+            "reading the map opens the treasure map"
+        );
+        clear_backpack(engine, &client);
+        fill_backpack(engine, &client);
+        let t = talk(engine, &mut client, &[]);
+        says(
+            &t,
+            &[
+                "You lost the treasured map of Sven the Helmsman? How dare you!",
+                "You don't even have free space for a new one! Go away and don't bother me until you do.",
+            ],
+        );
+        clear_backpack(engine, &client);
+        let t = talk(engine, &mut client, &[]);
+        says(&t, &["You'd best take better care of this one, or else!"]);
+        assert_eq!(held(engine, &client, "olaf_treasuremap"), 1);
+        no_script_errors(engine, "olaf_delivery_fire_map");
     });
 }
