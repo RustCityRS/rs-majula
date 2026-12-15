@@ -9,6 +9,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::world;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -128,6 +129,7 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, npc: &str) {
             )
         })
         .expect("the npc is spawned");
+    world::calm(engine, x, z, 12);
     let (sx, sz) = beside(x, level, z);
     engine.harness_telejump(client.pid, sx, level, sz);
     settle(engine, client, 3);
