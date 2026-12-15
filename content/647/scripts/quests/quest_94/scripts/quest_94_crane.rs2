@@ -246,6 +246,9 @@ mes("You replace the broken claw.");
 // Taking the bar back off the jig cart. A heated bar is too hot to touch; the pressed and
 // dried bars (states 3 to 5 of the later parts) are handled with the press.
 [label,elem2_cart_take]
+if (%elemental_quest_2_jig_state = 0) {
+    return;
+}
 if (%elemental_quest_2_jig_state = 1) {
     if (inv_freespace(inv) = 0) {
         mes("You don't have enough inventory space to hold that item.");
@@ -255,13 +258,9 @@ if (%elemental_quest_2_jig_state = 1) {
     inv_add(inv, elemental_workshop_bar, 1);
     return;
 }
-mes("The bar is too hot to touch.");
+if (%elemental_quest_2_jig_state <= 3) {
+    mes("The bar is too hot to touch.");
+}
 
-[opnpc1,elem2_cart_npc_bar]
-@elem2_cart_take;
-
-[opnpc1,elem2_cart_npc_bar_hot]
-@elem2_cart_take;
-
-[opnpc1,elem2_cart_npc_flat_hot_bar]
+[opnpc1,elem2_cart_npc]
 @elem2_cart_take;
