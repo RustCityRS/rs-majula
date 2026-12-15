@@ -9,12 +9,17 @@
 // picked. If the player fails, they get sent to a random location with no
 // rewards" (Random events, revid 549062, 13 May 2011).
 //
-// Cache 786: her cafe is map square 29_80 (its exit portal, loc 11373
+// Cache 786: her cafe is in map square 29_80 (its exit portal, loc 11373
 // ame_update_sandwich_exit, op Enter); she is npc 8630
 // macro_sandwich_lady_multi there (RSBot's 2011 solver looks for 8630) and
 // 8629 macro_sandwich_lady elsewhere; her tray is interface 297
 // (sandwich_tray), seven buttons "Choose refreshment" over seven models and
 // the line `reminder`.
+//
+// The cafe's walls fill x 48-63, z 0-15 of the square, and other events' rooms
+// stand close by; the recordings show black all round it, on the minimap too.
+// So the event copies those four zones alone. Players share the copy: in
+// hW9Roy98FIc @ 0:24-1:15 a second player is in the cafe.
 //
 // Recordings: qqxQGvOtfU4 (uploaded 3 March 2009), hG5C6a0MMQI (26 October
 // 2009) and hW9Roy98FIc (28 August 2010), all in the cafe.
@@ -23,8 +28,9 @@
 // when she appears beside the player (she appears and teleports them), the
 // player's tile in the cafe and hers behind the counter (read off the
 // recordings, not exact), what a wrong choice looks like beyond the wiki's
-// "knocked out and teleported somewhere else", and the exit portal before the
-// right choice (it does nothing).
+// "knocked out and teleported somewhere else", the exit portal before the
+// right choice (it does nothing), and where a player who logs out in the cafe
+// comes back (here the tile they were taken from).
 
 // Her food, in the order of the tray's own models (cache 786: model_0 to
 // model_6): the obj, its model and its name in her offer.
@@ -125,9 +131,12 @@ npc_del;
 // below), so the server set them. Which order, and how it was chosen, no
 // source shows: here a random one.
 %macro_event = add(^macro_sandwich_lady_offer, add(multiply(random(5040), 7), random(7)));
-p_teleport(0_29_80_59_6);
-~sandwich_lady_find;
+~sandwich_lady_cafe_enter;
+p_teleport(region_getcoord(0, 11, 6));
 p_delay(0);
+// The cafe's song (music.rs2's music_region_song): a copy has no map square's
+// music trigger, so the event plays and unlocks it, as the Evil Twin does.
+~music_unlock_play(music_Snack_Attack);
 // 2011's: recordings qqxQGvOtfU4 @ 0:16 and hW9Roy98FIc @ 0:00: on arrival
 // she says, as one box with its own line break, "I'm sure you're a busy boy,
 // but you look hungry. I tell you what -" / "have a square sandwich for
@@ -137,11 +146,36 @@ def_string $name = ~sandwich_lady_food_name(~sandwich_lady_offered);
 // hW9Roy98FIc @ 0:06-0:09: her line's "Click here to continue" opens the tray.
 ~sandwich_tray_open;
 
-// Her place behind the counter, added for the first player there.
-[proc,sandwich_lady_find]
-if (npc_find(0_29_80_57_9, macro_sandwich_lady_multi, 0, 0) = false) {
-    npc_add(0_29_80_57_9, macro_sandwich_lady_multi, 6000);
+// Gets access to the cafe's copy: the one players are in, or a new one with
+// her behind the counter, where she stays (hW9Roy98FIc @ 0:01-1:15).
+[proc,sandwich_lady_cafe_enter]
+if (%sandwich_lady_cafe_coord ! null) {
+    if (~sandwich_lady_cafe_at(%sandwich_lady_cafe_coord) = true) {
+        return;
+    }
 }
+%sandwich_lady_cafe_coord = region_create(1, 2, 2);
+def_int $a = 0;
+def_int $b = 0;
+while ($a < 2) {
+    $b = 0;
+    while ($b < 2) {
+        region_set(0, $a, $b, movecoord(0_29_80_48_0, multiply($a, 8), 0, multiply($b, 8)), 0);
+        $b = add($b, 1);
+    }
+    $a = add($a, 1);
+}
+npc_add(region_getcoord(0, 9, 9), macro_sandwich_lady_multi, 0);
+npc_setmode(none);
+
+// Whether $coord is in the cafe's copy; then the copy and she are found. The
+// copy goes with its last player, and another event's may take its place: hers
+// is the one with her in it.
+[proc,sandwich_lady_cafe_at](coord $coord)(boolean)
+if (region_findbycoord($coord) = false) {
+    return(false);
+}
+return(npc_find(region_getcoord(0, 9, 9), macro_sandwich_lady_multi, 0, 0));
 
 [proc,sandwich_tray_open]
 def_int $order = ~sandwich_lady_order;
@@ -209,7 +243,7 @@ if (inv_freespace(inv) = 0) {
 // teleported somewhere else" (Sandwich lady). What she says, and the daze
 // the wiki dates to 9 November 2009, no source shows.
 [label,sandwich_lady_fail]
-if (npc_find(0_29_80_57_9, macro_sandwich_lady_multi, 0, 0) = true) {
+if (~sandwich_lady_cafe_at(coord) = true) {
     npc_anim(macro_sandwich_lady_attack, 0);
 }
 queue(macro_event_fail_teleport, 0, 0);

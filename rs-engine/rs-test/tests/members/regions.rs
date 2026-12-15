@@ -765,3 +765,52 @@ fn collision_by_a_copys_edge_leaves_the_void_beside_it() {
         engine.cycle();
     });
 }
+
+/// The Sandwich lady's cafe is the four zones of map square 29_80 its walls
+/// fill, x 48-63 z 0-15. The square's other rooms stand close enough to be seen
+/// from it, so a player in her event is sent the cafe's zones and no others
+/// (recording hW9Roy98FIc @ 0:01-1:15: black all round the cafe, on the minimap
+/// too).
+#[cfg(rev = "647")]
+#[test]
+fn the_sandwich_lady_s_cafe_is_sent_without_its_neighbours() {
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning_at("cafeview", 3222, 3218).expect("login");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .staff_mod_level = StaffModLevel::Maintainer;
+        for _ in 0..14 {
+            engine.cycle();
+        }
+        client.packets();
+        client.client_cheat("~macro_event 9");
+        let mut packets = Vec::new();
+        for _ in 0..12 {
+            engine.cycle();
+            packets.extend(client.packets());
+        }
+        let rebuild = packets
+            .iter()
+            .find(|(prot, _)| *prot == ServerProt::RebuildRegion as u16)
+            .map(|(_, payload)| payload)
+            .expect("REBUILD_REGION");
+        let mut zones: Vec<(u32, u32, u32)> = templates(rebuild)
+            .0
+            .into_iter()
+            .flatten()
+            .map(|t| (t >> 24, (t >> 14) & 0x3ff, t & 0x3fff))
+            .collect();
+        zones.sort();
+        // Level 0, the zone's east and (north << 3 | turn << 1), unturned.
+        let expected = [
+            (0, 29 * 8 + 6, (80 * 8) << 3),
+            (0, 29 * 8 + 6, (80 * 8 + 1) << 3),
+            (0, 29 * 8 + 7, (80 * 8) << 3),
+            (0, 29 * 8 + 7, (80 * 8 + 1) << 3),
+        ];
+        assert_eq!(zones, expected);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}

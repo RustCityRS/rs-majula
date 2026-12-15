@@ -877,6 +877,7 @@ fn logging_in_on_the_mime_s_stage_brings_no_second_event() {
 /// Their squares are in `maps/free2play_server.csv`, which says why each is free-to-play.
 #[cfg(rev = "647")]
 const ARENAS: [(&str, &str); 9] = [
+    // Her event's copy is of this cafe.
     ("the Sandwich lady", "0_29_80_59_6"),
     ("Pinball", "0_30_78_52_51"),
     ("Prison Pete", "0_32_69_34_50"),
@@ -964,9 +965,61 @@ fn use_mat(engine: &mut Engine, client: &mut HarnessClient, mat: i32) -> talk::C
 #[cfg(rev = "647")]
 const SANDWICH_LADY: &str = "~macro_event 9";
 
-/// Her cafe's exit portal (cache 786 loc 11373, map square 29_80 at 61,6).
+/// Where the copy of her cafe has the player arrive, its exit portal (cache 786
+/// loc 11373) and her place, from the copy's south-west corner.
 #[cfg(rev = "647")]
-const CAFE_PORTAL: (i32, u16, u16) = (11373, 29 * 64 + 61, 80 * 64 + 6);
+const CAFE_ARRIVAL: (u16, u16) = (11, 6);
+
+#[cfg(rev = "647")]
+const CAFE_PORTAL: (i32, u16, u16) = (11373, 13, 6);
+
+#[cfg(rev = "647")]
+const CAFE_LADY: (u16, u16) = (9, 9);
+
+/// Copies of the map start here, east of all of it.
+#[cfg(rev = "647")]
+const COPIES_X: u16 = 6400;
+
+/// Every `macro_sandwich_lady_multi` (npc 8630): where she stands.
+#[cfg(rev = "647")]
+fn cafe_ladies(engine: &Engine) -> Vec<(u16, u16)> {
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.base_type.raw() == 8630)
+        .map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+        .collect()
+}
+
+/// The south-west corner of the copy `pid` has just arrived in.
+#[cfg(rev = "647")]
+fn cafe_corner(engine: &Engine, pid: u16) -> (u16, u16) {
+    let (x, _, z) = coord(engine, pid);
+    (x - CAFE_ARRIVAL.0, z - CAFE_ARRIVAL.1)
+}
+
+/// Another player beside [`developer`]'s, in the same world.
+#[cfg(rev = "647")]
+fn another_developer(engine: &mut Engine, name: &str) -> HarnessClient {
+    let mut client = engine.harness_login_returning(name).expect("login");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .staff_mod_level = StaffModLevel::Maintainer;
+    engine.harness_telejump(client.pid, HOME.0, 0, HOME.1);
+    ticks(engine, &mut client, 13);
+    client
+}
+
+/// Takes back what [`another_developer`] gave, for a test that outlasts the
+/// player's connection timeout: the world counts its staff as they log in and
+/// out, so one made staff in between can't be logged out.
+#[cfg(rev = "647")]
+fn no_longer_staff(engine: &mut Engine, pid: u16) {
+    engine.harness_player_mut(pid).unwrap().staff_mod_level = StaffModLevel::Normal;
+}
 
 /// The tray's slot of the food she offered, from %macro_event
 /// (`1000 + order * 7 + food`, the order a Lehmer code over her 7 foods);
@@ -1012,12 +1065,52 @@ fn holds_a_gift(engine: &Engine, pid: u16) -> bool {
 fn to_the_cafe(engine: &mut Engine, client: &mut HarnessClient) -> talk::Conversation {
     cheat(client, SANDWICH_LADY);
     let conversation = talk::converse(engine, client, &[], 20);
-    assert_eq!(
-        mapsquare(engine, client.pid),
-        (29, 80),
-        "in her cafe; {conversation:?}"
+    let (x, level, z) = coord(engine, client.pid);
+    assert!(
+        x >= COPIES_X && level == 0,
+        "in a copy of her cafe, not the map's: at {x},{level},{z}; {conversation:?}"
     );
     conversation
+}
+
+/// Recording hW9Roy98FIc (28 August 2010) @ 0:24-1:15: another player, with an
+/// event of their own, is in the same cafe. She is there once, and stays put.
+#[cfg(rev = "647")]
+#[test]
+fn players_share_the_sandwich_lady_s_cafe_until_the_last_one_leaves() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut first = developer(engine, "firstbite");
+        to_the_cafe(engine, &mut first);
+        no_longer_staff(engine, first.pid);
+        let corner = cafe_corner(engine, first.pid);
+        let lady = (corner.0 + CAFE_LADY.0, corner.1 + CAFE_LADY.1);
+        assert_eq!(cafe_ladies(engine), [lady]);
+        ticks(engine, &mut first, 20);
+
+        let mut second = another_developer(engine, "secondbite");
+        to_the_cafe(engine, &mut second);
+        no_longer_staff(engine, second.pid);
+        assert_eq!(cafe_corner(engine, second.pid), corner, "the same cafe");
+        assert_eq!(cafe_ladies(engine), [lady], "one lady, where she was");
+
+        // The first leaves: the second still has the cafe.
+        engine.harness_telejump(first.pid, HOME.0, 0, HOME.1);
+        ticks(engine, &mut first, 5);
+        assert_eq!(cafe_ladies(engine), [lady], "the second's still there");
+
+        // Both gone: the cafe goes, and the next player gets one with a lady.
+        engine.harness_telejump(second.pid, HOME.0, 0, HOME.1);
+        ticks(engine, &mut second, 5);
+        assert_eq!(cafe_ladies(engine), [], "no one is left in it");
+        let mut third = another_developer(engine, "thirdbite");
+        to_the_cafe(engine, &mut third);
+        let corner = cafe_corner(engine, third.pid);
+        assert_eq!(
+            cafe_ladies(engine),
+            [(corner.0 + CAFE_LADY.0, corner.1 + CAFE_LADY.1)]
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
 }
 
 #[cfg(rev = "647")]
@@ -1026,6 +1119,7 @@ fn the_sandwich_lady_takes_a_player_to_her_cafe_and_the_food_she_offered_brings_
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = developer(engine, "peckish");
         let arrival = to_the_cafe(engine, &mut client);
+        let corner = cafe_corner(engine, client.pid);
         assert!(
             arrival.said("I'm sure you're a busy boy, but you look hungry. I tell you what -"),
             "{:?}",
@@ -1071,7 +1165,7 @@ fn the_sandwich_lady_takes_a_player_to_her_cafe_and_the_food_she_offered_brings_
         );
 
         let (loc, x, z) = CAFE_PORTAL;
-        client.op_loc(1, x, z, TypeId::from_int(loc));
+        client.op_loc(1, corner.0 + x, corner.1 + z, TypeId::from_int(loc));
         let said = ticks(engine, &mut client, 12);
         let (hx, _, hz) = coord(engine, client.pid);
         assert!(
@@ -1095,8 +1189,8 @@ fn another_food_from_the_sandwich_lady_s_tray_sends_the_player_away_with_nothing
         let (_, wrong) = sandwich_slots(engine, client.pid);
         button1(&mut client, tray_button(wrong), -1, -1);
         ticks(engine, &mut client, 8);
-        let square = mapsquare(engine, client.pid);
-        assert_ne!(square, (29, 80), "out of the cafe");
+        let (x, _, z) = coord(engine, client.pid);
+        assert!(x < COPIES_X, "out of the cafe: at {x},{z}");
         assert!(!holds_a_gift(engine, client.pid), "no gift");
         assert_eq!(varp(engine, client.pid, "macro_event"), 0);
         assert!(engine.script_errors.take().is_empty());

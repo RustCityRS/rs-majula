@@ -14,6 +14,8 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+#[cfg(rev = "647")]
+use rs_entity::player::StaffModLevel;
 use rs_grid::CoordGrid;
 use rs_io::Packet;
 use rs_pack::cache::VarValue;
@@ -326,6 +328,35 @@ fn the_sandwich_lady_s_cafe_plays_snack_attack() {
         let sent = ticks(engine, &mut client, 3);
         assert_eq!(songs(&sent), [HEAD_TO_HEAD], "the square's track");
         assert!(unlocked(engine, client.pid, 411), "Head to Head");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// Her event's copy of the cafe plays it too, on arrival and again at its end.
+#[cfg(rev = "647")]
+#[test]
+fn the_sandwich_lady_s_event_plays_snack_attack() {
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning_at("snacktime", 3222, 3218).expect("login");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .staff_mod_level = StaffModLevel::Maintainer;
+        ticks(engine, &mut client, 14);
+        client.client_cheat("~macro_event 9");
+        let sent = ticks(engine, &mut client, 12);
+        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert!(at.x() >= 6400, "in a copy of the cafe, at {at:?}");
+        assert_eq!(songs(&sent), [SNACK_ATTACK], "on arrival");
+        assert!(unlocked(engine, client.pid, 650), "Snack Attack");
+
+        let start = varp(engine, "musicstart");
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.vars.set(start, VarValue::Int(-100_000));
+        let sent = ticks(engine, &mut client, 2);
+        assert_eq!(songs(&sent), [SNACK_ATTACK], "again at its end");
+        assert!(!unlocked(engine, client.pid, 411), "not Head to Head");
         assert!(engine.script_errors.take().is_empty());
     });
 }
