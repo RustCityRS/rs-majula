@@ -467,3 +467,96 @@ fn the_bookcases_give_both_amulets_and_they_join_into_the_star() {
         no_errors(engine);
     });
 }
+
+// Part 3: the cavern, the gate, the graves and the hand-in.
+
+fn flag(engine: &Engine, client: &HarnessClient, bit: u32) -> bool {
+    (var(engine, client, "fenk_flags") >> bit) & 1 == 1
+}
+
+#[test]
+fn digging_each_mausoleum_grave_gives_its_part_once() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_mdig", 1);
+        kit(engine, &client, &[("spade", 1)], None);
+        for (at, part) in [
+            ((3502u16, 3576u16), "fenk_arms"),
+            ((3504, 3577), "fenk_legs"),
+            ((3506, 3576), "fenk_torso"),
+        ] {
+            engine.harness_telejump(client.pid, at.0, 0, at.1 - 1);
+            settle(engine, &mut client, 3);
+            op_loc(engine, &mut client, 2, "fenk_grave", at, &[]);
+            settle(engine, &mut client, 12);
+            assert_eq!(held(engine, &client, part), 1, "{part}");
+            op_loc(engine, &mut client, 2, "fenk_grave", at, &[]);
+            settle(engine, &mut client, 12);
+            assert_eq!(held(engine, &client, part), 1, "{part} once");
+        }
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn handing_in_every_part_sets_stage_two_and_takes_the_parts() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_hand", 1);
+        kit(
+            engine,
+            &client,
+            &[("fenk_arms", 1), ("fenk_legs", 1), ("fenk_torso", 1), ("fenk_head_full", 1)],
+            None,
+        );
+        let talk = talk_near(engine, &mut client, "fenk_fenkenstrain", &[]);
+        assert!(talk.said("some arms"), "{:?}", talk.texts);
+        assert!(talk.said("Those are all the parts I need"), "{:?}", talk.texts);
+        assert_eq!(var(engine, &client, "fenk_quest"), 2);
+        for part in ["fenk_arms", "fenk_legs", "fenk_torso", "fenk_head_full"] {
+            assert_eq!(held(engine, &client, part), 0, "{part}");
+        }
+        for bit in 0..4 {
+            assert!(flag(engine, &client, bit), "bit {bit}");
+        }
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_needle_and_five_thread_sew_the_body_and_set_stage_three() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_sew", 2);
+        kit(engine, &client, &[("needle", 1), ("thread", 5)], None);
+        let talk = talk_near(engine, &mut client, "fenk_fenkenstrain", &[]);
+        assert!(talk.said("Ah, a needle"), "{:?}", talk.texts);
+        assert!(talk.said("Repair the conductor"), "{:?}", talk.texts);
+        assert_eq!(var(engine, &client, "fenk_quest"), 3);
+        assert_eq!(held(engine, &client, "needle"), 0);
+        assert_eq!(held(engine, &client, "thread"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_key_opens_the_gate_once_and_the_chest_gives_a_spare() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_gate", 1);
+        kit(engine, &client, &[("fenk_mausoleum_key", 1)], None);
+        engine.harness_telejump(client.pid, 3510, 0, 9956);
+        settle(engine, &mut client, 3);
+        assert!(!flag(engine, &client, 8));
+        op_loc(engine, &mut client, 1, "fenk_mausoleum_door", (3510, 9957), &[]);
+        settle(engine, &mut client, 8);
+        assert!(flag(engine, &client, 8), "the gate was passed");
+        assert_eq!(held(engine, &client, "fenk_mausoleum_key"), 0);
+        engine.harness_telejump(client.pid, 3500, 0, 9966);
+        settle(engine, &mut client, 3);
+        op_loc(engine, &mut client, 1, "fenk_chest_open", (3500, 9967), &[]);
+        settle(engine, &mut client, 8);
+        assert_eq!(held(engine, &client, "fenk_mausoleum_key"), 1);
+        no_errors(engine);
+    });
+}
