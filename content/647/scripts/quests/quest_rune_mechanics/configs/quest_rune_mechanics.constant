@@ -1,0 +1,11 @@
+// Rune Mechanics' stages: varbit 7050, rm_quest (bits 0-5 of varp 1610, rm_main).
+// 2011's: cache 786 fixes two values. Quest 171 (masterquestvarpbit=rm_quest,5,35) starts the
+// quest at 5 and completes it at 35 (^rm_complete, general/configs/quest.constant).
+^rm_not_started = 0
+^rm_started = 5
+// The stages between 5 and 35 are added by the parts that need them.
+
+// 2011's: the wiki (Rune Mechanics, oldid 550884, 2011-05-06): the requirements.
+^rm_req_magic = 27
+^rm_req_runecraft = 20
+^rm_req_construction = 25
