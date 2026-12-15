@@ -10,6 +10,8 @@ use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcStat;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
@@ -342,6 +344,102 @@ fn a_spike_trap_costs_140_to_180_life_points() {
         }
         let lost = lost.unwrap_or_else(|| panic!("a trap in thirty searches: {seen:?}"));
         assert!((140..=180).contains(&lost), "lost {lost}");
+        no_errors(errs);
+    });
+}
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: u32) {
+    let o = id(engine, "obj", name);
+    let inv = id(engine, "inv", "inv");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, count);
+}
+
+/// The first boss ladder at stage 80 plays Jex's scene and adds the giant scarab; killing it
+/// drops Kaleef's keris and moves the quest to 90. The scarab is left at 1 life point and the
+/// player's life is kept full (647 hits come off %life_points); the swings are bounded retries.
+#[test]
+fn killing_the_giant_scarab_drops_the_keris_and_sets_stage_90() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_boss", 80);
+        let ladder = id(engine, "loc", "contact_ug_boss_ladder");
+        let (x, z) = (51 * 64 + 4, 144 * 64 + 13);
+        engine.harness_telejump(client.pid, x, 2, z + 1);
+        engine.cycle();
+        client.packets();
+        client.op_loc(1, x, z, ladder);
+        let t = converse(engine, &mut client, &[], 400);
+        assert!(t.said("Osman! Nooo!"), "{:?}", t.texts);
+        for _ in 0..4 {
+            engine.cycle();
+        }
+        let want = id(engine, "npc", "contact_scarab_boss");
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| n.npc.uid.nid())
+            .expect("the giant scarab was added");
+        let c = engine.get_npc_mut(nid).unwrap().npc.pathing.coord;
+        let (cx, cy, cz) = (c.x(), c.y(), c.z());
+        {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            for s in [0usize, 2] {
+                p.stats.levels[s] = 99;
+                p.stats.base_levels[s] = 99;
+            }
+        }
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        engine.harness_telejump(client.pid, cx - 1, cy, cz);
+        for _ in 0..4 {
+            engine.cycle();
+            client.packets();
+        }
+        for tick in 0..400 {
+            if get(engine, &client, "contact") == 90 {
+                break;
+            }
+            if tick % 8 == 0 {
+                client.op_npc(2, nid);
+            }
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            life::set(p, 99 * life::SCALE);
+            if tick % 20 == 0 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+            engine.cycle();
+            client.packets();
+        }
+        assert_eq!(get(engine, &client, "contact"), 90, "the scarab died");
+        no_errors(errs);
+    });
+}
+
+/// With the quest done and no keris anywhere, Osman sells it back for 20,000 coins.
+#[test]
+fn osman_sells_the_lost_keris_back() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_keris", 130);
+        set(engine, &client, "princequest", 110);
+        give(engine, &client, 0, "coins", 20000);
+        let t = talk(
+            engine,
+            &mut client,
+            "npc_5282",
+            &["I lost Kaleef's dagger", "Yes, here is the money"],
+        );
+        assert!(t.said("it will cost you 20,000 coins"), "{:?}", t.texts);
+        assert_eq!(total(engine, &client, "contact_keris"), 1);
+        assert_eq!(total(engine, &client, "coins"), 0);
         no_errors(errs);
     });
 }
