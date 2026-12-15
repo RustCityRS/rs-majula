@@ -1,4 +1,9 @@
 [oploc1,_rc_exit_portal]
+// The law temple's exit, with the glowing orb in the pack (no source found for the wording).
+if (loc_type = lawtemple_exit_portal & inv_total(inv, devious_glowingorb) > 0) {
+    mes("The power of Saradomin recognises the orb you're carrying. You cannot take it through the rift like that.");
+    return;
+}
 def_dbrow $data = ~get_runecraft_data(loc_param(rune_type));
 if ($data = null) {
     ~displaymessage(^dm_default);
