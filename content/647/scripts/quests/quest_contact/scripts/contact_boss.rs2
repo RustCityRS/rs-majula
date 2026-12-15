@@ -14,10 +14,17 @@ npc_add(0_50_144_9_30, contact_scarab_boss, 3000);
 
 [ai_queue3,contact_scarab_boss]
 gosub(npc_death);
-if (npc_findhero = ^false) {
-    return;
+if (npc_findhero = ^true) {
+    obj_add(npc_coord, contact_keris, 1, ^lootdrop_duration);
+    if (p_finduid(uid) = true) {
+        @contact_boss_defeated;
+    }
+    queue(contact_boss_defeated_queue, 0, 0);
 }
-obj_add(npc_coord, contact_keris, 1, ^lootdrop_duration);
+
+[queue,contact_boss_defeated_queue] @contact_boss_defeated;
+
+[label,contact_boss_defeated]
 %contact = ^contact_boss_dead;
 queue(contact_osman_thanks, 0, 0);
 
