@@ -23,3 +23,25 @@ param=levelrequire,8
 param=processexp,180
 param=productexp,150
 param=pottery_name,bowls
+
+// Clay ring: soft clay on a ring mould, then fired in a pottery oven (wiki Ring mould, revid 550102,
+// 2011-05-20). Level 4, 11.5 xp to make and 8.5 to fire (wiki Soft clay revid 554343, 2011-04-17, and
+// Clay ring revid 525705, 2011-05-21; the Wayback captures of Clay ring 2010-11-30 and 2011-08-28 agree). Clay ring
+// (unfired) revid 525706 (2011-04-13) says 11 and 8.8, and by its 2011-10-30 capture 11.2 and 8.8: that page is
+// alone and did not hold, so the three that agree win.
+[unfired_clay_ring]
+param=product,clay_ring
+param=levelrequire,4
+param=processexp,115
+param=productexp,85
+param=pottery_name,clay rings
+
+// Plant pot: level 19 and 37.5 xp in all (wiki Plant pot, 2011-04-09). Unfired plant pot's
+// revisions either side of May 2011 (4226654, 2011-05-02; 4649607, 2011-08-20) give that total as
+// the making's and 17 as the firing's; revid 5105001 (2012-01-01) has it right at 20 and 17.5.
+[unfired_plantpot]
+param=product,plantpot_empty
+param=levelrequire,19
+param=processexp,200
+param=productexp,175
+param=pottery_name,plant pots

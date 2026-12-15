@@ -389,6 +389,7 @@ if ($gem ! null) {
     inv_del(inv, $gem, 1);
 }
 inv_add(inv, $product, 1);
+~task_lumbridge_strength_step($product);
 
 // 289 pays with stat_advance, here and below; 2011's xp counter
 // counts what ~givexp pays (player/scripts/xp.rs2).
