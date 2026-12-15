@@ -584,6 +584,7 @@ fn olaf_cave_puzzle() {
         settle(engine, &mut client, 2);
         let key = id(engine, "obj", "olaf2_gate_key_1");
         let mut dropped = None;
+        let mut diag = Vec::new();
         for _ in 0..30 {
             {
                 let player = engine.harness_player_mut(client.pid).unwrap();
@@ -597,7 +598,16 @@ fn olaf_cave_puzzle() {
             stats[NpcStat::Hitpoints as usize] = 1;
             stats[NpcStat::Defence as usize] = 1;
             client.op_npc(2, nid);
-            run(engine, &mut client, 12);
+            let said = run(engine, &mut client, 12);
+            diag.push(format!(
+                "player {:?} npc {:?} said {said:?}",
+                coord(engine, &client),
+                engine.get_npc(nid).map(|n| (
+                    n.npc.pathing.coord.x(),
+                    n.npc.pathing.coord.z(),
+                    n.npc.stats.levels[NpcStat::Hitpoints as usize]
+                ))
+            ));
             // The skeleton may have moved: look for the key around it.
             'near: for dx in 0..=4u16 {
                 for dz in 0..=4u16 {
@@ -616,7 +626,12 @@ fn olaf_cave_puzzle() {
                 break;
             }
         }
-        let (kx, kz) = dropped.expect("the skeleton drops a Fremennik key");
+        let (kx, kz) = dropped.unwrap_or_else(|| {
+            panic!(
+                "the skeleton drops a Fremennik key: {:?}",
+                &diag[..diag.len().min(4)]
+            )
+        });
         go(engine, &client, (kx, kz));
         settle(engine, &mut client, 1);
         client.op_obj(3, kx, kz, key);
