@@ -611,14 +611,11 @@ fn wear_jester(engine: &mut Engine, client: &HarnessClient) {
 }
 
 /// Clicks a component of the jester interface (506).
-fn button(engine: &mut Engine, client: &mut HarnessClient, com: i32) {
+fn button(engine: &mut Engine, client: &mut HarnessClient, com: i32) -> Conversation {
     let mut p = ClientPacket::new();
     p.p4((506 << 16) | com).p2_alt3(-1).p2_alt1(-1);
     client.send(ClientProt::IfButton1, &p.finish());
-    for _ in 0..6 {
-        engine.cycle();
-        client.packets();
-    }
+    watch(engine, client, 6)
 }
 
 /// Slug takes the password, briefs, and the wrong one gets nothing.
@@ -658,10 +655,15 @@ fn the_jester_show() {
             engine.cycle();
             client.packets();
         }
+        let mut t = Conversation::default();
         for com in [2, 4, 6, 8, 10] {
-            button(engine, &mut client, com);
+            let b = button(engine, &mut client, com);
+            t.texts.extend(b.texts);
+            t.messages.extend(b.messages);
         }
-        let t = watch(engine, &mut client, 20);
+        let b = watch(engine, &mut client, 20);
+        t.texts.extend(b.texts);
+        t.messages.extend(b.messages);
         assert_eq!(stage(engine, &client), ENTERTAINED, "{:?}", t.texts);
         says(&t, &["Well, thank you, that was much better than the last jester."]);
         no_errors(engine);
