@@ -1,0 +1,126 @@
+// Haunted Mine's locs. Names and ops are the cache's (786); messages are the 2025 wiki transcript
+// (oldid 36509946) and the 2011 wiki (oldid 536696), per the For-Tyler list in the PR.
+
+[oploc1,hauntedmine_secondary_entrance]
+p_telejump(^hauntedmine_secondary_in);
+[oploc1,hauntedmine_secondary_entrance_inside]
+p_telejump(^hauntedmine_secondary_out);
+[oploc1,hauntedmine_back_entrance1]
+p_telejump(^hauntedmine_back1_in);
+[oploc1,hauntedmine_back_entrance1_inside]
+p_telejump(^hauntedmine_back1_out);
+[oploc1,hauntedmine_main_entrance]
+p_telejump(^hauntedmine_main_in);
+[oploc1,hauntedmine_main_entrance_inside]
+p_telejump(^hauntedmine_main_out);
+
+[oploc1,hauntedmine_lift_valve]
+mes("You turn the valve, but nothing happens.");
+[oplocu,hauntedmine_lift_valve]
+if (last_useitem ! hauntedmine_lift_key) {
+    ~displaymessage(^dm_default);
+    return;
+}
+mes("The key unlocks the valve.");
+mes("You open the valve. Water begins to flow through the lift mechanism.");
+%hauntedmine_liftpoweredonce = 1;
+%hauntedmine_liftpowerednow = 1;
+
+[proc,hauntedmine_pull]
+mes("You pull the lever. The old points creak into place.");
+
+[oploc1,hauntedmine_point_lever1]
+~hauntedmine_pull;
+%hauntedmine_lever_b = calc(1 - %hauntedmine_lever_b);
+[oploc1,hauntedmine_point_lever2]
+~hauntedmine_pull;
+%hauntedmine_lever_a = calc(1 - %hauntedmine_lever_a);
+[oploc1,hauntedmine_point_lever3]
+~hauntedmine_pull;
+%hauntedmine_lever_c = calc(1 - %hauntedmine_lever_c);
+[oploc1,hauntedmine_point_lever4]
+~hauntedmine_pull;
+%hauntedmine_lever_d = calc(1 - %hauntedmine_lever_d);
+[oploc1,hauntedmine_point_lever5]
+~hauntedmine_pull;
+%hauntedmine_lever_e = calc(1 - %hauntedmine_lever_e);
+[oploc1,hauntedmine_point_lever6]
+~hauntedmine_pull;
+%hauntedmine_lever_i = calc(1 - %hauntedmine_lever_i);
+[oploc1,hauntedmine_point_lever7]
+~hauntedmine_pull;
+%hauntedmine_lever_j = calc(1 - %hauntedmine_lever_j);
+[oploc1,hauntedmine_point_lever8]
+~hauntedmine_pull;
+%hauntedmine_lever_k = calc(1 - %hauntedmine_lever_k);
+
+[oploc1,hauntedmine_chisel_crate]
+if (inv_total(inv, chisel) > 0) {
+    mes("You search the crate but find nothing.");
+    return;
+}
+mes("You search the crate and find a chisel.");
+inv_add(inv, chisel, 1);
+
+[oploc1,glowing_mushroom]
+~hauntedmine_pick_fungus;
+[oploc1,glowing_mushroom2]
+~hauntedmine_pick_fungus;
+[proc,hauntedmine_pick_fungus]
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+mes("You pick a glowing fungus.");
+inv_add(inv, glowing_fungus, 1);
+
+[oploc1,hauntedmine_boss_door]
+if (inv_total(inv, hauntedmine_reward_key) < 1) {
+    mes("This door appears to be locked.");
+    return;
+}
+mes("You unlock the door with the key.");
+
+[oploc1,crystalcorner]
+~hauntedmine_cut;
+[oploc1,crystaledging]
+~hauntedmine_cut;
+[oploc1,largecrystals]
+~hauntedmine_cut;
+
+[proc,hauntedmine_cut]
+if (inv_total(inv, chisel) < 1) {
+    mes("You need a chisel to cut the crystals.");
+    return;
+}
+if (%hauntedmine ! ^hauntedmine_started & %hauntedmine ! ^hauntedmine_boss_dead) {
+    mes("You cut a shard from the crystal, but it crumbles to dust.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, crystalshard_necklace_unstrung, 1);
+mes("You cut a shard from the crystal.");
+%hauntedmine = ^hauntedmine_complete;
+stat_advance(strength, 220000);
+~send_quest_complete2(^questlist_hauntedmine, crystalshard_necklace_unstrung, 250, ^hauntedmine_questpoints, "You have completed the<br>Haunted Mine Quest!", "22,000 Strength XP|Salve shard");
+
+[opnpc1,hauntedmine_boss_key]
+if (npc_find(npc_coord, hauntedmine_boss_ghost, 16, 0) = true) {
+    mes("I should deal with that ghost before trying to take the key again.");
+    return;
+}
+if (%hauntedmine ! ^hauntedmine_boss_dead) {
+    npc_add(npc_coord, hauntedmine_boss_ghost, 500);
+    return;
+}
+inv_add(inv, hauntedmine_reward_key, 1);
+mes("You take the key. It doesn't resist anymore.");
+
+[ai_queue3,hauntedmine_boss_ghost]
+if (%hauntedmine = ^hauntedmine_started) {
+    %hauntedmine = ^hauntedmine_boss_dead;
+}
+mes("As you make the killing strike, the machinery within the room falls silent.");

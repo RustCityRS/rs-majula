@@ -346,6 +346,9 @@ if (%dttd_main = ^dttd_complete) {
 if (%catcon_main = ^catapult_construction_complete) {
     $questpoints = add($questpoints, ^catapult_construction_questpoints);
 }
+if (%hauntedmine = ^hauntedmine_complete) {
+    $questpoints = add($questpoints, ^hauntedmine_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
