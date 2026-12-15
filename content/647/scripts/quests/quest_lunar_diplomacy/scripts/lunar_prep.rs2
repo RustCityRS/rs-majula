@@ -235,12 +235,12 @@ inv_add(inv, lunar_cape, 1);
 // The waking sleep potion: the special vial is filled at a sink, then the herbs and the ground
 // tooth go in. The order is ours (the transcript gives the ingredients, not the order).
 [label,lunar_vial_fill]
-if (lowercase(loc_name) ! "sink") {
+if (loc_type = lunar_moonclan_sink | loc_type = lunar_moonclan_sink_small) {
+    inv_setslot(inv, last_useslot, lunar_moonclan_liminal_vial_water, 1);
+    mes("You fill the vial from the sink.");
+} else {
     ~displaymessage(^dm_default);
-    return;
 }
-inv_setslot(inv, last_useslot, lunar_moonclan_liminal_vial_water, 1);
-mes("You fill the vial from the sink.");
 
 [label,lunar_mix](obj $result)
 inv_setslot(inv, last_slot, $result, 1);
