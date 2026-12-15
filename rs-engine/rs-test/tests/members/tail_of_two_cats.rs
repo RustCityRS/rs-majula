@@ -11,6 +11,7 @@ use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_test::world;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -130,7 +131,25 @@ fn talk(
     world::calm(engine, x, z, 16);
     tele(engine, client, sx, 0, sz);
     talk_to(client, nid);
-    converse(engine, client, choices, 300)
+    if !choices.is_empty() {
+        return converse(engine, client, choices, 300);
+    }
+    // A harness client sends nothing on its own and the engine drops it after 100 silent ticks; Unferth's
+    // talk is longer, so it is walked through in stretches with a keep-alive between them.
+    let mut all = Conversation::default();
+    for _ in 0..10 {
+        client.send(ClientProt::NoTimeout, &[]);
+        let part = converse(engine, client, &[], 60);
+        let done = part.texts.is_empty();
+        all.texts.extend(part.texts);
+        all.messages.extend(part.messages);
+        all.packets.extend(part.packets);
+        all.timed.extend(part.timed);
+        if done {
+            break;
+        }
+    }
+    all
 }
 
 fn op_held1(client: &mut HarnessClient, obj: u16, slot: u16) {
