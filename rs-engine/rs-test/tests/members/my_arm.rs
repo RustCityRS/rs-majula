@@ -495,7 +495,6 @@ fn soil_is_prepared_with_dung_and_supercompost_and_the_wrong_ways_are_refused() 
     });
 }
 
-const AT_BRIMHAVEN: i32 = 160;
 const IN_VILLAGE: i32 = 170;
 const ASKED_MURCAILY: i32 = 180;
 const RUMBLED: i32 = 210;
@@ -524,15 +523,12 @@ fn barnaby_sails_to_brimhaven_my_arm_waits_in_the_village_and_the_ship_returns()
             "{:?}",
             t.texts
         );
-        assert!(t.said("Are we dere yet?"), "{:?}", t.texts);
-        assert_eq!(stage(engine, &client), AT_BRIMHAVEN);
-        assert_eq!(varpbit(engine, &client, "myarm_barnabyswap"), 0);
-        assert!(!npcs(engine, "myarm_multi_brimhaven").is_empty());
-
-        // At Brimhaven My Arm leaves for the village.
-        let t = talk_near(engine, &mut client, "myarm_multi_brimhaven", &[]);
+        assert!(t.said("Are we dere now?"), "{:?}", t.texts);
+        // The landing runs straight into My Arm's farewell: he leaves for the village.
         assert!(t.said("We will meet at da village, yah?"), "{:?}", t.texts);
         assert_eq!(stage(engine, &client), IN_VILLAGE);
+        assert_eq!(varpbit(engine, &client, "myarm_barnabyswap"), 0);
+        assert!(!npcs(engine, "myarm_multi_brimhaven").is_empty());
 
         // In the village My Arm sends the player to Murcaily.
         let t = talk_near(engine, &mut client, "myarm_multi_village", &[]);
