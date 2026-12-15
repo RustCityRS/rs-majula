@@ -1,5 +1,5 @@
 //! Making History at 647 (`quests/quest_making_history`): part 1, the start and Jorral's hub;
-//! part 2, Erin and the enchanted key.
+//! part 2, Erin and the enchanted key; part 3, Droalak and Melina in Port Phasmatys.
 //! Lines are the 2012-11 runescape.wiki transcript's (rs-majula-spec 647/quests/making_history.toml);
 //! the varp layout is cache 786's (`makinghistory` 604: `makinghistory_prog` bits 0-2).
 
@@ -433,6 +433,132 @@ fn the_journal_reads_and_jorral_takes_it() {
         op_held1(engine, &mut client, "makinghistory_key", 0);
         let m = messages(engine, &mut client, 3);
         assert!(m.iter().any(|s| s.contains("already delivered the journal")), "{m:?}");
+        no_errors(engine);
+    });
+}
+
+// Part 3: Droalak and Melina (Port Phasmatys).
+
+/// `^making_history_ghost_*`: varp bits 9-12.
+const GHOST_SPOKEN: i32 = 1;
+const GHOST_AMULET: i32 = 2;
+const GHOST_SCROLL: i32 = 3;
+
+fn ghost(engine: &Engine, client: &HarnessClient) -> i32 {
+    (raw(engine, client) >> 9) & 15
+}
+
+/// `makinghistory_melina_pres` (bit 13): set once she has faded.
+fn melina_gone(engine: &Engine, client: &HarnessClient) -> bool {
+    (raw(engine, client) >> 13) & 1 == 1
+}
+
+fn wear_ghostspeak(engine: &mut Engine, client: &HarnessClient) {
+    let o = obj_id(engine, "amulet_of_ghostspeak");
+    let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+    // The amulet's slot: wearpos front is 2.
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&worn)
+        .unwrap()
+        .set(2, o, 1);
+}
+
+/// Walks beside the named ghost (cache 786's map n57_54) and talks to it.
+fn talk_ghost(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&str]) -> Conversation {
+    let want = id(engine, "npc", npc);
+    let (nid, x, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.z())
+        })
+        .next()
+        .unwrap_or_else(|| panic!("{npc} is spawned"));
+    engine.harness_telejump(client.pid, x, 0, z - 1);
+    settle(engine, client, 2);
+    client.packets();
+    talk_to(client, nid);
+    converse(engine, client, choices, 400)
+}
+
+#[test]
+fn droalak_asks_for_a_strung_sapphire_amulet() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_droalak", true, STARTED);
+        wear_ghostspeak(engine, &client);
+        let t = talk_ghost(engine, &mut client, "makinghistory_droalak_multi", &[]);
+        says(
+            &t,
+            &[
+                "Wow. I haven't spoken to the living for... for... I don't remember how long.",
+                "I do have a scroll which might interest you that describes the timeline of the outpost.",
+                "OK, well perhaps you could give her a strung sapphire amulet, because this is what I gave her the day I left. Her name is Melina by the way.",
+            ],
+        );
+        assert_eq!(ghost(engine, &client), GHOST_SPOKEN);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn droalak_is_a_mumble_without_the_amulet_worn() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_droalak_mute", true, STARTED);
+        let t = talk_ghost(engine, &mut client, "makinghistory_droalak_multi", &[]);
+        says(&t, &["Wooo wooo wooooo!"]);
+        assert_eq!(ghost(engine, &client), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn melina_takes_the_amulet_and_fades() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_melina", true, STARTED | (GHOST_SPOKEN << 9));
+        wear_ghostspeak(engine, &client);
+        give(engine, &client, 0, "strung_sapphire_amulet");
+        let t = talk_ghost(engine, &mut client, "makinghistory_melina_multi", &[]);
+        says(
+            &t,
+            &[
+                "That I am. What's it to you?",
+                "A sapphire amulet! He remembers! It's just like the one he gave me before he left.",
+                "At last I feel complete. Farewell.",
+            ],
+        );
+        assert_eq!(ghost(engine, &client), GHOST_AMULET);
+        assert!(melina_gone(engine, &client), "Melina has faded");
+        assert_eq!(held(engine, &client, "strung_sapphire_amulet"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn droalak_gives_the_scroll() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_scroll", true, STARTED | (GHOST_AMULET << 9) | (1 << 13));
+        wear_ghostspeak(engine, &client);
+        let t = talk_ghost(engine, &mut client, "makinghistory_droalak_multi", &[]);
+        says(
+            &t,
+            &[
+                "Excellent! I am so glad she believes me. I can finally rest in peace.",
+                "Of course. Let me know if it was of any use and then I can be forever free.",
+            ],
+        );
+        assert_eq!(ghost(engine, &client), GHOST_SCROLL);
+        assert_eq!(held(engine, &client, "makinghistory_scroll1"), 1);
         no_errors(engine);
     });
 }
