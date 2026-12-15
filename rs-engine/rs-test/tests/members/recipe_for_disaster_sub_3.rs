@@ -244,7 +244,7 @@ fn hold(engine: &mut Engine, client: &HarnessClient, items: &[&str]) {
     }
 }
 
-fn total(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+fn total(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let id = obj(engine, name);
     engine
@@ -269,6 +269,18 @@ fn use_item(
         engine.cycle();
         client.packets();
     }
+}
+
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let id = obj(engine, name);
+    let pack = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap();
+    (0..28).find(|&s| pack.has_at(s, id)).expect("item held")
 }
 
 fn at_cook(engine: &mut Engine, name: &str, stage: u32) -> (HarnessClient, u16) {
@@ -403,19 +415,8 @@ fn from_the_cook_to_a_cooked_fishcake() {
         );
         use_item(engine, &mut client, (1, "knife"), (5, "bread"));
         assert_eq!(total(engine, &client, "hundred_pirate_breadcrumbs"), 1);
-        let slot_of = |engine: &Engine, name: &str| -> u16 {
-            let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-            let id = obj(engine, name);
-            let pack = engine
-                .harness_player(client.pid)
-                .unwrap()
-                .invs
-                .get(&inv)
-                .unwrap();
-            (0..28).find(|&s| pack.has_at(s, id)).expect("item held")
-        };
-        let a = slot_of(engine, "hundred_pirate_ground_cod");
-        let b = slot_of(engine, "hundred_pirate_ground_kelp");
+        let a = slot_of(engine, &client, "hundred_pirate_ground_cod");
+        let b = slot_of(engine, &client, "hundred_pirate_ground_kelp");
         use_item(
             engine,
             &mut client,
@@ -426,7 +427,7 @@ fn from_the_cook_to_a_cooked_fishcake() {
         assert_eq!(total(engine, &client, "hundred_pirate_ground_cod"), 0);
 
         let raw = obj(engine, "hundred_pirate_raw_fishcake");
-        let slot = slot_of(engine, "hundred_pirate_raw_fishcake");
+        let slot = slot_of(engine, &client, "hundred_pirate_raw_fishcake");
         engine.harness_telejump(client.pid, 3211, 0, 3214);
         for _ in 0..3 {
             engine.cycle();
