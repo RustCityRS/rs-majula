@@ -10,6 +10,7 @@ use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::world;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -124,6 +125,9 @@ fn talk(
     choices: &[&str],
 ) -> Conversation {
     let (nid, sx, sz) = npc_near(engine, name, x, z);
+    // Unferth's house sits where hunters can reach the player; a swing mid-talk ends the conversation, so
+    // they are calmed before the player arrives.
+    world::calm(engine, x, z, 16);
     tele(engine, client, sx, 0, sz);
     talk_to(client, nid);
     converse(engine, client, choices, 300)
