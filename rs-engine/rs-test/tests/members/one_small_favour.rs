@@ -74,6 +74,18 @@ fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
         .set(slot, o, 1);
 }
 
+fn give_n(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: i32) {
+    let o = id(engine, "obj", name);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, count);
+}
+
 fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let o = id(engine, "obj", name);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -366,6 +378,300 @@ fn the_ham_trapdoor_climbs_down_and_the_ladder_climbs_back() {
         settle(engine, &mut client, 8);
         let (_, z) = coord(engine, &client);
         assert!(z < 4000, "back on the surface, at z {z}");
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+const HORVIK_TALK: &str = "Talk about One Small Favour.";
+const APOTHECARY_TALK: &str = "Talk about One Small Favour.";
+
+#[test]
+fn horvik_wants_three_steel_bars_before_he_sends_for_medicine() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_horvik", 40);
+        talk(
+            engine,
+            &mut client,
+            "horvik_the_armourer",
+            &[HORVIK_TALK, "Hi, I need to talk to you about chicken cages!"],
+        );
+        assert_eq!(stage(engine, &client), 40, "no steel bars");
+        give_n(engine, &client, 0, "steel_bar", 3);
+        talk(
+            engine,
+            &mut client,
+            "horvik_the_armourer",
+            &[
+                HORVIK_TALK,
+                "Hi, I need to talk to you about chicken cages!",
+                "Oh, no not another favour...I just can't do another one!",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 40, "declined the favour");
+        assert_eq!(held(engine, &client, "steel_bar"), 3);
+        talk(
+            engine,
+            &mut client,
+            "horvik_the_armourer",
+            &[
+                HORVIK_TALK,
+                "Hi, I need to talk to you about chicken cages!",
+                "Ok, I guess one good turn deserves another.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 45, "agreed to fetch medicine");
+        assert_eq!(held(engine, &client, "steel_bar"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+#[test]
+fn the_apothecary_gives_the_tincture_and_drops_the_salts_pot() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_apothecary", 45);
+        talk(
+            engine,
+            &mut client,
+            "apothecary",
+            &[
+                APOTHECARY_TALK,
+                "Horvik is ill, I need breathing salts and herbal tincture.",
+                "Oh, no way am I going to the Barbarian Village.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 50, "tincture given, not agreed");
+        assert_eq!(held(engine, &client, "favour_herbal_tincture"), 1);
+        talk(
+            engine,
+            &mut client,
+            "apothecary",
+            &[
+                APOTHECARY_TALK,
+                "Horvik is ill, I need breathing salts.",
+                "Oh, ok, I guess it's not that far to the Barbarian Village.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 55, "agreed to go to Barbarian Village");
+
+        // A lost tincture is replaced for nothing once the player has agreed to go.
+        let mut client = login(engine, "favour_apothecary2", 55);
+        talk(
+            engine,
+            &mut client,
+            "apothecary",
+            &[APOTHECARY_TALK, "I've lost that herbal tincture you gave me!"],
+        );
+        assert_eq!(held(engine, &client, "favour_herbal_tincture"), 1);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+#[test]
+fn tassie_asks_for_hammerspike_and_teaches_the_pot_lid_once_he_is_gone() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_tassie", 55);
+        talk(
+            engine,
+            &mut client,
+            "favour_tassie_slipcast",
+            &["No, sorry, no more blooming favours for anyone!"],
+        );
+        assert_eq!(stage(engine, &client), 55, "declined");
+        talk(
+            engine,
+            &mut client,
+            "favour_tassie_slipcast",
+            &["Ok, I'll deal with Hammerspike!"],
+        );
+        assert_eq!(stage(engine, &client), 60, "agreed to deal with Hammerspike");
+        talk(engine, &mut client, "favour_tassie_slipcast", &[]);
+        assert_eq!(stage(engine, &client), 60, "reminded");
+
+        let mut client = login(engine, "favour_tassie2", 180);
+        talk(engine, &mut client, "favour_tassie_slipcast", &[]);
+        assert_eq!(stage(engine, &client), 185, "taught");
+        assert_eq!(held(engine, &client, "softclay"), 1);
+        talk(engine, &mut client, "favour_tassie_slipcast", &[]);
+        assert_eq!(held(engine, &client, "softclay"), 1, "taught once");
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+const WHEEL: (u16, u16) = (3087, 3409);
+const OVEN: (u16, u16) = (3084, 3407);
+
+fn tick(engine: &mut Engine, client: &mut HarnessClient, n: usize) {
+    settle(engine, client, n);
+}
+
+#[test]
+fn a_pot_lid_is_thrown_fired_and_fitted_to_a_pot() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_lid", 185);
+        let (sx, sz) = beside(WHEEL.0, 0, WHEEL.1);
+        engine.harness_telejump(client.pid, sx, 0, sz);
+        settle(engine, &mut client, 3);
+        give(engine, &client, 0, "softclay");
+        let clay = id(engine, "obj", "softclay");
+        let wheel = loc_id(engine, "potter_s_wheel");
+        client.op_loc_t(WHEEL.0, WHEEL.1, wheel, rs_test::names::BACKPACK, 0, clay);
+        tick(engine, &mut client, 6);
+        client.resume_pausebutton(rs_test::names::com("skillmulti2010:d"), 0xFFFF);
+        tick(engine, &mut client, 8);
+        assert_eq!(held(engine, &client, "potlid_unfired"), 1, "thrown");
+        assert_eq!(held(engine, &client, "softclay"), 0);
+
+        // Fired in the oven, a lid cracks now and then: retry until one holds.
+        let (ox, oz) = beside(OVEN.0, 0, OVEN.1);
+        engine.harness_telejump(client.pid, ox, 0, oz);
+        settle(engine, &mut client, 3);
+        let oven = loc_id(engine, "fai_barbarian_pottery_oven");
+        let unfired = id(engine, "obj", "potlid_unfired");
+        for _ in 0..60 {
+            if held(engine, &client, "potlid") > 0 {
+                break;
+            }
+            if held(engine, &client, "potlid_unfired") == 0 {
+                give(engine, &client, 0, "potlid_unfired");
+            }
+            let slot = 0;
+            client.op_loc_t(OVEN.0, OVEN.1, oven, rs_test::names::BACKPACK, slot, unfired);
+            tick(engine, &mut client, 8);
+        }
+        assert_eq!(held(engine, &client, "potlid"), 1, "fired");
+
+        give(engine, &client, 1, "pot_empty");
+        let lid = id(engine, "obj", "potlid");
+        let pot = id(engine, "obj", "pot_empty");
+        let b = rs_test::names::BACKPACK;
+        client.if_button_t(b, 0, lid, b, 1, pot);
+        tick(engine, &mut client, 3);
+        assert_eq!(held(engine, &client, "favour_airtight_pot"), 1, "lid on pot");
+        assert_eq!(held(engine, &client, "potlid"), 0);
+        assert_eq!(held(engine, &client, "pot_empty"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+#[test]
+fn an_unfired_lid_does_not_fit_a_pot() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_unfired", 185);
+        give(engine, &client, 0, "potlid_unfired");
+        give(engine, &client, 1, "pot_empty");
+        let lid = id(engine, "obj", "potlid_unfired");
+        let pot = id(engine, "obj", "pot_empty");
+        let b = rs_test::names::BACKPACK;
+        client.if_button_t(b, 0, lid, b, 1, pot);
+        tick(engine, &mut client, 3);
+        assert_eq!(held(engine, &client, "favour_airtight_pot"), 0);
+        assert_eq!(held(engine, &client, "potlid_unfired"), 1);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+#[test]
+fn the_apothecary_fills_an_airtight_pot_and_horvik_makes_the_cages() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_salts", 185);
+        give(engine, &client, 0, "favour_airtight_pot");
+        talk(
+            engine,
+            &mut client,
+            "apothecary",
+            &[APOTHECARY_TALK, "Hey there! I have an air-tight pot for you!"],
+        );
+        assert_eq!(stage(engine, &client), 190, "salts given");
+        assert_eq!(held(engine, &client, "favour_breathing_salts"), 1);
+        assert_eq!(held(engine, &client, "favour_airtight_pot"), 0);
+
+        // The salts alone are no good to Horvik.
+        talk(
+            engine,
+            &mut client,
+            "horvik_the_armourer",
+            &[HORVIK_TALK, "I have the breathing salts."],
+        );
+        assert_eq!(stage(engine, &client), 190);
+        give(engine, &client, 1, "favour_herbal_tincture");
+        talk(
+            engine,
+            &mut client,
+            "horvik_the_armourer",
+            &[HORVIK_TALK, "I have the tincture and the breathing salts."],
+        );
+        assert_eq!(stage(engine, &client), 192, "Horvik has the medicine");
+        assert_eq!(held(engine, &client, "favour_breathing_salts"), 0);
+        assert_eq!(held(engine, &client, "favour_herbal_tincture"), 0);
+
+        give_n(engine, &client, 0, "pigeoncage", 4);
+        talk(
+            engine,
+            &mut client,
+            "horvik_the_armourer",
+            &[HORVIK_TALK, "I only have 4 pigeon cages."],
+        );
+        assert_eq!(stage(engine, &client), 192, "four cages");
+        give_n(engine, &client, 0, "pigeoncage", 5);
+        talk(
+            engine,
+            &mut client,
+            "horvik_the_armourer",
+            &[HORVIK_TALK, "I have the five pigeon cages you asked for!"],
+        );
+        assert_eq!(stage(engine, &client), 195, "cages made");
+        assert_eq!(held(engine, &client, "pigeoncage"), 0);
+        assert_eq!(held(engine, &client, "favour_chicken_cage"), 5);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+#[test]
+fn lost_salts_and_cages_are_paid_for() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_lost", 190);
+        give_n(engine, &client, 0, "coins", 200);
+        give(engine, &client, 1, "favour_airtight_pot");
+        talk(
+            engine,
+            &mut client,
+            "apothecary",
+            &[APOTHECARY_TALK, "I need some more breathing salts.", "Ok, I'll buy it!"],
+        );
+        assert_eq!(held(engine, &client, "favour_breathing_salts"), 1);
+        assert_eq!(held(engine, &client, "coins"), 0);
+        assert_eq!(held(engine, &client, "favour_airtight_pot"), 0);
+
+        let mut client = login(engine, "favour_lost2", 195);
+        give_n(engine, &client, 0, "coins", 300);
+        give_n(engine, &client, 1, "pigeoncage", 3);
+        talk(
+            engine,
+            &mut client,
+            "horvik_the_armourer",
+            &[
+                HORVIK_TALK,
+                "I've lost the chicken cages!",
+                "Ok, I'll pay, here's the pigeon cages and 300 gold.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "favour_chicken_cage"), 3);
+        assert_eq!(held(engine, &client, "coins"), 0);
+        assert_eq!(held(engine, &client, "pigeoncage"), 0);
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
     });
 }
