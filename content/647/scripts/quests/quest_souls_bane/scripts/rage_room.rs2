@@ -92,18 +92,24 @@ if_openoverlay(soulbane_angerbar);
 ~soulbane_anger_seg(soulbane_angerbar:anger9, 9);
 ~soulbane_anger_seg(soulbane_angerbar:anger10, 10);
 
-// One kill of a creature: count it, respawn the creature, and fire the special at ten.
+// One kill of a creature: the player counts it (a queue, as an npc script cannot write a varp),
+// the creature comes back, and the tenth kill fires the special (which clears the room again).
 [proc,soulbane_anger_died](coord $home)
 def_npc $type = npc_type;
 if (npc_findhero = ^true & %soulbane_anger_donespecial = 0) {
-    %soulbane_anger_damagedealt = min(10, add(%soulbane_anger_damagedealt, 1));
-    ~soulbane_anger_bar;
-    if (%soulbane_anger_damagedealt >= 10) {
-        queue(soulbane_anger_special, 0, 0);
-        return;
-    }
+    queue(soulbane_anger_kill, 0, 0);
 }
 npc_add($home, $type, 3000);
+
+[queue,soulbane_anger_kill]
+if (%soulbane_anger_donespecial = 1) {
+    return;
+}
+%soulbane_anger_damagedealt = min(10, add(%soulbane_anger_damagedealt, 1));
+~soulbane_anger_bar;
+if (%soulbane_anger_damagedealt >= 10) {
+    queue(soulbane_anger_special, 0, 0);
+}
 
 [ai_queue3,soulbane_anger_bear]
 gosub(npc_death);
