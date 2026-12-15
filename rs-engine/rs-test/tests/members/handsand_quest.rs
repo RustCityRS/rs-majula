@@ -839,7 +839,7 @@ fn the_rose_lens_on_the_counter_from_the_doorway_gives_the_serum() {
         let counter = engine.cache.locs.get_by_debugname("handsand_counter").unwrap().id;
         // Not in the doorway: nothing.
         client.op_loc_t(COUNTER.0, COUNTER.1, counter, BACKPACK, 0, lens);
-        converse(engine, &mut client, &[], 400);
+        settle(engine, &mut client, 10);
         assert!(engine.harness_player(client.pid).is_some(), "gone after the first use");
         assert_eq!(held(engine, &client, "handsand_truthserum"), 0);
         assert_eq!(held(engine, &client, "handsand_rose_lens"), 1);
