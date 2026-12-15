@@ -126,6 +126,7 @@ if (inv_total(inv, lunar_moonclan_liminal_staff) = 0) {
 ~chatplayer("<p,neutral>I have indeed!");
 inv_del(inv, lunar_moonclan_liminal_staff, 1);
 %lunar_quest_main = ^lunar_staff_given;
+%lunarfm_pauline_state = 2;
 ~lunar_oneiro("<p,neutral>Well done, pass it here. Now we can get on with the next stage - your suit! There are 8 parts to this. Which would you like to hear about?");
 @lunar_oneiro_laundry;
 

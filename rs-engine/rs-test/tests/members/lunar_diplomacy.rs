@@ -556,7 +556,7 @@ fn lunar_diplomacy_the_dramen_staff_is_enchanted_at_the_four_altars_and_handed_i
         // The Oneiromancer takes the staff.
         let (_, ox, level, oz) = npc_in(engine, "lunar_oneiromancer", 33, 60);
         go_to(engine, pid, ox, level, oz);
-        let talk = chat(engine, &mut client, onei, &[]);
+        let talk = chat(engine, &mut client, onei, &["The helm."]);
         assert!(talk.said("Managed to get the Dramen staff enchanted?"), "{:?}", talk.texts);
         assert!(talk.said("There are 8 parts to this."), "{:?}", talk.texts);
         assert_eq!(held(engine, pid, "lunar_moonclan_liminal_staff"), 0);
@@ -588,6 +588,7 @@ fn lunar_diplomacy_pauline_gives_the_lunar_cape_to_a_player_who_knows_her_name()
     runner::on_loaded_engine(|engine| {
         let (mut client, pauline) = visit(engine, "lunar_i", "lunar_moonclan_monk1", 32, 61, 170);
         let pid = client.pid;
+        set_varbit(engine, pid, "lunarfm_pauline_state", 2);
         let talk = chat(engine, &mut client, pauline, &["Pauline?"]);
         assert!(talk.said("That is my alias."), "{:?}", talk.texts);
         assert!(talk.said("Change a letter from the word Dane"), "{:?}", talk.texts);
