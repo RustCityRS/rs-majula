@@ -408,3 +408,156 @@ fn nickolaus_answers_the_shout_zookeeper_route() {
         no_script_errors(engine, "shout 2");
     });
 }
+
+/// The Fancy-dress shop owner (npc tailorp, Varrock): cache 786's map n51_53, 17,6 (level 0).
+const FANCY_DRESS: (u16, u16) = (3281, 3398);
+
+fn wear(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = id(engine, "obj", name);
+    let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&worn)
+        .unwrap()
+        .set(slot, o, 1);
+}
+
+fn talk_fancy(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    let (bx, bz) = beside(FANCY_DRESS.0, 0, FANCY_DRESS.1);
+    engine.harness_telejump(client.pid, bx, 0, bz);
+    settle(engine, client, 3);
+    let (nid, ..) = npc(engine, client, "tailorp").expect("the shop owner is spawned");
+    talk_to(client, nid);
+    let talk = converse(engine, client, choices, 400);
+    assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+    talk
+}
+
+const BIRD_COSTUMES: &str = "Well, specifically I'm after a couple of bird costumes.";
+
+#[test]
+fn the_fancy_dress_shop_makes_two_costumes() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_shop", 20);
+        give(engine, &client, 0, "hunting_eagle_feather", 10);
+        give(engine, &client, 1, "swamp_tar", 1);
+        give(engine, &client, 2, "yellowdye", 1);
+        give(engine, &client, 3, "coins", 50);
+        let t = talk_fancy(engine, &mut client, &[BIRD_COSTUMES, "A giant eagle."]);
+        says(
+            &t,
+            &[
+                "Certainly. It'll also cost you 50 gold pieces.",
+                "There we go; two eagle costumes. You should be the envy of the entire party with those.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "hunting_eagle_cape"), 2);
+        assert_eq!(held(engine, &client, "hunting_fake_beak"), 2);
+        assert_eq!(held(engine, &client, "hunting_eagle_feather"), 0);
+        assert_eq!(held(engine, &client, "swamp_tar"), 0);
+        assert_eq!(held(engine, &client, "yellowdye"), 0);
+        assert_eq!(held(engine, &client, "coins"), 0);
+        no_script_errors(engine, "shop");
+    });
+}
+
+#[test]
+fn the_fancy_dress_shop_lists_the_materials() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_shop2", 20);
+        give(engine, &client, 0, "hunting_eagle_feather", 9);
+        give(engine, &client, 3, "coins", 50);
+        let t = talk_fancy(engine, &mut client, &[BIRD_COSTUMES, "A giant eagle."]);
+        says(
+            &t,
+            &["Very interesting. Unfortunately I don't have any giant eagle costumes in stock at the moment. Of course if I had the materials I could make them for you."],
+        );
+        assert_eq!(held(engine, &client, "hunting_eagle_cape"), 0);
+        assert_eq!(held(engine, &client, "coins"), 50);
+        no_script_errors(engine, "shop 2");
+    });
+}
+
+#[test]
+fn nickolaus_takes_the_disguise_from_a_wearer() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_disguise", 20);
+        give(engine, &client, 0, "hunting_eagle_cape", 1);
+        give(engine, &client, 1, "hunting_fake_beak", 1);
+        wear(engine, &client, 0, "hunting_fake_beak");
+        wear(engine, &client, 1, "hunting_eagle_cape");
+        stand_by(engine, &mut client, 3, NICKOLAUS);
+        let t = talk_nickolaus(engine, &mut client, &[]);
+        says(
+            &t,
+            &[
+                "Hello Nickolaus, how are you getting on with your discoveries?",
+                "What's this, a young hatchling? Oh no, I hope it doesn't think I'm its dinner!",
+                "Wow, that really is a very convincing disguise. Have you got one for me too?",
+                "Excellent, now there is no way the eagle will be able to tell me from one of its own. Now you run off, and I'll meet you back down at the camp site.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 25);
+        assert_eq!(held(engine, &client, "hunting_eagle_cape"), 0);
+        assert_eq!(held(engine, &client, "hunting_fake_beak"), 0);
+        no_script_errors(engine, "disguise");
+    });
+}
+
+#[test]
+fn nickolaus_takes_the_disguise_unworn() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_disguise2", 20);
+        give(engine, &client, 0, "hunting_eagle_cape", 1);
+        give(engine, &client, 1, "hunting_fake_beak", 1);
+        stand_by(engine, &mut client, 3, NICKOLAUS);
+        let t = talk_nickolaus(engine, &mut client, &[]);
+        says(
+            &t,
+            &[
+                "Wonderfully thank you, although I am still having just a little trouble convincing them to let me leave. I don't suppose you've managed to get that disguise I asked for yet?",
+                "Yes, I have one right here.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 25);
+        no_script_errors(engine, "disguise 2");
+    });
+}
+
+#[test]
+fn nickolaus_waits_for_the_disguise() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_disguise3", 20);
+        stand_by(engine, &mut client, 3, NICKOLAUS);
+        let t = talk_nickolaus(engine, &mut client, &[]);
+        says(&t, &["Wonderfully thank you, although I am still having just a little trouble convincing them to let me leave. I don't suppose you've managed to get that disguise I asked for yet?"]);
+        assert_eq!(stage(engine, &client), 20);
+        no_script_errors(engine, "disguise 3");
+    });
+}
+
+#[test]
+fn nickolaus_after_the_disguise() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_disguise4", 25);
+        stand_by(engine, &mut client, 3, NICKOLAUS);
+        let t = talk_nickolaus(engine, &mut client, &[]);
+        says(
+            &t,
+            &[
+                "I've given you the disguise you needed, can we go now?",
+                "Calm down. You must realize I can't leave just like that, this is far too amazing an opportunity. Just go down to the camp site and I'll meet you there.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 25);
+        no_script_errors(engine, "disguise 4");
+    });
+}
