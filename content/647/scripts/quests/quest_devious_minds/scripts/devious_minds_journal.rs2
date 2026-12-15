@@ -1,0 +1,23 @@
+// Devious Minds' journal, View on the quest list's row 31 (quest_list.rs2).
+// No source found: our wording for every stage, each the shortest line the quest's own sourced
+// facts give (the 2011 wiki's walkthrough, Devious Minds 2011-05-20, and the transcript's lines).
+[label,questlist_devious_minds]
+def_string $text;
+
+if (%devious_main = ^devious_not_started) {
+    $text = "@dbl@I can start this quest by speaking to a @red@monk @dbl@outside @red@Paterdomus@dbl@, east of Varrock, by the river Salve.";
+} else if (%devious_main = ^devious_started) {
+    $text = "@str@I have spoken to the monk outside Paterdomus.||@dbl@He wants me to take a @red@mithril two-handed sword @dbl@to @red@Doric@dbl@'s whetstone and grind it to a @red@slender blade@dbl@, string it with a @red@bow string@dbl@ and bring him the @red@bow-sword@dbl@.";
+} else if (%devious_main = ^devious_given_orb) {
+    $text = "@str@I have given the monk the bow-sword.||@dbl@He gave me an @red@orb @dbl@to deliver to the church on @red@Entrana@dbl@. I should hide it in a @red@large pouch @dbl@and sneak it past the monks, through the @red@Abyss@dbl@.";
+} else if (%devious_main = ^devious_seen_cutscene) {
+    $text = "@str@I have delivered the orb to the church on Entrana.||@dbl@A thief stole the church's relic. I should go back to the @red@monk @dbl@outside @red@Paterdomus @dbl@and find out more.";
+} else if (%devious_main = ^devious_searched_monk) {
+    $text = "@str@I went back to the monk outside Paterdomus and found him dead.||@dbl@I should tell the @red@High Priest @dbl@on @red@Entrana@dbl@.";
+} else if (%devious_main = ^devious_told_tiffy) {
+    $text = "@str@I have told the High Priest of Entrana what I found.||@dbl@I should report to @red@Sir Tiffy Cashien @dbl@in @red@Falador Park@dbl@.";
+} else {
+    $text = "@str@I made a bow-sword for a monk and delivered an orb to Entrana for him.||@str@A thief stole Entrana's relic, and the monk was found dead.||@str@I reported to Sir Tiffy Cashien in Falador.||@red@QUEST COMPLETE!";
+}
+
+~quest_journal("Devious Minds", $text);

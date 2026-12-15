@@ -1,0 +1,28 @@
+// Devious Minds' stages: varpbit devious_main (bits 0-7 of varp 622, devious_base).
+// 2011's: cache 786 fixes two values. Quest config 123 (masterquestvarpbit=devious_main,10,80)
+// starts the quest at 10 and completes it at 80 (^devious_complete, general/configs/quest.constant).
+// The other varpbits of the varp are the altar (devious_altar, bits 22-23: 0 altar, 1 altar with
+// the pouch on it, 2 scorched altar) and the monk (devious_monk, bits 27-28: 0 hooded monk,
+// 1 dead monk).
+^devious_not_started = 0
+^devious_started = 10
+// No source found: our own stage values, from here to ^devious_told_tiffy (the cache holds only
+// 10 and 80). Each is the next thing the 2011 wiki (Devious Minds, 2011-05-20) has the player do.
+// Bow-sword handed in and the orb given: take it to Entrana's altar in a pouch.
+^devious_given_orb = 20
+// The altar cutscene seen: the monk at Paterdomus is dead.
+^devious_seen_cutscene = 30
+// The dead monk searched: tell the High Priest.
+^devious_searched_monk = 40
+// The High Priest has sent the player to Sir Tiffy.
+^devious_told_tiffy = 50
+
+// 2011's: cache 786, varbit devious_altar and devious_monk.
+^devious_altar_plain = 0
+^devious_altar_pouch = 1
+^devious_altar_scorched = 2
+^devious_monk_hooded = 0
+^devious_monk_dead = 1
+
+// 2011's: the 2011 wiki (Devious Minds, 2011-05-20): 65 Smithing for the slender blade.
+^devious_smithing_level = 65
