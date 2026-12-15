@@ -290,6 +290,28 @@ impl DerefMut for Player {
     }
 }
 
+/// Run energy, in 1/100ths of a percent, that standing or walking gives back
+/// each tick (0.6 s) at this agility level, May 2011.
+///
+/// Sourced by the Energy wiki page (revisions 4281476, 2011-05-15, and
+/// 4295962, 2011-05-19, <https://runescape.wiki/w/Energy?oldid=4281476>):
+/// - agility 1: 0.45 a second, 27 a tick;
+/// - agility 70: full in 1 min 47 s, 56.07 a tick;
+/// - agility 90: full in 1 min 27 s, 68.97 a tick.
+///
+/// One exponential runs through all three, so the levels between are fitted,
+/// rounded to the nearest whole number. Free worlds give agility nothing
+/// ("Free players ... have a recovery rate of 0.45 energy per second"; Agility
+/// revision 4281185, 2011-05-15: the June 2009 update "caused Agility to offer
+/// no extra benefits on Free-to-play worlds").
+#[cfg(since_647)]
+fn idle_energy_per_tick(agility: u16, free_world: bool) -> u16 {
+    if free_world || agility <= 1 {
+        return 27;
+    }
+    (27.0 * (56.07_f64 / 27.0).powf((f64::from(agility) - 1.0) / 69.0)).round() as u16
+}
+
 impl Player {
     /// Creates a new player at the given coordinate with the specified identity and variables.
     ///
@@ -1148,7 +1170,11 @@ impl Player {
     ///
     /// # Call Stack
     /// **Called by:** `Engine::process_player`
-    pub fn update_energy(&mut self) -> bool {
+    pub fn update_energy(&mut self, free_world: bool) -> bool {
+        // Only revision 647 reads the world type: agility gives nothing on a
+        // free world there. Older revisions ignore it.
+        #[cfg(not(since_647))]
+        let _ = free_world;
         if self.state.delayed {
             return false;
         }
@@ -1156,9 +1182,14 @@ impl Player {
         if self.pathing.steps_taken < 2 {
             #[cfg(rev = "225")]
             let recovered = self.stats.base_levels[PlayerStat::Agility as usize] / 9 + 8;
-            #[cfg(since_244)]
+            #[cfg(all(since_244, not(since_647)))]
             // https://runescape.wiki/w/Update:Agility_improved_and_bug_fixes
             let recovered = self.stats.base_levels[PlayerStat::Agility as usize] / 6 + 8;
+            #[cfg(since_647)]
+            let recovered = idle_energy_per_tick(
+                self.stats.base_levels[PlayerStat::Agility as usize],
+                free_world,
+            );
             self.runenergy = (self.runenergy + recovered).min(10000);
         } else {
             let weight_kg = self.runweight as f64 / 1000.0;
@@ -1442,7 +1473,7 @@ mod move_speed_block_tests {
         tick(&mut p, -1, -1, false);
         p.runenergy = 50;
         p.pathing.steps_taken = 2;
-        assert!(p.update_energy());
+        assert!(p.update_energy(false));
         tick(&mut p, 1, 1, false);
         assert_eq!(stored(&p), Some(MoveSpeed::Walk as u8));
         assert_eq!(temp(&p), Some(MoveSpeed::Run as u8));
@@ -2471,12 +2502,13 @@ mod energy_tests {
         p.runenergy = 5000;
         p.pathing.steps_taken = 5; // would deplete if not delayed
         p.state.delayed = true;
-        assert!(!p.update_energy(), "delayed returns no sync signal");
+        assert!(!p.update_energy(false), "delayed returns no sync signal");
         assert_eq!(p.runenergy, 5000);
     }
 
     // ---- recovery branch (steps_taken < 2) ----
 
+    #[cfg(not(since_647))]
     #[test]
     fn standing_recovers_from_agility() {
         let mut p = make_player();
@@ -2488,7 +2520,7 @@ mod energy_tests {
         let recovered = 99 / 9 + 8;
         #[cfg(since_244)]
         let recovered = 99 / 6 + 8;
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 5000 + recovered);
     }
 
@@ -2498,9 +2530,11 @@ mod energy_tests {
         p.runenergy = 5000;
         p.pathing.steps_taken = 1; // < 2, boundary still recovers
         p.stats.base_levels[PlayerStat::Agility as usize] = 9;
-        // recovered = 9/9 + 8 = 1 + 8 = 9
-        p.update_energy();
-        assert_eq!(p.runenergy, 5009);
+        p.update_energy(false);
+        #[cfg(not(since_647))]
+        assert_eq!(p.runenergy, 5009); // 9/9 + 8
+        #[cfg(since_647)]
+        assert_eq!(p.runenergy, 5000 + idle_energy_per_tick(9, false));
     }
 
     #[test]
@@ -2509,7 +2543,7 @@ mod energy_tests {
         p.runenergy = 9995;
         p.pathing.steps_taken = 0;
         p.stats.base_levels[PlayerStat::Agility as usize] = 99; // +19
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 10000);
     }
 
@@ -2522,7 +2556,7 @@ mod energy_tests {
         p.pathing.steps_taken = 2; // running boundary
         p.runweight = 32000; // 32 kg
         // loss = floor(67 + 67*32/64) = floor(100.5) = 100
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 4900);
     }
 
@@ -2533,7 +2567,7 @@ mod energy_tests {
         p.pathing.steps_taken = 2;
         p.runweight = 0;
         // loss = floor(67 + 0) = 67
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 4933);
     }
 
@@ -2543,7 +2577,7 @@ mod energy_tests {
         p.runenergy = 5000;
         p.pathing.steps_taken = 2;
         p.runweight = -5000; // weightKg clamps up to 0
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 4933); // loss = 67
     }
 
@@ -2554,7 +2588,7 @@ mod energy_tests {
         p.pathing.steps_taken = 2;
         p.runweight = 100000; // 100 kg, clamps down to 64
         // loss = floor(67 + 67*64/64) = 134
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 4866);
     }
 
@@ -2564,7 +2598,7 @@ mod energy_tests {
         p.runenergy = 50;
         p.pathing.steps_taken = 2;
         p.runweight = 0; // loss 67 > 50
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 0);
     }
 
@@ -2578,7 +2612,10 @@ mod energy_tests {
         p.temp_move_speed = Some(MoveSpeed::Run);
         p.pathing.steps_taken = 2;
         p.runweight = 0; // depletes 50 -> 0
-        assert!(p.update_energy(), "on->off transition signals a varp sync");
+        assert!(
+            p.update_energy(false),
+            "on->off transition signals a varp sync"
+        );
         assert_eq!(p.runenergy, 0);
         assert_eq!(p.move_speed, MoveSpeed::Walk, "run forced off at 0 energy");
         assert_eq!(p.temp_move_speed, None, "temporary run cancelled below 100");
@@ -2592,7 +2629,7 @@ mod energy_tests {
         p.pathing.steps_taken = 2;
         p.runweight = 0; // depletes 50 -> 0
         assert!(
-            !p.update_energy(),
+            !p.update_energy(false),
             "no transition means no redundant varp sync"
         );
         assert_eq!(p.runenergy, 0);
@@ -2607,7 +2644,7 @@ mod energy_tests {
         p.temp_move_speed = Some(MoveSpeed::Run);
         p.pathing.steps_taken = 2;
         p.runweight = 0; // 150 - 67 = 83, below 100 but above 0
-        assert!(!p.update_energy(), "run still on -> no sync signal");
+        assert!(!p.update_energy(false), "run still on -> no sync signal");
         assert_eq!(p.runenergy, 83);
         assert_eq!(
             p.move_speed,
@@ -2626,7 +2663,7 @@ mod energy_tests {
         p.move_speed = MoveSpeed::Run;
         p.temp_move_speed = Some(MoveSpeed::Walk);
         p.pathing.steps_taken = 1;
-        p.update_energy();
+        p.update_energy(false);
         assert!(p.runenergy < 100);
         assert_eq!(p.temp_move_speed, Some(MoveSpeed::Walk));
     }
@@ -2639,7 +2676,7 @@ mod energy_tests {
         p.temp_move_speed = Some(MoveSpeed::Run);
         p.pathing.steps_taken = 2;
         p.runweight = 0; // 5000 - 67 = 4933, well above 100
-        assert!(!p.update_energy());
+        assert!(!p.update_energy(false));
         assert_eq!(p.move_speed, MoveSpeed::Run);
         assert_eq!(p.temp_move_speed, Some(MoveSpeed::Run));
     }

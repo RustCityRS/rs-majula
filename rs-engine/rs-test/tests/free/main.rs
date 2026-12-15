@@ -11,6 +11,9 @@
 /// This binary's worlds are free-to-play.
 #[allow(dead_code)]
 const MEMBERS: bool = false;
+#[cfg(since_647)]
+#[path = "../members/idle_energy.rs"]
+mod idle_energy;
 
 #[path = "../members/random_events.rs"]
 mod random_events;
