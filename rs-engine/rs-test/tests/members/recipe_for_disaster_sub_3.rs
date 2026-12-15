@@ -14,7 +14,7 @@ use rs_pack::cache::VarValue;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::server;
-use rs_test::talk::converse;
+use rs_test::talk::{converse, talk_to};
 use rs_ver::TypeId;
 
 /// Pirate Pete's loc (`hundred_pirate_base`), map l29_83 tile 6,11.
@@ -199,5 +199,245 @@ fn the_quest_list_row_opens_the_journal() {
         let all: String = texts.iter().map(|(_, t)| t.as_str()).collect::<Vec<_>>().join(" ");
         assert!(all.contains("Recipe for Disaster: Freeing Pirate Pete"), "{all:?}");
         assert!(all.contains("QUEST COMPLETE"), "{all:?}");
+    });
+}
+
+// ---- Part 2: the cook, the ingredients and the fishcake ----
+
+/// Lumbridge castle's cook-o-matic (`cooksquestrange`, loc 114), 1x2.
+const RANGE: (u16, u16, u16) = (114, 3212, 3215);
+
+fn varp_named(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let v = engine.cache.varps.get_by_debugname(name).unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+}
+
+fn set_varp_named(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let v = engine.cache.varps.get_by_debugname(name).unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(value));
+}
+
+/// Backpack contents from slot 0 on.
+fn hold(engine: &mut Engine, client: &HarnessClient, items: &[&str]) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let ids: Vec<TypeId> = items.iter().map(|n| obj(engine, n)).collect();
+    let pack = engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap();
+    for slot in 0..28 {
+        pack.set(slot, TypeId::NULL, 0);
+    }
+    for (slot, id) in ids.into_iter().enumerate() {
+        pack.set(slot as u16, id, 1);
+    }
+}
+
+fn total(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let id = obj(engine, name);
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(id)
+}
+
+/// Item `from` (slot) used on item `to` (slot).
+fn use_item(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    from: (u16, &str),
+    to: (u16, &str),
+) {
+    let (a, b) = (obj(engine, from.1), obj(engine, to.1));
+    client.if_button_t(BACKPACK, from.0, a, BACKPACK, to.0, b);
+    for _ in 0..4 {
+        engine.cycle();
+        client.packets();
+    }
+}
+
+fn at_cook(engine: &mut Engine, name: &str, stage: u32) -> (HarnessClient, u16) {
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning(name).expect("login");
+    engine.cycle();
+    set_varp_named(engine, &client, "cookquest", 2);
+    set_varpbit(engine, &client, "hundred_pirate_quest_var", stage);
+    let cook = engine.cache.npcs.get_by_debugname("cook").unwrap().id;
+    let (nid, x, y, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == cook)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.y(), c.z())
+        })
+        .expect("the Cook is spawned");
+    let (sx, sz) = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, y, 0x100 | 0x200000))
+        .expect("a tile beside the Cook");
+    engine.harness_telejump(client.pid, sx, y, sz);
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    client.packets();
+    (client, nid)
+}
+
+/// At stage 10 the Cook reads out the recipe (stage 15); each topic asked
+/// unlocks its ingredient step.
+#[test]
+fn the_cook_teaches_the_recipe() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at_cook(engine, "rfd_cook_menu", 10);
+        talk_to(&mut client, nid);
+        let said = converse(
+            engine,
+            &mut client,
+            &[
+                "Where do I get Ground Cod?",
+                "Where do I get Ground Kelp?",
+                "Where do I get Ground Giant",
+                "Where do I get Breadcrumbs?",
+                "Thanks!",
+            ],
+            400,
+        );
+        assert!(said.said("Ground Giant Crab Meat and Breadcrumbs"), "{said:?}");
+        assert_eq!(varpbit_named(engine, &client, "hundred_pirate_quest_var"), 15);
+        for bit in [
+            "hundred_pirate_cod_intro",
+            "hundred_pirate_kelp_intro",
+            "hundred_pirate_meat_intro",
+            "hundred_pirate_crumb_intro",
+        ] {
+            assert_eq!(varpbit_named(engine, &client, bit), 1, "{bit}");
+        }
+    });
+}
+
+/// With all four ground ingredients in the pack, the Cook says it is easy
+/// and the quest reaches the cook-ready stage (60).
+#[test]
+fn the_cook_with_all_ingredients() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at_cook(engine, "rfd_cook_all", 15);
+        hold(
+            engine,
+            &client,
+            &[
+                "hundred_pirate_ground_cod",
+                "hundred_pirate_ground_kelp",
+                "hundred_pirate_ground_giant_crab_meat",
+                "hundred_pirate_breadcrumbs",
+            ],
+        );
+        talk_to(&mut client, nid);
+        let said = converse(engine, &mut client, &[], 400);
+        assert!(said.said("really IS that easy"), "{said:?}");
+        assert_eq!(varpbit_named(engine, &client, "hundred_pirate_quest_var"), 60);
+    });
+}
+
+/// Grind, slice, combine, then cook the raw fishcake on the range.
+#[test]
+fn from_the_cook_to_a_cooked_fishcake() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at_cook(engine, "rfd_fishcake", 10);
+        talk_to(&mut client, nid);
+        converse(
+            engine,
+            &mut client,
+            &[
+                "Where do I get Ground Cod?",
+                "Where do I get Ground Kelp?",
+                "Where do I get Ground Giant",
+                "Where do I get Breadcrumbs?",
+                "Thanks!",
+            ],
+            400,
+        );
+        hold(
+            engine,
+            &client,
+            &[
+                "pestle_and_mortar",
+                "knife",
+                "raw_cod",
+                "hundred_pirate_kelp",
+                "hundred_pirate_giant_crab_meat",
+                "bread",
+            ],
+        );
+        use_item(engine, &mut client, (0, "pestle_and_mortar"), (2, "raw_cod"));
+        assert_eq!(total(engine, &client, "hundred_pirate_ground_cod"), 1);
+        use_item(engine, &mut client, (0, "pestle_and_mortar"), (3, "hundred_pirate_kelp"));
+        assert_eq!(total(engine, &client, "hundred_pirate_ground_kelp"), 1);
+        use_item(
+            engine,
+            &mut client,
+            (0, "pestle_and_mortar"),
+            (4, "hundred_pirate_giant_crab_meat"),
+        );
+        assert_eq!(
+            total(engine, &client, "hundred_pirate_ground_giant_crab_meat"),
+            1
+        );
+        use_item(engine, &mut client, (1, "knife"), (5, "bread"));
+        assert_eq!(total(engine, &client, "hundred_pirate_breadcrumbs"), 1);
+        let slot_of = |engine: &Engine, name: &str| -> u16 {
+            let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+            let id = obj(engine, name);
+            let pack = engine
+                .harness_player(client.pid)
+                .unwrap()
+                .invs
+                .get(&inv)
+                .unwrap();
+            (0..28).find(|&s| pack.has_at(s, id)).expect("item held")
+        };
+        let a = slot_of(engine, "hundred_pirate_ground_cod");
+        let b = slot_of(engine, "hundred_pirate_ground_kelp");
+        use_item(
+            engine,
+            &mut client,
+            (a, "hundred_pirate_ground_cod"),
+            (b, "hundred_pirate_ground_kelp"),
+        );
+        assert_eq!(total(engine, &client, "hundred_pirate_raw_fishcake"), 1);
+        assert_eq!(total(engine, &client, "hundred_pirate_ground_cod"), 0);
+
+        let raw = obj(engine, "hundred_pirate_raw_fishcake");
+        let slot = slot_of(engine, "hundred_pirate_raw_fishcake");
+        engine.harness_telejump(client.pid, 3211, 0, 3214);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+        client.op_loc_t(RANGE.1, RANGE.2, TypeId::from(RANGE.0), BACKPACK, slot, raw);
+        for _ in 0..20 {
+            engine.cycle();
+            client.packets();
+        }
+        assert_eq!(total(engine, &client, "hundred_pirate_raw_fishcake"), 0);
+        assert_eq!(total(engine, &client, "hundred_pirate_fishcake"), 1);
     });
 }
