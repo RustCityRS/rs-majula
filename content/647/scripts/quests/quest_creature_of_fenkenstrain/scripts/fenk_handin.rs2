@@ -1,0 +1,87 @@
+// Handing the parts in to Dr. Fenkenstrain, and the needle and thread that follow.
+// 2011's: Transcript:Creature_of_Fenkenstrain, runescape.wiki oldid=12401228, "Delivering the
+// Goods" and "Two Kinds of Crafts" (ASCII dashes and ellipses, as the quest's earlier lines).
+// No source found: that the parts are handed in by talking to him or by using them on him (both
+// are), the order he answers them in, what he says to a part handed in twice (nothing: a part
+// already in is not taken), that thread is taken in whatever amount is held up to five, and the
+// task's repeat line (in the lightning part).
+
+[label,fenk_stage_one]
+if (inv_total(inv, fenk_arms) > 0 | inv_total(inv, fenk_legs) > 0 | inv_total(inv, fenk_torso) > 0 | inv_total(inv, fenk_head_full) > 0) {
+    @fenk_hand_in;
+}
+@fenk_fenky_repeat;
+
+[label,fenk_hand_in]
+~chatplayer("<p,neutral>I have some body parts for you.");
+if (inv_total(inv, fenk_arms) > 0 & %fenk_arms ! 1) {
+    inv_del(inv, fenk_arms, 1);
+    %fenk_arms = 1;
+    ~chatnpc("<p,neutral>Great, you've brought me some arms.");
+}
+if (inv_total(inv, fenk_legs) > 0 & %fenk_legs ! 1) {
+    inv_del(inv, fenk_legs, 1);
+    %fenk_legs = 1;
+    ~chatnpc("<p,neutral>Excellent, you've brought me some legs.");
+}
+if (inv_total(inv, fenk_torso) > 0 & %fenk_torso ! 1) {
+    inv_del(inv, fenk_torso, 1);
+    %fenk_torso = 1;
+    ~chatnpc("<p,neutral>Splendid, you've brought me a torso.");
+}
+if (inv_total(inv, fenk_head_full) > 0 & %fenk_head ! 1) {
+    inv_del(inv, fenk_head_full, 1);
+    %fenk_head = 1;
+    ~chatnpc("<p,neutral>Fantastic, you've brought me a head.");
+}
+if (%fenk_arms = 1 & %fenk_legs = 1 & %fenk_torso = 1 & %fenk_head = 1) {
+    %fenk_quest = ^fenk_parts_in;
+    ~send_quest_progress(^questlist_fenk, %fenk_quest, ^fenk_complete);
+    ~chatnpc("<p,neutral>Superb! Those are all the parts I need. Now to sew them together... Oh bother! I haven't got a needle or thread! Go and get me a needle, and I'll need 5 lots of thread.");
+}
+
+[opnpcu,fenk_fenkenstrain]
+if (%fenk_quest = ^fenk_started) {
+    if (last_useitem = fenk_head_empty) {
+        ~chatnpc("<p,neutral>I can't use this head, <displayname>. It's missing the most important part - the old grey matter.");
+    } else if (last_useitem = fenk_arms | last_useitem = fenk_legs | last_useitem = fenk_torso | last_useitem = fenk_head_full) {
+        @fenk_hand_in;
+    }
+} else if (%fenk_quest = ^fenk_parts_in) {
+    if (last_useitem = needle | last_useitem = thread) {
+        @fenk_needle_thread;
+    }
+}
+
+[label,fenk_stage_two]
+if (inv_total(inv, needle) > 0 & %fenk_needle ! 1 | inv_total(inv, thread) > 0 & %fenk_threads_given < 5) {
+    @fenk_needle_thread;
+}
+~chatnpc("<p,neutral>Where are my needle and thread, <displayname>?");
+
+[label,fenk_needle_thread]
+if (inv_total(inv, needle) > 0 & %fenk_needle ! 1) {
+    inv_del(inv, needle, 1);
+    %fenk_needle = 1;
+    ~chatnpc("<p,neutral>Ah, a needle. Wonderful.");
+}
+if (inv_total(inv, thread) > 0 & %fenk_threads_given < 5) {
+    def_int $give = min(inv_total(inv, thread), calc(5 - %fenk_threads_given));
+    inv_del(inv, thread, $give);
+    %fenk_threads_given = calc(%fenk_threads_given + $give);
+    ~chatnpc("<p,neutral>Some thread. Excellent.");
+}
+if (%fenk_needle = 1 & %fenk_threads_given = 5) {
+    %fenk_quest = ^fenk_sewn;
+    ~send_quest_progress(^questlist_fenk, %fenk_quest, ^fenk_complete);
+    mes("Fenkenstrain uses the needle and thread to sew the body parts together. Soon, a hideous creature lies inanimate on the ritual table.");
+    ~chatnpc("<p,neutral>Perfect. But I need one more thing from you - flesh and bones by themselves do not make life.");
+    ~chatplayer("<p,neutral>Really?");
+    ~chatnpc("<p,neutral>I have honed to perfection an ancient ritual that will give life to this creature, but for this I must harness the very power of Nature.");
+    ~chatplayer("<p,neutral>And what power is this?");
+    ~chatnpc("<p,neutral>The power of lightning.");
+    ~chatplayer("<p,neutral>Sorry, can't make lightning, you've got the wrong <text_gender("man", "woman")>-");
+    ~chatnpc("<p,neutral>Silence your insolent tongue! The storm that brews overhead will create the lightning. What I need you to do is to repair the lightning conductor on the balcony above.");
+    ~chatplayer("<p,neutral>Repair the lightning conductor, right. Can I have a break, soon? By law I'm entitled to 15 minutes every-");
+    ~chatnpc("<p,neutral>Repair the conductor and BEGONE!!");
+}

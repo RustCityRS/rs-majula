@@ -1,0 +1,108 @@
+// The Experiment cavern: the two tombstones (fenk_coffin, op1 Push, op2 Search) into it, the
+// ladders out (the shared ladder script), the mausoleum gate and the chest beyond it.
+// 2011's: the cache (786) places the tombstones, the gate (fenk_mausoleum_door, 5170, op1 Open),
+// the open gate (5171) and the chest (fenk_chest_open, op1 Search); the star amulet is the quest's
+// item (fenk_star_amulet) and %fenk_unlocked_cavern, %fenk_coffin and the key (fenk_mausoleum_key,
+// "Cavern key") are the quest's own flags and item.
+// No source found: the wording of the unlock, which tombstone needs the unlock (both do here), the
+// cave tiles the Push lands on (the free tile beside each cave ladder), that the gate is passed
+// once with the key and then stays open for the quest (%fenk_coffin), how long it stays open, and
+// the chest's spare key (given only to who has passed the gate and holds no key).
+
+// The castle's tombstone, in the west of the castle's grounds (3574,3526).
+[oplocu,fenk_coffin]
+if (last_useitem = fenk_star_amulet) {
+    %fenk_unlocked_cavern = 1;
+}
+
+[oploc1,fenk_coffin]
+if (%fenk_unlocked_cavern ! 1) {
+    return;
+}
+if (loc_coord = 0_55_55_54_6) {
+    p_telejump(0_55_155_57_7);
+} else if (loc_coord = 0_54_55_49_51) {
+    p_telejump(0_54_155_47_50);
+}
+
+[oploc1,fenk_mausoleum_door]
+if (%fenk_coffin = 1) {
+    loc_change(fenk_mausoleum_door_open, 100);
+    return;
+}
+if (inv_total(inv, fenk_mausoleum_key) < 1) {
+    return;
+}
+inv_del(inv, fenk_mausoleum_key, 1);
+%fenk_coffin = 1;
+loc_change(fenk_mausoleum_door_open, 100);
+
+[oploc1,fenk_chest_open]
+if (%fenk_coffin ! 1 | inv_total(inv, fenk_mausoleum_key) > 0) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+inv_add(inv, fenk_mausoleum_key, 1);
+
+// The Experiments: the big one (fenk_experiment_1, level 51) hangs the key on its collar and
+// drops it; the others drop the default.
+[ai_queue1,fenk_experiment_1] ~npc_default_retaliate_ap;
+[ai_queue1,fenk_experiment_2] ~npc_default_retaliate_ap;
+[ai_queue1,fenk_experiment_3] ~npc_default_retaliate_ap;
+
+[ai_queue3,fenk_experiment_1]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+obj_add(npc_coord, fenk_mausoleum_key, 1, ^lootdrop_duration);
+
+[ai_queue3,fenk_experiment_2]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+[ai_queue3,fenk_experiment_3]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+// The mausoleum's three graves (fenk_grave, op2 Dig): a spare part each, once.
+// No source found: which grave gives which part, and the dig's wording (none is said).
+[oploc2,fenk_grave]
+if (inv_total(inv, spade) < 1 | %fenk_quest ! ^fenk_started) {
+    return;
+}
+if (loc_coord = 0_54_55_46_56) {
+    if (%fenk_arms = 1 | inv_total(inv, fenk_arms) > 0) {
+        return;
+    }
+    ~fenk_dig_part(fenk_arms);
+} else if (loc_coord = 0_54_55_48_57) {
+    if (%fenk_legs = 1 | inv_total(inv, fenk_legs) > 0) {
+        return;
+    }
+    ~fenk_dig_part(fenk_legs);
+} else if (loc_coord = 0_54_55_50_56) {
+    if (%fenk_torso = 1 | inv_total(inv, fenk_torso) > 0) {
+        return;
+    }
+    ~fenk_dig_part(fenk_torso);
+}
+
+[proc,fenk_dig_part](obj $part)
+if (inv_freespace(inv) < 1) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+anim(human_dig, 0);
+p_delay(2);
+inv_add(inv, $part, 1);

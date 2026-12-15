@@ -6,7 +6,8 @@
 [opnpc1,fenk_fenkenstrain]
 switch_int (%fenk_quest) {
     case ^fenk_not_started : @fenk_fenky_apply;
-    case ^fenk_started : @fenk_fenky_repeat;
+    case ^fenk_started : @fenk_stage_one;
+    case ^fenk_parts_in : @fenk_stage_two;
     case default : return;
 }
 
