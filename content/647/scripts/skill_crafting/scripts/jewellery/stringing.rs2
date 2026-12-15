@@ -12,6 +12,10 @@ switch_obj (last_useitem)
             return;
         }
         @string_amulet(last_useslot);
+    case papyrus :
+        if (%zep_quest = ^zep_origami) {
+            @zep_make_structure;
+        }
     case regicide_barrel_lid :
         mes("The wool is too thin to fit well, maybe if I weave a load of it together it will work.");
         return;
