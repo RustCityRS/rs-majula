@@ -70,6 +70,4 @@ if (%wanted_main >= ^wanted_savant & %wanted_main < ^wanted_complete & %wanted_d
     mes("Lord Daquarius shouts: Stop! I will tell you what you want! Please... leave my men be...");
 }
 
-[ai_queue3,black_knight]
-~wanted_black_knight_killed;
-@black_knight_drops;
+// Called from the base [ai_queue3,black_knight] (drop tables/scripts/black_knight.rs2): one handler per trigger.
