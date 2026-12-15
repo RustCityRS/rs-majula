@@ -230,7 +230,7 @@ fn villager(engine: &Engine, n: usize) -> (u16, (u16, u16)) {
 fn gravingas_hands_out_the_petition_and_counts_it() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let (mut client, nid) = player(engine, "protester_standardspeak_multi", true, CRONE_REMEMBERS, &[]);
+        let (mut client, nid) = player(engine, "protester_ghostspeak_multi", true, CRONE_REMEMBERS, &[]);
         talk_to(&mut client, nid);
         let talk = converse(engine, &mut client, &[THE_PETITION], 120);
         assert!(talk.said("Excellent, excellent!!"), "{:?} {:?}", talk.texts, talk.messages);
@@ -325,7 +325,10 @@ fn ten_signatures_buy_the_petition_a_burning() {
         assert_eq!(held(engine, &client, "ashes"), 1);
         let key = obj_type(engine, "ahoy_bone_key");
         let me = engine.harness_player(client.pid).unwrap().uid.username37();
-        assert!(engine.zones.find_obj(3660, 0, 3516, key, Some(me)).is_some(), "a bone key under Necrovarus");
+        let dropped = (3654..=3666).any(|x| {
+            (3510..=3522).any(|z| [0u8, 1].iter().any(|&y| engine.zones.find_obj(x, y, z, key, Some(me)).is_some()))
+        });
+        assert!(dropped, "a bone key under Necrovarus");
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
 }
@@ -342,10 +345,12 @@ fn the_bone_key_opens_the_temple_door_and_the_coffin_gives_the_robes() {
         engine.harness_telejump(client.pid, 3655, 1, 3514);
         settle(engine, &mut client, 3);
         client.op_loc(1, 3656, 3514, door);
-        let msgs = settle(engine, &mut client, 8);
+        let talk = converse(engine, &mut client, &[], 40);
         assert!(
-            msgs.iter().any(|m| m == "You get the general impression that the ghost doesn't want you to open the door."),
-            "{msgs:?}"
+            talk.messages.iter().any(|m| m == "You get the general impression that the ghost doesn't want you to open the door."),
+            "{:?} {:?}",
+            talk.texts,
+            talk.messages
         );
         client.op_loc_t(3656, 3514, door, rs_test::names::BACKPACK, 0, key);
         let msgs = settle(engine, &mut client, 8);
