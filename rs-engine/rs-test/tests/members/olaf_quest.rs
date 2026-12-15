@@ -328,6 +328,7 @@ fn olaf_delivery_fire_map() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "olaf_b");
         set_varp(engine, &client, "olaf_var", 20);
+        set_varp(engine, &client, "olaf_extra_var", 1); // the fire goes out at accept
         give(engine, &client, 0, "olaf_woodcarvinga", 1);
         give(engine, &client, 1, "olaf_woodcarvingb", 1);
         assert_eq!(extra_bits(engine, &client, 2, 3), 0);
