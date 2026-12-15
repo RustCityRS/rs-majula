@@ -12,6 +12,11 @@ if(inzone(0_45_46_40_54, 0_45_46_43_55, coord) = true) {
     }
 }
 
+// Olaf's Quest: dig beside the windswept tree once Sven's map is in hand
+if (%olaf_quest_var >= ^olafq_map_given & distance(coord, 0_42_58_60_22) <= 3) {
+    @olaf_dig;
+}
+
 // Everything else
 p_arrivedelay;
 p_stopaction;

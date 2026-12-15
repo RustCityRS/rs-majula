@@ -1,0 +1,110 @@
+// Olaf's Quest, the cave under the windswept tree (2011 wiki, Olaf's Quest).
+
+// The spade's dig beside the tree once Sven's map is in hand (spade.rs2 jumps here).
+[label,olaf_dig]
+p_arrivedelay;
+anim(human_dig, 0);
+mes("You dig a hole...");
+p_delay(2);
+mes("...and fall into a dark and slimy pit!");
+p_telejump(^olaf_cave_entrance);
+
+// The boulder at the cave mouth rolls aside and lets the player out.
+[opnpc1,olaf2_cave_boulder]
+@olaf_cave_exit;
+
+[oploc1,olaf2_dungeon_exit_left]
+@olaf_cave_exit;
+
+[oploc1,olaf2_dungeon_exit_right]
+@olaf_cave_exit;
+
+[label,olaf_cave_exit]
+p_arrivedelay;
+mes("You push the boulder.");
+anim(olaf2_human_boulder_push, 0);
+if (npc_find(coord, olaf2_cave_boulder, 5, 0) = true) {
+    npc_anim(olaf2_cave_boulder_roll, 0);
+}
+p_delay(2);
+mes("You squeeze through the narrow crack in the cliff face.");
+p_delay(1);
+p_telejump(^olaf_tree_exit);
+mes("You exit the cave. From this side you can't even make out how to get into the cave!");
+mes("You'll likely need to dig to get back inside.");
+
+// The Skeleton Fremennik of the cave carry the gate's key.
+[ai_queue3,olaf2_undead_viking_lvl40]
+@olaf_viking_death;
+[ai_queue3,olaf2_undead_viking_lvl40_b]
+@olaf_viking_death;
+[ai_queue3,olaf2_undead_viking_lvl40_c]
+@olaf_viking_death;
+[ai_queue3,olaf2_undead_viking_lvl50]
+@olaf_viking_death;
+[ai_queue3,olaf2_undead_viking_lvl50_b]
+@olaf_viking_death;
+[ai_queue3,olaf2_undead_viking_lvl50_c]
+@olaf_viking_death;
+[ai_queue3,olaf2_undead_viking_lvl60]
+@olaf_viking_death;
+[ai_queue3,olaf2_undead_viking_lvl60_b]
+@olaf_viking_death;
+
+[label,olaf_viking_death]
+gosub(npc_death);
+if (npc_findhero = false) {
+    return;
+}
+obj_add(npc_coord, olaf2_gate_key_1, 1, ^lootdrop_duration);
+
+[opobj3,olaf2_gate_key_1]
+if (inv_total(inv, olaf2_gate_key_1) > 0) {
+    mes("You already have one of those keys.");
+    return;
+}
+@pickup_obj;
+
+// The picture wall of skulls: four levers each turn two of the four skull disks.
+[oploc1,olaf2_skull_puzzle_wall]
+if (%olaf2_gate_completed = 1) {
+    return;
+}
+if_openmain(olaf2_skull_puzzle);
+p_delay(0);
+
+[if_button1,olaf2_skull_puzzle:olaf2_lever_right] @olaf_lever(1, 2);
+[if_button1,olaf2_skull_puzzle:olaf2_lever_top] @olaf_lever(2, 3);
+[if_button1,olaf2_skull_puzzle:olaf2_lever_left] @olaf_lever(3, 4);
+[if_button1,olaf2_skull_puzzle:olaf2_lever_bottom] @olaf_lever(4, 1);
+
+[label,olaf_lever](int $a, int $b)
+anim(olaf2_skull_lever, 0);
+~olaf_disk_turn($a);
+~olaf_disk_turn($b);
+
+[proc,olaf_disk_turn](int $disk)
+switch_int ($disk) {
+    case 1 : %olaf2_gate_disk_1 = modulo(calc(%olaf2_gate_disk_1 + 1), 4);
+    case 2 : %olaf2_gate_disk_2 = modulo(calc(%olaf2_gate_disk_2 + 1), 4);
+    case 3 : %olaf2_gate_disk_3 = modulo(calc(%olaf2_gate_disk_3 + 1), 4);
+    case 4 : %olaf2_gate_disk_4 = modulo(calc(%olaf2_gate_disk_4 + 1), 4);
+}
+
+[if_button1,olaf2_skull_puzzle:olaf2_lever_confirm]
+if (%olaf2_gate_disk_1 = ^olaf_disk_solved & %olaf2_gate_disk_2 = ^olaf_disk_solved & %olaf2_gate_disk_3 = ^olaf_disk_solved & %olaf2_gate_disk_4 = ^olaf_disk_solved) {
+    %olaf2_gate_completed = 1;
+    mes("Something in the wall goes 'clunk'.");
+    if_close;
+    if (loc_find(0_42_158_19_35, olaf2_skull_puzzle_wall) = true) {
+        loc_change(olaf2_skull_puzzle_wall_open, 100);
+    }
+    return;
+}
+%olaf2_gate_disk_1 = 0;
+%olaf2_gate_disk_2 = 0;
+%olaf2_gate_disk_3 = 0;
+%olaf2_gate_disk_4 = 0;
+anim(olaf2_trap_wall_hit_head, 0);
+mes("A rock on a stick swings out of the wall and strikes you in the head.");
+~damage_self(^olaf_puzzle_damage);
