@@ -7949,13 +7949,20 @@ transmit=yes
 scope=perm
 
 // 2177
-[varplayer_2177]
+[ahoy_disguise]
+// Ghosts Ahoy: the bedsheet worn (our own, no source): 0 none, 1 plain sheet, 2 green sheet.
+type=int
 
 // 2178
-[varplayer_2178]
+[ahoy_last_villager]
+// Ghosts Ahoy: the ghost villager last asked for a signature (the wiki, 2011: asking the same one twice in a row).
+type=npc_uid
 
 // 2179
-[varplayer_2179]
+[ahoy_petition_given]
+// Ghosts Ahoy: Gravingas has handed out the petition form this session (our own, no source). It tells his first
+// talk from a lost form.
+type=int
 
 // 2180
 [uf_logout_tile]
@@ -8001,18 +8008,3 @@ type=string
 [varplayer_2189]
 type=string
 
-// 9
-[ahoy_disguise]
-// Ghosts Ahoy: the bedsheet worn (our own, no source): 0 none, 1 plain sheet, 2 green sheet.
-type=int
-
-// 10
-[ahoy_last_villager]
-// Ghosts Ahoy: the ghost villager last asked for a signature (the wiki, 2011: asking the same one twice in a row).
-type=npc_uid
-
-// 11
-[ahoy_petition_given]
-// Ghosts Ahoy: Gravingas has handed out the petition form this session (our own, no source). It tells his first
-// talk from a lost form.
-type=int
