@@ -7,6 +7,10 @@
 // Unsourced: the "Can you explain the Gaze of Saradomin to me?" and "Can I buy some armour?"
 // answers (the transcript marks them "Non-quest dialogue"), so those options are not offered.
 [opnpc1,rd_teleporter_guy]
+// Devious Minds: the report to Tiffy comes first (quest_devious_minds.rs2).
+if (%devious_main = ^devious_told_tiffy) {
+    @devious_tiffy_report;
+}
 if (%wanted_main = ^wanted_not_started) {
     @wanted_tiffy_start;
 }
