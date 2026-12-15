@@ -1,0 +1,300 @@
+// Sir Tiffy Cashien (cache npc rd_teleporter_guy, id 2290; the same man 289's Recruitment Drive
+// uses) as Wanted! has him. Every line is the runescape.wiki transcript of the quest,
+// "Transcript:Wanted!" (https://runescape.wiki/w/Transcript:Wanted!), Starting the Quest, Falador
+// Park: The Crisis and Mission details. The stage values between 1 and 11 are not in any source:
+// the cache gives only wanted_main 0, 1 and 11 (quest config wanted_quest), so ^wanted_* in
+// quest_wanted.constant are this file's own order of the transcript.
+// Unsourced: the "Can you explain the Gaze of Saradomin to me?" and "Can I buy some armour?"
+// answers (the transcript marks them "Non-quest dialogue"), so those options are not offered.
+[opnpc1,rd_teleporter_guy]
+// Devious Minds: the report to Tiffy comes first (quest_devious_minds.rs2).
+if (%devious_main = ^devious_told_tiffy) {
+    @devious_tiffy_report;
+}
+if (%wanted_main = ^wanted_not_started) {
+    @wanted_tiffy_start;
+}
+if (%wanted_main = ^wanted_complete) {
+    // No source found: what he says after the quest; the transcript has none.
+    ~chatnpc("<p,neutral>What ho! Jolly good show on that Solus business, what?");
+    return;
+}
+def_int $option = ~p_choice2("Ask about the Wanted! quest", 1, "Goodbye.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Goodbye.");
+    return;
+}
+switch_int (%wanted_main) {
+    case ^wanted_started :
+        if (%wanted_joke_option = 1) {
+            @wanted_tiffy_crisis_squire;
+        }
+        @wanted_tiffy_remind_task;
+    case ^wanted_declined : @wanted_tiffy_crisis_declined;
+    case ^wanted_crisis : @wanted_tiffy_crisis_remind;
+    case ^wanted_deputised : @wanted_tiffy_mission;
+    case ^wanted_briefed : @wanted_tiffy_orb_offer;
+    case ^wanted_orb : @wanted_tiffy_after_orb;
+    case default : @wanted_tiffy_after_savant;
+}
+
+[label,wanted_tiffy_start]
+// Requirements of the 2011 wiki quest page (rs-majula-spec 647/quests/wanted_quest.toml): 33
+// quest points, Rune Mysteries, Priest in Peril. Not checked, for want of a verified variable:
+// Recruitment Drive's complete value (no script in 647) and "partial Lost Tribe".
+~chatnpc("<p,quiz>What ho, <text_gender("sirrah", "milady")>. Jolly good show on the old training grounds thingy, what?");
+def_int $option = ~p_choice2("Do you have any jobs for me yet?", 1, "Goodbye.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Goodbye.");
+    return;
+}
+~chatplayer("<p,quiz>Do you have any quests for a hard-working adventurer?");
+if (%qp < 33 | %runemysteries ! ^runemysteries_complete | %priestperil < ^priestperil_complete) {
+    // No source found: Tiffy's words to a player short of the requirements.
+    mes("You need 33 quest points and to have completed Rune Mysteries and Priest in Peril to start this quest.");
+    return;
+}
+~chatnpc("<p,quiz>Well, old <text_gender("boy", "gal")>, looking at the old dossier we have on you here there seems to be a tiny problem, what?");
+~chatplayer("<p,quiz>Problem? What problem? Er... and you have a dossier on me?");
+~chatnpc("<p,neutral>Well, of course we have a dossier on you. We have a dossier on everyone! It's our job, dontchaknow!");
+~chatplayer("<p,quiz>Um, okay... So what's the problem?");
+~chatnpc("<p,quiz>Well, now, it seems we made a tiny blunder when we first contacted you to join the Temple Knights, what?");
+~chatnpc("<p,quiz>Entirely our own fault - could have been avoided and all that - but a bit of a show-stopper, what?");
+~chatplayer("<p,quiz>What is?");
+~chatnpc("<p,neutral>Well, <text_gender("lad", "lass")>, here's the thing: Only members of the White Knights may join the Temple Knights. By ancient decree, dontchaknow.");
+if (%spy = 4) {
+    ~chatplayer("<p,neutral>What? But I am a member of the White Knights! I went and did that stuff with the cabbage and the potion! And I've already done your stupid little mind test thing!");
+    ~chatplayer("<p,neutral>You can't get rid of me that easily!");
+} else {
+    ~chatplayer("<p,neutral>What? But I've already done your stupid little mind test thing! You can't get rid of me that easily!");
+}
+~chatnpc("<p,neutral>Calm yourself down, <text_gender("lad", "lass")>. We have no intention of 'getting rid of you', we are very keen on seeing you join us.");
+~chatplayer("<p,quiz>Then what's the problem?");
+if (%spy = 4) {
+    ~chatnpc("<p,neutral>Well, it's like this: Although you have performed a mission on behalf of the White Knights, you were never actually working for them.");
+    ~chatnpc("<p,quiz>As I say, when our order was founded, we were expected to take the best of the best, and it was assumed that anyone worth having on the team would have been a White Knight already, what?");
+} else {
+    ~chatnpc("<p,quiz>Well, it's like this: When our order was founded, we were expected to take the best of the best, and it was assumed that anyone worth having on the team would have been a White Knight already, what?");
+}
+~chatnpc("<p,quiz>Sadly, this is not the case anymore, and the fact that you have to serve as a squire to a White Knight for a minimum period of five years before you can actually become one tends to put off those adventurers with a short attention span, what?");
+~chatplayer("<p,quiz>You want me to be a squire for five years?");
+~chatnpc("<p,happy>Haw, haw, haw! No, no, goodness me, no!");
+~chatnpc("<p,neutral>Five years is a very long period of time, nowadays - anything could happen in that time, and we need capable <text_gender("men", "women")> like yourself as soon as possible.");
+~chatnpc("<p,neutral>No, I had a bit of a chat with Sir Vey and we came up with... a different solution to the problem. Assuming you're still interested, of course.");
+// The quest overview: "Not right now" or "Accept quest".
+def_int $accept = ~p_choice2("Not right now", 1, "Accept quest", 2);
+if ($accept = 1) {
+    ~chatplayer("<p,neutral>No, to be honest I'm getting sick of all these excuses and procrastination. Plus being an inititiate was nowhere near as fun as I thought it would be.");
+    ~chatplayer("<p,neutral>I'd rather just go off by myself and kill stuff for cash.");
+    ~chatnpc("<p,neutral>Well, sorry to hear you say that old <text_gender("boy", "gal")>, but I can't hold it against you.");
+    ~chatnpc("<p,quiz>You will of course still be entitled to all that we can provide you with at an initiate level, but sadly you will never advance beyond that in our order. Was there anything you wanted?");
+    return;
+}
+~chatplayer("<p,neutral>I'm still up for joining the Temple Knights, I just don't really feel like spending five years running around shining peoples boots for them.");
+~chatnpc("<p,happy>Haw Haw Haw! I quite understand, what? No, don't worry, we were doing a little research into the White Knight Charter, and found an interesting loophole, what?");
+~chatplayer("<p,quiz>Loophole? What kind of loophole?");
+~chatnpc("<p,quiz>Well, you don't need to worry about the details, you just do as I tell you and it will all work out for us both, what?");
+~chatplayer("<p,neutral>I guess... I don't really like blindly following orders though...");
+~wanted_set_progress(^wanted_started);
+@wanted_tiffy_plan;
+
+[label,wanted_tiffy_plan]
+~chatplayer("<p,quiz>So what exactly do you want me to do?");
+~chatnpc("<p,neutral>Well now, it's really very simple. I want you to go to Sir Amik, tell him that you have decided to not join the Temple Knights, and that you have decided to become a White Knight instead.");
+~chatnpc("<p,neutral>He will then offer you to join as a squire; You will then decline his offer, and ask if you can be deputised instead.");
+~chatplayer("<p,neutral>Okaaaay....");
+~chatnpc("<p,neutral>If you run into any problems with that, come and see me.");
+@wanted_tiffy_plan_menu;
+
+[label,wanted_tiffy_plan_menu]
+def_int $option = ~p_choice3("How will all that help?", 1, "Do I really have to quit the Temple Knights?", 2, "What am I supposed to be doing again?", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>I don't exactly understand how that will help me become a White Knight...");
+    if (%spy = 4) {
+        ~chatnpc("<p,neutral>Many centuries ago, the founders of the White Knights realized that in times of crisis, a long waiting period for new Knights could be disastrous for the kingdom, so they added a clause to the founding charter that would allow any citizen who has performed an act in the name of the White Knight to become deputised on a purely temporary basis to a full-fledged White Knight.");
+    } else {
+        ~chatnpc("<p,neutral>Ah, your curiosity does you credit old <text_gender("boy", "gal")>! Let me tell you a little history lesson.");
+        ~chatnpc("<p,neutral>Many centuries ago, the founders of the White Knights realised that in times of crisis, a long waiting period for new Knights could be disastrous for the kingdom, so they added a clause to the founding charter that would allow any noteworthy citizen to become deputised on a purely temporary basis to a full-fledged White Knight.");
+    }
+    ~chatplayer("<p,quiz>So how does that affect me?");
+    if (%spy = 4) {
+        ~chatnpc("<p,neutral>Well now, your actions in the Black Knights' Fortress on behalf of the White Knights make you eligible to be deputised.");
+    } else {
+        ~chatnpc("<p,neutral>Well now, any one of the various acts of heroism you've performed in service to the kingdom makes you eligible to be deputised.");
+    }
+    ~chatnpc("<p,neutral>Besides, you passed the trials to become a Temple Knight, what? If you're good enough to join the elite, then we'd not hesitate to deputise you into the White Knights.");
+    ~chatplayer("<p,quiz>But if deputisation's only temporary, and I have to be a 'proper' White Knight to then become a Temple Knight, doesn't that mean that I am still going to have to squire for Amik for five years?");
+    ~chatnpc("<p,quiz>Ah, well this is where the beauty of the plan lies, dontchaknow?");
+    ~chatnpc("<p,neutral>Once you have been deputised, for the time that you are still working for their order, you are subject to all of the same rules and regulations that normal White Knights are, which means you are also eligible for battlefield promotions.");
+    ~chatplayer("<p,neutral>I... don't understand...");
+    ~chatnpc("<p,neutral>Let me put it like this; As a deputy you will be considered the lowest possible rank of White Knight, and may be removed entirely from their order at a whim.");
+    ~chatnpc("<p,neutral>However, should you achieve some great feat while serving as a White Knight that you would be eligible for a promotion from, then by their own rules you would then have to be raised to a higher level within their order, and it would therefore become impossible to remove your rank, or make you no longer a deputy.");
+    ~chatplayer("<p,quiz>So I get to be a White Knight without having to do five years of pointless busywork?");
+    ~chatnpc("<p,quiz>Indeed. We Temple Knights have our reputation for a reason, dontchaknow?");
+    ~chatplayer("<p,quiz>Okay, I guess that makes sense... But we're not in a time of crisis, so doesn't that mean I won't actually get deputised?");
+    ~chatnpc("<p,neutral>Ah, do not concern yourself with THAT old <text_gender("boy", "gal")>; Crisis is such a subjective term, and as you will find out when you join us fully in the Temple Knights, there is always some potential crisis or other brewing.");
+    ~chatnpc("<p,neutral>If we weren't as good at our jobs as we were, almost every day would be a day of crisis!");
+    ~chatnpc("<p,neutral>All we really need to do is allow the old White Knights to handle a problem that we would normally deal with, and that should be a sufficient crisis to allow you to be deputised, dontchaknow.");
+    @wanted_tiffy_plan_menu;
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Do I really need to quit the Temple Knights? You seem pretty cool, and I really like the armour...");
+    ~chatnpc("<p,happy>Haw Haw Haw!");
+    ~chatnpc("<p,neutral>No, not at all, this is merely a ruse; Sir Amik knows full well that his authority over our organisation is limited, so he will not deputise you unless he thinks that you are entirely unaffiliated with us.");
+    ~chatnpc("<p,neutral>You are simply going to tell him that you have decided not to join us so that he will in turn deputise you to join the White Knights!");
+    ~chatnpc("<p,neutral>We of course still want you to join us, it is just a little... misdirection.");
+    @wanted_tiffy_plan_menu;
+}
+@wanted_tiffy_remind_task;
+
+[label,wanted_tiffy_remind_task]
+~chatplayer("<p,quiz>What am I supposed to be doing again?");
+~chatnpc("<p,neutral>You are to go to Sir Amik Varze, leader of the White Knights of Falador, and are to tell him that you have decided not to join the Temple Knights.");
+~chatnpc("<p,neutral>We will send him a messenger confirming this. He will offer you the opportunity to become his squire, you are to decline, and ask if you can be deputised instead.");
+~chatnpc("<p,quiz>If you run into any problems with that, you are then to come and see me for further advice. Understood?");
+~chatplayer("<p,neutral>Um, yeah, I think so...");
+
+// Falador Park: The Crisis. Squire branch first.
+[label,wanted_tiffy_crisis_squire]
+~chatplayer("<p,neutral>I did it Tiffy! I became Sir Amik's squire! That means in just five short years I can be a White Knight!");
+~chatnpc("<p,happy>...What? I told you to decline!");
+~chatplayer("<p,quiz>Yeeeesssssss.... But I thought it would be more fun to do this?");
+~chatnpc("<p,neutral>*sigh* This is a less than illustrious start to your career with us <displayname>.");
+~chatnpc("<p,neutral>Never mind, all is not lost, I have sent word to Amik that a dangerous criminal we once thought exiled is on the loose again, and that he should send all available White Knights to confront him.");
+~chatnpc("<p,neutral>This should give him enough of a scare to deputise you immediately. Go and speak to Amik again, and then immediately come back here, we will need to prepare you for your mission.");
+~wanted_set_progress(^wanted_crisis);
+
+[label,wanted_tiffy_crisis_declined]
+~chatplayer("<p,neutral>Hello again Tiffy. I've just spoken to Amik, and he says he's fine for me to be deputised as a White Knight, there just needs to be a crisis first.");
+~chatplayer("<p,quiz>I assume you can arrange a small crisis for me?");
+~chatnpc("<p,happy>Haw Haw Haw, fitting right in with the Temple Knight way of thinking, what?");
+~chatnpc("<p,neutral>Well as a matter of fact, I will not have to organise anything, there is a particularly vicious and dangerous criminal currently at loose!");
+~chatnpc("<p,quiz>I have already notified Sir Amik through the usual channels, so just go and speak to him quickly, then pop back here and we'll get you equipped for the hunt, what?");
+~chatplayer("<p,quiz>You know...Is all this back and forth strictly necessary?");
+~chatplayer("<p,neutral>I don't mean to sound ungrateful for the help you're giving me here, but you could have just got this sorted out before sending me off there in the first place!");
+~chatnpc("<p,quiz>Ah, yes, well most awfully sorry about all the running around you've been doing old bean, but when it comes to our line of work, sometimes the indirect route is the best, what?");
+~chatplayer("<p,neutral>I don't understand...? And stop calling me bean! I am not a vegetable, I am a human bean, er, being!");
+~chatnpc("<p,neutral>Awfully sorry dear heart, it's just a term of affection, what? Anyway... The criminal is a very dangerous fellow, and has some very dangerous friends.");
+~chatnpc("<p,neutral>If he has no reason to suspect you to be working for us, then he will be a little sloppier than he otherwise might be, because he will assume you to be one of those stupid white knights.");
+~chatnpc("<p,quiz>We want this man caught, for the good of the country, and if we need to fool a few people into thinking you're nothing to do with us, and you have to do a little extra walking, then that's what is going to happen, what?");
+~chatplayer("<p,neutral>I guess... But this spy stuff is a lot more boring than it sounded at first...");
+~wanted_set_progress(^wanted_crisis);
+
+[label,wanted_tiffy_crisis_remind]
+~chatplayer("<p,quiz>Hi Tiffy. What am I supposed to be doing again?");
+~chatnpc("<p,neutral>Go and report to Sir Amik for 'orders'. You will be unsurprised to find out he will now be prepared to deputise you.");
+~chatnpc("<p,quiz>After you have spoken to him return here immediately, your life will be at risk without our assistance, and we don't want you dying on your first mission for us, what?");
+
+// Mission details (Sir Amik has deputised the player).
+[label,wanted_tiffy_mission]
+~chatplayer("<p,neutral>Tiffy, it worked exactly to plan! Sir Amik deputised me to take care of this Solus Doolally dude, so let's go get him!");
+~chatnpc("<p,neutral>His name is Solus Dellagar, and honestly, he is one of the most dangerous men on the planet.");
+~chatnpc("<p,neutral>Not only is he extremely adept at magic, he is also quite prepared to use that magic at a moments notice, because he is quite, quite mad.");
+~chatplayer("<p,quiz>So... Dragonhide armour and an elemental shield and I'm laughing?");
+~chatnpc("<p,neutral>No, no, no. Listen to me boy; You are under NO CIRCUMSTANCES to engage him directly in combat!");
+~chatnpc("<p,neutral>You are to act as our agent and track him down, when you have managed to corner him somewhere then we will send in a field recovery team directly to take him away without incident.");
+~chatnpc("<p,neutral>I cannot stress this enough; You are to observe and locate, you are NOT to enter a combat situation!");
+~chatplayer("<p,quiz>Riiiiight... So I'm just going to scout him out for you then. Any tips on how to find him?");
+~chatnpc("<p,quiz>Well old boy, we will need to equip you for the task, but you'll need to get something for me first, what?");
+~chatplayer("<p,quiz>What kind of stuff?");
+~chatnpc("<p,quiz>Well, we teach our operatives the value of their equipment by making them pay for it, what?");
+~chatnpc("<p,neutral>You have two choices here, you can either give me cash directly, and I will hand it over, or you can bring me the raw materials and I will make you one.");
+~wanted_set_progress(^wanted_briefed);
+@wanted_tiffy_orb_choice;
+
+[label,wanted_tiffy_orb_choice]
+// "What would you like to do?" Buy One / Have One Made.
+def_int $option = ~p_choice2("Buy One", 1, "Have One Made", 2);
+if ($option = 1) {
+    @wanted_tiffy_orb_offer;
+}
+// No source found: the transcript marks "Have One Made" as missing; the lines are those of the
+// "Talking to him again before making the communication orb" section.
+@wanted_tiffy_orb_make;
+
+[label,wanted_tiffy_orb_offer]
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,neutral>Well we in the Temple Knights have some specific equipment for situations such as this dontchaknow, but you'll need to free up some inventory space first!");
+    return;
+}
+~chatnpc("<p,quiz>It's 10,000 coins for the Temple Knight Communication Orb. You have that kind of money with you?");
+if (inv_total(inv, coins) < 10000) {
+    ~chatplayer("<p,neutral>I don't have that kind of money with me...");
+    @wanted_tiffy_orb_make_offer;
+}
+~chatplayer("<p,neutral>Oh yeah, I got your money.");
+~chatnpc("<p,quiz>Then you wish to purchase a Temple Knight Communication Orb?");
+def_int $option = ~p_choice2("Yes", 1, "No", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Actually, no thanks.");
+    ~chatnpc("<p,quiz>As you wish, what?");
+    return;
+}
+~chatplayer("<p,neutral>Yes");
+inv_del(inv, coins, 10000);
+@wanted_tiffy_give_orb;
+
+[label,wanted_tiffy_orb_make_offer]
+~chatnpc("<p,quiz>Perhaps you would like to just bring me the components of it then, what?");
+@wanted_tiffy_orb_make;
+
+[label,wanted_tiffy_orb_make]
+if (inv_total(inv, lawrune) >= 1 & inv_total(inv, molten_glass) >= 1 & inv_total(inv, slayer_gem) >= 1) {
+    ~chatplayer("<p,neutral>I have all three components for you to make me a Communication Orb out of now Tiffy.");
+    ~chatnpc("<p,happy>Excellent! You wish me to make you one now then, what?");
+    def_int $option = ~p_choice2("Yes", 1, "No", 2);
+    if ($option = 2) {
+        ~chatplayer("<p,neutral>Actually, no thanks.");
+        ~chatnpc("<p,quiz>As you wish, what?");
+        return;
+    }
+    if (inv_freespace(inv) < 1 & inv_total(inv, lawrune) < 1) {
+        return;
+    }
+    inv_del(inv, lawrune, 1);
+    inv_del(inv, molten_glass, 1);
+    inv_del(inv, slayer_gem, 1);
+    @wanted_tiffy_give_orb;
+}
+~chatnpc("<p,neutral>Bring me one Law Rune, one Slayer Gem and one piece of Molten Glass and I will make you a Communication Orb.");
+if (inv_total(inv, lawrune) >= 1 | inv_total(inv, molten_glass) >= 1 | inv_total(inv, slayer_gem) >= 1) {
+    ~chatplayer("<p,quiz>Can I give you the components I have with me now?");
+    ~chatnpc("<p,quiz>Heavens, boy! I am not a pawn shop, to be holding bits and pieces for you while you go off and do something else! No, no you bring me all three components at the same time, what?");
+}
+~chatplayer("<p,neutral>Okay Tiffy.");
+
+[label,wanted_tiffy_give_orb]
+inv_add(inv, wanted_crystal_ball, 1);
+~objbox(wanted_crystal_ball, "Sir Tiffy hands you a Temple Knight Communication Orb.", 250, 0, 0);
+~chatnpc("<p,neutral>Here, take this Communications Orb, or 'CommOrb' for short.");
+~chatnpc("<p,neutral>It is a precise magical mechanism that we can use to track him, by sending data of the surrounding area back to one of our information operatives at the Temple Knight headquarters.");
+~chatnpc("<p,neutral>Your information operative is known as Savant, I suggest you contact them using your CommOrb at your earliest convenience.");
+~chatnpc("<p,neutral>They will be able to send you any useful data about Solus directly through it for your perusal, dontchaknow.");
+~chatplayer("<p,neutral>Okay, thanks Tiffy!");
+~wanted_set_progress(^wanted_orb);
+
+[label,wanted_tiffy_after_orb]
+// Before the orb is made or after it: the transcript has both lines.
+if (inv_total(inv, wanted_crystal_ball) < 1) {
+    ~chatplayer("<p,quiz>Hi Tiffy. What am I supposed to be doing again?");
+    ~chatnpc("<p,neutral>Bringing me either cash or items so that I can equip you for your mission correctly.");
+    @wanted_tiffy_orb_offer;
+}
+~chatplayer("<p,quiz>Hi Tiffy. What am I supposed to be doing again?");
+~chatnpc("<p,neutral>You are hunting for Solus Dellagar, the evil criminal mastermind.");
+~chatnpc("<p,neutral>I suggest you contact Savant through your CommOrb and see if she can send you any relevant information about your assignment.");
+
+[label,wanted_tiffy_after_savant]
+if (%wanted_mission19complete = 1 & %wanted_main < ^wanted_complete) {
+    ~chatplayer("<p,happy>I did it Tiffy! I brought Solus in for capture!");
+    ~chatnpc("<p,neutral>Had a little help doing it though, didn't you, what?");
+    ~chatplayer("<p,neutral>Yes... But I did all the legwork...");
+    ~chatnpc("<p,happy>Haw Haw Haw! That you did Initiate, that you did. Now take that hat of Solus over to Sir Amik, and we can begin to process your application form as a Temple Knight again, what?");
+    ~chatplayer("<p,happy>Okay Tiffy, I'll be back in a jiffy!");
+    return;
+}
+~chatplayer("<p,quiz>Hi Tiffy. What am I supposed to be doing again?");
+~chatnpc("<p,neutral>Liase with Savant about the best way to track Solus, what? And... good luck.");
+
+[proc,wanted_set_progress](int $stage)
+%wanted_main = $stage;
+~send_quest_progress(^questlist_wanted, %wanted_main, ^wanted_complete);

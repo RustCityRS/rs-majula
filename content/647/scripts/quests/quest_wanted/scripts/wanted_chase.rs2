@@ -1,0 +1,410 @@
+// The chase after the first scan (runescape.wiki Transcript:Wanted!, Scanning the second
+// location, Camelot, Champion's Guild, Scanning the fourth location, Falador Castle, Scanning
+// in Oziach's Armour in Edgeville, Scanning the sixth location, Rune Essence Mine: Ending the hunt
+// and Communicating with Savant after defeating Solus).
+// State (cache varpbits only): wanted_mission1complete..6complete are the scans done so far;
+// the clue after scan 1, 3 and 5 is a random item whose location is the one-hot wanted_mission2..17;
+// scan 2 gives the cape, scan 4 the spear, scan 6 the noted essence (the three items the
+// transcript names for those scans). wanted_mission18 marks the summoned Black Knight, wanted_mission19
+// the fight at the mine and wanted_mission19complete Solus defeated. Item to mission and
+// location choices are our own (For-Tyler list).
+[proc,wanted_scans_done]()(int)
+def_int $n = 0;
+if (%wanted_mission1complete = 1) $n = 1;
+if (%wanted_mission2complete = 1) $n = 2;
+if (%wanted_mission3complete = 1) $n = 3;
+if (%wanted_mission4complete = 1) $n = 4;
+if (%wanted_mission5complete = 1) $n = 5;
+if (%wanted_mission6complete = 1) $n = 6;
+return($n);
+
+[proc,wanted_scan_mark](int $n)
+if ($n = 1) %wanted_mission1complete = 1;
+if ($n = 2) %wanted_mission2complete = 1;
+if ($n = 3) %wanted_mission3complete = 1;
+if ($n = 4) %wanted_mission4complete = 1;
+if ($n = 5) %wanted_mission5complete = 1;
+if ($n = 6) %wanted_mission6complete = 1;
+
+[proc,wanted_square](coord $sw)(boolean)
+return(inzone($sw, movecoord($sw, 63, 0, 63), coord));
+
+[proc,wanted_clue_clear]
+%wanted_mission2 = 0;
+%wanted_mission3 = 0;
+%wanted_mission4 = 0;
+%wanted_mission5 = 0;
+%wanted_mission6 = 0;
+%wanted_mission7 = 0;
+%wanted_mission8 = 0;
+%wanted_mission9 = 0;
+%wanted_mission10 = 0;
+%wanted_mission11 = 0;
+%wanted_mission12 = 0;
+%wanted_mission13 = 0;
+%wanted_mission14 = 0;
+%wanted_mission15 = 0;
+%wanted_mission16 = 0;
+%wanted_mission17 = 0;
+
+[proc,wanted_clue_set](int $i)
+~wanted_clue_clear;
+
+if ($i = 2) %wanted_mission2 = 1;
+if ($i = 3) %wanted_mission3 = 1;
+if ($i = 4) %wanted_mission4 = 1;
+if ($i = 5) %wanted_mission5 = 1;
+if ($i = 6) %wanted_mission6 = 1;
+if ($i = 7) %wanted_mission7 = 1;
+if ($i = 8) %wanted_mission8 = 1;
+if ($i = 9) %wanted_mission9 = 1;
+if ($i = 10) %wanted_mission10 = 1;
+if ($i = 11) %wanted_mission11 = 1;
+if ($i = 12) %wanted_mission12 = 1;
+if ($i = 13) %wanted_mission13 = 1;
+if ($i = 14) %wanted_mission14 = 1;
+if ($i = 15) %wanted_mission15 = 1;
+if ($i = 16) %wanted_mission16 = 1;
+if ($i = 17) %wanted_mission17 = 1;
+
+[proc,wanted_clue_get]()(int)
+if (%wanted_mission2 = 1) return(2);
+if (%wanted_mission3 = 1) return(3);
+if (%wanted_mission4 = 1) return(4);
+if (%wanted_mission5 = 1) return(5);
+if (%wanted_mission6 = 1) return(6);
+if (%wanted_mission7 = 1) return(7);
+if (%wanted_mission8 = 1) return(8);
+if (%wanted_mission9 = 1) return(9);
+if (%wanted_mission10 = 1) return(10);
+if (%wanted_mission11 = 1) return(11);
+if (%wanted_mission12 = 1) return(12);
+if (%wanted_mission13 = 1) return(13);
+if (%wanted_mission14 = 1) return(14);
+if (%wanted_mission15 = 1) return(15);
+if (%wanted_mission16 = 1) return(16);
+if (%wanted_mission17 = 1) return(17);
+return(0);
+
+[proc,wanted_clue_obj](int $i)(namedobj)
+if ($i = 2) return(greenmans_ale);
+if ($i = 3) return(bluewizhat);
+if ($i = 4) return(slayer_earmuffs);
+if ($i = 5) return(goblin_armour);
+if ($i = 6) return(feud_karidian_fakebeard);
+if ($i = 7) return(fur);
+if ($i = 8) return(eye_patch);
+if ($i = 9) return(gnome_hat_cream);
+if ($i = 10) return(castlewars_ticket);
+if ($i = 11) return(viking_cloak_green);
+if ($i = 12) return(horsey_brown);
+if ($i = 13) return(giant_frog_legs);
+if ($i = 14) return(blessedsnake);
+if ($i = 15) return(red_vine_worm);
+if ($i = 16) return(banana);
+if ($i = 17) return(rune_platebody);
+return(greenmans_ale);
+
+[proc,wanted_clue_zone](int $i)(coord)
+if ($i = 2) return(0_43_49_0_0);
+if ($i = 3) return(0_48_49_0_0);
+if ($i = 4) return(0_53_55_0_0);
+if ($i = 5) return(0_46_54_0_0);
+if ($i = 6) return(0_51_50_0_0);
+if ($i = 7) return(0_41_51_0_0);
+if ($i = 8) return(0_40_48_0_0);
+if ($i = 9) return(0_38_54_0_0);
+if ($i = 10) return(0_38_48_0_0);
+if ($i = 11) return(0_41_57_0_0);
+if ($i = 12) return(0_48_50_0_0);
+if ($i = 13) return(0_49_149_0_0);
+if ($i = 14) return(0_45_54_0_0);
+if ($i = 15) return(0_41_54_0_0);
+if ($i = 16) return(0_45_49_0_0);
+if ($i = 17) return(0_47_54_0_0);
+return(0_43_49_0_0);
+
+// Where the player must stand for the scan after the given number of scans done.
+[proc,wanted_clue_here](int $done)(boolean)
+if ($done = 2) return(~wanted_square(0_49_52_0_0));
+if ($done = 4) return(~wanted_square(0_51_150_0_0));
+if ($done = 6) return(~wanted_square(0_45_75_0_0));
+return(~wanted_square(~wanted_clue_zone(~wanted_clue_get)));
+
+[proc,wanted_give](namedobj $obj, int $count)
+if (inv_freespace(inv) < 1 & oc_stackable($obj) = false) {
+    obj_add(coord, $obj, $count, 300);
+    mes("Your inventory is full, so it falls to the ground.");
+    return;
+}
+inv_add(inv, $obj, $count);
+
+// Savant's "It's ..." lines for the item the scan caught (transcript branches; none for the
+// banana and the rune platebody, "Dialogue missing").
+[proc,wanted_clue_branch](int $i)
+
+if ($i = 2) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's a beer?");
+    ~chatplayer("<p,neutral>I doubt he's getting drunk in hiding...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>That type of beer is only sold in one place that I know of");
+}
+if ($i = 3) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's...a wizard hat?");
+    ~chatplayer("<p,quiz>So he is improving his dress sense you think?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I think it's more likely he happens to be in an area where there are many wizards around.");
+}
+if ($i = 4) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's... ear muffs?");
+    ~chatplayer("<p,quiz>Why on gielinor would he be wearing those?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well, they are standard equipment for any slayer looking to kill Banshees...");
+}
+if ($i = 5) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's... goblin armour?");
+    ~chatplayer("<p,quiz>Goblin armour? Why would he wear that?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well, it must be a place here there is a lot of it around for it to have been caught in his teleport...");
+}
+if ($i = 6) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's...a fake beard?");
+    ~chatplayer("<p,quiz>What the...? You think he is in disguise somewhere?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I've seen this design of beard before... But I cannot remember where...");
+}
+if ($i = 7) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's... fur?");
+    ~chatplayer("<p,quiz>Fur? How does that help us find him?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well, this is not fur directly from an animal, look it has been prepared for sale...");
+}
+if ($i = 8) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's... an eye patch?");
+    ~chatplayer("<p,quiz>Do you think he might be injured?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>No, I think he must be somewhere where there are a lot of people who wear eye patches...");
+}
+if ($i = 9) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's... a hat?");
+    ~chatplayer("<p,quiz>How does a hat help us?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I'm sorry, I don't know. Maybe somewhere where hats like this are common?");
+}
+if ($i = 10) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's... a ticket?");
+    ~chatplayer("<p,neutral>I am sure I have seen tickets like that somewhere before...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well, wherever it is that you have seen them, I would guess he is nearby!");
+}
+if ($i = 11) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's... a cloak?");
+    ~chatplayer("<p,neutral>Very stylish, but it doesn't seem to be his colour.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I don't think he would have been wearing it... But he might be nearby somewhere that sells this type of cloak.");
+}
+if ($i = 12) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's... a toy horse?");
+    ~chatplayer("<p,neutral>What a weird thing to be carrying...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well <displayname>, bear in mind that it might just be an object that as in the vicinity rather than something he was carrying...");
+}
+if ($i = 13) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's... some big frogs legs?");
+    ~chatplayer("<p,happy>The frog those came from must be huge!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I have heard rumours of giant frogs in a subterranean area...");
+}
+if ($i = 14) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's... an unholy symbol!");
+    ~chatplayer("<p,neutral>The symbol of Zamorak? That tells us nothing.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Yes, sadly there are many Zamorakians in these lands...But it must be somewhere of special significance...");
+}
+if ($i = 15) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's... a worm?");
+    ~chatplayer("<p,quiz>Maybe he's doing a little fishing?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>No, this is a very specific worm, that is only found in one place.");
+}
+
+[proc,wanted_clue_random]
+def_int $i = add(2, random(16));
+~wanted_clue_set($i);
+~wanted_give(~wanted_clue_obj($i), 1);
+~wanted_clue_branch($i);
+
+[proc,wanted_blackout_delay]
+~fade_out;
+p_delay(2);
+
+
+// Returns true when the scan was at the right place and has been handled.
+[proc,wanted_chase_scan]()(boolean)
+def_int $done = ~wanted_scans_done;
+if ($done = 0 | %wanted_mission19 = 1 | %wanted_mission19complete = 1) return(false);
+if (~wanted_clue_here($done) = false) return(false);
+~wanted_scan_mark(add($done, 1));
+if ($done = 1) {
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>You again???");
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>I warn you, if you interfere with my plans I will see you suffer!");
+    ~chatplayer("<p,neutral>Solus! I am here by authority of the White Knights of Falador!");
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Ha! Like I care!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Okay, I am attempting to block his teleport...");
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Oh, we have a little magical skill do we?");
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Then let's see how you deal with this!");
+    spotanim_pl(wanted_teleport, 0, 0);
+    p_delay(2);
+    p_telejump(0_43_54_5_21);
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Argh!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I should have known he would try something like that!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I'm sorry <displayname>, I should have stopped him using that spell...");
+    ~chatplayer("<p,neutral>That doesn't matter right now Savant, did you get a reading of where his teleport was coming from?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>The spell is still running, wait a moment... There!");
+    ~chatplayer("<p,neutral>Well?");
+    ~wanted_clue_clear;
+    ~wanted_give(cape_of_legends, 1);
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's a cape...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I'm not sure how much help in tracking him that is.");
+    ~chatplayer("<p,neutral>More than you might think Savant. This type of cape used to be called the Cape of Champions...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well I still don't know what help that is, but if you have an idea where he might be you should head there immediately.");
+    return(true);
+}
+if ($done = 2) {
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Well now, I am beginning to get sick of your constant interference!");
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Or at least I would be if you weren't so laughably easy to escape from.");
+    ~wanted_blackout_delay;
+    ~chatplayer("<p,neutral>*cough* Savant? *cough* I can't... *cough*");
+    ~chatplayer("<p,neutral>He threw some kind of smoke at me or something...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Don't worry about It <displayname>, he may have escaped AGAIN, but I still have him on my tracking spell...");
+    ~fade_in;
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Okay, the smoke's cleared, and you don't seem to have been damaged by it!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>You're lucky I think, reading show it was highly poisonous!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Let's see if I grabbed anything useful from him while he was teleporting...");
+    ~wanted_clue_random;
+    ~chatplayer("<p,neutral>Okay, I'm on my way. This Solus guy is really beginning to get on my nerves!");
+    return(true);
+}
+if ($done = 3) {
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>This is getting very tiresome!");
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Little White Knight, I command powers beyond your imagination!");
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>If you do not cease pursuing me, I will be forced to use them upon you!");
+    ~chatplayer("<p,neutral>You can't threaten me old man...");
+    ~chatplayer("<p,neutral>Dead or alive, you're coming with me.");
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>This charade bores me!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral><displayname> I am reading a huge power surge from Solus, be very careful...");
+    spotanim_pl(wanted_teleport, 0, 0);
+    if (stat(hitpoints) > 3) ~damage_self(sub(multiply(stat(hitpoints), 10), 30));
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral><displayname>!!!");
+    ~wanted_clue_clear;
+    p_telejump(0_46_52_5_21);
+    ~chatplayer("<p,neutral>Ow! What happened?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I managed to shield you from most of his attack and bring you back to Falador Castle, but you are lucky I was monitoring. That could have killed you!");
+    ~chatplayer("<p,neutral>I don't understand though Savant, you said he could only be in a few places simultaneously...");
+    ~chatplayer("<p,neutral>But he keeps getting away! And he keeps moving around!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>You're right <displayname>, I don't know how he is doing it...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>But he can't run forever, and every time he tries something against you, I can update your CommOrb to prevent it.");
+    ~chatplayer("<p,neutral>So he isn't going to shoot me like that again?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>No, <displayname>. I am sorry that I let him hurt you like that...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>But keep chasing him, together we are going to bring him to justice!");
+    ~chatplayer("<p,neutral>You're right about that, there's no way I'm letting him get away with treating me like that!");
+    ~chatplayer("<p,neutral>So did we get any clues to his real location from that last scan?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>That's the spirit <displayname>! Just awaiting the data to come through...");
+    ~wanted_give(cave_goblin_bone_spear, 1);
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's... a very strange weapon?");
+    ~chatplayer("<p,neutral>I recognise that...");
+    ~chatplayer("<p,neutral>It's the type of spear used by the Dorgeshuun goblins.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>The who? I've never heard of them before...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well, if you know who or what they are, you should go and see them, Solus must be nearby!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>You should probably take a minute to restock on supplies and heal up though <displayname>.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I know we can find him and bring him to justice, but we don't want you dying while doing so!");
+    ~chatplayer("<p,neutral>Okay Savant, I'll heal up, then go looking for him amongst the Dorgeshuun.");
+    return(true);
+}
+if ($done = 4) {
+    ~chatnpc_specific("Woman", wanted_solus_fake_woman, "<p,happy>Oh thank you, you have freed me!");
+    ~chatplayer("<p,neutral>W-what? Who are you?");
+    ~chatnpc_specific("Woman", wanted_solus_fake_woman, "<p,sad>Oh, I am but a poor maiden kidnapped by the evil Solus!");
+    ~chatnpc_specific("Woman", wanted_solus_fake_woman, "<p,happy>But you chased him so hard, that now I am free...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral><displayname>, I am getting some strange readings from this 'maiden'...");
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Muhahaha! Sucker!");
+    anim(human_death, 0);
+    ~damage_self(10);
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Sorry <displayname>, I should have spotted his little trick earlier.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Are you okay? That looked like a nasty sucker punch...");
+    ~chatplayer("<p,neutral>Oooohhhh...");
+    ~chatplayer("<p,neutral>Did anyone get the number of that wagon?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Don't worry <displayname>, I am reconfiguring your CommOrb to compensate for any camouflage magics.");
+    ~chatplayer("<p,neutral>Please tell me you have a reading on his actual location by now, this chasing him around the houses is becoming irritating...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>No, but every time he escapes you I am shutting down his teleport to a specific area.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I think we are on the final stretch now <displayname>!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I will be able to shut his teleports down permanently in 2, perhaps 3, more scans...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Keep up the chase <displayname>! We nearly have him cornered!");
+    ~chatplayer("<p,neutral>Uh... Out of interest, what am I going to do with an insane super-powerful murderous mage when he's cornered?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Leave that to me and the Temple Knights <displayname>.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Just follow your orders and continue the chase, and his days are numbered.");
+    ~chatplayer("<p,neutral>Well okay then, where should I head now?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Examining readings now...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Let's see what we managed to snag in the scan this time!");
+    ~wanted_clue_random;
+    ~chatplayer("<p,neutral>Okay, I'm on my way - and Solus had better watch out, I am up to here with his annoying tricks!");
+    return(true);
+}
+if ($done = 5) {
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Well you ARE a persistent <text_gender("fellow", "madam")> aren't you?");
+    ~chatplayer("<p,neutral>I am here to take you in Solus. You can forget your little tricks.");
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Little tricks, you say? Well how about this one!");
+    ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Say hello to my little friend! And goodbye to me!");
+    npc_add(map_findsquare(coord, 0, 3, ^map_findsquare_lineofsight), wanted_summoned_black_knight, 500);
+    %npc_aggressive_player = uid;
+    npc_setmode(opplayer2);
+    %wanted_mission18 = 1;
+    ~chatnpc_specific("Black Knight", wanted_summoned_black_knight, "<p,angry>Solus commands you to die now!");
+    return(true);
+}
+// The seventh scan, at the Rune Essence mine.
+%wanted_mission19 = 1;
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>There he is!");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Okay, I've blocked all exits from this place except for Temple Knight teleports...");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I think we finally have him!");
+~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Argh! I am so sick of your interference!");
+~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>I think it is time we end this once and for all!");
+~chatplayer("<p,neutral>Agreed.");
+~chatplayer("<p,neutral>In the name of the White Knights of Falador, and of the Temple Knights of Saradomin, I am placing you under arrest!");
+~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Oh yes?");
+~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>You and what army?");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>This one, Solus!");
+def_int $i = 0;
+while ($i < 15) {
+    npc_add(map_findsquare(coord, 0, 6, ^map_findsquare_lineofsight), wanted_white_ranger, 500);
+    $i = calc($i + 1);
+}
+~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>Ha!");
+~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>You'll never take me alive!");
+spotanim_pl(wanted_teleport, 0, 0);
+npc_findallany(coord, 10, ^vis_off);
+while (npc_findnext = true) {
+    if (npc_type = wanted_white_ranger) npc_del;
+}
+~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>You... You meddlesome... You meddlesome freak!");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral><displayname>, Solus is very weakened, and we don't have any more fighters to spare!");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Take him out now! This might be your only chance!");
+npc_add(map_findsquare(coord, 0, 3, ^map_findsquare_lineofsight), wanted_solus_attackable, 1000);
+%npc_aggressive_player = uid;
+npc_setmode(opplayer2);
+return(true);
+
+[ai_queue3,wanted_summoned_black_knight]
+gosub(npc_death);
+if (p_finduid(%npc_aggressive_player) = true) {
+    queue(wanted_knight_dead, 0, 0);
+}
+
+[queue,wanted_knight_dead]
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Okay, we have our scan results...");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It's some kind of highly magically susceptible rock...");
+~chatnpc_specific("Savant", wanted_savant, "<p,quiz>Isn't that the same rock that you gave that Zamorakian mage in Varrock?");
+~chatplayer("<p,happy>Yeah it is, which means I know where he is, and how to get there!");
+~chatplayer("<p,neutral>It's a mine for Rune Essence, but there are only supposed to be a few people who know how to get there...");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Let's worry about that later; Go get Solus!");
+
+[ai_queue3,wanted_solus_attackable]
+gosub(npc_death);
+if (p_finduid(%npc_aggressive_player) = true) {
+    queue(wanted_solus_dead, 0, 0);
+}
+
+[queue,wanted_solus_dead]
+%wanted_mission19complete = 1;
+~wanted_give(wanted_solus_trophy, 1);
+mes("You siege his hat as a trophy!");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Now that Solus is defeated you should take his hat to Sir Amik to prove that you were responsible.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Now let's head back...");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>...and may I say:");
+~chatnpc_specific("Savant", wanted_savant, "<p,happy>VERY well done, <displayname>. Very well done indeed.");

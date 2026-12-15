@@ -7,6 +7,7 @@ switch_obj(last_useitem) {
 
 [opheldu,bow_string]
 switch_obj(last_useitem) {
+    case devious_slenderblade : @devious_string_blade;
     case default :
         if (oc_category(last_useitem) = unstrung_bow) {
             @string_bow(last_useitem);

@@ -1,0 +1,305 @@
+// Devious Minds (2011-only: 289 has no such quest). Sources: the 2011 wiki's Devious Minds
+// (2011-05-20, oldid 528327) for the walkthrough and rewards; the wiki's transcript for the lines
+// (rs-majula-spec 647/quests/devious_minds.toml); cache 786 for the quest (config 123), the
+// varpbits, the objs, npcs, locs and their ops. Lines the spec marks single-source are kept as
+// that source has them.
+
+// The monk outside Paterdomus: devious_monk_hooded shows devious_monk_hooded_visable while
+// devious_monk is 0 (multinpc), so both are scripted.
+[opnpc1,devious_monk_hooded] @devious_monk_talk;
+[opnpc1,devious_monk_hooded_visable] @devious_monk_talk;
+
+[label,devious_monk_talk]
+if (%devious_monk = ^devious_monk_dead) {
+    @devious_monk_search;
+}
+if (%devious_main = ^devious_not_started) {
+    ~chatnpc("<p,neutral>Good day to you, adventurer. Could you spare the time to help me?");
+    ~chatplayer("<p,quiz>That depends. What's in it for me?");
+    ~chatnpc("<p,happy>Ah well, our lord is always gracious to those who help him. I'm sure you'd be fittingly rewarded.");
+    // The wiki's transcript offers Accept Quest / Not Right Now. 2011's quest-start window
+    // (quest_intro.rs2) is not used: cache 786's struct_542 has no start point, items,
+    // combat, rewards or picture text for it (param_948-952), so as a choice box.
+    if (~p_choice2("Accept Quest", 1, "Not Right Now", 2) = 1) {
+        %devious_main = ^devious_started;
+        ~send_quest_progress(^questlist_devious_minds, %devious_main, ^devious_complete);
+        ~chatnpc("<p,neutral>Our warriors are facing new and dangerous threats, we need a specially designed weapon to be victorious. If you could help by building one of these weapons you will help to ensure victory is ours.");
+        ~chatplayer("<p,happy>Ooohhh a new weapon!");
+        ~chatnpc("<p,neutral>Yes yes, now pay attention. I need you to take a two handed sword, mithril should do, to Doric's place and grind it down to a slender blade. Once it's flexible enough you should be able to string it with a normal bowstring. Bring it back here when you're done.");
+        return;
+    }
+    ~chatplayer("<p,sad>Sorry, but that's not good enough for me.");
+    ~chatnpc("<p,angry>Your loss. Our lord can be very generous indeed. Come back and see me if you change your mind.");
+} else if (%devious_main = ^devious_started) {
+    ~chatnpc("<p,quiz>Have you brought the weapon for me?");
+    def_int $option;
+    if (inv_total(inv, devious_bowsword) > 0) {
+        $option = ~p_choice3("Yep, got it right here for you.", 1, "Can you teach me how to use it?", 2, "Not yet, sorry.", 3);
+    } else {
+        $option = ~p_choice2("Can you teach me how to use it?", 2, "Not yet, sorry.", 3);
+    }
+    if ($option = 1) {
+        ~chatplayer("<p,happy>Yep, got it right here for you.");
+        inv_del(inv, devious_bowsword, 1);
+        ~chatnpc("<p,happy>Ah excellent, this won't be forgotten. You've been a great help, though I wonder if you could do me one final favour.");
+        ~chatplayer("<p,confused>Wait... this sounds familiar...");
+        ~chatnpc("<p,quiz>What are you talking about? I just need you to make a delivery to Entrana for me. There's a special ceremony, which unfortunately I can't attend, and I wanted to give them a gift to mark the occasion.");
+        ~chatplayer("<p,happy>Ok, let's do this then, pass me the present.");
+        ~chatnpc("<p,neutral>Not so fast, it's supposed to be a surprise so you'll need to sneak it onto the island. I hear there's some kind of 'other realm' or some such which you've got access to...");
+        ~chatplayer("<p,quiz>You mean the abyss?");
+        inv_add(inv, devious_glowingorb, 1);
+        %devious_main = ^devious_given_orb;
+        ~chatnpc("<p,neutral>Yes that's the one. Now take this orb and put it in one of the large pouches from there, don't want it getting damaged.");
+    } else if ($option = 2) {
+        ~chatplayer("<p,quiz>Can you teach me how to use it?");
+        ~chatnpc("<p,neutral>It's a foreign design, maybe later one of our warriors will show you how it's used.");
+    } else {
+        ~chatplayer("<p,neutral>Not yet, sorry.");
+        ~chatnpc("<p,neutral>Well hurry along then.");
+    }
+} else {
+    ~chatnpc("<p,neutral>You need to hurry or you'll miss the ceremony.");
+    // The orb lost: neither loose nor in the pouch (the altar's cutscene has taken it by 30).
+    if (%devious_main = ^devious_given_orb & inv_total(inv, devious_glowingorb) = 0 & inv_total(inv, devious_glowingpouch) = 0) {
+        ~chatplayer("<p,sad>Er... I lost the orb...");
+        if (inv_freespace(inv) > 0) {
+            inv_add(inv, devious_glowingorb, 1);
+            ~chatnpc("<p,neutral>You what? Ah well, good thing I have a spare, be more careful this time.");
+        } else {
+            ~chatnpc("<p,neutral>You what? Ah well, good thing I have a spare, though you'll have to make some space for it first.");
+        }
+    }
+}
+
+// The dead monk (multinpc, devious_monk 1).
+[opnpc1,devious_monk_dead] @devious_monk_search;
+[opnpc1,devious_monk_dead_visable] @devious_monk_search;
+
+[label,devious_monk_search]
+~mesbox("The poor guy appears to have been killed by powerful magic!");
+if (%devious_main = ^devious_seen_cutscene) {
+    %devious_main = ^devious_searched_monk;
+}
+
+// The bow-sword cannot be wielded (iop2 Wield): the message in red, and again in a pop-up.
+[opheld2,devious_bowsword]
+mes("<col=eb2f2f>It's a Bow and a Sword...you can't figure out how to wield it.");
+// No source found for how the pop-up is drawn: a message box.
+~mesbox("It's a Bow and a Sword...you can't figure out how to wield it.");
+
+// Doric's whetstone: a mithril 2h sword ground to a slender blade.
+[oplocu,devious_whetstone]
+if (last_useitem ! mithril_2h_sword) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// Boostable (the 2011 wiki).
+if (stat(smithing) < ^devious_smithing_level) {
+    // No source found: the wording.
+    mes("You need a Smithing level of <tostring(^devious_smithing_level)> to grind this sword.");
+    return;
+}
+anim(devious_human_whetstone, 0);
+sound_synth(devious_grind, 0, 0);
+p_delay(2);
+inv_del(inv, mithril_2h_sword, 1);
+inv_add(inv, devious_slenderblade, 1);
+mes("You grind the blade until it's slender and flexible.");
+
+// A bow string on the slender blade.
+[opheldu,devious_slenderblade]
+if (last_useitem = bow_string) {
+    @devious_string_blade;
+}
+~displaymessage(^dm_default);
+
+[label,devious_string_blade]
+inv_del(inv, devious_slenderblade, 1);
+inv_del(inv, bow_string, 1);
+inv_add(inv, devious_bowsword, 1);
+mes("You add a string to the slender blade.");
+
+// The orb in a large pouch.
+[opheldu,devious_glowingorb]
+if (last_useitem = rcu_pouch_large) {
+    @devious_hide_orb;
+}
+~displaymessage(^dm_default);
+
+[opheldu,rcu_pouch_large]
+if (last_useitem = devious_glowingorb) {
+    @devious_hide_orb;
+}
+~displaymessage(^dm_default);
+
+[label,devious_hide_orb]
+inv_del(inv, devious_glowingorb, 1);
+inv_del(inv, rcu_pouch_large, 1);
+inv_add(inv, devious_glowingpouch, 1);
+mes("You hide the orb in the pouch.");
+
+// Fill (op1), Empty (op2) and Check (op3) on the pouch with the orb.
+[opheld1,devious_glowingpouch] mes("Your pouch is full.");
+[opheld2,devious_glowingpouch]
+inv_del(inv, devious_glowingpouch, 1);
+inv_add(inv, devious_glowingorb, 1);
+inv_add(inv, rcu_pouch_large, 1);
+[opheld3,devious_glowingpouch] mes("There is a glowing orb in this pouch.");
+
+// The altar on Entrana (multiloc devious_altar: altar, altar with the pouch, scorched altar). A
+// click carries the base loc, so the Pray-at is here too.
+[oploc1,devious_altar] @pray_at_altar(stat_base(prayer));
+
+[oplocu,devious_altar]
+if (last_useitem = devious_glowingpouch & %devious_main = ^devious_given_orb) {
+    @devious_cutscene;
+}
+if (last_useitem = devious_glowingorb) {
+    // No source found: said as a game message.
+    mes("I should probably put that in a pouch or it might get damaged!");
+    return;
+}
+~displaymessage(^dm_default);
+
+// The ceremony: no source found for the tiles, the timings, the camera and the exact movements
+// (the wiki: monks walk to the altar, one holds the relic, an assassin with the bow-sword
+// teleports in and kills them).
+[label,devious_cutscene]
+inv_del(inv, devious_glowingpouch, 1);
+%devious_altar = ^devious_altar_pouch;
+if_openoverlay(fade_to_black);
+p_delay(2);
+~demon_slayer_cutscene_tabs(true);
+npc_add(0_44_52_35_21, devious_cutscene_highpriest, 300);
+npc_add(0_44_52_36_24, devious_cutscene_monk, 300);
+npc_add(0_44_52_37_24, devious_cutscene_monk_relic, 300);
+p_delay(1);
+if_openoverlay(fade_from_black);
+p_delay(2);
+if_openoverlay(null);
+cam_moveto(0_44_52_37_14, 450, 232, 232);
+cam_lookat(0_44_52_37_22, 100, 232, 232);
+if (npc_find(0_44_52_37_24, devious_cutscene_monk_relic, 3, 0) = true) {
+    npc_anim(devious_relic_walk, 0);
+    npc_walk(0_44_52_37_22);
+}
+p_delay(3);
+if (npc_find(coord, devious_cutscene_monk_relic, 10, 0) = true) {
+    npc_anim(devious_relic_ready, 0);
+}
+p_delay(1);
+// The assassin teleports in.
+npc_add(0_44_52_38_23, devious_cutscene_assassin, 300);
+spotanim_npc(devious_assassin_teleport_spotanim, 0, 0);
+npc_anim(devious_assassin_teleport, 0);
+p_delay(2);
+if (npc_find(coord, devious_cutscene_highpriest, 10, 0) = true) {
+    npc_say("Protect the relic!");
+}
+p_delay(1);
+if (npc_find(coord, devious_cutscene_monk, 10, 0) = true) {
+    npc_say("You won't have it.");
+    npc_anim(devious_dead, 0);
+}
+p_delay(2);
+if (npc_find(coord, devious_cutscene_monk_relic, 10, 0) = true) {
+    npc_anim(devious_dead, 0);
+}
+if (npc_find(coord, devious_cutscene_highpriest, 10, 0) = true) {
+    npc_say("Noooooo!");
+}
+p_delay(2);
+// The assassin takes the relic and teleports out, the altar scorched.
+spotanim_map(devious_explosion, 0_44_52_37_20, 0, 0);
+%devious_altar = ^devious_altar_scorched;
+if (npc_find(coord, devious_cutscene_assassin, 10, 0) = true) {
+    spotanim_npc(devious_assassin_teleportreverse_spotanim, 0, 0);
+    npc_anim(devious_assassin_teleport, 0);
+}
+p_delay(2);
+if (npc_find(coord, devious_cutscene_assassin, 10, 0) = true) {
+    npc_del;
+}
+p_delay(1);
+if_openoverlay(fade_to_black);
+p_delay(2);
+if (npc_find(coord, devious_cutscene_highpriest, 10, 0) = true) {
+    npc_del;
+}
+if (npc_find(coord, devious_cutscene_monk, 10, 0) = true) {
+    npc_del;
+}
+if (npc_find(coord, devious_cutscene_monk_relic, 10, 0) = true) {
+    npc_del;
+}
+cam_reset;
+~demon_slayer_cutscene_tabs(false);
+p_delay(1);
+if_openoverlay(fade_from_black);
+p_delay(2);
+if_openoverlay(null);
+%devious_main = ^devious_seen_cutscene;
+%devious_monk = ^devious_monk_dead;
+~chatnpc_specific("High Priest", high_priest_of_entrana, "<p,sad>Someone just stole our relic, this is a disaster! Adventurer, you must find the fool who put that teleport beacon on the altar.");
+~chatplayer("<p,confused>Uh... yeah, about that...");
+~chatnpc_specific("High Priest", high_priest_of_entrana, "<p,quiz>What are you trying to say?");
+~chatplayer("<p,sad>I put it there...");
+~chatnpc_specific("High Priest", high_priest_of_entrana, "<p,neutral>Well at least you're honest about it, but where did you get it from?");
+~chatplayer("<p,neutral>It was supposed to be a gift from a monk near the river Salve.");
+~chatnpc_specific("High Priest", high_priest_of_entrana, "<p,neutral>Those orbs are volatile, they use some very old magic, no worshipper of Saradomin would dare touch one. You must return to this monk and find out more, but be wary.");
+
+// The High Priest's lines for the quest, from [opnpc1,high_priest_of_entrana].
+[label,devious_high_priest]
+if (%devious_main = ^devious_seen_cutscene | %devious_main = ^devious_searched_monk) {
+    ~chatnpc("<p,quiz>Have you found our relic yet?");
+    if (%devious_main = ^devious_seen_cutscene) {
+        ~chatplayer("<p,neutral>Not yet...");
+        ~chatnpc("<p,neutral>Please hurry, it can't be allowed into the wrong hands.");
+    } else {
+        ~chatplayer("<p,neutral>Not yet, I went back to where that monk was but all I found was a dead body.");
+        ~chatnpc("<p,shock>What?");
+        ~chatplayer("<p,neutral>Yeah it looked like he'd been killed by magic, I'm not sure it was the same person either...");
+        ~chatnpc("<p,sad>This is not good, that relic was part of an ancient artefact which was said to have awesome power. You must report to Sir Tiffy in Falador, he must be informed.");
+        %devious_main = ^devious_told_tiffy;
+    }
+} else if (%devious_main = ^devious_told_tiffy) {
+    ~chatnpc("<p,neutral>Hurry and report to Sir Tiffy.");
+}
+
+// Sir Tiffy Cashien (rd_teleporter_guy), Falador park.
+// One handler per trigger: quest_wanted/scripts/wanted_tiffy.rs2's [opnpc1,rd_teleporter_guy] jumps here
+// while the report is due.
+[label,devious_tiffy_report]
+// The transcript is from 2026: whether 2011 opened with these two lines is not known.
+~chatnpc("<p,happy>Jolly good show on getting into the White Knights, what?");
+~chatnpc("<p,neutral>Good day, Proselyte. Is there anything I can do for you?");
+~chatplayer("<p,sad>Thanks, unfortunately I've got some bad news...");
+~chatnpc("<p,quiz>This wouldn't be that old relic being stolen from Entrana would it?");
+~chatplayer("<p,confused>Uh... yeah, how'd you know?");
+~chatnpc("<p,neutral>Part of the business, what do you know about what went on?");
+~chatplayer("<p,neutral>Well there was this monk who needed help...");
+if_openoverlay(fade_to_black);
+p_delay(2);
+if_openoverlay(fade_from_black);
+p_delay(2);
+if_openoverlay(null);
+~chatplayer("<p,neutral>... so I was told to come see you.");
+~chatnpc("<p,happy>Good that confirms our own intel and with the designs for that weapon we can work on some tactics.");
+~chatplayer("<p,quiz>You mean I can learn to use it?");
+~chatnpc("<p,laugh>Ha ha ha, no. At least not yet anyway, we need to know more about what we're dealing with. We still don't know who the monk was and where he got that orb from.");
+~chatplayer("<p,quiz>Is there anything I can do to help?");
+~chatnpc("<p,neutral>Not yet, but we'll be in touch. Oh and don't worry about that relic, we'll get it back somehow!");
+queue(devious_quest_complete, 0, 0);
+
+// 5,000 Fletching, 5,000 Runecrafting and 6,500 Smithing experience and 1 quest point (the 2011
+// wiki). What the scroll shows, and what the dead monk and the altar are after it, is not known:
+// the altar is plain again and the monk hooded.
+[queue,devious_quest_complete]
+%devious_main = ^devious_complete;
+%devious_altar = ^devious_altar_plain;
+%devious_monk = ^devious_monk_hooded;
+stat_advance(fletching, 50000);
+stat_advance(runecraft, 50000);
+stat_advance(smithing, 65000);
+session_log(^log_adventure, "Quest complete: Devious Minds");
+~send_quest_complete2(^questlist_devious_minds, devious_bowsword, 200, ^devious_questpoints, "You have completed the Devious Minds Quest!", "1 Quest Point|5,000 Fletching XP|5,000 Runecrafting XP|6,500 Smithing XP");
