@@ -429,3 +429,174 @@ fn from_the_cook_to_a_cooked_fishcake() {
         assert_eq!(total(engine, &client, "hundred_pirate_fishcake"), 1);
     });
 }
+
+// ---- Part 3: Murphy, the dive and the Mogres ----
+
+/// The first spawned npc named `debugname`, with a free tile beside it: the
+/// player stands there at quest stage `stage`.
+fn at_npc(engine: &mut Engine, name: &str, debugname: &str, stage: u32) -> (HarnessClient, u16) {
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning(name).expect("login");
+    engine.cycle();
+    set_varpbit(engine, &client, "hundred_pirate_quest_var", stage);
+    let id = engine.cache.npcs.get_by_debugname(debugname).unwrap().id;
+    let (nid, x, y, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == id)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.y(), c.z())
+        })
+        .unwrap_or_else(|| panic!("{debugname} is spawned"));
+    let (sx, sz) = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, y, 0x100 | 0x200000))
+        .expect("a tile beside the npc");
+    engine.harness_telejump(client.pid, sx, y, sz);
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    client.packets();
+    (client, nid)
+}
+
+fn wear(engine: &mut Engine, client: &HarnessClient, items: &[&str]) {
+    let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+    let ids: Vec<TypeId> = items.iter().map(|n| obj(engine, n)).collect();
+    let inv = engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&worn)
+        .unwrap();
+    for (slot, id) in ids.into_iter().enumerate() {
+        inv.set(slot as u16, id, 1);
+    }
+}
+
+/// Murphy at stage 15 tells of the breathing gear; the quest reaches the
+/// Murphy stage (20).
+#[test]
+fn murphy_tells_of_the_diving_gear() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at_npc(engine, "rfd_murphy_a", "murphy", 15);
+        talk_to(&mut client, nid);
+        let said = converse(engine, &mut client, &[], 400);
+        assert!(said.said("fishbowl"), "{said:?}");
+        assert_eq!(varpbit_named(engine, &client, "hundred_pirate_quest_var"), 20);
+    });
+}
+
+/// Murphy trades a fishbowl for the diving gear on the first dive.
+#[test]
+fn murphy_makes_the_diving_gear_from_a_fishbowl() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at_npc(engine, "rfd_murphy_b", "murphy", 20);
+        hold(engine, &client, &["fishbowl_empty"]);
+        talk_to(&mut client, nid);
+        converse(engine, &mut client, &["I certainly am", "Not just yet"], 400);
+        assert_eq!(total(engine, &client, "hundred_pirate_diving_backpack"), 1);
+        assert_eq!(total(engine, &client, "hundred_pirate_diving_helmet"), 1);
+        assert_eq!(total(engine, &client, "fishbowl_empty"), 0);
+        assert_eq!(varpbit_named(engine, &client, "hundred_pirate_first_dive"), 1);
+    });
+}
+
+/// Geared up, Murphy takes the player under the sea (level 1 of region 46,148).
+#[test]
+fn murphy_takes_a_geared_player_diving() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at_npc(engine, "rfd_murphy_c", "murphy", 20);
+        set_varpbit(engine, &client, "hundred_pirate_first_dive", 1);
+        wear(
+            engine,
+            &client,
+            &["hundred_pirate_diving_helmet", "hundred_pirate_diving_backpack"],
+        );
+        talk_to(&mut client, nid);
+        converse(engine, &mut client, &["Yes. Let's go diving"], 400);
+        for _ in 0..4 {
+            engine.cycle();
+        }
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x() >> 6, c.z() >> 6, c.y()), (46, 148, 1), "{c:?}");
+    });
+}
+
+/// Without the gear worn Murphy refuses to dive.
+#[test]
+fn murphy_will_not_dive_without_gear_worn() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at_npc(engine, "rfd_murphy_d", "murphy", 20);
+        set_varpbit(engine, &client, "hundred_pirate_first_dive", 1);
+        hold(
+            engine,
+            &client,
+            &["hundred_pirate_diving_helmet", "hundred_pirate_diving_backpack"],
+        );
+        talk_to(&mut client, nid);
+        let said = converse(engine, &mut client, &["Yes. Let's go diving"], 400);
+        assert!(said.said("properly geared up"), "{said:?}");
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_ne!(c.x() >> 6, 46);
+    });
+}
+
+/// Nung asks for five mudskipper hides (stage 20 -> 30), takes them
+/// (-> 40), then takes a needle and three bronze wire (-> 50).
+#[test]
+fn nung_asks_for_hides_then_wire() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at_npc(engine, "rfd_nung", "100_pirate_mogre_nung", 20);
+        talk_to(&mut client, nid);
+        let said = converse(engine, &mut client, &[], 400);
+        assert!(said.said("5 big skippy skins"), "{said:?}");
+        assert_eq!(varpbit_named(engine, &client, "hundred_pirate_quest_var"), 30);
+
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let hide = obj(engine, "hundred_pirate_mudskipper_hide");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap()
+            .set(0, hide, 5);
+        talk_to(&mut client, nid);
+        let said = converse(engine, &mut client, &[], 400);
+        assert!(said.said("needle"), "{said:?}");
+        assert_eq!(varpbit_named(engine, &client, "hundred_pirate_quest_var"), 40);
+        assert_eq!(total(engine, &client, "hundred_pirate_mudskipper_hide"), 0);
+
+        let needle = obj(engine, "needle");
+        let wire = obj(engine, "bronzecraftwire");
+        let pack = engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap();
+        pack.set(0, needle, 1);
+        pack.set(1, wire, 3);
+        talk_to(&mut client, nid);
+        converse(engine, &mut client, &[], 400);
+        assert_eq!(varpbit_named(engine, &client, "hundred_pirate_quest_var"), 50);
+        assert_eq!(total(engine, &client, "needle"), 0);
+        assert_eq!(total(engine, &client, "bronzecraftwire"), 0);
+    });
+}
+
+/// A Mogre guard talks in the fishy tongue at any stage.
+#[test]
+fn the_mogre_guard_talks() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at_npc(engine, "rfd_guard", "100_pirate_mogre_guard", 20);
+        talk_to(&mut client, nid);
+        let said = converse(engine, &mut client, &[], 400);
+        assert!(said.said("big skippies"), "{said:?}");
+    });
+}
