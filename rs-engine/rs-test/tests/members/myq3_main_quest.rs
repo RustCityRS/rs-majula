@@ -77,14 +77,21 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
 
 /// A walkable tile beside (x, z) on `level`.
 fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
-    for r in 1i16..=5 {
+    let walkable = |tx: u16, tz: u16| !rsmod::is_flagged(tx, tz, level, 0x100 | 0x200000);
+    for (dx, dz) in [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)] {
+        let (tx, tz) = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+        if walkable(tx, tz) {
+            return (tx, tz);
+        }
+    }
+    for r in 2i16..=5 {
         for dz in -r..=r {
             for dx in -r..=r {
                 if dx.abs().max(dz.abs()) != r {
                     continue;
                 }
                 let (tx, tz) = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
-                if !rsmod::is_flagged(tx, tz, level, 0x100 | 0x200000) {
+                if walkable(tx, tz) {
                     return (tx, tz);
                 }
             }
@@ -413,7 +420,13 @@ fn a_vyrewatch_will_not_chat() {
 fn a_vyrewatch_takes_a_bite_out_of_the_player() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "myq3_helper", 10);
+        let mut client = login(engine, "myq3_helper", 0);
+        let _t = talk(
+            engine,
+            &mut client,
+            "veliaf_hurtz_3539",
+            &["Is there something I can do to help out?", "Accept Quest", "Okay, thanks."],
+        );
         let want = id(engine, "npc", "sang_myq3_male_flying_ns_vyrewatch_2");
         let (level, x, z) = engine
             .npc_list

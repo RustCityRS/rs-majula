@@ -40,6 +40,7 @@ return;
 
 [label,myq3_veliaf_accept]
 ~myq3_set_progress(^myq3_started);
+settimer(myq3_vyrewatch, 5);
 ~chatplayer("<p,happy>Yes, please tell me more.");
 ~chatnpc("<p,neutral>Well, we need you to find a way into the Sanguinesti region. It's important that we find out if there are any members of the Myreque still active there.");
 ~chatplayer("<p,quiz>How should I get into the Sanguinesti region?");
