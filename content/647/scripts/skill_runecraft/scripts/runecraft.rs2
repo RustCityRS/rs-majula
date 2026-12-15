@@ -12,6 +12,7 @@ p_telejump(map_findsquare(db_getfield($data, runecraft_table:exit_coord, random(
 switch_obj(last_useitem) {
     case blankrune : @runecraft_runes;
     case tiara : @runecraft_bind_tiara;
+    case dramen_staff : @lunar_staff_enchant;
     case default : ~displaymessage(^dm_default);
 }
 

@@ -23,6 +23,16 @@ if (%lunar_quest_main = 0) {
     $text = "@dbl@The @red@cabin boy @dbl@confessed to drawing five symbols about the ship. I can find them with the @red@lantern @dbl@and @red@lens @dbl@he gave me, lit with a @red@tinderbox@dbl@, and rub them out.";
 } else if (%lunar_quest_main = ^lunar_symbols_done) {
     $text = "@dbl@I have rubbed out all five symbols. I should tell @red@Captain Bentley @dbl@so we can sail to @red@Lunar Isle@dbl@.";
+} else if (%lunar_quest_main = ^lunar_met_meteora) {
+    $text = "@dbl@@red@Meteora @dbl@told me to find the @red@Oneiromancer@dbl@, who lives in the south east of the island.";
+} else if (%lunar_quest_main = ^lunar_met_oneiromancer) {
+    $text = "@dbl@The @red@Oneiromancer @dbl@says I need a @red@waking sleep potion@dbl@, a @red@Lunar staff @dbl@and @red@ceremonial clothes@dbl@. I should start with the potion and talk to @red@Baba Yaga @dbl@in her chicken house in the north of the town.";
+} else if (%lunar_quest_main = ^lunar_has_vial) {
+    $text = "@dbl@I need a @red@guam leaf@dbl@, a @red@Marrentil leaf @dbl@and a @red@ground Suqah tooth@dbl@, mixed in the special @red@vial @dbl@filled with water, then I take the potion to the @red@Oneiromancer@dbl@. The @red@Suqah @dbl@carry the ingredients.";
+} else if (%lunar_quest_main = ^lunar_potion_given) {
+    $text = "@dbl@The @red@Oneiromancer @dbl@has the potion. I need a @red@Dramen staff@dbl@, taken to the @red@air@dbl@, @red@fire@dbl@, @red@water @dbl@and @red@earth @dbl@altars to turn it into a @red@Lunar staff@dbl@.";
+} else if (%lunar_quest_main >= ^lunar_staff_given) {
+    $text = "@dbl@The @red@Oneiromancer @dbl@has the Lunar staff. Next is the ceremonial suit, eight parts: the @red@helm@dbl@, @red@cape@dbl@, @red@amulet@dbl@, @red@torso@dbl@, @red@gloves@dbl@, @red@boots@dbl@, @red@trousers @dbl@and @red@ring@dbl@. @red@Meteora @dbl@wants her @red@tiara @dbl@back for the amulet.";
 } else {
     $text = "@dbl@I have sailed to @red@Lunar Isle @dbl@with @red@Captain Bentley@dbl@. I must keep my @red@Seal of Passage @dbl@with me at all times.";
 }

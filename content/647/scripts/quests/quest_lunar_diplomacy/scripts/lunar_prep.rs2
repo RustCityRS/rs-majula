@@ -1,0 +1,364 @@
+// Lunar Diplomacy, Lunar Isle prep 1: dialogue from the 2013-07-26 transcript (rev 8495653),
+// "In the Town", "The Oneiromancer", "Baba Yaga", "The Lunar Staff", "Lunar Laundry List",
+// "The Lunar Cape" and "The Lunar Amulet". Stage numbers, the altar bits, drop rates and every
+// message outside the transcript are ours.
+[proc,lunar_meteora](string $string)
+~lunar_chatnpc("Meteora", lunar_moonclan_monk2, $string);
+
+[proc,lunar_oneiro](string $string)
+~lunar_chatnpc("Oneiromancer", lunar_oneiromancer, $string);
+
+[proc,lunar_baba](string $string)
+~lunar_chatnpc("Baba Yaga", lunar_moonclan_baba_yaga, $string);
+
+[proc,lunar_pauline](string $string)
+~lunar_chatnpc("Pauline Polaris", lunar_moonclan_monk1_present, $string);
+
+// Meteora
+
+[opnpc1,lunar_moonclan_monk2]
+if (%lunar_quest_main = ^lunar_at_isle) {
+    @lunar_meteora_town;
+} else if (%lunar_quest_main >= ^lunar_staff_given & %lunar_quest_main < ^lunar_diplomacy_complete) {
+    @lunar_meteora_amulet;
+}
+
+[label,lunar_meteora_town]
+~chatplayer("<p,neutral>Take me to your leader.");
+~lunar_meteora("<p,neutral>Wot?");
+~chatplayer("<p,neutral>Isn't that what you're supposed to say when you meet a new race of people?");
+~lunar_meteora("<p,neutral>Well, mate, we don't av no leader, so I ain't gonna take ya to um. We au wav eqwuv rights's un stuff, yeah? But if ya wont an intro go live it up wiv da Onerimancer.");
+~chatplayer("<p,neutral>OK. Is he rich and powerful?");
+~lunar_meteora("<p,neutral>No man, SHE, is dead-wise yeah? She is responsible for initiation rituals an stuff.");
+~chatplayer("<p,neutral>Great. Thanks. And where is she?");
+~lunar_meteora("<p,neutral>She angs out in souf east of ouw island.");
+~chatplayer("<p,neutral>Okey dokey... yeah.");
+~lunar_meteora("<p,neutral>Huh?");
+%lunar_quest_main = ^lunar_met_meteora;
+
+[label,lunar_meteora_amulet]
+if (%lunar_monk_amulet_intro = 0) {
+    ~chatplayer("<p,neutral>Hi. Say, that's a nice amulet you're wearing.");
+    ~lunar_meteora("<p,neutral>Wot?");
+    ~chatplayer("<p,neutral>On your head.");
+    ~lunar_meteora("<p,neutral>I ain't gat no amulet on me ed.");
+    ~chatplayer("<p,neutral>You have, I can see it.");
+    ~lunar_meteora("<p,neutral>Oh ah, is a replacmant for me lucky tiara, yeah?");
+    ~chatplayer("<p,neutral>Your lucky tiara? What happened to it?");
+    ~lunar_meteora("<p,neutral>Ah, is bad, yeah? One o doews Suqah did nick it. Wish I ad it back, yeah.");
+    ~chatplayer("<p,neutral>I see wot I cen do, yeah? I mean, I'll see what I can do.");
+    ~lunar_meteora("<p,neutral>Gud.");
+    %lunar_monk_amulet_intro = 1;
+    return;
+}
+~chatplayer("<p,neutral>Hi.");
+~lunar_meteora("<p,neutral>Yo yo yo! You got me tiara yet?");
+if (inv_total(inv, lunar_tiara) = 0) {
+    return;
+}
+~chatplayer("<p,neutral>I have indeed, want to trade?");
+~lunar_meteora("<p,neutral>Sure, yeah, gimmie it yo.");
+inv_del(inv, lunar_tiara, 1);
+inv_add(inv, lunar_amulet, 1);
+
+// The Oneiromancer
+
+[opnpc1,lunar_oneiromancer]
+def_int $stage = %lunar_quest_main;
+if ($stage = ^lunar_met_meteora) {
+    @lunar_oneiro_intro;
+} else if ($stage = ^lunar_met_oneiromancer | $stage = ^lunar_has_vial) {
+    @lunar_oneiro_potion;
+} else if ($stage = ^lunar_potion_given) {
+    @lunar_oneiro_staff;
+} else if ($stage >= ^lunar_staff_given & $stage < ^lunar_diplomacy_complete) {
+    ~chatplayer("<p,neutral>Hi.");
+    @lunar_oneiro_laundry;
+}
+
+[label,lunar_oneiro_intro]
+~chatplayer("<p,neutral>Hello.");
+~lunar_oneiro("<p,neutral>Why hello, how are you today?");
+~chatplayer("<p,neutral>I'm...");
+~lunar_oneiro("<p,neutral>Fine. Yes I know.");
+~chatplayer("<p,neutral>What? How'd you...");
+~lunar_oneiro("<p,neutral>By reading your mind. But that's not important. We have some important things to discuss.");
+~chatplayer("<p,neutral>We do? This is going to take some getting used to.");
+~lunar_oneiro("<p,neutral>Of course! I can see that you come bearing great promise.");
+~chatplayer("<p,neutral>Great promise?");
+~lunar_oneiro("<p,neutral>Please. Just tell me why you have come to our island.");
+~chatplayer("<p,neutral>Well, I'm seeking some kind of settlement between your clan and the Fremenniks. I understand there has been a dispute for a great many years and being a member of the Fremennik clan I wanted to come as a representative to see if something couldn't be sorted out.");
+~lunar_oneiro("<p,neutral>A very honourable objective, but how do you suppose this will be possible.");
+~chatplayer("<p,neutral>That's what I was hoping you may be able to help me with. Can you tell me more of why you don't feel your people get on with the Fremenniks?");
+~lunar_oneiro("<p,neutral>We are very in tune with magic as you have no doubt observed, but we have yet to meet one Fremennik with the perspective that this is of any value. They are always picking at us to reveal our secrets, but why should we when they view us so.");
+~chatplayer("<p,neutral>I think you'd be quite surprised at how flexible they could be. I think they just feel like you put yourselves on a higher pedestal to look down at them. They don't like that and can't see what is so special about you and your ways.");
+~lunar_oneiro("<p,neutral>Hmmm. Well you are one of them. Perhaps if you can understand our ways, that will at least be a start. How does that sound to you?");
+~chatplayer("<p,neutral>Fine. I am always eager to learn. What sort of thing had you in mind?");
+~lunar_oneiro("<p,neutral>Well, we have a ritual called 'The View of Self Dream'. It is a ritual that we all have to go through. You see the path to understanding magic is through understanding ourselves. It is a power innate to every living creature, but it takes a great understanding of self to tap into. One of the best ways to understand ourselves is through our dreams. These are a demonstration of our subconscious, our subconscious being raw and true. But it takes many years to get into a situation where you are ready to attempt it.");
+~chatplayer("<p,neutral>I'm not so sure I want to wait years to solve this... Is there any way I can just attempt this ritual now?");
+~lunar_oneiro("<p,neutral>I don't mind you trying, but I really doubt you'll achieve anything. There are also a fair few preparations you'll have to make first too.");
+~chatplayer("<p,neutral>That's OK. What do I have to do?");
+~lunar_oneiro("<p,neutral>You are going to need to do a few things. You'll need a waking sleep potion, a Lunar staff, and ceremonial travelling clothes. Start with the potion, I suggest you go have a word with Babab Yaga in her chicken house, she will be able to help you with the making of the potion.");
+~chatplayer("<p,neutral>Chicken?");
+~lunar_oneiro("<p,neutral>Yes, you can't miss it, it's walking around the north of the town.");
+%lunar_quest_main = ^lunar_met_oneiromancer;
+
+[label,lunar_oneiro_potion]
+~chatplayer("<p,neutral>Hello again.");
+~lunar_oneiro("<p,neutral>Have you got the potion to give me?");
+if (inv_total(inv, lunar_moonclan_liminal_vial_full) = 0) {
+    return;
+}
+~chatplayer("<p,neutral>I have indeed.");
+~lunar_oneiro("<p,neutral>Well done, I'll take that for safe keeping.");
+inv_del(inv, lunar_moonclan_liminal_vial_full, 1);
+~chatplayer("<p,neutral>So what next?");
+~lunar_oneiro("<p,neutral>Next we will sort you out with the staff before the clothes. You are going to have to get hold of a Dramen staff first. You will need to take it to the air, fire, water and earth altars to imbue it with power to convert it into a Lunar staff. Bring that back to me and then we can get on with the next stage. And don't worry, you'll be able to do anything you can with the new enchanted version of the Dramen Staff as you could with its ordinary form! Including visiting the lost city!");
+~chatplayer("<p,neutral>OK.");
+%lunar_quest_main = ^lunar_potion_given;
+
+[label,lunar_oneiro_staff]
+~chatplayer("<p,neutral>Hi.");
+~lunar_oneiro("<p,neutral>Managed to get the Dramen staff enchanted?");
+if (inv_total(inv, lunar_moonclan_liminal_staff) = 0) {
+    return;
+}
+~chatplayer("<p,neutral>I have indeed!");
+inv_del(inv, lunar_moonclan_liminal_staff, 1);
+%lunar_quest_main = ^lunar_staff_given;
+~lunar_oneiro("<p,neutral>Well done, pass it here. Now we can get on with the next stage - your suit! There are 8 parts to this. Which would you like to hear about?");
+@lunar_oneiro_laundry;
+
+// Eight parts do not fit one menu: how Jagex split them is not sourced.
+[label,lunar_oneiro_laundry]
+switch_int(~p_choice5("The helm.", 1, "The cape.", 2, "The amulet.", 3, "The torso.", 4, "More...", 5)) {
+    case 1 : ~lunar_oneiro("<p,neutral>The helm needs to be made from an ore you can only get from the mine on this island. You'll see some stalagmites that you can mine from.");
+    case 2 : ~lunar_oneiro("<p,neutral>There should be one of these floating around somewhere. Talk to some of the people in the village and I am sure one of them will be able to help you.");
+    case 3 : ~lunar_oneiro("<p,neutral>You should go and speak with Meteora, she always seems to be wearing one on her head for some reason. She might give that to you.");
+    case 4 : ~lunar_oneiro("<p,neutral>You'll find a monster called the Suqah that is indigenous to this island. You'll need one of their hides to make your own torso, which you can tan only in this town.");
+    case 5 : @lunar_oneiro_laundry_more;
+    case default : return;
+}
+
+[label,lunar_oneiro_laundry_more]
+switch_int(~p_choice5("The gloves.", 1, "The boots.", 2, "The trousers.", 3, "The ring.", 4, "Back...", 5)) {
+    case 1 : ~lunar_oneiro("<p,neutral>You'll find a monster called the Suqah that is indigenous to this island. You'll need one of their hides to make your gloves, which you can tan only in this town.");
+    case 2 : ~lunar_oneiro("<p,neutral>You'll find a monster called the Suqah that is indigenous to this island. You'll need one of their hides to make your boots, which you can tan only in this town.");
+    case 3 : ~lunar_oneiro("<p,neutral>You'll find a monster called the Suqah that is indigenous to this island. You'll need one of their hides to make your trousers, which you can tan only in this town.");
+    case 4 : ~lunar_oneiro("<p,neutral>You should probably go and speak to Selene, she will be able to help you as she always seems to have bits and pieces like that hanging around.");
+    case 5 : @lunar_oneiro_laundry;
+    case default : return;
+}
+
+// Baba Yaga
+
+[opnpc1,lunar_moonclan_baba_yaga]
+~chatplayer("<p,neutral>Hi.");
+~lunar_baba("<p,neutral>Ah! A visitor from a distant land! How can I help?");
+switch_int(~p_choice4("Have you got anything to trade?", 1, "The Oneiromancer told me you may be able to help...", 2, "It's a very interesting house you have here.", 3, "I'm good thanks, bye.", 4)) {
+    case 2 : @lunar_baba_potion;
+    case default : return;
+}
+
+[label,lunar_baba_potion]
+if (%lunar_quest_main < ^lunar_met_oneiromancer) {
+    return;
+}
+~lunar_baba("<p,neutral>With a potion?");
+~chatplayer("<p,neutral>I don't think I'll ever get used to you people reading my mind. Yes, a potion of Waking Sleep? I need it to go to the...");
+~lunar_baba("<p,neutral>Dreamland?");
+~chatplayer("<p,neutral>You know that's really quite rude!");
+~lunar_baba("<p,neutral>Sorry. Carry on.");
+~chatplayer("<p,neutral>Well, I was hoping you could tell me how to make one?");
+~lunar_baba("<p,neutral>Of course. Are you sure you're ready to take on the dream land?");
+~chatplayer("<p,neutral>There's no harm in trying. Right...?");
+~lunar_baba("<p,neutral>Well, some people have gone mad from visiting their dreams.");
+~chatplayer("<p,neutral>You really know how to instil discomfort don't you?! How do you make...");
+~lunar_baba("<p,neutral>You'll need 1 guam leaf, 1 Marrentil leaf and a Suqah tooth ground using a pestle and mortar. Combine these in a vial with water and BAM! You've got your potion! You should be able to get the ingredients from the Suqah monsters. You'll also need a special vial. I have one here.");
+if (%lunar_quest_main = ^lunar_met_oneiromancer) {
+    if (inv_freespace(inv) = 0) {
+        ~mesbox("You don't have enough space to hold the vial.");
+        return;
+    }
+    inv_add(inv, lunar_moonclan_liminal_vial_empty, 1);
+    %lunar_quest_main = ^lunar_has_vial;
+}
+~chatplayer("<p,neutral>Thanks.");
+
+// Pauline Polaris
+
+[opnpc1,lunar_moonclan_monk1]
+if (%lunar_quest_main < ^lunar_staff_given | %lunar_quest_main >= ^lunar_diplomacy_complete) {
+    return;
+}
+if (%lunar_monk_cape_intro = 0) {
+    ~chatplayer("<p,neutral>I'm on the lookout for ceremonial clothing so I can visit my dreams. I don't suppose you could help me out?");
+    ~lunar_pauline("<p,neutral>Ah, I know the ceremony very well. Maybe I can help. I do have a cape, but why would I want to give it to some random person off the streets?");
+    ~chatplayer("<p,neutral>Because you're a kind person and like helping people in need?");
+    ~lunar_pauline("<p,neutral>Nice try. But I am always glad to help a person in need, if they can demonstrate some insight.");
+    ~chatplayer("<p,neutral>I'm listening...");
+    ~lunar_pauline("<p,neutral>How about you try to guess my name!");
+    ~chatplayer("<p,neutral>Hmmmm.");
+} else {
+    ~chatplayer("<p,neutral>Hmmmm.");
+}
+switch_int(~p_choice3("Bob?", 1, "Pauline?", 2, "Tina?", 3)) {
+    case 2 : @lunar_pauline_names;
+    case default : return;
+}
+
+[label,lunar_pauline_names]
+if (%lunar_monk_cape_intro = 0) {
+    ~lunar_pauline("<p,neutral>Ah, you'd think so, but no. That is my alias. I want you to tell me my REAL name! I have one first name, and a triple barred surname!");
+    ~chatplayer("<p,neutral>Oh no. Can't you give me some kind of clue?");
+    ~lunar_pauline("<p,neutral>Let's see... Okay. Change a letter from the word Dane to get my first name. The first part of my surname rhymes with wood, the third part rhymes with spade and the second rhymes with magic.");
+    %lunar_monk_cape_intro = 1;
+}
+switch_int(~p_choice4("Dave Floob-Raid-Traid", 1, "Jave Nag-Brabik-Faide", 2, "Jane Blud-Hagic-Maid", 3, "June Slagit-Magic-Aade", 4)) {
+    case 3 : @lunar_pauline_cape;
+    case default : return;
+}
+
+[label,lunar_pauline_cape]
+~lunar_pauline("<p,neutral>That's it! Well done.");
+~chatplayer("<p,neutral>Woo hoo! Not the most normal name is it?");
+~lunar_pauline("<p,neutral>It's not my fault my parents had an over active imagination.");
+~chatplayer("<p,neutral>Sounds like they were totally insane.");
+~lunar_pauline("<p,neutral>Do you want this cape or not?");
+~chatplayer("<p,neutral>Sorry, yes please.");
+if (inv_freespace(inv) = 0) {
+    ~mesbox("You don't have enough space to hold the cape.");
+    return;
+}
+inv_add(inv, lunar_cape, 1);
+
+// The waking sleep potion: the special vial is filled at a sink, then the herbs and the ground
+// tooth go in. The order is ours (the transcript gives the ingredients, not the order).
+[label,lunar_vial_fill]
+if (lowercase(loc_name) ! "sink") {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_useslot, lunar_moonclan_liminal_vial_water, 1);
+mes("You fill the vial from the sink.");
+
+[label,lunar_mix](obj $result)
+inv_setslot(inv, last_slot, $result, 1);
+inv_delslot(inv, last_useslot);
+
+[opheldu,lunar_moonclan_liminal_vial_water]
+if (last_useitem = guam_leaf) {
+    @lunar_mix(lunar_moonclan_liminal_guam);
+} else if (last_useitem = marentill) {
+    @lunar_mix(lunar_moonclan_liminal_marr);
+}
+
+[opheldu,lunar_moonclan_liminal_guam]
+if (last_useitem = marentill) {
+    @lunar_mix(lunar_moonclan_liminal_guammarr);
+}
+
+[opheldu,lunar_moonclan_liminal_marr]
+if (last_useitem = guam_leaf) {
+    @lunar_mix(lunar_moonclan_liminal_guammarr);
+}
+
+[opheldu,lunar_moonclan_liminal_guammarr]
+if (last_useitem = lunar_groundtooth) {
+    @lunar_mix(lunar_moonclan_liminal_vial_full);
+}
+
+[opheldu,suqka_tooth]
+if (last_useitem = pestle_and_mortar) {
+    inv_setslot(inv, last_slot, lunar_groundtooth, 1);
+}
+
+// The Lunar staff: the Dramen staff is used on each of the four altars once the potion is in.
+// The altar messages are ours.
+[label,lunar_staff_enchant]
+if (%lunar_quest_main ! ^lunar_potion_given) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $bit = 0;
+def_int $rune = loc_param(rune_type);
+if ($rune = 1) {
+    $bit = ^lunar_altar_air;
+} else if ($rune = 3) {
+    $bit = ^lunar_altar_water;
+} else if ($rune = 4) {
+    $bit = ^lunar_altar_earth;
+} else if ($rune = 5) {
+    $bit = ^lunar_altar_fire;
+} else {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $have = calc(%lunar_quest3 & $bit);
+if ($have ! 0) {
+    mes("The staff has already absorbed the power of this altar.");
+    return;
+}
+%lunar_quest3 = calc(%lunar_quest3 | $bit);
+mes("The staff glows as it absorbs the power of the altar.");
+def_int $all = calc(%lunar_quest3 & ^lunar_altars_all);
+if ($all = ^lunar_altars_all) {
+    %lunar_quest3 = calc(%lunar_quest3 - ^lunar_altars_all);
+    inv_del(inv, dramen_staff, 1);
+    inv_add(inv, lunar_moonclan_liminal_staff, 1);
+    mes("The staff has absorbed the power of all four altars and become a Lunar staff.");
+}
+
+// Held back until the Oneiromancer has accepted the staff: ours, no source.
+[opheld2,lunar_moonclan_liminal_staff]
+if (%lunar_quest_main < ^lunar_staff_given) {
+    mes("You should show this to the Oneiromancer first.");
+    return;
+}
+~equip(last_slot);
+
+// The Suqah drops. Items are the ones the Oneiromancer, Meteora and Baba Yaga name; the rates are not sourced.
+[label,lunar_suqka_drops]
+if (npc_findhero = ^false) {
+    return;
+}
+if (random(4) = 0) {
+    obj_add(npc_coord, suqka_tooth, 1, ^lootdrop_duration);
+}
+if (random(2) = 0) {
+    obj_add(npc_coord, suqka_hide_untanned, 1, ^lootdrop_duration);
+}
+if (random(4) = 0) {
+    obj_add(npc_coord, guam_leaf, 1, ^lootdrop_duration);
+}
+if (random(4) = 0) {
+    obj_add(npc_coord, lunar_tiara, 1, ^lootdrop_duration);
+}
+
+[ai_queue3,lunar_suqka]
+gosub(npc_death);
+@lunar_suqka_drops;
+
+[ai_queue3,lunar_suqka2]
+gosub(npc_death);
+@lunar_suqka_drops;
+
+[ai_queue3,lunar_suqka3]
+gosub(npc_death);
+@lunar_suqka_drops;
+
+[ai_queue3,lunar_suqka4]
+gosub(npc_death);
+@lunar_suqka_drops;
+
+[ai_queue3,lunar_suqka5]
+gosub(npc_death);
+@lunar_suqka_drops;
+
+[ai_queue3,lunar_suqka6]
+gosub(npc_death);
+@lunar_suqka_drops;
+
+[ai_queue3,lunar_suqka7]
+gosub(npc_death);
+@lunar_suqka_drops;
