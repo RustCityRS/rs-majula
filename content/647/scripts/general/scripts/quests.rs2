@@ -349,6 +349,9 @@ if (%catcon_main = ^catapult_construction_complete) {
 if (%hauntedmine = ^hauntedmine_complete) {
     $questpoints = add($questpoints, ^hauntedmine_questpoints);
 }
+if (%zep_quest = ^zep_complete) {
+    $questpoints = add($questpoints, ^zep_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
