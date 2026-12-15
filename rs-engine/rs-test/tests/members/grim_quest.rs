@@ -502,7 +502,7 @@ fn beard(engine: &Engine, client: &HarnessClient) -> i32 {
 
 fn pos(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
-    (c.x(), c.level(), c.z())
+    (c.x(), c.y(), c.z())
 }
 
 fn click_loc(engine: &mut Engine, client: &mut HarnessClient, op: u8, at: (u16, u8, u16), loc: &str, choices: &[&str]) -> Conversation {
