@@ -4,4 +4,8 @@
 if (%lost_tribe_quest = ^lost_tribe_book_taken) {
     @lost_tribe_generals;
 }
+// Another Slice of H.A.M.: the general's talk while the quest is under way.
+if (%slice_quest > ^slice_not_started & %slice_quest < ^slice_complete) {
+    @slice_wartface_talk;
+}
 @goblin_diplomacy_talk(general_wartface_green);
