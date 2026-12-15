@@ -130,7 +130,6 @@ if (%elemental_quest_2_earth_pipe_1_state = $piece) {
 
 // Closing the box with a pipe placed.
 [if_close,elem_magicpress_pipes]
-%elemental_quest_2_temp = setbit_range_toint(%elemental_quest_2_temp, 0, 6, 8);
 if (%elemental_quest_2_earth_pipe_state_all ! 0) {
     ~chatplayer("<p,neutral>I hope I got that right.");
 }
