@@ -519,7 +519,7 @@ fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<Str
 
 fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
-    (c.x(), c.level(), c.z())
+    (c.x(), c.y(), c.z())
 }
 
 fn lever(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Vec<String> {
@@ -663,14 +663,13 @@ fn olaf_cave_puzzle() {
         assert_eq!(extra_bits(engine, &client, 17, 28), 0);
         assert_eq!((varp(engine, &client, "olaf2_extra_var") >> 1) & 1, 0);
 
-        // Right: each lever twice, the disks all reach 2.
+        // Right: each lever once, every disk is turned twice and reaches 2.
         for name in [
             "olaf2_lever_right",
             "olaf2_lever_top",
             "olaf2_lever_left",
             "olaf2_lever_bottom",
         ] {
-            lever(engine, &mut client, name);
             lever(engine, &mut client, name);
         }
         let said = lever(engine, &mut client, "olaf2_lever_confirm");
