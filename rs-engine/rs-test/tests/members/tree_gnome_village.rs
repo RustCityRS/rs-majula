@@ -15,6 +15,7 @@ use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
+use rs_test::server::closed_after_opening;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -49,6 +50,8 @@ const MAZE_ENTRANCE: (u16, u16) = (2504, 3192);
 /// maps/l39_49.jm2: the village's spirit tree, and `^khazard_tree`.
 const VILLAGE_TREE: (u16, u16) = (2543, 3168);
 const KHAZARD_TREE: (u16, u16) = (2555, 3259);
+/// The interface that fades the view in from black.
+const FADE_FROM_BLACK: u16 = 170;
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
@@ -640,10 +643,16 @@ fn elkoy_leads_the_orb_to_the_king() {
             p.p1_alt3(0).p2_alt2(nid as i32);
             client.send(ClientProt::OpNpc3, &p.finish());
             let mut texts: Vec<String> = Vec::new();
-            for _ in 0..8 {
+            let mut packets: Vec<(u16, Vec<u8>)> = Vec::new();
+            for _ in 0..10 {
                 engine.cycle();
-                texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+                packets.extend(client.packets());
             }
+            texts.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+            assert!(
+                closed_after_opening(&packets, FADE_FROM_BLACK),
+                "{elkoy}'s Follow closes its fade in"
+            );
             assert!(
                 texts
                     .iter()

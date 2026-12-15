@@ -61,7 +61,7 @@ if_openoverlay(fade_to_black);
 p_delay(4);
 %romcom_quest = ^romcom_write_poem;
 ~send_quest_progress(^questlist_romcom, %romcom_quest, ^romcom_complete);
-if_openoverlay(fade_from_black);
+~fade_in_and_close;
 p_delay(0);
 @romcom_poem_write;
 
