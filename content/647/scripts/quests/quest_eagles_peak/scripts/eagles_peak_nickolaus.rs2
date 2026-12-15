@@ -8,6 +8,12 @@
 if (%eaglepeak_quest = ^eagles_peak_shout) {
     @eagles_peak_nickolaus_shout;
 }
+if (%eaglepeak_quest = ^eagles_peak_talk) {
+    @eagles_peak_nickolaus_disguise;
+}
+if (%eaglepeak_quest = ^eagles_peak_disguised) {
+    @eagles_peak_nickolaus_waiting;
+}
 
 [label,eagles_peak_nickolaus_shout]
 ~chatnpc("<p,neutral>Hello? Er..excuse me?");
