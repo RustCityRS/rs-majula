@@ -481,7 +481,14 @@ fn soil_is_prepared_with_dung_and_supercompost_and_the_wrong_ways_are_refused() 
         assert_eq!(stage(engine, &client), SOIL_DONE);
 
         // My Arm, told of the finished soil, sends the player to the docks.
-        let t = talk_near(engine, &mut client, "myarm", &[]);
+        let (nid, mx, mz, ml) = npcs(engine, "myarm")
+            .into_iter()
+            .next()
+            .expect("My Arm is on the roof");
+        engine.harness_telejump(client.pid, mx, ml, mz - 1);
+        settle(engine, &mut client, 3);
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &[], 300);
         assert!(t.said("I've finished treating that soil patch for you."), "{:?}", t.texts);
         assert_eq!(stage(engine, &client), AT_DOCK);
         no_errors(engine);
