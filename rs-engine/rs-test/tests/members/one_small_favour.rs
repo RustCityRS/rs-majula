@@ -257,7 +257,7 @@ fn aggie_johanhus_fred_and_seth_pass_the_favour_along() {
             ],
         );
         assert_eq!(stage(engine, &client), 20, "declined");
-        talk(
+        let said = talk(
             engine,
             &mut client,
             "aggie",
@@ -266,6 +266,12 @@ fn aggie_johanhus_fred_and_seth_pass_the_favour_along() {
                 "Let me guess, you're going to ask me to do you a favour?",
                 "Oh, Ok, I'll see if I can find Jimmy.",
             ],
+        );
+        assert!(
+            engine.harness_player(client.pid).is_some(),
+            "player gone after Aggie: {:?} {:?}",
+            said.texts,
+            said.messages
         );
         assert_eq!(stage(engine, &client), 25, "agreed to find Jimmy");
 
