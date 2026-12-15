@@ -30,6 +30,9 @@ if (~player_npc_hit_roll(%damagetype) = true) {
         $maxhit = scale(1000, 100, $maxhit); // anger weapons hit for 1000% (wiki 517232)
     }
     $damage = randominc(~npc_max_dealt($maxhit, 0));
+    if (~soulbane_confu_fake_hit = true) {
+        $damage = 0; // a hallucination takes no damage
+    }
     $hit = ~combat_hit($damage, ^hitmark_melee, $maxhit);
     def_int $damage_capped = min($damage, npc_stat(hitpoints));
     if (~soulbane_anger_npc = false) {

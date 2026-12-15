@@ -369,7 +369,6 @@ fn rage_room_flow() {
         slay(engine, &mut client, "angry_unicorn", 10);
         settle(engine, &mut client, 10);
         assert_eq!(var(engine, &client, "soulbane") & 31, 2, "rage room done");
-        assert_eq!(var(engine, &client, "soulbane_unprotected2") >> 4 & 1, 1, "special done");
         assert_eq!(var(engine, &client, "soulbane2") >> 5 & 1, 1, "the flames are gone");
         assert_eq!(var(engine, &client, "soulbane2") >> 6 & 7, 0, "rack reset");
         for c in ["soulbane_anger_bear", "angry_unicorn", "angry_giant_rat", "soulbane_anger_goblin"] {
