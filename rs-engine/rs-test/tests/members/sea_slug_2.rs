@@ -7,6 +7,8 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_ver::TypeId;
+use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
@@ -18,6 +20,10 @@ const STARTED: i32 = 1;
 const MET_ONIALL: i32 = 2;
 const ASKED_PEOPLE: i32 = 3;
 const SHRINE_TASK: i32 = 4;
+const ENTERED: i32 = 5;
+const DOORS_SCANNED: i32 = 6;
+const TRANSLATED: i32 = 7;
+const TOLD_ONIALL: i32 = 8;
 const WANTED_COMPLETE: i32 = 11;
 const SEASLUG_COMPLETE: i32 = 12;
 const CRAFTING: usize = 12;
@@ -406,6 +412,223 @@ fn oniall_wants_all_three_people_spoken_to_before_the_report() {
         let t = converse(engine, &mut client, &["That's enough for now."], 1500);
         assert!(!t.said("what have you learned?"), "{:?}", t.texts);
         assert_eq!(main_stage(engine, &client), ASKED_PEOPLE);
+        no_errors(engine);
+    });
+}
+
+// The shrine, the imposing doors, the dead sea slug and Jorral (part 3). The cave tile is 2011's
+// mapsquare (36,79); the dungeon's hidden wall is in (42,151).
+const WALL: (u16, u16) = (42 * 64 + 13, 151 * 64 + 24);
+const PASSAGE: (u16, u16) = (36 * 64 + 18, 79 * 64 + 48);
+const DOORS: (u16, u16) = (36 * 64 + 44, 79 * 64 + 37);
+const BESIDE_DOORS: (u16, u16) = (36 * 64 + 46, 79 * 64 + 36);
+const SLUG: (u16, u16) = (36 * 64 + 47, 79 * 64 + 36);
+
+fn loc_id(engine: &Engine, name: &str) -> TypeId {
+    engine.cache.locs.get_by_debugname(name).unwrap_or_else(|| panic!("loc {name}")).id
+}
+
+fn jump(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16)) {
+    engine.harness_telejump(client.pid, at.0, 0, at.1);
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    client.packets();
+}
+
+fn use_loc(engine: &mut Engine, client: &mut HarnessClient, name: &str, at: (u16, u16)) -> rs_test::talk::Conversation {
+    let id = loc_id(engine, name);
+    client.op_loc(1, at.0, at.1, id);
+    converse(engine, client, &[], 600)
+}
+
+fn scan(engine: &mut Engine, client: &mut HarnessClient) -> rs_test::talk::Conversation {
+    give(engine, client, "slug2_crystal_ball");
+    let ball = engine.cache.objs.get_by_debugname("slug2_crystal_ball").unwrap().id;
+    client.if_button(1, rs_test::names::BACKPACK, 0, ball);
+    converse(engine, client, &[], 600)
+}
+
+#[test]
+fn pushing_the_wall_before_the_task_finds_nothing() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", ASKED_PEOPLE, true);
+        jump(engine, &mut client, (WALL.0 - 1, WALL.1));
+        let t = use_loc(engine, &mut client, "slug2_dungeon_door_close", WALL);
+        assert!(t.messages.iter().any(|m| m.contains("It looks a bit odd, but not immediately interesting.")), "{:?}", t.messages);
+        assert_eq!(slug2_bits(engine, &client, 14, 1), 0);
+        assert_eq!(main_stage(engine, &client), ASKED_PEOPLE);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn pushing_the_wall_after_the_task_opens_it() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", SHRINE_TASK, true);
+        jump(engine, &mut client, (WALL.0 - 1, WALL.1));
+        let t = use_loc(engine, &mut client, "slug2_dungeon_door_close", WALL);
+        assert!(t.messages.iter().any(|m| m.contains("The wall creaks open to reveal a hidden entrance!")), "{:?}", t.messages);
+        assert_eq!(slug2_bits(engine, &client, 14, 1), 1);
+        assert_eq!(main_stage(engine, &client), ENTERED);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_open_hidden_entrance_leads_to_the_other_section() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", ENTERED, true);
+        set_var(engine, &client, "quest_slug2", ENTERED | (1 << 14));
+        jump(engine, &mut client, (WALL.0 - 1, WALL.1));
+        use_loc(engine, &mut client, "slug2_dungeon_door_open", WALL);
+        let coord = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((coord.x() >> 6, coord.z() >> 6), (36, 79), "{coord:?}");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn walking_up_the_passage_the_savant_asks_for_a_scan() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", ENTERED, true);
+        jump(engine, &mut client, (PASSAGE.0 - 1, PASSAGE.1));
+        let t = use_loc(engine, &mut client, "slug2_cave_entrance", PASSAGE);
+        assert!(t.said("The markings on that door look familiar."), "{:?}", t.texts);
+        assert_eq!(slug2_bits(engine, &client, 10, 1), 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn opening_the_imposing_doors_burns_for_fifty_life_points() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", ENTERED, true);
+        jump(engine, &mut client, BESIDE_DOORS);
+        life::set(engine.harness_player_mut(client.pid).unwrap(), 20 * life::SCALE);
+        let before = life::get(engine, client.pid);
+        let t = use_loc(engine, &mut client, "slug2_cave_doors_closed", DOORS);
+        assert!(t.messages.iter().any(|m| m.contains("A flash of light springs from the door, burning your hand.")), "{:?}", t.messages);
+        assert_eq!(before - life::get(engine, client.pid), 50);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn scanning_far_from_the_doors_asks_to_get_closer() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", ENTERED, true);
+        jump(engine, &mut client, (PASSAGE.0 - 1, PASSAGE.1));
+        let t = scan(engine, &mut client);
+        assert!(t.messages.iter().any(|m| m.contains("You need to get closer to the doors for the scan to work.")), "{:?}", t.messages);
+        assert_eq!(main_stage(engine, &client), ENTERED);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn scanning_the_doors_gives_the_transcription() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", ENTERED, true);
+        jump(engine, &mut client, BESIDE_DOORS);
+        let t = scan(engine, &mut client);
+        assert!(t.said("Those glyphs look similar to some ancient Saradomin runes"), "{:?}", t.texts);
+        assert!(t.said("The man you need to see is called Jorral."), "{:?}", t.texts);
+        assert_eq!(carried(engine, &client, "slug2_transcript"), 1);
+        assert_eq!(slug2_bits(engine, &client, 16, 1), 1);
+        assert_eq!(main_stage(engine, &client), DOORS_SCANNED);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn taking_the_dead_sea_slug_the_savant_detects_it() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", ENTERED, true);
+        jump(engine, &mut client, BESIDE_DOORS);
+        let slug = engine.cache.objs.get_by_debugname("slug2_seaslug_young").unwrap().id;
+        client.op_obj(3, SLUG.0, SLUG.1, slug);
+        let t = converse(engine, &mut client, &[], 600);
+        assert_eq!(carried(engine, &client, "slug2_seaslug_young"), 1, "{:?}", t.texts);
+        assert!(t.said("I've detected a sea slug on you."), "{:?}", t.texts);
+        assert_eq!(slug2_bits(engine, &client, 31, 1), 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn jorral_translates_the_transcription() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "makinghistory_jorral", DOORS_SCANNED, true);
+        give(engine, &client, "slug2_transcript");
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &["Translations"], 2000);
+        assert!(t.said("I am the foremost historian in the world."), "{:?}", t.texts);
+        assert!(t.said("Mother Mallum"), "{:?}", t.texts);
+        assert!(t.said("That was the final piece of the puzzle I needed."), "{:?}", t.texts);
+        assert_eq!(carried(engine, &client, "slug2_transcript"), 0);
+        assert_eq!(main_stage(engine, &client), TRANSLATED);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn jorral_sends_a_player_without_the_transcription_away() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (c, t) = talk(engine, "makinghistory_jorral", DOORS_SCANNED, true, &["Translations"]);
+        assert!(t.said("Well, run along and fetch it then."), "{:?}", t.texts);
+        assert_eq!(main_stage(engine, &c), DOORS_SCANNED);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn contacting_the_savant_after_the_doors_talks_of_jorral() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", DOORS_SCANNED, true);
+        give(engine, &client, "slug2_crystal_ball");
+        let ball = engine.cache.objs.get_by_debugname("slug2_crystal_ball").unwrap().id;
+        client.if_button(2, rs_test::names::BACKPACK, 0, ball);
+        let t = converse(engine, &mut client, &[], 800);
+        assert!(t.said("What did you think of those doors?"), "{:?}", t.texts);
+        assert!(t.said("I only hope that Jorral can translate them."), "{:?}", t.texts);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn contacting_the_savant_after_jorral_repeats_the_history() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", TRANSLATED, true);
+        give(engine, &client, "slug2_crystal_ball");
+        let ball = engine.cache.objs.get_by_debugname("slug2_crystal_ball").unwrap().id;
+        client.if_button(2, rs_test::names::BACKPACK, 0, ball);
+        let t = converse(engine, &mut client, &[], 800);
+        assert!(t.said("Can you tell me about the Mother Mallum again please?"), "{:?}", t.texts);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn oniall_hears_of_the_mother_mallum() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (c, t) = talk(engine, "slug2_oniall", TRANSLATED, true, &["That's enough for now."]);
+        assert!(t.said("this is worse than we thought."), "{:?}", t.texts);
+        assert!(t.said("it might be worth speaking to that priest of Saradomin."), "{:?}", t.texts);
+        assert_eq!(main_stage(engine, &c), TOLD_ONIALL, "{:?}", t.texts);
         no_errors(engine);
     });
 }
