@@ -514,6 +514,14 @@ fn click_loc(engine: &mut Engine, client: &mut HarnessClient, op: u8, at: (u16, 
     t
 }
 
+/// A click that opens no dialogue: a few ticks, so the idle logout does not take the player.
+fn click_quick(engine: &mut Engine, client: &mut HarnessClient, op: u8, at: (u16, u8, u16), loc: &str) {
+    let id = engine.cache.locs.get_by_debugname(loc).unwrap_or_else(|| panic!("no loc {loc}")).id;
+    client.op_loc(op, at.0, at.2, id);
+    settle(engine, client, 12);
+    no_errors(engine);
+}
+
 fn stand(engine: &mut Engine, client: &mut HarnessClient, x: u16, level: u8, z: u16) {
     engine.harness_telejump(client.pid, x, level, z);
     settle(engine, client, 3);
@@ -528,10 +536,10 @@ fn the_crumbling_wall_needs_58_thieving() {
         set_stage(engine, &client, STARTED);
         requirements(engine, &client, Some(THIEVING));
         stand(engine, &mut client, 2972, 0, 3462);
-        click_loc(engine, &mut client, 1, (2971, 0, 3462), "grim_watchtower_courtyard_wall_jump", &[]);
+        click_quick(engine, &mut client, 1, (2971, 0, 3462), "grim_watchtower_courtyard_wall_jump");
         assert_eq!(pos(engine, &client), (2972, 0, 3462), "57 Thieving stays outside");
         requirements(engine, &client, None);
-        click_loc(engine, &mut client, 1, (2971, 0, 3462), "grim_watchtower_courtyard_wall_jump", &[]);
+        click_quick(engine, &mut client, 1, (2971, 0, 3462), "grim_watchtower_courtyard_wall_jump");
         assert_eq!(pos(engine, &client), (2970, 0, 3462), "58 Thieving climbs over");
     });
 }
@@ -590,7 +598,7 @@ fn the_drain_pipe_lets_down_the_beard_and_the_player_climbs_it() {
         let t = click_loc(engine, &mut client, 1, (2966, 0, 3465), "grim_watchtower_03_pipe", &[]);
         says(&t, &["Hello? Rupert?", "Climb up to speak to me!", "Up my beard of course!"]);
         stand(engine, &mut client, 2968, 0, 3463);
-        click_loc(engine, &mut client, 1, (2968, 0, 3464), "grim_watchtower_beard_bottom", &[]);
+        click_quick(engine, &mut client, 1, (2968, 0, 3464), "grim_watchtower_beard_bottom_multi");
         assert_eq!(pos(engine, &client).1, 2, "the top of the tower");
     });
 }
@@ -605,16 +613,16 @@ fn the_beard_climb_needs_59_agility_both_ways() {
         set_bits(engine, &client, "grim_second", 8, 3, 2);
         requirements(engine, &client, Some(AGILITY));
         stand(engine, &mut client, 2968, 0, 3463);
-        click_loc(engine, &mut client, 1, (2968, 0, 3464), "grim_watchtower_beard_bottom", &[]);
+        click_quick(engine, &mut client, 1, (2968, 0, 3464), "grim_watchtower_beard_bottom_multi");
         assert_eq!(pos(engine, &client).1, 0, "58 Agility stays below");
         requirements(engine, &client, None);
-        click_loc(engine, &mut client, 1, (2968, 0, 3464), "grim_watchtower_beard_bottom", &[]);
+        click_quick(engine, &mut client, 1, (2968, 0, 3464), "grim_watchtower_beard_bottom_multi");
         assert_eq!(pos(engine, &client).1, 2, "59 Agility climbs up");
         requirements(engine, &client, Some(AGILITY));
-        click_loc(engine, &mut client, 3, (2968, 2, 3467), "grim_watchtower_top_wall_window_pipe_dwarf_beard_out", &[]);
+        click_quick(engine, &mut client, 3, (2968, 2, 3467), "grim_watchtower_south_window_multi");
         assert_eq!(pos(engine, &client).1, 2, "58 Agility stays up");
         requirements(engine, &client, None);
-        click_loc(engine, &mut client, 3, (2968, 2, 3467), "grim_watchtower_top_wall_window_pipe_dwarf_beard_out", &[]);
+        click_quick(engine, &mut client, 3, (2968, 2, 3467), "grim_watchtower_south_window_multi");
         assert_eq!(pos(engine, &client).1, 0, "59 Agility climbs down");
     });
 }
@@ -689,12 +697,17 @@ fn miazrqa_talks_by_how_far_the_player_is() {
         let t = talk_npc(engine, &mut client, "grim_miazrqa", &[]);
         says(&t, &["I am a princess and I will be spoken to like one."]);
 
+        let mut client = login(engine, "grim_miaz1");
+        set_stage(engine, &client, STARTED);
         set_dwarfquest(engine, &client, 1);
         set_bits(engine, &client, "grim_main", 19, 1, 1);
         let t = talk_npc(engine, &mut client, "grim_miazrqa", &[]);
         says(&t, &["Was that you making all that noise back there?", "stay away from my dwar"]);
 
+        let mut client = login(engine, "grim_miaz2b");
+        set_stage(engine, &client, STARTED);
         set_dwarfquest(engine, &client, 2);
+        set_bits(engine, &client, "grim_main", 19, 1, 1);
         set_bits(engine, &client, "grim_main", 28, 1, 1);
         let t = talk_npc(engine, &mut client, "grim_miazrqa", &[]);
         says(&t, &["Please make it quick, I am waiting for someone.", "No! Now please leave."]);
@@ -716,7 +729,7 @@ fn miazrqa_sets_the_pendant_task_and_gives_the_key() {
         says(&t, &["My name is Princess Miazrqa.", "No. You shouldn't guess answers like that."]);
         assert_eq!(dwarfquest(engine, &client), 3, "a wrong guess ends it");
 
-        set_varp(engine, &client, "grim_storyline", 1);
+        set_bits(engine, &client, "grim_main", 9, 5, 1);
         let all = [
             "Your second-cousin, twice removed?",
             "I need a key for the house.",
