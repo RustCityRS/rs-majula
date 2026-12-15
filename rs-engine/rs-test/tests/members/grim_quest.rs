@@ -354,7 +354,10 @@ fn talk_npc(
     let open: Vec<u16> = (0..1000u16).filter(|i| player.is_interface_open(*i)).collect();
     assert!(
         talk.unanswered.is_some() || open.is_empty() || talk.texts.len() > 7,
-        "{faults} script errors; open interfaces {open:?} after {:?} {:?} packets {:?}",
+        "{faults} script errors; player {:?} npc at {:?} size {size} stood {:?}; open interfaces {open:?} after {:?} {:?} packets {:?}",
+        (player.pathing.coord.x(), player.pathing.coord.z()),
+        (x, z),
+        at,
         talk.texts,
         talk.messages,
         talk.packets.iter().rev().take(14).map(|(o, p)| (*o, p.len())).collect::<Vec<_>>()
