@@ -583,6 +583,8 @@ fn olaf_cave_puzzle() {
         go(engine, &client, (nx + 1, nz));
         settle(engine, &mut client, 2);
         let key = id(engine, "obj", "olaf2_gate_key_1");
+        // The drop is the killer's alone for a while.
+        let me = engine.harness_player(client.pid).unwrap().uid.username37();
         let mut dropped = None;
         let mut diag = Vec::new();
         for _ in 0..30 {
@@ -615,7 +617,7 @@ fn olaf_cave_puzzle() {
                     if engine
                         .zones
                         .zone(kx, 0, kz)
-                        .is_some_and(|zn| zn.get_obj(kx, kz, key, None).is_some())
+                        .is_some_and(|zn| zn.get_obj(kx, kz, key, Some(me)).is_some())
                     {
                         dropped = Some((kx, kz));
                         break 'near;
