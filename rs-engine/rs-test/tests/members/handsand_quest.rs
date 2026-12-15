@@ -846,10 +846,16 @@ fn the_rose_lens_on_the_counter_from_the_doorway_gives_the_serum() {
         engine.harness_telejump(client.pid, DOORWAY.0, 0, DOORWAY.1);
         settle(engine, &mut client, 3);
         assert!(engine.harness_player(client.pid).is_some(), "gone after the telejump");
+        assert_eq!(at(engine, &client), DOORWAY);
         client.op_loc_t(COUNTER.0, COUNTER.1, counter, BACKPACK, 0, lens);
-        settle(engine, &mut client, 20);
+        let mut said = Vec::new();
+        for _ in 0..20 {
+            engine.cycle();
+            said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+        }
         assert!(engine.harness_player(client.pid).is_some(), "gone after the doorway use");
-        assert_eq!(held(engine, &client, "handsand_truthserum"), 1);
+        let now = at(engine, &client);
+        assert_eq!(held(engine, &client, "handsand_truthserum"), 1, "at {now:?}, said {said:?}");
         assert_eq!(held(engine, &client, "handsand_rose_lens"), 0);
         assert_eq!(bits(engine, &client, 13, 7), 2);
         let errors = engine.script_errors.take();
