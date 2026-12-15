@@ -165,3 +165,220 @@ fn necrovarus_refuses_and_velorina_goes_on() {
         assert!(talk.said("I sense that you have not yet spoken to Necrovarus."), "{:?}", talk.texts);
     });
 }
+
+// ---- Part 3: the Robes of Necrovarus (t.txt "The Robes of Necrovarus") ----
+
+const SIGNATURES_SHIFT: i32 = 10;
+const SIGNATURES_MASK: i32 = 0x1F;
+const TEMPLEDOOR_BIT: i32 = 23;
+const CRONE_REMEMBERS: i32 = 4;
+const THE_PETITION: &str = "After hearing Velorina's story I will be happy to help out.";
+
+fn obj_type(engine: &Engine, obj: &str) -> TypeId {
+    engine.cache.objs.get_by_debugname(obj).expect(obj).id
+}
+
+fn held(engine: &Engine, client: &HarnessClient, obj: &str) -> u32 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let id = obj_type(engine, obj);
+    engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap().total(id)
+}
+
+fn signatures(engine: &Engine, client: &HarnessClient) -> i32 {
+    (engine.harness_player(client.pid).unwrap().vars.get(AHOY_VARBITS_1).as_int() >> SIGNATURES_SHIFT)
+        & SIGNATURES_MASK
+}
+
+fn set_signatures(engine: &mut Engine, client: &HarnessClient, n: i32) {
+    let p = engine.harness_player_mut(client.pid).unwrap();
+    let v = p.vars.get(AHOY_VARBITS_1).as_int();
+    p.vars
+        .set(AHOY_VARBITS_1, VarValue::Int((v & !(SIGNATURES_MASK << SIGNATURES_SHIFT)) | (n << SIGNATURES_SHIFT)));
+}
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, obj: &str, n: u32) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let id = obj_type(engine, obj);
+    engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap().set(slot, id, n);
+}
+
+fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
+    let mut msgs = Vec::new();
+    for _ in 0..ticks {
+        engine.cycle();
+        for (_, m) in HarnessClient::game_messages(&client.packets()) {
+            msgs.push(m);
+        }
+    }
+    msgs
+}
+
+fn villager(engine: &Engine, n: usize) -> (u16, (u16, u16)) {
+    let want = npc_id(engine, "ahoy_ghost_villager");
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|v| v.npc.uid.id() == want)
+        .map(|v| (v.npc.uid.nid(), (v.npc.pathing.coord.x(), v.npc.pathing.coord.z())))
+        .nth(n)
+        .expect("a ghost villager")
+}
+
+#[test]
+fn gravingas_hands_out_the_petition_and_counts_it() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "protester_standardspeak_multi", true, CRONE_REMEMBERS, &[]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[THE_PETITION], 120);
+        assert!(talk.said("Excellent, excellent!!"), "{:?} {:?}", talk.texts, talk.messages);
+        assert!(talk.said("The ghost hands you a petition."), "{:?}", talk.texts);
+        assert_eq!(held(engine, &client, "ahoy_petition"), 1);
+        let petition = obj_type(engine, "ahoy_petition");
+        client.if_button(1, rs_test::names::BACKPACK, 0, petition);
+        let msgs = settle(engine, &mut client, 3);
+        assert!(msgs.iter().any(|m| m == "You haven't got any signatures yet."), "{msgs:?}");
+        set_signatures(engine, &client, 3);
+        client.if_button(1, rs_test::names::BACKPACK, 0, petition);
+        let msgs = settle(engine, &mut client, 3);
+        assert!(msgs.iter().any(|m| m == "You have obtained 3 signatures."), "{msgs:?}");
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 60);
+        assert!(talk.said("Well, that's a start I suppose"), "{:?}", talk.texts);
+        assert!(talk.said("You need 7 more signatures."), "{:?}", talk.texts);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn villagers_turn_away_a_mortal_and_a_plain_sheet() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "ahoy_ghost_villager", true, CRONE_REMEMBERS, &[("ahoy_petition", 1)]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 60);
+        assert!(talk.said("Would you sign this petition form, please?"), "{:?}", talk.texts);
+        assert!(
+            talk.said("I'm sorry, but it's hard to believe that a mortal could be interested in helping us."),
+            "{:?}",
+            talk.texts
+        );
+        give(engine, &client, 1, "ahoy_bedsheet", 1);
+        let sheet = obj_type(engine, "ahoy_bedsheet");
+        client.if_button(2, rs_test::names::BACKPACK, 1, sheet);
+        settle(engine, &mut client, 3);
+        let (nid2, at2) = villager(engine, 1);
+        engine.harness_telejump(client.pid, at2.0 + 1, 0, at2.1);
+        settle(engine, &mut client, 3);
+        talk_to(&mut client, nid2);
+        let talk = converse(engine, &mut client, &[], 60);
+        assert!(
+            talk.said("Why are you wearing that bedsheet? If you're trying to pretend to be one of us, you're not fooling anybody"),
+            "{:?}",
+            talk.texts
+        );
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn ten_signatures_buy_the_petition_a_burning() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(
+            engine,
+            "ahoy_ghost_villager",
+            true,
+            CRONE_REMEMBERS,
+            &[("ahoy_petition", 1), ("ahoy_bedsheetgreen", 1), ("ectotoken", 200)],
+        );
+        set_signatures(engine, &client, 9);
+        let sheet = obj_type(engine, "ahoy_bedsheetgreen");
+        client.if_button(2, rs_test::names::BACKPACK, 1, sheet);
+        settle(engine, &mut client, 3);
+        let mut done = false;
+        for attempt in 0..60 {
+            let (nid, at) = villager(engine, attempt % 3);
+            engine.harness_telejump(client.pid, at.0 + 1, 0, at.1);
+            settle(engine, &mut client, 3);
+            talk_to(&mut client, nid);
+            let talk = converse(engine, &mut client, &["Okay, if you insist."], 80);
+            if talk.said("You have succeeded in obtaining 10 signatures on the petition form!") {
+                assert!(talk.said("Thank you for your kind support."), "{:?}", talk.texts);
+                done = true;
+                break;
+            }
+        }
+        assert!(done, "ten signatures, have {}", signatures(engine, &client));
+        assert_eq!(signatures(engine, &client), 10);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+
+        let (mut client, nid) = player(engine, "ahoy_necrovarus", true, CRONE_REMEMBERS, &[("ahoy_petition", 1)]);
+        set_signatures(engine, &client, 10);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 160);
+        assert!(talk.said("Get out of my sight before I burn every ounce of flesh from your bones!!!!!"), "{:?}", talk.texts);
+        assert!(talk.messages.iter().any(|m| m == "The petition form turns to ashes in your hand."), "{:?}", talk.messages);
+        assert_eq!(held(engine, &client, "ahoy_petition"), 0);
+        assert_eq!(held(engine, &client, "ashes"), 1);
+        let key = obj_type(engine, "ahoy_bone_key");
+        let me = engine.harness_player(client.pid).unwrap().uid.username37();
+        assert!(engine.zones.find_obj(3660, 0, 3516, key, Some(me)).is_some(), "a bone key under Necrovarus");
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn the_bone_key_opens_the_temple_door_and_the_coffin_gives_the_robes() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(engine, "ahoy_necrovarus", true, CRONE_REMEMBERS, &[("ahoy_bone_key", 1)]);
+        let door = engine.cache.locs.get_by_debugname("ahoy_harbour_door").unwrap().id;
+        let coffin = engine.cache.locs.get_by_debugname("ahoy_coffin").unwrap().id;
+        let open = engine.cache.locs.get_by_debugname("ahoy_coffin_open").unwrap().id;
+        let key = obj_type(engine, "ahoy_bone_key");
+        engine.harness_telejump(client.pid, 3655, 1, 3514);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, 3656, 3514, door);
+        let msgs = settle(engine, &mut client, 8);
+        assert!(
+            msgs.iter().any(|m| m == "You get the general impression that the ghost doesn't want you to open the door."),
+            "{msgs:?}"
+        );
+        client.op_loc_t(3656, 3514, door, rs_test::names::BACKPACK, 0, key);
+        let msgs = settle(engine, &mut client, 8);
+        assert!(msgs.iter().any(|m| m == "You unlock the door."), "{msgs:?}");
+        let bits = engine.harness_player(client.pid).unwrap().vars.get(AHOY_VARBITS_1).as_int();
+        assert_eq!((bits >> TEMPLEDOOR_BIT) & 1, 1);
+        engine.harness_telejump(client.pid, 3658, 1, 3514);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, 3659, 3513, coffin);
+        let msgs = settle(engine, &mut client, 8);
+        assert!(msgs.iter().any(|m| m == "The coffin creaks open..."), "{msgs:?}");
+        client.op_loc(1, 3659, 3513, open);
+        let talk = converse(engine, &mut client, &[], 40);
+        assert!(talk.said("You take the Robes of Necrovarus from the remains of his mortal body."), "{:?} {:?}", talk.texts, talk.messages);
+        assert_eq!(held(engine, &client, "ahoy_robes_of_necrovarus"), 1);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn the_innkeeper_sends_a_sheet_to_robin() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "ahoy_ghost_innkeeper", true, CRONE_REMEMBERS, &[]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["Do you have any jobs I can do?", "Yes, I'd be delighted."], 160);
+        assert!(talk.said("Oh, thank you. Be careful with that Robin, though"), "{:?} {:?}", talk.texts, talk.unanswered);
+        assert_eq!(held(engine, &client, "ahoy_bedsheet"), 1);
+        let (mut client, nid) = player(engine, "ahoy_robin", true, CRONE_REMEMBERS, &[("ahoy_bedsheet", 1)]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["Talk about something else."], 120);
+        assert!(talk.said("Well it's about time. Run along now, I need some Robin time."), "{:?} {:?}", talk.texts, talk.unanswered);
+        assert_eq!(held(engine, &client, "ahoy_bedsheet"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
