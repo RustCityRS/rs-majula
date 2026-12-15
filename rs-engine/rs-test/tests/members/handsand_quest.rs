@@ -836,7 +836,7 @@ fn the_rose_lens_on_the_counter_from_the_doorway_gives_the_serum() {
         let t = talk(engine, &mut client, BETTY, &[BETTY_OPTION]);
         says(&t, &["Wonderful deary. When you're ready, just stand in the open doorway and focus the light on the empty vial on my desk and I'll pour the serum into it."]);
         let lens = id(engine, "obj", "handsand_rose_lens");
-        let counter = engine.cache.locs.get_by_debugname("handsand_counter").unwrap().id;
+        let counter = engine.cache.locs.get_by_debugname("handsand_counter_multiloc").unwrap().id;
         // Not in the doorway: nothing.
         client.op_loc_t(COUNTER.0, COUNTER.1, counter, BACKPACK, 0, lens);
         settle(engine, &mut client, 10);
