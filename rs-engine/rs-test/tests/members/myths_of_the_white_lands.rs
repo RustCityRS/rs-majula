@@ -296,7 +296,7 @@ fn the_crafting_wall_pays_2000_xp_once() {
         engine.harness_telejump(client.pid, 1984 + 27, 0, 5696 + 2);
         settle(engine, &mut client, 3);
         // Below level 30 nothing is paid and the wall stays as it was.
-        let icicle = loc_id(engine, "motwl_painting_crafting_icicle");
+        let icicle = loc_id(engine, "motwl_painting_crafting");
         client.op_loc(1, 1984 + 27, 5696, icicle);
         settle(engine, &mut client, 10);
         assert_eq!(xp_of(engine, &client, CRAFTING), 0);
@@ -311,7 +311,7 @@ fn the_crafting_wall_pays_2000_xp_once() {
         assert_eq!((varp_1365(engine, &client) >> 12) & 1, 1);
         // The cleared wall pays nothing more.
         let before = xp_of(engine, &client, CRAFTING);
-        let cleared = loc_id(engine, "motwl_painting_crafting_cleared");
+        let cleared = loc_id(engine, "motwl_painting_crafting");
         client.op_loc(1, 1984 + 27, 5696, cleared);
         settle(engine, &mut client, 10);
         assert_eq!(xp_of(engine, &client, CRAFTING), before);
