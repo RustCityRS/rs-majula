@@ -204,7 +204,7 @@ const BACKPACK: i32 = 149 << 16;
 /// The roof's fake farming patch (l43_57 0 63 33), 2 by 2.
 const PATCH: (u16, u16) = (2815, 3681);
 
-fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: i32) {
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: u32) {
     let o = id(engine, "obj", name);
     let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
     engine
