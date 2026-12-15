@@ -625,3 +625,366 @@ fn the_interrogation_gives_the_dance_and_the_crate_gives_the_catch() {
         no_errors(engine);
     });
 }
+
+// Part 3: the guard's lullaby and the war room. Stages 45 to 75 sit inside the cache's multinpc
+// ranges on `peng_rak_quest` (the asleep guard starts at 60); the numbers themselves have no
+// dated source.
+const ASKED: i32 = 45;
+const QUESTIONED: i32 = 50;
+const LYRICS: i32 = 55;
+const ASLEEP: i32 = 60;
+const DOORS_OPEN: i32 = 65;
+const PROVEN: i32 = 70;
+const THROWN_OUT: i32 = 75;
+
+const PING: &str = "peng_ping";
+const GUARD: &str = "peng_multi_kgp_booth";
+const BUTTON: (&str, u16, u16) = ("peng_base_door_button", 2653, 10411);
+const BLAST_DOOR: (&str, u16, u16) = ("peng_base_blast_door", 2656, 10409);
+const BADEN: &str = "peng_rak_multi_dwarf3";
+
+/// The six word slots (1 to 5 in the menu order) in `peng_rak_temp`, from bit 11, three bits each.
+fn set_words(engine: &mut Engine, client: &HarnessClient, words: [i32; 6]) {
+    let mut v = var(engine, client, "peng_rak_temp");
+    for (i, w) in words.iter().enumerate() {
+        let shift = 11 + 3 * i as u32;
+        v = (v & !(7 << shift)) | (w << shift);
+    }
+    set_var(engine, client, "peng_rak_temp", v);
+}
+
+fn word(engine: &Engine, client: &HarnessClient, slot: u32) -> i32 {
+    bit(engine, client, "peng_rak_temp", 11 + 3 * (slot - 1), 13 + 3 * (slot - 1))
+}
+
+fn player_at(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.z())
+}
+
+/// Pushes or opens a loc from a tile next to it, until the stage or the position changes.
+fn use_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    (name, x, z): (&str, u16, u16),
+    from: Option<(u16, u16)>,
+) -> Conversation {
+    let loc = *engine.cache.locs.debugnames.get(name).unwrap();
+    let mut out = Conversation::default();
+    let tiles = match from {
+        Some(t) => vec![t],
+        None => near_at(x, z, 0),
+    };
+    for (ax, az) in tiles {
+        engine.harness_telejump(client.pid, ax, 0, az);
+        settle(engine, client, 8);
+        let before = (stage(engine, client), player_at(engine, client));
+        client.op_loc(1, x, z, loc);
+        for _ in 0..10 {
+            engine.cycle();
+            let packets = client.packets();
+            out.texts
+                .extend(settexts(&packets).into_iter().map(|(_, t)| t));
+            out.messages.extend(
+                HarnessClient::game_messages(&packets)
+                    .into_iter()
+                    .map(|(_, m)| m),
+            );
+        }
+        let more = converse(engine, client, &[], 100);
+        out.texts.extend(more.texts);
+        out.messages.extend(more.messages);
+        if before != (stage(engine, client), player_at(engine, client)) || !out.messages.is_empty() {
+            break;
+        }
+    }
+    out
+}
+
+/// The player in the penguin suit (the transmog bit on `peng_var2`).
+fn suit_up_in_lair(engine: &mut Engine, client: &HarnessClient) {
+    let v = var(engine, client, "peng_var2");
+    set_var(engine, client, "peng_var2", v | 1);
+}
+
+const SAMPLE: [i32; 6] = [4, 5, 1, 3, 4, 2];
+
+#[test]
+fn ping_and_pong_tell_of_the_dwarves_and_suggest_a_lullaby() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_ping", REPORTED, true);
+        let t = talk(engine, &mut client, PING, &[]);
+        says(
+            &t,
+            &[
+                "Dude, it's great to see you again.",
+                "But people have been saying weird stuff about sandwiches lately.",
+                "They had big beards, but we didn't see them long. They took them to the War Room.",
+                "He'd only let you through if he was unconscious, like asleep.",
+                "That'd make him fall asleep for sure.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), ASKED);
+        let t = talk(engine, &mut client, PING, &[]);
+        says(&t, &["Yo, man, have you talked to the guard?"]);
+        assert_eq!(stage(engine, &client), ASKED);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_guard_says_what_makes_him_sleepy() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_guard", REPORTED, true);
+        let t = talk(engine, &mut client, GUARD, &[]);
+        says(&t, &["No one gets through the doors. Those are my orders."]);
+        set_low_byte(engine, &client, "peng_rak_main", ASKED);
+        let t = talk(engine, &mut client, GUARD, &[]);
+        says(
+            &t,
+            &[
+                "Not really. I find it stimulating, getting to yell at people.",
+                "I drink some warm cocoa, kiss my chicklings goodnight and wrap my feathers in a green blanket.",
+                "I have nightmares the next night about bears coming at me with their claws and then sharks chomping",
+            ],
+        );
+        assert_eq!(stage(engine, &client), QUESTIONED);
+        let t = talk(engine, &mut client, GUARD, &[]);
+        says(&t, &["What makes you sleepy, again?", "playfully running around on the coast"]);
+        assert_eq!(stage(engine, &client), QUESTIONED);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_lyrics_are_chosen_word_by_word() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_lyrics", QUESTIONED, true);
+        let t = talk(
+            engine,
+            &mut client,
+            PING,
+            &[
+                "Chicklings",
+                "Squirrels",
+                "Blue",
+                "Bears",
+                "Kiss",
+                "Sharks",
+                "No, I want to tweak",
+                "Claws",
+                "Sharks",
+                "Warm",
+                "Claws",
+                "Coffee",
+                "Bears",
+                "Yes, that sounds great!",
+            ],
+        );
+        says(
+            &t,
+            &[
+                "We'll read our song to you and then you can fill in the blank spots with the words you got from the guard.",
+                "will come circling, watching your fall,",
+                "Those are all the words we need. Let's rock out!",
+                "How'd that sound, dude? Are you happy with it?",
+                "We're right behind you, dude. Lead the way and we'll be your back-up.",
+            ],
+        );
+        assert_eq!(
+            [1, 2, 3, 4, 5, 6].map(|s| word(engine, &client, s)),
+            [1, 2, 3, 1, 1, 3],
+            "the last pass of the words"
+        );
+        assert_eq!(stage(engine, &client), LYRICS);
+        let t = talk(engine, &mut client, PING, &["Work on the words."]);
+        says(&t, &["Do you want to sing the song to the guard now or do you want to work on the words some more?"]);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn larry_wants_the_lead_followed_up() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_larry3", ASKED, true);
+        let t = talk_at(engine, &mut client, LARRY_ICE, 1, &[]);
+        says(
+            &t,
+            &[
+                "I spoke to Ping and Pong. I think I may have a lead on who's building the submarine.",
+                "Well, you better follow it up!",
+            ],
+        );
+        set_low_byte(engine, &client, "peng_rak_main", ASLEEP);
+        let t = talk_at(engine, &mut client, LARRY_ICE, 1, &[]);
+        says(
+            &t,
+            &[
+                "How are things going inside the base?",
+                "They helped me put the guard at the door asleep, though, so now I can go see what's going on in the War Room.",
+            ],
+        );
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn singing_the_sample_lullaby_puts_the_guard_to_sleep() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_sing", LYRICS, true);
+        set_words(engine, &client, SAMPLE);
+        let t = talk(engine, &mut client, GUARD, &["I want to sing you a song."]);
+        says(
+            &t,
+            &[
+                "What do you want?",
+                "And a one, and a two, and a three.",
+                "Rockhopper peeenguin, on the ice crop,",
+                "Chicklings will come circling, watching your fall,",
+                "And down will come penguin, Squirrels and all.",
+                "Rockhopper peeenguin, in the Blue sea.",
+                "Bears are approaching, they want you for tea,",
+                "a Kiss on the nose.",
+                "you are way cooler than Sharks ever could be.",
+                "Z Z Z",
+                "He's asleep! Yes, we did it! Looks like he'll be out for hours.",
+                "Still, I better hurry and get into the War Room.",
+                "Z z z z",
+            ],
+        );
+        assert_eq!(stage(engine, &client), ASLEEP);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_song_against_the_guards_dreams_wakes_him() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_racket", LYRICS, true);
+        set_words(engine, &client, [1, 2, 4, 5, 1, 4]);
+        let t = talk(engine, &mut client, GUARD, &["I want to sing you a song."]);
+        says(
+            &t,
+            &[
+                "Claws will come circling, watching your fall,",
+                "Alright, that's enough racket.",
+                "I'm tired of hearing this. It'll give me nightmares!",
+                "We'd better give it a rest, boys.",
+            ],
+        );
+        assert!(!t.said("Z Z Z"), "he stays awake");
+        assert_eq!(stage(engine, &client), LYRICS);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_button_opens_the_blast_doors() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_doors", LYRICS, true);
+        let t = use_loc(engine, &mut client, BLAST_DOOR, Some((2656, 10408)));
+        assert!(
+            t.messages.iter().any(|m| m.contains("Nothing interesting happens.")),
+            "shut: {:?}",
+            t.messages
+        );
+        set_low_byte(engine, &client, "peng_rak_main", ASLEEP);
+        use_loc(engine, &mut client, BUTTON, None);
+        assert_eq!(stage(engine, &client), DOORS_OPEN);
+        use_loc(engine, &mut client, BLAST_DOOR, Some((2656, 10408)));
+        assert_eq!(player_at(engine, &client), (2656, 10410), "through the doors");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_dwarves_want_proof_and_explain_themselves_out_of_the_suit() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_dwarf", DOORS_OPEN, true);
+        suit_up_in_lair(engine, &client);
+        let t = talk(engine, &mut client, BADEN, &["No"]);
+        says(
+            &t,
+            &[
+                "I don't understand, what are you doing here?",
+                "Haven't you been listening? I don't have anything to say to you, penguin!",
+                "But I'm not a penguin! I'm a spy. I need to speak to you.",
+                "Ha ha. Like I'm going to fall for that one. If you're a spy, prove it.",
+                "If I get out of the suit now, when I leave this room, I'll be kicked off of the Iceberg.",
+                "I am a spy...but I don't want to prove it right now.",
+            ],
+        );
+        assert!(suited(engine, &client), "still in the suit");
+        assert_eq!(stage(engine, &client), DOORS_OPEN);
+        let t = talk(engine, &mut client, BADEN, &["Yes"]);
+        says(
+            &t,
+            &[
+                "Okay, here goes nothing.",
+                "See! I am a spy. I built this penguin suit and this guy, Larry, shrinks me with magic so I can fit inside.",
+                "We created a submarine.",
+                "So it was you! That submarine is terrorising the coasts and is threatening to destroy major ports!",
+                "If you brought us one of those penguin suits for each of us, then we can discuss training you.",
+                "I'll need to speak to Larry first, I don't know if he can cast his spell far enough for you to get in the suit.",
+            ],
+        );
+        assert!(
+            t.messages.iter().any(|m| m.contains("The spell wears off as you climb out of the suit")),
+            "{:?}",
+            t.messages
+        );
+        assert!(!suited(engine, &client), "out of the suit");
+        assert_eq!(stage(engine, &client), PROVEN);
+        let t = talk(engine, &mut client, BADEN, &[]);
+        says(
+            &t,
+            &[
+                "Well then, have you brought us anything worthwhile?",
+                "I haven't spoken to Larry yet.",
+            ],
+        );
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn leaving_the_war_room_throws_the_player_out_to_larry() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_thrown", PROVEN, true);
+        let t = use_loc(engine, &mut client, BLAST_DOOR, Some((2656, 10410)));
+        says(
+            &t,
+            &[
+                "There has been a breach! Red alert!",
+                "Urrrrrgh!",
+            ],
+        );
+        assert!(
+            t.messages.iter().any(|m| m.contains("The KGP thinks you are a threat.")),
+            "{:?}",
+            t.messages
+        );
+        assert_eq!(stage(engine, &client), THROWN_OUT);
+        let (x, z) = player_at(engine, &client);
+        assert!(x.abs_diff(2660) < 6 && z.abs_diff(3990) < 6, "back at the iceberg: ({x},{z})");
+        let t = talk_at(engine, &mut client, LARRY_ICE, 1, &[]);
+        says(
+            &t,
+            &[
+                "I found out who made the submarine. The penguins have kidnapped some dwarves and forced them to design and build the submarine.",
+                "Fascinating. The penguins are getting more aggressive and resourceful.",
+                "Just take the eight silk, four wooden planks, a needle and thread to the dwarves.",
+            ],
+        );
+        no_errors(engine);
+    });
+}
