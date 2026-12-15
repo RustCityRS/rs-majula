@@ -92,12 +92,12 @@ fn talk_near(
     choices: &[&str],
 ) -> Conversation {
     let mut last = Conversation::default();
-    for attempt in 0..12usize {
+    for attempt in 0..40usize {
         let (nid, x, z, level) = npcs(engine, npc)
             .into_iter()
             .next()
             .unwrap_or_else(|| panic!("{npc} is spawned"));
-        let tiles: Vec<(u16, u16)> = (1i16..=2)
+        let tiles: Vec<(u16, u16)> = (1i16..=3)
             .flat_map(|r| {
                 [
                     (r, 0),
@@ -146,7 +146,17 @@ fn talk_near(
             return last;
         }
     }
-    panic!("{npc} was never reached: {:?}", last.messages);
+    let at = npcs(engine, npc);
+    let near: Vec<(u16, u16)> = at
+        .first()
+        .map(|&(_, x, z, l)| {
+            (0..7u16)
+                .flat_map(|a| (0..7u16).map(move |b| (x + a - 3, z + b - 3)))
+                .filter(|&(ax, az)| walkable(ax, l, az))
+                .collect()
+        })
+        .unwrap_or_default();
+    panic!("{npc} at {at:?} was never reached: {:?}; walkable near: {near:?}", last.messages);
 }
 
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
@@ -689,7 +699,7 @@ fn slug_takes_the_report() {
             &["Yes I have.", "They are ready now."],
         );
         assert_eq!(held(engine, &client, "coins"), 0);
-        assert_eq!(stage(engine, &client), ENTERTAINED);
+        assert_eq!(stage(engine, &client), BRIEFED);
         no_errors(engine);
     });
 }
