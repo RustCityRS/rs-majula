@@ -278,6 +278,7 @@ fn wield(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
 
 /// Attacks the nearest `creature` at 1 hitpoint until the kill count passes `want` (bounded).
 fn slay(engine: &mut Engine, client: &mut HarnessClient, creature: &str, want: i32) {
+    let mut seen: Vec<String> = Vec::new();
     for tick in 0..300 {
         if kills(engine, client) >= want {
             return;
@@ -291,8 +292,26 @@ fn slay(engine: &mut Engine, client: &mut HarnessClient, creature: &str, want: i
         life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
         client.send(ClientProt::NoTimeout, &[]);
         engine.cycle();
+        seen.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, m)| m),
+        );
     }
-    panic!("kills still {} (want {want})", kills(engine, client));
+    let near: Vec<_> = npcs(engine, creature)
+        .into_iter()
+        .map(|(nid, x, z, _)| {
+            let hp = engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize];
+            (x, z, hp)
+        })
+        .collect();
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    panic!(
+        "kills still {} (want {want}); player at {},{}; {creature} {near:?}; messages {seen:?}",
+        kills(engine, client),
+        c.x(),
+        c.z()
+    );
 }
 
 #[test]
