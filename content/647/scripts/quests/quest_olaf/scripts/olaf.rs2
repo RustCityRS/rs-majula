@@ -5,7 +5,14 @@
 switch_int (%olaf_quest_var) {
     case ^olafq_not_started : @olaf_start;
     case ^olafq_started : @olaf_logs;
-    case ^olafq_carvings_given : @olaf_carvings;
+    case ^olafq_carvings_given :
+        if (%olaf_ingrid_quest = 1 & %olaf_volf_quest = 1) {
+            @olaf_return;
+        }
+        @olaf_carvings;
+    case ^olafq_planks_given : @olaf_planks;
+    case ^olafq_fire_lit : @olaf_after_fire;
+    case ^olafq_map_given : @olaf_map;
     case default : return;
 }
 
@@ -26,6 +33,9 @@ switch_int (%olaf_quest_var) {
 if (~quest_intro(struct_633) = true) {
     ~chatplayer("<p,happy>Okay, I'll help you out.");
     %olaf_quest_var = ^olafq_started;
+    // The cache's fire pit shows the lit fire at 0 and the embers at 1. The wiki's fire is out
+    // by the delivery; the moment it goes out is content's own (no source).
+    %olaf_fire_multi = 1;
     ~send_quest_progress(^questlist_olaf, %olaf_quest_var, ^olafq_complete);
     ~chatnpc("<p,happy>Thank you! I don't have much apart from my carvings, some driftwood and the map that I was following when I had my little...");
     ~chatnpc("<p,sad>...accident.");
