@@ -259,6 +259,7 @@ fn aggie_johanhus_fred_and_seth_pass_the_favour_along() {
             ],
         );
         assert_eq!(stage(engine, &client), 20, "declined");
+        let mut client = login(engine, "favour_chain2", 20);
         let said = talk(
             engine,
             &mut client,
