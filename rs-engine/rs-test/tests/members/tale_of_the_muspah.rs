@@ -440,3 +440,131 @@ fn the_flat_rock_jumps_the_stream() {
         no_errors(errors);
     });
 }
+
+const BACKPACK: i32 = 149 << 16;
+const PILE: (u16, u16) = (3411, 5541);
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, 1);
+}
+
+fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(o) as i32
+}
+
+/// The backpack's first button op on the obj in a slot (`[if_button1,inventory:inv]` runs
+/// `opheld1`).
+fn use_item(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    slot: u16,
+) -> Conversation {
+    let obj = id(engine, "obj", obj);
+    let mut p = ClientPacket::new();
+    p.p4(BACKPACK).p2_alt3(obj.int()).p2_alt1(slot as i32);
+    client.send(ClientProt::IfButton1, &p.finish());
+    shown(engine, client, &[])
+}
+
+/// Erjolf teaches the rafts and hands out tools; a raft from the pile's driftwood and twelve
+/// launches melt the twelve pieces of ice.
+#[test]
+fn the_ice_is_melted_with_fire_rafts() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "mu_ice", 12);
+        let t = talk_near(
+            engine,
+            &mut client,
+            "mah1_erjolf",
+            &[
+                "Tell me more about your Trials.",
+                "Perhaps I can help with your Trials.",
+                "I'm ready to learn how to melt the ice.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 20, "{:?}", t.texts);
+        assert_eq!(
+            (var(engine, &client, QUEST) >> 22) & 0xfff,
+            0xfff,
+            "all twelve pieces of ice are solid"
+        );
+        talk_near(
+            engine,
+            &mut client,
+            "mah1_erjolf",
+            &["I need some tools to melt the ice."],
+        );
+        assert_eq!(stage(engine, &client), 25);
+        for tool in ["knife", "spade", "tinderbox"] {
+            assert_eq!(held(engine, &client, tool), 1, "{tool}");
+        }
+        reach(engine, &mut client, "mah1_driftwood_pile", PILE, 0);
+        settle(engine, &mut client, 4);
+        assert_eq!(held(engine, &client, "mah1_driftwood"), 1);
+        let slot = (0..28u16)
+            .find(|&s| {
+                let o = id(engine, "obj", "mah1_driftwood");
+                let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+                engine
+                    .harness_player(client.pid)
+                    .unwrap()
+                    .invs
+                    .get(&inv)
+                    .unwrap()
+                    .has_at(s, o)
+            })
+            .unwrap();
+        use_item(engine, &mut client, "mah1_driftwood", slot);
+        settle(engine, &mut client, 2);
+        assert_eq!(held(engine, &client, "mah1_fire_raft"), 1);
+        for s in 10..21 {
+            give(engine, &client, s, "mah1_fire_raft");
+        }
+        tele(engine, &mut client, IN_THE_CAVE, 0);
+        let mut said = Vec::new();
+        for _ in 0..12 {
+            let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+            let o = id(engine, "obj", "mah1_fire_raft");
+            let s = (0..28u16)
+                .find(|&s| {
+                    engine
+                        .harness_player(client.pid)
+                        .unwrap()
+                        .invs
+                        .get(&inv)
+                        .unwrap()
+                        .has_at(s, o)
+                })
+                .expect("a raft to launch");
+            let t = use_item(engine, &mut client, "mah1_fire_raft", s);
+            settle(engine, &mut client, 6);
+            said.extend(t.texts);
+        }
+        assert_eq!((var(engine, &client, QUEST) >> 22) & 0xfff, 0);
+        assert_eq!(stage(engine, &client), 30, "{said:?}");
+        assert!(
+            said.iter().any(|l| l.contains("Well done, outerlander!")),
+            "{said:?}"
+        );
+        no_errors(errors);
+    });
+}
