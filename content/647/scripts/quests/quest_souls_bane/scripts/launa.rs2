@@ -63,6 +63,12 @@ if (last_useitem = rope & %soulbane_riftrope_pres = 0) {
 // The first room (rage) holds the weapon rack at l47_81 4,59; the entry tile beside it is unsourced (For-Tyler list).
 [proc,soulbane_enter_rift]
 p_telejump(0_47_81_5_58);
+if (%soulbane_prog = ^souls_bane_started) {
+    ~soulbane_anger_spawn;
+    if (%soulbane_anger_weaponmulti ! 0) {
+        ~soulbane_anger_bar;
+    }
+}
 
 // The rope in the Dungeon of Tolna (l51_153 33,31) climbs back to the rift's surface edge (tile unsourced).
 [oploc1,soulbane_rope_up]
