@@ -1,13 +1,27 @@
 [oploc1,route_rowboat_hollows]
 @route_hollows_to_morton;
 
+[proc,route_boat_protected]()(boolean)
+// spec step-walkthrough (wiki revid 537839): no travel without the druid pouch (about 5 will do) and the blessed silver sickle.
+if(inv_total(inv, druid_pouch) < 5) return(false);
+if(inv_total(inv, silver_sickle_blessed) < 1 & inv_total(worn, silver_sickle_blessed) < 1) return(false);
+return(true);
+
+[proc,route_boat_charmed]()(boolean)
+// spec: "charm him, if you're wearing a Ring of charos (a)".
+return(inv_total(worn, ring_of_charos_unlocked) > 0);
+
 [oploc1,route_rowboat_mortton]
 if(%routequest < ^routequest_boatman_repaired) {
     if (npc_find(coord, route_cyreg_paddlehorn, 10, 1) = true) ~chatnpc("<p,angry>Hey, hands off my boat!");
     return;
 }
+if(~route_boat_protected = false) {
+    ~chatnpc_specific("Cyreg Paddlehorn", route_cyreg_paddlehorn, "<p,neutral>I won't be letting you go unless you've some defence against the Ghasts.");
+    return;
+}
+if(~route_boat_charmed = true) @travel_to_hollow;
 ~chatnpc_specific("Cyreg Paddlehorn", route_cyreg_paddlehorn, "<p,neutral>It costs 10 gold to cover the loan of the boat. Will you pay?");
-// todo: ring of charos (295)
 switch_int(~p_choice2("Yes, I'll pay ten gold.", 1, "No, I won't use the boat.", 2)) {
     case 1 :
         ~chatplayer("<p,neutral>Yes, I'll pay ten gold.");
@@ -25,6 +39,11 @@ if(%routequest < ^routequest_boatman_repaired) {
     ~chatnpc_specific("Cyreg Paddlehorn", route_cyreg_paddlehorn, "<p,angry>Hey, hands off my boat!");
     return;
 }
+if(~route_boat_protected = false) {
+    ~chatnpc_specific("Cyreg Paddlehorn", route_cyreg_paddlehorn, "<p,neutral>I won't be letting you go unless you've some defence against the Ghasts.");
+    return;
+}
+if(~route_boat_charmed = true) @travel_to_hollow;
 if(inv_total(inv, coins) < 10) {
     ~chatnpc_specific("Cyreg Paddlehorn", route_cyreg_paddlehorn, "<p,neutral>Sorry my friend. You don't seem to have the funds for the trip. It will cost you 10 gold.");
     return;
@@ -32,7 +51,7 @@ if(inv_total(inv, coins) < 10) {
 @travel_to_hollow;
 
 [label,travel_to_hollow]
-inv_del(inv, coins, 10);
+if(~route_boat_charmed = false) inv_del(inv, coins, 10);
 if_settab(null, 0);
 if_settab(null, 1);
 if_settab(null, 2);

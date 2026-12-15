@@ -309,8 +309,14 @@ fn myreque_cyreg_answers_boat_and_fare() {
         give(engine, &client, 6, "woodplank", 3);
         give(engine, &client, 7, "coins", 100);
         reach_npc(engine, &mut client, "route_cyreg_paddlehorn");
-        let talk = converse(engine, &mut client, &["Give wooden planks to Cyreg."], 600);
-        assert_eq!(talk.unanswered, None, "{:?}", talk.texts);
+        let talk = converse(
+            engine,
+            &mut client,
+            // The box can still read as open for a tick after the answer, so the answer is on offer twice.
+            &["Give wooden planks to Cyreg.", "Give wooden planks to Cyreg."],
+            600,
+        );
+        assert!(talk.said("Very well, You can take the boat."), "{:?}", talk.texts);
         assert_eq!(get(engine, &client, "routequest"), 20, "boat repaired");
         assert_eq!(held(engine, &client, "woodplank"), 0, "planks taken");
 
