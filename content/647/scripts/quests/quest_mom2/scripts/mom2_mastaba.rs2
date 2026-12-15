@@ -1,0 +1,159 @@
+// Missing My Mummy's mastaba, upper level (runescape.wiki transcript, "The Mastaba"; 2011 wiki
+// Skeleton looter and Golem guard pages). Region l23_77 (x 1472, z 4928); the surface is l54_47.
+// No source for: the entrance's blocked message, the stairs' arrival tiles, which pile drops
+// which quest item (here the first four piles, in order), and the piles' rummage text.
+[oploc1,mom2_pyramid_entrance]
+if (%mom2_main < ^mom2_started) {
+    return;
+}
+mes("You enter the passageway, a chill passes through your body as you pass unseen barriers.");
+p_telejump(0_23_77_28_10);
+
+[oploc1,mom2_stairs_up]
+p_telejump(0_54_47_36_13);
+
+[oploc1,mom2_stairs_down]
+if (%mom2_golem_status = 0) {
+    mes("You are blocked from descending by mystical forces.");
+    return;
+}
+if (%mom2_main < ^mom2_translated) {
+    mes("A voice echoes in your mind 'Do not think that solely physical barriers exist. You may not pass without purpose.' The way remains barred.");
+    return;
+}
+%mom2_down_stairs_flag = 1;
+mes("You descend further, where life and breath have not been in centuries.");
+p_telejump(0_23_75_20_56);
+
+[oploc1,mom2_dungeon_slide_door]
+if (add(%lastcombat, 8) > map_clock) {
+    mes("You start on the process of opening the huge door - not something you'd like to try while in combat.");
+    return;
+}
+mes("The screen shakes violently as you open and walk through the door, and it closes behind you.");
+if (coordz(coord) < 45) {
+    p_telejump(movecoord(coord, 0, 0, 2));
+} else {
+    p_telejump(movecoord(coord, 0, 0, -2));
+}
+
+// The decorated door's studies: the wiki quotes stop at their first words.
+[oploc1,mom2_dungeon_door_inactive] @mom2_study_door;
+[oploc1,mom2_dungeon_door_inactive_right] @mom2_study_door;
+[oploc1,mom2_dungeon_door_inactive_left] @mom2_study_door;
+[oploc1,mom2_dungeon_door_inactive_lintel_clickzone] @mom2_study_door;
+
+[label,mom2_study_door]
+mes("It looks like the door is just a fake, with maybe symbolic purpose. Very little of the text makes any sense, but you manage to read some archaic script in language you understand - ");
+if (%mom2_journal_evidence < 7) {
+    %mom2_journal_evidence = calc(%mom2_journal_evidence + 1);
+}
+
+// Searching the odd markings disables the wall trap (2011 wiki, Skeleton looter/Uzer Mastaba).
+[oploc1,mom2_dungeon_speartrap_left] @mom2_search_markings;
+[oploc1,mom2_dungeon_speartrap_right] @mom2_search_markings;
+[oploc1,mom2_dungeon_speartrap02] @mom2_search_markings;
+
+[label,mom2_search_markings]
+p_delay(0);
+
+// The skeleton piles.
+[oploc1,mom2_skeleton_looter_01] ~mom2_rummage(skeleton_looter, 1);
+[oploc1,mom2_skeleton_looter_02] ~mom2_rummage(skeleton_looter_7482, 2);
+[oploc1,mom2_skeleton_looter_03] ~mom2_rummage(skeleton_looter_7483, 3);
+[oploc1,mom2_skeleton_looter_04] ~mom2_rummage(skeleton_looter_7484, 4);
+[oploc1,mom2_skeleton_looter_05] ~mom2_rummage(skeleton_looter_7485, 5);
+[oploc1,mom2_skeleton_looter_06] ~mom2_rummage(skeleton_looter_7486, 6);
+[oploc1,mom2_skeleton_looter_07] ~mom2_rummage(skeleton_looter_7487, 7);
+[oploc1,mom2_skeleton_looter_08] ~mom2_rummage(skeleton_looter_7488, 8);
+[oploc1,mom2_skeleton_looter_09] ~mom2_rummage(skeleton_looter_7489, 9);
+[oploc1,mom2_skeleton_looter_10] ~mom2_rummage(skeleton_looter_7490, 10);
+[oploc1,mom2_skeleton_looter_11] ~mom2_rummage(skeleton_looter_7491, 11);
+
+[proc,mom2_rummage](npc $skeleton, int $n)
+def_coord $at = loc_coord;
+npc_add($at, $skeleton, 500);
+npc_setmode(opplayer2);
+
+[ai_queue3,skeleton_looter] ~mom2_skeleton_drops(1);
+[ai_queue3,skeleton_looter_7482] ~mom2_skeleton_drops(2);
+[ai_queue3,skeleton_looter_7483] ~mom2_skeleton_drops(3);
+[ai_queue3,skeleton_looter_7484] ~mom2_skeleton_drops(4);
+[ai_queue3,skeleton_looter_7485] ~mom2_skeleton_drops(5);
+[ai_queue3,skeleton_looter_7486] ~mom2_skeleton_drops(6);
+[ai_queue3,skeleton_looter_7487] ~mom2_skeleton_drops(7);
+[ai_queue3,skeleton_looter_7488] ~mom2_skeleton_drops(8);
+[ai_queue3,skeleton_looter_7489] ~mom2_skeleton_drops(9);
+[ai_queue3,skeleton_looter_7490] ~mom2_skeleton_drops(10);
+[ai_queue3,skeleton_looter_7491] ~mom2_skeleton_drops(11);
+
+// 2011 wiki: bones always; runes (7 each), herbs, tools, papyrus and the quest items.
+[proc,mom2_skeleton_drops](int $n)
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, bones, 1, ^lootdrop_duration);
+if ($n = 1) obj_add(npc_coord, mom2_scroll_of_dead, 1, ^lootdrop_duration);
+else if ($n = 2) obj_add(npc_coord, mom2_looter_journal, 1, ^lootdrop_duration);
+else if ($n = 3) obj_add(npc_coord, mom2_mummy_hand, 1, ^lootdrop_duration);
+else if ($n = 4) obj_add(npc_coord, mom2_canopic1, 1, ^lootdrop_duration);
+def_int $roll = random(8);
+if ($roll = 0) obj_add(npc_coord, airrune, 7, ^lootdrop_duration);
+else if ($roll = 1) obj_add(npc_coord, bodyrune, 7, ^lootdrop_duration);
+else if ($roll = 2) obj_add(npc_coord, knife, 1, ^lootdrop_duration);
+else if ($roll = 3) obj_add(npc_coord, hammer, 1, ^lootdrop_duration);
+else if ($roll = 4) obj_add(npc_coord, papyrus, 1, ^lootdrop_duration);
+
+// The golem guard: only crush attacks or recoil hurt it (2011 wiki, Golem guard).
+[opnpc1,mom2_stone_golem]
+~chatnpc("<p,neutral>Halt, you are not permitted to pass.");
+~chatplayer("<p,neutral>I must speak to the Pharaoh Queen.");
+~chatnpc("<p,neutral>Halt, you are not permitted to pass.");
+~chatplayer("<p,angry>Don't you understand? I am here on a legitimate mission.");
+~chatnpc("<p,neutral>Halt, you are not permitted to pass.");
+~chatplayer("<p,angry>Seems like mindless violence may be the only solution to this mindless lump of rock.");
+
+[ai_queue2,mom2_stone_golem]
+if (finduid(%npc_aggressive_player) = true & %damagetype ! ^crush_style) {
+    ~npc_default_damage(0);
+    return;
+}
+~npc_default_damage(last_int);
+
+[ai_queue3,mom2_stone_golem]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+if (p_finduid(uid) = true) {
+    %mom2_golem_status = 1;
+}
+
+[opnpc1,mom2_golem_head]
+~chatnpc("<p,neutral>You should not be here, yet it is beyond my powers to evict you.");
+~chatplayer("<p,quiz>I'm here to find the inhabitant of this pyramid, would that be you?");
+~chatnpc("<p,neutral>That is not the case. The true inhabitant is the Pharaoh Queen on the lower level. You are denied access to her. The curse will protect where I have failed.");
+while (true) {
+    def_int $option = ~p_choice4("Curse? What curse?", 1, "What happened to you then?", 2, "You aren't like the golems I met in Uzer.", 3, "I have nothing more to say.", 4);
+    if ($option = 1) {
+        ~chatplayer("<p,quiz>Curse? What curse?");
+        ~chatnpc("<p,neutral>Those who spend time here will be cursed to live and not die though their flesh withers away. Only those welcomed by the Pharaoh Queen are immune to the curse.");
+        ~chatplayer("<p,sad>So I'll turn into a skeleton, or something? This is terrible, no one warned me about this at all!");
+        ~chatnpc("<p,neutral>Only the Pharaoh Queen, her family and their direct employees are immune. Or those without flesh. You may hope you are classified in one of these categories. Go now, I have no more to say on the matter.");
+    } else if ($option = 2) {
+        ~chatplayer("<p,quiz>What happened to you then?");
+        ~chatnpc("<p,neutral>Robbers like you assailed me with blunt weapons. I am physically destroyed. The curse claimed them as it will claim all.");
+    } else if ($option = 3) {
+        ~chatplayer("<p,neutral>You aren't like the golems I met in Uzer.");
+        ~chatnpc("<p,neutral>Uzer is a small village of no importance. There are no golems stationed there.");
+        ~chatplayer("<p,neutral>Well, I certainly saw some there. They looked different and had keyholes in their heads.");
+        ~chatnpc("<p,neutral>I think your doom is upon you, for what you say makes you appear insane.");
+        ~chatplayer("<p,angry>No, no, no. These were definitely golems just like you. Well, not quite like you, obviously, they could be given new orders through the holes in their heads after I repaired them.");
+        ~chatnpc("<p,quiz>Are you sure your mental faculties are not disturbed, mortal? Do you feel that your cerebral tissues are rotting within your skull? Perhaps you have the curse?");
+    } else {
+        ~chatplayer("<p,neutral>I have nothing more to say.");
+        ~chatnpc("<p,neutral>Your fate will be deservedly grisly.");
+        return;
+    }
+}

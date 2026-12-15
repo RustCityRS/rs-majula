@@ -51,14 +51,91 @@ if (%mom2_main = ^mom2_restored) {
     queue(mom2_quest_complete, 0, 0);
     return;
 }
-// Stages 10 and 20: only "Ah, you are back..." and the no-item answer are in the transcript;
-// part 2 adds the item branches. No source found: 20's greeting beyond the transcript's.
+// Stages 10 and 20 (transcript, "After accepting the quest"). No source: Leela's text when only
+// the scroll of the dead is missing ("Transcript missing"), so that case ends after the
+// evidence she has been shown.
 if (%mom2_main = ^mom2_started) {
     ~chatnpc("<p,neutral>Ah, you are back. Do you have any news of the pyramid and its inhabitant?");
-    ~chatplayer("<p,sad>Nothing yet, sorry.");
+    def_boolean $hand = inv_total(inv, mom2_mummy_hand) > 0;
+    def_boolean $jar = ~mom2_has_canopic;
+    def_boolean $journal = inv_total(inv, mom2_looter_journal) > 0;
+    def_boolean $scroll = inv_total(inv, mom2_scroll_of_dead) > 0;
+    if ($hand = false & $jar = false & $journal = false & $scroll = false) {
+        ~chatplayer("<p,sad>Nothing yet, sorry.");
+        return;
+    }
+    if ($hand = true) {
+        ~chatplayer("<p,neutral>I found a mummified hand, that must be something to do with this inhabitant.");
+        ~chatnpc("<p,sad>This is very bad news indeed, if the mummy has been dismembered - or even destroyed - my plans will be set back months.");
+        ~chatplayer("<p,neutral>You really must try to find out what caused this dismemberment and whether the rest of the mummy is still present in the pyramid.");
+    }
+    if ($jar = true) {
+        ~chatplayer("<p,neutral>I also found a plain canopic jar.");
+        ~chatnpc("<p,sad>Hmm, this is not a good sign, it suggests the pyramid has been at least partially looted.");
+        ~chatnpc("<p,neutral>You had best get back there quickly before any more damage is done. Unless you have more evidence, that is.");
+    }
+    if ($journal = true) {
+        ~chatplayer("<p,neutral>I found a journal too, which explains a few things.");
+        ~chatnpc("<p,quiz>That is quite vague. What exactly is in this journal?");
+        ~chatplayer("<p,sad>It seems the tomb robbers became trapped and succumbed to a curse. I am rather worried that the curse will affect me.");
+        ~chatnpc("<p,neutral>Trust me, you shall not be affected by the curse; you are not just there to loot so will be fine. It does lessen the chances that the place has been fully looted, though, so this is good news of sorts.");
+    }
+    if ($hand = true & $jar = true & $scroll = true) {
+        ~chatplayer("<p,happy>Finally, I found a translated text.");
+        ~chatnpc("<p,happy>Excellent, can I just look at that for a moment?");
+        ~chatnpc("<p,shock>Oh my, this does shed a whole new light on matters. It seems that the burial rituals performed on the Pharaoh Queen within the tomb will have split her up into various parts.");
+        ~chatnpc("<p,neutral>You must reconstruct her presence before contact can be made properly. I am guessing that you will not have to totally reconstruct her, though.");
+        ~chatplayer("<p,quiz>So what am I supposed to do next? How do I reconstruct a mummy?");
+        ~chatnpc("<p,neutral>The scroll mentions that body, body double, spirit, shadow, personality and name were each split up. You will have to look for ways to re-unite these with the Pharaoh Queen.");
+        %mom2_main = ^mom2_translated;
+        ~send_quest_progress(^questlist_mom2, %mom2_main, ^mom2_complete);
+        ~mom2_leela_options;
+    }
     return;
 }
 ~chatnpc("<p,happy>Hello again. Now we know what we are doing, things should progress speedily.");
+~mom2_leela_options;
+
+[proc,mom2_has_canopic]()(boolean)
+if (inv_total(inv, mom2_canopic1) > 0 | inv_total(inv, mom2_canopic2) > 0 | inv_total(inv, mom2_canopic3) > 0 | inv_total(inv, mom2_canopic4) > 0) {
+    return(true);
+}
+return(false);
+
+[proc,mom2_leela_options]
+while (true) {
+    def_int $option = ~p_choice5("Can you tell me about the body and body double?", 1, "What do you know about the spirit of the Pharaoh Queen?", 2, "Personality and name? How can I find these?", 3, "How can I reunite a shadow?", 4, "I think I can deal with this myself.", 5);
+    if ($option = 1) {
+        ~chatplayer("<p,quiz>Can you tell me about the body and body double?");
+        ~chatnpc("<p,neutral>You need to gather all of the mummy's physical parts in order to complete the body. I imagine this means collecting the mummy and any canopic jars and replacing them in their original position. The canopic jars contain organs from the mummification process.");
+        ~chatplayer("<p,quiz>Yes, I know about canopic jars from my dealings with Icthlarin. What about the body double?");
+        ~chatnpc("<p,neutral>The document you have states that the deceased was supplied with grave goods, which would be used to replace them in the hard labour required in the afterlife.");
+        ~chatplayer("<p,neutral>I'll have a read of it again, it sounds like the document has some potentially useful information.");
+    } else if ($option = 2) {
+        ~chatplayer("<p,quiz>What do you know about the spirit of the Pharaoh Queen?");
+        ~chatnpc("<p,neutral>The text is quite vague here, referring to the desert deities as contributing to the spirit of the land. I can only suspect that you will need to ensure that any religious sites in the pyramid are suitable for communing with Tumeken and his cohorts.");
+        ~chatplayer("<p,quiz>Can't you be a bit more precise?");
+        ~chatnpc("<p,neutral>The documents you supply were an academic study, not a manual for our work, I am afraid. Guesswork is the best you will be getting.");
+        ~chatplayer("<p,neutral>True, but I am ever hopeful that I'll be talking to someone with mystical knowledge beyond their apparent experience. Sometimes I've been lucky.");
+    } else if ($option = 3) {
+        ~chatplayer("<p,quiz>Personality and name? How can I find these?");
+        ~chatnpc("<p,neutral>The name of the Pharaoh Queen will probably need to be her full, ceremonial name, which will doubles be written down somewhere. Similarly, there must be some record of how she spent her life, which would be a start as far as rebuilding some idea of her personality.");
+        ~chatplayer("<p,quiz>So, documents it is. No one would know already?");
+        ~chatnpc("<p,neutral>The pyramid pre-dates even Uzer, and that is pretty ancient. My research showed up very little of any use, so I am led to believe that any documents were interred in the pyramid and have not yet been recovered or translated.");
+        ~chatplayer("<p,neutral>I'll see what I can find, then.");
+    } else if ($option = 4) {
+        ~chatplayer("<p,quiz>How can I reunite a shadow?");
+        ~chatnpc("<p,neutral>I have no idea.");
+        ~chatplayer("<p,quiz>So you are totally in the dark on this?");
+        ~chatnpc("<p,angry>If that was a pun, you are not very funny. On the subject of shadow rebuilding, I know nothing much; no need to act as if you are any more informed.");
+        ~chatplayer("<p,neutral>I'll see what I can find, then.");
+    } else {
+        ~chatplayer("<p,neutral>I think I can deal with this myself.");
+        ~chatnpc("<p,neutral>Farewell and good luck then.");
+        return;
+    }
+    ~chatnpc("<p,neutral>Indeed, was there anything else you wanted to discuss?");
+}
 
 [queue,mom2_quest_complete]
 inv_add(inv, coins, ^mom2_reward_coins);
