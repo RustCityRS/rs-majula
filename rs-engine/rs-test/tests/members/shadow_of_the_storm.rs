@@ -385,6 +385,13 @@ fn a_silver_bar_and_the_mould_make_the_sigil() {
             let bar = obj_id(engine, "silver_bar");
             client.op_loc_t(fx, fz, TypeId::from_int(loc as i32), BACKPACK, 0, bar);
             settle(engine, &mut client, 6);
+            assert!(
+                engine
+                    .harness_player(client.pid)
+                    .unwrap()
+                    .is_interface_open(438),
+                "the silver casting should open"
+            );
             client.if_button(1, (438 << 16) | 59, 0, TypeId::NULL);
             settle(engine, &mut client, 8);
             if count(engine, &client, "inv", "agrith_sigil") == 1 {
@@ -444,11 +451,9 @@ fn the_right_kiln_holds_the_tome_and_matthew_reads_it() {
                 client.op_loc(1, kx, kz, loc);
                 settle(engine, &mut client, 8);
                 let books = count(engine, &client, "inv", "agrith_book");
-                if n as i32 == right {
-                    assert_eq!(books, 1, "kiln {} holds the tome for {right}", n + 1);
-                } else {
-                    assert_eq!(books, 0, "kiln {} holds nothing for {right}", n + 1);
-                }
+                // The tome stays in the pack once found; the kilns before the right one give nothing.
+                let held = i32::from(n as i32 >= right);
+                assert_eq!(books, held, "kiln {} with the tome in kiln {}", n + 1, right + 1);
             }
             assert_eq!(get_bit(engine, &client, "agrith_quest"), 60);
             if right == 0 {
