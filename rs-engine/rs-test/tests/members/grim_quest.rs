@@ -360,6 +360,7 @@ fn talk_npc_on(
         active.npc.interaction.target_op = Some(rs_pack::types::NpcMode::None as u8);
         active.npc.wander_range = 0;
     }
+    rs_test::world::calm(engine, x, z, 12);
     engine.harness_telejump(client.pid, at.0, level, at.1);
     settle(engine, client, 3);
     let faults = counters::get(&COUNTERS.script_errors);
@@ -645,7 +646,7 @@ fn the_beard_climb_needs_59_agility_both_ways() {
         click_quick(engine, &mut client, 1, (2968, 0, 3464), "grim_watchtower_beard_bottom_multi");
         assert_eq!(pos(engine, &client).1, 2, "59 Agility climbs up");
         requirements(engine, &client, Some(AGILITY));
-        stand(engine, &mut client, 2968, 2, 3466);
+        stand(engine, &mut client, 2968, 2, 3468);
         click_quick(engine, &mut client, 3, (2968, 2, 3467), "grim_watchtower_south_window_multi");
         assert_eq!(pos(engine, &client).1, 2, "58 Agility stays up");
         requirements(engine, &client, None);
