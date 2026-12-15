@@ -4,7 +4,7 @@
 // the menu options the wiki marks "quest=no" (it lists their titles, not their answers).
 
 // Aggie's menu entry shows from agreeing to see Brian until she is told.
-[proc,osf_aggie_option](boolean)
+[proc,osf_aggie_option]()(boolean)
 return(~osf_between(^one_small_favour_brian, ^one_small_favour_aggie_back));
 
 [proc,osf_between](int $from, int $below)(boolean)
@@ -182,10 +182,10 @@ while($option ! 4) {
 %one_small_favour = ^one_small_favour_johanhus_back;
 
 // Fred's menu entry: from agreeing to Johanhus's deal until Aggie is told.
-[proc,osf_fred_option](boolean)
+[proc,osf_fred_option]()(boolean)
 return(~osf_between(^one_small_favour_johanhus_asked, ^one_small_favour_aggie_back));
 
-[proc,osf_fred_text](string)
+[proc,osf_fred_text]()(string)
 if(%one_small_favour = ^one_small_favour_johanhus_asked) {
     return("I need to talk to you about Jimmy.");
 }
