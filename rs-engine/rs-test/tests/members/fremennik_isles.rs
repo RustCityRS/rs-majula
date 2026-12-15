@@ -574,6 +574,11 @@ fn chest_gives_the_jester_costume() {
     });
 }
 
+/// A bit of `fris_r1`: bit 18 is `fris_m_b3`, bit 19 `fris_m_b4`.
+fn bit(engine: &Engine, client: &HarnessClient, n: u32) -> i32 {
+    (var(engine, client, "fris_r1") >> n) & 1
+}
+
 /// Puts the four jester pieces on (hat, top, legs, boots) and nothing in the hands.
 fn wear_jester(engine: &mut Engine, client: &HarnessClient) {
     let worn = *engine.cache.invs.debugnames.get("worn").unwrap();
@@ -612,7 +617,7 @@ fn slug_takes_the_password() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "fris_slug_bad", ORE_PAID);
-        op_npc(engine, &mut client, 1, "fris_spymaster", &["Hello there."]);
+        op_npc(engine, &mut client, 1, "fris_spymaster", &["The blue fish leap northwards at dawn."]);
         assert_eq!(stage(engine, &client), ORE_PAID);
 
         let mut client = login(engine, "fris_slug", ORE_PAID);
@@ -634,11 +639,11 @@ fn the_jester_show() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "fris_show", BRIEFED);
-        let t = op_npc(engine, &mut client, 1, "fris_r_burgher", &[]);
+        let t = talk_near(engine, &mut client, "fris_r_burgher", &[]);
         assert_eq!(stage(engine, &client), BRIEFED, "{:?}", t.texts);
 
         wear_jester(engine, &client);
-        op_npc(engine, &mut client, 1, "fris_r_burgher", &[]);
+        talk_near(engine, &mut client, "fris_r_burgher", &[]);
         for _ in 0..8 {
             engine.cycle();
             client.packets();
@@ -681,7 +686,7 @@ fn slug_takes_the_report() {
             &mut client,
             1,
             "fris_spymaster",
-            &["Yes I have.", "They will be ready in two days."],
+            &["Yes I have.", "They are ready now."],
         );
         assert_eq!(held(engine, &client, "coins"), 0);
         assert_eq!(stage(engine, &client), ENTERTAINED);
@@ -695,17 +700,17 @@ fn neitiznot_hand_ins_and_bridges() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "fris_bridges", REPORTED);
-        op_npc(engine, &mut client, 1, "fris_r_burgher", &[]);
+        talk_near(engine, &mut client, "fris_r_burgher", &[]);
         assert_eq!(stage(engine, &client), ROPE_ASKED);
 
         give_n(engine, &client, 0, "rope", 8);
-        op_npc(engine, &mut client, 1, "fris_r_engineer", &[]);
+        talk_near(engine, &mut client, "fris_r_engineer", &[]);
         assert_eq!(held(engine, &client, "coins"), 1000);
         assert_eq!(held(engine, &client, "rope"), 8);
         assert_eq!(stage(engine, &client), LOGS_ASKED);
 
         give_n(engine, &client, 1, "arctic_pine_split", 8);
-        let t = op_npc(engine, &mut client, 1, "fris_r_burgher", &[]);
+        let t = talk_near(engine, &mut client, "fris_r_burgher", &[]);
         tells(&t, "Thakkrad Sigmundson hands you 1500 coins.");
         assert_eq!(held(engine, &client, "coins"), 2500);
         assert_eq!(stage(engine, &client), BRIDGES_ASKED);
@@ -719,12 +724,12 @@ fn neitiznot_hand_ins_and_bridges() {
             send_loc(engine, &mut client, 2, loc, at);
             watch(engine, &mut client, 12);
         }
-        assert_eq!(var(engine, &client, "fris_m_b3"), 1);
-        assert_eq!(var(engine, &client, "fris_m_b4"), 1);
+        assert_eq!(bit(engine, &client, 18), 1);
+        assert_eq!(bit(engine, &client, 19), 1);
         assert_eq!(held(engine, &client, "rope"), 0);
         assert_eq!(held(engine, &client, "arctic_pine_split"), 0);
 
-        op_npc(engine, &mut client, 1, "fris_r_burgher", &[]);
+        talk_near(engine, &mut client, "fris_r_burgher", &[]);
         assert_eq!(held(engine, &client, "coins"), 4000);
         assert_eq!(stage(engine, &client), BRIDGES_DONE);
         no_errors(engine);
@@ -743,7 +748,7 @@ fn bridges_wait_for_the_ask() {
         beside(engine, &mut client, (2314, 3840));
         send_loc(engine, &mut client, 2, "frisb_bridge_3_s", (2314, 3840));
         watch(engine, &mut client, 12);
-        assert_eq!(var(engine, &client, "fris_m_b3"), 0);
+        assert_eq!(bit(engine, &client, 18), 0);
         assert_eq!(held(engine, &client, "rope"), 4);
         no_errors(engine);
     });
