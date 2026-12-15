@@ -7,6 +7,12 @@
 // "Oh, and"). The older 2011-07-30 upload (TrTuwpq6iQg, "Report Abuse" chat bar) agrees on the
 // rest. Lines no recording shows are 289's, unverified.
 [opnpc1,hetty]
+if (~swept_in_progress = true & %swept_puzzle1 < ^swept_hetty_ointment) {
+    // No source found: the menu worded for Swept Away (T opens on the player's line).
+    if (~p_choice2("Maggie sent me to ask for your help in enchanting her broom.", 1, "Something else.", 2) = 1) {
+        @swept_hetty_talk;
+    }
+}
 switch_int(%hetty) {
     case ^hetty_not_started :
         ~chatnpc("<p,neutral>What could you want with an old woman like me?");

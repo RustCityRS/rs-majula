@@ -1,0 +1,131 @@
+// Gus, the delivery ghoul (npc 8205). Every line is T's, "Talking to Gus" and its sub-sections.
+[opnpc1,swept_gus]
+if (~swept_in_progress = false) {
+    // No source found: Gus to a player not on the quest.
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%swept_puzzle1 < ^swept_hetty_deal) {
+    @swept_gus_intro;
+}
+if (%swept_puzzle1 >= ^swept_hetty_labelled) {
+    ~chatnpc("<p,happy>Thank you so much for sorting out those labels for me! I would have been here for weeks trying to sort out that mess.");
+    ~chatplayer("<p,happy>You're very welcome. Now that those crates are sorted, could I please have a newt to bring to Hetty?");
+    ~chatnpc("<p,happy>Of course. Just take one from the crate containing newts only.");
+    ~chatplayer("<p,happy>Okay, thanks.");
+    return;
+}
+if (%swept_crate1 > 0 & %swept_crate2 > 0 & %swept_crate3 > 0 & %swept_puzzle1_crate > 0) {
+    if (~swept_labels_correct = true) {
+        ~chatnpc("<p,happy>Hurray! I do believe that you've labeled the crates correctly! Ms Hetty will be so pleased. Now, you need a newt right? Feel free to take one from the newts-only crate - the others aren't appropriate for ointments and potions.");
+        %swept_puzzle1 = ^swept_hetty_labelled;
+        return;
+    }
+    @swept_gus_wrong;
+}
+@swept_gus_unfinished;
+
+[label,swept_gus_intro]
+~chatplayer("<p,quiz>Hello. Are you the delivery, um, ghoul? Hetty told me that you could give me a newt for her potion.");
+~chatnpc("<p,neutral>Yes, but I'd prefer it if you called me Gus. I make deliveries for Numinous Witchery Supplies Ltd. If it's a newt you're after, you can have one from one of these crates ... but there's a problem.");
+~chatplayer("<p,quiz>What kind of problem?");
+~chatnpc("<p,sad>A newty, toady sort of problem, I'm afraid. You see, the labels on the crates have somehow got mixed up. One of these crates contains just newts. One contains just toads. One contains a mixture of newts and toads. The problem is, I've put the wrong label on ALL three crates! I can't remember which crate contains newts, toads, or both newts and toads.");
+~chatplayer("<p,sad>Oh dear, that certain sounds like quite a problem.");
+~chatnpc("<p,sad>Indeed! Please don't tell Ms Hetty or I'll be tomorrow's soup. The other problem is that I can't look in the crates myself. You see, I have a terrible fear of newts. You will work out which box contains toads, which 1 contains newts, and which 1 has both? If you could sort out the labels, I'd be happy to give you a newt to take to Ms Hetty. Is it a deal?");
+@swept_gus_deal;
+
+[label,swept_gus_deal]
+switch_int (~p_choice3("It's a deal", 1, "Can't you just let me take a newt now?", 2, "Sorry, you're on your own.", 3)) {
+    case 1 :
+        ~chatnpc("<p,happy>Excellent! I'm so relieved.");
+        ~chatplayer("<p,quiz>So what do we need to do to sort out these crates, then?");
+        ~chatnpc("<p,neutral>Well, here's the problem. We need to figure out what is in each crate. All we know is that I've put the wrong label on EACH and EVERY crate. So, not one crate has the correct label on it.");
+        ~chatplayer("<p,happy>That sounds easy enough; I'll just have a look in each crate and -");
+        ~chatnpc("<p,angry>No, no, no! You can't do that! We can't disturb them! Don't you know anything about magical frogs and newts? Also, we cannot waste too much stock: Ms Hetty will find out if we start taking newts and frogs out of crates as we please.");
+        ~chatplayer("<p,quiz>So what do you suggest?");
+        ~chatnpc("<p,neutral>Well, when I was cramming for my crate delivery certification exam, I remember reading about situations like this. A person can figure out exactly what is in all 3 crates by only take out ONE item from ONE crate. The problem is, I can't remember how to figure it out. I'm pretty sure the key is in what I said earlier: that EACH and EVERY crate has a wrong label on it. Here are 3 labels that you can paste on the crates. If you lose your labels or want me to put things back the way they were, just let me know.");
+        ~chatplayer("<p,happy>Thanks, Gus.");
+        %swept_puzzle1 = ^swept_hetty_deal;
+        inv_add(inv, swept_hetty_label_newts, 1);
+        inv_add(inv, swept_hetty_label_toads, 1);
+        inv_add(inv, swept_hetty_label_newts_and_toads, 1);
+    case 2 :
+        ~chatplayer("<p,quiz>Can't you just let me take a newt now?");
+        ~chatnpc("<p,neutral>No. I'm afraid that these newts and toads are the property of Numinous Magical Supplies Ltd up until the time that they have been properly delivered. So, what do you say? Will you help me in return for a newt that you can take to Ms Hetty?");
+        @swept_gus_deal;
+    case 3 :
+        ~chatplayer("<p,neutral>Sorry, you're on your own.");
+        ~chatnpc("<p,angry>Hmmph. Well, I wish you the best of luck finding a quality newt somewhere else!");
+}
+
+[label,swept_gus_unfinished]
+~chatnpc("<p,quiz>You haven't finished labelling the crates. What's wrong?");
+switch_int (~p_choice3("Can you remind me what I need to do?", 1, "Can you remind me what I've done so far?", 2, "Can you put everything back to how it was originally?", 3)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Excuse me, Gus, but can you remind me what I need to do?");
+        ~chatnpc("<p,neutral>Well, you see, the labels on these crates have somehow become confused. I've put the wrong label on EACH and EVERY crate.");
+        ~chatnpc("<p,sad>I don't really know how it happened; all of us delivery ghouls receive top-notch training in everything that has to do with labels and crates.");
+        ~chatplayer("<p,angry>Yes, yes. Never mind what went wrong; how do we fix it?");
+        ~chatnpc("<p,neutral>Each crate has the wrong label on it. You need to put the correct labels on each crate.");
+        ~chatnpc("<p,neutral>Before you start, you can pick one creature out of any crate of your choice.");
+        ~chatnpc("<p,neutral>If you pick wisely, you should be able to figure out exactly what is in ALL of the crates, using only that information.");
+        ~chatplayer("<p,happy>Ah, yes, that was it.");
+    case 2 :
+        ~chatplayer("<p,quiz>Can you remind me what I've done so far?");
+        if (%swept_puzzle1_crate = 0) {
+            ~chatnpc("<p,happy>Absolutely nothing! The crates are labelled exactly how they were before you showed up.");
+            ~chatnpc("<p,happy>You can get started by picking out a creature from one of the crates.");
+        } else {
+            def_string $creature = "newt";
+            if (%swept_crate_creature = 1) {
+                $creature = "toad";
+            }
+            def_string $where = "middle";
+            if (%swept_puzzle1_crate = 1) {
+                $where = "western-most";
+            } else if (%swept_puzzle1_crate = 3) {
+                $where = "eastern-most";
+            }
+            ~chatnpc("<p,happy>Of course. You've picked a <$creature> from the <$where> crate.");
+        }
+    case 3 :
+        @swept_gus_reset;
+}
+
+[label,swept_gus_wrong]
+~chatnpc("<p,sad>I see you've put new labels on all the crates. Oh, newts! This is so confusing, but I think something is wrong with the labelling.");
+~chatnpc("<p,quiz>Please can you give it another go? Do you want me to put everything back to how it was for you?");
+switch_int (~p_choice4("Yes, please.", 1, "No, I think I can solve this.", 2, "What's wrong with the way I did it?", 3, "But, Gus...", 4)) {
+    case 1 : @swept_gus_do_reset;
+    // No source found: the transcript's replies to the other three are missing.
+    case 2 : ~chatplayer("<p,neutral>No, I think I can solve this.");
+    case 3 : ~chatplayer("<p,quiz>What's wrong with the way I did it?");
+    case 4 : ~chatplayer("<p,sad>But, Gus...");
+}
+
+[label,swept_gus_reset]
+~chatplayer("<p,sad>Can you put everything back to how it was originally? I've confused myself.");
+~chatnpc("<p,happy>Confounded newts - I share your frustration!");
+~chatnpc("<p,neutral>I think I can get everything back to how it was, but you'll need to give me any labels you have left and we'll have to start from the beginning.");
+~chatnpc("<p,quiz>Do you want me to put everything back to how it was for you?");
+if (~p_choice2("Yes, please.", 1, "No, I think I can solve this.", 2) = 1) {
+    @swept_gus_do_reset;
+}
+~chatnpc("<p,happy>That's the spirit.");
+
+[label,swept_gus_do_reset]
+~chatplayer("<p,neutral>Yes, please.");
+~chatnpc("<p,neutral>Okay, give me a second.");
+// No source found: the labels are handed back after the reset.
+inv_del(inv, swept_hetty_label_newts, inv_total(inv, swept_hetty_label_newts));
+inv_del(inv, swept_hetty_label_toads, inv_total(inv, swept_hetty_label_toads));
+inv_del(inv, swept_hetty_label_newts_and_toads, inv_total(inv, swept_hetty_label_newts_and_toads));
+%swept_crate1 = 0;
+%swept_crate2 = 0;
+%swept_crate3 = 0;
+%swept_puzzle1_crate = 0;
+%swept_crate_creature = 0;
+%swept_puzzle1 = ^swept_hetty_deal;
+inv_add(inv, swept_hetty_label_newts, 1);
+inv_add(inv, swept_hetty_label_toads, 1);
+inv_add(inv, swept_hetty_label_newts_and_toads, 1);

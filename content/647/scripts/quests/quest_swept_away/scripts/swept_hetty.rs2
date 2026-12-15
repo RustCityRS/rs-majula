@@ -1,0 +1,287 @@
+// Hetty's side of Swept Away: her talk, the cellar trapdoor, the crates and the ointment. Her lines
+// are the runescape.wiki transcript's (T: "Talking to Hetty", "Talking to Hetty after getting the
+// newt"; the en dash is " - "). The %swept_puzzle1 values are our own (^swept_hetty_*).
+[label,swept_hetty_talk]
+switch_int (%swept_puzzle1) {
+    case ^swept_hetty_none :
+        ~chatplayer("<p,neutral>Hello there. Maggie sent me to ask for your help in enchanting her broom.");
+        ~chatnpc("<p,happy>Ah, brewing up a cauldron of her infamous 'good stuff' is she? Well of course I'll help. I think this calls for one of my specialties: my famous theurgical broom ointment. Now, I can provide you with the ointment; all you'll need to do is apply the ointment to the broom.");
+        ~chatplayer("<p,happy>Excellent!");
+        ~chatnpc("<p,neutral>But, first, I'll need a newt.");
+        ~chatplayer("<p,quiz>A newt?");
+        ~chatnpc("<p,neutral>Yes, a newt. Now, if you'll just pop down to my cellar, through that trapdoor out back, I've just had a recent delivery of newts and toads. The delivery ghoul is still here - I can't think what could be taking him so long. In any case, once the crates are unloaded, just bring me a newt from the newt crate and I'll set you up with the ointment.");
+        ~chatplayer("<p,neutral>Okay, will do.");
+        %swept_puzzle1 = ^swept_hetty_cellar;
+    case ^swept_hetty_newt :
+        ~chatnpc("<p,quiz>Have you managed to get that newt yet?");
+        if (inv_total(inv, swept_newt) > 0) {
+            ~chatplayer("<p,happy>Yes, it's right here.");
+            ~chatnpc("<p,happy>Excellent. I'll just take it and add a little newt slime to the ointment. That should do it. Just rub this ointment on the broom; that should suit Maggie's purposes.");
+            inv_del(inv, swept_newt, 1);
+            inv_add(inv, swept_ointment, 1);
+            %swept_puzzle1 = ^swept_hetty_ointment;
+        }
+    case default :
+        // No source found: the player's reply to the reminder.
+        ~chatnpc("<p,quiz>Have you managed to get that newt yet?");
+}
+
+// The trapdoor out back (varbit swept_puzzle1_trapdoor, varp swept2). Climbing is the generic
+// loc_tele_2011 dbrows'.
+[oploc1,swept_hettys_puzzle_ladder_deep]
+%swept_puzzle1_trapdoor = 1;
+
+[oploc2,swept_hettys_puzzle_ladder_deep_open]
+%swept_puzzle1_trapdoor = 0;
+
+// The crate's number, west to east (x 3163, 3167, 3171).
+[proc,swept_crate_index]()(int)
+return(calc((coordx(loc_coord) - 3163) / 4 + 1));
+
+// 0: (both, newts, toads) west to east; 1: (toads, both, newts). No source found: the cache
+// holds two layouts, the first draw picks one.
+[proc,swept_layout]()(int)
+if (%swept_puzzle1_crate = 3) {
+    return(calc(1 - %swept_crate_creature));
+}
+return(%swept_crate_creature);
+
+[proc,swept_crate_label](int $crate)(int)
+switch_int ($crate) {
+    case 1 : return(%swept_crate1);
+    case 2 : return(%swept_crate2);
+    case default : return(%swept_crate3);
+}
+
+[proc,swept_set_crate_label](int $crate, int $label)
+switch_int ($crate) {
+    case 1 : %swept_crate1 = $label;
+    case 2 : %swept_crate2 = $label;
+    case default : %swept_crate3 = $label;
+}
+
+[proc,swept_labels_correct]()(boolean)
+if (%swept_puzzle1_crate = 0) {
+    return(false);
+}
+if (~swept_layout = 0) {
+    return(%swept_crate1 = 3 & %swept_crate2 = 1 & %swept_crate3 = 2);
+}
+return(%swept_crate1 = 2 & %swept_crate2 = 3 & %swept_crate3 = 1);
+
+// The crate holding newts only: the middle one in layout 0, the eastern in layout 1.
+[proc,swept_newt_crate]()(int)
+if (~swept_layout = 0) {
+    return(2);
+}
+return(3);
+
+[proc,swept_extract](int $crate)
+if (~swept_in_progress = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%swept_puzzle1 = ^swept_hetty_deal) {
+    if (%swept_puzzle1_crate > 0) {
+        ~chatnpc_specific("Gus", swept_gus, "<p,angry>No! Remember what I said: We can't waste the stock. One look should be enough. We wouldn't want to get Ms. Hetty annoyed.");
+        return;
+    }
+    %swept_puzzle1_crate = $crate;
+    %swept_crate_creature = random(2);
+    if (%swept_crate_creature = 0) {
+        ~chatplayer("<p,sad>Bleh! A newt!");
+    } else {
+        ~chatplayer("<p,sad>Yuk! A toad!");
+    }
+    return;
+}
+if (%swept_puzzle1 = ^swept_hetty_labelled & $crate = ~swept_newt_crate) {
+    inv_add(inv, swept_newt, 1);
+    %swept_puzzle1 = ^swept_hetty_newt;
+    return;
+}
+if (%swept_puzzle1 >= ^swept_hetty_labelled) {
+    // No source found: extracting after the labels are right.
+    ~chatnpc_specific("Gus", swept_gus, "<p,angry>No! Remember what I said: We can't waste the stock. One look should be enough. We wouldn't want to get Ms. Hetty annoyed.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[proc,swept_label_loc](int $crate, obj $label_obj, int $value)
+// No source found: nothing is said on labelling.
+if (%swept_puzzle1 ! ^swept_hetty_deal) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $old = ~swept_crate_label($crate);
+if ($old = 1) {
+    inv_add(inv, swept_hetty_label_newts, 1);
+} else if ($old = 2) {
+    inv_add(inv, swept_hetty_label_toads, 1);
+} else if ($old = 3) {
+    inv_add(inv, swept_hetty_label_newts_and_toads, 1);
+}
+inv_del(inv, $label_obj, 1);
+~swept_set_crate_label($crate, $value);
+
+// Each crate shows one of its forms (the original labels, or the blue ones the player pasted).
+[oploc1,swept_hettys_puzzle_crate_toad]
+~swept_extract(~swept_crate_index);
+
+[oplocu,swept_hettys_puzzle_crate_toad]
+switch_obj (last_useitem) {
+    case swept_hetty_label_newts : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts, 1);
+    case swept_hetty_label_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_toads, 2);
+    case swept_hetty_label_newts_and_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts_and_toads, 3);
+    case default : ~displaymessage(^dm_default);
+}
+
+[oploc1,swept_hettys_puzzle_crate_newt]
+~swept_extract(~swept_crate_index);
+
+[oplocu,swept_hettys_puzzle_crate_newt]
+switch_obj (last_useitem) {
+    case swept_hetty_label_newts : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts, 1);
+    case swept_hetty_label_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_toads, 2);
+    case swept_hetty_label_newts_and_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts_and_toads, 3);
+    case default : ~displaymessage(^dm_default);
+}
+
+[oploc1,swept_hettys_puzzle_crate_toad_and_newt]
+~swept_extract(~swept_crate_index);
+
+[oplocu,swept_hettys_puzzle_crate_toad_and_newt]
+switch_obj (last_useitem) {
+    case swept_hetty_label_newts : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts, 1);
+    case swept_hetty_label_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_toads, 2);
+    case swept_hetty_label_newts_and_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts_and_toads, 3);
+    case default : ~displaymessage(^dm_default);
+}
+
+[oploc1,swept_hettys_puzzle_crate_newt_blue]
+~swept_extract(~swept_crate_index);
+
+[oplocu,swept_hettys_puzzle_crate_newt_blue]
+switch_obj (last_useitem) {
+    case swept_hetty_label_newts : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts, 1);
+    case swept_hetty_label_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_toads, 2);
+    case swept_hetty_label_newts_and_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts_and_toads, 3);
+    case default : ~displaymessage(^dm_default);
+}
+
+[oploc1,swept_hettys_puzzle_crate_toad_blue_side]
+~swept_extract(~swept_crate_index);
+
+[oplocu,swept_hettys_puzzle_crate_toad_blue_side]
+switch_obj (last_useitem) {
+    case swept_hetty_label_newts : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts, 1);
+    case swept_hetty_label_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_toads, 2);
+    case swept_hetty_label_newts_and_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts_and_toads, 3);
+    case default : ~displaymessage(^dm_default);
+}
+
+[oploc1,swept_hettys_puzzle_crate_toad_and_newt_blue]
+~swept_extract(~swept_crate_index);
+
+[oplocu,swept_hettys_puzzle_crate_toad_and_newt_blue]
+switch_obj (last_useitem) {
+    case swept_hetty_label_newts : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts, 1);
+    case swept_hetty_label_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_toads, 2);
+    case swept_hetty_label_newts_and_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts_and_toads, 3);
+    case default : ~displaymessage(^dm_default);
+}
+
+[oploc1,swept_hettys_puzzle_crate_newt_blue_back]
+~swept_extract(~swept_crate_index);
+
+[oplocu,swept_hettys_puzzle_crate_newt_blue_back]
+switch_obj (last_useitem) {
+    case swept_hetty_label_newts : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts, 1);
+    case swept_hetty_label_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_toads, 2);
+    case swept_hetty_label_newts_and_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts_and_toads, 3);
+    case default : ~displaymessage(^dm_default);
+}
+
+[oploc1,swept_hettys_puzzle_crate_toad_blue]
+~swept_extract(~swept_crate_index);
+
+[oplocu,swept_hettys_puzzle_crate_toad_blue]
+switch_obj (last_useitem) {
+    case swept_hetty_label_newts : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts, 1);
+    case swept_hetty_label_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_toads, 2);
+    case swept_hetty_label_newts_and_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts_and_toads, 3);
+    case default : ~displaymessage(^dm_default);
+}
+
+[oploc1,swept_hettys_puzzle_crate_toad_and_newt_blue_back]
+~swept_extract(~swept_crate_index);
+
+[oplocu,swept_hettys_puzzle_crate_toad_and_newt_blue_back]
+switch_obj (last_useitem) {
+    case swept_hetty_label_newts : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts, 1);
+    case swept_hetty_label_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_toads, 2);
+    case swept_hetty_label_newts_and_toads : ~swept_label_loc(~swept_crate_index, swept_hetty_label_newts_and_toads, 3);
+    case default : ~displaymessage(^dm_default);
+}
+
+[oploc2,swept_hettys_puzzle_crate_newt_blue]
+@swept_remove_label;
+
+[oploc2,swept_hettys_puzzle_crate_toad_blue_side]
+@swept_remove_label;
+
+[oploc2,swept_hettys_puzzle_crate_toad_and_newt_blue]
+@swept_remove_label;
+
+[oploc2,swept_hettys_puzzle_crate_newt_blue_back]
+@swept_remove_label;
+
+[oploc2,swept_hettys_puzzle_crate_toad_blue]
+@swept_remove_label;
+
+[oploc2,swept_hettys_puzzle_crate_toad_and_newt_blue_back]
+@swept_remove_label;
+
+[label,swept_remove_label]
+if (%swept_puzzle1 ! ^swept_hetty_deal) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $crate = ~swept_crate_index;
+def_int $old = ~swept_crate_label($crate);
+if ($old = 1) {
+    inv_add(inv, swept_hetty_label_newts, 1);
+} else if ($old = 2) {
+    inv_add(inv, swept_hetty_label_toads, 1);
+} else if ($old = 3) {
+    inv_add(inv, swept_hetty_label_newts_and_toads, 1);
+}
+~swept_set_crate_label($crate, 0);
+
+// The ointment on Maggie's broom (T: no line; the transcript's "rub this ointment on the broom").
+[opheldu,swept_ointment]
+if (last_useitem = swept_broom) {
+    @swept_anoint;
+}
+~displaymessage(^dm_default);
+
+[opheldu,swept_broom]
+if (last_useitem = swept_ointment) {
+    @swept_anoint;
+}
+~displaymessage(^dm_default);
+
+[label,swept_anoint]
+if (%swept_puzzle1 ! ^swept_hetty_ointment) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, swept_ointment, 1);
+inv_add(inv, vial_empty, 1);
+%swept_puzzle1 = ^swept_hetty_applied;
+~mesbox("You smear the broom ointment onto Maggie's broom and feel it tingle as the enchantment permeates the wood.");
+
+// No source found: the Empty option's message.
+[opheld4,swept_ointment]
+inv_del(inv, swept_ointment, 1);
+inv_add(inv, vial_empty, 1);
