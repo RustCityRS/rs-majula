@@ -207,16 +207,6 @@ fn the_quest_list_row_opens_the_journal() {
 /// Lumbridge castle's cook-o-matic (`cooksquestrange`, loc 114), 1x2.
 const RANGE: (u16, u16, u16) = (114, 3212, 3215);
 
-fn varp_named(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
-    let v = engine.cache.varps.get_by_debugname(name).unwrap().id;
-    engine
-        .harness_player(client.pid)
-        .unwrap()
-        .vars
-        .get(v.g2())
-        .as_int()
-}
-
 fn set_varp_named(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
     let v = engine.cache.varps.get_by_debugname(name).unwrap().id;
     engine
@@ -236,9 +226,6 @@ fn hold(engine: &mut Engine, client: &HarnessClient, items: &[&str]) {
         .invs
         .get_mut(&inv)
         .unwrap();
-    for slot in 0..28 {
-        pack.set(slot, TypeId::NULL, 0);
-    }
     for (slot, id) in ids.into_iter().enumerate() {
         pack.set(slot as u16, id, 1);
     }
