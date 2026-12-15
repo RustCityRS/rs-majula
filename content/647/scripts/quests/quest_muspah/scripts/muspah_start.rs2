@@ -21,6 +21,8 @@ switch_int (%mah1_quest) {
     case ^muspah_not_started : @muspah_erjolf_secret;
     case ^muspah_started : @muspah_erjolf_follow;
     case ^muspah_entered_cave : @muspah_erjolf_jump;
+    case ^muspah_crossed_stream, ^muspah_offered_help, ^muspah_learned_rafts, ^muspah_tools_given : @muspah_erjolf_water_ice;
+    case ^muspah_ice_melted : @muspah_erjolf_shock_thaw;
     case default : return;
 }
 
@@ -104,6 +106,9 @@ if (%mah1_quest < ^muspah_entered_cave) {
 p_stopaction;
 ~agility_exactmove(human_steppingstonejump, 20, 2, coord, ^muspah_rock_south, 48, 60, ^exact_north, false);
 p_teleport(^muspah_rock_south);
+if (%mah1_quest = ^muspah_entered_cave) {
+    ~muspah_set_progress(^muspah_crossed_stream);
+}
 ~chatnpc_specific("Erjolf", mah1_erjolf, "<p,neutral>Come on, we're nearly there.");
 
 [oploc1,mah1_rock_flat_agility_weir_south]
