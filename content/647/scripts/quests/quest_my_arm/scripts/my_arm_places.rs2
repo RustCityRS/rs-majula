@@ -22,30 +22,50 @@ if (%myarm = ^my_arm_has_book) {
 ~mesbox("You read Farmer Gricoller's Farming Manual.");
 
 // Soil preparation on the roof's patch: a spade, three buckets of camel dung, seven of supercompost.
+// Lines: transcript oldid 10631322, "Attempting to prepare the soil without a spade", "...normal or
+// ultra compost", "Adding enough compost to the soil". The order of the checks is ours.
 [oplocu,myarm_fakefarmingpatch]
-if (%myarm != ^my_arm_soil_told) {
+def_obj $item = last_useitem;
+if (%myarm != ^my_arm_soil_told & %myarm != ^my_arm_soil_done) {
     ~displaymessage(^dm_default);
     return;
 }
-def_obj $item = last_useitem;
-if ($item = feud_camel_pooh_bucket & %myarm_dung < ^my_arm_dung_needed) {
-    inv_del(inv, feud_camel_pooh_bucket, 1);
-    inv_add(inv, bucket_empty, 1);
-    %myarm_dung = calc(%myarm_dung + 1);
-} else if ($item = bucket_supercompost & %myarm_supercompost < ^my_arm_compost_needed) {
-    inv_del(inv, bucket_supercompost, 1);
-    inv_add(inv, bucket_empty, 1);
-    %myarm_supercompost = calc(%myarm_supercompost + 1);
-} else {
+if ($item = bucket_compost) {
+    ~chatplayer("<p,neutral>Unfortunately the book definitely said SUPERcompost.");
+    return;
+}
+if ($item != feud_camel_pooh_bucket & $item != bucket_supercompost) {
     ~displaymessage(^dm_default);
     return;
+}
+if (($item = feud_camel_pooh_bucket & %myarm_dung >= ^my_arm_dung_needed) | ($item = bucket_supercompost & %myarm_supercompost >= ^my_arm_compost_needed)) {
+    ~chatplayer("<p,angry>My Arm can tend the patch himself. I'm not growing the goutweed for him.");
+    return;
+}
+if (inv_total(inv, spade) = 0) {
+    if ($item = bucket_supercompost) {
+        ~chatplayer("<p,neutral>I need a spade to dig the supercompost in properly.");
+    } else {
+        ~chatplayer("<p,angry>I'm not mixing dung into the soil with my hands! I need a spade to dig it in properly.");
+    }
+    return;
+}
+inv_del(inv, $item, 1);
+inv_add(inv, bucket_empty, 1);
+if ($item = feud_camel_pooh_bucket) {
+    %myarm_dung = calc(%myarm_dung + 1);
+    if (%myarm_dung >= ^my_arm_dung_needed) {
+        ~chatplayer("<p,happy>Phew - that's enough dung.");
+    }
+} else {
+    %myarm_supercompost = calc(%myarm_supercompost + 1);
+    if (%myarm_supercompost >= ^my_arm_compost_needed) {
+        ~chatplayer("<p,happy>Great, that's enough supercompost.");
+    }
 }
 if (%myarm_dung >= ^my_arm_dung_needed & %myarm_supercompost >= ^my_arm_compost_needed) {
     ~my_arm_patch_state(^my_arm_patch_soil_half);
     ~my_arm_set(^my_arm_soil_done);
-    ~mesbox("You have treated the soil.");
-} else {
-    ~mesbox("You mix the bucket into the soil.");
 }
 
 // Captain Barnaby of the quest (a multi npc shown only while %myarm_barnabyswap is 1).

@@ -142,7 +142,13 @@ p_telejump(^my_arm_roof_coord);
 [label,my_arm_talk_roof]
 ~my_arm_say("<p,neutral>Dis is my quiet place. No other trolls come up here. It where I bin trying to grow stuff.");
 ~chatplayer("<p,neutral>It's a bit windy up here.");
-~my_arm_say("<p,neutral>Yup, but My Arm not mind. We trolls not get blown around by wind like diddy little humans.");
+if (inv_total(inv, feud_camel_pooh_bucket) > 0) {
+    ~my_arm_say("<p,happy>Dat is good, cos you smellin' distinctly whiffy. It like you got all dung in your pockets or something. Or maybe you needing a wash.");
+    ~chatplayer("<p,angry>I wash more than enough!");
+    ~my_arm_say("<p,happy>Okieday, maybe My Arm imagining da smell.");
+} else {
+    ~my_arm_say("<p,neutral>Yup, but My Arm not mind. We trolls not get blown around by wind like diddy little humans.");
+}
 ~chatplayer("<p,quiz>So you think you could grow things here?");
 ~my_arm_say("<p,neutral>I t'ink so, yah. I got book 'bout farming for you to read.");
 ~chatplayer("<p,shock>Where in the world did YOU get a book?");
@@ -173,6 +179,13 @@ if (~my_arm_has_item(myarm_book) = false) {
 ~my_arm_say("<p,happy>Dat's good. Is it any use?");
 ~chatplayer("<p,happy>There's a useful section about preparing soil for growing crops. For a mountain area, it says we need to mix three buckets of camel dung and seven buckets of supercompost into the soil.");
 ~my_arm_say("<p,angry>Urgh. Dat's a lotta camel dung.");
+if (inv_total(inv, feud_camel_pooh_bucket) >= ^my_arm_dung_needed) {
+    ~chatplayer("<p,happy>Fortunately, I've got enough dung with me.");
+    ~my_arm_say("<p,neutral>My Arm not like to say so earlier, but you bin smellin' like you done a whoopsie.");
+    ~chatplayer("<p,angry>Thanks a lot!");
+    ~my_arm_set(^my_arm_soil_told);
+    return;
+}
 ~chatplayer("<p,quiz>Have you any dung in the Stronghold I could use?");
 ~my_arm_say("<p,angry>Why you think trolls keep dung in Stronghold? Do you keep dung in your house?");
 ~chatplayer("<p,neutral>It was worth a try.");
@@ -180,9 +193,15 @@ if (~my_arm_has_item(myarm_book) = false) {
 ~chatplayer("<p,quiz>Ask a camel for dung?");
 ~my_arm_say("<p,happy>Best way to get somefing: find someone who got plenty of it wot they don't want.");
 ~my_arm_set(^my_arm_soil_told);
-if (~my_arm_has_item(camulet) = true) {
+if (inv_total(worn, camulet) > 0) {
+    ~chatplayer("<p,happy>How handy - I've got an amulet that lets me talk to camels.");
+    ~my_arm_say("<p,happy>Clever human. Off you go now.");
+} else if (inv_total(inv, camulet) > 0) {
     ~chatplayer("<p,happy>How handy - I'm already carrying my Camulet.");
     ~my_arm_say("<p,happy>Clever human. Off you go now.");
+} else if (inv_total(bank, camulet) > 0) {
+    ~chatplayer("<p,neutral>Okay, I guess it's time for me to dig that old Camulet out of the bank.");
+    ~my_arm_say("<p,neutral>That could help. Off you go now.");
 }
 
 [label,my_arm_talk_soil_again]
@@ -195,6 +214,12 @@ if (~my_arm_has_item(camulet) = true) {
 ~my_arm_say("<p,happy>Good, good. Always I bin wanting a farming patch to grow things in. Da soggy bits south of here, they not work at all.");
 ~chatplayer("<p,quiz>So what do we need to do now?");
 ~my_arm_say("<p,neutral>Now we do like dat man say to Burntmeat. We gotta go to Tai Bwo Wannai Village and see Murcaily 'bout growing goutweed.");
+if (~my_arm_has_item(village_rare_tuber) = true) {
+    ~chatplayer("<p,neutral>We don't need to go there. I've got a gout tuber.");
+    ~my_arm_say("<p,angry>I not wanna be gettin' confused with your tuber. Man tell Burntmeat we need to go see Murcaily to grow goutweed, so dat where we going.");
+    ~chatplayer("<p,angry>You really need to be more flexible.");
+    ~my_arm_say("<p,angry>Trolls not flexible creatures. Humans too flexible; dey got little necks wot snap easy as anything.");
+}
 ~chatplayer("<p,neutral>It's a long way to Tai Bwo Wannai Village. We're going to need a boat...");
 ~my_arm_set(^my_arm_at_dock);
 %myarm_barnabyswap = 1;
