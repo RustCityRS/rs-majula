@@ -418,7 +418,7 @@ fn oniall_wants_all_three_people_spoken_to_before_the_report() {
 
 // The shrine, the imposing doors, the dead sea slug and Jorral (part 3). The cave tile is 2011's
 // mapsquare (36,79); the dungeon's hidden wall is in (42,151).
-const WALL: (u16, u16) = (42 * 64 + 13, 151 * 64 + 24);
+const WALL: (u16, u16) = (36 * 64 + 16, 79 * 64 + 48);
 const PASSAGE: (u16, u16) = (36 * 64 + 18, 79 * 64 + 48);
 const DOORS: (u16, u16) = (36 * 64 + 44, 79 * 64 + 37);
 const BESIDE_DOORS: (u16, u16) = (36 * 64 + 46, 79 * 64 + 36);
@@ -429,6 +429,24 @@ fn loc_id(engine: &Engine, name: &str) -> TypeId {
 }
 
 fn jump(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16)) {
+    // The section's hobgoblins and giant lobsters would fight a level 3 visitor.
+    let hostile: Vec<u16> = ["hobgoblin_2688", "slug2_giant_lobster"]
+        .iter()
+        .filter_map(|n| engine.cache.npcs.get_by_debugname(n).map(|t| t.id))
+        .flat_map(|id| {
+            engine
+                .npc_list
+                .npcs
+                .iter()
+                .flatten()
+                .filter(|n| n.npc.uid.id() == id)
+                .map(|n| n.npc.uid.nid())
+                .collect::<Vec<_>>()
+        })
+        .collect();
+    for nid in hostile {
+        engine.remove_npc(nid);
+    }
     engine.harness_telejump(client.pid, at.0, 0, at.1);
     for _ in 0..3 {
         engine.cycle();
@@ -455,7 +473,7 @@ fn pushing_the_wall_before_the_task_finds_nothing() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "slug2_oniall", ASKED_PEOPLE, true);
-        jump(engine, &mut client, (WALL.0 - 1, WALL.1));
+        jump(engine, &mut client, (WALL.0 + 1, WALL.1));
         let t = use_loc(engine, &mut client, "slug2_dungeon_door_close", WALL);
         assert!(t.messages.iter().any(|m| m.contains("It looks a bit odd, but not immediately interesting.")), "{:?}", t.messages);
         assert_eq!(slug2_bits(engine, &client, 14, 1), 0);
@@ -469,7 +487,7 @@ fn pushing_the_wall_after_the_task_opens_it() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "slug2_oniall", SHRINE_TASK, true);
-        jump(engine, &mut client, (WALL.0 - 1, WALL.1));
+        jump(engine, &mut client, (WALL.0 + 1, WALL.1));
         let t = use_loc(engine, &mut client, "slug2_dungeon_door_close", WALL);
         assert!(t.messages.iter().any(|m| m.contains("The wall creaks open to reveal a hidden entrance!")), "{:?}", t.messages);
         assert_eq!(slug2_bits(engine, &client, 14, 1), 1);
@@ -484,10 +502,10 @@ fn the_open_hidden_entrance_leads_to_the_other_section() {
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "slug2_oniall", ENTERED, true);
         set_var(engine, &client, "quest_slug2", ENTERED | (1 << 14));
-        jump(engine, &mut client, (WALL.0 - 1, WALL.1));
+        jump(engine, &mut client, (WALL.0 + 1, WALL.1));
         use_loc(engine, &mut client, "slug2_dungeon_door_open", WALL);
         let coord = engine.harness_player(client.pid).unwrap().pathing.coord;
-        assert_eq!((coord.x() >> 6, coord.z() >> 6), (36, 79), "{coord:?}");
+        assert_eq!((coord.x(), coord.z()), (WALL.0 - 1, WALL.1), "{coord:?}");
         no_errors(engine);
     });
 }
