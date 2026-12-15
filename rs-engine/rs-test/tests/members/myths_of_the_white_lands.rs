@@ -7,6 +7,7 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
 use std::sync::Mutex;
@@ -233,6 +234,180 @@ fn the_exit_portal_returns_to_the_wizards_tower() {
         settle(engine, &mut client, 10);
         // Map square 48_149's tile 29,36, level 0: beside Isidor.
         assert_eq!(coord_of(engine, &client), (3072 + 29, 0, 9536 + 36));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+// ---- Part 3: the cave rooms, the archways and the bonus walls ----
+
+const CRAFTING: usize = 12;
+const AGILITY: usize = 16;
+
+fn varp_1365(engine: &Engine, client: &HarnessClient) -> i32 {
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(1365)
+        .as_int()
+}
+
+fn set_varp_1365(engine: &mut Engine, client: &HarnessClient, value: i32) {
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(1365, VarValue::Int(value));
+}
+
+fn xp_of(engine: &Engine, client: &HarnessClient, stat: usize) -> i32 {
+    engine.harness_player(client.pid).unwrap().stats.xp[stat]
+}
+
+/// Puts the named objs in the backpack's first slots.
+fn give(engine: &mut Engine, client: &HarnessClient, objs: &[&str]) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let ids: Vec<_> = objs
+        .iter()
+        .map(|o| engine.cache.objs.get_by_debugname(o).unwrap().id)
+        .collect();
+    let backpack = engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap();
+    for (slot, id) in ids.into_iter().enumerate() {
+        backpack.set(slot as u16, id, 1);
+    }
+}
+
+fn loc_id(engine: &Engine, name: &str) -> rs_ver::TypeId {
+    engine.cache.locs.get_by_debugname(name).unwrap().id
+}
+
+#[test]
+fn the_crafting_wall_pays_2000_xp_once() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_crafting");
+        set_varp_1365(engine, &client, 5);
+        give(engine, &client, &["hammer", "chisel"]);
+        engine.harness_telejump(client.pid, 1984 + 27, 0, 5696 + 2);
+        settle(engine, &mut client, 3);
+        // Below level 30 nothing is paid and the wall stays as it was.
+        let icicle = loc_id(engine, "motwl_painting_crafting_icicle");
+        client.op_loc(1, 1984 + 27, 5696, icicle);
+        settle(engine, &mut client, 10);
+        assert_eq!(xp_of(engine, &client, CRAFTING), 0);
+        assert_eq!((varp_1365(engine, &client) >> 12) & 1, 0);
+        engine.harness_add_xp(client.pid, CRAFTING, 140_000);
+        settle(engine, &mut client, 2);
+        let before = xp_of(engine, &client, CRAFTING);
+        client.op_loc(1, 1984 + 27, 5696, icicle);
+        settle(engine, &mut client, 10);
+        // 2,000 xp, in the engine's tenths.
+        assert_eq!(xp_of(engine, &client, CRAFTING) - before, 20_000);
+        assert_eq!((varp_1365(engine, &client) >> 12) & 1, 1);
+        // The cleared wall pays nothing more.
+        let before = xp_of(engine, &client, CRAFTING);
+        let cleared = loc_id(engine, "motwl_painting_crafting_cleared");
+        client.op_loc(1, 1984 + 27, 5696, cleared);
+        settle(engine, &mut client, 10);
+        assert_eq!(xp_of(engine, &client, CRAFTING), before);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn the_agility_roots_open_the_upper_path_and_the_wall_pays_10000_xp_once() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_agility");
+        set_varp_1365(engine, &client, 5);
+        engine.harness_telejump(client.pid, 1984 + 61, 0, 5696 + 1);
+        settle(engine, &mut client, 3);
+        let roots = loc_id(engine, "motwl_climbing_roots");
+        // Level 1 Agility cannot climb them.
+        client.op_loc(1, 1984 + 60, 5696 + 1, roots);
+        settle(engine, &mut client, 10);
+        assert_eq!((varp_1365(engine, &client) >> 15) & 1, 0);
+        engine.harness_add_xp(client.pid, AGILITY, 1_700_000);
+        settle(engine, &mut client, 2);
+        client.op_loc(1, 1984 + 60, 5696 + 1, roots);
+        settle(engine, &mut client, 10);
+        assert_eq!((varp_1365(engine, &client) >> 15) & 1, 1, "upper path");
+        // Map square 31_89's tile 59,1: on the path beside the painting.
+        assert_eq!(coord_of(engine, &client), (1984 + 59, 0, 5696 + 1));
+        let wall = loc_id(engine, "motwl_painting_agility");
+        let before = xp_of(engine, &client, AGILITY);
+        client.op_loc(1, 1984 + 58, 5696, wall);
+        settle(engine, &mut client, 10);
+        assert_eq!(xp_of(engine, &client, AGILITY) - before, 100_000);
+        assert_eq!((varp_1365(engine, &client) >> 14) & 1, 1);
+        let before = xp_of(engine, &client, AGILITY);
+        client.op_loc(1, 1984 + 58, 5696, wall);
+        settle(engine, &mut client, 10);
+        assert_eq!(xp_of(engine, &client, AGILITY), before, "paid once");
+        // Climbing the roots again comes back down to the east.
+        client.op_loc(1, 1984 + 60, 5696 + 1, roots);
+        settle(engine, &mut client, 10);
+        assert_eq!(coord_of(engine, &client), (1984 + 61, 0, 5696 + 1));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn exit_room_on_an_archway_goes_back_a_room_and_tracks_it() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_exitroom");
+        engine.harness_telejump(client.pid, 1984 + 34, 0, 5696 + 6);
+        settle(engine, &mut client, 3);
+        let arch = loc_id(engine, "motwl_archway");
+        client.op_loc(1, 1984 + 32, 5696 + 6, arch);
+        settle(engine, &mut client, 10);
+        // The previous room's start: map square 31_89's tile 18,6.
+        assert_eq!(coord_of(engine, &client), (1984 + 18, 0, 5696 + 6));
+        assert_eq!(room(engine, &client), 2);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn the_cave_floor_slides_like_the_ice() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_caveslide");
+        set_varp_1365(engine, &client, 5);
+        engine.harness_telejump(client.pid, 2048 + 45, 0, 5760 + 35);
+        settle(engine, &mut client, 3);
+        let loc = loc_id(engine, "motwl_crevice_entrance");
+        client.op_loc(1, 2048 + 46, 5760 + 35, loc);
+        settle(engine, &mut client, 10);
+        assert_eq!(coord_of(engine, &client), (1984 + 2, 0, 5696 + 6));
+        client.move_gameclick(1984 + 3, 5696 + 6);
+        settle(engine, &mut client, 25);
+        let (x, y, z) = coord_of(engine, &client);
+        assert_eq!((y, z), (0, 5696 + 6));
+        assert!(x > 1984 + 3, "slid on past the clicked tile: x {}", x - 1984);
+        assert_eq!(room(engine, &client), 1);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn studying_the_instruction_wall_lets_the_pipe_be_shouted_into() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_study");
+        set_varp_1365(engine, &client, 5);
+        engine.harness_telejump(client.pid, 1984 + 33, 0, 5696 + 26);
+        settle(engine, &mut client, 3);
+        let wall = loc_id(engine, "motwl_painting_instruction");
+        client.op_loc(1, 1984 + 32, 5696 + 27, wall);
+        settle(engine, &mut client, 10);
+        assert_eq!(main_stage(engine, &client), 30);
         assert!(engine.script_errors.take().is_empty());
     });
 }
