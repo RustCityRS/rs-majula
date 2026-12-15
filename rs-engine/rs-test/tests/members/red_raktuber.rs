@@ -27,6 +27,11 @@ const SHOWN: i32 = 1;
 const STARTED: i32 = 10;
 const FOUND: i32 = 15;
 const RELEASED: i32 = 25;
+/// Part 2: suited at the iceberg, interrogation done, reported to Larry (our picks inside the
+/// cache's multinpc ranges on `peng_rak_quest`).
+const SUITED: i32 = 30;
+const INTERROGATED: i32 = 35;
+const REPORTED: i32 = 40;
 
 const COLD_WAR_COMPLETE: i32 = 135;
 const SEA_SLUG_COMPLETE: i32 = 12;
@@ -116,12 +121,16 @@ fn npc_nid(engine: &Engine, name: &str) -> (u16, u16, u16) {
         .unwrap_or_else(|| panic!("{name} is spawned"))
 }
 
-fn walkable(x: u16, z: u16) -> bool {
-    !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000)
+fn walkable(x: u16, z: u16, level: u8) -> bool {
+    !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
 }
 
 /// Walkable tiles within two of (x, z), nearest first.
 fn near(x: u16, z: u16) -> Vec<(u16, u16)> {
+    near_at(x, z, 0)
+}
+
+fn near_at(x: u16, z: u16, level: u8) -> Vec<(u16, u16)> {
     let mut tiles: Vec<(i16, i16)> = Vec::new();
     for dx in -2i16..=2 {
         for dz in -2i16..=2 {
@@ -134,17 +143,27 @@ fn near(x: u16, z: u16) -> Vec<(u16, u16)> {
     tiles
         .into_iter()
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .filter(|&(ax, az)| walkable(ax, az))
+        .filter(|&(ax, az)| walkable(ax, az, level))
         .collect()
 }
 
 fn talk(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&str]) -> Conversation {
+    talk_at(engine, client, npc, 0, choices)
+}
+
+fn talk_at(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    level: u8,
+    choices: &[&str],
+) -> Conversation {
     let (nid, x, z) = npc_nid(engine, npc);
-    let tiles = near(x, z);
+    let tiles = near_at(x, z, level);
     assert!(!tiles.is_empty(), "a tile near {npc}");
     let mut seen: Vec<String> = Vec::new();
     for (ax, az) in tiles {
-        engine.harness_telejump(client.pid, ax, 0, az);
+        engine.harness_telejump(client.pid, ax, level, az);
         settle(engine, client, 8);
         talk_to(client, nid);
         let mut first: Vec<String> = Vec::new();
@@ -299,6 +318,310 @@ fn the_zookeeper_releases_larry() {
             ],
         );
         assert_eq!(stage(engine, &client), RELEASED);
+        no_errors(engine);
+    });
+}
+
+// ---- Part 2: the penguin suit, the iceberg and the interrogation ----
+
+const LARRY_ICE: &str = "peng_rak_multi_larry_ice";
+const INTERROGATOR: &str = "peng_rak_penguin_interrogator";
+/// The lair's crate (a multiloc on `peng_rak_interro_table`) and the captured penguin's chair
+/// (a multiloc on `peng_rak_hat`), from maps l41_162.
+const CRATE: (&str, u16, u16) = ("peng_rak_multi_interro_table", 2647, 10380);
+const CHAIR: (&str, u16, u16) = ("peng_rak_multi_interrogation_chair", 2646, 10382);
+
+fn obj_id(engine: &Engine, name: &str) -> TypeId {
+    *engine
+        .cache
+        .objs
+        .debugnames
+        .get(name)
+        .unwrap_or_else(|| panic!("no obj {name}"))
+}
+
+fn inv_mut<'a>(
+    engine: &'a mut Engine,
+    client: &HarnessClient,
+    name: &str,
+) -> &'a mut rs_inv::Inventory {
+    let inv = *engine.cache.invs.debugnames.get(name).unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .entry(inv)
+        .or_insert_with(|| rs_inv::Inventory::new(30))
+}
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = obj_id(engine, name);
+    inv_mut(engine, client, "inv").set(slot, o, 1);
+}
+
+fn held(engine: &mut Engine, client: &HarnessClient, which: &str, name: &str) -> u32 {
+    let o = obj_id(engine, name);
+    inv_mut(engine, client, which).total(o)
+}
+
+fn bit(engine: &Engine, client: &HarnessClient, name: &str, lo: u32, hi: u32) -> i32 {
+    (var(engine, client, name) >> lo) & ((1 << (hi - lo + 1)) - 1)
+}
+
+fn suited(engine: &Engine, client: &HarnessClient) -> bool {
+    bit(engine, client, "peng_var2", 0, 0) == 1
+}
+
+fn hat(engine: &Engine, client: &HarnessClient) -> i32 {
+    bit(engine, client, "peng_rak_main", 10, 12)
+}
+
+fn table(engine: &Engine, client: &HarnessClient) -> i32 {
+    bit(engine, client, "peng_rak_main", 9, 9)
+}
+
+/// Clicks a placed loc (op 1) from a walkable tile next to it, and plays the chat that follows.
+fn click_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    (name, x, z): (&str, u16, u16),
+    level: u8,
+) -> Conversation {
+    let loc = *engine.cache.locs.debugnames.get(name).unwrap();
+    let mut seen: Vec<String> = Vec::new();
+    for (ax, az) in near_at(x, z, level) {
+        engine.harness_telejump(client.pid, ax, level, az);
+        settle(engine, client, 8);
+        client.op_loc(1, x, z, loc);
+        let mut out = Conversation::default();
+        for _ in 0..12 {
+            engine.cycle();
+            let packets = client.packets();
+            out.texts
+                .extend(settexts(&packets).into_iter().map(|(_, t)| t));
+            let messages = HarnessClient::game_messages(&packets);
+            seen.extend(messages.iter().map(|(_, m)| format!("({ax},{az}) {m}")));
+            out.messages.extend(messages.into_iter().map(|(_, m)| m));
+            if out.texts.iter().any(|t| !t.contains("Ballad")) || !out.messages.is_empty() {
+                break;
+            }
+        }
+        out.texts.retain(|t| !t.contains("Ballad"));
+        if !out.texts.is_empty() || !out.messages.is_empty() {
+            let more = converse(engine, client, &[], 300);
+            out.texts.extend(more.texts);
+            out.messages.extend(more.messages);
+            return out;
+        }
+    }
+    panic!("{name} was never reached: {seen:?} {:?}", engine.script_errors.take());
+}
+
+/// The player at the iceberg with Larry's lines said and the suit chosen.
+fn suit_up(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    give(engine, client, 0, "peng_suit_wound");
+    talk_at(engine, client, LARRY_ICE, 1, &["Alright, I guess so."])
+}
+
+const S1: &str = "My captain trusted me to deliver the message.";
+const S2: &str = "My captain found a greater leader.";
+const S3: &str = "He will bring unity by destroying the humans.";
+const S4: &str = "Nothing can stop him.";
+const S5: &str = "Our sacrifice will be remembered.";
+
+#[test]
+fn larry_puts_the_player_in_the_penguin_suit() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_suit", RELEASED, true);
+        let t = suit_up(engine, &mut client);
+        says(
+            &t,
+            &[
+                "Let's begin our espionage. I hope you brought your penguin suit with you?",
+                "Of course I did.",
+                "Shouldn't we find out what they're planning to do with it, before we learn how to stop it?",
+                "Now, are you ready to be a penguin?",
+                "Penguin time!",
+            ],
+        );
+        assert!(
+            t.messages
+                .iter()
+                .any(|m| m.contains("You shrink and Larry puts you in the penguin suit.")),
+            "the suit goes on: {:?}",
+            t.messages
+        );
+        assert!(suited(engine, &client), "transmogrified into the penguin suit");
+        assert_eq!(stage(engine, &client), SUITED);
+        assert!((1..=4).contains(&hat(engine, &client)), "a captured penguin's hat is chosen");
+        assert_eq!(table(engine, &client), 1, "the crate holds the prisoner's things");
+        let t = talk_at(engine, &mut client, LARRY_ICE, 1, &[]);
+        says(&t, &["Ready to begin spying on the penguins?"]);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn larry_wants_the_suit_brought_and_the_cape_off() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_nosuit", RELEASED, true);
+        let t = talk_at(engine, &mut client, LARRY_ICE, 1, &[]);
+        says(
+            &t,
+            &[
+                "Umm, I didn't bring it with me.",
+                "Well, you'd better go retrieve it then, shouldn't you?",
+            ],
+        );
+        assert!(!suited(engine, &client));
+        assert_eq!(stage(engine, &client), RELEASED);
+
+        give(engine, &client, 0, "peng_suit_wound");
+        let cape = obj_id(engine, "red_cape");
+        inv_mut(engine, &client, "worn").set(1, cape, 1);
+        let t = talk_at(engine, &mut client, LARRY_ICE, 1, &["Alright, I guess so."]);
+        says(&t, &["You can't wear a cape inside the suit, it might get caught."]);
+        assert!(!suited(engine, &client), "no suit over a cape");
+        let t = talk_at(engine, &mut client, LARRY_ICE, 1, &["No."]);
+        says(&t, &["No."]);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_crate_is_evidence_before_the_interrogation() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_crate1", SUITED, true);
+        set_var(engine, &client, "peng_rak_main", SUITED | 1 << 9 | 2 << 10);
+        let t = click_loc(engine, &mut client, CRATE, 0);
+        says(&t, &["Stay away from there. That's evidence!"]);
+        assert_eq!(held(engine, &client, "inv", "peng_rak_conch"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn wrong_answers_wear_the_prisoner_down_and_reset() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_wrong", SUITED, true);
+        set_var(engine, &client, "peng_rak_main", SUITED | 1 << 9 | 3 << 10);
+        let mut choices: Vec<&str> = vec!["Yes, I am."];
+        for _ in 0..6 {
+            choices.push(S1);
+            choices.push("That doesn't sound like trust.");
+        }
+        let t = talk(engine, &mut client, INTERROGATOR, &choices);
+        says(
+            &t,
+            &[
+                "Where have you been, trainee?",
+                "I am teaching you the art of interrogation.",
+                "Hmm, that didn't seem to have much effect on him. Try a different tact.",
+                "Be careful, trainee. I think you may be pushing him too far.",
+                "I will never tell you anything! NEVER!",
+                "That's enough, trainee. You've worked him into a state.",
+            ],
+        );
+        assert_eq!(bit(engine, &client, "peng_rak_temp2", 5, 7), 0, "the count starts again");
+        assert_eq!(stage(engine, &client), SUITED);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_interrogation_gives_the_dance_and_the_crate_gives_the_catch() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_inter", RELEASED, true);
+        suit_up(engine, &mut client);
+        assert_eq!(stage(engine, &client), SUITED);
+        let t = talk(
+            engine,
+            &mut client,
+            INTERROGATOR,
+            &[
+                "Yes, I am.",
+                S1,
+                "Your captain must trust you a great deal.",
+                S2,
+                "What leader could possibly be greater than the Pescaling?",
+                "The sea may control your Captain, but he controls your life.",
+                S3,
+                "Why not unite all penguins to The Sea, first?",
+                "He's only demonstrating his impatience.",
+                S4,
+                "If he comes to rescue you, he'll be captured.",
+                "'Our sacrifice'? Only you appear",
+            ],
+        );
+        says(
+            &t,
+            &[
+                "Good show. Now, let's begin.",
+                "Comrade, I'd like to hear your side of the story.",
+                "Hmm, you're getting somewhere. But you need to shake his confidence more!",
+                "Good, good. You're making progress. Keep pressing him.",
+                "Keep going, he's very close to breaking.",
+                "He's nearly broken! One more push",
+                "Enough! I can't take it anymore.",
+                "You must call him with the horn of the sea. Then you must dance the dance of the sea.",
+                "Dance with a",
+                "Then groove with a",
+                "Finish with a",
+                "Now I know how to call the submarine; I better note it down.",
+                "Don't disturb the prisoner's belongings on the crate there.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), INTERROGATED);
+        for name in ["peng_emote_1", "peng_emote_2", "peng_emote_3"] {
+            let code = match name {
+                "peng_emote_1" => bit(engine, &client, "peng_var", 16, 19),
+                "peng_emote_2" => bit(engine, &client, "peng_var", 20, 23),
+                _ => bit(engine, &client, "peng_var", 24, 27),
+            };
+            assert!((1..=8).contains(&code), "{name} is one of the eight emotes");
+        }
+
+        let t = talk(engine, &mut client, INTERROGATOR, &[]);
+        says(&t, &["Move along, nothing to see here."]);
+
+        let t = click_loc(engine, &mut client, CRATE, 0);
+        says(&t, &["The KGP seems busy with the prisoner. I think I can risk it."]);
+        assert!(
+            t.messages
+                .iter()
+                .any(|m| m.contains("You steal a conch shell and various sealife from the table.")),
+            "{:?}",
+            t.messages
+        );
+        for item in [
+            "peng_rak_conch",
+            "peng_rak_hat_pufferfish",
+            "peng_rak_hat_octopus",
+            "peng_rak_hat_monkfish",
+            "peng_rak_hat_stingray",
+        ] {
+            assert_eq!(held(engine, &client, "inv", item), 1, "{item}");
+        }
+        assert_eq!(table(engine, &client), 0, "the crate is empty");
+
+        let t = click_loc(engine, &mut client, CHAIR, 0);
+        says(&t, &["What's the dance I need to do to enter the submarine, shipmate?"]);
+
+        let t = talk_at(engine, &mut client, LARRY_ICE, 1, &[]);
+        says(
+            &t,
+            &[
+                "I finished interrogating the penguin.",
+                "Now you just need to find out how to sabotage the sub",
+                "Try speaking to penguins around the base.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), REPORTED);
         no_errors(engine);
     });
 }
