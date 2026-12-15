@@ -6,6 +6,9 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcStat;
+use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::life;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
@@ -232,5 +235,127 @@ fn rope_down_after_start() {
         settle(engine, &mut client, 12);
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert_eq!((c.x() >> 6, c.z() >> 6, c.y()), (47, 81, 0), "in the rage room");
+    });
+}
+
+// ---- Part 2: the rage room (wiki oldid 517232: weapon rack, four creatures, x10 damage) ----
+
+fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap().total(o) as i32
+}
+
+fn kills(engine: &Engine, client: &HarnessClient) -> i32 {
+    var(engine, client, "soulbane_unprotected") >> 1 & 0xfff
+}
+
+/// In the rage room at the rack, quest started; the rack is used and `weapon` picked.
+fn at_rack(engine: &mut Engine, name: &str, weapon: &str) -> HarnessClient {
+    let mut client = login(engine, name, 1);
+    engine.harness_telejump(client.pid, 47 * 64 + 5, 0, 81 * 64 + 58);
+    settle(engine, &mut client, 3);
+    let rack = id(engine, "loc", "soulbane_rack_multi");
+    client.op_loc(1, 47 * 64 + 4, 81 * 64 + 59, rack);
+    let t = converse(engine, &mut client, &[weapon], 300);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    settle(engine, &mut client, 4);
+    client
+}
+
+fn wield(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
+    let obj = id(engine, "obj", name);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let slot = {
+        let p = engine.harness_player(client.pid).unwrap();
+        (0..28).find(|&s| p.invs[&inv].has_at(s, obj)).expect("its slot")
+    };
+    client.if_button(2, BACKPACK, slot, obj);
+    settle(engine, client, 3);
+    let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+    assert!(engine.harness_player(client.pid).unwrap().invs[&worn].has_at(3, obj));
+}
+
+/// Attacks the nearest `creature` at 1 hitpoint until the kill count passes `want` (bounded).
+fn slay(engine: &mut Engine, client: &mut HarnessClient, creature: &str, want: i32) {
+    for tick in 0..300 {
+        if kills(engine, client) >= want {
+            return;
+        }
+        if tick % 10 == 0 {
+            if let Some((nid, ..)) = npcs(engine, creature).into_iter().next() {
+                engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+                client.op_npc(2, nid);
+            }
+        }
+        life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
+        client.send(ClientProt::NoTimeout, &[]);
+        engine.cycle();
+    }
+    panic!("kills still {} (want {want})", kills(engine, client));
+}
+
+#[test]
+fn rack_gives_the_weapon_and_the_creatures_come() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let client = at_rack(engine, "sb_rack", "Anger sword");
+        assert_eq!(held(engine, &client, "soulbane_anger_swordq"), 1);
+        assert_eq!(var(engine, &client, "soulbane2") >> 6 & 7, 1, "sword missing from rack");
+        for c in ["soulbane_anger_bear", "angry_unicorn", "angry_giant_rat", "soulbane_anger_goblin"] {
+            assert_eq!(npcs(engine, c).len(), 1, "{c} spawned");
+        }
+    });
+}
+
+#[test]
+fn wrong_weapon_does_no_harm() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_rack(engine, "sb_wrong", "Anger sword");
+        wield(engine, &mut client, "soulbane_anger_swordq");
+        let (nid, ..) = npcs(engine, "soulbane_anger_bear")[0];
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        for tick in 0..80 {
+            if tick % 10 == 0 {
+                client.op_npc(2, nid);
+            }
+            life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
+            client.send(ClientProt::NoTimeout, &[]);
+            engine.cycle();
+        }
+        assert_eq!(kills(engine, &client), 0);
+        let hp = engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize];
+        assert_eq!(hp, 1, "the bear was not hurt by the sword");
+    });
+}
+
+#[test]
+fn rage_room_flow() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_rack(engine, "sb_rage", "Anger sword");
+        wield(engine, &mut client, "soulbane_anger_swordq");
+        slay(engine, &mut client, "angry_unicorn", 1);
+        assert_eq!(kills(engine, &client), 1);
+        assert_eq!(npcs(engine, "angry_unicorn").len(), 1, "it comes back");
+        // No experience for the kill.
+        assert_eq!(engine.harness_player(client.pid).unwrap().stats.base_levels[0], 1);
+        set_var(
+            engine,
+            &client,
+            "soulbane_unprotected",
+            var(engine, &client, "soulbane_unprotected") & !(0xfff << 1) | 9 << 1,
+        );
+        slay(engine, &mut client, "angry_unicorn", 10);
+        settle(engine, &mut client, 10);
+        assert_eq!(var(engine, &client, "soulbane") & 31, 2, "rage room done");
+        assert_eq!(var(engine, &client, "soulbane_unprotected2") >> 4 & 1, 1, "special done");
+        assert_eq!(var(engine, &client, "soulbane2") >> 5 & 1, 1, "the flames are gone");
+        assert_eq!(var(engine, &client, "soulbane2") >> 6 & 7, 0, "rack reset");
+        for c in ["soulbane_anger_bear", "angry_unicorn", "angry_giant_rat", "soulbane_anger_goblin"] {
+            assert!(npcs(engine, c).is_empty(), "{c} cleared");
+        }
+        assert_eq!(held(engine, &client, "soulbane_anger_swordq"), 0);
     });
 }
