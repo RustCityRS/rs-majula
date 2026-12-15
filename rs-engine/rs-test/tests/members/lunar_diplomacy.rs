@@ -404,3 +404,197 @@ fn lunar_diplomacy_the_lantern_finds_five_symbols_and_the_ship_reaches_the_isle(
         npc_in(engine, "lunar_pirate_captain", 33, 60);
     });
 }
+
+
+// ---- Part 3: Lunar Isle prep 1 (2013 transcript, rev 8495653) ----
+
+/// A player with the seal, beside npc `name` on map square (`sx`,`sz`), at quest stage `stage`.
+fn visit(engine: &mut Engine, who: &str, name: &str, sx: u16, sz: u16, stage: i32) -> (HarnessClient, u16) {
+    engine.harness_reset();
+    let (nid, x, level, z) = npc_in(engine, name, sx, sz);
+    let mut client = engine.harness_login_returning(who).expect("login");
+    engine.cycle();
+    let (bx, bz) = beside(x, level, z);
+    engine.harness_telejump(client.pid, bx, level, bz);
+    set_varp(engine, client.pid, "lunar_quest", stage);
+    give(engine, client.pid, 0, "lunar_seal_of_passage");
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    client.packets();
+    (client, nid)
+}
+
+fn go_to(engine: &mut Engine, pid: u16, x: u16, level: u8, z: u16) {
+    let (bx, bz) = beside(x, level, z);
+    engine.harness_telejump(pid, bx, level, bz);
+    for _ in 0..3 {
+        engine.cycle();
+    }
+}
+
+fn use_on_item(engine: &mut Engine, client: &mut HarnessClient, use_slot: u16, use_name: &str, on_slot: u16, on_name: &str) {
+    let (used, on) = (obj_id(engine, use_name), obj_id(engine, on_name));
+    client.if_button_t(BACKPACK, use_slot, used, BACKPACK, on_slot, on);
+    for _ in 0..4 {
+        engine.cycle();
+    }
+}
+
+#[test]
+fn lunar_diplomacy_meteora_and_the_oneiromancer_send_the_player_to_baba_yaga() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, meteora) = visit(engine, "lunar_e", "lunar_moonclan_monk2", 32, 60, 125);
+        let pid = client.pid;
+        let talk = chat(engine, &mut client, meteora, &[]);
+        assert!(talk.said("Wot?"), "{:?}", talk.texts);
+        assert!(talk.said("She angs out in souf east of ouw island."), "{:?}", talk.texts);
+        assert_eq!(quest(engine, pid), 130, "Meteora sends the player to the Oneiromancer");
+
+        let (onei, x, level, z) = npc_in(engine, "lunar_oneiromancer", 33, 60);
+        go_to(engine, pid, x, level, z);
+        let talk = chat(engine, &mut client, onei, &[]);
+        assert!(talk.said("Why hello, how are you today?"), "{:?}", talk.texts);
+        assert!(talk.said("Start with the potion"), "{:?}", talk.texts);
+        assert_eq!(quest(engine, pid), 140, "the Oneiromancer sends the player to Baba Yaga");
+
+        let (baba, x, level, z) = npc_in(engine, "lunar_moonclan_baba_yaga", 32, 61);
+        go_to(engine, pid, x, level, z);
+        let talk = chat(engine, &mut client, baba, &["The Oneiromancer told me"]);
+        assert!(talk.said("Ah! A visitor from a distant land! How can I help?"), "{:?}", talk.texts);
+        assert!(talk.said("You'll need 1 guam leaf, 1 Marrentil leaf"), "{:?}", talk.texts);
+        assert_eq!(quest(engine, pid), 150, "Baba Yaga explains the potion");
+        assert_eq!(held(engine, pid, "lunar_moonclan_liminal_vial_empty"), 1, "and gives the special vial");
+    });
+}
+
+#[test]
+fn lunar_diplomacy_the_sleep_potion_is_made_at_a_sink_and_the_oneiromancer_takes_it() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visit(engine, "lunar_f", "lunar_moonclan_baba_yaga", 32, 61, 150);
+        let pid = client.pid;
+        give(engine, pid, 1, "lunar_moonclan_liminal_vial_empty");
+        give(engine, pid, 2, "guam_leaf");
+        give(engine, pid, 3, "marentill");
+        give(engine, pid, 4, "suqka_tooth");
+        give(engine, pid, 5, "pestle_and_mortar");
+        // Fill the vial at the village sink (l32_61 (38,4)).
+        let sink = engine.cache.locs.get_by_debugname("lunar_moonclan_sink").unwrap().id;
+        let (x, z) = (32 * 64 + 38, 61 * 64 + 4);
+        go_to(engine, pid, x, 0, z);
+        client.packets();
+        let vial = obj_id(engine, "lunar_moonclan_liminal_vial_empty");
+        client.op_loc_t(x, z, sink, BACKPACK, 1, vial);
+        for _ in 0..6 {
+            engine.cycle();
+        }
+        assert_eq!(held(engine, pid, "lunar_moonclan_liminal_vial_water"), 1, "the sink fills the vial");
+        // The herbs, then the ground tooth.
+        use_on_item(engine, &mut client, 2, "guam_leaf", 1, "lunar_moonclan_liminal_vial_water");
+        assert_eq!(held(engine, pid, "lunar_moonclan_liminal_guam"), 1);
+        use_on_item(engine, &mut client, 3, "marentill", 1, "lunar_moonclan_liminal_guam");
+        assert_eq!(held(engine, pid, "lunar_moonclan_liminal_guammarr"), 1);
+        use_on_item(engine, &mut client, 5, "pestle_and_mortar", 4, "suqka_tooth");
+        assert_eq!(held(engine, pid, "lunar_groundtooth"), 1);
+        use_on_item(engine, &mut client, 4, "lunar_groundtooth", 1, "lunar_moonclan_liminal_guammarr");
+        assert_eq!(held(engine, pid, "lunar_moonclan_liminal_vial_full"), 1, "the waking sleep vial");
+
+        // The Oneiromancer takes it.
+        let (onei, ox, level, oz) = npc_in(engine, "lunar_oneiromancer", 33, 60);
+        go_to(engine, pid, ox, level, oz);
+        let talk = chat(engine, &mut client, onei, &[]);
+        assert!(talk.said("Have you got the potion to give me?"), "{:?}", talk.texts);
+        assert!(talk.said("I'll take that for safe keeping."), "{:?}", talk.texts);
+        assert_eq!(held(engine, pid, "lunar_moonclan_liminal_vial_full"), 0);
+        assert_eq!(quest(engine, pid), 160, "the potion is handed in");
+    });
+}
+
+#[test]
+fn lunar_diplomacy_the_dramen_staff_is_enchanted_at_the_four_altars_and_handed_in() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        // (loc, x, z): air l44_75 (27,33), fire l40_75 (24,37), water l54_75 (27,35), earth l41_75 (33,40).
+        let altars = [
+            ("air_altar", 44 * 64 + 27, 75 * 64 + 33),
+            ("altar_2482", 40 * 64 + 24, 75 * 64 + 37),
+            ("water_altar", 54 * 64 + 27, 75 * 64 + 35),
+            ("earth_altar", 41 * 64 + 33, 75 * 64 + 40),
+        ];
+        // Before the potion is handed in, the altars do nothing to the staff.
+        let (mut client, onei) = visit(engine, "lunar_g", "lunar_oneiromancer", 33, 60, 150);
+        let pid = client.pid;
+        give(engine, pid, 1, "dramen_staff");
+        let staff = obj_id(engine, "dramen_staff");
+        let (loc, x, z) = altars[0];
+        let id = engine.cache.locs.get_by_debugname(loc).unwrap().id;
+        go_to(engine, pid, x, 0, z);
+        client.packets();
+        client.op_loc_t(x, z, id, BACKPACK, 1, staff);
+        for _ in 0..6 {
+            engine.cycle();
+        }
+        assert_eq!(held(engine, pid, "dramen_staff"), 1, "no enchanting before the potion is in");
+
+        // After it: all four altars, in any order, make the Lunar staff.
+        set_varp(engine, pid, "lunar_quest", 160);
+        for (i, (loc, x, z)) in altars.into_iter().enumerate() {
+            let id = engine.cache.locs.get_by_debugname(loc).unwrap().id;
+            go_to(engine, pid, x, 0, z);
+            client.packets();
+            client.op_loc_t(x, z, id, BACKPACK, 1, staff);
+            for _ in 0..6 {
+                engine.cycle();
+            }
+            let done = i == 3;
+            assert_eq!(held(engine, pid, "dramen_staff"), (!done) as u32, "{loc}");
+            assert_eq!(held(engine, pid, "lunar_moonclan_liminal_staff"), done as u32, "{loc}");
+        }
+
+        // The Oneiromancer takes the staff.
+        let (_, ox, level, oz) = npc_in(engine, "lunar_oneiromancer", 33, 60);
+        go_to(engine, pid, ox, level, oz);
+        let talk = chat(engine, &mut client, onei, &[]);
+        assert!(talk.said("Managed to get the Dramen staff enchanted?"), "{:?}", talk.texts);
+        assert!(talk.said("There are 8 parts to this."), "{:?}", talk.texts);
+        assert_eq!(held(engine, pid, "lunar_moonclan_liminal_staff"), 0);
+        assert_eq!(quest(engine, pid), 170, "the staff is handed in");
+    });
+}
+
+#[test]
+fn lunar_diplomacy_meteora_trades_the_lunar_amulet_for_her_tiara() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, meteora) = visit(engine, "lunar_h", "lunar_moonclan_monk2", 32, 60, 170);
+        let pid = client.pid;
+        let talk = chat(engine, &mut client, meteora, &[]);
+        assert!(talk.said("is a replacmant for me lucky tiara, yeah?"), "{:?}", talk.texts);
+        assert_eq!(varbit(engine, pid, "lunar_monk_amulet_intro"), 1);
+        assert_eq!(held(engine, pid, "lunar_amulet"), 0);
+        give(engine, pid, 1, "lunar_tiara");
+        let talk = chat(engine, &mut client, meteora, &[]);
+        assert!(talk.said("Sure, yeah, gimmie it yo."), "{:?}", talk.texts);
+        assert_eq!(held(engine, pid, "lunar_tiara"), 0);
+        assert_eq!(held(engine, pid, "lunar_amulet"), 1);
+    });
+}
+
+#[test]
+fn lunar_diplomacy_pauline_gives_the_lunar_cape_to_a_player_who_knows_her_name() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, pauline) = visit(engine, "lunar_i", "lunar_moonclan_monk1", 32, 61, 170);
+        let pid = client.pid;
+        let talk = chat(engine, &mut client, pauline, &["Pauline?"]);
+        assert!(talk.said("That is my alias."), "{:?}", talk.texts);
+        assert!(talk.said("Change a letter from the word Dane"), "{:?}", talk.texts);
+        assert_eq!(varbit(engine, pid, "lunar_monk_cape_intro"), 1);
+        assert_eq!(held(engine, pid, "lunar_cape"), 0);
+        let talk = chat(engine, &mut client, pauline, &["Pauline?", "Jane Blud-Hagic-Maid"]);
+        assert!(talk.said("That's it! Well done."), "{:?}", talk.texts);
+        assert_eq!(held(engine, pid, "lunar_cape"), 1);
+    });
+}
