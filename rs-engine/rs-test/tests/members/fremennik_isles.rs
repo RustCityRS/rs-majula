@@ -649,7 +649,7 @@ fn the_jester_show() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "fris_show", BRIEFED);
-        let t = talk_near(engine, &mut client, "fris_r_burgher", &[]);
+        let t = op_npc(engine, &mut client, 1, "fris_r_burgher", &[]);
         assert_eq!(stage(engine, &client), BRIEFED, "{:?}", t.texts);
 
         wear_jester(engine, &client);
@@ -719,13 +719,13 @@ fn neitiznot_hand_ins_and_bridges() {
         assert_eq!(held(engine, &client, "rope"), 8);
         assert_eq!(stage(engine, &client), LOGS_ASKED);
 
-        give_n(engine, &client, 1, "arctic_pine_split", 8);
+        give_n(engine, &client, 5, "arctic_pine_split", 8);
         let t = talk_near(engine, &mut client, "fris_r_burgher", &[]);
         tells(&t, "Thakkrad Sigmundson hands you 1500 coins.");
         assert_eq!(held(engine, &client, "coins"), 2500);
         assert_eq!(stage(engine, &client), BRIDGES_ASKED);
 
-        give(engine, &client, 2, "knife");
+        give(engine, &client, 6, "knife");
         for (loc, at) in [
             ("frisb_bridge_3_s", (2314, 3840)),
             ("frisb_bridge_4_s", (2355, 3840)),
