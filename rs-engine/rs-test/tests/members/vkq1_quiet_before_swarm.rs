@@ -245,3 +245,216 @@ fn tyr_and_korasi_point_to_matthias() {
         no_script_errors(engine, "the greeters");
     });
 }
+
+// ---- Part 2: the nine interviews and the accusation --------------------------------------
+// Lines are the transcript's ("Interviewing ...", "Confronting ...", "Talking to ... again after
+// figuring out Jessika"). No source found: the stage values 12, 15, 17, 20 and 25 (the cache's
+// multis list them) and which usualsus bit belongs to whom (the wiki's list order).
+
+const THANKS: &str = "That's all, thanks.";
+const CONFRONT: &str = "Confront about misdeeds.";
+
+/// The nine residents, in `vkq1_usualsus1..9` order.
+const NINE: [&str; 9] = [
+    "vkq1_us_ami_multi",
+    "vkq1_us_bernard_multi",
+    "vkq1_us_diana_multi",
+    "vkq1_us_mikhal_multi",
+    "vkq1_jessika_vkpost_multi",
+    "vkq1_us_mikhal_gf_multi",
+    "vkq1_us_terry_mum_multi",
+    "vkq1_us_sam_multi",
+    "vkq1_us_terry_multi",
+];
+
+/// Moves the player beside `who`.
+fn go(engine: &mut Engine, client: &mut HarnessClient, who: &str) {
+    let want = id(engine, "npc", who);
+    let at = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .unwrap_or_else(|| panic!("{who} is spawned"))
+        .npc
+        .pathing
+        .coord;
+    engine.harness_telejump(client.pid, at.x(), 0, at.z() + 1);
+    settle(engine, client, 3);
+}
+
+fn talk_at(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&str]) -> Conversation {
+    go(engine, client, who);
+    talk(engine, client, who, choices)
+}
+
+/// The nine interview bits (bits 8-16 of `vkq1_varp1`).
+fn flags(engine: &Engine, client: &HarnessClient) -> i32 {
+    (varp(engine, client, "vkq1_varp1") >> 8) & 0x1FF
+}
+
+#[test]
+fn tyr_gives_the_investigation() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "vkq1_tyr_first", OUTPOST, 10, true);
+        let t = talk_at(engine, &mut client, "vkq1_tyr_multi", &[]);
+        says(
+            &t,
+            &[
+                "Captain Tyr?",
+                "That's me. How can I help you?",
+                "I'd recommend talking to the people on this half of the island first.",
+                "I think there are 9 people you should talk to, and we'll see how far we get.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 12);
+        let t = talk_at(engine, &mut client, "vkq1_tyr_multi", &[]);
+        says(&t, &["Making progress with your investigation?", "Keep at it."]);
+        assert_eq!(stage(engine, &client), 12);
+        no_script_errors(engine, "Tyr's first talk");
+    });
+}
+
+#[test]
+fn nine_interviews_flag_each_and_finish_the_round() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "vkq1_nine", OUTPOST, 12, true);
+        for (i, who) in NINE.iter().enumerate() {
+            assert_eq!(flags(engine, &client) & (1 << i), 0, "{who} not yet interviewed");
+            talk_at(engine, &mut client, who, &[THANKS]);
+            assert_ne!(flags(engine, &client) & (1 << i), 0, "{who} is flagged");
+            let want = if i < 8 { 12 } else { 15 };
+            assert_eq!(stage(engine, &client), want, "after {who}");
+        }
+        assert_eq!(flags(engine, &client), 0x1FF);
+        no_script_errors(engine, "the interviews");
+    });
+}
+
+#[test]
+fn interview_lines() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "vkq1_lines", OUTPOST, 12, true);
+        let t = talk_at(engine, &mut client, "vkq1_us_mikhal_multi", &["Why are you so busy?", THANKS]);
+        says(&t, &["Does stealing someone's girlfriend count?", "I'm working extra hours and training more"]);
+        let t = talk_at(engine, &mut client, "vkq1_jessika_vkpost_multi", &["What is your research about?", THANKS]);
+        says(&t, &["I'm studying pests and the portals they create."]);
+        let t = talk_at(engine, &mut client, "vkq1_us_sam_multi", &["Ask about escaped pest.", THANKS]);
+        says(&t, &["I don't have any cake!", "I'm going to put that down as a 'no', then."]);
+        let t = talk_at(engine, &mut client, "vkq1_us_terry_mum_multi", &["Couldn't your son have broken the vase?", THANKS]);
+        says(&t, &["My boy would never lie to me."]);
+        let t = talk_at(engine, &mut client, "vkq1_us_bernard_multi", &["What do you think she's up to?", THANKS]);
+        says(&t, &["Pests should be destroyed, it's as simple as that."]);
+        no_script_errors(engine, "the interview lines");
+    });
+}
+
+#[test]
+fn tyr_summary_opens_the_accusation() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "vkq1_summary", OUTPOST, 15, true);
+        let t = talk_at(engine, &mut client, "vkq1_tyr_multi", &[]);
+        says(
+            &t,
+            &[
+                "I've spoken to everyone, I think.",
+                "Very thoroughly done.",
+                "If you think you have a candidate, confront that person to see what they say.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 17);
+        assert_ne!(varp(engine, &client, "vkq1_varp1") & (1 << 17), 0, "Tyr's bit");
+        let t = talk_at(engine, &mut client, "vkq1_tyr_multi", &[]);
+        says(&t, &["Have you confronted anyone about releasing a pest?", "Err, no. Not yet."]);
+        assert_eq!(stage(engine, &client), 17);
+        no_script_errors(engine, "Tyr's summary");
+    });
+}
+
+#[test]
+fn wrong_accusations_leave_the_stage() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "vkq1_wrong", OUTPOST, 17, true);
+        let t = talk_at(engine, &mut client, "vkq1_us_ami_multi", &[CONFRONT, "You stole money from Diana."]);
+        says(&t, &["I believe you've done something wrong.", "Omygosh! You won't tell her, will you?"]);
+        let t = talk_at(engine, &mut client, "vkq1_us_terry_multi", &[CONFRONT, "You broke Mrs Gord's vase."]);
+        says(&t, &["No, I did not!", "It was an accident!"]);
+        let t = talk_at(engine, &mut client, "vkq1_us_sam_multi", &["Confront about a misdeeds.", "You let a pest escape to the mainland."]);
+        says(&t, &["Pests steal cakes! Stop the pests!"]);
+        let t = talk_at(
+            engine,
+            &mut client,
+            "vkq1_jessika_vkpost_multi",
+            &[CONFRONT, "You have broken Mrs Gord's vase."],
+        );
+        says(&t, &["No, I didn't. I haven't been to Mrs Gord's in weeks."]);
+        assert_eq!(stage(engine, &client), 17, "wrong guesses loop");
+        no_script_errors(engine, "the wrong accusations");
+    });
+}
+
+#[test]
+fn accusing_jessika_of_the_pest_advances_and_tyr_sends_the_player_on() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "vkq1_jessika", OUTPOST, 17, true);
+        let t = talk_at(
+            engine,
+            &mut client,
+            "vkq1_jessika_vkpost_multi",
+            &[CONFRONT, "You let a pest escape to the mainland."],
+        );
+        says(
+            &t,
+            &[
+                "No! No. I didn't. You have no proof!",
+                "I think I'll present my findings to Captain Tyr and see what he thinks.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 20);
+        let t = talk_at(engine, &mut client, "vkq1_jessika_vkpost_multi", &[]);
+        says(&t, &["I'm afraid I'm going to have to report you to Captain Tyr.", "But I didn't do anything wrong!"]);
+        let t = talk_at(engine, &mut client, "vkq1_tyr_multi", &[]);
+        says(
+            &t,
+            &[
+                "I confronted Jessika about releasing a pest.",
+                "You must report this to the Commodore.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 25);
+        let t = talk_at(engine, &mut client, "vkq1_tyr_multi", &[]);
+        says(&t, &["I'm about to go into the field."]);
+        no_script_errors(engine, "the accusation");
+    });
+}
+
+#[test]
+fn residents_talk_again_after_jessika() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "vkq1_after", OUTPOST, 20, true);
+        let cases = [
+            ("vkq1_us_ami_multi", "She forgave me and we had a long talk about everything."),
+            ("vkq1_us_bernard_multi", "You caused quite a stir with all your questions."),
+            ("vkq1_us_diana_multi", "I'd like to thank you for getting my sister to talk to me."),
+            ("vkq1_us_mikhal_multi", "We're engaged!"),
+            ("vkq1_us_mikhal_gf_multi", "He proposed!"),
+            ("vkq1_us_terry_mum_multi", "I can't believe my son"),
+            ("vkq1_us_sam_multi", "I don't have any-"),
+            ("vkq1_us_terry_multi", "I've been grounded for the rest of my life because of you!"),
+        ];
+        for (who, line) in cases {
+            let t = talk_at(engine, &mut client, who, &[]);
+            says(&t, &[line]);
+        }
+        assert_eq!(stage(engine, &client), 20);
+        no_script_errors(engine, "after Jessika");
+    });
+}
