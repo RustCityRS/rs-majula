@@ -511,7 +511,7 @@ fn the_ice_is_melted_with_fire_rafts() {
             engine,
             &mut client,
             "mah1_erjolf",
-            &["I need some tools to melt the ice."],
+            &["I need some tools to melt the ice.", "Never mind."],
         );
         assert_eq!(stage(engine, &client), 25);
         for tool in ["knife", "spade", "tinderbox"] {
