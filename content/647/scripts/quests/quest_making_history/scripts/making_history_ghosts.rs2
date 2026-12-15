@@ -1,0 +1,96 @@
+// Droalak and Melina, ghosts in Port Phasmatys (cache 786's map n57_54: Droalak 3657,3469 and
+// Melina 3674,3484): Making History's ghost branch. Both are multinpcs: they stand until their
+// makinghistory_*_pres bit (13 Melina, 14 Droalak) is set for the player.
+// Lines are the 2012-11 runescape.wiki transcript's ("Transcript:Making History", Port
+// Phasmatys), which is after the 2011 build; the 2011 wiki says only that the strung sapphire
+// amulet goes to Melina, who then disappears, and that Droalak then gives the scroll.
+// No source for 2011: what a ghost says to a player without the Amulet of Ghostspeak worn (the
+// restless ghost's "Wooo wooo wooooo!" is used), to a player who has not begun the quest, what
+// Droalak says again while the amulet is still owed or the scroll already given, what Melina says
+// before Droalak has spoken, how long her fade lasts, a full backpack for the scroll, and
+// Droalak's farewell after the quest (he disappears once told how it went: Part 5's hook).
+
+[opnpc1,makinghistory_droalak_multi]
+if (inv_total(worn, amulet_of_ghostspeak) = 0) {
+    ~chatnpc("<p,neutral>Wooo wooo wooooo!");
+    return;
+}
+if (%makinghistory_prog ! ^making_history_started) {
+    mes("The ghost doesn't appear to be interested in talking.");
+    return;
+}
+switch_int (%makinghistory_ghost_prog) {
+    case ^making_history_ghost_none : @making_history_droalak_marital;
+    case ^making_history_ghost_spoken : ~chatnpc("<p,neutral>OK, well perhaps you could give her a strung sapphire amulet, because this is what I gave her the day I left. Her name is Melina by the way.");
+    case ^making_history_ghost_amulet : @making_history_droalak_scroll;
+    case default : ~chatnpc("<p,neutral>Let me know if it was of any use and then I can be forever free.");
+}
+
+[label,making_history_droalak_marital]
+~chatplayer("<p,neutral>Hello. Are you Droalak?");
+~chatnpc("<p,neutral>Wow. I haven't spoken to the living for... for... I don't remember how long.");
+~chatplayer("<p,neutral>So your name I S Droalak?");
+~chatnpc("<p,neutral>Sorry, yes. I am he.");
+~chatplayer("<p,neutral>Great. Do you know anything about the outpost north of Ardougne?");
+~chatnpc("<p,neutral>I don't really like to talk about it, but I died there.");
+~chatplayer("<p,neutral>Oh dear.");
+~chatnpc("<p,neutral>I do have a scroll which might interest you that describes the timeline of the outpost. But first I wonder if I could ask you to tie up a problem?");
+~chatplayer("<p,neutral>Like what?");
+~chatnpc("<p,neutral>Well, I left to go to the outpost against the wishes of my wife. I promised I would return to her, but obviously I did not as I died there. She's a ghost nearby, but won't listen to my apologies.");
+~chatplayer("<p,neutral>You want me to patch things up?");
+~chatnpc("<p,neutral>Yes, how'd you guess?");
+~chatplayer("<p,neutral>Call it \"traveller's intuition\".");
+~chatnpc("<p,neutral>OK, well perhaps you could give her a strung sapphire amulet, because this is what I gave her the day I left. Her name is Melina by the way.");
+~chatplayer("<p,neutral>No problem.");
+%makinghistory_ghost_prog = ^making_history_ghost_spoken;
+
+[label,making_history_droalak_scroll]
+~chatplayer("<p,neutral>I've given her the amulet. She was very pleased and said she just wanted to know you still cared.");
+~chatnpc("<p,neutral>Excellent! I am so glad she believes me. I can finally rest in peace.");
+~chatplayer("<p,neutral>Could I have that scroll you mentioned first?");
+~chatnpc("<p,neutral>Of course. Let me know if it was of any use and then I can be forever free.");
+inv_add(inv, makinghistory_scroll1, 1);
+%makinghistory_ghost_prog = ^making_history_ghost_scroll;
+~chatplayer("<p,neutral>Thank you.");
+
+[opnpc1,makinghistory_melina_multi]
+if (inv_total(worn, amulet_of_ghostspeak) = 0) {
+    ~chatnpc("<p,neutral>Wooo wooo wooooo!");
+    return;
+}
+if (%makinghistory_prog ! ^making_history_started | %makinghistory_ghost_prog ! ^making_history_ghost_spoken) {
+    mes("The ghost doesn't appear to be interested in talking.");
+    return;
+}
+@making_history_melina;
+
+[opnpcu,makinghistory_melina_multi]
+if (last_useitem = strung_sapphire_amulet & %makinghistory_prog = ^making_history_started & %makinghistory_ghost_prog = ^making_history_ghost_spoken & inv_total(worn, amulet_of_ghostspeak) > 0) {
+    @making_history_melina;
+}
+~displaymessage(^dm_default);
+
+[label,making_history_melina]
+~chatplayer("<p,neutral>Are you Melina?");
+~chatnpc("<p,neutral>That I am. What's it to you?");
+~chatplayer("<p,neutral>I've been talking to Droalak. I believe he left you but never returned.");
+~chatnpc("<p,neutral>He did. I suppose he has asked you to tell me he's sorry. What an empty gesture!");
+// The amulet is still to be found: the talk ends here.
+if (inv_total(inv, strung_sapphire_amulet) = 0) {
+    return;
+}
+~chatplayer("<p,neutral>Well actually he told me to give you this amulet.");
+inv_del(inv, strung_sapphire_amulet, 1);
+~chatnpc("<p,neutral>A sapphire amulet! He remembers! It's just like the one he gave me before he left.");
+~chatplayer("<p,neutral>I honestly believe he's sorry.");
+~chatnpc("<p,neutral>I'm so glad. Please, tell him I forgive him!");
+~chatplayer("<p,neutral>I will.");
+~chatnpc("<p,neutral>At last I feel complete. Farewell.");
+%makinghistory_ghost_prog = ^making_history_ghost_amulet;
+def_coord $where = npc_coord;
+%makinghistory_melina_pres = 1;
+npc_add($where, makinghistory_melina_fade_npc, 3);
+if (npc_find($where, makinghistory_melina_fade_npc, 0, 0) = true) {
+    npc_anim(makinghistory_ghost_fade, 0);
+}
+~chatplayer("<p,neutral>Goodbye.");
