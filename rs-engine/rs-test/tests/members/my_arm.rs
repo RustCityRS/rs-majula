@@ -199,8 +199,70 @@ fn search(
     watch(engine, client, ticks)
 }
 
+/// The backpack component (interface 149, component 0).
+const BACKPACK: i32 = 149 << 16;
+/// The roof's fake farming patch (l43_57 0 63 33), 2 by 2.
+const PATCH: (u16, u16) = (2815, 3681);
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: i32) {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, count);
+}
+
+fn clear_pack(engine: &mut Engine, client: &HarnessClient) {
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    let inv = player.invs.get_mut(&inv).unwrap();
+    inv.clear();
+}
+
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let player = engine.harness_player(client.pid).unwrap();
+    let inv = player.invs.get(&inv).unwrap();
+    (0..28)
+        .find(|&s| inv.has_at(s, o))
+        .unwrap_or_else(|| panic!("{name} is held")) as i32
+}
+
 /// Uses the backpack's `obj` on a loc (`OPLOCT`: `p2_alt2(obj) p2_alt2(slot) p2(z)
 /// p4_alt2(component) p2_alt2(x) p1_alt1(ctrl) p2_alt1(loc)`), and what the chat is told over
+/// `ticks`, boxes included.
+fn use_on(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    loc: &str,
+    (x, z): (u16, u16),
+    ticks: usize,
+) -> Conversation {
+    let slot = slot_of(engine, client, obj);
+    let (obj, loc) = (id(engine, "obj", obj), id(engine, "loc", loc));
+    let mut p = ClientPacket::new();
+    p.p2_alt2(obj.int())
+        .p2_alt2(slot)
+        .p2(z as i32)
+        .p4_alt2(BACKPACK)
+        .p2_alt2(x as i32)
+        .p1_alt1(0)
+        .p2_alt1(loc.int());
+    client.send(ClientProt::OpLocT, &p.finish());
+    let mut t = watch(engine, client, ticks);
+    // Walk any box the use opened.
+    let more = converse(engine, client, &[], 40);
+    t.texts.extend(more.texts);
+    t.messages.extend(more.messages);
+    t
+}
+
 fn about((x, z): (u16, u16), level: u8) -> Vec<(u16, u16)> {
     let mut tiles: Vec<(i16, i16)> = (-2i16..=2)
         .flat_map(|dx| (-2i16..=2).map(move |dz| (dx, dz)))
@@ -315,6 +377,113 @@ fn burntmeat_starts_the_quest_and_my_arm_sends_to_the_plateau() {
         assert!(t.said("Yep, it tasting like goutweed too."), "{:?}", t.texts);
         assert_eq!(held(engine, &client, "myarm_lump"), 0);
         assert_eq!(stage(engine, &client), ON_ROOF);
+        no_errors(engine);
+    });
+}
+
+const SOIL_TOLD: i32 = 90;
+const SOIL_DONE: i32 = 100;
+const AT_DOCK: i32 = 150;
+
+/// Mounts the patch: the player beside it with a clean pack.
+fn at_patch(engine: &mut Engine, client: &mut HarnessClient) {
+    clear_pack(engine, client);
+    let mut ok = false;
+    for at in about(PATCH, 0) {
+        if (at.0 < PATCH.0 + 2) && (at.1 < PATCH.1 + 2) && at.0 >= PATCH.0 - 1 && at.1 >= PATCH.1 - 1 {
+            continue;
+        }
+        tele(engine, client, at, 0);
+        ok = true;
+        break;
+    }
+    assert!(ok, "a tile beside the patch");
+}
+
+#[test]
+fn soil_is_prepared_with_dung_and_supercompost_and_the_wrong_ways_are_refused() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ma_soil", SOIL_TOLD, true);
+        levelled(engine, &client);
+        at_patch(engine, &mut client);
+
+        // No spade: the player will not dig by hand.
+        give(engine, &client, 0, "bucket_supercompost", 1);
+        let t = use_on(engine, &mut client, "bucket_supercompost", "myarm_fakefarmingpatch", PATCH, 12);
+        assert!(
+            t.said("I need a spade to dig the supercompost in properly."),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(varpbit(engine, &client, "myarm_supercompost"), 0);
+        clear_pack(engine, &client);
+        give(engine, &client, 0, "feud_camel_pooh_bucket", 1);
+        let t = use_on(engine, &mut client, "feud_camel_pooh_bucket", "myarm_fakefarmingpatch", PATCH, 12);
+        assert!(
+            t.said("I'm not mixing dung into the soil with my hands! I need a spade to dig it in properly."),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(varpbit(engine, &client, "myarm_dung"), 0);
+
+        // Normal compost: refused, nothing counted, nothing taken.
+        clear_pack(engine, &client);
+        give(engine, &client, 0, "spade", 1);
+        give(engine, &client, 1, "bucket_compost", 1);
+        let t = use_on(engine, &mut client, "bucket_compost", "myarm_fakefarmingpatch", PATCH, 12);
+        assert!(
+            t.said("Unfortunately the book definitely said SUPERcompost."),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(held(engine, &client, "bucket_compost"), 1);
+        assert_eq!(varpbit(engine, &client, "myarm_supercompost"), 0);
+        assert_eq!(stage(engine, &client), SOIL_TOLD);
+
+        // Three dung, one at a time.
+        for n in 1..=3 {
+            clear_pack(engine, &client);
+            give(engine, &client, 0, "spade", 1);
+            give(engine, &client, 1, "feud_camel_pooh_bucket", 1);
+            let t = use_on(engine, &mut client, "feud_camel_pooh_bucket", "myarm_fakefarmingpatch", PATCH, 12);
+            assert_eq!(varpbit(engine, &client, "myarm_dung"), n);
+            assert_eq!(held(engine, &client, "feud_camel_pooh_bucket"), 0);
+            assert_eq!(held(engine, &client, "bucket_empty"), 1);
+            if n == 3 {
+                assert!(t.said("Phew - that's enough dung."), "{:?}", t.texts);
+            }
+        }
+        // A fourth is refused.
+        clear_pack(engine, &client);
+        give(engine, &client, 0, "spade", 1);
+        give(engine, &client, 1, "feud_camel_pooh_bucket", 1);
+        let t = use_on(engine, &mut client, "feud_camel_pooh_bucket", "myarm_fakefarmingpatch", PATCH, 12);
+        assert!(
+            t.said("My Arm can tend the patch himself. I'm not growing the goutweed for him."),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(varpbit(engine, &client, "myarm_dung"), 3);
+        assert_eq!(held(engine, &client, "feud_camel_pooh_bucket"), 1);
+
+        // Seven supercompost.
+        for n in 1..=7 {
+            clear_pack(engine, &client);
+            give(engine, &client, 0, "spade", 1);
+            give(engine, &client, 1, "bucket_supercompost", 1);
+            let t = use_on(engine, &mut client, "bucket_supercompost", "myarm_fakefarmingpatch", PATCH, 12);
+            assert_eq!(varpbit(engine, &client, "myarm_supercompost"), n);
+            if n == 7 {
+                assert!(t.said("Great, that's enough supercompost."), "{:?}", t.texts);
+            }
+        }
+        assert_eq!(stage(engine, &client), SOIL_DONE);
+
+        // My Arm, told of the finished soil, sends the player to the docks.
+        let t = talk_near(engine, &mut client, "myarm", &[]);
+        assert!(t.said("I've finished treating that soil patch for you."), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), AT_DOCK);
         no_errors(engine);
     });
 }
