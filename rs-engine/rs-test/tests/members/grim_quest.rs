@@ -322,7 +322,7 @@ fn talk_npc(
         .get_by_debugname(name)
         .unwrap_or_else(|| panic!("no npc {name}"))
         .id;
-    let (nid, x, z) = engine
+    let (nid, x, z, size) = engine
         .npc_list
         .npcs
         .iter()
@@ -333,11 +333,12 @@ fn talk_npc(
                 n.npc.uid.nid(),
                 n.npc.pathing.coord.x(),
                 n.npc.pathing.coord.z(),
+                i16::from(n.npc.pathing.size),
             )
         })
         .next()
         .unwrap_or_else(|| panic!("{name} is spawned"));
-    let at = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+    let at = [(size, 0i16), (-1, 0), (0, size), (0, -1)]
         .into_iter()
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
         .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
