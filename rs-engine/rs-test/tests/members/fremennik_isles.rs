@@ -25,6 +25,13 @@ const STARTED: i32 = 5;
 const CAT_WANTS_TUNA: i32 = 10;
 const ORE_ASKED: i32 = 20;
 const ORE_PAID: i32 = 25;
+const BRIEFED: i32 = 30;
+const ENTERTAINED: i32 = 35;
+const REPORTED: i32 = 40;
+const ROPE_ASKED: i32 = 45;
+const LOGS_ASKED: i32 = 50;
+const BRIDGES_ASKED: i32 = 55;
+const BRIDGES_DONE: i32 = 60;
 
 /// Cache 786's map: the chest (l37_59), and the ferrymen's tiles.
 const CHEST: (u16, u16) = (2407, 3800);
@@ -563,6 +570,181 @@ fn chest_gives_the_jester_costume() {
             tells(&t, line);
             assert_eq!(held(engine, &client, obj), 1, "{obj}");
         }
+        no_errors(engine);
+    });
+}
+
+/// Puts the four jester pieces on (hat, top, legs, boots) and nothing in the hands.
+fn wear_jester(engine: &mut Engine, client: &HarnessClient) {
+    let worn = *engine.cache.invs.debugnames.get("worn").unwrap();
+    let pieces = [
+        (0u16, "frisd_jester_hat"),
+        (4, "frisd_jester_top"),
+        (7, "frisd_jester_legs"),
+        (10, "frisd_jester_boots"),
+    ];
+    for (slot, name) in pieces {
+        let o = id(engine, "obj", name);
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&worn)
+            .unwrap()
+            .set(slot, o, 1);
+    }
+}
+
+/// Clicks a component of the jester interface (506).
+fn button(engine: &mut Engine, client: &mut HarnessClient, com: i32) {
+    let mut p = ClientPacket::new();
+    p.p4((506 << 16) | com).p2_alt3(-1).p2_alt1(-1);
+    client.send(ClientProt::IfButton1, &p.finish());
+    for _ in 0..6 {
+        engine.cycle();
+        client.packets();
+    }
+}
+
+/// Slug takes the password, briefs, and the wrong one gets nothing.
+#[test]
+fn slug_takes_the_password() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_slug_bad", ORE_PAID);
+        op_npc(engine, &mut client, 1, "fris_spymaster", &["Hello there."]);
+        assert_eq!(stage(engine, &client), ORE_PAID);
+
+        let mut client = login(engine, "fris_slug", ORE_PAID);
+        op_npc(
+            engine,
+            &mut client,
+            1,
+            "fris_spymaster",
+            &["Free stuff please.", "I am ready."],
+        );
+        assert_eq!(stage(engine, &client), BRIEFED);
+        no_errors(engine);
+    });
+}
+
+/// Five performances in the costume end the show and the Burgher thanks the jester.
+#[test]
+fn the_jester_show() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_show", BRIEFED);
+        let t = op_npc(engine, &mut client, 1, "fris_r_burgher", &[]);
+        assert_eq!(stage(engine, &client), BRIEFED, "{:?}", t.texts);
+
+        wear_jester(engine, &client);
+        op_npc(engine, &mut client, 1, "fris_r_burgher", &[]);
+        for _ in 0..8 {
+            engine.cycle();
+            client.packets();
+        }
+        for com in [2, 4, 6, 8, 10] {
+            button(engine, &mut client, com);
+        }
+        let t = watch(engine, &mut client, 20);
+        assert_eq!(stage(engine, &client), ENTERTAINED, "{:?}", t.texts);
+        says(&t, &["Well, thank you, that was much better than the last jester."]);
+        no_errors(engine);
+    });
+}
+
+/// Slug's report: right answers pay 2500, a wrong one sends the player back.
+#[test]
+fn slug_takes_the_report() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_report", ENTERTAINED);
+        let t = op_npc(
+            engine,
+            &mut client,
+            1,
+            "fris_spymaster",
+            &[
+                "Yes I have.",
+                "They will be ready in two days.",
+                "Seventeen militia have been trained.",
+                "There are two bridges to repair.",
+            ],
+        );
+        tells(&t, "Slug Hemligssen hands you 2500 coins.");
+        assert_eq!(held(engine, &client, "coins"), 2500);
+        assert_eq!(stage(engine, &client), REPORTED);
+
+        let mut client = login(engine, "fris_report_bad", ENTERTAINED);
+        op_npc(
+            engine,
+            &mut client,
+            1,
+            "fris_spymaster",
+            &["Yes I have.", "They will be ready in two days."],
+        );
+        assert_eq!(held(engine, &client, "coins"), 0);
+        assert_eq!(stage(engine, &client), ENTERTAINED);
+        no_errors(engine);
+    });
+}
+
+/// Test of Trust, rope, logs, the bridges and the new target, in turn.
+#[test]
+fn neitiznot_hand_ins_and_bridges() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_bridges", REPORTED);
+        op_npc(engine, &mut client, 1, "fris_r_burgher", &[]);
+        assert_eq!(stage(engine, &client), ROPE_ASKED);
+
+        give_n(engine, &client, 0, "rope", 8);
+        op_npc(engine, &mut client, 1, "fris_r_engineer", &[]);
+        assert_eq!(held(engine, &client, "coins"), 1000);
+        assert_eq!(held(engine, &client, "rope"), 8);
+        assert_eq!(stage(engine, &client), LOGS_ASKED);
+
+        give_n(engine, &client, 1, "arctic_pine_split", 8);
+        let t = op_npc(engine, &mut client, 1, "fris_r_burgher", &[]);
+        tells(&t, "Thakkrad Sigmundson hands you 1500 coins.");
+        assert_eq!(held(engine, &client, "coins"), 2500);
+        assert_eq!(stage(engine, &client), BRIDGES_ASKED);
+
+        give(engine, &client, 2, "knife");
+        for (loc, at) in [
+            ("frisb_bridge_3_s", (2314, 3840)),
+            ("frisb_bridge_4_s", (2355, 3840)),
+        ] {
+            beside(engine, &mut client, at);
+            send_loc(engine, &mut client, 2, loc, at);
+            watch(engine, &mut client, 12);
+        }
+        assert_eq!(var(engine, &client, "fris_m_b3"), 1);
+        assert_eq!(var(engine, &client, "fris_m_b4"), 1);
+        assert_eq!(held(engine, &client, "rope"), 0);
+        assert_eq!(held(engine, &client, "arctic_pine_split"), 0);
+
+        op_npc(engine, &mut client, 1, "fris_r_burgher", &[]);
+        assert_eq!(held(engine, &client, "coins"), 4000);
+        assert_eq!(stage(engine, &client), BRIDGES_DONE);
+        no_errors(engine);
+    });
+}
+
+/// A bridge is left alone before the engineer has asked for it.
+#[test]
+fn bridges_wait_for_the_ask() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_bridge_early", LOGS_ASKED);
+        give_n(engine, &client, 0, "rope", 4);
+        give_n(engine, &client, 1, "arctic_pine_split", 4);
+        give(engine, &client, 2, "knife");
+        beside(engine, &mut client, (2314, 3840));
+        send_loc(engine, &mut client, 2, "frisb_bridge_3_s", (2314, 3840));
+        watch(engine, &mut client, 12);
+        assert_eq!(var(engine, &client, "fris_m_b3"), 0);
+        assert_eq!(held(engine, &client, "rope"), 4);
         no_errors(engine);
     });
 }
