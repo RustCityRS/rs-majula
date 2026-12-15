@@ -2,12 +2,24 @@
 ~chatnpc("<p,happy>What can I help you with?");
 def_int $option;
 if(%princequest >= ^prince_spoken_osman & %princequest < ^prince_saved) {
-    $option = ~p_choice5("Could you think of a way to make skin paste?", 5, "What could you make for me?", 1, "Cool, do you turn people into frogs?", 2, "You mad old witch, you can't help me.", 3, "Can you make dyes for me please?", 4);
+    if(~osf_aggie_option = true) {
+        // Six options will not fit one menu: the quest entry rides the first page, the last two a second.
+        $option = ~p_choice5("Could you think of a way to make skin paste?", 5, "What could you make for me?", 1, "Cool, do you turn people into frogs?", 2, "Talk about One Small Favour.", 6, "More...", 7);
+        if($option = 7) {
+            $option = ~p_choice2("You mad old witch, you can't help me.", 3, "Can you make dyes for me please?", 4);
+        }
+    } else {
+        $option = ~p_choice5("Could you think of a way to make skin paste?", 5, "What could you make for me?", 1, "Cool, do you turn people into frogs?", 2, "You mad old witch, you can't help me.", 3, "Can you make dyes for me please?", 4);
+    }
+}else if(~osf_aggie_option = true) {
+    $option = ~p_choice5("What could you make for me?", 1, "Cool, do you turn people into frogs?", 2, "You mad old witch, you can't help me.", 3, "Can you make dyes for me please?", 4, "Talk about One Small Favour.", 6);
 }else {
     $option = ~p_choice4("What could you make for me?", 1, "Cool, do you turn people into frogs?", 2, "You mad old witch, you can't help me.", 3, "Can you make dyes for me please?", 4);
 }
 
-if($option = 1) {
+if($option = 6) {
+    @aggie_favour;
+} else if($option = 1) {
     ~chatplayer("<p,quiz>What could you make for me?");
     ~chatnpc("<p,neutral>I mostly just make what I find pretty. I sometimes make dye for the women's clothes, brighten the place up. I can make red, yellow and blue dyes. Would you like some?");
     @aggie_dyes;

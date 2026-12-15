@@ -28,7 +28,15 @@ if (%sheep < ^sheep_complete) {
 [label,fred_job_not_started]
 // 2011-02-09 recording (YouTube IyyPb7PxYYE, 35.0s): this menu's title is "Choose an option"
 // (his later menus say "Select an Option").
-def_int $option = ~p_choice3_header("I'm looking for something to kill.", 1, "I'm lost.", 2, "I'm looking for work.", 3, "Choose an option");
+def_int $option;
+if (~osf_fred_option = true) {
+    $option = ~p_choice4_header("I'm looking for something to kill.", 1, "I'm lost.", 2, "I'm looking for work.", 3, ~osf_fred_text, 9, "Choose an option");
+} else {
+    $option = ~p_choice3_header("I'm looking for something to kill.", 1, "I'm lost.", 2, "I'm looking for work.", 3, "Choose an option");
+}
+if ($option = 9) {
+    @fred_favour;
+}
 if ($option = 1) {
     @fred_something_to_kill;
 }
@@ -138,9 +146,18 @@ if ($balls > 0) {
 // 2011-02-09 recording (402.9s): this menu's title is "Choose an option" too.
 def_int $option;
 if (%the_thing_interacted = ^true) {
-    $option = ~p_choice3_header($first, 1, "Can you remind me how to get balls of wool?", 2, "Fred! Fred! I've seen 'The Thing!'", 3, "Choose an option");
+    if (~osf_fred_option = true) {
+        $option = ~p_choice4_header($first, 1, "Can you remind me how to get balls of wool?", 2, "Fred! Fred! I've seen 'The Thing!'", 3, ~osf_fred_text, 9, "Choose an option");
+    } else {
+        $option = ~p_choice3_header($first, 1, "Can you remind me how to get balls of wool?", 2, "Fred! Fred! I've seen 'The Thing!'", 3, "Choose an option");
+    }
+} else if (~osf_fred_option = true) {
+    $option = ~p_choice3_header($first, 1, "Can you remind me how to get balls of wool?", 2, ~osf_fred_text, 9, "Choose an option");
 } else {
     $option = ~p_choice2_header($first, 1, "Can you remind me how to get balls of wool?", 2, "Choose an option");
+}
+if ($option = 9) {
+    @fred_favour;
 }
 if ($option = 3) {
     @fred_seen_the_thing;
@@ -222,9 +239,18 @@ queue(sheep_complete, 0, 0);
 ~chatnpc("<p,angry>What are you doing on my land? You're not the one who keeps leaving all my gates open and letting out all my sheep are you?");
 def_int $option;
 if (%the_thing_interacted = ^true) {
-    $option = ~p_choice3("I'm looking for something to kill.", 1, "I'm lost.", 2, "Fred! Fred! I've seen 'The Thing!'", 3);
+    if (~osf_fred_option = true) {
+        $option = ~p_choice4("I'm looking for something to kill.", 1, "I'm lost.", 2, "Fred! Fred! I've seen 'The Thing!'", 3, ~osf_fred_text, 9);
+    } else {
+        $option = ~p_choice3("I'm looking for something to kill.", 1, "I'm lost.", 2, "Fred! Fred! I've seen 'The Thing!'", 3);
+    }
+} else if (~osf_fred_option = true) {
+    $option = ~p_choice3("I'm looking for something to kill.", 1, "I'm lost.", 2, ~osf_fred_text, 9);
 } else {
     $option = ~p_choice2("I'm looking for something to kill.", 1, "I'm lost.", 2);
+}
+if ($option = 9) {
+    @fred_favour;
 }
 if ($option = 1) {
     @fred_something_to_kill;

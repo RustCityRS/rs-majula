@@ -344,6 +344,8 @@ fn the_ham_trapdoor_climbs_down_and_the_ladder_climbs_back() {
         let (sx, sz) = beside(3165, 0, 3252);
         engine.harness_telejump(client.pid, sx, 0, sz);
         settle(engine, &mut client, 3);
+        assert!(walkable(3149, 0, 9652), "the tile below the trapdoor");
+        assert!(walkable(3165, 0, 3251), "the tile above the ladder");
         let open = loc_id(engine, "osf_trapdoor_open");
         client.op_loc(1, 3165, 3252, open);
         settle(engine, &mut client, 8);
