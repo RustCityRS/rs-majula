@@ -1,0 +1,96 @@
+// Myths of the White Lands' cave rooms 1 to 5 (map square 31_89), the archways between them and
+// the bonus walls (Crafting 30, Agility 55 for the roots' path).
+// 2011's: the RuneScape Wiki (revid 544800): the caves are puzzle rooms the player slides through;
+// Exit-room on an archway leaves the room; Clear the Crafting wall with a hammer and chisel at
+// level 30 for 2,000 Crafting xp; climb the roots at level 55 Agility (a summer pie's boost
+// counts) onto the path and Study the wall for 10,000 Agility xp.
+// No source found: which map area is which room (here: areas of 16 by 16 tiles, 1 to 4 along the
+// south row, 5 to 7 along the north row; the wiki says the order differs for some players), the
+// room a player is in when walking inside the cave, where Exit-room leads (here: the start of the
+// room before, the cave's entrance from room 1), the Study texts, and the fail messages.
+
+// The room (1 to 7) of a tile in the caves' map square 31_89, 0 elsewhere (and for the north row's
+// last area).
+[proc,motwl_room_at](coord $c)(int)
+if (inzone(0_31_89_0_0, 1_31_89_63_63, $c) = false) {
+    return(0);
+}
+def_int $x = calc(coordx($c) % 64);
+def_int $z = calc(coordz($c) % 64);
+if ($z < 16) {
+    return(calc($x / 16 + 1));
+}
+if ($x < 48) {
+    return(calc($x / 16 + 5));
+}
+return(0);
+
+// Keeps motwl_room to the room the player stands in, wherever they walk or slide to.
+[proc,motwl_track_room](coord $c)
+def_int $room = ~motwl_room_at($c);
+if ($room > 0) {
+    %motwl_room = $room;
+}
+
+// The tile a room is started from: beside its archway on the room's west wall.
+[proc,motwl_room_start](int $room)(coord)
+switch_int ($room) {
+    case 1 : return(^motwl_room1_start);
+    case 2 : return(0_31_89_18_6);
+    case 3 : return(0_31_89_34_6);
+    case 4 : return(0_31_89_50_6);
+    case 5 : return(0_31_89_2_22);
+    case 6 : return(0_31_89_18_23);
+    case default : return(^motwl_room1_start);
+}
+
+[oploc1,motwl_archway]
+def_int $room = ~motwl_room_at(loc_coord);
+if ($room <= 1) {
+    ~motwl_set_room(0);
+    p_telejump(^motwl_cave_exit);
+    ~motwl_slide_arm;
+    return;
+}
+def_int $before = calc($room - 1);
+~motwl_set_room($before);
+p_telejump(~motwl_room_start($before));
+~motwl_slide_arm;
+
+// The wall beside the pipe: the pipe can be shouted into once it has been studied.
+[oploc1,motwl_painting_instruction]
+if (%motwl_main >= ^motwl_started & %motwl_main < ^motwl_studied) {
+    %motwl_main = ^motwl_studied;
+}
+
+// Crafting: the icicles on the wall are cleared with a hammer and chisel, once.
+[oploc1,motwl_painting_crafting_icicle]
+if (stat(crafting) < ^motwl_crafting_level) {
+    mes("You need a Crafting level of 30 to clear this.");
+    return;
+}
+if (inv_total(inv, hammer) < 1 | inv_total(inv, chisel) < 1) {
+    mes("You need a hammer and a chisel to clear this.");
+    return;
+}
+stat_advance(crafting, ^motwl_crafting_xp);
+%motwl_reward_crafting = 1;
+
+// Agility: the roots are climbed onto the path along the painting's wall, and down again.
+[oploc1,motwl_climbing_roots]
+if (%motwl_upper_path = 1 & coordx(coord) < coordx(loc_coord)) {
+    p_telejump(^motwl_roots_bottom);
+    return;
+}
+if (stat(agility) < ^motwl_agility_level) {
+    mes("You need an Agility level of 55 to climb these.");
+    return;
+}
+%motwl_upper_path = 1;
+p_telejump(^motwl_roots_top);
+
+[oploc1,motwl_painting_agility]
+if (%motwl_upper_path = 1 & %motwl_reward_agility = 0) {
+    stat_advance(agility, ^motwl_agility_xp);
+    %motwl_reward_agility = 1;
+}

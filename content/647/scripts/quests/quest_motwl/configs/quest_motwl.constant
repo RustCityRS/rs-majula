@@ -24,3 +24,19 @@
 
 // No source found: how far one slide can run (a guard against an unblocked line, not a rule).
 ^motwl_slide_max = 40
+
+// No source found for the stage number: the cache's megaphone (loc 41679/41680) shows its Shout-in
+// only when motwl_main is none of 0, 10, 20; the wiki has the Shout-in come after studying the
+// wall beside the pipe. 30 is the next number after those three.
+^motwl_studied = 30
+
+// No source found: the Agility roots' two sides (the wiki: the path is climbed to from the east,
+// "West, Climb vine ... climb back down, East"; the tiles are the free ones either side of the
+// roots at map square 31_89, 60,1), and the xp the walls pay (the wiki's 2,000 Crafting and 10,000
+// Agility, in the engine's tenths).
+^motwl_roots_top = 0_31_89_59_1
+^motwl_roots_bottom = 0_31_89_61_1
+^motwl_crafting_xp = 20000
+^motwl_agility_xp = 100000
+^motwl_crafting_level = 30
+^motwl_agility_level = 55

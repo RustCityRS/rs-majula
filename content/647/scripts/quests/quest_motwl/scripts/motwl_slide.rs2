@@ -9,7 +9,7 @@
 
 // A click on the ice: a tick later the step it made is the direction the ice carries on in.
 [walktrigger,motwl_slide]
-if (inzone(0_32_90_0_0, 0_32_90_63_63, coord) = true) {
+if (~motwl_on_ice(coord) = true) {
     walktrigger(motwl_slide);
     queue(motwl_slide_dir, 1, calc(coordx(coord) * 16384 + coordz(coord)));
 }
@@ -43,11 +43,16 @@ while ($steps < ^motwl_slide_max) {
         $steps = calc($steps + 1);
     }
 }
+~motwl_track_room($dest);
 p_walk($dest);
+
+// The Land of Snow's ice (map square 32_90) and the caves' floor (map square 31_89), both levels.
+[proc,motwl_on_ice](coord $c)(boolean)
+return(inzone(0_32_90_0_0, 1_32_90_63_63, $c) | inzone(0_31_89_0_0, 1_31_89_63_63, $c));
 
 // Armed wherever the player enters or logs in on the ice.
 [proc,motwl_slide_arm]
-if (inzone(0_32_90_0_0, 0_32_90_63_63, coord) = true) {
+if (~motwl_on_ice(coord) = true) {
     walktrigger(motwl_slide);
 }
 
@@ -57,8 +62,8 @@ if (inzone(0_32_90_0_0, 0_32_90_63_63, coord) = true) {
 [oploc1,motwl_crevice_entrance]
 ~motwl_set_room(1);
 p_telejump(^motwl_room1_start);
+~motwl_slide_arm;
 
-// Exit-room (op1) is the rooms' own (a later part).
 [oploc2,motwl_archway]
 ~motwl_set_room(0);
 p_telejump(^motwl_cave_exit);
