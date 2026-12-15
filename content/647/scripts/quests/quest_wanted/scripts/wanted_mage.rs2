@@ -1,0 +1,79 @@
+// Mage of Zamorak (cache npc 2258), Zamorak shrine, Varrock: the transcript's "Mage of Zamorak"
+// section (runescape.wiki Transcript:Wanted!). The "RuneCrafting" option is marked non-quest
+// dialogue there, so it is not offered. wanted_zammy_mage_hint: 0 not asked, 1 asked (the price
+// is known), 2 paid (the cache names the 2 bit varpbit wanted_zammy_mage_hint; values are ours).
+// The npc the Varrock map spawns is npc_2260, a multinpc on varplayer_492 (1 to 4 show
+// mage_of_zamorak_2261, 0 hides it); the three names share this talk.
+[opnpc1,npc_2260] @wanted_mage_talk;
+[opnpc1,mage_of_zamorak] @wanted_mage_talk;
+[opnpc1,mage_of_zamorak_2261] @wanted_mage_talk;
+
+[label,wanted_mage_talk]
+if (%wanted_main < ^wanted_savant | %wanted_main = ^wanted_complete) {
+    // Not the quest: no source found for the mage's other talk.
+    ~mesbox("The mage is busy with his research and ignores you.");
+    return;
+}
+def_int $option = ~p_choice2("Solus Dellagar", 1, "Nothing", 2);
+if ($option = 2) {
+    return;
+}
+if (%wanted_zammy_mage_hint = 0) {
+    ~chatplayer("<p,neutral>I am looking for information about a very dangerous man... I believe he visited you quite recently.");
+    ~chatnpc("<p,neutral>Ah, you mean that accursed Solus!");
+    ~chatplayer("<p,neutral>Yes, him. I need to find him and make sure he doesn't come back to these lands.");
+    ~chatnpc("<p,neutral>You are working for the Temple Knights, correct? No, don't deny it, I recognise the magical signature of your Communication Orb, a very nice piece of equipment indeed.");
+    ~chatnpc("<p,neutral>I will tell you what I know in exchange for it, I believe such a device could be very useful to my research...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral><displayname>, I've been monitoring your conversation; You can't let him have Temple Knight equipment, he is a Zamorakian!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Even if we wanted to let the ZMI have access to our research, the built in security magics would destroy it before trading anyway!");
+    ~chatplayer("<p,neutral>Sorry, I cannot trade you my Communications Orb...");
+    ~chatnpc("<p,neutral>Ah well, it was worth a try, but I did not seriously expect you to part with it.");
+    ~chatplayer("<p,quiz>Then perhaps you will be willing to trade something else for your information...?");
+    ~chatnpc("<p,neutral>I have little information, and would give it freely to make sure Solus is... disposed of... but unfortunately I am somewhat... financially distraught at the moment due to a recent...");
+    ~chatnpc("<p,neutral>incident.");
+    ~chatplayer("<p,quiz>You mean Solus robbed you of all of your money?");
+    ~chatnpc("<p,neutral>...Yes.");
+    ~chatnpc("<p,neutral>He took a large degree of my research into various things as well, but my research is inside my mind and easily replaceable, the money I possessed was essential for my experimentation, and as I have no real skills to speak of, is not so easily {{sic|replacable...}}");
+    ~chatplayer("<p,quiz>You want me to pay you for information?");
+    ~chatnpc("<p,quiz>No... not as such. You know of the substance known as 'rune essence' yes?");
+    ~chatnpc("<p,neutral>A small number of those will allow me to create runes from them, which I may then sell and get myself back on my feet. Twenty parts of rune essence is my price for my information.");
+    ~chatnpc("<p,neutral>You may take it or leave it...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Hi <displayname>, it sounds like a pretty good deal for this kind of information to me, but it's your call.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>We REALLY need to find Solus as soon as possible though, who knows what kind of damage he might cause now he is at large again!");
+    ~chatplayer("<p,neutral>Okay, I'll see what I can do.");
+    %wanted_zammy_mage_hint = 1;
+    return;
+}
+if (%wanted_zammy_mage_hint = 1) {
+    ~chatplayer("<p,quiz>So you have information about the whereabouts of Solus Dellagar?");
+    ~chatnpc("<p,neutral>I do indeed. My price for this information is 20 pieces of rune essence.");
+    def_int $essence = inv_total(inv, blankrune);
+    if ($essence = 0) {
+        ~chatplayer("<p,neutral>Okay, I'll go get those for you then.");
+        return;
+    }
+    if ($essence < 20) {
+        ~chatplayer("<p,quiz>I have some essences with me, if you would take those...?");
+        ~chatnpc("<p,neutral>I will not haggle with you on my price. 20 Rune essences, and not a single essence less.");
+        ~chatplayer("<p,neutral>Okay, I'll go get those for you then.");
+        return;
+    }
+    ~chatplayer("<p,neutral>I have your essences right here, take them.");
+    inv_del(inv, blankrune, 20);
+}
+    ~chatplayer("<p,neutral>Okay, now you have your essence, give me my information.");
+    ~chatnpc("<p,quiz>Certainly. As I say, I have little information, but the cost was not too dear, was it?");
+    ~chatplayer("<p,neutral>Get on with it, I haven't got all day to waste.");
+    ~chatnpc("<p,neutral>As you wish. As a powerful magician, I could sense his aura once I had encountered him, and it definitely moved East of here when he left me.");
+    ~chatplayer("<p,quiz>He went East. That's it? That's your 'information'?");
+    ~chatnpc("<p,neutral>I am sorry I cannot be more specific, but that is all of the information I have to offer...");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Okay, so Daquarius told us he was probably somewhere with furry animals of some kind, and this mage has told us that he is East of here... Any ideas? Frankly, I'm stumped.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I just don't have enough information to work out where he might be...");
+    ~chatplayer("<p,neutral>Hmmm. Wolf fur... and the East... I know where he is.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,quiz>You do?");
+    ~chatplayer("<p,neutral>He will be in Canifis. He must be.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Wow, that's some good thinking <displayname>! Okay, let's head there and get him!");
+if (%wanted_zammy_mage_hint = 1) {
+    %wanted_zammy_mage_hint = 2;
+    ~wanted_set_progress(^wanted_canifis);
+}
