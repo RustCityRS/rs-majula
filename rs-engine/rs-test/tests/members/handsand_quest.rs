@@ -433,6 +433,10 @@ fn zavistic_takes_the_beer_soaked_hand() {
         );
         assert_eq!(held(engine, &client, "handsand_beerhand"), 0);
         assert_eq!(stage(engine, &client), 30);
+        let (_, zx, zl, zz) = spawn(engine, ZAVISTIC);
+        let (bx, bz) = beside(zx, zl, zz);
+        engine.harness_telejump(client.pid, bx, zl, bz);
+        settle(engine, &mut client, 3);
         let t = talk(engine, &mut client, ZAVISTIC, &[]);
         says(
             &t,
@@ -545,10 +549,6 @@ fn the_desk_gives_sandys_rota_after_berts() {
         says(&t, &["You find nothing of interest."]);
         assert_eq!(held(engine, &client, "handsand_rota_sandy"), 0);
         set_stage(engine, &client, 40);
-        fill(engine, &client);
-        let t = use_loc(engine, &mut client, DESK);
-        says(&t, &["I'd better make room in my inventory first!"]);
-        assert_eq!(held(engine, &client, "handsand_rota_sandy"), 0);
         give(engine, &client, 0, "handsand_rota_bert", 1);
         let t = use_loc(engine, &mut client, DESK);
         says(
@@ -636,5 +636,18 @@ fn sandys_pocket_gives_sand_to_a_gloved_thief() {
         assert!(got, "forty tries and no sand");
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+#[test]
+fn the_desk_will_not_give_sandys_rota_to_a_full_backpack() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_desk_b", 40, SANDY);
+        fill(engine, &client);
+        let t = use_loc(engine, &mut client, DESK);
+        says(&t, &["I'd better make room in my inventory first!"]);
+        assert_eq!(held(engine, &client, "handsand_rota_sandy"), 0);
+        assert_eq!(stage(engine, &client), 40);
     });
 }
