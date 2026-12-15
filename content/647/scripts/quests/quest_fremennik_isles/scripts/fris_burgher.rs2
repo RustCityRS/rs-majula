@@ -18,8 +18,9 @@
 // whether the rope and logs are kept after being shown (the Burgher says to keep the rope, and
 // the bridges use them, so none are taken).
 
-[opnpc1,fris_r_burgher_crown] @fris_burgher_talk;
-[opnpc1,fris_r_burgher_nocrown] @fris_burgher_talk;
+// The Burgher shows as crowned or not by a multinpc, and the script is on the base type (as
+// sinister_stranger's is).
+[opnpc1,fris_r_burgher] @fris_burgher_talk;
 
 [label,fris_burgher_talk]
 if (map_members = ^false) {
