@@ -2,11 +2,17 @@
 //! false`), as one test binary. The collision map is the process's, so these
 //! are not in the `members` binary.
 //!
+//! - The water altar: its temple moved off free2play.csv's square before 2011, and the
+//!   server's own list has the new one.
 //! - Unstable Foundations: the cellar is a region copy of square 57_77, which
 //!   free2play.csv leaves out: a free world loads it from the server's own
 //!   `maps/free2play_server.csv`.
 //! - Random events: the events' squares that free2play.csv leaves out, a free
 //!   world loads from the server's own `maps/free2play_server.csv`.
+
+#[cfg(all(since_647, before_742))]
+#[path = "water_altar.rs"]
+mod water_altar;
 
 /// This binary's worlds are free-to-play.
 #[allow(dead_code)]
