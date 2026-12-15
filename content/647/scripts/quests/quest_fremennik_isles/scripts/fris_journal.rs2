@@ -1,6 +1,6 @@
 // The Fremennik Isles' journal, row 118 of the quest list (struct_629).
 // 2011's: cache 786 struct_629 param_845 "The Fremennik Isles".
-// No source found: every line of journal wording; each stage's line is to be written with its stage.
+// No source found: every line of journal wording; each stage's line is our own, from the transcript's events.
 [label,questlist_fris]
 def_string $text;
 if (%fris_quest = ^fris_not_started) {
@@ -14,9 +14,23 @@ if (%fris_quest = ^fris_not_started) {
     $text = "@dbl@I fed @red@Hrafn @dbl@the tuna. The King's @red@Chancellor @dbl@is about to ask me for ore.";
 } else if (%fris_quest = ^fris_ore_asked) {
     $text = "@dbl@The King's @red@Chancellor @dbl@wants @red@ore @dbl@for the Keldagrim merchants, and I can bring it to the @red@King@dbl@.";
-} else if (%fris_quest < ^fris_complete) {
-    // No source found: the journal of the stages the later parts write; until then it shows stage 25's.
+} else if (%fris_quest = ^fris_ore_paid) {
     $text = "@dbl@The King wants me to spy on the Burgher of @red@Neitiznot@dbl@. I need the @red@jester's costume @dbl@from his chest, and to say the password '@red@free stuff please@dbl@' to @red@Slug Hemligssen@dbl@.";
+} else if (%fris_quest = ^fris_briefed) {
+    // No source found: our wording (transcript: Slug sends the player to entertain the Burgher dressed as a jester).
+    $text = "@dbl@@red@Slug Hemligssen @dbl@wants me to entertain the Burgher of @red@Neitiznot @dbl@dressed as a @red@jester@dbl@, wearing all four pieces of the costume with nothing in my hands, and to listen to what his council says.";
+} else if (%fris_quest = ^fris_entertained) {
+    $text = "@dbl@I have entertained the @red@Burgher @dbl@and listened to his council. I should give my report to @red@Slug Hemligssen@dbl@.";
+} else if (%fris_quest = ^fris_reported) {
+    $text = "@dbl@@red@Slug Hemligssen @dbl@paid me for my report. I should go along with whatever tasks the people of @red@Neitiznot @dbl@give me, starting with the @red@Burgher@dbl@, and not mention our arrangement.";
+} else if (%fris_quest = ^fris_rope_asked) {
+    $text = "@dbl@The Burgher's engineer, @red@Thakkrad Sigmundson@dbl@, needs @red@eight lengths of rope@dbl@. Rope is spun from @red@yak hair @dbl@on a spinning wheel.";
+} else if (%fris_quest = ^fris_logs_asked) {
+    $text = "@dbl@I gave @red@Thakkrad @dbl@the rope. He now needs @red@eight split arctic pine logs@dbl@, made by using arctic pine logs on a @red@woodcutting stump@dbl@. I should tell the @red@Burgher @dbl@when I have them.";
+} else if (%fris_quest = ^fris_bridges_asked) {
+    $text = "@dbl@I am to repair the @red@two bridges @dbl@to the northern isle of @red@Neitiznot@dbl@: each needs @red@four ropes@dbl@, @red@four split logs @dbl@and a @red@knife@dbl@. I should tell the @red@Burgher @dbl@when they are done.";
+} else if (%fris_quest < ^fris_complete) {
+    $text = "@dbl@I repaired the bridges and the @red@Burgher @dbl@has asked me to find out what King @red@Sorvott @dbl@knows of his plan to raid the trolls.";
 } else {
     // No source found: the completed journal.
     $text = "@red@QUEST COMPLETE!";

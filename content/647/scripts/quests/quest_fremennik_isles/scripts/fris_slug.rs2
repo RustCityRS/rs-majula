@@ -1,0 +1,101 @@
+// Slug Hemligssen, the King of Jatizso's Spymaster on Neitiznot: the password, the briefing and the
+// intelligence report.
+// 2011's: rs-majula-spec 647/quests/fremennik_isles.toml and the transcript (runescape.wiki
+// Transcript:The_Fremennik_Isles oldid 8381263, 2013-07-06; later than 2011, so any line may have
+// changed after 2011-05), "Reporting In" and "Intelligence Report"; the 2500 coins and the three
+// answers (two days, seventeen militia, two bridges) are the spec's.
+// No source found: any chathead expression (neutral); every stage value; what the Spymaster says to
+// a wrong password or wrong answer (silence; a wrong answer sends the player to entertain again,
+// which the transcript's "I need to make a fool of myself again" offers); what he says to a player
+// who has not yet entertained the Burgher (only the second report answer is offered) or who is past
+// his report (silence).
+[opnpc1,fris_spymaster]
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+if (%fris_quest < ^fris_ore_paid) {
+    return;
+}
+if (%fris_quest = ^fris_ore_paid) {
+    ~chatplayer("<p,neutral>Hello.");
+    def_int $word = ~p_choice4("The blue fish leap northwards at dawn.", 1, "It rains frogs during the Winter in Neitiznot.", 2, "Free stuff please.", 3, "Colourless green ideas sleep furiously.", 4);
+    if ($word ! 3) {
+        return;
+    }
+    ~chatplayer("<p,neutral>Free stuff please.");
+    ~chatnpc("<p,neutral>Ah, Operative Budgie. Welcome to the island.");
+    ~chatplayer("<p,neutral>Budgie? That's not my name, you can call me-");
+    ~chatnpc("<p,neutral>Shh! No names! Names are unnecessary. Loose lives cost tongues.");
+    ~chatplayer("<p,neutral>Shouldn't that be... never mind. So Mr. Hemli-");
+    ~chatnpc("<p,neutral>Shhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh!");
+    ~chatplayer("<p,neutral>Sorry, no names, I forgot.");
+    ~chatnpc("<p,neutral>Call me Operative Nighthawk.");
+    ~chatplayer("<p,neutral>How come you get the cool name, and I get called Budgie? Can't I be called Operative Panther? Yeah I like that, panthers are cool. Rarrrr!");
+    ~chatnpc("<p,neutral>This is not a democracy, Operative! Panther already exists and he's working on a mission in Al Kharid. It's my way or the highway.");
+    ~chatplayer("<p,neutral>Fine, whatever, I don't care anyway.");
+    ~chatnpc("<p,neutral>To business. Here are the details of your operation. You will infiltrate Burgher Burowgar's hall, deep undercover as a travelling entertainer. Burgher Burowgar and his men are known to relax in the presence of a jester - and a few barrels of beer. To get the information required from the court of Burgher Burowgar you must entertain him. While you are obeying the Burgher's instructions you should listen in on the conversations of his council and make note of what they discuss. When you return I shall ask you a few questions about what you have learned.");
+    ~chatplayer("<p,neutral>Very well.");
+    ~chatnpc("<p,neutral>You must wear all four pieces of the jester costume without anything in your hands, as the Burgher's guards will search you thoroughly. Are you ready to begin?");
+    def_int $ready = ~p_choice2("I am ready.", 1, "I just need to visit the bank.", 2);
+    if ($ready = 2) {
+        ~chatplayer("<p,neutral>I just need to visit the bank.");
+        return;
+    }
+    ~chatplayer("<p,neutral>I am ready.");
+    ~chatnpc("<p,neutral>Indeed, you look very dapper in your costume.");
+    ~chatplayer("<p,neutral>Hmmm. I'm beginning to think that this spy malarkey is not as cool as I thought.");
+    ~chatnpc("<p,neutral>You're ready to entertain the Burgher. Good luck with your mission, Operative Budgie. Stay alert. When you are done, come back and talk to me to give your report. I will make sure the King is informed.");
+    %fris_quest = ^fris_briefed;
+    return;
+}
+if (%fris_quest > ^fris_entertained) {
+    return;
+}
+~chatnpc("<p,neutral>Have you obtained the information we require?");
+if (%fris_quest = ^fris_briefed) {
+    ~chatplayer("<p,neutral>I need to make a fool of myself again.");
+    return;
+}
+def_int $report = ~p_choice2("Yes I have.", 1, "I need to make a fool of myself again.", 2);
+if ($report = 2) {
+    ~chatplayer("<p,neutral>I need to make a fool of myself again.");
+    return;
+}
+~chatplayer("<p,neutral>Yes I have.");
+~chatnpc("<p,neutral>Now I will ask you some questions, but be warned I have other sources of information that will corroborate your answers.");
+~chatplayer("<p,neutral>I am ready to answer your questions, Operative Nighthawk.");
+~chatnpc("<p,neutral>How soon does Thakkraid think Neitiznot's troops can be ready?");
+def_int $when = ~p_choice3("They are ready now.", 1, "They will be ready tomorrow.", 2, "They will be ready in two days.", 3);
+if ($when ! 3) {
+    %fris_quest = ^fris_briefed;
+    return;
+}
+~chatplayer("<p,neutral>They will be ready in two days.");
+~chatnpc("<p,neutral>How many militia have been trained?");
+def_int $militia = ~p_choice3("Sixteen militia have been trained.", 1, "Seventeen militia have been trained.", 2, "Eighteen militia have been trained.", 3);
+if ($militia ! 2) {
+    %fris_quest = ^fris_briefed;
+    return;
+}
+~chatplayer("<p,neutral>Seventeen militia have been trained.");
+~chatnpc("<p,neutral>How many bridges does Thakkrad need repairing?");
+def_int $bridges = ~p_choice3("There are two bridges to repair.", 1, "There are three bridges to repair.", 2, "There are four bridges to repair.", 3);
+if ($bridges ! 1) {
+    %fris_quest = ^fris_briefed;
+    return;
+}
+~chatplayer("<p,neutral>There are two bridges to repair.");
+~chatnpc("<p,neutral>Hmmm. I believe you're telling me the truth.");
+~chatplayer("<p,neutral>I would not lie to you.");
+~chatnpc("<p,neutral>Well done! I shall inform the King of your good work. I have been authorised to give you this...");
+inv_add(inv, coins, 2500);
+mes("Slug Hemligssen hands you 2500 coins.");
+%fris_quest = ^fris_reported;
+~chatnpc("<p,neutral>Thanks to you, we know a little more about Neitiznot's plans. While you were deep undercover, I received instructions from 'Big Daddy'.");
+~chatplayer("<p,neutral>'Big Daddy'? Do you mean the K-");
+~chatnpc("<p,neutral>Shhhh! Yes, I mean the head operative back at home-base. He has given me permission to follow any leads based on your intelligence. It would be useful to know exactly when the Neitiznot engineers intend to repair the bridges. I'd do it myself but my injury stops me. Curse this arm and my reckless bravery in the pursuit of intelligence.");
+~chatplayer("<p,neutral>I heard you had an accident whilst juggling?");
+~chatnpc("<p,neutral>*ahem* Misinformation my boy. Misinformation and misdirection.");
+~chatplayer("<p,neutral>Is that so?");
+~chatnpc("<p,neutral>Anyway, enough chit-chat. You should gain the trust of the Burgher. You must not mention our arrangement. Indeed, if you are offered tasks by Neitiznot's folk or Burgher, you should go along with them to avoid arousing suspicion. Once you know that the bridges have been repaired then return to me. Oh. I'd take your jester's costume off first, if I were you.");

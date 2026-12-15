@@ -1,0 +1,239 @@
+// Mawnis Burowgar, Burgher of Neitiznot, and his engineer Thakkrad Sigmundson: the jester's show,
+// "A Test of Trust", "Made in Neitiznot", "Repairing the Bridges" and "A Different Target".
+// 2011's: rs-majula-spec 647/quests/fremennik_isles.toml and the transcript (runescape.wiki
+// Transcript:The_Fremennik_Isles oldid 8381263, 2013-07-06; later than 2011, so any line may have
+// changed after 2011-05), "Jester Minute", "A Test of Trust", "Made in Neitiznot", "Repairing the
+// Bridges" and "A Different Target"; the coins (1000, 1500, 1500), eight rope and eight split logs
+// are the spec's; cache 786's interface 506 (frisd_jestertask: the seven buttons) and varpbit
+// frisd_missiontype, and its animations, for the show.
+// No source found: any chathead expression (neutral); every stage value; the Fremennik name, which
+// no Trials script stores, so the player's display name stands in; the order, number and timing of
+// the show's controls (the cache gives the buttons and a 3-bit counter only: each of five
+// performances, by any button, has the guards speak the next two lines of their exchange over the
+// player's head, and the fifth ends the show; no camera is moved); which animation Dance and Bow
+// play (emote_dance and emote_bow); that the jester's pieces must be worn with both hands empty to
+// be let in (the transcript's Slug says so), and the silence of the guards when they are not; the
+// Burgher's and the engineer's lines to a player who has not the rope or logs (the player says
+// "Not yet.") and the Burgher's repeat, at the bridges stage, of his transcript's last line;
+// whether the rope and logs are kept after being shown (the Burgher says to keep the rope, and
+// the bridges use them, so none are taken).
+
+[opnpc1,fris_r_burgher_crown] @fris_burgher_talk;
+[opnpc1,fris_r_burgher_nocrown] @fris_burgher_talk;
+
+[label,fris_burgher_talk]
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+if (%fris_quest = ^fris_briefed) {
+    if (~fris_jester_worn = false) {
+        return;
+    }
+    ~chatplayer("<p,neutral>Errr, hello. I'm an unemployed jester looking for work.");
+    ~chatnpc("<p,neutral>Ah! A fool. Excellent. The last entertainer I had was not up to standard.");
+    ~chatplayer("<p,neutral>Well, I'm as entertaining as a juggler with a bag of ferrets down his trousers.");
+    ~chatnpc("<p,neutral>HA HA HA! Now that's funny.");
+    ~chatplayer("<p,neutral>I like an easy, I mean appreciative audience. Shall I start?");
+    ~chatnpc("<p,neutral>Mm? Oh yes of course... bag of ferrets eh? Haha!");
+    ~chatnpc("<p,neutral>Well, new Jester! This had better be good.");
+    ~chatplayer("<p,neutral>I hope I can amuse and delight as much as your last jester.");
+    ~chatnpc("<p,neutral>If you can amuse or delight me at all, you'll be doing much better than the last one.");
+    ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Actually his juggling was quite funny. Shame about the accident though.");
+    ~chatnpc("<p,neutral>Bah, if he'd been a decent juggler, he could have juggled the battleaxe, flaming torches, and greased pigs we threw at him.");
+    ~chatplayer("<p,neutral>I see, a tough crowd then. I'd better get this right! Let me entertain you!");
+    %frisd_missiontype = 0;
+    if_openmain(frisd_jestertask);
+    p_delay(2);
+    ~fris_jester_events;
+    return;
+}
+if (%fris_quest = ^fris_reported) {
+    ~chatnpc("<p,neutral>Hmmmm. Guard! Who is this outlander who has been brought before me?");
+    ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Sire, this is the one who has been honoured with a Fremennik name. A rare honour indeed, for an outlander.");
+    ~chatnpc("<p,neutral>You jest! He doesn't look that impressive to me.");
+    ~chatplayer("<p,neutral>Ahem. I am indeed known as <displayname()> by those in Rellekka. If I am the one you seek, then how may I assist you?");
+    ~chatnpc("<p,neutral>Well, I have sought an audience with you several days now. I have need for a courageous and valiant individual. One who will not flee at the sight of jest a few trolls.");
+    ~chatplayer("<p,neutral>Ha! It is trolls that fear me! I am Fremennik!");
+    ~chatnpc("<p,neutral>Ha! Well said! However, this is no jesting matter. Although a Fremennik name goes a great way towards my trust, I must ask that you prove your loyalty to me and my kinsfolk.");
+    ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Sire, surely that isn't necessary! Any <text_gender("man", "woman")> who has done the Trials of Manhood can be trusted.");
+    ~chatnpc("<p,neutral>Trust me Fridleif, I think in this case it is necessary. Anyway, there are many tasks that need to be done. Some of them are menial, and <displayname()> needs to show me that he can handle these as well as the ones that simply require bravery. We on Neitiznot are warriors, but we are not just warriors.");
+    ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>I apologise for speaking out of turn. The Burgher is wise as always.");
+    ~chatplayer("<p,neutral>I would be honoured to assist you and your tribe, Burgher Burowgar. Indeed I expected no less. This sort of thing seems to happen to me a lot.");
+    ~chatnpc("<p,neutral>Good. Thakkrad, which tasks remain?");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>There are a few building projects that could do with a strong extra hand.");
+    ~chatnpc("<p,neutral>Well then, <displayname()>, are you willing to assist my engineer?");
+    ~chatplayer("<p,neutral>Of course, Mawnis Burowgar.");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>The bridges to the troll islands need repairing if we are to send a party over. First of all, we will need eight lengths of rope; maybe <displayname()> could assist me with this.");
+    ~chatplayer("<p,neutral>Right! I'll just go to the bank and get some rope.");
+    ~chatnpc("<p,neutral>Bank? Why do you need to go to a bank? Neitiznot is the home of quality rope. The hairs of the local yak have the perfect combination of strength and hardness required from modern rope. Yak rope is stronger and better than any other rope.");
+    ~chatplayer("<p,neutral>I thought rope was made from wool. Not yak hair.");
+    ~chatnpc("<p,neutral>Wool? Wool? What a load of old rope. Wool would make awful rope - it's far too soft and it would soak up the water too easily.");
+    ~chatplayer("<p,neutral>So how come Ned from Draynor makes rope out of wool?");
+    ~chatnpc("<p,neutral>Ned? I don't know anything about Ned. I do know we make regular trades with someone in that area. We send them rope, and we get wool in return.");
+    ~chatplayer("<p,neutral>So Ned doesn't make the rope? What a fraud! He had me fooled for so long. Anyway, so that means that all rope is made by Neitiznot from yak hair.");
+    ~chatnpc("<p,neutral>Indeed.");
+    ~chatplayer("<p,neutral>So if I happen to have some rope in the bank then that would also be made from high quality Neitiznot yak hair.");
+    ~chatnpc("<p,neutral>Yell, yes.");
+    ~chatplayer("<p,neutral>So I could just give you the rope I already have, rather than make more rope?");
+    ~chatnpc("<p,neutral>I suppose so. You should really try to make some rope yourself though. Fighting the dual challenges of the yak's hoofs and its smell is part of becoming a man over here.");
+    ~chatplayer("<p,neutral>I've had enough of strange 'coming of age' rituals for the time being. I'm going to go to the bank and get the rope you need.");
+    ~chatnpc("<p,neutral>Suit yourself.");
+    %fris_quest = ^fris_rope_asked;
+    return;
+}
+if (%fris_quest = ^fris_logs_asked) {
+    ~chatnpc("<p,neutral>Hello again; do you have the eight split logs that Thakkrad asked you to make?");
+    if (inv_total(inv, arctic_pine_split) < 8) {
+        ~chatplayer("<p,neutral>Not yet.");
+        return;
+    }
+    ~chatplayer("<p,neutral>I have them right here.");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Mu, that was fast.");
+    ~chatnpc("<p,neutral><displayname()> has returned with the split logs you asked for. Please reward <text_gender("him", "her")> for <text_gender("his", "her")> efforts.");
+    inv_add(inv, coins, 1500);
+    mes("Thakkrad Sigmundson hands you 1500 coins.");
+    %fris_quest = ^fris_bridges_asked;
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Good work. Now that you have both the rope and split logs I shall explain how you go about repairing our bridges.");
+    ~chatnpc("<p,neutral>Once this is complete I shall explain the quest I have for you.");
+    ~chatplayer("<p,neutral>Very well, what must I do next?");
+    ~chatnpc("<p,neutral>Thakkrad, could you explain what needs doing next?");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>I would like you to repair the two bridges leading to the northern isle. To repair each bridge you will need four pieces of rope, four split logs and a knife.");
+    ~chatplayer("<p,neutral>Very well, I shall get on with that now.");
+    ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>You may find a bridge to a small isle, rich in resources. You will not be able to repair it, as I still have to replace the main supports. Leave that bridge - we don't need it to make our raid.");
+    ~chatnpc("<p,neutral>I shall speak with you again once you have repaired the bridges.");
+    return;
+}
+if (%fris_quest = ^fris_bridges_asked) {
+    ~chatnpc("<p,neutral>Ho there! Have you repaired both bridges for my engineer?");
+    if (%fris_m_b3 = 0 | %fris_m_b4 = 0) {
+        ~chatnpc("<p,neutral>I shall speak with you again once you have repaired the bridges.");
+        return;
+    }
+    ~chatplayer("<p,neutral>I have carried out your orders, Sir.");
+    ~chatnpc("<p,neutral>Excellent. We are one step closer to putting my plan into action. Now that the bridges are repaired I feel I can tell you of our plans. First, I shall have my engineer reward you for your efforts. <displayname()> has repaired both bridges. Please reward <text_gender("him", "her")> for <text_gender("his", "her")> efforts, Thakkrad.");
+    ~chatplayer("<p,neutral>That is most generous of you, Sir.");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>We are a generous folk, over here on Neitiznot.");
+    inv_add(inv, coins, 1500);
+    mes("Thakkrad Sigmundson hands you 1500 coins.");
+    %fris_quest = ^fris_bridges_done;
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Good work! Now that you have repaired our bridges I can make the final preparations for our next assault on the troll caves.");
+    ~chatplayer("<p,neutral>Troll caves!");
+    ~chatnpc("<p,neutral>Long ago, the ancestors of this isle fought heroically against the troll menace upon these isles. But, for the last few generations, we have been preoccupied with fighting our neighbours on Jatizso. In our complacency, the trolls have grown in number and strength and have become increasingly brazen in their raids, attacking our kinsfolk, stealing and destroying our belongings. Now the time has come for us to drive the trolls from this isle. We must defeat their leader, the foul Troll King. Although I am confident we will be victorious, I am a cautious man. We have suffered for many generations and the blood of our ancestors grows weak. But now, in this time of prosperity, Fridleif has recruited the bravest Fremennik warriors from far and wide to win back our honour. Now that you have proven your loyalty, I offer you the honour of leading my forces into battle. What say you, <displayname()>?");
+    ~chatplayer("<p,neutral>I am honoured, Burowgar. I gratefully accept your offer to lead the charge against your foes.");
+    ~chatnpc("<p,neutral>Excellent! Once Fridleif's militia arrive and are fully equipped we shall head north into the troll caves.");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Glory to the Fremenniks.");
+    ~chatnpc_specific(nc_name(frisb_bouncer_2), frisb_bouncer_2, "<p,neutral>Death to the trolls.");
+    ~chatnpc("<p,neutral>I have one last concern. I suspect that King Sorvott may have some idea that we intend to make this raid.");
+    ~chatplayer("<p,neutral>I'm afraid that may be true sire.");
+    ~chatnpc("<p,neutral>If he and his men are willing to aid us in this task then that would not be a problem, however I suspect that Sorvott will see our actions and misinterpret them. He may well attempt to prevent us. I need to know the extent of his knowledge so that I may plan. <displayname()>, I suspect that you may be able to help us here. I find underhand methods distasteful, however I ask you to go to Jatizso and find the King's plans by whatever means you are familiar with.");
+    ~chatplayer("<p,neutral>I can do this sire.");
+    ~chatnpc("<p,neutral>Do you need anything from me to help you?");
+    ~chatplayer("<p,neutral>Err, no. I believe I already have all the... contacts I need.");
+    ~chatnpc("<p,neutral>Excellent. Then make your way with haste.");
+    return;
+}
+
+[opnpc1,fris_r_engineer]
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+if (%fris_quest ! ^fris_rope_asked) {
+    return;
+}
+~chatnpc("<p,neutral>Have you collected the eight pieces of rope we need yet?");
+if (inv_total(inv, rope) < 8) {
+    ~chatplayer("<p,neutral>Not yet.");
+    return;
+}
+~chatplayer("<p,neutral>I have them right here!");
+~chatnpc("<p,neutral>Ah, excellent quality rope. Good work, <displayname()>.");
+~chatnpc_specific(nc_name(fris_r_burgher_crown), fris_r_burgher_crown, "<p,neutral>Thakkrad! Please reward <displayname()> for <text_gender("his", "her")> efforts.");
+inv_add(inv, coins, 1000);
+mes("Thakkrad Sigmundson hands you 1000 coins.");
+%fris_quest = ^fris_logs_asked;
+~chatnpc_specific(nc_name(fris_r_burgher_crown), fris_r_burgher_crown, "<p,neutral>Good work, we will need that rope later. Put it somewhere safe for the time being would you?");
+~chatplayer("<p,neutral>I'll do that shortly. So, I've done your menial task; what is this secret quest? That's what really interests me.");
+~chatnpc_specific(nc_name(fris_r_burgher_crown), fris_r_burgher_crown, "<p,neutral>My, you are both impertinent and impatient. I have two more tasks for you before I am willing to tell you the full details.");
+~chatplayer("<p,neutral>Very well, what must I do next?");
+~chatnpc_specific(nc_name(fris_r_burgher_crown), fris_r_burgher_crown, "<p,neutral>Thakkrad?");
+~chatnpc("<p,neutral>I require eight arctic pine logs, which have been split in two. Arctic pines grow around the village, and woodcutting stumps are positioned nearby. You can split the logs on them.");
+~chatplayer("<p,neutral>I see. That shouldn't be a problem.");
+~chatnpc("<p,neutral>Once you have eight pieces of rope and eight split logs I will explain how you can use them to repair the bridges that the trolls attacked a few days ago.");
+~chatnpc_specific(nc_name(fris_r_burgher_crown), fris_r_burgher_crown, "<p,neutral>Well then, <displayname()>, are you willing to assist my engineer?");
+~chatplayer("<p,neutral>I would be happy to help your kinsfolk, Mawnis Burowgar.");
+~chatnpc_specific(nc_name(fris_r_burgher_crown), fris_r_burgher_crown, "<p,neutral>A, a bit more respect. That's better. I shall speak with you again once you have prepared these split logs.");
+
+// The jester costume: all four pieces on, nothing in either hand.
+[proc,fris_jester_worn]()(boolean)
+if (inv_getobj(worn, ^wearpos_hat) ! frisd_jester_hat | inv_getobj(worn, ^wearpos_torso) ! frisd_jester_top) {
+    return(false);
+}
+if (inv_getobj(worn, ^wearpos_legs) ! frisd_jester_legs | inv_getobj(worn, ^wearpos_feet) ! frisd_jester_boots) {
+    return(false);
+}
+if (inv_getobj(worn, ^wearpos_rhand) ! null | inv_getobj(worn, ^wearpos_lhand) ! null) {
+    return(false);
+}
+return(true);
+
+[proc,fris_jester_events]
+if_setevents(frisd_jestertask:frisd_talkbutton, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(frisd_jestertask:frisd_dancebutton, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(frisd_jestertask:frisd_jugglebutton, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(frisd_jestertask:frisd_skipbutton, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(frisd_jestertask:frisd_piebutton, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(frisd_jestertask:frisd_jigbutton, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(frisd_jestertask:frisd_bowbutton, -1, -1, ^if_op1, 0, 0, false, false);
+
+[if_button1,frisd_jestertask:frisd_talkbutton] ~fris_perform(human_fris_talk, null);
+[if_button1,frisd_jestertask:frisd_dancebutton] ~fris_perform(emote_dance, null);
+[if_button1,frisd_jestertask:frisd_jugglebutton] ~fris_perform(human_juggling, fris_juggling);
+[if_button1,frisd_jestertask:frisd_skipbutton] ~fris_perform(human_fris_skip, null);
+[if_button1,frisd_jestertask:frisd_piebutton] ~fris_perform(fris_human_pie, fris_pie);
+[if_button1,frisd_jestertask:frisd_jigbutton] ~fris_perform(fris_human_jig, null);
+[if_button1,frisd_jestertask:frisd_bowbutton] ~fris_perform(emote_bow, null);
+
+// One performance: the animation, and the guards' next two lines.
+[proc,fris_perform](seq $seq, spotanim $spot)
+if (%fris_quest ! ^fris_briefed) {
+    return;
+}
+anim($seq, 0);
+if ($spot ! null) {
+    spotanim_pl($spot, 92, 0);
+}
+def_int $n = %frisd_missiontype;
+if ($n = 0) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "When do we assault the caves?");
+    ~fris_npc_say(fris_r_engineer, "I can be ready in two days.");
+} else if ($n = 1) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "Good, my recruits are nearly ready.");
+    ~fris_npc_say(fris_r_engineer, "How many militia have you trained?");
+} else if ($n = 2) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "Seventeen, so far.");
+    ~fris_npc_say(fris_r_engineer, "More shields will be completed by noon.");
+} else if ($n = 3) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "And the armour?");
+    ~fris_npc_say(fris_r_engineer, "I will finish the armour tomorrow.");
+} else {
+    ~fris_npc_say(fris_r_gaurdcaptain, "And the two bridges we need repaired?");
+    ~fris_npc_say(fris_r_engineer, "I will fix them as soon as I can.");
+}
+%frisd_missiontype = calc($n + 1);
+if ($n = 4) {
+    %frisd_missiontype = 0;
+    if_close;
+    queue(fris_show_over, 0, 0);
+}
+
+[proc,fris_npc_say](npc $npc, string $line)
+if (npc_find(coord, $npc, 16, 0) = true) {
+    npc_say($line);
+}
+
+[queue,fris_show_over]
+%fris_quest = ^fris_entertained;
+~chatnpc_specific(nc_name(fris_r_burgher_crown), fris_r_burgher_crown, "<p,neutral>Well, thank you, that was much better than the last jester.");
+~chatplayer("<p,neutral>Thanks.");
