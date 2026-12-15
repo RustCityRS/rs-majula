@@ -1,0 +1,70 @@
+// Captain Tyr's side of the investigation in Quiet Before the Swarm: the briefing, the progress
+// talks, the summary and the send-off. Lines are the runescape.wiki transcript's ("The
+// Investigation", "Talking to Tyr again", "Reporting back", "Talking to Captain Tyr").
+// No source found: the stage numbers (^vkq1_interviewing and on) and the bit used for the nine
+// residents (vkq1_usualsus1-9 in the wiki's list order: Ami, Bernard, Diana, Mikhal, Jessika,
+// Mariah, Mrs Gord, Sam, Terry).
+[proc,vkq1_tyr_investigation]
+if (%vkq1_quest = ^vkq1_sent_to_tyr) {
+    ~chatplayer("<p,quiz>Captain Tyr?");
+    ~chatnpc("<p,happy>That's me. How can I help you?");
+    ~chatplayer("<p,neutral>Commodore Matthias said you could assist me. I'm conducting an investigation regarding reports of a pest on the mainland.");
+    ~chatplayer("<p,neutral>Sir Tiffy of the Temple Knights wants me to investigate the possibility of the pest coming from here.");
+    ~chatnpc("<p,quiz>An escaped pest? I suppose it would be within the realm of possibility that a pest could escape from the islands, but it's highly unlikely.");
+    ~chatnpc("<p,neutral>Still, orders are orders. I'd recommend talking to the people on this half of the island first. Someone might have seen something.");
+    ~chatplayer("<p,quiz>Why only this half? Surely I should speak to everyone?");
+    ~chatnpc("<p,neutral>I find tasks are easier if you break them into smaller parts.");
+    ~chatnpc("<p,neutral>Start with this half, I think there are 9 people you should talk to, and we'll see how far we get. If you don't find anything, report back to me and we'll take it from there.");
+    %vkq1_quest = ^vkq1_interviewing;
+    ~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+    return;
+}
+if (%vkq1_quest = ^vkq1_interviewing) {
+    ~chatplayer("<p,neutral>Hi, Captain Tyr.");
+    ~chatnpc("<p,happy>Hello, Player. Making progress with your investigation?");
+    ~chatplayer("<p,happy>I've been talking to people. They sure do have a lot of little problems around here!");
+    ~chatnpc("<p,quiz>It's a small island; people have a tendency to get on each other's nerves. Nothing too serious, I hope?");
+    ~chatplayer("<p,neutral>Nothing related to the pest, from what I can tell.");
+    ~chatnpc("<p,neutral>Keep at it. There are quite a few people living on the island these days.");
+    ~chatnpc("<p,neutral>They all have a little day to day gripes, so you'll have to see through them and see if anyone stands out as hiding something important.");
+    return;
+}
+if (%vkq1_quest = ^vkq1_all_spoken) {
+    ~chatplayer("<p,neutral>Hi, Captain Tyr.");
+    ~chatnpc("<p,happy>Hello, Player. Making progress with your investigation?");
+    ~chatplayer("<p,happy>I've spoken to everyone, I think.");
+    ~chatnpc("<p,happy>Well done! That was quite a task. Why don't you tell me what you've found out and we can decide if any of it is worth following up.");
+    mes("You summarise everything you've heard from the people you've spoken to.");
+    ~chatnpc("<p,happy>Very thoroughly done. I think you may be on to something, but I don't want to interfere.");
+    ~chatnpc("<p,neutral>You should think about everything you've heard and see if anyone stands out as a likely candidate.");
+    ~chatnpc("<p,neutral>It would be someone who has access to pests and has a motive for wanting to release one.");
+    ~chatnpc("<p,neutral>If you think you have a candidate, confront that person to see what they say. They may confirm your suspicions. Then, I think you'll be ready to report back to Commodore Matthias.");
+    %vkq1_usualsus_tyr = 1;
+    %vkq1_quest = ^vkq1_summarised;
+    ~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+    return;
+}
+if (%vkq1_quest = ^vkq1_summarised) {
+    ~chatnpc("<p,quiz>Have you confronted anyone about releasing a pest?");
+    ~chatplayer("<p,sad>Err, no. Not yet.");
+    ~chatnpc("<p,neutral>If you're having trouble deciding, you should think about everything you've heard and see if anyone stands out as a candidate.");
+    ~chatnpc("<p,neutral>It would be someone who has access to pests and has a motive for wanting to release one.");
+    ~chatnpc("<p,neutral>If you think you have a candidate, confront that person to see what they say. They may confirm your suspicions. Then, I think you'll be ready to report back to Commodore Matthias.");
+    return;
+}
+if (%vkq1_quest = ^vkq1_confronted) {
+    ~chatplayer("<p,neutral>I confronted Jessika about releasing a pest. Her denial was weak, and I think she may know something even if she didn't do it herself.");
+    ~chatnpc("<p,quiz>Hmm, interesting, that was the conclusion I came to as well. Her reaction does seem telling.");
+    ~chatnpc("<p,neutral>You must report this to the Commodore. He will want to investigate this further himself.");
+    %vkq1_quest = ^vkq1_report_to_matthias;
+    ~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+    return;
+}
+~chatnpc("<p,neutral>Oh, hello, Player. I'm afraid I don't have time to chit chat, I'm about to go into the field. The Commodore wishes to speak with you, urgently.");
+
+// Sets once all nine residents have been spoken to.
+[proc,vkq1_round_check]
+if (%vkq1_quest = ^vkq1_interviewing & %vkq1_usualsus1 = 1 & %vkq1_usualsus2 = 1 & %vkq1_usualsus3 = 1 & %vkq1_usualsus4 = 1 & %vkq1_usualsus5 = 1 & %vkq1_usualsus6 = 1 & %vkq1_usualsus7 = 1 & %vkq1_usualsus8 = 1 & %vkq1_usualsus9 = 1) {
+    %vkq1_quest = ^vkq1_all_spoken;
+    ~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+}

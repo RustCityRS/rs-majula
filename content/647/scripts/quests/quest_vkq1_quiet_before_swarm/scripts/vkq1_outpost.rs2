@@ -3,8 +3,7 @@
 // Before the Swarm": "Talking to Commodore Matthias", "...again", "Talking to Tyr", "Talking to
 // Korasi"). The npcs are the cache's multis, which show as the real npc at the stages they list.
 // Dropped: Kenton Decarte and the Abyssal Knight Quartermaster, which are later than 2011.
-// Tyr's and Korasi's talk from stage 10 is the investigation (the quest's next part): they say
-// nothing more here.
+// Tyr's talk from stage 10 is the investigation (vkq1_investigation.rs2).
 [opnpc1,vkq1_matthias_multi]
 if (%vkq1_quest = ^vkq1_not_started) {
     // No source found: what Matthias says to a player the quest has not sent.
@@ -41,8 +40,7 @@ if (%vkq1_quest = ^vkq1_not_started) {
     ~chatnpc("<p,neutral>Hello there.");
     return;
 }
-// No source found: Tyr's talk from stage 10 (the investigation) is the next part's.
-~chatnpc("<p,neutral>Carry on with your investigation.");
+~vkq1_tyr_investigation;
 
 [opnpc1,vkq1_korasi_vkpost_multi]
 if (%vkq1_quest = ^vkq1_started) {

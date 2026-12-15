@@ -1,0 +1,597 @@
+// The nine residents Quiet Before the Swarm sends the player to interview. Lines are the
+// runescape.wiki transcript's ("Interviewing ...", "Confronting ...", "Talking to ... again after
+// figuring out Jessika"). The npcs are the cache's multis (visible from stage 0 to 40; Jessika 0-20).
+// No source found: what they say before the investigation (stage under ^vkq1_interviewing), the
+// stage the confront menu opens (^vkq1_summarised) and the stage that ends it (^vkq1_confronted).
+// The "Confront about misdeeds." menu is the transcript's: the player confronts a resident
+// directly and only Jessika's pest accusation moves the quest on.
+// Dropped: Kenton Decarte and the Abyssal Knight Quartermaster (later than 2011).
+
+// ---- Knight Ami (usualsus1) ----
+[opnpc1,vkq1_us_ami_multi]
+if (%vkq1_quest < ^vkq1_interviewing) {
+    // No source found: the greeting before the investigation.
+    ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_confronted) {
+    ~chatnpc("<p,happy>I talked to my sister about the money after you found me out. She forgave me and we had a long talk about everything. Thanks for calling me out on it.");
+    ~chatnpc("<p,happy>It's really made things better between us.");
+    ~chatplayer("<p,happy>I'm glad I could help.");
+    return;
+}
+~chatplayer("<p,happy>Howdy, I'd like to ask you a few questions. I'm investigating reports of a pest escaping onto the mainland. Have you seen anyone acting suspiciously?");
+~chatnpc("<p,angry>NO! No one's been acting suspiciously. Did my sister Diana send you to talk to me? I told her I'm FINE. If anyone is acting suspiciously, it's her!");
+~chatplayer("<p,neutral>I was sent by the Temple Knights, not your sister. I just have a few questions.");
+if (%vkq1_usualsus1 = 0) {
+    %vkq1_usualsus1 = 1;
+    ~vkq1_round_check;
+}
+@vkq1_ami_menu;
+
+[label,vkq1_ami_menu]
+def_int $o;
+if (%vkq1_quest >= ^vkq1_summarised) {
+    $o = ~p_choice5("How is Diana acting suspiciously?", 1, "Why wouldn't your sister think you're fine?", 2, "Has anything unusual happened recently?", 3, "Confront about misdeeds.", 4, "That's all, thanks.", 5);
+} else {
+    $o = ~p_choice4("How is Diana acting suspiciously?", 1, "Why wouldn't your sister think you're fine?", 2, "Has anything unusual happened recently?", 3, "That's all, thanks.", 5);
+}
+if ($o = 1) {
+    ~chatplayer("<p,quiz>How is Diana acting suspiciously?");
+    ~chatnpc("<p,angry>I don't know, she just is. She keeps pestering me and looking at me when she thinks I don't notice.");
+    ~chatnpc("<p,angry>And she's always talking about money. How she can afford this or that, or how she'll get me a present. I don't want her to buy things for me, I want to buy my own things!");
+    @vkq1_ami_menu;
+} else if ($o = 2) {
+    ~chatplayer("<p,quiz>Why wouldn't your sister think you're fine?");
+    ~chatnpc("<p,neutral>I don't know, I am fine. She says I've been avoiding her and that I've been snappish, but maybe I just don't want to hang out with her.");
+    @vkq1_ami_menu;
+} else if ($o = 3) {
+    ~chatplayer("<p,quiz>Has anything unusual happened recently?");
+    ~chatnpc("<p,neutral>No, nothing unusual at all! Diana claims some of her money went missing, but she has so much I don't see how she can be sure.");
+    @vkq1_ami_menu;
+} else if ($o = 4) {
+    ~chatplayer("<p,neutral>I believe you've done something wrong.");
+    def_int $c = ~p_choice3("You broke Mrs Gord's vase.", 1, "You stole money from Diana.", 2, "You let a pest escape to the mainland.", 3);
+    if ($c = 1) {
+        ~chatplayer("<p,neutral>You broke Mrs Gord's vase.");
+        ~chatnpc("<p,shock>What? I haven't ever been in Mrs Gord's house! I didn't even know she had a vase.");
+    } else if ($c = 2) {
+        ~chatplayer("<p,neutral>You stole money from Diana.");
+        ~chatnpc("<p,shock>Omygosh! You won't tell her, will you? I'm going to pay it back, I just got tired of her lording it over me!");
+    } else {
+        ~chatplayer("<p,neutral>You let a pest escape to the mainland.");
+        ~chatnpc("<p,angry>What? How could you accuse me of that? I spend my life here preventing pests from escaping this island. I would never risk the rest of the world with such carelessness!");
+    }
+} else {
+    ~chatplayer("<p,neutral>That's all, thanks.");
+}
+
+// ---- Knight Diana (usualsus3) ----
+[opnpc1,vkq1_us_diana_multi]
+if (%vkq1_quest < ^vkq1_interviewing) {
+    // No source found: the greeting before the investigation.
+    ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_confronted) {
+    ~chatnpc("<p,happy>Player, I'd like to thank you for getting my sister to talk to me. We had a long talk and things are better between us than they have been in a long time.");
+    ~chatplayer("<p,happy>I'm glad I could help.");
+    return;
+}
+~chatplayer("<p,neutral>Hi. I'd like to ask you a few questions. I'm investigating reports of a pest escaping onto the mainland. Have you seen anyone acting suspiciously?");
+~chatnpc("<p,neutral>No, not really. I guess my sister, Ami, has been acting a bit weird - she's been really jumpy lately.");
+~chatnpc("<p,neutral>She gets angry when I try to talk about it, saying that I'm too nosey. I guess I am a bit nosey, but she's my sister and I care about her!");
+if (%vkq1_usualsus3 = 0) {
+    %vkq1_usualsus3 = 1;
+    ~vkq1_round_check;
+}
+@vkq1_diana_menu;
+
+[label,vkq1_diana_menu]
+def_int $o;
+if (%vkq1_quest >= ^vkq1_summarised) {
+    $o = ~p_choice5("Has anything happened to make your sister nervous?", 1, "How is she acting suspiciously?", 2, "Have you heard anything about pests escaping?", 3, "Confront about misdeeds.", 4, "That's all, thanks.", 5);
+} else {
+    $o = ~p_choice4("Has anything happened to make your sister nervous?", 1, "How is she acting suspiciously?", 2, "Have you heard anything about pests escaping?", 3, "That's all, thanks.", 5);
+}
+if ($o = 1) {
+    ~chatplayer("<p,quiz>Has anything happened to make your sister nervous?");
+    ~chatnpc("<p,neutral>Well, some of my money went missing last week, but I don't see why that would make HER nervous. I'm not really too upset about it.");
+    @vkq1_diana_menu;
+} else if ($o = 2) {
+    ~chatplayer("<p,quiz>How is she acting suspiciously?");
+    ~chatnpc("<p,neutral>She snaps at me whenever I talk to her and she always seems to jump when I come into a room. I feel like she's hiding something, but I don't know what.");
+    @vkq1_diana_menu;
+} else if ($o = 3) {
+    ~chatnpc("<p,neutral>No, I haven't. Our whole purpose here is to STOP pests escaping. I think we would have noticed if one had escaped.");
+    ~chatplayer("<p,quiz>Do you have access to the pests?");
+    ~chatnpc("<p,neutral>Not really, I've only just reached knighthood. I work in the shops when I'm not training.");
+    @vkq1_diana_menu;
+} else if ($o = 4) {
+    ~chatplayer("<p,neutral>I believe you've done something wrong.");
+    def_int $c = ~p_choice3("You broke Mrs Gord's vase.", 1, "You stole money from Diana.", 2, "You let a pest escape to the mainland.", 3);
+    if ($c = 1) {
+        ~chatplayer("<p,neutral>You broke Mrs Gord's vase.");
+        ~chatnpc("<p,shock>What? No I didn't. I've never been over to Mrs Gord's house.");
+    } else if ($c = 2) {
+        ~chatplayer("<p,neutral>You stole money from Diana.");
+        ~chatnpc("<p,angry>I AM Diana! Are you accusing me of stealing money from myself?");
+        ~chatplayer("<p,sad>Err, no. Never mind.");
+    } else {
+        ~chatplayer("<p,neutral>You let a pest escape to the mainland.");
+        ~chatnpc("<p,angry>How dare you! I risk my life fighting pests every day. I would never do a thing like that.");
+    }
+} else {
+    ~chatplayer("<p,neutral>That's all, thanks.");
+}
+
+// ---- Knight Bernard (usualsus2) ----
+[opnpc1,vkq1_us_bernard_multi]
+if (%vkq1_quest < ^vkq1_interviewing) {
+    // No source found: the greeting before the investigation.
+    ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_confronted) {
+    ~chatnpc("<p,neutral>You caused quite a stir with all your questions. I hope you know what you're getting yourself into.");
+    ~chatplayer("<p,neutral>I'm sure it'll all turn out for the best.");
+    return;
+}
+~chatplayer("<p,quiz>Do you have a minute? I'd like to ask you some questions.");
+~chatnpc("<p,happy>Sure, I've got time.");
+~chatplayer("<p,quiz>Have you noticed anyone acting suspiciously lately?");
+~chatnpc("<p,neutral>Well, my friend Sam always acts suspicious, but that's because he's paranoid...and more than a little bit obsessed with cake.");
+~chatplayer("<p,quiz>He's what?");
+~chatnpc("<p,neutral>He thinks no one knows, but everyone does. He hoards cake and lies about it. He doesn't want to share it with other people.");
+~chatplayer("<p,neutral>Okay... Anyone else acting strange?");
+~chatnpc("<p,neutral>Well, now that you mention it, that girl Jessika has been acting a little weird.");
+~chatnpc("<p,neutral>She's normally very friendly and talkative but, lately, she just talks to herself and looks a little sad.");
+~chatnpc("<p,neutral>I just figured she got some bad news from home or something. It's probably nothing.");
+if (%vkq1_usualsus2 = 0) {
+    %vkq1_usualsus2 = 1;
+    ~vkq1_round_check;
+}
+@vkq1_bernard_menu;
+
+[label,vkq1_bernard_menu]
+def_int $o;
+if (%vkq1_quest >= ^vkq1_summarised) {
+    $o = ~p_choice5("How is she acting 'weird'?", 1, "What do you think she's up to?", 2, "Have you heard anything about pests escaping?", 3, "Confront about misdeeds.", 4, "That's all, thanks.", 5);
+} else {
+    $o = ~p_choice4("How is she acting 'weird'?", 1, "What do you think she's up to?", 2, "Have you heard anything about pests escaping?", 3, "That's all, thanks.", 5);
+}
+if ($o = 1) {
+    ~chatplayer("<p,quiz>How is she acting 'weird'?");
+    ~chatnpc("<p,neutral>Well, she's researching pests, but she's been spending a lot more time in her basement than out in the field.");
+    ~chatplayer("<p,quiz>What's she doing down there?");
+    ~chatnpc("<p,neutral>No idea. I didn't ask, she didn't tell. I don't like to pry.");
+    ~chatplayer("<p,quiz>Has she said anything?");
+    ~chatnpc("<p,neutral>Not to me. She's been talking to herself a lot, though. I've caught a few snatches of it, something about hoping her friend made it. Not sure what she meant.");
+    @vkq1_bernard_menu;
+} else if ($o = 2) {
+    ~chatplayer("<p,quiz>What do you think she's up to?");
+    ~chatnpc("<p,neutral>She's probably just doing some delicate experiments or something. I've never really understood her research. Pests should be destroyed, it's as simple as that.");
+    @vkq1_bernard_menu;
+} else if ($o = 3) {
+    ~chatplayer("<p,quiz>Have you heard anything about pests escaping?");
+    ~chatnpc("<p,neutral>No, it'd be pretty difficult to do. As far as I know, they can't swim, so they'd have to get back on a ship. But who would want to?");
+    ~chatnpc("<p,neutral>The pests want to destroy us; it'd be madness to release one.");
+    ~chatplayer("<p,quiz>Do you have access to pests? Could you smuggle one out?");
+    ~chatnpc("<p,angry>I'm a Void Knight. I don't have access to anything except hard work.");
+    ~chatnpc("<p,angry>I swore when I became a knight to kill pests on sight, and do everything in my power to stop the pests from spreading.");
+    @vkq1_bernard_menu;
+} else if ($o = 4) {
+    ~chatplayer("<p,neutral>I believe you've done something wrong.");
+    def_int $c = ~p_choice3("You broke Mrs Gord's vase.", 1, "You stole money from Diana.", 2, "You let a pest escape to the mainland.", 3);
+    if ($c = 1) {
+        ~chatplayer("<p,neutral>You broke Mrs Gord's vase.");
+    } else if ($c = 2) {
+        ~chatplayer("<p,neutral>You stole money from Diana.");
+    } else {
+        ~chatplayer("<p,neutral>You let a pest escape to the mainland.");
+    }
+    ~chatnpc("<p,neutral>Nope, not me. I haven't done anything.");
+} else {
+    ~chatplayer("<p,neutral>That's all, thanks.");
+}
+
+// ---- Knight Mikhal (usualsus4) ----
+[opnpc1,vkq1_us_mikhal_multi]
+if (%vkq1_quest < ^vkq1_interviewing) {
+    // No source found: the greeting before the investigation.
+    ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_confronted) {
+    ~chatnpc("<p,happy>We're engaged! We talked about everything after you questioned us and she accepted my proposal!");
+    ~chatplayer("<p,happy>Congratulations!");
+    return;
+}
+~chatplayer("<p,quiz>Hi, can I ask you some questions? I'm trying to find out if anyone has been acting suspiciously lately.");
+~chatnpc("<p,neutral>Depends on how you define suspicious. Does stealing someone's girlfriend count?");
+~chatplayer("<p,quiz>Um, I'm not sure I understand.");
+~chatnpc("<p,sad>I'm working myself to the bone trying to earn enough money for a gift for my girlfriend, Mariah. Meanwhile, my best friend, Terry, is stealing her away from me.");
+~chatnpc("<p,sad>I would call that pretty suspicious.");
+if (%vkq1_usualsus4 = 0) {
+    %vkq1_usualsus4 = 1;
+    ~vkq1_round_check;
+}
+@vkq1_mikhal_menu;
+
+[label,vkq1_mikhal_menu]
+def_int $o;
+if (%vkq1_quest >= ^vkq1_summarised) {
+    $o = ~p_choice5("Why are you so busy?", 1, "What makes you think Terry is involved?", 2, "Have you heard anything about pests escaping?", 3, "Confront about misdeeds.", 4, "That's all, thanks.", 5);
+} else {
+    $o = ~p_choice4("Why are you so busy?", 1, "What makes you think Terry is involved?", 2, "Have you heard anything about pests escaping?", 3, "That's all, thanks.", 5);
+}
+if ($o = 1) {
+    ~chatplayer("<p,quiz>Why are you so busy?");
+    ~chatnpc("<p,neutral>I'm working extra hours and training more so I can get a promotion and earn more money. I want to buy Mariah a nice gift and ask her to marry me.");
+    ~chatplayer("<p,happy>Oh, that seems very nice.");
+    @vkq1_mikhal_menu;
+} else if ($o = 2) {
+    ~chatplayer("<p,quiz>What makes you think Terry is involved?");
+    ~chatnpc("<p,neutral>Because he's been acting really jumpy every time I see him. I've also seen Mariah around his house a couple of times.");
+    @vkq1_mikhal_menu;
+} else if ($o = 3) {
+    ~chatplayer("<p,quiz>Have you heard anything about pests escaping?");
+    ~chatnpc("<p,neutral>No, I spend all my time trying to stop them escaping. When I'm not fighting pests I'm training for a promotion.");
+    ~chatplayer("<p,neutral>But you do have access to the pests and could have smuggled one out...");
+    ~chatnpc("<p,angry>And risk my whole career? What's wrong with you? We Void Knights are here to stop pests invading. Suggesting anything else is just insulting.");
+    @vkq1_mikhal_menu;
+} else if ($o = 4) {
+    ~chatplayer("<p,neutral>I believe you've done something wrong.");
+    def_int $c = ~p_choice4("You broke Mrs Gord's vase.", 1, "You stole money from Diana.", 2, "You let a pest escape to the mainland.", 3, "You're planning to ditch your girlfriend.", 4);
+    if ($c = 1) {
+        ~chatplayer("<p,neutral>You broke Mrs Gord's vase.");
+        ~chatnpc("<p,shock>What? No, I haven't. I know better than to touch Mrs Gord's porcelain!");
+    } else if ($c = 2) {
+        ~chatplayer("<p,neutral>You stole money from Diana.");
+        ~chatnpc("<p,angry>I haven't stolen from anyone! I earn my own money through hard work.");
+    } else if ($c = 3) {
+        ~chatplayer("<p,neutral>You let a pest escape to the mainland.");
+        ~chatnpc("<p,angry>I work myself to the bone stopping those creatures from escaping these islands. How can you, an outsider, dare accuse me of letting one escape?");
+    } else {
+        ~chatplayer("<p,neutral>You're planning to ditch your girlfriend.");
+        ~chatnpc("<p,neutral>No, I'm not. I don't ever want to lose her, I'm going to propose, but I want to save up enough money to get her a gift first.");
+        ~chatplayer("<p,neutral>Maybe you should explain that to her before the misunderstanding spirals out of control.");
+    }
+} else {
+    ~chatplayer("<p,neutral>That's all, thanks.");
+}
+
+// ---- Mariah (usualsus6) ----
+[opnpc1,vkq1_us_mikhal_gf_multi]
+if (%vkq1_quest < ^vkq1_interviewing) {
+    // No source found: the greeting before the investigation.
+    ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_confronted) {
+    ~chatnpc("<p,happy>He proposed! I can't believe it. I'm so happy!");
+    ~chatplayer("<p,happy>That's great! I'm glad everything worked out.");
+    return;
+}
+~chatplayer("<p,neutral>Hi.");
+~chatnpc("<p,neutral>Hi.");
+~chatplayer("<p,quiz>Could I ask you a few questions? I'm investigating reports of a pest escaping onto the mainland. Have you seen anyone acting suspiciously?");
+~chatnpc("<p,sad>I think my boyfriend is acting weird - he keeps avoiding me. I come to visit him as often as I can, but when I'm here he ignores me.");
+~chatnpc("<p,sad>If it weren't for his friend, Terry, I'd die of boredom!");
+if (%vkq1_usualsus6 = 0) {
+    %vkq1_usualsus6 = 1;
+    ~vkq1_round_check;
+}
+@vkq1_mariah_menu;
+
+[label,vkq1_mariah_menu]
+def_int $o;
+if (%vkq1_quest >= ^vkq1_summarised) {
+    $o = ~p_choice5("How is he acting 'weird'?", 1, "What do you think your boyfriend is up to?", 2, "What do you and Terry do together?", 3, "Confront about misdeeds.", 4, "That's all, thanks.", 5);
+} else {
+    $o = ~p_choice4("How is he acting 'weird'?", 1, "What do you think your boyfriend is up to?", 2, "What do you and Terry do together?", 3, "That's all, thanks.", 5);
+}
+if ($o = 1) {
+    ~chatplayer("<p,quiz>How is he acting 'weird'?");
+    ~chatnpc("<p,sad>Well, he's always making excuses for why he can't spend time with me. He has to work, or he has training to do, or he's too tired. No one else seems to be as busy as he is!");
+    @vkq1_mariah_menu;
+} else if ($o = 2) {
+    ~chatplayer("<p,quiz>What do you think he's up to?");
+    ~chatnpc("<p,sad>I think he wants to break up with me, but can't work up the nerve to do so. Oh, that'd be horrible. I don't want to break up - I love him!");
+    ~chatplayer("<p,quiz>So, you don't think he might have been spending his spare time exporting pests from the island to the mainland?");
+    ~chatnpc("<p,shock>I-I-I don't know! I thought I knew him, but now I'm not so sure. He's a good person and a devoted Void Knight. I don't think he'd do anything like that.");
+    @vkq1_mariah_menu;
+} else if ($o = 3) {
+    ~chatplayer("<p,quiz>What do you and Terry get up to?");
+    ~chatnpc("<p,neutral>Nothing! Terry is still living with his mum, so he never does anything if she doesn't give permission first.");
+    ~chatnpc("<p,sad>I just go around to his house to have someone to talk to. It's better than sitting here on my own, while Mikhal ignores me.");
+    @vkq1_mariah_menu;
+} else if ($o = 4) {
+    ~chatplayer("<p,neutral>I believe you've done something wrong.");
+    def_int $c = ~p_choice4("You broke Mrs Gord's vase.", 1, "You stole money from Diana.", 2, "You let a pest escape to the mainland.", 3, "You're cheating on your boyfriend.", 4);
+    if ($c = 1) {
+        ~chatplayer("<p,neutral>You broke Mrs Gord's vase.");
+        ~chatnpc("<p,neutral>No, I didn't. Terry did that, he told me so himself.");
+    } else if ($c = 2) {
+        ~chatplayer("<p,neutral>You stole money from Diana.");
+        ~chatnpc("<p,quiz>Who's Diana? Money? I don't know who or what you're talking about.");
+    } else if ($c = 3) {
+        ~chatplayer("<p,neutral>You let a pest escape to the mainland.");
+        ~chatnpc("<p,angry>And how exactly would I do that? I'm not a Void Knight, I'm just visiting. I don't have access to the pests, and I wouldn't want to - they're disgusting.");
+    } else {
+        ~chatplayer("<p,neutral>You're cheating on your boyfriend.");
+        ~chatnpc("<p,angry>No, I am not! I swear I'm not. There's no one else in the world I love more.");
+        ~chatnpc("<p,sad>But he's been ignoring me, and I don't know what else to do, so I hang out with other people and then rumours start. It's so unfair.");
+        ~chatplayer("<p,neutral>Maybe you should explain all that to him before the rumours get out of control.");
+    }
+} else {
+    ~chatplayer("<p,neutral>That's all, thanks.");
+}
+
+// ---- Jessika (usualsus5) ----
+// The transcript's menu has six options once the player may confront (four questions, confront,
+// "That's all, thanks."); a chat menu holds five, so from ^vkq1_summarised "That's all, thanks."
+// is left out. No source found: how 2011 fitted six.
+[opnpc1,vkq1_jessika_vkpost_multi]
+if (%vkq1_quest < ^vkq1_interviewing) {
+    // No source found: the greeting before the investigation.
+    ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_confronted) {
+    ~chatplayer("<p,neutral>I'm afraid I'm going to have to report you to Captain Tyr.");
+    ~chatnpc("<p,shock>But I didn't do anything wrong!");
+    return;
+}
+~chatplayer("<p,neutral>Hi. I'm investigating reports of a pest escaping onto the mainland. Have you seen anyone acting suspiciously?");
+~chatnpc("<p,shock>A pest escaped? Wow. Um, no one's been acting strangely. Well, I haven't been spending much time with everyone else, so I wouldn't really know.");
+~chatnpc("<p,neutral>My research has been...time consuming. Actually, that Sam guy is pretty weird. Don't talk to him about cake. I wouldn't say he was suspicious, though.");
+if (%vkq1_usualsus5 = 0) {
+    %vkq1_usualsus5 = 1;
+    ~vkq1_round_check;
+}
+@vkq1_jessika_menu;
+
+[label,vkq1_jessika_menu]
+def_int $o;
+if (%vkq1_quest >= ^vkq1_summarised) {
+    $o = ~p_choice5("Why haven't you been spending time with anyone else?", 1, "What is your research about?", 2, "Why is Sam obsessed with cake?", 3, "Have you heard anything about pests escaping?", 4, "Confront about a crime.", 6);
+} else {
+    $o = ~p_choice5("Why haven't you been spending time with anyone else?", 1, "What is your research about?", 2, "Why is Sam obsessed with cake?", 3, "Have you heard anything about pests escaping?", 4, "That's all, thanks.", 5);
+}
+if ($o = 1) {
+    ~chatplayer("<p,quiz>Why haven't you been spending time with anyone else?");
+    ~chatnpc("<p,neutral>I've been very busy. Much of my work takes place in my basement, so I don't see very many people.");
+    ~chatplayer("<p,quiz>In your basement? Don't Void Knights usually work out in the field stopping pests?");
+    ~chatnpc("<p,neutral>Oh, I'm not a Void Knight. I'm a mage from the Wizards' Tower doing research on the magic pests use to create portals.");
+    @vkq1_jessika_menu;
+} else if ($o = 2) {
+    ~chatplayer("<p,quiz>What is your research about?");
+    ~chatnpc("<p,happy>I'm studying pests and the portals they create. They're really very advanced creatures. I think with a bit of work we could stop fighting and make peace.");
+    ~chatplayer("<p,angry>They're pests, they're trying to invade our world and destroy it. I don't see peace on the horizon.");
+    ~chatnpc("<p,angry>You don't know anything about them! They're highly intelligent and can feel emotions.");
+    @vkq1_jessika_menu;
+} else if ($o = 3) {
+    ~chatplayer("<p,quiz>Why is Sam obsessed with cake?");
+    ~chatnpc("<p,neutral>I don't know, he's very odd. He apparently wanted to be a Void Knight to stop the pests from getting at his cake.");
+    @vkq1_jessika_menu;
+} else if ($o = 4) {
+    ~chatplayer("<p,quiz>Have you heard anything about pests escaping?");
+    ~chatnpc("<p,shock>No! I haven't heard anything like that. Have other people heard that?");
+    ~chatplayer("<p,neutral>Well, obviously they have, or I wouldn't be asking. Do you have access to pests?");
+    ~chatnpc("<p,neutral>I'm allowed onto the battlefield for research. I've seen them up close, they're quite impressive creatures.");
+    ~chatplayer("<p,quiz>But you don't take part in the battles? You're just observing.");
+    ~chatnpc("<p,neutral>That's right. I don't like killing things, pests or otherwise.");
+    @vkq1_jessika_menu;
+} else if ($o = 5) {
+    ~chatplayer("<p,neutral>That's all, thanks.");
+} else {
+    ~chatplayer("<p,neutral>I believe you've done something wrong, Jessika.");
+    def_int $c = ~p_choice3("You have broken Mrs Gord's vase.", 1, "You've stolen money from Ami's sister.", 2, "You let a pest escape to the mainland.", 3);
+    if ($c = 1) {
+        ~chatplayer("<p,neutral>You have broken Mrs Gord's vase.");
+        ~chatnpc("<p,neutral>No, I didn't. I haven't been to Mrs Gord's in weeks. I've been too busy.");
+    } else if ($c = 2) {
+        ~chatplayer("<p,neutral>You've stolen money from Ami's sister.");
+        ~chatnpc("<p,shock>What? Ami's sister is a good friend of mine. I would never steal from her.");
+    } else {
+        ~chatplayer("<p,neutral>You let a pest escape to the mainland.");
+        ~chatnpc("<p,shock>No! No. I didn't. You have no proof! And escape is a subjective term! I mean, what if it was more like...freeing?");
+        ~chatplayer("<p,neutral>I think I'll present my findings to Captain Tyr and see what he thinks.");
+        %vkq1_quest = ^vkq1_confronted;
+        ~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+    }
+}
+
+// ---- Squire Sam (usualsus8) ----
+[opnpc1,vkq1_us_sam_multi]
+if (%vkq1_quest < ^vkq1_interviewing) {
+    // No source found: the greeting before the investigation.
+    ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_confronted) {
+    ~chatnpc("<p,neutral>Hi.");
+    ~chatplayer("<p,neutral>Hello.");
+    ~chatnpc("<p,neutral>I don't have any-");
+    ~chatplayer("<p,neutral>I know. You don't have any cake. I didn't want any, anyway.");
+    return;
+}
+// Sam's menu comes first; the transcript puts the intro behind "Ask about escaped pest.".
+if (%vkq1_usualsus8 = 0) {
+    %vkq1_usualsus8 = 1;
+    ~vkq1_round_check;
+}
+@vkq1_sam_menu;
+
+[label,vkq1_sam_menu]
+def_int $o;
+if (%vkq1_quest >= ^vkq1_summarised) {
+    $o = ~p_choice3("Ask about escaped pest.", 1, "Confront about a misdeeds.", 2, "That's all, thanks.", 3);
+} else {
+    $o = ~p_choice2("Ask about escaped pest.", 1, "That's all, thanks.", 3);
+}
+if ($o = 1) {
+    ~chatplayer("<p,neutral>Hi.");
+    ~chatnpc("<p,neutral>Hi.");
+    ~chatplayer("<p,quiz>Could I ask you a few ques-");
+    ~chatnpc("<p,shock>I don't have any cake!");
+    ~chatplayer("<p,quiz>What?");
+    ~chatnpc("<p,neutral>Oh. You weren't talking about that. Please continue.");
+    ~chatplayer("<p,quiz>Um, I'm investigating the escape of a pest onto the mainland. Have you noticed anyone-");
+    ~chatnpc("<p,shock>Eating cake? No. No one has been eating cake. I swear.");
+    ~chatplayer("<p,neutral>Right. I'm really not here about cake. I need to know if anyone has been acting suspiciously.");
+    ~chatnpc("<p,angry>They're all acting suspiciously! They all want my cake! Not that I have any cake. I swear. You're not getting any!");
+    ~chatplayer("<p,neutral>I'm going to put that down as a 'no', then.");
+    @vkq1_sam_menu;
+} else if ($o = 2) {
+    ~chatplayer("<p,neutral>I believe you've done something wrong.");
+    def_int $c = ~p_choice3("You broke Mrs Gord's vase.", 1, "You stole money from Diana.", 2, "You let a pest escape to the mainland.", 3);
+    if ($c = 1) {
+        ~chatplayer("<p,neutral>You broke Mrs Gord's vase.");
+        ~chatnpc("<p,neutral>Vase has the same number of letters as cake.");
+    } else if ($c = 2) {
+        ~chatplayer("<p,neutral>You stole money from Diana.");
+        ~chatnpc("<p,neutral>I don't need money, I have cake!");
+    } else {
+        ~chatplayer("<p,neutral>You let a pest escape to the mainland.");
+        ~chatnpc("<p,shock>Pests steal cakes! Stop the pests!");
+    }
+} else {
+    ~chatplayer("<p,neutral>That's all, thanks.");
+}
+
+// ---- Terry Gord (usualsus9) ----
+[opnpc1,vkq1_us_terry_multi]
+if (%vkq1_quest < ^vkq1_interviewing) {
+    // No source found: the greeting before the investigation.
+    ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_confronted) {
+    ~chatnpc("<p,angry>You again? I've been grounded for the rest of my life because of you! My mother found out about that dumb vase breaking.");
+    ~chatplayer("<p,neutral>Well, if you'd owned up sooner, you probably wouldn't have been in so much trouble...");
+    return;
+}
+~chatplayer("<p,quiz>Hello. I'd like to ask you a few questions. Have you seen anyone acting suspiciously lately?");
+~chatnpc("<p,angry>Suspiciously? No, no. No one acting suspiciously around here. Did my mother send you to talk to me? She's always trying to spy on me. She drives away all my friends.");
+~chatnpc("<p,angry>She accused Mariah of breaking her stupid vase and now Mariah won't even speak to me.");
+if (%vkq1_usualsus9 = 0) {
+    %vkq1_usualsus9 = 1;
+    ~vkq1_round_check;
+}
+@vkq1_terry_menu;
+
+[label,vkq1_terry_menu]
+def_int $o;
+if (%vkq1_quest >= ^vkq1_summarised) {
+    $o = ~p_choice5("Why does your mother spy on you?", 1, "Who did break the vase?", 2, "Have you heard anything about pests escaping?", 3, "Confront about misdeeds.", 4, "That's all, thanks.", 5);
+} else {
+    $o = ~p_choice4("Why does your mother spy on you?", 1, "Who did break the vase?", 2, "Have you heard anything about pests escaping?", 3, "That's all, thanks.", 5);
+}
+if ($o = 1) {
+    ~chatplayer("<p,quiz>Why does your mother spy on you?");
+    ~chatnpc("<p,angry>Because she doesn't want me to have a life. Ever since dad died fighting the pests, she's been extra protective. It makes me so mad that sometimes I...");
+    ~chatplayer("<p,quiz>You what?");
+    ~chatnpc("<p,sad>Nothing. I do nothing. I just hold it in. I know she means well...");
+    @vkq1_terry_menu;
+} else if ($o = 2) {
+    ~chatplayer("<p,quiz>Who did break the vase?");
+    ~chatnpc("<p,neutral>I don't know! It was on a rickety old table - anyone could have knocked it off while innocently just walking by.");
+    @vkq1_terry_menu;
+} else if ($o = 3) {
+    ~chatplayer("<p,quiz>Have you heard anything about pests escaping?");
+    ~chatnpc("<p,angry>No, that'd be the stupidest thing ever. Those pests will destroy us if they get a chance.");
+    ~chatplayer("<p,quiz>But you do have access to the pests?");
+    ~chatnpc("<p,sad>No, my mum won't let me be a knight. She's afraid I'll die...like my dad.");
+    @vkq1_terry_menu;
+} else if ($o = 4) {
+    ~chatplayer("<p,neutral>I believe you've done something wrong.");
+    def_int $c = ~p_choice4("You broke Mrs Gord's vase.", 1, "You stole money from Diana.", 2, "You let a pest escape to the mainland.", 3, "You've been cheating with Mikhal's girlfriend.", 4);
+    if ($c = 1) {
+        ~chatplayer("<p,neutral>You broke your mother's vase.");
+        ~chatnpc("<p,angry>No, I did not!");
+        ~chatplayer("<p,neutral>I think we both know that you did. You got angry with her and broke the vase in revenge.");
+        ~chatnpc("<p,angry>It was an accident! I just walked by and the thing fell off the table.");
+    } else if ($c = 2) {
+        ~chatplayer("<p,neutral>You stole money from Diana.");
+        ~chatnpc("<p,neutral>No, I didn't.");
+        ~chatplayer("<p,quiz>You're sure?");
+        ~chatnpc("<p,angry>Of course I'm sure!");
+    } else if ($c = 3) {
+        ~chatplayer("<p,neutral>You let a pest escape to the mainland.");
+        ~chatnpc("<p,shock>What? No, I didn't. I don't even have access to the pests! My mum won't let me be a knight ever since my father died fighting the pests.");
+    } else {
+        ~chatplayer("<p,neutral>You've been cheating with Mikhal's girlfriend.");
+        ~chatnpc("<p,shock>Huh? Mariah? Heck, no, I wouldn't ever want to date Mariah. She's a snob!");
+        ~chatnpc("<p,neutral>I only let her visit because Mikhal's my best friend. He's been really busy and I thought he'd want me to keep her out of his hair for a while.");
+    }
+} else {
+    ~chatplayer("<p,neutral>That's all, thanks.");
+}
+
+// ---- Mrs Gord (usualsus7) ----
+[opnpc1,vkq1_us_terry_mum_multi]
+if (%vkq1_quest < ^vkq1_interviewing) {
+    // No source found: the greeting before the investigation.
+    ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_confronted) {
+    ~chatnpc("<p,angry>I can't believe my son - oh, he makes me so mad! And to think I was blaming that poor girl and saying all those nasty things...");
+    ~chatplayer("<p,neutral>Maybe if you smothered him less, he wouldn't hide things from you.");
+    ~chatnpc("<p,angry>Oh, what do you know?");
+    return;
+}
+~chatplayer("<p,neutral>Hi. I'm investigating reports of a pest escaping onto the mainland. Have you seen anyone acting suspiciously?");
+~chatnpc("<p,angry>No, I haven't. I've been too busy cleaning up. Someone broke my favourite vase and just left it here, shattered into a million pieces.");
+~chatnpc("<p,angry>My son said he thought he saw someone run out of the house, but does he know who? No, of course not.");
+~chatnpc("<p,angry>I leave my son alone for a few minutes and he lets some hooligan into the house who breaks my nice things.");
+~chatnpc("<p,angry>I bet it was Mikhal's girlfriend, Mariah. She's always stopping by to see my son...and tracking in mud, leaving trash all over the house...");
+if (%vkq1_quest < ^vkq1_summarised) {
+    ~chatnpc("<p,angry>She's always acting cagey and suspicious. Must be the guilt.");
+}
+if (%vkq1_usualsus7 = 0) {
+    %vkq1_usualsus7 = 1;
+    ~vkq1_round_check;
+}
+@vkq1_mum_menu;
+
+[label,vkq1_mum_menu]
+def_int $o;
+if (%vkq1_quest >= ^vkq1_summarised) {
+    $o = ~p_choice5("How is Mariah acting suspiciously?", 1, "Couldn't your son have broken the vase?", 2, "Have you heard anything about pests escaping?", 3, "Confront about misdeeds.", 4, "That's all, thanks.", 5);
+} else {
+    $o = ~p_choice4("How is Mariah acting suspiciously?", 1, "Couldn't your son have broken the vase?", 2, "Have you heard anything about pests escaping?", 3, "That's all, thanks.", 5);
+}
+if ($o = 1) {
+    ~chatplayer("<p,quiz>How is Mariah acting suspiciously?");
+    ~chatnpc("<p,angry>Well, she's always sneaking around! She looks embarrassed when I see her, like she's hiding something. I don't like my son hanging out with girls like that.");
+    @vkq1_mum_menu;
+} else if ($o = 2) {
+    ~chatplayer("<p,quiz>Couldn't your son have broken the vase?");
+    ~chatnpc("<p,angry>My son? Never. I asked him outright if he broke the vase and he said no. My boy would never lie to me.");
+    @vkq1_mum_menu;
+} else if ($o = 3) {
+    ~chatplayer("<p,quiz>Have you heard anything about pests escaping?");
+    ~chatnpc("<p,shock>Escaping? Heavens, no! I think I'd faint if one of them escaped - they're vile beasts.");
+    ~chatplayer("<p,quiz>Do you have access to the pests?");
+    ~chatnpc("<p,neutral>Access to them? Dear, they're not exactly something you access. But no, I've never seen one, let alone accessed one.");
+    ~chatnpc("<p,sad>My husband was a Void Knight and died; I want nothing to do with pests.");
+    @vkq1_mum_menu;
+} else if ($o = 4) {
+    ~chatplayer("<p,neutral>I believe you've done something wrong.");
+    def_int $c = ~p_choice3("You broke your own vase and accused others.", 1, "You stole money from Diana.", 2, "You let a pest escape to the mainland.", 3);
+    if ($c = 1) {
+        ~chatplayer("<p,neutral>You broke your own vase and accused others.");
+        ~chatnpc("<p,angry>I most certainly have not! How dare you suggest such a thing.");
+    } else if ($c = 2) {
+        ~chatplayer("<p,neutral>You stole money from Diana.");
+        ~chatnpc("<p,angry>Who is Diana and why would I steal from her? What are you gibbering on about?");
+    } else {
+        ~chatplayer("<p,neutral>You let a pest escape to the mainland.");
+        ~chatnpc("<p,angry>What? You think I would disrespect the memory of my dead husband by letting one of those evil creatures off this island? Are you mad?");
+    }
+} else {
+    ~chatplayer("<p,neutral>That's all, thanks.");
+}

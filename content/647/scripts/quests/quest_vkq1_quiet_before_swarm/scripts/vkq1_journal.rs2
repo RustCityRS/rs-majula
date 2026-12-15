@@ -15,7 +15,35 @@ if (%vkq1_quest = ^vkq1_not_started) {
     // No source found: our wording (Matthias: "Speak to my second in command, Captain Tyr").
     $text = "@str@I have spoken to Commodore Matthias.||@dbl@He told me to speak to his second in command, @red@Captain Tyr@dbl@.";
 } else {
-    // No source found: the journal of the stages after 10, which later parts of the quest fill.
-    $text = "@str@I have spoken to Commodore Matthias.||@dbl@I am investigating the escaped @red@pest@dbl@.";
+    // No source found: the journal wording of the investigation (stages 12 and on). Our own: the
+    // nine residents struck through as they are spoken to, then Tyr, then the accusation.
+    $text = "@str@I have spoken to Commodore Matthias and Captain Tyr.||";
+    if (%vkq1_quest < ^vkq1_all_spoken) {
+        $text = append($text, "@dbl@Captain Tyr asked me to interview the nine people on this half of the island. I have spoken to:|");
+        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus1, "Knight Ami"));
+        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus2, "Knight Bernard"));
+        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus3, "Knight Diana"));
+        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus4, "Knight Mikhal"));
+        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus5, "Jessika"));
+        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus6, "Mariah"));
+        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus7, "Mrs Gord"));
+        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus8, "Squire Sam"));
+        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus9, "Terry Gord"));
+    } else if (%vkq1_quest = ^vkq1_all_spoken) {
+        $text = append($text, "@str@I have interviewed all nine people.||@dbl@I should tell @red@Captain Tyr @dbl@what I have found out.");
+    } else if (%vkq1_quest = ^vkq1_summarised) {
+        $text = append($text, "@str@I have interviewed all nine people and told Captain Tyr.||@dbl@I should think about who had access to the @red@pests @dbl@and a reason to release one, then confront them.");
+    } else if (%vkq1_quest = ^vkq1_confronted) {
+        $text = append($text, "@str@I have interviewed all nine people and confronted Jessika.||@dbl@I should tell @red@Captain Tyr @dbl@what she said.");
+    } else {
+        $text = append($text, "@str@I have confronted Jessika and told Captain Tyr.||@dbl@Captain Tyr says I must report this to @red@Commodore Matthias@dbl@.");
+    }
 }
 ~quest_journal("Quiet Before the Swarm", $text);
+
+// One line of the interview checklist: struck through once the person is spoken to.
+[proc,vkq1_journal_name](int $done, string $name)(string)
+if ($done = 1) {
+    return("@str@<$name>@dbl@|");
+}
+return("@dbl@<$name>|");
