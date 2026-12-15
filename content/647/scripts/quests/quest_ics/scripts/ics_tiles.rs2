@@ -1,0 +1,138 @@
+// The tile puzzle (interface 147, icthalarins_tile_game): 25 tiles in a 5x5 grid, row-major, held in the varbits
+// ics_tile1..25 (main_ics_var bits 6-30, read together as ics_tilechecker). Turning a tile also turns its eight
+// neighbours (wiki, 2016 copy). Goal: every tile gold. Which bit state is gold, and the starting pattern, are not
+// sourced: this port takes a set bit as gold and starts from the solved state with random turns applied (PR list).
+[proc,ics_tile_open]
+%ics_tilechecker = 33554431;
+def_int $n = 0;
+while ($n < 9) {
+    ~ics_tile_flip(random(25));
+    $n = calc($n + 1);
+}
+if (%ics_tilechecker = 33554431) {
+    ~ics_tile_flip(12);
+}
+if_openmain(icthalarins_tile_game);
+$n = 0;
+while ($n < 25) {
+    ~ics_tile_anim($n, testbit(%ics_tilechecker, $n));
+    $n = calc($n + 1);
+}
+
+[proc,ics_tile_flip](int $i)
+def_int $row = calc($i / 5);
+def_int $col = calc($i % 5);
+def_int $r = calc($row - 1);
+while ($r <= calc($row + 1)) {
+    def_int $c = calc($col - 1);
+    while ($c <= calc($col + 1)) {
+        if ($r >= 0 & $r < 5 & $c >= 0 & $c < 5) {
+            %ics_tilechecker = togglebit(%ics_tilechecker, calc($r * 5 + $c));
+        }
+        $c = calc($c + 1);
+    }
+    $r = calc($r + 1);
+}
+
+[proc,ics_tile_press](int $i)
+~ics_tile_flip($i);
+def_int $n = 0;
+while ($n < 25) {
+    ~ics_tile_anim($n, testbit(%ics_tilechecker, $n));
+    $n = calc($n + 1);
+}
+if (%ics_tilechecker = 33554431) {
+    if_close;
+    if (%ics_little_var = ^ics_sophanem) {
+        mes("The last tile turns gold and the way opens.");
+        stat_heal(hitpoints, 0, 100);
+        %ics_little_var = ^ics_flashback1_done;
+        p_telejump(0_51_43_30_24);
+        p_delay(2);
+        ~chatplayer("<p,sad>Ahh my poor head.");
+        mes("Your head feels a little clearer as you pick yourself up.");
+        ~chatplayer("<p,confused>What in the name of Guthix is going on? Was I just dreaming there?");
+    } else {
+        mes("The last tile turns gold and the way opens.");
+    }
+}
+
+[proc,ics_tile_anim](int $i, int $on)
+switch_int ($i) {
+    case 0 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_1, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_1, ics_tile_turn_b2f); }
+    case 1 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_2, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_2, ics_tile_turn_b2f); }
+    case 2 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_3, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_3, ics_tile_turn_b2f); }
+    case 3 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_4, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_4, ics_tile_turn_b2f); }
+    case 4 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_5, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_5, ics_tile_turn_b2f); }
+    case 5 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_6, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_6, ics_tile_turn_b2f); }
+    case 6 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_7, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_7, ics_tile_turn_b2f); }
+    case 7 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_8, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_8, ics_tile_turn_b2f); }
+    case 8 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_9, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_9, ics_tile_turn_b2f); }
+    case 9 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_10, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_10, ics_tile_turn_b2f); }
+    case 10 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_11, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_11, ics_tile_turn_b2f); }
+    case 11 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_12, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_12, ics_tile_turn_b2f); }
+    case 12 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_13, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_13, ics_tile_turn_b2f); }
+    case 13 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_14, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_14, ics_tile_turn_b2f); }
+    case 14 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_15, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_15, ics_tile_turn_b2f); }
+    case 15 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_16, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_16, ics_tile_turn_b2f); }
+    case 16 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_17, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_17, ics_tile_turn_b2f); }
+    case 17 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_18, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_18, ics_tile_turn_b2f); }
+    case 18 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_19, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_19, ics_tile_turn_b2f); }
+    case 19 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_20, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_20, ics_tile_turn_b2f); }
+    case 20 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_21, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_21, ics_tile_turn_b2f); }
+    case 21 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_22, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_22, ics_tile_turn_b2f); }
+    case 22 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_23, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_23, ics_tile_turn_b2f); }
+    case 23 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_24, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_24, ics_tile_turn_b2f); }
+    case 24 :
+        if ($on = 1) { if_setanim(icthalarins_tile_game:ics_25, ics_tile_turn_f2b); } else { if_setanim(icthalarins_tile_game:ics_25, ics_tile_turn_b2f); }
+}
+
+[if_button,icthalarins_tile_game:ics_1] ~ics_tile_press(0);
+[if_button,icthalarins_tile_game:ics_2] ~ics_tile_press(1);
+[if_button,icthalarins_tile_game:ics_3] ~ics_tile_press(2);
+[if_button,icthalarins_tile_game:ics_4] ~ics_tile_press(3);
+[if_button,icthalarins_tile_game:ics_5] ~ics_tile_press(4);
+[if_button,icthalarins_tile_game:ics_6] ~ics_tile_press(5);
+[if_button,icthalarins_tile_game:ics_7] ~ics_tile_press(6);
+[if_button,icthalarins_tile_game:ics_8] ~ics_tile_press(7);
+[if_button,icthalarins_tile_game:ics_9] ~ics_tile_press(8);
+[if_button,icthalarins_tile_game:ics_10] ~ics_tile_press(9);
+[if_button,icthalarins_tile_game:ics_11] ~ics_tile_press(10);
+[if_button,icthalarins_tile_game:ics_12] ~ics_tile_press(11);
+[if_button,icthalarins_tile_game:ics_13] ~ics_tile_press(12);
+[if_button,icthalarins_tile_game:ics_14] ~ics_tile_press(13);
+[if_button,icthalarins_tile_game:ics_15] ~ics_tile_press(14);
+[if_button,icthalarins_tile_game:ics_16] ~ics_tile_press(15);
+[if_button,icthalarins_tile_game:ics_17] ~ics_tile_press(16);
+[if_button,icthalarins_tile_game:ics_18] ~ics_tile_press(17);
+[if_button,icthalarins_tile_game:ics_19] ~ics_tile_press(18);
+[if_button,icthalarins_tile_game:ics_20] ~ics_tile_press(19);
+[if_button,icthalarins_tile_game:ics_21] ~ics_tile_press(20);
+[if_button,icthalarins_tile_game:ics_22] ~ics_tile_press(21);
+[if_button,icthalarins_tile_game:ics_23] ~ics_tile_press(22);
+[if_button,icthalarins_tile_game:ics_24] ~ics_tile_press(23);
+[if_button,icthalarins_tile_game:ics_25] ~ics_tile_press(24);

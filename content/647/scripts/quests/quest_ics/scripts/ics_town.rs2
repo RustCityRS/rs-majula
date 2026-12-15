@@ -1,0 +1,250 @@
+// Dialogue: 2016 Wayback copy of the RuneScape Wiki's Icthlarin's Little Helper/Transcript.
+[opnpc1,high_priest_1986]
+if (%ics_little_var < ^ics_have_token) {
+    ~chatplayer("<p,neutral>Hello.");
+    ~chatnpc("<p,angry>I will have no dealings with those who plunder the houses of the dead. Get thee gone from my presence.");
+    return;
+}
+if (%ics_little_var = ^ics_have_token) {
+    @ics_hipriest_token;
+}
+if (%ics_little_var = ^ics_priest_told | %ics_little_var = ^ics_flashback2_done) {
+    ~chatnpc("<p,quiz>Have you managed to return the jar yet?");
+    ~chatplayer("<p,neutral>No, not yet.");
+    ~chatnpc("<p,confused>Can you please hurry up? The people are beginning to...erm...");
+    ~chatplayer("<p,quiz>What? Question your sanity?");
+    ~chatnpc("<p,confused>Um...well, no, just question my authority. Don't forget that to enter the pyramid, you need a cat.");
+    return;
+}
+if (%ics_little_var = ^ics_jar_returned) {
+    @ics_hipriest_jar;
+}
+if (%ics_little_var = ^ics_ceremony_prep) {
+    ~chatnpc("<p,quiz>Have you helped the embalmer and the carpenter to get all they need yet?");
+    ~chatplayer("<p,neutral>I have plenty of things to do yet.");
+    ~chatnpc("<p,sad>Do hurry up, I'm being driven demented with these infernal spots.");
+    return;
+}
+if (%ics_little_var >= ^ics_flashback3_done) {
+    @ics_hipriest_after;
+}
+
+[label,ics_hipriest_token]
+~chatplayer("<p,neutral>Hello.");
+~chatnpc("<p,angry>I will have no dealings with those who plunder the houses of the dead.");
+~chatplayer("<p,shock>Wait! The Sphinx told me that I should talk to you.");
+~chatnpc("<p,confused>The Sphinx? Is it possible? That contrary old cat has never done anything to help us. Prove it!");
+inv_del(inv, ics_little_sphinxstatue, 1);
+mes("You hand the statue to the high priest.");
+~chatnpc("<p,neutral>Hmmm. So, what do you want then.");
+~chatplayer("<p,neutral>Well, there's this jar that's come into my possession.");
+~chatnpc("<p,shock>What, a burial jar?");
+~chatplayer("<p,neutral>I guess so.");
+~chatnpc("<p,scared>Oh no! What am I going to do? What am I going to do? Umm, yes, I have it. Um...");
+~chatplayer("<p,quiz>What?");
+~chatnpc("<p,confused>Um What what?");
+~chatplayer("<p,confused>What is wrong with you?");
+~chatnpc("<p,sad>Sorry. I'm still well...you know?");
+~chatplayer("<p,angry>What? Come on, spit it out.");
+~chatnpc("<p,sad>You know...new.");
+~chatplayer("<p,quiz>What do you mean, 'new'?");
+~chatnpc("<p,sad>It's my first week on the job and already I've had an outbreak of plagues, half the population has fled the town and, to top it off, some adventurer has desecrated the tomb of the old high priest!");
+~chatplayer("<p,neutral>Yeah, that was probably me...");
+~chatnpc("<p,shock>You did?");
+~chatplayer("<p,quiz>Yes... Do you think I should return the jar, then?");
+~chatnpc("<p,confused>Um, yes. That would be a good idea...wouldn't it?");
+~chatplayer("<p,quiz>So, do you have any tips about the pyramid, seeing as it was probably your priests who built it?");
+~chatnpc("<p,confused>Well, um, you could try to avoid the traps?");
+~chatplayer("<p,bored>Any other useful advice to go with that?");
+~chatnpc("<p,happy>Oh yes, how could I forget! The key to getting into the pyramid is to have a cat.");
+~chatplayer("<p,quiz>Have a cat?");
+~chatnpc("<p,quiz>Didn't the Sphinx tell you that cats act as guardians against The Devourer?");
+~chatplayer("<p,neutral>She may have.");
+~chatnpc("<p,neutral>So, it stands to reason that only they should be able to open the pyramid door. Ask your cat to help when you intend to enter.");
+~chatplayer("<p,confused>Ummm...I see. 'Ask my cat', you said. Anyway, I had better return this jar.");
+%ics_little_var = ^ics_priest_told;
+
+[label,ics_hipriest_jar]
+~chatnpc("<p,quiz>Have you managed to return the jar yet?");
+~chatplayer("<p,neutral>Yes, but why are you still spotty and why have only some of the plagues lifted?");
+~chatnpc("<p,confused>Ummm, ah, well... um...");
+mes("The high priest flaps about in near complete panic.");
+~chatplayer("<p,angry>Look, pull yourself together. Are you the high priest or not?");
+~chatnpc("<p,neutral>I am.");
+~chatplayer("<p,angry>Do your people need you to lead them in this troubled time or not?");
+~chatnpc("<p,angry>By Icthlarin, they do and I will lead them.");
+~chatplayer("<p,quiz>So then why haven't the plagues completely left?");
+~chatnpc("<p,neutral>Because all the ceremonies haven't been completed yet and Klenter, the old high priest, grows weary of the mortal realm.");
+~chatplayer("<p,quiz>What ceremonies? Why didn't you mention this before?");
+~chatnpc("<p,confused>Umm, I guess I forgot.");
+~chatplayer("<p,bored>You forgot? No matter. What has to be done, then?");
+~chatnpc("<p,neutral>Actually, very little is left to be done. Most of the prayers have already been said but the embalmer still has a bit of work to do. I have my own preparations to make, but could you help out the town's carpenter and embalmer?");
+~chatplayer("<p,happy>Sure, no problem.");
+~chatnpc("<p,happy>Thank you, <displayname>. You'll be handsomely rewarded for your services to Icthlarin.");
+~chatplayer("<p,quiz>Okay, so what exactly do you want me to do, then?");
+~chatnpc("<p,neutral>I need you to tell the carpenter to create a new holy symbol for the ceremony. Also, you should talk to the embalmer. I know that he's been having problems getting supplies into the town with the quarantine.");
+%ics_little_var = ^ics_ceremony_prep;
+
+[label,ics_hipriest_after]
+if (%ics_little_var = ^ics_back_in_chamber) {
+    ~chatplayer("<p,neutral>Hello.");
+    ~chatnpc("<p,happy>Ah, there you are, <displayname>. I've been waiting for you. I must thank you again; your victory over The Devourer's beast was magnificent. It's only a pity that we haven't won an outright victory over her. Well, I'll just have to get used to these spots and the sour milk the cows are producing, not to mention those darned frogs outside.");
+    ~chatplayer("<p,happy>I'm sure the frog problem could be solved easily enough. A few cats could go a long way in reducing their numbers.");
+    ~chatnpc("<p,happy>You're right, of course. Anyway, where did I put that trinket I promised you? Ah, yes, I have it here. I'm sure you'll get a huge amount of enjoyment out of it.");
+    queue(ics_quest_complete, 0, 0);
+    return;
+}
+if (%ics_little_var = ^ics_priest_dead) {
+    ~chatnpc("<p,happy>Thank you so much, adventurer. We have defeated The Devourer; the plagues should abate now.");
+    ~chatplayer("<p,quiz>Then why are you still covered in spots?");
+    ~chatnpc("<p,confused>What? So I am. Somehow, I don't think this is over. The Devourer will not concede defeat so easily, after all.");
+    ~chatplayer("<p,quiz>So what happened? I returned the jars and we performed the final ceremony... Why will Klenter's spirit not rest now?");
+    ~chatnpc("<p,neutral>The only explanation I can think of is that some other adventurer has repeated your mistakes and stolen a burial jar whilst we were here.");
+    ~chatplayer("<p,quiz>So what do I have to do now?");
+    ~chatnpc("<p,neutral>Nothing, nothing. You've done all you can.");
+    ~chatplayer("<p,angry>What? I can sort this; come on, tell me what to do and I'll sort it.");
+    ~chatnpc("<p,neutral>We must find the adventurer who has carried out the this theft and get him to return the jar. Then, we will have to perform the ceremony again.");
+    ~chatplayer("<p,quiz>So this cycle could repeat itself endlessly?");
+    ~chatnpc("<p,neutral>Well, until one of the sides gives up, that is. Anyway, I have a gift for you back in town. But first, I have a few things to sort out here.");
+    ~chatplayer("<p,sad>You'd better keep this holy symbol, not that it did much good.");
+    ~chatnpc("<p,neutral>You might be surprised to know that we wouldn't have been able to complete the ceremony without that in our presence, nor would you have been able to defeat The Wanderer's minion so easily.");
+    ~chatplayer("<p,sad>I'll hold onto my doubts. Anyway, you should take this.");
+    inv_del(inv, ics_little_holy_symbol, 1);
+    mes("You hand the high priest the holy symbol.");
+    ~chatplayer("<p,sad>I still don't feel right, though, about this whole thing. There are still so many loose ends untied.");
+    ~chatnpc("<p,quiz>What do you mean?");
+    ~chatplayer("<p,neutral>Well, for one, I still don't know why I didn't complete my task for The Devourer. I have a feeling that I'll get my answers soon enough.");
+    mes("The now-familiar feeling of memories shooting to the surface of your thoughts overcomes you.");
+    @ics_flashback4;
+}
+~chatnpc("<p,neutral>Adventurer, protect us so we may finish the ceremony.");
+
+// Priests and Jex (npc names: Jex, Priest)
+[proc,ics_priest_talk]
+~chatplayer("<p,neutral>Hello.");
+if (%ics_little_var = ^ics_complete) {
+    ~chatnpc("<p,neutral>Greetings, non-believer. May the blessings of Icthlarin rest on your tired shoulders and may they set you at ease during interesting times.");
+} else if (%ics_little_var >= ^ics_ceremony_prep) {
+    ~chatnpc("<p,angry>Bother me not, I am in preparation for the burial ceremony. I'm sure even you can curb your trivial demands until after that.");
+} else if (%ics_little_var >= ^ics_priest_told) {
+    ~chatnpc("<p,angry>Cursed one, why have you not yet returned the burial jar of our old leader?");
+    ~chatplayer("<p,neutral>I'm working on that still.");
+    ~chatnpc("<p,angry>I wonder how someone as insignificant as you even managed to get inside the pyramid, never mind reach its heart.");
+} else {
+    ~chatnpc("<p,angry>What business does the cursed one have with a servant of Icthlarin?");
+    ~chatplayer("<p,sad>I need some help getting rid of this jar.");
+    ~chatnpc("<p,angry>I will not aid a defiler of the dead. Get ye gone; your presence is soiling my austere aura.");
+}
+
+[opnpc1,jex]
+~ics_priest_talk;
+
+// priest_1989 stands at the gates (n51_44, local 30,4 and 36,4)
+[opnpc1,priest_1989]
+~chatplayer("<p,quiz>Can I pass through this gate?");
+if (%ics_little_var >= ^ics_ceremony_prep) {
+    ~chatnpc("<p,neutral>You're the adventurer who's helping the High Priest, aren't you? You can pass through the gate if you wish.");
+    ~chatplayer("<p,happy>Thank you.");
+    return;
+}
+~chatnpc("<p,angry>I cannot permit you to leave. The city is under quarantine due to the outbreak of plagues.");
+~chatplayer("<p,angry>I am not afflicted by any plagues, so let me pass.");
+~chatnpc("<p,angry>No!");
+
+[opnpc1,priest_1988]
+~ics_priest_talk;
+
+[opnpc1,ics_little_temple_priest]
+~ics_priest_talk;
+
+// Slave: two options of the transcript.
+[opnpc1,slave_1978]
+@ics_slave;
+
+[opnpc1,slave_1979]
+@ics_slave;
+
+[label,ics_slave]
+~chatplayer("<p,neutral>Hello.");
+~chatnpc("<p,happy>Hey there!");
+~chatplayer("<p,quiz>You seem rather happy for an enslaved labourer with a bad case of spots.");
+~chatnpc("<p,happy>These spots are the best thing since log rollers!");
+~chatplayer("<p,confused>I really don't follow.");
+~chatnpc("<p,neutral>Well you see, since the outbreak of the plagues, the city has been under quarantine and has been unable to import anything.");
+~chatplayer("<p,quiz>So...");
+~chatnpc("<p,happy>So, no quarried rock has been able to get in. So, we have had no work to do. I hope the plague lasts forever.");
+~chatplayer("<p,quiz>But aren't the spots intolerable?");
+~chatnpc("<p,neutral>I would take a dermatological imitation over back-breaking, mind-numbing labour any day. Although, there are other downsides.");
+~chatplayer("<p,confused>Dermi wha?");
+~chatnpc("<p,quiz>You know – when your epidermis...");
+~chatplayer("<p,quiz>...?");
+~chatnpc("<p,neutral>Your hide? Your skin? Your bark?");
+~chatplayer("<p,happy>I get ya. Now what were we talking about again? Oh, yes. Tell me about these downsides, then.");
+~chatnpc("<p,neutral>Well, the cows have the plague too, so all they produce is sour milk... and plagued beef has me considering the unthinkable.");
+~chatplayer("<p,quiz>What, starvation?");
+~chatnpc("<p,scared>No, something far worse!");
+~chatplayer("<p,quiz>What?");
+~chatnpc("<p,scared>Vegetarianism!");
+mes("A visible shiver runs down the back of the slave.");
+
+// Tarik
+[opnpc1,tarik_4478]
+~chatnpc("<p,sad>Ouch!");
+~chatplayer("<p,quiz>Are you alright?");
+~chatnpc("<p,neutral>I'm fine, I'm fine. Just a scratch.");
+@ics_tarik_menu;
+
+[label,ics_tarik_menu]
+def_int $o = ~p_choice4("Who are you then?", 1, "How did you injure yourself?", 2, "Do you know anything about this pyramid?", 3, "Goodbye.", 4);
+switch_int ($o) {
+    case 1 :
+        ~chatplayer("<p,quiz>Who are you then?");
+        ~chatnpc("<p,neutral>Me? I'm Tarik.");
+        ~chatplayer("<p,quiz>That hat you're wearing doesn't look like it comes from around here?");
+        ~chatnpc("<p,neutral>It was a present, my employer thought it would suit me. I'm not sure it does, though it does keep the sun off very well.");
+        ~chatplayer("<p,quiz>Who is your employer then?");
+        ~chatnpc("<p,neutral>Simon Templeton, though I haven't seen him since the town gates were closed off.");
+        ~chatplayer("<p,quiz>Simon Templeton... that name seems familiar?");
+        ~chatnpc("<p,neutral>He's an archaeologist, I worked as an assistant for him. Though I work for myself now.");
+        @ics_tarik_menu;
+    case 2 :
+        ~chatplayer("<p,quiz>How did you injure yourself?");
+        ~chatnpc("<p,neutral>Simon suggested that there might be riches to be found in that pyramid over there.");
+        @ics_tarik_pyramid;
+    case 3 : @ics_tarik_pyramid;
+}
+
+[label,ics_tarik_pyramid]
+~chatplayer("<p,quiz>So what's in the pyramid?");
+~chatnpc("<p,neutral>Well, I'm not sure. First of all there's something odd about the doors on the place. There's four of them - but three of them lead to an empty tomb. The other one is guarded by something - I keep getting knocked out. If I make it through the door there's a Mummy waiting. But which door the right one is seems to change.");
+~chatplayer("<p,quiz>What about this Mummy?");
+~chatnpc("<p,neutral>I don't think he likes people. However he does allow you to enter some of the rooms in the tomb. They are dangerous though.");
+~chatplayer("<p,happy>Bah, I laugh in the face of danger!");
+~chatnpc("<p,neutral>Well, if you go into that pyramid then you'll be laughing a lot then. It's full of poisonous snakes and scarabs, and rather nasty Mummies as well. You could die in there. I managed to get into one room, but the next room was harder. My lockpicking skills weren't good enough, maybe I should have brought a lockpick.");
+mes("The first room in the pyramid requires a thieving level of 21. Each subsequent room requires an extra 10 levels of thieving skill to enter.");
+~chatnpc("<p,neutral>There are also lots of poisonous snakes in the urns. They'll bite you if they can. You might be able to charm them if you know how. I'd bring some antipoison anyway if I were you.");
+~chatplayer("<p,happy>It all sounds like fun to me. So is there anything valuable in there?");
+~chatnpc("<p,neutral>There are lots of artefacts, you should be able to sell them on the black market. I mean, to a legitimate trader, for some money.");
+~chatplayer("<p,quiz>You mean Simon Templeton?");
+~chatnpc("<p,neutral>Well, he's as 'legitimate' as you can get, if you can get out of this city and get to him.");
+~chatplayer("<p,neutral>I'll find a way. Is there anything else of value in there?");
+~chatnpc("<p,neutral>I have heard a rumour that there is a valuable magic sceptre in there as well.");
+~chatplayer("<p,quiz>Ah, now you have piqued my interest. What do you know about this sceptre?");
+~chatnpc("<p,neutral>Not a lot. It is apparently made of gold and covered in jewels, and used to be owned by one of Tumeken's sons.");
+~chatplayer("<p,quiz>Tumeken?");
+~chatnpc("<p,neutral>Tumeken, the sun god and head of the gods. His sons were the rulers, chosen by him to rule in his name.");
+~chatplayer("<p,quiz>So these sons were rich and powerful then? This sceptre should be pretty good then.");
+~chatnpc("<p,confused>Hmmm. Well it is supposed to have some magical powers.");
+~chatplayer("<p,quiz>Magical powers? This sounds good. What are they?");
+~chatnpc("<p,happy>I'll let you know when I find it!");
+~chatplayer("<p,happy>Not if I find it first!");
+~chatnpc("<p,angry>Hey! If you find it I deserve a share of the profits! You wouldn't have known it existed without my help.");
+~chatplayer("<p,neutral>I'll think about it... Right, I think I'd better investigate this place.");
+
+// Gate priest and doorman
+[opnpc1,doorman]
+~chatnpc("<p,neutral>Nobody may enter of leave Sophanem for any reason, so says the new High Priest of Icthlarin.");
+
+// The transcript has Siamun's refusal only, "Raetul/Siamun: Clear off you despicable vagabond."
+[opnpc1,siamun]
+~chatnpc("<p,angry>Clear off you despicable vagabond.");

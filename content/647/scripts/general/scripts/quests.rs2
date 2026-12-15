@@ -135,6 +135,9 @@ if (%sheep = ^sheep_complete) {
 if (%fluffs = ^fluffs_complete) {
     $questpoints = add($questpoints, ^fluffs_questpoints); 
 }
+if (%twocats_quest = ^twocats_complete) {
+    $questpoints = add($questpoints, ^twocats_questpoints);
+}
 if (%demonslayer_main = ^demon_complete) {
     $questpoints = add($questpoints, ^demon_questpoints); 
 }
@@ -293,6 +296,9 @@ if (%mm_main >= ^mm_complete) {
 }
 if (%wolf_quest = ^wolf_complete) {
     $questpoints = add($questpoints, ^wolf_questpoints);
+}
+if (%ics_little_var = ^ics_complete) {
+    $questpoints = add($questpoints, ^ics_questpoints);
 }
 return ($questpoints);
 

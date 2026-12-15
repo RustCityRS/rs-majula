@@ -1,0 +1,156 @@
+// Dialogue: the 2016 Wayback copy of the RuneScape Wiki's Icthlarin's Little Helper/Transcript (the
+// wiki's revision was written 2011; the 2015 guardian buffs are not applied here).
+// Cat checks follow pet.rs2: a carried cat is any of the kitten/cat/overgrown categories, a following
+// cat is %follower_uid.
+[proc,ics_has_carried_cat]()(boolean)
+return(inv_totalcat(inv, kitten) + inv_totalcat(inv, cat) + inv_totalcat(inv, overgrown) > 0);
+
+[proc,ics_has_following_cat]()(boolean)
+if (%follower_uid = null) {
+    return(false);
+}
+return(npc_finduid(%follower_uid));
+
+[proc,ics_has_any_cat]()(boolean)
+if (~ics_has_carried_cat = true) {
+    return(true);
+}
+return(~ics_has_following_cat);
+
+// Picks the following cat back up, as [opnpc1,_petcat] does.
+[proc,ics_pickup_following_cat]
+if (~ics_has_following_cat = true) {
+    inv_add(inv, npc_param(pet_item_id), 1);
+    %follower_obj = null;
+    %follower_uid = null;
+    npc_del;
+}
+
+[opnpc1,ics_little_multi_wanderer]
+if (%ics_little_var = ^ics_complete) {
+    ~chatplayer("<p,neutral>Good day, wanderer.");
+    ~chatnpc("<p,neutral>Hello to you too adventurer.");
+    return;
+}
+if (%ics_little_var > ^ics_started) {
+    ~chatplayer("<p,neutral>Good day, wanderer.");
+    ~chatnpc("<p,neutral>Hello to you too adventurer.");
+    return;
+}
+~chatplayer("<p,neutral>Good day, wanderer.");
+if (%ics_little_var = ^ics_not_started) {
+    ~chatnpc("<p,neutral>Hello to you too adventurer.");
+    if (~ics_has_any_cat = true) {
+        ~chatnpc_specific("Cat", ics_little_cat, "<p,angry>Hss!");
+        ~chatnpc("<p,scared>Aghhh get that cat away from me. Quickly please.");
+        ~chatplayer("<p,sad>I'm terribly sorry, come here kitty.");
+        ~chatplayer("<p,quiz>Why? What's your problem with it?");
+        ~chatnpc("<p,scared>Just take it away please. Take it away. If you do I'll tell you of the secret passageway.");
+        ~chatplayer("<p,quiz>What secret passage?");
+        ~chatnpc("<p,neutral>Get the cat away from me first and then I'll tell you.");
+        ~ics_pickup_following_cat;
+        mes("You pick up your cat.");
+    }
+    ~chatplayer("<p,neutral>Ok now where is it?");
+    ~chatnpc("<p,neutral>It's over yonder by the group of rocks to the east. But you won't be able to enter, well not just yet anyway.");
+    ~chatplayer("<p,quiz>Where does it lead to?");
+    ~chatnpc("<p,neutral>To Sophanem, the city of the dead.");
+    ~chatplayer("<p,quiz>Tell me how I may enter?");
+    ~chatnpc("<p,neutral>First bring me some supplies and then I'll tell you. I'm running low and am about to embark on a long journey.");
+    ~chatplayer("<p,quiz>What do you want then?");
+    ~chatnpc("<p,neutral>Give me a full water skin and a tinderbox. I seem to have lost my own and these desert nights are cold.");
+    def_int $o = ~p_choice3("Ok I'll get your supplies.", 1, "I don't believe such an entrance exists.", 2, "I have no time for this madness, goodbye.", 3);
+    if ($o = 1) {
+        ~chatplayer("<p,neutral>Ok I'll get your supplies.");
+        %ics_little_var = ^ics_started;
+    } else if ($o = 2) {
+        ~chatplayer("<p,neutral>I don't believe such an entrance exists.");
+    } else {
+        ~chatplayer("<p,bored>I have no time for this madness, goodbye.");
+    }
+    return;
+}
+// started
+~chatnpc("<p,neutral>Hello to you too adventurer. Have you gotten my supplies?");
+@ics_wanderer_menu;
+
+[label,ics_wanderer_menu]
+def_int $o = ~p_choice5("What did you need again?", 1, "I'd like to ask you about something else.", 2, "I've gotten most of the things you wanted.", 3, "Yes I have them here.", 4, "No I haven't really bothered getting anything yet.", 5);
+switch_int ($o) {
+    case 1 :
+        ~chatplayer("<p,quiz>What did you need again?");
+        ~chatnpc("<p,neutral>Bring me a full waterskin and a tinderbox.");
+        @ics_wanderer_menu;
+    case 2 :
+        ~chatplayer("<p,neutral>I'd like to ask you about something else.");
+        @ics_wanderer_chat;
+    case 3 :
+        ~chatplayer("<p,neutral>I've gotten most of the things you wanted.");
+        ~chatnpc("<p,neutral>I need both of them now. Hurry back when you have them.");
+    case 4 :
+        ~chatplayer("<p,happy>Yes I have them here.");
+        if (inv_total(inv, water_skin4) < 1 | inv_total(inv, tinderbox) < 1) {
+            ~chatnpc("<p,neutral>I need both of them now. Hurry back when you have them.");
+            return;
+        }
+        @ics_wanderer_hypnotise;
+    case 5 :
+        ~chatplayer("<p,neutral>No I haven't really bothered getting anything yet.");
+}
+
+[label,ics_wanderer_chat]
+def_int $o = ~p_choice5("Tell me about Sophanem, this city of the dead.", 1, "What are you doing in the desert?", 2, "Who are you?", 3, "How do you survive out here in the desert?", 4, "I'm busy. I must be going now.", 5);
+switch_int ($o) {
+    case 1 :
+        ~chatplayer("<p,quiz>Tell me about Sophanem, this city of the dead.");
+        ~chatnpc("<p,neutral>It's the second city of the Menaphites, full of giant monuments to their dead.");
+        ~chatplayer("<p,quiz>So it's not full of evil undead hordes then?");
+        ~chatnpc("<p,neutral>No but there is still plenty of adventure and gold to be had, plundering the graves of the rich and powerful.");
+        ~chatplayer("<p,quiz>So who's in charge then?");
+        ~chatnpc("<p,angry>The pathetic new high priest of Icthlarin.");
+        mes("The wanderer spits the last name out as if it were a curse.");
+        ~chatplayer("<p,quiz>Tell me about this Icthlarin god.");
+        ~chatnpc("<p,angry>No!");
+        ~chatplayer("<p,confused>I sense some hostility here.");
+    case 2 :
+        ~chatplayer("<p,quiz>What are you doing in the desert?");
+        ~chatnpc("<p,neutral>Wandering, drifting and just surviving. What about you?");
+        ~chatplayer("<p,happy>The usual, you know, seeking fame, fortune and adventure.");
+    case 3 :
+        ~chatplayer("<p,quiz>Who are you?");
+        ~chatnpc("<p,neutral>Just a nameless one. I had a name once, but it's been long forgotten.");
+        ~chatplayer("<p,sad>How sad, I hope no one will ever forget mine. The bards of RuneScape will learn of my epic adventures and write songs to recount my great deeds.");
+        ~chatnpc("<p,neutral>I don't doubt that.");
+    case 4 :
+        ~chatplayer("<p,quiz>How do you survive out here in the desert?");
+        ~chatnpc("<p,neutral>I survive off what little the land provides and the generosity of strangers and fellow travellers.");
+    case 5 :
+        ~chatplayer("<p,neutral>I'm busy. I must be going now.");
+}
+
+// Hypnosis: wiki transcript lines; the wake tile is not sourced (For Tyler).
+[label,ics_wanderer_hypnotise]
+~chatnpc("<p,neutral>Look into my eyes. Look deeply into them. Don't blink.");
+mes("You feel yourself moving towards the group of rocks, where the secret entrance to Sophanem lies.");
+p_delay(1);
+// the quest takes the supplies it asked for and gives the jar
+inv_del(inv, water_skin4, 1);
+inv_del(inv, tinderbox, 1);
+inv_add(inv, ics_little_canopic_jar_liver, 1);
+%ics_little_var = ^ics_sophanem;
+%ics_specvis = 1;
+p_telejump(0_51_43_30_24);
+mes("You slowly pull yourself off the ground. Your head pounds and an irrational sense of guilt nags you.");
+~chatplayer("<p,sad>Ah, my poor head. What's going on? How did I get here? That woman, that wanderer, this is her doing.");
+mes("You notice a ghostly figure making gestures in your direction.");
+~chatnpc_specific("Klenter", ics_little_spectre_vis, "<p,angry>You foul thief, return what is mine.");
+~chatplayer("<p,shock>What?");
+~chatnpc_specific("Klenter", ics_little_spectre_vis, "<p,angry>You heard me, restore what you have stolen from my tomb!");
+~chatplayer("<p,confused>But...");
+
+[opnpc1,ics_little_spectre]
+if (%ics_little_var >= ^ics_jar_returned) {
+    mes("The ghostly figure does not seem to notice you.");
+    return;
+}
+~chatnpc("<p,angry>Thief.");

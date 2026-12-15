@@ -11,6 +11,9 @@ settimer(stat_boost_restore, 100);
 // +1 life point per 10 ticks (~6s) = 10 LP/min base recovery (wiki
 // Constitution, 2011-05-12: "one life point about every six seconds").
 settimer(health_regen, 10);
+if (%twocats_quest >= ^twocats_started & %twocats_quest < ^twocats_complete) {
+    settimer(twocats_tick, 10);
+}
 // Bonus-XP elapsed clock: re-arm the per-minute timer each login (timers aren't
 // saved). The elapsed total itself PERSISTS across logout (varplayer_1644 = scope=perm),
 // so the multiplier keeps decaying with cumulative game-time during the event —

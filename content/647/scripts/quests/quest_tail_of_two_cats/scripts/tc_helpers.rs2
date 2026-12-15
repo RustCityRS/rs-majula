@@ -1,0 +1,121 @@
+// The cat speaks through the follower's npc head. Nothing is shown when no cat is out.
+[proc,tc_cat](string $text)
+if (%follower_obj = null) {
+    return;
+}
+~chatnpc_specific("Cat", oc_param(%follower_obj, follower_id), $text);
+
+[proc,tc_bob](string $text)
+~chatnpc_specific("Bob", death_growncat_black, $text);
+
+[proc,tc_amulet_worn]()(boolean)
+def_obj $worn = inv_getobj(worn, ^wearpos_front);
+if ($worn = ics_little_amulet_of_catspeak | $worn = twocats_amuletofcatspeak) {
+    return(true);
+}
+return(false);
+
+[proc,tc_cat_out]()(boolean)
+if (%follower_obj = null) {
+    return(false);
+}
+return(true);
+
+// Octant (0 north, 1 north east ... 7 north west) of a offset.
+[proc,tc_octant](int $dx, int $dz)(int)
+def_int $ax = $dx;
+if ($dx < 0) {
+    $ax = calc(0 - $dx);
+}
+def_int $az = $dz;
+if ($dz < 0) {
+    $az = calc(0 - $dz);
+}
+def_int $ax2 = calc($ax * 2);
+def_int $az2 = calc($az * 2);
+def_int $ax5 = calc($ax * 5);
+def_int $az5 = calc($az * 5);
+if ($az5 <= $ax2) {
+    if ($dx > 0) {
+        return(2);
+    }
+    return(6);
+}
+if ($ax5 <= $az2) {
+    if ($dz > 0) {
+        return(0);
+    }
+    return(4);
+}
+if ($dx > 0) {
+    if ($dz > 0) {
+        return(1);
+    }
+    return(3);
+}
+if ($dz < 0) {
+    return(5);
+}
+return(7);
+
+// Bob moves to another place about every 30 minutes (map_clock ticks). The places are drawn from the wiki's "known locations" list; the exact tiles are unsourced.
+[proc,tc_bob_coord]()(coord)
+switch_int (modulo(divide(map_clock, 3000), 8)) {
+    case 0 : return(movecoord(0_0_0_0_0, 2894, 0, 3534));
+    case 1 : return(movecoord(0_0_0_0_0, 3410, 0, 3490));
+    case 2 : return(movecoord(0_0_0_0_0, 3105, 0, 3380));
+    case 3 : return(movecoord(0_0_0_0_0, 3088, 0, 3254));
+    case 4 : return(movecoord(0_0_0_0_0, 3020, 0, 3335));
+    case 5 : return(movecoord(0_0_0_0_0, 2713, 0, 3495));
+    case 6 : return(movecoord(0_0_0_0_0, 3052, 0, 3475));
+    case default : return(movecoord(0_0_0_0_0, 3188, 0, 3425));
+}
+
+// Bob and, once the quest has reached stage 60, Neite stand at the current place while a player is near.
+[proc,tc_bob_place]
+def_coord $bob = ~tc_bob_coord;
+if (distance(coord, $bob) > 24) {
+    return;
+}
+if (npc_find($bob, death_growncat_black, 24, 0) = false) {
+    npc_add($bob, death_growncat_black, 200);
+}
+if (%twocats_quest >= ^twocats_cured) {
+    if (npc_find($bob, twocats_niete_, 24, 0) = false) {
+        npc_add(movecoord($bob, 1, 0, 0), twocats_niete_, 200);
+    }
+}
+
+// Once per ten ticks while the quest is open: Bob's place, and the potato patch growing.
+// Four growth steps, each ending with a one in sixty chance per tick, average the wiki's "about 24 - 34 minutes" (single source) at about 24; the spread is ours.
+[timer,twocats_tick]
+if (%twocats_quest = ^twocats_not_started | %twocats_quest >= ^twocats_complete) {
+    return;
+}
+if (%twocats_quest = ^twocats_enchanted | %twocats_quest = ^twocats_found_bob | %twocats_quest = ^twocats_cured) {
+    ~tc_bob_place;
+}
+if (%twocats_chores_tidygarden >= 4 & %twocats_chores_tidygarden < ^twocats_garden_done) {
+    if (random(60) = 0) {
+        %twocats_chores_tidygarden = calc(%twocats_chores_tidygarden + 1);
+        if (%twocats_chores_tidygarden = ^twocats_garden_done) {
+            ~tc_chores_check;
+        }
+    }
+}
+settimer(twocats_tick, 10);
+
+// All five chores done: the cat says so, and Unferth falls ill (stage 40).
+[proc,tc_chores_check]
+if (%twocats_quest ! ^twocats_chores) {
+    return;
+}
+if (%twocats_chores_tidyhouse = ^twocats_bed_made & %twocats_chores_warmhuman = ^twocats_fire_lit & %twocats_chores_feedhuman = ^twocats_table_fed & %twocats_chores_tidyhuman = ^twocats_hair_bald & %twocats_chores_tidygarden = ^twocats_garden_done) {
+    %twocats_quest = ^twocats_ill;
+    ~send_quest_progress(^questlist_twocats, %twocats_quest, ^twocats_complete);
+    queue(twocats_chores_done, 0, 0);
+}
+
+[queue,twocats_chores_done]
+~tc_cat("<p,happy>Well done, that's all the chores finished!");
+~tc_cat("<p,neutral>Let's talk to Unferth to see if there's anything else we can do.");

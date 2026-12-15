@@ -1,0 +1,192 @@
+// https://web.archive.org/ 2016 copy of the RuneScape Wiki "Icthlarin's Little Helper/Transcript"
+[opnpc1,sphinx]
+// Tail of Two Cats: the Sphinx's help with Bob.
+if (%twocats_quest = ^twocats_told_bob) {
+    @twocats_sphinx;
+}
+if (%ics_little_var = ^ics_not_started | %ics_little_var = ^ics_started) {
+    mes("The Sphinx ignores you.");
+    return;
+}
+if (%ics_little_var >= ^ics_have_token) {
+    @ics_sphinx_after;
+}
+~chatplayer("<p,neutral>Good day.");
+if (~ics_has_any_cat = false) {
+    mes("The Sphinx ignores you.");
+    return;
+}
+~chatnpc("<p,happy>Ah, how interesting...a cat. Come here to me, kitty.");
+~chatnpc_specific("Cat", ics_little_cat, "<p,happy>Meow.");
+mes("Your cat and the Sphinx converse in a yeowling language for a short time.");
+if (%ics_little_var = ^ics_sophanem) {
+    @ics_sphinx_first;
+}
+@ics_sphinx_riddle;
+
+[label,ics_sphinx_first]
+~chatplayer("<p,sad>I need help.");
+~chatnpc("<p,neutral>Your companion tells me that you are in a spot of bother.");
+~chatplayer("<p,confused>What companion? Oh, you mean my pet cat? Well, I'm a little bit confused about 'goings on'.");
+~chatnpc("<p,quiz>What do you mean by goings on?");
+~chatplayer("<p,confused>Well, one second I'm here, and the next things go all black, and then I'm somewhere else. I have a cracking headache and some strange object in my bag which I can't throw away.");
+~chatnpc("<p,quiz>Have you taken a bang to the head recently?");
+~chatplayer("<p,neutral>None really of much note. Although, thinking about it, things started to go a bit weird once I started talking to a wanderer outside town. She had the strangest red eyes and hair.");
+~chatnpc("<p,neutral>Interesting, very interesting. I'd like to help but I'm not going to get involved. Well, not just yet, anyway.");
+~chatplayer("<p,neutral>Well, thanks. You've been a real help.");
+~chatnpc("<p,neutral>I will tell you one thing, though: some important objects and locations can trigger memories, no matter how repressed they are.");
+%ics_metsphinx = 1;
+@ics_sphinx_menu;
+
+[label,ics_sphinx_menu]
+def_int $o = ~p_choice3("Who are you?", 1, "What's going on in town?", 2, "I've got to get going.", 3);
+switch_int ($o) {
+    case 1 : @ics_sphinx_who;
+    case 2 :
+        ~chatplayer("<p,quiz>What's going on in town?");
+        ~chatnpc("<p,neutral>I thought that this would be pretty obvious.");
+        ~chatplayer("<p,neutral>Well, I could benefit from your point of view, you seem the independent type.");
+        ~chatnpc("<p,happy>Flattery, my adventurer, will get you everywhere. But to answer your question, Sophanem has been struck down with plagues.");
+        ~chatplayer("<p,shock>What? More than one?");
+        ~chatnpc("<p,neutral>Yes, there's a plague of frogs to the west of town and, in the east, you can find locusts. The livestock are diseased, the cows have only been producing sour milk since the outbreak and the remaining residents have been struck down by some rash of spots.");
+        ~chatplayer("<p,confused>The remaining residents? There are a lot of living people here for a city of the dead.");
+        ~chatnpc("<p,neutral>Sophanem is called the city of the dead because the dead are brought here. Death plays a rather large role in the beliefs of the people and, as a result, the business.");
+        ~chatplayer("<p,quiz>So how did they get out with all those guards at the gate?");
+        ~chatnpc("<p,neutral>When the plague first broke out, many of the resident tradespeople fled before the priests of Icthlarin decided to quarantine the city to prevent the plague being passed on to others living nearby.");
+        ~chatplayer("<p,quiz>So, what caused the plague to break out?");
+        ~chatnpc("<p,neutral>Some irritated god or other... or, perhaps, some peevish human, their grievances interest me little.");
+    case 3 : ~chatplayer("<p,neutral>This is all very interesting but I've got to get going.");
+}
+
+[label,ics_sphinx_who]
+~chatplayer("<p,quiz>Who are you?");
+~chatnpc("<p,neutral>I am an agent of neither good nor evil. I am concerned with the plight of mankind and their petty wars and beliefs.");
+~chatplayer("<p,angry>Well, now that you've told me what you're not, can you please tell me who or what you are?");
+~chatnpc("<p,neutral>I am the guardian of feline kind.");
+~chatplayer("<p,quiz>Why would they need a guardian?");
+~chatnpc("<p,neutral>Cats play a significant role in the religion of this area, particularly when it comes to guarding against the Devourer.");
+~chatplayer("<p,quiz>The Devourer?");
+~chatnpc("<p,neutral>She's the very incarnation of destruction.");
+~chatplayer("<p,confused>I don't understand.");
+~chatnpc("<p,quiz>What understanding do you have of the Menaphite gods?");
+~chatplayer("<p,neutral>Little to none.");
+~chatnpc("<p,neutral>The Menaphite pantheon is made up of four main deities.");
+~chatplayer("<p,confused>Hang on. Pantheon? Deities? What are you talking about?");
+~chatnpc("<p,neutral>Sorry. I'm getting a bit ahead of myself. A pantheon is the collective name for the gods or deities of a group of people.");
+~chatplayer("<p,happy>Ok, I think I'm getting the gang of all this god speak now.");
+~chatnpc("<p,neutral>The main god which the Menaphites worship is called Tumeken. His wife, Elidinis, is the goddess of fertility and growth.");
+~chatplayer("<p,quiz>Does she have anything to do with the river that runs through the area?");
+~chatnpc("<p,happy>That's very observant of you. The river Elid is named in her honour as it brings growth and life to the area during times of flood.");
+~chatplayer("<p,bored>That's great but could we get to the point here?");
+~chatnpc("<p,angry>Patience. You humans are so impatient; no wonder your life only spans a number of decades. Tumeken and Elidinis had two children: Icthlarin and The Devourer.");
+~chatplayer("<p,happy>With a name like The Devourer, it's no wonder the kid turned out to be messed up.");
+~chatnpc("<p,neutral>She was not always called such. She is thought of by her deeds, now, rather than her name.");
+~chatplayer("<p,quiz>So, then, we've got a simple case of good sibling fighting against bad sibling?");
+~chatnpc("<p,neutral>No, it's not really that simple. Neither are either good or bad. Icthlarin is the god of the dead and takes care of the passing of souls from one plane to another. Once long ago, he even was worshipped by the Mahjarrat but they have since turned away from him.");
+~chatnpc("<p,neutral>The Devourer is the goddess of destruction; she craves only to destroy things.");
+~chatplayer("<p,quiz>I thought someone said she wasn't evil?");
+~chatnpc("<p,quiz>Fire destroys, but is that evil?");
+~chatplayer("<p,confused>Um, no, but it also creates heat.");
+~chatnpc("<p,neutral>Okay, we could have an overlong theological debate now, but to get to my point, recently - well, in the last age or so - The Devourer has taken to destroying humans.");
+~chatplayer("<p,quiz>And...?");
+~chatnpc("<p,neutral>Not just killing them; totally destroying them, body and soul. This has brought her into conflict with Icthlarin.");
+~chatplayer("<p,happy>Ah hah, I see where this is going: the cats are used to protect the dead from The Devourer, like you said earlier. But who protects the cats?");
+~chatnpc("<p,happy>Well anticipated. The Devourer is terrified of cats for reasons I will not explain. Her followers - although few in number - are not. I ensure the survival of cats and, for this service, Icthlarin grants me eternal life.");
+~chatplayer("<p,quiz>So, then, you are a follower of Icthlarin?");
+~chatnpc("<p,angry>Nothing of the sort. As I've said before, I have no interest in humans. I look after my kind and, for that, Icthlarin looks after me.");
+@ics_sphinx_menu;
+
+// Riddle, "Burning Questions": answer 9 (husband and wife, six sons, each son has one sister).
+[label,ics_sphinx_riddle]
+~chatplayer("<p,sad>I need help.");
+~chatnpc("<p,neutral>Your cat tells me you're in a spot of bother; something to do with grave-robbing, tisk tisk. So unbecoming of a guardian of cats.");
+~chatplayer("<p,sad>Can you help me? Please?");
+~chatnpc("<p,happy>Well, I have to say I enjoy a laugh at someone's expense now and again...so let's have a bit of fun.");
+~chatplayer("<p,confused>I don't like the sound of this.");
+~chatnpc("<p,neutral>I'll help you if you can answer a simple puzzle of mine, but...");
+~chatplayer("<p,bored>There's always a 'but', isn't there?");
+~chatnpc("<p,neutral>...but if you answer incorrectly, I get to keep your cat.");
+~chatplayer("<p,neutral>Okay, that sounds fair.");
+~chatnpc("<p,neutral>A husband and wife have six sons and each son has one sister. How many people are in the family?");
+def_int $o = ~p_choice5("The answer's 7.", 1, "The answer's 9.", 2, "The answer's 12.", 3, "The answer's 14.", 4, "I don't know. I don't want to risk my cat.", 5);
+if ($o = 5) {
+    ~chatplayer("<p,sad>I don't know. I don't want to risk my cat.");
+    return;
+}
+switch_int ($o) {
+    case 1 : ~chatplayer("<p,neutral>The answer's 7.");
+    case 2 : ~chatplayer("<p,neutral>The answer's 9.");
+    case 3 : ~chatplayer("<p,neutral>The answer's 12.");
+    case 4 : ~chatplayer("<p,neutral>The answer's 14.");
+}
+if ($o = 2) {
+    ~chatnpc("<p,quiz>Are you sure?");
+    ~chatplayer("<p,happy>Totally positive.");
+    ~chatnpc("<p,happy>Well answered, human. I guess you get to keep your cat.");
+    @ics_sphinx_help;
+}
+// Wrong answer: the Sphinx keeps the cat.
+~chatnpc("<p,happy>Wrong! I get to keep your cat.");
+~ics_take_cat;
+%ics_sphinx_robbedcat = 1;
+mes("The Sphinx keeps your cat.");
+
+// A carried cat goes from the inventory, a following cat is removed from the world.
+[proc,ics_take_cat]
+if (~ics_has_following_cat = true) {
+    %follower_obj = null;
+    %follower_uid = null;
+    npc_del;
+    return;
+}
+def_int $slot = 0;
+while ($slot < inv_size(inv)) {
+    def_obj $o = inv_getobj(inv, $slot);
+    if ($o ! null) {
+        def_category $c = oc_category($o);
+        if ($c = kitten | $c = cat | $c = overgrown) {
+            inv_delslot(inv, $slot);
+            return;
+        }
+    }
+    $slot = calc($slot + 1);
+}
+
+[label,ics_sphinx_help]
+~chatplayer("<p,happy>Now will you help me?");
+~chatnpc("<p,quiz>Now what was it with which you needed help? Oh yes, I remember; your cat mentioned something about grave-robbing.");
+~chatplayer("<p,angry>I didn't rob anybody's grave!");
+~chatnpc("<p,neutral>Too true, you didn't rob just anybody's tomb, you robbed the grave of the late high priest of Icthlarin.");
+~chatplayer("<p,angry>I didn't. Anyway, there's no proof that I did.");
+~chatnpc("<p,quiz>Really? So explain why the shade of the high priest is ranting about you to the west of here...or how about explaining why you have a burial jar in your possession?");
+~chatplayer("<p,shock>How did you know about the burial jar?");
+~chatnpc("<p,happy>Simple. I can smell the rotting organs from here.");
+~chatplayer("<p,confused>Well, I don't know how it came into my possession. All I know is that one minute I'm entering a tunnel to get into the city and the next I wake up outside this pyramid with a cracking headache and a stinking burial jar in my bag.");
+~chatnpc("<p,quiz>Have you had any strange turns, flashbacks or out-of-body experiences recently?");
+~chatplayer("<p,neutral>Well, as a matter of fact, yes.");
+~chatnpc("<p,happy>Ah hah. It sounds like someone hypnotised you and forced you to carry out their bidding. I won't get any more involved with your petty human bickerings; I have my own kingdom to look after. However, I will give you one bit of advice: seek out the new high priest to the south-west of this town. He will help you.");
+~chatplayer("<p,quiz>Are you sure? Everyone else around here seems to be too upset with me to have a proper conversation.");
+~chatnpc("<p,neutral>Here, I have a token that he will know is from me. Take that to him and I'm sure he will talk to you.");
+inv_add(inv, ics_little_sphinxstatue, 1);
+%ics_little_var = ^ics_have_token;
+~objbox(ics_little_sphinxstatue, "The Sphinx gives you a token.", 250, 0, 0);
+~chatplayer("<p,sad>Well, thanks for your advice, although why did you have to drag me through all that?");
+~chatnpc("<p,neutral>The trials of humans concern me not, but I do make exceptions for guardians of my kind.");
+
+[label,ics_sphinx_after]
+~chatplayer("<p,neutral>I need help.");
+if (%ics_little_var = ^ics_complete) {
+    @ics_sphinx_post;
+}
+~chatnpc("<p,happy>How go things, great guardian of cats?");
+~chatplayer("<p,angry>I don't care for your mocking tone.");
+~chatnpc("<p,neutral>I have helped you enough, or at least as much as I'm willing to.");
+~chatplayer("<p,bored>Come on, cat; let's leave that nasty Sphinx alone.");
+
+[label,ics_sphinx_post]
+~chatnpc("<p,angry>Word has it that you very nearly spoiled our fun!");
+~chatplayer("<p,quiz>What, you're upset that I tried to put the high priest's soul to rest?");
+~chatnpc("<p,angry>So that we could get back to work again? What makes you believe that he even deserves such a burial?");
+~chatplayer("<p,quiz>Doesn't everyone?");
+~chatnpc("<p,angry>What, even those that gain though the blood, sweat, tears and misery of others?");
+~chatplayer("<p,sad>I was just trying to help and as it turns out, I've not achieved a whole lot.");
