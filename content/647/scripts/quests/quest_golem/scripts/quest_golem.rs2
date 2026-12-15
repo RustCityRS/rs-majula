@@ -181,7 +181,8 @@ if (last_useitem = papyrus) @golem_write_program;
 
 [opheldu,papyrus]
 if (last_useitem = golem_pen) @golem_write_program;
-~displaymessage(^dm_default);
+// Enlightened Journey (quest_zep.rs2): papyrus on ball of wool; falls to the default message otherwise.
+@zep_papyrus_use;
 
 [label,golem_write_program]
 inv_del(inv, papyrus, 1);

@@ -355,6 +355,12 @@ if (%hauntedmine = ^hauntedmine_complete) {
 if (%zep_quest = ^zep_complete) {
     $questpoints = add($questpoints, ^zep_questpoints);
 }
+if (%zep_quest = ^zep_complete) {
+    $questpoints = add($questpoints, ^zep_questpoints);
+}
+if (%golem_a = ^golem_complete) {
+    $questpoints = add($questpoints, ^golem_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
