@@ -14,7 +14,9 @@ use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
-use rs_test::names::BACKPACK;
+use rs_pack::types::NpcStat;
+use rs_test::life;
+use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_ver::TypeId;
@@ -498,5 +500,203 @@ fn olaf_delivery_fire_map() {
         says(&t, &["You'd best take better care of this one, or else!"]);
         assert_eq!(held(engine, &client, "olaf_treasuremap"), 1);
         no_script_errors(engine, "olaf_delivery_fire_map");
+    });
+}
+
+/// Run `ticks` cycles and return the game messages sent.
+fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
+    let mut out = Vec::new();
+    for _ in 0..ticks {
+        engine.cycle();
+        out.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+    }
+    out
+}
+
+fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.level(), c.z())
+}
+
+fn lever(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Vec<String> {
+    client.if_button(
+        1,
+        com(&format!("olaf2_skull_puzzle:{name}")),
+        0xFFFF,
+        TypeId::NULL,
+    );
+    run(engine, client, 2)
+}
+
+/// Dig into the cave, the skeleton's key, the skull puzzle and the boulder out.
+#[test]
+fn olaf_cave_puzzle() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "olaf_c");
+        set_varp(engine, &client, "olaf_var", 50);
+        give(engine, &client, 0, "spade", 1);
+        go(engine, &client, BESIDE_TREE);
+        settle(engine, &mut client, 2);
+
+        // Dig.
+        let spade = id(engine, "obj", "spade");
+        client.if_button(1, BACKPACK, 0, spade);
+        let said = run(engine, &mut client, 8);
+        assert!(said.iter().any(|m| m == "You dig a hole..."), "{said:?}");
+        assert!(
+            said.iter()
+                .any(|m| m == "...and fall into a dark and slimy pit!"),
+            "{said:?}"
+        );
+        let (x, _, z) = coord(engine, &client);
+        assert!(
+            (2688..=2751).contains(&x) && (10112..=10175).contains(&z),
+            "in the cave: {x},{z}"
+        );
+
+        // A lvl40 skeleton drops a key.
+        let want = [
+            "olaf2_undead_viking_lvl40",
+            "olaf2_undead_viking_lvl40_b",
+            "olaf2_undead_viking_lvl40_c",
+        ]
+        .map(|n| id(engine, "npc", n));
+        let (nid, nx, nz) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| want.contains(&n.npc.uid.id()))
+            .map(|n| {
+                (
+                    n.npc.uid.nid(),
+                    n.npc.pathing.coord.x(),
+                    n.npc.pathing.coord.z(),
+                )
+            })
+            .expect("a lvl40 skeleton fremennik is spawned");
+        go(engine, &client, (nx + 1, nz));
+        settle(engine, &mut client, 2);
+        let key = id(engine, "obj", "olaf2_gate_key_1");
+        let mut dropped = None;
+        for _ in 0..30 {
+            {
+                let player = engine.harness_player_mut(client.pid).unwrap();
+                for s in [0usize, 1, 2, 3, 4, 6] {
+                    player.stats.levels[s] = 99;
+                    player.stats.base_levels[s] = 99;
+                }
+                life::set(player, 99 * life::SCALE);
+            }
+            let stats = &mut engine.get_npc_mut(nid).unwrap().npc.stats.levels;
+            stats[NpcStat::Hitpoints as usize] = 1;
+            stats[NpcStat::Defence as usize] = 1;
+            client.op_npc(2, nid);
+            run(engine, &mut client, 12);
+            // The skeleton may have moved: look for the key around it.
+            'near: for dx in 0..=4u16 {
+                for dz in 0..=4u16 {
+                    let (kx, kz) = (nx + dx - 2, nz + dz - 2);
+                    if engine
+                        .zones
+                        .zone(kx, 0, kz)
+                        .is_some_and(|zn| zn.get_obj(kx, kz, key, None).is_some())
+                    {
+                        dropped = Some((kx, kz));
+                        break 'near;
+                    }
+                }
+            }
+            if dropped.is_some() {
+                break;
+            }
+        }
+        let (kx, kz) = dropped.expect("the skeleton drops a Fremennik key");
+        go(engine, &client, (kx, kz));
+        settle(engine, &mut client, 1);
+        client.op_obj(3, kx, kz, key);
+        run(engine, &mut client, 4);
+        assert_eq!(held(engine, &client, "olaf2_gate_key_1"), 1);
+        // Only one of the keys at a time.
+        engine.harness_add_obj(kx, 0, kz, key, 1);
+        client.op_obj(3, kx, kz, key);
+        let said = run(engine, &mut client, 4);
+        assert!(
+            said.iter()
+                .any(|m| m == "You already have one of those keys."),
+            "{said:?}"
+        );
+        assert_eq!(held(engine, &client, "olaf2_gate_key_1"), 1);
+
+        // The skull wall and its levers.
+        go(engine, &client, (2707, 10146));
+        settle(engine, &mut client, 2);
+        let wall = id(engine, "loc", "olaf2_skull_puzzle_wall");
+        client.op_loc(1, 2707, 10147, wall);
+        run(engine, &mut client, 4);
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(253),
+            "the skull puzzle opens"
+        );
+        // Wrong: confirm with the disks as they stand.
+        {
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            life::set(player, 99 * life::SCALE);
+        }
+        let before = life::get(engine, client.pid);
+        let said = lever(engine, &mut client, "olaf2_lever_confirm");
+        assert!(
+            said.iter().any(|m| {
+                m == "A rock on a stick swings out of the wall and strikes you in the head."
+            }),
+            "{said:?}"
+        );
+        assert_eq!(before - life::get(engine, client.pid), 30);
+        assert_eq!(extra_bits(engine, &client, 17, 28), 0);
+        assert_eq!((varp(engine, &client, "olaf2_extra_var") >> 1) & 1, 0);
+
+        // Right: each lever twice, the disks all reach 2.
+        for name in [
+            "olaf2_lever_right",
+            "olaf2_lever_top",
+            "olaf2_lever_left",
+            "olaf2_lever_bottom",
+        ] {
+            lever(engine, &mut client, name);
+            lever(engine, &mut client, name);
+        }
+        let said = lever(engine, &mut client, "olaf2_lever_confirm");
+        assert!(
+            said.iter()
+                .any(|m| m == "Something in the wall goes 'clunk'."),
+            "{said:?}"
+        );
+        assert_eq!((varp(engine, &client, "olaf2_extra_var") >> 1) & 1, 1);
+
+        // The boulder out.
+        go(engine, &client, (2693, 10124));
+        settle(engine, &mut client, 2);
+        let bnid = npc_nid(engine, "olaf2_cave_boulder");
+        client.op_npc(1, bnid);
+        let said = run(engine, &mut client, 10);
+        for line in [
+            "You push the boulder.",
+            "You squeeze through the narrow crack in the cliff face.",
+            "You exit the cave. From this side you can't even make out how to get into the cave!",
+            "You'll likely need to dig to get back inside.",
+        ] {
+            assert!(said.iter().any(|m| m == line), "{line}: {said:?}");
+        }
+        let (x, _, z) = coord(engine, &client);
+        assert!(x.abs_diff(TREE.0) < 6 && z.abs_diff(TREE.1) < 6, "{x},{z}");
+        no_script_errors(engine, "cave puzzle");
     });
 }
