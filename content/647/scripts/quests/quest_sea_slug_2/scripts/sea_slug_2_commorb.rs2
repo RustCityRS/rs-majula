@@ -18,6 +18,37 @@ if (%slug2_main < ^slug2_asked_people) {
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Savant out.");
     return;
 }
+if (%slug2_main >= ^slug2_translated) {
+    // "Contacting Savant after that".
+    ~chatplayer("<p,quiz>So, Savant. Can you tell me about the Mother Mallum again please?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Sure thing, player.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well, this isn't the first time the Temple Knights have encountered the Mother Mallum.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Centuries ago we discovered that a great evil had taken control of some of the most influential people in the world.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>That great evil was the Mother Mallum.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It took the few remaining uncorrupted knights all their wit and strength to devise a method of removing sea slug possession.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Once freed, the Temple Knights pursued a great crusade to destroy the Mother Mallum.|Unfortunately she was too powerful and the best they could do was to trap her inside a mystical prison.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Now the best thing we could do is to repair or reinforce it before she escapes.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>The best thing you can do is take a look around Witchaven. Speak to some of the locals and see if there are any clues to be found.");
+    ~chatplayer("<p,happy>Thanks for the reminder Savant.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Don't mention it, Player.|Savant out.");
+    return;
+}
+if (%slug2_main >= ^slug2_doors_scanned) {
+    // "Contacting with commorb v2 after scanning the imposing doors".
+    ~chatplayer("<p,quiz>Hey Savant?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,quiz>Yes, Player?");
+    ~chatplayer("<p,quiz>What did you think of those doors? Spooky hey?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Very, though I can't shake the feeling that I've seen something like that before.");
+    ~chatplayer("<p,neutral>They did look really out of place. I wonder who put them there?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>The answer is probably contained within those strange glyphs.");
+    ~chatplayer("<p,neutral>I only hope that Jorral can translate them.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>He has a very good track record in translation of ancient runes.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Although, to be fair he does tend to get a bit obsessive at times.");
+    ~chatplayer("<p,happy>Thanks for the warning Savant.");
+    ~chatplayer("<p,happy>Speak to you soon.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Savant out.");
+    return;
+}
 ~chatplayer("<p,quiz>So, Savant, what do you think?");
 ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Hmm, sounds like Witchaven has some problems at the moment.");
 ~chatplayer("<p,quiz>Yes, it does look a little unloved. What do you think could be the problem?");

@@ -46,6 +46,26 @@ if (%slug2_main = ^slug2_started) {
     %slug2_main = ^slug2_shrine_task;
     ~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
     ~chatnpc("<p,quiz>Anything else I can do for you?");
+} else if (%slug2_main = ^slug2_translated) {
+    // "Talking to Col. O'Niall after learning about Mother Mallum".
+    ~chatplayer("<p,neutral>Col. O'Niall, this is worse than we thought.");
+    ~chatnpc("<p,quiz>I doubt that, but go on.");
+    ~chatplayer("<p,neutral>There is something trapped under the town of Witchaven.");
+    ~chatplayer("<p,neutral>Something the Temple Knights fought in ages past.");
+    ~chatplayer("<p,neutral>Something ancient and very, very evil.");
+    ~chatnpc("<p,neutral>That's an awful big something <text_gender("boy", "girl")>.");
+    ~chatnpc("<p,quiz>Care to be more specific?");
+    ~chatplayer("<p,neutral>It's called the Mother Mallum and may have some connection to the sea slugs.");
+    ~chatnpc("<p,neutral>Hmm, it can't be a coincidence that the Mayor is 'renovating' the shrine.|He must be preparing to break the Mother Mallum free.");
+    ~chatplayer("<p,quiz>I agree, but what can we do about it?");
+    ~chatnpc("<p,quiz>Hmm, it might be worth speaking to that priest of Saradomin.");
+    ~chatnpc("<p,neutral>See if he's got any more light to shed on this.");
+    ~chatplayer("<p,happy>Of course! The temple of Saradomin has had a shrine here for centuries.|I'll get right on it.");
+    %slug2_main = ^slug2_told_oniall;
+    ~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
+    ~chatplayer("<p,neutral>That's enough for now.");
+    ~chatnpc("<p,neutral>Stay sharp <text_gender("boy", "girl")>.");
+    return;
 } else {
     ~chatnpc("<p,quiz>Anything new to report?");
     ~chatplayer("<p,quiz>Not yet, but I was wondering if I could ask you some more questions?");

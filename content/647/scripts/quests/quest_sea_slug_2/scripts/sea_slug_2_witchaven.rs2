@@ -113,6 +113,26 @@ if ($option = 1) {
 
 // Scanning the Mayor with the Commorb v2 (cache obj slug2_crystal_ball iop1 Scan) while he is near.
 [opheld1,slug2_crystal_ball]
+if (%slug2_main >= ^slug2_entered & %slug2_main < ^slug2_complete & %slug2_doorscan = 0 & inzone(0_36_79_0_0, 0_36_79_63_63, coord) = true) {
+    // The imposing doors (Transcript:The Slug Menace, "Scanning with commorb v2 in the dungeon").
+    if (inzone(0_36_79_36_29, 0_36_79_56_45, coord) = false) {
+        mes("You need to get closer to the doors for the scan to work.");
+        return;
+    }
+    %slug2_doorscan = 1;
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I thought so. Those glyphs look similar to some ancient Saradomin runes I studied at the academy.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Hmm, I know a man who can translate them for us, just be careful as he's not a member of the Knights.");
+    ~chatplayer("<p,quiz>Um... So how am I supposed to show him the glyphs?");
+    inv_add(inv, slug2_transcript, 1);
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I have added a transcript of the runes into your pack.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>The man you need to see is called Jorral.|You can find him in his tower north-west of Ardougne.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Fantastic - I'll get right on it.");
+    if (%slug2_main = ^slug2_entered) {
+        %slug2_main = ^slug2_doors_scanned;
+        ~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
+    }
+    return;
+}
 if (%slug2_main < ^slug2_started | %slug2_main >= ^slug2_complete | %slug2_scan_mayor ! 1) {
     // No source found for what a scan says when there is nothing to scan.
     return;

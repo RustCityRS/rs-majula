@@ -1,0 +1,80 @@
+// The shrine to Saradomin's dungeon (Transcript:The Slug Menace, "The shrine"). Locs and objs are the
+// cache's names; where the dungeon sits (mapsquare 42,151 under the ruin in 42,51) is the maps'.
+// Unsourced: the tile each stairway lands on, the Agility cost of the shortcut (none is given),
+// and the dead sea slug's spawn tile and respawn (o36_79.jm2).
+[oploc1,slug2_ruin_entrance]
+p_telejump(0_42_151_8_19);
+
+[oploc1,di2_slug2_dongeon_ruin_exit]
+p_telejump(0_42_51_8_20);
+
+// slug2_hidden_entrance is a multiloc on slug2_doorbit: the wall (Push) and the opening (Enter).
+// The same wall loc backs the way out of the other section, in mapsquare 36,79.
+[oploc1,slug2_dungeon_door_close]
+if (coordz(coord) < 6000) {
+    p_telejump(0_42_151_12_24);
+    return;
+}
+if (%slug2_main < ^slug2_shrine_task | %slug2_main >= ^slug2_complete) {
+    mes("You push the wall. It looks a bit odd, but not immediately interesting.");
+    return;
+}
+%slug2_doorbit = 1;
+mes("The wall creaks open to reveal a hidden entrance!");
+if (%slug2_main = ^slug2_shrine_task) {
+    %slug2_main = ^slug2_entered;
+    ~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
+}
+
+[oploc1,slug2_dungeon_door_open]
+p_telejump(0_36_79_17_48);
+
+// The passage to the doors. "Getting close to the imposing doors": the Savant asks for a scan.
+[oploc1,slug2_cave_entrance]
+if (coordx(coord) < coordx(loc_coord)) {
+    p_telejump(movecoord(coord, 2, 0, 0));
+    if (%slug2_main >= ^slug2_entered & %slug2_main < ^slug2_complete & %slug2_savant_scan = 0 & %slug2_doorscan = 0) {
+        %slug2_savant_scan = 1;
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Player, hang on a second.");
+        ~chatplayer("<p,quiz>What's the problem?");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>The markings on that door look familiar. Can you take a scan for me please?");
+        ~chatplayer("<p,happy>I'll get right on it.");
+    }
+    return;
+}
+p_telejump(movecoord(coord, -2, 0, 0));
+
+// The Agility shortcut ("Climb-through", a loc two wide): no level or XP is sourced.
+[oploc1,slug2_cave_wall_shortcut]
+if (coordx(coord) < coordx(loc_coord)) {
+    p_telejump(movecoord(coord, 3, 0, 0));
+} else {
+    p_telejump(movecoord(coord, -3, 0, 0));
+}
+
+[oploc1,slug2_cave_doors_closed]
+mes("A flash of light springs from the door, burning your hand.");
+sound_synth(slug2_light_flash, 0, 0);
+~player_damage(^hitmark_damage, 50);
+
+// The dead sea slug: obj slug2_seaslug_young, op3 Take.
+[opobj3,slug2_seaslug_young]
+if (~pickup_obj_check_for_space(obj_type, obj_count) = false) {
+    return;
+}
+anim(null, 0);
+p_delay(0);
+anim(human_pickuptable, 0);
+obj_takeitem(inv);
+sound_synth(pick2, 1, 0);
+if (%slug2_main < ^slug2_entered | %slug2_main >= ^slug2_complete | %slug2_haveslug = 1) {
+    return;
+}
+%slug2_haveslug = 1;
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Player, come in, this is Savant.");
+~chatnpc_specific("Savant", wanted_savant, "<p,shock>I've detected a sea slug on you. Is everything okay?");
+~chatplayer("<p,neutral>It's okay Savant. It's dead.");
+~chatnpc_specific("Savant", wanted_savant, "<p,happy>Phew. I was very worried there for a moment.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Hmm, I'm going to take a quick scan of the slug and perform some analysis.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Don't worry, there's nothing you need to do. I'll get back to you when I have something.");
+~chatplayer("<p,happy>Righty ho Savant. I look forward to your results.");

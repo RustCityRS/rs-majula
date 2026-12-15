@@ -1,0 +1,86 @@
+// Jorral (cache npc makinghistory_jorral) for The Slug Menace: Transcript:The Slug Menace, "Talking
+// to Jorral". Making History is not built, so only the Translations topic exists; History has no
+// dialogue in the transcript.
+[opnpc1,makinghistory_jorral]
+def_int $topic = ~p_choice2_header("History", 1, "Translations", 2, "What do you want to talk about?");
+if ($topic = 1 | %slug2_main < ^slug2_started | %slug2_main >= ^slug2_complete) {
+    return;
+}
+~chatplayer("<p,quiz>Excuse me?");
+~chatnpc("<p,quiz>Yes, can I help you?");
+~chatplayer("<p,quiz>I understand that you are something of a historian?");
+~chatnpc("<p,happy>Hah! I am the foremost historian in the world.");
+~chatplayer("<p,happy>Great, I was wondering if you could translate something for me please?");
+~chatnpc("<p,neutral>Possibly, I am very busy you see and my services don't come cheap.");
+~chatplayer("<p,quiz>Hmm, how much are we talking?");
+~chatnpc("<p,neutral>Well, I am very busy, but I could fit you in sometime next month.");
+~chatplayer("<p,neutral>That was a bit longer than I was willing to wait.|Can't you fit me in anytime sooner?");
+~chatnpc("<p,neutral>I'm afraid not. You see, I have this ongoing series of texts that need to be catalogued as soon as possible.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Psst, Player.");
+~chatplayer("<p,quiz>Savant?");
+~chatnpc("<p,quiz>What?");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Drat, I was hoping he wouldn't notice.");
+~chatnpc("<p,quiz>Excuse me, but are you talking to your backpack?");
+~chatplayer("<p,shock>Um, no. (whispers) Savant, help.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Uh. Tell him that you 're working for a wizard who's sending you telepathic instructions.");
+~chatplayer("<p,neutral>I, err, am working for a wizard who is giving me telepathic instructions.");
+~chatnpc("<p,quiz>Riiiight. Okay. What does this err, voice, want you to do?");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>We have a front company who's keeping Jorral on retainer.");
+~chatplayer("<p,neutral>We have a..");
+~chatnpc_specific("Savant", wanted_savant, "<p,angry>No! Hang on, I wasn't finished.");
+~chatplayer("<p,neutral>Sorry.");
+~chatnpc("<p,quiz>Pardon?");
+~chatplayer("<p,neutral>Not you.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Can I finish now? Anyway, tell him you are working for Petmel Books.");
+~chatplayer("<p,neutral>Apparently, I'm working for Petmel Books and this document is from them.");
+~chatnpc("<p,happy>Oh, right! That explains the mild insanity. No problem; hand over the document and I'll have a look.");
+if (inv_total(inv, slug2_transcript) = 0) {
+    ~chatplayer("<p,neutral>Um, I don't appear to have it on me.");
+    ~chatnpc("<p,neutral>Well, run along and fetch it then.");
+    return;
+}
+inv_del(inv, slug2_transcript, 1);
+~chatnpc("<p,quiz>Hmm. Interesting, very interesting.");
+~chatnpc("<p,neutral>It's an early variation on a script used by the priests of Saradomin a long time ago.");
+~chatplayer("<p,quiz>What does it say?");
+~chatnpc("<p,neutral>Look, you can see how the sentence structure and grammar evolved from the...");
+~chatplayer("<p,angry>Yes, yes I'm sure it's very interesting but what does it say?");
+~chatnpc("<p,angry>Hmph. It seems this text pertains to a great battle between the temple of Saradomin and something called the Mahey'ish Medron.");
+~chatplayer("<p,quiz>The Mavis Merton?");
+~chatnpc("<p,neutral>Mahey'sh Medron. I think it's a corruption of an even earlier language and actually refers to something called Mother Mallum.");
+~chatplayer("<p,quiz>And?");
+~chatnpc("<p,neutral>Well, there isn't a whole lot more. They managed to trap the Mother Mallum behind a mystical prison where she was to wait for all time.");
+~chatplayer("<p,happy>Well, thanks for that. You have been a great help.");
+~chatnpc("<p,happy>Any time. I recommend a doctor for those voices, though.");
+~chatplayer("<p,neutral>Uh, right. Goodbye.");
+if (%slug2_main = ^slug2_doors_scanned) {
+    %slug2_main = ^slug2_translated;
+    %slug2_savant_gotinfo = 1;
+    ~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
+}
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Player, come in. This is Savant.");
+~chatplayer("<p,happy>Fantastic, I'm here Savant.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>That was the final piece of the puzzle I needed.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I've cross-referenced the name Mahey'ish Medron with some other texts and been able to piece together some of the history.");
+~chatplayer("<p,happy>Finally, some solid information.");
+@slug2_savant_history;
+
+// The history the Savant gives after Jorral. The contact repeat ("Contacting Savant after that")
+// is in sea_slug_2_commorb.rs2.
+[label,slug2_savant_history]
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Indeed. It seems this isn't the first time the Temple Knights have run across this Mother Mallum character.");
+~chatplayer("<p,quiz>Now, why doesn't that surprise me?");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Yes, it seems that centuries ago we discovered that a great evil had taken control of some of the most influential people in the world.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>That great evil was the Mother Mallum.");
+~chatplayer("<p,quiz>So what happened?");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Well, it took the few remaining uncorrupted knights all their wit and strength to devise a method of removing sea slug possession.");
+~chatplayer("<p,happy>Great, that means we can free those poor people who have already fallen.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Once freed, the Temple Knights pursued a great crusade to destroy the Mother Mallum. Unfortunately, she was too powerful and the best they could do was to trap her inside a mystical prison.");
+~chatplayer("<p,neutral>It looks like she's breaking free of that prison.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Right, the best thing we can do then is to repair or reenforce it before she escapes.");
+~chatplayer("<p,quiz>Did your research reveal how she was trapped in the first place?");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>No, I hit a brick wall after that. We had a dragon crash land on our headquarters a few years ago and the resulting fire destroyed a lot of our records.");
+~chatplayer("<p,neutral>Drat, that complicates things.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I think the best thing you can do is take a look around Witchaven, speak to some of the locals and see if there are any clues to be found.");
+~chatplayer("<p,happy>Righty ho. I'll get to it. Thanks Savant.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Don't mention it, Player.|Savant out.");
