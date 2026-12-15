@@ -191,9 +191,15 @@ fn unferth_present_completes_the_quest() {
         set_var(engine, &client, "twocats_varbit", CUTSCENE_SEEN);
         let before = var(engine, &client, "qp");
         let name = "twocats_unferth";
-        talk(engine, &mut client, name, 2919, 3555, &[]);
+        let said = talk(engine, &mut client, name, 2919, 3555, &[]);
         settle(engine, &mut client, 10);
-        assert_eq!((var(engine, &client, "twocats_varbit") & 127), COMPLETE);
+        assert_eq!(
+            (var(engine, &client, "twocats_varbit") & 127),
+            COMPLETE,
+            "the talk said {:?} / {:?}",
+            said.texts.iter().rev().take(6).collect::<Vec<_>>(),
+            said.messages
+        );
         assert_eq!(var(engine, &client, "qp"), before + 2);
         assert_eq!(held(engine, &client, "twocats_present"), 1);
     });
