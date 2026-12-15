@@ -619,3 +619,134 @@ fn the_cart_holds_the_bar() {
         assert!(said(&t, "The bar is too hot to touch."), "{:?} {:?}", t.texts, t.messages);
     });
 }
+
+// Part 3: the junction box and the press lever. The box is on level 3 over the press, the lever on
+// level 2 (l30_80 local (23,33) and (30,33)).
+const JUNCTION_BOX: (u16, u16) = (1943, 5153);
+const PRESS_LEVER: (u16, u16) = (1950, 5153);
+const PIPES_UI: i32 = 262;
+// elem_magicpress_pipes components (interface.pack 262): the top inlets a, b, c and the bottom 1, 2, 3.
+const TOP_A: i32 = 24;
+const TOP_B: i32 = 25;
+const TOP_C: i32 = 20;
+const BOT_1: i32 = 21;
+const BOT_2: i32 = 22;
+const BOT_3: i32 = 23;
+const CLOSE_WIN: i32 = 27;
+const WHEEL_AND_BELLOWS: i32 = (1 << 5) | (1 << 9);
+
+fn open_box(engine: &mut Engine, client: &mut HarnessClient) {
+    stand_by(engine, client, JUNCTION_BOX, 3);
+    search(engine, client, "elem2_press_junction_box", JUNCTION_BOX, 4);
+    assert!(
+        engine
+            .harness_player(client.pid)
+            .unwrap()
+            .is_interface_open(PIPES_UI as u16),
+        "the junction box opens the pipe interface"
+    );
+}
+
+fn click(engine: &mut Engine, client: &mut HarnessClient, a: i32, b: i32) {
+    for com in [a, b] {
+        client.if_button(1, (PIPES_UI << 16) | com, 0xFFFF, TypeId::NULL);
+        settle(engine, client, 1);
+    }
+}
+
+fn pipe_states(engine: &Engine, client: &HarnessClient) -> [i32; 3] {
+    [
+        var_bits(engine, client, 16),
+        var_bits(engine, client, 20),
+        var_bits(engine, client, 24),
+    ]
+}
+
+fn var_bits(engine: &Engine, client: &HarnessClient, shift: i32) -> i32 {
+    (bits(engine, client) >> shift) & 15
+}
+
+fn lever(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    pull(engine, client, "elem2_earth_lever_1", PRESS_LEVER)
+}
+
+/// Clicking an inlet and then another joins them with a pipe, the same pair again takes it away.
+#[test]
+fn the_junction_box_joins_and_detaches_pipes() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_box");
+        qualified(engine, &client);
+        open_box(engine, &mut client);
+        click(engine, &mut client, TOP_A, BOT_3);
+        assert_eq!(pipe_states(engine, &client), [8, 0, 0], "TOP 1 to BOTTOM 3");
+        click(engine, &mut client, TOP_C, TOP_B);
+        assert_eq!(pipe_states(engine, &client), [8, 13, 0], "TOP 2 to TOP 3");
+        click(engine, &mut client, BOT_2, BOT_1);
+        assert_eq!(pipe_states(engine, &client), [8, 13, 4], "BOTTOM 1 to BOTTOM 2");
+        click(engine, &mut client, TOP_A, BOT_3);
+        assert_eq!(pipe_states(engine, &client), [0, 13, 4], "the pipe is taken away again");
+        client.if_button(1, (PIPES_UI << 16) | CLOSE_WIN, 0xFFFF, TypeId::NULL);
+        let t = converse(engine, &mut client, &[], 30);
+        assert!(said(&t, "I hope I got that right."), "{:?} {:?}", t.texts, t.messages);
+    });
+}
+
+/// The press lever: no pipes, wrong pipes, no pressure, then the bar is flattened.
+#[test]
+fn the_press_lever_flattens_the_bar() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_press");
+        qualified(engine, &client);
+        set_field(engine, &client, JIG_POS, 1);
+        set_field(engine, &client, JIG_STATE, 2);
+        let t = lever(engine, &mut client);
+        assert!(
+            said(&t, "You pull the lever but nothing happens. Maybe it's broken."),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
+
+        open_box(engine, &mut client);
+        click(engine, &mut client, TOP_A, TOP_B);
+        client.if_button(1, (PIPES_UI << 16) | CLOSE_WIN, 0xFFFF, TypeId::NULL);
+        converse(engine, &mut client, &[], 30);
+        let t = lever(engine, &mut client);
+        assert!(
+            said(
+                &t,
+                "You pull the lever but nothing happens. Maybe the pipes are connected the wrong way round."
+            ),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
+
+        open_box(engine, &mut client);
+        click(engine, &mut client, TOP_A, TOP_B); // takes the wrong pipe away
+        click(engine, &mut client, TOP_A, BOT_3);
+        click(engine, &mut client, TOP_B, TOP_C);
+        click(engine, &mut client, BOT_1, BOT_2);
+        client.if_button(1, (PIPES_UI << 16) | CLOSE_WIN, 0xFFFF, TypeId::NULL);
+        converse(engine, &mut client, &[], 30);
+        let t = lever(engine, &mut client);
+        assert!(said(&t, "The system is not pressurized."), "{:?} {:?}", t.texts, t.messages);
+        assert_eq!(field(engine, &client, JIG_STATE), 2);
+
+        let ew1 = var(engine, &client, "elemental_workshop_bits");
+        set_var(engine, &client, "elemental_workshop_bits", ew1 | WHEEL_AND_BELLOWS);
+        let t = lever(engine, &mut client);
+        assert!(
+            said(
+                &t,
+                "You pull the lever and the press responds. The hardy comes down, hitting the elemental bar. The bar has been flattened."
+            ),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
+        assert_eq!(field(engine, &client, JIG_STATE), 3, "a flat, still hot bar");
+    });
+}
