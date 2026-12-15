@@ -281,21 +281,28 @@ if(%one_small_favour = ^one_small_favour_horvik_back) {
 }
 ~chatnpc("<p,happy>Thanks for getting us those chicken cages...you can go and talk to those fanatics now and get Jimmy released.");
 
-// The HAM hideout's trapdoor (loc ham_multi_trapdoor, varbit ham_thief): the closed one is picked open,
-// the open one is climbed or closed, and the ladder below climbs back up.
+// The HAM hideout's trapdoor (multiloc ham_multi_trapdoor, varbit ham_thief: 0 closed, 1 open): the closed one is
+// picked open, the open one is climbed or closed, and the ladder below climbs back up.
 // Unsourced: the destination tiles, the Thieving level, chance and xp (none: the pick always works),
 // and what Open on the closed one says (left to the engine's default).
-[oploc5,osf_trapdoor_closed]
+[oploc5,ham_multi_trapdoor]
+if(%ham_thief = 1) {
+    return;
+}
 mes("You attempt to pick the lock.");
 p_delay(2);
 mes("You manage to pick the lock.");
 %ham_thief = 1;
 
-[oploc1,osf_trapdoor_open]
-~climb_ladder(0_49_150_13_52, false);
+[oploc1,ham_multi_trapdoor]
+if(%ham_thief = 1) {
+    ~climb_ladder(0_49_150_13_52, false);
+}
 
-[oploc2,osf_trapdoor_open]
-%ham_thief = 0;
+[oploc2,ham_multi_trapdoor]
+if(%ham_thief = 1) {
+    %ham_thief = 0;
+}
 
 [oploc1,osf_ham_ladder]
 ~climb_ladder(0_49_50_29_51, true);
