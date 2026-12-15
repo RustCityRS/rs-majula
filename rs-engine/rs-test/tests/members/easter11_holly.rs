@@ -315,29 +315,37 @@ fn the_queen_of_snow_hints_at_the_rocks_water_and_cloud() {
     });
 }
 
-#[test]
-fn each_spirit_gives_its_key_once() {
+fn spirit_gives_key_once(npc: &str, key: &str, line: &str) {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        for (npc, key, line) in [
-            ("easter11_spirit_stone", "easter11_key_stone", "...be warm."),
-            ("easter11_spirit_river", "easter11_key_water", "Take this key."),
-            ("easter11_spirit_cloud", "easter11_key_cloud", "It is high in the air!"),
-        ] {
-            let (mut client, nid) = visitor(engine, npc, 2);
-            assert_eq!(carried(engine, &client, key), 0);
-            talk_to(&mut client, nid);
-            let talk = converse(engine, &mut client, &["Where can I find the true Year?", "Goodbye."], 160);
-            assert!(talk.unanswered.is_none(), "{npc}: {:?}", talk.unanswered);
-            assert!(talk.said(line), "{npc}: missing {line:?}; said {:?}", talk.texts);
-            assert_eq!(carried(engine, &client, key), 1, "{npc} gives its key");
+        let (mut client, nid) = visitor(engine, npc, 2);
+        assert_eq!(carried(engine, &client, key), 0);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["Where can I find the true Year?", "Goodbye."], 160);
+        assert!(talk.unanswered.is_none(), "{npc}: {:?}", talk.unanswered);
+        assert!(talk.said(line), "{npc}: missing {line:?}; said {:?}", talk.texts);
+        assert_eq!(carried(engine, &client, key), 1, "{npc} gives its key");
 
-            // Asking again does not hand over a second key.
-            talk_to(&mut client, nid);
-            converse(engine, &mut client, &["Where can I find the true Year?", "Goodbye."], 160);
-            assert_eq!(carried(engine, &client, key), 1, "{npc} gives only one key");
-        }
+        // Asking again does not hand over a second key.
+        talk_to(&mut client, nid);
+        converse(engine, &mut client, &["Where can I find the true Year?", "Goodbye."], 160);
+        assert_eq!(carried(engine, &client, key), 1, "{npc} gives only one key");
     });
+}
+
+#[test]
+fn the_stone_spirit_gives_its_key_once() {
+    spirit_gives_key_once("easter11_spirit_stone", "easter11_key_stone", "...be warm.");
+}
+
+#[test]
+fn the_river_spirit_gives_its_key_once() {
+    spirit_gives_key_once("easter11_spirit_river", "easter11_key_water", "Take this key.");
+}
+
+#[test]
+fn the_cloud_spirit_gives_its_key_once() {
+    spirit_gives_key_once("easter11_spirit_cloud", "easter11_key_cloud", "It is high in the air!");
 }
 
 #[test]
