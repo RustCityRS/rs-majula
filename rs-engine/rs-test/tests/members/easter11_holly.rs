@@ -296,3 +296,73 @@ fn the_queen_takes_the_fake_year_and_the_handover_fails() {
         assert!(again.said("Maybe you should ask people around here."), "{:?}", again.texts);
     });
 }
+
+#[test]
+fn the_queen_of_snow_hints_at_the_rocks_water_and_cloud() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "easter11_queen_of_snow", 2);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["Where should I look for the true Year?"], 80);
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        for line in [
+            "Welcome to the Land of Holly and Hawthorn, noble visitor.",
+            "Yes... I suppose you must find the true Year.",
+            "Question the rocks; question the water; question the cloud.",
+        ] {
+            assert!(talk.said(line), "missing {line:?}; said {:?}", talk.texts);
+        }
+    });
+}
+
+#[test]
+fn each_spirit_gives_its_key_once() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (npc, key, line) in [
+            ("easter11_spirit_stone", "easter11_key_stone", "...be warm."),
+            ("easter11_spirit_river", "easter11_key_water", "Take this key."),
+            ("easter11_spirit_cloud", "easter11_key_cloud", "It is high in the air!"),
+        ] {
+            let (mut client, nid) = visitor(engine, npc, 2);
+            assert_eq!(carried(engine, &client, key), 0);
+            talk_to(&mut client, nid);
+            let talk = converse(engine, &mut client, &["Where can I find the true Year?", "Goodbye."], 160);
+            assert!(talk.unanswered.is_none(), "{npc}: {:?}", talk.unanswered);
+            assert!(talk.said(line), "{npc}: missing {line:?}; said {:?}", talk.texts);
+            assert_eq!(carried(engine, &client, key), 1, "{npc} gives its key");
+
+            // Asking again does not hand over a second key.
+            talk_to(&mut client, nid);
+            converse(engine, &mut client, &["Where can I find the true Year?", "Goodbye."], 160);
+            assert_eq!(carried(engine, &client, key), 1, "{npc} gives only one key");
+        }
+    });
+}
+
+#[test]
+fn the_river_spirit_reminds_a_key_holder() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "easter11_spirit_river", 2);
+        client.client_cheat("give easter11_key_water");
+        cycles(engine, 3);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["Where can I find the true Year?", "Goodbye."], 160);
+        assert!(talk.said("I gave you my key. You have my key."), "{:?}", talk.texts);
+        assert_eq!(carried(engine, &client, "easter11_key_water"), 1);
+    });
+}
+
+#[test]
+fn the_spirits_do_not_ask_about_the_year_before_holly_starts() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "easter11_spirit_stone", 0);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["Where can I find the true Year?"], 60);
+        let options = talk.unanswered.expect("the menu has no such option");
+        assert!(!options.iter().any(|o| o.contains("true Year")), "{options:?}");
+        assert_eq!(carried(engine, &client, "easter11_key_stone"), 0);
+    });
+}
