@@ -433,6 +433,7 @@ fn jump(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16)) {
     for _ in 0..3 {
         engine.cycle();
     }
+    life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
     client.packets();
 }
 
@@ -510,7 +511,6 @@ fn opening_the_imposing_doors_burns_for_fifty_life_points() {
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "slug2_oniall", ENTERED, true);
         jump(engine, &mut client, BESIDE_DOORS);
-        life::set(engine.harness_player_mut(client.pid).unwrap(), 20 * life::SCALE);
         let before = life::get(engine, client.pid);
         let t = use_loc(engine, &mut client, "slug2_cave_doors_closed", DOORS);
         assert!(t.messages.iter().any(|m| m.contains("A flash of light springs from the door, burning your hand.")), "{:?}", t.messages);
