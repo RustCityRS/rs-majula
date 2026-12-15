@@ -727,7 +727,9 @@ fn zavistic_reissues_a_lost_orb() {
         let t = talk(engine, &mut client, ZAVISTIC, &[]);
         says(&t, &["I'd give you another magical scrying orb if you had some space in your inventory."]);
         assert_eq!(held(engine, &client, "handsand_orb_storage"), 0);
-        give(engine, &client, 0, "vial_empty", 1);
+        // Make room: one slot empty.
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap().set(0, TypeId::from_int(-1), 0);
         let t = talk(engine, &mut client, ZAVISTIC, &[]);
         says(&t, &["No matter, here, have another and please hurry, whoever killed Clarence must pay!"]);
         assert_eq!(held(engine, &client, "handsand_orb_storage"), 1);
@@ -756,7 +758,8 @@ fn zavistic_teleports_to_port_sarim_once() {
         let (x, z) = at(engine, &client);
         assert!((3012..=3017).contains(&x) && (3256..=3262).contains(&z), "{x},{z}");
         // The second ask: the teleport is used up.
-        let mut client = login(engine, "hs_tele", 60, ZAVISTIC);
+        let mut client = login(engine, "hs_tele2", 60, ZAVISTIC);
+        set_bits(engine, &client, 12, 1, 1);
         give(engine, &client, 0, "handsand_orb_storage", 1);
         let t = talk(engine, &mut client, ZAVISTIC, &[]);
         says(&t, &["Unfortunately I've already helped you with one teleport, get some exercise - your legs won't fall off!"]);
@@ -831,7 +834,7 @@ fn the_rose_lens_on_the_counter_from_the_doorway_gives_the_serum() {
         let t = talk(engine, &mut client, BETTY, &[BETTY_OPTION]);
         says(&t, &["Wonderful deary. When you're ready, just stand in the open doorway and focus the light on the empty vial on my desk and I'll pour the serum into it."]);
         let lens = id(engine, "obj", "handsand_rose_lens");
-        let counter = engine.cache.locs.get_by_debugname("handsand_counter_multiloc").unwrap().id;
+        let counter = engine.cache.locs.get_by_debugname("handsand_counter").unwrap().id;
         // Not in the doorway: nothing.
         client.op_loc_t(COUNTER.0, COUNTER.1, counter, BACKPACK, 0, lens);
         converse(engine, &mut client, &[], 400);
