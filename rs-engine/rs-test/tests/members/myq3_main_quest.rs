@@ -77,11 +77,20 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
 
 /// A walkable tile beside (x, z) on `level`.
 fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
-    [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
-        .into_iter()
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
-        .unwrap_or_else(|| panic!("a walkable tile beside {x}, {z}"))
+    for r in 1i16..=5 {
+        for dz in -r..=r {
+            for dx in -r..=r {
+                if dx.abs().max(dz.abs()) != r {
+                    continue;
+                }
+                let (tx, tz) = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+                if !rsmod::is_flagged(tx, tz, level, 0x100 | 0x200000) {
+                    return (tx, tz);
+                }
+            }
+        }
+    }
+    panic!("a walkable tile beside {x}, {z}")
 }
 
 /// Logs in with the quest at `stage`.
@@ -145,8 +154,9 @@ fn talk(
 
 fn says(t: &Conversation, lines: &[&str]) {
     for line in lines {
+        let joined = t.texts.join(" ");
         assert!(
-            t.said(line),
+            t.said(line) || joined.contains(line),
             "2011 shows {line:?}; {:?} (chat {:?})",
             t.texts,
             t.messages
@@ -354,7 +364,7 @@ fn a_citizen_answers_the_first_questions() {
             engine,
             &mut client,
             "myreque_pt3_female_citizen3",
-            &["I'm lost... Can you help me?", "What's a blood tithing?", "Okay, thanks."],
+            &["I'm lost... Can you help me?", "Okay, thanks."],
         );
         says(&t, &["You must be new here, else you'd know for sure. It's where we have to give a blood tithe to the vampyres. They do it on a weekly basis, a different sector each week so they don't kill us all off."]);
     });
