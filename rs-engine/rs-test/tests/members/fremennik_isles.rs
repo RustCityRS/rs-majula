@@ -92,7 +92,7 @@ fn talk_near(
     choices: &[&str],
 ) -> Conversation {
     let mut last = Conversation::default();
-    for attempt in 0..40usize {
+    for attempt in 0..12usize {
         let (nid, x, z, level) = npcs(engine, npc)
             .into_iter()
             .next()
