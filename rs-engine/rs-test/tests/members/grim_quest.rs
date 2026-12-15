@@ -364,6 +364,21 @@ fn talk_npc_on(
     let faults = counters::get(&COUNTERS.script_errors) - faults;
     let player = engine.harness_player(client.pid).expect("the player is on");
     let open: Vec<u16> = (0..1000u16).filter(|i| player.is_interface_open(*i)).collect();
+    let now: Vec<(u16, u16)> = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.nid() == nid)
+        .map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+        .collect();
+    eprintln!(
+        "talk {name}: player {:?} npc {now:?} was {:?} open {open:?} boxes {} unanswered {:?}",
+        (player.pathing.coord.x(), player.pathing.coord.z()),
+        (x, z),
+        talk.texts.len(),
+        talk.unanswered
+    );
     assert!(
         talk.unanswered.is_some() || open.is_empty() || talk.texts.len() > 7,
         "{faults} script errors; player {:?} npc at {:?} size {size} stood {:?}; open interfaces {open:?} after {:?} {:?} packets {:?}",
