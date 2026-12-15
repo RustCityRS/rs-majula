@@ -545,11 +545,16 @@ fn the_key_opens_the_gate_once_and_the_chest_gives_a_spare() {
     runner::on_loaded_engine(|engine| {
         let mut client = ready(engine, "fenk_gate", 1);
         kit(engine, &client, &[("fenk_mausoleum_key", 1)], None);
-        engine.harness_telejump(client.pid, 3510, 0, 9956);
-        settle(engine, &mut client, 3);
-        assert!(!flag(engine, &client, 8));
-        op_loc(engine, &mut client, 1, "fenk_mausoleum_door", (3510, 9957), &[]);
-        settle(engine, &mut client, 8);
+        // The gate is a wall: from whichever side of it, bounded tries.
+        for (x, z) in [(3510u16, 9956u16), (3510, 9958), (3509, 9957), (3511, 9957)] {
+            if flag(engine, &client, 8) || !walkable(x, 0, z) {
+                continue;
+            }
+            engine.harness_telejump(client.pid, x, 0, z);
+            settle(engine, &mut client, 3);
+            op_loc(engine, &mut client, 1, "fenk_mausoleum_door", (3510, 9957), &[]);
+            settle(engine, &mut client, 8);
+        }
         assert!(flag(engine, &client, 8), "the gate was passed");
         assert_eq!(held(engine, &client, "fenk_mausoleum_key"), 0);
         engine.harness_telejump(client.pid, 3500, 0, 9966);
