@@ -1,19 +1,452 @@
-[opnpc3,rest_musician_lumbridge_castle]
-if (p_finduid(uid) = true) {
-    p_rest(1);
+// The resting musicians: Talk-to (op1) and Listen-to (op3), and resting
+// itself (the run orb's Rest, player/scripts/run.rs2).
+//
+// Sources (wiki revisions):
+// - Rest, revid 549877 (2011-04-29): resting regenerates run energy and life
+//   points; you sit and turn to face the musician; anything but talking stops
+//   it; no resting while poisoned or under attack; the orb shows a resting
+//   icon. Run energy at agility 1: 2.8%/s resting, 3.8%/s by a musician.
+// - Musician, revid 544568 (2011-05-14): resting within 3 squares of a
+//   musician, or Listen-to, counts as listening; at 75 agility it fills run
+//   energy in 18 s; life points three times as fast; quotes the snake oil line.
+// - Energy, revid 530965 (2011-01): at 99 agility a musician fills it in
+//   about 15 s.
+// - Minimap, revid 543217 (2011-05-01): resting regenerates at twice the
+//   normal rate, three times by a musician.
+// - Ghostly piper, revid 534048 (2011-02-03): only a ghostspeak amulet lets
+//   you understand him, and unlike most musicians he does not explain resting.
+// - The words: Transcript:Bard 15993352 (2016-02-11) and Transcript:Elf bard
+//   15848918 (2016-01-29) for the standard musician (the menu's titles from
+//   Transcript:Bard 37325383); Transcript:Ghostly piper 29530801
+//   (2019-08-29); Transcript:Drunken bard 29542656 and Transcript:Goblin bard
+//   29542661 (2019-08-30). 2011's pages above quote the same lines.
+// - The orb's modes (cache 786, clientscript 1741
+//   topstat_run_button_update): %option_run 3 shows resting, 4 resting by a
+//   musician.
+// - The three seated poses (cache 786, matched frame to frame): render anims
+//   1549, 1550 and 1551 loop seq_5732, seq_11787 and seq_2920; the sit-downs
+//   seq_5713, seq_11786 and seq_2716 end on, and the stand-ups seq_5748,
+//   seq_11788 and seq_2921 start from, their frames. Neither the OSRS
+//   gamevals nor the 2026-06-02 RS3 dump name these ids, so they stay seq_N.
+
+// ── Talk-to ────────────────────────────────────────────────────────────────
+
+[opnpc1,rest_musician_lumbridge_castle] @musician_talk;
+[opnpc1,rest_musician_draynor] @musician_talk;
+[opnpc1,rest_musician_falador_south] @musician_talk;
+[opnpc1,musician_5442] @musician_talk;
+[opnpc1,rest_musician_ice_mountain_east] @musician_talk;
+[opnpc1,rest_musician_varrock_west] @musician_talk;
+[opnpc1,rest_musician_varrock_lumberyard] @musician_talk;
+[opnpc1,rest_musician_varrock_southeast] @musician_talk;
+[opnpc1,rest_musician_eagles_peak] @musician_talk;
+[opnpc1,rest_musician_fishing_guild] @musician_talk;
+[opnpc1,rest_musician_khazard_fight_arena] @musician_talk;
+[opnpc1,rest_musician_catherby] @musician_talk;
+[opnpc1,rest_musician_khazard_tgv] @musician_talk;
+[opnpc1,rest_musician_al_kharid] @musician_talk;
+[opnpc1,rest_musician_shantay] @musician_talk;
+[opnpc1,musician_8710] @musician_talk;
+[opnpc1,musician_8711] @musician_talk;
+[opnpc1,rest_musician_miscellania] @musician_talk;
+[opnpc1,rest_musician_relekka_road] @musician_talk;
+[opnpc1,rest_musician_golden_apple_tree] @musician_talk;
+[opnpc1,rest_musician_karamja_north] @musician_talk;
+[opnpc1,rest_musician_karamja_south] @musician_talk;
+[opnpc1,rest_musician_morytania_north] @musician_talk;
+[opnpc1,rest_musician_mort_myre] @musician_talk;
+[opnpc1,elf_musician] @musician_talk;
+[opnpc1,rest_musician_wilderness_north] @ghostly_piper_talk;
+[opnpc1,rest_musician_wilderness_west] @drunken_musician_talk;
+[opnpc1,goblin_musician] @goblin_musician_talk;
+
+// Transcript:Bard: "Who are you?" and the running answer come back to the
+// first menu, each resting answer to the resting menu.
+[label,musician_talk]
+while (true) {
+    def_int $option = ~p_choice4("Who are you?", 1, "Can I ask you some questions about resting?", 2, "Can I ask you some questions about running?", 3, "That's all for now.", 4);
+    if ($option = 1) {
+        ~chatnpc("<p,neutral>Me? I'm a musician! Let me help you relax: sit down, rest your weary limbs and allow me to wash away the troubles of the day. After a long trek, what could be better than some music to give you the energy to continue? Did you know music has curative properties? Music stimulates the healing humours in your body, so they say.");
+        ~chatplayer("<p,neutral>Who says that, then?");
+        ~chatnpc("<p,neutral>I was told by a travelling medical practitioner, selling oil extracted from snakes. It's a commonly known fact, so he said. After resting to some music, you will be able to run longer, and your life points will increase noticeably.");
+        ~chatnpc("<p,neutral>A panacea, if you will. Ah, the power of music.");
+        ~chatplayer("<p,neutral>So, just listening to some music will cure me of all my ills?");
+        ~chatnpc("<p,neutral>Well, not quite. Poison, lack of faith, and dismembered limbs are all a bit beyond even the most rousing of harmonies, but I guarantee you will feel refreshed, and better equipped to take on the challenges of the day.");
+        ~chatplayer("<p,neutral>Does this cost me anything?");
+        ~chatnpc("<p,neutral>Oh, no! My reward is the pleasure I bring to the masses. Just remember me and tell your friends, and that is payment enough. So sit down and enjoy!");
+    } else if ($option = 2) {
+        if (~musician_resting_questions = false) {
+            return;
+        }
+    } else if ($option = 3) {
+        ~chatnpc("<p,neutral>Running? Of course! Not that I do much running, I prefer to saunter. But you adventuring types always seem to be in a rush, zipping hither and thither.");
+        ~chatplayer("<p,neutral>Why do I need to run anyway?");
+        ~chatnpc("<p,neutral>Running is the simplest way to get somewhere quickly. When you run you move twice as fast as you normally would. Also, you don't look like the cowardly type, but most creatures can't run very fast, so if you don't want to fight, you can always run away.");
+        ~chatplayer("<p,neutral>Can I keep running forever?");
+        ~chatnpc("<p,neutral>No, eventually you'll get tired. When that happens you will stop running, and start walking. It takes a while to get your breath back, but once you've recovered it a little, you can start running again. You recover quickly whilst resting, or more slowly whilst walking.");
+        ~mesbox("You may start running by clicking once on the Run button, which is the running man icon at the top-right of the minimap. Clicking the Run button a second time will switch you back to walking. It tells you how much run energy you currently have.");
+    } else {
+        ~musician_goodbye;
+        return;
+    }
 }
 
-[opnpc1,rest_musician_lumbridge_castle]
-~chatnpc("<p,neutral>Hey, do you want to hear some music?|Sit down and rest a while.")
-def_int $option = ~p_choice3("Who are you?", 1, "Can you tell me about resting?", 2, "No thanks.", 3)
+// The resting menu; false once the player says "That's all for now.", which
+// ends the talk.
+[proc,musician_resting_questions]()(boolean)
+while (true) {
+    def_int $option = ~p_choice4_header("How does resting work?", 1, "What's special about resting by a musician?", 2, "Can you summarise the effects for me?", 3, "That's all for now.", 4, "Can I ask you some questions about resting?");
+    if ($option = 1) {
+        ~chatnpc("<p,neutral>Have you ever been on a long journey, and simply wanted to have a rest? When you're running from city to city, it's so easy to run out of breath, don't you find?");
+        ~chatplayer("<p,neutral>Yes, I can never run as far as I'd like.");
+        ~chatnpc("<p,neutral>Well, you may rest anywhere, simply choose the Rest option on the run buttons. When you are nice and relaxed, you will recharge your run energy more quickly and your life points twice as fast as you would do so normally. Of course, you can't do anything else while you're resting, other than talk.");
+        ~chatplayer("<p,neutral>Why not?");
+        ~chatnpc("<p,neutral>Well, you wouldn't be resting, now would you? Also, you should know that resting by a musician, has a similar effect but the benefits are greater.");
+    } else if ($option = 2) {
+        ~chatnpc("<p,neutral>The effects of resting are enhanced by music. Your run energy will recharge many times the normal rate, and your life points three times as fast. Simply sit down and rest as you would normally, nice and close to the musician. You'll turn to face the musician and hear the music. Like resting anywhere, if you do anything other than talk, you will stop resting.");
+    } else if ($option = 3) {
+        ~chatnpc("<p,neutral>Certainly. You can rest anywhere, simply choose the Rest option on the run buttons. Resting anywhere will replenish your run energy more quickly than normal, your life points will replenish twice as fast as well! Resting by a musician will replenish your run energy many times faster than normal, and your life points will also replenish three times as fast.");
+    } else {
+        ~musician_goodbye;
+        return(false);
+    }
+}
+return(false);
+
+[proc,musician_goodbye]
+~chatnpc("<p,neutral>Well, don't forget to have a rest every now and again.");
+
+// Transcript:Ghostly piper: without a ghostspeak amulet he only moans.
+[label,ghostly_piper_talk]
+if (inv_total(worn, amulet_of_ghostspeak) < 1) {
+    ~chatnpc("<p,neutral>Woo, wooo. Woooo.");
+    ~mesbox("The ghost seems barely aware of your existence, but you sense that resting here might recharge you for battle!");
+    return;
+}
+while (true) {
+    def_int $option = ~p_choice2("Who are you?", 1, "That's all for now.", 2);
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>Who are you?");
+        ~chatnpc("<p,neutral>I play the pipes, to rouse the brave warriors of Saradomin for the fight!");
+        ~chatplayer("<p,neutral>Which fight?");
+        ~chatnpc("<p,neutral>Why, the great battles with the forces of Zamorak, of course!");
+        ~chatplayer("<p,neutral>I see. How long have you been standing here then?");
+        ~chatnpc("<p,neutral>Well, it is all a bit fuzzy. I remember standing at the front of the massed forces of Saradomin, and playing the Call to Arms, but after that I can't quite recall.");
+        ~chatplayer("<p,neutral>I think you've been here for quite some time. You do know you're a gh- No, never mind, you look happy enough here, and your music is quite rousing. I might rest here a while.");
+    } else {
+        ~chatplayer("<p,neutral>That's all for now.");
+        ~chatnpc("<p,neutral>Be strong and fight the good fight, my friend!");
+        return;
+    }
+}
+
+// Transcript:Drunken bard. It does not say where each answer leads; each
+// ends the talk here.
+[label,drunken_musician_talk]
+def_int $option = ~p_choice3("Who are you?", 1, "Can I ask you some questions about resting?", 2, "That's all for now.", 3);
 if ($option = 1) {
-    ~chatplayer("<p,confused>Who are you?")
-    ~chatnpc("<p,happy>Me? I'm a musician! Let me help you relax.|Sit down and rest your weary limbs.")
-    ~chatnpc("<p,neutral>After a long trek, what could be better|than some music to give you the energy to go on?")
-} else if ($option = 2) {
-    ~chatplayer("<p,neutral>Can you tell me about resting?")
-    ~chatnpc("<p,neutral>If you rest near me, your run energy will recharge much faster than normal.")
-    ~chatnpc("<p,neutral>You can also rest anywhere by right-clicking the run button near your minimap.")
+    ~chatplayer("<p,neutral>Who are you?");
+    ~chatnpc("<p,neutral>Me? I'sh mooshian! Lemme her help youse relaxsh: sit down, reshst your weery limz an' stuff. You'll feel mush better. Like me, I ffeel great!");
+    ~chatplayer("<p,neutral>You're drunk, aren't you?");
+    ~chatnpc("<p,neutral>I'm jus' relaxshed, mate.");
+    ~chatplayer("<p,neutral>I'm not sure I want to be as relaxed as you are.");
+    ~chatnpc("<p,neutral>Youze'll never be as relaxshed as as I am, I worked hard to get this relaxshed.");
+    ~chatplayer("<p,neutral>Clearly...");
+    return;
+}
+if ($option = 2) {
+    $option = ~p_choice4_header("How does resting work?", 1, "What's special about resting by a musician?", 2, "Can you summarise the effects for me?", 3, "That's all for now.", 4, "Can I ask you some questions about resting?");
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>So how does resting work?");
+        ~chatnpc("<p,neutral>Well, youze sit down and resht. Then you feel better. Mush better.");
+        ~chatnpc("<p,neutral>If youze are lissening to my relaxshing moozik then iss even bettar. Relaxshing moozik, like mine.");
+        ~chatplayer("<p,neutral>Right; that's nice and clear. Thanks.");
+        return;
+    }
+    if ($option = 2) {
+        ~chatplayer("<p,neutral>What's special about resting by a musician?");
+        ~chatnpc("<p,neutral>Moozik's great! My moozik is the bessht. Mush more relaxshing than those else.");
+        return;
+    }
+    if ($option = 3) {
+        ~chatplayer("<p,neutral>Can you summarise the effects for me?");
+        ~chatnpc("<p,neutral>Yeshh, 'course. 'f youze sit down you resht. Moozik make reshting better.");
+        return;
+    }
+}
+~chatplayer("<p,neutral>That's all for now.");
+~chatnpc("<p,neutral>Fanks. Sshtay relaxshed!");
+
+// Transcript:Goblin bard: "Who are you?" comes back to the menu; the
+// transcript does not say where the resting answers lead, so each ends the
+// talk here.
+[label,goblin_musician_talk]
+while (true) {
+    def_int $option = ~p_choice3("Who are you?", 1, "Can I ask you some questions about resting?", 2, "That's all for now.", 3);
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>Who are you?");
+        ~chatnpc("<p,neutral>Me Thump-Thump. Me make thump-thumps with thump-thump drum. Other goblins listen.");
+    } else {
+        if ($option = 2) {
+            $option = ~p_choice4_header("How does resting work?", 1, "What's special about resting by a musician?", 2, "Can you summarise the effects for me?", 3, "That's all for now.", 4, "Can I ask you some questions about resting?");
+            if ($option = 1) {
+                ~chatplayer("<p,neutral>So how does resting work?");
+                ~chatnpc("<p,neutral>You stoopid. Goblin sit down, goblin rest, goblin feel better.");
+                return;
+            }
+            if ($option = 2) {
+                ~chatplayer("<p,neutral>What's special about resting by a musician?");
+                ~chatnpc("<p,neutral>Drumming good! Make you feel better, boom booms make you run longer!");
+                return;
+            }
+            if ($option = 3) {
+                ~chatplayer("<p,neutral>Can you summarise the effects for me?");
+                ~chatnpc("<p,neutral>Wot? You sit down, you rest. Listen to Thump-Thump is better.");
+                return;
+            }
+        }
+        ~chatplayer("<p,neutral>That's all for now.");
+        ~chatnpc("<p,neutral>You listen to boom boom. Good!");
+        return;
+    }
+}
+
+// ── Listen-to ──────────────────────────────────────────────────────────────
+
+[apnpc3,rest_musician_lumbridge_castle] @musician_listen;
+[apnpc3,rest_musician_draynor] @musician_listen;
+[apnpc3,rest_musician_falador_south] @musician_listen;
+[apnpc3,musician_5442] @musician_listen;
+[apnpc3,rest_musician_ice_mountain_east] @musician_listen;
+[apnpc3,rest_musician_varrock_west] @musician_listen;
+[apnpc3,rest_musician_varrock_lumberyard] @musician_listen;
+[apnpc3,rest_musician_varrock_southeast] @musician_listen;
+[apnpc3,rest_musician_eagles_peak] @musician_listen;
+[apnpc3,rest_musician_fishing_guild] @musician_listen;
+[apnpc3,rest_musician_khazard_fight_arena] @musician_listen;
+[apnpc3,rest_musician_catherby] @musician_listen;
+[apnpc3,rest_musician_khazard_tgv] @musician_listen;
+[apnpc3,rest_musician_al_kharid] @musician_listen;
+[apnpc3,rest_musician_shantay] @musician_listen;
+[apnpc3,musician_8710] @musician_listen;
+[apnpc3,musician_8711] @musician_listen;
+[apnpc3,rest_musician_miscellania] @musician_listen;
+[apnpc3,rest_musician_relekka_road] @musician_listen;
+[apnpc3,rest_musician_golden_apple_tree] @musician_listen;
+[apnpc3,rest_musician_karamja_north] @musician_listen;
+[apnpc3,rest_musician_karamja_south] @musician_listen;
+[apnpc3,rest_musician_morytania_north] @musician_listen;
+[apnpc3,rest_musician_mort_myre] @musician_listen;
+[apnpc3,elf_musician] @musician_listen;
+[apnpc3,rest_musician_wilderness_north] @musician_listen;
+[apnpc3,rest_musician_wilderness_west] @musician_listen;
+[apnpc3,goblin_musician] @musician_listen;
+
+// Rest: "within 3 squares of a Musician" (Musician 544568); the player walks
+// to within ^musician_listen_range.
+[label,musician_listen]
+if (npc_range(coord) > ^musician_listen_range) {
+    p_aprange(^musician_listen_range);
+    return;
+}
+facesquare(npc_coord);
+~rest_start(^player_run_rest_musician);
+
+// ── Resting ────────────────────────────────────────────────────────────────
+
+// Whether npc_type is one of the resting musicians, for the orb's Rest.
+[proc,npc_is_musician]()(boolean)
+switch_npc (npc_type) {
+    case rest_musician_lumbridge_castle, rest_musician_draynor, rest_musician_falador_south, musician_5442, rest_musician_ice_mountain_east, rest_musician_varrock_west, rest_musician_varrock_lumberyard, rest_musician_varrock_southeast, rest_musician_eagles_peak, rest_musician_fishing_guild, rest_musician_khazard_fight_arena, rest_musician_catherby, rest_musician_khazard_tgv, rest_musician_al_kharid, rest_musician_shantay, musician_8710, musician_8711, rest_musician_miscellania, rest_musician_relekka_road, rest_musician_golden_apple_tree, rest_musician_karamja_north, rest_musician_karamja_south, rest_musician_morytania_north, rest_musician_mort_myre, elf_musician, rest_musician_wilderness_north, rest_musician_wilderness_west, goblin_musician :
+        return(true);
+}
+return(false);
+
+// The orb's Rest (run.rs2): by a musician it is Listen-to's rest, facing him.
+[proc,rest_here]
+npc_findallany(coord, ^musician_listen_range, ^vis_off);
+while (npc_findnext = true) {
+    if (~npc_is_musician = true) {
+        facesquare(npc_coord);
+        ~rest_start(^player_run_rest_musician);
+        return;
+    }
+}
+~rest_start(^player_run_rest);
+
+// Sits the player down in one of the three poses. Rest 549877: no resting
+// while poisoned or under attack.
+[proc,rest_start](int $mode)
+if (%poison > 0 | add(%lastcombat, 8) > map_clock) {
+    return;
+}
+def_int $prev = ~rest_prev_run;
+def_int $pos = calc(random(3) + 1);
+// The render anims (BAS) 1549-1551 loop the seated poses; readyanim takes the
+// BAS id as an int.
+def_int $bas = 1549;
+if ($pos = 1) {
+    anim(seq_5713, 0);
+} else if ($pos = 2) {
+    anim(seq_11786, 0);
+    $bas = 1550;
 } else {
-    ~chatplayer("<p,neutral>No thanks, I'm good.")
+    anim(seq_2716, 0);
+    $bas = 1551;
+}
+readyanim($bas);
+buildappearance(worn);
+%option_run = $mode;
+if ($prev = ^player_run_on) {
+    settimer(rest_was_running, 30000);
+}
+walktrigger(rest_clicked);
+settimer(rest, 1, coord, $mode, $pos, runenergy, map_clock);
+
+// The orb's mode before the rest (walk 0 or run 1). Resting again while
+// resting keeps the first rest's.
+[proc,rest_prev_run]()(int)
+if (%option_run < ^player_run_rest) {
+    return(%option_run);
+}
+if (gettimer(rest_was_running) ! -1) {
+    return(^player_run_on);
+}
+return(^player_run_off);
+
+// Set for as long as a rest that began in run mode lasts; it does nothing.
+[timer,rest_was_running]
+return;
+
+// A click on the ground or the minimap stands the player up on the spot, and he
+// sets off the tick after: in a recording of 2009-06-13 (5RgtBEdrWkk, three
+// times; the clearest 123.2-125.2 s) he rises where he sat and takes his first
+// step a tick later. Recordings of 2010-11-20 (VT53-sjWAXQ, 27.5-28.8 s) and
+// 2011-03-17 (uyt93ujCcPE, 43.3 s) show no rise; the seqs are the same bytes in
+// every cache from 2009-06-22 to 2011-11-26. A click that sends him off to an
+// npc, loc, obj or player ends the rest with his first step, without the rise:
+// no recording of one was found.
+// Talk-to must not end it (Rest 549877), but the engine fires the walktrigger
+// for that too, before it knows whether he will move. So the walktrigger arms
+// itself again, and goes by when it fires:
+// - before the rest's timer has run this tick: a click on the ground or the
+//   minimap. The timer, next in the tick and still ahead of the first step,
+//   stands him up if the click has a route (busy2; the engine finds it once
+//   the walktrigger has run).
+// - after it, a click on an npc, loc, obj or player: once when the engine
+//   tries the op where he stands, which Talk-to beside the musician gets no
+//   further than, and again as he sets off to reach it.
+// rest_ground and rest_op are only marks of the tick they were set on.
+[walktrigger,rest_clicked]
+if (gettimer(rest) = -1) {
+    return;
+}
+if (gettimer(rest) = map_clock & gettimer(rest_op) = map_clock) {
+    ~rest_stand;
+    return;
+}
+if (gettimer(rest) = map_clock) {
+    settimer(rest_op, 1);
+} else {
+    settimer(rest_ground, 1);
+}
+walktrigger(rest_clicked);
+
+[timer,rest_op] cleartimer(rest_op);
+
+[timer,rest_ground] cleartimer(rest_ground);
+
+// An action other than talking ends the rest (Rest 549877): the combat
+// scripts call this when the player starts an attack, which, on a target
+// beside him, never makes the walktrigger fire a second time.
+[proc,rest_end]
+if (gettimer(rest) ! -1) {
+    ~rest_stand;
+}
+
+// Ends the rest: the standing pose, and the orb its mode back.
+[proc,rest_stand]
+if (%option_run >= ^player_run_rest) {
+    %option_run = ~rest_prev_run;
+}
+cleartimer(rest);
+cleartimer(rest_op);
+cleartimer(rest_ground);
+cleartimer(rest_was_running);
+walktrigger(null);
+~update_bas;
+
+// Each tick of a rest. Run energy (units of 1/100%, a tick 0.6 s) goes up to
+// $energy, what the last tick left him, plus the tick's total, so whatever
+// the engine's own regen gave him meanwhile is part of it:
+// - by a musician, from 2.28 a tick at agility 1 (3.8%/s, Rest 549877) to
+//   3.33 at 75 (full in 18 s, Musician 544568), then to 4.00 at 99 (full in
+//   about 15 s, Energy 530965), straight between those;
+// - resting alone, 28/38 of that (2.8%/s against 3.8%/s at agility 1);
+// - on a free world as at agility 1: the update "caused Agility to
+//   offer no extra benefits on Free-to-play worlds" (Agility 4281185,
+//   2011-05-15).
+// Life points: one more each 10 ticks resting (twice the normal rate), two
+// more by a musician (three times; Minimap 543217).
+[timer,rest](coord $start, int $mode, int $pos, int $energy, int $last)
+if (%option_run ! $mode) {
+    cleartimer(rest);
+    cleartimer(rest_was_running);
+    return;
+}
+if (coord ! $start) {
+    // Moved off the square without a click: a teleport, or a script's walk.
+    // The seated pose's seq still loops on the new square, so it is cleared.
+    // A timer skipped a tick ($last) means a script held him (a teleport
+    // spell's p_delay): it owns his anims, its arrival anim included, and is
+    // not cut off.
+    ~rest_stand;
+    if (map_clock = calc($last + 1)) {
+        anim(null, 0);
+    }
+    return;
+}
+if (gettimer(rest_ground) = map_clock & busy2 = true) {
+    // The pose's standing-up seq. A step on the same tick cuts it off at once
+    // (postanim_move=abortanim), so the route is dropped and the walk to the
+    // tile clicked starts the tick after.
+    def_coord $click = last_coord;
+    if ($pos = 1) {
+        anim(seq_5748, 0);
+    } else if ($pos = 2) {
+        anim(seq_11788, 0);
+    } else {
+        anim(seq_2921, 0);
+    }
+    ~rest_stand;
+    if ($click = null) {
+        return;
+    }
+    p_walk(coord);
+    p_delay(0);
+    p_walk($click);
+    return;
+}
+def_int $agility = 1;
+if (map_members = ^true) {
+    $agility = stat_base(agility);
+}
+def_int $total;
+if ($agility <= 75) {
+    $total = calc(228 + ($agility - 1) * 105 / 74);
+} else {
+    $total = calc(333 + ($agility - 75) * 67 / 24);
+}
+if ($mode = ^player_run_rest) {
+    $total = calc($total * 28 / 38);
+}
+// Energy lost since the last tick stays lost.
+def_int $target = calc(min($energy, runenergy) + $total);
+if (runenergy < $target) {
+    healenergy(calc($target - runenergy));
+}
+settimer(rest, 1, $start, $mode, $pos, runenergy, map_clock);
+def_int $clock = modulo(map_clock, 10);
+if ($clock = 0 | ($mode = ^player_run_rest_musician & $clock = 5)) {
+    ~heal_lifepoints(1);
 }

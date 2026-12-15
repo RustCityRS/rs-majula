@@ -14,6 +14,7 @@ if (($attackrange <= 1 & ~player_in_combat_check = false) | npc_range(coord) > $
 @player_combat_start;
 
 [label,player_combat_start]
+~rest_end;
 if (~player_in_combat_check = false) {
     return;
 }
@@ -38,6 +39,7 @@ if (($attackrange <= 1) | npc_range(coord) > $attackrange) {
 @player_combat_start_nomulti;
 
 [label,player_combat_start_nomulti]
+~rest_end;
 if (~sa_enabled = true) {
     @player_special_attack;
 }
