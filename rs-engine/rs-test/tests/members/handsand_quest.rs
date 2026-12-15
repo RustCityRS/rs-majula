@@ -843,6 +843,12 @@ fn the_rose_lens_on_the_counter_from_the_doorway_gives_the_serum() {
         assert!(engine.harness_player(client.pid).is_some(), "gone after the first use");
         assert_eq!(held(engine, &client, "handsand_truthserum"), 0);
         assert_eq!(held(engine, &client, "handsand_rose_lens"), 1);
+        // Open the shop door from outside, then stand in its doorway.
+        engine.harness_telejump(client.pid, DOORWAY.0 + 1, 0, DOORWAY.1);
+        settle(engine, &mut client, 3);
+        let door = engine.cache.locs.get_by_debugname("fai_portsarim_door_closed").unwrap().id;
+        client.op_loc(1, DOORWAY.0, DOORWAY.1, door);
+        settle(engine, &mut client, 6);
         engine.harness_telejump(client.pid, DOORWAY.0, 0, DOORWAY.1);
         settle(engine, &mut client, 3);
         assert!(engine.harness_player(client.pid).is_some(), "gone after the telejump");
