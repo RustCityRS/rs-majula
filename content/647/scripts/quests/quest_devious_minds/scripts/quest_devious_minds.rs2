@@ -267,12 +267,9 @@ if (%devious_main = ^devious_seen_cutscene | %devious_main = ^devious_searched_m
 }
 
 // Sir Tiffy Cashien (rd_teleporter_guy), Falador park.
-[opnpc1,rd_teleporter_guy]
-if (%devious_main ! ^devious_told_tiffy) {
-    // No source found: Tiffy's other lines (Recruitment Drive, Wanted!) are not built.
-    ~chatnpc("<p,neutral>Good day, Proselyte. Is there anything I can do for you?");
-    return;
-}
+// One handler per trigger: quest_wanted/scripts/wanted_tiffy.rs2's [opnpc1,rd_teleporter_guy] jumps here
+// while the report is due.
+[label,devious_tiffy_report]
 // The transcript is from 2026: whether 2011 opened with these two lines is not known.
 ~chatnpc("<p,happy>Jolly good show on getting into the White Knights, what?");
 ~chatnpc("<p,neutral>Good day, Proselyte. Is there anything I can do for you?");
