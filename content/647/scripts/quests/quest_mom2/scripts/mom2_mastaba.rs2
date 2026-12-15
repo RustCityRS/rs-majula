@@ -10,6 +10,11 @@ mes("You enter the passageway, a chill passes through your body as you pass unse
 p_telejump(0_23_77_28_10);
 
 [oploc1,mom2_stairs_up]
+// The lower level (map square 0_23_75) climbs to the upper level; the upper level's exits to the surface.
+if (coordx(coord) < 1536 & coordz(coord) < 4864) {
+    p_telejump(0_23_77_10_16);
+    return;
+}
 p_telejump(0_54_47_36_13);
 
 [oploc1,mom2_stairs_down]
@@ -24,6 +29,7 @@ if (%mom2_main < ^mom2_translated) {
 %mom2_down_stairs_flag = 1;
 mes("You descend further, where life and breath have not been in centuries.");
 p_telejump(0_23_75_20_56);
+mes("You emerge into the upper regions of the tomb complex.");
 
 [oploc1,mom2_dungeon_slide_door]
 if (add(%lastcombat, 8) > map_clock) {
