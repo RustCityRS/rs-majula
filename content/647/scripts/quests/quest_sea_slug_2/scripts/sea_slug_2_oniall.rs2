@@ -29,6 +29,23 @@ if (%slug2_main = ^slug2_started) {
 } else if (%slug2_main = ^slug2_met_oniall) {
     ~chatplayer("<p,neutral>Excuse me Col. O'Niall. I need some more information.");
     ~chatnpc("<p,quiz>What do you want to know?");
+} else if (%slug2_main = ^slug2_asked_people & %slug2_npc_alltrack = 7) {
+    // "Talking to Col. O'Niall after talking to Holgart, Mayor Hobb and Brother Maledict".
+    ~chatnpc("<p,quiz>So <text_gender("boy", "girl")>, what have you learned?");
+    ~chatplayer("<p,neutral>Something is definitely very wrong here.");
+    ~chatplayer("<p,neutral>Mayor Hobb has confiscated Holgart's boat and given it to someone else.");
+    ~chatplayer("<p,neutral>As well as this, there's something very... fishy about him.");
+    ~chatnpc("<p,quiz>Hmm, fishy you say. Anything else?");
+    ~chatplayer("<p,neutral>Yes, Brother Maledict is worried that his congregation is being led astray.");
+    ~chatnpc("<p,quiz>Did he say anything more?");
+    ~chatplayer("<p,neutral>The shrine to the west of the village has been consecrated to Saradomin for centuries.");
+    ~chatplayer("<p,neutral>However, last time he was there, there was a very definite unpleasant feeling in the air.");
+    ~chatnpc("<p,neutral>Sounds like this shrine needs a thorough investigation.");
+    ~chatnpc("<p,neutral>I recommend taking a good look down there - see if anything is amiss.");
+    ~chatplayer("<p,happy>I was thinking the same thing. I'll get right on it.");
+    %slug2_main = ^slug2_shrine_task;
+    ~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
+    ~chatnpc("<p,quiz>Anything else I can do for you?");
 } else {
     ~chatnpc("<p,quiz>Anything new to report?");
     ~chatplayer("<p,quiz>Not yet, but I was wondering if I could ask you some more questions?");

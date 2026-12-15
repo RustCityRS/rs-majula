@@ -1,5 +1,5 @@
 // No source found for the journal wording: the cache has no journal text and the transcript has
-// none. Stages follow quest_sea_slug_2.constant.
+// none; stage 4 (the shrine task) is in the same position. Stages follow quest_sea_slug_2.constant.
 [label,questlist_slug2]
 def_string $text;
 if (%slug2_main = ^slug2_not_started) {
@@ -10,7 +10,9 @@ if (%slug2_main = ^slug2_not_started) {
     $text = "@dbl@Sir Tiffy Cashien has sent me to report to @dre@Col. O'Niall@dbl@ in @dre@Witchaven@dbl@, east of Ardougne.";
 } else if (%slug2_main = ^slug2_met_oniall) {
     $text = "@str@I have met Col. O'Niall in Witchaven.|@dbl@I should ask him who the important people in @dre@Witchaven@dbl@ are.";
-} else {
+} else if (%slug2_main = ^slug2_asked_people) {
     $text = "@str@Col. O'Niall has told me who is important in Witchaven.|@dbl@I should investigate @dre@Witchaven@dbl@.";
+} else {
+    $text = "@str@I have told Col. O'Niall what I learned in Witchaven.|@dbl@I should investigate the @dre@shrine@dbl@ to the west of the village.";
 }
 ~quest_journal("The Slug Menace", $text);

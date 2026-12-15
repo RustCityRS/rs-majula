@@ -1,0 +1,345 @@
+// The Slug Menace, part 2: the Witchaven investigation. Every line is the runescape.wiki
+// transcript "Transcript:The Slug Menace" (Talking to Witchaven villagers, Mayor Hobb, Savant after
+// talking to Mayor Hobb, Holgart, Brother Maledict, Jeb). Single-source, written after 2011.
+// The varpbits slug2_npc_track1, 2 and 3 (quest_slug2 bits 11 to 13, cache varpbit) are the three
+// people the player has spoken to; slug2_npc_alltrack covers all three. The cache names say nothing of
+// which bit is which person: track1 is Holgart (the cache multinpc slug2_holgart_jeb is on
+// slug2_npc_track1 and shows Jeb once it is set), track2 Hobb and track3 Maledict are unsourced.
+// slug2_scan_mayor (bits 17 to 18): 0 not asked, 1 the Savant asked for a scan, 2 scanned (values
+// unsourced).
+
+// Mayor Hobb (cache npc slug2_hobb, a multinpc on slug2_main: stage2 for 0 to 11, stage3 for 12 to 13).
+[opnpc1,slug2_hobb] @slug2_hobb_talk;
+[opnpc1,slug2_hobb_stage2] @slug2_hobb_talk;
+[opnpc1,slug2_hobb_stage3] @slug2_hobb_talk;
+
+[label,slug2_hobb_talk]
+if (%slug2_npc_track2 = 0) {
+    ~chatnpc("<p,happy>Well hello there; welcome to our little village. Pray, stay a while.");
+    ~chatplayer("<p,happy>Good day to you. Would you be the Mayor?");
+    ~chatnpc("<p,neutral>Indeed. Mayor Eustace Hobb, in fact. Do you like our home?");
+    ~chatplayer("<p,neutral>It's certainly very quiet.");
+    ~chatnpc("<p,neutral>Yes, quiet and undisturbed. Just how we like it.");
+    ~chatnpc("<p,quiz>Tell me, what brings you to Witchaven?");
+    def_int $reason = ~p_choice3("I'm here to relax.", 1, "I'm just looking around.", 2, "I'm here to fish.", 3);
+    if ($reason = 1) {
+        ~chatplayer("<p,neutral>I'm here to relax.");
+    } else if ($reason = 2) {
+        ~chatplayer("<p,neutral>I'm just looking around.");
+    } else {
+        ~chatplayer("<p,neutral>I'm here to fish.");
+    }
+    ~chatnpc("<p,happy>That's good, yes, that's good.|Witchaven is a nice quiet village - very relaxing, good fishing.");
+    ~chatplayer("<p,quiz>Are you alright? You seem a little, hazy.");
+    ~chatnpc("<p,neutral>It's nothing, I'm just a little tired at the moment. So much work, so much to do.");
+    ~chatplayer("<p,quiz>Really, what are you working on?");
+    ~chatnpc("<p,neutral>To the West, the shrine needs... work, yes work. Things must be made better.");
+    ~chatplayer("<p,neutral>Well, um. Yes. Indeed. I'm sure Saradomin would be pleased.");
+    ~chatnpc("<p,quiz>Saradomin... Why are you really here?");
+    ~chatplayer("<p,neutral>Like I said, I'm here to...");
+    ~chatnpc("<p,quiz>Are you sure that's the only reason you are here, Player?");
+    ~chatplayer("<p,neutral>Well, I'm also here to visit a friend, Jake O'Niall.");
+    ~chatnpc("<p,happy>Ahh, then this all makes sense. Yes, this is very good.");
+    ~chatplayer("<p,quiz>Err, how did you know my name?");
+    ~chatnpc("<p,neutral>You told me when you came in.");
+    ~chatplayer("<p,neutral>No, no I didn't.");
+    ~chatnpc("<p,neutral>It does not matter. One of my... villagers, must have mentioned that you are here.");
+    ~chatnpc("<p,quiz>Is there anything else you need to know?");
+    if (%slug2_main >= ^slug2_started & %slug2_main < ^slug2_complete) {
+        %slug2_npc_track2 = 1;
+    }
+} else {
+    ~chatnpc("<p,happy>Hello again, Player.");
+    ~chatnpc("<p,quiz>Is there anything else you need to know?");
+}
+@slug2_hobb_options;
+
+[label,slug2_hobb_options]
+def_int $option = ~p_choice4("What can you tell me about Witchaven?", 1, "What improvements are you making to the shrine?", 2, "Do you know you look very ill?", 3, "Nothing at the moment thanks.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>What can you tell me about Witchaven?");
+    ~chatnpc("<p,neutral>The land has seen much sorrow, much loss.");
+    ~chatplayer("<p,quiz>Are you talking about the Fishing Platform?");
+    ~chatnpc("<p,quiz>Fishing Platform? Oh yes, that. No.|The platform will do much for this place.");
+    ~chatnpc("<p,neutral>The platform heralds a new beginning for Witchaven, undreamed of by those that built it.");
+    ~chatplayer("<p,quiz>I thought it took away all the trade?");
+    ~chatnpc("<p,neutral>This is true, but it has brought us so much more in return, so much more.");
+    ~chatplayer("<p,quiz>Hmm, and I thought the village hated the Fishing Platform.");
+    ~chatnpc("<p,neutral>It was... a necessary step.");
+    ~chatnpc("<p,quiz>Is there anything else you need to know?");
+    @slug2_hobb_options;
+} else if ($option = 2) {
+    ~chatplayer("<p,quiz>What improvements are you making to the shrine?");
+    ~chatnpc("<p,happy>Ahh, the shrine - the future, our destiny, our heritage.");
+    ~chatplayer("<p,quiz>How so?");
+    ~chatnpc("<p,neutral>That which the shrine holds can unlock a new path for all the village of Witchaven.|And in time the whole of Gielinor.");
+    ~chatplayer("<p,shock>Wow, the whole of Gielinor? I thought it was just some old shrine to Saradomin.");
+    ~chatnpc("<p,neutral>The history of that shrine should not be overlooked. It is ancient beyond your knowledge and much that shaped our history is contained within its walls.");
+    ~chatplayer("<p,happy>Sounds like a very interesting place. I may have to take a look.");
+    ~chatnpc("<p,neutral>There is much to be done before it is opened.");
+    ~chatplayer("<p,quiz>So it's not completed yet?");
+    ~chatnpc("<p,neutral>When you are ready, it may be that you will be unable to keep yourself away.");
+    ~chatplayer("<p,neutral>You know, you really are a strange person.");
+    ~chatnpc("<p,quiz>Is there anything else you need to know?");
+    @slug2_hobb_options;
+} else if ($option = 3) {
+    ~chatplayer("<p,quiz>Do you know you look very ill?");
+    ~chatnpc("<p,quiz>Ill? No, merely tired.");
+    ~chatplayer("<p,neutral>But you've turned a slightly sickly colour.");
+    ~chatnpc("<p,neutral>A touch of food poisoning perhaps.");
+    ~chatnpc("<p,neutral>This has been known to turn the face and give the impression of severe illness.");
+    ~chatplayer("<p,neutral>I've seen food poisoning. People normally don't look like... that.");
+    ~chatnpc("<p,neutral>Time is all that is needed. Yes, time to... get better.");
+    ~chatplayer("<p,neutral>Well, I hope you get better soon.");
+    ~chatnpc("<p,neutral>Soon, all will be well again. Have no fear.");
+    ~chatnpc("<p,quiz>Is there anything else you need to know?");
+    @slug2_hobb_options;
+} else {
+    ~chatplayer("<p,neutral>Nothing at the moment thanks.");
+    ~chatnpc("<p,neutral>Then please feel free to stay in our village a while longer.|Farewell.");
+    // The Savant calls once the Mayor has been spoken to (no source for who triggers it at a
+    // stage below the first, so it only runs while the quest is on).
+    if (%slug2_scan_mayor = 0 & %slug2_main >= ^slug2_started & %slug2_main < ^slug2_complete) {
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Player, hang on a moment.");
+        ~chatplayer("<p,quiz>What's up Savant?");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Something about the way the Mayor is acting is a bit fishy.");
+        ~chatplayer("<p,neutral>No, really? And there was me thinking he was a model citizen.");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>There's no need to be sarcastic.");
+        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I need to take some readings. Can you scan the Mayor for me please?");
+        ~chatplayer("<p,neutral>Sure thing, one moment.");
+        %slug2_scan_mayor = 1;
+    }
+}
+
+// Scanning the Mayor with the Commorb v2 (cache obj slug2_crystal_ball iop1 Scan) while he is near.
+[opheld1,slug2_crystal_ball]
+if (%slug2_main < ^slug2_started | %slug2_main >= ^slug2_complete | %slug2_scan_mayor ! 1) {
+    // No source found for what a scan says when there is nothing to scan.
+    return;
+}
+if (npc_find(coord, slug2_hobb, 8, 0) = false) {
+    return;
+}
+%slug2_scan_mayor = 2;
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Okay, Player, I'm looking at the scan results now.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Hmm, that's odd. He doesn't seem possessed by any spirits and I can detect no residual magic around him.");
+~chatplayer("<p,quiz>But?");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>The CommOrb must need calibrating as I can register two life forms present at his location.");
+~chatplayer("<p,quiz>Are you sure you're not just reading me?");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I could have been but I doubt it. Hmm, I'll continue to analyze the results and see what I can come up with.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Savant out.");
+
+// Brother Maledict (cache npc slug2_maledict, a multinpc on slug2_main: stage1 for 0 to 7, stage2 after).
+[opnpc1,slug2_maledict] @slug2_maledict_talk;
+[opnpc1,slug2_maledict_stage1] @slug2_maledict_talk;
+[opnpc1,slug2_maledict_stage2] @slug2_maledict_talk;
+
+[label,slug2_maledict_talk]
+if (%slug2_npc_track3 = 0) {
+    ~chatplayer("<p,happy>Good day to you, sir.");
+    ~chatnpc("<p,happy>And a good day to you my <text_gender("son", "daughter")>.");
+    ~chatnpc("<p,happy>I am Brother Maledict, at your service.");
+    ~chatplayer("<p,quiz>Player, at yours. How are you?");
+    ~chatnpc("<p,neutral>Well, to be perfectly honest with you, I am a little concerned.");
+    ~chatplayer("<p,quiz>Really, what's up?");
+    ~slug2_maledict_worry;
+    ~chatplayer("<p,neutral>Well, that would make sense. Hmm, one more thing.");
+    if (%slug2_main >= ^slug2_started & %slug2_main < ^slug2_complete) {
+        %slug2_npc_track3 = 1;
+    }
+} else {
+    ~chatplayer("<p,happy>Good day to you, Brother Maledict.");
+    ~chatnpc("<p,happy>And a good day to you again, Player.|How can I help?");
+}
+@slug2_maledict_options;
+
+[proc,slug2_maledict_worry]
+~chatnpc("<p,sad>It's my congregation. They seem to be drifting away from me.");
+~chatnpc("<p,sad>With all the hardships this small village has endured in the past few years, the people of Witchaven have never needed the solace of Saradomin more.");
+~chatplayer("<p,neutral>Well that's understandable.");
+~chatnpc("<p,neutral>Yes indeed. However, less and less people have been attending my services lately.");
+~chatplayer("<p,quiz>I can see why that would worry you. Do you have any idea why they would not attend?");
+~chatnpc("<p,neutral>The only thing I can think of, is that the Mayor has asked them to help improve the shrine.");
+
+[label,slug2_maledict_options]
+// The transcript adds a fifth option for a player who has completed Cold War (the penguin question,
+// after which Maledict ends the conversation); Cold War is not built, so it is left out.
+def_int $option = ~p_choice4("Tell me again, what's worrying you?", 1, "What can you tell me about the shrine?", 2, "Tell me about the people of Witchaven.", 3, "That's enough for now.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>Tell me again, what's worrying you?");
+    ~slug2_maledict_worry;
+    ~chatnpc("<p,quiz>Anything else I can help you with?");
+    @slug2_maledict_options;
+} else if ($option = 2) {
+    ~chatplayer("<p,quiz>What can you tell me about the shrine?");
+    ~chatnpc("<p,happy>Ah yes, one of the wonders of Witchaven. That particular shrine has existed since before Witchaven was even founded.");
+    ~chatplayer("<p,shock>Wow! Now that is old.");
+    ~chatnpc("<p,neutral>Over one hundred and fifty years old in fact.");
+    ~chatnpc("<p,neutral>The role I now fulfill was originally given to one of the Temple Guardians, but in time that has been delegated to one of the ordained, such as myself.");
+    ~chatnpc("<p,neutral>The shrine was abandoned when the village came into being.|Since then it has fallen into disrepair and other less savoury elements have moved in.");
+    ~chatplayer("<p,quiz>You must be pleased that the Mayor is renovating the shrine.");
+    ~chatnpc("<p,neutral>Well yes, it came as something of a pleasant shock. I only hope he will let me visit it soon.");
+    ~chatnpc("<p,neutral>He wants me to wait until it's ready to unveil.");
+    ~chatnpc("<p,quiz>Anything else I can help you with?");
+    @slug2_maledict_options;
+} else if ($option = 3) {
+    ~chatplayer("<p,quiz>Tell me about the people of Witchaven.");
+    ~chatnpc("<p,happy>Ah, the people of Witchaven are the salt of the earth. Hardworking and very generous. Well, usually that is.");
+    ~chatplayer("<p,quiz>Not anymore?");
+    ~chatnpc("<p,neutral>Oh, most of them certainly. It's just that something has changed over the past few weeks.");
+    ~chatnpc("<p,neutral>It's nothing I can put my finger on. My flock aren't exactly unfriendly anymore, just different.");
+    ~chatplayer("<p,quiz>How so?");
+    ~chatnpc("<p,neutral>Well, they used to be very rigorous in attending my services. Now they seem almost apathetic.");
+    ~chatnpc("<p,neutral>They wander around the village in a listless state, everyone except the Mayor that is.");
+    ~chatnpc("<p,neutral>Since the opening of the Fishing Platform he was a man beset by worries.|The only thing that occupied his mind was how to rescue his village from financial collapse.");
+    ~chatnpc("<p,neutral>Ordinarily, I would welcome his new found drive and energy, especially as it is directed towards renovating the shrine.");
+    ~chatnpc("<p,sad>I'm not sure but something about him has me worried.");
+    ~chatplayer("<p,quiz>Perhaps he thinks the shrine could bring new interest to the village?");
+    ~chatnpc("<p,neutral>Perhaps. Maybe I'm being a little paranoid.|I'll give it some thought.");
+    ~chatnpc("<p,quiz>In the meantime, is there anything else I can help you with?");
+    @slug2_maledict_options;
+} else {
+    ~chatplayer("<p,neutral>That's enough for now.");
+    ~chatnpc("<p,happy>Peace be with you child.");
+}
+
+// Holgart at Witchaven (called from the top of [opnpc1,holgartland] in holgart_ardougne.rs2 while
+// the quest is on and the player has been sent to the people of the town).
+[label,slug2_holgart_talk]
+if (%slug2_npc_track1 = 1) {
+    ~chatnpc("<p,sad>I don't know what to do without my boat.");
+    return;
+}
+~chatplayer("<p,happy>Hello again, Holgart.");
+~chatnpc("<p,happy>Well, hello again m'hearty. How're yer fare?");
+~chatplayer("<p,neutral>Busy as always. Is everything okay?");
+~chatnpc("<p,sad>'Fraid not <text_gender("lad", "lass")>. I've been washed up and left to dry.");
+~chatplayer("<p,quiz>Pardon?");
+~chatnpc("<p,sad>Scuppered I am, keelhauled and bottomed out.");
+~chatplayer("<p,quiz>What?");
+~chatnpc("<p,sad>I'm destitute. I can sail no more.");
+~chatplayer("<p,shock>Oh my, that's terrible!|What happened?");
+~chatnpc("<p,sad>About two weeks ago, I was hauled up in front of the Mayor and he tells me I've broken his new 'Articles of sailing'.");
+~chatnpc("<p,sad>He tells me that under his new laws my boat is forfeit.");
+~chatplayer("<p,quiz>He took your boat?");
+~chatnpc("<p,sad>Aye. The Mayor has given it to Jeb Wormwood. He is running the boat to the Fishing Platform now.");
+~chatnpc("<p,neutral>Speaking of which, since you were last there it's got a might bit stranger. You really should take a look.");
+~chatplayer("<p,happy>I'll do that Holgart. I hope you get your boat back soon.");
+~chatnpc("<p,neutral>Aye. Fare thee well.");
+%slug2_npc_track1 = 1;
+
+// Jeb Wormwood (cache npc slug2_jeb, a multinpc on slug2_main: slug2_jeb_stage1 for 0 to 1, slug2_jeb_stage2
+// after). slug2_jeb_stage2 is also what slug2_holgart_jeb shows on the platform once slug2_npc_track1
+// is set; what Jeb says there is unsourced, so nothing runs for a player on the platform.
+[opnpc1,slug2_jeb] @slug2_jeb_talk;
+[opnpc1,slug2_jeb_stage1] @slug2_jeb_talk;
+[opnpc1,slug2_jeb_stage2] @slug2_jeb_talk;
+
+[label,slug2_jeb_talk]
+if (coordx(coord) >= 2752) {
+    return;
+}
+if (%slug2_npc_track1 = 0) {
+    ~chatnpc("<p,neutral>You are not part of us. Leave us alone.");
+    return;
+}
+~chatplayer("<p,quiz>I understand you can take me to the Fishing Platform.");
+~chatnpc("<p,neutral>Yes, we can do that. Board the boat and we shall depart.");
+~board_ardougne_to_fishing_platform;
+
+// Witchaven villagers (cache npcs slug2_villager{1,2,3}_stage1 and _stage2, multinpcs on slug2_main
+// through the _multi types the map spawns). The transcript gives five dialogues for each kind,
+// chosen at random; which stage turns a villager green is the cache's multinpc ranges.
+[opnpc1,slug2_villager1_stage1_multi] @slug2_villager_normal;
+[opnpc1,slug2_villager2_stage1_multi] @slug2_villager_normal;
+[opnpc1,slug2_villager3_stage1_multi] @slug2_villager_normal;
+[opnpc1,slug2_villager1_stage1] @slug2_villager_normal;
+[opnpc1,slug2_villager2_stage1] @slug2_villager_normal;
+[opnpc1,slug2_villager3_stage1] @slug2_villager_normal;
+[opnpc1,slug2_villager1_stage2_multi] @slug2_villager_green;
+[opnpc1,slug2_villager2_stage2_multi] @slug2_villager_green;
+[opnpc1,slug2_villager3_stage2_multi] @slug2_villager_green;
+[opnpc1,slug2_villager1_stage2] @slug2_villager_green;
+[opnpc1,slug2_villager2_stage2] @slug2_villager_green;
+[opnpc1,slug2_villager3_stage2] @slug2_villager_green;
+
+[label,slug2_villager_normal]
+def_int $r = random(5);
+if ($r = 0) {
+    ~chatplayer("<p,happy>Hello there.");
+    ~chatnpc("<p,quiz>Huh? Oh, hello.");
+    ~chatplayer("<p,quiz>Are you alright?");
+    ~chatnpc("<p,quiz>Uh? No... I, Uh, don't feel so good.");
+    ~chatplayer("<p,quiz>What happened to you?");
+    ~chatnpc("<p,quiz>Hmm? Oh... I, Uh, don't remember.");
+    ~chatplayer("<p,neutral>I think you'd best go and lie down.");
+    ~chatnpc("<p,quiz>What? Oh. Right. Yes.");
+} else if ($r = 1) {
+    ~chatplayer("<p,happy>Hello there.");
+    ~chatnpc("<p,happy>We're going away to leave you now.");
+    ~chatnpc("<p,happy>Goodbye, fare thee well,|Goodbye, fare thee well,");
+    ~chatnpc("<p,happy>We're going away to leave you now,");
+    ~chatnpc("<p,happy>Hoorah, me boys, we're homeward bound.");
+    ~chatplayer("<p,happy>Wow, nice shanty.");
+    ~chatnpc("<p,happy>Aye lad, it's not bad.");
+} else if ($r = 2) {
+    ~chatnpc("<p,shock>What is happening to the people in this town?");
+    ~chatplayer("<p,quiz>Wha...");
+    ~chatnpc("<p,shock>I mean, why are people acting so strange?");
+    ~chatplayer("<p,quiz>Who?");
+    ~chatnpc("<p,shock>People I've known for years are acting like they've never met me.");
+    ~chatplayer("<p,quiz>How?");
+    ~chatnpc("<p,shock>I think something bad is about to happen.");
+    ~chatplayer("<p,quiz>Excuse...");
+    ~chatnpc("<p,shock>I'm sorry, I'm too afraid to speak right now.|Goodbye");
+} else if ($r = 3) {
+    ~chatplayer("<p,happy>Hello there.");
+    ~chatnpc("<p,quiz>Have you seen a group of lads around here?");
+    ~chatplayer("<p,neutral>Um, not recently.");
+    ~chatnpc("<p,neutral>That's strange; we are supposed to be helping the Mayor today.");
+    ~chatnpc("<p,neutral>Ah well, never mind.|I'm sure I'll find them soon.");
+} else {
+    ~chatplayer("<p,happy>Hello there.");
+    ~chatnpc("<p,quiz>Hmm? Oh, hello there.");
+    ~chatplayer("<p,quiz>Are you okay? You seem a bit pre-occupied.");
+    ~chatnpc("<p,neutral>It's nothing stranger. No need to concern yourself.");
+}
+
+[label,slug2_villager_green]
+~chatplayer("<p,happy>Hello there.");
+~mesbox("Their eyes are staring vacantly into space.");
+p_delay(1);
+def_int $r = random(5);
+if ($r = 0) {
+    ~chatnpc("<p,neutral>She is close now... so close");
+    ~chatplayer("<p,quiz>Who is?");
+    ~chatnpc("<p,neutral>So close I can almost hear her.");
+    ~chatplayer("<p,quiz>Hear who?");
+    ~chatnpc("<p,neutral>. . .");
+} else if ($r = 1) {
+    ~chatnpc("<p,neutral>The family grows...");
+    ~chatplayer("<p,quiz>What?");
+    ~chatnpc("<p,neutral>Soon we will all be together...");
+    ~chatplayer("<p,quiz>Erm... I'll leave you to it then.");
+} else if ($r = 2) {
+    ~chatnpc("<p,neutral>Are you with us?");
+    ~chatplayer("<p,quiz>What do you mean?");
+    ~chatnpc("<p,neutral>No.");
+    ~chatplayer("<p,quiz>No what?");
+    ~chatnpc("<p,neutral>You are not with us.");
+} else if ($r = 3) {
+    ~chatnpc("<p,neutral>Can you see it?");
+    ~chatplayer("<p,quiz>Which 'it' are you referring to?");
+    ~chatnpc("<p,neutral>The light, the hot bright light.");
+    ~chatplayer("<p,quiz>What light?");
+    ~chatnpc("<p,neutral>It is all around us. Scalding, burning, blinding light.");
+    ~chatplayer("<p,neutral>Oh, you mean the sunlight.");
+    ~chatnpc("<p,neutral>Sunlight...");
+} else {
+    ~chatnpc("<p,happy>Well, hello there...");
+    ~chatplayer("<p,quiz>Hel...");
+    ~chatnpc("<p,happy>Welcome to our little village.");
+    ~chatplayer("<p,quiz>Than...");
+    ~chatnpc("<p,happy>Pray, stay a while.");
+    ~chatplayer("<p,neutral>You know, that seems like less and less of a good idea.");
+}

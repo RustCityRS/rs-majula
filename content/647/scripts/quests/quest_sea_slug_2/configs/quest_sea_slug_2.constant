@@ -1,4 +1,4 @@
-// slug2_main (varp quest_slug2 bits 0 to 13, quest config sea_slug_2, questpoints=1,
+// slug2_main (varp quest_slug2 bits 0 to 7, cache varpbit, quest config sea_slug_2, questpoints=1,
 // masterquestvarpbit=slug2_main,1,14, cache 786): the cache pins only 0, 1 and 14. The oniall
 // multinpc shows slug2_oniall_stage1 for 0 to 8, stage2 for 9 to 12 and the empty chair after (cache
 // npc config), which fixes where the quest's own order of 4 to 13 may fall. 2 and 3 are the order of
@@ -7,3 +7,7 @@
 ^slug2_started = 1
 ^slug2_met_oniall = 2
 ^slug2_asked_people = 3
+// 4 is the report back to Col. O'Niall that gives the shrine task ("Talking to Col. O'Niall after
+// talking to Holgart, Mayor Hobb and Brother Maledict"). Its number is unsourced; the quest's own
+// order only has to sit between 3 and the 9 to 12 the oniall multinpc pins.
+^slug2_shrine_task = 4
