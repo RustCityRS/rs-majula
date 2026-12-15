@@ -213,7 +213,7 @@ fn obj(engine: &Engine, name: &str) -> rs_ver::TypeId {
         .unwrap_or_else(|| panic!("no obj {name}"))
 }
 
-fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: i32) {
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: u32) {
     let o = obj(engine, name);
     let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
     engine
