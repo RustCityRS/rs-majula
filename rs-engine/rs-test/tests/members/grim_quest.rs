@@ -634,6 +634,7 @@ fn the_beard_climb_needs_59_agility_both_ways() {
         click_quick(engine, &mut client, 1, (2968, 0, 3464), "grim_watchtower_beard_bottom_multi");
         assert_eq!(pos(engine, &client).1, 2, "59 Agility climbs up");
         requirements(engine, &client, Some(AGILITY));
+        stand(engine, &mut client, 2968, 2, 3466);
         click_quick(engine, &mut client, 3, (2968, 2, 3467), "grim_watchtower_south_window_multi");
         assert_eq!(pos(engine, &client).1, 2, "58 Agility stays up");
         requirements(engine, &client, None);
