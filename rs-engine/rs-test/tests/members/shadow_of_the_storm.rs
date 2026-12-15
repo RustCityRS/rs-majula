@@ -315,3 +315,150 @@ fn dave_refuses_two_black_pieces() {
         assert_eq!(get_bit(engine, &client, "agrith_quest"), 20);
     });
 }
+
+// Part 3: the lair's people, the sigil, the golem, the kilns and the book.
+
+const KILNS: [(&str, u16, u16); 4] = [
+    ("agrith_kiln_1", 3456 + 11, 3072 + 51),
+    ("agrith_kiln_2", 3456 + 22, 3072 + 10),
+    ("agrith_kiln_3", 3456 + 16, 3072 + 20),
+    ("agrith_kiln_4", 3456 + 44, 3072 + 12),
+];
+
+fn loc_id(engine: &Engine, name: &str) -> TypeId {
+    engine
+        .cache
+        .locs
+        .get_by_debugname(name)
+        .unwrap_or_else(|| panic!("no loc {name}"))
+        .id
+}
+
+/// Jennifer gives the mould once.
+#[test]
+fn jennifer_gives_the_sigil_mould() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "agrith_moulder");
+        set_bit(engine, &client, "agrith_quest", 30);
+        let got = talk_until(
+            engine,
+            &mut client,
+            "agrith_jennifer",
+            &["Do you have the demonic sigil mould?"],
+            |e, c| count(e, c, "inv", "agrith_sigil_mould") == 1,
+        );
+        assert!(got, "Jennifer should give the mould");
+        // Asking again does not give a second.
+        talk_until(
+            engine,
+            &mut client,
+            "agrith_jennifer",
+            &["Do you have the demonic sigil mould?"],
+            |_, _| false,
+        );
+        assert_eq!(count(engine, &client, "inv", "agrith_sigil_mould"), 1);
+    });
+}
+
+/// A silver bar and the mould at a furnace cast the sigil.
+#[test]
+fn a_silver_bar_and_the_mould_make_the_sigil() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "agrith_caster");
+        set_bit(engine, &client, "agrith_quest", 30);
+        // Lumbridge's furnace (loc 45310 at 3226,3256).
+        let (loc, fx, fz) = (45310u16, 3226u16, 3256u16);
+        let (sx, sz) = [(0, -1), (-1, 0), (0, 2), (2, 0), (-1, 1), (1, -1)]
+            .into_iter()
+            .map(|(dx, dz)| (fx.wrapping_add_signed(dx), fz.wrapping_add_signed(dz)))
+            .find(|&(x, z)| walkable(x, 0, z))
+            .expect("a walkable tile beside the furnace");
+        let mut made = false;
+        // The macro event may interrupt a cast: bounded retries.
+        for _ in 0..6 {
+            engine.harness_telejump(client.pid, sx, 0, sz);
+            settle(engine, &mut client, 3);
+            put(engine, &client, "inv", 0, "silver_bar");
+            put(engine, &client, "inv", 1, "agrith_sigil_mould");
+            let bar = obj_id(engine, "silver_bar");
+            client.op_loc_t(fx, fz, TypeId::from_int(loc as i32), BACKPACK, 0, bar);
+            settle(engine, &mut client, 6);
+            client.if_button(1, (438 << 16) | 59, 0, TypeId::NULL);
+            settle(engine, &mut client, 8);
+            if count(engine, &client, "inv", "agrith_sigil") == 1 {
+                made = true;
+                break;
+            }
+        }
+        assert!(made, "the sigil should be cast");
+        assert_eq!(count(engine, &client, "inv", "silver_bar"), 0);
+    });
+}
+
+/// Matthew tells of Josef: stage 40, and Reen is not out yet.
+#[test]
+fn matthew_tells_of_josef_and_the_golem_of_the_kiln() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "agrith_listener");
+        set_bit(engine, &client, "agrith_quest", 30);
+        let told = talk_until(
+            engine,
+            &mut client,
+            "agrith_matthew",
+            &["Do you know what happened to Josef?"],
+            |e, c| get_bit(e, c, "agrith_quest") == 40,
+        );
+        assert!(told, "Matthew's story should take the quest to 40");
+        let heard = talk_until(
+            engine,
+            &mut client,
+            "golem_golem",
+            &["Did you see anything happen last night?"],
+            |e, c| get_bit(e, c, "agrith_quest") == 60,
+        );
+        assert!(heard, "the golem's story should take the quest to 60");
+        assert!(get_bit(engine, &client, "agrith_kiln") <= 3);
+    });
+}
+
+/// Only the kiln the golem's story fixed holds the tome; Matthew then reads it (stage 70).
+#[test]
+fn the_right_kiln_holds_the_tome_and_matthew_reads_it() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for right in 0..4 {
+            let mut client = login(engine, &format!("agrith_seeker{right}"));
+            set_bit(engine, &client, "agrith_quest", 60);
+            set_bit(engine, &client, "agrith_kiln", right);
+            for (n, &(name, kx, kz)) in KILNS.iter().enumerate() {
+                let loc = loc_id(engine, name);
+                let (sx, sz) = around(kx, 0, kz)
+                    .into_iter()
+                    .next()
+                    .expect("a walkable tile near the kiln");
+                engine.harness_telejump(client.pid, sx, 0, sz);
+                settle(engine, &mut client, 3);
+                client.op_loc(1, kx, kz, loc);
+                settle(engine, &mut client, 8);
+                let books = count(engine, &client, "inv", "agrith_book");
+                if n as i32 == right {
+                    assert_eq!(books, 1, "kiln {} holds the tome for {right}", n + 1);
+                } else {
+                    assert_eq!(books, 0, "kiln {} holds nothing for {right}", n + 1);
+                }
+            }
+            assert_eq!(get_bit(engine, &client, "agrith_quest"), 60);
+            if right == 0 {
+                assert_eq!(get_bit(engine, &client, "agrith_reen_uzer"), 1, "Reen is out");
+                let read = talk_until(engine, &mut client, "agrith_matthew", &[], |e, c| {
+                    get_bit(e, c, "agrith_quest") == 70
+                });
+                assert!(read, "Matthew reading the tome should take the quest to 70");
+                assert_eq!(count(engine, &client, "inv", "agrith_book"), 1, "the tome is handed back");
+            }
+        }
+    });
+}
