@@ -1,5 +1,10 @@
 [opnpc1,horvik_the_armourer]
 ~chatnpc("<p,happy>Hello, do you need any help?");
+// One Small Favour: Horvik's menu gains the quest entry from the day Seth sends the player
+// until Seth has the cages (rs-majula-spec 647/quests/one_small_favour.toml).
+if (~osf_between(^one_small_favour_seth, ^one_small_favour_seth_back) = true) {
+    @horvik_favour_menu;
+}
 def_int $option = ~p_choice2("No thanks. I'm just looking around.", 1, "Do you want to trade?", 2);
 if($option = 1) {
     ~chatplayer("<p,happy>No thanks. I'm just looking around.");

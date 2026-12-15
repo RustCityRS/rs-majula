@@ -659,17 +659,18 @@ fn lost_salts_and_cages_are_paid_for() {
         let mut client = login(engine, "favour_lost2", 195);
         give_n(engine, &client, 0, "coins", 300);
         give_n(engine, &client, 1, "pigeoncage", 3);
+        give_n(engine, &client, 2, "favour_chicken_cage", 2);
         talk(
             engine,
             &mut client,
             "horvik_the_armourer",
             &[
                 HORVIK_TALK,
-                "I've lost the chicken cages!",
+                "I've lost 3 of the chicken cages!",
                 "Ok, I'll pay, here's the pigeon cages and 300 gold.",
             ],
         );
-        assert_eq!(held(engine, &client, "favour_chicken_cage"), 3);
+        assert_eq!(held(engine, &client, "favour_chicken_cage"), 5);
         assert_eq!(held(engine, &client, "coins"), 0);
         assert_eq!(held(engine, &client, "pigeoncage"), 0);
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");

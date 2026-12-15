@@ -1,0 +1,140 @@
+// One Small Favour, Tassie Slipcast and the pot lid (rs-majula-spec 647/quests/one_small_favour.toml;
+// the lines are the wiki walkthrough's). Unsourced: the faces; the pot lid's 20 crafting xp and its
+// split between the wheel and the oven (10x scale: 100 at the wheel, 100 in the oven); the oven's
+// success chance (the other pottery's); the message when the quest is not started; Crafting 25 for
+// the lid is the spec's.
+[opnpc1,favour_tassie_slipcast]
+def_int $stage = %one_small_favour;
+if ($stage >= ^one_small_favour_pot & $stage < ^one_small_favour_tassie) {
+    ~chatplayer("<p,neutral>Hey there...I need an air tight pot just as soon as you can make one!");
+    ~chatnpc("<p,shock>I beg your pardon!");
+    ~chatplayer("<p,neutral>It's a matter of some urgency that I have an airtight container just as soon as possible!");
+    ~chatnpc("<p,angry>Who on earth do you think you are coming in here demanding an airtight pot...Can't you see that I have my own worries to think about?");
+    ~chatplayer("<p,sad>Oh, sorry, I didn't think...what's the problem?");
+    ~chatnpc("<p,sad>Well, if you must know, I'm working all the hours that Saradomin sends, I have to in order to make enough money to pay that loan shark Hammerspike!");
+    ~chatplayer("<p,quiz>Loan shark? Hammerspike? What are you talking about?");
+    ~chatnpc("<p,sad>I took over this abandoned pottery place with a loan from Hammerspike. He's demanding payment and I can barely just make the interest payments.");
+    ~chatnpc("<p,sad>I'm working as hard as I can but I'll never pay the loan off at this rate!");
+    ~chatplayer("<p,neutral>But I need an airtight pot...to store breathing salts in.");
+    ~chatnpc("<p,neutral>Well, that may be, but I have a rush order for a top paying customer that's going to keep Hammerspike off my back for a bit.");
+    ~chatnpc("<p,neutral>If you really want that pot, you're going to have to deal with Hammerspike in the dwarven mines!");
+    def_int $option = ~p_choice2_header("Ok, I'll deal with Hammerspike!", 1, "No, sorry, no more blooming favours for anyone!", 2, "Select an Option");
+    if ($option = 2) {
+        ~chatplayer("<p,angry>No, sorry, no more blooming favours for anyone!");
+        ~chatnpc("<p,sad>Oh, well that's a real shame, I was hoping you could have sorted out that Hammerspike for me once and for all!");
+        return;
+    }
+    ~chatplayer("<p,happy>Ok, I'll deal with Hammerspike!");
+    %one_small_favour = ^one_small_favour_tassie;
+    ~chatnpc("<p,quiz>Really, you will?");
+    ~chatplayer("<p,happy>Yes, I'll go and have a chat with him, perhaps we can sort something out.");
+    ~chatnpc("<p,neutral>Well, that would be really great...I just hope he doesn't grind you into flour to make his bread, he's one of the most ruthless gangsters in the area.");
+    ~chatnpc("<p,shock>Beware, his guards are incredibly loyal, they'll slit their own throats to protect him!");
+    ~chatplayer("<p,neutral>That's not a pretty picture you're painting, but don't worry, I'll be careful. Now, where do I find this Hammerspike?");
+    ~chatnpc("<p,neutral>He's in the dwarven mines somewhere, not sure exactly where though.");
+} else if ($stage >= ^one_small_favour_tassie & $stage < ^one_small_favour_tassie_back) {
+    ~chatplayer("<p,neutral>Hey there...I'm back...");
+    ~chatnpc("<p,quiz>So I see. What's the problem? Did you sort out Hammerspike?");
+    ~chatplayer("<p,neutral>Not exactly, can you tell me what I'm supposed to do again?");
+    ~chatnpc("<p,neutral>Go talk to Hammerspike in the Dwarven mines and see if you can get him to leave me alone...I won't be able to make you the airtight pot else.");
+} else if ($stage = ^one_small_favour_tassie_back) {
+    ~chatplayer("<p,happy>Hey there, Hammerspike won't be bothering you anymore!");
+    ~chatnpc("<p,happy>Really! Fantastic! Oh, I'm so grateful! Thanks so much! How ever can I repay you?");
+    ~chatplayer("<p,happy>Well you could make me an airtight pot!");
+    ~chatnpc("<p,happy>I'll do better than that! I'll show you how to make an airtight pot! First of all, you'll need some clay...here's some I have spare!");
+    ~chatnpc("<p,neutral>Now, while pots are quite easy to make, lids are a bit different. They have to be quite precise to fit the pot exactly, which is why you have to be quite experienced to make them.");
+    inv_add(inv, softclay, 1);
+    %one_small_favour = ^one_small_favour_pot_made;
+    ~objbox(softclay, "Tassie gives you some clay!", 250, 0, divide(^objbox_height, 2));
+    ~chatnpc("<p,happy>Ok then, just use it on the wheel over there!");
+    ~objbox(softclay, "Tassie shows you how to seal the pot perfectly.", 250, 0, divide(^objbox_height, 2));
+} else if ($stage >= ^one_small_favour_pot_made) {
+    ~chatnpc("<p,happy>Please feel free to use the pottery wheel, I won't be using it all the time. Put your pots in the kiln when you've made one.");
+    ~chatnpc("<p,neutral>And make sure you tidy up after yourself!");
+} else {
+    ~displaymessage(^dm_default);
+}
+
+// The pot lid: thrown on the wheel from soft clay (Crafting 25), fired in the oven, then slid onto
+// an empty pot. Its obj has no crafting_pottery_struct, so it has its own scripts.
+[label,osf_potlid_wheel](int $count)
+if (%one_small_favour < ^one_small_favour_pot_made) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (stat(crafting) < 25) {
+    ~objbox(potlid_unfired, "You need a Crafting level of 25 to make a pot lid.", 250, 0, divide(^objbox_height, 2));
+    return;
+}
+sound_synth(pottery, 1, 0);
+anim(human_potterywheel, 0);
+if (%action_delay < map_clock) {
+    %action_delay = add(map_clock, 2);
+}
+weakqueue*(osf_potlid_craft, sub(%action_delay, map_clock))(sub($count, 1));
+
+[queue,osf_potlid_craft](int $remaining)
+if (inv_total(inv, softclay) = 0) {
+    mes("You have run out of soft clay.");
+    return;
+}
+inv_del(inv, softclay, 1);
+inv_add(inv, potlid_unfired, 1);
+~givexp(crafting, 100);
+mes("You make the clay into a pot lid.");
+if ($remaining < 1) {
+    return;
+}
+%action_delay = add(map_clock, 2);
+sound_synth(pottery, 1, 0);
+anim(human_potterywheel, 0);
+weakqueue*(osf_potlid_craft, 2)(sub($remaining, 1));
+
+[label,osf_fire_potlid](int $slot)
+if (%one_small_favour < ^one_small_favour_pot_made) {
+    ~displaymessage(^dm_default);
+    return;
+}
+mes("You put the pot lid in the oven.");
+sound_synth(furnace, 1, 0);
+anim(seq_899, 0);
+p_delay(2);
+mes("The pot lid hardens in the oven.");
+p_delay(2);
+inv_del(inv, potlid_unfired, 1);
+if (stat_random(crafting, 180, 800) = true) {
+    inv_add(inv, potlid, 1);
+    ~givexp(crafting, 100);
+    mes("You remove the pot lid from the oven.");
+} else {
+    mes("The pot lid cracks in the oven.");
+}
+
+// A lid on an empty pot, either way round.
+[opheldu,pot_empty]
+switch_obj (last_useitem) {
+    case potlid, potlid_unfired : @osf_lid_on_pot(last_useitem);
+    case default : ~displaymessage(^dm_default);
+}
+
+[opheldu,potlid]
+switch_obj (last_useitem) {
+    case pot_empty : @osf_lid_on_pot(potlid);
+    case default : ~displaymessage(^dm_default);
+}
+
+[opheldu,potlid_unfired]
+switch_obj (last_useitem) {
+    case pot_empty : @osf_lid_on_pot(potlid_unfired);
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,osf_lid_on_pot](namedobj $lid)
+if ($lid = potlid_unfired) {
+    ~objbox(potlid_unfired, "You need to fire this pot lid before you can use it.", 250, 0, divide(^objbox_height, 2));
+    return;
+}
+mes("You slide the lid onto the pot.");
+inv_del(inv, potlid, 1);
+inv_del(inv, pot_empty, 1);
+inv_add(inv, favour_airtight_pot, 1);
