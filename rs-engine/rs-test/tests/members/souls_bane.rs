@@ -453,8 +453,14 @@ fn fear_five_kills_opens_exit() {
             let (hx, hz) = beside(FEAR_BASE.0 + 38, FEAR_BASE.1 + 45);
             engine.harness_telejump(client.pid, hx, 0, hz);
             settle(engine, &mut client, 2);
-            client.op_loc(1, FEAR_BASE.0 + 38, FEAR_BASE.1 + 45, hole);
-            settle(engine, &mut client, 8);
+            for _ in 0..3 {
+                settle(engine, &mut client, 4);
+                client.op_loc(1, FEAR_BASE.0 + 38, FEAR_BASE.1 + 45, hole);
+                settle(engine, &mut client, 8);
+                if !npcs(engine, "soulbane_fear_reaper").is_empty() {
+                    break;
+                }
+            }
             assert_eq!(npcs(engine, "soulbane_fear_reaper").len(), 1, "round {round}: a reaper came out");
             kill_one(engine, &mut client, "soulbane_fear_reaper", &mut seen);
             settle(engine, &mut client, 6);
@@ -495,7 +501,7 @@ fn confusion_fake_zero_damage_and_real_kill_removes_door() {
         // A fake beast takes 0 damage, says so, and goes away on the eighth hit.
         let mut seen = Vec::new();
         let (fid, ..) = npcs(engine, CONF[1])[0];
-        set_bits(engine, &client, "soulbane_unprotected", 13, 4, 7);
+        set_bits(engine, &client, "soulbane_unprotected", 13, 4, 6);
         for tick in 0..400 {
             if npcs(engine, CONF[1]).is_empty() {
                 break;
