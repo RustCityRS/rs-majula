@@ -1,5 +1,9 @@
 // https://web.archive.org/ 2016 copy of the RuneScape Wiki "Icthlarin's Little Helper/Transcript"
 [opnpc1,sphinx]
+// Tail of Two Cats: the Sphinx's help with Bob.
+if (%twocats_quest = ^twocats_told_bob) {
+    @twocats_sphinx;
+}
 if (%ics_little_var = ^ics_not_started | %ics_little_var = ^ics_started) {
     mes("The Sphinx ignores you.");
     return;
