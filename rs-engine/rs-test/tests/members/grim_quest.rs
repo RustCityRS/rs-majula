@@ -354,6 +354,12 @@ fn talk_npc_on(
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
         .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
         .expect("a walkable tile beside the npc");
+    // The npc stands still for the talk: a wander step walks the player after it and ends the talk.
+    for active in engine.npc_list.npcs.iter_mut().flatten().filter(|n| n.npc.uid.nid() == nid) {
+        active.npc.default_mode = rs_pack::types::NpcMode::None;
+        active.npc.interaction.target_op = Some(rs_pack::types::NpcMode::None as u8);
+        active.npc.wander_range = 0;
+    }
     engine.harness_telejump(client.pid, at.0, level, at.1);
     settle(engine, client, 3);
     let faults = counters::get(&COUNTERS.script_errors);
@@ -533,7 +539,12 @@ fn click_loc(engine: &mut Engine, client: &mut HarnessClient, op: u8, at: (u16, 
 fn click_quick(engine: &mut Engine, client: &mut HarnessClient, op: u8, at: (u16, u8, u16), loc: &str) {
     let id = engine.cache.locs.get_by_debugname(loc).unwrap_or_else(|| panic!("no loc {loc}")).id;
     client.op_loc(op, at.0, at.2, id);
-    settle(engine, client, 12);
+    let mut said: Vec<String> = Vec::new();
+    for _ in 0..12 {
+        engine.cycle();
+        said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    eprintln!("click {loc} op {op} at {at:?}: now {:?} said {said:?}", pos(engine, client));
     no_errors(engine);
 }
 
