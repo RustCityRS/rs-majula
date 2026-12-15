@@ -1,0 +1,44 @@
+[opnpc4,farming_tools_leprechaun] ~leprechaun_vinesweeper_teleport;
+[opnpc4,farming_tools_leprechaun_fiddler] ~leprechaun_vinesweeper_teleport;
+[opnpc4,farming_tools_leprechaun_jungle] ~leprechaun_vinesweeper_teleport;
+[opnpc4,farming_tools_leprechaun_rainbow] ~leprechaun_vinesweeper_teleport;
+[opnpc4,farming_tools_leprechaun_wreath] ~leprechaun_vinesweeper_teleport;
+[opnpc4,farming_tools_leprechaun_monk] ~leprechaun_vinesweeper_teleport;
+[opnpc4,farming_tools_leprechaun_swamp] ~leprechaun_vinesweeper_teleport;
+[opnpc4,farming_tools_leprechaun_desert] ~leprechaun_vinesweeper_teleport;
+[opnpc4,farming_tools_leprechaun_sitting_lumbridge] ~leprechaun_vinesweeper_teleport;
+[opnpc4,farming_tools_leprechaun_sitting_railway] ~leprechaun_vinesweeper_teleport;
+[opnpc4,farming_tools_leprechaun_goth] ~leprechaun_vinesweeper_teleport;
+[opnpc4,tool_leprechaun_7561] ~leprechaun_vinesweeper_teleport;
+[opnpc5,ecosystem_leprechaun] ~leprechaun_vinesweeper_teleport;
+
+// Teleport: to Vinesweeper, with no choice or dialogue. YouTube ameeZ4g25HM (2010-06-18, 69.7s),
+// Lc0fhk3RC1o (2010-06-29, 23.8s) and RbFAybjeRwU (2010-12-21, 38.5s) before 2011-05-16,
+// Lab-4YA_2ng (2012-01-30, 36.2s) after: "Avach nimporto!" over him and the curse's cast, the
+// curse's rings round the player 2.5-2.7s after the words, the jump 3.0-3.5s after them (five
+// ticks), to the tile south of the rabbit hole's east one (ameeZ 75.5s, RbFA 45s).
+// Not sourced, so left out: a sound, and a projectile (none is clear in the recordings).
+[proc,leprechaun_vinesweeper_teleport]
+// Vinesweeper's square (25_73) is not on a free world. What 2011's leprechaun said there is not
+// sourced; this is the message members' features give.
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+if_close;
+%varplayer_1196 = coord;
+npc_say("Avach nimporto!");
+npc_anim(human_castcurse, 0);
+spotanim_npc(curse_casting, 92, 0);
+spotanim_pl(curse_impact, 124, 130);
+p_delay(4);
+p_telejump(0_25_73_38_37);
+
+// Vinesweeper's rabbit hole: back to where the player teleported from (ameeZ4g25HM, 77-78.8s),
+// with no message.
+[oploc1,rabbit_gnome_portal]
+if (%varplayer_1196 = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_telejump(%varplayer_1196);

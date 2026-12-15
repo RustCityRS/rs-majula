@@ -136,3 +136,49 @@ fn unstable_foundations_progress_bits_are_saved() {
         }
     });
 }
+
+/// What a tool leprechaun holds is saved: the tools, the scarecrows and the
+/// Herblore Habitat's potions are taken from the backpack, so a store that
+/// was lost at logout lost the items.
+#[cfg(before_742)]
+#[cfg(since_647)]
+#[test]
+fn a_tool_leprechauns_stores_are_saved() {
+    runner::on_loaded_engine(|engine| {
+        let mut temp = Vec::new();
+        for name in [
+            "farming_tools_rake",
+            "farming_tools_dibber",
+            "farming_tools_spade",
+            "farming_tools_trowel",
+            "farming_tools_secateurs",
+            "farming_tools_fairysecateurs",
+            "farming_tools_wateringcan",
+            "farming_tools_buckets",
+            "farming_tools_compost",
+            "farming_tools_supercompost",
+            "varplayerbit_1778",
+            "varplayerbit_8399",
+            "varplayerbit_8400",
+            "varplayerbit_8401",
+            "varplayerbit_8402",
+            "varplayerbit_8403",
+            "varplayerbit_8404",
+        ] {
+            let bit = engine
+                .cache
+                .varpbits
+                .get_by_debugname(name)
+                .unwrap_or_else(|| panic!("{name} is not registered"));
+            let varp = engine
+                .cache
+                .varps
+                .get_by_id(TypeId::new(bit.basevar))
+                .unwrap();
+            if varp.scope != VarPlayerScope::Perm {
+                temp.push(name);
+            }
+        }
+        assert!(temp.is_empty(), "lost at logout: {temp:?}");
+    });
+}
