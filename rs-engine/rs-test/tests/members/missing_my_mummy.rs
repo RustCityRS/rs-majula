@@ -201,3 +201,43 @@ fn leela_rewards_the_restored_mummy() {
         assert!(errors.is_empty(), "{errors:?}");
     });
 }
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = engine.cache.objs.get_by_debugname(name).unwrap().id;
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, 1);
+}
+
+/// Part 2: the evidence from the mastaba, shown to Leela, moves the quest to stage 20.
+#[test]
+fn leela_reads_the_scroll_and_the_quest_moves_on() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = beside_leela(engine, "mom2_scroll", true);
+        set_stage(engine, &client, 10);
+        for (slot, name) in [(0, "mom2_mummy_hand"), (1, "mom2_canopic1"), (2, "mom2_looter_journal"), (3, "mom2_scroll_of_dead")] {
+            give(engine, &client, slot, name);
+        }
+        let t = talk(engine, &mut client, nid, &["I think I can deal with this myself."]);
+        says(
+            &t,
+            &[
+                "I found a mummified hand, that must be something to do with this inhabitant.",
+                "I also found a plain canopic jar.",
+                "I found a journal too, which explains a few things.",
+                "Finally, I found a translated text.",
+                "Oh my, this does shed a whole new light on matters.",
+                "Farewell and good luck then.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 20, "the scroll moves the quest to stage 20");
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
