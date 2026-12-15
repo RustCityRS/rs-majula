@@ -10,6 +10,12 @@
 @handsand_zavistic;
 
 [label,handsand_zavistic]
+if (%handsand_quest = ^handsand_scroll) {
+    @handsand_zavistic_scroll;
+}
+if (%handsand_quest >= ^handsand_orb) {
+    @handsand_zavistic_orb;
+}
 if (%handsand_quest = ^handsand_beer_hand) {
     @handsand_zavistic_hand;
 }

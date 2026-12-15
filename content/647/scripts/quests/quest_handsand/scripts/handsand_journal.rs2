@@ -28,6 +28,8 @@ if (%handsand_quest = ^handsand_not_started) {
     $text = "@str@Bert gave me a copy of his rota.|@str@I found the original rota in Sandy's desk.|@dbl@I should take both rotas back to @red@Bert@dbl@.";
 } else if (%handsand_quest = ^handsand_scroll) {
     $text = "@str@Bert's hours had been changed.|@str@Bert gave me a magic scroll.|@dbl@I should take the @red@scroll @dbl@to the @red@wizards@dbl@.";
+} else if (%handsand_quest = ^handsand_orb) {
+    $text = "@str@Bert's hours had been changed.|@str@Zavistic Rarve gave me a magical scrying orb.|@dbl@I should get some @red@truth serum @dbl@from @red@Betty @dbl@in @red@Port Sarim@dbl@.";
 } else {
     // No source found: the pages of the later stages are written with them.
     $text = "@dbl@I am helping @red@Bert @dbl@find who the hand in the sand belonged to.";

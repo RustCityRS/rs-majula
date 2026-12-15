@@ -21,3 +21,24 @@
 // Thieving; 49 Crafting (Can NOT be boosted)".
 ^handsand_req_thieving = 17
 ^handsand_req_crafting = 49
+
+// No source found: our own stage value and serum states. Zavistic has swapped the scroll for the
+// magical orb. handsand_serum (varbit 1532, bits 13-15 of varp 635) counts Betty's steps: none,
+// the bottle given, the serum made at the counter, the sand added.
+^handsand_orb = 60
+^handsand_serum_none = 0
+^handsand_serum_bottle = 1
+^handsand_serum_made = 2
+^handsand_serum_sand = 3
+
+// handsand_counter_multi (varbit 1537, varp 636): form 0 is Betty's own counter, form 1 the counter
+// with the vial standing on it (handsand_counter_multiloc, loc 10812).
+^handsand_counter_plain = 0
+^handsand_counter_vial = 1
+
+// No source found: where the wizard's teleport puts the player (inside Betty's shop, beside its
+// door) and the doorway tile the lens is focused from (the shop's door loc at 3017,3259, with the
+// counter at 3013,3258: maps/l47_50.jm2).
+^handsand_betty_shop = 0_47_50_8_59
+^handsand_betty_doorway = 0_47_50_9_59
+^handsand_betty_counter = 0_47_50_5_58
