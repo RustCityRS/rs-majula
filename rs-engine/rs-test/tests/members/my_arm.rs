@@ -494,3 +494,71 @@ fn soil_is_prepared_with_dung_and_supercompost_and_the_wrong_ways_are_refused() 
         no_errors(engine);
     });
 }
+
+const AT_BRIMHAVEN: i32 = 160;
+const IN_VILLAGE: i32 = 170;
+const ASKED_MURCAILY: i32 = 180;
+const RUMBLED: i32 = 210;
+const BACK_DOCK: i32 = 220;
+const ROOF_AGAIN: i32 = 230;
+
+/// Barnaby takes the player and My Arm to Karamja; My Arm leaves at Brimhaven and waits in the
+/// village; after the jungle the ship brings them back to Ardougne's quay.
+#[test]
+fn barnaby_sails_to_brimhaven_my_arm_waits_in_the_village_and_the_ship_returns() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ma_ship", AT_DOCK, true);
+        levelled(engine, &client);
+        set_varpbit(engine, &client, "myarm_barnabyswap", 1);
+
+        // My Arm on the quay, before the ship.
+        let t = talk_near(engine, &mut client, "myarm_multi_ardougne", &[]);
+        assert!(t.said("What we waitin' for here?"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), AT_DOCK);
+
+        // Barnaby gives in; the ship ride ends at Brimhaven with My Arm sick beside the player.
+        let t = talk_near(engine, &mut client, "myarm_barnaby", &[]);
+        assert!(
+            t.said("Alright, just get the arm thing onto the ship."),
+            "{:?}",
+            t.texts
+        );
+        assert!(t.said("Are we dere yet?"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), AT_BRIMHAVEN);
+        assert_eq!(varpbit(engine, &client, "myarm_barnabyswap"), 0);
+        assert!(!npcs(engine, "myarm_multi_brimhaven").is_empty());
+
+        // At Brimhaven My Arm leaves for the village.
+        let t = talk_near(engine, &mut client, "myarm_multi_brimhaven", &[]);
+        assert!(t.said("We will meet at da village, yah?"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), IN_VILLAGE);
+
+        // In the village My Arm sends the player to Murcaily.
+        let t = talk_near(engine, &mut client, "myarm_multi_village", &[]);
+        assert!(
+            t.said("So dis is Tai Bwo Wannai Village, huh?"),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(stage(engine, &client), ASKED_MURCAILY);
+        assert_eq!(varpbit(engine, &client, "myarm_shipchat"), 1);
+
+        // After the jungle, the boat takes both back to Ardougne.
+        set_varpbit(engine, &client, "myarm", RUMBLED as u32);
+        let t = talk_near(engine, &mut client, "myarm_multi_village", &[]);
+        assert!(
+            t.said("Dat captain didn't look very happy to see us again."),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(stage(engine, &client), BACK_DOCK);
+        assert_eq!(varpbit(engine, &client, "myarm_barnabyswap"), 1);
+
+        // On the quay My Arm sends the player to the bank and the roof.
+        let t = talk_near(engine, &mut client, "myarm_multi_ardougne", &[]);
+        assert!(t.said("You probably wanna go to bank now"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), ROOF_AGAIN);
+        no_errors(engine);
+    });
+}
