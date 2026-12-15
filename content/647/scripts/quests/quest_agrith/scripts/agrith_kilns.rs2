@@ -1,0 +1,75 @@
+// Shadow of the Storm: the Clay golem outside Uzer and the broken kilns (2013 wiki Transcript, revision
+// 9602138, "The Truth"; the kilns are the 2011 wiki's, revision 553061). The golem's first two answers are
+// the 2018 Wikia transcript's, post-2011, flagged in the PR.
+
+// The golem the map spawns is the multi-npc golem_golem; The Golem's quest sets its look by %golem_clay.
+[opnpc1,golem_golem]
+if (%agrith_quest < ^agrith_book_hunt | %agrith_quest >= ^agrith_ritual) {
+    // Unsourced: the golem has nothing for the quest outside these stages.
+    return;
+}
+~chatnpc("<p,neutral>It is good to see a friendly face here. The priest has said nothing to me but 'Get ye away, foul construct!'");
+def_int $option;
+while (true) {
+    $option = ~p_choice4("Why does Badden hate you?", 1, "Do you know anything about the dark wizards who arrived here?", 2, "Did you see anything happen last night?", 3, "Which kiln did he hide the book in?", 4);
+    if ($option = 1) {
+        ~chatplayer("<p,quiz>Why does Badden hate you?");
+        // 2018
+        ~chatnpc("<p,sad>I do not know. I heard him say that Saradomin hates all artificial creatures. It was not always so. When I was new, the priests of Saradomin praised the ingenuity of the golem-builders. I paraded through the city with my siblings, all painted in bright colours, and they blessed us with holy water as we prepared for battle. He should know that I could never hurt him. The first command in a golem's mind is that it cannot allow a human being to come to harm.");
+    } else if ($option = 2) {
+        ~chatplayer("<p,quiz>Do you know anything about the dark wizards who arrived here?");
+        // 2018
+        ~chatnpc("<p,sad>Some of them were curious about me when they arrived, but since then they have ignored me. As they passed me I felt a sense of dark foreboding, something I have not felt since the great enemy was nearby. I fear they are planning some great evil.");
+    } else if ($option = 3) {
+        ~chatplayer("<p,quiz>Did you see anything happen last night?");
+        ~chatnpc("<p,sad>I saw one of the men in dark robes run out of the temple. He looked very frightened and I feared for his safety. He was carrying a large book. He started to head out into the desert, but then turned back and hid the book in one of the broken kilns in which my kind were created long ago. Then another man came out of the temple. He said magical words and threw a fireball at the first man, turning him to dust! I should have saved him, but I was not fast enough to throw myself in the path of the fireball.");
+        if (%agrith_quest = ^agrith_book_hunt) {
+            // The kiln is random: the 2011 wiki says only to look in them all.
+            %agrith_kiln = random(4);
+            %agrith_quest = ^agrith_kiln_hunt;
+            ~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
+        }
+    } else {
+        ~chatplayer("<p,quiz>Which kiln did he hide the book in?");
+        ~chatnpc("<p,sad>I cannot remember. The shock of seeing a human being killed wiped the details of the incident from my memory.");
+    }
+    if ($option = 4) {
+        return;
+    }
+}
+
+// The cache's kiln locs turn to "Look-in" at stage 60. The varbit holds 0 to 3, the kiln's number less one
+// (unsourced: the cache fixes the 2 bits, not which value is which kiln).
+[oploc1,agrith_kiln_1]
+~agrith_kiln_search(0);
+
+[oploc1,agrith_kiln_2]
+~agrith_kiln_search(1);
+
+[oploc1,agrith_kiln_3]
+~agrith_kiln_search(2);
+
+[oploc1,agrith_kiln_4]
+~agrith_kiln_search(3);
+
+[proc,agrith_kiln_search](int $kiln)
+if (%agrith_quest ! ^agrith_kiln_hunt) {
+    return;
+}
+// Unsourced messages: the wikis give none.
+if (%agrith_kiln ! $kiln) {
+    mes("You search the kiln but find nothing.");
+    return;
+}
+if (inv_total(inv, agrith_book) > 0) {
+    mes("You search the kiln but find nothing.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space to hold that item.");
+    return;
+}
+inv_add(inv, agrith_book, 1);
+// The 2011 wiki: Father Reen now stands outside the temple's ruins.
+%agrith_reen_uzer = 1;
+mes("You find a Demonic tome.");
