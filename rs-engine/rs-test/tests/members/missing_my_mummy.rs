@@ -10,6 +10,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::names::BACKPACK;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -239,5 +240,117 @@ fn leela_reads_the_scroll_and_the_quest_moves_on() {
         assert_eq!(stage(engine, &client), 20, "the scroll moves the quest to stage 20");
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+const LIFE: u16 = 1240;
+
+fn life_points(engine: &Engine, client: &HarnessClient) -> i32 {
+    engine.harness_player(client.pid).unwrap().vars.get(LIFE).as_int() >> 1
+}
+
+fn set_life_points(engine: &mut Engine, client: &HarnessClient, points: i32) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    let bit0 = player.vars.get(LIFE).as_int() & 1;
+    player.vars.set(LIFE, VarValue::Int((points << 1) | bit0));
+}
+
+fn obj_id(engine: &Engine, name: &str) -> TypeId {
+    engine.cache.objs.get_by_debugname(name).unwrap_or_else(|| panic!("no obj {name}")).id
+}
+
+fn held(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let o = obj_id(engine, name);
+    engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap().total(o)
+}
+
+/// Part 3: the mummy's hand and the mummy with no hand join into Senliten's mummy.
+#[test]
+fn the_hand_and_the_handless_mummy_combine() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("mom2_combine").expect("login");
+        for _ in 0..5 {
+            engine.cycle();
+        }
+        give(engine, &client, 0, "mom2_mummy_hand");
+        give(engine, &client, 1, "mom2_mummy_no_hand");
+        let hand = obj_id(engine, "mom2_mummy_hand");
+        let body = obj_id(engine, "mom2_mummy_no_hand");
+        client.packets();
+        client.if_button_t(BACKPACK, 0, hand, BACKPACK, 1, body);
+        let mut packets = Vec::new();
+        for _ in 0..4 {
+            engine.cycle();
+            packets.extend(client.packets());
+        }
+        assert_eq!(held(engine, &client, "mom2_mummy_complete"), 1);
+        assert_eq!(held(engine, &client, "mom2_mummy_hand"), 0);
+        assert_eq!(held(engine, &client, "mom2_mummy_no_hand"), 0);
+        let said: Vec<String> = HarnessClient::game_messages(&packets).into_iter().map(|m| m.1).collect();
+        assert!(
+            said.iter().any(|m| m == "You reattach the hand to the mummy, which is aided by some sort of magical grafting effect."),
+            "{said:?}"
+        );
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// Part 3: the floor puzzle. Green to red springs a trap; a step onto a matching colour does not.
+#[test]
+fn the_floor_puzzle_traps_a_green_to_red_step() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let client = engine.harness_login_returning("mom2_floor").expect("login");
+        for _ in 0..5 {
+            engine.cycle();
+        }
+        // Region 0_23_75: green stone (16,26), red stone (15,26).
+        let (gx, rx, z) = (23 * 64 + 16, 23 * 64 + 15, 75 * 64 + 26);
+        engine.harness_telejump(client.pid, gx, 0, z);
+        for _ in 0..4 {
+            engine.cycle();
+        }
+        set_life_points(engine, &client, 1000);
+        engine.harness_telejump(client.pid, rx, 0, z);
+        for _ in 0..6 {
+            engine.cycle();
+        }
+        let lost = 1000 - life_points(engine, &client);
+        assert!((150..=250).contains(&lost), "trap cost {lost} life points");
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// Part 3: red to red is no trap.
+#[test]
+fn the_floor_puzzle_spares_a_matching_step() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let client = engine.harness_login_returning("mom2_floor2").expect("login");
+        for _ in 0..5 {
+            engine.cycle();
+        }
+        // Blue (14,26) then blue (17,26).
+        let z = 75 * 64 + 26;
+        engine.harness_telejump(client.pid, 23 * 64 + 14, 0, z);
+        for _ in 0..4 {
+            engine.cycle();
+        }
+        set_life_points(engine, &client, 1000);
+        engine.harness_telejump(client.pid, 23 * 64 + 17, 0, z);
+        for _ in 0..6 {
+            engine.cycle();
+        }
+        assert_eq!(life_points(engine, &client), 1000);
     });
 }
