@@ -151,7 +151,20 @@ fn stand_in_reach(
             walkable(ax, level, az)
                 && rsmod::has_arrived(level, ax, az, x, z, width, length, 1, angle, shape, 0)
         })
-        .unwrap_or_else(|| panic!("a tile that reaches ({x}, {z})"));
+        .unwrap_or_else(|| {
+            let flags: Vec<String> = (-2i16..=2)
+                .flat_map(|dz| (-2i16..=2).map(move |dx| (dx, dz)))
+                .map(|(dx, dz)| {
+                    let (ax, az) = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+                    format!(
+                        "({ax},{az}) w={} arr={}",
+                        walkable(ax, level, az),
+                        rsmod::has_arrived(level, ax, az, x, z, width, length, 1, angle, shape, 0)
+                    )
+                })
+                .collect();
+            panic!("a tile that reaches ({x}, {z}): {flags:?}")
+        });
     tele(engine, client, at, level);
 }
 
