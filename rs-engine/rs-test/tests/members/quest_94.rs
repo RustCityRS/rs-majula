@@ -750,3 +750,155 @@ fn the_press_lever_flattens_the_bar() {
         assert_eq!(field(engine, &client, JIG_STATE), 3, "a flat, still hot bar");
     });
 }
+
+// Part 4: the crates, the spare pipe and the cooling tank (l30_80 locals, x 1920 and z 5120 added).
+// The first five crates, the lever, valves and corkscrew are on level 2, crates 6 and 7 and the
+// piping on level 3.
+const CRATES: [((u16, u16), u8); 8] = [
+    ((1951, 5148), 2),
+    ((1950, 5161), 2),
+    ((1952, 5155), 2),
+    ((1959, 5149), 2),
+    ((1960, 5151), 2),
+    ((1941, 5158), 3),
+    ((1957, 5141), 3),
+    ((1947, 5160), 2),
+];
+const PIPING: (u16, u16) = (1953, 5168);
+const WATER_LEVER: (u16, u16) = (1953, 5161);
+const CORKSCREW: (u16, u16) = (1955, 5161);
+const VALVE_1: (u16, u16) = (1949, 5161);
+const VALVE_2: (u16, u16) = (1957, 5161);
+const TANK_LEVEL: u8 = 2;
+
+fn bits_2(engine: &Engine, client: &HarnessClient) -> i32 {
+    var(engine, client, "elemental_quest_2_bits_2")
+}
+
+/// The water door varbit (bits 1 to 4 of bits_2): door in bit 0, rack in bits 1 to 3.
+fn water_door(engine: &Engine, client: &HarnessClient) -> i32 {
+    (bits_2(engine, client) >> 1) & 15
+}
+
+fn level(engine: &Engine, client: &HarnessClient) -> i32 {
+    (bits_2(engine, client) >> 5) & 1
+}
+
+fn at_tank(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    at: (u16, u16),
+) -> Conversation {
+    stand_by(engine, client, at, TANK_LEVEL);
+    search(engine, client, loc, at, 10)
+}
+
+/// Searching the eight crates finds the pipe and the three cogs once each, and the rest are empty.
+#[test]
+fn the_crates_hold_a_pipe_and_three_cogs() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_crates");
+        qualified(engine, &client);
+        for (n, (at, lvl)) in CRATES.iter().enumerate() {
+            stand_by(engine, &mut client, *at, *lvl);
+            let t = search(engine, &mut client, &format!("elemental_workshop_2_box_{}", n + 1), *at, 4);
+            assert!(!t.messages.is_empty(), "crate {} said nothing: {:?}", n + 1, t.texts);
+        }
+        for obj in ["elem2_spare_pipe", "elem2_smallgear", "elem2_medgear", "elem2_biggear"] {
+            assert_eq!(held(engine, &client, obj), 1, "one {obj} across the crates");
+        }
+    });
+}
+
+/// The pipe mends the piping, anything else does not; the cooling runs door, rack, flood, drain.
+#[test]
+fn the_pipe_and_the_cooling_tank() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_cool");
+        qualified(engine, &client);
+        set_field(engine, &client, JIG_POS, 2);
+        set_field(engine, &client, JIG_STATE, 3);
+
+        // The wrong order first.
+        let t = at_tank(engine, &mut client, "elem2_corkscrew", CORKSCREW);
+        assert!(said(&t, "You cannot extend the rack while the door is closed."), "{:?}", t.messages);
+
+        // The piping: another item does nothing, the pipe mends it.
+        give(engine, &client, 0, "elem_broken_finger");
+        give(engine, &client, 1, "elem2_spare_pipe");
+        stand_by(engine, &mut client, PIPING, 3);
+        let t = use_on(engine, &mut client, "elem_broken_finger", "elemental_piping_blue_broken", PIPING, 6);
+        assert!(said(&t, "That isn't going to help."), "{:?}", t.messages);
+        let t = use_on(engine, &mut client, "elem2_spare_pipe", "elemental_piping_blue_broken", PIPING, 6);
+        assert!(said(&t, "You replace the section of broken pipe."), "{:?}", t.messages);
+        assert_eq!(held(engine, &client, "elem2_spare_pipe"), 0);
+        assert_eq!(field(engine, &client, (28, 1)), 1, "the piping is mended");
+
+        // Door open; it cannot shut with the rack out; two turns take the jig into the chamber.
+        at_tank(engine, &mut client, "elem2_water_lever", WATER_LEVER);
+        assert_eq!(water_door(engine, &client), 1, "the door is open");
+        let t = at_tank(engine, &mut client, "elem2_valve_1", VALVE_1);
+        assert!(said(&t, "The valve won't turn, maybe the door needs to be closed first."), "{:?}", t.messages);
+        let t = at_tank(engine, &mut client, "elem2_water_lever", WATER_LEVER);
+        assert!(said(&t, "Maybe the rack needs retracting first."), "{:?}", t.messages);
+        at_tank(engine, &mut client, "elem2_corkscrew", CORKSCREW);
+        at_tank(engine, &mut client, "elem2_corkscrew", CORKSCREW);
+        assert_eq!(water_door(engine, &client), 1 + 2 * 2, "the jig is in the chamber");
+        at_tank(engine, &mut client, "elem2_water_lever", WATER_LEVER);
+        assert_eq!(water_door(engine, &client), 2 * 2, "door shut, jig inside");
+
+        let t = at_tank(engine, &mut client, "elem2_valve_1", VALVE_1);
+        assert!(said(&t, "You open the valve."), "{:?}", t.messages);
+        assert_eq!(level(engine, &client), 1, "the chamber is flooded");
+        let t = at_tank(engine, &mut client, "elem2_water_lever", WATER_LEVER);
+        assert!(said(&t, "Maybe the tank needs to be empty first."), "{:?}", t.messages);
+        let t = at_tank(engine, &mut client, "elem2_valve_2", VALVE_2);
+        assert!(said(&t, "The water is drained."), "{:?}", t.messages);
+        assert_eq!(level(engine, &client), 0);
+        assert_eq!(field(engine, &client, JIG_STATE), 4, "the bar is blue");
+
+        // Door open, the rack back out, door shut.
+        at_tank(engine, &mut client, "elem2_water_lever", WATER_LEVER);
+        at_tank(engine, &mut client, "elem2_corkscrew", CORKSCREW);
+        at_tank(engine, &mut client, "elem2_corkscrew", CORKSCREW);
+        assert_eq!(water_door(engine, &client), 1, "the rack is back out");
+        at_tank(engine, &mut client, "elem2_water_lever", WATER_LEVER);
+        assert_eq!(water_door(engine, &client), 0);
+        assert_eq!(field(engine, &client, JIG_STATE), 4);
+    });
+}
+
+/// Draining with the piping broken only whistles; the blue bar stays on the cart; the cart moves on.
+#[test]
+fn the_broken_piping_does_not_drain_and_the_blue_bar_waits() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_whistle");
+        qualified(engine, &client);
+        set_var(engine, &client, "elemental_quest_2_bits_2", 1 << 5);
+        let t = at_tank(engine, &mut client, "elem2_valve_2", VALVE_2);
+        assert!(said(&t, "whistling of air being sucked through a hole above the tank."), "{:?}", t.messages);
+        assert_eq!(level(engine, &client), 1, "nothing drained");
+
+        set_field(engine, &client, JIG_POS, 2);
+        set_field(engine, &client, JIG_STATE, 4);
+        let want = id(engine, "npc", "elem2_cart_npc");
+        let cart = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| n.npc.uid.nid())
+            .expect("the jig cart is spawned");
+        stand_by(engine, &mut client, CART, CRANE_LEVEL);
+        talk_to(&mut client, cart);
+        let t = watch(engine, &mut client, 8);
+        assert!(said(&t, "You should finish the process before taking the bar."), "{:?}", t.messages);
+        pull(engine, &mut client, "elem2_lever_3way", JIG_LEVER);
+        assert_eq!(field(engine, &client, JIG_POS), 3, "the cart moves on");
+    });
+}
