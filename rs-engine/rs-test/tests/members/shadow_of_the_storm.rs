@@ -10,7 +10,8 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
-use rs_test::talk::{converse, talk_to};
+use rs_test::names::com;
+use rs_test::talk::{converse, settexts, talk_to};
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -465,5 +466,82 @@ fn the_right_kiln_holds_the_tome_and_matthew_reads_it() {
                 assert_eq!(count(engine, &client, "inv", "agrith_book"), 1, "the tome is handed back");
             }
         }
+    });
+}
+
+/// The quest list's row for Shadow of the Storm (questlist.constant ^questlist_agrith).
+const AGRITH_ROW: u16 = 97;
+
+/// Opens the journal from the quest list and returns its text, with colour tags dropped.
+fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
+    client.packets();
+    client.if_button(1, com("questlist_v4:quests"), AGRITH_ROW, TypeId::NULL);
+    let mut texts = Vec::new();
+    for _ in 0..3 {
+        engine.cycle();
+        texts.extend(settexts(&client.packets()));
+    }
+    let first = com("questjournal_scroll:qj1") as u32;
+    let mut lines: Vec<(u32, String)> = texts
+        .into_iter()
+        .filter(|(c, _)| *c >= first && *c < first + 60)
+        .collect();
+    lines.sort_by_key(|(c, _)| *c);
+    let mut plain = String::new();
+    for (_, raw) in lines {
+        let mut tag = false;
+        for ch in raw.chars() {
+            match ch {
+                '<' => tag = true,
+                '>' => tag = false,
+                _ if !tag => plain.push(ch),
+                _ => {}
+            }
+        }
+        plain.push('\n');
+    }
+    plain
+}
+
+fn qp(engine: &Engine, client: &HarnessClient) -> i32 {
+    let id = engine.cache.varps.get_by_debugname("qp").unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(id.g2())
+        .as_int()
+}
+
+#[test]
+fn journal_and_points() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "agrith_journal");
+        let before = qp(engine, &client);
+        let text = journal(engine, &mut client);
+        assert!(
+            text.contains("Father Reen"),
+            "the journal opens before the quest: {text:?}"
+        );
+        set_bit(engine, &client, "agrith_quest", 10);
+        let text = journal(engine, &mut client);
+        assert!(
+            text.contains("Father Badden"),
+            "stage 10 sends the player to Badden: {text:?}"
+        );
+        set_bit(engine, &client, "agrith_quest", 125);
+        let text = journal(engine, &mut client);
+        assert!(
+            text.contains("QUEST COMPLETE"),
+            "stage 125 is complete: {text:?}"
+        );
+        // The quest list is counted again at login: the finished quest is 1 quest point.
+        let mut client = engine
+            .harness_relog(client.pid, "agrith_journal")
+            .expect("relog");
+        settle(engine, &mut client, 10);
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 125);
+        assert_eq!(qp(engine, &client) - before, 1, "1 quest point");
     });
 }
