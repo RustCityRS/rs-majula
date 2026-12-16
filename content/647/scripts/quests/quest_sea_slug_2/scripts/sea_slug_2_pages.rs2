@@ -1,0 +1,242 @@
+// The Slug Menace, part 4: Maledict's pages and the sea slug glue. Every line is the runescape.wiki
+// transcript "Transcript:The Slug Menace" (Approaching Brother Maledict, Talking to Brother Maledict,
+// Searching the study desk, Talking to Ezekial Lovecraft, Talking to Col. O'Niall, Using swamp paste on
+// the fragments, Talking to Bailey, Talking to Bailey on the platform, Talking to Jeb on the platform).
+// Stages 9 to 11 are unsourced numbers (see quest_sea_slug_2.constant).
+
+// The fade out and in of the church cutscene, held until each is done.
+[proc,slug2_fade_out]
+if_openoverlay(fade_to_black);
+p_delay(3);
+
+[proc,slug2_fade_in]
+if_openoverlay(fade_from_black);
+p_delay(3);
+if_openoverlay(null);
+
+// Brother Maledict once the player has told Col. O'Niall of the Mother Mallum: Mayor Hobb takes him in
+// (the cutscene), then he asks for the three stolen pages. The camera and the walk of the cutscene
+// have no source; only the fades and Hobb's line do.
+[label,slug2_maledict_pages]
+if (%slug2_main = ^slug2_told_oniall) {
+    ~slug2_fade_out;
+    ~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>Welcome to the family, Brother Maledict.");
+    ~slug2_fade_in;
+    ~chatplayer("<p,neutral>So Maledict.");
+    ~chatnpc("<p,neutral>. . . . .");
+    ~chatplayer("<p,quiz>Uh, Maledict.");
+    ~chatnpc("<p,quiz>Hmm. Oh, yes. We are Maledict.");
+    ~chatplayer("<p,quiz>Are you feeling alright?");
+    ~chatnpc("<p,neutral>It's nothing, just a little tired at the moment. So much work, so much to do.");
+    ~chatplayer("<p,neutral>That sounds hauntingly familiar.");
+    ~chatnpc("<p,quiz>Was there something you wanted?");
+    ~chatplayer("<p,quiz>I wanted to ask you something about the Shrine to Saradomin.");
+    ~chatnpc("<p,quiz>Yes?");
+    ~chatplayer("<p,neutral>Well I have discovered a hidden passageway leading to a huge pair of double doors.");
+    ~chatnpc("<p,quiz>And?");
+    ~chatplayer("<p,neutral>And I thought you might know something about what is behind them.");
+    ~chatnpc("<p,neutral>Ahh. Right. No.");
+    ~chatplayer("<p,quiz>What do you mean, no?");
+    ~chatnpc("<p,neutral>Most of the history of the shrine is contained within the holy book of Saradomin.|We have yet to read that portion of the text.");
+    ~chatplayer("<p,happy>Great! Can I have a look please?");
+    ~chatnpc("<p,neutral>No.");
+    ~chatplayer("<p,angry>Again with this no business. Why not?");
+    ~chatnpc("<p,neutral>Because the three pages pertaining to the shrine's history have been stolen.");
+    ~chatplayer("<p,neutral>Ah, right, sorry. Would you like me to find them for you?");
+    ~chatnpc("<p,neutral>It is imperative that you find them.");
+    ~chatplayer("<p,happy>I'll get right on it.");
+    ~chatnpc("<p,neutral>Peace be with you.");
+    %slug2_main = ^slug2_asked_pages;
+    ~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
+    return;
+}
+~chatnpc("<p,neutral>The joys of family are not to be underestimated child.");
+
+// The mayor's study desk (cache loc slug2_mayors_desk, op1 Search).
+[oploc1,slug2_mayors_desk]
+if (%slug2_main < ^slug2_asked_pages | %slug2_main >= ^slug2_complete) {
+    mes("The desk appears to be locked.");
+    return;
+}
+if (inv_total(inv, slug2_page1) > 0) {
+    mes("The desk is empty.");
+    return;
+}
+mes("You open the locked drawer and find a page of Maledict's holy book.");
+if (inv_freespace(inv) < 1) {
+    mes("However, you have no inventory space to store it.");
+    return;
+}
+inv_add(inv, slug2_page1, 1);
+
+// Ezekial Lovecraft (cache npc slug2_lovecraft, shown by the multinpc npc_7190 on ken_main).
+[opnpc1,slug2_lovecraft] @slug2_lovecraft_talk;
+[opnpc1,npc_7190] @slug2_lovecraft_talk;
+
+[label,slug2_lovecraft_talk]
+// The transcript only has the talk for a player looking for the pages; nothing else is sourced.
+if (%slug2_main < ^slug2_asked_pages | %slug2_main >= ^slug2_complete | inv_total(inv, slug2_page2) > 0) {
+    return;
+}
+~chatnpc("<p,happy>Hello again, Player. How are things?");
+~chatplayer("<p,sad>Frustrating, to be honest.");
+~chatnpc("<p,sad>Sorry to hear that.");
+~chatnpc("<p,quiz>Is there any way I can help?");
+~chatplayer("<p,neutral>Well, I'm not sure.|Brother Maledict has asked me to find some pages that were torn out of his holy book.");
+~chatnpc("<p,quiz>What, like this?");
+~chatplayer("<p,neutral>Yes, just like that, but I can't seem to find...");
+~chatplayer("<p,neutral>. . . .");
+~chatplayer("<p,shock>Where on Gielinor did you get that?");
+~chatnpc("<p,neutral>Someone pushed it under my door just before you arrived. I went outside to see who it was but they'd already gone by the time I got there.");
+~chatplayer("<p,quiz>Strange. Do you mind if I take that?");
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,neutral>Sure, but I don't think you have enough space in your pack to hold it.");
+    ~chatplayer("<p,neutral>Hang on, I'll just make some room.");
+    return;
+}
+~chatnpc("<p,happy>Sure, here you go.");
+inv_add(inv, slug2_page2, 1);
+~chatplayer("<p,happy>Thanks very much.");
+~chatnpc("<p,happy>Glad I could be of service. Anything else you need?");
+@slug2_lovecraft_options;
+
+[label,slug2_lovecraft_options]
+// The transcript gives no dialogue for the last three options, they end the talk.
+def_int $option = ~p_choice4("You know, you sound just like the mayor?", 1, "What do you do here?", 2, "Can I buy some fishing supplies please?", 3, "You are a bit too strange for me. Bye.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>You know, you sound just like the mayor?");
+    ~chatnpc("<p,happy>Really? That's the nicest thing anyone has ever said.");
+    ~chatnpc("<p,happy>I admire him a great deal. He works so hard for this town.");
+    ~chatplayer("<p,quiz>You look like him as well?");
+    ~chatnpc("<p,quiz>Hmm, I don't think I do.");
+    ~chatplayer("<p,neutral>No really, what with the unhealthy skin tone and bulging eyes.|The resemblance is uncanny.");
+    ~chatnpc("<p,neutral>Well, I haven't spoken to him in a while.|I don't get out much.");
+    ~chatplayer("<p,neutral>I can see why.");
+    ~chatnpc("<p,happy>Maybe the Mayor has finally seen how much I admire him and has grown to admire me?");
+    ~chatplayer("<p,neutral>Anything's possible I suppose.|Wait a minute, you mean you've always looked that odd?");
+    ~chatnpc("<p,angry>Hey, I resent that!");
+    ~chatplayer("<p,neutral>I'm sorry, it's just...|Nevermind.");
+    @slug2_lovecraft_options;
+}
+
+// Col. O'Niall once the player is looking for the pages: the last page, torn in three.
+[label,slug2_oniall_fragments]
+~chatnpc("<p,neutral>Player, there you are.");
+~chatplayer("<p,neutral>Jake, I hope you can help me out here.");
+~chatnpc("<p,quiz>Perhaps. What is it that you need?");
+~chatplayer("<p,quiz>Well I... Hang on a moment, you're looking a bit sickly.");
+~chatplayer("<p,shock>Oh no. They got to you too, didn't they?");
+~chatnpc("<p,quiz>Are you sure this is not some elaborate deception on my part, to fool them?");
+~chatplayer("<p,quiz>Well, I don't know, but how can I trust you?");
+~chatnpc("<p,neutral>Because you seek the last page of Maledict's holy book. It is right here for you.");
+~chatplayer("<p,quiz>That seems a tad convenient.");
+~chatnpc("<p,neutral>Perhaps, but at the end of the day it is what you need. Do you want it or not?");
+~chatplayer("<p,neutral>I'm not so sure that this is a good idea, but yes, I'll take it.");
+if (inv_freespace(inv) < 3) {
+    ~chatnpc("<p,neutral>Well, you'll need to free up space for three items in your backpack first.");
+    ~chatplayer("<p,neutral>Right, I'll do that now.");
+    return;
+}
+~chatnpc("<p,neutral>It has been torn into three pieces. You will need to stick them back together before you can use them.");
+~chatplayer("<p,angry>Great, another complication I didn't need.|I wonder if swamp paste will do the trick?");
+inv_add(inv, slug2_page4a, 1);
+inv_add(inv, slug2_page4b, 1);
+inv_add(inv, slug2_page4c, 1);
+%slug2_main = ^slug2_has_fragments;
+~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
+~chatnpc("<p,neutral>Don't mention it.");
+
+// Swamp paste on a fragment. Using the glue on them is the next part.
+[opheldu,slug2_page4a] @slug2_fragment_used;
+[opheldu,slug2_page4b] @slug2_fragment_used;
+[opheldu,slug2_page4c] @slug2_fragment_used;
+
+[label,slug2_fragment_used]
+if (last_useitem = swamppaste & %slug2_main >= ^slug2_started & %slug2_main < ^slug2_complete) {
+    ~chatnpc_specific("Savant", wanted_savant, "<p,shock>Player, stop!");
+    ~chatplayer("<p,quiz>What? I'm only trying to glue these pages back together.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Please don't use oil-rich swamp paste on an ancient parchment. It'll ruin it.");
+    ~chatplayer("<p,quiz>So, how do I stick the pages back together?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,happy>Well, lucky for you, my preliminary sea slug analysis has just finished.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>It shows that if you render the slug down, it will form a very sticky glue that will dry clear.");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>You will need to find someone who has years of experience in aquatic cooking or it could go horribly wrong.");
+    ~chatplayer("<p,happy>No problem Savant. I'll snap to it right away.");
+    return;
+}
+~displaymessage(^dm_default);
+
+// Bailey on the platform while the quest is on (hooked from [opnpc1,bailey]).
+[label,slug2_bailey_talk]
+if (%slug2_main = ^slug2_has_fragments) {
+    ~chatnpc("<p,scared>Waaaaah!");
+    ~chatplayer("<p,shock>Arrrgh!");
+    ~chatnpc("<p,neutral>Oh, sorry, Player.|I thought you were one of those fishermen.");
+    ~chatplayer("<p,neutral>N-No problem. It was just a surprise that's all.");
+    ~chatnpc("<p,scared>Well, I am scared half to death out here.");
+    ~chatplayer("<p,neutral>Well, I have something that could help you out.");
+    ~chatnpc("<p,happy>Really, great!");
+    ~chatnpc("<p,quiz>What is it?");
+    ~chatplayer("<p,neutral>Well, I have a page that should give me the instructions on how to eliminate what could be the source of the sea slugs.");
+    ~chatnpc("<p,quiz>Then why haven't you used it?");
+    ~chatplayer("<p,neutral>It's been torn up into three pieces.");
+    ~chatplayer("<p,neutral>I have it on good authority that you may be able to help me out by rendering a dead sea slug down for glue.");
+    ~chatnpc("<p,happy>Well, you are in luck. I had been cooking a new batch of gumbo for my dinner.|However, I've let it cook too long and it's become very think and sticky.");
+    ~chatnpc("<p,happy>It should make the perfect base for your glue.");
+    ~chatplayer("<p,shock>Wow! That was good timing wasn't it.");
+    ~chatnpc("<p,happy>Uncanny really.");
+    ~chatnpc("<p,quiz>Do you have a dead sea slug I can use?");
+    def_int $slugs = inv_total(inv, slug2_seaslug_young);
+    if ($slugs < 1) {
+        ~chatplayer("<p,neutral>Ah. Um. No, not at the moment.");
+        ~chatnpc("<p,neutral>Well, get back to me when you have.");
+        ~chatplayer("<p,neutral>Sure.");
+        return;
+    }
+    ~chatplayer("<p,happy>Yes, here you go.");
+    inv_del(inv, slug2_seaslug_young, $slugs);
+    inv_add(inv, slug2_slug_paste, 1);
+    ~chatnpc("<p,happy>Right, I'll get cooking.");
+    p_delay(3);
+    ~chatnpc("<p,happy>Right, there you go.");
+    ~chatnpc("<p,happy>That should do the trick.");
+    ~chatplayer("<p,happy>Thanks very much. I'll get right to work on the parchment.");
+    ~chatnpc("<p,happy>Good luck.");
+    %slug2_main = ^slug2_has_glue;
+    ~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
+    return;
+}
+~chatplayer("<p,happy>Hello Bailey.");
+~chatnpc("<p,quiz>Well, hello again, Player. What brings you back out here?");
+~chatplayer("<p,neutral>Just looking around.");
+if (%slug2_main < ^slug2_translated) {
+    ~chatnpc("<p,shock>Are you insane? Have you seen what's happening out there?");
+    ~chatplayer("<p,quiz>You mean the sickly looking lobsters?");
+    ~chatnpc("<p,scared>Yes the mutant lobsters! I swear at any minute they are going to break down the door and attack me.");
+    ~chatplayer("<p,neutral>They seem fairly peaceful so far.");
+    ~chatnpc("<p,neutral>Well, true, but you can't be too careful.");
+    ~chatplayer("<p,quiz>When did they start appearing?");
+    ~chatnpc("<p,neutral>Not long after you rescued Kennith.");
+    ~chatnpc("<p,neutral>They get hauled out of the sea as ordinary giant lobsters, the fishermen hit them with a mallet then a Sea Slug jumps into the crack.");
+    ~chatnpc("<p,neutral>After a while they turn green, before jumping back into the sea and swimming off towards the mainland.");
+    ~chatplayer("<p,shock>This sounds very serious. Hmm, I'd best get back to the mainland and see where these lobsters are heading.");
+    ~chatnpc("<p,scared>Please be quick, I can't leave whilst those things are out there.");
+} else {
+    ~chatnpc("<p,shock>Well, be very careful out there!|Those dratted slugs have been joined by giant lobsters!");
+}
+
+// Jeb on the platform (slug2_holgart_jeb shows slug2_jeb_stage2 once Holgart has been spoken to).
+[label,slug2_jeb_platform_talk]
+~chatplayer("<p,neutral>Hey, Jeb.");
+~chatnpc("<p,quiz>Business here is complete. Do you wish to return to the dry land?");
+if (~p_choice2("No, I'm going to stay a while.", 1, "Okay, let's go back.", 2) = 1) {
+    ~chatplayer("<p,neutral>No, I'm going to stay a while.");
+    ~chatnpc("<p,neutral>Then stay if that is your wish.");
+    return;
+}
+~chatplayer("<p,neutral>Okay, let's go back.");
+~chatnpc("<p,neutral>Then board the rowing boat.");
+if_close;
+~slug2_fade_out;
+p_telejump(^seaslug_shore_coord);
+~slug2_fade_in;
+~mesbox("The boat arrives at Witchaven.");

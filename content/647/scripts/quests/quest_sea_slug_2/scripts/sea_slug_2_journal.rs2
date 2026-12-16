@@ -20,6 +20,12 @@ if (%slug2_main = ^slug2_not_started) {
     $text = "@str@Jorral has translated the runes and the Savant has told me of the @dre@Mother Mallum@dbl@.|@dbl@I should tell @dre@Col. O'Niall@dbl@.";
 } else if (%slug2_main = ^slug2_told_oniall) {
     $text = "@str@I have told Col. O'Niall about the Mother Mallum.|@dbl@He suggests I speak to the priest of @dre@Saradomin@dbl@ in Witchaven.";
+} else if (%slug2_main = ^slug2_asked_pages) {
+    $text = "@str@Brother Maledict has told me the three pages of the shrine's history were stolen.|@dbl@I should find the @dre@three pages@dbl@.";
+} else if (%slug2_main = ^slug2_has_fragments) {
+    $text = "@str@I have found the pages, the last torn in three.|@dbl@I should stick the @dre@fragments@dbl@ back together with sea slug glue, which @dre@Bailey@dbl@ can cook from a dead sea slug.";
+} else if (%slug2_main = ^slug2_has_glue) {
+    $text = "@str@Bailey has made me sea slug glue.|@dbl@I should stick the @dre@fragments@dbl@ back together.";
 } else {
     $text = "@str@I have told Col. O'Niall what I learned in Witchaven.|@dbl@I should investigate the @dre@shrine@dbl@ to the west of the village.";
 }

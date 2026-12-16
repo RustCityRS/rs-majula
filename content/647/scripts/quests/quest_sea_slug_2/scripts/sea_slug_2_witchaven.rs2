@@ -155,6 +155,9 @@ if (npc_find(coord, slug2_hobb, 8, 0) = false) {
 [opnpc1,slug2_maledict_stage2] @slug2_maledict_talk;
 
 [label,slug2_maledict_talk]
+if (%slug2_main >= ^slug2_told_oniall & %slug2_main < ^slug2_complete) {
+    @slug2_maledict_pages;
+}
 if (%slug2_npc_track3 = 0) {
     ~chatplayer("<p,happy>Good day to you, sir.");
     ~chatnpc("<p,happy>And a good day to you my <text_gender("son", "daughter")>.");
@@ -257,7 +260,7 @@ if (%slug2_npc_track1 = 1) {
 
 [label,slug2_jeb_talk]
 if (coordx(coord) >= 2752) {
-    return;
+    @slug2_jeb_platform_talk;
 }
 if (%slug2_npc_track1 = 0) {
     ~chatnpc("<p,neutral>You are not part of us. Leave us alone.");

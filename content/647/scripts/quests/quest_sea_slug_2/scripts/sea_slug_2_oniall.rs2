@@ -46,6 +46,8 @@ if (%slug2_main = ^slug2_started) {
     %slug2_main = ^slug2_shrine_task;
     ~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
     ~chatnpc("<p,quiz>Anything else I can do for you?");
+} else if (%slug2_main = ^slug2_asked_pages) {
+    @slug2_oniall_fragments;
 } else if (%slug2_main = ^slug2_translated) {
     // "Talking to Col. O'Niall after learning about Mother Mallum".
     ~chatplayer("<p,neutral>Col. O'Niall, this is worse than we thought.");

@@ -1,5 +1,8 @@
 // Bailey on the fishing platform (289's areas/area_fishing_platform/scripts/bailey.rs2).
 [opnpc1,bailey]
+if (%slug2_main >= ^slug2_started & %slug2_main < ^slug2_complete) {
+    @slug2_bailey_talk;
+}
 switch_int(%seaslugquest) {
     case ^seaslug_boat_repaired, ^seaslug_spoken_kennith, ^seaslug_sailed_kent :
         ~chatplayer("<p,happy>Hello.");
