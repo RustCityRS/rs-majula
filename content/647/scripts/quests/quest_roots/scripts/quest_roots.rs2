@@ -1,0 +1,412 @@
+// Back to my Roots (2005; the 2011 members quest). Sources:
+//   T  = the wiki's Transcript:Back_to_my_Roots, the current revision (it has the start with its
+//        requirements, the sealed pot, the maze's messages, the vine fight and the finish) and
+//        revision 12215016 of 2014-12-29, the earliest. rs-majula-spec 647/quests/b2mr.toml.
+//   C  = cache 786: quest config 49 (roots_quest 1 to 65), quest list struct_639 (row 128),
+//        varp roots 1077, npcs, locs and objs by name.
+// Which event is which of the cache's stages (0, 1, 5 ... 65) is ours; see quest_roots.constant.
+
+// The start requirements (the spec's requirements section: the wiki's quest page, revid 520352; the
+// cache's quest config 49 gives the same quests' varp values; struct_639 the four levels).
+[proc,roots_requirements]()(boolean)
+if (%priestperil < ^priestperil_complete | %prieststart < ^priest_complete) {
+    return(false);
+}
+if (%totemquest < ^totem_complete | %zanaris < ^zanaris_complete | %runemysteries < ^runemysteries_complete) {
+    return(false);
+}
+if (%junglepotion < ^junglepotion_complete | %zombiequeen < ^zombiequeen_complete) {
+    return(false);
+}
+if (%druidquest < ^druid_complete | %druidspirit < ^druidspirit_complete) {
+    return(false);
+}
+if (%varplayer_416 < 285 | %fairy_farmers_quest < 90 | %handsand_quest < 160) {
+    return(false);
+}
+if (stat_base(agility) < 55 | stat_base(farming) < 53 | stat_base(slayer) < 59 | stat_base(woodcutting) < 72) {
+    return(false);
+}
+return(true);
+
+// Horacio (T "Talking to Horacio"). Tribal Totem's garden lines are 289's (horacio.rs2).
+[label,roots_horacio_start]
+~chatplayer("<p,quiz>Do you need any help?");
+~chatnpc("<p,neutral>Actually, now you mention it, yes... I'm going to improve the garden around the house. Would you be willing to help me?");
+// 2011's quest-start window (quest_intro.rs2), where the transcript has "Quest Overview" with
+// Not Right Now and Accept Quest.
+if (~quest_intro(struct_639) = false) {
+    ~chatplayer("<p,sad>No thanks, I don't like getting my hands dirty.");
+    ~chatnpc("<p,sad>Oh... I was rather hoping you could... but never mind, I'm sure I shall manage.");
+    return;
+}
+~chatplayer("<p,happy>Sure, I enjoy a bit of gardening.");
+~chatnpc("<p,neutral>Well, let's see now. I'm reworking the beds and have marked out two special patches as you can see, they're a bit weedy at the moment, though. I'm sure Lord Handelmort will appreciate the beauty of what I have planned there. It may even cheer him up a little.");
+~chatplayer("<p,quiz>What's wrong with him?");
+~chatnpc("<p,neutral>One of his treasures was stolen...");
+~chatplayer("<p,shock>Oh...err...I see. There are some...nasty people around these days.");
+~chatnpc("<p,neutral>Indeed there are. Still, life isn't always a bed of roses is it? Back to the root of the problem: I need a very rare plant... and I think you can get it for me.");
+~chatplayer("<p,quiz>Oh? What plant would that be? A magic tree?");
+~chatnpc("<p,neutral>Oh no, no, no. Nothing so mundane! It's a vine, you see...");
+~chatplayer("<p,quiz>What sort of vine?");
+~chatnpc("<p,neutral>One that only grows wild in one place on Karamja just east of Shilo Village...at least, that's what I've heard from other gardeners. It's called the Jade Vine.");
+~chatplayer("<p,neutral>Oh, right. So what's the problem? Why don't you just go and get it?");
+~chatnpc("<p,neutral>I tried...and failed lots of times. So has Garth - the farmer on Karamja - he knows quite a bit about the vine. You see, because it's so delicate, the cutting is very difficult to keep alive for very long. I have an idea, though: go talk to that mad Wizard Cromperty. He has been boasting recently that he has discovered preservation magic. I'm not sure I believe him, though.");
+~chatplayer("<p,happy>Okay, I'm off to see the wizard...so long as he's not going to teleport me places again, we should be fine!");
+~chatnpc("<p,happy>That would be excellent!");
+%roots_quest = ^roots_started;
+~send_quest_progress(^questlist_roots, %roots_quest, ^roots_complete);
+
+// Horacio once the quest is started (T "After accepting the quest" and "Reporting back").
+[label,roots_horacio]
+if (%roots_quest = ^roots_horacio_reported) {
+    ~chatnpc("<p,quiz>Umm... Have you had time to plant that vine yet?");
+    ~chatplayer("<p,neutral>No, but I will, eventually.");
+    ~chatnpc("<p,neutral>Well, I've managed to keep one patch free of weeds, you can use that one.");
+    ~chatplayer("<p,neutral>Okay.");
+    return;
+}
+if (%roots_quest >= ^roots_wild_vine) {
+    ~chatnpc("<p,angry>What are you waiting for? Kill it!");
+    return;
+}
+if (%roots_quest >= ^roots_sealed_pot_made) {
+    ~chatplayer("<p,happy>Guess what? I got you a cutting...and it should still be alive, too!");
+    ~chatnpc("<p,happy>Wow! You managed it - you must be an incredibly accomplished farmer, and quite handy in a muddle too. How did you find the trip?");
+    ~chatplayer("<p,neutral>Oh, it wasn't that hard.");
+    ~chatnpc("<p,happy>Well, I think it was pretty amazing. As me old dad says, 'Looking for oranges on an apple tree will be fruitless searchin', but I appear to have picked a real ripe one in you.");
+    ~chatplayer("<p,quiz>Glad to have helped. So... What do I get for trekking through hot jungle and risking my neck for this Vine?");
+    ~chatnpc("<p,happy>Oh yes, yes, a very good farmer you are, far better than me - salt of the earth you might say.");
+    ~chatplayer("<p,quiz>What are you after?");
+    ~chatnpc("<p,confused>Umm...well, you seem like such an accomplished farmer....");
+    ~chatplayer("<p,quiz>Yeeeesss?");
+    ~chatnpc("<p,confused>Well I kind of thought that you might...");
+    ~chatplayer("<p,quiz>Might?");
+    ~chatnpc("<p,confused>Err...plant and grow it?");
+    ~chatplayer("<p,angry>WHAT? After all I just went through to get you that wretched cutting? You now want me to grow it, too? Who's the gardener here?!");
+    ~chatnpc("<p,shock>Hold your nasturtiums. I didn't ask you to chop your head off or anything. Just plant and grow the vine till it's adult. I can take over then. You see I've got all those ugly beds to dig and replant with new flowers.");
+    ~chatplayer("<p,sad>I have a feeling I'm going to regret this but okay. Just this once. And only because I wouldn't want to see you kill it and waste all my hard work.");
+    %roots_quest = ^roots_horacio_reported;
+    return;
+}
+~chatnpc("<p,quiz>How goes the hunt, brave gardener?");
+~chatplayer("<p,neutral>Well...simply de vine...I haven't got the Jade Vine cutting yet.");
+if (%roots_quest = ^roots_started) {
+    ~chatplayer("<p,confused>In fact... I've forgotten what I'm doing.");
+    ~chatnpc("<p,shock>Oh dear! You were getting a special Jade Vine plant for me, but to protect it you'll need to talk to the Wizard Cromperty first.");
+    ~chatplayer("<p,happy>Aha! I remember now.");
+    return;
+}
+if (%roots_quest < ^roots_package_opened) {
+    ~chatnpc("<p,confused>I think the compost has gone to your head...");
+    ~chatplayer("<p,neutral>Not yet, but Wizard Cromperty is driving me potty. He has me running about the city after his post.");
+    ~chatnpc("<p,quiz>I say, is that really necessary?");
+    ~chatplayer("<p,neutral>Apparently, it's for his preservation magic, but I think it's all a bit of an illusion.");
+    ~chatnpc("<p,neutral>Yes, but he's a wizard, isn't that what they do?");
+    ~chatplayer("<p,neutral>Look, don't worry, I'll get you your cutting.");
+    return;
+}
+if (%roots_quest = ^roots_package_opened) {
+    ~chatplayer("<p,neutral>But I did find something pretty awful in a package at the R.P.D.T.");
+    ~chatnpc("<p,quiz>Oh? Does it give me a hand getting my Vine cutting?");
+    ~chatplayer("<p,confused>Well...err...not exactly...");
+    ~chatnpc("<p,angry>Well then, get on with it!");
+}
+
+// Horacio, after the vine is killed (T "Finishing"). The wild vine's fight is not built (the cache
+// gives roots_giant_vine no combat stats), so nothing calls this yet.
+[label,roots_finish]
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,neutral>If you had space, I'd give you a seed to plant your own jade vine, come back when you can fit it in your pack.");
+    return;
+}
+~chatnpc("<p,angry>You call yourself a farmer?! How could you let the vine go wild like that?");
+~chatplayer("<p,sad>Oh, stop vining. I didn't know it would go wild and try to kill you.");
+~chatnpc("<p,sad>Oh, I don't think I can take much more of this.");
+~chatplayer("<p,quiz>Do they always do that?");
+~chatnpc("<p,neutral>Why, yes, they do. If you let this species get wild by leaving it unpruned, it will attack anything. Some closely related species that can pop up pretty much anywhere has a large purple fruit, you've probably seen it.");
+~chatnpc("<p,happy>Anyway, thank you for saving my life.");
+~chatplayer("<p,happy>You're welcome.");
+~chatnpc("<p,happy>Here, take this seed that the vine dropped and if you need another, let me know. You can use the other vine patch here if you want. Remember that if you don't prune your vine every couple of days, it will grow wild and you'll have to kill it...or get me to do it.");
+inv_add(inv, roots_jade_seed, 1);
+%roots_quest = ^roots_complete;
+~send_quest_progress(^questlist_roots, %roots_quest, ^roots_complete);
+~givexp(farming, 240000);
+~givexp(woodcutting, 400000);
+~givexp(slayer, 230000);
+~givexp(agility, 150000);
+~givexp(magic, 100000);
+inv_add(inv, bloodrune, 200);
+inv_add(inv, lawrune, 100);
+// The rewards are the wiki's quest page (revid 520352, 2011-05-21), single-sourced; the scroll's
+// picture, scale and wording are not sourced.
+~send_quest_complete2(^questlist_roots, roots_jade_seed, 250, ^roots_questpoints, "You have completed Back to my Roots!", "24,000 Farming XP.|40,000 Woodcutting XP.|23,000 Slayer XP.|15,000 Agility XP.|10,000 Magic XP.|200 blood runes.|100 law runes.");
+if_settext(questscroll_ver3:quest_reward1_ver3, "1 Quest Point.");
+
+// Wizard Cromperty (T "Talking to Wizard Cromperty" and "The Preservation Device").
+[label,roots_cromperty]
+if (%roots_quest = ^roots_started) {
+    ~chatplayer("<p,quiz>Horacio tells me that you may have something that could help me preserve a vine cutting?");
+    ~chatnpc("<p,happy>Ah yes, my very latest invention, but it's still in experimental stages at the moment, and quite fragile.");
+    ~chatplayer("<p,quiz>So what is it and can I have one?");
+    ~chatnpc("<p,neutral>Oh, can't possibly let you have one I'm afraid. All top secret and hush-hush.");
+    ~chatplayer("<p,sad>Look, I need it to help Horacio...please?");
+    ~chatnpc("<p,neutral>Well...I guess you did test out my teleportation device last time, I suppose you might be of some help now.");
+    ~chatplayer("<p,quiz>That sounds like you want me to do something.");
+    ~chatnpc("<p,happy>Indeed! You see, my latest rather clever magical preserving device requires one more missing part...quite a specialist part and it's those terribly lackadaisical workers at the R.P.D.T. who refuse to budge. I tell you, they never seem to do any work...except putting the kettle on...and another thing...");
+    ~chatplayer("<p,neutral>Okay, okay, I'll go see what I can do about it.");
+    ~chatnpc("<p,happy>Oh, would you? I'd be ever so grateful...and might even let you use my new magical preservation magic thingummy.");
+    ~chatplayer("<p,sad>*sigh* I guess I'd better see what's happening at the R.P.D.T. depot then.");
+    %roots_quest = ^roots_cromperty_told;
+    return;
+}
+if (%roots_quest < ^roots_package_opened) {
+    ~chatnpc("<p,quiz>Have you gotten those lazy workers to deliver my parcel yet?");
+    ~chatplayer("<p,neutral>Not yet, but I will, even if I have to box them round the ears.");
+    return;
+}
+if (%roots_quest = ^roots_package_opened) {
+    ~chatplayer("<p,neutral>You should have your parcel now, I solved the problem at the R.P.D.T., although it was rather...unpleasant.");
+    ~chatnpc("<p,happy>Ah, excellent. You are a handy person to have around, you know.");
+    // The wizard teleports to the parcel and back (T); the npc's spotanim is not sourced.
+    ~chatnpc("<p,happy>Now, let's see what we have here...");
+    ~chatnpc("<p,angry>Argh! My specialist equipment is broken. Those bumbling idiots at the R.P.D.T. have messed up a simple job again!");
+    ~chatplayer("<p,neutral>It's a pot lid.");
+    ~chatnpc("<p,angry>WHAT? I'll have you know this is specialist magical equipment.");
+    ~chatplayer("<p,neutral>It's still a pot lid.");
+    ~chatnpc("<p,angry>Are you implying that I'm lying, young <text_gender("man", "woman")>?");
+    ~chatplayer("<p,neutral>No, not at all, sir...|*whispers* I'm implying you're a bit potty.");
+    ~chatnpc("<p,angry>I heard that... I will need a new one, do you think you can make it?");
+    ~chatplayer("<p,neutral>Some people make pottery to urn a living, but not me: I just run errands for potty wizards...");
+    ~chatnpc("<p,angry>Why, you young whippersnapper! Don't you know that only foolish potters make wisecracks?");
+    ~chatplayer("<p,sad>Okay, okay, I'll make your pot lid.");
+    %roots_quest = ^roots_make_lid;
+    return;
+}
+// ^roots_make_lid: the lid made or not.
+if (inv_total(inv, potlid) < 1) {
+    ~chatnpc("<p,quiz>Have you made the pot lid yet?");
+    ~chatplayer("<p,neutral>Not yet, no.");
+    ~chatnpc("<p,angry>Well, get cracking then!");
+    ~chatplayer("<p,quiz>I thought you wanted a whole pot lid?");
+    ~chatnpc("<p,shock>...!");
+    return;
+}
+~chatnpc("<p,happy>Ah, brilliant, I see you have completed a fine work of art.");
+~chatplayer("<p,neutral>It's a pot lid.");
+~chatnpc("<p,happy>Yes, yes, it is, I hope it fits your pot okay - you do have a pot to go with it, right? You'll need both the pot and the lid to preserve the cutting, and make sure the seal is nice and tight. Now, to find out more about how to take the cuttings, Horacio tells me to tell you that...err...or is that the other way round...");
+~chatplayer("<p,neutral>Just tell me what Horacio said...");
+~chatnpc("<p,quiz>I think it was that you were to talk to a nice man called Garth.");
+~chatplayer("<p,sad>Well, that really helps... Runescape's not exactly small, you know.");
+~chatnpc("<p,confused>Erm. Oh. I think he said something about a jungle and that Garth was a farmer.");
+~chatplayer("<p,happy>Ahh, that Garth, on Karamja. Right, I'll go see him then.");
+~chatnpc("<p,quiz>Would you like me to telep-");
+~chatplayer("<p,angry>No! I'll walk, thanks!");
+~chatnpc("<p,happy>You can walk on water? How impressive... I'll want to talk to you about that sometime. Perhaps I could manipulate the molecules and make them somehow get friendlier and then I could...");
+%roots_quest = ^roots_lid_made;
+~mesbox("You think it best to depart before Wizard Cromperty thinks up anymore inventions.");
+
+// The RPDT employee (T "Talking to an RPDT employee"). Run before the 289 greeting while the
+// quest is between Cromperty's errand and the parcel's delivery.
+[label,roots_rpdt]
+if (%roots_quest = ^roots_cromperty_told) {
+    ~chatplayer("<p,quiz>What's the holdup here?");
+    ~chatnpc("<p,neutral>It's stinkin' up the place.");
+    ~chatplayer("<p,quiz>What is?");
+    ~chatnpc("<p,neutral>The package...over there on the table.");
+    ~chatplayer("<p,quiz>So why not deliver it then? You guys always seem to be sitting around while Postie Pete is out there pushing the envelope in mail delivery performance.");
+    ~chatnpc("<p,neutral>Can't. The label's unreadable, think it got a bit water damaged, came in on the shipment from Karamja last week in that big storm.");
+    ~chatplayer("<p,quiz>So...if you can't deliver it, why not open it and find out what's inside?");
+    ~chatnpc("<p,shock>Ooooh...can't do that, more than my job's worth! See, policy 387.29 sub paragraph 4 states that no package is to be tampered with or opened by R.P.D.T. workers whilst in the care of the R.P.D.T.... So, you see, there's no way we can open it - we'll just have to have another cup of tea and stay out of the stink.");
+    ~chatplayer("<p,confused>Erm, look, I hate to point out the obvious, but... I'm not an R.P.D.T. worker.");
+    ~chatnpc("<p,happy>'Ere, I just thought of somethin'. You're not an R.P.D.D. worker.");
+    ~chatplayer("<p,neutral>That's what I jus-");
+    ~chatnpc("<p,happy>You can open it! Then we can get back to work, we got about a week's backlog now 'coz of the stench.");
+    ~chatplayer("<p,sad>*sighs* Why do I have to think of everything?");
+    ~chatnpc("<p,happy>Was my idea! So... Are you going to open it?");
+    ~chatplayer("<p,sad>I guess I'll have to if I'm not to disillusion the wizard.");
+    %roots_quest = ^roots_rpdt_visited;
+    return;
+}
+if (%roots_quest = ^roots_rpdt_visited) {
+    ~chatnpc("<p,quiz>Have you opened the package yet?");
+    ~chatplayer("<p,neutral>Nope, not yet. Looks a bit smelly to me.");
+    ~chatnpc("<p,angry>That's why we're not working! Do you see any parcels being carried out of here?");
+    ~chatplayer("<p,sad>I guess I'll have to open it then.");
+    ~chatnpc("<p,neutral>Yep. Let us know when you have, I'm kinda curious as to what's in it.");
+    return;
+}
+// The package opened: the hand is taken, or lost.
+if (inv_total(inv, handsand2_hand) < 1) {
+    ~chatplayer("<p,shock>I lost the hand!");
+    ~chatnpc("<p,happy>Calm down, lad, I can give you a hand.");
+    ~chatplayer("<p,happy>Oh really? How kind of you.");
+    ~chatnpc("<p,quiz>Sure, what do you need help with?");
+    ~chatplayer("<p,angry>Nooo... I mean the hand! The one I got out of the package.");
+    ~chatnpc("<p,neutral>Oh, that one. Yeah, we found it just outside: you dropped it.");
+    ~chatplayer("<p,quiz>Can I have it back, please?");
+    if (inv_freespace(inv) < 1) {
+        ~chatnpc("<p,sad>Would love to give you the hand...but you don't have space for it. Please make space and come back to claim it...as quick as you can. We don't want it here!");
+        ~chatplayer("<p,neutral>Oh, ok.");
+        return;
+    }
+    ~chatnpc("<p,happy>Yes, yes, you can. We definitely don't want it hanging around here anymore!");
+    inv_add(inv, handsand2_hand, 1);
+    ~chatplayer("<p,happy>Thanks so much!");
+    return;
+}
+~chatplayer("<p,neutral>Well, I got it open...not sure I wanted to, though.");
+~chatnpc("<p,neutral>So's I see. Looked pretty nasty to me. Hope you can dispose of it.");
+~chatplayer("<p,neutral>Yes...I think it belongs to a wizard I sort of know.");
+~chatnpc("<p,quiz>Sort of?");
+~chatplayer("<p,neutral>Well, I didn't really get to know him till after he was dead. But he ended up being fairly handy as I now get lots of sand.");
+~chatnpc("<p,confused>Errr...yeah...right. Look, I got work to do, so you can go now.");
+~chatplayer("<p,happy>Oh yes, Wizard Cromperty will so look forward to his parcel. Will you deliver that now?");
+~chatnpc("<p,happy>Of course. We'll make it our first priority.");
+~chatplayer("<p,neutral>I'll go see him then and get rid of this...err...appendage. Zavistic might be happy to see his apprentice.");
+
+// Opening the smelly package (T "Opening the smelly package").
+[oploc1,smelly_package_27055]
+if (%roots_quest < ^roots_rpdt_visited) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%roots_quest = ^roots_rpdt_visited) {
+    if (inv_freespace(inv) < 1) {
+        mes("You don't have enough inventory space.");
+        return;
+    }
+    inv_add(inv, handsand2_hand, 1);
+    %roots_quest = ^roots_package_opened;
+}
+~objbox(handsand2_hand, "You find a hand with a scrap of a wizard's robe attached.", 250, 0, 0);
+
+// Garth (T "Talking to Garth").
+// Reached from [opnpc1,garth] (quest_fairytale1/scripts/fairytale1_gardeners.rs2) after Fairy Tale I's gardener check.
+[label,roots_garth_talk]
+if (%roots_quest < ^roots_lid_made | %roots_quest > ^roots_sealed_pot_made) {
+    ~chatnpc("<p,neutral>Oo, oi.");
+    return;
+}
+def_int $option = ~p_choice2("Talk about the Back to my Roots quest.", 1, "That's all, thanks.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>That's all, thanks.");
+    return;
+}
+if (%roots_quest = ^roots_lid_made) {
+    ~chatplayer("<p,neutral>Horacio has told me that you know a lot about taking root cuttings.");
+    ~chatnpc("<p,happy>Oo, oi. That I do.");
+    ~chatplayer("<p,quiz>Erm...do you think you could pass on some of that knowledge to me?");
+    ~chatnpc("<p,happy>Oo, arr. That I could.");
+    ~chatplayer("<p,quiz>I see. Please tell me how to take a root cutting from the Jade Vine over to the east of Shilo Village?");
+    ~chatnpc("<p,happy>See, you only have to ask properly and you shall gets. Now...let's get to the root of the problem.");
+    ~chatnpc("<p,neutral>Root cuttings are very fragile, especially from that great vine, I've tried several times but never managed to keep the thing alive long enough. It doesn't seem to like to be exposed to the air much, so sealing it up some how would be good.");
+    ~chatplayer("<p,neutral>Yes, Horacio said that, so I went to Wizard Cromperty and he told me about this magical preservation device.");
+    ~chatnpc("<p,happy>Oo, he is a wonderful wizard.");
+    ~chatplayer("<p,quiz>Oh, yes, he's a wonderful wizard because...");
+    ~chatnpc("<p,quiz>Because?");
+    ~chatplayer("<p,confused>Because...");
+    ~chatplayer("<p,happy>Because he reminded me of this pot lid to seal the cutting away in a pot.");
+    ~chatplayer("<p,neutral>I must remember to bring a pot with me before I go into the Vine...a pot lid is no good on its own, though.");
+    ~chatnpc("<p,happy>Oo, oi. That looks about right, though you might need to try several times to find a cutting that will take. Okay, tools you'll need for taking the cutting would be a plant pot full of earth like you can use for trees, secateurs and obviously a spade to dig down to the roots.");
+    ~chatplayer("<p,quiz>Oh? What's the problem?");
+    ~chatnpc("<p,neutral>Well, you might have a problem getting to the main roots now, it's been a while since I last tried...and even then it wasn't easy at all. You'll definitely need yer wood hatchet and something to hack down the jungle. It's kind of wild and overgrown - make sure you have an escape root.");
+    ~chatplayer("<p,sad>Oh dear. I should go prepared then.");
+    ~chatnpc("<p,neutral>Oo, oi. Most definitely. You'll have problems if you're not prepared. Just like soil if it's not been weeded. Don't forget to seal that cutting away as soon as it takes, else you'll be needing to go back there again.");
+    %roots_quest = ^roots_garth_told;
+    return;
+}
+if (%roots_quest = ^roots_garth_told) {
+    ~chatnpc("<p,quiz>Got that cutting yet?");
+    ~chatplayer("<p,quiz>No, do you have any more cutting remarks for me today?");
+    ~chatnpc("<p,happy>Oo. That was almost funny. You should quit farming and practice your comedy.");
+    def_int $again = ~p_choice2("Please tell me again about root cuttings.", 1, "Very funny. I'm not hanging around here.", 2);
+    if ($again = 2) {
+        ~chatplayer("<p,angry>Very funny. I'm not hanging around here.");
+        return;
+    }
+    ~chatplayer("<p,quiz>Please tell me again about root cuttings from the Jade Vine to the east of Shilo Village.");
+    ~chatnpc("<p,quiz>Oo! Still not managed it?");
+    ~chatplayer("<p,neutral>No. Not yet. You know - people who throw dirt are sure to lose ground.");
+    ~chatnpc("<p,happy>Oo, another funny... Well done, when are you going to make a career of it?");
+    ~chatplayer("<p,neutral>...");
+    ~chatnpc("<p,confused>Err...yes, right then. Tools you'll need for taking the cutting would be a plant pot full of earth like you can use for trees, secateurs and obviously a spade to dig down to the roots. Don't forget your sealed potty thing that the mad wizard told you about.");
+    ~chatplayer("<p,neutral>Right. Okay.");
+    return;
+}
+// ^roots_sealed_pot_made
+~chatplayer("<p,happy>Hello, Garth.");
+~chatnpc("<p,happy>Oo! I see from your face that you have managed to grow a cutting successfully! Well done.");
+if (inv_total(inv, roots_sealed_pot) > 0) {
+    ~chatplayer("<p,happy>Yes, it was a case of trowel and error.");
+    ~chatnpc("<p,sad>That was a really seedy pun. I think you should take your cutting and leaf.");
+    ~chatplayer("<p,angry>Me?! That was even worse! So where should I grow?");
+    ~chatnpc("<p,angry>For the love of Guthix, please see Horacio as soon as possible, my poor ears won't take mulch more!");
+    ~chatplayer("<p,sad>Okay, okay, I'm growing, I'm growing!");
+    ~mesbox("Garth threatens you with a spade. You think it's time to leave.");
+    return;
+}
+~chatplayer("<p,sad>Yes.. I did. But I lost it somewhere.");
+~chatnpc("<p,happy>Oooo. No, no, no, no. I gots it right here. Found it laying just over there on the hill, had a little peek in and knew it was your work. It's still alive.");
+if (inv_freespace(inv) < 1) {
+    ~chatplayer("<p,neutral>I'll be back when I have space for it!");
+    ~chatnpc("<p,neutral>Oo, oi.");
+    return;
+}
+~chatplayer("<p,happy>Excellent! May I have it please?");
+inv_add(inv, roots_sealed_pot, 1);
+~chatnpc("<p,happy>Oo, oi, young sir. 'Ere you go.");
+~chatplayer("<p,happy>Thank you very much!");
+~chatnpc("<p,happy>Yer welcome. Go take it to Horacio now, else he'll be gettin' worried.");
+
+// Zavistic Rarve takes the hand (T "Zavistic Rarve").
+[opnpc1,zogre_human_zavistic_rarve]
+if (inv_total(inv, handsand2_hand) < 1) {
+    ~chatnpc("<p,neutral>What are you doing... Oh... it's you... sorry... didn't realize... what can I do for you?");
+    return;
+}
+~chatnpc("<p,neutral>What are you doing... Oh... it's you... sorry... didn't realize... what can I do for you?");
+~chatplayer("<p,happy>I have a rather sandy problem that I'd like to palm off on you.");
+~chatnpc("<p,happy>Thank you so much for helping to bring Clarence home and lock up his murderer! I only wish we could find the rest of him to truly put him to rest.");
+~chatplayer("<p,neutral>I think... that I might have found something.");
+~chatnpc("<p,quiz>Oh? What's that?");
+~chatplayer("<p,neutral>Another hand.");
+~chatnpc("<p,quiz>In the sand?");
+~chatplayer("<p,neutral>No.");
+~chatnpc("<p,quiz>On your arm?");
+~chatplayer("<p,confused>Err, no. I mean, yes... but, no.");
+~chatnpc("<p,shock>Oh my, it really does sound like you've lost your head and are a bit shaken up!");
+~chatplayer("<p,neutral>Wouldn't you be? It was in a package in the RPDT in Ardougne. But I have it here with me.");
+~mesbox("You show the hand to Zavistic.");
+~chatnpc("<p,shock>It's... it's Clarence. I shall keep it with the rest of him. If we can find enough, we can finally put him to rest.");
+~chatplayer("<p,quiz>You mean, you didn't already bury him... or, at least, what you had of him?");
+~chatnpc("<p,shock>Oh no, that would be terrible! We must find as much as we can before we bury him so that he can go whole to the Wizards' Great Hall.");
+~chatplayer("<p,quiz>Right. Are all wizards a little potty?");
+inv_del(inv, handsand2_hand, 1);
+~mesbox("You hand over the hand and get a weird sense of déjà vu.");
+~chatnpc("<p,happy>Thank you for helping us, please see if you can find any more of him.");
+
+// The cutting in a pot, and the pot sealed (T "Using a root cutting on a filled plant pot" and
+// "Using the potted root on an empty pot").
+[opheldu,roots_cutting1]
+if (last_useitem = plantpot_empty) {
+    inv_del(inv, roots_cutting1, 1);
+    inv_del(inv, plantpot_empty, 1);
+    inv_add(inv, roots_potted_cutting, 1);
+    ~objbox(roots_potted_cutting, "You carefully plant the cutting in the pot. Now to wait and see if it grows!", 250, 0, 0);
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,roots_potted_cutting]
+if (last_useitem = pot_empty & inv_total(inv, potlid) > 0) {
+    inv_del(inv, roots_potted_cutting, 1);
+    inv_del(inv, pot_empty, 1);
+    inv_del(inv, potlid, 1);
+    inv_add(inv, roots_sealed_pot, 1);
+    if (%roots_quest = ^roots_garth_told) {
+        %roots_quest = ^roots_sealed_pot_made;
+    }
+    return;
+}
+~displaymessage(^dm_default);

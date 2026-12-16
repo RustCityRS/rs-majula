@@ -1,0 +1,178 @@
+// Sources: T = 2015 transcript, W = 2011 wiki copy (see configs/fairytale1.constant).
+// T fixes the three items as irit leaf, blue dragon scale and mosquito proboscis; W says they are
+// random, and the 647 cache has three item fields (fairy_nature_item1 to 3) and 31 candidates.
+
+// Index into the 31 candidate items of the quest (the cache's own item list).
+[proc,fairytale1_item](int $index)(obj)
+switch_int($index) {
+    case 0 : return(avantoe);
+    case 1 : return(babydragon_bones);
+    case 2 : return(blue_dragon_scale);
+    case 3 : return(grapes);
+    case 4 : return(charcoal);
+    case 5 : return(crushed_gemstone);
+    case 6 : return(edible_seaweed);
+    case 7 : return(snail_corpse3);
+    case 8 : return(irit_leaf);
+    case 9 : return(jangerberries);
+    case 10 : return(tbwt_jogre_bones);
+    case 11 : return(king_worm);
+    case 12 : return(lime);
+    case 13 : return(mortmyremushroom);
+    case 14 : return(mortmyrepear);
+    case 15 : return(mortmyrebuddingstem);
+    case 16 : return(nature_talisman);
+    case 17 : return(oystershell);
+    case 18 : return(cactus_potato);
+    case 19 : return(mosquito_proboscis);
+    case 20 : return(raw_cave_eel);
+    case 21 : return(red_spiders_eggs);
+    case 22 : return(red_vine_worm);
+    case 23 : return(mort_slimey_eel);
+    case 24 : return(snapdragon);
+    case 25 : return(snape_grass);
+    case 26 : return(bucket_supercompost);
+    case 27 : return(uncut_diamond);
+    case 28 : return(uncut_ruby);
+    case 29 : return(volencia_moss);
+    case 30 : return(white_berries);
+    case default : return(null);
+}
+
+[proc,fairytale1_pick_items]
+def_int $a = random(^fairytale1_item_count);
+def_int $b = random(^fairytale1_item_count);
+while ($b = $a) {
+    $b = random(^fairytale1_item_count);
+}
+def_int $c = random(^fairytale1_item_count);
+while ($c = $a | $c = $b) {
+    $c = random(^fairytale1_item_count);
+}
+%fairy_nature_allitems = 0;
+%fairy_nature_item1 = $a;
+%fairy_nature_item2 = $b;
+%fairy_nature_item3 = $c;
+
+[proc,fairytale1_has_items]()(boolean)
+if (inv_total(inv, ~fairytale1_item(%fairy_nature_item1)) = 0) {
+    return(false);
+}
+if (inv_total(inv, ~fairytale1_item(%fairy_nature_item2)) = 0) {
+    return(false);
+}
+if (inv_total(inv, ~fairytale1_item(%fairy_nature_item3)) = 0) {
+    return(false);
+}
+return(true);
+
+[opnpc1,zandar_horfyre]
+if (%fairy_farmers_quest ! ^fairytale1_have_list) {
+    mes("Nothing interesting happens.");
+    return;
+}
+~chatplayer("<p,neutral>Hello, I need your help.");
+~chatnpc("<p,angry>And why should I help you, fool? You attack my brethren and me, and then you demand my help! I think not!");
+~chatplayer("<p,shock>But Fairy Nuff said you would help me!");
+~chatnpc("<p,shock>Fairy Nuff sent you! How is she? I owe her a great deal. She saved me from a mortal injury I sustained when I was investigating the nature of the Otherworldly beings. So, how can I help?");
+~chatplayer("<p,sad>The Fairy Queen is extremely ill. She was in a battle with a Tanglefoot and her injuries resulted in her being in a coma.");
+~chatnpc("<p,shock>This is grave news indeed! You think the Tanglefoot is responsible? I don't see how that could be. A Tanglefoot will normally kill its victim outright... unless... hmmm... I wonder... I don't suppose you could give me more details about the Fairy Queen's conditions, could you?");
+if (inv_total(inv, fairy_symptoms_list) = 0) {
+    // No source: Zandar's reply when the player has lost the list.
+    ~chatplayer("<p,sad>I have lost the list of her symptoms.");
+    return;
+}
+~chatplayer("<p,neutral>Fairy Nuff gave me a list of her symptoms. Here, have a look at it.");
+inv_del(inv, fairy_symptoms_list, 1);
+~chatnpc("<p,quiz>Hmm... yes... slow discorporation of ethereal body, eh? Hmm... I think I know what the problem might be.");
+~chatplayer("<p,quiz>You do? That's great! What is it?");
+~chatnpc("<p,neutral>From what I know about fairies, their basic lifeforce is pure magic. Much as we humans would refer to our souls as our life essence, so too does a fairy have a life essence of pure magic. You could actually refer to fairies as magic embodied and not be wrong.");
+~chatplayer("<p,quiz>Yes, but what about the Fairy Queen?");
+~chatnpc("<p,neutral>Patience, I'm getting to that. It appears the Fairy Queen has lost a large part, indeed the majority, of her life essence. Either it was drained from her by the Tanglefoot or she did it voluntarily. Although why she would do that is beyond me.");
+~chatplayer("<p,quiz>So I guess I need to go and kill this Tanglefoot and get back her magic essence if I am to help her?");
+~chatnpc("<p,neutral>Yes, but if I were you, I would seek out a necromancer by the name of Malignus Mortifer. I believe he once fought a Tanglefoot, many years ago. You should probably ask him advice on how to combat it.");
+~chatplayer("<p,quiz>Malignus Mortifer. Any ideas where I can find him?");
+~chatnpc("<p,neutral>He's rumoured to have been seen near Port Sarim with his followers recently. Rumour has it that he's working on a spell that has something to do with fungus!");
+~chatplayer("<p,happy>Okay, thanks very much.");
+~chatnpc("<p,happy>Don't mention it. Give my regards to Nuff, when you see her next.");
+~fairytale1_set_progress(^fairytale1_zandar_read);
+
+[opnpc1,elemental_wizard_boss]
+switch_int(%fairy_farmers_quest) {
+    case ^fairytale1_zandar_read : @fairytale1_malignus_ask;
+    case ^fairytale1_skull_asked : @fairytale1_malignus_skull;
+    case ^fairytale1_items_named, ^fairytale1_enchanted : @fairytale1_malignus_repeat;
+    case default : mes("Nothing interesting happens.");
+}
+
+[label,fairytale1_malignus_ask]
+~chatplayer("<p,quiz>I need help with fighting a Tanglefoot. Can you help me?");
+~chatnpc("<p,neutral>Almost certainly. I am a great practitioner of the magic arts, after all.");
+~chatplayer("<p,neutral>Great, thanks. I was told by Zandar Horfyre that you fought one once.");
+~chatnpc("<p,neutral>That is true, and an epic battle it was too.");
+~chatplayer("<p,quiz>That's great! I presume you won as you are here to tell me about it, could you tell me how to defeat one, please?");
+~chatnpc("<p,angry>Of course I won! As I've already stated I am a master of the magical arts. Why do you want to know how to kill a Tanglefoot?");
+~chatplayer("<p,neutral>There is a Tanglefoot in the lost city of Zanaris and I have been asked to kill it.");
+~chatnpc("<p,neutral>I see. Well I could tell you how to defeat your Tanglefoot, however I would need you to perform a little undertaking for me first.");
+~chatplayer("<p,quiz>What exactly did you have in mind?");
+~chatnpc("<p,neutral>To the north-east of here there is a haunted manor. Bring me a skull from a grave you find there and you shall have your answer.");
+~chatplayer("<p,neutral>I'll go and get it then.");
+~chatnpc("<p,neutral>Fine. I'll see you soon.");
+~fairytale1_set_progress(^fairytale1_skull_asked);
+
+[label,fairytale1_malignus_skull]
+~chatplayer("<p,quiz>I was asking you about fighting a Tanglefoot...");
+~chatnpc("<p,quiz>So, have you brought me the skull?");
+if (inv_total(inv, fairy_skull) = 0) {
+    // No source: the reply when the player has no skull; T gives the errand again.
+    ~chatplayer("<p,sad>Not yet.");
+    ~chatnpc("<p,neutral>To the north-east of here there is a haunted manor. Bring me a skull from a grave you find there and you shall have your answer.");
+    return;
+}
+~chatplayer("<p,happy>Yes, I have it right here.");
+inv_del(inv, fairy_skull, 1);
+~fairytale1_pick_items;
+~chatnpc("<p,neutral>Right then, to business. A Tanglefoot can be harmed by neither might nor magic. The only weapon that can damage them is a pair of enchanted secateurs!");
+~chatplayer("<p,quiz>Where can I get a pair of these enchanted secateurs?");
+@fairytale1_malignus_items;
+
+[label,fairytale1_malignus_items]
+def_obj $i1 = ~fairytale1_item(%fairy_nature_item1);
+def_obj $i2 = ~fairytale1_item(%fairy_nature_item2);
+def_obj $i3 = ~fairytale1_item(%fairy_nature_item3);
+~chatnpc("<p,neutral>You will have to make them... Listen carefully, and I'll tell you how. Obviously, you will need a pair of secateurs. You will also need to gather <oc_name($i1)>, <oc_name($i2)> and <oc_name($i3)>. Take them to the Nature Spirit and ask him to perform the ceremony of Phasma Phasmatis Natura.");
+~chatplayer("<p,happy>Phasma Phasmatis Natura. Got it! Is that all?");
+~chatnpc("<p,neutral>Yes, that's all. You'll be able to use those secateurs to kill the monster.");
+~chatplayer("<p,happy>Great, thanks very much.");
+~fairytale1_set_progress(^fairytale1_items_named);
+
+// No source: the repeat of the items when the player asks again; T has only the one telling.
+[label,fairytale1_malignus_repeat]
+~chatplayer("<p,quiz>Can you tell me again how to make the enchanted secateurs?");
+@fairytale1_malignus_items;
+
+// T: Enchanting the Secateurs. The Nature Spirit takes the secateurs and the three items.
+[label,fairytale1_enchant_secateurs]
+if (inv_total(worn, amulet_of_ghostspeak) = 0) {
+    @filliman_ghost;
+}
+~chatnpc("<p,neutral>Welcome back, my friend. I sensed that you require my help and so I have once more returned.");
+~chatplayer("<p,happy>Thank you! I need your help in enchanting a pair of secateurs.");
+~chatnpc("<p,quiz>Secateurs? That's a strange thing to enchant. Would you care to inform me why you need them?");
+~chatplayer("<p,neutral>Sure. A Tanglefoot has invaded the fairy kingdom of Zanaris and the only way I can fight it is with a pair of enchanted secateurs, apparently.");
+~chatnpc("<p,happy>Ah, a Tanglefoot! Your information is correct, secateurs that have been blessed by a Nature Spirit are the only weapons that can harm such a terrible creature. I shall be glad to help you. Do you have all of the required items for the ceremony?");
+if (inv_total(inv, secateurs) = 0 | ~fairytale1_has_items = false) {
+    // No source: the reply when the player lacks the secateurs or an item.
+    ~chatplayer("<p,sad>No, not yet.");
+    return;
+}
+~chatplayer("<p,happy>Yes, I have everything right here.");
+~chatnpc("<p,neutral>Then let us begin...");
+inv_del(inv, secateurs, 1);
+inv_del(inv, ~fairytale1_item(%fairy_nature_item1), 1);
+inv_del(inv, ~fairytale1_item(%fairy_nature_item2), 1);
+inv_del(inv, ~fairytale1_item(%fairy_nature_item3), 1);
+inv_add(inv, fairy_enchanted_secateurs, 1);
+~objbox(fairy_enchanted_secateurs, "The Nature Spirit enchants the secateurs.", 250, 0, 0);
+~chatnpc("<p,happy>It is done! Farewell, <displayname()>, and good luck with your coming battle.");
+~fairytale1_set_progress(^fairytale1_enchanted);

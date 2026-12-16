@@ -1,5 +1,8 @@
 // The RPDT employees (289's areas/area_ardougne_east/scripts/rdpt_employee.rs2), line for line.
 [opnpc1,rpdt_employee]
+if (%roots_quest >= ^roots_cromperty_told & %roots_quest <= ^roots_make_lid) {
+    @roots_rpdt;
+}
 ~chatnpc("<p,neutral>Welcome to RPDT!");
 if(%totemquest = ^totem_crate_marked) {
     def_int $option = ~p_choice2("So, when are you going to deliver this crate?", 1, "Thank you, it's interesting in here.", 2);

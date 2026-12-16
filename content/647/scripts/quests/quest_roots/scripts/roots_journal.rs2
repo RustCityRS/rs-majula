@@ -1,0 +1,42 @@
+// Back to my Roots' journal, View on the quest list's row (quest_list.rs2). No source shows the
+// journal's text: the lines follow the transcript's events and the struct's requirements.
+[label,questlist_roots]
+def_string $text;
+if (%roots_quest = ^roots_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Horacio@dbl@ in the garden of|";
+    $text = append($text, "@dre@Lord Handelmort's house@dbl@ in East Ardougne.||");
+    $text = append($text, "@dbl@Requirements:|");
+    $text = append($text, "@dbl@Must have completed @dre@Fairy Tale I - Growing Pains, The Hand in the Sand,|");
+    $text = append($text, "@dre@One Small Favour, Priest in Peril, Tribal Totem, Zogre Flesh Eaters' kin|");
+    $text = append($text, "@dbl@and the quests they need.||");
+    $text = append($text, "@dbl@Levels: @dre@55 Agility, 53 Farming, 59 Slayer, 72 Woodcutting.");
+    ~quest_journal("Back to my Roots", $text);
+    return;
+}
+if (%roots_quest = ^roots_complete) {
+    $text = "@str@I helped Horacio get a Jade Vine cutting and grew it.||";
+    $text = append($text, "@red@QUEST COMPLETE!");
+    ~quest_journal("Back to my Roots", $text);
+    return;
+}
+$text = "@str@I agreed to help Horacio get a Jade Vine cutting.|";
+if (%roots_quest = ^roots_started) {
+    $text = append($text, "@dbl@I should talk to @dre@Wizard Cromperty@dbl@ about preserving a cutting.");
+} else if (%roots_quest < ^roots_package_opened) {
+    $text = append($text, "@dbl@Wizard Cromperty wants his parcel from the @dre@R.P.D.T.@dbl@ in East Ardougne.");
+} else if (%roots_quest = ^roots_package_opened) {
+    $text = append($text, "@dbl@I should tell @dre@Wizard Cromperty@dbl@ his parcel will be delivered.");
+} else if (%roots_quest = ^roots_make_lid) {
+    $text = append($text, "@dbl@I need to make @dre@Wizard Cromperty@dbl@ a @dre@pot lid@dbl@.");
+} else if (%roots_quest = ^roots_lid_made) {
+    $text = append($text, "@dbl@I should talk to @dre@Garth@dbl@ on Karamja about root cuttings.");
+} else if (%roots_quest = ^roots_garth_told) {
+    $text = append($text, "@dbl@I need a root cutting from the Jade Vine, sealed in a pot.");
+} else if (%roots_quest = ^roots_sealed_pot_made) {
+    $text = append($text, "@dbl@I should take the sealed pot to @dre@Horacio@dbl@.");
+} else if (%roots_quest = ^roots_horacio_reported) {
+    $text = append($text, "@dbl@I should plant the cutting on @dre@Horacio's@dbl@ patch.");
+} else {
+    $text = append($text, "@dbl@The vine has gone wild! I must kill it.");
+}
+~quest_journal("Back to my Roots", $text);
