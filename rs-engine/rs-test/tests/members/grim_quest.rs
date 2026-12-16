@@ -862,7 +862,7 @@ fn the_music_stand_gives_the_sheet_once() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "grim_stand");
         set_stage(engine, &client, STARTED);
-        stand(engine, &mut client, 2900, 0, 9877);
+        stand(engine, &mut client, 2900, 0, 9874);
         click_quick(engine, &mut client, 1, STAND, "grim_music_stand_multi");
         assert_eq!(held(engine, &client, "grim_musicsheet"), 1, "the sheet");
         assert_eq!(bits(engine, &client, "grim_second", 7, 1), 1, "found");
@@ -878,7 +878,7 @@ fn the_piano_opens_on_the_right_notes_and_gives_the_compartment() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "grim_piano");
         set_stage(engine, &client, STARTED);
-        stand(engine, &mut client, 2907, 0, 9867);
+        stand(engine, &mut client, 2908, 0, 9869);
         click_quick(engine, &mut client, 1, PIANO, "grim_grandpiano");
         settle(engine, &mut client, 3);
         // A wrong key: nothing opens.
@@ -905,7 +905,7 @@ fn a_wrong_note_does_not_open_the_compartment() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "grim_piano2");
         set_stage(engine, &client, STARTED);
-        stand(engine, &mut client, 2907, 0, 9867);
+        stand(engine, &mut client, 2908, 0, 9869);
         click_quick(engine, &mut client, 1, PIANO, "grim_grandpiano");
         settle(engine, &mut client, 3);
         for k in ["ue", "uf", "ud", "ud", "uc", "la", "le", "lg", "la"] {
