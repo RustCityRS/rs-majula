@@ -1,0 +1,116 @@
+// 2011 wiki "Rag and Bone Man" (oldid 548965): use a jug of vinegar with a pot to get a pot of
+// vinegar, then use the bone with the pot of vinegar to get a bone in vinegar.
+[opheldu,rag_vinegar]
+if (last_useitem = pot_empty) {
+    @rag_make_pot_vinegar;
+}
+mes("Nothing interesting happens.");
+
+[opheldu,pot_empty]
+if (last_useitem = rag_vinegar) {
+    @rag_make_pot_vinegar;
+}
+mes("Nothing interesting happens.");
+
+[label,rag_make_pot_vinegar]
+inv_del(inv, rag_vinegar, 1);
+inv_del(inv, pot_empty, 1);
+inv_add(inv, rag_pot_vinegar, 1);
+inv_add(inv, jug_empty, 1);
+mes("You pour the vinegar into the pot.");
+
+[opheldu,rag_pot_vinegar]
+def_int $i = 0;
+while ($i < 8) {
+    if (last_useitem = ~rag_bone_raw($i)) {
+        inv_del(inv, rag_pot_vinegar, 1);
+        inv_del(inv, last_useitem, 1);
+        inv_add(inv, ~rag_bone_potted($i), 1);
+        mes("You put the bone in the pot of vinegar.");
+        return;
+    }
+    $i = add($i, 1);
+}
+mes("Nothing interesting happens.");
+
+// The same, the other way round.
+[opheldu,rag_goblin_bone]
+if (last_useitem = rag_pot_vinegar) {
+    inv_del(inv, rag_pot_vinegar, 1);
+    inv_del(inv, rag_goblin_bone, 1);
+    inv_add(inv, rag_pot_goblin_bone, 1);
+    mes("You put the bone in the pot of vinegar.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[opheldu,rag_bear_bone]
+if (last_useitem = rag_pot_vinegar) {
+    inv_del(inv, rag_pot_vinegar, 1);
+    inv_del(inv, rag_bear_bone, 1);
+    inv_add(inv, rag_pot_bear_bone, 1);
+    mes("You put the bone in the pot of vinegar.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[opheldu,rag_medium_frog_bone]
+if (last_useitem = rag_pot_vinegar) {
+    inv_del(inv, rag_pot_vinegar, 1);
+    inv_del(inv, rag_medium_frog_bone, 1);
+    inv_add(inv, rag_pot_medium_frog_bone, 1);
+    mes("You put the bone in the pot of vinegar.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[opheldu,rag_ram_bone]
+if (last_useitem = rag_pot_vinegar) {
+    inv_del(inv, rag_pot_vinegar, 1);
+    inv_del(inv, rag_ram_bone, 1);
+    inv_add(inv, rag_pot_ram_bone, 1);
+    mes("You put the bone in the pot of vinegar.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[opheldu,rag_unicorn_bone]
+if (last_useitem = rag_pot_vinegar) {
+    inv_del(inv, rag_pot_vinegar, 1);
+    inv_del(inv, rag_unicorn_bone, 1);
+    inv_add(inv, rag_pot_unicorn_bone, 1);
+    mes("You put the bone in the pot of vinegar.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[opheldu,rag_monkey_bone]
+if (last_useitem = rag_pot_vinegar) {
+    inv_del(inv, rag_pot_vinegar, 1);
+    inv_del(inv, rag_monkey_bone, 1);
+    inv_add(inv, rag_pot_monkey_bone, 1);
+    mes("You put the bone in the pot of vinegar.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[opheldu,rag_giant_rat_bone]
+if (last_useitem = rag_pot_vinegar) {
+    inv_del(inv, rag_pot_vinegar, 1);
+    inv_del(inv, rag_giant_rat_bone, 1);
+    inv_add(inv, rag_pot_giant_rat_bone, 1);
+    mes("You put the bone in the pot of vinegar.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[opheldu,rag_giant_bat_bone]
+if (last_useitem = rag_pot_vinegar) {
+    inv_del(inv, rag_pot_vinegar, 1);
+    inv_del(inv, rag_giant_bat_bone, 1);
+    inv_add(inv, rag_pot_giant_bat_bone, 1);
+    mes("You put the bone in the pot of vinegar.");
+    return;
+}
+mes("Nothing interesting happens.");
+

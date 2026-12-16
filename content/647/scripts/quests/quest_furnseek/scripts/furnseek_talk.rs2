@@ -1,0 +1,225 @@
+// The Odd Old Man's talks (T: the wiki transcript). Sack lines have no known chathead, so they go
+// in a message box. No source found: the refusal when the requirements are not met (the wiki's
+// transcript lacks the variant), and the sack lines' box.
+[opnpc1,rag2_odd_old_man_multi]
+// Rag and Bone Man's talk while that quest is not complete; Fur 'n' Seek's talk after.
+if (%varplayerbit_6178 ! 4) {
+    @rag_odd_old_man_talk;
+}
+@fur_n_seek_talk;
+[opnpc1,rag2_odd_old_man_furs]
+@fur_n_seek_talk;
+
+[label,fur_n_seek_talk]
+if (%varplayerbit_6307 = ^furnseek_complete) {
+    // No source found: his words once the quest is over.
+    ~chatnpc("<p,neutral>Thank you again for your help with the furs!");
+    return;
+}
+if (%varplayerbit_6178 ! 4 | stat_base(slayer) < ^furnseek_slayer) {
+    // No source found: the 2011 wiki says only that Rag and Bone Man and 25 Slayer are needed.
+    ~chatnpc("<p,neutral>I'm very busy with my sorting just now. Come back another time.");
+    return;
+}
+if (%varplayerbit_6307 = ^furnseek_started) {
+    @furnseek_progress;
+}
+@furnseek_start;
+
+[label,furnseek_start]
+~chatplayer("<p,neutral>How's the sorting going?");
+~chatnpc("<p,neutral>Err...");
+~mesbox("Mumblemumble.");
+~chatnpc("<p,neutral>It's going well, especially now I have all the bones I requested. Actually, there's something more you could do for me.");
+~chatplayer("<p,neutral>What's that then?");
+~chatnpc("<p,neutral>The... museum recently contacted me. They are planning on expanding their Natural History section with some stuffed animals.");
+~mesbox("Mumblemumble?");
+~chatnpc("<p,neutral>They would like me to provide them with the animals, but I've got too much work on to go out and get the furs by myself.");
+~mesbox("Mumble! Mumblemumble? Mumble!");
+~chatnpc("<p,neutral>Young adventurer, would you be so kind as to excuse me for a brief moment?");
+~chatplayer("<p,neutral>Err, sure. Be my guest.");
+~mesbox("The Odd Old Man steps back and starts mumbling, apparently to himself. You can't help overhearing the conversation.");
+~mesbox("Mumble!");
+~chatnpc("<p,neutral>What I do here is none of your business. The whole world doesn't revolve around you. I should be allowed a bit of 'me time'. I mean, when was the last time I had a bath?");
+~mesbox("Mumblemumble!");
+~chatnpc("<p,neutral>What? Would you rather I put you back where I found you? I'd like to see how that serves your purpose. I don't have to obey you.");
+~mesbox("...");
+~chatnpc("<p,neutral>Come on, can you do this for me? Please... Just this one time. And then I'll finish the... 'sorting'.");
+~mesbox("Mumble...");
+~chatnpc("<p,neutral>Yes. I promise. So, are we game?");
+~mesbox("Mumble! Mumblemumble? Mumblemumble!");
+~chatnpc("<p,neutral>Er... Okay, fine, whatever.");
+~mesbox("The Odd Old Man turns back to face you.");
+~chatnpc("<p,neutral>Ah, you're still there! Sorry about that. So, what do you say? Will you help me collect those furs for the museum?");
+@furnseek_ask;
+
+[label,furnseek_ask]
+def_int $o = ~p_choice3("Yes, I'll help you out.", 1, "No.", 2, "Is everything alright?", 3);
+if ($o = 1) {
+    ~chatplayer("<p,neutral>Yes, I'll help you out.");
+    @furnseek_accept;
+}
+if ($o = 2) {
+    ~chatplayer("<p,neutral>No.");
+    return;
+}
+~chatplayer("<p,neutral>Is everything alright?");
+~chatnpc("<p,neutral>I'd feel better if you helped me. I wouldn't want to let the museum down.");
+~chatplayer("<p,neutral>Yes, I get it.");
+~chatnpc("<p,neutral>So, will you help me?");
+def_int $o2 = ~p_choice3("Yes, I'll help you out.", 1, "No.", 2, "What's with the mumbling?", 3);
+if ($o2 = 1) {
+    ~chatplayer("<p,neutral>Yes, I'll help you out.");
+    @furnseek_accept;
+}
+if ($o2 = 2) {
+    ~chatplayer("<p,neutral>No.");
+    return;
+}
+~chatplayer("<p,neutral>What's with the mumbling?");
+~chatnpc("<p,neutral>What mumbling? I can't hear any such thing. Ever considered getting that hearing checked?");
+~chatplayer("<p,neutral>You were just talking to it! Are you trying to convince me that you were talking to yourself?");
+~chatnpc("<p,neutral>To myself? No, that's a sign of insanity. Instead, I have daily conversations with my stomach on what we're going to eat. Yes, that's it. Anyway, are you going to help me or not?");
+def_int $o3 = ~p_choice2("Yes, I'll help you out.", 1, "No.", 2);
+if ($o3 = 1) {
+    ~chatplayer("<p,neutral>Yes, I'll help you out.");
+    @furnseek_accept;
+}
+~chatplayer("<p,neutral>No.");
+
+[label,furnseek_accept]
+~furnseek_set_progress(^furnseek_started);
+~chatnpc("<p,neutral>Marvellous! I'll give you a few instructions. The...museum was very specific on the furs and skins they wanted. They are building a natural history display on the fauna of the Fremennik Province, and want all the samples to come from there.");
+~chatplayer("<p,neutral>Fair enough, I guess.");
+~chatnpc("<p,neutral>They want stuffed versions of an adult black unicorn, an adult white unicorn, a hobgoblin, a fox, a fenris wolf, an adult grizzly bear, a cockatrice and a cave crawler. Watch out for cockatrices - they're deadly if you're not wielding a mirror shield. You can get those from any Slayer master or from the Grand Exchange.");
+~mesbox("Mumblemumble.");
+~chatnpc("<p,neutral>Oh yes... They also want a... stuffed rock crab. Apparently.");
+~chatplayer("<p,neutral>So I just bring you those skins?");
+~chatnpc("<p,neutral>Well, to make stuffed animals, I need the skins to be prepared - tanned, if you will - otherwise they would rot. Taking them to a tanner won't do, though, as they use all sorts of chemicals that would ruin the natural lustre of the fur.");
+~chatplayer("<p,neutral>And you would like me to prepare those skins?");
+~chatnpc("<p,neutral>Ideally, yes. The process is fairly simple, but too tiring for my old bones. First, you scrub the inside of the fresh skin with salt, which you can buy from any Slayer master or on the Grand Exchange. Then you need to dry them. Just put some logs in the fire pit over there, and stretch your fur skin up on the rack of ribs next to it. Finally, just light the fire and let it burn out, and the skin will be ready. Did you get that?");
+~chatplayer("<p,neutral>I scrub the skin with salt, put logs in the fire pit there, stretch the skin on the rack and light the fire, then wait until it's ready?");
+~chatnpc("<p,neutral>That's right!");
+~chatplayer("<p,neutral>Off I go then!");
+
+[label,furnseek_progress]
+~chatnpc("<p,neutral>Have you brought me any furs?");
+// Hand in the tanned skins first. No source found: a hand-in with no preceding question; the
+// transcript's "I've got some skins for you" line opens it.
+def_int $has = 0;
+def_int $i = 0;
+while ($i < 8) {
+    if (~furnseek_given($i) = false & inv_total(inv, ~furnseek_tanned($i)) > 0) {
+        $has = 1;
+    }
+    $i = add($i, 1);
+}
+def_int $crab = 0;
+if (%varplayerbit_6312 = 0 & inv_total(inv, rag2_scrubbed_rock_crab_fur) > 0) {
+    $crab = 1;
+}
+if ($has = 0 & $crab = 0) {
+    ~chatplayer("<p,neutral>Not at the moment. Can you give me a rundown on which furs I have left to get?");
+    ~mesbox("Grumble.");
+    ~chatnpc("<p,neutral>Sure.");
+    @furnseek_remaining;
+}
+if ($crab = 1) {
+    ~chatplayer("<p,neutral>I've got the rock crab. I tried to scrub it with salt, but I can't see how I would stretch it on the rack to dry. Besides, it doesn't seem to have any sort of skin or fur.");
+    ~mesbox("Sniggersnigger.");
+    ~chatnpc("<p,neutral>Can I have a look? Oh. That's not at all what I had imagined. Erm... Ah, well, very sorry about this.");
+    ~mesbox("Sniggersnigger.");
+    ~chatnpc("<p,neutral>Yes, I bet you find it funny. Well done. You're proud of your little joke? *sigh*");
+    ~chatplayer("<p,neutral>What? No, I'm...");
+    ~chatnpc("<p,neutral>No, not you!");
+    ~chatplayer("<p,neutral>But?");
+    ~chatnpc("<p,neutral>Never you mind.");
+    inv_del(inv, rag2_scrubbed_rock_crab_fur, 1);
+    %varplayerbit_6312 = 1;
+}
+if ($has = 1) {
+    if ($crab = 1) {
+        ~chatplayer("<p,neutral>I also have some skins for you.");
+    } else {
+        ~chatplayer("<p,neutral>I've got some skins for you.");
+    }
+    ~chatnpc("<p,neutral>Great! Let me take a look at them.");
+    $i = 0;
+    while ($i < 8) {
+        if (~furnseek_given($i) = false & inv_total(inv, ~furnseek_tanned($i)) > 0) {
+            inv_del(inv, ~furnseek_tanned($i), 1);
+            ~furnseek_set_given($i);
+        }
+        $i = add($i, 1);
+    }
+}
+if (~furnseek_all_given = true) {
+    ~chatnpc("<p,neutral>That's the last of them! I can now turn these furs into splendid stuffed animals for the museum!");
+    ~chatplayer("<p,neutral>I'm just glad I could help.");
+    ~mesbox("Grumble.");
+    ~chatnpc("<p,neutral>Yes, you've been a tremendous help yet again. I'm always on the lookout for fresh bones, so if you see any of the ones on my wish lists, bring them right over. I have them pinned to the outside of my shack whenever you want to check them.");
+    queue(furnseek_quest_complete, 0, 0);
+    return;
+}
+@furnseek_remaining;
+
+[label,furnseek_remaining]
+if (~furnseek_given(0) = false) {
+    ~chatnpc("<p,neutral>You still need to bring me a unicorn hide. White unicorns live near the river, to the south of the Fremennik lands.");
+}
+if (~furnseek_given(1) = false) {
+    ~chatnpc("<p,neutral>You still need to bring me a bear pelt. Grizzly bears dwell in the east of the Fremennik Province.");
+}
+if (~furnseek_given(2) = false) {
+    ~chatnpc("<p,neutral>You still need to bring me a cave crawler skin. You'll find cave crawlers in the Fremennik Slayer Dungeon. They are poisonous, though, so do watch out.");
+}
+if (~furnseek_given(3) = false) {
+    ~chatnpc("<p,neutral>You still need to bring me a black unicorn hide. Black unicorns live in the east of the Fremennik Province.");
+}
+if (~furnseek_given(4) = false) {
+    ~chatnpc("<p,neutral>You still need to bring me a cockatrice skin. Cockatrices can be found in the Fremennik Slayer Dungeon. Don't go there without a mirror shield, though. You can buy a mirror shield from any of the Slayer masters.");
+}
+if (~furnseek_given(5) = false) {
+    ~chatnpc("<p,neutral>You still need to bring me a hobgoblin skin. You can find hobgoblins on the coast of Rellekka, among the rock crabs.");
+}
+if (~furnseek_given(6) = false) {
+    ~chatnpc("<p,neutral>You still need to bring me a fox pelt. Foxes live on the banks of the river to the south-east of the Fremennik Province.");
+}
+if (~furnseek_given(7) = false) {
+    ~chatnpc("<p,neutral>You still need to bring me a fenris wolf pelt. Fenris wolves roam just outside the gates of Rellekka.");
+}
+if (%varplayerbit_6312 = 0) {
+    ~mesbox("Mumblemumeble.");
+    ~chatnpc("<p,neutral>Ah yes, I'd forgotten about that. You still need to bring me a... rock crab fur.");
+    ~chatnpc("<p,neutral>Rock crabs live on the northern coast of Rellekka and of the Fremennik Province. They will attack you if you get too close. They... apparently have furry underbellies.");
+}
+~chatnpc("<p,neutral>Did you get all that?");
+~chatplayer("<p,neutral>Yes. I'll get right on it.");
+~chatnpc("<p,neutral>Don't forget to prepare them first.");
+~chatnpc("<p,neutral>Scrub them with the salt that you can buy from any Slayer master, put some logs in the fire pit next to my shack, stretch the skin on the rack of ribs, then light the fire.");
+~chatplayer("<p,neutral>Okay, I'll remember.");
+
+[queue,furnseek_quest_complete]
+~furnseek_set_progress(^furnseek_complete);
+// 2011 wiki rewards: 2,500 Constitution, 2,500 Slayer, 1,500 Prayer, 500 Crafting, 500 Firemaking.
+stat_advance(hitpoints, 25000);
+stat_advance(slayer, 25000);
+stat_advance(prayer, 15000);
+stat_advance(crafting, 5000);
+stat_advance(firemaking, 5000);
+session_log(^log_adventure, "Quest complete: Fur 'n' Seek");
+// No source found: the scroll's item picture (a tanned fox pelt).
+~send_quest_complete2(^questlist_furnseek, rag2_tanned_fox_fur, 250, ^furnseek_questpoints, "You have completed Fur 'n' Seek!", "2 Quest Points|2,500 Constitution XP|2,500 Slayer XP|1,500 Prayer XP|500 Crafting XP|500 Firemaking XP");
+
+[label,questlist_furnseek]
+def_string $text;
+def_string $head = "@dbl@I can start this quest by speaking to the @red@Odd Old Man@dbl@. I need @red@25 Slayer@dbl@ and to have finished @red@Rag and Bone Man@dbl@.";
+if (%varplayerbit_6307 = ^furnseek_not_started) {
+    // No source found: the journal's wording (2011 wiki gives only the requirements).
+    $text = $head;
+} else if (%varplayerbit_6307 = ^furnseek_started) {
+    $text = "@dbl@The @red@Odd Old Man @dbl@wants stuffed animals for the museum. I must scrub the skins of a @red@unicorn@dbl@, @red@black unicorn@dbl@, @red@hobgoblin@dbl@, @red@fox@dbl@, @red@fenris wolf@dbl@, @red@grizzly bear@dbl@, @red@cockatrice@dbl@, @red@cave crawler@dbl@ and @red@rock crab @dbl@with salt, dry them on the rack, and bring them to him.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Fur 'n' Seek", $text);

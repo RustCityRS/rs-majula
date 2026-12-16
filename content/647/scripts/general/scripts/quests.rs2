@@ -96,6 +96,9 @@ if (%runemysteries = ^runemysteries_complete) {
 if (%doricquest = ^doric_complete) {
     $questpoints = add($questpoints, ^doric_questpoints); 
 }
+if (%varplayerbit_6178 = ^rag_complete) {
+    $questpoints = add($questpoints, ^rag_questpoints);
+}
 if (%cookquest = ^cook_complete) {
     $questpoints = add($questpoints, ^cook_questpoints); 
 }
@@ -293,6 +296,9 @@ if (%mm_main >= ^mm_complete) {
 }
 if (%wolf_quest = ^wolf_complete) {
     $questpoints = add($questpoints, ^wolf_questpoints);
+}
+if (%varplayerbit_6307 = ^furnseek_complete) {
+    $questpoints = add($questpoints, ^furnseek_questpoints);
 }
 return ($questpoints);
 

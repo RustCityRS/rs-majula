@@ -1,0 +1,132 @@
+// Rag and Bone Man, the Odd Old Man (rag2_odd_old_man, at the quarry north of the Paterdomus path).
+// Lines are the wiki's "Transcript:Rag and Bone Man" (rev 12167455, 2014-12-26, the earliest copy;
+// later than 2011). The sack's "Mumblemumble" lines are the transcript's, shown here as message
+// boxes: how 2011 showed them is not sourced.
+// Reached from [opnpc1,rag2_odd_old_man_multi] (quest_furnseek/scripts/furnseek_talk.rs2) until Rag and Bone Man is complete.
+[label,rag_odd_old_man_talk]
+if (%varplayerbit_6178 = ^rag_not_started) {
+    @rag_start;
+}
+if (%varplayerbit_6178 = ^rag_started) {
+    @rag_started;
+}
+~chatnpc("<p,quiz>Can I help you with something?");
+
+[label,rag_start]
+~chatnpc("<p,quiz>Can I help you with something?");
+~chatplayer("<p,quiz>Well, err... who are you and what are all these bones doing here?");
+~chatnpc("<p,confused>Err...");
+~mesbox("The sack says: Mumblemumble.");
+~chatnpc("<p,neutral>I'm an archeologist and I work with the museum.");
+~chatplayer("<p,quiz>An archeologist?");
+~chatnpc("<p,neutral>Yes.");
+~chatplayer("<p,quiz>Well, that explains the bones - sort of - but what are you doing all the way out here?");
+~chatnpc("<p,confused>Err...");
+~mesbox("The sack says: Mumblemumble. Mumblemumblemumble.");
+~chatnpc("<p,neutral>I'm collecting bones for the museum. They've asked me to rig up some displays of Second and third Age creatures, using their bones, so that people can come and, well, look at them. I need to get them into some sort of order before I begin, but I've run into a bit of a snag.");
+~chatplayer("<p,quiz>What sort of snag?");
+~chatnpc("<p,neutral>Well, I need to have all the bones I'm going to use here first, then I've got to put them in some sort of order. I seem to be a few bones short of a skeleton, though.");
+~chatplayer("<p,quiz>Where is that mumbling coming from?");
+~chatnpc("<p,confused>Errr...");
+~mesbox("The sack says: Mumblemumble.");
+~chatnpc("<p,angry>What mumbling? I have enough problems of my own without having to deal with a delusional adventurer.");
+~chatplayer("<p,quiz>Anything I could do to help?");
+~chatnpc("<p,confused>Err...");
+~mesbox("The sack says: Mumblemumble.");
+~chatnpc("<p,neutral>There is something you could do for me. I'm going to be busy, er ...");
+~mesbox("The sack says: Mumble.");
+~chatnpc("<p,neutral>Sorting! Yes, sorting these bones out ready for the museum. I still need a few more, though.");
+~chatnpc("<p,quiz>Will you help me out?");
+~chatplayer("<p,happy>Yes, I'll give you a hand.");
+~chatnpc("<p,happy>You will? Excellent!");
+~mesbox("The sack says: Sniggersnigger.");
+~chatplayer("<p,quiz>Where do you need me to dig?");
+~chatnpc("<p,quiz>Dig?");
+~mesbox("The sack says: Mumblemumble.");
+~chatnpc("<p,neutral>Oh, you must have got the wrong end of the stick. I need some fresh, whole bones to replace ones that have become damaged.");
+~chatplayer("<p,quiz>What?");
+~chatnpc("<p,confused>Err...");
+~mesbox("The sack says: Mumblemumblemumblemumblemumble. Mumblemumblemumblemumble. Mumble.");
+~chatplayer("<p,quiz>Excuse me?");
+~mesbox("The sack says: Shh!");
+~chatplayer("<p,sad>Sorry...");
+~mesbox("The sack says: Mumblemumble. Mumblemumblemumble.");
+~chatnpc("<p,neutral>Okay, got it. Here's the thing: while sorting out what bones I do have I managed to lose or damage a few. If you can get me some fresh, unbroken bones to use as replacements, then I can get on with things. Does that make things clearer?");
+~chatplayer("<p,neutral>Well, it makes some sense I suppose...");
+~chatnpc("<p,happy>Great. If you can get me a bone from a goblin, a bear, a big frog, a ram, a unicorn, a monkey, a giant rat and a giant bat, then I'll be able to move on with the, er...");
+~chatnpc("<p,neutral>...displays.");
+~chatplayer("<p,quiz>So you just want me to bring you these bones and that will be that?");
+~chatnpc("<p,neutral>Well, I wouldn't mind you boiling them in vinegar first, if you don't mind. There is a wine merchant in Draynor called Fortunato who sells the stuff you'll need. You can even use my pot boiler if you want.");
+~chatplayer("<p,quiz>Why do I need to boil them in vinegar?");
+~chatnpc("<p,neutral>It gets them bright and sparkling white... It's an archeologist thing. Just put the bone in a pot of vinegar, throw some logs on the fire, put the pot on the boiler, then light the logs. It takes a short while for the vinegar to evaporate, but the bone will be nice and clean in the end.");
+~chatplayer("<p,neutral>Alright, I'll be back later.");
+~chatnpc("<p,happy>Bye!");
+%varplayerbit_6178 = ^rag_started;
+
+// "The List": a hint for each bone not yet given (transcript "The List").
+[label,rag_started]
+~chatnpc("<p,quiz>Have you brought me any bones?");
+if (~rag_has_polished = 1) {
+    ~chatplayer("<p,neutral>I have some bones for you.");
+    @rag_turn_in;
+}
+~chatplayer("<p,neutral>Not at the moment. Can you give me a rundown on which bones I have left to give?");
+~chatnpc("<p,neutral>Sure.");
+~mesbox("The sack says 'Mumblemumble' repeatedly as the Odd Old Man goes over the list.");
+if (~rag_bone_given(0) = 0) {
+    ~chatnpc("<p,neutral>You still need to bring me a goblin bone. Goblins are relatively common. In fact, I hear there is a house full of them in Lumbridge.");
+}
+if (~rag_bone_given(1) = 0) {
+    ~chatnpc("<p,neutral>You still need to bring me a bear bone. I hear there are some bears over by the Legends' guild, near Ardougne.");
+}
+if (~rag_bone_given(2) = 0) {
+    ~chatnpc("<p,neutral>You still need to bring me a big frog bone. This one might be a little tricky. You'll need to go into the Lumbridge Swamp Dungeon. Don't forget to take a light source! Never forget your light source down there.");
+}
+if (~rag_bone_given(3) = 0) {
+    ~chatnpc("<p,neutral>You still need to bring me a ram bone. I'm sure you will be able to find a ram wherever there are sheep.");
+}
+if (~rag_bone_given(4) = 0) {
+    ~chatnpc("<p,neutral>You still need to bring me a unicorn bone. I seem to remember seeing some unicorns south of Varrock. I think they might still be there.");
+}
+if (~rag_bone_given(5) = 0) {
+    ~chatnpc("<p,neutral>You still need to bring me a monkey bone. Monkeys tend to live in jungles, like those on Karamja. I think they are pretty plentiful there, if I can remember correctly.");
+}
+if (~rag_bone_given(6) = 0) {
+    ~chatnpc("<p,neutral>You still need to bring me a giant rat bone. If you can't find one in a sewer, then you might want to try looking in some caves.");
+}
+if (~rag_bone_given(7) = 0) {
+    ~chatnpc("<p,neutral>You still need to bring me a giant bat bone. Giant bats tend to live underground, but I have heard there are a few near the coal trucks in Kandarin.");
+}
+~chatnpc("<p,quiz>Did you get all that?");
+~chatplayer("<p,happy>Yes, I'll get right on it.");
+~chatnpc("<p,neutral>Don't forget to boil them in vinegar first. Just chuck some logs into the pit, put the bone into the pot of vinegar and drop it into the pot boiler. Then light the logs and wait for the vinegar to boil away.");
+~chatplayer("<p,neutral>Okay, I'll remember.");
+
+[proc,rag_has_polished]()(int)
+def_int $i = 0;
+while ($i < 8) {
+    if (~rag_bone_given($i) = 0 & inv_total(inv, ~rag_bone_polished($i)) > 0) {
+        return(1);
+    }
+    $i = add($i, 1);
+}
+return(0);
+
+// Hands over every polished bone held that he still lacks. The last one finishes the quest.
+[label,rag_turn_in]
+def_int $i = 0;
+while ($i < 8) {
+    if (~rag_bone_given($i) = 0 & inv_total(inv, ~rag_bone_polished($i)) > 0) {
+        inv_del(inv, ~rag_bone_polished($i), 1);
+        ~rag_bone_set_given($i);
+    }
+    $i = add($i, 1);
+}
+if (~rag_bones_given = 8) {
+    ~chatnpc("<p,happy>Great! Let me take a look at them. That's the last of them! The museum will be thrilled to know I've completed the collection.");
+    ~chatplayer("<p,happy>Well, I'm glad I could help.");
+    ~mesbox("The sack says: Mumblemumble.");
+    ~chatnpc("<p,happy>You've been a big help and no mistake. I'm always on the lookout for fresh bones, so if you see any of the ones on my wish list, bring them right over. I have it pinned to the outside of my shack whenever you want to check it.");
+    ~chatplayer("<p,happy>No problem. I'll be sure to bring you anything you might like. I can't wait to see the displays once they are finished.");
+    queue(rag_quest_complete, 0, 0);
+}

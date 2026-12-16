@@ -22,6 +22,7 @@ if (finduid(%npc_aggressive_player) = true) {
 npc_anim(npc_param(death_anim), 0);
 npc_delay(1); // osrs has an extra tick of delay here. I think this delay can vary from npc to npc
 
+~furnseek_drop;
 switch_npc(npc_type) {
     case zombie_unarmed_sewer1, zombie_unarmed_sewer2, zombie_unarmed_sewer3, zombie_unarmed_sewer4, zombie_armed_sewer1, zombie_armed_sewer2, zombie_armed_sewer3, zombie_armed_sewer4 :
         if (npc_findhero = ^true) {
@@ -41,5 +42,8 @@ switch_npc(npc_type) {
                 %information_signs_cyclopes = calc(%information_signs_cyclopes + 1);
             }
         }
+}
+if (npc_findhero = ^true) {
+    ~rag_bone_drop;
 }
 npc_del;
