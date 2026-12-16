@@ -559,6 +559,17 @@ fn confusion_fake_zero_damage_and_real_kill_removes_door() {
         says(&scene, &["Leave me... But I don't want to"]);
         assert!(said_in(&seen, "Aha! The exit is now clear!"), "{seen:?}");
         assert_eq!(bits(engine, &client, "soulbane", 0, 5), 4, "confusion room done");
+        // The confusion exit leads into the hope room, with Tolna's Voice.
+        settle(engine, &mut client, 6);
+        let c = rift_top(engine, &client);
+        assert_eq!((c.0 - FEAR_BASE.0, c.1 - FEAR_BASE.1), (13, 26), "in the hope room");
+        let mut after = Vec::new();
+        messages(engine, &mut client, 4, &mut after);
+        assert!(
+            seen.iter().chain(after.iter()).any(|m| m.starts_with("Tolna's Voice: What's the point? No-one will ever help me.")),
+            "{seen:?} {after:?}"
+        );
+        assert_eq!(bits(engine, &client, "soulbane", 9, 4), 4, "curroom: hope");
     });
 }
 
@@ -630,5 +641,17 @@ fn rooms_one_to_three_in_order() {
         assert_eq!((c.0 - FEAR_BASE.0, c.1 - FEAR_BASE.1), (52, 26), "re-entered the confusion room");
         assert_eq!(bits(engine, &client, "soulbane", 9, 4), 3, "curroom: confusion");
         leave(engine, &mut client, "soul_bane_cwall_void_small", 52, 27);
+    });
+        // Confusion done (4) and bridge built (5): the rope leads to the hope room.
+        for stage in [4, 5] {
+            set_bits(engine, &client, "soulbane", 0, 5, stage);
+            let seen = rope_in(engine, &mut client);
+            let c = rift_top(engine, &client);
+            assert_eq!((c.0 - FEAR_BASE.0, c.1 - FEAR_BASE.1), (13, 26), "re-entered the hope room at stage {stage}");
+            assert_eq!(bits(engine, &client, "soulbane", 9, 4), 4, "curroom: hope");
+            let voiced = seen.iter().any(|m| m.starts_with("Tolna's Voice: What's the point?"));
+            assert_eq!(voiced, stage == 4, "{seen:?}");
+            leave(engine, &mut client, "soul_bane_hwall_void_small", 13, 27);
+        }
     });
 }

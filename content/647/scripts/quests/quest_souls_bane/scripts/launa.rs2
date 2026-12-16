@@ -67,8 +67,16 @@ if (%soulbane_prog = ^souls_bane_rage_done) {
     ~soulbane_enter_fear;
     return;
 }
-if (%soulbane_prog >= ^souls_bane_fear_done) {
+if (%soulbane_prog = ^souls_bane_fear_done) {
     ~soulbane_enter_confusion;
+    return;
+}
+if (%soulbane_prog = ^souls_bane_confusion_done | %soulbane_prog = ^souls_bane_hope_done) {
+    ~soulbane_enter_hope;
+    return;
+}
+// Tolna is beaten (stage 6) and the quest is complete (13): no room to re-enter yet (surface finish and the dungeon are later parts).
+if (%soulbane_prog >= ^souls_bane_tolna_defeated) {
     return;
 }
 %soulbane_curroom = ^souls_bane_room_rage;
@@ -105,3 +113,11 @@ p_telejump(0_51_53_46_59);
 // The rope in the Dungeon of Tolna (l51_153 33,31) climbs back to the rift's surface edge (tile unsourced).
 [oploc1,soulbane_rope_up]
 p_telejump(0_51_53_46_59);
+
+// The hope room (l47_81): the entry tile is beside its exit loc soul_bane_hwall_void_small (13,27), as the confusion room's is; unsourced (For-Tyler list).
+[proc,soulbane_enter_hope]
+%soulbane_curroom = ^souls_bane_room_hope;
+p_telejump(0_47_81_13_26);
+if (%soulbane_prog = ^souls_bane_confusion_done) {
+    ~soulbane_voice("What's the point? No-one will ever help me. I'm not worth anything. Will anyone ever combat my HOPELESSNESS?");
+}
