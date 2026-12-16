@@ -2,6 +2,10 @@
 // in a message box. No source found: the refusal when the requirements are not met (the wiki's
 // transcript lacks the variant), and the sack lines' box.
 [opnpc1,rag2_odd_old_man_multi]
+// Rag and Bone Man's talk while that quest is not complete; Fur 'n' Seek's talk after.
+if (%varplayerbit_6178 ! 4) {
+    @rag_odd_old_man_talk;
+}
 @fur_n_seek_talk;
 [opnpc1,rag2_odd_old_man_furs]
 @fur_n_seek_talk;

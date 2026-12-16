@@ -169,19 +169,19 @@ fn the_odd_old_man_gives_the_request_and_starts_the_quest() {
     });
 }
 
+// Source: rs-majula-spec 647/quests/fur_n_seek.toml (wiki oldid=533607, 2011-05-20) lists Rag and Bone Man
+// as a requirement, and rag_and_bone_man.toml (wiki oldid=548965) has the Odd Old Man start that quest.
+// So a player without it gets the Rag and Bone Man talk and does not start Fur 'n' Seek.
 #[test]
-fn without_rag_and_bone_man_he_sends_you_away() {
+fn without_rag_and_bone_man_he_offers_that_quest_not_the_furs() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = visitor(engine, "fns_refuse");
         set_bits(engine, &client, "rag_quest", 0, 3, 0);
         talk_to(&mut client, nid);
         let talk = converse(engine, &mut client, &[], 60);
-        assert!(
-            talk.said("I'm very busy with my sorting just now. Come back another time."),
-            "{:?}",
-            talk.texts
-        );
+        assert!(talk.said("Can I help you with something?"), "{:?}", talk.texts);
+        assert!(!talk.said("How's the sorting going?"), "{:?}", talk.texts);
         assert_eq!(bits(engine, &client, "rag_quest", 3, 4), 0, "not started");
     });
 }
