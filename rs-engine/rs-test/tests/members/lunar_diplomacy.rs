@@ -650,9 +650,12 @@ fn said(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<St
 fn craft_cloth(engine: &mut Engine, client: &mut HarnessClient, item: &str) -> Vec<String> {
     let (needle, hide) = (obj_id(engine, "needle"), obj_id(engine, "suqka_hide"));
     let (needle_slot, hide_slot) = (slot_of(engine, client.pid, "needle"), slot_of(engine, client.pid, "suqka_hide"));
+    engine.harness_close_modal(client.pid);
+    engine.cycle();
     client.packets();
     client.if_button_t(BACKPACK, needle_slot, needle, BACKPACK, hide_slot, hide);
     let mut said = self::said(engine, client, 4);
+    said.push(format!("905 open: {}", engine.harness_player(client.pid).unwrap().is_interface_open(905)));
     client.resume_pausebutton(com(&format!("skillmulti2010:{item}")), 0xFFFF);
     said.extend(self::said(engine, client, 8));
     said
