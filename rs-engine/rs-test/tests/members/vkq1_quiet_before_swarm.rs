@@ -108,6 +108,12 @@ fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
         .nid()
 }
 
+fn talk_once(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&str]) -> Conversation {
+    let nid = npc(engine, client, who);
+    talk_to(client, nid);
+    converse(engine, client, choices, 400)
+}
+
 fn talk(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&str]) -> Conversation {
     let nid = npc(engine, client, who);
     talk_to(client, nid);
@@ -297,7 +303,19 @@ fn talk_at(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: 
     }
     settle(engine, client, 2);
     go(engine, client, who);
-    let t = talk(engine, client, who, choices);
+    let mut t = talk_once(engine, client, who, choices);
+    // Another resident may stand on the tile south of it: try the other sides.
+    for (dx, dz) in [(1i32, 0i32), (-1, 0), (0, -1)] {
+        if !(t.texts.is_empty() && t.messages.iter().any(|m| m.contains("reach"))) {
+            break;
+        }
+        assert!(engine.harness_player(client.pid).is_some(), "the player is still logged in");
+        let at = engine.get_npc(nid).expect("the resident").npc.pathing.coord;
+        engine.harness_telejump(client.pid, (at.x() as i32 + dx) as u16, 0, (at.z() as i32 + dz) as u16);
+        settle(engine, client, 3);
+        t = talk_once(engine, client, who, choices);
+    }
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
     // Let it wander again, so it is not left standing in another resident's way.
     let n = &mut engine.get_npc_mut(nid).expect("the resident").npc;
     n.default_mode = NpcMode::Wander;
@@ -550,8 +568,8 @@ fn drinking_the_potion_enters_the_mind_and_unscrambling_it_arrests_jessika() {
             engine.harness_telejump(client.pid, x - 1, level, z);
             settle(engine, &mut client, 2);
             client.op_npc(1, nid);
-            settle(engine, &mut client, 6);
-            assert!(slide_at(engine, ox, oz, hole).is_some(), "the block on slot {slot} slid into slot {hole}; errors {:?}", engine.script_errors.take());
+            let seen = converse(engine, &mut client, &[], 8);
+            assert!(slide_at(engine, ox, oz, hole).is_some(), "the block on slot {slot} slid into slot {hole}; errors {:?}; chat {:?}", engine.script_errors.take(), seen.messages);
             hole = slot;
         }
         converse(engine, &mut client, &[], 600);
