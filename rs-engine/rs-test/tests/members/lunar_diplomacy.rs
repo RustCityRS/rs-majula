@@ -612,6 +612,19 @@ fn lunar_diplomacy_pauline_gives_the_lunar_cape_to_a_player_who_knows_her_name()
     });
 }
 
+fn slot_of(engine: &Engine, pid: u16, name: &str) -> u16 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let obj = obj_id(engine, name);
+    let backpack = engine.harness_player(pid).unwrap().invs.get(&inv).unwrap();
+    (0..28).find(|&slot| backpack.get(slot).is_some_and(|item| item.obj == obj)).unwrap_or_else(|| panic!("{name} is in the backpack"))
+}
+
+fn free_slot(engine: &Engine, pid: u16) -> u16 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let backpack = engine.harness_player(pid).unwrap().invs.get(&inv).unwrap();
+    (0..28).find(|&slot| backpack.get(slot).is_none()).expect("a free slot")
+}
+
 fn give_n(engine: &mut Engine, pid: u16, slot: u16, name: &str, count: u32) {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let obj = obj_id(engine, name);
@@ -634,16 +647,16 @@ fn said(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<St
 }
 
 /// Uses the needle on a hide and picks the `item`th product (skillmulti2010 a to d), one of it.
-fn craft_cloth(engine: &mut Engine, client: &mut HarnessClient, needle_slot: u16, hide_slot: u16, item: &str) -> Vec<String> {
+fn craft_cloth(engine: &mut Engine, client: &mut HarnessClient, item: &str) -> Vec<String> {
     let (needle, hide) = (obj_id(engine, "needle"), obj_id(engine, "suqka_hide"));
+    let (needle_slot, hide_slot) = (slot_of(engine, client.pid, "needle"), slot_of(engine, client.pid, "suqka_hide"));
     client.packets();
     client.if_button_t(BACKPACK, needle_slot, needle, BACKPACK, hide_slot, hide);
     let mut said = self::said(engine, client, 4);
-    if engine.harness_player(client.pid).unwrap().is_interface_open(905) {
-        client.if_button(1, com("skillmulti2010_numbers:com_5"), 0xFFFF, rs_ver::TypeId::NULL);
-        client.resume_pausebutton(com(&format!("skillmulti2010:{item}")), 0xFFFF);
-        said.extend(self::said(engine, client, 8));
-    }
+    client.if_button(1, com("skillmulti2010_numbers:com_5"), 0xFFFF, rs_ver::TypeId::NULL);
+    said.extend(self::said(engine, client, 1));
+    client.resume_pausebutton(com(&format!("skillmulti2010:{item}")), 0xFFFF);
+    said.extend(self::said(engine, client, 8));
     said
 }
 
@@ -699,15 +712,16 @@ fn lunar_diplomacy_the_clothes_ring_and_hand_in_finish_the_prep() {
         give(engine, pid, 7, "needle");
         give(engine, pid, 8, "thread");
         let mut all = Vec::new();
-        for (i, item) in ["a", "b", "c", "d"].into_iter().enumerate() {
-            all.extend(craft_cloth(engine, &mut client, 7, 2 + i as u16, item));
+        for item in ["a", "b", "c", "d"] {
+            all.extend(craft_cloth(engine, &mut client, item));
         }
         for piece in ["lunar_torso", "lunar_legs", "lunar_gloves", "lunar_boots"] {
             assert_eq!(held(engine, pid, piece), 1, "{piece}; said {all:?}");
         }
         assert_eq!(held(engine, pid, "suqka_hide"), 0);
-        give(engine, pid, 9, "suqka_hide");
-        let again = craft_cloth(engine, &mut client, 7, 9, "a");
+        let slot = free_slot(engine, pid);
+        give(engine, pid, slot, "suqka_hide");
+        let again = craft_cloth(engine, &mut client, "a");
         assert!(again.iter().any(|m| m.contains("You already have the")), "{again:?}");
         assert_eq!(held(engine, pid, "lunar_torso"), 1);
         assert_eq!(held(engine, pid, "suqka_hide"), 1, "the hide is kept");
@@ -715,13 +729,15 @@ fn lunar_diplomacy_the_clothes_ring_and_hand_in_finish_the_prep() {
         // The ore comes from the Lunar mine's stalagmites (no spawn in the maps, so it is granted),
         // is smelted at Rellekka's furnace and hammered into the helm on its anvil.
         set_varp(engine, pid, "viking", 10);
-        give(engine, pid, 9, "quest_lunar_magic_ore");
-        give(engine, pid, 10, "hammer");
+        let slot = free_slot(engine, pid);
+        give(engine, pid, slot, "quest_lunar_magic_ore");
+        let slot = free_slot(engine, pid);
+        give(engine, pid, slot, "hammer");
         let furnace = engine.cache.locs.get_by_debugname("viking_furnace").unwrap().id;
         let (fx, fz) = (40 * 64 + 56, 57 * 64 + 18);
         go_to(engine, pid, fx, 0, fz);
         client.packets();
-        client.op_loc_t(fx, fz, furnace, BACKPACK, 9, obj_id(engine, "quest_lunar_magic_ore"));
+        client.op_loc_t(fx, fz, furnace, BACKPACK, slot_of(engine, pid, "quest_lunar_magic_ore"), obj_id(engine, "quest_lunar_magic_ore"));
         let _ = said(engine, &mut client, 8);
         assert_eq!(held(engine, pid, "quest_lunar_magic_bar"), 1);
         assert_eq!(held(engine, pid, "quest_lunar_magic_ore"), 0);
@@ -729,14 +745,16 @@ fn lunar_diplomacy_the_clothes_ring_and_hand_in_finish_the_prep() {
         let (ax, az) = (40 * 64 + 60, 57 * 64 + 13);
         go_to(engine, pid, ax, 0, az);
         client.packets();
-        client.op_loc_t(ax, az, anvil, BACKPACK, 9, obj_id(engine, "quest_lunar_magic_bar"));
+        client.op_loc_t(ax, az, anvil, BACKPACK, slot_of(engine, pid, "quest_lunar_magic_bar"), obj_id(engine, "quest_lunar_magic_bar"));
         let _ = said(engine, &mut client, 8);
         assert_eq!(held(engine, pid, "lunar_helmet"), 1);
         assert_eq!(held(engine, pid, "quest_lunar_magic_bar"), 0);
 
         // The cape and amulet come from Pauline and Meteora (covered above): granted here.
-        give(engine, pid, 9, "lunar_cape");
-        give(engine, pid, 11, "lunar_amulet");
+        let slot = free_slot(engine, pid);
+        give(engine, pid, slot, "lunar_cape");
+        let slot = free_slot(engine, pid);
+        give(engine, pid, slot, "lunar_amulet");
 
         // Handing it all in.
         let (onei, ox, level, oz) = npc_in(engine, "lunar_oneiromancer", 33, 60);
