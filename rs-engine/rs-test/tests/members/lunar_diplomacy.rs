@@ -797,6 +797,9 @@ fn harness_stat(engine: &mut Engine, pid: u16, stat: usize, level: i32) {
     for l in 1..level {
         points += (l as f64 + 300.0 * 2f64.powf(l as f64 / 7.0)).floor();
     }
-    engine.harness_add_xp(pid, stat, (points / 4.0).floor() as i32 + 1);
+    engine.harness_add_xp(pid, stat, (points / 4.0).floor() as i32 * 10 + 1);
     engine.cycle();
+    let player = engine.harness_player_mut(pid).unwrap();
+    player.stats.levels[stat] = level as u8;
+    player.stats.base_levels[stat] = level as u8;
 }
