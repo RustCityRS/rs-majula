@@ -39,6 +39,9 @@ if(inv_total(inv, arravshield1) > 0 | inv_total(inv, arravshield2) > 0) {
     ~chatnpc("<p,neutral>If you get the authenticity of the shield verified by the curator at the museum and then return here with authentication, I will grant you your reward.");
     return;
 }
+if (%firedup_quest > ^firedup_not_started | ~firedup_can_start = true) {
+    @firedup_roald;
+}
 if (%priestperil >= ^priestperil_not_started & %priestperil < ^priestperil_complete) {
     @roald_priestperil_dialogue;
 }

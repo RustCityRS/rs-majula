@@ -1,0 +1,177 @@
+// All Fired Up as of May 2011 (cache 786): King Roald's beacon network. 289 has no version.
+// Sources:
+//   T = the transcript, Wayback snapshot 20210116002658 of runescape.wiki Transcript:All Fired Up
+//       (oldid 33539231, last edited 18 Jul 2020): every spoken line below is its. It is later
+//       than May 2011; the wiki gives no earlier text, and nothing in it is known to differ.
+//   W = the 2011 wiki, All Fired Up (revid 518566): requirements and rewards.
+//   C = cache 786: quest config 29, quest list row 142 (struct_653), varbits 5133-5159, npcs
+//       firedup_tender1/2 (Blaze Sharpeye, Squire Fyre) and locs 38448/38449 (beacons 1 and 2).
+// Files: firedup.rs2 (this: the stages, the beacons, the completion), firedup_blaze.rs2,
+// firedup_fyre.rs2, firedup_roald.rs2 (King Roald's talk), firedup_journal.rs2.
+// Not built: the All Fired Up activity (beacons 3-14, the ring, gloves and Inferno adze, the
+// burn-out timers); it has its own spec (activities/all_fired_up.toml).
+
+[proc,firedup_set_progress](int $stage)
+%firedup_quest = $stage;
+~send_quest_progress(^questlist_firedup, %firedup_quest, ^firedup_complete);
+
+// W: "Priest in Peril ... 43 Firemaking".
+[proc,firedup_can_start]()(boolean)
+if (%priestperil < ^priestperil_complete | stat(firemaking) < 43) {
+    return(false);
+}
+return(true);
+
+// Beacon 1 beside Blaze (3396,3464) or beacon 2 beside Fyre (3343,3510); 0 for any other.
+// C: both share their child locs with beacons 3 to 14's, so the clicked loc's coord tells them
+// apart.
+[proc,firedup_beacon]()(int)
+if (loc_coord = 0_53_54_4_8) {
+    return(1);
+}
+if (loc_coord = 0_52_54_15_54) {
+    return(2);
+}
+return(0);
+
+[proc,firedup_beacon_state](int $beacon)(int)
+if ($beacon = 1) {
+    return(%firedup_loc1);
+}
+return(%firedup_loc2);
+
+[proc,firedup_beacon_set](int $beacon, int $state)
+if ($beacon = 1) {
+    %firedup_loc1 = $state;
+} else {
+    %firedup_loc2 = $state;
+}
+
+// The first log type held with at least $count of it, or null: "twenty logs of the same type"
+// (T), and "any standard log will do" (T): the logs category of the firemaking script.
+[proc,firedup_logs_held](int $count)(obj)
+def_int $slot = 0;
+while ($slot < inv_size(inv)) {
+    def_obj $o = inv_getobj(inv, $slot);
+    if ($o ! null) {
+        if (oc_category($o) = category_22 & inv_total(inv, $o) >= $count) {
+            return($o);
+        }
+    }
+    $slot = calc($slot + 1);
+}
+return(null);
+
+// Whether the beacon is one this quest reaches and the stage is one it is done at.
+// $beacon 1: from Blaze's talk (10) to its lighting; 2: after Blaze sends the player (30, 40).
+// No source found: any game message for logs added, lighting, too few logs, or the wrong stage;
+// every refusal is the engine's own "Nothing interesting happens."
+[proc,firedup_beacon_ready](int $beacon, int $state)(boolean)
+if ($beacon = 1) {
+    if (%firedup_quest = ^firedup_met_blaze & $state < ^beacon_burning) {
+        return(true);
+    }
+    if (%firedup_quest = ^firedup_top_up & $state = ^beacon_dying) {
+        return(true);
+    }
+}
+if ($beacon = 2 & (%firedup_quest = ^firedup_to_fyre | %firedup_quest = ^firedup_met_fyre) & $state < ^beacon_burning) {
+    return(true);
+}
+return(false);
+
+// Unlit beacon, no op: logs used on it. T: twenty logs of one type.
+[oplocu,unlit_beacon]
+@firedup_add_logs;
+[oplocu,unlit_beacon_38430]
+@firedup_use_on_laid;
+[oplocu,beacon_38432]
+@firedup_add_logs;
+
+[label,firedup_add_logs]
+def_int $beacon = ~firedup_beacon;
+def_int $state = ~firedup_beacon_state($beacon);
+if ($beacon = 0 | ~firedup_beacon_ready($beacon, $state) = false | $state = ^beacon_laid) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $need = ^firedup_light_logs;
+if ($state = ^beacon_dying) {
+    $need = ^firedup_topup_logs;
+}
+if (oc_category(last_useitem) ! category_22 | inv_total(inv, last_useitem) < $need) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@firedup_lay_logs(last_useitem, $beacon, $state);
+
+// Add-logs on a dying beacon: the first log type held with five.
+[oploc1,beacon_38432]
+def_int $beacon = ~firedup_beacon;
+def_int $state = ~firedup_beacon_state($beacon);
+if ($beacon = 0 | ~firedup_beacon_ready($beacon, $state) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_obj $logs = ~firedup_logs_held(^firedup_topup_logs);
+if ($logs = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@firedup_lay_logs($logs, $beacon, $state);
+
+[label,firedup_lay_logs](obj $logs, int $beacon, int $state)
+anim(human_createfire, 0);
+p_delay(1);
+if ($state = ^beacon_dying) {
+    inv_del(inv, $logs, ^firedup_topup_logs);
+    // The five logs relight it at once (T: "restore it to its blazing glory by adding five logs").
+    ~firedup_beacon_set($beacon, ^beacon_burning);
+    %firedup_quest = ^firedup_topped_up;
+    return;
+}
+inv_del(inv, $logs, ^firedup_light_logs);
+~firedup_beacon_set($beacon, ^beacon_laid);
+
+// "Light": the tinderbox, held or used on the laid beacon.
+[oploc1,unlit_beacon_38430]
+@firedup_light;
+[label,firedup_use_on_laid]
+if (last_useitem ! tinderbox) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@firedup_light;
+
+[label,firedup_light]
+def_int $beacon = ~firedup_beacon;
+def_int $state = ~firedup_beacon_state($beacon);
+if ($beacon = 0 | $state ! ^beacon_laid | ~firedup_beacon_ready($beacon, $state) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, tinderbox) < 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+anim(human_createfire, 0);
+p_delay(1);
+~firedup_beacon_set($beacon, ^beacon_burning);
+if ($beacon = 1) {
+    ~firedup_set_progress(^firedup_lit_first);
+} else {
+    ~firedup_set_progress(^firedup_lit_second);
+}
+
+// The reward: W "20,000 coins, 5,500 Firemaking experience, access to the All Fired Up
+// activity"; the scroll's lines are the quest list row's reward text in C (params of struct_653).
+[queue,firedup_quest_complete]
+%firedup_quest = ^firedup_complete;
+// C: varbit 5134 (bits 30-31 of firedup_6) turns Blaze and Fyre into their _post forms (Talk-to
+// and Information). No source found: its meaning at 2; 1 is set.
+%firedup_complete = 1;
+inv_add(inv, coins, 20000);
+stat_advance(firemaking, 55000);
+session_log(^log_adventure, "Quest complete: All Fired Up");
+// No source found: the scroll's picture (a tinderbox) and its zoom.
+~send_quest_complete2(^questlist_firedup, tinderbox, 250, ^firedup_questpoints, "You have completed All Fired Up!", "20000 coins|5500 Firemaking XP|Access to the All Fired Up activity");
