@@ -831,9 +831,9 @@ fn the_pipe_and_the_cooling_tank() {
         give(engine, &client, 0, "elem_broken_finger");
         give(engine, &client, 1, "elem2_spare_pipe");
         stand_by(engine, &mut client, PIPING, 3);
-        let t = use_on(engine, &mut client, "elem_broken_finger", "elemental_piping_blue_broken", PIPING, 6);
+        let t = use_on(engine, &mut client, "elem_broken_finger", "elemental_piping_blue_broken_multi", PIPING, 6);
         assert!(said(&t, "That isn't going to help."), "{:?}", t.messages);
-        let t = use_on(engine, &mut client, "elem2_spare_pipe", "elemental_piping_blue_broken", PIPING, 6);
+        let t = use_on(engine, &mut client, "elem2_spare_pipe", "elemental_piping_blue_broken_multi", PIPING, 6);
         assert!(said(&t, "You replace the section of broken pipe."), "{:?}", t.messages);
         assert_eq!(held(engine, &client, "elem2_spare_pipe"), 0);
         assert_eq!(field(engine, &client, (28, 1)), 1, "the piping is mended");
