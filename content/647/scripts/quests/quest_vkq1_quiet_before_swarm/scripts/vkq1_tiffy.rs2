@@ -17,6 +17,7 @@ if ($option = 2) {
 switch_int (%vkq1_quest) {
     case ^vkq1_not_started : @vkq1_tiffy_offer;
     case ^vkq1_started : @vkq1_tiffy_again;
+    case ^vkq1_plan_done : @vkq1_tiffy_report;
     case default :
         // No source found: his words once the player is further in the quest.
         ~chatnpc("<p,neutral>Carry on with your investigation, what?");

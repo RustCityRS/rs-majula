@@ -1,0 +1,119 @@
+// Quiet Before the Swarm, part 4: the plan of action, the Outpost after the arrest and Sir Tiffy's
+// report. Lines are the runescape.wiki transcript's ("Plan of Action", "Talking to ..." under it,
+// "The Missing Contingent"). Dropped: "Proselyte" in Tiffy's greeting (later than 2011).
+// No source found: who starts the meeting (here the player's next talk to Commodore Matthias at
+// the arrest's stage, the transcript's order), where the knights stand for it (they speak from
+// where they are), what Tyr, Korasi and Bernard say as the cutscene's voices beyond the names
+// the transcript gives, the trigger for the guarded door (talking to Jessika), and the
+// stages 40 and 45.
+
+[proc,vkq1_plan_of_action]
+~chatnpc("<p,angry>Our worst nightmare is upon us: a pest has made it to the mainland. We need to make a plan of action and act immediately to prevent any further damage the pest may cause. Suggestions?");
+~chatnpc_specific("Captain Tyr", vkq1_tyr, "<p,neutral>It will be no easy feat, but I think the best course is to take a contingent to the mainland and track down the beast. There's no telling how far it may have gotten, but a small force will minimise panic and will be able to cover ground more quickly. It will also not leave our post here unmanned.");
+~chatnpc("<p,neutral>A good suggestion, Tyr. I agree that is the best course of action. What sort of hunting strategies will work best on the mainland?");
+~chatnpc_specific("Commander Korasi", vkq1_korasi, "<p,neutral>Perhaps we should use Jessika to track it, sir. She has been studying them, and we may be able to persuade her to help if we promise not to harm it. I think Guthix will forgive such a lie in the aid of killing a pest.");
+~chatnpc("<p,angry>No. It is because of her actions we are in this mess. We'll keep her on the Outpost until the pest is caught and dealt with. Then I will have the time to consider what we should do with her.");
+~chatnpc_specific("Commander Korasi", vkq1_korasi, "<p,neutral>Yes, sir.");
+~chatnpc("<p,quiz>Any other thoughts for tracking the pest?");
+~chatnpc_specific("Knight Bernard", vkq1_us_sam_friend, "<p,quiz>Sir, what about the Valluta? I've heard some of the older knights telling tales of it. They said it was able to destroy pests on sight, like squashing a bug with your toe. That'd be a handy weapon to have while hunting the pest.");
+~chatnpc("<p,angry>Do you believe every fairy tale you've ever heard? The Valluta is just a dream old Void Knights have so that one day we may lay down our arms. It's not real! We're not getting anywhere. We'll discuss tracking once we've reached the mainland and can better assess the situation.");
+~chatnpc("<p,neutral>I will lead the expedition as it was my foolish decision to let outsiders study the pests. Korasi and a select few will accompany me. Captain Tyr: you're in charge while I'm away. Player, you will go ahead of our landing party and update Sir Tiffy on recent events. Speak to me after this meeting if you have any questions. Seek balance, everyone.");
+%vkq1_quest = ^vkq1_plan_done;
+~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+
+[proc,vkq1_matthias_questions]
+~chatnpc("<p,happy>Ah, Player. I was hoping you'd speak to me. I wanted to tell you to head back separately ahead of our landing party. I want you to report back to Sir Tiffy and tell him what we've learned. We'll need the Temple Knights' help in hunting the pest.");
+~chatplayer("<p,quiz>Could I ask you some questions?");
+~chatnpc("<p,neutral>Of course, but when you're finished, you really must go back and report to Sir Tiffy. I have lots to do and can't spend all day chatting.");
+@vkq1_matthias_menu;
+
+[label,vkq1_matthias_menu]
+def_int $o = ~p_choice4("Why can't I go in the landing party with you?", 1, "What's the Valluta that was mentioned?", 2, "How do you plan on tracking the pest?", 3, "I don't have any more questions.", 4);
+if ($o = 1) {
+    ~chatplayer("<p,quiz>Why can't I go in the landing party with you?");
+    ~chatnpc("<p,neutral>We still have a lot of preparation to do before we leave. It's vital you get back quickly and bring Sir Tiffy up to date. Don't worry, once you've done that, we'll have arrived and the hunt shall begin!");
+    @vkq1_matthias_menu;
+}
+if ($o = 2) {
+    ~chatplayer("<p,quiz>What's the Valluta that was mentioned?");
+    ~chatnpc("<p,neutral>Oh, that old wives' tale. Some of the older Knights tell tales of a weapon that can destroy all pests, or stop them, or stop portals. It depends on who's telling the tale. I think several generations ago some of the Knights searched for the weapon, but it came to nothing, because it's not real. It's a myth that puts into words our wish to end the battle with the pests. We carry a heavy burden, but we carry it because we must.");
+    @vkq1_matthias_menu;
+}
+if ($o = 3) {
+    ~chatplayer("<p,quiz>How do you plan on tracking the pest?");
+    ~chatnpc("<p,neutral>I was hoping you would help us. Your knowledge of the mainland is far greater than ours. It won't be an easy task, but pests leave signs of their presence and you mainland folk aren't accustomed to their appearance. It won't be able to hide anywhere for long.");
+    @vkq1_matthias_menu;
+}
+~chatplayer("<p,neutral>I don't have any more questions.");
+~chatnpc("<p,happy>Good. Report to Sir Tiffy and then meet us at Port Sarim. We'll begin our hunt!");
+
+// ---- The Outpost once the plan is made ----
+[proc,vkq1_after_plan_tyr]
+~chatplayer("<p,happy>Congratulations on being left in charge, Captain. That must be quite a responsibility.");
+~chatnpc("<p,happy>Not one I'm afraid to bear. I'll relish the chance to prove myself to the Commodore. Good luck on the hunt, Player. I do wish I could join you, but my duty is here.");
+
+[proc,vkq1_after_plan_diana]
+~chatplayer("<p,quiz>Are you going with the landing party to look for the pest?");
+~chatnpc("<p,neutral>Yes...I am.");
+~chatplayer("<p,quiz>Aren't you excited? Hunting pests is your thing.");
+~chatnpc("<p,sad>I am, but I have a bad feeling about this. It's probably nothing, though.");
+
+[proc,vkq1_after_plan_bernard]
+~chatplayer("<p,quiz>Are you going with the landing party to look for the pest?");
+~chatnpc("<p,neutral>Yes, I am.");
+~chatplayer("<p,happy>Well, good luck! I'll see you there when you land.");
+~chatnpc("<p,happy>I look forward to it.");
+
+[proc,vkq1_after_plan_sam]
+~chatplayer("<p,quiz>Are you going with the landing party to look for the pest?");
+~chatnpc("<p,happy>Yes! I must stop them getting my cake!");
+~chatplayer("<p,neutral>I don't think pests care about or even like cake.");
+~chatnpc("<p,angry>Of course they do! How could they not like cake? That's just crazy talk.");
+
+[proc,vkq1_after_plan_mariah]
+~chatnpc("<p,sad>I hope Mikhal's okay. I haven't heard anything about their mission. He did say it was top secret, though, so I guess I wouldn't be allowed to hear anything.");
+~chatplayer("<p,neutral>Waiting and not knowing must be hard.");
+~chatnpc("<p,neutral>That's the life of a knight, though. They put themselves in danger to protect us all, never knowing what will happen.");
+
+[proc,vkq1_after_plan_mikhal]
+~chatplayer("<p,quiz>Are you going with the landing party to look for the pest?");
+~chatnpc("<p,happy>Yes, I've been chosen. It looks like all my hard work has paid off.");
+~chatplayer("<p,happy>Good luck!");
+~chatnpc("<p,happy>Thanks.");
+
+[proc,vkq1_after_plan_terry]
+~chatnpc("<p,sad>I'm so jealous. Ami and Diana are going with the landing party to the mainland. I wish I could become a Void Knight - I want adventures like they have.");
+~chatplayer("<p,quiz>What's stopping you?");
+~chatnpc("<p,sad>My mother won't let me.");
+
+[proc,vkq1_after_plan_ami]
+~chatplayer("<p,quiz>Are you going with the landing party to look for the pest?");
+~chatnpc("<p,happy>Yes, I was selected! I haven't been to the mainland in a long time. I'm looking forward to it.");
+
+[proc,vkq1_after_plan_mrs_gord]
+~chatnpc("<p,sad>I can't believe a pest actually escaped. My husband must be turning in his grave.");
+~chatplayer("<p,quiz>Don't you think you should let Terry go help?");
+~chatnpc("<p,angry>And lose all I have left? Not a chance!");
+
+[proc,vkq1_after_plan_korasi]
+~chatplayer("<p,quiz>Are you excited to be going on the hunt for the pest?");
+~chatnpc("<p,happy>Of course! I'm thrilled the Commodore thinks I'm ready to join him on such a task. Besides, Tyr is much better at leading - I'm not ready for that yet.");
+
+// ---- Jessika under guard (n41_41.jm2 spawns, arrested from stage 35) ----
+[opnpc1,vkq1_arrested_squire_multi]
+~chatplayer("<p,quiz>Could I go in and see Jessika?");
+~chatnpc("<p,angry>No, no one can see the prisoner. We don't want any more escaped pests!");
+
+[opnpc1,vkq1_jessika_arrested_vkpost_multi]
+~chatnpc_specific("Squire", pest_squire_1, "<p,neutral>I'm sorry, you can't go in there, Player.");
+~chatnpc("<p,quiz>Is that you, Player? What's going on? Have they found the pest?");
+~chatplayer("<p,neutral>I don't think I should tell you, Jessika. I might get in trouble.");
+
+// ---- Sir Tiffy hears the report ----
+[label,vkq1_tiffy_report]
+~chatplayer("<p,neutral>Sir, I've completed my investigation at the Void Knight Outpost.");
+~chatnpc("<p,quiz>Ah, reporting back about the pest sightings?");
+~chatplayer("<p,neutral>Yes, sir. It appears a pest is loose. A small contingent of Void Knights is coming over to hunt it down. I'm to meet them at Port Sarim, but Commodore Matthias wanted the support of the Temple Knights.");
+~chatnpc("<p,happy>And he shall have it! Let's go meet that ship, my <text_gender("lad", "lass")>. You can tell me all the details en route.");
+%vkq1_quest = ^vkq1_tiffy_reported;
+~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);

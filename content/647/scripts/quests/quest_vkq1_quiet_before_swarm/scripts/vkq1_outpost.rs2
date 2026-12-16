@@ -28,6 +28,15 @@ if (%vkq1_quest = ^vkq1_report_to_matthias) {
     ~vkq1_matthias_report;
     return;
 }
+if (%vkq1_quest = ^vkq1_jessika_arrested) {
+    ~vkq1_plan_of_action;
+    ~vkq1_matthias_questions;
+    return;
+}
+if (%vkq1_quest = ^vkq1_plan_done) {
+    ~vkq1_matthias_questions;
+    return;
+}
 ~chatplayer("<p,neutral>Commodore, I...");
 ~chatnpc("<p,angry>Look, I don't like you investigating my people, but I respect Sir Tiffy and I'm not going to get on his bad side.");
 ~chatnpc("<p,angry>Investigate your case, but don't bother me unless you've run it by Captain Tyr first.");
@@ -44,6 +53,10 @@ if (%vkq1_quest = ^vkq1_not_started) {
     ~chatnpc("<p,neutral>Hello there.");
     return;
 }
+if (%vkq1_quest >= ^vkq1_plan_done) {
+    ~vkq1_after_plan_tyr;
+    return;
+}
 ~vkq1_tyr_investigation;
 
 [opnpc1,vkq1_korasi_vkpost_multi]
@@ -56,6 +69,10 @@ if (%vkq1_quest = ^vkq1_started) {
 if (%vkq1_quest = ^vkq1_not_started) {
     // No source found: what Korasi says to a player the quest has not sent.
     ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_plan_done) {
+    ~vkq1_after_plan_korasi;
     return;
 }
 ~chatplayer("<p,quiz>Hi, I'm investigating the possibility of a pest escaping from these islands. Do you know anything?");

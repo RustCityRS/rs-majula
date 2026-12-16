@@ -287,9 +287,39 @@ fn go(engine: &mut Engine, client: &mut HarnessClient, who: &str) {
 
 fn talk_at(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&str]) -> Conversation {
     // The residents wander, so close up on where `who` has got to.
-    go(engine, client, who);
-    go(engine, client, who);
-    talk(engine, client, who, choices)
+    let mut last = None;
+    for side in 0..4 {
+        go_side(engine, client, who, side);
+        go_side(engine, client, who, side);
+        let nid = npc(engine, client, who);
+        talk_to(client, nid);
+        let t = converse(engine, client, choices, 400);
+        if t.texts.is_empty() && t.messages.iter().any(|m| m.contains("reach")) {
+            last = Some(t);
+            continue;
+        }
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        return t;
+    }
+    last.unwrap()
+}
+
+/// Like `go`, standing on side 0 (south), 1 (north), 2 (east) or 3 (west) of `who`.
+fn go_side(engine: &mut Engine, client: &mut HarnessClient, who: &str, side: usize) {
+    let want = id(engine, "npc", who);
+    let at = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .unwrap_or_else(|| panic!("{who} is spawned"))
+        .npc
+        .pathing
+        .coord;
+    let (dx, dz): (i32, i32) = [(0, 1), (0, -1), (1, 0), (-1, 0)][side];
+    engine.harness_telejump(client.pid, (at.x() as i32 + dx) as u16, 0, (at.z() as i32 + dz) as u16);
+    settle(engine, client, 3);
 }
 
 /// The nine interview bits (bits 8-16 of `vkq1_varp1`).
@@ -524,10 +554,7 @@ fn drinking_the_potion_enters_the_mind_and_unscrambling_it_arrests_jessika() {
         assert!(slide_at(engine, ox, oz, 2).is_some(), "a block waits on slot 2");
         assert!(slide_at(engine, ox, oz, 1).is_none(), "slot 1 is the empty one");
         // A block that is not beside the empty slot does not move.
-        let (nid, x, z) = slide_at(engine, ox, oz, 6).unwrap_or_else(|| {
-            let near: Vec<_> = engine.npc_list.npcs.iter().flatten().map(|n| (n.npc.uid.id(), n.npc.pathing.coord.x().wrapping_sub(ox), n.npc.pathing.coord.z().wrapping_sub(oz))).filter(|(_, x, z)| *x < 20 && *z < 20).collect();
-            panic!("no block on slot 6; npcs by region offset {near:?}")
-        });
+        let (nid, x, z) = slide_at(engine, ox, oz, 6).unwrap();
         engine.harness_telejump(client.pid, x - 1, level, z);
         settle(engine, &mut client, 2);
         client.op_npc(1, nid);

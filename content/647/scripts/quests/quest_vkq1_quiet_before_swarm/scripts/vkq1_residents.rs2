@@ -14,6 +14,10 @@ if (%vkq1_quest < ^vkq1_interviewing) {
     ~chatnpc("<p,neutral>Hello there.");
     return;
 }
+if (%vkq1_quest >= ^vkq1_plan_done) {
+    ~vkq1_after_plan_ami;
+    return;
+}
 if (%vkq1_quest >= ^vkq1_confronted) {
     ~chatnpc("<p,happy>I talked to my sister about the money after you found me out. She forgave me and we had a long talk about everything. Thanks for calling me out on it.");
     ~chatnpc("<p,happy>It's really made things better between us.");
@@ -73,6 +77,10 @@ if (%vkq1_quest < ^vkq1_interviewing) {
     ~chatnpc("<p,neutral>Hello there.");
     return;
 }
+if (%vkq1_quest >= ^vkq1_plan_done) {
+    ~vkq1_after_plan_diana;
+    return;
+}
 if (%vkq1_quest >= ^vkq1_confronted) {
     ~chatnpc("<p,happy>Player, I'd like to thank you for getting my sister to talk to me. We had a long talk and things are better between us than they have been in a long time.");
     ~chatplayer("<p,happy>I'm glad I could help.");
@@ -130,6 +138,10 @@ if ($o = 1) {
 if (%vkq1_quest < ^vkq1_interviewing) {
     // No source found: the greeting before the investigation.
     ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_plan_done) {
+    ~vkq1_after_plan_bernard;
     return;
 }
 if (%vkq1_quest >= ^vkq1_confronted) {
@@ -202,6 +214,10 @@ if (%vkq1_quest < ^vkq1_interviewing) {
     ~chatnpc("<p,neutral>Hello there.");
     return;
 }
+if (%vkq1_quest >= ^vkq1_plan_done) {
+    ~vkq1_after_plan_mikhal;
+    return;
+}
 if (%vkq1_quest >= ^vkq1_confronted) {
     ~chatnpc("<p,happy>We're engaged! We talked about everything after you questioned us and she accepted my proposal!");
     ~chatplayer("<p,happy>Congratulations!");
@@ -266,6 +282,10 @@ if ($o = 1) {
 if (%vkq1_quest < ^vkq1_interviewing) {
     // No source found: the greeting before the investigation.
     ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_plan_done) {
+    ~vkq1_after_plan_mariah;
     return;
 }
 if (%vkq1_quest >= ^vkq1_confronted) {
@@ -410,6 +430,10 @@ if (%vkq1_quest < ^vkq1_interviewing) {
     ~chatnpc("<p,neutral>Hello there.");
     return;
 }
+if (%vkq1_quest >= ^vkq1_plan_done) {
+    ~vkq1_after_plan_sam;
+    return;
+}
 if (%vkq1_quest >= ^vkq1_confronted) {
     ~chatnpc("<p,neutral>Hi.");
     ~chatplayer("<p,neutral>Hello.");
@@ -466,6 +490,10 @@ if ($o = 1) {
 if (%vkq1_quest < ^vkq1_interviewing) {
     // No source found: the greeting before the investigation.
     ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_plan_done) {
+    ~vkq1_after_plan_terry;
     return;
 }
 if (%vkq1_quest >= ^vkq1_confronted) {
@@ -535,6 +563,10 @@ if ($o = 1) {
 if (%vkq1_quest < ^vkq1_interviewing) {
     // No source found: the greeting before the investigation.
     ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest >= ^vkq1_plan_done) {
+    ~vkq1_after_plan_mrs_gord;
     return;
 }
 if (%vkq1_quest >= ^vkq1_confronted) {
