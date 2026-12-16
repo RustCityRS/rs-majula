@@ -273,7 +273,7 @@ pub const EXPECTED_CRCS: &[Option<i32>] = &[
 pub const EXPECTED_CRCS: &[Option<i32>] = &[
     Some(0xea49a80a_u32 as i32), // [ 0] anims
     Some(0x30012ff1_u32 as i32), // [ 1] bases
-    Some(0xfc33c82a_u32 as i32), // [ 2] config
+    Some(0x264916c1_u32 as i32), // [ 2] config
     Some(0x7cfecb48_u32 as i32), // [ 3] interfaces
     Some(0xe67d0ac1_u32 as i32), // [ 4] synths
     Some(0xa0609dd1_u32 as i32), // [ 5] maps, with restored donor squares and pre-647 rebuilds
