@@ -33,7 +33,8 @@ if (inv_total(inv, handsand_orb_storage) < 1 & inv_total(inv, handsand_orb_recor
     ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>No matter, here, have another and please hurry, whoever killed Clarence must pay!");
     return;
 }
-if (inv_total(inv, handsand_truthserum) > 0) {
+// No source found: the line is also given once the serum is in the coffee and the orb records.
+if (inv_total(inv, handsand_truthserum) > 0 | %handsand_quest = ^handsand_mug | %handsand_quest = ^handsand_recording) {
     ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Have you made the serum and talked to Sandy yet?");
     ~chatplayer("<p,neutral>Not yet, but don't bust a gut over it!");
     return;
