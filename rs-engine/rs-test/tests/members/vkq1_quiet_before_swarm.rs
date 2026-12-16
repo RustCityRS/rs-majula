@@ -548,3 +548,87 @@ fn drinking_the_potion_enters_the_mind_and_unscrambling_it_arrests_jessika() {
         no_script_errors(engine, "the mind");
     });
 }
+
+// Part 4 of the build, "Plan of Action" and Tiffy's report. Stages 40 and 45 are inferred from the
+// cache multis (the Outpost's knights show through 40 and are gone from 45; no source states them).
+
+#[test]
+fn matthias_holds_the_plan_of_action_then_answers_questions() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "vkq1_plan", OUTPOST, 35, true);
+        let t = talk_at(
+            engine,
+            &mut client,
+            "vkq1_matthias_multi",
+            &[
+                "Why can't I go in the landing party with you?",
+                "What's the Valluta that was mentioned?",
+                "How do you plan on tracking the pest?",
+                "I don't have any more questions.",
+            ],
+        );
+        says(
+            &t,
+            &[
+                "Our worst nightmare is upon us",
+                "It will be no easy feat, but I think the best course",
+                "Perhaps we should use Jessika to track it, sir.",
+                "It is because of her actions we are in this mess.",
+                "Sir, what about the Valluta?",
+                "Do you believe every fairy tale you've ever heard?",
+                "Seek balance, everyone.",
+                "Ah, Player. I was hoping you'd speak to me.",
+                "Could I ask you some questions?",
+                "We still have a lot of preparation to do before we leave.",
+                "Oh, that old wives' tale.",
+                "pests leave signs of their presence",
+                "Report to Sir Tiffy and then meet us at Port Sarim.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 40);
+        no_script_errors(engine, "the plan of action");
+    });
+}
+
+#[test]
+fn the_knights_talk_of_the_landing_party_and_tiffy_hears_the_report() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "vkq1_after_plan", OUTPOST, 40, true);
+        let cases = [
+            ("vkq1_tyr_multi", "I'll relish the chance to prove myself to the Commodore."),
+            ("vkq1_us_diana_multi", "I have a bad feeling about this."),
+            ("vkq1_us_bernard_multi", "I look forward to it."),
+            ("vkq1_us_sam_multi", "I must stop them getting my cake!"),
+            ("vkq1_us_mikhal_gf_multi", "I hope Mikhal's okay."),
+            ("vkq1_us_mikhal_multi", "It looks like all my hard work has paid off."),
+            ("vkq1_us_terry_multi", "I'm so jealous."),
+            ("vkq1_us_ami_multi", "I was selected!"),
+            ("vkq1_us_terry_mum_multi", "My husband must be turning in his grave."),
+            ("vkq1_korasi_vkpost_multi", "I'm thrilled the Commodore thinks I'm ready"),
+            ("vkq1_arrested_squire_multi", "No, no one can see the prisoner."),
+        ];
+        for (who, line) in cases {
+            let t = talk_at(engine, &mut client, who, &[]);
+            says(&t, &[line]);
+        }
+        let t = talk_at(engine, &mut client, "vkq1_jessika_arrested_vkpost_multi", &[]);
+        says(&t, &["I'm sorry, you can't go in there", "Is that you, Player?"]);
+        assert_eq!(stage(engine, &client), 40);
+
+        engine.harness_telejump(client.pid, PARK.0, 0, PARK.1);
+        settle(engine, &mut client, 3);
+        let t = talk(engine, &mut client, "rd_teleporter_guy", &["Void Knights."]);
+        says(
+            &t,
+            &[
+                "Sir, I've completed my investigation at the Void Knight Outpost.",
+                "Ah, reporting back about the pest sightings?",
+                "And he shall have it! Let's go meet that ship",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 45);
+        no_script_errors(engine, "Tiffy's report");
+    });
+}
