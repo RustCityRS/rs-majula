@@ -503,6 +503,7 @@ fn matthias_refuses_without_consent() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "vkq1_mind_no", OUTPOST, 25, true);
+        go(engine, &mut client, "vkq1_matthias_multi");
         let before = engine.harness_player(client.pid).unwrap().pathing.coord;
         let t = talk_at(engine, &mut client, "vkq1_matthias_multi", &["No."]);
         says(&t, &["That's unfortunate. I will not proceed with this line of enquiry"]);
