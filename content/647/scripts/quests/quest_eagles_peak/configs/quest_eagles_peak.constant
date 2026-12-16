@@ -25,3 +25,10 @@
 // No source found: the tile the outcrop's Enter leads to (our pick: the west end of the nest cave's
 // southern passage, l31_77 3,44 on level 3, by the cave's west light).
 ^eagles_peak_cave_start = 3_31_77_3_44
+
+// The bronze feather's room (cache 786 map l30_76, level 2; tiles = square*64 + local). The net trap
+// pedestal (locs eaglepeak_net_trap_*, eaglepeak_dungeon_pedestal_puzzle3) is not placed in the map
+// (script-spawned, cache); the four winches stand at local 50,55 / 58,55 / 50,46 / 58,46.
+// No source found: the pedestal's tile. Our pick: the 3x3 trap's south-west corner at local 53,49,
+// which centres it (54,50) among the four winches.
+^eagles_peak_trap_coord = 2_30_76_53_49
