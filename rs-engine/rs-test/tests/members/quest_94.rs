@@ -131,6 +131,30 @@ fn stand_by(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16),
     tele(engine, client, at, level);
 }
 
+/// Like `stand_by`, but only on a tile with a clear line of sight to the loc's tile, so the walk
+/// to it is not behind a wall.
+fn stand_in_sight(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
+    let mut tiles: Vec<(i16, i16)> = (-2i16..=2)
+        .flat_map(|dx| (-2i16..=2).map(move |dz| (dx, dz)))
+        .filter(|&(dx, dz)| (dx, dz) != (0, 0))
+        .collect();
+    tiles.sort_by_key(|&(dx, dz)| dx.abs() + dz.abs());
+    let at = tiles
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(ax, az)| {
+            walkable(ax, level, az) && rsmod::has_line_of_walk(level, ax, az, x, z, 1, 1, 1, 1, 0)
+        })
+        .or_else(|| {
+            (-2i16..=2)
+                .flat_map(|dx| (-2i16..=2).map(move |dz| (dx, dz)))
+                .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+                .find(|&(ax, az)| (ax, az) != (x, z) && walkable(ax, level, az))
+        })
+        .unwrap_or_else(|| panic!("a tile by ({x}, {z})"));
+    tele(engine, client, at, level);
+}
+
 /// What the chat is told over `ticks` (an op that opens no box).
 fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
     let mut t = Conversation::default();
@@ -524,7 +548,7 @@ fn the_claw_repairs_the_crane() {
         let mut client = login(engine, "q94_repair");
         qualified(engine, &client);
         give(engine, &client, 0, "elem_broken_finger");
-        stand_by(engine, &mut client, CLAW_LEVER, CRANE_LEVEL);
+        stand_in_sight(engine, &mut client, CRANE, CRANE_LEVEL);
         let t = use_on(engine, &mut client, "elem_broken_finger", CRANE_MAP, CRANE, 6);
         assert!(said(&t, "You can't reach that at the moment."), "{:?} {:?}", t.texts, t.messages);
         assert_eq!(held(engine, &client, "elem_broken_finger"), 1);
@@ -830,7 +854,7 @@ fn the_pipe_and_the_cooling_tank() {
         // The piping: another item does nothing, the pipe mends it.
         give(engine, &client, 0, "elem_broken_finger");
         give(engine, &client, 1, "elem2_spare_pipe");
-        stand_by(engine, &mut client, PIPING, 3);
+        stand_in_sight(engine, &mut client, PIPING, 3);
         let t = use_on(engine, &mut client, "elem_broken_finger", "elemental_piping_blue_broken_multi", PIPING, 6);
         assert!(said(&t, "That isn't going to help."), "{:?}", t.messages);
         let t = use_on(engine, &mut client, "elem2_spare_pipe", "elemental_piping_blue_broken_multi", PIPING, 6);
