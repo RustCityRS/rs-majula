@@ -1,0 +1,29 @@
+// Fairy Tale I - Growing Pains journal, View on the quest list's row (quest_list.rs2).
+// No source found for the journal text (the Journal subpage was not fetched): the wording is ours.
+[label,questlist_fairytale1]
+def_string $text;
+switch_int(%fairy_farmers_quest) {
+    case ^fairytale1_not_started :
+        $text = "@dbl@I can start this quest by speaking to @dre@Martin the Master Gardener@dbl@ near the @dre@Draynor Village@dbl@ market.";
+    case ^fairytale1_started :
+        $text = "@dbl@I agreed to look into the failing crops for Martin. I should speak to the other @dre@gardeners@dbl@ of the Group of Advanced Gardeners.";
+    case ^fairytale1_to_zanaris :
+        $text = "@dbl@The gardeners think @dre@fairies@dbl@ may be to blame. I should seek out the @dre@Fairy Godfather@dbl@ and @dre@Fairy Nuff@dbl@ in @dre@Zanaris@dbl@.";
+    case ^fairytale1_have_list :
+        $text = "@dbl@Fairy Nuff gave me a @dre@list of symptoms@dbl@ for @dre@Zandar Horfyre@dbl@ at the Dark Wizards' tower.";
+    case ^fairytale1_zandar_read :
+        $text = "@dbl@Zandar says the Queen lost her life essence. I should ask @dre@Malignus Mortifer@dbl@ near Port Sarim how to fight a Tanglefoot.";
+    case ^fairytale1_skull_asked :
+        $text = "@dbl@Malignus wants a @dre@skull@dbl@ from a grave at the haunted manor.";
+    case ^fairytale1_items_named :
+        $text = "@dbl@I need @dre@secateurs@dbl@ and three items for the @dre@Nature Spirit@dbl@ to enchant them.";
+    case ^fairytale1_enchanted :
+        $text = "@dbl@I have the @dre@enchanted secateurs@dbl@. I should enter the Shady Grove and kill the @dre@Tanglefoot@dbl@.";
+    case ^fairytale1_have_queens :
+        $text = "@dbl@I should take the @dre@Queen's secateurs@dbl@ to the @dre@Fairy Godfather@dbl@.";
+    case ^fairytale1_complete :
+        $text = "@str@I helped Martin the Master Gardener find out why the crops were failing. A Tanglefoot had drained the Fairy Queen's magic.|";
+        $text = append($text, "@str@I killed the Tanglefoot with enchanted secateurs and returned the Queen's secateurs to the Fairy Godfather.||");
+        $text = append($text, "@red@QUEST COMPLETE!");
+}
+~quest_journal("Fairy Tale I - Growing Pains", $text);

@@ -1,0 +1,56 @@
+// Fairy Tale I - Growing Pains, May 2011 (cache 786). Sources:
+//   T  = the oldest revision of the wiki's transcript (2015-08-26, oldid 14490684): the lines.
+//   W  = the 2011 wiki, Fairy Tale I - Growing Pains (revid 531645, 2011-05-18): the steps, the reward.
+//   C  = cache 786: quest config 73 (masterquestvarpbit=fairy_farmers_quest,10,90), the varpbit
+//        fields of fairytale_multi, npcs 3299-3321 and 4431-4434, locs 33416, 50578-50580, objs
+//        5329 and 7408-7411, the quest list row struct_553 (id 42).
+// The quest's files: fairytale1.rs2 (the stages, the Tanglefoot, the grove), fairytale1_gardeners.rs2
+// (Martin and the twelve gardeners), fairytale1_zanaris.rs2 (the Godfather, his henchmen, Fairy
+// Nuff, the Gatekeeper), fairytale1_wizards.rs2 (Zandar, Malignus, the skull, the random items),
+// fairytale1_journal.rs2.
+
+// Fairy Tale I's stages: varpbit 1803 fairy_farmers_quest (bits 0-6 of fairytale_multi).
+// 2011's: cache 786 fixes the ends: quest config 73 starts the quest at 10 and completes it at 90.
+^fairytale1_not_started = 0
+^fairytale1_started = 10
+// No source found: our own stage values between 10 and 90, from what the cache's multis switch on:
+// fairy_godfather_multi, fairy_henchman1_multi and fairy_henchman2_multi show at
+// fairy_godfather_check 1; fairykit_tanglefoot_outside_entrance shows open at 60, 70, 80 and 90.
+// Martin's report heard: Zanaris next.
+^fairytale1_to_zanaris = 20
+// Fairy Nuff gave the list of symptoms.
+^fairytale1_have_list = 30
+// Zandar read the list.
+^fairytale1_zandar_read = 40
+// Malignus asked for a skull.
+^fairytale1_skull_asked = 50
+// The skull handed over and the three items named (the grove opens).
+^fairytale1_items_named = 60
+// The Nature Spirit enchanted the secateurs.
+^fairytale1_enchanted = 70
+// The Tanglefoot killed, the Queen's secateurs in hand.
+^fairytale1_have_queens = 80
+^fairytale1_complete = 90
+
+// W: 2 quest points.
+^fairytale1_questpoints = 2
+
+// W: the reward is 3,500 Farming, 2,000 Attack and 1,000 Magic experience; stat_advance takes
+// tenths of an experience point.
+^fairytale1_reward_farming = 35000
+^fairytale1_reward_attack = 20000
+^fairytale1_reward_magic = 10000
+
+// W: five gardeners must be spoken to; the fifth one suggests fairies.
+^fairytale1_gardeners_needed = 5
+// C: fairy_nature_allitems is 15 bits (7-21); fairy_nature_item1 to 3 are five bits each. W lists
+// 32 possible items; our table has 31 (the baby blue dragon scale has no 647 obj).
+^fairytale1_item_count = 31
+
+// C: the grove's entrance is l37_68 (28,26) and the way out l36_68 (45,33).
+^fairytale1_grove_inside = 0_36_68_44_33
+^fairytale1_grove_outside = 0_37_68_28_25
+// W: Draynor's grave, behind Draynor Manor: map l48_52 has fai_draynor_grave_mound at (34,55) and
+// fai_draynor_grave_mound2 at (34,54) beside the gravestone at (34,56).
+^fairytale1_mound_a = 0_48_52_34_55
+^fairytale1_mound_b = 0_48_52_34_54

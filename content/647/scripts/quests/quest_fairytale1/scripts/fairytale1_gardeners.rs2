@@ -1,0 +1,214 @@
+// Martin the Master Gardener and the twelve gardeners (T: Farming Problems, Talking To the
+// Gardeners, Reporting Back; W: Gathering Info).
+
+[opnpc1,martin_the_master_farmer]
+switch_int(%fairy_farmers_quest) {
+    case ^fairytale1_not_started : @fairytale1_martin_start;
+    case ^fairytale1_started : @fairytale1_martin_progress;
+    case default : mes("Nothing interesting happens.");
+}
+
+[label,fairytale1_martin_start]
+~chatnpc("<p,neutral>Hello, <displayname()>, you look familiar. Didn't I catch you going through my pockets not that long ago?");
+~chatplayer("<p,quiz>Me? No, I'm afraid you may have me confused with somebody else.");
+~chatnpc("<p,quiz>I could have sworn... Oh, well, nevermind. I have bigger problems to worry about right now.");
+@multi2("Anything I can help with?", fairytale1_martin_help, "Oh dear, I hope you can sort them out by yourself.", fairytale1_martin_alone);
+
+[label,fairytale1_martin_help]
+~chatplayer("<p,neutral>Anything I can help with?");
+~chatnpc("<p,happy>I certainly can do with some help.");
+@fairytale1_martin_menu;
+
+[label,fairytale1_martin_alone]
+~chatplayer("<p,neutral>Oh dear, I hope you can sort them out by yourself.");
+~chatnpc("<p,sad>I'm not sure I can, but I guess I have to try.");
+@multi2("What is the banner for?", fairytale1_martin_banner, "Anything I can help with?", fairytale1_martin_help);
+
+[label,fairytale1_martin_menu]
+@multi2("What is the banner for?", fairytale1_martin_banner, "So, tell me about your problems.", fairytale1_martin_problems);
+
+[label,fairytale1_martin_banner]
+~chatplayer("<p,quiz>What is the banner for?");
+~chatnpc("<p,neutral>The banner is the emblem of the Group of Advanced Gardeners. We're a loosely affiliated group of gardeners that are united in our concern for declining vegetable production.");
+~chatplayer("<p,confused>Err, of course you are.");
+~chatnpc("<p,neutral>Say, you're a brave adventurer, would you be interested in trying to get to the root of our woes? There would be a cash reward if you could help us.");
+~chatplayer("<p,happy>Of course I'll help.");
+~chatnpc("<p,happy>I'm so glad to hear that.");
+~chatplayer("<p,neutral>You don't look it.");
+~chatnpc("<p,quiz>Sorry, what was that?");
+~chatplayer("<p,neutral>Oh, nothing. Don't worry about it.");
+@fairytale1_martin_problems;
+
+[label,fairytale1_martin_problems]
+~chatplayer("<p,neutral>So, tell me about your problems.");
+~chatnpc("<p,neutral>It all seemed to start about a month ago. I grow roses, you know?");
+~chatplayer("<p,quiz>Um, you seem to be getting side-tracked already.");
+~chatnpc("<p,quiz>What? Oh sorry. As I was saying, about a month ago I noticed that the yield on my prize rose bushes had dropped slightly. I immediately suspected crown gall, a disease that can be fatal to a Mister Lincoln.");
+~chatplayer("<p,quiz>You're not making much sense. Who's Mister Lincoln?");
+~chatnpc("<p,neutral>Sorry. Mister Lincoln is the variety of roses that I specialise in. None of the plants showed any other symptoms of disease though. Then I noticed a reduced yield occurring in most of my other crops too. I spoke to other gardeners that I know, and they all noticed similar problems. Vegetable patches are growing fewer vegetables, bushes are producing fewer berries and everything that is planted seems to be more prone to disease! You've done some farming; have you noticed a decrease in the amount of produce you are getting lately?");
+def_int $choice = ~p_choice2("Now that I think about it, you're right!", 1, "No, can't say that I have.", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>Now that I think about it, you're right!");
+    ~chatnpc("<p,neutral>I know I am. Depressing isn't it?");
+} else {
+    ~chatplayer("<p,neutral>No, can't say that I have.");
+    ~chatnpc("<p,neutral>That's not very observant of you.");
+}
+~chatplayer("<p,quiz>So, what do you want me to do?");
+~chatnpc("<p,neutral>I'd like you to find out what is causing this terrible problem, and try to rectify whatever the problem is.");
+~chatplayer("<p,quiz>Do you have any ideas where I should start?");
+~chatnpc("<p,neutral>If I were you, I would start by speaking to some of the other gardeners.");
+// The quest starts here: 2011's cache has no other point to start from.
+%fairy_nature_allitems = 0;
+~fairytale1_set_progress(^fairytale1_started);
+
+[label,fairytale1_martin_progress]
+if (~fairytale1_gardeners_spoken < ^fairytale1_gardeners_needed) {
+    ~chatnpc("<p,quiz>Have you spoken to any other members of the Gardening Group yet?");
+    ~chatplayer("<p,sad>No, I haven't had a chance yet.");
+    ~chatnpc("<p,neutral>Well, please hurry. Otherwise, I won't be able to make enough produce to feed my 13 children.");
+    return;
+}
+~chatnpc("<p,neutral>Hello again, <displayname()>. How are you getting on with solving the Gardening Group's problems?");
+~chatplayer("<p,quiz>To be honest, I'm worried about the sort of person you let join your organization.");
+~chatnpc("<p,quiz>Why is that?");
+~chatplayer("<p,neutral>I've heard theories ranging from climate changes to fairies from your members.");
+~chatnpc("<p,quiz>Hmm, that's an interesting idea. Now that I think about it, that does make some sense. Yes, maybe you should talk to a fairy about it.");
+~chatplayer("<p,happy>Okay! You're the boss. Any idea which flower I should look under to find a fairy?");
+~chatnpc("<p,neutral>No, sorry, but I did hear that there were adventurers with a similar problem in the swamps near Lumbridge. Just don't mention my name if you talk to them; they're trying to keep their problem a secret, but everybody knows what they're up to.");
+~chatplayer("<p,neutral>Yes, I've spoken to them before.");
+// The gardeners' tally is spent; the Godfather's men show in Zanaris (cache 786: the multis).
+%fairy_nature_allitems = 0;
+%fairy_godfather_check = 1;
+~fairytale1_set_progress(^fairytale1_to_zanaris);
+
+// How many distinct gardeners the player has spoken to: one bit each of fairy_nature_allitems.
+[proc,fairytale1_gardeners_spoken]()(int)
+def_int $count = 0;
+def_int $bit = 0;
+while ($bit < 12) {
+    if (testbit(%fairy_nature_allitems, $bit) = ^true) {
+        $count = add($count, 1);
+    }
+    $bit = add($bit, 1);
+}
+return($count);
+
+// T: every gardener opens with the same two lines, then gives a theory. "Because who you talk to
+// doesn't matter, the people here have been generically named Gardener 1, Gardener 2, etc." (T).
+// No source found: which gardener gives which theory. The first four distinct gardeners give
+// theories 1 to 4 in the order they are met, a later or repeated visit gives the one for the
+// count reached; W: "five of the gardeners" and the fifth one suggests fairies.
+[proc,fairytale1_gardener](int $bit)(int)
+if (%fairy_farmers_quest ! ^fairytale1_started) {
+    mes("Nothing interesting happens.");
+    return(^false);
+}
+~chatplayer("<p,quiz>Are you a member of the Group of Advanced Gardeners?");
+~chatnpc("<p,neutral>Why, yes I am. Why do you ask?");
+~chatplayer("<p,neutral>Martin has asked me to investigate why all the crops are failing.");
+%fairy_nature_allitems = setbit(%fairy_nature_allitems, $bit);
+return(^true);
+
+[label,fairytale1_gardener_theory]
+switch_int(~fairytale1_gardeners_spoken) {
+    case 1 : @fairytale1_gardener1;
+    case 2 : @fairytale1_gardener2;
+    case 3 : @fairytale1_gardener3;
+    case 4 : @fairytale1_gardener4;
+    case default : @fairytale1_gardener5;
+}
+
+[label,fairytale1_gardener1]
+~chatnpc("<p,neutral>Ah, Martin sent you, why didn't you say so? I personally think that our problems are down to the fact that we haven't had enough rain of late. It's plain to see - just look at the levels of the rivers. We need more rain; I don't suppose you can do anything about that?");
+~chatplayer("<p,neutral>No, I'm afraid not.");
+~chatnpc("<p,neutral>Well, there you go then. Until you find out how to make it rain, you're going to have a hard time solving our problems.");
+
+[label,fairytale1_gardener2]
+~chatnpc("<p,angry>Insects! That's what you can tell him! Insects! Stop the insects from eating so many of our crops and we'd get maximum yield, I tell you!");
+
+[label,fairytale1_gardener3]
+~chatnpc("<p,angry>How can you ask such a thing? It's obvious! It's all you adventurers. Every time I get a crop planted, some adventurer comes along and digs it up and plants crops of their own, as if they owned my farming patch! It's really annoying! You should speak to your friends about their rude behavior.");
+~chatplayer("<p,shock>But... but... they're not my friends! I've never even spoken to most of them!");
+~chatnpc("<p,angry>Don't give me that! You're an adventurer, they're all adventurers. I bet you have some sort of secret guild and you gather there and say things like 'let's annoy the gardeners this week', don't you?");
+~chatplayer("<p,neutral>No, I mean, yes. There is a Heroes' Guild, but-");
+~chatnpc("<p,angry>Aha, so you admit it then! You should be ashamed of yourselves!");
+~chatplayer("<p,angry>Oh, I give up!");
+
+[label,fairytale1_gardener4]
+~chatnpc("<p,neutral>Well, obviously it's the seasons. They all seem to be out-of-whack these days. Summer comes earlier and earlier each year, but then it simply rushes by! If you find out what is upsetting the seasons, you'll find out what is causing the harvest to fail.");
+~chatplayer("<p,quiz>I don't suppose you have any ideas about what could cause the seasons to be mixed up?");
+~chatnpc("<p,neutral>No, sorry, but find that out and you'll get to the root of the problem.");
+
+[label,fairytale1_gardener5]
+~chatnpc("<p,quiz>Well, I can tell by the look on your face that I'm not the first person you've asked. Why don't you tell me what you've heard from other members of the group so far?");
+~chatplayer("<p,neutral>Why not? They all seem to be a bunch of loonies anyways. I've been told that it is the lack of rain, plagues of insects and recently I was told that the entire order of seasons is confused! I have no idea what to do about any of it. I'm an adventurer, not a weather controller!");
+~chatnpc("<p,quiz>Did you ever consider that all those theories might be correct?");
+~chatplayer("<p,quiz>But they're all different, how could they all be correct?");
+~chatnpc("<p,happy>I'll let you into a little secret that'll explain it all to you. In a word - fairies!");
+~chatplayer("<p,shock>Oh no! Not another crackpot theory!");
+~chatnpc("<p,angry>I'm serious! Think it through. There are fairies who control everything natural from the weather to the seasons. Surely, if all of those things have been mentioned as catalysts to our problems, it stands to reason that the fairies are actually the cause?");
+~chatplayer("<p,neutral>Right, well, thanks for your input. I'll think over what you said.");
+
+[opnpc1,farming_gardener_bush_1]
+if (~fairytale1_gardener(0) = ^true) {
+    @fairytale1_gardener_theory;
+}
+
+[opnpc1,vasquen]
+if (~fairytale1_gardener(1) = ^true) {
+    @fairytale1_gardener_theory;
+}
+
+[opnpc1,elstan]
+if (~fairytale1_gardener(2) = ^true) {
+    @fairytale1_gardener_theory;
+}
+
+[opnpc1,farming_gardener_bush_4]
+if (~fairytale1_gardener(3) = ^true) {
+    @fairytale1_gardener_theory;
+}
+
+[opnpc1,taria]
+if (~fairytale1_gardener(4) = ^true) {
+    @fairytale1_gardener_theory;
+}
+
+[opnpc1,farming_gardener_spirit_tree_1]
+if (~fairytale1_gardener(5) = ^true) {
+    @fairytale1_gardener_theory;
+}
+
+[opnpc1,garth]
+if (~fairytale1_gardener(6) = ^true) {
+    @fairytale1_gardener_theory;
+}
+// Back to my Roots: Garth's talk (quest_roots.rs2), kept for the players Fairy Tale I does not claim.
+@roots_garth_talk;
+
+[opnpc1,farming_gardener_spirit_tree_3]
+if (~fairytale1_gardener(7) = ^true) {
+    @fairytale1_gardener_theory;
+}
+
+[opnpc1,francis]
+if (~fairytale1_gardener(8) = ^true) {
+    @fairytale1_gardener_theory;
+}
+
+[opnpc1,lyra]
+if (~fairytale1_gardener(9) = ^true) {
+    @fairytale1_gardener_theory;
+}
+
+[opnpc1,dantaera]
+if (~fairytale1_gardener(10) = ^true) {
+    @fairytale1_gardener_theory;
+}
+
+[opnpc1,farming_gardener_fruit_4]
+if (~fairytale1_gardener(11) = ^true) {
+    @fairytale1_gardener_theory;
+}
+
