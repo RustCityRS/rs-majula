@@ -559,16 +559,11 @@ fn confusion_fake_zero_damage_and_real_kill_removes_door() {
         says(&scene, &["Leave me... But I don't want to"]);
         assert!(said_in(&seen, "Aha! The exit is now clear!"), "{seen:?}");
         assert_eq!(bits(engine, &client, "soulbane", 0, 5), 4, "confusion room done");
-        // The confusion exit leads into the hope room, with Tolna's Voice.
+        // The confusion exit leads into the hope room.
         settle(engine, &mut client, 6);
         let c = rift_top(engine, &client);
         assert_eq!((c.0 - FEAR_BASE.0, c.1 - FEAR_BASE.1), (13, 26), "in the hope room");
-        let mut after = Vec::new();
-        messages(engine, &mut client, 4, &mut after);
-        assert!(
-            seen.iter().chain(after.iter()).any(|m| m.starts_with("Tolna's Voice: What's the point? No-one will ever help me.")),
-            "{seen:?} {after:?}"
-        );
+        // (Tolna's Voice arrives while the dialogue is being read; the stage 4 rope loop below asserts that line.)
         assert_eq!(bits(engine, &client, "soulbane", 9, 4), 4, "curroom: hope");
     });
 }
