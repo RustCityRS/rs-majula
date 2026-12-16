@@ -561,3 +561,49 @@ fn nickolaus_after_the_disguise() {
         no_script_errors(engine, "disguise 4");
     });
 }
+
+/// The path to the disguise as one chain: Charlie, books, metal feather, cave, shout, feathers,
+/// the shop's costumes, the hand-over.
+#[test]
+fn the_player_path_reaches_the_disguise() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_chain", 0);
+        talk(engine, &mut client, &["Ah, you sound like someone who needs a quest doing!"]);
+        assert_eq!(stage(engine, &client), 5);
+
+        stand_by(engine, &mut client, 0, BOOKS);
+        op_loc1(engine, &mut client, "eaglepeak_books_multi", BOOKS);
+        op_held(engine, &mut client, "hunting_book_of_birds");
+        assert_eq!(stage(engine, &client), 10);
+
+        stand_by(engine, &mut client, 0, OUTCROP);
+        use_on(engine, &mut client, "eaglepeak_metal_feather", "eaglepeak_entrance_cave_multi", OUTCROP);
+        assert_eq!(stage(engine, &client), 15);
+        op_loc1(engine, &mut client, "eaglepeak_entrance_cave_multi", OUTCROP);
+        settle(engine, &mut client, 4);
+        assert_eq!(at(engine, &client).1, 3, "the cave is the nest's level");
+
+        stand_by(engine, &mut client, 3, NICKOLAUS);
+        talk_nickolaus(engine, &mut client, &["Oh, but I'd come to rescue you."]);
+        assert_eq!(stage(engine, &client), 20);
+
+        stand_by(engine, &mut client, 3, PILE);
+        for _ in 0..10 {
+            op_loc1(engine, &mut client, "eaglepeak_feather_pile", PILE);
+        }
+        assert_eq!(held(engine, &client, "hunting_eagle_feather"), 10);
+
+        give(engine, &client, 1, "swamp_tar", 1);
+        give(engine, &client, 2, "yellowdye", 1);
+        give(engine, &client, 3, "coins", 50);
+        talk_fancy(engine, &mut client, &[BIRD_COSTUMES, "A giant eagle."]);
+        assert_eq!(held(engine, &client, "hunting_eagle_cape"), 2);
+        assert_eq!(held(engine, &client, "hunting_fake_beak"), 2);
+
+        stand_by(engine, &mut client, 3, NICKOLAUS);
+        talk_nickolaus(engine, &mut client, &[]);
+        assert_eq!(stage(engine, &client), 25);
+        no_script_errors(engine, "chain");
+    });
+}
