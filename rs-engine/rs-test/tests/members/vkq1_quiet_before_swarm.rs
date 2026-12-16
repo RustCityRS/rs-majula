@@ -297,7 +297,12 @@ fn talk_at(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: 
     }
     settle(engine, client, 2);
     go(engine, client, who);
-    talk(engine, client, who, choices)
+    let t = talk(engine, client, who, choices);
+    // Let it wander again, so it is not left standing in another resident's way.
+    let n = &mut engine.get_npc_mut(nid).expect("the resident").npc;
+    n.default_mode = NpcMode::Wander;
+    n.interaction.target_op = Some(NpcMode::Wander as u8);
+    t
 }
 
 /// The nine interview bits (bits 8-16 of `vkq1_varp1`).
