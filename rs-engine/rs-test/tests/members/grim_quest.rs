@@ -850,7 +850,7 @@ const PIANO: (u16, u8, u16) = (2907, 0, 9870);
 const MOUSE_HOLE: (u16, u8, u16) = (2903, 0, 3466);
 
 fn key(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
-    client.if_button(1, com(&format!("grim_piano:{name}")), 0, TypeId::NULL);
+    client.if_button(1, com(&format!("grim_piano:{name}")), u16::MAX, TypeId::NULL);
     settle(engine, client, 2);
     no_errors(engine);
 }
@@ -890,10 +890,10 @@ fn the_piano_opens_on_the_right_notes_and_gives_the_compartment() {
             key(engine, &mut client, k);
         }
         assert_eq!(bits(engine, &client, "grim_main", 21, 6), 9, "nine notes were played");
-        client.if_button(1, com("grim_piano:opencompartment"), 0, TypeId::NULL);
+        client.if_button(1, com("grim_piano:opencompartment"), u16::MAX, TypeId::NULL);
         settle(engine, &mut client, 2);
         assert_eq!(bits(engine, &client, "grim_main", 27, 1), 1, "the compartment is open");
-        client.if_button(1, com("grim_piano:searchcompartment"), 0, TypeId::NULL);
+        client.if_button(1, com("grim_piano:searchcompartment"), u16::MAX, TypeId::NULL);
         settle(engine, &mut client, 2);
         assert_eq!(held(engine, &client, "grim_shrink_recipe"), 1);
         assert_eq!(held(engine, &client, "grim_witch_todolist"), 1);
@@ -915,7 +915,7 @@ fn a_wrong_note_does_not_open_the_compartment() {
         for k in ["ue", "uf", "ud", "ud", "uc", "la", "le", "lg", "la"] {
             key(engine, &mut client, k);
         }
-        client.if_button(1, com("grim_piano:opencompartment"), 0, TypeId::NULL);
+        client.if_button(1, com("grim_piano:opencompartment"), u16::MAX, TypeId::NULL);
         settle(engine, &mut client, 2);
         assert_eq!(bits(engine, &client, "grim_main", 27, 1), 0, "still shut");
     });
