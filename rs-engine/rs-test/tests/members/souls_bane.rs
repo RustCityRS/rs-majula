@@ -474,7 +474,8 @@ fn fear_five_kills_opens_exit() {
                     break;
                 }
             }
-            assert_eq!(npcs(engine, "soulbane_fear_reaper").len(), 1, "round {round}: a reaper came out");
+            let diag = (bits(engine, &client, "soulbane", 5, 4), var(engine, &client, "soulbane_unprotected"), bits(engine, &client, "soulbane", 18, 5), seen.clone());
+            assert_eq!(npcs(engine, "soulbane_fear_reaper").len(), 1, "round {round}: a reaper came out; door/unprot/tally/seen {diag:?}");
             kill_one(engine, &mut client, "soulbane_fear_reaper", &mut seen);
             messages(engine, &mut client, 6, &mut seen);
             assert_eq!(bits(engine, &client, "soulbane", 18, 5), round, "kill tally");
