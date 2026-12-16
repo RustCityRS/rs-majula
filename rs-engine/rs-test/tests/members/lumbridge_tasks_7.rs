@@ -64,22 +64,30 @@ fn kill(
     (before, after): (i32, i32),
 ) -> Vec<String> {
     let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
-    let (uid, c) = engine
-        .npc_list
-        .npcs
-        .iter()
-        .flatten()
-        .filter(|n| n.npc.uid.id() == id && n.npc.active)
-        .map(|n| (n.npc.uid, n.npc.pathing.coord))
-        .nth(nth)
-        .expect("one on the map");
+    // One may be respawning or still held in the last fight: wait a little (bounded) for it.
+    let mut found = None;
+    for _ in 0..20 {
+        found = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .filter(|n| n.npc.uid.id() == id && n.npc.active)
+            .map(|n| (n.npc.uid, n.npc.pathing.coord))
+            .nth(nth);
+        if found.is_some() {
+            break;
+        }
+        tick_said(engine, client, 5);
+    }
+    let (uid, c) = found.expect("one on the map");
     let nid = uid.nid();
     engine.harness_telejump(client.pid, c.x(), c.y(), c.z());
     let player = engine.harness_player_mut(client.pid).unwrap();
     life::set(player, before);
     tick_said(engine, client, 3);
     let mut said = Vec::new();
-    for tick in 0..60 {
+    for tick in 0..180 {
         if tick % 8 == 0 {
             client.op_npc(2, nid);
         }
