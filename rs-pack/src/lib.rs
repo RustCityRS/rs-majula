@@ -296,7 +296,7 @@ pub(crate) mod config_crc {
     pub const OBJ: i32 = 896458165;
     pub const NPC: i32 = -1000029806;
     pub const IDK: i32 = 50920008;
-    pub const VARP: i32 = -1390479447;
+    pub const VARP: i32 = 1704792051;
     pub const VARPSTR: i32 = -1751999962;
     pub const VARPBIT: i32 = 763651066;
     pub const PARAM: i32 = 1671102909;
