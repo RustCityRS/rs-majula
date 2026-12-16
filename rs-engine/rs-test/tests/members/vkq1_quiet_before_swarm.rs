@@ -508,7 +508,7 @@ fn matthias_refuses_without_consent() {
         says(&t, &["That's unfortunate. I will not proceed with this line of enquiry"]);
         assert_eq!(stage(engine, &client), 25);
         let after = engine.harness_player(client.pid).unwrap().pathing.coord;
-        assert_eq!(before.y(), after.y());
+        assert_eq!((before.x(), before.z()), (after.x(), after.z()));
         no_script_errors(engine, "the refusal");
     });
 }
@@ -518,7 +518,7 @@ fn drinking_the_potion_enters_the_mind_and_unscrambling_it_arrests_jessika() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let (mut client, ox, oz, level) = enter_mind(engine, "vkq1_mind_yes");
-        assert_eq!(level, 1, "the mind is on level 1");
+        assert!(ox.abs_diff(OUTPOST.0) > 100 || oz.abs_diff(OUTPOST.1) > 100, "the mind is a region of its own");
         assert_eq!(stage(engine, &client), 25);
         assert!(slide_at(engine, ox, oz, 2).is_some(), "a block waits on slot 2");
         assert!(slide_at(engine, ox, oz, 1).is_none(), "slot 1 is the empty one");
@@ -540,7 +540,7 @@ fn drinking_the_potion_enters_the_mind_and_unscrambling_it_arrests_jessika() {
         converse(engine, &mut client, &[], 600);
         assert_eq!(stage(engine, &client), 35);
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
-        assert_eq!(c.y(), 0, "back at the Outpost");
+        assert!(c.x().abs_diff(OUTPOST.0) < 20 && c.z().abs_diff(OUTPOST.1) < 20, "back at the Outpost");
         no_script_errors(engine, "the mind");
     });
 }
