@@ -585,7 +585,7 @@ fn shouting_into_the_pipe_faints_the_yeti_and_the_droppings_give_the_stones() {
         let mut client = login(engine, "motwl_shout");
         // Before the wall is studied the pipe has no Shout-in: the stage stays.
         set_varp_1365(engine, &client, 20 | (7 << 7));
-        engine.harness_telejump(client.pid, 1984 + 36, 0, 5696 + 27);
+        engine.harness_telejump(client.pid, 1984 + 34, 0, 5696 + 27);
         settle(engine, &mut client, 3);
         let pipe = loc_id(engine, "motwl_megaphone_examine");
         client.op_loc(1, 1984 + 35, 5696 + 27, pipe);
@@ -595,6 +595,7 @@ fn shouting_into_the_pipe_faints_the_yeti_and_the_droppings_give_the_stones() {
         set_varp_1365(engine, &client, 30 | (7 << 7));
         client.op_loc(1, 1984 + 35, 5696 + 27, pipe);
         settle(engine, &mut client, 10);
+        eprintln!("DBG pipe {:?} stage {} errs {:?}", coord_of(engine, &client), main_stage(engine, &client), engine.script_errors.take());
         assert_eq!(main_stage(engine, &client), 40);
         // The droppings give the stones, once (the temporary varbit hides them until the relog).
         engine.harness_telejump(client.pid, 1984 + 44, 0, 5696 + 21);
@@ -628,6 +629,7 @@ fn the_woodcutting_wall_pays_20000_xp_once() {
         give(engine, &client, &["bronze_axe"]);
         client.op_loc(1, 1984 + 31, 5696 + 27, wall);
         settle(engine, &mut client, 10);
+        eprintln!("DBG wc {:?} xp {} errs {:?}", coord_of(engine, &client), xp_of(engine, &client, WOODCUTTING), engine.script_errors.take());
         assert_eq!(xp_of(engine, &client, WOODCUTTING) - 20_000_000, 200_000);
         assert_eq!((varp_1365(engine, &client) >> 13) & 1, 1);
         let before = xp_of(engine, &client, WOODCUTTING);
