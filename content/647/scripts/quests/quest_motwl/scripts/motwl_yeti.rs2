@@ -1,0 +1,50 @@
+// Myths of the White Lands' seventh room: the pipe shouted into, the fainted yeti, the yeti's
+// droppings (the "stones") and the Woodcutting wall on the ledge.
+// 2011's: the RuneScape Wiki (revid 544800): once the nearby wall is studied the pipe says
+// Shout-in and the yeti faints; the stones are picked up in the room afterwards; the wall beside
+// the final entrance gives 20,000 Woodcutting xp (80 Woodcutting needed, bring a hatchet). The
+// shout and the wall's early-study line are the 2021 transcript's (RuneScape Wiki, Transcript:
+// Myths of the White Lands), later than 2011.
+// No source found: the Shout-in's animation, the pick-up's message, the fail messages, whether
+// the fainted yeti wakes (here: it stays fainted for the server's run), and whether the stage
+// changes on the pick-up (here: no, the imps' part moves it).
+
+[oploc1,motwl_megaphone_examine]
+if (%motwl_main < ^motwl_studied) {
+    return;
+}
+say("Hey! Heeeeeeeeey!");
+if (.npc_find(coord, motwl_yeti, 10, 0) = true) {
+    .npc_changetype(motwl_yeti_fainted, -1);
+}
+if (%motwl_main < ^motwl_shouted) {
+    %motwl_main = ^motwl_shouted;
+}
+
+// The stones: the droppings give them once until the relog resets the temporary varbit.
+[oploc1,motwl_yeti_droppings]
+if (%motwl_main < ^motwl_shouted | %motwl_lumps = 1) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, motwl_yeti_dung, 1);
+%motwl_lumps = 1;
+
+// Woodcutting: the wall behind the ledge is cleared with a hatchet, once.
+[oploc1,motwl_painting_woodcutting_roots]
+if (stat(woodcutting) < ^motwl_woodcutting_level) {
+    mes("You need a Woodcutting level of 80 to clear this.");
+    return;
+}
+if (~has_axe = false) {
+    mes("You need a hatchet to clear this.");
+    return;
+}
+stat_advance(woodcutting, ^motwl_woodcutting_xp);
+%motwl_reward_woodcutting = 1;
+
+[oploc1,motwl_painting_woodcutting_cleared]
+mes("This must be the hidden knowledge Explorer Jack was talking about. I should probably focus on getting the stones to Explorer Jack first, though.");
