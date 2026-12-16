@@ -1,0 +1,210 @@
+// The Golem at 647 (cache 786), built from the 2011 wiki (The Golem, 2011-05-15, oldid 557296,
+// and its item/npc pages) and the dialogue of the 2013-09-23 wiki Transcript (runescape.wiki
+// revision 8971026, the earliest there is; flagged on the PR). Where neither gives a line or a
+// number the line here is ours and listed on the PR. Stage numbers are ours
+// (configs/quest_golem.constant); the cache fixes only that the portal is shut below 5 and open
+// from 5 and that 10 is complete.
+
+// The clay golem (golem_golem is multi on golem_clay: 0-1 broken, 2-3 partially broken, 4 fixed).
+[opnpc1,golem_broken_golem]
+@golem_talk_broken;
+
+[opnpc1,golem_partially_broken_golem]
+@golem_talk_broken;
+
+[label,golem_talk_broken]
+if (%golem_a = ^golem_not_started) %golem_a = ^golem_started;
+~chatnpc("<p,sad>Damage... severe... task... incomplete...");
+def_int $option = ~p_choice2("Shall I try to repair you?", 1, "I'm not going to find a conversation here!", 2);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>Shall I try to repair you?");
+    ~chatnpc("<p,sad>Repairs... needed...");
+    mes("It looks like you could repair the golem with four pieces of soft clay.");
+} else {
+    ~chatplayer("<p,sad>I'm not going to find a conversation here!");
+}
+
+[opnpc1,golem_fixed_golem]
+if (%golem_a = ^golem_complete) {
+    ~chatnpc("<p,neutral>Task complete! Thank you. Now my mind is at rest.");
+    return;
+}
+if (%golem_a < ^golem_repaired) %golem_a = ^golem_repaired;
+if (%golem_a = ^golem_repaired) {
+    ~chatnpc("<p,happy>Damage repaired... Thank you. My body and mind are fully healed. Now I must complete my task by defeating the great enemy.");
+    ~chatplayer("<p,quiz>What enemy?");
+    ~chatnpc("<p,neutral>A great demon. It broke through from its dimension to attack the city. The golem army was created to fight it. Many were destroyed, but we drove the demon back! The demon is still wounded. You must open the portal so that I can strike the final blow and complete my task.");
+    %golem_a = ^golem_told_of_demon;
+    return;
+}
+if (%golem_a >= ^golem_saw_demon) {
+    ~chatnpc("<p,neutral>My task is incomplete. You must open the portal so I can defeat the great demon.");
+    ~chatplayer("<p,happy>It's okay, the demon is dead!");
+    ~chatnpc("<p,neutral>The demon must be defeated...");
+    ~chatplayer("<p,neutral>No, you don't understand. I saw the demon's skeleton. It must have died of its wounds.");
+    ~chatnpc("<p,angry>Demon must be defeated! Task incomplete.");
+    return;
+}
+~chatnpc("<p,neutral>My task is incomplete. You must open the portal so I can defeat the great demon.");
+def_int $option = ~p_choice2("How do I open the portal?", 1, "What makes you think you can defeat the demon?", 2);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>How do I open the portal?");
+    ~chatnpc("<p,neutral>The four statuettes in the temple must be turned to the correct pattern. I do not know the pattern. Golems are not permitted to open the portal.");
+} else {
+    ~chatplayer("<p,quiz>What makes you think you can defeat the demon?");
+    ~chatnpc("<p,neutral>If not I, then who else? No living being can destroy the demon. That is why the golems were created in the first place. But the demon was badly wounded and elder-demons heal very slowly indeed. It was almost dead when it retreated to its own dimension. Now that I am repaired, I will be able to destroy it easily!");
+}
+~chatplayer("<p,neutral>I'll get right on it.");
+
+// Soft clay on the golem, one piece a use (wiki: four pieces of soft clay; the four messages
+// are the Transcript's).
+[opnpcu,golem_broken_golem]
+@golem_use_on_golem;
+
+[opnpcu,golem_partially_broken_golem]
+@golem_use_on_golem;
+
+[opnpcu,golem_fixed_golem]
+@golem_use_on_golem;
+
+[label,golem_use_on_golem]
+switch_obj(last_useitem) {
+    case softclay :
+        if (%golem_clay >= 4) {
+            mes("Nothing interesting happens.");
+            return;
+        }
+        inv_del(inv, softclay, 1);
+        %golem_clay = add(%golem_clay, 1);
+        switch_int(%golem_clay) {
+            case 1 : mes("You apply some clay to the golem's wounds. The clay begins to harden in the hot sun.");
+            case 2 : mes("You fix the golem's legs.");
+            case 3 : mes("The golem is nearly whole.");
+            case 4 :
+                mes("You repair the golem with a final piece of clay.");
+                if (%golem_a < ^golem_repaired) %golem_a = ^golem_repaired;
+        }
+    case golem_golemkey :
+        if (%golem_clay < 4) {
+            ~displaymessage(^dm_default);
+            return;
+        }
+        %golem_head_open = 1;
+        softtimer(golem_head, 10);
+        mes("The golem's skull opens.");
+    case golem_program :
+        if (%golem_head_open = 0) {
+            mes("The golem's head is shut.");
+            return;
+        }
+        if (%golem_a < ^golem_saw_demon) {
+            ~displaymessage(^dm_default);
+            return;
+        }
+        clearsofttimer(golem_head);
+        %golem_head_open = 0;
+        inv_del(inv, golem_program, 1);
+        ~chatnpc("<p,neutral>New instructions... Updating program... Task complete! Thank you. Now my mind is at rest.");
+        queue(golem_quest_complete, 0, 0);
+    case default : ~displaymessage(^dm_default);
+}
+
+[softtimer,golem_head]
+%golem_head_open = 0;
+
+[queue,golem_quest_complete]
+%golem_a = ^golem_complete;
+stat_advance(thieving, 10000);
+stat_advance(crafting, 10000);
+session_log(^log_adventure, "Quest complete: The Golem");
+~send_quest_complete2(^questlist_golem, ruby, 220, ^golem_questpoints, "You have completed The Golem!", "1,000 Thieving XP, 1,000 Crafting XP");
+
+// The letter and Varmen's notes. No source found gives their text: the Letter page only says it
+// is the next step, Elissa's line that it was written by her to her late husband, and the notes'
+// page that the book is "The Ruins of Uzer" by Varmen. Listed on the PR.
+[opheld1,golem_letter]
+~mesbox("The letter is from Elissa and addressed to her husband, Varmen.");
+
+[opheld1,golem_notes]
+~mesbox("The Ruins of Uzer, by Varmen.");
+
+// Black mushrooms (Pick).
+[oploc1,golem_black_mushrooms]
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+p_delay(1);
+inv_add(inv, golem_mushroom, 1);
+mes("You pick a black mushroom.");
+
+[opheld1,golem_mushroom]
+mes("Eugh! It tastes horrible, and stains your fingers black.");
+inv_del(inv, golem_mushroom, 1);
+
+// Mortar on a black mushroom (W: black mushroom ink needs an empty vial).
+[opheldu,golem_mushroom]
+if (last_useitem = pestle_and_mortar) @golem_make_ink;
+~displaymessage(^dm_default);
+
+[opheldu,pestle_and_mortar]
+if (last_useitem = golem_mushroom) @golem_make_ink;
+~displaymessage(^dm_default);
+
+[label,golem_make_ink]
+inv_del(inv, golem_mushroom, 1);
+if (inv_total(inv, vial_empty) = 0) {
+    mes("You crush the mushroom, but you have no vial to put the ink in and it goes everywhere!");
+    return;
+}
+inv_del(inv, vial_empty, 1);
+inv_add(inv, golem_ink, 1);
+mes("You crush the mushroom and put the ink in the vial.");
+
+[opheldu,golem_ink]
+if (last_useitem = golem_phoenixfeather) @golem_make_pen;
+~displaymessage(^dm_default);
+
+[opheldu,golem_phoenixfeather]
+if (last_useitem = golem_ink) @golem_make_pen;
+~displaymessage(^dm_default);
+
+[label,golem_make_pen]
+inv_del(inv, golem_ink, 1);
+inv_del(inv, golem_phoenixfeather, 1);
+inv_add(inv, golem_pen, 1);
+mes("You dip the phoenix feather in the ink.");
+
+[opheldu,golem_pen]
+if (last_useitem = papyrus) @golem_write_program;
+~displaymessage(^dm_default);
+
+[opheldu,papyrus]
+if (last_useitem = golem_pen) @golem_write_program;
+// Enlightened Journey (quest_zep.rs2): papyrus on ball of wool; falls to the default message otherwise.
+@zep_papyrus_use;
+
+[label,golem_write_program]
+inv_del(inv, papyrus, 1);
+inv_add(inv, golem_program, 1);
+mes("You write on the papyrus: YOUR TASK IS DONE");
+
+// Desert phoenix (Grab-feather): fails as a pickpocket does, 10 damage and a stun (W).
+[opnpc3,golem_phoenix]
+if (inv_total(inv, golem_phoenixfeather) > 0 & %golem_a ! ^golem_complete) {
+    mes("You already have a phoenix feather.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+mes("You attempt to grab a feather from the phoenix's tail.");
+p_delay(0);
+if (stat_random(thieving, 128, 255) = false) {
+    ~fail_pick_pocket(10, 8, "phoenix's tail");
+    return;
+}
+inv_add(inv, golem_phoenixfeather, 1);
+~givexp(thieving, 260);
+mes("You grab a feather from the phoenix's tail.");

@@ -1,0 +1,25 @@
+// Enlightened Journey's journal. No source found for the wording of any stage (no recording or
+// 2011 page of it was found); each line is the shortest the transcript's (runescape.wiki, oldid
+// 12963474, 2015) own facts give.
+[label,questlist_zep]
+def_string $text;
+if (%zep_quest = ^zep_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Auguste @dbl@on @red@Entrana@dbl@.|@dbl@To start I need @red@21 quest points@dbl@, @red@20 Firemaking@dbl@, @red@30 Farming @dbl@(not boostable) and @red@36 Crafting@dbl@.";
+} else if (%zep_quest = ^zep_started) {
+    $text = "@dbl@Auguste wants to build a balloon. I need to bring him @red@three sheets of papyrus@dbl@, @red@a ball of wool@dbl@, @red@a full sack of potatoes @dbl@and @red@an unlit candle@dbl@.";
+} else if (%zep_quest = ^zep_origami) {
+    $text = "@dbl@I need to make an @red@origami balloon@dbl@: use the @red@papyrus @dbl@on the @red@ball of wool@dbl@, then add the @red@unlit candle@dbl@. Then I should speak to @red@Auguste@dbl@.";
+} else if (%zep_quest = ^zep_second_test) {
+    $text = "@str@I made an origami balloon and Auguste tested it.@str@||@dbl@For the second test I need to bring @red@two sheets of papyrus @dbl@and @red@a full sack of potatoes @dbl@to @red@Auguste@dbl@.";
+} else if (%zep_quest = ^zep_materials) {
+    $text = "@str@Both test balloons are done.@str@||@dbl@For the balloon itself I need @red@yellow dye@dbl@, @red@red dye@dbl@, @red@ten pieces of silk@dbl@, @red@a clay bowl @dbl@and @red@eight sandbags@dbl@. I can fill empty sacks at a @red@sand pit@dbl@.";
+} else if (%zep_quest = ^zep_willow) {
+    $text = "@str@Auguste has all the materials.@str@||@dbl@He needs @red@willow branches @dbl@for the basket. I should speak to him again with them.";
+} else if (%zep_quest = ^zep_instructions) {
+    $text = "@str@The balloon is built.@str@||@dbl@I need @red@ten logs@dbl@, a @red@tinderbox@dbl@, and to carry no more than @red@40kg@dbl@. Then I can fly the balloon to @red@Taverley@dbl@ with @red@Auguste@dbl@.";
+} else if (%zep_quest = ^zep_flown) {
+    $text = "@str@I flew the balloon to Taverley.@str@||@dbl@I should speak to @red@Auguste @dbl@on @red@Entrana@dbl@.";
+} else {
+    $text = "@str@I flew a balloon with Auguste.@str@||@red@QUEST COMPLETE!";
+}
+~quest_journal("Enlightened Journey", $text);

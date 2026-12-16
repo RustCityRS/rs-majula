@@ -10,6 +10,7 @@
 // wiki, Glassblowing pipe, 26 March 2011, lists all but the oil lantern).
 [oplocu,_sand_pit]
 if (last_useitem = bucket_empty) @sand_fill;
+if (last_useitem = sack_empty) @zep_fill_sandbag;
 ~displaymessage(^dm_default);
 
 [opheldu,glassblowingpipe]
