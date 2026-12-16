@@ -23,7 +23,9 @@ const HOME: (u16, u16) = (3222, 3218);
 
 fn visitor(engine: &mut Engine, npc: &str, stage: i32) -> (HarnessClient, u16) {
     engine.harness_reset();
-    let mut client = engine.harness_login_returning("holly_hunter").expect("login");
+    let mut client = engine
+        .harness_login_returning("holly_hunter")
+        .expect("login");
     engine
         .harness_player_mut(client.pid)
         .unwrap()
@@ -47,7 +49,10 @@ fn visitor(engine: &mut Engine, npc: &str, stage: i32) -> (HarnessClient, u16) {
         .npcs
         .iter()
         .flatten()
-        .find(|n| n.npc.uid.id() == ty)
+        .find(|n| {
+            // The Land of Holly's own spawns are far from Lumbridge: take the one added here.
+            n.npc.uid.id() == ty && n.npc.pathing.coord.x().abs_diff(HOME.0) < 16
+        })
         .map(|n| n.npc.uid.nid())
         .unwrap_or_else(|| panic!("{npc} spawned"));
     (client, nid)
@@ -55,7 +60,12 @@ fn visitor(engine: &mut Engine, npc: &str, stage: i32) -> (HarnessClient, u16) {
 
 /// `easter11_miniquest`: bits 18-23 of varp `easter11_base`.
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
-    let v = engine.cache.varps.get_by_debugname("easter11_base").unwrap().id;
+    let v = engine
+        .cache
+        .varps
+        .get_by_debugname("easter11_base")
+        .unwrap()
+        .id;
     let base = engine
         .harness_player(client.pid)
         .unwrap()
@@ -65,8 +75,29 @@ fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     (base >> 18) & 0x3f
 }
 
+fn varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let v = engine.cache.varps.get_by_debugname(name).unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+}
+
+/// `easter11_earned_sunbeam_crown`: bit 0 of varp `easter11_base` (varpbit 9194), which the
+/// emote tab reads for Invoke Spring.
+fn earned_crown(engine: &Engine, client: &HarnessClient) -> i32 {
+    varp(engine, client, "easter11_base") & 1
+}
+
 fn set_stage(engine: &mut Engine, client: &HarnessClient, stage: i32) {
-    let v = engine.cache.varps.get_by_debugname("easter11_base").unwrap().id;
+    let v = engine
+        .cache
+        .varps
+        .get_by_debugname("easter11_base")
+        .unwrap()
+        .id;
     let player = engine.harness_player_mut(client.pid).unwrap();
     let base = player.vars.get(v.g2()).as_int();
     let base = (base & !(0x3f << 18)) | (stage << 18);
@@ -142,7 +173,11 @@ fn the_easter_bunny_gives_a_hatchet_and_tinderbox_once() {
             80,
         );
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
-        assert!(talk.said("You're gonna cut down evil holly trees?"), "{:?}", talk.texts);
+        assert!(
+            talk.said("You're gonna cut down evil holly trees?"),
+            "{:?}",
+            talk.texts
+        );
         assert_eq!(carried(engine, &client, "bronze_axe"), 1);
         assert_eq!(carried(engine, &client, "tinderbox"), 1);
 
@@ -153,7 +188,11 @@ fn the_easter_bunny_gives_a_hatchet_and_tinderbox_once() {
             &["Can you give me a hatchet and tinderbox?"],
             80,
         );
-        assert!(again.said("You've already got a hatchet."), "{:?}", again.texts);
+        assert!(
+            again.said("You've already got a hatchet."),
+            "{:?}",
+            again.texts
+        );
         assert_eq!(carried(engine, &client, "bronze_axe"), 1);
         assert_eq!(carried(engine, &client, "tinderbox"), 1);
     });
@@ -165,9 +204,18 @@ fn the_leprechaun_explains_evil_trees() {
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = visitor(engine, "easter11_eviltree_leprechaun", 1);
         talk_to(&mut client, nid);
-        let talk = converse(engine, &mut client, &["What are these evil trees?", "Legs?", "I'm off now."], 80);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["What are these evil trees?", "Legs?", "I'm off now."],
+            80,
+        );
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
-        assert!(talk.said("Anything else I can 'elp ya with?"), "{:?}", talk.texts);
+        assert!(
+            talk.said("Anything else I can 'elp ya with?"),
+            "{:?}",
+            talk.texts
+        );
         assert!(talk.said("Just look at ya'self"), "{:?}", talk.texts);
     });
 }
@@ -179,7 +227,11 @@ fn loc_name(engine: &Engine, x: u16, z: u16) -> Option<String> {
         .locs
         .iter()
         .find(|loc| loc.visible() && loc.is_at(x, z))?;
-    engine.cache.locs.get_by_id(loc.id()).map(|t| t.debugname.to_string())
+    engine
+        .cache
+        .locs
+        .get_by_id(loc.id())
+        .map(|t| t.debugname.to_string())
 }
 
 fn tree_id(engine: &Engine, name: &str) -> TypeId {
@@ -188,7 +240,12 @@ fn tree_id(engine: &Engine, name: &str) -> TypeId {
 
 /// `easter11_holly_tree_interacted`: bit 24 of varp `easter11_base`.
 fn interacted(engine: &Engine, client: &HarnessClient) -> bool {
-    let v = engine.cache.varps.get_by_debugname("easter11_base").unwrap().id;
+    let v = engine
+        .cache
+        .varps
+        .get_by_debugname("easter11_base")
+        .unwrap()
+        .id;
     let base = engine
         .harness_player(client.pid)
         .unwrap()
@@ -228,7 +285,10 @@ fn an_evil_holly_tree_grows_falls_and_gives_the_fake_year() {
         client.client_cheat("locadd eviltree_sapling_1");
         cycles(engine, 3);
         let (x, z) = HOME;
-        assert_eq!(loc_name(engine, x, z).as_deref(), Some("eviltree_sapling_1"));
+        assert_eq!(
+            loc_name(engine, x, z).as_deref(),
+            Some("eviltree_sapling_1")
+        );
         engine.harness_telejump(client.pid, x + 4, 0, z);
         cycles(engine, 3);
 
@@ -237,7 +297,10 @@ fn an_evil_holly_tree_grows_falls_and_gives_the_fake_year() {
         client.op_loc(1, x, z, sapling);
         cycles(engine, 10);
         assert!(interacted(engine, &client), "nurturing counts");
-        assert_eq!(loc_name(engine, x, z).as_deref(), Some("eviltree_sapling_2"));
+        assert_eq!(
+            loc_name(engine, x, z).as_deref(),
+            Some("eviltree_sapling_2")
+        );
         wait(engine, &mut client, 300, (x, z), sapling);
         assert_eq!(loc_name(engine, x, z).as_deref(), Some("eviltree_normal"));
 
@@ -245,10 +308,16 @@ fn an_evil_holly_tree_grows_falls_and_gives_the_fake_year() {
         let tree = tree_id(engine, "eviltree_normal");
         client.op_loc(1, x, z, tree);
         cycles(engine, 10);
-        assert_ne!(loc_name(engine, x, z).as_deref(), Some("eviltree_normal_dead_f"));
+        assert_ne!(
+            loc_name(engine, x, z).as_deref(),
+            Some("eviltree_normal_dead_f")
+        );
         let lvl2 = tree_id(engine, "eviltree_normal_lvl2");
         wait(engine, &mut client, 700, (x, z), lvl2);
-        assert_eq!(loc_name(engine, x, z).as_deref(), Some("eviltree_normal_dead_f"));
+        assert_eq!(
+            loc_name(engine, x, z).as_deref(),
+            Some("eviltree_normal_dead_f")
+        );
 
         // Searching the fallen tree gives the fake Year, once.
         let fallen = tree_id(engine, "eviltree_normal_dead_f");
@@ -256,7 +325,10 @@ fn an_evil_holly_tree_grows_falls_and_gives_the_fake_year() {
         client.op_loc(1, x, z, fallen);
         cycles(engine, 12);
         assert_eq!(carried(engine, &client, "easter11_year_fake"), 1);
-        let msgs: Vec<String> = HarnessClient::game_messages(&client.packets()).into_iter().map(|m| m.1).collect();
+        let msgs: Vec<String> = HarnessClient::game_messages(&client.packets())
+            .into_iter()
+            .map(|m| m.1)
+            .collect();
         assert!(
             msgs.iter()
                 .any(|m| m.contains("You find the Year in the trunk of the evil holly tree.")),
@@ -283,7 +355,11 @@ fn the_queen_takes_the_fake_year_and_the_handover_fails() {
             assert!(talk.said(line), "missing {line:?}; said {:?}", talk.texts);
         }
         assert_eq!(stage(engine, &client), 2, "the cutscene is seen");
-        assert_eq!(carried(engine, &client, "easter11_year_fake"), 0, "the Year is handed over");
+        assert_eq!(
+            carried(engine, &client, "easter11_year_fake"),
+            0,
+            "the Year is handed over"
+        );
 
         talk_to(&mut client, nid);
         let again = converse(engine, &mut client, &["Where should I look for it?"], 80);
@@ -293,7 +369,11 @@ fn the_queen_takes_the_fake_year_and_the_handover_fails() {
             "{:?}",
             again.texts
         );
-        assert!(again.said("Maybe you should ask people around here."), "{:?}", again.texts);
+        assert!(
+            again.said("Maybe you should ask people around here."),
+            "{:?}",
+            again.texts
+        );
     });
 }
 
@@ -303,7 +383,12 @@ fn the_queen_of_snow_hints_at_the_rocks_water_and_cloud() {
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = visitor(engine, "easter11_queen_of_snow", 2);
         talk_to(&mut client, nid);
-        let talk = converse(engine, &mut client, &["Where should I look for the true Year?"], 80);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["Where should I look for the true Year?"],
+            80,
+        );
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
         for line in [
             "Welcome to the Land of Holly and Hawthorn, noble visitor.",
@@ -321,14 +406,28 @@ fn spirit_gives_key_once(npc: &str, key: &str, line: &str) {
         let (mut client, nid) = visitor(engine, npc, 2);
         assert_eq!(carried(engine, &client, key), 0);
         talk_to(&mut client, nid);
-        let talk = converse(engine, &mut client, &["Where can I find the true Year?", "Goodbye."], 160);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["Where can I find the true Year?", "Goodbye."],
+            160,
+        );
         assert!(talk.unanswered.is_none(), "{npc}: {:?}", talk.unanswered);
-        assert!(talk.said(line), "{npc}: missing {line:?}; said {:?}", talk.texts);
+        assert!(
+            talk.said(line),
+            "{npc}: missing {line:?}; said {:?}",
+            talk.texts
+        );
         assert_eq!(carried(engine, &client, key), 1, "{npc} gives its key");
 
         // Asking again does not hand over a second key.
         talk_to(&mut client, nid);
-        converse(engine, &mut client, &["Where can I find the true Year?", "Goodbye."], 160);
+        converse(
+            engine,
+            &mut client,
+            &["Where can I find the true Year?", "Goodbye."],
+            160,
+        );
         assert_eq!(carried(engine, &client, key), 1, "{npc} gives only one key");
     });
 }
@@ -340,12 +439,20 @@ fn the_stone_spirit_gives_its_key_once() {
 
 #[test]
 fn the_river_spirit_gives_its_key_once() {
-    spirit_gives_key_once("easter11_spirit_river", "easter11_key_water", "Take this key.");
+    spirit_gives_key_once(
+        "easter11_spirit_river",
+        "easter11_key_water",
+        "Take this key.",
+    );
 }
 
 #[test]
 fn the_cloud_spirit_gives_its_key_once() {
-    spirit_gives_key_once("easter11_spirit_cloud", "easter11_key_cloud", "It is high in the air!");
+    spirit_gives_key_once(
+        "easter11_spirit_cloud",
+        "easter11_key_cloud",
+        "It is high in the air!",
+    );
 }
 
 #[test]
@@ -356,8 +463,17 @@ fn the_river_spirit_reminds_a_key_holder() {
         client.client_cheat("give easter11_key_water");
         cycles(engine, 3);
         talk_to(&mut client, nid);
-        let talk = converse(engine, &mut client, &["Where can I find the true Year?", "Goodbye."], 160);
-        assert!(talk.said("I gave you my key. You have my key."), "{:?}", talk.texts);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["Where can I find the true Year?", "Goodbye."],
+            160,
+        );
+        assert!(
+            talk.said("I gave you my key. You have my key."),
+            "{:?}",
+            talk.texts
+        );
         assert_eq!(carried(engine, &client, "easter11_key_water"), 1);
     });
 }
@@ -368,9 +484,84 @@ fn the_spirits_do_not_ask_about_the_year_before_holly_starts() {
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = visitor(engine, "easter11_spirit_stone", 0);
         talk_to(&mut client, nid);
-        let talk = converse(engine, &mut client, &["Where can I find the true Year?"], 60);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["Where can I find the true Year?"],
+            60,
+        );
         let options = talk.unanswered.expect("the menu has no such option");
-        assert!(!options.iter().any(|o| o.contains("true Year")), "{options:?}");
+        assert!(
+            !options.iter().any(|o| o.contains("true Year")),
+            "{options:?}"
+        );
         assert_eq!(carried(engine, &client, "easter11_key_stone"), 0);
+    });
+}
+
+/// Where the Land of Holly's NPCs stand (content/647/maps/n24_70, n24_71, n25_70, n27_71: the
+/// tiles are our choice beside the maps' landmarks, no source gives them).
+const SPAWNS: [(&str, u16, u16); 12] = [
+    ("easter11_snowman", 1557, 4509),
+    ("easter11_jack_frost", 1587, 4533),
+    ("easter11_queen_of_snow", 1590, 4533),
+    ("easter11_antipodean_squirrel", 1592, 4522),
+    ("easter11_queen_of_sunrise", 1594, 4522),
+    ("easter11_easter_bunny", 1596, 4520),
+    ("easter11_eviltree_leprechaun", 1599, 4533),
+    ("easter11_snow_imp", 1609, 4506),
+    ("easter11_spirit_stone", 1609, 4537),
+    ("easter11_spirit_river", 1619, 4503),
+    ("easter11_spirit_cloud", 1576, 4548),
+    ("easter11_queen_of_snow_hiding", 1761, 4578),
+];
+
+#[test]
+fn the_land_of_holly_is_populated() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (name, x, z) in SPAWNS {
+            let ty = engine.cache.npcs.get_by_debugname(name).expect("npc").id;
+            let there = engine.npc_list.npcs.iter().flatten().any(|n| {
+                n.npc.uid.id() == ty && n.npc.pathing.coord.x() == x && n.npc.pathing.coord.z() == z
+            });
+            assert!(there, "{name} is spawned at {x},{z}");
+        }
+    });
+}
+
+#[test]
+fn completing_holly_gives_the_crown_and_the_emote() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "easter11_queen_of_sunrise", 50);
+        let qp = varp(engine, &client, "qp");
+        client.client_cheat("~easter11_holly_complete");
+        cycles(engine, 6);
+        let packets = client.packets();
+        assert_eq!(stage(engine, &client), 60, "Holly complete");
+        assert_eq!(carried(engine, &client, "easter11_sunbeam_crown"), 1);
+        assert_eq!(varp(engine, &client, "qp"), qp, "no quest points");
+        assert_eq!(earned_crown(engine, &client), 1, "Invoke Spring unlocked");
+        let texts: Vec<String> = rs_test::server::settexts(&packets)
+            .into_iter()
+            .map(|(_, t)| t)
+            .collect();
+        for line in [
+            "You have completed Holly!",
+            "A Sunbeam crown.",
+            "The Invoke Spring emote.",
+        ] {
+            assert!(
+                texts.iter().any(|t| t.contains(line)),
+                "{line:?} on the scroll: {texts:?}"
+            );
+        }
+        assert!(
+            rs_test::server::messages(&packets)
+                .iter()
+                .any(|m| m.2 == "Congratulations! You have completed Holly."),
+            "completion message"
+        );
     });
 }
