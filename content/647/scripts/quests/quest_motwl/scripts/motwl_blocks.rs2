@@ -1,0 +1,86 @@
+// Myths of the White Lands' sixth room: the yeti's scream, the two snow blocks pushed into the
+// niches along the north wall, and the crevices over the ledge (map square 31_89).
+// 2011's: the RuneScape Wiki (revid 544800): going east out of the sixth room, the yeti inside
+// screams and the sound throws the player back to the room's start; the blocks cannot be moved
+// before the scream has loosened them; "Push Block <direction>" moves a block one tile; once both
+// are in their niches the ledge above can be reached by the crevice (north, west, north, east from
+// the fifth room), and the crevice on the ledge's east end leads to the seventh room.
+// No source found: the scream's message and sound, the prompt after the third try, whether the
+// player steps into the vacated tile (done here: the block is pushed from behind), a push at an
+// angle or into a wall (nothing happens), and the crevice at 48,30 on level 0.
+
+// The scream: the player is thrown back to the room's start.
+[proc,motwl_yeti_scream]
+if (%motwl_main = ^motwl_started) {
+    %motwl_main = ^motwl_loosened;
+}
+if (%motwl_main < ^motwl_blocks_placed & %motwl_hint < ^motwl_hint_tries) {
+    %motwl_hint = calc(%motwl_hint + 1);
+}
+~motwl_set_room(6);
+p_telejump(~motwl_room_start(6));
+~motwl_slide_arm;
+
+// Push: the block moves one tile away from the player, who follows into its tile.
+[opnpc1,motwl_stone]
+if (%motwl_main < ^motwl_loosened) {
+    return;
+}
+def_coord $stone = npc_coord;
+def_int $dx = calc(coordx($stone) - coordx(coord));
+def_int $dz = calc(coordz($stone) - coordz(coord));
+if (coordy($stone) ! coordy(coord)) {
+    return;
+}
+if (($dx = 0 & ($dz = 1 | $dz = -1)) = false & ($dz = 0 & ($dx = 1 | $dx = -1)) = false) {
+    return;
+}
+def_coord $to = movecoord($stone, $dx, 0, $dz);
+if (map_blocked($to) = true | lineofwalk($stone, $to) = false) {
+    return;
+}
+if (.npc_find($to, motwl_stone, 0, 0) = true) {
+    return;
+}
+%motwl_hint = 0;
+npc_tele($to);
+p_walk($stone);
+if ($to = ^motwl_niche1) {
+    npc_del;
+    %motwl_stone1 = 1;
+}
+if ($to = ^motwl_niche2) {
+    npc_del;
+    %motwl_stone2 = 1;
+}
+if (%motwl_stone1 = 1 & %motwl_stone2 = 1 & %motwl_main < ^motwl_blocks_placed) {
+    %motwl_main = ^motwl_blocks_placed;
+}
+
+// Crevices: fifth room's ledge to the sixth room's north ledge (open once the blocks are in place),
+// and the ledge's east end to the seventh room's.
+[oploc1,motwl_crevice_56]
+if (%motwl_main < ^motwl_blocks_placed) {
+    return;
+}
+~motwl_track_room(^motwl_ledge_west);
+p_telejump(^motwl_ledge_west);
+~motwl_slide_arm;
+
+[oploc1,motwl_crevice_56_2]
+~motwl_track_room(^motwl_room5_ledge);
+p_telejump(^motwl_room5_ledge);
+~motwl_slide_arm;
+
+[oploc1,motwl_crevice_67_2]
+~motwl_track_room(^motwl_room7_ledge);
+p_telejump(^motwl_room7_ledge);
+~motwl_slide_arm;
+
+[oploc1,motwl_crevice_67]
+if (coordx(loc_coord) % 64 ! 32) {
+    return;
+}
+~motwl_track_room(^motwl_ledge_east);
+p_telejump(^motwl_ledge_east);
+~motwl_slide_arm;

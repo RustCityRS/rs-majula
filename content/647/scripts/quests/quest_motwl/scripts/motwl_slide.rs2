@@ -43,6 +43,11 @@ while ($steps < ^motwl_slide_max) {
         $steps = calc($steps + 1);
     }
 }
+// The sixth room's east doorway: the yeti's scream throws the player back (until it has fainted).
+if (coordy($dest) = 0 & %motwl_room = 6 & %motwl_main >= ^motwl_started & %motwl_main < ^motwl_shouted & ($dest = ^motwl_yeti_gate | ~motwl_room_at($dest) = 7)) {
+    ~motwl_yeti_scream;
+    return;
+}
 ~motwl_track_room($dest);
 p_walk($dest);
 

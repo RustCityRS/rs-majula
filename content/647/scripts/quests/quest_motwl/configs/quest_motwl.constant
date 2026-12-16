@@ -40,3 +40,28 @@
 ^motwl_agility_xp = 100000
 ^motwl_crafting_level = 30
 ^motwl_agility_level = 55
+
+// No source found for these stage numbers (the cache gives only the megaphone's 0/10/20): 10 is the
+// stage after the yeti's scream has loosened the sixth room's blocks, 20 the stage once both are in
+// their niches, 40 the stage after the yeti has fainted (the pipe shouted into; its script is in
+// the Woodcutting wall's part).
+^motwl_loosened = 10
+^motwl_blocks_placed = 20
+^motwl_shouted = 40
+
+// 2011's: the RuneScape Wiki (revid 544800): from the third consecutive try at the seventh room the
+// player is prompted to push the blocks. motwl_hint (bits 3-4 of the temporary varp motwl_temp)
+// counts the tries, 0 to 3. No source found for the prompt's wording.
+^motwl_hint_tries = 3
+
+// The sixth room's niches (map square 31_89, level 0; the cubereplace locs' tiles), the tile the
+// yeti's scream is triggered from (the east doorway of the room, between the invisible walls at
+// 31,23 and 32,23) and the crevices' ledge: the tiles the squeezes land on (no source found: the
+// free tiles beside each crevice, on the far side of its partner).
+^motwl_niche1 = 0_31_89_21_30
+^motwl_niche2 = 0_31_89_24_30
+^motwl_yeti_gate = 0_31_89_31_23
+^motwl_ledge_west = 1_31_89_17_30
+^motwl_ledge_east = 1_31_89_30_30
+^motwl_room5_ledge = 0_31_89_14_30
+^motwl_room7_ledge = 0_31_89_33_30
