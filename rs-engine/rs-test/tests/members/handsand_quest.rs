@@ -905,3 +905,115 @@ fn betty_adds_sandys_sand_and_reissues_a_lost_serum() {
         says(&t, &["Hello deary! How did the serum work?", "Well.... bits might drop off."]);
     });
 }
+
+// Part 4: Sandy's distraction, the serum on his coffee, the orb's recording and his confession.
+
+/// `handsand_coffee_multiloc` (10806) at (2789, 3176, 0): maps/l43_49.jm2.
+const MUG: (i32, u16, u16) = (10806, 2789, 3176);
+
+/// The `handsand_transmit` varp's field `(varp >> shift) & mask`.
+fn transmit(engine: &Engine, client: &HarnessClient, shift: u32, mask: i32) -> i32 {
+    (varp(engine, client, "handsand_transmit") >> shift) & mask
+}
+
+/// Uses the backpack item in `slot` on the mug and returns the game messages.
+fn serum_on_mug(engine: &mut Engine, client: &mut HarnessClient, slot: u16, obj: &str) -> Vec<String> {
+    let (bx, bz) = beside(MUG.1, 0, MUG.2);
+    engine.harness_telejump(client.pid, bx, 0, bz);
+    settle(engine, client, 3);
+    let obj = id(engine, "obj", obj);
+    client.op_loc_t(MUG.1, MUG.2, TypeId::from_int(MUG.0), BACKPACK, slot, obj);
+    let mut out = Vec::new();
+    for _ in 0..12 {
+        engine.cycle();
+        out.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    let errors = engine.script_errors.take();
+    assert!(errors.is_empty(), "{errors:?}");
+    out
+}
+
+#[test]
+fn the_serum_the_orb_and_sandys_confession() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_confess", 60, SANDY);
+        set_bits(engine, &client, 13, 7, 3);
+        give(engine, &client, 0, "handsand_truthserum", 1);
+        give(engine, &client, 1, "handsand_orb_storage", 1);
+        // The orb does nothing before the serum is in the coffee.
+        let orb = id(engine, "obj", "handsand_orb_storage");
+        client.if_button(1, BACKPACK, 1, orb);
+        let mut said = Vec::new();
+        for _ in 0..4 {
+            engine.cycle();
+            said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+        }
+        assert!(said.iter().any(|l| l == "Nothing interesting happens!"), "{said:?}");
+        assert_eq!(held(engine, &client, "handsand_orb_storage"), 1);
+        // Sandy has not been distracted.
+        let m = serum_on_mug(engine, &mut client, 0, "handsand_truthserum");
+        assert!(m.iter().any(|l| l == "You'll need to distract Sandy before doing that."), "{m:?}");
+        assert_eq!(held(engine, &client, "handsand_truthserum"), 1);
+        // The distraction works one time in two: bounded retries.
+        let options = [
+            "There's a herd of huge mutant herring about to drop from the sky!",
+            "But the pygmy shrews have eaten all the sand!",
+            "A small parrot with a pink banana is sitting outside your window!",
+        ];
+        for try_ in 0..40 {
+            if transmit(engine, &client, 0, 3) == 1 {
+                break;
+            }
+            let t = talk(engine, &mut client, SANDY, &[options[try_ % 3]]);
+            says(&t, &["I don't have time to talk to you. Go away!"]);
+            assert!(t.said("Wow! I must see this!") || t.said("I'm not falling for that one!"), "{:?}", t.texts);
+        }
+        assert_eq!(transmit(engine, &client, 0, 3), 1, "Sandy never turned to the window");
+        // The serum goes in the mug.
+        let m = serum_on_mug(engine, &mut client, 0, "handsand_truthserum");
+        assert!(m.iter().any(|l| l == "You pour the serum in Sandy's coffee, the a little while later watch him drink it."), "{m:?}");
+        assert_eq!(held(engine, &client, "handsand_truthserum"), 0);
+        assert_eq!(stage(engine, &client), 70);
+        // Sandy wants the orb rubbed first.
+        let t = talk(engine, &mut client, SANDY, &[]);
+        says(&t, &["You need to activate the magical scrying orb, obtained from the wizard in Yanille, to capture the conversation with Sandy!"]);
+        // Zavistic asks after the serum.
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(&t, &["Have you made the serum and talked to Sandy yet?"]);
+        // The orb records.
+        client.if_button(1, BACKPACK, 1, orb);
+        converse(engine, &mut client, &[], 400);
+        assert_eq!(held(engine, &client, "handsand_orb_storage"), 0);
+        assert_eq!(held(engine, &client, "handsand_orb_recording"), 1);
+        assert_eq!(stage(engine, &client), 80);
+        // The confession: leaving early is refused, then all three questions.
+        let t = talk(
+            engine,
+            &mut client,
+            SANDY,
+            &[
+                "Ok, I'm done with you.",
+                "Why is Bert's rota different from the original?",
+                "Why doesn't Bert remember the change in his hours?",
+                "What happened to the wizard?",
+            ],
+        );
+        says(
+            &t,
+            &[
+                "Now, I'm going to ask you some questions and I want you to answer me truthfully...",
+                "You need to ask Sandy all the questions.",
+                "Because... I changed it.",
+                "So that I could make him work longer without paying him more!",
+                "I...I... I KILLED HIM! So I wouldn't have to pay him and no one would know. I put his body in the next load of sand.",
+                "I think I have enough evidence now, you can go for now, but I think you're up to your neck in it!",
+                "Sandy has told you all he knows. The magical orb is full and needs to be returned to the Wizard in Yanille.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 90);
+        assert_eq!(held(engine, &client, "handsand_orb_recording"), 1);
+        let t = talk(engine, &mut client, SANDY, &[]);
+        says(&t, &["I don't have time to talk to you. Go away!"]);
+    });
+}
