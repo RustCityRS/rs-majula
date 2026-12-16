@@ -451,11 +451,10 @@ fn the_yetis_scream_throws_the_player_back_and_the_third_try_sets_the_hint() {
         assert_eq!(coord_of(engine, &client), (1984 + 29, 0, 5696 + 23));
         assert_eq!(hint_tries(engine, &client), 0);
         for tries in 1..=3 {
+            // Each try starts at the doorway again (the throw leaves the walk's route behind).
+            engine.harness_telejump(client.pid, 1984 + 29, 0, 5696 + 23);
+            settle(engine, &mut client, 3);
             client.move_gameclick(1984 + 30, 5696 + 23);
-            for t in 0..8 {
-                settle(engine, &mut client, 1);
-                eprintln!("DBG tick {t} {:?} main {} room {}", coord_of(engine, &client), main_stage(engine, &client), room(engine, &client));
-            }
             settle(engine, &mut client, 25);
             // Back at room 6's start, the stones loosened, the tries counted.
             assert_eq!(coord_of(engine, &client), (1984 + 18, 0, 5696 + 23));
