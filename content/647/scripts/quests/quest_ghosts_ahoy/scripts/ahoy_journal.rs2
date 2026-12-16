@@ -11,8 +11,25 @@ if(%ahoy_questvar = ^ahoy_not_started) {
     $text = "@str@I have spoken to Velorina.|@str@Necrovarus will not let the ghosts pass on.||@dbl@I should tell @dre@Velorina@dbl@ what he said.";
 } else if(%ahoy_questvar = ^ahoy_crone_told) {
     $text = "@str@I have spoken to Velorina.|@str@Necrovarus will not let the ghosts pass on.||@dbl@Velorina spoke of a former disciple of Necrovarus, living in a small wooden shack on the coast of Morytania. I should find her and bring her a @dre@cup of milky nettle tea@dbl@ in her own @dre@porcelain cup@dbl@.";
+} else if(%ahoy_questvar < ^ahoy_amulet_ready) {
+    $text = "@str@I have spoken to Velorina.|@str@Necrovarus will not let the ghosts pass on.|@str@I found the old crone and gave her her milky nettle tea.||@dbl@The old crone can enchant a @dre@ghostspeak amulet@dbl@ to command Necrovarus, but she needs three things.";
+    if(%ahoy_given_robes = 1) {
+        $text = "<$text>||@str@I gave the old crone the Robes of Necrovarus.";
+    } else {
+        $text = "<$text>||@dbl@I need the @dre@Robes of Necrovarus@dbl@. Velorina thinks they are still worn by his mortal body, in a coffin inside the Temple.";
+    }
+    if(%ahoy_given_book = 1) {
+        $text = "<$text>||@str@I gave the old crone the Book of Haricanto.";
+    } else {
+        $text = "<$text>||@dbl@I need the @dre@Book of Haricanto@dbl@. Velorina says it was stolen by pirates many years ago and never seen since.";
+    }
+    if(%ahoy_given_manual = 1) {
+        $text = "<$text>||@str@I gave the old crone something to translate the book.";
+    } else {
+        $text = "<$text>||@dbl@I need something to @dre@translate the book@dbl@. Velorina says traders from the East might be able to help.";
+    }
 } else if(%ahoy_questvar < ^ahoy_complete) {
-    $text = "@str@I have spoken to Velorina.|@str@Necrovarus will not let the ghosts pass on.|@str@I found the old crone and gave her her milky nettle tea.||@dbl@The old crone can enchant a @dre@ghostspeak amulet@dbl@ to command Necrovarus, but she needs the @dre@Robes of Necrovarus@dbl@, the @dre@Book of Haricanto@dbl@ and something to @dre@translate the book@dbl@.";
+    $text = "@str@I have spoken to Velorina.|@str@Necrovarus will not let the ghosts pass on.|@str@I found the old crone and gave her her milky nettle tea.|@str@I gave the old crone the Robes of Necrovarus, the Book of Haricanto and something to translate it.||@dbl@The old crone has @dre@enchanted@dbl@ my ghostspeak amulet. I should use it to @dre@command Necrovarus@dbl@ to let the ghosts pass on.";
 } else {
     $text = "@str@I helped Velorina and the ghosts of Port Phasmatys pass on.||@red@QUEST COMPLETE!";
 }

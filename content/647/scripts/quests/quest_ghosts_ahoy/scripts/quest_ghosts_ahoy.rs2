@@ -1,5 +1,5 @@
 // Ghosts Ahoy, part 1: the start, Necrovarus, the Old crone and the nettle tea, the Energy Barrier.
-// Every line is the wiki's step list (2011); stages 2-4 and the items' silent steps are our own,
+// Every line is the wiki's step list (2011); stages 2-5 and the items' silent steps are our own,
 // with no source (quest_ghosts_ahoy.constant).
 
 // ---- Velorina ----
@@ -42,7 +42,7 @@ switch_int (~p_choice2("Yes, I do. It is a very sad story.", 1, "No - could you 
         ~chatplayer("<p,neutral>A ghost is a soul left in limbo, unable to pass over to the next world; they might have something left to do in this world that torments them, or they might just have died in a state of confusion.");
         ~chatnpc("<p,neutral>Yes, that is normally the case. But here in Port Phasmatys, we of this town once chose freely to become ghosts!");
         ~chatplayer("<p,shock>Why on earth would you do such a thing?");
-        ~chatnpc("<p,neutral>It is a long story. Many years ago, this was a thriving port, a trading centre to the eastern lands. We became rich on the profits made from the traders that came across the eastern seas.");
+        ~chatnpc("<p,neutral>It is a long story. Many years ago, this was a thriving port, a trading centre to the eastern lands of RuneScape. We became rich on the profits made from the traders that came across the eastern seas.");
         ~chatnpc("<p,happy>We were very happy...|until Lord Drakan noticed us.");
         ~chatnpc("<p,sad>He sent unholy creatures to demand that a blood-tithe be paid to the Lord Vampyre, as is required from all in the domain of Morytania. We had no choice but to agree to his demands.");
         ~chatnpc("<p,sad>As the years went by, our numbers dwindled and many spoke of abandoning the town for safer lands. Then, Necrovarus came to us.");
@@ -131,7 +131,7 @@ if (%ahoy_questvar = ^ahoy_started) {
     ~chatplayer("<p,sad>Please, listen to me-");
     ~chatnpc("<p,angry>No - listen to me. Go from this place and do not return, or I will remove your head.");
 } else if (%ahoy_questvar >= ^ahoy_crone_remembers & %ahoy_questvar < ^ahoy_complete) {
-    ~chatplayer("<p,neutral>Wheels have been set in motion, Necrovarus; wheels that will set the citizens of Port Phasmatys free.");
+    ~chatplayer("<p,neutral>Wheels have been set in motion, Necrovarus, wheels that will set the citizens of Port Phasmatys free.");
     ~chatnpc("<p,neutral>Oh goody goody. I just can't wait.");
 }
 
@@ -217,7 +217,7 @@ if (inv_total(worn, amulet_of_ghostspeak) > 0) {
 
 [label,ahoy_crone_robe]
 ~chatnpc("<p,neutral>Necrovarus had a magical robe for which he must have no more use. Only these robes hold the power needed to perform the enchantment.");
-~chatnpc("<p,neutral>All his rituals came from a book written by an ancient sorcerer from the East called Haricanto. Bring me this strange book.");
+~chatnpc("<p,neutral>All his rituals come from a book written by an ancient sorcerer from the East called Haricanto. Bring me this strange book.");
 ~chatnpc("<p,sad>I cannot read the strange letters of the eastern lands. I will need something to help me translate the book.");
 @ahoy_crone_menu;
 

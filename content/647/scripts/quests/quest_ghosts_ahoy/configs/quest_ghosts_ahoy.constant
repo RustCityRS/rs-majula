@@ -1,5 +1,5 @@
 // Ghosts Ahoy: ahoy_questvar (varpbit 217, bits 28-31 of ahoy_varbits_1, counting to 8: ql4_getprogress case 53).
-// 0, 1 and 8 are the quest's own not started, started and complete. Stages 2-7 are our own, with
+// 0, 1 and 8 are the quest's own not started, started and complete. Stages 2-5 are our own, with
 // no source: the wiki step list (2011) has no stage numbers.
 ^ahoy_not_started = 0
 ^ahoy_started = 1
@@ -9,6 +9,8 @@
 ^ahoy_crone_told = 3
 // The old crone remembers (our own, no source): she has had her milky nettle tea.
 ^ahoy_crone_remembers = 4
+// The three items are with the old crone and she has enchanted the amulet (our own, no source).
+^ahoy_amulet_ready = 5
 
 // Priest in Peril and The Restless Ghost complete, Agility 25 and Cooking 20: struct_564 param_859 (11),
 // param_860 (84), and its two skill rows.
