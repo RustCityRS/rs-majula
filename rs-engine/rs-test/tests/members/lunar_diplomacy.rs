@@ -426,7 +426,12 @@ fn visit(engine: &mut Engine, who: &str, name: &str, sx: u16, sz: u16, stage: i3
 }
 
 fn go_to(engine: &mut Engine, pid: u16, x: u16, level: u8, z: u16) {
-    let (bx, bz) = beside(x, level, z);
+    // The nearest free tile within three: a furnace or an anvil may sit in a corner `beside` cannot step out of.
+    let (bx, bz) = (0..=3i16)
+        .flat_map(|r| (-r..=r).flat_map(move |dx| (-r..=r).map(move |dz| (dx, dz))))
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(tx, tz)| (tx, tz) != (x, z) && !rsmod::is_flagged(tx, tz, level, 0x100 | 0x200000 | 0x20000))
+        .expect("a free tile near it");
     engine.harness_telejump(pid, bx, level, bz);
     for _ in 0..3 {
         engine.cycle();
