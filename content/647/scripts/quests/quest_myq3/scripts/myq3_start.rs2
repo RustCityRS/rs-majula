@@ -79,7 +79,7 @@ settimer(myq3_vyrewatch, 5);
 // Requirements: the 2011-06-04 quest page (skills 5 Construction, 20 Mining, 22 Thieving, 26 Agility,
 // 32 Crafting, 33 Magic, 40 Strength; In Aid of the Myreque is the gate in myreque2_veliaf.rs2, which
 // only reaches this script once it is complete). UNSOURCED: the refusal wording (the transcript has none).
-[proc,myq3_requirements_met]
+[proc,myq3_requirements_met]()(boolean)
 if (stat_base(construction) < 5) {
     ~mesbox("You need at least 5 Construction to take on this quest.");
     return(false);
