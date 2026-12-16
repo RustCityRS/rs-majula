@@ -1,0 +1,174 @@
+// The Eyes of Glouphrie (no 289 version). Dialogue: Transcript:The Eyes of Glouphrie, oldid 6687909
+// (runescape.wiki, 2012-11-25, the earliest revision). Brimstail's and Hazelmere's own scripts call
+// into here from beside their lines (areas/area_gnome/scripts).
+
+[label,eyeglo_brimstail_start]
+def_int $option = ~p_choice2("What's that cute creature wandering around?", 1, "I need to mine some rune essence.", 2);
+if ($option = 1) {
+    @eyeglo_brimstail_history;
+}
+~chatplayer("<p,neutral>I need to mine some rune essence.");
+if(%runemysteries = ^runemysteries_complete) {
+    ~chatnpc("<p,neutral>Okay. Hold onto your hat!");
+    @teleport_to_essence_mine(^essence_mine_to_brimstail);
+}
+~chatnpc("<p,neutral>Ok. Just remember that a friend of a wizard is a friend of mine!");
+
+[label,eyeglo_brimstail_stage]
+switch_int (%eyeglo_quest) {
+    case ^eyeglo_started :
+        if (%eyeglo_bowl_seen = 0) {
+            ~chatnpc("<p,neutral>Well, have a careful look around at everything in the next cave and come back and tell me what you find.");
+            return;
+        }
+        @eyeglo_brimstail_other_room;
+    case ^eyeglo_looked_around :
+        ~chatnpc("<p,neutral>Please visit Hazelmere for me, and ask him if he knows anything about Oaknock's machine.");
+    case ^eyeglo_spoke_hazelmere :
+        @eyeglo_brimstail_sabotage;
+    case ^eyeglo_sabotaged :
+        ~chatnpc("<p,sad>The machine is broken! Something has damaged it.");
+}
+
+[label,eyeglo_brimstail_history]
+~chatplayer("<p,quiz>What's that cute creature wandering around?");
+~chatnpc("<p,happy>Oh Izzie? He's my pet.");
+~chatplayer("<p,quiz>What kind of creature is Izzie?");
+~chatnpc("<p,neutral>I'm not sure. He's very cute though don't you think? It's very restful having a pet, especially when you are stuck in a cave for as long as I am!");
+~chatplayer("<p,quiz>So, what do you do down here anyway?");
+~chatnpc("<p,neutral>Isn't that obvious? I investigate Thaumaturgy, I research the Arcane, I attempt to explain the inexplicable.");
+~chatplayer("<p,neutral>You study magic then, what kind of magic? I do a bit of magic myself you know.");
+~chatnpc("<p,quiz>Are you a budding mage? I can tell you more about my research if you'd like.");
+def_int $more = ~p_choice2("Yes, that sounds fascinating...", 1, "Err, maybe some other time.", 2);
+if ($more = 2) {
+    ~chatplayer("<p,neutral>Err, maybe some other time.");
+    return;
+}
+~chatplayer("<p,happy>Yes, that sounds fascinating...");
+~chatnpc("<p,happy>Excellent, it's so rare I can find someone to discuss my researches, most gnomes seem to find it all very tedious.");
+~chatplayer("<p,happy>Never. How could they think that? Though, I suppose gnomes aren't known for their magic.");
+~chatnpc("<p,neutral>Well that's true. These days, apart from a few combat spells most gnomes seem to be a bit suspicious of mages.");
+~chatplayer("<p,quiz>Really? Why is that?");
+~chatnpc("<p,quiz>Well there is a bit of history there, do you want me to tell you about it?");
+def_int $history = ~p_choice2("Oh, yes I love a bit of History.", 1, "Actually I'd better get going...", 2);
+if ($history = 2) {
+    ~chatplayer("<p,neutral>Actually I'd better get going...");
+    return;
+}
+~chatplayer("<p,happy>Oh, yes I love a bit of History.");
+~chatnpc("<p,happy>Very wise, a good knowledge of the History of Magic is crucial to understanding the Arcane. Well, the most famous Gnomish Mage of all got into a bit of... trouble. Most gnomes don't really talk about him.");
+~chatplayer("<p,quiz>Why was that?");
+~chatnpc("<p,neutral>Well, I'm not really sure. This was all before I was born - and no-one talks about what happened to Glouphrie these days.");
+~chatplayer("<p,neutral>He must have done something very bad then.");
+~chatnpc("<p,neutral>Well, maybe? I'm not so sure. As it happens I've been looking into that part of our History. All I've managed to establish was that he was particularly interested in optics and light magic.");
+~chatplayer("<p,neutral>It's hard to see what he could misuse light in a way that would get him exiled.");
+~chatnpc("<p,neutral>Well, indeed. I have also found out though he was generally disliked by other gnomes - his moniker was 'Glouphrie the Untrusted'. Oaknock the Engineer and Glouphrie didn't like each other either...");
+~chatplayer("<p,quiz>Oaknock? I haven't heard of him before.");
+~chatnpc("<p,happy>Ah, Oaknock was an engineer and architect. Very famous. There are statues to him around the place - his reputation amongst gnomes is second only to King Healthorg himself. He built most of the Stronghold you know. Are you really interested in all of this? Do you want to see something interesting?");
+def_int $see = ~p_choice2("Of course!", 1, "Errm, not right now. I'd better go.", 2);
+if ($see = 2) {
+    ~chatplayer("<p,neutral>Errm, not right now. I'd better go.");
+    return;
+}
+~chatplayer("<p,happy>Of course!");
+~chatnpc("<p,happy>Well, have a careful look around at everything in the next cave and come back and tell me what you find.");
+%eyeglo_quest = ^eyeglo_started;
+return;
+
+[label,eyeglo_brimstail_other_room]
+~chatplayer("<p,neutral>I've had a look in the other room now.");
+~chatnpc("<p,quiz>So? What did you find?");
+~chatplayer("<p,neutral>There was a pit with a crystalline looking bowl in the centre.");
+~chatnpc("<p,neutral>Indeed, sadly I know very little about that, it looks elven to me though...");
+~chatplayer("<p,neutral>There is also a large strange looking machine...");
+~chatnpc("<p,neutral>That's right. It was built by Oaknock.");
+~chatplayer("<p,quiz>How do you know that?");
+~chatnpc("<p,neutral>That room used to be Oaknock's workshop. I'd also recognise his style anywhere.");
+~chatplayer("<p,quiz>What does it do?");
+~chatnpc("<p,neutral>I have no idea. But I do know someone who might. There is one gnome left alive who knew Oaknock, and King Healthorg and Glouphrie for that matter...");
+~chatplayer("<p,quiz>Who is that?");
+~chatnpc("<p,happy>Have a guess.");
+~chatplayer("<p,quiz>Errm...");
+~chatnpc("<p,neutral>Well, King Narnode tells me you've already visited him...");
+~chatplayer("<p,quiz>Err... Oh I know, you're talking about Hazelmere aren't you?");
+~chatnpc("<p,happy>Very good, young apprentice.");
+~chatplayer("<p,quiz>Didn't he help create the Grand Tree?");
+~chatnpc("<p,neutral>That's right. He was the third advisor to King Healthorg, he found and tended to the Grand Tree. If you are really interested in all of this, then could you do me a favour and visit Hazelmere for me? I've been meaning to go for a while, but I have responsibilities here - there's always someone who wants to use the rune essence mine.");
+def_int $favour = ~p_choice2("Of course, I'd love to!", 1, "Actually, I'm a bit busy right now.", 2);
+if ($favour = 2) {
+    ~chatplayer("<p,neutral>Actually, I'm a bit busy right now.");
+    return;
+}
+~chatplayer("<p,happy>Of course, I'd love to!");
+~chatnpc("<p,happy>Good! Good!");
+~chatplayer("<p,quiz>Wait a minute - am I going to have to translate everything he says using that dictionary again?");
+~chatnpc("<p,laugh>Ha! He's an old fashioned kind of gnome and doesn't like visitors much. But I'm sure he'll want to talk about the Old Days.");
+~chatplayer("<p,neutral>But he only speaks Ancient Gnomish!");
+~chatnpc("<p,neutral>That may be true, though he may just be faking it to deter visitors. Either way - he is a wise old gnome. If he really wants to talk to you I'm sure he'll find a way.");
+~chatplayer("<p,neutral>Well alright, if you say so. What do you want me to ask him?");
+~chatnpc("<p,neutral>Well ask him if he knows anything about Oaknock's machine. And anything you can find about Glouphrie would be very interesting, wouldn't you agree?");
+~chatplayer("<p,neutral>Right then. I'd better be on my way. I'll be back soon.");
+%eyeglo_quest = ^eyeglo_looked_around;
+return;
+
+[label,eyeglo_brimstail_sabotage]
+if (inv_total(inv, eyeglo_violet_pentagon) = 0) {
+    ~chatnpc("<p,neutral>Did Hazelmere tell you anything? Bring me the disc he gave you, too.");
+    return;
+}
+~chatplayer("<p,happy>I've visited Hazelmere, he told me all sorts of interesting things.");
+~chatnpc("<p,happy>Ah, thank you my young apprentice. What did he tell you?");
+~chatplayer("<p,neutral>He told me quite a story. You may want to take notes...");
+~chatnpc("<p,happy>Excellent! I like a good story.");
+~chatplayer("<p,neutral>Right. Well it starts during the Great Migration...");
+~mesbox("You tell Brimstail everything Hazelmere told you - Brimstail takes lots of notes.");
+~chatnpc("<p,quiz>So the machine emits an anti-illusion glamour?");
+~chatplayer("<p,quiz>Glamour? What's that?");
+~chatnpc("<p,angry>Don't you know anything? *sigh* A glamour is a type of enchantment or magical effect.");
+~chatplayer("<p,neutral>Oh yes it does have such a glamour. It seems to use crystal discs to work in some way.");
+~mesbox("You show Brimstail the disc Hazelmere gave you.");
+~chatnpc("<p,quiz>Oh, crystal discs? I may have a few of those in a drawer somewhere.");
+~chatplayer("<p,quiz>What's that? Something just moved behind you...");
+~chatnpc("<p,shock>Really? Wait - what's that banging noise? What's happened to the machine? It's broken!");
+~chatplayer("<p,neutral>Hmm, something is afoot. I sense sabotage...");
+%eyeglo_machine_broken = 1;
+%eyeglo_quest = ^eyeglo_sabotaged;
+return;
+
+[label,eyeglo_hazelmere]
+~mesbox("The mage starts to speak but all you hear is:");
+~hazelmere_chatnpc("<p,happy>Blah. Blah, blah, blah, blah...blah!");
+~chatplayer("<p,neutral>Err, hello Hazelmere.");
+~hazelmere_chatnpc("<p,angry>Blah, blah, blah human. Sarko!");
+~chatplayer("<p,neutral>Brimstail has sent me to ask you some questions.");
+~hazelmere_chatnpc("<p,laugh>Ha! Atarischeray! Blah blah mesi blah blah.");
+~chatplayer("<p,neutral>I have some questions about the old days. Brimstail has been filling me in about Gnomish History.");
+~hazelmere_chatnpc("<p,angry>Blah Brimstail blah blah human blan minahar!");
+~chatplayer("<p,neutral>It sounds like a fascinating time. It also sounds like some important things happened then. Events that we shouldn't forget.");
+~hazelmere_chatnpc("<p,angry>Hmmph. Laquinay blah human. Blah blah blah.");
+~chatplayer("<p,neutral>He has also found a machine - he says it was built by Oaknock...");
+~hazelmere_chatnpc("<p,angry>Oaknock! Ha blah blah mitapor blah blah blah. Blah blah blah Oaknock blah blah blah. Blah blah blah blah. Blah blah blah blah Healthorg cinqo blah blah blah.");
+~chatplayer("<p,neutral>Erm, I'm sorry I don't understand a word you're saying.");
+~hazelmere_chatnpc("<p,angry>*SIGH* Ipmesi human.");
+~mesbox("You feel very strange - as if Hazelmere has started poking around in your head. And yet everything seems a lot clearer.");
+~hazelmere_chatnpc("<p,neutral>Hmph. Not bad for a human.");
+~mesbox("You can hear Hazelmere's voice in your head but he's not moving his lips. Very strange. You understand what he's saying though, which is a bonus.");
+~chatplayer("<p,shock>Weird! How are you doing this Hazelmere?");
+~hazelmere_chatnpc("<p,angry>Old magicks beyond your skill human. You can stop flapping your big human lips as well. Just think.");
+~chatplayer("<p,quiz>So that machine Brimstail has found is the one Oaknock built to stop Glouphrie's illusions. Do you know how it worked?");
+~hazelmere_chatnpc("<p,neutral>I never studied it but I believe it used elven magic - So it must have used crystals of some sort. Crystal discs, yes that sounds familiar. Actually come to think of it I think I may have one lying around. Here, take this. Maybe it will help you.");
+if (inv_total(inv, eyeglo_violet_pentagon) = 0) {
+    if (inv_freespace(inv) = 0) {
+        ~mesbox("You don't have enough room to take the disc.");
+        return;
+    }
+    inv_add(inv, eyeglo_violet_pentagon, 1);
+}
+~chatplayer("<p,happy>Well, thank you, Hazelmere. You've told me a lot of things I need to ponder for a while.");
+~hazelmere_chatnpc("<p,neutral>Very well. Oh and when you see that lazy toad Brimstail, tell him next time he needs information to come himself.");
+~chatplayer("<p,happy>I'll do that. Farewell.");
+%eyeglo_quest = ^eyeglo_spoke_hazelmere;
+
+[oploc1,eyeglo_singing_bowl]
+~mesbox("This is a beautiful and elegant-looking crystal bowl. It is clearly of elvish origin, and reminds you of a large crystal drinking glass. Every now and then you're sure you can hear the bowl resonate with sounds echoing around the cave, giving off a keening noise that makes you think for a moment that it's calling home.");
+%eyeglo_bowl_seen = 1;
