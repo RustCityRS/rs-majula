@@ -838,7 +838,7 @@ fn tax_round_collects_and_returns() {
         assert!(!t.messages.iter().any(|m| m.contains("puts")), "{:?}", t.messages);
 
         // Vanligga: the player pays her tax.
-        give_n(engine, &client, 0, "coins", 5000);
+        give_n(engine, &client, 20, "coins", 5000);
         let t = window_tax(engine, &mut client, "vanligga_gastfrihet", 5000, "This tax does seem");
         says(&t, &["I suppose I could pay the tax for you.", "I owe you one."]);
         tells(&t, "You put 5000gp into the tax bag.");
