@@ -225,6 +225,37 @@ fn maisa_quiz_passes_on_the_right_answers() {
 }
 
 #[test]
+fn a_wrong_quiz_answer_keeps_stage_30() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_w", 30);
+        let t = talk(engine, &mut client, "contact_maisa_multi", &["Pollnivneach."]);
+        assert!(t.said("tell me where it was you first ran into"), "{:?}", t.texts);
+        assert!(!t.said("Bring Osman here"), "{:?}", t.texts);
+        assert_eq!(get(engine, &client, "contact"), 30);
+        no_errors(errs);
+    });
+}
+
+#[test]
+fn the_sophanem_bankers_and_people_appear_when_the_quest_is_done() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_v", 90);
+        assert_eq!(get(engine, &client, "contact_master") & 0x300, 0);
+        talk(engine, &mut client, "ics_little_hipriest_town", &[]);
+        for _ in 0..10 {
+            engine.cycle();
+        }
+        let master = get(engine, &client, "contact_master");
+        assert_eq!(master & 0xFF, 130);
+        assert_ne!(master & 0x100, 0, "contact_people_vis");
+        assert_ne!(master & 0x200, 0, "contact_bankers_vis");
+        no_errors(errs);
+    });
+}
+
+#[test]
 fn osman_agrees_to_the_wedge() {
     runner::on_loaded_engine(|engine| {
         let errs = counters::get(&COUNTERS.script_errors);
