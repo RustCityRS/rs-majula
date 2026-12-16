@@ -594,9 +594,9 @@ fn the_player_path_reaches_the_disguise() {
         }
         assert_eq!(held(engine, &client, "hunting_eagle_feather"), 10);
 
-        give(engine, &client, 1, "swamp_tar", 1);
-        give(engine, &client, 2, "yellowdye", 1);
-        give(engine, &client, 3, "coins", 50);
+        give(engine, &client, 20, "swamp_tar", 1);
+        give(engine, &client, 21, "yellowdye", 1);
+        give(engine, &client, 22, "coins", 50);
         talk_fancy(engine, &mut client, &[BIRD_COSTUMES, "A giant eagle."]);
         assert_eq!(held(engine, &client, "hunting_eagle_cape"), 2);
         assert_eq!(held(engine, &client, "hunting_fake_beak"), 2);
