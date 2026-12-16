@@ -9,7 +9,8 @@ use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
-use rs_test::talk::{converse, talk_to};
+use rs_test::names::com;
+use rs_test::talk::{converse, settexts, talk_to};
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -415,6 +416,45 @@ fn the_quest_chain_reaches_the_crone_remembering() {
         assert!(talk.said("Ah, that's better. Now, let me see... Yes, I was once a disciple of Necrovarus."), "{:?}", talk.texts);
         assert_eq!(questvar(engine, &client), CRONE_REMEMBERS);
         assert_eq!(held(engine, &client, "chinacup_of_nettletea_milky"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+const AHOY_ROW: u16 = 53;
+
+/// The journal the quest list opens for the given stage and given_* flag bits (7 manual, 8 robes,
+/// 9 book of ahoy_varbits_1), as one string.
+fn journal(engine: &mut Engine, quest: i32, flags: i32) -> String {
+    let (mut client, _) = player(engine, "old_crone", true, quest, &[]);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(AHOY_VARBITS_1, VarValue::Int((quest << 28) | flags));
+    client.if_button(1, com("questlist_v4:quests"), AHOY_ROW, TypeId::NULL);
+    let mut texts = Vec::new();
+    for _ in 0..3 {
+        engine.cycle();
+        texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    texts.join(" ")
+}
+
+#[test]
+fn the_journal_lists_the_three_items_then_the_enchanted_amulet() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let all = journal(engine, 4, 0);
+        for item in ["Robes of Necrovarus", "Book of Haricanto", "translation manual"] {
+            assert!(all.contains(item), "stage 4 lists {item}: {all}");
+        }
+        // The robes handed in are struck off, the other two stay to find.
+        let all = journal(engine, 4, 1 << 8);
+        assert!(all.contains("gave the old crone the Robes of Necrovarus"), "{all}");
+        assert!(all.contains("Book of Haricanto"), "{all}");
+        let all = journal(engine, 5, (1 << 7) | (1 << 8) | (1 << 9));
+        assert!(all.contains("enchanted"), "stage 5: {all}");
+        assert!(all.contains("command Necrovarus"), "stage 5: {all}");
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
 }
