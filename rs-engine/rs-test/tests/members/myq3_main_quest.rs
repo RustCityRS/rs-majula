@@ -499,17 +499,13 @@ fn the_crates_give_papyrus_until_five_are_held() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "myq3_helper", 30);
-        engine.harness_telejump(client.pid, 3634, 0, 9646);
-        settle(engine, &mut client, 3);
-        let l = loc_id(engine, "myq3_hideout_papyrus_crates");
         for _ in 0..5 {
-            client.op_loc(1, 3634, 9644, l);
-            settle(engine, &mut client, 4);
+            let lines = at_loc(engine, &mut client, (3634, 9644), "myq3_hideout_papyrus_crates", 1, None);
+            said(&lines, "You find some papyrus.");
         }
         assert_eq!(held(engine, &client, "papyrus"), 5);
-        client.op_loc(1, 3634, 9644, l);
-        settle(engine, &mut client, 4);
-        assert_eq!(held(engine, &client, "papyrus"), 5);
+        let lines = at_loc(engine, &mut client, (3634, 9644), "myq3_hideout_papyrus_crates", 1, None);
+        said(&lines, "I think I have enough papyrus on me now.");
     });
 }
 
@@ -535,12 +531,44 @@ fn vertida_gives_a_message_and_the_hideout_is_found() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "myq3_helper", 20);
-        let t = talk(
-            engine,
-            &mut client,
-            "vertida_sefalatis",
-            &["I was asked to make contact with the Myreque.", "Okay, thanks."],
-        );
+        let want = id(engine, "npc", "vertida_sefalatis");
+        let (nid, level, x, z) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| {
+                (n.npc.uid.nid(), n.npc.pathing.coord.y(), n.npc.pathing.coord.x(), n.npc.pathing.coord.z())
+            })
+            .expect("vertida is spawned");
+        let mut stands = Vec::new();
+        for dz in -2i16..=2 {
+            for dx in -2i16..=2 {
+                let (sx, sz) = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+                if (dx, dz) != (0, 0) && !rsmod::is_flagged(sx, sz, level, 0x100 | 0x200000) {
+                    stands.push((sx, sz));
+                }
+            }
+        }
+        stands.sort_by_key(|&(sx, sz)| sx.abs_diff(x) + sz.abs_diff(z));
+        let mut found = None;
+        for (sx, sz) in stands {
+            engine.harness_telejump(client.pid, sx, level, sz);
+            settle(engine, &mut client, 3);
+            talk_to(&mut client, nid);
+            let t = converse(
+                engine,
+                &mut client,
+                &["I was asked to make contact with the Myreque.", "Okay, thanks."],
+                300,
+            );
+            if !t.texts.is_empty() {
+                found = Some(t);
+                break;
+            }
+        }
+        let t = found.expect("some tile beside Vertida can reach her");
         says(
             &t,
             &[
