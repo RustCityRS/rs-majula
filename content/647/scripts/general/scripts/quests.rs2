@@ -373,6 +373,12 @@ if (%roots_quest = ^roots_complete) {
 if (%hundred_main_quest_var >= ^rfd_sub0_complete) {
     $questpoints = add($questpoints, ^rfd_sub0_questpoints);
 }
+if (%roots_quest = ^roots_complete) {
+    $questpoints = add($questpoints, ^roots_questpoints);
+}
+if (%fairy_farmers_quest = ^fairytale1_complete) {
+    $questpoints = add($questpoints, ^fairytale1_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

@@ -282,7 +282,8 @@ if (%roots_quest = ^roots_rpdt_visited) {
 ~objbox(handsand2_hand, "You find a hand with a scrap of a wizard's robe attached.", 250, 0, 0);
 
 // Garth (T "Talking to Garth").
-[opnpc1,garth]
+// Reached from [opnpc1,garth] (quest_fairytale1/scripts/fairytale1_gardeners.rs2) after Fairy Tale I's gardener check.
+[label,roots_garth_talk]
 if (%roots_quest < ^roots_lid_made | %roots_quest > ^roots_sealed_pot_made) {
     ~chatnpc("<p,neutral>Oo, oi.");
     return;
