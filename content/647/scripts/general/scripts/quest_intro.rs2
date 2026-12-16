@@ -43,6 +43,7 @@ if_settext(quest_intro:combat_field, struct_param($quest, param_950));
 // A quest whose cache struct has no picture (Lost Tribe's struct_580) leaves the picture empty.
 // A quest whose cache struct gives no picture (param_952 null, e.g. Back to my Roots' struct_639)
 // keeps the window's own.
+// A struct without an icon (RfD's struct_598 has no window text in the cache) leaves it empty.
 if (struct_param($quest, param_952) ! null) {
     if_setgraphic(quest_intro:quest_icon, struct_param($quest, param_952));
 }
