@@ -1,0 +1,8 @@
+// Holly's completion without the cutscene: `::~easter11_holly_complete`.
+[debugproc,easter11_holly_complete]
+if_close;
+if (p_finduid(uid) = true) {
+    queue(easter11_holly_complete, 0, 0);
+} else {
+    @please_finish;
+}

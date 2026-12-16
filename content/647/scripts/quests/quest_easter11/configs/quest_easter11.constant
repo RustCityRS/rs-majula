@@ -14,3 +14,9 @@
 ^easter11_tree_fall_ticks = 700
 // No source found: how long the fallen tree stays before a seedling grows beside it again.
 ^easter11_tree_fallen_ticks = 100
+// Holly is quest 189 (quest.pack), not a row of the quest list: cache 786's quest list enum
+// (enum_2252) has no Holly row (the structs hold none), so the list shows it from its own var.
+// Only the scroll and the colouring proc take this number.
+^easter11_holly_quest = 189
+// How big the sunbeam crown is on the scroll. No source found: our scale (Wolf Whistle's pouch).
+^easter11_scroll_scale = 250

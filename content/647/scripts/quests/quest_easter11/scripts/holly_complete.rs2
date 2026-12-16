@@ -1,0 +1,16 @@
+// Holly's completion: the Queen of Sunrise's last cutscene (a later part) queues this.
+// Sources: wiki 2011 Easter event (revid 516725, 2011-05-12), Reward: "A Sunbeam crown ... The
+// Invoke Spring emote"; Transcript:2011 Easter event (oldid 35339096) line 789: "Congratulations!
+// You have completed Holly." 0 quest points (cache 786 quest 189, questpoints=0).
+// The Invoke Spring emote is unlocked by the cache's own var: emote_unlock.cs2 reads
+// easter11_miniquest = 60 and easter11_earned_sunbeam_crown (varpbit 9194), both set here.
+// No source found: the scroll's title and its reward lines (our wording from the wiki's reward
+// list), the crown's scale on it, and the crown's starting charges (none given).
+[queue,easter11_holly_complete]
+inv_add(inv, easter11_sunbeam_crown, 1);
+%easter11_earned_sunbeam_crown = 1;
+%easter11_miniquest = ^easter11_complete;
+session_log(^log_adventure, "Quest complete: Holly");
+~send_quest_complete2(^easter11_holly_quest, easter11_sunbeam_crown, ^easter11_scroll_scale, ^easter11_questpoints, "You have completed Holly!", "A Sunbeam crown.|The Invoke Spring emote.");
+mes("Congratulations! You have completed Holly.");
+~update_questpoints;
