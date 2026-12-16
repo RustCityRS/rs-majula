@@ -11,6 +11,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_engine::counters::{self, COUNTERS};
 use rs_test::life;
+use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_ver::TypeId;
@@ -839,7 +840,7 @@ fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, coun
         .invs
         .get_mut(&inv)
         .unwrap()
-        .set(slot as usize, o, count as u32);
+        .set(slot, o, count as u32);
 }
 
 /// The basement's music stand, the piano, and the witch's mouse hole on the ground floor
@@ -939,7 +940,7 @@ fn the_shrinking_potion_is_made_and_drunk_at_the_mouse_hole() {
         let potion = grim_obj(engine, "grim_shrinking_potion");
         let slot = (0..28u16).find(|s| {
             let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-            engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap().has_at(*s as usize, potion)
+            engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap().has_at(*s, potion)
         });
         let slot = slot.expect("the potion's slot");
         client.if_button(1, BACKPACK, slot, potion);
