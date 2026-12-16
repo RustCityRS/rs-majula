@@ -465,10 +465,9 @@ fn fear_five_kills_opens_exit() {
             set_bits(engine, &client, "soulbane_unprotected", 0, 1, 0);
             life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
             let (hx, hz) = beside(FEAR_BASE.0 + 38, FEAR_BASE.1 + 45);
-            engine.harness_telejump(client.pid, hx, 0, hz);
-            settle(engine, &mut client, 2);
             for _ in 0..10 {
-                settle(engine, &mut client, 4);
+                engine.harness_telejump(client.pid, hx, 0, hz);
+                settle(engine, &mut client, 6);
                 client.op_loc(1, FEAR_BASE.0 + 38, FEAR_BASE.1 + 45, hole);
                 settle(engine, &mut client, 8);
                 if !npcs(engine, "soulbane_fear_reaper").is_empty() {
