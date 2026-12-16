@@ -14,7 +14,8 @@ use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::runner;
-use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::names::com;
+use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
 
 const THIEVING: usize = 17;
@@ -478,6 +479,41 @@ fn osman_sells_the_lost_keris_back() {
         assert!(t.said("it will cost you 20,000 coins"), "{:?}", t.texts);
         assert_eq!(total(engine, &client, "contact_keris"), 1);
         assert_eq!(total(engine, &client, "coins"), 0);
+        no_errors(errs);
+    });
+}
+
+/// Clicks View on Contact!'s row of the quest list (^questlist_contact = 24) and returns the journal text.
+fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
+    client.if_button(1, com("questlist_v4:quests"), 24, TypeId::NULL);
+    let mut texts = Vec::new();
+    for _ in 0..3 {
+        engine.cycle();
+        texts.extend(settexts(&client.packets()));
+    }
+    engine.harness_close_modal(client.pid);
+    let first = com("questjournal_scroll:qj1") as u32;
+    let mut all = String::new();
+    for (c, t) in &texts {
+        if *c >= first && *c < first + 40 {
+            all.push_str(t);
+            all.push('\n');
+        }
+    }
+    all
+}
+
+#[test]
+fn the_journal_follows_the_stage() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_j", 0);
+        assert!(journal(engine, &mut client).contains("High Priest"), "not started: go to the priest");
+        set(engine, &client, "contact", 10);
+        assert!(journal(engine, &mut client).contains("Jex"), "started: talk to Jex");
+        set(engine, &client, "contact", 30);
+        let t = journal(engine, &mut client);
+        assert!(t.contains("Maisa") && !t.contains("light source"), "scroll found: find Maisa, got {t}");
         no_errors(errs);
     });
 }
