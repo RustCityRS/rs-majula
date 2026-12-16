@@ -1,0 +1,156 @@
+// The route into Meiyerditch (wikia transcript "The Darkness of Hallowvale", part 3). Messages are the
+// transcript's. UNSOURCED: every destination tile, the broken ladder-down message and the
+// squeaky floorboards, which no loc or tile source gives.
+
+[oploc1,sang_boat_jump_rock]
+mes("You jump onto the rocky wall.");
+p_telejump(loc_coord);
+
+[oploc1,sang_boat_wall_climb_up_rock]
+mes("You climb the rocks.");
+p_telejump(movecoord(loc_coord, 0, 1, 0));
+
+[oploc1,sang_boat_wall_climb_down_rock]
+p_telejump(movecoord(loc_coord, 0, -1, 0));
+
+[oploc1,myq3_rubble_west_wall]
+mes("You climb over the rubble.");
+if (coordx(coord) <= coordx(loc_coord)) {
+    p_telejump(movecoord(loc_coord, 1, 0, 0));
+} else {
+    p_telejump(movecoord(loc_coord, -1, 0, 0));
+}
+
+[oploc1,myq3_rubble_east_wall]
+mes("You climb over the rubble.");
+if (coordx(coord) <= coordx(loc_coord)) {
+    p_telejump(movecoord(loc_coord, 1, 0, 0));
+} else {
+    p_telejump(movecoord(loc_coord, -1, 0, 0));
+}
+
+// Floorboards on the wall: search, kick down, then the ladder.
+[oploc1,meiyerditch_wall_floorboards_multi_loc]
+mes("Nothing interesting happens.");
+
+[oploc5,meiyerditch_wall_floorboards_multi_loc]
+if (%myq3_wall_floorboards_down = 0) {
+    mes("You kick down the floorboards; they crack and eventually fall down.");
+    %myq3_wall_floorboards_down = 1;
+    return;
+}
+p_telejump(movecoord(loc_coord, 0, -1, 0));
+
+[oploc1,mieyerditch_wall_underboards_multi_loc]
+p_telejump(movecoord(loc_coord, 0, 1, 0));
+
+[oploc1,area_sanguine_ghetto_stairs_down_broken]
+mes("These stairs appear broken. It would be too dangerous to climb these.");
+
+// The table with the hidden trapdoor.
+[proc,myq3_table_trapdoor]
+if (%myq3_agil_table_trapdoor = 0) {
+    mes("You search the table and find there is a trapdoor underneath.");
+    %myq3_agil_table_trapdoor = 1;
+} else if (%myq3_agil_table_trapdoor = 1) {
+    mes("You open the trapdoor.");
+    %myq3_agil_table_trapdoor = 2;
+} else {
+    ~displaymessage(^dm_default);
+}
+
+[oploc1,myq3_agil_8_trapdoor_tunnel_multi]
+~myq3_table_trapdoor;
+
+[oploc1,myq3_agil_8_trapdoor_tunnel_multi_02]
+~myq3_table_trapdoor;
+
+// The locked door and the key in the pots.
+[oploc1,myq3_agil_14_locked_door]
+if (inv_total(inv, myq3_agil_key_1) = 0) {
+    mes("The door seems to be locked.");
+    return;
+}
+inv_del(inv, myq3_agil_key_1, 1);
+mes("You use the key you found to unlock the door. The key seems to be stuck in the lock.");
+mes("You swing the door open.");
+if (coordz(coord) <= coordz(loc_coord)) {
+    p_telejump(movecoord(loc_coord, 0, 0, 1));
+} else {
+    p_telejump(movecoord(loc_coord, 0, 0, -1));
+}
+
+[oploc1,myq3_ghetto_pots_search]
+mes("You search the pots.");
+if (inv_total(inv, myq3_agil_key_1) > 0) {
+    mes("You find nothing.");
+    return;
+}
+inv_add(inv, myq3_agil_key_1, 1);
+mes("You find a key.");
+
+[oploc1,area_sanguine_myreque_door_locked]
+mes("This door is locked.");
+
+// The ladder to the wall: top part found in the wall, attached to the bottom on the floor.
+[oploc1,myq3_agil_32_ladder_wall_multi]
+mes("You search the wall...");
+if (inv_total(inv, myq3_sanguine_ladder_top) > 0) {
+    mes("But find nothing.");
+    return;
+}
+inv_add(inv, myq3_sanguine_ladder_top, 1);
+mes("You find the topmost part of a ladder.");
+if (%myq3_agil_laddertop_wall = 0) {
+    %myq3_agil_laddertop_wall = 1;
+}
+
+[oploc1,myq3_agil_33_ladder_floor_multi]
+if (%myq3_agil_laddertop_wall = 2) {
+    p_telejump(movecoord(loc_coord, 0, -1, 0));
+    return;
+}
+mes("This ladder looks like it's missing the top part. It looks too dangerous to climb down from here.");
+
+[oplocu,myq3_agil_33_ladder_floor_multi]
+if (last_useitem ! myq3_sanguine_ladder_top | %myq3_agil_laddertop_wall = 2) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, myq3_sanguine_ladder_top, 1);
+%myq3_agil_laddertop_wall = 2;
+mes("You attach the top of the ladder to the bottom.");
+
+// The latch wall into the hideout street: needs a knife or the blessed silver sickle.
+[oploc5,area_sanguine_myreque_secret_wall_closed]
+if (inv_total(inv, knife) = 0 & inv_total(inv, silver_sickle_blessed) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@multi2("Knife", myq3_latch_knife, "Silver sickle (b)", myq3_latch_sickle);
+
+[label,myq3_latch_knife]
+if (inv_total(inv, knife) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+mes("You prepare to use your knife to unhook the latch");
+mes("You use your knife to unhook the latch");
+@myq3_latch_open;
+
+[label,myq3_latch_sickle]
+if (inv_total(inv, silver_sickle_blessed) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+mes("You prepare to use your blessed silver sickle to unhook the latch.");
+mes("You use your blessed silver sickle to unhook the latch.");
+@myq3_latch_open;
+
+[label,myq3_latch_open]
+mes("You push the door to one side.");
+if (coordx(coord) <= coordx(loc_coord)) {
+    p_telejump(movecoord(loc_coord, 1, 0, 0));
+} else {
+    p_telejump(movecoord(loc_coord, -1, 0, 0));
+}

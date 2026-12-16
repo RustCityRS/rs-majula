@@ -1,0 +1,122 @@
+// The Myreque hideout in Sanguinesti (wikia transcript "The Darkness of Hallowvale", part 3).
+// UNSOURCED: the tile the trapdoor lands on, how long the symbol stays pressed, and the smoke bomb crates.
+
+// The decorated wall: press the symbol, hear the click, the rug trapdoor can then be opened.
+[oploc5,sang_myreque_hideout_symbol_multi]
+if (%myq3_hideout_trapdoor ! 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+mes("You push the symbol in...");
+mes("You hear a click.");
+%myq3_hideout_trapdoor = 1;
+settimer(myq3_symbol, 5);
+
+[timer,myq3_symbol]
+cleartimer(myq3_symbol);
+if (%myq3_hideout_trapdoor = 1) {
+    %myq3_hideout_trapdoor = 0;
+    mes("You hear a click near the centre of the room.");
+}
+
+[oploc1,sang_myreque_hideout_trapdoor_multiloc]
+if (%myq3_hideout_trapdoor = 1) {
+    mes("You open the secret trapdoor.");
+    %myq3_hideout_trapdoor = 2;
+    return;
+}
+mes("You climb down through the trapdoor.");
+p_telejump(0_56_150_42_18);
+
+[oploc1,myq3_hideout_locker]
+mes("Your search reveals little more than a few personal items.");
+
+[oploc1,myq3_hideout_locker2]
+mes("Your search reveals little more than a few personal items.");
+
+[oploc1,myq3_hideout_bunk_bed_01]
+mes("Your search reveals little more than a few personal items.");
+
+[oploc1,myq3_hideout_bunk_bed_02]
+mes("Your search reveals little more than a few personal items.");
+
+[oploc1,myq4_sangunesti_hideout_mould_crate]
+mes("You search around a bit, but it just looks like an assortment of junk to you.");
+
+[oploc1,myq3_hideout_papyrus_crates]
+if (inv_total(inv, papyrus) >= 5) {
+    mes("I think I have enough papyrus on me now.");
+    return;
+}
+inv_add(inv, papyrus, 1);
+mes("You find some papyrus.");
+
+[oploc1,myq4_sangbase_tool_rack_multi]
+mes("This looks like a crude rack where tools might once have been stored.");
+
+[oploc1,myq4_sangunesti_hideout_tool_rack]
+mes("This looks like a crude rack where tools might once have been stored.");
+
+// Mekritus A'hara.
+[opnpc1,mekritus_a_hara]
+~chatplayer("<p,quiz>What do you do here?");
+~chatnpc("<p,neutral>I'm helpin' ta protect the base camp. How about you, what are you doing here?");
+~chatplayer("<p,happy>Oh, I'm trying to help out around here.");
+~chatnpc("<p,happy>Good, we can always use extra help - just make sure you don't go getting into any trouble or you'll have me to deal with!");
+
+// Flaygian Screwte.
+[opnpc1,flaygian_screwte]
+~chatplayer("<p,happy>Hello. What do you do here?");
+~chatnpc("<p,neutral>I'm a researcher. I'm looking for ways to defeat those awful Vyrewatch - it's looking tough, but we must keep trying.");
+
+// Vertida Sefalatis.
+[opnpc1,vertida_sefalatis]
+if (%myq3_main_quest >= ^myq3_hideout_found) {
+    ~chatplayer("<p,happy>Hey again, how are you?");
+    ~chatnpc("<p,happy>Good, thanks!");
+    @myq3_vertida_menu;
+}
+~chatplayer("<p,quiz>Hey, you're with the Myreque aren't you?");
+~chatnpc("<p,quiz>Who are you? What are you doing here?");
+~chatplayer("<p,happy>I'm a friend of the Myreque; I've come to help!");
+~chatnpc("<p,angry>Oh, and I'm just supposed to believe you am I?");
+~chatplayer("<p,neutral>It's true. I was sent by Veliaf - he's the leader. We've just moved base from the Hollows to Burgh de Rott.");
+~chatnpc("<p,happy>Veliaf? Is he still alive? Amazing! Well, you make a convincing story, so I guess I'll have to believe you for now.");
+if (%myq3_main_quest < ^myq3_hideout_found) {
+    ~myq3_set_progress(^myq3_hideout_found);
+}
+@myq3_vertida_menu;
+
+[label,myq3_vertida_menu]
+@multi4("Who are you and what do you do here?", myq3_vertida_who, "I was asked to make contact with the Myreque.", myq3_vertida_contact, "What should I do now?", myq3_vertida_now, "Okay, thanks.", myq3_vertida_thanks);
+
+[label,myq3_vertida_who]
+~chatplayer("<p,quiz>Who are you and what do you do here?");
+~chatnpc("<p,neutral>My name is Vertida and I'm a member of the Myreque here in Meiyerditch.");
+~chatplayer("<p,sad>I can't believe that people live in these conditions; it's truly terrible.");
+~chatnpc("<p,angry>I know! It's the reason why I fight for the Myreque. I presume you have the same sentiments!");
+@myq3_vertida_menu;
+
+[label,myq3_vertida_contact]
+~chatplayer("<p,neutral>I was asked to make contact with the Myreque.");
+if (inv_total(inv, sang_veliaf_message) > 0) {
+    ~chatnpc("<p,happy>Well, it seems like you've done that! Just take that message I gave you to Veliaf as proof that the Sanguinesti order of the Myreque exists.");
+    @myq3_vertida_menu;
+}
+~chatnpc("<p,happy>Well, it seems like you've done that! I'll tell you what I'll do. I'll write you out a message to give to Veliaf as proof that the Sanguinesti order of the Myreque exists.");
+inv_add(inv, sang_veliaf_message, 1);
+mes("Vertida gives you a message.");
+~chatnpc("<p,neutral>This will explain our current situation and give some proof that the Sanguinesti order of the Myreque exists.");
+@myq3_vertida_menu;
+
+[label,myq3_vertida_now]
+~chatplayer("<p,quiz>What should I do now?");
+if (inv_total(inv, sang_veliaf_message) > 0) {
+    ~chatnpc("<p,neutral>That's really up to you. You could investigate the ghetto a little more - familiarise yourself with the area. Why are you here anyway?");
+    @myq3_vertida_menu;
+}
+~chatnpc("<p,neutral>That's really up to you. You could investigate the ghetto a little more - familiarise yourself with the area. However, you'll probably want to get back to where you came from and deliver that message I gave you.");
+@myq3_vertida_menu;
+
+[label,myq3_vertida_thanks]
+~chatplayer("<p,happy>Okay, thanks.");
