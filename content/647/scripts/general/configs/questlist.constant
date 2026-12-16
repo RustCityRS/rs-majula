@@ -135,3 +135,6 @@
 
 // 2011's: cache 786, struct_639 param_847 (Back to my Roots' row; not one of 289's quests).
 ^questlist_roots = 128
+// Recipe for Disaster's subquests (quest 161 Freeing the Mountain Dwarf has parent=recipe_for_disaster
+// in cache 786's all.quest) have no row of their own: the list is struct_598 param_847 = 87 only, so
+// their completion scrolls use ^questlist_recipe_for_disaster too.
