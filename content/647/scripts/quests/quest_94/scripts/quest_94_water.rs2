@@ -119,7 +119,10 @@ mes("That isn't going to help.");
 anim(human_elem2_lever_3way_right, 0);
 p_delay(2);
 if (testbit(%elemental_quest_2_water_door, 0) = true) {
-    if (getbit_range(%elemental_quest_2_water_door, 1, 3) ! 2) {
+    // Shut with the jig inside, or with the rack back out once the bar is cooled (spec step-cooling-the-bar);
+    // with the rack out before that the transcript refuses (our own reading of when).
+    def_int $rack = getbit_range(%elemental_quest_2_water_door, 1, 3);
+    if ($rack ! 2 & (%elemental_quest_2_jig_state ! 4 | $rack ! 0)) {
         mes("You pull the lever but nothing happens. Maybe the rack needs retracting first.");
         return;
     }
