@@ -29,6 +29,12 @@ if (%fris_quest = ^fris_not_started) {
     $text = "@dbl@I gave @red@Thakkrad @dbl@the rope. He now needs @red@eight split arctic pine logs@dbl@, made by using arctic pine logs on a @red@woodcutting stump@dbl@. I should tell the @red@Burgher @dbl@when I have them.";
 } else if (%fris_quest = ^fris_bridges_asked) {
     $text = "@dbl@I am to repair the @red@two bridges @dbl@to the northern isle of @red@Neitiznot@dbl@: each needs @red@four ropes@dbl@, @red@four split logs @dbl@and a @red@knife@dbl@. I should tell the @red@Burgher @dbl@when they are done.";
+} else if (%fris_quest = ^fris_tax_windows) {
+    // No source found: our wording (transcript: Thorkel's window tax instructions).
+    $text = "@dbl@King @red@Sorvott @dbl@has made me his tax collector. I must collect the @red@window tax@dbl@, @red@1000gp per window@dbl@, from the shopkeepers of @red@Jatizso@dbl@ into the @red@tax bag@dbl@, then report to the @red@King@dbl@.";
+} else if (%fris_quest = ^fris_tax_beards) {
+    // No source found: our wording (transcript: the King taxes facial hair).
+    $text = "@dbl@The King now wants a @red@facial hair tax@dbl@ of @red@1000gp @dbl@from @red@Keepa@dbl@, @red@Flosi@dbl@, @red@Raum@dbl@, @red@Hring @dbl@and @red@Skuli@dbl@. I should then report to the @red@King@dbl@.";
 } else if (%fris_quest < ^fris_complete) {
     $text = "@dbl@I repaired the bridges and the @red@Burgher @dbl@has asked me to find out what King @red@Sorvott @dbl@knows of his plan to raid the trolls.";
 } else {

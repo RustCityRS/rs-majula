@@ -871,7 +871,8 @@ fn eric_throws_a_cabbage() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "fris_eric", TAX_BEARDS);
-        talk_near(engine, &mut client, "frisd_beggertax", &[]);
+        op_npc(engine, &mut client, 1, "frisd_beggertax", &[]);
+        settle(engine, &mut client, 6);
         assert_eq!(held(engine, &client, "cabbage"), 1);
         assert_eq!(stage(engine, &client), TAX_BEARDS);
         no_errors(engine);

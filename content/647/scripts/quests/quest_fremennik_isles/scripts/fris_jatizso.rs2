@@ -99,6 +99,10 @@ if (%fris_quest = ^fris_ore_asked) {
     ~fris_costume_and_password;
     return;
 }
+if (%fris_quest >= ^fris_bridges_done & %fris_quest <= ^fris_tax_beards) {
+    ~fris_king_tax;
+    return;
+}
 // The later stages are written by the later parts; until then the king repeats the costume talk.
 ~chatnpc("<p,neutral>Hello again, <displayname()>.");
 ~fris_costume_and_password;

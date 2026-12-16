@@ -1,0 +1,351 @@
+// Part 3 of the Fremennik Isles: the window tax round, the facial hair tax round and the way back to the King.
+// 2011's: the dialogue is the 2018 Wayback copy of runescape.wikia.com Transcript:The_Fremennik_Isles (not a 2011 revision).
+// 2011's: the six cache varbits frisd_*_taxcollected (bits 0-5 of fris_r2) and frisd_pub_favours (bits 6-7).
+// No source found: when a tax is refused, a shopkeeper already paid, or a stage without a tax: nothing is said.
+
+// The king's talk from the bridges report to the facial hair round. Stage 75 is left to Part 4.
+[proc,fris_king_tax]
+if (%fris_quest = ^fris_bridges_done) {
+    ~chatplayer("<p,neutral>I have, sir. They have been repaired.");
+    ~chatnpc("<p,neutral>Outrageous, how are they working so rapidly?");
+    ~chatplayer("<p,neutral>The Fremennik are a very resourceful folk, your majesty.");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>That may be, but we are very different from the vermin on Neitiznot.");
+    ~chatnpc("<p,neutral>We must amass our troops immediately. We must be ready for Neitiznot's army to attack us.");
+    ~chatplayer("<p,neutral>You majesty.");
+    ~chatnpc("<p,neutral>Chancellor, how are the city's coffers? We will need to pay for weapons and food for our soldiers.");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Would you like the financial report now, sir? Once we have paid for all the supplies you... er... I have ordered, your Royal Highness, then the coffers will be at their lowest ebb for some time. However, if we tighten our belts and delay your plans for extra defences, then-");
+    ~chatnpc("<p,neutral>What! That is not acceptable! How am I supposed to run this city when I am surrounded by incompetence! Now, more than ever, we need to protect ourselves from the threat of Neitiznot. This is a time of national crisis. Every citizen of Jatizso must bear the burden of protecting our homes. If it means that as citizens we must sacrifice some luxuries for the good of Jatizso, then it must be so. We must raise more taxes.");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>But we have already collected Island Taxes this month! We'll never persuade anyone to pay it. Everyone is surviving on coppers as it is.");
+    ~chatnpc("<p,neutral>Yes, well, whatever. Needs must. Think up a new tax.");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>A new tax!");
+    ~chatplayer("<p,neutral>I'm not sure that's such-");
+    ~chatnpc("<p,neutral>Be quiet serf.");
+    ~chatplayer("<p,neutral>Hey you-");
+    mes("The King ignores your protests.");
+    ~chatnpc("<p,neutral>Yes, I was having a discussion with King Vargas the other day. He was saying some places have taxes for all kinds of things; fur taxes, blueberry taxes, tea taxes, playing card taxes. All we need to do is pick something that lots of people have. How about a Window Tax? We have windows on the island.");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>A Window Tax?");
+    ~chatnpc("<p,neutral>Yes, yes. That's an excellent idea. I now institute a new Window Tax. Every building with windows. Other countries have Window Taxes, we need them as well.");
+    ~chatplayer("<p,neutral>Err, what? I'm not sure I agree with-");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>How am I going to sell this one?");
+    ~chatnpc("<p,neutral>Well, you had better find a way, and fast! Oh, <displayname()> you seem like someone who gets things done. I now appoint you official tax collector of Jatizso!");
+    ~chatplayer("<p,neutral>Why would I want to be a tax collector for a-");
+    ~chatnpc("<p,neutral>Did you say something?");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Shhh! Please whisper, <displayname()>! For both our sakes just agree, otherwise he'll get into one of his moods, and who knows what he'll pronounce.");
+    ~chatnpc("<p,neutral><displayname()>! I command you to refill the royal coffers! Thorkel will work out the details.");
+    mes("You hear Thorkel muttering to himself under his breath.");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>How is this island supposed to develop if we keep spending all out money on his paranoid schemes?");
+    ~chatplayer("<p,neutral>Thorkel, can you tell me about this taxation?");
+    ~fris_tax_windows_advice;
+    if (inv_freespace(inv) < 1) {
+        // No source found: the bag when the inventory is full; the stage waits until there is room.
+        ~mesbox("You need a free inventory space to take the tax bag.");
+        return;
+    }
+    inv_add(inv, frisd_taxbag_empty, 1);
+    mes("Thorkel Silkbeard hands you an empty money bag, which bears the symbol of King Sorvott IV.");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Thank you for helping our fine city <displayname()>.");
+    %fris_quest = ^fris_tax_windows;
+    return;
+}
+if (%fris_quest = ^fris_tax_windows) {
+    if (~fris_round_paid(0) = false) {
+        ~chatplayer("<p,neutral>Thorkel, can you tell me about this taxation?");
+        ~fris_tax_windows_advice;
+        return;
+    }
+    ~chatplayer("<p,neutral>I've collected the Window Taxes as instructed.");
+    ~chatnpc("<p,neutral>Excellent. Chancellor, we must have enough to pay for the new equipment.");
+    mes("Chancellor Silkbeard checks the bag.");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Err, not quite.");
+    ~chatnpc("<p,neutral>Bah! Again, brave Jatizso citizens, sacrifices must be made.");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Yes sire.");
+    ~chatnpc("<p,neutral>Hmmm. Any ideas anyone?");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>How about beer?");
+    ~chatnpc("<p,neutral>Beer? No that's a silly thing to tax. No, that really would cause a riot. Hmmm, beer, beers, beards. Beards! Beards, Only the King and his advisors should be allowed un-taxed beards. I now proclaim there will be a new tax on beards.");
+    ~chatplayer("<p,neutral>So NOW you want me to collect money from everyone that has a beard. I'm not sure whether to laugh or cry. What about moustaches?");
+    ~chatnpc("<p,neutral>Oh yes, tax those too.");
+    ~chatplayer("<p,neutral>Grrr. Of course you do, sire.");
+    ~fris_tax_clear;
+    %fris_quest = ^fris_tax_beards;
+    return;
+}
+// The facial hair round: stage 70.
+if (~fris_round_paid(1) = false) {
+    // No source found: the king's talk while the facial hair tax is still being collected.
+    return;
+}
+~chatplayer("<p,neutral>I have taken money from those with significant facial hair.");
+~chatnpc("<p,neutral>Good, good. Chancellor, how do our finances look now?");
+~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Errr.");
+mes("Chancellor Silkbeard checks the bag a second time.");
+~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Thank the gods, we finally have enough.");
+~chatnpc("<p,neutral>Ah, much better. I always find the sound of gold coins being poured into the treasury relaxing.");
+~chatplayer("<p,neutral>Yes, I don't think your citizens would have coped with another round of tax.");
+~chatnpc("<p,neutral>I have another task for you. Your espionage mission was so successful that I need you to do the same thing again. Except this time I want you to find out more about the bridge repairs they have been doing.");
+~chatplayer("<p,neutral>Bridge repairing?");
+~chatnpc("<p,neutral>Indeed! I have heard rumours that they have been getting some help from somewhere.");
+~chatplayer("<p,neutral>Really? I wonder who?");
+~chatnpc("<p,neutral>You'd better find out and quickly. Get on it! Go to Neitiznot with all haste! The Spymaster will have the details, as last time.");
+~fris_tax_clear;
+%fris_quest = ^fris_tax_done;
+
+[proc,fris_tax_windows_advice]
+~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>You need to speak with some of the citizens of Jatizso and collect their taxes. Count the number of windows on each building and tax the people who work inside. 1000 per window. The only people who earn any real money on the island are shopkeepers. Soldiers clearly do not need to be taxed, as paying soldiers' wages is part of the reason for the tax in the first place. Once you have finished collecting the taxes, come and speak to me again.");
+
+// Whether a round's payers have all paid. Round 0 is the window tax (Skuli, Hring, Keepa and Vanligga:
+// 6000 + 8000 + 5000 + 5000 = 24000), round 1 the facial hair tax (Keepa, Flosi, Raum, Hring, Skuli).
+// No source found: that these are the shopkeepers the King waits on; our reading of the transcript.
+[proc,fris_round_paid](int $round)(boolean)
+if ($round = 0) {
+    return(add(add(%frisd_weaponmerchant_taxcollected, %frisd_oremerchant_taxcollected), add(%frisd_cook_taxcollected, %frisd_pub_taxcollected)) = 4);
+}
+return(add(add(add(%frisd_weaponmerchant_taxcollected, %frisd_oremerchant_taxcollected), add(%frisd_cook_taxcollected, %frisd_fishmonger_taxcollected)), %frisd_armourmerchant_taxcollected) = 5);
+
+[proc,fris_tax_clear]
+%frisd_weaponmerchant_taxcollected = 0;
+%frisd_oremerchant_taxcollected = 0;
+%frisd_fishmonger_taxcollected = 0;
+%frisd_armourmerchant_taxcollected = 0;
+%frisd_pub_taxcollected = 0;
+%frisd_cook_taxcollected = 0;
+
+// The bag swaps with each payer: empty, light, normal, hefty, then bulging from four. Only a bag held is swapped.
+// No source found: the thresholds, and that the second round leaves the bag bulging.
+[proc,fris_bag_update]
+def_int $payers = add(add(add(%frisd_weaponmerchant_taxcollected, %frisd_oremerchant_taxcollected), add(%frisd_cook_taxcollected, %frisd_pub_taxcollected)), add(%frisd_fishmonger_taxcollected, %frisd_armourmerchant_taxcollected));
+def_obj $bag = frisd_taxbag_empty;
+if ($payers = 1) {
+    $bag = frisd_taxbag_light;
+} else if ($payers = 2) {
+    $bag = frisd_taxbag_normal;
+} else if ($payers = 3) {
+    $bag = frisd_taxbag_hefty;
+} else if ($payers >= 4) {
+    $bag = frisd_taxbag_bulging;
+}
+if (%fris_quest = ^fris_tax_beards) {
+    $bag = frisd_taxbag_bulging;
+}
+def_boolean $held = false;
+if (inv_total(inv, frisd_taxbag_empty) > 0) {
+    inv_del(inv, frisd_taxbag_empty, 1);
+    $held = true;
+} else if (inv_total(inv, frisd_taxbag_light) > 0) {
+    inv_del(inv, frisd_taxbag_light, 1);
+    $held = true;
+} else if (inv_total(inv, frisd_taxbag_normal) > 0) {
+    inv_del(inv, frisd_taxbag_normal, 1);
+    $held = true;
+} else if (inv_total(inv, frisd_taxbag_hefty) > 0) {
+    inv_del(inv, frisd_taxbag_hefty, 1);
+    $held = true;
+} else if (inv_total(inv, frisd_taxbag_bulging) > 0) {
+    inv_del(inv, frisd_taxbag_bulging, 1);
+    $held = true;
+}
+if ($held = true) {
+    inv_add(inv, $bag, 1);
+}
+
+// The three answers to a shopkeeper's tax: 1 harsh, 2 pay up, 3 think about it.
+[proc,fris_tax_answer]()(int)
+return(~p_choice3("This tax does seem a little harsh on you.", 1, "But, rules are rules. Pay up!", 2, "I'll think about it a bit.", 3));
+
+[proc,fris_tax_answer_echo](int $answer)
+if ($answer = 1) {
+    ~chatplayer("<p,neutral>This tax does seem a little harsh on you.");
+} else if ($answer = 2) {
+    ~chatplayer("<p,neutral>But, rules are rules. Pay up!");
+} else {
+    ~chatplayer("<p,neutral>I'll think about it a bit.");
+}
+
+// A window tax talk's amount: true when the entered amount is what the shopkeeper owes.
+// No source found: what happens at any other amount; the talk simply ends.
+[proc,fris_window_amount](int $owed)(boolean)
+p_countdialog;
+return(last_int = $owed);
+
+// Pays the tax into the bag: the gold is the shopkeeper's, and the bag (and its message) is the player's record.
+[proc,fris_tax_taken](string $name, int $amount)
+mes("<$name> puts <tostring($amount)>gp into the tax bag.");
+
+[opnpc1,frisd_weaponmerchant]
+if (%fris_quest = ^fris_tax_windows & %frisd_weaponmerchant_taxcollected = 0) {
+    ~chatplayer("<p,neutral>It's tax time I'm afraid.");
+    ~chatnpc("<p,neutral>But we only paid our Island Tax last week!");
+    ~chatplayer("<p,neutral>I'm afraid the King has instituted a new Window Tax. 1000gp per window.");
+    ~chatnpc("<p,neutral>What? *sigh* How much do you want?");
+    if (~fris_window_amount(6000) = false) {
+        return;
+    }
+    ~chatnpc("<p,neutral>*sigh* It seems a lot of money for some windows.");
+    def_int $answer = ~fris_tax_answer;
+    ~fris_tax_answer_echo($answer);
+    if ($answer = 2) {
+        %frisd_weaponmerchant_taxcollected = 1;
+        ~fris_bag_update;
+        ~fris_tax_taken("Skuli Myrka", 6000);
+    }
+    return;
+}
+if (%fris_quest = ^fris_tax_beards & %frisd_weaponmerchant_taxcollected = 0) {
+    ~chatplayer("<p,neutral>I'm back for more tax.");
+    ~chatnpc("<p,neutral>No more! This is an outrage!");
+    ~chatplayer("<p,neutral>It is a bit, isn't it. Still, he's your King not mine!");
+    ~chatnpc("<p,neutral>Oh, thanks a lot 'friend'. What is it this time?");
+    ~chatplayer("<p,neutral>Don't ask me why, but this time it's beards! According to my books, you owe 1000gp!");
+    ~chatnpc("<p,neutral>WHAT? This is the last straw. My father wore a beard, my father's father wore a beard; many generations of Fremennik have worn beards with pride, without having to worry whether his pride and joy would cost him money. A beard is the core of a Fremennik's identity, it is the gateway to his soul, it is...");
+    ~chatplayer("<p,neutral>Alright, I get the idea.");
+    ~chatplayer("<p,neutral>But rules are rules. Pay up! You owe the state 1000.");
+    %frisd_weaponmerchant_taxcollected = 1;
+    ~fris_bag_update;
+    ~fris_tax_taken("Skuli Myrka", 1000);
+    return;
+}
+~displaymessage(^dm_default);
+
+[opnpc1,frisd_oremerchant]
+if (%fris_quest = ^fris_tax_windows & %frisd_oremerchant_taxcollected = 0) {
+    ~chatplayer("<p,neutral>I am now the royal tax collector.");
+    ~chatnpc("<p,neutral>More taxes; how depressing.");
+    ~chatplayer("<p,neutral>I'm afraid the King has instituted a new Window Tax to pay for the defence of the realm. It is 1000gp per window.");
+    ~chatnpc("<p,neutral>Why should I pay a Window Tax when I don't want any windows. I'd be more than happy staring at the blank walls. How much money are we supposed to pay?");
+    if (~fris_window_amount(8000) = false) {
+        return;
+    }
+    ~chatnpc("<p,neutral>*sigh* It seems a lot of money for some windows.");
+    def_int $answer = ~fris_tax_answer;
+    ~fris_tax_answer_echo($answer);
+    if ($answer = 2) {
+        %frisd_oremerchant_taxcollected = 1;
+        ~fris_bag_update;
+        ~fris_tax_taken("Hring Hring", 8000);
+    }
+    return;
+}
+if (%fris_quest = ^fris_tax_beards & %frisd_oremerchant_taxcollected = 0) {
+    ~chatplayer("<p,neutral>I'm back for more tax.");
+    ~chatnpc("<p,neutral>No more! Haven't we all suffered enough?");
+    ~chatplayer("<p,neutral>I sympathise; it's been a very taxing day for me as well.");
+    ~chatnpc("<p,neutral>Groan! Your lame attempts at humour do not save me money. Come on, break it to me gently, what is it this time?");
+    ~chatplayer("<p,neutral>This time the King has decided to tax facial hair! According to my books you owe 1000gp!");
+    ~chatnpc("<p,neutral>But I don't have a beard!");
+    ~chatplayer("<p,neutral>Yes you do!");
+    ~chatnpc("<p,neutral>No, this hair is just an extension of my head hair, which is currently not being taxed.");
+    ~chatplayer("<p,neutral>Yeah right, no more excuses!");
+    ~chatnpc("<p,neutral>Awww come on, be a gent.");
+    ~chatplayer("<p,neutral>But rules are rules. Pay up! You owe the state 1000.");
+    %frisd_oremerchant_taxcollected = 1;
+    ~fris_bag_update;
+    ~fris_tax_taken("Hring Hring", 1000);
+    return;
+}
+~displaymessage(^dm_default);
+
+[opnpc1,frisd_cook]
+if (%fris_quest = ^fris_tax_windows & %frisd_cook_taxcollected = 0) {
+    ~chatplayer("<p,neutral>I have been appointed by the King to collect taxes.");
+    ~chatnpc("<p,neutral>More taxes? How depressing.");
+    ~chatplayer("<p,neutral>I'm afraid the King has instituted a new Window Tax to pay for the defence of the realm. It is 1000gp per window. The tax is per building so only one of you have to pay.");
+    ~chatnpc("<p,neutral>Why should I pay Window Tax when I don't want any windows. I'd be more than happy staring at the blank walls. How much money are we supposed to pay?");
+    // 2011's: the wiki gives the eating hall 5000; the 2018 transcript says 8000 (the 24000 total agrees with 5000).
+    if (~fris_window_amount(5000) = false) {
+        return;
+    }
+    ~chatnpc("<p,neutral>*sigh* It seems a lot of money for some windows.");
+    def_int $answer = ~fris_tax_answer;
+    ~fris_tax_answer_echo($answer);
+    if ($answer = 2) {
+        %frisd_cook_taxcollected = 1;
+        ~fris_bag_update;
+        ~fris_tax_taken("Keepa Kettilon", 5000);
+    }
+    return;
+}
+if (%fris_quest = ^fris_tax_beards & %frisd_cook_taxcollected = 0) {
+    ~chatplayer("<p,neutral>I'm back for more tax.");
+    ~chatnpc("<p,neutral>I cannot take any more of this! What ridiculous thing is worthy of taxation this time?");
+    ~chatplayer("<p,neutral>Errm, it's beards this time! According to my books, you owe 1000gp!");
+    ~chatnpc("<p,neutral>But I don't have a beard, I have a finely waxed moustache. I'm definitely not beardy at all.");
+    ~chatplayer("<p,neutral>I'm afraid all facial hair counts for tax purposes.");
+    ~chatnpc("<p,neutral>Surely, facial hair should be taxed on percentage of the face covered. In which case I should owe no more than 20% of the tax that wild-bearded Fremennik men pay.");
+    ~chatplayer("<p,neutral>Sorry, facial hair is facial hair and is liable for taxation. No arguments.");
+    ~chatnpc("<p,neutral>That's not fair!");
+    ~chatplayer("<p,neutral>But rules are rules. Pay up! You owe the state 1000.");
+    ~chatnpc("<p,neutral>My faith in humanity has been sapped again. Thanks for that. Here take the money and get out of my sight.");
+    %frisd_cook_taxcollected = 1;
+    ~fris_bag_update;
+    ~fris_tax_taken("Keepa Kettilon", 1000);
+    return;
+}
+~displaymessage(^dm_default);
+
+[opnpc1,frisd_fishmerchant]
+if (%fris_quest = ^fris_tax_beards & %frisd_fishmonger_taxcollected = 0) {
+    ~chatplayer("<p,neutral>I'm back for more tax.");
+    ~chatnpc("<p,neutral>I should have guessed.");
+    ~chatplayer("<p,neutral>This time the King has decided to tax facial hair! According to my books, you owe 1000gp!");
+    ~chatnpc("<p,neutral>Please no. I have a wife and seven kids to support.");
+    ~chatplayer("<p,neutral>But rules are rules. Pay up! You owe the state 1000.");
+    %frisd_fishmonger_taxcollected = 1;
+    ~fris_bag_update;
+    ~fris_tax_taken("Flosi Dalksson", 1000);
+    return;
+}
+~displaymessage(^dm_default);
+
+[opnpc1,frisd_armourmerchant]
+if (%fris_quest = ^fris_tax_beards & %frisd_armourmerchant_taxcollected = 0) {
+    ~chatplayer("<p,neutral>I return once more...");
+    ~chatnpc("<p,neutral>I would say I'm happy to see you, but that would be a lie.");
+    ~chatplayer("<p,neutral>Well, I can't say I blame you, since I need to tax you again.");
+    ~chatnpc("<p,neutral>Gah! What weak excuse for sucking his populace dry has the King come up with this time?");
+    ~chatplayer("<p,neutral>This time the King has decided to tax facial hair! According to my books, you owe 1000gp!");
+    ~chatnpc("<p,neutral>By all that is holy, this is a travesty!");
+    ~chatplayer("<p,neutral>You may have a point there.");
+    ~chatplayer("<p,neutral>But rules are rules. Pay up! You owe the state 1000.");
+    %frisd_armourmerchant_taxcollected = 1;
+    ~fris_bag_update;
+    ~fris_tax_taken("Raum Urda-Stein", 1000);
+    return;
+}
+~displaymessage(^dm_default);
+
+[opnpc1,vanligga_gastfrihet]
+if (%fris_quest = ^fris_tax_windows & %frisd_pub_taxcollected = 0) {
+    ~chatplayer("<p,neutral>It's tax time I'm afraid.");
+    ~chatnpc("<p,neutral>But we only paid our Island Tax last week!");
+    ~chatplayer("<p,neutral>I'm afraid the King has instituted a new Window Tax. 1000gp per window.");
+    ~chatnpc("<p,neutral>What? *sigh* How much do you want?");
+    if (~fris_window_amount(5000) = false) {
+        return;
+    }
+    ~chatnpc("<p,neutral>*sigh* It seems a lot of money for some windows.");
+    def_int $answer = ~fris_tax_answer;
+    ~fris_tax_answer_echo($answer);
+    if ($answer = 2) {
+        %frisd_pub_taxcollected = 1;
+        ~fris_bag_update;
+        ~fris_tax_taken("Vanligga Gastfrihet", 5000);
+    } else if ($answer = 1 & inv_total(inv, coins) >= 5000) {
+        // No source found: the talk when the player cannot cover her tax; it simply ends.
+        ~chatplayer("<p,neutral>I suppose I could pay the tax for you.");
+        ~chatnpc("<p,neutral>Thank you, thank you! I owe you one.");
+        inv_del(inv, coins, 5000);
+        %frisd_pub_taxcollected = 1;
+        %frisd_pub_favours = 1;
+        ~fris_bag_update;
+        mes("You put 5000gp into the tax bag.");
+    }
+    return;
+}
+~displaymessage(^dm_default);
+
+// No source found: Eric's tax talk has no text; he gives a cabbage in the facial hair round.
+[opnpc1,frisd_beggertax]
+if (%fris_quest = ^fris_tax_beards & inv_total(inv, cabbage) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, cabbage, 1);
+    return;
+}
+~displaymessage(^dm_default);
