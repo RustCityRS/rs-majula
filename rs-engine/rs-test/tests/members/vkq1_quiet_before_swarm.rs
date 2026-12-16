@@ -111,7 +111,18 @@ fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
 fn talk_once(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&str]) -> Conversation {
     let nid = npc(engine, client, who);
     talk_to(client, nid);
-    converse(engine, client, choices, 400)
+    // A short probe first: an unreachable resident would otherwise idle the player to a logout.
+    let mut t = converse(engine, client, choices, 3);
+    if t.texts.is_empty() && t.messages.iter().any(|m| m.contains("reach")) {
+        return t;
+    }
+    let rest = converse(engine, client, choices, 400);
+    t.texts.extend(rest.texts);
+    t.messages.extend(rest.messages);
+    t.packets.extend(rest.packets);
+    t.timed.extend(rest.timed);
+    t.unanswered = rest.unanswered;
+    t
 }
 
 fn talk(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&str]) -> Conversation {
@@ -567,9 +578,13 @@ fn drinking_the_potion_enters_the_mind_and_unscrambling_it_arrests_jessika() {
             let (nid, x, z) = slide_at(engine, ox, oz, slot).unwrap_or_else(|| panic!("a block on slot {slot} (hole {hole})"));
             engine.harness_telejump(client.pid, x - 1, level, z);
             settle(engine, &mut client, 2);
+            let diag = {
+                let p = engine.harness_player(client.pid).unwrap();
+                format!("delayed {} in build area {} player {:?} npc {x},{z} nid {nid}", p.state.delayed, p.build_area.npcs.contains(nid), p.pathing.coord)
+            };
             client.op_npc(1, nid);
             let seen = converse(engine, &mut client, &[], 8);
-            assert!(slide_at(engine, ox, oz, hole).is_some(), "the block on slot {slot} slid into slot {hole}; errors {:?}; chat {:?}", engine.script_errors.take(), seen.messages);
+            assert!(slide_at(engine, ox, oz, hole).is_some(), "the block on slot {slot} slid into slot {hole}; errors {:?}; chat {:?}; {diag}", engine.script_errors.take(), seen.messages);
             hole = slot;
         }
         converse(engine, &mut client, &[], 600);
