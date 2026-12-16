@@ -78,3 +78,68 @@
 ^wizards_tower_top_lower_bound = 2_48_49_29_17
 ^wizards_tower_top_upper_bound = 2_48_49_43_30
 
+// Blast and Hellfire ("a goblin or spider in Lumbridge") and Building Up Strength ("performing each step in
+// Lumbridge"; wiki revid 541288 and both captures: "all within Lumbridge (don't go below ground level)"). No
+// source draws Lumbridge's edge, so the box is derived from the places the three wiki copies name for these two
+// tasks, from cache 786's maps and spawns: Fred's sheep pen (n49_51/n50_51 sheep at x 3194-3210, z 3265-3274),
+// the castle's spinning wheel (level 1, l50_50 (9,12)), the furnace (l50_50 (26,56)), the goblins and spiders
+// east of the castle (n50_50, x 3200-3263, z 3218-3262) and the goblins west of it (n49_50, x 3183-3198,
+// z 3244-3257). It runs x 3180-3263 (n50_50's east edge) and z 3200-3279 (just north of the pen), all levels,
+// surface only. It leaves out Lumbridge Swamp's spiders (n49_49, z 3182-3195) and the goblins by Draynor Manor
+// and the H.A.M. camp (n49_50, x 3141-3170).
+^lumbridge_lower_bound = 0_49_50_44_0
+^lumbridge_upper_bound = 0_50_51_63_15
+// Bits 2-7 of %task_lumbridge_tracking: Building Up Strength's steps, each made in Lumbridge. Enchanting the
+// amulet there with all six set completes it (the wiki copies: enchant "only after completing the above").
+^task_lumbridge_strength_gold_bar = 2
+^task_lumbridge_strength_ruby = 3
+^task_lumbridge_strength_ruby_amulet = 4
+^task_lumbridge_strength_wool = 5
+^task_lumbridge_strength_ball_of_wool = 6
+^task_lumbridge_strength_strung_amulet = 7
+// You Doity Rat, Camping Trip and Ratatouille: Lumbridge Swamp. No source draws its edge, so the box is derived
+// from cache 786's maps: north to the graveyard's drystone wall (z 3198), west to Father Urhney's hut (3147,3174),
+// which the wiki places in the swamp, and the trees past it, east past the easternmost giant rat (3237), south to
+// the map square's edge. Its giant rats are all the surface ones of n49_49 and n50_49. World x 3136-3243, z 3136-3197.
+^lumbridge_swamp_lower_bound = 0_49_49_0_0
+^lumbridge_swamp_upper_bound = 0_50_49_43_61
+// Wait, That's Not a Sheep: Fred the Farmer's house. Tiles from cache 786 map l49_51.jm2: walls at x=47 and x=57
+// (z 5-12) and z=5 and z=12 (x 47-57); the one door in (53,12). The floor inside is x 48-56, z 6-11 (world
+// 3184-3192, 3270-3275), of which this box is the part in the door's own zone, the first a player comes to.
+^freds_house_lower_bound = 0_49_51_48_8
+^freds_house_upper_bound = 0_49_51_55_11
+^freds_house_zone_lower_bound = 0_49_51_48_8
+^freds_house_zone_upper_bound = 0_49_51_55_15
+// In the Countyard: Draynor Mansion's fence. Tiles from cache 786 map l48_52.jm2: its south side runs along the
+// north edge of z=2 (x 34-41), broken only between fai_draynor_fence_end_mirror (36,2) and fai_draynor_fence_end
+// (39,2): the open gateway, by Veronica. The courtyard box is inside it, in the gateway's two zones.
+^draynor_manor_courtyard_lower_bound = 0_48_52_34_3
+^draynor_manor_courtyard_upper_bound = 0_48_52_47_7
+^draynor_manor_gate_lower_bound = 0_48_52_32_0
+^draynor_manor_gate_upper_bound = 0_48_52_47_7
+// Beware of Pigzilla: Draynor Village's market. No source draws its edge, so the box is derived from cache 786 map
+// l48_50.jm2: the toy stall (7,46), the two seed stalls (3,49) and (7,53) and the wine stall (11,51), closed in by the
+// willow-side fence on the south (z=44), the pig pen's fence on the north (z=56) and the houses' walls on the north-east
+// (z=55, x 11-15) and east (x=15, z 50-55). The wine merchant stands at (13,50) and the task's own arrow points at
+// (10,50). World 3074-3086, 3245-3254.
+^draynor_market_lower_bound = 0_48_50_2_45
+^draynor_market_upper_bound = 0_48_50_14_54
+^draynor_market_zones_lower_bound = 0_48_50_0_40
+^draynor_market_zones_upper_bound = 0_48_50_15_55
+// Bits 8-10 of %task_lumbridge_tracking: Take a Bow's three weapons, each once worn.
+^task_lumbridge_bow_short = 8
+^task_lumbridge_bow_long = 9
+^task_lumbridge_bow_cross = 10
+// Bits 11-14 of %task_lumbridge_tracking: Am I a Blademaster Yet?'s four stances (^style_melee_accurate, 0, to
+// ^style_melee_controlled, 3), each once used to kill a giant rat.
+^task_lumbridge_stance = 11
+^task_lumbridge_stance_last = 14
+^task_lumbridge_stances = 4
+// Bits 15-17: Three Rounds Rapid, Men's three styles (^style_ranged_accurate, 4, to ^style_ranged_longrange, 6), each
+// once used to kill a warped bat.
+^task_lumbridge_shot = 15
+^task_lumbridge_shot_last = 17
+^task_lumbridge_shots = 3
+// Bits 18-28: the life points a fight with a catacombs skeleton began with (Can't Touch This).
+^task_lumbridge_fight_life = 18
+^task_lumbridge_fight_life_last = 28

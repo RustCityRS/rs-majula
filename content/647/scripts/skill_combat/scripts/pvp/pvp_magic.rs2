@@ -48,6 +48,7 @@ if (~pvp_debuff_allowed($spell_data) = false) {
 }
 
 def_int $duration = ~pvp_spell_cast($spell_data);
+~task_lumbridge_spell_taught($spell);
 
 // spell hit
 if (~pvp_hit_roll(^magic_style) = true) {

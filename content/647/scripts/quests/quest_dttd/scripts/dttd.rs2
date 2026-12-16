@@ -1,0 +1,216 @@
+// Death to the Dorgeshuun (2011, members; no 289 version). Every line of dialogue is the RuneScape
+// wiki's Transcript:Death to the Dorgeshuun, cited below as T (the current page: its earliest
+// revision, Nov 2012, is empty, so no 2011-dated transcript exists; see the pull request's list).
+// Spec: rs-majula-spec 647/quests/death_to_the_dorgeshuun.toml. Cache 786 gives quest config 13,
+// the varbits 2258-2283 (dttd_*), the npcs, locs and objs (dttd_*, ham_*).
+// No source found: any chathead expression (every line is neutral, the faces can't be named from
+// text), any camera or animation timing, and the follower's mechanics (T says only "follower").
+//
+// The quest's files: dttd.rs2 (the start, Zanik in the cellar, the follower), dttd_tour.rs2 (the
+// Lumbridge tour), dttd_journal.rs2.
+
+[proc,dttd_set_progress](int $stage)
+%dttd_main = $stage;
+~send_quest_progress(^questlist_dttd, %dttd_main, ^dttd_complete);
+
+// 2011's: quest config 13 starts at 1 and completes at 13; 2 to 12 are ours.
+[proc,dttd_in_progress]()(boolean)
+if (%dttd_main = ^dttd_not_started | %dttd_main >= ^dttd_complete) {
+    return(false);
+}
+return(true);
+
+// Zanik walks the tour with the player: stage 2 and not waiting in the cellar.
+[proc,dttd_touring]()(boolean)
+if (%dttd_main = ^dttd_touring & %dttd_zanik_in_cellar = 0) {
+    return(true);
+}
+return(false);
+
+// Zanik is out with the player from the tour to the hideout.
+[proc,dttd_zanik_out]()(boolean)
+if (%dttd_main >= ^dttd_touring & %dttd_main <= ^dttd_machine & %dttd_zanik_in_cellar = 0) {
+    return(true);
+}
+return(false);
+
+// One line as Zanik, on the chat head of the cave goblin.
+[proc,dttd_zanik](string $text)
+~chatnpc_specific("Zanik", dttd_zanik_follower, $text);
+
+// Two sets of the seven pieces: 'You should get two full sets of HAM robes' (T, Mistag).
+[proc,dttd_has_two_sets]()(boolean)
+if (inv_total(inv, ham_shirt) < 2 | inv_total(inv, ham_robe) < 2 | inv_total(inv, ham_hood) < 2 | inv_total(inv, ham_cloak) < 2 | inv_total(inv, ham_gloves) < 2 | inv_total(inv, ham_boots) < 2 | inv_total(inv, ham_badge) < 2) {
+    return(false);
+}
+return(true);
+
+// The follower beside the player.
+[proc,dttd_spawn_zanik]
+~dttd_remove_zanik;
+npc_add(coord, dttd_zanik_follower, ^max_32bit_int);
+npc_setmode(playerfollow);
+
+// Zanik goes: to wait in the cellar, or to the quest's next scene.
+// No source found: how a follower is told apart from another player's; the npcs of her type in
+// 40 tiles are taken.
+[proc,dttd_remove_zanik]
+npc_findallany(coord, 40, ^vis_off);
+while (npc_findnext = true) {
+    if (npc_type = dttd_zanik_follower | npc_type = dttd_zanik_follower_ham) {
+        npc_del;
+    }
+}
+
+// Mistag (T, "Talking to Mistag"): the start. 2011's wiki: requires The Lost Tribe.
+// 23 Agility and 23 Thieving, boosts allowed (the spec), so the levels are the boosted ones.
+[label,dttd_mistag_talk]
+if (%dttd_main = ^dttd_not_started & %lost_tribe_quest = ^dttd_lost_tribe_complete) {
+    ~chatnpc("<p,neutral>It is good to see you again! The Dorgeshuun Council would like to ask a favour of you, if you are interested.");
+    def_int $option = ~p_choice3("What is this favour?", 1, "Not Right Now", 2, "Accept Quest", 3);
+    if ($option = 1) {
+        ~chatplayer("<p,quiz>What is this favour?");
+        ~chatnpc("<p,neutral>Surface-dwellers have been visiting the mines for some time now, but no Dorgeshuun has yet visited the surface.");
+        ~chatnpc("<p,neutral>We are curious about the surface, and we are also worried about the dangers it poses. We know that Lumbridge is friendly but we are worried that the HAM group may be plotting against us.");
+        ~chatnpc("<p,neutral>We are planning to send an agent to the surface and we would like you to act as a guide.");
+        // The quest overview opens here in T ("ACT:opens=Quest Overview"); 2011's start button
+        // is the choice that follows.
+        @dttd_mistag_choice;
+    } else if ($option = 2) {
+        ~chatplayer("<p,neutral>I'm too busy.");
+        ~chatnpc("<p,sad>Oh dear! Our agent is ready, but the Council will not let an expedition go ahead without a guide. If you reconsider, please let me know!");
+    } else {
+        @dttd_mistag_accept;
+    }
+    return;
+}
+~chatnpc("<p,neutral>It is good to see you again!");
+// No source found: what Mistag answers to the other four options (T lists them as "quest=no",
+// the old quest's own talk: ore, the Dorgeshuun living underground, his arm, the way out).
+
+[label,dttd_mistag_choice]
+def_int $option = ~p_choice2("Not Right Now", 1, "Accept Quest", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>I'm too busy.");
+    ~chatnpc("<p,sad>Oh dear! Our agent is ready, but the Council will not let an expedition go ahead without a guide. If you reconsider, please let me know!");
+} else {
+    @dttd_mistag_accept;
+}
+
+[label,dttd_mistag_accept]
+if (stat(thieving) < ^dttd_thieving | stat(agility) < ^dttd_agility) {
+    // T: the red line "You do not meet the requirements to start : 'Death to the Dorgeshuun'." and
+    // a pop-up with the same words.
+    mes("You do not meet the requirements to start : 'Death to the Dorgeshuun'.");
+    ~mesbox("You do not meet the requirements to start : 'Death to the Dorgeshuun'.");
+    return;
+}
+~chatplayer("<p,neutral>I'll act as a guide.");
+~chatnpc("<p,happy>Thank you!");
+~chatnpc("<p,neutral>In order to get into the HAM base undetected you will both need to go in disguise. You should get two full sets of HAM robes. Once you have them, our agent will meet you in the cellar of Lumbridge castle.");
+%dttd_zanik_in_cellar = 1;
+~dttd_set_progress(^dttd_started);
+
+// Zanik in the Lumbridge Castle cellar (T, "Talking to Zanik in the Lumbridge Castle cellar").
+[opnpc1,dttd_zanik_cellar]
+switch_int (%dttd_main) {
+    case ^dttd_started : @dttd_zanik_first;
+    case ^dttd_touring : @dttd_zanik_rejoin;
+    case ^dttd_tour_done : @dttd_zanik_rejoin;
+    case ^dttd_revived, ^dttd_mill : @dttd_zanik_cellar_revived;
+    case default : @dttd_zanik_rejoin;
+}
+
+[label,dttd_zanik_first]
+if (%dttd_main = ^dttd_started) {
+    ~dttd_zanik_cellar_say("You must be the famous <displayname>!");
+    def_int $o = ~p_choice2("Yes, I'm <displayname>!", 1, "No, I'm not <displayname>.", 2);
+    if ($o = 2) {
+        ~chatplayer("<p,neutral>No, I'm not <displayname>.");
+        ~dttd_zanik_cellar_say("Oh well.");
+        return;
+    }
+    ~chatplayer("<p,happy>Yes, I'm <displayname>!");
+    ~dttd_zanik_cellar_say("Pleased to meet you! I'm Zanik of the Dorgeshuun!");
+    ~dttd_zanik_cellar_say("I can't wait to see the surface! But first you need to get us both sets of HAM robes.");
+} else {
+    ~dttd_zanik_cellar_say("Hi <displayname>! Have you got our disguises yet?");
+}
+if (~dttd_has_two_sets = true) {
+    ~chatplayer("<p,happy>Yes, I have two sets of robes!");
+    @dttd_zanik_take_robes;
+}
+~chatplayer("<p,neutral>Not yet.");
+~dttd_zanik_cellar_say("I'm so looking forward to seeing the surface. But the Council insists that I get the disguise first.");
+@dttd_zanik_robe_questions;
+
+// The questions T hangs on 'not yet' (Where do I get the robes / scared / mark on your forehead).
+[label,dttd_zanik_robe_questions]
+def_int $q = ~p_choice4("Where do I get the robes?", 1, "Aren't you scared of the surface?", 2, "What's that mark on your forehead?", 3, "OK", 4);
+if ($q = 1) {
+    ~chatplayer("<p,quiz>Where do I get the robes?");
+    ~dttd_zanik_cellar_say("How should I know? You're the surface-dweller! Maybe you could steal them from the HAM people or something.");
+    ~dttd_zanik_cellar_say("We'll need two sets of full robes: shirt, robe, hood, cloak, gloves, boots and badge.");
+} else if ($q = 2) {
+    ~chatplayer("<p,quiz>Aren't you scared of the surface?");
+    ~dttd_zanik_cellar_say("Well... a bit. All our legends say it's a terrible place.");
+    ~dttd_zanik_cellar_say("But that's a bad reason to not visit it. Maybe the legends are wrong. Or even if they're right, we should know for sure.");
+    ~dttd_zanik_cellar_say("And I've always wondered... what's beyond the next cave? What's at the end of every tunnel? The surface is a whole new world to explore, and I can't wait!");
+} else if ($q = 3) {
+    ~chatplayer("<p,quiz>What's that mark on your forehead?");
+    ~dttd_zanik_cellar_say("I, er, er...");
+    ~dttd_zanik_cellar_say("To be honest I don't know. It happened when...");
+    ~dttd_zanik_cellar_say("If you don't mind, I'd rather not talk about it now. Maybe once you've shown me some of the surface.");
+} else {
+    ~chatplayer("<p,neutral>OK.");
+    ~dttd_zanik_cellar_say("See you soon!");
+    return;
+}
+@dttd_zanik_robe_questions;
+
+// T, "Before giving Zanik a set of H.A.M. robes" / "After giving": she takes one set.
+[label,dttd_zanik_take_robes]
+if (npc_finduid(%follower_uid) = true) {
+    ~dttd_zanik_cellar_say("You should pick up your pet thingy. It would only get in the way.");
+    return;
+}
+inv_del(inv, ham_shirt, 1);
+inv_del(inv, ham_robe, 1);
+inv_del(inv, ham_hood, 1);
+inv_del(inv, ham_cloak, 1);
+inv_del(inv, ham_gloves, 1);
+inv_del(inv, ham_boots, 1);
+inv_del(inv, ham_badge, 1);
+~dttd_zanik_cellar_say("All right, let's go! I can't wait to see all around Lumbridge!");
+%dttd_zanik_in_cellar = 0;
+~dttd_set_progress(^dttd_touring);
+~dttd_spawn_zanik;
+
+// Zanik waiting to rejoin (T, "If Zanik is waiting to rejoin the player").
+[label,dttd_zanik_rejoin]
+if (%dttd_main = ^dttd_started) {
+    @dttd_zanik_first;
+}
+if (%dttd_main = ^dttd_tour_done) {
+    ~dttd_zanik_cellar_say("Are you ready to go to the HAM cave now?");
+} else {
+    ~dttd_zanik_cellar_say("Are you ready to finish our tour now?");
+}
+def_int $r = ~p_choice2("Yes.", 1, "Not now.", 2);
+if ($r = 2) {
+    ~chatplayer("<p,neutral>Not now.");
+    ~dttd_zanik_cellar_say("Oh well.");
+    return;
+}
+~chatplayer("<p,neutral>Yes.");
+if (npc_finduid(%follower_uid) = true) {
+    ~dttd_zanik_cellar_say("You should pick up your pet thingy. It would only get in the way.");
+    return;
+}
+~dttd_zanik_cellar_say("Well then, let's go!");
+%dttd_zanik_in_cellar = 0;
+~dttd_spawn_zanik;
+
+// The cellar Zanik speaks as her cellar type; the follower as the follower's.
+[proc,dttd_zanik_cellar_say](string $text)
+~chatnpc_specific("Zanik", dttd_zanik_cellar, $text);

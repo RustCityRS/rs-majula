@@ -111,7 +111,9 @@ if ($damage > 0) {
     // Its owner's xp, as for their own hit on this npc (its xp multiplier).
     queue(lore_familiar_xp, 0, scale(%npc_combat_xp_multiplier, 1000, $damage));
 }
-npc_anim(npc_param(defend_anim), 20);
+if (npc_param(defend_anim) ! null) {
+    npc_anim(npc_param(defend_anim), 20);
+}
 npc_queue(2, $damage, 0);
 // The foe turns on the familiar unless it is busy fighting (npc_combat.rs2, npc_retal_ready).
 if (~npc_retal_ready = true & npc_getmode ! opnpc2) {
@@ -168,7 +170,9 @@ def_int $damage = 0;
 if (randominc($attack_roll) > randominc(~npc_defence_roll_specific($damagetype))) {
     $damage = randominc($maxhit);
 }
-npc_anim(npc_param(defend_anim), 20);
+if (npc_param(defend_anim) ! null) {
+    npc_anim(npc_param(defend_anim), 20);
+}
 npc_queue(2, ~combat_hit($damage, ^hitmark_melee, $maxhit), 0);
 // The familiar fights back if it is not fighting: one that only defends itself too.
 if (npc_getmode ! opnpc2 & finduid(%npc_attacking_uid) = true) {

@@ -117,11 +117,13 @@ inv_add(inv, dramen_staff, 1);
 [opheld5,dramen_branch]
 ~destroyslot_text(last_slot, "You can get another branch if you chop the dramen tree underneath Entrana again.");
 
-// The shed's door. Opening it with a dramen staff wielded takes the player to Zanaris.
+// The shed's door. Going in with a dramen staff wielded takes the player to Zanaris. Cache 786's door
+// is on the east edge of 3201,3169, outside: the shed's floor starts at x 3202 (map l50_49), so a player in
+// the door's own column is going in.
 [oploc1,zanarisdoor]
 def_boolean $entering = ~check_axis(coord, loc_coord, loc_angle);
 ~open_and_close_door2(zanarisdoor_open, $entering, nicedoor_open);
-if ($entering = false) {
+if ($entering = true) {
     if (inv_total(worn, dramen_staff) > 0 & map_members = ^true) {
         // R 410s, V: "The world starts to shimmer..." (289's).
         mes("The world starts to shimmer...");
@@ -135,6 +137,9 @@ if ($entering = false) {
         if (%zanaris = ^zanaris_staff_made) {
             queue(zanaris_quest_complete, 0, 0);
         }
+    } else {
+        // Nowt Tool Look At: into the shed itself.
+        ~task_lumbridge_complete(92);
     }
 }
 

@@ -59,6 +59,9 @@ mes("You milk the cow for top-quality milk.");
 
 // Millie Miller, of Mill Lane Mill.
 [opnpc1,millie_the_miller]
+if (~dttd_touring = true) {
+    @dttd_tour_millie;
+}
 ~chatnpc("<p,happy>Hello, adventurer. Welcome to Mill Lane Mill. Can I help you?");
 @millie_miller_menu;
 

@@ -50,6 +50,7 @@ if ($damage > 0 & $poison_severity > 0 & random(4) = 0) { // 1/4 chance to poiso
 }
 
 def_int $delay = ~pvp_ranged_use_weapon($rhand, $ammo);
+~task_lumbridge_shot($ammo);
 anim(%com_attackanim, 0);
 sound_synth(%com_attacksound, 1, 0);
 .sound_synth(%com_attacksound, 1, 0);

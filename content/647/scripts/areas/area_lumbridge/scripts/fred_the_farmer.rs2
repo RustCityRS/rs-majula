@@ -16,6 +16,9 @@
 // who sheared white sheep, not black ones"), and no 647 player can have.
 
 [opnpc1,fred_the_farmer]
+if (~dttd_touring = true) {
+    @dttd_tour_fred;
+}
 if (%sheep = ^sheep_not_started) {
     ~chatnpc("<p,angry>What are you doing on my land? You're not the one who keeps leaving all my gates open and letting out all my sheep are you?");
     @fred_job_not_started;

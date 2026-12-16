@@ -171,6 +171,7 @@ while($i < $amount) {
     $total_cost = calc($total_cost + $added_amt);
     inv_del(inv, coins, $added_amt);
     inv_moveitem_uncert(%shop, inv, $obj, 1);
+    ~task_lumbridge_obtained($obj);
     $i = calc($i + 1);
 }
 wealth_event(^wealth_shop_buy, oc_debugname($obj), $i, $total_cost);
@@ -206,7 +207,9 @@ wealth_event(^wealth_shop_sell, oc_debugname($obj), $sell_amount, $total_value);
 if($total_value > 0) {
     inv_add(inv, coins, $total_value);
 }
-~task_lumbridge_shop_sold($obj);
+if ($sell_amount > 0) {
+    ~task_lumbridge_shop_sold($obj);
+}
 
 [proc,price_mod](inv $inv, int $diff, obj $obj)(int)
 def_int $base = inv_stockbase($inv, $obj);
