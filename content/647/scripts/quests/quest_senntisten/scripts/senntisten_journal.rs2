@@ -1,0 +1,45 @@
+// The Temple at Senntisten's journal, View on the quest list's row (general/scripts/quest_list.rs2).
+// The wording is written from the quest's dialogue (2013 transcript, oldid=8364301); no dated 2011
+// source shows the journal itself.
+[label,questlist_senntisten]
+def_string $text;
+def_int $s = %mah4_main;
+
+if ($s = ^senntisten_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Ali the Wise@dbl@ in|";
+    $text = append($text, "@dre@Nardah@dbl@.");
+    ~quest_journal("The Temple at Senntisten", $text);
+    return;
+}
+if ($s = ^senntisten_complete) {
+    $text = "@str@I spoke to Ali the Wise and learnt of the Temple at Senntisten.|";
+    $text = append($text, "@str@I earned my way into the temple and served Azzanadra.|");
+    $text = append($text, "@str@I returned the Relic to Azzanadra.||");
+    $text = append($text, "@red@QUEST COMPLETE!");
+    ~quest_journal("The Temple at Senntisten", $text);
+    return;
+}
+
+$text = "@str@I have spoken to Ali the Wise about the Temple at Senntisten.|";
+if ($s < ^senntisten_got_certificate) {
+    $text = append($text, "@dbl@I should speak to @dre@Dr Nabanik@dbl@ at the @dre@Digsite@dbl@.");
+} else if ($s = ^senntisten_got_certificate) {
+    $text = append($text, "@str@I have spoken to Dr Nabanik.|");
+    $text = append($text, "@dbl@I should take my @dre@certificate@dbl@ to @dre@Dr Nabanik@dbl@.");
+} else if ($s = ^senntisten_in_temple) {
+    $text = append($text, "@str@I have entered the temple.|");
+    $text = append($text, "@dbl@I should speak to @dre@Azzanadra@dbl@.");
+} else if ($s = ^senntisten_missions_given) {
+    $text = append($text, "@str@I have entered the temple.|");
+    $text = append($text, "@dbl@Azzanadra wants the @dre@Barrows icon@dbl@ and the @dre@Frostenhorn@dbl@.");
+} else if ($s = ^senntisten_items_handed) {
+    $text = append($text, "@str@I have given Azzanadra the Barrows icon and Frostenhorn.|");
+    $text = append($text, "@dbl@I should find the @dre@devious assassin@dbl@ and get the @dre@Relic@dbl@.");
+} else if ($s = ^senntisten_got_relic) {
+    $text = append($text, "@str@I have taken the Relic from the devious assassin.|");
+    $text = append($text, "@dbl@I should bring the @dre@Relic@dbl@ to @dre@Azzanadra@dbl@.");
+} else {
+    $text = append($text, "@str@I have returned the Relic to Azzanadra.|");
+    $text = append($text, "@dbl@I should speak to @dre@Azzanadra@dbl@ for my reward.");
+}
+~quest_journal("The Temple at Senntisten", $text);
