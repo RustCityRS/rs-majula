@@ -462,6 +462,9 @@ fn a_silver_bar_on_lumbridge_s_furnace_casts_holy_symbols() {
         assert_eq!(
             said,
             [
+                // The furnace is Lumbridge's: "Made to Order" (task 114) on the first symbol.
+                #[cfg(before_742)]
+                "You have completed the Task 'Made to Order' in the Medium Lumbridge/Draynor set!",
                 "You make a Holy Symbol of Saradomin",
                 "You make a Holy Symbol of Saradomin"
             ],
@@ -556,6 +559,8 @@ fn a_needle_on_leather_asks_in_2011_s_make_x_and_makes_gloves() {
         assert_eq!(backpack.total(gloves), 1, "the game said {said:?}");
         assert_eq!(backpack.total(leather), 1, "one made");
         assert_eq!(player.stats.xp[CRAFTING] - xp, 138, "13.8 xp");
+        let mut said = said;
+        said.retain(|m| !rs_test::talk::is_task_line(m));
         assert_eq!(said, ["You make a pair of Leather Gloves."]);
     });
 }

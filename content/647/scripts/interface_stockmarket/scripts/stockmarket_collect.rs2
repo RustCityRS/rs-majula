@@ -80,6 +80,7 @@ if ($fits < $count) {
     inv_delslot($box, $space);
 }
 inv_add(inv, $take, $fits);
+~task_lumbridge_obtained($take);
 if (stockmarket_isofferfinished($slot) = true & %varplayer_1112 = $slot) {
     if (inv_getobj($box, 0) = null & inv_getobj($box, 1) = null) {
         %varplayer_1112 = -1;

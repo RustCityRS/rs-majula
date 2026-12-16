@@ -1,0 +1,311 @@
+// The Lumbridge and Draynor Tasks' rewards (2011), and the coins every Task pays: the three taskmasters, Explorer
+// Jack (Beginner), Bob (Easy) and Ned (Medium). The words are recordings': qAgWJh4wpVc (2011-02-10, @303-317) Jack's,
+// _q9FB4kCloM (2011-03-23, @444-462) Bob's, lfX9SAFI4lE (2011-05-01, @362-380) Ned's. The Hard set's reward waits for
+// its Tasks.
+//
+// Which of cache 786's vars 2011 kept these in no source says. They sit here in those no other script uses: varbits
+// 4940, 4944 and 4945, the three sets' rewards claimed, and 8602, the Tasks already paid for (beside 8601, the Tasks done).
+
+// Whether every Task of set $set (enum_3487) and difficulty $difficulty (enum_3488) is done. A set's list
+// (enum_3482's first, struct param_1269 the next; see task_refresh) also has Tasks of other sets.
+[proc,task_set_done](int $set, int $difficulty)(boolean)
+def_int $index = enum(int, int, enum_3482, $set);
+def_struct $task = null;
+while ($index ! 4091 & $index ! 450 & $index ! 4094) {
+    $task = enum(int, struct, enum_3483, $index);
+    if (struct_param($task, param_1293) = $set & struct_param($task, param_1272) = $difficulty) {
+        if (~task_done($index) = false) {
+            return(false);
+        }
+    }
+    $index = struct_param($task, param_1269);
+}
+return(true);
+
+// The box a set's last Task brings, its words also in the chat (the recordings above; the Medium set's are the others'
+// pattern with the place its Tasks' reward text gives, struct_1220).
+[queue,task_set_finished](int $difficulty)
+def_string $text;
+switch_int ($difficulty) {
+    case 1 : $text = "Congratulations! You have completed all of the Beginner Tasks in the Lumbridge and Draynor set. Speak to Explorer Jack in Lumbridge to claim your reward.";
+    case 2 : $text = "Congratulations! You have completed all of the Easy Tasks in the Lumbridge and Draynor set. Speak to Bob in Bob's Axes in Lumbridge to claim your reward.";
+    case 3 : $text = "Congratulations! You have completed all of the Medium Tasks in the Lumbridge and Draynor set. Speak to Ned in Draynor Village to claim your reward.";
+    case default : return;
+}
+mes($text);
+~mesbox($text);
+
+// Explorer's ring $level: cache 786 names ring 1 (the Beginner set's) "easy", and so on up.
+[proc,explorers_ring](int $level)(namedobj)
+switch_int ($level) {
+    case 1 : return(atlum_ring_easy);
+    case 2 : return(atlum_ring_med);
+    case default : return(atlum_ring_hard);
+}
+
+[proc,explorers_lamp](int $level)(namedobj)
+switch_int ($level) {
+    case 1 : return(atlum_easy_lamp);
+    case 2 : return(atlum_med_lamp);
+    case default : return(atlum_hard_lamp);
+}
+
+[proc,lumbridge_reward_claimed](int $level)(boolean)
+switch_int ($level) {
+    case 1 : if (%varplayerbit_4940 = 1) return(true);
+    case 2 : if (%varplayerbit_4944 = 1) return(true);
+    case 3 : if (%varplayerbit_4945 = 1) return(true);
+}
+return(false);
+
+// The set is done and its reward not given yet. A higher ring replaces the one below, so the one below comes first.
+[proc,lumbridge_reward_due](int $level)(boolean)
+if (~lumbridge_reward_claimed($level) = true) {
+    return(false);
+}
+if ($level > 1 & ~lumbridge_reward_claimed(sub($level, 1)) = false) {
+    return(false);
+}
+return(~task_set_done(1, $level));
+
+// The player's ring is this taskmaster's and is nowhere to be found.
+[proc,explorers_ring_lost](int $level)(boolean)
+if (~lumbridge_reward_claimed($level) = false | ~lumbridge_reward_claimed(add($level, 1)) = true) {
+    return(false);
+}
+def_namedobj $ring = ~explorers_ring($level);
+if (inv_total(inv, $ring) > 0 | inv_total(worn, $ring) > 0 | inv_total(bank, $ring) > 0) {
+    return(false);
+}
+return(true);
+
+// Whether taskmaster $level has anything for the player.
+[proc,taskmaster_due](int $level)(boolean)
+if (%varplayerbit_8601 > %varplayerbit_8602) {
+    return(true);
+}
+if (~explorers_ring_lost($level) = true) {
+    return(true);
+}
+return(~lumbridge_reward_due($level));
+
+[proc,give_explorers_reward](int $level)(boolean)
+def_namedobj $ring = ~explorers_ring($level);
+def_int $space = inv_freespace(inv);
+if ($level > 1) {
+    $space = add($space, inv_total(inv, ~explorers_ring(sub($level, 1))));
+}
+if ($space < 2) {
+    mes("You don't have enough inventory space.");
+    return(false);
+}
+if ($level > 1) {
+    def_namedobj $old = ~explorers_ring(sub($level, 1));
+    inv_del(inv, $old, ^max_32bit_int);
+    inv_del(worn, $old, ^max_32bit_int);
+    inv_del(bank, $old, ^max_32bit_int);
+}
+switch_int ($level) {
+    case 1 :
+        %varplayerbit_4940 = 1;
+        %emote_atlum = 1;
+    case 2 : %varplayerbit_4944 = 1;
+    case 3 : %varplayerbit_4945 = 1;
+}
+inv_add(inv, $ring, 1);
+inv_add(inv, ~explorers_lamp($level), 1);
+return(true);
+
+// What taskmaster $level has for the player, in turn: the set's reward, a lost ring, the Tasks' coins, and the menu
+// the recordings' talks end on.
+[proc,taskmaster_claim](int $level)
+if (~lumbridge_reward_due($level) = true) {
+    def_boolean $given = false;
+    switch_int ($level) {
+        case 1 : $given = ~taskmaster_reward_jack;
+        case 2 : $given = ~taskmaster_reward_bob;
+        case 3 : $given = ~taskmaster_reward_ned;
+    }
+    if ($given = false) {
+        return;
+    }
+} else if (~explorers_ring_lost($level) = true) {
+    if (inv_freespace(inv) < 1) {
+        mes("You don't have enough inventory space.");
+        return;
+    }
+    inv_add(inv, ~explorers_ring($level), 1);
+    ~chatnpc("<p,happy>There you go.");
+}
+if (%varplayerbit_8601 > %varplayerbit_8602) {
+    ~taskmaster_coins;
+}
+if (~p_choice2_header("Tell me about the Task System.", 1, "Sorry, I was just leaving.", 2, "Choose an option:") = 1) {
+    ~chatplayer("<p,quiz>Tell me about the Task System.");
+    return;
+}
+~chatplayer("<p,neutral>Sorry, I was just leaving.");
+
+// The Tasks' coins: 10 for each of the first ten, 40 to the 25th, 160 to the 50th, 640 to the 100th and 2560 after
+// (the recordings' sums: 72 unpaid Tasks are "You receive 18780 coins.").
+[proc,task_coins_due]()(int)
+def_int $coins = 0;
+def_int $i = %varplayerbit_8602;
+while ($i < %varplayerbit_8601) {
+    if ($i < 10) {
+        $coins = add($coins, 10);
+    } else if ($i < 25) {
+        $coins = add($coins, 40);
+    } else if ($i < 50) {
+        $coins = add($coins, 160);
+    } else if ($i < 100) {
+        $coins = add($coins, 640);
+    } else {
+        $coins = add($coins, 2560);
+    }
+    $i = add($i, 1);
+}
+return($coins);
+
+[proc,taskmaster_coins]
+~chatnpc("<p,happy>I have Task rewards for you.");
+def_int $to = ~p_choice2_header("Inventory.", 1, "Bank.", 2, "Where would you like the items sent?");
+def_int $coins = ~task_coins_due;
+if ($to = 1) {
+    if (inv_itemspace(inv, coins, $coins, inv_size(inv)) = false) {
+        mes("You don't have enough inventory space.");
+        return;
+    }
+    ~chatnpc("<p,happy>I'll just fill your inventory with what you need, then.");
+    // The boxes let the backpack change.
+    if (inv_itemspace(inv, coins, $coins, inv_size(inv)) = false) {
+        mes("You don't have enough inventory space.");
+        return;
+    }
+    inv_add(inv, coins, $coins);
+} else if (~bank_add(coins, $coins, ^true) = false) {
+    return;
+}
+%varplayerbit_8602 = %varplayerbit_8601;
+mes("You receive <tostring($coins)> coins.");
+// Must Be Funny in a Rich Man's World (384).
+if (%varplayerbit_8544 = 0) {
+    %varplayerbit_8544 = 1;
+    ~task_complete(384);
+}
+~chatnpc("<p,happy>There you go.");
+
+// Bob and Ned keep their own talk behind a menu while there is something to claim: "What would you like to talk
+// about?" (Ned, I7lbQxahe_w, 2011-04-22, whose player has Tasks to claim; 2011 recordings of either with nothing to
+// claim go straight to their talk). True when the talk was about Tasks.
+[proc,taskmaster_topic](int $level)(boolean)
+if (~taskmaster_due($level) = false) {
+    return(false);
+}
+if (~p_choice2_header("About the Task System...", 1, "Talk about something else.", 2, "What would you like to talk about?") = 2) {
+    return(false);
+}
+~taskmaster_claim($level);
+return(true);
+
+// Explorer Jack in his house. His menu's "Myths of the White Lands." waits for that miniquest.
+[opnpc1,atlum_explorer_jack]
+if (~p_choice2_header("About the Task System...", 1, "Actually, never mind.", 2, "What do you wish to ask about?") = 2) {
+    ~chatplayer("<p,neutral>Actually, never mind.");
+    return;
+}
+~taskmaster_claim(1);
+
+[opnpc3,atlum_explorer_jack] ~taskmaster_claim(1);
+
+[proc,taskmaster_reward_jack]()(boolean)
+~chatplayer("<p,happy>I think I've finished all of the Beginner Tasks in the Lumbridge set.");
+~chatnpc("<p,happy>You have? Oh, well done! We'll make an explorer of you yet.");
+~chatplayer("<p,quiz>Thank you. Is there a reward?");
+~chatnpc("<p,happy>Ah, yes indeed.");
+if (~give_explorers_reward(1) = false) {
+    return(false);
+}
+~chatnpc("<p,neutral>Having completed the beginner tasks, you have been granted the ability to use the Explorer emote to show to your friends.");
+~chatnpc("<p,neutral>I have also given you an explorer's ring. Now, this is more than just any old ring. Aside from looking good, it also has magical properties giving you a small but useful boost to your Magic and Prayer.");
+~chatnpc("<p,neutral>Your ring has the ability to restore some of your run energy to you.");
+~chatnpc("<p,neutral>For each of the first three sections of the diary you complete, your ring will gain an extra charge; so the ring you receive from the medium level tasks will have 3 charges for example.");
+~chatnpc("<p,neutral>If they should run out, the ring is recharged by the sun each day, so you will be able to use it again tomorrow and so on.");
+~chatnpc("<p,neutral>As an extra reward, you can have this old magical lamp to help with your skills. I was going to use it myself, but I don't really need it.");
+~chatplayer("<p,happy>Thanks very much.");
+~chatnpc("<p,neutral>If you should lose your ring, come back to see me and I'm sure I'll have another. Now, did you have anything further to ask?");
+return(true);
+
+[proc,taskmaster_reward_bob]()(boolean)
+~chatplayer("<p,happy>I've finished all the easy tasks in the Lumbridge set.");
+~chatnpc("<p,neutral>Ah, a worthy endeavor, to say the least.");
+~chatplayer("<p,quiz>Thanks. Was there a reward?");
+~chatnpc("<p,neutral>A reward? Yes indeed. I can upgrade your ring for you.");
+if (~give_explorers_reward(2) = false) {
+    return(false);
+}
+~mesbox("Bob takes your ring and hands you another one in its stead.");
+~chatnpc("<p,neutral>There. I think you will find this ring more suited to an adventurer of your talents.");
+~chatnpc("<p,neutral>It possesses all of your previous ring's functions, with the added bonus of an extra run energy charge as well as 30 charges of the Low Alchemy spell!");
+~chatnpc("<p,neutral>This spell will allow you to transform certain items in your inventory into coins.");
+~chatnpc("<p,happy>You can't say fairer than free money now, eh?");
+~chatnpc("<p,neutral>Not only that, but if you decide to do some Runecrafting, then wearing this ring will give you a chance of getting extra runes when crafting fire, earth, air or water runes.");
+~chatnpc("<p,neutral>I tell you, adventurers these days are spoilt rotten. Why, in my day...(mumble)...dragons...(mumble)...bare hands.");
+~chatplayer("<p,quiz>Um.");
+~chatnpc("<p,neutral>Oh, sorry! I got a little distracted there. Now, as an extra reward, I have also given you a magical lamp to help with your skills.");
+~chatplayer("<p,happy>Thanks very much! What happens if I lose the new ring?");
+~chatnpc("<p,neutral>Well, I would hope that you put a bit more pride in your possessions than that. If you do lose it, come back to me and I'll give you another. Now, anything else?");
+return(true);
+
+[proc,taskmaster_reward_ned]()(boolean)
+~chatplayer("<p,happy>I've completed all the medium tasks in the Lumbridge set.");
+~chatnpc("<p,happy>I can imagine! I expect you'll be wanting a reward, eh?");
+~chatplayer("<p,happy>Yes, please.");
+~chatnpc("<p,happy>It looks as though you've done a large amount of exploring, so I'll reward you well for your work.");
+~chatplayer("<p,happy>Great! Thanks.");
+if (~give_explorers_reward(3) = false) {
+    return(false);
+}
+~mesbox("Ned hands you a brighter, gold version of the Explorer's Ring.");
+~chatnpc("<p,neutral>Now, as before, this ring will retain all the functions of your last two rings, however, this one is even better.");
+~chatnpc("<p,neutral>Not only do you get a third and final run energy charge, but this particular ring was blessed by the Farming patch spirit herself! You might see her if you hang around Farming patches for a little while.");
+~chatnpc("<p,neutral>She gets anxious about people loitering or something odd like that.");
+~chatnpc("<p,happy>Anyway, this ring allows you to travel on the dual-cabbageway!");
+~chatplayer("<p,quiz>Travel on the what?");
+~chatnpc("<p,neutral>Dual-cabbageway. It's a very secret method of travel not widely known across these lands. Using this ring will allow you to travel to the cabbage fields south of Falador.");
+~chatplayer("<p,happy>That sounds amazing.");
+~chatnpc("<p,happy>Well, you deserve it. Congratulations on completing all your tasks, my friend.");
+~chatplayer("<p,happy>Wow, thanks!");
+~chatnpc("<p,neutral>You can also have this old lamp. I don't need it any more - I'm getting too old for adventuring myself. Now, if you should happen to lose that ring, you may come back to me to reclaim it. Anything else?");
+return(true);
+
+// The antique lamps, on the genie lamp's screen (general/scripts/xplamp/xplamp.rs2): 500, 1,000 and 1,500 experience in
+// any stat.
+[opheld1,atlum_easy_lamp] @explorers_lamp_rub(^xplamp_lamp_explorer1);
+[opheld1,atlum_med_lamp] @explorers_lamp_rub(^xplamp_lamp_explorer2);
+[opheld1,atlum_hard_lamp] @explorers_lamp_rub(^xplamp_lamp_explorer3);
+
+[label,explorers_lamp_rub](int $lamp)
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = $lamp;
+if_openmain(interface_134);
+
+[label,explorers_lamp_confirm](stat $stat)
+def_int $level = calc(%temp - ^xplamp_lamp_explorer1 + 1);
+def_namedobj $lamp = ~explorers_lamp($level);
+%if1 = ^xplamp_none;
+%temp = ^xplamp_lamp_genie;
+if_close;
+if (inv_total(inv, $lamp) = 0) {
+    return;
+}
+inv_del(inv, $lamp, 1);
+def_int $xp = multiply($level, 500);
+stat_advance($stat, multiply($xp, 10));
+sound_synth(found_gem, 1, 0);
+~mesbox("@dbl@Your wish has been granted!|You have been awarded <tostring($xp)> <enum(stat, string, stat_names, $stat)> experience!");
+
+[opheld5,atlum_easy_lamp] ~destroyslot_text(last_slot, "Are you sure you want to destroy the lamp? You won't be able to get another one.");
+[opheld5,atlum_med_lamp] ~destroyslot_text(last_slot, "Are you sure you want to destroy the lamp? You won't be able to get another one.");
+[opheld5,atlum_hard_lamp] ~destroyslot_text(last_slot, "Are you sure you want to destroy the lamp? You won't be able to get another one.");
