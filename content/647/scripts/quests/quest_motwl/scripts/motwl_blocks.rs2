@@ -32,7 +32,7 @@ def_int $dz = calc(coordz($stone) - coordz(coord));
 if (coordy($stone) ! coordy(coord)) {
     return;
 }
-if (($dx = 0 & ($dz = 1 | $dz = -1)) = false & ($dz = 0 & ($dx = 1 | $dx = -1)) = false) {
+if (abs($dx) + abs($dz) ! 1) {
     return;
 }
 def_coord $to = movecoord($stone, $dx, 0, $dz);
