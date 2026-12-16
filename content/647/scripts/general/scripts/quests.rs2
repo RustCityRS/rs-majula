@@ -103,6 +103,9 @@ if (%doricquest = ^doric_complete) {
 if (%varplayerbit_6178 = ^rag_complete) {
     $questpoints = add($questpoints, ^rag_questpoints);
 }
+if (%smki = ^smoking_complete) {
+    $questpoints = add($questpoints, ^smoking_questpoints);
+}
 if (%cookquest = ^cook_complete) {
     $questpoints = add($questpoints, ^cook_questpoints); 
 }
