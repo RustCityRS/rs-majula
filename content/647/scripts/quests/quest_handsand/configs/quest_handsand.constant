@@ -42,3 +42,17 @@
 ^handsand_betty_shop = 0_47_50_8_59
 ^handsand_betty_doorway = 0_47_50_9_59
 ^handsand_betty_counter = 0_47_50_5_58
+
+// No source found: our own stage values and forms. The serum has been poured in Sandy's coffee
+// (70), the magical orb has been rubbed and records (80), Sandy has told all and the orb is full (90).
+^handsand_mug = 70
+^handsand_recording = 80
+^handsand_confession = 90
+// handsand_sandy_multi (varbit 1535, varp 636 bits 0-1): form 0 Sandy at his desk (handsand_sandy0),
+// form 1 Sandy looking out of the window (handsand_sandy1). handsand_coffee_multi (varbit 1536, bit
+// 2): form 0 the mug (handsand_coffee), form 1 the bare table (handsand_table). The cache has no
+// meaning for the forms; these are read off the npc and loc names.
+^handsand_sandy_desk = 0
+^handsand_sandy_window = 1
+^handsand_coffee_mug = 0
+^handsand_coffee_drunk = 1

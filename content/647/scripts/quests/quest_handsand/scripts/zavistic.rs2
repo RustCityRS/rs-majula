@@ -52,6 +52,9 @@ inv_del(inv, handsand_beerhand, 1);
 ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Well.... Ask Bert about the long hours he's been working, that sounds suspicious to me. Digging things up at all hours of the day isn't natural.");
 
 [opnpc1,handsand_sandy]
+if (%handsand_quest > ^handsand_orb | (%handsand_quest = ^handsand_orb & inv_total(inv, handsand_truthserum) > 0)) {
+    @handsand_sandy_orb;
+}
 if (%handsand_quest = ^handsand_bert_rota) {
     ~chatplayer("<p,neutral>Hello Sir, do you run the Sand Corp?");
     ~chatnpc("<p,neutral>Who wants to know?");
