@@ -452,6 +452,10 @@ fn the_yetis_scream_throws_the_player_back_and_the_third_try_sets_the_hint() {
         assert_eq!(hint_tries(engine, &client), 0);
         for tries in 1..=3 {
             client.move_gameclick(1984 + 30, 5696 + 23);
+            for t in 0..8 {
+                settle(engine, &mut client, 1);
+                eprintln!("DBG tick {t} {:?} main {} room {}", coord_of(engine, &client), main_stage(engine, &client), room(engine, &client));
+            }
             settle(engine, &mut client, 25);
             // Back at room 6's start, the stones loosened, the tries counted.
             assert_eq!(coord_of(engine, &client), (1984 + 18, 0, 5696 + 23));
@@ -473,7 +477,7 @@ fn stone_at(engine: &Engine, x: u16, z: u16) -> Option<u16> {
         .flatten()
         .find(|n| {
             let c = n.npc.pathing.coord;
-            n.npc.uid.id() == id && (c.x(), c.z()) == (1984 + x, 5696 + z)
+            n.npc.active && n.npc.uid.id() == id && (c.x(), c.z()) == (1984 + x, 5696 + z)
         })
         .map(|n| n.npc.uid.nid())
 }
