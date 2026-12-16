@@ -562,3 +562,128 @@ fn droalak_gives_the_scroll() {
         no_errors(engine);
     });
 }
+
+// Part 4: Dron and Blanin (Rellekka).
+
+/// `^making_history_warr_*`: varp bits 6-8.
+const WARR_BLANIN: i32 = 1;
+const WARR_FACTS: i32 = 2;
+const WARR_STORY: i32 = 3;
+
+fn warr(engine: &Engine, client: &HarnessClient) -> i32 {
+    (raw(engine, client) >> 6) & 7
+}
+
+#[test]
+fn dron_sends_the_player_to_blanin() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_dron_none", true, STARTED);
+        let t = talk_ghost(engine, &mut client, "makinghistory_dron", &[]);
+        says(&t, &["Look, I don't have time for weaklings, if you want conversation, talk to my brother Blanin!"]);
+        assert_eq!(warr(engine, &client), WARR_BLANIN);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn blanin_gives_the_facts_and_repeats_them() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_blanin", true, STARTED | (WARR_BLANIN << 6));
+        let t = talk_ghost(engine, &mut client, "makinghistory_blanin", &[]);
+        says(
+            &t,
+            &[
+                "That I am. Why? Has he killed one of your family?",
+                "his, erm... pet cat is called Fluffy.",
+                "Dron won't talk to anyone unless they know him well - he's a secretive guy.",
+            ],
+        );
+        assert_eq!(warr(engine, &client), WARR_FACTS);
+        let t = talk_ghost(engine, &mut client, "makinghistory_blanin", &[]);
+        says(&t, &["Making progress?", "Just remember those points when you speak to Dron."]);
+        assert_eq!(warr(engine, &client), WARR_FACTS);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_right_answers_get_dron_to_tell_the_story() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_dron_quiz", true, STARTED | (WARR_FACTS << 6));
+        let t = talk_ghost(
+            engine,
+            &mut client,
+            "makinghistory_dron",
+            &[
+                "I'm after important answers.",
+                "Why, you're the famous warrior Dron!",
+                "An iron mace.",
+                "Breakfast.",
+                "Lunch.",
+                "Bunnies.",
+                "Red.",
+                "36.",
+                "8.",
+                "Fifth and Fourth",
+                "Northeast side of town",
+                "Blanin.",
+                "Fluffy.",
+                "12, but what does that have to do with anything?",
+            ],
+        );
+        says(
+            &t,
+            &[
+                "Everything! Besides, it's 13!",
+                "Very well, you seem to know me quite well, I'll answer your questions best I can.",
+                "They both then decided to unite under Guthix.",
+                "BE GONE!",
+            ],
+        );
+        assert_eq!(warr(engine, &client), WARR_STORY);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_wrong_answer_ends_the_talk() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_dron_wrong", true, STARTED | (WARR_FACTS << 6));
+        let t = talk_ghost(
+            engine,
+            &mut client,
+            "makinghistory_dron",
+            &[
+                "I'm after important answers.",
+                "Why, you're the famous warrior Dron!",
+                "An iron axe.",
+            ],
+        );
+        assert!(
+            ["Don't waste my time!", "Leave me alone!", "Wrong, wrong, wrong", "You know nothing"].iter().any(|l| t.said(l)),
+            "{:?}",
+            t.texts
+        );
+        assert!(!t.said("What do I usually eat for tea?"));
+        assert_eq!(warr(engine, &client), WARR_FACTS);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn dron_and_blanin_after_the_story() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_dron_after", true, STARTED | (WARR_STORY << 6));
+        let t = talk_ghost(engine, &mut client, "makinghistory_dron", &[]);
+        says(&t, &["You have your answers, now go away!"]);
+        let t = talk_ghost(engine, &mut client, "makinghistory_blanin", &[]);
+        says(&t, &["That's one less thing to worry about.", "Glad I could help."]);
+        assert_eq!(warr(engine, &client), WARR_STORY);
+        no_errors(engine);
+    });
+}
