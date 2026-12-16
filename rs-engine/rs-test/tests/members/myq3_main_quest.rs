@@ -101,7 +101,7 @@ fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
 }
 
 /// Sets every skill to `level` (base and current).
-fn set_levels(engine: &mut Engine, client: &HarnessClient, level: u8) {
+fn set_levels(engine: &mut Engine, client: &HarnessClient, level: u16) {
     let player = engine.harness_player_mut(client.pid).unwrap();
     for skill in 0..player.stats.levels.len() {
         player.stats.levels[skill] = level;
@@ -218,7 +218,7 @@ fn at_loc(
             }
         }
     }
-    stands.sort_by_key(|&(x, z)| (x.abs_diff(at.0) + z.abs_diff(at.1)));
+    stands.sort_by_key(|&(x, z)| x.abs_diff(at.0) + z.abs_diff(at.1));
     let o = item.map(|name| id(engine, "obj", name));
     for (sx, sz) in stands {
         engine.harness_telejump(client.pid, sx, 0, sz);

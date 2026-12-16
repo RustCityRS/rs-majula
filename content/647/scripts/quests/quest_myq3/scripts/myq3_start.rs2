@@ -33,6 +33,9 @@ if (%myq3_main_quest ! ^myq3_not_started) {
 [label,myq3_veliaf_help]
 ~chatplayer("<p,quiz>Is there something I can do to help out?");
 ~chatnpc("<p,neutral>Well, we've been thinking of scouting a route into the Sanguinesti region for some time now. Are you interested to learn more details? Would you like to take this quest on?");
+if (~myq3_requirements_met = false) {
+    return;
+}
 @multi2("Accept Quest", myq3_veliaf_accept, "Not Right Now", myq3_veliaf_decline);
 
 [label,myq3_veliaf_decline]
@@ -72,3 +75,37 @@ settimer(myq3_vyrewatch, 5);
 
 [label,myq3_veliaf_thanks]
 ~chatplayer("<p,neutral>Okay, thanks.");
+
+// Requirements: the 2011-06-04 quest page (skills 5 Construction, 20 Mining, 22 Thieving, 26 Agility,
+// 32 Crafting, 33 Magic, 40 Strength; In Aid of the Myreque is the gate in myreque2_veliaf.rs2, which
+// only reaches this script once it is complete). UNSOURCED: the refusal wording (the transcript has none).
+[proc,myq3_requirements_met]
+if (stat_base(construction) < 5) {
+    ~mesbox("You need at least 5 Construction to take on this quest.");
+    return(false);
+}
+if (stat_base(mining) < 20) {
+    ~mesbox("You need at least 20 Mining to take on this quest.");
+    return(false);
+}
+if (stat_base(thieving) < 22) {
+    ~mesbox("You need at least 22 Thieving to take on this quest.");
+    return(false);
+}
+if (stat_base(agility) < 26) {
+    ~mesbox("You need at least 26 Agility to take on this quest.");
+    return(false);
+}
+if (stat_base(crafting) < 32) {
+    ~mesbox("You need at least 32 Crafting to take on this quest.");
+    return(false);
+}
+if (stat_base(magic) < 33) {
+    ~mesbox("You need at least 33 Magic to take on this quest.");
+    return(false);
+}
+if (stat_base(strength) < 40) {
+    ~mesbox("You need at least 40 Strength to take on this quest.");
+    return(false);
+}
+return(true);

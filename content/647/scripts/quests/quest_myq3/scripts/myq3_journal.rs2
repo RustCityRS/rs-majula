@@ -13,6 +13,12 @@ if ($s >= ^myq3_complete) {
     return;
 }
 $text = "@str@I spoke to Veliaf Hurtz in Burgh de Rott.|@dbl@I need to find a way into the @dre@Sanguinesti region@dbl@ and make contact with|@dbl@the Sanguinesti order of the @dre@Myreque@dbl@.|";
+if ($s >= ^myq3_ral_told) {
+    $text = append($text, "@str@I found a way into the Sanguinesti region and spoke to Old Man Ral.|");
+}
+if ($s >= ^myq3_hideout_found) {
+    $text = append($text, "@str@I found the Myreque hideout in Meiyerditch.|");
+}
 ~quest_journal("The Darkness of Hallowvale", $text);
 
 [proc,myq3_set_progress](int $stage)
