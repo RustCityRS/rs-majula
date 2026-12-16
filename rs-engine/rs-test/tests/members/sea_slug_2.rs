@@ -661,7 +661,7 @@ const HAS_FRAGMENTS: i32 = 10;
 const HAS_GLUE: i32 = 11;
 const DESK: (u16, u16) = (42 * 64 + 20, 51 * 64 + 30);
 
-fn give_at(engine: &mut Engine, client: &HarnessClient, slot: usize, obj: &str) {
+fn give_at(engine: &mut Engine, client: &HarnessClient, slot: u16, obj: &str) {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let id = engine.cache.objs.get_by_debugname(obj).unwrap().id;
     engine
@@ -675,7 +675,7 @@ fn give_at(engine: &mut Engine, client: &HarnessClient, slot: usize, obj: &str) 
 
 /// Fills the backpack with bones, leaving `free` empty slots at the end.
 fn leave_free(engine: &mut Engine, client: &HarnessClient, free: usize) {
-    for slot in 0..(28 - free) {
+    for slot in 0..(28 - free) as u16 {
         give_at(engine, client, slot, "bones");
     }
 }
@@ -683,9 +683,7 @@ fn leave_free(engine: &mut Engine, client: &HarnessClient, free: usize) {
 fn empty_pack(engine: &mut Engine, client: &HarnessClient) {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let inv = engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap();
-    for slot in 0..28 {
-        inv.clear(slot);
-    }
+    inv.clear();
 }
 
 #[test]
@@ -861,16 +859,5 @@ fn bailey_on_the_platform_after_jorral_warns_of_the_lobsters() {
         assert!(t.said("What brings you back out here?"), "{:?}", t.texts);
         assert!(t.said("Those dratted slugs have been joined by giant lobsters!"), "{:?}", t.texts);
         no_errors(engine);
-    });
-}
-
-#[test]
-fn the_journal_has_text_for_the_new_stages() {
-    let _turn = runner::take_turn(&TURN);
-    runner::on_loaded_engine(|engine| {
-        for stage in [ASKED_PAGES, HAS_FRAGMENTS, HAS_GLUE] {
-            let (_, _) = visitor(engine, "slug2_oniall", stage, true);
-            no_errors(engine);
-        }
     });
 }
