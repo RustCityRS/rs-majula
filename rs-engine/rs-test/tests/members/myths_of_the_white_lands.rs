@@ -411,3 +411,145 @@ fn studying_the_instruction_wall_lets_the_pipe_be_shouted_into() {
         assert!(engine.script_errors.take().is_empty());
     });
 }
+
+// ---- Part 4: the block-pushing room and the crevices ----
+
+/// `motwl_temp`: varp 1366; `motwl_hint` is its bits 3-4.
+fn hint_tries(engine: &Engine, client: &HarnessClient) -> i32 {
+    (engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(1366)
+        .as_int()
+        >> 3)
+        & 0x3
+}
+
+/// Squeezes through the cave entrance so the floor's slide is armed, then stands the player in
+/// room 6 (the room tracked by the stage's varp bits 7-9).
+fn enter_room_six(engine: &mut Engine, client: &mut HarnessClient, stage: i32, x: u16, z: u16) {
+    engine.harness_telejump(client.pid, 2048 + 45, 0, 5760 + 35);
+    settle(engine, client, 3);
+    let loc = loc_id(engine, "motwl_crevice_entrance");
+    client.op_loc(1, 2048 + 46, 5760 + 35, loc);
+    settle(engine, client, 10);
+    set_varp_1365(engine, client, stage | (6 << 7));
+    engine.harness_telejump(client.pid, 1984 + x, 0, 5696 + z);
+    settle(engine, client, 3);
+}
+
+#[test]
+fn the_yetis_scream_throws_the_player_back_and_the_third_try_sets_the_hint() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_scream");
+        enter_room_six(engine, &mut client, 5, 29, 23);
+        assert_eq!(hint_tries(engine, &client), 0);
+        for tries in 1..=3 {
+            client.move_gameclick(1984 + 30, 5696 + 23);
+            settle(engine, &mut client, 25);
+            // Back at room 6's start, the stones loosened, the tries counted.
+            assert_eq!(coord_of(engine, &client), (1984 + 18, 0, 5696 + 23));
+            assert_eq!(main_stage(engine, &client), 10);
+            assert_eq!(room(engine, &client), 6);
+            assert_eq!(hint_tries(engine, &client), tries);
+        }
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// The npc id of the `motwl_stone` standing on the given tile of map square 31_89.
+fn stone_at(engine: &Engine, x: u16, z: u16) -> Option<u16> {
+    let id = engine.cache.npcs.get_by_debugname("motwl_stone").unwrap().id;
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| {
+            let c = n.npc.pathing.coord;
+            n.npc.uid.id() == id && (c.x(), c.z()) == (1984 + x, 5696 + z)
+        })
+        .map(|n| n.npc.uid.nid())
+}
+
+#[test]
+fn pushing_both_blocks_into_the_niches_sets_their_varbits_and_the_stage() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_blocks");
+        set_varp_1365(engine, &client, 5 | (6 << 7));
+        // Before the scream the blocks do not move.
+        engine.harness_telejump(client.pid, 1984 + 21, 0, 5696 + 20);
+        settle(engine, &mut client, 3);
+        let nid = stone_at(engine, 21, 21).expect("the first block stands at 21,21");
+        client.op_npc(1, nid);
+        settle(engine, &mut client, 6);
+        assert!(stone_at(engine, 21, 21).is_some());
+        assert_eq!(coord_of(engine, &client), (1984 + 21, 0, 5696 + 20));
+        // After it they slide one tile a push, away from the player, into the niche at 21,30.
+        set_varp_1365(engine, &client, 10 | (6 << 7));
+        for z in 22..=30 {
+            let nid = stone_at(engine, 21, z - 1).expect("the block is where it was pushed to");
+            client.op_npc(1, nid);
+            settle(engine, &mut client, 6);
+            assert_eq!(coord_of(engine, &client), (1984 + 21, 0, 5696 + z - 2));
+        }
+        assert!(stone_at(engine, 21, 30).is_none(), "the block fills the niche");
+        assert_eq!((varp_1365(engine, &client) >> 10) & 3, 1);
+        assert_eq!(main_stage(engine, &client), 10);
+        // The second block, from 24,18 north to the niche at 24,30.
+        engine.harness_telejump(client.pid, 1984 + 24, 0, 5696 + 17);
+        settle(engine, &mut client, 3);
+        for z in 19..=30 {
+            let nid = stone_at(engine, 24, z - 1).expect("the block is where it was pushed to");
+            client.op_npc(1, nid);
+            settle(engine, &mut client, 6);
+        }
+        assert_eq!((varp_1365(engine, &client) >> 10) & 3, 3);
+        assert_eq!(main_stage(engine, &client), 20);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn the_crevices_lead_to_the_north_ledge_once_the_blocks_are_in_place() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_crevices");
+        // Blocks not yet placed: the crevice does not open.
+        set_varp_1365(engine, &client, 10 | (5 << 7));
+        engine.harness_telejump(client.pid, 1984 + 14, 0, 5696 + 30);
+        settle(engine, &mut client, 3);
+        let c56 = loc_id(engine, "motwl_crevice_56");
+        client.op_loc(1, 1984 + 15, 5696 + 30, c56);
+        settle(engine, &mut client, 6);
+        assert_eq!(coord_of(engine, &client), (1984 + 14, 0, 5696 + 30));
+        // Both placed (stage 20): up onto the ledge, east along it, through to room 7 and back.
+        set_varp_1365(engine, &client, 20 | (3 << 10) | (5 << 7));
+        client.op_loc(1, 1984 + 15, 5696 + 30, c56);
+        settle(engine, &mut client, 6);
+        assert_eq!(coord_of(engine, &client), (1984 + 17, 1, 5696 + 30));
+        assert_eq!(room(engine, &client), 6);
+        engine.harness_telejump(client.pid, 1984 + 30, 1, 5696 + 30);
+        settle(engine, &mut client, 3);
+        let d = loc_id(engine, "motwl_crevice_67_2");
+        client.op_loc(1, 1984 + 31, 5696 + 30, d);
+        settle(engine, &mut client, 6);
+        assert_eq!(coord_of(engine, &client), (1984 + 33, 0, 5696 + 30));
+        assert_eq!(room(engine, &client), 7);
+        let c = loc_id(engine, "motwl_crevice_67");
+        client.op_loc(1, 1984 + 32, 5696 + 30, c);
+        settle(engine, &mut client, 6);
+        assert_eq!(coord_of(engine, &client), (1984 + 30, 1, 5696 + 30));
+        let b = loc_id(engine, "motwl_crevice_56_2");
+        engine.harness_telejump(client.pid, 1984 + 17, 1, 5696 + 30);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, 1984 + 16, 5696 + 30, b);
+        settle(engine, &mut client, 6);
+        assert_eq!(coord_of(engine, &client), (1984 + 14, 0, 5696 + 30));
+        assert_eq!(room(engine, &client), 5);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
