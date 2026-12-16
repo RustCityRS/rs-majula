@@ -1388,6 +1388,10 @@ switch_int ($index) {
         if (%atvar_elite_earthrune = 1) {
             return(true);
         }
+    case 346 :
+        if (%lumbcat_quest = ^bloodpact_complete) {
+            return(true);
+        }
     case 347 :
         if (%prieststart = ^priest_complete) {
             return(true);

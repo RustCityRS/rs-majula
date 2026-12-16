@@ -24,7 +24,9 @@ if(coordz(coord) > coordz(npc_coord)) {
 anim(dragon_halberd_special_attack, 0);
 sound_synth(halberd_swipe, 1, 0);
 spotanim_map($spot, $spot_coord, 92, 0);
-npc_anim(npc_param(defend_anim), 20); 
+if (npc_param(defend_anim) ! null) {
+    npc_anim(npc_param(defend_anim), 20);
+}
 
 ~pvm_dragon_halberd_spec_hit(100);
 if(nc_size(npc_type) > 1) {

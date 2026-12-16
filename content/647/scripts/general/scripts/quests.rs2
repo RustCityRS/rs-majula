@@ -298,6 +298,9 @@ if (%wolf_quest = ^wolf_complete) {
 if (%dttd_main = ^dttd_complete) {
     $questpoints = add($questpoints, ^dttd_questpoints);
 }
+if (%lumbcat_quest = ^bloodpact_complete) {
+    $questpoints = add($questpoints, ^bloodpact_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
