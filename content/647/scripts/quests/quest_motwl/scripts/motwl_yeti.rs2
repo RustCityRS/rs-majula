@@ -10,6 +10,7 @@
 // changes on the pick-up (here: no, the imps' part moves it).
 
 [oploc1,motwl_megaphone_examine]
+%motwl_cash = 1;
 if (%motwl_main < ^motwl_studied) {
     return;
 }
@@ -35,6 +36,7 @@ inv_add(inv, motwl_yeti_dung, 1);
 
 // Woodcutting: the wall behind the ledge is cleared with a hatchet, once.
 [oploc1,motwl_painting_woodcutting_roots]
+%motwl_lumps = 1;
 if (stat(woodcutting) < ^motwl_woodcutting_level) {
     mes("You need a Woodcutting level of 80 to clear this.");
     return;
