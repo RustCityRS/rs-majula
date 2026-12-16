@@ -6,7 +6,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
-use rs_test::names::BACKPACK;
+use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
@@ -598,4 +598,164 @@ fn lunar_diplomacy_pauline_gives_the_lunar_cape_to_a_player_who_knows_her_name()
         assert!(talk.said("That's it! Well done."), "{:?}", talk.texts);
         assert_eq!(held(engine, pid, "lunar_cape"), 1);
     });
+}
+
+fn give_n(engine: &mut Engine, pid: u16, slot: u16, name: &str, count: u32) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let obj = obj_id(engine, name);
+    engine
+        .harness_player_mut(pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, obj, count);
+}
+
+fn said(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
+    let mut said = Vec::new();
+    for _ in 0..ticks {
+        engine.cycle();
+        said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    said
+}
+
+/// Uses the needle on a hide and picks the `item`th product (skillmulti2010 a to d), one of it.
+fn craft_cloth(engine: &mut Engine, client: &mut HarnessClient, needle_slot: u16, hide_slot: u16, item: &str) -> Vec<String> {
+    let (needle, hide) = (obj_id(engine, "needle"), obj_id(engine, "suqka_hide"));
+    client.packets();
+    client.if_button_t(BACKPACK, needle_slot, needle, BACKPACK, hide_slot, hide);
+    let mut said = self::said(engine, client, 4);
+    if engine.harness_player(client.pid).unwrap().is_interface_open(905) {
+        client.if_button(1, com("skillmulti2010_numbers:com_5"), 0xFFFF, rs_ver::TypeId::NULL);
+        client.resume_pausebutton(com(&format!("skillmulti2010:{item}")), 0xFFFF);
+        said.extend(self::said(engine, client, 8));
+    }
+    said
+}
+
+#[test]
+fn lunar_diplomacy_the_clothes_ring_and_hand_in_finish_the_prep() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        // Selene (map square 32,61) gives the clue to the ring.
+        let (mut client, selene) = visit(engine, "lunar_j", "lunar_moonclan_monk4", 32, 61, 170);
+        let pid = client.pid;
+        let talk = chat(engine, &mut client, selene, &["I'm looking for a ring."]);
+        assert!(talk.said("a bloom of blue"), "{:?}", talk.texts);
+
+        // The ring is dug up on the blue flowers by the starfish (l32_60 (30,20)); nowhere else.
+        give(engine, pid, 1, "spade");
+        let spade = obj_id(engine, "spade");
+        go_to(engine, pid, 32 * 64 + 10, 0, 60 * 64 + 10);
+        client.if_button(1, BACKPACK, 1, spade);
+        let _ = said(engine, &mut client, 6);
+        assert_eq!(held(engine, pid, "lunar_ring"), 0, "no ring away from the flowers");
+        engine.harness_telejump(pid, 32 * 64 + 30, 0, 60 * 64 + 22);
+        engine.cycle();
+        client.if_button(1, BACKPACK, 1, spade);
+        let _ = said(engine, &mut client, 8);
+        assert_eq!(held(engine, pid, "lunar_ring"), 1, "the ring is dug up");
+
+        // Rimae Sirsalis tans suqah hides at 100 gp each.
+        let (_, rx, level, rz) = npc_in(engine, "lunar_moonclan_monk5", 32, 61);
+        go_to(engine, pid, rx, level, rz);
+        let rimae = npc(engine, "lunar_moonclan_monk5").0;
+        let talk = chat(engine, &mut client, rimae, &["You know the ceremonial clothes?"]);
+        assert!(talk.said("I will tan them for you"), "{:?}", talk.texts);
+        for slot in 2..6 {
+            give(engine, pid, slot, "suqka_hide_untanned");
+        }
+        give_n(engine, pid, 6, "coins", 400);
+        let talk = chat(
+            engine,
+            &mut client,
+            rimae,
+            &["You know the ceremonial clothes?", "Yes please!", "That seems like a fair deal."],
+        );
+        assert!(talk.said("Got any suqah hides you want me to tan?"), "{:?}", talk.texts);
+        assert!(talk.said("100 gold pieces per hide"), "{:?}", talk.texts);
+        assert!(talk.said("A pleasure doing business with you!"), "{:?}", talk.texts);
+        assert_eq!(held(engine, pid, "suqka_hide"), 4);
+        assert_eq!(held(engine, pid, "suqka_hide_untanned"), 0);
+        assert_eq!(held(engine, pid, "coins"), 0);
+
+        // Crafting: Crafting 61, thread, one of each of the four; none twice.
+        harness_stat(engine, pid, CRAFTING, 61);
+        give(engine, pid, 7, "needle");
+        give(engine, pid, 8, "thread");
+        let mut all = Vec::new();
+        for (i, item) in ["a", "b", "c", "d"].into_iter().enumerate() {
+            all.extend(craft_cloth(engine, &mut client, 7, 2 + i as u16, item));
+        }
+        for piece in ["lunar_torso", "lunar_legs", "lunar_gloves", "lunar_boots"] {
+            assert_eq!(held(engine, pid, piece), 1, "{piece}; said {all:?}");
+        }
+        assert_eq!(held(engine, pid, "suqka_hide"), 0);
+        give(engine, pid, 9, "suqka_hide");
+        let again = craft_cloth(engine, &mut client, 7, 9, "a");
+        assert!(again.iter().any(|m| m.contains("You already have the")), "{again:?}");
+        assert_eq!(held(engine, pid, "lunar_torso"), 1);
+        assert_eq!(held(engine, pid, "suqka_hide"), 1, "the hide is kept");
+
+        // The ore comes from the Lunar mine's stalagmites (no spawn in the maps, so it is granted),
+        // is smelted at Rellekka's furnace and hammered into the helm on its anvil.
+        set_varp(engine, pid, "viking", 10);
+        give(engine, pid, 9, "quest_lunar_magic_ore");
+        give(engine, pid, 10, "hammer");
+        let furnace = engine.cache.locs.get_by_debugname("viking_furnace").unwrap().id;
+        let (fx, fz) = (40 * 64 + 56, 57 * 64 + 18);
+        go_to(engine, pid, fx, 0, fz);
+        client.packets();
+        client.op_loc_t(fx, fz, furnace, BACKPACK, 9, obj_id(engine, "quest_lunar_magic_ore"));
+        let _ = said(engine, &mut client, 8);
+        assert_eq!(held(engine, pid, "quest_lunar_magic_bar"), 1);
+        assert_eq!(held(engine, pid, "quest_lunar_magic_ore"), 0);
+        let anvil = engine.cache.locs.get_by_debugname("viking_anvil").unwrap().id;
+        let (ax, az) = (40 * 64 + 60, 57 * 64 + 13);
+        go_to(engine, pid, ax, 0, az);
+        client.packets();
+        client.op_loc_t(ax, az, anvil, BACKPACK, 9, obj_id(engine, "quest_lunar_magic_bar"));
+        let _ = said(engine, &mut client, 8);
+        assert_eq!(held(engine, pid, "lunar_helmet"), 1);
+        assert_eq!(held(engine, pid, "quest_lunar_magic_bar"), 0);
+
+        // The cape and amulet come from Pauline and Meteora (covered above): granted here.
+        give(engine, pid, 9, "lunar_cape");
+        give(engine, pid, 11, "lunar_amulet");
+
+        // Handing it all in.
+        let (onei, ox, level, oz) = npc_in(engine, "lunar_oneiromancer", 33, 60);
+        go_to(engine, pid, ox, level, oz);
+        let talk = chat(engine, &mut client, onei, &[]);
+        assert!(talk.said("Well you need to be making your Lunar clothes."), "{:?}", talk.texts);
+        assert!(talk.said("Ah you have everything!"), "{:?}", talk.texts);
+        assert_eq!(quest(engine, pid), 180, "the prep is done");
+        for piece in [
+            "lunar_helmet",
+            "lunar_torso",
+            "lunar_legs",
+            "lunar_gloves",
+            "lunar_boots",
+            "lunar_cape",
+            "lunar_amulet",
+            "lunar_ring",
+            "lunar_moonclan_liminal_staff",
+            "lunar_moonclan_liminal_vial_full",
+            "lunar_moonclan_kindling",
+        ] {
+            assert_eq!(held(engine, pid, piece), 1, "{piece} is given back");
+        }
+    });
+}
+
+fn harness_stat(engine: &mut Engine, pid: u16, stat: usize, level: i32) {
+    // The xp for `level` (the standard table): sum of floor(l + 300 * 2^(l / 7)) / 4.
+    let mut points = 0.0f64;
+    for l in 1..level {
+        points += (l as f64 + 300.0 * 2f64.powf(l as f64 / 7.0)).floor();
+    }
+    engine.harness_add_xp(pid, stat, (points / 4.0).floor() as i32 + 1);
+    engine.cycle();
 }
