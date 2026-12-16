@@ -32,6 +32,9 @@ const ROPE_ASKED: i32 = 45;
 const LOGS_ASKED: i32 = 50;
 const BRIDGES_ASKED: i32 = 55;
 const BRIDGES_DONE: i32 = 60;
+const TAX_WINDOWS: i32 = 65;
+const TAX_BEARDS: i32 = 70;
+const TAX_DONE: i32 = 75;
 
 /// Cache 786's map: the chest (l37_59), and the ferrymen's tiles.
 const CHEST: (u16, u16) = (2407, 3800);
@@ -762,6 +765,115 @@ fn bridges_wait_for_the_ask() {
         watch(engine, &mut client, 12);
         assert_eq!(bit(engine, &client, 18), 0);
         assert_eq!(held(engine, &client, "rope"), 4);
+        no_errors(engine);
+    });
+}
+
+/// A tax talk at round 1: the player enters `amount` when asked, then takes `choice`.
+fn window_tax(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    amount: i32,
+    choice: &str,
+) -> Conversation {
+    let mut t = talk_near(engine, client, npc, &[]);
+    client.resume_p_countdialog(amount);
+    let more = converse(engine, client, &[choice], 400);
+    assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
+    t.texts.extend(more.texts);
+    t.messages.extend(more.messages);
+    t
+}
+
+/// What `fris_r2` holds of the six tax bits (weapon, ore, fish, armour, pub, cook).
+fn collected(engine: &Engine, client: &HarnessClient) -> i32 {
+    var(engine, client, "fris_r2") & 0x3f
+}
+
+/// The window tax round, the facial hair tax round and the return to the King, in turn.
+#[test]
+fn tax_round_collects_and_returns() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_tax", BRIDGES_DONE);
+        let t = talk_near(engine, &mut client, "fris_r_king", &[]);
+        says(&t, &["I now appoint you official tax collector of Jatizso!"]);
+        tells(&t, "Thorkel Silkbeard hands you an empty money bag, which bears the symbol of King Sorvott IV.");
+        assert_eq!(stage(engine, &client), TAX_WINDOWS);
+        assert_eq!(held(engine, &client, "frisd_taxbag_empty"), 1);
+
+        // Back to the king before any tax is in: Thorkel says what to do again.
+        let t = talk_near(engine, &mut client, "fris_r_king", &[]);
+        says(&t, &["You need to speak with some of the citizens of Jatizso"]);
+        assert_eq!(stage(engine, &client), TAX_WINDOWS);
+
+        // A wrong amount is not taken.
+        let t = window_tax(engine, &mut client, "frisd_weaponmerchant", 5000, "But, rules");
+        assert!(!t.messages.iter().any(|m| m.contains("puts")), "{:?}", t.messages);
+        assert_eq!(collected(engine, &client), 0);
+
+        let t = window_tax(engine, &mut client, "frisd_weaponmerchant", 6000, "But, rules");
+        says(&t, &["But we only paid our Island Tax last week!"]);
+        tells(&t, "Skuli Myrka puts 6000gp into the tax bag.");
+        assert_eq!(collected(engine, &client), 0b000001);
+        assert_eq!(held(engine, &client, "frisd_taxbag_light"), 1);
+        assert_eq!(held(engine, &client, "frisd_taxbag_empty"), 0);
+
+        let t = window_tax(engine, &mut client, "frisd_oremerchant", 8000, "But, rules");
+        says(&t, &["I am now the royal tax collector."]);
+        tells(&t, "Hring Hring puts 8000gp into the tax bag.");
+        let t = window_tax(engine, &mut client, "frisd_cook", 5000, "But, rules");
+        says(&t, &["I have been appointed by the King to collect taxes."]);
+        tells(&t, "Keepa Kettilon puts 5000gp into the tax bag.");
+        assert_eq!(held(engine, &client, "frisd_taxbag_hefty"), 1);
+
+        // The same shopkeeper is not taxed twice.
+        let t = window_tax(engine, &mut client, "frisd_cook", 5000, "But, rules");
+        assert!(!t.messages.iter().any(|m| m.contains("puts")), "{:?}", t.messages);
+
+        // Vanligga: the player pays her tax.
+        give_n(engine, &client, 0, "coins", 5000);
+        let t = window_tax(engine, &mut client, "vanligga_gastfrihet", 5000, "This tax does seem");
+        says(&t, &["I suppose I could pay the tax for you.", "I owe you one."]);
+        tells(&t, "You put 5000gp into the tax bag.");
+        assert_eq!(held(engine, &client, "coins"), 0);
+        assert_eq!(collected(engine, &client), 0b110011);
+        assert_eq!(held(engine, &client, "frisd_taxbag_bulging"), 1);
+
+        let t = talk_near(engine, &mut client, "fris_r_king", &[]);
+        says(&t, &["I've collected the Window Taxes as instructed.", "Beards!"]);
+        assert_eq!(stage(engine, &client), TAX_BEARDS);
+        assert_eq!(collected(engine, &client), 0);
+
+        for (npc, who) in [
+            ("frisd_cook", "Keepa Kettilon"),
+            ("frisd_fishmerchant", "Flosi Dalksson"),
+            ("frisd_armourmerchant", "Raum Urda-Stein"),
+            ("frisd_oremerchant", "Hring Hring"),
+            ("frisd_weaponmerchant", "Skuli Myrka"),
+        ] {
+            let t = talk_near(engine, &mut client, npc, &["But, rules"]);
+            tells(&t, &format!("{who} puts 1000gp into the tax bag."));
+        }
+        assert_eq!(collected(engine, &client), 0b101111);
+
+        let t = talk_near(engine, &mut client, "fris_r_king", &[]);
+        says(&t, &["I have taken money from those with significant facial hair.", "Go to Neitiznot with all haste!"]);
+        assert_eq!(stage(engine, &client), TAX_DONE);
+        no_errors(engine);
+    });
+}
+
+/// Eric the beggar throws a cabbage when taxed.
+#[test]
+fn eric_throws_a_cabbage() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_eric", TAX_BEARDS);
+        talk_near(engine, &mut client, "frisd_beggertax", &[]);
+        assert_eq!(held(engine, &client, "cabbage"), 1);
+        assert_eq!(stage(engine, &client), TAX_BEARDS);
         no_errors(engine);
     });
 }
