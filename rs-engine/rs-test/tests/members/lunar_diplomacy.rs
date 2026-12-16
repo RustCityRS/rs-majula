@@ -655,9 +655,16 @@ fn craft_cloth(engine: &mut Engine, client: &mut HarnessClient, item: &str) -> V
     client.packets();
     client.if_button_t(BACKPACK, needle_slot, needle, BACKPACK, hide_slot, hide);
     let mut said = self::said(engine, client, 4);
-    said.push(format!("905 open: {}", engine.harness_player(client.pid).unwrap().is_interface_open(905)));
+    said.push(format!(
+        "905 open: {}, crafting {}, thread {}, hides {}",
+        engine.harness_player(client.pid).unwrap().is_interface_open(905),
+        engine.harness_player(client.pid).unwrap().stats.levels[CRAFTING],
+        held(engine, client.pid, "thread"),
+        held(engine, client.pid, "suqka_hide")
+    ));
     client.resume_pausebutton(com(&format!("skillmulti2010:{item}")), 0xFFFF);
     said.extend(self::said(engine, client, 8));
+    said.push(format!("after: 905 open {}", engine.harness_player(client.pid).unwrap().is_interface_open(905)));
     said
 }
 
