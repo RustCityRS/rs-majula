@@ -607,3 +607,58 @@ fn the_player_path_reaches_the_disguise() {
         no_script_errors(engine, "chain");
     });
 }
+
+/// The bronze feather's room (l30_76, level 2): the script-spawned pedestal's tile (our pick) and the
+/// four winches (cache 786's map).
+const TRAP: (u16, u16) = (1973, 4913);
+const WINCHES: [(&str, (u16, u16)); 4] = [
+    ("eaglepeak_winch1", (1970, 4919)),
+    ("eaglepeak_winch2", (1978, 4919)),
+    ("eaglepeak_winch3", (1970, 4910)),
+    ("eaglepeak_winch4", (1978, 4910)),
+];
+/// The Eagle door (l31_77 level 3, 19,19).
+const DOOR: (u16, u16) = (2003, 4947);
+
+#[test]
+fn the_bronze_feather_and_the_eagle_door() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_bronze", 25);
+        // The pedestal: the net trap lifts it; winches before that do nothing.
+        stand_by(engine, &mut client, 2, TRAP);
+        settle(engine, &mut client, 3);
+        op_loc1(engine, &mut client, WINCHES[0].0, WINCHES[0].1);
+        assert_eq!(varp(engine, &client, "eaglepeak") >> 26 & 15, 0, "no winch before the trap");
+        op_loc1(engine, &mut client, "eaglepeak_net_trap_inactive", TRAP);
+        assert_eq!(held(engine, &client, "eaglepeak_crystal_feather1"), 0);
+        assert_eq!(varp(engine, &client, "eaglepeak") >> 6 & 1, 1, "the net trap is up");
+        for (i, (loc, at)) in WINCHES.iter().enumerate() {
+            stand_by(engine, &mut client, 2, *at);
+            op_loc1(engine, &mut client, loc, *at);
+            assert_eq!(varp(engine, &client, "eaglepeak") >> 26 & 15, (1 << (i + 1)) - 1);
+        }
+        // The pedestal has fallen: the bronze feather can be taken.
+        stand_by(engine, &mut client, 2, TRAP);
+        op_loc1(engine, &mut client, "eaglepeak_dungeon_pedestal_puzzle3", TRAP);
+        assert_eq!(held(engine, &client, "eaglepeak_crystal_feather1"), 1);
+        no_script_errors(engine, "bronze");
+
+        // The door: shut until all three feathers are in it.
+        give(engine, &client, 1, "eaglepeak_crystal_feather2", 1);
+        give(engine, &client, 2, "eaglepeak_crystal_feather3", 1);
+        let (bx, bz) = beside(DOOR.0 + 2, 3, DOOR.1);
+        engine.harness_telejump(client.pid, bx, 3, bz);
+        settle(engine, &mut client, 3);
+        op_loc1(engine, &mut client, "eaglepeak_gate", DOOR);
+        assert!(at(engine, &client).0 >= DOOR.0, "the door stays shut");
+        for f in ["eaglepeak_crystal_feather1", "eaglepeak_crystal_feather2", "eaglepeak_crystal_feather3"] {
+            use_on(engine, &mut client, f, "eaglepeak_gate", DOOR);
+            assert_eq!(held(engine, &client, f), 0);
+        }
+        assert_eq!(varp(engine, &client, "eaglepeak2") >> 15 & 7, 7);
+        op_loc1(engine, &mut client, "eaglepeak_gate", DOOR);
+        assert!(at(engine, &client).0 < DOOR.0, "the open door lets the player through");
+        no_script_errors(engine, "door");
+    });
+}
