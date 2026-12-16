@@ -30,6 +30,12 @@ switch_int (%olaf_quest_var) {
 ~chatnpc("<p,neutral>My family have always been great explorers and seafarers, and I recently set off on my maiden voyage.");
 ~chatnpc("<p,neutral>However, a big storm - yes, a huge storm in fact - blew my ship onto the rocks. Three times.");
 ~chatnpc("<p,sad>I've been sitting here ever since, trying to think of a way to make my family proud, and if you will help me...I think I have a way.");
+// Start requirements, the wiki's infobox: The Fremennik Trials (quest varp viking), 40 Firemaking,
+// 50 Woodcutting (cache struct_633 lists the Firemaking level). What Olaf says short of them is
+// not sourced: he says nothing more, the start window does not open.
+if (%viking < ^viking_complete | stat_base(firemaking) < 40 | stat_base(woodcutting) < 50) {
+    return;
+}
 if (~quest_intro(struct_633) = true) {
     ~chatplayer("<p,happy>Okay, I'll help you out.");
     %olaf_quest_var = ^olafq_started;

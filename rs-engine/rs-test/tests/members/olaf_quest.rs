@@ -716,6 +716,9 @@ fn olaf_cave_puzzle() {
         assert_eq!(extra_bits(engine, &client, 17, 28), 0);
         assert_eq!((varp(engine, &client, "olaf2_extra_var") >> 1) & 1, 0);
 
+        // The hit closes the window (damage_self); open the wall again.
+        client.op_loc(1, 2707, 10147, wall);
+        run(engine, &mut client, 4);
         // Right: each lever once, every disk is turned twice and reaches 2.
         for name in [
             "olaf2_lever_right",
