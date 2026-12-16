@@ -143,3 +143,18 @@
 // Wolf Whistle (2008; not in 289): quest config 52, questpoints=1, masterquestvarpbit=wolf_quest,10,110.
 ^wolf_questpoints = 1
 ^wolf_complete = 110
+
+// Recipe for Disaster: Freeing the Mountain Dwarf: quest config 161, questpoints=1,
+// masterquestvarpbit=hundred_dwarf_quest,10,60 (cache all.quest). Only 10 (started) and 60
+// (complete) are the cache's; 20 to 50 are our own steps between them (the transcript's order).
+^rfd_sub1_questpoints = 1
+^rfd_sub1_started = 10
+^rfd_sub1_secret = 20
+^rfd_sub1_agreed = 30
+^rfd_sub1_paid = 40
+^rfd_sub1_baked = 50
+^rfd_sub1_complete = 60
+// Recipe for Disaster: Another Cook's Quest: masterquestvarpbit=hundred_main_quest_var,1,2; 1 QP
+// (the 2011 wiki's Recipe for Disaster, oldid 549470; the quest's page).
+^rfd_sub0_questpoints = 1
+^rfd_sub0_complete = 2

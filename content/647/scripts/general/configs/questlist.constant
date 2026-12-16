@@ -73,7 +73,12 @@
 ^questlist_upass = 114
 // 2011's: cache 786, struct_642 param_847 (Wolf Whistle's row; not one of 289's quests).
 ^questlist_wolf = 131
+// Recipe for Disaster: Another Cook's Quest: struct_598 param_847 (the quest's row).
+^questlist_recipe_for_disaster = 87
 ^questlist_itwatchtower = 116 // 289: Watch Tower
 ^questlist_fortress = 159 // 289: Black Knight's Fortress
 ^questlist_sheep = 263 // 289: Sheep Shearer
 ^questlist_hetty = 264 // 289: Witch's Potion
+// Recipe for Disaster's subquests (quest 161 Freeing the Mountain Dwarf has parent=recipe_for_disaster
+// in cache 786's all.quest) have no row of their own: the list is struct_598 param_847 = 87 only, so
+// their completion scrolls use ^questlist_recipe_for_disaster too.
