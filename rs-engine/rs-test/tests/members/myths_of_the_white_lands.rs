@@ -137,7 +137,11 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, cycles: usize) {
     for _ in 0..cycles {
         engine.cycle();
     }
-    client.packets();
+    let pk = client.packets();
+    for m in rs_test::server::messages(&pk) {
+        eprintln!("DBG msg {:?}", m);
+    }
+    eprintln!("DBG settled at {:?}", coord_of(engine, client));
 }
 
 fn coord_of(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
