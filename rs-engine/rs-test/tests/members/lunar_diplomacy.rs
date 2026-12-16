@@ -426,12 +426,19 @@ fn visit(engine: &mut Engine, who: &str, name: &str, sx: u16, sz: u16, stage: i3
 }
 
 fn go_to(engine: &mut Engine, pid: u16, x: u16, level: u8, z: u16) {
-    // The nearest free tile within three: a furnace or an anvil may sit in a corner `beside` cannot step out of.
-    let (bx, bz) = (0..=3i16)
-        .flat_map(|r| (-r..=r).flat_map(move |dx| (-r..=r).map(move |dz| (dx, dz))))
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(tx, tz)| (tx, tz) != (x, z) && !rsmod::is_flagged(tx, tz, level, 0x100 | 0x200000 | 0x20000))
-        .expect("a free tile near it");
+    let near = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .filter(|&(dx, dz)| rsmod::can_travel(level, x, z, dx, dz, 1, 0, CollisionType::Normal))
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx as i16), z.wrapping_add_signed(dz as i16)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000));
+    // A furnace or an anvil may sit where nothing can step out of: the nearest free tile within three.
+    let (bx, bz) = near.unwrap_or_else(|| {
+        (1..=3i16)
+            .flat_map(|r| (-r..=r).flat_map(move |dx| (-r..=r).map(move |dz| (dx, dz))))
+            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+            .find(|&(tx, tz)| !rsmod::is_flagged(tx, tz, level, 0x100 | 0x200000 | 0x20000))
+            .unwrap_or_else(|| panic!("a free tile near {x},{z} level {level}"))
+    });
     engine.harness_telejump(pid, bx, level, bz);
     for _ in 0..3 {
         engine.cycle();
@@ -653,7 +660,8 @@ fn lunar_diplomacy_the_clothes_ring_and_hand_in_finish_the_prep() {
         // The ring is dug up on the blue flowers by the starfish (l32_60 (30,20)); nowhere else.
         give(engine, pid, 1, "spade");
         let spade = obj_id(engine, "spade");
-        go_to(engine, pid, 32 * 64 + 10, 0, 60 * 64 + 10);
+        engine.harness_telejump(pid, 32 * 64 + 37, 0, 61 * 64 + 12);
+        engine.cycle();
         client.if_button(1, BACKPACK, 1, spade);
         let _ = said(engine, &mut client, 6);
         assert_eq!(held(engine, pid, "lunar_ring"), 0, "no ring away from the flowers");
