@@ -878,7 +878,7 @@ fn the_piano_opens_on_the_right_notes_and_gives_the_compartment() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "grim_piano");
         set_stage(engine, &client, STARTED);
-        stand(engine, &mut client, 2908, 0, 9869);
+        stand(engine, &mut client, 2907, 0, 9871);
         click_quick(engine, &mut client, 1, PIANO, "grim_grandpiano");
         settle(engine, &mut client, 3);
         // A wrong key: nothing opens.
@@ -905,7 +905,7 @@ fn a_wrong_note_does_not_open_the_compartment() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "grim_piano2");
         set_stage(engine, &client, STARTED);
-        stand(engine, &mut client, 2908, 0, 9869);
+        stand(engine, &mut client, 2907, 0, 9871);
         click_quick(engine, &mut client, 1, PIANO, "grim_grandpiano");
         settle(engine, &mut client, 3);
         for k in ["ue", "uf", "ud", "ud", "uc", "la", "le", "lg", "la"] {
@@ -947,7 +947,7 @@ fn the_shrinking_potion_is_made_and_drunk_at_the_mouse_hole() {
         settle(engine, &mut client, 3);
         assert_eq!(bits(engine, &client, "grim_second", 12, 1), 0, "not small away from the hole");
 
-        stand(engine, &mut client, 2903, 0, 3468);
+        stand(engine, &mut client, 2902, 0, 3467);
         client.if_button(1, BACKPACK, slot, potion);
         settle(engine, &mut client, 6);
         assert_eq!(bits(engine, &client, "grim_second", 12, 1), 1, "small");
