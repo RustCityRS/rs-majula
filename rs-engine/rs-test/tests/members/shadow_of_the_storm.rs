@@ -453,7 +453,7 @@ fn the_right_kiln_holds_the_tome_and_matthew_reads_it() {
                 settle(engine, &mut client, 8);
                 let books = count(engine, &client, "inv", "agrith_book");
                 // The tome stays in the pack once found; the kilns before the right one give nothing.
-                let held = i32::from(n as i32 >= right);
+                let held = u32::from(n as i32 >= right);
                 assert_eq!(books, held, "kiln {} with the tome in kiln {}", n + 1, right + 1);
             }
             assert_eq!(get_bit(engine, &client, "agrith_quest"), 60);
