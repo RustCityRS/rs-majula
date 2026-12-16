@@ -1,0 +1,35 @@
+// The Eyes of Glouphrie's journal. No 2011 source for the journal text was found; the lines are the
+// quest-log lines of the wiki transcript (Transcript:The Eyes of Glouphrie, oldid 6687909).
+[label,questlist_eyes_glouphrie]
+def_string $x;
+if (%eyeglo_quest = ^eyeglo_not_started) {
+    $x = append($x, "@dbl@I can start this quest by talking to @dre@Brimstail@dbl@ in his cave, south-west of the @dre@Grand Tree");
+    ~quest_journal("The Eyes of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@I spoke to Brimstail about his research into Gnomish history.|");
+if (%eyeglo_quest = ^eyeglo_started) {
+    $x = append($x, "@dbl@I should examine the @dre@machine@dbl@, the @dre@picture on the wall@dbl@ and the @dre@crystal bowl@dbl@ in the next cave, then speak to @dre@Brimstail@dbl@.");
+    ~quest_journal("The Eyes of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@I looked around the next cave and told Brimstail about it.|");
+if (%eyeglo_quest = ^eyeglo_looked_around) {
+    $x = append($x, "@dbl@I should visit @dre@Hazelmere@dbl@ and ask him about the machine and Glouphrie.");
+    ~quest_journal("The Eyes of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@I visited Hazelmere, who gave me a crystal disc.|");
+if (%eyeglo_quest = ^eyeglo_spoke_hazelmere) {
+    $x = append($x, "@dbl@I should tell @dre@Brimstail@dbl@ what Hazelmere told me.");
+    ~quest_journal("The Eyes of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@I told Brimstail, and then the machine was sabotaged.|");
+if (%eyeglo_quest = ^eyeglo_sabotaged) {
+    $x = append($x, "@dbl@I should examine the broken machine and repair it.");
+    ~quest_journal("The Eyes of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@red@QUEST COMPLETE!");
+~quest_journal("The Eyes of Glouphrie", $x);
