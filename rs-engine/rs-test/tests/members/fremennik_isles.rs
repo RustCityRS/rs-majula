@@ -779,7 +779,12 @@ fn window_tax(
 ) -> Conversation {
     let mut t = talk_near(engine, client, npc, &[]);
     client.resume_p_countdialog(amount);
-    let more = converse(engine, client, &[choice], 400);
+    // A refused amount opens no more boxes: converse would wait for one until the client idles out.
+    let more = if choice.is_empty() {
+        watch(engine, client, 8)
+    } else {
+        converse(engine, client, &[choice], 400)
+    };
     assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
     t.texts.extend(more.texts);
     t.messages.extend(more.messages);
@@ -809,7 +814,7 @@ fn tax_round_collects_and_returns() {
         assert_eq!(stage(engine, &client), TAX_WINDOWS);
 
         // A wrong amount is not taken.
-        let t = window_tax(engine, &mut client, "frisd_weaponmerchant", 5000, "But, rules");
+        let t = window_tax(engine, &mut client, "frisd_weaponmerchant", 5000, "");
         assert!(!t.messages.iter().any(|m| m.contains("puts")), "{:?}", t.messages);
         assert_eq!(collected(engine, &client), 0);
 
@@ -829,7 +834,7 @@ fn tax_round_collects_and_returns() {
         assert_eq!(held(engine, &client, "frisd_taxbag_hefty"), 1);
 
         // The same shopkeeper is not taxed twice.
-        let t = window_tax(engine, &mut client, "frisd_cook", 5000, "But, rules");
+        let t = op_npc(engine, &mut client, 1, "frisd_cook", &[]);
         assert!(!t.messages.iter().any(|m| m.contains("puts")), "{:?}", t.messages);
 
         // Vanligga: the player pays her tax.
