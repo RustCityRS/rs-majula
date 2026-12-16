@@ -653,8 +653,6 @@ fn craft_cloth(engine: &mut Engine, client: &mut HarnessClient, item: &str) -> V
     client.packets();
     client.if_button_t(BACKPACK, needle_slot, needle, BACKPACK, hide_slot, hide);
     let mut said = self::said(engine, client, 4);
-    client.if_button(1, com("skillmulti2010_numbers:com_5"), 0xFFFF, rs_ver::TypeId::NULL);
-    said.extend(self::said(engine, client, 1));
     client.resume_pausebutton(com(&format!("skillmulti2010:{item}")), 0xFFFF);
     said.extend(self::said(engine, client, 8));
     said
@@ -709,8 +707,10 @@ fn lunar_diplomacy_the_clothes_ring_and_hand_in_finish_the_prep() {
 
         // Crafting: Crafting 61, thread, one of each of the four; none twice.
         harness_stat(engine, pid, CRAFTING, 61);
-        give(engine, pid, 7, "needle");
-        give(engine, pid, 8, "thread");
+        let slot = free_slot(engine, pid);
+        give(engine, pid, slot, "needle");
+        let slot = free_slot(engine, pid);
+        give(engine, pid, slot, "thread");
         let mut all = Vec::new();
         for item in ["a", "b", "c", "d"] {
             all.extend(craft_cloth(engine, &mut client, item));
