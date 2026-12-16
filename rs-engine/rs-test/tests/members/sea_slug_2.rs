@@ -9,6 +9,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_ver::TypeId;
 use rs_test::life;
+use rs_test::names::com;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
@@ -858,6 +859,151 @@ fn bailey_on_the_platform_after_jorral_warns_of_the_lobsters() {
         let (_, t) = talk(engine, "bailey", TOLD_ONIALL, true, &[]);
         assert!(t.said("What brings you back out here?"), "{:?}", t.texts);
         assert!(t.said("Those dratted slugs have been joined by giant lobsters!"), "{:?}", t.texts);
+        no_errors(engine);
+    });
+}
+
+// Part 5: the page puzzle (interfaces 460 and 462). The pieces' state is held in the temp varps
+// slug2_piece_1 to 3, packed x + 32 y + 1024 rotation + 4096 flipped + 8192 shown (x and y 8 is the
+// middle, one step either way is 1), and slug2_piece_sel is the selected piece (1 to 3).
+const HAS_PAGE: i32 = 12;
+const PIECE_SOLVED: i32 = 8 + 32 * 8 + 8192;
+
+fn pack_piece(x: i32, y: i32, rot: i32, flip: i32) -> i32 {
+    x + 32 * y + 1024 * rot + 4096 * flip + 8192
+}
+
+fn control(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
+    client.if_button(
+        1,
+        com(&format!("slug2_ressembling_torn_paper_controll:{name}")),
+        u16::MAX,
+        TypeId::NULL,
+    );
+    for _ in 0..2 {
+        engine.cycle();
+    }
+}
+
+fn open_puzzle(engine: &mut Engine) -> HarnessClient {
+    let (mut client, _) = visitor(engine, "slug2_oniall", HAS_GLUE, true);
+    empty_pack(engine, &client);
+    give_at(engine, &client, 0, "slug2_slug_paste");
+    give_at(engine, &client, 1, "slug2_page4a");
+    give_at(engine, &client, 2, "slug2_page4b");
+    give_at(engine, &client, 3, "slug2_page4c");
+    let glue = engine.cache.objs.get_by_debugname("slug2_slug_paste").unwrap().id;
+    let frag = engine.cache.objs.get_by_debugname("slug2_page4b").unwrap().id;
+    client.if_button_t(rs_test::names::BACKPACK, 0, glue, rs_test::names::BACKPACK, 2, frag);
+    for _ in 0..4 {
+        engine.cycle();
+    }
+    client
+}
+
+fn var_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let v = engine.cache.varps.get_by_debugname(name).unwrap().id;
+    engine.harness_player(client.pid).unwrap().vars.get(v.g2()).as_int()
+}
+
+#[test]
+fn glue_on_a_fragment_opens_the_puzzle_scrambled() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let client = open_puzzle(engine);
+        assert_eq!(var_of(engine, &client, "slug2_piece_sel"), 1);
+        for p in ["slug2_piece_1", "slug2_piece_2", "slug2_piece_3"] {
+            assert_ne!(var_of(engine, &client, p), PIECE_SOLVED, "{p} starts out of place");
+            assert_eq!(var_of(engine, &client, p) / 8192, 1, "{p} starts shown");
+        }
+        assert_eq!(carried(engine, &client, "slug2_slug_paste"), 1);
+        assert_eq!(main_stage(engine, &client), HAS_GLUE);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn glue_without_the_glue_stage_opens_nothing() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", HAS_FRAGMENTS, true);
+        empty_pack(engine, &client);
+        give_at(engine, &client, 0, "slug2_slug_paste");
+        give_at(engine, &client, 1, "slug2_page4a");
+        let glue = engine.cache.objs.get_by_debugname("slug2_slug_paste").unwrap().id;
+        let frag = engine.cache.objs.get_by_debugname("slug2_page4a").unwrap().id;
+        client.if_button_t(rs_test::names::BACKPACK, 0, glue, rs_test::names::BACKPACK, 1, frag);
+        for _ in 0..4 {
+            engine.cycle();
+        }
+        assert_eq!(var_of(engine, &client, "slug2_piece_sel"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn moving_a_piece_into_place_joins_the_page() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = open_puzzle(engine);
+        // Pieces 1 and 2 in place, piece 3 one step right of its place.
+        set_var(engine, &client, "slug2_piece_1", PIECE_SOLVED);
+        set_var(engine, &client, "slug2_piece_2", PIECE_SOLVED);
+        set_var(engine, &client, "slug2_piece_3", pack_piece(9, 8, 0, 0));
+        control(engine, &mut client, "slug2_select3");
+        assert_eq!(var_of(engine, &client, "slug2_piece_sel"), 3);
+        control(engine, &mut client, "slug2_move_left");
+        assert_eq!(var_of(engine, &client, "slug2_piece_3"), PIECE_SOLVED);
+        for _ in 0..4 {
+            engine.cycle();
+        }
+        assert_eq!(carried(engine, &client, "slug2_page3"), 1);
+        assert_eq!(carried(engine, &client, "slug2_page4a"), 0);
+        assert_eq!(carried(engine, &client, "slug2_page4b"), 0);
+        assert_eq!(carried(engine, &client, "slug2_page4c"), 0);
+        assert_eq!(carried(engine, &client, "slug2_slug_paste"), 0);
+        assert_eq!(main_stage(engine, &client), HAS_PAGE);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn rotate_and_flip_turn_the_selected_piece() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = open_puzzle(engine);
+        set_var(engine, &client, "slug2_piece_1", pack_piece(3, 4, 0, 0));
+        set_var(engine, &client, "slug2_piece_sel", 1);
+        control(engine, &mut client, "slug2_rotate_button");
+        assert_eq!(var_of(engine, &client, "slug2_piece_1"), pack_piece(3, 4, 1, 0));
+        control(engine, &mut client, "slug2_flip_button");
+        assert_eq!(var_of(engine, &client, "slug2_piece_1"), pack_piece(3, 4, 1, 1));
+        control(engine, &mut client, "slug2_move_up");
+        assert_eq!(var_of(engine, &client, "slug2_piece_1"), pack_piece(3, 3, 1, 1));
+        control(engine, &mut client, "slug2_hide1");
+        assert_eq!(var_of(engine, &client, "slug2_piece_1") / 8192, 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_piece_out_of_place_leaves_the_stage_and_items() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = open_puzzle(engine);
+        set_var(engine, &client, "slug2_piece_1", PIECE_SOLVED);
+        set_var(engine, &client, "slug2_piece_2", PIECE_SOLVED);
+        // Rotated, so a move into the middle is still not a fit.
+        set_var(engine, &client, "slug2_piece_3", pack_piece(9, 8, 2, 0));
+        control(engine, &mut client, "slug2_select3");
+        control(engine, &mut client, "slug2_move_left");
+        for _ in 0..4 {
+            engine.cycle();
+        }
+        assert_eq!(carried(engine, &client, "slug2_page3"), 0);
+        assert_eq!(carried(engine, &client, "slug2_page4a"), 1);
+        assert_eq!(carried(engine, &client, "slug2_slug_paste"), 1);
+        assert_eq!(main_stage(engine, &client), HAS_GLUE);
         no_errors(engine);
     });
 }
