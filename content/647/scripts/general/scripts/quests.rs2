@@ -397,6 +397,9 @@ if (%fairy_farmers_quest = ^fairytale1_complete) {
 if (%vkq3_quest = ^vkq3_complete) {
     $questpoints = add($questpoints, ^vkq3_questpoints);
 }
+if (%zogre = ^zogre_complete) {
+    $questpoints = add($questpoints, ^zogre_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
