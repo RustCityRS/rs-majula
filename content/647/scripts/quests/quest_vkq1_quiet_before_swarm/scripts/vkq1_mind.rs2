@@ -1,0 +1,164 @@
+// Quiet Before the Swarm, part 3: the report to Commodore Matthias, the interrogation of Jessika,
+// the potion, Jessika's mind (a slider puzzle of nine vkq1_slide_* npcs on a copy of the cache's
+// map square 67_86, level 1) and the findings that end in Jessika's arrest. Lines are the
+// runescape.wiki transcript's ("Reporting to Commodore Matthias", "Interrogating Jessika",
+// "Reporting your findings"); the slider is the wiki's ("Inside Jessika's mind"). The wiki's
+// note: leaving by the portal and talking to the Commodore again repeats the cutscene.
+// No source found: the drinking animation, the starting shuffle, and what a block that is not
+// beside the empty slot does when clicked (nothing here).
+
+[proc,vkq1_matthias_report]
+~chatplayer("<p,neutral>Commodore, I think I've made a breakthrough, and Captain Tyr agrees. I've questioned everyone and the only person who would have had access to the pests and may also have a motive for releasing one is Jessika, the researcher.");
+~chatnpc("<p,quiz>That harmless girl? I can't believe it. Still, if Tyr thinks so too, I guess I'd better speak with her.");
+~chatnpc("<p,neutral>Jessika, please cooperate. I gave you permission to research here on the understanding that you would obey all of our rules.");
+~chatnpc("<p,neutral>If a pest is loose on the mainland, we need all the information we can get. I am not accusing you of releasing a pest, I simply need to follow up any leads. Player feels you may know something.");
+~chatnpc_specific("Jessika", vkq1_jessika, "<p,sad>But I don't, I already told you! You've been very kind to me and I would never do anything to endanger anyone.");
+~chatplayer("<p,neutral>Yes, but you don't consider pests to be as big of a threat as the rest of us. You might feel letting a pest go free is harmless.");
+~chatnpc("<p,angry>That's enough. I'm afraid, Jessika, we must take more drastic measures to find the truth, to be certain you have nothing to hide.");
+~chatnpc("<p,neutral>The Void Knights have developed a potion that will let the drinker enter the mind of another person.");
+~chatnpc_specific("Jessika", vkq1_jessika, "<p,angry>That's invasive! I don't want someone in my head. I've told you everything.");
+~chatnpc("<p,neutral>I'm sorry, Jessika, but the danger of a pest on the mainland calls for extraordinary measures.");
+~chatnpc("<p,neutral>I insist that you do this, else all of your research will be confiscated and you and any other mages from the Wizards' Tower will be banned from these islands. Will you consent?");
+~chatnpc_specific("Jessika", vkq1_jessika, "<p,sad>My research is important; I don't want to lose it. I'll consent.");
+~chatnpc("<p,happy>Very good. To maintain balance, I want someone unrelated to the Void Knights to enter your mind, so they will be unbiased to your thoughts about pests.");
+~chatnpc("<p,quiz>Player, are you willing to enter Jessika's mind and find out the truth?");
+def_int $choice = ~p_choice2("Yes.", 1, "No.", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>No, I can't do that.");
+    ~chatnpc("<p,neutral>That's unfortunate. I will not proceed with this line of enquiry unless you agree to it.");
+    ~chatnpc("<p,neutral>Think on it and speak to me if you change your mind.");
+    return;
+}
+~chatplayer("<p,neutral>I'll do it.");
+~chatnpc("<p,happy>That is very good, Player. I'm sure this will all turn out well. Jessika has a good heart, and I'm sure this is all a simple misunderstanding.");
+~chatplayer("<p,quiz>What will I need to do?");
+~chatnpc("<p,neutral>Drink the potion and focus on the memories you want to access.");
+~chatnpc("<p,neutral>On entering Jessika's mind, you will see those memories and be able to determine if she did release a pest on to the mainland or not.");
+~chatnpc("<p,neutral>Korasi, please give some of the potion to Player. We shall begin immediately.");
+mes("Korasi hands you a potion, which you drink.");
+~vkq1_enter_mind;
+
+[proc,vkq1_enter_mind]
+region_create(1, 2, 2);
+region_setexitcoord(^vkq1_mind_return);
+region_set(0, 0, 0, ^vkq1_mind_src_sw, 0);
+region_set(0, 1, 0, ^vkq1_mind_src_se, 0);
+region_set(0, 0, 1, ^vkq1_mind_src_nw, 0);
+region_set(0, 1, 1, ^vkq1_mind_src_ne, 0);
+~vkq1_slide_add(2, vkq1_slide_1c);
+~vkq1_slide_add(4, vkq1_slide_1b);
+~vkq1_slide_add(5, vkq1_slide_1a);
+~vkq1_slide_add(0, vkq1_slide_2c);
+~vkq1_slide_add(8, vkq1_slide_2a);
+~vkq1_slide_add(3, vkq1_slide_3c);
+~vkq1_slide_add(6, vkq1_slide_3b);
+~vkq1_slide_add(7, vkq1_slide_3a);
+%vkq1_varp_temp1 = ^vkq1_slide_hole_start;
+p_telejump(region_getcoord(0, 4, 4));
+p_loaddelay;
+~chatplayer("<p,neutral>That's a memory, alright, but she's trying really hard to obscure it. I guess I'll have to unscramble it to find out what the memory means.");
+
+// Slot $slot (0-8, west to east then south to north) of the region found last.
+[proc,vkq1_slide_coord](int $slot)(coord)
+return(region_getcoord(0, calc(^vkq1_slide_x0 + modulo($slot, 3) * 2), calc(^vkq1_slide_z0 + $slot / 3 * 2)));
+
+[proc,vkq1_slide_add](int $slot, npc $npc)
+def_coord $coord = ~vkq1_slide_coord($slot);
+if (npc_findexact($coord, $npc) = false) {
+    npc_add($coord, $npc, 10000);
+    npc_setmode(null);
+}
+
+[proc,vkq1_slide_slot](coord $coord)(int)
+if (region_findbycoord($coord) = false) {
+    return(-1);
+}
+def_coord $origin = region_getcoord(0, 0, 0);
+def_int $col = calc((coordx($coord) - coordx($origin) - ^vkq1_slide_x0) / 2);
+def_int $row = calc((coordz($coord) - coordz($origin) - ^vkq1_slide_z0) / 2);
+return(calc($row * 3 + $col));
+
+[proc,vkq1_slide_move]
+def_int $slot = ~vkq1_slide_slot(npc_coord);
+if ($slot < 0 | $slot > 8) {
+    return;
+}
+def_int $hole = %vkq1_varp_temp1;
+def_int $dx = calc(modulo($slot, 3) - modulo($hole, 3));
+def_int $dz = calc($slot / 3 - $hole / 3);
+if (calc($dx * $dx + $dz * $dz) ! 1) {
+    return;
+}
+npc_tele(~vkq1_slide_coord($hole));
+%vkq1_varp_temp1 = $slot;
+if (~vkq1_slide_solved = true) {
+    ~vkq1_mind_solved;
+}
+
+[proc,vkq1_slide_solved]()(boolean)
+if (%vkq1_varp_temp1 ! ^vkq1_slide_hole_solved) {
+    return(false);
+}
+if (npc_findexact(~vkq1_slide_coord(0), vkq1_slide_1c) = false) {
+    return(false);
+}
+if (npc_findexact(~vkq1_slide_coord(1), vkq1_slide_1b) = false) {
+    return(false);
+}
+if (npc_findexact(~vkq1_slide_coord(2), vkq1_slide_1a) = false) {
+    return(false);
+}
+if (npc_findexact(~vkq1_slide_coord(3), vkq1_slide_2c) = false) {
+    return(false);
+}
+if (npc_findexact(~vkq1_slide_coord(5), vkq1_slide_2a) = false) {
+    return(false);
+}
+if (npc_findexact(~vkq1_slide_coord(6), vkq1_slide_3c) = false) {
+    return(false);
+}
+if (npc_findexact(~vkq1_slide_coord(7), vkq1_slide_3b) = false) {
+    return(false);
+}
+return(npc_findexact(~vkq1_slide_coord(8), vkq1_slide_3a));
+
+[opnpc1,vkq1_slide_1a] ~vkq1_slide_move;
+[opnpc1,vkq1_slide_1b] ~vkq1_slide_move;
+[opnpc1,vkq1_slide_1c] ~vkq1_slide_move;
+[opnpc1,vkq1_slide_2a] ~vkq1_slide_move;
+[opnpc1,vkq1_slide_2b] ~vkq1_slide_move;
+[opnpc1,vkq1_slide_2c] ~vkq1_slide_move;
+[opnpc1,vkq1_slide_3a] ~vkq1_slide_move;
+[opnpc1,vkq1_slide_3b] ~vkq1_slide_move;
+[opnpc1,vkq1_slide_3c] ~vkq1_slide_move;
+
+[oploc1,vkq1_cutscene_escape_slide]
+%vkq1_varp_temp1 = 0;
+p_telejump(^vkq1_mind_return);
+p_loaddelay;
+
+[proc,vkq1_mind_solved]
+~chatnpc_specific("Jessika", vkq1_jessika, "<p,sad>I hope he made it to the mainland okay - he was so weak. Professor Melville said he'd look after him; I'm sure he's fine.");
+%vkq1_varp_temp1 = 0;
+p_telejump(^vkq1_mind_return);
+p_loaddelay;
+~chatnpc_specific("Commodore Matthias", vkq1_matthias_multi, "<p,quiz>What did you find out, Player?");
+~chatplayer("<p,sad>I'm sorry, Commodore, but Jessika did release a pest. I unscrambled the memory, saw an image of the pest and heard her thoughts about it. I think it's conclusive.");
+~chatnpc_specific("Commander Korasi", vkq1_korasi, "<p,shock>Impossible! How could she possibly have done it?");
+~chatplayer("<p,neutral>I don't know. I only saw an impression of the memory, no details.");
+~chatnpc_specific("Commander Korasi", vkq1_korasi, "<p,angry>How did you do it? How COULD you do it? Has living among us taught you nothing?");
+~chatnpc_specific("Jessika", vkq1_jessika, "<p,angry>I was studying it in my basement. I taught it, him, to remove himself from the hive mind. Once he managed that, he was his own creature. He could think and feel and wasn't a threat!");
+~chatnpc_specific("Jessika", vkq1_jessika, "<p,angry>Living among the Void Knights has taught me that while you may seek balance, you see things only in black and white. You would have killed him! So, I smuggled him out. I'm sorry I hurt you, but I don't regret it. It was the right thing to do.");
+~chatnpc_specific("Commodore Matthias", vkq1_matthias_multi, "<p,angry>Enough! Jessika, I hereby sentence you to house arrest on the Void Knight Outpost until other arrangements can be made. Your research will be confiscated and you will be under guard at all times.");
+~chatnpc_specific("Jessika", vkq1_jessika, "<p,sad>You don't understand, Commodore. He won't hurt anyone, I promise. He's intelligent and can feel. If you'd just listen!");
+~chatnpc_specific("Commodore Matthias", vkq1_matthias_multi, "<p,angry>No! I have heard enough. You have betrayed the Void Knights and you have betrayed me. You have put us all at risk, and I will not hear your excuses.");
+~chatnpc_specific("Commodore Matthias", vkq1_matthias_multi, "<p,angry>Korasi: escort Jessika back to her dwellings, confiscate her research and have her guarded. Meet back at HQ and we'll decide what to do next.");
+~chatnpc_specific("Jessika", vkq1_jessika, "<p,sad>Commodore, please! Just listen...");
+~chatnpc_specific("Commodore Matthias", vkq1_matthias_multi, "<p,angry>No.");
+mes("Jessika and Korasi exit the building.");
+~chatnpc_specific("Commodore Matthias", vkq1_matthias_multi, "<p,sad>Player, I must apologise for not cooperating with you more. I'm grateful for the work you have done on this.");
+~chatnpc_specific("Commodore Matthias", vkq1_matthias_multi, "<p,sad>A pest loose on the mainland is what we have always fought against. I'm afraid dark times are ahead, and that your work is only beginning.");
+~chatnpc_specific("Commodore Matthias", vkq1_matthias_multi, "<p,neutral>Captain Tyr: please bring the highest ranked knights here. We need to discuss our plans.");
+~chatnpc_specific("Captain Tyr", vkq1_tyr, "<p,neutral>Yes, sir.");
+%vkq1_quest = ^vkq1_jessika_arrested;
+~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);

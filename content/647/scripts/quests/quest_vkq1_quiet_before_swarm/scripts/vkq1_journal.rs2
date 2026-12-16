@@ -35,8 +35,11 @@ if (%vkq1_quest = ^vkq1_not_started) {
         $text = append($text, "@str@I have interviewed all nine people and told Captain Tyr.||@dbl@I should think about who had access to the @red@pests @dbl@and a reason to release one, then confront them.");
     } else if (%vkq1_quest = ^vkq1_confronted) {
         $text = append($text, "@str@I have interviewed all nine people and confronted Jessika.||@dbl@I should tell @red@Captain Tyr @dbl@what she said.");
-    } else {
+    } else if (%vkq1_quest = ^vkq1_report_to_matthias) {
         $text = append($text, "@str@I have confronted Jessika and told Captain Tyr.||@dbl@Captain Tyr says I must report this to @red@Commodore Matthias@dbl@.");
+    } else {
+        // No source found: our wording (transcript, "Reporting your findings").
+        $text = append($text, "@str@I have confronted Jessika and told Captain Tyr, then entered Jessika's mind and unscrambled her memory.||@dbl@Jessika did release a @red@pest@dbl@. @red@Commodore Matthias @dbl@has sentenced her to house arrest and is calling a meeting of the highest ranked knights.");
     }
 }
 ~quest_journal("Quiet Before the Swarm", $text);

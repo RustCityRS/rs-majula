@@ -461,3 +461,86 @@ fn residents_talk_again_after_jessika() {
         no_script_errors(engine, "after Jessika");
     });
 }
+
+// Part 3: the report to Commodore Matthias, Jessika's mind and the arrest. Stage 35 is the
+// cache's vkq1_jessika_arrested multis' (they show from 35); the slot order is the shuffle in
+// vkq1_mind.rs2 (no source found for it).
+
+/// The slider's slot centres inside the copied region: (7 + 2 * column, 2 + 2 * row).
+fn slot_offset(slot: u16) -> (u16, u16) {
+    (7 + 2 * (slot % 3), 2 + 2 * (slot / 3))
+}
+
+/// The slide npc standing on `slot` of the region whose origin is (`ox`, `oz`).
+fn slide_at(engine: &Engine, ox: u16, oz: u16, slot: u16) -> Option<(u16, u16, u16)> {
+    let (dx, dz) = slot_offset(slot);
+    engine.npc_list.npcs.iter().flatten().find_map(|n| {
+        let c = n.npc.pathing.coord;
+        (c.x() == ox + dx && c.z() == oz + dz).then(|| (n.npc.uid.nid(), c.x(), c.z()))
+    })
+}
+
+fn enter_mind(engine: &mut Engine, name: &str) -> (HarnessClient, u16, u16, u8) {
+    let mut client = login(engine, name, OUTPOST, 25, true);
+    let t = talk_at(engine, &mut client, "vkq1_matthias_multi", &["Yes."]);
+    says(
+        &t,
+        &[
+            "Commodore, I think I've made a breakthrough",
+            "Player, are you willing to enter Jessika's mind",
+            "I'll do it.",
+            "Drink the potion and focus on the memories",
+        ],
+    );
+    settle(engine, &mut client, 10);
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    // The player lands at (4, 4) of the copied region.
+    (client, c.x() - 4, c.z() - 4, c.y())
+}
+
+#[test]
+fn matthias_refuses_without_consent() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "vkq1_mind_no", OUTPOST, 25, true);
+        let before = engine.harness_player(client.pid).unwrap().pathing.coord;
+        let t = talk_at(engine, &mut client, "vkq1_matthias_multi", &["No."]);
+        says(&t, &["That's unfortunate. I will not proceed with this line of enquiry"]);
+        assert_eq!(stage(engine, &client), 25);
+        let after = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!(before.y(), after.y());
+        no_script_errors(engine, "the refusal");
+    });
+}
+
+#[test]
+fn drinking_the_potion_enters_the_mind_and_unscrambling_it_arrests_jessika() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, ox, oz, level) = enter_mind(engine, "vkq1_mind_yes");
+        assert_eq!(level, 1, "the mind is on level 1");
+        assert_eq!(stage(engine, &client), 25);
+        assert!(slide_at(engine, ox, oz, 2).is_some(), "a block waits on slot 2");
+        assert!(slide_at(engine, ox, oz, 1).is_none(), "slot 1 is the empty one");
+        // A block that is not beside the empty slot does not move.
+        let (nid, x, z) = slide_at(engine, ox, oz, 6).unwrap();
+        engine.harness_telejump(client.pid, x - 1, level, z);
+        settle(engine, &mut client, 2);
+        client.op_npc(1, nid);
+        settle(engine, &mut client, 6);
+        assert!(slide_at(engine, ox, oz, 6).is_some(), "slot 6 is not beside the hole");
+        // The wiki's solution, one block into the empty slot at a time.
+        for slot in [2u16, 5, 8, 7, 6, 3, 0, 1, 4] {
+            let (nid, x, z) = slide_at(engine, ox, oz, slot).unwrap_or_else(|| panic!("a block on slot {slot}"));
+            engine.harness_telejump(client.pid, x - 1, level, z);
+            settle(engine, &mut client, 2);
+            client.op_npc(1, nid);
+            settle(engine, &mut client, 6);
+        }
+        converse(engine, &mut client, &[], 600);
+        assert_eq!(stage(engine, &client), 35);
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!(c.y(), 0, "back at the Outpost");
+        no_script_errors(engine, "the mind");
+    });
+}

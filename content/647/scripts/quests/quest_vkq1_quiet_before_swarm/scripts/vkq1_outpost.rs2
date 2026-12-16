@@ -24,6 +24,10 @@ if (%vkq1_quest = ^vkq1_started) {
     ~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
     return;
 }
+if (%vkq1_quest = ^vkq1_report_to_matthias) {
+    ~vkq1_matthias_report;
+    return;
+}
 ~chatplayer("<p,neutral>Commodore, I...");
 ~chatnpc("<p,angry>Look, I don't like you investigating my people, but I respect Sir Tiffy and I'm not going to get on his bad side.");
 ~chatnpc("<p,angry>Investigate your case, but don't bother me unless you've run it by Captain Tyr first.");

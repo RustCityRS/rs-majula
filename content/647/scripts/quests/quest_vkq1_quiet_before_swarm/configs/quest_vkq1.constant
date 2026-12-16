@@ -28,3 +28,27 @@
 ^vkq1_summarised = 17
 ^vkq1_confronted = 20
 ^vkq1_report_to_matthias = 25
+
+// Part 3: the interrogation, Jessika's mind and the arrest.
+// No source found: the value 35 and what it means. The cache's jessika_arrested and squire multis
+// start at 35, the first after 25 on their lists, and the transcript's order puts the arrest next.
+^vkq1_jessika_arrested = 35
+// No source found: the tile the player comes back to (a tile south of Commodore Matthias, 2681,
+// 2669 at the 0_41_41_57_46 spawn) and the slider's start tile, west of its border.
+^vkq1_mind_return = 0_41_41_57_45
+// Jessika's mind is the cache's map square 67_86, level 1 (the vkq1_slide_border locs, a
+// vkq1_cutscene_escape_slide exit and nine vkq1_slide_* npc spawns in n67_86.jm2). Four zones are
+// copied (tiles 24-39 east and north of the square's south-west corner) onto a region.
+^vkq1_mind_src_sw = 1_67_86_24_24
+^vkq1_mind_src_se = 1_67_86_32_24
+^vkq1_mind_src_nw = 1_67_86_24_32
+^vkq1_mind_src_ne = 1_67_86_32_32
+// The slider's 3x3 slots, tiles from the region's south-west corner: column x = 7, 9, 11 and row
+// z = 2, 4, 6, taken from the nine vkq1_slide_* spawns in n67_86.jm2 (the solved picture).
+^vkq1_slide_x0 = 7
+^vkq1_slide_z0 = 2
+// The empty slot is the centre one in the solved picture (wiki: "the empty space should be in the
+// middle at the end"). No source found: the start shuffle, the empty slot's route from the centre
+// (slots 1, 0, 3, 6, 7, 8, 5, 2, 1, numbered west to east, south to north).
+^vkq1_slide_hole_solved = 4
+^vkq1_slide_hole_start = 1
