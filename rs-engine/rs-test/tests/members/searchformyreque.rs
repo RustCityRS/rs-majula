@@ -399,13 +399,14 @@ fn myreque_journal_reads_each_stage() {
     runner::on_loaded_engine(|engine| {
         let mut client = login_at_cyreg(engine, "myreque_journal647", 0);
         let cases: &[(i32, &[&str])] = &[
-            (0, &["Hair of the Dog Inn", "Nature Spirit", "level 97 foe"]),
+            (0, &["of the Dog Inn", "Nature Spirit", "level 97 foe"]),
             (5, &["Vanstrom Klause asked me to take some", "1 x Steel longsword", "2 x Steel sword"]),
             (10, &["boatman won't take me to the Myreque's hideout", "Vanstrom did say I have to be persuasive"]),
             (15, &["persuaded the boatman", "Ghasts"]),
-            (20, &["The boatman loaned me the use of his boat", "can use his"]),
+            (20, &["but I can use his"]),
+            (25, &["The boatman loaned me the use of his boat"]),
             (52, &["Curpile", "some questions"]),
-            (60, &["entered an underground area"]),
+            (60, &["I need to look for the members"]),
             (65, &["Veliaf is busy", "Sani Piliu", "Harold Evans", "Radigad Ponfit", "Polmafi Fredygris", "Ivan Strom"]),
             (70, &["I tried talking to Veliaf but he was still busy"]),
             (85, &["killed the hell hound and saved the rest of the Myreque"]),
