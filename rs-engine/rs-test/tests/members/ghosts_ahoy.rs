@@ -437,7 +437,18 @@ fn journal(engine: &mut Engine, quest: i32, flags: i32) -> String {
         engine.cycle();
         texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
     }
-    texts.join(" ")
+    // The journal's colour tags land mid-phrase; compare the plain words.
+    let mut plain = String::new();
+    let mut tag = false;
+    for c in texts.join(" ").chars() {
+        match c {
+            '<' => tag = true,
+            '>' => tag = false,
+            _ if !tag => plain.push(c),
+            _ => {}
+        }
+    }
+    plain
 }
 
 #[test]
@@ -445,7 +456,7 @@ fn the_journal_lists_the_three_items_then_the_enchanted_amulet() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let all = journal(engine, 4, 0);
-        for item in ["Robes of Necrovarus", "Book of Haricanto", "translation manual"] {
+        for item in ["Robes of Necrovarus", "Book of Haricanto", "translate the book"] {
             assert!(all.contains(item), "stage 4 lists {item}: {all}");
         }
         // The robes handed in are struck off, the other two stay to find.
