@@ -827,3 +827,132 @@ fn the_journal_shows_each_state() {
         }
     });
 }
+
+// ---- Part 4: the witch's house basement and the shrinking potion ----
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: i32) {
+    let o = grim_obj(engine, name);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot as usize, o, count as u32);
+}
+
+/// The basement's music stand, the piano, and the witch's mouse hole on the ground floor
+/// (maps l45_154 and l45_54).
+const STAND: (u16, u8, u16) = (2900, 0, 9875);
+const PIANO: (u16, u8, u16) = (2907, 0, 9870);
+const MOUSE_HOLE: (u16, u8, u16) = (2903, 0, 3466);
+
+fn key(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
+    client.if_button(1, com(&format!("grim_piano:{name}")), 0, TypeId::NULL);
+    settle(engine, client, 2);
+    no_errors(engine);
+}
+
+/// W: the music stand's sheet; taking it empties the stand (the cache's `grim_show_musicsheet`).
+#[test]
+fn the_music_stand_gives_the_sheet_once() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_stand");
+        set_stage(engine, &client, STARTED);
+        stand(engine, &mut client, 2900, 0, 9877);
+        click_quick(engine, &mut client, 1, STAND, "grim_music_stand_multi");
+        assert_eq!(held(engine, &client, "grim_musicsheet"), 1, "the sheet");
+        assert_eq!(bits(engine, &client, "grim_second", 7, 1), 1, "found");
+        assert_eq!(bits(engine, &client, "grim_second", 26, 1), 1, "the stand is empty");
+    });
+}
+
+/// W: the notes are E F E D C with the right hand (upper) then A E G A with the left (lower); the
+/// compartment gives the recipe, the to-do list and shrunk ogleroot.
+#[test]
+fn the_piano_opens_on_the_right_notes_and_gives_the_compartment() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_piano");
+        set_stage(engine, &client, STARTED);
+        stand(engine, &mut client, 2907, 0, 9867);
+        click_quick(engine, &mut client, 1, PIANO, "grim_grandpiano");
+        settle(engine, &mut client, 3);
+        // A wrong key: nothing opens.
+        key(engine, &mut client, "uc");
+        for k in ["ue", "uf", "ue", "ud", "uc", "la", "le", "lg", "la"] {
+            key(engine, &mut client, k);
+        }
+        client.if_button(1, com("grim_piano:opencompartment"), 0, TypeId::NULL);
+        settle(engine, &mut client, 2);
+        assert_eq!(bits(engine, &client, "grim_main", 27, 1), 1, "the compartment is open");
+        client.if_button(1, com("grim_piano:searchcompartment"), 0, TypeId::NULL);
+        settle(engine, &mut client, 2);
+        assert_eq!(held(engine, &client, "grim_shrink_recipe"), 1);
+        assert_eq!(held(engine, &client, "grim_witch_todolist"), 1);
+        assert_eq!(held(engine, &client, "grim_turnip"), 2);
+        no_errors(engine);
+    });
+}
+
+/// W: a wrong note starts the tune again.
+#[test]
+fn a_wrong_note_does_not_open_the_compartment() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_piano2");
+        set_stage(engine, &client, STARTED);
+        stand(engine, &mut client, 2907, 0, 9867);
+        click_quick(engine, &mut client, 1, PIANO, "grim_grandpiano");
+        settle(engine, &mut client, 3);
+        for k in ["ue", "uf", "ud", "ud", "uc", "la", "le", "lg", "la"] {
+            key(engine, &mut client, k);
+        }
+        client.if_button(1, com("grim_piano:opencompartment"), 0, TypeId::NULL);
+        settle(engine, &mut client, 2);
+        assert_eq!(bits(engine, &client, "grim_main", 27, 1), 0, "still shut");
+    });
+}
+
+/// W: ogleroot on a vial of tarromin makes the potion; drunk beside the witch's mouse hole it
+/// shrinks the player (`grim_small`) into the hole.
+#[test]
+fn the_shrinking_potion_is_made_and_drunk_at_the_mouse_hole() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_potion");
+        set_stage(engine, &client, STARTED);
+        give(engine, &client, 0, "grim_turnip", 2);
+        give(engine, &client, 1, "tarrominvial", 1);
+        settle(engine, &mut client, 1);
+        let turnip = grim_obj(engine, "grim_turnip");
+        let vial = grim_obj(engine, "tarrominvial");
+        client.if_button_t(BACKPACK, 0, turnip, BACKPACK, 1, vial);
+        settle(engine, &mut client, 3);
+        assert_eq!(held(engine, &client, "grim_shrinking_potion"), 1, "the potion");
+        assert_eq!(held(engine, &client, "grim_turnip"), 1, "one ogleroot used");
+
+        // Away from the hole it does nothing.
+        stand(engine, &mut client, 2900, 0, 3470);
+        let potion = grim_obj(engine, "grim_shrinking_potion");
+        let slot = (0..28u16).find(|s| {
+            let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+            engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap().has_at(*s as usize, potion)
+        });
+        let slot = slot.expect("the potion's slot");
+        client.if_button(1, BACKPACK, slot, potion);
+        settle(engine, &mut client, 3);
+        assert_eq!(bits(engine, &client, "grim_second", 12, 1), 0, "not small away from the hole");
+
+        stand(engine, &mut client, 2903, 0, 3468);
+        client.if_button(1, BACKPACK, slot, potion);
+        settle(engine, &mut client, 6);
+        assert_eq!(bits(engine, &client, "grim_second", 12, 1), 1, "small");
+        let (x, _, z) = pos(engine, &client);
+        assert!((2240..2304).contains(&x) && (5504..5568).contains(&z), "in the mouse hole: {:?}", pos(engine, &client));
+        let _ = MOUSE_HOLE;
+        no_errors(engine);
+    });
+}
