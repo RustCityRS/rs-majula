@@ -411,8 +411,14 @@ fn messages(engine: &mut Engine, client: &mut HarnessClient, ticks: usize, seen:
         life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
         client.send(ClientProt::NoTimeout, &[]);
         engine.cycle();
-        seen.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, m)| m));
+        let packets = client.packets();
+        seen.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+        seen.extend(HarnessClient::game_messages(&packets).into_iter().map(|(_, m)| m));
     }
+}
+
+fn said_in(seen: &[String], needle: &str) -> bool {
+    seen.iter().any(|m| m.contains(needle))
 }
 
 const FEAR_BASE: (u16, u16) = (47 * 64, 81 * 64);
@@ -445,11 +451,12 @@ fn fear_five_kills_opens_exit() {
         engine.harness_telejump(client.pid, bx, 0, bz);
         settle(engine, &mut client, 3);
         client.op_loc(1, FEAR_BASE.0 + 30, FEAR_BASE.1 + 44, exit);
-        settle(engine, &mut client, 12);
+        let mut entry = Vec::new();
+        messages(engine, &mut client, 12, &mut entry);
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert_eq!((c.x() - FEAR_BASE.0, c.z() - FEAR_BASE.1), (41, 44), "in the fear room");
-        let entry = converse(engine, &mut client, &[], 60);
-        says(&entry, &["Hmmm, no light sources."]);
+        assert!(said_in(&entry, "Hmmm, no light sources."), "{entry:?}");
+        converse(engine, &mut client, &[], 60);
         // The dark hole at 38,45 (hole 5): the reaper is behind hole 5 each time.
         let hole = id(engine, "loc", "soul_bane_fwall_void5");
         let mut seen = Vec::new();
@@ -468,15 +475,14 @@ fn fear_five_kills_opens_exit() {
             }
             assert_eq!(npcs(engine, "soulbane_fear_reaper").len(), 1, "round {round}: a reaper came out");
             kill_one(engine, &mut client, "soulbane_fear_reaper", &mut seen);
-            settle(engine, &mut client, 6);
+            messages(engine, &mut client, 6, &mut seen);
             assert_eq!(bits(engine, &client, "soulbane", 18, 5), round, "kill tally");
         }
         assert!(
             seen.iter().any(|m| m == "Hey, this place isn't so scary after all, it's just a figment of someone's imagination."),
             "{seen:?}"
         );
-        let phew = converse(engine, &mut client, &[], 60);
-        says(&phew, &["Phew, I don't feel so scared now."]);
+        assert!(said_in(&seen, "Phew, I don't feel so scared now."), "{seen:?}");
         assert_eq!(bits(engine, &client, "soulbane2", 9, 1), 1, "a hole became the exit");
         assert_eq!(bits(engine, &client, "soulbane", 0, 5), 3, "fear room done");
     });
@@ -522,7 +528,21 @@ fn confusion_fake_zero_damage_and_real_kill_removes_door() {
         assert!(seen.iter().any(|m| m == "The creature wasn't even real."), "{seen:?}");
         assert!(npcs(engine, CONF[1]).is_empty(), "the fake vanished");
         // Killing the real one: hallucination line, a door vanishes, all five are back.
-        kill_one(engine, &mut client, CONF[0], &mut seen);
+        // One kill only: the real beast is back at once, so wait for the first door to go.
+        let (rid, ..) = npcs(engine, CONF[0])[0];
+        engine.get_npc_mut(rid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        for tick in 0..400 {
+            if bits(engine, &client, "soulbane", 13, 5) != 0 {
+                break;
+            }
+            if tick % 8 == 0 {
+                if let Some((nid, ..)) = npcs(engine, CONF[0]).into_iter().next() {
+                    engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+                    client.op_npc(2, nid);
+                }
+            }
+            messages(engine, &mut client, 1, &mut seen);
+        }
         settle(engine, &mut client, 6);
         assert!(seen.iter().any(|m| m == "Those other monsters were just hallucinations!"), "{seen:?}");
         assert_eq!(bits(engine, &client, "soulbane", 13, 5).count_ones(), 1, "one door gone");
@@ -532,11 +552,12 @@ fn confusion_fake_zero_damage_and_real_kill_removes_door() {
         // The fifth real kill opens the last door.
         set_bits(engine, &client, "soulbane", 13, 4, 15);
         kill_one(engine, &mut client, CONF[0], &mut seen);
-        settle(engine, &mut client, 6);
+        messages(engine, &mut client, 6, &mut seen);
         assert_eq!(bits(engine, &client, "soulbane", 13, 5), 31);
         assert_eq!(bits(engine, &client, "soulbane2", 10, 1), 1, "the last door is open");
         let scene = converse(engine, &mut client, &[], 300);
-        says(&scene, &["Aha! The exit is now clear!", "Leave me... But I don't want to"]);
+        says(&scene, &["Leave me... But I don't want to"]);
+        assert!(said_in(&seen, "Aha! The exit is now clear!"), "{seen:?}");
         assert_eq!(bits(engine, &client, "soulbane", 0, 5), 4, "confusion room done");
     });
 }
