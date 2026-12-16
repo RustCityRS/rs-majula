@@ -882,10 +882,14 @@ fn the_piano_opens_on_the_right_notes_and_gives_the_compartment() {
         click_quick(engine, &mut client, 1, PIANO, "grim_grandpiano");
         settle(engine, &mut client, 3);
         // A wrong key: nothing opens.
+        key(engine, &mut client, "ue");
+        assert_eq!(bits(engine, &client, "grim_main", 21, 6), 1, "the first note was taken");
         key(engine, &mut client, "uc");
+        assert_eq!(bits(engine, &client, "grim_main", 21, 6), 0, "a wrong note starts again");
         for k in ["ue", "uf", "ue", "ud", "uc", "la", "le", "lg", "la"] {
             key(engine, &mut client, k);
         }
+        assert_eq!(bits(engine, &client, "grim_main", 21, 6), 9, "nine notes were played");
         client.if_button(1, com("grim_piano:opencompartment"), 0, TypeId::NULL);
         settle(engine, &mut client, 2);
         assert_eq!(bits(engine, &client, "grim_main", 27, 1), 1, "the compartment is open");
