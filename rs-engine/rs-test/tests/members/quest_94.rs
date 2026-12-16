@@ -569,6 +569,7 @@ fn the_claw_repairs_the_crane() {
         claw_lever(engine, &mut client);
         assert_eq!(field(engine, &client, FIRE_POS), CLAW_DOWN);
         let name = crane_name(engine, &client);
+        stand_in_reach(engine, &mut client, CRANE, CRANE_LEVEL, (5, 5, 1, 10));
         let t = use_on(engine, &mut client, "elem_broken_finger", &name, CRANE, 6);
         assert!(said(&t, "You replace the broken claw."), "{:?} {:?}", t.texts, t.messages);
         assert_eq!(held(engine, &client, "elem_broken_finger"), 0);
@@ -867,7 +868,7 @@ fn the_pipe_and_the_cooling_tank() {
         // The piping: another item does nothing, the pipe mends it.
         give(engine, &client, 0, "elem_broken_finger");
         give(engine, &client, 1, "elem2_spare_pipe");
-        stand_in_reach(engine, &mut client, PIPING, 3, (1, 1, 3, 10));
+        tele(engine, &mut client, (PIPING.0, PIPING.1 - 1), 3); // no tile reaches the piping; it answers from two tiles off
         let t = use_on(engine, &mut client, "elem_broken_finger", "elemental_piping_blue_broken_multi", PIPING, 6);
         assert!(said(&t, "That isn't going to help."), "{:?}", t.messages);
         let t = use_on(engine, &mut client, "elem2_spare_pipe", "elemental_piping_blue_broken_multi", PIPING, 6);

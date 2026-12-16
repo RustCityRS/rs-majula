@@ -92,8 +92,20 @@ mes($found);
 [oploc1,elemental_workshop_2_box_7] @elem2_crate_search(6);
 [oploc1,elemental_workshop_2_box_8] @elem2_crate_search(7);
 
-// The broken section of the piping above the tank.
-[oplocu,elemental_piping_blue_broken]
+// The broken section of the piping above the tank. A rail runs along the south of its tile and the
+// tiles beside it are blocked (l30_80.jm2: elem2_rail_open on 0_30_80_33_48 level 3), so no tile
+// reaches it; it answers from two tiles off, as the garlic pipes of Fishing Contest do. How 2011
+// let a player reach it is not in any source found.
+[aplocu,elemental_piping_blue_broken]
+if (distance(coord, loc_coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@elem2_pipe_mend;
+
+[oplocu,elemental_piping_blue_broken] @elem2_pipe_mend;
+
+[label,elem2_pipe_mend]
 if (last_useitem = elem2_spare_pipe) {
     inv_del(inv, elem2_spare_pipe, 1);
     %elemental_quest_2_water_state = 1;
