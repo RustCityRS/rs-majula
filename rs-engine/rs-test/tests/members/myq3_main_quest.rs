@@ -100,7 +100,16 @@ fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
     panic!("a walkable tile beside {x}, {z}")
 }
 
-/// Logs in with the quest at `stage`.
+/// Sets every skill to `level` (base and current).
+fn set_levels(engine: &mut Engine, client: &HarnessClient, level: u8) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    for skill in 0..player.stats.levels.len() {
+        player.stats.levels[skill] = level;
+        player.stats.base_levels[skill] = level;
+    }
+}
+
+/// Logs in with the quest at `stage`; skills at 99 unless a test lowers them.
 fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     let _ = engine.script_errors.take();
     engine.harness_reset();
@@ -124,6 +133,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
         .unwrap()
         .vars
         .set(v.g2(), VarValue::Int(105));
+    set_levels(engine, &client, 99);
     client
 }
 
@@ -272,6 +282,39 @@ fn veliaf_starts_the_quest() {
             &["Is there something I can do to help out?", "Accept Quest", "Okay, thanks."],
         );
         assert_eq!(stage(engine, &client), 10, "quest started");
+    });
+}
+
+#[test]
+fn veliaf_refuses_without_requirements() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_helper", 0);
+        set_levels(engine, &client, 1);
+        let t = talk(
+            engine,
+            &mut client,
+            "veliaf_hurtz_3539",
+            &["Is there something I can do to help out?", "Accept Quest"],
+        );
+        assert_eq!(stage(engine, &client), 0, "no start with low skills");
+        says(&t, &["You need at least 5 Construction to take on this quest."]);
+        // One missing skill is enough: Strength 39, the rest at 99.
+        let mut client = login(engine, "myq3_helper", 0);
+        {
+            let strength = 2;
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.stats.base_levels[strength] = 39;
+            player.stats.levels[strength] = 39;
+        }
+        let t = talk(
+            engine,
+            &mut client,
+            "veliaf_hurtz_3539",
+            &["Is there something I can do to help out?", "Accept Quest"],
+        );
+        assert_eq!(stage(engine, &client), 0);
+        says(&t, &["You need at least 40 Strength to take on this quest."]);
     });
 }
 
