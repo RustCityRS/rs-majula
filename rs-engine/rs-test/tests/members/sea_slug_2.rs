@@ -654,3 +654,223 @@ fn oniall_hears_of_the_mother_mallum() {
         no_errors(engine);
     });
 }
+
+// Part 4: Maledict's pages and the sea slug glue.
+const ASKED_PAGES: i32 = 9;
+const HAS_FRAGMENTS: i32 = 10;
+const HAS_GLUE: i32 = 11;
+const DESK: (u16, u16) = (42 * 64 + 20, 51 * 64 + 30);
+
+fn give_at(engine: &mut Engine, client: &HarnessClient, slot: usize, obj: &str) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let id = engine.cache.objs.get_by_debugname(obj).unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, id, 1);
+}
+
+/// Fills the backpack with bones, leaving `free` empty slots at the end.
+fn leave_free(engine: &mut Engine, client: &HarnessClient, free: usize) {
+    for slot in 0..(28 - free) {
+        give_at(engine, client, slot, "bones");
+    }
+}
+
+fn empty_pack(engine: &mut Engine, client: &HarnessClient) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let inv = engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap();
+    for slot in 0..28 {
+        inv.clear(slot);
+    }
+}
+
+#[test]
+fn maledict_cutscene_asks_for_the_three_pages() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (c, t) = talk(engine, "slug2_maledict", TOLD_ONIALL, true, &[]);
+        assert!(t.said("Welcome to the family, Brother Maledict."), "{:?}", t.texts);
+        assert!(t.said("Because the three pages pertaining to the shrine's history have been stolen."), "{:?}", t.texts);
+        assert!(t.said("It is imperative that you find them."), "{:?}", t.texts);
+        assert!(t.said("Peace be with you."), "{:?}", t.texts);
+        assert_eq!(main_stage(engine, &c), ASKED_PAGES, "{:?}", t.texts);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn maledict_after_the_cutscene_talks_of_family() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (c, t) = talk(engine, "slug2_maledict", ASKED_PAGES, true, &[]);
+        assert!(t.said("The joys of family are not to be underestimated child."), "{:?}", t.texts);
+        assert_eq!(main_stage(engine, &c), ASKED_PAGES);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_desk_is_locked_before_the_pages_are_asked_for() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_maledict", TOLD_ONIALL, true);
+        jump(engine, &mut client, (DESK.0, DESK.1 - 1));
+        let t = use_loc(engine, &mut client, "slug2_mayors_desk", DESK);
+        assert!(t.messages.iter().any(|m| m.contains("The desk appears to be locked.")), "{:?}", t.messages);
+        assert_eq!(carried(engine, &client, "slug2_page1"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_desk_gives_page_one_once_and_then_is_empty() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_maledict", ASKED_PAGES, true);
+        jump(engine, &mut client, (DESK.0, DESK.1 - 1));
+        let t = use_loc(engine, &mut client, "slug2_mayors_desk", DESK);
+        assert!(
+            t.messages.iter().any(|m| m.contains("You open the locked drawer and find a page of Maledict's holy book.")),
+            "{:?}",
+            t.messages
+        );
+        assert_eq!(carried(engine, &client, "slug2_page1"), 1);
+        let t = use_loc(engine, &mut client, "slug2_mayors_desk", DESK);
+        assert!(t.messages.iter().any(|m| m.contains("The desk is empty.")), "{:?}", t.messages);
+        assert_eq!(carried(engine, &client, "slug2_page1"), 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_desk_gives_nothing_to_a_full_backpack() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_maledict", ASKED_PAGES, true);
+        leave_free(engine, &client, 0);
+        jump(engine, &mut client, (DESK.0, DESK.1 - 1));
+        let t = use_loc(engine, &mut client, "slug2_mayors_desk", DESK);
+        assert!(t.messages.iter().any(|m| m.contains("However, you have no inventory space to store it.")), "{:?}", t.messages);
+        assert_eq!(carried(engine, &client, "slug2_page1"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn lovecraft_gives_page_two() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (c, t) = talk(engine, "slug2_lovecraft", ASKED_PAGES, true, &[]);
+        assert!(t.said("Sure, here you go."), "{:?}", t.texts);
+        assert_eq!(carried(engine, &c, "slug2_page2"), 1, "{:?}", t.texts);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn oniall_gives_the_three_fragments() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (c, t) = talk(engine, "slug2_oniall", ASKED_PAGES, true, &[]);
+        assert!(t.said("Because you seek the last page of Maledict's holy book."), "{:?}", t.texts);
+        for frag in ["slug2_page4a", "slug2_page4b", "slug2_page4c"] {
+            assert_eq!(carried(engine, &c, frag), 1, "{frag} {:?}", t.texts);
+        }
+        assert_eq!(main_stage(engine, &c), HAS_FRAGMENTS);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn oniall_wants_three_free_spaces_for_the_fragments() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "slug2_oniall", ASKED_PAGES, true);
+        leave_free(engine, &client, 2);
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &[], 1500);
+        assert!(t.said("Well, you'll need to free up space for three items in your backpack first."), "{:?}", t.texts);
+        assert_eq!(carried(engine, &client, "slug2_page4a"), 0);
+        assert_eq!(main_stage(engine, &client), ASKED_PAGES);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn swamp_paste_on_a_fragment_is_refused_by_the_savant() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", HAS_FRAGMENTS, true);
+        give_at(engine, &client, 0, "swamppaste");
+        give_at(engine, &client, 1, "slug2_page4a");
+        let paste = engine.cache.objs.get_by_debugname("swamppaste").unwrap().id;
+        let frag = engine.cache.objs.get_by_debugname("slug2_page4a").unwrap().id;
+        client.if_button_t(rs_test::names::BACKPACK, 0, paste, rs_test::names::BACKPACK, 1, frag);
+        let t = converse(engine, &mut client, &[], 800);
+        assert!(t.said("Please don't use oil-rich swamp paste on an ancient parchment."), "{:?}", t.texts);
+        assert_eq!(carried(engine, &client, "swamppaste"), 1);
+        assert_eq!(carried(engine, &client, "slug2_page4a"), 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn bailey_without_a_slug_sends_the_player_away() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "bailey", HAS_FRAGMENTS, true);
+        empty_pack(engine, &client);
+        give_at(engine, &client, 0, "slug2_page4a");
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &[], 1500);
+        assert!(t.said("Waaaaah!"), "{:?}", t.texts);
+        assert!(t.said("Well, get back to me when you have."), "{:?}", t.texts);
+        assert_eq!(carried(engine, &client, "slug2_slug_paste"), 0);
+        assert_eq!(main_stage(engine, &client), HAS_FRAGMENTS);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn bailey_makes_the_glue_from_the_dead_slug() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "bailey", HAS_FRAGMENTS, true);
+        give_at(engine, &client, 0, "slug2_seaslug_young");
+        give_at(engine, &client, 1, "slug2_seaslug_young");
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &[], 2000);
+        assert!(t.said("Right, I'll get cooking."), "{:?}", t.texts);
+        assert!(t.said("That should do the trick."), "{:?}", t.texts);
+        assert_eq!(carried(engine, &client, "slug2_seaslug_young"), 0);
+        assert_eq!(carried(engine, &client, "slug2_slug_paste"), 1);
+        assert_eq!(main_stage(engine, &client), HAS_GLUE);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn bailey_on_the_platform_after_jorral_warns_of_the_lobsters() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (_, t) = talk(engine, "bailey", TOLD_ONIALL, true, &[]);
+        assert!(t.said("What brings you back out here?"), "{:?}", t.texts);
+        assert!(t.said("Those dratted slugs have been joined by giant lobsters!"), "{:?}", t.texts);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_journal_has_text_for_the_new_stages() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for stage in [ASKED_PAGES, HAS_FRAGMENTS, HAS_GLUE] {
+            let (_, _) = visitor(engine, "slug2_oniall", stage, true);
+            no_errors(engine);
+        }
+    });
+}
