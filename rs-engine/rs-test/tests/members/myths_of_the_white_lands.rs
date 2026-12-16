@@ -561,3 +561,80 @@ fn the_crevices_lead_to_the_north_ledge_once_the_blocks_are_in_place() {
         assert!(engine.script_errors.take().is_empty());
     });
 }
+
+// ---- Part 5: the seventh room: the shout, the droppings and the Woodcutting wall ----
+
+const WOODCUTTING: usize = 8;
+
+fn count_of(engine: &Engine, client: &HarnessClient, obj: &str) -> i32 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let id = engine.cache.objs.get_by_debugname(obj).unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(id)
+}
+
+#[test]
+fn shouting_into_the_pipe_faints_the_yeti_and_the_droppings_give_the_stones() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_shout");
+        // Before the wall is studied the pipe has no Shout-in: the stage stays.
+        set_varp_1365(engine, &client, 20 | (7 << 7));
+        engine.harness_telejump(client.pid, 1984 + 36, 0, 5696 + 27);
+        settle(engine, &mut client, 3);
+        let pipe = loc_id(engine, "motwl_megaphone_examine");
+        client.op_loc(1, 1984 + 35, 5696 + 27, pipe);
+        settle(engine, &mut client, 10);
+        assert_eq!(main_stage(engine, &client), 20);
+        // Studied (stage 30): the shout faints the yeti (stage 40).
+        set_varp_1365(engine, &client, 30 | (7 << 7));
+        client.op_loc(1, 1984 + 35, 5696 + 27, pipe);
+        settle(engine, &mut client, 10);
+        assert_eq!(main_stage(engine, &client), 40);
+        // The droppings give the stones, once (the temporary varbit hides them until the relog).
+        engine.harness_telejump(client.pid, 1984 + 44, 0, 5696 + 21);
+        settle(engine, &mut client, 3);
+        let drop = loc_id(engine, "motwl_yeti_droppings");
+        client.op_loc(1, 1984 + 45, 5696 + 21, drop);
+        settle(engine, &mut client, 10);
+        assert_eq!(count_of(engine, &client, "motwl_yeti_dung"), 1);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn the_woodcutting_wall_pays_20000_xp_once() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_woodcutting");
+        set_varp_1365(engine, &client, 5);
+        engine.harness_telejump(client.pid, 1984 + 30, 1, 5696 + 27);
+        settle(engine, &mut client, 3);
+        let wall = loc_id(engine, "motwl_painting_woodcutting_roots");
+        // Level 1 and no hatchet: nothing is paid.
+        client.op_loc(1, 1984 + 31, 5696 + 27, wall);
+        settle(engine, &mut client, 10);
+        assert_eq!(xp_of(engine, &client, WOODCUTTING), 0);
+        engine.harness_add_xp(client.pid, WOODCUTTING, 20_000_000);
+        settle(engine, &mut client, 2);
+        client.op_loc(1, 1984 + 31, 5696 + 27, wall);
+        settle(engine, &mut client, 10);
+        assert_eq!(xp_of(engine, &client, WOODCUTTING), 20_000_000, "no hatchet");
+        give(engine, &client, &["bronze_axe"]);
+        client.op_loc(1, 1984 + 31, 5696 + 27, wall);
+        settle(engine, &mut client, 10);
+        assert_eq!(xp_of(engine, &client, WOODCUTTING) - 20_000_000, 200_000);
+        assert_eq!((varp_1365(engine, &client) >> 13) & 1, 1);
+        let before = xp_of(engine, &client, WOODCUTTING);
+        let cleared = loc_id(engine, "motwl_painting_woodcutting_cleared");
+        client.op_loc(1, 1984 + 31, 5696 + 27, cleared);
+        settle(engine, &mut client, 10);
+        assert_eq!(xp_of(engine, &client, WOODCUTTING), before);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
