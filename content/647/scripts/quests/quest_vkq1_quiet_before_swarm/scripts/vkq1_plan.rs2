@@ -25,24 +25,28 @@
 ~chatnpc("<p,happy>Ah, Player. I was hoping you'd speak to me. I wanted to tell you to head back separately ahead of our landing party. I want you to report back to Sir Tiffy and tell him what we've learned. We'll need the Temple Knights' help in hunting the pest.");
 ~chatplayer("<p,quiz>Could I ask you some questions?");
 ~chatnpc("<p,neutral>Of course, but when you're finished, you really must go back and report to Sir Tiffy. I have lots to do and can't spend all day chatting.");
-@vkq1_matthias_menu;
+~vkq1_matthias_menu;
+return;
 
-[label,vkq1_matthias_menu]
+[proc,vkq1_matthias_menu]
 def_int $o = ~p_choice4("Why can't I go in the landing party with you?", 1, "What's the Valluta that was mentioned?", 2, "How do you plan on tracking the pest?", 3, "I don't have any more questions.", 4);
 if ($o = 1) {
     ~chatplayer("<p,quiz>Why can't I go in the landing party with you?");
     ~chatnpc("<p,neutral>We still have a lot of preparation to do before we leave. It's vital you get back quickly and bring Sir Tiffy up to date. Don't worry, once you've done that, we'll have arrived and the hunt shall begin!");
-    @vkq1_matthias_menu;
+    ~vkq1_matthias_menu;
+    return;
 }
 if ($o = 2) {
     ~chatplayer("<p,quiz>What's the Valluta that was mentioned?");
     ~chatnpc("<p,neutral>Oh, that old wives' tale. Some of the older Knights tell tales of a weapon that can destroy all pests, or stop them, or stop portals. It depends on who's telling the tale. I think several generations ago some of the Knights searched for the weapon, but it came to nothing, because it's not real. It's a myth that puts into words our wish to end the battle with the pests. We carry a heavy burden, but we carry it because we must.");
-    @vkq1_matthias_menu;
+    ~vkq1_matthias_menu;
+    return;
 }
 if ($o = 3) {
     ~chatplayer("<p,quiz>How do you plan on tracking the pest?");
     ~chatnpc("<p,neutral>I was hoping you would help us. Your knowledge of the mainland is far greater than ours. It won't be an easy task, but pests leave signs of their presence and you mainland folk aren't accustomed to their appearance. It won't be able to hide anywhere for long.");
-    @vkq1_matthias_menu;
+    ~vkq1_matthias_menu;
+    return;
 }
 ~chatplayer("<p,neutral>I don't have any more questions.");
 ~chatnpc("<p,happy>Good. Report to Sir Tiffy and then meet us at Port Sarim. We'll begin our hunt!");
