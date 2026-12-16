@@ -146,12 +146,17 @@ inv_add(inv, slug2_page4c, 1);
 ~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
 ~chatnpc("<p,neutral>Don't mention it.");
 
-// Swamp paste on a fragment. Using the glue on them is the next part.
+// Swamp paste on a fragment is refused by the Savant; the sea slug glue opens the page puzzle (sea_slug_2_puzzle.rs2).
+// The fragment used on the glue does the same.
+[opheldu,slug2_slug_paste] @slug2_glue_used;
 [opheldu,slug2_page4a] @slug2_fragment_used;
 [opheldu,slug2_page4b] @slug2_fragment_used;
 [opheldu,slug2_page4c] @slug2_fragment_used;
 
 [label,slug2_fragment_used]
+if (last_useitem = slug2_slug_paste & %slug2_main = ^slug2_has_glue) {
+    @slug2_open_puzzle;
+}
 if (last_useitem = swamppaste & %slug2_main >= ^slug2_started & %slug2_main < ^slug2_complete) {
     ~chatnpc_specific("Savant", wanted_savant, "<p,shock>Player, stop!");
     ~chatplayer("<p,quiz>What? I'm only trying to glue these pages back together.");

@@ -1,0 +1,227 @@
+// The Slug Menace, part 5: the page puzzle. Cache 786 has the two interfaces (460 slug2_ressembling_torn_paper,
+// 462 slug2_ressembling_torn_paper_controll) but no clientscript for them, so the pieces are drawn from here.
+// Wiki (quest page, "Pages puzzle"): arrows move, rotate and flip the pieces, Show and Select choose which
+// pieces to show and move, and when every piece is in its correct place the puzzle closes by itself,
+// forming the last page (cache obj slug2_page3, "Page 3": the glue joins fragments 1 to 3 into Page 3).
+//
+// Unsourced, see the PR list: the scrambled start, the step of one move (5 pixels) and the board size.
+// What the interface does give: the three pieces are models placed at one x and y (257, 170) and the
+// whole page at (242, 172), so the pieces sit in their fit when all are put back at that shared place,
+// facing north and not flipped (seqs slug2_page_north to slug2_page_west_fliped turn each model).
+//
+// A piece's state is x + 32 y + 1024 rotation + 4096 flipped + 8192 shown in the temp varps
+// slug2_piece_1 to 3; x and y 8 is the shared place. slug2_piece_sel is the selected piece.
+
+[label,slug2_glue_used]
+if ((last_useitem = slug2_page4a | last_useitem = slug2_page4b | last_useitem = slug2_page4c) & %slug2_main = ^slug2_has_glue) {
+    @slug2_open_puzzle;
+}
+~displaymessage(^dm_default);
+
+[label,slug2_open_puzzle]
+if (inv_total(inv, slug2_page4a) < 1 | inv_total(inv, slug2_page4b) < 1 | inv_total(inv, slug2_page4c) < 1) {
+    mes("You need all three fragments of the page to stick together.");
+    return;
+}
+// The scrambled start has no source.
+%slug2_piece_1 = calc(11 + 32 * 6 + 1024 * 1 + 8192);
+%slug2_piece_2 = calc(5 + 32 * 10 + 1024 * 2 + 4096 + 8192);
+%slug2_piece_3 = calc(9 + 32 * 4 + 1024 * 3 + 8192);
+%slug2_piece_sel = 1;
+if_openmain_side(slug2_ressembling_torn_paper, slug2_ressembling_torn_paper_controll);
+~slug2_puzzle_draw;
+// The controls are components with ops (interface 462): their ops reach the server once their events are set.
+p_delay(0);
+if_setevents(slug2_ressembling_torn_paper_controll:slug2_rotate_button, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(slug2_ressembling_torn_paper_controll:slug2_move_up, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(slug2_ressembling_torn_paper_controll:slug2_move_right, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(slug2_ressembling_torn_paper_controll:slug2_move_left, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(slug2_ressembling_torn_paper_controll:slug2_move_down, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(slug2_ressembling_torn_paper_controll:slug2_flip_button, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(slug2_ressembling_torn_paper_controll:slug2_select1, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(slug2_ressembling_torn_paper_controll:slug2_select2, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(slug2_ressembling_torn_paper_controll:slug2_select3, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(slug2_ressembling_torn_paper_controll:slug2_hide1, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(slug2_ressembling_torn_paper_controll:slug2_hide2, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(slug2_ressembling_torn_paper_controll:slug2_hide3, -1, -1, ^if_op1, 0, 0, false, false);
+
+[proc,slug2_piece](int $n)(int)
+if ($n = 1) {
+    return (%slug2_piece_1);
+}
+if ($n = 2) {
+    return (%slug2_piece_2);
+}
+return (%slug2_piece_3);
+
+[proc,slug2_piece_set](int $n, int $value)
+if ($n = 1) {
+    %slug2_piece_1 = $value;
+} else if ($n = 2) {
+    %slug2_piece_2 = $value;
+} else {
+    %slug2_piece_3 = $value;
+}
+
+// The fields of a packed piece.
+[proc,slug2_piece_x](int $v)(int)
+return (modulo($v, 32));
+
+[proc,slug2_piece_y](int $v)(int)
+return (modulo(divide($v, 32), 32));
+
+[proc,slug2_piece_rot](int $v)(int)
+return (modulo(divide($v, 1024), 4));
+
+[proc,slug2_piece_flip](int $v)(int)
+return (modulo(divide($v, 4096), 2));
+
+[proc,slug2_piece_shown](int $v)(int)
+return (divide($v, 8192));
+
+[proc,slug2_piece_pack](int $x, int $y, int $rot, int $flip, int $shown)(int)
+return (calc($x + 32 * $y + 1024 * $rot + 4096 * $flip + 8192 * $shown));
+
+// Piece $n's layer, model and border components.
+[proc,slug2_draw_piece](int $n)
+def_component $layer = slug2_ressembling_torn_paper:slug2_torn_page_one;
+def_component $model = slug2_ressembling_torn_paper:slug2_torn_page_one_model;
+def_component $border = slug2_ressembling_torn_paper:slug2_border_one;
+if ($n = 2) {
+    $layer = slug2_ressembling_torn_paper:slug2_torn_page_two;
+    $model = slug2_ressembling_torn_paper:slug2_torn_page_two_model;
+    $border = slug2_ressembling_torn_paper:slug2_border_two;
+} else if ($n = 3) {
+    $layer = slug2_ressembling_torn_paper:slug2_torn_page_three;
+    $model = slug2_ressembling_torn_paper:slug2_torn_page_three_model;
+    $border = slug2_ressembling_torn_paper:slug2_border_three;
+}
+def_int $v = ~slug2_piece($n);
+// One move is 5 pixels; the border follows the piece.
+def_int $px = calc((~slug2_piece_x($v) - 8) * 5);
+def_int $py = calc((~slug2_piece_y($v) - 8) * 5);
+if_setposition($layer, $px, $py);
+if_setposition($border, $px, $py);
+def_seq $anim = slug2_page_north;
+def_int $turn = calc(~slug2_piece_rot($v) + 4 * ~slug2_piece_flip($v));
+if ($turn = 1) {
+    $anim = slug2_page_east;
+} else if ($turn = 2) {
+    $anim = slug2_page_south;
+} else if ($turn = 3) {
+    $anim = slug2_page_west;
+} else if ($turn = 4) {
+    $anim = slug2_page_north_fliped;
+} else if ($turn = 5) {
+    $anim = slug2_page_east_fliped;
+} else if ($turn = 6) {
+    $anim = slug2_page_south_fliped;
+} else if ($turn = 7) {
+    $anim = slug2_page_west_fliped;
+}
+if_setanim($model, $anim);
+if_setanim(slug2_ressembling_torn_paper:slug2_border_one_model, slug2_page_north);
+def_boolean $hide = true;
+if (~slug2_piece_shown($v) = 1) {
+    $hide = false;
+}
+if_sethide($layer, $hide);
+if (~slug2_piece_shown($v) = 1 & %slug2_piece_sel = $n) {
+    if_sethide($border, false);
+} else {
+    if_sethide($border, true);
+}
+
+[proc,slug2_puzzle_draw]
+~slug2_draw_piece(1);
+~slug2_draw_piece(2);
+~slug2_draw_piece(3);
+
+// A page is whole when every piece is at the shared place, facing north and not flipped.
+[proc,slug2_puzzle_solved](int $v)(boolean)
+return (modulo($v, 8192) = calc(8 + 32 * 8));
+
+[label,slug2_puzzle_check]
+if (~slug2_puzzle_solved(%slug2_piece_1) = false | ~slug2_puzzle_solved(%slug2_piece_2) = false | ~slug2_puzzle_solved(%slug2_piece_3) = false) {
+    return;
+}
+// The wiki: the puzzle closes by itself, forming the last page.
+if (%slug2_main ! ^slug2_has_glue | inv_total(inv, slug2_page4a) < 1 | inv_total(inv, slug2_page4b) < 1 | inv_total(inv, slug2_page4c) < 1 | inv_total(inv, slug2_slug_paste) < 1) {
+    return;
+}
+inv_del(inv, slug2_page4a, 1);
+inv_del(inv, slug2_page4b, 1);
+inv_del(inv, slug2_page4c, 1);
+inv_del(inv, slug2_slug_paste, 1);
+inv_add(inv, slug2_page3, 1);
+%slug2_main = ^slug2_has_page;
+%slug2_piece_sel = 0;
+~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
+if_sethide(slug2_ressembling_torn_paper:slug2_congrat_layer, false);
+if_sethide(slug2_ressembling_torn_paper:slug2_whole_paper, false);
+p_delay(3);
+if_close;
+
+// $dx and $dy are the step; the selected piece moves, kept 0 to 16 from the shared place.
+[label,slug2_piece_move](int $dx, int $dy)
+if (%slug2_main ! ^slug2_has_glue | %slug2_piece_sel < 1) {
+    return;
+}
+def_int $v = ~slug2_piece(%slug2_piece_sel);
+def_int $x = min(16, max(0, calc(~slug2_piece_x($v) + $dx)));
+def_int $y = min(16, max(0, calc(~slug2_piece_y($v) + $dy)));
+~slug2_piece_set(%slug2_piece_sel, ~slug2_piece_pack($x, $y, ~slug2_piece_rot($v), ~slug2_piece_flip($v), ~slug2_piece_shown($v)));
+~slug2_puzzle_draw;
+@slug2_puzzle_check;
+
+[if_button1,slug2_ressembling_torn_paper_controll:slug2_move_up] @slug2_piece_move(0, -1);
+[if_button1,slug2_ressembling_torn_paper_controll:slug2_move_down] @slug2_piece_move(0, 1);
+[if_button1,slug2_ressembling_torn_paper_controll:slug2_move_left] @slug2_piece_move(-1, 0);
+[if_button1,slug2_ressembling_torn_paper_controll:slug2_move_right] @slug2_piece_move(1, 0);
+
+[if_button1,slug2_ressembling_torn_paper_controll:slug2_rotate_button]
+if (%slug2_main ! ^slug2_has_glue | %slug2_piece_sel < 1) {
+    return;
+}
+def_int $v = ~slug2_piece(%slug2_piece_sel);
+~slug2_piece_set(%slug2_piece_sel, ~slug2_piece_pack(~slug2_piece_x($v), ~slug2_piece_y($v), modulo(calc(~slug2_piece_rot($v) + 1), 4), ~slug2_piece_flip($v), ~slug2_piece_shown($v)));
+~slug2_puzzle_draw;
+@slug2_puzzle_check;
+
+[if_button1,slug2_ressembling_torn_paper_controll:slug2_flip_button]
+if (%slug2_main ! ^slug2_has_glue | %slug2_piece_sel < 1) {
+    return;
+}
+def_int $v = ~slug2_piece(%slug2_piece_sel);
+~slug2_piece_set(%slug2_piece_sel, ~slug2_piece_pack(~slug2_piece_x($v), ~slug2_piece_y($v), ~slug2_piece_rot($v), calc(1 - ~slug2_piece_flip($v)), ~slug2_piece_shown($v)));
+~slug2_puzzle_draw;
+@slug2_puzzle_check;
+
+[label,slug2_piece_select](int $n)
+if (%slug2_main ! ^slug2_has_glue) {
+    return;
+}
+%slug2_piece_sel = $n;
+~slug2_puzzle_draw;
+
+[if_button1,slug2_ressembling_torn_paper_controll:slug2_select1] @slug2_piece_select(1);
+[if_button1,slug2_ressembling_torn_paper_controll:slug2_select2] @slug2_piece_select(2);
+[if_button1,slug2_ressembling_torn_paper_controll:slug2_select3] @slug2_piece_select(3);
+
+// Show toggles whether a piece is drawn.
+[label,slug2_piece_toggle](int $n)
+if (%slug2_main ! ^slug2_has_glue) {
+    return;
+}
+def_int $v = ~slug2_piece($n);
+~slug2_piece_set($n, ~slug2_piece_pack(~slug2_piece_x($v), ~slug2_piece_y($v), ~slug2_piece_rot($v), ~slug2_piece_flip($v), calc(1 - ~slug2_piece_shown($v))));
+~slug2_puzzle_draw;
+@slug2_puzzle_check;
+
+[if_button1,slug2_ressembling_torn_paper_controll:slug2_hide1] @slug2_piece_toggle(1);
+[if_button1,slug2_ressembling_torn_paper_controll:slug2_hide2] @slug2_piece_toggle(2);
+[if_button1,slug2_ressembling_torn_paper_controll:slug2_hide3] @slug2_piece_toggle(3);
+
+// The puzzle shut (the close button or another screen): the next use starts it afresh.
+[if_close,slug2_ressembling_torn_paper]
+%slug2_piece_sel = 0;
