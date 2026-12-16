@@ -565,3 +565,58 @@ fn completing_holly_gives_the_crown_and_the_emote() {
         );
     });
 }
+
+/// The quest list reads `easter11_miniquest` itself (cache quest 189: masterquestvarpbit
+/// easter11_miniquest, 1 to 60): not started at 0, started (yellow) at 1 to 59, done (green) at
+/// 60. Quest 189 has no row in enum_2252, so there is nothing for the server to colour; the
+/// handover's stage is the one the list shows.
+#[test]
+fn the_quest_list_state_follows_the_start_and_the_first_cutscene() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "easter11_queen_of_sunrise", 0);
+        assert_eq!(stage(engine, &client), 0, "list: not started");
+        talk_to(&mut client, nid);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["Do you have a task for me?", "I'll help you.", "Yes"],
+            80,
+        );
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        assert_eq!(stage(engine, &client), 1, "list: started");
+        assert_eq!(earned_crown(engine, &client), 0, "no crown yet");
+
+        client.client_cheat("give easter11_year_fake");
+        cycles(engine, 3);
+        talk_to(&mut client, nid);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["Should something have happened there?"],
+            120,
+        );
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        for line in [
+            "You've got the Year! We can do the handover right now.",
+            "Snowie!",
+            "I am soundly defeated, O Queen of Sunrise. The year is yours.",
+            "Thanks, Snowie! It was fun!",
+            "Stones, shoulder this cold globe; turn it to me.",
+            "Cloud, cast your vital rain on this grey ground",
+            "All spirits, join my alchemy, and sing This leaden winter into golden spring!",
+            "Should something have happened there?",
+            "I don't understand it! This is terrible and awful and bad!",
+            "Okay, okay, okay, don't panic. Don't panic, Sunny...",
+        ] {
+            assert!(talk.said(line), "missing {line:?}; said {:?}", talk.texts);
+        }
+        assert_eq!(
+            stage(engine, &client),
+            2,
+            "list: still started after the handover"
+        );
+        assert_eq!(carried(engine, &client, "easter11_year_fake"), 0);
+        assert_eq!(carried(engine, &client, "easter11_year_real"), 0);
+    });
+}
