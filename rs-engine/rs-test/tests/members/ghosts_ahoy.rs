@@ -387,3 +387,34 @@ fn the_innkeeper_sends_a_sheet_to_robin() {
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
 }
+
+// ---- Part 1 chained: Velorina -> Necrovarus -> Velorina -> the Old crone with milky nettle tea ----
+// (t.txt "Pleading to Necrovarus", "Netty's Plan")
+
+#[test]
+fn the_quest_chain_reaches_the_crone_remembering() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "ahoy_necrovarus", true, 1, &[("chinacup_of_nettletea_milky", 1)]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 120);
+        assert!(talk.said("You dare to speak that name in this place?????"), "{:?}", talk.texts);
+        assert_eq!(questvar(engine, &client), 2);
+        let (nid, at) = beside(engine, "ahoy_velorina");
+        engine.harness_telejump(client.pid, at.0, 0, at.1);
+        settle(engine, &mut client, 3);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 80);
+        assert!(talk.said("I feared as much. His spirit is a thing of fire and wrath."), "{:?}", talk.texts);
+        assert_eq!(questvar(engine, &client), 3);
+        let (nid, at) = beside(engine, "old_crone");
+        engine.harness_telejump(client.pid, at.0, 0, at.1);
+        settle(engine, &mut client, 3);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["I'm here about Necrovarus."], 120);
+        assert!(talk.said("Ah, that's better. Now, let me see... Yes, I was once a disciple of Necrovarus."), "{:?}", talk.texts);
+        assert_eq!(questvar(engine, &client), CRONE_REMEMBERS);
+        assert_eq!(held(engine, &client, "chinacup_of_nettletea_milky"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}

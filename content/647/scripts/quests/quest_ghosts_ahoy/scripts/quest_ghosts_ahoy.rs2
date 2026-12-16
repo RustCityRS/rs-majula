@@ -136,8 +136,15 @@ if (%ahoy_questvar = ^ahoy_started) {
 }
 
 // ---- Old crone ----
-// The wiki's other option, the farmers east of here, belongs to Animal Magnetism (not in this part).
+// The wiki's other option, the farmers east of here, belongs to Animal Magnetism (PR #304).
+// old_crone has ONE opnpc1 handler. Until #304 lands this is it; when both quests are on main the
+// handler is the one in quest_animal_magnetism/scripts/crone.rs2 and it jumps here with
+// `@ahoy_old_crone_talk` while ahoy_crone_told <= %ahoy_questvar < ahoy_complete (this file then
+// drops the handler line and keeps the label).
 [opnpc1,old_crone]
+@ahoy_old_crone_talk;
+
+[label,ahoy_old_crone_talk]
 if (%ahoy_questvar < ^ahoy_crone_told | %ahoy_questvar >= ^ahoy_complete) {
     return;
 }
