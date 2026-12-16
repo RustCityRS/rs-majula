@@ -261,6 +261,9 @@ if (%elemental_quest_2_jig_state = 1) {
 if (%elemental_quest_2_jig_state <= 3) {
     mes("The bar is too hot to touch.");
 }
+if (%elemental_quest_2_jig_state = 4) {
+    mes("You should finish the process before taking the bar.");
+}
 
 [opnpc1,elem2_cart_npc]
 @elem2_cart_take;
