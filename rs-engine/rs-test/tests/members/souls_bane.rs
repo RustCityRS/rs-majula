@@ -470,13 +470,15 @@ fn fear_five_kills_opens_exit() {
                 settle(engine, &mut client, 6);
                 client.op_loc(1, FEAR_BASE.0 + 38, FEAR_BASE.1 + 45, hole);
                 settle(engine, &mut client, 8);
-                if !npcs(engine, "soulbane_fear_reaper").is_empty() {
+                if !npcs(engine, "soulbane_fear_reaper").is_empty() || bits(engine, &client, "soulbane", 18, 5) >= round {
                     break;
                 }
             }
-            let diag = (bits(engine, &client, "soulbane", 5, 4), var(engine, &client, "soulbane_unprotected"), bits(engine, &client, "soulbane", 18, 5), seen.clone());
-            assert_eq!(npcs(engine, "soulbane_fear_reaper").len(), 1, "round {round}: a reaper came out; door/unprot/tally/seen {diag:?}");
-            kill_one(engine, &mut client, "soulbane_fear_reaper", &mut seen);
+            // The player's own auto-retaliation can kill a fresh reaper before the poll sees it.
+            if bits(engine, &client, "soulbane", 18, 5) < round {
+                assert_eq!(npcs(engine, "soulbane_fear_reaper").len(), 1, "round {round}: a reaper came out");
+                kill_one(engine, &mut client, "soulbane_fear_reaper", &mut seen);
+            }
             messages(engine, &mut client, 6, &mut seen);
             assert_eq!(bits(engine, &client, "soulbane", 18, 5), round, "kill tally");
         }
