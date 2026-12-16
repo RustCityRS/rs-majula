@@ -297,6 +297,9 @@ if (%mm_main >= ^mm_complete) {
 if (%wolf_quest = ^wolf_complete) {
     $questpoints = add($questpoints, ^wolf_questpoints);
 }
+if (%varplayerbit_6307 = ^furnseek_complete) {
+    $questpoints = add($questpoints, ^furnseek_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

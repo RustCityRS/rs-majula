@@ -1,0 +1,240 @@
+// Scrubbing, the rack and the fire pit. Source W: scrub a fresh skin with salt, put logs on the
+// fire pit, stretch the scrubbed skin on the rack, light the fire, collect the tanned skin.
+// C: the rack and pit are multilocs on the varbit rag2_ribrack (see quest_furnseek.constant).
+// No source found: a salt used per scrub, and the messages' states beyond the five the wiki gives.
+
+// Scrubs raw fur $raw into $scrubbed with the salt used.
+[proc,furnseek_scrub](namedobj $raw, namedobj $scrubbed, string $msg)
+if (inv_total(inv, $raw) < 1) {
+    return;
+}
+if (inv_total(inv, slayer_bag_of_salt) < 1 & inv_total(inv, ics_little_pileofsalt) < 1) {
+    mes("You need some salt to scrub that.");
+    return;
+}
+if (inv_total(inv, slayer_bag_of_salt) > 0) {
+    inv_del(inv, slayer_bag_of_salt, 1);
+} else {
+    inv_del(inv, ics_little_pileofsalt, 1);
+}
+inv_del(inv, $raw, 1);
+inv_add(inv, $scrubbed, 1);
+mes($msg);
+
+[opheldu,rag2_unicorn_fur]
+if (last_useitem = slayer_bag_of_salt | last_useitem = ics_little_pileofsalt) {
+    ~furnseek_scrub(rag2_unicorn_fur, rag2_scrubbed_unicorn_fur, "You scrub the inside of the hide with salt.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,rag2_bear_fur]
+if (last_useitem = slayer_bag_of_salt | last_useitem = ics_little_pileofsalt) {
+    ~furnseek_scrub(rag2_bear_fur, rag2_scrubbed_bear_fur, "You scrub the inside of the hide with salt.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,rag2_cave_crawler_fur]
+if (last_useitem = slayer_bag_of_salt | last_useitem = ics_little_pileofsalt) {
+    ~furnseek_scrub(rag2_cave_crawler_fur, rag2_scrubbed_cave_crawler_fur, "You scrub the inside of the hide with salt.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,rag2_blackunicorn_fur]
+if (last_useitem = slayer_bag_of_salt | last_useitem = ics_little_pileofsalt) {
+    ~furnseek_scrub(rag2_blackunicorn_fur, rag2_scrubbed_blackunicorn_fur, "You scrub the inside of the hide with salt.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,rag2_cockatrice_fur]
+if (last_useitem = slayer_bag_of_salt | last_useitem = ics_little_pileofsalt) {
+    ~furnseek_scrub(rag2_cockatrice_fur, rag2_scrubbed_cockatrice_fur, "You scrub the inside of the hide with salt.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,rag2_hobgoblin_fur]
+if (last_useitem = slayer_bag_of_salt | last_useitem = ics_little_pileofsalt) {
+    ~furnseek_scrub(rag2_hobgoblin_fur, rag2_scrubbed_hobgoblin_fur, "You scrub the inside of the hide with salt.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,rag2_fox_fur]
+if (last_useitem = slayer_bag_of_salt | last_useitem = ics_little_pileofsalt) {
+    ~furnseek_scrub(rag2_fox_fur, rag2_scrubbed_fox_fur, "You scrub the inside of the hide with salt.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,rag2_wolf_fur]
+if (last_useitem = slayer_bag_of_salt | last_useitem = ics_little_pileofsalt) {
+    ~furnseek_scrub(rag2_wolf_fur, rag2_scrubbed_wolf_fur, "You scrub the inside of the hide with salt.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,rag2_rock_crab_fur]
+if (last_useitem = slayer_bag_of_salt | last_useitem = ics_little_pileofsalt) {
+    ~furnseek_scrub(rag2_rock_crab_fur, rag2_scrubbed_rock_crab_fur, "The rock crab carcass doesn't appear to have skin. You scrub the inside of the carcass with salt instead.");
+    return;
+}
+~displaymessage(^dm_default);
+
+// The state of rack and pit: (state - 2) mod 3 is 0 stretched, 1 burning, 2 tanned, for state >= 2.
+[proc,furnseek_state]()(int)
+if (%rag2_ribrack < 2) {
+    return(-1);
+}
+return(modulo(sub(%rag2_ribrack, 2), 3));
+
+// Stretches the first scrubbed fur in the backpack on the rack.
+[label,furnseek_stretch]
+if (%rag2_ribrack = ^furnseek_rack_empty) {
+    mes("You must place logs on the fire pit first.");
+    return;
+}
+if (%rag2_ribrack > ^furnseek_rack_logs) {
+    mes("You should remove the prepared skin from the rack before preparing another fire.");
+    return;
+}
+def_int $i = 0;
+while ($i < 8) {
+    if (inv_total(inv, ~furnseek_scrubbed($i)) > 0) {
+        inv_del(inv, ~furnseek_scrubbed($i), 1);
+        %rag2_ribrack = add(2, calc($i * 3));
+        mes("You stretch the skin on the rack.");
+        return;
+    }
+    $i = add($i, 1);
+}
+if (inv_total(inv, rag2_scrubbed_rock_crab_fur) > 0) {
+    mes("You can't see how you would stretch that on the rack without damaging it, so you decide not to try.");
+    return;
+}
+mes("You have no scrubbed skin to stretch on the rack.");
+
+[oploc1,rag2_ribrack_nofur_op]
+@furnseek_stretch;
+[oplocu,rag2_ribrack_nofur]
+@furnseek_stretch;
+[oplocu,rag2_ribrack_nofur_op]
+@furnseek_stretch;
+
+// "Remove-fur" at stretched returns the scrubbed fur and empties the rack back to logs on the pit.
+[label,furnseek_remove]
+def_int $s = ~furnseek_state;
+if ($s = 1) {
+    mes("You can't remove a skin while it's drying.");
+    return;
+}
+def_int $i = divide(sub(%rag2_ribrack, 2), 3);
+inv_add(inv, ~furnseek_scrubbed($i), 1);
+%rag2_ribrack = ^furnseek_rack_logs;
+mes("You remove the skin from the rack.");
+
+[label,furnseek_collect]
+def_int $i = divide(sub(%rag2_ribrack, 2), 3);
+inv_add(inv, ~furnseek_tanned($i), 1);
+%rag2_ribrack = ^furnseek_rack_empty;
+mes("You collect the prepared skin from the rack.");
+
+[oploc1,rag2_ribrack_unicorn_scrubbed]
+@furnseek_remove;
+[oploc1,rag2_ribrack_unicorn_tanned]
+@furnseek_collect;
+
+[oploc1,rag2_ribrack_bear_scrubbed]
+@furnseek_remove;
+[oploc1,rag2_ribrack_bear_tanned]
+@furnseek_collect;
+
+[oploc1,rag2_ribrack_cave_crawler_scrubbed]
+@furnseek_remove;
+[oploc1,rag2_ribrack_cave_crawler_tanned]
+@furnseek_collect;
+
+[oploc1,rag2_ribrack_black_unicorn_scrubbed]
+@furnseek_remove;
+[oploc1,rag2_ribrack_black_unicorn_tanned]
+@furnseek_collect;
+
+[oploc1,rag2_ribrack_cockatrice_scrubbed]
+@furnseek_remove;
+[oploc1,rag2_ribrack_cockatrice_tanned]
+@furnseek_collect;
+
+[oploc1,massive_ribs_44360]
+@furnseek_remove;
+[oploc1,massive_ribs_44361]
+@furnseek_collect;
+
+[oploc1,rag2_ribrack_fox_scrubbed]
+@furnseek_remove;
+[oploc1,rag2_ribrack_fox_tanned]
+@furnseek_collect;
+
+[oploc1,rag2_ribrack_wolf_scrubbed]
+@furnseek_remove;
+[oploc1,rag2_ribrack_wolf_tanned]
+@furnseek_collect;
+
+// Fire pit.
+[label,furnseek_add_logs]
+if (%rag2_ribrack = ^furnseek_rack_empty) {
+    if (inv_total(inv, logs) < 1) {
+        mes("You need some logs to put on the fire pit.");
+        return;
+    }
+    inv_del(inv, logs, 1);
+    %rag2_ribrack = ^furnseek_rack_logs;
+    mes("You place the logs on the fire pit.");
+    return;
+}
+mes("You should remove the prepared skin from the rack before preparing another fire.");
+
+[oploc1,rag2_fire_pit_empty]
+@furnseek_add_logs;
+[oplocu,rag2_fire_pit_empty]
+if (last_useitem = logs) @furnseek_add_logs;
+~displaymessage(^dm_default);
+[oplocu,rag2_fire_pit_empty_noop]
+if (last_useitem = logs) @furnseek_add_logs;
+~displaymessage(^dm_default);
+
+[label,furnseek_light]
+if (inv_total(inv, tinderbox) < 1) {
+    mes("You need a tinderbox to light the fire.");
+    return;
+}
+%rag2_ribrack = add(%rag2_ribrack, 1);
+settimer(furnseek_burn, ^furnseek_burn_ticks);
+mes("You light the fire.");
+
+[oploc1,rag2_fire_pit_logs_op]
+@furnseek_light;
+[oplocu,rag2_fire_pit_logs_op]
+if (last_useitem = tinderbox) @furnseek_light;
+~displaymessage(^dm_default);
+[oplocu,rag2_fire_pit_logs]
+if (last_useitem = tinderbox) {
+    mes("You need to stretch a scrubbed fur on the rack before lighting the fire.");
+    return;
+}
+~displaymessage(^dm_default);
+
+// A skin has dried: burning state becomes tanned.
+[timer,furnseek_burn]
+if (~furnseek_state = 1) {
+    %rag2_ribrack = add(%rag2_ribrack, 1);
+    mes("The skin has finished drying.");
+}
+
+// A fire that burned out while the player was away.
+[proc,furnseek_login]
+if (~furnseek_state = 1) {
+    %rag2_ribrack = add(%rag2_ribrack, 1);
+}
