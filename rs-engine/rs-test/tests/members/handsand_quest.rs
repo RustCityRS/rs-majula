@@ -979,8 +979,16 @@ fn the_serum_the_orb_and_sandys_confession() {
         let t = talk(engine, &mut client, SANDY, &[]);
         says(&t, &["You need to activate the magical scrying orb, obtained from the wizard in Yanille, to capture the conversation with Sandy!"]);
         // Zavistic asks after the serum.
+        let (_, zx, zl, zz) = spawn(engine, ZAVISTIC);
+        let (bx, bz) = beside(zx, zl, zz);
+        engine.harness_telejump(client.pid, bx, zl, bz);
+        settle(engine, &mut client, 3);
         let t = talk(engine, &mut client, ZAVISTIC, &[]);
         says(&t, &["Have you made the serum and talked to Sandy yet?"]);
+        let (_, sx, sl, sz) = spawn(engine, SANDY);
+        let (bx, bz) = beside(sx, sl, sz);
+        engine.harness_telejump(client.pid, bx, sl, bz);
+        settle(engine, &mut client, 3);
         // The orb records.
         client.if_button(1, BACKPACK, 1, orb);
         converse(engine, &mut client, &[], 400);
