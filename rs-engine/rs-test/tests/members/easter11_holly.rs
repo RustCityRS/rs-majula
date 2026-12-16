@@ -400,9 +400,9 @@ fn the_queen_of_snow_hints_at_the_rocks_water_and_cloud() {
     });
 }
 
-fn spirit_gives_key_once(npc: &str, key: &str, line: &str) {
+fn spirit_gives_key_once(npc: &'static str, key: &'static str, line: &'static str) {
     let _turn = runner::take_turn(&TURN);
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_engine(move |engine| {
         let (mut client, nid) = visitor(engine, npc, 2);
         assert_eq!(carried(engine, &client, key), 0);
         talk_to(&mut client, nid);
