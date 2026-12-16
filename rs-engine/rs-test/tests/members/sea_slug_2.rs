@@ -458,7 +458,7 @@ fn jump(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16)) {
 fn use_loc(engine: &mut Engine, client: &mut HarnessClient, name: &str, at: (u16, u16)) -> rs_test::talk::Conversation {
     let id = loc_id(engine, name);
     client.op_loc(1, at.0, at.1, id);
-    let t = converse(engine, client, &[], 600);
+    let t = converse(engine, client, &[], 40);
     assert!(engine.harness_player(client.pid).is_some(), "player gone: {:?} {:?}", t.messages, t.texts);
     t
 }
@@ -467,7 +467,7 @@ fn scan(engine: &mut Engine, client: &mut HarnessClient) -> rs_test::talk::Conve
     give(engine, client, "slug2_crystal_ball");
     let ball = engine.cache.objs.get_by_debugname("slug2_crystal_ball").unwrap().id;
     client.if_button(1, rs_test::names::BACKPACK, 0, ball);
-    let t = converse(engine, client, &[], 600);
+    let t = converse(engine, client, &[], 40);
     assert!(engine.harness_player(client.pid).is_some(), "player gone: {:?} {:?}", t.messages, t.texts);
     t
 }
