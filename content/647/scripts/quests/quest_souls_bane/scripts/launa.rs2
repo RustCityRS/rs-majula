@@ -2,10 +2,10 @@
 [opnpc1,soulbane_launa_young]
 switch_int(%soulbane_prog) {
     case ^souls_bane_not_started :
-        ~chatplayer("<p,neutral>Hi there.");
-        ~chatnpc("<p,neutral>Hello.");
+        ~chatplayer("<p,neutral>Hi There");
+        ~chatnpc("<p,neutral>Hello !");
         ~chatplayer("<p,quiz>What's this big hole in the ground all about?");
-        ~chatnpc("<p,sad>Oh I wish I knew for sure... All I do know is that it opened seemingly by itself few months ago. It was first discovered by the students over at the Varrock Dig Site, a few of which have gone down there but never returned. They told me about it straight way.");
+        ~chatnpc("<p,sad>Oh I wish I knew for sure.... All I do know is that it opened seemingly by itself few months ago. It was first discovered by the students over at the digsite, a few of which have gone down there, but never returned. They told me about it straight way.");
         ~chatplayer("<p,quiz>So why is it important to you?");
         ~chatnpc("<p,sad>A few reasons, but I think the situation is beyond help now.");
         ~chatplayer("<p,quiz>What situation? Maybe I can help.");
@@ -13,7 +13,7 @@ switch_int(%soulbane_prog) {
         ~chatplayer("<p,quiz>Your son Tolna? I don't know, what does he look like?");
         ~chatnpc("<p,sad>I don't really know.");
         ~chatplayer("<p,shock>You don't know what your own son looks like?");
-        ~chatnpc("<p,sad>No. You see I haven't seen him for... for.... 25 years now. He just ran away one day and never returned. I'm hoping he's down this rift as I know he headed in this direction. My husband went to look, but he hasn't returned for days.");
+        ~chatnpc("<p,sad>No. You see I haven't seen him for... for.... 25 years now. He just ran away one day and never returned. I'm hoping he's down this rift as I know he headed for this direction. My husband went to look, but he hasn't returned for days.");
         switch_int(~p_choice2("Accept quest", 1, "Not right now", 2)) {
             case 1 :
                 ~chatplayer("<p,neutral>Would you like me to go down to look for your husband and son?");
@@ -21,8 +21,8 @@ switch_int(%soulbane_prog) {
                 ~chatplayer("<p,neutral>Don't worry. I'll investigate.");
                 %soulbane_prog = ^souls_bane_started;
                 ~send_quest_progress(^questlist_souls_bane, %soulbane_prog, ^souls_bane_complete);
-                ~chatnpc("<p,neutral>Thank you. You can use the rope that's attached at the edge to get into the rift.");
-                ~chatplayer("<p,neutral>No problem.");
+                ~chatnpc("<p,neutral>Thank you. You can use a rope to get into the rift, just attach it at the edge.");
+                ~chatplayer("<p,neutral>No problem..");
                 ~chatnpc("<p,sad>Be careful.");
             case 2 :
                 ~chatplayer("<p,quiz>Surely by now they'd both be dead?");
@@ -61,14 +61,46 @@ if (last_useitem = rope & %soulbane_riftrope_pres = 0) {
 }
 
 // The first room (rage) holds the weapon rack at l47_81 4,59; the entry tile beside it is unsourced (For-Tyler list).
+// A player re-enters the room that matches the rooms done (stage); each room's own exit returns to the rift top.
 [proc,soulbane_enter_rift]
+if (%soulbane_prog = ^souls_bane_rage_done) {
+    ~soulbane_enter_fear;
+    return;
+}
+if (%soulbane_prog >= ^souls_bane_fear_done) {
+    ~soulbane_enter_confusion;
+    return;
+}
+%soulbane_curroom = ^souls_bane_room_rage;
 p_telejump(0_47_81_5_58);
 if (%soulbane_prog = ^souls_bane_started) {
+    ~soulbane_voice("Why should I, Tolna, be trapped in such a wretched place? Arrghh, It's not fair! Feel my ANGER!");
     ~soulbane_anger_spawn;
     if (%soulbane_anger_weaponmulti ! 0) {
         ~soulbane_anger_bar;
     }
 }
+
+// Tolna's Voice (transcript wayback 2016): shown as a game message; the form is unsourced.
+[proc,soulbane_voice](string $line)
+mes(append("Tolna's Voice: ", $line));
+
+// The exit of every room climbs back to the top of the rift (tile shared with the rope up).
+[proc,soulbane_exit_rift]
+%soulbane_curroom = 0;
+p_telejump(0_51_53_46_59);
+
+[oploc1,soul_bane_awall_void_small]
+~soulbane_exit_rift;
+
+[oploc1,soul_bane_fwall_void_small]
+~soulbane_exit_rift;
+
+[oploc1,soul_bane_cwall_void_small]
+~soulbane_exit_rift;
+
+[oploc1,soul_bane_hwall_void_small]
+~soulbane_exit_rift;
 
 // The rope in the Dungeon of Tolna (l51_153 33,31) climbs back to the rift's surface edge (tile unsourced).
 [oploc1,soulbane_rope_up]

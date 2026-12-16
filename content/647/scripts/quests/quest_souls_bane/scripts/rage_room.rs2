@@ -143,4 +143,5 @@ while (npc_findnext = true) {
 if_close;
 if (%soulbane_prog = ^souls_bane_started) {
     %soulbane_prog = ^souls_bane_rage_done;
+    queue(soulbane_rage_cutscene, 1, 0);
 }

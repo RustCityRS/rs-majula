@@ -9,7 +9,18 @@ if (%soulbane_anger_donespecial = 0) {
 if (%soulbane_fear_enemydoor = 0) {
     %soulbane_fear_enemydoor = add(random(6), 1);
 }
+~soulbane_enter_fear;
+
+[proc,soulbane_enter_fear]
+%soulbane_curroom = ^souls_bane_room_fear;
+if (%soulbane_fear_enemydoor = 0) {
+    %soulbane_fear_enemydoor = add(random(6), 1);
+}
 p_telejump(0_47_81_41_44);
+if (%soulbane_prog = ^souls_bane_rage_done) {
+    ~soulbane_voice("It's so quiet and dark. I FEAR I may never escape this horrid place. Mum, Dad, help me!");
+    ~chatplayer("<p,quiz>Hmmm, no light sources. So why can I still see down here? This can't just be a simple dungeon.");
+}
 
 [proc,soulbane_fear_hole](int $hole)
 if (%soulbane_fear_exitlit = 1) {
@@ -64,11 +75,19 @@ if (%soulbane_fear_killedtally >= 5) {
     if (%soulbane_prog = ^souls_bane_rage_done) {
         %soulbane_prog = ^souls_bane_fear_done;
     }
+    ~chatplayer("<p,happy>Phew, I don't feel so scared now. This feels like the figment of someone's imagination!");
 }
 
 [oploc1,soulbane_fwall_exit_multi]
 if (%soulbane_fear_exitlit = 0) {
     return;
 }
+~soulbane_enter_confusion;
+
+[proc,soulbane_enter_confusion]
+%soulbane_curroom = ^souls_bane_room_confusion;
 ~soulbane_confu_spawn;
 p_telejump(0_47_81_52_26);
+if (%soulbane_prog = ^souls_bane_fear_done) {
+    ~soulbane_voice("Where am I? How long have I been here? Am I still the person I once was? Oh why am I so CONFUSED?");
+}

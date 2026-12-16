@@ -1,4 +1,4 @@
-// A Soul's Bane journal (wiki oldid 517232 quest page). Started stage only; later stages follow the room scripts.
+// A Soul's Bane journal (wiki oldid 517232 quest page; stage texts are the builder's own, from the transcript).
 [label,questlist_souls_bane]
 def_string $x;
 if (%soulbane_prog = ^souls_bane_not_started) {
@@ -9,8 +9,44 @@ if (%soulbane_prog = ^souls_bane_not_started) {
 }
 $x = append($x, "@str@I spoke to Launa beside the rift and agreed to look|");
 $x = append($x, "@str@for her husband and son, Tolna.|");
-if (%soulbane_prog < ^souls_bane_complete) {
-    $x = append($x, "|@dbl@I should use the @dre@rope@dbl@ beside @dre@Launa@dbl@ to enter the rift.");
+if (%soulbane_prog = ^souls_bane_started) {
+    $x = append($x, "|@dbl@I should attach a @dre@rope@dbl@ at the edge of the @dre@rift@dbl@ and climb|");
+    $x = append($x, "@dbl@down to look for them. The first room is a room of @dre@rage@dbl@.");
+    ~quest_journal("A Soul's Bane", $x);
+    return;
+}
+$x = append($x, "@str@I used a rope to climb down into the rift and calmed the|");
+$x = append($x, "@str@room of rage.|");
+if (%soulbane_prog = ^souls_bane_rage_done) {
+    $x = append($x, "|@dbl@Beyond it lies a dark room of @dre@fear@dbl@. I should find the|");
+    $x = append($x, "@dbl@@dre@fear reapers@dbl@ and defeat them to light the way on.");
+    ~quest_journal("A Soul's Bane", $x);
+    return;
+}
+$x = append($x, "@str@I defeated the fear reapers in the room of fear.|");
+if (%soulbane_prog = ^souls_bane_fear_done) {
+    $x = append($x, "|@dbl@Next is a room of @dre@confusion@dbl@, where not every beast is|");
+    $x = append($x, "@dbl@real. I should defeat the @dre@real confusion beasts@dbl@.");
+    ~quest_journal("A Soul's Bane", $x);
+    return;
+}
+$x = append($x, "@str@I defeated the real confusion beasts in the room of|");
+$x = append($x, "@str@confusion.|");
+if (%soulbane_prog = ^souls_bane_confusion_done) {
+    $x = append($x, "|@dbl@The way on leads to a room of @dre@hopelessness@dbl@.");
+    ~quest_journal("A Soul's Bane", $x);
+    return;
+}
+$x = append($x, "@str@I defeated the hopeless creatures and a bridge of hope|");
+$x = append($x, "@str@appeared.|");
+if (%soulbane_prog = ^souls_bane_hope_done) {
+    $x = append($x, "|@dbl@I should cross the @dre@Bridge of Hope@dbl@ to find @dre@Tolna@dbl@.");
+    ~quest_journal("A Soul's Bane", $x);
+    return;
+}
+if (%soulbane_prog = ^souls_bane_tolna_defeated) {
+    $x = append($x, "@str@I defeated Tolna's body and he is himself again.|");
+    $x = append($x, "|@dbl@I should speak to @dre@Tolna@dbl@ at the surface.");
     ~quest_journal("A Soul's Bane", $x);
     return;
 }

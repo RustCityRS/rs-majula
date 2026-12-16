@@ -98,6 +98,7 @@ if (%soulbane_confu_door1pres = 1 & %soulbane_confu_door2pres = 1 & %soulbane_co
     %soulbane_confu_door6open = 1;
     if (%soulbane_prog = ^souls_bane_fear_done) {
         %soulbane_prog = ^souls_bane_confusion_done;
+        queue(soulbane_confu_cutscene, 1, 0);
     }
 } else {
     ~soulbane_confu_spawn;

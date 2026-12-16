@@ -1,0 +1,38 @@
+// A Soul's Bane cutscenes (transcript wayback 2016-04-30, "Room of Rage" / "Room of Confusion").
+// Unsourced (For-Tyler list): camera positions and timing (cam params are the builder's own),
+// where the actors stand, and which Tolna model plays the confusion scene.
+
+[queue,soulbane_rage_cutscene]
+~chatplayer("<p,shock>Wow! How did I do that? There is something truly mental about this place!");
+def_coord $here = coord;
+npc_add(movecoord($here, 2, 0, 1), soulbane_launa_young, 60);
+npc_add(movecoord($here, 4, 0, 1), soulbane_tolnaboy, 60);
+cam_moveto(movecoord($here, 0, 0, -3), 600, 10, 3);
+cam_lookat(movecoord($here, 3, 0, 1), 150, 10, 3);
+p_delay(2);
+~chatnpc_specific("Launa", soulbane_launa_young, "<p,sad>Where are you going?");
+~chatnpc_specific("Tolna", soulbane_tolnaboy, "<p,angry>I can't live with your rules any more. Mother. I'm tired of working hard for very little money. There's great wealth that's mine for the taking!");
+~chatnpc_specific("Launa", soulbane_launa_young, "<p,sad>But why? We're surviving perfectly fine on what we're earning.");
+~chatnpc_specific("Tolna", soulbane_tolnaboy, "<p,angry>I'm tired of your pathetic outlook. Good bye.");
+~chatnpc_specific("Launa", soulbane_launa_young, "<p,shock>Tolna? TOLNA !!!!!");
+~soulbane_cutscene_end;
+
+[queue,soulbane_confu_cutscene]
+~chatplayer("<p,happy>Aha! The exit is now clear! This Tolna's mind really is a mess.");
+def_coord $here = coord;
+npc_add(movecoord($here, 2, 0, 1), soulbane_tolnaboy, 40);
+cam_moveto(movecoord($here, 0, 0, -3), 600, 10, 3);
+cam_lookat(movecoord($here, 2, 0, 1), 150, 10, 3);
+p_delay(2);
+~chatnpc_specific("Tolna", soulbane_tolnaboy, "<p,sad>Leave me... But I don't want to... How can you say that... I've done nothing wrong... Arrrghhh...");
+~soulbane_cutscene_end;
+
+[proc,soulbane_cutscene_end]
+cam_reset;
+def_coord $c = coord;
+if (npc_find($c, soulbane_launa_young, 6, 0) = true) {
+    npc_del;
+}
+if (npc_find($c, soulbane_tolnaboy, 6, 0) = true) {
+    npc_del;
+}
