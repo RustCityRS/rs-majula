@@ -1,0 +1,30 @@
+// The quest journal. No source found for 2011's journal text: our wording for every stage, each
+// the shortest line the quest's own sourced facts (the transcript) give.
+[label,questlist_my_arm]
+def_string $text;
+if (%myarm = ^my_arm_none) {
+    $text = "@dbl@I can start this quest by speaking to @red@Burntmeat @dbl@in the @red@Troll Stronghold kitchen@dbl@. I need to have completed @red@Eadgar's Ruse@dbl@, @red@Jungle Potion@dbl@ and part of @red@The Feud@dbl@, have @red@29 Farming@dbl@, @red@10 Woodcutting@dbl@ and @red@60% favour in Tai Bwo Wannai Village@dbl@.";
+} else if (%myarm < ^my_arm_has_lump) {
+    $text = "@dbl@@red@My Arm@dbl@ wants to grow @red@goutweed@dbl@. I should fetch the @red@goutweedy lump @dbl@from the cauldron on @red@Death Plateau@dbl@.";
+} else if (%myarm < ^my_arm_on_roof) {
+    $text = "@dbl@I have the @red@goutweedy lump@dbl@. I should give it to @red@My Arm@dbl@.";
+} else if (%myarm < ^my_arm_soil_done) {
+    $text = "@dbl@@red@My Arm @dbl@has shown me his @red@farming patch @dbl@on the roof. I need to treat its soil with @red@3 buckets of camel dung @dbl@and @red@7 buckets of supercompost@dbl@.";
+} else if (%myarm < ^my_arm_asked_murcaily) {
+    $text = "@dbl@The soil is treated. @red@My Arm @dbl@and I must travel by boat from @red@Ardougne @dbl@to @red@Tai Bwo Wannai Village @dbl@and speak to @red@Murcaily@dbl@.";
+} else if (%myarm < ^my_arm_rumbled) {
+    $text = "@dbl@I must ask @red@Murcaily @dbl@for @red@hardy gout tubers@dbl@. He wants me to have @red@60% favour@dbl@ in the village first.";
+} else if (%myarm < ^my_arm_roof_again) {
+    $text = "@dbl@I have the @red@hardy gout tubers@dbl@. @red@My Arm @dbl@and I must go back to @red@Ardougne@dbl@, and then to the roof of the @red@Troll Stronghold@dbl@.";
+} else if (%myarm < ^my_arm_roc_dead) {
+    $text = "@dbl@@red@My Arm @dbl@and I are growing @red@goutweed @dbl@on the roof. I should give him what he needs for the patch, and keep the @red@birds @dbl@away.";
+} else if (%myarm < ^my_arm_harvested) {
+    $text = "@dbl@The @red@goutweed @dbl@has grown. @red@My Arm @dbl@needs a @red@spade @dbl@to harvest it.";
+} else if (%myarm = ^my_arm_harvested) {
+    $text = "@dbl@@red@My Arm @dbl@has harvested the goutweed. I should tell @red@Burntmeat@dbl@ in the kitchen.";
+} else if (%myarm = ^my_arm_burnt_meat) {
+    $text = "@dbl@@red@Burntmeat @dbl@gave me his reward. I should go and see @red@My Arm@dbl@.";
+} else {
+    $text = "@str@I helped My Arm grow goutweed on the roof of the Troll Stronghold.||@red@QUEST COMPLETE!";
+}
+~quest_journal("My Arm's Big Adventure", $text);

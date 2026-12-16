@@ -1,0 +1,252 @@
+// The roof: the farming patch, the dwarf, the rocs, the harvest. Lines: transcript oldid 10631322.
+
+// The ship back (transcript "Returning to Ardougne"): a cutscene of talk only.
+[proc,my_arm_return_boat]
+p_telejump(^my_arm_ship_coord);
+~my_arm_say("<p,neutral>Dat captain didn't look very happy to see us again.");
+~chatplayer("<p,neutral>No, he wasn't.");
+~my_arm_say("<p,quiz>What was dat you said to him?");
+~chatplayer("<p,neutral>I told him he'd better take us back, or else...");
+~my_arm_say("<p,quiz>Or else what?");
+~chatplayer("<p,neutral>Or else I'd let my arm loose on him.");
+~my_arm_say("<p,quiz>So... are we dere yet?");
+~mesbox("Ardougne has never seemed so far away...");
+p_telejump(^my_arm_dock_coord);
+~my_arm_set(^my_arm_back_dock);
+%myarm_barnabyswap = 1;
+
+// Anything used on My Arm.
+[label,my_arm_use]
+def_obj $item = last_useitem;
+if ($item = myarm_lump & %myarm = ^my_arm_has_lump) {
+    @my_arm_talk_lump;
+}
+if ($item = rake & (%myarm = ^my_arm_roof_again | %myarm = ^my_arm_roof_talked)) {
+    ~chatplayer("<p,neutral>Here, use this rake.");
+    ~my_arm_patch_state(^my_arm_patch_raked);
+    ~my_arm_set(^my_arm_raked);
+    ~my_arm_say("<p,happy>T'anks, <displayname>.");
+    return;
+}
+if ($item = bucket_supercompost & %myarm = ^my_arm_raked) {
+    inv_del(inv, bucket_supercompost, 1);
+    inv_add(inv, bucket_empty, 1);
+    %myarm_herbpatch_compost = 1;
+    ~my_arm_say("<p,happy>T'anks, <displayname>.");
+    return;
+}
+if ($item = bucket_compost & %myarm = ^my_arm_raked) {
+    inv_del(inv, bucket_compost, 1);
+    inv_add(inv, bucket_empty, 1);
+    %myarm_herbpatch_compost = 0;
+    ~my_arm_say("<p,happy>T'anks, <displayname>.");
+    return;
+}
+if ($item = myarm_hardytubers & %myarm = ^my_arm_raked) {
+    inv_del(inv, myarm_hardytubers, inv_total(inv, myarm_hardytubers));
+    %myarm_tubers = 1;
+    ~my_arm_set(^my_arm_tubers_given);
+    ~my_arm_say("<p,happy>T'anks, <displayname>.");
+    return;
+}
+if ($item = dibber & %myarm = ^my_arm_tubers_given) {
+    ~my_arm_set(^my_arm_dibber_given);
+    ~my_arm_say("<p,happy>T'anks, <displayname>.");
+    @my_arm_dwarf;
+}
+if ($item = plant_cure & %myarm = ^my_arm_planted & %myarm_fakepatch = ^my_arm_patch_diseased) {
+    @my_arm_cure;
+}
+if ($item = spade & %myarm = ^my_arm_roc_dead) {
+    @my_arm_harvest;
+}
+if ($item = rake | $item = bucket_supercompost | $item = bucket_compost | $item = myarm_hardytubers | $item = dibber | $item = plant_cure | $item = spade | $item = myarm_lump) {
+    ~my_arm_say("<p,happy>T'anks, <displayname>.");
+    return;
+}
+~displaymessage(^dm_default);
+
+// Talking on the roof, by stage.
+[label,my_arm_talk_farming]
+if (%myarm = ^my_arm_roof_again) {
+    ~my_arm_say("<p,happy>Ah, dulce domum.");
+    ~chatplayer("<p,quiz>What did you say?");
+    ~my_arm_say("<p,neutral>It mean somefing like 'Home sweet home' in some old language. My Arm is well ed-oo-cated troll, not some no-brain rockhead.");
+    ~chatplayer("<p,neutral>Riiight. Shall we get on with growing the goutweed now?");
+    ~my_arm_say("<p,happy>Yup, dat sound good. You show me how to do dat.");
+    ~chatplayer("<p,neutral>Ok, I'll hand you what you need, and you can use it on the patch.");
+    ~my_arm_set(^my_arm_roof_talked);
+    return;
+}
+~my_arm_say("<p,quiz>How's my farming coming along?");
+if (%myarm = ^my_arm_roof_talked) {
+    ~chatplayer("<p,neutral>Well, you've got a nice crop of weeds.");
+    ~my_arm_say("<p,angry>I not go to all dis trouble to grow weedies! You supposed to help me grow goutweed!");
+    ~chatplayer("<p,neutral>Yeah, yeah, we'll get to that in a bit.");
+    ~my_arm_say("<p,angry>You give me what stuff I need to use on da patch and I use it. And hurry up, My Arm gettin' bored.");
+    ~chatplayer("<p,neutral>We should start by raking it.");
+    ~my_arm_say("<p,neutral>Okieday, you gimme a rake an' My Arm do it.");
+    return;
+}
+if (%myarm = ^my_arm_raked) {
+    ~chatplayer("<p,neutral>The patch is free from weeds, so we could plant a hardy tuber in it.");
+    ~my_arm_say("<p,quiz>Already?");
+    ~chatplayer("<p,neutral>Well, I suppose we could treat the soil with compost first.");
+    ~my_arm_say("<p,neutral>After dat you probably wanna give me da hardy gout tuber thingies, an' maybe somefing to poke 'em into da soil.");
+    return;
+}
+if (%myarm = ^my_arm_tubers_given) {
+    ~chatplayer("<p,neutral>The patch is free from weeds, so we could plant a hardy tuber in it.");
+    ~my_arm_say("<p,neutral>Also, I got plenty of da hardy gout tuber thingies, but I gonna need somefing to poke 'em into da soil.");
+    return;
+}
+if (%myarm = ^my_arm_planted | %myarm = ^my_arm_cured) {
+    if (%myarm_fakepatch = ^my_arm_patch_diseased) {
+        ~chatplayer("<p,neutral>The goutweed plant's got diseased. We should cure it quickly before it dies.");
+        ~my_arm_say("<p,quiz>You got anyfing for doin' that?");
+        if (inv_total(inv, plant_cure) = 0) {
+            ~chatplayer("<p,neutral>No, I didn't bring any.");
+            ~my_arm_say("<p,angry>Grr! You go get some!");
+            return;
+        }
+        ~chatplayer("<p,happy>Yes, I have some plant cure here.");
+        ~my_arm_say("<p,angry>Hand it over quickly!");
+        @my_arm_cure;
+    }
+    ~chatplayer("<p,happy>The goutweed's growing. Murcaily said it wouldn't take long.");
+    ~my_arm_say("<p,shock>Uh-oh - I fink da birds noticed us farming...");
+    @my_arm_roc_baby;
+}
+if (%myarm = ^my_arm_baby_roc) {
+    if (%myarm_firstgiantroc = 0) {
+        @my_arm_roc_baby;
+    }
+    ~my_arm_say("<p,shock>Aaaargh!");
+    @my_arm_roc_giant_spawn;
+}
+~displaymessage(^dm_default);
+
+[label,my_arm_cure]
+inv_del(inv, plant_cure, 1);
+~my_arm_patch_state(^my_arm_patch_growing);
+~my_arm_set(^my_arm_cured);
+~my_arm_say("<p,happy>T'anks, <displayname>.");
+
+[label,my_arm_dwarf]
+~mesbox("The drunken dwarf appears.");
+~npc_say_dwarf;
+%myarm_dwarfjoke = 1;
+~my_arm_patch_state(^my_arm_patch_seed);
+~chatplayer("<p,sad>Aww, poor dwarfie. But he's sure to turn up again one of these days - drunken dwarves always keep coming back...");
+if (%myarm_herbpatch_compost = 1) {
+    ~my_arm_patch_state(^my_arm_patch_growing);
+} else {
+    ~my_arm_patch_state(^my_arm_patch_diseased);
+}
+~my_arm_set(^my_arm_planted);
+
+[proc,npc_say_dwarf]
+~chatnpc_specific("Drunken dwarf", myarm_troll_deaddwarf, "<p,happy>'Ello, matey!");
+~my_arm_say("<p,angry>You a dwarf. You not my matey!");
+~mesbox("My Arm throws the dwarf off the mountain.");
+~chatnpc_specific("Drunken dwarf", myarm_troll_deaddwarf, "<p,shock>Aaaargh - matey!");
+~chatnpc_specific("Troll child", myarm_troll_child, "<p,happy>Ooh. Food for me?");
+
+// Baby roc (transcript "Baby Roc").
+[label,my_arm_roc_baby]
+~my_arm_say("<p,shock>Save da goutweed!");
+~chatnpc_specific("Tool leprechaun", myarm_leprechaun, "<p,laugh>Heheh - ickle birdie!");
+~chatplayer("<p,quiz>You're worried about that?");
+~my_arm_say("<p,shock>It gonna eat da goutweed - kill it, quick!");
+~my_arm_set(^my_arm_baby_roc);
+npc_add(movecoord(coord, 1, 0, 0), myarm_baby_roc, 1000);
+%npc_aggressive_player = uid;
+npc_setmode(opplayer2);
+
+[ai_queue3,myarm_baby_roc]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    if_close;
+    if (p_finduid(uid) = true) {
+        @my_arm_baby_dead;
+    }
+    queue*(my_arm_baby_dead_queue, 0)(npc_uid);
+}
+
+[queue,my_arm_baby_dead_queue](npc_uid $npc)
+if (npc_finduid($npc) = true) {
+    @my_arm_baby_dead;
+}
+
+[label,my_arm_baby_dead]
+%myarm_firstgiantroc = 1;
+~my_arm_say("<p,happy>T'anks for saving da goutweed, <displayname>. But I fink dis other birdie not happy with you...");
+~chatplayer("<p,quiz>What other birdie?");
+~my_arm_say("<p,neutral>Dat birdie behind you.");
+@my_arm_roc_giant_spawn;
+
+[label,my_arm_roc_giant_spawn]
+~mesbox("The Giant Roc lands and screeches before attacking.");
+npc_add(movecoord(coord, 1, 0, 0), myarm_giant_roc, 1000);
+%npc_aggressive_player = uid;
+npc_setmode(opplayer2);
+
+[ai_queue3,myarm_giant_roc]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    if_close;
+    if (p_finduid(uid) = true) {
+        @my_arm_giant_dead;
+    }
+    queue*(my_arm_giant_dead_queue, 0)(npc_uid);
+}
+
+[queue,my_arm_giant_dead_queue](npc_uid $npc)
+if (npc_finduid($npc) = true) {
+    @my_arm_giant_dead;
+}
+
+[label,my_arm_giant_dead]
+~my_arm_patch_state(^my_arm_patch_grown);
+~my_arm_set(^my_arm_roc_dead);
+
+// Giant Roc defeated: the harvest.
+[label,my_arm_talk_harvest]
+~my_arm_say("<p,happy>Ah, lovely goutweed all grown up.");
+~chatplayer("<p,happy>Yep, you can harvest it now.");
+~my_arm_say("<p,neutral>I gonna need a spade.");
+~chatplayer("<p,neutral>Alright, I think I can arrange a spade for you.");
+
+[label,my_arm_harvest]
+~my_arm_patch_state(^my_arm_patch_soil);
+~my_arm_set(^my_arm_harvested);
+~my_arm_say("<p,happy>T'ank you so much for all da help! Burntmeat gonna be very pleased.");
+~chatplayer("<p,happy>I'm just glad the goutweed grew up okay.");
+~my_arm_say("<p,neutral>My Arm just check dis da right stuff...");
+~mesbox("My Arm eats the goutweed.");
+~my_arm_say("<p,happy>Yup, dis is goutweed. It lovverley.");
+~chatplayer("<p,shock>Don't eat it all!");
+~my_arm_say("<p,sad>Aww, too late.");
+~chatplayer("<p,neutral>...");
+~my_arm_say("<p,neutral>You gotta go back to kitchen an' tell Burntmeat da good news. Maybe he give you nice reward for all da hard work you bin doin' for us. But if he not give you anyfing good, you come back an' see My Arm.");
+~chatplayer("<p,neutral>Thanks, I'll remember that.");
+
+// After Burntmeat's reward: the ending (transcript "Finishing the quest").
+[label,my_arm_talk_finish]
+~my_arm_say("<p,quiz>Did Burntmeat give you nice reward?");
+~chatplayer("<p,angry>No, he jolly well didn't. He gave me burnt meat. Again!");
+~my_arm_say("<p,sad>Aww, dat a shame. See, Burntmeat like burnt meat. It his favourite thing to cook, an' he do it better than any other troll.");
+~chatplayer("<p,quiz>You said you might be able to give me something better?");
+~my_arm_say("<p,happy>Yup, an' I will. My Arm gonna tell you big hushy-hushy secret about herbs...");
+~mesbox("My Arm tells you a secret about herbs.");
+~chatplayer("<p,happy>Aha!");
+~my_arm_say("<p,happy>Now you know more 'bout herbs. Also, I made a new farming patch like you showed me. Whatever you plant in it, I make sure it don't get disease.");
+queue(my_arm_quest_complete, 0, 0);
+
+[queue,my_arm_quest_complete]
+~my_arm_set(^my_arm_complete);
+stat_advance(herblore, ^my_arm_herblore_xp);
+stat_advance(farming, ^my_arm_farming_xp);
+session_log(^log_adventure, "Quest complete: My Arm's Big Adventure");
+~send_quest_complete2(^questlist_my_arm, eadgar_goutweed_herb, 250, ^my_arm_questpoints, "You have completed My Arm's Big Adventure!", "10,000 Herblore XP.|5,000 Farming XP.");
+if_settext(questscroll_ver3:quest_reward1_ver3, "1 Quest Point.");

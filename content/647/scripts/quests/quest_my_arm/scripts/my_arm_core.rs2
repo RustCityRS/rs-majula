@@ -1,0 +1,51 @@
+// My Arm's Big Adventure (2011; not in 289). Dialogue: runescape.wiki Transcript:My Arm's Big
+// Adventure, revision 10631322 (2014-05-17), the earliest full text; its "incomplete" banner lists
+// the missing no-tuber / no-camulet paths, which therefore have no source here.
+// The stage numbers between the cache's own breakpoints (visibility of the myarm_multi_* npcs by
+// %myarm, and the end at 320) are ours: see quest_my_arm.constant.
+
+[proc,my_arm_set](int $stage)
+%myarm = $stage;
+~send_quest_progress(^questlist_my_arm, %myarm, ^my_arm_complete);
+
+// Whether the quest could be started: spec 647/quests/my_arm.toml requirements.
+[proc,my_arm_eligible]()(boolean)
+if (%eadgar_quest < ^eadgar_complete) {
+    return(false);
+}
+if (%feud_var < 28) {
+    return(false);
+}
+if (%junglepotion < ^junglepotion_complete) {
+    return(false);
+}
+if (stat(woodcutting) < 10 | stat(farming) < 29) {
+    return(false);
+}
+if (%favour_percentage < ^my_arm_favour_needed) {
+    return(false);
+}
+return(true);
+
+// Burntmeat is My Arm's: before the quest (when eligible) and until it is complete.
+[proc,my_arm_burntmeat_active]()(boolean)
+if (%myarm = ^my_arm_none) {
+    return(~my_arm_eligible);
+}
+if (%myarm < ^my_arm_complete) {
+    return(true);
+}
+return(false);
+
+[proc,my_arm_say](string $string)
+~chatnpc_specific("My Arm", myarm, $string);
+
+[proc,my_arm_has_item](obj $obj)(boolean)
+if (inv_total(inv, $obj) > 0 | inv_total(bank, $obj) > 0) {
+    return(true);
+}
+return(false);
+
+// The troll's fake farming patch on the roof (myarm_fakefarmingpatch, multivar %myarm_fakepatch).
+[proc,my_arm_patch_state](int $state)
+%myarm_fakepatch = $state;
