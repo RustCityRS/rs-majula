@@ -125,6 +125,8 @@ fn login(engine: &mut Engine, name: &str) -> HarnessClient {
         player.stats.base_levels[WOODCUTTING] = 50;
         player.stats.base_levels[FIREMAKING] = 40;
     }
+    // The start requires The Fremennik Trials (wiki Template:Questreq): its quest varp is `viking`, done at 10.
+    set_varp(engine, &client, "viking", 10);
     give(engine, &client, 0, "bronze_axe", 1);
     client
 }
@@ -175,6 +177,40 @@ fn chop(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<St
         );
     }
     out
+}
+
+/// The wiki's start requirements: The Fremennik Trials, 40 Firemaking, 50 Woodcutting. Short of any
+/// one, Olaf tells his story but the quest-start window does not open and the quest stays unstarted.
+#[test]
+fn olaf_start_requirements() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "olaf_r");
+        go(engine, &client, (OLAF.0 + 1, OLAF.1));
+        settle(engine, &mut client, 2);
+        // (trials, firemaking, woodcutting): each short in turn.
+        for (trials, fm, wc) in [(9, 40, 50), (10, 39, 50), (10, 40, 49)] {
+            set_varp(engine, &client, "viking", trials);
+            {
+                let player = engine.harness_player_mut(client.pid).unwrap();
+                player.stats.base_levels[FIREMAKING] = fm;
+                player.stats.base_levels[WOODCUTTING] = wc;
+            }
+            let t = talk(engine, &mut client, &[]);
+            says(&t, &["Wait! Would you do me a favour?"]);
+            assert!(
+                !engine
+                    .harness_player(client.pid)
+                    .unwrap()
+                    .is_interface_open(QUEST_INTRO),
+                "no start window short of {trials}/{fm}/{wc}; {:?}",
+                t.texts
+            );
+            assert_eq!(stage(engine, &client), 0, "not started short of {trials}/{fm}/{wc}");
+            assert!(!t.said("Okay, I'll help you out."));
+        }
+        no_script_errors(engine, "olaf requirements");
+    });
 }
 
 #[test]
