@@ -195,7 +195,7 @@ fn hazelmere_gives_the_disc() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "eg_haz", LOOKED_AROUND);
         let t = talk_near(engine, &mut client, "grandtree_hazelmere_multi", &[]);
-        said(&t, &["Not bad for a human.", "take this. Maybe it will help you."]);
+        said(&t, &["Not bad for a human.", "Here, take this.", "Maybe it will help you."]);
         assert_eq!(stage(engine, &client), SPOKE_HAZELMERE);
         assert_eq!(held(engine, &client, "eyeglo_violet_pentagon"), 1);
         no_errors(engine);
