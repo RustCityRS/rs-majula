@@ -164,6 +164,10 @@ if ($option = 1) {
 [queue,contact_complete]
 %contact = ^contact_complete;
 %contact_maisa_invis = 1;
+// "The Sophanem exiles have returned and the city is bustling again" (Adventurer's Log, 2011-05-20 quest page):
+// the multis shown by contact_people_vis / contact_bankers_vis (cache 786) appear.
+%contact_people_vis = 1;
+%contact_bankers_vis = 1;
 session_log(^log_adventure, "Quest complete: Contact!");
 inv_add(inv, contact_lantern, 1);
 stat_advance(thieving, 70000);
