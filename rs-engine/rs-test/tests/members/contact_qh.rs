@@ -299,6 +299,35 @@ fn the_barricaded_trapdoor_stays_shut_until_jex_shows_the_trick() {
     });
 }
 
+/// l51_144 plane 2 (53, 34): a ladder in the upper dungeon leads two floors down to the lower
+/// dungeon (wiki, Contact! lower dungeon step); the landing tile is the build's own (in front of
+/// the twin loc on plane 0), and the way back up lands in front of the plane 2 twin.
+#[test]
+fn a_ladder_in_the_upper_dungeon_drops_you_into_the_lower_dungeon_and_back() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let (x, z) = (51 * 64 + 53, 144 * 64 + 34);
+        let down = id(engine, "loc", "contact_ug_ladder_top_twofloors");
+        let up = id(engine, "loc", "contact_ug_ladder_twofloors");
+        let mut client = login(engine, "contact_t5", 20);
+        engine.harness_telejump(client.pid, x - 1, 2, z);
+        engine.cycle();
+        client.packets();
+        client.op_loc(1, x, z, down);
+        for _ in 0..6 {
+            engine.cycle();
+        }
+        assert_eq!(coord(engine, &client), (x - 1, 0, z));
+        client.packets();
+        client.op_loc(1, x, z, up);
+        for _ in 0..6 {
+            engine.cycle();
+        }
+        assert_eq!(coord(engine, &client), (x - 1, 2, z));
+        no_errors(errs);
+    });
+}
+
 /// l51_144 plane 2 (26..27, 56): a pair of spike traps, angles 3 and 1, each approached from its
 /// outer side. Unsearched they hit for 140-180 life points (wiki, Contact! dungeon step); the
 /// avoiding roll is the build's own, so retry until one lands.
