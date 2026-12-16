@@ -379,13 +379,6 @@ fn talk_npc_on(
         .filter(|n| n.npc.uid.nid() == nid)
         .map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
         .collect();
-    eprintln!(
-        "talk {name}: player {:?} npc {now:?} was {:?} open {open:?} boxes {} unanswered {:?}",
-        (player.pathing.coord.x(), player.pathing.coord.z()),
-        (x, z),
-        talk.texts.len(),
-        talk.unanswered
-    );
     assert!(
         talk.unanswered.is_some() || open.is_empty() || talk.texts.len() > 7,
         "{faults} script errors; player {:?} npc at {:?} size {size} stood {:?}; open interfaces {open:?} after {:?} {:?} packets {:?}",
@@ -797,5 +790,40 @@ fn miazrqa_repeats_after_a_cut_short_talk() {
             ],
         );
         assert_eq!(bits(engine, &client, "grim_main", 20, 1), 1, "listentoreason");
+    });
+}
+
+/// The journal opened from the quest list's row 125 (`questlist_grim`): the start hint before the
+/// quest, the story hint while it runs, the struck-through summary once it is done.
+#[test]
+fn the_journal_shows_each_state() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_journal");
+        for (state, expect) in [
+            (NOT_STARTED, "speaking to"),
+            (STARTED, "magic beans"),
+            (COMPLETE, "QUEST COMPLETE!"),
+        ] {
+            set_stage(engine, &client, state);
+            client.if_button(
+                1,
+                rs_test::names::com("questlist_v4:quests"),
+                125u16,
+                TypeId::NULL,
+            );
+            let mut texts = Vec::new();
+            for _ in 0..3 {
+                engine.cycle();
+                texts.extend(
+                    rs_test::talk::settexts(&client.packets())
+                        .into_iter()
+                        .map(|(_, t)| t),
+                );
+            }
+            engine.harness_close_modal(client.pid);
+            let all = texts.join(" ");
+            assert!(all.contains(expect), "stage {state}: {all}");
+        }
     });
 }
