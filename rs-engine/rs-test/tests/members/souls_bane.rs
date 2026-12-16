@@ -367,6 +367,9 @@ fn rage_room_flow() {
             var(engine, &client, "soulbane_unprotected") & !(0xfff << 1) | 9 << 1,
         );
         slay(engine, &mut client, "angry_unicorn", 10);
+        // The rage cutscene (transcript wayback 2016): the player's line, then Launa and Tolna.
+        let scene = converse(engine, &mut client, &[], 300);
+        says(&scene, &["Wow! How did I do that?", "TOLNA !!!!!"]);
         settle(engine, &mut client, 10);
         assert_eq!(var(engine, &client, "soulbane") & 31, 2, "rage room done");
         assert_eq!(var(engine, &client, "soulbane2") >> 5 & 1, 1, "the flames are gone");
@@ -445,6 +448,8 @@ fn fear_five_kills_opens_exit() {
         settle(engine, &mut client, 12);
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert_eq!((c.x() - FEAR_BASE.0, c.z() - FEAR_BASE.1), (41, 44), "in the fear room");
+        let entry = converse(engine, &mut client, &[], 60);
+        says(&entry, &["Hmmm, no light sources."]);
         // The dark hole at 38,45 (hole 5): the reaper is behind hole 5 each time.
         let hole = id(engine, "loc", "soul_bane_fwall_void5");
         let mut seen = Vec::new();
@@ -470,6 +475,8 @@ fn fear_five_kills_opens_exit() {
             seen.iter().any(|m| m == "Hey, this place isn't so scary after all, it's just a figment of someone's imagination."),
             "{seen:?}"
         );
+        let phew = converse(engine, &mut client, &[], 60);
+        says(&phew, &["Phew, I don't feel so scared now."]);
         assert_eq!(bits(engine, &client, "soulbane2", 9, 1), 1, "a hole became the exit");
         assert_eq!(bits(engine, &client, "soulbane", 0, 5), 3, "fear room done");
     });
@@ -528,6 +535,79 @@ fn confusion_fake_zero_damage_and_real_kill_removes_door() {
         settle(engine, &mut client, 6);
         assert_eq!(bits(engine, &client, "soulbane", 13, 5), 31);
         assert_eq!(bits(engine, &client, "soulbane2", 10, 1), 1, "the last door is open");
+        let scene = converse(engine, &mut client, &[], 300);
+        says(&scene, &["Aha! The exit is now clear!", "Leave me... But I don't want to"]);
         assert_eq!(bits(engine, &client, "soulbane", 0, 5), 4, "confusion room done");
+    });
+}
+
+// ---- Part 1: narration, exits and re-entry (transcript wayback 2016-04-30) ----
+
+fn rift_top(engine: &Engine, client: &HarnessClient) -> (u16, u16, u8) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.z(), c.y())
+}
+
+/// Climbs down the tied rope at the rift; returns the messages seen.
+fn rope_in(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
+    set_bits(engine, client, "soulbane2", 11, 1, 1);
+    let rift = id(engine, "loc", "soulbane_falloff2_rope_multi");
+    let (rx, rz): (u16, u16) = (51 * 64 + 46, 53 * 64 + 60);
+    let at = [(-1i16, 0i16), (1, 0), (0, -1), (0, 1), (-2, 0), (0, -2)]
+        .into_iter()
+        .map(|(dx, dz)| (rx.wrapping_add_signed(dx), rz.wrapping_add_signed(dz)))
+        .find(|&(x, z)| walkable(x, 0, z))
+        .expect("a tile beside the rift");
+    engine.harness_telejump(client.pid, at.0, 0, at.1);
+    settle(engine, client, 3);
+    client.op_loc(1, rx, rz, rift);
+    let mut seen = Vec::new();
+    messages(engine, client, 12, &mut seen);
+    seen
+}
+
+fn leave(engine: &mut Engine, client: &mut HarnessClient, name: &str, x: u16, z: u16) {
+    let exit = id(engine, "loc", name);
+    let (bx, bz) = beside(FEAR_BASE.0 + x, FEAR_BASE.1 + z);
+    engine.harness_telejump(client.pid, bx, 0, bz);
+    settle(engine, client, 3);
+    client.op_loc(1, FEAR_BASE.0 + x, FEAR_BASE.1 + z, exit);
+    settle(engine, client, 12);
+    assert_eq!(rift_top(engine, client), (51 * 64 + 46, 53 * 64 + 59, 0), "back at the rift top");
+}
+
+#[test]
+fn rooms_one_to_three_in_order() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "sb_rooms", 1);
+        // Rage: Tolna's Voice on entry, and the room's exit returns to the rift top.
+        let seen = rope_in(engine, &mut client);
+        assert!(
+            seen.iter().any(|m| m.starts_with("Tolna's Voice: Why should I, Tolna, be trapped in such a wretched place?")),
+            "{seen:?}"
+        );
+        assert_eq!(bits(engine, &client, "soulbane", 9, 4), 1, "curroom: rage");
+        leave(engine, &mut client, "soul_bane_awall_void_small", 7, 61);
+        assert_eq!(bits(engine, &client, "soulbane", 9, 4), 0);
+        // Rage done: the rope now leads to the fear room.
+        set_bits(engine, &client, "soulbane", 0, 5, 2);
+        set_bits(engine, &client, "soulbane2", 5, 1, 1);
+        set_bits(engine, &client, "soulbane_unprotected2", 4, 1, 1);
+        let seen = rope_in(engine, &mut client);
+        assert!(seen.iter().any(|m| m.starts_with("Tolna's Voice: It's so quiet and dark.")), "{seen:?}");
+        let c = rift_top(engine, &client);
+        assert_eq!((c.0 - FEAR_BASE.0, c.1 - FEAR_BASE.1), (41, 44), "re-entered the fear room");
+        assert_eq!(bits(engine, &client, "soulbane", 9, 4), 2, "curroom: fear");
+        converse(engine, &mut client, &[], 60);
+        leave(engine, &mut client, "soul_bane_fwall_void_small", 46, 61);
+        // Fear done: the rope now leads to the confusion room.
+        set_bits(engine, &client, "soulbane", 0, 5, 3);
+        let seen = rope_in(engine, &mut client);
+        assert!(seen.iter().any(|m| m.starts_with("Tolna's Voice: Where am I? How long have I been here?")), "{seen:?}");
+        let c = rift_top(engine, &client);
+        assert_eq!((c.0 - FEAR_BASE.0, c.1 - FEAR_BASE.1), (52, 26), "re-entered the confusion room");
+        assert_eq!(bits(engine, &client, "soulbane", 9, 4), 3, "curroom: confusion");
+        leave(engine, &mut client, "soul_bane_cwall_void_small", 52, 27);
     });
 }
