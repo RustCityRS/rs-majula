@@ -454,3 +454,102 @@ fn a_vyrewatch_takes_a_bite_out_of_the_player() {
         assert!((40..=60).contains(&(before - after)), "lost {} life points", before - after);
     });
 }
+
+// Part 3: the route into Meiyerditch and the Sanguinesti hideout.
+
+#[test]
+fn the_pots_hold_a_key_only_once() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_helper", 20);
+        let said1 = at_loc(engine, &mut client, (3608, 3222), "myq3_ghetto_pots_search", 1, None);
+        said(&said1, "You search the pots.");
+        said(&said1, "You find a key.");
+        assert_eq!(held(engine, &client, "myq3_agil_key_1"), 1);
+        let said2 = at_loc(engine, &mut client, (3608, 3222), "myq3_ghetto_pots_search", 1, None);
+        said(&said2, "You find nothing.");
+        assert_eq!(held(engine, &client, "myq3_agil_key_1"), 1);
+    });
+}
+
+#[test]
+fn the_table_hides_a_trapdoor() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_helper", 20);
+        let lines = at_loc(engine, &mut client, (3598, 3216), "myq3_agil_8_trapdoor_tunnel_multi", 1, None);
+        said(&lines, "You search the table and find there is a trapdoor underneath.");
+        let lines = at_loc(engine, &mut client, (3598, 3216), "myq3_agil_8_trapdoor_tunnel_multi", 1, None);
+        said(&lines, "You open the trapdoor.");
+    });
+}
+
+#[test]
+fn the_locked_door_wants_the_key() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_helper", 20);
+        let lines = at_loc(engine, &mut client, (3608, 3221), "myq3_agil_14_locked_door", 1, None);
+        said(&lines, "The door seems to be locked.");
+    });
+}
+
+#[test]
+fn the_crates_give_papyrus_until_five_are_held() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_helper", 30);
+        engine.harness_telejump(client.pid, 3634, 0, 9646);
+        settle(engine, &mut client, 3);
+        let l = loc_id(engine, "myq3_hideout_papyrus_crates");
+        for _ in 0..5 {
+            client.op_loc(1, 3634, 9644, l);
+            settle(engine, &mut client, 4);
+        }
+        assert_eq!(held(engine, &client, "papyrus"), 5);
+        client.op_loc(1, 3634, 9644, l);
+        settle(engine, &mut client, 4);
+        assert_eq!(held(engine, &client, "papyrus"), 5);
+    });
+}
+
+#[test]
+fn mekritus_guards_the_base_camp() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_helper", 30);
+        let t = talk(engine, &mut client, "mekritus_a_hara", &[]);
+        says(
+            &t,
+            &[
+                "What do you do here?",
+                "I'm helpin' ta protect the base camp. How about you, what are you doing here?",
+                "Good, we can always use extra help - just make sure you don't go getting into any trouble or you'll have me to deal with!",
+            ],
+        );
+    });
+}
+
+#[test]
+fn vertida_gives_a_message_and_the_hideout_is_found() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_helper", 20);
+        let t = talk(
+            engine,
+            &mut client,
+            "vertida_sefalatis",
+            &["I was asked to make contact with the Myreque.", "Okay, thanks."],
+        );
+        says(
+            &t,
+            &[
+                "Veliaf? Is he still alive? Amazing! Well, you make a convincing story, so I guess I'll have to believe you for now.",
+                "Well, it seems like you've done that! I'll tell you what I'll do. I'll write you out a message to give to Veliaf as proof that the Sanguinesti order of the Myreque exists.",
+                "This will explain our current situation and give some proof that the Sanguinesti order of the Myreque exists.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "sang_veliaf_message"), 1);
+        assert_eq!(stage(engine, &client), 30, "the hideout is found");
+    });
+}
