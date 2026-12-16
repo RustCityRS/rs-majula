@@ -123,14 +123,15 @@ if (testbit(%elemental_quest_2_water_door, 0) = true) {
         mes("You pull the lever but nothing happens. Maybe the rack needs retracting first.");
         return;
     }
-    %elemental_quest_2_water_door = 0;
+    // The door shuts; the rack stays in with the jig.
+    %elemental_quest_2_water_door = calc(getbit_range(%elemental_quest_2_water_door, 1, 3) * 2);
     return;
 }
 if (%elemental_quest_2_water_level = 1) {
     mes("You pull the lever but nothing happens. Maybe the tank needs to be empty first.");
     return;
 }
-%elemental_quest_2_water_door = 1;
+%elemental_quest_2_water_door = calc(1 + getbit_range(%elemental_quest_2_water_door, 1, 3) * 2);
 
 // The corkscrew lever drives the rack with the jig: into the chamber in two turns, back out in two.
 [oploc1,elem2_corkscrew]
