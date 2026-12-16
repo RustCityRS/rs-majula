@@ -880,7 +880,7 @@ fn the_broken_piping_does_not_drain_and_the_blue_bar_waits() {
         qualified(engine, &client);
         set_var(engine, &client, "elemental_quest_2_bits_2", 1 << 5);
         let t = at_tank(engine, &mut client, "elem2_valve_2", VALVE_2);
-        assert!(said(&t, "whistling of air being sucked through a hole above the tank."), "{:?}", t.messages);
+        assert!(said(&t, "You open the valve and hear the whistling of air being sucked through a hole above the tank."), "{:?}", t.messages);
         assert_eq!(level(engine, &client), 1, "nothing drained");
 
         set_field(engine, &client, JIG_POS, 2);
