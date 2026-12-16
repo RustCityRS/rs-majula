@@ -26,6 +26,8 @@ cam_lookat(movecoord($here, 2, 0, 1), 150, 10, 3);
 p_delay(2);
 ~chatnpc_specific("Tolna", soulbane_tolnaboy, "<p,sad>Leave me... But I don't want to... How can you say that... I've done nothing wrong... Arrrghhh...");
 ~soulbane_cutscene_end;
+// the confusion exit leads on into the hope room (transcript: "Room of Hopelessness" follows at once)
+~soulbane_enter_hope;
 
 [proc,soulbane_cutscene_end]
 cam_reset;
