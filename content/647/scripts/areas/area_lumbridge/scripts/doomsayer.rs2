@@ -5,6 +5,10 @@
 // Not in any 2011 source and so left out, on the TYLER LIST: the "Do you need to turn on any
 // warnings right now?" branch (2015 wiki and Void only) and the warning toggle interface itself.
 [opnpc1,cws_doomsayer]
+// Death to the Dorgeshuun: Zanik is along on the tour.
+if (~dttd_touring = true) {
+    @dttd_tour_doomsayer;
+}
 ~chatnpc("<p,happy>Dooooom!");
 ~chatplayer("<p,quiz>Where?");
 ~chatnpc("<p,happy>All around us! I can feel it in the air, hear it on the wind, smell it...also in the air!");

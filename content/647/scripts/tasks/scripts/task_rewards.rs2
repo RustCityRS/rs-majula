@@ -210,6 +210,10 @@ return(true);
 
 // Explorer Jack in his house. His menu's "Myths of the White Lands." waits for that miniquest.
 [opnpc1,atlum_explorer_jack]
+// Death to the Dorgeshuun: Zanik is along on the tour.
+if (~dttd_touring = true) {
+    @dttd_tour_jack;
+}
 if (~p_choice2_header("About the Task System...", 1, "Actually, never mind.", 2, "What do you wish to ask about?") = 2) {
     ~chatplayer("<p,neutral>Actually, never mind.");
     return;

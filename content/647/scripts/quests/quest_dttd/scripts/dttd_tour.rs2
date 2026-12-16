@@ -153,8 +153,7 @@ if ($o2 = 1) {
     ~chatnpc("<p,shock>Of course I'll repair it, though the materials may cost you. Just hand me the item and I'll have a look.");
 }
 
-[opnpc1,lumbcat_xenia_at_entrance]
-if (~dttd_touring = true) {
+[label,dttd_tour_xenia]
     ~chatnpc("<p,happy>Oh, hello. You must be one of the cave goblins from beneath Lumbridge.");
     ~dttd_zanik_intro;
     ~chatnpc("<p,happy>My name is Xenia, and it's a pleasure to meet you. I heard about how this adventurer made contact with your people. I'm glad to see a cave goblin adventurous enough to explore the surface.");
@@ -166,17 +165,13 @@ if (~dttd_touring = true) {
     ~chatnpc("<p,neutral>I hope your city opens up soon so that I can come and see it.");
     ~dttd_zanik("<p,happy>Come and find me in the city, and I'll give you the tour!");
     %dttd_tour_citizens = 1;
-    return;
-}
-mes("Nothing interesting happens.");
 
 [label,dttd_tour_urhney]
 ~chatnpc("<p,angry>Go away! I'm meditating!");
 ~dttd_zanik_intro;
 ~chatnpc("<p,angry>I don't care! I'm still meditating!");
 
-[opnpc1,lumbridge_guide]
-if (~dttd_touring = true) {
+[label,dttd_tour_sage]
     ~chatnpc("<p,happy>Greetings adventurer. I am Phileas the Lumbridge Sage.");
     ~dttd_zanik_intro;
     ~chatnpc("<p,quiz>A Dorgeshuun? How curious! I don't think I've seen a creature quite like you before.");
@@ -186,12 +181,8 @@ if (~dttd_touring = true) {
     ~dttd_zanik("<p,sad>But I'm not sure I'd want to like under it for too long; it's kind of scary.");
     ~chatnpc("<p,happy>You get used to it.");
     %dttd_tour_citizens = 1;
-    return;
-}
-mes("Nothing interesting happens.");
 
-[opnpc1,cws_doomsayer]
-if (~dttd_touring = true) {
+[label,dttd_tour_doomsayer]
     ~chatnpc("<p,angry>Dooooom!");
     ~dttd_zanik("<p,shock>Doom? Where?");
     ~chatnpc("<p,angry>You, goblin! You are doomed!");
@@ -207,9 +198,6 @@ if (~dttd_touring = true) {
         ~dttd_zanik("<p,angry>I can't give up after coming this far! Doom or no doom, I'm pressing on!");
     }
     %dttd_tour_citizens = 1;
-    return;
-}
-mes("Nothing interesting happens.");
 
 [opnpc1,lumbridge_guide2_woman]
 if (~dttd_touring = true) {
@@ -253,8 +241,7 @@ if ($o = 1) {
 }
 ~chatplayer("<p,neutral>No thanks.");
 
-[opnpc1,atlum_explorer_jack]
-if (~dttd_touring = true) {
+[label,dttd_tour_jack]
     ~chatplayer("<p,happy>Hello there.");
     ~chatnpc("<p,shock>Hold perfectly still! Now, don't panic but...");
     ~chatnpc("<p,shock>...you're being stalked by some foul creature.");
@@ -273,9 +260,6 @@ if (~dttd_touring = true) {
     if ($o = 2) {
         ~chatplayer("<p,neutral>No, we're leaving.");
     }
-    return;
-}
-mes("Nothing interesting happens.");
 
 [opnpc1,melee_instructor]
 if (~dttd_touring = true) {

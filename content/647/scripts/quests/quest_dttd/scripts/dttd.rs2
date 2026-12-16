@@ -64,7 +64,7 @@ while (npc_findnext = true) {
 
 // Mistag (T, "Talking to Mistag"): the start. 2011's wiki: requires The Lost Tribe.
 // 23 Agility and 23 Thieving, boosts allowed (the spec), so the levels are the boosted ones.
-[opnpc1,lost_tribe_mistag]
+[label,dttd_mistag_talk]
 if (%dttd_main = ^dttd_not_started & %lost_tribe_quest = ^dttd_lost_tribe_complete) {
     ~chatnpc("<p,neutral>It is good to see you again! The Dorgeshuun Council would like to ask a favour of you, if you are interested.");
     def_int $option = ~p_choice3("What is this favour?", 1, "Not Right Now", 2, "Accept Quest", 3);
@@ -117,6 +117,7 @@ switch_int (%dttd_main) {
     case ^dttd_started : @dttd_zanik_first;
     case ^dttd_touring : @dttd_zanik_rejoin;
     case ^dttd_tour_done : @dttd_zanik_rejoin;
+    case ^dttd_revived, ^dttd_mill : @dttd_zanik_cellar_revived;
     case default : @dttd_zanik_rejoin;
 }
 
