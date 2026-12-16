@@ -790,8 +790,8 @@ fn at_tank(
     loc: &str,
     at: (u16, u16),
 ) -> Conversation {
-    // The levers approach from the north.
-    tele(engine, client, (at.0, at.1 + 1), TANK_LEVEL);
+    // The levers are forced to approach from the south side of the room.
+    tele(engine, client, (at.0, at.1 - 1), TANK_LEVEL);
     search(engine, client, loc, at, 10)
 }
 
