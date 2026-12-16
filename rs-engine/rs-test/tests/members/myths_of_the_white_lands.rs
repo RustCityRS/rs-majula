@@ -566,7 +566,7 @@ fn the_crevices_lead_to_the_north_ledge_once_the_blocks_are_in_place() {
 
 const WOODCUTTING: usize = 8;
 
-fn count_of(engine: &Engine, client: &HarnessClient, obj: &str) -> i32 {
+fn count_of(engine: &Engine, client: &HarnessClient, obj: &str) -> u32 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let id = engine.cache.objs.get_by_debugname(obj).unwrap().id;
     engine
