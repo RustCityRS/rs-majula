@@ -21,7 +21,8 @@ if (%motwl_main < ^motwl_blocks_placed & %motwl_hint < ^motwl_hint_tries) {
 p_telejump(~motwl_room_start(6));
 ~motwl_slide_arm;
 
-// Push: the block moves one tile away from the player, who follows into its tile.
+// Push: the block moves one tile away from the player, who follows into its tile (a jump, so the
+// ice does not carry the player on into the block).
 [opnpc1,motwl_stone]
 if (%motwl_main < ^motwl_loosened) {
     return;
@@ -44,7 +45,7 @@ if (.npc_find($to, motwl_stone, 0, 0) = true) {
 }
 %motwl_hint = 0;
 npc_tele($to);
-p_walk($stone);
+p_telejump($stone);
 if ($to = ^motwl_niche1) {
     npc_del;
     %motwl_stone1 = 1;

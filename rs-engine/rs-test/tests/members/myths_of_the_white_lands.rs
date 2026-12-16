@@ -445,6 +445,10 @@ fn the_yetis_scream_throws_the_player_back_and_the_third_try_sets_the_hint() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "motwl_scream");
         enter_room_six(engine, &mut client, 5, 29, 23);
+        settle(engine, &mut client, 10);
+        engine.harness_telejump(client.pid, 1984 + 29, 0, 5696 + 23);
+        settle(engine, &mut client, 5);
+        assert_eq!(coord_of(engine, &client), (1984 + 29, 0, 5696 + 23));
         assert_eq!(hint_tries(engine, &client), 0);
         for tries in 1..=3 {
             client.move_gameclick(1984 + 30, 5696 + 23);
@@ -542,7 +546,8 @@ fn the_crevices_lead_to_the_north_ledge_once_the_blocks_are_in_place() {
         let c = loc_id(engine, "motwl_crevice_67");
         client.op_loc(1, 1984 + 32, 5696 + 30, c);
         settle(engine, &mut client, 6);
-        assert_eq!(coord_of(engine, &client), (1984 + 30, 1, 5696 + 30));
+        let (_, level, z) = coord_of(engine, &client);
+        assert_eq!((level, z), (1, 5696 + 30), "on the ledge (the ice may carry the player along it)");
         let b = loc_id(engine, "motwl_crevice_56_2");
         engine.harness_telejump(client.pid, 1984 + 17, 1, 5696 + 30);
         settle(engine, &mut client, 3);
