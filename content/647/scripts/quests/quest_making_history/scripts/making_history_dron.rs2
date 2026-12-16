@@ -1,0 +1,257 @@
+// Dron and Blanin, brothers in Rellekka (cache 786's map n41_57: Dron 34,52, Blanin 51,23):
+// Making History's warrior branch. Lines are the 2012-11 runescape.wiki transcript's
+// ("Transcript:Making History", Rellekka), which is after the 2011 build; no earlier transcript
+// was found, so every line is a candidate to check.
+// No source found: what either brother says before the quest is begun (Dron's refusal is used,
+// without advancing; Blanin is silent), what Blanin says before Dron has sent the player, how
+// many questions are asked in what order (the transcript shows one fixed order, used here; the
+// plan's "shuffled per player" is not in it), what the three non-listed menu orders are (the
+// transcript's order is used), whether a wrong answer resets (it only ends the talk), and what
+// Dron says on "I just talked to your brother" (taken as ending the talk: the transcript gives
+// it no continuation) and on the joke answers Kittens and Dave (taken as going on).
+
+[opnpc1,makinghistory_dron]
+if (%makinghistory_prog ! ^making_history_started) {
+    ~chatplayer("<p,neutral>Excuse me.");
+    ~chatnpc("<p,neutral>Look, I don't have time for weaklings, if you want conversation, talk to my brother Blanin!");
+    return;
+}
+switch_int (%makinghistory_warr_prog) {
+    case ^making_history_warr_none :
+        ~chatplayer("<p,neutral>Excuse me.");
+        ~chatnpc("<p,neutral>Look, I don't have time for weaklings, if you want conversation, talk to my brother Blanin!");
+        %makinghistory_warr_prog = ^making_history_warr_blanin;
+    case ^making_history_warr_blanin :
+        ~chatplayer("<p,neutral>Excuse me.");
+        ~chatnpc("<p,neutral>Look, I don't have time for weaklings, if you want conversation, talk to my brother Blanin!");
+    case ^making_history_warr_facts : @making_history_dron_quiz;
+    case default : ~chatnpc("<p,neutral>You have your answers, now go away!");
+}
+
+// A wrong answer: one of the four rebukes, then the talk ends.
+[proc,making_history_dron_wrong]
+def_int $r = random(4);
+if ($r = 0) {
+    ~chatnpc("<p,neutral>Don't waste my time!");
+} else if ($r = 1) {
+    ~chatnpc("<p,neutral>Leave me alone!");
+} else if ($r = 2) {
+    ~chatnpc("<p,neutral>Wrong, wrong, wrong!");
+} else {
+    ~chatnpc("<p,neutral>You know nothing!");
+}
+
+[label,making_history_dron_quiz]
+~chatplayer("<p,neutral>I need to talk to you.");
+~chatnpc("<p,neutral>Why should I?");
+def_int $c = ~p_choice3("Erm, sorry. I don't mean to cause offence...", 1, "Please don't hurt me.", 2, "I'm after important answers.", 3);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>Erm, sorry. I don't mean to cause offence...");
+    ~making_history_dron_wrong;
+    return;
+}
+if ($c = 2) {
+    ~chatplayer("<p,neutral>Please don't hurt me.");
+    ~making_history_dron_wrong;
+    return;
+}
+~chatplayer("<p,neutral>I'm after important answers.");
+~chatnpc("<p,neutral>But how do you know me?");
+$c = ~p_choice2("I just talked to your brother.", 1, "Why, you're the famous warrior Dron!", 2);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>I just talked to your brother.");
+    ~chatnpc("<p,neutral>Don't talk of my brother. He's not on my good side at the moment.");
+    return;
+}
+~chatplayer("<p,neutral>Why, you're the famous warrior Dron!");
+~chatnpc("<p,neutral>If so, what weapon do I use?");
+$c = ~p_choice3("An iron axe.", 1, "An iron mace.", 2, "A steel mace.", 3);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>An iron axe.");
+    ~making_history_dron_wrong;
+    return;
+}
+if ($c = 3) {
+    ~chatplayer("<p,neutral>A steel mace.");
+    ~making_history_dron_wrong;
+    return;
+}
+~chatplayer("<p,neutral>An iron mace.");
+~chatnpc("<p,neutral>When do I like to eat rats?");
+$c = ~p_choice3("Breakfast.", 1, "Tea.", 2, "Lunch.", 3);
+if ($c = 2) {
+    ~chatplayer("<p,neutral>Tea.");
+    ~making_history_dron_wrong;
+    return;
+}
+if ($c = 3) {
+    ~chatplayer("<p,neutral>Lunch.");
+    ~making_history_dron_wrong;
+    return;
+}
+~chatplayer("<p,neutral>Breakfast.");
+~chatnpc("<p,neutral>When are kittens best devoured?");
+$c = ~p_choice2("Tea.", 1, "Lunch.", 2);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>Tea.");
+    ~making_history_dron_wrong;
+    return;
+}
+~chatplayer("<p,neutral>Lunch.");
+~chatnpc("<p,neutral>What do I usually eat for tea?");
+$c = ~p_choice3("Bunnies.", 1, "Kittens.", 2, "Puppies.", 3);
+if ($c = 3) {
+    ~chatplayer("<p,neutral>Puppies.");
+    ~making_history_dron_wrong;
+    return;
+}
+if ($c = 2) {
+    ~chatplayer("<p,neutral>Kittens.");
+    ~chatnpc("<p,neutral>Eww. Gross. You have some strange tastes.");
+    ~chatplayer("<p,neutral>You can't lecture ME on eating habits.");
+} else {
+    ~chatplayer("<p,neutral>Bunnies.");
+}
+~chatnpc("<p,neutral>What colour spider blood tastes the best?");
+$c = ~p_choice3("Green.", 1, "Red.", 2, "Blue.", 3);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>Green.");
+    ~making_history_dron_wrong;
+    return;
+}
+if ($c = 3) {
+    ~chatplayer("<p,neutral>Blue.");
+    ~making_history_dron_wrong;
+    return;
+}
+~chatplayer("<p,neutral>Red.");
+~chatnpc("<p,neutral>How many years old am I?");
+$c = ~p_choice2("38.", 1, "36.", 2);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>38.");
+    ~making_history_dron_wrong;
+    return;
+}
+~chatplayer("<p,neutral>36.");
+~chatnpc("<p,neutral>and months?");
+$c = ~p_choice3("8.", 1, "21.", 2, "5.", 3);
+if ($c = 2) {
+    ~chatplayer("<p,neutral>21.");
+    ~making_history_dron_wrong;
+    return;
+}
+if ($c = 3) {
+    ~chatplayer("<p,neutral>5.");
+    ~making_history_dron_wrong;
+    return;
+}
+~chatplayer("<p,neutral>8.");
+~chatnpc("<p,neutral>What are the most interesting ages for battles?");
+$c = ~p_choice3("Fourth", 1, "Third and Fourth", 2, "Fifth and Fourth", 3);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>Fourth");
+    ~making_history_dron_wrong;
+    return;
+}
+if ($c = 2) {
+    ~chatplayer("<p,neutral>Third and Fourth");
+    ~making_history_dron_wrong;
+    return;
+}
+~chatplayer("<p,neutral>Fifth and Fourth.");
+~chatnpc("<p,neutral>And my house is situated where?");
+$c = ~p_choice3("North side of the town", 1, "Northwest side of town", 2, "Northeast side of town", 3);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>North side of the town");
+    ~making_history_dron_wrong;
+    return;
+}
+if ($c = 2) {
+    ~chatplayer("<p,neutral>Northwest side of town");
+    ~making_history_dron_wrong;
+    return;
+}
+~chatplayer("<p,neutral>North East side of town.");
+~chatnpc("<p,neutral>What is my brother's name?");
+$c = ~p_choice3("Blanin.", 1, "Dave.", 2, "Blanon.", 3);
+if ($c = 3) {
+    ~chatplayer("<p,neutral>Blanon.");
+    ~making_history_dron_wrong;
+    return;
+}
+if ($c = 2) {
+    ~chatplayer("<p,neutral>Dave.");
+    ~chatnpc("<p,neutral>Dev?");
+    ~chatplayer("<p,neutral>No. D-A-V-E");
+    ~chatnpc("<p,neutral>What a strange name. Unlike my brother's!");
+} else {
+    ~chatplayer("<p,neutral>Blanin.");
+}
+~chatnpc("<p,neutral>And my pet cat is called?");
+$c = ~p_choice2("Fluffy.", 1, "Snowy.", 2);
+if ($c = 2) {
+    ~chatplayer("<p,neutral>Snowy.");
+    ~making_history_dron_wrong;
+    return;
+}
+~chatplayer("<p,neutral>Fluffy.");
+~chatnpc("<p,neutral>What's 5 plus 7?");
+$c = ~p_choice2("12, but what does that have to do with anything?", 1, "14", 2);
+if ($c = 2) {
+    ~chatplayer("<p,neutral>14");
+    ~making_history_dron_wrong;
+    return;
+}
+~chatplayer("<p,neutral>12, but what does that have to do with anything?");
+~chatnpc("<p,neutral>Everything! Besides, it's 13!");
+~chatplayer("<p,neutral>Er, I think you'll find it's 12.");
+~chatnpc("<p,neutral>...");
+~chatnpc("<p,neutral>..........");
+~chatnpc("<p,neutral>Very well, you seem to know me quite well, I'll answer your questions best I can.");
+~chatplayer("<p,neutral>Phew!");
+~chatnpc("<p,neutral>Well what are they then?");
+~chatplayer("<p,neutral>I'm trying to find out the history of the outpost near Ardougne. I was hoping you could help me.");
+~chatnpc("<p,neutral>Let me see. Ah yes, I remember reading of a battle that took place at the outpost many years ago. Two ex-friends led forces in a small battle that ended with them pitted against each other at the top of the outpost as the sole survivors because of their superior strength.");
+~chatplayer("<p,neutral>Ex-friends?");
+~chatnpc("<p,neutral>They were once friends but a difference in their beliefs meant they fell out. One chose to follow the god Zamorak, whilst the other chose Saradomin. But finding themselves in this extreme situation at the top of the outpost caused them to see the errors of their ways, like the waste of life, the lost friendship and the wasted time. They both then decided to unite under Guthix.");
+~chatplayer("<p,neutral>Ah, I like happy endings.");
+~chatnpc("<p,neutral>You would.");
+~chatplayer("<p,neutral>Thank you, I can report this back to Jorral now.");
+~chatnpc("<p,neutral>Anything else?");
+~chatplayer("<p,neutral>Well, I was wondering how you get the blood stains out of your clothes?");
+~chatnpc("<p,neutral>BE GONE!");
+%makinghistory_warr_prog = ^making_history_warr_story;
+
+[opnpc1,makinghistory_blanin]
+if (%makinghistory_prog ! ^making_history_started) {
+    mes("Blanin doesn't appear to be interested in talking.");
+    return;
+}
+switch_int (%makinghistory_warr_prog) {
+    case ^making_history_warr_blanin : @making_history_blanin_facts;
+    case ^making_history_warr_facts : @making_history_blanin_again;
+    case ^making_history_warr_none : mes("Blanin doesn't appear to be interested in talking.");
+    case default :
+        ~chatplayer("<p,neutral>That's one less thing to worry about.");
+        ~chatnpc("<p,neutral>Glad I could help.");
+}
+
+[label,making_history_blanin_facts]
+~chatplayer("<p,neutral>Hello there. Are you the brother of Dron?");
+~chatnpc("<p,neutral>That I am. Why? Has he killed one of your family?");
+~chatplayer("<p,neutral>Not that I know of...");
+~chatnpc("<p,neutral>Oh good, how can I help you?");
+~chatplayer("<p,neutral>Well I'd like to talk to your brother Dron about the outpost north of Ardougne.");
+~chatnpc("<p,neutral>I'm afraid he's not easy to talk to, so it's good that you came to see me. You'll need to remember a few things when talking to him.");
+~chatplayer("<p,neutral>Like?");
+~chatnpc("<p,neutral>You must be firm with him and don't mention that I sent you. In case he asks, he wields an iron mace in battle, eats rats for breakfast, kittens for lunch and bunnies for tea! His favorite drink is red spider blood, he's 36 years, 8 months and 21 days old, studies famous battles of the Fourth and Fifth ages, lives on the northeast side of town and his, erm... pet cat is called Fluffy.");
+~chatplayer("<p,neutral>O...kay....");
+~chatnpc("<p,neutral>I know this sounds strange but Dron won't talk to anyone unless they know him well - he's a secretive guy.");
+%makinghistory_warr_prog = ^making_history_warr_facts;
+
+[label,making_history_blanin_again]
+~chatnpc("<p,neutral>Making progress?");
+~chatplayer("<p,neutral>Not the best. Can you give me those hints again for speaking with Dron?");
+~chatnpc("<p,neutral>Sure. You must be firm with him and don't mention that I sent you. In case he asks, he wields an iron mace in battle, eats rats for breakfast, kittens for lunch and bunnies for His favorite drink is red spider blood, he's 36 years, 8 months and 21 days old, he studies famous battles of the Fourth and Fifth ages, lives on the North East side of town and his, erm... pet cat is called Fluffy.");
+~chatplayer("<p,neutral>I think I can remember all that.");
+~chatnpc("<p,neutral>Just remember those points when you speak to Dron. He's nearby, so you should still be able to find him.");
