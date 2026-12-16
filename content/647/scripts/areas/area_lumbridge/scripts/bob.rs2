@@ -13,6 +13,10 @@ if (~dttd_touring = true) {
 if (~taskmaster_topic(2) = true) {
     return;
 }
+// The Lost Tribe: questioning the citizens.
+if (~lost_tribe_citizen(3) = true) {
+    return;
+}
 // This line isn't in OSRS (or launch? based on https://youtu.be/UJ94TeagEfE?si=MEO3k-HBgsEuKE2D&t=48), but exists in RSC
 // although RSC also wouldn't have the option for axe repairs
 ~chatnpc("<p,quiz>Hello. How can I help you?"); 

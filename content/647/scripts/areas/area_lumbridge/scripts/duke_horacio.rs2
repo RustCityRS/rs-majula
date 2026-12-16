@@ -7,6 +7,16 @@ if (~dttd_touring = true) {
 // Horacio, the Duke of Lumbridge.", cache 786's struct_1197).
 ~task_lumbridge_complete(66);
 
+// The Lost Tribe: the stage's own option, first in the menu.
+def_int $lt = ~lost_tribe_duke_scene;
+if ($lt > 0) {
+    def_string $ltopt = ~lost_tribe_duke_option($lt);
+    if (%dragon_shield = ^quest_dragon_knows_about_shield | %dragonquest >= ^dragon_complete) {
+        @multi4($ltopt, lost_tribe_duke_scene_go, "I seek a shield that will protect me from dragonbreath.", duke_of_lumbridge_shield, "Have you any quests for me?", duke_handle_rune_mysteries, "Where can I find money?", duke_of_lumbridge_money);
+    }
+    @multi3($ltopt, lost_tribe_duke_scene_go, "Have you any quests for me?", duke_handle_rune_mysteries, "Where can I find money?", duke_of_lumbridge_money);
+}
+
 // Dragon Slayer: 2011 offers the shield first once the Guildmaster has told of it (289: Oziach),
 // and again after the quest. 289 offered it only without a shield held or worn; the 2011 wiki
 // (Dragon Slayer, 2011-05-22) says the Duke gives another "whenever you want another", so 2011's
@@ -113,3 +123,6 @@ inv_add(inv, antidragonbreathshield, 1);
 // 2011's Task System: the shield completes "Always Be Prepared" (task 107, done at varbit 4996;
 // the recording's chat at 228.0s, after the Duke's last line).
 ~task_lumbridge_complete(107);
+
+[label,lost_tribe_duke_scene_go]
+@lost_tribe_duke_talk(~lost_tribe_duke_scene);

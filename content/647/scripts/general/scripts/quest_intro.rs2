@@ -32,7 +32,10 @@ if (struct_param($quest, param_872) > 0) {
 if_settext(quest_intro:req_field, $requirements);
 runclientscript("script2827($requirements)");
 if_settext(quest_intro:combat_field, struct_param($quest, param_950));
-if_setgraphic(quest_intro:quest_icon, struct_param($quest, param_952));
+// A quest whose cache struct has no picture (Lost Tribe's struct_580) leaves the picture empty.
+if (struct_param($quest, param_952) ! null) {
+    if_setgraphic(quest_intro:quest_icon, struct_param($quest, param_952));
+}
 if_addresumebutton(quest_intro:startyes_layer);
 if_addresumebutton(quest_intro:startno_layer);
 if_addresumebutton(quest_intro:items_hidden_button_txt);

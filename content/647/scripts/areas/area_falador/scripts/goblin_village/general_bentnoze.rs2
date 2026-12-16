@@ -35,4 +35,7 @@ if (~quest_dragon_getting_map_parts = true & %dragon_goblin = ^quest_dragon_know
     }
     ~chatplayer("<p,quiz>So how is life for the goblins?");
 }
+if (%lost_tribe_quest = ^lost_tribe_book_taken) {
+    @lost_tribe_generals;
+}
 @goblin_diplomacy_talk(general_bentnoze_red);

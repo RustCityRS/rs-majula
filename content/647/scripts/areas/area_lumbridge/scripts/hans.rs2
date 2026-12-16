@@ -1,4 +1,8 @@
 [opnpc1,hans]
+// The Lost Tribe: questioning the citizens.
+if (~lost_tribe_citizen(1) = true) {
+    return;
+}
 ~chatnpc("<p,neutral>Hello. What are you doing here?")
 if (~dttd_touring = true) {
     ~dttd_tour_hans;

@@ -1,0 +1,33 @@
+// The Lost Tribe, %lost_tribe_quest (bits 0-10 of varp 465). 2011's: cache 786 quest config 37
+// (masterquestvarpbit=lost_tribe_quest,1,11) starts the quest at 1 and completes it at 11, and
+// lvl_quest_check treats > 10 as complete.
+// Stage meanings are our own derivation from what cache 786 shows at each value; no source
+// states them: the cellar wall (lost_tribe_cellar_wall) is rubble at 1-3 and a hole from 4,
+// Sigmund (npc multi) shows at 0-9, Kazgar's guide at 9-11, the goblin emotes unlock at >= 7.
+^lost_tribe_questpoints = 1
+^lost_tribe_complete = 11
+^lost_tribe_not_started = 0
+// Sigmund sent the player to question the citizens.
+^lost_tribe_started = 1
+// The witness believed: Sigmund and the Duke are told.
+^lost_tribe_witness_believed = 2
+// The Duke gave permission to investigate.
+^lost_tribe_duke_permission = 3
+// The rubble dug through.
+^lost_tribe_tunnel_dug = 4
+// The brooch shown to the Duke: the library next.
+^lost_tribe_brooch_shown = 5
+// The book taken from the bookcase.
+^lost_tribe_book_taken = 6
+// The generals taught the emotes.
+^lost_tribe_emotes_taught = 7
+// The Duke's "War?" scene done: Mistag, the silverware and the key, tracked by %lost_tribe_contact.
+^lost_tribe_war_warned = 8
+// Sigmund sacked, the treaty in hand.
+^lost_tribe_treaty_given = 9
+// The treaty shown to Mistag: the signing.
+^lost_tribe_treaty_shown = 10
+// %lost_tribe_contact values.
+^lost_tribe_contact_none = 0
+^lost_tribe_contact_mistag = 1
+^lost_tribe_contact_silverware = 2
