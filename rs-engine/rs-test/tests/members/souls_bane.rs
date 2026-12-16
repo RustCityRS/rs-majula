@@ -641,7 +641,6 @@ fn rooms_one_to_three_in_order() {
         assert_eq!((c.0 - FEAR_BASE.0, c.1 - FEAR_BASE.1), (52, 26), "re-entered the confusion room");
         assert_eq!(bits(engine, &client, "soulbane", 9, 4), 3, "curroom: confusion");
         leave(engine, &mut client, "soul_bane_cwall_void_small", 52, 27);
-    });
         // Confusion done (4) and bridge built (5): the rope leads to the hope room.
         for stage in [4, 5] {
             set_bits(engine, &client, "soulbane", 0, 5, stage);
