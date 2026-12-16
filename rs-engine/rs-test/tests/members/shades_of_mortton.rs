@@ -926,6 +926,8 @@ fn a_shade_is_burnt_on_a_pyre() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "mortpyre", CREATED_PYRE_LOGS);
+        // Mort'ton's shades hunt the player at the pyre; this test is about the pyre.
+        rs_test::world::calm(engine, PYRE.0, PYRE.1, 16);
         give(engine, &client, 0, "logs_pyre");
         let t = use_from(engine, &mut client, "logs_pyre", "temple_pyre", PYRE, 0);
         clean(&t);
