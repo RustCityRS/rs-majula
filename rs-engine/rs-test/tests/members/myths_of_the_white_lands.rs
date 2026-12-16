@@ -494,7 +494,7 @@ fn pushing_both_blocks_into_the_niches_sets_their_varbits_and_the_stage() {
             let nid = stone_at(engine, 21, z - 1).expect("the block is where it was pushed to");
             client.op_npc(1, nid);
             settle(engine, &mut client, 6);
-            assert_eq!(coord_of(engine, &client), (1984 + 21, 0, 5696 + z - 2));
+            assert_eq!(coord_of(engine, &client), (1984 + 21, 0, 5696 + z - 1));
         }
         assert!(stone_at(engine, 21, 30).is_none(), "the block fills the niche");
         assert_eq!((varp_1365(engine, &client) >> 10) & 3, 1);

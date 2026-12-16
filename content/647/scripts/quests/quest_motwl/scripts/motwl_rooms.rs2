@@ -12,11 +12,11 @@
 // The room (1 to 7) of a tile in the caves' map square 31_89, 0 elsewhere (and for the north row's
 // last area).
 [proc,motwl_room_at](coord $c)(int)
-if (inzone(0_31_89_0_0, 1_31_89_63_63, $c) = false) {
+def_int $x = calc(coordx($c) - 1984);
+def_int $z = calc(coordz($c) - 5696);
+if ($x < 0 | $x > 63 | $z < 0 | $z > 63) {
     return(0);
 }
-def_int $x = calc(coordx($c) % 64);
-def_int $z = calc(coordz($c) % 64);
 if ($z < 16) {
     return(calc($x / 16 + 1));
 }
