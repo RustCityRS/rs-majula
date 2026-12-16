@@ -464,7 +464,7 @@ fn a_silver_bar_on_lumbridge_s_furnace_casts_holy_symbols() {
             [
                 // The furnace is Lumbridge's: "Made to Order" (task 114) on the first symbol.
                 #[cfg(before_742)]
-                "You have completed the Task 'Made to Order'!",
+                "You have completed the Task 'Made to Order' in the Medium Lumbridge/Draynor set!",
                 "You make a Holy Symbol of Saradomin",
                 "You make a Holy Symbol of Saradomin"
             ],

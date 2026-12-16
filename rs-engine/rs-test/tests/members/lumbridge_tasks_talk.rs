@@ -43,8 +43,7 @@ fn login(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
 }
 
 fn completed(messages: &[String], task: &str) -> bool {
-    let line = format!("You have completed the Task '{task}'!");
-    messages.contains(&line)
+    rs_test::talk::completed(messages, task)
 }
 
 /// The spawned npc `name` nearest the origin of the list: its nid, level and a walkable tile beside

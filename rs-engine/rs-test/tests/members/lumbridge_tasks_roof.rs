@@ -18,7 +18,9 @@ static TURN: Mutex<()> = Mutex::new(());
 
 fn login(engine: &mut Engine, name: &str, x: u16, level: u8, z: u16) -> HarnessClient {
     engine.harness_reset();
-    let mut client = engine.harness_login_returning_at(name, 3222, 3218).expect("login");
+    let mut client = engine
+        .harness_login_returning_at(name, 3222, 3218)
+        .expect("login");
     engine.harness_telejump(client.pid, x, level, z);
     for _ in 0..10 {
         engine.cycle();
@@ -31,13 +33,17 @@ fn tick_said(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<S
     let mut said = Vec::new();
     for _ in 0..n {
         engine.cycle();
-        said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
     }
     said
 }
 
 fn completed(said: &[String], task: &str) -> bool {
-    said.contains(&format!("You have completed the Task '{task}'!"))
+    rs_test::talk::completed(said, task)
 }
 
 fn at(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
@@ -47,7 +53,12 @@ fn at(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
 
 /// Ops each (op, x, z, loc) in turn from wherever the last one left the player (the player paths
 /// to it, as a click does) and gives back everything said and where the player ends.
-fn route(engine: &mut Engine, name: &str, start: (u16, u8, u16), steps: &[(u8, u16, u16, i32)]) -> (Vec<String>, (u16, u8, u16)) {
+fn route(
+    engine: &mut Engine,
+    name: &str,
+    start: (u16, u8, u16),
+    steps: &[(u8, u16, u16, i32)],
+) -> (Vec<String>, (u16, u8, u16)) {
     let mut client = login(engine, name, start.0, start.1, start.2);
     let mut said = Vec::new();
     for &(op, x, z, loc) in steps {
@@ -66,9 +77,17 @@ const ROOF_LADDER: (u8, u16, u16, i32) = (1, 3207, 3223, 36771);
 fn the_west_stairs_then_the_roof_ladder_complete_master_of_all_i_survey() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let (said, end) = route(engine, "roof_west", (3208, 0, 3210), &[(1, 3204, 3207, 36773), (2, 3204, 3207, 36774), ROOF_LADDER]);
+        let (said, end) = route(
+            engine,
+            "roof_west",
+            (3208, 0, 3210),
+            &[(1, 3204, 3207, 36773), (2, 3204, 3207, 36774), ROOF_LADDER],
+        );
         assert_eq!(end.1, 3, "on the roof: {end:?} {said:?}");
-        assert!(completed(&said, "Master of All I Survey"), "{end:?} {said:?}");
+        assert!(
+            completed(&said, "Master of All I Survey"),
+            "{end:?} {said:?}"
+        );
     });
 }
 
@@ -77,9 +96,17 @@ fn the_west_stairs_then_the_roof_ladder_complete_master_of_all_i_survey() {
 fn the_north_west_stairs_then_the_roof_ladder_complete_master_of_all_i_survey() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let (said, end) = route(engine, "roof_nw", (3209, 0, 3228), &[(1, 3204, 3229, 36776), (2, 3204, 3229, 36777), ROOF_LADDER]);
+        let (said, end) = route(
+            engine,
+            "roof_nw",
+            (3209, 0, 3228),
+            &[(1, 3204, 3229, 36776), (2, 3204, 3229, 36777), ROOF_LADDER],
+        );
         assert_eq!(end.1, 3, "on the roof: {end:?} {said:?}");
-        assert!(completed(&said, "Master of All I Survey"), "{end:?} {said:?}");
+        assert!(
+            completed(&said, "Master of All I Survey"),
+            "{end:?} {said:?}"
+        );
     });
 }
 
@@ -92,14 +119,24 @@ fn the_north_west_stairs_then_the_roof_ladder_complete_master_of_all_i_survey() 
 fn the_roof_ladder_from_any_side_completes_master_of_all_i_survey() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let sides: Vec<(u16, u16)> = [(3207, 3219), (3205, 3220), (3207, 3224), (3206, 3225), (3209, 3224), (3207, 3226)]
-            .into_iter()
-            .filter(|&(x, z)| !rsmod::is_flagged(x, z, 2, 0x100 | 0x200000))
-            .collect();
+        let sides: Vec<(u16, u16)> = [
+            (3207, 3219),
+            (3205, 3220),
+            (3207, 3224),
+            (3206, 3225),
+            (3209, 3224),
+            (3207, 3226),
+        ]
+        .into_iter()
+        .filter(|&(x, z)| !rsmod::is_flagged(x, z, 2, 0x100 | 0x200000))
+        .collect();
         assert!(!sides.is_empty());
         for (i, (x, z)) in sides.into_iter().enumerate() {
             let (said, end) = route(engine, &format!("roof_side{i}"), (x, 2, z), &[ROOF_LADDER]);
-            assert!(completed(&said, "Master of All I Survey"), "from {x},{z}: {end:?} {said:?}");
+            assert!(
+                completed(&said, "Master of All I Survey"),
+                "from {x},{z}: {end:?} {said:?}"
+            );
         }
     });
 }
@@ -109,7 +146,12 @@ fn the_roof_ladder_from_any_side_completes_master_of_all_i_survey() {
 fn the_stairs_to_the_bank_floor_do_not_complete_master_of_all_i_survey() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let (said, end) = route(engine, "roof_not", (3208, 0, 3210), &[(1, 3204, 3207, 36773), (2, 3204, 3207, 36774)]);
+        let (said, end) = route(
+            engine,
+            "roof_not",
+            (3208, 0, 3210),
+            &[(1, 3204, 3207, 36773), (2, 3204, 3207, 36774)],
+        );
         assert_eq!(end.1, 2, "{end:?} {said:?}");
         assert!(!completed(&said, "Master of All I Survey"), "{said:?}");
     });
@@ -121,7 +163,12 @@ fn the_stairs_to_the_bank_floor_do_not_complete_master_of_all_i_survey() {
 fn raising_the_flag_on_the_castle_roof_completes_raise_the_roof() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let (said, end) = route(engine, "roof_flag", (3207, 2, 3218), &[ROOF_LADDER, (1, 3210, 3218, 37335)]);
+        let (said, end) = route(
+            engine,
+            "roof_flag",
+            (3207, 2, 3218),
+            &[ROOF_LADDER, (1, 3210, 3218, 37335)],
+        );
         assert!(completed(&said, "Raise the Roof"), "{end:?} {said:?}");
     });
 }
@@ -145,13 +192,18 @@ fn raising_the_flag_hails_the_duke_eleven_ticks_after_the_winding_starts() {
             }) {
                 wound = wound.or(Some(tick));
             }
-            let said: Vec<String> =
-                HarnessClient::game_messages(&packets).into_iter().map(|(_, t)| t).collect();
+            let said: Vec<String> = HarnessClient::game_messages(&packets)
+                .into_iter()
+                .map(|(_, t)| t)
+                .collect();
             if completed(&said, "Raise the Roof") {
                 task = Some(tick);
             }
             let hail = b"All Hail the Duke!";
-            if packets.iter().any(|(_, p)| p.windows(hail.len()).any(|w| w == hail)) {
+            if packets
+                .iter()
+                .any(|(_, p)| p.windows(hail.len()).any(|w| w == hail))
+            {
                 hailed = hailed.or(Some(tick));
             }
         }

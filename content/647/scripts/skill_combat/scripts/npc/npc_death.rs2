@@ -22,6 +22,9 @@ if (finduid(%npc_aggressive_player) = true) {
 npc_anim(npc_param(death_anim), 0);
 npc_delay(1); // osrs has an extra tick of delay here. I think this delay can vary from npc to npc
 
+if (npc_findhero = ^true) {
+    ~task_lumbridge_npc_killed;
+}
 switch_npc(npc_type) {
     case zombie_unarmed_sewer1, zombie_unarmed_sewer2, zombie_unarmed_sewer3, zombie_unarmed_sewer4, zombie_armed_sewer1, zombie_armed_sewer2, zombie_armed_sewer3, zombie_armed_sewer4 :
         if (npc_findhero = ^true) {
