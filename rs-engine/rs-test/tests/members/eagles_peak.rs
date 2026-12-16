@@ -631,11 +631,13 @@ fn the_bronze_feather_and_the_eagle_door() {
         op_loc1(engine, &mut client, WINCHES[0].0, WINCHES[0].1);
         assert_eq!(varp(engine, &client, "eaglepeak") >> 26 & 15, 0, "no winch before the trap");
         op_loc1(engine, &mut client, "eaglepeak_net_trap_inactive", TRAP);
+        settle(engine, &mut client, 8);
         assert_eq!(held(engine, &client, "eaglepeak_crystal_feather1"), 0);
         assert_eq!(varp(engine, &client, "eaglepeak") >> 6 & 1, 1, "the net trap is up");
         for (i, (loc, at)) in WINCHES.iter().enumerate() {
             stand_by(engine, &mut client, 2, *at);
             op_loc1(engine, &mut client, loc, *at);
+            settle(engine, &mut client, 8);
             assert_eq!(varp(engine, &client, "eaglepeak") >> 26 & 15, (1 << (i + 1)) - 1);
         }
         // The pedestal has fallen: the bronze feather can be taken.
