@@ -394,7 +394,12 @@ fn a_silver_bar_and_the_mould_make_the_sigil() {
                 "the silver casting should open"
             );
             client.if_button(1, (438 << 16) | 59, 0, TypeId::NULL);
-            settle(engine, &mut client, 8);
+            let mut said = Vec::new();
+            for _ in 0..8 {
+                engine.cycle();
+                said.extend(rs_test::server::messages(&client.packets()));
+            }
+            eprintln!("DBG cast {said:?} bars={} sigils={}", count(engine, &client, "inv", "silver_bar"), count(engine, &client, "inv", "agrith_sigil"));
             if count(engine, &client, "inv", "agrith_sigil") == 1 {
                 made = true;
                 break;
