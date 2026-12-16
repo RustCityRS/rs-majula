@@ -882,7 +882,7 @@ fn the_pipe_and_the_cooling_tank() {
         let t = at_tank(engine, &mut client, "elem2_valve_1", VALVE_1);
         assert!(said(&t, "The valve won't turn, maybe the door needs to be closed first."), "{:?}", t.messages);
         let t = at_tank(engine, &mut client, "elem2_water_lever", WATER_LEVER);
-        assert!(said(&t, "Maybe the rack needs retracting first."), "{:?}", t.messages);
+        assert!(said(&t, "You pull the lever but nothing happens. Maybe the rack needs retracting first."), "{:?}", t.messages);
         at_tank(engine, &mut client, "elem2_corkscrew", CORKSCREW);
         at_tank(engine, &mut client, "elem2_corkscrew", CORKSCREW);
         assert_eq!(water_door(engine, &client), 1 + 2 * 2, "the jig is in the chamber");
@@ -893,7 +893,7 @@ fn the_pipe_and_the_cooling_tank() {
         assert!(said(&t, "You open the valve."), "{:?}", t.messages);
         assert_eq!(level(engine, &client), 1, "the chamber is flooded");
         let t = at_tank(engine, &mut client, "elem2_water_lever", WATER_LEVER);
-        assert!(said(&t, "Maybe the tank needs to be empty first."), "{:?}", t.messages);
+        assert!(said(&t, "You pull the lever but nothing happens. Maybe the tank needs to be empty first."), "{:?}", t.messages);
         let t = at_tank(engine, &mut client, "elem2_valve_2", VALVE_2);
         assert!(said(&t, "The water is drained."), "{:?}", t.messages);
         assert_eq!(level(engine, &client), 0);
