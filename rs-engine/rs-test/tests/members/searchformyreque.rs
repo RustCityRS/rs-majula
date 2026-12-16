@@ -10,7 +10,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
-use rs_test::talk::{converse, talk_to};
+use rs_test::talk::{converse, settexts, talk_to};
 use rs_vm::subject::ScriptSubject;
 use std::sync::Mutex;
 
@@ -353,5 +353,79 @@ fn myreque_cyreg_wrong_answer_changes_nothing() {
         );
         assert_eq!(get(engine, &client, "routequest"), 10, "spoke to the boatman only");
         assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
+/// View on the quest list's row (questlist_v4:quests) and the journal's first line (qj1).
+const QUEST_LIST: i32 = 190 << 16 | 18;
+const ROUTEQUEST_ROW: i32 = 65;
+const JOURNAL_LINE_1: u32 = 275 << 16 | 16;
+
+/// The journal's text once View is clicked on the quest's row, its colour tags taken off.
+fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
+    let mut p = ClientPacket::new();
+    p.p4(QUEST_LIST).p2_alt3(-1).p2_alt1(ROUTEQUEST_ROW);
+    client.send(ClientProt::IfButton1, &p.finish());
+    let mut texts = Vec::new();
+    for _ in 0..3 {
+        engine.cycle();
+        texts.extend(settexts(&client.packets()));
+    }
+    engine.harness_close_modal(client.pid);
+    let mut plain = String::new();
+    for line in 0..60 {
+        let text = texts
+            .iter()
+            .find(|(c, _)| *c == JOURNAL_LINE_1 + line)
+            .map_or("", |(_, t)| t.as_str());
+        let mut tag = false;
+        for ch in text.chars() {
+            match ch {
+                '<' => tag = true,
+                '>' => tag = false,
+                _ if !tag => plain.push(ch),
+                _ => {}
+            }
+        }
+        plain.push(' ');
+    }
+    plain
+}
+
+/// The journal opens at every stage the walkthrough passes through, with that stage's own text.
+#[test]
+fn myreque_journal_reads_each_stage() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_journal647", 0);
+        let cases: &[(i32, &[&str])] = &[
+            (0, &["Hair of the Dog Inn", "Nature Spirit", "level 97 foe"]),
+            (5, &["Vanstrom Klause asked me to take some", "1 x Steel longsword", "2 x Steel sword"]),
+            (10, &["boatman won't take me to the Myreque's hideout", "Vanstrom did say I have to be persuasive"]),
+            (15, &["persuaded the boatman", "Ghasts"]),
+            (20, &["The boatman loaned me the use of his boat", "can use his"]),
+            (52, &["Curpile", "some questions"]),
+            (60, &["entered an underground area"]),
+            (65, &["Veliaf is busy", "Sani Piliu", "Harold Evans", "Radigad Ponfit", "Polmafi Fredygris", "Ivan Strom"]),
+            (70, &["I tried talking to Veliaf but he was still busy"]),
+            (85, &["killed the hell hound and saved the rest of the Myreque"]),
+            (97, &["double crossing"]),
+            (100, &["double crossing"]),
+            (105, &["QUEST COMPLETE", "Vanstrom Klause to deliver weapons", "quicker route between Mort'ton and Canifis"]),
+        ];
+        for (stage, phrases) in cases {
+            set_stage(engine, &client, *stage);
+            let text = journal(engine, &mut client);
+            for phrase in *phrases {
+                assert!(
+                    text.contains(phrase),
+                    "stage {stage}: journal lacks {phrase:?}, reads {text:?}"
+                );
+            }
+            assert!(
+                engine.script_errors.take().is_empty(),
+                "stage {stage}: no script errors"
+            );
+        }
     });
 }
