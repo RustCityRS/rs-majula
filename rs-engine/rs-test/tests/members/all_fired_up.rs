@@ -11,6 +11,7 @@ use rs_engine::{Engine, with_engine};
 use rs_grid::CoordGrid;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
@@ -125,7 +126,11 @@ fn beside(x: u16, y: u8, z: u16) -> (u16, u16) {
         for dz in -4i16..=4 {
             let t = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
             let d = dx.unsigned_abs() as u32 + dz.unsigned_abs() as u32;
-            if d > 0 && free(t.0, t.1) && best.is_none_or(|(bd, _)| d < bd) {
+            // A wall can stand between two neighbouring tiles (King Roald wanders about his throne
+            // room), so a tile beside the npc must open onto it.
+            let open = d != 1
+                || rsmod::can_travel(y, t.0, t.1, -dx.signum() as i8, -dz.signum() as i8, 1, 0, CollisionType::Normal);
+            if d > 0 && open && free(t.0, t.1) && best.is_none_or(|(bd, _)| d < bd) {
                 best = Some((d, t));
             }
         }
@@ -197,7 +202,7 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&
 
 fn says(t: &Conversation, lines: &[&str]) {
     for line in lines {
-        assert!(t.said(line), "the transcript has {line:?}; {:?}", t.texts);
+        assert!(t.said(line), "the transcript has {line:?}; {:?} msgs {:?} un {:?}", t.texts, t.messages, t.unanswered);
     }
 }
 
