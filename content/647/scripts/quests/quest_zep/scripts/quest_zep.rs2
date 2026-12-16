@@ -73,7 +73,12 @@ if (%zep_quest = ^zep_origami & last_useitem = ball_of_wool) {
 }
 ~displaymessage(^dm_default);
 
+// One handler per trigger: a tinderbox used on the candle is the Firemaking handler's light source
+// (firemaking.rs2 [opheldu,tinderbox]), so it jumps there.
 [opheldu,unlit_candle]
+if (last_useitem = tinderbox) {
+    @ignite_light_source(unlit_candle);
+}
 if (%zep_quest = ^zep_origami & last_useitem = zep_test_balloon_struc) {
     @zep_make_balloon;
 }
