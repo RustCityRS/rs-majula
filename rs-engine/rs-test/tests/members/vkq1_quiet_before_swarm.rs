@@ -13,6 +13,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::types::NpcMode;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_ver::TypeId;
@@ -112,7 +113,7 @@ fn talk_once(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices
     let nid = npc(engine, client, who);
     talk_to(client, nid);
     // A short probe first: an unreachable resident would otherwise idle the player to a logout.
-    let mut t = converse(engine, client, choices, 3);
+    let mut t = converse(engine, client, &[], 1);
     if t.texts.is_empty() && t.messages.iter().any(|m| m.contains("reach")) {
         return t;
     }
@@ -534,6 +535,7 @@ fn enter_mind(engine: &mut Engine, name: &str) -> (HarnessClient, u16, u16, u8) 
             "Drink the potion and focus on the memories",
         ],
     );
+    client.send(ClientProt::MapBuildComplete, &[]);
     settle(engine, &mut client, 10);
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
     // The player lands at (4, 4) of the copied region.

@@ -79,7 +79,6 @@ def_int $row = calc((coordz($coord) - coordz($origin) - ^vkq1_slide_z0) / 2);
 return(calc($row * 3 + $col));
 
 [proc,vkq1_slide_move]
-mes("DEBUG slide <tostring(~vkq1_slide_slot(npc_coord))> hole <tostring(%vkq1_varp_temp1)> <tostring(coordx(npc_coord))> <tostring(coordz(npc_coord))>");
 def_int $slot = ~vkq1_slide_slot(npc_coord);
 if ($slot < 0 | $slot > 8) {
     return;
