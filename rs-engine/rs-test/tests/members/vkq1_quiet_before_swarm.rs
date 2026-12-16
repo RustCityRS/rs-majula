@@ -12,6 +12,7 @@ use std::sync::Mutex;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcMode;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_ver::TypeId;
@@ -287,39 +288,16 @@ fn go(engine: &mut Engine, client: &mut HarnessClient, who: &str) {
 
 fn talk_at(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&str]) -> Conversation {
     // The residents wander, so close up on where `who` has got to.
-    let mut last = None;
-    for side in 0..4 {
-        go_side(engine, client, who, side);
-        go_side(engine, client, who, side);
-        let nid = npc(engine, client, who);
-        talk_to(client, nid);
-        let t = converse(engine, client, choices, 400);
-        if t.texts.is_empty() && t.messages.iter().any(|m| m.contains("reach")) {
-            last = Some(t);
-            continue;
-        }
-        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
-        return t;
+    let nid = npc(engine, client, who);
+    {
+        let n = &mut engine.get_npc_mut(nid).expect("the resident").npc;
+        n.default_mode = NpcMode::None;
+        n.interaction.target_op = Some(NpcMode::None as u8);
+        n.pathing.clear_waypoints();
     }
-    last.unwrap()
-}
-
-/// Like `go`, standing on side 0 (south), 1 (north), 2 (east) or 3 (west) of `who`.
-fn go_side(engine: &mut Engine, client: &mut HarnessClient, who: &str, side: usize) {
-    let want = id(engine, "npc", who);
-    let at = engine
-        .npc_list
-        .npcs
-        .iter()
-        .flatten()
-        .find(|n| n.npc.uid.id() == want)
-        .unwrap_or_else(|| panic!("{who} is spawned"))
-        .npc
-        .pathing
-        .coord;
-    let (dx, dz): (i32, i32) = [(0, 1), (0, -1), (1, 0), (-1, 0)][side];
-    engine.harness_telejump(client.pid, (at.x() as i32 + dx) as u16, 0, (at.z() as i32 + dz) as u16);
-    settle(engine, client, 3);
+    settle(engine, client, 2);
+    go(engine, client, who);
+    talk(engine, client, who, choices)
 }
 
 /// The nine interview bits (bits 8-16 of `vkq1_varp1`).
@@ -561,12 +539,15 @@ fn drinking_the_potion_enters_the_mind_and_unscrambling_it_arrests_jessika() {
         settle(engine, &mut client, 6);
         assert!(slide_at(engine, ox, oz, 6).is_some(), "slot 6 is not beside the hole");
         // The wiki's solution, one block into the empty slot at a time.
+        let mut hole = 1u16;
         for slot in [2u16, 5, 8, 7, 6, 3, 0, 1, 4] {
-            let (nid, x, z) = slide_at(engine, ox, oz, slot).unwrap_or_else(|| panic!("a block on slot {slot}"));
+            let (nid, x, z) = slide_at(engine, ox, oz, slot).unwrap_or_else(|| panic!("a block on slot {slot} (hole {hole})"));
             engine.harness_telejump(client.pid, x - 1, level, z);
             settle(engine, &mut client, 2);
             client.op_npc(1, nid);
             settle(engine, &mut client, 6);
+            assert!(slide_at(engine, ox, oz, hole).is_some(), "the block on slot {slot} slid into slot {hole}; errors {:?}", engine.script_errors.take());
+            hole = slot;
         }
         converse(engine, &mut client, &[], 600);
         assert_eq!(stage(engine, &client), 35);
