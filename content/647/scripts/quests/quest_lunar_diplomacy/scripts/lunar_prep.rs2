@@ -71,7 +71,9 @@ if ($stage = ^lunar_met_meteora) {
     @lunar_oneiro_potion;
 } else if ($stage = ^lunar_potion_given) {
     @lunar_oneiro_staff;
-} else if ($stage >= ^lunar_staff_given & $stage < ^lunar_diplomacy_complete) {
+} else if ($stage = ^lunar_staff_given) {
+    @lunar_oneiro_handin;
+} else if ($stage >= ^lunar_prep_done & $stage < ^lunar_diplomacy_complete) {
     ~chatplayer("<p,neutral>Hi.");
     @lunar_oneiro_laundry;
 }
@@ -363,3 +365,261 @@ gosub(npc_death);
 [ai_queue3,lunar_suqka7]
 gosub(npc_death);
 @lunar_suqka_drops;
+
+// Mining, smelting, smithing: the helm. Levels, xp, rates and messages are not sourced.
+[oploc1,lunar_mine_stalagmite_twin]
+@lunar_mine;
+
+[oploc1,lunar_mine_stalagmite_small]
+@lunar_mine;
+
+[label,lunar_mine]
+if (stat(mining) < 60) {
+    anim(null, 0);
+    ~mesbox("You need a Mining level of 60 to mine this rock.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    anim(null, 0);
+    ~mesbox("Your inventory is too full to hold any more Lunar ore.");
+    return;
+}
+def_obj $pickaxe = ~pickaxe_checker;
+if ($pickaxe = null) {
+    anim(null, 0);
+    ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
+    return;
+}
+def_int $mining_rate = ~mining_pickaxe_rate($pickaxe);
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + $mining_rate);
+    p_oploc(1);
+    return;
+}
+anim(oc_param($pickaxe, mining_animation), 0);
+mes("You swing your pick at the rock.");
+if (%action_delay = map_clock) {
+    inv_add(inv, quest_lunar_magic_ore, 1);
+    mes("You manage to mine some Lunar ore.");
+    return;
+}
+p_oploc(3);
+
+[label,lunar_smelt_ore]
+if (loc_type ! viking_furnace) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, quest_lunar_magic_ore, 1);
+inv_add(inv, quest_lunar_magic_bar, 1);
+
+[label,lunar_smith_helm]
+if (inv_total(inv, hammer) < 1) {
+    ~mesbox("You need a hammer to work the metal with.");
+    return;
+}
+inv_del(inv, quest_lunar_magic_bar, 1);
+inv_add(inv, lunar_helmet, 1);
+
+// Rimae Sirsalis, the clothes store
+
+[proc,lunar_rimae](string $string)
+~lunar_chatnpc("Rimae Sirsalis", lunar_moonclan_monk5, $string);
+
+[opnpc1,lunar_moonclan_monk5]
+~lunar_rimae("<p,neutral>Welcome to the clothes store. How might I help?");
+switch_int(~p_choice4("What can you sell me?", 1, "You know the ceremonial clothes?", 2, "It's a very interesting island you have here.", 3, "I'm good thanks, bye.", 4)) {
+    case 2 : @lunar_rimae_clothes;
+    case 3 : ~chatplayer("<p,neutral>It's a very interesting island you have here.");
+    case 4 : ~chatplayer("<p,neutral>I'm good thanks, bye.");
+    case default : return;
+}
+
+[opnpcu,lunar_moonclan_monk5]
+if (last_useitem = suqka_hide_untanned) {
+    @lunar_rimae_tan;
+}
+~displaymessage(^dm_default);
+
+[label,lunar_rimae_clothes]
+~chatplayer("<p,neutral>You know the ceremonial clothes?");
+if (calc(%lunar_quest3 & ^lunar_rimae_explained) = 0) {
+    ~lunar_rimae("<p,happy>I certainly do! A real tricky set of garments to make.");
+    ~chatplayer("<p,sad>Well that's unfortunate, because I was going to ask how I might go about getting some.");
+    ~lunar_rimae("<p,neutral>All I can really help you out with is the tanning of the hides.");
+    ~chatplayer("<p,confused>Sorry?");
+    ~lunar_rimae("<p,neutral>The ceremonial clothes are made from the hides of the suqah. Bring them to me and I will tan them for you. You can craft them into the top, trousers, gloves and boots.");
+    ~chatplayer("<p,neutral>Okay.");
+    ~lunar_rimae("<p,neutral>It's an interesting creature, the suqah. You see, they have been indigenous to this island since we arrived. They seem to thrive on eating the minerals that exist in the mines below the town. We try our best to live in harmony with them, becaue they provide us with a great many materials when they die, and, in turn, we have given them magic to help protect themselves.");
+    ~chatplayer("<p,neutral>Interesting.");
+    %lunar_quest3 = calc(%lunar_quest3 | ^lunar_rimae_explained);
+    return;
+}
+~lunar_rimae("<p,neutral>Got any suqah hides you want me to tan?");
+@lunar_rimae_tan_ask;
+
+[label,lunar_rimae_tan]
+~lunar_rimae("<p,neutral>Got any suqah hides you want me to tan?");
+@lunar_rimae_tan_ask;
+
+[label,lunar_rimae_tan_ask]
+def_int $hides = inv_total(inv, suqka_hide_untanned);
+if ($hides < 1) {
+    return;
+}
+if (~p_choice2("Yes please!", 1, "No thanks.", 2) ! 1) {
+    return;
+}
+~chatplayer("<p,happy>Yes please!");
+def_int $cost = calc($hides * 100);
+~lunar_rimae("<p,neutral>At 100 gold pieces per hide, that'll cost you... <tostring($cost)> gp.");
+if (~p_choice2("That seems like a fair deal.", 1, "No thanks.", 2) ! 1) {
+    return;
+}
+~chatplayer("<p,neutral>That seems like a fair deal.");
+if (inv_total(inv, coins) < $cost) {
+    return;
+}
+inv_del(inv, coins, $cost);
+inv_del(inv, suqka_hide_untanned, $hides);
+inv_add(inv, suqka_hide, $hides);
+~lunar_rimae("<p,happy>A pleasure doing business with you!");
+
+// Crafting the clothes from tanned suqah hide. Level 61 (the quest page); xp and the message are not sourced.
+[proc,lunar_has_piece](namedobj $obj, int $bit)(boolean)
+if (inv_total(inv, $obj) > 0 | inv_total(worn, $obj) > 0 | inv_total(bank, $obj) > 0 | calc(%lunar_quest5 & $bit) ! 0) {
+    return(true);
+}
+return(false);
+
+[label,lunar_craft_clothes]
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+if (inv_total(inv, thread) < 1) {
+    ~objbox(thread, "You need some thread to make anything out of leather.", 250, 0, divide(^objbox_height, 2));
+    return;
+}
+def_namedobj $product;
+def_int $process_count;
+$product, $process_count = ~skill_make(^skill_make_text, ^skill_make_make, 1, lunar_torso, lunar_legs, lunar_gloves, lunar_boots, null);
+if ($product = null | $process_count <= 0) {
+    return;
+}
+if (stat(crafting) < 61) {
+    ~mesbox("You need a Crafting level of 61 to make <lowercase(oc_name($product))>.");
+    return;
+}
+def_int $bit = ^lunar_gave_torso;
+if ($product = lunar_legs) {
+    $bit = ^lunar_gave_legs;
+} else if ($product = lunar_gloves) {
+    $bit = ^lunar_gave_gloves;
+} else if ($product = lunar_boots) {
+    $bit = ^lunar_gave_boots;
+}
+if (~lunar_has_piece($product, $bit) = true) {
+    mes("You already have the <lowercase(oc_name($product))>.");
+    return;
+}
+inv_del(inv, suqka_hide, 1);
+inv_add(inv, $product, 1);
+
+// Selene
+
+[proc,lunar_selene](string $string)
+~lunar_chatnpc("Selene", lunar_moonclan_monk4, $string);
+
+[opnpc1,lunar_moonclan_monk4]
+~chatplayer("<p,neutral>Hello there.");
+~lunar_selene("<p,happy>Greetings sweetie. How can I help?");
+switch_int(~p_choice3("Can you tell me a bit about your people?", 1, "I'm looking for a ring.", 2, "I'm not going to talk to someone that calls me 'sweetie'?", 3)) {
+    case 1 : @lunar_selene_people;
+    case 2 : @lunar_selene_ring;
+    case default : return;
+}
+
+[label,lunar_selene_people]
+~chatplayer("<p,neutral>Can you tell me a bit about your people?");
+~lunar_selene("<p,neutral>Ok. Like what?");
+~chatplayer("<p,neutral>How about the values of the Moon clan?");
+~lunar_selene("<p,neutral>Let me see... We value knowledge of self because it is this that gives us our strength! It is most important!");
+~chatplayer("<p,happy>Well... I know things about myself. I know I like hot chocolate!");
+~lunar_selene("<p,neutral>I was meaning something a little deeper than that. We also like to see someone listen. You know how they say a wise man listens?");
+~chatplayer("<p,neutral>...");
+~lunar_selene("<p,neutral>Did you hear me?");
+~chatplayer("<p,neutral>... I'm listening.");
+~lunar_selene("<p,happy>Most wise.");
+~chatplayer("<p,confused>Huh?");
+
+[label,lunar_selene_ring]
+~chatplayer("<p,neutral>I'm looking for a ring.");
+~lunar_selene("<p,neutral>Well there are a great many rings darling, try to be more specific.");
+~chatplayer("<p,neutral>It's to go with the ceremonial clothes I need for visiting the dream land.");
+~lunar_selene("<p,neutral>Ah, I see. I'm afraid to say I don't have one of those. But... I do know that my grandfather hid such a ring, but he passed away a long time ago. There is a chance he buried it though.");
+~chatplayer("<p,confused>Buried it? Why would he do a thing like that?");
+~lunar_selene("<p,neutral>He was an archaeologist. Well, more of a treasure hunter. When I was little he always used to bury items around the island and give me clues and maps to find them. If you're lucky you might find one of those rings.");
+~chatplayer("<p,neutral>It's worth a shot.");
+~lunar_selene("<p,happy>I remember those days fondly, hours of digging around, dodging boulders, pits of snakes...");
+~chatplayer("<p,neutral>About that ring...");
+~lunar_selene("<p,neutral>Ah, yes. The clue I have written down here says: From water's source you should follow, crossing the western-most bridge and travelling further south-westerly to a bloom of blue.");
+~chatplayer("<p,sad>Thanks... I hope.");
+
+// The ring is under the blue flowers by the starfish. The tile is not sourced (the wiki's map image could not be fetched).
+[label,lunar_dig_ring]
+p_arrivedelay;
+p_stopaction;
+anim(human_dig, 0);
+mes("You dig a hole in the ground...");
+p_delay(1);
+inv_add(inv, lunar_ring, 1);
+mes("You find a ring.");
+
+// Handing the eight parts in ("Handing It All In")
+
+[proc,lunar_handin_piece](namedobj $obj, int $bit, string $line)
+if (inv_total(inv, $obj) < 1 | calc(%lunar_quest5 & $bit) ! 0) {
+    return;
+}
+~chatplayer($line);
+inv_del(inv, $obj, 1);
+%lunar_quest5 = calc(%lunar_quest5 | $bit);
+~lunar_oneiro("<p,neutral>Well done, I'll take that for safe keeping.");
+
+[label,lunar_oneiro_handin]
+~chatplayer("<p,neutral>Hi, could you refresh my memory: what am I supposed to be doing?");
+~lunar_oneiro("<p,neutral>Well you need to be making your Lunar clothes.");
+~lunar_handin_piece(lunar_helmet, ^lunar_gave_helm, "<p,happy>I've got the Lunar helm!");
+~lunar_handin_piece(lunar_torso, ^lunar_gave_torso, "<p,happy>I've got the Lunar torso!");
+~lunar_handin_piece(lunar_legs, ^lunar_gave_legs, "<p,happy>I've got the Lunar trousers!");
+~lunar_handin_piece(lunar_gloves, ^lunar_gave_gloves, "<p,happy>I've got the Lunar gloves!");
+~lunar_handin_piece(lunar_boots, ^lunar_gave_boots, "<p,happy>I've got the Lunar boots!");
+~lunar_handin_piece(lunar_cape, ^lunar_gave_cape, "<p,happy>I've got the Lunar cape!");
+~lunar_handin_piece(lunar_amulet, ^lunar_gave_amulet, "<p,happy>I've got the Lunar amulet!");
+~lunar_handin_piece(lunar_ring, ^lunar_gave_ring, "<p,happy>I've got the Lunar ring!");
+if (calc(%lunar_quest5 & ^lunar_gave_all) ! ^lunar_gave_all) {
+    @lunar_oneiro_laundry;
+    return;
+}
+if (inv_freespace(inv) < 11) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+~lunar_oneiro("<p,happy>Ah you have everything! Good work! Now, I'm going to give you some magic kindling from the first magic tree that ever grew. I shall also give you back your ceremonial clothes which I want you to put on,");
+~lunar_oneiro("<p,neutral>take hold of the Lunar staff, pour your potion on this kindling and burn it on the giant brazier in the centre of town. If you've done all this correctly, you'll be transported to the land of dreams.");
+~lunar_oneiro("<p,neutral>I can't help you from there on, that all depends upon your understanding of your self. Good luck!");
+~chatplayer("<p,happy>Thanks!");
+%lunar_quest5 = calc(%lunar_quest5 - ^lunar_gave_all);
+inv_add(inv, lunar_helmet, 1);
+inv_add(inv, lunar_torso, 1);
+inv_add(inv, lunar_legs, 1);
+inv_add(inv, lunar_gloves, 1);
+inv_add(inv, lunar_boots, 1);
+inv_add(inv, lunar_cape, 1);
+inv_add(inv, lunar_amulet, 1);
+inv_add(inv, lunar_ring, 1);
+inv_add(inv, lunar_moonclan_liminal_staff, 1);
+inv_add(inv, lunar_moonclan_liminal_vial_full, 1);
+inv_add(inv, lunar_moonclan_kindling, 1);
+%lunar_quest_main = ^lunar_prep_done;

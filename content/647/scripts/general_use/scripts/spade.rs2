@@ -12,6 +12,11 @@ if(inzone(0_45_46_40_54, 0_45_46_43_55, coord) = true) {
     }
 }
 
+// Lunar Diplomacy: Selene's grandfather's ring
+if (inzone(0_32_60_28_18, 0_32_60_32_24, coord) = true & %lunar_quest_main >= ^lunar_staff_given & %lunar_quest_main < ^lunar_prep_done) {
+    if (inv_total(inv, lunar_ring) = 0 & calc(%lunar_quest5 & ^lunar_gave_ring) = 0) @lunar_dig_ring;
+}
+
 // Everything else
 p_arrivedelay;
 p_stopaction;
