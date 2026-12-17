@@ -755,3 +755,118 @@ fn olaf_cave_puzzle() {
         no_script_errors(engine, "cave puzzle");
     });
 }
+
+/// The cave's walkway row: z 56 of l42_158 (z 10168), the gaps at x 34 and 36.
+const WALK_Z: u16 = 10168;
+const WALK_X0: u16 = 2688;
+
+fn walk_at(x: u16) -> (u16, u16) {
+    (WALK_X0 + x, WALK_Z)
+}
+
+fn varbit(engine: &Engine, client: &HarnessClient, lo: u32, hi: u32) -> i32 {
+    (varp(engine, client, "olaf2_extra_var") >> lo) & ((1 << (hi - lo + 1)) - 1)
+}
+
+fn set_extra(engine: &mut Engine, client: &HarnessClient, lo: u32, hi: u32, value: i32) {
+    let cur = varp(engine, client, "olaf2_extra_var");
+    let mask = ((1 << (hi - lo + 1)) - 1) << lo;
+    set_varp(
+        engine,
+        client,
+        "olaf2_extra_var",
+        (cur & !mask) | ((value << lo) & mask),
+    );
+}
+
+/// The walkway: barrels repair the two gaps, no running, and a slip lands the player by Olaf's
+/// camp with the repairs kept.
+#[test]
+fn olaf_walkway() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "olaf_w");
+        set_varp(engine, &client, "olaf_var", 50);
+        {
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.stats.base_levels[16] = 1;
+            player.stats.levels[16] = 1;
+        }
+        // The supplies lie about the cave.
+        for (x, z, name) in [
+            (46u16, 47u16, "olaf2_walkway_repair_barrel"),
+            (54, 44, "olaf2_walkway_repair_rope"),
+        ] {
+            let o = id(engine, "obj", name);
+            let zone = engine.zones.zone(WALK_X0 + x, 0, 10112 + z).unwrap();
+            assert!(
+                zone.get_obj(WALK_X0 + x, 10112 + z, o, None).is_some(),
+                "{name} lies at {x},{z}"
+            );
+        }
+
+        // Before the repair: the walker stops short of the gap.
+        set_extra(engine, &client, 3, 4, 0);
+        go(engine, &client, walk_at(33));
+        let said = run(engine, &mut client, 4);
+        assert!(
+            said.iter().any(|m| m.starts_with("Whoops, there is no walkway there.")),
+            "{said:?}"
+        );
+
+        // Use a barrel on each gap.
+        give(engine, &client, 0, "olaf2_walkway_repair_barrel_inv", 2);
+        let barrel = id(engine, "obj", "olaf2_walkway_repair_barrel_inv");
+        for (spot, hotspot, bit) in [
+            (33u16, "olaf2_invis_hotspot_barrel1", 3u32),
+            (35, "olaf2_invis_hotspot_barrel2", 4),
+        ] {
+            go(engine, &client, walk_at(spot));
+            settle(engine, &mut client, 1);
+            let slot = slot_of(engine, &client, "olaf2_walkway_repair_barrel_inv");
+            let loc = id(engine, "loc", hotspot);
+            let (hx, hz) = walk_at(spot + 1);
+            client.op_loc_t(hx, hz, loc, BACKPACK, slot, barrel);
+            run(engine, &mut client, 4);
+            assert_eq!(varbit(engine, &client, bit, bit), 1, "{hotspot}");
+        }
+        assert_eq!(held(engine, &client, "olaf2_walkway_repair_barrel_inv"), 0);
+
+        // Running is not allowed on the walkway.
+        set_varp(engine, &client, "option_run", 1);
+        go(engine, &client, walk_at(40));
+        let said = run(engine, &mut client, 3);
+        assert!(
+            said.iter().any(|m| m == "You can't run on this walkway \u{2013} it is far, far too slippery."),
+            "{said:?}"
+        );
+        assert_eq!(varp(engine, &client, "option_run"), 0);
+
+        // Standing on it long enough, the player slips: bounded retries.
+        let mut fell = false;
+        let mut said = Vec::new();
+        for _ in 0..80 {
+            {
+                let player = engine.harness_player_mut(client.pid).unwrap();
+                life::set(player, 99 * life::SCALE);
+            }
+            go(engine, &client, walk_at(40));
+            said.extend(run(engine, &mut client, 4));
+            let (x, _, z) = coord(engine, &client);
+            if x.abs_diff(TREE.0) < 6 && z.abs_diff(TREE.1) < 6 {
+                fell = true;
+                break;
+            }
+        }
+        assert!(fell, "the player slips and falls: {said:?}");
+        assert!(
+            said.iter().any(|m| m == "You slip and fall of the slippery, rotten walkway! You end up washed up on the coast a little north of Olaf Hradson's camp."),
+            "{said:?}"
+        );
+        // The repairs stay, and the failures are counted.
+        assert_eq!(varbit(engine, &client, 3, 3), 1);
+        assert_eq!(varbit(engine, &client, 4, 4), 1);
+        assert!(varbit(engine, &client, 5, 11) >= 1);
+        no_script_errors(engine, "walkway");
+    });
+}
