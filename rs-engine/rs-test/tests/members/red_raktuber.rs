@@ -51,7 +51,7 @@ fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = varp_id(engine, name);
     engine
         .harness_player(client.pid)
-        .unwrap_or_else(|| panic!("DBG var {name} no player {}", std::backtrace::Backtrace::force_capture()))
+        .unwrap()
         .vars
         .get(v.g2())
         .as_int()
@@ -676,18 +676,12 @@ fn use_loc(
         None => near_at(x, z, 0),
     };
     for (ax, az) in tiles {
-        assert!(engine.harness_player(client.pid).is_some(), "DBG gone before jump to {ax},{az} for {name}");
         engine.harness_telejump(client.pid, ax, 0, az);
-        for i in 0..8 {
-            engine.cycle();
-            assert!(engine.harness_player(client.pid).is_some(), "DBG gone after jump to {ax},{az} cycle {i} for {name}");
-        }
-        client.packets();
+        settle(engine, client, 8);
         let before = (stage(engine, client), player_at(engine, client));
         client.op_loc(1, x, z, loc);
-        for i in 0..10 {
+        for _ in 0..10 {
             engine.cycle();
-            assert!(engine.harness_player(client.pid).is_some(), "DBG gone in use_loc from {ax},{az} cycle {i} for {name}");
             let packets = client.packets();
             out.texts
                 .extend(settexts(&packets).into_iter().map(|(_, t)| t));
@@ -895,27 +889,18 @@ fn the_button_opens_the_blast_doors() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "rak_doors", LYRICS, true);
-
-        let t = use_loc(engine, &mut client, BLAST_DOOR, None);
-        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 2");
+        let t = use_loc(engine, &mut client, BLAST_DOOR, Some((2656, 10410)));
         assert!(
             t.messages.iter().any(|m| m.contains("Nothing interesting happens.")),
             "shut: {:?}",
             t.messages
         );
-        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 3");
         set_low_byte(engine, &client, "peng_rak_main", ASLEEP);
-        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 4");
         use_loc(engine, &mut client, BUTTON, None);
-        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 5");
         assert_eq!(stage(engine, &client), DOORS_OPEN);
-        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 6");
-        use_loc(engine, &mut client, BLAST_DOOR, None);
-        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 7");
+        use_loc(engine, &mut client, BLAST_DOOR, Some((2656, 10408)));
         assert_eq!(player_at(engine, &client).1, 10410, "through the doors");
-        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 8");
         no_errors(engine);
-        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 9");
     });
 }
 
