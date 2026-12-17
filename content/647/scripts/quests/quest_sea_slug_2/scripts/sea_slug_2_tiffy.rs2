@@ -19,6 +19,9 @@ if ($option = 2) {
 if (%slug2_main = ^slug2_not_started) {
     @slug2_tiffy_start;
 }
+if (%slug2_main = ^slug2_has_runes & %slug2_queen_door = ^slug2_prince_dead) {
+    @slug2_tiffy_report;
+}
 ~chatplayer("<p,neutral>Hey, Sir Tiffy.");
 ~chatnpc("<p,neutral>Greetings, <displayname>. Anything to report?");
 ~chatplayer("<p,neutral>Not yet, sir, but I'm working on it.");
@@ -82,3 +85,41 @@ if (inv_freespace(inv) < 1) {
     return;
 }
 inv_add(inv, slug2_crystal_ball, 1);
+
+// The report after the Slug Prince (transcript, Talking to Sir Tiffy Cashien).
+[label,slug2_tiffy_report]
+~chatnpc("<p,neutral>Greetings, <displayname>. Anything to report?");
+~chatplayer("<p,shock>Sir Tiffy, it's all gone horribly wrong!");
+~chatnpc("<p,neutral>Nonsense, dear boy, it can't be as bad as all that.");
+~chatnpc("<p,neutral>Why don't you relax a little and tell Sir Tiffy what's wrong, hmm?");
+~chatplayer("<p,sad>The town of Witchaven has been overrun by mind controlling sea slugs!");
+~chatnpc("<p,quiz>Hmm, go on.");
+~chatplayer("<p,neutral>Well, the Mayor of the town was first, then brother Maledict, and finally Colonel O'Niall.");
+~chatnpc("<p,sad>Oh dear, that is a shame. Please go on.");
+~chatplayer("<p,neutral>Well, they tricked me into opening the prison that kept their Queen imprisoned.");
+~chatnpc("<p,shock>Ahh, the Mother Mallum. Dear-oh-dear, this isn't good news at all.");
+~chatplayer("<p,neutral>Well, it isn't all bad. I did manage to kill the Prince.");
+~chatnpc("<p,happy>Excellent! That should delay her plans somewhat. If she follows the same pattern as last time, the important figures of Gielinor will be her next targets.");
+~chatplayer("<p,shock>That cannot be allowed to happen!|What can we do about it?");
+~chatnpc("<p,neutral>I think we are going to have to increase our surveillance somewhat.");
+~chatnpc("<p,neutral>Seeing as you already have a familiarity with the sea slugs, I am going to place you personally in charge of this mission.");
+~chatplayer("<p,neutral>If you think I'm ready for it, Sir Tiffy.");
+~chatnpc("<p,happy>Of course you are, my boy.|Now you will need access to some of the more restricted resources of the Temple Knights.");
+~chatnpc("<p,happy>So with immediate effect, I am promoting you within the Temple Knights. Congratulations!");
+~chatnpc("<p,sad>I only wish it were under better circumstances.");
+~chatplayer("<p,happy>Wow! I am honoured.");
+~chatnpc("<p,happy>Tish, pashaw and nonsense. It's about time you were rewarded for your work.");
+~chatnpc("<p,neutral>Now, with this promotion comes some new responsibilities. In due time you will have access to the Temple Knight headquarters, but for now we need to collate our information and plan ahead.");
+~chatnpc("<p,neutral>Report back to me in a little while and I'll have some new tasks for you.");
+~chatplayer("<p,neutral>Yes sir, I'll keep my eyes open for any signs of sea slug infiltration.");
+~chatnpc("<p,neutral>Good lad. Oh and Colonel O'Niall has been placed on our disavowed list. He should be considered extremely dangerous and is to be killed on sight.");
+~chatplayer("<p,neutral>Right, no problem. Well, I'll see you soon.");
+~chatnpc("<p,happy>Ta ta, old bean.");
+queue(slug2_complete, 0, 0);
+
+// Reward: the cache lists obj slug2_quest_complete_dummy and 1 quest point (the wiki's quest
+// points); xp and the reward text are not sourced.
+[queue,slug2_complete]
+%slug2_main = ^slug2_complete;
+session_log(^log_adventure, "Quest complete: The Slug Menace");
+~send_quest_complete2(^questlist_slug2, slug2_quest_complete_dummy, 250, ^slug2_questpoints, "You have completed The Slug Menace!", "1 Quest Point");

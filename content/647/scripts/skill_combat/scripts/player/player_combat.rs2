@@ -59,6 +59,10 @@ if(npc_type = tbwt_beast) {
         return (false);
     }
 }
+if (npc_type = slug2_the_slug_prince & ($damagetype = ^ranged_style | $damagetype = ^magic_style)) {
+    // The Slug Prince is melee only (The Slug Menace; runescape.wiki boss notes).
+    return(false);
+}
 if (randominc($attack_roll) > randominc($defence_roll)) {
     return(true);
 }

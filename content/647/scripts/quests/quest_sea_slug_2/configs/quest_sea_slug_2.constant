@@ -42,3 +42,14 @@
 ^slug2_altar_water = 3
 ^slug2_altar_earth = 4
 ^slug2_altar_fire = 5
+// slug2_queen_door (cache varpbit, quest_slug2 bits 24 to 25) is the sealed evil's progress. The cache
+// pins only the two bits; the values are this quest's own: 0 the doors unopened, 1 the cutscene
+// has begun and the Slug Prince fights, 2 the Prince is dead and the Mother Mallum scene has played
+// (Sir Tiffy then takes the report). Unsourced numbers.
+^slug2_door_shut = 0
+^slug2_prince_fight = 1
+^slug2_prince_dead = 2
+// The Slug Prince's prayer drain is "several points with each attack" (the wiki, revid 557440);
+// the number is unsourced.
+^slug2_prince_drain = 3
+^slug2_falador_park = 0_46_52_58_47

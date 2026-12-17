@@ -28,6 +28,9 @@ if (%slug2_main = ^slug2_not_started) {
     $text = "@str@Bailey has made me sea slug glue.|@dbl@I should stick the @dre@fragments@dbl@ back together.";
 } else if (%slug2_main = ^slug2_has_page) {
     $text = "@str@I have stuck the torn page back together with sea slug glue.|@dbl@I should shape the @dre@runes@dbl@ the pages describe.";
+} else if (%slug2_main = ^slug2_has_runes & %slug2_queen_door = ^slug2_prince_dead) {
+    // Unsourced wording.
+    $text = "@str@I have used the five runes on the imposing doors and killed the Slug Prince.|@dbl@I should report to @dre@Sir Tiffy@dbl@ in Falador Park.";
 } else if (%slug2_main = ^slug2_has_runes) {
     $text = "@str@I have shaped and empowered the five runes of earth, air, fire, water and mind.|@dbl@I should take them to the @dre@imposing doors@dbl@ in the shrine.";
 } else {

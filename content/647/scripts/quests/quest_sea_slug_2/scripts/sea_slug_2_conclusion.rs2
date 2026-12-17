@@ -1,0 +1,124 @@
+// The Slug Menace, part 7: the sealed evil (runescape.wiki "Transcript:The Slug Menace", The sealed
+// evil). The five empowered runes are used on the imposing doors; the last one begins the cutscene
+// and the Slug Prince fights. Its death plays the Mother Mallum scene and the Savant teleports the
+// player to Falador Park, where Sir Tiffy completes the quest (sea_slug_2_tiffy.rs2).
+// Unsourced: the stats of the Prince (the cache gives only level 62), the prayer drained per
+// attack, the Falador Park arrival tile, the doors' look during the cutscene, where Mayor Hobb
+// stands in the fight, and any message when a rune is used.
+
+// Each of the five runes sets its own bit (cache varpbit slug2_used_*_rune) and is spent; the last
+// one begins the cutscene.
+[oplocu,slug2_cave_doors_closed]
+if (%slug2_main ! ^slug2_has_runes | %slug2_queen_door ! ^slug2_door_shut) {
+    mes("Nothing interesting happens.");
+    return;
+}
+def_obj $rune = last_useitem;
+if ($rune = slug2_rune_earth) {
+    %slug2_used_earth_rune = 1;
+} else if ($rune = slug2_rune_air) {
+    %slug2_used_air_rune = 1;
+} else if ($rune = slug2_rune_fire) {
+    %slug2_used_fire_rune = 1;
+} else if ($rune = slug2_rune_water) {
+    %slug2_used_water_rune = 1;
+} else if ($rune = slug2_rune_mind) {
+    %slug2_used_mind_rune = 1;
+} else {
+    mes("Nothing interesting happens.");
+    return;
+}
+inv_del(inv, $rune, 1);
+if (%slug2_used_runes ! 31) {
+    return;
+}
+@slug2_sealed_evil;
+
+[label,slug2_sealed_evil]
+%slug2_queen_door = ^slug2_prince_fight;
+~slug2_fade_out;
+~slug2_fade_in;
+~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>Ah, so good of you to finally join us <displayname>.|To be honest, I never thought you'd make it this far.");
+~chatplayer("<p,shock>What? Mayor Hobb.");
+~chatplayer("<p,quiz>What's going on?");
+~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>Oh come now <displayname>. Surely you are smart enough to know when you've been played for a fool?");
+~chatplayer("<p,neutral>Ahh, the penny drops.|You got me to do your dirty work for you.");
+~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>Indeed. The enchantment placed upon this door by the Temple Knights prevented anyone not working in their interests from opening it.");
+~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>With your superb timing, our plans have been advanced quicker than even we could have anticipated.");
+~chatplayer("<p,quiz>And what are they? What are you plans?");
+~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>You'd really like to know? Well, it seems the least I can do for you after all your hard work.");
+~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>Behold, the beauteous visage of our beloved Prince.");
+~chatplayer("<p,quiz>So this is the Mother Mallum?");
+~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>Mwahahaha... Fool. No, this is not our Great Mother, though I sincerely wish you had the chance to gaze upon her.");
+~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>Sadly for you, this will be the last thing you ever see.");
+~slug2_fade_out;
+npc_add(map_findsquare(coord, 0, 3, ^map_findsquare_lineofsight), slug2_the_slug_prince, 5000);
+%npc_aggressive_player = uid;
+npc_setmode(opplayer2);
+~slug2_fade_in;
+
+// The Prince melee-only: the wiki's boss fight needs it ("Melee only"); a ranged or magic hit is
+// failed in player_npc_hit_roll (skill_combat/scripts/player/player_combat.rs2). Each attack drains
+// prayer.
+[ai_opplayer2,slug2_the_slug_prince]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) {
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+if (~npc_retal_ready = true) {
+    stat_sub(prayer, ^slug2_prince_drain, 0);
+}
+~npc_meleeattack;
+
+[ai_queue3,slug2_the_slug_prince]
+gosub(npc_death);
+if (p_finduid(%npc_aggressive_player) = true) {
+    queue(slug2_prince_dead, 0, 0);
+}
+
+[queue,slug2_prince_dead]
+%slug2_queen_door = ^slug2_prince_dead;
+~slug2_fade_out;
+~slug2_fade_in;
+~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,angry>No! Do you realize what you have done?");
+~chatplayer("<p,neutral>Yes. I have destroyed one of the great evils infesting this world.");
+~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,angry>You fool! Did you think it would be so easy? The Prince will be reborn in all his glory!");
+~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,angry>Now you face the true wrath of the Mother Mallum!");
+~chatnpc_specific("Mother Mallum", slug2_the_slug_queen, "<p,neutral>Calm yourself, my child. We anticipated this eventuality. Go now and prepare the throne for our arrival.");
+~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>By your command, my queen.");
+~chatnpc_specific("Mother Mallum", slug2_the_slug_queen, "<p,neutral>So then, <displayname>, it is just us. What shall we do with you?");
+~chatnpc_specific("Mother Mallum", slug2_the_slug_queen, "<p,neutral>Your mind is like an open book to us. Your very essence laid bare before our sight.");
+~chatnpc_specific("Mother Mallum", slug2_the_slug_queen, "<p,neutral>You have great potential, <displayname>. We should destroy you now, lest you interfere with our plans further.");
+~chatnpc_specific("Mother Mallum", slug2_the_slug_queen, "<p,neutral>Or we could take you whole and make you an extension of our will.");
+~chatnpc_specific("Mother Mallum", slug2_the_slug_queen, "<p,neutral>After millennia, this husk is almost spent and requires replacement.|Yes, you will make an excellent host.");
+~chatplayer("<p,angry>Never! I'll never serve you.|I shall fight until my last breath before giving in.");
+~chatnpc_specific("Mother Mallum", slug2_the_slug_queen, "<p,neutral>Yes, that's it, fight, fight with all your heart.");
+~chatnpc_specific("Mother Mallum", slug2_the_slug_queen, "<p,neutral>It's always so much sweeter when they resist us.");
+~chatplayer("<p,shock>Nooooooooo!");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral><displayname>, are you there? We've been having a few technical problems...");
+~chatplayer("<p,shock>Savant! Help me, please, for the love of Saradomin!");
+~chatnpc_specific("Savant", wanted_savant, "<p,shock>By the gods! I'll get you out of there immediately!|Initiating emergency teleport.");
+~chatnpc_specific("Mother Mallum", slug2_the_slug_queen, "<p,neutral>Come with us, <displayname>. Come and be with us for all eternity.");
+~chatplayer("<p,shock>Savant!");
+~chatnpc_specific("Savant", wanted_savant, "<p,shock>She's blocking my magic! One second, I'll try something else.");
+~chatnpc_specific("Mother Mallum", slug2_the_slug_queen, "<p,neutral>Ahh, <displayname>, it is useless to resist.|Now we shall become as one.");
+~chatplayer("<p,shock>Savant, now would be a good time!");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Right, I think I've got it this time. Just one more second.");
+p_telejump(^slug2_falador_park);
+~chatnpc_specific("Savant", wanted_savant, "<p,quiz><displayname>, are you there?");
+~chatnpc_specific("Savant", wanted_savant, "<p,shock><displayname>, are you okay? Speak to me!");
+~chatplayer("<p,shock>Phew! Yes, Savant. That was too close for comfort.");
+~chatnpc_specific("Savant", wanted_savant, "<p,happy>Thank Saradomin!");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I thought we'd lost you there for a moment.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I think you'd better talk to Sir Tiffy about this.");
+~chatplayer("<p,neutral>Indeed. I'll just get my breath back first.");
