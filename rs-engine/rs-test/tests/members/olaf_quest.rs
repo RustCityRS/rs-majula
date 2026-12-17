@@ -807,8 +807,11 @@ fn olaf_walkway() {
 
         // Before the repair: the walker stops short of the gap.
         set_extra(engine, &client, 3, 4, 0);
-        go(engine, &client, walk_at(33));
-        let said = run(engine, &mut client, 4);
+        go(engine, &client, walk_at(31));
+        settle(engine, &mut client, 1);
+        let (wx, wz) = walk_at(33);
+        client.move_gameclick(wx, wz);
+        let said = run(engine, &mut client, 8);
         assert!(
             said.iter().any(|m| m.starts_with("Whoops, there is no walkway there.")),
             "{said:?}"
