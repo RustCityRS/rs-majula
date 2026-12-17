@@ -353,3 +353,187 @@ fn talk_npc_with(
     let talk = converse(engine, &mut client, &["Yes, please."], 120);
     (client, talk)
 }
+
+// ---- part 3: Betty's basement. The basement is map square 50_70 (x 3200, z 4480 origin).
+
+/// Chambers a-g are 3 bits each of varp swept2 from bit 11.
+fn chamber_shift(c: usize) -> i32 {
+    11 + 3 * c as i32
+}
+
+fn swept2_id(engine: &Engine) -> u16 {
+    engine
+        .cache
+        .varps
+        .get_by_debugname("swept2")
+        .unwrap()
+        .id
+        .g2()
+}
+
+fn chambers(engine: &Engine, client: &HarnessClient) -> [i32; 7] {
+    let v = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(swept2_id(engine))
+        .as_int();
+    std::array::from_fn(|c| (v >> chamber_shift(c)) & 7)
+}
+
+fn set_chambers(engine: &mut Engine, client: &HarnessClient, layout: [i32; 7]) {
+    let id = swept2_id(engine);
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    let mut v = player.vars.get(id).as_int();
+    for (c, n) in layout.into_iter().enumerate() {
+        v = (v & !(7 << chamber_shift(c))) | (n << chamber_shift(c));
+    }
+    player.vars.set(id, VarValue::Int(v));
+}
+
+/// Bit 4 of swept2: `swept_puzzle2`.
+fn puzzle2(engine: &Engine, client: &HarnessClient) -> i32 {
+    (engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(swept2_id(engine))
+        .as_int()
+        >> 4)
+        & 1
+}
+
+/// The pens' clicking areas (l50_70): chamber a-g, loc name and tile.
+const PENS: [(&str, u16, u16); 7] = [
+    ("holding", 3230, 4522),
+    ("bat", 3221, 4512),
+    ("raven", 3230, 4512),
+    ("rat", 3239, 4512),
+    ("snail", 3221, 4503),
+    ("spider", 3230, 4503),
+    ("reptile", 3239, 4503),
+];
+
+fn click_pen(engine: &mut Engine, client: &mut HarnessClient, chamber: usize) {
+    let (name, x, z) = PENS[chamber];
+    let loc = engine
+        .cache
+        .locs
+        .get_by_debugname(&format!("swept_bettys_basement_{name}_pen_clicking_area"))
+        .unwrap()
+        .id;
+    engine.harness_telejump(client.pid, x + 1, 0, z);
+    for _ in 0..2 {
+        engine.cycle();
+    }
+    client.packets();
+    client.op_loc(1, x, z, loc);
+    for _ in 0..4 {
+        engine.cycle();
+    }
+    client.packets();
+}
+
+fn basement_player(engine: &mut Engine, name: &str, layout: [i32; 7]) -> HarnessClient {
+    engine.harness_reset();
+    let client = engine.harness_login_returning(name).expect("login");
+    for _ in 0..10 {
+        engine.cycle();
+    }
+    set_stage(engine, &client, 5);
+    set_chambers(engine, &client, layout);
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    client
+}
+
+// The start arrangement: a empty, b bat, c blackbird, d reptile, e snail, f rat, g spider.
+const START: [i32; 7] = [0, 1, 2, 3, 5, 6, 4];
+const SOLVED: [i32; 7] = [0, 1, 2, 6, 5, 4, 3];
+
+/// The six moves of the solution carry each creature one chamber at a time; the chest then gives the wand
+/// and Betty enchants the broom.
+#[test]
+fn basement_puzzle_solves_and_gives_the_wand() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = basement_player(engine, "swept_p2a", START);
+        // (from, to): bird c-a, rat f-c, spider g-f, reptile d-g, rat c-d, bird a-c.
+        for (from, to) in [(2, 0), (5, 2), (6, 5), (3, 6), (2, 3), (0, 2)] {
+            click_pen(engine, &mut client, from);
+            click_pen(engine, &mut client, to);
+        }
+        assert_eq!(chambers(engine, &client), SOLVED);
+        assert_eq!(puzzle2(engine, &client), 1);
+
+        let chest = engine
+            .cache
+            .locs
+            .get_by_debugname("swept_betty_chest")
+            .unwrap()
+            .id;
+        engine.harness_telejump(client.pid, 3221, 0, 4525);
+        for _ in 0..2 {
+            engine.cycle();
+        }
+        client.op_loc(1, 3220, 4525, chest);
+        for _ in 0..4 {
+            engine.cycle();
+        }
+        client.op_loc(2, 3220, 4525, chest);
+        for _ in 0..4 {
+            engine.cycle();
+        }
+        assert_eq!(count(engine, &client, "swept_wand"), 1);
+
+        // Betty enchants the broom for the wand.
+        let id = engine.cache.npcs.get_by_debugname("betty").unwrap().id;
+        let (nid, x, y, z) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == id)
+            .map(|n| {
+                let c = n.npc.pathing.coord;
+                (n.npc.uid.nid(), c.x(), c.y(), c.z())
+            })
+            .expect("Betty is spawned");
+        engine.harness_telejump(client.pid, x + 1, y, z);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 120);
+        assert!(talk.said("enchant that broom"), "{:?}", talk.texts);
+        assert_eq!(count(engine, &client, "swept_wand"), 0);
+        assert_eq!((swept1(engine, &client) >> 27) & 1, 1, "enchanted");
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors);
+    });
+}
+
+/// A creature goes only to its own chamber or an empty one beside it: the bird from c cannot go to the far g.
+#[test]
+fn basement_refuses_a_far_chamber() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = basement_player(engine, "swept_p2b", START);
+        click_pen(engine, &mut client, 2); // pick up the bird
+        assert_eq!(count(engine, &client, "swept_puzzle2_blackbird"), 1);
+        click_pen(engine, &mut client, 0); // a is empty and beside c
+        assert_eq!(chambers(engine, &client)[0], 2);
+        assert_eq!(count(engine, &client, "swept_puzzle2_blackbird"), 0);
+
+        // the bat in b is not beside a far empty chamber: carry it and try g (occupied) - refused.
+        click_pen(engine, &mut client, 1);
+        assert_eq!(count(engine, &client, "swept_puzzle2_bat"), 1);
+        click_pen(engine, &mut client, 6);
+        assert_eq!(count(engine, &client, "swept_puzzle2_bat"), 1, "still carried");
+        assert_eq!(chambers(engine, &client)[6], 4, "g keeps its spider");
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors);
+    });
+}
