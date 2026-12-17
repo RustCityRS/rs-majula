@@ -1005,7 +1005,6 @@ fn lunar_diplomacy_the_dream_the_dice_the_numerator_and_the_book() {
 
 // ---- Part 3: the log race, the puff grid, the hurdles and the emote mimic ----
 
-const HITPOINTS: usize = 3;
 const AGILITY: usize = 16;
 
 /// A player at stage 180 asleep in the dream, beside the Ethereal Man.
@@ -1148,21 +1147,21 @@ fn lunar_diplomacy_the_puff_grid_is_crossed_by_remembering_the_safe_path() {
         let path = safe_path(masks);
 
         // Onto the start edge, then an unsafe first puff drops the player back to the start.
-        click_loc(engine, &mut client, "lunar_dream_jumpgame_edge_dummy", 8, 52, 4);
+        click_loc(engine, &mut client, "quest_lunar_jumpgame_edge_dummy", 8, 52, 4);
         assert_eq!(at(engine, pid), (8, 52), "the edge is the start of the grid");
         let first = path[0];
         let wrong = (0..4).map(|c| 3 + 3 * c).find(|&x| x != first.0 && masks[((x - 3) / 3) as usize] & 1 == 0);
         if let Some(wx) = wrong {
             click_loc(engine, &mut client, "quest_lunar_dream_puff_platform_multi", wx as u16, 50, 5);
             assert_eq!(at(engine, pid), (8, 56), "an unreal puff drops the player back");
-            click_loc(engine, &mut client, "lunar_dream_jumpgame_edge_dummy", 8, 52, 4);
+            click_loc(engine, &mut client, "quest_lunar_jumpgame_edge_dummy", 8, 52, 4);
         }
 
         for &(x, z) in &path {
             click_loc(engine, &mut client, "quest_lunar_dream_puff_platform_multi", x as u16, z as u16, 5);
             assert_eq!(at(engine, pid), (x, z), "a safe puff holds the player");
         }
-        click_loc(engine, &mut client, "lunar_dream_jumpgame_edge_dummy", path.last().unwrap().0 as u16, 27, 5);
+        click_loc(engine, &mut client, "quest_lunar_jumpgame_edge_dummy", path.last().unwrap().0 as u16, 27, 5);
         assert_eq!(varbit(engine, pid, "lunar_floor_prog"), 5, "the far edge wins the grid");
 
         let talk = dream_talk(engine, &mut client, "lunar_moon_dream_jumping_game_man", &[]);
@@ -1197,7 +1196,7 @@ fn lunar_diplomacy_the_hurdle_race_is_won_by_clearing_four_hurdles_before_the_ex
         for &(hx, hz) in &[(58u16, 29u16), (56, 35), (58, 40), (56, 45)] {
             let mut over = false;
             for _ in 0..30 {
-                engine.harness_player_mut(pid).unwrap().stats.levels[HITPOINTS] = 99;
+                rs_test::life::set(engine.harness_player_mut(pid).unwrap(), 99 * rs_test::life::SCALE);
                 engine.harness_telejump(pid, DREAM_X + hx, 2, DREAM_Z + hz - 1);
                 for _ in 0..2 {
                     engine.cycle();

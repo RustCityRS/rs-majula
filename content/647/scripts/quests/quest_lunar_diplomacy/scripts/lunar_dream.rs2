@@ -366,3 +366,375 @@ if (%lunar_num_intro = 0) {
 }
 // The sequence, said again whenever it is asked for (the 2011 page: ask again). The wording is ours.
 ~lunar_numerator(append("<p,neutral>", ~lunar_numseq_text(sub(%lunar_num_curseq, 1))));
+
+// ---- The other four platforms ----
+
+[oploc1,quest_lunar_spring_tree_multi] ~lunar_platform(^lunar_tree_hub_platform, ^lunar_tree_game_platform);
+
+[oploc1,quest_lunar_spring_power_multi] ~lunar_platform(^lunar_power_hub_platform, ^lunar_power_game_platform);
+
+[oploc1,quest_lunar_spring_jump_multi] ~lunar_platform(^lunar_jump_hub_platform, ^lunar_jump_game_platform);
+
+[oploc1,quest_lunar_spring_music_multi] ~lunar_platform(^lunar_music_hub_platform, ^lunar_music_game_platform);
+
+// ---- Chop, chop, chop away: the Ethereal Perceptive and the log race ----
+// The race: the player's logs are piled at logplay_multi, the Perceptive's at lognpc_multi (two logs every twenty
+// ticks, ours); the counters are lunar_logcol and lunar_pt3_tree_npc_col and the piles show them (one log model
+// to ten, a pile for every two logs). The chop time and the Perceptive's pace are ours, no source gives them.
+
+[proc,lunar_perceptive](string $string)
+~lunar_chatnpc(nc_name(lunar_moon_dream_trees_game_man), lunar_moon_dream_trees_game_man, $string);
+
+[proc,lunar_pile](int $count)(int)
+if ($count < 1) {
+    return(0);
+}
+return(min(9, divide(sub($count, 1), 2)));
+
+[proc,lunar_race_end]
+%lunar_tree_playing = 0;
+%lunar_logcol = 0;
+%lunar_pt3_tree_npc_col = 0;
+%lunar_logmulti_pl = 0;
+%lunar_logmulti_npc = 0;
+cleartimer(lunar_lograce);
+
+[opnpc1,lunar_moon_dream_trees_game_man]
+if (%lunar_tree_prog >= ^lunar_lesson_won) {
+    ~lunar_perceptive("<p,happy>Wew done. I can see you do have a good command ov yur abilitoys.");
+    ~chatplayer("<p,happy>Thanks.");
+    ~lunar_perceptive("<p,happy>Remember this, yow need to know wot you can do so ya know what to learn. Now off ya go!");
+    p_telejump(^lunar_dream_arrival);
+    return;
+}
+~chatplayer("<p,neutral>Hello.");
+~lunar_perceptive("<p,happy>Why ello young sir. Do yow like me troys?");
+~chatplayer("<p,confused>Troys? Oh trees?");
+~lunar_perceptive("<p,happy>Ya, troys.");
+~chatplayer("<p,neutral>They're very nice, but you seem to have been chopping some down.");
+~lunar_perceptive("<p,happy>Well, ya. Hey, bet you canna chop dem troys.");
+~chatplayer("<p,neutral>I dunno.");
+~lunar_perceptive("<p,neutral>Ya dunno? Wew you godda know what yow can dow. Ow can you judge wot you need ta practice or learn?");
+~chatplayer("<p,neutral>Fine. I can chop down trees.");
+~lunar_perceptive("<p,happy>Ok, chop longs and pile e mint centar. First ta twenty wins.");
+~chatplayer("<p,neutral>So I have to chop down trees and place twenty logs in the center, first to do so wins.");
+~lunar_perceptive("<p,happy>Wew ya.");
+switch_int(~p_choice2("Ok, let's go!", 1, "Not just yet.", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>Ok, let's go!");
+        ~lunar_perceptive("<p,neutral>You got a hatchet?");
+        if (~has_axe = false) {
+            ~chatplayer("<p,neutral>Not on me, no.");
+            ~lunar_perceptive("<p,neutral>We ow you gonna chop dem troys? I can give yow a bronze hatchet, but nowt more.");
+            inv_add(inv, bronze_axe, 1);
+            mes("The Ethereal Perceptive gives you a bronze hatchet.");
+            ~chatplayer("<p,happy>Thanks.");
+        }
+        ~lunar_race_end;
+        %lunar_tree_intro = 1;
+        %lunar_tree_playing = 1;
+        settimer(lunar_lograce, 20);
+    case 2 : ~chatplayer("<p,neutral>Not just yet.");
+}
+
+// The Perceptive piles two logs every twenty ticks; at twenty he wins and the race is over.
+[timer,lunar_lograce]
+if (%lunar_tree_playing = 0) {
+    cleartimer(lunar_lograce);
+    return;
+}
+%lunar_pt3_tree_npc_col = min(^lunar_logs_to_win, add(%lunar_pt3_tree_npc_col, 2));
+%lunar_logmulti_npc = ~lunar_pile(%lunar_pt3_tree_npc_col);
+if (%lunar_pt3_tree_npc_col >= ^lunar_logs_to_win) {
+    mes("The Ethereal Perceptive has piled twenty logs before you: he wins. Talk to him to try again.");
+    ~lunar_race_end;
+    return;
+}
+mes("The Ethereal Perceptive has piled <tostring(%lunar_pt3_tree_npc_col)> logs.");
+
+[oploc1,lunar_dream_dream_tree]
+def_obj $axe = ~woodcutting_axe_checker(true);
+if ($axe = null) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("Your inventory is too full to hold any more logs.");
+    return;
+}
+anim(oc_param($axe, woodcutting_anim), 0);
+mes("You swing your hatchet at the tree.");
+p_delay(4);
+inv_add(inv, lunar_dream_logs, 1);
+mes("You get some dream logs.");
+loc_change(lunar_dream_dream_tree_stump, 20);
+
+[oploc1,lunar_dream_logplay_multi]
+if (%lunar_tree_playing = 0) {
+    mes("The race is not on: talk to the Ethereal Perceptive.");
+    return;
+}
+def_int $logs = inv_total(inv, lunar_dream_logs);
+if ($logs = 0) {
+    mes("You have no logs to pile.");
+    return;
+}
+inv_del(inv, lunar_dream_logs, $logs);
+%lunar_logcol = min(^lunar_logs_to_win, add(%lunar_logcol, $logs));
+%lunar_logmulti_pl = ~lunar_pile(%lunar_logcol);
+mes("You have piled <tostring(%lunar_logcol)> logs; the Ethereal Perceptive has <tostring(%lunar_pt3_tree_npc_col)>.");
+if (%lunar_logcol >= ^lunar_logs_to_win) {
+    ~lunar_race_end;
+    %lunar_tree_prog = ^lunar_lesson_won;
+    mes("You win the race! Talk to the Ethereal Perceptive.");
+}
+
+// ---- Where am I?: the Ethereal Guide and the puff grid ----
+// Four columns (x 3, 6, 9, 12) and eight rows (z 50 down to 29, three apart) of puffs. The safe path is a
+// random walk from row 0 to row 7 (ours: the 2011 page does not say how the path is chosen); bit r of
+// lunar_floor_col_a to _d is set where column a to d is safe in row r.
+
+[proc,lunar_guide](string $string)
+~lunar_chatnpc(nc_name(lunar_moon_dream_jumping_game_man), lunar_moon_dream_jumping_game_man, $string);
+
+[proc,lunar_floor_mark](int $col, int $row)
+switch_int($col) {
+    case 0 : %lunar_floor_col_a = setbit(%lunar_floor_col_a, $row);
+    case 1 : %lunar_floor_col_b = setbit(%lunar_floor_col_b, $row);
+    case 2 : %lunar_floor_col_c = setbit(%lunar_floor_col_c, $row);
+    case default : %lunar_floor_col_d = setbit(%lunar_floor_col_d, $row);
+}
+
+[proc,lunar_floor_safe](int $col, int $row)(boolean)
+switch_int($col) {
+    case 0 : return(testbit(%lunar_floor_col_a, $row));
+    case 1 : return(testbit(%lunar_floor_col_b, $row));
+    case 2 : return(testbit(%lunar_floor_col_c, $row));
+    case default : return(testbit(%lunar_floor_col_d, $row));
+}
+
+// A new path: row 0 from a random column, then each row a few random steps sideways before going down.
+[proc,lunar_floor_new]
+%lunar_floor_col_a = 0;
+%lunar_floor_col_b = 0;
+%lunar_floor_col_c = 0;
+%lunar_floor_col_d = 0;
+def_int $col = random(4);
+def_int $row = 0;
+while ($row < 8) {
+    ~lunar_floor_mark($col, $row);
+    def_int $steps = random(3);
+    def_int $dir = random(2);
+    while ($steps > 0) {
+        if ($dir = 0 & $col > 0) {
+            $col = sub($col, 1);
+        } else if ($dir = 1 & $col < 3) {
+            $col = add($col, 1);
+        }
+        ~lunar_floor_mark($col, $row);
+        $steps = sub($steps, 1);
+    }
+    $row = add($row, 1);
+}
+
+[opnpc1,lunar_moon_dream_jumping_game_man]
+if (%lunar_floor_prog >= ^lunar_lesson_won) {
+    ~lunar_guide("<p,happy>Well done! So tell me, what have you learned?");
+    ~chatplayer("<p,neutral>I think I understand better now: it is very useful to be able to remember where you have been, where you are and where you are headed. I need all three to progress, unless I worked with trial and error, which you do sometimes have to do I suppose when looking into the future as the future is undecided.");
+    ~lunar_guide("<p,happy>Very deep! Excellent, I'm glad you learnt something. I shall send you back!");
+    p_telejump(^lunar_dream_arrival);
+    return;
+}
+~chatplayer("<p,neutral>Hello there.");
+~lunar_guide("<p,happy>You know everything is a journey!");
+~chatplayer("<p,angry>A journey? Don't talk to me about journeys! I'm surprised I have any feet left with all the walking I have to do!");
+~lunar_guide("<p,neutral>I know. I know. But at every step, it was important that you knew where you had been, where you were and where you were headed.");
+~chatplayer("<p,neutral>To be honest, I spend a lot of my time not knowing a single one of those things!");
+~lunar_guide("<p,happy>Let's see how you fare in here. Try and get to the other side and you'll see what I mean.");
+~chatplayer("<p,neutral>Very well.");
+if (%lunar_floor_col_a = 0 & %lunar_floor_col_b = 0 & %lunar_floor_col_c = 0 & %lunar_floor_col_d = 0) {
+    ~lunar_floor_new;
+}
+
+// A puff: from the start edge (two tiles south of row 0) onto row 0, or from the puff three tiles away to
+// either side, ahead or behind. A puff that is not on the path drops the player back at the start (ours: the
+// 2011 page says only that the false platforms drop you).
+[aploc1,quest_lunar_dream_puff_platform_multi]
+p_aprange(4);
+def_int $lx = modulo(coordx(loc_coord), 64);
+def_int $lz = modulo(coordz(loc_coord), 64);
+def_int $px = modulo(coordx(coord), 64);
+def_int $pz = modulo(coordz(coord), 64);
+def_int $row = divide(sub(50, $lz), 3);
+def_int $col = divide(sub($lx, 3), 3);
+def_boolean $ok = false;
+if ($row = 0 & $pz = 52) {
+    $ok = true;
+} else if ($px = $lx & (sub($pz, $lz) = 3 | sub($lz, $pz) = 3)) {
+    $ok = true;
+} else if ($pz = $lz & (sub($px, $lx) = 3 | sub($lx, $px) = 3)) {
+    $ok = true;
+}
+if ($ok = false) {
+    return;
+}
+if (~lunar_floor_safe($col, $row) = true) {
+    p_telejump(loc_coord);
+} else {
+    p_telejump(^lunar_puff_fall);
+}
+
+// The edges: the near edge is the start; the far edge, jumped to from the last row, wins.
+[aploc1,quest_lunar_jumpgame_edge_dummy]
+p_aprange(4);
+def_int $lz = modulo(coordz(loc_coord), 64);
+if ($lz = 52) {
+    p_telejump(^lunar_puff_start);
+} else if ($lz = 27 & modulo(coordz(coord), 64) = 29) {
+    %lunar_floor_prog = ^lunar_lesson_won;
+}
+
+// ---- The race is on!: the Ethereal Expert and the hurdles ----
+// The Expert runs the straight left route, three steps then a three-tick pause (ours), while the player takes
+// the right route over four hurdles (the 2011 page: Agility decides, a failure costs 80 life points). The
+// race flag is lunar_skill_intro.
+
+[proc,lunar_expert](string $string)
+~lunar_chatnpc(nc_name(lunar_moon_dream_power_game_man), lunar_moon_dream_power_game_man, $string);
+
+[opnpc1,lunar_moon_dream_power_game_man]
+if (%lunar_skill_prog >= ^lunar_lesson_won) {
+    ~chatplayer("<p,happy>I won!");
+    ~lunar_expert("<p,angry>Noooo! How could you beat me? Very well.");
+    ~chatplayer("<p,neutral>I'm just making the most of the abilities I worked hard to develop. That's all!");
+    ~lunar_expert("<p,neutral>True. A very important thing to remember! Now be gone!");
+    p_telejump(^lunar_dream_arrival);
+    return;
+}
+~chatplayer("<p,neutral>This looks like an interesting island.");
+~lunar_expert("<p,happy>Oh it is. Fancy a race!?!");
+~chatplayer("<p,confused>What? That's a bit sudden. What kind of race?");
+~lunar_expert("<p,happy>I bet I can beat you to the other end of this island, I'll take the left route and you can take the right.");
+~chatplayer("<p,neutral>That doesn't seem fair - mine's all curvy and yours is straight.");
+~lunar_expert("<p,neutral>Well, that's life I'm afraid, it's never as easy as you would like, you have to take the path that's dealt!");
+~chatplayer("<p,neutral>If you insist.");
+~lunar_expert("<p,happy>You'll see, so how about it?");
+switch_int(~p_choice2("Ok.", 1, "No thanks.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Ok.");
+        %lunar_skill_intro = 1;
+        npc_tele(^lunar_expert_start);
+        npc_settimer(1);
+    case 2 : ~chatplayer("<p,neutral>No thanks.");
+}
+
+[ai_timer,lunar_moon_dream_power_game_man]
+if (modulo(coordz(npc_coord), 64) >= ^lunar_race_finish_z) {
+    npc_settimer(-1);
+    return;
+}
+if (modulo(map_clock, 6) < 3) {
+    npc_tele(movecoord(npc_coord, 0, 0, 1));
+}
+
+[proc,lunar_race_reset]
+%lunar_skill_intro = 0;
+if (npc_find(coord, lunar_moon_dream_power_game_man, 25, 0) = true) {
+    npc_settimer(-1);
+    npc_tele(^lunar_expert_start);
+}
+
+[oploc1,lunar_dream_hurdles]
+def_int $hz = coordz(loc_coord);
+if (coordz(coord) >= $hz) {
+    return;
+}
+anim(human_jump_hurdle, 0);
+if (random(100) >= add(60, divide(stat(agility), 3))) {
+    queue(damage_player, 0, 80);
+    return;
+}
+p_telejump(movecoord(coord, 0, 0, add(sub($hz, coordz(coord)), 1)));
+if (modulo($hz, 64) = 45 & %lunar_skill_intro = 1) {
+    if (npc_find(coord, lunar_moon_dream_power_game_man, 25, 0) = true) {
+        if (modulo(coordz(npc_coord), 64) < ^lunar_race_finish_z) {
+            %lunar_skill_prog = ^lunar_lesson_won;
+        } else {
+            mes("The Ethereal Expert has beaten you to the end.");
+        }
+    }
+    ~lunar_race_reset;
+}
+
+// ---- Anything you can do...: the Ethereal Mimic and the emotes ----
+// The Mimic performs one of eight basic emotes (the order and the set are ours); lunar_emote_loc holds which,
+// lunar_emote_canmimic that he is waiting to be copied, lunar_emote_prog the rounds copied.
+
+[proc,lunar_mimic](string $string)
+~lunar_chatnpc(nc_name(lunar_moon_dream_music_game_man), lunar_moon_dream_music_game_man, $string);
+
+[proc,lunar_emote_seq](int $n)(seq)
+switch_int($n) {
+    case 0 : return(emote_yes);
+    case 1 : return(emote_no);
+    case 2 : return(emote_angry);
+    case 3 : return(emote_think);
+    case 4 : return(emote_wave);
+    case 5 : return(emote_cheer);
+    case 6 : return(emote_cry);
+    case default : return(emote_clap);
+}
+
+// The spots the Mimic moves between. Ours, not sourced.
+[proc,lunar_mimic_spot](int $n)(coord)
+switch_int(modulo($n, 5)) {
+    case 0 : return(2_27_79_42_14);
+    case 1 : return(2_27_79_42_8);
+    case 2 : return(2_27_79_44_10);
+    case 3 : return(2_27_79_41_10);
+    case default : return(2_27_79_43_12);
+}
+
+[proc,lunar_mimic_perform]
+%lunar_emote_loc = random(8);
+%lunar_emote_canmimic = 1;
+npc_anim(~lunar_emote_seq(%lunar_emote_loc), 0);
+
+[opnpc1,lunar_moon_dream_music_game_man]
+if (%lunar_emote_prog >= ^lunar_lesson_won) {
+    ~lunar_mimic("<p,happy>Yep, you've got it! You soon picked that up! Can you see how important it is to be able to communicate and relate with others? You can gain a lot of knowledge from it.");
+    ~chatplayer("<p,neutral>I see. There's a lot more to communication than words. Thank you.");
+    ~lunar_mimic("<p,happy>Ok, back you go!");
+    p_telejump(^lunar_dream_arrival);
+    return;
+}
+if (%lunar_emote_prog = 0 & %lunar_emote_canmimic = 0) {
+    ~chatplayer("<p,neutral>Hello there. What's going on?");
+    ~lunar_mimic("<p,happy>Follow my lead!");
+    ~chatplayer("<p,confused>Huh, wait a sec, who are...");
+    ~lunar_mimic("<p,happy>See what you will learn! Tee hee hee.");
+    ~chatplayer("<p,confused>You're not all there are you?");
+    ~lunar_mimic("<p,angry>Hey! This is your dream! So what do you say?");
+    switch_int(~p_choice2("Suppose I may as well have a go.", 1, "I think I'll pass.", 2)) {
+        case 1 :
+            ~chatplayer("<p,neutral>Suppose I may as well have a go.");
+            ~lunar_mimic("<p,happy>Follow!");
+        case 2 :
+            ~chatplayer("<p,neutral>I think I'll pass.");
+            return;
+    }
+}
+~lunar_mimic_perform;
+
+// Called from the emote buttons: the right emote after the Mimic's counts, and he moves on.
+[proc,lunar_emote_copy](seq $anim)
+if (%lunar_pt3_indream = 0 | %lunar_emote_canmimic = 0) {
+    return;
+}
+if ($anim ! ~lunar_emote_seq(%lunar_emote_loc)) {
+    return;
+}
+%lunar_emote_canmimic = 0;
+%lunar_emote_prog = add(%lunar_emote_prog, 1);
+if (npc_find(coord, lunar_moon_dream_music_game_man, 25, 0) = true) {
+    npc_tele(~lunar_mimic_spot(%lunar_emote_prog));
+}

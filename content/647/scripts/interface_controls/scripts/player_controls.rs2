@@ -131,6 +131,7 @@ if (~inzone_coord_pair_table(trawler_wreck_zones, coord) = true) {
     return;
 }
 p_stopaction;
+~lunar_emote_copy($anim); // Lunar Diplomacy's Ethereal Mimic
 anim($anim, 20);
 // p_delay(~seqlength20ms($anim));
 // 289 tells Throne of Miscellania of the emote (~misc_quest_handle_emote):
