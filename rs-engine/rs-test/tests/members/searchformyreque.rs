@@ -470,3 +470,135 @@ fn myreque_journal_reads_each_stage() {
         }
     });
 }
+
+// ---- Part 3: the Hollows and Curpile ----
+
+const RUNG_BITS: [u32; 3] = [20, 21, 22];
+
+fn rung_fixed(engine: &Engine, client: &HarnessClient, n: usize) -> bool {
+    (get(engine, client, "routequestmulti") >> RUNG_BITS[n]) & 1 == 1
+}
+
+fn set_rungs(engine: &mut Engine, client: &HarnessClient, bits: i32) {
+    let id = varp(engine, "routequestmulti");
+    let now = engine.harness_player(client.pid).unwrap().vars.get(id).as_int();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(id, VarValue::Int(now | bits));
+}
+
+/// Left-click the loc `name` at (x, z).
+fn click_loc(engine: &mut Engine, client: &mut HarnessClient, name: &str, x: u16, z: u16) {
+    let loc = *engine.cache.locs.debugnames.get(name).unwrap_or_else(|| panic!("no loc {name}"));
+    let mut p = ClientPacket::new();
+    p.p2_alt1(z as i32).p2_alt1(loc.int()).p1(0).p2_alt2(x as i32);
+    client.send(ClientProt::OpLoc1, &p.finish());
+    for _ in 0..12 {
+        engine.cycle();
+        client.packets();
+    }
+}
+
+/// Mend the three bridge rungs at (3502, 3428..=3430), standing south of each.
+fn mend_bridge(engine: &mut Engine, client: &mut HarnessClient) {
+    for (n, z) in (3428u16..=3430).enumerate() {
+        engine.harness_telejump(client.pid, 3502, 0, z - 1);
+        for _ in 0..3 {
+            engine.cycle();
+        }
+        client.packets();
+        click_loc(engine, client, "broken_rope_bridge", 3502, z);
+        assert!(rung_fixed(engine, client, n), "rung {n} mended");
+    }
+}
+
+#[test]
+fn myreque_bridge_repair_takes_planks_nails_and_keeps_hammer() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_bridge647", 25);
+        give(engine, &client, 0, "woodplank", 3);
+        give(engine, &client, 1, "nails", 30);
+        give(engine, &client, 2, "hammer", 1);
+        mend_bridge(engine, &mut client);
+        assert_eq!(held(engine, &client, "woodplank"), 0, "3 planks used");
+        assert_eq!(held(engine, &client, "nails"), 0, "10 nails a rung");
+        assert_eq!(held(engine, &client, "hammer"), 1, "hammer kept");
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
+/// Answers by the options on offer. `right` takes the true answer, otherwise the last option.
+fn pick_answer(options: &[String], right: bool) -> usize {
+    if !right {
+        return 4;
+    }
+    let want = ["Cyreg Paddlehorn", "Drakan", "Santi Peliou", "Polmafi Ferdygris", "Ivan Strom", "Veliaf Hurtz"];
+    let key = want
+        .iter()
+        .find(|w| options.iter().any(|o| o.trim().starts_with(**w)))
+        .expect("a known question");
+    let answer = if *key == "Santi Peliou" { "Sani Piliu" } else { key };
+    options.iter().position(|o| o.trim().starts_with(answer)).expect("answer on offer")
+}
+
+/// Talk to Curpile, claim the weapons and answer the three questions.
+fn curpile_quiz(engine: &mut Engine, client: &mut HarnessClient, right: bool) -> Vec<String> {
+    reach_npc(engine, client, "curpile_fyod");
+    let mut said = Vec::new();
+    let mut convo = converse(engine, client, &["I've come to help the Myreque"], 400);
+    for _ in 0..4 {
+        said.extend(convo.texts.clone());
+        said.extend(convo.messages.clone());
+        let Some(options) = convo.unanswered.clone() else { break };
+        let pick = pick_answer(&options, right);
+        client.resume_pausebutton((234 << 16) | (2 + pick as i32), 0xFFFF);
+        convo = converse(engine, client, &[], 400);
+    }
+    said
+}
+
+fn give_weapons(engine: &mut Engine, client: &HarnessClient) {
+    give(engine, client, 0, "steel_longsword", 1);
+    give(engine, client, 1, "steel_sword", 2);
+    give(engine, client, 2, "steel_dagger", 1);
+    give(engine, client, 3, "steel_mace", 1);
+    give(engine, client, 4, "steel_warhammer", 1);
+}
+
+#[test]
+fn myreque_curpile_right_answers_reach_stage_55() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_quiz647", 52);
+        give_weapons(engine, &client);
+        let said = curpile_quiz(engine, &mut client, true).join(" ");
+        assert!(said.contains("Ok, I believes ya"), "{said}");
+        assert_eq!(get(engine, &client, "routequest"), 55, "questions answered");
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
+#[test]
+fn myreque_curpile_wrong_answers_knock_out_to_the_boat_keeping_the_bridge() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_knock647", 52);
+        give_weapons(engine, &client);
+        set_rungs(engine, &client, 7 << 20);
+        let said = curpile_quiz(engine, &mut client, false).join(" ");
+        assert!(said.contains("you got them all wrong"), "{said}");
+        for _ in 0..30 {
+            engine.cycle();
+        }
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x(), c.z()), (3522, 3285), "back at the Mort'ton boat");
+        assert_eq!(get(engine, &client, "routequest"), 52, "stage kept");
+        for n in 0..3 {
+            assert!(rung_fixed(engine, &client, n), "rung {n} still mended");
+        }
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
