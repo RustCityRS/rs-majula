@@ -1,0 +1,184 @@
+// Holly: the Queen of Snow in the ice cave (stages 40-52). Every line is the wiki transcript's
+// (Transcript:2011 Easter event, oldid 35339096, "Holly - In the Ice Cave" and "Sculpting the
+// ice statue"). The branches the transcript marks "Transcript missing" are not written: "I hate
+// winter." and "I like ice and snow." under "What do you mean, dark and empty?", her reply when
+// talked to again after the offer (only the first line is given), the player's line for the
+// fourth carving, and the player's three-option replies to the "Standard dialogue" are absent.
+// No source found: the chathead expressions (neutral throughout); the stage numbers 40-52 (see
+// quest_easter11.constant); the tools' animation (none); what is said if the hammer or chisel
+// is missing (the generic message); where the cutscene's walk, the cliff and the fade lengths
+// are (ours: she speaks where she sits, the player stays in the cave, the fade is two ticks).
+
+[opnpc1,easter11_queen_of_snow_hiding]
+if (%easter11_miniquest = ^easter11_help_offered) {
+    ~chatnpc("<p,neutral>You said you would make something to show me spring.");
+    // Transcript missing: what she says next.
+    return;
+}
+if (%easter11_miniquest = ^easter11_statue_made) {
+    @holly_queen_cutscene;
+}
+if (%easter11_miniquest < ^easter11_cloud_key_used | %easter11_miniquest > ^easter11_help_offered) {
+    return;
+}
+~chatnpc("<p,neutral>You found me.");
+if (%easter11_miniquest < ^easter11_queen_found) {
+    %easter11_miniquest = ^easter11_queen_found;
+}
+def_int $option = ~p_choice3("What are you doing here?", 1, "Do you have the true Year?", 2, "I'm going to go now.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>What are you doing here?");
+    ~chatnpc("<p,neutral>I'm sitting.");
+    ~chatnpc("<p,neutral>On my own, in the...in the last ice cave that's left.");
+    ~chatnpc("<p,neutral>Holding on to the true Year.");
+    @holly_snow_segment2;
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Do you have the true Year?");
+    ~chatnpc("<p,neutral>...");
+    ~chatnpc("<p,neutral>Yes.");
+    ~chatnpc("<p,neutral>I'm sorry.");
+    @holly_snow_segment2;
+}
+@holly_snow_go;
+
+[label,holly_snow_go]
+~chatplayer("<p,neutral>I'm going to go now.");
+
+[label,holly_snow_segment2]
+def_int $option = ~p_choice4("How can you be in two places at once?", 1, "You stole the Year!", 2, "Give the Year back right now!", 3, "I'm going to go now.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>How can you be in two places at once?");
+    ~chatnpc("<p,neutral>I am a personification of a season. You think I should be limited as you are to one point in space?");
+    def_int $then = ~p_choice3("You stole the Year!", 1, "Give the Year back right now!", 2, "I'm going to go now.", 3);
+    if ($then = 1) {
+        @holly_snow_stole;
+    } else if ($then = 2) {
+        @holly_snow_give_back;
+    }
+    @holly_snow_go;
+} else if ($option = 2) {
+    @holly_snow_stole;
+} else if ($option = 3) {
+    @holly_snow_give_back;
+}
+@holly_snow_go;
+
+[label,holly_snow_give_back]
+~chatplayer("<p,neutral>Give the Year back right now!");
+~chatnpc("<p,neutral>Go lose yourself in a blizzard. I am the Queen of Snow and you will not use that tone with me.");
+
+[label,holly_snow_stole]
+~chatplayer("<p,neutral>You stole the Year!");
+~chatnpc("<p,neutral>I did not steal it. I didn't...");
+~chatnpc("<p,neutral>I didn't mean to steal it. It's not something I have complete control over.");
+~chatnpc("<p,neutral>I can't see any future. I don't understand why anyone would want spring to come.");
+~chatnpc("<p,neutral>Winter is ending. Until it returns, the whole world will be dark and empty.");
+~chatnpc("<p,neutral>Why would anyone want that? Why would anyone want to live for months in a world without ice and snow?");
+def_int $option = ~p_choice4("I hate winter.", 1, "I like ice and snow.", 2, "What do you mean, dark and empty?", 3, "I'm going to go now.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>I hate winter.");
+    ~chatnpc("<p,neutral>I don't understand what you like! What else is there but winter?");
+    @holly_snow_opinion;
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>I like ice and snow.");
+    ~chatnpc("<p,neutral>I'm glad you do...but I can't keep hold of the Year forever. I just wish I could see what else there was but winter.");
+    @holly_snow_opinion;
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>What do you mean, dark and empty?");
+    ~chatnpc("<p,neutral>Without ice and snow, what is there? The snow melts, and the whole world is full of...nothing.");
+    def_int $then = ~p_choice4("You mean you can't see anything except the winter?", 1, "I hate winter.", 2, "I like ice and snow.", 3, "I'm going to go now.", 4);
+    if ($then = 1) {
+        @holly_snow_cant_see;
+    } else if ($then = 4) {
+        @holly_snow_go;
+    }
+    // Transcript missing: "I hate winter." and "I like ice and snow." here.
+    return;
+}
+@holly_snow_go;
+
+[label,holly_snow_opinion]
+def_int $option = ~p_choice3("You mean you can't see anything except the winter?", 1, "Give the Year back right now!", 2, "I'm going to go now.", 3);
+if ($option = 1) {
+    @holly_snow_cant_see;
+} else if ($option = 2) {
+    @holly_snow_give_back;
+}
+@holly_snow_go;
+
+[label,holly_snow_cant_see]
+~chatplayer("<p,neutral>You mean you can't see anything except the winter?");
+~chatnpc("<p,neutral>No, I can't. I'm a creature of winter, and I can't perceive anything else.");
+~chatnpc("<p,neutral>That's why I can't let go. I know I have to let spring happen...but I can't feel it.");
+def_int $option = ~p_choice3("Perhaps I could help you to appreciate spring.", 1, "Give the Year back right now!", 2, "I'm going to go now.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Perhaps I could help you to appreciate spring.");
+    ~chatnpc("<p,neutral>That would help. If I could just see why spring is beautiful, I would feel able to let go of the Year.");
+    ~chatnpc("<p,neutral>But for me to see it, you'd have to make something out of ice.");
+    %easter11_miniquest = ^easter11_help_offered;
+    return;
+} else if ($option = 2) {
+    @holly_snow_give_back;
+}
+@holly_snow_go;
+
+// The hammer and chisel on the block of ice, once the Queen has been offered something to
+// see: she asks what is to be carved.
+[oplocu,easter11_ice_sculpture_multi]
+if (%easter11_miniquest = ^easter11_help_offered & ((last_useitem = hammer & inv_total(inv, chisel) > 0) | (last_useitem = chisel & inv_total(inv, hammer) > 0))) {
+    ~chatnpc("<p,neutral>What are you going to carve?");
+    def_int $option = ~p_choice4("A stag.", 1, "Cute baby animals.", 2, "The Easter Bunny bringing eggs.", 3, "Cute baby animals...impaled on swords!", 4);
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>A stag.");
+        %easter11_sculpture = ^easter11_sculpture_stag;
+    } else if ($option = 2) {
+        ~chatplayer("<p,neutral>Cute baby animals.");
+        %easter11_sculpture = ^easter11_sculpture_critters;
+    } else if ($option = 3) {
+        ~chatplayer("<p,neutral>The Easter Bunny bringing eggs.");
+        %easter11_sculpture = ^easter11_sculpture_bunny;
+    } else {
+        // Transcript missing: the player's line for this choice.
+        %easter11_sculpture = ^easter11_sculpture_hunter;
+    }
+    %easter11_miniquest = ^easter11_statue_made;
+    return;
+}
+~displaymessage(^dm_default);
+
+// The cutscene (tr21 716-743): the Queen gets up and walks to the statue.
+[label,holly_queen_cutscene]
+if_openoverlay(fade_to_black);
+p_delay(^easter11_fade_ticks);
+if_openoverlay(fade_from_black);
+p_delay(^easter11_fade_ticks);
+if_openoverlay(null);
+~chatnpc("<p,neutral>I didn't know you were a such a sculptor, <displayname>.");
+def_int $option = ~p_choice3("Neither did I!", 1, "Does this help?", 2, "I made your sculpture, now give me the Year!", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Neither did I!");
+    ~chatnpc("<p,neutral>What you've made is lovely. I think now I can let go.");
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Does this help?");
+    ~chatnpc("<p,neutral>Yes. Yes, I think I can let go now.");
+} else {
+    ~chatplayer("<p,neutral>I made your sculpture, now give me the Year!");
+    ~chatnpc("<p,neutral>Please...this is difficult for me. Give me some time. A few moments.");
+}
+~chatnpc("<p,neutral>I've held on for longer than I should have, but still...this seems to be happening so quickly.");
+~chatnpc("<p,neutral>*Sigh*");
+~chatnpc("<p,neutral>I still can't see it, but you've made me believe. I...believe it'll be okay. I'm ready to let go now.");
+if_openoverlay(fade_to_black);
+p_delay(^easter11_fade_ticks);
+if_openoverlay(fade_from_black);
+p_delay(^easter11_fade_ticks);
+if_openoverlay(null);
+~chatnpc("<p,neutral>I'm ready to let go. All this gone, for another year. I am ready.");
+~chatnpc("<p,neutral>But first...");
+~chatnpc("<p,neutral>Let there be one last snowfall.");
+if_openoverlay(fade_to_black);
+p_delay(^easter11_fade_ticks);
+%easter11_miniquest = ^easter11_cutscene_seen;
+if_openoverlay(fade_from_black);
+p_delay(^easter11_fade_ticks);
+if_openoverlay(null);
