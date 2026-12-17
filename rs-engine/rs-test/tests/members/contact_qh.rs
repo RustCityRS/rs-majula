@@ -47,9 +47,12 @@ fn get(engine: &Engine, client: &HarnessClient, varp: &str) -> i32 {
     let mask = match varp {
         "contact" => 0xFF,
         "contact_been_downstairs" => 1 << 13,
+        "contact_got_mage" => 1 << 16,
+        "contact_got_lance" => 1 << 17,
+        "contact_got_bow" => 1 << 18,
         _ => -1,
     };
-    let varp = if varp.starts_with("contact_been") || varp == "contact" {
+    let varp = if varp.starts_with("contact_been") || varp.starts_with("contact_got_") || varp == "contact" {
         "contact_master"
     } else {
         varp
@@ -545,6 +548,61 @@ fn the_journal_follows_the_stage() {
         set(engine, &client, "contact", 30);
         let t = journal(engine, &mut client);
         assert!(t.contains("Maisa") && !t.contains("light source"), "scroll found: find Maisa, got {t}");
+        no_errors(errs);
+    });
+}
+
+/// Killing a locust lance rider in the lower dungeon (l51_144 plane 0) sets contact_got_lance. The
+/// rider is left at 1 life point and the player's life is kept full (647 hits come off
+/// %life_points); the swings are bounded retries.
+#[test]
+fn killing_a_locust_lance_sets_contact_got_lance() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_lance", 30);
+        assert_eq!(get(engine, &client, "contact_got_lance"), 0);
+        let want = id(engine, "npc", "contact_locust_lance");
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| n.npc.uid.nid())
+            .expect("a locust lance rider is spawned");
+        let c = engine.get_npc_mut(nid).unwrap().npc.pathing.coord;
+        let (cx, cy, cz) = (c.x(), c.y(), c.z());
+        {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            for s in [0usize, 2] {
+                p.stats.levels[s] = 99;
+                p.stats.base_levels[s] = 99;
+            }
+        }
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        engine.harness_telejump(client.pid, cx - 1, cy, cz);
+        for _ in 0..4 {
+            engine.cycle();
+            client.packets();
+        }
+        for tick in 0..400 {
+            if get(engine, &client, "contact_got_lance") == 1 {
+                break;
+            }
+            if tick % 8 == 0 {
+                client.op_npc(2, nid);
+            }
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            life::set(p, 99 * life::SCALE);
+            if tick % 20 == 0 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+            engine.cycle();
+            client.packets();
+        }
+        assert_eq!(get(engine, &client, "contact_got_lance"), 1, "the rider died");
+        assert_eq!(get(engine, &client, "contact_got_mage"), 0);
+        assert_eq!(get(engine, &client, "contact_got_bow"), 0);
         no_errors(errs);
     });
 }
