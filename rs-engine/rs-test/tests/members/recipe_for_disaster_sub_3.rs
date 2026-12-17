@@ -777,8 +777,14 @@ fn a_giant_crab_gives_its_meat() {
         }
         assert!(
             got,
-            "the crab dropped no meat; alive {}, player {:?}, crab {last:?}, said {said:?}",
+            "the crab dropped no meat; alive {}, hp {:?}, xp {:?}, ground {:?}, player {:?}, crab {last:?}, said {said:?}",
             engine.get_npc(nid).is_some(),
+            engine.get_npc(nid).map(|n| n.npc.stats.levels[NpcStat::Hitpoints as usize]),
+            engine.harness_player(client.pid).unwrap().stats.xp[0],
+            last.and_then(|(x, y, z)| engine.zones.zone(x, y.into(), z).map(|zone| zone
+                .visible_objs(0, engine.clock)
+                .map(|o| o.id().int())
+                .collect::<Vec<_>>())),
             engine.harness_player(client.pid).unwrap().pathing.coord,
         );
     });
