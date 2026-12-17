@@ -767,8 +767,7 @@ fn a_giant_crab_gives_its_meat() {
             let meat = obj(engine, "hundred_pirate_giant_crab_meat");
             if let Some((x, y, z)) = last {
                 if engine.zones.zone(x, y.into(), z).is_some_and(|zone| {
-                    zone.visible_objs(0, engine.clock)
-                        .any(|o| o.id() == meat)
+                    zone.objs.iter().any(|o| o.id() == meat)
                 }) {
                     got = true;
                     break;
@@ -782,7 +781,8 @@ fn a_giant_crab_gives_its_meat() {
             engine.get_npc(nid).map(|n| n.npc.stats.levels[NpcStat::Hitpoints as usize]),
             engine.harness_player(client.pid).unwrap().stats.xp[0],
             last.and_then(|(x, y, z)| engine.zones.zone(x, y.into(), z).map(|zone| zone
-                .visible_objs(0, engine.clock)
+                .objs
+                .iter()
                 .map(|o| o.id().int())
                 .collect::<Vec<_>>())),
             engine.harness_player(client.pid).unwrap().pathing.coord,
