@@ -1,0 +1,434 @@
+// Rupert the Beard's tower and the princess Miazrqa. Sources: C is cache 786 (the locs
+// grim_watchtower_*, the npcs grim_rupert_*/grim_miazrqa, the varpbits grim_dwarfquest,
+// grim_dwarfspoken, grim_dwarfinformed, grim_listentoreason, grim_beard_climb, grim_dwarf_vis_tower),
+// W the 2011 wiki's Grim Tales (revid 535624, 2011-05-21: 58 Thieving for the crumbling wall, 59
+// Agility for the beard), T the quest's transcript page (undated, the only source for the lines).
+// Not sourced anywhere and so not invented: the numbers of grim_dwarfquest's stages (0 to 5 here:
+// 0 untouched, 1 spoke into the pipe, 2 Rupert explained, 3 over the wall, 4 the pendant task, 5
+// reported to Rupert), the Thieving and Agility experience, the refusal text (the engine's default
+// message), the tiles the climbs land on, Rupert's and Miazrqa's talk after the report, and the
+// chathead expressions (T has none: neutral).
+
+// ---- the lines ----
+[proc,grim_pipe](string $string)
+~chatnpc_specific("Drain Pipe", grim_rupert_pipe, $string);
+
+[proc,grim_rupert](string $string)
+~chatnpc_specific("Rupert the Beard", grim_rupert_visible_intower, $string);
+
+[proc,grim_miaz](string $string)
+~chatnpc_specific("Miazrqa", grim_miazrqa, $string);
+
+// ---- the crumbling wall (W: 58 Thieving) ----
+// The loc stands on the wall line; the far side is the tile on the other side of it.
+[oploc1,grim_watchtower_courtyard_wall_jump]
+if (stat(thieving) < ^grim_req_thieving) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (coordx(coord) > coordx(loc_coord)) {
+    p_telejump(movecoord(loc_coord, -1, 0, 0));
+} else {
+    p_telejump(movecoord(loc_coord, 1, 0, 0));
+}
+if (%grim_dwarfquest = 2) {
+    %grim_dwarfquest = 3;
+}
+
+// ---- the beard (W: 59 Agility, up and down) ----
+[proc,grim_beard_up]
+if (stat(agility) < ^grim_req_agility) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_telejump(movecoord(coord, 0, 2, 2));
+mes("You nimbly scale up the beard to the top of the tower.");
+
+[proc,grim_beard_down]
+if (stat(agility) < ^grim_req_agility) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_telejump(movecoord(coord, 0, -2, -3));
+// T's wording, "numbly" included.
+mes("You numbly scale back down the beard to the floor below.");
+
+[oploc1,grim_watchtower_beard_bottom_multi]
+~grim_beard_up;
+
+[oploc1,grim_watchtower_beard_bottom]
+~grim_beard_up;
+
+[oploc3,grim_watchtower_south_window_multi]
+~grim_beard_down;
+
+[oploc3,grim_watchtower_top_wall_window_pipe_dwarf_beard_out]
+~grim_beard_down;
+
+[oploc3,grim_watchtower_top_wall_window_pipe_dwarf_beard_out_talking]
+~grim_beard_down;
+
+[oploc1,grim_watchtower_south_window_multi]
+@grim_rupert_talk;
+
+[oploc1,grim_watchtower_top_wall_window_pipe_dwarf_beard_out]
+@grim_rupert_talk;
+
+[oploc1,grim_watchtower_top_wall_window_pipe_dwarf_beard_out_talking]
+@grim_rupert_talk;
+
+// ---- the drain pipe ----
+[oploc1,grim_watchtower_03_pipe]
+@grim_pipe_talk;
+
+[oploc1,grim_watchtower_mid_multi]
+@grim_pipe_talk;
+
+[oploc1,grim_watchtower_mid_pipe]
+@grim_pipe_talk;
+
+[oploc1,grim_watchtower_mid_pipe_beard]
+@grim_pipe_talk;
+
+[opnpc1,grim_rupert_pipe]
+@grim_pipe_talk;
+
+[label,grim_pipe_talk]
+if (%grim_dwarfquest = 0) {
+    @grim_pipe_first;
+}
+if (%grim_beard_climb = 0 | %grim_beard_climb = 4) {
+    @grim_pipe_second;
+}
+~chatplayer("<p,neutral>Hello? Rupert?");
+~grim_pipe("<p,neutral>Eh? What? Oh! You don't have to use that anymore, old spoon! Climb up to speak to me!");
+~chatplayer("<p,neutral>Climb up how?");
+~grim_pipe("<p,neutral>Up my beard of course! It was your idea after all, old spinach.");
+
+[label,grim_pipe_first]
+~chatplayer("<p,neutral>Hello there!");
+~grim_pipe("<p,neutral>I say! Where on Gielinor did that voice come from?");
+~chatplayer("<p,neutral>Uh, hello there! Can you hear me?");
+~grim_pipe("<p,neutral>Why yes. Yes I can. My word. Is that...is that one of the gods? Guthix perhaps? Saradomin?");
+~chatplayer("<p,neutral>No, no. I'm not either of them.");
+~grim_pipe("<p,neutral>Egad! You're not...Zamorak...are you? I mean, uh...begging your pardon of course, my Lord. No offence intended!");
+~chatplayer("<p,neutral>Ha ha! No, I'm speaking to you through the pipe here! I'm at the bottom of your tower.");
+~grim_pipe("<p,neutral>Oh. Oh I see! Oh, yes. How clever! Remarkable idea! However did you think of that? Good show, old bean!");
+~chatplayer("<p,neutral>Who are you?");
+~grim_pipe("<p,neutral>Rupert the Beard. At your service, old fruit. What am I doing? Well, I guess I'm stuck in a matter of speaking. Dear me, yes! I'm stuck. And I speak in the King's speech, I'll have you know.");
+~chatplayer("<p,neutral>Really? Which king?");
+~grim_pipe("<p,neutral>Which K...? Why, THE King old spud! THE King! Only one worth mentioning in my opinion.");
+~chatplayer("<p,neutral>Hey, you're not related to Sir Tiffy by any chance are you?");
+~grim_pipe("<p,neutral>What? That namby pamby rincompoop? Not on your nelly! More fluff in the ears than sense, that man!");
+~chatplayer("<p,neutral>I see. Well is there anything I can do to help you up there?");
+~grim_pipe("<p,neutral>By Guthix, I know how you can help me!");
+~chatplayer("<p,neutral>Sure. What can I do?");
+~chatnpc_specific("Miazrqa", grim_miazrqa, "<p,neutral>Hey, what's that noise over there? Is someone there?");
+~grim_pipe("<p,neutral>Ye gods! We can't talk like this anymore. You need to find a way up to speak to me privately, old boot!");
+~chatplayer("<p,neutral>Why? I don't understand what's going on!");
+~grim_pipe("<p,neutral>What woman is a princess. She's holding me prisoner. If she sees you I will be in even more trouble and who knows what she'll do to you!");
+~chatplayer("<p,neutral>Right! Let me have a think, then!");
+%grim_dwarfspoken = 1;
+%grim_dwarfquest = 1;
+
+[label,grim_pipe_second]
+~chatplayer("<p,neutral>I think I might have an idea!");
+~grim_pipe("<p,neutral>Jolly good show, old bean! What do you suggest?");
+switch_int (~p_choice4("You could try and climb down.", 1, "I could try speaking to the princess.", 2, "I could kill the princess for you!", 3, "I could try and climb up.", 4)) {
+    case 1 :
+        ~chatplayer("<p,neutral>You could try and climb down.");
+        ~grim_pipe("<p,neutral>Climb down? What what what? It's miles! People are like little ants from up here...oh wait...no, that's just a line ants on the wall.");
+        ~chatplayer("<p,neutral>It's really not that far.");
+        ~grim_pipe("<p,neutral>Tish, posh and nonsense! You and your gangly long legs might be fine, but we dwarves are of shorter, stockier breed, old toothbrush!");
+        ~chatplayer("<p,neutral>So you won't try it then?");
+        ~grim_pipe("<p,neutral>Indeed, definitely and most indubitably not! Think of something else!");
+        ~chatplayer("<p,neutral>Right...");
+    case 2 :
+        ~chatplayer("<p,neutral>I could try speaking to the princess.");
+        ~grim_pipe("<p,neutral>Well, I suppose it wouldn't hurt to try, old socks! What would you say?");
+        ~chatplayer("<p,neutral>Well, I could try and get her to listen to reason, I suppose.");
+        ~grim_pipe("<p,neutral>Reason, eh? Hmmm. Well, you could give that a try.");
+    case 3 :
+        ~chatplayer("<p,neutral>I could kill the princess for you!");
+        ~grim_pipe("<p,neutral>What? Kill the princess?");
+        ~chatplayer("<p,neutral>Sure, she doesn't look so tough!");
+        ~grim_pipe("<p,neutral>What ever has gotten into your head, old war wound? Kill the princess. No, no, no. We don't do that sort of thing round here.");
+        ~chatplayer("<p,neutral>But she kidnapped you. Surely that makes her evil?");
+        ~grim_pipe("<p,neutral>Well, yes of course. In a manner of speaking, yes. But...but that still doesn't give us the right to go around lopping people's heads off because they're not very nice! No, there must be another way! Keep thinking!");
+        ~chatplayer("<p,neutral>Ok... But it would have been fun though, wouldn't it? Haha!");
+        ~grim_pipe("<p,neutral>Hmmm.");
+        ~chatplayer("<p,neutral>She would never have seen it coming! Blam!");
+        ~grim_pipe("<p,neutral>Yes, I get the idea. Now be a good sport and think of a better idea!");
+        ~chatplayer("<p,neutral>Right!");
+    case 4 :
+        @grim_pipe_climb_up;
+}
+
+[label,grim_pipe_climb_up]
+~chatplayer("<p,neutral>I could try and climb up.");
+~grim_pipe("<p,neutral>Hmm, a worthy endeavour I would say. Possibly with its merits. Yes, indeed. Now how will you get up here?");
+switch_int (~p_choice5("I could try and climb the walls.", 1, "I can fly!", 2, "There must be something down here that might help.", 3, "I could ask the princess!", 4, "Is there anything up there that can help?", 5)) {
+    case 1 :
+        ~chatplayer("<p,neutral>I could try and climb the walls.");
+        ~grim_pipe("<p,neutral>I don't know if that would work, old trousers. These walls are made from very smooth and flat stone. Excellent workmanship. Simply excellent.");
+        ~chatplayer("<p,neutral>I'm glad you're able to admire the architecture, but you're still stuck up there!");
+        ~grim_pipe("<p,neutral>Right you are, old pockets! Keep thinking! These are excellent ideas you're having!");
+    case 2 :
+        ~chatplayer("<p,neutral>I can fly!");
+        ~grim_pipe("<p,neutral>By Guthix and Saradomin, that's astounding! You are an absolute marvel! Can you really fly?");
+        ~chatplayer("<p,neutral>Well...er, no, sorry. I made that last bit up!");
+        ~grim_pipe("<p,neutral>I see. Not very sporting in the circumstances, was it?");
+        ~chatplayer("<p,neutral>Umm, no I guess not. Sorry about that.");
+    case 3 :
+        ~chatplayer("<p,neutral>There must be something down here that might help.");
+        ~grim_pipe("<p,neutral>I'm afraid I have no idea! It's a long way down as I said, so I can't see much from way up here!");
+        ~chatplayer("<p,neutral>I'm telling you, it's really not that high.");
+        ~grim_pipe("<p,neutral>Lies! Lies! Now can you see anything down there that might help, old chicken?");
+        ~chatplayer("<p,neutral>Not really, no.");
+    case 4 :
+        ~chatplayer("<p,neutral>I could ask the princess!");
+        ~grim_pipe("<p,neutral>Hang on, old underpants!...you're going to ask the princess to help you climb up this wall to see her prisoner.");
+        ~chatplayer("<p,neutral>You know, on second thought maybe that's not such a good idea after all.");
+        ~grim_pipe("<p,neutral>No, indeed. Indeed no.");
+        ~chatplayer("<p,neutral>Well, I could try and ask her to let you out, perhaps? You know, get her to listen to reason.");
+        ~grim_pipe("<p,neutral>Reason, eh? Hmmm. Well you could give that a try.");
+    case 5 :
+        ~chatplayer("<p,neutral>Is there anything up there that can help?");
+        ~grim_pipe("<p,neutral>Not really, old spoon. There's not much up here except for me and my beard. Ha ha!");
+        ~chatplayer("<p,neutral>Wait! That's it!");
+        ~grim_pipe("<p,neutral>What's it, old banana?");
+        ~chatplayer("<p,neutral>I can't believe I'm going to say this, but...Rupert, Rupert, let down your beard!");
+        ~grim_pipe("<p,neutral>Eh? Let down my beard? Have you lost it down there, old chum? Going a bit loopy?");
+        ~chatplayer("<p,neutral>No, Mean hang you beard down over the tower and I'll climb up it, ok?");
+        ~grim_pipe("<p,neutral>Ah ha ha! Excellent idea, old tomato! Here it comes then!");
+        %grim_beard_climb = 2;
+        ~grim_beard_up;
+}
+
+// ---- Rupert in the tower ----
+[opnpc1,grim_rupert_intower]
+@grim_rupert_talk;
+
+[opnpc1,grim_rupert_visible_intower]
+@grim_rupert_talk;
+
+[label,grim_rupert_talk]
+if (%grim_dwarfquest < 2) {
+    @grim_rupert_explain;
+}
+if (%grim_dwarfquest < 4) {
+    ~chatnpc_specific("Rupert the Beard", grim_rupert_visible_intower, "<p,neutral>Ahh, you're back. Have you spoken to the princess yet, old mushroom?");
+    ~chatplayer("<p,neutral>Oh, no I haven't had a chance yet. I'll be back when I have.");
+    ~grim_rupert("<p,neutral>Right you are then, old chestnut.");
+    return;
+}
+if (%grim_dwarfquest = 4) {
+    @grim_rupert_report;
+}
+if (%grim_dwarfquest = 6) {
+    @grim_rupert_helmet;
+}
+if (%grim_dwarfquest = 8) {
+    @grim_rupert_investigation;
+}
+~displaymessage(^dm_default);
+
+[label,grim_rupert_explain]
+~grim_rupert("<p,neutral>Aha! You made it. Well done, old sausage!");
+~chatplayer("<p,neutral>Yes, it was quite a climb, but you have a very strong beard.");
+~grim_rupert("<p,neutral>Indeed I do. Indeed I do.");
+~chatplayer("<p,neutral>So, what can I help you with?");
+~grim_rupert("<p,neutral>Ah! Straight to the point, eh, what? Good show old carrot, good show. Now let me explain. I'm in a bit of a fix right now. You see, the princess down there has this horrible relative who happens to be a witch.");
+~chatplayer("<p,neutral>A witch? Let me guess, would this witch be her evil stepmother?");
+~grim_rupert("<p,neutral>Stepmother? Ho! Good lord, no. No king in his right mind would marry a hag like that! No, this is her evil second-cousin, twice-removed.");
+~chatplayer("<p,neutral>I see. Go on.");
+~grim_rupert("<p,neutral>Right, well a young gnome friend of mine by the name of Winkin recently disappeared whilst delivering ogleroots to the market in Draynor.");
+~chatplayer("<p,neutral>Really? What happened to him?");
+~grim_rupert("<p,neutral>I don't know exactly, but someone told me he was last seen talking to a witch before he disappeared.");
+~chatplayer("<p,neutral>Ok, so how can I help?");
+~grim_rupert("<p,neutral>My investigations brought me to our friend the princess down there, old piñata. She's related to this witch, as I mentioned. I was...you know...showing a bit of interest in her to get her to give me information.");
+~chatplayer("<p,neutral>And then what happened?");
+~grim_rupert("<p,neutral>She invited me back to her 'tower', saying she would tell me all I wanted to know, and then as I walked in the door she slammed it shut behind me.");
+~chatplayer("<p,neutral>Goodness me! How rude!");
+~grim_rupert("<p,neutral>Yes, indeed! Rude indeed! Then, as I was hammering on the door I heard a hissing sound and smelt something strange. The next thing I remember is waking up to find my armour gone! That wench must have taken it!");
+~chatplayer("<p,neutral>Ok, let me go and talk to her for you, then.");
+~grim_rupert("<p,neutral>Excellent! Good show, old spice! Off you go then.");
+%grim_dwarfinformed = 1;
+%grim_dwarfquest = 2;
+~grim_beard_down;
+
+[label,grim_rupert_report]
+~chatplayer("<p,neutral>Hi Rupert.");
+~grim_rupert("<p,neutral>Ah! Welcome back, old curtains! How did it go with the old princess down there? Did she agree to let me out?");
+~chatplayer("<p,neutral>Sort of. She's asked me to do something for her first.");
+~grim_rupert("<p,neutral>Oh, right. What was that then, old parrot?");
+~chatplayer("<p,neutral>I have to find a gold pendant of hers that she lost in that witch's house south of Taverley.");
+~grim_rupert("<p,neutral>By all the gods! You have to go in there? You must be careful, Player. She's a willy one that witch, from what I've heard. No doubt there's all sorts of weird magics over there!");
+~chatplayer("<p,neutral>Don't worry, I'll be careful. I've been in there once before, so I know what's there.");
+~grim_rupert("<p,neutral>You've been in there? Goodness me! What did you see? Did you see a gnome in there anywhere?");
+~chatplayer("<p,neutral>No, I don't think so. I would have remembered. I was looking for a ball for a boy who had lost it in the witch's garden.");
+~grim_rupert("<p,neutral>Hmm, he was probably lucky that was all he lost with all that weird magic going on, eh?");
+~chatplayer("<p,neutral>Yes, quite. I'll see what I can find out though.");
+~grim_rupert("<p,neutral>Ah! Good show, old kebab! I'll wait here for you. But don't be long. Who knows what the princess will do to me next!");
+%grim_dwarfquest = 5;
+
+// ---- Miazrqa ----
+[opnpc1,grim_miazrqa]
+facesquare(npc_coord);
+if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) {
+    npc_setmode(playerfaceclose);
+}
+@grim_miaz_talk;
+
+[label,grim_miaz_talk]
+switch_int (%grim_dwarfquest) {
+    case 0 :
+        ~chatplayer("<p,neutral>Hello there.");
+        ~grim_miaz("<p,neutral>Oh, hello.");
+        ~chatplayer("<p,neutral>Who are you?");
+        ~grim_miaz("<p,neutral>Who am I? Why, how impertinent! I am a princess and I will be spoken to like one. Now be off with you. I have no time for scruffy adventurers like yourself!");
+        ~chatplayer("<p,neutral>Uh, ok. Never mind then!");
+    case 1 :
+        ~chatplayer("<p,neutral>Excuse me?");
+        ~grim_miaz("<p,neutral>You there! Young scrub! Was that you making all that noise back there? Well? Speak up now.");
+        ~chatplayer("<p,neutral>Noise? What noise? I didn't hear any noise.");
+        ~grim_miaz("<p,neutral>Well I distinctly heard voices at least! In any case, keep away from my tower.");
+        ~chatplayer("<p,neutral>You're not very nice, are you?");
+        ~grim_miaz("<p,neutral>I am a princess. I don't have to be nice.");
+        ~chatplayer("<p,neutral>I thought princesses were usually kind and loving and graceful?");
+        ~grim_miaz("<p,neutral>Ha! This isn't a fairytale, you know. This is a rea...well, it's real life!");
+        ~chatplayer("<p,neutral>I see. Well I think I had better go then.");
+        ~grim_miaz("<p,neutral>Yes, and stay away from my dwar...uh...tower!");
+    case 2 :
+        ~chatplayer("<p,neutral>Pardon me...?");
+        ~grim_miaz("<p,neutral>Yes? Please make it quick, I am waiting for someone.");
+        ~chatplayer("<p,neutral>Oh, really? Who are you waiting for? Maybe I've met them?");
+        ~grim_miaz("<p,neutral>You think so? Ha! Although you'd most likely remember if you had met this person. If you must know, I am waiting for a relative of mine to arrive.");
+        ~chatplayer("<p,neutral>Oh, okay. Can I ask you something?");
+        ~grim_miaz("<p,neutral>I suppose so.");
+        ~chatplayer("<p,neutral>I notice you have a dwarf in the tower here. I was wondering why he is locked in there?");
+        ~grim_miaz("<p,neutral>You are a nosy young person! Well, if you must know, he's in there because I have caught him for someone.");
+        ~chatplayer("<p,neutral>Oh, who's that then?");
+        ~grim_miaz("<p,neutral>I am not at liberty to say. In any case, this dwarf was caught spying and snooping and that sort of thing is not taken lightly.");
+        ~chatplayer("<p,neutral>But he seems like a very nice person to me. A bit odd perhaps, but couldn't you let him go?");
+        ~grim_miaz("<p,neutral>No, I don't think so. I will be nicely rewarded for catching him.");
+        ~chatplayer("<p,neutral>Oh go on. Please?");
+        ~grim_miaz("<p,neutral>Hmm, well as you asked nicely. Ok then.");
+        ~chatplayer("<p,neutral>Really?");
+        ~grim_miaz("<p,neutral>No! Now please leave. You're annoying me!");
+    case 3 :
+        @grim_miaz_inside;
+    case 4 :
+        if (%grim_listentoreason = 1) {
+            ~displaymessage(^dm_default);
+            return;
+        }
+        // T: "if the above dialogue is terminated prematurely".
+        ~chatplayer("<p,neutral>Please can you repeat that last bit? A flock of noisy birds flew overhead there and I couldn't hear you.");
+        ~grim_miaz("<p,neutral>I see. How ghastly. Let me continue.");
+        @grim_miaz_menu;
+    case 5 :
+        if (inv_total(inv, grim_pendant) > 0) {
+            @grim_miaz_pendant;
+        }
+        ~displaymessage(^dm_default);
+    case 7 :
+        @grim_miaz_investigation;
+    case default :
+        ~displaymessage(^dm_default);
+}
+
+[label,grim_miaz_inside]
+~chatplayer("<p,neutral>Pardon me, your ladyship.");
+~grim_miaz("<p,neutral>Ah! What nice manners. It's so hard to find decently mannered young people these days. My name is Princess Miazrqa.");
+~chatplayer("<p,neutral>Pleased to meet you Princess Miarz...er...Mizaz...Miquipzi...Marzipan?");
+~grim_miaz("<p,neutral>Miazrqa. With a silent Q.");
+~chatplayer("<p,neutral>Oh. Ok, I see. That's an unusual name. Where is it from?");
+~grim_miaz("<p,neutral>My birth certificate. Now how can I be of help?");
+~chatplayer("<p,neutral>I happen to notice that there is a slightly embarrassing looking dwarf in the tower there.");
+~grim_miaz("<p,neutral>Yes, that's right. I'm waiting for him to be collected by someone.");
+switch_int (~p_choice4("Your first-cousin, once removed?", 1, "Your second-cousin, once removed?", 2, "Your first-cousin, twice removed?", 3, "Your second-cousin, twice removed?", 4)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Your first-cousin, once removed?");
+        @grim_miaz_wrong;
+    case 2 :
+        ~chatplayer("<p,neutral>Your second-cousin, once removed?");
+        @grim_miaz_wrong;
+    case 3 :
+        ~chatplayer("<p,neutral>Your first-cousin, twice removed?");
+        @grim_miaz_wrong;
+}
+~chatplayer("<p,neutral>Your second-cousin, twice removed?");
+~grim_miaz("<p,neutral>Why yes! That was a very clever guess indeed! She's actually a very powerful witch. Now allow me to reward you in some way as I am feeling generous. My second-cousin is always telling me that knowledge is power, so here is a bit of knowledge for you...");
+// T: this part is for a player who has already spoken to Grimgnash (grim_storyline is set by
+// his story); T has no line for one who has not.
+if (%grim_storyline ! 0) {
+    ~grim_miaz("<p,neutral>As I said, my cousin is a witch but she is also a lover of music. She has a lovely gramophone and keeps a piano in her basement - why? I have no idea - but you may find it interesting to examine.");
+    ~chatplayer("<p,neutral>What's so special about it? I've seen pianos all over the place.");
+    ~grim_miaz("<p,neutral>I don't really know. I know my cousin goes on about that piano a lot, but I've played on it many times and I can't figure out why she likes it so much.");
+    ~chatplayer("<p,neutral>I see. Thank you for that...er...useful knowledge.");
+}
+~grim_miaz("<p,neutral>Now as I was saying, my second-cousin, twice-removed is coming to collect the dwarf. She will find out why he's been snooping around. She has most...persuasive methods.");
+~chatplayer("<p,neutral>Yes, that's actually why I came to speak with you. I was wondering if you couldn't let Rupert go? He's a nice fellow and I can't think he'd have done anything wrong.");
+~grim_miaz("<p,neutral>Ha! That won't matter to my cousin. She values her privacy above all else, you see.");
+~chatplayer("<p,neutral>Surely there must be something that will change your mind? Is there anything you want?");
+~grim_miaz("<p,neutral>Hmmm...well I suppose there is something you can do for me that will change my mind.");
+~chatplayer("<p,neutral>Ok, what's that?");
+~grim_miaz("<p,neutral>I was at my second-cousin's house just the other day when I suddenly dropped a very valuable pendant that I was wearing. The chain must have broken, you see.");
+~chatplayer("<p,neutral>Ok, go on.");
+~grim_miaz("<p,neutral>Well, no sooner had it touched the ground when all of a sudden a mouse ran out from a hole in the wall. It took my pendant in its teeth and disappeared back inside its hole. As I'm sure you will believe, I was most upset as the pendant was a gift from my mother. I simply must get it back somehow.");
+~chatplayer("<p,neutral>So you would like me to find it for you?");
+~grim_miaz("<p,neutral>Oh, yes please! It means so much to me. If you are able to find the pendant for me, I will let your dwarf friend go.");
+~chatplayer("<p,neutral>Very well, I will find it for you.");
+%grim_dwarfquest = 4;
+@grim_miaz_menu;
+
+[label,grim_miaz_wrong]
+~grim_miaz("<p,neutral>No. You shouldn't guess answers like that. It's not very becoming. She is my second-cousin, twice removed and she is also a very powerful witch who could turn you into something nasty!");
+
+[label,grim_miaz_menu]
+switch_int (~p_choice5("Where is your second-cousin's house?", 1, "What does your pendant look like?", 2, "Where are you the princess of exactly?", 3, "I need a key for the house.", 4, "I should be off, I think.", 5)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Where is your second-cousin's house?");
+        ~grim_miaz("<p,neutral>It's not far to the west of here, south of Taverely village. It has a beautiful long garden - you can't miss it!");
+        ~chatplayer("<p,neutral>Hey! I know that house! I rescued some little kid's ball from there!");
+        ~grim_miaz("<p,neutral>That was you? Oh, my cousin was absolutely furious when she found out about that! She went on about it for ages and even made her hair turn a quite ghastly green colour!");
+        ~chatplayer("<p,neutral>Oh dear.");
+        ~grim_miaz("<p,neutral>Well I suggest you be extra careful when you look for my pendant then.");
+        @grim_miaz_menu;
+    case 2 :
+        ~chatplayer("<p,neutral>What does your pendant look like?");
+        ~grim_miaz("<p,neutral>It's a lovely gold pendant.");
+        ~chatplayer("<p,neutral>Is it particularly valuable?");
+        ~grim_miaz("<p,neutral>Only to me really, it's not worth much and isn't magical, but it has a lot of sentimental value. It was my mother's pendant. She gave it to me on my tenth birthday.");
+        @grim_miaz_menu;
+    case 3 :
+        ~chatplayer("<p,neutral>Where are you the princess of exactly?");
+        ~grim_miaz("<p,neutral>I am the daughter of a great and powerful king. In a land far, far away.");
+        ~chatplayer("<p,neutral>How far, exactly?");
+        ~grim_miaz("<p,neutral>Far, far.");
+        ~chatplayer("<p,neutral>Oh. What's the place called?");
+        ~grim_miaz("<p,neutral>Asgarnia.");
+        ~chatplayer("<p,neutral>Asgarnia? Aren't we in Asgarnia?");
+        ~grim_miaz("<p,neutral>Well...yes, I suppose, but that doesn't mean it's not far, far away from somewhere else.");
+        ~chatplayer("<p,neutral>Uh...I see.");
+        ~grim_miaz("<p,neutral>I am the great niece of King Vallance himself.");
+        ~chatplayer("<p,neutral>How impressive!");
+        ~grim_miaz("<p,neutral>Yes, it is, isn't it? Now was there anything else?");
+        @grim_miaz_menu;
+    case 4 :
+        ~chatplayer("<p,neutral>I need a key for the house.");
+        ~grim_miaz("<p,neutral>Of course. You may have one of my spare keys.");
+        ~chatplayer("<p,neutral>Thanks very much.");
+        // T gives the receiving as an action with no box text, so none is invented.
+        if (inv_freespace(inv) = 0) {
+            ~displaymessage(^dm_invspace);
+        } else {
+            inv_add(inv, witches_doorkey, 1);
+        }
+        @grim_miaz_menu;
+    case 5 :
+        ~chatplayer("<p,neutral>I should be off, I think.");
+        ~grim_miaz("<p,neutral>Very well. Good luck with finding my pendant.");
+        %grim_listentoreason = 1;
+}

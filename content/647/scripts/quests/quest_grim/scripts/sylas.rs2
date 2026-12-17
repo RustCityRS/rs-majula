@@ -1,0 +1,127 @@
+// Sylas, at (2912,3379) in n45_52: the quest's start and the talk after it. Every line is T's
+// (the quest's transcript page, undated, the only source; Player is the player's name).
+// No source found: any chathead expression (T has none), so every line is neutral.
+
+[opnpc1,grim_sylas]
+switch_int (%grim_quest) {
+    case ^grim_not_started : @grim_sylas_start;
+    case ^grim_complete : @grim_sylas_after;
+    case default : @grim_sylas_progress;
+}
+
+[label,grim_sylas_start]
+if (~grim_has_requirements = false) {
+    ~chatplayer("<p,neutral>Hello!");
+    ~chatnpc("<p,neutral>Can't talk! Things to collect, magic beans to plant!");
+    ~chatplayer("<p,neutral>Uh...okay, goodbye.");
+    return;
+}
+~chatplayer("<p,neutral>Hello there. My name's <displayname()>.");
+~chatnpc("<p,neutral>Ahhh, good day young adventurer. A good day indeed! Sylas is the name. It is lucky for you that you met me.");
+~chatplayer("<p,neutral>Why, what do you mean?");
+~chatnpc("<p,neutral>Well it just so happens, <displayname()> that I have something you simply must have!");
+~grim_set_progress(^grim_started);
+~chatplayer("<p,neutral>Really? What is it?");
+~chatnpc("<p,neutral>Beans, my friend! Beans!");
+~chatplayer("<p,neutral>Why would I want beans exactly? I mean, beans are good, of course, but I'm pretty sure I can get them anywhere.");
+~chatnpc("<p,neutral>Ahhh, but not beans like this, young <displayname()>. No, not at all! There 'magic' beans.");
+~chatplayer("<p,neutral>Ok then. So what do they do exactly?");
+~chatnpc("<p,neutral>Ah excellent question! Excellent question indeed! What do they do? What do they do? Yes, yes! A most excellent question!");
+~chatplayer("<p,neutral>O...kay. So, are you going to tell me what they do?");
+~chatnpc("<p,neutral>You must plant them in the ground. Water them well. Then the magic will work, it's...er...magic...yes! Plant them, <displayname()>.");
+~chatplayer("<p,neutral>So, can I have the beans then?");
+~chatnpc("<p,neutral>All in good time, my excitable young friend. All in good time. Few things in this world are free, you know, and beans - magical or otherwise - are no exception!");
+~chatplayer("<p,neutral>So, how much gold do you want for the beans, if I decide to buy them?");
+~chatnpc("<p,neutral>Ah, well you see now I am a collector of rare and unusual trinkets and objects. Not much in value, but very important to me.");
+~chatplayer("<p,neutral>Oh, I see. Ok then.");
+~chatnpc("<p,neutral>Right, well I think that for the magic beans, I will need something magical back and I know just the right items that would help my collection.");
+~chatplayer("<p,neutral>Ok, so if I get these items, you will trade them for the beans. Is that right?");
+~chatnpc("<p,neutral>Yes! Excellent! You do catch on quick! I can see that we will become great business partners indeed. Oh, yes. Yes indeed! Hmm-ha! Yes.");
+~chatplayer("<p,neutral>What items do you need me to find then - assuming I still want those beans of course. Not that do, but I might.");
+~chatnpc("<p,neutral>Well, there are two. The first item should be nice and simple for you to get for me. I want a griffin feather. Now, this is not just any feather, this one is special.");
+~chatplayer("<p,neutral>What's so special about it?");
+~chatnpc("<p,neutral>There is a griffin names Grimgnash who lives in a nest on one of the peaks of White Wolf Mountain. It is one of his feathers that I want. But although this task should be easy, you must be careful <displayname()>. Grimgnash has very bad temper and even sharper claws!");
+~chatplayer("<p,neutral>Ok, thanks for the advice.");
+@grim_sylas_menu;
+
+// T: the menu loops until "I should be off, I think.".
+[label,grim_sylas_menu]
+switch_int (~p_choice5("What do you need the feather for?", 1, "How do I find Grimgnash again?", 2, "What's the other item I need to find?", 3, "Do you have any weird items in your collection?", 4, "I should be off, I think.", 5)) {
+    case 1 : @grim_sylas_feather;
+    case 2 : @grim_sylas_grimgnash;
+    case 3 : @grim_sylas_helmet;
+    case 4 : @grim_sylas_items;
+    case default :
+        ~chatplayer("<p,neutral>I should be off, I think.");
+        ~chatnpc("<p,neutral>Excellent, excellent! Best of luck then, my friend. I'll be right here waiting for you to return.");
+}
+
+[label,grim_sylas_feather]
+~chatplayer("<p,neutral>What do you need the feather for?");
+~chatnpc("<p,neutral>I told you, <displayname()>. It is for my collection of magical items and trinkets, weird and wonderful thereof.");
+~chatplayer("<p,neutral>Thereof?");
+~chatnpc("<p,neutral>Yes, I was quite happy with that word. I think it went rather well in that last sentence, don't you?");
+~chatplayer("<p,neutral>I guess. If you say so.");
+~chatnpc("<p,neutral>Yes, Excellent! Now...er...was there anything else?");
+@grim_sylas_menu;
+
+[label,grim_sylas_grimgnash]
+~chatplayer("<p,neutral>How do I find Grimgnash again?");
+~chatnpc("<p,neutral>When he's not chewing on some poor soul's bones or raining terror on an unsuspecting village, he can be found in his nest, atop White Wolf Mountain.");
+~chatplayer("<p,neutral>Excuse me...say what now? He chews people's bones? I thought you said this was an easy task?");
+~chatnpc("<p,neutral>Oh, I daresay he has to eat sometimes. But I don't think he'd take too much fancy for you. Not much meat on you at all. Oh dear me, no!");
+~chatplayer("<p,neutral>You know, I'm not sure that was even a compliment.");
+~chatnpc("<p,neutral>I'm sure it was meant to be! Don't worry, <displayname()>, you'll be fine. Now was there anything else?");
+@grim_sylas_menu;
+
+[label,grim_sylas_helmet]
+~chatplayer("<p,neutral>What's the other item I need to find?");
+~chatnpc("<p,neutral>Right, well, the second item is this. I know of a dwarf named Rupert the Beard who has a very fine dwarven helmet. I'd like you to see if you can obtain it for me.");
+~chatplayer("<p,neutral>Ok. Where can I find him?");
+~chatnpc("<p,neutral>Travel north-east from here and between the Goblin Village and Ice Mountain you will find Rupert in a tower there.");
+~chatplayer("<p,neutral>Ok, that seems simple enough. I'll get the helmet for you as well.");
+~chatnpc("<p,neutral>Excellent! Yes, yes. Now was there anything else?");
+@grim_sylas_menu;
+
+[label,grim_sylas_items]
+~chatplayer("<p,neutral>Do you have any weird items in your collection?");
+~chatnpc("<p,neutral>Haha! Weird items? Oh yes. Yes indeed! Yes. Many items. Many items. Yes.");
+~chatplayer("<p,neutral>Ummm...I see. Well, can you tell me about any of them?");
+~chatnpc("<p,neutral>Hmm. Well let's see now. I have the second eye of a mutant two-eyed cyclops. That was a rare find indeed! And at a tidy price too!");
+~chatplayer("<p,neutral>A two-eyed cyclops? Uh...wouldn't that be a normal giant perhaps?");
+~chatnpc("<p,neutral>Whatever do you mean? How many mutant two-eyed cyclops do you think are out there? Not many, I'd wager!");
+~chatplayer("<p,neutral>Umm...no, I guess not. Well, what else do you have?");
+~chatnpc("<p,neutral>Ah, well I'm glad you asked. My most prized possession to date: Through my connections, I managed to acquire a horn-less Unicorn!");
+~chatplayer("<p,neutral>Really? That's amazing! A Unicorn without a horn?");
+~chatnpc("<p,neutral>Yes. Yes indeed! Indeed yes! And I'm very proud of it, too! It was an exceptionally lucky find, I must say!");
+~chatplayer("<p,neutral>I expect so. Well, on to other things for now then, I guess.");
+~chatnpc("<p,neutral>Of course. Was there anything else you wanted?");
+@grim_sylas_menu;
+
+// T: the quest's talks between the start and the end are the later parts'.
+// No source found yet: Sylas's talk while the quest is under way (the later parts fill it).
+[label,grim_sylas_progress]
+if (%grim_given_feather = 0 & inv_total(inv, grim_griffin_feather) > 0) {
+    ~chatplayer("<p,neutral>Hi, Sylas. I have Grimgnash's feather for you.");
+    inv_del(inv, grim_griffin_feather, 1);
+    %grim_given_feather = 1;
+    ~chatnpc("<p,neutral>Ah! Good work. Let me take that from you then. I still need you to find Rupert the Beard's Helmet for me.");
+    ~chatplayer("<p,neutral>Ok, I'll get that next. I have a question or two I would like to ask you.");
+    ~chatnpc("<p,neutral>Of course. Go ahead.");
+    @grim_sylas_menu;
+}
+if (%grim_given_feather = 1 & %grim_dwarfquest < 10 & inv_total(inv, grim_helmet) > 0) {
+    @grim_sylas_beans;
+}
+if (%grim_dwarfquest >= 10 & %grim_stalk_state >= 2 & %grim_giant_dead = 0) {
+    @grim_sylas_planted;
+}
+if_close;
+
+[label,grim_sylas_after]
+~chatplayer("<p,neutral>Hello Sylas.");
+~chatnpc("<p,neutral>Ah, <displayname()>! Good to see you again.");
+~chatplayer("<p,neutral>How is the collection going now?");
+~chatnpc("<p,neutral>Thank you for finding the golden goblin for me. I am the envy of the collector's group. I can't thank you enough.");
+~chatplayer("<p,neutral>I'm just happy that I could help. Goodbye!");
+~chatnpc("<p,neutral>Goodbye.");

@@ -1,0 +1,265 @@
+// Grimgnash, the griffin on White Wolf Mountain, and the feather Sylas wants. Sources: C is cache
+// 786 (the npcs grim_grimgnash_awake/grim_grimgnash, the locs grim_grimnash_multi/_sleeping and
+// grim_feather_pile, varpbits grim_storyline, grim_griffin_asleep, grim_given_feather), W the
+// 2011 wiki's Grim Tales (revid 535624, 2011-05-21; the story's right answers in order, "steal a
+// feather from the pile next to his nest", "he will hit for 100-200 life points"), T the quest's
+// transcript page (undated, the only source for the lines; Player is the player's name).
+// Where T has "transcript missing", no line is invented: the player's own option is said and the
+// answer is treated as W's list does (not on the list = wrong = a peck). The chathead expression
+// is neutral throughout (T has none).
+
+// Grimgnash is an npc (C spawns grim_grimgnash, which shows grim_grimgnash_awake while
+// grim_griffin_asleep is 0) and a loc (grim_grimnash_multi, which shows grim_grimnash_sleeping
+// while it is 1): both reach the same talk.
+[opnpc1,grim_grimgnash_awake]
+facesquare(npc_coord);
+if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) {
+    npc_setmode(playerfaceclose);
+}
+@grim_grimgnash_talk;
+
+[opnpc1,grim_grimgnash]
+facesquare(npc_coord);
+if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) {
+    npc_setmode(playerfaceclose);
+}
+@grim_grimgnash_talk;
+
+[oploc1,grim_grimnash_multi]
+@grim_grimgnash_talk;
+
+[oploc1,grim_grimnash_sleeping]
+@grim_grimgnash_talk;
+
+// A Grimgnash line: the box does not need him to be the active npc, so the loc reaches it too.
+[proc,grim_gnash](string $string)
+split_init($string, 380, 4, q8_full)
+def_int $page = 0
+def_int $pagetotal = split_pagecount
+while ($page < $pagetotal) {
+    ~chatnpc_page("Grimgnash", grim_grimgnash_awake, $page)
+    p_pausebutton
+    if_close
+    $page = calc($page + 1)
+}
+
+// W: "he will hit for 100-200 life points"; the damage is in life points (damage.rs2), so 100 to
+// 200. T: the pecks' two boxes.
+[proc,grim_gnash_peck]
+mes("Grimgnash pecks you, taking away some life points.");
+queue(damage_player, 0, calc(100 + random(101)));
+
+[label,grim_grimgnash_talk]
+if (%grim_griffin_asleep = 1) {
+    ~mesbox("Grimgnash looks like he's sleeping nicely. It would probably be dangerous to your health to try and wake him up now!");
+    return;
+}
+if (%grim_storyline = 0) {
+    ~chatplayer("<p,neutral>Uh...hello?");
+    ~grim_gnash("<p,neutral>Human? Human come to Grimgnash? Grimgnash pleased! Grimgnash hungry!");
+    ~chatplayer("<p,neutral>No, wait! I didn't come to be eaten!");
+    ~grim_gnash("<p,neutral>What human come for then? Grimgnash tired and hungry. Be quick, human. Answer Grimgnash before Grimgnash eats your legs!");
+    ~chatplayer("<p,neutral>Uh...uh...");
+    @grim_grimgnash_first;
+}
+// T: "Trying to talk to Grimgnash again, before the advancing dialogue is selected".
+~grim_gnash("<p,neutral>Human toothpick dares to approach Grimgnash again after what human just say? Why human disturb Grimgnash? Human have death wish?");
+~chatplayer("<p,neutral>No, wait! I was wondering if perhaps I could help you at all. You said you couldn't sleep. Is there anything I can do?");
+~grim_gnash("<p,neutral>Human help Grimgnash sleep? This good. Grimgnash let human help.");
+~chatplayer("<p,neutral>Ok. What can I do?");
+~grim_gnash("<p,neutral>Hmm. When Grimgnash little grifflet, Grimgnash's mother-griff used to tell bedtime story to Grimgnash.");
+@grim_grimgnash_tell;
+
+[label,grim_grimgnash_first]
+switch_int (~p_choice3("I have come for your magic feather!", 1, "Do you have any quests for me?", 2, "I heard you were a great and mighty Griffin!", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>I have come for your magic feather!");
+        ~grim_gnash("<p,neutral>Grimgnash's feather? Human come to steal feather? How dare human! Puny, scrawny little morsel! Grimgnash should eat human, where human stands!");
+        ~grim_gnash_peck;
+    case 2 :
+        ~chatplayer("<p,neutral>Do you have any quests for me?");
+        ~grim_gnash("<p,neutral>Quests? Quests? Human morsel wants a quest from Grimgnash? Human think Grimgnash is drunken dwarf or lazy ork? Grimgnash not gives quests! Grimgnash tired and hungry and will eat little bite-size human!");
+        ~chatplayer("<p,neutral>Argh!");
+        ~grim_gnash_peck;
+        ~mesbox("Grimgnash lashes out at you and recoil backwards in pain. You must be more careful what you say. Grimgnash could eat you any moment!");
+    case default :
+        ~chatplayer("<p,neutral>I heard you were a great and mighty Griffin!");
+        ~grim_gnash("<p,neutral>Hah! Human hears right about Grimgnash! Grimgnash great and mighty griffin! Now what human want? Grimgnash tired and can't sleep. Wolves make awful howling racket. Keep Grimgnash up all night.");
+        ~chatplayer("<p,neutral>Perhaps I can help you get to sleep in some way. Is there anything I can do?");
+        ~grim_gnash("<p,neutral>Hmm. When Grimgnash little grifflet, Grimgnash's mother-griff used to tell bedtime story to Grimgnash. That always help Grimgnash sleep.");
+        ~chatplayer("<p,neutral>So you want me to tell you a bed-time story, is that right?");
+        ~grim_gnash("<p,neutral>Yes! Grimgnash like stories!");
+        ~chatplayer("<p,neutral>Right, well I'm sure that shouldn't be too hard. I know lots of stories!");
+        ~grim_gnash("<p,neutral>Good. Grimgnash like stories. Lots of death and fire and destruction! Grimgnash ready!");
+        ~chatplayer("<p,neutral>Death and fire?...ok then. Let me see...");
+        ~grim_gnash("<p,neutral>And make story good. Otherwise, if no sleep, Grimgnash more hungry!");
+        ~chatplayer("<p,neutral>Ok!");
+        %grim_storyline = 1;
+        @grim_grimgnash_tell;
+}
+
+// The wrong answer's closing boxes (T's wording of the peck box).
+[proc,grim_gnash_wrong]
+~grim_gnash_peck;
+~mesbox("Grimgnash lashes out at you and you recoil backwards in pain. You must be more careful what you say. Grimgnash could eat you at any moment!");
+
+// The story: W's right answers are the 2nd option, the 4th, the 4th (insane), the 4th (hair),
+// the 4th (strangle) and any of the last four.
+[label,grim_grimgnash_tell]
+switch_int (~p_choice4("There once was a king named Roland.", 1, "There once was a princess named Esmerelda.", 2, "There once was a little bunny called Flumper.", 3, "There once was a graveyard filled with undead.", 4)) {
+    case 1 :
+        ~chatplayer("<p,neutral>There once was a king named Roland.");
+        ~grim_gnash("<p,neutral>Gaah! This sound like boring story! Maybe Grimgnash eat you instead, yes?");
+        ~chatplayer("<p,neutral>What? No! Wait, I got that a bit wrong! Sorry. What I meant was...");
+        @grim_grimgnash_tell;
+    case 2 :
+        ~chatplayer("<p,neutral>There once was a princess named Esmerelda.");
+        ~grim_gnash("<p,neutral>Urgh! Grimgnash hate princesses. They bones and no meat. Need eating more, Grimgnash thinks. Speak of eating, Grimgnash maybe eat you instead of story!");
+        ~grim_gnash_wrong;
+    case 3 :
+        ~chatplayer("<p,neutral>There once was a little bunny called Flumper.");
+        ~grim_gnash("<p,neutral>Bunnies? Bunnies!? Grimgnash hate this story! This story smell worse than Grimgnash's feet. Stupid human tell awful story! Make Grimgnash more hungry than ever!");
+        ~grim_gnash_wrong;
+    case default :
+        ~chatplayer("<p,neutral>There once was a graveyard filled with undead.");
+        ~grim_gnash("<p,neutral>Graveyard is good place for story, is undeads all horrible and ugly?");
+        ~chatplayer("<p,neutral>Uh..yes..yes I suppose they could be.");
+        ~grim_gnash("<p,neutral>Grimgnash like this story. Go on. Go on.");
+        @grim_grimgnash_skeleton;
+}
+
+[label,grim_grimgnash_skeleton]
+switch_int (~p_choice4("There lived a skeleton named Grimgnash.", 1, "There lived a skeleton named Boney.", 2, "There lived a skeleton named Harry.", 3, "There lived a skeleton named Skullrot.", 4)) {
+    case 1 :
+        ~chatplayer("<p,neutral>There lived a skeleton named Grimgnash.");
+        ~grim_gnash("<p,neutral>Grimgnash? That Grimgnash's name! Not stupid skeleton's name! How skeleton have Grimgnash's name?");
+        ~chatplayer("<p,neutral>Oh, wait! Sorry! I got that bit wrong there. I was thinking of your name. My mistake! What I meant was..");
+        @grim_grimgnash_skeleton;
+    case 2 :
+        ~chatplayer("<p,neutral>There lived a skeleton named Boney.");
+        ~grim_gnash("<p,neutral>Boney? That stupid name for skeleton. Of course he boney. Human think Grimgnash stupid? Human make fun of Grimgnash? Grimgnash think human look better in Grimgnash's belly!");
+        ~chatplayer("<p,neutral>No wait...I...");
+        ~grim_gnash_wrong;
+    case 3 :
+        ~chatplayer("<p,neutral>There lived a skeleton named Harry.");
+        ~grim_gnash("<p,neutral>What kind of name Harry for skeleton? That stupid name. How many skeletons called Harry you meet?");
+        ~chatplayer("<p,neutral>Uh, I've not recently...");
+        ~grim_gnash("<p,neutral>Grimgnash think Grimgnash just eat you instead of story!");
+        ~grim_gnash_wrong;
+    case default :
+        ~chatplayer("<p,neutral>There lived a skeleton named Skullrot.");
+        ~grim_gnash("<p,neutral>Oh yes! Skullrot. That great name! Grimgnash like that name. Maybe Grimgnash call himself Grimgnash skullrotter? What human think?");
+        ~chatplayer("<p,neutral>I...er..I'm sure nobody would disagree with you.");
+        ~grim_gnash("<p,neutral>Yes. Grimgnash Skullrotter. Grimgnash like that very much. What happen next? This good story...for human.");
+        ~chatplayer("<p,neutral>Thank you.");
+        @grim_grimgnash_mood;
+}
+
+// "Skullrot was happy!" and "Skullrot was sad!": T has the player's line and "transcript missing".
+[label,grim_grimgnash_mood]
+switch_int (~p_choice4("Skullrot was happy!", 1, "Skullrot was sad!", 2, "Skullrot was angry!", 3, "Skullrot was insane!", 4)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Skullrot was happy!");
+        ~grim_gnash_wrong;
+    case 2 :
+        ~chatplayer("<p,neutral>Skullrot was sad!");
+        ~grim_gnash_wrong;
+    case 3 :
+        ~chatplayer("<p,neutral>Skullrot was angry!");
+        ~grim_gnash("<p,neutral>What Skullrot angry about?");
+        ~chatplayer("<p,neutral>Uh...he was angry because...er...he had a headache?");
+        ~grim_gnash("<p,neutral>A headache? That daft idea. Skeletons have nothing in head to ache. Grimgnash think human is making story up. Not real story like mother-griff used to tell. Grimgnash just eat human instead!");
+        ~chatplayer("<p,neutral>Oww!");
+        ~grim_gnash_wrong;
+    case default :
+        ~chatplayer("<p,neutral>Skullrot was insane!");
+        ~grim_gnash("<p,neutral>Yes, insane! Grimgnash like that word! Grimgnash mother always say Grimgnash's daddy insane. Grimgnash's daddy eat own claws. Grimgnash laughed.");
+        ~mesbox("Grimgnash cackles in what you can only imagine must be a griffin's laugh.");
+        ~chatplayer("<p,neutral>That's...lovely. Uh...shall I continue?");
+        ~grim_gnash("<p,neutral>Yes! Grimgnash liking this story now! Go on!");
+        ~chatplayer("<p,neutral>Ok, then. So Skullrot was completely insane. He was off his rocket. One noodle short of a bowl of spaghetti. Not quite all there. Anyway, he was out haunting his graveyard one day when he came across a small gnome.");
+        ~grim_gnash("<p,neutral>Grimgnash not like gnomes. They stringy and chewy and they not have much meat for Grimgnash's belly.");
+        ~chatplayer("<p,neutral>Uh, I'm sorry to hear that. Anyway, this poor gnome had somehow got his foot stuck under a fallen gravestone.");
+        @grim_grimgnash_gravestone;
+}
+
+[label,grim_grimgnash_gravestone]
+switch_int (~p_choice4("Skullrot lifted the gravestone off.", 1, "Skullrot laughed at the gnome.", 2, "Skullrot left the gnome there to die.", 3, "Skullrot hungrily grabbed the gnome's hair.", 4)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Skullrot lifted the gravestone off.");
+        ~grim_gnash_wrong;
+    case 2 :
+        ~chatplayer("<p,neutral>Skullrot laughed at the gnome.");
+        ~chatplayer("<p,neutral>In fact, he laughed so hard that he fell backwards into an empty grave and was never seen again. The end.");
+        ~grim_gnash("<p,neutral>Graah! That good stor... wait. What happen to gnome?");
+        ~chatplayer("<p,neutral>Eh? Oh, well without Skullrot there he was able to get himself free again and ran away, vowing never to return to the graveyard ever again.");
+        ~grim_gnash("<p,neutral>What?! Little bite-size gnome runs away? That not good ending! Gnome should be mashed by something like... something like Grimgnash! Stupid human get eaten now!");
+        ~grim_gnash_wrong;
+    case 3 :
+        ~chatplayer("<p,neutral>Skullrot left the gnome there to die. So the gnome, thinking this was his chance, found a log to lever the stone off his foot and he scarpered away quickly.");
+        ~grim_gnash("<p,neutral>What?! Gnome snack gets away? That stupid. That not good story! Grimgnash only feel more hungry now!");
+        ~chatplayer("<p,neutral>No, wait, I got it wrong! Wait...!");
+        ~grim_gnash_wrong;
+    case default :
+        ~chatplayer("<p,neutral>Skullrot hungrily grabbed the gnome's hair. Skullrot wretched the gnome out with one hand, pulling hard on his hair. The poor gnome's foor snapped out of the gravestone and went crack as his foot dislocated.");
+        ~grim_gnash("<p,neutral>Raahahaha! Stupid gnome! Serves gnome right for being stringy and chewy! What happen next?");
+        ~chatplayer("<p,neutral>Well, the poor gnome - Nobby was his name - was in terrible pain and fear as to what would happen to him next.");
+        ~grim_gnash("<p,neutral>Grimgnash not care what gnome's name is. Grimgnash not give food names. Does human call a carrot Jasper or something? Tell rest of story!");
+        ~chatplayer("<p,neutral>Oh, ok. Anyway, the gnome was in awful pain, so Skullrot took him back to his home in his grave where he...");
+        @grim_grimgnash_gnome;
+}
+
+// "Locked him in an iron cage.", "Put him into a pot for dinner." and "Locked the gnome inside
+// the attic to die.": T has "transcript missing" for each player line too.
+[label,grim_grimgnash_gnome]
+switch_int (~p_choice4("Locked him in an iron cage.", 1, "Put him into a pot for dinner.", 2, "Locked the gnome inside the attic to die.", 3, "Started to strangle the poor gnome.", 4)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Locked him in an iron cage.");
+        ~grim_gnash_wrong;
+    case 2 :
+        ~chatplayer("<p,neutral>Put him into a pot for dinner.");
+        ~grim_gnash_wrong;
+    case 3 :
+        ~chatplayer("<p,neutral>Locked the gnome inside the attic to die.");
+        ~grim_gnash_wrong;
+    case default :
+        ~chatplayer("<p,neutral>Started to strangle the poor gnome. The gnome struggled with the cold boney fingers that were trying to end his life until he managed to pry himself free!");
+        ~grim_gnash("<p,neutral>Ohhh! This getting good! Grimgnash like this. (Yawn!) Grimgnash feels sleepy.");
+        ~chatplayer("<p,neutral>Ok, it was all the little gnome could do to crawl painfully across the floor away from Skullrot, who was busy getting a pot to put the gnome in. Then, when all seemed lost for the little gnome, he suddently saw something that might save his little life!");
+        ~grim_gnash("<p,neutral>Grargh! What? What? What little gnome see? He must not escape! Grimgnash hungry to think of it!");
+        ~chatplayer("<p,neutral>Ok, ok! Don't worry, we're almost done.");
+        ~grim_gnash("<p,neutral>Grmmm. Good. Grimgnash getting sleepy...(yawn).");
+        ~mesbox("It looks like Grimgnash is almost asleep. You better think about the best way to finish this story!");
+        ~chatplayer("<p,neutral>So, then. The gnome looked up and he saw what might be his best chance to get out alive!");
+        @grim_grimgnash_ending;
+}
+
+// W: "At this point, you can answer with any of the remaining choices." T has the player's story
+// for the axe and the bones only; for the hole and the sandwich it has "transcript missing", so
+// the player says the option and Grimgnash goes to sleep.
+[label,grim_grimgnash_ending]
+switch_int (~p_choice4("He saw a hole he could just fit through.", 1, "He saw a small sandwich on the floor.", 2, "He saw a big axe leaning on the wall.", 3, "He saw some bones lying in the corner.", 4)) {
+    case 1 :
+        ~chatplayer("<p,neutral>He saw a hole he could just fit through.");
+    case 2 :
+        ~chatplayer("<p,neutral>He saw a small sandwich on the floor.");
+    case 3 :
+        ~chatplayer("<p,neutral>He saw a big axe leaning on the wall. He crawled painfully, oh so painfully over to the axe. He could use it to kill Skullrot. As he grasped the axe he realised it was a lot heavier than it looked! In fact much heavier indeed! He couldn't hold it or stop it falling off the wall! SCHNUNK!");
+        ~grim_gnash("<p,neutral>What happened? Human tell Grimgnash!");
+        ~chatplayer("<p,neutral>As the axe fell, the poor gnome could not get out of the way in time and the razor sharp blade fell CRACK! And it killed him instantly. And so Skullrot was pleased to find that he had a nice dinner for that night and sat down for a big supper! The end. What did you think, Grimgnash?");
+    case default :
+        ~chatplayer("<p,neutral>He saw some bones lying in the corner. He quickly remembered that if he buried them he could get his prayer up and so might be able to cast a heal spell on his legs! He dragged his painful body over to the bones and buried them all - these was quite a large pile - in the floor. All of a sudden, he remembered a good spell to heal himself from his injuries. He started to recite the prayer quickly. Just then, a huge zombie appeared out of nowhere and mumbled about his bones being disturbed! The zombie crunched his fist down on the gnome's head. The gnome cried out in terror and realized that all was lost! He could not get away now! And so, Skullrot decided to invite the zombie to dinner as he never usually had guests. Then the two of them laughed and joked merrily throughout the night with their stomachs full of a hearty dinner! The end. So what did you think, Grimgnash?");
+}
+%grim_griffin_asleep = 1;
+~grim_gnash("<p,neutral>Zzzzzz.....zzzz.....zzz...");
+~mesbox("It looks like that did the trick. Grimgnash is snoring loudly! You better grab the feather and get out of here before he wakes up again!");
+
+// W: "steal a feather from the pile next to his nest and go back to Sylas". Grimgnash must be
+// asleep; T's box: "You quickly take a feather while Grimgnash is sleeping."
+[oploc1,grim_feather_pile]
+// No source for the pile while he is awake: nothing happens.
+if (%grim_griffin_asleep = 0) {
+    return;
+}
+inv_add(inv, grim_griffin_feather, 1);
+~objbox(grim_griffin_feather, "You quickly take a feather while Grimgnash is sleeping.", 250, 0, ^objbox_height);

@@ -1,0 +1,205 @@
+// Grim Tales, the witch's house basement and the shrinking potion. Sources: C is cache 786 (the
+// locs grim_music_stand_multi, grim_grandpiano and witchmousehole, the objs, the interfaces
+// grim_piano 535, grim_recipe 536, grim_sheet_music 537 and grim_tasklist 538, the varpbits
+// grim_musicsheet_found, grim_show_musicsheet, grim_pianotrack, grim_piano_used and grim_small),
+// W the 2011 wiki's Grim Tales (revid 535624): the notes are E F E D C with the right hand (the
+// upper keys) and A E G A with the left (the lower); the compartment holds three items; the potion
+// is drunk next to the witch's mouse hole; no familiar may be out.
+// Not sourced anywhere and so not invented: the Herblore level and experience of the potion
+// (none are given), the wrong-note behaviour (the tune starts again), whether the compartment
+// refills, the text of the refusals (the engine's default message), the tile inside the mouse
+// hole (the one west of grim_mouse_hole_mid), the sounds, and the gramophone's and glyph's use.
+
+// The notes: C 1, D 2, E 3, F 4, G 5, A 6, B 7; the upper keys add 10.
+[proc,grim_piano_expected](int $step)(int)
+switch_int ($step) {
+    case 0 : return(13);
+    case 1 : return(14);
+    case 2 : return(13);
+    case 3 : return(12);
+    case 4 : return(11);
+    case 5 : return(6);
+    case 6 : return(3);
+    case 7 : return(5);
+    case 8 : return(6);
+}
+return(-1);
+
+[proc,grim_piano_press](int $note)
+if (%grim_pianotrack >= 9) {
+    return;
+}
+if ($note = ~grim_piano_expected(%grim_pianotrack)) {
+    %grim_pianotrack = calc(%grim_pianotrack + 1);
+    if (%grim_pianotrack = 9) {
+        if_sethide(grim_piano:open_compartment_layer, false);
+    }
+} else {
+    %grim_pianotrack = 0;
+}
+
+// ---- the music stand ----
+[oploc1,grim_music_stand]
+if (%grim_quest < ^grim_started) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_add(inv, grim_musicsheet, 1);
+%grim_musicsheet_found = 1;
+%grim_show_musicsheet = 1;
+
+[opheld1,grim_musicsheet]
+if_openmain(grim_sheet_music);
+
+[if_button1,grim_sheet_music:grim_close_button]
+if_close;
+
+// ---- the piano ----
+[label,grim_piano_play]
+if (%grim_quest < ^grim_started) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if_openmain(grim_piano);
+p_delay(2);
+// 2011: the keys' ops reach the server once their events are set (the screen is open by now).
+if_setevents(grim_piano:lc, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:ld, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:le, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:lf, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:lg, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:la, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:lb, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:uc, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:ud, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:ue, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:uf, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:ug, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:ua, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:ub, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:opencompartment, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:searchcompartment, -1, -1, ^if_op1, 0, 0, false, false);
+if_setevents(grim_piano:piano_close, -1, -1, ^if_op1, 0, 0, false, false);
+if (%grim_piano_used = 1) {
+    if_sethide(grim_piano:piano_open_compartment, false);
+    if_sethide(grim_piano:compartment_layer, false);
+} else if (%grim_pianotrack >= 9) {
+    if_sethide(grim_piano:open_compartment_layer, false);
+}
+
+[oploc1,grim_piano_closed]
+@grim_piano_play;
+
+[oploc1,grim_piano_open]
+@grim_piano_play;
+
+[if_button1,grim_piano:piano_close]
+if_close;
+
+[if_button1,grim_piano:lc]
+~grim_piano_press(1);
+[if_button1,grim_piano:ld]
+~grim_piano_press(2);
+[if_button1,grim_piano:le]
+~grim_piano_press(3);
+[if_button1,grim_piano:lf]
+~grim_piano_press(4);
+[if_button1,grim_piano:lg]
+~grim_piano_press(5);
+[if_button1,grim_piano:la]
+~grim_piano_press(6);
+[if_button1,grim_piano:lb]
+~grim_piano_press(7);
+[if_button1,grim_piano:uc]
+~grim_piano_press(11);
+[if_button1,grim_piano:ud]
+~grim_piano_press(12);
+[if_button1,grim_piano:ue]
+~grim_piano_press(13);
+[if_button1,grim_piano:uf]
+~grim_piano_press(14);
+[if_button1,grim_piano:ug]
+~grim_piano_press(15);
+[if_button1,grim_piano:ua]
+~grim_piano_press(16);
+[if_button1,grim_piano:ub]
+~grim_piano_press(17);
+
+[if_button1,grim_piano:opencompartment]
+if (%grim_pianotrack < 9) {
+    return;
+}
+%grim_piano_used = 1;
+if_sethide(grim_piano:open_compartment_layer, true);
+if_sethide(grim_piano:piano_open_compartment, false);
+if_sethide(grim_piano:compartment_layer, false);
+
+[label,grim_piano_search]
+if (%grim_piano_used = 0 | %grim_quest < ^grim_started) {
+    return;
+}
+// W: the compartment holds the shrinking recipe, the to-do list and shrunk ogleroot.
+if (inv_total(inv, grim_shrink_recipe) > 0 | inv_total(inv, grim_witch_todolist) > 0) {
+    mes("There is nothing else in the compartment.");
+    return;
+}
+if (inv_freespace(inv) < 2) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, grim_shrink_recipe, 1);
+inv_add(inv, grim_witch_todolist, 1);
+inv_add(inv, grim_turnip, 2);
+
+[if_button1,grim_piano:searchcompartment]
+@grim_piano_search;
+
+[oploc3,grim_piano_open]
+@grim_piano_search;
+
+[opheld1,grim_shrink_recipe]
+if_openmain(grim_recipe);
+
+[if_button1,grim_recipe:close_button]
+if_close;
+
+[opheld1,grim_witch_todolist]
+if_openmain(grim_tasklist);
+
+[if_button1,grim_tasklist:close_button]
+if_close;
+
+// ---- the shrinking potion: shrunk ogleroot on a vial of tarromin ----
+[label,grim_make_shrinking_potion]
+def_int $turnip_slot = last_useslot;
+def_int $vial_slot = last_slot;
+if (inv_getobj(inv, last_useslot) = tarrominvial) {
+    $turnip_slot = last_slot;
+    $vial_slot = last_useslot;
+}
+if (inv_getobj(inv, $turnip_slot) ! grim_turnip | inv_getobj(inv, $vial_slot) ! tarrominvial) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, grim_turnip, 1);
+inv_setslot(inv, $vial_slot, grim_shrinking_potion, 1);
+
+[opheldu,grim_turnip]
+@grim_make_shrinking_potion;
+
+// W: drunk next to the witch's mouse hole; a familiar must not be out.
+[opheld1,grim_shrinking_potion]
+if (%grim_quest < ^grim_started | inzone(0_45_54_21_10, 0_45_54_23_11, coord) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~lore_has_familiar = true) {
+    return;
+}
+inv_setslot(inv, last_slot, vial_empty, 1);
+%grim_small = 1;
+// The pendant's rock resets only for a player who has lost it (reset rule is ours; no source).
+if (inv_total(inv, grim_pendant) = 0 & %grim_dwarfquest < 6) {
+    %grim_have_pendant = 0;
+}
+p_telejump(0_35_86_34_24);

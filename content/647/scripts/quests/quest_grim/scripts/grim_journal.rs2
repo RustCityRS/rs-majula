@@ -1,0 +1,35 @@
+// Grim Tales' journal, View on the quest list's row 125 (quest_list.rs2; ql4_getprogress's case
+// 125 is grim_quest 0-60). No recording or page found shows 2011's journal: every line is our
+// wording, from the facts T and W give, and the colours are the other 647 journals'.
+// No source found: the journal's text at any stage after the start; the master stays at 1 to the
+// reward (quest_grim.constant), so one entry covers the quest until later parts have their own.
+[label,questlist_grim]
+def_string $text;
+
+switch_int (%grim_quest) {
+    case ^grim_not_started :
+        $text = "@dbl@I can start this quest by speaking to @dre@Sylas@dbl@ in @dre@Taverley@dbl@.";
+        $text = append($text, "|@dbl@I need to have completed @dre@Witch's House@dbl@, and to have @dre@45 Farming@dbl@, @dre@52 Herblore@dbl@, @dre@58 Thieving@dbl@, @dre@59 Agility@dbl@ and @dre@71 Woodcutting@dbl@.");
+    case ^grim_complete :
+        $text = "@str@Sylas, a collector of rare and unusual things, gave me his magic beans in return for a griffin's feather and Rupert's helmet.|";
+        $text = append($text, "@str@I climbed the beanstalk, took the golden goblin from the giant and cut the stalk down.||");
+        $text = append($text, "@red@QUEST COMPLETE!");
+    case default :
+        if (%grim_dwarfquest >= 10 & %grim_stalk_cut = 1) {
+            $text = "@str@I have the golden goblin.|@dbl@I cut the @dre@beanstalk@dbl@ down; I should tell @dre@Sylas@dbl@.";
+        } else if (%grim_dwarfquest >= 10 & %grim_stalk_state >= 2) {
+            $text = "@str@I planted and watered Sylas's beans.|@dbl@I should climb the @dre@beanstalk@dbl@ and find the @dre@golden goblin@dbl@ at the top.";
+        } else if (%grim_dwarfquest >= 10) {
+            $text = "@dbl@Sylas gave me his @dre@magic beans@dbl@. I should plant them in the @dre@earth mound@dbl@ beside him with a @dre@seed dibber@dbl@ and water them with a @dre@watering can@dbl@.";
+        } else if (%grim_given_helmet = 1) {
+            $text = "@str@I have Rupert's helmet.|@dbl@I should take it to @dre@Sylas@dbl@ with a @dre@griffin feather@dbl@ from @dre@Grimgnash@dbl@.";
+        } else if (%grim_dwarfquest >= 6) {
+            $text = "@str@I found Princess Miazrqa's pendant and she freed Rupert.|@dbl@Rupert, in the tower, will give me his @dre@helmet@dbl@.";
+        } else if (%grim_dwarfquest >= 4) {
+            $text = "@dbl@Princess Miazrqa wants her @dre@pendant@dbl@ back from the mouse hole in the witch's house, south of Taverley.";
+        } else {
+        $text = "@dbl@Sylas will trade me his @dre@magic beans@dbl@ for a @dre@griffin feather@dbl@ from @dre@Grimgnash@dbl@, on @dre@White Wolf Mountain@dbl@, and @dre@Rupert's helmet@dbl@, from a dwarf in a tower between the @dre@Goblin Village@dbl@ and @dre@Ice Mountain@dbl@.";
+        }
+}
+
+~quest_journal("Grim Tales", $text);
