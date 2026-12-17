@@ -946,7 +946,11 @@ fn olaf_gate() {
             assert_eq!(held(engine, &client, &key), 0, "{key} spent");
             assert!(gate_is(engine, "olaf2_rusty_gate_puzzle_open"), "{shape} opens it");
             // The gate shuts again of itself.
-            run(engine, &mut client, 110);
+            // Keep moving so the idle timer does not log the player out.
+            for step in 0..11 {
+                go(engine, &client, (GATE.0 - 1 - (step % 2), GATE.1));
+                run(engine, &mut client, 10);
+            }
             assert!(gate_is(engine, "olaf2_rusty_gate_puzzle"), "shut again");
         }
         no_script_errors(engine, "gate");
