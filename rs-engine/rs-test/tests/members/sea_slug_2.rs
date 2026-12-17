@@ -1270,3 +1270,162 @@ fn the_fifth_empowered_rune_sets_the_last_stage() {
         no_errors(engine);
     });
 }
+
+// Part 7: the empowered runes on the imposing doors, the Slug Prince, the Mother Mallum and Sir
+// Tiffy's report (runescape.wiki Transcript:The Slug Menace, "The sealed evil"). The cache's
+// `slug2_queen_door` (quest_slug2 bits 24 and 25) is the fight's progress: 0 before, 1 once the
+// cutscene has begun, 2 once the Prince is dead.
+const RUNE_NAMES: [&str; 5] = ["earth", "air", "fire", "water", "mind"];
+const QUEEN_DOOR_SHIFT: u32 = 24;
+
+fn prince(engine: &Engine) -> Option<u16> {
+    let id = engine.cache.npcs.get_by_debugname("slug2_the_slug_prince").unwrap().id;
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == id)
+        .map(|n| n.npc.uid.nid())
+}
+
+fn runes_in_pack(engine: &mut Engine, client: &HarnessClient) {
+    empty_pack(engine, client);
+    for (i, r) in RUNE_NAMES.iter().enumerate() {
+        stack_at(engine, client, i as u16, &format!("slug2_rune_{r}"), 1);
+    }
+}
+
+/// Uses the rune in `slot` on the imposing doors and runs the conversation it starts.
+fn rune_on_doors(engine: &mut Engine, client: &mut HarnessClient, slot: u16) -> rs_test::talk::Conversation {
+    let loc = loc_id(engine, "slug2_cave_doors_closed");
+    let obj = engine.cache.objs.get_by_debugname(&format!("slug2_rune_{}", RUNE_NAMES[slot as usize])).unwrap().id;
+    client.op_loc_t(DOORS.0, DOORS.1, loc, rs_test::names::BACKPACK, slot, obj);
+    let t = converse(engine, client, &[], 400);
+    assert!(engine.harness_player(client.pid).is_some(), "player gone: {:?} {:?}", t.messages, t.texts);
+    t
+}
+
+#[test]
+fn opening_the_doors_with_all_runes_carried_still_burns() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", ALL_RUNES, true);
+        runes_in_pack(engine, &client);
+        jump(engine, &mut client, BESIDE_DOORS);
+        let before = life::get(engine, client.pid);
+        let t = use_loc(engine, &mut client, "slug2_cave_doors_closed", DOORS);
+        assert!(t.messages.iter().any(|m| m.contains("burning your hand")), "{:?}", t.messages);
+        assert_eq!(before - life::get(engine, client.pid), 50);
+        assert_eq!(main_stage(engine, &client), ALL_RUNES);
+        assert!(prince(engine).is_none(), "no Prince from a plain Open");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_last_rune_on_the_doors_starts_the_cutscene_and_the_prince_comes() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", ALL_RUNES, true);
+        runes_in_pack(engine, &client);
+        jump(engine, &mut client, BESIDE_DOORS);
+        for slot in 0..4u16 {
+            let t = rune_on_doors(engine, &mut client, slot);
+            assert!(!t.said("Ah, so good of you to finally join us"), "{:?}", t.texts);
+            assert!(prince(engine).is_none());
+            assert_eq!(slug2_bits(engine, &client, 19 + slot as u32, 1), 1, "rune {slot} used");
+        }
+        let t = rune_on_doors(engine, &mut client, 4);
+        assert!(t.said("Ah, so good of you to finally join us Player."), "{:?}", t.texts);
+        assert!(t.said("Behold, the beauteous visage of our beloved Prince."), "{:?}", t.texts);
+        assert!(t.said("Sadly for you, this will be the last thing you ever see."), "{:?}", t.texts);
+        assert!(prince(engine).is_some(), "the Slug Prince is there");
+        assert_eq!(main_stage(engine, &client), ALL_RUNES);
+        assert_eq!(slug2_bits(engine, &client, QUEEN_DOOR_SHIFT, 2), 1);
+        for r in RUNE_NAMES {
+            assert_eq!(carried(engine, &client, &format!("slug2_rune_{r}")), 0, "{r} rune spent");
+        }
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn killing_the_prince_plays_the_mother_mallum_and_sends_the_player_to_falador() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", ALL_RUNES, true);
+        runes_in_pack(engine, &client);
+        jump(engine, &mut client, BESIDE_DOORS);
+        for slot in 0..5u16 {
+            rune_on_doors(engine, &mut client, slot);
+        }
+        let nid = prince(engine).expect("the Prince");
+        let hp = rs_pack::types::NpcStat::Hitpoints as usize;
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[hp] = 1;
+        let mut said = Vec::new();
+        for _ in 0..600 {
+            life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
+            if prince(engine).is_none() {
+                break;
+            }
+            client.op_npc(2, nid);
+            let t = converse(engine, &mut client, &[], 4);
+            said.extend(t.texts);
+        }
+        let t = converse(engine, &mut client, &[], 600);
+        said.extend(t.texts);
+        let said = rs_test::talk::Conversation { texts: said, ..Default::default() };
+        assert!(prince(engine).is_none(), "the Prince died");
+        assert!(said.said("No! Do you realize what you have done?"), "{:?}", said.texts);
+        assert!(said.said("Calm yourself, my child."), "{:?}", said.texts);
+        assert!(said.said("Initiating emergency teleport."), "{:?}", said.texts);
+        assert!(said.said("I think you'd better talk to Sir Tiffy about this."), "{:?}", said.texts);
+        assert_eq!(main_stage(engine, &client), ALL_RUNES);
+        assert_eq!(slug2_bits(engine, &client, QUEEN_DOOR_SHIFT, 2), 2);
+        let (x, z) = {
+            let c = engine.harness_player(client.pid).unwrap().coord();
+            (c.x(), c.z())
+        };
+        assert!((2990..=3015).contains(&x) && (3365..=3390).contains(&z), "Falador Park: {x},{z}");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn sir_tiffy_completes_the_quest_after_the_prince() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "rd_teleporter_guy", ALL_RUNES, true);
+        // The Prince is dead: the progress the death scene leaves.
+        let v = engine.cache.varps.get_by_debugname("quest_slug2").unwrap().id;
+        let raw = engine.harness_player(client.pid).unwrap().vars.get(v.g2()).as_int();
+        set_var(engine, &client, "quest_slug2", raw | (2 << QUEEN_DOOR_SHIFT));
+        let qp = |engine: &Engine, c: &HarnessClient| {
+            let v = engine.cache.varps.get_by_debugname("qp").unwrap().id;
+            engine.harness_player(c.pid).unwrap().vars.get(v.g2()).as_int()
+        };
+        let before = qp(engine, &client);
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &["The Slug Menace."], 1500);
+        assert!(t.said("Sir Tiffy, it's all gone horribly wrong!"), "{:?}", t.texts);
+        assert!(t.said("Well, they tricked me into opening the prison that kept their Queen imprisoned."), "{:?}", t.texts);
+        assert!(t.said("Ta ta, old bean."), "{:?}", t.texts);
+        assert_eq!(main_stage(engine, &client), 14);
+        assert_eq!(qp(engine, &client) - before, 1, "1 quest point");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn sir_tiffy_waits_for_a_report_while_the_prince_lives() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "rd_teleporter_guy", ALL_RUNES, true);
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &["The Slug Menace."], 1500);
+        assert!(t.said("Not yet, sir, but I'm working on it."), "{:?}", t.texts);
+        assert_eq!(main_stage(engine, &client), ALL_RUNES);
+        no_errors(engine);
+    });
+}
