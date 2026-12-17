@@ -377,6 +377,7 @@ fn myreque_boat_needs_five_pouch_items_and_ring_of_charos_waives_fare() {
         give(engine, &client, 1, "druid_pouch", 4);
         give(engine, &client, 2, "coins", 100);
         // Four pouch items are not enough.
+        reach_npc(engine, &mut client, "route_cyreg_paddlehorn");
         row_boat(engine, &mut client);
         assert_eq!(get(engine, &client, "routequest"), 20, "four pouch items, no trip");
         assert_eq!(held(engine, &client, "coins"), 100);
@@ -387,6 +388,7 @@ fn myreque_boat_needs_five_pouch_items_and_ring_of_charos_waives_fare() {
         give(engine, &client, 1, "druid_pouch", 5);
         give(engine, &client, 2, "coins", 100);
         give_worn(engine, &client, 12, "ring_of_charos_unlocked");
+        reach_npc(engine, &mut client, "route_cyreg_paddlehorn");
         row_boat(engine, &mut client);
         assert_eq!(get(engine, &client, "routequest"), 25, "entered the Hollows");
         assert_eq!(held(engine, &client, "coins"), 100, "no fare with the ring");
