@@ -1,0 +1,26 @@
+// The Apothecary, 289's standard talk (content/289 apothecary.rs2: strength potion, hair, potions to
+// give away). Unsourced for 647: Romeo and Juliet's Cadava branches and the "seem like I'm dead"
+// option the wiki lists are left out; they belong to that quest's part.
+[opnpc1,apothecary]
+if (~osf_between(^one_small_favour_horvik, ^one_small_favour_horvik_back) = true) {
+    @apothecary_favour_menu;
+}
+@apothecary_standard;
+
+[label,apothecary_standard]
+~chatnpc("<p,neutral>I am the Apothecary.");
+~chatnpc("<p,neutral>I have potions to brew.|Do you need anything specific?");
+@apothecary_standard_menu;
+
+[label,apothecary_standard_menu]
+switch_int(~p_choice3("Can you make a strength potion?", 1, "Do you know any potion to make hair fall out?", 2, "Have you got any good potions to give away?", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Can you make a strength potion?");
+        @apothecary_strength;
+    case 2 :
+        ~chatplayer("<p,happy>Do you know a potion to make hair fall out?");
+        ~chatnpc("<p,happy>I do indeed. I gave it to my mother.|That's why I now live alone.");
+    case 3 :
+        ~chatplayer("<p,happy>Have you got any good potions to give away?");
+        @apothecary_giveaway;
+}

@@ -213,6 +213,9 @@ if (%arenaquest >= ^arena_complete) { // different completion states based on if
 if (%junglepotion >= ^junglepotion_complete) {
     $questpoints = add($questpoints, ^junglepotion_questpoints); 
 }
+if (%one_small_favour >= ^one_small_favour_complete) {
+    $questpoints = add($questpoints, ^one_small_favour_questpoints);
+}
 if (%ikov >= ^ikov_completed_armadyl) { // 80 = armadyl completion, 90 = lucien completion
     $questpoints = add($questpoints, ^ikov_questpoints); 
 }

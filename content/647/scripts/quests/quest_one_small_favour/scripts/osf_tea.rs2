@@ -1,0 +1,142 @@
+// One Small Favour, the Guthix rest tea (2011 wiki: boil water in a bowl, pour it into a cup, then add
+// clean harralander, clean marrentill and two clean guam; the cache's cup and mix objs are the steps).
+// Unsourced: the messages, that heating always succeeds, and that a wrong herb ruins the tea at once.
+
+[opheldu,bowl_hot_water]
+switch_obj (last_useitem) {
+    case cup_empty : @osf_pour_tea(last_useslot, last_slot);
+    case default : ~displaymessage(^dm_default);
+}
+
+[opheldu,cup_empty]
+switch_obj (last_useitem) {
+    case bowl_hot_water : @osf_pour_tea(last_slot, last_useslot);
+    case default : ~displaymessage(^dm_default);
+}
+
+// $bowl_slot holds the hot water, $cup_slot the empty cup.
+[label,osf_pour_tea](int $bowl_slot, int $cup_slot)
+inv_setslot(inv, $bowl_slot, bowl, 1);
+inv_setslot(inv, $cup_slot, cup_hot_water, 1);
+mes("You pour the hot water into the cup.");
+
+[opheldu,cup_hot_water] @osf_tea_mix(last_useslot, last_slot);
+[opheldu,favour_cup_harralander] @osf_tea_mix(last_useslot, last_slot);
+[opheldu,favour_cup_guam] @osf_tea_mix(last_useslot, last_slot);
+[opheldu,favour_cup_marrentill] @osf_tea_mix(last_useslot, last_slot);
+[opheldu,favour_cup_harralander_marrentill] @osf_tea_mix(last_useslot, last_slot);
+[opheldu,favour_cup_harralander_guam] @osf_tea_mix(last_useslot, last_slot);
+[opheldu,favour_cup_guam_guam] @osf_tea_mix(last_useslot, last_slot);
+[opheldu,favour_cup_guam_marrentill] @osf_tea_mix(last_useslot, last_slot);
+[opheldu,favour_cup_harralander_marrentill_guam] @osf_tea_mix(last_useslot, last_slot);
+[opheldu,favour_cup_guam_guam_marrentill] @osf_tea_mix(last_useslot, last_slot);
+[opheldu,favour_cup_guam_guam_harralander] @osf_tea_mix(last_useslot, last_slot);
+
+[label,osf_tea_mix](int $use_slot, int $on_slot)
+def_obj $a = inv_getobj(inv, $use_slot);
+def_obj $b = inv_getobj(inv, $on_slot);
+def_int $herb_slot = $use_slot;
+def_int $cup_slot = $on_slot;
+def_obj $herb = $a;
+def_obj $cup = $b;
+if (~osf_is_tea_herb($a) = false) {
+    $herb_slot = $on_slot;
+    $cup_slot = $use_slot;
+    $herb = $b;
+    $cup = $a;
+}
+if (~osf_is_tea_herb($herb) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%one_small_favour < ^one_small_favour_sanfew) {
+    mes("You have no idea what effect this would have.");
+    return;
+}
+def_obj $result = ~osf_tea_result($cup, $herb);
+inv_setslot(inv, $cup_slot, $result, 1);
+inv_delslot(inv, $herb_slot);
+if ($result = cup_guthix_rest_4) {
+    mes("You mix the Guthix rest tea.");
+} else if ($result = favour_herbtea_ruined) {
+    mes("You ruin the tea.");
+} else {
+    mes("You add the <lowercase(oc_name($herb))> to the cup.");
+}
+
+[proc,osf_is_tea_herb](obj $o)(boolean)
+if ($o = harralander | $o = guam_leaf | $o = marentill) {
+    return(true);
+}
+return(false);
+
+[proc,osf_tea_result](obj $cup, obj $herb)(obj)
+switch_obj ($cup) {
+    case cup_hot_water :
+        switch_obj ($herb) {
+            case harralander : return(favour_cup_harralander);
+            case guam_leaf : return(favour_cup_guam);
+            case marentill : return(favour_cup_marrentill);
+        }
+    case favour_cup_harralander :
+        switch_obj ($herb) {
+            case harralander : return(favour_herbtea_ruined);
+            case guam_leaf : return(favour_cup_harralander_guam);
+            case marentill : return(favour_cup_harralander_marrentill);
+        }
+    case favour_cup_guam :
+        switch_obj ($herb) {
+            case harralander : return(favour_cup_harralander_guam);
+            case guam_leaf : return(favour_cup_guam_guam);
+            case marentill : return(favour_cup_guam_marrentill);
+        }
+    case favour_cup_marrentill :
+        switch_obj ($herb) {
+            case harralander : return(favour_cup_harralander_marrentill);
+            case guam_leaf : return(favour_cup_guam_marrentill);
+            case marentill : return(favour_herbtea_ruined);
+        }
+    case favour_cup_harralander_marrentill :
+        switch_obj ($herb) {
+            case harralander : return(favour_herbtea_ruined);
+            case guam_leaf : return(favour_cup_harralander_marrentill_guam);
+            case marentill : return(favour_herbtea_ruined);
+        }
+    case favour_cup_harralander_guam :
+        switch_obj ($herb) {
+            case harralander : return(favour_herbtea_ruined);
+            case guam_leaf : return(favour_cup_guam_guam_harralander);
+            case marentill : return(favour_cup_harralander_marrentill_guam);
+        }
+    case favour_cup_guam_guam :
+        switch_obj ($herb) {
+            case harralander : return(favour_cup_guam_guam_harralander);
+            case guam_leaf : return(favour_herbtea_ruined);
+            case marentill : return(favour_cup_guam_guam_marrentill);
+        }
+    case favour_cup_guam_marrentill :
+        switch_obj ($herb) {
+            case harralander : return(favour_cup_harralander_marrentill_guam);
+            case guam_leaf : return(favour_cup_guam_guam_marrentill);
+            case marentill : return(favour_herbtea_ruined);
+        }
+    case favour_cup_harralander_marrentill_guam :
+        switch_obj ($herb) {
+            case harralander : return(favour_herbtea_ruined);
+            case guam_leaf : return(cup_guthix_rest_4);
+            case marentill : return(favour_herbtea_ruined);
+        }
+    case favour_cup_guam_guam_marrentill :
+        switch_obj ($herb) {
+            case harralander : return(cup_guthix_rest_4);
+            case guam_leaf : return(favour_herbtea_ruined);
+            case marentill : return(favour_herbtea_ruined);
+        }
+    case favour_cup_guam_guam_harralander :
+        switch_obj ($herb) {
+            case harralander : return(favour_herbtea_ruined);
+            case guam_leaf : return(favour_herbtea_ruined);
+            case marentill : return(cup_guthix_rest_4);
+        }
+}
+return(favour_herbtea_ruined);

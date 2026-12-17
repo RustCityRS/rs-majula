@@ -1,0 +1,308 @@
+// One Small Favour, Aggie to Seth and back (rs-majula-spec 647/quests/one_small_favour.toml;
+// the lines are the wiki walkthrough's, transcribed from the quest page).
+// Unsourced: the faces, the stage each branch reads (the wiki gives the order, not the numbers), and
+// the menu options the wiki marks "quest=no" (it lists their titles, not their answers).
+
+// Aggie's menu entry shows from agreeing to see Brian until she is told.
+[proc,osf_aggie_option]()(boolean)
+return(~osf_between(^one_small_favour_brian, ^one_small_favour_aggie_back));
+
+[proc,osf_between](int $from, int $below)(boolean)
+return(and(%one_small_favour >= $from, %one_small_favour < $below));
+
+[label,aggie_favour]
+if(%one_small_favour = ^one_small_favour_johanhus_back) {
+    ~chatplayer("<p,happy>Good news! Jimmy has been released by those fanatical HAM people! He said he was on his way back here!");
+    ~chatnpc("<p,happy>Yes! He's just returned! I'll happily be a character witness for Brian now! Please let him know that I'll help his friend however I can.");
+    %one_small_favour = ^one_small_favour_aggie_back;
+    return;
+}
+if(%one_small_favour < ^one_small_favour_aggie) {
+    ~chatplayer("<p,quiz>Could I ask you about being a character witness?");
+    ~chatnpc("<p,sad>Not at the minute I'm afraid...I'm really worried! My new apprentice 'Jimmy the Chisel' has gone missing!");
+    def_int $ask = 0;
+    while($ask ! 4) {
+        $ask = ~p_choice4("'Jimmy the Chisel' - what kind of name is that?", 1, "What do you mean missing?", 2, "Let me guess, you're going to ask me to do you a favour?", 3, "Ok, thanks.", 4);
+        if($ask = 1) {
+            ~chatplayer("<p,quiz>'Jimmy the Chisel' - what kind of name is that?");
+            ~chatnpc("<p,neutral>It's sort of like a 'street name'...it's a new fad <displayname>...perhaps you've seen it around? Anyway, it's not his name I'm concerned with, it's his whereabouts that worries me!");
+        } else if($ask = 2) {
+            ~chatplayer("<p,quiz>What do you mean missing?");
+            ~chatnpc("<p,sad>Well, I sent him to Lumbridge to get some supplies and he hasn't come back! He left about two days ago and I've seen neither hide nor hair of him in all that time.");
+            ~chatplayer("<p,quiz>Do you have any idea where he might be?");
+            ~chatnpc("<p,neutral>Not really. I mean...not for definite.");
+            ~chatnpc("<p,neutral>But I did hear old Ned talking about some strange activity in that ruined building infested with goblins and spiders inbetween here and Lumbridge.");
+            ~chatnpc("<p,sad>It's probably nothing...but it would aid my mind a lot to know that he was safe. I can't leave here until he returns. What if he's had an accident and needs some emergency magical attention?");
+        } else if($ask = 3) {
+            ~chatplayer("<p,quiz>Let me guess, you're going to ask me to do you a favour?");
+            ~chatnpc("<p,happy>Would you my dear, it would only be a small favour...one small favour, that's all I ask.");
+            ~chatplayer("<p,neutral>Hmm, I seem to have heard that one before. Go on then, what do you want me to do?");
+            ~chatnpc("<p,neutral>Could you go and check out that abandoned building and see if there's anything odd going on. Just check to see if there's any sign of young Jimmy.");
+            if(~p_choice2("No way...I've had enough of doing favours for people.", 1, "Oh, Ok, I'll see if I can find Jimmy.", 2) = 1) {
+                ~chatplayer("<p,angry>No way...I've had enough of doing favours for people.");
+                ~chatnpc("<p,angry>Why you big meanie! He could be dead for all you know!");
+            } else {
+                ~chatplayer("<p,neutral>Oh, Ok, I'll see if I can find Jimmy.");
+                ~chatnpc("<p,happy>Oh, thanks ever so much...I do appreciate it! Good Luck!");
+                %one_small_favour = ^one_small_favour_aggie;
+            }
+            return;
+        }
+    }
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+~chatplayer("<p,quiz>What am I supposed to be doing?");
+~chatnpc("<p,neutral>Well, I had hoped that you would go and look for 'Jimmy the Chisel'...but it looks like you've had other 'more important' things to do!");
+def_int $option = 0;
+while($option ! 4) {
+    $option = ~p_choice4("What am I supposed to be doing?", 1, "Where am I supposed to look?", 2, "What am I doing this for?", 3, "Ok, thanks.", 4);
+    if($option = 1) {
+        ~chatplayer("<p,quiz>What am I supposed to be doing?");
+        ~chatnpc("<p,neutral>Well, I had hoped that you would go and look for 'Jimmy the Chisel'...but it looks like you've had other 'more important' things to do!");
+    } else if($option = 2) {
+        ~chatplayer("<p,quiz>Where am I supposed to look?");
+        ~chatnpc("<p,neutral>I don't know where he is! But I suggest you check out that ruined building to the east. You know...the one with all the spiders in it! Doesn't look like anyone's lived there for years.");
+    } else if($option = 3) {
+        ~chatplayer("<p,quiz>What am I doing this for?");
+        ~chatnpc("<p,neutral>Oh, I don't know, you mumbled something about 'witnesses', I just can't think straight worrying so much about poor little Jimmy.");
+        ~chatnpc("<p,sad>He could be lying somewhere in a pool of his blood, crying out for help...oooh, it's too much for me to bear.");
+    }
+}
+~chatplayer("<p,neutral>Ok, thanks.");
+
+[opnpc1,favour_jimmy]
+if(%one_small_favour >= ^one_small_favour_johanhus_asked & %one_small_favour < ^one_small_favour_johanhus_back) {
+    ~chatplayer("<p,quiz>Hiya...you're Jimmy aren't you?");
+    ~chatnpc("<p,neutral>That's right.");
+    ~chatplayer("<p,neutral>I've made a deal with Johanhus...I need to go sort out some chickens to secure your release.");
+    ~chatnpc("<p,shock>Blimey...the price of my neck for a few chickens...I'd say that was worth it...");
+    ~chatplayer("<p,neutral>Yeah...me too...anyway, I'll be back as soon as I've got the deal sorted.");
+    ~chatnpc("<p,happy>Great...many thanks");
+    return;
+}
+if(%one_small_favour = ^one_small_favour_aggie) {
+    ~chatplayer("<p,quiz>Hey who are you?");
+    ~chatnpc("<p,neutral>I'm Jimmy...Jimmy the Chisel...who are you?");
+    ~chatplayer("<p,neutral>I'm <displayname>, and I've come to release you....Aggie sent me.");
+    ~chatnpc("<p,quiz>So...are you gonna bust me out of here then...");
+    ~chatnpc("<p,happy>Jail break! Great, how exciting!");
+    ~chatplayer("<p,neutral>Well, I thought I'd try a more diplomatic solution first...do you know who I have to talk to?");
+    ~chatnpc("<p,sad>Oh, pity...well, you could speak to Johanhus...I think he's the leader.");
+    ~chatplayer("<p,neutral>Ok, I'll try that.");
+    return;
+}
+~chatnpc("<p,quiz>Hey...who are you?");
+~chatplayer("<p,quiz>Oh, just passing...What're you in for?");
+~chatnpc("<p,neutral>We don't talk about why we're in here, we just contemplate the crime we commited...or ways to get out!");
+
+[opnpc1,favour_johanhus_ulsbrecht]
+~chatnpc("<p,neutral>Welcome, <text_gender("brother", "sister")>, to our organisation. Ours is a fight for humanity in all its shapes and forms...and to rid mankind of the monsters that exist in our world. We have no quarrel with a fellow <text_gender("brother", "sister")>.");
+if(%one_small_favour = ^one_small_favour_aggie) {
+    if(~p_choice2("I'm looking for Jimmy the Chisel.", 1, "Ok, thanks.", 2) = 2) {
+        ~chatplayer("<p,neutral>Ok, thanks.");
+        return;
+    }
+    @johanhus_jimmy;
+}
+if(~osf_between(^one_small_favour_johanhus_asked, ^one_small_favour_seth_back)) {
+    if(~p_choice2("I'm back!", 1, "Ok, thanks.", 2) = 2) {
+        ~chatplayer("<p,neutral>Ok, thanks.");
+        return;
+    }
+    @johanhus_back;
+}
+if(%one_small_favour = ^one_small_favour_seth_back) {
+    if(~p_choice2("You're in luck, I've managed to swing that chicken deal for you.", 1, "Ok, thanks.", 2) = 2) {
+        ~chatplayer("<p,neutral>Ok, thanks.");
+        return;
+    }
+    @johanhus_released;
+}
+
+[label,johanhus_jimmy]
+~chatplayer("<p,neutral>I'm looking for Jimmy the Chisel.");
+~chatnpc("<p,neutral>Ah yes, he'll be joining our ranks very soon, I feel. He's still quite young and strong, but he will see the error of his ways before too long.");
+~chatplayer("<p,shock>Huh, it sounds like you're forcing him to join you!");
+~chatnpc("<p,neutral>Not at all...he just needs some time to think about things...we've given him all the time he needs in the cage back there.");
+~chatplayer("<p,neutral>Well, I have to return him to his employer, she's very worried about him, so if you could just hand him over...I'll be getting out of your way.");
+~chatnpc("<p,neutral>I'm afraid I can't do that...he has value to us...he's related to a farmer named Fred who lives near here. We need to arrange some things with this 'Brother Fred' so that my people down here can eat.");
+if(~p_choice2("And I suppose you need me to do you a favour?", 1, "Ok, thanks.", 2) = 2) {
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+~chatplayer("<p,quiz>And I suppose you need me to do you a favour?");
+~chatnpc("<p,neutral>Well, actually, now that you mention it...it would be a real help to us if you could organise some chickens in exchange for young Jimmy's release.");
+~chatplayer("<p,quiz>Ok, just exactly what is it that you want me to do?");
+~chatnpc("<p,neutral>Go to Brother Fred the farmer and tell him that we have young Brother Jimmy. Tell him that we're not going to let him free until he agrees to send us a month's supply of chickens.");
+if(~p_choice2("No way...go do your own dirty work!", 1, "Ok, Jimmy has to be worth more than a few scrawny chickens!", 2) = 1) {
+    ~chatplayer("<p,angry>No way...go do your own dirty work!");
+    ~chatnpc("<p,neutral>Now, now <displayname>, I'm a little disappointed in you! Can't you see that this is merely a business transaction?");
+    ~chatnpc("<p,neutral>Come back and see me when you change your mind!");
+    return;
+}
+~chatplayer("<p,neutral>Ok, Jimmy has to be worth more than a few scrawny chickens!");
+~chatnpc("<p,happy>That's exactly right! Do this for us and we'll let Brother Jimmy go!");
+%one_small_favour = ^one_small_favour_johanhus_asked;
+
+[label,johanhus_back]
+~chatplayer("<p,neutral>I'm back.");
+~chatnpc("<p,neutral>Welcome back <text_gender("Brother", "Sister")> <displayname>, how are your negotiations going with Brother Fred?");
+def_int $option = 0;
+while($option ! 4) {
+    $option = ~p_choice4("What did you want me to do again?", 1, "Can't you just release Jimmy the Chisel?", 2, "I don't think I can do this.", 3, "Ok, thanks.", 4);
+    if($option = 1) {
+        ~chatplayer("<p,quiz>What did you want me to do again?");
+        ~chatnpc("<p,angry>Oh for the love of Saradomin...it's not too difficult! Go to Brother Fred and ask him to supply a month's worth of chickens in return for Brother Jimmy's freedom!");
+    } else if($option = 2) {
+        ~chatplayer("<p,quiz>Can't you just release Jimmy the Chisel?");
+        ~chatnpc("<p,neutral>Yes, of course....why didn't you ask earlier? Is that all you wanted? Huh!");
+        ~chatnpc("<p,quiz>Of course, you do have the chickens don't you?");
+        ~chatplayer("<p,sad>Er...not exactly!");
+        ~chatnpc("<p,angry>Go get them then!");
+    } else if($option = 3) {
+        ~chatplayer("<p,sad>I don't think I can do this.");
+        ~chatnpc("<p,neutral>That's a shame, because Brother Jimmy is getting older every day! His employer isn't going to be too pleased if you don't do something soon.");
+    }
+}
+~chatplayer("<p,neutral>Ok, thanks.");
+
+[label,johanhus_released]
+~chatplayer("<p,happy>You're in luck, I've managed to swing that chicken deal for you.");
+~chatnpc("<p,neutral>Hmmm. Congratulations on your achievement, your help will ensure the success of our venture and we can surely take our efforts forwards. Tell me, won't you consider joining our calling?");
+~chatplayer("<p,neutral>Thanks for the offer, but I'm sort of in the middle of something currently.");
+~chatnpc("<p,neutral>Right...well please consider it an open offer...Ok then...thanks and goodbye.");
+~chatplayer("<p,shock>Hold on! Aren't you forgetting something?");
+~chatnpc("<p,shock>What? Sorry? Please calm down!");
+~chatplayer("<p,angry>You said that you would release Jimmy! Are you going to keep your word or am I going to have to get angry?");
+~chatnpc("<p,shock>Oh my dear friend...please...there's not need to get so upset...of course we're going to release Jimmy. Oh dear, you do take things a bit seriously don't you?");
+~chatplayer("<p,neutral>Good...I have things to do and I've had enough of people messing me about.");
+~chatnpc("<p,neutral>Ok, I understand...please don't worry. I'll release Brother Jimmy now! Tell his employer that he'll be there shortly.");
+~chatplayer("<p,angry>Very well...but if you're lying, I'll be back and I won't be happy!");
+%one_small_favour = ^one_small_favour_johanhus_back;
+
+// Fred's menu entry: from agreeing to Johanhus's deal until Aggie is told.
+[proc,osf_fred_option]()(boolean)
+return(~osf_between(^one_small_favour_johanhus_asked, ^one_small_favour_aggie_back));
+
+[proc,osf_fred_text]()(string)
+if(%one_small_favour = ^one_small_favour_johanhus_asked) {
+    return("I need to talk to you about Jimmy.");
+}
+if(%one_small_favour = ^one_small_favour_fred) {
+    return("What did you suggest I do again?");
+}
+if(%one_small_favour < ^one_small_favour_seth_back) {
+    return("I'm back from talking to Seth about Jimmy!");
+}
+return("Don't worry about Jimmy. His release is imminent!");
+
+[label,fred_favour]
+if(%one_small_favour = ^one_small_favour_johanhus_asked) {
+    ~chatplayer("<p,neutral>I need to talk to you about Jimmy.");
+    ~chatnpc("<p,quiz>What's the problem with Jimmy?");
+    ~chatplayer("<p,neutral>He's being kept prisoner by a bunch of fanatics and I need to organise a delivery of a month's supply of chickens to secure his release.");
+    ~chatnpc("<p,scared>Oh dear, oh dear, this is terrible. Terrible!");
+    ~chatplayer("<p,neutral>Yes, it's pretty bad...but keep calm, I'm going to help.");
+    ~chatnpc("<p,scared>I've no idea what to do!");
+    ~chatplayer("<p,quiz>None at all?");
+    ~chatnpc("<p,neutral>Well, no actually, I'm just a farmer. I've no idea how to deal with fanatics!");
+    ~chatplayer("<p,quiz>Well, can't you just give me some chickens?");
+    ~chatnpc("<p,neutral>Normally I'd say yes, but I just don't have enough for a month's supply.");
+    ~chatplayer("<p,quiz>Well, do you know someone who does have a month's supply?");
+    ~chatnpc("<p,neutral>Seth does, Seth Groats. He's another farmer over yonder at the other farm. Over the river and on the way to Varrock, he has loads of chickens.");
+    %one_small_favour = ^one_small_favour_fred;
+} else if(%one_small_favour = ^one_small_favour_fred) {
+    ~chatplayer("<p,quiz>What did you suggest I do again?");
+    ~chatnpc("<p,quiz>Have you been to see Seth Groats yet? He's over at the other farm on the way to Varrock!");
+    ~chatplayer("<p,neutral>Ok, I'll go and see him then.");
+} else if(%one_small_favour < ^one_small_favour_seth_back) {
+    ~chatplayer("<p,happy>I'm back from talking to Seth!");
+    ~chatnpc("<p,quiz>And what did he say?");
+    ~chatplayer("<p,neutral>He said he would help us...I have to go to Varrock to get some chicken cages made up!");
+    ~chatnpc("<p,happy>Well, that's great...good old Seth!");
+} else {
+    ~chatplayer("<p,happy>Don't worry about Jimmy. His release is imminent!");
+    ~chatnpc("<p,happy>Oh, that's wonderful...many thanks for your help...just wonderful.");
+}
+
+[opnpc1,favour_seth_groats]
+if(%one_small_favour < ^one_small_favour_fred) {
+    return;
+}
+if(%one_small_favour = ^one_small_favour_fred) {
+    ~chatnpc("<p,neutral>Hello there stranger, what's the meaning of this intrusion? A farmer's hovel is his castle!");
+    ~chatplayer("<p,neutral>Sorry for the intrusion, but this is quite urgent. Jimmy the Chisel is being held by fanatics. They won't release him until they get a month's supply of chickens.");
+    ~chatplayer("<p,quiz>I've already talked to Fred but he says he doesn't have a month's supply of chickens. Is there any way that you could help?");
+    ~chatnpc("<p,neutral>A month's supply eh! Well, I was going to take them to market and just concentrate on the cows, but I reckon that little Jimmy's neck is worth a few scrawny chickens, don't you?");
+    ~chatplayer("<p,happy>That's exactly what I said...");
+    ~chatnpc("<p,neutral>Well, Ok then. We need to get this organised. First off, we need to get some proper cages to get them chickens transported. I've never normally transported chickens in such large quantities before.");
+    ~chatplayer("<p,quiz>What do you propose?");
+    ~chatnpc("<p,neutral>We'll need to get some proper cages, but I have nothing like that here. You'll have to go and see my friend Horvik in Varrock. He's a pretty well known metal-smith and he's done me a few favours in the past. I'm afraid that I'll");
+    ~chatnpc("<p,neutral>have to ask a small favour of you as well, my friend.");
+    ~chatplayer("<p,neutral>I had a feeling you might!");
+    ~chatnpc("<p,neutral>Could you get three bars of steel and take them to Horvik, that's what I owe him for a previous job that he did for me.");
+    if(~p_choice2("No way, I'm fed up with this wild goose chase!", 1, "Oh, ok! I guess it's not that much further to Varrock!", 2) = 1) {
+        ~chatplayer("<p,angry>No way, I'm fed up with this wild goose chase!");
+        ~chatnpc("<p,neutral>I understand...");
+        ~chatnpc("<p,sad>Poor old Jimmy, locked in that cage...");
+        ~chatnpc("<p,sad>Forever!");
+        return;
+    }
+    ~chatplayer("<p,neutral>Oh, ok! I guess it's not that much further to Varrock!");
+    ~chatnpc("<p,happy>Many thanks! Remember, you need to take him three steel bars.");
+    %one_small_favour = ^one_small_favour_seth;
+    return;
+}
+if(%one_small_favour < ^one_small_favour_horvik_back) {
+    ~chatplayer("<p,quiz>What am I meant to be doing again?");
+    ~chatnpc("<p,neutral>You need to get three bars of steel and take them to Horvik in Varrock, ask him if he can make some chicken cages so that we can transport these chickens to those fanatics and release poor Jimmy.");
+    ~chatplayer("<p,happy>Ah yes...I remember now.");
+    return;
+}
+if(%one_small_favour = ^one_small_favour_horvik_back) {
+    ~chatnpc("<p,quiz>How are those chicken cages coming along?");
+    def_int $cages = inv_total(inv, favour_chicken_cage);
+    if($cages = 0) {
+        ~chatplayer("<p,sad>Sorry, but I don't have any yet.");
+        return;
+    }
+    if($cages < 5) {
+        ~chatplayer("<p,happy>I have some chicken cages!");
+        ~chatnpc("<p,neutral>Well, I need at least five! Come back when you've got that many!");
+        return;
+    }
+    ~chatplayer("<p,happy>Here they are! I've got all five!");
+    inv_del(inv, favour_chicken_cage, 5);
+    ~objbox(favour_chicken_cage, "You show Seth the chicken cages.", 250, 0, divide(^objbox_height, 2));
+    ~chatnpc("<p,happy>Well that's great! Well done! You can go and talk to those fanatics now and tell them that they'll get their chickens and they can let little Jimmy the Chisel go! Once again, thanks for your help.");
+    %one_small_favour = ^one_small_favour_seth_back;
+    return;
+}
+~chatnpc("<p,happy>Thanks for getting us those chicken cages...you can go and talk to those fanatics now and get Jimmy released.");
+
+// The HAM hideout's trapdoor (multiloc ham_multi_trapdoor, varbit ham_thief: 0 closed, 1 open): the closed one is
+// picked open, the open one is climbed or closed, and the ladder below climbs back up.
+// Unsourced: the destination tiles, the Thieving level, chance and xp (none: the pick always works),
+// and what Open on the closed one says (left to the engine's default).
+[oploc5,ham_multi_trapdoor]
+if(%ham_thief = 1) {
+    return;
+}
+mes("You attempt to pick the lock.");
+p_delay(2);
+mes("You manage to pick the lock.");
+%ham_thief = 1;
+
+[oploc1,ham_multi_trapdoor]
+if(%ham_thief = 1) {
+    ~climb_ladder(0_49_150_13_52, false);
+}
+
+[oploc2,ham_multi_trapdoor]
+if(%ham_thief = 1) {
+    %ham_thief = 0;
+}
+
+[oploc1,osf_ham_ladder]
+~climb_ladder(0_49_50_29_51, true);

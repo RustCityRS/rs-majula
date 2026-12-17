@@ -1,0 +1,257 @@
+// One Small Favour, the Apothecary (rs-majula-spec 647/quests/one_small_favour.toml; the lines are
+// the wiki walkthrough's). Unsourced: the faces; which two quest entries win when more than two
+// apply (the pot, then the lost tincture, then the reminder); that a lost tincture is replaced for
+// nothing at stage 55 and later.
+
+[label,apothecary_favour_menu]
+def_int $option = ~p_choice2_header("Talk about One Small Favour.", 1, "Talk about something else.", 2, "Choose an option");
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Talk about something else.");
+    ~chatnpc("<p,neutral>I am the Apothecary.");
+    ~chatnpc("<p,neutral>I have potions to brew.|Do you need anything specific?");
+    @apothecary_standard_menu;
+}
+~chatnpc("<p,neutral>I am the Apothecary.");
+~chatnpc("<p,neutral>I have potions to brew.|Do you need anything specific?");
+def_int $stage = %one_small_favour;
+def_string $t1 = "";
+def_int $c1 = 0;
+def_string $t2 = "";
+def_int $c2 = 0;
+// Candidates in priority order; the first two shown.
+if ($stage = ^one_small_favour_horvik) {
+    $t1 = "Horvik is ill, I need breathing salts and herbal tincture.";
+    $c1 = 1;
+} else {
+    if ($stage >= ^one_small_favour_pot & $stage < ^one_small_favour_apothecary_back) {
+        if (inv_total(inv, favour_airtight_pot) > 0 | (inv_total(inv, potlid) > 0 & inv_total(inv, pot_empty) > 0)) {
+            $t1 = "Hey there! I have an air-tight pot for you!";
+            $c1 = 2;
+        }
+    }
+    if ($stage < ^one_small_favour_horvik_medicine & inv_total(inv, favour_herbal_tincture) = 0) {
+        if ($c1 = 0) {
+            $t1 = "I've lost that herbal tincture you gave me!";
+            $c1 = 3;
+        } else {
+            $t2 = "I've lost that herbal tincture you gave me!";
+            $c2 = 3;
+        }
+    }
+    if ($stage = ^one_small_favour_apothecary) {
+        if ($c1 = 0) {
+            $t1 = "Horvik is ill, I need breathing salts.";
+            $c1 = 4;
+        } else if ($c2 = 0) {
+            $t2 = "Horvik is ill, I need breathing salts.";
+            $c2 = 4;
+        }
+    } else if ($stage >= ^one_small_favour_pot & $stage < ^one_small_favour_apothecary_back) {
+        if ($c1 = 0) {
+            $t1 = "What do you want me to do again?";
+            $c1 = 5;
+        } else if ($c2 = 0) {
+            $t2 = "What do you want me to do again?";
+            $c2 = 5;
+        }
+    } else if ($stage >= ^one_small_favour_apothecary_back & $stage < ^one_small_favour_horvik_medicine) {
+        if (inv_total(inv, favour_breathing_salts) > 0) {
+            if ($c1 = 0) {
+                $t1 = "What should I do now?";
+                $c1 = 6;
+            } else if ($c2 = 0) {
+                $t2 = "What should I do now?";
+                $c2 = 6;
+            }
+        } else {
+            if ($c1 = 0) {
+                $t1 = "I need some more breathing salts.";
+                $c1 = 7;
+            } else if ($c2 = 0) {
+                $t2 = "I need some more breathing salts.";
+                $c2 = 7;
+            }
+        }
+    }
+}
+if ($c1 = 0) {
+    @apothecary_standard_menu;
+}
+// Standard entries: the three the apothecary always has.
+def_int $pick = ~osf_select3("Can you make a strength potion?", 21, "Do you know any potion to make hair fall out?", 22, "Have you got any good potions to give away?", 23, $t1, $c1, $t2, $c2);
+if ($pick > 20) {
+    // The standard answers are the same lines as the standard menu; replay it on the pick.
+    @apothecary_standard_pick($pick);
+}
+if ($pick = $c2) {
+    ~chatplayer("<p,neutral><$t2>");
+} else {
+    ~chatplayer("<p,neutral><$t1>");
+}
+@apothecary_favour_answer($pick);
+
+[label,apothecary_favour_answer](int $pick)
+if ($pick = 1) {
+    ~chatnpc("<p,happy>No problem!");
+    inv_add(inv, favour_herbal_tincture, 1);
+    %one_small_favour = ^one_small_favour_apothecary;
+    ~objbox(favour_herbal_tincture, "The Apothecary shows you the herbal tincture.", 250, 0, divide(^objbox_height, 2));
+    ~chatnpc("<p,happy>There you go! There's your herbal tincture!");
+    ~chatplayer("<p,happy>Wow that was surprisingly easy!|Fantastic, thanks very much.");
+    ~chatnpc("<p,happy>No problem, pleased to help.");
+    ~chatplayer("<p,quiz>Oh...but...what about the breathing salts...");
+    ~chatnpc("<p,neutral>Oh, yes, breathing salts...erm, just let me look around. I'm sure I have some around here somewhere.");
+    ~chatplayer("<p,neutral>Ok...");
+    ~chatnpc("<p,happy>Yep, here they are....");
+    ~mesbox("The Apothecary gets out a jar of breathing salts.");
+    ~chatnpc("<p,shock>Oh blimey...I've dropped the pot and smashed it!");
+    ~chatplayer("<p,neutral>That's ok, just hand over the breathing salts.");
+    @apothecary_heirloom_after_dropped;
+} else if ($pick = 2) {
+    @apothecary_pot_shown;
+} else if ($pick = 3) {
+    if (%one_small_favour < ^one_small_favour_pot) {
+        @apothecary_heirloom;
+    }
+    ~chatnpc("<p,neutral>No problem, I'll just rustle up another one for you.");
+    inv_add(inv, favour_herbal_tincture, 1);
+    @apothecary_doing;
+} else if ($pick = 4) {
+    ~chatnpc("<p,neutral>Yes, I know, but I smashed the pot which held them remember!");
+    ~chatplayer("<p,quiz>Oh yes...where am I going to get a new pot?");
+    @apothecary_heirloom;
+} else if ($pick = 5) {
+    @apothecary_doing;
+} else if ($pick = 6) {
+    ~chatnpc("<p,quiz>You mentioned something about Horvik, weren't you supposed to take those breathing salts and that herbal tincture to him?");
+    ~chatplayer("<p,happy>Oh yes, you're right!");
+} else if ($pick = 7) {
+    @apothecary_more_salts;
+}
+
+[label,apothecary_heirloom_after_dropped]
+~chatnpc("<p,sad>Oh no, you don't understand. They're ruined. They're supposed to be kept in an airtight container and this was my last one.");
+~chatnpc("<p,sad>I can't order any more until I have a new airtight container. And they were a top selling item as well.");
+~chatplayer("<p,sad>I just knew this wasn't going to be easy! So you can't get any more breathing salts?");
+~chatnpc("<p,neutral>No, I can..I can order plenty, but they'll lose their effectiveness. I need an airtight pot to keep them in.");
+~chatplayer("<p,quiz>Where would you get one of those from?");
+@apothecary_heirloom;
+
+[label,apothecary_heirloom]
+~chatnpc("<p,neutral>I've no idea really, this pot was a family heirloom. I guess you'd have to get a new one made?");
+~chatplayer("<p,quiz>Where could I do that?");
+~chatnpc("<p,neutral>You could try Tassie Slipcast over at the Barbarian Village. She's a potter there and may be able to make one. But mind, it has to be air tight.");
+def_int $option = ~p_choice2_header("Oh, no way am I going to the Barbarian Village.", 1, "Oh, ok, I guess it's not that far to the Barbarian Village.", 2, "Select an Option");
+if ($option = 1) {
+    ~chatplayer("<p,sad>Oh, no way am I going to the Barbarian Village.");
+    ~chatnpc("<p,neutral>I understand...they're all barbarians over there.");
+    return;
+}
+~chatplayer("<p,neutral>Oh, ok, I guess it's not that far to the Barbarian Village.");
+if (%one_small_favour < ^one_small_favour_pot) {
+    %one_small_favour = ^one_small_favour_pot;
+}
+~chatnpc("<p,happy>Wonderful, I'd really appreciate it!");
+
+[label,apothecary_doing]
+~chatplayer("<p,quiz>What was I supposed to be doing again?");
+~chatnpc("<p,neutral>Go and see Tassie Slipcast in the Barbarian Village about making an airtight pot for me to store my breathing salts in, then you can take some for Horvik.");
+~chatplayer("<p,happy>Oh, yes right!");
+
+[label,apothecary_pot_shown]
+~chatnpc("<p,happy>Wonderful, let me see!");
+if (inv_total(inv, favour_airtight_pot) > 0) {
+    ~objbox(favour_airtight_pot, "You show the Apothecary the airtight pot.", 250, 0, divide(^objbox_height, 2));
+    ~chatnpc("<p,happy>Huzzah! You have an airtight pot! Wonderful! Ok, let me get some breathing salts into this thing for you!");
+    ~mesbox("The Apothecary busily fills the airtight pot and then quickly seals the lid.");
+    ~chatnpc("<p,happy>That's great! Many thanks friend...here's your breathing salts!");
+    inv_del(inv, favour_airtight_pot, 1);
+    inv_add(inv, favour_breathing_salts, 1);
+    %one_small_favour = ^one_small_favour_apothecary_back;
+    ~objbox(favour_breathing_salts, "The Apothecary gives you a pot of breathing salts.", 250, 0, divide(^objbox_height, 2));
+    return;
+}
+~doubleobjbox(pot_empty, potlid, "You show the pot lid and empty pot to the Apothecary.", 200);
+@apothecary_heirloom;
+
+[label,apothecary_more_salts]
+~chatplayer("<p,sad>I've lost the breathing salts you gave me, can I have some more please?");
+~chatnpc("<p,angry>Hmmm, it'll cost you another airtight pot, plus 200 gold! I don't have time for people who don't look after stuff I give them.");
+if (inv_total(inv, coins) < 200) {
+    ~chatplayer("<p,sad>But I don't have 200 coins.");
+    ~chatnpc("<p,neutral>Well then, you can't have more breathing salts can you!");
+    return;
+}
+if (inv_total(inv, favour_airtight_pot) = 0) {
+    ~chatplayer("<p,sad>But I don't have an airtight pot.");
+    ~chatnpc("<p,neutral>Well then, you can't have more breathing salts can you!");
+    return;
+}
+def_int $option = ~p_choice2_header("Ok, I'll buy it!", 1, "No way am I buying that!", 2, "Select an Option");
+if ($option = 2) {
+    ~chatplayer("<p,angry>No way am I buying that!");
+    return;
+}
+~chatplayer("<p,neutral>Ok, I'll buy it!");
+inv_del(inv, favour_airtight_pot, 1);
+inv_del(inv, coins, 200);
+inv_add(inv, favour_breathing_salts, 1);
+~objbox(favour_breathing_salts, "The Apothecary gives you some breathing salts.", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,happy>Thanks for your custom!");
+
+// A pick of the three standard entries: the same answers as the standard menu.
+[label,apothecary_standard_pick](int $pick)
+switch_int ($pick) {
+    case 21 :
+        ~chatplayer("<p,neutral>Can you make a strength potion?");
+        @apothecary_strength;
+    case 22 :
+        ~chatplayer("<p,happy>Do you know a potion to make hair fall out?");
+        ~chatnpc("<p,happy>I do indeed. I gave it to my mother.|That's why I now live alone.");
+    case 23 :
+        ~chatplayer("<p,happy>Have you got any good potions to give away?");
+        @apothecary_giveaway;
+}
+
+[label,apothecary_strength]
+if(inv_total(inv, limpwurt_root) > 0 & inv_total(inv, red_spiders_eggs) > 0 & inv_total(inv, coins) > 4) {
+    ~chatplayer("<p,happy>I have the root and spiders eggs needed to make it.");
+    ~chatnpc("<p,neutral>Well give me them and 5 gold and I'll make you your potion.");
+    def_int $option = ~p_choice2("Yes ok.", 1, "No thanks.", 2);
+    if($option = 1) {
+        ~chatplayer("<p,happy>Yes ok.");
+        ~mesbox("You give a limpwurt root, some red spider|eggs and 5 coins to the Apothecary.|The Apothecary brews up a potion.");
+        inv_del(inv, red_spiders_eggs, 1);
+        inv_del(inv, limpwurt_root, 1);
+        inv_del(inv, coins, 5);
+        inv_add(inv, strength4, 1);
+        ~mesbox("The Apothecary gives you a strength potion.");
+    } else if($option = 2) {
+        ~chatplayer("<p,neutral>No thanks.");
+    }
+} else {
+    ~chatnpc("<p,happy>Yes. But the ingredients are a little hard to find.|If you ever get them I will make it for you, for a cost.");
+    ~chatplayer("<p,quiz>So what are the ingredients?");
+    ~chatnpc("<p,neutral>You'll need to find to find the eggs of the deadly red spider and a limpwurt root.");
+    ~chatnpc("<p,neutral>Oh and you'll have to pay me 5 coins.");
+    ~chatplayer("<p,happy>Ok, I'll look out for them.");
+}
+
+[label,apothecary_giveaway]
+if(random(2) = 0) {
+    if(inv_total(inv, acne_potion) > 0) {
+        ~chatnpc("<p,happy>Only that spot cream. Hope you enjoy it.");
+        return;
+    }
+    inv_add(inv, acne_potion, 1);
+    ~chatnpc("<p,neutral>Ok then. Try this potion.");
+} else {
+    ~chatnpc("<p,sad>Sorry, charity is not my strong point.");
+}
+
+// Three standard entries and one or two quest entries (5 is the most a choice shows).
+[proc,osf_select3](string $s1, int $r1, string $s2, int $r2, string $s3, int $r3, string $q1, int $c1, string $q2, int $c2)(int)
+if ($c2 > 0) {
+    return(~p_choice5_header($s1, $r1, $s2, $r2, $s3, $r3, $q1, $c1, $q2, $c2, "Select an Option"));
+}
+return(~p_choice4_header($s1, $r1, $s2, $r2, $s3, $r3, $q1, $c1, "Select an Option"));

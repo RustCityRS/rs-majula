@@ -1,0 +1,26 @@
+// The antique lamps Yanni Salika gives for One Small Favour (thosf_reward_lamp, Rub): 10,000
+// experience in a stat of level 30 or more (rs-majula-spec 647/quests/one_small_favour.toml, 2011
+// wiki 2011-05-11). It opens 2011's lamp, interface 134, as the mysterious lamp and Gunnar's
+// Ground's do (general/scripts/xplamp/xplamp.rs2); %temp says which lamp it is. The words for a
+// stat below 30 and for the wish granted are the mysterious lamp's, no OSF source gives its own.
+[opheld1,thosf_reward_lamp]
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_osf;
+if_openmain(interface_134);
+
+[label,osf_lamp_confirm](stat $stat)
+if (stat_base($stat) < 30) {
+    mes("You need a <~stat_name($stat)> level of at least 30 to choose that option.");
+    %if1 = ^xplamp_none;
+    return;
+}
+if_close;
+inv_del(inv, thosf_reward_lamp, 1);
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_genie;
+%reward_lamps_used = add(%reward_lamps_used, 1);
+stat_advance($stat, 100000);
+sound_synth(found_gem, 1, 0);
+~mesbox("Your wish has been granted!|You have been awarded 10000 <enum(stat, string, stat_names, $stat)> experience!");

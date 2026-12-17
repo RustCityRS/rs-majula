@@ -36,6 +36,7 @@ if(loc_type = viking_potteryoven) {
 switch_obj (last_useitem)
 {
     case bowl_unfired, piedish_unfired, pot_unfired : @fire_pottery(last_useslot);
+    case potlid_unfired : @osf_fire_potlid(last_useslot);
     case default : ~displaymessage(^dm_default);
 }
 
@@ -67,11 +68,24 @@ mes("You now have some soft workable clay.");
 [label,craft_pottery_interface] 
 def_namedobj $item;
 def_int $count;
+// One Small Favour adds the pot lid to the wheel's menu once the quest is started.
+if (%one_small_favour >= ^one_small_favour_started) {
+    $item, $count = ~skill_multi4(
+        pot_unfired, 0, 2, 185, "\\n\\n\\n\\nPot",
+        piedish_unfired, 0, -4, 190, "\\n\\n\\n\\nPie Dish",
+        bowl_unfired, 0, 0, 200, "\\n\\n\\n\\nBowl",
+        potlid_unfired, 0, 0, 200, "\\n\\n\\n\\nPot lid"
+    );
+    if ($item = potlid_unfired) {
+        @osf_potlid_wheel($count);
+    }
+} else {
 $item, $count = ~skill_multi3(
     pot_unfired, 0, 2, 185, "\\n\\n\\n\\nPot",
     piedish_unfired, 0, -4, 190, "\\n\\n\\n\\nPie Dish",
     bowl_unfired, 0, 0, 200, "\\n\\n\\n\\nBowl"
 );
+}
 if ($item = null) {
     ~displaymessage(^dm_default);
     return;

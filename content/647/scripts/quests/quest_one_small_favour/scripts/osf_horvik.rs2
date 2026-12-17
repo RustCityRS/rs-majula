@@ -1,0 +1,236 @@
+// One Small Favour, Horvik (rs-majula-spec 647/quests/one_small_favour.toml; the lines are the wiki
+// walkthrough's, transcribed from the quest page).
+// Unsourced: the faces; stage 192 (Horvik holds the tincture and the salts); the menu order past the
+// first two entries; the number text in the "[number] pigeon cages" lines (digits here).
+
+[label,horvik_favour_menu]
+def_int $option = ~p_choice3_header("Do you want to trade?", 1, "Talk about One Small Favour.", 2, "No, thanks. I'm just looking around.", 3, "Choose an option");
+if ($option = 1) {
+    ~chatplayer("<p,quiz>Do you want to trade?");
+    ~chatnpc("<p,happy>Yes, I have a fine selection of armour.");
+    ~openshop_activenpc;
+    return;
+}
+if ($option = 3) {
+    ~chatplayer("<p,happy>No, thanks. I'm just looking around.");
+    ~chatnpc("<p,happy>Well, come and see me if you're ever in need of armour!");
+    return;
+}
+@horvik_favour;
+
+[label,horvik_favour]
+def_string $t1 = "";
+def_int $c1 = 0;
+def_string $t2 = "";
+def_int $c2 = 0;
+def_int $stage = %one_small_favour;
+if ($stage = ^one_small_favour_seth) {
+    $t1 = "Hi, I need to talk to you about chicken cages!";
+    $c1 = 1;
+} else if ($stage < ^one_small_favour_horvik_medicine) {
+    $t1 = "What was I supposed to be doing?";
+    $c1 = 2;
+    if (inv_total(inv, favour_breathing_salts) > 0) {
+        if (inv_total(inv, favour_herbal_tincture) > 0) {
+            $t2 = "I have the tincture and the breathing salts.";
+            $c2 = 4;
+        } else {
+            $t2 = "I have the breathing salts.";
+            $c2 = 3;
+        }
+    }
+} else if ($stage < ^one_small_favour_horvik_back) {
+    def_int $pigeons = inv_total(inv, pigeoncage);
+    if ($pigeons = 0) {
+        $t1 = "What did you want me to do again?";
+        $c1 = 5;
+    } else if ($pigeons < 5) {
+        if ($pigeons = 1) {
+            $t1 = "I only have a single pigeon cage.";
+        } else {
+            $t1 = "I only have <tostring($pigeons)> pigeon cages.";
+        }
+        $c1 = 6;
+    } else {
+        $t1 = "I have the five pigeon cages you asked for!";
+        $c1 = 7;
+    }
+} else {
+    $t1 = "What should I do now?";
+    $c1 = 8;
+    def_int $lost = sub(5, inv_total(inv, favour_chicken_cage));
+    if ($lost > 0) {
+        if ($lost = 1) {
+            $t2 = "I've lost a chicken cage!";
+        } else if ($lost = 5) {
+            $t2 = "I've lost the chicken cages!";
+        } else {
+            $t2 = "I've lost <tostring($lost)> of the chicken cages!";
+        }
+        $c2 = 9;
+    }
+}
+def_int $option = ~osf_select(2, "No thanks. I'm just looking around.", 11, "Do you want to trade?", 12, "", 0, $t1, $c1, $t2, $c2);
+if ($option = 11) {
+    ~chatplayer("<p,happy>No thanks. I'm just looking around.");
+    ~chatnpc("<p,happy>Well, come and see me if you're ever in need of armour!");
+    return;
+}
+if ($option = 12) {
+    ~chatplayer("<p,quiz>Do you want to trade?");
+    ~chatnpc("<p,happy>Yes, I have a fine selection of armour.");
+    ~openshop_activenpc;
+    return;
+}
+~chatplayer("<p,neutral><$t1>");
+if ($option = 1) {
+    @horvik_chicken_cages;
+} else if ($option = 2) {
+    ~chatnpc("<p,neutral>Please can you get me some medicine? I need herbal tincture and a pot of breathing salts. Also, get me five or so of those pigeon cages that they have over in Ardougne so that I can convert them into chicken cages.");
+} else if ($option = 3) {
+    ~chatnpc("<p,sad>Well that's no good, I need the tincture as well!");
+} else if ($option = 4) {
+    ~chatnpc("<p,happy>Great! Let's have a look at them then!");
+    inv_del(inv, favour_herbal_tincture, 1);
+    inv_del(inv, favour_breathing_salts, 1);
+    %one_small_favour = ^one_small_favour_horvik_medicine;
+    ~chatnpc("<p,happy>Wonderful! That's just great! I just need the pigeon cages now.");
+} else if ($option = 5) {
+    ~chatnpc("<p,neutral>I need you to get me five pigeon cages, apperantly you can get them from Ardougne. When I have them, I can convert them into chicken cages for you.");
+} else if ($option = 6) {
+    ~chatnpc("<p,neutral>Well come back when you have 5, that should be enough for old Seth.");
+} else if ($option = 7) {
+    @horvik_convert_cages;
+} else if ($option = 8) {
+    ~chatnpc("<p,quiz>Didn't you say you had to take those chicken cages to Seth Groats for some reason?");
+    ~chatplayer("<p,happy>Oh, yes...I remember now.");
+} else if ($option = 9) {
+    @horvik_lost_cages;
+}
+
+[label,horvik_chicken_cages]
+~chatnpc("<p,neutral>Hmmm, Seth eh! He's a good friend, but he still owes me three steel bars for a plough I fixed. I'm sorry but I need to have that paid off first before I can do any more work for him.");
+if (inv_total(inv, steel_bar) < 3) {
+    ~chatplayer("<p,sad>But I don't have three steel bars at the moment!");
+    ~chatnpc("<p,neutral>I'm sorry to be so harsh, but I have to ensure the debt is paid before I do any more work for Seth.");
+    return;
+}
+~chatplayer("<p,happy>Ok, well I have three steel bars here, you can have these.");
+~chatnpc("<p,happy>Ok then! Great...tell me a little more about these chicken cages...Cough Cough Cough!");
+~chatplayer("<p,quiz>Oh dear, you don't sound too well?");
+~chatnpc("<p,sad>No, I'm not actually, I'm quite ill!");
+~chatplayer("<p,neutral>Well that's a shame because I really need your help to make some chicken cages!");
+~chatnpc("<p,neutral>I'm sorry, but the most I can manage today is simple trading...however, if I was to get some medicine say, I could be persuaded to do you a small favour!");
+~chatplayer("<p,quiz>Oh, I see, you need me to do you a favour?");
+~chatnpc("<p,happy>Well, just one small favour...and then I'll do you a small favour.");
+def_int $option = ~p_choice2_header("Oh, no not another favour...I just can't do another one!", 1, "Ok, I guess one good turn deserves another.", 2, "Select an Option");
+if ($option = 1) {
+    ~chatplayer("<p,sad>Oh, no not another favour...I just can't do another one!");
+    ~chatnpc("<p,sad>Well, I'm sorry about that...but I just can't work when I'm feeling so ill.");
+    return;
+}
+inv_del(inv, steel_bar, 3);
+~chatplayer("<p,neutral>Ok, I guess one good turn deserves another.");
+%one_small_favour = ^one_small_favour_horvik;
+~chatnpc("<p,happy>Well that's jolly decent of you my friend. I need some medicine, could you get me some herbal tincture and breathing salts, that should solve my ailments!");
+~chatplayer("<p,neutral>Well, hopefully, I'll be right back, but you never know, it might take longer!");
+~chatnpc("<p,happy>That's great! However, I must warn you, it'll be a lot easier for me to simply adjust some existing pigeon cages. If you could get me five or so of those, that would help a lot.");
+~chatnpc("<p,neutral>But first things first, bring me the medicine!");
+
+[label,horvik_convert_cages]
+~chatnpc("<p,happy>Great stuff...let's have them here then! Ah, I can turn my hand to a bit of woodworking on these, great, I do it as a hobby.");
+~objbox(pigeoncage, "You hand over the pigeon cages.", 250, 0, divide(^objbox_height, 2));
+~mesbox("Horvik works for sometime on the pigeon cages and makes several minor adjustments. Eventually, he comes back to you.");
+inv_del(inv, pigeoncage, 5);
+inv_add(inv, favour_chicken_cage, 5);
+%one_small_favour = ^one_small_favour_horvik_back;
+~chatnpc("<p,happy>There you go then! There's your chicken cages!");
+
+[label,horvik_lost_cages]
+def_int $lost = sub(5, inv_total(inv, favour_chicken_cage));
+def_int $cost = multiply($lost, 100);
+def_string $need = "five more";
+def_string $them = "them";
+def_string $price = "100 gold per cage";
+if ($lost = 1) {
+    $need = "a pigeon cage";
+    $them = "it";
+    $price = "a 100 gold";
+} else if ($lost < 5) {
+    $need = "<tostring($lost)> more";
+}
+~chatnpc("<p,neutral>Well, Ok, I'm going to need <$need> to convert <$them>, plus some money for my time, say <$price>?");
+def_string $coins_text = tostring($cost);
+if ($cost = 500) {
+    $coins_text = "five hundred";
+}
+if (inv_total(inv, coins) < $cost) {
+    ~chatplayer("<p,sad>But I don't have <$coins_text> gold...");
+    ~chatnpc("<p,neutral>Sorry, but I have to charge for my time!");
+    return;
+}
+if (inv_total(inv, pigeoncage) < $lost) {
+    def_string $short = "five pigeon cages...";
+    if ($lost = 1) {
+        $short = "a pigeon cage.";
+    } else if ($lost < 5) {
+        $short = "<tostring($lost)> pigeon cages...";
+    }
+    ~chatplayer("<p,sad>But I don't have <$short>");
+    if ($lost = 1) {
+        ~chatnpc("<p,neutral>Sorry, but you'll have to get one so that I can convert it.");
+    } else {
+        ~chatnpc("<p,neutral>Sorry, but you'll have to get some so that I can convert them.");
+    }
+    return;
+}
+def_string $cages = "pigeon cage";
+if ($lost > 1) {
+    $cages = "pigeon cages";
+}
+def_string $pay = "Ok, I'll pay, here's the <$cages> and <tostring($cost)> gold.";
+def_int $option = ~p_choice2_header($pay, 1, "No way am I paying for that!", 2, "Select an Option");
+if ($option = 2) {
+    ~chatplayer("<p,angry>No way I am paying for that!");
+    ~chatnpc("<p,neutral>Suit yourself then!");
+    return;
+}
+~chatplayer("<p,neutral><$pay>");
+inv_del(inv, pigeoncage, $lost);
+inv_del(inv, coins, $cost);
+inv_add(inv, favour_chicken_cage, $lost);
+~doubleobjbox(pigeoncage, coins, "You hand over <$cages> and <tostring($cost)> gold coins.", 200);
+~objbox(favour_chicken_cage, "Horvik hands back the chicken <$cages>.", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,happy>There you go then!");
+~chatplayer("<p,happy>Many thanks.");
+
+// Up to two quest entries beside the standard ones, as a choice of `$std` + count entries; an
+// entry with code 0 is left out. `$std` standard entries come first (1 to 3 of them).
+[proc,osf_select](int $std, string $s1, int $r1, string $s2, int $r2, string $s3, int $r3, string $q1, int $c1, string $q2, int $c2)(int)
+def_int $extra = 0;
+if ($c1 > 0) {
+    $extra = add($extra, 1);
+}
+if ($c2 > 0) {
+    $extra = add($extra, 1);
+}
+def_int $count = add($std, $extra);
+if ($count = 2) {
+    return(~p_choice2_header($s1, $r1, $s2, $r2, "Select an Option"));
+}
+if ($count = 3) {
+    if ($std = 3) {
+        return(~p_choice3_header($s1, $r1, $s2, $r2, $s3, $r3, "Select an Option"));
+    }
+    return(~p_choice3_header($s1, $r1, $s2, $r2, $q1, $c1, "Select an Option"));
+}
+if ($count = 4) {
+    if ($std = 3) {
+        return(~p_choice4_header($s1, $r1, $s2, $r2, $s3, $r3, $q1, $c1, "Select an Option"));
+    }
+    if ($c2 > 0) {
+        return(~p_choice4_header($s1, $r1, $s2, $r2, $q1, $c1, $q2, $c2, "Select an Option"));
+    }
+    return(~p_choice4_header($s1, $r1, $s2, $r2, $q1, $c1, $q2, $c2, "Select an Option"));
+}
+return(~p_choice5_header($s1, $r1, $s2, $r2, $s3, $r3, $q1, $c1, $q2, $c2, "Select an Option"));
