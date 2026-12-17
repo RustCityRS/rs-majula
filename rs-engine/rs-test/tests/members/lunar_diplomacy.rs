@@ -1002,3 +1002,259 @@ fn lunar_diplomacy_the_dream_the_dice_the_numerator_and_the_book() {
         assert_eq!(varbit(engine, pid, "lunar_brazier_lit"), 0);
     });
 }
+
+// ---- Part 3: the log race, the puff grid, the hurdles and the emote mimic ----
+
+const HITPOINTS: usize = 3;
+const AGILITY: usize = 16;
+
+/// A player at stage 180 asleep in the dream, beside the Ethereal Man.
+fn in_dream(engine: &mut Engine, who: &str) -> (HarnessClient, u16) {
+    engine.harness_reset();
+    let client = engine.harness_login_returning(who).expect("login");
+    engine.cycle();
+    let pid = client.pid;
+    set_varp(engine, pid, "lunar_quest", 180);
+    set_varbit(engine, pid, "lunar_pt3_indream", 1);
+    engine.harness_telejump(pid, DREAM_X + 34, 2, DREAM_Z + 30);
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    let mut client = client;
+    client.packets();
+    (client, pid)
+}
+
+fn click_loc(engine: &mut Engine, client: &mut HarnessClient, name: &str, x: u16, z: u16, ticks: usize) {
+    let loc = loc_named(engine, name);
+    client.op_loc(1, DREAM_X + x, DREAM_Z + z, loc);
+    for _ in 0..ticks {
+        engine.cycle();
+    }
+}
+
+fn at(engine: &Engine, pid: u16) -> (i32, i32) {
+    let c = engine.harness_player(pid).unwrap().pathing.coord;
+    (c.x() as i32 - DREAM_X as i32, c.z() as i32 - DREAM_Z as i32)
+}
+
+/// Talks to the dream npc `name` on the spot it stands, returning the conversation.
+fn dream_talk(engine: &mut Engine, client: &mut HarnessClient, name: &str, choices: &[&str]) -> rs_test::talk::Conversation {
+    let (nid, x, level, z) = npc_in(engine, name, 27, 79);
+    go_to(engine, client.pid, x, level, z);
+    chat(engine, client, nid, choices)
+}
+
+fn debrief(engine: &mut Engine, client: &mut HarnessClient, lesson: &str) {
+    let pid = client.pid;
+    let (man, mx, mlevel, mz) = npc_in(engine, "lunar_moon_dream_man", 27, 79);
+    go_to(engine, pid, mx, mlevel, mz);
+    let talk = chat(engine, client, man, &[]);
+    assert!(talk.said("Have you learnt anything?"), "{:?}", talk.texts);
+    assert_eq!(varbit(engine, pid, lesson), 6, "{lesson} is told to the Man");
+}
+
+#[test]
+fn lunar_diplomacy_the_log_race_is_won_by_chopping_and_piling_twenty_logs() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, pid) = in_dream(engine, "lunar_t1");
+        set_varbit(engine, pid, "lunar_tree_intro", 0);
+        // The platform carries the player over to the race.
+        go_to(engine, pid, DREAM_X + 36, 2, DREAM_Z + 42);
+        click_loc(engine, &mut client, "quest_lunar_spring_tree_multi", 36, 42, 4);
+        let (x, z) = at(engine, pid);
+        assert!((x - 40).abs() <= 3 && (z - 56).abs() <= 3, "at the tree platform, not {x},{z}");
+
+        let talk = dream_talk(engine, &mut client, "lunar_moon_dream_trees_game_man", &["Ok, let's go!"]);
+        assert!(!talk.texts.is_empty());
+        assert_eq!(varbit(engine, pid, "lunar_tree_playing"), 1, "the race has begun");
+        assert_eq!(held(engine, pid, "bronze_axe"), 1, "the Perceptive lends a hatchet");
+
+        // Chop a dream tree: one log.
+        go_to(engine, pid, DREAM_X + 39, 2, DREAM_Z + 52);
+        click_loc(engine, &mut client, "lunar_dream_dream_tree", 39, 52, 10);
+        assert_eq!(held(engine, pid, "lunar_dream_logs"), 1, "a swing of the hatchet gives a log");
+
+        // The Perceptive piles two logs every twenty ticks.
+        for _ in 0..25 {
+            engine.cycle();
+        }
+        let theirs = varbit(engine, pid, "lunar_pt3_tree_npc_col");
+        assert!((2..=6).contains(&theirs), "the Perceptive has piled some logs, not {theirs}");
+
+        // Pile what is held, then enough for twenty.
+        go_to(engine, pid, DREAM_X + 31, 2, DREAM_Z + 54);
+        let n = held(engine, pid, "lunar_dream_logs") as i32;
+        click_loc(engine, &mut client, "lunar_dream_logplay_multi", 31, 54, 3);
+        assert_eq!(varbit(engine, pid, "lunar_logcol"), n, "the held logs are piled");
+        assert_eq!(held(engine, pid, "lunar_dream_logs"), 0);
+        for slot in 2..22 {
+            give(engine, pid, slot, "lunar_dream_logs");
+        }
+        click_loc(engine, &mut client, "lunar_dream_logplay_multi", 31, 54, 3);
+        assert_eq!(varbit(engine, pid, "lunar_tree_prog"), 5, "twenty logs win the race");
+        assert_eq!(varbit(engine, pid, "lunar_tree_playing"), 0);
+
+        let talk = dream_talk(engine, &mut client, "lunar_moon_dream_trees_game_man", &[]);
+        assert!(!talk.texts.is_empty());
+        assert_eq!(square(engine, pid), (27, 79, 2));
+        debrief(engine, &mut client, "lunar_tree_prog");
+    });
+}
+
+fn safe_path(masks: [i32; 4]) -> Vec<(i32, i32)> {
+    // Row r is z = 50 - 3r; column c is x = 3 + 3c; bit r of masks[c] marks the safe cell.
+    let safe = |r: i32, c: i32| (0..8).contains(&r) && (0..4).contains(&c) && masks[c as usize] >> r & 1 == 1;
+    fn walk(r: i32, c: i32, seen: &mut Vec<(i32, i32)>, safe: &dyn Fn(i32, i32) -> bool) -> bool {
+        if !safe(r, c) || seen.contains(&(r, c)) {
+            return false;
+        }
+        seen.push((r, c));
+        if r == 7 {
+            return true;
+        }
+        for (dr, dc) in [(1, 0), (0, 1), (0, -1)] {
+            if walk(r + dr, c + dc, seen, safe) {
+                return true;
+            }
+        }
+        seen.pop();
+        false
+    }
+    for c in 0..4 {
+        let mut seen = Vec::new();
+        if walk(0, c, &mut seen, &safe) {
+            return seen.into_iter().map(|(r, c)| (3 + 3 * c, 50 - 3 * r)).collect();
+        }
+    }
+    panic!("the grid has a safe path from row 0 to row 7");
+}
+
+#[test]
+fn lunar_diplomacy_the_puff_grid_is_crossed_by_remembering_the_safe_path() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, pid) = in_dream(engine, "lunar_t2");
+        go_to(engine, pid, DREAM_X + 23, 2, DREAM_Z + 39);
+        click_loc(engine, &mut client, "quest_lunar_spring_jump_multi", 23, 39, 4);
+        let (x, z) = at(engine, pid);
+        assert!((x - 8).abs() <= 3 && (z - 56).abs() <= 3, "at the jump platform, not {x},{z}");
+
+        let talk = dream_talk(engine, &mut client, "lunar_moon_dream_jumping_game_man", &[]);
+        assert!(!talk.texts.is_empty());
+        let masks = ["lunar_floor_col_a", "lunar_floor_col_b", "lunar_floor_col_c", "lunar_floor_col_d"].map(|n| varbit(engine, pid, n));
+        assert!(masks.iter().all(|&m| m != 0), "a safe path is laid down: {masks:?}");
+        let path = safe_path(masks);
+
+        // Onto the start edge, then an unsafe first puff drops the player back to the start.
+        click_loc(engine, &mut client, "lunar_dream_jumpgame_edge_dummy", 8, 52, 4);
+        assert_eq!(at(engine, pid), (8, 52), "the edge is the start of the grid");
+        let first = path[0];
+        let wrong = (0..4).map(|c| 3 + 3 * c).find(|&x| x != first.0 && masks[((x - 3) / 3) as usize] & 1 == 0);
+        if let Some(wx) = wrong {
+            click_loc(engine, &mut client, "quest_lunar_dream_puff_platform_multi", wx as u16, 50, 5);
+            assert_eq!(at(engine, pid), (8, 56), "an unreal puff drops the player back");
+            click_loc(engine, &mut client, "lunar_dream_jumpgame_edge_dummy", 8, 52, 4);
+        }
+
+        for &(x, z) in &path {
+            click_loc(engine, &mut client, "quest_lunar_dream_puff_platform_multi", x as u16, z as u16, 5);
+            assert_eq!(at(engine, pid), (x, z), "a safe puff holds the player");
+        }
+        click_loc(engine, &mut client, "lunar_dream_jumpgame_edge_dummy", path.last().unwrap().0 as u16, 27, 5);
+        assert_eq!(varbit(engine, pid, "lunar_floor_prog"), 5, "the far edge wins the grid");
+
+        let talk = dream_talk(engine, &mut client, "lunar_moon_dream_jumping_game_man", &[]);
+        assert!(!talk.texts.is_empty());
+        assert_eq!(square(engine, pid), (27, 79, 2));
+        debrief(engine, &mut client, "lunar_floor_prog");
+    });
+}
+
+#[test]
+fn lunar_diplomacy_the_hurdle_race_is_won_by_clearing_four_hurdles_before_the_expert() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, pid) = in_dream(engine, "lunar_t3");
+        harness_stat(engine, pid, AGILITY, 99);
+        go_to(engine, pid, DREAM_X + 42, 2, DREAM_Z + 32);
+        click_loc(engine, &mut client, "quest_lunar_spring_power_multi", 42, 32, 4);
+        let (x, z) = at(engine, pid);
+        assert!((x - 57).abs() <= 3 && (z - 22).abs() <= 3, "at the power platform, not {x},{z}");
+
+        let (expert, ex, elevel, ez) = npc_in(engine, "lunar_moon_dream_power_game_man", 27, 79);
+        go_to(engine, pid, ex, elevel, ez);
+        let talk = chat(engine, &mut client, expert, &["Ok."]);
+        assert!(!talk.texts.is_empty());
+        assert_eq!(varbit(engine, pid, "lunar_skill_intro"), 1, "the race is on");
+        for _ in 0..12 {
+            engine.cycle();
+        }
+        let (_, _, _, now) = npc_in(engine, "lunar_moon_dream_power_game_man", 27, 79);
+        assert!(now > ez, "the Expert runs north");
+
+        for &(hx, hz) in &[(58u16, 29u16), (56, 35), (58, 40), (56, 45)] {
+            let mut over = false;
+            for _ in 0..30 {
+                engine.harness_player_mut(pid).unwrap().stats.levels[HITPOINTS] = 99;
+                engine.harness_telejump(pid, DREAM_X + hx, 2, DREAM_Z + hz - 1);
+                for _ in 0..2 {
+                    engine.cycle();
+                }
+                click_loc(engine, &mut client, "lunar_dream_hurdles", hx, hz, 4);
+                if at(engine, pid).1 > hz as i32 {
+                    over = true;
+                    break;
+                }
+            }
+            assert!(over, "the hurdle at {hx},{hz} is cleared at 99 Agility");
+        }
+        assert_eq!(varbit(engine, pid, "lunar_skill_prog"), 5, "past the last hurdle before the Expert wins");
+
+        let talk = dream_talk(engine, &mut client, "lunar_moon_dream_power_game_man", &[]);
+        assert!(!talk.texts.is_empty());
+        assert_eq!(square(engine, pid), (27, 79, 2));
+        debrief(engine, &mut client, "lunar_skill_prog");
+    });
+}
+
+#[test]
+fn lunar_diplomacy_the_mimic_is_copied_five_times() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, pid) = in_dream(engine, "lunar_t4");
+        go_to(engine, pid, DREAM_X + 37, 2, DREAM_Z + 23);
+        click_loc(engine, &mut client, "quest_lunar_spring_music_multi", 37, 23, 4);
+        let (x, z) = at(engine, pid);
+        assert!((x - 45).abs() <= 3 && (z - 14).abs() <= 3, "at the music platform, not {x},{z}");
+
+        let comps = [2, 3, 5, 6, 7, 9, 18, 22];
+        let mimic = "lunar_moon_dream_music_game_man";
+        let talk = dream_talk(engine, &mut client, mimic, &["Suppose I may as well have a go."]);
+        assert!(!talk.texts.is_empty());
+        for round in 0..5 {
+            assert_eq!(varbit(engine, pid, "lunar_emote_canmimic"), 1, "the Mimic has shown an emote");
+            let idx = varbit(engine, pid, "lunar_emote_loc");
+            assert!((0..8).contains(&idx), "the emote is one of eight, not {idx}");
+            assert_eq!(varbit(engine, pid, "lunar_emote_prog"), round);
+            let press = |engine: &mut Engine, client: &mut HarnessClient, comp: i32| {
+                client.if_button(1, (464 << 16) | comp, 0, rs_ver::TypeId::NULL);
+                for _ in 0..8 {
+                    engine.cycle();
+                }
+            };
+            press(engine, &mut client, comps[((idx + 1) % 8) as usize]);
+            assert_eq!(varbit(engine, pid, "lunar_emote_prog"), round, "a wrong emote wins nothing");
+            press(engine, &mut client, comps[idx as usize]);
+            assert_eq!(varbit(engine, pid, "lunar_emote_prog"), round + 1, "the right emote counts");
+            if round < 4 {
+                dream_talk(engine, &mut client, mimic, &[]);
+            }
+        }
+        let talk = dream_talk(engine, &mut client, mimic, &[]);
+        assert!(!talk.texts.is_empty());
+        assert_eq!(square(engine, pid), (27, 79, 2));
+        debrief(engine, &mut client, "lunar_emote_prog");
+    });
+}
