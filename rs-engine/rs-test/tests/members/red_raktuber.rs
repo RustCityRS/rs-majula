@@ -691,13 +691,13 @@ fn use_loc(
                     .map(|(_, m)| m),
             );
         }
-        let more = converse(engine, client, &[], 100);
+        // Under the engine's 100 ticks of silence, or a door nobody answers logs the player out.
+        let more = converse(engine, client, &[], 40);
         out.texts.extend(more.texts);
         out.messages.extend(more.messages);
         if before != (stage(engine, client), player_at(engine, client)) || !out.messages.is_empty() {
             break;
         }
-        panic!("DBG no message from {ax},{az} for {name}: before {before:?} now {:?} rejected {} texts {:?}", player_at(engine, client), engine.harness_rejected_requests(client.pid), out.texts);
     }
     out
 }
