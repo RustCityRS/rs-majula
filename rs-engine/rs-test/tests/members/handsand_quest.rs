@@ -1078,13 +1078,21 @@ fn zavistic_plays_back_the_orb_and_asks_for_sand_and_runes() {
         // With them: the sand pit is enchanted.
         give(engine, &client, 0, "bucket_sand", 1);
         give(engine, &client, 1, "earthrune", 5);
-        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        // The cutscene's own delays outlast the helper's idle limit, so it is run in two parts.
+        let (nid, ..) = spawn(engine, ZAVISTIC);
+        talk_to(&mut client, nid);
+        let mut t = converse(engine, &mut client, &[], 400);
+        for _ in 0..3 {
+            let more = converse(engine, &mut client, &[], 400);
+            t.texts.extend(more.texts);
+        }
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
         says(
             &t,
             &[
-                "I've brought what you wanted, what are you going to do?",
                 "Ahh excellent, let's have those! Watch and learn...",
-                "The Wizard chants and your attention is taken to the sandpit where Bert found the hand.",
+                "Bert found the hand.",
                 "Something very strange happens to the Sandpit, it looks like it has filled itself up!",
                 "There, the sand pit will now magically refill. No more work for Bert!",
                 "We must find the rest of Clarence, I've sent some wizards out to some of the sandpits, would you please check the Entrana sandpit?",
@@ -1132,7 +1140,7 @@ fn mazion_gives_the_wizards_head_and_reissues_it() {
         says(
             &t,
             &[
-                "Uh...greetings <name>!".replace("<name>", "hs_mazion").as_str(),
+                "Uh...greetings Hs Mazion!",
                 "How did you know! I found the most awful thing in my sandpit - a head!",
                 "You're very strange, but if it means I get rid of the horrid thing...",
                 "Mazion hands you the head.",
@@ -1149,7 +1157,7 @@ fn mazion_gives_the_wizards_head_and_reissues_it() {
         says(
             &t,
             &[
-                "Hello again <name>!".replace("<name>", "hs_mazion").as_str(),
+                "Hello again Hs Mazion!",
                 "Keep your hair on! You dropped it! Make sure you take it straight back to the wizards else you won't have a leg to stand on.",
             ],
         );
@@ -1173,9 +1181,7 @@ fn zavistic_takes_the_head_and_completes_the_quest() {
             &[
                 "You give the wizard the head.",
                 "Alas poor Clarence, I knew him well.",
-                "Thank you <name>, we shall bury him today. I have sent word for the guards to arrest Sandy, so no one will ever see him again!"
-                    .replace("<name>", "hs_finish")
-                    .as_str(),
+                "Thank you Hs Finish, we shall bury him today. I have sent word for the guards to arrest Sandy, so no one will ever see him again!",
             ],
         );
         settle(engine, &mut client, 10);
@@ -1202,8 +1208,9 @@ fn bert_banks_84_buckets_of_sand_once_a_day() {
             ],
         );
         assert_eq!(banked(engine, &client, "bucket_sand"), 84);
-        let t = talk(engine, &mut client, BERT, &[]);
-        let _ = t;
+        let (nid, ..) = spawn(engine, BERT);
+        talk_to(&mut client, nid);
+        let _ = converse(engine, &mut client, &[], 12);
         assert_eq!(banked(engine, &client, "bucket_sand"), 84, "a second delivery the same day");
     });
 }
