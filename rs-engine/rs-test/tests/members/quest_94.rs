@@ -144,6 +144,13 @@ fn stand_in_reach(
         .flat_map(|dx| (-4i16..=6).map(move |dz| (dx, dz)))
         .collect();
     tiles.sort_by_key(|&(dx, dz)| dx.abs() + dz.abs());
+    if shape == 4 {
+        // The engine counts a wall decoration (shape 4) as reached only from its own tile, which the
+        // map blocks, so the player is put on it directly.
+        engine.harness_telejump(client.pid, x, level, z);
+        settle(engine, client, 3);
+        return;
+    }
     let at = tiles
         .into_iter()
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
