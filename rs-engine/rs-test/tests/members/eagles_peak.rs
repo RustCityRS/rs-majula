@@ -742,13 +742,13 @@ fn the_silver_feather_trail_and_the_kebbit() {
         settle(engine, &mut client, 6);
         // Its silver feather lies where it fell.
         let feather = id(engine, "obj", "eaglepeak_crystal_feather2");
-        let (px, _, pz) = at(engine, &client);
+        let (px, plevel, pz) = at(engine, &client);
         let mut spot = None;
         for x in px.saturating_sub(8)..px + 8 {
             for z in pz.saturating_sub(8)..pz + 8 {
                 if engine
                     .zones
-                    .zone(x, 2, z)
+                    .zone(x, plevel, z)
                     .is_some_and(|zone| zone.get_obj(x, z, feather, None).is_some())
                 {
                     spot = Some((x, z));
