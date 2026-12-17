@@ -579,11 +579,12 @@ fn drinking_the_potion_enters_the_mind_and_unscrambling_it_arrests_jessika() {
                 };
                 client.op_npc(1, nid);
                 seen = Some(converse(engine, &mut client, &[], 8));
-                if slide_at(engine, ox, oz, hole).is_some() {
+                // The last slide solves it, and the mind is torn down at once.
+                if slot == 4 || slide_at(engine, ox, oz, hole).is_some() {
                     break;
                 }
             }
-            assert!(slide_at(engine, ox, oz, hole).is_some(), "the block on slot {slot} slid into slot {hole}; errors {:?}; chat {:?}; {diag}", engine.script_errors.take(), seen.map(|c| c.messages));
+            assert!(slot == 4 || slide_at(engine, ox, oz, hole).is_some(), "the block on slot {slot} slid into slot {hole}; errors {:?}; chat {:?}; {diag}", engine.script_errors.take(), seen.map(|c| c.messages));
             hole = slot;
         }
         converse(engine, &mut client, &[], 600);
