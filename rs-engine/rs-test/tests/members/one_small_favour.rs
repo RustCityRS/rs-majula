@@ -788,3 +788,122 @@ fn captain_bleemadge_takes_the_tea_and_asks_for_trash() {
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
     });
 }
+
+/// Stands beside (x, z) and sends OPLOC5 (Search) on `loc`, then reads the boxes it opens.
+fn search_loc(engine: &mut Engine, client: &mut HarnessClient, loc: &str, x: u16, z: u16) -> Conversation {
+    let loc = loc_id(engine, loc);
+    let (sx, sz) = beside(x, 0, z);
+    engine.harness_telejump(client.pid, sx, 0, sz);
+    settle(engine, client, 3);
+    client.send_msg(&rs_protocol::network::game::client::oploc5::OpLoc5 {
+        x,
+        z,
+        loc,
+        #[cfg(since_647)]
+        ctrl: false,
+    });
+    converse(engine, client, &[], 300)
+}
+
+/// Uses the cut gem in slot 20 on the loc at (x, z).
+fn use_gem_on_loc(engine: &mut Engine, client: &mut HarnessClient, gem: &str, loc: &str, x: u16, z: u16) {
+    give(engine, client, 20, gem);
+    let gem = id(engine, "obj", gem);
+    let loc = loc_id(engine, loc);
+    let (sx, sz) = beside(x, 0, z);
+    engine.harness_telejump(client.pid, sx, 0, sz);
+    settle(engine, client, 3);
+    client.op_loc_t(x, z, loc, BACKPACK, 20, gem);
+    converse(engine, client, &[], 300);
+}
+
+#[test]
+fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_kandarin", 75);
+
+        talk(engine, &mut client, "arhein", &["Talk about One Small Favour.", "Yes, Ok, I'll do it!"]);
+        assert_eq!(stage(engine, &client), 80, "Arhein sends you to Phantuwti");
+
+        talk(
+            engine,
+            &mut client,
+            "favour_phantuwti_farsight",
+            &["Hi, can you give me a weather forecast?", "What can I do to help?", "Yes, Ok, I'll do it."],
+        );
+        assert_eq!(stage(engine, &client), 85, "Phantuwti asks for Petra");
+
+        // Searching the sculpture before Phantuwti has asked changes nothing.
+        let t = search_loc(engine, &mut client, "favour_lady_in_wall", 2621, 9835);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        assert_eq!(stage(engine, &client), 90, "the sculpture's note names Cromperty");
+
+        talk(
+            engine,
+            &mut client,
+            "roots_cromperty_multi",
+            &["I need to talk to you about a girl stuck in some rock!", "Oh! Ok, one more 'small favour' isn't going to kill me...I hope!"],
+        );
+        assert_eq!(stage(engine, &client), 95, "Cromperty wants iron oxide");
+
+        talk(engine, &mut client, "tindel_marchant", &["Ask about iron oxide.", "Ok, I'll do it!"]);
+        assert_eq!(stage(engine, &client), 100, "Tindel wants his mattress filled");
+        assert_eq!(held(engine, &client, "favour_matress_stodgy"), 1);
+
+        talk(
+            engine,
+            &mut client,
+            "thchomp_rantz_multi",
+            &["I need to talk to you about a mattress.", "Ok, I'll see what I can do."],
+        );
+        assert_eq!(stage(engine, &client), 105, "Rantz sends you to Gnormadium");
+
+        talk(
+            engine,
+            &mut client,
+            "gnormadium_avlafrim",
+            &["Rantz said I should come and help you finish this project.", "Yes, I'll take a look at them."],
+        );
+        assert_eq!(stage(engine, &client), 110, "the landing lights");
+
+        // The eight landing lights: jade, opal, red topaz and sapphire, a pair of each.
+        let lights = [
+            ("uncut_jade", "jade", 2554, 2969),
+            ("uncut_jade", "jade", 2554, 2974),
+            ("uncut_opal", "opal", 2548, 2969),
+            ("uncut_opal", "opal", 2548, 2974),
+            ("uncut_red_topaz", "red_topaz", 2551, 2969),
+            ("uncut_red_topaz", "red_topaz", 2551, 2974),
+            ("uncut_sapphire", "sapphire", 2545, 2969),
+            ("uncut_sapphire", "sapphire", 2545, 2974),
+        ];
+        let loc_for = |gem: &str| match gem {
+            "jade" => "osf_multi_landinglight_jade_1",
+            "opal" => "osf_multi_landinglight_opal_1",
+            "red_topaz" => "osf_multi_landinglight_redtopaz_1",
+            _ => "osf_multi_landinglight_sapphire_1",
+        };
+        for (n, (uncut, cut, x, z)) in lights.into_iter().enumerate() {
+            let before = held(engine, &client, uncut);
+            let t = search_loc(engine, &mut client, loc_for(cut), x, z);
+            assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+            assert_eq!(held(engine, &client, uncut), before + 1, "light {n} gives an {uncut}");
+            // A second search finds nothing more.
+            search_loc(engine, &mut client, loc_for(cut), x, z);
+            assert_eq!(held(engine, &client, uncut), before + 1, "light {n} searched twice");
+            // A wrong gem is not placed.
+            use_gem_on_loc(engine, &mut client, if cut == "jade" { "opal" } else { "jade" }, loc_for(cut), x, z);
+            assert_eq!(var(engine, &client, "onesmallfavourmulti") >> (n + 1) & 1, 0, "light {n} not fixed by a wrong gem");
+            use_gem_on_loc(engine, &mut client, cut, loc_for(cut), x, z);
+            assert_eq!(var(engine, &client, "onesmallfavourmulti") >> (n + 1) & 1, 1, "light {n} fixed");
+        }
+        assert_eq!(var(engine, &client, "onesmallfavourmulti") >> 1 & 255, 255, "all eight lights");
+
+        talk(engine, &mut client, "gnormadium_avlafrim", &["I've fixed all the lights!"]);
+        assert_eq!(stage(engine, &client), 115, "the lights are on");
+        assert_eq!(var(engine, &client, "onesmallfavourmulti") >> 25 & 1, 1, "all_lights_fixed");
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
