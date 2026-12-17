@@ -279,7 +279,7 @@ if (~rocko_pair($a, $b, rocko_ink_bottle, rocko_quill) = true) {
 if (~rocko_pair($a, $b, rocko_ink_bottle, rocko_paper) = true) {
     ~rocko_swap(rocko_ink_bottle, rocko_paper, rocko_inky_paper);
     inv_add(inv, rocko_empty_bottle, 1);
-    mes("The cheap ink soaks into the paper, leaving you with a damp, inky, sticky wad.");
+    ~mesbox("The cheap ink soaks into the paper, leaving you with a damp, inky, sticky wad.");
     ~chatplayer("<p,neutral>I'm sure that this sticky paper will come in handy. I wonder if there is anything I can use this bottle for.");
     return;
 }

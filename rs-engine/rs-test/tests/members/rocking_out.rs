@@ -211,6 +211,16 @@ fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> C
     let mut chat: Vec<String> = Vec::new();
     for _ in 0..12 {
         engine.cycle();
+        // A choice box's texts are left in the queue for `converse`, which reads the options.
+        let choice = engine.harness_player(client.pid).is_some_and(|p| {
+            [228u16, 230, 232, 234]
+                .iter()
+                .any(|i| p.is_interface_open(*i))
+        });
+        if choice {
+            first.push(String::new());
+            break;
+        }
         let packets = client.packets();
         first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
         chat.extend(
@@ -622,6 +632,17 @@ fn in_cell(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
 
 /// Op 1 or 2 on a loc, or the backpack item in `used` (its slot and name) used on it, from each
 /// walkable tile about it in turn until it is reached; then the boxes that follow.
+/// The loc the map places: the client sends this id, and the engine shows the child by varbit.
+fn placed(loc: &str) -> &str {
+    if loc.starts_with("pipes_") {
+        "rocko_multi_tapping_pipe"
+    } else if loc.starts_with("perch_rock_") {
+        "rocko_multi_perch_rock"
+    } else {
+        loc
+    }
+}
+
 fn reach_with(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -644,11 +665,11 @@ fn reach_with(
         tele(engine, client, at, 0);
         let t = match used {
             Some((slot, obj)) => {
-                let (l, o) = (id(engine, "loc", loc), id(engine, "obj", obj));
+                let (l, o) = (id(engine, "loc", placed(loc)), id(engine, "obj", obj));
                 client.op_loc_t(x, z, l, BACKPACK, slot, o);
                 shown(engine, client, choices)
             }
-            None => op_loc(engine, client, op, loc, (x, z), choices),
+            None => op_loc(engine, client, op, placed(loc), (x, z), choices),
         };
         if !t.messages.iter().any(|m| m == "I can't reach that!") {
             return t;
