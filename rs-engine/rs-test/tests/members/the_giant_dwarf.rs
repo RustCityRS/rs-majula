@@ -14,6 +14,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::cache::varp::VarPlayerScope;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::names::com;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
@@ -663,5 +664,88 @@ fn clothes_fit_for_a_king_from_the_book_to_riki() {
         assert_eq!(held(engine, &client, "dwarf_clothes"), 0);
         assert_eq!((varp(engine, &client) >> 11) & 0x7 & 2, 2, "torso");
         no_script_errors(engine, "clothes fit for a king");
+    });
+}
+
+const SARO: (u16, u16) = (2827, 10199);
+const DROMUND: (u16, u16) = (2835, 10225);
+const RIGHT_BOOT: (u16, u16) = (2836, 10226);
+const LEFT_BOOT: (u16, u16) = (2841, 10226);
+
+fn take_boot(engine: &mut Engine, client: &mut HarnessClient, boot: &str, at: (u16, u16)) -> Conversation {
+    let o = id(engine, "obj", boot);
+    client.op_obj(3, at.0, at.1, o);
+    watch(engine, client, 6)
+}
+
+#[test]
+fn boots_fit_for_a_king_from_saro_to_riki() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "gd_boots", ERRANDS, SARO);
+
+        // Before Saro's word the boot is not needed.
+        stand_near(engine, &mut client, RIGHT_BOOT);
+        let t = take_boot(engine, &mut client, "dwarf_perfect_right_boot", RIGHT_BOOT);
+        assert!(
+            t.messages.iter().any(|m| m.contains("You do not need this boot.")),
+            "{:?}",
+            t.messages
+        );
+        assert_eq!(held(engine, &client, "dwarf_perfect_right_boot"), 0);
+
+        // Saro names Dromund.
+        stand_near(engine, &mut client, SARO);
+        let t = talk(
+            engine,
+            &mut client,
+            "saro",
+            &["Yes, I'm looking for a pair of special boots."],
+        );
+        says(&t, &["Welcome to my store, human! Are you interested in buying anything?"]);
+        assert_ne!(named_varp(engine, &client, "giantdwarf_clothes") & (1 << 5), 0, "saro talked");
+
+        // Dromund tells the player to get out.
+        stand_near(engine, &mut client, DROMUND);
+        let t = talk(engine, &mut client, "dwarf_city_excentric_dwarf", &[]);
+        says(&t, &["You're trespassing, get out!"]);
+        assert_ne!(named_varp(engine, &client, "giantdwarf_clothes") & (1 << 6), 0, "dromund talked");
+
+        // The left boot comes off the table when his back is turned.
+        stand_near(engine, &mut client, LEFT_BOOT);
+        for _ in 0..40 {
+            take_boot(engine, &mut client, "dwarf_perfect_left_boot", LEFT_BOOT);
+            if held(engine, &client, "dwarf_perfect_left_boot") > 0 {
+                break;
+            }
+            settle(engine, &mut client, 3);
+        }
+        assert_eq!(held(engine, &client, "dwarf_perfect_left_boot"), 1, "left boot");
+
+        // The right boot by Telekinetic Grab.
+        give(engine, &client, "lawrune", 1);
+        give(engine, &client, "airrune", 1);
+        stand_near(engine, &mut client, RIGHT_BOOT);
+        let boot = id(engine, "obj", "dwarf_perfect_right_boot");
+        for _ in 0..40 {
+            client.op_obj_t(RIGHT_BOOT.0, RIGHT_BOOT.1, boot, com("magic:sb16"), u16::MAX, TypeId::NULL);
+            watch(engine, &mut client, 8);
+            if held(engine, &client, "dwarf_perfect_pair_of_boots") > 0 {
+                break;
+            }
+            settle(engine, &mut client, 3);
+        }
+        assert_eq!(held(engine, &client, "dwarf_perfect_pair_of_boots"), 1, "the pair");
+        assert_eq!(held(engine, &client, "dwarf_perfect_left_boot"), 0);
+        assert_eq!(held(engine, &client, "dwarf_perfect_right_boot"), 0);
+        assert_ne!(varp(engine, &client) & (1 << 30), 0, "gotpair");
+
+        // Riki wears them.
+        stand_near(engine, &mut client, SCULPTOR);
+        let t = use_on_npc(engine, &mut client, "dwarf_perfect_pair_of_boots", "dwarf_city_shop_sculpture_model_multi");
+        says(&t, &["Here, I have these boots for you to wear.", "Thank... you."]);
+        assert_eq!(held(engine, &client, "dwarf_perfect_pair_of_boots"), 0);
+        assert_eq!((varp(engine, &client) >> 11) & 0x7 & 1, 1, "boots");
+        no_script_errors(engine, "boots fit for a king");
     });
 }
