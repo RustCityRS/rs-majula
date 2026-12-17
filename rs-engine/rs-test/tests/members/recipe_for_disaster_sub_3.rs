@@ -13,6 +13,7 @@ use client_packet::ClientPacket;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcStat;
 use rs_test::names::{BACKPACK, com};
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
@@ -701,5 +702,74 @@ fn the_dive_kelp_and_the_chain_back_to_port() {
         assert!(said.iter().any(|m| m.contains("return to port")), "{said:?}");
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert_eq!((c.x() >> 6, c.y()), (41, 0), "{c:?}");
+    });
+}
+
+/// Past the pen door with Nung's leave (stage 50), a giant crab that falls
+/// gives its meat to the one who killed it. Source: the modern wiki's quest
+/// page ("Kill a crab to get the crab meat"), not checked against 2011.
+#[test]
+fn a_giant_crab_gives_its_meat() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at_npc(engine, "rfd_crab", "hundred_pirate_giant_crab", 50);
+        {
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            for skill in [0, 1, 2, 3] {
+                player.stats.levels[skill] = 99;
+                player.stats.base_levels[skill] = 99;
+            }
+            // Full life points (varp 1240, bit 0 belongs to another).
+            let bit0 = player.vars.get(1240).as_int() & 1;
+            player.vars.set(1240, VarValue::Int((990 << 1) | bit0));
+        }
+        set_varp_named(engine, &client, "hundred_pirate_underwater_onfloor", 1);
+        let mut got = false;
+        let mut last: Option<(u16, u16, u16)> = None;
+        for tick in 0..600 {
+            if let Some(n) = engine.get_npc(nid) {
+                let c = n.npc.pathing.coord;
+                last = Some((c.x(), c.y(), c.z()));
+            }
+            if let Some(n) = engine.get_npc_mut(nid) {
+                let stats = &mut n.npc.stats.levels;
+                stats[NpcStat::Hitpoints as usize] = stats[NpcStat::Hitpoints as usize].min(1);
+                stats[NpcStat::Defence as usize] = 1;
+            }
+            if tick % 8 == 0 {
+                if let Some(n) = engine.get_npc(nid) {
+                    let (x, y, z) = {
+                        let c = n.npc.pathing.coord;
+                        (c.x(), c.y(), c.z())
+                    };
+                    let p = engine.harness_player(client.pid).unwrap().pathing.coord;
+                    if p.x().abs_diff(x) > 1 || p.z().abs_diff(z) > 1 {
+                        if let Some((ax, az)) = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+                            .into_iter()
+                            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+                            .find(|&(x, z)| !rsmod::is_flagged(x, z, y, 0x100 | 0x200000))
+                        {
+                            engine.harness_telejump(client.pid, ax, y, az);
+                        }
+                    }
+                }
+                let mut p = ClientPacket::new();
+                p.p1_alt2(0).p2_alt3(nid as i32);
+                client.send(ClientProt::OpNpc2, &p.finish());
+            }
+            engine.cycle();
+            client.packets();
+            // The meat lies on the floor where the crab fell.
+            let meat = obj(engine, "hundred_pirate_giant_crab_meat");
+            if let Some((x, y, z)) = last {
+                if engine.zones.zone(x, y as u8, z).is_some_and(|zone| {
+                    zone.visible_objs(y as u8, engine.clock)
+                        .any(|o| o.id() == meat)
+                }) {
+                    got = true;
+                    break;
+                }
+            }
+        }
+        assert!(got, "the crab dropped no meat");
     });
 }
