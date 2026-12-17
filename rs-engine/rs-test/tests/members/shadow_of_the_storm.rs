@@ -121,7 +121,6 @@ fn talk_until(
         settle(engine, client, 3);
         talk_to(client, nid);
         let c = converse(engine, client, choices, 40);
-        eprintln!("DBG {name} at ({sx},{sz}) npc ({x},{z}) texts={} msgs={:?}", c.texts.len(), c.messages);
         settle(engine, client, 1);
         if engine.harness_player(client.pid).is_none() {
             panic!("player logged out");
@@ -569,7 +568,7 @@ fn at_the_circle(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
         set_bit(engine, &client, &format!("agrith_incantation_{}", i + 1), *w);
     }
     put(engine, &client, "inv", 0, "agrith_sigil");
-    engine.harness_telejump(client.pid, 31, 0, 46);
+    engine.harness_telejump(client.pid, (55 << 6) + 31, 0, (77 << 6) + 46);
     settle(engine, &mut client, 3);
     client
 }
@@ -578,8 +577,7 @@ fn chant(engine: &mut Engine, client: &mut HarnessClient, order: &[i32; 5]) {
     let sigil = obj_id(engine, "agrith_sigil");
     client.if_button(1, BACKPACK, 0, sigil);
     let words: Vec<&str> = order.iter().map(|w| WORDS[(*w - 1) as usize]).collect();
-    let c = converse(engine, client, &words, 120);
-    eprintln!("CHANT msgs={:?} texts={:?} unanswered={:?}", c.messages, c.texts.len(), c.unanswered);
+    converse(engine, client, &words, 120);
     settle(engine, client, 5);
 }
 
