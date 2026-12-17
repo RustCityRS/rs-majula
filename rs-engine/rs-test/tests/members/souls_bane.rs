@@ -727,3 +727,81 @@ fn hope_room_three_kills_each_then_the_bridge() {
         assert!(engine.script_errors.take().is_empty());
     });
 }
+
+/// Kills one Tolna head (at 1 hitpoint) from a tile beside it; bounded retries.
+fn kill_head(engine: &mut Engine, client: &mut HarnessClient, name: &str, seen: &mut Vec<String>) {
+    for tick in 0..400 {
+        let Some((nid, x, z, level)) = npcs(engine, name).into_iter().next() else {
+            return;
+        };
+        if tick % 8 == 0 {
+            let at = (-1i16..=3)
+                .flat_map(|dx| (-1i16..=3).map(move |dz| (dx, dz)))
+                .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+                .find(|&(tx, tz)| walkable(tx, level, tz) && (tx, tz) != (x, z))
+                .expect("a tile beside the head");
+            engine.harness_telejump(client.pid, at.0, level, at.1);
+            engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+            client.op_npc(2, nid);
+        }
+        messages(engine, client, 1, seen);
+    }
+    panic!("{name} would not die; messages {seen:?}");
+}
+
+#[test]
+fn tolna_room_cutscene_three_heads_then_human_tolna() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "sb_tolna", 5);
+        set_bits(engine, &client, "soulbane", 23, 1, 1);
+        set_bits(engine, &client, "soulbane", 24, 4, 5);
+        let mut seen = rope_in(engine, &mut client);
+        assert_eq!(bits(engine, &client, "soulbane", 9, 4), 4, "curroom: hope");
+        // Crossing the bridge: Brana and Tolna talk, then the three heads stand.
+        let exit = id(engine, "loc", "soul_bane_hwall_void_exit");
+        let (bx, bz) = beside(FEAR_BASE.0 + 12, FEAR_BASE.1 + 5);
+        engine.harness_telejump(client.pid, bx, 0, bz);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, FEAR_BASE.0 + 12, FEAR_BASE.1 + 4, exit);
+        let t = converse(engine, &mut client, &[], 400);
+        says(
+            &t,
+            &[
+                "Son! Is that you? Please speak to me! Tolna?",
+                "Why should I speak to you? Besides, I'm no longer the boy you once knew.",
+                "Your father isn't lying.",
+                "Hah! If that's the way you think, then you shall both die!",
+            ],
+        );
+        assert_eq!(bits(engine, &client, "soulbane", 9, 4), 5, "curroom: tolna");
+        assert_eq!(bits(engine, &client, "soulbane2", 12, 1), 1, "the cutscene is seen");
+        for h in ["soulbane_final_tolna1", "soulbane_final_tolna2", "soulbane_final_tolna3"] {
+            assert_eq!(npcs(engine, h).len(), 1, "{h} stands in the room");
+        }
+        for (i, h) in ["soulbane_final_tolna1", "soulbane_final_tolna2", "soulbane_final_tolna3"].into_iter().enumerate() {
+            assert_eq!(bits(engine, &client, "soulbane", 0, 5), 5, "still hope done before the last head");
+            kill_head(engine, &mut client, h, &mut seen);
+            assert_eq!(bits(engine, &client, "soulbane", 28 + i as u32, 1), 1, "head {} dead", i + 1);
+        }
+        let t = converse(engine, &mut client, &[], 400);
+        says(
+            &t,
+            &[
+                "Sorry? What happened?",
+                "Oh yeah. I was looking for the legacy of a civilisation that used to live down here.",
+                "Thank you so much, I truly owe you for your help.",
+                "I'm just glad I could help!",
+            ],
+        );
+        assert_eq!(bits(engine, &client, "soulbane", 0, 5), 6, "Tolna defeated");
+        assert_eq!(npcs(engine, "soulbane_tolna").len(), 1, "Tolna is human again");
+        // Talking to him returns the player to the surface, where he waits.
+        talk_near(engine, &mut client, "soulbane_tolna", &[]);
+        settle(engine, &mut client, 10);
+        assert_eq!(rift_top(engine, &client), (51 * 64 + 46, 53 * 64 + 59, 0), "back at the rift top");
+        assert_eq!(bits(engine, &client, "soulbane", 31, 1), 1, "Tolna is at the surface");
+        assert_eq!(bits(engine, &client, "soulbane", 9, 4), 0, "no room");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
