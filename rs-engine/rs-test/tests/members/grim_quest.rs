@@ -1136,7 +1136,7 @@ fn the_beans_are_planted_and_watered_into_a_stalk() {
         requirements(engine, &client, Some(AGILITY));
         click_quick(engine, &mut client, 1, MOUND, "grim_beanstalk_multi");
         assert_eq!(pos(engine, &client).1, 0, "58 Agility stays below");
-        assert!(pos(engine, &client).0 < 2100, "still at the mound");
+        assert!(pos(engine, &client).0 > 2900, "still at the mound");
         requirements(engine, &client, None);
         click_quick(engine, &mut client, 1, MOUND, "grim_beanstalk_multi");
         let (x, _, z) = pos(engine, &client);
