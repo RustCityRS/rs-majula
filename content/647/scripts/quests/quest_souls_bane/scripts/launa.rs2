@@ -75,6 +75,11 @@ if (%soulbane_prog = ^souls_bane_confusion_done | %soulbane_prog = ^souls_bane_h
     ~soulbane_enter_hope;
     return;
 }
+// Tolna is beaten (stage 6) but still below: back to his room, where he waits (wiki 517232: "Talk to him and he will return you to the surface").
+if (%soulbane_prog = ^souls_bane_tolna_defeated & %soulbane_tolna_pres = 0) {
+    ~soulbane_enter_tolna;
+    return;
+}
 // Tolna is beaten (stage 6) and the quest is complete (13): no room to re-enter yet (surface finish and the dungeon are later parts).
 if (%soulbane_prog >= ^souls_bane_tolna_defeated) {
     return;
