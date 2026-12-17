@@ -618,7 +618,9 @@ fn olaf_cave_puzzle() {
             .expect("a lvl40 skeleton fremennik is spawned");
         go(engine, &client, (nx + 1, nz));
         settle(engine, &mut client, 2);
-        let key = id(engine, "obj", "olaf2_gate_key_1");
+        let keys: Vec<TypeId> = (1..=5)
+            .map(|n| id(engine, "obj", &format!("olaf2_gate_key_{n}")))
+            .collect();
         // The drop is the killer's alone for a while.
         let me = engine.harness_player(client.pid).unwrap().uid.username37();
         let mut dropped = None;
@@ -650,13 +652,15 @@ fn olaf_cave_puzzle() {
             'near: for dx in 0..=4u16 {
                 for dz in 0..=4u16 {
                     let (kx, kz) = (nx + dx - 2, nz + dz - 2);
-                    if engine
-                        .zones
-                        .zone(kx, 0, kz)
-                        .is_some_and(|zn| zn.get_obj(kx, kz, key, Some(me)).is_some())
-                    {
-                        dropped = Some((kx, kz));
-                        break 'near;
+                    for (n, key) in keys.iter().enumerate() {
+                        if engine
+                            .zones
+                            .zone(kx, 0, kz)
+                            .is_some_and(|zn| zn.get_obj(kx, kz, *key, Some(me)).is_some())
+                        {
+                            dropped = Some((kx, kz, n + 1));
+                            break 'near;
+                        }
                     }
                 }
             }
@@ -664,7 +668,7 @@ fn olaf_cave_puzzle() {
                 break;
             }
         }
-        let (kx, kz) = dropped.unwrap_or_else(|| {
+        let (kx, kz, which) = dropped.unwrap_or_else(|| {
             panic!(
                 "the skeleton drops a Fremennik key: {:?}",
                 &diag[..diag.len().min(4)]
@@ -672,9 +676,11 @@ fn olaf_cave_puzzle() {
         });
         go(engine, &client, (kx, kz));
         settle(engine, &mut client, 1);
+        let key = keys[which - 1];
+        let key_name = format!("olaf2_gate_key_{which}");
         client.op_obj(3, kx, kz, key);
         run(engine, &mut client, 4);
-        assert_eq!(held(engine, &client, "olaf2_gate_key_1"), 1);
+        assert_eq!(held(engine, &client, &key_name), 1);
         // Only one of the keys at a time.
         engine.harness_add_obj(kx, 0, kz, key, 1);
         client.op_obj(3, kx, kz, key);
@@ -684,7 +690,7 @@ fn olaf_cave_puzzle() {
                 .any(|m| m == "You already have one of those keys."),
             "{said:?}"
         );
-        assert_eq!(held(engine, &client, "olaf2_gate_key_1"), 1);
+        assert_eq!(held(engine, &client, &key_name), 1);
 
         // The skull wall and its levers.
         go(engine, &client, (2707, 10146));
@@ -873,5 +879,76 @@ fn olaf_walkway() {
         assert_eq!(varbit(engine, &client, 4, 4), 1);
         assert!(varbit(engine, &client, 5, 11) >= 1);
         no_script_errors(engine, "walkway");
+    });
+}
+
+fn gate_is(engine: &Engine, name: &str) -> bool {
+    let loc = id(engine, "loc", name);
+    engine
+        .zones
+        .zone(GATE.0, 0, GATE.1)
+        .is_some_and(|zone| zone.get_loc(GATE.0, GATE.1, loc).is_some())
+}
+
+/// The rusty gate at l42_158 local (37, 56).
+const GATE: (u16, u16) = (2725, 10168);
+
+fn lock(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Vec<String> {
+    client.if_button(
+        1,
+        com(&format!("olaf2_lock_gate:{name}")),
+        0xFFFF,
+        TypeId::NULL,
+    );
+    run(engine, client, 2)
+}
+
+/// The rusty gate: its lock opens when the shape matching the key in hand is chosen, and the key
+/// is spent.
+#[test]
+fn olaf_gate() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "olaf_g");
+        set_varp(engine, &client, "olaf_var", 50);
+        let gate = id(engine, "loc", "olaf2_rusty_gate_puzzle");
+        // Key n answers to the n-th shape of the interface.
+        let shapes = [
+            "olaf2_square_lock_button",
+            "olaf2_cross_lock_button",
+            "olaf2_triangle_lock_button",
+            "olaf2_circle_lock_button",
+            "olaf2_star_lock_button",
+        ];
+        for (n, shape) in shapes.iter().enumerate() {
+            let key = format!("olaf2_gate_key_{}", n + 1);
+            go(engine, &client, (GATE.0 - 1, GATE.1));
+            settle(engine, &mut client, 1);
+            give(engine, &client, 0, &key, 1);
+            assert!(gate_is(engine, "olaf2_rusty_gate_puzzle"), "closed at start");
+            client.op_loc(1, GATE.0, GATE.1, gate);
+            run(engine, &mut client, 4);
+            assert!(
+                engine
+                    .harness_player(client.pid)
+                    .unwrap()
+                    .is_interface_open(252),
+                "the lock opens"
+            );
+            // Any other shape does nothing.
+            for wrong in shapes.iter().filter(|w| *w != shape) {
+                lock(engine, &mut client, wrong);
+                assert_eq!(held(engine, &client, &key), 1, "{key} kept");
+                assert!(gate_is(engine, "olaf2_rusty_gate_puzzle"), "{wrong} keeps it shut");
+            }
+            // The matching shape opens the gate and takes the key.
+            lock(engine, &mut client, shape);
+            assert_eq!(held(engine, &client, &key), 0, "{key} spent");
+            assert!(gate_is(engine, "olaf2_rusty_gate_puzzle_open"), "{shape} opens it");
+            // The gate shuts again of itself.
+            run(engine, &mut client, 110);
+            assert!(gate_is(engine, "olaf2_rusty_gate_puzzle"), "shut again");
+        }
+        no_script_errors(engine, "gate");
     });
 }
