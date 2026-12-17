@@ -1,0 +1,58 @@
+// The Slug Menace, part 6: shaping and empowering the runes. Source: Transcript:The Slug Menace
+// "Crafting the runes" (post-2011, single source), quest page "Shaping runes" (rev 557440, 2011-05-07):
+// the pages' Shape options, with a chisel, rune or pure essence and the Commorb v2, give a blank rune
+// (it can fail and break the essence), and the blank rune used on its altar empowers it (it can fail
+// and destroy the blank). Unsourced, see the PR list: the failure rates, any Runecrafting xp (none
+// given) and the refusal when the chisel or Commorb v2 is missing (the engine's default message).
+// Page 1 shapes earth (op 2) and air (op 3), page 2 fire and water, page 3 mind (cache obj ops).
+[opheld2,slug2_page1] ~slug2_shape(slug2_rune_earth_blank);
+[opheld3,slug2_page1] ~slug2_shape(slug2_rune_air_blank);
+[opheld2,slug2_page2] ~slug2_shape(slug2_rune_fire_blank);
+[opheld3,slug2_page2] ~slug2_shape(slug2_rune_water_blank);
+[opheld2,slug2_page3] ~slug2_shape(slug2_rune_mind_blank);
+
+[proc,slug2_shape](namedobj $blank)
+if (%slug2_main < ^slug2_has_page | %slug2_main >= ^slug2_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, chisel) < 1 | inv_total(inv, slug2_crystal_ball) < 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_namedobj $essence = blankrune;
+if (inv_total(inv, blankrune) < 1) {
+    $essence = blankrune_high;
+    if (inv_total(inv, blankrune_high) < 1) {
+        mes("You need some rune essence to be able to craft the rune.");
+        return;
+    }
+}
+if (inv_freespace(inv) < 1 & inv_total(inv, $essence) > 1) {
+    mes("You do not have enough inventory space.");
+    return;
+}
+inv_del(inv, $essence, 1);
+if (random(^slug2_shape_fail) = 0) {
+    mes("You attempt to craft the stone but fail, destroying the essence.");
+    return;
+}
+inv_add(inv, $blank, 1);
+mes("You managed to shape the rune essence into the desired shape.");
+
+// A blank rune used on the altar of its element (the altar loc's rune_type), from [oplocu,_rc_altar].
+[proc,slug2_empower](namedobj $blank, namedobj $rune, int $type, string $name)
+if (loc_param(rune_type) ! $type | %slug2_main < ^slug2_has_page | %slug2_main >= ^slug2_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, $blank, 1);
+if (random(^slug2_empower_fail) = 0) {
+    mes("You attempt to empower the rune but fail, destroying the essence.");
+    return;
+}
+inv_add(inv, $rune, 1);
+mes("You manage to empower the required <$name> rune.");
+if (%slug2_main = ^slug2_has_page & inv_total(inv, slug2_rune_earth) > 0 & inv_total(inv, slug2_rune_air) > 0 & inv_total(inv, slug2_rune_fire) > 0 & inv_total(inv, slug2_rune_water) > 0 & inv_total(inv, slug2_rune_mind) > 0) {
+    %slug2_main = ^slug2_has_runes;
+}

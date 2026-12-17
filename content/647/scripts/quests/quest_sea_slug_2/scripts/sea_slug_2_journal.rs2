@@ -28,6 +28,8 @@ if (%slug2_main = ^slug2_not_started) {
     $text = "@str@Bailey has made me sea slug glue.|@dbl@I should stick the @dre@fragments@dbl@ back together.";
 } else if (%slug2_main = ^slug2_has_page) {
     $text = "@str@I have stuck the torn page back together with sea slug glue.|@dbl@I should shape the @dre@runes@dbl@ the pages describe.";
+} else if (%slug2_main = ^slug2_has_runes) {
+    $text = "@str@I have shaped and empowered the five runes of earth, air, fire, water and mind.|@dbl@I should take them to the @dre@imposing doors@dbl@ in the shrine.";
 } else {
     $text = "@str@I have told Col. O'Niall what I learned in Witchaven.|@dbl@I should investigate the @dre@shrine@dbl@ to the west of the village.";
 }
