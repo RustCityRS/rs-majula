@@ -56,7 +56,7 @@ if (%myq3_agil_table_trapdoor = 0) {
     mes("You open the trapdoor.");
     %myq3_agil_table_trapdoor = 2;
 } else {
-    ~displaymessage(^dm_default);
+    ~myq3_table_under;
 }
 
 [oploc1,myq3_agil_8_trapdoor_tunnel_multi]

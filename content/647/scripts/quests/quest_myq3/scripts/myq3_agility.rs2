@@ -1,0 +1,264 @@
+// The Sickle logo agility course in the Meiyerditch ghetto (wikia transcript "The Darkness of
+// Hallowvale", 17 steps of 5 Agility xp, 85 in all). Messages are the transcript's.
+// UNSOURCED: every landing tile (taken from the loc pairs), the xp being given only in the
+// forward direction (south to north, west to east, up), the way under the table, the crawl-wall
+// and floor-crossing geometry, and the doors.
+
+[proc,myq3_agil_xp]
+~givexp(agility, 50);
+
+// Jumps over gaps: the loc named for the far side is the landing tile.
+[proc,myq3_agil_jump](boolean $forward)
+mes("You jump across.");
+p_telejump(loc_coord);
+if ($forward = true) {
+    ~myq3_agil_xp;
+}
+
+[oploc5,myq3_agil_2_jump_north]
+~myq3_agil_jump(true);
+
+[oploc5,myq3_agil_2_jump_south]
+~myq3_agil_jump(false);
+
+[oploc5,myq3_agil_3_jump_east]
+~myq3_agil_jump(true);
+
+[oploc5,myq3_agil_3_jump_west]
+~myq3_agil_jump(false);
+
+[oploc5,myq3_agil_12_jump_east]
+~myq3_agil_jump(true);
+
+[oploc5,myq3_agil_12_jump_west]
+~myq3_agil_jump(false);
+
+[oploc5,myq3_agil_17_jump_north]
+~myq3_agil_jump(true);
+
+[oploc5,myq3_agil_17_jump_south]
+~myq3_agil_jump(false);
+
+[oploc5,myq3_agil_20_jump_north]
+~myq3_agil_jump(true);
+
+[oploc5,myq3_agil_20_jump_south]
+~myq3_agil_jump(false);
+
+[oploc5,myq3_agil_27_jump_north]
+~myq3_agil_jump(true);
+
+[oploc5,myq3_agil_27_jump_south]
+~myq3_agil_jump(false);
+
+[oploc5,myq3_agil_29_jump_north]
+~myq3_agil_jump(true);
+
+[oploc5,myq3_agil_29_jump_south]
+~myq3_agil_jump(false);
+
+[oploc5,myq3_agil_30_jump_east]
+~myq3_agil_jump(true);
+
+[oploc5,myq3_agil_30_jump_west]
+~myq3_agil_jump(false);
+
+[oploc5,myq3_agil_41_jump_east]
+~myq3_agil_jump(true);
+
+[oploc5,myq3_agil_41_jump_west]
+~myq3_agil_jump(false);
+
+// Shelves climbed up and down on the same tile.
+[oploc5,myq3_agil_10_shelf_climb_up]
+p_telejump(movecoord(loc_coord, 0, 1, 0));
+~myq3_agil_xp;
+
+[oploc5,myq3_agil_10_shelf_climb_down]
+p_telejump(movecoord(loc_coord, 0, -1, 0));
+
+[oploc5,myq3_agil_18_shelf_climb_up]
+p_telejump(movecoord(loc_coord, 0, 1, 0));
+~myq3_agil_xp;
+
+[oploc5,myq3_agil_18_shelf_climb_down]
+p_telejump(movecoord(loc_coord, 0, -1, 0));
+
+[oploc5,myq3_agil_25_shelf_climb_up]
+p_telejump(movecoord(loc_coord, 0, 1, 0));
+~myq3_agil_xp;
+
+[oploc5,myq3_agil_25_shelf_climb_down]
+p_telejump(movecoord(loc_coord, 0, -1, 0));
+
+[oploc5,myq3_agil_26_shelf_climb_up]
+p_telejump(movecoord(loc_coord, 0, 1, 0));
+~myq3_agil_xp;
+
+[oploc5,myq3_agil_26_shelf_climb_down]
+p_telejump(movecoord(loc_coord, 0, -1, 0));
+
+// Crawling under the walls.
+[oploc5,myq3_agil_5_crawl_wall]
+mes("You crawl under the wall.");
+if (coordz(coord) < coordz(loc_coord)) {
+    p_telejump(loc_coord);
+    ~myq3_agil_xp;
+} else {
+    p_telejump(movecoord(loc_coord, 0, 0, -1));
+}
+
+[oploc5,myq3_agil_11_crawl_wall]
+mes("You crawl under the wall.");
+if (coordx(coord) <= coordx(loc_coord)) {
+    p_telejump(movecoord(loc_coord, 1, 0, 0));
+    ~myq3_agil_xp;
+} else {
+    p_telejump(loc_coord);
+}
+
+// Walls that are pushed open to show a floor to walk across.
+[oploc5,myq3_agil_4_pushwall_multi]
+mes("You push the wall.");
+%myq3_agil_4_pushwall_multi = 1;
+p_delay(2);
+%myq3_agil_4_pushwall_multi = 2;
+
+[oploc5,myq3_agil_6_pushwall_multi]
+mes("You push the wall.");
+%myq3_agil_6_pushwall_multi = 1;
+p_delay(2);
+%myq3_agil_6_pushwall_multi = 2;
+
+[oploc5,myq3_agil_24_pushwall_multi]
+mes("You push the wall.");
+%myq3_agil_24_pushwall_multi = 1;
+p_delay(2);
+%myq3_agil_24_pushwall_multi = 2;
+
+// The two floor tiles are crossed along z (4 and 24) or along x (6).
+[oploc1,myq3_agil_4_flooractive_multi_1]
+~myq3_agil_floor_z(movecoord(loc_coord, 0, 0, 0));
+%myq3_agil_4_pushwall_multi = 0;
+
+[oploc1,myq3_agil_4_flooractive_multi_2]
+~myq3_agil_floor_z(movecoord(loc_coord, 0, 0, -1));
+%myq3_agil_4_pushwall_multi = 0;
+
+[oploc1,myq3_agil_24_flooractive_multi_1]
+~myq3_agil_floor_z(movecoord(loc_coord, 0, 0, 0));
+%myq3_agil_24_pushwall_multi = 0;
+
+[oploc1,myq3_agil_24_flooractive_multi_2]
+~myq3_agil_floor_z(movecoord(loc_coord, 0, 0, -1));
+%myq3_agil_24_pushwall_multi = 0;
+
+[oploc1,myq3_agil_6_flooractive_multi_2]
+~myq3_agil_floor_x(loc_coord);
+%myq3_agil_6_pushwall_multi = 0;
+
+[oploc1,myq3_agil_6_flooractive_multi_1]
+~myq3_agil_floor_x(movecoord(loc_coord, -1, 0, 0));
+%myq3_agil_6_pushwall_multi = 0;
+
+// $first is the lower-z tile of the pair.
+[proc,myq3_agil_floor_z](coord $first)
+mes("You walk across the floor.");
+if (coordz(coord) < coordz($first)) {
+    p_telejump(movecoord($first, 0, 0, 2));
+    ~myq3_agil_xp;
+} else {
+    p_telejump(movecoord($first, 0, 0, -1));
+}
+
+// $first is the lower-x tile of the pair.
+[proc,myq3_agil_floor_x](coord $first)
+mes("You walk across the floor.");
+if (coordx(coord) < coordx($first)) {
+    p_telejump(movecoord($first, 2, 0, 0));
+    ~myq3_agil_xp;
+} else {
+    p_telejump(movecoord($first, -1, 0, 0));
+}
+
+// The table trapdoor, once open, is gone under to the far side of the table.
+[proc,myq3_table_under]
+mes("You climb under the table.");
+if (coordz(coord) < coordz(loc_coord)) {
+    p_telejump(movecoord(loc_coord, 0, 0, 1));
+    ~myq3_agil_xp;
+} else {
+    p_telejump(movecoord(loc_coord, 0, 0, -1));
+}
+
+[oploc5,myq3_agil_9_tunnel_south]
+mes("You climb into the tunnel.");
+if (coordz(coord) < coordz(loc_coord)) {
+    p_telejump(movecoord(loc_coord, 0, 0, 1));
+} else {
+    p_telejump(movecoord(loc_coord, 0, 0, -1));
+}
+
+// The washing line.
+[oploc5,myq3_agil_22_tightrope_east]
+mes("You walk across the washing line.");
+p_telejump(loc_coord);
+~myq3_agil_xp;
+
+[oploc5,myq3_agil_22_tightrope_west]
+mes("You walk across the washing line.");
+p_telejump(loc_coord);
+
+// Ladders, stairs and doors of the ghetto.
+[oploc1,area_sanguine_ghetto_ladder_up]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, 1, 0), true);
+
+[oploc1,area_sanguine_ghetto_ladder_down]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, -1, 0), false);
+
+[oploc2,myq3_ladder_up]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, 1, 0), true);
+
+[oploc2,myq3_ladder_up_2]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, 1, 0), true);
+
+[oploc2,myq3_ladder_down]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, -1, 0), false);
+
+[oploc2,myq3_ladder_down_2]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, -1, 0), false);
+
+[oploc1,area_sanguine_ghetto_stairs_up]
+p_telejump(movecoord(coord, 0, 1, 0));
+
+[oploc1,area_sanguine_ghetto_stairs_down]
+p_telejump(movecoord(coord, 0, -1, 0));
+
+[oploc1,area_sanguine_ghetto_door1]
+~myq3_door;
+
+[oploc1,area_sanguine_ghetto_door2]
+~myq3_door;
+
+// Doors are walked through to the other side of the wall they stand in.
+[proc,myq3_door]
+mes("You open the door.");
+if (loc_angle = 0 | loc_angle = 2) {
+    if (coordx(coord) <= coordx(loc_coord)) {
+        p_telejump(movecoord(loc_coord, 1, 0, 0));
+    } else {
+        p_telejump(movecoord(loc_coord, -1, 0, 0));
+    }
+} else {
+    if (coordz(coord) <= coordz(loc_coord)) {
+        p_telejump(movecoord(loc_coord, 0, 0, 1));
+    } else {
+        p_telejump(movecoord(loc_coord, 0, 0, -1));
+    }
+}
