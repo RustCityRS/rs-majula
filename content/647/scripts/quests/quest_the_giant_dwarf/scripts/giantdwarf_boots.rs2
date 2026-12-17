@@ -1,0 +1,116 @@
+// Boots fit for a king: Saro, Dromund, the left boot taken when his back is turned, the right
+// boot by Telekinetic Grab, the pair, and Riki (his hand-in is giantdwarf_riki_wear).
+// Lines: 2013 transcript of The Giant Dwarf ("Some Exclusive Boots", "Giving Riki the items")
+// and the 2011 wiki (oldid 557288).
+// No source found: any chathead expression (every line is neutral), Saro's armour answer,
+// where the boots lie, how long Dromund looks, what happens when he sees the thief.
+[opnpc1,saro]
+~chatnpc("<p,neutral>Welcome to my store, human! Are you interested in buying anything?");
+def_int $option = 1;
+if (%giantdwarf_quest = ^giantdwarf_errands & testbit(%giantdwarf_model_state, 0) = false) {
+    $option = ~p_choice3("Yes, I'm looking for some armour.", 1, "Yes, I'm looking for a pair of special boots.", 2, "No thanks.", 3);
+} else {
+    $option = ~p_choice2("Yes, I'm looking for some armour.", 1, "No thanks.", 3);
+}
+if ($option = 1) {
+    // No source found: Saro's answer about his armour.
+    ~chatplayer("<p,neutral>Yes, I'm looking for some armour.");
+    return;
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>No thanks.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I'm looking for a pair of special boots.");
+~chatnpc("<p,neutral>Boots, you say? What kind of boots?");
+~chatplayer("<p,neutral>The best you have! Boots fit for a king!");
+~chatnpc("<p,neutral>Hmm, let's see... Well, I've got this pair of very exclusive boots. They're not armoured, but they look nice. Or rather, I had. I'm afraid I sold them, come to think of it.");
+~chatplayer("<p,neutral>And you don't have anything else?");
+~chatnpc("<p,neutral>I don't normally stock boots, no, nothing that's appropriate for... what did you say? A king?");
+~chatplayer("<p,neutral>Please, tell me! Who did you sell the boots to?");
+~chatnpc("<p,neutral>Old chap here in the west part of town, his name is Dromund. He's quite well known, not only for his wealth, but also for his... peculiarities.");
+~chatplayer("<p,neutral>What house does he live in?");
+~chatnpc("<p,neutral>Go out the door, and head north. You'll have the headquarters of the Black Guard on your left and the bank on your right. Keep heading north and you'll find Dromund's house on your right. Can't miss it! And if you're going to try to get the boots off him, good luck. You'll need it.");
+~chatplayer("<p,neutral>Thanks!");
+%giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_clothes_saro);
+
+[opnpc1,dwarf_city_excentric_dwarf]
+~chatnpc("<p,neutral>You're trespassing, get out!");
+~chatplayer("<p,neutral>Calm down! I just want to ask you a few questions.");
+~chatnpc("<p,neutral>Are you with the Black Guard or something? No, you wouldn't be, you're just a human. What do you want from me?");
+~chatplayer("<p,neutral>I went to the Quality Armour shop. The proprietor told me you have just recently purchased a pair of boots from him.");
+~chatnpc("<p,neutral>Right, and nice they look too on my display tables.");
+~chatplayer("<p,neutral>You're not actually using them then? Might I be able to buy them off you?");
+~chatnpc("<p,neutral>Good one, human! They're mine and the last thing I'll do is part with them!");
+~chatplayer("<p,neutral>Tell me, how much will you accept for these boots?");
+~chatnpc("<p,neutral>Get out you pesky human! The boots are mine and you're not having them!");
+if (%giantdwarf_quest = ^giantdwarf_errands) {
+    %giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_clothes_dromund);
+}
+
+// Dromund looks at his tables, then faces away, by the map clock.
+[proc,giantdwarf_dromund_away]()(boolean)
+if (modulo(divide(map_clock, ^giantdwarf_dromund_turn), 2) = 1) {
+    return(true);
+}
+return(false);
+
+[ai_spawn,dwarf_city_excentric_dwarf]
+%npc_combat_xp_multiplier = npc_param(combat_xp_multiplier);
+%npc_start_coord = npc_coord;
+npc_settimer(2);
+
+[ai_timer,dwarf_city_excentric_dwarf]
+if (~giantdwarf_dromund_away = true) {
+    npc_facesquare(movecoord(npc_coord, 0, 0, -1));
+} else {
+    npc_facesquare(movecoord(npc_coord, 0, 0, 1));
+}
+
+// A boot may be taken once Saro has named Dromund, and not while Dromund is looking.
+[proc,giantdwarf_boot_ok]()(boolean)
+if (%giantdwarf_quest ! ^giantdwarf_errands | testbit(%giantdwarf_clothes, ^giantdwarf_clothes_saro) = false | testbit(%giantdwarf_model_state, 0) = true | %giantdwarf_gotpair = 1) {
+    mes("You do not need this boot.");
+    return(false);
+}
+if (~giantdwarf_dromund_away = false) {
+    if (npc_find(coord, dwarf_city_excentric_dwarf, 15, 0) = true) {
+        npc_say("You're trespassing, get out!");
+    }
+    return(false);
+}
+return(true);
+
+// Both boots held: they join into the pair.
+[proc,giantdwarf_boot_pair]
+if (inv_total(inv, dwarf_perfect_left_boot) > 0 & inv_total(inv, dwarf_perfect_right_boot) > 0) {
+    inv_del(inv, dwarf_perfect_left_boot, 1);
+    inv_del(inv, dwarf_perfect_right_boot, 1);
+    inv_add(inv, dwarf_perfect_pair_of_boots, 1);
+    %giantdwarf_gotpair = 1;
+}
+
+[opobj3,dwarf_perfect_left_boot]
+if (~giantdwarf_boot_ok = false) {
+    return;
+}
+@giantdwarf_boot_take;
+
+[opobj3,dwarf_perfect_right_boot]
+if (~giantdwarf_boot_ok = false) {
+    return;
+}
+@giantdwarf_boot_take;
+
+[label,giantdwarf_boot_take]
+if (~pickup_obj_check_for_space(obj_type, obj_count) = false) {
+    return;
+}
+anim(null, 0);
+p_delay(0);
+anim(human_pickuptable, 0);
+if (~pickup_obj_take = false) {
+    return;
+}
+sound_synth(pick2, 1, 0);
+~giantdwarf_boot_pair;

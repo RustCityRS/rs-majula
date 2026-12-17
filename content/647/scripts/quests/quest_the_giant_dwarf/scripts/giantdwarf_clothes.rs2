@@ -208,6 +208,13 @@ switch_obj (last_useitem) {
 @giantdwarf_riki;
 
 [label,giantdwarf_riki_wear]
+if (last_useitem = dwarf_perfect_pair_of_boots & %giantdwarf_quest = ^giantdwarf_errands & testbit(%giantdwarf_model_state, 0) = false) {
+    ~chatplayer("<p,neutral>Here, I have these boots for you to wear.");
+    ~chatnpc_specific("Riki the sculptor's model", dwarf_city_shop_sculpture_model, "<p,neutral>Thank... you.");
+    inv_del(inv, dwarf_perfect_pair_of_boots, 1);
+    %giantdwarf_model_state = setbit(%giantdwarf_model_state, 0);
+    return;
+}
 if (last_useitem ! dwarf_clothes | %giantdwarf_quest ! ^giantdwarf_errands | testbit(%giantdwarf_model_state, 1) = true) {
     ~displaymessage(^dm_default);
     return;
