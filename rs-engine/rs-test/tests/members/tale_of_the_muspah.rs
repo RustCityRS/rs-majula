@@ -156,7 +156,7 @@ fn talk_near(
         last = Conversation::default();
         last.messages = chat;
         if !first.is_empty() {
-            let more = converse(engine, client, choices, 300);
+            let more = converse(engine, client, choices, 800);
             assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
             first.extend(more.texts);
             last.texts = first;
