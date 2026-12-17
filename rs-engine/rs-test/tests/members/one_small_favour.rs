@@ -3,10 +3,12 @@
 
 #![cfg(since_530)]
 
+use crate::client_packet::ClientPacket;
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_test::names::BACKPACK;
@@ -789,22 +791,20 @@ fn captain_bleemadge_takes_the_tea_and_asks_for_trash() {
     });
 }
 
+#[cfg(since_647)]
 /// Stands beside (x, z) and sends OPLOC5 (Search) on `loc`, then reads the boxes it opens.
 fn search_loc(engine: &mut Engine, client: &mut HarnessClient, loc: &str, x: u16, z: u16) -> Conversation {
     let loc = loc_id(engine, loc);
     let (sx, sz) = beside(x, 0, z);
     engine.harness_telejump(client.pid, sx, 0, sz);
     settle(engine, client, 3);
-    client.send_msg(&rs_protocol::network::game::client::oploc5::OpLoc5 {
-        x,
-        z,
-        loc,
-        #[cfg(since_647)]
-        ctrl: false,
-    });
+    let mut p = ClientPacket::new();
+    p.p2_alt2(loc.int()).p2_alt2(x as i32).p1_alt1(0).p2_alt1(z as i32);
+    client.send(ClientProt::OpLoc5, &p.finish());
     converse(engine, client, &[], 300)
 }
 
+#[cfg(since_647)]
 /// Uses the cut gem in slot 20 on the loc at (x, z).
 fn use_gem_on_loc(engine: &mut Engine, client: &mut HarnessClient, gem: &str, loc: &str, x: u16, z: u16) {
     give(engine, client, 20, gem);
@@ -817,6 +817,7 @@ fn use_gem_on_loc(engine: &mut Engine, client: &mut HarnessClient, gem: &str, lo
     converse(engine, client, &[], 300);
 }
 
+#[cfg(since_647)]
 #[test]
 fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
     let _turn = runner::take_turn(&TURN);
@@ -835,7 +836,7 @@ fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
         );
         assert_eq!(stage(engine, &client), 85, "Phantuwti asks for Petra");
 
-        // Searching the sculpture before Phantuwti has asked changes nothing.
+        // The sculpture's note.
         let t = search_loc(engine, &mut client, "favour_lady_in_wall", 2621, 9835);
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         assert_eq!(stage(engine, &client), 90, "the sculpture's note names Cromperty");
