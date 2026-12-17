@@ -814,8 +814,8 @@ fn korasi_sends_the_player_over_the_bridge() {
         client.send(ClientProt::MapBuildComplete, &[]);
         settle(engine, &mut client, 10);
         let after = engine.harness_player(client.pid).unwrap().pathing.coord;
-        assert_eq!(after.y(), 1, "the dream is on level 1");
-        assert!(before.x().abs_diff(after.x()) > 0 || before.z().abs_diff(after.z()) > 0 || before.y() != after.y());
+        assert!(far_from_park(engine, &client), "in the bridge copy");
+        assert!(before.x().abs_diff(after.x()) > 0 || before.z().abs_diff(after.z()) > 0, "left the HQ copy");
         no_script_errors(engine, "entering Korasi's mind");
     });
 }
