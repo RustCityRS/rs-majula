@@ -177,7 +177,7 @@ fn jorral_hub_while_the_quest_runs() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "mh_hub", true, STARTED);
-        let t = talk_jorral(engine, &mut client, &["What's the story so far?"]);
+        let t = talk_jorral(engine, &mut client, &["What's the story so far?", "Got to go"]);
         says(&t, &["What do you mean? You've discovered nothing!"]);
 
         let mut client = login(engine, "mh_hub2", true, STARTED);
@@ -722,7 +722,7 @@ fn jorral_takes_the_scroll_and_tells_the_story_so_far() {
         says(&t, &["From the journal you received detailing the experiences of a follower of Zamorak"]);
         let mut client = login(engine, "mh_story2", true, STARTED | (TRADER_DONE << 3) | (WARR_DONE << 6));
         let t = talk_jorral(engine, &mut client, &["What's the story so far?", "Got to go"]);
-        says(&t, &["Ardougne called in some Saradomin followers to deal with the problem."]);
+        says(&t, &["settled their differences and decided to worship Guthix."]);
         no_errors(engine);
     });
 }
