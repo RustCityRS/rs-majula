@@ -1,0 +1,306 @@
+// Rocking Out, part 3: Captain Braindeath on Braindeath Island and the barman of the Rusty Anchor.
+// Dialogue and messages are the current wiki's transcript ("Captain Braindeath"); no 2011 text
+// found. Cache 786 has the npcs, objs and varbits 4825-4833.
+
+// An item count into the pack, or the floor if there is no room.
+[proc,rocko_give_count](obj $obj, int $count)
+if (inv_freespace(inv) = 0 & inv_total(inv, $obj) = 0) {
+    obj_add(coord, $obj, $count, ^lootdrop_duration);
+    return;
+}
+inv_add(inv, $obj, $count);
+
+// 0 none, 1 beard, 2 moustache, 3 monocle, 4 curly wig, 5 straight wig: the disguise worn.
+[proc,rocko_bar_disguise]()(int)
+def_obj $hat = inv_getobj(worn, ^wearpos_hat);
+if ($hat = rocko_brain_fake_beard) {
+    return(1);
+}
+if ($hat = rocko_brain_fake_mustache) {
+    return(2);
+}
+if ($hat = rocko_brain_monocle) {
+    return(3);
+}
+if ($hat = rocko_brain_curly_wig) {
+    return(4);
+}
+if ($hat = rocko_brain_straight_wig) {
+    return(5);
+}
+return(0);
+
+// Braindeath's errand is on, so the barman is part of it.
+[proc,rocko_bar_active]()(boolean)
+if (%rocko_quest >= ^rocko_ralph_told & %rocko_quest < ^rocko_complete & %rocko_brain_quest >= ^rocko_brain_disguised) {
+    return(true);
+}
+return(false);
+
+[proc,rocko_braindeath_says](string $text)
+~chatnpc_specific("Captain Braindeath", captain_braindeath, $text);
+
+// Captain Braindeath, on the level above the ground of the 'rum' factory on Braindeath Island.
+[opnpc1,captain_braindeath]
+if (%rocko_quest < ^rocko_ralph_told | %rocko_quest >= ^rocko_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%rocko_brain_quest = ^rocko_brain_none) {
+    @rocko_braindeath_trust;
+}
+if (%rocko_brain_quest = ^rocko_brain_has_order & inv_total(inv, rocko_brain_order) > 0) {
+    @rocko_braindeath_order;
+}
+if (%rocko_brain_quest = ^rocko_brain_done) {
+    @rocko_braindeath_after;
+}
+~rocko_braindeath_says("<p,neutral>Have ye been to see the barman again?");
+~chatplayer("<p,neutral>Not just yet.");
+~rocko_braindeath_says("<p,neutral>Well, take yer time. Ye'll need te think of a cunnin' plan te get that stubborn old mule te pay up.");
+
+[label,rocko_braindeath_trust]
+~rocko_braindeath_says("<p,neutral>Come back fer more 'rum', eh?");
+~chatplayer("<p,neutral>No, I'm here about Rabid Jack.");
+~rocko_braindeath_says("<p,neutral>Don't say the name!");
+~chatplayer("<p,neutral>I've come for your mark to take to Young Ralph. Will you let me have it?");
+~rocko_braindeath_says("<p,neutral>Of course, <text_gender("lad", "lass")>.");
+~chatplayer("<p,neutral>Great!");
+~rocko_braindeath_says("<p,neutral>But ye'll have te do somethin' fer me first.");
+~chatplayer("<p,neutral>Oh, for crying out loud!");
+~rocko_braindeath_says("<p,neutral>Hey! 'Tis the law of the sea that a Cap'n can't give his mark t'someone they don't trust 100%. If it were anything else ye wanted, I might make ye go all over the world and back fer me.");
+~chatplayer("<p,neutral>I'm sorry. It's just that this is a lot of effort when all I'm trying to do is help.");
+~rocko_braindeath_says("<p,neutral>I know ye are. Well, all ye've gotta do is get the barman in the Rusty Anchor te sell my 'rum' and ye'll have my mark.");
+~chatplayer("<p,neutral>That doesn't sound too hard.");
+~rocko_braindeath_says("<p,neutral>Aye. 'Cept he said he'd rather eat a sack o' gravel than stock my stuff. But yer a clever one. Ye'll find a way te make him think there is a demand fer the stuff.");
+~chatplayer("<p,neutral>Great.");
+~rocko_braindeath_says("<p,neutral>This'll need some sneakin' and I got a big bag of disguises ye can use. I'm sure they'll come in handy on a sneaky mission like this.");
+~chatplayer("<p,neutral>Err, sure.");
+// No source found: any message for the bag; the five disguises are the wiki's list.
+~rocko_give(rocko_brain_fake_beard);
+~rocko_give(rocko_brain_fake_mustache);
+~rocko_give(rocko_brain_monocle);
+~rocko_give(rocko_brain_curly_wig);
+~rocko_give(rocko_brain_straight_wig);
+%rocko_brain_taken_items = 1;
+%rocko_brain_quest = ^rocko_brain_disguised;
+
+[label,rocko_braindeath_order]
+~chatplayer("<p,neutral>I managed to convince him of the demand, and he made an order for some of your 'rum'.");
+~rocko_braindeath_says("<p,neutral>I knew ye'd be able t' do it! Let's see his order, then.");
+~chatplayer("<p,neutral>Here it is.");
+inv_del(inv, rocko_brain_order, 1);
+~rocko_give(rocko_brain_mark);
+%rocko_brain_quest = ^rocko_brain_done;
+~rocko_braindeath_says("<p,neutral>And here's my mark.");
+~chatplayer("<p,neutral>Thanks. I assure you I'll do everything in my power to solve this mystery, Captain.");
+~rocko_braindeath_says("<p,neutral>Aye. If anyone can do this, I think it'll be you, <text_gender("lad", "lass")>.");
+
+[label,rocko_braindeath_after]
+~rocko_braindeath_says("<p,neutral>So, how goes it, <displayname>?");
+if (%rocko_brain_bar_paid = 1) {
+    ~chatplayer("<p,neutral>It goes well. I've even collected the tiny reward the barman promised for my services.");
+    ~rocko_braindeath_says("<p,neutral>'Tis good to see ye turnin' a profit fer all yer work.");
+    ~chatplayer("<p,neutral>Now, if only it had been more than 20 gold.");
+    return;
+}
+~chatplayer("<p,neutral>It goes well. I'm just getting to the bottom of this mystery.");
+~rocko_braindeath_says("<p,neutral>Arr, 'tis a sad tale indeed.");
+~chatplayer("<p,neutral>Really? Which parts are the saddest?");
+~rocko_braindeath_says("<p,neutral>De I look that easy te trick, <displayname>?");
+~chatplayer("<p,neutral>Not really.");
+
+// The Rusty Anchor's barman, once Braindeath's errand is on (hooked from area_port_sarim's
+// bartender.rs2).
+[label,rocko_bartender]
+if (%rocko_brain_quest = ^rocko_brain_done) {
+    @rocko_bar_after;
+}
+def_int $disguise = ~rocko_bar_disguise;
+if ($disguise > 0) {
+    @rocko_bar_disguised;
+}
+if (%rocko_brain_quest = ^rocko_brain_demand | (%rocko_brain_quest = ^rocko_brain_has_order & inv_total(inv, rocko_brain_order) = 0)) {
+    @rocko_bar_order;
+}
+~chatnpc("<p,happy>Hello there! What can I get you today?");
+def_int $option;
+if (%rocko_brain_quest = ^rocko_brain_disguised) {
+    $option = ~p_choice2("Could I buy a beer please?", 1, "I'll have a shot of Braindeath's finest 'rum' please!", 2);
+} else {
+    $option = ~p_choice3("Could I buy a beer please?", 1, "I'll have a shot of Braindeath's finest 'rum' please!", 2, "I'll have a drink... and you have one too!", 3);
+}
+if ($option = 1) {
+    @rustyanchor_bartender_beer;
+}
+if ($option = 3) {
+    ~chatplayer("<p,happy>I'll have a drink... and you have one too!");
+    ~rocko_bar_round(true);
+    return;
+}
+~chatplayer("<p,happy>I'll have a shot of Braindeath's finest 'rum' please!");
+mes("The bar goes dead silent.");
+~chatnpc("<p,confused>I'm sorry, what did you say?");
+~chatplayer("<p,confused>Err. I'll have a shot of Braindeath's finest 'rum', please? Although, I'd settle for you not looking at me like you're going to kill me.");
+~chatnpc("<p,angry>Did that scraggly waste of skin put you up to this?");
+~chatplayer("<p,neutral>No! I just like the stuff. Honestly!");
+~chatnpc("<p,confused>You LIKE that drain-cleaner?");
+~chatplayer("<p,neutral>Well, yeah.");
+~chatnpc("<p,neutral>It takes all sorts, I suppose. Anyway, we don't sell that stuff here.");
+~chatplayer("<p,neutral>That's dashed inconvenient. Could you order some in for me?");
+~chatnpc("<p,angry>At the prices that bug-eyed vulture charges? Not just for you!");
+~chatplayer("<p,neutral>Oh, alright.");
+~chatnpc("<p,neutral>If a few other people wanted it, I'd buy some in, but not just for one person.");
+~chatplayer("<p,neutral>How many people would need to ask?");
+~chatnpc("<p,neutral>Five would do it.");
+~chatplayer("<p,sad>Oh, really...");
+if (%rocko_brain_quest = ^rocko_brain_disguised) {
+    %rocko_brain_quest = ^rocko_brain_asked;
+}
+
+// A round: the player's drink and the barman's. A beer used on him is the same without the coins.
+[proc,rocko_bar_round](boolean $buy)
+if (%rocko_brain_bar_drunk >= ^rocko_bar_drinks) {
+    ~chatnpc("<p,neutral>I can' have another. I'm a lil'...tired. Why, I alms't din' recognise you there!");
+    ~chatplayer("<p,neutral>Oh, okay. Well, you stay right there until you feel better.");
+    ~chatnpc("<p,neutral>Shure. I must have a cold or something, 'cos I feel very unsteady.");
+    return;
+}
+if ($buy = true) {
+    if (inv_total(inv, coins) < ^rocko_bar_round_cost) {
+        ~chatplayer("<p,sad>I don't have enough coins.");
+        return;
+    }
+    if (inv_freespace(inv) = 0) {
+        mes("You don't have enough inventory space.");
+        return;
+    }
+    inv_del(inv, coins, ^rocko_bar_round_cost);
+    inv_add(inv, beer, 1);
+}
+switch_int (%rocko_brain_bar_drunk) {
+    case 0 : ~chatnpc("<p,happy>That's very kind of you. Cheers!");
+    case 1 : ~chatnpc("<p,happy>Thass very kind of you. Cheers!");
+    case 2 : ~chatnpc("<p,happy>Thass very kind of you. Cheersh!");
+    case 3 : ~chatnpc("<p,happy>Thass very *hic* kind of you. Cheersh!");
+    case default : ~chatnpc("<p,happy>Thatss verrrry *hic* kind of you. Cheersh!");
+}
+mes("The barman helps himself to a generous serving of beer.");
+%rocko_brain_bar_drunk = calc(%rocko_brain_bar_drunk + 1);
+
+// Used beer on the barman (hooked from bartender.rs2's opnpcu).
+[label,rocko_bar_use_beer]
+if (~rocko_bar_disguise > 0) {
+    mes("You are wearing one of Captain Braindeath's silly disguises. Take it off and then talk to the barman.");
+    return;
+}
+if (%rocko_brain_quest < ^rocko_brain_asked) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, beer, 1);
+~chatplayer("<p,happy>I'll have a drink... and you have one too!");
+~rocko_bar_round(false);
+
+// Wearing one of Braindeath's disguises.
+[label,rocko_bar_disguised]
+def_int $disguise = ~rocko_bar_disguise;
+def_int $option = ~p_choice2("I'll have a drink - and you have one too!", 1, "Excuse me, sir. Do you have any Braindeath 'rum' today?", 2);
+if ($option = 1) {
+    mes("You are wearing one of Captain Braindeath's silly disguises. Take it off and then talk to the barman.");
+    return;
+}
+if (%rocko_brain_bar_drunk < ^rocko_bar_drinks) {
+    ~chatplayer("<p,neutral>Excuse me, sir. Do you have any Braindeath 'rum' today?");
+    ~chatnpc("<p,angry>Are you joking? I'd have to be totally drunk to fall for that pathetic disguise!");
+    ~chatplayer("<p,sad>Drat!");
+    ~chatnpc("<p,neutral>Nice try, though.");
+    ~chatplayer("<p,sad>I suppose I should take this off before I try to trick him again. Oh, well.");
+    return;
+}
+switch_int ($disguise) {
+    case 1 : // Fake beard
+        ~chatplayer("<p,neutral>Excuse me, sir. Do you have any Braindeath 'rum' today?");
+        ~rocko_bar_no_demand;
+        ~chatplayer("<p,neutral>Well, now you know better. I'll return later to see if you've stocked up.");
+        %rocko_brain_bar_beard = 1;
+    case 2 : // Fake moustache and nose
+        ~chatplayer("<p,neutral>Excuse me, dear sir. Would you be having have any Braindeath 'rum' today?");
+        ~rocko_bar_no_demand;
+        ~chatplayer("<p,neutral>Well, now you are knowing. I will be coming back later, when you might have some in.");
+        %rocko_brain_bar_moustache = 1;
+    case 3 : // Fake monocle, moustache and nose
+        ~chatplayer("<p,neutral>I say, old chap. I feel like a spot of Braindeath 'rum'. Do you have any?");
+        ~rocko_bar_no_demand;
+        ~chatplayer("<p,happy>Good show! I'll finish my constitutional and come back to see if you have some later.");
+        %rocko_brain_bar_monocle = 1;
+    case 4 : // Curly wig
+        ~chatplayer("<p,neutral>'Ello, guvn'r, you got ant Braindeath 'rum'?");
+        ~rocko_bar_no_demand;
+        ~chatplayer("<p,neutral>Cor blimey, that's all sixes and sevens, and no mistake. I'll come back later to see if you've got some in, then.");
+        %rocko_brain_bar_curly = 1;
+    case 5 : // Straight wig
+        ~chatplayer("<p,neutral>G'day mate. I'm looking fer the old Braindeath 'rum'.");
+        ~rocko_bar_no_demand;
+        ~chatplayer("<p,neutral>Stone the crows! I'll have to pop in later to see if you've got any then, mate.");
+        %rocko_brain_bar_straight = 1;
+}
+if (%rocko_brain_quest = ^rocko_brain_asked & %rocko_brain_bar_beard = 1 & %rocko_brain_bar_moustache = 1 & %rocko_brain_bar_monocle = 1 & %rocko_brain_bar_curly = 1 & %rocko_brain_bar_straight = 1) {
+    ~chatnpc("<p,neutral>Oooh my head. I never realised that there was such a call for that swill.");
+    ~chatplayer("<p,neutral>Is there enough demand for you to get some in?");
+    ~chatnpc("<p,neutral>Yeah, although I'll need to see the <text_gender("man", "woman")> who asked me first, as I owe them an apology. Oh, I need something to wake up...");
+    ~chatplayer("<p,neutral>I think that's my cue to leave and get changed.");
+    %rocko_brain_quest = ^rocko_brain_demand;
+}
+
+[proc,rocko_bar_no_demand]()
+~chatnpc("<p,confused>What? Braindeath 'rum'? No, we don't. Sorry, I didn't think there was much demand.");
+
+// Undisguised after the five passes: the barman's note for Braindeath.
+[label,rocko_bar_order]
+~chatplayer("<p,neutral>Hey, there. Have you got any-");
+~chatnpc("<p,neutral>'rum'? No, not right now, but maybe you can solve that.");
+~chatplayer("<p,confused>How do you mean?");
+~chatnpc("<p,neutral>I've got a note here for Captain Braindeath, if you can find him. I want to stock that dog-dribble he sells. Who'd have thought there were so many people around here without a sense of taste or danger.");
+~chatplayer("<p,neutral>Sure, I'll take a note to him.");
+~chatnpc("<p,happy>There is 20 gold in it for you, if you hurry.");
+~chatplayer("<p,happy>With such fabulous wealth on offer, you won't see me for dust.");
+~rocko_give(rocko_brain_order);
+%rocko_brain_quest = ^rocko_brain_has_order;
+
+// The order is in Braindeath's hands: the reward and the sale.
+[label,rocko_bar_after]
+if (%rocko_brain_bar_paid = 0) {
+    ~chatnpc("<p,neutral>Have you taken that order to Braindeath yet?");
+    ~chatplayer("<p,neutral>Yes.");
+    ~chatnpc("<p,happy>That's great! Here's the gold I promised you.");
+    ~rocko_give_count(coins, ^rocko_bar_reward);
+    %rocko_brain_bar_paid = 1;
+    ~chatplayer("<p,neutral>Err, thanks.");
+    ~chatnpc("<p,happy>Well, I'm sure that swill will be arriving soon, if you want to kill yourself with it.");
+    ~chatplayer("<p,neutral>That's okay.");
+    ~chatnpc("<p,happy>Oh no, I insist.");
+    ~chatplayer("<p,sad>Gulp!");
+    return;
+}
+def_int $option = ~p_choice2("How's things?", 1, "Could I buy a beer please?", 2);
+if ($option = 2) {
+    @rustyanchor_bartender_beer;
+}
+~chatplayer("<p,neutral>How's things?");
+~chatnpc("<p,sad>Not good!");
+~chatnpc("<p,angry>The demand for Braindeath's drain-scouring solution has dropped completely off.");
+~chatplayer("<p,happy>Wow! It must have been one of those marketing peaks you hear about.");
+~chatnpc("<p,angry>Whatever it is, I'm now in a 10-year contract to stock that old jackal's noxious swill.");
+~chatnpc("<p,neutral>You wouldn't want some, would you?");
+// No source found: the price of the 'rum' and the sale itself; the wiki's list of rewards has it
+// after the quest.
+def_int $choice = ~p_choice2("Oh, okay.", 1, "Sorry. Not right now.", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>Oh okay.");
+    ~chatnpc("<p,happy>Thanks! I know it's wrong to take advantage of your crippling addiction to this dangerous substance, but I have a bar to run.");
+    ~chatplayer("<p,neutral>How community-minded of you.");
+    return;
+}
+~chatplayer("<p,neutral>Sorry, not right now.");
+~chatnpc("<p,angry>Pah! I should never have listened to you.");

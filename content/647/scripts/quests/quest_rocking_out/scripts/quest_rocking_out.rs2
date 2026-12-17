@@ -230,6 +230,13 @@ if (%rocko_quest = ^rocko_not_started) {
     if (%rocko_quest >= ^rocko_ralph_turned) {
         // No source found: our wording.
         $text = append($text, "||I have turned @red@Young Ralph @dbl@round and he will talk to me, but I need the @red@marks of the five captains @dbl@first.");
+        if (%rocko_brain_quest >= ^rocko_brain_disguised) {
+            // No source found: our wording.
+            $text = append($text, "||@red@Captain Braindeath @dbl@wants the barman of the @red@Rusty Anchor @dbl@to stock his 'rum' before he gives me his mark.");
+        }
+        if (%rocko_brain_quest >= ^rocko_brain_done) {
+            $text = append($text, "||@red@Captain Braindeath @dbl@has given me his mark.");
+        }
     }
 } else {
     $text = "@str@Rocking Out is complete.";
