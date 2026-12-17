@@ -1,5 +1,9 @@
 // 289's areas/area_mausoleum/scripts/drezel.rs2, line for line.
 [opnpc1,drezel]
+// The Darkness of Hallowvale, part 3: the Drezel errand and its follow-ups.
+if (%myq3_main_quest >= ^myq3_drezel_sent & %myq3_main_quest < ^myq3_hideout_revisited) {
+    @myq3_drezel;
+}
 if (%myreque_2_quest >= ^myreque2_ivan_at_temple & %myreque_2_quest < ^myreque2_complete) {
     @myreque2_drezel;
 }

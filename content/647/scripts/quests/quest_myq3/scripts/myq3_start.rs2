@@ -1,5 +1,17 @@
 // Veliaf Hurtz: "The Next Phase" (wikia transcript of the quest).
 [label,myq3_veliaf]
+if (%myq3_main_quest >= ^myq3_hideout_found & %myq3_main_quest < ^myq3_veliaf_told) {
+    if (%myq3_main_quest = ^myq3_hideout_found & inv_total(inv, sang_veliaf_message) = 0) {
+        // The message from Vertida has not been brought yet: the earlier errand stands.
+        ~chatplayer("<p,neutral>Hey, what should I do again?");
+        ~chatnpc("<p,neutral>Well, we need you to find a way into the Sanguinesti region and see if you can make contact with any members of the Sanguinesti order of the Myreque.");
+        return;
+    }
+    @myq3_veliaf_envoy;
+}
+if (%myq3_main_quest >= ^myq3_veliaf_told) {
+    @myq3_veliaf_after_news;
+}
 if (%myq3_main_quest ! ^myq3_not_started) {
     ~chatplayer("<p,neutral>Hey, what should I do again?");
     ~chatnpc("<p,neutral>Well, we need you to find a way into the Sanguinesti region and see if you can make contact with any members of the Sanguinesti order of the Myreque.");

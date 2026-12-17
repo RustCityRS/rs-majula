@@ -71,6 +71,9 @@ mes("This looks like a crude rack where tools might once have been stored.");
 
 // Vertida Sefalatis.
 [opnpc1,vertida_sefalatis]
+if (%myq3_main_quest >= ^myq3_veliaf_told) {
+    @myq3_vertida_revisit;
+}
 if (%myq3_main_quest >= ^myq3_hideout_found) {
     ~chatplayer("<p,happy>Hey again, how are you?");
     ~chatnpc("<p,happy>Good, thanks!");
@@ -88,6 +91,10 @@ if (%myq3_main_quest < ^myq3_hideout_found) {
 @myq3_vertida_menu;
 
 [label,myq3_vertida_menu]
+if (%myq3_main_quest >= ^myq3_message_delivered) {
+    // The message is delivered: nothing is left to hand over.
+    @multi3("Who are you and what do you do here?", myq3_vertida_who, "What should I do now?", myq3_vertida_now, "Okay, thanks.", myq3_vertida_thanks);
+}
 @multi4("Who are you and what do you do here?", myq3_vertida_who, "I was asked to make contact with the Myreque.", myq3_vertida_contact, "What should I do now?", myq3_vertida_now, "Okay, thanks.", myq3_vertida_thanks);
 
 [label,myq3_vertida_who]

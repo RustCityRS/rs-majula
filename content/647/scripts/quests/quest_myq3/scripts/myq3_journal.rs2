@@ -19,6 +19,39 @@ if ($s >= ^myq3_ral_told) {
 if ($s >= ^myq3_hideout_found) {
     $text = append($text, "@str@I found the Myreque hideout in Meiyerditch.|");
 }
+if ($s >= ^myq3_message_delivered) {
+    $text = append($text, "@str@I gave Vertida's message to Veliaf.|");
+}
+if ($s >= ^myq3_drezel_sent) {
+    $text = append($text, "@str@Veliaf asked me to speak to Drezel at Paterdomus and then to King Roald in Varrock.|");
+}
+if ($s >= ^myq3_drezel_searched) {
+    $text = append($text, "@str@I searched the bushes near Paterdomus and was knocked out.|");
+}
+if ($s >= ^myq3_drezel_reported) {
+    $text = append($text, "@str@I told Drezel, who gave me some runes.|");
+}
+if ($s >= ^myq3_roald_seen) {
+    $text = append($text, "@str@I had an audience with King Roald, who cannot send troops.|");
+}
+if ($s >= ^myq3_drezel_told_back) {
+    $text = append($text, "@str@I told Drezel what King Roald said.|");
+}
+if ($s >= ^myq3_veliaf_told) {
+    $text = append($text, "@str@I told Veliaf the news.|");
+}
+if ($s >= ^myq3_hideout_revisited) {
+    $text = append($text, "@str@I told Vertida the news.|");
+}
+if ($s < ^myq3_message_delivered) {
+    $text = append($text, "@dbl@I should take Vertida's message to @dre@Veliaf Hurtz@dbl@ in Burgh de Rott.|");
+} else if ($s < ^myq3_veliaf_told) {
+    $text = append($text, "@dbl@I should follow Veliaf's directions: @dre@Drezel@dbl@, then @dre@King Roald@dbl@, then back to @dre@Veliaf@dbl@.|");
+} else if ($s < ^myq3_hideout_revisited) {
+    $text = append($text, "@dbl@I should take the news to @dre@Vertida@dbl@ in the hideout.|");
+} else {
+    $text = append($text, "@dbl@Vertida wants me to find @dre@Safalaan@dbl@ near Castle Drakan.|");
+}
 ~quest_journal("The Darkness of Hallowvale", $text);
 
 [proc,myq3_set_progress](int $stage)

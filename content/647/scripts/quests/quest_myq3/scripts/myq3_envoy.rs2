@@ -1,0 +1,312 @@
+// Part 3 of The Darkness of Hallowvale, "Envoy to Misthalin" (wikia transcript, 2013-03-08 revision; the
+// quest page is 2011-06-04. Both are later than the 2011-05-23 build, so wording may differ from it).
+// UNSOURCED: the stage numbers 40-100, the Varrock Teleport rune quantities (the page only says "Runes for a
+// Varrock Teleport"), the Paterdomus landing tile, the knockout having no damage or animation, and Veliaf's
+// "How should I do that?" option (the transcript gives it no reply).
+[label,myq3_veliaf_envoy]
+if (%myq3_main_quest = ^myq3_hideout_found) {
+~chatplayer("<p,neutral>Well met, Veliaf.");
+~chatnpc("<p,neutral>Well met indeed. What news, my friend?");
+    @multi2("I have a message for you from Vertida!", myq3_veliaf_give, "Okay, thanks.", myq3_veliaf_thanks);
+}
+if (%myq3_main_quest = ^myq3_drezel_told_back) {
+~chatplayer("<p,neutral>Well met, Veliaf. I have some news for you.");
+~chatnpc("<p,neutral>Hello, <displayname>. It's good to see you again.");
+    @myq3_veliaf_news_menu;
+}
+@myq3_veliaf_after;
+
+[label,myq3_veliaf_give]
+~chatplayer("<p,neutral>I have a message for you from Vertida!");
+~chatnpc("<p,neutral>Great! Please let me see it.");
+inv_del(inv, sang_veliaf_message, 1);
+~mesbox("You hand over the message to Veliaf.");
+~myq3_set_progress(^myq3_message_delivered);
+~chatnpc("<p,neutral>Hmm, bad news. It looks like the vampyres are bringing in fresh victims from somewhere. These beasts just don't know when to stop! I've also heard disturbing news from Paterdomus that needs to be investigated.");
+@myq3_veliaf_after;
+
+[label,myq3_veliaf_after]
+@multi4("What should we do about the vampyres?", myq3_veliaf_vampyres, "What should we do about Paterdomus?", myq3_veliaf_paterdomus, "What do you want me to do?", myq3_veliaf_want, "Okay, thanks.", myq3_veliaf_thanks);
+
+[label,myq3_veliaf_vampyres]
+~chatplayer("<p,neutral>What should we do about the vampyres?");
+~chatnpc("<p,neutral>We need to get assistance from somewhere... Maybe Misthalin will come to Morytania's aid? If we could persuade Roald to send us some troops, that would be a start.");
+@myq3_veliaf_after;
+
+[label,myq3_veliaf_paterdomus]
+~chatplayer("<p,neutral>What should we do about Paterdomus?");
+~chatnpc("<p,neutral>I'm not sure. There have been some odd reports from that area recently, people going missing and some odd noises being heard. It would certainly help to talk to Drezel and find out from him what he thinks is going on.");
+@myq3_veliaf_after;
+
+[label,myq3_veliaf_want]
+~chatplayer("<p,neutral>What do you want me to do?");
+~chatnpc("<p,neutral>Firstly, we need you to talk to Drezel and ask him about the activities near Paterdomus. Drezel will likely also want you to pass some information on to the King. Then, press onwards to Varrock and seek an audience with King Roald. Express the desperate nature of the situation here and beg him to send troops.");
+@multi2("Any tips to offer?", myq3_veliaf_tips, "Okay, thanks.", myq3_veliaf_thanks);
+
+[label,myq3_veliaf_tips]
+~chatplayer("<p,neutral>Any tips to offer?");
+~chatnpc("<p,neutral>Well, you could offer to guide one of the Burgh de Rott villagers up to Paterdomus. It might be nice to have company for the trip.");
+if (%myq3_main_quest < ^myq3_drezel_sent) {
+    ~myq3_set_progress(^myq3_drezel_sent);
+}
+@myq3_veliaf_after;
+
+[label,myq3_veliaf_thanks]
+~chatplayer("<p,happy>Okay, thanks.");
+
+[label,myq3_veliaf_news_menu]
+@multi4("I was attacked near to Paterdomus!", myq3_veliaf_attacked, "King Roald cannot send troops!", myq3_veliaf_roald, "What should we do now?", myq3_veliaf_now, "Okay, thanks.", myq3_veliaf_thanks);
+
+[label,myq3_veliaf_attacked]
+~chatplayer("<p,neutral>I was attacked near to Paterdomus! While I checked around near Paterdomus I was attacked by two beasts. I think they were werewolves! I believe they have found a way to cross the River Salve.");
+~chatnpc("<p,neutral>This is most likely Drakan's doing, or at least one of his minions. The werewolves, like us, have to pay tithes. However, they're more than willing to take the lives of humans to pay their blood tithes.");
+@myq3_veliaf_news_menu;
+
+[label,myq3_veliaf_roald]
+~chatplayer("<p,neutral>King Roald cannot send troops! I have talked to him at great length and have been unable to persuade him to send troops. While talking with him, his Saradominist advisor kept interrupting. He cited Guthixian edicts as the reason for not sending aid.");
+~chatnpc("<p,neutral>How does this prevent Roald from sending troops?");
+~chatplayer("<p,neutral>Roald is concerned that sending troops down to Morytania might propagate another war between the gods. If he sends troops, Drakan might call for Zamorakian followers from another realm. It could escalate, but the Church of Saradomin is looking into it now.");
+~chatnpc("<p,neutral>I know you are only the messenger, but you do bear bitter news. There has long been a desire by the Saradominists to see Guthixian power eroded away. I am not so well versed with such dealings but it smells like politics to me.");
+~chatplayer("<p,neutral>Roald did agree to enact a mercenary protocol. He thought some brave souls from Misthalin might heed this call to arms and take up their swords in the name of the resistance. Roald said it was the best he could offer for the moment without contravening the Guthixian edicts.");
+@myq3_veliaf_news_menu;
+
+[label,myq3_veliaf_now]
+~chatplayer("<p,quiz>What should we do now? There must be someone else we can turn to?");
+~chatnpc("<p,neutral>We must inform the head of the Sanguinesti order of the Myreque of these events. Please go as fast as you can back to the Sanguinesti hideout and forward this information to the leader there.");
+if (%myq3_main_quest < ^myq3_veliaf_told) {
+    ~myq3_set_progress(^myq3_veliaf_told);
+}
+
+[label,myq3_veliaf_after_news]
+~chatplayer("<p,quiz>What should I do now?");
+~chatnpc("<p,neutral>We must inform the head of the Sanguinesti order of the Myreque of these events. Please go as fast as you can back to the Sanguinesti hideout and forward this information to the leader there.");
+
+[label,myq3_drezel]
+if (%myq3_main_quest = ^myq3_drezel_sent) {
+    @myq3_drezel_errand;
+}
+if (%myq3_main_quest = ^myq3_drezel_searched) {
+    @myq3_drezel_report;
+}
+if (%myq3_main_quest = ^myq3_drezel_reported) {
+~chatnpc("<p,neutral>Greetings again adventurer. How go your travels in Morytania? Is it as evil as I have heard?");
+    ~chatplayer("<p,neutral>What should I do now?");
+    ~chatnpc("<p,neutral>You must hurry directly to King Roald and impart this information to him.");
+    return;
+}
+if (%myq3_main_quest = ^myq3_roald_seen) {
+~chatplayer("<p,neutral>Drezel, I have returned from Varrock with some bad news. King Roald isn't able to send troops for our fight against the Drakans. Apparently, some Guthixian edicts need to be scrutinised in more detail or else the balance will be affected?");
+~chatnpc("<p,neutral>Oh dear! Yes of course, the Guthixian edicts which govern the balance of power within these realms must be taken into consideration. I learnt something about them during my training. I can certainly understand that if Saradomin's power were to substantially increase, the Drakans would waste no time in calling on their dark brethren from other realms.");
+    ~myq3_set_progress(^myq3_drezel_told_back);
+}
+@myq3_drezel_edicts_menu;
+
+[label,myq3_drezel_errand]
+~chatnpc("<p,neutral>Greetings again adventurer. How go your travels in Morytania? Is it as evil as I have heard?");
+~chatnpc("<p,neutral>Just check around the building, will you, and make sure there's nothing funny going on. Ivan mentioned that he had heard some strange noises recently. Not too near, just outside of the temple grounds. Come and let me know if you find something.");
+%myq3_hidden_limb_bush = 1;
+@myq3_drezel_errand_menu;
+
+[label,myq3_drezel_errand_menu]
+@multi5("When and where were these sounds heard?", myq3_drezel_sounds, "Did you hear the sounds as well?", myq3_drezel_heard, "Has anyone seen or reported anything unusual?", myq3_drezel_unusual, "How is Ivan - is he okay?", myq3_drezel_ivan, "Okay, thanks.", myq3_drezel_thanks);
+
+[label,myq3_drezel_sounds]
+~chatplayer("<p,neutral>When and where were these sounds heard?");
+~chatnpc("<p,neutral>It's certainly possible and more than likely. I'd be grateful if you could extend your search as wide as possible.");
+@myq3_drezel_errand_menu;
+
+[label,myq3_drezel_heard]
+~chatplayer("<p,neutral>Did you hear the sounds as well?");
+~chatnpc("<p,neutral>I must confess, I have heard some strange things around here recently. Like hushed voices.");
+~chatplayer("<p,neutral>So maybe Ivan was whispering to you?");
+~chatnpc("<p,neutral>They didn't sound human!");
+~chatplayer("<p,neutral>Right! That's different! What did they sound like?");
+~chatnpc("<p,neutral>Well, very gruff, almost animal-like and speaking in guttural common tongue.");
+~chatplayer("<p,neutral>Hmmm, never fear, inspector <displayname> is here! I'll work this out Drezel, don't you worry!");
+@myq3_drezel_errand_menu;
+
+[label,myq3_drezel_unusual]
+~chatplayer("<p,neutral>Has anyone seen or reported anything unusual?");
+~chatnpc("<p,neutral>Unfortunately, they have. Several people have gone missing from the local limestone mining area. Other locals have reported seeing shadowy figures moving along the Paterdomus path, which goes from Paterdomus to Varrock. Now, there's nothing to suggest that this is anything more than just an enterprising, though perhaps ruthless, bunch of brigands. If it is, simply give them a taste of Misthalin law and order.");
+~chatplayer("<p,neutral>And if it turns out to be worse than that?");
+~chatnpc("<p,neutral>Well then, my friend, I will pray that Saradomin's blessings be upon you, that he guides your actions and keeps you safe from harm.");
+~chatplayer("<p,neutral>How incredibly reassuring!");
+~chatnpc("<p,neutral>Don't take that tone with me, young <text_gender("man","woman")>! Saradomin's powers are not to be underestimated.");
+@myq3_drezel_errand_menu;
+
+[label,myq3_drezel_ivan]
+~chatplayer("<p,neutral>How is Ivan - is he okay?");
+~chatnpc("<p,neutral>He's as well as can be expected, considering the circumstances. He's a very confused young man at the moment what with the shadowy events that started his life. Both his parents died in the Sanguinesti region, though he still holds hope that they may be found alive. The death of Sani has really affected him as well. Like him, she was an orphan - they had a lot in common.");
+~chatplayer("<p,neutral>It's all so incredibly tragic, I wish there was something I could do for him.");
+~chatnpc("<p,neutral>Well, you brought him here, which was very brave. He's very grateful to you. It's remarkable, really. He has this inner calmness that I find so very affecting. His studies go well and he has Saradomin's blessings, it's clear to see. I would see him as a worthy successor as protector of Paterdomus. When all his teachings are done, naturally.");
+@myq3_drezel_errand_menu;
+
+[label,myq3_drezel_thanks]
+~chatplayer("<p,happy>Okay, thanks.");
+
+[label,myq3_drezel_report]
+~chatnpc("<p,neutral>Greetings again adventurer. How go your travels in Morytania? Is it as evil as I have heard? Hello, <displayname>, did you find anything out nearby?");
+~chatplayer("<p,neutral>Yes, perhaps a bit too much!");
+~chatnpc("<p,neutral>How do you mean, <displayname>?");
+~chatplayer("<p,neutral>But for the grace of Saradomin am I here now! I was attacked from behind.");
+~chatnpc("<p,neutral>Did you see the assailants?");
+~chatplayer("<p,neutral>Not clearly, but I believe they could have been werewolves, or at least a type of werewolf.");
+~chatnpc("<p,neutral>This is terrible, terrible news! They have found a way to get across the Salve!");
+~chatplayer("<p,neutral>I know, it's very worrying.");
+~chatnpc("<p,neutral>I must make immediate preparations and meet with other members of my order. You must hurry directly to King Roald and impart this information to him. Here, take these runes, they should help you to return to Varrock faster.");
+inv_add(inv, lawrune, 1);
+inv_add(inv, airrune, 3);
+inv_add(inv, firerune, 1);
+~mesbox("Drezel gives you a handful of runes.");
+~chatplayer("<p,neutral>Very well, I'll make my way and bid you good luck.");
+~chatnpc("<p,neutral>Likewise, <displayname>.");
+~myq3_set_progress(^myq3_drezel_reported);
+
+[label,myq3_drezel_edicts_menu]
+@multi3("Can you explain a little about the Guthixian edicts?", myq3_drezel_edicts, "What should I do now?", myq3_drezel_now, "Okay, thanks.", myq3_drezel_thanks);
+
+[label,myq3_drezel_edicts]
+~chatplayer("<p,neutral>Can you explain a little about the Guthixian edicts?");
+~chatnpc("<p,neutral>Well, only a little. Guthix is merely a nature god of some average power, nothing really compared to Saradomin. However, his followers, the druids of Taverley, and other creatures located around the world, believe him to lie in slumber. They also believe that Guthix made the world, and according to their history, Guthix was said to have evicted the remaining gods from the world during the god wars, and banished or destroyed any powerful entity aligned to a god, leaving only mortals here. Of course, the Church of Saradomin is highly sceptical of all this.");
+~chatplayer("<p,neutral>So the world belongs to Guthix then?");
+~chatnpc("<p,neutral>Of course not! But that's what the Guthix followers believe. There are aspects of other gods which people in the world admire and wish to venerate. According to Guthixian followers, when all the gods were banished, a sort of religious balance was created which needs to be maintained. The followers of Guthix have said that if a second war of the gods were to begin, Guthix would be so angry that he would remake the world, destroying civilisation as we know it. Again, both Saradominist and Zamorakian beliefs differ on this point.");
+~chatplayer("<p,neutral>That seems a bit unfair - doesn't he care for people? I thought Guthix was meant to be a good god?");
+~chatnpc("<p,neutral>He's a god of nature and hates to see imbalance. So even though there is evil in the world, Guthix sees it as necessary in order to keep the balance. The tolerance of evil by good keeps the powers of good, and of law, in check - and vice versa.");
+~chatplayer("<p,neutral>So how does this relate to edicts?");
+~chatnpc("<p,neutral>Most leaders in the world rely on some of, indeed much of, the advice of their spiritual advisors. And the edicts forbid any action that might lead to an imbalance of power. All spiritual teachings follow the concept of balance in some form or other. Though some followers of Saradomin and Zamorak think that the concept of balance stipulated by Guthix's followers might be different to what Guthix will act on.");
+@myq3_drezel_edicts_menu;
+
+[label,myq3_drezel_now]
+~chatplayer("<p,neutral>What should I do now?");
+~chatnpc("<p,neutral>The Myreque will need to know all that you have experienced so far. I'm sure they will be grateful. If you have the stomach for it, I'm sure Veliaf would gladly accept your further assistance. I for one am grateful for your efforts. Recently, I have noticed that more people are making their way to Paterdomus through Morytania and into Misthalin. Is that anything to do with you, I wonder.");
+@myq3_drezel_edicts_menu;
+
+
+[oploc1,myq_pt3_cutscene_werewolf_bush]
+if (%myq3_hidden_limb_bush ! 1 | %myq3_main_quest ! ^myq3_drezel_sent) {
+    ~displaymessage(^dm_default);
+    return;
+}
+mes("You search the bushes and find someone lying unconscious.");
+p_delay(2);
+~chatnpc_model("Shadowy figure", 26112, "<p,neutral>I told you to hide it properly!");
+~chatnpc_model("Shadowy figure", 26112, "<p,neutral>Not to worry! Now we've got more!");
+~chatnpc_model("Shadowy figure", 26112, "<p,neutral>Nah, we can't take <text_gender("him","her")>, it'll look suspicious.");
+~chatnpc_model("Shadowy figure", 26112, "<p,neutral>Let's go! Have you got the tithe?");
+~chatnpc_model("Shadowy figure", 26112, "<p,neutral>Of course!");
+%myq3_hidden_limb_bush = 0;
+~myq3_set_progress(^myq3_drezel_searched);
+
+[label,myq3_roald_audience]
+if (%myq3_main_quest = ^myq3_drezel_reported) {
+~chatplayer("<p,neutral>Hello, Roald, I must speak with you on a matter of grave importance.");
+~chatnpc("<p,neutral>Certainly. What seems to be the problem?");
+~chatplayer("<p,neutral>I am witness to a great many terrible things happening in Morytania, some of which could be happening in Misthalin before long!");
+~chatnpc("<p,neutral>This sounds pretty grave, please go on.");
+~chatplayer("<p,neutral>I have for some time now been helping a collection of brave freedom fighters - the Myreque - fight against the darkness of Morytania. The land is controlled by a dark, merciless overlord known as Drakan. He and his vampyric kin farm humans for their blood! People, my lord! Men and women like your own loyal subjects, who live such pitiful lives that death is a welcome end for them.");
+~chatnpc("<p,neutral>This sounds shocking... awful. Yes, yes of course, we must do something!");
+~chatnpc_model("Aeonisig Raispher", 39859, "<p,neutral>I would beg my lord not to give in so easily to his very compassionate nature. We know not if these people are loyal Saradomin supporters, my liege.");
+~chatnpc("<p,neutral>Oh yes, we need to consider that as well. You're right of course, Aeonisig. Do you know if these people follow Saradomin?");
+~chatplayer("<p,neutral>Sure, I am not certain, but surely this isn't the issue? They are in dire need...");
+~chatnpc_model("Aeonisig Raispher", 39859, "<p,neutral>As are many, my young friend. Is the King meant to leave Misthalin unguarded on the whim of some errant adventurer?");
+~chatplayer("<p,neutral>But you don't understand! I also need to tell you that I have seen beasts from Morytania roaming around Misthalin. I am almost certain they were werewolves. I saw them west of the River Salve, beyond the grounds of the temple, Paterdomus.");
+~chatnpc("<p,neutral>I dare say you gave fight and slaughtered the foul beasts where they stood?");
+~chatplayer("<p,neutral>I'm sad to say that I did not. I had no chance, sire. I was knocked unconscious before I could properly react. Please sir, Misthalin must come to the aid of the people of Morytania. The Myreque cannot fight this battle against the vampyres by themselves!");
+~chatnpc("<p,neutral>Yes, yes! I will ready my army and prepare to enter Morytania via Paterdomus. Morytania has for too long threatened the borders of Misthalin.");
+~chatnpc_model("Aeonisig Raispher", 39859, "<p,neutral>My lord, this course of action will lead to very severe consequences! Your interference in Morytania will likely upset the balance and could send the world into another cataclysmic god war.");
+~chatnpc("<p,neutral>But Drakan has invaded Misthalin! I must respond!");
+~chatnpc_model("Aeonisig Raispher", 39859, "<p,neutral>There is no proof that Drakan has invaded Misthalin, my lord!");
+~chatplayer("<p,neutral>Yes there is! I saw it with my own eyes!");
+~chatnpc_model("Aeonisig Raispher", 39859, "<p,neutral>Being knocked out by agents unknown does not constitute evidence. In fact, it's something that the most inexperienced of local folk could accomplish!");
+~chatnpc("<p,neutral>But I can't just stand here and do nothing, Aeonisig! I must try to help if I can.");
+~chatnpc_model("Aeonisig Raispher", 39859, "<p,neutral>I am afraid with the Guthixian edicts regarding religious balance, there is little else we can do. Of course, there are measures we can start to take which might have an influence on that...");
+~chatnpc("<p,neutral>Well speak up man we haven't got all day.");
+~chatnpc_model("Aeonisig Raispher", 39859, "<p,neutral>The Guthixian edicts govern spiritual balance, sire - perhaps these need closer study. In addition, we need to consider a reduction in the Guthixian influence we are forced to endure in our religious affairs.");
+~chatnpc("<p,neutral>But that will take ages, we need to act now!");
+~chatnpc_model("Aeonisig Raispher", 39859, "<p,neutral>As you say, sire, it will take some time. We now pay the price for our lack of foresight in letting Guthixian edicts restrict the might of Saradomin's will.");
+~chatnpc("<p,neutral>Yes, yes, but we can start to make amends for that now, can't we?");
+~chatnpc_model("Aeonisig Raispher", 39859, "<p,neutral>Yes sire, there are some papers to sign, but essentially we can start work on this right away.");
+~chatplayer("<p,neutral>Signing papers! Is that the sum total of the aid that Misthalin can provide to Morytania?");
+~chatnpc_model("Aeonisig Raispher", 39859, "<p,neutral>Hold your disrespectful tongue! How dare you address the King in that way? We should throw you in the stocks!");
+~chatnpc("<p,neutral>I am sorry, but Aeonisig is my advisor, and what he says, while it pains me, is the truth. However, I will enact a 'mercenary protocol'. This will allow all able-bodied men to fight in the defence of Misthalin for glory and spoils. You will find that many sword arms from Misthalin should join the resistance force. In the meantime, we will look into the Guthixian edicts and find a way to rid ourselves of Drakan for good.");
+    ~myq3_set_progress(^myq3_roald_seen);
+    @myq3_roald_menu;
+}
+~chatplayer("<p,neutral>Hello, Roald, I must speak with you on a matter of grave importance.");
+~chatnpc("<p,neutral>Certainly. What seems to be the problem?");
+@myq3_roald_menu;
+
+[label,myq3_roald_menu]
+@multi5("Why can't you send troops to Morytania?", myq3_roald_troops, "What is a 'mercenary protocol'?", myq3_roald_protocol, "When can you send aid to Morytania?", myq3_roald_aid, "What should I do now?", myq3_roald_now, "Okay, thanks.", myq3_roald_thanks);
+
+[label,myq3_roald_troops]
+~chatnpc("<p,neutral>The followers of Guthix keep a careful account of the balance of religious and spiritual beliefs in the world. At the moment things are 'in balance'. If I send troops to Morytania, Drakan will call for Zamorakian followers to come to his aid, most likely through a portal to another realm.");
+~chatplayer("<p,neutral>Like Zanaris?");
+~chatnpc("<p,neutral>Similar, but instead of fairies you'll find creatures of such incarnate evil that it will make Morytania seem like a goblin cave. So if I send troops we will start a bloody war and both Saradominist and Zamorakian forces will collide. It will tempt another god war, and followers of Guthix are bound by oath to fight to keep the balance. When all three sides are joined in war, according to the edicts, Guthix will 'reawaken and remake the world without mercy for the pain of beast or man.'");
+~chatplayer("<p,neutral>So we should try to avoid that then!");
+@myq3_roald_menu;
+
+[label,myq3_roald_protocol]
+~chatnpc("<p,neutral>It means that people can fight with the blessings of the King in defence of the realm. Normally, if a force of armed men is amassed they may be considered a threat to Misthalin's national security, and we'd have to send the army to disband them. However, if a group of men form a mercenary company they can be registered, and are allowed certain rights so long as they operate within the law. They're essentially swords for hire, and we don't usually allow such things, but this situation in Morytania requires some action. Unfortunately, this is the best thing I can think of at the moment.");
+@myq3_roald_menu;
+
+[label,myq3_roald_aid]
+~chatnpc("<p,neutral>It depends on how long it takes the Church of Saradomin to read through the Guthixian edicts and return with an answer on how to proceed.");
+~chatplayer("<p,neutral>What part does Guthix play in all this?");
+~chatnpc("<p,neutral>Guthixian edicts rule over those of all other religions. Followers of Guthix claim that the edicts have largely controlled the peace that Misthalin has experienced for so many years. My advisors are suggesting that this may not be strictly true. Followers of Guthix have sworn an oath to perform ceremonies to try and re-awaken Guthix if the edicts are broken. They say that peace and tolerance is needed to maintain the balance. But I am certain they would be outraged to see the conditions that you yourself have witnessed in Morytania.");
+@myq3_roald_menu;
+
+[label,myq3_roald_now]
+~chatnpc("<p,neutral>That is for you to decide. I would assume that you wish to report back to your comrades in Morytania. If they're relying on support from Misthalin, you may need to let them know that it might take some time before that happens.");
+~chatplayer("<p,neutral>So I came all this way for nothing?");
+~chatnpc_model("Aeonisig Raispher", 39859, "<p,neutral>Is it nothing to have an audience with the King? Your lack of respect astonishes me. How you have survived so long with such disgraceful manners is nothing short of a miracle!");
+~chatplayer("<p,neutral>Sorry, sire, I had just hoped for so much more.");
+~chatnpc("<p,neutral>Well then, I must try to do something to satisfy you. I will have my advisor Aeonisig teleport you to Paterdomus in order that you are more quickly on your way. Will you accept my offer?");
+@multi2("Yes thanks, I'll accept the free teleport.", myq3_roald_teleport, "No thanks, I've other things to do here.", myq3_roald_no_teleport);
+
+[label,myq3_roald_teleport]
+~chatplayer("<p,happy>Yes thanks, I'll accept the free teleport.");
+~chatnpc("<p,neutral>Very good. My advisor, Aeonisig, will teleport you back. The best of luck to you.");
+~chatnpc_model("Aeonisig Raispher", 39859, "<p,neutral>Prepare yourself for teleport!");
+mes("Aeonisig teleports you back to Paterdomus.");
+p_telejump(0_53_54_25_38);
+
+[label,myq3_roald_no_teleport]
+~chatplayer("<p,neutral>No thanks, I've other things to do here.");
+@myq3_roald_menu;
+
+[label,myq3_roald_thanks]
+~chatplayer("<p,happy>Okay, thanks.");
+
+[label,myq3_vertida_revisit]
+~chatplayer("<p,neutral>Well met!");
+~chatnpc("<p,neutral>This is disastrous! Things seem to go from bad to worse! You will have to communicate this information to Safalaan directly, my friend. He needs to know as soon as possible.");
+if (%myq3_main_quest < ^myq3_hideout_revisited) {
+    ~myq3_set_progress(^myq3_hideout_revisited);
+}
+@myq3_vertida_revisit_menu;
+
+[label,myq3_vertida_revisit_menu]
+@multi4("Where is Safalaan and what does he look like?", myq3_vertida_safalaan, "What do you think this means for us?", myq3_vertida_means, "What should I do now?", myq3_vertida_scout, "Okay, thanks.", myq3_vertida_thanks);
+
+[label,myq3_vertida_safalaan]
+~chatplayer("<p,neutral>Where is Safalaan and what does he look like?");
+~chatnpc("<p,neutral>He's very distinctive. It shouldn't be a problem trying to find him if you know where to look, and you've got a good set of eyes on you!");
+@myq3_vertida_revisit_menu;
+
+[label,myq3_vertida_means]
+~chatplayer("<p,neutral>What do you think this means for us?");
+~chatplayer("<p,neutral>How very comforting.");
+@myq3_vertida_revisit_menu;
+
+[label,myq3_vertida_scout]
+~chatplayer("<p,neutral>What should I do now?");
+~chatnpc("<p,neutral>Safalaan is on a mission at the moment, he may wish to return to base when he hears your news, so it would be helpful if you could offer to take his mission over for him. I'm going to the wall now, so you can come with me - it'll be quicker than going back on your own.");
+@multi2("Oh, wait, I wanted to ask more questions first.", myq3_vertida_more, "Okay, lead the way.", myq3_vertida_lead);
+
+[label,myq3_vertida_more]
+~chatplayer("<p,neutral>Oh, wait, I wanted to ask more questions first.");
+@myq3_vertida_revisit_menu;
+
+[label,myq3_vertida_lead]
+~chatplayer("<p,happy>Okay, lead the way.");

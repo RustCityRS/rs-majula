@@ -689,3 +689,87 @@ fn sickle_course_walk() {
         assert_eq!(engine.script_errors.take().len(), 0);
     });
 }
+
+/// Where the player stands, as (x, level, z).
+fn at_now(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.y(), c.z())
+}
+
+#[test]
+fn envoy_chain() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_envoy", 30);
+        give(engine, &client, 0, "sang_veliaf_message");
+
+        // Veliaf takes the message and sets the errand.
+        let t = talk(
+            engine,
+            &mut client,
+            "veliaf_hurtz_3539",
+            &[
+                "I have a message for you from Vertida!",
+                "What do you want me to do?",
+                "Any tips to offer?",
+                "Okay, thanks.",
+            ],
+        );
+        says(
+            &t,
+            &[
+                "Hmm, bad news. It looks like the vampyres are bringing in fresh victims from somewhere.",
+                "Firstly, we need you to talk to Drezel and ask him about the activities near Paterdomus.",
+                "Well, you could offer to guide one of the Burgh de Rott villagers up to Paterdomus.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "sang_veliaf_message"), 0, "message handed over");
+        assert_eq!(stage(engine, &client), 50, "tips asked, Drezel next");
+
+        // Drezel gives the errand and then the bush hides someone.
+        let t = talk(engine, &mut client, "drezel", &["When and where were these sounds heard?", "Okay, thanks."]);
+        says(&t, &["Just check around the building, will you", "We were both a bit nervous about going any further west than the steps."]);
+        assert_eq!(stage(engine, &client), 50);
+        let bush = loc_id(engine, "myq_pt3_cutscene_werewolf_bush");
+        engine.harness_telejump(client.pid, 3391, 0, 3480);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, 3390, 3480, bush);
+        let t = converse(engine, &mut client, &[], 300);
+        says(&t, &["I told you to hide it properly!", "Of course!"]);
+        assert_eq!(stage(engine, &client), 60, "knocked out by the bush");
+
+        // Drezel reports back and gives the runes.
+        let t = talk(engine, &mut client, "drezel", &[]);
+        says(&t, &["did you find anything out nearby?", "Likewise"]);
+        assert_eq!(stage(engine, &client), 70);
+        assert!(held(engine, &client, "lawrune") >= 1, "Varrock Teleport runes");
+        assert!(held(engine, &client, "airrune") >= 1);
+        assert!(held(engine, &client, "firerune") >= 1);
+
+        // King Roald, with Aeonisig, then the free teleport.
+        let t = talk(
+            engine,
+            &mut client,
+            "king_roald",
+            &["What should I do now?", "Yes thanks, I'll accept the free teleport."],
+        );
+        says(&t, &["I would beg my lord not to give in so easily", "Prepare yourself for teleport!"]);
+        assert_eq!(stage(engine, &client), 75, "audience held");
+        let (x, level, z) = at_now(engine, &client);
+        assert!((3400..=3420).contains(&x) && level == 0 && (3480..=3500).contains(&z), "back at Paterdomus {x},{level},{z}");
+
+        // Drezel and the edicts, then Veliaf and the news.
+        let t = talk(engine, &mut client, "drezel", &["What should I do now?", "Okay, thanks."]);
+        says(&t, &["Guthixian edicts which govern the balance of power"]);
+        assert_eq!(stage(engine, &client), 80);
+        let t = talk(engine, &mut client, "veliaf_hurtz_3539", &["What should we do now?"]);
+        says(&t, &["We must inform the head of the Sanguinesti order of the Myreque"]);
+        assert_eq!(stage(engine, &client), 90);
+
+        // Vertida in the hideout.
+        let t = talk(engine, &mut client, "vertida_sefalatis", &["What do you think this means for us?", "Okay, thanks."]);
+        says(&t, &["Myreque prevails! What can I do for you?", "This is disastrous!"]);
+        assert_eq!(stage(engine, &client), 100);
+        assert_eq!(engine.script_errors.take().len(), 0);
+    });
+}
