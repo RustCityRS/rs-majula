@@ -7921,10 +7921,14 @@ scope=perm
 transmit=yes
 
 // 2170
-[varplayer_2170]
+[ahoy_flag_target]
+// Ghosts Ahoy: the three flag colours the mast showed, as a mask of the six dyes (our own, no source).
+type=int
 
 // 2171
-[varplayer_2171]
+[ahoy_flag_dyed]
+// Ghosts Ahoy: the colours dyed onto the silk so far, same mask (our own, no source).
+type=int
 
 // 2172
 [varplayer_2172]
@@ -8008,12 +8012,3 @@ type=string
 [varplayer_2189]
 type=string
 
-// 2191
-[ahoy_flag_target]
-// Ghosts Ahoy: the three flag colours the mast showed, as a mask of the six dyes (our own, no source).
-type=int
-
-// 2192
-[ahoy_flag_dyed]
-// Ghosts Ahoy: the colours dyed onto the silk so far, same mask (our own, no source).
-type=int
