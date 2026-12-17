@@ -1,0 +1,93 @@
+// A Soul's Bane, the fear room (wiki oldid 517232, Fear): a reaper waits behind one of six
+// holes; killing five lights the exit. Unsourced (For-Tyler list): the entry tile, which hole
+// holds the reaper and the re-roll rule, silent empty holes, the reaper's lifetime.
+
+[oploc1,soul_bane_awall_void_exit]
+if (%soulbane_anger_donespecial = 0) {
+    return;
+}
+if (%soulbane_fear_enemydoor = 0) {
+    %soulbane_fear_enemydoor = add(random(6), 1);
+}
+~soulbane_enter_fear;
+
+[proc,soulbane_enter_fear]
+%soulbane_curroom = ^souls_bane_room_fear;
+if (%soulbane_fear_enemydoor = 0) {
+    %soulbane_fear_enemydoor = add(random(6), 1);
+}
+p_telejump(0_47_81_41_44);
+if (%soulbane_prog = ^souls_bane_rage_done) {
+    ~soulbane_voice("It's so quiet and dark. I FEAR I may never escape this horrid place. Mum, Dad, help me!");
+    ~chatplayer("<p,quiz>Hmmm, no light sources. So why can I still see down here? This can't just be a simple dungeon.");
+}
+
+[proc,soulbane_fear_hole](int $hole)
+if (%soulbane_fear_exitlit = 1) {
+    return;
+}
+if (%soulbane_fear_monspres = 1) {
+    if (npc_find(coord, soulbane_fear_reaper, 10, 0) = true) {
+        return;
+    }
+    %soulbane_fear_monspres = 0;
+}
+if ($hole ! %soulbane_fear_enemydoor) {
+    return;
+}
+npc_add(coord, soulbane_fear_reaper, 500);
+%soulbane_fear_monspres = 1;
+%npc_aggressive_player = uid;
+npc_setmode(opplayer2);
+
+[oploc1,soul_bane_fwall_void]
+~soulbane_fear_hole(1);
+
+[oploc1,soul_bane_fwall_void2]
+~soulbane_fear_hole(2);
+
+[oploc1,soul_bane_fwall_void3]
+~soulbane_fear_hole(3);
+
+[oploc1,soul_bane_fwall_void4]
+~soulbane_fear_hole(4);
+
+[oploc1,soul_bane_fwall_void5]
+~soulbane_fear_hole(5);
+
+[oploc1,soul_bane_fwall_void6]
+~soulbane_fear_hole(6);
+
+
+[ai_queue3,soulbane_fear_reaper]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    queue(soulbane_fear_kill, 0, 0);
+}
+
+[queue,soulbane_fear_kill]
+%soulbane_fear_monspres = 0;
+%soulbane_fear_killedtally = min(5, add(%soulbane_fear_killedtally, 1));
+%soulbane_fear_enemydoor = add(random(6), 1);
+if (%soulbane_fear_killedtally >= 5) {
+    mes("Hey, this place isn't so scary after all, it's just a figment of someone's imagination.");
+    %soulbane_fear_exitlit = 1;
+    if (%soulbane_prog = ^souls_bane_rage_done) {
+        %soulbane_prog = ^souls_bane_fear_done;
+    }
+    ~chatplayer("<p,happy>Phew, I don't feel so scared now. This feels like the figment of someone's imagination!");
+}
+
+[oploc1,soulbane_fwall_exit_multi]
+if (%soulbane_fear_exitlit = 0) {
+    return;
+}
+~soulbane_enter_confusion;
+
+[proc,soulbane_enter_confusion]
+%soulbane_curroom = ^souls_bane_room_confusion;
+~soulbane_confu_spawn;
+p_telejump(0_47_81_52_26);
+if (%soulbane_prog = ^souls_bane_fear_done) {
+    ~soulbane_voice("Where am I? How long have I been here? Am I still the person I once was? Oh why am I so CONFUSED?");
+}

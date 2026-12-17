@@ -1,0 +1,147 @@
+// A Soul's Bane, the rage room (wiki oldid 517232): take an anger weapon from the rack, kill its
+// matching creature for a rage bar, then the special clears the room. Damage is x10, no xp.
+// Which weapon fights which creature, the kill count, the spawn tiles, the silent refusals and the
+// missing yell/cutscene are unsourced (For-Tyler list).
+
+[proc,soulbane_anger_npc]()(boolean)
+if (npc_type = soulbane_anger_bear | npc_type = angry_unicorn | npc_type = angry_giant_rat | npc_type = soulbane_anger_goblin) {
+    return(true);
+}
+return(false);
+
+// true only for the matching anger weapon in the right hand
+[proc,soulbane_anger_can_hit]()(boolean)
+def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
+if (npc_type = angry_unicorn & $weapon = soulbane_anger_swordq) {
+    return(true);
+}
+if (npc_type = soulbane_anger_bear & $weapon = soulbane_anger_spearq) {
+    return(true);
+}
+if (npc_type = angry_giant_rat & $weapon = soulbane_anger_maceq) {
+    return(true);
+}
+if (npc_type = soulbane_anger_goblin & $weapon = soulbane_anger_axeq) {
+    return(true);
+}
+return(false);
+
+[proc,soulbane_anger_spawn_one](npc $type, coord $home)
+if (npc_find(0_47_81_17_50, $type, 25, 0) = true) {
+    return;
+}
+npc_add($home, $type, 3000);
+
+[proc,soulbane_anger_spawn]
+if (%soulbane_anger_donespecial = 1) {
+    return;
+}
+~soulbane_anger_spawn_one(soulbane_anger_bear, 0_47_81_10_48);
+~soulbane_anger_spawn_one(angry_unicorn, 0_47_81_11_52);
+~soulbane_anger_spawn_one(angry_giant_rat, 0_47_81_19_46);
+~soulbane_anger_spawn_one(soulbane_anger_goblin, 0_47_81_17_52);
+
+[proc,soulbane_anger_clear_weapons]
+inv_del(inv, soulbane_anger_swordq, 1);
+inv_del(inv, soulbane_anger_spearq, 1);
+inv_del(inv, soulbane_anger_maceq, 1);
+inv_del(inv, soulbane_anger_axeq, 1);
+def_obj $worn = inv_getobj(worn, ^wearpos_rhand);
+if ($worn = soulbane_anger_swordq | $worn = soulbane_anger_spearq | $worn = soulbane_anger_maceq | $worn = soulbane_anger_axeq) {
+    inv_del(worn, $worn, 1);
+    ~update_all($worn);
+}
+
+[oploc1,soulbane_rack_multi]
+if (%soulbane_prog ! ^souls_bane_started | %soulbane_anger_donespecial = 1) {
+    return;
+}
+def_int $choice = ~p_choice4("Anger sword", 1, "Anger spear", 2, "Anger mace", 3, "Anger battleaxe", 4);
+~soulbane_anger_clear_weapons;
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+switch_int ($choice) {
+    case 1 : inv_add(inv, soulbane_anger_swordq, 1);
+    case 2 : inv_add(inv, soulbane_anger_spearq, 1);
+    case 3 : inv_add(inv, soulbane_anger_maceq, 1);
+    case 4 : inv_add(inv, soulbane_anger_axeq, 1);
+}
+%soulbane_anger_weaponmulti = $choice;
+~soulbane_anger_bar;
+~soulbane_anger_spawn;
+
+[proc,soulbane_anger_seg](component $com, int $n)
+if (%soulbane_anger_damagedealt >= $n) {
+    if_sethide($com, false);
+} else {
+    if_sethide($com, true);
+}
+
+[proc,soulbane_anger_bar]
+if_openoverlay(soulbane_angerbar);
+~soulbane_anger_seg(soulbane_angerbar:anger1, 1);
+~soulbane_anger_seg(soulbane_angerbar:anger2, 2);
+~soulbane_anger_seg(soulbane_angerbar:anger3, 3);
+~soulbane_anger_seg(soulbane_angerbar:anger4, 4);
+~soulbane_anger_seg(soulbane_angerbar:anger5, 5);
+~soulbane_anger_seg(soulbane_angerbar:anger6, 6);
+~soulbane_anger_seg(soulbane_angerbar:anger7, 7);
+~soulbane_anger_seg(soulbane_angerbar:anger8, 8);
+~soulbane_anger_seg(soulbane_angerbar:anger9, 9);
+~soulbane_anger_seg(soulbane_angerbar:anger10, 10);
+
+// One kill of a creature: the player counts it (a queue, as an npc script cannot write a varp),
+// the creature comes back, and the tenth kill fires the special (which clears the room again).
+[proc,soulbane_anger_died](coord $home)
+def_npc $type = npc_type;
+if (npc_findhero = ^true & %soulbane_anger_donespecial = 0) {
+    queue(soulbane_anger_kill, 0, 0);
+}
+npc_add($home, $type, 3000);
+
+[queue,soulbane_anger_kill]
+if (%soulbane_anger_donespecial = 1) {
+    return;
+}
+%soulbane_anger_damagedealt = min(10, add(%soulbane_anger_damagedealt, 1));
+~soulbane_anger_bar;
+if (%soulbane_anger_damagedealt >= 10) {
+    queue(soulbane_anger_special, 0, 0);
+}
+
+[ai_queue3,soulbane_anger_bear]
+gosub(npc_death);
+~soulbane_anger_died(0_47_81_10_48);
+
+[ai_queue3,angry_unicorn]
+gosub(npc_death);
+~soulbane_anger_died(0_47_81_11_52);
+
+[ai_queue3,angry_giant_rat]
+gosub(npc_death);
+~soulbane_anger_died(0_47_81_19_46);
+
+[ai_queue3,soulbane_anger_goblin]
+gosub(npc_death);
+~soulbane_anger_died(0_47_81_17_52);
+
+[queue,soulbane_anger_special]
+anim(anger_special_play, 0);
+spotanim_pl(anger_special_spotanim, 92, 0);
+npc_findallany(0_47_81_17_50, 25, ^vis_off);
+while (npc_findnext = true) {
+    if (~soulbane_anger_npc = true) {
+        npc_del;
+    }
+}
+~soulbane_anger_clear_weapons;
+%soulbane_anger_weaponmulti = 0;
+%soulbane_anger_flamepres = 1;
+%soulbane_anger_donespecial = 1;
+if_close;
+if (%soulbane_prog = ^souls_bane_started) {
+    %soulbane_prog = ^souls_bane_rage_done;
+    queue(soulbane_rage_cutscene, 1, 0);
+}

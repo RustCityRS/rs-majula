@@ -201,6 +201,9 @@ if (%murderquest = ^murder_complete) {
 if (%hazeelcultquest = ^hazeelcult_complete) {
     $questpoints = add($questpoints, ^hazeelcult_questpoints); 
 }
+if (%soulbane_prog = ^souls_bane_complete) {
+    $questpoints = add($questpoints, ^souls_bane_questpoints);
+}
 if (%heroquest = ^hero_complete) {
     $questpoints = add($questpoints, ^hero_questpoints); 
 }
