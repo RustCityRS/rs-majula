@@ -738,7 +738,7 @@ fn finishing_with_jack_completes_the_quest() {
             );
             assert!(talk.said("Have you found the stones?"), "{:?}", talk.texts);
             assert!(talk.said(line), "{:?}", talk.texts);
-            assert!(talk.said("take this old lamp"), "{:?}", talk.texts);
+            assert!(talk.said("have this old lamp"), "{:?}", talk.texts);
             assert_eq!(main_stage(engine, &client), 60, "complete");
             assert_eq!(count_of(engine, &client, "atlum_easy_lamp"), 1);
             assert_eq!(count_of(engine, &client, "motwl_yeti_dung_enchanted"), 0);
