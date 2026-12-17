@@ -39,9 +39,9 @@ if (inzone(0_42_158_32_56, 0_42_158_47_63, coord) = false) {
 if (coordz(coord) ! ^olaf_walkway_z | coordx(coord) < 33 | coordx(coord) > 42) {
     return;
 }
-queue(olaf_walkway_step, 0);
+queue(olaf_walkway_step, 0, 0);
 
-[queue,olaf_walkway_step]
+[queue,olaf_walkway_step](int $unused)
 if (%option_run = ^player_run_on) {
     p_run(^player_run_off);
     mes("You can't run on this walkway – it is far, far too slippery.");
