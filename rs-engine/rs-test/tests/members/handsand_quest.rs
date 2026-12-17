@@ -1099,7 +1099,6 @@ fn zavistic_plays_back_the_orb_and_asks_for_sand_and_runes() {
                 "We must find the rest of Clarence, I've sent some wizards out to some of the sandpits, would you please check the Entrana sandpit?",
             ],
         );
-        settle(engine, &mut client, 60);
         assert_eq!(held(engine, &client, "bucket_sand"), 0);
         assert_eq!(held(engine, &client, "earthrune"), 0);
         assert_eq!(stage(engine, &client), 100);
