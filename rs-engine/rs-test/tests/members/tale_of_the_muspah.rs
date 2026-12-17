@@ -568,3 +568,87 @@ fn the_ice_is_melted_with_fire_rafts() {
         no_errors(errors);
     });
 }
+
+const STATUE: (u16, u16) = (3368, 3034);
+
+/// Part 3: Erjolf sends the player to the natural historian, who is told the creature (the
+/// teletab), Erjolf hears of it, the statue is dug up with a spade and Ali the Wise, found there,
+/// tells it all and gives the Camelot teletab once.
+#[test]
+fn the_research_trip() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "mu_research", 30);
+        seasoned(engine, &client);
+        talk_near(
+            engine,
+            &mut client,
+            "mah1_erjolf",
+            &["What should we do now?", "Yes, look at the creature."],
+        );
+        assert_eq!(stage(engine, &client), 65);
+        let t = talk_near(
+            engine,
+            &mut client,
+            "mah1_natural_historian_multi",
+            &[
+                "Don't you know what a yeti looks like?",
+                "Are you any good at identifying creatures?",
+                "Okay, I can start describing it now.",
+                "It's red.",
+                "It has two arms.",
+                "It has no legs, like a snail.",
+                "It has spikes, which run down its spine.",
+                "It has a spiky tail, with vicious spines.",
+                "It has pincers, like a crab.",
+                "I must have made a mistake.",
+                "Yes, I'll try to describe it again.",
+                "It's yellow.",
+                "It has four arms.",
+                "It has no legs, like a snail.",
+                "It has spikes, which run down its spine.",
+                "It has a spiky tail, with vicious spines.",
+                "It has pincers, like a crab.",
+                "Where can I find out more about this creature?",
+            ],
+        );
+        assert!(
+            t.said("Oh dear, that doesn't sound right at all. I don't think I've ever heard of anything like that."),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(stage(engine, &client), 70, "{:?}", t.texts);
+        assert_eq!(held(engine, &client, "31_lumbridge_teleport"), 1);
+        assert_eq!(var(engine, &client, "mah1_perm2") >> 6 & 3, 1, "covered");
+        let t = talk_near(engine, &mut client, "mah1_erjolf", &["Never mind."]);
+        says(
+            &t,
+            &["You're back! What did the natural historian say about the creature?"],
+        );
+        give(engine, &client, 5, "spade");
+        reach(engine, &mut client, "mah1_muspah_statue_multi", STATUE, 0);
+        settle(engine, &mut client, 8);
+        assert_eq!(stage(engine, &client), 100);
+        assert_eq!(var(engine, &client, "mah1_perm2") >> 6 & 3, 3, "revealed");
+        let t = talk_near(
+            engine,
+            &mut client,
+            "mah1_ali_the_wise_multi",
+            &[
+                "Who are you?",
+                "I've found a creature just like this statue.",
+                "Why do you think the creature I've found is a myth?",
+                "If the Muspah is a myth, how could I have found it?",
+                "How can I clear the ice from around the Muspah?",
+                "Can you help me get back to the Muspah cave?",
+                "Can you help me get back to the Muspah cave?",
+                "Never mind.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "45_camelot_teleport"), 1, "{:?}", t.texts);
+        says(&t, &["I'm sorry, I don't have any more teletabs for you."]);
+        assert_eq!(stage(engine, &client), 125);
+        no_errors(errors);
+    });
+}
