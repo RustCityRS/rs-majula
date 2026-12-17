@@ -489,12 +489,12 @@ fn set_rungs(engine: &mut Engine, client: &HarnessClient, bits: i32) {
         .set(id, VarValue::Int(now | bits));
 }
 
-/// Left-click the loc `name` at (x, z).
-fn click_loc(engine: &mut Engine, client: &mut HarnessClient, name: &str, x: u16, z: u16) {
+/// Click option `op` (1 or 5) of the loc `name` at (x, z).
+fn click_loc(engine: &mut Engine, client: &mut HarnessClient, name: &str, op: u8, x: u16, z: u16) {
     let loc = *engine.cache.locs.debugnames.get(name).unwrap_or_else(|| panic!("no loc {name}"));
     let mut p = ClientPacket::new();
     p.p2_alt1(z as i32).p2_alt1(loc.int()).p1(0).p2_alt2(x as i32);
-    client.send(ClientProt::OpLoc1, &p.finish());
+    client.send(if op == 5 { ClientProt::OpLoc5 } else { ClientProt::OpLoc1 }, &p.finish());
     for _ in 0..12 {
         engine.cycle();
         client.packets();
@@ -509,7 +509,7 @@ fn mend_bridge(engine: &mut Engine, client: &mut HarnessClient) {
             engine.cycle();
         }
         client.packets();
-        click_loc(engine, client, "broken_rope_bridge", 3502, z);
+        click_loc(engine, client, "swamp_bridge1", 5, 3502, z);
         assert!(rung_fixed(engine, client, n), "rung {n} mended");
     }
 }
