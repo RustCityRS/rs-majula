@@ -941,3 +941,122 @@ fn the_broken_piping_does_not_drain_and_the_blue_bar_waits() {
         assert_eq!(field(engine, &client, JIG_POS), 3, "the cart moves on");
     });
 }
+
+// Part 5: the cog pins, the old fan lever and the primed bar (l30_80 local (39,34), (39,36), (39,37)).
+const FAN_LEVER: (u16, u16) = (1959, 5154);
+const PIN_HIGH: (u16, u16) = (1959, 5157);
+const PIN_LOW: (u16, u16) = (1959, 5157);
+const PIN_LEFT: (u16, u16) = (1959, 5156);
+const WATER_FLOWING: i32 = 1 << 5;
+
+/// `elemental_quest_2_bits_2` fields: cogs 1 to 3 in bits 6-7, 8-9, 10-11, running 12, fan 13-14.
+fn cog(engine: &Engine, client: &HarnessClient, n: i32) -> i32 {
+    (bits_2(engine, client) >> (4 + 2 * n)) & 3
+}
+
+fn running(engine: &Engine, client: &HarnessClient) -> i32 {
+    (bits_2(engine, client) >> 12) & 1
+}
+
+fn fan(engine: &Engine, client: &HarnessClient) -> i32 {
+    (bits_2(engine, client) >> 13) & 3
+}
+
+fn at_fan(engine: &mut Engine, client: &mut HarnessClient, loc: &str, at: (u16, u16)) -> Conversation {
+    stand_by(engine, client, at, TANK_LEVEL);
+    search(engine, client, loc, at, 10)
+}
+
+fn on_pin(engine: &mut Engine, client: &mut HarnessClient, obj: &str, pin: &str, at: (u16, u16)) -> Conversation {
+    stand_by(engine, client, at, TANK_LEVEL);
+    use_on(engine, client, obj, pin, at, 6)
+}
+
+/// Cogs on the pins, the machine needing the water wheel, the wrong and right layouts, and the
+/// primed bar off the cart once the fan has blown over the blue bar at the cogs.
+#[test]
+fn the_cogs_start_the_fan_and_give_the_primed_bar() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_cogs");
+        qualified(engine, &client);
+        give(engine, &client, 0, "elem2_smallgear");
+        give(engine, &client, 1, "elem2_medgear");
+        give(engine, &client, 2, "elem2_biggear");
+
+        // The water wheel upstairs is not running.
+        let t = at_fan(engine, &mut client, "elem2_air_lever", FAN_LEVER);
+        assert!(said(&t, "You pull the lever but nothing happens. Maybe the machine needs powering from somewhere?"), "{:?}", t.messages);
+        assert_eq!(running(engine, &client), 0);
+
+        // Running with no cogs only rumbles; the lever stops it again.
+        let flowing = var(engine, &client, "elemental_workshop_bits") | WATER_FLOWING;
+        set_var(engine, &client, "elemental_workshop_bits", flowing);
+        let t = at_fan(engine, &mut client, "elem2_air_lever", FAN_LEVER);
+        assert!(said(&t, "The machine starts rumbling."), "{:?}", t.messages);
+        assert_eq!(fan(engine, &client), 0, "no cogs, the fan stays still");
+        let t = on_pin(engine, &mut client, "elem2_smallgear", "elem2_wind_pin_high_multi", PIN_HIGH);
+        assert!(said(&t, "You should stop the machine before you try that."), "{:?}", t.messages);
+        let t = at_fan(engine, &mut client, "elem2_air_lever", FAN_LEVER);
+        assert!(said(&t, "The machine grinds to a standstill."), "{:?}", t.messages);
+
+        // The big cog only fits the long pin.
+        let t = on_pin(engine, &mut client, "elem2_biggear", "elem2_wind_pin_high_multi", PIN_HIGH);
+        assert!(said(&t, "The big cog won't fit here."), "{:?}", t.messages);
+        let t = on_pin(engine, &mut client, "elem2_biggear", "elem2_wind_pin_low_multi", PIN_LOW);
+        assert!(said(&t, "The big cog won't fit here."), "{:?}", t.messages);
+        assert_eq!(held(engine, &client, "elem2_biggear"), 1);
+
+        // Wrong: the small cog on the long pin, the fan sucks.
+        let t = on_pin(engine, &mut client, "elem2_smallgear", "elem2_wind_pin_left_multi", PIN_LEFT);
+        assert!(said(&t, "You place the small cog on the shaft."), "{:?}", t.messages);
+        assert_eq!(cog(engine, &client, 3), 1);
+        let t = at_fan(engine, &mut client, "elem2_air_lever", FAN_LEVER);
+        assert!(said(&t, "The fan is sucking, but it really needs to blow instead."), "{:?}", t.messages);
+        assert!(said(&t, "The machine starts rumbling."), "{:?}", t.messages);
+        assert_eq!(fan(engine, &client), 2);
+        let t = at_fan(engine, &mut client, "elem2_wind_pin_left_multi", PIN_LEFT);
+        assert!(said(&t, "You should stop the machine before you try that."), "{:?}", t.messages);
+        at_fan(engine, &mut client, "elem2_air_lever", FAN_LEVER);
+        assert_eq!(running(engine, &client), 0);
+
+        // Take it back, then the right layout.
+        let t = at_fan(engine, &mut client, "elem2_wind_pin_left_multi", PIN_LEFT);
+        assert!(said(&t, "You take the small cog."), "{:?}", t.messages);
+        assert_eq!(cog(engine, &client, 3), 0);
+        on_pin(engine, &mut client, "elem2_smallgear", "elem2_wind_pin_high_multi", PIN_HIGH);
+        let t = on_pin(engine, &mut client, "elem2_medgear", "elem2_wind_pin_low_multi", PIN_LOW);
+        assert!(said(&t, "You place the medium-sized cog on the shaft."), "{:?}", t.messages);
+        let t = on_pin(engine, &mut client, "elem2_biggear", "elem2_wind_pin_left_multi", PIN_LEFT);
+        assert!(said(&t, "You place the big cog on the shaft."), "{:?}", t.messages);
+        assert_eq!((cog(engine, &client, 1), cog(engine, &client, 2), cog(engine, &client, 3)), (1, 2, 3));
+
+        // The blue bar waits at the cogs; the fan blows; stopping it primes the bar.
+        set_field(engine, &client, JIG_POS, 3);
+        set_field(engine, &client, JIG_STATE, 4);
+        let t = at_fan(engine, &mut client, "elem2_air_lever", FAN_LEVER);
+        assert!(said(&t, "The fan starts to blow."), "{:?}", t.messages);
+        assert!(said(&t, "The machine starts rumbling."), "{:?}", t.messages);
+        assert_eq!(fan(engine, &client), 1);
+        assert_eq!(field(engine, &client, JIG_STATE), 4, "not primed while it runs");
+        let t = at_fan(engine, &mut client, "elem2_air_lever", FAN_LEVER);
+        assert!(said(&t, "The machine grinds to a standstill."), "{:?}", t.messages);
+        assert_eq!(field(engine, &client, JIG_STATE), 5, "the bar is primed");
+
+        let want = id(engine, "npc", "elem2_cart_npc");
+        let cart = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| n.npc.uid.nid())
+            .expect("the jig cart is spawned");
+        stand_by(engine, &mut client, CART, CRANE_LEVEL);
+        talk_to(&mut client, cart);
+        let t = watch(engine, &mut client, 8);
+        assert!(said(&t, "You take the primed bar."), "{:?}", t.messages);
+        assert_eq!(held(engine, &client, "elem_primed_bar"), 1);
+        assert_eq!(field(engine, &client, JIG_STATE), 0, "the cart is empty");
+    });
+}
