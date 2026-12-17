@@ -1,0 +1,105 @@
+// Quiet Before the Swarm, part 2 of the Temple Knights' side: the Port Sarim scene, Sir Tiffy's
+// bank check, Temple Knight HQ and the potion that sends the player into Korasi's mind. Lines are
+// the runescape.wiki transcript's ("Port Sarim", "Back in Falador", "The Temple Knight HQ"). The
+// squire's "sir/ma'am" is the player's gender. Dropped: nothing; the transcript's HQ lines
+// are all 2011-era.
+// No source found: the 2011 wording of Sir Tiffy's bank line (the transcript is later), how Lady
+// Table and Korasi leave (here the stage direction only, and the npcs expire), the HQ song, the
+// door out of HQ (a click on the wall door returns the player to the park) and which tiles are used.
+
+[label,vkq1_port_sarim]
+p_telejump(^vkq1_sarim_player);
+p_loaddelay;
+npc_add(^vkq1_sarim_korasi, vkq1_korasi_sarim_multi, 300);
+npc_add(^vkq1_sarim_tiffy, vkq1_tiffy_sarim_multi, 300);
+npc_add(^vkq1_sarim_squire, pest_squire_1, 300);
+~chatplayer("<p,shock>Korasi! What's wrong? Where is everyone else?");
+~chatnpc_specific("Korasi", vkq1_korasi_sarim_multi, "<p,sad>Nhhhhhhhhhhh.");
+~chatnpc_specific("Sir Tiffy", vkq1_tiffy_sarim_multi, "<p,quiz>You there! Did you see what happened, <text_gender("lad", "lass")>?");
+~chatnpc_specific("Squire", pest_squire_1, "<p,neutral>She just appeared out of nowhere. I think it was a teleport of some kind.");
+~chatplayer("<p,quiz>No ship has arrived with a contingent of Void Knights?");
+~chatnpc_specific("Squire", pest_squire_1, "<p,neutral>No, <text_gender("sir", "ma'am")>! I've seen no Void Knight ships today.");
+~chatnpc_specific("Korasi", vkq1_korasi_sarim_multi, "<p,sad>Uuuuuugh, where am I? What happened?");
+~chatnpc_specific("Sir Tiffy", vkq1_tiffy_sarim_multi, "<p,neutral>Something is afoot. We must get her out of the open and find out what has happened. Savant, come in Savant.");
+~chatnpc_specific("Savant", wanted_savant, "<p,quiz>I'm here, Sir Tiffy. What's going on?");
+~chatnpc_specific("Sir Tiffy", vkq1_tiffy_sarim_multi, "<p,neutral>Send in Lady Table. I need her to escort someone to HQ.");
+~chatnpc_specific("Savant", wanted_savant, "<p,neutral>I'll send her now.");
+npc_add(^vkq1_sarim_table, vkq1_ladytable_sarim_multi, 300);
+mes("Lady Table teleports in.");
+%vkq1_quest = ^vkq1_korasi_at_hq;
+~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+~chatnpc_specific("Sir Tiffy", vkq1_tiffy_sarim_multi, "<p,neutral>Lady Table, please escort Commander Korasi to HQ, quickly.");
+~chatnpc_specific("Lady Table", vkq1_ladytable_sarim_multi, "<p,neutral>Yes, Sir Tiffy.");
+mes("Lady Table and Korasi teleport away.");
+p_telejump(^vkq1_park);
+p_loaddelay;
+
+[label,vkq1_tiffy_hq_gate]
+~chatnpc("<p,neutral>Korasi arrived safely at Temple Knight HQ.");
+~chatplayer("<p,quiz>Can I see her? We need to find out what happened.");
+// Carrying anything: the 28 pack slots and 14 worn slots, or a familiar.
+if (inv_freespace(inv) < 28 | inv_freespace(worn) < 14 | ~lore_has_familiar = true) {
+    ~chatnpc("<p,neutral>Of course, we're not holding her prisoner. But Temple Knight HQ is a secure area. I can't let you in until you've put everything you're carrying in your bank, old boy.");
+    return;
+}
+~chatnpc("<p,happy>Of course, we're not holding her prisoner. Since you're not carrying anything, we can go right now.");
+~vkq1_enter_hq;
+
+[proc,vkq1_enter_hq]
+region_create(1, 2, 2);
+region_setexitcoord(^vkq1_park);
+region_set(0, 0, 0, ^vkq1_hq_src_sw, 0);
+region_set(0, 1, 0, ^vkq1_hq_src_se, 0);
+region_set(0, 0, 1, ^vkq1_hq_src_nw, 0);
+region_set(0, 1, 1, ^vkq1_hq_src_ne, 0);
+npc_add(region_getcoord(0, ^vkq1_hq_tiffy_x, ^vkq1_hq_tiffy_z), vkq1_sirtiffy, 3000);
+npc_add(region_getcoord(0, ^vkq1_hq_korasi_x, ^vkq1_hq_korasi_z), vkq1_korasi_tkhq, 3000);
+p_telejump(region_getcoord(0, ^vkq1_hq_player_x, ^vkq1_hq_player_z));
+p_loaddelay;
+
+[opnpc1,vkq1_sirtiffy]
+~chatnpc("<p,neutral>We need to determine what happened. She knows you, so she will be more open with you. Ask her questions, but don't push her too hard.");
+
+[opnpc1,vkq1_korasi_tkhq]
+~chatplayer("<p,quiz>Korasi, what happened?");
+~chatnpc("<p,sad>I don't remember. We set sail from the Outpost and then...I was on the docks and you where there.");
+~chatplayer("<p,quiz>How did you end up on the docks?");
+~chatnpc("<p,sad>I don't know. I wasn't wet, so I guess I didn't swim, but I'm not very good at magic, so I couldn't have teleported myself. I just don't remember.");
+~chatnpc_specific("Sir Tiffy", vkq1_sirtiffy, "<p,neutral>It's no good, Player. Those memories are locked away, and questioning her won't get them out.");
+~chatplayer("<p,happy>That's it! Her memories are locked away just like Jessika's were. I can go into her mind and unlock them, then we'll find out what happened. Do you still have some of that potion, Korasi?");
+~chatnpc("<p,neutral>I think so. Yes, here it is.");
+~chatnpc_specific("Sir Tiffy", vkq1_sirtiffy, "<p,quiz>Is that the potion you mentioned earlier, Player - the one that let you enter someone's head?");
+~chatplayer("<p,neutral>Yes.");
+~chatnpc_specific("Sir Tiffy", vkq1_sirtiffy, "<p,neutral>Very well. It sound unorthodox, but we have no other options.");
+~chatnpc("<p,quiz>Are you ready to go, Player?");
+def_int $choice = ~p_choice2("Yes.", 1, "No.", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>No, not right now. I'll come back in a bit.");
+    ~chatnpc("<p,neutral>Very well.");
+    return;
+}
+~chatplayer("<p,happy>Yes, let's do it.");
+~chatnpc("<p,happy>Great!");
+%vkq1_quest = ^vkq1_korasi_mind;
+~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+~vkq1_enter_bridge;
+
+[proc,vkq1_enter_bridge]
+region_create(1, 3, 2);
+region_setexitcoord(^vkq1_park);
+region_set(0, 0, 0, ^vkq1_bridge_src_a, 0);
+region_set(0, 1, 0, ^vkq1_bridge_src_b, 0);
+region_set(0, 2, 0, ^vkq1_bridge_src_c, 0);
+region_set(0, 0, 1, ^vkq1_bridge_src_d, 0);
+region_set(0, 1, 1, ^vkq1_bridge_src_e, 0);
+region_set(0, 2, 1, ^vkq1_bridge_src_f, 0);
+p_telejump(region_getcoord(0, ^vkq1_bridge_start_x, ^vkq1_bridge_start_z));
+p_loaddelay;
+
+// Leaving the dream by either end of the bridge goes back to HQ.
+[oploc1,vkq1_cutscene_escape_bridge]
+~vkq1_enter_hq;
+
+[oploc1,vkq1_falador_dungeon_wall_door]
+p_telejump(^vkq1_park);
+p_loaddelay;

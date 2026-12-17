@@ -18,6 +18,10 @@ switch_int (%vkq1_quest) {
     case ^vkq1_not_started : @vkq1_tiffy_offer;
     case ^vkq1_started : @vkq1_tiffy_again;
     case ^vkq1_plan_done : @vkq1_tiffy_report;
+    // No source found: talking to him again at 45 plays the Port Sarim scene again (the scene
+    // normally runs straight from the report and ends the stage at 47).
+    case ^vkq1_tiffy_reported : @vkq1_port_sarim;
+    case ^vkq1_korasi_at_hq, ^vkq1_korasi_mind : @vkq1_tiffy_hq_gate;
     case default :
         // No source found: his words once the player is further in the quest.
         ~chatnpc("<p,neutral>Carry on with your investigation, what?");

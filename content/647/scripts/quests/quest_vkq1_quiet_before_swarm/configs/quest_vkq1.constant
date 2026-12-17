@@ -60,3 +60,46 @@
 // action held, sent to Sir Tiffy) and 45 the first without (Tiffy told).
 ^vkq1_plan_done = 40
 ^vkq1_tiffy_reported = 45
+
+// Part 2 of the Temple Knights' side: Port Sarim, Temple Knight HQ and Korasi's mind.
+// No source found: the values 47 and 50 and what each means. The cache multis give 45 and 47 to
+// vkq1_korasi_sarim_multi and vkq1_tiffy_sarim_multi and only 47 to vkq1_ladytable_sarim_multi,
+// so 47 is Lady Table's arrival (Korasi at HQ, the player back in Falador); 50 is the first stage
+// past it, the player having agreed to enter Korasi's mind.
+^vkq1_korasi_at_hq = 47
+^vkq1_korasi_mind = 50
+// No source found: the Port Sarim tiles. They lie beside the cache's Karamja ferry sailors
+// (seaman_thresnor, captain_tobias, seaman_lorris, map square 47_50), the only dock spawns there.
+^vkq1_sarim_player = 0_47_50_19_18
+^vkq1_sarim_korasi = 0_47_50_20_18
+^vkq1_sarim_tiffy = 0_47_50_18_18
+^vkq1_sarim_squire = 0_47_50_20_19
+^vkq1_sarim_table = 0_47_50_19_19
+// No source found: where the player is put back in Falador Park (beside Sir Tiffy's n46_52
+// spawn, 2997, 3373).
+^vkq1_park = 0_46_52_53_46
+// Temple Knight HQ is the room in the cache's map square 67_87 (level 0, tiles 27-34 by 27-31, its
+// wall door vkq1_falador_dungeon_wall_door at 37, 29). Four zones are copied onto a region.
+// No source found: the tiles the player, Sir Tiffy and Korasi stand on in it.
+^vkq1_hq_src_sw = 0_67_87_24_24
+^vkq1_hq_src_se = 0_67_87_32_24
+^vkq1_hq_src_nw = 0_67_87_24_32
+^vkq1_hq_src_ne = 0_67_87_32_32
+^vkq1_hq_player_x = 8
+^vkq1_hq_player_z = 5
+^vkq1_hq_tiffy_x = 7
+^vkq1_hq_tiffy_z = 6
+^vkq1_hq_korasi_x = 6
+^vkq1_hq_korasi_z = 5
+// The bridge of Korasi's mind is level 1 of the cache's map square 68_86 (vkq1_bridge_* start and
+// end multis at x 41 and 25, z 24-26, and a vkq1_cutscene_escape_bridge exit at each end), tiles
+// 24-41 by 21-30: a 3x2 block of zones copied onto a region. The player enters at the start (east)
+// end, (41, 25). No source found: that arrival tile.
+^vkq1_bridge_src_a = 1_68_86_24_16
+^vkq1_bridge_src_b = 1_68_86_32_16
+^vkq1_bridge_src_c = 1_68_86_40_16
+^vkq1_bridge_src_d = 1_68_86_24_24
+^vkq1_bridge_src_e = 1_68_86_32_24
+^vkq1_bridge_src_f = 1_68_86_40_24
+^vkq1_bridge_start_x = 17
+^vkq1_bridge_start_z = 9

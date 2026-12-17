@@ -53,6 +53,10 @@ if (%vkq1_quest = ^vkq1_not_started) {
     ~chatnpc("<p,neutral>Hello there.");
     return;
 }
+if (%vkq1_quest >= ^vkq1_tiffy_reported & %vkq1_quest <= ^vkq1_korasi_mind) {
+    ~chatnpc("<p,angry>I can't speak, Player. A huge pest insurgence is happening and I must lead the knights!");
+    return;
+}
 if (%vkq1_quest >= ^vkq1_plan_done) {
     ~vkq1_after_plan_tyr;
     return;
