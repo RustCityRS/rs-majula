@@ -620,3 +620,135 @@ fn the_quest_list_state_follows_the_start_and_the_first_cutscene() {
         assert_eq!(carried(engine, &client, "easter11_year_real"), 0);
     });
 }
+
+/// Uses the obj in `slot` on the loc `loc` standing at `(lx, lz)`; the game messages that follow.
+fn use_key(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    slot: u16,
+    key: &str,
+    loc: &str,
+    (lx, lz): (u16, u16),
+) -> Vec<String> {
+    let obj = engine.cache.objs.get_by_debugname(key).unwrap().id;
+    let loc = engine.cache.locs.get_by_debugname(loc).unwrap().id;
+    client.packets();
+    client.op_loc_t(lx, lz, loc, rs_test::names::BACKPACK, slot, obj);
+    let mut said = Vec::new();
+    for _ in 0..40 {
+        engine.cycle();
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+    }
+    said
+}
+
+fn stand_at(engine: &mut Engine, client: &HarnessClient, x: u16, z: u16) {
+    engine.harness_telejump(client.pid, x, 0, z);
+    for _ in 0..3 {
+        engine.cycle();
+    }
+}
+
+#[test]
+fn the_three_keys_open_the_rocks_the_pool_and_the_steam_cloud() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "easter11_queen_of_snow", 2);
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        for (slot, key) in [
+            (0, "easter11_key_stone"),
+            (1, "easter11_key_water"),
+            (2, "easter11_key_cloud"),
+        ] {
+            let obj = engine.cache.objs.get_by_debugname(key).unwrap().id;
+            engine
+                .harness_player_mut(client.pid)
+                .unwrap()
+                .invs
+                .get_mut(&inv)
+                .unwrap()
+                .set(slot, obj, 1);
+        }
+        let rocks = (1552, 4494);
+        let pool = (1619, 4568);
+        let cloud = (1687, 4579);
+
+        // Searching the rocks.
+        stand_at(engine, &client, 1551, 4495);
+        let rock = engine
+            .cache
+            .locs
+            .get_by_debugname("easter11_door_rock_multi")
+            .unwrap()
+            .id;
+        client.packets();
+        client.op_loc(1, rocks.0, rocks.1, rock);
+        let mut said = Vec::new();
+        for _ in 0..20 {
+            engine.cycle();
+            said.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
+        }
+        assert!(
+            said.iter().any(|t| t.contains("Water is flowing around this rock")),
+            "search; said {said:?}"
+        );
+
+        // The wrong key, and the keys out of order, change nothing.
+        let said = use_key(engine, &mut client, 1, "easter11_key_water", "easter11_door_rock_multi", rocks);
+        assert!(
+            said.iter().any(|t| t.contains("That key doesn't work. Perhaps a different one would.")),
+            "water key on rocks; said {said:?}"
+        );
+        let said = use_key(engine, &mut client, 2, "easter11_key_cloud", "easter11_door_rock_multi", rocks);
+        assert!(
+            said.iter().any(|t| t.contains("That key doesn't work. Perhaps a different one would.")),
+            "cloud key on rocks; said {said:?}"
+        );
+        assert_eq!(stage(engine, &client), 2);
+        stand_at(engine, &client, 1618, 4570);
+        use_key(engine, &mut client, 1, "easter11_key_water", "easter11_door_water_multi", pool);
+        assert_eq!(stage(engine, &client), 2, "the pool needs the rocks open first");
+
+        // Stone key on the rocks: stage 30.
+        stand_at(engine, &client, 1551, 4495);
+        let said = use_key(engine, &mut client, 0, "easter11_key_stone", "easter11_door_rock_multi", rocks);
+        assert!(
+            said.iter().any(|t| t.contains("You use the key and the stone disappears.")),
+            "stone key; said {said:?}"
+        );
+        assert_eq!(stage(engine, &client), 30);
+
+        // Water key on the pool: stage 31.
+        stand_at(engine, &client, 1618, 4570);
+        let said = use_key(engine, &mut client, 1, "easter11_key_water", "easter11_door_water_multi", pool);
+        assert!(
+            said.iter().any(|t| t.contains("You use the key and the water drains away.")),
+            "water key; said {said:?}"
+        );
+        assert_eq!(stage(engine, &client), 31);
+
+        // Cloud key on the steam cloud: stage 32 and the ice cave (map square 27_71).
+        stand_at(engine, &client, 1686, 4580);
+        let said = use_key(engine, &mut client, 2, "easter11_key_cloud", "easter11_door_cloud_multi", cloud);
+        assert!(
+            said.iter().any(|t| t.contains("You use the key and the cloud carries you up a chimney in the rock.")),
+            "cloud key; said {said:?}"
+        );
+        assert_eq!(stage(engine, &client), 32);
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert!(
+            (c.x() >> 6, c.z() >> 6) == (27, 71),
+            "in the ice cave, at {}, {}",
+            c.x(),
+            c.z()
+        );
+    });
+}
