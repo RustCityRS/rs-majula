@@ -664,3 +664,99 @@ fn the_bronze_feather_and_the_eagle_door() {
         no_script_errors(engine, "door");
     });
 }
+
+/// The silver feather's room (l30_76, level 2; cache 786's map): the empty pedestal 27,9, the two
+/// heaps that are not decoys (hunting_trail_spawn1 41,11 and spawn2 47,15), a decoy at 9,14 and the
+/// opening 50,22.
+const PEDESTAL2: (u16, u16) = (1947, 4873);
+const HEAP1: (u16, u16) = (1961, 4875);
+const HEAP2: (u16, u16) = (1967, 4879);
+const DECOY: (u16, u16) = (1929, 4878);
+const OPENING: (u16, u16) = (1970, 4886);
+
+fn tracking(engine: &Engine, client: &HarnessClient) -> i32 {
+    varp(engine, client, "eaglepeak") >> 23 & 7
+}
+
+#[test]
+fn the_silver_feather_trail_and_the_kebbit() {
+    use rs_pack::types::NpcStat;
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        // Under Hunter 27 the trail is not seen: the pedestal starts nothing.
+        let mut client = login_hunter(engine, "ep_silver_low", 25, 26);
+        stand_by(engine, &mut client, 2, PEDESTAL2);
+        op_loc1(engine, &mut client, "eaglepeak_dungeon_pedestal_puzzle2", PEDESTAL2);
+        assert_eq!(tracking(engine, &client), 0, "Hunter 26 sees no trail");
+
+        let mut client = login(engine, "ep_silver", 25);
+        stand_by(engine, &mut client, 2, HEAP1);
+        op_loc1(engine, &mut client, "eaglepeak_hunting_trail_spawn1", HEAP1);
+        assert_eq!(tracking(engine, &client), 0, "a heap does nothing before the trail starts");
+        stand_by(engine, &mut client, 2, PEDESTAL2);
+        op_loc1(engine, &mut client, "eaglepeak_dungeon_pedestal_puzzle2", PEDESTAL2);
+        assert_eq!(tracking(engine, &client), 1, "the pedestal starts the trail");
+        // A decoy and the heap further along leave the trail where it is.
+        stand_by(engine, &mut client, 2, DECOY);
+        op_loc1(engine, &mut client, "eaglepeak_hunting_trail_spawn_dummy", DECOY);
+        stand_by(engine, &mut client, 2, HEAP2);
+        op_loc1(engine, &mut client, "eaglepeak_hunting_trail_spawn2", HEAP2);
+        assert_eq!(tracking(engine, &client), 1);
+        stand_by(engine, &mut client, 2, HEAP1);
+        op_loc1(engine, &mut client, "eaglepeak_hunting_trail_spawn1", HEAP1);
+        assert_eq!(tracking(engine, &client), 2);
+        stand_by(engine, &mut client, 2, HEAP2);
+        op_loc1(engine, &mut client, "eaglepeak_hunting_trail_spawn2", HEAP2);
+        assert_eq!(tracking(engine, &client), 3, "the trail leads to the opening");
+
+        // The opening: a level 13 kebbit attacks.
+        stand_by(engine, &mut client, 2, OPENING);
+        op_loc1(engine, &mut client, "eaglepeak_kebbit_cavemid", OPENING);
+        let (nid, ..) = npc(engine, &client, "eaglepeak_uber_kebbit").expect("the kebbit comes out");
+        assert_eq!(held(engine, &client, "eaglepeak_crystal_feather2"), 0);
+        // Killed (one life point, defence 1: the test is the drop, not the dice); the player's life
+        // stays full.
+        {
+            let stats = &mut engine.get_npc_mut(nid).unwrap().npc.stats.levels;
+            stats[NpcStat::Hitpoints as usize] = 1;
+            stats[NpcStat::Defence as usize] = 1;
+        }
+        for tick in 0..300 {
+            if tick % 20 == 0 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            rs_test::life::set(p, 99 * rs_test::life::SCALE);
+            if tick % 6 == 0 && engine.get_npc(nid).is_some() {
+                client.op_npc(2, nid);
+            }
+            engine.cycle();
+            client.packets();
+            if npc(engine, &client, "eaglepeak_uber_kebbit").is_none() {
+                break;
+            }
+        }
+        assert!(npc(engine, &client, "eaglepeak_uber_kebbit").is_none(), "the kebbit is beaten");
+        settle(engine, &mut client, 6);
+        // Its silver feather lies where it fell.
+        let feather = id(engine, "obj", "eaglepeak_crystal_feather2");
+        let (px, _, pz) = at(engine, &client);
+        let mut spot = None;
+        for x in px.saturating_sub(8)..px + 8 {
+            for z in pz.saturating_sub(8)..pz + 8 {
+                if engine
+                    .zones
+                    .zone(x, 2, z)
+                    .is_some_and(|zone| zone.get_obj(x, z, feather, None).is_some())
+                {
+                    spot = Some((x, z));
+                }
+            }
+        }
+        let (fx, fz) = spot.expect("the silver feather lies where the kebbit fell");
+        client.op_obj(3, fx, fz, feather);
+        settle(engine, &mut client, 8);
+        assert_eq!(held(engine, &client, "eaglepeak_crystal_feather2"), 1);
+        no_script_errors(engine, "silver");
+    });
+}
