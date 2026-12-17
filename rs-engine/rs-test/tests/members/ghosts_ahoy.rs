@@ -353,7 +353,7 @@ fn the_bone_key_opens_the_temple_door_and_the_coffin_gives_the_robes() {
             talk.texts,
             talk.messages
         );
-        client.op_loc_t(3656, 3514, door, rs_test::names::BACKPACK, 1, key);
+        client.op_loc_t(3656, 3514, door, rs_test::names::BACKPACK, 0, key);
         let msgs = settle(engine, &mut client, 8);
         assert!(msgs.iter().any(|m| m == "You unlock the door."), "{msgs:?}");
         let bits = engine.harness_player(client.pid).unwrap().vars.get(AHOY_VARBITS_1).as_int();
