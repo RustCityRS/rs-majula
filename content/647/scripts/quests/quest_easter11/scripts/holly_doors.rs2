@@ -1,0 +1,48 @@
+// Holly: the keys on the rocks, the pool and the steam cloud (stages 30, 31 and 32).
+// Lines are the wiki transcript's (Transcript:2011 Easter event, oldid 35339096, "Searching
+// Rocks" and "Using the ... key on ..."). The order is the cache's: the multilocs open at
+// easter11_miniquest 30 (rocks), 31 (pool) and 32 (cloud).
+// No source found: what happens when a key is used out of order or after its step is done
+// (the generic "Nothing interesting happens." stands in); whether a key is taken when it is
+// used (the wiki says only that the stone disappears: ours keeps the key); the fade length;
+// where the cloud sets the player down in the cave (ours: beside the steam tunnel).
+
+[oploc1,easter11_door_rock_multi]
+if (loc_type = easter11_door_rock_closed) {
+    mes("Water is flowing around this rock and into the cliff face. It looks like the rock is blocking the entrance to a tunnel.");
+}
+
+[oplocu,easter11_door_rock_multi]
+switch_obj (last_useitem) {
+    case easter11_key_stone :
+        if (%easter11_miniquest >= ^easter11_year_failed & %easter11_miniquest < ^easter11_stone_key_used) {
+            mes("You use the key and the stone disappears.");
+            %easter11_miniquest = ^easter11_stone_key_used;
+        } else {
+            ~displaymessage(^dm_default);
+        }
+    case easter11_key_water, easter11_key_cloud : mes("That key doesn't work. Perhaps a different one would.");
+    case default : ~displaymessage(^dm_default);
+}
+
+[oplocu,easter11_door_water_multi]
+if (last_useitem = easter11_key_water & %easter11_miniquest = ^easter11_stone_key_used) {
+    mes("You use the key and the water drains away.");
+    if_openoverlay(fade_to_black);
+    p_delay(^easter11_fade_ticks);
+    %easter11_miniquest = ^easter11_water_key_used;
+    if_openoverlay(fade_from_black);
+    p_delay(^easter11_fade_ticks);
+    if_openoverlay(null);
+    return;
+}
+~displaymessage(^dm_default);
+
+[oplocu,easter11_door_cloud_multi]
+if (last_useitem = easter11_key_cloud & %easter11_miniquest = ^easter11_water_key_used) {
+    mes("You use the key and the cloud carries you up a chimney in the rock.");
+    %easter11_miniquest = ^easter11_cloud_key_used;
+    p_teleport(^easter11_ice_cave_landing);
+    return;
+}
+~displaymessage(^dm_default);
