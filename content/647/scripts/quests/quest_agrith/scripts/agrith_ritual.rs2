@@ -42,7 +42,7 @@ if (npc_find(^agrith_lair_centre, $npc, 15, 0) = true) {
 }
 
 [opheld1,agrith_sigil]
-if (%agrith_quest ! ^agrith_ritual | distance(coord, ^agrith_lair_centre) > 2) {
+if ((%agrith_quest ! ^agrith_ritual) | (distance(coord, ^agrith_lair_centre) > 2)) {
     ~displaymessage(^dm_default);
     return;
 }
