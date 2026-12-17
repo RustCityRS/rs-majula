@@ -769,6 +769,7 @@ fn lunar_diplomacy_the_clothes_ring_and_hand_in_finish_the_prep() {
         // Handing it all in.
         let (onei, ox, level, oz) = npc_in(engine, "lunar_oneiromancer", 33, 60);
         go_to(engine, pid, ox, level, oz);
+        assert_eq!(held(engine, pid, "lunar_ring"), 1, "the ring is still held; quest5 {}", engine.harness_player(pid).unwrap().vars.get(engine.cache.varps.get_by_debugname("lunar_quest5").unwrap().id.g2()).as_int());
         let talk = chat(engine, &mut client, onei, &[]);
         assert!(talk.said("Well you need to be making your Lunar clothes."), "{:?}", talk.texts);
         assert!(talk.said("Ah you have everything!"), "{:?}", talk.texts);
@@ -876,6 +877,7 @@ fn light_and_burn(engine: &mut Engine, client: &mut HarnessClient, pid: u16) {
 
 fn roll(engine: &mut Engine, client: &mut HarnessClient, die: u16, x: u16, z: u16) {
     let loc = loc_named(engine, &format!("quest_lunar_dice_{die}up_multi"));
+    go_to(engine, client.pid, DREAM_X + x, 2, DREAM_Z + z);
     client.op_loc(1, DREAM_X + x, DREAM_Z + z, loc);
     for _ in 0..3 {
         engine.cycle();
