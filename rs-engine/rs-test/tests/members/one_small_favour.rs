@@ -153,6 +153,10 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, npc: &str) {
         .expect("the npc is spawned");
     world::calm(engine, x, z, 12);
     let (sx, sz) = beside(x, level, z);
+    if npc.starts_with("favour_") {
+        let fl = |dx: i16, dz: i16| (rsmod::is_flagged(x.wrapping_add_signed(dx), z.wrapping_add_signed(dz), level, 0xFF), rsmod::is_flagged(x.wrapping_add_signed(dx), z.wrapping_add_signed(dz), level, 0x100 | 0x200000));
+        eprintln!("DBG {npc} at {x},{z},{level} beside {sx},{sz} wall/block c={:?} e={:?} w={:?} n={:?} s={:?}", fl(0, 0), fl(1, 0), fl(-1, 0), fl(0, 1), fl(0, -1));
+    }
     engine.harness_telejump(client.pid, sx, level, sz);
     settle(engine, client, 3);
     talk_to(client, nid);
