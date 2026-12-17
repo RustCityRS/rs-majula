@@ -835,7 +835,8 @@ fn the_queen_of_snow_in_the_ice_cave_is_found_helped_and_shown_a_sculpture() {
         assert_eq!(stage(engine, &client), 51, "the sculpture is made");
         assert_eq!(sculpture(engine, &client), 3, "the Easter Bunny");
 
-        // The Queen's cutscene.
+        // The Queen's cutscene (the npc stands by Lumbridge here: go back to it).
+        stand_at(engine, &client, HOME.0, HOME.1);
         talk_to(&mut client, nid);
         let scene = converse(engine, &mut client, &["Does this help?"], 200);
         assert!(scene.unanswered.is_none(), "{:?}", scene.unanswered);
