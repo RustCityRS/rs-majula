@@ -724,7 +724,7 @@ fn a_giant_crab_gives_its_meat() {
         }
         set_varp_named(engine, &client, "hundred_pirate_underwater_onfloor", 1);
         let mut got = false;
-        let mut last: Option<(u16, u16, u16)> = None;
+        let mut last: Option<(u16, u8, u16)> = None;
         for tick in 0..600 {
             if let Some(n) = engine.get_npc(nid) {
                 let c = n.npc.pathing.coord;
@@ -761,8 +761,8 @@ fn a_giant_crab_gives_its_meat() {
             // The meat lies on the floor where the crab fell.
             let meat = obj(engine, "hundred_pirate_giant_crab_meat");
             if let Some((x, y, z)) = last {
-                if engine.zones.zone(x, y as u8, z).is_some_and(|zone| {
-                    zone.visible_objs(y as u8, engine.clock)
+                if engine.zones.zone(x, y.into(), z).is_some_and(|zone| {
+                    zone.visible_objs(0, engine.clock)
                         .any(|o| o.id() == meat)
                 }) {
                     got = true;
