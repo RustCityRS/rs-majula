@@ -4,6 +4,9 @@ if(inv_total(inv, trail_clue_easy_simple025) = 1) {
     @trail_arhein;
 }
 ~chatnpc("<p,happy>Hello! Would you like to trade?");
+if (~osf_between(^one_small_favour_tea_given, ^one_small_favour_vane_fixed) = true & ~arhein_front = true) {
+    @arhein_favour;
+}
 def_int $option = ~p_choice3("Yes.", 1, "No thank you.", 2, "Is that your ship?", 3);
 if($option = 1) {
     ~chatplayer("<p,neutral>Sure.");

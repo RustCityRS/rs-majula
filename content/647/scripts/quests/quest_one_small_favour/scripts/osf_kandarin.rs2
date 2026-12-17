@@ -1,0 +1,479 @@
+// One Small Favour, the Kandarin and Feldip favours: Arhein, Phantuwti, the sculpture of Petra,
+// Wizard Cromperty, Tindel Marchant, Rantz, Gnormadium Avlafrim and the landing lights
+// (rs-majula-spec 647/quests/one_small_favour.toml; the lines are the wiki walkthrough's
+// transcript of the quest page). Unsourced: the "Talk about One Small Favour." front menus, the
+// stage numbers, which of the varbits landinglight1-8 / bits 9-16 mean fixed / searched, the
+// order of the lights, a wrong gem getting the default message, the not-enough-coins and
+// full-backpack lines, and the camera at the sculpture (not built). The transcript is of a later
+// revision than 2011.
+
+// Arhein, entered from [opnpc1,arhein] after his greeting.
+[proc,arhein_front]()(boolean)
+def_int $option = ~p_choice2_header("Talk about One Small Favour.", 1, "Talk about something else.", 2, "Select an Option");
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Talk about something else.");
+    return(false);
+}
+return(true);
+
+[label,arhein_favour]
+if (%one_small_favour > ^one_small_favour_tea_given) {
+    ~chatplayer("<p,quiz>What did you want me to do again?");
+    ~chatnpc("<p,neutral>Go to Seers Village and ask the new chap there, Phantuwti, for a weather report...then I'll give you the Triple Redundant Aero Super Hawser.");
+    return;
+}
+~chatplayer("<p,neutral>I need to talk T.R.A.S.H to you.");
+~chatnpc("<p,quiz>Oh yes, well it won't be the first time...but just so I'm sure can you explain what you mean?");
+~chatplayer("<p,neutral>Yes, of course. There's a Gnome on White Wolf mountain who needs some T.R.A.S.H...for his glider...do you have some?");
+~chatnpc("<p,quiz>Well, I've done a lot of research into Triple Redundant Aero Super Hawsers and it seems to have paid off, but answer me this one question. Why are you asking me about this rather than the Gnome?");
+~chatplayer("<p,neutral>Well, I'm sort of doing him a favour.");
+~chatnpc("<p,quiz>Hmm, really, is that so? Well, I do have some Triple Redundant Aero Super Hawser and I'll let you have some if you do me just one small favour.");
+~chatplayer("<p,happy>How totally unpredictable!");
+~chatnpc("<p,neutral>No, this really is a quick thing and shouldn't take you longer than a few minutes.");
+~chatplayer("<p,quiz>Yeah, I've heard of that before!|Go on...tell me anyway.");
+~chatnpc("<p,neutral>I'm funding a rather expensive trade run to Brimhaven soon and I want to be sure that the weather isn't going to change and cause my ships any trouble.");
+~chatnpc("<p,neutral>The last thing I need is a load of goods going straight to the bottom of the ocean.");
+~chatplayer("<p,neutral>Well, I can understand that.");
+~chatnpc("<p,neutral>I just need you to pop along to Seers Village and ask those philosophers of foresight for a weather report. I believe a new seer there called Phantuwti can help you.");
+def_int $option = ~p_choice2("Yes, Ok, I'll do it!", 1, "No way...I've had enough of this wild goose chase.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,angry>No way...I've had enough of this wild goose chase.");
+    return;
+}
+~chatplayer("<p,happy>Yes, Ok, I'll do it!");
+~chatnpc("<p,happy>That's great, many thanks.");
+%one_small_favour = ^one_small_favour_arhein;
+
+// Phantuwti Fanstuwi Farsight.
+[opnpc1,favour_phantuwti_farsight]
+if (~osf_between(^one_small_favour_arhein, ^one_small_favour_phantuwti_back) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $option = 0;
+if (%one_small_favour = ^one_small_favour_arhein) {
+    $option = ~p_choice2("Hi, can you give me a weather forecast?", 1, "Ok, thanks.", 3);
+} else {
+    $option = ~p_choice2("What did you need me to do again?", 2, "Ok, thanks.", 3);
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+if ($option = 2) {
+    ~chatplayer("<p,quiz>What did you need me to do again?");
+    ~chatnpc("<p,neutral>I need you to start checking nearby caves looking for our missing Petra. The caves are probably home to some creature or creatures. Check around the vicinity.");
+    ~chatnpc("<p,neutral>The impressions are coming from a south westerly direction. Don't go further east than you are already, no further south than Ardougne and no further west than the combat training camp.");
+    return;
+}
+~chatplayer("<p,quiz>Hi, can you give me a weather forecast?");
+~chatnpc("<p,quiz>Hmm, somehow I knew you were going to ask me that...strange...life is so predictable when you have the power of foresight.");
+~chatplayer("<p,happy>Great! So can I assume you've been really pro-active and compiled an up-to-date one for me?");
+~chatnpc("<p,neutral>Alas my presumptuous friend, the power of foresight and the impulse to act is quite similar to the interplay between intelligence and wisdom.");
+~chatnpc("<p,neutral>One might have intelligence enough to realise that cakes are bad for us, but we may not have the wisdom to stop cramming that delicious-looking fatty cream cake into our salivating mouth.");
+~chatplayer("<p,quiz>So, in your case, you have the power of foresight, but you're too lazy to act on it?");
+~chatnpc("<p,neutral>Not exactly lazy...but unable. My attention has been focused on the fate of a local girl whose association with a certain wizard has landed her between a rock and a hard place.");
+def_int $ask = 0;
+while ($ask ! 4 & $ask ! 5) {
+    $ask = ~p_choice5("Who is this girl that you're concerned about?", 1, "Where is this girl?", 2, "What do you think needs to be done?", 3, "I'm sorry but I can't help.", 4, "What can I do to help?", 5);
+    if ($ask = 1) {
+        ~chatplayer("<p,quiz>Who is this girl that you're concerned about?");
+        ~chatnpc("<p,neutral>The girl's name is Petra, she's a very ...energetic youngster, always wanted to travel and have adventures. When she turned seventeen she set off to earn herself fame and fortune.");
+        ~chatnpc("<p,sad>It looks like she's ended up in a bit of a dead end position...");
+    } else if ($ask = 2) {
+        ~chatplayer("<p,quiz>Where is this girl?");
+        ~chatnpc("<p,neutral>It's quite difficult to pinpoint exactly where she is, but apparently she's in some sort of cavern structure.");
+        ~chatnpc("<p,neutral>We sense that there are other beings around her, smelly creatures, and some sort of presence watching over her.");
+        ~chatplayer("<p,quiz>Do you have any ideas where that might be? I mean, it's pretty vague isn't it?");
+        ~chatnpc("<p,neutral>Well, we believe it may be some sort of nearby cave, it can't be very far away as the impressions we get are quite strong. We believe the cave is a home for some sort of creature or creatures.");
+    } else if ($ask = 3) {
+        ~chatplayer("<p,quiz>What do you think needs to be done?");
+        ~chatnpc("<p,neutral>Well, it would be nice to locate her...if possible. Then we may be able to work out what to do when we can see what sort of state she's in.");
+    }
+}
+if ($ask = 4) {
+    ~chatplayer("<p,sad>I'm sorry but I can't help.");
+    ~chatnpc("<p,sad>Well, that's a bit of shame, I have to say...we all miss our Petra!");
+    return;
+}
+~chatplayer("<p,quiz>What can I do to help?");
+~chatnpc("<p,neutral>Do you think you could do me a small favour? Check around the vicinity. The impressions are coming from a south westerly direction.");
+~chatnpc("<p,neutral>Don't go further east than you are already, no further south than Ardougne and no further west than the combat training camp.");
+~chatplayer("<p,quiz>So, let me get this right. You want me to start poking my nose into a lot of caves where some creatures might be?");
+~chatplayer("<p,quiz>Risking my neck for some tomboy who thinks she's got what it takes to be a real adventurer?");
+~chatnpc("<p,neutral>Well, I wouldn't have put it quite that way...");
+def_int $agree = ~p_choice2("Yes, Ok, I'll do it.", 1, "No, sorry, I can't do it right now. Or maybe ever!", 2);
+if ($agree = 2) {
+    ~chatplayer("<p,sad>No, sorry, I can't do it right now. Or maybe ever!");
+    ~chatnpc("<p,sad>I knew you wouldn't help...oh well, perhaps some day you'll surprise me.");
+    return;
+}
+~chatplayer("<p,happy>Yes, Ok, I'll do it.");
+~chatnpc("<p,happy>Great! I just knew you'd agree to help!");
+%one_small_favour = ^one_small_favour_phantuwti;
+
+// The sculpture of Petra.
+[oploc1,favour_lady_in_wall]
+~mesbox("It looks like a very well carved statue of a young girl.");
+~mesbox("The expression is incredibly life-like.");
+
+[oploc5,favour_lady_in_wall]
+if (%one_small_favour < ^one_small_favour_phantuwti | %one_small_favour >= ^one_small_favour_phantuwti_back) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~mesbox("You search the life-like sculpture and see what looks like a message sticking out of the girl's belt. It reads,|'...problems report to Wizard Cromp...|..rently in residence in East Ardoug...");
+if (%one_small_favour = ^one_small_favour_phantuwti) {
+    %one_small_favour = ^one_small_favour_petra_found;
+}
+
+// Wizard Cromperty, entered from [opnpc1,ardounge_wizard] after his greeting.
+[proc,cromperty_front]()(boolean)
+def_int $option = ~p_choice2_header("Talk about One Small Favour.", 1, "Talk about something else.", 2, "Select an Option");
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Talk about something else.");
+    return(false);
+}
+return(true);
+
+[label,cromperty_favour]
+if (%one_small_favour > ^one_small_favour_petra_found) {
+    ~chatplayer("<p,quiz>What did you want me to do again?");
+    ~chatnpc("<p,neutral>Go to Port Khazard and get me some iron oxide from Tindel Marchant.");
+    return;
+}
+~chatplayer("<p,neutral>I need to talk to you about a girl stuck in some rock!");
+~chatnpc("<p,shock>Eh!");
+~chatnpc("<p,angry>What? I have no clue what you're talking about! Now, please excuse me! I need to get back to my experiments!");
+~chatplayer("<p,angry>Hey! Not so fast! I've seen a young girl encased in rock, a note in her belt led me to you.");
+~chatnpc("<p,sad>Oh dear, it's such a bother getting them back out of the rock walls and I do loathe the trip to Port Khazard for the components.");
+~chatplayer("<p,quiz>What the demonikin are you talking about?");
+~chatnpc("<p,neutral>Well, it's not the first time someone's been teleported into a rock face, just the slightest miscalculation and bang...they're in the wall!");
+~chatnpc("<p,neutral>It's fairly straightforward to cast a spell and fish them out again - but it requires a spell component from a chap in Port Khazard.");
+~chatnpc("<p,quiz>I don't suppose you could do me a small favour could you?");
+~chatnpc("<p,neutral>Just one small favour? Pop along to Port Khazard and get some iron oxide, it's a component of the spell.");
+def_int $option = ~p_choice2("No way am I going to Port Khazard for you!", 1, "Oh! Ok, one more 'small favour' isn't going to kill me...I hope!", 2);
+if ($option = 1) {
+    ~chatplayer("<p,angry>No way am I going to Port Khazard for you!");
+    ~chatnpc("<p,sad>Oh dear, what a shame...I just don't have time to deal with this now...she's safe where she is for now, and I'm sure I'll get to it sooner or later.");
+    return;
+}
+~chatplayer("<p,sad>Oh! Ok, one more 'small favour' isn't going to kill me...I hope!");
+~chatnpc("<p,happy>Waaahaaay! Great! I'd never suspect you'd be so helpful!");
+~chatnpc("<p,neutral>You need to talk to a chap called Tindel Marchant in Port Khazard, he's sort of like an antiques dealer.");
+~chatnpc("<p,happy>Well, off you go then! A journey of a thousand miles starts with the first step and all that!");
+~chatplayer("<p,quiz>What? Are you saying I have to travel a thousand miles?");
+~chatnpc("<p,neutral>Of course not...you silly...just...you know...the sooner you start the sooner you can get back...that's all I was saying.");
+%one_small_favour = ^one_small_favour_cromperty;
+
+// Tindel Marchant.
+[opnpc1,tindel_marchant]
+~chatnpc("<p,happy>Hello there! Welcome to my special antiques boutique.");
+if (~osf_between(^one_small_favour_cromperty, ^one_small_favour_rantz_back) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $option = 0;
+if (%one_small_favour = ^one_small_favour_cromperty) {
+    $option = ~p_choice2("Ask about iron oxide.", 1, "Ok, thanks.", 3);
+} else {
+    $option = ~p_choice2("Ask about mattress.", 2, "Ok, thanks.", 3);
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+if ($option = 2) {
+    @tindel_mattress;
+}
+~chatplayer("<p,quiz>Hello there, Wizard Cromperty sent me to get some iron oxide, do you have some?");
+~chatnpc("<p,happy>As a matter of fact, I do! However, it's the last in stock and I'm not likely to get more for a while so it's highly prized amongst the wizards at the moment.");
+~chatnpc("<p,neutral>It's not easy to get so much rust together, even if I do come across it more often than most people with cleaning these rusty swords up!");
+~chatplayer("<p,quiz>Rust? What do you mean?|How much does it cost?");
+~chatnpc("<p,neutral>Yes, iron oxide is more commonly referred to as rust. As for a price, hmmm...well...let me think now...I could give it to you for the price of...");
+~chatnpc("<p,happy>One small favour!");
+~chatplayer("<p,sad>Groan!!!");
+~chatnpc("<p,neutral>I need a nice mattress to sleep on! I haven't had a decent night's sleep in an ice-age...could you take this stodgy mattress down to Rantz in the ogre area and ask him to fill it with prime chompy bird feathers please?");
+~chatplayer("<p,neutral>So, let me get this straight.");
+~chatplayer("<p,quiz>You want me to traipse ALL the way down past the ogre city with some flea infested mattress, to some hermit ogre who can't shoot a chompy bird to save his life, so that you'll give me a pot of rust?");
+~chatnpc("<p,neutral>Well, er, I wouldn't have said it quite that way...");
+def_int $agree = ~p_choice2("Ok, I'll do it!", 1, "Sorry, I just don't want to do it.", 2);
+if ($agree = 2) {
+    ~chatplayer("<p,sad>Sorry, I just don't want to do it.");
+    ~chatnpc("<p,sad>Well, that's a shame, but come back and see me if you change your mind.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+~chatplayer("<p,happy>Ok, I'll do it!");
+~chatnpc("<p,happy>Great, many thanks indeed! Here's the mattress!");
+inv_add(inv, favour_matress_stodgy, 1);
+%one_small_favour = ^one_small_favour_tindel;
+~objbox(favour_matress_stodgy, "Tindel gives you a worn out, very poor-looking mattress.", 250, 0, divide(^objbox_height, 2));
+
+[label,tindel_mattress]
+if (inv_total(inv, favour_matress_stodgy) > 0) {
+    ~chatplayer("<p,quiz>Erm, what was I supposed to be doing again?");
+    ~chatnpc("<p,neutral>Take that stodgy mattress down to Rantz the ogre and get him to stuff it with prime chompy bird feathers. I want it to be the most luxurious mattress in the whole of Gielinor.");
+    ~chatnpc("<p,neutral>I work so hard, I need a good night's sleep! You wouldn't believe some of the shoddy stuff some people try to palm off onto me! I have to be sharp to catch them out and make sure I can make a living.");
+    return;
+}
+~chatplayer("<p,sad>Erm, I've lost the mattress...do you have another one I can get refilled?");
+~chatnpc("<p,angry>Yes, but I had to pay for this myself so you'd better pay me for losing my last one...it cost 100 gold!");
+def_int $pay = ~p_choice2("Ok, here's 100 coins for another mattress...", 1, "I'm not paying you 100 coins for that stinky mattress.", 2);
+if ($pay = 2) {
+    ~chatplayer("<p,angry>I'm not paying you 100 coins for that stinky mattress.");
+    ~chatnpc("<p,angry>Well, don't expect your iron oxide any time soon then!");
+    ~chatplayer("<p,angry>Ok, then I won't.");
+    ~chatnpc("<p,angry>Good!");
+    ~chatplayer("<p,angry>Great!");
+    ~chatnpc("<p,angry>Get out!");
+    ~chatplayer("<p,angry>GLADLY!");
+    ~chatnpc("<p,angry>Grrrr!");
+    return;
+}
+if (inv_total(inv, coins) < 100) {
+    mes("You don't have enough coins.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+~chatplayer("<p,neutral>Ok, here's 100 coins for another mattress...");
+inv_del(inv, coins, 100);
+~chatnpc("<p,happy>Ok, thanks a lot, here's the mattress!");
+inv_add(inv, favour_matress_stodgy, 1);
+~objbox(favour_matress_stodgy, "Tindel gives you a new, old mattress!", 250, 0, divide(^objbox_height, 2));
+
+// Rantz, the spawned multi-npc (thchomp_rantz_multi) shows as either type.
+[opnpc1,rantz] @rantz_talk;
+[opnpc1,100_rantz] @rantz_talk;
+
+[label,rantz_talk]
+if (~osf_between(^one_small_favour_tindel, ^one_small_favour_rantz_back) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $option = 0;
+if (%one_small_favour = ^one_small_favour_tindel) {
+    $option = ~p_choice2("I need to talk to you about a mattress.", 1, "Ok, thanks.", 3);
+} else {
+    $option = ~p_choice2("What did you want me to do again?", 2, "Ok, thanks.", 3);
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+if ($option = 2) {
+    ~chatplayer("<p,quiz>What did you want me to do again?");
+    ~chatnpc("<p,neutral>Yous creature, go see little guy and help wiv da man flapper 'come-down-place'...den Rantz helps yous creature wiv da fluffsies sack.");
+    return;
+}
+~chatplayer("<p,neutral>I need to talk to you about a mattress!");
+~chatnpc("<p,angry>You's creature shuvs flapper sack in Rantz face, making Rantz very upset.");
+def_int $ask = 0;
+while ($ask ! 4 & $ask ! 5) {
+    $ask = ~p_choice5("Can you fill this mattress with feathers?", 1, "What's going on around here?", 2, "What can I do about that?", 3, "Ok, I'll see what I can do.", 4, "Ok, thanks.", 5);
+    if ($ask = 1) {
+        ~chatplayer("<p,quiz>Can you fill this mattress with feathers?");
+        ~chatnpc("<p,neutral>Der's no flappers to get cos da little guy scares dem away wiv his banging. He's making da man flapper 'come-down-place' and it's takin' ages and ages.");
+        ~chatnpc("<p,neutral>Da chompies don't come no more since he's banging all da time.");
+    } else if ($ask = 2) {
+        ~chatplayer("<p,quiz>What's going on around here?");
+        ~chatnpc("<p,neutral>Da little guy, he's making da man flapper 'come-down-place'...so deyz more of yous creatures coming to see Rantz...but he's takin ages to do it.");
+    } else if ($ask = 3) {
+        ~chatplayer("<p,quiz>What can I do about that?");
+        ~chatnpc("<p,neutral>You's can help da little guy, he's over der near da ogre city...he's stuck wiv sumfing, making da man flapper 'come-down-place'. Me's not doin' no chompy hunting wiv dat noise going on.");
+    }
+}
+if ($ask = 5) {
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+~chatplayer("<p,neutral>Ok, I'll see what I can do.");
+~chatnpc("<p,happy>Dat would be da good fing...den me's help wiv da flufsies sack.");
+%one_small_favour = ^one_small_favour_rantz;
+
+// Gnormadium Avlafrim.
+[opnpc1,gnormadium_avlafrim]
+~chatnpc("<p,angry>Hello! Don't get in the way around here, we've got a lot of work to do!");
+def_int $quest = 0;
+def_string $text = "";
+def_int $stage = %one_small_favour;
+if ($stage = ^one_small_favour_rantz) {
+    $quest = 1;
+    $text = "Rantz said I should come and help you finish this project.";
+} else if ($stage = ^one_small_favour_gnormadium) {
+    $quest = 2;
+    $text = "What was it you wanted me to do again?";
+    if (%checklandinglights = 255) {
+        $quest = 3;
+        $text = "I've fixed all the lights!";
+    }
+} else if ($stage >= ^one_small_favour_lights_fixed & $stage < ^one_small_favour_vane_fixed) {
+    $quest = 4;
+    $text = "Hey there, how's it going?";
+}
+def_int $ask = 0;
+while ($ask ! 5 & $ask ! 6) {
+    if ($quest = 0) {
+        $ask = ~p_choice4("Hello there, what are you working on?", 1, "What purpose will that serve?", 2, "Is there anything I can do?", 3, "Ok, thanks.", 5);
+    } else {
+        $ask = ~p_choice5("Hello there, what are you working on?", 1, "What purpose will that serve?", 2, "Is there anything I can do?", 3, $text, 6, "Ok, thanks.", 5);
+    }
+    if ($ask = 1) {
+        ~chatplayer("<p,quiz>Hello there, what are you working on?");
+        ~chatnpc("<p,happy>Well, it's quite exciting...we're extending the glider network to include the Feldip Hills so that people can come and look at these curious ogres.");
+        ~chatnpc("<p,happy>They are impressive creatures aren't they...quite mystified they are by the technology we gnomes have invented.");
+    } else if ($ask = 2) {
+        ~chatplayer("<p,quiz>What purpose will that serve?");
+        ~chatnpc("<p,happy>Well, people will be able to visit this area once construction has finished by using the most advanced network of glider routes in the whole of Gielinor...in fact...the only network of glider routes!");
+    } else if ($ask = 3) {
+        ~chatplayer("<p,quiz>Is there anything I can do?");
+        if ($quest = 0 | $quest = 1) {
+            ~chatnpc("<p,neutral>Not really, I'm afraid, it's probably all far too technical for someone like you.");
+        } else if ($quest = 4) {
+            ~chatnpc("<p,happy>No thanks...you've helped enough by fixing those lights!");
+        } else {
+            ~chatnpc("<p,neutral>Apart from fixing those lights, no, I don't think so.");
+        }
+    }
+}
+if ($ask = 5) {
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+@gnormadium_favour($quest, $text);
+
+[label,gnormadium_favour](int $quest, string $text)
+~chatplayer("<p,neutral><$text>");
+if ($quest = 1) {
+    ~chatnpc("<p,shock>RANTZ! GULP! Well, that would be nice actually! We are having some problems with getting the landing lights to work...do you think you could take a look at them?");
+    ~chatnpc("<p,neutral>I expect that it's far too complex for you, but hey, you may be able to do something!");
+    def_int $agree = ~p_choice2("Yes, I'll take a look at them.", 1, "Sorry my friend, but I've got other things to attend to.", 2);
+    if ($agree = 2) {
+        ~chatplayer("<p,neutral>Sorry my friend, but I've got other things to attend to.");
+        ~chatnpc("<p,neutral>Yes, well I expected it might be a bit too complex for you...we Gnomes lead the way you know with technical things like this..world leaders you might say.");
+        return;
+    }
+    ~chatplayer("<p,neutral>Yes, I'll take a look at them.");
+    ~chatnpc("<p,neutral>Ok then...well, just pop over and let me know if you're not sure what you're doing...I'm sure that I'll just have to fix it myself anyway. If you need any materials, just pop over.");
+    ~chatplayer("<p,neutral>We'll see!");
+    %one_small_favour = ^one_small_favour_gnormadium;
+} else if ($quest = 2) {
+    ~chatnpc("<p,neutral>Go and take a look at those landing lights and see if you can get them to work would you...they've been as dull as an ogre conversation since we started working here.");
+    ~chatnpc("<p,neutral>Come back and tell me if you actually manage to get them fixed.");
+} else if ($quest = 3) {
+    ~chatnpc("<p,quiz>Hmm. That seems a tad unlikely to me, but let's flick the switch here and see, shall we?!");
+    %all_lights_fixed = 1;
+    ~chatnpc("<p,shock>I don't believe it ... you fixed it! Well done...Well done...we can pack up now and leave these ogres in peace.");
+    ~chatplayer("<p,happy>I know one Ogre who'll be very pleased about that!");
+    %one_small_favour = ^one_small_favour_lights_fixed;
+} else {
+    ~chatnpc("<p,happy>Great thanks now that you've fixed the landing lights...I must admit, I was surprised you managed to pull that off. Are you sure you don't have any gnomish ancestors? Your insight into technical things is quite amazing for a human!");
+}
+
+// The landing lights: the bit of a light in onesmallfavourmulti is 1-8 (fixed) and 9-16 (searched),
+// in the order of the varbits jade, red topaz, opal, sapphire, then the same four again; the
+// north light of each pair is the second set. Unsourced beyond the varbits' names.
+[proc,osf_light_bit]()(int)
+def_int $n = 0;
+switch_int (coordx(loc_coord)) {
+    case 2554 : $n = 1;
+    case 2551 : $n = 2;
+    case 2548 : $n = 3;
+    case 2545 : $n = 4;
+}
+if (coordz(loc_coord) > 2970) {
+    $n = add($n, 4);
+}
+return($n);
+
+[proc,osf_light_gem](int $n)(int)
+if ($n > 4) {
+    return(subtract($n, 5));
+}
+return(subtract($n, 1));
+
+[proc,osf_light_uncut](int $gem)(obj)
+switch_int ($gem) {
+    case 0 : return(uncut_jade);
+    case 1 : return(uncut_red_topaz);
+    case 2 : return(uncut_opal);
+    case default : return(uncut_sapphire);
+}
+
+[proc,osf_light_cut](int $gem)(obj)
+switch_int ($gem) {
+    case 0 : return(jade);
+    case 1 : return(red_topaz);
+    case 2 : return(opal);
+    case default : return(sapphire);
+}
+
+[proc,osf_light_name](int $gem)(string)
+switch_int ($gem) {
+    case 0 : return("jade");
+    case 1 : return("red topaz");
+    case 2 : return("opal");
+    case default : return("sapphire");
+}
+
+[oploc1,favour_landinglight_broken]
+~mesbox("These are a miracle of Gnome engineering...it's amazing that they work at all!");
+
+[oploc1,favour_landing_light_jade] ~mesbox("You've fixed all the landing lights...");
+[oploc1,favour_landing_light_redtopaz] ~mesbox("You've fixed all the landing lights...");
+[oploc1,favour_landing_light_opal] ~mesbox("You've fixed all the landing lights...");
+[oploc1,favour_landing_light_sapphire] ~mesbox("You've fixed all the landing lights...");
+
+[oploc5,favour_landinglight_broken]
+if (%one_small_favour ! ^one_small_favour_gnormadium) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $n = ~osf_light_bit;
+def_int $gem = ~osf_light_gem($n);
+def_obj $uncut = ~osf_light_uncut($gem);
+def_string $name = ~osf_light_name($gem);
+mes("You search the landing light.");
+if (testbit(%onesmallfavourmulti, add($n, 8)) = 1) {
+    ~objbox($uncut, "You've already searched this landing light and found an uncut <$name>...there is nothing else left to find.", 250, 0, divide(^objbox_height, 2));
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+%onesmallfavourmulti = setbit(%onesmallfavourmulti, add($n, 8));
+inv_add(inv, $uncut, 1);
+~objbox($uncut, "You find an uncut <$name> in the landing light.", 250, 0, divide(^objbox_height, 2));
+
+[oplocu,favour_landinglight_broken]
+def_int $n = ~osf_light_bit;
+def_int $gem = ~osf_light_gem($n);
+def_obj $cut = ~osf_light_cut($gem);
+if (%one_small_favour ! ^one_small_favour_gnormadium | last_useitem ! $cut | testbit(%onesmallfavourmulti, $n) = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_string $name = ~osf_light_name($gem);
+inv_del(inv, $cut, 1);
+%onesmallfavourmulti = setbit(%onesmallfavourmulti, $n);
+~objbox($cut, "You place the <$name> in the landing light. It seems to look right.", 250, 0, divide(^objbox_height, 2));
+if (%checklandinglights = 255) {
+    ~mesbox("You've fixed all the landing lights...");
+    return;
+}
+def_int $fixed = 0;
+def_int $bit = 1;
+while ($bit <= 8) {
+    if (testbit(%onesmallfavourmulti, $bit) = 1) {
+        $fixed = add($fixed, 1);
+    }
+    $bit = add($bit, 1);
+}
+~mesbox("You've fixed <tostring($fixed)> landing lights so far...");

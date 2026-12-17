@@ -52,10 +52,38 @@ if ($stage = ^one_small_favour_started) {
             $text = append($text, "@dbl@Sanfew will accept Hammerspike if I make a @dre@Guthix rest|");
             $text = append($text, "@dre@tea@dbl@ for the gnome pilot @dre@Captain Bleemadge@dbl@ on @dre@White Wolf|");
             $text = append($text, "@dre@Mountain@dbl@, and ask him to fly Sanfew to the ogres.");
-        } else {
+        } else if ($stage < ^one_small_favour_arhein) {
             $text = append($text, "@str@Captain Bleemadge drank the Guthix rest.||");
             $text = append($text, "@dbl@Captain Bleemadge wants some @dre@T.R.A.S.H.@dbl@ from @dre@Arhein@dbl@|");
             $text = append($text, "@dbl@in @dre@Catherby@dbl@.");
+        } else if ($stage < ^one_small_favour_rantz_back) {
+            $text = append($text, "@str@Arhein will give me T.R.A.S.H. if I get a weather|");
+            $text = append($text, "@str@report for his ships.||");
+            if ($stage < ^one_small_favour_phantuwti) {
+                $text = append($text, "@dbl@I need to ask @dre@Phantuwti Fanstuwi Farsight@dbl@ in @dre@Seers'|");
+                $text = append($text, "@dre@Village@dbl@ for a weather report.");
+            } else if ($stage < ^one_small_favour_petra_found) {
+                $text = append($text, "@dbl@Phantuwti wants me to find a girl called @dre@Petra@dbl@ in the|");
+                $text = append($text, "@dbl@caves south west of Seers' Village.");
+            } else if ($stage < ^one_small_favour_cromperty) {
+                $text = append($text, "@dbl@Petra is stuck in a wall. A note on her led me to|");
+                $text = append($text, "@dre@Wizard Cromperty@dbl@ in East Ardougne.");
+            } else if ($stage < ^one_small_favour_tindel) {
+                $text = append($text, "@dbl@Cromperty needs @dre@iron oxide@dbl@ from @dre@Tindel Marchant@dbl@ in|");
+                $text = append($text, "@dre@Port Khazard@dbl@.");
+            } else if ($stage < ^one_small_favour_rantz) {
+                $text = append($text, "@dbl@Tindel wants his mattress filled with feathers by the|");
+                $text = append($text, "@dre@ogre Rantz@dbl@ in the Feldip Hills.");
+            } else if ($stage < ^one_small_favour_gnormadium) {
+                $text = append($text, "@dbl@Rantz wants me to help the gnome @dre@Gnormadium Avlafrim@dbl@|");
+                $text = append($text, "@dbl@with the landing lights.");
+            } else if ($stage < ^one_small_favour_lights_fixed) {
+                $text = append($text, "@dbl@I need to fix the landing lights near the ogres by|");
+                $text = append($text, "@dbl@placing cut gems in them.");
+            } else {
+                $text = append($text, "@str@I fixed the landing lights.||");
+                $text = append($text, "@dbl@I should tell @dre@Rantz@dbl@.");
+            }
         }
     } else if ($stage < ^one_small_favour_aggie_back) {
         $text = append($text, "@str@Brian will sharpen the hatchet if I ask Aggie to be a|");

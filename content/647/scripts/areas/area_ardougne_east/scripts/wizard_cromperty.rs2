@@ -3,6 +3,9 @@
 // multi-npc runs the spawned type's script, so the triggers are 289's.
 [opnpc1,ardounge_wizard]
 ~chatnpc("<p,neutral>Hello there.|My name is Cromperty.|I am a Wizard, and an inventor.");
+if (~osf_between(^one_small_favour_petra_found, ^one_small_favour_rantz_back) = true & ~cromperty_front = true) {
+    @cromperty_favour;
+}
 if(%runemysteries = ^runemysteries_complete) {
 @multi3("Two jobs? That's got to be tough.", cromperty_two_jobs, "So what have you invented?", cromperty_what_invented, "Can you teleport me to the Rune Essence?", cromperty_ess);
 } else {
