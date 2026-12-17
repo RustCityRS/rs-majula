@@ -1,0 +1,118 @@
+// Elemental Workshop II, part 1: start, book, scroll, key, hatch.
+// Spec: rs-majula-spec 647/quests/quest_94.toml. Texts: the runescape.wiki Transcript of
+// Elemental Workshop II, "Searching a bookcase in the Exam Centre" and the item pages "Beaten book"
+// and "Scroll (Elemental Workshop II)". Cache: struct_549 is the quest (start coord 0_52_52_36_9,
+// needs Elemental Workshop I, 20 Magic and 30 Smithing), varp elemental_quest_2_bits holds
+// elemental_quest_2_main (bits 0-4), _hide_key (bit 5) and _hatch (bit 6).
+
+// The bookcase in the Exam Centre.
+[oploc1,elemental_workshop_2_bookcase]
+if (inv_total(inv, elemental_workshop_helm_book) > 0 | inv_total(bank, elemental_workshop_helm_book) > 0) {
+    mes("The bookcase has nothing in it that interests you.");
+    return;
+}
+if (%elemental_quest_2_main ! 0) {
+    // Started and the book lost: the bookcase gives it again.
+    @quest_94_give_book;
+}
+if (testbit(%elemental_workshop_bits, ^elemental_workshop_complete) = ^false | stat_base(magic) < 20 | stat_base(smithing) < 30) {
+    mes("<col=ff0000>You do not meet the requirements to start : 'Elemental Workshop II'.</col>");
+    return;
+}
+if (~quest_intro(struct_549) = true) {
+    %elemental_quest_2_main = ^quest_94_started;
+    ~send_quest_progress(^questlist_quest_94, %elemental_quest_2_main, ^quest_94_complete);
+    @quest_94_give_book;
+}
+
+[label,quest_94_give_book]
+if (inv_freespace(inv) = 0) {
+    mes("You find an old-looking book, but you do not have space in your inventory to put it.");
+    return;
+}
+~objbox(elemental_workshop_helm_book, "You find an old-looking book.", 250, 0, 0);
+inv_add(inv, elemental_workshop_helm_book, 1);
+
+// Reading the Beaten book: a slip of paper used as a bookmark falls out, then the text.
+[opheld1,elemental_workshop_helm_book]
+mes("The book has two parts: an introduction and an instruction section.");
+mes("You flip the book open to the introduction and start reading.");
+if (%elemental_quest_2_main ! 0 & inv_total(inv, elemental_workshop_2_note) = 0 & inv_total(bank, elemental_workshop_2_note) = 0) {
+    if (inv_freespace(inv) = 0) {
+        ~objbox(elemental_workshop_2_note, "You find a slip of paper that has been used for a bookmark. It falls to the floor.", 250, 0, 0);
+        obj_add(coord, elemental_workshop_2_note, 1, ^lootdrop_duration);
+    } else {
+        ~objbox(elemental_workshop_2_note, "You find a slip of paper that has been used for a bookmark. You put it in your pack to study later.", 250, 0, 0);
+        inv_add(inv, elemental_workshop_2_note, 1);
+    }
+}
+%book_page = 0;
+%open_book = elemental_workshop_helm_book;
+@book_flip_page(0, 0, 6, elemental_helm_book);
+
+// Reading the scroll hides the key in the third pipe (see the For-Tyler list: the walk of the
+// path is not tracked).
+[opheld1,elemental_workshop_2_note]
+if (%elemental_quest_2_main ! 0) {
+    %elemental_quest_2_hide_key = 1;
+}
+~book("Scroll", "Down|2 N|2 E|2 N|2 E|10 N|4 W|Pipe 3.");
+
+// Seven spreads of the Beaten book, cut at sentence ends.
+[proc,elemental_helm_book]
+switch_int (%book_page) {
+    case 0 : ~book("Beaten book", "This is the second book in a series which aims to preserve the knowledge gained by artisans of the early Fifth Age. A thorough grasp of the processes and techniques described in my earlier work, 'Book of the Elemental Shield', is necessary to comprehend the concepts involved in the more technical chapters of this book.");
+    case 1 : ~book("Beaten book", "Some years following the original discovery of the elemental ore, further investigation was performed by a metallurgist called Vitruvius in collaboration with a freelance mage. Over the course of two years they did many tests on the ore and refined metal, aiming to optimise the process by which the metal was extracted from its impure ore.");
+    case 2 : ~book("Beaten book", "From the data they gathered, they discovered the optimum temperature and carbon/ore ratio for the production of elemental metal of the highest quality. The quality of the resulting metal was assessed on the basis of its ultimate tensile strength, hardness (as compared to a standard diamond-tipped probe), magical absorption capacity per unit mass, grain size and elastic deformation modulus. Their most significant discovery in this period, however, was the novel technique of 'priming' the ore.");
+    case 3 : ~book("Beaten book", "At the time, the significance of priming was not fully appreciated. However the records kept by Vitruvius state that his apprentice, in an unsuccessful attempt to animate a small ingot of elemental metal as part of a student prank, accidentally instilled his entire consciousness into the primed ingot.");
+    case 4 : ~book("Beaten book", "An unfortunate side-effect of this process was to reduce the apprentice's body to a dead shell. Attempts to return his consciousness to his body were regrettably unsuccessful.");
+    case 5 : ~book("Beaten book", "Vitruvius discovered that the mental energy was firmly bound to the elemental metal that no dissipation was detectable. Similar experiments with un-primed bars initially yielded comparable results, but the mental energy quickly left the bars and dissipated within such a short period that no practical applications seems feasible. However the primed elemental metal showed considerably more promise.");
+    case 6 : ~book("Beaten book", "Researchers have continued to use the terminology defined by Vitruvius for this field of study. In his own notebooks, Vitruvius referred to his preparation technique as 'priming', and he referred to his apprentice as 'Idiot'.");
+}
+
+// The machinery in the Elemental Workshop: the third pipe hides the key once the scroll is read.
+[oploc1,elemental_workshop_2_boiler_for_key]
+if (inv_freespace(inv) = 0) {
+    mes("You find a key hidden in the third pipe but leave it there as you have no space in your inventory.");
+    return;
+}
+%elemental_quest_2_hide_key = 0;
+inv_add(inv, elemental_workshop_2_key, 1);
+mes("You find a key hidden in the third pipe.");
+
+// Used with anything, the machinery "cannot be selected" (the transcript; its trigger is not known).
+[oplocu,elemental_boiler]
+mes("The machinery cannot be selected.");
+
+// The hatch beside the machinery: locked until the key is used on it.
+[oploc1,elem2_stairs_door_close]
+mes("You're unable to open the locked hatch.");
+
+[oplocu,elem2_stairs_door_close]
+if (last_useitem = elemental_workshop_2_key & %elemental_quest_2_main ! 0) {
+    inv_del(inv, elemental_workshop_2_key, 1);
+    %elemental_quest_2_hatch = 1;
+    mes("The key fits the lock in the hatch perfectly.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+// The opened hatch leads down into the Elemental Workshop II. Arrival tile: no source gives it
+// (For-Tyler list); this is level 0 of region l30_80 beside elem2_stairs2.
+[oploc1,elem2_stairs_door_open]
+p_teleport(0_30_80_28_41);
+
+// Journal.
+[label,questlist_quest_94]
+def_string $text;
+if (%elemental_quest_2_main = 0) {
+    $text = "@dbl@I can start this quest by searching a @dre@bookcase @dbl@in the|@dre@Exam Centre@dbl@.||@dbl@To start this quest I need:|@dre@Elemental Workshop I|@dre@20 Magic|@dre@30 Smithing";
+} else if (%elemental_quest_2_main < ^quest_94_complete) {
+    $text = "@dbl@I found an old-looking book in a bookcase in the @dre@Exam Centre@dbl@.";
+    if (%elemental_quest_2_hatch = 1) {
+        $text = append($text, "|@dbl@I unlocked the @dre@hatch @dbl@in the @dre@Elemental Workshop@dbl@.");
+    }
+} else {
+    $text = "@str@I have completed Elemental Workshop II.";
+}
+~quest_journal("Elemental Workshop II", $text);

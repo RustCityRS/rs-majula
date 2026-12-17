@@ -275,6 +275,13 @@ if($last_useitem = elemental_workshop_ore) {
 
 [oplocu,elemental_workshop_workbench]
 if(last_useitem = elemental_workshop_bar) {
+    // Elemental Workshop II: with the crane schematic the bar is made into a crane claw.
+    if(inv_total(inv, elemental_workshop_claw_book) > 0) {
+        mes("Following the instructions from the schematic, you make an elemental claw.");
+        inv_del(inv, elemental_workshop_bar, 1);
+        inv_add(inv, elem_broken_finger, 1);
+        return;
+    }
     if(inv_total(inv, hammer) = 0) {
         ~mesbox("You need a hammer to work the metal with.");
         return;
@@ -298,6 +305,7 @@ if(last_useitem = elemental_workshop_bar) {
     stat_advance(smithing, 200);
     if(testbit(%elemental_workshop_bits, ^elemental_workshop_complete) = ^false) queue(elemental_workshop_quest_complete, 0, 0);
 }
+else if (last_useitem = elem_mind_bar) @elem2_mind_bar_smith; // Elemental Workshop II
 else if (oc_category(last_useitem) = category_151) ~objbox(last_useitem, "The workbench is not made to work this type of metal.", 250, 0, 0);
 else ~displaymessage(^dm_default);
 

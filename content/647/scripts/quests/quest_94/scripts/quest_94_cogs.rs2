@@ -1,0 +1,133 @@
+// Elemental Workshop II, part 5: the three cog pins, the old fan lever and the primed bar.
+// Sources: the runescape.wiki Transcript of Elemental Workshop II ("Placing cogs", "Removing cogs",
+// "Pulling the old lever for the fan", "Picking up the primed bar"), the quest_94.toml steps
+// "step-the-cogs" and "step-cooling-the-bar", and the cache locs and varbits:
+//   elemental_quest_2_air_cog1 (pin high, upper left), _cog2 (pin low, lower left), _cog3 (pin left,
+//   the long one on the right), each 0 empty, 1 small, 2 medium, 3 large (the cache multilocs
+//   elem2_wind_pin_*_multi); elemental_quest_2_air_state (1 = the machine runs);
+//   elemental_quest_2_air_fan_state (cache multiloc elem_windtunnel_fanblade: 0 stop, 1 start,
+//   2 reverse). Which fan form is blowing and which is sucking is our own reading of the loc names
+//   (start = blowing, reverse = sucking).
+// The spec places small upper left, medium lower left and large right; any other layout is the
+// "placed incorrectly" case of the transcript.
+
+// Putting a cog on a pin. $pin 1 high, 2 low, 3 left; $size 1 small, 2 medium, 3 large.
+[label,elem2_cog_place](int $pin, int $size)
+if (%elemental_quest_2_air_state = 1) {
+    mes("You should stop the machine before you try that.");
+    return;
+}
+if ($size = 3 & $pin ! 3) {
+    mes("The big cog won't fit here.");
+    return;
+}
+def_obj $obj = elem2_smallgear;
+def_string $line = "You place the small cog on the shaft.";
+if ($size = 2) {
+    $obj = elem2_medgear;
+    $line = "You place the medium-sized cog on the shaft.";
+} else if ($size = 3) {
+    $obj = elem2_biggear;
+    $line = "You place the big cog on the shaft.";
+}
+inv_del(inv, $obj, 1);
+if ($pin = 1) {
+    %elemental_quest_2_air_cog1 = $size;
+} else if ($pin = 2) {
+    %elemental_quest_2_air_cog2 = $size;
+} else {
+    %elemental_quest_2_air_cog3 = $size;
+}
+mes($line);
+
+[label,elem2_cog_use](int $pin)
+if (last_useitem = elem2_smallgear) {
+    @elem2_cog_place($pin, 1);
+}
+if (last_useitem = elem2_medgear) {
+    @elem2_cog_place($pin, 2);
+}
+if (last_useitem = elem2_biggear) {
+    @elem2_cog_place($pin, 3);
+}
+~displaymessage(^dm_default);
+
+[oplocu,elem2_wind_pin_high] @elem2_cog_use(1);
+[oplocu,elem2_wind_pin_low] @elem2_cog_use(2);
+[oplocu,elem2_wind_pin_left] @elem2_cog_use(3);
+
+// Taking a cog back off its pin.
+[label,elem2_cog_take](int $pin, int $size)
+if (%elemental_quest_2_air_state = 1) {
+    mes("You should stop the machine before you try that.");
+    return;
+}
+def_obj $obj = elem2_smallgear;
+def_string $line = "You take the small cog.";
+if ($size = 2) {
+    $obj = elem2_medgear;
+    $line = "You take the medium-sized cog.";
+} else if ($size = 3) {
+    $obj = elem2_biggear;
+    $line = "You take the big cog.";
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space to hold that item.");
+    return;
+}
+if ($pin = 1) {
+    %elemental_quest_2_air_cog1 = 0;
+} else if ($pin = 2) {
+    %elemental_quest_2_air_cog2 = 0;
+} else {
+    %elemental_quest_2_air_cog3 = 0;
+}
+inv_add(inv, $obj, 1);
+mes($line);
+
+[oploc1,elem2_wind_cog_high_small] @elem2_cog_take(1, 1);
+[oploc1,elem2_wind_cog_high_medium] @elem2_cog_take(1, 2);
+[oploc1,elem2_wind_cog_high_large] @elem2_cog_take(1, 3);
+[oploc1,elem2_wind_cog_low_small] @elem2_cog_take(2, 1);
+[oploc1,elem2_wind_cog_low_medium] @elem2_cog_take(2, 2);
+[oploc1,elem2_wind_cog_low_large] @elem2_cog_take(2, 3);
+[oploc1,elem2_wind_cog_left_small] @elem2_cog_take(3, 1);
+[oploc1,elem2_wind_cog_left_medium] @elem2_cog_take(3, 2);
+[oploc1,elem2_wind_cog_left_large] @elem2_cog_take(3, 3);
+
+// The old lever for the fan.
+[oploc1,elem2_air_lever]
+anim(human_elem2_lever_3way_right, 0);
+p_delay(2);
+if (%elemental_quest_2_air_state = 1) {
+    // Stopping it: a bar that sat on the cart at the cogs while the fan blew becomes the primed bar.
+    def_int $blew = %elemental_quest_2_air_fan_state;
+    %elemental_quest_2_air_state = 0;
+    %elemental_quest_2_air_fan_state = 0;
+    mes("The machine grinds to a standstill.");
+    if ($blew = 1 & %elemental_quest_2_jig_pos = 3 & %elemental_quest_2_jig_state = 4) {
+        %elemental_quest_2_jig_state = 5;
+    }
+    return;
+}
+if (testbit(%elemental_workshop_bits, ^elemental_workshop_water_flowing) = ^false) {
+    mes("You pull the lever but nothing happens. Maybe the machine needs powering from somewhere?");
+    return;
+}
+if (%elemental_quest_2_air_cogs = 0) {
+    // No cogs: the fan stays still.
+    %elemental_quest_2_air_state = 1;
+    mes("The machine starts rumbling.");
+    return;
+}
+if (%elemental_quest_2_air_cog1 = 1 & %elemental_quest_2_air_cog2 = 2 & %elemental_quest_2_air_cog3 = 3) {
+    %elemental_quest_2_air_fan_state = 1;
+    %elemental_quest_2_air_state = 1;
+    mes("The fan starts to blow.");
+    mes("The machine starts rumbling.");
+    return;
+}
+%elemental_quest_2_air_fan_state = 2;
+%elemental_quest_2_air_state = 1;
+mes("The fan is sucking, but it really needs to blow instead.");
+mes("The machine starts rumbling.");

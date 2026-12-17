@@ -1,0 +1,280 @@
+// Elemental Workshop II, part 2: the schematic crate, the crane claw, the crane and cart levers and
+// the jig cart. Sources: the runescape.wiki Transcript of Elemental Workshop II (crate, claw and
+// lever lines) and the quest_94.toml step "step-claw-repairs". The crane has no multiloc in the
+// cache, so the crane loc is changed by script. The varbit values are our own encoding (the cache
+// gives only names): fire_state 0 broken, 1 empty claw, 2 cool bar, 3 hot bar; fire_pos bit 0 claw
+// down, bit 1 over the lava; jig_pos 0 crane, 1 press, 2 tank, 3 cogs.
+
+// The schematic crate: a copy of either schematic.
+[oploc1,elem2_maintenance_book_crate]
+def_int $choice = ~p_choice2_header("Crane schematic.", 1, "Lever schematic.", 2, "There are two schematics here...");
+def_obj $book = elemental_workshop_claw_book;
+if ($choice = 2) {
+    $book = elemental_workshop_lever_book;
+}
+if (inv_freespace(inv) = 0) {
+    ~objbox($book, "You don't have space in your inventory to take a copy of the schematic drawing.", 250, 0, 0);
+    return;
+}
+inv_add(inv, $book, 1);
+~objbox($book, "You take a copy of the schematic drawing.", 250, 0, 0);
+
+// The crane loc that shows the current state.
+[proc,elem2_crane_type](int $pos, int $state)(loc)
+switch_int (calc($pos * 4 + $state)) {
+    case 0 : return(elem2_crane_track_up_broken);
+    case 1 : return(elem2_crane_track_up_empty);
+    case 2 : return(elem2_crane_track_up_cool_bar);
+    case 3 : return(elem2_crane_track_up_hot_bar);
+    case 4 : return(elem2_crane_track_down_broken);
+    case 5 : return(elem2_crane_track_down_empty);
+    case 6 : return(elem2_crane_track_down_cool_bar);
+    case 7 : return(elem2_crane_track_down_hot_bar);
+    case 8 : return(elem2_crane_lava_up_broken);
+    case 9 : return(elem2_crane_lava_up_empty);
+    case 10 : return(elem2_crane_lava_up_cool_bar);
+    case 11 : return(elem2_crane_lava_up_hot_bar);
+    case 12 : return(elem2_crane_lava_down_broken);
+    case 13 : return(elem2_crane_lava_down_empty);
+    case 14 : return(elem2_crane_lava_down_cool_bar);
+    case 15 : return(elem2_crane_lava_down_hot_bar);
+}
+return(elem2_crane_lava_down_broken);
+
+// Finds whichever crane loc stands on the crane's tile (the map has lava_down_broken).
+[proc,elem2_crane_find]()(boolean)
+if (loc_find(2_30_80_32_23, elem2_crane_track_up_broken) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_track_up_empty) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_track_up_cool_bar) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_track_up_hot_bar) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_track_down_broken) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_track_down_empty) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_track_down_cool_bar) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_track_down_hot_bar) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_lava_up_broken) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_lava_up_empty) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_lava_up_cool_bar) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_lava_up_hot_bar) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_lava_down_broken) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_lava_down_empty) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_lava_down_cool_bar) = true) {
+    return(true);
+}
+if (loc_find(2_30_80_32_23, elem2_crane_lava_down_hot_bar) = true) {
+    return(true);
+}
+return(false);
+
+// Shows the crane in the state the varbits hold. The change is for everyone: the cache has no
+// multiloc for the crane.
+[proc,elem2_crane_update]
+if (~elem2_crane_find = true) {
+    loc_change(~elem2_crane_type(%elemental_quest_2_fire_pos, %elemental_quest_2_fire_state), 5000);
+}
+
+[proc,elem2_crane_anim](seq $seq)
+if (loc_find(2_30_80_32_23, ~elem2_crane_type(%elemental_quest_2_fire_pos, %elemental_quest_2_fire_state)) = true) {
+    loc_anim($seq);
+}
+
+// The lever that lowers and raises the claw (the one facing north by the lava pool).
+[oploc1,elem2_fire_lever_2]
+def_int $pos = %elemental_quest_2_fire_pos;
+def_int $state = %elemental_quest_2_fire_state;
+if (testbit($pos, 0) = true) {
+    // Raise the claw.
+    %elemental_quest_2_fire_pos = calc($pos - 1);
+    ~elem2_crane_update;
+    if (testbit($pos, 1) = true) {
+        ~elem2_crane_anim(elem2_down_to_up_overlava);
+    } else {
+        ~elem2_crane_anim(elem2_down_to_up_overtrack);
+    }
+    return;
+}
+// Lower the claw.
+%elemental_quest_2_fire_pos = calc($pos + 1);
+if (testbit($pos, 1) = false) {
+    // Over the track: a bar on the cart under the crane is picked up, a bar in the claw is dropped.
+    if (%elemental_quest_2_jig_pos = 0) {
+        if ($state = 1) {
+            if (%elemental_quest_2_jig_state = 1) {
+                %elemental_quest_2_fire_state = 2;
+                %elemental_quest_2_jig_state = 0;
+            } else if (%elemental_quest_2_jig_state = 2) {
+                %elemental_quest_2_fire_state = 3;
+                %elemental_quest_2_jig_state = 0;
+            }
+        } else if ($state >= 2 & %elemental_quest_2_jig_state = 0) {
+            %elemental_quest_2_jig_state = calc($state - 1);
+            %elemental_quest_2_fire_state = 1;
+        }
+    }
+} else if ($state = 2) {
+    // Over the lava: the bar is dipped and turns orange.
+    %elemental_quest_2_fire_state = 3;
+}
+~elem2_crane_update;
+if (testbit($pos, 1) = true) {
+    ~elem2_crane_anim(elem2_up_to_down_overlava);
+} else {
+    ~elem2_crane_anim(elem2_up_to_down_overtrack);
+}
+
+// The lever that rotates the arm between the track and the lava.
+[oploc1,elem2_fire_lever_1]
+def_int $pos = %elemental_quest_2_fire_pos;
+if (testbit($pos, 0) = true) {
+    mes("The arm cannot be rotated while the claw is down.");
+    return;
+}
+if (testbit($pos, 1) = true) {
+    %elemental_quest_2_fire_pos = calc($pos - 2);
+} else {
+    %elemental_quest_2_fire_pos = calc($pos + 2);
+}
+~elem2_crane_update;
+~elem2_crane_anim(elem2_rotate_from_overtrack_to_overlava);
+
+// The cart lever: each pull moves the cart on to the next stop (the toml: pull it several times
+// until the cart is back under the crane).
+[oploc1,elem2_lever_3way]
+anim(human_elem2_lever_3way_right, 0);
+loc_anim(elem2_lever_3way_right);
+p_delay(3);
+if (%elemental_quest_2_jig_pos = 3) {
+    %elemental_quest_2_jig_pos = 0;
+} else {
+    %elemental_quest_2_jig_pos = calc(%elemental_quest_2_jig_pos + 1);
+}
+
+// The crane claw goes on the crane while the claw is lowered.
+[label,elem2_crane_claw]
+if (last_useitem ! elem_broken_finger) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (testbit(%elemental_quest_2_fire_pos, 0) = false) {
+    mes("You can't reach that at the moment.");
+    return;
+}
+if (%elemental_quest_2_fire_state ! 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, elem_broken_finger, 1);
+%elemental_quest_2_fire_state = 1;
+~elem2_crane_update;
+mes("You replace the broken claw.");
+
+[oplocu,elem2_crane_track_up_broken]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_track_up_empty]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_track_up_cool_bar]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_track_up_hot_bar]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_track_down_broken]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_track_down_empty]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_track_down_cool_bar]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_track_down_hot_bar]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_lava_up_broken]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_lava_up_empty]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_lava_up_cool_bar]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_lava_up_hot_bar]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_lava_down_broken]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_lava_down_empty]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_lava_down_cool_bar]
+@elem2_crane_claw;
+
+[oplocu,elem2_crane_lava_down_hot_bar]
+@elem2_crane_claw;
+
+// Taking the bar back off the jig cart. A heated or flattened bar is too hot to touch; the blue bar
+// waits for the fan, and the fan's primed bar (state 5) comes off here.
+[label,elem2_cart_take]
+if (%elemental_quest_2_jig_state = 0) {
+    return;
+}
+if (%elemental_quest_2_jig_state = 1) {
+    if (inv_freespace(inv) = 0) {
+        mes("You don't have enough inventory space to hold that item.");
+        return;
+    }
+    %elemental_quest_2_jig_state = 0;
+    inv_add(inv, elemental_workshop_bar, 1);
+    return;
+}
+if (%elemental_quest_2_jig_state <= 3) {
+    mes("The bar is too hot to touch.");
+}
+if (%elemental_quest_2_jig_state = 4) {
+    mes("You should finish the process before taking the bar.");
+}
+if (%elemental_quest_2_jig_state = 5) {
+    // The bar the fan has primed (quest_94_cogs.rs2).
+    %elemental_quest_2_jig_state = 0;
+    mes("You take the primed bar.");
+    if (inv_freespace(inv) = 0) {
+        obj_add(coord, elem_primed_bar, 1, ^lootdrop_duration);
+        mes("The primed bar falls to the floor.");
+        return;
+    }
+    inv_add(inv, elem_primed_bar, 1);
+}
+
+[opnpc1,elem2_cart_npc]
+@elem2_cart_take;
