@@ -631,8 +631,9 @@ fn the_gardener_hands_over_the_shed_key_after_the_sewing() {
             engine.harness_telejump(client.pid, at.0, level, at.1);
             settle(engine, &mut client, 2);
             talk_to(&mut client, nid);
-            talk = converse(engine, &mut client, &["Do you know where the key to the shed is?"], 40);
+            talk = converse(engine, &mut client, &["Do you know where the key to the shed is?"], 12);
             if !talk.texts.is_empty() {
+                assert!(engine.harness_player(client.pid).is_some(), "player gone: {:?} {:?}", talk.texts, talk.messages);
                 let more = converse(engine, &mut client, &[], 300);
                 talk.texts.extend(more.texts);
                 break;
