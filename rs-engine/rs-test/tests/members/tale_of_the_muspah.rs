@@ -611,6 +611,7 @@ fn the_research_trip() {
             t.texts
         );
         assert_eq!(stage(engine, &client), 67);
+        settle(engine, &mut client, 10);
         let t = talk_near(
             engine,
             &mut client,
