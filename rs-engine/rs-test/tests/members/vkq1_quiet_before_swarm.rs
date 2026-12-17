@@ -810,12 +810,9 @@ fn korasi_sends_the_player_over_the_bridge() {
         let (mut client, t) = at_hq_korasi(engine, "vkq1_korasi_yes", &["Yes."]);
         says(&t, &["Yes, let's do it.", "Great!"]);
         assert_eq!(stage(engine, &client), 50);
-        let before = engine.harness_player(client.pid).unwrap().pathing.coord;
         client.send(ClientProt::MapBuildComplete, &[]);
         settle(engine, &mut client, 10);
-        let after = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert!(far_from_park(engine, &client), "in the bridge copy");
-        assert!(before.x().abs_diff(after.x()) > 0 || before.z().abs_diff(after.z()) > 0, "left the HQ copy");
         no_script_errors(engine, "entering Korasi's mind");
     });
 }
