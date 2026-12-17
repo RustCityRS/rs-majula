@@ -11,6 +11,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
@@ -35,6 +36,13 @@ const BRIDGES_DONE: i32 = 60;
 const TAX_WINDOWS: i32 = 65;
 const TAX_BEARDS: i32 = 70;
 const TAX_DONE: i32 = 75;
+const SLUG2_BRIEFED: i32 = 80;
+const ENTERTAINED2: i32 = 85;
+const REPORTED2: i32 = 90;
+const DECREE_GIVEN: i32 = 95;
+const RITES_ARMOUR: i32 = 100;
+const RITES_SHIELD: i32 = 105;
+const HUNT_ASSIGNED: i32 = 110;
 
 /// Cache 786's map: the chest (l37_59), and the ferrymen's tiles.
 const CHEST: (u16, u16) = (2407, 3800);
@@ -880,6 +888,146 @@ fn eric_throws_a_cabbage() {
         settle(engine, &mut client, 6);
         assert_eq!(held(engine, &client, "cabbage"), 1);
         assert_eq!(stage(engine, &client), TAX_BEARDS);
+        no_errors(engine);
+    });
+}
+
+/// The tile of the woodcutting stump outside Neitiznot (found in the loaded map).
+fn stump(engine: &Engine) -> (u16, u16) {
+    let loc = id(engine, "loc", "iznot_shield_stump");
+    for x in 2280u16..2360 {
+        for z in 3770u16..3850 {
+            if let Some(zone) = engine.zones.zone(x, 0, z)
+                && zone.get_loc(x, z, loc).is_some()
+            {
+                return (x, z);
+            }
+        }
+    }
+    panic!("the stump is in the map");
+}
+
+/// Slug sends the player in again, the jester shows a second time and Slug takes the second report.
+#[test]
+fn second_show_and_report() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_second", TAX_DONE);
+        wear_jester(engine, &client);
+        op_npc(engine, &mut client, 1, "fris_spymaster", &[]);
+        assert_eq!(stage(engine, &client), SLUG2_BRIEFED);
+
+        talk_near(engine, &mut client, "fris_r_burgher", &[]);
+        for _ in 0..8 {
+            engine.cycle();
+            client.packets();
+        }
+        for com in [2, 4, 6, 8, 10] {
+            button(engine, &mut client, com);
+        }
+        let t = watch(engine, &mut client, 20);
+        assert_eq!(stage(engine, &client), ENTERTAINED2, "{:?}", t.texts);
+        says(&t, &["Well, thank you, that was much better than the last jester."]);
+
+        let t = op_npc(
+            engine,
+            &mut client,
+            1,
+            "fris_spymaster",
+            &[
+                "Yes, I am.",
+                "They are in a secluded bay, near Etceteria.",
+                "They will be given some potions.",
+                "I have been helping Neitiznot.",
+            ],
+        );
+        tells(&t, "The Spymaster hands you 2500 coins.");
+        assert_eq!(held(engine, &client, "coins"), 2500);
+        assert_eq!(stage(engine, &client), REPORTED2);
+
+        let mut client = login(engine, "fris_second_bad", ENTERTAINED2);
+        op_npc(
+            engine,
+            &mut client,
+            1,
+            "fris_spymaster",
+            &[
+                "Yes, I am.",
+                "They are in a secluded bay, near Etceteria.",
+                "They will be given some fine ale and meat.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "coins"), 0);
+        assert_eq!(stage(engine, &client), SLUG2_BRIEFED);
+        no_errors(engine);
+    });
+}
+
+/// The King hands over the decree, the Burgher takes it, and the rites are asked in turn.
+#[test]
+fn decree_and_rites() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_decree", REPORTED2);
+        let t = talk_near(engine, &mut client, "fris_r_king", &[]);
+        tells(&t, "King Sorvott hands you a document.");
+        assert_eq!(held(engine, &client, "frisd_reciept"), 1);
+        assert_eq!(stage(engine, &client), DECREE_GIVEN);
+
+        talk_near(engine, &mut client, "fris_r_burgher", &[]);
+        assert_eq!(held(engine, &client, "frisd_reciept"), 0);
+        assert_eq!(stage(engine, &client), RITES_ARMOUR);
+
+        // Not yet: no armour.
+        talk_near(engine, &mut client, "fris_r_burgher", &[]);
+        assert_eq!(stage(engine, &client), RITES_ARMOUR);
+
+        // Thakkrad cures three hides at 5 coins each.
+        give_n(engine, &client, 0, "yak_hide", 3);
+        give_n(engine, &client, 1, "coins", 100);
+        talk_near(
+            engine,
+            &mut client,
+            "fris_r_engineer",
+            &["Cure my yak-hide, please.", "Cure all my hides."],
+        );
+        assert_eq!(held(engine, &client, "yak_hide"), 0);
+        assert_eq!(held(engine, &client, "yak_hide_cured"), 3);
+        assert_eq!(held(engine, &client, "coins"), 85);
+
+        give(engine, &client, 2, "yak_hide_armour_body");
+        give(engine, &client, 3, "yak_hide_armour_greaves");
+        talk_near(engine, &mut client, "fris_r_burgher", &[]);
+        assert_eq!(stage(engine, &client), RITES_SHIELD);
+
+        // The shield is not done yet.
+        talk_near(engine, &mut client, "fris_r_burgher", &[]);
+        assert_eq!(stage(engine, &client), RITES_SHIELD);
+
+        // Logs split on the stump, then the shield hammered together there.
+        let at = stump(engine);
+        give_n(engine, &client, 4, "arctic_pine_log", 5);
+        beside(engine, &mut client, at);
+        send_loc(engine, &mut client, 1, "iznot_shield_stump", at);
+        watch(engine, &mut client, 12);
+        assert_eq!(held(engine, &client, "arctic_pine_split"), 1);
+        assert_eq!(held(engine, &client, "arctic_pine_log"), 4);
+
+        give(engine, &client, 5, "rope");
+        give(engine, &client, 6, "nails_bronze");
+        give(engine, &client, 7, "hammer");
+        let stump_loc = id(engine, "loc", "iznot_shield_stump");
+        let log = id(engine, "obj", "arctic_pine_log");
+        client.op_loc_t(at.0, at.1, stump_loc, BACKPACK, 4, log);
+        watch(engine, &mut client, 12);
+        assert_eq!(held(engine, &client, "fremmenik_round_shield"), 1);
+        assert_eq!(held(engine, &client, "arctic_pine_log"), 2);
+        assert_eq!(held(engine, &client, "rope"), 0);
+        assert_eq!(held(engine, &client, "nails_bronze"), 0);
+        assert_eq!(held(engine, &client, "hammer"), 1);
+
+        talk_near(engine, &mut client, "fris_r_burgher", &[]);
+        assert_eq!(stage(engine, &client), HUNT_ASSIGNED);
         no_errors(engine);
     });
 }
