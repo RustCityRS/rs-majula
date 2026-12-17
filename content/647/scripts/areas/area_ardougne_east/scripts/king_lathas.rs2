@@ -1,6 +1,17 @@
 // 289's areas/area_ardougne_east/scripts/king_lathas.rs2 (the king is king_lathas in cache 786),
 // line for line but for what waits for Underground Pass and Regicide, noted where it is.
 [opnpc1,king_lathas]
+// Making History (transcript 2012-11, "Talking to King Lathas"): once Jorral has given his letter
+// the king offers the topic; no source for when the menu is shown, taken as while the letter
+// is out and the quest unfinished. The other topic is the king's own talk below.
+if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog >= ^making_history_trader_letter) {
+    def_int $topic = ~p_choice2("Jorral and the outpost", 1, "West Ardougne", 2);
+    if ($topic = 1) {
+        ~chatplayer("<p,neutral>Jorral and the outpost");
+        @making_history_lathas;
+    }
+    ~chatplayer("<p,neutral>West Ardougne");
+}
 if(%regicide_quest > ^regicide_not_started) {
     switch_int(%regicide_quest) {
         case ^regicide_complete :
@@ -127,3 +138,40 @@ if(%biohazard = ^biohazard_reported_elena) {
 ~chatnpc("<p,happy>Traveller, how are you managing down there?");
 ~chatplayer("<p,neutral>It's a pretty nasty place but I'm OK.");
 ~chatnpc("<p,neutral>Well keep up the good work.");
+
+// Making History: King Lathas and Jorral's letter (transcript 2012-11, "Talking to King Lathas").
+// Whether the letter is given when the backpack is full at the first hand-over is not in the
+// transcript: the stage is set and the lost-letter path (sourced full-pack line) gives it.
+[label,making_history_lathas]
+if (%makinghistory_trader_prog = ^making_history_trader_reply) {
+    if (inv_total(inv, makinghistory_letter2) > 0) {
+        ~chatnpc("<p,neutral>Have you taken that letter to Jorral yet?");
+        ~chatplayer("<p,neutral>I'm working on it!");
+        return;
+    }
+    ~chatplayer("<p,neutral>Excuse me sire, but I seem to have lost that letter you gave me.");
+    if (inv_total(bank, makinghistory_letter2) > 0) {
+        ~chatnpc("<p,angry>Liar! You've put it in your bank!");
+    }
+    if (inv_freespace(inv) = 0) {
+        ~chatnpc("<p,neutral>Well I would give you another letter if you had space to carry it.");
+        return;
+    }
+    ~chatnpc("<p,neutral>Very well, take another.");
+    inv_add(inv, makinghistory_letter2, 1);
+    return;
+}
+if (inv_total(inv, makinghistory_letter1) = 0) {
+    ~chatplayer("<p,neutral>Excuse me. I have been asked to give you from Jorral... Ooops, I had a letter, but I don't have it with me - be right back!");
+    return;
+}
+~chatplayer("<p,neutral>Excuse me. I have been asked to hand you this from Jorral at the outpost.");
+~chatnpc("<p,neutral>I see.");
+mes("The king reads the letter.");
+~chatnpc("<p,neutral>I had no idea that place had any value at all! All this about my great-grandfather and Jorral's plans to make it into a museum makes for a convincing case.");
+~chatplayer("<p,neutral>I am sure he only wants what is best.");
+~chatnpc("<p,neutral>Very well, I will comply with his request. Take this letter back to him with my kind regards.");
+inv_del(inv, makinghistory_letter1, 1);
+%makinghistory_trader_prog = ^making_history_trader_reply;
+inv_add(inv, makinghistory_letter2, 1);
+~chatplayer("<p,neutral>Thank you.");

@@ -21,6 +21,9 @@ if (%makinghistory_prog = ^making_history_started & %makinghistory_warr_prog = ^
 if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog = ^making_history_trader_letter) {
     @making_history_jorral_letter;
 }
+if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog = ^making_history_trader_reply) {
+    @making_history_jorral_deliver;
+}
 switch_int (%makinghistory_prog) {
     case ^making_history_not_started : @making_history_jorral_start;
     case ^making_history_started : @making_history_jorral_hub;
@@ -233,3 +236,34 @@ mes("Jorral reads through the journal.");
 inv_del(inv, makinghistory_journal, 1);
 %makinghistory_trader_prog = ^making_history_trader_done;
 @making_history_jorral_next;
+
+// Delivering the Good News (transcript, 2012-11; 2011 reward list: wiki revid 541990).
+[label,making_history_jorral_deliver]
+if (inv_total(inv, makinghistory_letter2) = 0) {
+    ~chatplayer("<p,neutral>I was given a letter to give to you from the king! But I seem to have lost it.");
+    ~chatnpc("<p,neutral>Perhaps he will give you another one.");
+    return;
+}
+~chatplayer("<p,neutral>I've been to see the king and he gave me this letter.");
+~chatnpc("<p,neutral>Quick, let me see.");
+mes("Jorral reads the letter.");
+~chatnpc("<p,neutral>Hurrah! Good work, you've done it. You've saved the outpost!");
+~chatplayer("<p,neutral>My pleasure.");
+~chatnpc("<p,neutral>I can now continue with my plans for this place. Thank you.");
+~fade_out;
+p_delay(2);
+~fade_in;
+~chatnpc("<p,neutral>Take a look at the artefacts in the new museum room. You may find something of interest.");
+queue(making_history_complete, 0, 0);
+
+// 3 quest points, 1,000 Crafting and 1,000 Prayer experience, 750 coins (2011 wiki revid 541990).
+// The scroll's text and picture are unsourced (listed for Tyler); the coins are given on the
+// scroll as on the other quests, the stage set first so a full backpack cannot undo the end.
+[queue,making_history_complete]
+inv_del(inv, makinghistory_letter2, 1);
+%makinghistory_prog = ^making_history_complete;
+inv_add(inv, coins, 750);
+stat_advance(crafting, 10000);
+stat_advance(prayer, 10000);
+session_log(^log_adventure, "Quest complete: Making History");
+~send_quest_complete2(^questlist_making_history, makinghistory_letter2, 200, ^making_history_questpoints, "You have completed Making History!", "1,000 Crafting XP|1,000 Prayer XP|750 coins");
