@@ -124,9 +124,9 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&
 }
 
 /// The map build a teleport waits on, then the rest of the talk.
-fn after_load(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+fn after_load(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str], max: usize) -> Conversation {
     client.send(ClientProt::MapBuildComplete, &[]);
-    let t = converse(engine, client, choices, 400);
+    let t = converse(engine, client, choices, max);
     assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
     t
 }
@@ -690,12 +690,12 @@ fn the_knights_talk_of_the_landing_party_and_tiffy_hears_the_report() {
             ],
         );
         // The player is sent to Port Sarim and the scene plays once the map is built.
-        let t = after_load(engine, &mut client, &[]);
+        let t = after_load(engine, &mut client, &[], 120);
         says(
             &t,
             &[
                 "Korasi! What's wrong? Where is everyone else?",
-                "Did you see what happened, lass?",
+                "Did you see what happened, lad?",
                 "She just appeared out of nowhere.",
                 "No ship has arrived with a contingent of Void Knights?",
                 "I've seen no Void Knight ships today.",
@@ -710,7 +710,7 @@ fn the_knights_talk_of_the_landing_party_and_tiffy_hears_the_report() {
         );
         assert_eq!(stage(engine, &client), 47);
         // And back to Falador Park.
-        let t = after_load(engine, &mut client, &[]);
+        let t = after_load(engine, &mut client, &[], 12);
         let _ = t;
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert!(c.x().abs_diff(PARK.0) <= 3 && c.z().abs_diff(PARK.1) <= 3, "back at the park: {c:?}");
@@ -744,7 +744,7 @@ fn tiffy_takes_an_empty_handed_player_to_hq() {
                 "Since you're not carrying anything, we can go right now.",
             ],
         );
-        let t = after_load(engine, &mut client, &[]);
+        let t = after_load(engine, &mut client, &[], 12);
         let _ = t;
         assert!(far_from_park(engine, &client), "in the HQ copy");
         let t = talk(engine, &mut client, "vkq1_sirtiffy", &[]);
@@ -773,7 +773,7 @@ fn tiffy_wants_everything_banked() {
 fn at_hq_korasi(engine: &mut Engine, name: &str, choices: &[&str]) -> (HarnessClient, Conversation) {
     let mut client = login(engine, name, PARK, 47, true);
     talk(engine, &mut client, "rd_teleporter_guy", &["Void Knights."]);
-    after_load(engine, &mut client, &[]);
+    after_load(engine, &mut client, &[], 12);
     let nid = npc(engine, &client, "vkq1_korasi_tkhq");
     talk_to(&mut client, nid);
     let t = converse(engine, &mut client, choices, 400);
