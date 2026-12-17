@@ -620,12 +620,25 @@ fn the_gardener_hands_over_the_shed_key_after_the_sewing() {
     runner::on_loaded_engine(|engine| {
         let mut client = ready(engine, "fenk_shedkey", 3);
         kit(engine, &client, &[], Some("amulet_of_ghostspeak"));
-        let talk = talk_near(
-            engine,
-            &mut client,
-            "fenk_gardener_multi_2",
-            &["Do you know where the key to the shed is?"],
-        );
+        let (nid, x, z, level) = npcs(engine, "fenk_gardener_multi_2")[0];
+        let tiles: Vec<(u16, u16)> = (1i16..=2)
+            .flat_map(|r| [(r, 0), (-r, 0), (0, r), (0, -r), (r, r), (-r, -r), (r, -r), (-r, r)])
+            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+            .filter(|&(ax, az)| walkable(ax, level, az))
+            .collect();
+        let mut talk = Conversation::default();
+        for at in tiles {
+            engine.harness_telejump(client.pid, at.0, level, at.1);
+            settle(engine, &mut client, 2);
+            talk_to(&mut client, nid);
+            talk = converse(engine, &mut client, &["Do you know where the key to the shed is?"], 8);
+            if !talk.texts.is_empty() {
+                let more = converse(engine, &mut client, &[], 300);
+                talk.texts.extend(more.texts);
+                break;
+            }
+        }
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
         assert!(talk.said("Got it right 'ere in my pocket"), "{:?}", talk.texts);
         assert_eq!(held(engine, &client, "fenk_shed_key"), 1, "{:?}", talk.texts);
         no_errors(engine);
