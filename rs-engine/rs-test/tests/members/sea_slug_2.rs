@@ -1013,7 +1013,7 @@ fn a_piece_out_of_place_leaves_the_stage_and_items() {
 // tests loop until each outcome shows.
 const ALL_RUNES: i32 = 13;
 
-fn stack_at(engine: &mut Engine, client: &HarnessClient, slot: u16, obj: &str, count: i32) {
+fn stack_at(engine: &mut Engine, client: &HarnessClient, slot: u16, obj: &str, count: u32) {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let id = engine.cache.objs.get_by_debugname(obj).unwrap().id;
     engine
