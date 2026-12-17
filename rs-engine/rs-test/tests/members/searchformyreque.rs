@@ -356,6 +356,41 @@ fn myreque_cyreg_wrong_answer_changes_nothing() {
     });
 }
 
+fn give_worn(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = obj(engine, name);
+    let inv = *engine.cache.invs.debugnames.get("worn").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, 1);
+}
+
+#[test]
+fn myreque_boat_needs_five_pouch_items_and_ring_of_charos_waives_fare() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_boat647", 20);
+        give(engine, &client, 0, "silver_sickle_blessed", 1);
+        give(engine, &client, 1, "druid_pouch", 4);
+        give(engine, &client, 2, "coins", 100);
+        // Four pouch items are not enough.
+        row_boat(engine, &mut client);
+        assert_eq!(get(engine, &client, "routequest"), 20, "four pouch items, no trip");
+        assert_eq!(held(engine, &client, "coins"), 100);
+
+        // Five are, and a worn Ring of charos (a) waives the fare.
+        give(engine, &client, 1, "druid_pouch", 5);
+        give_worn(engine, &client, 12, "ring_of_charos_unlocked");
+        row_boat(engine, &mut client);
+        assert_eq!(get(engine, &client, "routequest"), 25, "entered the Hollows");
+        assert_eq!(held(engine, &client, "coins"), 100, "no fare with the ring");
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
 /// View on the quest list's row (questlist_v4:quests) and the journal's first line (qj1).
 const QUEST_LIST: i32 = 190 << 16 | 18;
 const ROUTEQUEST_ROW: i32 = 65;
