@@ -838,8 +838,13 @@ fn the_queen_of_snow_in_the_ice_cave_is_found_helped_and_shown_a_sculpture() {
         // The Queen's cutscene (the npc stands by Lumbridge here: go back to it).
         stand_at(engine, &client, HOME.0, HOME.1);
         talk_to(&mut client, nid);
-        let scene = converse(engine, &mut client, &["Does this help?"], 200);
+        let mut scene = converse(engine, &mut client, &["Does this help?"], 200);
         assert!(scene.unanswered.is_none(), "{:?}", scene.unanswered);
+        // The fade to black ends the first read; the rest follows it.
+        for _ in 0..3 {
+            let more = converse(engine, &mut client, &[], 60);
+            scene.texts.extend(more.texts);
+        }
         for line in [
             "Yes. Yes, I think I can let go now.",
             "I've held on for longer than I should have, but still...this seems to be happening so quickly.",
