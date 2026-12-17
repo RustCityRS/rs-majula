@@ -1,0 +1,92 @@
+// ---- The mouse hole: nails, pendant ----
+// W: the player is shrunk into the witch's mouse hole and climbs the nails in its walls to the
+// pendant. No source gives the climb's animation, message or landing tile, so the player lands on
+// the nail's own square one level up or down.
+[oploc1,grim_mouse_hole_wall_climb_up]
+p_arrivedelay;
+p_telejump(movecoord(loc_coord, 0, 1, 0));
+
+[oploc1,grim_mouse_hole_wall_climb_down]
+p_arrivedelay;
+p_telejump(movecoord(loc_coord, 0, -1, 0));
+
+// grim_have_pendant is the loc's multivar: 0 shows the pendant, 1 the bare rock.
+[oploc1,grim_pendant_multi]
+if (%grim_have_pendant ! 0) {
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+inv_add(inv, grim_pendant, 1);
+%grim_have_pendant = 1;
+
+// ---- Returning the pendant ----
+[label,grim_miaz_pendant]
+~chatplayer("<p,neutral>I found your pendant, Princess Miazrqa!");
+~grim_miaz("<p,neutral>Oh, how wonderful! I'm so grateful.");
+~chatplayer("<p,neutral>Umm, your second-cousin has some very strange...creature she keeps.");
+~grim_miaz("<p,neutral>Oh yes. Those are her little darlings. I shudder to think what she might do if something were to happen to any of them.");
+~chatplayer("<p,neutral>Uh...Really?");
+~grim_miaz("<p,neutral>Oh yes. Why, only last month one of them got out for a wander and some horrid farmer attacked it with his ear!");
+~chatplayer("<p,neutral>With his ear?");
+~grim_miaz("<p,neutral>Indeed! Tried to choke the poor thing with it. Anyway, my cousin went into a frightful rage and turned that wretched farmer into one of his own chickens. We had a lovely roast meal that day. Happy memories...");
+~chatplayer("<p,neutral>I think I feel a little ill...");
+~grim_miaz("<p,neutral>Oh dear, I hope you're not coming down with something. Now, can I have the pendant please?");
+~chatplayer("<p,neutral>Will you agree to let Rupert go free?");
+~grim_miaz("<p,neutral>Of course. The pendant means more to me than anything.");
+~chatplayer("<p,neutral>Ok, here you are.");
+inv_del(inv, grim_pendant, 1);
+~grim_miaz("<p,neutral>Thank you brave adventurer. I will release the dwarf now.");
+~mesbox("The princess looks pleased...");
+~mesbox("(Sound of heavy footsteps)");
+%grim_dwarfquest = 6;
+%grim_dwarf_vis_tower = 1;
+~chatnpc_specific("Rupert the Beard", grim_rupert_visible_intower, "<p,neutral>By Saradomin! My armour was on the stairs up there!");
+~chatnpc_specific("Rupert the Beard", grim_rupert_visible_intower, "<p,neutral>That's better!");
+~chatnpc_specific("Rupert the Beard", grim_rupert_visible_intower, "<p,neutral>Aha! Sweet freedom! It's good to be alive, old sweet shop! Thank you for freeing me, Player.");
+
+// ---- Rupert's helmet ----
+[label,grim_rupert_helmet]
+~grim_rupert("<p,neutral>Thank you, Player. You've done a great service for me and the dwarves and gnomes.");
+~chatplayer("<p,neutral>I'm just happy I could help...hey! What happened to your long beard? Where did it go?");
+~grim_rupert("<p,neutral>Hah! Don't fret, old penny whistle! It's still here. The front of my armour was specially crafted to allow my beard to fold up inside. Do you see?");
+~chatplayer("<p,neutral>Oh yes! I can see it now. That's pretty clever!");
+~grim_rupert("<p,neutral>Indeed it is, old cheese! Now allow me to reward you in some way. All I have is my armour, but you are welcome to take any piece of it that you wish.");
+~chatplayer("<p,neutral>Please could I have the helmet?");
+~grim_rupert("<p,neutral>Of course, of course. Here you go, old pumpkin.");
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+inv_add(inv, grim_helmet, 1);
+%grim_given_helmet = 1;
+%grim_dwarfquest = 7;
+~chatplayer("<p,neutral>So what will you be doing now, Rupert?");
+~grim_rupert("<p,neutral>Thanks to you I can carry on my investigations. Good show, old brussels sprout!");
+~chatplayer("<p,neutral>I'm glad I could help.");
+
+// ---- Investigation ----
+[label,grim_miaz_investigation]
+~chatplayer("<p,neutral>Princess Miazrqa, I found out what your cousin is up to.");
+~grim_miaz("<p,neutral>Really? You know, I have always wondered. She's ever so secretive and never tells me anything. I was hoping she might tell me when I saw her next.");
+~chatplayer("<p,neutral>So you didn't know that she kidnaps poor defenceless gnomes?");
+~grim_miaz("<p,neutral>What?! Never! That's absolutely awful! How could she? Oh, that's just so...so...mean!");
+~chatplayer("<p,neutral>I thought so too.");
+~grim_miaz("<p,neutral>It's quite hard to believe. Do you have any proof?");
+~chatplayer("<p,neutral>Yes. There is a gnome in her basement right now!");
+~grim_miaz("<p,neutral>How horrid! Well, when I see her I will tell her exactly what I think. Thank you for telling me all this, Player.");
+~chatplayer("<p,neutral>You know, Rupert - the dwarf here - is trying to put a stop to what's going on, I am sure he could use your help.");
+~grim_miaz("<p,neutral>Really? You may tell him that I will help in any way that I can.");
+~chatplayer("<p,neutral>Great! Thanks.");
+%grim_dwarfquest = 8;
+
+[label,grim_rupert_investigation]
+~chatplayer("<p,neutral>Rupert, I told Miazrqa about what the witch was doing and she was horrified by it.");
+~grim_rupert("<p,neutral>I'm not surprised, old kiwi. It's a pretty ghastly business with all this kidnapping gnomes and dwarves.");
+~chatplayer("<p,neutral>Yes. Miazrqa has said she would like to help you with your investigations and that you can use this tower as your base of operations if you want.");
+~grim_rupert("<p,neutral>Really? That's just fantastic! You are certainly full of surprises, Player. Good show!");
+~chatplayer("<p,neutral>Well, I had better be going for now. Good luck.");
+~grim_rupert("<p,neutral>And to you, my friend. And to you.");
+%grim_dwarfquest = 9;

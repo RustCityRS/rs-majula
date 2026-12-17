@@ -225,6 +225,12 @@ if (%grim_dwarfquest < 4) {
 if (%grim_dwarfquest = 4) {
     @grim_rupert_report;
 }
+if (%grim_dwarfquest = 6) {
+    @grim_rupert_helmet;
+}
+if (%grim_dwarfquest = 8) {
+    @grim_rupert_investigation;
+}
 ~displaymessage(^dm_default);
 
 [label,grim_rupert_explain]
@@ -321,6 +327,13 @@ switch_int (%grim_dwarfquest) {
         ~chatplayer("<p,neutral>Please can you repeat that last bit? A flock of noisy birds flew overhead there and I couldn't hear you.");
         ~grim_miaz("<p,neutral>I see. How ghastly. Let me continue.");
         @grim_miaz_menu;
+    case 5 :
+        if (inv_total(inv, grim_pendant) > 0) {
+            @grim_miaz_pendant;
+        }
+        ~displaymessage(^dm_default);
+    case 7 :
+        @grim_miaz_investigation;
     case default :
         ~displaymessage(^dm_default);
 }

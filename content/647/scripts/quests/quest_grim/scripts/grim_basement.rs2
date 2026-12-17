@@ -198,4 +198,8 @@ if (~lore_has_familiar = true) {
 }
 inv_setslot(inv, last_slot, vial_empty, 1);
 %grim_small = 1;
+// The pendant's rock resets only for a player who has lost it (reset rule is ours; no source).
+if (inv_total(inv, grim_pendant) = 0 & %grim_dwarfquest < 6) {
+    %grim_have_pendant = 0;
+}
 p_telejump(0_35_86_34_24);
