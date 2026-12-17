@@ -20,7 +20,7 @@ if (inv_total(inv, chisel) < 1 | inv_total(inv, slug2_crystal_ball) < 1) {
     ~displaymessage(^dm_default);
     return;
 }
-def_namedobj $essence = blankrune;
+def_obj $essence = blankrune;
 if (inv_total(inv, blankrune) < 1) {
     $essence = blankrune_high;
     if (inv_total(inv, blankrune_high) < 1) {
