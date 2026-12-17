@@ -72,7 +72,7 @@ loc_add(^eagles_peak_trap_coord, eaglepeak_net_trap_inactive, 0, centrepiece_str
 [oploc1,eaglepeak_net_trap_inactive]
 %eaglepeak_puzzle3_allwinches = 0;
 %eaglepeak_puzzle3_nettrap = 1;
-loc_change(eaglepeak_net_trap_trigger, 5);
+loc_change(eaglepeak_net_trap_trigger, 100);
 p_delay(5);
 if (loc_find(^eagles_peak_trap_coord, eaglepeak_net_trap_trigger) = true) {
     loc_change(eaglepeak_net_trap_active, 300);
