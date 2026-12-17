@@ -1,0 +1,120 @@
+// The Tale of the Muspah, part 1: Erjolf outside the cave, the way in and the first jump.
+// Sources: T13 = the OSRS wiki's transcript, rev 7135674 (2013); TC = the current transcript (2020s);
+// C = cache 786 (quest config 18, quest list row 150, npcs 7404 and 7462, locs 42793 42891 and the
+// weir's flat rocks, maps l42_58, n42_58 and l53_86). The 2011 dialogue is not on video that we
+// have: T13 and TC are the nearest dated sources, each line marked with the one that has it.
+// No source found: any chathead expression; every line uses the neutral one.
+// No source found: the "Quest Overview" screen the transcripts open before "Accept Quest" / "Not
+// Right Now"; it is a two-option choice here. The Fremennik Name Erjolf uses after The Fremennik
+// Trials (T13 header note). The fade out and in as the cave is entered (T13, TC).
+
+// 2011's: C: npc 7404, the outside Erjolf, is a multinpc (as Pikkupstix's 6988) whose triggers are
+// its own type's; its stages 0 and 5 show npc 7462, the cave's Erjolf, so both share the talk.
+[opnpc1,mah1_erjolf_outside_multi]
+@muspah_erjolf_talk;
+
+[opnpc1,mah1_erjolf]
+@muspah_erjolf_talk;
+
+[label,muspah_erjolf_talk]
+switch_int (%mah1_quest) {
+    case ^muspah_not_started : @muspah_erjolf_secret;
+    case ^muspah_started : @muspah_erjolf_follow;
+    case ^muspah_entered_cave : @muspah_erjolf_jump;
+    case ^muspah_crossed_stream, ^muspah_offered_help, ^muspah_learned_rafts, ^muspah_tools_given : @muspah_erjolf_water_ice;
+    case ^muspah_ice_melted : @muspah_erjolf_shock_thaw;
+    case default : @muspah_erjolf_research;
+}
+
+[label,muspah_erjolf_secret]
+// T13, TC: "Erjolf's Secret".
+~chatnpc("<p,neutral>Incredible! This'll show them!");
+~chatplayer("<p,neutral>Hello?");
+~chatnpc("<p,neutral>Oh! Hello there.");
+~chatplayer("<p,neutral>You seem rather excited about something.");
+~chatnpc("<p,neutral>Who, me? No, I'm not excited about anything. I certainly haven't found anything amazing inside the caves here.");
+~chatplayer("<p,neutral>You won't mind if I have a look inside the cave, then.");
+~chatnpc("<p,neutral>Just you hold on a minute. I know what you adventurers are like, you'll wander in there and decide that anything you find is yours to take.");
+// T13, TC: the quest overview's two buttons.
+def_int $option = ~p_choice2("Accept Quest", 1, "Not Right Now", 2);
+if ($option = 2) {
+    return;
+}
+// TC: the requirements message, in red, and a pop-up. 2011's: C: struct_696's four skills.
+if (stat_base(firemaking) < ^muspah_req_firemaking | stat_base(mining) < ^muspah_req_mining | stat_base(magic) < ^muspah_req_magic | stat_base(woodcutting) < ^muspah_req_woodcutting) {
+    mes("You do not meet the requirements to start : 'The Tale of the Muspah'.");
+    return;
+}
+~chatplayer("<p,neutral>I thought there was nothing in the caves to get excited about.");
+if (gender() = 0) {
+    ~chatnpc("<p,neutral>Alright, grandpa, you caught me out! If you promise to keep it a secret, I'll show you what I've found.");
+} else {
+    ~chatnpc("<p,neutral>Alright, grandma, you caught me out! If you promise to keep it a secret, I'll show you what I've found.");
+}
+def_int $secret = ~p_choice2("Okay, your secret is safe with me.", 1, "No thanks, I don't like secrets.", 2);
+if ($secret = 2) {
+    // TC: the decline replies (T13 has the choice only).
+    ~chatplayer("<p,neutral>No thanks, I don't like secrets.");
+    ~chatnpc("<p,neutral>Then, in the name of the Fremennik people, I shall not let you enter the cave!");
+    ~chatplayer("<p,neutral>(I wonder what he's hiding down there?)");
+    ~chatnpc("<p,neutral>Well, you can carry on wondering.");
+    return;
+}
+~chatplayer("<p,neutral>Okay, your secret is safe with me.");
+~chatnpc("<p,neutral>Great! Then follow me into the caves to see something amazing!");
+~muspah_set_progress(^muspah_started);
+
+// Spoken again before going in (T13: the line that ends the accept).
+[label,muspah_erjolf_follow]
+~chatnpc("<p,neutral>Great! Then follow me into the caves to see something amazing!");
+
+// The cave Erjolf, across the stream (T13, TC: "The Cave").
+[label,muspah_erjolf_jump]
+~chatnpc("<p,neutral>Hey, over here! Jump across the stream to reach me. The flat rock is a good jumping point.");
+
+[proc,muspah_set_progress](int $stage)
+%mah1_quest = $stage;
+~send_quest_progress(^questlist_muspah, %mah1_quest, ^muspah_complete);
+
+// 2011's: C: loc 42793, "Cave opening" (Enter), on the surface at 2737,3729.
+// No source found: stage 5 as the way in (T13: Erjolf lets the player follow only once the secret
+// is kept); what the opening does for a player who has not kept it (the decline line stands in).
+[oploc1,cave_opening_42793]
+if (%mah1_quest < ^muspah_started) {
+    ~chatnpc_specific("Erjolf", mah1_erjolf, "<p,neutral>Then, in the name of the Fremennik people, I shall not let you enter the cave!");
+    return;
+}
+p_teleport(^muspah_cave_arrival);
+if (%mah1_quest = ^muspah_started) {
+    ~muspah_set_progress(^muspah_entered_cave);
+    p_delay(1);
+    ~chatnpc_specific("Erjolf", mah1_erjolf, "<p,neutral>Hey, over here! Jump across the stream to reach me. The flat rock is a good jumping point.");
+}
+
+// 2011's: C: loc 42891, "Leave-cave", at 3420,5509.
+[oploc1,mah1_entrance_cave_to_surface]
+p_teleport(^muspah_surface_return);
+
+// 2011's: C: the weir's two flat rocks, "Jump". T13, TC: the jump's own line is Erjolf's "Come on,
+// we're nearly there." once across.
+// No source found: the jump's animation timing (the Karamja stepping stone's is borrowed), and the
+// crossing from the northern rock to the southern.
+[oploc1,mah1_rock_flat_agility_weir_north]
+if (%mah1_quest < ^muspah_entered_cave) {
+    return;
+}
+p_stopaction;
+~agility_exactmove(human_steppingstonejump, 20, 2, coord, ^muspah_rock_south, 48, 60, ^exact_north, false);
+p_teleport(^muspah_rock_south);
+if (%mah1_quest = ^muspah_entered_cave) {
+    ~muspah_set_progress(^muspah_crossed_stream);
+}
+~chatnpc_specific("Erjolf", mah1_erjolf, "<p,neutral>Come on, we're nearly there.");
+
+[oploc1,mah1_rock_flat_agility_weir_south]
+if (%mah1_quest < ^muspah_entered_cave) {
+    return;
+}
+p_stopaction;
+~agility_exactmove(human_steppingstonejump, 20, 2, coord, ^muspah_rock_north, 48, 60, ^exact_south, false);
+p_teleport(^muspah_rock_north);

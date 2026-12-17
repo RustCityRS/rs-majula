@@ -1,0 +1,29 @@
+// The Tale of the Muspah's journal, View on the quest list's row 150 (quest_list.rs2).
+// 2011's: cache 786 has the quest's list row and requirements only; the journal's words are not in
+// it. The wording below is the OSRS wiki's journal (rev 31961386, 2020), not 2011-confirmed.
+// No source found: the wording of the not-started entry, and which stages each later entry
+// belongs to (the later parts add theirs).
+[label,questlist_muspah]
+def_string $text;
+if (%mah1_quest = ^muspah_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Erjolf @dbl@outside the cave in the @red@Rellekka Hunter area@dbl@. I will need @red@6 Firemaking@dbl@, @red@8 Mining@dbl@, @red@10 Magic @dbl@and @red@10 Woodcutting@dbl@.";
+} else if (%mah1_quest = ^muspah_complete) {
+    $text = "@red@QUEST COMPLETE!";
+} else if (%mah1_quest >= ^muspah_ali_ice) {
+    // Journal 2020 wiki, not 2011-confirmed (the wording is ours from the transcripts).
+    $text = "@dbl@Ali the Wise told me to bore four cut @red@sapphires @dbl@into the ice around the Muspah with a @red@knife@dbl@ and cast @red@Enchant Sapphire @dbl@on each, with four @red@cosmic runes @dbl@and four @red@water runes@dbl@.";
+} else if (%mah1_quest >= ^muspah_statue_dug) {
+    $text = "@dbl@I dug the statue out of the sand east of the @red@Desert Mining Camp @dbl@and met @red@Ali the Wise @dbl@there. I should speak to him about the statue.";
+} else if (%mah1_quest >= ^muspah_described) {
+    $text = "@dbl@The @red@natural historian @dbl@told me of a statue in the @red@Kharidian Desert @dbl@east of the Desert Mining Camp. I should take a @red@spade @dbl@and dig for it.";
+} else if (%mah1_quest >= ^muspah_historian_sent) {
+    $text = "@dbl@I should find the @red@natural historian @dbl@at the @red@Trollweiss Hunter Area @dbl@and describe the creature to him.";
+} else if (%mah1_quest >= ^muspah_ice_melted) {
+    // Journal 2020 wiki, not 2011-confirmed.
+    $text = "@dbl@I have melted the ice in the middle of the pool. @red@Erjolf @dbl@wants me to speak to him about the frozen creature that was inside.";
+} else if (%mah1_quest >= ^muspah_crossed_stream) {
+    $text = "@dbl@I have crossed the stream. @red@Erjolf @dbl@wants to melt the ice in the middle of the pool. I should speak to him, take @red@driftwood @dbl@and make @red@fire rafts @dbl@with a @red@knife@dbl@, then launch them with a @red@tinderbox@dbl@.";
+} else {
+    $text = "@dbl@I promised to keep @red@Erjolf@dbl@'s secret so he led me into the @red@cave@dbl@. I should follow him through the cave then speak to him.";
+}
+~quest_journal("The Tale of the Muspah", $text);

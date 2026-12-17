@@ -1,0 +1,310 @@
+// The Tale of the Muspah, part 2: Erjolf's "Water and Ice" and "Shock and Thaw", the driftwood, the
+// fire rafts and the twelve pieces of ice.
+// Sources: T13 = OSRS wiki transcript rev 7135674 (2013); TC = the current transcript (2026, not
+// 2011-confirmed; each line from it only is marked TC); C = cache 786 (locs 42803 driftwood pile,
+// 42800-42802 ice mounds, 42796-42798 blockades, objs mah1_driftwood / mah1_fire_raft, npc 7452, the
+// twelve mah1_ice_solid_* varbits 6062-6073 and mah1_icemelt_stream_open_* 6051-6053).
+// No source found: any chathead expression (neutral used); the Fremennik Name and the lines before /
+// after The Fremennik Trials (T13 only has the completed branch; the quest is not built, so the
+// check cannot be made and no Trials branch is used); the camera shots and Erjolf's walks while he
+// explains (TC "Qact"s); which stream, raft position or tile melts which piece of ice (see
+// muspah_melt_one); that rafts drift towards an unblocked stream; the ice pieces' places (cache has
+// the locs mah1_melt_ice_*, not placed on the map).
+
+// "Water and Ice" and "Talking to Erjolf again": the cave Erjolf's menu from stage 10.
+[label,muspah_erjolf_water_ice]
+~chatnpc("<p,neutral>See the ice there, in the middle of the pool? There's something in there. Earlier, when the ice was clearer, I could see spikes. Perhaps it's some long-lost armour! Whatever it is, this could be just what I need to get me through the Fremennik Trials!");
+def_boolean $trials = false;
+while (true) {
+    def_int $option;
+    if (%mah1_quest >= ^muspah_learned_rafts) {
+        // TC: "Talking to Erjolf again".
+        $option = ~p_choice4("Why are you excited about the ice?", 1, "I need some tools to melt the ice.", 4, "Can you remind me how to melt the ice?", 5, "Never mind.", 3);
+    } else if ($trials = true | %mah1_quest = ^muspah_offered_help) {
+        $option = ~p_choice4("Why are you excited about the ice?", 1, "Perhaps I can help with your Trials.", 2, "I'm ready to learn how to melt the ice.", 6, "Never mind.", 3);
+    } else {
+        $option = ~p_choice3("Why are you excited about the ice?", 1, "Tell me more about your Trials.", 7, "Never mind.", 3);
+    }
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>Why are you excited about the ice?");
+        // TC.
+        ~chatnpc("<p,neutral>There's something in there, I caught a glimpse of it earlier, before the ice frosted over. I'm sure I saw spikes, it was like a fearsome piece of armour.");
+        ~chatplayer("<p,neutral>Why is that important to you?");
+        ~chatnpc("<p,neutral>If I can find something that impresses the Council then I'll pass the Trials and become a man!");
+    } else if ($option = 7) {
+        ~chatplayer("<p,neutral>Tell me more about your Trials.");
+        ~chatnpc("<p,neutral>I'm proving my worth to my kinsfolk. The Fremennik Trials! Once completed, I will have come of age. I'm having some trouble with some of the tasks, though. I was set a maze task yesterday. I spent all day in there and still couldn't find the way out. I never did have a good sense of direction. I'm sure that if I can get whatever's in the ice it would help me prove my worth. Perhaps it won't even matter that I'm having trouble with Swensen's maze!");
+        $trials = true;
+    } else if ($option = 2) {
+        ~chatplayer("<p,neutral>Perhaps I can help with your Trials.");
+        ~chatnpc("<p,neutral>You know, I was hoping you would say that. Not that I couldn't do it on my own, you know. It's just that I can see you want to help so much.");
+        ~chatplayer("<p,neutral>Er... well, if you'd rather-");
+        ~chatnpc("<p,neutral>No! It's settled. You'll help me.");
+        ~chatplayer("<p,neutral>Okay, what do I need to do?");
+        ~chatnpc("<p,neutral>We need to somehow melt the ice in the middle of the pool. I've had a think about it, and I've come up with a way! I'll show you when you're ready.");
+        if (%mah1_quest < ^muspah_offered_help) {
+            ~muspah_set_progress(^muspah_offered_help);
+        }
+    } else if ($option = 6) {
+        ~chatplayer("<p,neutral>I'm ready to learn how to melt the ice.");
+        ~muspah_explain_rafts;
+        return;
+    } else if ($option = 4) {
+        ~chatplayer("<p,neutral>I need some tools to melt the ice.");
+        ~muspah_give_tools;
+    } else if ($option = 5) {
+        ~chatplayer("<p,neutral>Can you remind me how to melt the ice?");
+        ~chatnpc("<p,neutral>Sure! Now listen carefully...");
+        ~muspah_explain_rafts;
+        return;
+    } else {
+        ~chatplayer("<p,neutral>Never mind.");
+        return;
+    }
+}
+
+// TC: the tools asked for again; a tool the player already has is not given twice.
+[proc,muspah_give_tools]
+if (inv_total(inv, knife) > 0 & inv_total(inv, spade) > 0 & inv_total(inv, tinderbox) > 0) {
+    ~chatnpc("<p,neutral>Actually, you seem to have all the tools you need for melting the ice already.");
+    return;
+}
+if (inv_total(inv, knife) < 1) {
+    inv_add(inv, knife, 1);
+}
+if (inv_total(inv, spade) < 1) {
+    inv_add(inv, spade, 1);
+}
+if (inv_total(inv, tinderbox) < 1) {
+    inv_add(inv, tinderbox, 1);
+}
+~chatnpc("<p,neutral>There you go, now you have all you need to start melting the ice.");
+~chatplayer("<p,neutral>Thanks!");
+if (%mah1_quest < ^muspah_tools_given) {
+    ~muspah_set_progress(^muspah_tools_given);
+}
+
+// T13, TC: the explanation. The stage moves on only once it has been heard to the end (TC: if he
+// is interrupted he says "Hey! Pay attention next time. I'm trying to show you what to do.").
+[proc,muspah_explain_rafts]
+~chatnpc("<p,neutral>Great! Now listen carefully...");
+~chatnpc("<p,neutral>We're going to melt the ice in the middle of the pool using an old Fremennik tradition... making boats and setting fire to them! We won't need full-sized boats, of course, a simple raft will do. Then we can light them, and set them in the pool so they drift out to the ice in the middle!");
+~chatplayer("<p,neutral>You want me to build rafts then set them on fire and launch them?");
+~chatnpc("<p,neutral>Got it in one!");
+~chatnpc("<p,neutral>First I'll show you how to build a raft.");
+~chatnpc("<p,neutral>Take a piece of driftwood from one of these piles to make a fire raft.");
+~chatnpc("<p,neutral>Watch carefully how I make them. I just take this knife... ...and use it with some driftwood, like this...");
+~chatnpc("<p,neutral>...and you get a fire raft! Now to launch it. You need a tinderbox to do this.");
+~chatnpc("<p,neutral>There she goes! We just need to figure out how to get the rafts to the ice in the middle. Let's look around the cave. So, here's the ice in the middle of the pool with water flowing around it. If you watch the ice falling in to the pool you can see how the water is flowing. There are four streams around the pool. You can block or clear some streams to adjust the flow.");
+~chatnpc("<p,neutral>This is the north stream. Water flows into the pool from here. This is the only stream that feeds the pool.");
+~chatnpc("<p,neutral>This is the west stream. Water flows out of the pool, as long as the stream is unblocked. If it is unblocked then nearby fire rafts will move towards it.");
+~chatnpc("<p,neutral>This is the south stream. Water flows out of the pool here, just like the west stream.");
+~chatnpc("<p,neutral>This is the east stream. Guess what? It's just like the west and south streams. Water flows out of it!");
+~chatnpc("<p,neutral>Here's one last tip for you... I can't work out how to melt all the ice, but... If you launch several fire rafts at once, they'll come to rest against each other. That means you'll be able to melt pieces of ice which look difficult to reach by launching several rafts at once. Well, hop to it then! Make some rafts, change the current, and melt the ice.");
+if (%mah1_quest < ^muspah_learned_rafts) {
+    ~muspah_set_progress(^muspah_learned_rafts);
+    // The twelve pieces start solid.
+    ~muspah_ice_reset;
+}
+
+[proc,muspah_ice_reset]
+%mah1_ice_solid_nne = 1;
+%mah1_ice_solid_ne = 1;
+%mah1_ice_solid_ene = 1;
+%mah1_ice_solid_ese = 1;
+%mah1_ice_solid_se = 1;
+%mah1_ice_solid_sse = 1;
+%mah1_ice_solid_ssw = 1;
+%mah1_ice_solid_sw = 1;
+%mah1_ice_solid_wsw = 1;
+%mah1_ice_solid_wnw = 1;
+%mah1_ice_solid_nw = 1;
+%mah1_ice_solid_nnw = 1;
+
+// No source found: which piece a raft melts. The cache gives twelve pieces and a bit each, but no
+// routing; each raft melts the next piece still solid, clockwise from the north-north-east one.
+[proc,muspah_melt_one]
+if (%mah1_ice_solid_nne = 1) {
+    %mah1_ice_solid_nne = 0;
+    return;
+}
+if (%mah1_ice_solid_ne = 1) {
+    %mah1_ice_solid_ne = 0;
+    return;
+}
+if (%mah1_ice_solid_ene = 1) {
+    %mah1_ice_solid_ene = 0;
+    return;
+}
+if (%mah1_ice_solid_ese = 1) {
+    %mah1_ice_solid_ese = 0;
+    return;
+}
+if (%mah1_ice_solid_se = 1) {
+    %mah1_ice_solid_se = 0;
+    return;
+}
+if (%mah1_ice_solid_sse = 1) {
+    %mah1_ice_solid_sse = 0;
+    return;
+}
+if (%mah1_ice_solid_ssw = 1) {
+    %mah1_ice_solid_ssw = 0;
+    return;
+}
+if (%mah1_ice_solid_sw = 1) {
+    %mah1_ice_solid_sw = 0;
+    return;
+}
+if (%mah1_ice_solid_wsw = 1) {
+    %mah1_ice_solid_wsw = 0;
+    return;
+}
+if (%mah1_ice_solid_wnw = 1) {
+    %mah1_ice_solid_wnw = 0;
+    return;
+}
+if (%mah1_ice_solid_nw = 1) {
+    %mah1_ice_solid_nw = 0;
+    return;
+}
+if (%mah1_ice_solid_nnw = 1) {
+    %mah1_ice_solid_nnw = 0;
+}
+
+[proc,muspah_ice_left]()(int)
+return(calc(%mah1_ice_solid_nne + %mah1_ice_solid_ne + %mah1_ice_solid_ene + %mah1_ice_solid_ese + %mah1_ice_solid_se + %mah1_ice_solid_sse + %mah1_ice_solid_ssw + %mah1_ice_solid_sw + %mah1_ice_solid_wsw + %mah1_ice_solid_wnw + %mah1_ice_solid_nw + %mah1_ice_solid_nnw));
+
+// 2011's: C: loc 42803, "Driftwood" (Take); obj mah1_driftwood.
+[oploc1,mah1_driftwood_pile]
+if (%mah1_quest < ^muspah_learned_rafts) {
+    mes("You have no need of driftwood yet.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+anim(human_pickuptable, 0);
+p_delay(1);
+inv_add(inv, mah1_driftwood, 1);
+mes("You take a piece of driftwood from the pile.");
+
+// 2011's: C: obj "Driftwood" iop1 "Make-fireraft"; T13: Erjolf uses his knife with it.
+[opheld1,mah1_driftwood]
+if (inv_total(inv, knife) < 1) {
+    mes("You need a knife to make a fire raft.");
+    return;
+}
+inv_del(inv, mah1_driftwood, 1);
+inv_add(inv, mah1_fire_raft, 1);
+mes("You carve the driftwood into a fire raft.");
+
+[opheldu,mah1_driftwood]
+if (last_useitem = knife) {
+    inv_del(inv, mah1_driftwood, 1);
+    inv_add(inv, mah1_fire_raft, 1);
+    mes("You carve the driftwood into a fire raft.");
+}
+
+// 2011's: C: obj "Fire raft" iop1 "Launch"; T13: it needs a tinderbox and is launched on the pool.
+[opheld1,mah1_fire_raft]
+if (%mah1_quest < ^muspah_learned_rafts | %mah1_quest >= ^muspah_ice_melted) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (inzone(^muspah_cave_zone_sw, ^muspah_cave_zone_ne, coord) = false) {
+    mes("You need to launch the raft onto the pool in the cave.");
+    return;
+}
+if (inv_total(inv, tinderbox) < 1) {
+    mes("You need a tinderbox to light the fire raft.");
+    return;
+}
+inv_del(inv, mah1_fire_raft, 1);
+mes("You light the raft and launch it onto the water.");
+// C: npc 7452, "Fire raft".
+npc_add(^muspah_pool_tile, mah1_burning_raft_npc, 5);
+p_delay(2);
+~muspah_melt_one;
+if (~muspah_ice_left = 0) {
+    // TC: the leftovers are discarded.
+    if (inv_total(inv, mah1_driftwood) > 0 | inv_total(inv, mah1_fire_raft) > 0) {
+        inv_del(inv, mah1_driftwood, inv_total(inv, mah1_driftwood));
+        inv_del(inv, mah1_fire_raft, inv_total(inv, mah1_fire_raft));
+        mes("Now that you've melted the ice you discard your fire rafts and driftwood.");
+    }
+    ~muspah_set_progress(^muspah_ice_melted);
+    ~chatnpc_specific("Erjolf", mah1_erjolf, "<p,neutral>Well done, outerlander! You've melted the ice! Come and speak to me when you have a moment.");
+} else {
+    mes("The raft drifts out and the ice in the pool melts a little.");
+}
+
+// 2011's: C: the ice mounds (42800-42802) "Block-stream" and the blockades (42796-42798)
+// "Unblock-stream" are multilocs on mah1_icemelt_stream_open_{east,west,south}: shown blocked at 0.
+// No source found: the raft routing that uses them; they only set the stream bits.
+[oploc1,mah1_block_ice_east]
+%mah1_icemelt_stream_open_east = 0;
+[oploc1,mah1_block_ice_west]
+%mah1_icemelt_stream_open_west = 0;
+[oploc1,mah1_block_ice_south]
+%mah1_icemelt_stream_open_south = 0;
+[oploc1,mah1_boulder_blockade_2x3]
+// The three blockades share one loc; told apart by where they stand in l53_86 (east 52,39, west
+// 8,40, south 35,27).
+if (coordx(loc_coord) < 20) {
+    %mah1_icemelt_stream_open_west = 1;
+} else if (coordx(loc_coord) > 45) {
+    %mah1_icemelt_stream_open_east = 1;
+} else {
+    %mah1_icemelt_stream_open_south = 1;
+}
+
+// T13, TC: "Shock and Thaw" (Erjolf after the ice is melted, stage 30).
+[label,muspah_erjolf_shock_thaw]
+~chatnpc("<p,neutral>Oh, it isn't a piece of armour at all!");
+~chatplayer("<p,neutral>A frozen monster...");
+~chatnpc("<p,neutral>I wonder how it got in there.");
+~chatplayer("<p,neutral>Perhaps it got trapped in an avalanche.");
+~chatnpc("<p,neutral>But... something's not right.");
+~chatnpc("<p,neutral>The ice closest to it hasn't melted, not even a bit. Is it some kind of magic?");
+~chatnpc("<p,neutral>And I don't think I've ever heard of a creature like this before. Not even in stories!");
+~chatplayer("<p,neutral>So... you leave it alone and get on with the Trials?");
+~chatnpc("<p,neutral>Not a chance! If I could get some kind of trophy from it, that'd impress everyone!");
+~chatnpc("<p,neutral>The whole Council would vote in my favour, I'd pass the Trials straight away!");
+while (true) {
+    def_int $option = ~p_choice3("What do you make of the creature in the ice?", 1, "What should we do now?", 2, "Never mind.", 3);
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>What do you make of the creature in the ice?");
+        ~chatnpc("<p,neutral>Well, I'm a bit disappointed that it's not some flashy armour. But at least it's impressive!");
+        ~chatnpc("<p,neutral>If I can just get a trophy from it... but...");
+        ~chatnpc("<p,neutral>It's odd that there's still ice around the creature. Perhaps we need some specialist help here.");
+    } else if ($option = 2) {
+        ~chatplayer("<p,neutral>What should we do now?");
+        ~chatnpc("<p,neutral>Hey, I know who we can ask about the frozen creature.");
+        ~chatnpc("<p,neutral>A natural historian from a museum is in the area, looking for yetis.");
+        ~chatnpc("<p,neutral>Now, where did I see him last...");
+        ~chatnpc("<p,neutral>Oh, yes! Up at the Trollweiss Hunter Area! Apparently he's trying to research yetis for the museum in Varrock.");
+        ~chatnpc("<p,neutral>I doubt he's having much luck, though: no one will help him find them because he's an outerlander!");
+        ~chatplayer("<p,neutral>So I should go to the Trollweiss Hunter Area and speak to this natural historian?");
+        ~chatnpc("<p,neutral>Yes. I'd go, but I must stay here and guard the cave. I don't want anyone else getting my trophy!");
+        ~chatplayer("<p,neutral>I guess I'll be going to find the natural historian on my own, then.");
+        ~chatnpc("<p,neutral>Before you go to find the natural historian, take a good look at the creature.");
+        ~chatnpc("<p,neutral>You'll need to describe it to him so he can tell us more about it.");
+        def_int $look = ~p_choice2("Yes, look at the creature.", 1, "No, I'll look later.", 2);
+        if ($look = 1) {
+            // TC: the camera pans over the creature (no source for its shot).
+            ~mesbox("You study the creature, trying to remember every detail.");
+            ~muspah_set_progress(^muspah_historian_sent);
+        } else {
+            ~chatnpc("<p,neutral>You're back! What did the natural historian say about the creature?");
+            ~chatplayer("<p,neutral>Oh, I haven't found him yet.");
+            ~chatnpc("<p,neutral>Well, take a good look at the creature, remember it well so that you can describe it to the natural historian.");
+            ~chatplayer("<p,neutral>Okay, thank you.");
+        }
+        return;
+    } else {
+        ~chatplayer("<p,neutral>Never mind.");
+        return;
+    }
+}

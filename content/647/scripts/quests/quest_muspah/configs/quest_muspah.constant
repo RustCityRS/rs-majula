@@ -1,0 +1,55 @@
+// The Tale of the Muspah's stages: varbit 6048, mah1_quest (bits 0-9 of varp 1407, mah1_perm1).
+// 2011's: cache 786, quest config 18 (masterquestvarpbit=mah1_quest,5,250, questpoints=1) starts the
+// quest at 5 and completes it at 250 (^muspah_complete), and quest list row 150 (struct_696)
+// lists its requirements.
+^muspah_not_started = 0
+^muspah_started = 5
+// No source found: our own stage values from here to ^muspah_complete; the cache bounds only 5 and
+// 250. Part 1 uses 10; the later parts add theirs between 10 and 250.
+// Erjolf's secret kept and the cave entered.
+^muspah_entered_cave = 10
+
+// 2011's: cache 786, struct_696 (row 150): Firemaking 6, Mining 8, Magic 10, Woodcutting 10.
+^muspah_req_firemaking = 6
+^muspah_req_mining = 8
+^muspah_req_magic = 10
+^muspah_req_woodcutting = 10
+
+// Places. Cache 786's maps: the cave opening (l42_58, loc 42793) at 2737,3729, Erjolf (n42_58) at
+// 2736,3730 and the cave under it in square 53_86.
+// No source found: the two tiles the openings lead to, the first walkable tiles in front of each
+// way out (footage not found for either).
+^muspah_cave_arrival = 0_53_86_29_7
+^muspah_surface_return = 0_42_58_48_16
+// The flat rocks of the weir's stream (l53_86, locs 'mah1_rock_flat_agility_weir_north/south'), the
+// tiles a jump leaves from and lands on.
+^muspah_rock_north = 0_53_86_30_11
+^muspah_rock_south = 0_53_86_30_14
+
+// Part 3, the research trip. 2011's: C: cache 786's multinpc tables on mah1_quest show the natural
+// historian (npc 7457) from 65 to 160 (and 170 to 220, 250) and Ali the Wise (npc 7406) from 100 to
+// 215, so the historian's stage is 65 or more and Ali's is 100 or more; the rest are our own picks
+// between them (the cache has no other bound).
+// (The cache multinpc tables list the historian and Ali only at multiples of 5, so every stage they show at is one.)
+// The creature looked at: the natural historian shows.
+^muspah_historian_sent = 65
+// The creature wrongly described once (TC: "Talking to the natural historian again after wrongly
+// describing the creature").
+^muspah_described_wrong = 70
+// The creature described and the Lumbridge teletab given; the statue now lies under the sand.
+^muspah_described = 75
+// The statue dug up: Ali the Wise appears.
+^muspah_statue_dug = 100
+// Ali's talk, one stage per answer (TC: each option is shown only after the one before it).
+^muspah_ali_found = 105
+^muspah_ali_myth = 110
+^muspah_ali_how = 115
+^muspah_ali_ice = 120
+// The Camelot teletab taken from Ali.
+^muspah_ali_tab = 125
+
+// 2011's: C: mah1_statue_state (varbit 6074): 0 sand pile, 1 covered ("Dig-sand"), 2 crumbling, 3 revealed.
+^muspah_statue_sand = 0
+^muspah_statue_covered = 1
+^muspah_statue_crumbling = 2
+^muspah_statue_revealed = 3
