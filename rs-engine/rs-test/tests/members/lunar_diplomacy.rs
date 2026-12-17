@@ -1230,7 +1230,10 @@ fn lunar_diplomacy_the_mimic_is_copied_five_times() {
         let (x, z) = at(engine, pid);
         assert!((x - 45).abs() <= 3 && (z - 14).abs() <= 3, "at the music platform, not {x},{z}");
 
-        let comps = [2, 3, 5, 6, 7, 9, 18, 22];
+        let comps: Vec<i32> = ["yes", "no", "angry", "think", "wave", "cheer", "cry", "clap"]
+            .iter()
+            .map(|n| rs_test::names::com(&format!("emotes:emote_{n}")))
+            .collect();
         let mimic = "lunar_moon_dream_music_game_man";
         let talk = dream_talk(engine, &mut client, mimic, &["Suppose I may as well have a go."]);
         assert!(!talk.texts.is_empty());
@@ -1240,7 +1243,7 @@ fn lunar_diplomacy_the_mimic_is_copied_five_times() {
             assert!((0..8).contains(&idx), "the emote is one of eight, not {idx}");
             assert_eq!(varbit(engine, pid, "lunar_emote_prog"), round);
             let press = |engine: &mut Engine, client: &mut HarnessClient, comp: i32| {
-                client.if_button(1, (464 << 16) | comp, 0xFFFF, rs_ver::TypeId::NULL);
+                client.if_button(1, comp, 0xFFFF, rs_ver::TypeId::NULL);
                 for _ in 0..10 {
                     engine.cycle();
                 }
