@@ -52,19 +52,20 @@ fn get(engine: &Engine, client: &HarnessClient, varp: &str) -> i32 {
         "contact_got_bow" => 1 << 18,
         _ => -1,
     };
+    let varp_is_flag = varp.starts_with("contact_got_");
     let varp = if varp.starts_with("contact_been") || varp.starts_with("contact_got_") || varp == "contact" {
         "contact_master"
     } else {
         varp
     };
     let v = id(engine, "varp", varp);
-    engine
+    let raw = engine
         .harness_player(client.pid)
         .unwrap()
         .vars
         .get(v.g2())
-        .as_int()
-        & mask
+        .as_int();
+    if varp_is_flag { (raw & mask != 0) as i32 } else { raw & mask }
 }
 
 fn login(engine: &mut Engine, name: &str, contact: i32) -> HarnessClient {
