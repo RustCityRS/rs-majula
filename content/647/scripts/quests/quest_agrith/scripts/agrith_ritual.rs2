@@ -37,8 +37,8 @@ switch_int ($word) {
 }
 
 [proc,agrith_remove_npc](npc $npc)
-if (npc_find(^agrith_lair_centre, $npc, 15, 0) = true) {
-    npc_del;
+if (.npc_find(^agrith_lair_centre, $npc, 15, 0) = true) {
+    .npc_del;
 }
 
 [opheld1,agrith_sigil]
@@ -65,8 +65,8 @@ if ($right = false) {
 loc_add(^agrith_lair_centre, summon_floor_spotanim_loc, 0, centrepiece_straight, 12);
 sound_synth(agrith_circle, 1, 0);
 ~mesbox("A magic circle appears in the floor...");
-if (npc_find(^agrith_lair_centre, agrith_denath, 15, 0) = true) {
-    npc_anim(denath_leave, 0);
+if (.npc_find(^agrith_lair_centre, agrith_denath, 15, 0) = true) {
+    .npc_anim(denath_leave, 0);
 }
 p_delay(4);
 ~agrith_remove_npc(agrith_denath);

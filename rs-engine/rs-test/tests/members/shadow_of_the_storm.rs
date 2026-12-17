@@ -579,7 +579,7 @@ fn chant(engine: &mut Engine, client: &mut HarnessClient, order: &[i32; 5]) {
     let words: Vec<&str> = order.iter().map(|w| WORDS[(*w - 1) as usize]).collect();
     converse(engine, client, &words, 120);
     // The cutscene pauses between boxes: talk on until it ends.
-    converse(engine, client, &[], 120);
+    converse(engine, client, &[], 30);
     settle(engine, client, 5);
 }
 
