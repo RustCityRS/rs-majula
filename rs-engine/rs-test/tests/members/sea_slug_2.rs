@@ -1338,7 +1338,7 @@ fn the_last_rune_on_the_doors_starts_the_cutscene_and_the_prince_comes() {
             assert_eq!(slug2_bits(engine, &client, 19 + slot as u32, 1), 1, "rune {slot} used");
         }
         let t = rune_on_doors(engine, &mut client, 4);
-        assert!(t.said("Ah, so good of you to finally join us Player."), "{:?}", t.texts);
+        assert!(t.said("Ah, so good of you to finally join us Slug2 Tester."), "{:?}", t.texts);
         assert!(t.said("Behold, the beauteous visage of our beloved Prince."), "{:?}", t.texts);
         assert!(t.said("Sadly for you, this will be the last thing you ever see."), "{:?}", t.texts);
         assert!(prince(engine).is_some(), "the Slug Prince is there");
