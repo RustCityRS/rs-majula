@@ -1257,7 +1257,13 @@ fn lunar_diplomacy_the_mimic_is_copied_five_times() {
             assert!(engine.harness_player(pid).is_some(), "the player is gone after the right emote in round {round}");
             assert_eq!(varbit(engine, pid, "lunar_emote_prog"), round + 1, "the right emote counts");
             if round < 4 {
-                dream_talk(engine, &mut client, mimic, &[]);
+                // Past the first, a word with him is no talk at all: he just shows the next emote.
+                let (nid, nx, nlevel, nz) = npc_in(engine, mimic, 27, 79);
+                go_to(engine, pid, nx, nlevel, nz);
+                talk_to(&mut client, nid);
+                for _ in 0..5 {
+                    engine.cycle();
+                }
             }
         }
         let talk = dream_talk(engine, &mut client, mimic, &[]);
