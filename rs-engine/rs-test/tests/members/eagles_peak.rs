@@ -712,7 +712,9 @@ fn the_silver_feather_trail_and_the_kebbit() {
         // The opening: a level 13 kebbit attacks.
         stand_by(engine, &mut client, 2, OPENING);
         op_loc1(engine, &mut client, "eaglepeak_kebbit_cavemid", OPENING);
-        let (nid, ..) = npc(engine, &client, "eaglepeak_uber_kebbit").expect("the kebbit comes out");
+        let errors = engine.script_errors.take();
+        let (nid, ..) = npc(engine, &client, "eaglepeak_uber_kebbit")
+            .unwrap_or_else(|| panic!("the kebbit comes out (player at {:?}, errors {errors:?})", at(engine, &client)));
         assert_eq!(held(engine, &client, "eaglepeak_crystal_feather2"), 0);
         // Killed (one life point, defence 1: the test is the drop, not the dice); the player's life
         // stays full.
