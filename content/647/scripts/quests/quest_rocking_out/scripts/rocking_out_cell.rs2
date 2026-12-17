@@ -234,15 +234,15 @@ mes("You find an old accordion.");
 ~chatplayer("<p,neutral>I wonder what I can do with this.");
 
 [opheld1,rocko_accordian]
-mes("The accordion makes a sad clunking noise. No wonder it was thrown away.");
+~mesbox("The accordion makes a sad clunking noise. No wonder it was thrown away.");
 [opheld1,rocko_accordian_holed]
-mes("The accordion was broken BEFORE you drilled a hole in it. You can barely coax a whistle from it now. On the plus side, at least it has stopped clunking.");
+~mesbox("The accordion was broken BEFORE you drilled a hole in it. You can barely coax a whistle from it now. On the plus side, at least it has stopped clunking.");
 [opheld1,rocko_accordian_piped]
 ~displaymessage(^dm_default);
 [opheld1,rocko_hoover]
-mes("The accordion makes a whistling noise through the pipe, but it is distinctly tuneless. At least this time the pipe is more secure, thanks to the paper.");
+~mesbox("The accordion makes a whistling noise through the pipe, but it is distinctly tuneless. At least this time the pipe is more secure, thanks to the paper.");
 [opheld1,rocko_hoover_gull]
-mes("If you try to play that, the seagull will be propelled out. Hilarious as that would no doubt be, you'd have to get another seagull, so it's not worth the effort.");
+~mesbox("If you try to play that, the seagull will be propelled out. Hilarious as that would no doubt be, you'd have to get another seagull, so it's not worth the effort.");
 
 // Item on item, whichever way round: the engine runs the script of the item used or of the target.
 [opheldu,rocko_ink_bottle] ~rocko_use(last_item, last_useitem);

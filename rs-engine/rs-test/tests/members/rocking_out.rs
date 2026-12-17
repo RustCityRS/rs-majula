@@ -37,7 +37,16 @@ const SERGEANT: (u16, u16) = (2964, 3195);
 const LOCKER: (u16, u16) = (2965, 3198);
 const CELL: (u16, u16) = (3033, 2987);
 
-fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+/// Cache 786's varbits of the cell: (name, base varp, start bit, end bit).
+const VARBITS: [(&str, &str, u32, u32); 5] = [
+    ("rocko_tapped_pipe", "rocko_var_1", 25, 25),
+    ("rocko_used_shirt", "rocko_var_1", 27, 27),
+    ("rocko_perch_rock", "rocko_harry_hand_varp", 19, 22),
+    ("rocko_ralph_position", "rocko_harry_hand_varp", 15, 16),
+    ("rocko_had_bottle", "rocko_harry_hand_varp", 17, 17),
+];
+
+fn raw_var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
     engine
         .harness_player(client.pid)
@@ -47,8 +56,27 @@ fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
         .as_int()
 }
 
+fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    if let Some((_, base, lo, hi)) = VARBITS.iter().find(|b| b.0 == name) {
+        let mask = ((1u64 << (hi - lo + 1)) - 1) as u32;
+        return ((raw_var(engine, client, base) as u32 >> lo) & mask) as i32;
+    }
+    raw_var(engine, client, name)
+}
+
 fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
-    let v = id(engine, "varp", name);
+    let (base, value) = match VARBITS.iter().find(|b| b.0 == name) {
+        Some((_, base, lo, hi)) => {
+            let mask = (((1u64 << (hi - lo + 1)) - 1) as u32) << lo;
+            let old = raw_var(engine, client, base) as u32;
+            (
+                *base,
+                ((old & !mask) | (((value as u32) << lo) & mask)) as i32,
+            )
+        }
+        None => (name, value),
+    };
+    let v = id(engine, "varp", base);
     engine
         .harness_player_mut(client.pid)
         .unwrap()
