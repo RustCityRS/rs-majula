@@ -814,7 +814,9 @@ fn olaf_walkway() {
         let said = run(engine, &mut client, 8);
         assert!(
             said.iter().any(|m| m.starts_with("Whoops, there is no walkway there.")),
-            "{said:?}"
+            "{said:?} at {:?} extra {}",
+            coord(engine, &client),
+            varp(engine, &client, "olaf2_extra_var")
         );
 
         // Use a barrel on each gap.
