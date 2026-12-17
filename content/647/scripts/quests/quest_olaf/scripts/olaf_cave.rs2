@@ -56,14 +56,50 @@ gosub(npc_death);
 if (npc_findhero = ^false) {
     return;
 }
-obj_add(npc_coord, olaf2_gate_key_1, 1, ^lootdrop_duration);
+// Any of the five keys, each fitting one lock shape. Content's own: no source says how the drop is picked.
+def_obj $key = olaf2_gate_key_1;
+switch_int (random(5)) {
+    case 1 : $key = olaf2_gate_key_2;
+    case 2 : $key = olaf2_gate_key_3;
+    case 3 : $key = olaf2_gate_key_4;
+    case 4 : $key = olaf2_gate_key_5;
+}
+obj_add(npc_coord, $key, 1, ^lootdrop_duration);
 
-[opobj3,olaf2_gate_key_1]
-if (inv_total(inv, olaf2_gate_key_1) > 0) {
+[opobj3,olaf2_gate_key_1] @olaf_key_take(olaf2_gate_key_1);
+[opobj3,olaf2_gate_key_2] @olaf_key_take(olaf2_gate_key_2);
+[opobj3,olaf2_gate_key_3] @olaf_key_take(olaf2_gate_key_3);
+[opobj3,olaf2_gate_key_4] @olaf_key_take(olaf2_gate_key_4);
+[opobj3,olaf2_gate_key_5] @olaf_key_take(olaf2_gate_key_5);
+
+[label,olaf_key_take](obj $key)
+if (inv_total(inv, $key) > 0) {
     mes("You already have one of those keys.");
     return;
 }
 @pickup_obj;
+
+// The rusty gate in the middle of the walkway: choose the lock shape that matches the key handle (2011 wiki,
+// Olaf's Quest). Key n answers to the n-th shape of interface 252 (content's own: no source pairs them).
+[oploc1,olaf2_rusty_gate_puzzle]
+if_openmain(olaf2_lock_gate);
+p_delay(0);
+
+[if_button1,olaf2_lock_gate:olaf2_square_lock_button] @olaf_lock(olaf2_gate_key_1);
+[if_button1,olaf2_lock_gate:olaf2_cross_lock_button] @olaf_lock(olaf2_gate_key_2);
+[if_button1,olaf2_lock_gate:olaf2_triangle_lock_button] @olaf_lock(olaf2_gate_key_3);
+[if_button1,olaf2_lock_gate:olaf2_circle_lock_button] @olaf_lock(olaf2_gate_key_4);
+[if_button1,olaf2_lock_gate:olaf2_star_lock_button] @olaf_lock(olaf2_gate_key_5);
+
+[label,olaf_lock](obj $key)
+if (inv_total(inv, $key) < 1) {
+    return;
+}
+inv_del(inv, $key, 1);
+if_close;
+if (loc_find(0_42_158_37_56, olaf2_rusty_gate_puzzle) = true) {
+    loc_change(olaf2_rusty_gate_puzzle_open, ^olaf_gate_open_ticks);
+}
 
 // The picture wall of skulls: four levers each turn two of the four skull disks.
 [oploc1,olaf2_skull_puzzle_wall]
