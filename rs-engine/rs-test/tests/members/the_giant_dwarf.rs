@@ -413,3 +413,255 @@ fn blasidar_offers_again_after_a_refusal_and_riki_sends_the_player_to_him() {
         let _ = TypeId::NULL;
     });
 }
+
+// Part 2: Clothes fit for a king.
+
+const LIBRARIAN: (u16, u16) = (2858, 10225);
+const VERMUNDI: (u16, u16) = (2887, 10189);
+const LADDER_BOOKCASE: (u16, u16) = (2859, 10228);
+const SPINNING_MACHINE: (u16, u16) = (2885, 10188);
+const BACKPACK: i32 = 149 << 16;
+const ERRANDS: i32 = (1 << 7) | (1 << 8) | 10;
+
+fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
+    let map = match kind {
+        "obj" => &engine.cache.objs.debugnames,
+        "loc" => &engine.cache.locs.debugnames,
+        "varp" => &engine.cache.varps.debugnames,
+        _ => unreachable!(),
+    };
+    *map.get(name).unwrap_or_else(|| panic!("no {kind} {name}"))
+}
+
+fn named_varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let v = id(engine, "varp", name);
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+}
+
+fn give(engine: &mut Engine, client: &HarnessClient, name: &str, count: u32) {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let inv = engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap();
+    let slot = (0..28u16)
+        .find(|&s| !inv.has_at(s, o) && inv.get(s).is_none())
+        .expect("a free slot");
+    inv.set(slot, o, count);
+}
+
+fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(o) as i32
+}
+
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let player = engine.harness_player(client.pid).unwrap();
+    let inv = player.invs.get(&inv).unwrap();
+    (0..28)
+        .find(|&s| inv.has_at(s, o))
+        .unwrap_or_else(|| panic!("{name} is held")) as i32
+}
+
+/// Stands the player on a walkable tile within three of `(x, z)`, nearest first.
+fn stand_near(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
+    let mut tiles: Vec<(i16, i16)> = (-3i16..=3)
+        .flat_map(|dx| (-3i16..=3).map(move |dz| (dx, dz)))
+        .filter(|&(dx, dz)| (dx, dz) != (0, 0))
+        .collect();
+    tiles.sort_by_key(|&(dx, dz)| dx.abs() + dz.abs());
+    let (ax, az) = tiles
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(ax, az)| !rsmod::is_flagged(ax, az, 0, 0x100 | 0x200000))
+        .expect("a tile by the loc");
+    engine.harness_telejump(client.pid, ax, 0, az);
+    settle(engine, client, 3);
+}
+
+fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
+    let mut t = Conversation::default();
+    for _ in 0..ticks {
+        engine.cycle();
+        let packets = client.packets();
+        t.texts
+            .extend(settexts(&packets).into_iter().map(|(_, text)| text));
+        t.messages.extend(
+            HarnessClient::game_messages(&packets)
+                .into_iter()
+                .map(|(_, m)| m),
+        );
+    }
+    t
+}
+
+fn op_loc1(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    (x, z): (u16, u16),
+    ticks: usize,
+) -> Conversation {
+    let loc = id(engine, "loc", loc);
+    let mut p = ClientPacket::new();
+    p.p2_alt1(z as i32)
+        .p2_alt1(loc.int())
+        .p1(0)
+        .p2_alt2(x as i32);
+    client.send(ClientProt::OpLoc1, &p.finish());
+    watch(engine, client, ticks)
+}
+
+fn use_on_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    loc: &str,
+    (x, z): (u16, u16),
+    ticks: usize,
+) -> Conversation {
+    let slot = slot_of(engine, client, obj);
+    let (obj, loc) = (id(engine, "obj", obj), id(engine, "loc", loc));
+    let mut p = ClientPacket::new();
+    p.p2_alt2(obj.int())
+        .p2_alt2(slot)
+        .p2(z as i32)
+        .p4_alt2(BACKPACK)
+        .p2_alt2(x as i32)
+        .p1_alt1(0)
+        .p2_alt1(loc.int());
+    client.send(ClientProt::OpLocT, &p.finish());
+    watch(engine, client, ticks)
+}
+
+fn use_on_npc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    npc: &str,
+) -> Conversation {
+    let nid = npc_near(engine, client, npc);
+    let slot = slot_of(engine, client, obj);
+    let obj = id(engine, "obj", obj);
+    let mut p = ClientPacket::new();
+    p.p2_alt2(obj.int())
+        .p2_alt2(slot)
+        .p2_alt1(nid as i32)
+        .p4_alt3(BACKPACK)
+        .p1_alt2(0);
+    client.send(ClientProt::OpNpcT, &p.finish());
+    let t = converse(engine, client, &[], 400);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    t
+}
+
+#[test]
+fn clothes_fit_for_a_king_from_the_book_to_riki() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "gd_clothes", ERRANDS, LIBRARIAN);
+
+        // Without the librarian's word the bookcase gives nothing.
+        stand_near(engine, &mut client, LADDER_BOOKCASE);
+        op_loc1(engine, &mut client, "dwarf_keldagrim_bookcase_ladder", LADDER_BOOKCASE, 25);
+        assert_eq!(held(engine, &client, "dwarf_library_book"), 0, "no word yet");
+
+        // Vermundi sends the player to the library.
+        stand_near(engine, &mut client, VERMUNDI);
+        let t = talk(
+            engine,
+            &mut client,
+            "dwarf_city_shop_cloth_poor",
+            &["Yes, I'm looking for some special clothes."],
+        );
+        says(&t, &["Welcome to my clothes stall, can I help you with anything?"]);
+
+        // The librarian names the book.
+        stand_near(engine, &mut client, LIBRARIAN);
+        let t = talk(
+            engine,
+            &mut client,
+            "dwarf_city_librarian",
+            &["Do you know anything about King Alvis's clothes?"],
+        );
+        says(&t, &["Welcome to the Keldagrim library, human traveller!"]);
+        assert_eq!(named_varp(engine, &client, "giantdwarf_clothes") & 1, 1);
+
+        // The bookcase now gives the book.
+        stand_near(engine, &mut client, LADDER_BOOKCASE);
+        let t = op_loc1(engine, &mut client, "dwarf_keldagrim_bookcase_ladder", LADDER_BOOKCASE, 25);
+        assert_eq!(held(engine, &client, "dwarf_library_book"), 1, "{:?}", t.messages);
+        assert!(
+            t.messages
+                .iter()
+                .any(|m| m.contains("Scholars Guide to Dwarven Costumes")),
+            "{:?}",
+            t.messages
+        );
+
+        // The book shown, then fuel for the spinning machine.
+        stand_near(engine, &mut client, VERMUNDI);
+        talk(
+            engine,
+            &mut client,
+            "dwarf_city_shop_cloth_poor",
+            &["Yes, about those special clothes again..."],
+        );
+        assert_eq!((varp(engine, &client) >> 28) & 1, 1, "book shown");
+
+        give(engine, &client, "coal", 1);
+        give(engine, &client, "logs", 1);
+        give(engine, &client, "tinderbox", 1);
+        stand_near(engine, &mut client, SPINNING_MACHINE);
+        use_on_loc(engine, &mut client, "coal", "dwarf_keldagrim_spinning_machine", SPINNING_MACHINE, 6);
+        use_on_loc(engine, &mut client, "logs", "dwarf_keldagrim_spinning_machine", SPINNING_MACHINE, 6);
+        assert_eq!(held(engine, &client, "coal"), 0);
+        assert_eq!(held(engine, &client, "logs"), 0);
+        // The light can fail: try again.
+        for _ in 0..40 {
+            use_on_loc(engine, &mut client, "tinderbox", "dwarf_keldagrim_spinning_machine", SPINNING_MACHINE, 6);
+            if named_varp(engine, &client, "giantdwarf_clothes") & 0b10000 != 0 {
+                break;
+            }
+        }
+        assert_ne!(named_varp(engine, &client, "giantdwarf_clothes") & 0b10000, 0, "lit");
+
+        // 200 coins for the clothes.
+        give(engine, &client, "coins", 200);
+        stand_near(engine, &mut client, VERMUNDI);
+        let t = talk(
+            engine,
+            &mut client,
+            "dwarf_city_shop_cloth_poor",
+            &["Yes, about those special clothes again...", "I'll pay, I'll pay."],
+        );
+        says(&t, &["Can I have those clothes now?"]);
+        assert_eq!(held(engine, &client, "dwarf_clothes"), 1);
+        assert_eq!(held(engine, &client, "coins"), 0);
+
+        // Riki wears them.
+        stand_near(engine, &mut client, SCULPTOR);
+        let t = use_on_npc(engine, &mut client, "dwarf_clothes", "dwarf_city_shop_sculpture_model_multi");
+        says(&t, &["And look, I have some clothes as well!", "Thank... you."]);
+        assert_eq!(held(engine, &client, "dwarf_clothes"), 0);
+        assert_eq!((varp(engine, &client) >> 11) & 0x7 & 2, 2, "torso");
+        no_script_errors(engine, "clothes fit for a king");
+    });
+}
