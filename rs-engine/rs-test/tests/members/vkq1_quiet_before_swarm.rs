@@ -587,7 +587,14 @@ fn drinking_the_potion_enters_the_mind_and_unscrambling_it_arrests_jessika() {
             assert!(slot == 4 || slide_at(engine, ox, oz, hole).is_some(), "the block on slot {slot} slid into slot {hole}; errors {:?}; chat {:?}; {diag}", engine.script_errors.take(), seen.map(|c| c.messages));
             hole = slot;
         }
-        converse(engine, &mut client, &[], 600);
+        // The cutscene waits on the map rebuild back to the Outpost: the client confirms it.
+        for _ in 0..60 {
+            converse(engine, &mut client, &[], 15);
+            if engine.harness_player(client.pid).is_none() || stage(engine, &client) == 35 {
+                break;
+            }
+            client.send(ClientProt::MapBuildComplete, &[]);
+        }
         assert_eq!(stage(engine, &client), 35);
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert!(c.x().abs_diff(OUTPOST.0) < 20 && c.z().abs_diff(OUTPOST.1) < 20, "back at the Outpost");
