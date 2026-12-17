@@ -10,6 +10,9 @@ if (%druidquest = ^druid_spoken_sanfew) {
     @druid_sanfew_give_ingredients;
 }
 ~chatnpc("<p,quiz>What can I do for you young 'un?"); // R
+if (~osf_between(^one_small_favour_hammerspike, ^one_small_favour_sanfew_back) = true & ~sanfew_front = true) {
+    @sanfew_favour_menu;
+}
 // "Actually, I don't need to speak to you.": R shows the comma on the quest's menu, V has it
 // on the others too (289's options have none).
 if (%eadgar_quest = ^eadgar_unlocked_storeroom & inv_total(inv, eadgar_goutweed_herb) > 0) { //this should fire AFTER "What can I do for you young 'un?"

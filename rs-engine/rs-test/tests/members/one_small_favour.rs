@@ -769,7 +769,7 @@ fn captain_bleemadge_takes_the_tea_and_asks_for_trash() {
     runner::on_loaded_engine(|engine| {
         let errors = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "favour_bleem", 70);
-        talk(engine, &mut client, "pilot_white_wolf", &[FAVOUR_TALK, "Sanfew asked me to come and talk to you."]);
+        talk(engine, &mut client, "pilot_white_wolf", &["Sanfew asked me to come and talk to you."]);
         assert_eq!(stage(engine, &client), 70);
 
         let mut client = login(engine, "favour_bleem2", 70);
@@ -778,12 +778,12 @@ fn captain_bleemadge_takes_the_tea_and_asks_for_trash() {
             engine,
             &mut client,
             "pilot_white_wolf",
-            &[FAVOUR_TALK, "I have a special potion here for you from Sanfew!", "Ok, I'll go and get you some T.R.A.S.H."],
+            &["I have a special potion here for you from Sanfew!", "Ok, I'll go and get you some T.R.A.S.H."],
         );
         assert_eq!(held(engine, &client, "cup_guthix_rest_4"), 0);
         assert_eq!(stage(engine, &client), 75);
 
-        talk(engine, &mut client, "pilot_white_wolf", &[FAVOUR_TALK, "What am I supposed to be doing again?"]);
+        talk(engine, &mut client, "pilot_white_wolf", &["What am I supposed to be doing again?"]);
         assert_eq!(stage(engine, &client), 75);
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
     });

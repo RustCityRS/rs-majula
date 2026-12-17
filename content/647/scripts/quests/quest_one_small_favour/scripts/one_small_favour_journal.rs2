@@ -40,6 +40,23 @@ if ($stage = ^one_small_favour_started) {
         $text = append($text, "@str@Captain Shanks will not take the hatchet.||");
         $text = append($text, "@dbl@I need to take the @dre@blunt hatchet@dbl@ to @dre@Brian's Axes@dbl@|");
         $text = append($text, "@dbl@in @dre@Port Sarim@dbl@ myself.");
+    } else if ($stage >= ^one_small_favour_tassie & $stage < ^one_small_favour_arhein) {
+        $text = append($text, "@str@Tassie Slipcast's debt to Hammerspike Stoutbeard is the|");
+        $text = append($text, "@str@next favour to settle.||");
+        if ($stage = ^one_small_favour_tassie) {
+            $text = append($text, "@dbl@I need to talk to @dre@Hammerspike Stoutbeard@dbl@ about Tassie.");
+        } else if ($stage = ^one_small_favour_hammerspike) {
+            $text = append($text, "@dbl@Hammerspike wants to be a druid. I need to ask @dre@Sanfew@dbl@|");
+            $text = append($text, "@dbl@to accept him as an initiate.");
+        } else if ($stage = ^one_small_favour_sanfew) {
+            $text = append($text, "@dbl@Sanfew will accept Hammerspike if I make a @dre@Guthix rest|");
+            $text = append($text, "@dre@tea@dbl@ for the gnome pilot @dre@Captain Bleemadge@dbl@ on @dre@White Wolf|");
+            $text = append($text, "@dre@Mountain@dbl@, and ask him to fly Sanfew to the ogres.");
+        } else {
+            $text = append($text, "@str@Captain Bleemadge drank the Guthix rest.||");
+            $text = append($text, "@dbl@Captain Bleemadge wants some @dre@T.R.A.S.H.@dbl@ from @dre@Arhein@dbl@|");
+            $text = append($text, "@dbl@in @dre@Catherby@dbl@.");
+        }
     } else if ($stage < ^one_small_favour_aggie_back) {
         $text = append($text, "@str@Brian will sharpen the hatchet if I ask Aggie to be a|");
         $text = append($text, "@str@character witness for his friend.||");

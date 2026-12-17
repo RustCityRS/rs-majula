@@ -85,6 +85,12 @@ if(%grandtree = ^grandtree_complete & map_members = ^true) {
 @gnome_pilot_talk;
 
 [label,gnome_pilot_talk]
+if (npc_type = pilot_white_wolf & ~osf_between(^one_small_favour_sanfew, ^one_small_favour_arhein) = true) {
+    def_int $favour = ~bleemadge_front;
+    if ($favour > 0) {
+        @bleemadge_favour_menu($favour);
+    }
+}
 if(inzone(movecoord(^sindarpos, -8, 0, -8), movecoord(^sindarpos, 8, 0, 8), npc_coord) = true) {
     if(inv_total(inv, trail_clue_hard_riddle021) > 0) {
         if(~obj_gettotal(trail_clue_hard_riddle021_puzzlebox) > 0) {
