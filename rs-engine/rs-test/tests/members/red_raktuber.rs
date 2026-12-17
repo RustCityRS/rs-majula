@@ -676,8 +676,13 @@ fn use_loc(
         None => near_at(x, z, 0),
     };
     for (ax, az) in tiles {
+        assert!(engine.harness_player(client.pid).is_some(), "DBG gone before jump to {ax},{az} for {name}");
         engine.harness_telejump(client.pid, ax, 0, az);
-        settle(engine, client, 8);
+        for i in 0..8 {
+            engine.cycle();
+            assert!(engine.harness_player(client.pid).is_some(), "DBG gone after jump to {ax},{az} cycle {i} for {name}");
+        }
+        client.packets();
         let before = (stage(engine, client), player_at(engine, client));
         client.op_loc(1, x, z, loc);
         for i in 0..10 {
