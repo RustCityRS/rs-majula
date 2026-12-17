@@ -1,0 +1,218 @@
+// Clothes fit for a king: the librarian, the bookcase, Vermundi's spinning machine and Riki.
+// Lines: 2013 transcript of The Giant Dwarf ("Royal Clothes", "Doing Some Research", "Back with
+// the Book", "Giving Riki the items") and the 2011 wiki (oldid 557288).
+// No source found: any chathead expression (every line is neutral).
+[opnpc1,dwarf_city_librarian]
+~chatnpc("<p,neutral>Welcome to the Keldagrim library, human traveller!");
+def_int $option = 1;
+if (%giantdwarf_quest = ^giantdwarf_errands) {
+    $option = ~p_choice2("Can you tell me more about the library?", 1, "Do you know anything about King Alvis's clothes?", 2);
+} else {
+    $option = ~p_choice2("Can you tell me more about the library?", 1, "No thanks.", 3);
+}
+if ($option = 1) {
+    // No source found: the librarian's answer about the library.
+    ~chatplayer("<p,neutral>Can you tell me more about the library?");
+    return;
+}
+if ($option = 3) {
+    return;
+}
+~chatplayer("<p,neutral>Do you know anything about King Alvis's clothes?");
+~chatnpc("<p,neutral>His clothes? How do you mean?");
+~chatplayer("<p,neutral>I'm helping Blasidar the sculptor to rebuild the statue of King Alvis, but he needs to know the design of his clothes.");
+~chatnpc("<p,neutral>I see, I see. There is a book, somewhere in the library, that may help you. It is the 'Scholars Guide to Dwarven Costumes' and it contains the designs of the costumes of a lot of old Kings and dwarven dignitaries.");
+~chatplayer("<p,neutral>Sounds like just the thing. Where exactly could I find it?");
+~chatnpc("<p,neutral>Let me think... I believe it is on the top shelf of one of the bookcases in the library, because it is such an old book.");
+~chatplayer("<p,neutral>Can you be any more specific? Upstairs, downstairs?");
+~chatnpc("<p,neutral>I don't remember, sorry. You will have to try several bookcases. You will probably need the ladders, tall a human though you are.");
+~chatplayer("<p,neutral>Well, thanks, I'll have a look.");
+%giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_clothes_librarian);
+
+// No source found: which of the library's two ladder bookcases holds the book (the north one,
+// 2859,10228, is ours). Nothing is told for the other, nor for a player who is too heavy.
+[oploc1,dwarf_keldagrim_bookcase_ladder]
+if (loc_coord ! 0_44_159_43_52 | %giantdwarf_quest ! ^giantdwarf_errands | testbit(%giantdwarf_clothes, ^giantdwarf_clothes_librarian) = false | inv_total(inv, dwarf_library_book) > 0 | weight() >= ^giantdwarf_clothes_max_weight) {
+    ~displaymessage(^dm_default);
+    return;
+}
+anim(human_climbing_bookcase, 0);
+p_delay(1);
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, dwarf_library_book, 1);
+} else {
+    obj_add(coord, dwarf_library_book, 1, ^lootdrop_duration);
+}
+mes("You dust off the book you just retrieved and read the title: 'Scholars Guide to Dwarven Costumes'. Just what you need! You can take this to the clothes stall in the palace market now.");
+
+[oploc1,dwarf_keldagrim_bookcase]
+~displaymessage(^dm_default);
+
+[opnpc1,dwarf_city_shop_cloth_poor]
+~chatnpc("<p,neutral>Welcome to my clothes stall, can I help you with anything?");
+def_int $option = 1;
+if (%giantdwarf_quest ! ^giantdwarf_errands | testbit(%giantdwarf_model_state, 1) = true) {
+    $option = ~p_choice2("Yes, what clothes do you have here in stock?", 1, "No, I'm just browsing.", 3);
+} else if (testbit(%giantdwarf_clothes, ^giantdwarf_clothes_asked) = false) {
+    $option = ~p_choice3("Yes, what clothes do you have here in stock?", 1, "Yes, I'm looking for some special clothes.", 2, "No, I'm just browsing.", 3);
+} else {
+    $option = ~p_choice3("Yes, what clothes do you have here in stock?", 1, "Yes, about those special clothes again...", 2, "No, I'm just browsing.", 3);
+}
+if ($option = 1) {
+    // No source found: Vermundi's answer about her stock.
+    ~chatplayer("<p,neutral>Yes, what clothes do you have here in stock?");
+    return;
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>No, I'm just browsing.");
+    return;
+}
+if (testbit(%giantdwarf_clothes, ^giantdwarf_clothes_asked) = false) {
+    ~chatplayer("<p,neutral>Yes, I'm looking for some special clothes.");
+    ~chatnpc("<p,neutral>Oh, that sounds interesting, what's this about?");
+    ~chatplayer("<p,neutral>I'm helping the sculptor to rebuild the statue of King Alvis. But he wants to know what his clothes looked like.");
+    ~chatnpc("<p,neutral>Oh dear, that statue is in a terrible miss, isn't it? I could hear the tumult from over here!");
+    ~chatplayer("<p,neutral>But the clothes, do you have any similar clothes?");
+    ~chatnpc("<p,neutral>Oh no, no, I can't quite recall what the clothes looked like. But I know someone who can!");
+    ~chatplayer("<p,neutral>Who's that?");
+    ~chatnpc("<p,neutral>Well, I'm sure Hugi the librarian in West can help you along.");
+    ~chatplayer("<p,neutral>West?");
+    ~chatnpc("<p,neutral>Keldagrim-West, dear... on the other side of the Kelda, towards the north end of the city. I'm sure he can show you the exact designs of the clothes.");
+    ~chatplayer("<p,neutral>But I need the actual clothes themselves, not just the designs.");
+    ~chatnpc("<p,neutral>Oh, just bring the designs to me then, I'll fix you up some nice clothes! Sounds like a fun little thing to do!");
+    ~chatplayer("<p,neutral>Great, thanks a lot, I'll check out the library!");
+    %giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_clothes_asked);
+    return;
+}
+~chatplayer("<p,neutral>Yes, about those special clothes again...");
+if (%giantdwarf_vermundi_givenbook = 0) {
+    ~chatnpc("<p,neutral>Oh yes, did you get those designs from the librarian?");
+    if (inv_total(inv, dwarf_library_book) = 0) {
+        return;
+    }
+    ~chatplayer("<p,neutral>Yes, I have a book right here, have a look at it!");
+    ~chatnpc("<p,neutral>Oh, I see, I see! I can definitely help you with this. I only have one small problem, you see... I've run out of fuel for my spinning machine.");
+    ~chatplayer("<p,neutral>What does it run?");
+    ~chatnpc("<p,neutral>Steam, of course! But I've used up all my coal and wood and I don't have the time to leave my stall to get them.");
+    ~chatplayer("<p,neutral>Don't worry, I'll get them for you. Let's see... some coal and some logs. Shouldn't be too hard.");
+    // No source found: whether the book is taken. It stays with the player.
+    %giantdwarf_vermundi_givenbook = 1;
+    return;
+}
+if (testbit(%giantdwarf_clothes, ^giantdwarf_clothes_lit) = false) {
+    // No source found: what she says while the machine has no fuel; the lines of the first ask repeat.
+    ~chatnpc("<p,neutral>I only have one small problem, you see... I've run out of fuel for my spinning machine.");
+    ~chatnpc("<p,neutral>Steam, of course! But I've used up all my coal and wood and I don't have the time to leave my stall to get them.");
+    return;
+}
+~chatplayer("<p,neutral>Can I have those clothes now?");
+~chatnpc("<p,neutral>Yes, I can spin them for you, but I will have to ask for a small payment of money for them.");
+~chatplayer("<p,neutral>What, after all that work?");
+~chatnpc("<p,neutral>I'm sorry, but the cloth to spin this is expensive. But for you, I can make the clothes for a nominal fee of 200 credits.");
+def_int $pay = ~p_choice2("I'll pay, I'll pay.", 1, "I won't pay.", 2);
+if ($pay = 2) {
+    ~chatplayer("<p,neutral>I won't pay.");
+    return;
+}
+~chatplayer("<p,neutral>I'll pay, I'll pay.");
+if (inv_total(inv, coins) < ^giantdwarf_clothes_price) {
+    // No source found: the message of a player who cannot pay.
+    mes("You don't have enough coins.");
+    return;
+}
+inv_del(inv, coins, ^giantdwarf_clothes_price);
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, dwarf_clothes, 1);
+} else {
+    obj_add(coord, dwarf_clothes, 1, ^lootdrop_duration);
+}
+%giantdwarf_clothes = clearbit(%giantdwarf_clothes, ^giantdwarf_clothes_coal);
+%giantdwarf_clothes = clearbit(%giantdwarf_clothes, ^giantdwarf_clothes_logs);
+%giantdwarf_clothes = clearbit(%giantdwarf_clothes, ^giantdwarf_clothes_lit);
+~chatnpc("<p,neutral>Wonderful, let me get started then! There we go! And look how beautiful these clothes look!");
+~chatplayer("<p,neutral>Thank you very much!");
+
+// The spinning machine's fuel: coal, logs and a tinderbox, once the book has been shown. No
+// source found: any message for the coal and logs, and the firemaking roll (borrowed from
+// firemaking.rs2).
+[oplocu,dwarf_keldagrim_spinning_machine]
+if (%giantdwarf_vermundi_givenbook = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+switch_obj (last_useitem) {
+    case coal :
+        if (testbit(%giantdwarf_clothes, ^giantdwarf_clothes_coal) = false & inv_total(inv, coal) > 0) {
+            inv_del(inv, coal, 1);
+            %giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_clothes_coal);
+        } else {
+            ~displaymessage(^dm_default);
+        }
+    case logs :
+        if (testbit(%giantdwarf_clothes, ^giantdwarf_clothes_logs) = false & inv_total(inv, logs) > 0) {
+            inv_del(inv, logs, 1);
+            %giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_clothes_logs);
+        } else {
+            ~displaymessage(^dm_default);
+        }
+    case tinderbox :
+        if (testbit(%giantdwarf_clothes, ^giantdwarf_clothes_coal) = false | testbit(%giantdwarf_clothes, ^giantdwarf_clothes_logs) = false | testbit(%giantdwarf_clothes, ^giantdwarf_clothes_lit) = true) {
+            ~displaymessage(^dm_default);
+            return;
+        }
+        // W (Librarian trivia): the failed light's two lines.
+        mes("You bend down to light the logs...");
+        anim(human_createfire, 0);
+        p_delay(2);
+        if (stat_random(firemaking, 64, 512) = true) {
+            %giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_clothes_lit);
+        } else {
+            mes("...but fail miserably. Perhaps you should improve your firemaking skill? Or just try again...");
+        }
+    case default : ~displaymessage(^dm_default);
+}
+
+// Riki wears the clothes: his form follows giantdwarf_model_state (the torso bit).
+[opnpcu,dwarf_city_shop_sculpture_model_multi]
+@giantdwarf_riki_wear;
+[opnpcu,dwarf_city_shop_sculpture_model]
+@giantdwarf_riki_wear;
+[opnpcu,dwarf_city_shop_sculpture_model_boots]
+@giantdwarf_riki_wear;
+[opnpcu,dwarf_city_shop_sculpture_model_torso]
+@giantdwarf_riki_wear;
+[opnpcu,dwarf_city_shop_sculpture_model_axe]
+@giantdwarf_riki_wear;
+[opnpcu,dwarf_city_shop_sculpture_model_boots_and_torso]
+@giantdwarf_riki_wear;
+[opnpcu,dwarf_city_shop_sculpture_model_boots_and_axe]
+@giantdwarf_riki_wear;
+[opnpcu,dwarf_city_shop_sculpture_model_torso_and_axe]
+@giantdwarf_riki_wear;
+[opnpcu,dwarf_city_shop_sculpture_model_finished]
+@giantdwarf_riki_wear;
+
+[opnpc1,dwarf_city_shop_sculpture_model_boots]
+@giantdwarf_riki;
+[opnpc1,dwarf_city_shop_sculpture_model_torso]
+@giantdwarf_riki;
+[opnpc1,dwarf_city_shop_sculpture_model_axe]
+@giantdwarf_riki;
+[opnpc1,dwarf_city_shop_sculpture_model_boots_and_torso]
+@giantdwarf_riki;
+[opnpc1,dwarf_city_shop_sculpture_model_boots_and_axe]
+@giantdwarf_riki;
+[opnpc1,dwarf_city_shop_sculpture_model_torso_and_axe]
+@giantdwarf_riki;
+[opnpc1,dwarf_city_shop_sculpture_model_finished]
+@giantdwarf_riki;
+
+[label,giantdwarf_riki_wear]
+if (last_useitem ! dwarf_clothes | %giantdwarf_quest ! ^giantdwarf_errands | testbit(%giantdwarf_model_state, 1) = true) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>And look, I have some clothes as well!");
+~chatnpc_specific("Riki the sculptor's model", dwarf_city_shop_sculpture_model, "<p,neutral>Thank... you.");
+inv_del(inv, dwarf_clothes, 1);
+%giantdwarf_model_state = setbit(%giantdwarf_model_state, 1);

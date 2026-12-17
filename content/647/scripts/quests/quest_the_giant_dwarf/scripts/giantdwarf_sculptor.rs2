@@ -65,8 +65,13 @@ if (testbit($state, 0) = false) {
     ~chatnpc("<p,neutral>What else?");
 }
 if (testbit($state, 1) = false) {
-    ~chatplayer("<p,neutral>I also don't have your clothes yet, I'm afraid.");
-    ~chatnpc("<p,neutral>And? The battleaxe?");
+    if (inv_total(inv, dwarf_clothes) > 0) {
+        ~chatplayer("<p,neutral>I had Vermundi make these clothes!");
+        ~chatnpc("<p,neutral>Oh yes, Vermundi is a good woman, she's very reliable. Wonderful clothing. Give it to Riki please. And? The battleaxe?");
+    } else {
+        ~chatplayer("<p,neutral>I also don't have your clothes yet, I'm afraid.");
+        ~chatnpc("<p,neutral>And? The battleaxe?");
+    }
 }
 if (testbit($state, 2) = false) {
     ~chatplayer("<p,neutral>Sorry, no, I'm still looking for it.");
