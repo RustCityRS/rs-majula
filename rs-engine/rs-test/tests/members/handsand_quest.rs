@@ -1025,3 +1025,185 @@ fn the_serum_the_orb_and_sandys_confession() {
         says(&t, &["I don't have time to talk to you. Go away!"]);
     });
 }
+
+const MAZION: &str = "handsand_naziom";
+const THIEVING: usize = 17;
+const CRAFTING: usize = 12;
+
+fn xp(engine: &Engine, client: &HarnessClient, stat: usize) -> i32 {
+    engine.harness_player(client.pid).unwrap().stats.xp[stat]
+}
+
+fn banked(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = engine.cache.invs.get_by_debugname("bank").unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .map_or(0, |i| i.total(o) as i32)
+}
+
+fn go_to(engine: &mut Engine, client: &mut HarnessClient, npc: &str) {
+    let (_, x, level, z) = spawn(engine, npc);
+    let (bx, bz) = beside(x, level, z);
+    engine.harness_telejump(client.pid, bx, level, bz);
+    settle(engine, client, 3);
+}
+
+#[test]
+fn zavistic_plays_back_the_orb_and_asks_for_sand_and_runes() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_playback", 90, ZAVISTIC);
+        give(engine, &client, 0, "handsand_orb_recording", 1);
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(
+            &t,
+            &[
+                "You hand the magical scrying orb to the Wizard and watch as the recording is played back.",
+                "Well, well...I think this Sandy needs a lesson, please bring me 5 earth runes and a bucket of sand.",
+                "Erm, why?",
+                "Don't question me or you'll end up as braindead as that legless Guard Captain!",
+                "Umm.. ok, I'll get you the 5 earth runes and bucket of sand.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "handsand_orb_recording"), 0);
+        assert_eq!(stage(engine, &client), 95);
+        // Without the sand and runes.
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(&t, &["You really mean you forgot? Bring me 5 earth runes and 1 bucket of sand to help stop that moneygrabbing Sandy!"]);
+        assert_eq!(stage(engine, &client), 95);
+        // With them: the sand pit is enchanted.
+        give(engine, &client, 0, "bucket_sand", 1);
+        give(engine, &client, 1, "earthrune", 5);
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(
+            &t,
+            &[
+                "I've brought what you wanted, what are you going to do?",
+                "Ahh excellent, let's have those! Watch and learn...",
+                "The Wizard chants and your attention is taken to the sandpit where Bert found the hand.",
+                "Something very strange happens to the Sandpit, it looks like it has filled itself up!",
+                "There, the sand pit will now magically refill. No more work for Bert!",
+                "We must find the rest of Clarence, I've sent some wizards out to some of the sandpits, would you please check the Entrana sandpit?",
+            ],
+        );
+        settle(engine, &mut client, 60);
+        assert_eq!(held(engine, &client, "bucket_sand"), 0);
+        assert_eq!(held(engine, &client, "earthrune"), 0);
+        assert_eq!(stage(engine, &client), 100);
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(
+            &t,
+            &[
+                "Did you visit the Entrana sandpit yet? Ask the worker there if he's found an arm or a leg.",
+                "Not yet no. I've been running around like a headless chicken, but I'll get to it!",
+            ],
+        );
+    });
+}
+
+#[test]
+fn a_lost_orb_is_still_played_back() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_lostorb", 90, ZAVISTIC);
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(
+            &t,
+            &[
+                "I got the whole story from Sandy... but I lost the orb.",
+                "It's ok, I saw the whole thing as the orb is connected via magic to me as I enchanted it.",
+                "I think this Sandy needs a lesson, please bring me 5 earth runes and a bucket of sand.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 95);
+    });
+}
+
+#[test]
+fn mazion_gives_the_wizards_head_and_reissues_it() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_mazion", 100, MAZION);
+        let t = talk(engine, &mut client, MAZION, &[]);
+        says(
+            &t,
+            &[
+                "Uh...greetings <name>!".replace("<name>", "hs_mazion").as_str(),
+                "How did you know! I found the most awful thing in my sandpit - a head!",
+                "You're very strange, but if it means I get rid of the horrid thing...",
+                "Mazion hands you the head.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "handsand_wizhead"), 1);
+        assert_eq!(stage(engine, &client), 110);
+        let t = talk(engine, &mut client, MAZION, &[]);
+        says(&t, &["I see you still have that head! Take it back to the Wizards in Yanille!"]);
+        // Lost: the head's slot is overwritten.
+        give(engine, &client, 0, "bread", 1);
+        assert_eq!(held(engine, &client, "handsand_wizhead"), 0);
+        let t = talk(engine, &mut client, MAZION, &["I've lost my head!"]);
+        says(
+            &t,
+            &[
+                "Hello again <name>!".replace("<name>", "hs_mazion").as_str(),
+                "Keep your hair on! You dropped it! Make sure you take it straight back to the wizards else you won't have a leg to stand on.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "handsand_wizhead"), 1);
+    });
+}
+
+#[test]
+fn zavistic_takes_the_head_and_completes_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_finish", 110, ZAVISTIC);
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(&t, &["Perhaps you should have the wizard's head with you before speaking to Zavistic."]);
+        assert_eq!(stage(engine, &client), 110);
+        give(engine, &client, 0, "handsand_wizhead", 1);
+        let (qp, th, cr) = (varp(engine, &client, "qp"), xp(engine, &client, THIEVING), xp(engine, &client, CRAFTING));
+        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        says(
+            &t,
+            &[
+                "You give the wizard the head.",
+                "Alas poor Clarence, I knew him well.",
+                "Thank you <name>, we shall bury him today. I have sent word for the guards to arrest Sandy, so no one will ever see him again!"
+                    .replace("<name>", "hs_finish")
+                    .as_str(),
+            ],
+        );
+        settle(engine, &mut client, 10);
+        assert_eq!(held(engine, &client, "handsand_wizhead"), 0);
+        assert_eq!(stage(engine, &client), 160);
+        assert_eq!(varp(engine, &client, "qp"), qp + 1);
+        assert_eq!(xp(engine, &client, THIEVING) - th, 10000);
+        assert_eq!(xp(engine, &client, CRAFTING) - cr, 90000);
+    });
+}
+
+#[test]
+fn bert_banks_84_buckets_of_sand_once_a_day() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_daily", 160, BERT);
+        let t = talk(engine, &mut client, BERT, &[]);
+        says(
+            &t,
+            &[
+                "Bert! Good news!",
+                "ME JOB! I'VE LOSTED ME JOB! 'ow c'n yer say tha' be good news?? Me wife'll tear me limb fr'm limb!",
+                "Once per day, you may ask Bert to help you by carrying 84 buckets of sand to your bank. Just talk to him.",
+            ],
+        );
+        assert_eq!(banked(engine, &client, "bucket_sand"), 84);
+        let t = talk(engine, &mut client, BERT, &[]);
+        let _ = t;
+        assert_eq!(banked(engine, &client, "bucket_sand"), 84, "a second delivery the same day");
+    });
+}
