@@ -1238,6 +1238,7 @@ fn lunar_diplomacy_the_mimic_is_copied_five_times() {
         let talk = dream_talk(engine, &mut client, mimic, &["Suppose I may as well have a go."]);
         assert!(!talk.texts.is_empty());
         for round in 0..5 {
+            assert!(engine.harness_player(pid).is_some(), "the player is gone at the start of round {round}");
             assert_eq!(varbit(engine, pid, "lunar_emote_canmimic"), 1, "the Mimic has shown an emote");
             let idx = varbit(engine, pid, "lunar_emote_loc");
             assert!((0..8).contains(&idx), "the emote is one of eight, not {idx}");
@@ -1251,7 +1252,9 @@ fn lunar_diplomacy_the_mimic_is_copied_five_times() {
             };
             press(engine, &mut client, comps[((idx + 1) % 8) as usize]);
             assert_eq!(varbit(engine, pid, "lunar_emote_prog"), round, "a wrong emote wins nothing");
+            assert!(engine.harness_player(pid).is_some(), "the player is gone after the wrong emote in round {round}");
             press(engine, &mut client, comps[idx as usize]);
+            assert!(engine.harness_player(pid).is_some(), "the player is gone after the right emote in round {round}");
             assert_eq!(varbit(engine, pid, "lunar_emote_prog"), round + 1, "the right emote counts");
             if round < 4 {
                 dream_talk(engine, &mut client, mimic, &[]);
