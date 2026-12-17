@@ -624,3 +624,68 @@ fn vertida_gives_a_message_and_the_hideout_is_found() {
         assert_eq!(stage(engine, &client), 30, "the hideout is found");
     });
 }
+
+// Part 2: the Sickle logo agility course.
+
+const AGILITY: usize = 16;
+
+/// Stands at `from` (x, level, z), uses `op` on `loc` at `at` on that level, and
+/// returns where the player ends up.
+fn hop(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    from: (u16, u8, u16),
+    loc: &str,
+    at: (u16, u16),
+    op: u8,
+) -> (u16, u8, u16) {
+    let l = loc_id(engine, loc);
+    engine.harness_telejump(client.pid, from.0, from.1, from.2);
+    settle(engine, client, 2);
+    client.op_loc(op, at.0, at.1, l);
+    settle(engine, client, 12);
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.y(), c.z())
+}
+
+#[test]
+fn sickle_course_walk() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_helper", 20);
+        let before = engine.harness_player(client.pid).unwrap().stats.xp[AGILITY];
+        // (from, loc, at, op, expected end)
+        let steps: [((u16, u8, u16), &str, (u16, u16), u8, (u16, u8, u16)); 15] = [
+            ((3598, 1, 3201), "myq3_agil_2_jump_north", (3598, 3203), 5, (3598, 1, 3203)),
+            ((3599, 1, 3200), "myq3_agil_3_jump_east", (3601, 3200), 5, (3601, 1, 3200)),
+            ((3606, 1, 3207), "myq3_agil_5_crawl_wall", (3606, 3208), 5, (3606, 1, 3208)),
+            ((3594, 0, 3222), "myq3_agil_10_shelf_climb_up", (3594, 3223), 5, (3594, 1, 3223)),
+            ((3595, 1, 3223), "myq3_agil_11_crawl_wall", (3596, 3223), 5, (3597, 1, 3223)),
+            ((3598, 1, 3222), "myq3_agil_12_jump_east", (3601, 3222), 5, (3601, 1, 3222)),
+            ((3615, 1, 3216), "myq3_agil_17_jump_north", (3615, 3218), 5, (3615, 1, 3218)),
+            ((3615, 1, 3209), "myq3_agil_18_shelf_climb_up", (3615, 3210), 5, (3615, 2, 3210)),
+            ((3613, 3, 3205), "myq3_agil_20_jump_north", (3613, 3208), 5, (3613, 3, 3208)),
+            ((3617, 2, 3202), "myq3_agil_22_tightrope_east", (3621, 3202), 5, (3621, 2, 3202)),
+            ((3623, 1, 3216), "myq3_agil_25_shelf_climb_up", (3623, 3217), 5, (3623, 2, 3217)),
+            ((3626, 1, 3220), "myq3_agil_26_shelf_climb_up", (3626, 3221), 5, (3626, 2, 3221)),
+            ((3623, 1, 3223), "myq3_agil_27_jump_north", (3623, 3226), 5, (3623, 1, 3226)),
+            ((3622, 1, 3230), "myq3_agil_29_jump_north", (3622, 3232), 5, (3622, 1, 3232)),
+            ((3624, 1, 3240), "myq3_agil_30_jump_east", (3626, 3240), 5, (3626, 1, 3240)),
+        ];
+        for (from, loc, at, op, end) in steps {
+            assert_eq!(hop(engine, &mut client, from, loc, at, op), end, "{loc}");
+        }
+        // The jump over the gap at 41.
+        let end = hop(engine, &mut client, (3633, 1, 3256), "myq3_agil_41_jump_east", (3636, 3256), 5);
+        assert_eq!(end, (3636, 1, 3256), "myq3_agil_41_jump_east");
+        // The table trapdoor: search, open, then go under.
+        for _ in 0..2 {
+            at_loc(engine, &mut client, (3598, 3216), "myq3_agil_8_trapdoor_tunnel_multi", 1, None);
+        }
+        let end = hop(engine, &mut client, (3598, 0, 3215), "myq3_agil_8_trapdoor_tunnel_multi", (3598, 3216), 1);
+        assert_eq!(end, (3598, 0, 3217), "under the table");
+        let gained = engine.harness_player(client.pid).unwrap().stats.xp[AGILITY] - before;
+        assert_eq!(gained, 17 * 50, "17 steps of 5 xp");
+        assert_eq!(engine.script_errors.take().len(), 0);
+    });
+}

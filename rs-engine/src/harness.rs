@@ -62,6 +62,7 @@ use rs_protocol::network::game::client::opheldt::OpHeldT;
 use rs_protocol::network::game::client::opheldu::OpHeldU;
 use rs_protocol::network::game::client::oploc1::OpLoc1;
 use rs_protocol::network::game::client::oploc2::OpLoc2;
+use rs_protocol::network::game::client::oploc5::OpLoc5;
 use rs_protocol::network::game::client::oploct::OpLocT;
 #[cfg(all(since_530, before_647))]
 use rs_protocol::network::game::client::oplocu::OpLocU;
@@ -367,6 +368,13 @@ impl HarnessClient {
                 ctrl: false,
             }),
             2 => self.send_msg(&OpLoc2 {
+                x,
+                z,
+                loc,
+                #[cfg(since_647)]
+                ctrl: false,
+            }),
+            5 => self.send_msg(&OpLoc5 {
                 x,
                 z,
                 loc,
