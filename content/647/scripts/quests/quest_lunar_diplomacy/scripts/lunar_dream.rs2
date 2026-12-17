@@ -1,0 +1,363 @@
+// Lunar Diplomacy: the dream (map square 27,79): the brazier, the Ethereal Man, the dice, the numerator and the
+// My Life book (dialogue: 2013 transcript, rev 8495653; the games' rules: the 2011 quest page).
+// Rules that no source gives (the dice start state, the lesson counts, the platform and arrival tiles, the
+// brazier needing a light first) are ours: see the constants file.
+
+// ---- The potion on the kindling, the tinderbox and the kindling on the brazier ----
+
+[label,lunar_soak_kindling]
+inv_setslot(inv, last_slot, lunar_moonclan_kindling_soaked, 1);
+inv_setslot(inv, last_useslot, lunar_moonclan_liminal_vial_empty, 1);
+
+[opheldu,lunar_moonclan_kindling]
+if (last_useitem = lunar_moonclan_liminal_vial_full) {
+    @lunar_soak_kindling;
+}
+~displaymessage(^dm_default);
+
+[opheldu,lunar_moonclan_liminal_vial_full]
+if (last_useitem = lunar_moonclan_kindling) {
+    inv_setslot(inv, last_slot, lunar_moonclan_liminal_vial_empty, 1);
+    inv_setslot(inv, last_useslot, lunar_moonclan_kindling_soaked, 1);
+    return;
+}
+
+[proc,lunar_dressed]()(boolean)
+if (inv_total(worn, lunar_helmet) < 1 | inv_total(worn, lunar_torso) < 1 | inv_total(worn, lunar_legs) < 1 | inv_total(worn, lunar_gloves) < 1) {
+    return(false);
+}
+if (inv_total(worn, lunar_boots) < 1 | inv_total(worn, lunar_cape) < 1 | inv_total(worn, lunar_amulet) < 1 | inv_total(worn, lunar_ring) < 1) {
+    return(false);
+}
+if (inv_total(worn, lunar_moonclan_liminal_staff) < 1) {
+    return(false);
+}
+return(true);
+
+[oplocu,lunar_moonclan_brazier_multi]
+if (%lunar_quest_main < ^lunar_prep_done) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (last_useitem = tinderbox) {
+    %lunar_brazier_lit = 1;
+    return;
+}
+if (last_useitem = lunar_moonclan_kindling_soaked & %lunar_brazier_lit = 1 & ~lunar_dressed = true) {
+    inv_del(inv, lunar_moonclan_kindling_soaked, 1);
+    %lunar_pt3_indream = 1;
+    p_telejump(^lunar_dream_arrival);
+    return;
+}
+~displaymessage(^dm_default);
+
+// The My Life book ("lecturn") wakes the player at the brazier.
+[oploc1,lunar_dream_dream_plinth]
+%lunar_pt3_indream = 0;
+%lunar_brazier_lit = 0;
+p_telejump(^lunar_brazier_exit);
+
+// ---- The platforms to the dice and the numbers ----
+
+[proc,lunar_platform](coord $hub, coord $game)
+if (loc_coord = $hub) {
+    p_telejump($game);
+} else {
+    p_telejump($hub);
+}
+
+[oploc1,quest_lunar_spring_dice_multi] ~lunar_platform(^lunar_dice_hub_platform, ^lunar_dice_game_platform);
+
+[oploc1,quest_lunar_spring_numbers_multi] ~lunar_platform(^lunar_numbers_hub_platform, ^lunar_numbers_game_platform);
+
+// ---- The Ethereal Man ----
+
+[proc,lunar_man](string $string)
+~lunar_chatnpc(nc_name(lunar_moon_dream_man), lunar_moon_dream_man, $string);
+
+[proc,lunar_all_told]()(boolean)
+if (%lunar_skill_prog = ^lunar_lesson_told & %lunar_tree_prog = ^lunar_lesson_told & %lunar_floor_prog = ^lunar_lesson_told) {
+    if (%lunar_dice_prog = ^lunar_lesson_told & %lunar_emote_prog = ^lunar_lesson_told & %lunar_num_prog = ^lunar_lesson_told) {
+        return(true);
+    }
+}
+return(false);
+
+[opnpc1,lunar_moon_dream_man]
+if (%lunar_spoken_centre = 0) {
+    @lunar_man_first;
+}
+~chatplayer("<p,neutral>Hi.");
+~lunar_man("<p,neutral>Have you learnt anything?");
+if (%lunar_skill_prog = ^lunar_lesson_won) {
+    ~chatplayer("<p,neutral>Well... I found myself on a sort of race course, facing an opponent. He had a straight route to travel, but mine was weaving and littered with obstacles. He has it easy and I seemed to have the hard route. But I still beat him.");
+    ~lunar_man("<p,neutral>And what lesson do you suppose that teaches?");
+    ~chatplayer("<p,neutral>I had the more difficult path to travel, but I was faster and wanted it more - I hurried through it while he just walked. That shows a few things, not all paths are easy to take, but if you want to succeed, and are willing to put in the effort you can come out successful.");
+    ~lunar_man("<p,happy>Very, very good!");
+    %lunar_skill_prog = ^lunar_lesson_told;
+}
+if (%lunar_tree_prog = ^lunar_lesson_won) {
+    ~chatplayer("<p,neutral>Well... I went to an area where I had to cut down trees as fast as I could! I had to do it against another man, and he kept asking me questions on what I could achieve.");
+    ~lunar_man("<p,neutral>And your thoughts on its meaning?");
+    ~chatplayer("<p,neutral>This is tricky. I think it was showing the importance of being able to know your own abilities and having confidence in them. You need this to beat opposition in whatever form that might present itself.");
+    ~lunar_man("<p,happy>I am very impressed.");
+    %lunar_tree_prog = ^lunar_lesson_told;
+}
+if (%lunar_floor_prog = ^lunar_lesson_won) {
+    ~chatplayer("<p,neutral>Well... I went to this place with loads of platforms. I had to jump across them, but some of them weren't real and I fell away as I stepped on them. I had to remember where I was on the grid and recall the route I was taking.");
+    ~lunar_man("<p,neutral>Interesting. Do you have any interpretations?");
+    ~chatplayer("<p,neutral>I suppose there is a great deal of importance in knowing where you are and where you are going. Having goals and remembering your past. It helps you make the right decisions!");
+    ~lunar_man("<p,happy>Bingo!");
+    %lunar_floor_prog = ^lunar_lesson_told;
+}
+if (%lunar_dice_prog = ^lunar_lesson_won) {
+    ~chatplayer("<p,neutral>Well... I visited this strange platform covered in dice. I was then challenged to turn over selected dice in what seemed like a game of chance. But I think there was some logic behind it all.");
+    ~lunar_man("<p,neutral>What do you suppose that means then?");
+    ~chatplayer("<p,happy>Got it! You have to appreciate that there is always a certain level of the unknown in life, but there is always an answer, you just have to play the game and hope that you'll succeed.");
+    ~lunar_man("<p,happy>Spot on.");
+    %lunar_dice_prog = ^lunar_lesson_told;
+}
+if (%lunar_emote_prog = ^lunar_lesson_won) {
+    ~chatplayer("<p,neutral>Well... I found myself meeting a man that only seemed to interact using body language. I basically mimicked what he was doing and before I knew what was happening, it felt like we were friends. It was very strange.");
+    ~lunar_man("<p,neutral>That's dreams for you. But there must have been some logic behind it!");
+    ~chatplayer("<p,neutral>Yeah, I think it was illustrating the importance of being able to relate to others, and that a great deal of thoughts and emotions are shared between people. We can learn a lot from each other, so I suppose friend relations are important.");
+    ~lunar_man("<p,neutral>That seems about right to me.");
+    %lunar_emote_prog = ^lunar_lesson_told;
+}
+if (%lunar_num_prog = ^lunar_lesson_won) {
+    ~chatplayer("<p,neutral>Well... I went to this area where I had to play this strange game involving numbers. I had to understand what this guy was saying, but he was mainly talking in numbers. It was most weird.");
+    ~lunar_man("<p,neutral>And did you learn anything from this? What do you suppose this part of your dream was trying to tell you?");
+    ~chatplayer("<p,neutral>To me it was about trying to understand someone else to proceed I suppose.");
+    ~lunar_man("<p,happy>Exactly. By understanding others around you and through communication with your surroundings you can in turn learn a great deal about yourself.");
+    %lunar_num_prog = ^lunar_lesson_told;
+}
+if (~lunar_all_told = true) {
+    @lunar_man_lessons;
+}
+
+[label,lunar_man_first]
+~chatplayer("<p,neutral>What's going on?");
+~lunar_man("<p,happy>Don't you know, you're in the land of your own dreams!");
+~chatplayer("<p,confused>But you can't know you're in a dream whilst dreaming, you'd wake up!");
+~lunar_man("<p,neutral>Well, this is a waking sleep.");
+~chatplayer("<p,neutral>Ok. So how do I wake up?");
+~lunar_man("<p,neutral>Just use this lecturn - it's the book of your life, all that has been, all that is and blank pages for all that will be. In reading this you will return your mind to reality and the continuous world.");
+~chatplayer("<p,neutral>This all seems very deep. What am I supposed to do now?");
+~lunar_man("<p,neutral>That is totally up to you. This is a test, it wouldn't be fair if I gave you the answers now would it? But I can tell you that there is a selection of tasks that you can choose from. I like to call them, 'A game of chance', 'Communicating in numbers', 'Chop, chop, chop away', 'Where am I?', 'The race is on!', and 'Anything you can do...'.");
+~chatplayer("<p,neutral>This is the strangest place I have ever been.");
+~lunar_man("<p,laugh>Then you don't know your mind too well, do you!");
+~chatplayer("<p,neutral>Good point.");
+%lunar_spoken_centre = 1;
+
+[label,lunar_man_lessons]
+~lunar_man("<p,happy>That's it! You've learnt the 6 core lessons: Make sense of others to understand yourself, you must be able to relate to others, you must use your abilities to progress, you must be aware of your past and present to help you in the future, you must harness your confidence, and you must appreciate the unknown.");
+~chatplayer("<p,happy>Excellent. Now what?");
+~lunar_man("<p,neutral>There is one more challenge you must face. I can't tell you what to expect, you are still being tested. Would you like to face your final challenge?");
+switch_int(~p_choice2("Of course, I'm ready.", 1, "I'm not ready yet, give me some time.", 2)) {
+    case 1 : ~chatplayer("<p,happy>Of course, I'm ready.");
+    case 2 : ~chatplayer("<p,neutral>I'm not ready yet, give me some time.");
+}
+
+// ---- A game of chance: Ethereal Fluke and the dice ----
+// Six dice in three pairs (1 and 6, 2 and 5, 3 and 4 face up, two dice to a pair); Roll turns a die over to its
+// opposite face. The pairs and the start (1 1 2 2 3 3) are ours: the 2011 quest page's solutions fit them.
+
+[proc,lunar_dice_face](int $die)(int)
+switch_int($die) {
+    case 1 : return(add(%lunar_quest_dicepos1, 1));
+    case 2 : return(add(%lunar_quest_dicepos2, 1));
+    case 3 : return(add(%lunar_quest_dicepos3, 1));
+    case 4 : return(add(%lunar_quest_dicepos4, 1));
+    case 5 : return(add(%lunar_quest_dicepos5, 1));
+    case default : return(add(modulo(add(%lunar_quest_dicepos6, 5), 6), 1));
+}
+
+// The sixth die's loc list starts at the six: 0 shows 6, then 1 to 5.
+[proc,lunar_dice_set](int $die, int $face)
+switch_int($die) {
+    case 1 : %lunar_quest_dicepos1 = sub($face, 1);
+    case 2 : %lunar_quest_dicepos2 = sub($face, 1);
+    case 3 : %lunar_quest_dicepos3 = sub($face, 1);
+    case 4 : %lunar_quest_dicepos4 = sub($face, 1);
+    case 5 : %lunar_quest_dicepos5 = sub($face, 1);
+    case default : %lunar_quest_dicepos6 = modulo($face, 6);
+}
+
+[proc,lunar_dice_total]()(int)
+return(add(add(add(~lunar_dice_face(1), ~lunar_dice_face(2)), add(~lunar_dice_face(3), ~lunar_dice_face(4))), add(~lunar_dice_face(5), ~lunar_dice_face(6))));
+
+// A new number (20 to 30) and the dice set out again.
+[proc,lunar_dice_new]
+%lunar_dice_curnum = add(20, random(11));
+~lunar_dice_set(1, 1);
+~lunar_dice_set(2, 1);
+~lunar_dice_set(3, 2);
+~lunar_dice_set(4, 2);
+~lunar_dice_set(5, 3);
+~lunar_dice_set(6, 3);
+
+[label,lunar_dice_roll](int $die)
+if (%lunar_pt3_indream = 0 | %lunar_dice_curnum = 0 | %lunar_dice_prog >= ^lunar_lesson_won) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~lunar_dice_set($die, sub(7, ~lunar_dice_face($die)));
+if (~lunar_dice_total ! %lunar_dice_curnum) {
+    return;
+}
+%lunar_dice_prog = add(%lunar_dice_prog, 1);
+if (%lunar_dice_prog < ^lunar_lesson_won) {
+    ~lunar_dice_new;
+}
+
+[oploc1,quest_lunar_dice_1up_multi] @lunar_dice_roll(1);
+
+[oploc1,quest_lunar_dice_2up_multi] @lunar_dice_roll(2);
+
+[oploc1,quest_lunar_dice_3up_multi] @lunar_dice_roll(3);
+
+[oploc1,quest_lunar_dice_4up_multi] @lunar_dice_roll(4);
+
+[oploc1,quest_lunar_dice_5up_multi] @lunar_dice_roll(5);
+
+[oploc1,quest_lunar_dice_6up_multi] @lunar_dice_roll(6);
+
+[proc,lunar_fluke](string $string)
+~lunar_chatnpc(nc_name(lunar_moon_dream_dice_game_man), lunar_moon_dream_dice_game_man, $string);
+
+[opnpc1,lunar_moon_dream_dice_game_man]
+if (%lunar_dice_prog >= ^lunar_lesson_won) {
+    ~lunar_fluke("<p,happy>You've done it! Good work. Remember: It is important to respect that luck plays a part in things, but that doesn't mean there is not a reason and logic behind your surroundings. If you look hard enough you can see the reason.");
+    ~chatplayer("<p,happy>Ok. Thanks!");
+    ~lunar_fluke("<p,happy>Ok, back you go!");
+    p_telejump(^lunar_dream_arrival);
+    return;
+}
+if (%lunar_dice_curnum = 0) {
+    ~chatplayer("<p,neutral>Hello.");
+    ~lunar_fluke("<p,happy>Let's have a game, <displayname>! It's a game of luck! Or is it... Hahaha!");
+    ~chatplayer("<p,confused>Erm... I'm scared. What?");
+    ~lunar_fluke("<p,neutral>Look around and you'll see a selection of dice. I will call out a number. You must then roll over the dice to get the top faces adding up to create that number. For example. If I said '15', you'd have to turn over the dice to get the following numbers at the top: 6 + 4 + 2 + 1 +1 +1 = 15, but the dice are perhaps not all that random!");
+    ~chatplayer("<p,neutral>Ok...");
+    ~lunar_dice_new;
+}
+~lunar_fluke(append("<p,happy>The number you want is: ", append(tostring(%lunar_dice_curnum), ".")));
+
+// ---- Communicating in numbers: the Ethereal Numerator ----
+// The sixteen sequences of the 2011 quest page; curseq holds the sequence's place plus one (0: none), and
+// seq_n how many of its two answers are in. The order and the pick at random are ours.
+
+[proc,lunar_numseq_text](int $seq)(string)
+switch_int($seq) {
+    case 0 : return("0 1 3 4");
+    case 1 : return("1 1 1 2 1 3 1 4");
+    case 2 : return("1 1 2 2 3");
+    case 3 : return("1 1 2 3 1 1 4");
+    case 4 : return("1 2 3");
+    case 5 : return("1 3 5");
+    case 6 : return("1 4 2 5");
+    case 7 : return("1 6 2 5");
+    case 8 : return("1 9 2 8");
+    case 9 : return("2 3 5 6");
+    case 10 : return("2 6 3 7");
+    case 11 : return("3 4 2 5");
+    case 12 : return("7 3 6 2");
+    case 13 : return("8 6 4");
+    case 14 : return("9 7 5");
+    case 15 : return("9 8 7 6");
+    case default : return("");
+}
+
+[proc,lunar_numseq_answer](int $seq, int $n)(int)
+switch_int($seq) {
+    case 0 : if ($n = 0) { return(6); } return(7);
+    case 1 : if ($n = 0) { return(1); } return(5);
+    case 2 : if ($n = 0) { return(3); } return(4);
+    case 3 : if ($n = 0) { return(5); } return(1);
+    case 4 : if ($n = 0) { return(4); } return(5);
+    case 5 : if ($n = 0) { return(7); } return(9);
+    case 6 : if ($n = 0) { return(3); } return(6);
+    case 7 : if ($n = 0) { return(3); } return(4);
+    case 8 : if ($n = 0) { return(3); } return(7);
+    case 9 : if ($n = 0) { return(8); } return(9);
+    case 10 : if ($n = 0) { return(4); } return(8);
+    case 11 : if ($n = 0) { return(1); } return(6);
+    case 12 : if ($n = 0) { return(5); } return(1);
+    case 13 : if ($n = 0) { return(2); } return(0);
+    case 14 : if ($n = 0) { return(3); } return(1);
+    case 15 : if ($n = 0) { return(5); } return(4);
+    case default : return(-1);
+}
+
+[proc,lunar_numerator](string $string)
+~lunar_chatnpc(nc_name(lunar_moon_dream_numbers_game_man), lunar_moon_dream_numbers_game_man, $string);
+
+[label,lunar_number_press](int $digit)
+if (%lunar_pt3_indream = 0 | %lunar_num_curseq = 0 | %lunar_num_prog >= ^lunar_lesson_won) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $seq = sub(%lunar_num_curseq, 1);
+if ($digit ! ~lunar_numseq_answer($seq, %lunar_pt3_num_seq_n)) {
+    // A wrong answer gives another sequence.
+    %lunar_pt3_num_seq_n = 0;
+    %lunar_num_curseq = add(modulo(add($seq, add(1, random(15))), 16), 1);
+    return;
+}
+if (%lunar_pt3_num_seq_n = 0) {
+    %lunar_pt3_num_seq_n = 1;
+    return;
+}
+%lunar_pt3_num_seq_n = 0;
+%lunar_num_prog = add(%lunar_num_prog, 1);
+if (%lunar_num_prog < ^lunar_lesson_won) {
+    %lunar_num_curseq = add(random(16), 1);
+} else {
+    %lunar_num_curseq = 0;
+}
+
+[oploc1,lunar_dream_number_0] @lunar_number_press(0);
+
+[oploc1,lunar_dream_number_1] @lunar_number_press(1);
+
+[oploc1,lunar_dream_number_2] @lunar_number_press(2);
+
+[oploc1,lunar_dream_number_3] @lunar_number_press(3);
+
+[oploc1,lunar_dream_number_4] @lunar_number_press(4);
+
+[oploc1,lunar_dream_number_5] @lunar_number_press(5);
+
+[oploc1,lunar_dream_number_6] @lunar_number_press(6);
+
+[oploc1,lunar_dream_number_7] @lunar_number_press(7);
+
+[oploc1,lunar_dream_number_8] @lunar_number_press(8);
+
+[oploc1,lunar_dream_number_9] @lunar_number_press(9);
+
+[opnpc1,lunar_moon_dream_numbers_game_man]
+if (%lunar_num_prog >= ^lunar_lesson_won) {
+    ~lunar_numerator("<p,happy>That's it! I think 34132421 you've got 12341 the hang of 124151 this now!");
+    ~chatplayer("<p,happy>Phew!");
+    ~lunar_numerator("<p,neutral>Please remember this: You must 23235 be able to 23526 communicate and understand 26243 others, they 2627422 have wisdom and 4363472 experience to 235725 share!");
+    ~chatplayer("<p,neutral>Yeah, yeah. What now?");
+    ~lunar_numerator("<p,happy>Off you go!");
+    p_telejump(^lunar_dream_arrival);
+    return;
+}
+if (%lunar_num_intro = 0) {
+    ~chatplayer("<p,neutral>Hello there. What's going on here?");
+    ~lunar_numerator("<p,neutral>127369186!");
+    ~chatplayer("<p,confused>Huh?");
+    ~lunar_numerator("<p,neutral>879732749 31764 762 908723089?");
+    ~chatplayer("<p,confused>This is too weird. I...caaannooot...uuunnnnderstaaaand...youuuu!");
+    ~lunar_numerator("<p,neutral>Oh sorry. I'm not 7676908 used 768 to speaking 1324719 like this. It's not 90181 easy 901823 890 to talk 13127 without 90809 saying 90789 numbers.");
+    ~chatplayer("<p,neutral>That's ok. So what is the point of this place?");
+    ~lunar_numerator("<p,neutral>I dunno. Fancy a 4354353 game? Try and 353 complete these 43553 43543 sequences using 56367 the numbers around 24757 27 you! You will have to tell me the next two numbers in the sequence.");
+    ~chatplayer("<p,neutral>Erm, ok, I can't turn down an offer in this place.");
+    %lunar_num_intro = 1;
+    %lunar_num_curseq = add(random(16), 1);
+}
+// The sequence, said again whenever it is asked for (the 2011 page: ask again). The wording is ours.
+~lunar_numerator(append("<p,neutral>", ~lunar_numseq_text(sub(%lunar_num_curseq, 1))));
