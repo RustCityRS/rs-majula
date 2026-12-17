@@ -7921,10 +7921,14 @@ scope=perm
 transmit=yes
 
 // 2170
-[varplayer_2170]
+[ahoy_flag_target]
+// Ghosts Ahoy: the three flag colours the mast showed, as a mask of the six dyes (our own, no source).
+type=int
 
 // 2171
-[varplayer_2171]
+[ahoy_flag_dyed]
+// Ghosts Ahoy: the colours dyed onto the silk so far, same mask (our own, no source).
+type=int
 
 // 2172
 [varplayer_2172]
@@ -7949,13 +7953,20 @@ transmit=yes
 scope=perm
 
 // 2177
-[varplayer_2177]
+[ahoy_disguise]
+// Ghosts Ahoy: the bedsheet worn (our own, no source): 0 none, 1 plain sheet, 2 green sheet.
+type=int
 
 // 2178
-[varplayer_2178]
+[ahoy_last_villager]
+// Ghosts Ahoy: the ghost villager last asked for a signature (the wiki, 2011: asking the same one twice in a row).
+type=npc_uid
 
 // 2179
-[varplayer_2179]
+[ahoy_petition_given]
+// Ghosts Ahoy: Gravingas has handed out the petition form this session (our own, no source). It tells his first
+// talk from a lost form.
+type=int
 
 // 2180
 [uf_logout_tile]

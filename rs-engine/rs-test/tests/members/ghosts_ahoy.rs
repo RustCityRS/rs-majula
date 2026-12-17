@@ -1,0 +1,652 @@
+//! Ghosts Ahoy, part 1: the quest list entry, Velorina's start (the quest-start window and
+//! the requirements), Necrovarus's refusal, Velorina's second talk and the Old crone's
+//! nettle tea. The wiki step list (t.txt) is the source of every line.
+
+#![cfg(since_647)]
+
+use rs_engine::Engine;
+use rs_engine::counters::{self, COUNTERS};
+use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
+use rs_test::runner;
+use rs_test::names::com;
+use rs_test::talk::{converse, settexts, talk_to};
+use rs_ver::TypeId;
+use rsmod::rsmod::collision::collision_strategy::CollisionType;
+use std::sync::Mutex;
+
+static TURN: Mutex<()> = Mutex::new(());
+
+const PRIESTPERIL: u16 = 302;
+const HAUNTED: u16 = 32;
+const AHOY_VARBITS_1: u16 = 408;
+const PRIESTPERIL_COMPLETE: i32 = 60;
+const HAUNTED_COMPLETE: i32 = 3;
+const AGILITY: usize = 16;
+const COOKING: usize = 7;
+
+fn npc_id(engine: &Engine, name: &str) -> TypeId {
+    engine.cache.npcs.get_by_debugname(name).expect(name).id
+}
+
+fn questvar(engine: &Engine, client: &HarnessClient) -> i32 {
+    (engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(AHOY_VARBITS_1)
+        .as_int()
+        >> 28)
+        & 0xF
+}
+
+fn beside(engine: &Engine, npc: &str) -> (u16, (u16, u16)) {
+    let want = npc_id(engine, npc);
+    let (nid, x, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+        .expect("spawned");
+    let at = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .find(|&(dx, dz)| {
+            rsmod::can_travel(0, x, z, dx, dz, 1, 0, CollisionType::Normal)
+        })
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx as i16), z.wrapping_add_signed(dz as i16)))
+        .expect("a tile beside the npc");
+    (nid, at)
+}
+
+fn player(engine: &mut Engine, npc: &str, met: bool, quest: i32, items: &[(&str, u16)]) -> (HarnessClient, u16) {
+    engine.harness_reset();
+    let (nid, at) = beside(engine, npc);
+    let mut client = engine.harness_login_returning("ahoyman").expect("login");
+    for _ in 0..10 {
+        engine.cycle();
+    }
+    engine.harness_telejump(client.pid, at.0, 0, at.1);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let ids: Vec<(TypeId, u16)> = items
+        .iter()
+        .map(|(o, n)| (engine.cache.objs.get_by_debugname(o).expect(o).id, *n))
+        .collect();
+    let p = engine.harness_player_mut(client.pid).unwrap();
+    p.vars.set(PRIESTPERIL, VarValue::Int(if met { PRIESTPERIL_COMPLETE } else { 0 }));
+    p.vars.set(HAUNTED, VarValue::Int(if met { HAUNTED_COMPLETE } else { 0 }));
+    p.vars.set(AHOY_VARBITS_1, VarValue::Int(quest << 28));
+    let level = if met { 30 } else { 1 };
+    for s in [AGILITY, COOKING] {
+        p.stats.base_levels[s] = level;
+        p.stats.levels[s] = level;
+    }
+    let backpack = p.invs.get_mut(&inv).unwrap();
+    for (slot, (id, n)) in ids.into_iter().enumerate() {
+        backpack.set(slot as u16, id, n as u32);
+    }
+    for _ in 0..3 {
+        engine.cycle();
+    }
+    client.packets();
+    (client, nid)
+}
+
+const ACCEPT_PATH: [&str; 3] = ["Why, what is the matter?", "Yes, I do.", "Accept Quest"];
+
+#[test]
+fn velorina_starts_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "ahoy_velorina", true, 0, &[]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &ACCEPT_PATH, 120);
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        assert!(
+            engine.harness_player(client.pid).unwrap().is_interface_open(178),
+            "the quest-start window; {:?} msgs {:?}",
+            talk.texts,
+            talk.messages
+        );
+        assert_eq!(
+            counters::get(&COUNTERS.script_errors),
+            0,
+            "errors before the click; {:?} msgs {:?}",
+            talk.texts,
+            talk.messages
+        );
+        client.if_button(1, (178 << 16) | 73, 0xFFFF, TypeId::NULL);
+        let talk = converse(engine, &mut client, &[], 30);
+        let open = engine
+            .harness_player(client.pid)
+            .map(|p| (p.is_interface_open(178), p.vars.get(AHOY_VARBITS_1).as_int()));
+        assert!(
+            talk.said("Oh, thank you!"),
+            "{:?} msgs {:?} open/var {:?} err {}",
+            talk.texts,
+            talk.messages,
+            open,
+            counters::get(&COUNTERS.script_errors)
+        );
+        assert!(talk.said("If he declines, there may yet be another way."), "{:?}", talk.texts);
+        assert_eq!(questvar(engine, &client), 1);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn velorina_refuses_without_the_requirements() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "ahoy_velorina", false, 0, &[]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &ACCEPT_PATH, 120);
+        let said = talk.said("You do not meet the requirements to start : 'Ghosts Ahoy'.")
+            || talk
+                .messages
+                .iter()
+                .any(|m| m.contains("You do not meet the requirements to start : 'Ghosts Ahoy'."));
+        assert!(said, "{:?} {:?}", talk.texts, talk.messages);
+        assert_eq!(questvar(engine, &client), 0);
+    });
+}
+
+#[test]
+fn necrovarus_refuses_and_velorina_goes_on() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "ahoy_necrovarus", true, 1, &[]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 120);
+        assert!(talk.said("You dare to speak that name in this place?????"), "{:?}", talk.texts);
+        let (mut client, nid) = player(engine, "ahoy_velorina", true, 1, &[]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 60);
+        assert!(talk.said("I sense that you have not yet spoken to Necrovarus."), "{:?}", talk.texts);
+    });
+}
+
+// ---- Part 3: the Robes of Necrovarus (t.txt "The Robes of Necrovarus") ----
+
+const SIGNATURES_SHIFT: i32 = 10;
+const SIGNATURES_MASK: i32 = 0x1F;
+const TEMPLEDOOR_BIT: i32 = 23;
+const CRONE_REMEMBERS: i32 = 4;
+const THE_PETITION: &str = "After hearing Velorina's story I will be happy to help out.";
+
+fn obj_type(engine: &Engine, obj: &str) -> TypeId {
+    engine.cache.objs.get_by_debugname(obj).expect(obj).id
+}
+
+fn held(engine: &Engine, client: &HarnessClient, obj: &str) -> u32 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let id = obj_type(engine, obj);
+    engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap().total(id)
+}
+
+fn signatures(engine: &Engine, client: &HarnessClient) -> i32 {
+    (engine.harness_player(client.pid).unwrap().vars.get(AHOY_VARBITS_1).as_int() >> SIGNATURES_SHIFT)
+        & SIGNATURES_MASK
+}
+
+fn set_signatures(engine: &mut Engine, client: &HarnessClient, n: i32) {
+    let p = engine.harness_player_mut(client.pid).unwrap();
+    let v = p.vars.get(AHOY_VARBITS_1).as_int();
+    p.vars
+        .set(AHOY_VARBITS_1, VarValue::Int((v & !(SIGNATURES_MASK << SIGNATURES_SHIFT)) | (n << SIGNATURES_SHIFT)));
+}
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, obj: &str, n: u32) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let id = obj_type(engine, obj);
+    engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap().set(slot, id, n);
+}
+
+fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
+    let mut msgs = Vec::new();
+    for _ in 0..ticks {
+        engine.cycle();
+        for (_, m) in HarnessClient::game_messages(&client.packets()) {
+            msgs.push(m);
+        }
+    }
+    msgs
+}
+
+fn villager(engine: &Engine, n: usize) -> (u16, (u16, u16)) {
+    let want = npc_id(engine, "ahoy_ghost_villager");
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|v| v.npc.uid.id() == want)
+        .map(|v| (v.npc.uid.nid(), (v.npc.pathing.coord.x(), v.npc.pathing.coord.z())))
+        .nth(n)
+        .expect("a ghost villager")
+}
+
+#[test]
+fn gravingas_hands_out_the_petition_and_counts_it() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "protester_ghostspeak_multi", true, CRONE_REMEMBERS, &[]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[THE_PETITION], 120);
+        assert!(talk.said("Excellent, excellent!!"), "{:?} {:?}", talk.texts, talk.messages);
+        assert!(talk.said("The ghost hands you a petition."), "{:?}", talk.texts);
+        assert_eq!(held(engine, &client, "ahoy_petition"), 1);
+        let petition = obj_type(engine, "ahoy_petition");
+        client.if_button(1, rs_test::names::BACKPACK, 0, petition);
+        let msgs = settle(engine, &mut client, 3);
+        assert!(msgs.iter().any(|m| m == "You haven't got any signatures yet."), "{msgs:?}");
+        set_signatures(engine, &client, 3);
+        client.if_button(1, rs_test::names::BACKPACK, 0, petition);
+        let msgs = settle(engine, &mut client, 3);
+        assert!(msgs.iter().any(|m| m == "You have obtained 3 signatures."), "{msgs:?}");
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 60);
+        assert!(talk.said("Well, that's a start I suppose"), "{:?}", talk.texts);
+        assert!(talk.said("You need 7 more signatures."), "{:?}", talk.texts);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn villagers_turn_away_a_mortal_and_a_plain_sheet() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "ahoy_ghost_villager", true, CRONE_REMEMBERS, &[("ahoy_petition", 1)]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 60);
+        assert!(talk.said("Would you sign this petition form, please?"), "{:?}", talk.texts);
+        assert!(
+            talk.said("I'm sorry, but it's hard to believe that a mortal could be interested in helping us."),
+            "{:?}",
+            talk.texts
+        );
+        give(engine, &client, 1, "ahoy_bedsheet", 1);
+        let sheet = obj_type(engine, "ahoy_bedsheet");
+        client.if_button(2, rs_test::names::BACKPACK, 1, sheet);
+        settle(engine, &mut client, 3);
+        let (nid2, at2) = villager(engine, 1);
+        engine.harness_telejump(client.pid, at2.0 + 1, 0, at2.1);
+        settle(engine, &mut client, 3);
+        talk_to(&mut client, nid2);
+        let talk = converse(engine, &mut client, &[], 60);
+        assert!(
+            talk.said("Why are you wearing that bedsheet? If you're trying to pretend to be one of us, you're not fooling anybody"),
+            "{:?}",
+            talk.texts
+        );
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn ten_signatures_buy_the_petition_a_burning() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(
+            engine,
+            "ahoy_ghost_villager",
+            true,
+            CRONE_REMEMBERS,
+            &[("ahoy_petition", 1), ("ahoy_bedsheetgreen", 1), ("ectotoken", 200)],
+        );
+        set_signatures(engine, &client, 9);
+        let sheet = obj_type(engine, "ahoy_bedsheetgreen");
+        client.if_button(2, rs_test::names::BACKPACK, 1, sheet);
+        settle(engine, &mut client, 3);
+        let mut done = false;
+        for attempt in 0..60 {
+            let (nid, at) = villager(engine, attempt % 3);
+            engine.harness_telejump(client.pid, at.0 + 1, 0, at.1);
+            settle(engine, &mut client, 3);
+            talk_to(&mut client, nid);
+            let talk = converse(engine, &mut client, &["Okay, if you insist."], 80);
+            if talk.said("You have succeeded in obtaining 10 signatures on the petition form!") {
+                assert!(talk.said("Thank you for your kind support."), "{:?}", talk.texts);
+                done = true;
+                break;
+            }
+        }
+        assert!(done, "ten signatures, have {}", signatures(engine, &client));
+        assert_eq!(signatures(engine, &client), 10);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+
+        let (mut client, nid) = player(engine, "ahoy_necrovarus", true, CRONE_REMEMBERS, &[("ahoy_petition", 1)]);
+        set_signatures(engine, &client, 10);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 160);
+        assert!(talk.said("Get out of my sight before I burn every ounce of flesh from your bones!!!!!"), "{:?}", talk.texts);
+        assert!(talk.messages.iter().any(|m| m == "The petition form turns to ashes in your hand."), "{:?}", talk.messages);
+        assert_eq!(held(engine, &client, "ahoy_petition"), 0);
+        assert_eq!(held(engine, &client, "ashes"), 1);
+        let key = obj_type(engine, "ahoy_bone_key");
+        let me = engine.harness_player(client.pid).unwrap().uid.username37();
+        let dropped = (3654..=3666).any(|x| {
+            (3510..=3522).any(|z| [0u8, 1].iter().any(|&y| engine.zones.find_obj(x, y, z, key, Some(me)).is_some()))
+        });
+        assert!(dropped, "a bone key under Necrovarus");
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn the_bone_key_opens_the_temple_door_and_the_coffin_gives_the_robes() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(engine, "ahoy_necrovarus", true, CRONE_REMEMBERS, &[("ahoy_bone_key", 1)]);
+        let door = engine.cache.locs.get_by_debugname("ahoy_harbour_door").unwrap().id;
+        let coffin = engine.cache.locs.get_by_debugname("ahoy_coffin").unwrap().id;
+        let open = engine.cache.locs.get_by_debugname("ahoy_coffin_open").unwrap().id;
+        let key = obj_type(engine, "ahoy_bone_key");
+        engine.harness_telejump(client.pid, 3655, 1, 3514);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, 3656, 3514, door);
+        let talk = converse(engine, &mut client, &[], 40);
+        assert!(
+            talk.messages.iter().any(|m| m == "You get the general impression that the ghost doesn't want you to open the door."),
+            "{:?} {:?}",
+            talk.texts,
+            talk.messages
+        );
+        client.op_loc_t(3656, 3514, door, rs_test::names::BACKPACK, 0, key);
+        let msgs = settle(engine, &mut client, 8);
+        assert!(msgs.iter().any(|m| m == "You unlock the door."), "{msgs:?}");
+        let bits = engine.harness_player(client.pid).unwrap().vars.get(AHOY_VARBITS_1).as_int();
+        assert_eq!((bits >> TEMPLEDOOR_BIT) & 1, 1);
+        engine.harness_telejump(client.pid, 3658, 1, 3514);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, 3659, 3513, coffin);
+        let msgs = settle(engine, &mut client, 8);
+        assert!(msgs.iter().any(|m| m == "The coffin creaks open..."), "{msgs:?}");
+        client.op_loc(1, 3659, 3513, open);
+        let talk = converse(engine, &mut client, &[], 40);
+        assert!(talk.said("You take the Robes of Necrovarus from the remains of his mortal body."), "{:?} {:?}", talk.texts, talk.messages);
+        assert_eq!(held(engine, &client, "ahoy_robes_of_necrovarus"), 1);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn the_innkeeper_sends_a_sheet_to_robin() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "ahoy_ghost_innkeeper", true, CRONE_REMEMBERS, &[]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["Do you have any jobs I can do?", "Yes, I'd be delighted."], 160);
+        assert!(talk.said("Oh, thank you. Be careful with that Robin, though"), "{:?} {:?}", talk.texts, talk.unanswered);
+        assert_eq!(held(engine, &client, "ahoy_bedsheet"), 1);
+        let (mut client, nid) = player(engine, "ahoy_robin", true, CRONE_REMEMBERS, &[("ahoy_bedsheet", 1)]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["Talk about something else."], 120);
+        assert!(talk.said("Well it's about time. Run along now, I need some Robin time."), "{:?} {:?}", talk.texts, talk.unanswered);
+        assert_eq!(held(engine, &client, "ahoy_bedsheet"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+// ---- Part 1 chained: Velorina -> Necrovarus -> Velorina -> the Old crone with milky nettle tea ----
+// (t.txt "Pleading to Necrovarus", "Netty's Plan")
+
+#[test]
+fn the_quest_chain_reaches_the_crone_remembering() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "ahoy_necrovarus", true, 1, &[("chinacup_of_nettletea_milky", 1)]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 120);
+        assert!(talk.said("You dare to speak that name in this place?????"), "{:?}", talk.texts);
+        assert_eq!(questvar(engine, &client), 2);
+        let (nid, at) = beside(engine, "ahoy_velorina");
+        engine.harness_telejump(client.pid, at.0, 0, at.1);
+        settle(engine, &mut client, 3);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 80);
+        assert!(talk.said("I feared as much. His spirit is a thing of fire and wrath."), "{:?}", talk.texts);
+        assert_eq!(questvar(engine, &client), 3);
+        let (nid, at) = beside(engine, "old_crone");
+        engine.harness_telejump(client.pid, at.0, 0, at.1);
+        settle(engine, &mut client, 3);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["I'm here about Necrovarus."], 120);
+        assert!(talk.said("Ah, that's better. Now, let me see... Yes, I was once a disciple of Necrovarus."), "{:?}", talk.texts);
+        assert_eq!(questvar(engine, &client), CRONE_REMEMBERS);
+        assert_eq!(held(engine, &client, "chinacup_of_nettletea_milky"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+const AHOY_ROW: u16 = 53;
+
+/// The journal the quest list opens for the given stage and given_* flag bits (7 manual, 8 robes,
+/// 9 book of ahoy_varbits_1), as one string.
+fn journal(engine: &mut Engine, quest: i32, flags: i32) -> String {
+    let (mut client, _) = player(engine, "old_crone", true, quest, &[]);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(AHOY_VARBITS_1, VarValue::Int((quest << 28) | flags));
+    client.if_button(1, com("questlist_v4:quests"), AHOY_ROW, TypeId::NULL);
+    let mut texts = Vec::new();
+    for _ in 0..3 {
+        engine.cycle();
+        texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    // The journal's colour tags land mid-phrase; compare the plain words.
+    let mut plain = String::new();
+    let mut tag = false;
+    for c in texts.join(" ").chars() {
+        match c {
+            '<' => tag = true,
+            '>' => tag = false,
+            _ if !tag => plain.push(c),
+            _ => {}
+        }
+    }
+    plain
+}
+
+#[test]
+fn the_journal_lists_the_three_items_then_the_enchanted_amulet() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let all = journal(engine, 4, 0);
+        for item in ["Robes of Necrovarus", "Book of Haricanto", "translate the book"] {
+            assert!(all.contains(item), "stage 4 lists {item}: {all}");
+        }
+        // The robes handed in are struck off, the other two stay to find.
+        let all = journal(engine, 4, 1 << 8);
+        assert!(all.contains("gave the old crone the Robes of Necrovarus"), "{all}");
+        assert!(all.contains("Book of Haricanto"), "{all}");
+        let all = journal(engine, 5, (1 << 7) | (1 << 8) | (1 << 9));
+        assert!(all.contains("enchanted"), "stage 5: {all}");
+        assert!(all.contains("command Necrovarus"), "stage 5: {all}");
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+// ---- Part 2: the flag, the old man's key, the chest and the map ----
+
+const FLAG_TARGET: u16 = 2170;
+const FLAG_DYED: u16 = 2171;
+const TOYBOAT_SHIFT: i32 = 24;
+const WRECK_X: u16 = 3584;
+const WRECK_Z: u16 = 3520;
+
+fn npc_nid(engine: &Engine, npc: &str) -> u16 {
+    let want = npc_id(engine, npc);
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| n.npc.uid.nid())
+        .expect("spawned")
+}
+
+fn stand_on_the_wreck(engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16) {
+    engine.harness_telejump(client.pid, WRECK_X + x, 1, WRECK_Z + z);
+    settle(engine, client, 3);
+}
+
+#[test]
+fn the_old_man_gives_the_key_for_the_right_flag_and_the_captains_chest_gives_a_scrap() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(engine, "old_crone", true, CRONE_REMEMBERS, &[("ahoy_toy_boat_repaired", 1)]);
+        {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            p.vars.set(FLAG_TARGET, VarValue::Int(0b100101));
+            p.vars.set(FLAG_DYED, VarValue::Int(0b100101));
+        }
+        stand_on_the_wreck(engine, &mut client, 32, 24);
+        let nid = npc_nid(engine, "ahoy_oldman");
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["Is this your toy boat?"], 120);
+        assert!(talk.said("My word"), "{:?}", talk.texts);
+        assert_eq!(held(engine, &client, "ahoy_chest_key"), 1, "{:?}", talk.texts);
+        let bits = engine.harness_player(client.pid).unwrap().vars.get(AHOY_VARBITS_1).as_int();
+        assert_eq!((bits >> TOYBOAT_SHIFT) & 3, 1);
+        let chest = engine.cache.locs.get_by_debugname("ahoy_chest_locked").unwrap().id;
+        let key = obj_type(engine, "ahoy_chest_key");
+        stand_on_the_wreck(engine, &mut client, 35, 24);
+        client.op_loc_t(WRECK_X + 35, WRECK_Z + 25, chest, rs_test::names::BACKPACK, 1, key);
+        settle(engine, &mut client, 10);
+        assert_eq!(held(engine, &client, "ahoy_map_scrap_1"), 1);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn the_old_man_wants_the_flag_right_before_the_key() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(engine, "old_crone", true, CRONE_REMEMBERS, &[("ahoy_toy_boat_repaired", 1)]);
+        {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            p.vars.set(FLAG_TARGET, VarValue::Int(0b100101));
+            p.vars.set(FLAG_DYED, VarValue::Int(0b000111));
+        }
+        stand_on_the_wreck(engine, &mut client, 32, 24);
+        let nid = npc_nid(engine, "ahoy_oldman");
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["Is this your toy boat?"], 120);
+        assert!(talk.said("the colours on the flag were different"), "{:?}", talk.texts);
+        assert_eq!(held(engine, &client, "ahoy_chest_key"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn the_three_scraps_join_into_the_map() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(
+            engine,
+            "old_crone",
+            true,
+            CRONE_REMEMBERS,
+            &[("ahoy_map_scrap_1", 1), ("ahoy_map_scrap_2", 1), ("ahoy_map_scrap_3", 1)],
+        );
+        let one = obj_type(engine, "ahoy_map_scrap_1");
+        let two = obj_type(engine, "ahoy_map_scrap_2");
+        // slot 0 on slot 1 (the used item is the first)
+        client.if_button_t(rs_test::names::BACKPACK, 0, one, rs_test::names::BACKPACK, 1, two);
+        settle(engine, &mut client, 6);
+        assert_eq!(held(engine, &client, "ahoy_map_complete"), 1);
+        assert_eq!(held(engine, &client, "ahoy_map_scrap_1"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+// ---- Part 3: the ghost captain's rowing boat, Dragontooth Island and the book ----
+
+const PORT_CAPTAIN: (u16, u16) = (3703, 3487);
+const ISLAND_CAPTAIN: (u16, u16) = (3792, 3560);
+const BOOK_TILE: (u16, u16) = (3803, 3530);
+
+fn near(engine: &Engine, client: &HarnessClient, at: (u16, u16), within: u16) -> bool {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    c.x().abs_diff(at.0) <= within && c.z().abs_diff(at.1) <= within
+}
+
+fn captain_at(engine: &Engine, at: (u16, u16)) -> u16 {
+    let want = npc_id(engine, "ahoy_ghost_captain_1");
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want && n.npc.pathing.coord.x() == at.0 && n.npc.pathing.coord.z() == at.1)
+        .map(|n| n.npc.uid.nid())
+        .expect("captain spawned")
+}
+
+#[test]
+fn the_captain_rows_to_dragontooth_island_for_tokens_and_the_dig_gives_the_book() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(
+            engine,
+            "old_crone",
+            true,
+            CRONE_REMEMBERS,
+            &[("ahoy_map_complete", 1), ("spade", 1), ("ectotoken", 25)],
+        );
+        engine.harness_telejump(client.pid, PORT_CAPTAIN.0, 0, PORT_CAPTAIN.1 - 1);
+        settle(engine, &mut client, 3);
+        let nid = captain_at(engine, PORT_CAPTAIN);
+        client.op_npc(3, nid);
+        settle(engine, &mut client, 15);
+        assert!(near(engine, &client, ISLAND_CAPTAIN, 3), "on the island");
+        assert_eq!(held(engine, &client, "ectotoken"), 0, "25 tokens spent");
+
+        // Digging off the tile finds nothing; on it the book.
+        engine.harness_telejump(client.pid, BOOK_TILE.0 + 1, 0, BOOK_TILE.1);
+        settle(engine, &mut client, 2);
+        let spade = obj_type(engine, "spade");
+        client.if_button(1, rs_test::names::BACKPACK, 1, spade);
+        settle(engine, &mut client, 8);
+        assert_eq!(held(engine, &client, "ahoy_book_of_haricanto"), 0);
+        engine.harness_telejump(client.pid, BOOK_TILE.0, 0, BOOK_TILE.1);
+        settle(engine, &mut client, 2);
+        client.if_button(1, rs_test::names::BACKPACK, 1, spade);
+        settle(engine, &mut client, 8);
+        assert_eq!(held(engine, &client, "ahoy_book_of_haricanto"), 1);
+        // A second dig gives no second book.
+        client.if_button(1, rs_test::names::BACKPACK, 1, spade);
+        settle(engine, &mut client, 8);
+        assert_eq!(held(engine, &client, "ahoy_book_of_haricanto"), 1);
+
+        // The island captain takes the player back.
+        engine.harness_telejump(client.pid, ISLAND_CAPTAIN.0, 0, ISLAND_CAPTAIN.1 - 1);
+        settle(engine, &mut client, 3);
+        let nid = captain_at(engine, ISLAND_CAPTAIN);
+        client.op_npc(3, nid);
+        settle(engine, &mut client, 15);
+        assert!(near(engine, &client, PORT_CAPTAIN, 3), "back in Port Phasmatys");
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn the_captain_wants_the_tokens_first() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(engine, "old_crone", true, CRONE_REMEMBERS, &[("ectotoken", 24)]);
+        engine.harness_telejump(client.pid, PORT_CAPTAIN.0, 0, PORT_CAPTAIN.1 - 1);
+        settle(engine, &mut client, 3);
+        let nid = captain_at(engine, PORT_CAPTAIN);
+        client.op_npc(3, nid);
+        settle(engine, &mut client, 15);
+        assert!(near(engine, &client, PORT_CAPTAIN, 3), "still in the port");
+        assert_eq!(held(engine, &client, "ectotoken"), 24);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}

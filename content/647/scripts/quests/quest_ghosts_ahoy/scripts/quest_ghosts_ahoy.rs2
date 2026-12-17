@@ -1,0 +1,355 @@
+// Ghosts Ahoy, part 1: the start, Necrovarus, the Old crone and the nettle tea, the Energy Barrier.
+// Every line is the wiki's step list (2011); stages 2-5 and the items' silent steps are our own,
+// with no source (quest_ghosts_ahoy.constant).
+
+// ---- Velorina ----
+[opnpc1,ahoy_velorina]
+if (%ahoy_questvar = ^ahoy_not_started) {
+    @ahoy_velorina_before;
+}
+if (%ahoy_questvar = ^ahoy_started) {
+    ~chatnpc("<p,sad>I sense that you have not yet spoken to Necrovarus.");
+    ~chatplayer("<p,neutral>No, I was just getting to that.");
+    ~chatnpc("<p,neutral>Well, I suppose we do have all the time in the world...");
+    return;
+}
+if (%ahoy_questvar = ^ahoy_refused) {
+    @ahoy_velorina_returned;
+}
+if (%ahoy_questvar = ^ahoy_crone_told) {
+    @ahoy_velorina_about_crone;
+}
+if (%ahoy_questvar < ^ahoy_complete) {
+    @ahoy_velorina_items;
+}
+
+[label,ahoy_velorina_before]
+~chatnpc("<p,sad>Take pity on me, please - eternity stretches out before me and I am helpless in its grasp.");
+switch_int (~p_choice2("Why, what is the matter?", 1, "Sorry, I'm scared of ghosts.", 2)) {
+    case 2 :
+        ~chatplayer("<p,shock>Leave me alone - I'm scared of ghosts!!!");
+        return;
+}
+~chatplayer("<p,quiz>Why, what is the matter?");
+~chatnpc("<p,sad>Oh, I'm sorry - I was just wailing out loud. I didn't mean to scare you.");
+~chatplayer("<p,happy>No, that's okay - it takes more than a ghost to scare me. What is wrong?");
+~chatnpc("<p,quiz>Do you know the history of our town?");
+switch_int (~p_choice2("Yes, I do. It is a very sad story.", 1, "No - could you tell me?", 2)) {
+    case 1 : ~chatplayer("<p,neutral>Yes, I do. It is a very sad story.");
+    case 2 :
+        ~chatplayer("<p,quiz>No - could you tell me?");
+        ~chatnpc("<p,quiz>Do you know why ghosts exist?");
+        ~chatplayer("<p,neutral>A ghost is a soul left in limbo, unable to pass over to the next world; they might have something left to do in this world that torments them, or they might just have died in a state of confusion.");
+        ~chatnpc("<p,neutral>Yes, that is normally the case. But here in Port Phasmatys, we of this town once chose freely to become ghosts!");
+        ~chatplayer("<p,shock>Why on earth would you do such a thing?");
+        ~chatnpc("<p,neutral>It is a long story. Many years ago, this was a thriving port, a trading centre to the eastern lands of RuneScape. We became rich on the profits made from the traders that came across the eastern seas.");
+        ~chatnpc("<p,happy>We were very happy...|until Lord Drakan noticed us.");
+        ~chatnpc("<p,sad>He sent unholy creatures to demand that a blood-tithe be paid to the Lord Vampyre, as is required from all in the domain of Morytania. We had no choice but to agree to his demands.");
+        ~chatnpc("<p,sad>As the years went by, our numbers dwindled and many spoke of abandoning the town for safer lands. Then, Necrovarus came to us.");
+        ~chatnpc("<p,neutral>He came from the eastern lands, but of more than that, little is known. Some say he was once a mage, some say a priest. Either way, he was in possession of knowledge totally unknown to even the most learned among us.");
+        ~chatnpc("<p,neutral>Necrovarus told us that he had been brought by a vision he'd had of an underground source of power. He inspired us to delve beneath the town, promising us the power to repel the vampyres.");
+        ~chatnpc("<p,neutral>Deep underneath Phasmatys, we found a pool of green slime that Necrovarus called ectoplasm. He showed us how to build the Ectofuntus, which would turn the ectoplasm into the power he had promised us.");
+        ~chatnpc("<p,sad>Indeed, this Ectopower did repel the vampyres; they would not enter Phasmatys once the Ectofuntus began working. But little did we know that we had exchanged one evil for yet another - Ectopower.");
+        ~chatnpc("<p,sad>Little by little, we began to lose any desire for food or water, and our desire for the Ectopower grew until it dominated our thoughts entirely. Our bodies shrivelled and, one by one, we died.");
+        ~chatnpc("<p,sad>The Ectofuntus and the power it emanates keeps us here as ghosts - some, like myself, content to remain in this world; some becoming tortured souls who we do not allow to pass our gates.");
+        ~chatnpc("<p,sad>We would be able to pass over into the next world but Necrovarus has used his power to create a psychic barrier, preventing us.");
+        ~chatnpc("<p,sad>We must remain here for all eternity, even unto the very end of the world.");
+        ~chatplayer("<p,sad>That's a very sad story.");
+}
+~chatnpc("<p,quiz>Would you help us obtain our release into the next world?");
+switch_int (~p_choice2("Not Right Now", 1, "Accept Quest", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>I'm sorry, but it isn't really my problem.");
+        ~chatnpc("<p,sad>No, you're right - it's our own fault. If you do change your mind though, please come back and help us. We will be here ... forever.");
+        return;
+}
+// The start requirements (struct_564): Priest in Peril, The Restless Ghost, Agility 25, Cooking 20.
+// The wiki gives the red message and a pop-up; the pop-up has no interface found, so the message
+// is sent as a game message.
+if (%priestperil < ^priestperil_complete | %haunted < ^haunted_complete | stat_base(agility) < ^ahoy_agility_req | stat_base(cooking) < ^ahoy_cooking_req) {
+    mes("<col=eb2f2f>You do not meet the requirements to start : 'Ghosts Ahoy'.</col>");
+    return;
+}
+if (~quest_intro(struct_564) = false) {
+    return;
+}
+%ahoy_questvar = ^ahoy_started;
+~send_quest_progress(^questlist_ghosts_ahoy, %ahoy_questvar, ^ahoy_complete);
+~chatplayer("<p,happy>Yes, of course I will.|Tell me what you want me to do.");
+~chatnpc("<p,happy>Oh, thank you!");
+~chatnpc("<p,neutral>Necrovarus will not listen to those of us who are already dead. He might rethink his position if someone with a mortal soul pleaded our cause.");
+~chatnpc("<p,neutral>If he declines, there may yet be another way.");
+
+[label,ahoy_velorina_returned]
+~chatplayer("<p,sad>I'm sorry, but Necrovarus will not let you go.");
+~chatnpc("<p,sad>I feared as much. His spirit is a thing of fire and wrath.");
+~chatplayer("<p,quiz>You spoke of another way.");
+~chatnpc("<p,neutral>It is only a small chance. During the building of the Ectofuntus one of Necrovarus's disciples spoke out against him. It is such a long time ago I cannot remember her name, although I knew her as a friend.");
+~chatnpc("<p,neutral>She fled before the Ectofuntus took control over us, but being a disciple of Necrovarus she would have been privy to many of his darkest secrets. She may know of a way to aid us without Necrovarus.");
+%ahoy_questvar = ^ahoy_crone_told;
+@ahoy_velorina_about_crone;
+
+[label,ahoy_velorina_about_crone]
+switch_int (~p_choice2("Do you know where this woman can be found?", 1, "If it was such a long time ago, won't she be dead already?", 2)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Do you know where this woman can be found?");
+        ~chatnpc("<p,neutral>I have a vision of a small wooden shack, the land it was built on the unholy soil of Morytania. I sense the sea is very close, and that there looms castles to the west and the east.");
+    case 2 :
+        ~chatplayer("<p,quiz>If it was such a long time ago, won't she be dead already?");
+        ~chatnpc("<p,neutral>She was a friend of mine. Had she died, I would have felt her spirit pass over to the next world, though I may not follow.");
+}
+
+// After the old crone: the wiki's three questions (no stage past the crone is sourced).
+[label,ahoy_velorina_items]
+switch_int (~p_choice3("Do you know where I can find the Book of Haricanto?", 1, "Do you know where I can find the Robes of Necrovarus?", 2, "I need something to translate the Book of Haricanto.", 3)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Do you know where I can find the Book of Haricanto?");
+        ~chatnpc("<p,sad>Nobody knows what has happened to the Book. It was stolen when our port was raided by pirates many years ago, and never seen since.");
+    case 2 :
+        ~chatplayer("<p,quiz>Do you know where I can find the Robes of Necrovarus?");
+        ~chatnpc("<p,neutral>I imagine they are still worn by his mortal body, which now lies in a coffin inside the Temple.");
+    case 3 :
+        ~chatplayer("<p,neutral>I need something to translate the Book of Haricanto.");
+        ~chatnpc("<p,neutral>I don't really know. You could try asking some of the traders from the East - they might be able to help you.");
+}
+
+// ---- Necrovarus ----
+// Before the quest nothing is sourced, so he says nothing.
+[opnpc1,ahoy_necrovarus]
+if (~ahoy_necrovarus_petition = true) {
+    return;
+}
+if (%ahoy_questvar = ^ahoy_started) {
+    ~chatplayer("<p,neutral>I must speak with you on behalf of Velorina.");
+    ~chatnpc("<p,angry>You dare to speak that name in this place?????");
+    ~chatplayer("<p,neutral>She wants to pass-");
+    ~chatnpc("<p,angry>Silence!!|Or I will incinerate the flesh from your bones!!!");
+    ~chatplayer("<p,shock>But she-");
+    ~chatnpc("<p,angry>Get out of my sight!! Or I promise you that you will regret your insolence for the rest of eternity!!!");
+    %ahoy_questvar = ^ahoy_refused;
+} else if (%ahoy_questvar = ^ahoy_refused | %ahoy_questvar = ^ahoy_crone_told) {
+    ~chatplayer("<p,sad>Please, listen to me-");
+    ~chatnpc("<p,angry>No - listen to me. Go from this place and do not return, or I will remove your head.");
+} else if (%ahoy_questvar >= ^ahoy_crone_remembers & %ahoy_questvar < ^ahoy_complete) {
+    ~chatplayer("<p,neutral>Wheels have been set in motion, Necrovarus, wheels that will set the citizens of Port Phasmatys free.");
+    ~chatnpc("<p,neutral>Oh goody goody. I just can't wait.");
+}
+
+// ---- Old crone ----
+// The wiki's other option, the farmers east of here, belongs to Animal Magnetism (PR #304).
+// old_crone has ONE opnpc1 handler. Until #304 lands this is it; when both quests are on main the
+// handler is the one in quest_animal_magnetism/scripts/crone.rs2 and it jumps here with
+// `@ahoy_old_crone_talk` while ahoy_crone_told <= %ahoy_questvar < ahoy_complete (this file then
+// drops the handler line and keeps the label).
+[opnpc1,old_crone]
+@ahoy_old_crone_talk;
+
+[label,ahoy_old_crone_talk]
+if (%ahoy_questvar < ^ahoy_crone_told | %ahoy_questvar >= ^ahoy_complete) {
+    return;
+}
+switch_int (~p_choice2("I'm here about Necrovarus.", 1, "I'm here about the farmers east of here.", 2)) {
+    case 2 : return;
+}
+~chatplayer("<p,neutral>I'm here about Necrovarus.");
+if (%ahoy_questvar = ^ahoy_crone_told) {
+    @ahoy_crone_first;
+}
+@ahoy_crone_menu;
+
+[label,ahoy_crone_first]
+~chatplayer("<p,quiz>Were you once a disciple of Necrovarus in the Temple of Phasmatys, old woman?");
+~chatnpc("<p,sad>I don't remember; I am so old and my memory goes back only so far...");
+~chatplayer("<p,quiz>Is there anything that can help to refresh your memory?");
+~chatnpc("<p,happy>Yes, I would love a nice hot cup of nettle tea.");
+if (inv_total(inv, chinacup_of_nettletea_milky) > 0) {
+    inv_del(inv, chinacup_of_nettletea_milky, 1);
+    %ahoy_subquest_nettletea = 2;
+    ~chatplayer("<p,happy>Here's a lovely cup of milky tea for you, in your own special cup.");
+    ~mesbox("As the old woman drinks the cup of milky tea, enlightenment glows from within her eyes.");
+    %ahoy_questvar = ^ahoy_crone_remembers;
+    ~chatnpc("<p,happy>Ah, that's better. Now, let me see... Yes, I was once a disciple of Necrovarus.");
+    ~chatplayer("<p,neutral>I have come from Velorina. She needs your help.");
+    ~chatnpc("<p,quiz>Velorina? That name sounds familiar...");
+    ~chatnpc("<p,happy>Yes, Velorina was once a very good friend! It has been many years since we spoke last. How is she?");
+    ~chatplayer("<p,sad>She's a ghost, I'm afraid.");
+    ~chatnpc("<p,sad>They are all dead, then. Even Velorina. I should have done something to stop what was happening, instead of running away.");
+    ~chatplayer("<p,neutral>She and many others want to pass on into the next world, but Necrovarus will not let them. Do you know of any way to help them?");
+    ~chatnpc("<p,neutral>There might be one way...");
+    @ahoy_crone_amulet;
+}
+if (inv_total(inv, chinacup_of_nettletea) > 0) {
+    ~chatplayer("<p,happy>Here's a lovely cup of tea for you, in your own special cup.");
+    ~chatnpc("<p,sad>Oh no, it hasn't got milk in it.|I only drink tea with milk, I'm afraid.");
+    return;
+}
+if (inv_total(inv, cup_of_nettletea) > 0 | inv_total(inv, bowl_nettletea) > 0) {
+    ~chatplayer("<p,happy>Here's some tea for you, like you asked.");
+    ~chatnpc("<p,angry>Yes, but it's not in my special cup! I only ever drink from my special cup!!");
+    ~chatplayer("<p,neutral>I see. Can I have this special cup, then?");
+    if (inv_freespace(inv) = 0) {
+        ~mesbox("You don't have enough inventory space.");
+        return;
+    }
+    inv_add(inv, chinacup_empty, 1);
+    %ahoy_subquest_nettletea = 1;
+    ~objbox(chinacup_empty, "Netty gives you her special cup.", 250, 0, 0);
+    return;
+}
+~chatplayer("<p,quiz>Do you know where I can find nettles around here?");
+~chatnpc("<p,neutral>I believe they grow wild in the Haunted Forest.");
+
+[label,ahoy_crone_amulet]
+~chatnpc("<p,quiz>Do you have such a thing as a ghostspeak amulet?");
+if (inv_total(worn, amulet_of_ghostspeak) > 0) {
+    ~chatplayer("<p,happy>Yes, I'm wearing one right now.");
+    ~chatnpc("<p,happy>Well, that's a stroke of luck.");
+} else if (inv_total(inv, amulet_of_ghostspeak) > 0) {
+    ~chatplayer("<p,happy>Yes, I'm carrying one in my bag.");
+    ~chatnpc("<p,happy>Well, that's a stroke of luck.");
+} else {
+    ~chatplayer("<p,sad>No I don't, I'm afraid.");
+    ~chatnpc("<p,neutral>Well, you'll need to find one.");
+}
+~chatnpc("<p,neutral>There is an enchantment that I can perform on such an amulet that will give it the power of command over ghosts. It will work only once, but it will enable you to command Necrovarus to let the ghosts pass on.");
+~chatplayer("<p,quiz>What do you need to perform the enchantment?");
+@ahoy_crone_robe;
+
+[label,ahoy_crone_robe]
+~chatnpc("<p,neutral>Necrovarus had a magical robe for which he must have no more use. Only these robes hold the power needed to perform the enchantment.");
+~chatnpc("<p,neutral>All his rituals come from a book written by an ancient sorcerer from the East called Haricanto. Bring me this strange book.");
+~chatnpc("<p,sad>I cannot read the strange letters of the eastern lands. I will need something to help me translate the book.");
+@ahoy_crone_menu;
+
+[label,ahoy_crone_menu]
+// The toy boat is given once (ahoy_subquest_toyboat); after it the wiki's "talking again" menu.
+if (%ahoy_subquest_toyboat = 0) {
+    switch_int (~p_choice4("You are doing so much for me - is there anything I can do for you?", 1, "Remind me - what can I do about Necrovarus?", 2, "What did you want me to get for you?", 3, "I'll go and search for those items you asked for.", 4)) {
+        case 1 :
+            ~chatplayer("<p,quiz>You are doing so much for me - is there anything I can do for you?");
+            ~chatnpc("<p,sad>I have lived here on my own for many years, but not always. When I left Port Phasmatys, I took my son with me. He grew up to be a fine boy, always in love with the sea.");
+            ~chatnpc("<p,sad>He was about twelve years old when he ran away with some pirates to be a cabin boy. I never saw him again.");
+            ~chatplayer("<p,sad>That's the second saddest story I have heard today.");
+            ~chatnpc("<p,sad>If you ever see him, please give him this...and tell him that his mother still loves him.");
+            if (inv_freespace(inv) = 0) {
+                ~mesbox("You don't have enough inventory space.");
+                return;
+            }
+            inv_add(inv, ahoy_toy_boat, 1);
+            %ahoy_subquest_toyboat = 1;
+            ~objbox(ahoy_toy_boat, "The old woman gives you a toy boat.", 250, 0, 0);
+            ~chatplayer("<p,quiz>Was this his boat?");
+            ~chatnpc("<p,sad>Yes, he made it himself. It is a model of the very ship in which he sailed away. The paint has peeled off and it has lost its flag, but I could never throw it away.");
+            ~chatplayer("<p,happy>If I find him, I will pass it on.");
+            @ahoy_crone_menu;
+        case 2 :
+            ~chatplayer("<p,quiz>Remind me - what can I do about Necrovarus?");
+            @ahoy_crone_amulet;
+        case 3 :
+            ~chatplayer("<p,quiz>What did you want me to get for you?");
+            @ahoy_crone_robe;
+        case 4 :
+            ~chatplayer("<p,neutral>I'll go and search for those items you need.");
+    }
+    return;
+}
+def_string $boat = "I am afraid I have lost the boat you gave to me..";
+if (inv_total(inv, ahoy_toy_boat) > 0) {
+    $boat = "I am afraid I have not found your son yet.";
+}
+switch_int (~p_choice4($boat, 1, "Remind me - what can I do about Necrovarus?", 2, "What did you want me to get for you?", 3, "I'll go and search for those items you wanted.", 4)) {
+    case 1 :
+        if (inv_total(inv, ahoy_toy_boat) > 0) {
+            ~chatplayer("<p,sad>I am afraid I have not found your son yet.");
+            ~chatnpc("<p,sad>I never expected that you would find him - although if you do, please let me know.");
+        } else {
+            ~chatplayer("<p,sad>I am afraid I have lost the boat you gave to me.");
+            ~chatnpc("<p,neutral>No, I've found it - here you go.");
+            if (inv_freespace(inv) = 0) {
+                ~mesbox("You don't have enough inventory space.");
+                return;
+            }
+            inv_add(inv, ahoy_toy_boat, 1);
+            ~objbox(ahoy_toy_boat, "The old woman gives you a toy boat.", 250, 0, 0);
+        }
+    case 2 :
+        ~chatplayer("<p,quiz>Remind me - what can I do about Necrovarus?");
+        @ahoy_crone_amulet;
+    case 3 :
+        ~chatplayer("<p,quiz>What did you want me to get for you?");
+        @ahoy_crone_robe;
+    case 4 :
+        ~chatplayer("<p,neutral>I'll go and search for those items you need.");
+}
+
+// ---- Nettle tea ----
+// The wiki names the steps (tea in the porcelain cup, then milk); no message for either is
+// sourced, so both are silent.
+[opheldu,chinacup_empty]
+if (last_useitem = cup_of_nettletea | last_useitem = bowl_nettletea) {
+    inv_del(inv, last_useitem, 1);
+    inv_del(inv, chinacup_empty, 1);
+    inv_add(inv, chinacup_of_nettletea, 1);
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,chinacup_of_nettletea]
+if (last_useitem = bucket_milk) {
+    inv_del(inv, bucket_milk, 1);
+    inv_add(inv, bucket_empty, 1);
+    inv_del(inv, chinacup_of_nettletea, 1);
+    inv_add(inv, chinacup_of_nettletea_milky, 1);
+    return;
+}
+~displaymessage(^dm_default);
+
+// ---- Port Phasmatys's Energy Barriers ----
+// Two barriers (map l57_54: 3652,3485 and 3659,3508), each ahoy_town_barrier: during the quest
+// (stages 0-6) _duringquest, with Pass and Pay-toll(2-Ecto); after it _postquest, Pass.
+// The wiki: the toll is 2 ectotokens to go in and free to go out; after the quest it is free.
+// Which side is inside for the north barrier is not sourced (south assumed from the map).
+[oploc1,ahoy_town_barrier_duringquest] ~ahoy_barrier_pass(true);
+[oploc4,ahoy_town_barrier_duringquest] ~ahoy_barrier_pass(true);
+[oploc1,ahoy_town_barrier_postquest] ~ahoy_barrier_pass(false);
+
+[proc,ahoy_barrier_pass](boolean $toll)
+def_coord $dest;
+def_boolean $entering;
+if (coordx(loc_coord) < 3656) {
+    // The west barrier: inside is east.
+    $entering = ~ahoy_barrier_west_to_east;
+    if ($entering = true) {
+        $dest = movecoord(loc_coord, 1, 0, coordz(coord) - coordz(loc_coord));
+    } else {
+        $dest = movecoord(loc_coord, -1, 0, coordz(coord) - coordz(loc_coord));
+    }
+} else {
+    // The north barrier: inside is south.
+    $entering = ~ahoy_barrier_north_to_south;
+    if ($entering = true) {
+        $dest = movecoord(loc_coord, coordx(coord) - coordx(loc_coord), 0, -1);
+    } else {
+        $dest = movecoord(loc_coord, coordx(coord) - coordx(loc_coord), 0, 1);
+    }
+}
+if ($entering = true & $toll = true & ~ahoy_barrier_paid = false) {
+    return;
+}
+p_delay(0);
+~forcemove($dest);
+p_stopaction;
+
+[proc,ahoy_barrier_west_to_east]()(boolean)
+return(coordx(coord) < coordx(loc_coord));
+
+[proc,ahoy_barrier_north_to_south]()(boolean)
+return(coordz(coord) > coordz(loc_coord));
+
+// Going in costs 2 ectotokens during the quest; no message for lacking them is sourced.
+[proc,ahoy_barrier_paid]()(boolean)
+if (inv_total(inv, ectotoken) < ^ahoy_toll) {
+    return(false);
+}
+inv_del(inv, ectotoken, ^ahoy_toll);
+return(true);
