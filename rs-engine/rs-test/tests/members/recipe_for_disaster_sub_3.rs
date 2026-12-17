@@ -724,6 +724,7 @@ fn a_giant_crab_gives_its_meat() {
         }
         set_varpbit(engine, &client, "hundred_pirate_underwater_onfloor", 1);
         let mut got = false;
+        let mut said: Vec<String> = Vec::new();
         let mut last: Option<(u16, u8, u16)> = None;
         for tick in 0..600 {
             if let Some(n) = engine.get_npc(nid) {
@@ -743,7 +744,7 @@ fn a_giant_crab_gives_its_meat() {
                     };
                     let p = engine.harness_player(client.pid).unwrap().pathing.coord;
                     if p.x().abs_diff(x) > 1 || p.z().abs_diff(z) > 1 {
-                        if let Some((ax, az)) = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+                        if let Some((ax, az)) = [(2i16, 0i16), (-1, 0), (0, 2), (0, -1), (2, 1), (-1, 1)]
                             .into_iter()
                             .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
                             .find(|&(x, z)| !rsmod::is_flagged(x, z, y, 0x100 | 0x200000))
@@ -757,7 +758,11 @@ fn a_giant_crab_gives_its_meat() {
                 client.send(ClientProt::OpNpc2, &p.finish());
             }
             engine.cycle();
-            client.packets();
+            said.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
             // The meat lies on the floor where the crab fell.
             let meat = obj(engine, "hundred_pirate_giant_crab_meat");
             if let Some((x, y, z)) = last {
@@ -770,6 +775,11 @@ fn a_giant_crab_gives_its_meat() {
                 }
             }
         }
-        assert!(got, "the crab dropped no meat");
+        assert!(
+            got,
+            "the crab dropped no meat; alive {}, player {:?}, crab {last:?}, said {said:?}",
+            engine.get_npc(nid).is_some(),
+            engine.harness_player(client.pid).unwrap().pathing.coord,
+        );
     });
 }
