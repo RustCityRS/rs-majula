@@ -800,8 +800,8 @@ fn harness_stat(engine: &mut Engine, pid: u16, stat: usize, level: i32) {
     engine.harness_add_xp(pid, stat, (points / 4.0).floor() as i32 * 10 + 1);
     engine.cycle();
     let player = engine.harness_player_mut(pid).unwrap();
-    player.stats.levels[stat] = level as u8;
-    player.stats.base_levels[stat] = level as u8;
+    player.stats.levels[stat] = level as _;
+    player.stats.base_levels[stat] = level as _;
 }
 
 // ---- Part 4: the brazier, the dream, the dice and numerator games, the My Life book ----
