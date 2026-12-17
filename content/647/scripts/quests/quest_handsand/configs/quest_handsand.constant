@@ -56,3 +56,23 @@
 ^handsand_sandy_window = 1
 ^handsand_coffee_mug = 0
 ^handsand_coffee_drunk = 1
+
+// No source found: our own stage values. Zavistic has played the orb back and asked for 5 earth
+// runes and a bucket of sand (95); the sand pit is enchanted and Entrana is next (100); Mazion has
+// given the wizard's head (110). Then ^handsand_complete.
+^handsand_playback = 95
+^handsand_sand_done = 100
+^handsand_head = 110
+
+// 2011's: the 2011 wiki, The Hand in the Sand (revid 557315, 2011-05-22): rewards "1 Quest Point,
+// 1,000 Thieving experience, 9,000 Crafting experience". stat_advance takes tenths of a point.
+^handsand_reward_thieving = 10000
+^handsand_reward_crafting = 90000
+// 2011's: the transcript's Post-quest dialogue: Bert carries 84 buckets of sand to the bank once
+// per day. No source found: a day as 1440 minutes of date_minutes.
+^handsand_daily_sand = 84
+^handsand_day_minutes = 1440
+// No source found: where the sand pit's cutscene looks (the enchanted pit's loc,
+// handsand_sandpit_anim, at 2542,3103) and where Bert stands.
+^handsand_sandpit = 0_39_48_46_31
+^handsand_bert_spot = 0_39_48_54_28

@@ -12,6 +12,7 @@ switch_int (%handsand_quest) {
     case ^handsand_bert_rota : @handsand_bert_rota_wait;
     case ^handsand_sandy_rota : @handsand_bert_rotas;
     case ^handsand_scroll : @handsand_bert_scroll;
+    case ^handsand_complete : @handsand_bert_complete;
 }
 
 [label,handsand_bert_start]
@@ -152,3 +153,29 @@ if (~handsand_has_room = false) {
 }
 inv_add(inv, handsand_scroll_magic, 1);
 ~chatnpc("<p,neutral>I's be seein' ya drop it on tha' way out, 'ere 'tis.");
+
+[label,handsand_bert_complete]
+// T: Post-quest dialogue, Bert. No source found: which of the two the talk is when the day's sand
+// has been carried (the player gets the story only the first time), nor the wording of the bank
+// message beyond the transcript's box.
+if (%handsand_bert_daily = 0) {
+    ~chatplayer("<p,neutral>Bert! Good news!");
+    ~chatnpc("<p,neutral>Arrr...Good news always be handy.");
+    ~chatplayer("<p,neutral>They arrested Sandy for the murder of a wizard and the sand pit now refills itself!");
+    ~chatnpc("<p,neutral>ME JOB! I'VE LOSTED ME JOB! 'ow c'n yer say tha' be good news?? Me wife'll tear me limb fr'm limb!");
+    ~chatplayer("<p,neutral>Don't worry, the Wizards are going to pay you a large pension so that you can retire...");
+    ~chatnpc("<p,neutral>Bu' wha'll I be doin' wit' me day now! I be lovin' tha sand.");
+    ~chatplayer("<p,neutral>What will you do with your day? Well.... You could build sand castles with your own two hands!");
+    ~chatnpc("<p,neutral>I din't think so... bu' iffen yer ever need someone ta haul buckets o'sand 'round, ye be lettin' me know <displayname>, I's can help yer!");
+    ~chatplayer("<p,neutral>Wow! That would be great! Buckets of sand direct to my bank every day, you say? That's great!");
+}
+// No source found: the reply when the day's sand was already carried.
+if (%handsand_bert_daily > 0 & date_minutes < calc(%handsand_bert_daily + ^handsand_day_minutes)) {
+    return;
+}
+if (inv_freespace(bank) < 1 & inv_total(bank, bucket_sand) < 1) {
+    return;
+}
+%handsand_bert_daily = date_minutes;
+inv_add(bank, bucket_sand, ^handsand_daily_sand);
+~mesbox("Once per day, you may ask Bert to help you by carrying 84 buckets of sand to your bank. Just talk to him.");

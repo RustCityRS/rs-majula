@@ -36,6 +36,14 @@ if (%handsand_quest = ^handsand_not_started) {
     $text = "@str@I poured the truth serum in Sandy's coffee.|@str@I rubbed the magical scrying orb.|@dbl@I should ask @red@Sandy @dbl@all of my questions in @red@Brimhaven@dbl@.";
 } else if (%handsand_quest = ^handsand_confession) {
     $text = "@str@Sandy told me everything he knew.|@dbl@I should return the full @red@magical scrying orb @dbl@to @red@Zavistic Rarve @dbl@in @red@Yanille@dbl@.";
+} else if (%handsand_quest = ^handsand_playback) {
+    $text = "@str@Sandy told me everything he knew.|@str@Zavistic Rarve watched the recording.|@dbl@I should bring @red@5 earth runes @dbl@and a @red@bucket of sand @dbl@to @red@Zavistic Rarve@dbl@.";
+} else if (%handsand_quest = ^handsand_sand_done) {
+    $text = "@str@Zavistic Rarve enchanted Bert's sand pit.|@dbl@I should ask the worker at the @red@Entrana sandpit @dbl@if he has found an arm or a leg.";
+} else if (%handsand_quest = ^handsand_head) {
+    $text = "@str@Mazion gave me the wizard's head.|@dbl@I should take the @red@wizard's head @dbl@to @red@Zavistic Rarve @dbl@in @red@Yanille@dbl@.";
+} else if (%handsand_quest = ^handsand_complete) {
+    $text = "@str@Zavistic Rarve buried Clarence and Sandy was arrested.|@red@QUEST COMPLETE!";
 } else {
     // No source found: the pages of the later stages are written with them.
     $text = "@dbl@I am helping @red@Bert @dbl@find who the hand in the sand belonged to.";

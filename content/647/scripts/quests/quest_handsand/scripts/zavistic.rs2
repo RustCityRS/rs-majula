@@ -13,6 +13,9 @@
 if (%handsand_quest = ^handsand_scroll) {
     @handsand_zavistic_scroll;
 }
+if (%handsand_quest >= ^handsand_confession) {
+    @handsand_zavistic_finish;
+}
 if (%handsand_quest >= ^handsand_orb) {
     @handsand_zavistic_orb;
 }
