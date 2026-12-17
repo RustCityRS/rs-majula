@@ -132,19 +132,19 @@ if ($journal = 0 & $scroll = 0 & $warrior = 0) {
 }
 
 // Handed in: the journal (trader branch), scroll (ghost branch), Dron's story (warrior branch).
-[proc,making_history_has_journal]
+[proc,making_history_has_journal]()(int)
 if (%makinghistory_trader_prog >= ^making_history_trader_done) {
     return(1);
 }
 return(0);
 
-[proc,making_history_has_scroll]
+[proc,making_history_has_scroll]()(int)
 if (%makinghistory_ghost_prog = ^making_history_ghost_done) {
     return(1);
 }
 return(0);
 
-[proc,making_history_has_warrior]
+[proc,making_history_has_warrior]()(int)
 if (%makinghistory_warr_prog = ^making_history_warr_done) {
     return(1);
 }
