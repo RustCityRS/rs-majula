@@ -1,0 +1,88 @@
+// The shed, the brush, the mould and the conductor ("Chimney Sweeping on a Budget" and "Just in
+// Time"). 2011's: Transcript:Creature_of_Fenkenstrain, runescape.wiki oldid=12401228 (ASCII
+// dashes and ellipses, as the quest's earlier lines), and the cache's own names and examines.
+// No source found: the shed door's locked message, any message of the cupboard search, the cane
+// take or the mould, the Crafting level of the brush (20, as the brush's wire work) and that no
+// xp is given, that the brush is kept when the mould is made, what gates the cupboard and cane
+// pile (only that the quest is started), how long the repaired conductor shows (30 ticks), that
+// a lost shed key is given again, and that the conductor needs no Crafting level or xp at the
+// furnace.
+
+// "Talking to him again": one line, the transcript has no alternatives.
+[label,fenk_stage_three]
+~chatplayer("<p,quiz>How do I repair the lighting conductor?");
+~chatnpc("<p,neutral>Oh, it would be easier to do it myself! If you find a conductor mould you should be able to cast a new one. Remember this, <displayname>, my experiment will only work with a conductor made from silver.");
+
+[oploc1,fenk_shed_door]
+if (inv_total(inv, fenk_shed_key) < 1) {
+    mes("The door is locked.");
+    return;
+}
+~open_door(500);
+
+[oploc1,fenk_broomcupboard]
+if (%fenk_quest < ^fenk_started) {
+    return;
+}
+loc_change(fenk_broomcupboard_open, 500);
+
+[oploc3,fenk_broomcupboard_open]
+loc_change(fenk_broomcupboard, 500);
+
+[oploc2,fenk_broomcupboard_open]
+if (%fenk_quest < ^fenk_started) {
+    return;
+}
+inv_add(inv, fenk_brush0, 1);
+
+[oploc1,fenk_canepile]
+if (%fenk_quest < ^fenk_started) {
+    return;
+}
+inv_add(inv, fenk_cane, 1);
+
+// A cane and a length of bronze wire bind on: the brush's three steps.
+[opheldu,fenk_cane]
+switch_obj (last_useitem) {
+    case fenk_brush0 : @fenk_brush_step(fenk_brush0, fenk_brush1);
+    case fenk_brush1 : @fenk_brush_step(fenk_brush1, fenk_brush2);
+    case fenk_brush2 : @fenk_brush_step(fenk_brush2, fenk_brush3);
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,fenk_brush_step](namedobj $from, namedobj $to)
+if (stat(crafting) < 20) {
+    ~mesbox("You need at least level 20 Crafting to do that.");
+    return;
+}
+if (inv_total(inv, bronzecraftwire) < 1) {
+    ~mesbox("You need some bronze wire to do that.");
+    return;
+}
+inv_del(inv, bronzecraftwire, 1);
+inv_del(inv, fenk_cane, 1);
+inv_del(inv, $from, 1);
+inv_add(inv, $to, 1);
+
+// The finished brush up the west fireplace's chimney.
+[oplocu,fenk_fireplace]
+if (last_useitem = fenk_brush3 & loc_coord = 1_55_55_24_35) {
+    inv_add(inv, fenk_lightning_mould, 1);
+    return;
+}
+~displaymessage(^dm_default);
+
+// The conductor on the broken rod.
+[oplocu,fenk_conductor_broken]
+if (last_useitem ! fenk_conductor) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, fenk_conductor, 1);
+%fenk_conductor_repaired = 1;
+if (%fenk_quest = ^fenk_sewn) {
+    %fenk_quest = ^fenk_conductor_repaired;
+    ~send_quest_progress(^questlist_fenk, %fenk_quest, ^fenk_complete);
+}
+loc_change(fenk_conductor_repaired, 30);
+mes("You repair the lightning conductor not one moment too soon - a tremendous bolt of lightning melts the new lightning conductor, and power blazes throughout the castle, if only briefly.");

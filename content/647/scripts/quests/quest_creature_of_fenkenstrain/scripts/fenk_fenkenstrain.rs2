@@ -8,6 +8,7 @@ switch_int (%fenk_quest) {
     case ^fenk_not_started : @fenk_fenky_apply;
     case ^fenk_started : @fenk_stage_one;
     case ^fenk_parts_in : @fenk_stage_two;
+    case ^fenk_sewn : @fenk_stage_three;
     case default : return;
 }
 

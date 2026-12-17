@@ -451,7 +451,8 @@ if (map_members = ^true) {
 }
 // 2011's rows that 289 does not make; their mould layers are hidden in the
 // cache.
-if_sethide(crafting_silver_casting:silvercast_lightning, true);
+// Creature of Fenkenstrain's conductor: its row shows with the mould.
+~craft_silver_row(crafting_silver_casting:silvercast_lightning, crafting_silver_casting:silvercast_lightning_model, crafting_silver_casting:com_40, crafting_silver_casting:com_41, fenk_lightning_mould, fenk_conductor);
 if_sethide(crafting_silver_casting:silvercast_commandrod, true);
 if_sethide(crafting_silver_casting:silvercast_agrith, true);
 if_sethide(crafting_silver_casting:com_65, true);
@@ -493,6 +494,31 @@ if (inv_total(inv, $mould) > 0) {
 [if_button2,crafting_silver_casting:com_44] @craft_silver_make(tiara, 5);
 [if_button3,crafting_silver_casting:com_44] @craft_silver_make(tiara, ^crafting_make_all);
 [if_button4,crafting_silver_casting:com_44] @craft_silver_make(tiara, ^crafting_make_x);
+
+// The lightning conductor (Creature of Fenkenstrain): a silver bar each, no Crafting level or xp
+// (no source found for either).
+[if_button1,crafting_silver_casting:com_37] @fenk_cast_conductor(1);
+[if_button2,crafting_silver_casting:com_37] @fenk_cast_conductor(5);
+[if_button3,crafting_silver_casting:com_37] @fenk_cast_conductor(^crafting_make_all);
+[if_button4,crafting_silver_casting:com_37] @fenk_cast_conductor(^crafting_make_all);
+
+[label,fenk_cast_conductor](int $count)
+if_close;
+if (inv_total(inv, fenk_lightning_mould) < 1) {
+    ~mesbox("You require a mould to make that.");
+    return;
+}
+if ($count = ^crafting_make_all) {
+    $count = inv_total(inv, silver_bar);
+}
+if (inv_total(inv, silver_bar) < 1) {
+    return;
+}
+$count = min($count, inv_total(inv, silver_bar));
+inv_del(inv, silver_bar, $count);
+inv_add(inv, fenk_conductor, $count);
+anim(seq_899, 0);
+sound_synth(furnace, 1, 0);
 
 // 289's craft_silver from its choice on.
 [label,craft_silver_make](namedobj $product, int $count)

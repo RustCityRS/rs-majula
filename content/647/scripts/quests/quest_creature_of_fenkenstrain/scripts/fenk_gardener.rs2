@@ -27,7 +27,7 @@ if (inv_total(worn, amulet_of_ghostspeak) < 1) {
 if (%fenk_gardener_directions = 1) {
     @fenk_gardener_leading;
 }
-switch_int (~p_choice3("Can you tell me anything about Fenkenstrain?", 1, "What happened to your head?", 2, "What's your name?", 3)) {
+switch_int (~fenk_gardener_choice) {
     case 1 :
         ~chatplayer("<p,neutral>Can you tell me anything about Fenkenstrain?");
         ~chatnpc("<p,neutral>Oi could tell you a few things about old Fenky, yeah.");
@@ -58,6 +58,16 @@ switch_int (~p_choice3("Can you tell me anything about Fenkenstrain?", 1, "What 
         ~chatnpc("<p,neutral>No, no, I can't be havin' that. I'll remember in a minute...");
         ~chatplayer("<p,neutral>Please, don't worry.");
         ~chatnpc("<p,happy>Lestwit, that's it! Ed Lestwit.");
+    case 4 :
+        ~chatplayer("<p,quiz>Do you know where the key to the shed is?");
+        ~chatnpc("<p,neutral>Got it right 'ere in my pocket. Here you go.");
+        inv_add(inv, fenk_shed_key, 1);
+        ~mesbox("The headless gardener hands you a rusty key.");
+    case 5 :
+        ~chatplayer("<p,quiz>Do you know where I can find a lightning conductor mould is?");
+        ~chatnpc("<p,neutral>A conductor mould, you say? Let me see... There used to be a bloke 'ere, sort of an 'andyman 'e was. Did everything 'round the place - fixed what was broke, swept the chimneys and the like. He would 'ave had a mould, I imagine.");
+        ~chatplayer("<p,quiz>Where is he now?");
+        ~chatnpc("<p,neutral>E's dead, just like everyone else round 'ere... 'cept for me.");
 }
 
 // While he follows: where the Haunted Woods grave is.
@@ -83,3 +93,12 @@ switch_int (~coord_direction(coord, ^fenk_ed_grave)) {
 
 [proc,fenk_in_haunted_woods]()(boolean)
 return (inzone(0_55_54_0_0, 0_57_54_63_63, coord));
+
+// Once the body is sewn the menu has two new options in place of the head story (wiki: "Two new
+// options replace the Haunted Woods option"). No source found: which of the first menu's options
+// they replace (the head story is taken), and whether the key is given again if it is lost (it is).
+[proc,fenk_gardener_choice]()(int)
+if (%fenk_quest >= ^fenk_sewn) {
+    return (~p_choice4("Can you tell me anything about Fenkenstrain?", 1, "Do you know where the key to the shed is?", 4, "Do you know where I can find a lightning conductor mould is?", 5, "What's your name?", 3));
+}
+return (~p_choice3("Can you tell me anything about Fenkenstrain?", 1, "What happened to your head?", 2, "What's your name?", 3));
