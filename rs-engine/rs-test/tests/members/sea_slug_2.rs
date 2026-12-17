@@ -1384,7 +1384,7 @@ fn killing_the_prince_plays_the_mother_mallum_and_sends_the_player_to_falador() 
         assert_eq!(main_stage(engine, &client), ALL_RUNES);
         assert_eq!(slug2_bits(engine, &client, QUEEN_DOOR_SHIFT, 2), 2);
         let (x, z) = {
-            let c = engine.harness_player(client.pid).unwrap().coord();
+            let c = engine.harness_player(client.pid).unwrap().pathing.coord;
             (c.x(), c.z())
         };
         assert!((2990..=3015).contains(&x) && (3365..=3390).contains(&z), "Falador Park: {x},{z}");
