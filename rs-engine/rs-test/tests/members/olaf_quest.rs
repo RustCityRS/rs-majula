@@ -950,9 +950,9 @@ fn olaf_gate() {
             assert!(gate_is(engine, "olaf2_rusty_gate_puzzle_open"), "{shape} opens it");
             // The gate shuts again of itself.
             assert!(engine.harness_player(client.pid).is_some(), "{key}: player present after the gate opens");
-            // Keep moving so the idle timer does not log the player out.
+            // Keep moving so the 100-tick no-response timeout does not log the player out.
             for step in 0..11 {
-                go(engine, &client, (GATE.0 - 1 - (step % 2), GATE.1));
+                client.move_gameclick(GATE.0 - 1 - (step % 2), GATE.1);
                 run(engine, &mut client, 10);
             }
             assert!(gate_is(engine, "olaf2_rusty_gate_puzzle"), "shut again");
