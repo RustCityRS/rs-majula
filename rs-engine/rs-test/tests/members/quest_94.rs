@@ -1164,6 +1164,21 @@ fn the_mind_bar_is_made_and_the_helm_completes_the_quest() {
         assert_eq!(held(engine, &client, "elem_mind_bar"), before + 1);
         assert_eq!(mind_jig(engine, &client), 0);
 
+        // The Slashed book (no Beaten book) makes the shield. This goes first: the helmet's
+        // completion scroll holds the interface open.
+        let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+        {
+            let book = id(engine, "obj", "elemental_workshop_helm_book");
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            p.invs.get_mut(&inv).unwrap().delete(book, 1);
+        }
+        give(engine, &client, 5, "elem_mind_bar");
+        stand_by(engine, &mut client, WORKBENCH, 0);
+        let t = use_on(engine, &mut client, "elem_mind_bar", "elemental_workshop_workbench", WORKBENCH, 10);
+        assert!(said(&t, "Following the instructions in the book you make a mind shield."), "{:?} {:?}", t.messages, t.texts);
+        assert_eq!(held(engine, &client, "elemental_mind_shield"), 1);
+        give(engine, &client, 1, "elemental_workshop_helm_book");
+
         // The workbench: the Beaten book makes the helmet and completes the quest.
         let (smithing, crafting) = {
             let p = engine.harness_player(client.pid).unwrap();
@@ -1178,17 +1193,6 @@ fn the_mind_bar_is_made_and_the_helm_completes_the_quest() {
         assert_eq!(p.stats.xp[SMITHING], smithing + 75_000);
         assert_eq!(p.stats.xp[CRAFTING], crafting + 75_000);
 
-        // A second bar with the Slashed book (no Beaten book) makes the shield.
-        let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
-        {
-            let book = id(engine, "obj", "elemental_workshop_helm_book");
-            let p = engine.harness_player_mut(client.pid).unwrap();
-            p.invs.get_mut(&inv).unwrap().delete(book, 1);
-        }
-        give(engine, &client, 5, "elem_mind_bar");
-        let t = use_on(engine, &mut client, "elem_mind_bar", "elemental_workshop_workbench", WORKBENCH, 10);
-        assert!(said(&t, "Following the instructions in the book you make a mind shield."), "{:?} {:?}", t.messages, t.texts);
-        assert_eq!(held(engine, &client, "elemental_mind_shield"), 1);
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "no script errors: {errors:?}");
     });
