@@ -697,6 +697,7 @@ fn use_loc(
         if before != (stage(engine, client), player_at(engine, client)) || !out.messages.is_empty() {
             break;
         }
+        panic!("DBG no message from {ax},{az} for {name}: before {before:?} now {:?} rejected {} texts {:?}", player_at(engine, client), engine.harness_rejected_requests(client.pid), out.texts);
     }
     out
 }
