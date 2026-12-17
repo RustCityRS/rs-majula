@@ -1,0 +1,431 @@
+// Rocking Out, part 2: the cell on Rock Island, Heavy-Handed Harry and Young Ralph. Dialogue and
+// messages are the current wiki's transcript of the quest ("A Little Ingenuity" to "Sworn to
+// Silence"); no 2011 text found for any of it. Cache 786 has the locs, objs and varbits.
+
+// A cell tile.
+[proc,rocko_cell_shouted]()(boolean)
+if (%rocko_quest >= ^rocko_cell_shouted) {
+    return(true);
+}
+return(false);
+
+// The tin cup's tries at the door so far (0 to 2).
+[proc,rocko_cell_cups]()(int)
+if (%rocko_quest >= ^rocko_cell_cups_end | %rocko_used_shirt = 1) {
+    return(0);
+}
+return(modulo(calc(%rocko_quest - 20), 3));
+
+// A prisoner: Rock Island Prison's square.
+[proc,rocko_in_prison]()(boolean)
+if (coordy(coord) = 0 & coordx(coord) >= 3008 & coordx(coord) < 3072 & coordz(coord) >= 2944 & coordz(coord) < 3008) {
+    return(true);
+}
+return(false);
+
+// An item into the pack, or the floor if it is full.
+[proc,rocko_give](obj $obj)
+if (inv_freespace(inv) = 0) {
+    obj_add(coord, $obj, 1, ^lootdrop_duration);
+    return;
+}
+inv_add(inv, $obj, 1);
+
+[proc,rocko_is_cup](obj $obj)(boolean)
+if ($obj = rocko_tin_cup | $obj = rocko_tin_cup_ground) {
+    return(true);
+}
+return(false);
+
+// Harry's own: he speaks from beyond the door.
+[proc,rocko_harry](string $text)
+~chatnpc_specific("Heavy-Handed Harry", rocko_customs_officer_male_scene, $text);
+
+[proc,rocko_ralph](string $text)
+~chatnpc_specific("Young Ralph", young_ralph_7832, $text);
+
+// Shouting through the window: Ralph is deaf until he is turned.
+[oploc1,rocko_prison_wall_custom]
+if (%rocko_quest >= ^rocko_ralph_turned) {
+    @rocko_ralph_talk;
+}
+if (~rocko_cell_shouted = true) {
+    ~chatplayer("<p,neutral>I still need to find a way to attract his attention. Come on <displayname>, time to break out the old ingenuity.");
+    return;
+}
+~chatplayer("<p,neutral>Hey, you!");
+~chatplayer("<p,neutral>Hey! Can't you hear me?");
+~chatplayer("<p,neutral>Look, are you Young Ralph? I need to talk to you.");
+~rocko_harry("<p,neutral>Stop wasting your breath! He's as deaf as a post.");
+~chatplayer("<p,neutral>Deaf? How am I supposed to make him turn around? I'll have to find some way to make him look over at me. I'm sure my natural ingenuity will help me to make something out of the things at hand.");
+if (%rocko_quest < ^rocko_ralph_turned) {
+    ~rocko_set_progress(calc(%rocko_quest + 3));
+}
+
+[oplocu,rocko_prison_wall_custom]
+if (last_useitem = rocko_hoover_gull & %rocko_quest < ^rocko_ralph_turned) {
+    ~chatnpc_specific("Young Ralph", young_ralph_7832, "<p,neutral>Aaaaaaaargh!");
+    %rocko_ralph_position = ^rocko_ralph_turned_round;
+    ~mesbox("Young Ralph turns around.");
+    ~chatplayer("<p,happy>I love it when a plan comes together.");
+    ~rocko_set_progress(^rocko_ralph_turned);
+    return;
+}
+if (~rocko_is_cup(last_useitem) = true & %rocko_quest < ^rocko_ralph_turned) {
+    mes("The tin cup makes some noise, but not enough to make Ralph turn around.");
+    return;
+}
+~displaymessage(^dm_default);
+
+// Ralph, turned, over the window. Whispered, so Harry is not to hear; he does anyway.
+[label,rocko_ralph_talk]
+if (%rocko_quest = ^rocko_ralph_told) {
+    ~rocko_ralph("<p,neutral>Have ye the Cap'ns marks?");
+    ~chatplayer("<p,neutral>(Not yet.)");
+    ~rocko_ralph("<p,neutral>Aye, then ye'll have te wait te hear my tale.");
+    return;
+}
+~chatplayer("<p,neutral>Can you hear me?");
+~rocko_ralph("<p,neutral>Mumblemumblemumble!");
+~chatplayer("<p,neutral>What was that? I can't hear you.");
+~rocko_ralph("<p,neutral>I said 'No I can't! Ten years firing a cannon will do that to ye!'");
+~chatplayer("<p,neutral>How did you hear that, then?");
+~rocko_ralph("<p,neutral>I didn't. I read yer flappin' lips.");
+~chatplayer("<p,neutral>So long as you can understand me.");
+~rocko_harry("<p,neutral>Stop shouting you two, or you're off to solitary. Both of you.");
+~chatplayer("<p,neutral>Okay, okay.");
+~mesbox("You turn and mouth your words to Ralph so the guard cannot hear. He whispers back and you have to strain to hear him.");
+~rocko_ralph("<p,neutral>Are ye gonna tell me why yer firing seagulls near my head?");
+~chatplayer("<p,neutral>(Yes! I've been sent to find you. I have to ask you about... Rabid Jack.)");
+~rocko_ralph("<p,neutral>You didn't say his name! Curse his hide t' the deeps and back.");
+~chatplayer("<p,neutral>(You have to help me, Ralph! I have to know who he is, and Bill Teach told me you were the only person that could help.)");
+~rocko_ralph("<p,neutral>I came here to forget 'Im, and here ye are. Have you the captains' marks?");
+~chatplayer("<p,neutral>(The what?)");
+~rocko_ralph("<p,neutral>When This Albatross was sunk right and true, the Cap'ins swore on Gentleman Mallard's compass that they'd never speak of this again, and charged me with keepin' the secret. None of them will tell ye, but they will let me tell ye if yer a pirate, right and true. They did give ye the marks, right?");
+~chatplayer("<p,neutral>(No, all they did was tell me to come see you.)");
+~rocko_ralph("<p,neutral>They likely thought I'd get soft in me old age and tell ye what happened without, but I remember the oath, and there's no way I can tell ye without the marks. Well, I'll tell ye the tale but ye'll need t' get the marks of the Cap'ins that were there that black day.");
+~chatplayer("<p,neutral>(And who were they?)");
+~rocko_ralph("<p,neutral>Cap'n Braindeath, Izzy No-Beard, Bill Teach, Brass Hand Harry and One-Eyed Hector.");
+~chatplayer("<p,neutral>(I'm sorry, but Hector is dead.)");
+~rocko_ralph("<p,neutral>'Tis a shame. Is his boatswain, Frank, still alive?");
+~chatplayer("<p,neutral>(Yes, he is.)");
+~rocko_ralph("<p,neutral>He'll do. I knew him well enough to take his mark on this matter.");
+~chatplayer("<p,neutral>(I've come such a long way. Will you not give me a hint as to who he is?)");
+~rocko_ralph("<p,neutral>No. 'Tis a superstition amongst those that were there that even sayin' his name be an ill omen.");
+~chatplayer("<p,neutral>(Right. Well, I'll get these marks and come right back.)");
+~rocko_ralph("<p,neutral>Aye, I see ye've got the guest suite there. Best room in the house.");
+~rocko_set_progress(^rocko_ralph_told);
+
+// Harry's door.
+[oploc1,rocko_prison_door_custom]
+if (%rocko_had_bottle = 0) {
+    ~chatplayer("<p,neutral>Hmm, I wonder if I can get some writing implements from the guard. At the very least I can get the items necessary to draw up some plans. Guard!");
+    ~rocko_harry("<p,neutral>What do you want now?");
+    ~chatplayer("<p,neutral>I want to write out a confession.");
+    ~rocko_harry("<p,neutral>Hah! Broken already? Well, we'll get you all you need. There you go. Now, write fast - it may shave some time off your sentence.");
+    ~chatplayer("<p,neutral>Yes, the mighty walls of this bastion are so escape-proof that I'd have no means to leave otherwise.");
+    %rocko_had_bottle = 1;
+    ~rocko_give(rocko_quill);
+    ~rocko_give(rocko_ink_bottle);
+    ~rocko_give(rocko_paper);
+    return;
+}
+if (inv_total(inv, rocko_paper) = 0 & inv_total(inv, rocko_inky_paper) = 0 & inv_total(inv, rocko_note) = 0 & inv_total(inv, rocko_confession) = 0) {
+    ~chatplayer("<p,neutral>Guard! I need more paper.");
+    ~rocko_harry("<p,neutral>You've used that lot up confessing already? Wow! Here, keep going.");
+    ~rocko_give(rocko_paper);
+    return;
+}
+~chatplayer("<p,neutral>You'll not get anything from me!");
+~rocko_harry("<p,neutral>We're already getting a lot of unwanted noise.");
+
+[oploc2,rocko_prison_door_custom]
+~chatplayer("<p,neutral>I can't get this open.");
+~rocko_harry("<p,neutral>Oh dear, the hinges must be stuck. We'll get someone to look at that.");
+~chatplayer("<p,neutral>Really?");
+~rocko_harry("<p,neutral>No! Now stop rattling those bars or I'll come in there and rattle you!");
+
+[oplocu,rocko_prison_door_custom]
+def_obj $item = last_useitem;
+if (~rocko_is_cup($item) = true) {
+    @rocko_cup_on_door;
+}
+if ($item = rocko_confession) {
+    ~chatplayer("<p,neutral>Here is my confession.");
+    ~rocko_harry("<p,neutral>Hah! Toss it through the bars and I'll take a look, prisoner.");
+    ~mesbox("You toss the confession to Harry, who starts reading.");
+    ~rocko_harry("<p,neutral>Mumble mumble mumble. What? You sick little monkey! I should have you flogged!");
+    ~chatplayer("<p,neutral>That's what she said!");
+    ~rocko_harry("<p,neutral>Oh I feel ill. I should dump you in solitary for what you did, filth - but I don't want to touch you!");
+    inv_del(inv, rocko_confession, 1);
+    ~mesbox("Harry screws up the confession and drops it in a slop bucket.");
+    return;
+}
+mes("You waive the item back and forth against the bars. Nothing interesting happens.");
+
+// The tin cup: Harry gets angrier each try and on the third throws the stew.
+[label,rocko_cup_on_door]
+if (%rocko_used_shirt = 1) {
+    if (%rocko_perch_rock >= ^rocko_perch_gull) {
+        ~chatplayer("<p,neutral>I'd better not attract the guards, or they will see how I used the shirt to lure the seagull.");
+        return;
+    }
+    mes("You waive the item back and forth against the bars. Nothing interesting happens.");
+    return;
+}
+def_int $cups = ~rocko_cell_cups;
+if ($cups = 0) {
+    ~chatplayer("<p,neutral>Hey, guard! I'm hungry.");
+    ~rocko_harry("<p,neutral>Shut your whiny yap-hole, prisoner! You're disturbing my lunch.");
+    ~mesbox("Harry seems irritated, but you did not get your stew. Maybe you should try again.");
+    ~rocko_set_progress(calc(%rocko_quest + 1));
+    return;
+}
+if ($cups = 1) {
+    ~chatplayer("<p,neutral>Hey, guard! Give me some of that stew.");
+    ~rocko_harry("<p,neutral>You'll get fed when I say you get fed and not before!");
+    ~mesbox("Harry seems a lot angrier, but you still did not get your stew. Maybe you should try again.");
+    ~rocko_set_progress(calc(%rocko_quest + 1));
+    return;
+}
+~chatplayer("<p,neutral>I demand stew! Give me some food! This is cruel and unusual punishment.");
+~rocko_harry("<p,neutral>You want stew? Here, have some.");
+~mesbox("The guard tosses a bowl of stew in your face. The fish stew soaks into the cheap fabric of your prison top, making it reek of seafood.");
+// The prison top worn becomes the fishy top; a top not worn is not touched.
+if (inv_getobj(worn, ^wearpos_torso) = rocko_prison_top) {
+    inv_setslot(worn, ^wearpos_torso, rocko_fishy_top, 1);
+    buildappearance(worn);
+} else {
+    ~rocko_give(rocko_fishy_top);
+}
+%rocko_used_shirt = 1;
+~rocko_set_progress(calc(%rocko_quest - 2));
+~chatplayer("<p,neutral>Gah! That's hot!");
+~rocko_harry("<p,neutral>Eat up, loudmouth. That's all you're going to get.");
+
+// The pipe: tapping it sets the neighbour off.
+[oploc1,pipes_31456]
+mes("You listen carefully to the tapping.");
+~chatplayer("<p,neutral>I think there is a prisoner in a lower cell trying to communicate with me. Now, I'm no expert on codes, but I'll give this a try.");
+
+[oploc2,pipes_31456]
+mes("You listen carefully to the tapping.");
+~chatplayer("<p,neutral>I think there is a prisoner in a lower cell trying to communicate with me. Now, I'm no expert on codes, but I'll give this a try.");
+~mesbox("You carefully tap out what you think is a message to the prisoner below.");
+~chatplayer("<p,neutral>I wonder if they understood.");
+~mesbox("A furious tapping begins on the pipe! The whole thing shudders under the hammering blows of the other prisoner.");
+~chatplayer("<p,neutral>Err, looks like my rudimentary tapping skills might have caused a faux-pas!");
+~mesbox("With one last flurry of blows the pipe vibrates clean off. You scoop up the pipe before the guard sees it.");
+%rocko_tapped_pipe = 1;
+~rocko_give(rocko_pipe);
+~chatplayer("<p,neutral>A piece of pipe would come in very handy, if I think about it.");
+
+[oploc1,pipes_31457]
+mes("You hear a hollow, distant tapping. What remains of the pipe will not shake loose.");
+
+// The rubble: an accordion.
+[oploc1,rocko_prison_spoil_heap01]
+if (inv_total(inv, rocko_accordian) + inv_total(inv, rocko_accordian_holed) + inv_total(inv, rocko_accordian_piped) + inv_total(inv, rocko_hoover) + inv_total(inv, rocko_hoover_gull) > 0) {
+    ~chatplayer("<p,neutral>I think I've got everything I need from that heap for now.");
+    return;
+}
+mes("You find an old accordion.");
+~rocko_give(rocko_accordian);
+~chatplayer("<p,neutral>I wonder what I can do with this.");
+
+[opheld1,rocko_accordian]
+mes("The accordion makes a sad clunking noise. No wonder it was thrown away.");
+[opheld1,rocko_accordian_holed]
+mes("The accordion was broken BEFORE you drilled a hole in it. You can barely coax a whistle from it now. On the plus side, at least it has stopped clunking.");
+[opheld1,rocko_accordian_piped]
+~displaymessage(^dm_default);
+[opheld1,rocko_hoover]
+mes("The accordion makes a whistling noise through the pipe, but it is distinctly tuneless. At least this time the pipe is more secure, thanks to the paper.");
+[opheld1,rocko_hoover_gull]
+mes("If you try to play that, the seagull will be propelled out. Hilarious as that would no doubt be, you'd have to get another seagull, so it's not worth the effort.");
+
+// Item on item, whichever way round: the engine runs the script of the item used or of the target.
+[opheldu,rocko_ink_bottle] ~rocko_use(last_item, last_useitem);
+[opheldu,rocko_quill] ~rocko_use(last_item, last_useitem);
+[opheldu,rocko_quill_inky] ~rocko_use(last_item, last_useitem);
+[opheldu,rocko_paper] ~rocko_use(last_item, last_useitem);
+[opheldu,rocko_note] ~rocko_use(last_item, last_useitem);
+[opheldu,rocko_confession] ~rocko_use(last_item, last_useitem);
+[opheldu,rocko_broken_bottle] ~rocko_use(last_item, last_useitem);
+[opheldu,rocko_accordian] ~rocko_use(last_item, last_useitem);
+[opheldu,rocko_accordian_holed] ~rocko_use(last_item, last_useitem);
+[opheldu,rocko_accordian_piped] ~rocko_use(last_item, last_useitem);
+[opheldu,rocko_inky_paper] ~rocko_use(last_item, last_useitem);
+[opheldu,rocko_pipe] ~rocko_use(last_item, last_useitem);
+
+[proc,rocko_pair](obj $a, obj $b, obj $x, obj $y)(boolean)
+if (($a = $x & $b = $y) | ($a = $y & $b = $x)) {
+    return(true);
+}
+return(false);
+
+[proc,rocko_swap](obj $a, obj $b, obj $product)
+inv_del(inv, $a, 1);
+inv_del(inv, $b, 1);
+inv_add(inv, $product, 1);
+
+[proc,rocko_use](obj $a, obj $b)
+if (~rocko_pair($a, $b, rocko_ink_bottle, rocko_quill) = true) {
+    // The quill takes the ink; the bottle stays. No source found for any text of the dip.
+    inv_del(inv, rocko_quill, 1);
+    inv_add(inv, rocko_quill_inky, 1);
+    return;
+}
+if (~rocko_pair($a, $b, rocko_ink_bottle, rocko_paper) = true) {
+    ~rocko_swap(rocko_ink_bottle, rocko_paper, rocko_inky_paper);
+    inv_add(inv, rocko_empty_bottle, 1);
+    mes("The cheap ink soaks into the paper, leaving you with a damp, inky, sticky wad.");
+    ~chatplayer("<p,neutral>I'm sure that this sticky paper will come in handy. I wonder if there is anything I can use this bottle for.");
+    return;
+}
+if (~rocko_pair($a, $b, rocko_quill_inky, rocko_paper) = true) {
+    ~rocko_write;
+    return;
+}
+if (~rocko_pair($a, $b, rocko_quill_inky, rocko_note) = true | ~rocko_pair($a, $b, rocko_quill_inky, rocko_confession) = true) {
+    ~chatplayer("<p,neutral>I don't think there is anything else I can add to this.");
+    return;
+}
+if (~rocko_pair($a, $b, rocko_broken_bottle, rocko_accordian) = true) {
+    ~rocko_swap(rocko_broken_bottle, rocko_accordian, rocko_accordian_holed);
+    ~mesbox("You carefully grind the broken bottle into the side of the accordion, until a neat hole can be seen through to the workings.");
+    ~chatplayer("<p,neutral>While it ruins the instrument, I'm sure I can find a use for it.");
+    return;
+}
+if (~rocko_pair($a, $b, rocko_pipe, rocko_accordian_holed) = true) {
+    ~rocko_swap(rocko_pipe, rocko_accordian_holed, rocko_accordian_piped);
+    ~mesbox("You insert the pipe into the hole in the accordion. It is just too thin to sit flush with the edges.");
+    ~chatplayer("<p,neutral>Hmmm, it doesn't seem to quite fit properly.");
+    return;
+}
+if (~rocko_pair($a, $b, rocko_inky_paper, rocko_accordian_piped) = true) {
+    ~rocko_swap(rocko_inky_paper, rocko_accordian_piped, rocko_hoover);
+    ~mesbox("The sticky paper wad fills the gap nicely, although you do get ink all over your fingers putting it in place.");
+    ~chatplayer("<p,neutral>Well, now I've made this, I can use it to...um... do something?");
+    return;
+}
+~displaymessage(^dm_default);
+
+// The quill on the paper: a note to Ralph, a confession or nothing.
+[proc,rocko_write]
+~chatplayer("<p,neutral>No, I'll not confess! I'll die first.");
+~rocko_harry("<p,neutral>That's what they all say.");
+~chatplayer("<p,neutral>I suppose I should write something.");
+def_int $choice = ~p_choice3("Write a note to Ralph.", 1, "Write a serious confession.", 2, "Write nothing.", 3);
+if ($choice = 1) {
+    inv_del(inv, rocko_paper, 1);
+    inv_add(inv, rocko_note, 1);
+    ~mesbox("You scribble a little note onto the paper.");
+} else if ($choice = 2) {
+    inv_del(inv, rocko_paper, 1);
+    inv_add(inv, rocko_confession, 1);
+    ~mesbox("You scribble a confession note onto the paper.");
+}
+
+// The empty bottle on a sharp rock: the bottom breaks off.
+[oplocu,rocko_prison_sharp_rock01]
+if (last_useitem = rocko_empty_bottle) {
+    ~chatplayer("<p,neutral>Hmmmm. The glass of this bottle is pretty think around the bottom, I wonder...");
+    inv_del(inv, rocko_empty_bottle, 1);
+    inv_add(inv, rocko_broken_bottle, 1);
+    ~mesbox("You smash the bottom of the bottle on the sharp rock.");
+    ~chatplayer("<p,neutral>You know, I could fight my way to freedom with this broken bottle, or try something else. Something less stupid.");
+    return;
+}
+~displaymessage(^dm_default);
+
+// The perch rock: the fishy top brings a gull, the pump takes it.
+[oplocu,perch_rock_31557] ~rocko_perch(last_useitem);
+[oplocu,perch_rock_31558] ~rocko_perch(last_useitem);
+[oplocu,perch_rock_31559] ~rocko_perch(last_useitem);
+[oplocu,perch_rock_31560] ~rocko_perch(last_useitem);
+[oplocu,perch_rock_31561] ~rocko_perch(last_useitem);
+
+[proc,rocko_perch](obj $item)
+if (%rocko_perch_rock < ^rocko_perch_gull) {
+    if ($item = rocko_fishy_top) {
+        %rocko_perch_rock = ^rocko_perch_gull;
+        ~mesbox("A seagull flies down and begins pecking at the fishy shirt.");
+        ~chatplayer("<p,neutral>Seagulls are noisy birds. I wonder if I could use it to disrupt the guard's picnic.");
+        return;
+    }
+    ~displaymessage(^dm_default);
+    return;
+}
+if ($item = rocko_hoover) {
+    mes("You point the pipe at the seagull as unobtrusively as a <text_gender("man", "woman")> can aim a home-made vacuum pump.");
+    ~chatplayer("<p,neutral>Steady...");
+    ~mesbox("The seagull eyes you curiously as you point the vacuum pump at it. It turns to fly away.");
+    ~chatplayer("<p,happy>Gotcha!");
+    ~mesbox("With a loud squawk the seagull is sucked into the pipe. The gull eyes you evilly, but appears firmly wedged into the pipe.");
+    inv_del(inv, rocko_hoover, 1);
+    inv_add(inv, rocko_hoover_gull, 1);
+    %rocko_perch_rock = ^rocko_perch_gone;
+    ~chatplayer("<p,neutral>Well, now that I have this seagull in a tube, I can use it to attract Young Ralph's attention.");
+    return;
+}
+if ($item = rocko_note) {
+    ~chatplayer("<p,neutral>I'm sure that rehearsing what I wrote on the note has some value but, since Ralph is deaf, I have no need to say it out loud. And why am I talking to this seagull?");
+    mes("If the seagull has any answers, it declines to share them with you.");
+    return;
+}
+if ($item = rocko_pipe) {
+    mes("You try to stun the seagull with the pip but it ducks away, cawing and snapping at you.");
+    return;
+}
+mes("The seagull snaps its beak at you and threatens to fly away.");
+
+// Leaving the island: the pier's dive.
+[oploc1,pier_31651]
+if (~rocko_in_prison = false) {
+    return;
+}
+def_int $dive = ~p_choice2_header("Dive", 1, "Don't dive", 2, "If you jump off this pier, you will lose some items and swim to Karamja.");
+if ($dive ! 1) {
+    return;
+}
+mes("You make it back from the prison by swimming through the channel, although the effort leaves you breathless.");
+mes("You lose the items you were holding and wearing on the swim back to shore.");
+inv_clear(inv);
+inv_clear(worn);
+~rocko_prison_leave;
+// No source found: Musa Point as the landing (the wiki says only "Karamja").
+p_telejump(0_46_49_8_11);
+buildappearance(worn);
+
+// Out of the cell by any road. A player who has not yet turned Ralph and heard him starts the
+// arrest again (no source found); the prison's own clothes go; the varbits of the cell clear.
+[proc,rocko_prison_leave]
+if (%rocko_quest >= ^rocko_in_cell & %rocko_quest < ^rocko_ralph_told) {
+    ~rocko_set_progress(^rocko_met_sergeant);
+    %rocko_tapped_pipe = 0;
+    %rocko_used_shirt = 0;
+    %rocko_perch_rock = 0;
+    %rocko_ralph_position = 0;
+    %rocko_had_bottle = 0;
+}
+inv_del(worn, rocko_prison_top, 1);
+inv_del(worn, rocko_prison_legs, 1);
+inv_del(worn, rocko_fishy_top, 1);
+inv_del(inv, rocko_prison_top, 1);
+inv_del(inv, rocko_prison_legs, 1);
+inv_del(inv, rocko_fishy_top, 1);
+buildappearance(worn);
+
+// Home Teleport, in the cast's last step (home_teleport.rs2).
+[proc,rocko_home_teleport]
+if (~rocko_in_prison = true) {
+    ~rocko_prison_leave;
+}
+
+// Logging out in the cell: out of it, outside the Customs Office. No source found for the tile.
+[proc,rocko_logout]
+if (~rocko_in_prison = true) {
+    ~rocko_prison_leave;
+    p_telejump(0_46_49_21_60);
+}

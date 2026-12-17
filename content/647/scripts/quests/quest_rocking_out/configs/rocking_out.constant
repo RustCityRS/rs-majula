@@ -14,3 +14,22 @@
 // No source found: the cache and the spec say 90 for the quest config's completion, but the
 // client's ql4_getprogress (row 139) and lvl_quest_check use 100.
 ^rocko_complete = 100
+
+// Part 2: the cell. No source found for any of these stage numbers: the quest varbit carries the
+// cell's small counters so no new varp is needed. 20 to 22 is the tin cup tried 0 to 2 times at
+// Harry's door; 23 to 25 is the same once the player has shouted through the window. The third
+// try ends the count (rocko_used_shirt takes over), so the stage drops back to 20 or 23.
+^rocko_cell_shouted = 23
+^rocko_cell_cups_end = 26
+// Young Ralph has been turned round with the gull in a tube, and has whispered the five captains.
+^rocko_ralph_turned = 30
+^rocko_ralph_told = 31
+// rocko_perch_rock values (cache 786's multiloc has 0 to 4, with the pecking animation on 2 to 4):
+// no source found for which means what. 2 is "the gull is there", 1 is "the gull has gone".
+^rocko_perch_gull = 2
+^rocko_perch_gone = 1
+// rocko_ralph_position: 0, 1, 2 are three npcs with three models (cache 786, 7832/7835/7834). No
+// source found for which faces away; 0 is taken as away and 1 as turned round.
+^rocko_ralph_turned_round = 1
+// How long the tin cup lies in the cell: no source found; the cell is static map here.
+^rocko_cup_duration = 6000

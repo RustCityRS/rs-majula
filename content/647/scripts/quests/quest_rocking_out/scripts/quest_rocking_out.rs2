@@ -198,6 +198,8 @@ if (~rocko_all_stored = false) {
 ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Let's see how chirpy you are when Heavy-Handed Harry has had a go at you. Now, let's put you in the cage where you belong, pirate.");
 if_close;
 p_teleport(0_47_46_25_43);
+// The tin cup is on the floor of the cell (part 2; no source found for the tile).
+obj_add(0_47_46_25_43, rocko_tin_cup_ground, 1, ^rocko_cup_duration);
 inv_setslot(worn, ^wearpos_torso, rocko_prison_top, 1);
 inv_setslot(worn, ^wearpos_legs, rocko_prison_legs, 1);
 buildappearance(worn);
@@ -225,6 +227,10 @@ if (%rocko_quest = ^rocko_not_started) {
     $text = "@str@Bill Teach told me to get arrested at the Customs Office in Rimmington, so I can see Young Ralph.@dbl@||I have been arrested. I must put everything I have in the @red@locker@dbl@.";
 } else if (%rocko_quest < ^rocko_complete) {
     $text = "@str@Bill Teach told me to get arrested at the Customs Office in Rimmington, so I can see Young Ralph.||I have been arrested.@dbl@||I am in a cell on @red@Rock Island@dbl@.";
+    if (%rocko_quest >= ^rocko_ralph_turned) {
+        // No source found: our wording.
+        $text = append($text, "||I have turned @red@Young Ralph @dbl@round and he will talk to me, but I need the @red@marks of the five captains @dbl@first.");
+    }
 } else {
     $text = "@str@Rocking Out is complete.";
 }
