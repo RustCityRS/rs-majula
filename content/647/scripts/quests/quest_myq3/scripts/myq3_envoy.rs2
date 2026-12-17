@@ -103,6 +103,9 @@ if (%myq3_main_quest = ^myq3_roald_seen) {
 
 [label,myq3_drezel_errand]
 ~chatnpc("<p,neutral>Greetings again adventurer. How go your travels in Morytania? Is it as evil as I have heard?");
+~chatplayer("<p,neutral>Hey, Drezel, Veliaf sent me. Apparently there have been some 'strange goings on' which you need me to investigate. Actually, that's a bit odd isn't it? Because in Morytania, 'strange' is the order of the day. I'd have been more surprised if there had been reports of things going back to normal!");
+~chatnpc("<p,neutral>Good! I'm glad you're keeping your sense of humour, it will help you to maintain mental clarity while dealing with the tasks you've been given.");
+~chatplayer("<p,neutral>Okay then, what do you want me to do? Hurry up, I have to get on and speak to King Roald, or rather, Roald. We've been on first name terms for quite a while now. Funny that, eh? A lowly adventurer like me having mates like you and the king of a country. Still, at least I haven't lost my common touch.");
 ~chatnpc("<p,neutral>Just check around the building, will you, and make sure there's nothing funny going on. Ivan mentioned that he had heard some strange noises recently. Not too near, just outside of the temple grounds. Come and let me know if you find something.");
 %myq3_hidden_limb_bush = 1;
 @myq3_drezel_errand_menu;
@@ -112,6 +115,8 @@ if (%myq3_main_quest = ^myq3_roald_seen) {
 
 [label,myq3_drezel_sounds]
 ~chatplayer("<p,neutral>When and where were these sounds heard?");
+~chatnpc("<p,neutral>Ivan said he heard them occasionally at odd times during the day, but usually when it's very quiet. We both looked around near the temple but we didn't find anything. We were both a bit nervous about going any further west than the steps.");
+~chatplayer("<p,neutral>Do you think the sounds could have come from beyond the steps? I mean, from further west?");
 ~chatnpc("<p,neutral>It's certainly possible and more than likely. I'd be grateful if you could extend your search as wide as possible.");
 @myq3_drezel_errand_menu;
 
@@ -265,7 +270,6 @@ if (%myq3_main_quest = ^myq3_drezel_reported) {
 @multi2("Yes thanks, I'll accept the free teleport.", myq3_roald_teleport, "No thanks, I've other things to do here.", myq3_roald_no_teleport);
 
 [label,myq3_roald_teleport]
-~chatplayer("<p,happy>Yes thanks, I'll accept the free teleport.");
 ~chatnpc("<p,neutral>Very good. My advisor, Aeonisig, will teleport you back. The best of luck to you.");
 ~chatnpc_model("Aeonisig Raispher", 39859, "<p,neutral>Prepare yourself for teleport!");
 mes("Aeonisig teleports you back to Paterdomus.");
@@ -280,6 +284,8 @@ p_telejump(0_53_54_25_38);
 
 [label,myq3_vertida_revisit]
 ~chatplayer("<p,neutral>Well met!");
+~chatnpc("<p,neutral>Myreque prevails! What can I do for you?");
+~chatplayer("<p,neutral>I have a message from Veliaf - bad news I'm afraid. I was sent on a mission to Misthalin to seek help from Roald. We hoped that Roald might send troops to aid us in our quest against the vampyres. On the way, though, I came across some werewolves, to the west of Paterdomus and the River Salve!");
 ~chatnpc("<p,neutral>This is disastrous! Things seem to go from bad to worse! You will have to communicate this information to Safalaan directly, my friend. He needs to know as soon as possible.");
 if (%myq3_main_quest < ^myq3_hideout_revisited) {
     ~myq3_set_progress(^myq3_hideout_revisited);
@@ -291,16 +297,21 @@ if (%myq3_main_quest < ^myq3_hideout_revisited) {
 
 [label,myq3_vertida_safalaan]
 ~chatplayer("<p,neutral>Where is Safalaan and what does he look like?");
+~chatnpc("<p,neutral>He's out on a mission sketching Castle Drakan, He's taken the wall route so you'll need to do the same. There is a barricade that prevents further travel north, it's located under the wall. You'll need to search the wall southeast of the barricade to release the lock on the door, it will be unlocked for two minutes. There is a catch on the door so you can always open it when you approach it from the north.");
+~chatplayer("<p,neutral>Okay, great, that's helpful. Now, how can I recognise Safalaan?");
 ~chatnpc("<p,neutral>He's very distinctive. It shouldn't be a problem trying to find him if you know where to look, and you've got a good set of eyes on you!");
 @myq3_vertida_revisit_menu;
 
 [label,myq3_vertida_means]
 ~chatplayer("<p,neutral>What do you think this means for us?");
+~chatnpc("<p,neutral>I'm not sure. Safalaan is the best one to talk to regarding that. However, we can but hope for the best. That and a quick and painless death.");
 ~chatplayer("<p,neutral>How very comforting.");
 @myq3_vertida_revisit_menu;
 
 [label,myq3_vertida_scout]
 ~chatplayer("<p,neutral>What should I do now?");
+~chatnpc("<p,neutral>Go and scout out the castle by following the great vyre-wall to the west. There is a barricade which prevents travel north, located under the wall. You'll need to search the wall southeast of the barricade to release the lock on the door, it will be unlocked for two minutes. There is a catch on the door so you can always open it when you approach it from the north. If you're careful, the vyrewatch won't see you.");
+~chatplayer("<p,neutral>Okay, great, that's helpful Any other details?");
 ~chatnpc("<p,neutral>Safalaan is on a mission at the moment, he may wish to return to base when he hears your news, so it would be helpful if you could offer to take his mission over for him. I'm going to the wall now, so you can come with me - it'll be quicker than going back on your own.");
 @multi2("Oh, wait, I wanted to ask more questions first.", myq3_vertida_more, "Okay, lead the way.", myq3_vertida_lead);
 

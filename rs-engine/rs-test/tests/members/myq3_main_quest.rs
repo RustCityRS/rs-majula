@@ -728,7 +728,7 @@ fn envoy_chain() {
 
         // Drezel gives the errand and then the bush hides someone.
         let t = talk(engine, &mut client, "drezel", &["When and where were these sounds heard?", "Okay, thanks."]);
-        says(&t, &["Just check around the building, will you", "We were both a bit nervous about going any further west than the steps."]);
+        says(&t, &["Just check around the building, will you", "We were both a bit nervous about going any further west than the steps"]);
         assert_eq!(stage(engine, &client), 50);
         let bush = loc_id(engine, "myq_pt3_cutscene_werewolf_bush");
         engine.harness_telejump(client.pid, 3391, 0, 3480);
