@@ -1,0 +1,64 @@
+// Zavistic Rarve's scroll, orb and teleport (T: Talking to Zavistic Rarve after obtaining the magic
+// scroll, ... after obtaining the magical orb, ... with the magical orb and truth serum in the
+// backpack). No source found: the chathead expressions, so each line is neutral.
+
+[label,handsand_zavistic_scroll]
+if (inv_total(inv, handsand_scroll_magic) < 1) {
+    ~mesbox("Perhaps you should have the scroll from Bert with you before you speak to Zavistic.");
+    return;
+}
+~chatplayer("<p,neutral>I talked to Bert and found something very strange about his hours.");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Oh? Did he kill Clarence?");
+~chatplayer("<p,neutral>No, but he doesn't remember changing his hours, and his rota and the original that his boss Sandy had, are different!");
+~chatplayer("<p,neutral>... oh, and this scroll appeared when they changed - he gave it to me.");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>I recognise that type of scroll! It's used in a mind altering spell of some sort. Did you speak to this... Sandy guy? Perhaps he has a hand in this.");
+~chatplayer("<p,neutral>I took a look around his office. I don't know about a hand in it, I think he has both hands and feet in it!");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Even more suspicious! Here, take this magical scrying orb and get some Truth Serum from Betty in Port Sarim, she owes me a favour, just tell her I sent you if she complains.");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Then you will be equipped to ask Sandy a few questions. Oh Clarence, I will find your murderer!");
+inv_del(inv, handsand_scroll_magic, 1);
+inv_add(inv, handsand_orb_storage, 1);
+~handsand_set_progress(^handsand_orb);
+~objbox(handsand_orb_storage, "You exchange the scroll for the magical scrying orb. Perhaps Zavistic can give you even more of a hand to find the murderer?", ^handsand_objbox_scale, 0, ^objbox_height);
+
+// No source found: the three standing wizards' guild options of the menu (What is there to do in
+// the Wizards' Guild?, ...) have no recorded answers, so only the quest's own lines are built.
+[label,handsand_zavistic_orb]
+if (inv_total(inv, handsand_orb_storage) < 1 & inv_total(inv, handsand_orb_recording) < 1) {
+    ~chatplayer("<p,neutral>I've lost my magical scrying orb!");
+    if (~handsand_has_room = false) {
+        ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>I'd give you another magical scrying orb if you had some space in your inventory.");
+        return;
+    }
+    inv_add(inv, handsand_orb_storage, 1);
+    ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>No matter, here, have another and please hurry, whoever killed Clarence must pay!");
+    return;
+}
+// No source found: the line is also given once the serum is in the coffee and the orb records.
+if (inv_total(inv, handsand_truthserum) > 0 | %handsand_quest = ^handsand_mug | %handsand_quest = ^handsand_recording) {
+    ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Have you made the serum and talked to Sandy yet?");
+    ~chatplayer("<p,neutral>Not yet, but don't bust a gut over it!");
+    return;
+}
+~chatplayer("<p,neutral>Can you help me more?");
+if (%handsand_tele = 1) {
+    ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Unfortunately I've already helped you with one teleport, get some exercise - your legs won't fall off!");
+    return;
+}
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Bring me a vial and I'll help you a little more.");
+if (inv_total(inv, vial_empty) < 1) {
+    return;
+}
+~chatplayer("<p,neutral>I have a vial here for you.");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Ok, would you like me to transport you to Port Sarim? I'm sticking my neck out a bit helping you like this and can only do it once though!");
+def_int $option = ~p_choice2("Yes, that would be great!", 1, "No, I prefer using my legs, thanks all the same.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>No, I prefer using my legs, thanks all the same.");
+    ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Ok, suit yourself!");
+    return;
+}
+~chatplayer("<p,neutral>Yes, that would be great!");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Off you go then, break a leg!");
+inv_del(inv, vial_empty, 1);
+%handsand_tele = 1;
+// No source found: the teleport's effects and sound, and the tile it lands on.
+p_telejump(^handsand_betty_shop);

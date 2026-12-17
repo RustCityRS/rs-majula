@@ -1,0 +1,109 @@
+// Zavistic Rarve, the guild bell, Sandy and his office. Sources: T the transcript's Talking to
+// Zavistic Rarve, Talking to Sandy, Searching Sandy's Desk and Pickpocketing Sandy.
+// No source found: the bell and Zavistic's talk both run the same label, Zavistic does not walk
+// out when the bell is rung, and every chathead is neutral.
+
+[oploc1,zogre_outdoor_bell]
+@handsand_zavistic;
+
+[opnpc1,zogre_human_zavistic_rarve]
+@handsand_zavistic;
+
+[label,handsand_zavistic]
+if (%handsand_quest = ^handsand_scroll) {
+    @handsand_zavistic_scroll;
+}
+if (%handsand_quest >= ^handsand_confession) {
+    @handsand_zavistic_finish;
+}
+if (%handsand_quest >= ^handsand_orb) {
+    @handsand_zavistic_orb;
+}
+if (%handsand_quest = ^handsand_beer_hand) {
+    @handsand_zavistic_hand;
+}
+if (%handsand_quest >= ^handsand_zavistic_hand) {
+    ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Did you find out who killed Clarence yet?");
+    ~chatplayer("<p,neutral>Not yet, but don't lose your head over it.");
+    return;
+}
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>What are you doing ringing that bell?! Don't you think some of us have work to do?");
+~chatplayer("<p,neutral>But I was told to ring the bell if I wanted some attention.");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Well...anyway...we're very busy here, hurry up what do you want?");
+
+[label,handsand_zavistic_hand]
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>What are you doing ringing that bell?! Don't you think some of us have work to do?");
+~chatplayer("<p,neutral>But I was told to ring the bell if I wanted some attention.");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Well...anyway...we're very busy here, hurry up what do you want?");
+if (inv_total(inv, handsand_beerhand) < 1) {
+    ~mesbox("Maybe you should have the hand with you before speaking to Zavistic.");
+    return;
+}
+~objbox(handsand_beerhand, "You wave the hand at the wizard.", ^handsand_objbox_scale, 0, ^objbox_height);
+~chatplayer("<p,neutral>Ummm... Do you have all your wizards?");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>All my.... whatever do you mean...?");
+~chatplayer("<p,neutral>The Guard Captain asked me to see if you have any... missing... wizards.");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>That's silly! No one would kill a wizard... would they?");
+~chatplayer("<p,neutral>Erm... no...");
+~chatplayer("<p,neutral>Well.. maybe, you see Bert found this hand and it might belong to.. a wizard!");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Bert? Ahh yes, the sandman who seems to have been working for very long hours recently. Let's see that hand...");
+inv_del(inv, handsand_beerhand, 1);
+~objbox(handsand_beerhand, "You hand it over.", ^handsand_objbox_scale, 0, ^objbox_height);
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Oh my! This is most definitely Clarence, my most able student! You must find out who did this!");
+~chatplayer("<p,neutral>Do you have any input as to the matter at hand?");
+~handsand_set_progress(^handsand_zavistic_hand);
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Well.... Ask Bert about the long hours he's been working, that sounds suspicious to me. Digging things up at all hours of the day isn't natural.");
+
+[opnpc1,handsand_sandy]
+if (%handsand_quest > ^handsand_orb | (%handsand_quest = ^handsand_orb & inv_total(inv, handsand_truthserum) > 0)) {
+    @handsand_sandy_orb;
+}
+if (%handsand_quest = ^handsand_bert_rota) {
+    ~chatplayer("<p,neutral>Hello Sir, do you run the Sand Corp?");
+    ~chatnpc("<p,neutral>Who wants to know?");
+    ~chatplayer("<p,neutral>I'm <displayname>. I'm here investigating the possible murder of a wizard.");
+    ~chatnpc("<p,neutral>I don't care about that, I have far too much work to do. Let the authorities take care of things like murder and stop snooping around my office!");
+    ~mesbox("Sandy seems very keen to get you out of the office, perhaps you should take a look around.");
+    return;
+}
+if (inv_total(inv, handsand_rota_sandy) > 0) {
+    ~mesbox("You already have the rota, perhaps you should take both rotas back to Bert in Yanille.");
+    return;
+}
+~mesbox("Perhaps you should look around Sandy's office a bit.");
+
+[oploc1,handsand_desk]
+if (%handsand_quest ! ^handsand_bert_rota & %handsand_quest ! ^handsand_sandy_rota) {
+    // No source found for the desk before Bert's rota beyond this line; later stages reuse it.
+    ~mesbox("You find nothing of interest.");
+    return;
+}
+if (inv_total(inv, handsand_rota_sandy) > 0) {
+    ~mesbox("You already have Sandy's original work rota.");
+    return;
+}
+if (~handsand_has_room = false) {
+    ~mesbox("I'd better make room in my inventory first!");
+    return;
+}
+inv_add(inv, handsand_rota_sandy, 1);
+~handsand_set_progress(^handsand_sandy_rota);
+~mesbox("You quickly sift through some of the papers on Sandy's desk and find a work rota for Bert.");
+
+[opnpc3,handsand_sandy]
+// No source found: the success chance, the 0 xp, and that gloves in the hands slot are needed.
+anim(human_pickpocket, 0);
+p_delay(1);
+mes("You attempt to pick Sandy's pocket.");
+if (inv_getobj(worn, ^wearpos_hands) = null | stat_random(thieving, 180, 240) = false) {
+    ~mesbox("You felt something but it slipped through your fingers...");
+    return;
+}
+if (~handsand_has_room = false) {
+    ~mesbox("I'd better make room in my inventory first!");
+    return;
+}
+inv_add(inv, handsand_sand, 1);
+sound_synth(pick, 1, 0);
+~mesbox("You rummage around in Sandy's pockets.....");
+~mesbox("You find a small amount of sand.");

@@ -1,0 +1,188 @@
+// Betty's serum, the rose-tinted lens and the counter (T: Talking to Betty, Making rose-tinted
+// lens, Standing on the doorway of Betty's shop and using rose-tinted lens on the counter, Using
+// sand on the truth serum). No source found: the chathead expressions, so each line is neutral;
+// the shop's option sits in areas/area_port_sarim/scripts/betty.rs2.
+
+[label,handsand_betty]
+if (inv_total(inv, handsand_rose_lens) > 0) {
+    ~chatnpc("<p,neutral>Wonderful deary. When you're ready, just stand in the open doorway and focus the light on the empty vial on my desk and I'll pour the serum into it.");
+    ~chatplayer("<p,neutral>Ok, what does that do?");
+    ~chatnpc("<p,neutral>Why it makes the person who drinks it unable to hide in the shadow of lies. The light of truth will shine!");
+    %handsand_counter_multi = ^handsand_counter_vial;
+    ~objbox(vial_empty, "Betty places a vial on her counter.", ^handsand_objbox_scale, 0, ^objbox_height);
+    return;
+}
+if (%handsand_serum = ^handsand_serum_none) {
+    ~chatplayer("<p,neutral>I've come from Yanille, the wizard says you can make Truth Serum?");
+    ~chatnpc("<p,neutral>This is true deary, I'll need an empty vial.");
+    if (inv_total(inv, vial_empty) < 1) {
+        ~chatplayer("<p,neutral>I'll have to go find one then, I'll be back!");
+        return;
+    }
+    ~chatplayer("<p,neutral>I have one here!");
+    inv_del(inv, vial_empty, 1);
+    inv_add(inv, handsand_bottle_water, 1);
+    %handsand_serum = ^handsand_serum_bottle;
+    ~chatnpc("<p,neutral>That's good, now you'll need to make a rose tinted lens. Pink dye can be made from red berries in this bottle to make redberry juice, then add white berries. Just use that on a bullseye lens.");
+    return;
+}
+if (%handsand_serum = ^handsand_serum_bottle) {
+    ~chatnpc("<p,neutral>Hello deary! Have you managed to make that lens yet?");
+    def_boolean $lost = false;
+    if (inv_total(inv, handsand_bottle_water) < 1 & inv_total(inv, handsand_redberry_juice) < 1 & inv_total(inv, handsand_pink_dye) < 1) {
+        $lost = true;
+    }
+    def_int $option = 0;
+    if ($lost = true) {
+        $option = ~p_choice3("I'm still working on it.", 1, "I'm afraid I've forgotten how!", 2, "I've lost my bottle!", 3);
+    } else {
+        $option = ~p_choice2("I'm still working on it.", 1, "I'm afraid I've forgotten how!", 2);
+    }
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>I'm still working on it.");
+        return;
+    }
+    if ($option = 2) {
+        ~chatplayer("<p,neutral>I'm afraid I've forgotten how!");
+        ~chatnpc("<p,neutral>Pink dye can be made from red berries in the bottle I gave you. Add white berries to make the pink dye and then you need to use that on a bullseye lens. Good luck!");
+        return;
+    }
+    ~chatplayer("<p,neutral>I've lost my bottle!");
+    ~chatnpc("<p,neutral>Oh don't worry about that deary, I have plenty and you can start the whole thing again.");
+    if (~handsand_has_room = false) {
+        ~chatnpc("<p,neutral>I'd let you have another but you don't seem to have a spare hand to carry it, come back when you have room.");
+        return;
+    }
+    inv_add(inv, handsand_bottle_water, 1);
+    ~chatnpc("<p,neutral>Here, have another.");
+    return;
+}
+if (inv_total(inv, handsand_truthserum) < 1) {
+    ~chatplayer("<p,neutral>I've lost it!");
+    if (~handsand_has_room = false) {
+        ~chatnpc("<p,neutral>That's not a problem, I kept some of it here just in case, but you have no space for it! Come back when you do");
+        return;
+    }
+    ~chatnpc("<p,neutral>That's not a problem, I kept some of it here just in case, here you are!");
+    inv_add(inv, handsand_truthserum, 1);
+    ~objbox(handsand_truthserum, "Betty hands you a new vial of truth serum.", ^handsand_objbox_scale, 0, ^objbox_height);
+    return;
+}
+if (%handsand_serum = ^handsand_serum_made) {
+    ~chatnpc("<p,neutral>Ok, now the last ingredient, something personal from the person you need to tell the truth, else it won't work!");
+    if (inv_total(inv, handsand_sand) < 1) {
+        ~chatplayer("<p,neutral>Ok, I'll see if I can find something.");
+        return;
+    }
+    ~chatplayer("<p,neutral>What about this sand straight from his pocket?");
+    ~chatnpc("<p,neutral>That's excellent deary!");
+    inv_del(inv, handsand_sand, 1);
+    %handsand_serum = ^handsand_serum_sand;
+    ~objbox(handsand_sand, "You hand the sand over and watch Betty sprinkle it in the serum, it fizzes.", ^handsand_objbox_scale, 0, ^objbox_height);
+    ~chatnpc("<p,neutral>Don't forget to dilute it in something like tea or coffee.");
+    return;
+}
+~chatnpc("<p,neutral>Hello deary! How did the serum work?");
+~chatplayer("<p,neutral>I haven't tried it yet.");
+~chatnpc("<p,neutral>Well don't forget to dillute it in a drink or something else bad things might happen.");
+~chatplayer("<p,neutral>Bad things?");
+~chatnpc("<p,neutral>Well.... bits might drop off.");
+~chatplayer("<p,neutral>Oh! I... see. I'll remember to dilute it then.");
+
+// T: Making rose-tinted lens. Nothing says any of it asks for a Crafting level or gives xp.
+[opheldu,handsand_bottle_water]
+switch_obj (last_useitem) {
+    case redberries : @handsand_make_juice;
+    case white_berries : @handsand_need_redberries;
+    case default : ~displaymessage(^dm_default);
+}
+
+[opheldu,redberries]
+if (last_useitem = handsand_bottle_water) {
+    @handsand_make_juice;
+}
+~displaymessage(^dm_default);
+
+[opheldu,white_berries]
+switch_obj (last_useitem) {
+    case handsand_bottle_water : @handsand_need_redberries;
+    case handsand_redberry_juice : @handsand_make_dye;
+    case default : ~displaymessage(^dm_default);
+}
+
+[opheldu,handsand_redberry_juice]
+if (last_useitem = white_berries) {
+    @handsand_make_dye;
+}
+~displaymessage(^dm_default);
+
+[opheldu,handsand_pink_dye]
+if (last_useitem = bullseye_lantern_lens) {
+    @handsand_make_lens;
+}
+~displaymessage(^dm_default);
+
+[opheldu,bullseye_lantern_lens]
+if (last_useitem = handsand_pink_dye) {
+    @handsand_make_lens;
+}
+~displaymessage(^dm_default);
+
+[label,handsand_need_redberries]
+mes("You'll need to use red berries first.");
+
+[label,handsand_make_juice]
+inv_del(inv, redberries, 1);
+inv_del(inv, handsand_bottle_water, 1);
+inv_add(inv, handsand_redberry_juice, 1);
+mes("Now you just need to add white berries to make the pink dye.");
+
+[label,handsand_make_dye]
+inv_del(inv, white_berries, 1);
+inv_del(inv, handsand_redberry_juice, 1);
+inv_add(inv, handsand_pink_dye, 1);
+
+[label,handsand_make_lens]
+inv_del(inv, handsand_pink_dye, 1);
+inv_del(inv, bullseye_lantern_lens, 1);
+inv_add(inv, handsand_rose_lens, 1);
+~objbox(handsand_rose_lens, "You have successfully crafted a rose-tinted lens.", ^handsand_objbox_scale, 0, ^objbox_height);
+
+// T: Using sand on the truth serum.
+[opheldu,handsand_truthserum]
+if (last_useitem = handsand_sand) {
+    ~mesbox("Perhaps you should let Betty do that, it looks tricky.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,handsand_sand]
+if (last_useitem = handsand_truthserum) {
+    ~mesbox("Perhaps you should let Betty do that, it looks tricky.");
+    return;
+}
+~displaymessage(^dm_default);
+
+// T: standing in the open doorway and using the lens on the counter. The counter shows the plain
+// form (sarim_counter, also every other shop's) or Betty's vial on it (handsand_counter).
+[aplocu,sarim_counter]
+~displaymessage(^dm_default);
+
+[aplocu,handsand_counter]
+if (last_useitem ! handsand_rose_lens) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (coord ! ^handsand_betty_doorway) {
+    // No source found: what is said from anywhere but the doorway.
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, handsand_rose_lens, 1);
+inv_add(inv, handsand_truthserum, 1);
+%handsand_serum = ^handsand_serum_made;
+%handsand_counter_multi = ^handsand_counter_plain;
+// No source found: where the two synths play.
+sound_synth(handsand_vialshatter, 0, 0);
+sound_synth(handsand_serum, 0, 0);
+~objbox(handsand_truthserum, "As you focus the light on the vial and Betty pours the potion in, the lens heats up and shatters. After a few seconds, Betty hands you the vial of truth serum.", ^handsand_objbox_scale, 0, ^objbox_height);

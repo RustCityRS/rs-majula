@@ -1,0 +1,51 @@
+// The Hand in the Sand's journal, View on the quest list's row 57 (quest_list.rs2).
+// No source found: any recording of the journal. The wording of every page is ours, each the
+// shortest line the transcript's steps give. The requirements are the wiki's (W: 17 Thieving,
+// 49 Crafting), struck through once reached as Lost City's are.
+[label,questlist_handsand]
+def_string $text;
+if (%handsand_quest = ^handsand_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Bert @dbl@by the sand pit in @red@Yanille@dbl@.|@dbl@To complete this quest I need:|";
+    if (stat_base(thieving) < ^handsand_req_thieving) {
+        $text = append($text, "@dre@Level 17 Thieving|");
+    } else {
+        $text = append($text, "@str@Level 17 Thieving|");
+    }
+    if (stat_base(crafting) < ^handsand_req_crafting) {
+        $text = append($text, "@dre@Level 49 Crafting|");
+    } else {
+        $text = append($text, "@str@Level 49 Crafting|");
+    }
+} else if (%handsand_quest = ^handsand_started) {
+    $text = "@str@Bert found a hand in the sand pit in Yanille.|@dbl@I should take the @red@sandy hand @dbl@to the @red@Guard Captain @dbl@in the pub with some @red@beer@dbl@.";
+} else if (%handsand_quest = ^handsand_beer_hand) {
+    $text = "@str@Bert found a hand in the sand pit in Yanille.|@str@The Guard Captain said it was the wizards' fault.|@dbl@I should ring the bell outside the @red@Wizards' Guild @dbl@and talk to a @red@wizard@dbl@.";
+} else if (%handsand_quest = ^handsand_zavistic_hand) {
+    $text = "@str@Bert found a hand in the sand pit in Yanille.|@str@The Guard Captain said it was the wizards' fault.|@str@Zavistic Rarve said the hand was Clarence's.|@dbl@I should ask @red@Bert @dbl@about his long hours.";
+} else if (%handsand_quest = ^handsand_bert_rota) {
+    $text = "@str@Zavistic Rarve said the hand was Clarence's.|@str@Bert gave me a copy of his rota.|@dbl@I should look for the original in @red@Sandy's office @dbl@in @red@Brimhaven@dbl@.";
+} else if (%handsand_quest = ^handsand_sandy_rota) {
+    $text = "@str@Bert gave me a copy of his rota.|@str@I found the original rota in Sandy's desk.|@dbl@I should take both rotas back to @red@Bert@dbl@.";
+} else if (%handsand_quest = ^handsand_scroll) {
+    $text = "@str@Bert's hours had been changed.|@str@Bert gave me a magic scroll.|@dbl@I should take the @red@scroll @dbl@to the @red@wizards@dbl@.";
+} else if (%handsand_quest = ^handsand_orb) {
+    $text = "@str@Bert's hours had been changed.|@str@Zavistic Rarve gave me a magical scrying orb.|@dbl@I should get some @red@truth serum @dbl@from @red@Betty @dbl@in @red@Port Sarim@dbl@.";
+} else if (%handsand_quest = ^handsand_mug) {
+    $text = "@str@I made the truth serum and poured it in Sandy's coffee.|@dbl@I should rub the @red@magical scrying orb @dbl@so it records, then ask @red@Sandy @dbl@some questions.";
+} else if (%handsand_quest = ^handsand_recording) {
+    $text = "@str@I poured the truth serum in Sandy's coffee.|@str@I rubbed the magical scrying orb.|@dbl@I should ask @red@Sandy @dbl@all of my questions in @red@Brimhaven@dbl@.";
+} else if (%handsand_quest = ^handsand_confession) {
+    $text = "@str@Sandy told me everything he knew.|@dbl@I should return the full @red@magical scrying orb @dbl@to @red@Zavistic Rarve @dbl@in @red@Yanille@dbl@.";
+} else if (%handsand_quest = ^handsand_playback) {
+    $text = "@str@Sandy told me everything he knew.|@str@Zavistic Rarve watched the recording.|@dbl@I should bring @red@5 earth runes @dbl@and a @red@bucket of sand @dbl@to @red@Zavistic Rarve@dbl@.";
+} else if (%handsand_quest = ^handsand_sand_done) {
+    $text = "@str@Zavistic Rarve enchanted Bert's sand pit.|@dbl@I should ask the worker at the @red@Entrana sandpit @dbl@if he has found an arm or a leg.";
+} else if (%handsand_quest = ^handsand_head) {
+    $text = "@str@Mazion gave me the wizard's head.|@dbl@I should take the @red@wizard's head @dbl@to @red@Zavistic Rarve @dbl@in @red@Yanille@dbl@.";
+} else if (%handsand_quest = ^handsand_complete) {
+    $text = "@str@Zavistic Rarve buried Clarence and Sandy was arrested.|@red@QUEST COMPLETE!";
+} else {
+    // No source found: the pages of the later stages are written with them.
+    $text = "@dbl@I am helping @red@Bert @dbl@find who the hand in the sand belonged to.";
+}
+~quest_journal("The Hand in the Sand", $text);

@@ -1,0 +1,128 @@
+// Zavistic Rarve's playback, the sand pit's enchanting and the quest's end, and Mazion's head. T: the
+// transcript's Talking to Zavistic Rarve after obtaining Sandy's confession, Talking to Mazion and
+// Talking to Zavistic Rarve after receiving the wizard's head.
+// No source found: the chathead expressions (each neutral), the stage values 95/100/110, the
+// cutscene's camera and timing, how the pit looks "filled", and the scroll's item and zoom.
+[label,handsand_zavistic_finish]
+switch_int (%handsand_quest) {
+    case ^handsand_confession : @handsand_zavistic_playback;
+    case ^handsand_playback : @handsand_zavistic_runes;
+    case ^handsand_sand_done : @handsand_zavistic_entrana;
+    case ^handsand_head : @handsand_zavistic_head;
+}
+// No source found: Zavistic's talk once the quest is complete.
+return;
+
+[label,handsand_zavistic_playback]
+if (inv_total(inv, handsand_orb_recording) < 1) {
+    ~chatplayer("<p,neutral>I got the whole story from Sandy... but I lost the orb.");
+    ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>It's ok, I saw the whole thing as the orb is connected via magic to me as I enchanted it.");
+    ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>I think this Sandy needs a lesson, please bring me 5 earth runes and a bucket of sand.");
+} else {
+    ~objbox(handsand_orb_recording, "You hand the magical scrying orb to the Wizard and watch as the recording is played back.", ^handsand_objbox_scale, 0, ^objbox_height);
+    inv_del(inv, handsand_orb_recording, 1);
+    ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Well, well...I think this Sandy needs a lesson, please bring me 5 earth runes and a bucket of sand.");
+}
+~chatplayer("<p,neutral>Erm, why?");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Don't question me or you'll end up as braindead as that legless Guard Captain!");
+~chatplayer("<p,neutral>Umm.. ok, I'll get you the 5 earth runes and bucket of sand.");
+~handsand_set_progress(^handsand_playback);
+
+[label,handsand_zavistic_runes]
+if (inv_total(inv, bucket_sand) < 1 | inv_total(inv, earthrune) < 5) {
+    ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>You really mean you forgot? Bring me 5 earth runes and 1 bucket of sand to help stop that moneygrabbing Sandy!");
+    return;
+}
+~chatplayer("<p,neutral>I've brought what you wanted, what are you going to do?");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Ahh excellent, let's have those! Watch and learn...");
+inv_del(inv, bucket_sand, 1);
+inv_del(inv, earthrune, 5);
+~fade_out;
+p_delay(3);
+~mesbox("The Wizard chants and your attention is taken to the sandpit where Bert found the hand.");
+cam_moveto(^handsand_sandpit, 600, 100, 100);
+cam_lookat(^handsand_sandpit, 0, 100, 100);
+~fade_in;
+p_delay(2);
+sound_synth(handsand_sandswirl, 0, 0);
+if (npc_find(^handsand_bert_spot, bert, 10, 0) = true) {
+    npc_say("My sand! My lovely sand!");
+}
+p_delay(3);
+~fade_out;
+p_delay(3);
+cam_reset;
+~fade_in;
+p_delay(1);
+if_openoverlay(null);
+~handsand_set_progress(^handsand_sand_done);
+~mesbox("Something very strange happens to the Sandpit, it looks like it has filled itself up!");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>There, the sand pit will now magically refill. No more work for Bert!");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>We must find the rest of Clarence, I've sent some wizards out to some of the sandpits, would you please check the Entrana sandpit?");
+
+[label,handsand_zavistic_entrana]
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Did you visit the Entrana sandpit yet? Ask the worker there if he's found an arm or a leg.");
+~chatplayer("<p,neutral>Not yet no. I've been running around like a headless chicken, but I'll get to it!");
+
+[label,handsand_zavistic_head]
+if (inv_total(inv, handsand_wizhead) < 1) {
+    ~mesbox("Perhaps you should have the wizard's head with you before speaking to Zavistic.");
+    return;
+}
+~objbox(handsand_wizhead, "You give the wizard the head.", ^handsand_objbox_scale, 0, ^objbox_height);
+inv_del(inv, handsand_wizhead, 1);
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Alas poor Clarence, I knew him well.");
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Thank you <displayname>, we shall bury him today. I have sent word for the guards to arrest Sandy, so no one will ever see him again!");
+queue(handsand_quest_complete, 0, 0);
+
+[queue,handsand_quest_complete]
+~handsand_set_progress(^handsand_complete);
+stat_advance(thieving, ^handsand_reward_thieving);
+stat_advance(crafting, ^handsand_reward_crafting);
+session_log(^log_adventure, "Quest complete: The Hand in the Sand");
+~send_quest_complete2(^questlist_handsand, handsand_wizhead, ^handsand_objbox_scale, ^handsand_questpoints, "You have completed The Hand in the Sand!", "1,000 Thieving XP.|9,000 Crafting XP.|Bert will carry sand to your bank.");
+
+[opnpc1,handsand_naziom]
+if (%handsand_quest ! ^handsand_sand_done & %handsand_quest ! ^handsand_head) {
+    // No source found: Mazion's talk outside these stages.
+    return;
+}
+if (%handsand_quest = ^handsand_head) {
+    @handsand_mazion_again;
+}
+~chatplayer("<p,neutral>Hello there!");
+~chatnpc("<p,neutral>Uh...greetings <displayname>!");
+~chatplayer("<p,neutral>Uhh... How do you know my name?");
+~chatnpc("<p,neutral>Oh, I like to keep ahead of things.");
+~chatplayer("<p,neutral>Er.. ok. Well, I've been sent from the Wizards' Guild in Yanille. There's been an... incident... Do you have any body parts?");
+~chatnpc("<p,neutral>How did you know! I found the most awful thing in my sandpit - a head!");
+~chatplayer("<p,neutral>Ahhh good! I need to take it back to be buried!");
+~chatnpc("<p,neutral>You're very strange, but if it means I get rid of the horrid thing...");
+if (~handsand_has_room = false) {
+    ~chatnpc("<p,neutral>Or I would if you had any room in your bag!");
+    return;
+}
+inv_add(inv, handsand_wizhead, 1);
+~handsand_set_progress(^handsand_head);
+~objbox(handsand_wizhead, "Mazion hands you the head.", ^handsand_objbox_scale, 0, ^objbox_height);
+
+[label,handsand_mazion_again]
+if (inv_total(inv, handsand_wizhead) > 0) {
+    ~chatnpc("<p,neutral>I see you still have that head! Take it back to the Wizards in Yanille!");
+    return;
+}
+~chatnpc("<p,neutral>Hello again <displayname>!");
+def_int $option = ~p_choice2("What should I do with the head?", 1, "I've lost my head!", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>What should I do with the head?");
+    ~chatnpc("<p,neutral>It was you that came demanding the head to give to the wizard in the first place! Go back to Yanille with it!");
+    return;
+}
+~chatplayer("<p,neutral>I've lost my head!");
+if (~handsand_has_room = false) {
+    ~chatnpc("<p,neutral>You dropped it and you don't have room to carry it now. Come back when you do.");
+    return;
+}
+~chatnpc("<p,neutral>Keep your hair on! You dropped it! Make sure you take it straight back to the wizards else you won't have a leg to stand on.");
+inv_add(inv, handsand_wizhead, 1);
+~objbox(handsand_wizhead, "Mazion hands you the head.", ^handsand_objbox_scale, 0, ^objbox_height);

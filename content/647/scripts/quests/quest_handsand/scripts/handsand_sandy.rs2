@@ -1,0 +1,104 @@
+// Sandy's distraction, the serum in his coffee, the orb's recording and his confession. Sources:
+// T the transcript (runescape.wiki Transcript:The Hand in the Sand, fetched 2026-12-16, revision date
+// not checked): Using the truth serum on Sandy's Coffee Mug, Talking to Sandy with the truth serum,
+// Activating the magical orb, Talking to Sandy after using the truth serum on his coffee, Talking to
+// Sandy after obtaining his confession. No source found: the chathead expressions (all neutral), the
+// chance that a distraction works (one in two, each time), that the window form lasts until the
+// serum is poured, that the mug stays a bare table after that, and what Sandy says when talked to
+// at the stages between.
+
+[label,handsand_sandy_orb]
+if (%handsand_quest = ^handsand_orb) {
+    @handsand_sandy_distract;
+}
+if (%handsand_quest = ^handsand_mug) {
+    ~mesbox("You need to activate the magical scrying orb, obtained from the wizard in Yanille, to capture the conversation with Sandy!");
+    return;
+}
+if (%handsand_quest = ^handsand_recording) {
+    @handsand_sandy_confess;
+}
+~chatnpc("<p,neutral>I don't have time to talk to you. Go away!");
+
+[label,handsand_sandy_distract]
+~chatnpc("<p,neutral>I don't have time to talk to you. Go away!");
+def_int $option = ~p_choice3("There's a herd of huge mutant herring about to drop from the sky!", 1, "But the pygmy shrews have eaten all the sand!", 2, "A small parrot with a pink banana is sitting outside your window!", 3);
+switch_int ($option) {
+    case 1 : ~chatplayer("<p,neutral>There's a herd of huge mutant herring about to drop from the sky!");
+    case 2 : ~chatplayer("<p,neutral>But the pygmy shrews have eaten all the sand!");
+    case default : ~chatplayer("<p,neutral>A small parrot with a pink banana is sitting outside your window!");
+}
+if (random(2) = 1) {
+    ~chatnpc("<p,neutral>I'm not falling for that one!");
+    return;
+}
+~chatnpc("<p,neutral>Wow! I must see this!");
+%handsand_sandy_multi = ^handsand_sandy_window;
+mes("Sandy turns to look out of the window, now is your chance!");
+
+[label,handsand_sandy_confess]
+~chatplayer("<p,neutral>Now, I'm going to ask you some questions and I want you to answer me truthfully...");
+~chatnpc("<p,neutral>Ok...");
+while (true) {
+    def_int $option = ~p_choice4("Why is Bert's rota different from the original?", 1, "Why doesn't Bert remember the change in his hours?", 2, "What happened to the wizard?", 3, "Ok, I'm done with you.", 4);
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>Why is Bert's rota different from the original?");
+        ~chatnpc("<p,neutral>Because... I changed it.");
+        %handsand_question1 = 1;
+    } else if ($option = 2) {
+        ~chatplayer("<p,neutral>Why doesn't Bert remember the change in his hours?");
+        ~chatnpc("<p,neutral>Because.... because.... I bribed a wizard to put a spell on him so he would believe everything I say!!");
+        ~chatplayer("<p,neutral>Why?");
+        ~chatnpc("<p,neutral>So that I could make him work longer without paying him more!");
+        %handsand_question2 = 1;
+    } else if ($option = 3) {
+        ~chatplayer("<p,neutral>What happened to the wizard?");
+        ~chatnpc("<p,neutral>I...I... I KILLED HIM! So I wouldn't have to pay him and no one would know. I put his body in the next load of sand.");
+        %handsand_question3 = 1;
+    } else if (%handsand_question1 = 0 | %handsand_question2 = 0 | %handsand_question3 = 0) {
+        ~mesbox("You need to ask Sandy all the questions.");
+    }
+    if (%handsand_question1 = 1 & %handsand_question2 = 1 & %handsand_question3 = 1) {
+        ~chatplayer("<p,neutral>I think I have enough evidence now, you can go for now, but I think you're up to your neck in it!");
+        %handsand_question1 = 0;
+        %handsand_question2 = 0;
+        %handsand_question3 = 0;
+        ~handsand_set_progress(^handsand_confession);
+        ~objbox(handsand_orb_recording, "Sandy has told you all he knows. The magical orb is full and needs to be returned to the Wizard in Yanille.", ^handsand_objbox_scale, 0, ^objbox_height);
+        return;
+    }
+}
+
+// T: Using the truth serum on Sandy's Coffee Mug.
+[oplocu,handsand_coffee]
+if (last_useitem ! handsand_truthserum | %handsand_quest ! ^handsand_orb) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%handsand_serum ! ^handsand_serum_sand) {
+    mes("You'll need to have completed the truth serum before doing that!");
+    return;
+}
+if (%handsand_sandy_multi ! ^handsand_sandy_window) {
+    mes("You'll need to distract Sandy before doing that.");
+    return;
+}
+inv_del(inv, handsand_truthserum, 1);
+%handsand_coffee_multi = ^handsand_coffee_drunk;
+%handsand_sandy_multi = ^handsand_sandy_desk;
+~handsand_set_progress(^handsand_mug);
+sound_synth(handsand_serum, 0, 0);
+mes("You pour the serum in Sandy's coffee, the a little while later watch him drink it.");
+
+// T: Activating the magical orb.
+[opheld1,handsand_orb_storage]
+if (%handsand_quest ! ^handsand_mug) {
+    mes("Nothing interesting happens!");
+    return;
+}
+inv_del(inv, handsand_orb_storage, 1);
+inv_add(inv, handsand_orb_recording, 1);
+~handsand_set_progress(^handsand_recording);
+%handsand_coffee_multi = ^handsand_coffee_mug;
+sound_synth(handsand_orb, 0, 0);
+~objbox(handsand_orb_recording, "You rub the magical scrying orb as the Wizard told you, it starts to glow, recording everything it sees and hears, now you can talk to Sandy in Brimhaven.", ^handsand_objbox_scale, 0, ^objbox_height);

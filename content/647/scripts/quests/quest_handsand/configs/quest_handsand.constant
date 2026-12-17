@@ -1,0 +1,78 @@
+// The Hand in the Sand's stages: varbit 1527, handsand_quest (bits 0-8 of varp 635, handsand).
+// 2011's: cache 786 fixes three values. Quest config 150 (masterquestvarpbit=handsand_quest,10,160)
+// starts the quest at 10 and completes it at 160 (^handsand_complete, general/configs/quest.constant).
+^handsand_not_started = 0
+^handsand_started = 10
+// No source found: our own stage values, from here to ^handsand_complete. The Guard Captain has
+// soaked the hand in his beer and sent the player to the wizards.
+^handsand_beer_hand = 20
+// No source found: our own stage values. Zavistic has the beer-soaked hand and sent the player to
+// ask Bert about his hours; Bert has given his rota; Sandy's rota is from his desk; Bert has
+// swapped both rotas for the magic scroll.
+^handsand_zavistic_hand = 30
+^handsand_bert_rota = 40
+^handsand_sandy_rota = 45
+^handsand_scroll = 50
+
+// The backpack space that the objbox pictures: the same scale as the other quests' item boxes.
+^handsand_objbox_scale = 250
+
+// 2011's: the 2011 wiki, The Hand in the Sand (revid 557315, 2011-05-22): "Requirements: 17
+// Thieving; 49 Crafting (Can NOT be boosted)".
+^handsand_req_thieving = 17
+^handsand_req_crafting = 49
+
+// No source found: our own stage value and serum states. Zavistic has swapped the scroll for the
+// magical orb. handsand_serum (varbit 1532, bits 13-15 of varp 635) counts Betty's steps: none,
+// the bottle given, the serum made at the counter, the sand added.
+^handsand_orb = 60
+^handsand_serum_none = 0
+^handsand_serum_bottle = 1
+^handsand_serum_made = 2
+^handsand_serum_sand = 3
+
+// handsand_counter_multi (varbit 1537, varp 636): form 0 is Betty's own counter, form 1 the counter
+// with the vial standing on it (handsand_counter_multiloc, loc 10812).
+^handsand_counter_plain = 0
+^handsand_counter_vial = 1
+
+// No source found: where the wizard's teleport puts the player (inside Betty's shop, beside its
+// door) and the doorway tile the lens is focused from (the shop's door loc at 3017,3259, with the
+// counter at 3013,3258: maps/l47_50.jm2).
+^handsand_betty_shop = 0_47_50_8_59
+^handsand_betty_doorway = 0_47_50_9_59
+^handsand_betty_counter = 0_47_50_5_58
+
+// No source found: our own stage values and forms. The serum has been poured in Sandy's coffee
+// (70), the magical orb has been rubbed and records (80), Sandy has told all and the orb is full (90).
+^handsand_mug = 70
+^handsand_recording = 80
+^handsand_confession = 90
+// handsand_sandy_multi (varbit 1535, varp 636 bits 0-1): form 0 Sandy at his desk (handsand_sandy0),
+// form 1 Sandy looking out of the window (handsand_sandy1). handsand_coffee_multi (varbit 1536, bit
+// 2): form 0 the mug (handsand_coffee), form 1 the bare table (handsand_table). The cache has no
+// meaning for the forms; these are read off the npc and loc names.
+^handsand_sandy_desk = 0
+^handsand_sandy_window = 1
+^handsand_coffee_mug = 0
+^handsand_coffee_drunk = 1
+
+// No source found: our own stage values. Zavistic has played the orb back and asked for 5 earth
+// runes and a bucket of sand (95); the sand pit is enchanted and Entrana is next (100); Mazion has
+// given the wizard's head (110). Then ^handsand_complete.
+^handsand_playback = 95
+^handsand_sand_done = 100
+^handsand_head = 110
+
+// 2011's: the 2011 wiki, The Hand in the Sand (revid 557315, 2011-05-22): rewards "1 Quest Point,
+// 1,000 Thieving experience, 9,000 Crafting experience". stat_advance takes tenths of a point.
+^handsand_reward_thieving = 10000
+^handsand_reward_crafting = 90000
+// 2011's: the transcript's Post-quest dialogue: Bert carries 84 buckets of sand to the bank once
+// per day. No source found: a day as 1440 minutes of date_minutes.
+^handsand_daily_sand = 84
+^handsand_day_minutes = 1440
+// No source found: where the sand pit's cutscene looks (the enchanted pit's loc,
+// handsand_sandpit_anim, at 2542,3103) and where Bert stands.
+^handsand_sandpit = 0_39_48_46_31
+^handsand_bert_spot = 0_39_48_54_28
