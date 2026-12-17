@@ -41,7 +41,7 @@ inv_add(inv, $blank, 1);
 mes("You managed to shape the rune essence into the desired shape.");
 
 // A blank rune used on the altar of its element (the altar loc's rune_type), from [oplocu,_rc_altar].
-[proc,slug2_empower](namedobj $blank, namedobj $rune, int $type, string $name)
+[proc,slug2_empower](namedobj $blank, namedobj $rune, int $type)
 if (loc_param(rune_type) ! $type | %slug2_main < ^slug2_has_page | %slug2_main >= ^slug2_complete) {
     ~displaymessage(^dm_default);
     return;
@@ -52,7 +52,17 @@ if (random(^slug2_empower_fail) = 0) {
     return;
 }
 inv_add(inv, $rune, 1);
-mes("You manage to empower the required <$name> rune.");
+if ($type = ^earth) {
+    mes("You manage to empower the required earth rune.");
+} else if ($type = ^air) {
+    mes("You manage to empower the required air rune.");
+} else if ($type = ^fire) {
+    mes("You manage to empower the required fire rune.");
+} else if ($type = ^water) {
+    mes("You manage to empower the required water rune.");
+} else {
+    mes("You manage to empower the required mind rune.");
+}
 if (%slug2_main = ^slug2_has_page & inv_total(inv, slug2_rune_earth) > 0 & inv_total(inv, slug2_rune_air) > 0 & inv_total(inv, slug2_rune_fire) > 0 & inv_total(inv, slug2_rune_water) > 0 & inv_total(inv, slug2_rune_mind) > 0) {
     %slug2_main = ^slug2_has_runes;
 }
