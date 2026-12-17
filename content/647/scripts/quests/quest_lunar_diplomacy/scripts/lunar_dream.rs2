@@ -623,13 +623,21 @@ switch_int(~p_choice2("Ok.", 1, "No thanks.", 2)) {
         ~chatplayer("<p,neutral>Ok.");
         %lunar_skill_intro = 1;
         npc_tele(^lunar_expert_start);
-        npc_settimer(1);
+        // The player's timer runs him: an npc's own timer is reset when the talk ends.
+        settimer(lunar_expert_run, 1);
     case 2 : ~chatplayer("<p,neutral>No thanks.");
 }
 
-[ai_timer,lunar_moon_dream_power_game_man]
+[timer,lunar_expert_run]
+if (%lunar_skill_intro = 0) {
+    cleartimer(lunar_expert_run);
+    return;
+}
+if (npc_find(coord, lunar_moon_dream_power_game_man, 25, 0) = false) {
+    return;
+}
 if (modulo(coordz(npc_coord), 64) >= ^lunar_race_finish_z) {
-    npc_settimer(-1);
+    cleartimer(lunar_expert_run);
     return;
 }
 if (modulo(map_clock, 6) < 3) {
@@ -638,8 +646,8 @@ if (modulo(map_clock, 6) < 3) {
 
 [proc,lunar_race_reset]
 %lunar_skill_intro = 0;
+cleartimer(lunar_expert_run);
 if (npc_find(coord, lunar_moon_dream_power_game_man, 25, 0) = true) {
-    npc_settimer(-1);
     npc_tele(^lunar_expert_start);
 }
 
