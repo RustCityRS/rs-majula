@@ -663,7 +663,7 @@ fn the_dive_kelp_and_the_chain_back_to_port() {
         assert_ne!(c.x() >> 6, 46);
 
         // Light: down they go.
-        hold(engine, &client, &["cooked_meat"]);
+        hold(engine, &client, &["cooked_meat", "cooked_meat", "cooked_meat"]);
         for _ in 0..2 {
             engine.cycle();
         }
