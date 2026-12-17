@@ -1081,3 +1081,115 @@ fn the_cogs_start_the_fan_and_give_the_primed_bar() {
         assert_eq!(field(engine, &client, JIG_STATE), 0, "the cart is empty");
     });
 }
+
+const EXTRACTOR_LEVEL: u8 = 0;
+const GUN: (u16, u16) = (1962, 5148);
+const HAT: (u16, u16) = (1962, 5150);
+const CRAFTING: usize = 12;
+const MIND_JIG: &str = "elemental_quest_2_mind_jig";
+
+/// Reads a cache varbit's value out of its base varp (our own varbit lookup is by bits: the mind jig
+/// is bits 15 to 16 of `elemental_quest_2_bits_2`).
+fn mind_jig(engine: &Engine, client: &HarnessClient) -> i32 {
+    (var(engine, client, "elemental_quest_2_bits_2") >> 15) & 3
+}
+
+fn at_extractor(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    at: (u16, u16),
+) -> Conversation {
+    stand_by(engine, client, at, EXTRACTOR_LEVEL);
+    search(engine, client, loc, at, 12)
+}
+
+/// The extractor: a primed bar under the gun, 20 Magic for the hat, the shock, the mind bar; then
+/// the Beaten book at the workbench makes the helmet and completes the quest, the Slashed book the
+/// shield.
+#[test]
+fn the_mind_bar_is_made_and_the_helm_completes_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_mind");
+        qualified(engine, &client);
+        let _ = MIND_JIG;
+        {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            rs_test::life::set(p, 99 * rs_test::life::SCALE);
+        }
+        give(engine, &client, 0, "elem_primed_bar");
+        give(engine, &client, 1, "elemental_workshop_helm_book");
+        give(engine, &client, 2, "elemental_workshop_shield_book_slashed");
+        give(engine, &client, 3, "elem_mind_bar");
+        set_var(engine, &client, "elemental_quest_2_bits", 1);
+
+        // Other items, and the finished bar, are refused or already charged.
+        give(engine, &client, 4, "hammer");
+        stand_by(engine, &mut client, GUN, EXTRACTOR_LEVEL);
+        let t = use_on(engine, &mut client, "hammer", "elem_extractor_gun", GUN, 8);
+        assert!(said(&t, "I don't think the device is made for that."), "{:?} {:?}", t.messages, t.texts);
+        let t = use_on(engine, &mut client, "elem_mind_bar", "elem_extractor_gun", GUN, 8);
+        assert!(said(&t, "The bar is fully charged."), "{:?} {:?}", t.messages, t.texts);
+
+        // Nothing under the gun: the hat shocks and costs 40 to 100 life points.
+        let full = rs_test::life::get(engine, client.pid);
+        let t = at_extractor(engine, &mut client, "elem_extractor_hat", HAT);
+        let lost = full - rs_test::life::get(engine, client.pid);
+        assert!((40..=100).contains(&lost), "lost {lost} life points {:?}", t.messages);
+        assert_eq!(mind_jig(engine, &client), 0);
+        {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            rs_test::life::set(p, 99 * rs_test::life::SCALE);
+        }
+
+        // The primed bar under the gun, then the hat: the bar turns to a mind bar and Magic drops 20.
+        let t = use_on(engine, &mut client, "elem_primed_bar", "elem_extractor_gun", GUN, 8);
+        assert!(said(&t, "You place the primed bar under the device."), "{:?} {:?}", t.messages, t.texts);
+        assert_eq!(held(engine, &client, "elem_primed_bar"), 0);
+        assert_eq!(mind_jig(engine, &client), 1);
+        let t = at_extractor(engine, &mut client, "elem_extractor_hat", HAT);
+        assert!(said(&t, "You feel magically weakened."), "{:?}", t.messages);
+        assert_eq!(mind_jig(engine, &client), 2);
+        assert!(engine.harness_player(client.pid).unwrap().stats.levels[MAGIC] < 20);
+
+        // Under 20 Magic the chair is refused.
+        let t = at_extractor(engine, &mut client, "elem_extractor_hat", HAT);
+        assert!(said(&t, "You must have a Magic level of 20 and above to use the device."), "{:?}", t.messages);
+
+        // Taking the mind bar from the gun.
+        let before = held(engine, &client, "elem_mind_bar");
+        stand_by(engine, &mut client, GUN, EXTRACTOR_LEVEL);
+        search(engine, &mut client, "elem_extractor_gun", GUN, 8);
+        assert_eq!(held(engine, &client, "elem_mind_bar"), before + 1);
+        assert_eq!(mind_jig(engine, &client), 0);
+
+        // The workbench: the Beaten book makes the helmet and completes the quest.
+        let (smithing, crafting) = {
+            let p = engine.harness_player(client.pid).unwrap();
+            (p.stats.xp[SMITHING], p.stats.xp[CRAFTING])
+        };
+        stand_by(engine, &mut client, WORKBENCH, 0);
+        let t = use_on(engine, &mut client, "elem_mind_bar", "elemental_workshop_workbench", WORKBENCH, 10);
+        assert!(said(&t, "Following the instructions in the book you make a mind helmet."), "{:?} {:?}", t.messages, t.texts);
+        assert_eq!(held(engine, &client, "elem_mind_helm"), 1);
+        assert_eq!(bits(engine, &client) & 31, 11, "complete");
+        let p = engine.harness_player(client.pid).unwrap();
+        assert_eq!(p.stats.xp[SMITHING], smithing + 75_000);
+        assert_eq!(p.stats.xp[CRAFTING], crafting + 75_000);
+
+        // A second bar with the Slashed book (no Beaten book) makes the shield.
+        let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+        {
+            let book = id(engine, "obj", "elemental_workshop_helm_book");
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            p.invs.get_mut(&inv).unwrap().delete(book, 1);
+        }
+        give(engine, &client, 5, "elem_mind_bar");
+        let t = use_on(engine, &mut client, "elem_mind_bar", "elemental_workshop_workbench", WORKBENCH, 10);
+        assert!(said(&t, "Following the instructions in the book you make a mind shield."), "{:?} {:?}", t.messages, t.texts);
+        assert_eq!(held(engine, &client, "elemental_mind_shield"), 1);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "no script errors: {errors:?}");
+    });
+}
