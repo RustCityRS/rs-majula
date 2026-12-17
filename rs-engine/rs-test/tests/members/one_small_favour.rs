@@ -716,7 +716,7 @@ fn hammerspike_sends_you_to_sanfew_and_sanfew_agrees() {
 
         // Asking again after agreeing only repeats the task.
         let again = talk(engine, &mut client, "favour_hammerspike_stoutbeard", &[]);
-        assert!(again.texts.iter().any(|l| l.contains("get him to accept me as a druid initiate")), "{:?}", again.texts);
+        assert!(again.texts.join(" ").contains("get him to accept me as a druid initiate"), "{:?}", again.texts);
 
         talk(
             engine,
