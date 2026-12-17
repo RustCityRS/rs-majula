@@ -138,6 +138,21 @@ if (npc_findhero = ^true) {
     obj_add(npc_coord, hundred_pirate_mudskipper_hide, 1, ^lootdrop_duration);
 }
 
+// The giant crabs of the pen give their meat to the one who kills them.
+// Source: the modern wiki's quest page ("Kill a crab to get the Crab meat"), not checked against 2011.
+// No source found: a drop rate other than always one.
+[ai_queue3,hundred_pirate_giant_crab]
+@rfd_crab_death;
+
+[ai_queue3,hundred_pirate_giant_crab_2]
+@rfd_crab_death;
+
+[label,rfd_crab_death]
+gosub(npc_default_death);
+if (npc_findhero = ^true) {
+    obj_add(npc_coord, hundred_pirate_giant_crab_meat, 1, ^lootdrop_duration);
+}
+
 // A death on the sea bed: the player respawns on the surface, not standing on the bed, so the next dive starts swimming.
 // No source found: the transcript and the quest page do not say what dying or logging out underwater does; a logout keeps the player where they were.
 [proc,rfd_underwater_death]
