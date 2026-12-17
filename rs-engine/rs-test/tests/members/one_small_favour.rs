@@ -9,6 +9,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::names::BACKPACK;
 use rs_test::world;
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -673,6 +674,117 @@ fn lost_salts_and_cages_are_paid_for() {
         assert_eq!(held(engine, &client, "favour_chicken_cage"), 5);
         assert_eq!(held(engine, &client, "coins"), 0);
         assert_eq!(held(engine, &client, "pigeoncage"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+const FAVOUR_TALK: &str = "Talk about One Small Favour.";
+
+/// Uses the backpack's slot 0 on its slot 1 and lets the script run.
+fn use_slot0_on_slot1(engine: &mut Engine, client: &mut HarnessClient, a: &str, b: &str) -> Vec<String> {
+    let a = id(engine, "obj", a);
+    let b = id(engine, "obj", b);
+    client.if_button_t(BACKPACK, 0, a, BACKPACK, 1, b);
+    let mut said = Vec::new();
+    for _ in 0..4 {
+        engine.cycle();
+        said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    said
+}
+
+/// Puts `herb` in slot 0 and `cup` in slot 1, then uses one on the other.
+fn mix(engine: &mut Engine, client: &mut HarnessClient, cup: &str, herb: &str) -> Vec<String> {
+    give(engine, client, 0, herb);
+    give(engine, client, 1, cup);
+    use_slot0_on_slot1(engine, client, herb, cup)
+}
+
+#[test]
+fn hammerspike_sends_you_to_sanfew_and_sanfew_agrees() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_hammer", 60);
+        talk(
+            engine,
+            &mut client,
+            "favour_hammerspike_stoutbeard",
+            &["Have you always been a gangster?", "Ok, another favour...I think I can manage that."],
+        );
+        assert_eq!(stage(engine, &client), 65);
+
+        // Asking again after agreeing only repeats the task.
+        let again = talk(engine, &mut client, "favour_hammerspike_stoutbeard", &[]);
+        assert!(again.texts.iter().any(|l| l.contains("get him to accept me as a druid initiate")), "{:?}", again.texts);
+
+        talk(
+            engine,
+            &mut client,
+            "sanfew",
+            &[
+                FAVOUR_TALK,
+                "How does someone become an initiate?",
+                "Do you accept dwarves?",
+                "A dwarf I know wants to become an initiate.",
+                "Yep, it's a deal.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 70);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+#[test]
+fn the_tea_is_only_brewed_once_sanfew_has_agreed() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_tea_early", 65);
+        let said = mix(engine, &mut client, "cup_hot_water", "harralander");
+        assert!(said.iter().any(|m| m == "You have no idea what effect this would have."), "{said:?}");
+        assert_eq!(held(engine, &client, "harralander"), 1);
+
+        let mut client = login(engine, "favour_tea", 70);
+        for (cup, herb, made) in [
+            ("cup_hot_water", "harralander", "favour_cup_harralander"),
+            ("favour_cup_harralander", "guam_leaf", "favour_cup_harralander_guam"),
+            ("favour_cup_harralander_guam", "guam_leaf", "favour_cup_guam_guam_harralander"),
+            ("favour_cup_guam_guam_harralander", "marentill", "cup_guthix_rest_4"),
+        ] {
+            mix(engine, &mut client, cup, herb);
+            assert_eq!(held(engine, &client, made), 1, "{cup} + {herb}");
+            assert_eq!(held(engine, &client, herb), 0, "{herb} used up");
+        }
+        // A second marrentill spoils it.
+        mix(engine, &mut client, "favour_cup_marrentill", "marentill");
+        assert_eq!(held(engine, &client, "favour_herbtea_ruined"), 1);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+#[test]
+fn captain_bleemadge_takes_the_tea_and_asks_for_trash() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_bleem", 70);
+        talk(engine, &mut client, "pilot_white_wolf", &[FAVOUR_TALK, "Sanfew asked me to come and talk to you."]);
+        assert_eq!(stage(engine, &client), 70);
+
+        let mut client = login(engine, "favour_bleem2", 70);
+        give(engine, &client, 0, "cup_guthix_rest_4");
+        talk(
+            engine,
+            &mut client,
+            "pilot_white_wolf",
+            &[FAVOUR_TALK, "I have a special potion here for you from Sanfew!", "Ok, I'll go and get you some T.R.A.S.H."],
+        );
+        assert_eq!(held(engine, &client, "cup_guthix_rest_4"), 0);
+        assert_eq!(stage(engine, &client), 75);
+
+        talk(engine, &mut client, "pilot_white_wolf", &[FAVOUR_TALK, "What am I supposed to be doing again?"]);
+        assert_eq!(stage(engine, &client), 75);
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
     });
 }
