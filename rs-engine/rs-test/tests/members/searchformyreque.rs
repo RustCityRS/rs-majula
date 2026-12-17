@@ -493,8 +493,13 @@ fn set_rungs(engine: &mut Engine, client: &HarnessClient, bits: i32) {
 fn click_loc(engine: &mut Engine, client: &mut HarnessClient, name: &str, op: u8, x: u16, z: u16) {
     let loc = *engine.cache.locs.debugnames.get(name).unwrap_or_else(|| panic!("no loc {name}"));
     let mut p = ClientPacket::new();
-    p.p2_alt1(z as i32).p2_alt1(loc.int()).p1(0).p2_alt2(x as i32);
-    client.send(if op == 5 { ClientProt::OpLoc5 } else { ClientProt::OpLoc1 }, &p.finish());
+    if op == 5 {
+        p.p2_alt2(loc.int()).p2_alt2(x as i32).p1_alt1(0).p2_alt1(z as i32);
+        client.send(ClientProt::OpLoc5, &p.finish());
+    } else {
+        p.p2_alt1(z as i32).p2_alt1(loc.int()).p1(0).p2_alt2(x as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+    }
     for _ in 0..12 {
         engine.cycle();
         client.packets();
