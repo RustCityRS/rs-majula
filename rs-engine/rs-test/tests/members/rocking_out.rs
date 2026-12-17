@@ -613,7 +613,7 @@ fn arrest_stores_everything_and_puts_the_player_in_the_cell() {
 const WINDOW: (u16, u16) = (3034, 2987);
 const DOOR: (u16, u16) = (3033, 2986);
 const HEAP: (u16, u16) = (3032, 2988);
-const SHARP_ROCK: (u16, u16) = (3030, 2988);
+const SHARP_ROCK: (u16, u16) = (3033, 2989);
 const PERCH_ROCK: (u16, u16) = (3036, 2989);
 const PIER: (u16, u16) = (3051, 2979);
 /// Musa Point's shore, Karamja: where the dive lands.

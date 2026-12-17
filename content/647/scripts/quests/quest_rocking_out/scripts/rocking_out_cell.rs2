@@ -389,8 +389,8 @@ def_int $dive = ~p_choice2_header("Dive", 1, "Don't dive", 2, "If you jump off t
 if ($dive ! 1) {
     return;
 }
-mes("You make it back from the prison by swimming through the channel, although the effort leaves you breathless.");
-mes("You lose the items you were holding and wearing on the swim back to shore.");
+~mesbox("You make it back from the prison by swimming through the channel, although the effort leaves you breathless.");
+~mesbox("You lose the items you were holding and wearing on the swim back to shore.");
 inv_clear(inv);
 inv_clear(worn);
 ~rocko_prison_leave;
