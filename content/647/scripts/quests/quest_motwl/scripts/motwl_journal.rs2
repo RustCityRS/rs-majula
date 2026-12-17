@@ -16,7 +16,7 @@ if (%motwl_main = ^motwl_not_started) {
     $text = "@dbl@I have studied the @red@instruction wall @dbl@in the caves of the @red@Land of Snow@dbl@. I can @red@shout into the pipe @dbl@to deal with the @red@yeti@dbl@.";
 } else if (%motwl_main < ^motwl_imps_met) {
     $text = "@dbl@The @red@yeti @dbl@has fainted. I must pick up its @red@droppings @dbl@for @red@Explorer Jack@dbl@.";
-} else {
+} else if (%motwl_main < ^motwl_complete) {
     $text = "@dbl@The @red@snow imps @dbl@have enchanted the @red@stones @dbl@so that I can carry them out of the caves. I must take them to @red@Explorer Jack@dbl@ in @red@Lumbridge@dbl@.";
 } else {
     $text = "@red@QUEST COMPLETE!";
