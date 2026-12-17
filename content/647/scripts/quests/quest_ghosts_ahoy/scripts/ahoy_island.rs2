@@ -1,0 +1,68 @@
+// Ghosts Ahoy part 3: the Ghost captain's rowing boat between Port Phasmatys and Dragontooth Island, and
+// the dig for the Book of Haricanto.
+// Source: 2011 wiki step list (quest_534062, "The Book of Haricanto"): 25 ecto-tokens (10 with the activated
+// Ring of charos), the captain at the rowing boat north-east of the bank, the dig at the sourced steps from the
+// Saradomin statue, "the Ghost captain take you back". The wiki has no captain dialogue and the 2014
+// transcript has none either, so the boat has no dialogue here (listed in the PR).
+// Tiles: Port Phasmatys captain 0_57_54_55_31, island captain 0_59_55_16_40 (npc spawns of ahoy_ghost_captain_1);
+// the statue is 0_59_55_16_36, so one west is x-1; 6 south, 8 east, 2 north, 4 east, 22 south from
+// (3791,3556) is (3803,3530) = 0_59_55_27_10.
+
+[proc,ahoy_ferry_fare]()(int)
+if (inv_total(worn, ring_of_charos_unlocked) > 0) {
+    return(10);
+}
+return(25);
+
+[proc,ahoy_fade](string $text)
+if_settext(ahoy_blackout:ahoy_blackout_message, $text);
+if_openoverlay(ahoy_blackout);
+p_delay(2);
+
+[proc,ahoy_fade_end]()
+if_openoverlay(null);
+
+[opnpc1,ahoy_ghost_captain_1]
+@ahoy_ferry;
+
+[opnpc3,ahoy_ghost_captain_1]
+@ahoy_ferry;
+
+[label,ahoy_ferry]
+// From the island (east of x 3750) the captain rows back for nothing: the wiki gives no fare for the way home.
+if (coordx(coord) > 3750) {
+    p_stopaction;
+    ~ahoy_fade("");
+    p_telejump(0_57_54_55_30);
+    p_delay(1);
+    ~ahoy_fade_end;
+    return;
+}
+def_int $fare = ~ahoy_ferry_fare;
+if (inv_total(inv, ectotoken) < $fare) {
+    mes("You need <tostring($fare)> ecto-tokens to hire the boat.");
+    return;
+}
+inv_del(inv, ectotoken, $fare);
+p_stopaction;
+~ahoy_fade("");
+p_telejump(0_59_55_16_39);
+p_delay(1);
+~ahoy_fade_end;
+
+[label,ahoy_dig]
+if (inv_total(inv, ahoy_map_complete) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+p_stopaction;
+anim(human_dig, 0);
+mes("You dig a hole in the ground...");
+p_delay(3);
+if (inv_total(inv, ahoy_book_of_haricanto) > 0 | inv_total(bank, ahoy_book_of_haricanto) > 0 | inv_total(worn, ahoy_book_of_haricanto) > 0 | %ahoy_given_book = 1) {
+    mes("You find nothing.");
+    return;
+}
+inv_add(inv, ahoy_book_of_haricanto, 1);
+mes("You find the Book of Haricanto.");
