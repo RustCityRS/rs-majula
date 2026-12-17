@@ -215,9 +215,9 @@ while (true) {
         ~chatnpc("<p,neutral>That's just it, other people went looking for it, but never found it. The rumour said it was east of the Desert Mining Camp.");
         ~chatnpc("<p,neutral>If you could find the statue, perhaps you'll be able to learn more about the creature. If you let me know where it is, I have a small reward I can give you for your effort.");
         ~chatplayer("<p,neutral>It's certainly worth a go. The desert is a fair distance off, though.");
-        inv_add(inv, 31_lumbridge_teleport, 1);
+        inv_add(inv, poh_tablet_lumbridgeteleport, 1);
         ~chatnpc("<p,neutral>I can help you get some of the way there at least. Here's a teletab which will take you to Lumbridge. You can use it regardless of your Magic level.");
-        ~objbox(31_lumbridge_teleport, "The natural historian gives you a Lumbridge teletab.", 250, 0, divide(^objbox_height, 2));
+        ~objbox(poh_tablet_lumbridgeteleport, "The natural historian gives you a Lumbridge teletab.", 250, 0, divide(^objbox_height, 2));
         ~chatplayer("<p,neutral>Thanks!");
         %mah1_statue_state = ^muspah_statue_covered;
         ~muspah_set_progress(^muspah_described);
@@ -425,9 +425,9 @@ while (true) {
         if (%mah1_quest < ^muspah_ali_tab) {
             ~chatnpc("<p,neutral>Hmmm... Whereabouts is it?");
             ~chatplayer("<p,neutral>It's to the east of Rellekka.");
-            inv_add(inv, 45_camelot_teleport, 1);
+            inv_add(inv, poh_tablet_camelotteleport, 1);
             ~chatnpc("<p,neutral>Well, I can get you to Camelot, at least - I have a teletab which will take you there.");
-            ~objbox(45_camelot_teleport, "Ali the Wise gives you a Camelot teletab.", 250, 0, divide(^objbox_height, 2));
+            ~objbox(poh_tablet_camelotteleport, "Ali the Wise gives you a Camelot teletab.", 250, 0, divide(^objbox_height, 2));
             ~chatplayer("<p,neutral>Thanks!");
             ~muspah_set_progress(^muspah_ali_tab);
         } else {

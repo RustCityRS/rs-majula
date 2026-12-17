@@ -634,7 +634,7 @@ fn the_research_trip() {
             ],
         );
         assert_eq!(stage(engine, &client), 75, "errors {} {:?}", counters::get(&COUNTERS.script_errors), t.texts);
-        assert_eq!(held(engine, &client, "31_lumbridge_teleport"), 1);
+        assert_eq!(held(engine, &client, "poh_tablet_lumbridgeteleport"), 1);
         assert_eq!(var(engine, &client, "mah1_perm2") >> 6 & 3, 1, "covered");
         let t = talk_near(engine, &mut client, "mah1_erjolf", &["Never mind."]);
         says(
@@ -670,7 +670,7 @@ fn the_research_trip() {
             "mah1_ali_the_wise_multi",
             &["Can you help me get back to the Muspah cave?", "Never mind."],
         );
-        assert_eq!(held(engine, &client, "45_camelot_teleport"), 1, "{:?}", t.texts);
+        assert_eq!(held(engine, &client, "poh_tablet_camelotteleport"), 1, "{:?}", t.texts);
         says(&t, &["I'm sorry, I don't have any more teletabs for you."]);
         assert_eq!(stage(engine, &client), 125);
         no_errors(errors);
