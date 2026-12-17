@@ -337,6 +337,16 @@ fn talk_near(
         let mut chat: Vec<String> = Vec::new();
         for _ in 0..10 {
             engine.cycle();
+            // A talk that opens on a choice box: its texts are left for `converse`.
+            let choice = engine.harness_player(client.pid).is_some_and(|p| {
+                [228u16, 230, 232, 234]
+                    .iter()
+                    .any(|i| p.is_interface_open(*i))
+            });
+            if choice {
+                first.push(String::new());
+                break;
+            }
             let packets = client.packets();
             first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
             chat.extend(
