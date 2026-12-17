@@ -935,6 +935,7 @@ fn olaf_gate() {
                     .is_interface_open(252),
                 "the lock opens"
             );
+            assert!(engine.harness_player(client.pid).is_some(), "{key}: player present after the lock opens");
             // Any other shape does nothing.
             for wrong in shapes.iter().filter(|w| *w != shape) {
                 lock(engine, &mut client, wrong);
@@ -942,10 +943,13 @@ fn olaf_gate() {
                 assert!(gate_is(engine, "olaf2_rusty_gate_puzzle"), "{wrong} keeps it shut");
             }
             // The matching shape opens the gate and takes the key.
+            assert!(engine.harness_player(client.pid).is_some(), "{key}: player present before the right shape");
             lock(engine, &mut client, shape);
+            assert!(engine.harness_player(client.pid).is_some(), "{key}: player present after the right shape");
             assert_eq!(held(engine, &client, &key), 0, "{key} spent");
             assert!(gate_is(engine, "olaf2_rusty_gate_puzzle_open"), "{shape} opens it");
             // The gate shuts again of itself.
+            assert!(engine.harness_player(client.pid).is_some(), "{key}: player present after the gate opens");
             // Keep moving so the idle timer does not log the player out.
             for step in 0..11 {
                 go(engine, &client, (GATE.0 - 1 - (step % 2), GATE.1));
