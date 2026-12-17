@@ -650,3 +650,80 @@ fn rooms_one_to_three_in_order() {
         }
     });
 }
+
+/// Kills hopeless creatures of `name` (at 1 hitpoint) until none are left; bounded per kill.
+fn kill_all_of(engine: &mut Engine, client: &mut HarnessClient, name: &str, seen: &mut Vec<String>) {
+    for _ in 0..8 {
+        let before = npcs(engine, name).len();
+        if before == 0 {
+            return;
+        }
+        for tick in 0..400 {
+            if npcs(engine, name).len() < before {
+                break;
+            }
+            if tick % 8 == 0 {
+                if let Some((nid, ..)) = npcs(engine, name).into_iter().next() {
+                    engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+                    client.op_npc(2, nid);
+                }
+            }
+            messages(engine, client, 1, seen);
+            assert!(tick < 399, "{name} would not die; messages {seen:?}");
+        }
+    }
+}
+
+#[test]
+fn hope_room_three_kills_each_then_the_bridge() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "sb_hope", 4);
+        let mut seen = rope_in(engine, &mut client);
+        assert_eq!(bits(engine, &client, "soulbane", 9, 4), 4, "curroom: hope");
+        assert_eq!(npcs(engine, "soulbane_hope_monst3").len(), 5, "five full-size creatures");
+        // No bridge yet: the exit at 12,4 does nothing.
+        let exit = id(engine, "loc", "soul_bane_hwall_void_exit");
+        let (bx, bz) = beside(FEAR_BASE.0 + 12, FEAR_BASE.1 + 5);
+        engine.harness_telejump(client.pid, bx, 0, bz);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, FEAR_BASE.0 + 12, FEAR_BASE.1 + 4, exit);
+        settle(engine, &mut client, 8);
+        assert_eq!(engine.harness_player(client.pid).unwrap().pathing.coord.y(), 0, "still in the hope room");
+        assert_eq!(bits(engine, &client, "soulbane", 23, 1), 0, "no bridge yet");
+        for (round, (name, next)) in [
+            ("soulbane_hope_monst3", "soulbane_hope_monst2"),
+            ("soulbane_hope_monst2", "soulbane_hope_monst1"),
+            ("soulbane_hope_monst1", ""),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            kill_all_of(engine, &mut client, name, &mut seen);
+            assert!(npcs(engine, name).is_empty(), "round {round}: all {name} dead");
+            if !next.is_empty() {
+                assert_eq!(npcs(engine, next).len(), 5, "round {round}: each came back smaller");
+            }
+        }
+        messages(engine, &mut client, 10, &mut seen);
+        let t = converse(engine, &mut client, &[], 60);
+        assert!(
+            said_in(&seen, "A bridge of hope!") || t.said("A bridge of hope! Tolna should feel that help is at hand by now!"),
+            "{seen:?} {:?}",
+            t.texts
+        );
+        assert!(npcs(engine, "soulbane_hope_monst1").is_empty(), "the creatures are gone for good");
+        assert_eq!(bits(engine, &client, "soulbane", 24, 4), 5, "five finished");
+        assert_eq!(bits(engine, &client, "soulbane", 23, 1), 1, "bridge appeared");
+        assert_eq!(bits(engine, &client, "soulbane", 0, 5), 5, "hope done");
+        // Crossing the bridge leads to the Tolna room (l46_81 level 1).
+        engine.harness_telejump(client.pid, bx, 0, bz);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, FEAR_BASE.0 + 12, FEAR_BASE.1 + 4, exit);
+        settle(engine, &mut client, 12);
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x(), c.z(), c.y()), (46 * 64 + 23, 81 * 64 + 27, 1), "in Tolna's room");
+        assert_eq!(bits(engine, &client, "soulbane", 9, 4), 5, "curroom: tolna");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
