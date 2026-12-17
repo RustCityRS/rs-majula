@@ -15,58 +15,130 @@ if ($forward = true) {
     ~myq3_agil_xp;
 }
 
-[oploc5,myq3_agil_2_jump_north]
+[aploc5,myq3_agil_2_jump_north]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(true);
 
-[oploc5,myq3_agil_2_jump_south]
+[aploc5,myq3_agil_2_jump_south]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(false);
 
-[oploc5,myq3_agil_3_jump_east]
+[aploc5,myq3_agil_3_jump_east]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(true);
 
-[oploc5,myq3_agil_3_jump_west]
+[aploc5,myq3_agil_3_jump_west]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(false);
 
-[oploc5,myq3_agil_12_jump_east]
+[aploc5,myq3_agil_12_jump_east]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(true);
 
-[oploc5,myq3_agil_12_jump_west]
+[aploc5,myq3_agil_12_jump_west]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(false);
 
-[oploc5,myq3_agil_17_jump_north]
+[aploc5,myq3_agil_17_jump_north]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(true);
 
-[oploc5,myq3_agil_17_jump_south]
+[aploc5,myq3_agil_17_jump_south]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(false);
 
-[oploc5,myq3_agil_20_jump_north]
+[aploc5,myq3_agil_20_jump_north]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(true);
 
-[oploc5,myq3_agil_20_jump_south]
+[aploc5,myq3_agil_20_jump_south]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(false);
 
-[oploc5,myq3_agil_27_jump_north]
+[aploc5,myq3_agil_27_jump_north]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(true);
 
-[oploc5,myq3_agil_27_jump_south]
+[aploc5,myq3_agil_27_jump_south]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(false);
 
-[oploc5,myq3_agil_29_jump_north]
+[aploc5,myq3_agil_29_jump_north]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(true);
 
-[oploc5,myq3_agil_29_jump_south]
+[aploc5,myq3_agil_29_jump_south]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(false);
 
-[oploc5,myq3_agil_30_jump_east]
+[aploc5,myq3_agil_30_jump_east]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(true);
 
-[oploc5,myq3_agil_30_jump_west]
+[aploc5,myq3_agil_30_jump_west]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(false);
 
-[oploc5,myq3_agil_41_jump_east]
+[aploc5,myq3_agil_41_jump_east]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(true);
 
-[oploc5,myq3_agil_41_jump_west]
+[aploc5,myq3_agil_41_jump_west]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 ~myq3_agil_jump(false);
 
 // Shelves climbed up and down on the same tile.
@@ -200,12 +272,20 @@ if (coordz(coord) < coordz(loc_coord)) {
 }
 
 // The washing line.
-[oploc5,myq3_agil_22_tightrope_east]
+[aploc5,myq3_agil_22_tightrope_east]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 mes("You walk across the washing line.");
 p_telejump(loc_coord);
 ~myq3_agil_xp;
 
-[oploc5,myq3_agil_22_tightrope_west]
+[aploc5,myq3_agil_22_tightrope_west]
+if (distance(coord, loc_coord) > 4) {
+    p_aprange(4);
+    return;
+}
 mes("You walk across the washing line.");
 p_telejump(loc_coord);
 
