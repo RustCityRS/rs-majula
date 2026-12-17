@@ -778,3 +778,119 @@ fn jorral_with_the_letter_lost_or_held() {
         no_errors(engine);
     });
 }
+
+// Part 6: King Lathas, the delivery and the end.
+
+const TRADER_REPLY: i32 = 6;
+const COMPLETE: i32 = 4;
+const CRAFTING: usize = 12;
+const PRAYER: usize = 5;
+
+fn xp(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
+    engine.harness_player(client.pid).unwrap().stats.xp[skill]
+}
+
+fn varp_qp(engine: &Engine, client: &HarnessClient) -> i32 {
+    let v = id(engine, "varp", "qp");
+    engine.harness_player(client.pid).unwrap().vars.get(v.g2()).as_int()
+}
+
+fn coins_held(engine: &Engine, client: &HarnessClient) -> i32 {
+    held(engine, client, "coins")
+}
+
+/// Talks to King Lathas (the first one spawned).
+fn talk_lathas(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    let want = id(engine, "npc", "king_lathas");
+    let (nid, x, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.z())
+        })
+        .next()
+        .expect("King Lathas is spawned");
+    engine.harness_telejump(client.pid, x, 0, z - 1);
+    settle(engine, client, 2);
+    talk_to(client, nid);
+    let more = converse(engine, client, choices, 400);
+    assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
+    more
+}
+
+#[test]
+fn king_lathas_reads_the_letter_and_replies() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let raw = STARTED | (TRADER_LETTER << 3) | (WARR_DONE << 6) | (GHOST_DONE << 9);
+        let mut client = login(engine, "mh_lathas", true, raw);
+        give(engine, &client, 0, "makinghistory_letter1");
+        let t = talk_lathas(engine, &mut client, &["Jorral and the outpost"]);
+        says(
+            &t,
+            &[
+                "Excuse me. I have been asked to hand you this from Jorral at the outpost.",
+                "makes for a convincing case.",
+                "Take this letter back to him with my kind regards.",
+            ],
+        );
+        assert_eq!(trader(engine, &client), TRADER_REPLY);
+        assert_eq!(held(engine, &client, "makinghistory_letter1"), 0);
+        assert_eq!(held(engine, &client, "makinghistory_letter2"), 1);
+
+        // Waiting.
+        let t = talk_lathas(engine, &mut client, &["Jorral and the outpost"]);
+        says(&t, &["Have you taken that letter to Jorral yet?", "I'm working on it!"]);
+
+        // Letter lost: missing, then another.
+        let mut client = login(engine, "mh_lathas_lost", true, STARTED | (TRADER_REPLY << 3) | (WARR_DONE << 6) | (GHOST_DONE << 9));
+        let t = talk_lathas(engine, &mut client, &["Jorral and the outpost"]);
+        says(&t, &["Excuse me sire, but I seem to have lost that letter you gave me.", "Very well, take another."]);
+        assert_eq!(held(engine, &client, "makinghistory_letter2"), 1);
+
+        // Jorral's letter missing at the first visit.
+        let mut client = login(engine, "mh_lathas_none", true, raw);
+        let t = talk_lathas(engine, &mut client, &["Jorral and the outpost"]);
+        says(&t, &["Ooops, I had a letter, but I don't have it with me - be right back!"]);
+        assert_eq!(trader(engine, &client), TRADER_LETTER);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn jorral_takes_the_kings_letter_and_the_quest_ends() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let raw = STARTED | (TRADER_REPLY << 3) | (WARR_DONE << 6) | (GHOST_DONE << 9);
+        // Without the letter: sent back.
+        let mut client = login(engine, "mh_deliver_lost", true, raw);
+        let t = talk_jorral(engine, &mut client, &[]);
+        says(&t, &["But I seem to have lost it.", "Perhaps he will give you another one."]);
+        assert_eq!(prog(engine, &client), STARTED);
+
+        let mut client = login(engine, "mh_deliver", true, raw);
+        give(engine, &client, 0, "makinghistory_letter2");
+        let (qp, crafting, prayer) = (varp_qp(engine, &client), xp(engine, &client, CRAFTING), xp(engine, &client, PRAYER));
+        let t = talk_jorral(engine, &mut client, &[]);
+        says(
+            &t,
+            &[
+                "I've been to see the king and he gave me this letter.",
+                "You've saved the outpost!",
+                "Take a look at the artefacts in the new museum room.",
+            ],
+        );
+        settle(engine, &mut client, 6);
+        assert_eq!(prog(engine, &client), COMPLETE);
+        assert_eq!(held(engine, &client, "makinghistory_letter2"), 0);
+        assert_eq!(coins_held(engine, &client), 750);
+        assert_eq!(varp_qp(engine, &client) - qp, 3, "3 quest points");
+        assert_eq!(xp(engine, &client, CRAFTING) - crafting, 10000, "1000 Crafting xp");
+        assert_eq!(xp(engine, &client, PRAYER) - prayer, 10000, "1000 Prayer xp");
+        no_errors(engine);
+    });
+}
