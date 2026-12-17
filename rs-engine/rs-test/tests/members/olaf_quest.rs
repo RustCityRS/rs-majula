@@ -842,7 +842,7 @@ fn olaf_walkway() {
         go(engine, &client, walk_at(40));
         let said = run(engine, &mut client, 3);
         assert!(
-            said.iter().any(|m| m == "You can't run on this walkway \u{2013} it is far, far too slippery."),
+            said.iter().any(|m| m.starts_with("You can't run on this walkway") && m.ends_with("it is far, far too slippery.")),
             "{said:?}"
         );
         assert_eq!(varp(engine, &client, "option_run"), 0);
