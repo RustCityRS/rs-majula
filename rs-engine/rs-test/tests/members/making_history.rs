@@ -422,7 +422,7 @@ fn the_journal_reads_and_jorral_takes_it() {
 
         let mut client = login(engine, "mh_journal2", true, STARTED | (TRADER_JOURNAL << 3));
         give(engine, &client, 0, "makinghistory_journal");
-        let t = talk_jorral(engine, &mut client, &[]);
+        let t = talk_jorral(engine, &mut client, &["Got to go"]);
         says(&t, &["Good work. Let's see what it says."]);
         assert_eq!(trader(engine, &client), TRADER_DONE);
         assert_eq!(held(engine, &client, "makinghistory_journal"), 0);
@@ -684,6 +684,97 @@ fn dron_and_blanin_after_the_story() {
         let t = talk_ghost(engine, &mut client, "makinghistory_blanin", &[]);
         says(&t, &["That's one less thing to worry about.", "Glad I could help."]);
         assert_eq!(warr(engine, &client), WARR_STORY);
+        no_errors(engine);
+    });
+}
+
+// Part 5: Jorral's hand-ins and the letter.
+
+const TRADER_LETTER: i32 = 5;
+const WARR_DONE: i32 = 4;
+const GHOST_DONE: i32 = 4;
+
+#[test]
+fn jorral_takes_the_scroll_and_tells_the_story_so_far() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_scrollin", true, STARTED | (TRADER_DONE << 3) | (GHOST_SCROLL << 9));
+        give(engine, &client, 0, "makinghistory_scroll1");
+        let t = talk_jorral(engine, &mut client, &["What's the story so far?", "Got to go"]);
+        says(
+            &t,
+            &[
+                "I have been in contact with the ghost you suggested, and I've recovered this:",
+                "So there was a great battle at the outpost.",
+                "This must be the time of 'The Dreadful Years of Tragedy'",
+            ],
+        );
+        assert!(t.messages.iter().any(|m| m.contains("Jorral skims over the contents of the scroll.")), "{:?}", t.messages);
+        assert_eq!(ghost(engine, &client), GHOST_DONE);
+        assert_eq!(held(engine, &client, "makinghistory_scroll1"), 0);
+        no_errors(engine);
+
+        let mut client = login(engine, "mh_story0", true, STARTED);
+        let t = talk_jorral(engine, &mut client, &["What's the story so far?", "Got to go"]);
+        says(&t, &["What do you mean? You've discovered nothing!"]);
+        let mut client = login(engine, "mh_story1", true, STARTED | (TRADER_DONE << 3));
+        let t = talk_jorral(engine, &mut client, &["What's the story so far?", "Got to go"]);
+        says(&t, &["From the journal you received detailing the experiences of a follower of Zamorak"]);
+        let mut client = login(engine, "mh_story2", true, STARTED | (TRADER_DONE << 3) | (WARR_DONE << 6));
+        let t = talk_jorral(engine, &mut client, &["What's the story so far?", "Got to go"]);
+        says(&t, &["Ardougne called in some Saradomin followers to deal with the problem."]);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_last_piece_gets_the_letter() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let raw = STARTED | (TRADER_DONE << 3) | (WARR_STORY << 6) | (GHOST_DONE << 9);
+        let mut client = login(engine, "mh_letter", true, raw);
+        let t = talk_jorral(engine, &mut client, &[]);
+        says(
+            &t,
+            &[
+                "I've talked to the warrior.",
+                "Well done, that's another piece of the puzzle.",
+                "It all makes sense now, I never realised there was quite so much history to this place",
+                "Then I suppose you want ME to deliver it to the king?",
+                "You've got that right!",
+            ],
+        );
+        assert_eq!(warr(engine, &client), WARR_DONE);
+        assert_eq!(trader(engine, &client), TRADER_LETTER);
+        assert_eq!(held(engine, &client, "makinghistory_letter1"), 1);
+        assert_eq!(prog(engine, &client), STARTED);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn jorral_with_the_letter_lost_or_held() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let raw = STARTED | (TRADER_LETTER << 3) | (WARR_DONE << 6) | (GHOST_DONE << 9);
+        let mut client = login(engine, "mh_letter_held", true, raw);
+        give(engine, &client, 0, "makinghistory_letter1");
+        let t = talk_jorral(engine, &mut client, &[]);
+        says(&t, &["Have you taken that letter to King Lathas in Ardougne yet?", "Any time soon would be great."]);
+        assert_eq!(held(engine, &client, "makinghistory_letter1"), 1);
+
+        let mut client = login(engine, "mh_letter_lost", true, raw);
+        let t = talk_jorral(engine, &mut client, &[]);
+        says(&t, &["Don't suppose you could give me the letter again?", "Ok. Just don't lose it again"]);
+        assert_eq!(held(engine, &client, "makinghistory_letter1"), 1);
+
+        let mut client = login(engine, "mh_letter_full", true, raw);
+        for slot in 0..28 {
+            give(engine, &client, slot, "bronze_dagger");
+        }
+        let t = talk_jorral(engine, &mut client, &[]);
+        says(&t, &["Well I would give you the letter if you had space to carry it."]);
+        assert_eq!(held(engine, &client, "makinghistory_letter1"), 0);
         no_errors(engine);
     });
 }
