@@ -126,7 +126,7 @@ if ($option = 1) {
 // see: she asks what is to be carved.
 [oplocu,easter11_ice_sculpture_multi]
 if (%easter11_miniquest = ^easter11_help_offered & ((last_useitem = hammer & inv_total(inv, chisel) > 0) | (last_useitem = chisel & inv_total(inv, hammer) > 0))) {
-    ~chatnpc("<p,neutral>What are you going to carve?");
+    ~chatnpc_specific("Queen of Snow", easter11_queen_of_snow_hiding, "<p,neutral>What are you going to carve?");
     def_int $option = ~p_choice4("A stag.", 1, "Cute baby animals.", 2, "The Easter Bunny bringing eggs.", 3, "Cute baby animals...impaled on swords!", 4);
     if ($option = 1) {
         ~chatplayer("<p,neutral>A stag.");
