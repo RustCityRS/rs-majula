@@ -95,34 +95,6 @@ if (~vkq1_slide_solved = true) {
     ~vkq1_mind_solved;
 }
 
-// Move: op1 of every slide block (cache npc op1 = Move) slides it into the empty slot if beside it.
-[opnpc1,vkq1_slide_1a]
-~vkq1_slide_move;
-
-[opnpc1,vkq1_slide_1b]
-~vkq1_slide_move;
-
-[opnpc1,vkq1_slide_1c]
-~vkq1_slide_move;
-
-[opnpc1,vkq1_slide_2a]
-~vkq1_slide_move;
-
-[opnpc1,vkq1_slide_2b]
-~vkq1_slide_move;
-
-[opnpc1,vkq1_slide_2c]
-~vkq1_slide_move;
-
-[opnpc1,vkq1_slide_3a]
-~vkq1_slide_move;
-
-[opnpc1,vkq1_slide_3b]
-~vkq1_slide_move;
-
-[opnpc1,vkq1_slide_3c]
-~vkq1_slide_move;
-
 [proc,vkq1_slide_solved]()(boolean)
 if (%vkq1_varp_temp1 ! ^vkq1_slide_hole_solved) {
     return(false);
@@ -150,6 +122,7 @@ if (npc_findexact(~vkq1_slide_coord(7), vkq1_slide_3b) = false) {
 }
 return(npc_findexact(~vkq1_slide_coord(8), vkq1_slide_3a));
 
+// Move: op1 of every slide block (cache npc op1 = Move) slides it into the empty slot if beside it.
 [opnpc1,vkq1_slide_1a] ~vkq1_slide_move;
 [opnpc1,vkq1_slide_1b] ~vkq1_slide_move;
 [opnpc1,vkq1_slide_1c] ~vkq1_slide_move;

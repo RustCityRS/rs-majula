@@ -112,19 +112,7 @@ fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
 fn talk_once(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&str]) -> Conversation {
     let nid = npc(engine, client, who);
     talk_to(client, nid);
-    // A short probe first: an unreachable resident would otherwise idle the player to a logout.
-    let mut t = converse(engine, client, &[], 1);
-    if t.texts.is_empty() && t.messages.iter().any(|m| m.contains("reach")) {
-        return t;
-    }
-    let rest = converse(engine, client, choices, 400);
-    t.texts.extend(rest.texts);
-    t.messages.extend(rest.messages);
-    t.packets.extend(rest.packets);
-    t.timed.extend(rest.timed);
-    // The probe may have consumed the box's texts, so an all-blank leftover is not a real question.
-    t.unanswered = rest.unanswered.filter(|u| u.iter().any(|l| !l.is_empty()));
-    t
+    converse(engine, client, choices, 400)
 }
 
 fn talk(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&str]) -> Conversation {

@@ -230,6 +230,9 @@ fn converse_to(
             if idle > 4 {
                 break;
             }
+        } else if out.messages.iter().any(|m| m.contains("I can't reach that")) {
+            // No box will ever open: stop rather than idle the player to a logout.
+            break;
         }
     }
     out.timed.extend(timed);
