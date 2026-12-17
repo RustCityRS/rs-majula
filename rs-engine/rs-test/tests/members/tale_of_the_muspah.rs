@@ -602,7 +602,6 @@ fn the_research_trip() {
                 "It has spikes, which run down its spine.",
                 "It has a spiky tail, with vicious spines.",
                 "It has pincers, like a crab.",
-                "I must have made a mistake.",
                 "Yes, I'll try to describe it again.",
                 "It's yellow.",
                 "It has four arms.",
