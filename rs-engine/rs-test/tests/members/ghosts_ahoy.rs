@@ -353,7 +353,7 @@ fn the_bone_key_opens_the_temple_door_and_the_coffin_gives_the_robes() {
             talk.texts,
             talk.messages
         );
-        client.op_loc_t(3656, 3514, door, rs_test::names::BACKPACK, 0, key);
+        client.op_loc_t(3656, 3514, door, rs_test::names::BACKPACK, 1, key);
         let msgs = settle(engine, &mut client, 8);
         assert!(msgs.iter().any(|m| m == "You unlock the door."), "{msgs:?}");
         let bits = engine.harness_player(client.pid).unwrap().vars.get(AHOY_VARBITS_1).as_int();
@@ -516,7 +516,7 @@ fn the_old_man_gives_the_key_for_the_right_flag_and_the_captains_chest_gives_a_s
         let chest = engine.cache.locs.get_by_debugname("ahoy_chest_locked").unwrap().id;
         let key = obj_type(engine, "ahoy_chest_key");
         stand_on_the_wreck(engine, &mut client, 35, 24);
-        client.op_loc_t(WRECK_X + 35, WRECK_Z + 25, chest, rs_test::names::BACKPACK, 0, key);
+        client.op_loc_t(WRECK_X + 35, WRECK_Z + 25, chest, rs_test::names::BACKPACK, 1, key);
         settle(engine, &mut client, 10);
         assert_eq!(held(engine, &client, "ahoy_map_scrap_1"), 1);
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
