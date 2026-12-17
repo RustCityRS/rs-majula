@@ -358,7 +358,7 @@ if (%rocko_perch_rock < ^rocko_perch_gull) {
     return;
 }
 if ($item = rocko_hoover) {
-    mes("You point the pipe at the seagull as unobtrusively as a <text_gender("man", "woman")> can aim a home-made vacuum pump.");
+    ~mesbox("You point the pipe at the seagull as unobtrusively as a <text_gender("man", "woman")> can aim a home-made vacuum pump.");
     ~chatplayer("<p,neutral>Steady...");
     ~mesbox("The seagull eyes you curiously as you point the vacuum pump at it. It turns to fly away.");
     ~chatplayer("<p,happy>Gotcha!");
