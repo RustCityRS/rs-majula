@@ -797,8 +797,16 @@ fn tolna_room_cutscene_three_heads_then_human_tolna() {
         assert_eq!(bits(engine, &client, "soulbane", 0, 5), 6, "Tolna defeated");
         assert_eq!(npcs(engine, "soulbane_tolna").len(), 1, "Tolna is human again");
         // Talking to him returns the player to the surface, where he waits.
-        talk_near(engine, &mut client, "soulbane_tolna", &[]);
-        settle(engine, &mut client, 10);
+        let (nid, tx, tz, tl) = npcs(engine, "soulbane_tolna").into_iter().next().unwrap();
+        let at = (-2i16..=2)
+            .flat_map(|dx| (-2i16..=2).map(move |dz| (dx, dz)))
+            .map(|(dx, dz)| (tx.wrapping_add_signed(dx), tz.wrapping_add_signed(dz)))
+            .find(|&(x, z)| walkable(x, tl, z) && (x, z) != (tx, tz))
+            .expect("a tile beside Tolna");
+        engine.harness_telejump(client.pid, at.0, tl, at.1);
+        settle(engine, &mut client, 3);
+        client.op_npc(1, nid);
+        settle(engine, &mut client, 12);
         assert_eq!(rift_top(engine, &client), (51 * 64 + 46, 53 * 64 + 59, 0), "back at the rift top");
         assert_eq!(bits(engine, &client, "soulbane", 31, 1), 1, "Tolna is at the surface");
         assert_eq!(bits(engine, &client, "soulbane", 9, 4), 0, "no room");
