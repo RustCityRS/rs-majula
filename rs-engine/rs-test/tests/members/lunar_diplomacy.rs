@@ -1015,6 +1015,7 @@ fn in_dream(engine: &mut Engine, who: &str) -> (HarnessClient, u16) {
     let pid = client.pid;
     set_varp(engine, pid, "lunar_quest", 180);
     set_varbit(engine, pid, "lunar_pt3_indream", 1);
+    set_varbit(engine, pid, "lunar_spoken_centre", 1);
     engine.harness_telejump(pid, DREAM_X + 34, 2, DREAM_Z + 30);
     for _ in 0..3 {
         engine.cycle();
@@ -1192,7 +1193,7 @@ fn lunar_diplomacy_the_hurdle_race_is_won_by_clearing_four_hurdles_before_the_ex
             engine.cycle();
         }
         let (_, _, _, now) = npc_in(engine, "lunar_moon_dream_power_game_man", 27, 79);
-        assert!(now > ez, "the Expert runs north");
+        assert!(now as i32 > DREAM_Z as i32 + 23, "the Expert runs north, not {now}");
 
         for &(hx, hz) in &[(58u16, 29u16), (56, 35), (58, 40), (56, 45)] {
             let mut over = false;
@@ -1239,7 +1240,7 @@ fn lunar_diplomacy_the_mimic_is_copied_five_times() {
             assert!((0..8).contains(&idx), "the emote is one of eight, not {idx}");
             assert_eq!(varbit(engine, pid, "lunar_emote_prog"), round);
             let press = |engine: &mut Engine, client: &mut HarnessClient, comp: i32| {
-                client.if_button(1, (464 << 16) | comp, 0, rs_ver::TypeId::NULL);
+                client.if_button(1, (464 << 16) | comp, 0xFFFF, rs_ver::TypeId::NULL);
                 for _ in 0..20 {
                     engine.cycle();
                 }
