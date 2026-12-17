@@ -577,7 +577,8 @@ fn chant(engine: &mut Engine, client: &mut HarnessClient, order: &[i32; 5]) {
     let sigil = obj_id(engine, "agrith_sigil");
     client.if_button(1, BACKPACK, 0, sigil);
     let words: Vec<&str> = order.iter().map(|w| WORDS[(*w - 1) as usize]).collect();
-    converse(engine, client, &words, 120);
+    let c = converse(engine, client, &words, 120);
+    eprintln!("CHANT unanswered={:?} msgs={:?} tail={:?}", c.unanswered, c.messages, &c.texts[c.texts.len().saturating_sub(6)..]);
     settle(engine, client, 5);
 }
 
