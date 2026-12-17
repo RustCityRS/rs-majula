@@ -889,18 +889,27 @@ fn the_button_opens_the_blast_doors() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "rak_doors", LYRICS, true);
+
         let t = use_loc(engine, &mut client, BLAST_DOOR, None);
+        eprintln!("DBG step 2 alive={}", engine.harness_player(client.pid).is_some());
         assert!(
             t.messages.iter().any(|m| m.contains("Nothing interesting happens.")),
             "shut: {:?}",
             t.messages
         );
+        eprintln!("DBG step 3 alive={}", engine.harness_player(client.pid).is_some());
         set_low_byte(engine, &client, "peng_rak_main", ASLEEP);
+        eprintln!("DBG step 4 alive={}", engine.harness_player(client.pid).is_some());
         use_loc(engine, &mut client, BUTTON, None);
+        eprintln!("DBG step 5 alive={}", engine.harness_player(client.pid).is_some());
         assert_eq!(stage(engine, &client), DOORS_OPEN);
+        eprintln!("DBG step 6 alive={}", engine.harness_player(client.pid).is_some());
         use_loc(engine, &mut client, BLAST_DOOR, None);
+        eprintln!("DBG step 7 alive={}", engine.harness_player(client.pid).is_some());
         assert_eq!(player_at(engine, &client).1, 10410, "through the doors");
+        eprintln!("DBG step 8 alive={}", engine.harness_player(client.pid).is_some());
         no_errors(engine);
+        eprintln!("DBG step 9 alive={}", engine.harness_player(client.pid).is_some());
     });
 }
 
