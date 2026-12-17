@@ -639,6 +639,7 @@ fn the_gardener_hands_over_the_shed_key_after_the_sewing() {
                 break;
             }
         }
+        assert!(engine.harness_player(client.pid).is_some(), "player gone: {:?} {:?} npc {:?} stage {}", talk.texts, talk.messages, (x, z, level), 0);
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
         assert!(talk.said("Got it right 'ere in my pocket"), "{:?}", talk.texts);
         assert_eq!(held(engine, &client, "fenk_shed_key"), 1, "{:?}", talk.texts);
