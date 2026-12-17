@@ -961,3 +961,91 @@ fn the_shrinking_potion_is_made_and_drunk_at_the_mouse_hole() {
         no_errors(engine);
     });
 }
+
+const HOLE_BASE: (u16, u16) = (2240, 5504);
+
+/// The pendant lies on a high ledge in the mouse hole; taking it sets `grim_have_pendant`.
+#[test]
+fn the_pendant_is_taken_from_the_mouse_hole() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_pend");
+        set_stage(engine, &client, STARTED);
+        set_dwarfquest(engine, &client, 4);
+        let at = (HOLE_BASE.0 + 39, 3, HOLE_BASE.1 + 51);
+        stand(engine, &mut client, at.0, 3, at.2 - 1);
+        click_quick(engine, &mut client, 1, at, "grim_pendant_multi");
+        assert_eq!(held(engine, &client, "grim_pendant"), 1, "the pendant");
+        // A second click gives nothing more.
+        click_quick(engine, &mut client, 1, at, "grim_pendant_multi");
+        assert_eq!(held(engine, &client, "grim_pendant"), 1, "only one pendant");
+        no_errors(engine);
+    });
+}
+
+/// A nail in the hole's wall climbs up a level, and its twin climbs down.
+#[test]
+fn the_nails_climb_up_and_down() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_nail");
+        set_stage(engine, &client, STARTED);
+        let up = (HOLE_BASE.0 + 42, 0, HOLE_BASE.1 + 39);
+        stand(engine, &mut client, up.0 - 1, 0, up.2);
+        click_quick(engine, &mut client, 1, up, "grim_mouse_hole_wall_climb_up");
+        assert_eq!(pos(engine, &client).1, 1, "climbed up a level");
+        let down = (up.0, 1, up.2);
+        click_quick(engine, &mut client, 1, down, "grim_mouse_hole_wall_climb_down");
+        assert_eq!(pos(engine, &client).1, 0, "climbed back down");
+    });
+}
+
+/// T "Returning the pendant": Miazrqa takes it, Rupert is freed (stage 6), and he gives his helmet.
+#[test]
+fn the_pendant_frees_rupert_who_gives_his_helmet() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_free");
+        set_stage(engine, &client, STARTED);
+        set_dwarfquest(engine, &client, 5);
+        give(engine, &client, 0, "grim_pendant", 1);
+        settle(engine, &mut client, 1);
+        let t = talk_npc(engine, &mut client, "grim_miazrqa", &[]);
+        says(
+            &t,
+            &[
+                "I found your pendant, Princess Miazrqa!",
+                "Thank you brave adventurer. I will release the dwarf now.",
+                "Aha! Sweet freedom!",
+            ],
+        );
+        assert_eq!(held(engine, &client, "grim_pendant"), 0, "she took it");
+        assert_eq!(dwarfquest(engine, &client), 6);
+
+        let t = talk_npc_on(engine, &mut client, "grim_rupert_intower", &[], 2);
+        says(&t, &["Please could I have the helmet?", "Here you go, old pumpkin."]);
+        assert_eq!(held(engine, &client, "grim_helmet"), 1, "the helmet");
+        assert_eq!(bits(engine, &client, "grim_second", 23, 1), 1, "given_helmet");
+        assert_eq!(dwarfquest(engine, &client), 7);
+        no_errors(engine);
+    });
+}
+
+/// T "Investigation": Miazrqa then Rupert, once the helmet is given.
+#[test]
+fn the_investigation_talks_go_miazrqa_then_rupert() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_inv");
+        set_stage(engine, &client, STARTED);
+        set_dwarfquest(engine, &client, 7);
+        set_bits(engine, &client, "grim_second", 23, 1, 1);
+        let t = talk_npc(engine, &mut client, "grim_miazrqa", &[]);
+        says(&t, &["I found out what your cousin is up to.", "You may tell him that I will help in any way that I can."]);
+        assert_eq!(dwarfquest(engine, &client), 8);
+        let t = talk_npc_on(engine, &mut client, "grim_rupert_intower", &[], 2);
+        says(&t, &["I told Miazrqa about what the witch was doing", "And to you, my friend. And to you."]);
+        assert_eq!(dwarfquest(engine, &client), 9);
+        no_errors(engine);
+    });
+}
