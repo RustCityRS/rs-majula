@@ -565,3 +565,160 @@ fn the_key_opens_the_gate_once_and_the_chest_gives_a_spare() {
         no_errors(engine);
     });
 }
+
+// Part 3b: the shed key, the brush, the mould, the conductor and the rod.
+
+fn slot_of(engine: &Engine, client: &HarnessClient, obj: &str) -> u16 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let want = id(engine, "obj", obj);
+    let backpack = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap();
+    (0..28u16)
+        .find(|&s| backpack.has_at(s, want))
+        .unwrap_or_else(|| panic!("{obj} is held"))
+}
+
+fn use_on_item(engine: &mut Engine, client: &mut HarnessClient, used: &str, target: &str) {
+    let (us, ts) = (slot_of(engine, client, used), slot_of(engine, client, target));
+    let (uo, to) = (id(engine, "obj", used), id(engine, "obj", target));
+    client.if_button_t(BACKPACK, us, uo, BACKPACK, ts, to);
+    settle(engine, client, 4);
+}
+
+/// Uses the item in slot 0 on a loc from each walkable tile around it in turn, until `done`.
+fn use_on_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    loc: &str,
+    (x, level, z): (u16, u8, u16),
+    done: &dyn Fn(&Engine, &HarnessClient) -> bool,
+) {
+    let (slot, o, l) = (slot_of(engine, client, obj), id(engine, "obj", obj), id(engine, "loc", loc));
+    for (dx, dz) in [(0i16, -1i16), (0, 2), (-1, 0), (2, 0), (0, 1), (1, 0), (-1, -1), (2, 2)] {
+        if done(engine, client) {
+            return;
+        }
+        let (ax, az) = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+        if !walkable(ax, level, az) {
+            continue;
+        }
+        engine.harness_telejump(client.pid, ax, level, az);
+        settle(engine, client, 3);
+        client.op_loc_t(x, z, l, BACKPACK, slot, o);
+        settle(engine, client, 8);
+    }
+}
+
+#[test]
+fn the_gardener_hands_over_the_shed_key_after_the_sewing() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_shedkey", 3);
+        kit(engine, &client, &[], Some("amulet_of_ghostspeak"));
+        let talk = talk_near(
+            engine,
+            &mut client,
+            "fenk_gardener_multi_2",
+            &["Do you know where the key to the shed is?"],
+        );
+        assert!(talk.said("Got it right 'ere in my pocket"), "{:?}", talk.texts);
+        assert_eq!(held(engine, &client, "fenk_shed_key"), 1, "{:?}", talk.texts);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_canes_and_wire_build_the_brush_and_it_casts_the_mould_at_the_fireplace() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_brush", 3);
+        kit(
+            engine,
+            &client,
+            &[
+                ("fenk_brush0", 1),
+                ("fenk_cane", 1),
+                ("fenk_cane", 1),
+                ("fenk_cane", 1),
+                ("bronzecraftwire", 1),
+                ("bronzecraftwire", 1),
+                ("bronzecraftwire", 1),
+            ],
+            None,
+        );
+        for (n, brush) in ["fenk_brush1", "fenk_brush2", "fenk_brush3"].into_iter().enumerate() {
+            use_on_item(engine, &mut client, "fenk_cane", &format!("fenk_brush{n}"));
+            assert_eq!(held(engine, &client, brush), 1, "{brush}");
+        }
+        assert_eq!(held(engine, &client, "fenk_cane"), 0);
+        assert_eq!(held(engine, &client, "bronzecraftwire"), 0);
+        // Slot 0 holds the brush; the fireplace on the first floor's west side.
+        use_on_loc(engine, &mut client, "fenk_brush3", "fenk_fireplace", (3544, 1, 3555), &|e, c| {
+            held(e, c, "fenk_lightning_mould") == 1
+        });
+        assert_eq!(held(engine, &client, "fenk_lightning_mould"), 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_silver_bar_on_the_furnace_casts_the_conductor_from_the_mould() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_cast", 3);
+        kit(engine, &client, &[("silver_bar", 1), ("fenk_lightning_mould", 1)], None);
+        engine.harness_telejump(client.pid, 3226, 0, 3255);
+        settle(engine, &mut client, 3);
+        let (bar, furnace) = (id(engine, "obj", "silver_bar"), TypeId::from_int(45310));
+        client.op_loc_t(3226, 3256, furnace, BACKPACK, 0, bar);
+        settle(engine, &mut client, 6);
+        let button = (438 << 16) | 37;
+        client.if_button(1, button, 0xFFFF, TypeId::NULL);
+        settle(engine, &mut client, 10);
+        assert_eq!(held(engine, &client, "fenk_conductor"), 1);
+        assert_eq!(held(engine, &client, "silver_bar"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_conductor_on_the_broken_rod_repairs_it_and_sets_stage_four() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_rod", 3);
+        kit(engine, &client, &[("fenk_conductor", 1)], None);
+        use_on_loc(engine, &mut client, "fenk_conductor", "fenk_conductor_broken", (3548, 2, 3536), &|e, c| {
+            var(e, c, "fenk_quest") == 4
+        });
+        assert_eq!(var(engine, &client, "fenk_quest"), 4);
+        assert!(flag(engine, &client, 10), "fenk_conductor_repaired");
+        assert_eq!(held(engine, &client, "fenk_conductor"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_shed_door_needs_the_key_and_the_cupboard_and_canes_give_their_parts() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_shed", 3);
+        engine.harness_telejump(client.pid, 3551, 0, 3563);
+        settle(engine, &mut client, 3);
+        op_loc(engine, &mut client, 1, "fenk_canepile", (3551, 3564), &[]);
+        settle(engine, &mut client, 8);
+        assert_eq!(held(engine, &client, "fenk_cane"), 1);
+        engine.harness_telejump(client.pid, 3547, 0, 3563);
+        settle(engine, &mut client, 3);
+        op_loc(engine, &mut client, 1, "fenk_broomcupboard", (3546, 3563), &[]);
+        settle(engine, &mut client, 8);
+        op_loc(engine, &mut client, 2, "fenk_broomcupboard_open", (3546, 3563), &[]);
+        settle(engine, &mut client, 8);
+        assert_eq!(held(engine, &client, "fenk_brush0"), 1);
+        no_errors(engine);
+    });
+}
