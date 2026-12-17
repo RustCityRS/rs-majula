@@ -162,25 +162,30 @@ switch_int(~p_choice2("Of course, I'm ready.", 1, "I'm not ready yet, give me so
 // Six dice in three pairs (1 and 6, 2 and 5, 3 and 4 face up, two dice to a pair); Roll turns a die over to its
 // opposite face. The pairs and the start (1 1 2 2 3 3) are ours: the 2011 quest page's solutions fit them.
 
-[proc,lunar_dice_face](int $die)(int)
+// Die k's loc list starts at face k (1up_multi shows 1 first, 2up_multi shows 2 first, ... 6up_multi shows 6 first),
+// so a die's face is its position plus k, wrapping at six.
+[proc,lunar_dice_pos](int $die)(int)
 switch_int($die) {
-    case 1 : return(add(%lunar_quest_dicepos1, 1));
-    case 2 : return(add(%lunar_quest_dicepos2, 1));
-    case 3 : return(add(%lunar_quest_dicepos3, 1));
-    case 4 : return(add(%lunar_quest_dicepos4, 1));
-    case 5 : return(add(%lunar_quest_dicepos5, 1));
-    case default : return(add(modulo(add(%lunar_quest_dicepos6, 5), 6), 1));
+    case 1 : return(%lunar_quest_dicepos1);
+    case 2 : return(%lunar_quest_dicepos2);
+    case 3 : return(%lunar_quest_dicepos3);
+    case 4 : return(%lunar_quest_dicepos4);
+    case 5 : return(%lunar_quest_dicepos5);
+    case default : return(%lunar_quest_dicepos6);
 }
 
-// The sixth die's loc list starts at the six: 0 shows 6, then 1 to 5.
+[proc,lunar_dice_face](int $die)(int)
+return(add(modulo(add(~lunar_dice_pos($die), sub($die, 1)), 6), 1));
+
 [proc,lunar_dice_set](int $die, int $face)
+def_int $pos = modulo(add(sub($face, $die), 6), 6);
 switch_int($die) {
-    case 1 : %lunar_quest_dicepos1 = sub($face, 1);
-    case 2 : %lunar_quest_dicepos2 = sub($face, 1);
-    case 3 : %lunar_quest_dicepos3 = sub($face, 1);
-    case 4 : %lunar_quest_dicepos4 = sub($face, 1);
-    case 5 : %lunar_quest_dicepos5 = sub($face, 1);
-    case default : %lunar_quest_dicepos6 = modulo($face, 6);
+    case 1 : %lunar_quest_dicepos1 = $pos;
+    case 2 : %lunar_quest_dicepos2 = $pos;
+    case 3 : %lunar_quest_dicepos3 = $pos;
+    case 4 : %lunar_quest_dicepos4 = $pos;
+    case 5 : %lunar_quest_dicepos5 = $pos;
+    case default : %lunar_quest_dicepos6 = $pos;
 }
 
 [proc,lunar_dice_total]()(int)
