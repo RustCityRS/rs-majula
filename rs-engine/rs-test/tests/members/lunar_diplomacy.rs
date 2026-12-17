@@ -253,7 +253,7 @@ fn aboard(engine: &mut Engine, who: &str, name: &str, stage: i32) -> (HarnessCli
 fn chat(engine: &mut Engine, client: &mut HarnessClient, nid: u16, choices: &[&str]) -> rs_test::talk::Conversation {
     talk_to(client, nid);
     let talk = converse(engine, client, choices, 600);
-    assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+    assert!(talk.unanswered.is_none(), "{:?} after {:?}", talk.unanswered, talk.texts);
     talk
 }
 
@@ -937,6 +937,7 @@ fn lunar_diplomacy_the_dream_the_dice_the_numerator_and_the_book() {
         set_varbit(engine, pid, "lunar_dice_curnum", 22);
         go_to(engine, pid, DREAM_X + 7, 2, DREAM_Z + 8);
         roll(engine, &mut client, 1, 7, 8); // 6 1 2 2 3 3 = 17: not yet
+        assert_eq!(varbit(engine, pid, "lunar_quest_dicepos1"), 5, "the first die turned to the six; indream {}", varbit(engine, pid, "lunar_pt3_indream"));
         assert_eq!(varbit(engine, pid, "lunar_dice_prog"), 4, "a wrong total wins nothing");
         roll(engine, &mut client, 2, 4, 4); // 6 6 2 2 3 3 = 22
         assert_eq!(varbit(engine, pid, "lunar_dice_prog"), 5, "the right total wins the round, and the game");
