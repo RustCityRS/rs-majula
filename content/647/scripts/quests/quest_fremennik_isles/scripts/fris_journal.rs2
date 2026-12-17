@@ -35,6 +35,19 @@ if (%fris_quest = ^fris_not_started) {
 } else if (%fris_quest = ^fris_tax_beards) {
     // No source found: our wording (transcript: the King taxes facial hair).
     $text = "@dbl@The King now wants a @red@facial hair tax@dbl@ of @red@1000gp @dbl@from @red@Keepa@dbl@, @red@Flosi@dbl@, @red@Raum@dbl@, @red@Hring @dbl@and @red@Skuli@dbl@. I should then report to the @red@King@dbl@.";
+// Stages 80-110: no source found for the journal wording, so it is ours.
+} else if (%fris_quest < ^fris_entertained2) {
+    $text = "@dbl@@red@Slug Hemligssen @dbl@wants me to entertain the @red@Burgher @dbl@dressed as a @red@jester @dbl@once more.";
+} else if (%fris_quest < ^fris_reported2) {
+    $text = "@dbl@I have entertained the @red@Burgher @dbl@again. I should give my second report to @red@Slug Hemligssen@dbl@.";
+} else if (%fris_quest < ^fris_decree_given) {
+    $text = "@dbl@@red@Slug Hemligssen @dbl@paid me. I should now collect the @red@Royal decree @dbl@from King @red@Sorvott@dbl@.";
+} else if (%fris_quest < ^fris_rites_armour) {
+    $text = "@dbl@I have the @red@Royal decree@dbl@. I should deliver it to the @red@Burgher@dbl@.";
+} else if (%fris_quest < ^fris_rites_shield) {
+    $text = "@dbl@For the warrior rites I need @red@yak-hide armour @dbl@crafted from hides cured by @red@Thakkrad Sigmundson@dbl@.";
+} else if (%fris_quest < ^fris_hunt_assigned) {
+    $text = "@dbl@For the warrior rites I now need a @red@Fremennik round shield@dbl@, made from two @red@arctic pine logs@dbl@, a @red@bronze nail@dbl@, a @red@hammer @dbl@and a @red@rope @dbl@at the @red@stump@dbl@.";
 } else if (%fris_quest < ^fris_complete) {
     $text = "@dbl@I repaired the bridges and the @red@Burgher @dbl@has asked me to find out what King @red@Sorvott @dbl@knows of his plan to raid the trolls.";
 } else {

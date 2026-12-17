@@ -103,6 +103,29 @@ if (%fris_quest >= ^fris_bridges_done & %fris_quest <= ^fris_tax_beards) {
     ~fris_king_tax;
     return;
 }
+if (%fris_quest = ^fris_reported2) {
+~chatnpc("<p,neutral>I have just one final task before you leave <displayname()>. Guards, secure the doors! So you admit that it was you who repaired Neitiznot's bridges?");
+~chatplayer("<p,neutral>I was following your orders, Sir. I was given strict instructions to go along with Mawnis Burowgar's orders while investigating their island. As I told your fool of a Spymaster, Neitiznot's militia are not going to attack you.");
+~chatnpc("<p,neutral>Then why does Burgher Mawnis Burowgar amass an army?");
+~chatplayer("<p,neutral>It is no army Neitiznot has trained, but a raiding party, sire. Mawnis Burowgar's goal is to see the leader of the trolls beheaded.");
+~chatnpc("<p,neutral>Do you take me for a fool <displayname()>? It's all lies! You must have been brainwashed by my cousin! He is EVIL and wants to destroy me! Jah Tiz so! Tiz so!");
+~chatplayer("<p,neutral>... Right! That's it! I've had enough! No more lying! No more biting my tongue! Do I take you for a fool? Yes I do! You are so paranoid about Neitiznot that you are running this island into the ground! Neitiznot is not going to attack Jatizso. I'll say it again to try and force it into your thick skull! Neitiznot is not going to attack Jatizso. They don't care about Jatizso. They care about the trolls and Troll King who are the real threats to the islands. You are so obsessed with your cousin, however, that you stick your head in the sand whenever it comes to the trolls. But I'm not sure it matters, since I think there is a good chance that you will destroy this village long before the trolls get here! You do not have to dress in a jester's costume to act the fool, your royal crown is more than enough!");
+~chatnpc("<p,neutral>... No-one has ever talked to me like that before.");
+~chatplayer("<p,neutral>Maybe if they had, you wouldn't be in this mess.");
+~chatnpc("<p,neutral>I should have you beheaded.");
+~chatplayer("<p,neutral>I'd like to see you try.");
+~chatnpc("<p,neutral>So it seems that my cousin's plan is to demonstrate his superiority by killing the Troll King. I cannot let that happen! I will not let him steal the glory.");
+~chatplayer("<p,neutral>You haven't listened to a single word I've been saying, have you?");
+~chatnpc("<p,neutral>We amass our forces now! There is no time to lose. At dawn my men will march upon my ancestor's nemesis, the Troll King.");
+~chatplayer("<p,neutral>Do you even know where to find the Troll King? Your warriors are underfed and tired; your weapons inadequate. You don't stand a chance. Join with your brethren and you may share the glory and perhaps find a way to make peace between your lands. I'm sure the Burgher would be glad of your aid.");
+~chatnpc("<p,neutral>Bah! Don't be ridiculous! He would just stab me in the back and claim the glory himself. My brave warriors will find the Troll King and slay him first. How could they not, they are Jatizso warriors, not Neitiznot scum. You will deliver my decree to Burgher Mawnis Burowgar. You shall inform him that my troops attack the western troll caves at dawn and that his interference shall be considered an act of WAR! Long live Jatizso! Long live ME!");
+~chatplayer("<p,neutral>Fine. I give up. I will do this final task for you. After that you're on your own - may the gods be with your troops - they're going to need it.");
+~chatnpc("<p,neutral>Fine. Take the decree and go.");
+inv_add(inv, frisd_reciept, 1);
+mes("King Sorvott hands you a document.");
+%fris_quest = ^fris_decree_given;
+return;
+}
 // The later stages are written by the later parts; until then the king repeats the costume talk.
 ~chatnpc("<p,neutral>Hello again, <displayname()>.");
 ~fris_costume_and_password;

@@ -1,0 +1,40 @@
+// The shield stump north of Neitiznot (loc iznot_shield_stump, cache 786).
+// Wiki 557273 lines 157-159: two arctic logs, one bronze nail, a hammer and a
+// rope, 34 Crafting xp. Splitting logs here: transcript (2013, later than
+// 2011). No source for Woodcutting xp, animation or a low-level message, nor
+// for the split ratio (one log to one split is our reading); the Woodcutting
+// level 54 is the cache guide level.
+[oploc1,iznot_shield_stump]
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+if (stat(woodcutting) < 54) {
+    return;
+}
+if (inv_total(inv, arctic_pine_log) < 1) {
+    return;
+}
+inv_del(inv, arctic_pine_log, 1);
+inv_add(inv, arctic_pine_split, 1);
+
+[oplocu,iznot_shield_stump]
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+switch_obj (last_useitem)
+{
+    case arctic_pine_log, rope, nails_bronze, hammer : @fris_make_shield;
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,fris_make_shield]
+if (inv_total(inv, arctic_pine_log) < 2 | inv_total(inv, rope) < 1 | inv_total(inv, nails_bronze) < 1 | inv_total(inv, hammer) < 1) {
+    return;
+}
+inv_del(inv, arctic_pine_log, 2);
+inv_del(inv, rope, 1);
+inv_del(inv, nails_bronze, 1);
+inv_add(inv, fremmenik_round_shield, 1);
+stat_advance(crafting, 340);

@@ -49,6 +49,60 @@ if (%fris_quest = ^fris_ore_paid) {
     %fris_quest = ^fris_briefed;
     return;
 }
+// Part 4: the second mission (stage 75, said again at 80) and the second report (85).
+if (%fris_quest = ^fris_tax_done | %fris_quest = ^fris_slug2_briefed) {
+    if (~fris_jester_worn = false) {
+        return;
+    }
+    ~chatnpc("<p,neutral>I am sure you know what I require of you by now. You must entertain the ruler of Neitiznot while listening to the conversations of his council. When you return I shall ask you a few questions about what you have learned.");
+    ~chatplayer("<p,neutral>That should not be a problem.");
+    ~chatnpc("<p,neutral>You must wear all four pieces of the jester costume and nothing in your hands, as the Burgher's guards will search you thoroughly.");
+    ~chatplayer("<p,neutral>Well, I've got the ridiculous costume on again.");
+    ~chatnpc("<p,neutral>Excellent. Time to visit the Burgher and get jestering.");
+    %fris_quest = ^fris_slug2_briefed;
+    return;
+}
+if (%fris_quest = ^fris_entertained2) {
+    ~chatnpc("<p,neutral>Are you ready to make your report, <displayname()>?");
+    def_int $ready = ~p_choice2("Yes, I am.", 1, "No, I need to make a fool of myself again.", 2);
+    if ($ready = 2) {
+        ~chatplayer("<p,neutral>No, I need to make a fool of myself again.");
+        %fris_quest = ^fris_slug2_briefed;
+        return;
+    }
+    ~chatplayer("<p,neutral>Yes, I am.");
+    ~chatnpc("<p,neutral>Now I will ask you some questions, but be warned I have other sources of information that can corroborate your answers.");
+    ~chatplayer("<p,neutral>I am ready to answer your questions.");
+    ~chatnpc("<p,neutral>Where are Neitiznot's militia?");
+    def_int $where = ~p_choice3("They are in a secluded bay, near Miscellania.", 1, "They are in a secluded bay, near Etceteria.", 2, "They are in a secluded bay, near Rellekka.", 3);
+    if ($where ! 2) {
+        %fris_quest = ^fris_slug2_briefed;
+        return;
+    }
+    ~chatplayer("<p,neutral>They are in a secluded bay, near Etceteria.");
+    ~chatnpc("<p,neutral>What will Thakkrad delvier to Neitiznot's militia tonight?");
+    def_int $what = ~p_choice3("They will be given some potions.", 1, "They will be given some fine ale and meat.", 2, "They will be given some party hats and balloons.", 3);
+    if ($what ! 1) {
+        %fris_quest = ^fris_slug2_briefed;
+        return;
+    }
+    ~chatplayer("<p,neutral>They will be given some potions.");
+    ~chatnpc("<p,neutral>Who has been helping Burgher Mawnis Burowgar?");
+    def_int $who = ~p_choice3("Chieftain Brundt of Rellekka has been helping Neitiznot.", 1, "Advisor Ghrim of Miscellania has been helping Neitiznot.", 2, "I have been helping Neitiznot.", 3);
+    if ($who ! 3) {
+        %fris_quest = ^fris_slug2_briefed;
+        return;
+    }
+    ~chatplayer("<p,neutral>I have been helping Neitiznot.");
+    ~chatnpc("<p,neutral>Hmmm, that is very interesting. I believe you're telling me the truth.");
+    ~chatplayer("<p,neutral>I would not lie to you.");
+    ~chatnpc("<p,neutral>Clearly not. Well, here is your fee.");
+    inv_add(inv, coins, 2500);
+    mes("The Spymaster hands you 2500 coins.");
+    %fris_quest = ^fris_reported2;
+    ~chatnpc("<p,neutral>Right, <displayname()>, you had better go and talk to the King. I expect he'll want to discuss your intelligence.");
+    return;
+}
 if (%fris_quest > ^fris_entertained) {
     return;
 }

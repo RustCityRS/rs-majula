@@ -27,6 +27,9 @@ if (map_members = ^false) {
     mes(^mes_members_feature);
     return;
 }
+if (%fris_quest >= ^fris_slug2_briefed) {
+    @fris_burgher_part4;
+}
 if (%fris_quest = ^fris_briefed) {
     if (~fris_jester_worn = false) {
         return;
@@ -135,10 +138,95 @@ if (%fris_quest = ^fris_bridges_asked) {
     return;
 }
 
+// Part 4: the second show (stage 80), the decree (95) and the traditional rites (100, 105).
+[label,fris_burgher_part4]
+if (%fris_quest = ^fris_slug2_briefed) {
+    if (~fris_jester_worn = false) {
+        return;
+    }
+    ~chatnpc("<p,neutral>Ah, good timing. I was just thinking I needed a bit of light entertainment.");
+    ~chatnpc("<p,neutral>Ah, back again. I hope you've got a new act.");
+    ~chatplayer("<p,neutral>Err, of course sire. I assure you this act will be somewhat different.");
+    ~chatnpc("<p,neutral>Get on with it then.");
+    ~chatplayer("<p,neutral>Let me entertain you.");
+    %frisd_missiontype = 0;
+    if_openmain(frisd_jestertask);
+    p_delay(2);
+    ~fris_jester_events;
+    return;
+}
+if (%fris_quest = ^fris_decree_given) {
+    ~chatnpc("<p,neutral>My militia are en route from Rellekka. Have you found out anything about Jatizso's plans yet?");
+    ~chatplayer("<p,neutral>I have, sir. I was instructed to give you this decree by King Sorvott.");
+    inv_del(inv, frisd_reciept, 1);
+    mes("You hand King Sorvott's document to Mawnis Burowgar.");
+    ~chatnpc_specific(nc_name(fris_r_king), fris_r_king, "<p,neutral>King Sorvott has spies that have learnt of the troops you have trained. Until recently, they believed that you planned to assault their town.");
+    ~chatnpc("<p,neutral>That paranoid fool. It would bring great shame upon my family to break the truce that was signed between King Sorvott III and my father.");
+    ~chatplayer("<p,neutral>Now that Jatizso's spies have learnt of your plans to attack the troll caves, King Sorvott is raising his guards to assault them himself. I believe he plans to depart before you can be ready.");
+    ~chatnpc_specific(nc_name(fris_r_king), fris_r_king, "<p,neutral>Well, if he thinks the folk of Neitiznot can be intimidated by his threats, he best be ready to accept defeat.");
+    ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Blasted spies, how can King Sorvott call himself a Fremennik when he resorts to such dishonourable tactics?");
+    ~chatnpc("<p,neutral>We have no time to lose. Fridleif, please guide <displayname()> through the traditions laid down by our ancestors. Once you have completed these rites I shall appoint you as head of my raiding party.");
+    ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Indeed, it is written in the sagas of Neitiznot that the Champion of the isle must equip <text_gender("himself", "herself")> with the tools of a Fremennik warrior.");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>I offer to act as a guide to <displayname()> during the traditional rites.");
+    ~chatplayer("<p,neutral>Very well. What do these rites entail.");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Firstly, you must equip yourself with the traditional armour of Neitiznot. You will need to cull several yaks in order to craft yourself a suit of yak-hide armour. Once you have a few pieces of yak-hide, return to me and I shall cure them for you. Then I will give you instruction on how this hide may be crafted into a thick jerkin, ideal for protecting yourself from the granite clubs that the trolls of these isles prefer to weild.");
+    ~chatplayer("<p,neutral>Thank you, Fridleif. I shall return with the yak-hides soon.");
+    %fris_quest = ^fris_rites_armour;
+    return;
+}
+if (%fris_quest = ^fris_rites_armour) {
+    ~chatnpc("<p,neutral>Have you completed your suit of yak armour?");
+    if (~fris_has_yak_armour = false) {
+        ~chatplayer("<p,neutral>Not yet.");
+        return;
+    }
+    ~chatplayer("<p,neutral>Thakkrad has helped me to complete the traditional armour of a Fremennik warrior.");
+    ~chatnpc("<p,neutral>Excellent news. Now you have just one more item to craft and I can appoint you as leader of my warband; then you may lead our raid against the trolls. The final piece of traditional arms is a large Fremennik round shield. With this you will be able to deflect the large rocks that some of the trolls like to throw at you.");
+    ~chatplayer("<p,neutral>How may this be crafted?");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>You will need two arctic pine logs, a length of rope, some bronze nails and a hammer. When you have all of these, you should find the tree stump outside of town. You will be able to hammer together the shield.");
+    ~chatplayer("<p,neutral>Thank you. I shall return with a shield soon.");
+    %fris_quest = ^fris_rites_shield;
+    return;
+}
+if (%fris_quest = ^fris_rites_shield) {
+    ~chatnpc("<p,neutral>Have you completed the final piece of your Fremennik garb?");
+    if (inv_total(inv, fremmenik_round_shield) < 1 & inv_getobj(worn, ^wearpos_lhand) ! fremmenik_round_shield) {
+        ~chatplayer("<p,neutral>Not yet.");
+        return;
+    }
+    ~chatplayer("<p,neutral>Fridleif has helped me to complete the traditional shield of the Fremennik warrior.");
+    ~chatnpc("<p,neutral>Excellent work, <displayname()>. There is little more for me to say. You have proven your worth to my kinsmen and I, but I must continue with the traditions so... Do you, <displayname()>, solemnly swear to uphold the virtues of courage and honour?");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>(Thakkrad whispers in your ear.) Just repeat what I say. 'I, <displayname()>, swear to uphold the virtues of courage and honour.'");
+    ~chatplayer("<p,neutral>I <displayname()> swear to uphold the virtues of courage and honour.");
+    ~chatnpc("<p,neutral>Then it is done. I hearby appoint <displayname()> as Champion of Neitiznot.");
+    ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Praise be; may the blood of our ancestors flow strongly in our new Champion.");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Welcome to the clan of Neitiznot; you shall be welcome in this township forever more.");
+    ~chatnpc("<p,neutral>You have made our township very proud today. We hope you continue to match up to our hopes in the quest which we have for you.");
+    ~chatnpc("<p,neutral>As my kinsmen have mentioned, there is a foul beast dwelling in the caves on the northernmost isle. We ask that you lead our militia against this brute and return with the beast's head as proof of your heroism.");
+    ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>My guards have secured a foothold within the easternmost caves. We have not seen Jatizso's militia yet, but some of my scouts have reported hearing distant fighting in the tunnels.");
+    ~chatplayer("<p,neutral>I shall make my way over to them now, so that we may defeat this foul Troll King.");
+    ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>You should head to the eastern end of the northern isle. You don't want to run in to Jatizso's troops now.");
+    %fris_quest = ^fris_hunt_assigned;
+    return;
+}
+
+// The suit of yak armour: the body and the chaps, in the pack or worn.
+[proc,fris_has_yak_armour]()(boolean)
+if (inv_total(inv, yak_hide_armour_body) < 1 & inv_getobj(worn, ^wearpos_torso) ! yak_hide_armour_body) {
+    return(false);
+}
+if (inv_total(inv, yak_hide_armour_greaves) < 1 & inv_getobj(worn, ^wearpos_legs) ! yak_hide_armour_greaves) {
+    return(false);
+}
+return(true);
+
 [opnpc1,fris_r_engineer]
 if (map_members = ^false) {
     mes(^mes_members_feature);
     return;
+}
+if (%fris_quest >= ^fris_rites_armour) {
+    @fris_cure_hides;
 }
 if (%fris_quest ! ^fris_rope_asked) {
     return;
@@ -198,7 +286,7 @@ if_setevents(frisd_jestertask:frisd_bowbutton, -1, -1, ^if_op1, 0, 0, false, fal
 
 // One performance: the animation, and the guards' next two lines.
 [proc,fris_perform](seq $seq, spotanim $spot)
-if (%fris_quest ! ^fris_briefed) {
+if (%fris_quest ! ^fris_briefed & %fris_quest ! ^fris_slug2_briefed) {
     return;
 }
 anim($seq, 0);
@@ -206,7 +294,26 @@ if ($spot ! null) {
     spotanim_pl($spot, 92, 0);
 }
 def_int $n = %frisd_missiontype;
-if ($n = 0) {
+if (%fris_quest = ^fris_slug2_briefed) {
+    // The transcript's "Jester Redoux" exchange.
+    if ($n = 0) {
+        ~fris_npc_say(fris_r_gaurdcaptain, "So what do you think of the Burgher's Champion?");
+        ~fris_npc_say(fris_r_engineer, "<text_gender("He", "She")> seems honourable and courageous to me.");
+    } else if ($n = 1) {
+        ~fris_npc_say(fris_r_gaurdcaptain, "What about their collaboration with King Sorvott?");
+        ~fris_npc_say(fris_r_engineer, "Well I trust Mord Gunnars, and he works for the King.");
+    } else if ($n = 2) {
+        ~fris_npc_say(fris_r_gaurdcaptain, "And the Champion did help repair your bridges.");
+        ~fris_npc_say(fris_r_engineer, "Yes, well. So are your militia ready?");
+    } else if ($n = 3) {
+        ~fris_npc_say(fris_r_gaurdcaptain, "I have them anchored near Etceteria.");
+        ~fris_npc_say(fris_r_engineer, "Then I shall sail the potions to them tonight.");
+    } else {
+        ~fris_npc_say(fris_r_gaurdcaptain, "Then we are ready to launch our raid at dawn?");
+        ~fris_npc_say(fris_r_engineer, "Absolutely. Long live Burgher Burowgar.");
+        ~fris_npc_say(fris_r_gaurdcaptain, "And may the Troll King be short-lived!");
+    }
+} else if ($n = 0) {
     ~fris_npc_say(fris_r_gaurdcaptain, "When do we assault the caves?");
     ~fris_npc_say(fris_r_engineer, "I can be ready in two days.");
 } else if ($n = 1) {
@@ -235,6 +342,58 @@ if (npc_find(coord, $npc, 16, 0) = true) {
 }
 
 [queue,fris_show_over]
-%fris_quest = ^fris_entertained;
+if (%fris_quest = ^fris_slug2_briefed) {
+    %fris_quest = ^fris_entertained2;
+} else {
+    %fris_quest = ^fris_entertained;
+}
 ~chatnpc_specific(nc_name(fris_r_burgher_crown), fris_r_burgher_crown, "<p,neutral>Well, thank you, that was much better than the last jester.");
 ~chatplayer("<p,neutral>Thanks.");
+
+// Thakkrad curing yak-hide: transcript (2013, later than 2011) and wiki 557273.
+// No source for the replies to "no hide" or "other leather", and the menu that
+// holds "No thanks" is our choice.
+[label,fris_cure_hides]
+~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>You will need to cull several yaks to obtain their hides; there is a fenced-in field to the west.");
+if (inv_total(inv, yak_hide) < 1) {
+    return;
+}
+~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>You are currently carrying yak-hide, are you not?");
+~chatplayer("<p,neutral>How did you know that?");
+~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>That aroma, outlander! Do you wish to get your hide cured?");
+def_int $start = ~p_choice2("Cure my yak-hide, please.", 1, "No thanks, I'll be off then.", 2);
+if ($start = 2) {
+    ~chatplayer("<p,neutral>No thanks, I'll be off then.");
+    return;
+}
+~chatplayer("<p,neutral>Cure my yak-hide, please.");
+~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>I will cure yak-hide for a fee of 5 gp per hide.");
+def_int $how = ~p_choice4("Cure all my hides.", 1, "Cure one hide.", 2, "Cure no hide.", 3, "Can you cure any other type of leather?", 4);
+if ($how = 3) {
+    ~chatplayer("<p,neutral>Cure no hide.");
+    return;
+}
+if ($how = 4) {
+    ~chatplayer("<p,neutral>Can you cure any other type of leather?");
+    return;
+}
+def_int $want = 1;
+if ($how = 1) {
+    ~chatplayer("<p,neutral>Cure all my hides.");
+    $want = inv_total(inv, yak_hide);
+} else {
+    ~chatplayer("<p,neutral>Cure one hide.");
+}
+def_int $afford = divide(inv_total(inv, coins), 5);
+if ($afford < $want) {
+    $want = $afford;
+}
+if ($want < 1) {
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>I will cure yak-hide for a fee of 5 gp per hide.");
+    return;
+}
+inv_del(inv, coins, multiply($want, 5));
+inv_del(inv, yak_hide, $want);
+inv_add(inv, yak_hide_cured, $want);
+~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>There you go.");
+return;
