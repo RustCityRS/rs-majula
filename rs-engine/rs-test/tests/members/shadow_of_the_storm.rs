@@ -547,3 +547,77 @@ fn journal_and_points() {
         assert_eq!(qp(engine, &client) - before, 1, "1 quest point");
     });
 }
+
+fn npc_present(engine: &Engine, name: &str) -> bool {
+    let want = engine.cache.npcs.get_by_debugname(name).unwrap().id;
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .any(|n| n.npc.uid.id() == want)
+}
+
+const WORDS: [&str; 5] = ["Caldar", "Nahudu", "Agrith-Naar", "Tarren", "Camerinthum"];
+/// The incantation dealt to the test player: places 1-5 hold these words.
+const ORDER: [i32; 5] = [3, 1, 5, 2, 4];
+
+fn at_the_circle(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
+    let mut client = login(engine, name);
+    set_bit(engine, &client, "agrith_quest", stage);
+    for (i, w) in ORDER.iter().enumerate() {
+        set_bit(engine, &client, &format!("agrith_incantation_{}", i + 1), *w);
+    }
+    put(engine, &client, "inv", 0, "agrith_sigil");
+    engine.harness_telejump(client.pid, 31, 0, 46);
+    settle(engine, &mut client, 3);
+    client
+}
+
+fn chant(engine: &mut Engine, client: &mut HarnessClient, order: &[i32; 5]) {
+    let sigil = obj_id(engine, "agrith_sigil");
+    client.if_button(1, BACKPACK, 0, sigil);
+    let words: Vec<&str> = order.iter().map(|w| WORDS[(*w - 1) as usize]).collect();
+    converse(engine, client, &words, 120);
+    settle(engine, client, 5);
+}
+
+/// Denath at the stage-70 end of the quest calls the player to the circle (stage 80).
+#[test]
+fn denath_calls_the_ritual_at_stage_70() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "agrith_caller");
+        set_bit(engine, &client, "agrith_quest", 70);
+        let called = talk_until(engine, &mut client, "agrith_denath", &["Okay."], |e, c| {
+            get_bit(e, c, "agrith_quest") == 80
+        });
+        assert!(called, "Denath should call the ritual at stage 70");
+    });
+}
+
+/// The right order at the circle: Denath is gone, his sigil lies on the floor, stage 90.
+#[test]
+fn the_right_incantation_ends_the_first_ritual() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_the_circle(engine, "agrith_chanter", 80);
+        chant(engine, &mut client, &ORDER);
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 90);
+        assert!(!npc_present(engine, "agrith_denath"), "Denath vanished");
+        assert!(!npc_present(engine, "agrith_eric"), "Eric left");
+        assert!(!npc_present(engine, "agrith_tanya"), "Tanya left");
+    });
+}
+
+/// A wrong order is refused and the player can try again.
+#[test]
+fn a_wrong_incantation_changes_nothing() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_the_circle(engine, "agrith_fumbler", 80);
+        chant(engine, &mut client, &[1, 2, 3, 4, 5]);
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 80);
+        assert!(npc_present(engine, "agrith_denath"));
+    });
+}
