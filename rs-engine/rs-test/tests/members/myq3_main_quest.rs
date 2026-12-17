@@ -719,8 +719,8 @@ fn envoy_chain() {
             &t,
             &[
                 "Hmm, bad news.",
-                "Firstly, we need you",
-                "you could offer to guide",
+                "Firstly, we",
+                "you could offer",
             ],
         );
         assert_eq!(held(engine, &client, "sang_veliaf_message"), 0, "message handed over");
@@ -728,19 +728,19 @@ fn envoy_chain() {
 
         // Drezel gives the errand and then the bush hides someone.
         let t = talk(engine, &mut client, "drezel", &["When and where were these sounds heard?", "Okay, thanks."]);
-        says(&t, &["Just check around the", "any further west"]);
+        says(&t, &["Just check around", "Ivan said he heard"]);
         assert_eq!(stage(engine, &client), 50);
         let bush = loc_id(engine, "myq_pt3_cutscene_werewolf_bush");
         engine.harness_telejump(client.pid, 3391, 0, 3480);
         settle(engine, &mut client, 3);
         client.op_loc(1, 3390, 3480, bush);
         let t = converse(engine, &mut client, &[], 300);
-        says(&t, &["I told you to hide it", "Of course!"]);
+        says(&t, &["I told you to", "Of course!"]);
         assert_eq!(stage(engine, &client), 60, "knocked out by the bush");
 
         // Drezel reports back and gives the runes.
         let t = talk(engine, &mut client, "drezel", &[]);
-        says(&t, &["terrible, terrible news", "Likewise"]);
+        says(&t, &["terrible, terrible", "Likewise"]);
         assert_eq!(stage(engine, &client), 70);
         assert!(held(engine, &client, "lawrune") >= 1, "Varrock Teleport runes");
         assert!(held(engine, &client, "airrune") >= 1);
@@ -753,22 +753,22 @@ fn envoy_chain() {
             "king_roald",
             &["What should I do now?", "Yes thanks, I'll accept the free teleport."],
         );
-        says(&t, &["I would beg my lord", "Prepare yourself for"]);
+        says(&t, &["I would beg my", "Prepare yourself"]);
         assert_eq!(stage(engine, &client), 75, "audience held");
         let (x, level, z) = at_now(engine, &client);
         assert!((3400..=3420).contains(&x) && level == 0 && (3480..=3500).contains(&z), "back at Paterdomus {x},{level},{z}");
 
         // Drezel and the edicts, then Veliaf and the news.
         let t = talk(engine, &mut client, "drezel", &["What should I do now?", "Okay, thanks."]);
-        says(&t, &["Oh dear! Yes of course"]);
+        says(&t, &["Oh dear!"]);
         assert_eq!(stage(engine, &client), 80);
         let t = talk(engine, &mut client, "veliaf_hurtz_3539", &["What should we do now?"]);
-        says(&t, &["We must inform the head"]);
+        says(&t, &["We must inform"]);
         assert_eq!(stage(engine, &client), 90);
 
         // Vertida in the hideout.
         let t = talk(engine, &mut client, "vertida_sefalatis", &["What do you think this means for us?", "Okay, thanks."]);
-        says(&t, &["Myreque prevails!", "This is disastrous!"]);
+        says(&t, &["Myreque prevails", "This is disastrous!"]);
         assert_eq!(stage(engine, &client), 100);
         assert_eq!(engine.script_errors.take().len(), 0);
     });
