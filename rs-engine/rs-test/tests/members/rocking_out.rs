@@ -1226,6 +1226,7 @@ fn the_chain_builds_the_vacuum_pump_and_catches_a_gull() {
             &t,
             "The seagull snaps its beak at you and threatens to fly away.",
         );
+        give(engine, &client, 12, "rocko_pipe");
         let t = reach_with(
             engine,
             &mut client,
