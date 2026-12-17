@@ -554,7 +554,7 @@ fn npc_present(engine: &Engine, name: &str) -> bool {
         .npcs
         .iter()
         .flatten()
-        .any(|n| n.npc.uid.id() == want)
+        .any(|n| n.npc.active && n.npc.uid.id() == want)
 }
 
 const WORDS: [&str; 5] = ["Caldar", "Nahudu", "Agrith-Naar", "Tarren", "Camerinthum"];
