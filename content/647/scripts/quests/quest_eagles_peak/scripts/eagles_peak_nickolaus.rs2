@@ -1,0 +1,53 @@
+// Nickolaus in the eagle's nest (npc 5124, multinpc: 15 Shout-to, 20 Talk-to, 25 disguise form).
+// Every line is the transcript's (T, revision 12242469). The transcript's branches are rebuilt from
+// its indentation: the first menu offers the zookeeper and the rescue; the zookeeper's route ends in
+// the two "trapped" options, the rescue's route in "I think trapped"; both meet at "Well I think
+// trapped is quite a negative way of looking at it...".
+// No source found: any chathead expression (every line is neutral), the menus' option order.
+[opnpc1,eaglepeak_nickolaus]
+if (%eaglepeak_quest = ^eagles_peak_shout) {
+    @eagles_peak_nickolaus_shout;
+}
+if (%eaglepeak_quest = ^eagles_peak_talk) {
+    @eagles_peak_nickolaus_disguise;
+}
+if (%eaglepeak_quest = ^eagles_peak_disguised) {
+    @eagles_peak_nickolaus_waiting;
+}
+
+[label,eagles_peak_nickolaus_shout]
+~chatnpc("<p,neutral>Hello? Er..excuse me?");
+~chatplayer("<p,neutral>Hello, are you Nickolaus?");
+~chatnpc("<p,neutral>Aha, I see my reputation precedes me. Yes, I am the renowned hunter and explorer Nickolaus: You've arrived just in time to witness a very momentous occasion, for I have just discovered the nest of a giant eagle. And a most amazing discovery it is too, even if I do say so myself.");
+def_int $option = ~p_choice2("The Ardougne zookeeper sent me to find you.", 1, "Oh, but I'd come to rescue you.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>The Ardougne zookeeper sent me to find you.");
+    ~chatnpc("<p,neutral>Ah yes, he sent me to find a ferret. A trivial task, and one which pales in comparison compared to this momentous discovery. I'm sure he can wait.");
+    ~chatplayer("<p,neutral>Well if you gave me a ferret I could take it back for you.");
+    ~chatnpc("<p,neutral>Well that's very kind of you, but I'm afraid all my equipment is down at the camp site. I'd go with you but currently I'm somewhat, er ...");
+    def_int $trapped = ~p_choice2("Trapped?", 1, "So it's not that you're trapped then?", 2);
+    if ($trapped = 1) {
+        ~chatplayer("<p,neutral>Trapped?");
+    } else {
+        ~chatplayer("<p,neutral>So it's not that you're trapped then?");
+    }
+} else {
+    ~chatplayer("<p,neutral>Oh, but I'd come to rescue you.");
+    ~chatnpc("<p,neutral>How very kind of you. But Nickolaus Farrick never needs rescuing. I may apparently be trapped in a giant eagle's nest, but it is all a cunning ruse to put the beast at ease.");
+    ~chatplayer("<p,neutral>Aren't giant eagles mythical?");
+    ~chatnpc("<p,neutral>Oh many people believe so, yes, but my relentless exploration has paid off once again, for I stand now in the nest of such a supposedly mythical creature.");
+    ~chatplayer("<p,neutral>How did you manage to find the nest?");
+    ~chatnpc("<p,neutral>Through unfaltering dedication, attention to detail, oh, and I suppose there's the minor point that I got carried here by an eagle.");
+    ~chatplayer("<p,neutral>So in fact the eagle found you?");
+    ~chatnpc("<p,neutral>So it might appear to the amateur yes, and, well, I may have been a little lucky, but it's still a remarkable discovery, don't you think?");
+    ~chatplayer("<p,neutral>Amazing, but what do you intend to do now you've discovered it?");
+    ~chatnpc("<p,neutral>Well, there's all sorts to do. I need to observe its behavior patterns and document its feeding habits. The discovery is only just the beginning you know.");
+    ~chatplayer("<p,neutral>I think you're trapped.");
+}
+~chatnpc("<p,neutral>Well I think trapped is quite a negative way of looking at it. I will admit however that getting out of here may be a little tricky. I did have a plan, but unfortunately it didn't involve being stuck in this nest.");
+~chatplayer("<p,neutral>Could I help at all?");
+~chatnpc("<p,neutral>Actually I believe you could. I need to somehow trick the eagles into thinking I'm one of them. Could you fashion some sort of disguise for me?");
+~chatplayer("<p,neutral>What would that involve?");
+~chatnpc("<p,neutral>Well, you could go and speak to the fancy dress shop owner in Varrock. He can make anything if you give him the right materials. In fact, you should probably get a couple of disguises, one for each of us.");
+~chatplayer("<p,neutral>That's a good idea. There are plenty of feathers around here. I'll see what I can do.");
+~eagles_peak_set_progress(^eagles_peak_talk);

@@ -1,0 +1,66 @@
+// The silver feather's room (cache 786 map l30_76, level 2). W = the 2011 wiki quest page (oldid
+// 530126, spec step-silver-feather):
+// "A bit further north, a second tunnel leads into another dungeon room, this time with an empty
+// pedestal. Inspect the pedestal and a partial trail will appear. Follow the trail and inspect the
+// closest heap of rocks to the end of the trail. If you are correct, the trail from the pedestal is
+// shown to the heap of rocks, and a new partial trail starts. Repeat until the trail leads to an
+// opening in the wall. Click the tunnel in the wall now and a level 13 kebbit will attack. Once
+// you've killed it, take the silver feather and put it in the door."
+// "If for some reason you don't have the required Hunter Level (27 or higher) you wont be able to
+// see the trails and wont be able to get the silver feather."
+// Cache: the trail is varpbit eaglepeak_puzzle2_tracking (bits 23-25 of varp eaglepeak) read by the
+// multilocs eaglpeak_trail_segment*; the map places three kinds of heap (eaglepeak_hunting_trail_
+// spawn1, spawn2 and nine _spawn_dummy) and the opening (eaglepeak_kebbit_cavemid); the kebbit is npc
+// eaglepeak_uber_kebbit (level 13), the silver feather obj eaglepeak_crystal_feather2.
+// Derived: the map has one heap each of spawn1 (41,11) and spawn2 (47,15) between the pedestal (27,9)
+// and the opening (50,22), the rest are decoys, so the trail runs pedestal, spawn1, spawn2, opening:
+// the tracking value is 1 once the trail is started, 2 past spawn1 and 3 past spawn2.
+// No source found: the tracking values and trail-piece tiles (the trail's pieces are not placed in
+// the map, so no footprints are drawn), any message here (none are written), what a wrong heap
+// does (nothing), the tile it stands on (ours: a free one near the player), the kebbit's life points, attack and defence beyond its level 13, how long it
+// stays, and whether it drops the feather or the feather lies at the opening (ours: it drops it).
+
+// The pedestal starts the trail for a Hunter 27 or over.
+[oploc1,eaglepeak_dungeon_pedestal_puzzle2]
+if (stat(hunter) < 27) {
+    return;
+}
+if (%eaglepeak_puzzle2_tracking = 0) {
+    %eaglepeak_puzzle2_tracking = 1;
+}
+
+[oploc1,eaglepeak_hunting_trail_spawn1]
+if (%eaglepeak_puzzle2_tracking = 1) {
+    %eaglepeak_puzzle2_tracking = 2;
+}
+
+[oploc1,eaglepeak_hunting_trail_spawn2]
+if (%eaglepeak_puzzle2_tracking = 2) {
+    %eaglepeak_puzzle2_tracking = 3;
+}
+
+[oploc1,eaglepeak_hunting_trail_spawn_dummy]
+return;
+
+[oploc1,eaglepeak_hunting_trail_spawn_dummy2]
+return;
+
+[oploc1,eaglepeak_hunting_trail_spawn_dummy3]
+return;
+
+// The opening at the trail's end: the kebbit comes out and attacks.
+[oploc1,eaglepeak_kebbit_cavemid]
+if (%eaglepeak_puzzle2_tracking < 3) {
+    return;
+}
+if (npc_find(coord, eaglepeak_uber_kebbit, 10, 0) = true) {
+    return;
+}
+npc_add(map_findsquare(coord, 1, 2, ^map_findsquare_lineofsight), eaglepeak_uber_kebbit, 500);
+npc_setmode(opplayer2);
+
+// Killed: the silver feather.
+[ai_queue3,eaglepeak_uber_kebbit]
+// before npc_death, which removes the npc and its heroes
+obj_add(npc_coord, eaglepeak_crystal_feather2, 1, ^lootdrop_duration);
+gosub(npc_death);

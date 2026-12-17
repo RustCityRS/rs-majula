@@ -1,0 +1,90 @@
+// Eagles' Peak's costumes: the Fancy-dress shop owner (npc tailorp, Varrock) makes two eagle capes and
+// two fake beaks for 10 eagle feathers, swamp tar, yellow dye and 50 coins; Nickolaus takes one set.
+// Every line is the transcript's (T, revision 12242469 of "Transcript:Eagles' Peak"); the materials
+// and the 25 coins to replace a lost costume are the 2011 wiki's (W, oldid 530126, spec
+// step-eagle-disguise).
+// No source found: what the shop owner says when the 25-coin replacement is bought (the 50-coin lines
+// are reused with 25), a message when the pack is full (nothing happens), the "opposite side" of the nest
+// from Nickolaus (the hand-over is not distance-checked), Nickolaus's answer when only the worn set
+// is held, chat expressions (neutral, and the shop owner's from the shop's own script).
+
+// Reached from the shop owner's Talk-to at stage 20+ (his first lines are the shop script's).
+[label,eagles_peak_fancy_dress]
+~chatnpc("<p,happy>Now you look like someone who goes to a lot of fancy dress parties.");
+~chatplayer("<p,confused>Errr...what are you saying exactly?");
+~chatnpc("<p,happy>I'm just saying that perhaps you would like to peruse my selection of garments. Or, if that doesn't interest you, then maybe you have something else to offer? I'm always on the lookout for interesting or unusual new materials.");
+def_int $option = ~p_choice3("I think I might just leave the perusing for now thanks.", 1, "Okay, lets see what you've got then.", 2, "Well, specifically I'm after a couple of bird costumes.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>I think I might just leave the perusing for now, thanks.");
+    return;
+}
+if ($option = 2) {
+    ~chatplayer("<p,happy>Okay, lets see what you've got then.");
+    ~openshop_activenpc;
+    return;
+}
+~chatplayer("<p,neutral>Well, specifically I'm after a couple of bird costumes.");
+~chatnpc("<p,happy>Ah, an inspired choice. What kind of bird were you thinking of?");
+~chatplayer("<p,neutral>A giant eagle.");
+// The 2011 wiki: a lost costume is made again for 25 coins; the first pair costs 50.
+def_int $price = 50;
+if (%eaglepeak_quest >= ^eagles_peak_disguised) {
+    $price = 25;
+}
+if (inv_total(inv, hunting_eagle_feather) >= 10 & inv_total(inv, swamp_tar) >= 1 & inv_total(inv, yellowdye) >= 1 & inv_total(inv, coins) >= $price) {
+    ~chatplayer("<p,neutral>I've got the feathers and materials you requested. Can you make those giant eagle costumes for me now?");
+    ~chatnpc("<p,happy>Certainly. It'll also cost you <tostring($price)> gold pieces.");
+    ~chatplayer("<p,happy>Okay, here are the materials. Eagle me up.");
+    if (inv_freespace(inv) < 1) {
+        return;
+    }
+    inv_del(inv, hunting_eagle_feather, 10);
+    inv_del(inv, swamp_tar, 1);
+    inv_del(inv, yellowdye, 1);
+    inv_del(inv, coins, $price);
+    inv_add(inv, hunting_eagle_cape, 2);
+    inv_add(inv, hunting_fake_beak, 2);
+    ~chatnpc("<p,happy>There we go; two eagle costumes. You should be the envy of the entire party with those.");
+    ~chatplayer("<p,happy>Thanks.");
+    return;
+}
+~chatnpc("<p,neutral>Very interesting. Unfortunately I don't have any giant eagle costumes in stock at the moment. Of course if I had the materials I could make them for you.");
+~chatplayer("<p,neutral>What materials would you need?");
+~chatnpc("<p,neutral>Well, the main problem is that I'm fresh out of giant eagle feathers. I've been meaning to get onto my supplier about that for some time.");
+~chatplayer("<p,confused>Wait a second, you have a supplier? But I thought nobody knew where to find the nests?");
+~chatnpc("<p,neutral>Well, there was some chap in desert clothing. He said his name was Ali. He assured me they were giant eagle feathers, although when I come to think about it they were suspiciously similar to chicken feathers. Anyway, you're probably looking at about 10 giant eagle feathers, assuming you can find a nest. I'd also need some swamp tar to hold things together and some yellow dye for the beaks. Everything else I can supply myself.");
+~chatplayer("<p,neutral>I'll see what I can do.");
+
+// Nickolaus at stage 20: the disguise (worn or in the pack) and at 25 his wait.
+[label,eagles_peak_nickolaus_disguise]
+~chatplayer("<p,neutral>Hello Nickolaus, how are you getting on with your discoveries?");
+def_int $worn = 0;
+if (inv_getobj(worn, ^wearpos_back) = hunting_eagle_cape & inv_getobj(worn, ^wearpos_hat) = hunting_fake_beak) {
+    $worn = 1;
+}
+if ($worn = 0) {
+    ~chatnpc("<p,neutral>Wonderfully thank you, although I am still having just a little trouble convincing them to let me leave. I don't suppose you've managed to get that disguise I asked for yet?");
+    if (inv_total(inv, hunting_eagle_cape) < 1 | inv_total(inv, hunting_fake_beak) < 1) {
+        return;
+    }
+    ~chatplayer("<p,neutral>Yes, I have one right here.");
+} else {
+    ~chatnpc("<p,neutral>What's this, a young hatchling? Oh no, I hope it doesn't think I'm its dinner!");
+    ~chatplayer("<p,neutral>No, Nickolaus, it's me! I'm just in disguise!");
+    ~chatnpc("<p,neutral>You're sure...you're sure you're not going to eat me?");
+    ~chatplayer("<p,neutral>No of course not. You sent me to get you an eagle outfit remember? So you could get out of this nest?");
+    ~chatnpc("<p,neutral>Wow, that really is a very convincing disguise. Have you got one for me too?");
+    if (inv_total(inv, hunting_eagle_cape) < 1 | inv_total(inv, hunting_fake_beak) < 1) {
+        return;
+    }
+    ~chatplayer("<p,neutral>Yes, I have one right here.");
+}
+inv_del(inv, hunting_fake_beak, 1);
+inv_del(inv, hunting_eagle_cape, 1);
+~mesbox("You give Nickolaus a fake beak and an eagle feather cape.");
+~chatnpc("<p,neutral>Excellent, now there is no way the eagle will be able to tell me from one of its own. Now you run off, and I'll meet you back down at the camp site.");
+~eagles_peak_set_progress(^eagles_peak_disguised);
+
+[label,eagles_peak_nickolaus_waiting]
+~chatplayer("<p,neutral>I've given you the disguise you needed, can we go now?");
+~chatnpc("<p,neutral>Calm down. You must realize I can't leave just like that, this is far too amazing an opportunity. Just go down to the camp site and I'll meet you there.");

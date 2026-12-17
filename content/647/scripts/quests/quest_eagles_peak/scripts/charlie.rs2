@@ -1,0 +1,47 @@
+// Charlie, the zookeeper of Ardougne Zoo (2607,3264; npc 5138, cache 786 map n40_51).
+// Every line is the transcript's (T, revision 12242469).
+// No source found: any chathead expression (every line is neutral) and the menu's wording beyond
+// the one T quotes.
+[opnpc1,eaglepeak_zookeeper_charlie]
+switch_int (%eaglepeak_quest) {
+    case ^eagles_peak_not_started : @eagles_peak_charlie_start;
+    case ^eagles_peak_complete : @eagles_peak_charlie_done;
+    case default : @eagles_peak_charlie_progress;
+}
+
+[label,eagles_peak_charlie_start]
+~chatplayer("<p,neutral>Hi!");
+~chatnpc("<p,neutral>Yes, er, welcome to the zoo! I'm afraid I'm kind of busy right now; what was it you wanted?");
+def_int $option = ~p_choice2("Ah, you sound like someone who needs a quest doing!", 1, "Nothing, thanks.", 2);
+if ($option = 2) {
+    // No source found: the second option's text and what follows.
+    return;
+}
+if (stat(hunter) < 27) {
+    // No source found: Charlie's refusal text for a Hunter level under 27 (the wiki's requirement only).
+    return;
+}
+~chatplayer("<p,neutral>Ah, you sound like someone who needs a quest doing!");
+~chatnpc("<p,neutral>Actually, now that you come to mention it, you might be able to help me. A few weeks ago we had a delivery of a northern ferret. They're funny little creatures. Turns out they're tricksy little blighters too. Whilst we were unloading him from the cart he managed to escape his cage. What's more he gave the driver a nasty nip on the way out too. This was obviously a bit of a blow, you can't make a new attraction without any animals. We got in contact with one of our associates, a huntsman called Nickolaus, who agreed to capture us another. Funny thing is we haven't heard from him for some time now. I don't suppose you'd mind having a look for him?");
+~chatplayer("<p,neutral>Sure. Any idea where I should start looking?");
+~chatnpc("<p,neutral>Well the northern ferret is mostly found around the mountains just west of the Gnome Stronghold, so that would probably be a good place as any to start looking.");
+~chatplayer("<p,neutral>Okay, thanks.");
+~eagles_peak_set_progress(^eagles_peak_started);
+
+[label,eagles_peak_charlie_progress]
+~chatnpc("<p,neutral>Ah, hello again. Have you had any luck finding a clue as to Nickloaus' whereabouts yet?");
+if (%eaglepeak_quest < ^eagles_peak_ferret_caught | inv_total(inv, hunting_ferret) < 1) {
+    // No source found: what the player answers while the quest runs and no ferret is held.
+    return;
+}
+~chatplayer("<p,neutral>Yes I have actually. He'd been abducted by giant eagles, but I managed to rescue him. He's now gotten back to his hunting.");
+~chatnpc("<p,neutral>Giant eagles? What a strange notion. Well, regardless, if you've found him can you tell him to hurry up with that ferret.");
+~chatplayer("<p,neutral>Even better, I have a ferret right here for you.");
+~chatnpc("<p,neutral>You do? Ah, yes, wonderful, I never doubted you for a second. That'll make an excellent addition to the zoo.");
+// 2011's: the 2011 wiki (spec reward-3): the box trap stays with the player; the ferret goes.
+inv_del(inv, hunting_ferret, 1);
+queue(eagles_peak_quest_complete, 0, 0);
+
+[label,eagles_peak_charlie_done]
+~chatplayer("<p,neutral>Hi, how are you getting on with that ferret?");
+~chatnpc("<p,neutral>Well he seems to be just as vicious as the one we lost, but we're still very grateful for your help in acquiring him.");
