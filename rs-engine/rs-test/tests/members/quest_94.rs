@@ -963,12 +963,26 @@ fn fan(engine: &Engine, client: &HarnessClient) -> i32 {
 }
 
 fn at_fan(engine: &mut Engine, client: &mut HarnessClient, loc: &str, at: (u16, u16)) -> Conversation {
-    stand_by(engine, client, at, TANK_LEVEL);
+    if loc.starts_with("elem2_wind_pin") {
+        stand_in_reach(engine, client, at, TANK_LEVEL, pin_shape(loc));
+    } else {
+        stand_by(engine, client, at, TANK_LEVEL);
+    }
     search(engine, client, loc, at, 10)
 }
 
+/// The map's (width, length, angle, shape) of each pin: high and left are shape 10 at angle 2 (left is
+/// two long), low is a wall decoration (shape 4).
+fn pin_shape(pin: &str) -> (u8, u8, u8, i8) {
+    match pin {
+        "elem2_wind_pin_low_multi" => (1, 1, 2, 4),
+        "elem2_wind_pin_left_multi" => (1, 2, 2, 10),
+        _ => (1, 1, 2, 10),
+    }
+}
+
 fn on_pin(engine: &mut Engine, client: &mut HarnessClient, obj: &str, pin: &str, at: (u16, u16)) -> Conversation {
-    stand_by(engine, client, at, TANK_LEVEL);
+    stand_in_reach(engine, client, at, TANK_LEVEL, pin_shape(pin));
     use_on(engine, client, obj, pin, at, 6)
 }
 
