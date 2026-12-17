@@ -38,12 +38,21 @@ const LOCKER: (u16, u16) = (2965, 3198);
 const CELL: (u16, u16) = (3033, 2987);
 
 /// Cache 786's varbits of the cell: (name, base varp, start bit, end bit).
-const VARBITS: [(&str, &str, u32, u32); 5] = [
+const VARBITS: [(&str, &str, u32, u32); 14] = [
     ("rocko_tapped_pipe", "rocko_var_1", 25, 25),
     ("rocko_used_shirt", "rocko_var_1", 27, 27),
     ("rocko_perch_rock", "rocko_harry_hand_varp", 19, 22),
     ("rocko_ralph_position", "rocko_harry_hand_varp", 15, 16),
     ("rocko_had_bottle", "rocko_harry_hand_varp", 17, 17),
+    ("rocko_brain_quest", "rocko_var_2", 0, 4),
+    ("rocko_brain_bar_drunk", "rocko_var_2", 5, 9),
+    ("rocko_brain_bar_beard", "rocko_var_2", 10, 10),
+    ("rocko_brain_bar_moustache", "rocko_var_2", 11, 11),
+    ("rocko_brain_bar_monocle", "rocko_var_2", 12, 12),
+    ("rocko_brain_bar_curly", "rocko_var_2", 13, 13),
+    ("rocko_brain_bar_straight", "rocko_var_2", 14, 14),
+    ("rocko_brain_bar_paid", "rocko_var_2", 30, 30),
+    ("rocko_brain_taken_items", "rocko_var_2", 31, 31),
 ];
 
 fn raw_var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
@@ -1400,6 +1409,93 @@ fn diving_from_the_pier_swims_to_karamja_and_loses_the_items() {
         assert!(!wears(engine, &client, 4, "rocko_prison_top"));
         // Out before Ralph was told: the arrest starts again.
         assert_eq!(stage(engine, &client), 11);
+        no_errors(engine);
+    });
+}
+
+const DISGUISES: [(&str, &str); 5] = [
+    ("rocko_brain_fake_beard", "rocko_brain_bar_beard"),
+    ("rocko_brain_fake_mustache", "rocko_brain_bar_moustache"),
+    ("rocko_brain_monocle", "rocko_brain_bar_monocle"),
+    ("rocko_brain_curly_wig", "rocko_brain_bar_curly"),
+    ("rocko_brain_straight_wig", "rocko_brain_bar_straight"),
+];
+
+const ASK_RUM: &str = "I'll have a shot of Braindeath's finest 'rum' please!";
+const ROUND: &str = "I'll have a drink... and you have one too!";
+const DEMAND: &str = "Excuse me, sir. Do you have any Braindeath 'rum' today?";
+
+#[test]
+fn braindeath_disguises_the_barman_loop_the_order_and_the_mark() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ro_brain", 31);
+        seasoned(engine, &client);
+        let t = talk_near(engine, &mut client, "captain_braindeath", &[]);
+        says(
+            &t,
+            &[
+                "Come back fer more 'rum', eh?",
+                "This'll need some sneakin' and I got a big bag of disguises ye can use. I'm sure they'll come in handy on a sneaky mission like this.",
+            ],
+        );
+        for (disguise, _) in DISGUISES {
+            assert_eq!(held(engine, &client, disguise), 1, "{disguise}");
+        }
+        assert_eq!(var(engine, &client, "rocko_brain_quest"), 1);
+        assert_eq!(var(engine, &client, "rocko_brain_taken_items"), 1);
+
+        // The barman refuses the 'rum' until five ask.
+        let coin = id(engine, "obj", "coins");
+        inv_named(engine, &client, "inv").set(20, coin, 100);
+        let t = talk_near(engine, &mut client, "rustyanchor_bartender", &[ASK_RUM]);
+        says(&t, &["Five would do it."]);
+        assert_eq!(var(engine, &client, "rocko_brain_quest"), 2);
+
+        // Five rounds, the sixth refused.
+        let coins = held(engine, &client, "coins");
+        for round in 1..=5 {
+            let t = talk_near(engine, &mut client, "rustyanchor_bartender", &[ROUND]);
+            assert_eq!(var(engine, &client, "rocko_brain_bar_drunk"), round);
+            assert!(!t.texts.is_empty());
+        }
+        assert_eq!(held(engine, &client, "beer"), 5);
+        assert_eq!(held(engine, &client, "coins"), coins - 20);
+        let t = talk_near(engine, &mut client, "rustyanchor_bartender", &[ROUND]);
+        says(&t, &["Shure. I must have a cold or something, 'cos I feel very unsteady."]);
+        assert_eq!(var(engine, &client, "rocko_brain_bar_drunk"), 5);
+
+        // The five disguises.
+        for (disguise, bit) in DISGUISES {
+            assert_eq!(var(engine, &client, bit), 0);
+            wear(engine, &client, 0, disguise);
+            let t = talk_near(engine, &mut client, "rustyanchor_bartender", &[DEMAND]);
+            says(
+                &t,
+                &["What? Braindeath 'rum'? No, we don't. Sorry, I didn't think there was much demand."],
+            );
+            assert_eq!(var(engine, &client, bit), 1, "{disguise}");
+            clear(engine, &client, "worn");
+        }
+        assert_eq!(var(engine, &client, "rocko_brain_quest"), 3);
+
+        // Out of disguise: the order.
+        let t = talk_near(engine, &mut client, "rustyanchor_bartender", &[]);
+        says(&t, &["There is 20 gold in it for you, if you hurry."]);
+        assert_eq!(var(engine, &client, "rocko_brain_quest"), 4);
+        assert_eq!(held(engine, &client, "rocko_brain_order"), 1);
+
+        let t = talk_near(engine, &mut client, "captain_braindeath", &[]);
+        says(&t, &["And here's my mark."]);
+        assert_eq!(held(engine, &client, "rocko_brain_order"), 0);
+        assert_eq!(held(engine, &client, "rocko_brain_mark"), 1);
+        assert_eq!(var(engine, &client, "rocko_brain_quest"), 5);
+
+        let before = held(engine, &client, "coins");
+        let t = talk_near(engine, &mut client, "rustyanchor_bartender", &[]);
+        says(&t, &["That's great! Here's the gold I promised you."]);
+        assert_eq!(held(engine, &client, "coins"), before + 20);
+        assert_eq!(var(engine, &client, "rocko_brain_bar_paid"), 1);
         no_errors(engine);
     });
 }
