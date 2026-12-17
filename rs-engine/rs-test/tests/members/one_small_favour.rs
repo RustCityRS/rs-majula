@@ -155,6 +155,7 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, npc: &str) {
 fn talk(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&str]) -> Conversation {
     click(engine, client, npc);
     let talk = converse(engine, client, choices, 300);
+    eprintln!("TALK {npc} alive={} texts={:?} msgs={:?}", engine.harness_player(client.pid).is_some(), talk.texts, talk.messages);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
 }
