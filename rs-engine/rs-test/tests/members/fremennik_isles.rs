@@ -922,10 +922,15 @@ fn second_show_and_report() {
             engine.cycle();
             client.packets();
         }
+        let mut t = Conversation::default();
         for com in [2, 4, 6, 8, 10] {
-            button(engine, &mut client, com);
+            let b = button(engine, &mut client, com);
+            t.texts.extend(b.texts);
+            t.messages.extend(b.messages);
         }
-        let t = watch(engine, &mut client, 20);
+        let b = watch(engine, &mut client, 20);
+        t.texts.extend(b.texts);
+        t.messages.extend(b.messages);
         assert_eq!(stage(engine, &client), ENTERTAINED2, "{:?}", t.texts);
         says(&t, &["Well, thank you, that was much better than the last jester."]);
 
