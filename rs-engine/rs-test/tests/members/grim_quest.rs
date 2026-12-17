@@ -1049,3 +1049,125 @@ fn the_investigation_talks_go_miazrqa_then_rupert() {
         no_errors(engine);
     });
 }
+
+// ---- part 6: Sylas's beans and the beanstalk ----
+
+/// The earth mound's loc (l45_53, 0 41 32) and the tile beside it.
+const MOUND: (u16, u8, u16) = (2921, 0, 3424);
+
+/// `grim_stalk_state`: bits 14-17 of `grim_second`.
+fn stalk(engine: &Engine, client: &HarnessClient) -> i32 {
+    bits(engine, client, "grim_second", 14, 4)
+}
+
+/// Uses the item in backpack `slot` on the mound's multiloc.
+fn use_on_stalk(engine: &mut Engine, client: &mut HarnessClient, slot: u16, item: &str) {
+    let id = engine.cache.locs.get_by_debugname("grim_beanstalk_multi").unwrap().id;
+    let obj = grim_obj(engine, item);
+    client.op_loc_t(MOUND.0, MOUND.2, id, BACKPACK, slot, obj);
+    settle(engine, client, 10);
+    no_errors(engine);
+}
+
+/// T "Spilling the beans": with feather given and the helmet in hand Sylas takes it, tells the
+/// legend and gives the beans.
+#[test]
+fn sylas_takes_the_helmet_and_gives_the_beans() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_beans");
+        set_stage(engine, &client, STARTED);
+        set_bits(engine, &client, "grim_second", 22, 1, 1);
+        set_bits(engine, &client, "grim_second", 23, 1, 1);
+        set_dwarfquest(engine, &client, 9);
+        give(engine, &client, 0, "grim_helmet", 1);
+        settle(engine, &mut client, 1);
+        let t = talk(engine, &mut client, &[]);
+        says(
+            &t,
+            &[
+                "I managed to get Rupert's helmet for you.",
+                "Actually, the beans are almost worthless.",
+                "A golden goblin?",
+                "Oh, well done! You do pay attention! Good luck!",
+                "Thanks...I think I'm going to need it.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "grim_helmet"), 0, "Sylas took the helmet");
+        assert_eq!(held(engine, &client, "grim_beans"), 1, "the beans");
+
+        // After planting.
+        set_bits(engine, &client, "grim_second", 14, 4, 2);
+        let t = talk(engine, &mut client, &[]);
+        says(&t, &["I've grown the beans into a huge stalk, as you asked.", "I think a big giant has it at the top of the stalk."]);
+        no_errors(engine);
+    });
+}
+
+/// W: beans in the earth mound with a seed dibber, then water; the signpost reads.
+#[test]
+fn the_beans_are_planted_and_watered_into_a_stalk() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_plant");
+        set_stage(engine, &client, STARTED);
+        requirements(engine, &client, None);
+        stand(engine, &mut client, 2918, 0, 3424);
+        assert_eq!(stalk(engine, &client), 0);
+        let t = click_loc(engine, &mut client, 1, (2920, 0, 3424), "grim_signpost", &[]);
+        says(&t, &["This earth mound has been magically prepared. Please keep off. Farming strictly prohibited. You have been warned!"]);
+
+        // No dibber: nothing happens.
+        give(engine, &client, 1, "grim_beans", 1);
+        give(engine, &client, 2, "watering_can_8", 1);
+        settle(engine, &mut client, 1);
+        use_on_stalk(engine, &mut client, 1, "grim_beans");
+        assert_eq!(stalk(engine, &client), 0, "no dibber, no planting");
+        give(engine, &client, 0, "dibber", 1);
+        settle(engine, &mut client, 1);
+        use_on_stalk(engine, &mut client, 1, "grim_beans");
+        assert_eq!(stalk(engine, &client), 1, "planted");
+        assert_eq!(held(engine, &client, "grim_beans"), 0);
+        use_on_stalk(engine, &mut client, 2, "watering_can_8");
+        assert_eq!(stalk(engine, &client), 2, "watered into a stalk");
+        assert_eq!(held(engine, &client, "watering_can_7"), 1, "the can lost a dose");
+
+        // 59 Agility to climb: 58 stays below.
+        requirements(engine, &client, Some(AGILITY));
+        click_quick(engine, &mut client, 1, MOUND, "grim_beanstalk_multi");
+        assert_eq!(pos(engine, &client).1, 0, "58 Agility stays below");
+        assert!(pos(engine, &client).0 < 2100, "still at the mound");
+        requirements(engine, &client, None);
+        click_quick(engine, &mut client, 1, MOUND, "grim_beanstalk_multi");
+        let (x, _, z) = pos(engine, &client);
+        assert!((2112..2176).contains(&x) && (5504..5568).contains(&z), "in the clouds: {:?}", pos(engine, &client));
+    });
+}
+
+/// W: a shrinking potion on the stalk, then any hatchet fells it.
+#[test]
+fn the_stalk_is_shrunk_and_chopped_down() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_chop");
+        set_stage(engine, &client, STARTED);
+        requirements(engine, &client, None);
+        stand(engine, &mut client, 2918, 0, 3424);
+        set_bits(engine, &client, "grim_second", 14, 4, 2);
+        give(engine, &client, 0, "grim_shrinking_potion", 1);
+        settle(engine, &mut client, 1);
+        // Not yet shrunk: the hatchet does nothing.
+        give(engine, &client, 1, "bronze_axe", 1);
+        click_quick(engine, &mut client, 3, MOUND, "grim_beanstalk_multi");
+        assert_eq!(stalk(engine, &client), 2);
+        use_on_stalk(engine, &mut client, 0, "grim_shrinking_potion");
+        assert_eq!(stalk(engine, &client), 3, "shrunk");
+        assert_eq!(held(engine, &client, "grim_shrinking_potion"), 0);
+        assert_eq!(held(engine, &client, "vial_empty"), 1);
+        click_quick(engine, &mut client, 3, MOUND, "grim_beanstalk_multi");
+        settle(engine, &mut client, 8);
+        assert_eq!(stalk(engine, &client), 4, "felled");
+        assert_eq!(bits(engine, &client, "grim_main", 8, 1), 1, "grim_stalk_cut");
+        no_errors(engine);
+    });
+}
