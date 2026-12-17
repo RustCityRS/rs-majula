@@ -803,3 +803,196 @@ fn harness_stat(engine: &mut Engine, pid: u16, stat: usize, level: i32) {
     player.stats.levels[stat] = level as u8;
     player.stats.base_levels[stat] = level as u8;
 }
+
+// ---- Part 4: the brazier, the dream, the dice and numerator games, the My Life book ----
+
+const DREAM_X: u16 = 27 * 64;
+const DREAM_Z: u16 = 79 * 64;
+
+fn wear(engine: &mut Engine, pid: u16, slot: u16, name: &str) {
+    let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+    let obj = obj_id(engine, name);
+    engine.harness_player_mut(pid).unwrap().invs.get_mut(&worn).unwrap().set(slot, obj, 1);
+}
+
+fn loc_named(engine: &Engine, name: &str) -> rs_ver::TypeId {
+    engine.cache.locs.get_by_debugname(name).unwrap().id
+}
+
+fn square(engine: &Engine, pid: u16) -> (u16, u16, u8) {
+    let c = engine.harness_player(pid).unwrap().pathing.coord;
+    (c.x() / 64, c.z() / 64, c.y())
+}
+
+/// A player at the end of the prep (stage 180) beside the giant brazier, holding the potion, kindling and a
+/// tinderbox; `dressed` puts the eight Lunar parts on and the staff in hand.
+fn at_brazier(engine: &mut Engine, who: &str, dressed: bool) -> (HarnessClient, u16) {
+    engine.harness_reset();
+    let client = engine.harness_login_returning(who).expect("login");
+    engine.cycle();
+    let pid = client.pid;
+    set_varp(engine, pid, "lunar_quest", 180);
+    if dressed {
+        for (slot, piece) in [
+            "lunar_helmet",
+            "lunar_cape",
+            "lunar_amulet",
+            "lunar_moonclan_liminal_staff",
+            "lunar_torso",
+            "lunar_legs",
+            "lunar_gloves",
+            "lunar_boots",
+            "lunar_ring",
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            wear(engine, pid, slot as u16, piece);
+        }
+    }
+    give(engine, pid, 0, "lunar_moonclan_liminal_vial_full");
+    give(engine, pid, 1, "lunar_moonclan_kindling");
+    give(engine, pid, 2, "tinderbox");
+    go_to(engine, pid, 32 * 64 + 24, 0, 61 * 64 + 7);
+    let mut client = client;
+    client.packets();
+    (client, pid)
+}
+
+fn light_and_burn(engine: &mut Engine, client: &mut HarnessClient, pid: u16) {
+    let brazier = loc_named(engine, "lunar_moonclan_brazier_multi");
+    let (bx, bz) = (32 * 64 + 24, 61 * 64 + 7);
+    let (tinder, soaked) = (obj_id(engine, "tinderbox"), obj_id(engine, "lunar_moonclan_kindling_soaked"));
+    client.op_loc_t(bx, bz, brazier, BACKPACK, 2, tinder);
+    for _ in 0..4 {
+        engine.cycle();
+    }
+    let slot = slot_of(engine, pid, "lunar_moonclan_kindling_soaked");
+    client.op_loc_t(bx, bz, brazier, BACKPACK, slot, soaked);
+    for _ in 0..6 {
+        engine.cycle();
+    }
+}
+
+fn roll(engine: &mut Engine, client: &mut HarnessClient, die: u16, x: u16, z: u16) {
+    let loc = loc_named(engine, &format!("quest_lunar_dice_{die}up_multi"));
+    client.op_loc(1, DREAM_X + x, DREAM_Z + z, loc);
+    for _ in 0..3 {
+        engine.cycle();
+    }
+}
+
+#[test]
+fn lunar_diplomacy_the_brazier_needs_the_worn_clothes_and_the_soaked_kindling() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, pid) = at_brazier(engine, "lunar_d1", false);
+        use_on_item(engine, &mut client, 0, "lunar_moonclan_liminal_vial_full", 1, "lunar_moonclan_kindling");
+        assert_eq!(held(engine, pid, "lunar_moonclan_kindling_soaked"), 1, "the potion soaks the kindling");
+        assert_eq!(held(engine, pid, "lunar_moonclan_liminal_vial_empty"), 1, "the vial is emptied");
+        light_and_burn(engine, &mut client, pid);
+        assert_eq!(square(engine, pid).0, 32, "the clothes are not on: no dream");
+        assert_eq!(held(engine, pid, "lunar_moonclan_kindling_soaked"), 1, "the kindling is kept");
+    });
+}
+
+#[test]
+fn lunar_diplomacy_the_dream_the_dice_the_numerator_and_the_book() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, pid) = at_brazier(engine, "lunar_d2", true);
+        use_on_item(engine, &mut client, 0, "lunar_moonclan_liminal_vial_full", 1, "lunar_moonclan_kindling");
+        light_and_burn(engine, &mut client, pid);
+        assert_eq!(varbit(engine, pid, "lunar_brazier_lit"), 1, "the tinderbox lights the brazier");
+        assert_eq!(square(engine, pid), (27, 79, 2), "the burning kindling carries the player to the dream");
+        assert_eq!(varbit(engine, pid, "lunar_pt3_indream"), 1);
+        assert_eq!(held(engine, pid, "lunar_moonclan_kindling_soaked"), 0, "the kindling is burnt");
+
+        // The Ethereal Man: first meeting, then (nothing learnt yet) the question.
+        let (man, mx, mlevel, mz) = npc_in(engine, "lunar_moon_dream_man", 27, 79);
+        assert_eq!(mlevel, 2);
+        go_to(engine, pid, mx, mlevel, mz);
+        let talk = chat(engine, &mut client, man, &[]);
+        assert!(talk.said("Don't you know, you're in the land of your own dreams!"), "{:?}", talk.texts);
+        assert_eq!(varbit(engine, pid, "lunar_spoken_centre"), 1);
+
+        // The dice platform carries the player across.
+        go_to(engine, pid, DREAM_X + 23, 2, DREAM_Z + 24);
+        client.op_loc(1, DREAM_X + 23, DREAM_Z + 24, loc_named(engine, "quest_lunar_spring_dice_multi"));
+        for _ in 0..4 {
+            engine.cycle();
+        }
+        let c = engine.harness_player(pid).unwrap().pathing.coord;
+        assert!((c.x() as i32 - (DREAM_X as i32 + 7)).abs() <= 2 && (c.z() as i32 - (DREAM_Z as i32 + 13)).abs() <= 2, "at the dice platform, not {},{}", c.x(), c.z());
+
+        // Ethereal Fluke: the first talk names a number and sets the dice out (1 1 2 2 3 3).
+        let (fluke, fx, flevel, fz) = npc_in(engine, "lunar_moon_dream_dice_game_man", 27, 79);
+        go_to(engine, pid, fx, flevel, fz);
+        let talk = chat(engine, &mut client, fluke, &[]);
+        assert!(talk.said("The number you want is:"), "{:?}", talk.texts);
+        let target = varbit(engine, pid, "lunar_dice_curnum");
+        assert!((20..=30).contains(&target), "the number is between 20 and 30, not {target}");
+        // Four rounds won; the last number is 22 (6 6 2 2 3 3).
+        set_varbit(engine, pid, "lunar_dice_prog", 4);
+        set_varbit(engine, pid, "lunar_dice_curnum", 22);
+        go_to(engine, pid, DREAM_X + 7, 2, DREAM_Z + 8);
+        roll(engine, &mut client, 1, 7, 8); // 6 1 2 2 3 3 = 17: not yet
+        assert_eq!(varbit(engine, pid, "lunar_dice_prog"), 4, "a wrong total wins nothing");
+        roll(engine, &mut client, 2, 4, 4); // 6 6 2 2 3 3 = 22
+        assert_eq!(varbit(engine, pid, "lunar_dice_prog"), 5, "the right total wins the round, and the game");
+        let talk = chat(engine, &mut client, fluke, &[]);
+        assert!(talk.said("You've done it! Good work."), "{:?}", talk.texts);
+        assert_eq!(square(engine, pid), (27, 79, 2));
+        let c = engine.harness_player(pid).unwrap().pathing.coord;
+        assert!((c.x() as i32 - (DREAM_X as i32 + 33)).abs() <= 6, "sent back to the middle, not {},{}", c.x(), c.z());
+
+        // The numerator: a wrong answer gives another sequence; the right two win.
+        go_to(engine, pid, DREAM_X + 59, 2, DREAM_Z + 11);
+        let (numer, nx, nlevel, nz) = npc_in(engine, "lunar_moon_dream_numbers_game_man", 27, 79);
+        go_to(engine, pid, nx, nlevel, nz);
+        let talk = chat(engine, &mut client, numer, &[]);
+        assert!(talk.said("127369186!"), "{:?}", talk.texts);
+        assert_eq!(varbit(engine, pid, "lunar_num_intro"), 1);
+        let press = |engine: &mut Engine, client: &mut HarnessClient, digit: u16, x: u16, z: u16| {
+            let loc = loc_named(engine, &format!("lunar_dream_number_{digit}"));
+            client.op_loc(1, DREAM_X + x, DREAM_Z + z, loc);
+            for _ in 0..3 {
+                engine.cycle();
+            }
+        };
+        // Sequence 0 1 3 4 -> 6 7 (the first of the sixteen, index 1 in the varbit).
+        set_varbit(engine, pid, "lunar_num_curseq", 1);
+        set_varbit(engine, pid, "lunar_pt3_num_seq_n", 0);
+        set_varbit(engine, pid, "lunar_num_prog", 4);
+        press(engine, &mut client, 5, 53, 5);
+        assert_ne!(varbit(engine, pid, "lunar_num_curseq"), 1, "a wrong answer brings another sequence");
+        assert_ne!(varbit(engine, pid, "lunar_num_curseq"), 0);
+        assert_eq!(varbit(engine, pid, "lunar_num_prog"), 4);
+        set_varbit(engine, pid, "lunar_num_curseq", 1);
+        set_varbit(engine, pid, "lunar_pt3_num_seq_n", 0);
+        press(engine, &mut client, 6, 52, 7);
+        press(engine, &mut client, 7, 53, 9);
+        assert_eq!(varbit(engine, pid, "lunar_num_prog"), 5, "the right two numbers win");
+        let talk = chat(engine, &mut client, numer, &[]);
+        assert!(talk.said("That's it!"), "{:?}", talk.texts);
+
+        // Back with the Man: both lessons are debriefed.
+        go_to(engine, pid, mx, mlevel, mz);
+        let talk = chat(engine, &mut client, man, &[]);
+        assert!(talk.said("Have you learnt anything?"), "{:?}", talk.texts);
+        assert!(talk.said("Spot on."), "{:?}", talk.texts);
+        assert!(talk.said("Exactly."), "{:?}", talk.texts);
+        assert_eq!(varbit(engine, pid, "lunar_dice_prog"), 6, "the dice lesson is told");
+        assert_eq!(varbit(engine, pid, "lunar_num_prog"), 6, "the numbers lesson is told");
+
+        // The My Life book wakes the player at the brazier.
+        go_to(engine, pid, DREAM_X + 31, 2, DREAM_Z + 31);
+        client.op_loc(1, DREAM_X + 31, DREAM_Z + 31, loc_named(engine, "lunar_dream_dream_plinth"));
+        for _ in 0..6 {
+            engine.cycle();
+        }
+        assert_eq!(square(engine, pid), (32, 61, 0), "the book returns the player to the brazier");
+        assert_eq!(varbit(engine, pid, "lunar_pt3_indream"), 0);
+        assert_eq!(varbit(engine, pid, "lunar_brazier_lit"), 0);
+    });
+}
