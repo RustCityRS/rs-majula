@@ -638,3 +638,55 @@ fn the_woodcutting_wall_pays_20000_xp_once() {
         assert!(engine.script_errors.take().is_empty());
     });
 }
+
+// ---- Part 6: the three snow imps and the enchanted stones ----
+
+#[test]
+fn imps_enchant_the_stones() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_imps");
+        // The imps are spawned: Marvin, Marius and Benny.
+        for imp in ["motwl_imp_1", "motwl_imp_2", "motwl_imp_3"] {
+            let id = engine.cache.npcs.get_by_debugname(imp).unwrap().id;
+            assert!(
+                engine
+                    .npc_list
+                    .npcs
+                    .iter()
+                    .flatten()
+                    .any(|n| n.npc.uid.id() == id),
+                "{imp} is spawned"
+            );
+        }
+        // Stage 40 with the stones: talking to an imp runs the scripted talk.
+        set_varp_1365(engine, &client, 40 | (7 << 7));
+        give(engine, &client, &["motwl_yeti_dung"]);
+        let talk = talk_with(engine, &mut client, "motwl_imp_1", &[]);
+        assert!(talk.said("We's snow imps!"), "{:?}", talk.texts);
+        assert!(talk.said("The dung is enchanted"), "{:?}", talk.texts);
+        assert!(talk.said("Teach that explorer a good lesson."), "{:?}", talk.texts);
+        assert_eq!(count_of(engine, &client, "motwl_yeti_dung"), 0);
+        assert_eq!(count_of(engine, &client, "motwl_yeti_dung_enchanted"), 1);
+        assert_eq!(main_stage(engine, &client), 50);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn the_exit_portal_keeps_the_enchanted_stones() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_keep");
+        set_varp_1365(engine, &client, 50);
+        give(engine, &client, &["motwl_yeti_dung_enchanted"]);
+        engine.harness_telejump(client.pid, 2048 + 23, 0, 5760 + 43);
+        settle(engine, &mut client, 3);
+        let loc = loc_id(engine, "motwl_exit_portal");
+        client.op_loc(1, 2048 + 22, 5760 + 43, loc);
+        settle(engine, &mut client, 10);
+        assert_eq!(coord_of(engine, &client), (3072 + 29, 0, 9536 + 36));
+        assert_eq!(count_of(engine, &client, "motwl_yeti_dung_enchanted"), 1);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
