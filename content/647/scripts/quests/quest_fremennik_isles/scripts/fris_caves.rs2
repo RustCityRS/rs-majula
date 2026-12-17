@@ -62,7 +62,7 @@ p_telejump(0_36_60_60_53);
 [proc,fris_kills]()(int)
 return(calc(%fris_task % 16));
 
-[proc,fris_troll_kill]()
+[queue,fris_troll_kill]
 if (%fris_quest ! ^fris_cave_entered) {
     return;
 }
@@ -74,7 +74,7 @@ if (~fris_kills >= 10) {
 
 [label,fris_troll_death]
 if (npc_findhero = ^true) {
-    ~fris_troll_kill;
+    queue(fris_troll_kill, 0, 0);
 }
 gosub(npc_default_death);
 
