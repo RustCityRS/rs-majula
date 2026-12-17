@@ -122,7 +122,8 @@ fn talk_once(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices
     t.messages.extend(rest.messages);
     t.packets.extend(rest.packets);
     t.timed.extend(rest.timed);
-    t.unanswered = rest.unanswered;
+    // The probe may have consumed the box's texts, so an all-blank leftover is not a real question.
+    t.unanswered = rest.unanswered.filter(|u| u.iter().any(|l| !l.is_empty()));
     t
 }
 
@@ -578,15 +579,23 @@ fn drinking_the_potion_enters_the_mind_and_unscrambling_it_arrests_jessika() {
         let mut hole = 1u16;
         for slot in [2u16, 5, 8, 7, 6, 3, 0, 1, 4] {
             let (nid, x, z) = slide_at(engine, ox, oz, slot).unwrap_or_else(|| panic!("a block on slot {slot} (hole {hole})"));
-            engine.harness_telejump(client.pid, x - 1, level, z);
-            settle(engine, &mut client, 2);
-            let diag = {
-                let p = engine.harness_player(client.pid).unwrap();
-                format!("delayed {} in build area {} player {:?} npc {x},{z} nid {nid}", p.state.delayed, p.build_area.npcs.contains(nid), p.pathing.coord)
-            };
-            client.op_npc(1, nid);
-            let seen = converse(engine, &mut client, &[], 8);
-            assert!(slide_at(engine, ox, oz, hole).is_some(), "the block on slot {slot} slid into slot {hole}; errors {:?}; chat {:?}; {diag}", engine.script_errors.take(), seen.messages);
+            // Stand beside the block: another block may fill the west tile, so try the other sides.
+            let mut seen = None;
+            let mut diag = String::new();
+            for (dx, dz) in [(-1i32, 0i32), (1, 0), (0, 1), (0, -1)] {
+                engine.harness_telejump(client.pid, (x as i32 + dx) as u16, level, (z as i32 + dz) as u16);
+                settle(engine, &mut client, 2);
+                diag = {
+                    let p = engine.harness_player(client.pid).unwrap();
+                    format!("delayed {} in build area {} player {:?} npc {x},{z} nid {nid}", p.state.delayed, p.build_area.npcs.contains(nid), p.pathing.coord)
+                };
+                client.op_npc(1, nid);
+                seen = Some(converse(engine, &mut client, &[], 8));
+                if slide_at(engine, ox, oz, hole).is_some() {
+                    break;
+                }
+            }
+            assert!(slide_at(engine, ox, oz, hole).is_some(), "the block on slot {slot} slid into slot {hole}; errors {:?}; chat {:?}; {diag}", engine.script_errors.take(), seen.map(|c| c.messages));
             hole = slot;
         }
         converse(engine, &mut client, &[], 600);
