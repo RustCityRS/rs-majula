@@ -680,8 +680,9 @@ fn use_loc(
         settle(engine, client, 8);
         let before = (stage(engine, client), player_at(engine, client));
         client.op_loc(1, x, z, loc);
-        for _ in 0..10 {
+        for i in 0..10 {
             engine.cycle();
+            assert!(engine.harness_player(client.pid).is_some(), "DBG gone in use_loc from {ax},{az} cycle {i} for {name}");
             let packets = client.packets();
             out.texts
                 .extend(settexts(&packets).into_iter().map(|(_, t)| t));
@@ -891,25 +892,25 @@ fn the_button_opens_the_blast_doors() {
         let mut client = login(engine, "rak_doors", LYRICS, true);
 
         let t = use_loc(engine, &mut client, BLAST_DOOR, None);
-        eprintln!("DBG step 2 alive={}", engine.harness_player(client.pid).is_some());
+        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 2");
         assert!(
             t.messages.iter().any(|m| m.contains("Nothing interesting happens.")),
             "shut: {:?}",
             t.messages
         );
-        eprintln!("DBG step 3 alive={}", engine.harness_player(client.pid).is_some());
+        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 3");
         set_low_byte(engine, &client, "peng_rak_main", ASLEEP);
-        eprintln!("DBG step 4 alive={}", engine.harness_player(client.pid).is_some());
+        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 4");
         use_loc(engine, &mut client, BUTTON, None);
-        eprintln!("DBG step 5 alive={}", engine.harness_player(client.pid).is_some());
+        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 5");
         assert_eq!(stage(engine, &client), DOORS_OPEN);
-        eprintln!("DBG step 6 alive={}", engine.harness_player(client.pid).is_some());
+        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 6");
         use_loc(engine, &mut client, BLAST_DOOR, None);
-        eprintln!("DBG step 7 alive={}", engine.harness_player(client.pid).is_some());
+        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 7");
         assert_eq!(player_at(engine, &client).1, 10410, "through the doors");
-        eprintln!("DBG step 8 alive={}", engine.harness_player(client.pid).is_some());
+        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 8");
         no_errors(engine);
-        eprintln!("DBG step 9 alive={}", engine.harness_player(client.pid).is_some());
+        assert!(engine.harness_player(client.pid).is_some(), "DBG gone at step 9");
     });
 }
 
