@@ -1,0 +1,102 @@
+// Elemental Workshop II, part 6: the extractor, the mind bar, and the mind helmet and shield.
+// Sources: the runescape.wiki Transcript of Elemental Workshop II ("Making the mind bar",
+// "Smithing the mind helmet"), the quest_94.toml steps "step-finishing-up" and the rewards, and the
+// cache locs (elem_extractor_gun is a multiloc on the cache varbit elemental_quest_2_mind_jig:
+// 0 elem_extractor_gun_no_bar, 1 elem_extractor_gun_bar, 2 elem_extractor_gun_bar_mind; the hat
+// elem_extractor_hat has "Operate"; the body doors elem2_door_body(_l) have "Open"). The mind
+// doors open through the shared door scripts (their cache category).
+
+// The body door cannot be opened yet.
+[oploc1,elem2_door_body]
+mes("The door is locked.");
+
+[oploc1,elem2_door_body_l]
+mes("The door is locked.");
+
+// The primed bar goes under the device; anything else is refused.
+[label,elem2_extractor_use]
+if (last_useitem = elem_primed_bar & %elemental_quest_2_mind_jig = 0) {
+    inv_del(inv, elem_primed_bar, 1);
+    %elemental_quest_2_mind_jig = 1;
+    ~objbox(elem_primed_bar, "You place the primed bar under the device.", 250, 0, 0);
+    return;
+}
+if (last_useitem = elem_mind_bar) {
+    ~objbox(elem_mind_bar, "The bar is fully charged.", 250, 0, 0);
+    return;
+}
+if (last_useitem = elem_primed_bar) {
+    ~displaymessage(^dm_default);
+    return;
+}
+mes("I don't think the device is made for that.");
+
+[oplocu,elem_extractor_gun_no_bar] @elem2_extractor_use;
+[oplocu,elem_extractor_gun_bar] @elem2_extractor_use;
+[oplocu,elem_extractor_gun_bar_mind] @elem2_extractor_use;
+
+// Taking the bar from the gun: the mind bar, or the primed bar back (the cache gives both gun
+// forms the "Take-from" option; the primed bar coming back is our own reading, For-Tyler list).
+[label,elem2_extractor_take]
+def_obj $obj = elem_primed_bar;
+def_string $line = "You take the primed bar.";
+if (%elemental_quest_2_mind_jig = 2) {
+    $obj = elem_mind_bar;
+    $line = "You take the elemental mind bar.";
+}
+%elemental_quest_2_mind_jig = 0;
+if (inv_freespace(inv) = 0) {
+    obj_add(coord, $obj, 1, ^lootdrop_duration);
+    ~objbox($obj, $line, 250, 0, 0);
+    return;
+}
+inv_add(inv, $obj, 1);
+~objbox($obj, $line, 250, 0, 0);
+
+[oploc1,elem_extractor_gun_bar] @elem2_extractor_take;
+[oploc1,elem_extractor_gun_bar_mind] @elem2_extractor_take;
+
+// Sitting in the chair: a primed bar becomes a mind bar and drains 20 Magic levels; an empty gun
+// only shocks (40 to 100 life points).
+[oploc1,elem_extractor_hat]
+if (stat(magic) < 20) {
+    mes("You must have a Magic level of 20 and above to use the device.");
+    return;
+}
+if (%elemental_quest_2_mind_jig = 2) {
+    return;
+}
+anim(elem2_extractor_chair_player_electrocution, 0);
+spotanim_pl(elem2_extractor_chair_electocution_spot_anim, 92, 0);
+p_delay(3);
+if (%elemental_quest_2_mind_jig = 1) {
+    %elemental_quest_2_mind_jig = 2;
+    stat_drain(magic, 20, 0);
+    mes("You feel magically weakened.");
+    return;
+}
+~damage_self(calc(40 + random(61)));
+
+// The mind bar at the workbench: the Beaten book makes the mind helmet (and completes the quest),
+// the Slashed book the mind shield. Called from the workbench's use-item script.
+[label,elem2_mind_bar_smith]
+if (%elemental_quest_2_main ! 0 & inv_total(inv, elemental_workshop_helm_book) > 0) {
+    mes("Following the instructions in the book you make a mind helmet.");
+    inv_del(inv, elem_mind_bar, 1);
+    inv_add(inv, elem_mind_helm, 1);
+    if (%elemental_quest_2_main < ^quest_94_complete) {
+        %elemental_quest_2_main = ^quest_94_complete;
+        stat_advance(smithing, 75000);
+        stat_advance(crafting, 75000);
+        session_log(^log_adventure, "Quest complete: Elemental Workshop II");
+        ~send_quest_complete2(^questlist_quest_94, elem_mind_helm, 250, ^quest_94_questpoints, "You have completed Elemental Workshop II!", "7,500 Smithing XP|7,500 Crafting XP|The ability to make|mind helmets and shields");
+    }
+    return;
+}
+if (inv_total(inv, elemental_workshop_shield_book_slashed) > 0) {
+    mes("Following the instructions in the book you make a mind shield.");
+    inv_del(inv, elem_mind_bar, 1);
+    inv_add(inv, elemental_mind_shield, 1);
+    return;
+}
+~mesbox("This workbench is too complicated. You need instructions to follow.");
