@@ -243,8 +243,8 @@ mes("You replace the broken claw.");
 [oplocu,elem2_crane_lava_down_hot_bar]
 @elem2_crane_claw;
 
-// Taking the bar back off the jig cart. A heated bar is too hot to touch; the pressed and
-// dried bars (states 3 to 5 of the later parts) are handled with the press.
+// Taking the bar back off the jig cart. A heated or flattened bar is too hot to touch; the blue bar
+// waits for the fan, and the fan's primed bar (state 5) comes off here.
 [label,elem2_cart_take]
 if (%elemental_quest_2_jig_state = 0) {
     return;
@@ -263,6 +263,17 @@ if (%elemental_quest_2_jig_state <= 3) {
 }
 if (%elemental_quest_2_jig_state = 4) {
     mes("You should finish the process before taking the bar.");
+}
+if (%elemental_quest_2_jig_state = 5) {
+    // The bar the fan has primed (quest_94_cogs.rs2).
+    %elemental_quest_2_jig_state = 0;
+    mes("You take the primed bar.");
+    if (inv_freespace(inv) = 0) {
+        obj_add(coord, elem_primed_bar, 1, ^lootdrop_duration);
+        mes("The primed bar falls to the floor.");
+        return;
+    }
+    inv_add(inv, elem_primed_bar, 1);
 }
 
 [opnpc1,elem2_cart_npc]
