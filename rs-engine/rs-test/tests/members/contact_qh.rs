@@ -14,7 +14,7 @@ use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::runner;
-use rs_test::names::com;
+use rs_test::names::{BACKPACK, com};
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
 
@@ -50,10 +50,13 @@ fn get(engine: &Engine, client: &HarnessClient, varp: &str) -> i32 {
         "contact_got_mage" => 1 << 16,
         "contact_got_lance" => 1 << 17,
         "contact_got_bow" => 1 << 18,
+        "contact_people_vis" => 1 << 8,
+        "contact_bankers_vis" => 1 << 9,
+        "contact_maisa_invis" => 1 << 19,
         _ => -1,
     };
-    let varp_is_flag = varp.starts_with("contact_got_");
-    let varp = if varp.starts_with("contact_been") || varp.starts_with("contact_got_") || varp == "contact" {
+    let varp_is_flag = varp.starts_with("contact_got_") || varp.ends_with("_vis") || varp.ends_with("_invis");
+    let varp = if varp.starts_with("contact_been") || varp.starts_with("contact_got_") || varp.ends_with("_vis") || varp.ends_with("_invis") || varp == "contact" {
         "contact_master"
     } else {
         varp
@@ -291,6 +294,45 @@ fn the_priest_completes_the_quest() {
         let after = engine.harness_player(client.pid).unwrap().stats.xp[THIEVING];
         assert_eq!(after - before, 70000, "7,000 Thieving XP");
         assert_eq!(total(engine, &client, "contact_lantern"), 1, "the lamp");
+        assert_eq!(get(engine, &client, "contact_people_vis"), 1, "the exiles are back");
+        assert_eq!(get(engine, &client, "contact_bankers_vis"), 1, "the bankers are back");
+        assert_eq!(get(engine, &client, "contact_maisa_invis"), 1, "Maisa has left the tunnels");
+        no_errors(errs);
+    });
+}
+
+/// The combat lamp has two wishes of 7,000 XP each in a combat stat; it is used up by the second,
+/// and a non-combat stat is refused.
+#[test]
+fn the_combat_lamp_grants_two_wishes_of_7000_xp() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_lamp", 130);
+        give(engine, &client, 0, "contact_lantern", 1);
+        let lamp = id(engine, "obj", "contact_lantern");
+        let none = TypeId::from_int(0xFFFF);
+        let rub = |engine: &mut Engine, client: &mut HarnessClient, stat: &str| {
+            client.if_button(1, BACKPACK, 0, lamp);
+            for _ in 0..2 {
+                engine.cycle();
+            }
+            client.if_button(1, com(&format!("interface_134:{stat}")), 0xFFFF, none);
+            engine.cycle();
+            client.if_button(1, com("interface_134:confirm"), 0xFFFF, none);
+            converse(engine, client, &[], 20)
+        };
+        let refused = rub(engine, &mut client, "crafting");
+        assert!(refused.said("only advance a combat skill"), "{:?}", refused.texts);
+        assert_eq!(total(engine, &client, "contact_lantern"), 1);
+        let xp = |engine: &Engine, client: &HarnessClient| engine.harness_player(client.pid).unwrap().stats.xp[2];
+        let before = xp(engine, &client);
+        let first = rub(engine, &mut client, "strength");
+        assert!(first.said("7,000 Strength experience"), "{:?}", first.texts);
+        assert_eq!(xp(engine, &client) - before, 70000);
+        assert_eq!(total(engine, &client, "contact_lantern"), 1, "one wish left");
+        rub(engine, &mut client, "strength");
+        assert_eq!(xp(engine, &client) - before, 140000);
+        assert_eq!(total(engine, &client, "contact_lantern"), 0, "used up");
         no_errors(errs);
     });
 }
