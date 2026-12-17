@@ -152,7 +152,12 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, npc: &str) {
         })
         .expect("the npc is spawned");
     world::calm(engine, x, z, 12);
-    let (sx, sz) = world::beside(level, x, z).unwrap_or_else(|| beside(x, level, z));
+    // Phantuwti stands boxed in by wall flags, so no side tile is reachable; stand on her tile.
+    let (sx, sz) = if npc == "favour_phantuwti_farsight" {
+        (x, z)
+    } else {
+        world::beside(level, x, z).unwrap_or_else(|| beside(x, level, z))
+    };
     engine.harness_telejump(client.pid, sx, level, sz);
     settle(engine, client, 3);
     talk_to(client, nid);
