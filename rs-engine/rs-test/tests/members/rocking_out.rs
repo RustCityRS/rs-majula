@@ -11,6 +11,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
@@ -547,6 +548,521 @@ fn arrest_stores_everything_and_puts_the_player_in_the_cell() {
         assert!(wears(engine, &client, 7, "rocko_prison_legs"));
         assert_eq!(held(engine, &client, "logs"), 0);
         assert_eq!(bank_total(engine, &client, "logs"), 1);
+        no_errors(engine);
+    });
+}
+
+// ---- Part 2: the cell, Harry and Young Ralph ----
+
+const WINDOW: (u16, u16) = (3034, 2987);
+const DOOR: (u16, u16) = (3033, 2986);
+const HEAP: (u16, u16) = (3032, 2988);
+const SHARP_ROCK: (u16, u16) = (3030, 2988);
+const PERCH_ROCK: (u16, u16) = (3036, 2989);
+const PIER: (u16, u16) = (3051, 2979);
+/// Musa Point's shore, Karamja: where the dive lands.
+const KARAMJA: (u16, u16) = (2952, 3147);
+
+/// The cell at stage `stage`, the player standing in it, the prison clothes on.
+fn in_cell(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
+    let mut client = login(engine, name, stage);
+    clear(engine, &client, "inv");
+    clear(engine, &client, "worn");
+    wear(engine, &client, 4, "rocko_prison_top");
+    wear(engine, &client, 7, "rocko_prison_legs");
+    tele(engine, &mut client, CELL, 0);
+    client
+}
+
+/// Op 1 or 2 on a loc, or the backpack item in `used` (its slot and name) used on it, from each
+/// walkable tile about it in turn until it is reached; then the boxes that follow.
+fn reach_with(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    used: Option<(u16, &str)>,
+    op: u8,
+    loc: &str,
+    (x, z): (u16, u16),
+    choices: &[&str],
+) -> Conversation {
+    let mut tiles: Vec<(i16, i16)> = (-3i16..=3)
+        .flat_map(|dx| (-3i16..=3).map(move |dz| (dx, dz)))
+        .filter(|&(dx, dz)| (dx, dz) != (0, 0))
+        .collect();
+    tiles.sort_by_key(|&(dx, dz)| dx.abs() + dz.abs());
+    for (dx, dz) in tiles {
+        let at = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+        if !walkable(at.0, 0, at.1) {
+            continue;
+        }
+        tele(engine, client, at, 0);
+        let t = match used {
+            Some((slot, obj)) => {
+                let (l, o) = (id(engine, "loc", loc), id(engine, "obj", obj));
+                client.op_loc_t(x, z, l, BACKPACK, slot, o);
+                shown(engine, client, choices)
+            }
+            None => op_loc(engine, client, op, loc, (x, z), choices),
+        };
+        if !t.messages.iter().any(|m| m == "I can't reach that!") {
+            return t;
+        }
+    }
+    panic!("{loc} at ({x}, {z}) was never reached");
+}
+
+/// The backpack item in `a` used on the one in `b`, then the boxes that follow.
+fn use_items(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    (sa, a): (u16, &str),
+    (sb, b): (u16, &str),
+    choices: &[&str],
+) -> Conversation {
+    let (oa, ob) = (id(engine, "obj", a), id(engine, "obj", b));
+    client.if_button_t(BACKPACK, sa, oa, BACKPACK, sb, ob);
+    shown(engine, client, choices)
+}
+
+/// Op 1 on the backpack item in `slot` (Play).
+fn op_held(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    slot: u16,
+    name: &str,
+) -> Conversation {
+    let o = id(engine, "obj", name);
+    client.if_button(1, BACKPACK, slot, o);
+    shown(engine, client, &[])
+}
+
+fn chat(t: &Conversation, line: &str) {
+    assert!(
+        t.said(line) || t.messages.iter().any(|m| m.contains(line)),
+        "{line:?} missing: {:?} (chat {:?})",
+        t.texts,
+        t.messages
+    );
+}
+
+#[test]
+fn shouting_through_the_window_and_the_cup_on_the_door() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = in_cell(engine, "ro_cup", IN_CELL);
+        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_wall_custom", WINDOW, &[]);
+        says(
+            &t,
+            &[
+                "Hey, you!",
+                "Can't you hear me?",
+                "are you Young Ralph? I need to talk to you.",
+                "He's as deaf as a post.",
+                "How am I supposed to make him turn around?",
+            ],
+        );
+        assert_eq!(stage(engine, &client), IN_CELL + 3);
+        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_wall_custom", WINDOW, &[]);
+        says(&t, &["I still need to find a way to attract his attention."]);
+
+        give(engine, &client, 0, "rocko_tin_cup");
+        let t = reach_with(engine, &mut client, Some((0, "rocko_tin_cup")), 1, "rocko_prison_wall_custom", WINDOW, &[]);
+        chat(&t, "The tin cup makes some noise, but not enough to make Ralph turn around.");
+
+        let t = reach_with(engine, &mut client, Some((0, "rocko_tin_cup")), 1, "rocko_prison_door_custom", DOOR, &[]);
+        says(
+            &t,
+            &[
+                "Hey, guard! I'm hungry.",
+                "Shut your whiny yap-hole, prisoner! You're disturbing my lunch.",
+                "Harry seems irritated, but you did not get your stew. Maybe you should try again.",
+            ],
+        );
+        let t = reach_with(engine, &mut client, Some((0, "rocko_tin_cup")), 1, "rocko_prison_door_custom", DOOR, &[]);
+        says(
+            &t,
+            &[
+                "Give me some of that stew.",
+                "You'll get fed when I say you get fed and not before!",
+                "Harry seems a lot angrier",
+            ],
+        );
+        assert_eq!(var(engine, &client, "rocko_used_shirt"), 0);
+        let t = reach_with(engine, &mut client, Some((0, "rocko_tin_cup")), 1, "rocko_prison_door_custom", DOOR, &[]);
+        says(
+            &t,
+            &[
+                "I demand stew!",
+                "You want stew? Here, have some.",
+                "The fish stew soaks into the cheap fabric of your prison top, making it reek of seafood.",
+                "Gah! That's hot!",
+                "Eat up, loudmouth. That's all you're going to get.",
+            ],
+        );
+        assert_eq!(var(engine, &client, "rocko_used_shirt"), 1);
+        assert!(wears(engine, &client, 4, "rocko_fishy_top"));
+        assert!(!wears(engine, &client, 4, "rocko_prison_top"));
+        assert_eq!(held(engine, &client, "rocko_tin_cup"), 1);
+        assert_eq!(stage(engine, &client), IN_CELL + 3);
+
+        // Waving anything else at the bars.
+        give(engine, &client, 1, "logs");
+        let t = reach_with(engine, &mut client, Some((1, "logs")), 1, "rocko_prison_door_custom", DOOR, &[]);
+        chat(&t, "You waive the item back and forth against the bars. Nothing interesting happens.");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_door_gives_writing_things_and_the_pipe_gives_a_pipe() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = in_cell(engine, "ro_door", IN_CELL);
+        let t = reach_with(engine, &mut client, None, 2, "rocko_prison_door_custom", DOOR, &[]);
+        says(
+            &t,
+            &[
+                "I can't get this open.",
+                "Oh dear, the hinges must be stuck. We'll get someone to look at that.",
+                "No! Now stop rattling those bars or I'll come in there and rattle you!",
+            ],
+        );
+        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_door_custom", DOOR, &[]);
+        says(
+            &t,
+            &[
+                "I want to write out a confession.",
+                "Hah! Broken already?",
+                "write fast",
+                "escape-proof",
+            ],
+        );
+        assert_eq!(held(engine, &client, "rocko_quill"), 1);
+        assert_eq!(held(engine, &client, "rocko_paper"), 1);
+        assert_eq!(held(engine, &client, "rocko_ink_bottle"), 1);
+        assert_eq!(var(engine, &client, "rocko_had_bottle"), 1);
+        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_door_custom", DOOR, &[]);
+        says(
+            &t,
+            &[
+                "You'll not get anything from me!",
+                "We're already getting a lot of unwanted noise.",
+            ],
+        );
+        // The paper used up: more is asked for.
+        clear(engine, &client, "inv");
+        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_door_custom", DOOR, &[]);
+        says(&t, &["Guard! I need more paper.", "You've used that lot up confessing already? Wow! Here, keep going."]);
+        assert_eq!(held(engine, &client, "rocko_paper"), 1);
+
+        let t = reach_with(engine, &mut client, None, 2, "pipes_31456", WINDOW, &[]);
+        says(
+            &t,
+            &[
+                "I think there is a prisoner in a lower cell trying to communicate with me.",
+                "You carefully tap out what you think is a message to the prisoner below.",
+            ],
+        );
+        chat(&t, "With one last flurry of blows the pipe vibrates clean off.");
+        assert_eq!(held(engine, &client, "rocko_pipe"), 1);
+        assert_eq!(var(engine, &client, "rocko_tapped_pipe"), 1);
+        let t = reach_with(engine, &mut client, None, 1, "pipes_31457", WINDOW, &[]);
+        chat(&t, "What remains of the pipe will not shake loose.");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn quill_and_paper_write_a_note_or_a_confession() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = in_cell(engine, "ro_write", IN_CELL);
+        give(engine, &client, 0, "rocko_quill");
+        give(engine, &client, 1, "rocko_ink_bottle");
+        give(engine, &client, 2, "rocko_paper");
+        use_items(engine, &mut client, (1, "rocko_ink_bottle"), (0, "rocko_quill"), &[]);
+        assert_eq!(held(engine, &client, "rocko_quill_inky"), 1);
+        let t = use_items(
+            engine,
+            &mut client,
+            (0, "rocko_quill_inky"),
+            (2, "rocko_paper"),
+            &["Write a note to Ralph."],
+        );
+        says(
+            &t,
+            &[
+                "No, I'll not confess! I'll die first.",
+                "That's what they all say.",
+                "I suppose I should write something.",
+                "You scribble a little note onto the paper.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "rocko_note"), 1);
+        assert_eq!(held(engine, &client, "rocko_paper"), 0);
+        let t = use_items(engine, &mut client, (0, "rocko_quill_inky"), (2, "rocko_note"), &[]);
+        says(&t, &["I don't think there is anything else I can add to this."]);
+
+        give(engine, &client, 2, "rocko_paper");
+        let t = use_items(
+            engine,
+            &mut client,
+            (0, "rocko_quill_inky"),
+            (2, "rocko_paper"),
+            &["Write a serious confession."],
+        );
+        says(&t, &["You scribble a confession note onto the paper."]);
+        assert_eq!(held(engine, &client, "rocko_confession"), 1);
+
+        let t = reach_with(engine, &mut client, Some((2, "rocko_confession")), 1, "rocko_prison_door_custom", DOOR, &[]);
+        says(
+            &t,
+            &[
+                "Here is my confession.",
+                "Toss it through the bars and I'll take a look, prisoner.",
+                "You toss the confession to Harry, who starts reading.",
+                "You sick little monkey! I should have you flogged!",
+                "That's what she said!",
+                "I should dump you in solitary for what you did, filth",
+                "Harry screws up the confession and drops it in a slop bucket.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "rocko_confession"), 0);
+
+        give(engine, &client, 2, "rocko_paper");
+        use_items(engine, &mut client, (0, "rocko_quill_inky"), (2, "rocko_paper"), &["Write nothing."]);
+        assert_eq!(held(engine, &client, "rocko_paper"), 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_chain_builds_the_vacuum_pump_and_catches_a_gull() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = in_cell(engine, "ro_pump", IN_CELL + 3);
+        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_spoil_heap01", HEAP, &[]);
+        chat(&t, "You find an old accordion.");
+        chat(&t, "I wonder what I can do with this.");
+        assert_eq!(held(engine, &client, "rocko_accordian"), 1);
+        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_spoil_heap01", HEAP, &[]);
+        chat(&t, "I think I've got everything I need from that heap for now.");
+        assert_eq!(held(engine, &client, "rocko_accordian"), 1);
+
+        let slot = |engine: &mut Engine, client: &HarnessClient, name: &str| -> u16 {
+            let o = id(engine, "obj", name);
+            (0..28u16)
+                .find(|&s| inv_named(engine, client, "inv").has_at(s, o))
+                .unwrap_or_else(|| panic!("{name} not carried"))
+        };
+        let a = slot(engine, &client, "rocko_accordian");
+        let t = op_held(engine, &mut client, a, "rocko_accordian");
+        says(&t, &["The accordion makes a sad clunking noise. No wonder it was thrown away."]);
+
+        give(engine, &client, 10, "rocko_ink_bottle");
+        give(engine, &client, 11, "rocko_paper");
+        let t = use_items(engine, &mut client, (10, "rocko_ink_bottle"), (11, "rocko_paper"), &[]);
+        says(
+            &t,
+            &[
+                "The cheap ink soaks into the paper, leaving you with a damp, inky, sticky wad.",
+                "I wonder if there is anything I can use this bottle for.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "rocko_inky_paper"), 1);
+        assert_eq!(held(engine, &client, "rocko_empty_bottle"), 1);
+
+        let b = slot(engine, &client, "rocko_empty_bottle");
+        let t = reach_with(engine, &mut client, Some((b, "rocko_empty_bottle")), 1, "rocko_prison_sharp_rock01", SHARP_ROCK, &[]);
+        says(
+            &t,
+            &[
+                "The glass of this bottle is pretty think around the bottom",
+                "You smash the bottom of the bottle on the sharp rock.",
+                "I could fight my way to freedom with this broken bottle",
+            ],
+        );
+        assert_eq!(held(engine, &client, "rocko_broken_bottle"), 1);
+
+        let (a, br) = (slot(engine, &client, "rocko_accordian"), slot(engine, &client, "rocko_broken_bottle"));
+        let t = use_items(engine, &mut client, (br, "rocko_broken_bottle"), (a, "rocko_accordian"), &[]);
+        says(
+            &t,
+            &[
+                "You carefully grind the broken bottle into the side of the accordion, until a neat hole can be seen through to the workings.",
+                "While it ruins the instrument, I'm sure I can find a use for it.",
+            ],
+        );
+        let a = slot(engine, &client, "rocko_accordian_holed");
+        let t = op_held(engine, &mut client, a, "rocko_accordian_holed");
+        says(&t, &["The accordion was broken BEFORE you drilled a hole in it."]);
+
+        give(engine, &client, 12, "rocko_pipe");
+        let t = use_items(engine, &mut client, (12, "rocko_pipe"), (a, "rocko_accordian_holed"), &[]);
+        says(
+            &t,
+            &[
+                "You insert the pipe into the hole in the accordion. It is just too thin to sit flush with the edges.",
+                "it doesn't seem to quite fit properly.",
+            ],
+        );
+        let a = slot(engine, &client, "rocko_accordian_piped");
+        let p = slot(engine, &client, "rocko_inky_paper");
+        let t = use_items(engine, &mut client, (p, "rocko_inky_paper"), (a, "rocko_accordian_piped"), &[]);
+        says(
+            &t,
+            &[
+                "The sticky paper wad fills the gap nicely, although you do get ink all over your fingers putting it in place.",
+                "I can use it to...um... do something?",
+            ],
+        );
+        let h = slot(engine, &client, "rocko_hoover");
+        let t = op_held(engine, &mut client, h, "rocko_hoover");
+        says(&t, &["The accordion makes a whistling noise through the pipe, but it is distinctly tuneless."]);
+
+        // No gull yet.
+        let t = reach_with(engine, &mut client, Some((h, "rocko_hoover")), 1, "perch_rock_31557", PERCH_ROCK, &[]);
+        chat(&t, "Nothing interesting happens.");
+        // The fishy top on the rock brings a gull.
+        give(engine, &client, 13, "rocko_fishy_top");
+        let t = reach_with(engine, &mut client, Some((13, "rocko_fishy_top")), 1, "perch_rock_31557", PERCH_ROCK, &[]);
+        says(
+            &t,
+            &[
+                "A seagull flies down and begins pecking at the fishy shirt.",
+                "Seagulls are noisy birds. I wonder if I could use it to disrupt the guard's picnic.",
+            ],
+        );
+        // The gull is there: the cup, the pipe, the note and anything else are refused.
+        give(engine, &client, 14, "logs");
+        let t = reach_with(engine, &mut client, Some((14, "logs")), 1, "perch_rock_31559", PERCH_ROCK, &[]);
+        chat(&t, "The seagull snaps its beak at you and threatens to fly away.");
+        let t = reach_with(engine, &mut client, Some((12, "rocko_pipe")), 1, "perch_rock_31559", PERCH_ROCK, &[]);
+        chat(&t, "You try to stun the seagull with the pip but it ducks away, cawing and snapping at you.");
+
+        let h = slot(engine, &client, "rocko_hoover");
+        let t = reach_with(engine, &mut client, Some((h, "rocko_hoover")), 1, "perch_rock_31559", PERCH_ROCK, &[]);
+        says(
+            &t,
+            &[
+                "as unobtrusively as a",
+                "Steady...",
+                "The seagull eyes you curiously as you point the vacuum pump at it. It turns to fly away.",
+                "Gotcha!",
+                "With a loud squawk the seagull is sucked into the pipe.",
+                "I can use it to attract Young Ralph's attention.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "rocko_hoover_gull"), 1);
+        assert_eq!(held(engine, &client, "rocko_hoover"), 0);
+        let g = slot(engine, &client, "rocko_hoover_gull");
+        let t = op_held(engine, &mut client, g, "rocko_hoover_gull");
+        says(&t, &["If you try to play that, the seagull will be propelled out."]);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_gull_in_a_tube_turns_ralph_who_whispers_the_five_captains() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = in_cell(engine, "ro_ralph", IN_CELL + 3);
+        give(engine, &client, 0, "rocko_hoover_gull");
+        let t = reach_with(engine, &mut client, Some((0, "rocko_hoover_gull")), 1, "rocko_prison_wall_custom", WINDOW, &[]);
+        says(
+            &t,
+            &[
+                "Aaaaaaaargh!",
+                "Young Ralph turns around.",
+                "I love it when a plan comes together.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), IN_CELL + 10);
+        assert_eq!(var(engine, &client, "rocko_ralph_position"), 1);
+
+        let t = reach_with(
+            engine,
+            &mut client,
+            None,
+            1,
+            "rocko_prison_wall_custom",
+            WINDOW,
+            &[
+                "(Yes! I've been sent to find you. I have to ask you about... Rabid Jack.)",
+                "(You have to help me, Ralph! I have to know who he is, and Bill Teach told me you were the only person that could help.)",
+                "(The what?)",
+                "(No, all they did was tell me to come see you.)",
+                "(And who were they?)",
+                "(I'm sorry, but Hector is dead.)",
+                "(Yes, he is.)",
+                "(I've come such a long way. Will you not give me a hint as to who he is?)",
+                "(Right. Well, I'll get these marks and come right back.)",
+            ],
+        );
+        says(
+            &t,
+            &[
+                "Can you hear me?",
+                "Mumblemumblemumble!",
+                "Ten years firing a cannon will do that to ye!",
+                "I read yer flappin' lips.",
+                "Stop shouting you two, or you're off to solitary. Both of you.",
+                "You turn and mouth your words to Ralph so the guard cannot hear.",
+                "Are ye gonna tell me why yer firing seagulls near my head?",
+                "You didn't say his name!",
+                "Have you the captains' marks?",
+                "Cap'n Braindeath, Izzy No-Beard, Bill Teach, Brass Hand Harry and One-Eyed Hector.",
+                "Is his boatswain, Frank, still alive?",
+                "Best room in the house.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), IN_CELL + 11);
+
+        let t = reach_with(
+            engine,
+            &mut client,
+            None,
+            1,
+            "rocko_prison_wall_custom",
+            WINDOW,
+            &["(Not yet.)"],
+        );
+        says(&t, &["Have ye the Cap'ns marks?", "Aye, then ye'll have te wait te hear my tale."]);
+        assert_eq!(stage(engine, &client), IN_CELL + 11);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn diving_from_the_pier_swims_to_karamja_and_loses_the_items() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        assert!(walkable(KARAMJA.0, 0, KARAMJA.1), "the landing is walkable");
+        let mut client = in_cell(engine, "ro_dive", IN_CELL + 4);
+        give(engine, &client, 0, "logs");
+        set_var(engine, &client, "rocko_used_shirt", 0);
+        let t = reach_with(engine, &mut client, None, 1, "pier_31651", PIER, &["Don't dive"]);
+        chat(&t, "If you jump off this pier, you will lose some items and swim to Karamja.");
+        assert_eq!(held(engine, &client, "logs"), 1);
+
+        let t = reach_with(engine, &mut client, None, 1, "pier_31651", PIER, &["Dive"]);
+        says(
+            &t,
+            &[
+                "You make it back from the prison by swimming through the channel",
+                "You lose the items you were holding and wearing on the swim back to shore.",
+            ],
+        );
+        settle(engine, &mut client, 3);
+        let (x, z) = coord(engine, &client);
+        assert!(
+            x.abs_diff(KARAMJA.0) <= 3 && z.abs_diff(KARAMJA.1) <= 3,
+            "on Karamja's shore, not ({x}, {z})"
+        );
+        assert_eq!(held(engine, &client, "logs"), 0);
+        assert!(!wears(engine, &client, 4, "rocko_prison_top"));
+        // Out before Ralph was told: the arrest starts again.
+        assert_eq!(stage(engine, &client), 11);
         no_errors(engine);
     });
 }
