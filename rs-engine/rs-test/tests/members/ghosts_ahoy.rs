@@ -508,8 +508,8 @@ fn the_old_man_gives_the_key_for_the_right_flag_and_the_captains_chest_gives_a_s
         stand_on_the_wreck(engine, &mut client, 32, 24);
         let nid = npc_nid(engine, "ahoy_oldman");
         talk_to(&mut client, nid);
-        let talk = converse(engine, &mut client, &["Can I have the key to the chest?"], 120);
-        assert!(talk.said("Wonderful, wonderful!") || talk.said("key"), "{:?}", talk.texts);
+        let talk = converse(engine, &mut client, &["Is this your toy boat?"], 120);
+        assert!(talk.said("My word"), "{:?}", talk.texts);
         assert_eq!(held(engine, &client, "ahoy_chest_key"), 1, "{:?}", talk.texts);
         let bits = engine.harness_player(client.pid).unwrap().vars.get(AHOY_VARBITS_1).as_int();
         assert_eq!((bits >> TOYBOAT_SHIFT) & 3, 1);
@@ -536,7 +536,8 @@ fn the_old_man_wants_the_flag_right_before_the_key() {
         stand_on_the_wreck(engine, &mut client, 32, 24);
         let nid = npc_nid(engine, "ahoy_oldman");
         talk_to(&mut client, nid);
-        converse(engine, &mut client, &["Can I have the key to the chest?"], 120);
+        let talk = converse(engine, &mut client, &["Is this your toy boat?"], 120);
+        assert!(talk.said("the colours on the flag were different"), "{:?}", talk.texts);
         assert_eq!(held(engine, &client, "ahoy_chest_key"), 0);
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
