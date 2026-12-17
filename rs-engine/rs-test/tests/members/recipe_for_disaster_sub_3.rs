@@ -650,7 +650,12 @@ fn the_dive_kelp_and_the_chain_back_to_port() {
             &client,
             &["hundred_pirate_diving_helmet", "hundred_pirate_diving_backpack"],
         );
-        engine.harness_player_mut(client.pid).unwrap().runweight = 30000;
+        hold(
+            engine,
+            &client,
+            &["rune_platebody", "rune_platebody", "rune_platebody"],
+        );
+        engine.cycle();
         talk_to(&mut client, nid);
         let said = converse(engine, &mut client, &["Yes. Let's go diving"], 400);
         assert!(said.said("too heavy"), "{said:?}");
@@ -658,7 +663,10 @@ fn the_dive_kelp_and_the_chain_back_to_port() {
         assert_ne!(c.x() >> 6, 46);
 
         // Light: down they go.
-        engine.harness_player_mut(client.pid).unwrap().runweight = 0;
+        hold(engine, &client, &["cooked_meat"]);
+        for _ in 0..2 {
+            engine.cycle();
+        }
         talk_to(&mut client, nid);
         converse(engine, &mut client, &["Yes. Let's go diving"], 400);
         for _ in 0..4 {
