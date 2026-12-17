@@ -210,15 +210,9 @@ return(true);
 
 // Explorer Jack in his house. His menu's "Myths of the White Lands." waits for that miniquest.
 [opnpc1,atlum_explorer_jack]
-// Myths of the White Lands (quests/quest_motwl): his menu gains the quest's option until it is done.
-if (%motwl_main < ^motwl_complete) {
-    @motwl_jack_menu;
-}
-if (~p_choice2_header("About the Task System...", 1, "Actually, never mind.", 2, "What do you wish to ask about?") = 2) {
-    ~chatplayer("<p,neutral>Actually, never mind.");
-    return;
-}
-~taskmaster_claim(1);
+// Myths of the White Lands (quests/quest_motwl): his menu gains the quest's option, kept after the
+// quest for his post-quest line.
+@motwl_jack_menu;
 
 [opnpc3,atlum_explorer_jack] ~taskmaster_claim(1);
 

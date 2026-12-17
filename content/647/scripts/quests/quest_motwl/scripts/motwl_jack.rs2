@@ -19,6 +19,9 @@ if ($choice = 1) {
     ~taskmaster_claim(1);
     return;
 }
+if (%motwl_main >= ^motwl_imps_met) {
+    @motwl_jack_finish;
+}
 ~chatplayer("<p,quiz>You mentioned a quest?");
 if (%motwl_main = ^motwl_not_started) {
     @motwl_jack_offer;
@@ -67,3 +70,68 @@ switch_int (~p_choice5("How do I get to the Land of Snow?", 1, "What teleport ph
         return;
 }
 @motwl_jack_questions;
+
+// Finishing and after the quest (stage 50, the imps met, and 60, complete). 2011's: the RuneScape
+// Wiki (revid 544800), "Quest Complete!": "If players go back to Explorer Jack after 5 minutes or so
+// (or after logging out), he will give you 5000 coins ... 'Sliding is great fun. You should go back
+// there sometime.'" The Antique lamp is 500 experience in any skill (the same wiki's Reward list);
+// the cache has no lamp of the quest's own, so the Lumbridge easy reward's atlum_easy_lamp
+// (tasks/scripts/task_rewards.rs2, 500 xp, "Antique lamp") is given. The lines are the 2021
+// transcript's, LATER than 2011. motwl_cash (cache: bit 1 of the temporary varp motwl_temp) holds
+// the coins back from completion until a relog or five minutes; motwl_no_jack (cache: bit 16 of
+// motwl_xmas08) marks them paid. The cache gives neither varbit a meaning: both uses are OURS.
+// No source found: what Jack says when the stones are not carried at stage 50 (nothing after his
+// question), the chathead expressions, and the scroll's text and picture scale.
+[label,motwl_jack_finish]
+if (%motwl_main = ^motwl_complete) {
+    @motwl_jack_after;
+}
+~chatplayer("<p,quiz>About Myths of the White Lands...");
+~chatnpc("<p,happy>Aha! Welcome back. Have you found the stones?");
+if (inv_total(inv, motwl_yeti_dung_enchanted) < 1) {
+    return;
+}
+~chatplayer("<p,happy>I have indeed! Look at them!");
+~chatnpc("<p,happy>They look fascinating! They're very cold, too.");
+if (~p_choice2("Tell the truth about what the stones are.", 1, "Carry on with the imps' prank.", 2) = 1) {
+    ~chatplayer("<p,neutral>That's because they're still frozen. When exiting the cave with them, I met some of the snow imps. They told me what the stones really are.");
+    ~chatnpc("<p,quiz>Oh! What's that?");
+    ~chatplayer("<p,neutral>Yeti dung. The imps were playing a prank on you. Apparently, once thawed, these things smell horrendously.");
+    ~chatnpc("<p,shock>I'm flabbergasted. Why would they do such a thing?");
+    ~chatplayer("<p,neutral>They consider you greedy, nosy and annoying, and thought you needed a good lesson.");
+    ~chatnpc("<p,happy>Haha! I suppose it's true! Thanks for the heads-up, chum. I'll see what I can do with these things. Here, have this old lamp. The dung may still be valuable. I'll investigate!");
+    ~motwl_finish;
+    ~chatplayer("<p,happy>Glad to see you're taking it lightly.");
+    return;
+}
+~chatnpc("<p,shock>Oh! Flabbergasting!");
+~chatplayer("<p,neutral>I just remembered, I must be off. I'm late for a...very important event. Somewhere else. Did you mention a reward?");
+~chatnpc("<p,happy>Yes, indeed! Please take this old lamp. I'll study the stones and, if they are valuable, I might have more rewards for you!");
+~motwl_finish;
+
+[proc,motwl_finish]
+if (inv_total(inv, motwl_yeti_dung_enchanted) < 1) {
+    return;
+}
+inv_del(inv, motwl_yeti_dung_enchanted, inv_total(inv, motwl_yeti_dung_enchanted));
+inv_add(inv, atlum_easy_lamp, 1);
+~motwl_set_progress(^motwl_complete);
+%motwl_cash = 1;
+settimer(motwl_cash_wait, 500);
+session_log(^log_adventure, "Quest complete: Myths of the White Lands");
+~send_quest_complete2(^questlist_motwl, atlum_easy_lamp, 200, ^motwl_questpoints, "You have completed Myths of the White Lands!", "500 Experience lamp|Access to the Land of Snow|5,000 coins");
+
+// Five minutes after completion (500 ticks) the coins are due.
+[timer,motwl_cash_wait]
+%motwl_cash = 0;
+cleartimer(motwl_cash_wait);
+
+[label,motwl_jack_after]
+~chatplayer("<p,quiz>About Myths of the White Lands...");
+if (%motwl_cash = 0 & %motwl_no_jack = 0) {
+    %motwl_no_jack = 1;
+    inv_add(inv, coins, 5000);
+    ~chatnpc("<p,happy>Sliding is great fun. You should go back there sometime.");
+    return;
+}
+~chatnpc("<p,neutral>Eh, I haven't made any progress with the stones/dung. Please come back later.");

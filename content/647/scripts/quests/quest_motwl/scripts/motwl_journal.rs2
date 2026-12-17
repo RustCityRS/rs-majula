@@ -2,13 +2,22 @@
 // 2011's: cache 786, quest enum row 148 (struct_658, struct_1252): "You can begin this quest by
 // talking to Explorer Jack in his house in Lumbridge."
 // No source found: our wording for every later stage, each the shortest line the sourced facts give
-// (the transcript: Jack asks for the stones, Isidor teleports with the phrase).
+// (the transcript: Jack asks for the stones, Isidor teleports with the phrase; the wiki's walkthrough:
+// the yeti, the pipe, the droppings, the imps).
 [label,questlist_motwl]
 def_string $text;
 if (%motwl_main = ^motwl_not_started) {
     $text = "@dbl@You can begin this quest by talking to @red@Explorer Jack @dbl@in his house in @red@Lumbridge@dbl@.";
-} else if (%motwl_main < ^motwl_complete) {
+} else if (%motwl_main < ^motwl_loosened) {
     $text = "@dbl@I have agreed to fetch the precious @red@dark sleek stones @dbl@from the frozen caves of the @red@Land of Snow @dbl@for @red@Explorer Jack@dbl@. @red@Isidor @dbl@in the @red@Wizards' Tower @dbl@will teleport me there if I give him the phrase '@red@Ectosum glissendo@dbl@'.";
+} else if (%motwl_main < ^motwl_studied) {
+    $text = "@dbl@I have heard the @red@yeti @dbl@scream in the caves of the @red@Land of Snow@dbl@. I must get past it to reach the stones.";
+} else if (%motwl_main < ^motwl_shouted) {
+    $text = "@dbl@I have studied the @red@instruction wall @dbl@in the caves of the @red@Land of Snow@dbl@. I can @red@shout into the pipe @dbl@to deal with the @red@yeti@dbl@.";
+} else if (%motwl_main < ^motwl_imps_met) {
+    $text = "@dbl@The @red@yeti @dbl@has fainted. I must pick up its @red@droppings @dbl@for @red@Explorer Jack@dbl@.";
+} else {
+    $text = "@dbl@The @red@snow imps @dbl@have enchanted the @red@stones @dbl@so that I can carry them out of the caves. I must take them to @red@Explorer Jack@dbl@ in @red@Lumbridge@dbl@.";
 } else {
     $text = "@red@QUEST COMPLETE!";
 }
