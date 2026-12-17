@@ -722,7 +722,7 @@ fn a_giant_crab_gives_its_meat() {
             let bit0 = player.vars.get(1240).as_int() & 1;
             player.vars.set(1240, VarValue::Int((990 << 1) | bit0));
         }
-        set_varp_named(engine, &client, "hundred_pirate_underwater_onfloor", 1);
+        set_varpbit(engine, &client, "hundred_pirate_underwater_onfloor", 1);
         let mut got = false;
         let mut last: Option<(u16, u8, u16)> = None;
         for tick in 0..600 {
