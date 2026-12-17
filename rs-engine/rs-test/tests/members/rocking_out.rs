@@ -386,7 +386,13 @@ fn bank_total(engine: &mut Engine, client: &HarnessClient, name: &str) -> u32 {
 }
 
 fn sergeant(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
-    reach(engine, client, "rocko_customs_officer_snooze", SERGEANT, choices)
+    reach(
+        engine,
+        client,
+        "rocko_customs_officer_snooze",
+        SERGEANT,
+        choices,
+    )
 }
 
 const PIRATE_PATH: &[&str] = &[
@@ -444,10 +450,22 @@ fn notice_board_and_locker_before_the_arrest() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "ro_board", STARTED);
-        let t = reach(engine, &mut client, "rocko_rimmington_notice_board", (2961, 3199), &[]);
+        let t = reach(
+            engine,
+            &mut client,
+            "rocko_rimmington_notice_board",
+            (2961, 3199),
+            &[],
+        );
         let said = t.said("The Reaver") || t.messages.iter().any(|m| m.contains("The Reaver"));
         assert!(said, "{:?} {:?}", t.texts, t.messages);
-        let t = reach(engine, &mut client, "rocko_customs_office_locker", LOCKER, &[]);
+        let t = reach(
+            engine,
+            &mut client,
+            "rocko_customs_office_locker",
+            LOCKER,
+            &[],
+        );
         says(
             &t,
             &["Hey! Nobody stores anything in there unless they are under arrest."],
@@ -625,12 +643,7 @@ fn use_items(
 }
 
 /// Op 1 on the backpack item in `slot` (Play).
-fn op_held(
-    engine: &mut Engine,
-    client: &mut HarnessClient,
-    slot: u16,
-    name: &str,
-) -> Conversation {
+fn op_held(engine: &mut Engine, client: &mut HarnessClient, slot: u16, name: &str) -> Conversation {
     let o = id(engine, "obj", name);
     client.if_button(1, BACKPACK, slot, o);
     shown(engine, client, &[])
@@ -650,7 +663,15 @@ fn shouting_through_the_window_and_the_cup_on_the_door() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = in_cell(engine, "ro_cup", IN_CELL);
-        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_wall_custom", WINDOW, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            None,
+            1,
+            "rocko_prison_wall_custom",
+            WINDOW,
+            &[],
+        );
         says(
             &t,
             &[
@@ -662,14 +683,44 @@ fn shouting_through_the_window_and_the_cup_on_the_door() {
             ],
         );
         assert_eq!(stage(engine, &client), IN_CELL + 3);
-        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_wall_custom", WINDOW, &[]);
-        says(&t, &["I still need to find a way to attract his attention."]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            None,
+            1,
+            "rocko_prison_wall_custom",
+            WINDOW,
+            &[],
+        );
+        says(
+            &t,
+            &["I still need to find a way to attract his attention."],
+        );
 
         give(engine, &client, 0, "rocko_tin_cup");
-        let t = reach_with(engine, &mut client, Some((0, "rocko_tin_cup")), 1, "rocko_prison_wall_custom", WINDOW, &[]);
-        chat(&t, "The tin cup makes some noise, but not enough to make Ralph turn around.");
+        let t = reach_with(
+            engine,
+            &mut client,
+            Some((0, "rocko_tin_cup")),
+            1,
+            "rocko_prison_wall_custom",
+            WINDOW,
+            &[],
+        );
+        chat(
+            &t,
+            "The tin cup makes some noise, but not enough to make Ralph turn around.",
+        );
 
-        let t = reach_with(engine, &mut client, Some((0, "rocko_tin_cup")), 1, "rocko_prison_door_custom", DOOR, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            Some((0, "rocko_tin_cup")),
+            1,
+            "rocko_prison_door_custom",
+            DOOR,
+            &[],
+        );
         says(
             &t,
             &[
@@ -678,7 +729,15 @@ fn shouting_through_the_window_and_the_cup_on_the_door() {
                 "Harry seems irritated, but you did not get your stew. Maybe you should try again.",
             ],
         );
-        let t = reach_with(engine, &mut client, Some((0, "rocko_tin_cup")), 1, "rocko_prison_door_custom", DOOR, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            Some((0, "rocko_tin_cup")),
+            1,
+            "rocko_prison_door_custom",
+            DOOR,
+            &[],
+        );
         says(
             &t,
             &[
@@ -688,7 +747,15 @@ fn shouting_through_the_window_and_the_cup_on_the_door() {
             ],
         );
         assert_eq!(var(engine, &client, "rocko_used_shirt"), 0);
-        let t = reach_with(engine, &mut client, Some((0, "rocko_tin_cup")), 1, "rocko_prison_door_custom", DOOR, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            Some((0, "rocko_tin_cup")),
+            1,
+            "rocko_prison_door_custom",
+            DOOR,
+            &[],
+        );
         says(
             &t,
             &[
@@ -707,8 +774,19 @@ fn shouting_through_the_window_and_the_cup_on_the_door() {
 
         // Waving anything else at the bars.
         give(engine, &client, 1, "logs");
-        let t = reach_with(engine, &mut client, Some((1, "logs")), 1, "rocko_prison_door_custom", DOOR, &[]);
-        chat(&t, "You waive the item back and forth against the bars. Nothing interesting happens.");
+        let t = reach_with(
+            engine,
+            &mut client,
+            Some((1, "logs")),
+            1,
+            "rocko_prison_door_custom",
+            DOOR,
+            &[],
+        );
+        chat(
+            &t,
+            "You waive the item back and forth against the bars. Nothing interesting happens.",
+        );
         no_errors(engine);
     });
 }
@@ -718,7 +796,15 @@ fn the_door_gives_writing_things_and_the_pipe_gives_a_pipe() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = in_cell(engine, "ro_door", IN_CELL);
-        let t = reach_with(engine, &mut client, None, 2, "rocko_prison_door_custom", DOOR, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            None,
+            2,
+            "rocko_prison_door_custom",
+            DOOR,
+            &[],
+        );
         says(
             &t,
             &[
@@ -727,7 +813,15 @@ fn the_door_gives_writing_things_and_the_pipe_gives_a_pipe() {
                 "No! Now stop rattling those bars or I'll come in there and rattle you!",
             ],
         );
-        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_door_custom", DOOR, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            None,
+            1,
+            "rocko_prison_door_custom",
+            DOOR,
+            &[],
+        );
         says(
             &t,
             &[
@@ -741,7 +835,15 @@ fn the_door_gives_writing_things_and_the_pipe_gives_a_pipe() {
         assert_eq!(held(engine, &client, "rocko_paper"), 1);
         assert_eq!(held(engine, &client, "rocko_ink_bottle"), 1);
         assert_eq!(var(engine, &client, "rocko_had_bottle"), 1);
-        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_door_custom", DOOR, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            None,
+            1,
+            "rocko_prison_door_custom",
+            DOOR,
+            &[],
+        );
         says(
             &t,
             &[
@@ -751,8 +853,22 @@ fn the_door_gives_writing_things_and_the_pipe_gives_a_pipe() {
         );
         // The paper used up: more is asked for.
         clear(engine, &client, "inv");
-        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_door_custom", DOOR, &[]);
-        says(&t, &["Guard! I need more paper.", "You've used that lot up confessing already? Wow! Here, keep going."]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            None,
+            1,
+            "rocko_prison_door_custom",
+            DOOR,
+            &[],
+        );
+        says(
+            &t,
+            &[
+                "Guard! I need more paper.",
+                "You've used that lot up confessing already? Wow! Here, keep going.",
+            ],
+        );
         assert_eq!(held(engine, &client, "rocko_paper"), 1);
 
         let t = reach_with(engine, &mut client, None, 2, "pipes_31456", WINDOW, &[]);
@@ -763,7 +879,10 @@ fn the_door_gives_writing_things_and_the_pipe_gives_a_pipe() {
                 "You carefully tap out what you think is a message to the prisoner below.",
             ],
         );
-        chat(&t, "With one last flurry of blows the pipe vibrates clean off.");
+        chat(
+            &t,
+            "With one last flurry of blows the pipe vibrates clean off.",
+        );
         assert_eq!(held(engine, &client, "rocko_pipe"), 1);
         assert_eq!(var(engine, &client, "rocko_tapped_pipe"), 1);
         let t = reach_with(engine, &mut client, None, 1, "pipes_31457", WINDOW, &[]);
@@ -780,7 +899,13 @@ fn quill_and_paper_write_a_note_or_a_confession() {
         give(engine, &client, 0, "rocko_quill");
         give(engine, &client, 1, "rocko_ink_bottle");
         give(engine, &client, 2, "rocko_paper");
-        use_items(engine, &mut client, (1, "rocko_ink_bottle"), (0, "rocko_quill"), &[]);
+        use_items(
+            engine,
+            &mut client,
+            (1, "rocko_ink_bottle"),
+            (0, "rocko_quill"),
+            &[],
+        );
         assert_eq!(held(engine, &client, "rocko_quill_inky"), 1);
         let t = use_items(
             engine,
@@ -800,8 +925,17 @@ fn quill_and_paper_write_a_note_or_a_confession() {
         );
         assert_eq!(held(engine, &client, "rocko_note"), 1);
         assert_eq!(held(engine, &client, "rocko_paper"), 0);
-        let t = use_items(engine, &mut client, (0, "rocko_quill_inky"), (2, "rocko_note"), &[]);
-        says(&t, &["I don't think there is anything else I can add to this."]);
+        let t = use_items(
+            engine,
+            &mut client,
+            (0, "rocko_quill_inky"),
+            (2, "rocko_note"),
+            &[],
+        );
+        says(
+            &t,
+            &["I don't think there is anything else I can add to this."],
+        );
 
         give(engine, &client, 2, "rocko_paper");
         let t = use_items(
@@ -814,7 +948,15 @@ fn quill_and_paper_write_a_note_or_a_confession() {
         says(&t, &["You scribble a confession note onto the paper."]);
         assert_eq!(held(engine, &client, "rocko_confession"), 1);
 
-        let t = reach_with(engine, &mut client, Some((2, "rocko_confession")), 1, "rocko_prison_door_custom", DOOR, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            Some((2, "rocko_confession")),
+            1,
+            "rocko_prison_door_custom",
+            DOOR,
+            &[],
+        );
         says(
             &t,
             &[
@@ -830,7 +972,13 @@ fn quill_and_paper_write_a_note_or_a_confession() {
         assert_eq!(held(engine, &client, "rocko_confession"), 0);
 
         give(engine, &client, 2, "rocko_paper");
-        use_items(engine, &mut client, (0, "rocko_quill_inky"), (2, "rocko_paper"), &["Write nothing."]);
+        use_items(
+            engine,
+            &mut client,
+            (0, "rocko_quill_inky"),
+            (2, "rocko_paper"),
+            &["Write nothing."],
+        );
         assert_eq!(held(engine, &client, "rocko_paper"), 1);
         no_errors(engine);
     });
@@ -841,12 +989,31 @@ fn the_chain_builds_the_vacuum_pump_and_catches_a_gull() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = in_cell(engine, "ro_pump", IN_CELL + 3);
-        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_spoil_heap01", HEAP, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            None,
+            1,
+            "rocko_prison_spoil_heap01",
+            HEAP,
+            &[],
+        );
         chat(&t, "You find an old accordion.");
         chat(&t, "I wonder what I can do with this.");
         assert_eq!(held(engine, &client, "rocko_accordian"), 1);
-        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_spoil_heap01", HEAP, &[]);
-        chat(&t, "I think I've got everything I need from that heap for now.");
+        let t = reach_with(
+            engine,
+            &mut client,
+            None,
+            1,
+            "rocko_prison_spoil_heap01",
+            HEAP,
+            &[],
+        );
+        chat(
+            &t,
+            "I think I've got everything I need from that heap for now.",
+        );
         assert_eq!(held(engine, &client, "rocko_accordian"), 1);
 
         let slot = |engine: &mut Engine, client: &HarnessClient, name: &str| -> u16 {
@@ -857,11 +1024,20 @@ fn the_chain_builds_the_vacuum_pump_and_catches_a_gull() {
         };
         let a = slot(engine, &client, "rocko_accordian");
         let t = op_held(engine, &mut client, a, "rocko_accordian");
-        says(&t, &["The accordion makes a sad clunking noise. No wonder it was thrown away."]);
+        says(
+            &t,
+            &["The accordion makes a sad clunking noise. No wonder it was thrown away."],
+        );
 
         give(engine, &client, 10, "rocko_ink_bottle");
         give(engine, &client, 11, "rocko_paper");
-        let t = use_items(engine, &mut client, (10, "rocko_ink_bottle"), (11, "rocko_paper"), &[]);
+        let t = use_items(
+            engine,
+            &mut client,
+            (10, "rocko_ink_bottle"),
+            (11, "rocko_paper"),
+            &[],
+        );
         says(
             &t,
             &[
@@ -873,7 +1049,15 @@ fn the_chain_builds_the_vacuum_pump_and_catches_a_gull() {
         assert_eq!(held(engine, &client, "rocko_empty_bottle"), 1);
 
         let b = slot(engine, &client, "rocko_empty_bottle");
-        let t = reach_with(engine, &mut client, Some((b, "rocko_empty_bottle")), 1, "rocko_prison_sharp_rock01", SHARP_ROCK, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            Some((b, "rocko_empty_bottle")),
+            1,
+            "rocko_prison_sharp_rock01",
+            SHARP_ROCK,
+            &[],
+        );
         says(
             &t,
             &[
@@ -884,8 +1068,17 @@ fn the_chain_builds_the_vacuum_pump_and_catches_a_gull() {
         );
         assert_eq!(held(engine, &client, "rocko_broken_bottle"), 1);
 
-        let (a, br) = (slot(engine, &client, "rocko_accordian"), slot(engine, &client, "rocko_broken_bottle"));
-        let t = use_items(engine, &mut client, (br, "rocko_broken_bottle"), (a, "rocko_accordian"), &[]);
+        let (a, br) = (
+            slot(engine, &client, "rocko_accordian"),
+            slot(engine, &client, "rocko_broken_bottle"),
+        );
+        let t = use_items(
+            engine,
+            &mut client,
+            (br, "rocko_broken_bottle"),
+            (a, "rocko_accordian"),
+            &[],
+        );
         says(
             &t,
             &[
@@ -895,10 +1088,19 @@ fn the_chain_builds_the_vacuum_pump_and_catches_a_gull() {
         );
         let a = slot(engine, &client, "rocko_accordian_holed");
         let t = op_held(engine, &mut client, a, "rocko_accordian_holed");
-        says(&t, &["The accordion was broken BEFORE you drilled a hole in it."]);
+        says(
+            &t,
+            &["The accordion was broken BEFORE you drilled a hole in it."],
+        );
 
         give(engine, &client, 12, "rocko_pipe");
-        let t = use_items(engine, &mut client, (12, "rocko_pipe"), (a, "rocko_accordian_holed"), &[]);
+        let t = use_items(
+            engine,
+            &mut client,
+            (12, "rocko_pipe"),
+            (a, "rocko_accordian_holed"),
+            &[],
+        );
         says(
             &t,
             &[
@@ -908,7 +1110,13 @@ fn the_chain_builds_the_vacuum_pump_and_catches_a_gull() {
         );
         let a = slot(engine, &client, "rocko_accordian_piped");
         let p = slot(engine, &client, "rocko_inky_paper");
-        let t = use_items(engine, &mut client, (p, "rocko_inky_paper"), (a, "rocko_accordian_piped"), &[]);
+        let t = use_items(
+            engine,
+            &mut client,
+            (p, "rocko_inky_paper"),
+            (a, "rocko_accordian_piped"),
+            &[],
+        );
         says(
             &t,
             &[
@@ -918,14 +1126,35 @@ fn the_chain_builds_the_vacuum_pump_and_catches_a_gull() {
         );
         let h = slot(engine, &client, "rocko_hoover");
         let t = op_held(engine, &mut client, h, "rocko_hoover");
-        says(&t, &["The accordion makes a whistling noise through the pipe, but it is distinctly tuneless."]);
+        says(
+            &t,
+            &[
+                "The accordion makes a whistling noise through the pipe, but it is distinctly tuneless.",
+            ],
+        );
 
         // No gull yet.
-        let t = reach_with(engine, &mut client, Some((h, "rocko_hoover")), 1, "perch_rock_31557", PERCH_ROCK, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            Some((h, "rocko_hoover")),
+            1,
+            "perch_rock_31557",
+            PERCH_ROCK,
+            &[],
+        );
         chat(&t, "Nothing interesting happens.");
         // The fishy top on the rock brings a gull.
         give(engine, &client, 13, "rocko_fishy_top");
-        let t = reach_with(engine, &mut client, Some((13, "rocko_fishy_top")), 1, "perch_rock_31557", PERCH_ROCK, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            Some((13, "rocko_fishy_top")),
+            1,
+            "perch_rock_31557",
+            PERCH_ROCK,
+            &[],
+        );
         says(
             &t,
             &[
@@ -935,13 +1164,43 @@ fn the_chain_builds_the_vacuum_pump_and_catches_a_gull() {
         );
         // The gull is there: the cup, the pipe, the note and anything else are refused.
         give(engine, &client, 14, "logs");
-        let t = reach_with(engine, &mut client, Some((14, "logs")), 1, "perch_rock_31559", PERCH_ROCK, &[]);
-        chat(&t, "The seagull snaps its beak at you and threatens to fly away.");
-        let t = reach_with(engine, &mut client, Some((12, "rocko_pipe")), 1, "perch_rock_31559", PERCH_ROCK, &[]);
-        chat(&t, "You try to stun the seagull with the pip but it ducks away, cawing and snapping at you.");
+        let t = reach_with(
+            engine,
+            &mut client,
+            Some((14, "logs")),
+            1,
+            "perch_rock_31559",
+            PERCH_ROCK,
+            &[],
+        );
+        chat(
+            &t,
+            "The seagull snaps its beak at you and threatens to fly away.",
+        );
+        let t = reach_with(
+            engine,
+            &mut client,
+            Some((12, "rocko_pipe")),
+            1,
+            "perch_rock_31559",
+            PERCH_ROCK,
+            &[],
+        );
+        chat(
+            &t,
+            "You try to stun the seagull with the pip but it ducks away, cawing and snapping at you.",
+        );
 
         let h = slot(engine, &client, "rocko_hoover");
-        let t = reach_with(engine, &mut client, Some((h, "rocko_hoover")), 1, "perch_rock_31559", PERCH_ROCK, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            Some((h, "rocko_hoover")),
+            1,
+            "perch_rock_31559",
+            PERCH_ROCK,
+            &[],
+        );
         says(
             &t,
             &[
@@ -957,7 +1216,10 @@ fn the_chain_builds_the_vacuum_pump_and_catches_a_gull() {
         assert_eq!(held(engine, &client, "rocko_hoover"), 0);
         let g = slot(engine, &client, "rocko_hoover_gull");
         let t = op_held(engine, &mut client, g, "rocko_hoover_gull");
-        says(&t, &["If you try to play that, the seagull will be propelled out."]);
+        says(
+            &t,
+            &["If you try to play that, the seagull will be propelled out."],
+        );
         no_errors(engine);
     });
 }
@@ -968,7 +1230,15 @@ fn the_gull_in_a_tube_turns_ralph_who_whispers_the_five_captains() {
     runner::on_loaded_engine(|engine| {
         let mut client = in_cell(engine, "ro_ralph", IN_CELL + 3);
         give(engine, &client, 0, "rocko_hoover_gull");
-        let t = reach_with(engine, &mut client, Some((0, "rocko_hoover_gull")), 1, "rocko_prison_wall_custom", WINDOW, &[]);
+        let t = reach_with(
+            engine,
+            &mut client,
+            Some((0, "rocko_hoover_gull")),
+            1,
+            "rocko_prison_wall_custom",
+            WINDOW,
+            &[],
+        );
         says(
             &t,
             &[
@@ -1027,7 +1297,13 @@ fn the_gull_in_a_tube_turns_ralph_who_whispers_the_five_captains() {
             WINDOW,
             &["(Not yet.)"],
         );
-        says(&t, &["Have ye the Cap'ns marks?", "Aye, then ye'll have te wait te hear my tale."]);
+        says(
+            &t,
+            &[
+                "Have ye the Cap'ns marks?",
+                "Aye, then ye'll have te wait te hear my tale.",
+            ],
+        );
         assert_eq!(stage(engine, &client), IN_CELL + 11);
         no_errors(engine);
     });
@@ -1041,8 +1317,19 @@ fn diving_from_the_pier_swims_to_karamja_and_loses_the_items() {
         let mut client = in_cell(engine, "ro_dive", IN_CELL + 4);
         give(engine, &client, 0, "logs");
         set_var(engine, &client, "rocko_used_shirt", 0);
-        let t = reach_with(engine, &mut client, None, 1, "pier_31651", PIER, &["Don't dive"]);
-        chat(&t, "If you jump off this pier, you will lose some items and swim to Karamja.");
+        let t = reach_with(
+            engine,
+            &mut client,
+            None,
+            1,
+            "pier_31651",
+            PIER,
+            &["Don't dive"],
+        );
+        chat(
+            &t,
+            "If you jump off this pier, you will lose some items and swim to Karamja.",
+        );
         assert_eq!(held(engine, &client, "logs"), 1);
 
         let t = reach_with(engine, &mut client, None, 1, "pier_31651", PIER, &["Dive"]);
