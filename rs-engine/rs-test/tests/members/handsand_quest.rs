@@ -1083,7 +1083,8 @@ fn zavistic_plays_back_the_orb_and_asks_for_sand_and_runes() {
         talk_to(&mut client, nid);
         let mut t = converse(engine, &mut client, &[], 400);
         for _ in 0..3 {
-            let more = converse(engine, &mut client, &[], 400);
+            settle(engine, &mut client, 6);
+            let more = converse(engine, &mut client, &[], 40);
             t.texts.extend(more.texts);
         }
         let errors = engine.script_errors.take();
