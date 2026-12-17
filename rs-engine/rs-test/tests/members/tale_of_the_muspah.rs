@@ -602,7 +602,21 @@ fn the_research_trip() {
                 "It has spikes, which run down its spine.",
                 "It has a spiky tail, with vicious spines.",
                 "It has pincers, like a crab.",
-                "Yes, I'll try to describe it again.",
+                "No, I need to remind myself what it looks like first.",
+            ],
+        );
+        assert!(
+            t.said("Oh dear, that doesn't sound right at all. I don't think I've ever heard of anything like that."),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(stage(engine, &client), 67);
+        let t = talk_near(
+            engine,
+            &mut client,
+            "mah1_natural_historian_multi",
+            &[
+                "Okay, I can start describing it now.",
                 "It's yellow.",
                 "It has four arms.",
                 "It has no legs, like a snail.",
@@ -611,11 +625,6 @@ fn the_research_trip() {
                 "It has pincers, like a crab.",
                 "Where can I find out more about this creature?",
             ],
-        );
-        assert!(
-            t.said("Oh dear, that doesn't sound right at all. I don't think I've ever heard of anything like that."),
-            "{:?}",
-            t.texts
         );
         assert_eq!(stage(engine, &client), 70, "{:?}", t.texts);
         assert_eq!(held(engine, &client, "31_lumbridge_teleport"), 1);
@@ -630,20 +639,29 @@ fn the_research_trip() {
         settle(engine, &mut client, 8);
         assert_eq!(stage(engine, &client), 100);
         assert_eq!(var(engine, &client, "mah1_perm2") >> 6 & 3, 3, "revealed");
+        for choices in [
+            &["Who are you?", "I've found a creature just like this statue.", "Never mind."][..],
+            &[
+                "Why do you think the creature I've found is a myth?",
+                "If the Muspah is a myth, how could I have found it?",
+                "Never mind.",
+            ][..],
+            &["How can I clear the ice from around the Muspah?", "Never mind."][..],
+        ] {
+            talk_near(engine, &mut client, "mah1_ali_the_wise_multi", choices);
+        }
+        assert_eq!(stage(engine, &client), 120);
+        talk_near(
+            engine,
+            &mut client,
+            "mah1_ali_the_wise_multi",
+            &["Can you help me get back to the Muspah cave?", "Never mind."],
+        );
         let t = talk_near(
             engine,
             &mut client,
             "mah1_ali_the_wise_multi",
-            &[
-                "Who are you?",
-                "I've found a creature just like this statue.",
-                "Why do you think the creature I've found is a myth?",
-                "If the Muspah is a myth, how could I have found it?",
-                "How can I clear the ice from around the Muspah?",
-                "Can you help me get back to the Muspah cave?",
-                "Can you help me get back to the Muspah cave?",
-                "Never mind.",
-            ],
+            &["Can you help me get back to the Muspah cave?", "Never mind."],
         );
         assert_eq!(held(engine, &client, "45_camelot_teleport"), 1, "{:?}", t.texts);
         says(&t, &["I'm sorry, I don't have any more teletabs for you."]);
