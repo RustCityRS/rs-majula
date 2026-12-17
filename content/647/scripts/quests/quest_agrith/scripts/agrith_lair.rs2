@@ -1,0 +1,190 @@
+// Shadow of the Storm: Denath's group in the lair, the golem outside and the kilns (2013 wiki Transcript,
+// revision 9602138, "Something's Up", "The Truth", "Relaying the Information"; the steps are the 2011
+// wiki's, revision 553061). The replies marked 2018 are the 2018 Wikia transcript's, post-2011, flagged in
+// the PR.
+
+// What each of them says to "Do you know what happened to Josef?": only Matthew knows, the others are 2018.
+[proc,agrith_lair_josef_matthew]
+~chatplayer("<p,quiz>Do you know what happened to Josef?");
+~chatnpc("<p,quiz>Shh! Listen, Denath doesn't know this... When we joined him, Denath told us we were going to learn all the secrets of demonic magic, but we still don't know anything. The others, they just think they're terribly evil, with their sigils and the incantation they learned by rote. But Josef and I wanted more - we wanted to know how it worked. Josef was more curious than me. Last night, he secretly read a book that Denath was keeping from us. He didn't know I was awake, but I saw what happened. I saw him read it, and then his face turned white, and he took the book and ran through the portal. But Denath was waking up, and when he saw Josef was gone he went through the portal to look for him. A bit later Denath returned, without Josef or the book. Josef didn't have money for the magic carpet, and he can't have got far in the desert at night with that heavy book. Josef must have hidden the book somewhere in the ruins, before Denath followed him. If you could find it, we'd know what it was that frightened him. We'd know what Denath is really up to!");
+if (%agrith_quest = ^agrith_joined) {
+    %agrith_quest = ^agrith_book_hunt;
+    ~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
+}
+
+[opnpc1,agrith_matthew]
+if (%agrith_quest = ^agrith_ritual) {
+    ~chatnpc("<p,happy>This is it! Get to your place in the circle and say the words!");
+    return;
+}
+if (%agrith_quest = ^agrith_backwards) {
+    ~chatnpc("<p,sad>We've got to perform the ritual again, forwards this time, so you can kill Agrith-Naar. I'll prepare for it here while you find four more people.");
+    def_int $option = ~p_choice2("Okay.", 1, "I don't understand what happened!", 2);
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>Okay.");
+        ~chatnpc("<p,shock>Hurry!");
+        return;
+    }
+    ~chatplayer("<p,confused>I don't understand what happened!");
+    ~chatnpc("<p,sad>Denath must have been Agrith-Naar all along! Ellemar's book said that Agrith-Naar can only use his powerful magics from the demon plane. Ellemar must have trapped him in human form to stop him using his magics. That must be what the last pages of the book said. So the reason he assembled us was to send him back to his own plane, where he would be much more powerful! That's why the ritual was backwards! He's already started to close the portal to trap us. Who knows what else he could do? But if we can perform the ritual forwards then you can kill him using Silverlight and end his evil magics once and for all!");
+    return;
+}
+if (%agrith_quest = ^agrith_kiln_hunt & inv_total(inv, agrith_book) > 0) {
+    @agrith_matthew_relay;
+}
+~chatnpc("<p,neutral>Hello. Are you Josef's replacement?");
+def_int $option;
+while (true) {
+    $option = ~p_choice3("Yes, I suppose I am.", 1, "Do you have the demonic sigil mould?", 2, "Do you know what happened to Josef?", 3);
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>Yes, I suppose I am.");
+        ~chatnpc("<p,sad>It just goes to show how little Denath values us.");
+        ~chatplayer("<p,quiz>What do you mean?");
+        ~chatnpc("<p,sad>Denath told us we would learn the secrets of demonic magic, but all we've done is memorise one incantation. And now he replaces poor Josef with the next person who comes along!");
+    } else if ($option = 2) {
+        ~chatplayer("<p,quiz>Do you have the demonic sigil mould?");
+        ~chatnpc("<p,neutral>No, I think Jennifer has it.");
+    } else {
+        ~agrith_lair_josef_matthew;
+    }
+    if ($option ! 1) {
+        return;
+    }
+}
+
+[label,agrith_matthew_relay]
+~chatnpc("<p,quiz>Did you find that book?");
+~chatplayer("<p,happy>Yes. The golem saw Josef hide it in one of the broken kilns in the city.");
+~chatnpc("<p,quiz>Did the golem see what happened to Josef?");
+~chatplayer("<p,neutral>It said Denath killed him.");
+~chatnpc("<p,shock>Oh no! I knew Denath was a dark wizard but I didn't think he'd kill one of his disciples. Let me look at the book then.");
+~mesbox("Matthew quickly reads the book then hands it back to you.");
+~chatnpc("<p,quiz>I don't understand. What's in here that Denath thought was worth killing over? Josef must have worked something out - but what? But look at the incantation in the book. The words are in the reverse order to the order that Denath taught us.");
+~chatplayer("<p,quiz>The incantation in the book is backwards?");
+~chatnpc("<p,sad>More likely the book has the correct incantation and the one Denath taught us was backwards. But what does that mean? <displayname>, I'm not happy about this ritual. I don't think Agrith-Naar is going to grant all our wishes, I think he's going to kill us all. But if I try to stop it, Denath will kill me like he did Josef!");
+~chatplayer("<p,angry>Don't worry. I'm here to kill the demon! This is the demon-slaying sword Silverlight, the only weapon that can kill Agrith-Naar!");
+~chatnpc("<p,happy>Thank goodness! I think Denath is nearly ready for the ritual. We must prepare.");
+%agrith_quest = ^agrith_book_read;
+~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
+
+[opnpc1,agrith_jennifer]
+if (%agrith_quest = ^agrith_ritual) {
+    ~chatnpc("<p,sad>You ought to get to your place in the circle. Denath wants YOU to lead the ritual.");
+    return;
+}
+~chatnpc("<p,sad>Huh.");
+def_int $option;
+while (true) {
+    $option = ~p_choice3("What?", 1, "Do you have the demonic sigil mould?", 2, "Do you know what happened to Josef?", 3);
+    if ($option = 1) {
+        ~chatplayer("<p,quiz>What?");
+        // 2018
+        ~chatnpc("<p,sad>You don't understand.");
+        ~chatplayer("<p,quiz>Understand what?");
+        ~chatnpc("<p,sad>Nobody understands.");
+        ~chatplayer("<p,quiz>What don't we understand?");
+        ~chatnpc("<p,angry>Oh, it doesn't matter. You don't understand. Go away.");
+    } else if ($option = 2) {
+        ~chatplayer("<p,quiz>Do you have the demonic sigil mould?");
+        ~chatnpc("<p,sad>Huh. So that's all you want. Here it is.");
+        // Unsourced: a player who already has one is not given another.
+        if (inv_total(inv, agrith_sigil_mould) = 0) {
+            inv_add(inv, agrith_sigil_mould, 1);
+        }
+        ~chatplayer("<p,happy>Thanks!");
+        ~chatnpc("<p,sad>Huh.");
+    } else {
+        ~chatplayer("<p,quiz>Do you know what happened to Josef?");
+    }
+    if ($option ! 1) {
+        return;
+    }
+}
+
+[opnpc1,agrith_patrick]
+if (%agrith_quest = ^agrith_ritual) {
+    ~chatnpc("<p,happy>Get to your place in the circle and lead the ritual! I'm so excited!");
+    return;
+}
+if (%agrith_quest = ^agrith_backwards) {
+    ~chatnpc("<p,shock>Oh no! What are we going to do? What are we going to do?!!!");
+    return;
+}
+~chatnpc("<p,happy>Agrith-Naar is going to make us all sooo rich!");
+def_int $option;
+while (true) {
+    $option = ~p_choice4("Yeah! We'll all be rich!", 1, "Isn't it more satisfying to earn riches yourself?", 2, "Do you have the demonic sigil mould?", 3, "Do you know what happened to Josef?", 4);
+    if ($option = 1) {
+        ~chatplayer("<p,happy>Yeah! We'll all be rich!");
+        // 2018
+        ~chatnpc("<p,happy>Yeah! I'm going to get myself a dragon longsword! And a million rune ores! And a small piece of coloured paper to put on my head!");
+        ~chatplayer("<p,confused>Um... if you like.");
+        ~chatnpc("<p,quiz>Those gems on the demon's throne look valuable. I just wish I had some way to remove them.");
+    } else if ($option = 2) {
+        ~chatplayer("<p,quiz>Isn't it more satisfying to earn riches yourself?");
+        // 2018
+        ~chatnpc("<p,angry>I don't want to be satisfied, I want to be rich!");
+    } else if ($option = 3) {
+        ~chatplayer("<p,quiz>Do you have the demonic sigil mould?");
+        ~chatnpc("<p,neutral>Right now I don't have anything. But soon, I will have everything!");
+    } else {
+        ~chatplayer("<p,quiz>Do you know what happened to Josef?");
+        // 2018
+        ~chatnpc("<p,neutral>Denath says he ran away. I don't know why. Who would want to run away from what Agrith-Naar is going to do for us?");
+    }
+    if ($option ! 1) {
+        return;
+    }
+}
+
+[opnpc1,agrith_eric]
+if (%agrith_quest = ^agrith_ritual) {
+    ~chatnpc("<p,neutral>We'd better do the ritual!");
+    return;
+}
+~chatnpc("<p,angry>They won't ignore me for much longer!");
+def_int $option;
+while (true) {
+    $option = ~p_choice3("Who?", 1, "Do you have the demonic sigil mould?", 2, "Do you know what happened to Josef?", 3);
+    if ($option = 1) {
+        ~chatplayer("<p,quiz>Who?");
+        // 2018
+        ~chatnpc("<p,angry>Everyone! When I have demonic powers, they'll all have to pay attention to me! And SHE won't ignore me then. I'll be able to show her how I feel. I will make everyone like me!");
+    } else if ($option = 2) {
+        ~chatplayer("<p,quiz>Do you have the demonic sigil mould?");
+        ~chatnpc("<p,neutral>No. I gave it to Matthew.");
+    } else {
+        ~chatplayer("<p,quiz>Do you know what happened to Josef?");
+        // 2018
+        ~chatnpc("<p,sad>He went away and left us. He probably didn't like me.");
+    }
+    if ($option ! 1) {
+        return;
+    }
+}
+
+[opnpc1,agrith_tanya]
+if (%agrith_quest = ^agrith_ritual) {
+    ~chatnpc("<p,angry>Get to your place in the circle! You're holding up the ritual!");
+    return;
+}
+~chatnpc("<p,happy>Soon, all will bow down before me!");
+def_int $option;
+while (true) {
+    $option = ~p_choice3("Oh?", 1, "Do you have the demonic sigil mould?", 2, "Do you know what happened to Josef?", 3);
+    if ($option = 1) {
+        ~chatplayer("<p,quiz>Oh?");
+        // 2018
+        ~chatnpc("<p,happy>Agrith-Naar will make us the rulers of the world! I shall be a dark queen over all RuneScape! All shall love me and despair! Ha ha ha ha! Ah ha ha ha ha!! AAH HA HA HA HA HAAAAA!!!!");
+    } else if ($option = 2) {
+        ~chatplayer("<p,quiz>Do you have the demonic sigil mould?");
+        ~chatnpc("<p,angry>Hah! Carrying such humble implements is beneath me!");
+    } else {
+        ~chatplayer("<p,quiz>Do you know what happened to Josef?");
+        // 2018
+        ~chatnpc("<p,angry>He was a fool who could not cope with power! When Agrith-Naar makes us rulers of continents, I will find him and crush him!");
+    }
+    if ($option ! 1) {
+        return;
+    }
+}

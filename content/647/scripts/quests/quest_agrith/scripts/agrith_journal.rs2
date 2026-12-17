@@ -1,0 +1,59 @@
+// Shadow of the Storm's journal. The lines are ours, built from the 2018 Wikia transcript and the 2011
+// wiki's steps (the stages are in configs/quest_agrith.constant).
+[label,questlist_agrith]
+def_string $text;
+def_int $stage = %agrith_quest;
+if ($stage = ^agrith_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Father Reen@dbl@ in@dre@|@dre@Al Kharid@dbl@.||@dbl@To complete this quest I need to be able to defeat a|@dbl@level 100 boss, have @dre@30 Crafting@dbl@ and have completed|@dre@Demon Slayer@dbl@ and @dre@The Golem@dbl@.";
+} else if ($stage >= ^agrith_complete) {
+    $text = "@str@Father Reen asked me to stop Denath summoning Agrith-Naar.|@str@I joined Denath's group and learned the incantation.|@str@Denath was Agrith-Naar all along, and the ritual sent him home.|@str@I found four more people to perform the ritual again.|@str@Matthew and I summoned Agrith-Naar and I slew him|@str@with Silverlight.||@red@QUEST COMPLETE!";
+} else if ($stage = ^agrith_calm) {
+    $text = "@str@I performed the ritual again and slew Agrith-Naar.||@dbl@Agrith-Naar's blood has fused with @dre@Silverlight@dbl@. I should take|@dbl@it off and see what it can do.";
+} else if ($stage >= ^agrith_final) {
+    $text = "@dbl@Everyone is ready. I must lead the ritual from the head of the|@dbl@circle in @dre@Thammaron's throne room@dbl@, the incantation @dre@backwards@dbl@,|@dbl@and slay @dre@Agrith-Naar@dbl@ with @dre@Silverlight@dbl@.";
+} else if ($stage >= ^agrith_backwards) {
+    $text = "@dbl@Denath was Agrith-Naar all along. I need @dre@eight@dbl@ people to perform|@dbl@the ritual again, so I can slay him.||";
+    $text = append($text, ~agrith_journal_people);
+    if ($stage >= ^agrith_all_convinced) {
+        $text = append($text, "|@dbl@Everyone is here. I should tell @dre@Matthew@dbl@ I am ready.");
+    }
+} else if ($stage >= ^agrith_ritual) {
+    $text = "@dbl@Denath is ready for the ritual. I should take my place in the|@dbl@circle with my @dre@demonic sigil@dbl@ in @dre@Thammaron's throne room@dbl@ and|@dbl@lead the incantation.";
+} else if ($stage >= ^agrith_book_read) {
+    $text = "@dbl@The book's incantation is the reverse of the one Denath taught.|@dbl@Matthew thinks Denath is nearly ready for the ritual.||@dbl@I should make a @dre@demonic sigil@dbl@ from a @dre@silver bar@dbl@ in a furnace|@dbl@and be ready to lead the incantation.";
+} else if ($stage >= ^agrith_kiln_hunt) {
+    $text = "@dbl@The golem saw Josef hide the book in one of the broken kilns in|@dbl@Uzer. I should @dre@look in the kilns@dbl@, then take it to @dre@Matthew@dbl@.";
+} else if ($stage >= ^agrith_book_hunt) {
+    $text = "@dbl@Josef took a book from Denath and ran, and Denath killed him.|@dbl@Matthew wants me to find the book. The @dre@golem@dbl@ in Uzer may have|@dbl@seen what happened.";
+} else if ($stage >= ^agrith_joined) {
+    $text = "@dbl@I have joined Denath's group. I need a @dre@demonic sigil@dbl@, and@dre@|@dre@Jennifer@dbl@ has the @dre@mould@dbl@. The others may know what happened to|@dre@Josef@dbl@.";
+} else if ($stage >= ^agrith_badden) {
+    $text = "@dbl@Father Badden wants me to infiltrate Denath's group in the|@dbl@temple of Uzer. @dre@Evil Dave@dbl@ guards the portal, and I must look|@dbl@evil: @dre@three black items@dbl@ and a @dre@black Silverlight@dbl@.";
+} else {
+    $text = "@dbl@Father Reen wants me to go to @dre@Uzer@dbl@ and find @dre@Father Badden@dbl@.|@dbl@Denath may summon @dre@Agrith-Naar@dbl@, and I must be ready with|@dre@Silverlight@dbl@.";
+}
+~quest_journal("Shadow of the Storm", $text);
+
+[proc,agrith_journal_people]()(string)
+def_string $text = "";
+if (%agrith_convinced_dave = ^agrith_arrived) {
+    $text = "@str@Evil Dave is here.|";
+} else {
+    $text = "@dbl@@dre@Evil Dave@dbl@ is in the passage under the portal.|";
+}
+if (%agrith_reen_uzer = ^agrith_arrived) {
+    $text = append($text, "@str@Father Reen is here.|");
+} else {
+    $text = append($text, "@dbl@@dre@Father Reen@dbl@ is in Uzer.|");
+}
+if (%agrith_badden_uzer = ^agrith_arrived) {
+    $text = append($text, "@str@Father Badden is here.|");
+} else {
+    $text = append($text, "@dbl@@dre@Father Badden@dbl@ is in Uzer.|");
+}
+if (%agrith_convinced_golem = ^agrith_golem_convinced) {
+    $text = append($text, "@str@The golem is here.|");
+} else {
+    $text = append($text, "@dbl@The @dre@clay golem@dbl@ may help if I take its @dre@programming@dbl@ away.|");
+}
+return($text);

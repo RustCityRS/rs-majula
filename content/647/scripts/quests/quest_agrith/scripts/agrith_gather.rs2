@@ -1,0 +1,127 @@
+// Shadow of the Storm: gathering the members after the first ritual, stages 90 to 100 (2013 wiki
+// Transcript, revision 9602138, "Gathering the Members", "Getting Cold Feet", "Desert Storm"; the steps
+// and the rock and sandstorm damage are the 2011 wiki's, revision 553061, "Summoning Agrith-Naar").
+
+// The portal in the lair closes once Denath is gone; it leads back out to the basement.
+[proc,agrith_portal_closing]
+if (loc_find(^agrith_lair_portal, agrith_portal_closing) = false) {
+    // Unsourced: how long it lasts (the cache swaps the loc per player; this one is for everyone).
+    loc_add(^agrith_lair_portal, agrith_portal_closing, 0, centrepiece_straight, 3000);
+}
+
+[oploc1,agrith_portal_closing]
+if (%agrith_quest < ^agrith_backwards) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_telejump(^agrith_basement);
+if (%agrith_quest = ^agrith_backwards) {
+    // Unsourced: Dave's place in the passage shows once the player comes out.
+    if (%agrith_convinced_dave = 0) {
+        %agrith_convinced_dave = 1;
+    }
+    mes("You see Tanya killed by ghosts!");
+    // 2011 wiki: "take her sigil".
+    obj_add(^agrith_tanya_coord, agrith_sigil, 1, ^lootdrop_duration);
+}
+settimer(agrith_storm, 5);
+
+// Falling rocks in the basement and the sandstorm in Uzer: small hits now and then (2011 wiki). Unsourced:
+// the amount, the odds and the interval.
+[timer,agrith_storm]
+if (%agrith_quest < ^agrith_backwards | %agrith_quest >= ^agrith_calm) {
+    cleartimer(agrith_storm);
+    return;
+}
+if (inzone(0_55_77_0_0, 0_55_77_63_63, coord) = true) {
+    return;
+}
+if (inzone(0_42_76_0_0, 0_42_76_63_63, coord) = false & inzone(0_54_48_0_0, 0_54_48_63_63, coord) = false) {
+    cleartimer(agrith_storm);
+    return;
+}
+if (random(4) = 0 & %life_points > 100) {
+    queue(damage_player, 0, 10);
+}
+
+[opnpc1,agrith_dave_in_passage]
+if (%agrith_quest < ^agrith_backwards | %agrith_convinced_dave ! 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc("<p,shock>Eric's dead! Agrith-Naar killed him! That's EVIL! I mean, it's bad! In a BAD way!");
+def_int $option;
+while (true) {
+    $option = ~p_choice3("What happened?", 1, "You've got to get back to the throne room!", 2, "By using 'evil' as a term of praise you have left yourself without a word to describe real evil!", 3);
+    if ($option = 1) {
+        ~chatplayer("<p,quiz>What happened?");
+        ~chatnpc("<p,shock>The ceiling collapsed without warning! When I moved towards the staircase the walls started to shake. I'm scared of what will happen to me if I try to leave!");
+    } else if ($option = 3) {
+        ~chatplayer("<p,angry>By using 'evil' as a term of praise you have left yourself without a word to describe real evil!");
+        ~chatnpc("<p,shock>There's no time for that! Eric's DEAD!");
+    } else {
+        ~chatplayer("<p,angry>You've got to get back to the throne room!");
+        ~chatnpc("<p,shock>But the portal is closing! We'll be trapped!");
+        ~chatplayer("<p,neutral>Our only hope is to summon Agrith-Naar again so I can kill him! But I need eight people.");
+        if (inv_freespace(inv) = 0) {
+            ~mesbox("You don't have enough inventory space to hold that item.");
+            return;
+        }
+        ~chatnpc("<p,quiz>You can kill him? You'd better take this then. It was Eric's sigil. Everyone in the ritual will need one!");
+        inv_add(inv, agrith_sigil, 1);
+        ~agrith_gathered;
+        %agrith_convinced_dave = 2;
+        p_delay(5);
+        %agrith_convinced_dave = ^agrith_arrived;
+        return;
+    }
+}
+
+// The first person won over moves the quest on to the gathering.
+[proc,agrith_gathered]
+if (%agrith_quest = ^agrith_backwards) {
+    %agrith_quest = ^agrith_gathering;
+    ~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
+}
+
+// Father Reen, outside the ruins in the sandstorm.
+[label,agrith_reen_gather]
+if (inv_total(inv, agrith_sigil) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc("<p,shock>What's happening? This sandstorm came out of nowhere!");
+~chatplayer("<p,shock>Denath was Agrith-Naar all along! Now he's back in his own dimension!");
+~chatnpc("<p,shock>Oh no! What can we do?");
+~chatplayer("<p,neutral>You've got to help me perform the ritual again so I can kill him!");
+~chatnpc("<p,shock>Oh! Oh dear! I don't think I could take part in a demonic ritual!");
+~chatplayer("<p,quiz>But isn't that what you and Badden asked me to do?");
+~chatnpc("<p,angry>But things are different for me! I'm a monk! What if my order found out?");
+~chatplayer("<p,angry>But the wizards will all die! Now Agrith-Naar is in his own dimension he's killing them one by one!");
+~chatnpc("<p,angry>They should have known better than to join Denath in his evil schemes!");
+~chatplayer("<p,angry>Oh, don't be so simple-minded! You'll be summoning a demon in order to kill it, to rid the world of great evil!");
+~chatnpc("<p,sad>Well... all right.");
+~chatplayer("<p,neutral>Now take this demonic sigil, and hurry inside!");
+inv_del(inv, agrith_sigil, 1);
+~agrith_gathered;
+%agrith_reen_uzer = 2;
+p_delay(5);
+%agrith_reen_uzer = ^agrith_arrived;
+
+// Father Badden, at the far side.
+[label,agrith_badden_gather]
+if (inv_total(inv, agrith_sigil) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc("<p,shock>What's happening? The wind suddenly picked up! It's a desert sandstorm!");
+~chatplayer("<p,shock>Denath was Agrith-Naar all along! We've just sent him back to his own dimension!");
+~chatnpc("<p,shock>Saradomin protect us! From his own dimension he'll be able to wreak havoc!");
+~chatplayer("<p,neutral>You've got to help me summon him again, so I can slay him with Silverlight!");
+~chatnpc("<p,happy>All right!");
+~chatplayer("<p,neutral>You'll need to hold this sigil for the ritual.");
+inv_del(inv, agrith_sigil, 1);
+~agrith_gathered;
+%agrith_badden_uzer = 2;
+p_delay(5);
+%agrith_badden_uzer = ^agrith_arrived;

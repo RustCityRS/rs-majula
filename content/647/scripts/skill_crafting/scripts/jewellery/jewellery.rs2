@@ -453,7 +453,7 @@ if (map_members = ^true) {
 // cache.
 if_sethide(crafting_silver_casting:silvercast_lightning, true);
 if_sethide(crafting_silver_casting:silvercast_commandrod, true);
-if_sethide(crafting_silver_casting:silvercast_agrith, true);
+~craft_silver_row(crafting_silver_casting:silvercast_agrith, crafting_silver_casting:silvercast_agrith_model, crafting_silver_casting:com_62, crafting_silver_casting:com_63, agrith_sigil_mould, agrith_sigil);
 if_sethide(crafting_silver_casting:com_65, true);
 if_sethide(crafting_silver_casting:com_72, true);
 if_sethide(crafting_silver_casting:com_78, true);
@@ -483,6 +483,11 @@ if (inv_total(inv, $mould) > 0) {
 [if_button2,crafting_silver_casting:com_23] @craft_silver_make(nostringsnake, 5);
 [if_button3,crafting_silver_casting:com_23] @craft_silver_make(nostringsnake, ^crafting_make_all);
 [if_button4,crafting_silver_casting:com_23] @craft_silver_make(nostringsnake, ^crafting_make_x);
+// Demonic sigil (Shadow of the Storm)
+[if_button1,crafting_silver_casting:com_59] @craft_silver_make(agrith_sigil, 1);
+[if_button2,crafting_silver_casting:com_59] @craft_silver_make(agrith_sigil, 5);
+[if_button3,crafting_silver_casting:com_59] @craft_silver_make(agrith_sigil, ^crafting_make_all);
+[if_button4,crafting_silver_casting:com_59] @craft_silver_make(agrith_sigil, ^crafting_make_x);
 // Silver sickle
 [if_button1,crafting_silver_casting:silver_sickle_x] @craft_silver_make(silver_sickle, 1);
 [if_button2,crafting_silver_casting:silver_sickle_x] @craft_silver_make(silver_sickle, 5);

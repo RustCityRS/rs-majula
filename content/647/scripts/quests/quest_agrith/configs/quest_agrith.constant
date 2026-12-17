@@ -1,0 +1,70 @@
+// Shadow of the Storm: the main stage is the varbit agrith_quest (cache 786 quest config).
+// The cache fixes these values: 10-70 (the portal Dave is out), 30 (Reen leaves Al Kharid), 60
+// (the kilns "Look-in") and 70 (plain kilns), 90-110 (sandstorm, rubble, Tanya), 120-125. The names
+// between them, and what each stage means, are ours.
+^agrith_not_started = 0
+// Reen has asked for the player's help.
+^agrith_started = 10
+// Badden has been spoken to.
+^agrith_badden = 20
+// Dave took the player in to Denath.
+^agrith_joined = 30
+// Matthew told of Josef's book.
+^agrith_book_hunt = 40
+// The golem said Josef hid the book in a kiln.
+^agrith_kiln_hunt = 60
+// Matthew has the book's reversed incantation.
+^agrith_book_read = 70
+// Denath has called the ritual.
+^agrith_ritual = 80
+// The first ritual is done: Denath is gone, the portal closing.
+^agrith_backwards = 90
+// Four more people are being gathered.
+^agrith_gathering = 100
+// Everyone is convinced.
+^agrith_all_convinced = 110
+// Matthew has the player's yes: the final ritual.
+^agrith_final = 120
+// Agrith Naar is dead and the Calm waits.
+^agrith_calm = 124
+^agrith_complete = 125
+^agrith_questpoints = 1
+
+// 2011's 2-bit varbits agrith_convinced_dave, agrith_reen_uzer, agrith_badden_uzer: 1 the person is out
+// at the passage or Uzer, 2 walking, 3 arrived (no multi entry, so the copy out there is gone).
+^agrith_arrived = 3
+// agrith_convinced_golem: 1 programming scroll removed, 2 convinced and given a sigil.
+^agrith_golem_unlocked = 1
+^agrith_golem_convinced = 2
+
+// The Golem quest's finished stage (%golem_a, cache 786: the carpet seller's multi at 10).
+^agrith_golem_done = 10
+
+// The lair: Thammaron's throne room, map square 55_77. Tiles are ours, none of the lair's people are
+// in the cache's maps.
+^agrith_lair_denath = 0_55_77_31_48
+^agrith_lair_matthew = 0_55_77_29_47
+^agrith_lair_jennifer = 0_55_77_33_47
+^agrith_lair_patrick = 0_55_77_28_45
+^agrith_lair_eric = 0_55_77_34_45
+^agrith_lair_tanya = 0_55_77_30_44
+^agrith_lair_dave = 0_55_77_32_44
+^agrith_lair_reen = 0_55_77_28_48
+^agrith_lair_badden = 0_55_77_34_48
+^agrith_lair_golem = 0_55_77_28_49
+^agrith_lair_centre = 0_55_77_31_46
+// The closing portal: where the map's golem_demon_portal stands in the lair (l55_77, 31 19).
+^agrith_lair_portal = 0_55_77_31_19
+// The basement under the portal (golem_world.rs2's golem_demon_portal).
+^agrith_basement = 0_42_76_32_45
+// Where Tanya meets the ghosts.
+^agrith_tanya_coord = 0_42_76_30_45
+// Where the loose rubble drops the sigil.
+^agrith_denath_sigil_coord = 0_55_77_31_46
+
+// The 5 words, place numbers of the two incantations.
+^agrith_word_caldar = 1
+^agrith_word_nahudu = 2
+^agrith_word_agrithnaar = 3
+^agrith_word_tarren = 4
+^agrith_word_camerinthum = 5

@@ -1,0 +1,264 @@
+// Shadow of the Storm: infiltrating Denath's group (2013 wiki Transcript, revision 9602138, "Working on
+// the Inside"; the black-clothing list is the 2011 wiki's, revision 553061).
+
+// The worn pieces that count as evil: black armour, black d'hide, black wizard robe and hat (dropped by
+// dark wizards), priest gown, shade robes, black cape, black Fremennik cloak, black mystic robes,
+// ghostly robes, and desert clothes dyed with black mushroom ink. Each worn piece counts once.
+[proc,agrith_black_worn]()(int)
+def_int $n = 0;
+if (inv_total(worn, black_full_helm) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, black_med_helm) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, black_platebody) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, black_platelegs) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, black_plateskirt) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, black_chainbody) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, black_kiteshield) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, black_sq_shield) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, black_dragonhide_body) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, black_dragonhide_chaps) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, black_dragon_vambraces) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, black_robe) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, blackwizhat) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, priest_gown) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, priest_robe) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, blackrobetop) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, blackrobebottom) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, black_cape) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, viking_cloak_black) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, mystic_hat_dark) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, mystic_robe_top_dark) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, mystic_robe_bottom_dark) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, mystic_gloves_dark) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, secret_ghost_top) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, secret_ghost_bottom) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, secret_ghost_hat) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, agrith_desert_shirt_dyed) > 0) {
+    $n = calc($n + 1);
+}
+if (inv_total(worn, agrith_desert_robe_dyed) > 0) {
+    $n = calc($n + 1);
+}
+return($n);
+
+[proc,agrith_evil_enough]()(boolean)
+if (inv_total(worn, agrith_silverlight_dyed) = 0) {
+    return(false);
+}
+return(~agrith_black_worn >= 3);
+
+// (Silverlight on the ink falls to The Golem's own [opheldu,golem_ink]; the ink on the item is the way here.)
+// Black mushroom ink dyes Silverlight and the desert shirt and robe. The ink is used up; the 2011 wiki says
+// nothing about the dye's message or how many dyes a vial holds.
+[proc,agrith_dye_item](obj $item)(boolean)
+if ($item = silverlight) {
+    inv_del(inv, silverlight, 1);
+    inv_del(inv, golem_ink, 1);
+    inv_add(inv, agrith_silverlight_dyed, 1);
+    return(true);
+}
+if ($item = desert_shirt) {
+    inv_del(inv, desert_shirt, 1);
+    inv_del(inv, golem_ink, 1);
+    inv_add(inv, agrith_desert_shirt_dyed, 1);
+    return(true);
+}
+if ($item = desert_robe) {
+    inv_del(inv, desert_robe, 1);
+    inv_del(inv, golem_ink, 1);
+    inv_add(inv, agrith_desert_robe_dyed, 1);
+    return(true);
+}
+return(false);
+
+[opheldu,silverlight]
+if (last_useitem = golem_ink) {
+    ~agrith_dye_item(silverlight);
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,desert_shirt]
+if (last_useitem = golem_ink) {
+    ~agrith_dye_item(desert_shirt);
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,desert_robe]
+if (last_useitem = golem_ink) {
+    ~agrith_dye_item(desert_robe);
+    return;
+}
+~displaymessage(^dm_default);
+
+// Denath's incantation: a random order of the five words in agrith_incantation_1..5 (2011 wiki: "different for
+// everyone"). The words are the place numbers ^agrith_word_*.
+[proc,agrith_word_name](int $word)(string)
+switch_int ($word) {
+    case ^agrith_word_caldar : return("Caldar");
+    case ^agrith_word_nahudu : return("Nahudu");
+    case ^agrith_word_agrithnaar : return("Agrith-Naar");
+    case ^agrith_word_tarren : return("Tarren");
+    case default : return("Camerinthum");
+}
+
+[proc,agrith_incantation_word](int $position)(int)
+switch_int ($position) {
+    case 1 : return(%agrith_incantation_1);
+    case 2 : return(%agrith_incantation_2);
+    case 3 : return(%agrith_incantation_3);
+    case 4 : return(%agrith_incantation_4);
+    case default : return(%agrith_incantation_5);
+}
+
+[proc,agrith_set_incantation_word](int $position, int $word)
+switch_int ($position) {
+    case 1 : %agrith_incantation_1 = $word;
+    case 2 : %agrith_incantation_2 = $word;
+    case 3 : %agrith_incantation_3 = $word;
+    case 4 : %agrith_incantation_4 = $word;
+    case default : %agrith_incantation_5 = $word;
+}
+
+// Deals the five words out in a random order.
+[proc,agrith_shuffle_incantation]
+def_int $used = 0;
+def_int $position = 1;
+while ($position <= 5) {
+    def_int $skip = random(calc(6 - $position));
+    def_int $word = 1;
+    while ($word <= 5) {
+        if (testbit($used, calc($word - 1)) = ^false) {
+            if ($skip = 0) {
+                ~agrith_set_incantation_word($position, $word);
+                $used = setbit($used, calc($word - 1));
+                $word = 6;
+            } else {
+                $skip = calc($skip - 1);
+            }
+        }
+        $word = calc($word + 1);
+    }
+    $position = calc($position + 1);
+}
+
+// The words as Denath says them, with the dashes of "Agrith-Naar" kept.
+[proc,agrith_incantation_text]()(string)
+def_string $text = "";
+def_int $position = 1;
+while ($position <= 5) {
+    if ($position > 1) {
+        $text = append($text, " ");
+    }
+    $text = append($text, ~agrith_word_name(~agrith_incantation_word($position)));
+    $position = calc($position + 1);
+}
+return($text);
+
+[opnpc1,agrith_dave_at_portal]
+if (%agrith_quest >= ^agrith_joined) {
+    @agrith_dave_passage;
+}
+~chatnpc("<p,neutral>What do you want?");
+def_int $option = ~p_choice2("I want to join your group.", 1, "Oh, nothing.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Oh, nothing.");
+    return;
+}
+~chatplayer("<p,neutral>I want to join your group.");
+~chatnpc("<p,neutral>Well we do need one more person now, since... um. But we're an evil group! To join, you have to be evil!");
+def_int $evil = ~p_choice2("I'm evil!", 1, "Never mind, I'm not evil.", 2);
+if ($evil = 2) {
+    ~chatplayer("<p,neutral>Never mind, I'm not evil.");
+    return;
+}
+~chatplayer("<p,happy>I'm evil!");
+if (~agrith_evil_enough = false) {
+    ~chatnpc("<p,quiz>You don't look evil. You certainly don't dress evil!");
+    ~chatplayer("<p,quiz>I'm evil in disguise?");
+    ~chatnpc("<p,angry>There's no need for the disguise here! We're all evil!");
+    return;
+}
+~chatnpc("<p,happy>Yeah, I can see that. That outfit is totally evil! And I love that evil black sword! Okay, I'll take you through to see Denath.");
+~agrith_enter_lair;
+~chatnpc_specific("Evil Dave", agrith_dave, "<p,happy>Master! This person wants to join us!");
+~chatnpc_specific("Denath", agrith_denath, "<p,neutral>Indeed? Well we are one wizard short since Josef ran away. Can you vouch for <text_gender("him", "her")>?");
+~chatnpc_specific("Evil Dave", agrith_dave, "<p,happy>Yeah! <text_gender("He's", "She's")> totally evil!");
+~chatnpc_specific("Denath", agrith_denath, "<p,neutral>Thank you, Dave. So you wish to join us? You have made a wise choice. When we summon the demon Agrith-Naar, he will grant all our worldly desires. An abyssal whip, a dragon chain mail? To conjure these items is trivial for Agrith-Naar. But you will not need such weapons or armour, for Agrith-Naar will grant you the power of life and death over all creatures! You shall have every wish granted, and everyone who has ever wronged you will burn in a hell of your own devising!");
+~chatplayer("<p,quiz>What do I have to do?");
+~agrith_shuffle_incantation;
+~chatnpc_specific("Denath", agrith_denath, "<p,neutral>When I have finished preparing the magic circle, we will all recite the incantation that will summon Agrith-Naar. You must memorise the incantation carefully. It is <~agrith_incantation_text>. You will also need to make yourself a demonic sigil to act as a focus of power. One of the group has the mould you need to make it. Now let me continue with the preparations!");
+if (%agrith_quest < ^agrith_joined) {
+    %agrith_quest = ^agrith_joined;
+    ~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
+}
+
+// Evil Dave takes the player down to Denath's group: the lair is Thammaron's throne room.
+[proc,agrith_enter_lair]
+p_telejump(^agrith_lair_centre);
+if (%agrith_quest >= ^agrith_backwards) {
+    ~agrith_portal_closing;
+}
+
+// Once the player has joined, Dave lets them through the portal again.
+[label,agrith_dave_passage]
+~chatnpc("<p,neutral>What do you want?");
+def_int $option = ~p_choice2("I want to go through the portal.", 1, "Oh, nothing.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Oh, nothing.");
+    return;
+}
+~chatplayer("<p,neutral>I want to go through the portal.");
+~agrith_enter_lair;

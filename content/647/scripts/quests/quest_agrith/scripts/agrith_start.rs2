@@ -1,0 +1,139 @@
+// Father Reen at Al Kharid, Father Badden and Father Reen at Uzer. The lines are the 2018 Wikia
+// transcript's (post-2011, flagged in the PR); the stages and what sets them are ours.
+
+[proc,agrith_in_lair]()(boolean)
+return(inzone(0_55_77_0_0, 0_55_77_63_63, npc_coord));
+
+[proc,agrith_can_start]()(boolean)
+if (stat_base(crafting) < 30 | %demonslayer_main ! ^demon_complete | %golem_a ! ^agrith_golem_done) {
+    return(false);
+}
+return(true);
+
+[opnpc1,agrith_reen_uzer]
+if (%agrith_quest >= ^agrith_backwards & %agrith_quest < ^agrith_final & %agrith_reen_uzer = 1) {
+    @agrith_reen_gather;
+}
+@agrith_reen_uzer_talk;
+
+[opnpc1,agrith_reen_alkharid]
+if (%agrith_quest = ^agrith_not_started) {
+    if (~agrith_can_start = false) {
+        // Unsourced: the 2011 wiki's requirements, with no line for missing them.
+        ~mesbox("You need 30 Crafting and to have completed Demon Slayer and The Golem to start this quest.");
+        return;
+    }
+    ~chatnpc("<p,neutral>Excuse me, I'm looking for <text_gender("him", "her")>. I have an urgent job for <text_gender("him", "her")>.");
+    ~chatplayer("<p,happy>That's me!");
+    ~chatnpc("<p,happy>Thank Saradomin I found you! I believe you still have the magical sword Silverlight?");
+    ~chatplayer("<p,neutral>The sword I used to defeat the demon Delrith? Yes, I still have it.");
+    ~chatnpc("<p,neutral>There is an urgent task that only you can do - and only with Silverlight! My partner Badden and I have been observing the dark wizard Denath, who we believe has been preparing to summon the powerful demon Agrith-Naar. A week ago he took a group of apprentice dark wizards and moved to Uzer, the lost city in the desert. We think he's going to use the city's ancient temple to summon the demon!");
+    ~chatplayer("<p,quiz>So you want me to stop him?");
+    ~chatnpc("<p,angry>Stop him? No! We want you to wait until Agrith-Naar is summoned and then kill him once and for all! Let me explain. Agrith-Naar is not an ordinary demon. He has immense magical powers, and he can use these powers to influence the mortal plane. This summoning is our chance to rid the world of his evil influence! You should go to Uzer and find Badden at once. I'll follow once I've finished some business here.");
+    %agrith_quest = ^agrith_started;
+    %agrith_badden_uzer = 1;
+    ~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
+    // 2011 wiki: a player who lost Silverlight gets another from Father Reen at the start.
+    if (inv_total(inv, silverlight) = 0 & inv_total(worn, silverlight) = 0) {
+        inv_add(inv, silverlight, 1);
+    }
+    return;
+}
+~chatnpc("<p,neutral>You should go to Uzer and find Badden at once. I'll follow once I've finished some business here.");
+
+[label,agrith_reen_uzer_talk]
+~chatnpc("<p,sad>Phew! It's too hot for me out here. But at least I found my way through the desert!");
+def_int $option;
+while (true) {
+    $option = ~p_choice5("Why didn't you take the magic carpet?", 1, "Why don't you change out of your heavy robes?", 2, "Don't worry, soon I'll have killed the demon and we can all go home!", 3, "Never mind.", 4, "Oh, nothing.", 4);
+    if ($option = 1) {
+        ~chatplayer("<p,quiz>Why didn't you take the magic carpet?");
+        ~chatnpc("<p,shock>Oh dear no, you won't get me up in one of those things! What if the magic failed?");
+    } else if ($option = 2) {
+        ~chatplayer("<p,quiz>Why don't you change out of your heavy robes?");
+        ~chatnpc("<p,neutral>But the rules of my order say I must wear them!");
+        ~chatplayer("<p,quiz>Perhaps the rules were made in a colder place than this?");
+        ~chatnpc("<p,angry>Saradomin's rules are once and for all! It is not our place to question them!");
+    } else if ($option = 3) {
+        ~chatplayer("<p,happy>Don't worry, soon I'll have killed the demon and we can all go home!");
+        ~chatnpc("<p,angry>Summoning a demon! Those wizards make me sick! What kind of sad people would call on a supernatural being to solve their problems for them?");
+        ~chatplayer("<p,quiz>Um, isn't that like what you do when you pray?");
+        ~chatnpc("<p,shock>What? No, that's totally different, because... um... because we always give thanks to Saradomin, even when he doesn't do anything! Not like those wizards! They're so full of themselves, with their fancy robes and their rituals!");
+        ~chatplayer("<p,quiz>Um, isn't that like...");
+        ~chatnpc("<p,angry>No, it's totally different! Anyway, there must be something wrong with the way they live in their little group and separate themselves from the rest of society. It can't be healthy.");
+        ~chatplayer("<p,neutral>And that's *nothing* like you being a monk, of course.");
+        ~chatnpc("<p,quiz>No, nothing like that. Wait, are you being sarcastic? Because you should know that sarcasm is specifically forbidden in the holy book of Saradomin!");
+        ~chatplayer("<p,quiz>Are you sure Saradomin was being serious about that bit?");
+        ~chatnpc("<p,angry>Shut up!");
+    } else {
+        return;
+    }
+}
+
+[opnpc1,agrith_badden_uzer]
+if (%agrith_quest >= ^agrith_backwards & %agrith_quest < ^agrith_final & %agrith_badden_uzer = 1) {
+    @agrith_badden_gather;
+}
+if (%agrith_quest = ^agrith_started) {
+    @agrith_badden_first;
+}
+~chatnpc("<p,neutral>How's it going?");
+def_int $option;
+while (true) {
+    $option = ~p_choice4("I haven't managed to infiltrate the group yet.", 1, "Did you see anything happen here last night?", 2, "Tell me more about Agrith-Naar.", 3, "Tell me more about Denath.", 4);
+    if ($option = 1) {
+        ~chatplayer("<p,sad>I haven't managed to infiltrate the group yet.");
+        ~chatnpc("<p,sad>Oh dear. Do try again. You must be in place when they summon the demon!");
+    } else if ($option = 2) {
+        ~chatplayer("<p,quiz>Did you see anything happen here last night?");
+        ~chatnpc("<p,neutral>I was sleeping last night. I'm only human after all! But I had this odd dream, about fear and panic, and fire...");
+    } else if ($option = 3) {
+        ~agrith_badden_about_naar;
+    } else {
+        ~agrith_badden_about_denath;
+    }
+    if ($option = 1 | $option = 2) {
+        return;
+    }
+}
+
+[proc,agrith_badden_about_naar]
+~chatplayer("<p,quiz>Tell me more about Agrith-Naar.");
+~chatnpc("<p,neutral>Agrith-Naar is not so much a demon as a force of nature. While he is in his own dimension his evil magics can reach everywhere in the world. No one knows how far his power extends, but Reen and I believe that much of the suffering in this world is due to him. The accident that cripples a man, the storm that sweeps a ship under the sea, the sudden fire in the blood that makes a wolf pack attack a town - all that is Agrith-Naar!");
+
+[proc,agrith_badden_about_denath]
+~chatplayer("<p,quiz>Tell me more about Denath.");
+~chatnpc("<p,neutral>We've been keeping an eye on Denath for some years now, but we've never been able to move against him. He led the group that summoned Delrith, but left Varrock before we could apprehend him. He's been studying Agrith-Naar for years, but when he brought his group here we knew he was about to make his move.");
+
+[label,agrith_badden_first]
+~chatnpc("<p,quiz>What brings you to this godsforsaken desert?");
+~chatplayer("<p,neutral>Reen sent me.");
+~chatnpc("<p,happy>Saradomin be praised! And you have Silverlight! You're willing to help us, then?");
+def_int $option;
+def_boolean $asked_denath = false;
+def_boolean $asked_golem = false;
+while (true) {
+    $option = ~p_choice4("Tell me more about Agrith-Naar.", 1, "Tell me more about Denath.", 2, "Foul construct? Do you mean the golem?", 3, "So what do you want me to do?", 4);
+    if ($option = 1) {
+        ~agrith_badden_about_naar;
+    } else if ($option = 2) {
+        ~agrith_badden_about_denath;
+        ~chatplayer("<p,quiz>Why has he come to Uzer?");
+        ~chatnpc("<p,neutral>I'm not sure. This city is very ancient, and its builders were powerful workers of evil magic. As that foul construct over there proves. Perhaps there's something here he needs. Do you know what happened here?");
+    } else if ($option = 3) {
+        ~chatplayer("<p,quiz>Foul construct? Do you mean the golem?");
+        ~chatnpc("<p,angry>The golem, yes! An abomination in the eyes of holy Saradomin! A mockery of life! Right now Denath is more important, but once he is dealt with I should find some way to destroy it.");
+        ~chatplayer("<p,angry>But the golem was created to fight a demon! You're on the same side! Thousands of years ago a demon attacked this city, but the golem army drove it off. When I last came here I opened the portal, and the demon was already dead - it had died of the wounds the golems inflicted.");
+        ~chatnpc("<p,shock>You opened a portal to a demon's realm? That must be why Denath is here! It would be much easier to reach Agrith-Naar's realm from another demon's realm than from the mortal plane. Denath must have heard that the portal here was open and decided to make his move!");
+    } else {
+        ~chatplayer("<p,quiz>So what do you want me to do?");
+        ~chatnpc("<p,neutral>You have to be in position to kill Agrith-Naar as soon as he is summoned. The best way to do that is to infiltrate the group that is summoning him!");
+        ~chatplayer("<p,quiz>How can I do that?");
+        ~chatnpc("<p,neutral>I don't know. You'll have to find some way to convince them you're one of them.");
+        ~chatplayer("<p,angry>I'd never take part in a demonic ritual!");
+        ~chatnpc("<p,angry>Oh don't be so simple-minded! You'll be summoning a demon in order to kill it, to rid the world of great evil! You won't really be joining the group, just infiltrating it!");
+        %agrith_quest = ^agrith_badden;
+        ~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
+        return;
+    }
+}

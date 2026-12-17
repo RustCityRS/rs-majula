@@ -1,0 +1,90 @@
+// Shadow of the Storm: the first ritual, stages 70 to 90 (2013 wiki Transcript, Wayback snapshot of the old
+// Wikia page, "The Ritual"; the incantation is the player's own order, 2011 wiki revision 553061).
+
+[opnpc1,agrith_denath]
+if (%agrith_quest = ^agrith_book_read) {
+    ~chatnpc("<p,neutral>It is time for the ritual to commence! <displayname> please take your place in the circle.");
+    %agrith_quest = ^agrith_ritual;
+    ~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
+    return;
+}
+if (%agrith_quest = ^agrith_ritual) {
+    ~chatnpc("<p,angry>Get to your place in the circle, fool! I want you to lead these dunderheads in the summoning ritual!");
+    def_int $option = ~p_choice2("Okay.", 1, "I forgot the incantation.", 2);
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>Okay.");
+        return;
+    }
+    ~chatplayer("<p,sad>I forgot the incantation.");
+    ~chatnpc("<p,angry>Ignoramus! Are you incapable of even the simplest task? The incantation is <~agrith_incantation_text>.");
+    return;
+}
+~chatnpc("<p,angry>Leave me alone! I am preparing for the summoning ritual. You should make yourself a demonic sigil and practice the incantation with the other wizards.");
+~chatplayer("<p,quiz>Isn't this, you know, wrong?");
+~chatnpc("<p,angry>Right and wrong are for the weak! This is your chance to choose to be on the side of the strong, and have all your desires granted, while the weak are crushed beneath Agrith-Naar's demonic feet!");
+
+// One word of the incantation, spoken by the player.
+[proc,agrith_chant_pick]()(int)
+return(~p_choice5("Caldar", ^agrith_word_caldar, "Nahudu", ^agrith_word_nahudu, "Agrith-Naar", ^agrith_word_agrithnaar, "Tarren", ^agrith_word_tarren, "Camerinthum", ^agrith_word_camerinthum));
+
+[proc,agrith_chant_say](int $word)
+switch_int ($word) {
+    case ^agrith_word_caldar : ~chatplayer("<p,neutral>Caldar...");
+    case ^agrith_word_nahudu : ~chatplayer("<p,neutral>Nahudu...");
+    case ^agrith_word_agrithnaar : ~chatplayer("<p,neutral>Agrith-Naar...");
+    case ^agrith_word_tarren : ~chatplayer("<p,neutral>Tarren...");
+    case default : ~chatplayer("<p,neutral>Camerinthum!");
+}
+
+[proc,agrith_remove_npc](npc $npc)
+if (.npc_find(^agrith_lair_centre, $npc, 15, 0) = true) {
+    .npc_del;
+}
+
+[opheld1,agrith_sigil]
+if ((%agrith_quest ! ^agrith_ritual) | (distance(coord, ^agrith_lair_centre) > 2)) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $right = true;
+def_int $position = 1;
+while ($position <= 5) {
+    def_int $word = ~agrith_chant_pick;
+    ~agrith_chant_say($word);
+    if ($word ! ~agrith_incantation_word($position)) {
+        $right = false;
+    }
+    $position = calc($position + 1);
+}
+if ($right = false) {
+    // Unsourced: the failure message.
+    ~mesbox("Nothing happens. You must have said the words in the wrong order.");
+    return;
+}
+~chatnpc_specific("Denath", agrith_denath, "<p,neutral><displayname> will lead us in the incantation.");
+loc_add(^agrith_lair_centre, summon_floor_spotanim_loc, 0, centrepiece_straight, 12);
+sound_synth(agrith_circle, 1, 0);
+~mesbox("A magic circle appears in the floor...");
+if (.npc_find(^agrith_lair_centre, agrith_denath, 15, 0) = true) {
+    .npc_anim(denath_leave, 0);
+}
+p_delay(4);
+~agrith_remove_npc(agrith_denath);
+~chatnpc_specific("Jennifer", agrith_jennifer, "<p,shock>Oh my gods!");
+~chatnpc_specific("Eric", agrith_eric, "<p,shock>He disappeared!");
+~chatnpc_specific("Patrick", agrith_patrick, "<p,quiz>Where'd he go?");
+~chatnpc_specific("Matthew", agrith_matthew, "<p,shock>Of course! How could we be so stupid?");
+~chatplayer("<p,quiz>What happened?");
+~chatnpc_specific("Matthew", agrith_matthew, "<p,shock>What do you get when you perform a summoning ritual backwards? Denath was Agrith-Naar all along! We've just helped him return to his own dimension!");
+~mesbox("BOOM!");
+~chatnpc_specific("Jennifer", agrith_jennifer, "<p,shock>What was that?");
+~chatnpc_specific("Tanya", agrith_tanya, "<p,shock>Look! The portal's closing!");
+~chatnpc_specific("Evil Dave", agrith_dave, "<p,shock>I'm getting out of here!");
+~agrith_remove_npc(agrith_eric);
+~agrith_remove_npc(agrith_tanya);
+~agrith_remove_npc(agrith_dave);
+~chatnpc_specific("Matthew", agrith_matthew, "<p,shock>No, don't leave! Who knows what Denath could do now? We've got to perform the ritual again so you can kill Agrith-Naar. But we need eight people! Quick, <displayname>, you've got to get those three to come back! And you'd better take Denath's sigil and find one more person to help.");
+obj_add(^agrith_denath_sigil_coord, agrith_sigil, 1, ^lootdrop_duration);
+~agrith_portal_closing;
+%agrith_quest = ^agrith_backwards;
+~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
