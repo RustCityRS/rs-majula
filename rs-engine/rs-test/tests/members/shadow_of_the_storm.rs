@@ -622,3 +622,80 @@ fn a_wrong_incantation_changes_nothing() {
         assert!(npc_present(engine, "agrith_denath"));
     });
 }
+
+/// Part 3: the gathering after the first ritual (stage 90 -> 100). 2013 wiki Transcript,
+/// revision 9602138, "Gathering the Members"; the steps are the 2011 wiki's (revision 553061).
+fn gatherer(engine: &mut Engine, name: &str, sigils: u32) -> HarnessClient {
+    let mut client = login(engine, name);
+    set_bit(engine, &client, "agrith_quest", 90);
+    for slot in 0..sigils {
+        put(engine, &client, "inv", slot as u16, "agrith_sigil");
+    }
+    client
+}
+
+/// Evil Dave, out in the passage, hands over Eric's sigil and goes back to the lair.
+#[test]
+fn evil_dave_gives_erics_sigil_and_returns() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = gatherer(engine, "agrith_daver", 0);
+        set_bit(engine, &client, "agrith_convinced_dave", 1);
+        let done = talk_until(
+            engine,
+            &mut client,
+            "agrith_dave_in_passage",
+            &["You've got to get back to the throne room!"],
+            |e, c| get_bit(e, c, "agrith_convinced_dave") == 3,
+        );
+        assert!(done, "Dave should walk back to the lair");
+        assert_eq!(count(engine, &client, "inv", "agrith_sigil"), 1, "Eric's sigil");
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 100);
+    });
+}
+
+/// Father Reen, given a sigil, walks to the lair.
+#[test]
+fn father_reen_takes_a_sigil_and_walks_to_the_lair() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = gatherer(engine, "agrith_reener", 1);
+        set_bit(engine, &client, "agrith_reen_uzer", 1);
+        let done = talk_until(engine, &mut client, "agrith_reen_uzer", &[], |e, c| {
+            get_bit(e, c, "agrith_reen_uzer") == 3
+        });
+        assert!(done, "Reen should arrive");
+        assert_eq!(count(engine, &client, "inv", "agrith_sigil"), 0, "the sigil went to Reen");
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 100);
+    });
+}
+
+/// Father Badden, given a sigil, walks to the lair.
+#[test]
+fn father_badden_takes_a_sigil_and_walks_to_the_lair() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = gatherer(engine, "agrith_badder", 1);
+        set_bit(engine, &client, "agrith_badden_uzer", 1);
+        let done = talk_until(engine, &mut client, "agrith_badden_uzer", &[], |e, c| {
+            get_bit(e, c, "agrith_badden_uzer") == 3
+        });
+        assert!(done, "Badden should arrive");
+        assert_eq!(count(engine, &client, "inv", "agrith_sigil"), 0);
+    });
+}
+
+/// Without a sigil to give, Reen stays where he is.
+#[test]
+fn father_reen_needs_a_sigil() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = gatherer(engine, "agrith_nosigil", 0);
+        set_bit(engine, &client, "agrith_reen_uzer", 1);
+        let done = talk_until(engine, &mut client, "agrith_reen_uzer", &[], |e, c| {
+            get_bit(e, c, "agrith_reen_uzer") == 3
+        });
+        assert!(!done);
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 90);
+    });
+}
