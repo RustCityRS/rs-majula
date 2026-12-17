@@ -15,7 +15,13 @@ switch_int (%grim_quest) {
         $text = append($text, "@str@I climbed the beanstalk, took the golden goblin from the giant and cut the stalk down.||");
         $text = append($text, "@red@QUEST COMPLETE!");
     case default :
-        if (%grim_given_helmet = 1) {
+        if (%grim_dwarfquest >= 10 & %grim_stalk_cut = 1) {
+            $text = "@str@I have the golden goblin.|@dbl@I cut the @dre@beanstalk@dbl@ down; I should tell @dre@Sylas@dbl@.";
+        } else if (%grim_dwarfquest >= 10 & %grim_stalk_state >= 2) {
+            $text = "@str@I planted and watered Sylas's beans.|@dbl@I should climb the @dre@beanstalk@dbl@ and find the @dre@golden goblin@dbl@ at the top.";
+        } else if (%grim_dwarfquest >= 10) {
+            $text = "@dbl@Sylas gave me his @dre@magic beans@dbl@. I should plant them in the @dre@earth mound@dbl@ beside him with a @dre@seed dibber@dbl@ and water them with a @dre@watering can@dbl@.";
+        } else if (%grim_given_helmet = 1) {
             $text = "@str@I have Rupert's helmet.|@dbl@I should take it to @dre@Sylas@dbl@ with a @dre@griffin feather@dbl@ from @dre@Grimgnash@dbl@.";
         } else if (%grim_dwarfquest >= 6) {
             $text = "@str@I found Princess Miazrqa's pendant and she freed Rupert.|@dbl@Rupert, in the tower, will give me his @dre@helmet@dbl@.";

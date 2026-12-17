@@ -110,6 +110,12 @@ if (%grim_given_feather = 0 & inv_total(inv, grim_griffin_feather) > 0) {
     ~chatnpc("<p,neutral>Of course. Go ahead.");
     @grim_sylas_menu;
 }
+if (%grim_given_feather = 1 & %grim_dwarfquest < 10 & inv_total(inv, grim_helmet) > 0) {
+    @grim_sylas_beans;
+}
+if (%grim_dwarfquest >= 10 & %grim_stalk_state >= 2 & %grim_giant_dead = 0) {
+    @grim_sylas_planted;
+}
 if_close;
 
 [label,grim_sylas_after]

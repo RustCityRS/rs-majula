@@ -1,0 +1,138 @@
+// Sylas's beans, the earth mound and the beanstalk (part 6). Sources: C is cache 786 (the locs
+// grim_beanstalk_multi, grim_signpost, the obj grim_beans, the varpbits grim_stalk_state and
+// grim_stalk_cut), W the 2011 wiki's Grim Tales (revid 535624, 2011-05-21: the earth mound south
+// of the Taverley tree patch, "seed dibber and watering can (the magic watering can works)", 59
+// Agility to climb, "Use a shrinking potion on the beanstalk first, then take a hatchet and chop
+// it down"), T the quest's transcript page ("Spilling the beans", "After planting the beans").
+// grim_stalk_state is the multiloc's varbit: 0 earth mound, 1 bean mound, 2 beanstalk, 3
+// shrunk, 4 the stump.
+// Not sourced anywhere and so not invented: grim_dwarfquest 10 (ours: Sylas has taken the
+// helmet and given the beans), how long the beans take to grow (here, at once: W "extremely
+// fast"), the growing, shrinking and collapsing animations, messages for planting, watering,
+// climbing, shrinking and chopping (the engine's default message where a use fails), the
+// Woodcutting experience of the chop, and where the climb lands.
+
+// ---- Sylas: "Spilling the beans" (T) ----
+[label,grim_sylas_beans]
+~chatplayer("<p,neutral>I managed to get Rupert's helmet for you.");
+~chatnpc("<p,neutral>Excellent, <displayname()>! I'll take that as well. I hope all this work wasn't too difficult.");
+~chatplayer("<p,neutral>Difficult? You have no idea! There were huge creatures trying to eat me, other creatures trying to tear me apart, witches, gnomes in distress, princesses, and I had to deal with them all!");
+~chatnpc("<p,neutral>Goodness me! I'm glad I sent you instead of going myself.");
+~chatplayer("<p,neutral>What?");
+~chatnpc("<p,neutral>Er...I mean I knew sending you was the right thing to do. I was sure you could handle anything that came up. Now then, the beans...");
+~chatplayer("<p,neutral>Yes, that's what all this was about wasn't it? Some beans! They must be worth a lot for this much trouble!");
+~chatnpc("<p,neutral>Actually, the beans are almost worthless.");
+~chatplayer("<p,neutral>Worthless? So why did I go to all this trouble for you? I'm not particularly happy about that.");
+~chatnpc("<p,neutral>Calm down, my young hot-headed friend. There was a good reason for getting these beans. Now that you have proven yourself worthy of being a competent and trustworthy treasure collector, I can tell you the real use for the beans. As I said before, these beans are magical. There is a specially prepared mound of earth right next to us here. Plant the beans there and then be sure to water well. You will need to have some knowledge of farming for this.");
+~chatplayer("<p,neutral>Ok, so then what do I do?");
+~chatnpc("<p,neutral>Well the beans are planted and watered, they will grow into an enormous plant of some sort. I'm not sure what exactly. At the top of this plant is our prize.");
+~chatplayer("<p,neutral>Our prize? What exactly is this prize?");
+~chatnpc("<p,neutral>The ultimate collectible item, my dear friend. It is rumoured that in a land of clouds, where none dare to tread lest they plummet to the earth, lies a goblin made of gold...");
+~chatplayer("<p,neutral>A golden goblin?");
+~chatnpc("<p,neutral>Yes. Yes, indeed! A golden goblin. Legend tells of a time when goblins discovered gold in an abandoned dwarf mine and began to mine and smelt it. What for, nobody knows. Something evil, I'd wager. The goblins produced great smelting works, overseen by a particularly smart goblin with a head for business. Gubblebak was his name. He was shrewd, cunning and he loved gold... He worked his fellow goblins day and night to produce more and more gold, until finally they could stand his hard labour no more and they mutinied.");
+~chatplayer("<p,neutral>They mutinied?");
+~chatnpc("<p,neutral>That's right. They turned on him. No-one is sure about the exact events, but somehow Gubblebak fell into one of the smelting pots of liquid gold.");
+~chatplayer("<p,neutral>That's horrible! Was he killed?");
+~chatnpc("<p,neutral>Well now, goblins are tough little creatures and he managed to somehow crawl out of the pot covered in hot, molten gold. He was smart indeed, but even smart people do foolish things. He threw himself into a nearby water trough.");
+~chatplayer("<p,neutral>But surely that's what anyone would have done? Why is that a bad thing?");
+~chatnpc("<p,neutral>Ahh, well you see...when you take hot liquid metal and cool it instantly, it becomes rock hard straight away. That's how blacksmiths make their weapons and armour.");
+~chatplayer("<p,neutral>Oh, I see. So Gubblebak became hard as a rock?");
+~chatnpc("<p,neutral>That's right. And that's the way he stayed ever afterwards. So the legend says, at least. And the cloud area will be waiting for you when you have planted the beans to find this golden goblin.");
+~chatplayer("<p,neutral>So let me see if I have this straight. I need to plant the beans in the earth mound, water them, let them grow into some big plant and then climb the plant to get to a cloudy area, find a golden goblin and bring it back to you?");
+~chatnpc("<p,neutral>Exactly right! You've got it! Now did I mention about the giant?");
+~chatplayer("<p,neutral>The...giant?");
+~chatnpc("<p,neutral>Yes, that's right. The giant.");
+~chatplayer("<p,neutral>No. I'm pretty sure you didn't mention any giants! What giant? Now would be a good time to mention it if you were going to!");
+~chatnpc("<p,neutral>Oh right, sorry. Mist have slipped my mind. There's a bit of a large-ish giant up there. Uh...shouldn't be anything to worry about. But...uh...I think he might have the goblin, you see.");
+~chatplayer("<p,neutral>So how exactly do I get the goblin then?");
+~chatnpc("<p,neutral>Well, you're probably going to have to kill him for it. But...but a big strong adventurer like yourself shouldn't have any trouble whatsoever with that, I'm sure! Here are the beans as promised.");
+// The helmet goes first, so the beans always have a slot.
+inv_del(inv, grim_helmet, 1);
+inv_add(inv, grim_beans, 1);
+%grim_dwarfquest = 10;
+~chatplayer("<p,neutral>Ok then, to recap. I need to plant the beans over there, water them, let them grow into some big plant, climb the plant to get to a cloudy area, kill a giant, find a golden goblin and bring it back to you?");
+~chatnpc("<p,neutral>Oh, well done! You do pay attention! Good luck!");
+~chatplayer("<p,neutral>Thanks...I think I'm going to need it.");
+
+// T "After planting the beans".
+[label,grim_sylas_planted]
+~chatplayer("<p,neutral>I've grown the beans into a huge stalk, as you asked. What am I supposed to do now?");
+~chatnpc("<p,neutral>Hmm, have you climbed up the stalk yet?");
+~chatplayer("<p,neutral>No.");
+~chatnpc("<p,neutral>Right, then you will need to climb the stalk and find the golden goblin for me.");
+~chatplayer("<p,neutral>Where can I find it?");
+~chatnpc("<p,neutral>I think a big giant has it at the top of the stalk. You will need to get it from him.");
+~chatplayer("<p,neutral>Right, I'm on my way.");
+
+// ---- the signpost (W: the quoted sign) ----
+[oploc1,grim_signpost]
+~mesbox("This earth mound has been magically prepared. Please keep off. Farming strictly prohibited. You have been warned!");
+
+// ---- the earth mound and the stalk ----
+// W: a seed dibber plants the beans, a watering can (the magic watering can works) waters them;
+// the stalk grows.
+[oplocu,grim_beanstalk_multi]
+switch_obj (last_useitem) {
+    case grim_beans : @grim_plant_beans;
+    case watering_can_1, watering_can_2, watering_can_3, watering_can_4, watering_can_5, watering_can_6, watering_can_7, watering_can_8, ft3_watering_can : @grim_water_beans;
+    case grim_shrinking_potion : @grim_shrink_stalk;
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,grim_plant_beans]
+if (%grim_stalk_state ! 0 | inv_total(inv, dibber) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, grim_beans, 1);
+%grim_stalk_state = 1;
+
+[label,grim_water_beans]
+if (%grim_stalk_state ! 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// Each can but the magic one loses a dose: watering_can_N becomes watering_can_(N-1).
+switch_obj (last_useitem) {
+    case watering_can_1 : inv_setslot(inv, last_useslot, watering_can_0, 1);
+    case watering_can_2 : inv_setslot(inv, last_useslot, watering_can_1, 1);
+    case watering_can_3 : inv_setslot(inv, last_useslot, watering_can_2, 1);
+    case watering_can_4 : inv_setslot(inv, last_useslot, watering_can_3, 1);
+    case watering_can_5 : inv_setslot(inv, last_useslot, watering_can_4, 1);
+    case watering_can_6 : inv_setslot(inv, last_useslot, watering_can_5, 1);
+    case watering_can_7 : inv_setslot(inv, last_useslot, watering_can_6, 1);
+    case watering_can_8 : inv_setslot(inv, last_useslot, watering_can_7, 1);
+    case ft3_watering_can : inv_setslot(inv, last_useslot, ft3_watering_can, 1);
+}
+%grim_stalk_state = 2;
+
+// W: "Use a shrinking potion on the beanstalk first".
+[label,grim_shrink_stalk]
+if (%grim_stalk_state ! 2) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_useslot, vial_empty, 1);
+%grim_stalk_state = 3;
+
+// W: 59 Agility to climb (boosts count, so stat, as the beard does).
+[oploc1,grim_beanstalk_multi]
+if (%grim_stalk_state ! 2 & %grim_stalk_state ! 3) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (stat(agility) < ^grim_req_agility) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// The first walkable cloud tile in l33_86 beside the beanstalk's top.
+p_telejump(0_33_86_27_18);
+
+// W: "take a hatchet and chop it down", any hatchet (worn or carried).
+[oploc3,grim_beanstalk_multi]
+if (%grim_stalk_state ! 3 | ~has_axe = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%grim_stalk_state = 4;
+%grim_stalk_cut = 1;
