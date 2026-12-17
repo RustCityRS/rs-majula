@@ -117,7 +117,7 @@ fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
     [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(x, z)| walkable(x, level, z))
+        .find(|&(sx, sz)| walkable(sx, level, sz) && rsmod::has_line_of_walk(level, sx, sz, x, z, 1, 1, 1, 1, 0))
         .unwrap_or_else(|| panic!("a walkable tile beside {x}, {z}"))
 }
 
@@ -155,7 +155,6 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, npc: &str) {
 fn talk(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&str]) -> Conversation {
     click(engine, client, npc);
     let talk = converse(engine, client, choices, 300);
-    eprintln!("TALK {npc} alive={} texts={:?} msgs={:?}", engine.harness_player(client.pid).is_some(), talk.texts, talk.messages);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
 }
@@ -828,7 +827,6 @@ fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
 
         talk(engine, &mut client, "arhein", &["Talk about One Small Favour.", "Yes, Ok, I'll do it!"]);
         assert_eq!(stage(engine, &client), 80, "Arhein sends you to Phantuwti");
-        eprintln!("KSTEP 1");
 
         talk(
             engine,
@@ -837,13 +835,11 @@ fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
             &["Hi, can you give me a weather forecast?", "What can I do to help?", "Yes, Ok, I'll do it."],
         );
         assert_eq!(stage(engine, &client), 85, "Phantuwti asks for Petra");
-        eprintln!("KSTEP 2");
 
         // The sculpture's note.
         let t = search_loc(engine, &mut client, "favour_lady_in_wall", 2621, 9835);
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         assert_eq!(stage(engine, &client), 90, "the sculpture's note names Cromperty");
-        eprintln!("KSTEP 3");
 
         talk(
             engine,
@@ -852,11 +848,9 @@ fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
             &["I need to talk to you about a girl stuck in some rock!", "Oh! Ok, one more 'small favour' isn't going to kill me...I hope!"],
         );
         assert_eq!(stage(engine, &client), 95, "Cromperty wants iron oxide");
-        eprintln!("KSTEP 4");
 
         talk(engine, &mut client, "tindel_marchant", &["Ask about iron oxide.", "Ok, I'll do it!"]);
         assert_eq!(stage(engine, &client), 100, "Tindel wants his mattress filled");
-        eprintln!("KSTEP 5");
         assert_eq!(held(engine, &client, "favour_matress_stodgy"), 1);
 
         talk(
@@ -866,7 +860,6 @@ fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
             &["I need to talk to you about a mattress.", "Ok, I'll see what I can do."],
         );
         assert_eq!(stage(engine, &client), 105, "Rantz sends you to Gnormadium");
-        eprintln!("KSTEP 6");
 
         talk(
             engine,
@@ -875,7 +868,6 @@ fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
             &["Rantz said I should come and help you finish this project.", "Yes, I'll take a look at them."],
         );
         assert_eq!(stage(engine, &client), 110, "the landing lights");
-        eprintln!("KSTEP 7");
 
         // The eight landing lights: jade, opal, red topaz and sapphire, a pair of each.
         let lights = [
@@ -912,7 +904,6 @@ fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
 
         talk(engine, &mut client, "gnormadium_avlafrim", &["I've fixed all the lights!"]);
         assert_eq!(stage(engine, &client), 115, "the lights are on");
-        eprintln!("KSTEP 8");
         assert_eq!(var(engine, &client, "onesmallfavourmulti") >> 25 & 1, 1, "all_lights_fixed");
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
     });
