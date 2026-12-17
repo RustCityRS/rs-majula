@@ -1,0 +1,58 @@
+// Maisa, Kaleef's contact under the river (transcript as contact_priest.rs2, "Maisa").
+// A multi-npc's trigger is its own (contact_maisa_multi shows contact_maisa by varbit contact_maisa_invis).
+[opnpc1,contact_maisa_multi]
+if (%contact < ^contact_found_scroll) {
+    ~chatnpc("<p,neutral>You're not Kaleef!");
+    return;
+}
+if (%contact = ^contact_found_scroll) {
+    @contact_maisa_first;
+}
+@contact_maisa_again;
+
+[label,contact_maisa_first]
+~chatnpc("<p,neutral>You're not Kaleef!");
+~chatplayer("<p,neutral>Of course I'm not; I'm <displayname>. Besides, Kaleef's dead!");
+~chatnpc("<p,neutral>Who? I mean what?");
+~chatplayer("<p,neutral>He's dead. His body is lying over there. At least, somebody is, with a message addressed to Kaleef.");
+~chatnpc("<p,sad>Nooooo!");
+~mesbox("You wait a moment until Maisa's cries subside.");
+~chatplayer("<p,neutral>Are you Kaleef's contact in Menaphos?");
+~chatnpc("<p,angry>Curse you, Osman! I'm so sick of this posting. I just want to go home.");
+~chatplayer("<p,neutral>Was Kaleef close to you?");
+~chatnpc("<p,neutral>No, I hardly knew him. He was meant to tell me how to get out of Menaphos; now that he's dead, I'm stuck here.");
+~chatplayer("<p,neutral>Perhaps we can help each other...");
+~chatnpc("<p,neutral>How could we do that?");
+~chatplayer("<p,neutral>I need to tell the Sophanites inside Menaphos to return home and you need to talk with Osman the Spymaster.");
+~chatnpc("<p,neutral>Do you know Osman? Are you a friend of Al Kharid?");
+~chatplayer("<p,neutral>I helped rescue Prince Ali from Lady Keli.");
+@contact_maisa_quiz1;
+
+// The wiki lists no reply to a wrong answer, so she asks again.
+[label,contact_maisa_quiz1]
+~chatnpc("<p,neutral>If you are who you say you are, tell me where it was you first ran into the prince and his kidnappers.");
+def_int $option = ~p_choice5("Pollnivneach.", 1, "I first ran into Prince Ali and his kidnappers in Draynor Village.", 2, "Port Sarim.", 3, "Goblin Village.", 4, "Canifis", 5);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>I first ran into Prince Ali and his kidnappers in Draynor Village.");
+    ~chatnpc("<p,neutral>Fair enough. Who helped you find the prince?");
+    @contact_maisa_quiz2;
+}
+@contact_maisa_quiz1;
+
+[label,contact_maisa_quiz2]
+def_int $option = ~p_choice5("Hassan.", 1, "Traitorous Ali.", 2, "Louie Legs.", 3, "Ozan and Leela helped me find him.", 4, "Ranael.", 5);
+if ($option = 4) {
+    ~chatplayer("<p,neutral>Ozan and Leela helped me find him.");
+    ~chatnpc("<p,happy>I'm sorry I doubted you. Bring Osman here and I'll tell the Sophanites to return.");
+    ~chatplayer("<p,neutral>I'll get right to it.");
+    ~chatnpc("<p,neutral>Just make sure he comes down in person. Don't let him send another one of his people; you saw what happened to the last one.");
+    %contact = ^contact_maisa_passed;
+    return;
+}
+~chatnpc("<p,neutral>Fair enough. Who helped you find the prince?");
+@contact_maisa_quiz2;
+
+[label,contact_maisa_again]
+~chatnpc("<p,neutral>Have you brought Osman?");
+~chatplayer("<p,neutral>I'm still working on that. Have you told the Sophanites to return yet?");
+~chatnpc("<p,neutral>I'll talk to Osman first, then I'll look after the Sophanites.");

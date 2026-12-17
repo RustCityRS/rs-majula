@@ -1,0 +1,107 @@
+// Contact!'s ladders, trapdoors, corpse and traps. Locs, tiles and angles: cache 786 maps (l43_80, l50_144,
+// l51_43, l51_144); the options: cache 786 locs. Messages: transcript (runescape.wiki Contact!, oldid 10313168).
+// No source found: the tile a ladder lands on (taken as the tile in front of the twin loc: angle 0 x-1,
+// 1 z+1, 2 x+1, 3 z-1), to be checked in the client.
+
+// The tile in front of a loc of this angle, $dlevel levels away from the one clicked.
+[proc,contact_ladder_dest](int $dlevel)(coord)
+switch_int (loc_angle) {
+    case 0 : return(movecoord(loc_coord, -1, $dlevel, 0));
+    case 1 : return(movecoord(loc_coord, 0, $dlevel, 1));
+    case 2 : return(movecoord(loc_coord, 1, $dlevel, 0));
+    case default : return(movecoord(loc_coord, 0, $dlevel, -1));
+}
+
+[oploc1,contact_ug_ladder_twofloors]
+p_arrivedelay;
+p_telejump(~contact_ladder_dest(2));
+
+[oploc1,contact_ug_ladder_top_twofloors]
+p_arrivedelay;
+p_telejump(~contact_ladder_dest(-2));
+
+// Sophanem temple's trapdoor down to the bank under the river: the broken ladder before the quest's end.
+[oploc1,contact_temple_trapdoor_open]
+p_arrivedelay;
+if (%contact = ^contact_complete) {
+    p_telejump(0_43_80_46_39);
+} else {
+    p_telejump(0_43_80_12_10);
+}
+
+[oploc1,contact_bank_broke_ladder]
+p_arrivedelay;
+p_telejump(0_51_43_50_45);
+
+[oploc1,contact_bank_fixed_ladder]
+p_arrivedelay;
+p_telejump(0_51_43_50_45);
+
+[oploc1,contact_bank_fixed_ladder_top]
+p_arrivedelay;
+p_telejump(0_43_80_46_39);
+
+// The barricaded trapdoor: Jex's trick opens it.
+[oploc1,contact_ladder_barricaded]
+if (%contact < ^contact_spoken_jex) {
+    ~mesbox("The trapdoor is barricaded shut and you can't see a way to open it.");
+    return;
+}
+p_arrivedelay;
+~mesbox("You open the trapdoor using the trick that Jex showed you, closing it after you as you descend.");
+%contact_been_downstairs = 1;
+p_telejump(2_51_144_55_58);
+
+[oploc1,contact_ug_entrance_ladder]
+p_arrivedelay;
+p_telejump(0_43_80_15_10);
+
+// The way to the scarab's chasm; the first time down at stage 80 Jex's "Beetle Juice" scene plays.
+[oploc1,contact_ug_boss_ladder]
+p_arrivedelay;
+p_telejump(0_50_144_56_9);
+if (%contact = ^contact_osman_below) {
+    @contact_boss_scene;
+}
+
+[oploc1,contact_boss_ug_ladder]
+p_arrivedelay;
+p_telejump(2_51_144_3_13);
+
+// Kaleef's body.
+[oploc1,contact_dead_body_kaleef]
+if (inv_total(inv, contact_kaleef_scroll) > 0) {
+    ~mesbox("You search the corpse but find nothing else.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, contact_kaleef_scroll, 1);
+if (%contact < ^contact_found_scroll) {
+    %contact = ^contact_found_scroll;
+}
+~mesbox("You search the corpse and find a piece of parchment covered in blood.");
+
+// Traps. Wiki, Contact! dungeon step (oldid 526384): the floor trap is avoided with Agility by 'Search floor',
+// the wall trap with Thieving by 'Search Odd markings'; set off, either hits for 140-180 life points.
+// No source found: the success rolls (the 100-200 of the 289 trap rolls) and the messages.
+[proc,contact_trap_hit]
+~damage_self(add(140, random(41)));
+
+[oploc1,contact_spiketrap_floor]
+if (stat_random(agility, 100, 200) = true) {
+    ~mesbox("You search the floor and avoid the spike trap.");
+    return;
+}
+~contact_trap_hit;
+~mesbox("You trigger a spike trap!");
+
+[oploc1,contact_speartrap]
+if (stat_random(thieving, 100, 200) = true) {
+    ~mesbox("You notice odd markings and avoid the spear trap.");
+    return;
+}
+~contact_trap_hit;
+~mesbox("A spear shoots out of the wall!");

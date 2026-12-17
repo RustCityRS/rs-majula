@@ -1,0 +1,223 @@
+// Jex, outside the Temple of the Lesser Gods, and the bank guards (transcript as contact_priest.rs2).
+
+[opnpc1,jex]
+if (%contact < ^contact_started) {
+    ~chatnpc("<p,neutral>What can I do for you?");
+    ~chatplayer("<p,neutral>Hello, Jex.");
+    ~chatnpc("<p,neutral>Please excuse the state of the temple.");
+    return;
+}
+if (%contact = ^contact_started) {
+    @contact_jex_first;
+}
+if (%contact < ^contact_osman_below) {
+    @contact_jex_again;
+}
+@contact_jex_lore;
+
+[label,contact_jex_first]
+~chatplayer("<p,neutral>Hello, Jex.");
+~chatnpc("<p,neutral>What can I do for you?");
+~chatplayer("<p,neutral>The high priest mentioned that you know all about the Temple of the Lesser Gods.");
+~chatnpc("<p,neutral>I know bits and pieces about its history. I help maintain this place and even held services until recently. Please excuse its current sorry state.");
+~chatplayer("<p,neutral>Oh? What's happened to the place?");
+~chatnpc("<p,neutral>Some strange scarab creatures burst up from the cellars a few months ago. We fought them back into some kind of dungeon but, in doing so, the temple and the bank beneath were devastated.");
+~chatplayer("<p,neutral>I'd like to have a look.");
+~chatnpc("<p,neutral>I wouldn't, if I were you. It's incredibly dangerous down there. We've lost far too many townsfolk already who underestimated the dangers. There are some fearsome traps and vicious monsters lurking in the darkness.");
+~chatplayer("<p,neutral>I'm trying to investigate any tunnels under the city by request of the high priest.");
+~chatnpc("<p,neutral>If you must, then I bestow the blessing of Icthlarin and the minor deities upon you. Climb down the ladder in the corner of the temple. This will leave you in the wrecked bank. We've posted a number of guards there to hold back the scarab monsters. There is a barricaded trapdoor there that is a little complicated to open.");
+~mesbox("Jex tells you how to open the trapdoor.");
+~chatplayer("<p,neutral>Thanks, Jex, you've been a great help.");
+~chatnpc("<p,neutral>It's dark down there; you should really take a torch or some kind of light source along with you - that and a tinderbox in case it goes out.");
+~chatplayer("<p,neutral>Thanks.");
+%contact = ^contact_spoken_jex;
+
+[label,contact_jex_again]
+~chatplayer("<p,neutral>Hello, Jex.");
+~chatnpc("<p,neutral>How's your investigation going?");
+if (%contact_been_downstairs = 0) {
+    ~chatplayer("<p,neutral>I haven't made it down to the dungeon yet.");
+    ~chatnpc("<p,neutral>If you have any sense you wouldn't go down there but I can see you're determined to give it a go. Be sure to bring a light source and a tinderbox or you may suffer a grisly fate.");
+    ~chatplayer("<p,neutral>Don't worry, I'll bring one along. Thanks for the warning.");
+} else {
+    ~chatplayer("<p,neutral>I'm making progress.");
+    ~chatnpc("<p,neutral>Be careful. May the gods be with you.");
+}
+
+[label,contact_jex_lore]
+~chatplayer("<p,neutral>Hello, Jex.");
+~chatnpc("<p,neutral>Hello, <displayname>. Jex rubs his head tenderly.");
+@contact_jex_menu;
+
+[label,contact_jex_menu]
+def_int $option = ~p_choice5("Are you okay?", 1, "Could you tell me more about the minor gods?", 2, "Why is your temple still in such a state?", 3, "What would it take to repair this temple, then?", 4, "Goodbye, Jex.", 5);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Are you okay?");
+    ~chatnpc("<p,neutral>Some degenerate clubbed me and gave me a lump the size of an egg on the back of my head.");
+    ~chatplayer("<p,neutral>I'll keep my eyes peeled for suspicious looking characters.");
+    ~chatnpc("<p,neutral>I have a fairly good idea who did it.");
+    ~chatplayer("<p,neutral>Who?");
+    ~chatnpc("<p,neutral>That linen merchant, Samun; he's never liked me.");
+    ~chatplayer("<p,neutral>I'll keep an eye out for him.");
+} else if ($option = 2) {
+    @contact_jex_gods;
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>Why is your temple still in such a state?");
+    ~chatnpc("<p,neutral>The minor gods aren't particularly revered in our fine city. Icthlarin holds sway here and, although a fine deity indeed, he's not the most jolly of sorts.");
+    ~chatplayer("<p,neutral>I thought you were a priest of Icthlarin?");
+    ~chatnpc("<p,neutral>Well, yes and no. I am primarily a priest of Icthlarin, certainly, but I have been trained in the rites of the minor gods as well.");
+} else if ($option = 4) {
+    ~chatplayer("<p,neutral>What would it take to repair this temple, then? Money? Materials? Manpower?");
+    ~chatnpc("<p,neutral>I'm not really sure, to be honest. Most of the natural worshippers are in Menaphos, of course, and the local economy is rather depressed. In addition, that Templeton rogue made off with some of the damaged stonework. We should hunt him down like the jackal he is.");
+    ~chatplayer("<p,neutral>I'm sure you'll think of something; you'll be able to count on me when you do.");
+} else {
+    ~chatplayer("<p,neutral>Goodbye, Jex.");
+    ~chatnpc("<p,neutral>Goodbye. May the gods be with you.");
+    return;
+}
+@contact_jex_menu;
+
+[label,contact_jex_gods]
+~chatplayer("<p,neutral>Could you tell me more about the minor gods?");
+def_int $option = ~p_choice4("Scabaras", 1, "Het", 2, "Crondis", 3, "Apmeken", 4);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Could you tell me more about Scabaras?");
+    ~chatnpc("<p,neutral>I think you'll have gathered most of the relevant details from elsewhere, but general knowledge isn't always the most accurate.");
+    ~chatplayer("<p,neutral>Are you claiming I've been misinformed?");
+    ~chatnpc("<p,neutral>Not really; there are simply details of Scabaras' fall from grace that are only known to we priests.");
+    ~chatplayer("<p,neutral>Such as?");
+    ~chatnpc("<p,neutral>Some of his supposed faults can be forgiven. I just can't explain why at the moment.");
+    ~chatplayer("<p,neutral>I'm not sure whether I should thank you for that bit of confusion or add to that bump on your head.");
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Could you tell me more about Het?");
+    ~chatnpc("<p,neutral>Het is the least strange looking of our deities to foreign eyes; he looks just like us. I suspect this is why his shrines are particularly targetted by the infamous Templeton.");
+    ~chatplayer("<p,neutral>What does his patronage cover?");
+    ~chatnpc("<p,neutral>He is the very incarnation of health and strength in both mind and body.");
+    def_int $het = ~p_choice2("Could you tell me more about Het's influence over the desert?", 1, "Could you tell me more about Het's followers?", 2);
+    if ($het = 1) {
+        ~chatplayer("<p,neutral>Could you tell me more about Het's influence over the desert?");
+        ~chatnpc("<p,neutral>When I was young, I thought of Het as a strong virtuous knight: brave, daring, and, perhaps, just a little dim.");
+        ~chatplayer("<p,neutral>Sounds like every knight I've ever known.");
+        ~chatnpc("<p,neutral>But, as I grow older, I'm not so sure. It is clear that Het's influence is felt all over the desert; his strength can be felt on the serrated edges of the Menaphites' blades. His nerve is in the tip of every spear wielded by the soldiers of Al Kharid. He fortifies each steel cuff that constrains a slave. He is the very tug in the river Elid that drags many to their deaths. Yet, we have enfeebled slaves and weakened villages. Even in this very city there is a plague sapping us of our strength.");
+        ~chatplayer("<p,neutral>So, you feel that Het has turned his back on your people?");
+        ~chatnpc("<p,neutral>No, I wouldn't say that. We mortals are too quick to blame our problems on the gods. Without weakness there is no strength, after all.");
+    } else {
+        ~chatplayer("<p,neutral>Could you tell me more about Het's followers?");
+        ~chatnpc("<p,neutral>Het originated in the north, so he is worshipped fervently by the people of Al Kharid; however, he is a popular god across the desert - his powerful image of strength and health make him a popular god amongst soldiers and leaders.");
+    }
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>Could you tell me more about Crondis?");
+    ~chatnpc("<p,neutral>Crondis is a ferocious lady with the head of a mighty crocodile.");
+    ~chatplayer("<p,neutral>That must be awkward when buying helmets.");
+    ~chatnpc("<p,neutral>Enough flippancy: remember she is a deity, and this is her place of power.");
+    ~chatplayer("<p,neutral>What kind of people follow her?");
+    ~chatnpc("<p,neutral>She embodies modesty, diligence and resourcefulness, so Crondis is worshipped by the desert's subsistence farmers and hunters. Conversely, she proves unpopular amongst society's elite.");
+    ~chatplayer("<p,neutral>How so?");
+    ~chatnpc("<p,neutral>Crondis teaches that people should take no more than they need and make do with little, which, as you can imagine, conflicts with the values of many in the richer echelons of society. In Menaphos, she is particularly frowned upon, although that is hardly surprising.");
+    ~chatplayer("<p,neutral>Why?");
+    ~chatnpc("<p,neutral>The Pharaoh of Menaphos is a greedy, cruel man whose lack of restraint is beyond even Crondis's help. Excuse me, I should not have spoken that way. It is unwise to speak ill of one's betters.");
+    ~chatplayer("<p,neutral>Could you tell me more about Crondis's influence?");
+    ~chatnpc("<p,neutral>Crondis hopes to inspire resourcefulness and unassuming modesty. While this has always been her goal, her methods vary more than most.");
+    ~chatplayer("<p,confused>I'm confused. What do you mean?");
+    ~chatnpc("<p,neutral>Crondis may save a struggling harvest by bursting the clouds, or she might set swarms of locusts upon a bountyful crop to stop complacency.");
+} else {
+    ~chatplayer("<p,neutral>Could you tell me more about Apmeken?");
+    ~chatnpc("<p,neutral>Apmeken was the most mischievous, playful and unpredictable of the minor deities. My personal favourite, in fact.");
+    ~chatplayer("<p,neutral>I'm guessing I shouldn't trust you, then?");
+    ~chatnpc("<p,neutral>While Apmeken was mischievous, she was also a goddess of friendship. Like her, I may trip you, but I'd catch you before you fell.");
+    ~chatplayer("<p,neutral>Well, that's good to know. I presume she looks slightly inhuman?");
+    ~chatnpc("<p,neutral>She had the head of a monkey, ape or baboon, depending on the nature she was displaying at the time. The monkey was skillful, the ape was wise and the baboon was comical.");
+    ~chatplayer("<p,neutral>I see. Jex, I can't help notice that you're speaking in the past tense.");
+    ~chatnpc("<p,neutral>Ah, sorry, yes. I'm of the opinion - and it's an opinion not shared by many, I should add - that Apmeken has moved on from these lands. I've read reams of scripture detailing Apmeken, and heard endless tales of her deeds. I can't believe that the desert would be such a warring, sombre, plague-filled place if she was still felt here.");
+    ~chatplayer("<p,neutral>That's interesting, Jex; can I ask you some more questions about her?");
+    ~chatnpc("<p,neutral>Of course.");
+    def_int $ap = ~p_choice3("Apmeken's connection with monkeys", 1, "Apmeken's followers", 2, "Apmeken's influence over the desert", 3);
+    if ($ap = 1) {
+        ~chatplayer("<p,neutral>Could you tell me more about Apmeken's connection with monkeys?");
+        ~chatnpc("<p,neutral>Apmeken was once a monkey. Many people believe that the native monkeys embodied her very spirit. They were her most beloved supporters. There hasn't been any wild monkeys in the desert for a long time - not since I was a child. I'm afraid that the lack of monkeys living here is only further proof that Apmeken has indeed moved on.");
+    } else if ($ap = 2) {
+        ~chatplayer("<p,neutral>Could you tell me more about Apmeken's followers?");
+        ~chatnpc("<p,neutral>Apmeken is worshipped by those who value the community and friendship above everything else: mothers, priests and even politicians. Apmeken originated in the west, in the space between two warring tribes, and it is there she found most of her support.");
+    } else {
+        ~chatplayer("<p,neutral>Could you tell me more about Apmeken's influence over the desert?");
+        ~chatnpc("<p,neutral>Apmeken's influence was subtle but incredible, she was an infectious laugh, a jaunty jig, a joke you've heard a hundred times before, but still chuckle at. It may not sound like much, but these subtleties have been known to avert wars and make enemies set aside their differences.");
+    }
+}
+
+// The bank guards: "Bank guard [1]" is contact_sophanem_guard_male_01 and "[2]" the other, but a
+// chat box here shows the npc spoken to, so both speak through it.
+[opnpc1,contact_sophanem_guard_male_01]
+@contact_bank_guard;
+
+[opnpc1,sophanem_guard]
+@contact_bank_guard;
+
+[label,contact_bank_guard]
+~chatnpc("<p,neutral>How can I help you?");
+@contact_bank_guard_menu;
+
+[label,contact_bank_guard_menu]
+def_int $option = ~p_choice5("What are you doing down here?", 1, "Do you have a tinderbox?", 2, "Do you have a torch?", 3, "How come you're not spotty?", 4, "What is this place?", 5);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>What are you doing down here?");
+    ~chatnpc("<p,neutral>We're guarding this place to make sure that nothing comes up from that trap door and that nobody unnecessarily goes down there.");
+    def_int $what = ~p_choice2("What's down there?", 1, "Why are you stopping people from going down there?", 2);
+    if ($what = 1) {
+        ~chatplayer("<p,neutral>What's down there?");
+        ~chatnpc("<p,neutral>The nastiest creatures imaginable! They seem to be a cross between humans and scarabs.");
+        ~chatnpc("<p,neutral>Rumour has it they may be connected to the ancient Sect of Scabaras!");
+        ~chatplayer("<p,neutral>What do you know about this sect?");
+        ~chatnpc("<p,neutral>Little, aside from the odd fairy tale from childhood.");
+    } else {
+        ~chatplayer("<p,neutral>Why are you stopping people from going down there?");
+        ~chatnpc("<p,neutral>Too many people have died down there for us not to take action. There are fiendish traps and ghastly scarab monsters down there.");
+        ~chatnpc("<p,neutral>When we were first posted down here we had a look down there and only just escaped with our lives.");
+        ~chatplayer("<p,neutral>Gosh, that sounds quite scary. I might investigate this place in the future.");
+        ~chatnpc("<p,neutral>Sorry to be rude, but we really need to get back to guarding the door. The scarab beasts might come back at any time.");
+    }
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Do you have a tinderbox?");
+    if (%contact < ^contact_started) {
+        ~chatnpc("<p,neutral>I do, but I'd like to hold on to it for now.");
+        ~chatplayer("<p,neutral>That's okay; I've one with me anyway.");
+    } else {
+        // The 2011 wiki's guards sell one for 50 coins (unverified here).
+        @contact_bank_guard_sell(tinderbox, 50);
+    }
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>Do you have a torch?");
+    if (%contact < ^contact_started) {
+        ~chatnpc("<p,neutral>I'm afraid I need mine for now.");
+    } else {
+        @contact_bank_guard_sell(torch_unlit, 200);
+    }
+} else if ($option = 4) {
+    ~chatplayer("<p,neutral>How come you're not spotty?");
+    ~chatnpc("<p,neutral>Oh, the plague of spots. Well, I wasn't here when the outbreak took place. We were out of town trying to catch an antiques thief called Simon Templeton.");
+    ~chatplayer("<p,neutral>Aren't you afraid that the plague is contagious?");
+    ~chatnpc("<p,neutral>Sophanem is my home town so it would take a lot more than the threat of a few spots to keep me away.");
+} else {
+    ~chatplayer("<p,neutral>What is this place?");
+    ~chatnpc("<p,neutral>This is the remains of the Sophanem Bank.");
+    ~chatplayer("<p,neutral>What happened to this place? It's all smashed up.");
+    ~chatnpc("<p,neutral>Some time back, these scarab creatures started coming up from the basement. We fought them off, but they kept coming and coming and eventually destroyed the place. We've now fought them back again and barricaded the trap door.");
+}
+
+[label,contact_bank_guard_sell](namedobj $item, int $price)
+~chatnpc("<p,neutral>I can spare one for <tostring($price)> coins.");
+def_int $buy = ~p_choice2("Yes please.", 1, "No thanks.", 2);
+if ($buy = 2) {
+    ~chatplayer("<p,neutral>No thanks.");
+    return;
+}
+if (inv_total(inv, coins) < $price) {
+    ~chatplayer("<p,sad>I haven't got enough coins.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+inv_del(inv, coins, $price);
+inv_add(inv, $item, 1);
+~objbox($item, "The guard sells you <oc_name($item)>.", 400, 0, 0);

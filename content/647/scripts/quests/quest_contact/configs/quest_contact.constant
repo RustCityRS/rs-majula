@@ -1,0 +1,15 @@
+// Contact!'s %contact (cache varpbit "contact", bits 0-7 of contact_master; quest 158's
+// masterquestvarpbit=contact,10,130: started 10, complete 130). The stages between are this
+// build's own (no source gives them); the cache only shows npc_5283 (Osman at Sophanem) at 70 and 80.
+^contact_not_started = 0
+^contact_started = 10
+^contact_spoken_jex = 20
+^contact_found_scroll = 30
+^contact_maisa_passed = 40
+^contact_osman_at_sophanem = 70
+^contact_osman_below = 80
+^contact_boss_dead = 90
+
+// Icthlarin's Little Helper's finished value of %ics_little_var (cache: quest 142 masterquestvarpbit=ics_little_var,1,26).
+// Named apart from #314's own ^ics_complete so both can merge.
+^contact_req_ics_complete = 26

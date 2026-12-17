@@ -1,0 +1,174 @@
+// The High Priest of Sophanem (cache npc high_priest_1986 "High Priest", the multi child of ics_little_hipriest_town; the cache has no other talkable priest).
+// Merge note: PR #314 (Icthlarin's Little Helper) defines [opnpc1,high_priest_1986] in quest_ics/scripts/ics_town.rs2; a multi-npc's trigger is the parent's own (as contact_maisa_multi), so check which one fires and merge the two handlers.
+// Dialogue: the runescape.wiki "Transcript:Contact!" (oldid=10313168, 2014-03-23: the earliest revision; none near May 2011 exists).
+
+[opnpc1,ics_little_hipriest_town]
+~chatnpc("<p,neutral>Good day, <displayname>.");
+switch_int (%contact) {
+    case ^contact_not_started : @contact_priest_offer;
+    case ^contact_started : @contact_priest_jex;
+    case ^contact_spoken_jex, ^contact_found_scroll, ^contact_maisa_passed, ^contact_osman_at_sophanem, ^contact_osman_below : @contact_priest_waiting;
+    case ^contact_boss_dead : @contact_priest_reward;
+    case ^contact_complete : @contact_priest_after;
+}
+
+// Requirements (wiki, oldid 526384 / spec wiki-requirements): Prince Ali Rescue and Icthlarin's Little Helper.
+// The refusal text is the priest's own line from the transcript's "Do you have any quests" answer (placement unsourced).
+[label,contact_priest_offer]
+if (%princequest < ^prince_complete | %ics_little_var < ^contact_req_ics_complete) {
+    ~chatnpc("<p,neutral>I have no quests available to you until you've increased your skills and performed more tasks for other folk.");
+    return;
+}
+~chatplayer("<p,neutral>Hello there. How goes the fight for Klenter's soul?");
+~chatnpc("<p,neutral>It never ends; as soon as I think we have it won, The Devourer catches us off our guard again.");
+~chatplayer("<p,neutral>I wish you luck in your attempts.");
+~chatnpc("<p,neutral>Likewise in your adventures.");
+~chatplayer("<p,neutral>What other plans have you for the future of the town?");
+~chatnpc("<p,neutral>You have proved that the plagues aren't contagious, so we must try to lift the quarantine that Menaphos has imposed on us.");
+~chatplayer("<p,neutral>So what are you going to do?");
+~chatnpc("<p,neutral>I don't have a clue. I've already tried to meet with them and we were rebuffed in a most unpleasant fashion.");
+~chatplayer("<p,neutral>Perhaps I could help?");
+~chatnpc("<p,neutral>I have a feeling this could prove a somewhat hazardous quest for you and I'm not even sure where you would start. If you are happy dealing with our woes, we would, of course, be grateful.");
+def_int $option = ~p_choice2("Sounds like a quest for me. I can't turn that down!", 1, "I'm not sure I can take on such a responsibility now.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>I'm not sure I can take on such a responsibility now.");
+    return;
+}
+~chatplayer("<p,happy>Sounds like a quest for me. I can't turn that down!");
+%contact = ^contact_started;
+session_log(^log_adventure, "Quest started: Contact!");
+~chatnpc("<p,neutral>I'm glad you want to help, but how exactly to continue, I don't know.");
+@contact_priest_ask;
+
+[label,contact_priest_ask]
+~chatplayer("<p,neutral>You mentioned earlier that you were rebuffed in an unpleasant fashion. What happened?");
+~chatnpc("<p,neutral>I led a delegation across the bridge but we were allowed no further.");
+~mesbox("The high priest tells his story.");
+~chatnpc("<p,neutral>Greetings, Coenus.");
+~chatnpc("<p,angry>Halt! Don't take another step.");
+~chatnpc("<p,neutral>That is an improper greeting. You address the High Priest of Icthlarin!");
+~chatnpc("<p,angry>Don't try my patience! I have been ordered to prevent anyone attempting to cross this bridge.");
+~chatnpc("<p,neutral>You will let us pass. We are not contagious.");
+~chatnpc("<p,angry>Step back or we will open fire.");
+~chatnpc("<p,neutral>You wouldn't dare!");
+~chatnpc("<p,angry>Archers, take your mark.");
+~chatnpc("<p,neutral>You wouldn't?");
+~chatnpc("<p,angry>Take aim!");
+~chatnpc("<p,scared>Run!");
+~chatnpc("<p,angry>Fire!");
+~chatplayer("<p,neutral>That Coenus is a cold-blooded thug.");
+~chatnpc("<p,neutral>The Menaphites are led by a more secular ruler than I would like. Respect for the old ways is diminishing.");
+~chatplayer("<p,neutral>Why do you need Menaphos to lift the quarantine? You have control over your own gates and, with the magic carpets based outside the city, you could create new trade links with some of the other desert towns to replace Menaphos.");
+~chatnpc("<p,neutral>That would solve part of our problems, but a large number of our townsfolk are in Menaphos. We must get word to them that it's safe to return.");
+~chatplayer("<p,neutral>How should we do that?");
+~chatnpc("<p,neutral>I don't know. I think I'll leave that up to you.");
+@contact_priest_ideas;
+
+[label,contact_priest_ideas]
+def_int $option = ~p_choice5("What if I disguised myself as a Menaphite?", 1, "Is Menaphos defended by large walls all along the river bank?", 2, "Is there any time when the gate is unguarded?", 3, "Perhaps I could fight my way in?", 4, "Is there any way into Menaphos from below?", 5);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>What if I disguised myself as a Menaphite?");
+    ~chatnpc("<p,neutral>I doubt Coenus would let his mother over the bridge without threatening to fill her full of arrows.");
+    ~chatplayer("<p,neutral>I'll take that as a 'no'.");
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Is Menaphos defended by large walls all along the river bank?");
+    ~chatnpc("<p,neutral>There are probably gaps in the walls, but if the current doesn't kill you, the crocodiles will.");
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>Is there any time when the gate is unguarded?");
+    ~chatnpc("<p,neutral>They guard the bridge all day and night, we've looked into this route.");
+    ~chatplayer("<p,neutral>Perhaps I could sneak up under the cover of darkness?");
+    ~chatnpc("<p,neutral>I doubt it; they keep the bridge brightly lit at all times.");
+} else if ($option = 4) {
+    ~chatplayer("<p,neutral>Perhaps I could fight my way in?");
+    ~chatnpc("<p,neutral>Don't. Coenus and his men may be cold-blooded thugs, but they are our brethren and, besides, they are just following orders.");
+} else if ($option = 5) {
+    @contact_priest_below;
+}
+@contact_priest_ideas;
+
+[label,contact_priest_below]
+~chatplayer("<p,neutral>Is there any way into Menaphos from below?");
+~chatnpc("<p,neutral>None that I know of; if there was, it would probably be guarded.");
+~chatplayer("<p,neutral>Oh. So there aren't any secret tunnels under this city?");
+~chatnpc("<p,neutral>No. All Tumeken's children and their followers revel in the light these days.");
+~chatplayer("<p,neutral>Who's Tumeken?");
+~chatnpc("<p,neutral>He is the husband of Elidinis, father of both Icthlarin and the Devourer, and the head of the pantheon of gods.");
+~chatplayer("<p,neutral>You said 'these days'.");
+~chatnpc("<p,neutral>Well, the followers of The Devourer shunned the light, but all her temples have been destroyed. Though there was also the Sect of Scabaras.");
+~chatplayer("<p,neutral>Who?");
+~chatnpc("<p,neutral>The Sect of Scabaras: a cult dedicated to the lesser deity, Scabaras.");
+~chatplayer("<p,neutral>What's a lesser deity?");
+~chatnpc("<p,neutral>The Book of Light and Day says that Tumeken once fell into a deep sleep and dreamt for four days and four nights. The first night he slept and dreamt a good dream. He dreamt of a journey long and arduous. From the loins of his subconscious Apmeken was born into reality; a physical manifestation of his dream. Tumeken continued to have pleasant dreams for a further two days and two nights. After each, a new deity came into being. On the fourth night, however, Tumeken dreamt a bad dream. He dreamt of himself and he dreamt of his increasing isolation caused by his extended sleep. This isolation sprung forth into the world and took the form of Scabaras.");
+~chatplayer("<p,neutral>Okay, you could have just said... 'a dream' or something. Where were we?");
+~chatnpc("<p,neutral>Yes, the followers of Scabaras used to be great architects of the subterranean. According to legend, they once planned to build a passage under the river Elid. No doubt Elidinis smote them because none of the followers were ever seen again.");
+~chatplayer("<p,neutral>That sounds interesting. Do they have any altars or temples left in the city?");
+~chatnpc("<p,neutral>Yes, there is a shrine dedicated to Scabaras in the Temple of the Lesser Gods in the north-east of the city.");
+~chatplayer("<p,neutral>I might check it out.");
+~chatnpc("<p,neutral>In that case, be sure to talk to Jex. He looks after the building and can tell you all about the place.");
+
+[label,contact_priest_jex]
+~chatplayer("<p,neutral>Greetings, cleric.");
+~chatnpc("<p,neutral>Have you spoken with Jex yet?");
+~chatplayer("<p,neutral>No; could you remind me where he might be?");
+~chatnpc("<p,neutral>He should be outside the Temple of the Lesser Gods in the north-east corner of the city. He knows a large amount about the building.");
+
+[label,contact_priest_waiting]
+~chatplayer("<p,neutral>Greetings, cleric.");
+~chatnpc("<p,neutral>Any luck with getting news to our people in Menaphos?");
+~chatplayer("<p,neutral>I'm still working on that.");
+
+// The lamp is the reward's second part: Osman's thanks come first (the quest's boss is dead).
+[label,contact_priest_reward]
+~chatplayer("<p,neutral>Greetings, cleric.");
+~chatnpc("<p,neutral>I don't know how you managed to get word to our citizens, but I am very grateful.");
+~chatplayer("<p,neutral>No problem; I had some outside help.");
+~chatnpc("<p,neutral>If you rub this lamp, it will increase your combat stats. Be aware that it only has two wishes, rather than the traditional three.");
+queue(contact_complete, 0, 0);
+
+[label,contact_priest_after]
+~chatplayer("<p,neutral>Greetings, cleric. Hello, cleric. Might I impose upon your time?");
+~chatnpc("<p,neutral>Certainly. Ask your questions and I will see if I can help.");
+@contact_priest_menu;
+
+[label,contact_priest_menu]
+def_int $option = ~p_choice5("Is it okay if I pray at your altar?", 1, "How are things?", 2, "Do you have any quests for me?", 3, "Any word from Menaphos and the slaves?", 4, "Could I have another lamp?", 5);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Is it okay if I pray at your altar?");
+    ~chatnpc("<p,neutral>Of course. We Menaphites are believers in many gods. I, in my position as head priest of Icthlarin, still give praise to Tumeken and Elidinis each day at this very altar.");
+    ~chatplayer("<p,neutral>Thanks, you've a very enlightened approach to this.");
+    ~chatnpc("<p,neutral>No need for thanks. Sadly, this view isn't taken by all Menaphite sects.");
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>How are things?");
+    ~chatnpc("<p,neutral>The town is getting back to normal, thanks to you. The bank under the Temple of the Lesser Gods has reopened and a number of our merchants have reopened their stalls.");
+    ~chatplayer("<p,happy>That's good to hear! I'll make sure I visit a couple of them. Have you been trading more with Al Kharid, seeing as Menaphos still has its doors closed to you?");
+    ~chatnpc("<p,neutral>We're doing a bit. Having Nardah and Pollnivneach nearby helps and we're also getting a lot of trade from adventurers these days. Still, I look forward to when Menaphos opens its gates to us again.");
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>Do you have any quests for me?");
+    ~chatnpc("<p,neutral>I have no quests available to you until you've increased your skills and performed more tasks for other folk.");
+} else if ($option = 4) {
+    ~chatplayer("<p,neutral>Any word from Menaphos and the slaves?");
+    ~chatnpc("<p,neutral>I haven't heard anything more since my people returned. Ask them, if you're curious about Menaphos.");
+} else if ($option = 5) {
+    ~chatplayer("<p,neutral>Could I have another lamp?");
+    if (inv_total(inv, contact_lantern) > 0 | %contact_used_reward_lamp >= 2) {
+        ~chatnpc("<p,neutral>You already have a lantern; greed isn't good, you know.");
+    } else {
+        // Not in the transcript: a lost lamp with wishes left is replaced.
+        inv_add(inv, contact_lantern, 1);
+        ~chatnpc("<p,neutral>Here, take care of this one.");
+    }
+}
+@contact_priest_menu;
+
+// The quest's end: Contact!'s scroll, Thieving XP, the lamp and the quest point.
+[queue,contact_complete]
+%contact = ^contact_complete;
+%contact_maisa_invis = 1;
+// "The Sophanem exiles have returned and the city is bustling again" (Adventurer's Log, 2011-05-20 quest page):
+// the multis shown by contact_people_vis / contact_bankers_vis (cache 786) appear.
+%contact_people_vis = 1;
+%contact_bankers_vis = 1;
+session_log(^log_adventure, "Quest complete: Contact!");
+inv_add(inv, contact_lantern, 1);
+stat_advance(thieving, 70000);
+~send_quest_complete2(^questlist_contact, contact_keris, 260, ^contact_questpoints, "You have completed Contact!", "1 Quest Point|7,000 Thieving XP|Combat lamp|Keris|Access to the Sophanem bank");

@@ -1,0 +1,36 @@
+[label,questlist_contact]
+def_string $text;
+
+// No source gives Contact!'s journal wording; these lines follow the transcript's scenes.
+if (%contact = ^contact_not_started) {
+    $text = "@dbl@I can start this quest by speaking to the @dre@High Priest@dbl@ in @dre@Sophanem@dbl@.||Requirements: @dre@Prince Ali Rescue@dbl@ and @dre@Icthlarin's Little Helper@dbl@.";
+} else if (%contact = ^contact_complete) {
+    $text = "@str@The High Priest of Sophanem wanted word got to the Sophanites|@str@in Menaphos. I found the way under the river, met Maisa,|@str@brought Osman and defeated the Giant scarab.||@red@QUEST COMPLETE!";
+} else {
+    $text = "@str@The High Priest of Sophanem asked me to help lift the|@str@quarantine.|";
+    if (%contact < ^contact_spoken_jex) {
+        $text = append($text, "@dbl@I should talk to @dre@Jex@dbl@ outside the @dre@Temple of the Lesser Gods@dbl@.");
+    } else {
+        $text = append($text, "@str@Jex told me to climb down into the wrecked bank.|");
+        if (%contact < ^contact_found_scroll) {
+            $text = append($text, "@dbl@I should take a @dre@light source@dbl@ and a @dre@tinderbox@dbl@ down the trapdoor.");
+        } else {
+            $text = append($text, "@str@I found Kaleef's body and a bloodstained parchment.|");
+            if (%contact < ^contact_maisa_passed) {
+                $text = append($text, "@dbl@I should find @dre@Maisa@dbl@, Kaleef's contact.");
+            } else {
+                $text = append($text, "@str@Maisa will talk to the Sophanites if Osman comes in person.|");
+                if (%contact < ^contact_osman_at_sophanem) {
+                    $text = append($text, "@dbl@I should convince @dre@Osman@dbl@ in @dre@Al Kharid@dbl@ to come to Sophanem.");
+                } else if (%contact < ^contact_osman_below) {
+                    $text = append($text, "@dbl@I should meet @dre@Osman@dbl@ close to @dre@Sophanem@dbl@.");
+                } else if (%contact < ^contact_boss_dead) {
+                    $text = append($text, "@dbl@Osman went underground and has not come back. I should look for him.");
+                } else {
+                    $text = append($text, "@str@I defeated the Giant scarab.|@dbl@I should tell the @dre@High Priest@dbl@.");
+                }
+            }
+        }
+    }
+}
+~quest_journal("Contact!", $text);

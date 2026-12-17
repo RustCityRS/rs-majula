@@ -1,0 +1,139 @@
+// Osman in Al Kharid (the options Contact! adds to osman.rs2's prince_complete case) and outside
+// Sophanem (npc_5283). Transcript as contact_priest.rs2, "Osman" and "The Spymaster and the Sneak".
+
+[label,contact_osman_alkharid]
+if (%contact < ^contact_maisa_passed | %contact >= ^contact_boss_dead) {
+    @contact_osman_alkharid_other;
+}
+def_int $option = ~p_choice2("I want to talk to you about Sophanem.", 1, "Goodbye.", 2);
+if ($option = 2) {
+    return;
+}
+~chatplayer("<p,neutral>I want to talk to you about Sophanem.");
+if (%contact >= ^contact_osman_at_sophanem) {
+    ~chatnpc("<p,shifty>I have one or two things to sort here before I depart. I'll meet you close to Sophanem shortly.");
+    return;
+}
+@contact_osman_persuade;
+
+// Only the Keris buy-back is left once the quest is done.
+[label,contact_osman_alkharid_other]
+if (%contact = ^contact_complete & inv_total(inv, contact_keris) = 0 & inv_total(bank, contact_keris) = 0 & inv_total(worn, contact_keris) = 0) {
+    def_int $option = ~p_choice2("I lost Kaleef's dagger.", 1, "Goodbye.", 2);
+    if ($option = 2) {
+        return;
+    }
+    ~chatplayer("<p,sad>I lost Kaleef's dagger.");
+    ~chatnpc("<p,shifty>I can get it back for you; it will cost you 20,000 coins.");
+    def_int $buy = ~p_choice2("Yes, here is the money.", 1, "No thanks.", 2);
+    if ($buy = 2) {
+        return;
+    }
+    if (inv_total(inv, coins) < 20000) {
+        ~chatplayer("<p,sad>I haven't got enough coins.");
+        return;
+    }
+    if (inv_freespace(inv) < 1) {
+        ~mesbox("You don't have enough inventory space.");
+        return;
+    }
+    inv_del(inv, coins, 20000);
+    inv_add(inv, contact_keris, 1);
+    ~objbox(contact_keris, "Osman hands you Kaleef's Keris.", 400, 0, 0);
+}
+
+[label,contact_osman_persuade]
+~chatnpc("<p,shifty>My help is needed all over the place. What makes you suggest that I'm more urgently needed in Sophanem?");
+~chatplayer("<p,neutral>Maisa wants to speak with you.");
+~chatnpc("<p,shifty>You must be mistaken. She's in Menaphos and that city is locked tight to everyone, thanks in no small part to me.");
+~chatplayer("<p,neutral>What? What have you been up to there?");
+~chatnpc("<p,shifty>Nothing out of the ordinary. I've had my people instigate a bit of civil unrest. Officially our cities may be at peace, but I have some old scores to settle first.");
+~chatplayer("<p,neutral>Look, one of your people, Kaleef, is dead and the contact he was meant to meet in the tunnels under the river demands to see you. She wants to get out of Menaphos.");
+~chatnpc("<p,shifty>Ah, Maisa, a great talent but far too highly strung. I should have known. I'll send down one of my people to sort her out shortly.");
+~chatplayer("<p,neutral>She wanted you to come in person.");
+~chatnpc("<p,shifty>I can't do that; that would be tantamount to sticking one's head in a crocodile's mouth. I would be lynched on sight if I were to be found.");
+~chatplayer("<p,neutral>What's the deal between yourself and the Menaphites?");
+~chatnpc("<p,shifty>Our two kingdoms were at war with one another for centuries. They tried to expand their kingdom northwards many times over the years, but we held them off.");
+~chatplayer("<p,neutral>Wow, that's impressive, seeing as you don't have much of an army.");
+~chatnpc("<p,shifty>The desert is a great equalizer. It's very difficult to move large armies about in it, particularly if you don't have ready access to water.");
+~chatplayer("<p,neutral>So you're at peace now?");
+~chatnpc("<p,shifty>Technically, yes, but that doesn't mean that bad blood will instantly run good. As spymaster of Al Kharid, I've been responsible for many a dark deed. The Menaphites would find it difficult not to try to punish me or extract certain delicate information out of me if I managed to fall into their arms. So, I'd need a very very good reason to go there.");
+~chatplayer("<p,neutral>You owe me a favour. I rescued Prince Ali for you.");
+~chatnpc("<p,shifty>I owe you nothing for that. You were well rewarded for your services. What exactly are you up to, anyway?");
+~chatplayer("<p,neutral>As you probably know, Sophanem is under quarantine at the moment because of the outbreak of plagues.");
+~chatnpc("<p,shifty>Yes, yes, but what are you doing?");
+~chatplayer("<p,neutral>The plagues aren't contagious so this seems a little pointless. The high priest in the town wants me to open the town up again. Unfortunately, Menaphos has shut its doors to everyone and many of the essential townsfolk who were in Menaphos when the plague first broke out are uncontactable.");
+~chatnpc("<p,shifty>So, you've agreed with Maisa to get these people to return to Sophanem? What makes you think that I'll aid you with helping the old enemy?");
+~chatplayer("<p,neutral>Hmmm...let me think on that for a second.");
+@contact_osman_reasons;
+
+[label,contact_osman_reasons]
+def_int $option = ~p_choice4("It must be boring here, just standing around Al Kharid. Wouldn't it get your blood flowing again if you were to venture down to Sophanem?", 1, "There might be treasures underneath Sophanem.", 2, "I have it, if Al Kharid were to help Sophanem with its troublesome neighbour Menaphos, it could drive a wedge between the two cities.", 3, "It would get you the chance to spy on the Menaphites first hand.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>It must be boring here, just standing around Al Kharid. Wouldn't it get your blood flowing again if you were to venture down to Sophanem?");
+    ~chatnpc("<p,shifty>I'm perfectly happy here in Al Kharid. I've done all the adventuring I ever wanted to do in my youth. You'll have to come up with a much better idea than that to convince me to go there.");
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>There might be treasures underneath Sophanem.");
+    ~chatnpc("<p,shifty>That there might be, but, if there is, it belongs to the dead. Bad things happen to those who steal from them.");
+    ~chatplayer("<p,neutral>Like what?");
+    ~chatnpc("<p,shifty>Do you know Simon Templeton?");
+    def_int $simon = ~p_choice2("His name rings a bell.", 1, "Sorry, no.", 2);
+    if ($simon = 1) {
+        ~chatplayer("<p,neutral>His name rings a bell.");
+        ~chatnpc("<p,shifty>Well, that particular grave robber is stuck out in the desert with no real hope of escape because of his greed. So you'd better come up with a much better reason to get me to go to Sophanem.");
+    } else {
+        ~chatplayer("<p,neutral>Sorry, no.");
+        ~chatnpc("<p,shifty>Well, whatever or which, you'll need a better reason for me to leave here.");
+    }
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>I have it, if Al Kharid were to help Sophanem with its troublesome neighbour Menaphos, it could drive a wedge between the two cities.");
+    ~chatnpc("<p,shifty>I think you may be on to something. Leverage... I like that. I have one or two things to sort here before I depart. I'll meet you close to Sophanem shortly.");
+    %contact = ^contact_osman_at_sophanem;
+    return;
+} else {
+    ~chatplayer("<p,neutral>It would get you the chance to spy on the Menaphites first hand.");
+    ~chatnpc("<p,shifty>I have Maisa and others in place to do that already. So you'd better come up with a much better reason to get me to go to Sophanem.");
+}
+@contact_osman_reasons;
+
+// Osman outside Sophanem's walls (npc_5283 shows him at %contact 70 and 80).
+[opnpc1,npc_5283]
+if (%contact = ^contact_osman_below) {
+    ~chatnpc("<p,shifty>Give me two hours. If I'm not back by then, come and look for me.");
+    return;
+}
+~chatplayer("<p,neutral>There you are.");
+~chatnpc("<p,shifty>I couldn't find a way in; I'm getting too old for scaling city walls.");
+@contact_osman_gate;
+
+[label,contact_osman_gate]
+def_int $option = ~p_choice3("Why don't we just walk through the city gates?", 1, "You could try a disguise.", 2, "I know of a secret entrance to the north. The Devourer showed it to me when I first arrived in these parts.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Why don't we just walk through the city gates?");
+    ~chatnpc("<p,shifty>Are you mad or stupid?");
+    ~chatplayer("<p,neutral>Neither. Why?");
+    ~chatnpc("<p,shifty>I'm sure to be recognised; we'd then have to fight our way through the town. Any hopes that we had for the truce between our cultures would then be as dead as the guards.");
+    ~chatplayer("<p,neutral>Okay, so maybe it wasn't one of my better ideas.");
+    ~chatnpc("<p,shifty>Have any other bright ideas?");
+    @contact_osman_gate;
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>You could try a disguise.");
+    ~chatnpc("<p,shifty>Hmm... I like the sounds of that...but no, it's still too risky. I can't jeopardise the truce by being caught here. Have any other bright ideas?");
+    @contact_osman_gate;
+}
+~chatplayer("<p,neutral>I know of a secret entrance to the north. The Devourer showed it to me when I first arrived in these parts.");
+~chatnpc("<p,shifty>Perfect! Where is it?");
+~chatplayer("<p,neutral>There's a tunnel near the encampment to the north-east. Look for a clump of rocks... it's through there.");
+~chatnpc("<p,shifty>Wait for me here, there's no point in both of us risking our necks getting seen together.");
+~chatplayer("<p,neutral>What if you're spotted in the town or you injure yourself down in the maze?");
+~chatnpc("<p,shifty>Don't worry about me. I've been in Sophanem more times than I'd care for and, besides, I'm not a spymaster for nothing.");
+~chatplayer("<p,neutral>But there's...");
+~chatnpc("<p,shifty>Give me two hours. If I'm not back by then, come and look for me.");
+~chatplayer("<p,neutral>Fair enough.");
+// The cutscene: Osman sneaks past Jex ("Psst!" "Huh?!"), hours pass.
+~mesbox("While you patiently wait...");
+~chatnpc_specific("Osman", osman, "<p,shifty>Psst!");
+~chatnpc_specific("Jex", jex, "<p,neutral>Huh?!");
+~mesbox("Hours pass...");
+~chatplayer("<p,neutral>*Yawns* Osman's been gone for hours. I think I should look for him.");
+%contact = ^contact_osman_below;

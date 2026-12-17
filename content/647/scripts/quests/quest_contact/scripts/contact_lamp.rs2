@@ -1,0 +1,28 @@
+// Contact!'s combat lamp (contact_lantern, "Combat lamp", Rub): two wishes of 7,000 XP in a combat
+// stat (spec 647/quests/contact_qh.toml). It opens 2011's lamp interface 134 as romcom's does
+// (general/scripts/xplamp/xplamp.rs2), %temp saying which lamp. The cache's
+// contact_used_reward_lamp (2 bits) counts the wishes used.
+// Summoning (level 30 or more in the spec) has no stat in this engine yet, so it is not offered.
+
+[opheld1,contact_lantern]
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_contact;
+if_openmain(interface_134);
+
+[label,contact_lamp_confirm](stat $stat)
+if ($stat ! attack & $stat ! strength & $stat ! defence & $stat ! hitpoints & $stat ! ranged & $stat ! magic) {
+    ~mesbox("@red@This lamp can only advance a combat skill.");
+    return;
+}
+if_close;
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_genie;
+%contact_used_reward_lamp = add(%contact_used_reward_lamp, 1);
+if (%contact_used_reward_lamp >= 2) {
+    inv_del(inv, contact_lantern, 1);
+}
+stat_advance($stat, 70000);
+sound_synth(found_gem, 1, 0);
+~mesbox("@dbl@Your wish has been granted!|You have been awarded 7,000 <enum(stat, string, stat_names, $stat)> experience!");

@@ -1,0 +1,44 @@
+// The giant scarab under the river and the scenes either side of it (transcript, runescape.wiki Contact!
+// oldid 10313168, "Beetle Juice" and "After defeating the Giant Scarab").
+// No source found: the tile the scarab is added on, how long it stays; its stats are in all.npc, to be checked.
+
+[label,contact_boss_scene]
+~chatnpc_specific("Osman", osman, "<p,shifty>...and whatever you do, don't risk giving yourself away when you tell the Sophanites to return.");
+~chatnpc_specific("Maisa", contact_maisa, "<p,neutral>Okay, will do. What's going on, Osman? It feels like the ground is shaking.");
+~chatnpc_specific("Osman", osman, "<p,shifty>It's nothing. Your nerves are probably just shot. Losing Kaleef was tough on us all.");
+~chatnpc_specific("Maisa", contact_maisa, "<p,angry>There definitely is something going on!");
+~chatnpc_specific("Osman", osman, "<p,shifty>Get out of here quick before the cave collapses!");
+~mesbox("You watch from afar.");
+~chatplayer("<p,shock>Osman! Nooo!");
+npc_add(0_50_144_9_30, contact_scarab_boss, 3000);
+
+[ai_queue3,contact_scarab_boss]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    obj_add(npc_coord, contact_keris, 1, ^lootdrop_duration);
+    if (p_finduid(uid) = true) {
+        @contact_boss_defeated;
+    }
+    queue(contact_boss_defeated_queue, 0, 0);
+}
+
+[queue,contact_boss_defeated_queue] @contact_boss_defeated;
+
+[label,contact_boss_defeated]
+%contact = ^contact_boss_dead;
+queue(contact_osman_thanks, 0, 0);
+
+[queue,contact_osman_thanks]
+~chatnpc_specific("Osman", osman, "<p,shifty><displayname>, what are you doing here!");
+~chatplayer("<p,neutral>Rescuing your ungrateful hide!");
+~chatnpc_specific("Osman", osman, "<p,shifty>I had everything under control here. Besides, I thought we agreed that you would wait upstairs for me?");
+~chatplayer("<p,neutral>Your two hours ran out a long time ago. Where did you disappear off to during the fight?");
+~chatnpc_specific("Osman", osman, "<p,shifty>I didn't go anywhere. I decided to blend into the shadows, just one of the many tricks I've picked up over the years.");
+~chatplayer("<p,neutral>So you're not going to say 'thank you' or anything?");
+~chatnpc_specific("Osman", osman, "<p,shifty>Nah, but I do recommend you pick up Kaleef's dagger. I can assure you it packs some punch.");
+~chatplayer("<p,neutral>I'd say so; it managed to pierce that bug's shell.");
+~chatnpc_specific("Osman", osman, "<p,shifty>It's good to see he went out fighting.");
+~chatplayer("<p,neutral>He stabbed the bug in the back!");
+~chatnpc_specific("Osman", osman, "<p,shifty>Indeed, I'm glad he took on board some of my teaching. Well then, <displayname>, my business is done here so I'll be off. One more thing.");
+~chatplayer("<p,neutral>What?");
+~chatnpc_specific("Osman", osman, "<p,shifty>Thanks.");
