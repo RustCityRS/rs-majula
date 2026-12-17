@@ -1244,8 +1244,9 @@ fn lunar_diplomacy_the_mimic_is_copied_five_times() {
             assert_eq!(varbit(engine, pid, "lunar_emote_prog"), round);
             let press = |engine: &mut Engine, client: &mut HarnessClient, comp: i32| {
                 client.if_button(1, comp, 0xFFFF, rs_ver::TypeId::NULL);
-                for _ in 0..10 {
+                for i in 0..10 {
                     engine.cycle();
+                    assert!(engine.harness_player(client.pid).is_some(), "the player is gone {i} ticks after pressing {comp}");
                 }
             };
             press(engine, &mut client, comps[((idx + 1) % 8) as usize]);
