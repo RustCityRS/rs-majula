@@ -394,9 +394,9 @@ return($n);
 
 [proc,osf_light_gem](int $n)(int)
 if ($n > 4) {
-    return(subtract($n, 5));
+    return(sub($n, 5));
 }
-return(subtract($n, 1));
+return(sub($n, 1));
 
 [proc,osf_light_uncut](int $gem)(obj)
 switch_int ($gem) {
