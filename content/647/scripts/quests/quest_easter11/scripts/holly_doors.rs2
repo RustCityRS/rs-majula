@@ -8,7 +8,7 @@
 // where the cloud sets the player down in the cave (ours: beside the steam tunnel).
 
 [oploc1,easter11_door_rock_multi]
-if (loc_type = easter11_door_rock_closed) {
+if (%easter11_miniquest < ^easter11_stone_key_used) {
     mes("Water is flowing around this rock and into the cliff face. It looks like the rock is blocking the entrance to a tunnel.");
 }
 
