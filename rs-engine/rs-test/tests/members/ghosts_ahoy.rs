@@ -469,3 +469,97 @@ fn the_journal_lists_the_three_items_then_the_enchanted_amulet() {
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
 }
+
+// ---- Part 2: the flag, the old man's key, the chest and the map ----
+
+const FLAG_TARGET: u16 = 2191;
+const FLAG_DYED: u16 = 2192;
+const TOYBOAT_SHIFT: i32 = 24;
+const WRECK_X: u16 = 3584;
+const WRECK_Z: u16 = 3520;
+
+fn npc_nid(engine: &Engine, npc: &str) -> u16 {
+    let want = npc_id(engine, npc);
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| n.npc.uid.nid())
+        .expect("spawned")
+}
+
+fn stand_on_the_wreck(engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16) {
+    engine.harness_telejump(client.pid, WRECK_X + x, 1, WRECK_Z + z);
+    settle(engine, client, 3);
+}
+
+#[test]
+fn the_old_man_gives_the_key_for_the_right_flag_and_the_captains_chest_gives_a_scrap() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(engine, "old_crone", true, CRONE_REMEMBERS, &[("ahoy_toy_boat_repaired", 1)]);
+        {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            p.vars.set(FLAG_TARGET, VarValue::Int(0b100101));
+            p.vars.set(FLAG_DYED, VarValue::Int(0b100101));
+        }
+        stand_on_the_wreck(engine, &mut client, 32, 24);
+        let nid = npc_nid(engine, "ahoy_oldman");
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["Can I have the key to the chest?"], 120);
+        assert!(talk.said("Wonderful, wonderful!") || talk.said("key"), "{:?}", talk.texts);
+        assert_eq!(held(engine, &client, "ahoy_chest_key"), 1, "{:?}", talk.texts);
+        let bits = engine.harness_player(client.pid).unwrap().vars.get(AHOY_VARBITS_1).as_int();
+        assert_eq!((bits >> TOYBOAT_SHIFT) & 3, 1);
+        let chest = engine.cache.locs.get_by_debugname("ahoy_chest_locked").unwrap().id;
+        let key = obj_type(engine, "ahoy_chest_key");
+        stand_on_the_wreck(engine, &mut client, 35, 24);
+        client.op_loc_t(WRECK_X + 35, WRECK_Z + 25, chest, rs_test::names::BACKPACK, 0, key);
+        settle(engine, &mut client, 10);
+        assert_eq!(held(engine, &client, "ahoy_map_scrap_1"), 1);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn the_old_man_wants_the_flag_right_before_the_key() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(engine, "old_crone", true, CRONE_REMEMBERS, &[("ahoy_toy_boat_repaired", 1)]);
+        {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            p.vars.set(FLAG_TARGET, VarValue::Int(0b100101));
+            p.vars.set(FLAG_DYED, VarValue::Int(0b000111));
+        }
+        stand_on_the_wreck(engine, &mut client, 32, 24);
+        let nid = npc_nid(engine, "ahoy_oldman");
+        talk_to(&mut client, nid);
+        converse(engine, &mut client, &["Can I have the key to the chest?"], 120);
+        assert_eq!(held(engine, &client, "ahoy_chest_key"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn the_three_scraps_join_into_the_map() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(
+            engine,
+            "old_crone",
+            true,
+            CRONE_REMEMBERS,
+            &[("ahoy_map_scrap_1", 1), ("ahoy_map_scrap_2", 1), ("ahoy_map_scrap_3", 1)],
+        );
+        let one = obj_type(engine, "ahoy_map_scrap_1");
+        let two = obj_type(engine, "ahoy_map_scrap_2");
+        // slot 0 on slot 1 (the used item is the first)
+        client.if_button_t(rs_test::names::BACKPACK, 0, one, rs_test::names::BACKPACK, 1, two);
+        settle(engine, &mut client, 6);
+        assert_eq!(held(engine, &client, "ahoy_map_complete"), 1);
+        assert_eq!(held(engine, &client, "ahoy_map_scrap_1"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
