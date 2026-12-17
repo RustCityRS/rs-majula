@@ -1,0 +1,71 @@
+// Olaf's Quest: the slippery walkway in the brine rat cave (2011 wiki, Olaf's Quest, "Across the Bridge";
+// transcript "Going Deeper"). Two gaps at x 34 and 36 of the row z 56; a rotten barrel used on each repairs
+// it for good (olaf2_walkway_1/2). The fall chance is content's own: no source gives it, only that more
+// Agility lowers it and each failure makes the next crossing easier.
+
+[oplocu,olaf2_invis_hotspot_barrel1]
+if (last_useitem = olaf2_walkway_repair_barrel_inv) {
+    @olaf_repair_gap(1);
+}
+
+[oplocu,olaf2_invis_hotspot_barrel2]
+if (last_useitem = olaf2_walkway_repair_barrel_inv) {
+    @olaf_repair_gap(2);
+}
+
+[label,olaf_repair_gap](int $gap)
+if ($gap = 1) {
+    if (%olaf2_walkway_1 = 1) {
+        return;
+    }
+    %olaf2_walkway_1 = 1;
+} else {
+    if (%olaf2_walkway_2 = 1) {
+        return;
+    }
+    %olaf2_walkway_2 = 1;
+}
+inv_del(inv, olaf2_walkway_repair_barrel_inv, 1);
+
+// Walking the row: entering either of its two zones starts the check, once a tick.
+[zone,0_42_158_32_56] settimer(olaf_walkway, 1);
+[zone,0_42_158_40_56] settimer(olaf_walkway, 1);
+
+[timer,olaf_walkway]
+if (inzone(0_42_158_32_56, 0_42_158_47_63, coord) = false) {
+    cleartimer(olaf_walkway);
+    return;
+}
+if (coordz(coord) ! ^olaf_walkway_z | coordx(coord) < calc(^olaf_walkway_x0 + 33) | coordx(coord) > calc(^olaf_walkway_x0 + 42)) {
+    return;
+}
+queue(olaf_walkway_step, 0, 0);
+
+[queue,olaf_walkway_step](int $unused)
+if (%option_run = ^player_run_on) {
+    p_run(^player_run_off);
+    mes("You can't run on this walkway – it is far, far too slippery.");
+}
+def_int $x = calc(coordx(coord) - ^olaf_walkway_x0);
+// A gap ahead: the walker stops short of it.
+if ((%olaf2_walkway_1 = 0 & $x = 33) | (%olaf2_walkway_2 = 0 & $x = 35)) {
+    mes("Whoops, there is no walkway there. You will need to repair this walkway somehow. There might be something nearby that you can use.");
+    settimer(olaf_walkway, 5);
+    return;
+}
+settimer(olaf_walkway, 1);
+def_int $chance = calc(^olaf_fall_base - stat(agility) / ^olaf_fall_agility_div - %olaf2_walkway_var * ^olaf_fall_per_failure);
+if ($chance < ^olaf_fall_min) {
+    $chance = ^olaf_fall_min;
+}
+if (random(100) >= $chance) {
+    return;
+}
+if (%olaf2_walkway_var < ^olaf_walkway_failure_max) {
+    %olaf2_walkway_var = calc(%olaf2_walkway_var + 1);
+}
+anim(olaf2_fall_off_barrel, 0);
+p_delay(2);
+p_telejump(^olaf_tree_exit);
+anim(null, 0);
+mes("You slip and fall of the slippery, rotten walkway! You end up washed up on the coast a little north of Olaf Hradson's camp.");

@@ -1,0 +1,127 @@
+// Olaf's Quest, Olaf Hradson (npc olaf) at the shipwreck. Every line is the 2011 wiki's Olaf's
+// Quest dialogue transcript, "Helping Olaf". The 2011 quest-start window (quest_intro.rs2) asks:
+// cache struct_633. Stage numbers 10 and 20 are content's own.
+[opnpc1,olaf]
+switch_int (%olaf_quest_var) {
+    case ^olafq_not_started : @olaf_start;
+    case ^olafq_started : @olaf_logs;
+    case ^olafq_carvings_given :
+        if (%olaf_ingrid_quest = 1 & %olaf_volf_quest = 1) {
+            @olaf_return;
+        }
+        @olaf_carvings;
+    case ^olafq_planks_given : @olaf_planks;
+    case ^olafq_fire_lit : @olaf_after_fire;
+    case ^olafq_map_given : @olaf_map;
+    case default : return;
+}
+
+[label,olaf_start]
+~chatnpc("<p,angry>Who is that? Identify yourself!");
+~chatplayer("<p,neutral>It's me, <displayname()>. What are you doing out here?");
+~chatnpc("<p,neutral>Nothing... Just carving these horribly broken pieces of driftwood.");
+~chatnpc("<p,neutral>In the middle of nowhere.");
+~chatnpc("<p,neutral>In damp clothing.");
+~chatplayer("<p,quiz>Okay...");
+~chatplayer("<p,neutral>Well, have a nice day.");
+~chatnpc("<p,shock>Wait! Would you do me a favour?");
+~chatplayer("<p,quiz>What kind of a favour?");
+~chatnpc("<p,neutral>Look, you see that heap of driftwood over there? That is my ship, and all that is left of my one shot at making my ancestors proud of me.");
+~chatnpc("<p,neutral>My family have always been great explorers and seafarers, and I recently set off on my maiden voyage.");
+~chatnpc("<p,neutral>However, a big storm - yes, a huge storm in fact - blew my ship onto the rocks. Three times.");
+~chatnpc("<p,sad>I've been sitting here ever since, trying to think of a way to make my family proud, and if you will help me...I think I have a way.");
+// Start requirements, the wiki's infobox: The Fremennik Trials (quest varp viking), 40 Firemaking,
+// 50 Woodcutting (cache struct_633 lists the Firemaking level). What Olaf says short of them is
+// not sourced: he says nothing more, the start window does not open.
+if (%viking < ^viking_complete | stat_base(firemaking) < 40 | stat_base(woodcutting) < 50) {
+    return;
+}
+if (~quest_intro(struct_633) = true) {
+    ~chatplayer("<p,happy>Okay, I'll help you out.");
+    %olaf_quest_var = ^olafq_started;
+    // The cache's fire pit shows the lit fire at 0 and the embers at 1. The wiki's fire is out
+    // by the delivery; the moment it goes out is content's own (no source).
+    %olaf_fire_multi = 1;
+    ~send_quest_progress(^questlist_olaf, %olaf_quest_var, ^olafq_complete);
+    ~chatnpc("<p,happy>Thank you! I don't have much apart from my carvings, some driftwood and the map that I was following when I had my little...");
+    ~chatnpc("<p,sad>...accident.");
+    ~chatnpc("<p,neutral>If you help me out, then I'll gladly hand it over.");
+    ~chatplayer("<p,quiz>So, what is your plan?");
+    ~chatnpc("<p,neutral>Well, I have a little food left, although it's a little briny.");
+    ~chatnpc("<p,neutral>If you take a couple of carvings to my wife and son in the village over the hill and tell them that I sent you with them from a distant island, then I can wait out here for a week or so before returning.");
+    ~chatplayer("<p,neutral>Alright, hand me over the carvings and I'll be on my way.");
+    ~chatnpc("<p,sad>Well, none of these are any good. I'll need some fresh wood from a decent tree.");
+    ~chatnpc("<p,neutral>When I was swimming for my life I saw an odd-looking windswept tree to the east of here, up that cliff.");
+    ~chatnpc("<p,quiz>Could you bring me some of that wood so I can work it?");
+    ~chatplayer("<p,shock>Wow, you must have pretty good eyes to be able to see a single tree from the water during a heavy storm.");
+    ~chatnpc("<p,neutral>Yes...great eyes...they run in the family.");
+    return;
+}
+~chatplayer("<p,neutral>Possibly later, when you don't smell so damp.");
+~chatnpc("<p,angry>Bah! Well, if you aren't going to help, do me a favour and jump off that cliff!");
+
+[label,olaf_logs]
+if (inv_total(inv, olaf_windswept_logs) = 0) {
+    ~chatnpc("<p,quiz>So... Got the logs for me yet?");
+    ~chatplayer("<p,neutral>Not yet. I just popped back to see how you were doing.");
+    ~chatnpc("<p,neutral>Still cold. Still damp. 'Bout average, really.");
+    return;
+}
+~chatplayer("<p,happy>Olaf. I cut some logs from the tree. Here's the wood.");
+// The wiki's transcript for no free backpack space is missing; no line is invented, Olaf waits.
+if (inv_freespace(inv) < 1) {
+    return;
+}
+~chatnpc("<p,happy>Wonderful! I'll carve them up now.");
+inv_del(inv, olaf_windswept_logs, 1);
+~mesbox("Olaf carves furiously.");
+inv_add(inv, olaf_woodcarvinga, 1);
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, olaf_woodcarvingb, 1);
+} else {
+    obj_add(coord, olaf_woodcarvingb, 1, 200);
+}
+%olaf_quest_var = ^olafq_carvings_given;
+~send_quest_progress(^questlist_olaf, %olaf_quest_var, ^olafq_complete);
+~chatnpc("<p,happy>Done!");
+~chatplayer("<p,quiz>That's it?");
+~chatnpc("<p,happy>Yep!");
+~chatnpc("<p,happy>This is for my wife, Ingrid. I'm sure she will love it. Tell her it's tribal or something.");
+~chatplayer("<p,neutral>Sure...");
+~chatnpc("<p,happy>And this one is for my son, Volf. Kids love planks in my experience. Tell him I said hello.");
+~chatplayer("<p,quiz>Alright. They live in Rellekka, right?");
+~chatnpc("<p,neutral>Yes. Hurry back! And don't forget the story: I'm not here, I'm someplace far away.");
+
+// Before delivering the carvings. Content's rule: each question is asked while its delivery
+// (olaf_ingrid_quest, olaf_volf_quest) is still 0.
+[label,olaf_carvings]
+if (%olaf_ingrid_quest = 0) {
+    ~chatnpc("<p,quiz>So, how did my wife like her carving?");
+    if (inv_total(inv, olaf_woodcarvinga) = 0) {
+        ~chatplayer("<p,sad>I don't know... I may have accidentially lost it.");
+        if (inv_freespace(inv) < 1) {
+            ~chatnpc("<p,angry>Well, I have some more for you, but if you can't carry it now you will have to come back when you can!");
+        } else {
+            inv_add(inv, olaf_woodcarvinga, 1);
+            ~chatnpc("<p,angry>Useless! Here: I carved a few more while you were gone - give her this one and be quick about it!");
+        }
+    } else {
+        ~chatplayer("<p,neutral>I don't know... I still have to give it to her.");
+        ~chatnpc("<p,angry>Well, hurry up and give it to her then!");
+    }
+}
+if (%olaf_volf_quest = 0) {
+    ~chatnpc("<p,quiz>Did my son like his present? I'll bet he was thrilled.");
+    if (inv_total(inv, olaf_woodcarvingb) = 0) {
+        ~chatplayer("<p,sad>I don't know... I may have accidentially lost it.");
+        if (inv_freespace(inv) < 1) {
+            ~chatnpc("<p,angry>So, you can lose my son's carving and still have time to fill your backpack with rubbish. I'll make a replacement - you can come and get it when you can carry it.");
+        } else {
+            inv_add(inv, olaf_woodcarvingb, 1);
+            ~chatnpc("<p,angry>Gah! Are you doing this deliberately now? Here, have another - and try not to lose this one!");
+        }
+    } else {
+        ~chatplayer("<p,neutral>I'll bet he will be... As soon as I go and give it to him.");
+        ~chatnpc("<p,angry>Well, take your time over it, why don't you.");
+    }
+}

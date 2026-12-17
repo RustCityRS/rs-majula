@@ -1,0 +1,20 @@
+// Olaf's Quest's journal, View on the quest list's row 122. No source found: our wording for
+// every stage, each the shortest line the quest's own sourced facts give.
+[label,questlist_olaf]
+def_string $text;
+if (%olaf_quest_var = ^olafq_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Olaf Hradson @dbl@at the shipwreck north-west of @red@Rellekka@dbl@.";
+} else if (%olaf_quest_var = ^olafq_started) {
+    $text = "@dbl@Olaf needs some wood from the @red@windswept tree @dbl@east of here, up the cliff, to carve with.";
+} else if (%olaf_quest_var = ^olafq_carvings_given) {
+    $text = "@dbl@I have two carvings: one for Olaf's wife @red@Ingrid @dbl@and one for his son @red@Volf@dbl@, in @red@Rellekka@dbl@.";
+} else if (%olaf_quest_var = ^olafq_planks_given) {
+    $text = "@dbl@Olaf is freezing. I need to get his @red@fire @dbl@burning again with the planks he gave me.";
+} else if (%olaf_quest_var = ^olafq_fire_lit) {
+    $text = "@dbl@The fire is lit. I should @red@talk to Olaf @dbl@about his map.";
+} else if (%olaf_quest_var = ^olafq_map_given) {
+    $text = "@dbl@Olaf's map leads to a @red@cave @dbl@in the Fremennik hunting area.";
+} else {
+    $text = "@dbl@Olaf's Quest is under way.";
+}
+~quest_journal("Olaf's Quest", $text);

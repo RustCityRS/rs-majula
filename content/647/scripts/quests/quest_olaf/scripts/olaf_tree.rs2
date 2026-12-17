@@ -1,0 +1,21 @@
+// The windswept tree east of Olaf (2011 wiki, Olaf's Quest: "Windswept Wood"). Messages are the
+// wiki's. No source gives its level or a success roll: it takes a fixed 4 ticks to cut.
+[oploc1,olaf_windswept_tree]
+if (inv_total(inv, olaf_windswept_logs) > 0) {
+    mes("You do not think you will need more logs than you already have.");
+    return;
+}
+def_obj $axe = ~woodcutting_axe_checker(true);
+if ($axe = null) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("Your inventory is too full to hold any more logs.");
+    return;
+}
+anim(oc_param($axe, woodcutting_anim), 0);
+mes("You swing your hatchet at the tree.");
+p_delay(4);
+anim(null, 0);
+inv_add(inv, olaf_windswept_logs, 1);
+mes("You get some logs from the windswept tree.");

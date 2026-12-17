@@ -1,0 +1,48 @@
+// Olaf's Quest, the delivery: Ingrid Hradson (olaf_ingrid) and Volf Olafson (olaf_volf). Every line
+// is the 2011 wiki's Olaf's Quest dialogue transcript, "Delivery". The wiki gives nothing for
+// their talk outside this step, so they say nothing then.
+[opnpc1,olaf_ingrid]
+if (%olaf_quest_var ! ^olafq_carvings_given | %olaf_ingrid_quest = 1) {
+    return;
+}
+~chatplayer("<p,quiz>Excuse me, but are you Ingrid? The same Ingrid that is married to Olaf Hradson?");
+~chatnpc("<p,quiz>Yes I am. Why do you ask?");
+~chatplayer("<p,happy>I am a friend of your husband. He sent me here with a gift for you.");
+~chatplayer("<p,happy>An expensive, exotic gift from the far-flung and tropical shores of the Island of Obscurity.");
+~chatnpc("<p,happy>How wonderful! I assumed from the way the big oaf always referred to the rigging as 'big strings' that he couldn't navigate his way out of a soggy paper bag. So, can I see the gift he sent?");
+if (inv_total(inv, olaf_woodcarvinga) = 0) {
+    ~chatplayer("<p,sad>Well, not at the moment. I seem to have mislaid it.");
+    ~chatnpc("<p,neutral>Oh my...I was a little doubtful that you were telling the truth, but since you've lost something valuable, you must be a friend of my husbands.");
+    ~chatnpc("<p,neutral>Come and see me again when you manage to keep a hold of it you poor, poor man.");
+    return;
+}
+~chatplayer("<p,happy>Certainly! Here it is. He sends his best wishes along with it.");
+inv_del(inv, olaf_woodcarvinga, 1);
+~chatnpc("<p,neutral>I see. It looks like a log with 'Olaf was here' carved in it.");
+~chatplayer("<p,happy>It's tribal! Very tribal! I watched the natives carve it myself.");
+inv_add(inv, bread, 1);
+~chatnpc("<p,happy>Well, since you have come such a long way, you can have this. I baked it this morning, so it's still nice and fresh.");
+%olaf_ingrid_quest = 1;
+~chatplayer("<p,happy>Oh, thank you! Enjoy your Obscurian Tribal Artefact(tm). It has a million-and-one uses!");
+
+[opnpc1,olaf_volf]
+if (%olaf_quest_var ! ^olafq_carvings_given | %olaf_volf_quest = 1) {
+    return;
+}
+~chatplayer("<p,quiz>Volf? Son of Olaf Hradson?");
+~chatnpc("<p,quiz>Yes. Do I know you?");
+~chatplayer("<p,neutral>No, but I do know your father. He sent me with a present for you from, err...");
+~chatplayer("<p,neutral>From the Island of Obscurity.");
+~chatnpc("<p,shock>Oh! That was fast! He only set off recently, and I was wondering how he was doing. So, where is this gift?");
+if (inv_total(inv, olaf_woodcarvingb) = 0) {
+    ~chatplayer("<p,neutral>Well, I'm sure it's around here somewhere. I'll get back to you later when I find where I left it.");
+    return;
+}
+inv_del(inv, olaf_woodcarvingb, 1);
+~chatplayer("<p,happy>Right here. Enjoy!");
+~chatnpc("<p,quiz>What is it?");
+~chatplayer("<p,neutral>Very valuable. Have a nice time!");
+inv_add(inv, shark, 1);
+~chatnpc("<p,shock>Wait! Here, take this. I was going to have it for my lunch, but I suppose you can have it in payment.");
+%olaf_volf_quest = 1;
+~chatplayer("<p,happy>Thanks! Enjoy your new...thing!");
