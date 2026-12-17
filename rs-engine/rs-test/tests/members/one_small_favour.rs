@@ -114,10 +114,17 @@ fn walkable(x: u16, level: u8, z: u16) -> bool {
 
 /// A walkable tile beside (x, z) on `level`.
 fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
-    [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+    let around = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(sx, sz)| walkable(sx, level, sz) && rsmod::has_line_of_walk(level, sx, sz, x, z, 1, 1, 1, 1, 0))
+        .filter(|&(x, z)| walkable(x, level, z))
+        .collect::<Vec<_>>();
+    // Prefer the side the walk reaches (not across a wall), then any walkable side.
+    around
+        .iter()
+        .copied()
+        .find(|&(sx, sz)| rsmod::has_line_of_walk(level, sx, sz, x, z, 1, 1, 1, 1, 0))
+        .or_else(|| around.first().copied())
         .unwrap_or_else(|| panic!("a walkable tile beside {x}, {z}"))
 }
 
