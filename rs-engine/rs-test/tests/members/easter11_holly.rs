@@ -752,3 +752,105 @@ fn the_three_keys_open_the_rocks_the_pool_and_the_steam_cloud() {
         );
     });
 }
+
+/// The Queen of Snow in the ice cave (tr21 608-743): the tree to "I could help you appreciate
+/// spring" (40 then 50), sculpting with a hammer and chisel (the sculpture varbit and 51), and
+/// her cutscene (52).
+#[test]
+fn the_queen_of_snow_in_the_ice_cave_is_found_helped_and_shown_a_sculpture() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "easter11_queen_of_snow_hiding", 32);
+        talk_to(&mut client, nid);
+        let talk = converse(
+            engine,
+            &mut client,
+            &[
+                "What are you doing here?",
+                "You stole the Year!",
+                "What do you mean, dark and empty?",
+                "You mean you can't see anything except the winter?",
+                "Perhaps I could help you to appreciate spring.",
+            ],
+            400,
+        );
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        for line in [
+            "You found me.",
+            "I'm sitting.",
+            "I did not steal it. I didn't...",
+            "Without ice and snow, what is there?",
+            "That would help. If I could just see why spring is beautiful, I would feel able to let go of the Year.",
+            "But for me to see it, you'd have to make something out of ice.",
+        ] {
+            assert!(talk.said(line), "missing {line:?}; said {:?}", talk.texts);
+        }
+        assert_eq!(stage(engine, &client), 50, "the offer is made");
+
+        // Talking again before there is a sculpture.
+        talk_to(&mut client, nid);
+        let again = converse(engine, &mut client, &[], 60);
+        assert!(
+            again.said("You said you would make something to show me spring."),
+            "{:?}",
+            again.texts
+        );
+
+        // The block needs both tools.
+        let block = (1756u16, 4573u16);
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let hammer = engine.cache.objs.get_by_debugname("hammer").unwrap().id;
+        let chisel = engine.cache.objs.get_by_debugname("chisel").unwrap().id;
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap()
+            .set(0, hammer, 1);
+        stand_at(engine, &client, block.0 - 1, block.1);
+        use_key(engine, &mut client, 0, "hammer", "easter11_ice_sculpture_multi", block);
+        assert_eq!(stage(engine, &client), 50, "no chisel, no sculpture");
+        assert_eq!(sculpture(engine, &client), 0, "no chisel, no sculpture");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap()
+            .set(1, chisel, 1);
+
+        // A stag.
+        let loc = engine
+            .cache
+            .locs
+            .get_by_debugname("easter11_ice_sculpture_multi")
+            .unwrap()
+            .id;
+        client.packets();
+        client.op_loc_t(block.0, block.1, loc, rs_test::names::BACKPACK, 0, hammer);
+        let carve = converse(engine, &mut client, &["The Easter Bunny bringing eggs."], 80);
+        assert!(carve.unanswered.is_none(), "{:?}", carve.unanswered);
+        assert!(carve.said("What are you going to carve?"), "{:?}", carve.texts);
+        assert_eq!(stage(engine, &client), 51, "the sculpture is made");
+        assert_eq!(sculpture(engine, &client), 3, "the Easter Bunny");
+
+        // The Queen's cutscene.
+        talk_to(&mut client, nid);
+        let scene = converse(engine, &mut client, &["Does this help?"], 200);
+        assert!(scene.unanswered.is_none(), "{:?}", scene.unanswered);
+        for line in [
+            "Yes. Yes, I think I can let go now.",
+            "I've held on for longer than I should have, but still...this seems to be happening so quickly.",
+            "I'm ready to let go.",
+        ] {
+            assert!(scene.said(line), "missing {line:?}; said {:?}", scene.texts);
+        }
+        assert_eq!(stage(engine, &client), 52, "the cutscene is seen");
+    });
+}
+
+/// `easter11_sculpture`: bits 29-31 of varp `easter11_base` (varpbit 9203).
+fn sculpture(engine: &Engine, client: &HarnessClient) -> i32 {
+    (varp(engine, client, "easter11_base") >> 29) & 7
+}
