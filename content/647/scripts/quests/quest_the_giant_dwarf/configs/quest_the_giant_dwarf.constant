@@ -1,0 +1,53 @@
+// The Giant Dwarf's stages: varbit giantdwarf_quest (bits 0-6 of varp 482, giantdwarf_main).
+// 2011's: cache 786 quest config 134 (masterquestvarpbit=giantdwarf_quest,5,50) fixes started at
+// 5 and complete at 50 (^giantdwarf_complete, general/configs/quest.constant).
+^giantdwarf_not_started = 0
+^giantdwarf_started = 5
+// No source found: our own stage value, between started (5) and complete (50): Blasidar's errands
+// are taken on. Later parts of the quest continue from here.
+^giantdwarf_errands = 10
+
+// 2011's: cache 786 npc 2142's multivar giantdwarf_model_state is a number the model's seven
+// forms count up through; read as bits: boots 1, torso 2, axe 4 (children 0-7).
+^giantdwarf_boots = 1
+^giantdwarf_torso = 2
+^giantdwarf_axe = 4
+
+// 2011's: the quest's requirements, 2011 wiki (oldid 557288).
+^giantdwarf_req_crafting = 12
+^giantdwarf_req_firemaking = 16
+^giantdwarf_req_magic = 33
+^giantdwarf_req_thieving = 14
+
+// No source found: the tiles and the camera of the grand entrance, and where the ride lands, are
+// ours, to be checked in the client. The entrance statue (loc dwarf_keldagrim_big_statue_entrance_to)
+// is at 2779,10162 (map l43_158); Veldaban is at 2826,10215; the city boatman at 2888,10227.
+^giantdwarf_cam_a_from = 0_43_158_14_36
+^giantdwarf_cam_a_from_height = 700
+^giantdwarf_cam_a_to = 0_43_158_27_50
+^giantdwarf_cam_a_to_height = 300
+^giantdwarf_cam_b_from = 0_43_158_18_44
+^giantdwarf_cam_b_from_height = 250
+^giantdwarf_cam_b_to = 0_43_158_27_50
+^giantdwarf_cam_b_to_height = 450
+^giantdwarf_veldaban_front = 0_44_159_10_37
+^giantdwarf_city_landing = 0_45_159_8_49
+^giantdwarf_fade_ticks = 1
+
+// Clothes fit for a king: bits of varp giantdwarf_clothes (2011's cache varp 2146, unused there;
+// the use and the layout are ours, no source found).
+^giantdwarf_clothes_librarian = 0
+^giantdwarf_clothes_asked = 1
+^giantdwarf_clothes_coal = 2
+^giantdwarf_clothes_logs = 3
+^giantdwarf_clothes_lit = 4
+// 2011 wiki (oldid 557288), Librarian trivia: the bookcase ladder takes a player carrying
+// less than 30 kg. The unit (grams) is assumed.
+^giantdwarf_clothes_max_weight = 30000
+^giantdwarf_clothes_price = 200
+
+// Boots fit for a king: more bits of varp giantdwarf_clothes (the layout is ours, no source found).
+^giantdwarf_clothes_saro = 5
+^giantdwarf_clothes_dromund = 6
+// No source found: how long Dromund looks at his tables, then faces away (ticks).
+^giantdwarf_dromund_turn = 10

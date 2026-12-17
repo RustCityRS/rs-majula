@@ -1,0 +1,15 @@
+// The Giant Dwarf's completion: called by the quest's last part.
+// 2011's: 2011 wiki (oldid 557288): 2 quest points, 2,500 Crafting, Mining and Smithing XP and
+// 1,500 Firemaking, Magic and Thieving XP, and the dwarven meeting notes. No source found for the
+// scroll's picture and size.
+[proc,giantdwarf_complete]
+~giantdwarf_set_progress(^giantdwarf_complete);
+session_log(^log_adventure, "Quest complete: The Giant Dwarf");
+stat_advance(crafting, 25000);
+stat_advance(mining, 25000);
+stat_advance(smithing, 25000);
+stat_advance(firemaking, 15000);
+stat_advance(magic, 15000);
+stat_advance(thieving, 15000);
+inv_add(inv, dwarf_meeting_notes1, 1);
+~send_quest_complete2(^questlist_giantdwarf, dwarf_meeting_notes1, 200, ^giantdwarf_questpoints, "You have completed The Giant Dwarf!", "2 Quest Points, 2,500 Crafting, Mining and Smithing XP, 1,500 Firemaking, Magic and Thieving XP, Dwarven meeting notes");

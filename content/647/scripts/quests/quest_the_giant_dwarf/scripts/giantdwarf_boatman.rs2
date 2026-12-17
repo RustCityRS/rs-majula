@@ -1,0 +1,132 @@
+// The Dwarven Boatman (mine, 2842,10129): the first talk and the grand entrance cutscene, and the
+// ride back once it has been seen. Lines: 2011 wiki, The Giant Dwarf, "Welcome to Keldagrim"
+// (oldid 557288 and the transcript of it).
+// No source found: any chathead expression (every line is neutral), the camera, the waits
+// between beats and where the ride lands (quest_the_giant_dwarf.constant).
+[opnpc1,dwarven_boatman_2205]
+if (%giantdwarf_veldaban_introduced = 1) {
+    @giantdwarf_boatman_again;
+}
+~chatnpc("<p,neutral>Ho there, human!");
+~chatplayer("<p,neutral><displayname>.");
+~chatnpc("<p,neutral>Ho there, <displayname>! Want to take a ride with me?");
+~chatplayer("<p,neutral>Where are you going? Across the river?");
+~chatnpc("<p,neutral>No no, that's what the ferryman is for! I'm going to Keldagrim, my home!");
+~chatplayer("<p,neutral>How much will that cost me then?");
+~chatnpc("<p,neutral>For a human like you, I can do it for free!");
+~chatplayer("<p,neutral>That's a deal!");
+~chatnpc("<p,neutral>Excellent! I'm just waiting for my ship to arrive and then we can go.");
+~chatnpc("<p,neutral>Mind, this trip could take a few minutes! Are you sure you're ready to go as well?");
+def_int $option = ~p_choice2("Yes, I'm ready and don't mind it taking a few minutes.", 1, "No, I don't have time right now, I'll be back later.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>I prefer the mines to the city.");
+    ~chatnpc("<p,neutral>Sure, sure! Come back when you need to!");
+    return;
+}
+~chatnpc("<p,neutral>Well, let's not waste any more time then!");
+@giantdwarf_grand_entrance;
+
+[label,giantdwarf_boatman_again]
+~chatnpc("<p,neutral>Hello again, <displayname>! Want to go back to Keldagrim?");
+def_int $option = ~p_choice2("Please take me.", 1, "What, on your ship? No way.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>What, on your ship? No way.");
+    ~chatnpc("<p,neutral>Hey, it was only a little accident! Calm down!");
+    return;
+}
+~chatplayer("<p,neutral>Please take me.");
+~giantdwarf_fade_out;
+p_telejump(^giantdwarf_city_landing);
+~giantdwarf_fade_in;
+
+[proc,giantdwarf_fade_out]
+if_openoverlay(fade_to_black);
+p_delay(^giantdwarf_fade_ticks);
+
+[proc,giantdwarf_fade_in]
+if_openoverlay(fade_from_black);
+p_delay(^giantdwarf_fade_ticks);
+if_openoverlay(null);
+
+[proc,giantdwarf_cutscene_open]
+minimap_toggle(2);
+~giantdwarf_cutscene_tabs(true);
+
+[proc,giantdwarf_cutscene_close]
+cam_reset;
+minimap_toggle(0);
+~giantdwarf_cutscene_tabs(false);
+
+[proc,giantdwarf_cutscene_tabs](boolean $shut)
+if ($shut = false) {
+    ~initalltabs;
+    return;
+}
+if (getwindowmode = ^windowmode_small) {
+    if_closesub(toplevel:side0);
+    if_closesub(toplevel:side1);
+    if_closesub(toplevel:side2);
+    if_closesub(toplevel:side3);
+    if_closesub(toplevel:side4);
+    if_closesub(toplevel:side5);
+    if_closesub(toplevel:side6);
+    if_closesub(toplevel:side7);
+    if_closesub(toplevel:side12);
+    if_closesub(toplevel:side13);
+    if_closesub(toplevel:side15);
+} else {
+    if_closesub(toplevel_fullscreen:side0);
+    if_closesub(toplevel_fullscreen:side1);
+    if_closesub(toplevel_fullscreen:side2);
+    if_closesub(toplevel_fullscreen:side3);
+    if_closesub(toplevel_fullscreen:side4);
+    if_closesub(toplevel_fullscreen:side5);
+    if_closesub(toplevel_fullscreen:side6);
+    if_closesub(toplevel_fullscreen:side7);
+    if_closesub(toplevel_fullscreen:side12);
+    if_closesub(toplevel_fullscreen:side13);
+    if_closesub(toplevel_fullscreen:side15);
+}
+
+// A grand entrance: the palace, the statue, the crash and the arrest, then Veldaban's talk.
+// No source found: the interfaces the narration was shown on (150-152, layout unverified), so it
+// is read in message boxes; the crash's animation, the camera and the timing.
+[label,giantdwarf_grand_entrance]
+~giantdwarf_fade_out;
+~giantdwarf_cutscene_open;
+cam_moveto(^giantdwarf_cam_a_from, ^giantdwarf_cam_a_from_height, 0, 100);
+cam_lookat(^giantdwarf_cam_a_to, ^giantdwarf_cam_a_to_height, 0, 100);
+~giantdwarf_fade_in_under_chat;
+~mesbox("Five hundred years have passed since the rule of King Alvis, saviour of Keldagrim, victim of his own intentions.");
+if_openoverlay(null);
+~mesbox("He founded the Consortium: the gathering of mining companies that were to serve the monarchy. But eventually the monarchy came to serve the Consortium.");
+~mesbox("By the time of his death, the monarchy was all but abolished.");
+~mesbox("Now the Kings in Keldagrim are but a distant memory, with only the statue of King Alvis to remind the people of the old days. The dark days.");
+cam_moveto(^giantdwarf_cam_b_from, ^giantdwarf_cam_b_from_height, 0, 100);
+cam_lookat(^giantdwarf_cam_b_to, ^giantdwarf_cam_b_to_height, 0, 100);
+~chatnpc_specific("Dwarven Boatman", dwarven_boatman_2205, "<p,neutral>Look, there's the statue of King Alvis, guarding the entrance to Keldagrim!");
+~chatplayer("<p,neutral>Amazing! And we're going to go straight past it?");
+~chatnpc_specific("Dwarven Boatman", dwarven_boatman_2205, "<p,neutral>That's right! Er, hold on! There's something wrong!");
+say("Argh!");
+%giantdwarf_veldaban_introduced = 1;
+~giantdwarf_fade_out;
+p_telejump(^giantdwarf_veldaban_front);
+facesquare(movecoord(^giantdwarf_veldaban_front, 0, 0, 2));
+~giantdwarf_cutscene_close;
+~giantdwarf_fade_in_under_chat;
+~chatnpc_specific("Black Guard Berserker", dwarf_city_berserker1, "<p,neutral>Halt! By the order of the Black Guard, you are under arrest!");
+~chatnpc_specific("Black Guard Berserker", dwarf_city_berserker1, "<p,neutral>Come with us, human! Commander Veldaban wants a word with you!");
+if_openoverlay(null);
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Identify yourself, human!");
+~chatplayer("<p,neutral>I err, I'm <displayname>. I was told I was under arrest. I had a little accident on the way in here.");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Ah, so you're the one who knocked over the statue of our glorious king!");
+~chatplayer("<p,neutral>I suppose so... I mean, I didn't do it on purpose or anything...");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Ah, don't worry about it!");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>We haven't been ruled by a king for many a year... that statue was long overdue for replacement anyway. You're not under arrest, I merely wanted to talk to you.");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>But let me introduce myself. I am Veldaban, son of Dondakan. I am the Commander of the Black Guard in Keldagrim.");
+~chatplayer("<p,neutral>Well, ehm... nice to meet you, Veldaban.");
+@giantdwarf_veldaban_offer;
+
+[proc,giantdwarf_fade_in_under_chat]
+if_openoverlay(fade_from_black);
+p_delay(1);

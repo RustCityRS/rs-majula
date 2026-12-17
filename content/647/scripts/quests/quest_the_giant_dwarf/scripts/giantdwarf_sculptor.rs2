@@ -1,0 +1,116 @@
+// Blasidar the sculptor (dwarf_city_shop_sculpture, 2906,10205) and Riki, his model
+// (multinpc dwarf_city_shop_sculpture_model_multi). Lines: 2011 wiki, The Giant Dwarf
+// (oldid 557288), "Reconstruction".
+// No source found: any chathead expression (every line is neutral).
+[opnpc1,dwarf_city_shop_sculpture]
+if (%giantdwarf_quest = ^giantdwarf_not_started | %giantdwarf_quest = ^giantdwarf_complete) {
+    // No source found: anything he says outside the quest.
+    ~chatnpc("<p,neutral>Hmm? I am busy, I'm afraid.");
+    return;
+}
+if (%giantdwarf_quest = ^giantdwarf_started) {
+    if (%giantdwarf_sculptor_introduced = 0) {
+        ~chatplayer("<p,neutral>Excuse me, are you Blasidar, the famous sculptor?");
+        ~chatnpc("<p,neutral>Why, yes, yes, that I am!");
+        ~chatplayer("<p,neutral>Oh, well, I'm <displayname>. Veldaban of the Black Guard sent me to you, you see. Said you might need some help with the statue.");
+        ~chatnpc("<p,neutral>Oh, I don't need an assistant sculptor, really, I can do just fine on my own.");
+        ~chatplayer("<p,neutral>I'm not a sculptor.");
+        ~chatnpc("<p,neutral>And I've also got a model here, you see, to base my statue on.");
+        ~chatplayer("<p,neutral>I'm not a model!");
+        ~chatnpc("<p,neutral>But come to think of it, I do need some errands run. Yes, quite important errands too.");
+        ~chatnpc("<p,neutral>Yes, you will do just fine.");
+        ~chatplayer("<p,neutral>Ehm, right, okay.");
+        ~chatplayer("<p,neutral>So what did you need doing?");
+        %giantdwarf_sculptor_introduced = 1;
+    } else {
+        ~chatplayer("<p,neutral>What was it you needed doing again?");
+    }
+    @giantdwarf_sculptor_errands;
+}
+@giantdwarf_sculptor_progress;
+
+[label,giantdwarf_sculptor_errands]
+~chatnpc("<p,neutral>Well, see... the Consortium has commissioned me to rebuild the statue exactly the way it was.");
+~chatnpc("<p,neutral>But the statue itself has broken into a million pieces... and we dwarves aren't very good painters, you know, so we don't have any paintings of it either.");
+~chatplayer("<p,neutral>Not a very artistic race, then, are you?");
+~chatnpc("<p,neutral>No, that's not what I said, I said we're not very good painters.");
+~chatnpc("<p,neutral>We're excellent with, for example, stone. Oh yes, quite good if I say so myself.");
+~chatnpc("<p,neutral>But I digress... simply speaking, I need some help with getting items that I can base the new statue on.");
+~chatnpc("<p,neutral>Will you be able to help me with this, <displayname>?");
+def_int $option = ~p_choice2("No, I can't be bothered.", 1, "Yes, I will do this.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>No, I can't be bothered.");
+    ~chatnpc("<p,neutral>How rude is that? I don't think the Black Guard will be very pleased with you!");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I will do this.");
+~giantdwarf_set_progress(^giantdwarf_errands);
+~chatnpc("<p,neutral>Excellent, excellent! Now what I need is the following...");
+~chatnpc("<p,neutral>I will need a pair of boots, the most exquisite boots you can find. The more they look like the original the better, but I don't think you'll be able to find an exact match.");
+~chatnpc("<p,neutral>For the torso, I need clothes that look like King Alvis' clothes. I'm not sure where you would be able to find that, but I'm sure you'll manage.");
+~chatnpc("<p,neutral>Also, I need a battleaxe. Now this is particularly important. You are in luck, however, as I believe King Alvis' original axe still survives.");
+~chatplayer("<p,neutral>Right, so I need a pair of boots, a piece of clothing and a battleaxe. Is that all?");
+~chatnpc("<p,neutral>For now, <displayname>, for now! I wish you good luck, and hurry back with the items!");
+~chatplayer("<p,neutral>But... wait, wait, how am I supposed to find all this?");
+~chatnpc("<p,neutral>I don't know! You're supposed to find that out for me!");
+~chatnpc("<p,neutral>But it's a beautiful city, Keldagrim is. I'm sure you'll see many things while you do these tasks!");
+
+// After agreeing: what he says of the items still missing. Handing them in is the quest's
+// later parts' (the model's state).
+[label,giantdwarf_sculptor_progress]
+~chatnpc("<p,neutral>How are you getting along with those items, <displayname>?");
+def_int $state = %giantdwarf_model_state;
+if (testbit($state, 0) = false) {
+    if (inv_total(inv, dwarf_perfect_pair_of_boots) > 0) {
+        ~chatplayer("<p,neutral>I have your boots!");
+        ~chatnpc("<p,neutral>Excellent, excellent! Go and give them to Riki over there so I can start my work on the base of the statue! What else?");
+    } else {
+        ~chatplayer("<p,neutral>I don't have your boots yet.");
+        ~chatnpc("<p,neutral>What else?");
+    }
+}
+if (testbit($state, 1) = false) {
+    if (inv_total(inv, dwarf_clothes) > 0) {
+        ~chatplayer("<p,neutral>I had Vermundi make these clothes!");
+        ~chatnpc("<p,neutral>Oh yes, Vermundi is a good woman, she's very reliable. Wonderful clothing. Give it to Riki please. And? The battleaxe?");
+    } else {
+        ~chatplayer("<p,neutral>I also don't have your clothes yet, I'm afraid.");
+        ~chatnpc("<p,neutral>And? The battleaxe?");
+    }
+}
+if (testbit($state, 2) = false) {
+    ~chatplayer("<p,neutral>Sorry, no, I'm still looking for it.");
+    ~chatnpc("<p,neutral>Look a little harder please!");
+}
+
+// Riki: the model. Before Blasidar's talk he only says to talk to him.
+[opnpc1,dwarf_city_shop_sculpture_model]
+@giantdwarf_riki;
+
+[opnpc1,dwarf_city_shop_sculpture_model_multi]
+@giantdwarf_riki;
+
+[label,giantdwarf_riki]
+if (%giantdwarf_sculptor_introduced = 0 | %giantdwarf_quest ! ^giantdwarf_errands) {
+    ~chatplayer("<p,neutral>Hello there, can you help me?");
+    ~chatnpc_specific("Riki the sculptor's model", dwarf_city_shop_sculpture_model, "<p,neutral>Talk... to Blasidar.");
+    ~chatplayer("<p,neutral>What? No, I was wondering if you could help me.");
+    ~chatnpc_specific("Riki the sculptor's model", dwarf_city_shop_sculpture_model, "<p,neutral>Talk... to Blasidar.");
+    ~chatplayer("<p,neutral>Alright, alright.");
+    return;
+}
+def_int $count = 0;
+if (testbit(%giantdwarf_model_state, 0) = true) {
+    $count = calc($count + 1);
+}
+if (testbit(%giantdwarf_model_state, 1) = true) {
+    $count = calc($count + 1);
+}
+if (testbit(%giantdwarf_model_state, 2) = true) {
+    $count = calc($count + 1);
+}
+if ($count >= 2) {
+    ~chatplayer("<p,neutral>I'll be back with the last item before you know it!");
+} else {
+    ~chatplayer("<p,neutral>Don't worry, I'll be back later with all those items!");
+}
