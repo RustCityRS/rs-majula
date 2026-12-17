@@ -248,6 +248,9 @@ if (%agrith_quest < ^agrith_joined) {
 // Evil Dave takes the player down to Denath's group: the lair is Thammaron's throne room.
 [proc,agrith_enter_lair]
 p_telejump(^agrith_lair_centre);
+if (%agrith_quest >= ^agrith_backwards) {
+    ~agrith_portal_closing;
+}
 
 // Once the player has joined, Dave lets them through the portal again.
 [label,agrith_dave_passage]

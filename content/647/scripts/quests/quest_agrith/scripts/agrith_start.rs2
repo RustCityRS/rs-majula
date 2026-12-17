@@ -11,6 +11,9 @@ if (stat_base(crafting) < 30 | %demonslayer_main ! ^demon_complete | %golem_a ! 
 return(true);
 
 [opnpc1,agrith_reen_uzer]
+if (%agrith_quest >= ^agrith_backwards & %agrith_quest < ^agrith_final & %agrith_reen_uzer = 1) {
+    @agrith_reen_gather;
+}
 @agrith_reen_uzer_talk;
 
 [opnpc1,agrith_reen_alkharid]
@@ -68,6 +71,9 @@ while (true) {
 }
 
 [opnpc1,agrith_badden_uzer]
+if (%agrith_quest >= ^agrith_backwards & %agrith_quest < ^agrith_final & %agrith_badden_uzer = 1) {
+    @agrith_badden_gather;
+}
 if (%agrith_quest = ^agrith_started) {
     @agrith_badden_first;
 }

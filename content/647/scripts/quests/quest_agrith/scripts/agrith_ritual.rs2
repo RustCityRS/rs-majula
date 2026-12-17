@@ -85,5 +85,6 @@ p_delay(4);
 ~agrith_remove_npc(agrith_dave);
 ~chatnpc_specific("Matthew", agrith_matthew, "<p,shock>No, don't leave! Who knows what Denath could do now? We've got to perform the ritual again so you can kill Agrith-Naar. But we need eight people! Quick, <displayname>, you've got to get those three to come back! And you'd better take Denath's sigil and find one more person to help.");
 obj_add(^agrith_denath_sigil_coord, agrith_sigil, 1, ^lootdrop_duration);
+~agrith_portal_closing;
 %agrith_quest = ^agrith_backwards;
 ~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
