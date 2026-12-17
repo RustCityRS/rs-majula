@@ -698,10 +698,12 @@ fn lunar_diplomacy_the_clothes_ring_and_hand_in_finish_the_prep() {
         let rimae = npc(engine, "lunar_moonclan_monk5").0;
         let talk = chat(engine, &mut client, rimae, &["You know the ceremonial clothes?"]);
         assert!(talk.said("I will tan them for you"), "{:?}", talk.texts);
-        for slot in 2..6 {
+        for _ in 0..4 {
+            let slot = free_slot(engine, pid);
             give(engine, pid, slot, "suqka_hide_untanned");
         }
-        give_n(engine, pid, 6, "coins", 400);
+        let slot = free_slot(engine, pid);
+        give_n(engine, pid, slot, "coins", 400);
         let talk = chat(
             engine,
             &mut client,
@@ -958,6 +960,7 @@ fn lunar_diplomacy_the_dream_the_dice_the_numerator_and_the_book() {
         assert_eq!(varbit(engine, pid, "lunar_num_intro"), 1);
         let press = |engine: &mut Engine, client: &mut HarnessClient, digit: u16, x: u16, z: u16| {
             let loc = loc_named(engine, &format!("lunar_dream_number_{digit}"));
+            go_to(engine, client.pid, DREAM_X + x, 2, DREAM_Z + z);
             client.op_loc(1, DREAM_X + x, DREAM_Z + z, loc);
             for _ in 0..3 {
                 engine.cycle();
