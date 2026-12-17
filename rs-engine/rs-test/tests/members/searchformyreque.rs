@@ -382,7 +382,10 @@ fn myreque_boat_needs_five_pouch_items_and_ring_of_charos_waives_fare() {
         assert_eq!(held(engine, &client, "coins"), 100);
 
         // Five are, and a worn Ring of charos (a) waives the fare.
+        let mut client = login_at_cyreg(engine, "myreque_boat2_647", 20);
+        give(engine, &client, 0, "silver_sickle_blessed", 1);
         give(engine, &client, 1, "druid_pouch", 5);
+        give(engine, &client, 2, "coins", 100);
         give_worn(engine, &client, 12, "ring_of_charos_unlocked");
         row_boat(engine, &mut client);
         assert_eq!(get(engine, &client, "routequest"), 25, "entered the Hollows");
