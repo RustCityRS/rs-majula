@@ -84,7 +84,7 @@ fn give_n(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, co
         .invs
         .get_mut(&inv)
         .unwrap()
-        .set(slot, o, count);
+        .set(slot, o, count as u32);
 }
 
 fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
