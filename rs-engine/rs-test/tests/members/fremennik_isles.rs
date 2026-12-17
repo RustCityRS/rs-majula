@@ -10,6 +10,7 @@ use client_packet::ClientPacket;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
@@ -43,6 +44,8 @@ const DECREE_GIVEN: i32 = 95;
 const RITES_ARMOUR: i32 = 100;
 const RITES_SHIELD: i32 = 105;
 const HUNT_ASSIGNED: i32 = 110;
+const CAVE_ENTERED: i32 = 115;
+const TROLLS_DONE: i32 = 120;
 
 /// Cache 786's map: the chest (l37_59), and the ferrymen's tiles.
 const CHEST: (u16, u16) = (2407, 3800);
@@ -1033,6 +1036,111 @@ fn decree_and_rites() {
 
         talk_near(engine, &mut client, "fris_r_burgher", &[]);
         assert_eq!(stage(engine, &client), HUNT_ASSIGNED);
+        no_errors(engine);
+    });
+}
+
+/// The cave trapdoor's tile, cache 786's `l36_60` (60,54) on level 0.
+const CAVE_TRAPDOOR: (u16, u16) = (2364, 3894);
+
+fn level_of(engine: &Engine, client: &HarnessClient) -> u8 {
+    engine.harness_player(client.pid).unwrap().pathing.coord.y()
+}
+
+/// Stands beside `(x, z)` on `level`.
+fn beside_on(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
+    let at = (1i16..=2)
+        .flat_map(|r| [(0i16, -r), (0, r), (-r, 0), (r, 0), (r, r), (-r, -r)])
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(ax, az)| walkable(ax, level, az))
+        .expect("a tile beside");
+    engine.harness_telejump(client.pid, at.0, level, at.1);
+    settle(engine, client, 3);
+}
+
+/// The trapdoor takes the player down into the caves: the cutscene, then stage 115.
+fn enter_caves(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    beside(engine, client, CAVE_TRAPDOOR);
+    send_loc(engine, client, 1, "fris_troll_trapdoor_nurse", CAVE_TRAPDOOR);
+    shown(engine, client, &[])
+}
+
+/// The trapdoor leads down, the cutscene runs, and the tenth counted troll opens the bridge.
+#[test]
+fn ten_kills_unlock_bridge() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_caves", HUNT_ASSIGNED);
+        let t = enter_caves(engine, &mut client);
+        says(&t, &["Hold your ground men!", "Charge!"]);
+        assert_eq!(stage(engine, &client), CAVE_ENTERED);
+        assert_eq!(level_of(engine, &client), 1);
+
+        // Nine kills so far: the next counted troll is the tenth.
+        set_var(engine, &client, "fris_r1", CAVE_ENTERED | (9 << 10));
+        let (nid, x, z, level) = npcs(engine, "fris_baby_troll_pc")
+            .into_iter()
+            .next()
+            .expect("a counted troll is spawned");
+        beside_on(engine, &mut client, (x, z), level);
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        let mut said: Vec<String> = Vec::new();
+        for tick in 0..400 {
+            if tick % 10 == 0 {
+                client.op_npc(2, nid);
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+            engine.cycle();
+            let packets = client.packets();
+            said.extend(HarnessClient::game_messages(&packets).into_iter().map(|(_, m)| m));
+            if stage(engine, &client) == TROLLS_DONE {
+                break;
+            }
+        }
+        assert_eq!(stage(engine, &client), TROLLS_DONE, "{said:?}");
+        assert!(
+            said.iter().any(|m| m.contains("cross the bridge to the Ice troll King")),
+            "{said:?}"
+        );
+        no_errors(engine);
+    });
+}
+
+/// Bork gives each supply once; a full pack gets only what fits.
+#[test]
+fn bork_gives_supplies_once() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_bork", CAVE_ENTERED);
+        let (nid, x, z, level) = npcs(engine, "frisb_n_phy")
+            .into_iter()
+            .next()
+            .expect("Bork is spawned");
+        beside_on(engine, &mut client, (x, z), level);
+        client.op_npc(1, nid);
+        shown(engine, &mut client, &["Some food, please."]);
+        assert_eq!(held(engine, &client, "tuna"), 8);
+        client.op_npc(1, nid);
+        shown(engine, &mut client, &["Some food, please."]);
+        assert_eq!(held(engine, &client, "tuna"), 8);
+
+        client.op_npc(1, nid);
+        shown(engine, &mut client, &["A Strength potion, please."]);
+        assert_eq!(held(engine, &client, "strength4"), 2);
+        client.op_npc(1, nid);
+        shown(engine, &mut client, &["A Prayer potion, please."]);
+        assert_eq!(held(engine, &client, "3doseprayerrestore"), 4);
+        no_errors(engine);
+
+        // A pack with room for two: only two come.
+        let mut client = login(engine, "fris_bork_full", CAVE_ENTERED);
+        for slot in 0..26 {
+            give(engine, &client, slot, "hammer");
+        }
+        beside_on(engine, &mut client, (x, z), level);
+        client.op_npc(1, nid);
+        shown(engine, &mut client, &["Some food, please."]);
+        assert_eq!(held(engine, &client, "tuna"), 2);
         no_errors(engine);
     });
 }
