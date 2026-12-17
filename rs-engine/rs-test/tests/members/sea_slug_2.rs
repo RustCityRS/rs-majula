@@ -460,7 +460,7 @@ fn use_loc(engine: &mut Engine, client: &mut HarnessClient, name: &str, at: (u16
     let id = loc_id(engine, name);
     client.op_loc(1, at.0, at.1, id);
     let t = converse(engine, client, &[], 40);
-    assert!(engine.harness_player(client.pid).is_some(), "player gone: {:?} {:?}", t.messages, t.texts);
+    assert!(engine.harness_player(client.pid).is_some(), "player gone at slot {slot}: {:?} {:?} prince {}", t.messages, t.texts, prince(engine).is_some());
     t
 }
 
@@ -469,7 +469,7 @@ fn scan(engine: &mut Engine, client: &mut HarnessClient) -> rs_test::talk::Conve
     let ball = engine.cache.objs.get_by_debugname("slug2_crystal_ball").unwrap().id;
     client.if_button(1, rs_test::names::BACKPACK, 0, ball);
     let t = converse(engine, client, &[], 40);
-    assert!(engine.harness_player(client.pid).is_some(), "player gone: {:?} {:?}", t.messages, t.texts);
+    assert!(engine.harness_player(client.pid).is_some(), "player gone at slot {slot}: {:?} {:?} prince {}", t.messages, t.texts, prince(engine).is_some());
     t
 }
 
@@ -1302,7 +1302,7 @@ fn rune_on_doors(engine: &mut Engine, client: &mut HarnessClient, slot: u16) -> 
     let obj = engine.cache.objs.get_by_debugname(&format!("slug2_rune_{}", RUNE_NAMES[slot as usize])).unwrap().id;
     client.op_loc_t(DOORS.0, DOORS.1, loc, rs_test::names::BACKPACK, slot, obj);
     let t = converse(engine, client, &[], 400);
-    assert!(engine.harness_player(client.pid).is_some(), "player gone: {:?} {:?}", t.messages, t.texts);
+    assert!(engine.harness_player(client.pid).is_some(), "player gone at slot {slot}: {:?} {:?} prince {}", t.messages, t.texts, prince(engine).is_some());
     t
 }
 
@@ -1405,6 +1405,8 @@ fn sir_tiffy_completes_the_quest_after_the_prince() {
             let v = engine.cache.varps.get_by_debugname("qp").unwrap().id;
             engine.harness_player(c.pid).unwrap().vars.get(v.g2()).as_int()
         };
+        // The harness player's qp varp starts unrecounted: set what the other quests count.
+        set_var(engine, &client, "qp", 2);
         let before = qp(engine, &client);
         talk_to(&mut client, nid);
         let t = converse(engine, &mut client, &["The Slug Menace."], 1500);
