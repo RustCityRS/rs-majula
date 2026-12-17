@@ -564,3 +564,89 @@ fn the_three_scraps_join_into_the_map() {
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
 }
+
+// ---- Part 3: the ghost captain's rowing boat, Dragontooth Island and the book ----
+
+const PORT_CAPTAIN: (u16, u16) = (3703, 3487);
+const ISLAND_CAPTAIN: (u16, u16) = (3792, 3560);
+const BOOK_TILE: (u16, u16) = (3803, 3530);
+
+fn near(engine: &Engine, client: &HarnessClient, at: (u16, u16), within: u16) -> bool {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    c.x().abs_diff(at.0) <= within && c.z().abs_diff(at.1) <= within
+}
+
+fn captain_at(engine: &Engine, at: (u16, u16)) -> u16 {
+    let want = npc_id(engine, "ahoy_ghost_captain_1");
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want && n.npc.pathing.coord.x() == at.0 && n.npc.pathing.coord.z() == at.1)
+        .map(|n| n.npc.uid.nid())
+        .expect("captain spawned")
+}
+
+#[test]
+fn the_captain_rows_to_dragontooth_island_for_tokens_and_the_dig_gives_the_book() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(
+            engine,
+            "old_crone",
+            true,
+            CRONE_REMEMBERS,
+            &[("ahoy_map_complete", 1), ("spade", 1), ("ectotoken", 25)],
+        );
+        engine.harness_telejump(client.pid, PORT_CAPTAIN.0, 0, PORT_CAPTAIN.1 - 1);
+        settle(engine, &mut client, 3);
+        let nid = captain_at(engine, PORT_CAPTAIN);
+        client.op_npc(3, nid);
+        settle(engine, &mut client, 15);
+        assert!(near(engine, &client, ISLAND_CAPTAIN, 3), "on the island");
+        assert_eq!(held(engine, &client, "ectotoken"), 0, "25 tokens spent");
+
+        // Digging off the tile finds nothing; on it the book.
+        engine.harness_telejump(client.pid, BOOK_TILE.0 + 1, 0, BOOK_TILE.1);
+        settle(engine, &mut client, 2);
+        let spade = obj_type(engine, "spade");
+        client.if_button(1, rs_test::names::BACKPACK, 1, spade);
+        settle(engine, &mut client, 8);
+        assert_eq!(held(engine, &client, "ahoy_book_of_haricanto"), 0);
+        engine.harness_telejump(client.pid, BOOK_TILE.0, 0, BOOK_TILE.1);
+        settle(engine, &mut client, 2);
+        client.if_button(1, rs_test::names::BACKPACK, 1, spade);
+        settle(engine, &mut client, 8);
+        assert_eq!(held(engine, &client, "ahoy_book_of_haricanto"), 1);
+        // A second dig gives no second book.
+        client.if_button(1, rs_test::names::BACKPACK, 1, spade);
+        settle(engine, &mut client, 8);
+        assert_eq!(held(engine, &client, "ahoy_book_of_haricanto"), 1);
+
+        // The island captain takes the player back.
+        engine.harness_telejump(client.pid, ISLAND_CAPTAIN.0, 0, ISLAND_CAPTAIN.1 - 1);
+        settle(engine, &mut client, 3);
+        let nid = captain_at(engine, ISLAND_CAPTAIN);
+        client.op_npc(3, nid);
+        settle(engine, &mut client, 15);
+        assert!(near(engine, &client, PORT_CAPTAIN, 3), "back in Port Phasmatys");
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn the_captain_wants_the_tokens_first() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(engine, "old_crone", true, CRONE_REMEMBERS, &[("ectotoken", 24)]);
+        engine.harness_telejump(client.pid, PORT_CAPTAIN.0, 0, PORT_CAPTAIN.1 - 1);
+        settle(engine, &mut client, 3);
+        let nid = captain_at(engine, PORT_CAPTAIN);
+        client.op_npc(3, nid);
+        settle(engine, &mut client, 15);
+        assert!(near(engine, &client, PORT_CAPTAIN, 3), "still in the port");
+        assert_eq!(held(engine, &client, "ectotoken"), 24);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
