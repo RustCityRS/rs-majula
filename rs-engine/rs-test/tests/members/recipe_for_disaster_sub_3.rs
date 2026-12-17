@@ -689,7 +689,7 @@ fn the_dive_kelp_and_the_chain_back_to_port() {
 
         // The chain with a rock in the pack: refused.
         hold(engine, &client, &["hundred_pirate_rock"]);
-        let said = op_loc1(engine, &mut client, "anchor_middle", ANCHOR, 12);
+        let said = op_loc1(engine, &mut client, "anchor_middle", ANCHOR, 30);
         assert!(said.iter().any(|m| m.contains("drop all of your rocks")), "{said:?}");
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert_eq!(c.x() >> 6, 46);
@@ -697,7 +697,7 @@ fn the_dive_kelp_and_the_chain_back_to_port() {
         // Rocks dropped: back to port.
         // The rock's slot is overwritten.
         hold(engine, &client, &["hundred_pirate_kelp"]);
-        let said = op_loc1(engine, &mut client, "anchor_middle", ANCHOR, 12);
+        let said = op_loc1(engine, &mut client, "anchor_middle", ANCHOR, 30);
         assert!(said.iter().any(|m| m.contains("return to port")), "{said:?}");
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert_eq!((c.x() >> 6, c.y()), (41, 0), "{c:?}");
