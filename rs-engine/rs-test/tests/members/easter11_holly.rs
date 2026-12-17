@@ -842,7 +842,7 @@ fn the_queen_of_snow_in_the_ice_cave_is_found_helped_and_shown_a_sculpture() {
         assert!(scene.unanswered.is_none(), "{:?}", scene.unanswered);
         // The fade to black ends the first read; the rest follows it.
         for _ in 0..3 {
-            let more = converse(engine, &mut client, &[], 60);
+            let more = converse(engine, &mut client, &[], 12);
             scene.texts.extend(more.texts);
         }
         for line in [
