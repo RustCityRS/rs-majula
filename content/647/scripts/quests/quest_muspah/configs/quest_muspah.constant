@@ -25,3 +25,30 @@
 // tiles a jump leaves from and lands on.
 ^muspah_rock_north = 0_53_86_30_11
 ^muspah_rock_south = 0_53_86_30_14
+
+// Part 3, the research trip. 2011's: C: cache 786's multinpc tables on mah1_quest show the natural
+// historian (npc 7457) from 65 to 160 (and 170 to 220, 250) and Ali the Wise (npc 7406) from 100 to
+// 215, so the historian's stage is 65 or more and Ali's is 100 or more; the rest are our own picks
+// between them (the cache has no other bound).
+// The creature looked at: the natural historian shows.
+^muspah_historian_sent = 65
+// The creature wrongly described once (TC: "Talking to the natural historian again after wrongly
+// describing the creature").
+^muspah_described_wrong = 67
+// The creature described and the Lumbridge teletab given; the statue now lies under the sand.
+^muspah_described = 70
+// The statue dug up: Ali the Wise appears.
+^muspah_statue_dug = 100
+// Ali's talk, one stage per answer (TC: each option is shown only after the one before it).
+^muspah_ali_found = 105
+^muspah_ali_myth = 110
+^muspah_ali_how = 115
+^muspah_ali_ice = 120
+// The Camelot teletab taken from Ali.
+^muspah_ali_tab = 125
+
+// 2011's: C: mah1_statue_state (varbit 6074): 0 sand pile, 1 covered ("Dig-sand"), 2 crumbling, 3 revealed.
+^muspah_statue_sand = 0
+^muspah_statue_covered = 1
+^muspah_statue_crumbling = 2
+^muspah_statue_revealed = 3

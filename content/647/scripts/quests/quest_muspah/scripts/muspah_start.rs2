@@ -23,7 +23,7 @@ switch_int (%mah1_quest) {
     case ^muspah_entered_cave : @muspah_erjolf_jump;
     case ^muspah_crossed_stream, ^muspah_offered_help, ^muspah_learned_rafts, ^muspah_tools_given : @muspah_erjolf_water_ice;
     case ^muspah_ice_melted : @muspah_erjolf_shock_thaw;
-    case default : return;
+    case default : @muspah_erjolf_research;
 }
 
 [label,muspah_erjolf_secret]

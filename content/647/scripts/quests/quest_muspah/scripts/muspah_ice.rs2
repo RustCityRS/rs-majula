@@ -295,6 +295,7 @@ while (true) {
         if ($look = 1) {
             // TC: the camera pans over the creature (no source for its shot).
             ~mesbox("You study the creature, trying to remember every detail.");
+            ~muspah_set_progress(^muspah_historian_sent);
         } else {
             ~chatnpc("<p,neutral>You're back! What did the natural historian say about the creature?");
             ~chatplayer("<p,neutral>Oh, I haven't found him yet.");
