@@ -1007,3 +1007,264 @@ fn a_piece_out_of_place_leaves_the_stage_and_items() {
         no_errors(engine);
     });
 }
+
+// Part 6: shaping the five blank runes from the pages and empowering them at the altars.
+// Transcript:The Slug Menace, "Crafting the runes". The failure rates have no source, so the
+// tests loop until each outcome shows.
+const ALL_RUNES: i32 = 13;
+
+fn stack_at(engine: &mut Engine, client: &HarnessClient, slot: u16, obj: &str, count: i32) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let id = engine.cache.objs.get_by_debugname(obj).unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, id, count);
+}
+
+/// (page, its iop, the rune it shapes)
+const SHAPES: [(&str, u8, &str); 5] = [
+    ("slug2_page1", 2, "earth"),
+    ("slug2_page1", 3, "air"),
+    ("slug2_page2", 2, "fire"),
+    ("slug2_page2", 3, "water"),
+    ("slug2_page3", 2, "mind"),
+];
+
+/// A player at stage 12 with a pack of `page`, the chisel, the Commorb v2 and 60 rune essence.
+fn shaper(engine: &mut Engine, page: &str, chisel: bool, orb: bool, essence: &str) -> HarnessClient {
+    let (client, _) = visitor(engine, "slug2_oniall", HAS_PAGE, true);
+    empty_pack(engine, &client);
+    give_at(engine, &client, 0, page);
+    if chisel {
+        give_at(engine, &client, 1, "chisel");
+    }
+    if orb {
+        give_at(engine, &client, 2, "slug2_crystal_ball");
+    }
+    if !essence.is_empty() {
+        stack_at(engine, &client, 3, essence, 60);
+    }
+    client
+}
+
+fn shape_once(engine: &mut Engine, client: &mut HarnessClient, page: &str, op: u8) -> Vec<String> {
+    let id = engine.cache.objs.get_by_debugname(page).unwrap().id;
+    client.if_button(op, rs_test::names::BACKPACK, 0, id);
+    let t = converse(engine, client, &[], 40);
+    t.messages
+}
+
+#[test]
+fn each_page_shapes_its_blank_rune_and_eats_essence() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (page, op, rune) in SHAPES {
+            let blank = format!("slug2_rune_{rune}_blank");
+            let mut client = shaper(engine, page, true, true, "blankrune");
+            let mut tries = 0;
+            let mut said = Vec::new();
+            while carried(engine, &client, &blank) == 0 {
+                tries += 1;
+                assert!(tries <= 50, "{page} op {op}: no blank {rune} rune in 50 tries: {said:?}");
+                said = shape_once(engine, &mut client, page, op);
+            }
+            assert!(
+                said.iter().any(|m| m == "You managed to shape the rune essence into the desired shape."),
+                "{said:?}"
+            );
+            assert_eq!(carried(engine, &client, &blank), 1);
+            assert_eq!(carried(engine, &client, "blankrune"), 60 - tries, "one essence per try");
+            assert_eq!(carried(engine, &client, page), 1, "the page is kept");
+            assert_eq!(main_stage(engine, &client), HAS_PAGE);
+            no_errors(engine);
+        }
+    });
+}
+
+#[test]
+fn pure_essence_shapes_too() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = shaper(engine, "slug2_page3", true, true, "blankrune_high");
+        let mut tries = 0;
+        while carried(engine, &client, "slug2_rune_mind_blank") == 0 {
+            tries += 1;
+            assert!(tries <= 50);
+            shape_once(engine, &mut client, "slug2_page3", 2);
+        }
+        assert_eq!(carried(engine, &client, "blankrune_high"), 60 - tries);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_failed_shaping_breaks_the_essence() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = shaper(engine, "slug2_page3", true, true, "blankrune");
+        for _ in 0..60 {
+            let said = shape_once(engine, &mut client, "slug2_page3", 2);
+            if said.iter().any(|m| m == "You attempt to craft the stone but fail, destroying the essence.") {
+                assert_eq!(carried(engine, &client, "slug2_rune_mind_blank"), 0);
+                no_errors(engine);
+                return;
+            }
+        }
+        panic!("60 shapings never failed");
+    });
+}
+
+#[test]
+fn shaping_needs_essence_chisel_and_commorb() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = shaper(engine, "slug2_page3", true, true, "");
+        let said = shape_once(engine, &mut client, "slug2_page3", 2);
+        assert!(said.iter().any(|m| m == "You need some rune essence to be able to craft the rune."), "{said:?}");
+        for (chisel, orb) in [(false, true), (true, false)] {
+            let mut client = shaper(engine, "slug2_page3", chisel, orb, "blankrune");
+            for _ in 0..5 {
+                shape_once(engine, &mut client, "slug2_page3", 2);
+            }
+            assert_eq!(carried(engine, &client, "blankrune"), 60, "chisel {chisel} orb {orb}");
+            assert_eq!(carried(engine, &client, "slug2_rune_mind_blank"), 0);
+        }
+        // Before the page is joined the quest is not at the runes.
+        let (mut client, _) = visitor(engine, "slug2_oniall", HAS_GLUE, true);
+        empty_pack(engine, &client);
+        give_at(engine, &client, 0, "slug2_page3");
+        give_at(engine, &client, 1, "chisel");
+        give_at(engine, &client, 2, "slug2_crystal_ball");
+        stack_at(engine, &client, 3, "blankrune", 60);
+        for _ in 0..5 {
+            shape_once(engine, &mut client, "slug2_page3", 2);
+        }
+        assert_eq!(carried(engine, &client, "blankrune"), 60);
+        no_errors(engine);
+    });
+}
+
+/// (rune, altar loc, altar x z, a tile inside its temple)
+const ALTARS: [(&str, &str, (u16, u16), (u16, u16)); 5] = [
+    ("air", "air_altar", (2843, 4833), (2841, 4830)),
+    ("mind", "mind_altar", (2785, 4840), (2793, 4829)),
+    ("water", "water_altar", (3483, 4835), (3494, 4832)),
+    ("earth", "earth_altar", (2657, 4840), (2657, 4830)),
+    ("fire", "altar_2482", (2584, 4837), (2577, 4846)),
+];
+
+fn use_on_altar(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    slot: u16,
+    altar: (&str, (u16, u16)),
+) -> Vec<String> {
+    let loc = loc_id(engine, altar.0);
+    let id = engine.cache.objs.get_by_debugname(obj).unwrap().id;
+    client.op_loc_t(altar.1.0, altar.1.1, loc, rs_test::names::BACKPACK, slot, id);
+    let mut said = Vec::new();
+    for _ in 0..12 {
+        engine.cycle();
+        said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    said
+}
+
+fn at_altar(engine: &mut Engine, client: &HarnessClient, inside: (u16, u16)) {
+    engine.harness_telejump(client.pid, inside.0, 0, inside.1);
+    for _ in 0..3 {
+        engine.cycle();
+    }
+}
+
+#[test]
+fn each_blank_rune_is_empowered_at_its_altar() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (rune, altar, at, inside) in ALTARS {
+            let blank = format!("slug2_rune_{rune}_blank");
+            let done = format!("slug2_rune_{rune}");
+            let (mut client, _) = visitor(engine, "slug2_oniall", HAS_PAGE, true);
+            empty_pack(engine, &client);
+            at_altar(engine, &client, inside);
+            let mut said = Vec::new();
+            let mut tries = 0;
+            while carried(engine, &client, &done) == 0 {
+                tries += 1;
+                assert!(tries <= 60, "{rune}: never empowered: {said:?}");
+                stack_at(engine, &client, 0, &blank, 1);
+                said = use_on_altar(engine, &mut client, &blank, 0, (altar, at));
+            }
+            assert!(said.iter().any(|m| m == &format!("You manage to empower the required {rune} rune.")), "{said:?}");
+            assert_eq!(carried(engine, &client, &blank), 0);
+            assert_eq!(main_stage(engine, &client), HAS_PAGE, "one rune is not all five");
+            no_errors(engine);
+        }
+    });
+}
+
+#[test]
+fn a_failed_empowering_destroys_the_blank_rune() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (_, altar, at, inside) = ALTARS[0];
+        let (mut client, _) = visitor(engine, "slug2_oniall", HAS_PAGE, true);
+        empty_pack(engine, &client);
+        at_altar(engine, &client, inside);
+        for _ in 0..60 {
+            stack_at(engine, &client, 0, "slug2_rune_air_blank", 1);
+            let said = use_on_altar(engine, &mut client, "slug2_rune_air_blank", 0, (altar, at));
+            if said.iter().any(|m| m == "You attempt to empower the rune but fail, destroying the essence.") {
+                assert_eq!(carried(engine, &client, "slug2_rune_air_blank"), 0);
+                assert_eq!(carried(engine, &client, "slug2_rune_air"), 0);
+                no_errors(engine);
+                return;
+            }
+        }
+        panic!("60 empowerings never failed");
+    });
+}
+
+#[test]
+fn a_blank_rune_on_the_wrong_altar_stays_blank() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (_, altar, at, inside) = ALTARS[1];
+        let (mut client, _) = visitor(engine, "slug2_oniall", HAS_PAGE, true);
+        empty_pack(engine, &client);
+        stack_at(engine, &client, 0, "slug2_rune_air_blank", 1);
+        at_altar(engine, &client, inside);
+        use_on_altar(engine, &mut client, "slug2_rune_air_blank", 0, (altar, at));
+        assert_eq!(carried(engine, &client, "slug2_rune_air_blank"), 1);
+        assert_eq!(carried(engine, &client, "slug2_rune_air"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_fifth_empowered_rune_sets_the_last_stage() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (_, altar, at, inside) = ALTARS[4];
+        let (mut client, _) = visitor(engine, "slug2_oniall", HAS_PAGE, true);
+        empty_pack(engine, &client);
+        for (i, r) in ["air", "mind", "water", "earth"].iter().enumerate() {
+            stack_at(engine, &client, i as u16, &format!("slug2_rune_{r}"), 1);
+        }
+        at_altar(engine, &client, inside);
+        let mut tries = 0;
+        while carried(engine, &client, "slug2_rune_fire") == 0 {
+            tries += 1;
+            assert!(tries <= 60, "never empowered");
+            stack_at(engine, &client, 4, "slug2_rune_fire_blank", 1);
+            use_on_altar(engine, &mut client, "slug2_rune_fire_blank", 4, (altar, at));
+        }
+        assert_eq!(main_stage(engine, &client), ALL_RUNES);
+        no_errors(engine);
+    });
+}
