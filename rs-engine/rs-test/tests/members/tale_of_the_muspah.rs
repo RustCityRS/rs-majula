@@ -616,7 +616,7 @@ fn the_research_trip() {
             "{:?}",
             t.texts
         );
-        assert_eq!(stage(engine, &client), 67);
+        assert_eq!(stage(engine, &client), 70);
         settle(engine, &mut client, 10);
         let t = talk_near(
             engine,
@@ -633,7 +633,7 @@ fn the_research_trip() {
                 "Where can I find out more about this creature?",
             ],
         );
-        assert_eq!(stage(engine, &client), 70, "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 75, "{:?}", t.texts);
         assert_eq!(held(engine, &client, "31_lumbridge_teleport"), 1);
         assert_eq!(var(engine, &client, "mah1_perm2") >> 6 & 3, 1, "covered");
         let t = talk_near(engine, &mut client, "mah1_erjolf", &["Never mind."]);
