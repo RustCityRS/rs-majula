@@ -36,7 +36,7 @@ if (inzone(0_42_158_32_56, 0_42_158_47_63, coord) = false) {
     cleartimer(olaf_walkway);
     return;
 }
-if (coordz(coord) ! ^olaf_walkway_z | coordx(coord) < 33 | coordx(coord) > 42) {
+if (coordz(coord) ! ^olaf_walkway_z | coordx(coord) < calc(^olaf_walkway_x0 + 33) | coordx(coord) > calc(^olaf_walkway_x0 + 42)) {
     return;
 }
 queue(olaf_walkway_step, 0, 0);
@@ -46,7 +46,7 @@ if (%option_run = ^player_run_on) {
     p_run(^player_run_off);
     mes("You can't run on this walkway – it is far, far too slippery.");
 }
-def_int $x = coordx(coord);
+def_int $x = calc(coordx(coord) - ^olaf_walkway_x0);
 // A gap ahead: the walker stops short of it.
 if ((%olaf2_walkway_1 = 0 & $x = 33) | (%olaf2_walkway_2 = 0 & $x = 35)) {
     mes("Whoops, there is no walkway there. You will need to repair this walkway somehow. There might be something nearby that you can use.");
