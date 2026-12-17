@@ -1106,13 +1106,15 @@ fn a_failed_shaping_breaks_the_essence() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = shaper(engine, "slug2_page3", true, true, "blankrune");
+        let mut made = 0;
         for _ in 0..60 {
             let said = shape_once(engine, &mut client, "slug2_page3", 2);
             if said.iter().any(|m| m == "You attempt to craft the stone but fail, destroying the essence.") {
-                assert_eq!(carried(engine, &client, "slug2_rune_mind_blank"), 0);
+                assert_eq!(carried(engine, &client, "slug2_rune_mind_blank"), made);
                 no_errors(engine);
                 return;
             }
+            made += 1;
         }
         panic!("60 shapings never failed");
     });
