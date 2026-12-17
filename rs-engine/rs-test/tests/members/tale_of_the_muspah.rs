@@ -164,7 +164,13 @@ fn talk_near(
             return last;
         }
     }
-    panic!("{npc} was never reached: {:?}", last.messages);
+    panic!(
+        "{npc} was never reached: {:?} stage {} npcs {:?} errors {}",
+        last.messages,
+        stage(engine, client),
+        npcs(engine, npc),
+        counters::get(&COUNTERS.script_errors)
+    );
 }
 
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
