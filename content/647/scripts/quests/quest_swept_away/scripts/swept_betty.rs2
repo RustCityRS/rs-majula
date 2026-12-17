@@ -1,0 +1,277 @@
+// Betty's side of Swept Away (part 3): her talk, the basement trapdoor, Lottie, the magic slate, the
+// seven-chamber creature puzzle, the chest and the wand. The lines are the runescape.wiki transcript's
+// (T: "Betty", "Talking to Lottie", "After moving the creatures", "Talking to Betty after getting the wand";
+// a later revision than May 2011). The pen tiles are the map square l50_70's clicking areas.
+//
+// The chambers a-g are the varbits swept_chamber_a..g (varp swept2); a creature is 1 bat, 2 blackbird,
+// 3 reptile, 4 spider, 5 snail, 6 rat, 0 empty (cache npcs swept_puzzle2_creature_a..g, multinpc by the
+// varbit). The pens: a is the holding pen, b the bat's, c the raven's, d the rat's, e the snail's, f the
+// spider's, g the reptile's (the npcs' placement in l50_70). The solved layout is a empty, b bat, c blackbird,
+// d rat, e snail, f spider, g reptile.
+// No source found: the grid the creatures move on (e f g / b c d / a under c, one step between neighbours)
+// is read off the pens' places; T gives no text for it.
+// No source found: swept_puzzle2_info holds the carried creature's chamber, 1-7 (0 with empty hands).
+
+// No source found: the arrangement the puzzle starts in and Lottie restores (a empty, b bat, c blackbird,
+// d reptile, e snail, f rat, g spider); worked back from W's solution of six moves.
+[proc,swept_start_chambers]
+%swept_chamber_a = 0;
+%swept_chamber_b = 1;
+%swept_chamber_c = 2;
+%swept_chamber_d = 3;
+%swept_chamber_e = 5;
+%swept_chamber_f = 6;
+%swept_chamber_g = 4;
+%swept_puzzle2_info = 0;
+
+// The varbits start at 0, which would leave every pen empty: set the start arrangement then.
+[proc,swept_init_chambers]
+if (%swept_chamber_a = 0 & %swept_chamber_b = 0 & %swept_chamber_c = 0 & %swept_chamber_d = 0 & %swept_chamber_e = 0 & %swept_chamber_f = 0 & %swept_chamber_g = 0 & %swept_puzzle2_info = 0) {
+    ~swept_start_chambers;
+}
+
+[proc,swept_chamber](int $c)(int)
+switch_int ($c) {
+    case 0 : return(%swept_chamber_a);
+    case 1 : return(%swept_chamber_b);
+    case 2 : return(%swept_chamber_c);
+    case 3 : return(%swept_chamber_d);
+    case 4 : return(%swept_chamber_e);
+    case 5 : return(%swept_chamber_f);
+    case default : return(%swept_chamber_g);
+}
+
+[proc,swept_set_chamber](int $c, int $creature)
+switch_int ($c) {
+    case 0 : %swept_chamber_a = $creature;
+    case 1 : %swept_chamber_b = $creature;
+    case 2 : %swept_chamber_c = $creature;
+    case 3 : %swept_chamber_d = $creature;
+    case 4 : %swept_chamber_e = $creature;
+    case 5 : %swept_chamber_f = $creature;
+    case default : %swept_chamber_g = $creature;
+}
+
+[proc,swept_creature_obj](int $creature)(obj)
+switch_int ($creature) {
+    case 1 : return(swept_puzzle2_bat);
+    case 2 : return(swept_puzzle2_blackbird);
+    case 3 : return(swept_puzzle2_reptile);
+    case 4 : return(swept_puzzle2_spider);
+    case 5 : return(swept_puzzle2_snail);
+    case default : return(swept_puzzle2_rat);
+}
+
+// Chambers one step apart (index = a 0 .. g 6): a-c, b-c, b-e, c-d, c-f, d-g, e-f, f-g.
+[proc,swept_chambers_adjacent](int $a, int $b)(boolean)
+switch_int (calc($a * 10 + $b)) {
+    case 2, 12, 14, 23, 25, 36, 45, 56, 20, 21, 41, 32, 52, 63, 54, 65 : return(true);
+    case default : return(false);
+}
+
+[proc,swept_solved]()(boolean)
+return(%swept_chamber_a = 0 & %swept_chamber_b = 1 & %swept_chamber_c = 2 & %swept_chamber_d = 6 & %swept_chamber_e = 5 & %swept_chamber_f = 4 & %swept_chamber_g = 3);
+
+// Takes any carried creature out of the pack.
+[proc,swept_drop_carried]
+def_int $i = 1;
+while ($i <= 6) {
+    def_obj $o = ~swept_creature_obj($i);
+    if (inv_total(inv, $o) > 0) {
+        inv_del(inv, $o, inv_total(inv, $o));
+    }
+    $i = calc($i + 1);
+}
+
+// The pen's Move-creature. With empty hands the pen's creature is taken; carrying one, it goes in if the
+// pen is the one it came from or an empty one beside it.
+// No source found: the refusal and the empty-pen messages (the generic text is used).
+[proc,swept_pen_click](int $c)
+if (~swept_in_progress = false) {
+    mes("Nothing interesting happens.");
+    return;
+}
+~swept_init_chambers;
+if (%swept_puzzle2_info = 0) {
+    def_int $creature = ~swept_chamber($c);
+    if ($creature = 0) {
+        mes("Nothing interesting happens.");
+        return;
+    }
+    if (inv_freespace(inv) < 1) {
+        mes("You don't have enough inventory space.");
+        return;
+    }
+    inv_add(inv, ~swept_creature_obj($creature), 1);
+    ~swept_set_chamber($c, 0);
+    %swept_puzzle2_info = calc($c + 1);
+    return;
+}
+def_int $from = calc(%swept_puzzle2_info - 1);
+if ($c ! $from & (~swept_chamber($c) ! 0 | ~swept_chambers_adjacent($from, $c) = false)) {
+    mes("Nothing interesting happens.");
+    return;
+}
+def_int $i = 1;
+while ($i <= 6) {
+    def_obj $o = ~swept_creature_obj($i);
+    if (inv_total(inv, $o) > 0) {
+        inv_del(inv, $o, 1);
+        ~swept_set_chamber($c, $i);
+        $i = 7;
+    }
+    $i = calc($i + 1);
+}
+%swept_puzzle2_info = 0;
+if (~swept_solved = true) {
+    %swept_puzzle2 = 1;
+}
+
+[oploc1,swept_bettys_basement_holding_pen_clicking_area] ~swept_pen_click(0);
+[oploc1,swept_bettys_basement_bat_pen_clicking_area] ~swept_pen_click(1);
+[oploc1,swept_bettys_basement_raven_pen_clicking_area] ~swept_pen_click(2);
+[oploc1,swept_bettys_basement_rat_pen_clicking_area] ~swept_pen_click(3);
+[oploc1,swept_bettys_basement_snail_pen_clicking_area] ~swept_pen_click(4);
+[oploc1,swept_bettys_basement_spider_pen_clicking_area] ~swept_pen_click(5);
+[oploc1,swept_bettys_basement_reptile_pen_clicking_area] ~swept_pen_click(6);
+
+// Destroying a carried creature restarts the puzzle (W's box text; the cache objs hold no param_1 line).
+[proc,swept_release](int $slot)
+def_obj $obj = inv_getobj(inv, $slot);
+if ($obj = null) {
+    return;
+}
+~destroyslot_text($slot, "If you release this creature, you will have to restart the puzzle in Betty's basement.");
+if (inv_total(inv, $obj) = 0) {
+    ~swept_start_chambers;
+    %swept_puzzle2 = 0;
+    %swept_puzzle2_chest = 0;
+}
+
+[opheld5,swept_puzzle2_bat] ~swept_release(last_slot);
+[opheld5,swept_puzzle2_blackbird] ~swept_release(last_slot);
+[opheld5,swept_puzzle2_reptile] ~swept_release(last_slot);
+[opheld5,swept_puzzle2_spider] ~swept_release(last_slot);
+[opheld5,swept_puzzle2_snail] ~swept_release(last_slot);
+[opheld5,swept_puzzle2_rat] ~swept_release(last_slot);
+
+// The magic slate (interface 799) shows the chambers (clientscript swept_slate_models, from the varbits).
+[opheld1,swept_slate]
+~swept_init_chambers;
+if_openmain(swept_chalkboard);
+
+// The trapdoor in Betty's shop (varbit swept_betty_trapdoor); climbing is the generic loc_tele_2011 dbrows'.
+[oploc1,swept_bettys_basement_ladder_deep]
+%swept_betty_trapdoor = 1;
+
+[oploc2,swept_bettys_basement_ladder_deep_open]
+%swept_betty_trapdoor = 0;
+
+// The chest (chest_open_2011b): it opens once the creatures are in place and gives the wand.
+// No source found: the closed chest's refusal (the generic text) and silence on the search.
+[oploc1,swept_bettys_basement_chest_closed]
+if (~swept_in_progress = true & %swept_puzzle2 = 1) {
+    %swept_puzzle2_chest = 1;
+} else {
+    ~displaymessage(^dm_default);
+}
+
+[oploc1,swept_bettys_basement_chest_open]
+%swept_puzzle2_chest = 0;
+
+[oploc2,swept_bettys_basement_chest_open]
+if (~swept_in_progress = true & %swept_puzzle2_enchant = 0 & inv_total(inv, swept_wand) = 0) {
+    if (inv_freespace(inv) < 1) {
+        mes("You don't have enough inventory space.");
+        return;
+    }
+    inv_add(inv, swept_wand, 1);
+} else {
+    ~displaymessage(^dm_default);
+}
+
+// Betty, from her shop talk. The player's line opens the talk (T).
+[label,swept_betty_talk]
+~swept_init_chambers;
+if (inv_total(inv, swept_wand) > 0) {
+    ~chatplayer("<p,happy>I've got your wand for you.");
+    ~chatnpc("<p,happy>Excellent! Let me just enchant that broom for you, then. There you go! I'm sure that's just the spice that Maggie's looking for.");
+    ~chatplayer("<p,happy>Many thanks.");
+    inv_del(inv, swept_wand, inv_total(inv, swept_wand));
+    %swept_puzzle2_enchant = 1;
+    return;
+}
+~chatplayer("<p,neutral>I was wondering if you could help me out with an enchantment.");
+~chatnpc("<p,neutral>I suppose that depends on what sort of enchantment you're looking for.");
+~chatplayer("<p,neutral>Well. Maggie needs her broom enchanted so that she can finish the stuff she's brewing in her cauldron.");
+~chatnpc("<p,happy>Ah, I see! She's brewing again, is she? Well, I'd be happy to help - Maggie always comes up with the most amazing brews.");
+~chatplayer("<p,happy>Wonderful! Thank you so much.");
+~chatnpc("<p,neutral>Now, Maggie always likes things on the spicy side so, what I really need for this sort of enchantment is my wand. I keep it down in the cellar in a locked chest. If you could retrieve the wand and bring it to me, I'd be happy to enchant Maggie's broom for you. There's just one little problem.");
+~chatplayer("<p,quiz>What's that?");
+~chatnpc("<p,neutral>You see, my chest is locked by highly magical means. I'd explain it to you in detail, but I haven't the time. You'll find my apprentice, Lottie, downstairs - just pop down the trapdoor over there and tell her I sent you. She'll be happy to explain everything.");
+~chatplayer("<p,happy>Okay, thanks.");
+
+// Lottie.
+[opnpc1,swept_lottie]
+~swept_init_chambers;
+if (%swept_puzzle2 = 1) {
+    ~chatplayer("<p,happy>It looks like everyone is in their correct place now. Perhaps I should see if I can open that chest.");
+    ~chatnpc("<p,happy>Well done! You've got all the creatures in their proper pens. Did you ever get that broom of yours enchanted by Betty?");
+    ~chatplayer("<p,neutral>Not quite yet.");
+    ~chatnpc("<p,neutral>Well, good luck with all of that.");
+    return;
+}
+~chatnpc("<p,quiz>So, what do you want then?");
+// No source found: the menu's nesting, and the wording of the option restoring the start arrangement.
+def_int $option;
+if (inv_total(inv, swept_slate) > 0) {
+    $option = ~p_choice5("Who are you and what are you doing in Betty's basement?", 1, "What is this place?", 2, "No need to be rude!", 3, "I need to retrieve Betty's wand.", 4, "Please put the creatures back as they were.", 5);
+} else {
+    $option = ~p_choice4("Who are you and what are you doing in Betty's basement?", 1, "What is this place?", 2, "No need to be rude!", 3, "I need to retrieve Betty's wand.", 4);
+}
+switch_int ($option) {
+    case 1 :
+        ~chatplayer("<p,quiz>Who are you and what are you doing in Betty's basement?");
+        ~chatnpc("<p,neutral>My name is Lottie and it should be rather obvious what I'm doing here.");
+        if (~p_choice2("Are you the cleaning lady?", 1, "Are you a wise and powerful witch, here to show Betty the ropes?", 2) = 1) {
+            ~chatplayer("<p,quiz>Are you the cleaning lady?");
+            ~chatnpc("<p,angry>I most certain am not! I'm learning the ways of witchcraft from Betty. If you knew anything at all, you'd be able to tell from my witchly deportment, and aura of mysticism and enchantment that radiates from my every pore.");
+            ~chatplayer("<p,quiz>Aura of ... what now?");
+            ~chatnpc("<p,neutral>Mysticism and enchantment. My brilliance permeates the room, I'm sure.");
+            ~chatplayer("<p,quiz>So, if you're so amazing, why are you still a witch-in-training and not a fully-fledged witch in your own right?");
+            ~chatnpc("<p,neutral>A mere formality, I'm sure. I think it's something to do with the minimum age at which one can apply for one's witching license.");
+            ~chatplayer("<p,neutral>Ah, of course.");
+        } else {
+            ~chatplayer("<p,quiz>Are you a wise and powerful witch, here to show Betty the ropes?");
+            ~chatnpc("<p,happy>Oh, is my witchly prowess that obvious? How flattering. In actuality, it is I who is the apprentice, but I'm sure it is only a matter of time before I'm a fully licensed witch.");
+        }
+    case 2 :
+        ~chatplayer("<p,quiz>What is this place?");
+        ~chatnpc("<p,neutral>Well, if you'd use your eyes, you could tell it is - I know this is going to be difficult to believe - a basement.");
+        ~chatplayer("<p,quiz>Oh, very helpful. I can see it's a basement, but what are these cages doing down here?");
+        ~chatnpc("<p,neutral>I see you don't know your witchcraft very well. This is Betty's menagerie. Many witches keep some creatures on hand for their spells and incantations. Not to mention the company.");
+    case 3 :
+        ~chatplayer("<p,angry>No need to be rude!");
+        ~chatnpc("<p,sad>Sorry, it's just that I'm very busy. I've lots of studying to do and all of these creatures to look after. It's not easy to keep track of everything and make casual conversation as well.");
+    case 4 :
+        ~chatplayer("<p,quiz>I need to retrieve Betty's wand.");
+        ~chatplayer("<p,quiz>Betty sent me here to fetch her wand, but said there might be a small complication?");
+        ~chatnpc("<p,angry>I'll say there are complications! Betty has a penchant for intricacy. You're not going to be able to get that wand until you get that chest open.");
+        ~chatplayer("<p,quiz>That sounds simple enough; what's so complicated about opening a little chest?");
+        ~chatnpc("<p,neutral>Well, the chest in which Betty stores her wand is magically sealed. I won't confuse you with the details right now, but here's the deal: The chest is simply not going to open until order has been restored to Betty's menagerie.");
+        ~chatplayer("<p,quiz>What do you mean? What menagerie?");
+        ~chatnpc("<p,neutral>Well, if you look around, you'll see that there are six separate chambers, each of which is designed to house a little critter. Each creature has an enclosure that has been made especially for it, but, at the moment, several of them are out of place.");
+        ~chatplayer("<p,quiz>So, what you're saying is that we need to put each creature in its proper enclosure in order to open the chest?");
+        ~chatnpc("<p,neutral>Exactly. Now I should warn you - these are very sensitive creatures and they really don't like each other.");
+        ~chatplayer("<p,quiz>What does that have to do with anything?");
+        ~chatnpc("<p,neutral>Two things. First, you can't carry more than one creature at a time. Second, you can't carry a creature through the door of a chamber which contains another creature. You'll have to move the creatures one by one. You can use the holding pen in this room to help shift them all into the right position. One more thing I should mention, you shouldn't have to move the bat and the snail at all - they're already exactly where they need to be. Now, if you have any questions or want me to put the creatures back to the arrangement they're in now, just let me know. Here is a magic slate. It always shows an overview of exactly who is where. You can use it for reference, if you like. It's not necessary, but I find it helpful.");
+        if (inv_total(inv, swept_slate) = 0 & inv_freespace(inv) > 0) {
+            inv_add(inv, swept_slate, 1);
+        }
+        ~chatplayer("<p,happy>Okay, thanks.");
+    case 5 :
+        // No source found: Lottie's words on restoring the arrangement.
+        ~swept_drop_carried;
+        ~swept_start_chambers;
+        %swept_puzzle2_chest = 0;
+}

@@ -1,4 +1,13 @@
 [opnpc1,betty]
+if (~swept_in_progress = true & %swept_puzzle2_enchant = 0) {
+    // T opens on the player's line; the menu word is that line's.
+    if (inv_total(inv, swept_wand) > 0) {
+        @swept_betty_talk;
+    }
+    if (~p_choice2("I was wondering if you could help me out with an enchantment.", 1, "Something else.", 2) = 1) {
+        @swept_betty_talk;
+    }
+}
 ~chatnpc("<p,happy>Welcome to the magic emporium.");
 def_int $option = ~p_choice2("Can I see your wares?", 1, "Sorry I'm not into magic.", 2);
 if($option = 1) {
