@@ -123,6 +123,14 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&
     t
 }
 
+/// The map build a teleport waits on, then the rest of the talk.
+fn after_load(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    client.send(ClientProt::MapBuildComplete, &[]);
+    let t = converse(engine, client, choices, 400);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    t
+}
+
 fn says(t: &Conversation, lines: &[&str]) {
     for line in lines {
         assert!(t.said(line), "2011 shows {line:?}; {:?} (chat {:?})", t.texts, t.messages);
@@ -681,7 +689,146 @@ fn the_knights_talk_of_the_landing_party_and_tiffy_hears_the_report() {
                 "And he shall have it! Let's go meet that ship",
             ],
         );
-        assert_eq!(stage(engine, &client), 45);
+        // The player is sent to Port Sarim and the scene plays once the map is built.
+        let t = after_load(engine, &mut client, &[]);
+        says(
+            &t,
+            &[
+                "Korasi! What's wrong? Where is everyone else?",
+                "Did you see what happened, lass?",
+                "She just appeared out of nowhere.",
+                "No ship has arrived with a contingent of Void Knights?",
+                "I've seen no Void Knight ships today.",
+                "Uuuuuugh, where am I? What happened?",
+                "Something is afoot.",
+                "I'm here, Sir Tiffy. What's going on?",
+                "Send in Lady Table.",
+                "I'll send her now.",
+                "Lady Table, please escort Commander Korasi to HQ, quickly.",
+                "Yes, Sir Tiffy.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 47);
+        // And back to Falador Park.
+        let t = after_load(engine, &mut client, &[]);
+        let _ = t;
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert!(c.x().abs_diff(PARK.0) <= 3 && c.z().abs_diff(PARK.1) <= 3, "back at the park: {c:?}");
         no_script_errors(engine, "Tiffy's report");
+    });
+}
+
+fn give_obj(engine: &mut Engine, client: &HarnessClient, inv: &str, slot: u16, name: &str) {
+    let obj = engine.cache.objs.get_by_debugname(name).unwrap().id;
+    let invid = engine.cache.invs.get_by_debugname(inv).unwrap().id;
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.invs.get_mut(&invid).unwrap().set(slot, obj, 1);
+}
+
+fn far_from_park(engine: &Engine, client: &HarnessClient) -> bool {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    c.x().abs_diff(PARK.0) > 64 || c.z().abs_diff(PARK.1) > 64
+}
+
+#[test]
+fn tiffy_takes_an_empty_handed_player_to_hq() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "vkq1_hq", PARK, 47, true);
+        let t = talk(engine, &mut client, "rd_teleporter_guy", &["Void Knights."]);
+        says(
+            &t,
+            &[
+                "Korasi arrived safely at Temple Knight HQ.",
+                "Can I see her? We need to find out what happened.",
+                "Since you're not carrying anything, we can go right now.",
+            ],
+        );
+        let t = after_load(engine, &mut client, &[]);
+        let _ = t;
+        assert!(far_from_park(engine, &client), "in the HQ copy");
+        let t = talk(engine, &mut client, "vkq1_sirtiffy", &[]);
+        says(&t, &["We need to determine what happened. She knows you, so she will be more open with you."]);
+        no_script_errors(engine, "the way to HQ");
+    });
+}
+
+#[test]
+fn tiffy_wants_everything_banked() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        for (inv, name) in [("inv", "logs"), ("worn", "bronze_sword")] {
+            let mut client = login(engine, &format!("vkq1_hq_{inv}"), PARK, 47, true);
+            give_obj(engine, &client, inv, 3, name);
+            let t = talk(engine, &mut client, "rd_teleporter_guy", &["Void Knights."]);
+            says(&t, &["I can't let you in until you've put everything you're carrying in your bank, old boy."]);
+            assert!(!far_from_park(engine, &client));
+            assert_eq!(stage(engine, &client), 47);
+        }
+        no_script_errors(engine, "the bank check");
+    });
+}
+
+/// Korasi's talk at HQ and the bridge dream it leads to.
+fn at_hq_korasi(engine: &mut Engine, name: &str, choices: &[&str]) -> (HarnessClient, Conversation) {
+    let mut client = login(engine, name, PARK, 47, true);
+    talk(engine, &mut client, "rd_teleporter_guy", &["Void Knights."]);
+    after_load(engine, &mut client, &[]);
+    let nid = npc(engine, &client, "vkq1_korasi_tkhq");
+    talk_to(&mut client, nid);
+    let t = converse(engine, &mut client, choices, 400);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    (client, t)
+}
+
+#[test]
+fn korasi_will_not_go_into_her_mind_until_asked_again() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (client, t) = at_hq_korasi(engine, "vkq1_korasi_no", &["No."]);
+        says(
+            &t,
+            &[
+                "Korasi, what happened?",
+                "I don't remember. We set sail from the Outpost and then...",
+                "How did you end up on the docks?",
+                "It's no good, Player. Those memories are locked away",
+                "Are you ready to go, Player?",
+                "No, not right now. I'll come back in a bit.",
+                "Very well.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 47);
+        no_script_errors(engine, "declining the potion");
+    });
+}
+
+#[test]
+fn korasi_sends_the_player_over_the_bridge() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, t) = at_hq_korasi(engine, "vkq1_korasi_yes", &["Yes."]);
+        says(&t, &["Yes, let's do it.", "Great!"]);
+        assert_eq!(stage(engine, &client), 50);
+        let before = engine.harness_player(client.pid).unwrap().pathing.coord;
+        client.send(ClientProt::MapBuildComplete, &[]);
+        settle(engine, &mut client, 10);
+        let after = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!(after.y(), 1, "the dream is on level 1");
+        assert!(before.x().abs_diff(after.x()) > 0 || before.z().abs_diff(after.z()) > 0 || before.y() != after.y());
+        no_script_errors(engine, "entering Korasi's mind");
+    });
+}
+
+#[test]
+fn tyr_cannot_speak_while_the_pest_is_loose() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        for stage in [45, 47, 50] {
+            let mut client = login(engine, &format!("vkq1_tyr_{stage}"), OUTPOST, stage, true);
+            let t = talk_at(engine, &mut client, "vkq1_tyr_multi", &[]);
+            says(&t, &["I can't speak, Player. A huge pest insurgence is happening and I must lead the knights!"]);
+        }
+        no_script_errors(engine, "Tyr");
     });
 }
