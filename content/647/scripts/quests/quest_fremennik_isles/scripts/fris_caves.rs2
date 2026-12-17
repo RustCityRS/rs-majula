@@ -1,0 +1,117 @@
+// The Ice troll caves: the way in, the honour guards' camp, Bork's supplies and the ten kills.
+// 2011's: the transcript ("Assault on the Caves") for the cutscene lines, and wiki 557273 lines
+// 161-180 ("The First 10 Ice Trolls"): no summoning familiar in the caves, Bork Sigmundson gives up
+// to 8 tuna, 2 strength potion(4) and 4 prayer potion(3), one request for each and as many as the
+// pack holds, ten troll kills are counted in the journal, and a game message tells when the bridge
+// to the Ice troll King may be crossed.
+// Storage: varbit fris_task (bits 10-17 of fris_r1, in the cache and used by no other script) holds
+// the kills in its low four bits and Bork's three requests in bits 4, 5 and 6: our own layout.
+// No source found: the cave tile the trapdoor leads to (1_37_160_27_53, beside Bork's spawn), the
+// surface tile the cave opening leads back to, the wording of the familiar refusal, of the ten-kill
+// message and of Bork's menu and refusals, and the stage values (our own).
+// Which trolls are counted: the _pc variants of the cache (fris_baby_troll_pc, fris_trollm_pc,
+// fris_trollf_pc, fris_troll_bodyguard_pc) are the ones standing in the cave beyond the guards;
+// the _lowxp variants by the guards are not. That reading is from the names and spawns only.
+
+[oploc1,fris_troll_trapdoor_nurse]
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+if (%fris_quest < ^fris_hunt_assigned | %fris_quest >= ^fris_complete) {
+    return;
+}
+if (~lore_has_familiar = true) {
+    mes("You cannot take a familiar into the Ice troll caves.");
+    return;
+}
+p_telejump(1_37_160_27_53);
+if (%fris_quest = ^fris_hunt_assigned) {
+    @fris_cave_cutscene;
+}
+
+[label,fris_cave_cutscene]
+~chatplayer("<p,sad>Hmm. Left, right, then left again... I'm lost. Best I head towards the sound of the fighting.");
+~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,angry>Hold your ground men!");
+~chatnpc_specific("Honour guard", frisb_n_brg_grd_troll_cave, "<p,angry>The Champion had better arrive soon. We can't wait much longer!");
+~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,neutral>The Champion will be here soon. The Burgher trusts our Champion. That's good enough for me.");
+~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,happy>Sir, Champion has arrived! I knew you wouldn't let us down!");
+~chatplayer("<p,neutral>It was a hard journey here. I trust you all made it here intact?");
+~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,happy>A little bruised but nothing a true Fremennik can't handle!");
+~chatplayer("<p,happy>Well said!");
+~chatnpc_specific("Honour guard", frisb_n_brg_grd_troll_cave, "<p,neutral>Our supplies are starting to run a little low; we should make our charge soon. Once you have helped to slay 10 trolls then you should be able to assault the Troll King. We will hold back the troll forces while you cross the bridge to the south of the cave.");
+~chatplayer("<p,neutral>I will find the Troll King there, correct?");
+~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,neutral>Yes sir! I have some supplies with me if you need them, but I only have a small amount left. We took a heavy toll getting here.");
+~chatplayer("<p,happy>The fact you've saved any at all proves your bravery.");
+~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,happy>Thank you sir. We have food, Strength potions and Prayer potions to see us through this battle. A fine tale we will tell once you have claimed the beast's head. Men, follow the Champion's orders.");
+~chatplayer("<p,happy>Ready, men?");
+~chatnpc_specific("Honour guard", frisb_n_brg_grd_troll_cave, "<p,happy>Aye Champion!");
+~chatplayer("<p,happy>Warriors, advance!");
+~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,angry>Charge!");
+%fris_quest = ^fris_cave_entered;
+
+// The cave openings back to the surface.
+[oploc1,fris_mine_wall_nurse_entrance_one] @fris_cave_exit;
+[oploc1,fris_mine_wall_nurse_entrance_two] @fris_cave_exit;
+[oploc1,fris_mine_wall_nurse_entrance_three] @fris_cave_exit;
+
+[label,fris_cave_exit]
+p_telejump(0_36_60_60_53);
+
+// Kills: the low four bits of fris_task.
+[proc,fris_kills]()(int)
+return(calc(%fris_task % 16));
+
+[proc,fris_troll_kill]()
+if (%fris_quest ! ^fris_cave_entered) {
+    return;
+}
+%fris_task = calc(%fris_task + 1);
+if (~fris_kills >= 10) {
+    %fris_quest = ^fris_trolls_done;
+    mes("You have slain enough trolls; you can now cross the bridge to the Ice troll King.");
+}
+
+[label,fris_troll_death]
+if (npc_findhero = ^true) {
+    ~fris_troll_kill;
+}
+gosub(npc_default_death);
+
+[ai_queue3,fris_baby_troll_pc] @fris_troll_death;
+[ai_queue3,fris_trollm_pc] @fris_troll_death;
+[ai_queue3,fris_trollf_pc] @fris_troll_death;
+[ai_queue3,fris_troll_bodyguard_pc] @fris_troll_death;
+
+// Bork Sigmundson.
+[opnpc1,frisb_n_phy]
+if (%fris_quest < ^fris_cave_entered | %fris_quest >= ^fris_complete) {
+    ~chatnpc("<p,neutral>Hold your ground men!");
+    return;
+}
+~chatnpc("<p,neutral>What do you need, Champion? I have food, Strength potions and Prayer potions.");
+def_int $choice = ~p_choice4("Some food, please.", 1, "A Strength potion, please.", 2, "A Prayer potion, please.", 3, "Nothing, thanks.", 4);
+if ($choice = 1) {
+    ~fris_bork_give(4, tuna, 8);
+} else if ($choice = 2) {
+    ~fris_bork_give(5, strength4, 2);
+} else if ($choice = 3) {
+    ~fris_bork_give(6, 3doseprayerrestore, 4);
+}
+
+[proc,fris_bork_give](int $bit, obj $obj, int $amount)
+if (testbit(%fris_task, $bit) = ^true) {
+    ~chatnpc("<p,sad>I have nothing more of that to spare, I'm afraid.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,sad>You have no room to carry it. Make some space and ask again.");
+    return;
+}
+%fris_task = setbit(%fris_task, $bit);
+def_int $space = inv_freespace(inv);
+if (oc_stackable($obj) = false & $space < $amount) {
+    $amount = $space;
+}
+inv_add(inv, $obj, $amount);
+~chatnpc("<p,happy>Here you are. Fight well!");

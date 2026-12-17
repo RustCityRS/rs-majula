@@ -48,6 +48,16 @@ if (%fris_quest = ^fris_not_started) {
     $text = "@dbl@For the warrior rites I need @red@yak-hide armour @dbl@crafted from hides cured by @red@Thakkrad Sigmundson@dbl@.";
 } else if (%fris_quest < ^fris_hunt_assigned) {
     $text = "@dbl@For the warrior rites I now need a @red@Fremennik round shield@dbl@, made from two @red@arctic pine logs@dbl@, a @red@bronze nail@dbl@, a @red@hammer @dbl@and a @red@rope @dbl@at the @red@stump@dbl@.";
+} else if (%fris_quest = ^fris_hunt_assigned) {
+    // No source found: our wording (transcript: the Burgher sends the player to the caves to slay the Troll King).
+    $text = "@dbl@The @red@Burgher @dbl@asks me to lead his militia against the @red@Troll King @dbl@in the caves at the eastern end of the northern isle. I cannot take a @red@familiar @dbl@in.";
+} else if (%fris_quest = ^fris_cave_entered) {
+    // Wiki 557273 line 165: the journal tells how many kills are left; the wording is ours.
+    def_int $left = sub(10, ~fris_kills);
+    $text = "@dbl@I have joined the @red@honour guards @dbl@in the caves. I must kill @red@<tostring($left)> more ice trolls @dbl@before I can cross the bridge to the @red@Ice troll King@dbl@.";
+} else if (%fris_quest = ^fris_trolls_done) {
+    // No source found: our wording.
+    $text = "@dbl@I have slain ten ice trolls. I can now cross the bridge to the @red@Ice troll King@dbl@.";
 } else if (%fris_quest < ^fris_complete) {
     $text = "@dbl@I repaired the bridges and the @red@Burgher @dbl@has asked me to find out what King @red@Sorvott @dbl@knows of his plan to raid the trolls.";
 } else {
