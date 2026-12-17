@@ -117,6 +117,7 @@ p_telejump(0_51_53_46_59);
 // The hope room (l47_81): the entry tile is beside its exit loc soul_bane_hwall_void_small (13,27), as the confusion room's is; unsourced (For-Tyler list).
 [proc,soulbane_enter_hope]
 %soulbane_curroom = ^souls_bane_room_hope;
+~soulbane_hope_spawn;
 p_telejump(0_47_81_13_26);
 if (%soulbane_prog = ^souls_bane_confusion_done) {
     ~soulbane_voice("What's the point? No-one will ever help me. I'm not worth anything. Will anyone ever combat my HOPELESSNESS?");
