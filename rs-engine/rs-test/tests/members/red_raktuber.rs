@@ -51,7 +51,7 @@ fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = varp_id(engine, name);
     engine
         .harness_player(client.pid)
-        .unwrap()
+        .unwrap_or_else(|| panic!("DBG var {name} no player {}", std::backtrace::Backtrace::force_capture()))
         .vars
         .get(v.g2())
         .as_int()
