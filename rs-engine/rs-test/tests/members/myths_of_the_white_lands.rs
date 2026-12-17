@@ -690,3 +690,119 @@ fn the_exit_portal_keeps_the_enchanted_stones() {
         assert!(engine.script_errors.take().is_empty());
     });
 }
+
+// ---- Part 7: finishing with Explorer Jack ----
+
+/// `motwl_temp` (varp 1366): bit 1 is `motwl_cash`.
+fn set_varp_1366(engine: &mut Engine, client: &HarnessClient, value: i32) {
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(1366, VarValue::Int(value));
+}
+
+fn varp_1366(engine: &Engine, client: &HarnessClient) -> i32 {
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(1366)
+        .as_int()
+}
+
+#[test]
+fn finishing_with_jack_completes_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (name, choice, line) in [
+            (
+                "motwl_finish_truth",
+                "Tell the truth about what the stones are.",
+                "Thanks for the heads-up, chum",
+            ),
+            (
+                "motwl_finish_prank",
+                "Carry on with the imps' prank.",
+                "Did you mention a reward?",
+            ),
+        ] {
+            let mut client = login(engine, name);
+            set_varp_1365(engine, &client, 50);
+            give(engine, &client, &["motwl_yeti_dung_enchanted"]);
+            let talk = talk_with(
+                engine,
+                &mut client,
+                "atlum_explorer_jack",
+                &["Myths of the White Lands.", choice],
+            );
+            assert!(talk.said("Have you found the stones?"), "{:?}", talk.texts);
+            assert!(talk.said(line), "{:?}", talk.texts);
+            assert!(talk.said("take this old lamp"), "{:?}", talk.texts);
+            assert_eq!(main_stage(engine, &client), 60, "complete");
+            assert_eq!(count_of(engine, &client, "atlum_easy_lamp"), 1);
+            assert_eq!(count_of(engine, &client, "motwl_yeti_dung_enchanted"), 0);
+            // The 5,000 coins wait for the relog or the five minutes.
+            assert_eq!(count_of(engine, &client, "coins"), 0);
+            assert_eq!(varp_1366(engine, &client) & 2, 2);
+            assert!(engine.script_errors.take().is_empty());
+        }
+    });
+}
+
+#[test]
+fn jack_without_the_enchanted_stones_sends_the_player_away() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_nostones");
+        set_varp_1365(engine, &client, 50);
+        let talk = talk_with(
+            engine,
+            &mut client,
+            "atlum_explorer_jack",
+            &["Myths of the White Lands."],
+        );
+        assert!(talk.said("Have you found the stones?"), "{:?}", talk.texts);
+        assert_eq!(main_stage(engine, &client), 50);
+        assert_eq!(count_of(engine, &client, "atlum_easy_lamp"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn relog_pays_5000_coins_once() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_cash");
+        // Just completed: the temporary varbit holds the coins back; Jack gives the post-quest line.
+        set_varp_1365(engine, &client, 60);
+        set_varp_1366(engine, &client, 2);
+        let talk = talk_with(
+            engine,
+            &mut client,
+            "atlum_explorer_jack",
+            &["Myths of the White Lands."],
+        );
+        assert!(talk.said("come back later"), "{:?}", talk.texts);
+        assert_eq!(count_of(engine, &client, "coins"), 0);
+        // After a relog the temporary varp is clear: Jack pays, once.
+        set_varp_1366(engine, &client, 0);
+        let talk = talk_with(
+            engine,
+            &mut client,
+            "atlum_explorer_jack",
+            &["Myths of the White Lands."],
+        );
+        assert!(talk.said("Sliding is great fun"), "{:?}", talk.texts);
+        assert_eq!(count_of(engine, &client, "coins"), 5000);
+        let talk = talk_with(
+            engine,
+            &mut client,
+            "atlum_explorer_jack",
+            &["Myths of the White Lands."],
+        );
+        assert!(talk.said("come back later"), "{:?}", talk.texts);
+        assert_eq!(count_of(engine, &client, "coins"), 5000);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
