@@ -1301,7 +1301,8 @@ fn rune_on_doors(engine: &mut Engine, client: &mut HarnessClient, slot: u16) -> 
     let loc = loc_id(engine, "slug2_cave_doors_closed");
     let obj = engine.cache.objs.get_by_debugname(&format!("slug2_rune_{}", RUNE_NAMES[slot as usize])).unwrap().id;
     client.op_loc_t(DOORS.0, DOORS.1, loc, rs_test::names::BACKPACK, slot, obj);
-    let t = converse(engine, client, &[], 400);
+    // A quiet rune (no dialogue) would idle through the whole run and log the player out.
+    let t = converse(engine, client, &[], if slot < 4 { 30 } else { 400 });
     assert!(engine.harness_player(client.pid).is_some(), "player gone at slot {slot}: {:?} {:?} prince {}", t.messages, t.texts, prince(engine).is_some());
     t
 }
@@ -1406,7 +1407,7 @@ fn sir_tiffy_completes_the_quest_after_the_prince() {
             engine.harness_player(c.pid).unwrap().vars.get(v.g2()).as_int()
         };
         // The harness player's qp varp starts unrecounted: set what the other quests count.
-        set_var(engine, &client, "qp", 2);
+        set_var(engine, &client, "qp", 3);
         let before = qp(engine, &client);
         talk_to(&mut client, nid);
         let t = converse(engine, &mut client, &["The Slug Menace."], 1500);
