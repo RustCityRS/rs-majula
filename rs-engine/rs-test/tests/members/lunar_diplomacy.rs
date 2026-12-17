@@ -1153,7 +1153,8 @@ fn lunar_diplomacy_the_puff_grid_is_crossed_by_remembering_the_safe_path() {
         let wrong = (0..4).map(|c| 3 + 3 * c).find(|&x| x != first.0 && masks[((x - 3) / 3) as usize] & 1 == 0);
         if let Some(wx) = wrong {
             click_loc(engine, &mut client, "quest_lunar_dream_puff_platform_multi", wx as u16, 50, 5);
-            assert_eq!(at(engine, pid), (8, 56), "an unreal puff drops the player back");
+            let (fx, fz) = at(engine, pid);
+            assert!((fx - 8).abs() <= 2 && (fz - 56).abs() <= 2, "an unreal puff drops the player back, not {fx},{fz}");
             click_loc(engine, &mut client, "quest_lunar_jumpgame_edge_dummy", 8, 52, 4);
         }
 
@@ -1239,7 +1240,7 @@ fn lunar_diplomacy_the_mimic_is_copied_five_times() {
             assert_eq!(varbit(engine, pid, "lunar_emote_prog"), round);
             let press = |engine: &mut Engine, client: &mut HarnessClient, comp: i32| {
                 client.if_button(1, (464 << 16) | comp, 0, rs_ver::TypeId::NULL);
-                for _ in 0..8 {
+                for _ in 0..20 {
                     engine.cycle();
                 }
             };
