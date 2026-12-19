@@ -108,11 +108,13 @@ pub async fn serve(
 const HANDSHAKE_TIMEOUT: Duration = Duration::from_secs(10);
 const WRITE_STALL_TIMEOUT: Duration = Duration::from_secs(60);
 #[cfg(before_647)]
-fn make_seed() -> Packet {
-    let mut seed = Packet::new(8);
-    seed.p4(rand::rng().random_range(0..0x00ffffff_u32) as i32);
-    seed.p4(rand::rng().random_range(0..0xffffffff_u32) as i32);
-    seed
+fn make_seed() -> ([i32; 2], Packet) {
+    let mut rng = rand::rng();
+    let seed = [rng.random_range(0..0x1000000), rng.random()];
+    let mut buf = Packet::new(8);
+    buf.p4(seed[0]);
+    buf.p4(seed[1]);
+    (seed, buf)
 }
 
 /// Holds a place for this connection under its address's limit, logins and
@@ -157,10 +159,11 @@ const LIMIT_REACHED: [u8; 9] = key_exchange_reply(LoginResponse::IpLimit as u8);
 
 #[cfg(rev = "225")]
 pub async fn handshake(mut client: Socket) -> anyhow::Result<()> {
-    client.write(&make_seed().data).await?;
+    let (seed, buf) = make_seed();
+    client.write(&buf.data).await?;
     let permit = acquire_permit(&mut client, false, &[LoginResponse::IpLimit as u8]).await?;
     let bytes = timeout(HANDSHAKE_TIMEOUT, client.read_exact(1)).await??;
-    let result = process_login(client, HandshakeType::try_from(bytes[0])?).await;
+    let result = process_login(client, HandshakeType::try_from(bytes[0])?, seed).await;
     drop(permit);
     result
 }
@@ -175,6 +178,8 @@ pub async fn handshake(mut client: Socket) -> anyhow::Result<()> {
     };
     #[cfg(before_647)]
     let mut permit = None;
+    #[cfg(before_647)]
+    let mut login_seed = None;
     let mut key_exchanges = 0;
 
     let result = loop {
@@ -209,7 +214,9 @@ pub async fn handshake(mut client: Socket) -> anyhow::Result<()> {
                     let mut reply = key_exchange_reply(PROCEED).to_vec();
                     #[cfg(since_530)]
                     let mut reply = vec![PROCEED];
-                    reply.extend_from_slice(&make_seed().data);
+                    let (seed, buf) = make_seed();
+                    login_seed = Some(seed);
+                    reply.extend_from_slice(&buf.data);
                     client.write(&reply).await?;
                 }
                 #[cfg(since_647)]
@@ -289,11 +296,22 @@ pub async fn handshake(mut client: Socket) -> anyhow::Result<()> {
             #[cfg(all(since_530, before_647))]
             HandshakeType::WorldList => break world_list(&mut client).await,
             kind => {
-                #[cfg(since_530)]
+                #[cfg(before_647)]
+                let Some(seed) = login_seed else {
+                    client.write(&[LoginResponse::Rejected as u8]).await?;
+                    bail!("{}: login before session-key exchange", client.addr);
+                };
+                #[cfg(since_647)]
                 if key_exchanges == 0 {
                     bail!("{}: login before service handshake", client.addr);
                 }
-                break process_login(client, kind).await;
+                break process_login(
+                    client,
+                    kind,
+                    #[cfg(before_647)]
+                    seed,
+                )
+                .await;
             }
         }
     };
@@ -318,7 +336,11 @@ async fn read_login_block(client: &mut Socket, max: usize) -> anyhow::Result<Pac
     .await?
 }
 
-async fn process_login(mut client: Socket, kind: HandshakeType) -> anyhow::Result<()> {
+async fn process_login(
+    mut client: Socket,
+    kind: HandshakeType,
+    #[cfg(before_647)] seed: [i32; 2],
+) -> anyhow::Result<()> {
     #[cfg(since_647)]
     if matches!(kind, HandshakeType::LobbyLogin)
         != matches!(client.server_io.content, Js5Service::Lobby(_))
@@ -355,6 +377,14 @@ async fn process_login(mut client: Socket, kind: HandshakeType) -> anyhow::Resul
     );
     #[cfg(since_647)]
     let login = login.map_err(|_| LoginResponse::BadCredentials);
+    #[cfg(before_647)]
+    let login = login.and_then(|login| {
+        if login.seed[2..] == seed {
+            Ok(login)
+        } else {
+            Err(LoginResponse::OutOfDateClientVersion)
+        }
+    });
     #[cfg(since_530)]
     let login = login.and_then(|login| {
         let current = match &client.server_io.content {

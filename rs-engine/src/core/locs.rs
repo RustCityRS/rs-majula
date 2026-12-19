@@ -398,10 +398,9 @@ impl Engine {
     /// Scans the target zone and its three south-west neighbors for an active
     /// loc whose footprint covers `coord`, returning `true` on the first hit.
     ///
-    /// When `skip_invisible_walls` is set, invisible wall locs are ignored
-    /// (what `locaddunsafe` wants); `map_loc` passes `false` so they still
-    /// count.
-    pub(crate) fn loc_occupies(&self, coord: CoordGrid, skip_invisible_walls: bool) -> bool {
+    /// Placement checks also consider the base type of a changed loc and
+    /// ignore invisible walls.
+    pub(crate) fn loc_occupies(&self, coord: CoordGrid, placement: bool) -> bool {
         let (x, y, z) = (coord.x(), coord.y(), coord.z());
         for dx in (-8..=0).step_by(8) {
             for dz in (-8..=0).step_by(8) {
@@ -414,15 +413,18 @@ impl Engine {
                     continue;
                 };
                 for loc in &zone.locs {
-                    let Some(loc_type) = self.cache.locs.get_by_id(loc.id()) else {
-                        continue;
-                    };
-
-                    if loc_type.active != Some(true) {
+                    if placement && !loc.visible() && loc.layer() == LocLayer::Wall {
                         continue;
                     }
 
-                    if skip_invisible_walls && !loc.visible() && loc.layer() == LocLayer::Wall {
+                    let active = |id| {
+                        self.cache
+                            .locs
+                            .get_by_id(id)
+                            .is_some_and(|ty| ty.active == Some(true))
+                    };
+                    if !(active(loc.id()) || placement && loc.is_changed() && active(loc.base_id()))
+                    {
                         continue;
                     }
 

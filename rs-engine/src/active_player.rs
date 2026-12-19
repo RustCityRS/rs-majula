@@ -4968,12 +4968,12 @@ impl EnginePlayer for ActivePlayer {
             active.player.state.protect = false;
         }
 
+        active.player.clear_suspended_script();
         if active.player.modal_state == MODAL_NONE {
             return Ok(());
         }
 
         active.player.modal_state = MODAL_NONE;
-        active.player.clear_suspended_script();
 
         if let Some(modal_main) = active.player.modal_main {
             if let Err(e) = engine_mut().run_script_by_trigger(

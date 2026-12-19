@@ -99,7 +99,7 @@ pub struct ScriptState {
 
     pub(crate) timespent: Option<Instant>,
 
-    pub delay: i32,
+    pub execution_tick: u32,
 }
 
 impl ScriptState {
@@ -207,7 +207,7 @@ impl ScriptState {
             obj_iterator: None,
             player_iterator: None,
             timespent: None,
-            delay: 0,
+            execution_tick: 0,
         }
     }
 
@@ -376,7 +376,7 @@ impl ScriptState {
         self.obj_iterator = None;
         self.player_iterator = None;
         self.timespent = None;
-        self.delay = 0;
+        self.execution_tick = 0;
 
         // -- Rebuild pointer bitset --
         self.sync_pointers();

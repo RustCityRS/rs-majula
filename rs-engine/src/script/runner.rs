@@ -437,6 +437,13 @@ impl Engine {
             }
         }
 
+        if state.execution != ExecutionState::Running
+            && let Some(active) = &mut self.player_list.players[pid]
+            && active.player.modal_state & MODAL_MAIN == MODAL_NONE
+        {
+            active.player.state.queues.weak.clear();
+        }
+
         if protect {
             if let Some(active) = &mut self.player_list.players[pid] {
                 state.pointers.add(ScriptPointer::ProtectedActivePlayer);
@@ -599,26 +606,5 @@ impl Engine {
             }
             state.pointers.remove(pointer);
         }
-    }
-
-    /// Enqueues a suspended script into the world script queue with a tick delay.
-    ///
-    /// World scripts are not bound to a specific player or NPC -- they execute
-    /// in the world phase and can interact with any entity. The delay is
-    /// incremented by 1 internally (so `delay=0` fires on the next tick).
-    /// Negative delays are kept as they are, like the reference engine's
-    /// `enqueueScript`; the world queue runs them on its next pass.
-    ///
-    /// # Arguments
-    ///
-    /// * `script` -- The suspended script state to enqueue.
-    /// * `delay` -- Number of additional ticks before the script resumes.
-    ///
-    /// # Side Effects
-    ///
-    /// Appends the script to `self.world_queue`.
-    pub fn enqueue_world_script(&mut self, mut script: ScriptState, delay: i32) {
-        script.delay = delay.saturating_add(1);
-        self.world_queue.add_tail(script);
     }
 }

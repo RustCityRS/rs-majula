@@ -314,6 +314,11 @@ impl Loc {
         TypeId::from_int((self.current_info() & ID_MASK) as i32)
     }
 
+    #[inline(always)]
+    pub const fn base_id(&self) -> TypeId {
+        TypeId::from_int((self.base_info() & ID_MASK) as i32)
+    }
+
     /// Returns the current rendering shape of this loc.
     ///
     /// Read from the current info, so it reflects a runtime change (e.g. a tile's

@@ -1800,7 +1800,6 @@ impl Engine {
     /// * **Ap modes:** target must be within `maxrange + attackrange`.
     /// * **PlayerEscape:** both the NPC and target must be within
     ///   `maxrange` of spawn.
-    /// * **PlayerFollow:** always returns `true` (unlimited range).
     /// * **Other modes:** target within `maxrange + 1`.
     ///
     /// # Returns
@@ -1815,10 +1814,6 @@ impl Engine {
         let Some(target_op) = active.npc.interaction.target_op else {
             return true;
         };
-        if target_op == NpcMode::PlayerFollow as u8 {
-            return true;
-        }
-
         let maxrange = active.npc.max_range as i32;
         let target_coord = Self::target_coord(target);
         let spawn_x = active.npc.spawn_coord.x() as i32;

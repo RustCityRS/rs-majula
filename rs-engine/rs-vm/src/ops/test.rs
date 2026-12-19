@@ -45,7 +45,6 @@ thread_local! {
     static RECORDING: Cell<bool> = const { Cell::new(false) };
     static FAIL_EXPECTED: Cell<bool> = const { Cell::new(false) };
     static WAIT_CURSOR: Cell<usize> = const { Cell::new(0) };
-    static TICK_UNTIL: Cell<Option<u32>> = const { Cell::new(None) };
     static WAIT_UNTIL: Cell<Option<u32>> = const { Cell::new(None) };
 }
 
@@ -140,51 +139,14 @@ pub fn clear() {
     CALL_LOG.with(|log| log.borrow_mut().clear());
     FAIL_EXPECTED.with(|f| f.set(false));
     WAIT_CURSOR.with(|c| c.set(0));
-    TICK_UNTIL.with(|t| t.set(None));
     WAIT_UNTIL.with(|t| t.set(None));
-}
-
-/// `test_tick(n)` (50050): suspends the world script until the clock, `now`
-/// when it is first called, has moved on exactly n ticks.
-///
-/// One suspension of n ticks is not enough. The world phase walks its queue
-/// with a cursor that already holds the next entry, as the reference engine's
-/// `LinkList.all()` does, so a script that re-queues itself while entries
-/// follow it (another script's `world_delay`) is reached again that same pass
-/// and counted down twice. That is the game's behaviour, and a test's wait
-/// must not depend on it: when the script resumes early, this instruction runs
-/// again and suspends for the ticks that are left.
-///
-/// The engine-typed registry (rs-engine's harness) registers it with the
-/// engine's clock, since only it can read the clock.
-pub fn test_tick(s: &mut ScriptState, now: u32) {
-    let operand = s.pop_int();
-    let target = match TICK_UNTIL.with(|t| t.take()) {
-        // Resumed: the operand is the placeholder pushed below.
-        Some(target) => target,
-        None if operand <= 0 => return,
-        None => now.saturating_add(operand as u32),
-    };
-    if now >= target {
-        return;
-    }
-    TICK_UNTIL.with(|t| t.set(Some(target)));
-    // Run this instruction again on resuming: re-push an operand, then the
-    // delay the world phase pops (a delay of d runs d + 2 passes on, as
-    // `enqueue_world_script` adds one and `tick_down` checks before it counts).
-    s.push_int(0);
-    s.push_int((target - now) as i32 - 2);
-    s.pc -= 1;
-    s.execution = ExecutionState::WorldSuspended;
 }
 
 /// `wait_for(name, timeout)` (50054): suspends until the command named `name`
 /// is called, or fails once the clock, `now` when it is first called, has
 /// moved on `timeout` ticks without it.
 ///
-/// It checks again every tick. The deadline is a tick of the clock, not a
-/// count of runs, because the script can run twice in one tick (see
-/// [`test_tick`]). Registered with the engine's clock, as `test_tick` is.
+/// Checks once per tick until the deadline.
 pub fn wait_for(s: &mut ScriptState, now: u32) {
     let timeout = s.pop_int();
     let name = s.pop_string();
@@ -202,11 +164,9 @@ pub fn wait_for(s: &mut ScriptState, now: u32) {
         );
     } else {
         WAIT_UNTIL.with(|t| t.set(Some(deadline)));
-        // Run this instruction again next tick: re-push its operands, then
-        // the -1 the world phase pops as the delay (d runs d + 2 passes on).
         s.push_string(&name);
         s.push_int(0);
-        s.push_int(-1);
+        s.push_int(0);
         s.pc -= 1;
         s.execution = ExecutionState::WorldSuspended;
     }
@@ -427,6 +387,14 @@ pub fn build<K: HostKind>() -> OpsRegistry<K> {
         // 50014
         none!(m, EXPECT_FAIL => |_s| {
             FAIL_EXPECTED.with(|f| f.set(true));
+        });
+
+        none!(m, TEST_TICK => |s| {
+            let ticks = s.pop_int();
+            if ticks > 0 {
+                s.push_int(ticks - 1);
+                s.execution = ExecutionState::WorldSuspended;
+            }
         });
     }
 }

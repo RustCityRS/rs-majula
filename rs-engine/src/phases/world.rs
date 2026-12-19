@@ -38,12 +38,13 @@ impl Engine {
         self.stockmarket_deliver_local();
     }
 
-    /// Drains the world script queue and executes any scripts whose delay
-    /// has reached zero.
-    ///
-    /// Each entry's delay counts down once per pass ([`tick_down`]). When it
-    /// is due, the script is unlinked from the queue and executed. Post-execution,
-    /// the result is dispatched:
+    /// Schedules a script for the next world tick plus the requested delay.
+    pub fn enqueue_world_script(&mut self, mut script: ScriptState, delay: i32) {
+        script.execution_tick = execution_tick(self.clock, delay);
+        self.world_queue.add_tail(script);
+    }
+
+    /// Runs each world script whose execution tick has arrived.
     ///
     /// * `WorldSuspended` -- re-enqueues the script with a new delay popped
     ///   from the script stack.
@@ -62,7 +63,7 @@ impl Engine {
     fn process_world_queue(&mut self) {
         let mut h = self.world_queue.head();
         while let Some(idx) = h {
-            if tick_down(&mut self.world_queue.get_mut(idx).delay) {
+            if self.clock >= self.world_queue[idx].execution_tick {
                 let script = self.world_queue.unlink(idx);
                 self.run_world_script(script);
             }
@@ -177,9 +178,11 @@ impl Engine {
     }
 }
 
-/// Counts a queued delay down for one world pass, like the reference engine's
-/// `const delay = request.delay--; if (delay > 0) continue;`. Returns `true`
-/// when the entry is due: its delay was 0 or less before this pass.
+fn execution_tick(clock: u32, delay: i32) -> u32 {
+    clock.saturating_add(1).saturating_add_signed(delay)
+}
+
+/// A delayed object is due when its delay was zero or less before this pass.
 #[inline(always)]
 fn tick_down(delay: &mut i32) -> bool {
     let before = *delay;
@@ -192,97 +195,43 @@ mod tests {
     use super::*;
     use rs_datastruct::LinkList;
 
-    /// A queued entry, and the `world_delay` it calls when it runs.
-    struct Entry {
-        name: &'static str,
-        delay: i32,
-        then: Option<i32>,
-    }
-
-    /// Runs `passes` world passes over `queue`, the way `process_world_queue`
-    /// walks it, and returns `(pass, name)` for each entry that ran.
-    fn run(queue: &mut LinkList<Entry>, passes: u32) -> Vec<(u32, &'static str)> {
-        let mut ran = Vec::new();
-        for pass in 1..=passes {
-            let mut h = queue.head();
-            while let Some(idx) = h {
-                if tick_down(&mut queue.get_mut(idx).delay) {
-                    let entry = queue.unlink(idx);
-                    ran.push((pass, entry.name));
-                    if let Some(delay) = entry.then {
-                        // `enqueue_world_script`.
-                        queue.add_tail(Entry {
-                            name: entry.name,
-                            delay: delay.saturating_add(1),
-                            then: None,
-                        });
-                    }
-                }
-                h = queue.next();
-            }
-        }
-        ran
-    }
-
-    /// A script runs in the player phase of tick T, after that tick's world
-    /// pass, so world pass N is tick T+N.
-    fn first_pass(stored: i32) -> u32 {
-        let mut queue = LinkList::new();
-        queue.add_tail(Entry {
-            name: "a",
-            delay: stored,
-            then: None,
-        });
-        run(&mut queue, 100)[0].0
-    }
-
-    /// `inv_dropitem_delayed` stores the delay as given (InvOps.ts:208), so
-    /// delay N lands on tick T+N+1 and delay 0 or less on T+1. Before, 0
-    /// underflowed a u64 and the item never landed.
     #[test]
     fn delayed_obj_lands_like_upstream() {
-        for (delay, pass) in [(-3, 1), (-1, 1), (0, 1), (1, 2), (5, 6)] {
-            assert_eq!(
-                first_pass(delay),
-                pass,
-                "inv_dropitem_delayed delay {delay}"
-            );
+        for (mut delay, pass) in [(-3, 1), (-1, 1), (0, 1), (1, 2), (5, 6)] {
+            assert_eq!((1..=6).find(|_| tick_down(&mut delay)), Some(pass));
         }
     }
 
-    /// `world_delay(d)` stores d + 1 (World.ts:1250), so it resumes on tick
-    /// T+d+2, and on T+1 for d below 0.
     #[test]
     fn world_delay_resumes_like_upstream() {
-        for (delay, pass) in [(-2, 1), (-1, 1), (0, 2), (1, 3), (4, 6)] {
-            assert_eq!(first_pass(delay + 1), pass, "world_delay({delay})");
+        for (delay, tick) in [(-2, 9), (-1, 10), (0, 11), (1, 12), (4, 15)] {
+            assert_eq!(execution_tick(10, delay), tick);
         }
     }
 
-    /// A world-queue script that calls `world_delay(0)` again is reached the
-    /// same pass when entries follow it, so it resumes a pass sooner than
-    /// when it is the last entry. Upstream's `LinkList.all()` does the same.
     #[test]
-    fn requeued_world_delay_depends_on_what_follows() {
-        let mut alone = LinkList::new();
-        alone.add_tail(Entry {
-            name: "a",
-            delay: 1,
-            then: Some(0),
-        });
-        assert_eq!(run(&mut alone, 4), [(2, "a"), (4, "a")]);
-
-        let mut followed = LinkList::new();
-        followed.add_tail(Entry {
-            name: "a",
-            delay: 1,
-            then: Some(0),
-        });
-        followed.add_tail(Entry {
-            name: "b",
-            delay: 9,
-            then: None,
-        });
-        assert_eq!(run(&mut followed, 4), [(2, "a"), (3, "a")]);
+    fn requeued_world_delay_waits_for_the_next_tick() {
+        for followed in [false, true] {
+            let mut queue = LinkList::new();
+            queue.add_tail(execution_tick(0, 0));
+            if followed {
+                queue.add_tail(execution_tick(0, 9));
+            }
+            let mut ran = Vec::new();
+            for clock in 1..=3 {
+                let mut h = queue.head();
+                while let Some(idx) = h {
+                    if clock >= queue[idx] {
+                        queue.unlink(idx);
+                        ran.push(clock);
+                        if ran.len() == 1 {
+                            queue.add_tail(execution_tick(clock, 0));
+                        }
+                    }
+                    h = queue.next();
+                }
+            }
+            assert_eq!(ran, [1, 2]);
+        }
     }
 }
