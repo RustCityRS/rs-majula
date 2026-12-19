@@ -28,9 +28,7 @@ use rs_vm::engine::ScriptPlayer;
 use rs_vm::subject::ScriptSubject;
 use rs_vm::trigger::ServerTriggerType;
 use rsmod::rsmod::flag::zone_flag::ZoneFlag;
-#[cfg(since_530)]
-use std::net::Ipv4Addr;
-use std::net::{IpAddr, SocketAddr};
+use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::sync::Arc;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use tracing::{error, info};
@@ -83,7 +81,6 @@ pub struct PendingLogin {
     pub jcoins: i32,
     #[cfg(since_647)]
     pub email_status: u8,
-    #[cfg(since_530)]
     pub last_login_ip: Option<Ipv4Addr>,
     pub claim_sent: bool,
     pub profile: Option<Option<PlayerProfile>>,
@@ -101,7 +98,6 @@ pub struct LoginAccount {
     pub jcoins: i32,
     #[cfg(since_647)]
     pub email_status: u8,
-    #[cfg(since_530)]
     pub last_login_ip: Option<Ipv4Addr>,
     pub chat_filters: Option<[u8; 3]>,
 }
@@ -384,15 +380,12 @@ impl Engine {
         active.player.staff_mod_level = account.staff_mod_level;
         active.muted_until = account.muted_until;
         active.unread_messages = account.unread_messages;
+        active.last_login_ip = account.last_login_ip;
         #[cfg(since_647)]
         {
             active.email_status = account.email_status;
         }
         active.player.is_member = account.member || self.members;
-        #[cfg(since_530)]
-        {
-            active.last_login_ip = account.last_login_ip;
-        }
         if self.members
             && !account.member
             && let Some(db) = &self.db_tx
@@ -931,7 +924,6 @@ impl Engine {
                 jcoins: pending.jcoins,
                 #[cfg(since_647)]
                 email_status: pending.email_status,
-                #[cfg(since_530)]
                 last_login_ip: pending.last_login_ip,
                 chat_filters: pending.chat_filters,
             },

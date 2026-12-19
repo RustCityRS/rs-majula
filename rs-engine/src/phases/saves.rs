@@ -17,6 +17,7 @@ use rs_vm::state::ExecutionState;
 #[cfg(since_647)]
 use rs_vm::subject::ScriptSubject;
 use rustc_hash::FxHashMap;
+use std::net::IpAddr;
 use std::time::Duration;
 use tracing::{info, warn};
 
@@ -148,8 +149,8 @@ impl Engine {
                                 member,
                                 jcoins,
                                 email_status,
+                                last_login,
                                 last_login_ip,
-                                ..
                             } => {
                                 let staff = StaffModLevel::from_u8(staff_mod_level);
                                 if !self.controls.admits(staff, account_age) {
@@ -168,24 +169,27 @@ impl Engine {
                                 }
                                 #[cfg(before_254)]
                                 let _ = left_other_world;
-                                self.pending_logins[idx].auth = Some(staff);
-                                self.pending_logins[idx].played = played;
-                                self.pending_logins[idx].muted_until = muted_for.map(mute_deadline);
-                                self.pending_logins[idx].unread_messages = unread_messages;
-                                self.pending_logins[idx].member = member;
+                                let pending = &mut self.pending_logins[idx];
+                                pending.auth = Some(staff);
+                                pending.played = played;
+                                pending.muted_until = muted_for.map(mute_deadline);
+                                pending.unread_messages = unread_messages;
+                                pending.member = member;
+                                pending.last_login_ip = last_login_ip;
+                                if cfg!(before_530)
+                                    && last_login.is_none()
+                                    && let IpAddr::V4(ip) =
+                                        pending.request.remote_addr.ip().to_canonical()
+                                {
+                                    pending.last_login_ip = Some(ip);
+                                }
                                 #[cfg(since_647)]
                                 {
-                                    self.pending_logins[idx].jcoins = jcoins;
-                                    self.pending_logins[idx].email_status = email_status;
+                                    pending.jcoins = jcoins;
+                                    pending.email_status = email_status;
                                 }
                                 #[cfg(before_647)]
                                 let _ = (jcoins, email_status);
-                                #[cfg(since_530)]
-                                {
-                                    self.pending_logins[idx].last_login_ip = last_login_ip;
-                                }
-                                #[cfg(before_530)]
-                                let _ = last_login_ip;
                                 #[cfg(since_647)]
                                 self.check_login(idx);
                                 self.try_complete_login(idx);

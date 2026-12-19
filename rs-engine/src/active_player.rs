@@ -384,9 +384,7 @@ use std::cell::RefCell;
 use std::fmt;
 use std::fmt::Write as _;
 use std::mem;
-use std::net::IpAddr;
-#[cfg(since_530)]
-use std::net::Ipv4Addr;
+use std::net::{IpAddr, Ipv4Addr};
 use std::str;
 use std::time::{Duration, Instant};
 use tracing::{debug, error, warn};
@@ -418,7 +416,6 @@ pub struct ActivePlayer {
     /// The account's email status at login (the lobby's 0-4), sent as varclient 1324.
     #[cfg(since_647)]
     pub email_status: u8,
-    #[cfg(since_530)]
     pub last_login_ip: Option<Ipv4Addr>,
     pub last_report: Option<u32>,
     pub last_social: Option<u32>,
@@ -586,7 +583,6 @@ impl ActivePlayer {
             unread_messages: 0,
             #[cfg(since_647)]
             email_status: 0,
-            #[cfg(since_530)]
             last_login_ip: None,
             last_report: None,
             last_social: None,
@@ -1520,13 +1516,14 @@ impl ActivePlayer {
         }
     }
 
-    /// Sends LAST_LOGIN_INFO. Before 530 it reports the whole days between
-    /// the previous login (`last_login_date`, from the saved profile) and this
-    /// one (`last_date`), with the loopback address, recovery code 201 (the
-    /// standard welcome screen) and the unread Message Centre messages. From
-    /// 530 it carries the address of the account's last world login, which the
-    /// client looks up, and is not sent when there is none.
+    /// Sends the IPv4 address of the account's last world login. Before 530
+    /// the welcome screen uses the current address on first login and also
+    /// shows the days since login, recovery prompt and unread messages.
     pub fn last_login_info(&mut self) {
+        let Some(ip) = self.last_login_ip else {
+            return;
+        };
+        let ip = u32::from(ip) as i32;
         #[cfg(before_530)]
         {
             let previous = if self.player.last_login_date == 0 {
@@ -1535,7 +1532,7 @@ impl ActivePlayer {
                 self.player.last_login_date
             };
             self.write(LastLoginInfo {
-                ip: 2130706433,
+                ip,
                 login: ((self.player.last_date - previous) / (60 * 60 * 24)) as u16,
                 recovery: 201,
                 messages: self.unread_messages,
@@ -1544,11 +1541,7 @@ impl ActivePlayer {
             });
         }
         #[cfg(since_530)]
-        if let Some(ip) = self.last_login_ip {
-            self.write(LastLoginInfo {
-                login: u32::from(ip) as i32,
-            });
-        }
+        self.write(LastLoginInfo { login: ip });
     }
 
     /// Sets the animation playing on an interface component.
