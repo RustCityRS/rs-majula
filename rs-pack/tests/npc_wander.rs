@@ -1,4 +1,4 @@
-//! Spawned npcs that stand still at 647 say so in their server config.
+//! Spawned npcs keep their authored wander ranges across content imports.
 //!
 //! An npc with no `wanderrange` gets rs-pack's default of 5 and random-walks.
 //! Two sources say which spawned npcs should not:
@@ -7,15 +7,15 @@
 //!   `ModeType.EMPTY`; Bob, the general stores' keepers, the combat dummies are
 //!   all 1), and fishing spots (4 and 5) only relocate;
 //! - 289's own configs, which give an npc its `wanderrange` (0 for Lumbridge's
-//!   cook and Bob): a spawned npc 289 sets one for keeps one at 647.
+//!   cook and Bob): a spawned npc 289 sets one for keeps one at 647 and 742.
 //!
 //! An authored `wanderrange` (any value, sourced in its config) satisfies both.
 //!
 //! ```text
-//! cargo test -p rs-pack --test npc_wander_647
+//! cargo test -p rs-pack --test npc_wander
 //! ```
 
-#![cfg(since_647)]
+#![cfg(any(rev = "289", since_647))]
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -60,13 +60,10 @@ fn npc_keys(dir: &Path) -> BTreeMap<String, BTreeMap<String, String>> {
     out
 }
 
-/// The npc names the 647 map spawns (`maps/n<mx>_<mz>.jm2`: `level x z: name`).
-fn spawned(root: &Path) -> BTreeSet<String> {
+/// The npc names the map spawns (`maps/n<mx>_<mz>.jm2`: `level x z: name`).
+fn spawned(content: &Path) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
-    for entry in fs::read_dir(root.join("content/647/maps"))
-        .unwrap()
-        .flatten()
-    {
+    for entry in fs::read_dir(content.join("maps")).unwrap().flatten() {
         let name = entry.file_name().to_string_lossy().to_string();
         if !(name.starts_with('n') && name.ends_with(".jm2")) {
             continue;
@@ -80,11 +77,12 @@ fn spawned(root: &Path) -> BTreeSet<String> {
     out
 }
 
+#[cfg(since_647)]
 #[test]
 fn npcs_the_cache_marks_still_do_not_wander() {
-    let root = root();
-    let npcs = npc_keys(&root.join("content/647/scripts"));
-    let missing: Vec<_> = spawned(&root)
+    let content = root().join("content/647");
+    let npcs = npc_keys(&content.join("scripts"));
+    let missing: Vec<_> = spawned(&content)
         .into_iter()
         .filter(|name| {
             let Some(keys) = npcs.get(name) else {
@@ -106,18 +104,24 @@ fn npcs_the_cache_marks_still_do_not_wander() {
 
 #[test]
 fn spawned_npcs_keep_289s_wanderrange() {
-    let root = root();
-    let npcs = npc_keys(&root.join("content/647/scripts"));
-    let old = npc_keys(&root.join("content/289/scripts"));
-    let lost: Vec<_> = spawned(&root)
-        .into_iter()
-        .filter(|name| {
-            old.get(name).is_some_and(|k| k.contains_key("wanderrange"))
+    let content = root().join("content");
+    let old = npc_keys(&content.join("289/scripts"));
+    let mut lost = Vec::new();
+    for rev in ["647", "742"] {
+        let dir = content.join(rev);
+        let npcs = npc_keys(&dir.join("scripts"));
+        for name in spawned(&dir) {
+            if old
+                .get(&name)
+                .is_some_and(|k| k.contains_key("wanderrange"))
                 && !npcs
-                    .get(name)
+                    .get(&name)
                     .is_some_and(|k| k.contains_key("wanderrange"))
-        })
-        .collect();
+            {
+                lost.push((rev, name));
+            }
+        }
+    }
     assert!(
         lost.is_empty(),
         "{} spawned npcs lost 289's wanderrange: {:?}",
@@ -126,6 +130,7 @@ fn spawned_npcs_keep_289s_wanderrange() {
     );
 }
 
+#[cfg(since_647)]
 #[test]
 fn lumbridge_keepers_and_dummies_stand_still() {
     let npcs = npc_keys(&root().join("content/647/scripts"));
