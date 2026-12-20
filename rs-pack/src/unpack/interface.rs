@@ -1484,7 +1484,10 @@ mod tests {
     fn if1_and_if3_components_keep_their_cache_bytes() {
         let dir = env::temp_dir().join(format!("rs-majula-if-530-{}", process::id()));
         fs::create_dir_all(&dir).unwrap();
-        let names = AssetNames::load(&dir).unwrap();
+        let pack = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("..")
+            .join(crate::PACK_DIR);
+        let names = AssetNames::load(&pack).unwrap();
         let if1 = vec![
             vec![
                 2, 0, 0, 0, 0, 16, 0, 8, 0, 4, 0, 7, 0, 255, 255, 255, 255, 0, 0, 1, 1, 1, 0, 10,
@@ -1558,8 +1561,14 @@ mod tests {
             )
             .unwrap();
         }
-        assert!(dir.join("interfaces/interface_291.if1").is_file());
-        assert!(dir.join("interfaces/interface_624.if3").is_file());
+        for (id, extension) in [(291, "if1"), (624, "if3")] {
+            let name = names.name("interface", id);
+            assert!(
+                dir.join("interfaces")
+                    .join(format!("{name}.{extension}"))
+                    .is_file()
+            );
+        }
         fs::remove_dir_all(&dir).unwrap();
     }
 }

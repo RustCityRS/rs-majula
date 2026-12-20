@@ -10,6 +10,8 @@ use crate::pack::js5::raw_extension;
 use crate::pack::pack::FileCache;
 #[cfg(before_530)]
 use crate::pack::pack::pack_configs;
+#[cfg(since_530)]
+use crate::pack::pack_registry::PackFile;
 #[cfg(before_530)]
 use crate::pack::pack_registry::{PackRegistry, PackedFile};
 #[cfg(before_530)]
@@ -40,6 +42,8 @@ use rs_io::crc::getcrc;
 use rs_io::jag::{JagCompression, JagFile};
 #[cfg(since_244)]
 use rs_io::js5::Js5LocalCache;
+#[cfg(since_530)]
+use std::collections::BTreeSet;
 #[cfg(before_530)]
 use std::collections::{HashMap, HashSet};
 use std::fs;
@@ -369,7 +373,7 @@ pub fn unpack_all(expected_dir: &Path, output_dir: &Path, pack_dir: &Path) -> an
                 collect_js5_ondemand_crcs(jag, source.cache(), &mut crc_report);
             }
 
-            map::unpack_maps(source.cache(), &version_list, output_dir)?;
+            map::unpack_maps(source.cache(), &version_list, output_dir, pack_dir)?;
             model::unpack_models(source.cache(), output_dir, pack_dir, &model_categories)?;
             model::unpack_anims(source.cache(), output_dir, pack_dir)?;
             song::unpack_midi(source.cache(), &version_list, output_dir, pack_dir)?;
@@ -745,9 +749,6 @@ fn unpack_cache(expected_dir: &Path, output_dir: &Path, pack_dir: &Path) -> Resu
     let config_dir = output_dir.join("scripts");
     fs::create_dir_all(config_dir.join("_unpack"))?;
     let mut results: Vec<StepResult> = Vec::new();
-    info!("Discovering pack registries from cache...");
-    let report = discover_symbols(expected_dir, pack_dir, false)?;
-    info!("  {} registry types processed", report.types.len());
     let mut absent = Vec::new();
     step(&mut results, "archive metadata", || {
         let mut store = Js5LocalCache::open(expected_dir)?;
@@ -755,6 +756,9 @@ fn unpack_cache(expected_dir: &Path, output_dir: &Path, pack_dir: &Path) -> Resu
         absent = groups;
         Ok(format!("{count} archives"))
     });
+    info!("Discovering pack registries from cache...");
+    let report = discover_symbols(expected_dir, pack_dir, false)?;
+    info!("  {} registry types processed", report.types.len());
     if !absent.is_empty() {
         note(
             &mut results,
@@ -765,7 +769,8 @@ fn unpack_cache(expected_dir: &Path, output_dir: &Path, pack_dir: &Path) -> Resu
             ),
         );
     }
-    unpack_configs(&mut results, expected_dir, pack_dir, &config_dir);
+    let categories = unpack_configs(&mut results, expected_dir, pack_dir, &config_dir);
+    symbols::write_categories(pack_dir, categories)?;
     step(&mut results, "clientscripts", || {
         cs2::unpack_cs2_scripts(expected_dir, output_dir, pack_dir).map(|n| format!("{n} scripts"))
     });
@@ -793,21 +798,32 @@ fn unpack_configs(
     cache_dir: &Path,
     pack_dir: &Path,
     config_dir: &Path,
-) {
+) -> BTreeSet<u32> {
     let config_out = config_dir.join("_unpack");
 
-    if let Err(error) = config::unpack_config(cache_dir, &config_out, pack_dir, results) {
-        step(results, "configs", || Err(error));
-    }
+    let categories = config::unpack_config(cache_dir, &config_out, pack_dir, results)
+        .unwrap_or_else(|error| {
+            step(results, "configs", || Err(error));
+            BTreeSet::new()
+        });
 
     step(results, "empty config tables", || {
         let mut store = Js5LocalCache::open(cache_dir)?;
         for &(type_name, group_id, section, _) in CONFIG_EMPTY_TABLES {
             info!("  Unpacking {type_name} (group {group_id})...");
-            unpack_empty_table(&mut store, group_id, type_name, section, &config_out)?;
+            let names = PackFile::load(&pack_dir.join(format!("{type_name}.pack")))?;
+            unpack_empty_table(
+                &mut store,
+                group_id,
+                type_name,
+                section,
+                &names,
+                &config_out,
+            )?;
         }
         Ok(String::new())
     });
+    categories
 }
 
 #[cfg(since_530)]
@@ -816,6 +832,7 @@ fn unpack_empty_table(
     group_id: u32,
     type_name: &str,
     section: &str,
+    names: &PackFile,
     output_dir: &Path,
 ) -> Result<()> {
     let Some(group) = store.read_group(CONFIG, group_id)? else {
@@ -834,7 +851,11 @@ fn unpack_empty_table(
             "{type_name} {} has a body this decoder does not know",
             entry.id
         );
-        writeln!(file, "// {}\n[{section}_{}]\n", entry.id, entry.id)?;
+        let name = names
+            .get_by_id(entry.id)
+            .map(str::to_owned)
+            .unwrap_or_else(|| format!("{section}_{}", entry.id));
+        writeln!(file, "// {}\n[{name}]\n", entry.id)?;
     }
     Ok(())
 }

@@ -1,5 +1,7 @@
 use super::map::{is_locations, is_npc_spawns, is_obj_spawns};
 use crate::pack::names::AssetNames;
+#[cfg(rev = "647")]
+use crate::pack::util::placeholder_prefix;
 use anyhow::{Context, Result};
 
 pub fn convert(text: &str, name: &str, names: &AssetNames, unpack: bool) -> Result<String> {
@@ -64,6 +66,14 @@ pub fn convert(text: &str, name: &str, names: &AssetNames, unpack: bool) -> Resu
                         _ => return Ok(field.to_owned()),
                     };
                     let (id, extra) = field[1..].split_once(';').unwrap_or((&field[1..], ""));
+                    // The 647 terrain files spell underlay_ and overlay_ as flu_ and flo_.
+                    #[cfg(rev = "647")]
+                    let tile = id
+                        .strip_prefix(kind)
+                        .and_then(|s| s.strip_prefix('_'))
+                        .map(|s| format!("{}_{s}", placeholder_prefix(kind)));
+                    #[cfg(rev = "647")]
+                    let id = tile.as_deref().unwrap_or(id);
                     Ok(format!(
                         "{}{}{}",
                         &field[..1],

@@ -1,9 +1,9 @@
 use crate::pack::incremental::{Hash, remember};
 use crate::pack::other::map::encode_jm2;
+use crate::pack::pack_registry::PackFile;
 use crate::pack::util::walk;
 use crate::pack::versionlist::build_version_list;
 use crate::types::OndemandBlobs;
-use crate::unpack::model;
 use crate::versionlist::VersionListMeta;
 use rs_io::gz::gz_compress;
 #[cfg(before_274)]
@@ -20,7 +20,7 @@ pub struct OndemandArtifacts {
     pub blobs: OndemandBlobs,
 }
 
-fn stem_paths(dir: &Path, ext: &str) -> HashMap<String, PathBuf> {
+fn asset_paths(dir: &Path, ext: &str, pack: &PackFile, kind: &str) -> HashMap<u16, PathBuf> {
     let mut map = HashMap::new();
     for path in walk(dir) {
         if path
@@ -28,19 +28,20 @@ fn stem_paths(dir: &Path, ext: &str) -> HashMap<String, PathBuf> {
             .is_some_and(|e| e.eq_ignore_ascii_case(ext))
             && let Some(stem) = path.file_stem().and_then(|s| s.to_str())
         {
-            map.insert(stem.to_string(), path);
+            let id = pack
+                .get_by_debugname(stem)
+                .unwrap_or_else(|| panic!("{} is not registered in {kind}.pack", path.display()));
+            assert!(map.insert(id, path).is_none(), "duplicate {kind} id {id}");
         }
     }
     map
 }
 
-fn warn_missing_referenced_models(
-    model_names: &HashMap<u16, String>,
-    ob2: &HashMap<String, PathBuf>,
-) {
+fn warn_missing_referenced_models(model_names: &PackFile, ob2: &HashMap<u16, PathBuf>) {
     let mut missing: Vec<(u16, &str)> = model_names
+        .id_to_debugname
         .iter()
-        .filter(|&(&id, name)| *name != format!("model_{id}") && !ob2.contains_key(name.as_str()))
+        .filter(|&(&id, name)| *name != format!("model_{id}") && !ob2.contains_key(&id))
         .map(|(&id, name)| (id, name.as_str()))
         .collect();
     missing.sort_unstable();
@@ -82,38 +83,47 @@ fn stage_bulk(
     meta: &VersionListMeta,
 ) -> (OndemandBlobs, Vec<bool>) {
     // idx1: models (.ob2), resolved through their pack name.
-    let model_names = model::load_existing_pack(pack_dir, "model");
-    let ob2 = stem_paths(&content_dir.join("models"), "ob2");
+    let model_names = PackFile::load(&pack_dir.join("model.pack")).unwrap();
+    let ob2 = asset_paths(&content_dir.join("models"), "ob2", &model_names, "model");
     let models = stage(&meta.model_version, &meta.model_crc, "model", false, |id| {
-        let name = model_names.get(&(id as u16))?;
-        fs::read(ob2.get(name)?).ok()
+        fs::read(ob2.get(&(id as u16))?).ok()
     });
     warn_missing_referenced_models(&model_names, &ob2);
 
-    // idx2: anims (.anim), named directly by id.
+    // idx2: animation sets (.anim).
     let anim_dir = content_dir.join("models").join("anim");
+    let sets = PackFile::load(&pack_dir.join("animset.pack")).unwrap();
+    let anim_files = asset_paths(&anim_dir, "anim", &sets, "animset");
     let anims = stage(&meta.anim_version, &meta.anim_crc, "anim", true, |id| {
-        fs::read(anim_dir.join(format!("anim_{id}.anim"))).ok()
+        fs::read(anim_files.get(&(id as u16))?).ok()
     });
 
     // idx3: midi (.mid under songs/ or jingles/); record which ids are jingles.
-    let midi_names = model::load_existing_pack(pack_dir, "midi");
-    let songs = stem_paths(&content_dir.join("songs"), "mid");
-    let jingles = stem_paths(&content_dir.join("jingles"), "mid");
+    let midi_names = PackFile::load(&pack_dir.join("midi.pack")).unwrap();
+    let songs = asset_paths(&content_dir.join("songs"), "mid", &midi_names, "midi");
+    let jingles = asset_paths(&content_dir.join("jingles"), "mid", &midi_names, "midi");
     let mut midi_jingles = vec![false; meta.midi_version.len()];
     let midi = stage(&meta.midi_version, &meta.midi_crc, "midi", true, |id| {
-        let name = midi_names.get(&(id as u16))?;
-        let jingle = jingles.get(name);
+        let jingle = jingles.get(&(id as u16));
         midi_jingles[id] = jingle.is_some();
-        fs::read(songs.get(name).or(jingle)?).ok()
+        fs::read(songs.get(&(id as u16)).or(jingle)?).ok()
     });
 
     // idx4: maps. Each .jm2 square encodes to a land + loc blob, placed at its
     // land_file / loc_file ids so the dat lands in ascending file-id order.
     let maps_dir = content_dir.join("maps");
+    let map_names = PackFile::load(&pack_dir.join("map.pack")).unwrap();
     let mut maps: Vec<Option<Vec<u8>>> = vec![None; meta.map_version.len()];
     for entry in &meta.maps {
-        let path = maps_dir.join(format!("m{}_{}.jm2", entry.map_x(), entry.map_z()));
+        let files = entry.files();
+        for (id, name) in &files {
+            assert_eq!(
+                map_names.get_by_id(*id),
+                Some(name.as_str()),
+                "map.pack must contain {id}={name}"
+            );
+        }
+        let path = maps_dir.join(format!("{}.jm2", files[0].1));
         let Ok(jm2) = fs::read(&path) else {
             warn!(
                 "packing: map m{}_{} is in the version list but missing from content; cache will omit it",

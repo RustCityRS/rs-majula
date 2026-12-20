@@ -6,7 +6,7 @@ use crate::pack::pack::{FileCache, parse_config_sections_cached};
 use crate::pack::pack_registry::{PackRegistry, PackedFile};
 use crate::pack::packed_data::PackedData;
 #[cfg(since_530)]
-use crate::pack::util::placeholder_prefix;
+use crate::pack::util::{lookup_ref, placeholder_prefix};
 use crate::pack::util::{parse_bool, parse_coord, parse_script_var_type, raw_id_error};
 use crate::types::ScriptVarType;
 #[cfg(before_530)]
@@ -181,17 +181,7 @@ pub fn get_param_value_for_type(
             return Some(ParamValue::Int(
                 registry
                     .component_hash(value)
-                    .or_else(|| {
-                        let (interface, component) = value.split_once(':')?;
-                        let interface = registry
-                            .interface
-                            .get_by_debugname(interface)
-                            .map(|id| id as i32)
-                            .or_else(|| interface.strip_prefix("interface_")?.parse().ok())?;
-                        let component: i32 = component.strip_prefix("com_")?.parse().ok()?;
-                        Some((interface << 16) | component)
-                    })
-                    .unwrap_or(-1),
+                    .unwrap_or_else(|| panic!("interface.pack: unregistered component '{value}'")),
             ));
         }
         "component" => &registry.interface,
@@ -210,14 +200,14 @@ pub fn get_param_value_for_type(
         "inv" => &registry.inv,
         "spotanim" => &registry.spotanim,
         "varp" => &registry.varp,
-        "model" => {
-            let id = registry.model.get_by_debugname(value).or_else(|| {
-                value
-                    .strip_prefix("model_")
-                    .and_then(|rest| rest.split('_').next())
-                    .and_then(|id| id.parse().ok())
-            });
-            return Some(ParamValue::Int(id.map_or(-1, |id| id as i32)));
+        #[cfg(before_530)]
+        "model" => &registry.model,
+        #[cfg(since_530)]
+        "model" | "texture" => {
+            let pack = registry.file(kind).unwrap();
+            return Some(ParamValue::Int(
+                lookup_ref(pack, kind, value).map_or(-1, |id| id as i32),
+            ));
         }
         "player_uid" | "npc_uid" => return Some(ParamValue::Int(-1)),
         #[cfg(since_647)]
@@ -235,9 +225,11 @@ pub fn get_param_value_for_type(
         #[cfg(since_647)]
         "chatphrase" => &registry.chatphrase,
         #[cfg(since_530)]
-        "jingle" | "texture" | "vorbis" | "wma" | "maparea" => {
-            return Some(ParamValue::Int(placeholder_id(kind, value).unwrap_or(-1)));
-        }
+        "jingle" => &registry.jingle,
+        #[cfg(since_530)]
+        "vorbis" => &registry.vorbis,
+        #[cfg(since_530)]
+        "wma" | "maparea" => &registry.wma,
         "category" => &registry.category,
         "idkit" => &registry.idk,
         "dbrow" => &registry.dbrow,
@@ -250,9 +242,16 @@ pub fn get_param_value_for_type(
         .and_then(|value| value.strip_suffix('"'))
         .unwrap_or(value);
     let id = pack.get_by_debugname(value).map(|id| id as i32);
-    #[cfg(since_530)]
-    let id = id.or_else(|| placeholder_id(kind, value));
     Some(ParamValue::Int(id.unwrap_or_else(|| {
+        #[cfg(since_530)]
+        if let Some((prefix, suffix)) = value.rsplit_once('_')
+            && (prefix == kind
+                || prefix == placeholder_prefix(kind)
+                || (kind == "namedobj" && prefix == "obj"))
+            && suffix.parse::<u32>().is_ok()
+        {
+            panic!("Unregistered {kind} reference '{value}'");
+        }
         warn_unresolved(kind, value);
         -1
     })))
@@ -264,16 +263,6 @@ fn warn_unresolved(kind: &str, value: &str) {
     if SEEN.lock().unwrap().insert(format!("{kind}:{value}")) {
         warn!("Unknown {kind} '{value}' in a config value: packed as -1");
     }
-}
-
-/// The id in a dump's name for an unnamed config, like `graphic_1807`.
-#[cfg(since_530)]
-fn placeholder_id(kind: &str, value: &str) -> Option<i32> {
-    let (prefix, id) = value.rsplit_once('_')?;
-    let matches = prefix == kind
-        || prefix == placeholder_prefix(kind)
-        || (kind == "namedobj" && prefix == "obj");
-    if matches { id.parse().ok() } else { None }
 }
 
 pub(super) fn resolve_typed_value(value: &str, type_char: u8, registry: &PackRegistry) -> i32 {

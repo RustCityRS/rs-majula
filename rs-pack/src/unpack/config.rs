@@ -356,7 +356,7 @@ pub struct UnpackedPacks {
     pub existing_config_names: HashMap<String, PackFile>,
     pub anim_ids: BTreeSet<u16>,
     pub texture_ids: BTreeSet<u16>,
-    pub category_ids: BTreeSet<u16>,
+    pub category_ids: BTreeSet<PackId>,
     pub cert_objs: HashMap<u16, u16>,
     pub cert_template_id: Option<u16>,
     pub flo_names: HashMap<u16, String>,
@@ -461,12 +461,11 @@ impl UnpackedPacks {
             .map(str::to_owned)
             .unwrap_or_else(|| {
                 let placeholder = format!("{}_{id}", placeholder_prefix(kind));
-                // Another id going by this placeholder would take it when packed.
-                if self.config_id(kind, &placeholder).is_some() {
-                    id.to_string()
-                } else {
-                    placeholder
-                }
+                assert!(
+                    self.config_id(kind, &placeholder).is_none(),
+                    "{kind}.pack: {placeholder} already names a different id"
+                );
+                placeholder
             });
         if name.contains(',') {
             format!("\"{name}\"")
@@ -475,19 +474,17 @@ impl UnpackedPacks {
         }
     }
 
-    #[cfg(all(since_530, before_647))]
-    pub fn cursor(&self, id: TypeId) -> String {
-        id.raw().to_string()
-    }
-
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub fn cursor(&self, id: TypeId) -> String {
         self.reference("cursor", id)
     }
 
     /// A value of a script type as the dumps print it.
     #[cfg(since_530)]
-    pub fn typed_value(&self, ty: &str, value: i32) -> String {
+    pub fn typed_value(&mut self, ty: &str, value: i32) -> String {
+        if ty == "category" && value >= 0 {
+            self.category_ids.insert(value as u32);
+        }
         match ty {
             "int" | "long" => value.to_string(),
             "boolean" => match value {
@@ -519,12 +516,13 @@ impl UnpackedPacks {
                     None => format!("{name}:com_{component}"),
                 }
             }
-            "texture" | "wma" => format!("{ty}_{value}"),
+            "texture" => format!("{ty}_{value}"),
             _ => {
                 let kind = match ty {
                     "graphic" => "sprites",
                     "idkit" => "idk",
                     "mapelement" => "mel",
+                    "maparea" => "wma",
                     "namedobj" => "obj",
                     other => other,
                 };
@@ -724,7 +722,7 @@ fn multi_lines(
 #[cfg(since_530)]
 fn emit_param_list(
     params: &[(TypeId, ParamValue)],
-    packs: &UnpackedPacks,
+    packs: &mut UnpackedPacks,
 ) -> Vec<(u8, String, String)> {
     params
         .iter()
@@ -735,8 +733,8 @@ fn emit_param_list(
                 .unwrap_or_else(|| format!("param_{}", key.raw()));
             let value = match value {
                 ParamValue::Int(value) => {
-                    let ty = packs.param_types.get(&key.raw());
-                    packs.typed_value(ty.map_or("int", String::as_str), *value)
+                    let ty = packs.param_types.get(&key.raw()).cloned();
+                    packs.typed_value(ty.as_deref().unwrap_or("int"), *value)
                 }
                 ParamValue::String(value) => value.to_string(),
             };
@@ -1109,7 +1107,7 @@ pub(super) fn unpack_config(
     output_dir: &Path,
     pack_dir: &Path,
     results: &mut Vec<StepResult>,
-) -> anyhow::Result<()> {
+) -> anyhow::Result<BTreeSet<u32>> {
     let mut store = Js5LocalCache::open(cache_dir)?;
     let mut packs = UnpackedPacks::new();
     packs.load_existing_names(pack_dir);
@@ -1218,7 +1216,7 @@ pub(super) fn unpack_config(
             Ok(format!("{count} configs"))
         });
     }
-    Ok(())
+    Ok(packs.category_ids)
 }
 #[cfg(before_530)]
 fn rename_loc_model(name: &str, shape: u8) -> &str {
@@ -1274,7 +1272,7 @@ fn recol_value(value: u16, other: u16, reverse_hsl: &HashMap<u16, u16>) -> u16 {
 }
 
 #[cfg(since_530)]
-fn emit_params(data: &[u8], packs: &UnpackedPacks) -> Vec<(u8, String, String)> {
+fn emit_params(data: &[u8], packs: &mut UnpackedPacks) -> Vec<(u8, String, String)> {
     let mut buf = Packet::from(data.to_vec());
     let params: Vec<_> = (0..buf.g1())
         .map(|_| ParamType::decode_param(&mut buf))
@@ -1392,6 +1390,17 @@ mod tests {
                 ("debugname".into(), "x".into())
             ]
         );
+    }
+
+    #[cfg(since_530)]
+    #[test]
+    fn world_map_values_use_the_area_registry() {
+        let mut packs = UnpackedPacks::new();
+        packs
+            .existing_config_names
+            .insert("wma".into(), PackFile::parse("12=zanaris\n"));
+        assert_eq!(packs.typed_value("wma", 12), "zanaris");
+        assert_eq!(packs.typed_value("maparea", 12), "zanaris");
     }
 
     #[cfg(since_530)]

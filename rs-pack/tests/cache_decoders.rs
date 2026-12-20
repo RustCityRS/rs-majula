@@ -677,7 +677,7 @@ fn bas_anims_keep_their_names_weights_and_order() {
     fs::create_dir_all(&path).unwrap();
     fs::write(
         path.join("seq.pack"),
-        "737=human_climbing\n738=human_climbing_ready\n",
+        "737=human_climbing\n738=human_climbing_ready\n60000=seq_60000\n",
     )
     .unwrap();
     fs::write(path.join("bas.pack"), "0=bas_0\n").unwrap();
@@ -736,6 +736,7 @@ fn particles_keep_their_keys_in_cache_order_and_repeats() {
     fs::create_dir_all(path.join("_unpack")).unwrap();
     fs::write(path.join("particleemitter.pack"), "0=pem_0\n").unwrap();
     fs::write(path.join("particleeffector.pack"), "0=pef_0\n1=pef_1\n").unwrap();
+    fs::write(path.join("texture.pack"), "816=material_816\n").unwrap();
     fs::write(
         path.join("_unpack/all.particleemitter"),
         "// 0\n[pem_0]\nspeedcontrol=2,-6\nlinkcolourchannels=no\nlocaleffectors=pef_1,pef_0\n\
@@ -826,6 +827,11 @@ fn billboards_keep_their_keys_in_cache_order() {
     let path = Path::new(env!("CARGO_TARGET_TMPDIR")).join("billboards");
     let _ = fs::remove_dir_all(&path);
     fs::create_dir_all(path.join("_unpack")).unwrap();
+    fs::write(
+        path.join("texture.pack"),
+        "3=material_3\n735=material_735\n",
+    )
+    .unwrap();
     fs::write(
         path.join("billboard.pack"),
         "0=billboard_0\n2=billboard_2\n",
@@ -921,7 +927,11 @@ fn client_var_tables_write_their_opcodes() {
          // 0\n[varc_3]\ntype=string\n\n// 1\n[varc_4]\ntype=string\nscope=perm\n",
     )
     .unwrap();
-    fs::write(path.join("varclansetting.pack"), "0=a\n1=b\n").unwrap();
+    fs::write(
+        path.join("varclansetting.pack"),
+        "0=a\n1=b\n3=varclansetting_3\n",
+    )
+    .unwrap();
     fs::write(
         path.join("_unpack/all.varclansetting"),
         "[a]\ntype=long\n\n[b]\ntype=byte:0x01\nbasevar=varclansetting_3\nstartbit=4\nendbit=5\n",

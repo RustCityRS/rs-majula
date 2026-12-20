@@ -46,8 +46,12 @@ pub fn pack_sounds(registry: &PackRegistry, content_dir: &Path, pack_dir: &Path)
         if f.extension()
             .is_some_and(|ext| ext.eq_ignore_ascii_case("synth"))
             && let Some(stem) = f.file_stem().and_then(|s| s.to_str())
-            && pack.get_by_debugname(stem).is_some()
         {
+            assert!(
+                pack.get_by_debugname(stem).is_some(),
+                "{} is not registered in synth.pack",
+                f.display()
+            );
             name_to_file.insert(stem.to_string(), f);
         }
     }
@@ -56,9 +60,9 @@ pub fn pack_sounds(registry: &PackRegistry, content_dir: &Path, pack_dir: &Path)
     let mut count = 0;
 
     for &id in &order {
-        let Some(name) = pack.get_by_id(id) else {
-            continue;
-        };
+        let name = pack
+            .get_by_id(id)
+            .unwrap_or_else(|| panic!("missing synth.pack entry {id}"));
         let Some(path) = name_to_file.get(name) else {
             continue;
         };

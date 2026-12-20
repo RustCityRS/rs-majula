@@ -674,7 +674,8 @@ pub fn unpack_anims(
     // Seed with the frames config already named (those referenced by seqs), then
     // add every frame declared in an anim set head.
     let mut frame_names = load_existing_pack(pack_dir, "anim");
-    let mut written = 0;
+    let set_names = load_existing_pack(Path::new(PACK_DIR), "animset");
+    let mut sets = Vec::with_capacity(count);
 
     for set_id in 0..count {
         let Some(set) = cache
@@ -685,8 +686,12 @@ pub fn unpack_anims(
         else {
             continue;
         };
-        fs::write(anim_dir.join(format!("anim_{set_id}.anim")), &set)?;
-        written += 1;
+        let name = set_names
+            .get(&(set_id as u16))
+            .cloned()
+            .unwrap_or_else(|| format!("anim_{set_id}"));
+        fs::write(anim_dir.join(format!("{name}.anim")), &set)?;
+        sets.push(format!("{set_id}={name}\n"));
 
         for frame_id in anim_set_frame_ids(&set) {
             frame_names
@@ -695,6 +700,7 @@ pub fn unpack_anims(
         }
     }
 
+    fs::write(pack_dir.join("animset.pack"), sets.concat())?;
     let max_frame = frame_names.keys().copied().max().unwrap_or(0);
     let mut anim_pack = Vec::with_capacity(max_frame as usize + 1);
     for id in 0..=max_frame {
@@ -709,7 +715,7 @@ pub fn unpack_anims(
     let base_pack: Vec<String> = (0..count).map(|id| format!("{id}=base_{id}")).collect();
     fs::write(pack_dir.join("base.pack"), base_pack.join("\n") + "\n")?;
 
-    debug!("Unpacked {written} anim sets");
+    debug!("Unpacked {} anim sets", sets.len());
     Ok(())
 }
 

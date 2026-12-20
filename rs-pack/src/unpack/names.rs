@@ -1,3 +1,4 @@
+use crate::pack::names::is_placeholder;
 use anyhow::{Context, Result, ensure};
 use rs_io::stringtools::hash32;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -41,7 +42,7 @@ pub fn recover(
         if hash != -1
             && known
                 .get(&id)
-                .is_none_or(|name| name == &format!("{kind}_{id}"))
+                .is_none_or(|name| is_placeholder(kind, name, id))
         {
             targets.entry(hash).or_default().push(id);
         }

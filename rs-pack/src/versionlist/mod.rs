@@ -21,6 +21,14 @@ impl MapEntry {
     pub fn map_z(&self) -> u8 {
         self.mapsquare as u8
     }
+
+    pub(crate) fn files(&self) -> [(u16, String); 2] {
+        let (x, z) = (self.map_x(), self.map_z());
+        [
+            (self.land_file, format!("m{x}_{z}")),
+            (self.loc_file, format!("l{x}_{z}")),
+        ]
+    }
 }
 
 #[derive(Debug, Default)]

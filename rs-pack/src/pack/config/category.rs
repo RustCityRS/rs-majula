@@ -10,11 +10,11 @@ pub fn pack_categories(registry: &PackRegistry) -> anyhow::Result<PackedData> {
     let mut server = PackedData::new(category.max);
 
     for id in 0..category.max {
-        server.start_entry();
-
         let Some(debugname) = category.get_by_id(id) else {
-            panic!("Unknown category id: {}", id);
+            server.skip_entry();
+            continue;
         };
+        server.start_entry();
 
         // 1
         server.p1(1);

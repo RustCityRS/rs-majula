@@ -1,10 +1,15 @@
 use crate::archive;
-use crate::pack::names::{AssetNames, archive_name};
+use crate::pack::names::{
+    AssetNames, archive_name, asset_placeholder, is_placeholder, trigger_hash,
+};
 #[cfg(all(since_530, before_647))]
 use crate::pack::other::worldmap_layers::{self, DETAILS, LAYERS, SQUARE};
 use crate::pack::other::{asset, material};
 #[cfg(since_647)]
 use crate::pack::other::{wma, worldmap_source};
+#[cfg(since_647)]
+use crate::pack::pack_registry::PackFile;
+use crate::unpack::symbols::write_categories;
 use anyhow::{Context, Result, ensure};
 #[cfg(since_647)]
 use rs_io::js5::Entry;
@@ -12,9 +17,10 @@ use rs_io::js5::Js5LocalCache;
 #[cfg(all(since_530, before_647))]
 use rs_io::js5::encode_group_entries;
 use rs_io::stringtools::hash32;
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fmt::Write;
 use std::fs;
+use std::io::ErrorKind;
 use std::path::Path;
 
 /// Writes every archive's versions and file ids, and gives the archive count
@@ -98,6 +104,10 @@ pub fn unpack_metadata(
         }
         fs::write(pack_dir.join(format!("{name}.hashes")), text)?;
     }
+    #[cfg(since_647)]
+    if store.index(archive::WORLDMAP).is_some() {
+        write_map_names(store, pack_dir)?;
+    }
     Ok((count, absent_groups))
 }
 
@@ -108,8 +118,10 @@ pub fn unpack_metadata(
 /// where its name goes.
 fn match_names(pack_dir: &Path, kind: &str, hashes: &BTreeMap<u32, i32>) -> Result<()> {
     let path = pack_dir.join(format!("{kind}.pack"));
-    let Ok(text) = fs::read_to_string(&path) else {
-        return Ok(());
+    let text = match fs::read_to_string(&path) {
+        Ok(text) => text,
+        Err(error) if error.kind() == ErrorKind::NotFound => String::new(),
+        Err(error) => return Err(error.into()),
     };
     let previous: HashMap<u32, i32> = fs::read_to_string(pack_dir.join(format!("{kind}.hashes")))
         .unwrap_or_default()
@@ -136,16 +148,43 @@ fn match_names(pack_dir: &Path, kind: &str, hashes: &BTreeMap<u32, i32>) -> Resu
             names.insert(id, name);
         }
     }
+    let scripts = if kind == "clientscript" {
+        let categories: BTreeSet<_> = names
+            .iter()
+            .filter_map(|(id, name)| {
+                let subject = (*hashes.get(id)? as u32 >> 10).checked_sub(1 << 16)?;
+                name.ends_with(&format!(",_category_{subject}]"))
+                    .then_some(subject)
+            })
+            .collect();
+        if !categories.is_empty() {
+            write_categories(pack_dir, categories)?;
+        }
+        Some(AssetNames::load(pack_dir)?)
+    } else {
+        None
+    };
     let mut by_hash = HashMap::new();
     for (&id, &name) in &names {
-        by_hash.insert(hash32(&name.to_lowercase()), (id, name));
-        if let Some(&hash) = previous.get(&id) {
+        let hash = scripts
+            .as_ref()
+            .and_then(|packs| trigger_hash(packs, name))
+            .unwrap_or_else(|| hash32(&name.to_lowercase()));
+        by_hash.insert(hash, (id, name));
+        if let Some(&hash) = previous.get(&id).filter(|&&hash| hash != -1) {
             by_hash.entry(hash).or_insert((id, name));
         }
     }
     let found: Vec<(u32, Option<(u32, &str)>)> = hashes
         .iter()
-        .map(|(&id, hash)| (id, by_hash.get(hash).copied()))
+        .map(|(&id, hash)| {
+            let found = if *hash == -1 {
+                names.get(&id).map(|&name| (id, name))
+            } else {
+                by_hash.get(hash).copied()
+            };
+            (id, found)
+        })
         .collect();
     let moved: HashSet<u32> = found
         .iter()
@@ -153,19 +192,24 @@ fn match_names(pack_dir: &Path, kind: &str, hashes: &BTreeMap<u32, i32>) -> Resu
         .collect();
     let mut matched = String::new();
     for (id, name) in found {
-        let from = match name {
-            Some((from, name)) => {
-                writeln!(matched, "{id}={name}")?;
-                from
-            }
-            None if moved.contains(&id) => continue,
-            None => id,
-        };
+        let from = name.map_or(id, |(from, _)| from);
+        if let Some((_, name)) =
+            name.filter(|&(_, name)| from == id || !is_placeholder(kind, name, from))
+        {
+            writeln!(matched, "{id}={name}")?;
+        } else if let Some(name) = names.get(&id).filter(|name| is_placeholder(kind, name, id)) {
+            writeln!(matched, "{id}={name}")?;
+        } else {
+            writeln!(matched, "{id}={}", asset_placeholder(kind, id))?;
+        }
+        if name.is_none() && moved.contains(&id) {
+            continue;
+        }
         for child in children.get(&from).into_iter().flatten() {
             writeln!(matched, "{id}:{child}")?;
         }
     }
-    if matched != text {
+    if matched != text || !path.exists() {
         fs::write(path, matched)?;
     }
     Ok(())
@@ -177,10 +221,6 @@ pub fn unpack_archive(
     pack_dir: &Path,
     content_dir: &Path,
 ) -> Result<u32> {
-    #[cfg(since_647)]
-    if aid == archive::WORLDMAP {
-        write_map_names(store, pack_dir)?;
-    }
     let names = AssetNames::load(pack_dir)?;
     let format = archive::archive_format(aid).context("Unknown asset archive")?;
     let extension = asset::extension(aid).context("Unknown editable asset format")?;
@@ -292,14 +332,22 @@ pub fn unpack_materials(
 /// and names the archive groups that hash to a map's own name or its elements group.
 #[cfg(since_647)]
 fn write_map_names(store: &mut Js5LocalCache, pack_dir: &Path) -> Result<()> {
-    let names = AssetNames::load(pack_dir)?;
     let kind = archive_name(archive::WORLDMAP);
-    let details = names.id(kind, wma::DETAILS)?;
+    let details = store
+        .index(archive::WORLDMAP)
+        .and_then(|table| {
+            table
+                .groups
+                .iter()
+                .find(|group| group.name_hash == hash32(wma::DETAILS))
+        })
+        .context("Missing world map details")?
+        .id;
     let group = store
         .read_group(archive::WORLDMAP, details)?
         .context("Missing world map details")?;
     let mut text = String::new();
-    let mut candidates = HashMap::new();
+    let mut candidates = HashMap::from([(hash32(wma::DETAILS), wma::DETAILS.to_owned())]);
     for entry in &group.entries {
         let map = wma::decode_details(entry.data());
         writeln!(text, "{}={}", entry.id, map.group)?;
@@ -313,27 +361,21 @@ fn write_map_names(store: &mut Js5LocalCache, pack_dir: &Path) -> Result<()> {
     }
 
     let path = pack_dir.join(format!("{kind}.pack"));
-    let mut text = fs::read_to_string(&path).unwrap_or_default();
-    let known: HashSet<u32> = text
-        .lines()
-        .filter_map(|line| line.split_once('=')?.0.parse().ok())
-        .collect();
+    let mut text = String::new();
+    let names = PackFile::load(&path)?;
     let table = store
         .index(archive::WORLDMAP)
         .context("Missing world map table")?;
-    let mut added = false;
     for info in &table.groups {
-        if let Some(name) = candidates.get(&info.name_hash)
-            && !known.contains(&info.id)
+        let mut name = names.get_by_id(info.id).context("Missing world map name")?;
+        if is_placeholder(kind, name, info.id)
+            && let Some(candidate) = candidates.get(&info.name_hash)
         {
-            if !text.is_empty() && !text.ends_with('\n') {
-                text.push('\n');
-            }
-            writeln!(text, "{}={name}", info.id)?;
-            added = true;
+            name = candidate;
         }
+        writeln!(text, "{}={name}", info.id)?;
     }
-    if added {
+    if fs::read_to_string(&path)? != text {
         fs::write(path, text)?;
     }
     Ok(())
@@ -484,7 +526,7 @@ fn unpack_world_map_layers(
         let mut text = String::new();
         let mut parts: HashMap<_, u32> = HashMap::new();
         for entry in &group.entries {
-            writeln!(text, "[{}]", names.name("file", entry.id))?;
+            writeln!(text, "[{}]", names.name("worldmap_file", entry.id))?;
             match format {
                 DETAILS => text.push_str(&worldmap_layers::unpack_details(entry.data(), names)?.1),
                 "label" => text.push_str(&worldmap_layers::unpack_label(entry.data(), names)?),
@@ -534,4 +576,44 @@ fn unpack_world_map_layers(
         );
     }
     Ok(groups.len() as u32)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::process;
+
+    #[test]
+    fn unknown_groups_keep_explicit_entries_without_filling_gaps() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../target/unit-scratch/match-names")
+            .join(process::id().to_string());
+        fs::create_dir_all(&dir).unwrap();
+        for (kind, before, after) in [
+            ("songs", "0=theme\n", "0=songs_0\n4=theme\n"),
+            ("sprites", "", "0=graphic_0\n4=graphic_4\n"),
+            (
+                "interface",
+                "0=theme\n0:3=button\n",
+                "0=interface_0\n4=theme\n4:3=button\n",
+            ),
+            (
+                "clientscript",
+                "0=[proc,script0]\n",
+                "0=[proc,script0]\n4=[proc,clientscript_4]\n",
+            ),
+        ] {
+            let path = dir.join(format!("{kind}.pack"));
+            if !before.is_empty() {
+                fs::write(&path, before).unwrap();
+            }
+            let hashes = BTreeMap::from([(0, hash32("unknown")), (4, hash32("theme"))]);
+            for _ in 0..2 {
+                match_names(&dir, kind, &hashes).unwrap();
+                assert_eq!(fs::read_to_string(&path).unwrap(), after);
+            }
+            fs::remove_file(path).unwrap();
+        }
+        fs::remove_dir(dir).unwrap();
+    }
 }

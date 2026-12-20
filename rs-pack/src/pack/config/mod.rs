@@ -127,6 +127,17 @@ pub fn pack_empty_table(source_dir: &Path, type_name: &str, pack: &PackFile) -> 
 }
 
 #[cfg(since_530)]
+pub(super) const STRIDED_ARCHIVES: &[(u8, &str, u32)] = &[
+    (archive::CONFIG_LOC, "loc", 256),
+    (archive::CONFIG_ENUM, "enum", 256),
+    (archive::CONFIG_NPC, "npc", 128),
+    (archive::CONFIG_OBJ, "obj", 256),
+    (archive::CONFIG_SEQ, "seq", 128),
+    (archive::CONFIG_SPOTANIM, "spotanim", 256),
+    (archive::CONFIG_VARPBIT, "varpbit", 1024),
+];
+
+#[cfg(since_530)]
 pub fn pack_archives(
     store: &mut PackedCache,
     config: &HashMap<String, PackedFile>,
@@ -184,15 +195,7 @@ pub fn pack_archives(
     write_config_archive(store, archive::QUICKCHAT, versions, quickchat)?;
     write_config_archive(store, archive::QUICKCHAT_GLOBAL, versions, global)?;
 
-    for &(aid, name, stride) in &[
-        (archive::CONFIG_LOC, "loc", 256),
-        (archive::CONFIG_ENUM, "enum", 256),
-        (archive::CONFIG_NPC, "npc", 128),
-        (archive::CONFIG_OBJ, "obj", 256),
-        (archive::CONFIG_SEQ, "seq", 128),
-        (archive::CONFIG_SPOTANIM, "spotanim", 256),
-        (archive::CONFIG_VARPBIT, "varpbit", 1024),
-    ] {
+    for &(aid, name, stride) in STRIDED_ARCHIVES {
         let entries = read_config_entries(config, name)?;
         if entries.is_empty() {
             continue;

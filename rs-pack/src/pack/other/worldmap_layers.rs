@@ -339,6 +339,9 @@ mod tests {
     fn world_map_files_keep_their_cache_bytes() {
         let dir = env::temp_dir().join(format!("rs-majula-worldmap-530-{}", process::id()));
         fs::create_dir_all(dir.join("main")).unwrap();
+        fs::write(dir.join("flu.pack"), "47=underlay_47\n").unwrap();
+        fs::write(dir.join("flo.pack"), "41=overlay_41\n170=overlay_170\n").unwrap();
+        fs::write(dir.join("loc.pack"), "1=loc_1\n738=loc_738\n").unwrap();
         let names = AssetNames::load(&dir).unwrap();
         let path = dir.join("main.worldmap");
         let details = b"main\0RuneScape surface\0\x00\x32\x00\x32\xff\xff\xff\xff\x01\x4b\x01\x08\x00\x09\xc0\x0f\x3f\x10\x3f";

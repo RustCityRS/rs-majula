@@ -29,9 +29,9 @@ pub fn pack_file(
 
 pub fn entry_kind(aid: u8, gid: u32) -> Option<&'static str> {
     match (aid, gid) {
-        #[cfg(since_647)]
+        #[cfg(rev = "647")]
         (archive::LOADING_SCREENS, 1) => Some("screen"),
-        (archive::WORLDMAP, _) => Some("file"),
+        (archive::WORLDMAP, _) => Some("worldmap_file"),
         _ => None,
     }
 }

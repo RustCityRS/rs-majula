@@ -37,6 +37,9 @@ fn roundtrip<T: CacheType>(
     fs::write(path.join(format!("{kind}.pack")), "0=sample\n").unwrap();
     fs::write(path.join("seq.pack"), "321=animation_321\n").unwrap();
     fs::write(path.join("texture.pack"), "7=material_seven\n").unwrap();
+    if kind == "particleemitter" {
+        fs::write(path.join("particleeffector.pack"), "7=pef_7\n257=pef_257\n").unwrap();
+    }
     let mut packs = UnpackedPacks::new();
     packs.load_existing_names(&path);
     let props = decode_record(

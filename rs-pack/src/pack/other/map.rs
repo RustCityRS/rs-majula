@@ -591,7 +591,7 @@ pub fn pack_archive(
     let map_dirs = source_dirs(content_dir);
     let sources = squares(&map_dirs);
 
-    let map_pack = PackFile::load(&pack_dir.join("map.pack")).unwrap_or_else(|_| PackFile::empty());
+    let map_pack = PackFile::load(&pack_dir.join("map.pack"))?;
 
     let keys_candidates = [content_dir.join("keys.json")];
     let (xtea_keys, keys_dep) = if let Some(path) = keys_candidates.iter().find(|p| p.exists()) {

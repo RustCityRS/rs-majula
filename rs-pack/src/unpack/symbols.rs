@@ -24,6 +24,8 @@
 //! hatch for regenerating from the cache after a rename.
 use crate::archive;
 use crate::cache::loader;
+use crate::cache::midi::MIDI_JINGLE_BASE;
+use crate::pack::names::{archive_name, asset_placeholder};
 #[cfg(since_530)]
 use crate::pack::util::placeholder_prefix;
 use anyhow::{Context, Result, ensure};
@@ -82,15 +84,61 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
     report.record("npc", generate_npc_pack(&mut cache, pack_dir, force)?);
     report.record("loc", generate_loc_pack(&mut cache, pack_dir, force)?);
 
-    // Animation frames + skeleton bases (one entry per group).
-    report.record(
-        "anim",
-        generate_auto_pack_per_group(&mut cache, pack_dir, "anim", archive::ANIMS, force)?,
-    );
-    report.record(
-        "base",
-        generate_auto_pack_per_group(&mut cache, pack_dir, "base", archive::BASES, force)?,
-    );
+    for aid in [
+        archive::ANIMS,
+        archive::BASES,
+        archive::MODELS,
+        archive::TEXTURES,
+        archive::INSTRUMENTS,
+        #[cfg(since_742)]
+        archive::CUTSCENES,
+        archive::SYNTH,
+        archive::VORBIS,
+        archive::JINGLES,
+        #[cfg(before_647)]
+        archive::CLIENTSCRIPT,
+        #[cfg(since_647)]
+        archive::DEFAULTS,
+    ] {
+        report.record(
+            archive_name(aid),
+            generate_auto_pack_per_group(&cache, pack_dir, aid, force)?,
+        );
+    }
+    let mut children: BTreeMap<_, BTreeSet<_>> = BTreeMap::new();
+    for aid in [
+        archive::WORLDMAP,
+        #[cfg(since_647)]
+        archive::LOADING_SCREENS,
+    ] {
+        let index = cache.index(aid).context("Missing archive index")?;
+        for group in &index.groups {
+            if let Some(kind) = crate::pack::other::asset::entry_kind(aid, group.id) {
+                children
+                    .entry(kind)
+                    .or_default()
+                    .extend(group.files.iter().map(|file| file.id));
+            }
+        }
+    }
+    for (kind, ids) in children {
+        report.record(kind, write_auto_pack(pack_dir, kind, ids, force)?);
+    }
+    report.record("midi", generate_midi_pack(&cache, pack_dir, force)?);
+    #[cfg(since_647)]
+    {
+        let names = load_existing_pack(&pack_dir.join("shaders.pack"));
+        for group in &cache
+            .index(archive::SHADERS)
+            .context("Missing shader table")?
+            .groups
+        {
+            let name = names.get(&group.id).context("Missing shader group name")?;
+            let kind = format!("shaders_{name}");
+            let ids = group.files.iter().map(|file| file.id);
+            report.record(&kind, write_auto_pack(pack_dir, &kind, ids, force)?);
+        }
+    }
 
     // Multi-group archives — auto-named.
     report.record(
@@ -368,37 +416,10 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
         }
     }
 
-    // Synth (sound effects). Archive 4 holds one sound per group (file 0 only),
-    // and the wire id sent by SOUND_SYNTH is the raw group id as a u16 — so the
-    // pack id must equal the group id (stride 1), not a stride-256 encoding.
-    report.record(
-        "synth",
-        generate_auto_pack_stride(&mut cache, pack_dir, "synth", archive::SYNTH, 1, force)?,
-    );
-    report.record("vorbis", generate_vorbis_pack(&cache, pack_dir, force)?);
-
-    report.record(
-        "sprites",
-        generate_auto_pack_stride(&mut cache, pack_dir, "sprites", archive::SPRITES, 1, force)?,
-    );
-
     // Interface / component.
-    let (iface_report, comp_report) = generate_interface_packs(&mut cache, pack_dir, force)?;
+    let (iface_report, comp_report) = generate_interface_packs(&cache, pack_dir, force)?;
     report.record("interface", iface_report);
     report.record("component", comp_report);
-
-    // Font metrics.
-    report.record(
-        "fontmetrics",
-        generate_auto_pack_stride(
-            &mut cache,
-            pack_dir,
-            "fontmetrics",
-            archive::FONTMETRICS,
-            256,
-            force,
-        )?,
-    );
 
     // Server-side content configs — only create if missing.
     // These are hand-maintained by RuneScript content authors.
@@ -734,62 +755,21 @@ fn generate_loc_pack(
 
 /// Generate a pack file with one entry per group (for archives where each group = one entity).
 fn generate_auto_pack_per_group(
-    cache: &mut Js5LocalCache,
+    cache: &Js5LocalCache,
     pack_dir: &Path,
-    type_name: &str,
-    archive_id: u8,
+    aid: u8,
     force: bool,
 ) -> Result<TypeReport> {
-    let pack_path = pack_dir.join(format!("{}.pack", type_name));
-    let existing = load_existing_pack(&pack_path);
-    let mut file = File::create(&pack_path)?;
-    let group_count = cache.group_id_limit(archive_id).unwrap_or(0);
-    let mut report = TypeReport::default();
-
-    for gid in 0..group_count {
-        if cache
-            .read_raw_group_bytes(archive_id, gid)
-            .ok()
-            .flatten()
-            .is_none()
-        {
-            continue;
-        }
-        if let Some(name) = existing.get(&gid) {
-            if should_preserve(name, type_name, gid, force) {
-                writeln!(file, "{}={}", gid, name)?;
-                report.preserved += 1;
-                report.total += 1;
-                continue;
-            }
-        }
-        writeln!(file, "{}={}_{}", gid, type_name, gid)?;
-        report.added += 1;
-        report.total += 1;
-    }
-
-    // Preserve out-of-cache hand-added entries, as the other writers do.
-    for (id, name) in &existing {
-        let in_cache = *id < group_count
-            && cache
-                .read_raw_group_bytes(archive_id, *id)
-                .ok()
-                .flatten()
-                .is_some();
-        if !in_cache && should_preserve(name, type_name, *id, force) {
-            writeln!(file, "{}={}", id, name)?;
-            report.preserved += 1;
-            report.total += 1;
-        }
-    }
-
-    if report.total > 0 {
-        info!(
-            "  {}.pack: {} entries (auto-named)",
-            type_name, report.total
-        );
-    }
-    Ok(report)
+    let kind = archive_name(aid);
+    let index = cache
+        .index(aid)
+        .with_context(|| format!("Missing {kind} archive index"))?;
+    write_auto_pack(
+        pack_dir,
+        kind,
+        index.groups.iter().map(|group| group.id),
+        force,
+    )
 }
 
 fn generate_auto_pack_stride(
@@ -857,16 +837,18 @@ fn generate_auto_pack_stride(
     Ok(report)
 }
 
-fn generate_vorbis_pack(cache: &Js5LocalCache, pack_dir: &Path, force: bool) -> Result<TypeReport> {
-    let index = cache
-        .index(archive::VORBIS)
-        .context("Missing Vorbis archive index")?;
-    write_auto_pack(
-        pack_dir,
-        "vorbis",
-        index.groups.iter().map(|group| group.id),
-        force,
-    )
+fn generate_midi_pack(cache: &Js5LocalCache, pack_dir: &Path, force: bool) -> Result<TypeReport> {
+    let songs = cache.index(archive::SONGS).context("Missing song table")?;
+    let jingles = cache
+        .index(archive::JINGLES)
+        .context("Missing jingle table")?;
+    let ids = songs.groups.iter().map(|group| group.id).chain(
+        jingles
+            .groups
+            .iter()
+            .map(|group| MIDI_JINGLE_BASE as u32 + group.id),
+    );
+    write_auto_pack(pack_dir, "midi", ids, force)
 }
 
 /// Quickchat ids span both archives; the global ones start at `QUICKCHAT_GLOBAL_FIRST`.
@@ -910,7 +892,12 @@ fn write_auto_pack(
                 report.preserved += 1;
             }
             _ => {
-                writeln!(file, "{id}={type_name}_{id}")?;
+                let name = if type_name == "midi" && id >= MIDI_JINGLE_BASE as u32 {
+                    asset_placeholder("jingle", id - MIDI_JINGLE_BASE as u32)
+                } else {
+                    asset_placeholder(type_name, id)
+                };
+                writeln!(file, "{id}={name}")?;
                 report.added += 1;
             }
         }
@@ -1044,34 +1031,39 @@ fn generate_category_pack(cache: &mut Js5LocalCache, pack_dir: &Path) -> Result<
 
     let items = loader::load_all_objs(cache, true)?;
     for item in items.types.iter() {
-        if let Some(category) = item.category.filter(|category| category.raw() > 0) {
+        if let Some(category) = item.category.filter(|category| !category.is_null()) {
             categories.insert(category.raw());
         }
     }
 
     let locs = loader::load_all_locs(cache)?;
     for loc in locs.types.iter() {
-        if let Some(category) = loc.category.filter(|category| category.raw() > 0) {
+        if let Some(category) = loc.category.filter(|category| !category.is_null()) {
             categories.insert(category.raw());
         }
     }
 
-    // The server's category table packs every id up to the last one.
-    let last = load_existing_pack(&pack_dir.join("category.pack"))
-        .into_keys()
-        .chain(categories.iter().copied())
-        .max();
-    let entries: Vec<(u32, String)> = last.map_or(Vec::new(), |last| {
-        (0..=last)
-            .map(|id| (id, format!("category_{id}")))
-            .collect()
-    });
-    write_entity_pack(&pack_dir.join("category.pack"), &entries, "category", false)
+    write_categories(pack_dir, categories)
+}
+
+pub(super) fn write_categories(pack_dir: &Path, mut ids: BTreeSet<u32>) -> Result<TypeReport> {
+    let names = load_existing_pack(&pack_dir.join("category.pack"));
+    let reserved: HashSet<_> = names.values().collect();
+    ids.retain(|id| !names.contains_key(id) && !reserved.contains(&format!("category_{id}")));
+    if ids.is_empty() && !names.is_empty() {
+        return Ok(TypeReport {
+            total: names.len() as u32,
+            preserved: names.len() as u32,
+            added: 0,
+        });
+    }
+    ids.extend(names.into_keys());
+    write_auto_pack(pack_dir, "category", ids, false)
 }
 
 /// Generate interface.pack from the interface archive.
 fn generate_interface_packs(
-    cache: &mut Js5LocalCache,
+    cache: &Js5LocalCache,
     pack_dir: &Path,
     force: bool,
 ) -> Result<(TypeReport, TypeReport)> {
@@ -1079,18 +1071,16 @@ fn generate_interface_packs(
     let existing_iface = load_existing_pack(&iface_path);
     let existing_comps = load_existing_components(&iface_path);
 
-    let group_count = cache.group_id_limit(archive::INTERFACES).unwrap_or(0);
-
-    let file_counts: HashMap<u32, u32> = cache
+    let index = cache
         .index(archive::INTERFACES)
-        .map(|rt| rt.groups.iter().map(|g| (g.id, g.file_count)).collect())
-        .unwrap_or_default();
+        .context("Missing interface table")?;
 
     let mut iface_file = File::create(&iface_path)?;
     let mut iface_report = TypeReport::default();
     let mut comp_report = TypeReport::default();
 
-    for gid in 0..group_count {
+    for group in &index.groups {
+        let gid = group.id;
         let auto_iface_name = format!("interface_{}", gid);
         if let Some(name) = existing_iface.get(&gid) {
             if *name != auto_iface_name && !force {
@@ -1106,11 +1096,8 @@ fn generate_interface_packs(
         }
         iface_report.total += 1;
 
-        let fc = file_counts.get(&gid).copied().unwrap_or(0);
-        for cid in 0..fc {
-            #[cfg(before_530)]
-            let auto_comp_name = format!("com{}", cid);
-            #[cfg(since_530)]
+        for file in &group.files {
+            let cid = file.id;
             let auto_comp_name = format!("com_{}", cid);
             if let Some(name) = existing_comps.get(&(gid, cid)) {
                 if *name != auto_comp_name && !force {
@@ -1317,7 +1304,7 @@ fn generate_npc_mode_pack(pack_dir: &Path) -> Result<TypeReport> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rs_io::js5::index::{GroupInfo, Js5Index};
+    use rs_io::js5::index::{FileInfo, GroupInfo, Js5Index};
     use std::fs;
     use std::path::PathBuf;
 
@@ -1332,6 +1319,18 @@ mod tests {
     }
 
     #[test]
+    fn category_ids_are_sparse_and_never_take_server_names() {
+        let dir = scratch("categories");
+        let path = dir.join("category.pack");
+        fs::write(&path, "0=drawer\n214=category_969\n").unwrap();
+        write_categories(&dir, BTreeSet::from([0, 969, 1156])).unwrap();
+        assert_eq!(
+            fs::read_to_string(path).unwrap(),
+            "0=drawer\n214=category_969\n1156=category_1156\n"
+        );
+    }
+
+    #[test]
     fn only_a_names_own_placeholder_is_auto() {
         assert!(is_auto_name("category_208", "category", 208));
         assert!(!is_auto_name("category_22", "category", 208));
@@ -1343,36 +1342,63 @@ mod tests {
         assert!(!should_preserve("drawer", "category", 22, true));
     }
 
-    #[test]
-    fn vorbis_registry_follows_the_archive_index() {
-        let dir = scratch("vorbis");
-        let mut cache = Js5LocalCache::create(&dir, &[archive::VORBIS]).unwrap();
-        let groups = [0, 4250, 4275].map(|id| GroupInfo {
+    fn write_index(cache: &mut Js5LocalCache, archive_id: u8, ids: &[u32], file: u32) {
+        let groups = ids.iter().map(|&id| GroupInfo {
             id,
             name_hash: -1,
             crc: 0,
             whirlpool: None,
             version: 1,
             size: 0,
-            file_count: 0,
-            files: vec![],
+            file_count: 1,
+            files: vec![FileInfo {
+                id: file,
+                name_hash: None,
+            }],
         });
         let index = Js5Index {
-            archive_id: archive::VORBIS,
+            archive_id,
             format: 6,
             index_version: 1,
             named: false,
             has_group_whirlpools: false,
-            groups: groups.into(),
+            groups: groups.collect(),
         };
-        cache.write_index(archive::VORBIS, &index).unwrap();
+        cache.write_index(archive_id, &index).unwrap();
+    }
+
+    #[test]
+    fn vorbis_registry_follows_the_archive_index() {
+        let dir = scratch("vorbis");
+        let mut cache = Js5LocalCache::create(&dir, &[archive::VORBIS]).unwrap();
+        write_index(&mut cache, archive::VORBIS, &[0, 4250, 4275], 0);
         let path = dir.join("vorbis.pack");
         fs::write(&path, "4=old_clip\n4250=drawer_open\n").unwrap();
 
-        generate_vorbis_pack(&cache, &dir, false).unwrap();
+        generate_auto_pack_per_group(&cache, &dir, archive::VORBIS, false).unwrap();
         assert_eq!(
             fs::read_to_string(path).unwrap(),
             "0=vorbis_0\n4250=drawer_open\n4275=vorbis_4275\n"
+        );
+    }
+
+    #[test]
+    fn sparse_interface_and_midi_registries_use_archive_ids() {
+        let dir = scratch("sparse");
+        let archives = [archive::INTERFACES, archive::SONGS, archive::JINGLES];
+        let mut cache = Js5LocalCache::create(&dir, &archives).unwrap();
+        write_index(&mut cache, archive::INTERFACES, &[3], 8);
+        write_index(&mut cache, archive::SONGS, &[3], 0);
+        write_index(&mut cache, archive::JINGLES, &[3], 0);
+        generate_interface_packs(&cache, &dir, false).unwrap();
+        assert_eq!(
+            fs::read_to_string(dir.join("interface.pack")).unwrap(),
+            "3=interface_3\n3:8=com_8\n"
+        );
+        generate_midi_pack(&cache, &dir, false).unwrap();
+        assert_eq!(
+            fs::read_to_string(dir.join("midi.pack")).unwrap(),
+            "3=midi_3\n10003=jingle_3\n"
         );
     }
 

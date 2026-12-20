@@ -785,6 +785,7 @@ pub fn pack_cache(
     names: &AssetNames,
 ) -> Result<(HashMap<String, PackedFile>, PackedCache)> {
     let versions = archive::load_versions_dir(&content_dir.join("versions"))?;
+    names.check_archives(&versions)?;
     let stages = [
         #[cfg(since_647)]
         "shaders",

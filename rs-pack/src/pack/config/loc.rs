@@ -1103,21 +1103,15 @@ mod tests {
     #[test]
     #[cfg(before_742)]
     fn multiloc_config_preserves_both_selectors_and_defaults() {
+        use crate::pack::pack_registry::PackFile;
+
         let dir = env::temp_dir().join(format!("rs-majula-multiloc-{}", process::id()));
         fs::create_dir_all(&dir).unwrap();
         let mut registry = PackRegistry::load(&dir).unwrap();
+        registry.loc = PackFile::parse("0=subject\n9=loc_9\n11=loc_11\n");
         registry.loc.max = 1;
-        for (pack, id, name) in [
-            (&mut registry.loc, 0, "subject"),
-            (&mut registry.varpbit, 3, "phase_bits"),
-            (&mut registry.varp, 7, "phase"),
-        ] {
-            pack.id_to_debugname.insert(id, name.into());
-            pack.debugname_to_id.insert(name.into(), id);
-        }
-        registry.loc.id_to_debugname.insert(9, "shared".into());
-        registry.loc.id_to_debugname.insert(11, "shared".into());
-        registry.loc.debugname_to_id.insert("shared".into(), 11);
+        registry.varpbit = PackFile::parse("3=varplayerbit_3\n");
+        registry.varp = PackFile::parse("7=varplayer_7\n");
 
         for (bytes, var) in [
             (
@@ -1182,6 +1176,11 @@ mod tests {
         let dir = env::temp_dir().join(format!("rs-majula-loc-530-{}", process::id()));
         fs::create_dir_all(&dir).unwrap();
         let mut registry = PackRegistry::load(&dir).unwrap();
+        let pack = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("..")
+            .join(crate::PACK_DIR);
+        registry.model =
+            crate::pack::pack_registry::PackFile::load(&pack.join("model.pack")).unwrap();
         registry.loc.max = 1;
         registry.loc.id_to_debugname.insert(0, "subject".into());
         registry.loc.debugname_to_id.insert("subject".into(), 0);

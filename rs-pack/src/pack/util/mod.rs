@@ -123,14 +123,12 @@ pub fn parse_bigid(pack: &PackFile, kind: &str, value: &str, callback: impl FnOn
     }));
 }
 
-fn lookup_ref(pack: &PackFile, kind: &str, value: &str) -> Option<PackId> {
+pub(crate) fn lookup_ref(pack: &PackFile, kind: &str, value: &str) -> Option<PackId> {
     #[cfg(since_530)]
     let value = value
         .strip_prefix('"')
         .and_then(|value| value.strip_suffix('"'))
         .unwrap_or(value);
-    #[cfg(since_530)]
-    let kind = placeholder_prefix(kind);
     if value == "null" {
         return None;
     }
@@ -140,16 +138,14 @@ fn lookup_ref(pack: &PackFile, kind: &str, value: &str) -> Option<PackId> {
     if let Some(error) = raw_id_error(kind, value) {
         panic!("{error}");
     }
-    let number = value
-        .strip_prefix(kind)
-        .and_then(|suffix| suffix.strip_prefix('_'))
-        .and_then(|suffix| suffix.split('_').next())
-        .unwrap_or(value);
-    Some(
-        number
-            .parse()
-            .unwrap_or_else(|_| panic!("Unknown {kind}: {value}")),
-    )
+    #[cfg(since_530)]
+    if kind == "texture"
+        && let Some(suffix) = value.strip_prefix("material_")
+        && let Some(id) = pack.get_by_debugname(&format!("texture_{suffix}"))
+    {
+        return Some(id);
+    }
+    panic!("{kind}.pack: unregistered name '{value}'")
 }
 
 pub fn parse_model_kind<F>(registry: &PackRegistry, kind: &str, key: &str, value: &str, callback: F)
@@ -215,6 +211,13 @@ where
 {
     if let Some(rest) = key.strip_prefix("retex") {
         let (num_part, suffix) = rest.split_at(rest.len().saturating_sub(1));
+        // The all-ones retexture value has no texture file.
+        #[cfg(since_530)]
+        let value = if value == "material_65535" {
+            "null"
+        } else {
+            value
+        };
         parse_ref(&registry.texture, "texture", value, |v| {
             if let Ok(idx) = num_part.parse::<usize>() {
                 match suffix {
@@ -418,11 +421,8 @@ fn write_pairs(packed: &mut PackedData, code: u8, pairs: &BTreeMap<usize, [u16; 
 /// A sound by name, and whether it is a vorbis file rather than a synth.
 #[cfg(since_530)]
 pub fn parse_sound(registry: &PackRegistry, value: &str) -> (u16, bool) {
-    if let Some(id) = value.strip_prefix("vorbis_") {
-        let id = id
-            .parse()
-            .unwrap_or_else(|_| panic!("Invalid vorbis: {value}"));
-        return (id, true);
+    if let Some(id) = registry.vorbis.get_by_debugname(value) {
+        return (u16::try_from(id).expect("Vorbis id exceeds 65535"), true);
     }
     let mut id = u16::MAX;
     parse_ref(&registry.synth, "synth", value, |v| id = v);
@@ -480,14 +480,8 @@ pub fn pack_multi(
     let mut targets = BTreeMap::new();
     for (key, value) in props {
         if key == "multivar" {
-            let bit = registry
-                .varpbit
-                .get_by_debugname(value)
-                .or_else(|| placeholder_number("varpbit", value));
-            let var = registry
-                .varp
-                .get_by_debugname(value)
-                .or_else(|| placeholder_number("varp", value));
+            let bit = registry.varpbit.get_by_debugname(value);
+            let var = registry.varp.get_by_debugname(value);
             match (bit, var) {
                 (Some(id), None) => varpbit = u16::try_from(id)?,
                 (None, Some(id)) => varp = u16::try_from(id)?,
@@ -499,15 +493,14 @@ pub fn pack_multi(
                 .split_once(',')
                 .with_context(|| format!("{name}: invalid {key} '{value}'"))?;
             let target = target.trim();
-            let id = if target == "null" {
-                -1
-            } else {
-                i32::try_from(
-                    pack.get_by_debugname(target)
-                        .or_else(|| placeholder_number(kind, target))
-                        .with_context(|| format!("{name}: unknown {key} '{target}'"))?,
-                )?
-            };
+            let id =
+                if target == "null" {
+                    -1
+                } else {
+                    i32::try_from(pack.get_by_debugname(target).with_context(|| {
+                        format!("{name}: unknown {key} '{target}' in {kind}.pack")
+                    })?)?
+                };
             if index.trim() == "default" {
                 default = Some(id);
             } else {
@@ -527,15 +520,6 @@ pub fn pack_multi(
         write(packed, targets.get(&index).copied().unwrap_or(-1));
     }
     Ok(())
-}
-
-#[cfg(since_530)]
-fn placeholder_number<T: FromStr>(kind: &str, value: &str) -> Option<T> {
-    value
-        .strip_prefix(placeholder_prefix(kind))?
-        .strip_prefix('_')?
-        .parse()
-        .ok()
 }
 
 #[cfg(since_530)]
@@ -621,5 +605,11 @@ mod tests {
     #[should_panic(expected = "`995` is a raw obj id: use its name")]
     fn a_raw_id_is_an_error() {
         parse_ref(&PackFile::parse("995=coins\n"), "obj", "995", |_| {});
+    }
+
+    #[test]
+    #[should_panic(expected = "obj.pack: unregistered name 'obj_995'")]
+    fn a_placeholder_must_be_registered() {
+        parse_ref(&PackFile::parse("995=coins\n"), "obj", "obj_995", |_| {});
     }
 }

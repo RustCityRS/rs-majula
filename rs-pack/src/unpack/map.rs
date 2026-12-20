@@ -135,13 +135,14 @@ pub fn unpack_maps(
     cache: &mut Js5LocalCache,
     version_list: &VersionList,
     output_dir: &Path,
+    pack_dir: &Path,
 ) -> anyhow::Result<()> {
     let out_dir = output_dir.join("maps");
     fs::create_dir_all(&out_dir)?;
 
-    let mut count = 0;
+    let mut files = Vec::with_capacity(version_list.maps.len() * 2);
     for entry in &version_list.maps {
-        let (map_x, map_z) = (entry.map_x(), entry.map_z());
+        let [land, loc] = entry.files();
         let mut lines = Vec::new();
 
         if let Some(land) = cache
@@ -164,11 +165,17 @@ pub fn unpack_maps(
         }
 
         let content = lines.join("\n") + "\n";
-        fs::write(out_dir.join(format!("m{map_x}_{map_z}.jm2")), &content)?;
-        count += 1;
+        fs::write(out_dir.join(format!("{}.jm2", land.1)), &content)?;
+        files.extend([land, loc]);
     }
 
-    debug!("Unpacked {} map squares", count);
+    files.sort_unstable_by_key(|(id, _)| *id);
+    let registry: String = files
+        .into_iter()
+        .map(|(id, name)| format!("{id}={name}\n"))
+        .collect();
+    fs::write(pack_dir.join("map.pack"), registry)?;
+    debug!("Unpacked {} map squares", version_list.maps.len());
     Ok(())
 }
 

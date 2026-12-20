@@ -55,8 +55,8 @@ pub fn pack_textures_jag(registry: &PackRegistry, content_dir: &Path) -> Vec<u8>
 
     for id_str in &index_order {
         let name = pack
-            .get_by_id(id_str.parse().unwrap_or(u16::MAX))
-            .unwrap_or(id_str.as_str());
+            .get_by_id(id_str.parse().expect("invalid texture index"))
+            .unwrap_or_else(|| panic!("missing texture.pack entry {id_str}"));
         let mut group = media::read_group(&tex_dir.join(format!("{name}.tga")));
         palette::derive_group(name, &mut group);
         let data = media::emit_group(&mut index, &group);

@@ -311,11 +311,7 @@ mod tests {
             lookup_typed("0_48_155_48_44", b'c', &registry),
             Some((48 * 64 + 48) << 14 | (155 * 64 + 44))
         );
-        // Models have no registry at 647, only `model_<id>` names.
-        assert_eq!(
-            lookup_typed("model_23889_npc", b'm', &registry),
-            Some(23889)
-        );
+        assert_eq!(lookup_typed("model_23889", b'm', &registry), Some(23889));
         assert_eq!(resolve_typed_value("null", b'o', &registry), -1);
         assert_eq!(resolve_typed_value("null", b'O', &registry), -1);
         // The cow sounds (synth 369, void-634's `cow_attack`), which 647

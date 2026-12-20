@@ -397,6 +397,16 @@ pub fn pack_asset_archives(
                         .map(|(id, data)| PreparedGroup::new(aid, id, &data, versions))
                         .collect()
                 })?;
+                let scripts = PackFile::load(&private.path().join("clientscript.pack"))?;
+                for group in &prepared {
+                    anyhow::ensure!(
+                        scripts
+                            .get_by_id(group.id)
+                            .is_some_and(|name| !name.is_empty()),
+                        "clientscript.pack: missing entry for id {}",
+                        group.id
+                    );
+                }
                 private.pin(pack_dir, "clientscript.pack", verify)?;
                 stage.finish(vec![(
                     "pack".to_owned(),

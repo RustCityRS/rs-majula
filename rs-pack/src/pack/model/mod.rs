@@ -1,6 +1,5 @@
 use crate::archive::JagArchive;
-use crate::pack::pack_registry::PackFile;
-use crate::pack::pack_registry::PackRegistry;
+use crate::pack::pack_registry::{PackFile, PackRegistry};
 use crate::pack::util::{load_order, walk};
 use crate::types::AnimTransform;
 use rs_io::Packet;
@@ -21,14 +20,26 @@ pub fn pack_models(registry: &PackRegistry, content_dir: &Path, pack_dir: &Path)
     let base_order = load_order(&pack_dir.join("base.order"));
 
     let model_pack = &registry.model;
-    let anim_pack =
-        PackFile::load(&pack_dir.join("anim.pack")).unwrap_or_else(|_| PackFile::empty());
-    let base_pack =
-        PackFile::load(&pack_dir.join("base.pack")).unwrap_or_else(|_| PackFile::empty());
+    let anim_pack = PackFile::load(&pack_dir.join("anim.pack")).unwrap();
+    let base_pack = PackFile::load(&pack_dir.join("base.pack")).unwrap();
 
     let files = walk(&models_dir);
     let mut file_data: HashMap<String, Vec<u8>> = HashMap::with_capacity(files.len());
     for f in &files {
+        #[cfg(rev = "225")]
+        if let Some((kind, pack)) = match f.extension().and_then(|s| s.to_str()) {
+            Some("ob2") => Some(("model", model_pack)),
+            Some("frame") => Some(("anim", &anim_pack)),
+            Some("base") => Some(("base", &base_pack)),
+            _ => None,
+        } {
+            let stem = f.file_stem().unwrap().to_str().unwrap();
+            assert!(
+                pack.get_by_debugname(stem).is_some(),
+                "{} is not registered in {kind}.pack",
+                f.display()
+            );
+        }
         if let Some(name) = f.file_name().and_then(|n| n.to_str())
             && let Ok(data) = fs::read(f)
         {
@@ -51,10 +62,9 @@ pub fn pack_models(registry: &PackRegistry, content_dir: &Path, pack_dir: &Path)
         base_head.push(highest as u8);
 
         for &id in &base_order {
-            let Some(name) = base_pack.get_by_id(id) else {
-                warn!("missing base pack entry {id}");
-                continue;
-            };
+            let name = base_pack
+                .get_by_id(id)
+                .unwrap_or_else(|| panic!("missing base.pack entry {id}"));
 
             let Some(raw) = file_data.get(&format!("{name}.base")) else {
                 warn!("missing base file {id} {name}");
@@ -110,10 +120,9 @@ pub fn pack_models(registry: &PackRegistry, content_dir: &Path, pack_dir: &Path)
         frame_head.push(highest as u8);
 
         for &id in &anim_order {
-            let Some(name) = anim_pack.get_by_id(id) else {
-                warn!("missing anim pack entry {id}");
-                continue;
-            };
+            let name = anim_pack
+                .get_by_id(id)
+                .unwrap_or_else(|| panic!("missing anim.pack entry {id}"));
 
             let Some(raw) = file_data.get(&format!("{name}.frame")) else {
                 warn!("missing frame file {id} {name}");
@@ -191,10 +200,9 @@ pub fn pack_models(registry: &PackRegistry, content_dir: &Path, pack_dir: &Path)
         ob_head.push(count as u8);
 
         for &id in &model_order {
-            let Some(name) = model_pack.get_by_id(id) else {
-                warn!("missing model pack entry {id}");
-                continue;
-            };
+            let name = model_pack
+                .get_by_id(id)
+                .unwrap_or_else(|| panic!("missing model.pack entry {id}"));
 
             let Some(raw) = file_data.get(&format!("{name}.ob2")) else {
                 warn!("missing ob2 file {id} {name}");

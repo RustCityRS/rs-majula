@@ -56,7 +56,11 @@ impl PackFile {
     }
 
     pub fn load(path: &Path) -> Result<Self> {
-        Ok(Self::parse(&fs::read_to_string(path).unwrap_or_default()))
+        match fs::read_to_string(path) {
+            Ok(text) => Ok(Self::parse(&text)),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(Self::empty()),
+            Err(e) => bail!("{}: {e}", path.display()),
+        }
     }
 
     pub fn parse(text: &str) -> Self {
@@ -169,6 +173,10 @@ pub struct PackRegistry {
     pub texture: PackFile,
     pub anim: PackFile,
     pub midi: PackFile,
+    #[cfg(since_530)]
+    pub vorbis: PackFile,
+    #[cfg(since_530)]
+    pub jingle: PackFile,
     #[cfg(since_254)]
     pub varpbit: PackFile,
     #[cfg(since_530)]
@@ -345,6 +353,10 @@ registry_files! {
     "texture" => texture,
     "anim" => anim,
     "midi" => midi,
+    #[cfg(since_530)]
+    "vorbis" => vorbis,
+    #[cfg(since_530)]
+    "jingle" => jingle,
     #[cfg(since_254)]
     "varpbit" => varpbit,
     #[cfg(since_530)]
@@ -517,6 +529,10 @@ impl PackRegistry {
             texture,
             anim,
             midi,
+            #[cfg(since_530)]
+            vorbis: load("vorbis")?,
+            #[cfg(since_530)]
+            jingle: load("jingle")?,
             #[cfg(since_254)]
             varpbit,
             #[cfg(since_530)]

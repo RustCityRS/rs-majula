@@ -6,6 +6,11 @@ const FONT: Number = Number::I32;
 #[cfg(since_742)]
 const FONT: Number = Number::BigSmartNull;
 
+#[cfg(before_742)]
+const SCREEN: &str = "screen";
+#[cfg(since_742)]
+const SCREEN: &str = "loading_backgrounds";
+
 fn alignment(c: &mut TextCodec<'_>) -> Result<()> {
     c.choice("align_x", Number::U8, &["left", "centre", "right"])?;
     c.choice("align_y", Number::U8, &["top", "centre", "bottom"])?;
@@ -42,7 +47,7 @@ pub fn transcode(gid: u32, c: &mut TextCodec<'_>) -> Result<()> {
         let count = c.number("sequences", Number::U8)?;
         c.number("max_sequence", Number::U8)?;
         if version > 2 {
-            c.reference("default_screen", Number::I16, "screen")?;
+            c.reference("default_screen", Number::I16, SCREEN)?;
             #[cfg(since_742)]
             timing(c, "default_")?;
         }
@@ -51,7 +56,7 @@ pub fn transcode(gid: u32, c: &mut TextCodec<'_>) -> Result<()> {
             c.number("shuffle", Number::U8)?;
             let count = c.number("screens", Number::U16)?;
             for _ in 0..count {
-                c.reference("screen", Number::U16, "screen")?;
+                c.reference("screen", Number::U16, SCREEN)?;
                 #[cfg(since_742)]
                 timing(c, "")?;
             }
