@@ -50,6 +50,15 @@ impl MidiProvider {
             let id = midis.len();
             let name = name.into_boxed_str();
             names.insert(name.clone(), id);
+            // The 225 client requests tracks by filename, including scape_main on login.
+            #[cfg(rev = "225")]
+            let name = if name.contains(' ') {
+                let filename = name.replace(' ', "_").into_boxed_str();
+                names.insert(filename.clone(), id);
+                filename
+            } else {
+                name
+            };
             midis.push(MidiType {
                 name,
                 data: Arc::from(compressed),

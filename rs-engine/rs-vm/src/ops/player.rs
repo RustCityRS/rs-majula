@@ -619,57 +619,57 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
         // 2063
         active_player_mut!(m, MIDI_JINGLE => |s, player| {
+            let id = s.pop_int_as::<u16>()?;
+            if player.lowmem() {
+                return Ok(());
+            }
             #[cfg(rev = "225")]
             {
-                s.pop_int();
-                let jingle = pop_jingle::<E>(s)?;
-                if player.lowmem() {
-                    return Ok(());
-                }
+                let jingle = engine::<E>()
+                    .jingle_by_id(id)
+                    .ok_or(ScriptError::JingleNotFound(id as i32))?;
                 player.midi_jingle(jingle.length_ms as u16, &jingle.data);
             }
             #[cfg(since_244)]
             {
-                let id = s.pop_int_as::<u16>()?;
-                if !player.lowmem() {
-                    #[cfg(before_530)]
-                    let delay = midi_length_ms::<E>(id as i32)?;
-                    #[cfg(since_530)]
-                    let delay = midi_tick_length::<E>(id as i32)?;
-                    // 2011 keeps jingles apart from songs: a jingle's `midi`
-                    // id is its own plus MIDI_JINGLE_BASE (a song plays none).
-                    #[cfg(since_530)]
-                    let Some(id) = id.checked_sub(MIDI_JINGLE_BASE as u16) else {
-                        return Ok(());
-                    };
-                    #[cfg(since_530)]
-                    test::record_call(MIDI_JINGLE, "midi_jingle", &id.to_string());
-                    player.midi_jingle(id, delay);
-                }
+                #[cfg(before_530)]
+                let delay = midi_length_ms::<E>(id as i32)?;
+                #[cfg(since_530)]
+                let delay = midi_tick_length::<E>(id as i32)?;
+                // 2011 keeps jingles apart from songs: a jingle's `midi`
+                // id is its own plus MIDI_JINGLE_BASE (a song plays none).
+                #[cfg(since_530)]
+                let Some(id) = id.checked_sub(MIDI_JINGLE_BASE as u16) else {
+                    return Ok(());
+                };
+                #[cfg(since_530)]
+                test::record_call(MIDI_JINGLE, "midi_jingle", &id.to_string());
+                player.midi_jingle(id, delay);
             }
         });
 
         // 2064
         active_player_mut!(m, MIDI_SONG => |s, player| {
+            let id = s.pop_int_as::<u16>()?;
+            if player.lowmem() {
+                return Ok(());
+            }
             #[cfg(rev = "225")]
             {
-                let song = pop_song::<E>(s)?;
-                if !player.lowmem() {
-                    player.midi_song(&song.name, song.crc, song.data.len() as i32);
-                }
+                let song = engine::<E>()
+                    .song_by_id(id)
+                    .ok_or(ScriptError::SongNotFound(id as i32))?;
+                player.midi_song(&song.name, song.crc, song.data.len() as i32);
             }
             #[cfg(since_244)]
             {
-                let id = s.pop_int_as::<u16>()?;
                 #[cfg(since_530)]
                 if id as usize >= MIDI_JINGLE_BASE {
                     return Ok(());
                 }
-                if !player.lowmem() {
-                    #[cfg(since_530)]
-                    test::record_call(MIDI_SONG, "midi_song", &id.to_string());
-                    player.midi_song(id);
-                }
+                #[cfg(since_530)]
+                test::record_call(MIDI_SONG, "midi_song", &id.to_string());
+                player.midi_song(id);
             }
         });
 

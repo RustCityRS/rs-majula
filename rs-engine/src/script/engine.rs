@@ -255,12 +255,14 @@ impl ScriptEngine for Engine {
     }
 
     #[cfg(rev = "225")]
-    fn jingle_by_name(&self, name: &str) -> Option<&MidiType> {
+    fn jingle_by_id(&self, id: u16) -> Option<&MidiType> {
+        let name = self.cache.midi_names.get_by_id(id)?;
         self.cache.jingles.get_by_name(name)
     }
 
     #[cfg(rev = "225")]
-    fn song_by_name(&self, name: &str) -> Option<&MidiType> {
+    fn song_by_id(&self, id: u16) -> Option<&MidiType> {
+        let name = self.cache.midi_names.get_by_id(id)?;
         self.cache.songs.get_by_name(name)
     }
 

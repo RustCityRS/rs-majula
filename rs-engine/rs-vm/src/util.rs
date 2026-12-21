@@ -12,8 +12,6 @@ use rs_pack::cache::font::FontType;
 use rs_pack::cache::idk::IdkType;
 use rs_pack::cache::inv::{InvScope, InvType};
 use rs_pack::cache::loc::LocType;
-#[cfg(rev = "225")]
-use rs_pack::cache::midi::MidiType;
 use rs_pack::cache::npc::NpcType;
 use rs_pack::cache::obj::ObjType;
 use rs_pack::cache::param::ParamType;
@@ -734,60 +732,6 @@ pub(crate) fn pop_idk<E: ScriptEngine + 'static>(
         .idks()
         .get_by_id(TypeId::from_int(id))
         .ok_or(ScriptError::IdkNotFound(id))
-}
-
-/// Pops a string from the script stack and looks up the corresponding jingle [`MidiType`] by name.
-///
-/// # Arguments
-/// * `state` - The script state whose string stack is popped for the jingle name.
-///
-/// # Returns
-/// A static reference to the jingle [`MidiType`] definition.
-///
-/// # Panics / Errors
-/// Returns `ScriptError::JingleNotFoundName` if no jingle exists with the popped name.
-#[cfg(rev = "225")]
-pub(crate) fn pop_jingle<E: ScriptEngine + 'static>(
-    state: &mut ScriptState,
-) -> Result<&'static MidiType> {
-    let name = state.pop_string();
-    engine::<E>()
-        .jingle_by_name(&name)
-        .ok_or(ScriptError::JingleNotFoundName(name))
-}
-
-/// Pops a string from the script stack, normalizes it (lowercase, spaces to underscores),
-/// and looks up the corresponding song [`MidiType`] by name.
-///
-/// # Arguments
-/// * `state` - The script state whose string stack is popped for the song name.
-///
-/// # Returns
-/// A static reference to the song [`MidiType`] definition.
-///
-/// # Safety
-/// Uses `unsafe` to mutate the string bytes in-place for performance. This is safe
-/// because the string is owned and the transformation (ASCII lowercase + space-to-underscore)
-/// preserves valid UTF-8.
-///
-/// # Panics / Errors
-/// Returns `ScriptError::SongNotFoundName` if no song exists with the normalized name.
-#[cfg(rev = "225")]
-pub(crate) fn pop_song<E: ScriptEngine + 'static>(
-    state: &mut ScriptState,
-) -> Result<&'static MidiType> {
-    let mut name = state.pop_string();
-    unsafe {
-        for b in name.as_bytes_mut() {
-            if *b == b' ' {
-                *b = b'_';
-            }
-            b.make_ascii_lowercase();
-        }
-    }
-    engine::<E>()
-        .song_by_name(&name)
-        .ok_or(ScriptError::SongNotFoundName(name))
 }
 
 #[cfg(since_274)]

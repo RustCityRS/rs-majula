@@ -22,6 +22,8 @@ use crate::cache::varp::VarPlayerTypeProvider;
 #[cfg(since_254)]
 use crate::cache::varpbit::VarpBitTypeProvider;
 use crate::cache::vars::VarsTypeProvider;
+#[cfg(rev = "225")]
+use crate::pack::pack_registry::PackFile;
 #[cfg(all(since_244, before_530))]
 use crate::types::OndemandBlobs;
 use crate::types::{MapSquareCrcs, MapSquareCsv, MapSquares};
@@ -180,6 +182,8 @@ pub struct CacheStore {
     pub wordenc: WordEncProvider,
     pub songs: MidiProvider,
     pub jingles: MidiProvider,
+    #[cfg(rev = "225")]
+    pub midi_names: PackFile,
     #[cfg(since_244)]
     pub midi_ids: HashMap<Box<str>, u16>,
     #[cfg(since_244)]

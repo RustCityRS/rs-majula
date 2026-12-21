@@ -133,7 +133,7 @@ where
         });
 
         // 2047
-        #[cfg(any(before_244, since_530))]
+        #[cfg(since_530)]
         active_interface!(m, IF_SETRESUMEBUTTONS => |s, player| {
             let mut buttons = vec![0; 5];
             for button in buttons.iter_mut().rev() {
@@ -175,7 +175,6 @@ where
         });
 
         // 2149
-        #[cfg(since_244)]
         active_interface!(m, IF_ADDRESUMEBUTTON => |s, player| {
             player.if_addresumebutton(s.pop_int());
         });

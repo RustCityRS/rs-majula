@@ -927,6 +927,8 @@ pub fn pack_all(
         wordenc,
         songs: midi_songs,
         jingles: midi_jingles,
+        #[cfg(rev = "225")]
+        midi_names: registry.midi,
         #[cfg(since_244)]
         midi_ids,
         #[cfg(since_244)]

@@ -172,15 +172,12 @@ pub trait ScriptEngine {
     /// before it plays the song again.
     #[cfg(all(since_244, before_530))]
     fn midi_length_ms(&self, id: i32) -> Option<u32>;
-    /// Looks up a jingle by name, for rev 225's `midi_jingle`, which sends the
-    /// jingle's data and `length_ms` itself.
+    /// Rev 225 sends the jingle's duration and compressed data.
     #[cfg(rev = "225")]
-    fn jingle_by_name(&self, name: &str) -> Option<&MidiType>;
-    /// Looks up a song by name (`pop_song` lowercases it and turns spaces into
-    /// underscores first), for rev 225's `midi_song`, which sends the song's
-    /// name, crc and byte length.
+    fn jingle_by_id(&self, id: u16) -> Option<&MidiType>;
+    /// Rev 225 sends the song's filename, CRC and byte length.
     #[cfg(rev = "225")]
-    fn song_by_name(&self, name: &str) -> Option<&MidiType>;
+    fn song_by_id(&self, id: u16) -> Option<&MidiType>;
 
     /// Looks up a compiled script by its numeric identifier.
     ///
