@@ -790,25 +790,6 @@ pub(crate) fn pop_song<E: ScriptEngine + 'static>(
         .ok_or(ScriptError::SongNotFoundName(name))
 }
 
-#[cfg(rev = "244")]
-fn normalize_song_name(name: &str) -> String {
-    name.chars()
-        .map(|c| c.to_ascii_lowercase())
-        .map(|c| if c == ' ' { '_' } else { c })
-        .filter(|c| matches!(c, 'a'..='z' | '0'..='9' | '_' | '-'))
-        .collect()
-}
-
-#[cfg(rev = "244")]
-pub(crate) fn song_midi_id<E: ScriptEngine + 'static>(name: &str) -> Option<u16> {
-    engine::<E>().midi_id(normalize_song_name(name).as_str())
-}
-
-#[cfg(rev = "244")]
-pub(crate) fn jingle_midi_id<E: ScriptEngine + 'static>(name: &str) -> Option<u16> {
-    engine::<E>().midi_id(name.to_ascii_lowercase().as_str())
-}
-
 #[cfg(since_274)]
 pub(crate) fn midi_tick_length<E: ScriptEngine + 'static>(id: i32) -> Result<u16> {
     engine::<E>()
@@ -816,7 +797,7 @@ pub(crate) fn midi_tick_length<E: ScriptEngine + 'static>(id: i32) -> Result<u16
         .ok_or(ScriptError::SongNotFound(id))
 }
 
-#[cfg(all(since_245_2, before_530))]
+#[cfg(all(since_244, before_530))]
 pub(crate) fn midi_length_ms<E: ScriptEngine + 'static>(id: i32) -> Result<u16> {
     engine::<E>()
         .midi_length_ms(id)

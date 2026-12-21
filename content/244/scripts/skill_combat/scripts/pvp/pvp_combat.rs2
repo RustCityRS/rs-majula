@@ -34,7 +34,8 @@ if (~player_autocast_enabled = true) {
 def_int $combat_level_diff = abs(sub(~player_combat_level, ~.player_combat_level));
 def_int $wilderness_level = min(~wilderness_level(coord), ~wilderness_level(.coord));
 if ($wilderness_level < 1) {
-    mes("You can't attack players who aren't in the Wilderness.");
+    // http://i2.photobucket.com/albums/y18/Fallingdeath/anotherkill.png
+    mes("You can't attack players who aren't in the wilderness.");
     return(false);
 }
 if ($wilderness_level < $combat_level_diff) {
@@ -116,8 +117,8 @@ if (map_multiway(.coord) = false) {
 return(true);
 
 [proc,pvp_hit_roll](int $damagetype)(boolean)
-def_int $attack_roll = ~player_attack_roll_specific($damagetype);
-def_int $defence_roll = ~.player_defence_roll_specific($damagetype);
+def_int $attack_roll = ~pvp_attack_roll($damagetype);
+def_int $defence_roll = ~.pvp_defence_roll($damagetype);
 //mes("Clock: <tostring(map_clock)>, Player A: <tostring($attack_roll)>, NPC D: <tostring($defence_roll)>, Player Max: <tostring(%com_maxhit)>");
 //mes("Attack roll: <tostring($attack_roll)>, Defence roll: <tostring($defence_roll)>");
 if (randominc($attack_roll) > randominc($defence_roll)) {

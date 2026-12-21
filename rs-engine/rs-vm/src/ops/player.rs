@@ -630,16 +630,9 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             }
             #[cfg(since_244)]
             {
-                #[cfg(rev = "244")]
-                let delay = s.pop_int();
-                #[cfg(rev = "244")]
-                let id = jingle_midi_id::<E>(&s.pop_string());
-                #[cfg(since_245_2)]
-                let id = Some(s.pop_int_as::<u16>()?);
-                if !player.lowmem()
-                    && let Some(id) = id
-                {
-                    #[cfg(all(since_245_2, before_530))]
+                let id = s.pop_int_as::<u16>()?;
+                if !player.lowmem() {
+                    #[cfg(before_530)]
                     let delay = midi_length_ms::<E>(id as i32)?;
                     #[cfg(since_530)]
                     let delay = midi_tick_length::<E>(id as i32)?;
@@ -651,8 +644,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
                     };
                     #[cfg(since_530)]
                     test::record_call(MIDI_JINGLE, "midi_jingle", &id.to_string());
-                    #[allow(clippy::unnecessary_cast)]
-                    player.midi_jingle(id, delay as u16);
+                    player.midi_jingle(id, delay);
                 }
             }
         });
@@ -668,17 +660,12 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             }
             #[cfg(since_244)]
             {
-                #[cfg(rev = "244")]
-                let id = song_midi_id::<E>(&s.pop_string());
-                #[cfg(since_245_2)]
-                let id = Some(s.pop_int_as::<u16>()?);
-
-                // A `midi` id past the songs is a jingle (MIDI_JINGLE_BASE).
+                let id = s.pop_int_as::<u16>()?;
                 #[cfg(since_530)]
-                let id = id.filter(|&id| (id as usize) < MIDI_JINGLE_BASE);
-                if !player.lowmem()
-                    && let Some(id) = id
-                {
+                if id as usize >= MIDI_JINGLE_BASE {
+                    return Ok(());
+                }
+                if !player.lowmem() {
                     #[cfg(since_530)]
                     test::record_call(MIDI_SONG, "midi_song", &id.to_string());
                     player.midi_song(id);

@@ -236,7 +236,7 @@ impl ScriptEngine for Engine {
         &self.cache.wordenc
     }
 
-    #[cfg(since_245_2)]
+    #[cfg(since_244)]
     fn midi_tick_length(&self, id: i32) -> Option<u16> {
         self.cache
             .midi_tick_lengths
@@ -245,7 +245,7 @@ impl ScriptEngine for Engine {
             .flatten()
     }
 
-    #[cfg(all(since_245_2, before_530))]
+    #[cfg(all(since_244, before_530))]
     fn midi_length_ms(&self, id: i32) -> Option<u32> {
         self.cache
             .midi_lengths_ms
@@ -262,11 +262,6 @@ impl ScriptEngine for Engine {
     #[cfg(rev = "225")]
     fn song_by_name(&self, name: &str) -> Option<&MidiType> {
         self.cache.songs.get_by_name(name)
-    }
-
-    #[cfg(rev = "244")]
-    fn midi_id(&self, name: &str) -> Option<u16> {
-        self.cache.midi_ids.get(name).copied()
     }
 
     /// Looks up a compiled script by its numeric identifier.
