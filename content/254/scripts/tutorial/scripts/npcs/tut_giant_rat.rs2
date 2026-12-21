@@ -30,11 +30,11 @@ anim(%com_defendanim, 0);
 npc_anim(npc_param(attack_anim), 0);
 %npc_action_delay = add(map_clock, npc_param(attackrate));
 if (npc_param(attack_sound) ! null) {
-    sound_synth(npc_param(attack_sound), 0, 0);
+    sound_synth(npc_param(attack_sound), 1, 0);
 }
 
 def_int $attack_roll = ~npc_melee_attack_roll;
-def_int $defence_roll = ~player_defence_roll_specific(npc_param(damagetype));
+def_int $defence_roll = ~pvm_defence_roll(npc_param(damagetype));
 def_int $maxhit = ~npc_melee_maxhit;
 def_int $damage = 0;
 
