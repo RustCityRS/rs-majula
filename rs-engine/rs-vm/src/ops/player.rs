@@ -630,16 +630,16 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             }
             #[cfg(since_244)]
             {
-                #[cfg(before_254)]
+                #[cfg(rev = "244")]
                 let delay = s.pop_int();
-                #[cfg(before_254)]
+                #[cfg(rev = "244")]
                 let id = jingle_midi_id::<E>(&s.pop_string());
-                #[cfg(since_254)]
+                #[cfg(since_245_2)]
                 let id = Some(s.pop_int_as::<u16>()?);
                 if !player.lowmem()
                     && let Some(id) = id
                 {
-                    #[cfg(all(since_254, before_530))]
+                    #[cfg(all(since_245_2, before_530))]
                     let delay = midi_length_ms::<E>(id as i32)?;
                     #[cfg(since_530)]
                     let delay = midi_tick_length::<E>(id as i32)?;
@@ -668,9 +668,9 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             }
             #[cfg(since_244)]
             {
-                #[cfg(before_254)]
+                #[cfg(rev = "244")]
                 let id = song_midi_id::<E>(&s.pop_string());
-                #[cfg(since_254)]
+                #[cfg(since_245_2)]
                 let id = Some(s.pop_int_as::<u16>()?);
 
                 // A `midi` id past the songs is a jingle (MIDI_JINGLE_BASE).

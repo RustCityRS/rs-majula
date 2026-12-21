@@ -78,7 +78,7 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** sets `self.player.resume_buttons`
-    #[cfg(any(before_254, since_530))]
+    #[cfg(any(before_245_2, since_530))]
     fn if_setresumebuttons(&mut self, buttons: Option<Vec<i32>>) {
         self.player.resume_buttons = buttons;
     }
@@ -90,7 +90,7 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** pushes onto `self.player.resume_buttons`
-    #[cfg(since_254)]
+    #[cfg(since_245_2)]
     fn if_addresumebutton(&mut self, button: i32) {
         self.player
             .resume_buttons

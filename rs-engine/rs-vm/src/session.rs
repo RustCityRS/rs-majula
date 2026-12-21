@@ -101,7 +101,7 @@ pub trait ScriptInterface {
     /// # Arguments
     /// * `buttons` - `Some(Vec<i32>)` with the allowed component IDs, or
     ///   `None` to clear the resume button set.
-    #[cfg(any(before_254, since_530))]
+    #[cfg(any(before_245_2, since_530))]
     fn if_setresumebuttons(&mut self, buttons: Option<Vec<i32>>);
 
     /// Appends a single component ID to the player's resume button set, lazily
@@ -113,7 +113,7 @@ pub trait ScriptInterface {
     ///
     /// # Arguments
     /// * `button` - The component ID to add as a valid resume target.
-    #[cfg(since_254)]
+    #[cfg(since_245_2)]
     fn if_addresumebutton(&mut self, button: i32);
 
     /// Rev-647: opens a toplevel (root) interface, with IF_OPENTOP's mode

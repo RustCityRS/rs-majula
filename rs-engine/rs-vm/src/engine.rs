@@ -165,12 +165,12 @@ pub trait ScriptEngine {
     /// Returns how many ticks the midi with `midi` id `id` lasts (from 530 a
     /// song's own id, or a jingle's plus `MIDI_JINGLE_BASE`), for `midi_length`
     /// and, from 530, the delay `midi_jingle` sends; `None` if no length is known.
-    #[cfg(since_254)]
+    #[cfg(since_245_2)]
     fn midi_tick_length(&self, id: i32) -> Option<u16>;
     /// Returns how many milliseconds the midi with `midi` id `id` lasts: the
     /// delay `midi_jingle` sends, which the client counts down 20 a cycle
     /// before it plays the song again.
-    #[cfg(all(since_254, before_530))]
+    #[cfg(all(since_245_2, before_530))]
     fn midi_length_ms(&self, id: i32) -> Option<u32>;
     /// Looks up a jingle by name, for rev 225's `midi_jingle`, which sends the
     /// jingle's data and `length_ms` itself.
@@ -181,10 +181,8 @@ pub trait ScriptEngine {
     /// name, crc and byte length.
     #[cfg(rev = "225")]
     fn song_by_name(&self, name: &str) -> Option<&MidiType>;
-    /// Returns the midi id of the song or jingle named `name`, for the
-    /// `midi_song` and `midi_jingle` of 244 and 245.2, whose scripts name the
-    /// music; `None` if no midi has that name, and nothing plays.
-    #[cfg(all(since_244, before_254))]
+    /// Looks up a song or jingle by name for revision 244's music commands.
+    #[cfg(rev = "244")]
     fn midi_id(&self, name: &str) -> Option<u16>;
 
     /// Looks up a compiled script by its numeric identifier.

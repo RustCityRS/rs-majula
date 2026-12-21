@@ -182,9 +182,9 @@ pub struct CacheStore {
     pub jingles: MidiProvider,
     #[cfg(since_244)]
     pub midi_ids: HashMap<Box<str>, u16>,
-    #[cfg(since_254)]
+    #[cfg(since_245_2)]
     pub midi_tick_lengths: Box<[Option<u16>]>,
-    #[cfg(all(since_254, before_530))]
+    #[cfg(all(since_245_2, before_530))]
     pub midi_lengths_ms: Box<[Option<u32>]>,
     #[cfg(before_647)]
     pub static_assets: HashMap<Box<str>, Arc<[u8]>>,

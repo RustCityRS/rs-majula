@@ -818,7 +818,7 @@ pub fn pack_all(
         .map(|(id, name)| (name.into_boxed_str(), id))
         .collect();
 
-    #[cfg(since_254)]
+    #[cfg(since_245_2)]
     let (midi_tick_lengths, midi_lengths_ms) = {
         let size = midi_ids
             .values()
@@ -929,9 +929,9 @@ pub fn pack_all(
         jingles: midi_jingles,
         #[cfg(since_244)]
         midi_ids,
-        #[cfg(since_254)]
+        #[cfg(since_245_2)]
         midi_tick_lengths,
-        #[cfg(since_254)]
+        #[cfg(since_245_2)]
         midi_lengths_ms,
         static_assets: load_static_assets(),
         multimap,
