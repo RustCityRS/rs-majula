@@ -2,6 +2,7 @@
 use crate::archive::{JAG_ARCHIVES, JagArchive};
 #[cfg(before_530)]
 use crate::cache::CacheStore;
+use crate::cache::StaticAssets;
 #[cfg(before_530)]
 use crate::cache::category::CategoryType;
 #[cfg(before_530)]
@@ -103,23 +104,19 @@ use rayon::ThreadPoolBuilder;
 use rs_io::crc;
 #[cfg(before_530)]
 use rs_io::jag::JagFile;
-#[cfg(before_647)]
+#[cfg(before_530)]
 use std::collections::HashMap;
-#[cfg(before_647)]
 use std::fs;
 #[cfg(before_530)]
 use std::mem::take;
 use std::path::Path;
 #[cfg(before_530)]
 use std::path::PathBuf;
-#[cfg(before_647)]
 use std::sync::Arc;
 use std::thread;
 #[cfg(all(since_244, before_274))]
 use std::time::{SystemTime, UNIX_EPOCH};
-#[cfg(before_647)]
-use tracing::debug;
-use tracing::warn;
+use tracing::{debug, warn};
 #[cfg(since_530)]
 use zip as _;
 
@@ -951,7 +948,6 @@ fn error_page_name(path: &str) -> Option<&str> {
     (name.starts_with("error_game_") && name.ends_with(".ws")).then_some(name)
 }
 
-#[cfg(before_647)]
 pub fn static_asset_content_type(path: &str) -> Option<&'static str> {
     match path.rsplit_once('.')?.1 {
         "js" | "mjs" => Some("application/javascript"),
@@ -961,10 +957,9 @@ pub fn static_asset_content_type(path: &str) -> Option<&'static str> {
     }
 }
 
-#[cfg(before_647)]
-fn load_static_assets() -> HashMap<Box<str>, Arc<[u8]>> {
+fn load_static_assets() -> StaticAssets {
     let dir = Path::new("public");
-    let mut assets = HashMap::new();
+    let mut assets = StaticAssets::new();
     if !dir.exists() {
         return assets;
     }
@@ -976,13 +971,7 @@ fn load_static_assets() -> HashMap<Box<str>, Arc<[u8]>> {
     assets
 }
 
-#[cfg(before_647)]
-fn load_assets_recursive(
-    base: &Path,
-    dir: &Path,
-    recurse: bool,
-    assets: &mut HashMap<Box<str>, Arc<[u8]>>,
-) {
+fn load_assets_recursive(base: &Path, dir: &Path, recurse: bool, assets: &mut StaticAssets) {
     let Ok(entries) = fs::read_dir(dir) else {
         return;
     };
@@ -1013,7 +1002,7 @@ fn load_assets_recursive(
 #[test]
 fn serves_game_error_pages_at_the_client_codebase() {
     let public = Path::new(env!("CARGO_MANIFEST_DIR")).join("../public");
-    let mut assets = HashMap::new();
+    let mut assets = StaticAssets::new();
     load_assets_recursive(&public, &public.join("530"), true, &mut assets);
     for reason in [
         "alreadyloaded",

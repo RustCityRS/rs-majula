@@ -607,10 +607,8 @@ static CACHE_SWAP: RwLock<()> = RwLock::new(());
 /// The cache the network tasks serve from. A debug reload replaces it in
 /// place, so nothing borrowed from it may outlive a [`read`](Self::read).
 #[derive(Clone, Copy)]
-#[cfg(before_647)]
 pub struct SharedCache(&'static CacheStore);
 
-#[cfg(before_647)]
 impl SharedCache {
     pub fn read<R>(self, f: impl FnOnce(&CacheStore) -> R) -> R {
         let _swap = CACHE_SWAP.read().unwrap_or_else(PoisonError::into_inner);
@@ -628,12 +626,11 @@ enum Js5Service {
 
 #[derive(Clone)]
 pub struct ServerIO {
-    #[cfg(before_647)]
+    #[cfg(before_530)]
     cache: SharedCache,
     #[cfg(since_530)]
     content: Js5Service,
-    /// This world's `/jav_config.ws`; the lobby has none.
-    jav_config: Option<Arc<str>>,
+    web_client: Option<(SharedCache, Arc<str>)>,
     rsa: &'static RsaKey,
     new_player_tx: UnboundedSender<LoginRequest>,
     #[cfg(all(since_530, before_647))]
@@ -856,7 +853,7 @@ async fn serve_lobby(args: Args, secrets: Secrets) -> Result<()> {
     let state = ServerIO {
         rsa,
         content,
-        jav_config: None,
+        web_client: None,
         new_player_tx,
     };
     let guards = ConnectionGuards::new();
@@ -1228,12 +1225,14 @@ async fn bootstrap(
     #[cfg(not(debug_assertions))]
     drop(trigger_rx);
 
+    let shared_cache = SharedCache(cache);
     let server_state = ServerIO {
-        #[cfg(before_647)]
-        cache: SharedCache(cache),
+        #[cfg(before_530)]
+        cache: shared_cache,
         #[cfg(since_530)]
         content: Js5Service::World(js5_latest),
-        jav_config: Some(
+        web_client: Some((
+            shared_cache,
             http::client_config(
                 #[cfg(since_530)]
                 world,
@@ -1251,7 +1250,7 @@ async fn bootstrap(
                 args.members,
             )
             .into(),
-        ),
+        )),
         rsa,
         new_player_tx,
         #[cfg(all(since_530, before_647))]
@@ -1299,7 +1298,6 @@ async fn bootstrap(
     if args.jaggrab_only {
         info!("--jaggrab-only: cache downloads over HTTP will 404 to force the JAGGRAB fallback");
     }
-    #[cfg(since_647)]
     info!(
         "Client config available at: http://localhost:{}/jav_config.ws",
         http

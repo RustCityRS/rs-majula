@@ -1,21 +1,15 @@
-#[cfg(before_647)]
-use crate::REVISION;
 use crate::device;
 use crate::socket::handshake;
-use crate::{ConnectionGuard, ServerIO, Socket};
+use crate::{ConnectionGuard, REVISION, ServerIO, Socket};
 #[cfg(since_647)]
 use futures_util::{SinkExt, StreamExt};
 use rs_db::LoginDevice;
-#[cfg(before_647)]
 use rs_io::crc::getcrc;
-#[cfg(before_647)]
-use rs_pack::cache::CacheStore;
-#[cfg(before_647)]
+use rs_pack::cache::{CacheStore, StaticAssets};
 use rs_pack::static_asset_content_type;
 use rs_protocol::network::game::MAX_PACKET_SIZE;
 use std::io;
 use std::net::{IpAddr, SocketAddr};
-#[cfg(before_647)]
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 use tokio::fs;
@@ -48,12 +42,10 @@ fn ws_config() -> WebSocketConfig {
 pub(crate) enum Body {
     Empty,
     Owned(Vec<u8>),
-    #[cfg(before_647)]
     Shared(Arc<[u8]>),
 }
 
 impl Body {
-    #[cfg(before_647)]
     fn len(&self) -> usize {
         match self {
             Body::Empty => 0,
@@ -66,7 +58,6 @@ impl Body {
         match self {
             Body::Empty => &[],
             Body::Owned(v) => v,
-            #[cfg(before_647)]
             Body::Shared(a) => a,
         }
     }
@@ -78,7 +69,6 @@ const CLIENT_HTML: &str = include_str!(concat!("../../public/", env!("REV"), "/c
 
 /// The page's script tag for the client, which [`render_client`] points at this world's
 /// versioned client.js, after device.js.
-#[cfg(before_647)]
 const CLIENT_SCRIPT: &str = "<script type=\"module\" src=\"client.js\"></script>";
 
 pub async fn serve(
@@ -624,19 +614,15 @@ async fn route(
     jaggrab_only: bool,
     site_origin: Option<&'static str>,
 ) -> (&'static str, String, Body) {
-    #[cfg(since_647)]
-    let _ = (query, jaggrab_only, site_origin);
-    #[cfg(rev = "530")]
+    #[cfg(since_530)]
     let _ = jaggrab_only;
-    #[cfg(before_647)]
-    let cache = state.cache;
     // Test hook: refusing cache downloads over HTTP makes the client
     // toggle its archive loader onto the JAGGRAB fallback.
     #[cfg(before_530)]
     if jaggrab_only && matches_cache(path) {
         return not_found();
     }
-    let Some(config) = &state.jav_config else {
+    let Some((cache, config)) = &state.web_client else {
         return not_found();
     };
     match path {
@@ -650,9 +636,10 @@ async fn route(
         ),
         // The web client (public/<REV>, built by rs-lazarus). The website frames
         // it; the page's query overrides the client's parameters.
-        #[cfg(before_647)]
         "/" => {
-            let bytes = render_client(cache.read(client_version)).into_bytes();
+            let bytes = cache
+                .read(|cache| render_client(&cache.static_assets))
+                .into_bytes();
             let len = bytes.len();
             (
                 "200 OK",
@@ -663,31 +650,12 @@ async fn route(
                 Body::Owned(bytes),
             )
         }
-        #[cfg(since_647)]
-        "/" => (
-            "200 OK",
-            format!(
-                "Content-Type: text/html; charset=UTF-8\r\nCache-Control: no-cache\r\nContent-Length: {}\r\n",
-                CLIENT_HTML.len()
-            ),
-            Body::Owned(CLIENT_HTML.as_bytes().to_vec()),
-        ),
-        #[cfg(since_647)]
-        "/client.js" => match fs::read(concat!("public/", env!("REV"), "/client.js")).await {
-            Ok(bytes) => (
-                "200 OK",
-                format!(
-                    "Content-Type: application/javascript\r\nCache-Control: no-cache\r\nContent-Length: {}\r\n",
-                    bytes.len()
-                ),
-                Body::Owned(bytes),
-            ),
-            Err(_) => not_found(),
-        },
         #[cfg(before_530)]
         "/worldmap" => {
-            let bytes = render_worldmap(cache.read(|cache| asset_version(cache, "/mapview.js")))
-                .into_bytes();
+            let bytes = render_worldmap(
+                cache.read(|cache| asset_version(&cache.static_assets, "/mapview.js")),
+            )
+            .into_bytes();
             let len = bytes.len();
             (
                 "200 OK",
@@ -713,8 +681,10 @@ async fn route(
         }
         #[cfg(before_530)]
         "/livemap" => {
-            let bytes = render_livemap(cache.read(|cache| asset_version(cache, "/mapview.js")))
-                .into_bytes();
+            let bytes = render_livemap(
+                cache.read(|cache| asset_version(&cache.static_assets, "/mapview.js")),
+            )
+            .into_bytes();
             let len = bytes.len();
             (
                 "200 OK",
@@ -726,11 +696,12 @@ async fn route(
         }
         #[cfg(before_530)]
         "/livemap.js" => LIVEMAP_SCRIPT.serve(query),
-        #[cfg(before_647)]
         "/device.js" => DEVICE_SCRIPT.serve(query),
         #[cfg(before_530)]
         "/replay" => {
-            let bytes = render_replay(cache.read(client_version)).into_bytes();
+            let bytes = cache
+                .read(|cache| render_replay(&cache.static_assets))
+                .into_bytes();
             let len = bytes.len();
             (
                 "200 OK",
@@ -754,7 +725,6 @@ async fn route(
             }
             None => bad_request(),
         },
-        #[cfg(before_647)]
         p if is_asset(p) => match cache.read(|cache| read_asset(p, cache)) {
             Some((content_type, body)) => {
                 let len = body.len();
@@ -864,12 +834,10 @@ pub(crate) fn read_cache(path: &str, cache: &CacheStore) -> Option<Body> {
     cache.jags.get(key).map(|arc| Body::Shared(Arc::clone(arc)))
 }
 
-#[cfg(before_647)]
 fn is_asset(path: &str) -> bool {
     static_asset_content_type(path).is_some() || (cfg!(before_530) && path.ends_with(".mid"))
 }
 
-#[cfg(before_647)]
 fn read_asset(path: &str, cache: &CacheStore) -> Option<(&'static str, Body)> {
     #[cfg(before_530)]
     if path.ends_with(".mid") {
@@ -886,37 +854,37 @@ fn read_asset(path: &str, cache: &CacheStore) -> Option<(&'static str, Body)> {
     }
 
     let content_type = static_asset_content_type(path)?;
-    let data = cache.static_assets.get(path)?;
+    let data = match path {
+        "/client.js" => cache
+            .static_assets
+            .get(format!("/{REVISION}/client.js").as_str()),
+        _ => cache.static_assets.get(path),
+    }?;
     Some((content_type, Body::Shared(Arc::clone(data))))
 }
 
-#[cfg(before_647)]
-/// The client page, with device.js loaded first. With `version`, it loads
-/// `client.js?v=<version>`: a client.js that changes (a new release, or
-/// `deploy/web/patch.py` patching in a new login key) gets a new URL, so no
-/// browser or Cloudflare cache serves the old one.
-fn render_client(version: Option<u32>) -> String {
+/// Load device.js before the game opens its first connection.
+fn render_client(assets: &StaticAssets) -> String {
     CLIENT_HTML.replacen(
         CLIENT_SCRIPT,
         &format!(
             "<script src=\"/device.js?v={}\"></script>\n    <script type=\"module\" src=\"{}\"></script>",
             DEVICE_SCRIPT.version,
-            client_src(version)
+            client_src(assets, "client.js")
         ),
         1,
     )
 }
 
-#[cfg(before_647)]
-/// This world's client.js, named with its CRC when it has one.
-fn client_src(version: Option<u32>) -> String {
-    match version {
-        Some(v) => format!("/{REVISION}/client.js?v={v:08x}"),
-        None => format!("/{REVISION}/client.js"),
+/// The client bundle, named with its CRC when it has one.
+fn client_src(assets: &StaticAssets, name: &str) -> String {
+    let path = format!("/{REVISION}/{name}");
+    match asset_version(assets, &path) {
+        Some(v) => format!("{path}?v={v:08x}"),
+        None => path,
     }
 }
 
-#[cfg(before_647)]
 /// A script of the world's own pages, which name it with its CRC: asked for
 /// by that, it's kept for good, as it changes only with the world.
 struct Script {
@@ -924,7 +892,6 @@ struct Script {
     version: String,
 }
 
-#[cfg(before_647)]
 impl Script {
     fn new(source: &str) -> Self {
         let body: Arc<[u8]> = source.as_bytes().into();
@@ -960,9 +927,8 @@ impl Script {
 static REPLAY_SCRIPT: LazyLock<Script> = LazyLock::new(|| Script::new(include_str!("replay.js")));
 
 #[cfg(before_530)]
-/// The replay page: this revision's client page, with replay.js loaded first
-/// to stand in for the world.
-fn render_replay(version: Option<u32>) -> String {
+/// The replay page loads the JavaScript build so replay.js can hook the game loop.
+fn render_replay(assets: &StaticAssets) -> String {
     CLIENT_HTML
         .replacen(
             "<html lang=\"en\">",
@@ -981,7 +947,7 @@ fn render_replay(version: Option<u32>) -> String {
             CLIENT_SCRIPT,
             &format!(
                 "<script type=\"module\" src=\"{}\"></script>",
-                client_src(version)
+                client_src(assets, "replay-client.js")
             ),
             1,
         )
@@ -1034,7 +1000,6 @@ new MapView();
 /// Draws the players the staff console sends over the world map.
 static LIVEMAP_SCRIPT: LazyLock<Script> = LazyLock::new(|| Script::new(include_str!("livemap.js")));
 
-#[cfg(before_647)]
 /// Measures the device and keeps the browser's id for the client page (see
 /// device.js), with this deploy's key and names. Only the game's own page
 /// loads it: replays play without it.
@@ -1075,7 +1040,6 @@ window.__livemap.start(new MapView());
     )
 }
 
-#[cfg(before_647)]
 /// The client page's framing rule: only this host and the website (which
 /// frames it on its play page) may show it, so no other site can wrap the
 /// game in its own page. Without a website origin, framing is left open (a
@@ -1086,16 +1050,9 @@ fn frame_ancestors(site_origin: Option<&str>) -> String {
     })
 }
 
-#[cfg(before_647)]
-/// The CRC of the client.js this world serves, `None` if it has none.
-fn client_version(cache: &CacheStore) -> Option<u32> {
-    asset_version(cache, &format!("/{REVISION}/client.js"))
-}
-
-#[cfg(before_647)]
 /// The CRC of a static asset, `None` if this world doesn't have it.
-fn asset_version(cache: &CacheStore, path: &str) -> Option<u32> {
-    let data = cache.static_assets.get(path)?;
+fn asset_version(assets: &StaticAssets, path: &str) -> Option<u32> {
+    let data = assets.get(path)?;
     Some(getcrc(data, 0, data.len()) as u32)
 }
 
@@ -1139,7 +1096,7 @@ mod tests {
     #[cfg(before_530)]
     #[test]
     fn scripts_are_kept_only_when_named_by_their_crc() {
-        let page = render_replay(None);
+        let page = render_replay(&StaticAssets::new());
         let version = &REPLAY_SCRIPT.version;
         assert!(page.contains(&format!("/replay.js?v={version}")));
         let cache = |query: &str| REPLAY_SCRIPT.serve(query).1;
@@ -1190,22 +1147,30 @@ mod tests {
     #[cfg(before_530)]
     #[test]
     fn replay_page_loads_replay_js_before_the_client() {
-        let page = render_replay(Some(0xab12));
+        let assets = StaticAssets::from([(
+            format!("/{REVISION}/replay-client.js").into(),
+            Arc::from(b"123456789".as_slice()),
+        )]);
+        let page = render_replay(&assets);
         let replay = page.find("/replay.js?v=").expect("no replay.js");
         let client = page
-            .find(&format!("src=\"/{REVISION}/client.js?v=0000ab12\""))
-            .expect("no client.js");
+            .find(&format!("src=\"/{REVISION}/replay-client.js?v=cbf43926\""))
+            .expect("no replay-client.js");
         assert!(replay < client);
+        assert!(!page.contains(&format!("/{REVISION}/client.js")));
+        assert!(
+            render_replay(&StaticAssets::new())
+                .contains(&format!("src=\"/{REVISION}/replay-client.js\""))
+        );
         assert!(page.contains(&format!("data-rev=\"{REVISION}\"")));
         assert!(!page.contains("device.js"));
         assert!(page.contains("<canvas id=\"canvas\""));
     }
 
-    #[cfg(before_647)]
     #[test]
     fn client_page_measures_the_device_before_the_client_loads() {
         assert!(!device::setup().source.contains("__DEVICE_"));
-        let html = render_client(None);
+        let html = render_client(&StaticAssets::new());
         let script = format!("/device.js?v={}", DEVICE_SCRIPT.version);
         let device = html.find(&script).expect("no device.js");
         let client = html
@@ -1255,7 +1220,6 @@ mod tests {
         assert!(same(None, "w1.rustcity.org"));
     }
 
-    #[cfg(before_530)]
     #[test]
     fn client_page_framing_names_the_website() {
         assert_eq!(
@@ -1265,17 +1229,20 @@ mod tests {
         assert_eq!(frame_ancestors(None), "");
     }
 
-    #[cfg(before_647)]
     #[test]
     fn client_page_versions_its_client_js() {
-        let html = render_client(Some(0xab12));
+        let assets = StaticAssets::from([(
+            format!("/{REVISION}/client.js").into(),
+            Arc::from(b"123456789".as_slice()),
+        )]);
+        let html = render_client(&assets);
         assert_eq!(
-            html.matches(&format!("/{REVISION}/client.js?v=0000ab12"))
+            html.matches(&format!("/{REVISION}/client.js?v=cbf43926"))
                 .count(),
             1
         );
         assert!(!html.contains("\"client.js\""));
-        assert!(!render_client(None).contains("client.js?v="));
+        assert!(!render_client(&StaticAssets::new()).contains("client.js?v="));
     }
 
     #[test]

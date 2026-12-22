@@ -43,7 +43,6 @@ use rs_ver::TypeId;
 #[cfg(rev = "225")]
 use seq_frame::SeqFrameProvider;
 use std::collections::HashMap;
-#[cfg(before_647)]
 use std::sync::Arc;
 #[cfg(since_647)]
 use varcon::VarConTypeProvider;
@@ -132,6 +131,8 @@ pub mod varpbit;
 pub mod vars;
 pub mod wordenc;
 
+pub type StaticAssets = HashMap<Box<str>, Arc<[u8]>>;
+
 pub struct CacheStore {
     #[cfg(before_530)]
     pub crctable_bytes: Arc<[u8]>,
@@ -190,8 +191,7 @@ pub struct CacheStore {
     pub midi_tick_lengths: Box<[Option<u16>]>,
     #[cfg(all(since_244, before_530))]
     pub midi_lengths_ms: Box<[Option<u32>]>,
-    #[cfg(before_647)]
-    pub static_assets: HashMap<Box<str>, Arc<[u8]>>,
+    pub static_assets: StaticAssets,
     #[cfg(before_530)]
     pub multimap: MapSquareCsv,
     /// The free-to-play zones: `maps/free2play.csv`'s and, from rev 530, every zone of the

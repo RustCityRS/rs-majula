@@ -1,7 +1,10 @@
-// Session replay for the staff console. Loaded before this world's own
-// client.js (rs-lazarus's build) on /replay, it makes the client play a
+// Session replay for the staff console. Loaded before the JavaScript build
+// replay-client.js on /replay, it makes the client play a
 // recording instead of a live game. The client hands over its applet as
-// window.lazarusApplet when it starts:
+// window.lazarusApplet when it starts.
+//
+// In rs-lazarus/out/rs2/<rev>, run bun run build:ts --out replay-client.js
+// and copy dist/replay-client.js to public/<rev>/.
 //
 // - The game's WebSocket is faked. The login handshake is answered here, and
 //   the recorded packets are fed in at the times they were sent, with their
