@@ -1366,7 +1366,7 @@ fn setup_player(s: &mut ScriptState) -> Result<(), ScriptError> {
     s.active_player = Some(uid);
     s.pointers.add(ScriptPointer::ActivePlayer);
     s.pointers.add(ScriptPointer::ProtectedActivePlayer);
-    s.push_int(uid.packed() as i32);
+    s.push_int(uid.raw() as i32);
     Ok(())
 }
 

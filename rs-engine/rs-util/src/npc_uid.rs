@@ -35,7 +35,7 @@ impl NpcUid {
     /// # Returns
     /// The full 32-bit packed representation: `(id << 16) | nid`.
     #[inline(always)]
-    pub const fn packed(&self) -> u32 {
+    pub const fn raw(&self) -> u32 {
         self.0
     }
 

@@ -293,7 +293,7 @@ fn cheat_debugproc(
                 parse_bool(args.next(), |v| params.push(ScriptArgument::Int(v as i32)))?
             }
             ScriptVarType::Coord => parse_coord(args.next(), |v| {
-                params.push(ScriptArgument::Int(v.packed() as i32))
+                params.push(ScriptArgument::Int(v.raw() as i32))
             })?,
             ScriptVarType::Category => parse_category(args.next(), |v| {
                 params.push(ScriptArgument::Int(v.id.int()))

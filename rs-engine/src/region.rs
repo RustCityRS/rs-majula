@@ -1100,7 +1100,7 @@ impl ZoneLands<'_> {
     /// The flags of tile (`x`, `z`) of the copy.
     fn at(&self, x: u8, z: u8) -> u8 {
         let (x, z) = unrotate_tile(x, z, self.rotation);
-        self.lands[MapsquareCoordGrid::new(self.x + x, self.level, self.z + z).packed() as usize]
+        self.lands[MapsquareCoordGrid::new(self.x + x, self.level, self.z + z).raw() as usize]
     }
 }
 

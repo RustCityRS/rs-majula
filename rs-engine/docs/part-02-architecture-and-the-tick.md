@@ -1621,7 +1621,7 @@ are permanent self-looping sentinels; real entries are appended after them.
   stable order.
 
 For the player/NPC processing list the *key* is the entity's packed coordinate
-(`coord.packed() as i64`, e.g. `engine.rs:1785` for NPCs); players pass a `key:
+(`coord.raw() as i64`, e.g. `engine.rs:1785` for NPCs); players pass a `key:
 i64` supplied by the caller (`add`, `engine.rs:256`). The arena + free-list
 design means adding/removing players never allocates after warm-up, and the
 intrusive `prev`/`next` make mid-tick removal safe and cheap.

@@ -158,7 +158,7 @@ fn an_npc_s_projectile_flies_to_the_npc_its_uid_names() {
             (npc.uid, npc.pathing.coord)
         };
         let args = [
-            target_uid.packed() as i32,
+            target_uid.raw() as i32,
             i32::from(spotanim),
             25,
             50,
@@ -229,9 +229,9 @@ fn a_player_s_projectile_flies_to_the_player_its_uid_names() {
         let archer_uid = engine.harness_player(archer.pid).unwrap().uid;
         let victim_uid = engine.harness_player(victim.pid).unwrap().uid;
         let args = [
-            from.packed() as i32,
-            to.packed() as i32,
-            victim_uid.packed() as i32,
+            from.raw() as i32,
+            to.raw() as i32,
+            victim_uid.raw() as i32,
             i32::from(spotanim),
             40,
             36,

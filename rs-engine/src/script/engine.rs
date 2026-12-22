@@ -1585,7 +1585,7 @@ impl ScriptEngine for Engine {
         let player = fault.player.and_then(|uid| {
             self.player_list
                 .get_mut(uid.pid())
-                .filter(|a| a.player.uid.packed() == uid.packed())
+                .filter(|a| a.player.uid.raw() == uid.raw())
         });
         let context = if let Some(active) = player {
             active
@@ -1609,7 +1609,7 @@ impl ScriptEngine for Engine {
         } else if let Some(active) = fault.npc.and_then(|uid| {
             self.npc_list
                 .get(uid.nid())
-                .filter(|a| a.npc.uid.packed() == uid.packed())
+                .filter(|a| a.npc.uid.raw() == uid.raw())
         }) {
             let coord = active.coord();
             let id = active.npc.uid.id();

@@ -23,7 +23,7 @@ fn route(engine: &Engine, pid: Pid) -> Vec<u32> {
     let pathing = &engine.harness_player(pid).unwrap().pathing;
     (0..=pathing.waypoints.index)
         .rev()
-        .map(|i| pathing.waypoints[i as usize].packed())
+        .map(|i| pathing.waypoints[i as usize].raw())
         .collect()
 }
 

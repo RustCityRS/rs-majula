@@ -39,7 +39,7 @@ impl PlayerUid {
     /// # Returns
     /// The full 128-bit packed representation: `(username37 << 11) | pid`.
     #[inline(always)]
-    pub const fn packed(&self) -> u128 {
+    pub const fn raw(&self) -> u128 {
         self.0
     }
 

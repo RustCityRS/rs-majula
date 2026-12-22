@@ -92,7 +92,7 @@ impl MapsquareCoordGrid {
     ///
     /// **Calls:** nothing.
     #[inline(always)]
-    pub const fn packed(&self) -> u16 {
+    pub const fn raw(&self) -> u16 {
         self.0
     }
 
@@ -168,13 +168,13 @@ mod tests {
         ] {
             let mut coordinates = HashSet::new();
             for upper in 0..4 {
-                let coord = MapsquareCoordGrid::from(expected.packed() | (upper << 14));
+                let coord = MapsquareCoordGrid::from(expected.raw() | (upper << 14));
                 assert_eq!(
                     (coord.x(), coord.y(), coord.z()),
                     (expected.x(), expected.y(), expected.z())
                 );
                 assert_eq!(coord, expected);
-                assert_eq!(coord.packed(), expected.packed());
+                assert_eq!(coord.raw(), expected.raw());
                 coordinates.insert(coord);
             }
             assert_eq!(coordinates.len(), 1);
@@ -249,7 +249,7 @@ mod tests {
     #[test]
     fn packed_representation() {
         let ms = MapsquareCoordGrid::new(10, 2, 20);
-        let packed = ms.packed();
+        let packed = ms.raw();
         let reconstructed = MapsquareCoordGrid::from(packed);
         assert_eq!(reconstructed.x(), 10);
         assert_eq!(reconstructed.y(), 2);

@@ -182,7 +182,7 @@ impl Engine {
         active.npc.uid = NpcUid::new(id, nid);
         let uid = active.npc.uid;
         let type_id = active.npc.base_type;
-        let key = active.npc.pathing.coord.packed() as i64;
+        let key = active.npc.pathing.coord.raw() as i64;
         active.npc.pathing.presence = active.npc.pathing.coord;
         self.npc_list.add(nid, active, key);
         if let Some(active) = self.get_npc(nid) {

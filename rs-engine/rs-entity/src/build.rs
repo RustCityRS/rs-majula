@@ -320,7 +320,7 @@ impl BuildArea {
             }
         }
 
-        self.origin = CoordGrid::from(coord.packed());
+        self.origin = CoordGrid::from(coord.raw());
         #[cfg(since_254)]
         {
             self.loading = true;

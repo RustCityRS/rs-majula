@@ -43,7 +43,7 @@ impl Controllers {
         self.generations[slot as usize] = generation;
         let uid = ControllerUid::new(slot, generation);
         self.slots[slot as usize] = Some(Controller::new(uid, id, coord, lifecycle_at, vars));
-        self.at.entry(coord.packed()).or_default().push(slot);
+        self.at.entry(coord.raw()).or_default().push(slot);
         Some(uid)
     }
 
@@ -64,13 +64,13 @@ impl Controllers {
     /// The first controller added at `coord` of those still there.
     pub fn first_at(&self, coord: CoordGrid) -> Option<&Controller> {
         self.at
-            .get(&coord.packed())?
+            .get(&coord.raw())?
             .first()
             .and_then(|&slot| self.slots[slot as usize].as_ref())
     }
 
     pub fn find_exact(&self, coord: CoordGrid, id: TypeId) -> Option<ControllerUid> {
-        self.at.get(&coord.packed())?.iter().find_map(|&slot| {
+        self.at.get(&coord.raw())?.iter().find_map(|&slot| {
             self.slots[slot as usize]
                 .as_ref()
                 .filter(|controller| controller.id == id)
@@ -84,7 +84,7 @@ impl Controllers {
         }
         let slot = uid.slot();
         let controller = self.slots[slot as usize].take().unwrap();
-        let key = controller.coord.packed();
+        let key = controller.coord.raw();
         if let Some(slots) = self.at.get_mut(&key) {
             slots.retain(|&other| other != slot);
             if slots.is_empty() {

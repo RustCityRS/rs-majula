@@ -77,7 +77,7 @@ impl PlayerSnapshot {
         }
         let (code, bits) = Self::movement(&p.pathing);
         PlayerSnapshot {
-            coord: p.pathing.coord.packed(),
+            coord: p.pathing.coord.raw(),
             len,
             bits,
             flags,
@@ -323,7 +323,7 @@ impl NpcSnapshot {
         }
         let (code, bits) = Self::movement(&n.pathing);
         NpcSnapshot {
-            coord: n.pathing.coord.packed(),
+            coord: n.pathing.coord.raw(),
             len,
             code,
             ntype: n.uid.id().g2(),

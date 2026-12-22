@@ -998,7 +998,7 @@ impl Player {
             0,
             self.pathing.coord.z().wrapping_sub(10),
         )
-        .packed();
+        .raw();
         if self.pathing.move_speed == MoveSpeed::Instant && self.pathing.jump {
             self.afk_zones[1] = coord;
         } else {
@@ -2061,9 +2061,9 @@ mod interaction_tests {
     fn queue_waypoints_reverses_input() {
         let mut p = make_player();
         let wp = [
-            CoordGrid::new(3223, 0, 3222).packed(),
-            CoordGrid::new(3224, 0, 3222).packed(),
-            CoordGrid::new(3225, 0, 3222).packed(),
+            CoordGrid::new(3223, 0, 3222).raw(),
+            CoordGrid::new(3224, 0, 3222).raw(),
+            CoordGrid::new(3225, 0, 3222).raw(),
         ];
         p.pathing.queue_waypoints(&wp);
         assert_eq!(p.pathing.waypoints.index, 2);

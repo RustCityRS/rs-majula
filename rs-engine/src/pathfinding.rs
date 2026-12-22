@@ -28,7 +28,7 @@ pub(crate) struct PendingPath {
 
 impl ActivePlayer {
     pub(crate) fn request_path(&mut self, request: PathRequest) {
-        if engine().input_paths.current.map(|uid| uid.packed()) != Some(self.player.uid.packed()) {
+        if engine().input_paths.current.map(|uid| uid.raw()) != Some(self.player.uid.raw()) {
             self.pending_path = None;
             self.player.pathing.queue_waypoints(request.find_route());
             return;
@@ -107,7 +107,7 @@ impl Engine {
         paths.stats.batches += 1;
         for (job, (uid, revision)) in paths.jobs.drain(..).zip(paths.players.drain(..)) {
             if let Some(active) = self.player_list.players[uid.pid().index()].as_mut()
-                && active.player.uid.packed() == uid.packed()
+                && active.player.uid.raw() == uid.raw()
                 && active.player.pathing.path_revision == revision
             {
                 active.player.pathing.queue_waypoints(job.waypoints());

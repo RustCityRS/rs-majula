@@ -771,8 +771,8 @@ impl Engine {
     pub(crate) fn path_to_target(active: *mut ActivePlayer, client_pathfinder: bool) {
         let active = unsafe { &mut *active };
         if let Some(target) = &active.player.interaction.target {
-            let src = active.player.pathing.coord.packed();
-            let dst = Self::target_coord(target).packed();
+            let src = active.player.pathing.coord.raw();
+            let dst = Self::target_coord(target).raw();
             if active.pending_path.is_none()
                 && active.player.pathing.is_last_or_no_waypoint()
                 && src == active.player.interaction.last_path_src

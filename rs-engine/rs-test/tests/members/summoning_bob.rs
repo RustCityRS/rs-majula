@@ -177,7 +177,7 @@ fn familiar(engine: &Engine, client: &HarnessClient) -> Option<(Nid, u16, u16)> 
         .npcs
         .iter()
         .flatten()
-        .find(|n| n.npc.uid.packed() as i32 == uid)
+        .find(|n| n.npc.uid.raw() as i32 == uid)
         .map(|n| {
             let c = n.npc.pathing.coord;
             (n.npc.uid.nid(), c.x(), c.z())

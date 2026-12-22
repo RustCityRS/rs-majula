@@ -195,7 +195,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
         // 2014
         active_player!(m, COORD => |s, player| {
-            s.push_int(player.coord().packed() as i32);
+            s.push_int(player.coord().raw() as i32);
         });
 
         // 2015
@@ -223,7 +223,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
                 test::record_call(DAMAGE, "hit_by", &arg);
             }
             if let Some(target) = engine_mut::<E>().get_player_mut(pid)
-                && target.uid().packed() as i32 == uid
+                && target.uid().raw() as i32 == uid
             {
                 target.hit(amount, hitmark, soak, healthbar, source);
             }
@@ -237,7 +237,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             let uid = s.pop_int();
             let pid = Pid::from_uid(uid);
             if let Some(target) = engine_mut::<E>().get_player_mut(pid)
-                && target.uid().packed() as i32 == uid
+                && target.uid().raw() as i32 == uid
             {
                 target.damage(amount, damage_type);
             }
@@ -275,7 +275,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             let pid = Pid::from_uid(uid);
             let player = engine::<E>().get_player(pid);
             match player {
-                Some(player) if player.uid().packed() as i32 == uid => {
+                Some(player) if player.uid().raw() as i32 == uid => {
                     set_active_player(s, player.uid(), operand != 0);
                     s.push_int(1);
                 }
@@ -848,13 +848,13 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             let pid = Pid::from_uid(uid);
             if s.pointers.has(ScriptState::PROTECTED_ACTIVE_PLAYER[operand as usize]) {
                 let active = match operand { 0 => s.active_player, _ => s.active_player2 };
-                if let Some(active) = active && active.packed() as i32 == uid {
+                if let Some(active) = active && active.raw() as i32 == uid {
                     s.push_int(1); return Ok(());
                 }
             }
             let player = engine::<E>().get_player(pid);
             match player {
-                Some(player) if player.uid().packed() as i32 == uid => {
+                Some(player) if player.uid().raw() as i32 == uid => {
                     if !player.can_access() {
                         s.push_int(0); return Ok(());
                     }
@@ -1157,7 +1157,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             let pid = Pid::from_uid(uid);
             let Some(dst) = engine::<E>()
                 .get_player(pid)
-                .filter(|player| player.uid().packed() as i32 == uid)
+                .filter(|player| player.uid().raw() as i32 == uid)
                 .map(|player| player.coord())
             else {
                 return Err(ScriptError::Runtime(format!("attempted to use invalid player uid: {uid}")));
@@ -1429,7 +1429,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
         // 2123
         active_player!(m, UID => |s, player| {
-            s.push_int(player.uid().packed() as i32);
+            s.push_int(player.uid().raw() as i32);
         });
 
         // 2124
@@ -1661,7 +1661,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             let nid = Nid::from_uid(uid);
             let Some(npc) = engine::<E>()
                 .get_npc(nid)
-                .filter(|npc| npc.uid().packed() as i32 == uid)
+                .filter(|npc| npc.uid().raw() as i32 == uid)
             else {
                 return Ok(());
             };

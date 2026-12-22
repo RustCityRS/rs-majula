@@ -109,7 +109,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
         // 3502
         active_obj!(m, OBJ_COORD => |s, obj| {
-            s.push_int(obj.coord.packed() as i32);
+            s.push_int(obj.coord.raw() as i32);
         });
 
         // 3503

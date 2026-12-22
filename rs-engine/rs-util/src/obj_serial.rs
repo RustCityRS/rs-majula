@@ -24,7 +24,7 @@ impl ObjSerial {
 
     /// Returns the raw `u32` an obj packs.
     #[inline(always)]
-    pub const fn packed(&self) -> u32 {
+    pub const fn raw(&self) -> u32 {
         self.0
     }
 
@@ -59,6 +59,6 @@ mod tests {
     #[test]
     fn packed_round_trips() {
         let serial = ObjSerial::from_packed(123_456);
-        assert_eq!(ObjSerial::from_packed(serial.packed()), serial);
+        assert_eq!(ObjSerial::from_packed(serial.raw()), serial);
     }
 }

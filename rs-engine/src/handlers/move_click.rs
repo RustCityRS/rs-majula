@@ -191,7 +191,7 @@ fn handle(
             .into_iter()
             .map(|p| {
                 let (px, pz) = unpack_coord(p);
-                CoordGrid::new(px, y, pz).packed()
+                CoordGrid::new(px, y, pz).raw()
             })
             .collect();
         active.player.pathing.queue_waypoints(&path);

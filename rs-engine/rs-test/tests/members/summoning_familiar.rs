@@ -227,7 +227,7 @@ fn familiar(engine: &Engine, client: &HarnessClient) -> Option<(Nid, TypeId, u16
         .npcs
         .iter()
         .flatten()
-        .find(|n| n.npc.uid.packed() as i32 == uid)
+        .find(|n| n.npc.uid.raw() as i32 == uid)
         .map(|n| {
             let c = n.npc.pathing.coord;
             (n.npc.uid.nid(), n.npc.uid.id(), c.x(), c.y(), c.z())
@@ -746,7 +746,7 @@ fn a_familiar_is_kept_over_a_logout() {
         summoned(engine, &mut client, "lore_bunyip");
         settle(engine, &mut client, 60);
         let (nid, npc, ..) = familiar(engine, &client).unwrap();
-        let follower = engine.get_npc(nid).unwrap().npc.uid.packed();
+        let follower = engine.get_npc(nid).unwrap().npc.uid.raw();
         let saved: Vec<(&str, i32)> = kept
             .iter()
             .map(|n| (*n, varp(engine, &client, n)))
@@ -760,7 +760,7 @@ fn a_familiar_is_kept_over_a_logout() {
         assert!(
             engine
                 .get_npc(nid)
-                .is_none_or(|n| n.npc.uid.packed() != follower),
+                .is_none_or(|n| n.npc.uid.raw() != follower),
             "the npc goes with its owner"
         );
 

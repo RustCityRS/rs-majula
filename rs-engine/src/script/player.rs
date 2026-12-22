@@ -448,7 +448,7 @@ impl ScriptPlayer for ActivePlayer {
     fn last_coord(&self) -> i32 {
         self.player
             .last_coord
-            .map_or(-1, |coord| coord.packed() as i32)
+            .map_or(-1, |coord| coord.raw() as i32)
     }
 
     /// Returns the item type ID from the last interaction, or `-1` if none.

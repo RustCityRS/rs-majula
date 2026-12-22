@@ -20,7 +20,7 @@ impl RegionUid {
 
     /// Returns the raw `u32` a script holds as an int.
     #[inline(always)]
-    pub const fn packed(&self) -> u32 {
+    pub const fn raw(&self) -> u32 {
         self.0
     }
 
@@ -44,7 +44,7 @@ mod tests {
         let uid = RegionUid::new(2076, 0xFFFFF);
         assert_eq!(uid.slot(), 2076);
         assert_eq!(uid.generation(), 0xFFFFF);
-        assert_eq!(RegionUid::from_packed(uid.packed()), uid);
+        assert_eq!(RegionUid::from_packed(uid.raw()), uid);
         assert_ne!(uid, RegionUid::new(2076, 7));
     }
 }

@@ -93,7 +93,7 @@ impl ZoneCoordGrid {
     ///
     /// **Calls:** nothing.
     #[inline(always)]
-    pub const fn packed(&self) -> u32 {
+    pub const fn raw(&self) -> u32 {
         self.0
     }
 
@@ -192,10 +192,10 @@ mod tests {
         ] {
             let mut coordinates = HashSet::new();
             for upper in 0..=0xFF {
-                let coord = ZoneCoordGrid::from(expected.packed() | (upper << 24));
+                let coord = ZoneCoordGrid::from(expected.raw() | (upper << 24));
                 assert_eq!(coord.index(), expected.index());
                 assert_eq!(coord, expected);
-                assert_eq!(coord.packed(), expected.packed());
+                assert_eq!(coord.raw(), expected.raw());
                 coordinates.insert(coord);
             }
             assert_eq!(coordinates.len(), 1);
@@ -213,7 +213,7 @@ mod tests {
     #[test]
     fn from_packed_round_trips() {
         let zone = ZoneCoordGrid::new(3200, 2, 3200);
-        let wrapped = ZoneCoordGrid::from(zone.packed());
+        let wrapped = ZoneCoordGrid::from(zone.raw());
         assert_eq!(wrapped, zone);
         assert_eq!(wrapped.index(), (3200, 2, 3200));
     }

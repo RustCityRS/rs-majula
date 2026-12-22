@@ -50,7 +50,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             let level = s.pop_int();
             let uid = active_region(s, s.int_operand() != 0)?;
             let coord = engine::<E>().region_coord(uid, level, x, z)?;
-            s.push_int(coord.packed() as i32);
+            s.push_int(coord.raw() as i32);
         });
 
         // 5202
@@ -61,7 +61,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             let uid = engine_mut::<E>().region_create(levels, east, north)?;
             set_active_region(s, uid, s.int_operand() != 0);
             let corner = engine::<E>().region_coord(uid, 0, 0, 0)?;
-            s.push_int(corner.packed() as i32);
+            s.push_int(corner.raw() as i32);
         });
 
         // 5203
@@ -78,7 +78,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         // 5204
         none!(m, REGION_UID => |s| {
             let uid = active_region(s, s.int_operand() != 0)?;
-            s.push_int(uid.packed() as i32);
+            s.push_int(uid.raw() as i32);
         });
 
         // 5205

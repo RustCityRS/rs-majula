@@ -1326,7 +1326,7 @@ fn the_jail_guard_s_punch_hits_in_life_points() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "mmjail");
         let guard = stand_beside(engine, &mut client, "mm_aberab", (2768, 2803));
-        let uid = engine.get_npc(guard).unwrap().npc.uid.packed() as i32;
+        let uid = engine.get_npc(guard).unwrap().npc.uid.raw() as i32;
         let hits = hit_by(
             engine,
             &mut client,

@@ -132,7 +132,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         // 2508
         // https://x.com/JagexAsh/status/1821835323808026853
         active_npc!(m, NPC_COORD => |s, npc| {
-            s.push_int(npc.coord().packed() as i32);
+            s.push_int(npc.coord().raw() as i32);
         });
 
         // 2509
@@ -641,7 +641,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
         // 2543
         active_npc!(m, NPC_UID => |s, npc| {
-            s.push_int(npc.uid().packed() as i32);
+            s.push_int(npc.uid().raw() as i32);
         });
 
         // 2544
@@ -731,7 +731,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
         // 2548
         active_npc!(m, NPC_DESTINATION => |s, npc| {
-            s.push_int(npc.destination().packed() as i32);
+            s.push_int(npc.destination().raw() as i32);
         });
 
         // 2549
@@ -762,7 +762,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             let uid = s.pop_int();
             let Some(player) = engine::<E>()
                 .get_player(Pid::from_uid(uid))
-                .filter(|player| player.uid().packed() as i32 == uid)
+                .filter(|player| player.uid().raw() as i32 == uid)
             else {
                 return Ok(());
             };

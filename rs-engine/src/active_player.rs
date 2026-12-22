@@ -3245,7 +3245,7 @@ impl ActivePlayer {
                 continue;
             };
             // Guard against a reused player slot: the live uid must still match.
-            if source.player.uid.packed() as i32 != uid {
+            if source.player.uid.raw() as i32 != uid {
                 continue;
             }
             let Some(inv) = source.player.invs.get(&inv_id) else {

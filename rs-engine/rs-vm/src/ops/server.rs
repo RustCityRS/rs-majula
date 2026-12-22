@@ -142,11 +142,11 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
             // No qualifying tile: hand back the original coord so the caller can detect the failure.
             if eligible.is_empty() {
-                s.push_int(coord.packed() as i32);
+                s.push_int(coord.raw() as i32);
             // Uniform roll among the collected candidates.
             } else {
                 let index = (engine_mut::<E>().random().next_double() * eligible.len() as f64) as usize;
-                s.push_int(eligible[index].packed() as i32);
+                s.push_int(eligible[index].raw() as i32);
             }
         });
 
@@ -218,7 +218,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
                 (base.y() as i32 + dy).clamp(0, 3) as u8,
                 (base.z() as i32 + dz) as u16,
             );
-            s.push_int(nc.packed() as i32);
+            s.push_int(nc.raw() as i32);
         });
 
         // 1017

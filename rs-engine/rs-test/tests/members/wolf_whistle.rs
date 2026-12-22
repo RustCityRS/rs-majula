@@ -947,7 +947,7 @@ fn summoning_in_the_attic_brings_the_spirit_wolf() {
         assert_eq!(held(engine, &client, "wolf_wolf_pouch"), 0, "pouch used");
         let (nid, _, level, _) = npc(engine, &client, "lore_wolf").expect("the spirit wolf");
         assert_eq!(level, 1);
-        let follower = engine.get_npc(nid).unwrap().npc.uid.packed();
+        let follower = engine.get_npc(nid).unwrap().npc.uid.raw();
         assert_eq!(
             varp(engine, &client, "follower_uid"),
             follower as i32,
@@ -1024,7 +1024,7 @@ fn summoning_in_the_attic_brings_the_spirit_wolf() {
         assert!(
             engine
                 .get_npc(nid)
-                .is_none_or(|n| n.npc.uid.packed() != follower)
+                .is_none_or(|n| n.npc.uid.raw() != follower)
         );
         no_script_errors(engine, "the logout");
     });
@@ -1039,14 +1039,14 @@ fn leaving_the_attic_dismisses_the_wolf() {
         let mut client = in_the_attic(engine, "wolf_leaver");
         summon(engine, &mut client);
         let (nid, ..) = npc(engine, &client, "lore_wolf").expect("the spirit wolf");
-        let follower = engine.get_npc(nid).unwrap().npc.uid.packed();
+        let follower = engine.get_npc(nid).unwrap().npc.uid.raw();
         assert_eq!(held(engine, &client, "wolf_wolf_pouch"), 0);
         engine.harness_telejump(client.pid, 3222, 0, 3218);
         settle(engine, &mut client, 8);
         assert!(
             engine
                 .get_npc(nid)
-                .is_none_or(|n| n.npc.uid.packed() != follower)
+                .is_none_or(|n| n.npc.uid.raw() != follower)
         );
         assert!(varp(engine, &client, "follower_uid") <= 0, "no follower");
         assert_eq!(
@@ -1060,7 +1060,7 @@ fn leaving_the_attic_dismisses_the_wolf() {
         let mut client = in_the_attic(engine, "wolf_leaver");
         summon(engine, &mut client);
         let (nid, ..) = npc(engine, &client, "lore_wolf").expect("the spirit wolf");
-        let follower = engine.get_npc(nid).unwrap().npc.uid.packed();
+        let follower = engine.get_npc(nid).unwrap().npc.uid.raw();
         let top = id(engine, "loc", "wolf_quest_druid_laddertop");
         client.op_loc(1, LADDER.0, LADDER.1, top);
         let mut packets = Vec::new();
@@ -1072,7 +1072,7 @@ fn leaving_the_attic_dismisses_the_wolf() {
         assert!(
             engine
                 .get_npc(nid)
-                .is_none_or(|n| n.npc.uid.packed() != follower)
+                .is_none_or(|n| n.npc.uid.raw() != follower)
         );
         assert!(varp(engine, &client, "follower_uid") <= 0, "no follower");
         assert_eq!(varp(engine, &client, "lore_npc_head"), -1);
@@ -1096,7 +1096,7 @@ fn howl_banishes_the_wolpertinger_and_drains_the_points() {
         let mut client = in_the_attic(engine, "wolf_howler");
         summon(engine, &mut client);
         let (wolf, ..) = npc(engine, &client, "lore_wolf").expect("the spirit wolf");
-        let follower = engine.get_npc(wolf).unwrap().npc.uid.packed();
+        let follower = engine.get_npc(wolf).unwrap().npc.uid.raw();
         let (bunny, ..) = npc(engine, &client, "giant_wolpertinger").expect("the wolpertinger");
 
         // 2011's: HemCMqn3Y3E 2009-11-20 @212-213, the scroll itself used on the wolpertinger.
@@ -1143,7 +1143,7 @@ fn howl_banishes_the_wolpertinger_and_drains_the_points() {
         assert!(
             engine
                 .get_npc(wolf)
-                .is_none_or(|n| n.npc.uid.packed() != follower)
+                .is_none_or(|n| n.npc.uid.raw() != follower)
         );
         assert!(varp(engine, &client, "follower_uid") <= 0, "no follower");
         assert!(!is_open(engine, &client, iface("lore_stats_side")));

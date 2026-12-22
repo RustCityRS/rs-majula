@@ -95,7 +95,7 @@ impl CoordGrid {
     ///
     /// **Calls:** Nothing.
     #[inline(always)]
-    pub const fn packed(&self) -> u32 {
+    pub const fn raw(&self) -> u32 {
         self.0
     }
 
@@ -806,7 +806,7 @@ mod tests {
     #[test]
     fn packed_round_trip() {
         let coord = CoordGrid::new(3200, 3, 3200);
-        let packed = coord.packed();
+        let packed = coord.raw();
         let reconstructed = CoordGrid::from(packed);
         assert_eq!(reconstructed.x(), 3200);
         assert_eq!(reconstructed.y(), 3);
@@ -822,10 +822,10 @@ mod tests {
         ] {
             let mut coordinates = HashSet::new();
             for upper in 0..4 {
-                let coord = CoordGrid::from(expected.packed() | (upper << 30));
+                let coord = CoordGrid::from(expected.raw() | (upper << 30));
                 assert_eq!(coord.index(), expected.index());
                 assert_eq!(coord, expected);
-                assert_eq!(coord.packed(), expected.packed());
+                assert_eq!(coord.raw(), expected.raw());
                 coordinates.insert(coord);
             }
             assert_eq!(coordinates.len(), 1);
@@ -1216,7 +1216,7 @@ mod tests {
     #[test]
     fn packed_to_i32_and_back() {
         let coord = CoordGrid::new(3200, 1, 3200);
-        let as_i32 = coord.packed() as i32;
+        let as_i32 = coord.raw() as i32;
         let back = CoordGrid::from(as_i32 as u32);
         assert_eq!(back.x(), 3200);
         assert_eq!(back.y(), 1);

@@ -39,7 +39,7 @@ impl Waypoints {
 
     pub fn restore(&mut self, value: [CoordGrid; 25]) {
         self.first = value[0];
-        if self.rest.is_some() || value[1..].iter().any(|v| v.packed() != 0) {
+        if self.rest.is_some() || value[1..].iter().any(|v| v.raw() != 0) {
             let rest = self
                 .rest
                 .get_or_insert_with(|| Box::new([CoordGrid::from(0); 24]));
@@ -87,7 +87,7 @@ mod tests {
         let waypoints = Waypoints::new();
         assert_eq!(waypoints.index, -1);
         for index in 0..Waypoints::CAPACITY {
-            assert_eq!(waypoints[index].packed(), 0);
+            assert_eq!(waypoints[index].raw(), 0);
         }
         assert!(waypoints.get(Waypoints::CAPACITY).is_none());
         assert!(waypoints.rest.is_none());

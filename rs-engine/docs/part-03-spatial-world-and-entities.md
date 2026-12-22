@@ -112,7 +112,7 @@ defensive choice — the engine never has to validate a coordinate it constructe
 to a wrapped (still in-bounds) tile instead of bleeding into the level field.
 
 `from(packed: u32)` (`coord.rs:77`) is the unchecked counterpart: it wraps a pre-packed `u32` with no masking, for the
-hot path of deserializing coordinates that are already in layout (map data, packets, script variables). `packed()` (
+hot path of deserializing coordinates that are already in layout (map data, packets, script variables). `raw()` (
 `coord.rs:98`) returns the raw `u32`. The accessors are pure shift-and-mask:
 
 | Accessor  | Expression                         | Returns |
@@ -140,7 +140,7 @@ cheap equality target. `CoordGrid`'s `u32` representation buys, concretely:
   module reduce to integer comparisons.
 - **Branch-free axis math.** Distance, zone, and mapsquare derivations are shifts and masks on one register with no
   field loads.
-- **Round-trips through integer channels.** `packed()` lets a coordinate ride inside a script `int`, a network field, or
+- **Round-trips through integer channels.** `raw()` lets a coordinate ride inside a script `int`, a network field, or
   a cache key with no serialization logic. The test `packed_to_i32_and_back` (`coord.rs:1114`) confirms the value
   survives a `u32 → i32 → u32` round-trip unchanged, which matters because the scripting VM stores coordinates as signed
   32-bit ints.
@@ -266,7 +266,7 @@ classDiagram
         u16 packed «0..16383»
         +new(x,y,z) «6/6/2 bits»
         +from(u16)
-        +packed() u16 «array index»
+        +raw() u16 «array index»
     }
     CoordGrid --> ZoneCoordGrid : new(x,y,z) truncates >>3
     CoordGrid --> MapsquareCoordGrid : mapsquare_x/z + local offset
@@ -375,11 +375,11 @@ bytes, so by-value is optimal) and shift-and-mask out each field.
 #### Role in map decoding
 
 The whole purpose of this type is to be a `usize` array index. In `GameMap` (`rs-engine/src/map.rs`), the
-per-mapsquare collision/terrain flag array `lands` is indexed by `coord.packed() as usize`:
+per-mapsquare collision/terrain flag array `lands` is indexed by `coord.raw() as usize`:
 
-- `load_lands` decodes terrain opcodes and writes `lands[coord.packed() as usize] = opcode - 49` (
+- `load_lands` decodes terrain opcodes and writes `lands[coord.raw() as usize] = opcode - 49` (
   `map.rs:160-172`).
-- `load_locs` reads the bridge flag with `(lands[coord.packed() as usize] & LINK_BELOW) == LINK_BELOW` (
+- `load_locs` reads the bridge flag with `(lands[coord.raw() as usize] & LINK_BELOW) == LINK_BELOW` (
   `map.rs:183-204`, `255-266`). When a tile is bridged, it reconstructs the level-1 lookup coordinate via
   `MapsquareCoordGrid::new(coord.x(), 1, coord.z())` — re-using the decoded X/Z but forcing the level to 1 to read the
   flag below the bridge.
@@ -405,14 +405,14 @@ sequenceDiagram
     Note over Zone: all 64 tiles of an 8×8 zone collapse to one key
     Tile->>Tile: c.mapsquare_x() / mapsquare_z()  [>>6] → cache file
     Tile->>MS: MapsquareCoordGrid::new(x&63, y, z&63)  → array index
-    Note over MS: packed() = dense 0..16383 subscript into lands[]
+    Note over MS: raw() = dense 0..16383 subscript into lands[]
     Zone->>Tile: zc.x()/zc.z()  [<<3] → zone SW-corner tile
 ```
 
 The conversions are deliberately **lossy in one direction**: tile → zone discards the intra-zone offset, tile →
 mapsquare-local discards the mapsquare identity. They are reconstructible only with external context (the zone-aligned
 `<<3` returns the SW corner; the mapsquare-local index is meaningful only paired with its `(mapsquare_x, mapsquare_z)`
-file). The one *lossless* round-trip is `CoordGrid` ↔ `u32` via `packed()`/`from()`, the invariant the entire
+file). The one *lossless* round-trip is `CoordGrid` ↔ `u32` via `raw()`/`from()`, the invariant the entire
 serialization story rests on. The cross-type construction is exercised end-to-end by tests
 `zone_coord_from_coord_grid` (`zone_coord.rs:249`) and `mapsquare_from_coord_grid` (`mapsquare_coord.rs:253`), the
 latter confirming `CoordGrid::new(3200,1,3200)` → `mapsquare_x/z() == 50` → `MapsquareCoordGrid` local `(50, 1, 50)`.
@@ -1368,7 +1368,7 @@ A `Loc` (`loc.rs:26`) is **two fields**: a `u128 packed` and an
 
 ```
 Loc packed (u128) layout
-bits   0..31   coord (CoordGrid::packed u32)
+bits   0..31   coord (CoordGrid::raw u32)
 bits  32..39   width  (u8)
 bits  40..47   length (u8)
 bit      48    lifecycle (0=Respawn, 1=Despawn)
@@ -1400,7 +1400,7 @@ side fields:
 
 ```
 Obj packed (u64) layout
-bits  0..31   coord (CoordGrid::packed u32)
+bits  0..31   coord (CoordGrid::raw u32)
 bit      32   lifecycle (0=Respawn, 1=Despawn)
 bits 33..48   id (u16)
 

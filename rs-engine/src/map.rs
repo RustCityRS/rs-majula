@@ -503,9 +503,7 @@ impl GameMap {
             for x in 0..X {
                 for z in 0..Z {
                     let coord = MapsquareCoordGrid::new(x as u8, y as u8, z as u8);
-                    if overlays[coord.packed() as usize] == 0
-                        && underlays[coord.packed() as usize] == 0
-                    {
+                    if overlays[coord.raw() as usize] == 0 && underlays[coord.raw() as usize] == 0 {
                         continue;
                     }
 
@@ -602,11 +600,11 @@ impl GameMap {
                             break;
                         }
                         if opcode <= 49 {
-                            overlays[coord.packed() as usize] = buf.g1();
+                            overlays[coord.raw() as usize] = buf.g1();
                         } else if opcode <= 81 {
-                            lands[coord.packed() as usize] = opcode - 49;
+                            lands[coord.raw() as usize] = opcode - 49;
                         } else {
-                            underlays[coord.packed() as usize] = opcode - 81;
+                            underlays[coord.raw() as usize] = opcode - 81;
                         }
                     }
                 }
@@ -917,7 +915,7 @@ impl GameMap {
                         continue;
                     }
 
-                    let land = lands[coord.packed() as usize];
+                    let land = lands[coord.raw() as usize];
 
                     if (land & REMOVE_ROOFS) != OPEN && marks.is_marked(coordx, coordz, y as u8) {
                         rsmod::change_roof(coordx, coordz, y as u8, true);
@@ -1063,7 +1061,7 @@ impl GameMap {
     /// underflow case (a negative result) and skip it.
     fn bridge_level(lands: &[u8; MAPSQUARE], x: u8, y: u8, z: u8) -> i8 {
         let coord = MapsquareCoordGrid::new(x, 1, z);
-        let bridged = (lands[coord.packed() as usize] & LINK_BELOW) == LINK_BELOW;
+        let bridged = (lands[coord.raw() as usize] & LINK_BELOW) == LINK_BELOW;
         if bridged { y as i8 - 1 } else { y as i8 }
     }
 

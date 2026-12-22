@@ -184,7 +184,7 @@ impl Obj {
     #[inline(always)]
     pub const fn set_serial(&mut self, serial: ObjSerial) {
         self.0 = (self.0 & !(SERIAL_MASK << SERIAL_SHIFT))
-            | (((serial.packed() as u128) & SERIAL_MASK) << SERIAL_SHIFT);
+            | (((serial.raw() as u128) & SERIAL_MASK) << SERIAL_SHIFT);
     }
 
     /// Returns whether this obj is on the floor: a dropped obj until it is
@@ -271,7 +271,7 @@ impl Obj {
     /// zone's receiver side map.
     #[inline(always)]
     pub const fn oid(&self) -> u64 {
-        OID_TAG | self.serial().packed() as u64
+        OID_TAG | self.serial().raw() as u64
     }
 
     /// Returns the local zone-relative coordinate packed into a single byte.

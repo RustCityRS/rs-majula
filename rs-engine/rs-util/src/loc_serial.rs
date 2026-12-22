@@ -21,7 +21,7 @@ impl LocSerial {
 
     /// Returns the raw bits a loc packs.
     #[inline(always)]
-    pub const fn packed(&self) -> u16 {
+    pub const fn raw(&self) -> u16 {
         self.0
     }
 
@@ -58,6 +58,6 @@ mod tests {
     #[test]
     fn packed_round_trips() {
         let serial = LocSerial::from_packed(12_345);
-        assert_eq!(LocSerial::from_packed(serial.packed()), serial);
+        assert_eq!(LocSerial::from_packed(serial.raw()), serial);
     }
 }

@@ -259,7 +259,7 @@ impl Loc {
     #[inline(always)]
     pub const fn set_serial(&mut self, serial: LocSerial) {
         self.0 = (self.0 & !(SERIAL_MASK << SERIAL_SHIFT))
-            | ((serial.packed() as u128 & SERIAL_MASK) << SERIAL_SHIFT);
+            | ((serial.raw() as u128 & SERIAL_MASK) << SERIAL_SHIFT);
     }
 
     /// Returns the loc's local X offset (`0..=7`) within its owning zone.

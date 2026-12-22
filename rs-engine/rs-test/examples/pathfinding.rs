@@ -25,7 +25,7 @@ fn route_hash(engine: &Engine) -> u64 {
     for pid in engine.player_list.pids() {
         let pathing = &engine.harness_player(pid).unwrap().pathing;
         for i in 0..=pathing.waypoints.index {
-            hash ^= pathing.waypoints[i as usize].packed() as u64;
+            hash ^= pathing.waypoints[i as usize].raw() as u64;
             hash = hash.wrapping_mul(0x100000001b3);
         }
         hash ^= pathing.waypoints.index as u64;

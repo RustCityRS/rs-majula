@@ -37,7 +37,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         // 5300
         none!(m, CONTROLLER_COORD => |s| {
             let coord = engine::<E>().controller_coord(active_controller(s, s.int_operand() != 0)?)?;
-            s.push_int(coord.packed() as i32);
+            s.push_int(coord.raw() as i32);
         });
 
         // 5301

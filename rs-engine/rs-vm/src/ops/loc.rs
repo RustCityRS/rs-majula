@@ -96,7 +96,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
         // 3005
         active_loc!(m, LOC_COORD => |s, loc| {
-            s.push_int(loc.coord.packed() as i32);
+            s.push_int(loc.coord.raw() as i32);
         });
 
         // 3006

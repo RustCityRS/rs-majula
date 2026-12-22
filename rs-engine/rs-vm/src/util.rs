@@ -183,7 +183,7 @@ pub(crate) fn get_active_player_mut<E: ScriptEngine + 'static>(
     let uid = active_player_uid(state, secondary)?;
     engine_mut::<E>()
         .get_player_mut(uid.pid())
-        .filter(|player| player.uid().packed() == uid.packed())
+        .filter(|player| player.uid().raw() == uid.raw())
         .ok_or_else(|| active_player_gone(uid))
 }
 
@@ -216,7 +216,7 @@ pub(crate) fn get_active_player<E: ScriptEngine + 'static>(
     let uid = active_player_uid(state, secondary)?;
     engine::<E>()
         .get_player(uid.pid())
-        .filter(|player| player.uid().packed() == uid.packed())
+        .filter(|player| player.uid().raw() == uid.raw())
         .ok_or_else(|| active_player_gone(uid))
 }
 

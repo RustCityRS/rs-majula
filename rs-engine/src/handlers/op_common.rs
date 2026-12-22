@@ -405,7 +405,7 @@ pub fn other_inv(active: &ActivePlayer, com: ComId) -> Option<&'static Inventory
     let &(uid, inv) = active.player.inv_other_transmits.get(&com)?;
     engine()
         .get_player(Pid::from_uid(uid))
-        .filter(|source| source.player.uid.packed() as i32 == uid)
+        .filter(|source| source.player.uid.raw() as i32 == uid)
         .and_then(|source| source.player.invs.get(&inv))
 }
 
