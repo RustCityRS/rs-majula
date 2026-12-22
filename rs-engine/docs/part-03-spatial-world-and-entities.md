@@ -553,8 +553,8 @@ Three deliberate choices:
 ```rust
 pub struct Zone {
     pub coord: ZoneCoordGrid,
-    pub players: Vec<u16>,   // PIDs present
-    pub npcs: Vec<u16>,      // NPC indices present
+    pub players: Vec<Pid>,   // PIDs present
+    pub npcs: Vec<Nid>,      // NPC indices present
     pub locs: Vec<Loc>,      // map objects / scenery
     pub objs: Vec<Obj>,      // ground items
     events: Vec<ZoneEvent>,  // pending, this-tick only
@@ -1008,14 +1008,14 @@ PlayerUid bit layout (u128)
 `pid()` masks the low 11 bits → range `0..=2047`, which is exactly
 `MAX_PLAYERS = 2048` (`build.rs:4`). `username37()` shifts right 11 to recover
 the hash, decodable back to a string via `username()`/`screen_name()`
-(`player_uid.rs:73,88`). Packing identity *and* slot in one value lets the engine
+(`player_uid.rs:74,89`). Packing identity *and* slot in one value lets the engine
 carry "who and where" in a single comparison; the base37 hash is also how
 receiver-only objs are matched to a player (`find_pid_by_user37`).
 
 `NpcUid(u32)` packs the NPC **type id** in the high 16 bits and the **slot
 index** (`nid`) in the low 16 bits: `packed = (id << 16) | nid`
-(`npc_uid.rs:27`). `nid()` is a direct index into the engine's NPC array
-(`npcs[nid as usize]`), bounded by `MAX_NPCS = 8192` (`build.rs:6`). Storing the
+(`npc_uid.rs:29`). `nid()` is a direct index into the engine's NPC array
+(`npcs[nid.index()]`), bounded by the revision's `MAX_NPCS`. Storing the
 type id in the UID is what makes `Npc::reset_pathing_entity(respawn=true)` able to
 *restore the original type* after a polymorph: `self.uid = NpcUid::new(self.base_type, self.uid.nid())`
 (`npc.rs:238`) rebuilds the UID from the immutable `base_type` while keeping the
@@ -1471,12 +1471,11 @@ restore.
 
 `BuildArea` (`build.rs:133`) is each player's view of the world: which zones are
 loaded/active, which players and NPCs are in range, cached appearance clocks, and
-a *dynamic* view distance. It contains two `IdBitSet`s (`players`, `npcs`) and a
-boxed `[u64; MAX_PLAYERS]` appearance-clock cache.
+a *dynamic* view distance. It holds `players: IdBitSet<Pid>`, `npcs: IdBitSet<Nid>` and
+a boxed `[u32; MAX_PLAYERS]` appearance-clock cache.
 
-`IdBitSet` (`build.rs:13`) is a hybrid: a `Vec<u32>` bit vector for O(1)
-membership (`contains`/`insert`/`remove` via raw-pointer word arithmetic,
-`build.rs:38-54`) plus a `Vec<u16> ids` insertion-ordered list for iteration. The
+`IdBitSet<T>` uses a `Vec<u32>` bit vector for O(1) membership checks and a
+`Vec<T>` to iterate over slots in insertion order. The
 unusual `remove_bit` + `retain_bits` pair (`build.rs:84,93`) lets the engine bulk
 clear bits during a rebuild and reconcile the ordered list afterward in one pass,
 and `swap_ids` (`build.rs:104`) hands the list out for iteration without copying

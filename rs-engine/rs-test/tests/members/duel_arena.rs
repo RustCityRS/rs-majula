@@ -23,6 +23,7 @@ use rs_engine::harness::HarnessClient;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::server;
+use rs_util::Pid;
 use rs_util::base37::to_screen_name;
 use rs_ver::TypeId;
 use rs_vm::subject::ScriptSubject;
@@ -84,20 +85,20 @@ fn said(packets: &[(u16, Vec<u8>)]) -> Vec<String> {
     messages(packets).into_iter().map(|m| m.2).collect()
 }
 
-fn varp(engine: &Engine, pid: u16, varp: u16) -> i32 {
+fn varp(engine: &Engine, pid: Pid, varp: u16) -> i32 {
     engine.harness_player(pid).unwrap().vars.get(varp).as_int()
 }
 
 /// Varbit 4157, varp 283's bits 26-29.
-fn duel_type(engine: &Engine, pid: u16) -> i32 {
+fn duel_type(engine: &Engine, pid: Pid) -> i32 {
     (varp(engine, pid, VARP_TYPE) >> 26) & 0xF
 }
 
-fn open(engine: &Engine, pid: u16, iface: u16) -> bool {
+fn open(engine: &Engine, pid: Pid, iface: u16) -> bool {
     engine.harness_player(pid).unwrap().is_interface_open(iface)
 }
 
-fn count(engine: &Engine, pid: u16, inv: u16, obj: u16) -> i32 {
+fn count(engine: &Engine, pid: Pid, inv: u16, obj: u16) -> i32 {
     let Some(inv) = engine
         .harness_player(pid)
         .unwrap()
@@ -113,7 +114,7 @@ fn count(engine: &Engine, pid: u16, inv: u16, obj: u16) -> i32 {
         .sum()
 }
 
-fn put(engine: &mut Engine, pid: u16, inv: u16, slot: u16, obj: u16, number: u32) {
+fn put(engine: &mut Engine, pid: Pid, inv: u16, slot: u16, obj: u16, number: u32) {
     engine
         .harness_player_mut(pid)
         .unwrap()
@@ -132,7 +133,7 @@ fn press(client: &mut HarnessClient, name: &str) {
     button(client, 1, com(name), 0xFFFF, 0xFFFF);
 }
 
-fn in_arena(engine: &Engine, pid: u16) -> bool {
+fn in_arena(engine: &Engine, pid: Pid) -> bool {
     let c = engine.harness_player(pid).unwrap().pathing.coord;
     (3333..=3388).contains(&c.x()) && (3206..=3258).contains(&c.z())
 }
@@ -503,7 +504,7 @@ fn fight(
 }
 
 /// `pid`'s own `script` (a trigger's name), run as if the player did it.
-fn run(engine: &mut Engine, pid: u16, script: &str) {
+fn run(engine: &mut Engine, pid: Pid, script: &str) {
     let uid = engine.harness_player(pid).unwrap().uid;
     engine
         .run_script_by_name(

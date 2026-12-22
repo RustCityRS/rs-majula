@@ -13,6 +13,7 @@ use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::server;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -44,7 +45,7 @@ fn varp62(engine: &Engine, client: &HarnessClient) -> (i32, i32) {
 }
 
 /// A spawn of npc `name`: its nid, and a tile beside it one step from it reaches.
-fn beside(engine: &Engine, name: &str) -> (u16, u16, u8, u16) {
+fn beside(engine: &Engine, name: &str) -> (Nid, u16, u8, u16) {
     let id = engine
         .cache
         .npcs
@@ -93,7 +94,7 @@ fn minimap_states(packets: &[(u16, Vec<u8>)]) -> Vec<u8> {
 fn talk(
     engine: &mut Engine,
     client: &mut HarnessClient,
-    nid: u16,
+    nid: Nid,
     answers: &[&str],
 ) -> Conversation {
     talk_to(client, nid);

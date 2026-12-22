@@ -8,6 +8,7 @@ use rs_grid::CoordGrid;
 #[cfg(since_647)]
 use rs_info::Visibility;
 use rs_protocol::network::game::info_prot::PlayerInfoProt;
+use rs_util::{Nid, Pid};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use tracing::error;
 
@@ -54,14 +55,14 @@ impl Engine {
     }
 
     #[inline(always)]
-    fn compute_player_info(&mut self, pid: u16) {
-        let target = match self.player_list.players[pid as usize].as_ref() {
+    fn compute_player_info(&mut self, pid: Pid) {
+        let target = match self.player_list.players[pid.index()].as_ref() {
             Some(active) => active.player.interaction.target,
             None => return,
         };
         let pathing_face = self.resolve_pathing_face(target);
 
-        let Some(active) = self.player_list.players[pid as usize].as_mut() else {
+        let Some(active) = self.player_list.players[pid.index()].as_mut() else {
             return;
         };
 
@@ -80,11 +81,8 @@ impl Engine {
         if active.player.info.masks & PlayerInfoProt::Appearance as u16 != 0 {
             active.generateappearance(self.clock);
         }
-        self.player_renderer.compute_info(
-            active.player.uid.pid() as usize,
-            &active.player.info,
-            active.player.pathing.coord,
-        );
+        self.player_renderer
+            .compute_info(pid, &active.player.info, active.player.pathing.coord);
         self.player_renderer
             .cache_low(pid, &active.player.info, active.player.pathing.coord);
 
@@ -119,20 +117,19 @@ impl Engine {
     }
 
     #[inline(always)]
-    fn compute_npc_info(&mut self, nid: u16) {
-        let target = match self.npc_list.npcs[nid as usize].as_ref() {
+    fn compute_npc_info(&mut self, nid: Nid) {
+        let target = match self.npc_list.npcs[nid.index()].as_ref() {
             Some(active) => active.npc.interaction.target,
             None => return,
         };
         let pathing_face = self.resolve_pathing_face(target);
 
-        let Some(active) = self.npc_list.npcs[nid as usize].as_mut() else {
+        let Some(active) = self.npc_list.npcs[nid.index()].as_mut() else {
             return;
         };
 
         active.npc.reorient(pathing_face);
-        self.npc_renderer
-            .compute_info(active.npc.uid.nid() as usize, &active.npc.info);
+        self.npc_renderer.compute_info(nid, &active.npc.info);
         self.npc_renderer.cache_low(
             nid,
             &active.npc.info,
@@ -141,7 +138,7 @@ impl Engine {
         );
 
         let len = self.npc_renderer.highdefinitions(nid) as u16;
-        self.npc_snapshots[nid as usize] = NpcSnapshot::new(&active.npc, len);
+        self.npc_snapshots[nid.index()] = NpcSnapshot::new(&active.npc, len);
     }
 
     /// Resolves the live fine (sub-tile) coordinate of a pathing-entity interaction
@@ -154,14 +151,14 @@ impl Engine {
     fn resolve_pathing_face(&self, target: Option<InteractionTarget>) -> Option<(u16, u16)> {
         match target? {
             InteractionTarget::Player { pid } => {
-                let p = &self.player_list.players.get(pid as usize)?.as_ref()?.player;
+                let p = &self.player_list.players.get(pid.index())?.as_ref()?.player;
                 Some((
                     CoordGrid::fine(p.pathing.coord.x(), p.pathing.size),
                     CoordGrid::fine(p.pathing.coord.z(), p.pathing.size),
                 ))
             }
             InteractionTarget::Npc { nid } => {
-                let n = &self.npc_list.npcs.get(nid as usize)?.as_ref()?.npc;
+                let n = &self.npc_list.npcs.get(nid.index())?.as_ref()?.npc;
                 Some((
                     CoordGrid::fine(n.pathing.coord.x(), n.pathing.size),
                     CoordGrid::fine(n.pathing.coord.z(), n.pathing.size),

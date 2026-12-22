@@ -31,6 +31,7 @@ use rs_test::names::{com, iface};
 use rs_test::runner;
 use rs_test::server;
 use rs_test::talk::{Conversation, converse, explore};
+use rs_util::Nid;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -92,7 +93,7 @@ fn inv(engine: &Engine, name: &str) -> i32 {
 
 /// The spawn of npc `name` nearest to the Grand Exchange's middle: its nid
 /// and tile.
-fn npc_near_ge(engine: &Engine, name: &str) -> (u16, u16, u16) {
+fn npc_near_ge(engine: &Engine, name: &str) -> (Nid, u16, u16) {
     let id = engine
         .cache
         .npcs

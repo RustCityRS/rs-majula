@@ -5,7 +5,7 @@ use rs_datastruct::HashTable;
 use rs_entity::EntityLifeTime;
 use rs_pack::cache::script::Script;
 use rs_pack::types::BlockWalk;
-use rs_util::NpcUid;
+use rs_util::{Nid, NpcUid};
 use rs_ver::TypeId;
 use rs_vm::trigger::ServerTriggerType;
 use std::ops::Deref;
@@ -30,22 +30,22 @@ pub struct NpcEvent {
 
 /// The nids in processing order as [`NpcList::take_nids`] hands them out,
 /// tagged with the `processing` revision they were read at, so an unchanged
-/// order is reused without a refill. Reads as a `[u16]`.
+/// order is reused without a refill. Reads as a `[Nid]`.
 pub struct NpcOrder {
     revision: u64,
-    values: Vec<u16>,
+    values: Vec<Nid>,
 }
 
 impl Deref for NpcOrder {
-    type Target = [u16];
-    fn deref(&self) -> &[u16] {
+    type Target = [Nid];
+    fn deref(&self) -> &[Nid] {
         &self.values
     }
 }
 
 impl<'a> IntoIterator for &'a NpcOrder {
-    type Item = &'a u16;
-    type IntoIter = Iter<'a, u16>;
+    type Item = &'a Nid;
+    type IntoIter = Iter<'a, Nid>;
     fn into_iter(self) -> Self::IntoIter {
         self.values.iter()
     }
@@ -56,11 +56,11 @@ impl<'a> IntoIterator for &'a NpcOrder {
 /// whose slots the cleanup phase frees.
 pub struct NpcList {
     pub npcs: Vec<Option<Box<ActiveNpc>>>,
-    pub processing: HashTable<u16>,
+    pub processing: HashTable<Nid>,
     node_map: Vec<usize>,
-    cursor: u16,
+    cursor: Nid,
     nid_scratch: Option<NpcOrder>,
-    pub despawn_pending: Vec<u16>,
+    pub despawn_pending: Vec<Nid>,
 }
 
 impl NpcList {
@@ -73,7 +73,7 @@ impl NpcList {
             npcs,
             processing: HashTable::new(8),
             node_map: vec![0; MAX_NPCS],
-            cursor: (MAX_NPCS - 2) as u16,
+            cursor: Nid::new((MAX_NPCS - 2) as u16),
             nid_scratch: Some(NpcOrder {
                 revision: u64::MAX,
                 values: Vec::with_capacity(MAX_NPCS),
@@ -105,44 +105,45 @@ impl NpcList {
 
     /// The next free nid, searched round robin from just after the last nid
     /// added; `None` when the list is full. Nids run from 0 to `MAX_NPCS - 2`.
-    pub fn next_nid(&self) -> Option<u16> {
-        next_free_id(self.cursor, (MAX_NPCS - 1) as u16, 0, |i| {
+    pub fn next_nid(&self) -> Option<Nid> {
+        next_free_id(self.cursor.raw(), (MAX_NPCS - 1) as u16, 0, |i| {
             self.npcs[i as usize].is_none()
         })
+        .map(Nid::new)
     }
 
     /// Puts `active` in slot `nid`, boxed, and links it into the processing
     /// order under `key`. The next [`next_nid`](Self::next_nid) search starts
     /// after `nid`.
-    pub fn add(&mut self, nid: u16, active: ActiveNpc, key: i64) {
+    pub fn add(&mut self, nid: Nid, active: ActiveNpc, key: i64) {
         self.cursor = nid;
         let node_idx = self.processing.put(key, nid);
-        self.node_map[nid as usize] = node_idx;
-        self.npcs[nid as usize] = Some(Box::new(active));
+        self.node_map[nid.index()] = node_idx;
+        self.npcs[nid.index()] = Some(Box::new(active));
     }
 
     /// Empties slot `nid` and returns its NPC, unlinked from the processing
     /// order; `None` if the slot was empty.
-    pub fn remove(&mut self, nid: u16) -> Option<Box<ActiveNpc>> {
-        if self.npcs[nid as usize].is_some() {
-            self.processing.unlink(self.node_map[nid as usize]);
+    pub fn remove(&mut self, nid: Nid) -> Option<Box<ActiveNpc>> {
+        if self.npcs[nid.index()].is_some() {
+            self.processing.unlink(self.node_map[nid.index()]);
         }
-        self.npcs[nid as usize].take()
+        self.npcs[nid.index()].take()
     }
 
     /// The NPC in slot `nid`, if any.
-    pub fn get(&self, nid: u16) -> Option<&ActiveNpc> {
-        self.npcs.get(nid as usize)?.as_deref()
+    pub fn get(&self, nid: Nid) -> Option<&ActiveNpc> {
+        self.npcs.get(nid.index())?.as_deref()
     }
 
     /// The NPC in slot `nid`, mutably, if any.
-    pub fn get_mut(&mut self, nid: u16) -> Option<&mut ActiveNpc> {
-        self.npcs.get_mut(nid as usize)?.as_deref_mut()
+    pub fn get_mut(&mut self, nid: Nid) -> Option<&mut ActiveNpc> {
+        self.npcs.get_mut(nid.index())?.as_deref_mut()
     }
 
     /// Every nid in processing order, as a new `Vec`;
     /// [`take_nids`](Self::take_nids) reuses one snapshot instead.
-    pub fn nids(&self) -> Vec<u16> {
+    pub fn nids(&self) -> Vec<Nid> {
         self.processing.iter().copied().collect()
     }
 
@@ -239,7 +240,7 @@ impl Engine {
     ///
     /// **Called by:** `Engine::process_npc` (`phases/npc.rs`).
     /// **Calls:** `deactivate_npc_common`.
-    pub(crate) fn despawn_npc(&mut self, nid: u16) {
+    pub(crate) fn despawn_npc(&mut self, nid: Nid) {
         let Some((uid, type_id)) = self
             .npc_list
             .get(nid)
@@ -291,7 +292,7 @@ impl Engine {
     ///
     /// **Called by:** `deactivate_npc`, `despawn_npc`, `emergency_deactivate_npc`.
     /// **Calls:** `rsmod::change_npc`, `rsmod::change_player`.
-    fn deactivate_npc_common(&mut self, nid: u16) -> bool {
+    fn deactivate_npc_common(&mut self, nid: Nid) -> bool {
         // Its type's respawn rate, scaled down by the player count like the
         // reference engine's `removeNpc`.
         let Some(rate) = self.npc_list.get(nid).map(|active| {
@@ -303,7 +304,7 @@ impl Engine {
             return false;
         };
         let respawn = self.scale_by_player_count(rate) as u32;
-        let Some(active) = self.npc_list.npcs[nid as usize].as_mut() else {
+        let Some(active) = self.npc_list.npcs[nid.index()].as_mut() else {
             return false;
         };
         active.npc.active = false;
@@ -330,7 +331,7 @@ impl Engine {
         }
 
         self.npc_renderer.remove_permanent(nid);
-        self.npc_snapshots[nid as usize].clear();
+        self.npc_snapshots[nid.index()].clear();
 
         if active.npc.lifecycle == EntityLifeTime::Respawn {
             active.npc.lifecycle_at = Some(respawn);
@@ -366,8 +367,8 @@ impl Engine {
     ///
     /// **Called by:** `ScriptEngine::remove_npc` (`npc_del`), `free_region`.
     /// **Calls:** `deactivate_npc_common`.
-    pub fn deactivate_npc(&mut self, nid: u16) {
-        if !self.npc_list.npcs[nid as usize]
+    pub fn deactivate_npc(&mut self, nid: Nid) {
+        if !self.npc_list.npcs[nid.index()]
             .as_ref()
             .is_some_and(|active| active.npc.active)
         {
@@ -399,9 +400,9 @@ impl Engine {
     ///
     /// **Called by:** the rs-test integration tests (`pirates_treasure`).
     /// **Calls:** `NpcRenderer::remove_permanent`, [`NpcList::remove`].
-    pub fn remove_npc(&mut self, nid: u16) -> Option<Box<ActiveNpc>> {
+    pub fn remove_npc(&mut self, nid: Nid) -> Option<Box<ActiveNpc>> {
         self.npc_renderer.remove_permanent(nid);
-        self.npc_snapshots[nid as usize].clear();
+        self.npc_snapshots[nid.index()].clear();
         if let Some(active) = self.get_npc(nid) {
             let coord = active.npc.pathing.presence;
             self.zones
@@ -412,12 +413,12 @@ impl Engine {
     }
 
     /// The NPC in slot `nid` of the NPC list, if any.
-    pub fn get_npc(&self, nid: u16) -> Option<&ActiveNpc> {
+    pub fn get_npc(&self, nid: Nid) -> Option<&ActiveNpc> {
         self.npc_list.get(nid)
     }
 
     /// The NPC in slot `nid` of the NPC list, mutably, if any.
-    pub fn get_npc_mut(&mut self, nid: u16) -> Option<&mut ActiveNpc> {
+    pub fn get_npc_mut(&mut self, nid: Nid) -> Option<&mut ActiveNpc> {
         self.npc_list.get_mut(nid)
     }
 
@@ -447,8 +448,8 @@ impl Engine {
     /// # Call Stack
     ///
     /// **Called by:** panic recovery in the NPC and info phases.
-    pub fn emergency_deactivate_npc(&mut self, nid: u16) {
-        let Some(active) = self.npc_list.npcs[nid as usize].as_ref() else {
+    pub fn emergency_deactivate_npc(&mut self, nid: Nid) {
+        let Some(active) = self.npc_list.npcs[nid.index()].as_ref() else {
             return;
         };
         if !active.npc.active {
@@ -463,43 +464,45 @@ impl Engine {
 #[cfg(test)]
 mod tests {
     use super::NpcList;
+    use rs_util::Nid;
+
     #[test]
     fn snapshots_refresh_after_same_length_remove_and_add() {
         let mut list = NpcList::new();
-        let first = list.processing.put(0, 11);
-        list.processing.put(8, 22);
+        let first = list.processing.put(0, Nid::new(11));
+        list.processing.put(8, Nid::new(22));
         let old = list.take_nids();
-        assert_eq!(&*old, &[11, 22]);
+        assert_eq!(&*old, &[11, 22].map(Nid::new));
         list.processing.unlink(first);
-        list.processing.put(16, 33);
+        list.processing.put(16, Nid::new(33));
         list.put_nids(old);
-        assert_eq!(&*list.take_nids(), &[22, 33]);
+        assert_eq!(&*list.take_nids(), &[22, 33].map(Nid::new));
     }
     #[test]
     fn returning_an_old_outer_snapshot_cannot_hide_nested_mutations() {
         let mut list = NpcList::new();
-        list.processing.put(0, 11);
+        list.processing.put(0, Nid::new(11));
         let outer = list.take_nids();
-        list.processing.put(8, 22);
+        list.processing.put(8, Nid::new(22));
         let nested = list.take_nids();
-        assert_eq!(&*nested, &[11, 22]);
+        assert_eq!(&*nested, &[11, 22].map(Nid::new));
         list.put_nids(nested);
         list.put_nids(outer);
         let current = list.take_nids();
-        assert_eq!(&*current, &[11, 22]);
+        assert_eq!(&*current, &[11, 22].map(Nid::new));
         list.put_nids(current);
-        assert_eq!(&*list.take_nids(), &[11, 22]);
+        assert_eq!(&*list.take_nids(), &[11, 22].map(Nid::new));
     }
     #[test]
     fn value_changes_and_bucket_order_are_reflected() {
         let mut list = NpcList::new();
-        list.processing.put(7, 77);
-        let first = list.processing.put(0, 11);
-        list.processing.put(8, 22);
+        list.processing.put(7, Nid::new(77));
+        let first = list.processing.put(0, Nid::new(11));
+        list.processing.put(8, Nid::new(22));
         let old = list.take_nids();
-        assert_eq!(&*old, &[11, 22, 77]);
-        *list.processing.value_mut(first) = 33;
+        assert_eq!(&*old, &[11, 22, 77].map(Nid::new));
+        *list.processing.value_mut(first) = Nid::new(33);
         list.put_nids(old);
-        assert_eq!(&*list.take_nids(), &[33, 22, 77]);
+        assert_eq!(&*list.take_nids(), &[33, 22, 77].map(Nid::new));
     }
 }

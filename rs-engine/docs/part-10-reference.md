@@ -275,7 +275,7 @@ bitmask: `MODAL_MAIN = 1, MODAL_CHAT = 2, MODAL_SIDE = 4, MODAL_TUT = 8` (with
 
 **nid (npc index)** — The 16-bit slot index of an npc in the fixed `npcs[MAX_NPCS]` slab
 (`MAX_NPCS = 8192`). It is the low 16 bits of an `NpcUid` and a direct array index
-(`rs-util/src/npc_uid.rs:55`).
+(`rs-util/src/npc_uid.rs:57`).
 
 **node / world** — A single world process. Its `node_id` is a `u8` CLI arg (default 10,
 `rs-server/src/main.rs:136`); the world number shown to clients is `node_id - 10`, and ports
@@ -284,7 +284,7 @@ Multiple nodes joined by the ether form a *cluster* (section 24, 25).
 
 **npc (non-player character)** — A server-controlled mobile entity. Identified by `nid`
 (slot) and `id` (type), packed together in an `NpcUid = (id << 16) | nid`
-(`rs-util/src/npc_uid.rs:27`). A "morph" keeps the `nid` but changes the `id`. NPCs are
+(`rs-util/src/npc_uid.rs:29`). A "morph" keeps the `nid` but changes the `id`. NPCs are
 processed in the third tick phase; their AI runs RuneScript triggers (hunt, mode, ai-spawn).
 
 **obj (ground object / item-on-ground)** — A dropped/spawned item lying on a tile (distinct
@@ -322,7 +322,7 @@ for timing and `catch_unwind` panic isolation (section 5, 5b).
 
 **pid (player index)** — The 11-bit slot index of a player in the fixed `players[MAX_PLAYERS]`
 slab (`MAX_PLAYERS = 2048`, so `0..=2047` exactly fills 11 bits). It is the low 11 bits of a
-`PlayerUid` (`& 0x7FF`, `rs-util/src/player_uid.rs:62`) and the direct slab index. Iteration
+`PlayerUid` (`& 0x7FF`, `rs-util/src/player_uid.rs:63`) and the direct slab index. Iteration
 order over pids is the canonical "PID order" preserved for client fidelity.
 
 **player** — A human-controlled entity. Identified by `pid` (slot) and a base37 username,
@@ -331,7 +331,7 @@ packed into a `PlayerUid = (username37 << 11) | (pid & 0x7FF)`. Stored as
 a boxed `ClientHandle` (network endpoints).
 
 **PlayerUid** — The packed player identity: a `u128` = `(username37 << 11) | (pid & 0x7FF)`
-(`rs-util/src/player_uid.rs:15`). `pid()` returns the low 11 bits; `username37()` the upper
+(`rs-util/src/player_uid.rs:16`). `pid()` returns the low 11 bits; `username37()` the upper
 base37 hash, decodable back to the name. Used wherever a player must be named stably in
 scripts/queues/interactions independent of slot reuse.
 

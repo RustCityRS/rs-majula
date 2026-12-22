@@ -8,6 +8,7 @@ use core::arch::x86_64::{_MM_HINT_T0, _mm_prefetch};
 use rs_entity::interaction::InteractionTarget;
 use rs_grid::CoordGrid;
 use rs_info::FocusKind;
+use rs_util::Pid;
 use rs_ver::{ComId, TypeId};
 use rs_vm::engine::{ScriptEngine, ScriptPlayer};
 use rs_vm::state::{ExecutionState, QueuePriority, ScriptArgument, TimerPriority};
@@ -78,10 +79,10 @@ impl Engine {
     }
 
     #[inline(always)]
-    pub(super) fn prefetch_player_data(&self, _pid: Option<&u16>) {
+    pub(super) fn prefetch_player_data(&self, _pid: Option<&Pid>) {
         #[cfg(target_arch = "x86_64")]
         if let Some(active) = _pid
-            .and_then(|&pid| self.player_list.players.get(pid as usize))
+            .and_then(|&pid| self.player_list.players.get(pid.index()))
             .and_then(|player| player.as_ref())
         {
             unsafe {
@@ -95,10 +96,10 @@ impl Engine {
     }
 
     #[inline(always)]
-    fn process_player(&mut self, pid: u16) {
+    fn process_player(&mut self, pid: Pid) {
         #[cfg(since_530)]
         self.fall_forward(pid);
-        let Some(active) = self.player_list.players[pid as usize].as_mut() else {
+        let Some(active) = self.player_list.players[pid.index()].as_mut() else {
             return;
         };
 

@@ -30,6 +30,7 @@ use rs_grid::CoordGrid;
 use rs_test::names::BACKPACK;
 use rs_test::names::com;
 use rs_test::runner;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::calls_for;
 use rs_vm::trigger::ServerTriggerType;
@@ -92,7 +93,7 @@ fn player_at(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
 }
 
 /// Puts `obj` in backpack slot `slot`.
-fn hold(engine: &mut Engine, pid: u16, slot: u16, obj: u16) {
+fn hold(engine: &mut Engine, pid: Pid, slot: u16, obj: u16) {
     let inv = inv(engine, "inv");
     engine
         .harness_player_mut(pid)
@@ -156,14 +157,14 @@ fn aim(client: &mut HarnessClient, com: i32, obj: i32, x: u16, z: u16) {
 
 /// Opens the snowball's interface, which the next tick's output mounts.
 #[cfg(since_647)]
-fn open_snowball(engine: &mut Engine, pid: u16) {
+fn open_snowball(engine: &mut Engine, pid: Pid) {
     engine.harness_open_main(pid, (snowball() >> 16) as u16);
     engine.cycle();
 }
 
 /// Whether the player is aiming at `tile`, for `[apcoordt]` keyed on `com`.
 #[cfg(since_647)]
-fn aiming(engine: &Engine, pid: u16, com: i32, tile: CoordGrid) -> bool {
+fn aiming(engine: &Engine, pid: Pid, com: i32, tile: CoordGrid) -> bool {
     let player = engine.harness_player(pid).unwrap();
     matches!(player.interaction.target, Some(InteractionTarget::Coord { coord }) if coord == tile)
         && player.interaction.target_op == Some(ServerTriggerType::ApCoordT as u8)

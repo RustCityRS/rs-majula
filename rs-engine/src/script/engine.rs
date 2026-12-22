@@ -63,7 +63,7 @@ use rs_util::ControllerUid;
 #[cfg(since_530)]
 use rs_util::RegionUid;
 use rs_util::random::JavaRandom;
-use rs_util::{NpcUid, ObjSerial, PlayerUid};
+use rs_util::{Nid, NpcUid, ObjSerial, Pid, PlayerUid};
 use rs_var::VarSet;
 use rs_ver::TypeId;
 use rs_vm::ScriptError;
@@ -354,19 +354,19 @@ impl ScriptEngine for Engine {
     /// # Call Stack
     ///
     /// **Called by:** VM ops via `ScriptEngine` trait
-    fn get_player(&self, pid: u16) -> Option<&ActivePlayer> {
+    fn get_player(&self, pid: Pid) -> Option<&ActivePlayer> {
         self.player_list.get(pid)
     }
 
-    fn get_player_mut(&mut self, pid: u16) -> Option<&mut ActivePlayer> {
+    fn get_player_mut(&mut self, pid: Pid) -> Option<&mut ActivePlayer> {
         self.player_list.get_mut(pid)
     }
 
-    fn get_npc(&self, nid: u16) -> Option<&impl ScriptNpc> {
+    fn get_npc(&self, nid: Nid) -> Option<&impl ScriptNpc> {
         self.npc_list.get(nid)
     }
 
-    fn get_npc_mut(&mut self, nid: u16) -> Option<&mut impl ScriptNpc> {
+    fn get_npc_mut(&mut self, nid: Nid) -> Option<&mut impl ScriptNpc> {
         self.npc_list.get_mut(nid)
     }
 
@@ -493,7 +493,7 @@ impl ScriptEngine for Engine {
     ///
     /// **Called by:** VM ops via `ScriptEngine` trait
     /// **Calls:** `ZoneMap::zone`
-    fn get_zone_player_pids(&self, coord: CoordGrid) -> &[u16] {
+    fn get_zone_player_pids(&self, coord: CoordGrid) -> &[Pid] {
         self.zones
             .zone(coord.x(), coord.y(), coord.z())
             .map(|z| z.players.as_slice())
@@ -550,7 +550,7 @@ impl ScriptEngine for Engine {
             }
         }
         let vars = VarSet::new(self.cache.varns.types.iter().map(|v| v.var_type));
-        let mut active = ActiveNpc::new(id, 0, coord, npc_type.size, vars, self.cache);
+        let mut active = ActiveNpc::new(id, Nid::new(0), coord, npc_type.size, vars, self.cache);
         active.npc.lifecycle = EntityLifeTime::Despawn;
         active.npc.lifecycle_at = Some(duration.max(1) as u32);
         #[cfg(since_530)]
@@ -566,7 +566,7 @@ impl ScriptEngine for Engine {
     ///
     /// **Called by:** VM ops via `ScriptEngine` trait
     /// **Calls:** `Engine::deactivate_npc`
-    fn remove_npc(&mut self, nid: u16) {
+    fn remove_npc(&mut self, nid: Nid) {
         self.deactivate_npc(nid);
     }
 
@@ -883,7 +883,7 @@ impl ScriptEngine for Engine {
         id: TypeId,
         start: u16,
         end: u16,
-        pid: u16,
+        pid: Pid,
         south: u16,
         east: u16,
         north: u16,
@@ -938,7 +938,7 @@ impl ScriptEngine for Engine {
         _id: TypeId,
         _start: u16,
         _end: u16,
-        _pid: u16,
+        _pid: Pid,
         _south: u16,
         _east: u16,
         _north: u16,
@@ -1515,7 +1515,7 @@ impl ScriptEngine for Engine {
         uid: ControllerUid,
         arg: i32,
         delay: u16,
-        source: Option<u16>,
+        source: Option<Pid>,
     ) -> rs_vm::Result<()> {
         Engine::controller_queue(self, uid, arg, delay, source)
     }
@@ -1527,7 +1527,7 @@ impl ScriptEngine for Engine {
         script: i32,
         args: Vec<ScriptArgument>,
         delay: u16,
-        source: Option<u16>,
+        source: Option<Pid>,
     ) -> rs_vm::Result<()> {
         Engine::controller_queue_script(self, uid, script, args, delay, source)
     }

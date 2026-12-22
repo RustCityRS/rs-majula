@@ -2,6 +2,7 @@ use crate::engine::{ScriptEngine, engine};
 use crate::state::{LocRef, NpcRef, ObjRef};
 use rs_grid::CoordGrid;
 use rs_pack::types::HuntCheckVis;
+use rs_util::Pid;
 use rs_ver::TypeId;
 
 /// Holds the result set and iteration cursor for NPC search operations.
@@ -42,7 +43,7 @@ pub struct ObjIteratorState {
 /// IDs (`pid`) rather than full `PlayerUid` values.
 #[derive(Debug, Clone, Default)]
 pub struct PlayerIteratorState {
-    pub matches: Vec<u16>,
+    pub matches: Vec<Pid>,
     pub cursor: usize,
 }
 
@@ -82,7 +83,7 @@ pub fn npc_zone<E: ScriptEngine + 'static>(coord: CoordGrid) -> Vec<NpcRef> {
 }
 
 /// Returns the pids of all players in the zone containing `coord`.
-pub fn player_zone<E: ScriptEngine + 'static>(coord: CoordGrid) -> Vec<u16> {
+pub fn player_zone<E: ScriptEngine + 'static>(coord: CoordGrid) -> Vec<Pid> {
     engine::<E>().get_zone_player_pids(coord).to_vec()
 }
 
@@ -220,7 +221,7 @@ pub fn npc_distance_any<E: ScriptEngine + 'static>(
 /// * `vis` - The visibility check mode: line-of-sight, line-of-walk, or off.
 ///
 /// # Returns
-/// A `Vec<u16>` of player IDs (`pid` values) for players within range that pass
+/// A `Vec<Pid>` of player IDs (`pid` values) for players within range that pass
 /// the visibility check.
 ///
 /// # Call Stack
@@ -231,7 +232,7 @@ pub fn hunt_players<E: ScriptEngine + 'static>(
     coord: CoordGrid,
     distance: i32,
     vis: HuntCheckVis,
-) -> crate::Result<Vec<u16>> {
+) -> crate::Result<Vec<Pid>> {
     let center_zx = CoordGrid::zone(coord.x()) as i32;
     let center_zz = CoordGrid::zone(coord.z()) as i32;
     let radius = 1 + (distance >> 3);

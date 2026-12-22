@@ -5,6 +5,9 @@ use crate::info::NpcSnapshot;
 #[cfg(before_647)]
 use crate::info::PlayerSnapshots;
 use rs_grid::CoordGrid;
+use rs_util::Nid;
+#[cfg(before_647)]
+use rs_util::Pid;
 use rs_zone::zone_map::ZoneMap;
 
 /// [`BuildArea`] queries that read the per-tick snapshots and the [`ZoneMap`]:
@@ -20,7 +23,7 @@ pub trait ActiveBuildArea {
         x: u16,
         y: u8,
         z: u16,
-        self_pid: u16,
+        self_pid: Pid,
     );
 
     /// Untracks every NPC, releasing this observer from each. Upstream's rsbuf
@@ -40,14 +43,14 @@ pub trait ActiveBuildArea {
         x: u16,
         y: u8,
         z: u16,
-        self_pid: u16,
+        self_pid: Pid,
     );
 
     /// Fills `nearby_npcs` with untracked NPCs in view, up to
     /// [`BuildArea::PREFERRED_NPCS`] tracked.
     fn get_nearby_npcs(&mut self, snap: &[NpcSnapshot], map: &ZoneMap, x: u16, y: u8, z: u16);
 
-    fn filter_npc(&self, snap: &[NpcSnapshot], npc: u16, x: u16, y: u8, z: u16) -> bool;
+    fn filter_npc(&self, snap: &[NpcSnapshot], npc: Nid, x: u16, y: u8, z: u16) -> bool;
 }
 
 impl ActiveBuildArea for BuildArea {
@@ -60,7 +63,7 @@ impl ActiveBuildArea for BuildArea {
         x: u16,
         y: u8,
         z: u16,
-        self_pid: u16,
+        self_pid: Pid,
     ) {
         self.players.clear();
         self.last_resize = 0;
@@ -74,7 +77,7 @@ impl ActiveBuildArea for BuildArea {
     #[inline]
     fn rebuild_npcs(&mut self, npcs: &mut [Option<Box<ActiveNpc>>]) {
         for &nid in self.npcs.iter() {
-            if let Some(other) = npcs[nid as usize].as_mut() {
+            if let Some(other) = npcs[nid.index()].as_mut() {
                 other.npc.observers = other.npc.observers.saturating_sub(1);
             }
         }
@@ -90,12 +93,12 @@ impl ActiveBuildArea for BuildArea {
         x: u16,
         y: u8,
         z: u16,
-        self_pid: u16,
+        self_pid: Pid,
     ) {
         self.nearby_players.clear();
         let mut view = [0u64; MAX_PLAYERS >> 6];
         snap.view(CoordGrid::new(x, y, z), self.view_distance, &mut view);
-        view[(self_pid >> 6) as usize] &= !(1 << (self_pid & 63));
+        view[self_pid.index() >> 6] &= !(1 << (self_pid.index() & 63));
         let tracked = self.players.words();
         let mut left = 0;
         for w in 0..MAX_PLAYERS >> 6 {
@@ -124,7 +127,7 @@ impl ActiveBuildArea for BuildArea {
                     continue;
                 };
                 for &player_id in zone.players.iter() {
-                    let (w, bit) = ((player_id >> 6) as usize, 1 << (player_id & 63));
+                    let (w, bit) = (player_id.index() >> 6, 1 << (player_id.index() & 63));
                     if view[w] & bit != 0 {
                         view[w] &= !bit;
                         left -= 1;
@@ -139,7 +142,7 @@ impl ActiveBuildArea for BuildArea {
             if room > 0 {
                 self.nearby_players
                     .select_nth_unstable_by_key(room - 1, |&pid| {
-                        let s = unsafe { *snap.get_unchecked(pid as usize) };
+                        let s = unsafe { *snap.get_unchecked(pid.index()) };
                         coord.euclidean_squared_distance(CoordGrid::from(s.coord))
                     });
             }
@@ -182,8 +185,8 @@ impl ActiveBuildArea for BuildArea {
     }
 
     #[inline]
-    fn filter_npc(&self, snap: &[NpcSnapshot], npc: u16, x: u16, y: u8, z: u16) -> bool {
-        let s = unsafe { *snap.get_unchecked(npc as usize) };
+    fn filter_npc(&self, snap: &[NpcSnapshot], npc: Nid, x: u16, y: u8, z: u16) -> bool {
+        let s = unsafe { *snap.get_unchecked(npc.index()) };
         let coord = CoordGrid::from(s.coord);
         s.flags & NpcSnapshot::PRESENT != 0
             && !self.npcs.contains(npc)

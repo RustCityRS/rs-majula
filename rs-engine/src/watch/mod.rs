@@ -40,6 +40,7 @@ use format::{
 use rs_protocol::network::game::client_prot::ClientProt;
 #[cfg(before_274)]
 use rs_protocol::network::game::server_prot::ServerProt;
+use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 use rs_vm::ComId;
 use rustc_hash::FxHashMap;
@@ -116,10 +117,10 @@ pub enum Using {
 /// What a "use" or spell action was done on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Target {
-    Npc(u16),
+    Npc(Nid),
     Loc { id: TypeId, x: u16, z: u16 },
     Obj { id: TypeId, x: u16, z: u16 },
-    Player(u16),
+    Player(Pid),
     Item(TypeId),
     Coord { x: u16, z: u16 },
 }

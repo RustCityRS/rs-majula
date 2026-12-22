@@ -18,6 +18,7 @@ use rs_test::names::BACKPACK;
 #[cfg(since_647)]
 use rs_test::names::com;
 use rs_test::runner;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -74,7 +75,7 @@ fn player_at(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
     client
 }
 
-fn coord(engine: &Engine, pid: u16) -> (u16, u16) {
+fn coord(engine: &Engine, pid: Pid) -> (u16, u16) {
     let c = engine.harness_player(pid).unwrap().pathing.coord;
     (c.x(), c.z())
 }
@@ -233,7 +234,7 @@ fn the_essence_mine_portals_are_2011s_npcs() {
 
 /// The varp under the ruins' `rc_no_tally_required_*` bits: bit 0 is the air ruins'.
 #[cfg(since_647)]
-fn air_ruins_bit(engine: &Engine, pid: u16) -> i32 {
+fn air_ruins_bit(engine: &Engine, pid: Pid) -> i32 {
     let varp = engine
         .cache
         .varps

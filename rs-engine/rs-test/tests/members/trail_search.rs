@@ -14,6 +14,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use std::fs;
 
@@ -69,7 +70,7 @@ fn ticks(engine: &mut Engine, n: usize) {
     }
 }
 
-fn has(engine: &Engine, pid: u16, obj: u16) -> bool {
+fn has(engine: &Engine, pid: Pid, obj: u16) -> bool {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let backpack = engine.harness_player(pid).unwrap().invs.get(&inv).unwrap();
     (0..backpack.capacity as u16)
@@ -77,7 +78,7 @@ fn has(engine: &Engine, pid: u16, obj: u16) -> bool {
 }
 
 /// Any clue or casket of a trail in the backpack, other than `except`.
-fn trail_item(engine: &Engine, pid: u16, except: u16) -> Option<String> {
+fn trail_item(engine: &Engine, pid: Pid, except: u16) -> Option<String> {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let backpack = engine.harness_player(pid).unwrap().invs.get(&inv).unwrap();
     (0..backpack.capacity as u16)

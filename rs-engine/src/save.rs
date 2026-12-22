@@ -751,13 +751,13 @@ pub fn delete_save_file(username: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rs_util::PlayerUid;
+    use rs_util::{Pid, PlayerUid};
     use rs_var::VarSet;
     use std::iter;
 
     #[test]
     fn new_player_defaults_hitpoints() {
-        let uid = PlayerUid::new("test".into(), 1);
+        let uid = PlayerUid::new("test".into(), Pid::new(1));
         let vars = VarSet::new(iter::empty());
         let mut player = Player::new(uid, CoordGrid::new(3222, 0, 3222), vars, false);
         apply_new_player_defaults(&mut player);

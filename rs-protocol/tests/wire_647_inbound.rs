@@ -140,7 +140,7 @@ macro_rules! entity_op {
             let w: fn(&mut ClientPacket) = $writes;
             w(&mut p);
             let m: $ty = decode(&p);
-            assert_eq!(m.$field, 4231, stringify!($field));
+            assert_eq!(m.$field.raw(), 4231, stringify!($field));
             assert!(m.ctrl, "ctrl-run");
         }
     };
@@ -307,7 +307,7 @@ fn opnpct_matches_client() {
     let m: OpNpcT = decode(&p);
     assert_eq!(m.obj, TypeId::new(FROM_OBJ as u16), "source obj");
     assert_eq!(m.slot, FROM_SLOT as u16, "source slot");
-    assert_eq!(m.nid, 4231, "npc id");
+    assert_eq!(m.nid.raw(), 4231, "npc id");
     assert_eq!(m.com, FROM_COM, "source component");
     assert!(m.ctrl, "ctrl-run");
 }
@@ -349,7 +349,7 @@ fn opplayert_matches_client() {
         .p2_alt1(FROM_OBJ);
 
     let m: OpPlayerT = decode(&p);
-    assert_eq!(m.pid, 4231, "player id");
+    assert_eq!(m.pid.raw(), 4231, "player id");
     assert_eq!(m.slot, FROM_SLOT as u16, "source slot");
     assert_eq!(m.com, FROM_COM, "source component");
     assert!(m.ctrl, "ctrl-run");

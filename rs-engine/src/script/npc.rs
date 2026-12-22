@@ -7,7 +7,7 @@ use rs_grid::CoordGrid;
 use rs_pack::cache::VarValue;
 use rs_pack::types::{NpcMode, NpcStat};
 use rs_protocol::network::game::info_prot::NpcInfoProt;
-use rs_util::{NpcUid, ObjSerial};
+use rs_util::{Nid, NpcUid, ObjSerial, Pid};
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptNpc};
 use rs_vm::state::*;
@@ -134,7 +134,7 @@ impl ScriptNpc for ActiveNpc {
     ///
     /// **Called by:** VM ops via `ScriptNpc` trait
     /// **Calls:** `engine().get_npc`, `Npc::set_interaction`
-    fn set_interaction_npc(&mut self, nid: u16, op: u8) {
+    fn set_interaction_npc(&mut self, nid: Nid, op: u8) {
         if let Some(target_npc) = engine().get_npc(nid) {
             self.npc.interaction.target_subject_type = Some(target_npc.npc.uid.id());
         }
@@ -148,7 +148,7 @@ impl ScriptNpc for ActiveNpc {
     ///
     /// **Called by:** VM ops via `ScriptNpc` trait
     /// **Calls:** `Npc::set_interaction`
-    fn set_interaction_player(&mut self, pid: u16, op: u8) {
+    fn set_interaction_player(&mut self, pid: Pid, op: u8) {
         self.npc
             .set_interaction(InteractionTarget::Player { pid }, op, false);
     }
@@ -286,7 +286,7 @@ impl ScriptNpc for ActiveNpc {
         script_id: i32,
         delay: u16,
         args: Option<Vec<ScriptArgument>>,
-        source: Option<u16>,
+        source: Option<Pid>,
     ) -> rs_vm::Result<()> {
         self.npc
             .state
@@ -299,7 +299,7 @@ impl ScriptNpc for ActiveNpc {
         script_id: i32,
         delay: u16,
         args: Vec<ScriptArgument>,
-        source: Option<u16>,
+        source: Option<Pid>,
     ) {
         self.npc
             .state
@@ -308,7 +308,7 @@ impl ScriptNpc for ActiveNpc {
     }
 
     #[cfg(since_647)]
-    fn hit_source(&mut self, source: Option<u16>) {
+    fn hit_source(&mut self, source: Option<Pid>) {
         self.npc.info.set_last_hit_source(source);
     }
 

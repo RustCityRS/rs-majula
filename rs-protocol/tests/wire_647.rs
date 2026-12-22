@@ -35,6 +35,7 @@ use rs_protocol::network::game::server::update_inv_partial::UpdateInvPartial;
 use rs_protocol::network::game::server::update_runweight::UpdateRunWeight;
 use rs_protocol::network::game::server_prot_message::ServerProtMessageInfo;
 use rs_protocol::network::game::zone_prot::ZoneProt;
+use rs_util::{Nid, Pid};
 use rs_ver::{ComId, TypeId};
 
 // ---------------------------------------------------------------------------
@@ -1292,7 +1293,9 @@ fn hint_arrow_slot_zero_keeps_its_bytes() {
     let npc = encode(&HintArrow {
         slot: 0,
         icon: 0,
-        kind: HintArrowKind::Npc { npc_index: 300 },
+        kind: HintArrowKind::Npc {
+            npc_index: Nid::new(300),
+        },
         model_id: TypeId::new(0xFFFF),
     });
     assert_eq!(
@@ -1303,7 +1306,9 @@ fn hint_arrow_slot_zero_keeps_its_bytes() {
     let player = encode(&HintArrow {
         slot: 0,
         icon: 0,
-        kind: HintArrowKind::Player { player_index: 5 },
+        kind: HintArrowKind::Player {
+            player_index: Pid::new(5),
+        },
         model_id: TypeId::new(0xFFFF),
     });
     assert_eq!(
@@ -1342,7 +1347,9 @@ fn hint_arrow_entity_matches_client() {
     let npc = read_hint(&encode(&HintArrow {
         slot: 3,
         icon: 1,
-        kind: HintArrowKind::Npc { npc_index: 1234 },
+        kind: HintArrowKind::Npc {
+            npc_index: Nid::new(1234),
+        },
         model_id: TypeId::new(0xFFFF),
     }));
     assert_eq!(
@@ -1352,7 +1359,9 @@ fn hint_arrow_entity_matches_client() {
     let player = read_hint(&encode(&HintArrow {
         slot: 4,
         icon: 0,
-        kind: HintArrowKind::Player { player_index: 2047 },
+        kind: HintArrowKind::Player {
+            player_index: Pid::new(2047),
+        },
         model_id: TypeId::new(0xFFFF),
     }));
     assert_eq!(

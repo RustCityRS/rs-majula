@@ -3,6 +3,8 @@ use crate::clients::client_db::DbRequest;
 use crate::core::Engine;
 use crate::save::save_binary;
 use crate::script::errors::FLUSH_TICKS;
+#[cfg(all(since_647, before_742))]
+use rs_util::Pid;
 use rs_vm::engine::ScriptPlayer;
 use std::mem;
 use tracing::info;
@@ -51,7 +53,7 @@ impl Engine {
     pub(crate) fn autosave(&mut self) {
         let mut players = 0;
         for &pid in self.player_list.processing.iter() {
-            if let Some(active) = self.player_list.players[pid as usize].as_mut() {
+            if let Some(active) = self.player_list.players[pid.index()].as_mut() {
                 if !active.player.bot {
                     active.player.playtime += 1;
                     players += 1;
@@ -76,13 +78,13 @@ impl Engine {
         #[cfg(all(since_647, before_742))]
         {
             let players = &mut self.player_list.players;
-            let due: Vec<u16> = self
+            let due: Vec<Pid> = self
                 .player_list
                 .processing
                 .iter()
                 .copied()
                 .filter(|&pid| {
-                    players[pid as usize].as_mut().is_some_and(|active| {
+                    players[pid.index()].as_mut().is_some_and(|active| {
                         mem::take(&mut active.stockmarket_save) && !active.player.bot
                     })
                 })
@@ -90,7 +92,7 @@ impl Engine {
             for pid in due {
                 if self.db_tx.is_none() {
                     self.stockmarket_apply_local(pid);
-                } else if let Some(active) = self.player_list.players[pid as usize].as_ref() {
+                } else if let Some(active) = self.player_list.players[pid.index()].as_ref() {
                     self.send_save(active);
                 }
             }
@@ -103,7 +105,7 @@ impl Engine {
                 .player_list
                 .processing
                 .iter()
-                .filter_map(|&pid| self.player_list.players[pid as usize].as_ref())
+                .filter_map(|&pid| self.player_list.players[pid.index()].as_ref())
                 .filter(|active| !active.player.bot)
                 .map(|active| active.uid().username37())
                 .collect();
@@ -128,7 +130,7 @@ impl Engine {
 
         let mut count = 0;
         for &pid in self.player_list.processing.iter() {
-            if let Some(active) = self.player_list.players[pid as usize].as_ref() {
+            if let Some(active) = self.player_list.players[pid.index()].as_ref() {
                 if active.player.bot {
                     continue;
                 }

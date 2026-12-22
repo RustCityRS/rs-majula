@@ -10,8 +10,9 @@
 
 use rs_engine::Engine;
 use rs_test::runner;
+use rs_util::Nid;
 
-fn spawns(engine: &Engine, name: &str, near: (u16, u16), within: u16) -> Vec<(u16, (u16, u16))> {
+fn spawns(engine: &Engine, name: &str, near: (u16, u16), within: u16) -> Vec<(Nid, (u16, u16))> {
     let id = engine
         .cache
         .npcs
@@ -34,10 +35,8 @@ fn spawns(engine: &Engine, name: &str, near: (u16, u16), within: u16) -> Vec<(u1
         .collect()
 }
 
-fn at(engine: &Engine, nid: u16) -> (u16, u16) {
-    let n = engine.npc_list.npcs[nid as usize]
-        .as_ref()
-        .expect("still spawned");
+fn at(engine: &Engine, nid: Nid) -> (u16, u16) {
+    let n = engine.get_npc(nid).expect("still spawned");
     (n.npc.pathing.coord.x(), n.npc.pathing.coord.z())
 }
 

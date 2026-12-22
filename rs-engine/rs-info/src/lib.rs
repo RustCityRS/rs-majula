@@ -1,5 +1,7 @@
 #[cfg(all(since_530, before_647))]
 use rs_protocol::network::game::info::player::model_anims::ModelAnim;
+#[cfg(since_647)]
+use rs_util::Pid;
 use rs_ver::TypeId;
 use std::ops::{Deref, DerefMut};
 mod renderer;
@@ -111,9 +113,9 @@ pub struct EntityMasksCold {
     #[cfg(since_647)]
     pub damage2_soak: Option<u16>,
     #[cfg(since_647)]
-    pub damage_source: Option<u16>,
+    pub damage_source: Option<Pid>,
     #[cfg(since_647)]
-    pub damage2_source: Option<u16>,
+    pub damage2_source: Option<Pid>,
     pub chat_bytes: Option<Box<[u8]>>,
     pub chat_colour: Option<u8>,
     pub chat_effects: Option<u8>,
@@ -274,7 +276,7 @@ impl EntityMasks {
     /// then [`apply_damage`](Self::apply_damage), as every 647 hit is) to the
     /// player `source` (a pid), who sees it bright with its receiver.
     #[cfg(since_647)]
-    pub fn set_last_hit_source(&mut self, source: Option<u16>) {
+    pub fn set_last_hit_source(&mut self, source: Option<Pid>) {
         if self.damage_slot.wrapping_sub(1) % 2 == 1 {
             self.damage2_source = source;
         } else {

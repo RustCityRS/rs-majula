@@ -8,6 +8,7 @@ use crate::watch::{Target, Using};
 use rs_entity::InteractionTarget;
 #[cfg(before_647)]
 use rs_protocol::network::game::client::opplayeru::OpPlayerU;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rs_vm::trigger::ServerTriggerType;
 use rs_vm::{ComId, ScriptError};
@@ -21,7 +22,7 @@ impl ClientGameHandler for OpPlayerU {
 }
 
 pub(super) fn handle(
-    pid: u16,
+    pid: Pid,
     com: ComId,
     slot: u16,
     obj: u16,

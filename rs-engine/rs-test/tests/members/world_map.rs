@@ -26,6 +26,7 @@ use rs_test::names::INVENTORY as BACKPACK;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_test::server;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 
@@ -142,7 +143,7 @@ fn player(engine: &mut Engine, name: &str, mode: u8) -> HarnessClient {
     client
 }
 
-fn toplevel(engine: &Engine, pid: u16) -> u16 {
+fn toplevel(engine: &Engine, pid: Pid) -> u16 {
     engine.harness_player(pid).unwrap().toplevel
 }
 
@@ -335,7 +336,7 @@ fn events(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, u16, u16, i32)> {
     server::events(packets)
 }
 
-fn varp(engine: &Engine, pid: u16, id: u16) -> i32 {
+fn varp(engine: &Engine, pid: Pid, id: u16) -> i32 {
     engine.harness_player(pid).unwrap().vars.get(id).as_int()
 }
 

@@ -878,8 +878,8 @@ serializes it to a binary blob, and fires a `DbRequest::Save` and an `EtherOutbo
 
 ```rust
 // rs-engine/src/engine.rs:1996-2018 (condensed)
-pub fn emergency_remove_player(&mut self, pid: u16) {
-    if let Some(active) = self.player_list.players[pid as usize].as_ref() {
+pub fn emergency_remove_player(&mut self, pid: Pid) {
+    if let Some(active) = self.player_list.players[pid.index()].as_ref() {
         let user37 = active.uid().username37();
         let username = active.uid().username();
         if let Some(tx) = &self.db_tx {
@@ -1486,17 +1486,17 @@ classDiagram
     }
     class PlayerList {
         +players: Vec~Option~ActivePlayer~~
-        +processing: HashTable~u16~
+        +processing: HashTable~Pid~
         -node_map: Vec~usize~
-        -cursor: u16
-        -pid_scratch: Vec~u16~
+        -cursor: Pid
+        -pid_scratch: Vec~Pid~
     }
     class NpcList {
         +npcs: Vec~Option~ActiveNpc~~
-        +processing: HashTable~u16~
+        +processing: HashTable~Nid~
         -node_map: Vec~usize~
-        -cursor: u16
-        -nid_scratch: Vec~u16~
+        -cursor: Nid
+        -nid_scratch: Option~NpcOrder~
     }
     class ActivePlayer {
         +player: Player
@@ -1524,25 +1524,25 @@ player variant. Capacities are compile-time constants: `MAX_PLAYERS = 2048`,
 ```rust
 pub struct PlayerList {
     pub players: Vec<Option<ActivePlayer>>, // fixed-capacity slab, indexed by pid
-    pub processing: HashTable<u16>,         // intrusive list giving iteration order
+    pub processing: HashTable<Pid>,         // intrusive list giving iteration order
     node_map: Vec<usize>,                   // pid -> HashTable handle, for O(1) unlink
-    cursor: u16,                            // free-id allocation cursor (last assigned)
-    pid_scratch: Vec<u16>,                  // reusable pid snapshot buffer
+    cursor: Pid,                            // free-id allocation cursor (last assigned)
+    pid_scratch: Vec<Pid>,                  // reusable pid snapshot buffer
 }
 ```
 
 - **`players` — the slab.** A `Vec<Option<ActivePlayer>>` of exactly
   `MAX_PLAYERS` slots, allocated once in `PlayerList::new` via
   `resize_with(MAX_PLAYERS, || None)` (`engine.rs:223`). The *index is the
-  pid*. `Some` = occupied, `None` = free. Direct `players[pid as usize]`
+  pid*. `Some` = occupied, `None` = free. Direct `players[pid.index()]`
   indexing is O(1) and never reallocates, so `&mut` borrows of a player are a
   single bounds-checked array access — the engine relies on this throughout
-  (e.g. `runescript_execute_script_player` indexes `self.player_list.players[pid]`
+  (e.g. `runescript_execute_script_player` indexes `self.player_list.players[pid.index()]`
   directly, `engine.rs:1082`). This mirrors the Java server's fixed
   `Player[2048]` "world list" but with Rust's `Option` encoding occupancy in
   the niche of the slot rather than a parallel boolean array.
 
-- **`processing` — the intrusive iteration order.** A `HashTable<u16>`
+- **`processing` — the intrusive iteration order.** A `HashTable<Pid>`
   (an intrusive doubly-linked hash list, §2.3) holding the pids that should be
   *processed* this tick, in insertion order. The slab gives random access; the
   hash table gives an ordered, cheaply-mutable traversal set. `count()` returns
@@ -1595,10 +1595,10 @@ which reduces the chance a client confuses a departed player with a freshly
 joined one occupying the same pid in the same tick window.
 
 `PlayerUid` packs the pid into its low 11 bits: `(username37 << 11) | (pid &
-0x7FF)` (`rs-util/src/player_uid.rs:15`), so `pid()` is `self.0 & 0x7FF`
-(`player_uid.rs:62`) — 11 bits hold 0..2047, exactly `MAX_PLAYERS`. `NpcUid`
-packs `(id << 16) | nid` (`rs-util/src/npc_uid.rs:14`); `nid()` is the low 16 bits
-(`npc_uid.rs:55`), `id()` the high 16 (the NPC *type*, so morphing an NPC keeps
+0x7FF)` (`rs-util/src/player_uid.rs:16`), so `pid()` is `self.0 & 0x7FF`
+(`player_uid.rs:63`) — 11 bits hold 0..2047, exactly `MAX_PLAYERS`. `NpcUid`
+packs `(id << 16) | nid` (`rs-util/src/npc_uid.rs:16`); `nid()` is the low 16 bits
+(`npc_uid.rs:57`), `id()` the high 16 (the NPC *type*, so morphing an NPC keeps
 its nid but changes its id — see §6).
 
 #### 2.3 `HashTable<T>` — the intrusive processing list
@@ -1634,13 +1634,13 @@ removal). To avoid allocating that snapshot `Vec<u16>` every tick,
 `PlayerList` keeps a reusable `pid_scratch` buffer:
 
 ```rust
-pub fn take_pids(&mut self) -> Vec<u16> {
+pub fn take_pids(&mut self) -> Vec<Pid> {
     let mut v = std::mem::take(&mut self.pid_scratch); // steal the allocation
     v.clear();
     v.extend(self.processing.iter().copied());          // refill in processing order
     v
 }
-pub fn put_pids(&mut self, v: Vec<u16>) { self.pid_scratch = v; } // give it back
+pub fn put_pids(&mut self, v: Vec<Pid>) { self.pid_scratch = v; } // give it back
 ```
 
 (`engine.rs:238`, `engine.rs:246`). The caller `take`s the buffer, iterates the
@@ -1659,7 +1659,7 @@ flowchart LR
       s3["[3] Some(P)"]
       sN["[2047] None"]
     end
-    subgraph proc["processing: HashTable&lt;u16&gt;  (intrusive order)"]
+    subgraph proc["processing: HashTable&lt;Pid&gt;  (intrusive order)"]
       n1["node→pid 1"] --> n3["node→pid 3"]
     end
     nm["node_map[pid] → HashTable handle"]
@@ -2283,14 +2283,14 @@ re-hashing. In `PlayerList` (`engine.rs:213`) and `NpcList` (`engine.rs:287`):
 ```rust
 pub struct PlayerList {
     pub players: Vec<Option<ActivePlayer>>, // dense array indexed by pid
-    pub processing: HashTable<u16>,         // key (e.g. user37) -> pid, in processing order
+    pub processing: HashTable<Pid>,         // key (e.g. user37) -> pid, in processing order
     node_map: Vec<usize>,                   // pid -> HashTable handle
-    cursor: u16,                            // round-robin pid allocator
-    pid_scratch: Vec<u16>,                  // reusable snapshot buffer
+    cursor: Pid,                            // round-robin pid allocator
+    pid_scratch: Vec<Pid>,                  // reusable snapshot buffer
 }
 ```
 
-`add(pid, active, key)` (`engine.rs:256`) does three writes: store the active entity in the dense `players[pid]` slot,
+`add(pid, active, key)` (`engine.rs:256`) does three writes: store the active entity in the dense `players[pid.index()]` slot,
 `put(key, pid)` into `processing` (capturing the returned handle), and record `node_map[pid] = handle`. `remove(pid)` (
 `engine.rs:263`) then unlinks in O(1) **by handle** — `self.processing.unlink(self.node_map[pid])` — with no need to
 recompute the hash or re-find the chain node. This two-level scheme (dense `Vec` for payload + `HashTable` for ordered
@@ -2298,7 +2298,7 @@ membership + `node_map` for handle lookup) is the Rust equivalent of the referen
 pointers, achieving the same O(1) splice-out while keeping the payload in a flat, cache-friendly array indexed by the
 wire `pid`/`nid`.
 
-A plain `std::HashMap<i64, u16>` would lose the deterministic ordering entirely (its iteration order is randomised
+A plain `std::HashMap<i64, Pid>` would lose the deterministic ordering entirely (its iteration order is randomised
 per-process by the default hasher) and would not yield a stable handle for O(1) removal. The deterministic order matters
 because **player/NPC processing order is observable** — script side effects, combat resolution, and info-block ordering
 can depend on it, and the reference server's order must be matched tick-for-tick.
@@ -2308,7 +2308,7 @@ can depend on it, and the reference server's order must be matched tick-for-tick
 The processing-order snapshot is taken via `take_pids` (`engine.rs:238`) / `take_nids` (`engine.rs:311`):
 
 ```rust
-pub fn take_pids(&mut self) -> Vec<u16> {
+pub fn take_pids(&mut self) -> Vec<Pid> {
     let mut v = std::mem::take(&mut self.pid_scratch); // steal the reusable buffer
     v.clear();
     v.extend(self.processing.iter().copied());          // ordered snapshot
@@ -2328,14 +2328,14 @@ mirrors the engine-wide allocation discipline noted in the perf roadmap — the 
 sequenceDiagram
     participant Phase as player phase
     participant PL as PlayerList
-    participant HT as processing: HashTable<u16>
+    participant HT as processing: HashTable<Pid>
     Phase->>PL: take_pids()
     PL->>PL: mem::take(pid_scratch), then clear
     PL->>HT: iter().copied()  (bucket-ordered)
     HT-->>PL: 5, 13, 2, ...
-    PL-->>Phase: Vec<u16> snapshot (owned)
+    PL-->>Phase: Vec<Pid> snapshot (owned)
     loop for pid in snapshot
-        Phase->>PL: players[pid] -> process
+        Phase->>PL: players[pid.index()] -> process
         Note over Phase,PL: may emergency-remove(pid):<br/>processing.unlink(node_map[pid])
     end
     Phase->>PL: put_pids(buf)  // recycle allocation

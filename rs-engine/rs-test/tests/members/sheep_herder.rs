@@ -6,6 +6,7 @@
 #![cfg(all(since_647, before_742))]
 
 use crate::client_packet;
+use rs_util::Nid;
 
 use client_packet::ClientPacket;
 use rs_engine::harness::HarnessClient;
@@ -145,7 +146,7 @@ fn talk(
 
 /// Prod (`OPNPC1`) on a sheep, and what it shows. The sheep wanders while the player is
 /// placed beside it, so the player may have a few squares to walk first.
-fn prod(engine: &mut Engine, client: &mut HarnessClient, nid: u16) -> Conversation {
+fn prod(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) -> Conversation {
     talk_to(client, nid);
     converse(engine, client, &[], 20)
 }
@@ -260,7 +261,7 @@ fn route(from: (u16, u16)) -> Option<Vec<(i8, i8)>> {
     Some(steps)
 }
 
-fn npc_at(engine: &Engine, nid: u16) -> Option<(u16, u16)> {
+fn npc_at(engine: &Engine, nid: Nid) -> Option<(u16, u16)> {
     engine
         .get_npc(nid)
         .map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
@@ -324,7 +325,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
 }
 
 /// Every spawned npc of that name: its nid and tile.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -419,13 +420,13 @@ fn use_on_npc(
     engine: &mut Engine,
     client: &mut HarnessClient,
     obj: &str,
-    nid: u16,
+    nid: Nid,
 ) -> Conversation {
     let slot = slot_of(engine, client, obj);
     let mut p = ClientPacket::new();
     p.p2_alt2(id(engine, "obj", obj).int())
         .p2_alt2(slot)
-        .p2_alt1(nid as i32)
+        .p2_alt1(nid.int())
         .p4_alt3(BACKPACK)
         .p1_alt2(0);
     client.send(ClientProt::OpNpcT, &p.finish());
@@ -856,7 +857,7 @@ fn pasture_spot(open: usize) -> (Tile, Step) {
 }
 
 /// Stands the sheep on `at`, and the player on `from`.
-fn set_up(engine: &mut Engine, client: &mut HarnessClient, nid: u16, at: Tile, from: Tile) {
+fn set_up(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, at: Tile, from: Tile) {
     with_engine(engine, |engine| {
         engine
             .get_npc_mut(nid)
@@ -876,7 +877,7 @@ fn set_up(engine: &mut Engine, client: &mut HarnessClient, nid: u16, at: Tile, f
 }
 
 /// The sheep's own tile, where it spawned, and its type's wander range.
-fn spawn_of(engine: &Engine, nid: u16) -> Tile {
+fn spawn_of(engine: &Engine, nid: Nid) -> Tile {
     let c = engine.get_npc(nid).expect("the sheep").npc.spawn_coord;
     (c.x(), c.z())
 }

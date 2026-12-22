@@ -132,8 +132,8 @@ fn quick_chat_fills_in_what_the_server_knows(engine: &mut Engine) {
     assert_eq!(
         heard,
         [vec![
-            (pid >> 8) as u8,
-            pid as u8,
+            (pid.raw() >> 8) as u8,
+            pid.raw() as u8,
             0x80,
             0,
             0,
@@ -699,7 +699,7 @@ fn chat_mode_routes_typed_chat(engine: &mut Engine) {
     let pid = client.pid;
     assert_eq!(
         body[..4],
-        [(pid >> 8) as u8, pid as u8, 0, 0],
+        [(pid.raw() >> 8) as u8, pid.raw() as u8, 0, 0],
         "pid, colour, effect"
     );
     let said = say(engine);

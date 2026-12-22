@@ -24,6 +24,7 @@ use rs_test::runner;
 #[cfg(since_647)]
 use rs_test::talk::settexts;
 use rs_test::talk::{converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 
@@ -86,7 +87,7 @@ fn player(
     client
 }
 
-fn npc_near(engine: &Engine, npc: u16) -> Option<(u16, u16, u16)> {
+fn npc_near(engine: &Engine, npc: u16) -> Option<(Nid, u16, u16)> {
     engine
         .npc_list
         .npcs
@@ -174,7 +175,7 @@ fn messages(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<St
 
 /// The npc's nid and a tile beside it that one step from the npc reaches, so no wall stands
 /// between (npcs wander: Father Urhney's east was at times the outside of his shack).
-fn beside(engine: &Engine, npc: u16) -> (u16, (u16, u16)) {
+fn beside(engine: &Engine, npc: u16) -> (Nid, (u16, u16)) {
     let (nid, x, z) = npc_near(engine, npc).expect("spawned");
     let at = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
         .into_iter()

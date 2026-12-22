@@ -10,6 +10,7 @@ use rs_engine::harness::HarnessClient;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::converse;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls};
 use std::fs;
@@ -203,7 +204,7 @@ fn cycles(engine: &mut Engine, ticks: usize) {
     }
 }
 
-fn slot0(engine: &Engine, pid: u16) -> Option<TypeId> {
+fn slot0(engine: &Engine, pid: Pid) -> Option<TypeId> {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let backpack = engine.harness_player(pid).and_then(|p| p.invs.get(&inv))?;
     backpack.get(0).map(|item| item.obj)
@@ -387,7 +388,7 @@ fn mithril_seeds_plant_flowers_and_the_paterdomus_organ_plays() {
     });
 }
 
-fn coord(engine: &Engine, pid: u16) -> (u16, u8, u16) {
+fn coord(engine: &Engine, pid: Pid) -> (u16, u8, u16) {
     let c = engine.harness_player(pid).unwrap().pathing.coord;
     (c.x(), c.y(), c.z())
 }
@@ -546,7 +547,7 @@ fn a_bucket_fills_at_a_sink_and_a_well() {
 
 /// How many `name` the backpack holds.
 #[cfg(all(since_647, before_742))]
-fn held(engine: &Engine, pid: u16, name: &str) -> u32 {
+fn held(engine: &Engine, pid: Pid, name: &str) -> u32 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let want = obj(engine, name);
     let backpack = engine

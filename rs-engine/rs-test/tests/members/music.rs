@@ -26,6 +26,7 @@ use rs_protocol::network::game::zone_prot::ZoneProt;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_test::server;
+use rs_util::Pid;
 use rs_ver::TypeId;
 
 /// Tutorial Island (0_48_48), the harness's spawn: 289's Newbie Melody
@@ -77,7 +78,7 @@ fn varp(engine: &Engine, name: &str) -> u16 {
         .g2()
 }
 
-fn unlocked(engine: &Engine, pid: u16, track: i32) -> bool {
+fn unlocked(engine: &Engine, pid: Pid, track: i32) -> bool {
     let var = varp(engine, &format!("musicmulti_{}", track / 32 + 1));
     let player = engine.harness_player(pid).unwrap();
     player.vars.get(var).as_int() & (1 << (track % 32)) != 0

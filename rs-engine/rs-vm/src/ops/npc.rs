@@ -18,9 +18,11 @@ use rs_pack::ParamValue;
 #[cfg(since_530)]
 use rs_pack::types::MultiVar;
 use rs_pack::types::{HuntCheckVis, NpcMode};
-use rs_util::NpcUid;
+#[cfg(since_530)]
+use rs_util::Pid;
 #[cfg(since_530)]
 use rs_util::bits::getbit_range;
+use rs_util::{Nid, NpcUid};
 use rs_ver::TypeId;
 use runec::opcodes::*;
 
@@ -321,7 +323,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
         // 2521
         none!(m, NPC_FINDUID => |s| {
-            let nid = (s.pop_int() & 0xFFFF) as u16;
+            let nid = Nid::from_uid(s.pop_int());
             match engine::<E>().get_npc(nid) {
                 None => s.push_int(0),
                 Some(npc) => {
@@ -687,7 +689,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             let spotanim = pop_spotanim::<E>(s)?;
             let uid = s.pop_int();
             let src = pop_coord(s)?;
-            let nid = (uid & 0xFFFF) as u16;
+            let nid = Nid::from_uid(uid);
             let Some(dst) = engine::<E>().get_npc(nid).map(|npc| npc.coord()) else {
                 return Err(ScriptError::Runtime(format!("attempted to use invalid npc uid: {uid}")));
             };
@@ -697,7 +699,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
                 src.z(),
                 dst.x(),
                 dst.z(),
-                nid.wrapping_add(1) as i16,
+                nid.projanim_id(),
                 spotanim.id,
                 src_height,
                 dst_height,
@@ -759,15 +761,15 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             let wearpos = pop_wearpos(s)?;
             let uid = s.pop_int();
             let Some(player) = engine::<E>()
-                .get_player((uid & 0x7FF) as u16)
+                .get_player(Pid::from_uid(uid))
                 .filter(|player| player.uid().packed() as i32 == uid)
             else {
                 return Ok(());
             };
             let to = halfsq(player.coord(), 1);
-            let target = -(player.uid().pid() as i16) - 1;
+            let target = player.uid().pid().projanim_id();
             let from = halfsq(npc.coord(), npc.size());
-            let source = npc.uid().nid().wrapping_add(1) as i16;
+            let source = npc.uid().nid().projanim_id();
             tail.send::<E>(npc.coord().y(), from, to, source, target, wearpos)?;
         });
 

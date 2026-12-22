@@ -12,6 +12,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -28,7 +29,7 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
 }
 
 /// A player beside Hank: the client and Hank's nid.
-fn at_hank(engine: &mut Engine, name: &str) -> (HarnessClient, u16) {
+fn at_hank(engine: &mut Engine, name: &str) -> (HarnessClient, Nid) {
     let hank = id(engine, "npc", "lum_fish_shopkeeper");
     let (nid, x, z) = engine
         .npc_list

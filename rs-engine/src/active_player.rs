@@ -354,9 +354,9 @@ use rs_protocol::network::game::server::vorbis_speech_sound::VorbisSpeechSound;
 use rs_protocol::network::game::server::vorbis_speech_stop::VorbisSpeechStop;
 use rs_protocol::network::game::server_prot::ServerProt;
 use rs_protocol::network::game::server_prot_priority::ServerProtPriority;
-use rs_util::PlayerUid;
 #[cfg(since_254)]
 use rs_util::bits::{fits_bit_range, getbit_range, setbit_range_toint};
+use rs_util::{Nid, Pid, PlayerUid};
 use rs_var::VarSet;
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptPlayer};
@@ -530,7 +530,7 @@ impl ActivePlayer {
     /// A fully initialized `ActivePlayer` at the default spawn location.
     pub fn new(
         handle: ClientHandle,
-        pid: u16,
+        pid: Pid,
         username: Box<str>,
         low_memory: bool,
         bot: bool,
@@ -1180,11 +1180,11 @@ impl ActivePlayer {
     ///
     /// # Arguments
     /// * `nid` - The world index of the NPC to highlight.
-    pub fn hint_npc(&mut self, nid: u16) {
+    pub fn hint_npc(&mut self, nid: Nid) {
         #[cfg(before_530)]
         self.write(HintArrow {
             hint: 1,
-            arg1: nid,
+            arg1: nid.raw(),
             arg2: 0,
             arg3: 0,
         });
@@ -1287,7 +1287,7 @@ impl ActivePlayer {
     /// with a model the client draws at the local player's feet, turned toward
     /// the npc, or none.
     #[cfg(since_530)]
-    pub fn hint_npc_slot(&mut self, nid: u16, slot: u8, icon: u8, model: Option<TypeId>) {
+    pub fn hint_npc_slot(&mut self, nid: Nid, slot: u8, icon: u8, model: Option<TypeId>) {
         self.write(HintArrow {
             slot,
             icon,
@@ -1316,11 +1316,11 @@ impl ActivePlayer {
     ///
     /// # Arguments
     /// * `slot` - The player index (pid) to highlight.
-    pub fn hint_player(&mut self, slot: u16) {
+    pub fn hint_player(&mut self, slot: Pid) {
         #[cfg(before_530)]
         self.write(HintArrow {
             hint: 10,
-            arg1: slot,
+            arg1: slot.raw(),
             arg2: 0,
             arg3: 0,
         });
@@ -2539,7 +2539,7 @@ impl ActivePlayer {
         for (w, &spoke) in renderer.chatted().iter().enumerate() {
             let mut bits = spoke & self.player.build_area.locals[w];
             while bits != 0 {
-                let pid = ((w << 6) | bits.trailing_zeros() as usize) as u16;
+                let pid = Pid::new(((w << 6) | bits.trailing_zeros() as usize) as u16);
                 bits &= bits - 1;
                 self.write(message_public::MessagePublic {
                     pid,
@@ -2982,7 +2982,7 @@ impl ActivePlayer {
     }
 
     /// Sends the player's server-side player ID to the client.
-    pub fn update_pid(&mut self, pid: u16) {
+    pub fn update_pid(&mut self, pid: Pid) {
         #[cfg(rev = "225")]
         self.write(UpdatePid { pid });
         #[cfg(all(since_244, before_530))]
@@ -3241,7 +3241,7 @@ impl ActivePlayer {
         let mut sent: Vec<TypeId> = Vec::new();
 
         for (&com, &(uid, inv_id)) in &transmits {
-            let Some(source) = players.get((uid & 0x7FF) as u16) else {
+            let Some(source) = players.get(Pid::from_uid(uid)) else {
                 continue;
             };
             // Guard against a reused player slot: the live uid must still match.
@@ -3685,7 +3685,7 @@ impl ActivePlayer {
     /// The 530 client has no soak splat and no dealer tint, and draws the
     /// hitmark as its own hit type ([`hit_type`]).
     #[cfg(since_530)]
-    pub fn hit(&mut self, amount: u16, hitmark: u8, soak: u16, healthbar: u8, source: Option<u16>) {
+    pub fn hit(&mut self, amount: u16, hitmark: u8, soak: u16, healthbar: u8, source: Option<Pid>) {
         #[cfg(all(since_530, before_647))]
         let _ = (soak, source);
         #[cfg(all(since_530, before_647))]

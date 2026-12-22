@@ -40,6 +40,7 @@ use rs_test::names::com;
 #[cfg(before_647)]
 use rs_test::names::iface;
 use rs_test::runner;
+use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 use rs_vm::state::ExecutionState;
@@ -129,12 +130,12 @@ fn varp_id(engine: &Engine, name: &str) -> u16 {
         .g2()
 }
 
-fn tutorial(engine: &Engine, pid: u16) -> i32 {
+fn tutorial(engine: &Engine, pid: Pid) -> i32 {
     let id = varp_id(engine, PROGRESS);
     engine.harness_player(pid).unwrap().vars.get(id).as_int()
 }
 
-fn set_tutorial(engine: &mut Engine, pid: u16, value: i32) {
+fn set_tutorial(engine: &mut Engine, pid: Pid, value: i32) {
     let id = varp_id(engine, PROGRESS);
     engine
         .harness_player_mut(pid)
@@ -152,7 +153,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
         .id
 }
 
-fn backpack_total(engine: &Engine, pid: u16, name: &str) -> i32 {
+fn backpack_total(engine: &Engine, pid: Pid, name: &str) -> i32 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let obj = obj(engine, name);
     engine
@@ -164,7 +165,7 @@ fn backpack_total(engine: &Engine, pid: u16, name: &str) -> i32 {
         .total(obj) as i32
 }
 
-fn coord(engine: &Engine, pid: u16) -> (u16, u16) {
+fn coord(engine: &Engine, pid: Pid) -> (u16, u16) {
     let c = engine.harness_player(pid).unwrap().pathing.coord;
     (c.x(), c.z())
 }
@@ -184,7 +185,7 @@ fn loc_id(name: &str) -> u16 {
         .unwrap_or_else(|| panic!("647 has no loc {name}"))
 }
 
-fn npc_nid(engine: &Engine, name: &str) -> u16 {
+fn npc_nid(engine: &Engine, name: &str) -> Nid {
     let id = engine
         .cache
         .npcs
@@ -227,7 +228,7 @@ fn button1(client: &mut HarnessClient, com: i32) {
     client.if_button(1, com, 0xFFFF, TypeId::NULL);
 }
 
-fn op_npc1(client: &mut HarnessClient, nid: u16) {
+fn op_npc1(client: &mut HarnessClient, nid: Nid) {
     client.op_npc(1, nid);
 }
 
@@ -241,7 +242,7 @@ fn resume(client: &mut HarnessClient, com: i32) {
 
 /// The "Click here to continue" of the dialogue open in the chatbox: 2011's client names the
 /// button it continues from, and the server checks it is that interface's pause button.
-fn open_chat(engine: &Engine, pid: u16) -> i32 {
+fn open_chat(engine: &Engine, pid: Pid) -> i32 {
     let chat = engine
         .harness_player(pid)
         .unwrap()
@@ -259,7 +260,7 @@ fn open_chat(engine: &Engine, pid: u16) -> i32 {
         .unwrap_or_else(|| panic!("interface {chat} has no pause button"))
 }
 
-fn paused(engine: &Engine, pid: u16) -> bool {
+fn paused(engine: &Engine, pid: Pid) -> bool {
     engine
         .harness_player(pid)
         .unwrap()
@@ -295,7 +296,7 @@ fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<Strin
     said
 }
 
-fn instructions_open(engine: &Engine, pid: u16) -> bool {
+fn instructions_open(engine: &Engine, pid: Pid) -> bool {
     engine
         .harness_player(pid)
         .unwrap()
@@ -307,7 +308,7 @@ fn instructions_open(engine: &Engine, pid: u16) -> bool {
 
 /// Whether a panel is mounted on the gameframe's `side<tab>`.
 #[cfg(before_647)]
-fn tab_open(engine: &Engine, pid: u16, tab: u8) -> bool {
+fn tab_open(engine: &Engine, pid: Pid, tab: u8) -> bool {
     engine
         .harness_player(pid)
         .unwrap()
@@ -703,7 +704,7 @@ fn the_tutorial_rat_spares_the_last_hitpoint() {
 
 /// The rat `npcadd` put down in the cow field (3258,3270), not one of the
 /// island's own, which are far off.
-fn rat_beside(engine: &Engine) -> u16 {
+fn rat_beside(engine: &Engine) -> Nid {
     let id = engine
         .cache
         .npcs

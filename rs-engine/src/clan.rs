@@ -1,13 +1,3 @@
-//! A clan's settings as the 647 client takes them (rev 647 only).
-//!
-//! The client keeps the clan it belongs to (its "affined" clan) and the one it
-//! visits as a guest (its "listened" clan) as two `ClanSettings` tables, filled
-//! whole by CLANSETTINGS_FULL (`MapAreaConfig`, `Class169.method1134`). The
-//! chat tab's clan list, the Clan Settings interface and the clan setup read
-//! them through the `activeclansettings_*` clientscript commands
-//! (`Class47`, 3702-3718). The server never sends CLANSETTINGS_DELTA: a delta
-//! must name the table's update number, and a full table is always accepted.
-
 use rs_db::{ClanRecord, ClanVar};
 use rs_protocol::network::game::server::clansettings_full::ClansettingsFull;
 

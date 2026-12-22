@@ -1,4 +1,5 @@
 use rs_grid::{CoordGrid, ZoneCoordGrid};
+use rs_util::{Nid, Pid};
 use std::mem;
 
 /// Maximum number of players supported by the engine.
@@ -21,49 +22,55 @@ pub const STAT_COUNT: usize = 25;
 
 /// A compact set of entity IDs backed by a bit vector for O(1) membership checks
 /// and an ordered ID list for iteration.
-///
-/// Uses unsafe pointer arithmetic for performance-critical `contains`, `insert`,
-/// and `remove` operations on the bit vector.
 #[allow(clippy::len_without_is_empty)]
-pub struct IdBitSet {
+pub struct IdBitSet<T> {
     bits: Vec<u32>,
-    ids: Vec<u16>,
+    ids: Vec<T>,
 }
 
-impl IdBitSet {
+impl<T: Copy + Eq + Into<usize>> IdBitSet<T> {
     /// Creates a new `IdBitSet` with a bit vector sized for `len` IDs and a pre-allocated
     /// ID list of the given `capacity`.
     #[inline]
-    pub fn new(len: usize, capacity: usize) -> IdBitSet {
-        IdBitSet {
+    pub fn new(len: usize, capacity: usize) -> Self {
+        Self {
             bits: vec![0; len >> 5],
             ids: Vec::with_capacity(capacity),
         }
     }
 
+    #[inline]
+    fn bit(id: T) -> (usize, u32) {
+        let index: usize = id.into();
+        (index >> 5, 1 << (index & 0x1F))
+    }
+
     /// Returns `true` if the given ID is present in the set. O(1) via bit check.
     #[inline]
-    pub fn contains(&self, id: u16) -> bool {
-        unsafe { *self.bits.as_ptr().add((id >> 5) as usize) & (1 << (id & 0x1F)) != 0 }
+    pub fn contains(&self, id: T) -> bool {
+        let (word, mask) = Self::bit(id);
+        self.bits[word] & mask != 0
     }
 
     /// Inserts an ID into the set if not already present.
     #[inline]
-    pub fn insert(&mut self, id: u16) {
-        if self.contains(id) {
+    pub fn insert(&mut self, id: T) {
+        let (word, mask) = Self::bit(id);
+        if self.bits[word] & mask != 0 {
             return;
         }
-        unsafe { *self.bits.as_mut_ptr().add((id >> 5) as usize) |= 1 << (id & 0x1F) };
+        self.bits[word] |= mask;
         self.ids.push(id);
     }
 
     /// Removes an ID from the set if present.
     #[inline]
-    pub fn remove(&mut self, id: u16) {
-        if !self.contains(id) {
+    pub fn remove(&mut self, id: T) {
+        let (word, mask) = Self::bit(id);
+        if self.bits[word] & mask == 0 {
             return;
         }
-        unsafe { *self.bits.as_mut_ptr().add((id >> 5) as usize) &= !(1 << (id & 0x1F)) };
+        self.bits[word] &= !mask;
         if let Some(index) = self.ids.iter().position(|&x| x == id) {
             self.ids.remove(index);
         }
@@ -74,8 +81,9 @@ impl IdBitSet {
     /// This is an O(1) operation intended for use when the caller has swapped
     /// out the `ids` vec and will reconcile it later via [`retain_bits`](Self::retain_bits).
     #[inline]
-    pub fn remove_bit(&mut self, id: u16) {
-        unsafe { *self.bits.as_mut_ptr().add((id >> 5) as usize) &= !(1 << (id & 0x1F)) };
+    pub fn remove_bit(&mut self, id: T) {
+        let (word, mask) = Self::bit(id);
+        self.bits[word] &= !mask;
     }
 
     /// Removes entries from the ordered ID list whose bits have been cleared.
@@ -84,9 +92,10 @@ impl IdBitSet {
     /// bring the `ids` list back in sync with the bit vector.
     #[inline]
     pub fn retain_bits(&mut self) {
-        let bits = self.bits.as_ptr();
-        self.ids
-            .retain(|&id| unsafe { *bits.add((id >> 5) as usize) & (1 << (id & 0x1F)) != 0 });
+        self.ids.retain(|&id| {
+            let (word, mask) = Self::bit(id);
+            self.bits[word] & mask != 0
+        });
     }
 
     /// Swaps the internal ordered ID list with the provided vec.
@@ -94,7 +103,7 @@ impl IdBitSet {
     /// This is a pointer swap (no copy). Use this to temporarily take ownership
     /// of the ID list for iteration while the set's bit operations remain valid.
     #[inline]
-    pub fn swap_ids(&mut self, other: &mut Vec<u16>) {
+    pub fn swap_ids(&mut self, other: &mut Vec<T>) {
         mem::swap(&mut self.ids, other);
     }
 
@@ -106,7 +115,7 @@ impl IdBitSet {
 
     /// Returns a slice of all IDs in insertion order for iteration.
     #[inline]
-    pub fn iter(&self) -> &[u16] {
+    pub fn iter(&self) -> &[T] {
         &self.ids
     }
 
@@ -137,15 +146,15 @@ pub struct BuildArea {
     pub origin: CoordGrid,
     #[cfg(since_254)]
     pub loading: bool,
-    pub players: IdBitSet,
-    pub npcs: IdBitSet,
+    pub players: IdBitSet<Pid>,
+    pub npcs: IdBitSet<Nid>,
     pub appearances: Box<[u32; MAX_PLAYERS]>,
     pub force_view_distance: bool,
     pub view_distance: u8,
     pub last_resize: u32,
     #[cfg(before_647)]
-    pub nearby_players: Vec<u16>,
-    pub nearby_npcs: Vec<u16>,
+    pub nearby_players: Vec<Pid>,
+    pub nearby_npcs: Vec<Nid>,
     #[cfg(since_647)]
     pub skipped: Box<[u64; MAX_PLAYERS >> 6]>,
     #[cfg(since_647)]
@@ -203,7 +212,7 @@ impl BuildArea {
 
     /// Rev-647: the state a new client starts from, tracking only itself.
     #[cfg(since_647)]
-    pub fn init_nsn_state(&mut self, self_pid: u16) {
+    pub fn init_nsn_state(&mut self, self_pid: Pid) {
         self.skipping.fill(0);
         self.players.clear();
         self.players.insert(self_pid);
@@ -368,29 +377,29 @@ impl BuildArea {
     /// Returns `true` if the stored appearance clock for the given player matches
     /// the provided clock, meaning the client already has the latest appearance data.
     #[inline]
-    pub const fn has_appearance(&self, pid: u16, clock: u32) -> bool {
-        unsafe { *self.appearances.as_ptr().add(pid as usize) == clock }
+    pub const fn has_appearance(&self, pid: Pid, clock: u32) -> bool {
+        unsafe { *self.appearances.as_ptr().add(pid.index()) == clock }
     }
 
     /// Saves the appearance version clock for the given player, indicating the client
     /// now has up-to-date appearance data for that player.
     #[inline]
-    pub fn save_appearance(&mut self, pid: u16, clock: u32) {
-        unsafe { *self.appearances.as_mut_ptr().add(pid as usize) = clock }
+    pub fn save_appearance(&mut self, pid: Pid, clock: u32) {
+        unsafe { *self.appearances.as_mut_ptr().add(pid.index()) = clock }
     }
 
     /// Forgets the appearances of the players not tracked now, so each is
     /// sent again when it comes back into view.
     pub fn forget_untracked_appearances(&mut self) {
-        let kept: Vec<(u16, u32)> = self
+        let kept: Vec<(Pid, u32)> = self
             .players
             .iter()
             .iter()
-            .map(|&pid| (pid, self.appearances[pid as usize]))
+            .map(|&pid| (pid, self.appearances[pid.index()]))
             .collect();
         self.appearances.fill(0);
         for (pid, clock) in kept {
-            self.appearances[pid as usize] = clock;
+            self.appearances[pid.index()] = clock;
         }
     }
 }

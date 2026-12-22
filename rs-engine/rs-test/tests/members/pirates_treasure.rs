@@ -11,6 +11,7 @@ use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -91,7 +92,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, x: u16, level: u8, z: u
 }
 
 /// The nid of the nearest npc of that name to (x, z), and a walkable tile beside it.
-fn npc_near(engine: &Engine, name: &str, x: u16, z: u16) -> (u16, u16, u16) {
+fn npc_near(engine: &Engine, name: &str, x: u16, z: u16) -> (Nid, u16, u16) {
     let want = id(engine, "npc", name);
     let (nid, nx, nz) = engine
         .npc_list
@@ -443,7 +444,7 @@ fn the_key_the_chest_and_the_casket() {
         // tiles before the dig would refuse it too, so every gardener goes, wherever it stands.
         engine.remove_npc(gardener);
         let want = id(engine, "npc", "falador_gardener");
-        let all: Vec<u16> = engine
+        let all: Vec<Nid> = engine
             .npc_list
             .npcs
             .iter()

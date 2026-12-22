@@ -1,39 +1,9 @@
-//! Founding a clan at the Clan Camp at 647 (the clans update of 12 April 2011).
-//!
-//! The Scribe gives a clan charter (`clan_camp_scribe`). The holder uses it on
-//! four other players one at a time ("If used on another player, it will invite
-//! them to help found a clan with you, so long as they don't belong to one
-//! already", Clan charter, 2011 wiki rev 525647). Each is asked with the cache's
-//! `clan_start_invite` interface (1093) and signs by accepting. With four
-//! signatures the holder talks to the Scribe, whose script offers to register
-//! the clan, takes the name in `clan_create_input` (1094) and asks the holder
-//! to confirm it; the database then founds the clan with the holder as owner
-//! and the four as Recruits ([`rs_db::Db::found_clan_with`]).
-//!
-//! `rs-runec` has no clan commands, so the parts a script cannot do are native
-//! here and the dialogue stays in RuneScript:
-//!
-//! * item-on-player with the charter (the Yes/No box and the invitation);
-//! * the answer to the invitation;
-//! * the name typed in `clan_create_input`: it resumes the Scribe's
-//!   `p_stringdialog`, but only after the database has said whether another
-//!   clan has the name (the script reads `last_int`, 1 if so);
-//! * the "confirm" choice: pressing it asks the database to found the clan.
-//!
-//! The script reads two server-only varps this module keeps: how many founders
-//! have signed (`clan_charter_signatures_varp`) and whether the player is in a
-//! clan (`clan_member_varp`, set from [`crate::social::set_clan_settings`]).
-//!
-//! The signatures live here, on the player holding the charter, and are not
-//! saved: "If a founder logs out they will be removed from the charter" (the
-//! message box the Scribe's charter comes with, dated 2011 video NClemKJS390
-//! about 2:25), and so they are, and so is everyone's charter at logout.
-
 use crate::active_player::{ActivePlayer, EnginePlayer};
 use crate::clan_settings;
 use crate::clients::client_db::DbRequest;
 use crate::core::{engine, engine_mut};
 use rs_db::{ClanEdited, ClanFounded, ClanRecord};
+use rs_util::Pid;
 use rs_ver::{ComId, TypeId};
 use rs_vm::engine::{ScriptEngine, ScriptPlayer};
 use rs_vm::state::ExecutionState;
@@ -144,7 +114,7 @@ pub fn clan_changed(active: &mut ActivePlayer, in_clan: bool) {
 /// (no source gives a message): the holder is in a clan or has all four
 /// signatures, the player is the holder, is in a clan, has signed, or is
 /// already being asked.
-pub fn use_charter(active: &mut ActivePlayer, target: u16, obj: u16) -> bool {
+pub fn use_charter(active: &mut ActivePlayer, target: Pid, obj: u16) -> bool {
     if charter_type() != Some(i32::from(obj)) {
         return false;
     }

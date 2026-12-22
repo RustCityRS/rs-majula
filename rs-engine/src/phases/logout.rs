@@ -90,7 +90,7 @@ impl Engine {
         let mut removals = Vec::new();
 
         for &pid in self.player_list.processing.iter() {
-            let Some(active) = self.player_list.players[pid as usize].as_mut() else {
+            let Some(active) = self.player_list.players[pid.index()].as_mut() else {
                 continue;
             };
 
@@ -142,8 +142,8 @@ impl Engine {
             return;
         }
 
-        for &index in &removals {
-            let idx = index as usize;
+        for &pid in &removals {
+            let idx = pid.index();
 
             let (uid, user37, can_access, queue_discard, no_head) = {
                 let Some(active) = &mut self.player_list.players[idx] else {
@@ -193,11 +193,11 @@ impl Engine {
                         self.runescript_vm_execute(&mut state);
 
                         if self.player_list.players[idx].is_some() {
-                            self.save_logout(index);
+                            self.save_logout(pid);
                         } else {
                             self.release_logout(user37);
                         }
-                        self.remove_player(index);
+                        self.remove_player(pid);
                         info!(
                             "Player '{}' disconnected, removed from uid={:?}, pid={}",
                             uid.username(),

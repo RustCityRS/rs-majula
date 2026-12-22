@@ -1,6 +1,7 @@
 use crate::active_player::EnginePlayer;
 use crate::core::Engine;
 use crate::phases::shared::panic_message;
+use rs_util::Pid;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use tracing::error;
 
@@ -46,12 +47,12 @@ impl Engine {
             let result = catch_unwind(AssertUnwindSafe(|| {
                 for &pid in &pids[start..] {
                     if self.process_output(pid) {
-                        taken = self.player_list.players[pid as usize].take();
+                        taken = self.player_list.players[pid.index()].take();
                         #[cfg(before_530)]
                         if let Some(active) = &mut taken {
                             self.replay_keyframe(active);
                         }
-                        self.player_list.players[pid as usize] = taken.take();
+                        self.player_list.players[pid.index()] = taken.take();
                     }
                     start += 1;
                 }
@@ -61,7 +62,7 @@ impl Engine {
                 Err(panic) => {
                     let pid = pids[start];
                     if let Some(active) = taken.take() {
-                        self.player_list.players[pid as usize] = Some(active);
+                        self.player_list.players[pid.index()] = Some(active);
                     }
                     let msg = panic_message(&panic);
                     error!("panic during output processing for pid {pid}: {msg}");
@@ -76,7 +77,7 @@ impl Engine {
     /// Encodes player `pid`'s output in their slot. Whether a replay
     /// keyframe is due.
     #[inline(always)]
-    fn process_output(&mut self, pid: u16) -> bool {
+    fn process_output(&mut self, pid: Pid) -> bool {
         let Some((active, others)) = self.player_list.split(pid) else {
             return false;
         };

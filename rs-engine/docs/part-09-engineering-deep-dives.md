@@ -144,7 +144,7 @@ flowchart LR
 Per-entity phase loops must iterate a *stable owned snapshot* of the processing order so that scripts can
 emergency-remove the current entity mid-iteration without invalidating the iterator. The naive way (`pids()` at
 `engine.rs:278`) collects a fresh `Vec` every call. The hot path instead uses `take_pids`/`put_pids` (
-`engine.rs:238/246`): `take_pids` does `std::mem::take` on a `pid_scratch: Vec<u16>` that was reserved to `MAX_PLAYERS`
+`engine.rs:238/246`): `take_pids` does `std::mem::take` on a `pid_scratch: Vec<Pid>` that was reserved to `MAX_PLAYERS`
 capacity at construction (`engine.rs:230`), `clear`s it, and refills it from `processing.iter()` — reusing the same
 backing allocation every tick. `put_pids` hands it back. `NpcList` has the identical `nid_scratch` pair (
 `engine.rs:311/319`). Five phases (input, npc, player, info, output) share this idiom, so across a full tick the
@@ -235,7 +235,7 @@ as pointers — giving GC-free O(1) removal, LIFO slot reuse with no shrink, and
   constant-time deletion from the processing order with no scan. It is constructed with 8 buckets for both player and
   NPC processing lists (`engine.rs:227`, `:301`).
 
-This two-level scheme (dense `Vec<Option<_>>` payload + ordered `HashTable<u16>` membership + `node_map` reverse index)
+This two-level scheme (dense `Vec<Option<_>>` payload + ordered `HashTable<Pid>` or `HashTable<Nid>` membership + `node_map` reverse index)
 is what lets the per-phase snapshot be both *ordered* and *O(1)-mutable* mid-iteration.
 
 #### BTreeMap for time-ordered events
@@ -901,7 +901,7 @@ substitute `debug_assert!` for the elided bounds check.
 | `rs-vm/src/util.rs:553`                        | `name.as_bytes_mut()` in-place ASCII fold                               | string is owned; transform is byte-length-preserving     | invalid UTF-8 in an owned `String`    |
 | `rs-info/src/renderer.rs:106-193`              | `write_unaligned` into `Slot.data: [u8;8]`                              | every encoder writes ≤8 bytes into the fixed buffer      | OOB write past the slot               |
 | `rs-info/src/renderer.rs:58, 314-525, 759-871` | `get_unchecked[_mut](pid/nid)` into `fixed`/`appearances`/`high_blocks` | `pid<2048` / `nid<8192` by slab construction             | OOB into per-entity arrays            |
-| `rs-entity/src/build.rs:39-96, 338-350`        | `IdBitSet` / appearance-clock raw word ops                              | `id>>5` within the fixed bit-vector                      | OOB bitset word access                |
+| `rs-entity/src/build.rs:380-388`               | Appearance clock reads and writes                                       | `pid.index() < MAX_PLAYERS`                             | OOB appearance clock access           |
 | `rs-entity/src/loc.rs:132,141,153`             | `transmute` 5-/2-bit field → `LocShape`/`LocAngle`/`LocLayer`           | bits came from a value packed *from* a valid enum        | invalid enum discriminant             |
 | `rs-engine/src/engine.rs:2737-2811, 4554-4820` | `transmute::<u8, LocShape/Angle/Layer>`                                 | decoded map/script value is a valid discriminant         | invalid enum discriminant             |
 | `rs-engine/src/engine.rs:4380-4382`            | `get_inv_pair_mut` split-borrow via two `*mut Inventory`                | `assert_ne!(a,b)` ⇒ disjoint map slots                   | aliasing `&mut` to one inv (UB)       |
@@ -1253,7 +1253,7 @@ per-character tests (`userhash_single_char_letters` `base37.rs:333`, `userhash_s
 round-trip (`userhash_max_length_name` `:351`).
 
 This hash is the keying primitive for the entire social layer and the player slab. `PlayerUid` (
-`rs-util/src/player_uid.rs:15`) packs it as `(to_userhash(name) << 11) | (pid & 0x7FF)` (`player_uid.rs:33`), reserving 11
+`rs-util/src/player_uid.rs:16`) packs it as `(to_userhash(name) << 11) | (pid & 0x7FF)` (`player_uid.rs:33`), reserving 11
 bits for the 0–2047 player index (exactly `MAX_PLAYERS`) and the upper bits for the name hash. Friend/ignore lists,
 private messages, and the cross-world ether protocol (§24) all transmit the `u64` base-37 hash, never the string — so
 the encoding must match the client's and the reference's byte-for-byte or social lookups silently miss.

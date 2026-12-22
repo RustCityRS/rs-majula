@@ -9,6 +9,7 @@ use rs_pack::types::IfButtonType;
 #[cfg(since_530)]
 use rs_pack::types::IfEvents;
 use rs_pack::types::InvScope;
+use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 use rs_vm::engine::ScriptEngine;
 use rs_vm::{ComId, ScriptError};
@@ -334,7 +335,7 @@ pub fn inventory(active: &mut ActivePlayer, inv_id: TypeId) -> Option<&mut Inven
 ///
 /// `true` if the NPC exists, is not delayed, and is visible on the player's
 /// client; `false` otherwise.
-pub fn npc_target_ok(active: &ActivePlayer, nid: u16) -> bool {
+pub fn npc_target_ok(active: &ActivePlayer, nid: Nid) -> bool {
     let Some((delayed, id)) = engine()
         .get_npc(nid)
         .map(|n| (n.npc.state.delayed, n.npc.uid.id()))
@@ -355,7 +356,7 @@ pub fn npc_target_ok(active: &ActivePlayer, nid: u16) -> bool {
 ///
 /// `true` if the target player exists and is visible on the active player's
 /// client; `false` otherwise.
-pub fn player_target_ok(active: &ActivePlayer, pid: u16) -> bool {
+pub fn player_target_ok(active: &ActivePlayer, pid: Pid) -> bool {
     engine_mut().get_player(pid).is_some() && active.player.build_area.players.contains(pid)
 }
 
@@ -403,7 +404,7 @@ pub fn transmitted_inv(active: &ActivePlayer, com: ComId) -> Option<TypeId> {
 pub fn other_inv(active: &ActivePlayer, com: ComId) -> Option<&'static Inventory> {
     let &(uid, inv) = active.player.inv_other_transmits.get(&com)?;
     engine()
-        .get_player((uid & 0x7FF) as u16)
+        .get_player(Pid::from_uid(uid))
         .filter(|source| source.player.uid.packed() as i32 == uid)
         .and_then(|source| source.player.invs.get(&inv))
 }

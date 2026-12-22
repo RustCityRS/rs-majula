@@ -28,6 +28,7 @@ use rs_engine::Engine;
 use rs_engine::stockmarket::{SELL, StockOffer, StockSlot, status};
 use rs_test::runner;
 use rs_test::server::{self, StockSlot as SentSlot};
+use rs_util::Pid;
 use rs_ver::TypeId;
 
 const COAL: u16 = 453;
@@ -90,7 +91,7 @@ fn sent(slot: i32, s: &StockSlot) -> SentSlot {
 }
 
 /// The objs and counts in collection box `slot` of player `pid`.
-fn collect_box(engine: &Engine, pid: u16, slot: usize) -> Vec<Option<(u16, u32)>> {
+fn collect_box(engine: &Engine, pid: Pid, slot: usize) -> Vec<Option<(u16, u32)>> {
     let inv = inv_id(engine, &format!("stockmarket_collect{slot}"));
     let player = engine.harness_player(pid).unwrap();
     let Some(inv) = player.invs.get(&inv) else {

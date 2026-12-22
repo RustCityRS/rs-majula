@@ -140,7 +140,7 @@ fn saniboch_takes_875_coins_for_one_trip_down_and_the_exit_leads_back() {
             .get_by_debugname("tribesman_doorman")
             .unwrap()
             .id;
-        let sanibochs: Vec<u16> = engine
+        let sanibochs: Vec<_> = engine
             .npc_list
             .npcs
             .iter()

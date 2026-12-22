@@ -825,7 +825,7 @@ pub(crate) fn spawn_bots(center: CoordGrid, count: u16, grid_size: u16) -> u16 {
 
         bot.buildappearance(TypeId::new(0));
 
-        engine.add_player(pid, bot, pid as i64);
+        engine.add_player(pid, bot, pid.raw() as i64);
         spawned += 1;
     }
 

@@ -22,6 +22,9 @@ use rs_test::names::com;
 use rs_test::runner;
 #[cfg(rev = "647")]
 use rs_test::talk;
+#[cfg(rev = "647")]
+use rs_util::Nid;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::forget_calls;
 
@@ -106,7 +109,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
         .id
 }
 
-fn varp(engine: &Engine, pid: u16, name: &str) -> i32 {
+fn varp(engine: &Engine, pid: Pid, name: &str) -> i32 {
     let id = engine
         .cache
         .varps
@@ -121,13 +124,13 @@ fn varp(engine: &Engine, pid: u16, name: &str) -> i32 {
         .as_int()
 }
 
-fn coord(engine: &Engine, pid: u16) -> (u16, u8, u16) {
+fn coord(engine: &Engine, pid: Pid) -> (u16, u8, u16) {
     let c = engine.harness_player(pid).unwrap().pathing.coord;
     (c.x(), c.y(), c.z())
 }
 
 /// `(obj, count)` in each slot of the player's `inv`.
-fn inv(engine: &Engine, pid: u16, name: &str) -> Vec<Option<(TypeId, u32)>> {
+fn inv(engine: &Engine, pid: Pid, name: &str) -> Vec<Option<(TypeId, u32)>> {
     let id = engine.cache.invs.get_by_debugname(name).unwrap().id;
     let inv = engine
         .harness_player(pid)
@@ -182,7 +185,7 @@ fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<Strin
     said
 }
 
-fn mapsquare(engine: &Engine, pid: u16) -> (u16, u16) {
+fn mapsquare(engine: &Engine, pid: Pid) -> (u16, u16) {
     let (x, _, z) = coord(engine, pid);
     (x / 64, z / 64)
 }
@@ -619,7 +622,7 @@ fn developer_at(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClien
 
 /// Puts `name` in choice `slot` of the open gift, as its fill might have.
 #[cfg(rev = "647")]
-fn offer(engine: &mut Engine, pid: u16, slot: u16, name: &str) {
+fn offer(engine: &mut Engine, pid: Pid, slot: u16, name: &str) {
     let o = obj(engine, name);
     let id = engine
         .cache
@@ -937,14 +940,14 @@ const DRILL_DEMON: &str = "~macro_event 10";
 /// The exercise on post `post` (1-4): cache 786's varbits
 /// macro_drilldemon_post_1-4, bits 0-2, 3-5, 6-8, 9-11 of varp macro_transmit.
 #[cfg(rev = "647")]
-fn drill_sign(engine: &Engine, pid: u16, post: i32) -> i32 {
+fn drill_sign(engine: &Engine, pid: Pid, post: i32) -> i32 {
     (varp(engine, pid, "macro_transmit") >> (3 * (post - 1))) & 7
 }
 
 /// (exercises done, the exercise ordered), from %macro_event
 /// (`2000 + done * 4 + ordered - 1`).
 #[cfg(rev = "647")]
-fn drill_state(engine: &Engine, pid: u16) -> (i32, i32) {
+fn drill_state(engine: &Engine, pid: Pid) -> (i32, i32) {
     let v = varp(engine, pid, "macro_event");
     assert!(v >= 2000, "in the drill: macro_event {v}");
     ((v - 2000) / 4, (v - 2000) % 4 + 1)
@@ -972,7 +975,7 @@ const CAFE_PORTAL: (i32, u16, u16) = (11373, 29 * 64 + 61, 80 * 64 + 6);
 /// (`1000 + order * 7 + food`, the order a Lehmer code over her 7 foods);
 /// and one slot with another food.
 #[cfg(rev = "647")]
-fn sandwich_slots(engine: &Engine, pid: u16) -> (u16, u16) {
+fn sandwich_slots(engine: &Engine, pid: Pid) -> (u16, u16) {
     let v = varp(engine, pid, "macro_event");
     assert!(v >= 1000, "she waits for a choice: macro_event {v}");
     let food = (v - 1000) % 7;
@@ -996,7 +999,7 @@ fn tray_button(slot: u16) -> i32 {
 /// Whether the backpack holds an obj named "Random event gift" (6183 or
 /// 2011's 14664, random_event_gift.rs2).
 #[cfg(rev = "647")]
-fn holds_a_gift(engine: &Engine, pid: u16) -> bool {
+fn holds_a_gift(engine: &Engine, pid: Pid) -> bool {
     inv(engine, pid, "inv").iter().flatten().any(|&(o, _)| {
         engine
             .cache
@@ -1278,7 +1281,7 @@ const PHEASANTS: [[u16; 2]; 4] = [[4277, 7445], [7446, 13246], [13247, 13248], [
 
 /// The nid of a pheasant with `tails` tail feathers, or with any other count.
 #[cfg(rev = "647")]
-fn pheasant(engine: &Engine, tails: usize, matching: bool) -> u16 {
+fn pheasant(engine: &Engine, tails: usize, matching: bool) -> Nid {
     engine
         .npc_list
         .npcs
@@ -1294,7 +1297,7 @@ fn pheasant(engine: &Engine, tails: usize, matching: bool) -> u16 {
 }
 
 #[cfg(rev = "647")]
-fn freaky_forester_tails(engine: &Engine, pid: u16) -> usize {
+fn freaky_forester_tails(engine: &Engine, pid: Pid) -> usize {
     let v = varp(engine, pid, "macro_event");
     assert!((201..=204).contains(&v), "hunting: macro_event {v}");
     (v - 200) as usize
@@ -1303,7 +1306,7 @@ fn freaky_forester_tails(engine: &Engine, pid: u16) -> usize {
 /// Attacks pheasant `nid` and takes its meat from where it died; what the
 /// forester said meanwhile.
 #[cfg(rev = "647")]
-fn kill_and_take(engine: &mut Engine, client: &mut HarnessClient, nid: u16) -> talk::Conversation {
+fn kill_and_take(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) -> talk::Conversation {
     client.op_npc(2, nid);
     let mut last = None;
     let mut out = talk::Conversation::default();
@@ -1470,7 +1473,7 @@ const ISLAND: (u16, u16) = (53 * 64, 74 * 64);
 const SPOTS: [(u16, u16); 4] = [(28, 28), (47, 40), (30, 55), (14, 38)];
 
 #[cfg(rev = "647")]
-fn nid_of(engine: &Engine, name: &str) -> u16 {
+fn nid_of(engine: &Engine, name: &str) -> Nid {
     let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
     engine
         .npc_list
@@ -1483,7 +1486,7 @@ fn nid_of(engine: &Engine, name: &str) -> u16 {
 }
 
 #[cfg(rev = "647")]
-fn slot_of(engine: &Engine, pid: u16, obj: TypeId) -> u16 {
+fn slot_of(engine: &Engine, pid: Pid, obj: TypeId) -> u16 {
     inv(engine, pid, "inv")
         .iter()
         .position(|s| s.is_some_and(|(o, _)| o == obj))
@@ -1491,7 +1494,7 @@ fn slot_of(engine: &Engine, pid: u16, obj: TypeId) -> u16 {
 }
 
 #[cfg(rev = "647")]
-fn holds(engine: &Engine, pid: u16, name: &str) -> bool {
+fn holds(engine: &Engine, pid: Pid, name: &str) -> bool {
     let o = obj(engine, name);
     inv(engine, pid, "inv")
         .iter()
@@ -1501,7 +1504,7 @@ fn holds(engine: &Engine, pid: u16, name: &str) -> bool {
 
 /// The statue (1-4) whose spots hold Bob's fish, and the fish he still wants.
 #[cfg(rev = "647")]
-fn evil_bob_state(engine: &Engine, pid: u16) -> (usize, i32) {
+fn evil_bob_state(engine: &Engine, pid: Pid) -> (usize, i32) {
     let v = varp(engine, pid, "macro_event") - 300;
     assert!(
         (0..200).contains(&v),
@@ -1824,7 +1827,7 @@ const POSTS: [(u16, u16); 5] = [(47, 54), (49, 57), (52, 58), (55, 57), (57, 54)
 
 /// Varp 727's varbits: the post with rings (1-5), the score and complete.
 #[cfg(rev = "647")]
-fn pinball(engine: &Engine, pid: u16) -> (usize, i32, i32) {
+fn pinball(engine: &Engine, pid: Pid) -> (usize, i32, i32) {
     let v = varp(engine, pid, "macro_pinball_var");
     (((v >> 1) & 15) as usize, (v >> 9) & 1023, (v >> 19) & 1)
 }
@@ -2041,7 +2044,7 @@ const BALLOONS: [&str; 4] = [
 /// The shape (1-4) the lever showed, from %macro_event (600 + shape + 5 if
 /// the key held is right), and varbit macro_transmitted (right keys).
 #[cfg(rev = "647")]
-fn prison(engine: &Engine, pid: u16) -> (usize, bool, i32) {
+fn prison(engine: &Engine, pid: Pid) -> (usize, bool, i32) {
     let v = varp(engine, pid, "macro_event") - 600;
     assert!((0..10).contains(&v), "in the cell: macro_event {}", v + 600);
     let right = (varp(engine, pid, "swansong_temp") >> 5) & 7;
@@ -2051,7 +2054,7 @@ fn prison(engine: &Engine, pid: u16) -> (usize, bool, i32) {
 /// A balloon animal of `shape`, or of any other if `!matching`; one popped
 /// stays in the npc list, inactive, until it respawns.
 #[cfg(rev = "647")]
-fn balloon(engine: &Engine, shape: usize, matching: bool) -> u16 {
+fn balloon(engine: &Engine, shape: usize, matching: bool) -> Nid {
     let ids: Vec<_> = BALLOONS
         .iter()
         .map(|n| engine.cache.npcs.get_by_debugname(n).unwrap().id)
@@ -2090,7 +2093,7 @@ fn pull_lever(engine: &mut Engine, client: &mut HarnessClient) -> usize {
 }
 
 #[cfg(rev = "647")]
-fn pete_nid(engine: &Engine) -> u16 {
+fn pete_nid(engine: &Engine) -> Nid {
     let id = engine
         .cache
         .npcs
@@ -2109,7 +2112,7 @@ fn pete_nid(engine: &Engine) -> u16 {
 
 /// Pops a balloon and gives its key to Pete; what he said.
 #[cfg(rev = "647")]
-fn pop_and_return(engine: &mut Engine, client: &mut HarnessClient, nid: u16) -> talk::Conversation {
+fn pop_and_return(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) -> talk::Conversation {
     client.op_npc(1, nid);
     let popped = talk::converse(engine, client, &[], 50);
     assert!(
@@ -2277,7 +2280,7 @@ fn prison_pete_s_prison_weakens_a_player_back_after_more_than_fifteen_minutes_ou
         let mut client = developer(engine, "absconder");
         cheat(&mut client, PRISON);
         ticks(engine, &mut client, 10);
-        let levels = |engine: &Engine, pid: u16| engine.harness_player(pid).unwrap().stats.levels;
+        let levels = |engine: &Engine, pid: Pid| engine.harness_player(pid).unwrap().stats.levels;
         let before = levels(engine, client.pid);
         // A lever pulled, then back after 14 minutes (not 15: a minute may
         // turn over meanwhile): in the cell again, started again, as strong
@@ -2583,7 +2586,7 @@ fn run(
 
 /// Leo's npc index.
 #[cfg(rev = "647")]
-fn leo(engine: &Engine) -> u16 {
+fn leo(engine: &Engine) -> Nid {
     engine
         .npc_list
         .npcs
@@ -2652,7 +2655,7 @@ fn grave_arrive(
 
 /// The backpack slot holding obj `obj` (a coffin).
 #[cfg(rev = "647")]
-fn coffin_slot(engine: &Engine, pid: u16, obj: u16) -> u16 {
+fn coffin_slot(engine: &Engine, pid: Pid, obj: u16) -> u16 {
     inv(engine, pid, "inv")
         .iter()
         .position(|s| s.is_some_and(|(o, _)| o.raw() == obj as u32))
@@ -2991,7 +2994,7 @@ const TWIN_PANEL_LOC: i32 = 14978;
 
 /// Molly's looks are npcs 3892-3911; a suspect's is Molly's id - 40.
 #[cfg(rev = "647")]
-fn molly(engine: &Engine) -> (u16, u32) {
+fn molly(engine: &Engine) -> (Nid, u32) {
     engine
         .npc_list
         .npcs

@@ -7,6 +7,7 @@ use rs_protocol::network::game::client::move_minimapclick::MinimapTrailer;
 use rs_protocol::network::game::client::pack_coord;
 use rs_protocol::network::game::client_prot::*;
 use rs_protocol::network::game::client_prot_frame::ClientProtFrame;
+use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 use std::any::type_name;
 
@@ -15,8 +16,8 @@ const Z: u16 = 3218;
 const LOC: TypeId = TypeId::new(0x1A2B);
 const OBJ: TypeId = TypeId::new(0x0F1E);
 const OBJ2: TypeId = TypeId::new(0x0995);
-const NID: u16 = 0x0123;
-const PID: u16 = 0x07D1;
+const NID: Nid = Nid::new(0x0123);
+const PID: Pid = Pid::new(0x07D1);
 const COM: i32 = 0x01020304;
 const COM2: i32 = 0x05060708;
 const SLOT: u16 = 11;
@@ -232,7 +233,7 @@ fn npc_ops_match_the_menu_writers() {
     let m: OpNpc5 = decode(218, &[0x23, 0x01]);
     assert_eq!(m.nid, NID);
     let m: OpNpc6 = decode(72, &[0x01, 0x23]);
-    assert_eq!(m.npc, TypeId::new(NID));
+    assert_eq!(m.npc, TypeId::new(0x0123));
     let m: OpNpcT = decode(239, &[0x04, 0x03, 0x02, 0x01, 0x00, 0x8B, 0xA3, 0x01]);
     assert_eq!((m.nid, m.slot, m.com), (NID, SLOT, COM));
     let m: OpNpcU = decode(

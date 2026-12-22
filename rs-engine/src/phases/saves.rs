@@ -306,7 +306,7 @@ impl Engine {
                         .map(|(user37, muted_for, banned)| (user37, (muted_for, banned)))
                         .collect();
                     for &pid in self.player_list.processing.iter() {
-                        if let Some(active) = self.player_list.players[pid as usize].as_mut()
+                        if let Some(active) = self.player_list.players[pid.index()].as_mut()
                             && let Some(&(muted_for, banned)) =
                                 players.get(&active.player.uid.username37())
                         {

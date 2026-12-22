@@ -37,6 +37,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::runner;
 use rs_test::world;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use std::fs;
 use std::ops::RangeInclusive;
@@ -86,7 +87,7 @@ fn run(
     engine: &mut Engine,
     client: &mut HarnessClient,
     ticks: usize,
-    done: impl Fn(&Engine, u16) -> bool,
+    done: impl Fn(&Engine, Pid) -> bool,
 ) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..ticks {
@@ -103,7 +104,7 @@ fn run(
     said
 }
 
-fn count(engine: &Engine, pid: u16, obj: &str) -> u32 {
+fn count(engine: &Engine, pid: Pid, obj: &str) -> u32 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let obj = engine.cache.objs.get_by_debugname(obj).unwrap().id;
     engine
@@ -115,13 +116,13 @@ fn count(engine: &Engine, pid: u16, obj: &str) -> u32 {
         .total(obj)
 }
 
-fn xp(engine: &Engine, pid: u16) -> i32 {
+fn xp(engine: &Engine, pid: Pid) -> i32 {
     engine.harness_player(pid).unwrap().stats.xp[THIEVING]
 }
 
 /// 2011's xp counter, which counts what a stat is paid, in tenths of xp. 530 has none.
 #[cfg(since_647)]
-fn counted(engine: &Engine, pid: u16) -> i32 {
+fn counted(engine: &Engine, pid: Pid) -> i32 {
     engine.harness_player(pid).unwrap().vars.get(1801).as_int()
 }
 

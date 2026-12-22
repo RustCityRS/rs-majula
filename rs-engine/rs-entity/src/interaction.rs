@@ -1,7 +1,7 @@
 use rs_grid::CoordGrid;
 use rs_info::{EntityMasks, FocusKind};
 use rs_pack::types::{LocAngle, LocLayer, LocShape};
-use rs_util::{LocSerial, ObjSerial};
+use rs_util::{LocSerial, Nid, ObjSerial, Pid};
 use rs_ver::{ComId, TypeId};
 use rs_vm::trigger::ServerTriggerType;
 
@@ -33,9 +33,9 @@ pub enum InteractionTarget {
         serial: LocSerial,
     },
     /// An NPC target, identified by its NPC index.
-    Npc { nid: u16 },
+    Npc { nid: Nid },
     /// A player target, identified by its player index.
-    Player { pid: u16 },
+    Player { pid: Pid },
     /// A tile a component was aimed at (647's ground target).
     Coord { coord: CoordGrid },
 }
@@ -228,10 +228,10 @@ impl InteractionState {
         if let Some(target) = target {
             match &target {
                 InteractionTarget::Player { pid } => {
-                    info.set_face_entity_check(kind, *pid + 32768);
+                    info.set_face_entity_check(kind, pid.raw() + 32768);
                 }
                 InteractionTarget::Npc { nid } => {
-                    info.set_face_entity_check(kind, *nid);
+                    info.set_face_entity_check(kind, nid.raw());
                 }
                 _ => {
                     if info.face_entity.is_some() {
@@ -317,12 +317,12 @@ mod tests {
 
     #[test]
     fn npc_is_pathing_entity() {
-        assert!(InteractionTarget::Npc { nid: 1 }.is_pathing_entity());
+        assert!(InteractionTarget::Npc { nid: Nid::new(1) }.is_pathing_entity());
     }
 
     #[test]
     fn player_is_pathing_entity() {
-        assert!(InteractionTarget::Player { pid: 1 }.is_pathing_entity());
+        assert!(InteractionTarget::Player { pid: Pid::new(1) }.is_pathing_entity());
     }
 
     #[test]
@@ -341,14 +341,14 @@ mod tests {
 
     #[test]
     fn npc_coord_returns_origin() {
-        let target = InteractionTarget::Npc { nid: 5 };
+        let target = InteractionTarget::Npc { nid: Nid::new(5) };
         assert_eq!(target.coord().x(), 0);
         assert_eq!(target.coord().z(), 0);
     }
 
     #[test]
     fn player_coord_returns_origin() {
-        let target = InteractionTarget::Player { pid: 5 };
+        let target = InteractionTarget::Player { pid: Pid::new(5) };
         assert_eq!(target.coord().x(), 0);
         assert_eq!(target.coord().z(), 0);
     }
@@ -398,7 +398,13 @@ mod tests {
     #[test]
     fn pathing_targets_have_no_fine_coord() {
         // Index-only targets can't produce a coordinate; the caller resolves it live.
-        assert_eq!(InteractionTarget::Npc { nid: 1 }.fine_coord(), None);
-        assert_eq!(InteractionTarget::Player { pid: 1 }.fine_coord(), None);
+        assert_eq!(
+            InteractionTarget::Npc { nid: Nid::new(1) }.fine_coord(),
+            None
+        );
+        assert_eq!(
+            InteractionTarget::Player { pid: Pid::new(1) }.fine_coord(),
+            None
+        );
     }
 }

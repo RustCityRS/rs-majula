@@ -10,6 +10,7 @@ use rs_protocol::network::game::client::opnpc4::OpNpc4;
 use rs_protocol::network::game::client::opnpc5::OpNpc5;
 #[cfg(since_530)]
 use rs_protocol::network::game::client::opnpc6::OpNpc6;
+use rs_util::Nid;
 use rs_vm::ScriptError;
 use rs_vm::engine::ScriptEngine;
 use rs_vm::trigger::ServerTriggerType;
@@ -140,7 +141,7 @@ impl ClientGameHandler for OpNpc6 {
 ///
 /// **Called by:** `OpNpc1::handle` through `OpNpc5::handle`
 /// **Calls:** `ActivePlayer::clear_pending_action`, `player.set_interaction`
-fn handle(op: u8, nid: u16, active: &mut ActivePlayer) -> Result<(), ScriptError> {
+fn handle(op: u8, nid: Nid, active: &mut ActivePlayer) -> Result<(), ScriptError> {
     active.watch_op(Op::Npc { op, nid });
     if active.player.state.delayed {
         active.unset_map_flag();

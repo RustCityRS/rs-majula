@@ -236,7 +236,7 @@ impl Engine {
 
                     if let Some(tx) = &self.ether_tx {
                         for &pid in self.player_list.processing.iter() {
-                            if let Some(active) = self.player_list.players[pid as usize].as_ref() {
+                            if let Some(active) = self.player_list.players[pid.index()].as_ref() {
                                 EtherSession {
                                     user37: active.uid().username37(),
                                     pid,

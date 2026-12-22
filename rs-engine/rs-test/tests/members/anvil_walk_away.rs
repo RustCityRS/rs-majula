@@ -25,6 +25,7 @@ use rs_engine::harness::HarnessClient;
 use rs_test::names::BACKPACK;
 use rs_test::names::{com, iface};
 use rs_test::runner;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -56,7 +57,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
 }
 
 /// How many `name` the player carries.
-fn carried(engine: &Engine, pid: u16, name: &str) -> u32 {
+fn carried(engine: &Engine, pid: Pid, name: &str) -> u32 {
     let id = obj(engine, name);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let player = engine.harness_player(pid).unwrap();

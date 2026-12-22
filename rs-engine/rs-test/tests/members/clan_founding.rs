@@ -13,6 +13,7 @@ use rs_protocol::network::game::server_prot::ServerProt;
 use rs_test::names::{BACKPACK, com};
 use rs_test::talk::{converse, settexts, talk_to};
 use rs_test::{runner, server};
+use rs_util::Nid;
 use rs_util::base37::to_userhash;
 use rs_ver::TypeId;
 use std::iter;
@@ -124,7 +125,7 @@ fn other_clan() -> ClanRecord {
 }
 
 /// A player beside the Scribe, who stands where `n46_51.jm2` puts them.
-fn scribe_side(engine: &mut Engine) -> (u16, u16, u8, u16) {
+fn scribe_side(engine: &mut Engine) -> (Nid, u16, u8, u16) {
     let id = engine
         .cache
         .npcs
@@ -151,7 +152,7 @@ fn camp(
     engine: &mut Engine,
     world: &mut World,
     owner_clan: Option<ClanRecord>,
-) -> (HarnessClient, Vec<HarnessClient>, u16) {
+) -> (HarnessClient, Vec<HarnessClient>, Nid) {
     engine.harness_reset();
     let (nid, x, y, z) = scribe_side(engine);
     let mut owner = world.login(engine, OWNER, owner_clan);
@@ -245,7 +246,7 @@ fn charter(engine: &Engine) -> TypeId {
 
 fn with_camp(
     owner_clan: Option<ClanRecord>,
-    run: impl FnOnce(&mut Engine, &mut World, HarnessClient, Vec<HarnessClient>, u16) + Send + 'static,
+    run: impl FnOnce(&mut Engine, &mut World, HarnessClient, Vec<HarnessClient>, Nid) + Send + 'static,
 ) {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(move |engine| {

@@ -4,8 +4,8 @@ use rs_entity::Controller;
 use rs_grid::CoordGrid;
 use rs_pack::cache::VarValue;
 use rs_pack::types::ParamValue;
-use rs_util::ControllerUid;
 use rs_util::bits::{fits_bit_range, setbit_range_toint};
+use rs_util::{ControllerUid, Pid};
 use rs_var::VarSet;
 use rs_ver::TypeId;
 use rs_vm::ScriptError;
@@ -182,7 +182,7 @@ impl Engine {
         uid: ControllerUid,
         arg: i32,
         delay: u16,
-        source: Option<u16>,
+        source: Option<Pid>,
     ) -> Result<(), ScriptError> {
         self.controller_mut(uid)?.queues.add_from(
             QueuePriority::Normal,
@@ -199,7 +199,7 @@ impl Engine {
         script: i32,
         args: Vec<ScriptArgument>,
         delay: u16,
-        source: Option<u16>,
+        source: Option<Pid>,
     ) -> Result<(), ScriptError> {
         self.controller_mut(uid)?
             .queues

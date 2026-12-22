@@ -15,7 +15,7 @@ use rs_protocol::network::game::server::loc_prefetch::LocPrefetch;
 use rs_protocol::network::game::server::obj_add::ObjAdd;
 use rs_protocol::network::game::server::obj_del::ObjDel;
 use rs_protocol::network::game::server::obj_reveal::ObjReveal;
-use rs_util::{LocSerial, ObjSerial};
+use rs_util::{LocSerial, Nid, ObjSerial, Pid};
 use rs_ver::TypeId;
 use rustc_hash::FxHashMap;
 use std::mem;
@@ -47,8 +47,8 @@ use std::mem;
 #[derive(Debug)]
 pub struct Zone {
     pub coord: ZoneCoordGrid,
-    pub players: Vec<u16>,
-    pub npcs: Vec<u16>,
+    pub players: Vec<Pid>,
+    pub npcs: Vec<Nid>,
     pub locs: Vec<Loc>,
     pub objs: Vec<Obj>,
     receivers: FxHashMap<u64, u64>,
@@ -124,7 +124,7 @@ impl Zone {
     ///
     /// **Called by:** `ActivePlayer::update_zones` when a player enters a zone.
     #[inline]
-    pub fn add_player(&mut self, player: u16) {
+    pub fn add_player(&mut self, player: Pid) {
         if !self.players.contains(&player) {
             self.players.push(player);
         }
@@ -144,7 +144,7 @@ impl Zone {
     ///
     /// **Called by:** `ActivePlayer::update_zones` when a player leaves a zone.
     #[inline]
-    pub fn remove_player(&mut self, player: u16) {
+    pub fn remove_player(&mut self, player: Pid) {
         if let Some(i) = self.players.iter().position(|&p| p == player) {
             self.players.swap_remove(i);
         }
@@ -164,7 +164,7 @@ impl Zone {
     ///
     /// **Called by:** `Engine` methods when an NPC enters this zone.
     #[inline]
-    pub fn add_npc(&mut self, npc: u16) {
+    pub fn add_npc(&mut self, npc: Nid) {
         if !self.npcs.contains(&npc) {
             self.npcs.push(npc);
         }
@@ -184,7 +184,7 @@ impl Zone {
     ///
     /// **Called by:** `Engine` methods when an NPC leaves this zone.
     #[inline]
-    pub fn remove_npc(&mut self, npc: u16) {
+    pub fn remove_npc(&mut self, npc: Nid) {
         if let Some(i) = self.npcs.iter().position(|&n| n == npc) {
             self.npcs.swap_remove(i);
         }
@@ -1131,7 +1131,7 @@ impl Zone {
     ///
     /// **Calls:** [`clear_queued_events`](Self::clear_queued_events),
     /// [`queue_event`](Self::queue_event).
-    pub fn reveal_obj(&mut self, x: u16, z: u16, id: TypeId, receiver37: u64, receiver_pid: u16) {
+    pub fn reveal_obj(&mut self, x: u16, z: u16, id: TypeId, receiver37: u64, receiver_pid: Pid) {
         let idx = {
             let receivers = &self.receivers;
             self.objs.iter().position(|obj| {
@@ -1658,7 +1658,7 @@ mod tests {
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 5);
         obj.set_last_clock(200);
         push_private_obj(&mut z, obj, 111);
-        z.reveal_obj(3222, 3222, TypeId::new(100), 111, 1);
+        z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
         assert!(!z.objs[0].has_receiver());
     }
 
@@ -1672,7 +1672,7 @@ mod tests {
             z.obj_dropped_for(3222, 3222, TypeId::new(100), ObjSerial::FIRST),
             Some(111)
         );
-        z.reveal_obj(3222, 3222, TypeId::new(100), 111, 1);
+        z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
         assert_eq!(
             z.obj_dropped_for(3222, 3222, TypeId::new(100), ObjSerial::FIRST),
             Some(111)
@@ -1694,7 +1694,7 @@ mod tests {
         obj.set_last_clock(200);
         push_private_obj(&mut z, obj, 111);
         assert_eq!(z.visible_objs(222, 50).count(), 0);
-        z.reveal_obj(3222, 3222, TypeId::new(100), 111, 1);
+        z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
         assert_eq!(z.visible_objs(222, 50).count(), 1);
     }
 
@@ -1704,7 +1704,7 @@ mod tests {
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 5);
         obj.set_last_clock(200);
         push_private_obj(&mut z, obj, 111);
-        z.reveal_obj(3222, 3222, TypeId::new(100), 111, 1);
+        z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
         assert!(
             z.enclosed_events()
                 .any(|e| matches!(&e.message, ZoneMessage::ObjReveal(_)))
@@ -1714,7 +1714,7 @@ mod tests {
     #[test]
     fn reveal_obj_nonexistent_is_noop() {
         let mut z = zone();
-        z.reveal_obj(3222, 3222, TypeId::new(100), 111, 1);
+        z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
         assert_eq!(count_enclosed(&z), 0);
     }
 
@@ -1815,7 +1815,7 @@ mod tests {
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
         obj.set_last_clock(200);
         push_private_obj(&mut z, obj, 111);
-        z.reveal_obj(3222, 3222, TypeId::new(100), 111, 1);
+        z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
         z.reset();
         z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, None);
         assert!(
@@ -1859,7 +1859,7 @@ mod tests {
         obj.set_last_clock(200);
         push_private_obj(&mut z, obj, 111);
         assert!(!z.postpone_private_obj_delete(3222, 3222, TypeId::new(100), 150, 900));
-        z.reveal_obj(3222, 3222, TypeId::new(100), 111, 1);
+        z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
         assert!(!z.postpone_private_obj_delete(3222, 3222, TypeId::new(100), 200, 900));
     }
 
@@ -1963,7 +1963,7 @@ mod tests {
         obj.set_last_clock(200);
         let serial = z.add_obj(obj, Some(111));
         z.objs[0].set_count(9);
-        z.reveal_obj(3222, 3222, TypeId::new(100), 111, 1);
+        z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
         let idx = z
             .valid_obj(3222, 3222, TypeId::new(100), serial, Some(222))
             .unwrap();
@@ -2117,7 +2117,7 @@ mod tests {
         assert_eq!(z.visible_objs(222, 10).count(), 0);
 
         z.reset();
-        z.reveal_obj(3222, 3222, TypeId::new(100), 111, 1);
+        z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
         assert_eq!(z.visible_objs(222, 60).count(), 1);
 
         z.reset();

@@ -294,7 +294,7 @@ impl Engine {
     pub fn player_sheet(&self, user37: u64) -> Option<Sheet> {
         let active = self
             .find_pid_by_user37(user37)
-            .and_then(|pid| self.player_list.players[pid as usize].as_ref())?;
+            .and_then(|pid| self.player_list.players[pid.index()].as_ref())?;
         let player = &active.player;
         let coord = player.pathing.coord;
         let cache = self.cache;

@@ -12,7 +12,7 @@ use rs_grid::mapsquare_coord::MapsquareCoordGrid;
 use rs_grid::{CoordGrid, ZoneCoordGrid};
 use rs_pack::cache::CacheStore;
 use rs_pack::types::{BlockWalk, LocAngle, LocShape};
-use rs_util::{LocSerial, RegionUid};
+use rs_util::{LocSerial, Pid, RegionUid};
 use rs_vm::ScriptError;
 use rsmod::rsmod::flag::zone_flag::ZoneFlag;
 use rustc_hash::FxHashMap;
@@ -1028,7 +1028,7 @@ impl Engine {
     /// Moves player `pid` out of region space by its way out, or home where
     /// there is none or it can't be stood on, its zone and collision moving
     /// with it now rather than on its turn.
-    fn leave_region(&mut self, pid: u16) {
+    fn leave_region(&mut self, pid: Pid) {
         let Some(active) = self.player_list.get(pid) else {
             return;
         };
@@ -1058,7 +1058,7 @@ impl Engine {
     /// Sends a player standing in region space on no region's floor out by
     /// its way out, or home. Nothing should leave one there, but nothing may
     /// keep one there.
-    pub(crate) fn fall_forward(&mut self, pid: u16) {
+    pub(crate) fn fall_forward(&mut self, pid: Pid) {
         let Some(active) = self.player_list.get(pid) else {
             return;
         };

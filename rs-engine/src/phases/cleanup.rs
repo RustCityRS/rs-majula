@@ -115,7 +115,7 @@ impl Engine {
         }
         for (index, &pid) in pids.iter().enumerate() {
             self.prefetch_player_data(pids.get(index + PLAYER_RESET_PREFETCH_AHEAD));
-            let Some(active) = self.player_list.players[pid as usize].as_mut() else {
+            let Some(active) = self.player_list.players[pid.index()].as_mut() else {
                 continue;
             };
             active.player.reset_pathing_entity();
@@ -142,7 +142,7 @@ impl Engine {
         let nids = self.npc_list.take_nids();
         for (index, &nid) in nids.iter().enumerate() {
             self.prefetch_npc_data(nids.get(index + NPC_RESET_PREFETCH_AHEAD));
-            let Some(active) = self.npc_list.npcs[nid as usize].as_mut() else {
+            let Some(active) = self.npc_list.npcs[nid.index()].as_mut() else {
                 continue;
             };
             active.npc.reset_pathing_entity(false);
@@ -168,7 +168,7 @@ impl Engine {
     /// * Shrinks `self.active_npcs`.
     fn remove_despawned_npcs(&mut self) {
         while let Some(nid) = self.npc_list.despawn_pending.pop() {
-            let should_remove = self.npc_list.npcs[nid as usize]
+            let should_remove = self.npc_list.npcs[nid.index()]
                 .as_ref()
                 .is_some_and(|n| !n.npc.active && n.npc.lifecycle == EntityLifeTime::Despawn);
             if should_remove {
@@ -231,7 +231,7 @@ impl Engine {
         }
         let pids = self.player_list.take_pids();
         for &pid in &pids {
-            let Some(active) = self.player_list.players[pid as usize].as_mut() else {
+            let Some(active) = self.player_list.players[pid.index()].as_mut() else {
                 continue;
             };
             for (&inv_id, inv) in &mut active.player.invs {

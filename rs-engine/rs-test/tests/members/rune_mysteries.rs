@@ -17,6 +17,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{converse, settexts, talk_to};
+use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -33,7 +34,7 @@ const COMPLETE: i32 = 6;
 static TURN: Mutex<()> = Mutex::new(());
 
 /// The spawned npc `id`: its nid and tile.
-fn npc(engine: &Engine, id: u16) -> (u16, u16, u16) {
+fn npc(engine: &Engine, id: u16) -> (Nid, u16, u16) {
     engine
         .npc_list
         .npcs
@@ -47,7 +48,7 @@ fn npc(engine: &Engine, id: u16) -> (u16, u16, u16) {
 }
 
 /// A player beside npc `id`, with Rune Mysteries at `stage`.
-fn visitor(engine: &mut Engine, name: &str, id: u16, stage: i32) -> (HarnessClient, u16) {
+fn visitor(engine: &mut Engine, name: &str, id: u16, stage: i32) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let (nid, x, z) = npc(engine, id);
     let mut client = engine.harness_login_returning(name).expect("login");
@@ -97,7 +98,7 @@ fn run(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String>
     said
 }
 
-fn in_the_mine(engine: &Engine, pid: u16) -> bool {
+fn in_the_mine(engine: &Engine, pid: Pid) -> bool {
     let c = engine.harness_player(pid).unwrap().pathing.coord;
     c.x() / 64 == 45 && c.z() / 64 == 75
 }

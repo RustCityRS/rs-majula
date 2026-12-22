@@ -5,6 +5,8 @@ use crate::network::game::server_prot_priority::ServerProtPriority;
 use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
 #[cfg(since_530)]
+use rs_util::{Nid, Pid};
+#[cfg(since_530)]
 use rs_ver::TypeId;
 
 #[cfg(before_530)]
@@ -76,14 +78,14 @@ pub enum HintArrowKind {
     },
     /// Point at an NPC by viewport index.
     Npc {
-        npc_index: u16,
+        npc_index: Nid,
         /// Blink frequency in millihertz; 0 keeps the arrow steady.
         #[cfg(since_742)]
         flash_rate: u16,
     },
     /// Point at a player by slot index (rev-647 type-tag 10).
     Player {
-        player_index: u16,
+        player_index: Pid,
         #[cfg(since_742)]
         flash_rate: u16,
     },
@@ -123,7 +125,7 @@ impl ServerProtMessage for HintArrow {
             HintArrowKind::Npc { npc_index } => {
                 buf.p1(head(1));
                 buf.p1(self.icon);
-                buf.p2(npc_index);
+                buf.p2(npc_index.raw());
                 for _ in 0..3 {
                     buf.p1(0);
                 }
@@ -132,7 +134,7 @@ impl ServerProtMessage for HintArrow {
             HintArrowKind::Player { player_index } => {
                 buf.p1(head(10));
                 buf.p1(self.icon);
-                buf.p2(player_index);
+                buf.p2(player_index.raw());
                 for _ in 0..3 {
                     buf.p1(0);
                 }
@@ -182,7 +184,7 @@ impl ServerProtMessage for HintArrow {
             } => {
                 buf.p1(head(1));
                 buf.p1(self.icon);
-                buf.p2(npc_index);
+                buf.p2(npc_index.raw());
                 #[cfg(since_742)]
                 buf.p2(flash_rate);
                 for _ in 0..PADDING {
@@ -196,7 +198,7 @@ impl ServerProtMessage for HintArrow {
             } => {
                 buf.p1(head(10));
                 buf.p1(self.icon);
-                buf.p2(player_index);
+                buf.p2(player_index.raw());
                 #[cfg(since_742)]
                 buf.p2(flash_rate);
                 for _ in 0..PADDING {

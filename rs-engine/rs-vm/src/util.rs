@@ -21,7 +21,7 @@ use rs_pack::cache::spotanim::SpotAnimType;
 use rs_pack::cache::r#struct::StructType;
 #[cfg(since_647)]
 use rs_pack::cache::{provider::CacheType, varobj::VarObjType};
-use rs_util::{NpcUid, ObjSerial, PlayerUid};
+use rs_util::{Nid, NpcUid, ObjSerial, PlayerUid};
 use rs_ver::TypeId;
 use std::sync::Arc;
 
@@ -253,7 +253,7 @@ pub(crate) fn set_active_player(state: &mut ScriptState, uid: PlayerUid, seconda
 ///
 /// # Panics / Errors
 /// Returns `ScriptError::Runtime` if no active npc is set for that slot.
-fn active_npc_nid(state: &ScriptState, secondary: bool) -> Result<u16> {
+fn active_npc_nid(state: &ScriptState, secondary: bool) -> Result<Nid> {
     if secondary {
         state.active_npc2
     } else {
@@ -269,7 +269,7 @@ fn active_npc_nid(state: &ScriptState, secondary: bool) -> Result<u16> {
 }
 
 /// The error for an active npc whose slot is empty.
-fn active_npc_gone(nid: u16) -> ScriptError {
+fn active_npc_gone(nid: Nid) -> ScriptError {
     ScriptError::Runtime(format!("active npc slot empty: {}", nid))
 }
 

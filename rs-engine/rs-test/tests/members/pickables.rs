@@ -12,6 +12,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_test::{runner, world};
+use rs_util::Pid;
 use rs_ver::TypeId;
 
 static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
@@ -52,7 +53,7 @@ fn loc_at(engine: &Engine, name: &str, x: u16, z: u16) -> bool {
         .is_some_and(|zone| zone.get_loc(x, z, loc).is_some())
 }
 
-fn grain_held(engine: &Engine, pid: u16) -> u32 {
+fn grain_held(engine: &Engine, pid: Pid) -> u32 {
     let grain = engine.cache.objs.get_by_debugname("grain").unwrap().id;
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let backpack = engine.harness_player(pid).unwrap().invs.get(&inv).unwrap();

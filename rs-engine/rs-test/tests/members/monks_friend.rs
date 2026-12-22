@@ -14,6 +14,7 @@ use rs_pack::cache::VarValue;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -131,7 +132,7 @@ fn no_script_errors(engine: &mut Engine, what: &str) {
     assert!(errors.is_empty(), "{what}: {errors:?}");
 }
 
-fn find_npc(engine: &Engine, name: &str) -> (u16, u16, u16) {
+fn find_npc(engine: &Engine, name: &str) -> (Nid, u16, u16) {
     let want = ty(engine, "npc", name);
     engine
         .npc_list
@@ -150,7 +151,7 @@ fn find_npc(engine: &Engine, name: &str) -> (u16, u16, u16) {
 }
 
 /// Logs in beside the npc `name` with Monk's Friend at `value`, and returns its nid.
-fn login_by(engine: &mut Engine, who: &str, value: i32, name: &str) -> (HarnessClient, u16) {
+fn login_by(engine: &mut Engine, who: &str, value: i32, name: &str) -> (HarnessClient, Nid) {
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(who).expect("login");
@@ -167,7 +168,7 @@ fn login_by(engine: &mut Engine, who: &str, value: i32, name: &str) -> (HarnessC
 fn talk(
     engine: &mut Engine,
     client: &mut HarnessClient,
-    nid: u16,
+    nid: Nid,
     choices: &[&str],
 ) -> Conversation {
     talk_to(client, nid);

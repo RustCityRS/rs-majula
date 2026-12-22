@@ -4,11 +4,12 @@ use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
+use rs_util::Pid;
 
 #[cfg_attr(before_647, client_prot(Fixed(2), UserEvent))]
 #[cfg_attr(since_647, client_prot(Fixed(3), UserEvent))]
 pub struct OpPlayer3 {
-    pub pid: u16,
+    pub pid: Pid,
     #[cfg(since_647)]
     pub ctrl: bool,
 }
@@ -16,14 +17,18 @@ pub struct OpPlayer3 {
 #[cfg(before_530)]
 impl ClientProtMessage for OpPlayer3 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
-        OpPlayer3 { pid: buf.g2() }
+        OpPlayer3 {
+            pid: Pid::new(buf.g2()),
+        }
     }
 }
 
 #[cfg(all(since_530, before_647))]
 impl ClientProtMessage for OpPlayer3 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
-        OpPlayer3 { pid: buf.g2_alt3() }
+        OpPlayer3 {
+            pid: Pid::new(buf.g2_alt3()),
+        }
     }
 }
 
@@ -32,7 +37,7 @@ impl ClientProtMessage for OpPlayer3 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         #[cfg(since_742)]
         let ctrl = buf.g1() != 0;
-        let pid = buf.g2_alt1();
+        let pid = Pid::new(buf.g2_alt1());
         #[cfg(before_742)]
         let ctrl = buf.g1() != 0;
         OpPlayer3 { pid, ctrl }

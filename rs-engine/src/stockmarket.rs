@@ -1,26 +1,3 @@
-//! The Grand Exchange's offers (rev 647).
-//!
-//! Every player has six offer slots, each with a two-space collection box
-//! (invs `stockmarket_collect0`-`5`, which the clientscripts read through
-//! enum 1079).
-//!
-//! The database is the one book every world shares, as 2011's one Grand
-//! Exchange served every world. A player's slots are read with their save
-//! when they log in. While they play, what they do to their slots (place,
-//! abort, collect) is a numbered step, sent with their next save; the
-//! database applies each step once, trades new offers against the book, and
-//! answers with its copy of the slots (`rs_db::stockbook`). Another world's
-//! trade with one of their offers reaches this world as a Postgres NOTIFY,
-//! and the database's new copy follows. The player sees the database's copy
-//! with their own unapplied steps on top ([`StockBook::shown`]). A world
-//! without a database keeps its own book ([`LocalBook`]) under the same
-//! rules.
-//!
-//! While a player is online, their collection boxes are ordinary invs that
-//! scripts take from; each tick's takes become steps. The
-//! client learns a slot's offer from UPDATE_STOCKMARKET_SLOT: all six at
-//! login and on a reconnect, and a slot whenever it changes.
-
 use crate::active_player::ActivePlayer;
 use crate::core::Engine;
 use rs_db::stockbook::{self, Applied};
@@ -29,6 +6,7 @@ use rs_inv::{Inventory, StackMode};
 use rs_io::Packet;
 use rs_pack::cache::CacheStore;
 use rs_protocol::network::game::server::update_stockmarket_slot::UpdateStockmarketSlot;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rustc_hash::FxHashMap;
 use std::sync::OnceLock;
@@ -733,7 +711,7 @@ impl Engine {
 
     /// Turns this tick's takes from the collection boxes of the player in
     /// slot `pid` into steps, saved on the next tick.
-    pub(crate) fn stockmarket_sync(&mut self, pid: u16) {
+    pub(crate) fn stockmarket_sync(&mut self, pid: Pid) {
         let invs = collect_invs(self.cache);
         let Some(active) = self.player_list.get_mut(pid) else {
             return;
@@ -771,7 +749,7 @@ impl Engine {
 
     /// A world without a database: applies the steps of the player in slot
     /// `pid` to its own book.
-    pub(crate) fn stockmarket_apply_local(&mut self, pid: u16) {
+    pub(crate) fn stockmarket_apply_local(&mut self, pid: Pid) {
         let invs = collect_invs(self.cache);
         let Some(active) = self.player_list.get(pid) else {
             return;

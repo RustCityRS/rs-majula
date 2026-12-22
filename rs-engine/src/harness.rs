@@ -101,7 +101,7 @@ use rs_protocol::network::game::client::url_request::UrlRequest;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_protocol::network::game::client_prot_frame::ClientProtFrame;
 use rs_protocol::network::game::server_prot::ServerProt;
-use rs_util::RegionUid;
+use rs_util::{Nid, Pid, RegionUid};
 #[cfg(since_530)]
 use rs_var::VarSet;
 use rs_ver::TypeId;
@@ -174,7 +174,7 @@ thread_local! {
 
 /// The client side of a harness player's session.
 pub struct HarnessClient {
-    pub pid: u16,
+    pub pid: Pid,
     packet_tx: Sender<(Instant, Vec<u8>)>,
     bytes_rx: UnboundedReceiver<Vec<u8>>,
     _disconnect_tx: Sender<()>,
@@ -407,7 +407,7 @@ impl HarnessClient {
     }
 
     /// OPNPC`op` on npc `nid`.
-    pub fn op_npc(&mut self, op: u8, nid: u16) {
+    pub fn op_npc(&mut self, op: u8, nid: Nid) {
         match op {
             1 => self.send_msg(&OpNpc1 {
                 nid,
@@ -439,7 +439,7 @@ impl HarnessClient {
     }
 
     /// OPNPCT: the component `com` (slot `slot`, holding `obj`) used on npc `nid`.
-    pub fn op_npc_t(&mut self, nid: u16, com: i32, slot: u16, obj: TypeId) {
+    pub fn op_npc_t(&mut self, nid: Nid, com: i32, slot: u16, obj: TypeId) {
         #[cfg(all(since_530, before_647))]
         if com == IF1_BACKPACK {
             return self.send_msg(&OpNpcU {
@@ -506,7 +506,7 @@ impl HarnessClient {
     }
 
     /// OPPLAYER`op` on player `pid`.
-    pub fn op_player(&mut self, op: u8, pid: u16) {
+    pub fn op_player(&mut self, op: u8, pid: Pid) {
         macro_rules! op {
             ($ty:ident) => {
                 self.send_msg(&$ty {
@@ -533,7 +533,7 @@ impl HarnessClient {
     }
 
     /// OPPLAYERT: the component `com` (slot `slot`, holding `obj`) used on player `pid`.
-    pub fn op_player_t(&mut self, pid: u16, com: i32, slot: u16, obj: TypeId) {
+    pub fn op_player_t(&mut self, pid: Pid, com: i32, slot: u16, obj: TypeId) {
         #[cfg(all(since_530, before_647))]
         if com == IF1_BACKPACK {
             return self.send_msg(&OpPlayerU {
@@ -908,7 +908,7 @@ impl Engine {
             assert_eq!(reply[2], 0);
             assert_eq!(reply.len(), 2 + reply[1] as usize);
         }
-        assert_eq!(u16::from_be_bytes([reply[8], reply[9]]), pid);
+        assert_eq!(u16::from_be_bytes([reply[8], reply[9]]), pid.raw());
         Some(HarnessClient {
             pid,
             packet_tx: io.packet_tx,
@@ -932,7 +932,7 @@ impl Engine {
 
     /// Moves a player as `p_telejump` does: placed, not walked, and the
     /// client's scene rebuilt around the new tile on the next tick.
-    pub fn harness_telejump(&mut self, pid: u16, x: u16, y: u8, z: u16) {
+    pub fn harness_telejump(&mut self, pid: Pid, x: u16, y: u8, z: u16) {
         with_engine(self, |engine| {
             if let Some(active) = engine.get_player_mut(pid) {
                 active.tele_jump(CoordGrid::new(x, y, z));
@@ -942,7 +942,7 @@ impl Engine {
 
     /// Awards experience as `stat_advance` does (in the engine's tenths): a
     /// level gained queues the stat's `[advancestat]` script.
-    pub fn harness_add_xp(&mut self, pid: u16, stat: usize, xp: i32) {
+    pub fn harness_add_xp(&mut self, pid: Pid, stat: usize, xp: i32) {
         with_engine(self, |engine| {
             if let Some(active) = engine.get_player_mut(pid) {
                 active.add_xp(stat, xp);
@@ -952,28 +952,28 @@ impl Engine {
 
     /// Opens a main-screen modal as `if_openmain` does. It goes out on the
     /// next tick's output phase, as every modal does.
-    pub fn harness_open_main(&mut self, pid: u16, iface: u16) {
+    pub fn harness_open_main(&mut self, pid: Pid, iface: u16) {
         self.with_harness_player(pid, |active| active.open_main_modal(iface));
     }
 
     /// Opens a side modal as `if_openside` does.
-    pub fn harness_open_side(&mut self, pid: u16, iface: u16) {
+    pub fn harness_open_side(&mut self, pid: Pid, iface: u16) {
         self.with_harness_player(pid, |active| active.open_side_modal(iface));
     }
 
     /// Closes the player's modals as `if_close` does.
-    pub fn harness_close_modal(&mut self, pid: u16) {
+    pub fn harness_close_modal(&mut self, pid: Pid) {
         self.with_harness_player(pid, |active| {
             let _ = ActivePlayer::close_modal(active, true);
         });
     }
 
     /// Closes whatever is mounted on `parent`, as `if_closesub` does.
-    pub fn harness_close_sub(&mut self, pid: u16, parent: i32) {
+    pub fn harness_close_sub(&mut self, pid: Pid, parent: i32) {
         self.with_harness_player(pid, |active| active.if_close_sub(parent));
     }
 
-    fn with_harness_player(&mut self, pid: u16, f: impl FnOnce(&mut ActivePlayer)) {
+    fn with_harness_player(&mut self, pid: Pid, f: impl FnOnce(&mut ActivePlayer)) {
         with_engine(self, |engine| {
             if let Some(active) = engine.get_player_mut(pid) {
                 f(active);
@@ -1129,7 +1129,7 @@ impl Engine {
 
     /// The Grand Exchange slots player `pid` holds.
     #[cfg(all(since_647, before_742))]
-    pub fn harness_stockmarket(&self, pid: u16) -> [crate::stockmarket::StockSlot; 6] {
+    pub fn harness_stockmarket(&self, pid: Pid) -> [crate::stockmarket::StockSlot; 6] {
         self.get_player(pid)
             .map(|active| active.stockmarket)
             .unwrap_or_default()
@@ -1138,7 +1138,7 @@ impl Engine {
     /// Whether player `pid` is due a save for a change to their Grand
     /// Exchange slots.
     #[cfg(all(since_647, before_742))]
-    pub fn harness_stockmarket_save_due(&self, pid: u16) -> bool {
+    pub fn harness_stockmarket_save_due(&self, pid: Pid) -> bool {
         self.get_player(pid)
             .is_some_and(|active| active.stockmarket_save)
     }
@@ -1150,7 +1150,7 @@ impl Engine {
     #[allow(clippy::type_complexity)]
     pub fn harness_saved_stockmarket(
         &self,
-        pid: u16,
+        pid: Pid,
     ) -> Option<(
         [crate::stockmarket::StockSlot; 6],
         [crate::stockmarket::StockSlot; 6],
@@ -1170,19 +1170,19 @@ impl Engine {
     }
 
     /// The entity state of a logged-in player, for assertions.
-    pub fn harness_player(&self, pid: u16) -> Option<&Player> {
+    pub fn harness_player(&self, pid: Pid) -> Option<&Player> {
         self.get_player(pid).map(|active| &active.player)
     }
 
     /// How many of a logged-in player's requests the anticheat has counted as
     /// turned down by the world.
-    pub fn harness_rejected_requests(&self, pid: u16) -> u32 {
+    pub fn harness_rejected_requests(&self, pid: Pid) -> u32 {
         self.get_player(pid)
             .map_or(0, |active| active.watch.anticheat.rejected_requests())
     }
 
     /// Mutable entity state of a logged-in player, for test setup.
-    pub fn harness_player_mut(&mut self, pid: u16) -> Option<&mut Player> {
+    pub fn harness_player_mut(&mut self, pid: Pid) -> Option<&mut Player> {
         self.get_player_mut(pid).map(|active| &mut active.player)
     }
 
@@ -1246,7 +1246,7 @@ impl Engine {
     /// row: the tile, the exit, and where a login puts that save.
     pub fn harness_saved_coord(
         &self,
-        pid: u16,
+        pid: Pid,
     ) -> Option<(CoordGrid, Option<CoordGrid>, CoordGrid)> {
         let profile = profile_from_save(to_save(&self.profile_of(self.get_player(pid)?)));
         let saved = CoordGrid::new(profile.x, profile.y, profile.z);
@@ -1255,7 +1255,7 @@ impl Engine {
 
     /// Player `pid`'s saved exit, read back from its `player_saves` row and
     /// from its `.sav` file.
-    pub fn harness_saved_exits(&self, pid: u16) -> Option<(Option<CoordGrid>, Option<CoordGrid>)> {
+    pub fn harness_saved_exits(&self, pid: Pid) -> Option<(Option<CoordGrid>, Option<CoordGrid>)> {
         let profile = self.profile_of(self.get_player(pid)?);
         let row = profile_from_save(to_save(&profile)).exit;
         let file = load_binary(&save_binary(&profile, self.cache)).ok()?.exit;
@@ -1267,10 +1267,10 @@ impl Engine {
     /// player gone), runs a tick so a region it was alone in goes, and logs
     /// `username` back in with that save, read back from its `player_saves`
     /// row and placed as a login from the database is.
-    pub fn harness_relog(&mut self, pid: u16, username: &str) -> Option<HarnessClient> {
+    pub fn harness_relog(&mut self, pid: Pid, username: &str) -> Option<HarnessClient> {
         let uid = self.get_player(pid)?.player.uid;
         let profile = with_engine(self, |engine| {
-            let active = engine.player_list.players[pid as usize].as_mut()?;
+            let active = engine.player_list.players[pid.index()].as_mut()?;
             let _ = ActivePlayer::close_modal(active, true);
             if let Some(script) = engine.script_by_key(Trigger::Logout, None, None) {
                 let mut state =

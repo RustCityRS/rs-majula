@@ -28,6 +28,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::server;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -123,7 +124,7 @@ fn a_2011_spot_gives_shrimps() {
 }
 
 /// The spawned npc `id` nearest `near`: its nid and tile.
-fn spot(engine: &Engine, id: u16, near: (u16, u16)) -> (u16, u16, u16) {
+fn spot(engine: &Engine, id: u16, near: (u16, u16)) -> (Nid, u16, u16) {
     engine
         .npc_list
         .npcs
@@ -175,7 +176,7 @@ fn fisher(
     client
 }
 
-fn op_npc1(client: &mut HarnessClient, nid: u16) {
+fn op_npc1(client: &mut HarnessClient, nid: Nid) {
     client.op_npc(1, nid);
 }
 

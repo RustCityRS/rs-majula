@@ -13,6 +13,7 @@ use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::server;
 use rs_test::talk::{converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -61,7 +62,7 @@ fn beside(x: u16, z: u16, level: u8) -> (u16, u16) {
 }
 
 /// Sir Amik's nid, after moving the player beside him.
-fn to_sir_amik(engine: &mut Engine, client: &HarnessClient) -> u16 {
+fn to_sir_amik(engine: &mut Engine, client: &HarnessClient) -> Nid {
     let amik = id(engine, "npc", "sir_amik_varze");
     let (nid, x, y, z) = engine
         .npc_list

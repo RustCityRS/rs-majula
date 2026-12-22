@@ -1,4 +1,5 @@
 use rs_datastruct::LinkList;
+use rs_util::Pid;
 use rs_vm::ScriptError;
 use rs_vm::state::{QueuePriority, QueuedScript, ScriptArgument};
 
@@ -104,7 +105,7 @@ impl ScriptQueue {
         script_id: i32,
         delay: u16,
         args: Vec<ScriptArgument>,
-        #[cfg_attr(before_647, allow(unused_variables))] source: Option<u16>,
+        #[cfg_attr(before_647, allow(unused_variables))] source: Option<Pid>,
     ) {
         self.queue.add_tail(QueuedScript {
             priority: QueuePriority::Normal,
@@ -126,7 +127,7 @@ impl ScriptQueue {
         script_id: i32,
         delay: u16,
         args: Option<Vec<ScriptArgument>>,
-        source: Option<u16>,
+        source: Option<Pid>,
     ) -> Result<(), ScriptError> {
         let queued = QueuedScript {
             priority,

@@ -16,6 +16,7 @@ use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::com;
 use rs_test::runner;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 use std::sync::Mutex;
@@ -69,7 +70,7 @@ struct Calls {
 }
 
 /// A field cow's nid, made safe to fight: full stats, 3000 life points.
-fn cow(engine: &mut Engine) -> u16 {
+fn cow(engine: &mut Engine) -> Nid {
     let nid = engine
         .npc_list
         .npcs

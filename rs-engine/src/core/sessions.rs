@@ -24,6 +24,7 @@ use rs_protocol::login::reconnect_reply;
 use rs_protocol::network::game::server::jcoins_update::JcoinsUpdate;
 use rs_protocol::network::game::server::update_reboot_timer::UpdateRebootTimer;
 use rs_util::base37::to_raw_username;
+use rs_util::{Nid, Pid};
 use rs_vm::engine::ScriptPlayer;
 use rs_vm::subject::ScriptSubject;
 use rs_vm::trigger::ServerTriggerType;
@@ -156,8 +157,8 @@ impl Engine {
     /// # Call Stack
     ///
     /// **Called by:** `logouts`, `emergency_remove_player`.
-    pub(crate) fn save_logout(&mut self, pid: u16) {
-        let Some(active) = self.player_list.players[pid as usize].as_ref() else {
+    pub(crate) fn save_logout(&mut self, pid: Pid) {
+        let Some(active) = self.player_list.players[pid.index()].as_ref() else {
             return;
         };
         if active.player.bot {
@@ -221,12 +222,12 @@ impl Engine {
         if !self.lease_expired() {
             return;
         }
-        let pids: Vec<u16> = self
+        let pids: Vec<Pid> = self
             .player_list
             .pids()
             .into_iter()
             .filter(|&pid| {
-                self.player_list.players[pid as usize]
+                self.player_list.players[pid.index()]
                     .as_ref()
                     .is_some_and(|active| !active.player.bot)
             })
@@ -339,7 +340,7 @@ impl Engine {
         request: LoginRequest,
         profile: Option<PlayerProfile>,
         account: LoginAccount,
-        pid: u16,
+        pid: Pid,
         played: &[PlayedSession],
     ) {
         let mut active = ActivePlayer::new(
@@ -593,13 +594,13 @@ impl Engine {
     ///
     /// **Called by:** [`try_complete_login`](Engine::try_complete_login)
     /// **Calls:** `EnginePlayer::on_reconnect`
-    pub(crate) fn adopt_session(&mut self, pid: u16, mut request: LoginRequest) {
+    pub(crate) fn adopt_session(&mut self, pid: Pid, mut request: LoginRequest) {
         let clock = self.clock;
 
         let Some(active) = self
             .player_list
             .players
-            .get_mut(pid as usize)
+            .get_mut(pid.index())
             .and_then(|slot| slot.as_mut())
         else {
             // find_pid_by_user37 returned this pid in the same phase, so the
@@ -651,7 +652,7 @@ impl Engine {
         // Forget the per-observer view state (reference: cleanupPlayerBuildArea).
         // NPC observer counts are decremented further down, outside this
         // borrow; the info phase re-increments them as NPCs are re-tracked.
-        let nids: Vec<u16> = active.player.build_area.npcs.iter().to_vec();
+        let nids: Vec<Nid> = active.player.build_area.npcs.iter().to_vec();
         // Clicks made before the reconnect still count as on what it showed.
         for &nid in &nids {
             active.watch.anticheat.lost(Target::Npc(nid), clock);
@@ -681,7 +682,7 @@ impl Engine {
             if let Some(npc) = self
                 .npc_list
                 .npcs
-                .get_mut(nid as usize)
+                .get_mut(nid.index())
                 .and_then(|n| n.as_mut())
             {
                 npc.npc.observers = npc.npc.observers.saturating_sub(1);
@@ -765,7 +766,7 @@ impl Engine {
         }
     }
 
-    pub(crate) fn login_slot(&self, staff: StaffModLevel) -> Result<u16, LoginResponse> {
+    pub(crate) fn login_slot(&self, staff: StaffModLevel) -> Result<Pid, LoginResponse> {
         if self.is_shutdown_soon() || (self.maintenance_mode && staff == StaffModLevel::Normal) {
             return Err(LoginResponse::UpdateInProgress);
         }

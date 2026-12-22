@@ -15,6 +15,7 @@ use rs_test::names::{com, iface};
 use rs_test::runner;
 use rs_test::server;
 use rs_test::talk;
+use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 
 /// gimp_temp_var, the varp the makeover interfaces keep their bits in.
@@ -37,7 +38,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
         .id
 }
 
-fn count(engine: &Engine, pid: u16, name: &str) -> u32 {
+fn count(engine: &Engine, pid: Pid, name: &str) -> u32 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let obj = obj(engine, name);
     engine
@@ -56,7 +57,7 @@ fn visitor(
     items: &[(&str, u32)],
     female: bool,
     skin: u8,
-) -> (HarnessClient, u16) {
+) -> (HarnessClient, Nid) {
     let npc_id = engine
         .cache
         .npcs
@@ -93,7 +94,7 @@ fn visitor(
     (client, nid)
 }
 
-fn varp_bits(engine: &Engine, pid: u16) -> (i32, i32) {
+fn varp_bits(engine: &Engine, pid: Pid) -> (i32, i32) {
     let v = engine
         .harness_player(pid)
         .unwrap()
@@ -103,7 +104,7 @@ fn varp_bits(engine: &Engine, pid: u16) -> (i32, i32) {
     (v & 1, (v >> 1) & 0xf)
 }
 
-fn tabs(engine: &Engine, pid: u16) -> i32 {
+fn tabs(engine: &Engine, pid: Pid) -> i32 {
     (engine
         .harness_player(pid)
         .unwrap()
@@ -115,7 +116,7 @@ fn tabs(engine: &Engine, pid: u16) -> i32 {
 }
 
 /// Talk-to the mage and take the "Sure. Do it." way to the interface.
-fn talk_to_mage(engine: &mut Engine, client: &mut HarnessClient, nid: u16) -> talk::Conversation {
+fn talk_to_mage(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) -> talk::Conversation {
     talk::talk_to(client, nid);
     talk::converse(engine, client, &["Sure. Do it."], 60)
 }
@@ -332,7 +333,7 @@ fn sent(packets: &[(u16, Vec<u8>)], id: u16) -> Option<i32> {
 fn change_clothes(
     engine: &mut Engine,
     client: &mut HarnessClient,
-    nid: u16,
+    nid: Nid,
 ) -> Vec<(u16, Vec<u8>)> {
     client.op_npc(4, nid);
     let mut packets = Vec::new();
@@ -352,7 +353,7 @@ fn change_clothes(
     packets
 }
 
-fn tailor(engine: &mut Engine, name: &str, female: bool) -> (HarnessClient, u16) {
+fn tailor(engine: &mut Engine, name: &str, female: bool) -> (HarnessClient, Nid) {
     visitor(engine, "thessalia", name, &[("coins", 10)], female, 3)
 }
 

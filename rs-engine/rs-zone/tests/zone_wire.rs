@@ -17,6 +17,7 @@ use rs_protocol::network::game::server::obj_reveal::ObjReveal;
 use rs_protocol::network::game::server::update_zone_partial_enclosed::UpdateZonePartialEnclosed;
 use rs_protocol::network::game::server_prot::ServerProt;
 use rs_protocol::network::game::server_prot_message::ServerProtMessageInfo;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rs_zone::ZoneMessage;
 
@@ -56,7 +57,7 @@ fn zone_messages_match_client_ids_and_sizes() {
             coord: 0x35,
             id: TypeId::new(1511),
             count: 3,
-            receiver: 42,
+            receiver: Pid::new(42),
         }),
         ZoneMessage::MapAnim(MapAnim {
             coord: 0x35,

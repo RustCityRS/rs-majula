@@ -25,6 +25,7 @@ use rs_test::names::{BACKPACK, com, iface};
 use rs_test::runner;
 use rs_test::server;
 use rs_test::talk::converse;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rs_vm::subject::ScriptSubject;
 
@@ -216,7 +217,7 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<
 }
 
 /// The player's familiar: (nid, npc type, x, level, z), found by `follower_uid`.
-fn familiar(engine: &Engine, client: &HarnessClient) -> Option<(u16, TypeId, u16, u8, u16)> {
+fn familiar(engine: &Engine, client: &HarnessClient) -> Option<(Nid, TypeId, u16, u8, u16)> {
     let uid = varp(engine, client, "follower_uid");
     if uid <= 0 {
         return None;

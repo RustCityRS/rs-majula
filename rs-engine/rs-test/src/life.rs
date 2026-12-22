@@ -7,6 +7,7 @@ use rs_entity::Player;
 use rs_pack::cache::VarValue;
 #[cfg(before_647)]
 use rs_pack::types::PlayerStat;
+use rs_util::Pid;
 
 /// Life per hitpoint.
 #[cfg(since_647)]
@@ -24,7 +25,7 @@ pub fn of(player: &Player) -> i32 {
     return player.stats.levels[PlayerStat::Hitpoints as usize] as i32;
 }
 
-pub fn get(engine: &Engine, pid: u16) -> i32 {
+pub fn get(engine: &Engine, pid: Pid) -> i32 {
     of(engine.harness_player(pid).expect("player"))
 }
 

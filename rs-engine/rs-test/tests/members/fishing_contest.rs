@@ -7,6 +7,7 @@
 #![cfg(all(since_647, before_742))]
 
 use crate::client_packet;
+use rs_util::Nid;
 
 use client_packet::ClientPacket;
 use rs_engine::Engine;
@@ -104,7 +105,7 @@ fn level_of(engine: &Engine, client: &HarnessClient) -> u8 {
 }
 
 /// Every spawned npc of that name: its nid, tile and level.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -120,7 +121,7 @@ fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
 }
 
 /// Stands the player on a tile beside the npc with no wall between them.
-fn stand_by(engine: &mut Engine, client: &mut HarnessClient, npc: &str) -> u16 {
+fn stand_by(engine: &mut Engine, client: &mut HarnessClient, npc: &str) -> Nid {
     let (nid, x, z, level) = npcs(engine, npc)
         .into_iter()
         .next()
@@ -198,7 +199,7 @@ fn use_on_loc(
 }
 
 /// Stands the player on a walkable tile next to a fishing spot (the spot is in the water).
-fn stand_at_spot(engine: &mut Engine, client: &mut HarnessClient, spot: &str) -> u16 {
+fn stand_at_spot(engine: &mut Engine, client: &mut HarnessClient, spot: &str) -> Nid {
     let (nid, x, z, level) = npcs(engine, spot)
         .into_iter()
         .next()

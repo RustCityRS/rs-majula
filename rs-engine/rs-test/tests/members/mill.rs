@@ -17,6 +17,7 @@ use rs_pack::cache::VarValue;
 use rs_pack::types::LocLayer;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 
@@ -42,13 +43,13 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
         .id
 }
 
-fn slot_of(engine: &Engine, pid: u16, obj: u16) -> Option<u16> {
+fn slot_of(engine: &Engine, pid: Pid, obj: u16) -> Option<u16> {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let inv = engine.harness_player(pid).unwrap().invs.get(&inv).unwrap();
     (0..inv.capacity as u16).find(|&s| inv.get(s).is_some_and(|i| i.obj == TypeId::new(obj)))
 }
 
-fn flour(engine: &Engine, pid: u16) -> i32 {
+fn flour(engine: &Engine, pid: Pid) -> i32 {
     engine.harness_player(pid).unwrap().vars.get(FLOUR).as_int()
 }
 
@@ -282,7 +283,7 @@ fn a_dairy_cow_fills_an_empty_bucket() {
 }
 
 #[cfg(since_647)]
-fn set_varp(engine: &mut Engine, pid: u16, name: &str, value: i32) {
+fn set_varp(engine: &mut Engine, pid: Pid, name: &str, value: i32) {
     let id = engine.cache.varps.get_by_debugname(name).unwrap().id;
     engine
         .harness_player_mut(pid)

@@ -22,6 +22,7 @@ use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::converse;
 use rs_test::world;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::fs;
@@ -146,7 +147,7 @@ fn ali_door(engine: &mut Engine, client: &mut HarnessClient, key: Option<u16>) -
 }
 
 /// Lady Keli's nid and a free tile beside her.
-fn beside_keli(engine: &Engine) -> (u16, u16, u16) {
+fn beside_keli(engine: &Engine) -> (Nid, u16, u16) {
     let id = engine
         .cache
         .npcs

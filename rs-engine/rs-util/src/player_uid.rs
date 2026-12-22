@@ -1,3 +1,4 @@
+use crate::Pid;
 use crate::base37::{to_raw_username, to_screen_name, to_userhash};
 
 /// A packed 128-bit unique identifier for a player, combining a base37 username hash
@@ -29,8 +30,8 @@ impl PlayerUid {
     /// # Call Stack
     /// **Calls:** [`to_userhash`]
     #[inline(always)]
-    pub fn new(username: Box<str>, pid: u16) -> Self {
-        Self(((to_userhash(&username) as u128) << 11) | (pid & 0x7FF) as u128)
+    pub fn new(username: Box<str>, pid: Pid) -> Self {
+        Self(((to_userhash(&username) as u128) << 11) | (pid.raw() & 0x7FF) as u128)
     }
 
     /// Returns the raw packed `u128` value containing both the username hash and player index.
@@ -59,8 +60,8 @@ impl PlayerUid {
     /// The player index in the range `0..=2047`, used as an index into the engine's
     /// fixed-size player array (`players[MAX_PLAYERS]` where `MAX_PLAYERS = 2048`).
     #[inline(always)]
-    pub const fn pid(&self) -> u16 {
-        (self.0 & 0x7FF) as u16
+    pub const fn pid(&self) -> Pid {
+        Pid::from_uid(self.0 as i32)
     }
 
     /// Decodes the base37 username hash back into the raw lowercase username string.
@@ -97,66 +98,67 @@ mod tests {
 
     #[test]
     fn new_and_pid() {
-        let uid = PlayerUid::new("jordan".into(), 42);
-        assert_eq!(uid.pid(), 42);
+        let uid = PlayerUid::new("jordan".into(), Pid::new(42));
+        assert_eq!(uid.pid(), Pid::new(42));
+        assert_eq!(uid.pid().projanim_id(), -43);
     }
 
     #[test]
     fn pid_max_11_bits() {
-        let uid = PlayerUid::new("test".into(), 0x7FF);
-        assert_eq!(uid.pid(), 0x7FF);
+        let uid = PlayerUid::new("test".into(), Pid::new(0x7FF));
+        assert_eq!(uid.pid(), Pid::new(0x7FF));
     }
 
     #[test]
     fn pid_wraps_past_11_bits() {
-        let uid = PlayerUid::new("test".into(), 0x800);
-        assert_eq!(uid.pid(), 0);
+        let uid = PlayerUid::new("test".into(), Pid::new(0x800));
+        assert_eq!(uid.pid(), Pid::new(0));
     }
 
     #[test]
     fn username_round_trip() {
-        let uid = PlayerUid::new("jordan".into(), 1);
+        let uid = PlayerUid::new("jordan".into(), Pid::new(1));
         assert_eq!(uid.username(), "jordan");
     }
 
     #[test]
     fn username37_consistent() {
-        let uid = PlayerUid::new("hello".into(), 0);
+        let uid = PlayerUid::new("hello".into(), Pid::new(0));
         assert_eq!(uid.username37(), to_userhash("hello"));
     }
 
     #[test]
     fn screen_name() {
-        let uid = PlayerUid::new("hello_world".into(), 0);
+        let uid = PlayerUid::new("hello_world".into(), Pid::new(0));
         assert_eq!(uid.screen_name(), "Hello World");
     }
 
     #[test]
     fn different_pids_same_username() {
-        let a = PlayerUid::new("test".into(), 1);
-        let b = PlayerUid::new("test".into(), 2);
+        let a = PlayerUid::new("test".into(), Pid::new(1));
+        let b = PlayerUid::new("test".into(), Pid::new(2));
         assert_eq!(a.username37(), b.username37());
         assert_ne!(a.pid(), b.pid());
     }
 
     #[test]
     fn pid_zero() {
-        let uid = PlayerUid::new("test".into(), 0);
-        assert_eq!(uid.pid(), 0);
+        let uid = PlayerUid::new("test".into(), Pid::new(0));
+        assert_eq!(uid.pid(), Pid::new(0));
     }
 
     #[test]
     fn copy_semantics() {
-        let a = PlayerUid::new("test".into(), 5);
+        let a = PlayerUid::new("test".into(), Pid::new(5));
         let b = a;
-        assert_eq!(b.pid(), 5);
+        assert_eq!(b.pid(), Pid::new(5));
         assert_eq!(b.username(), "test");
     }
 
     #[test]
     fn case_insensitive_username() {
-        let a = PlayerUid::new("Jordan".into(), 1);
-        let b = PlayerUid::new("jordan".into(), 1);
+        let a = PlayerUid::new("Jordan".into(), Pid::new(1));
+        let b = PlayerUid::new("jordan".into(), Pid::new(1));
         assert_eq!(a.username37(), b.username37());
     }
 
@@ -164,41 +166,41 @@ mod tests {
     fn pid_max_valid_index() {
         // Engine uses pid as index into players[MAX_PLAYERS] where MAX_PLAYERS=2048
         // 11 bits = 0..2047
-        let uid = PlayerUid::new("test".into(), 2047);
-        assert_eq!(uid.pid(), 2047);
+        let uid = PlayerUid::new("test".into(), Pid::new(2047));
+        assert_eq!(uid.pid(), Pid::new(2047));
     }
 
     #[test]
     fn uid_packed_as_i32() {
         // Engine casts uid.0 as i32 for stack operations
-        let uid = PlayerUid::new("test".into(), 1);
+        let uid = PlayerUid::new("test".into(), Pid::new(1));
         let as_i32 = uid.0 as i32;
         // Extracting pid back from i32
-        assert_eq!((as_i32 & 0x7FF) as u16, 1);
+        assert_eq!(Pid::from_uid(as_i32), Pid::new(1));
     }
 
     #[test]
     fn username_with_underscores() {
-        let uid = PlayerUid::new("hello_world".into(), 0);
+        let uid = PlayerUid::new("hello_world".into(), Pid::new(0));
         assert_eq!(uid.username(), "hello_world");
     }
 
     #[test]
     fn username_with_digits() {
-        let uid = PlayerUid::new("player123".into(), 0);
+        let uid = PlayerUid::new("player123".into(), Pid::new(0));
         assert_eq!(uid.username(), "player123");
     }
 
     #[test]
     fn screen_name_single_name() {
-        let uid = PlayerUid::new("jordan".into(), 0);
+        let uid = PlayerUid::new("jordan".into(), Pid::new(0));
         assert_eq!(uid.screen_name(), "Jordan");
     }
 
     #[test]
     fn many_pids_unique() {
         let mut pids = HashSet::new();
-        for pid in 0..100u16 {
+        for pid in (0..100).map(Pid::new) {
             let uid = PlayerUid::new("test".into(), pid);
             pids.insert(uid.pid());
         }

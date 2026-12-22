@@ -404,11 +404,11 @@ for the `fits()` check.
 ### 11. The per-observer viewport — `BuildArea` and `IdBitSet`
 
 Each observer owns a `BuildArea` (`build.rs:133-146`) holding two `IdBitSet`s — `players` and `npcs` — that are the
-*tracked* sets (entities the client already knows about). `IdBitSet` (`build.rs:13-126`) pairs a `Vec<u32>` bit vector (
-O(1) `contains`/`insert`/`remove_bit` via word-indexed bit ops) with an ordered `Vec<u16>` id list for iteration. The
+*tracked* sets (entities the client already knows about). `IdBitSet<T>` pairs a `Vec<u32>` bit vector (
+O(1) `contains`/`insert`/`remove_bit` via word-indexed bit ops) with an ordered `Vec<T>` slot list for iteration. The
 hot encode loop uses three of its operations cleverly:
 
-* **`swap_ids`** (`build.rs:104-106`) pointer-swaps the id list into the encoder's reusable `tracked: Vec<u16>` (no
+* **`swap_ids`** (`build.rs:104-106`) pointer-swaps the id list into the encoder's reusable `tracked: Vec<Pid>` or `Vec<Nid>` (no
   copy) so iteration happens on the encoder while the bit vector stays in the build area for `contains`/`remove_bit`.
 * **`remove_bit`** (O(1)) clears a tracked entity's bit during the loop without the O(n) list splice.
 * **`retain_bits`** (`build.rs:93-97`) reconciles the id list against the bit vector *once* after the loop, turning N

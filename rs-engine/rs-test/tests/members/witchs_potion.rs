@@ -12,6 +12,7 @@ use rs_test::runner;
 use rs_test::server;
 use rs_test::talk::{converse, talk_to};
 use rs_test::world;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -31,7 +32,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
 }
 
 /// Hetty's nid, and a walkable tile beside her.
-fn hetty(engine: &Engine) -> (u16, u16, u16) {
+fn hetty(engine: &Engine) -> (Nid, u16, u16) {
     let id = engine.cache.npcs.get_by_debugname("hetty").unwrap().id;
     let (nid, x, z) = engine
         .npc_list

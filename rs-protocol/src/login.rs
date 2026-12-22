@@ -8,6 +8,8 @@ use rs_io::Packet;
 #[cfg(before_530)]
 use rs_io::crc::getcrc;
 use rs_io::packet::RsaFrame;
+#[cfg(since_530)]
+use rs_util::Pid;
 #[cfg(all(since_530, before_647))]
 use rs_util::base37::{is_valid_userhash, to_raw_username};
 #[cfg(since_647)]
@@ -333,7 +335,7 @@ pub fn world_select_reply(world: u16) -> [u8; 3] {
 /// The game login reply. `member` is the player's own membership and
 /// `map_members` the world's.
 #[cfg(all(since_530, before_647))]
-pub fn game_login_reply(staffmodlevel: u8, pid: u16, member: bool, map_members: bool) -> Vec<u8> {
+pub fn game_login_reply(staffmodlevel: u8, pid: Pid, member: bool, map_members: bool) -> Vec<u8> {
     let mut buf = Packet::new(12);
     buf.p1(LoginResponse::LoginOk as u8);
     buf.p1(staffmodlevel);
@@ -343,7 +345,7 @@ pub fn game_login_reply(staffmodlevel: u8, pid: u16, member: bool, map_members: 
     buf.p1(0);
     buf.p1(0);
     buf.p1(0);
-    buf.p2(pid);
+    buf.p2(pid.raw());
     buf.p1(member.into());
     buf.p1(map_members.into());
     buf.data
@@ -366,7 +368,7 @@ fn mod_levels(staff: u8) -> [u8; 2] {
 #[cfg(since_647)]
 pub fn game_login_reply(
     staff: u8,
-    pid: u16,
+    pid: Pid,
     member: bool,
     map_members: bool,
     #[cfg(since_742)] display_name: &str,
@@ -383,7 +385,7 @@ pub fn game_login_reply(
     buf.p1(0);
     buf.p1(1);
     buf.p1(0);
-    buf.p2(pid);
+    buf.p2(pid.raw());
     buf.p1(member.into());
     buf.p3(0);
     buf.p1(map_members.into());
@@ -496,7 +498,7 @@ pub fn lobby_login_reply(account: &LobbyAccount) -> Vec<u8> {
 /// A reconnecting 647 client resumes its session from its `PLAYER_INFO`
 /// state again: the reply code, then that state behind a two-byte length.
 #[cfg(since_647)]
-pub fn reconnect_reply(pid: u16, x: u16, z: u16, level: u8, regions: &[u32]) -> Vec<u8> {
+pub fn reconnect_reply(pid: Pid, x: u16, z: u16, level: u8, regions: &[u32]) -> Vec<u8> {
     let init = player_info_init(pid, x, z, level, regions);
     let mut buf = Packet::new(1 + 2 + init.pos);
     buf.p1(LoginResponse::ReconnectOk as u8);
@@ -804,7 +806,7 @@ Az5KOlJPE6c=
     fn game_login_reply_matches_the_client_fields() {
         for level in 0..=2 {
             assert_eq!(
-                game_login_reply(level, 0x123, true, false),
+                game_login_reply(level, Pid::new(0x123), true, false),
                 [2, level, 0, 0, 0, 0, 0, 0, 1, 0x23, 1, 0]
             );
         }
@@ -815,15 +817,18 @@ Az5KOlJPE6c=
     fn game_login_reply_matches_the_client_fields() {
         for level in [0, 2] {
             assert_eq!(
-                game_login_reply(level, 0x123, true, false),
+                game_login_reply(level, Pid::new(0x123), true, false),
                 [2, 13, level, 0, 0, 0, 1, 0, 1, 0x23, 1, 0, 0, 0, 0]
             );
         }
         assert_eq!(
-            game_login_reply(1, 0x123, true, false)[2..4],
+            game_login_reply(1, Pid::new(0x123), true, false)[2..4],
             [1, PLAYER_MOD_LEVEL]
         );
-        assert_eq!(game_login_reply(3, 0x123, true, false)[2..4], [2, 0]);
+        assert_eq!(
+            game_login_reply(3, Pid::new(0x123), true, false)[2..4],
+            [2, 0]
+        );
     }
 
     #[cfg(since_742)]
@@ -831,7 +836,7 @@ Az5KOlJPE6c=
     fn game_login_reply_ends_with_the_display_name() {
         for level in [0, 2] {
             assert_eq!(
-                game_login_reply(level, 0x123, true, false, "Zezima"),
+                game_login_reply(level, Pid::new(0x123), true, false, "Zezima"),
                 [
                     2, 20, level, 0, 0, 0, 1, 0, 1, 0x23, 1, 0, 0, 0, 0, b'Z', b'e', b'z', b'i',
                     b'm', b'a', 0
@@ -839,7 +844,7 @@ Az5KOlJPE6c=
             );
         }
         assert_eq!(
-            game_login_reply(1, 0x123, true, false, "Zezima")[2..4],
+            game_login_reply(1, Pid::new(0x123), true, false, "Zezima")[2..4],
             [1, PLAYER_MOD_LEVEL]
         );
     }
@@ -909,7 +914,7 @@ Az5KOlJPE6c=
         let mut regions = vec![0u32; 2048];
         regions[7] = (1 << 16) | (50 << 8) | 51;
         regions[2047] = (3 << 16) | (255 << 8) | 254;
-        let reply = reconnect_reply(9, 3222, 3218, 2, &regions);
+        let reply = reconnect_reply(Pid::new(9), 3222, 3218, 2, &regions);
         assert_eq!(reply[0], 15);
         let len = u16::from_be_bytes([reply[1], reply[2]]) as usize;
         assert_eq!(

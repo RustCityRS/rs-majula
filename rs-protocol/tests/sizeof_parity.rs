@@ -9,6 +9,7 @@ use rs_io::Packet;
 use rs_protocol::network::game::server::*;
 use rs_protocol::network::game::server_prot::ServerProt;
 use rs_protocol::network::game::server_prot_message::ServerProtMessage;
+use rs_util::Pid;
 use rs_ver::{ComId, TypeId};
 
 const PAD: usize = 512;
@@ -252,7 +253,7 @@ fn sizeof_matches_encode_for_every_server_packet() {
             id: TypeId::new(77),
             start: 88,
             end: 99,
-            pid: 1,
+            pid: Pid::new(1),
             east: -2,
             south: -3,
             west: 4,
@@ -291,7 +292,7 @@ fn sizeof_matches_encode_for_every_server_packet() {
             coord: 0x15,
             id: TypeId::new(995),
             count: 3,
-            receiver: 4,
+            receiver: Pid::new(4),
         },
     );
 
@@ -548,12 +549,12 @@ fn sizeof_matches_encode_for_every_server_packet() {
         },
     );
     #[cfg(rev = "225")]
-    check(seen, update_pid::UpdatePid { pid: 1 });
+    check(seen, update_pid::UpdatePid { pid: Pid::new(1) });
     #[cfg(since_244)]
     check(
         seen,
         update_pid::UpdatePid {
-            pid: 1,
+            pid: Pid::new(1),
             members: true,
         },
     );

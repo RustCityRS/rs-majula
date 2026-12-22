@@ -18,6 +18,7 @@ use rs_test::runner;
 #[cfg(since_647)]
 use rs_test::talk::explore;
 use rs_test::talk::{converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 
@@ -111,7 +112,7 @@ fn npc_type(engine: &Engine, name: &str) -> TypeId {
 
 /// A spawn of npc `name`: its nid, and a tile beside it that one step from
 /// the npc reaches, so no wall stands between (npcs wander).
-fn beside(engine: &Engine, name: &str) -> (u16, u16, u8, u16) {
+fn beside(engine: &Engine, name: &str) -> (Nid, u16, u8, u16) {
     let id = npc_type(engine, name);
     let (nid, nx, y, nz) = engine
         .npc_list
@@ -804,7 +805,7 @@ fn delrith_is_banished_with_the_player_s_incantation() {
         stats[NpcStat::Hitpoints as usize] = 1;
         stats[NpcStat::Defence as usize] = 1;
 
-        let fight = |engine: &mut Engine, client: &mut HarnessClient, nid: u16, which: &str| {
+        let fight = |engine: &mut Engine, client: &mut HarnessClient, nid: Nid, which: &str| {
             client.op_npc(2, nid);
             let mut said = Vec::new();
             for tick in 0..300 {

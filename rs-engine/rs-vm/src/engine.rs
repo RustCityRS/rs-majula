@@ -43,7 +43,7 @@ use rs_util::ControllerUid;
 #[cfg(since_530)]
 use rs_util::RegionUid;
 use rs_util::random::JavaRandom;
-use rs_util::{NpcUid, ObjSerial, PlayerUid};
+use rs_util::{Nid, NpcUid, ObjSerial, Pid, PlayerUid};
 use rs_ver::TypeId;
 use std::cell::Cell;
 use std::ptr::null_mut;
@@ -227,7 +227,7 @@ pub trait ScriptEngine {
     ///
     /// # Returns
     /// `Some` with an immutable reference to the player, or `None` if the slot is empty.
-    fn get_player(&self, pid: u16) -> Option<&Self::Player>;
+    fn get_player(&self, pid: Pid) -> Option<&Self::Player>;
 
     /// Looks up a player by their slot index (mutable).
     ///
@@ -236,7 +236,7 @@ pub trait ScriptEngine {
     ///
     /// # Returns
     /// `Some` with a mutable reference to the player, or `None` if the slot is empty.
-    fn get_player_mut(&mut self, pid: u16) -> Option<&mut Self::Player>;
+    fn get_player_mut(&mut self, pid: Pid) -> Option<&mut Self::Player>;
 
     /// Looks up an NPC by its slot index (immutable).
     ///
@@ -245,7 +245,7 @@ pub trait ScriptEngine {
     ///
     /// # Returns
     /// `Some` with an immutable reference to the NPC, or `None` if the slot is empty.
-    fn get_npc(&self, nid: u16) -> Option<&impl ScriptNpc>
+    fn get_npc(&self, nid: Nid) -> Option<&impl ScriptNpc>
     where
         Self: Sized;
 
@@ -256,7 +256,7 @@ pub trait ScriptEngine {
     ///
     /// # Returns
     /// `Some` with a mutable reference to the NPC, or `None` if the slot is empty.
-    fn get_npc_mut(&mut self, nid: u16) -> Option<&mut impl ScriptNpc>
+    fn get_npc_mut(&mut self, nid: Nid) -> Option<&mut impl ScriptNpc>
     where
         Self: Sized;
 
@@ -314,8 +314,8 @@ pub trait ScriptEngine {
     /// * `coord` - A coordinate in the zone.
     ///
     /// # Returns
-    /// A slice of player slot indices (`&[u16]`).
-    fn get_zone_player_pids(&self, coord: CoordGrid) -> &[u16];
+    /// A slice of player slot indices (`&[Pid]`).
+    fn get_zone_player_pids(&self, coord: CoordGrid) -> &[Pid];
 
     /// Spawns a new NPC at the given coordinate with a limited lifetime.
     ///
@@ -338,7 +338,7 @@ pub trait ScriptEngine {
     ///
     /// # Arguments
     /// * `nid` - The NPC slot index to remove.
-    fn remove_npc(&mut self, nid: u16);
+    fn remove_npc(&mut self, nid: Nid);
 
     /// Adds a ground object at the given coordinate.
     ///
@@ -521,7 +521,7 @@ pub trait ScriptEngine {
         id: TypeId,
         start: u16,
         end: u16,
-        pid: u16,
+        pid: Pid,
         south: u16,
         east: u16,
         north: u16,
@@ -792,7 +792,7 @@ pub trait ScriptEngine {
         uid: ControllerUid,
         arg: i32,
         delay: u16,
-        source: Option<u16>,
+        source: Option<Pid>,
     ) -> crate::Result<()>;
 
     /// Queues the controller's `[controller_queue,<script>]` after `delay`
@@ -805,7 +805,7 @@ pub trait ScriptEngine {
         script: i32,
         args: Vec<ScriptArgument>,
         delay: u16,
-        source: Option<u16>,
+        source: Option<Pid>,
     ) -> crate::Result<()>;
 
     /// Runs the controller's `[ai_contimer]` every `interval` ticks; -1 stops it.
@@ -1248,7 +1248,7 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
     /// * `healthbar` - The overhead bar's fill, 0-255.
     /// * `source` - The pid of the player who dealt it, if one did.
     #[cfg(since_530)]
-    fn hit(&mut self, amount: u16, hitmark: u8, soak: u16, healthbar: u8, source: Option<u16>);
+    fn hit(&mut self, amount: u16, hitmark: u8, soak: u16, healthbar: u8, source: Option<Pid>);
 
     /// Finds the player with the most hero points on this entity.
     ///
@@ -1472,7 +1472,7 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
     ///
     /// # Arguments
     /// * `nid` - The world index of the NPC to highlight.
-    fn hint_npc(&mut self, nid: u16);
+    fn hint_npc(&mut self, nid: Nid);
 
     /// Sends a hint arrow hovering over the given tile.
     ///
@@ -1488,7 +1488,7 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
     ///
     /// # Arguments
     /// * `slot` - The player index (pid) to highlight.
-    fn hint_player(&mut self, slot: u16);
+    fn hint_player(&mut self, slot: Pid);
 
     /// Clears any active hint arrow on the player's client.
     fn stop_hint(&mut self);
@@ -1537,7 +1537,7 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
     ///   hint_mapedge sprite sheets.
     /// * `model` - The model drawn at the player's feet, or `None`.
     #[cfg(since_530)]
-    fn hint_npc_slot(&mut self, nid: u16, slot: u8, icon: u8, model: Option<TypeId>);
+    fn hint_npc_slot(&mut self, nid: Nid, slot: u8, icon: u8, model: Option<TypeId>);
 
     /// Returns the player's gender.
     ///
@@ -1811,7 +1811,7 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
         priority: QueuePriority,
         delay: u16,
         args: Option<Vec<ScriptArgument>>,
-        source: Option<u16>,
+        source: Option<Pid>,
     ) -> crate::Result<()>;
 
     /// Sets a recurring timer that fires a script at a fixed interval.
@@ -2024,7 +2024,7 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
     /// # Arguments
     /// * `nid` - The NPC slot index.
     /// * `op` - The interaction opcode.
-    fn set_interaction_npc(&mut self, nid: u16, op: u8);
+    fn set_interaction_npc(&mut self, nid: Nid, op: u8);
 
     /// Sets the player's interaction target to a ground object.
     ///
@@ -2040,7 +2040,7 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
     /// # Arguments
     /// * `pid` - The target player slot index.
     /// * `op` - The interaction opcode.
-    fn set_interaction_player(&mut self, pid: u16, op: u8);
+    fn set_interaction_player(&mut self, pid: Pid, op: u8);
 
     /// Records a spell/use component as the subject of the player's current
     /// interaction, overriding the trigger-lookup type id.
@@ -2164,14 +2164,14 @@ pub trait ScriptNpc {
     /// # Arguments
     /// * `nid` - The slot index of the target NPC.
     /// * `op` - The interaction opcode.
-    fn set_interaction_npc(&mut self, nid: u16, op: u8);
+    fn set_interaction_npc(&mut self, nid: Nid, op: u8);
 
     /// Sets the NPC's interaction target to a player.
     ///
     /// # Arguments
     /// * `pid` - The slot index of the target player.
     /// * `op` - The interaction opcode.
-    fn set_interaction_player(&mut self, pid: u16, op: u8);
+    fn set_interaction_player(&mut self, pid: Pid, op: u8);
 
     /// Sets the NPC's interaction target to a location.
     ///
@@ -2262,7 +2262,7 @@ pub trait ScriptNpc {
         script_id: i32,
         delay: u16,
         args: Option<Vec<ScriptArgument>>,
-        source: Option<u16>,
+        source: Option<Pid>,
     ) -> crate::Result<()>;
 
     /// Queues `[npc_queue]` script `script_id` on this NPC after `delay` ticks,
@@ -2272,12 +2272,12 @@ pub trait ScriptNpc {
         script_id: i32,
         delay: u16,
         args: Vec<ScriptArgument>,
-        source: Option<u16>,
+        source: Option<Pid>,
     );
 
     /// Credits the hit just painted on this npc to a player (`hit_source`).
     #[cfg(since_647)]
-    fn hit_source(&mut self, source: Option<u16>);
+    fn hit_source(&mut self, source: Option<Pid>);
 
     /// Sets or clears the NPC's recurring timer interval.
     ///

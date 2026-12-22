@@ -21,6 +21,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::names::{BACKPACK, com, iface};
 use rs_test::runner;
+use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -111,11 +112,11 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<
 }
 
 /// The player's familiar's nid, found by `follower_uid`'s slot (its type may change).
-fn familiar(engine: &Engine, client: &HarnessClient) -> Option<u16> {
+fn familiar(engine: &Engine, client: &HarnessClient) -> Option<Nid> {
     familiar_of(engine, client.pid)
 }
 
-fn familiar_of(engine: &Engine, pid: u16) -> Option<u16> {
+fn familiar_of(engine: &Engine, pid: Pid) -> Option<Nid> {
     let v = id(engine, "varp", "follower_uid");
     let uid = engine
         .harness_player(pid)
@@ -126,18 +127,18 @@ fn familiar_of(engine: &Engine, pid: u16) -> Option<u16> {
     if uid <= 0 {
         return None;
     }
-    let nid = (uid & 0xFFFF) as u16;
+    let nid = Nid::from_uid(uid);
     engine.get_npc(nid).map(|_| nid)
 }
 
-fn hp(engine: &Engine, nid: u16) -> u16 {
+fn hp(engine: &Engine, nid: Nid) -> u16 {
     engine
         .get_npc(nid)
         .map_or(0, |n| n.npc.stats.levels[NpcStat::Hitpoints as usize])
 }
 
 /// The npc `nid` is attacking (its `opnpc2` target), if any.
-fn attacking(engine: &Engine, nid: u16) -> Option<u16> {
+fn attacking(engine: &Engine, nid: Nid) -> Option<Nid> {
     let npc = &engine.get_npc(nid)?.npc;
     match (&npc.interaction.target, npc.interaction.target_op) {
         (Some(InteractionTarget::Npc { nid }), Some(OPNPC2)) => Some(*nid),
@@ -171,7 +172,7 @@ fn summoner(engine: &mut Engine, name: &str, at: (u16, u16)) -> HarnessClient {
 }
 
 /// Gives `pouch` in slot 0 and summons it (iop4, the backpack's button 7); the familiar's nid.
-fn summon(engine: &mut Engine, client: &mut HarnessClient, pouch: &str) -> u16 {
+fn summon(engine: &mut Engine, client: &mut HarnessClient, pouch: &str) -> Nid {
     give(engine, client, 0, pouch, 1);
     let o = id(engine, "obj", pouch);
     client.if_button(7, BACKPACK, 0, o);
@@ -180,7 +181,7 @@ fn summon(engine: &mut Engine, client: &mut HarnessClient, pouch: &str) -> u16 {
 }
 
 /// The living npc of type `name` nearest `near`, within 10 tiles.
-fn npc_near(engine: &Engine, name: &str, near: (u16, u16)) -> u16 {
+fn npc_near(engine: &Engine, name: &str, near: (u16, u16)) -> Nid {
     let t = id(engine, "npc", name);
     engine
         .npc_list
@@ -204,7 +205,7 @@ fn npc_near(engine: &Engine, name: &str, near: (u16, u16)) -> u16 {
 }
 
 /// The guard lasts the case: the strong owner's fists would kill it in a few hits.
-fn sturdy(engine: &mut Engine, nid: u16) -> u16 {
+fn sturdy(engine: &mut Engine, nid: Nid) -> Nid {
     let n = engine.get_npc_mut(nid).unwrap();
     n.npc.stats.levels[NpcStat::Hitpoints as usize] = 30_000;
     nid

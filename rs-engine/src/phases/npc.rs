@@ -12,7 +12,7 @@ use rs_info::FocusKind;
 use rs_pack::cache::CacheStore;
 use rs_pack::cache::hunt::{HuntType, check_hunt_condition};
 use rs_pack::types::*;
-use rs_util::ObjSerial;
+use rs_util::{Nid, ObjSerial};
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptNpc};
 use rs_vm::state::ExecutionState;
@@ -163,9 +163,9 @@ impl Engine {
     /// processed, inside that npc's panic boundary, so every lookup here is checked and
     /// it can never panic.
     #[inline(always)]
-    fn prefetch_npc_step(&self, nid: Option<&u16>, prefetch: fn(&PathingEntity)) {
+    fn prefetch_npc_step(&self, nid: Option<&Nid>, prefetch: fn(&PathingEntity)) {
         let Some(active) = nid
-            .and_then(|&nid| self.npc_list.npcs.get(nid as usize))
+            .and_then(|&nid| self.npc_list.npcs.get(nid.index()))
             .and_then(|npc| npc.as_deref())
         else {
             return;
@@ -176,10 +176,10 @@ impl Engine {
     }
 
     #[inline(always)]
-    pub(super) fn prefetch_npc_data(&self, _nid: Option<&u16>) {
+    pub(super) fn prefetch_npc_data(&self, _nid: Option<&Nid>) {
         #[cfg(target_arch = "x86_64")]
         if let Some(active) = _nid
-            .and_then(|&nid| self.npc_list.npcs.get(nid as usize))
+            .and_then(|&nid| self.npc_list.npcs.get(nid.index()))
             .and_then(|npc| npc.as_deref())
         {
             let ptr = &raw const active.npc as *const i8;
@@ -192,8 +192,8 @@ impl Engine {
     }
 
     #[inline(always)]
-    fn process_npc(&mut self, nid: u16) {
-        let Some(active) = self.npc_list.npcs[nid as usize].as_mut() else {
+    fn process_npc(&mut self, nid: Nid) {
+        let Some(active) = self.npc_list.npcs[nid.index()].as_mut() else {
             return;
         };
 
@@ -677,7 +677,7 @@ impl Engine {
         let center_zx = CoordGrid::zone(coord.x()) as i32;
         let center_zz = CoordGrid::zone(coord.z()) as i32;
         let radius = 1 + (distance >> 3);
-        let mut chosen: Option<u16> = None;
+        let mut chosen = None;
         let mut count: u32 = 0;
 
         let engine = engine();
@@ -880,7 +880,7 @@ impl Engine {
         let center_zx = CoordGrid::zone(coord.x()) as i32;
         let center_zz = CoordGrid::zone(coord.z()) as i32;
         let radius = 1 + (distance >> 3);
-        let mut chosen: Option<u16> = None;
+        let mut chosen = None;
         let mut count: u32 = 0;
 
         let engine = engine();

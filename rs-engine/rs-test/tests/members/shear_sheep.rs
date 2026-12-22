@@ -7,6 +7,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_test::runner;
+use rs_util::Nid;
 use rs_ver::TypeId;
 
 const UNSHORN: u16 = 43;
@@ -21,7 +22,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
 }
 
 /// The sheep of `kind` nearest Lumbridge's pen (3205,3262): index and tile.
-fn sheep_of(engine: &Engine, kind: u16) -> (u16, u16, u16) {
+fn sheep_of(engine: &Engine, kind: u16) -> (Nid, u16, u16) {
     engine
         .npc_list
         .npcs
@@ -36,11 +37,11 @@ fn sheep_of(engine: &Engine, kind: u16) -> (u16, u16, u16) {
         .expect("a sheep of that kind by Lumbridge")
 }
 
-fn sheep(engine: &Engine) -> (u16, u16, u16) {
+fn sheep(engine: &Engine) -> (Nid, u16, u16) {
     sheep_of(engine, UNSHORN)
 }
 
-fn shear(client: &mut HarnessClient, nid: u16) {
+fn shear(client: &mut HarnessClient, nid: Nid) {
     client.op_npc(1, nid);
 }
 

@@ -11,6 +11,9 @@ use crate::*;
 #[cfg(since_530)]
 use rs_pack::cache::MIDI_JINGLE_BASE;
 use rs_pack::types::HuntCheckVis;
+#[cfg(since_530)]
+use rs_util::Nid;
+use rs_util::Pid;
 use rs_ver::{ComId, TypeId};
 use runec::opcodes::*;
 
@@ -22,14 +25,14 @@ const HINT_SLOTS: u8 = 8;
 /// The player whose script is running, who a queued hit belongs to: at 647 a
 /// queued script remembers them (`QueuedScript::source`), because 2011 paints
 /// a hit bright for its dealer and receiver and darker for everyone else.
-pub(crate) fn queue_source(s: &ScriptState) -> Option<u16> {
+pub(crate) fn queue_source(s: &ScriptState) -> Option<Pid> {
     s.active_player.map(|p| p.pid())
 }
 
 /// The player a queue made now carries: the running script's own, or else
 /// the one the queue it runs from carried, so a hit queued twice stays theirs.
 #[cfg(since_647)]
-pub(crate) fn carried_source(s: &ScriptState) -> Option<u16> {
+pub(crate) fn carried_source(s: &ScriptState) -> Option<Pid> {
     queue_source(s).or(s.queue_source)
 }
 
@@ -39,7 +42,7 @@ pub(crate) fn carried_source(s: &ScriptState) -> Option<u16> {
 /// for them and the victim, darker for everyone else (2011 wiki, Hitsplat,
 /// 2011-04-13; void-634 HitSplat).
 #[cfg(since_647)]
-pub(crate) fn hit_source(s: &ScriptState, victim: u16) -> Option<u16> {
+pub(crate) fn hit_source(s: &ScriptState, victim: Pid) -> Option<Pid> {
     [queue_source(s), s.queue_source]
         .into_iter()
         .flatten()
@@ -49,7 +52,7 @@ pub(crate) fn hit_source(s: &ScriptState, victim: u16) -> Option<u16> {
 /// `player.queue`, carrying [`queue_source`] at 647.
 fn enqueue(
     player: &mut impl ScriptPlayer,
-    #[cfg_attr(before_647, allow(unused_variables))] source: Option<u16>,
+    #[cfg_attr(before_647, allow(unused_variables))] source: Option<Pid>,
     script_id: i32,
     priority: QueuePriority,
     delay: u16,
@@ -210,7 +213,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
                 let arg = format!("{hitmark},{amount},{soak},{healthbar}");
                 test::record_call(DAMAGE, "damage", &arg);
             }
-            let pid = (uid & 0x7FF) as u16;
+            let pid = Pid::from_uid(uid);
             #[cfg(all(since_530, before_647))]
             let source = None;
             #[cfg(since_647)]
@@ -232,7 +235,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             let amount = s.pop_int_as::<u8>()?;
             let damage_type = s.pop_int_as::<u8>()?;
             let uid = s.pop_int();
-            let pid = (uid & 0x7FF) as u16;
+            let pid = Pid::from_uid(uid);
             if let Some(target) = engine_mut::<E>().get_player_mut(pid)
                 && target.uid().packed() as i32 == uid
             {
@@ -269,7 +272,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         none!(m, FINDUID => |s| {
             let uid = s.pop_int();
             let operand = s.int_operand();
-            let pid = (uid & 0x7FF) as u16;
+            let pid = Pid::from_uid(uid);
             let player = engine::<E>().get_player(pid);
             match player {
                 Some(player) if player.uid().packed() as i32 == uid => {
@@ -842,7 +845,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         none!(m, P_FINDUID => |s| {
             let uid = s.pop_int();
             let operand = s.int_operand();
-            let pid = (uid & 0x7FF) as u16;
+            let pid = Pid::from_uid(uid);
             if s.pointers.has(ScriptState::PROTECTED_ACTIVE_PLAYER[operand as usize]) {
                 let active = match operand { 0 => s.active_player, _ => s.active_player2 };
                 if let Some(active) = active && active.packed() as i32 == uid {
@@ -1151,7 +1154,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             let spotanim = pop_spotanim::<E>(s)?;
             let uid = s.pop_int();
             let src = pop_coord(s)?;
-            let pid = (uid & 0x7FF) as u16;
+            let pid = Pid::from_uid(uid);
             let Some(dst) = engine::<E>()
                 .get_player(pid)
                 .filter(|player| player.uid().packed() as i32 == uid)
@@ -1159,15 +1162,13 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             else {
                 return Err(ScriptError::Runtime(format!("attempted to use invalid player uid: {uid}")));
             };
-            // Players target as -pid - 1 (NPCs target as index + 1).
-            let target = -(pid as i16) - 1;
             engine_mut::<E>().map_proj_anim(
                 src.y(),
                 src.x(),
                 src.z(),
                 dst.x(),
                 dst.z(),
-                target,
+                pid.projanim_id(),
                 spotanim.id,
                 src_height,
                 dst_height,
@@ -1657,7 +1658,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             let tail = pop_projanim_tail::<E>(s)?;
             let wearpos = pop_wearpos(s)?;
             let uid = s.pop_int();
-            let nid = (uid & 0xFFFF) as u16;
+            let nid = Nid::from_uid(uid);
             let Some(npc) = engine::<E>()
                 .get_npc(nid)
                 .filter(|npc| npc.uid().packed() as i32 == uid)
@@ -1665,9 +1666,9 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
                 return Ok(());
             };
             let to = halfsq(npc.coord(), npc.size());
-            let target = nid.wrapping_add(1) as i16;
+            let target = nid.projanim_id();
             let from = halfsq(player.coord(), 1);
-            let source = -(player.uid().pid() as i16) - 1;
+            let source = player.uid().pid().projanim_id();
             tail.send::<E>(player.coord().y(), from, to, source, target, wearpos)?;
         });
 

@@ -6,6 +6,7 @@
 #![cfg(all(since_647, before_742))]
 
 use crate::client_packet;
+use rs_util::Nid;
 
 use client_packet::ClientPacket;
 use rs_engine::Engine;
@@ -100,7 +101,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), lev
 }
 
 /// Every spawned npc of that name: its nid, tile and level.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -404,7 +405,7 @@ fn glider_op_near(
         engine.harness_telejump(client.pid, at.0, level, at.1);
         settle(engine, client, 2);
         let mut p = ClientPacket::new();
-        p.p1_alt3(0).p2_alt2(nid as i32);
+        p.p1_alt3(0).p2_alt2(nid.int());
         client.send(ClientProt::OpNpc3, &p.finish());
         // A short look first: a talk that never starts must not idle the client out. The
         // first box's lines are kept for what the talk said.

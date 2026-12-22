@@ -17,6 +17,7 @@ use rs_test::life;
 use rs_test::names::BACKPACK;
 use rs_test::names::com;
 use rs_test::runner;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls};
 
@@ -64,7 +65,7 @@ fn if_buttont(client: &mut HarnessClient, from: (i32, i32), to: (i32, i32)) {
     );
 }
 
-fn lit_logs(engine: &Engine, pid: u16) -> bool {
+fn lit_logs(engine: &Engine, pid: Pid) -> bool {
     let tried = calls_for("mes")
         .iter()
         .any(|m| m == "You attempt to light the logs.");
@@ -108,18 +109,13 @@ fn something_used_on_an_item_reaches_its_held_trigger() {
             "[opheldu,tinderbox] dropped and lit the logs; mes: {:?}",
             calls_for("mes")
         );
-        let player = &mut engine.player_list.players[client.pid as usize]
-            .as_mut()
-            .unwrap()
-            .player;
+        let player = &mut engine.player_list.get_mut(client.pid).unwrap().player;
         player.reorient(None);
         assert_eq!(player.info.face_x, Some(CoordGrid::fine(FIRE_TILE.0, 1)));
         assert_eq!(player.info.face_z, Some(CoordGrid::fine(FIRE_TILE.1, 1)));
-        engine.player_renderer.compute_info(
-            client.pid as usize,
-            &player.info,
-            player.pathing.coord,
-        );
+        engine
+            .player_renderer
+            .compute_info(client.pid, &player.info, player.pathing.coord);
         assert_eq!(
             engine.player_renderer.high_block(client.pid)[0] & PlayerInfoProt::FaceCoord as u8,
             0,
@@ -291,7 +287,7 @@ fn drop_runs_the_objs_own_op5_or_puts_it_down() {
                 .filter(|a| a.split(',').next() == Some(put_down.as_str()))
                 .count()
         };
-        let empty = |e: &Engine, pid: u16, slot: u16, obj: u16| {
+        let empty = |e: &Engine, pid: Pid, slot: u16, obj: u16| {
             e.harness_player(pid)
                 .and_then(|p| p.invs.get(&inv))
                 .is_some_and(|b| !b.has_at(slot, TypeId::new(obj)))

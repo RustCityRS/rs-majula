@@ -2,6 +2,7 @@ use crate::active_player::{ActivePlayer, EnginePlayer};
 use crate::core::{Engine, engine, engine_mut};
 use crate::handlers::client_cheat::bot_tick;
 use crate::phases::shared::{EntityId, panic_message};
+use rs_util::Pid;
 use rs_vm::engine::ScriptPlayer;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use tracing::error;
@@ -74,8 +75,8 @@ impl Engine {
     }
 
     #[inline(always)]
-    fn process_input(&mut self, pid: u16) {
-        let Some(active) = self.player_list.players[pid as usize].as_mut() else {
+    fn process_input(&mut self, pid: Pid) {
+        let Some(active) = self.player_list.players[pid.index()].as_mut() else {
             return;
         };
         self.input_paths.current = Some(active.player.uid);

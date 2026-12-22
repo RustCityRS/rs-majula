@@ -15,6 +15,7 @@ use rs_test::names::BACKPACK;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_test::server;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls};
 
@@ -107,7 +108,7 @@ fn cast_on(client: &mut HarnessClient, spell: i32, slot: u16, obj: u16) {
     );
 }
 
-fn count(engine: &Engine, pid: u16, obj: u16) -> u32 {
+fn count(engine: &Engine, pid: Pid, obj: u16) -> u32 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let backpack = engine.harness_player(pid).unwrap().invs.get(&inv).unwrap();
     (0..backpack.capacity as u16)
@@ -117,7 +118,7 @@ fn count(engine: &Engine, pid: u16, obj: u16) -> u32 {
         .sum()
 }
 
-fn xp(engine: &Engine, pid: u16, stat: usize) -> i32 {
+fn xp(engine: &Engine, pid: Pid, stat: usize) -> i32 {
     engine.harness_player(pid).unwrap().stats.xp[stat]
 }
 
@@ -372,12 +373,12 @@ mod home_teleport {
         client
     }
 
-    fn tile(engine: &Engine, pid: u16) -> (u16, u16) {
+    fn tile(engine: &Engine, pid: Pid) -> (u16, u16) {
         let player = engine.harness_player(pid).unwrap();
         (player.pathing.coord.x(), player.pathing.coord.z())
     }
 
-    fn task_flag(engine: &Engine, pid: u16) -> i32 {
+    fn task_flag(engine: &Engine, pid: Pid) -> i32 {
         (engine
             .harness_player(pid)
             .unwrap()
@@ -388,7 +389,7 @@ mod home_teleport {
             & 1
     }
 
-    fn fight(engine: &mut Engine, pid: u16) {
+    fn fight(engine: &mut Engine, pid: Pid) {
         let clock = engine.clock as i32;
         engine
             .harness_player_mut(pid)

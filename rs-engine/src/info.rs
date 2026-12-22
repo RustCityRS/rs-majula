@@ -16,6 +16,7 @@ use rs_info::{NpcRenderer, Observer, PlayerRenderer};
 use rs_io::Packet;
 use rs_io::packet::BitWriter;
 use rs_protocol::network::game::MAX_PACKET_SIZE;
+use rs_util::{Nid, Pid};
 use rs_zone::zone_map::ZoneMap;
 use std::mem;
 use std::ops::Deref;
@@ -203,10 +204,10 @@ impl PlayerSnapshots {
         self.changed.fill(0);
     }
 
-    pub fn set(&mut self, pid: u16, s: PlayerSnapshot) {
-        let (w, b) = ((pid >> 6) as usize, (pid & 63) as usize);
+    pub fn set(&mut self, pid: Pid, s: PlayerSnapshot) {
+        let (w, b) = (pid.index() >> 6, pid.index() & 63);
         let coord = CoordGrid::from(s.coord);
-        self.all[pid as usize] = s;
+        self.all[pid.index()] = s;
         self.xs[w][b] = coord.x();
         self.zs[w][b] = coord.z();
         self.levels[w][b] = if s.flags & Self::SEEN_MASK == Self::SEEN {
@@ -222,9 +223,9 @@ impl PlayerSnapshots {
     }
 
     /// Player `pid` left mid-tick: the observers still to come remove it.
-    pub fn clear(&mut self, pid: u16) {
-        self.all[pid as usize].clear();
-        self.levels[(pid >> 6) as usize][(pid & 63) as usize] = Self::UNSEEN;
+    pub fn clear(&mut self, pid: Pid) {
+        self.all[pid.index()].clear();
+        self.levels[pid.index() >> 6][pid.index() & 63] = Self::UNSEEN;
     }
 
     /// The slots an observer at `coord` sees, `distance` tiles each way on
@@ -515,7 +516,7 @@ pub struct PlayerInfo {
     buf: Packet,
     updates: Packet,
     #[cfg(before_647)]
-    tracked: Vec<u16>,
+    tracked: Vec<Pid>,
     bw: BitWriter,
     observer: Observer,
 }
@@ -654,7 +655,7 @@ impl PlayerInfo {
                 extend,
             );
         } else {
-            let s = unsafe { *snap.get_unchecked(pid as usize) };
+            let s = unsafe { *snap.get_unchecked(pid.index()) };
             write_movement(&mut self.bw, &mut self.buf, s.code, s.bits, extend);
         }
         if extend {
@@ -682,7 +683,7 @@ impl PlayerInfo {
 
         for i in 0..self.tracked.len() {
             let pid = self.tracked[i];
-            let s = unsafe { *snap.get_unchecked(pid as usize) };
+            let s = unsafe { *snap.get_unchecked(pid.index()) };
             if s.should_remove(obs_coord, obs_y, view_distance) {
                 self.remove(active, pid);
                 continue;
@@ -782,7 +783,7 @@ impl PlayerInfo {
             if active.player.build_area.players.len() >= BuildArea::PREFERRED_PLAYERS as usize {
                 return;
             }
-            let s = unsafe { *snap.get_unchecked(pid as usize) };
+            let s = unsafe { *snap.get_unchecked(pid.index()) };
             if s.flags & (PlayerSnapshot::PRESENT | PlayerSnapshot::VIS_HARD)
                 != PlayerSnapshot::PRESENT
             {
@@ -813,7 +814,7 @@ impl PlayerInfo {
         &mut self,
         renderer: &mut PlayerRenderer,
         active: &mut ActivePlayer,
-        pid: u16,
+        pid: Pid,
         x: i32,
         z: i32,
         jump: bool,
@@ -822,13 +823,13 @@ impl PlayerInfo {
         #[cfg(before_530)]
         self.bw.pbit::<23>(
             &mut self.buf,
-            ((pid as i32) << 12) | ((x & 0x1F) << 7) | ((z & 0x1F) << 2) | ((jump as i32) << 1) | 1,
+            (pid.int() << 12) | ((x & 0x1F) << 7) | ((z & 0x1F) << 2) | ((jump as i32) << 1) | 1,
         );
         // 11 + 1 + 5 + 3 + 1 + 5 = 26 bits
         #[cfg(all(since_530, before_647))]
         self.bw.pbit::<26>(
             &mut self.buf,
-            ((pid as i32) << 15)
+            (pid.int() << 15)
                 | (1 << 14)
                 | ((x & 0x1F) << 9)
                 | ((renderer.add_direction(pid) as i32) << 6)
@@ -848,7 +849,7 @@ impl PlayerInfo {
     /// the loop via [`IdBitSet::retain_bits`].
     #[inline(always)]
     #[cfg(before_647)]
-    fn remove(&mut self, active: &mut ActivePlayer, other: u16) {
+    fn remove(&mut self, active: &mut ActivePlayer, other: Pid) {
         // 1 + 2 = 3 bits
         self.bw.pbit::<3>(&mut self.buf, (1 << 2) | 3);
         active.player.build_area.players.remove_bit(other);
@@ -897,7 +898,7 @@ impl PlayerInfo {
     /// Whether a newly added player's blocks carry its appearance: only when
     /// the observer doesn't already have it.
     #[inline(always)]
-    fn low_appearance(renderer: &PlayerRenderer, active: &mut ActivePlayer, pid: u16) -> bool {
+    fn low_appearance(renderer: &PlayerRenderer, active: &mut ActivePlayer, pid: Pid) -> bool {
         match renderer.appearance_clock(pid) {
             Some(clock) if !active.player.build_area.has_appearance(pid, clock) => {
                 active.player.build_area.save_appearance(pid, clock);
@@ -976,7 +977,7 @@ impl PlayerInfo {
                 // 11 + 5 + 5 + 1 + 1 = 23 bits
                 info.bw.pbit::<23>(
                     &mut info.buf,
-                    ((pid as i32) << 12) | ((x & 0x1F) << 7) | ((z & 0x1F) << 2) | (1 << 1) | 1,
+                    (pid.int() << 12) | ((x & 0x1F) << 7) | ((z & 0x1F) << 2) | (1 << 1) | 1,
                 );
                 match other {
                     Some(other) => renderer.write_keyframe_block(
@@ -1015,7 +1016,7 @@ impl PlayerInfo {
         skipped: bool,
         later: &mut usize,
     ) {
-        let self_pid = observer.player.uid.pid() as usize;
+        let self_index = observer.player.uid.pid().index();
         let build = &observer.player.build_area;
         let mut pass = [0u64; MAX_PLAYERS >> 6];
         for (w, bits) in pass.iter_mut().enumerate() {
@@ -1030,20 +1031,21 @@ impl PlayerInfo {
         let (mut before, mut run, mut counted) = (0, 0, 0);
         for w in 0..pass.len() {
             let mut gone = pass[w] & !view[w];
-            if w == self_pid >> 6 {
-                gone &= !(1 << (self_pid & 63));
+            if w == self_index >> 6 {
+                gone &= !(1 << (self_index & 63));
             }
             let mut bits = gone | (pass[w] & snap.changed()[w]);
             while bits != 0 {
                 let bit = bits & bits.wrapping_neg();
                 bits ^= bit;
                 let index = (w << 6) | bit.trailing_zeros() as usize;
+                let pid = Pid::new(index as u16);
                 let at = before + (pass[w] & (bit - 1)).count_ones() as usize;
                 *later -= Self::BITS_LOCAL * (at + 1 - counted);
                 counted = at + 1;
                 let removing = gone & bit != 0;
                 let s = unsafe { *snap.get_unchecked(index) };
-                let len = renderer.highdefinitions(index as u16);
+                let len = renderer.highdefinitions(pid);
                 let updating = !removing & (len > 0) & self.fits(Self::BITS_LOCAL + *later, len);
                 if !(removing || s.bits != 0 || updating) {
                     continue;
@@ -1060,9 +1062,9 @@ impl PlayerInfo {
                 self.bw
                     .pbits(&mut self.buf, count + width, (code << width) | entry);
                 if removing {
-                    self.remove_player(renderer, observer, index);
+                    self.remove_player(renderer, observer, pid);
                 } else if updating {
-                    renderer.write_high_block_for(&mut self.updates, index as u16, self.observer);
+                    renderer.write_high_block_for(&mut self.updates, pid, self.observer);
                 }
             }
             before += pass[w].count_ones() as usize;
@@ -1080,19 +1082,14 @@ impl PlayerInfo {
     /// the tile it last had them on: last tick's region, which moves with
     /// every other client's.
     #[cfg(since_647)]
-    fn remove_player(
-        &mut self,
-        renderer: &PlayerRenderer,
-        observer: &mut ActivePlayer,
-        index: usize,
-    ) {
-        self.write_region(renderer, index as u16);
-        observer.player.build_area.players.remove(index as u16);
+    fn remove_player(&mut self, renderer: &PlayerRenderer, observer: &mut ActivePlayer, pid: Pid) {
+        self.write_region(renderer, pid);
+        observer.player.build_area.players.remove(pid);
         if observer.watch.checking() {
             observer
                 .watch
                 .anticheat
-                .lost(Target::Player(index as u16), engine().clock);
+                .lost(Target::Player(pid), engine().clock);
         }
     }
 
@@ -1133,6 +1130,7 @@ impl PlayerInfo {
                 let bit = bits & bits.wrapping_neg();
                 bits ^= bit;
                 let index = (w << 6) | bit.trailing_zeros() as usize;
+                let pid = Pid::new(index as u16);
                 if moves & bit != 0 {
                     *later -= Self::BITS_REGION;
                 }
@@ -1140,8 +1138,7 @@ impl PlayerInfo {
                     && *additions < MAX_LOCAL_PLAYERS
                     && self.fits(
                         Self::BITS_ADD + *later,
-                        renderer.lowdefinitions(index as u16)
-                            + renderer.highdefinitions(index as u16),
+                        renderer.lowdefinitions(pid) + renderer.highdefinitions(pid),
                     );
                 if !adding && moves & bit == 0 {
                     continue;
@@ -1149,7 +1146,7 @@ impl PlayerInfo {
                 let (code, count) = skip_code(slots(&pass, from, index));
                 self.bw.pbits(&mut self.buf, count + 1, (code << 1) | 1);
                 if adding {
-                    self.add_player(snap, renderer, observer, index);
+                    self.add_player(snap, renderer, observer, pid);
                     *additions += 1;
                     if *additions == MAX_LOCAL_PLAYERS {
                         bits &= moves;
@@ -1158,8 +1155,8 @@ impl PlayerInfo {
                     update_coordinates(
                         &mut self.bw,
                         &mut self.buf,
-                        renderer.last_region(index as u16),
-                        renderer.region(index as u16),
+                        renderer.last_region(pid),
+                        renderer.region(pid),
                     );
                     moved[w] |= bit;
                 }
@@ -1180,27 +1177,27 @@ impl PlayerInfo {
         snap: &PlayerSnapshots,
         renderer: &mut PlayerRenderer,
         observer: &mut ActivePlayer,
-        index: usize,
+        pid: Pid,
     ) {
-        let coord = CoordGrid::from(unsafe { *snap.get_unchecked(index) }.coord);
+        let coord = CoordGrid::from(unsafe { *snap.get_unchecked(pid.index()) }.coord);
 
         self.bw.pbit::<2>(&mut self.buf, 0);
-        self.write_region(renderer, index as u16);
+        self.write_region(renderer, pid);
         self.bw.pbit::<6>(&mut self.buf, (coord.x() & 0x3F) as i32);
         self.bw.pbit::<6>(&mut self.buf, (coord.z() & 0x3F) as i32);
         self.bw.pbit::<1>(&mut self.buf, 1);
 
-        renderer.ready_low(index as u16);
-        let appearance = Self::low_appearance(renderer, observer, index as u16);
-        renderer.write_low_block_for(&mut self.updates, index as u16, self.observer, appearance);
+        renderer.ready_low(pid);
+        let appearance = Self::low_appearance(renderer, observer, pid);
+        renderer.write_low_block_for(&mut self.updates, pid, self.observer, appearance);
 
-        observer.player.build_area.players.insert(index as u16);
+        observer.player.build_area.players.insert(pid);
     }
 
     /// Moves the region a client keeps for `pid` from last tick's to this
     /// tick's, if it moved.
     #[cfg(since_647)]
-    fn write_region(&mut self, renderer: &PlayerRenderer, pid: u16) {
+    fn write_region(&mut self, renderer: &PlayerRenderer, pid: Pid) {
         let (last, region) = (renderer.last_region(pid), renderer.region(pid));
         self.bw.pbit::<1>(&mut self.buf, (region != last) as i32);
         if region != last {
@@ -1217,9 +1214,9 @@ impl PlayerInfo {
 pub struct NpcInfo {
     buf: Packet,
     updates: Packet,
-    tracked: Vec<u16>,
+    tracked: Vec<Nid>,
     bw: BitWriter,
-    observer: u16,
+    observer: Pid,
 }
 
 impl NpcInfo {
@@ -1255,7 +1252,7 @@ impl NpcInfo {
             updates: Packet::new(MAX_PACKET_SIZE),
             tracked: Vec::with_capacity(BuildArea::PREFERRED_NPCS as usize),
             bw: BitWriter::new(),
-            observer: 0,
+            observer: Pid::new(0),
         }
     }
 
@@ -1335,11 +1332,11 @@ impl NpcInfo {
 
         for i in 0..self.tracked.len() {
             let nid = self.tracked[i];
-            let s = unsafe { *nsnap.get_unchecked(nid as usize) };
+            let s = unsafe { *nsnap.get_unchecked(nid.index()) };
             if s.should_remove(obs_coord, obs_y, BuildArea::PREFERRED_VIEW_DISTANCE) {
                 if s.flags & NpcSnapshot::PRESENT != 0 {
                     unsafe {
-                        if let Some(other) = (*npcs.as_mut_ptr().add(nid as usize)).as_mut() {
+                        if let Some(other) = (*npcs.as_mut_ptr().add(nid.index())).as_mut() {
                             other.npc.observers = other.npc.observers.saturating_sub(1);
                         }
                     }
@@ -1399,13 +1396,13 @@ impl NpcInfo {
             if active.player.build_area.npcs.len() >= BuildArea::PREFERRED_NPCS as usize {
                 return;
             }
-            if let Some(other) = unsafe { &mut *npcs.as_mut_ptr().add(nid as usize) } {
+            if let Some(other) = unsafe { &mut *npcs.as_mut_ptr().add(nid.index()) } {
                 let len = NpcRenderer::LOW_LEN + renderer.highdefinitions(nid);
                 if !self.fits(Self::BITS_ADD + Self::BITS_END, len) {
                     return;
                 }
                 self.add(renderer, active, nid, unsafe {
-                    *nsnap.get_unchecked(nid as usize)
+                    *nsnap.get_unchecked(nid.index())
                 });
                 other.npc.observers = other.npc.observers.saturating_add(1);
             }
@@ -1420,7 +1417,7 @@ impl NpcInfo {
         &mut self,
         renderer: &mut NpcRenderer,
         active: &mut ActivePlayer,
-        nid: u16,
+        nid: Nid,
         s: NpcSnapshot,
     ) {
         let coord = CoordGrid::from(s.coord);
@@ -1430,10 +1427,10 @@ impl NpcInfo {
         // 13/14 + 11 = 24/25 bits, then 5 + 5 + (1) + 1 = 11/12 bits (35/36/37 total, split for i32)
         #[cfg(before_254)]
         self.bw
-            .pbit::<24>(&mut self.buf, ((nid as i32) << 11) | (ntype as i32));
+            .pbit::<24>(&mut self.buf, (nid.int() << 11) | (ntype as i32));
         #[cfg(all(since_254, before_530))]
         self.bw
-            .pbit::<25>(&mut self.buf, ((nid as i32) << 11) | (ntype as i32));
+            .pbit::<25>(&mut self.buf, (nid.int() << 11) | (ntype as i32));
         #[cfg(before_274)]
         self.bw
             .pbit::<11>(&mut self.buf, ((x & 0x1F) << 6) | ((z & 0x1F) << 1) | 1);
@@ -1443,7 +1440,7 @@ impl NpcInfo {
             let jump = s.flags & NpcSnapshot::JUMP != 0;
             self.bw.pbit::<25>(
                 &mut self.buf,
-                ((nid as i32) << 10)
+                (nid.int() << 10)
                     | ((jump as i32) << 9)
                     | ((renderer.add_direction(nid) as i32) << 6)
                     | (1 << 5)
@@ -1462,7 +1459,7 @@ impl NpcInfo {
         }
         #[cfg(all(since_647, before_742))]
         {
-            self.bw.pbit::<15>(&mut self.buf, nid as i32);
+            self.bw.pbit::<15>(&mut self.buf, nid.int());
             self.bw.pbit::<2>(&mut self.buf, coord.y() as i32);
             self.bw.pbit::<5>(&mut self.buf, x);
             self.bw.pbit::<1>(&mut self.buf, 1);
@@ -1475,7 +1472,7 @@ impl NpcInfo {
         }
         #[cfg(since_742)]
         {
-            self.bw.pbit::<15>(&mut self.buf, nid as i32);
+            self.bw.pbit::<15>(&mut self.buf, nid.int());
             self.bw
                 .pbit::<1>(&mut self.buf, (s.flags & NpcSnapshot::JUMP != 0) as i32);
             self.bw.pbit::<2>(&mut self.buf, coord.y() as i32);
@@ -1497,7 +1494,7 @@ impl NpcInfo {
     /// Only clears the bit (O(1)); the caller reconciles the ID list after
     /// the loop via [`IdBitSet::retain_bits`].
     #[inline(always)]
-    fn remove(bw: &mut BitWriter, buf: &mut Packet, active: &mut ActivePlayer, other: u16) {
+    fn remove(bw: &mut BitWriter, buf: &mut Packet, active: &mut ActivePlayer, other: Nid) {
         // 1 + 2 = 3 bits
         bw.pbit::<3>(buf, (1 << 2) | 3);
         active.player.build_area.npcs.remove_bit(other);
@@ -1542,7 +1539,7 @@ impl NpcInfo {
             let first = known;
             while known < tracked.len() {
                 let nid = tracked[known];
-                let other = npcs.get(nid as usize).and_then(Option::as_ref);
+                let other = npcs.get(nid.index()).and_then(Option::as_ref);
                 let len = other.map_or(1, |_| NpcRenderer::LOW_LEN + 16);
                 if !info.fits(NpcInfo::BITS_ADD + NpcInfo::BITS_END, len) {
                     break;
@@ -1555,11 +1552,9 @@ impl NpcInfo {
                     )
                 });
                 #[cfg(before_254)]
-                info.bw
-                    .pbit::<24>(&mut info.buf, ((nid as i32) << 11) | ntype);
+                info.bw.pbit::<24>(&mut info.buf, (nid.int() << 11) | ntype);
                 #[cfg(since_254)]
-                info.bw
-                    .pbit::<25>(&mut info.buf, ((nid as i32) << 11) | ntype);
+                info.bw.pbit::<25>(&mut info.buf, (nid.int() << 11) | ntype);
                 #[cfg(before_274)]
                 info.bw
                     .pbit::<11>(&mut info.buf, ((x & 0x1F) << 6) | ((z & 0x1F) << 1) | 1);
@@ -1611,12 +1606,12 @@ mod client_decode_tests {
     fn observer() -> ActivePlayer {
         let coord = CoordGrid::new(3222, 0, 3218);
         let mut player = Player::new(
-            PlayerUid::new("observer".into(), 1),
+            PlayerUid::new("observer".into(), Pid::new(1)),
             coord,
             VarSet::new([].into_iter()),
             false,
         );
-        player.build_area.init_nsn_state(1);
+        player.build_area.init_nsn_state(Pid::new(1));
         ActivePlayer {
             player,
             handle: Box::new(create_io(IsaacPair::new(&[0; 4], &[0; 4])).handle),
@@ -1677,18 +1672,18 @@ mod client_decode_tests {
         let mut masks = EntityMasks::new();
         masks.masks = NpcInfoProt::Say as u16;
         masks.say = Some("a".repeat(1000).into());
-        for nid in 1..=250 {
+        for nid in (1..=250).map(Nid::new) {
             active.player.build_area.npcs.insert(nid);
-            renderer.compute_info(nid as usize, &masks);
+            renderer.compute_info(nid, &masks);
             let coord = active.player.pathing.coord;
             let mut npc = Npc::new(TypeId::new(0), nid, coord, 1, VarSet::new([].into_iter()));
             npc.pathing.tele = false;
             npc.pathing.walk_dir = 1;
-            npc.pathing.run_dir = if nid % 3 == 0 { 4 } else { -1 };
-            if nid % 3 == 1 {
+            npc.pathing.run_dir = if nid.raw() % 3 == 0 { 4 } else { -1 };
+            if nid.raw() % 3 == 1 {
                 npc.pathing.move_speed = MoveSpeed::Crawl;
             }
-            snap[nid as usize] = NpcSnapshot::new(&npc, renderer.highdefinitions(nid) as u16);
+            snap[nid.index()] = NpcSnapshot::new(&npc, renderer.highdefinitions(nid) as u16);
         }
         let (movement, updates) = info.encode(
             &mut renderer,
@@ -1704,16 +1699,16 @@ mod client_decode_tests {
         let mut pos = 0;
         assert_eq!(bits(movement, &mut pos, 8), 250);
         let mut blocks = 0;
-        for nid in 1..=250 {
+        for nid in (1..=250).map(Nid::new) {
             assert_eq!(bits(movement, &mut pos, 1), 1);
-            if nid % 3 == 2 {
+            if nid.raw() % 3 == 2 {
                 assert_eq!(bits(movement, &mut pos, 2), 1);
                 assert_eq!(bits(movement, &mut pos, 3), 0);
             } else {
                 assert_eq!(bits(movement, &mut pos, 2), 2);
-                assert_eq!(bits(movement, &mut pos, 1), u32::from(nid % 3 == 0));
+                assert_eq!(bits(movement, &mut pos, 1), u32::from(nid.raw() % 3 == 0));
                 assert_eq!(bits(movement, &mut pos, 3), 0);
-                if nid % 3 == 0 {
+                if nid.raw() % 3 == 0 {
                     assert_eq!(bits(movement, &mut pos, 3), 2);
                 }
             }
@@ -1908,8 +1903,12 @@ mod client_decode_tests {
                 active.player.headicons = headicons;
                 active.generateappearance(17);
                 assert_eq!(active.player.info.last_appearance, Some(17));
-                renderer.compute_info(1, &active.player.info, active.player.pathing.coord);
-                let bytes = renderer.high_block(1);
+                renderer.compute_info(
+                    Pid::new(1),
+                    &active.player.info,
+                    active.player.pathing.coord,
+                );
+                let bytes = renderer.high_block(Pid::new(1));
                 let mut r = Reader { b: bytes, pos: 0 };
                 assert_eq!(r.g1(), 0x4);
                 assert_eq!(r.g1_alt3() as usize, bytes.len() - 2);
@@ -1946,8 +1945,12 @@ mod client_decode_tests {
         active.player.display_name = Some("Transmog".into());
         active.player.info.masks = PlayerInfoProt::Appearance as u16;
         active.generateappearance(18);
-        renderer.compute_info(1, &active.player.info, active.player.pathing.coord);
-        let bytes = renderer.high_block(1);
+        renderer.compute_info(
+            Pid::new(1),
+            &active.player.info,
+            active.player.pathing.coord,
+        );
+        let bytes = renderer.high_block(Pid::new(1));
         let mut r = Reader { b: bytes, pos: 0 };
         assert_eq!(r.g1(), 0x4);
         assert_eq!(r.g1_alt3() as usize, bytes.len() - 2);
@@ -1986,12 +1989,12 @@ mod client_decode_tests {
         info.face_entity = Some(0x8000 + 12);
         info.say = Some("Moo".into());
         two_hits(&mut info);
-        info.damage_source = Some(5);
+        info.damage_source = Some(Pid::new(5));
         info.anim_id = Some(TypeId::new(5577));
         info.anim_delay = Some(3);
-        renderer.compute_info(9, &info);
+        renderer.compute_info(Nid::new(9), &info);
         let mut npc_info = NpcInfo::new();
-        renderer.write_high_block_for(&mut npc_info.updates, 9, 5);
+        renderer.write_high_block_for(&mut npc_info.updates, Nid::new(9), Pid::new(5));
         let bytes = &npc_info.updates.data[..npc_info.updates.pos];
 
         let mut r = Reader { b: bytes, pos: 0 };
@@ -2051,9 +2054,13 @@ mod client_decode_tests {
         info.spotanim_height = Some(100);
         info.spotanim_delay = Some(30);
         info.say = Some("Hi".into());
-        renderer.compute_info(7, &info, CoordGrid::new(3222, 0, 3218));
+        renderer.compute_info(Pid::new(7), &info, CoordGrid::new(3222, 0, 3218));
         let mut player_info = PlayerInfo::new();
-        renderer.write_high_block_for(&mut player_info.updates, 7, Observer { pid: 7 });
+        renderer.write_high_block_for(
+            &mut player_info.updates,
+            Pid::new(7),
+            Observer { pid: Pid::new(7) },
+        );
         let bytes = &player_info.updates.data[..player_info.updates.pos];
 
         let mut r = Reader { b: bytes, pos: 0 };
@@ -2107,9 +2114,9 @@ mod client_decode_tests {
         info.exactmove_begin = Some(0);
         info.exactmove_finish = Some(30);
         info.exactmove_dir = Some(1);
-        renderer.compute_info(7, &info, CoordGrid::new(3078, 0, 9786));
+        renderer.compute_info(Pid::new(7), &info, CoordGrid::new(3078, 0, 9786));
         let mut player_info = PlayerInfo::new();
-        renderer.write_high_block_for(&mut player_info.updates, 7, Observer::default());
+        renderer.write_high_block_for(&mut player_info.updates, Pid::new(7), Observer::default());
         let bytes = &player_info.updates.data[..player_info.updates.pos];
 
         let mut r = Reader { b: bytes, pos: 0 };
@@ -2141,11 +2148,11 @@ mod client_decode_tests {
         let mut renderer = PlayerRenderer::new();
         let mut active = observer();
         let mut other = observer();
-        other.player.uid = PlayerUid::new("other".into(), 7);
+        other.player.uid = PlayerUid::new("other".into(), Pid::new(7));
         other.player.info.last_appearance = Some(1);
         other.player.info.last_appearance_info = Some(vec![1, 2, 3].into_boxed_slice());
         other.player.info.masks = PlayerInfoProt::Appearance as u16;
-        renderer.compute_info(7, &other.player.info, other.player.pathing.coord);
+        renderer.compute_info(Pid::new(7), &other.player.info, other.player.pathing.coord);
         renderer.remove_temporary();
         other.player.info.masks = 0;
         other.player.info.face_entity = Some(42);
@@ -2153,10 +2160,15 @@ mod client_decode_tests {
         other.player.info.orientation_z = Some(CoordGrid::fine(3218, 1));
 
         let mut info = PlayerInfo::new();
-        renderer.cache_low(7, &other.player.info, other.player.pathing.coord);
-        renderer.ready_low(7);
-        let appearance = PlayerInfo::low_appearance(&renderer, &mut active, 7);
-        renderer.write_low_block_for(&mut info.updates, 7, Observer::default(), appearance);
+        renderer.cache_low(Pid::new(7), &other.player.info, other.player.pathing.coord);
+        renderer.ready_low(Pid::new(7));
+        let appearance = PlayerInfo::low_appearance(&renderer, &mut active, Pid::new(7));
+        renderer.write_low_block_for(
+            &mut info.updates,
+            Pid::new(7),
+            Observer::default(),
+            appearance,
+        );
         let mut r = Reader {
             b: &info.updates.data[..info.updates.pos],
             pos: 0,
@@ -2166,7 +2178,7 @@ mod client_decode_tests {
         assert_eq!(r.g1(), 1);
         assert_eq!(r.g2_alt3(), 42);
         assert_eq!(&r.b[r.pos..], &[125, 1, 2, 3]);
-        assert!(renderer.high_block(7).is_empty());
+        assert!(renderer.high_block(Pid::new(7)).is_empty());
     }
 
     #[test]
@@ -2175,9 +2187,13 @@ mod client_decode_tests {
         let mut renderer = PlayerRenderer::new();
         let mut info = EntityMasks::new();
         info.apply_damage(300, 3, 128, u8::MAX, PlayerInfoProt::Damage as u16);
-        renderer.compute_info(7, &info, CoordGrid::new(3222, 0, 3218));
+        renderer.compute_info(Pid::new(7), &info, CoordGrid::new(3222, 0, 3218));
         let mut player_info = PlayerInfo::new();
-        renderer.write_high_block_for(&mut player_info.updates, 7, Observer { pid: 7 });
+        renderer.write_high_block_for(
+            &mut player_info.updates,
+            Pid::new(7),
+            Observer { pid: Pid::new(7) },
+        );
         let bytes = &player_info.updates.data[..player_info.updates.pos];
 
         let mut r = Reader { b: bytes, pos: 0 };
@@ -2192,13 +2208,17 @@ mod client_decode_tests {
         info.damage2_type = info.damage_type;
         info.damage2_current = info.damage_current;
         info.damage2_base = info.damage_base;
-        renderer.compute_info(7, &info, CoordGrid::new(3222, 0, 3218));
+        renderer.compute_info(Pid::new(7), &info, CoordGrid::new(3222, 0, 3218));
         player_info.updates.pos = 0;
         // A bystander's view is the shared block.
-        renderer.write_high_block_for(&mut player_info.updates, 7, Observer { pid: 9 });
+        renderer.write_high_block_for(
+            &mut player_info.updates,
+            Pid::new(7),
+            Observer { pid: Pid::new(9) },
+        );
         assert_eq!(
             &player_info.updates.data[..player_info.updates.pos],
-            renderer.high_block(7),
+            renderer.high_block(Pid::new(7)),
         );
     }
 
@@ -2218,9 +2238,13 @@ mod client_decode_tests {
         info.damage2_current = Some(0);
         info.damage2_base = Some(u8::MAX);
         info.damage2_soak = Some(30000);
-        renderer.compute_info(7, &info, CoordGrid::new(3222, 0, 3218));
+        renderer.compute_info(Pid::new(7), &info, CoordGrid::new(3222, 0, 3218));
         let mut player_info = PlayerInfo::new();
-        renderer.write_high_block_for(&mut player_info.updates, 7, Observer { pid: 7 });
+        renderer.write_high_block_for(
+            &mut player_info.updates,
+            Pid::new(7),
+            Observer { pid: Pid::new(7) },
+        );
         let bytes = &player_info.updates.data[..player_info.updates.pos];
 
         let mut r = Reader { b: bytes, pos: 0 };
@@ -2236,9 +2260,13 @@ mod client_decode_tests {
         renderer.remove_temporary();
         let mut info = EntityMasks::new();
         info.apply_damage(150, 0, 200, u8::MAX, PlayerInfoProt::Damage as u16);
-        renderer.compute_info(7, &info, CoordGrid::new(3222, 0, 3218));
+        renderer.compute_info(Pid::new(7), &info, CoordGrid::new(3222, 0, 3218));
         player_info.updates.pos = 0;
-        renderer.write_high_block_for(&mut player_info.updates, 7, Observer { pid: 7 });
+        renderer.write_high_block_for(
+            &mut player_info.updates,
+            Pid::new(7),
+            Observer { pid: Pid::new(7) },
+        );
         let bytes = &player_info.updates.data[..player_info.updates.pos];
         let mut r = Reader { b: bytes, pos: 0 };
         assert_eq!(r.g1(), 0x2);
@@ -2268,16 +2296,20 @@ mod client_decode_tests {
         info.damage_current = Some(200);
         info.damage_base = Some(u8::MAX);
         info.damage_soak = Some(50);
-        info.damage_source = Some(9);
+        info.damage_source = Some(Pid::new(9));
         info.damage2_type = Some(8);
         info.damage2_taken = Some(0);
         info.damage2_current = Some(200);
         info.damage2_base = Some(u8::MAX);
-        renderer.compute_info(7, &info, CoordGrid::new(3222, 0, 3218));
+        renderer.compute_info(Pid::new(7), &info, CoordGrid::new(3222, 0, 3218));
 
-        let seen = |observer: u16| {
+        let seen = |observer: Pid| {
             let mut player_info = PlayerInfo::new();
-            renderer.write_high_block_for(&mut player_info.updates, 7, Observer { pid: observer });
+            renderer.write_high_block_for(
+                &mut player_info.updates,
+                Pid::new(7),
+                Observer { pid: observer },
+            );
             let bytes = player_info.updates.data[..player_info.updates.pos].to_vec();
             let mut r = Reader { b: &bytes, pos: 0 };
             let mask = r.g1();
@@ -2291,19 +2323,19 @@ mod client_decode_tests {
             assert_eq!(r.pos, bytes.len(), "{observer} reads every byte written");
             (hits, bytes.len())
         };
-        let (taker, len) = seen(7);
+        let (taker, len) = seen(Pid::new(7));
         assert_eq!(
             taker,
             vec![(1, 300, 5, 50, 0, 200), (8, 0, -1, -1, 0, 200)],
             "the receiver sees both bright"
         );
-        let (dealer, dealer_len) = seen(9);
+        let (dealer, dealer_len) = seen(Pid::new(9));
         assert_eq!(
             dealer,
             vec![(1, 300, 5, 50, 0, 200), (-1, -1, -1, -1, 0, 200)],
             "the dealer sees his hit bright, the npc's miss not at all"
         );
-        let (bystander, bystander_len) = seen(11);
+        let (bystander, bystander_len) = seen(Pid::new(11));
         assert_eq!(
             bystander,
             vec![(15, 300, 19, 50, 0, 200), (-1, -1, -1, -1, 0, 200)],
@@ -2319,9 +2351,13 @@ mod client_decode_tests {
         renderer.remove_temporary();
         let mut info = EntityMasks::new();
         info.apply_damage(40, 9, 255, u8::MAX, PlayerInfoProt::Damage as u16);
-        renderer.compute_info(7, &info, CoordGrid::new(3222, 0, 3218));
+        renderer.compute_info(Pid::new(7), &info, CoordGrid::new(3222, 0, 3218));
         let mut player_info = PlayerInfo::new();
-        renderer.write_high_block_for(&mut player_info.updates, 7, Observer { pid: 11 });
+        renderer.write_high_block_for(
+            &mut player_info.updates,
+            Pid::new(7),
+            Observer { pid: Pid::new(11) },
+        );
         let bytes = &player_info.updates.data[..player_info.updates.pos];
         let mut r = Reader { b: bytes, pos: 0 };
         assert_eq!(r.g1(), 0x2);
@@ -2363,9 +2399,13 @@ mod client_decode_tests {
         info.exactmove_begin = Some(5);
         info.exactmove_finish = Some(30);
         info.exactmove_dir = Some(2);
-        renderer.compute_info(7, &info, CoordGrid::new(3222, 0, 3218));
+        renderer.compute_info(Pid::new(7), &info, CoordGrid::new(3222, 0, 3218));
         let mut player_info = PlayerInfo::new();
-        renderer.write_high_block_for(&mut player_info.updates, 7, Observer { pid: 7 });
+        renderer.write_high_block_for(
+            &mut player_info.updates,
+            Pid::new(7),
+            Observer { pid: Pid::new(7) },
+        );
         let bytes = &player_info.updates.data[..player_info.updates.pos];
 
         let mut r = Reader { b: bytes, pos: 0 };
@@ -2436,8 +2476,12 @@ mod client_decode_tests {
         let body = |active: &mut ActivePlayer, renderer: &mut PlayerRenderer| {
             active.generateappearance(17);
             renderer.remove_temporary();
-            renderer.compute_info(1, &active.player.info, active.player.pathing.coord);
-            let bytes = renderer.high_block(1);
+            renderer.compute_info(
+                Pid::new(1),
+                &active.player.info,
+                active.player.pathing.coord,
+            );
+            let bytes = renderer.high_block(Pid::new(1));
             assert_eq!((bytes[0], bytes[1] as usize), (0x20, bytes.len() - 2));
             // The client copies the body in backwards.
             bytes[2..].iter().rev().copied().collect::<Vec<u8>>()
@@ -2494,11 +2538,11 @@ mod client_decode_tests {
         let mut renderer = PlayerRenderer::new();
         let mut active = observer();
         let mut other = observer();
-        other.player.uid = PlayerUid::new("other".into(), 7);
+        other.player.uid = PlayerUid::new("other".into(), Pid::new(7));
         other.player.info.last_appearance = Some(1);
         other.player.info.last_appearance_info = Some(vec![1, 2, 3].into_boxed_slice());
         other.player.info.masks = PlayerInfoProt::Appearance as u16;
-        renderer.compute_info(7, &other.player.info, other.player.pathing.coord);
+        renderer.compute_info(Pid::new(7), &other.player.info, other.player.pathing.coord);
         renderer.remove_temporary();
         other.player.info.masks = 0;
         other.player.info.face_entity = Some(42);
@@ -2506,10 +2550,15 @@ mod client_decode_tests {
         other.player.info.orientation_z = Some(CoordGrid::fine(3218, 1));
 
         let mut info = PlayerInfo::new();
-        renderer.cache_low(7, &other.player.info, other.player.pathing.coord);
-        renderer.ready_low(7);
-        let appearance = PlayerInfo::low_appearance(&renderer, &mut active, 7);
-        renderer.write_low_block_for(&mut info.updates, 7, Observer::default(), appearance);
+        renderer.cache_low(Pid::new(7), &other.player.info, other.player.pathing.coord);
+        renderer.ready_low(Pid::new(7));
+        let appearance = PlayerInfo::low_appearance(&renderer, &mut active, Pid::new(7));
+        renderer.write_low_block_for(
+            &mut info.updates,
+            Pid::new(7),
+            Observer::default(),
+            appearance,
+        );
         let mut r = Reader {
             b: &info.updates.data[..info.updates.pos],
             pos: 0,
@@ -2519,7 +2568,7 @@ mod client_decode_tests {
         assert_eq!(r.g2_alt1(), 0x3000);
         assert_eq!(r.g2(), 42);
         assert_eq!(&r.b[r.pos..], &[3, 3, 2, 1]);
-        assert!(renderer.high_block(7).is_empty());
+        assert!(renderer.high_block(Pid::new(7)).is_empty());
     }
 
     /// 647's hit rules on the 742 layout: the receiver and dealer see a hit
@@ -2533,9 +2582,13 @@ mod client_decode_tests {
             Vec<(i32, i32, i32, i32)>,
             Vec<u8>,
         );
-        fn seen(renderer: &PlayerRenderer, observer: u16) -> Seen {
+        fn seen(renderer: &PlayerRenderer, observer: Pid) -> Seen {
             let mut player_info = PlayerInfo::new();
-            renderer.write_high_block_for(&mut player_info.updates, 7, Observer { pid: observer });
+            renderer.write_high_block_for(
+                &mut player_info.updates,
+                Pid::new(7),
+                Observer { pid: observer },
+            );
             let bytes = player_info.updates.data[..player_info.updates.pos].to_vec();
             let mut r = Reader { b: &bytes, pos: 0 };
             assert_eq!(r.g1(), 0x4, "the hits mask alone");
@@ -2555,26 +2608,26 @@ mod client_decode_tests {
         info.damage_current = Some(200);
         info.damage_base = Some(u8::MAX);
         info.damage_soak = Some(50);
-        info.damage_source = Some(9);
+        info.damage_source = Some(Pid::new(9));
         info.damage2_type = Some(8);
         info.damage2_taken = Some(0);
         info.damage2_current = Some(180);
         info.damage2_base = Some(u8::MAX);
-        renderer.compute_info(7, &info, CoordGrid::new(3222, 0, 3218));
+        renderer.compute_info(Pid::new(7), &info, CoordGrid::new(3222, 0, 3218));
         let bar = vec![(0, 0, 0, 180)];
-        let (taker, bars, _) = seen(&renderer, 7);
+        let (taker, bars, _) = seen(&renderer, Pid::new(7));
         assert_eq!(
             (taker, bars),
             (vec![(1, 300, 5, 50, 0), (8, 0, -1, -1, 0)], bar.clone()),
             "the receiver sees both bright"
         );
-        let (dealer, _, _) = seen(&renderer, 9);
+        let (dealer, _, _) = seen(&renderer, Pid::new(9));
         assert_eq!(
             dealer,
             vec![(1, 300, 5, 50, 0), (-1, -1, -1, -1, 0)],
             "the dealer sees his hit bright, the npc's miss not at all"
         );
-        let (bystander, bars, bytes) = seen(&renderer, 11);
+        let (bystander, bars, bytes) = seen(&renderer, Pid::new(11));
         assert_eq!(
             (bystander, bars),
             (vec![(15, 300, 19, 50, 0), (-1, -1, -1, -1, 0)], bar),
@@ -2582,7 +2635,7 @@ mod client_decode_tests {
         );
         assert_eq!(
             bytes,
-            renderer.high_block(7),
+            renderer.high_block(Pid::new(7)),
             "a bystander gets the shared block"
         );
 
@@ -2593,8 +2646,8 @@ mod client_decode_tests {
         info.damage2_taken = Some(32000);
         info.damage2_soak = Some(30000);
         info.damage2_current = Some(0);
-        renderer.compute_info(7, &info, CoordGrid::new(3222, 0, 3218));
-        let (largest, bars, _) = seen(&renderer, 7);
+        renderer.compute_info(Pid::new(7), &info, CoordGrid::new(3222, 0, 3218));
+        let (largest, bars, _) = seen(&renderer, Pid::new(7));
         assert_eq!(
             (largest, bars),
             (
@@ -2625,14 +2678,14 @@ mod client_decode_tests {
         info.anim_id = Some(TypeId::new(5577));
         info.anim_delay = Some(3);
         two_hits(&mut info);
-        info.damage_source = Some(5);
+        info.damage_source = Some(Pid::new(5));
         info.face_x = Some(3222 * 2 + 1);
         info.face_z = Some(3218 * 2 + 1);
         info.face_entity = Some(0x8000 + 12);
         info.changetype = Some(TypeId::new(4231));
-        renderer.compute_info(9, &info);
+        renderer.compute_info(Nid::new(9), &info);
         let mut npc_info = NpcInfo::new();
-        renderer.write_high_block_for(&mut npc_info.updates, 9, 5);
+        renderer.write_high_block_for(&mut npc_info.updates, Nid::new(9), Pid::new(5));
         let bytes = &npc_info.updates.data[..npc_info.updates.pos];
 
         let mut r = Reader { b: bytes, pos: 0 };
@@ -2686,11 +2739,22 @@ mod client_decode_tests {
         let mut info = NpcInfo::new();
         let here = active.player.pathing.coord;
         let coord = CoordGrid::new(here.x() - 3, 0, here.z() + 5);
-        let mut npc = Npc::new(TypeId::new(4231), 77, coord, 1, VarSet::new([].into_iter()));
+        let mut npc = Npc::new(
+            TypeId::new(4231),
+            Nid::new(77),
+            coord,
+            1,
+            VarSet::new([].into_iter()),
+        );
         npc.pathing.tele = false;
         npc.pathing.jump = true;
-        renderer.cache_low(77, &EntityMasks::new(), coord, 1);
-        info.add(&mut renderer, &mut active, 77, NpcSnapshot::new(&npc, 0));
+        renderer.cache_low(Nid::new(77), &EntityMasks::new(), coord, 1);
+        info.add(
+            &mut renderer,
+            &mut active,
+            Nid::new(77),
+            NpcSnapshot::new(&npc, 0),
+        );
         info.bw.finish(&mut info.buf);
 
         let b = &info.buf.data[..info.buf.pos];
@@ -2704,6 +2768,6 @@ mod client_decode_tests {
         assert_eq!(bits(b, &mut pos, 5), 5, "dz");
         assert_eq!(bits(b, &mut pos, 15), 4231, "type");
         assert_eq!(pos, NpcInfo::BITS_ADD);
-        assert!(active.player.build_area.npcs.contains(77));
+        assert!(active.player.build_area.npcs.contains(Nid::new(77)));
     }
 }

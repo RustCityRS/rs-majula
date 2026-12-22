@@ -32,6 +32,7 @@ use rs_test::names::{BACKPACK, INVENTORY};
 use rs_test::runner;
 use rs_test::server;
 use rs_test::talk::{converse, converse_until, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rs_vm::subject::ScriptSubject;
 
@@ -747,7 +748,7 @@ fn character_creation_starts_unstable_foundations_in_the_cellar() {
         let face = |engine: &Engine| engine.harness_player(pid).unwrap().info.face_entity;
         assert_eq!(
             face(engine),
-            Some(nid),
+            Some(nid.raw()),
             "facing Sir Vant as the cutscene opens"
         );
         let mut ticks: Vec<CutsceneTick> = vec![(
@@ -922,7 +923,11 @@ fn character_creation_starts_unstable_foundations_in_the_cellar() {
             9,
             "still the cutscene's stage until s003 is read"
         );
-        assert_eq!(face(engine), Some(nid), "still facing Sir Vant under s003");
+        assert_eq!(
+            face(engine),
+            Some(nid.raw()),
+            "still facing Sir Vant under s003"
+        );
         // s003 continued. The tick that takes it has the camera back (varc 1007 = 0, with 899
         // still open for its hook), the minimap back and TASK COMPLETE! Talk to Sir Vant, as 2011
         // has them in the frame the box goes (4KO2h2xPtdM @53.7; 8jKH_7To46o @128.7-129.3);
@@ -1189,7 +1194,7 @@ fn cheat(client: &mut HarnessClient, input: &str) {
 
 /// The index of the npc of a type nearest the first harness player (the static world can hold
 /// the same type as a copy, Explorer Jack's house).
-fn npc_nid(engine: &Engine, name: &str) -> u16 {
+fn npc_nid(engine: &Engine, name: &str) -> Nid {
     let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
     let me = engine
         .player_list
@@ -1249,7 +1254,7 @@ fn oploc1(client: &mut HarnessClient, loc: TypeId, x: u16, z: u16) {
 }
 
 /// Op 1 on an npc (OPNPC1).
-fn opnpc1(client: &mut HarnessClient, nid: u16) {
+fn opnpc1(client: &mut HarnessClient, nid: Nid) {
     client.op_npc(1, nid);
 }
 
@@ -1779,7 +1784,7 @@ fn use_on_item(client: &mut HarnessClient, used: (u16, u16), target: (u16, u16))
 }
 
 /// A backpack item used on an npc (OPNPCT).
-fn use_on_npc(client: &mut HarnessClient, obj: u16, slot: u16, nid: u16) {
+fn use_on_npc(client: &mut HarnessClient, obj: u16, slot: u16, nid: Nid) {
     client.op_npc_t(nid, i32::from(INVENTORY) << 16, slot, TypeId::new(obj));
 }
 

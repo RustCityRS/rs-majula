@@ -6,6 +6,7 @@
 #![cfg(all(since_647, before_742))]
 
 use crate::client_packet;
+use rs_util::Nid;
 
 use client_packet::ClientPacket;
 use rs_engine::Engine;
@@ -432,7 +433,7 @@ fn the_ape_atoll_food_heals_2011_s_life_points() {
 }
 
 /// The spawned `name` nearest `near` (any, without it): its nid, tile and level.
-fn spawned(engine: &Engine, name: &str, near: Option<(u16, u16)>) -> Option<(u16, u16, u16, u8)> {
+fn spawned(engine: &Engine, name: &str, near: Option<(u16, u16)>) -> Option<(Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -453,7 +454,7 @@ fn stand_beside(
     client: &mut HarnessClient,
     name: &str,
     near: (u16, u16),
-) -> u16 {
+) -> Nid {
     let (nid, nx, nz, level) =
         spawned(engine, name, Some(near)).unwrap_or_else(|| panic!("{name} is spawned"));
     let (x, z) = walkable_near((nx, nz), level, true);
@@ -714,7 +715,7 @@ fn the_vial_throwers_throw_at_the_demon() {
         }
         let (waymottin, bunkwicket, demon) =
             fighters.expect("Waymottin, Bunkwicket and the jungle demon are there");
-        let uid = |engine: &Engine, nid: u16| engine.get_npc(nid).unwrap().npc.uid;
+        let uid = |engine: &Engine, nid: Nid| engine.get_npc(nid).unwrap().npc.uid;
         let target = uid(engine, demon);
         const THROWS: usize = 8;
         forget_calls();

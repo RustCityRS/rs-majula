@@ -20,7 +20,7 @@ use rs_protocol::network::game::server::cam_forceangle::CamForceangle;
 use rs_protocol::network::game::server::loc_prefetch::LocPrefetch;
 #[cfg(since_647)]
 use rs_protocol::network::game::server::vorbis_sound::VorbisSound;
-use rs_util::{ObjSerial, PlayerUid};
+use rs_util::{Nid, ObjSerial, Pid, PlayerUid};
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptPlayer, ScriptVars};
 use rs_vm::session::ScriptInterface;
@@ -930,7 +930,7 @@ impl ScriptPlayer for ActivePlayer {
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** `ActivePlayer::hit`
     #[cfg(since_530)]
-    fn hit(&mut self, amount: u16, hitmark: u8, soak: u16, healthbar: u8, source: Option<u16>) {
+    fn hit(&mut self, amount: u16, hitmark: u8, soak: u16, healthbar: u8, source: Option<Pid>) {
         self.hit(amount, hitmark, soak, healthbar, source);
     }
 
@@ -1412,7 +1412,7 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** `ActivePlayer::hint_npc`
-    fn hint_npc(&mut self, nid: u16) {
+    fn hint_npc(&mut self, nid: Nid) {
         self.hint_npc(nid);
     }
 
@@ -1432,7 +1432,7 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** `ActivePlayer::hint_player`
-    fn hint_player(&mut self, slot: u16) {
+    fn hint_player(&mut self, slot: Pid) {
         self.hint_player(slot);
     }
 
@@ -1468,7 +1468,7 @@ impl ScriptPlayer for ActivePlayer {
     }
 
     #[cfg(since_530)]
-    fn hint_npc_slot(&mut self, nid: u16, slot: u8, icon: u8, model: Option<TypeId>) {
+    fn hint_npc_slot(&mut self, nid: Nid, slot: u8, icon: u8, model: Option<TypeId>) {
         self.hint_npc_slot(nid, slot, icon, model);
     }
 
@@ -1866,7 +1866,7 @@ impl ScriptPlayer for ActivePlayer {
         priority: QueuePriority,
         delay: u16,
         args: Option<Vec<ScriptArgument>>,
-        source: Option<u16>,
+        source: Option<Pid>,
     ) -> Result<()> {
         self.player
             .state
@@ -2176,7 +2176,7 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** `EnginePlayer::set_interaction`
-    fn set_interaction_npc(&mut self, nid: u16, op: u8) {
+    fn set_interaction_npc(&mut self, nid: Nid, op: u8) {
         let target = InteractionTarget::Npc { nid };
         self.player.set_interaction(target, op, false);
     }
@@ -2198,7 +2198,7 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** `EnginePlayer::set_interaction`
-    fn set_interaction_player(&mut self, pid: u16, op: u8) {
+    fn set_interaction_player(&mut self, pid: Pid, op: u8) {
         let target = InteractionTarget::Player { pid };
         self.player.set_interaction(target, op, false);
     }

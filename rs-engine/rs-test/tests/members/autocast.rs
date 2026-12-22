@@ -23,6 +23,7 @@ use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
 use rs_test::names::com;
 use rs_test::runner;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls};
 use std::sync::Mutex;
@@ -79,7 +80,7 @@ fn xp(engine: &Engine, client: &HarnessClient, stat: usize) -> i32 {
     engine.harness_player(client.pid).unwrap().stats.xp[stat]
 }
 
-fn hp(engine: &Engine, nid: u16) -> u16 {
+fn hp(engine: &Engine, nid: Nid) -> u16 {
     engine.get_npc(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize]
 }
 
@@ -95,7 +96,7 @@ fn no_script_errors(engine: &mut Engine) {
 
 /// A player with `magic` and air and mind runes, standing two tiles west of
 /// an unhurt cow in the field east of Lumbridge castle; returns the cow too.
-fn caster_by_a_cow(engine: &mut Engine, name: &str, magic: u16) -> (HarnessClient, u16) {
+fn caster_by_a_cow(engine: &mut Engine, name: &str, magic: u16) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     engine.cycle();
@@ -140,7 +141,7 @@ fn spellbook(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
 }
 
 /// Cycles until the cow's life points drop or `limit` ticks pass.
-fn until_hit(engine: &mut Engine, nid: u16, before: u16, limit: usize) {
+fn until_hit(engine: &mut Engine, nid: Nid, before: u16, limit: usize) {
     for _ in 0..limit {
         if hp(engine, nid) != before {
             return;

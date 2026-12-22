@@ -8,6 +8,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_test::runner;
 use rs_test::talk::{explore, talk_to};
+use rs_util::Nid;
 #[cfg(before_742)]
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
@@ -19,7 +20,7 @@ static TURN: Mutex<()> = Mutex::new(());
 
 /// A spawn of npc `name`: its nid, and a tile beside it that one step from
 /// the npc reaches (npcs wander).
-fn beside(engine: &Engine, name: &str) -> (u16, u16, u8, u16) {
+fn beside(engine: &Engine, name: &str) -> (Nid, u16, u8, u16) {
     let id = engine
         .cache
         .npcs

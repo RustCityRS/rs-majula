@@ -13,8 +13,9 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
-use rs_test::world;
 use rs_test::talk::{converse, talk_to};
+use rs_test::world;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -72,7 +73,7 @@ fn completed(messages: &[String], task: &str) -> bool {
 
 /// The spawned npc `name` nearest the origin of the list: its nid, level and a walkable tile beside
 /// it.
-fn beside(engine: &Engine, name: &str) -> (u16, u16, u8, u16) {
+fn beside(engine: &Engine, name: &str) -> (Nid, u16, u8, u16) {
     let id = engine
         .cache
         .npcs

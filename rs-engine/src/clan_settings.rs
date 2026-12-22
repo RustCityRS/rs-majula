@@ -1,21 +1,3 @@
-//! Clan Settings, rank changes and invitations at 647 (the clans update of 12
-//! April 2011, as the May 2011 client has it).
-//!
-//! The clan chat tab's "Clan Settings" button opens the `clansettings`
-//! interface (1096). Its Clanmates tab lists the clan's members (the client
-//! builds the list from the clan settings table, [`crate::clan`]); an admin
-//! picks a clanmate with "Show details", sets their rank, job, recruiter and
-//! Rated Clan Wars leader boxes, and presses Save, or Kick. Its Clan Settings
-//! tab holds who can talk, kick and enter, the time zone, the home world and
-//! the recruiting and clan time boxes. Every drop-down entry and button is an
-//! IF_BUTTON1 the server takes natively: the clan commands have no RuneScript
-//! form (`rs-runec` has none).
-//!
-//! A change goes to the database as a [`DbRequest::ClanEdit`], which applies
-//! the rules; what comes back is the clan as it is, and every member of it on
-//! this world is sent its settings table whole again (version 3, never a
-//! delta: [`crate::clan`]).
-
 use crate::active_player::{ActivePlayer, EnginePlayer};
 use crate::clients::client_db::DbRequest;
 use crate::core::{engine, engine_mut};
@@ -26,6 +8,7 @@ use rs_db::{
 };
 use rs_pack::ParamValue;
 use rs_protocol::network::game::server::clansettings_full::ClansettingsFull;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptPlayer};
 
@@ -169,7 +152,7 @@ pub fn button(active: &mut ActivePlayer, op: u8, com: i32, slot: u16) -> bool {
 
 /// The player used the Invite button on another player (IF_BUTTONT's
 /// cousin, OPPLAYERT): `true` if the button is the clan chat's.
-pub fn invite_button(active: &mut ActivePlayer, com: i32, target: u16) -> bool {
+pub fn invite_button(active: &mut ActivePlayer, com: i32, target: Pid) -> bool {
     if parts(com) != (CLAN_CHAT, CHAT_INVITE_BUTTON) {
         return false;
     }
@@ -393,7 +376,7 @@ fn setting(active: &mut ActivePlayer, setting: ClanSetting) {
 
 /// The Invite button used on a player: a clanmate who may recruit asks a
 /// player who is in no clan, who is shown the invitation and the clan.
-fn invite(active: &mut ActivePlayer, target: u16) {
+fn invite(active: &mut ActivePlayer, target: Pid) {
     let Some((clan, me)) = me(active) else {
         return;
     };

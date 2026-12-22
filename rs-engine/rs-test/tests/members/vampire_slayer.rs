@@ -17,6 +17,7 @@ use rs_test::life;
 use rs_test::runner;
 use rs_test::server;
 use rs_test::talk::{converse, explore, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
@@ -62,7 +63,7 @@ fn npc_type(engine: &Engine, name: &str) -> TypeId {
 
 /// A spawn of npc `name`: its nid, and a tile beside it that one step from
 /// the npc reaches.
-fn beside(engine: &Engine, name: &str) -> (u16, u16, u8, u16) {
+fn beside(engine: &Engine, name: &str) -> (Nid, u16, u8, u16) {
     let id = npc_type(engine, name);
     let (nid, nx, y, nz) = engine
         .npc_list
@@ -605,7 +606,7 @@ fn the_coffin_plays_2011s_cutscene() {
         let mut said: Vec<(usize, String)> = Vec::new();
         let mut moves: Vec<(usize, (u16, u8, u8))> = Vec::new();
         let mut looks: Vec<(usize, (u16, u8, u8))> = Vec::new();
-        let mut risen: Option<(usize, u16, u16, u16)> = None;
+        let mut risen: Option<(usize, Nid, u16, u16)> = None;
         // The seqs the player plays, by tick.
         let mut played: Vec<(usize, String)> = Vec::new();
         set_recording(true);

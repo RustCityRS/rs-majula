@@ -11,6 +11,7 @@ use rs_io::js5::compression::decompress;
 use rs_pack::cache::CacheStore;
 use rs_pack::cache::dbrow::DbRowValue;
 use rs_pack::types::{LocAngle, LocLayer, LocShape, ParamValue, ScriptVarType};
+use rs_util::Nid;
 use rs_var::VarSet;
 use rs_ver::TypeId;
 use rs_zone::zone_map::ZoneMap;
@@ -1136,7 +1137,7 @@ impl GameMap {
             let vars = VarSet::new(cache.varns.types.iter().map(|v| v.var_type));
             out.push(ActiveNpc::new(
                 TypeId::new(entry.id),
-                0,
+                Nid::new(0),
                 coord,
                 npc.size,
                 vars,

@@ -10,6 +10,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_test::names::{com, iface};
 use rs_test::runner;
+use rs_util::Pid;
 use rs_ver::TypeId;
 
 fn op_loc1(client: &mut HarnessClient, loc: u16, x: u16, z: u16) {
@@ -20,7 +21,7 @@ fn op_loc2(client: &mut HarnessClient, loc: u16, x: u16, z: u16) {
     client.op_loc(2, x, z, TypeId::from_int(loc as i32));
 }
 
-fn coord(engine: &Engine, pid: u16) -> (u16, u8, u16) {
+fn coord(engine: &Engine, pid: Pid) -> (u16, u8, u16) {
     let c = engine.harness_player(pid).unwrap().pathing.coord;
     (c.x(), c.y(), c.z())
 }

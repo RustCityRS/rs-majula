@@ -28,6 +28,7 @@ use rs_test::runner;
 use rs_test::server;
 #[cfg(all(since_647, before_742))]
 use rs_test::talk::{converse, talk_to};
+use rs_util::Pid;
 use rs_ver::TypeId;
 use std::fs;
 
@@ -102,7 +103,7 @@ fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> (Vec<St
     (said, synths)
 }
 
-fn coord(engine: &Engine, pid: u16) -> (u16, u8, u16) {
+fn coord(engine: &Engine, pid: Pid) -> (u16, u8, u16) {
     let c = engine.harness_player(pid).unwrap().pathing.coord;
     (c.x(), c.y(), c.z())
 }

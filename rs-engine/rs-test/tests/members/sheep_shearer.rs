@@ -16,6 +16,7 @@ use rs_test::runner;
 #[cfg(before_742)]
 use rs_test::talk::settexts;
 use rs_test::talk::{Conversation, converse, explore, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -61,7 +62,7 @@ fn varp(engine: &Engine, name: &str) -> u16 {
 
 /// The npc of type `kind` nearest (x, z): its nid, and a tile beside it that
 /// one step from the npc reaches, so no wall stands between (npcs wander).
-fn beside(engine: &Engine, kind: u16, (x, z): (u16, u16)) -> (u16, u16, u16) {
+fn beside(engine: &Engine, kind: u16, (x, z): (u16, u16)) -> (Nid, u16, u16) {
     let (nid, nx, nz) = engine
         .npc_list
         .npcs
@@ -108,7 +109,7 @@ fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<Strin
     said
 }
 
-fn op_npc1(client: &mut HarnessClient, nid: u16) {
+fn op_npc1(client: &mut HarnessClient, nid: Nid) {
     client.op_npc(1, nid);
 }
 

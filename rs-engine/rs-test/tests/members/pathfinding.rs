@@ -10,6 +10,7 @@ use rs_pack::cache::VarValue;
 use rs_test::runner;
 #[cfg(before_742)]
 use rs_test::server;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::fs;
@@ -18,7 +19,7 @@ fn click(client: &mut HarnessClient, x: u16, z: u16) {
     client.move_gameclick(x, z);
 }
 
-fn route(engine: &Engine, pid: u16) -> Vec<u32> {
+fn route(engine: &Engine, pid: Pid) -> Vec<u32> {
     let pathing = &engine.harness_player(pid).unwrap().pathing;
     (0..=pathing.waypoints.index)
         .rev()

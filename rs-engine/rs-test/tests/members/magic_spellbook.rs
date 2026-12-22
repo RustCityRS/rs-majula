@@ -11,6 +11,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::names::{BACKPACK, com, iface};
 use rs_test::runner;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -60,7 +61,7 @@ fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) {
     }
 }
 
-fn count(engine: &Engine, pid: u16, name: &str) -> u32 {
+fn count(engine: &Engine, pid: Pid, name: &str) -> u32 {
     let obj = id(engine, name);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let backpack = engine.harness_player(pid).unwrap().invs.get(&inv).unwrap();
@@ -71,16 +72,16 @@ fn count(engine: &Engine, pid: u16, name: &str) -> u32 {
         .sum()
 }
 
-fn xp(engine: &Engine, pid: u16) -> i32 {
+fn xp(engine: &Engine, pid: Pid) -> i32 {
     engine.harness_player(pid).unwrap().stats.xp[MAGIC]
 }
 
-fn coord(engine: &Engine, pid: u16) -> (i32, i32) {
+fn coord(engine: &Engine, pid: Pid) -> (i32, i32) {
     let c = engine.harness_player(pid).unwrap().pathing.coord;
     (c.x() as i32, c.z() as i32)
 }
 
-fn set_varp(engine: &mut Engine, pid: u16, name: &str, value: i32) {
+fn set_varp(engine: &mut Engine, pid: Pid, name: &str, value: i32) {
     let varp = engine.cache.varps.get_by_debugname(name).unwrap().id;
     engine
         .harness_player_mut(pid)

@@ -8,18 +8,20 @@ use crate::network::game::server_prot_priority::ServerProtPriority;
 use rs_io::{Packet, PacketFrame};
 #[cfg(since_647)]
 use rs_protocol_macros::server_prot;
+#[cfg(since_647)]
+use rs_util::Pid;
 
 #[cfg(since_647)]
 #[server_prot(MessagePublic, Buffered, VarByte)]
 pub struct MessagePublic<'a> {
-    pub pid: u16,
+    pub pid: Pid,
     pub chat: &'a [u8],
 }
 
 #[cfg(since_647)]
 impl ServerProtMessage for MessagePublic<'_> {
     fn encode(&self, buf: &mut Packet) {
-        buf.p2(self.pid);
+        buf.p2(self.pid.raw());
         buf.pdata(self.chat, 0, self.chat.len());
     }
 

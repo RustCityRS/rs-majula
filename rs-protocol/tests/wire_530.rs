@@ -119,6 +119,7 @@ use rs_protocol::network::game::server::varpbit_small::VarpBitSmall;
 use rs_protocol::network::game::server_prot::ServerProt;
 use rs_protocol::network::game::server_prot_message::ServerProtMessageInfo;
 use rs_protocol::network::game::zone_prot::ZoneProt;
+use rs_util::{Nid, Pid};
 use rs_ver::{ComId, TypeId};
 
 const SIZES: [i8; 256] = [
@@ -624,14 +625,18 @@ fn hint_arrow_has_four_slots_and_no_level_or_range() {
     let npc = HintArrow {
         slot: 1,
         icon: 0,
-        kind: HintArrowKind::Npc { npc_index: 300 },
+        kind: HintArrowKind::Npc {
+            npc_index: Nid::new(300),
+        },
         model_id: TypeId::NULL,
     };
     assert_eq!(encode(&npc), [0x41, 0, 1, 44, 0, 0, 0, 0xFF, 0xFF]);
     let player = HintArrow {
         slot: 0,
         icon: 0,
-        kind: HintArrowKind::Player { player_index: 5 },
+        kind: HintArrowKind::Player {
+            player_index: Pid::new(5),
+        },
         model_id: TypeId::NULL,
     };
     assert_eq!(encode(&player), [10, 0, 0, 5, 0, 0, 0, 0xFF, 0xFF]);
@@ -970,7 +975,7 @@ fn obj_and_loc_packets_match_the_qd_readers() {
         coord: 0x35,
         id: TypeId::new(0x1234),
         count: 0x0102,
-        receiver: 0x0506,
+        receiver: Pid::new(0x0506),
     };
     assert_eq!(encode(&reveal), [0x86, 0x05, 0xCB, 0x02, 0x01, 0x34, 0x12]);
     let count = ObjCount {
@@ -1014,7 +1019,7 @@ fn loc_merge_sends_the_player_as_a_negative_entity() {
         id: TypeId::new(0x1234),
         start: 0x10,
         end: 0x20,
-        pid: 5,
+        pid: Pid::new(5),
         east: -1,
         south: -2,
         west: 1,
@@ -1134,7 +1139,7 @@ fn specific_anims_match_the_530_readers() {
     assert_eq!(SpotanimSpecific::PROT.id(), 56);
     assert_eq!(encode(&spotanim), [1, 2, 4, 3, 0, 5, 0x20, 0, 0xB4, 0x12]);
     let npc = NpcAnimSpecific {
-        npc_uid: 0x0102,
+        npc_uid: Nid::new(0x0102),
         delay: 5,
         seq: 0x1234,
     };

@@ -26,6 +26,7 @@ use rs_engine::harness::HarnessClient;
 use rs_grid::CoordGrid;
 use rs_protocol::network::game::zone_prot::ZoneProt;
 use rs_test::runner;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rs_vm::state::ScriptArgument;
 use rs_vm::subject::ScriptSubject;
@@ -113,8 +114,8 @@ fn watcher(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
 }
 
 /// Two one-tile npcs on different tiles of one ground-level zone: (nid, nid).
-fn two_npcs(engine: &Engine) -> (u16, u16) {
-    let mut first: HashMap<(u16, u16), (u16, CoordGrid)> = HashMap::new();
+fn two_npcs(engine: &Engine) -> (Nid, Nid) {
+    let mut first: HashMap<(u16, u16), (Nid, CoordGrid)> = HashMap::new();
     for npc in engine.npc_list.npcs.iter().flatten() {
         let (coord, nid) = (npc.npc.pathing.coord, npc.npc.uid.nid());
         if coord.y() != 0 || npc.npc.pathing.size != 1 {
@@ -191,7 +192,7 @@ fn an_npc_s_projectile_flies_to_the_npc_its_uid_names() {
                 &Flight {
                     dx,
                     dz,
-                    target: target as i16 + 1,
+                    target: target.raw() as i16 + 1,
                     spotanim,
                     src_height: 25,
                     dst_height: 50,
@@ -263,7 +264,7 @@ fn a_player_s_projectile_flies_to_the_player_its_uid_names() {
                 &Flight {
                     dx,
                     dz,
-                    target: -(victim.pid as i16) - 1,
+                    target: -(victim.pid.raw() as i16) - 1,
                     spotanim,
                     src_height: 40,
                     dst_height: 36,

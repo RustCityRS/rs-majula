@@ -4,6 +4,7 @@ use rs_entity::{MoveStrategy, PathingEntity};
 use rs_grid::CoordGrid;
 use rs_info::{FocusKind, Visibility};
 use rs_pack::types::BlockWalk;
+use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 use rs_vm::engine::ScriptEngine;
 use rs_vm::state::{LocRef, ObjRef};
@@ -18,9 +19,9 @@ use std::borrow::Cow;
 /// tracking operations.
 pub(crate) enum EntityId {
     /// An NPC identified by its NID (NPC slot index).
-    Npc(u16),
+    Npc(Nid),
     /// A player identified by its PID (player slot index).
-    Player(u16),
+    Player(Pid),
 }
 
 impl Engine {

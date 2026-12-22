@@ -80,7 +80,7 @@ impl Engine {
                         if self.postpone_reveal_for_gravestone(coord, id, receiver37) {
                             continue;
                         }
-                        let receiver_pid = self.find_pid_by_user37(receiver37).unwrap_or(0);
+                        let receiver_pid = self.find_pid_by_user37(receiver37).unwrap_or_default();
                         let (x, y, z) = (coord.x(), coord.y(), coord.z());
                         self.zones
                             .zone_mut(x, y, z)

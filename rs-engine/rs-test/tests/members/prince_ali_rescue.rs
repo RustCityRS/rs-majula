@@ -13,6 +13,7 @@ use rs_test::runner;
 use rs_test::talk::explore;
 use rs_test::talk::{converse, talk_to};
 use rs_test::world;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -42,7 +43,7 @@ fn varp(engine: &Engine, name: &str) -> u16 {
 
 /// A spawn of npc `name`: its nid, and a tile beside it that one step from
 /// the npc reaches, so no wall stands between (npcs wander).
-fn beside(engine: &Engine, name: &str) -> (u16, u16, u8, u16) {
+fn beside(engine: &Engine, name: &str) -> (Nid, u16, u8, u16) {
     let id = engine
         .cache
         .npcs

@@ -15,6 +15,8 @@ use rs_inv::Inventory;
 use rs_pack::cache::area::{NO_AREAS, TileAreas};
 use rs_pack::types::{BlockWalk, MoveRestrict, PlayerStat};
 use rs_stat::Stats;
+#[cfg(test)]
+use rs_util::Pid;
 use rs_util::PlayerUid;
 use rs_var::VarSet;
 use rs_ver::{ComId, TypeId};
@@ -1256,7 +1258,7 @@ mod move_speed_tests {
     use std::iter;
 
     fn make_player() -> Player {
-        let uid = PlayerUid::new("test".into(), 1);
+        let uid = PlayerUid::new("test".into(), Pid::new(1));
         let vars = VarSet::new(iter::empty());
         Player::new(uid, CoordGrid::new(3222, 0, 3222), vars, false)
     }
@@ -1380,7 +1382,7 @@ mod move_speed_block_tests {
     use std::iter;
 
     fn make_player() -> Player {
-        let uid = PlayerUid::new("test".into(), 1);
+        let uid = PlayerUid::new("test".into(), Pid::new(1));
         let vars = VarSet::new(iter::empty());
         Player::new(uid, CoordGrid::new(3222, 0, 3222), vars, false)
     }
@@ -1571,7 +1573,7 @@ mod combat_level_tests {
     }
 
     fn player_with(levels: [u8; 7]) -> Player {
-        let uid = PlayerUid::new("test".into(), 1);
+        let uid = PlayerUid::new("test".into(), Pid::new(1));
         let varps = VarSet::new(iter::empty());
         let mut player = Player::new(uid, CoordGrid::new(3222, 0, 3222), varps, false);
         // [Attack, Defence, Strength, Hitpoints, Ranged, Prayer, Magic]
@@ -1659,7 +1661,7 @@ mod afk_zone_tests {
     /// once the player leaves them, like 2004scape's `zonesAfk()`.
     #[test]
     fn zones_afk_after_1000_ticks_in_place() {
-        let uid = PlayerUid::new("test".into(), 1);
+        let uid = PlayerUid::new("test".into(), Pid::new(1));
         let varps = VarSet::new(iter::empty());
         let mut player = Player::new(uid, CoordGrid::new(3222, 0, 3222), varps, false);
 
@@ -1685,7 +1687,7 @@ mod afk_zone_tests {
     /// keeps it.
     #[test]
     fn only_a_real_jump_drops_the_zone_left() {
-        let uid = PlayerUid::new("test".into(), 1);
+        let uid = PlayerUid::new("test".into(), Pid::new(1));
         let varps = VarSet::new(iter::empty());
         let mut player = Player::new(uid, CoordGrid::new(3222, 0, 3222), varps, false);
         player.update_afk_zones();
@@ -1708,12 +1710,12 @@ mod interaction_tests {
     use super::*;
     use crate::interaction::InteractionTarget;
     use rs_pack::types::{LocAngle, LocLayer, LocShape};
-    use rs_util::{LocSerial, ObjSerial};
+    use rs_util::{LocSerial, Nid, ObjSerial};
     use rs_vm::trigger::ServerTriggerType;
     use std::iter;
 
     fn make_player() -> Player {
-        let uid = PlayerUid::new("test".into(), 1);
+        let uid = PlayerUid::new("test".into(), Pid::new(1));
         let vars = VarSet::new(iter::empty());
         Player::new(uid, CoordGrid::new(3222, 0, 3222), vars, false)
     }
@@ -1780,7 +1782,7 @@ mod interaction_tests {
     fn set_interaction_npc_has_no_subject_type() {
         let mut p = make_player();
         p.set_interaction(
-            InteractionTarget::Npc { nid: 5 },
+            InteractionTarget::Npc { nid: Nid::new(5) },
             ServerTriggerType::ApNpc1 as u8,
             true,
         );
@@ -1791,7 +1793,7 @@ mod interaction_tests {
     fn set_interaction_player_has_no_subject_type() {
         let mut p = make_player();
         p.set_interaction(
-            InteractionTarget::Player { pid: 2 },
+            InteractionTarget::Player { pid: Pid::new(2) },
             ServerTriggerType::ApPlayer1 as u8,
             true,
         );
@@ -2454,7 +2456,7 @@ mod energy_tests {
     use std::iter;
 
     fn make_player() -> Player {
-        let uid = PlayerUid::new("test".into(), 1);
+        let uid = PlayerUid::new("test".into(), Pid::new(1));
         let vars = VarSet::new(iter::empty());
         Player::new(uid, CoordGrid::new(3222, 0, 3222), vars, false)
     }

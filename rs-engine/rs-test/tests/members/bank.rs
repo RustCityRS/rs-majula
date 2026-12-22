@@ -21,6 +21,9 @@ use rs_protocol::network::game::server_prot::ServerProt;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_test::server;
+#[cfg(since_742)]
+use rs_util::Nid;
+use rs_util::Pid;
 use rs_ver::TypeId;
 
 const BANK: u16 = 762;
@@ -74,7 +77,7 @@ fn scripts(packets: &[(u16, Vec<u8>)]) -> Vec<i32> {
         .collect()
 }
 
-fn count(engine: &Engine, pid: u16, inv: &str, obj: u16) -> i32 {
+fn count(engine: &Engine, pid: Pid, inv: &str, obj: u16) -> i32 {
     let id = engine.cache.invs.get_by_debugname(inv).unwrap().id;
     let inv = engine.harness_player(pid).unwrap().invs.get(&id).unwrap();
     (0..inv.capacity as u16)
@@ -85,7 +88,7 @@ fn count(engine: &Engine, pid: u16, inv: &str, obj: u16) -> i32 {
 }
 
 /// The backpack slot holding `obj`.
-fn slot_of(engine: &Engine, pid: u16, obj: u16) -> u16 {
+fn slot_of(engine: &Engine, pid: Pid, obj: u16) -> u16 {
     let id = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let inv = engine.harness_player(pid).unwrap().invs.get(&id).unwrap();
     (0..inv.capacity as u16)
@@ -915,7 +918,7 @@ fn at_box(
     engine: &mut Engine,
     client: &mut HarnessClient,
     act: impl Fn(&mut HarnessClient),
-    done: impl Fn(&Engine, u16, &[(u16, Vec<u8>)]) -> bool,
+    done: impl Fn(&Engine, Pid, &[(u16, Vec<u8>)]) -> bool,
 ) -> Vec<(u16, Vec<u8>)> {
     let (_, x, z) = DEPOSIT_BOX;
     let mut packets = Vec::new();
@@ -1183,7 +1186,7 @@ fn is_open(engine: &Engine, client: &HarnessClient, iface: u16) -> bool {
 
 /// The npc standing on `x`,`z` (level 0): a teller behind a booth.
 #[cfg(since_742)]
-fn teller_at(engine: &Engine, x: u16, z: u16) -> u16 {
+fn teller_at(engine: &Engine, x: u16, z: u16) -> Nid {
     engine
         .npc_list
         .npcs

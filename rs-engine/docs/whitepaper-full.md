@@ -1432,8 +1432,8 @@ serializes it to a binary blob, and fires a `DbRequest::Save` and an `EtherOutbo
 
 ```rust
 // rs-engine/src/engine.rs:1996-2018 (condensed)
-pub fn emergency_remove_player(&mut self, pid: u16) {
-    if let Some(active) = self.player_list.players[pid as usize].as_ref() {
+pub fn emergency_remove_player(&mut self, pid: Pid) {
+    if let Some(active) = self.player_list.players[pid.index()].as_ref() {
         let user37 = active.uid().username37();
         let username = active.uid().username();
         if let Some(tx) = &self.db_tx {
@@ -2040,17 +2040,17 @@ classDiagram
     }
     class PlayerList {
         +players: Vec~Option~ActivePlayer~~
-        +processing: HashTable~u16~
+        +processing: HashTable~Pid~
         -node_map: Vec~usize~
-        -cursor: u16
-        -pid_scratch: Vec~u16~
+        -cursor: Pid
+        -pid_scratch: Vec~Pid~
     }
     class NpcList {
         +npcs: Vec~Option~ActiveNpc~~
-        +processing: HashTable~u16~
+        +processing: HashTable~Nid~
         -node_map: Vec~usize~
-        -cursor: u16
-        -nid_scratch: Vec~u16~
+        -cursor: Nid
+        -nid_scratch: Option~NpcOrder~
     }
     class ActivePlayer {
         +player: Player
@@ -2078,25 +2078,25 @@ player variant. Capacities are compile-time constants: `MAX_PLAYERS = 2048`,
 ```rust
 pub struct PlayerList {
     pub players: Vec<Option<ActivePlayer>>, // fixed-capacity slab, indexed by pid
-    pub processing: HashTable<u16>,         // intrusive list giving iteration order
+    pub processing: HashTable<Pid>,         // intrusive list giving iteration order
     node_map: Vec<usize>,                   // pid -> HashTable handle, for O(1) unlink
-    cursor: u16,                            // free-id allocation cursor (last assigned)
-    pid_scratch: Vec<u16>,                  // reusable pid snapshot buffer
+    cursor: Pid,                            // free-id allocation cursor (last assigned)
+    pid_scratch: Vec<Pid>,                  // reusable pid snapshot buffer
 }
 ```
 
 - **`players` — the slab.** A `Vec<Option<ActivePlayer>>` of exactly
   `MAX_PLAYERS` slots, allocated once in `PlayerList::new` via
   `resize_with(MAX_PLAYERS, || None)` (`engine.rs:223`). The *index is the
-  pid*. `Some` = occupied, `None` = free. Direct `players[pid as usize]`
+  pid*. `Some` = occupied, `None` = free. Direct `players[pid.index()]`
   indexing is O(1) and never reallocates, so `&mut` borrows of a player are a
   single bounds-checked array access — the engine relies on this throughout
-  (e.g. `runescript_execute_script_player` indexes `self.player_list.players[pid]`
+  (e.g. `runescript_execute_script_player` indexes `self.player_list.players[pid.index()]`
   directly, `engine.rs:1082`). This mirrors the Java server's fixed
   `Player[2048]` "world list" but with Rust's `Option` encoding occupancy in
   the niche of the slot rather than a parallel boolean array.
 
-- **`processing` — the intrusive iteration order.** A `HashTable<u16>`
+- **`processing` — the intrusive iteration order.** A `HashTable<Pid>`
   (an intrusive doubly-linked hash list, §2.3) holding the pids that should be
   *processed* this tick, in insertion order. The slab gives random access; the
   hash table gives an ordered, cheaply-mutable traversal set. `count()` returns
@@ -2149,10 +2149,10 @@ which reduces the chance a client confuses a departed player with a freshly
 joined one occupying the same pid in the same tick window.
 
 `PlayerUid` packs the pid into its low 11 bits: `(username37 << 11) | (pid &
-0x7FF)` (`rs-util/src/player_uid.rs:15`), so `pid()` is `self.0 & 0x7FF`
-(`player_uid.rs:62`) — 11 bits hold 0..2047, exactly `MAX_PLAYERS`. `NpcUid`
-packs `(id << 16) | nid` (`rs-util/src/npc_uid.rs:14`); `nid()` is the low 16 bits
-(`npc_uid.rs:55`), `id()` the high 16 (the NPC *type*, so morphing an NPC keeps
+0x7FF)` (`rs-util/src/player_uid.rs:16`), so `pid()` is `self.0 & 0x7FF`
+(`player_uid.rs:63`) — 11 bits hold 0..2047, exactly `MAX_PLAYERS`. `NpcUid`
+packs `(id << 16) | nid` (`rs-util/src/npc_uid.rs:16`); `nid()` is the low 16 bits
+(`npc_uid.rs:57`), `id()` the high 16 (the NPC *type*, so morphing an NPC keeps
 its nid but changes its id — see §6).
 
 #### 2.3 `HashTable<T>` — the intrusive processing list
@@ -2188,13 +2188,13 @@ removal). To avoid allocating that snapshot `Vec<u16>` every tick,
 `PlayerList` keeps a reusable `pid_scratch` buffer:
 
 ```rust
-pub fn take_pids(&mut self) -> Vec<u16> {
+pub fn take_pids(&mut self) -> Vec<Pid> {
     let mut v = std::mem::take(&mut self.pid_scratch); // steal the allocation
     v.clear();
     v.extend(self.processing.iter().copied());          // refill in processing order
     v
 }
-pub fn put_pids(&mut self, v: Vec<u16>) { self.pid_scratch = v; } // give it back
+pub fn put_pids(&mut self, v: Vec<Pid>) { self.pid_scratch = v; } // give it back
 ```
 
 (`engine.rs:238`, `engine.rs:246`). The caller `take`s the buffer, iterates the
@@ -2213,7 +2213,7 @@ flowchart LR
       s3["[3] Some(P)"]
       sN["[2047] None"]
     end
-    subgraph proc["processing: HashTable&lt;u16&gt;  (intrusive order)"]
+    subgraph proc["processing: HashTable&lt;Pid&gt;  (intrusive order)"]
       n1["node→pid 1"] --> n3["node→pid 3"]
     end
     nm["node_map[pid] → HashTable handle"]
@@ -2837,14 +2837,14 @@ re-hashing. In `PlayerList` (`engine.rs:213`) and `NpcList` (`engine.rs:287`):
 ```rust
 pub struct PlayerList {
     pub players: Vec<Option<ActivePlayer>>, // dense array indexed by pid
-    pub processing: HashTable<u16>,         // key (e.g. user37) -> pid, in processing order
+    pub processing: HashTable<Pid>,         // key (e.g. user37) -> pid, in processing order
     node_map: Vec<usize>,                   // pid -> HashTable handle
-    cursor: u16,                            // round-robin pid allocator
-    pid_scratch: Vec<u16>,                  // reusable snapshot buffer
+    cursor: Pid,                            // round-robin pid allocator
+    pid_scratch: Vec<Pid>,                  // reusable snapshot buffer
 }
 ```
 
-`add(pid, active, key)` (`engine.rs:256`) does three writes: store the active entity in the dense `players[pid]` slot,
+`add(pid, active, key)` (`engine.rs:256`) does three writes: store the active entity in the dense `players[pid.index()]` slot,
 `put(key, pid)` into `processing` (capturing the returned handle), and record `node_map[pid] = handle`. `remove(pid)` (
 `engine.rs:263`) then unlinks in O(1) **by handle** — `self.processing.unlink(self.node_map[pid])` — with no need to
 recompute the hash or re-find the chain node. This two-level scheme (dense `Vec` for payload + `HashTable` for ordered
@@ -2852,7 +2852,7 @@ membership + `node_map` for handle lookup) is the Rust equivalent of the referen
 pointers, achieving the same O(1) splice-out while keeping the payload in a flat, cache-friendly array indexed by the
 wire `pid`/`nid`.
 
-A plain `std::HashMap<i64, u16>` would lose the deterministic ordering entirely (its iteration order is randomised
+A plain `std::HashMap<i64, Pid>` would lose the deterministic ordering entirely (its iteration order is randomised
 per-process by the default hasher) and would not yield a stable handle for O(1) removal. The deterministic order matters
 because **player/NPC processing order is observable** — script side effects, combat resolution, and info-block ordering
 can depend on it, and the reference server's order must be matched tick-for-tick.
@@ -2862,7 +2862,7 @@ can depend on it, and the reference server's order must be matched tick-for-tick
 The processing-order snapshot is taken via `take_pids` (`engine.rs:238`) / `take_nids` (`engine.rs:311`):
 
 ```rust
-pub fn take_pids(&mut self) -> Vec<u16> {
+pub fn take_pids(&mut self) -> Vec<Pid> {
     let mut v = std::mem::take(&mut self.pid_scratch); // steal the reusable buffer
     v.clear();
     v.extend(self.processing.iter().copied());          // ordered snapshot
@@ -2882,14 +2882,14 @@ mirrors the engine-wide allocation discipline noted in the perf roadmap — the 
 sequenceDiagram
     participant Phase as player phase
     participant PL as PlayerList
-    participant HT as processing: HashTable<u16>
+    participant HT as processing: HashTable<Pid>
     Phase->>PL: take_pids()
     PL->>PL: mem::take(pid_scratch), then clear
     PL->>HT: iter().copied()  (bucket-ordered)
     HT-->>PL: 5, 13, 2, ...
-    PL-->>Phase: Vec<u16> snapshot (owned)
+    PL-->>Phase: Vec<Pid> snapshot (owned)
     loop for pid in snapshot
-        Phase->>PL: players[pid] -> process
+        Phase->>PL: players[pid.index()] -> process
         Note over Phase,PL: may emergency-remove(pid):<br/>processing.unlink(node_map[pid])
     end
     Phase->>PL: put_pids(buf)  // recycle allocation
@@ -3505,8 +3505,8 @@ Three deliberate choices:
 ```rust
 pub struct Zone {
     pub coord: ZoneCoordGrid,
-    pub players: Vec<u16>,   // PIDs present
-    pub npcs: Vec<u16>,      // NPC indices present
+    pub players: Vec<Pid>,   // PIDs present
+    pub npcs: Vec<Nid>,      // NPC indices present
     pub locs: Vec<Loc>,      // map objects / scenery
     pub objs: Vec<Obj>,      // ground items
     events: Vec<ZoneEvent>,  // pending, this-tick only
@@ -3960,14 +3960,14 @@ PlayerUid bit layout (u128)
 `pid()` masks the low 11 bits → range `0..=2047`, which is exactly
 `MAX_PLAYERS = 2048` (`build.rs:4`). `username37()` shifts right 11 to recover
 the hash, decodable back to a string via `username()`/`screen_name()`
-(`player_uid.rs:73,88`). Packing identity *and* slot in one value lets the engine
+(`player_uid.rs:74,89`). Packing identity *and* slot in one value lets the engine
 carry "who and where" in a single comparison; the base37 hash is also how
 receiver-only objs are matched to a player (`find_pid_by_user37`).
 
 `NpcUid(u32)` packs the NPC **type id** in the high 16 bits and the **slot
 index** (`nid`) in the low 16 bits: `packed = (id << 16) | nid`
-(`npc_uid.rs:27`). `nid()` is a direct index into the engine's NPC array
-(`npcs[nid as usize]`), bounded by `MAX_NPCS = 8192` (`build.rs:6`). Storing the
+(`npc_uid.rs:29`). `nid()` is a direct index into the engine's NPC array
+(`npcs[nid.index()]`), bounded by the revision's `MAX_NPCS`. Storing the
 type id in the UID is what makes `Npc::reset_pathing_entity(respawn=true)` able to
 *restore the original type* after a polymorph: `self.uid = NpcUid::new(self.base_type, self.uid.nid())`
 (`npc.rs:238`) rebuilds the UID from the immutable `base_type` while keeping the
@@ -4423,12 +4423,11 @@ restore.
 
 `BuildArea` (`build.rs:133`) is each player's view of the world: which zones are
 loaded/active, which players and NPCs are in range, cached appearance clocks, and
-a *dynamic* view distance. It contains two `IdBitSet`s (`players`, `npcs`) and a
-boxed `[u64; MAX_PLAYERS]` appearance-clock cache.
+a *dynamic* view distance. It holds `players: IdBitSet<Pid>`, `npcs: IdBitSet<Nid>` and
+a boxed `[u32; MAX_PLAYERS]` appearance-clock cache.
 
-`IdBitSet` (`build.rs:13`) is a hybrid: a `Vec<u32>` bit vector for O(1)
-membership (`contains`/`insert`/`remove` via raw-pointer word arithmetic,
-`build.rs:38-54`) plus a `Vec<u16> ids` insertion-ordered list for iteration. The
+`IdBitSet<T>` uses a `Vec<u32>` bit vector for O(1) membership checks and a
+`Vec<T>` to iterate over slots in insertion order. The
 unusual `remove_bit` + `retain_bits` pair (`build.rs:84,93`) lets the engine bulk
 clear bits during a rebuild and reconcile the ordered list afterward in one pass,
 and `swap_ids` (`build.rs:104`) hands the list out for iteration without copying
@@ -5435,9 +5434,10 @@ arrays indexed by the `bool`/operand selector, used throughout `util.rs` to pick
 ### 9. UID encoding — packing entity identity onto the operand stack
 
 Because the operand stack holds only `i32`s, entity identity must be packable into integers.
-Two packed UID types do this.
+The slot types `Pid` and `Nid` in `rs-util` each wrap a `u16`. The packed UIDs below combine a slot
+with the player name hash or the NPC type ID.
 
-**`NpcUid`** (`rs-util/src/npc_uid.rs:14`) packs a `u32` as `(id << 16) | nid`:
+**`NpcUid`** (`rs-util/src/npc_uid.rs:16`) packs a `u32` as `(id << 16) | nid`:
 
 ```
 NpcUid  (u32)
@@ -5448,12 +5448,12 @@ NpcUid  (u32)
 ```
 
 `id()` returns the upper 16 bits — the NPC *type* (config/definition) — and `nid()` the lower
-16 bits — the slot index into the engine's NPC array (`npc_uid.rs:45`, `npc_uid.rs:55`;
+16 bits — the slot index into the engine's NPC array (`npc_uid.rs:47`, `npc_uid.rs:57`;
 `MAX_NPCS = 8192`). Packing the type alongside the index lets a script both index the live
-NPC (`npcs[nid]`) and validate it is still the *same kind* of NPC, catching the case where the
+NPC (`npcs[nid.index()]`) and validate it is still the *same kind* of NPC, catching the case where the
 slot was recycled to a different NPC since the UID was captured.
 
-**`PlayerUid`** (`rs-util/src/player_uid.rs:15`) packs a `u128` as `(username37 << 11) | (pid & 0x7FF)`:
+**`PlayerUid`** (`rs-util/src/player_uid.rs:16`) packs a `u128` as `(username37 << 11) | (pid & 0x7FF)`:
 
 ```
 PlayerUid  (u128)
@@ -5465,8 +5465,8 @@ PlayerUid  (u128)
 
 The low **11 bits** are the player index (`0..=2047`, since `MAX_PLAYERS = 2048`), and the
 upper bits are the base37-encoded username hash (`player_uid.rs:33`). `pid()` masks `& 0x7FF`
-(`player_uid.rs:62`); `username37()` shifts right 11 (`player_uid.rs:52`) and can be decoded
-back to a display name via `username()`/`screen_name()` (`player_uid.rs:73`/`88`). Embedding
+(`player_uid.rs:63`); `username37()` shifts right 11 (`player_uid.rs:53`) and can be decoded
+back to a display name via `username()`/`screen_name()` (`player_uid.rs:74`/`89`). Embedding
 the username hash (not just the slot) makes the UID *identity-stable*: a script can verify
 the player in slot `pid` is still the same human, since slots are reused across logins. The
 base37 hash is the classic RuneScape username encoding, preserved here for wire and
@@ -5484,7 +5484,7 @@ exact loc or obj and read it as it is now rather than as it was when captured.
 
 Multi-result opcodes (`npc_findnext`, `loc_find`, hunt) materialize a result set once and
 then walk a cursor. The four iterator-state structs (`iterators.rs:14`–`48`) each hold a
-`Vec` of refs (`NpcRef`/`LocRef`/`ObjRef` or bare `pid` `u16` for players) plus a `cursor:
+`Vec` of refs (`NpcRef`/`LocRef`/`ObjRef` or `Pid` for players) plus a `cursor:
 usize`. They are stored in the corresponding `ScriptState` fields (`state.rs:67`–`70`). The
 collection functions live in `iterators.rs`: zone collectors (`npc_zone`/`loc_zone`/`obj_zone`,
 `iterators.rs:62`/`69`/`87`) call `engine::<E>().get_zone_*`, and distance searches
@@ -7620,11 +7620,11 @@ for the `fits()` check.
 ### 11. The per-observer viewport — `BuildArea` and `IdBitSet`
 
 Each observer owns a `BuildArea` (`build.rs:133-146`) holding two `IdBitSet`s — `players` and `npcs` — that are the
-*tracked* sets (entities the client already knows about). `IdBitSet` (`build.rs:13-126`) pairs a `Vec<u32>` bit vector (
-O(1) `contains`/`insert`/`remove_bit` via word-indexed bit ops) with an ordered `Vec<u16>` id list for iteration. The
+*tracked* sets (entities the client already knows about). `IdBitSet<T>` pairs a `Vec<u32>` bit vector (
+O(1) `contains`/`insert`/`remove_bit` via word-indexed bit ops) with an ordered `Vec<T>` slot list for iteration. The
 hot encode loop uses three of its operations cleverly:
 
-* **`swap_ids`** (`build.rs:104-106`) pointer-swaps the id list into the encoder's reusable `tracked: Vec<u16>` (no
+* **`swap_ids`** (`build.rs:104-106`) pointer-swaps the id list into the encoder's reusable `tracked: Vec<Pid>` or `Vec<Nid>` (no
   copy) so iteration happens on the encoder while the bit vector stays in the build area for `contains`/`remove_bit`.
 * **`remove_bit`** (O(1)) clears a tracked entity's bit during the loop without the O(n) list splice.
 * **`retain_bits`** (`build.rs:93-97`) reconciles the id list against the bit vector *once* after the loop, turning N
@@ -11355,7 +11355,7 @@ flowchart LR
 Per-entity phase loops must iterate a *stable owned snapshot* of the processing order so that scripts can
 emergency-remove the current entity mid-iteration without invalidating the iterator. The naive way (`pids()` at
 `engine.rs:278`) collects a fresh `Vec` every call. The hot path instead uses `take_pids`/`put_pids` (
-`engine.rs:238/246`): `take_pids` does `std::mem::take` on a `pid_scratch: Vec<u16>` that was reserved to `MAX_PLAYERS`
+`engine.rs:238/246`): `take_pids` does `std::mem::take` on a `pid_scratch: Vec<Pid>` that was reserved to `MAX_PLAYERS`
 capacity at construction (`engine.rs:230`), `clear`s it, and refills it from `processing.iter()` — reusing the same
 backing allocation every tick. `put_pids` hands it back. `NpcList` has the identical `nid_scratch` pair (
 `engine.rs:311/319`). Five phases (input, npc, player, info, output) share this idiom, so across a full tick the
@@ -11446,7 +11446,7 @@ as pointers — giving GC-free O(1) removal, LIFO slot reuse with no shrink, and
   constant-time deletion from the processing order with no scan. It is constructed with 8 buckets for both player and
   NPC processing lists (`engine.rs:227`, `:301`).
 
-This two-level scheme (dense `Vec<Option<_>>` payload + ordered `HashTable<u16>` membership + `node_map` reverse index)
+This two-level scheme (dense `Vec<Option<_>>` payload + ordered `HashTable<Pid>` or `HashTable<Nid>` membership + `node_map` reverse index)
 is what lets the per-phase snapshot be both *ordered* and *O(1)-mutable* mid-iteration.
 
 #### BTreeMap for time-ordered events
@@ -12112,7 +12112,7 @@ substitute `debug_assert!` for the elided bounds check.
 | `rs-vm/src/util.rs:553`                        | `name.as_bytes_mut()` in-place ASCII fold                               | string is owned; transform is byte-length-preserving     | invalid UTF-8 in an owned `String`    |
 | `rs-info/src/renderer.rs:106-193`              | `write_unaligned` into `Slot.data: [u8;8]`                              | every encoder writes ≤8 bytes into the fixed buffer      | OOB write past the slot               |
 | `rs-info/src/renderer.rs:58, 314-525, 759-871` | `get_unchecked[_mut](pid/nid)` into `fixed`/`appearances`/`high_blocks` | `pid<2048` / `nid<8192` by slab construction             | OOB into per-entity arrays            |
-| `rs-entity/src/build.rs:39-96, 338-350`        | `IdBitSet` / appearance-clock raw word ops                              | `id>>5` within the fixed bit-vector                      | OOB bitset word access                |
+| `rs-entity/src/build.rs:380-388`               | Appearance clock reads and writes                                       | `pid.index() < MAX_PLAYERS`                             | OOB appearance clock access           |
 | `rs-entity/src/loc.rs:132,141,153`             | `transmute` 5-/2-bit field → `LocShape`/`LocAngle`/`LocLayer`           | bits came from a value packed *from* a valid enum        | invalid enum discriminant             |
 | `rs-engine/src/engine.rs:2737-2811, 4554-4820` | `transmute::<u8, LocShape/Angle/Layer>`                                 | decoded map/script value is a valid discriminant         | invalid enum discriminant             |
 | `rs-engine/src/engine.rs:4380-4382`            | `get_inv_pair_mut` split-borrow via two `*mut Inventory`                | `assert_ne!(a,b)` ⇒ disjoint map slots                   | aliasing `&mut` to one inv (UB)       |
@@ -12464,7 +12464,7 @@ per-character tests (`userhash_single_char_letters` `base37.rs:333`, `userhash_s
 round-trip (`userhash_max_length_name` `:351`).
 
 This hash is the keying primitive for the entire social layer and the player slab. `PlayerUid` (
-`rs-util/src/player_uid.rs:15`) packs it as `(to_userhash(name) << 11) | (pid & 0x7FF)` (`player_uid.rs:33`), reserving 11
+`rs-util/src/player_uid.rs:16`) packs it as `(to_userhash(name) << 11) | (pid & 0x7FF)` (`player_uid.rs:33`), reserving 11
 bits for the 0–2047 player index (exactly `MAX_PLAYERS`) and the upper bits for the name hash. Friend/ignore lists,
 private messages, and the cross-world ether protocol (§24) all transmit the `u64` base-37 hash, never the string — so
 the encoding must match the client's and the reference's byte-for-byte or social lookups silently miss.
@@ -13433,7 +13433,7 @@ bitmask: `MODAL_MAIN = 1, MODAL_CHAT = 2, MODAL_SIDE = 4, MODAL_TUT = 8` (with
 
 **nid (npc index)** — The 16-bit slot index of an npc in the fixed `npcs[MAX_NPCS]` slab
 (`MAX_NPCS = 8192`). It is the low 16 bits of an `NpcUid` and a direct array index
-(`rs-util/src/npc_uid.rs:55`).
+(`rs-util/src/npc_uid.rs:57`).
 
 **node / world** — A single world process. Its `node_id` is a `u8` CLI arg (default 10,
 `rs-server/src/main.rs:136`); the world number shown to clients is `node_id - 10`, and ports
@@ -13442,7 +13442,7 @@ Multiple nodes joined by the ether form a *cluster* (section 24, 25).
 
 **npc (non-player character)** — A server-controlled mobile entity. Identified by `nid`
 (slot) and `id` (type), packed together in an `NpcUid = (id << 16) | nid`
-(`rs-util/src/npc_uid.rs:27`). A "morph" keeps the `nid` but changes the `id`. NPCs are
+(`rs-util/src/npc_uid.rs:29`). A "morph" keeps the `nid` but changes the `id`. NPCs are
 processed in the third tick phase; their AI runs RuneScript triggers (hunt, mode, ai-spawn).
 
 **obj (ground object / item-on-ground)** — A dropped/spawned item lying on a tile (distinct
@@ -13480,7 +13480,7 @@ for timing and `catch_unwind` panic isolation (section 5, 5b).
 
 **pid (player index)** — The 11-bit slot index of a player in the fixed `players[MAX_PLAYERS]`
 slab (`MAX_PLAYERS = 2048`, so `0..=2047` exactly fills 11 bits). It is the low 11 bits of a
-`PlayerUid` (`& 0x7FF`, `rs-util/src/player_uid.rs:62`) and the direct slab index. Iteration
+`PlayerUid` (`& 0x7FF`, `rs-util/src/player_uid.rs:63`) and the direct slab index. Iteration
 order over pids is the canonical "PID order" preserved for client fidelity.
 
 **player** — A human-controlled entity. Identified by `pid` (slot) and a base37 username,
@@ -13489,7 +13489,7 @@ packed into a `PlayerUid = (username37 << 11) | (pid & 0x7FF)`. Stored as
 a boxed `ClientHandle` (network endpoints).
 
 **PlayerUid** — The packed player identity: a `u128` = `(username37 << 11) | (pid & 0x7FF)`
-(`rs-util/src/player_uid.rs:15`). `pid()` returns the low 11 bits; `username37()` the upper
+(`rs-util/src/player_uid.rs:16`). `pid()` returns the low 11 bits; `username37()` the upper
 base37 hash, decodable back to the name. Used wherever a player must be named stably in
 scripts/queues/interactions independent of slot reuse.
 

@@ -20,6 +20,7 @@ use rs_pack::ParamValue;
 use rs_pack::types::{NpcStat, WearPos};
 use rs_test::names::BACKPACK;
 use rs_test::runner;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 use std::fs;
@@ -127,7 +128,7 @@ fn arm(engine: &mut Engine, weapon: &str, bolts: &str) -> HarnessClient {
 }
 
 /// A field cow two squares east of the player, kept alive for the fight.
-fn cow_in_range(engine: &mut Engine, client: &HarnessClient) -> u16 {
+fn cow_in_range(engine: &mut Engine, client: &HarnessClient) -> Nid {
     let (nid, x, z) = engine
         .npc_list
         .npcs
@@ -154,7 +155,7 @@ fn cow_in_range(engine: &mut Engine, client: &HarnessClient) -> u16 {
 fn shoot(
     engine: &mut Engine,
     client: &mut HarnessClient,
-    nid: u16,
+    nid: Nid,
     ticks: i32,
 ) -> (Vec<i32>, Vec<String>) {
     let attack = varp(engine, client, COM_ATTACKANIM);

@@ -429,9 +429,9 @@ impl Engine {
         protect: bool,
         force: bool,
     ) -> Option<ScriptState> {
-        let pid = uid.pid() as usize;
+        let pid = uid.pid();
         if !force && protect {
-            if let Some(active) = &mut self.player_list.players[pid] {
+            if let Some(active) = &mut self.player_list.players[pid.index()] {
                 if active.player.state.protect || active.player.state.delayed {
                     return Some(state);
                 }
@@ -439,14 +439,14 @@ impl Engine {
         }
 
         if state.execution != ExecutionState::Running
-            && let Some(active) = &mut self.player_list.players[pid]
+            && let Some(active) = &mut self.player_list.players[pid.index()]
             && active.player.modal_state & MODAL_MAIN == MODAL_NONE
         {
             active.player.state.queues.weak.clear();
         }
 
         if protect {
-            if let Some(active) = &mut self.player_list.players[pid] {
+            if let Some(active) = &mut self.player_list.players[pid.index()] {
                 state.pointers.add(ScriptPointer::ProtectedActivePlayer);
                 active.player.state.protect = true;
             }
@@ -455,7 +455,7 @@ impl Engine {
         let result = self.runescript_vm_execute(&mut state);
 
         if protect {
-            if let Some(active) = &mut self.player_list.players[pid] {
+            if let Some(active) = &mut self.player_list.players[pid.index()] {
                 active.player.state.protect = false;
             }
         }
@@ -477,13 +477,13 @@ impl Engine {
                         active.npc.state.active_script = Some(Box::new(state));
                     }
                 }
-            } else if let Some(active) = &mut self.player_list.players[pid] {
+            } else if let Some(active) = &mut self.player_list.players[pid.index()] {
                 active.player.state.active_script = Some(Box::new(state));
                 active.player.state.protect = protect;
             }
             None
         } else {
-            if let Some(active) = &mut self.player_list.players[pid] {
+            if let Some(active) = &mut self.player_list.players[pid.index()] {
                 if let Some(active_script) = &active.player.state.active_script {
                     if active_script.root_script_id == state.root_script_id {
                         active.player.state.active_script = None;
@@ -549,21 +549,21 @@ impl Engine {
                 let delay = state.pop_int();
                 self.enqueue_world_script(state, delay);
             } else if result == ExecutionState::NpcSuspended {
-                if let Some(active) = &mut self.npc_list.npcs[uid.nid() as usize] {
+                if let Some(active) = &mut self.npc_list.npcs[uid.nid().index()] {
                     active.npc.state.active_script = Some(Box::new(state));
                 }
             } else if let Some(uid) = state.active_player {
-                if let Some(active) = &mut self.player_list.players[uid.pid() as usize] {
+                if let Some(active) = &mut self.player_list.players[uid.pid().index()] {
                     active.player.state.active_script = Some(Box::new(state));
                 }
             } else if let Some(uid) = state.active_player2 {
-                if let Some(active) = &mut self.player_list.players[uid.pid() as usize] {
+                if let Some(active) = &mut self.player_list.players[uid.pid().index()] {
                     active.player.state.active_script = Some(Box::new(state));
                 }
             }
             None
         } else {
-            if let Some(active) = &mut self.npc_list.npcs[uid.nid() as usize] {
+            if let Some(active) = &mut self.npc_list.npcs[uid.nid().index()] {
                 if let Some(active_script) = &active.npc.state.active_script {
                     if active_script.root_script_id == state.root_script_id {
                         active.npc.state.active_script = None;
@@ -602,7 +602,7 @@ impl Engine {
             if !state.pointers.has(pointer) {
                 continue;
             }
-            if let Some(active) = &mut self.player_list.players[uid.pid() as usize] {
+            if let Some(active) = &mut self.player_list.players[uid.pid().index()] {
                 active.player.state.protect = false;
             }
             state.pointers.remove(pointer);

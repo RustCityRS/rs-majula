@@ -20,6 +20,7 @@ use rs_test::runner;
 use rs_test::talk::{Conversation, converse};
 #[cfg(since_647)]
 use rs_test::talk::{settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -195,7 +196,7 @@ fn leave(engine: &mut Engine, client: &mut HarnessClient) {
 }
 
 /// Every spawned npc of that name: its nid and tile.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -315,7 +316,7 @@ fn use_on_npc(
     engine: &mut Engine,
     client: &mut HarnessClient,
     obj: &str,
-    nid: u16,
+    nid: Nid,
 ) -> Conversation {
     let slot = slot_of(engine, client, obj);
     client.op_npc_t(nid, BACKPACK, slot as u16, id(engine, "obj", obj));

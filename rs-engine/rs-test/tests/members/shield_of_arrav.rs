@@ -16,6 +16,7 @@ use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 
@@ -91,7 +92,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, x: u16, level: u8, z: u
 }
 
 /// The nid of the nearest npc of that name to (x, z), and the walkable tiles beside it.
-fn npc_near(engine: &Engine, name: &str, x: u16, z: u16) -> (u16, Vec<(u16, u16)>) {
+fn npc_near(engine: &Engine, name: &str, x: u16, z: u16) -> (Nid, Vec<(u16, u16)>) {
     let want = id(engine, "npc", name);
     let (nid, nx, nz) = engine
         .npc_list

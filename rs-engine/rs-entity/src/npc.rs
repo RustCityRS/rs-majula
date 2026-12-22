@@ -9,7 +9,7 @@ use rs_hero::HeroPoints;
 use rs_info::{EntityMasks, FocusKind};
 use rs_pack::types::{BlockWalk, MoveRestrict, NpcMode};
 use rs_stat::Stats;
-use rs_util::NpcUid;
+use rs_util::{Nid, NpcUid, Pid};
 use rs_var::VarSet;
 use rs_ver::TypeId;
 use std::ops::{Deref, DerefMut};
@@ -52,7 +52,7 @@ pub struct NpcCold {
     pub vars: VarSet,
     pub max_range: u16,
     pub vis_level: Option<u16>,
-    pub target_player: Option<u16>,
+    pub target_player: Option<Pid>,
     pub stats: Stats<6>,
     pub hero_points: HeroPoints,
     pub base_type: TypeId,
@@ -93,7 +93,7 @@ impl Npc {
     ///
     /// # Call Stack
     /// **Called by:** `Engine::add_npc_spawned`, map loading
-    pub fn new(id: TypeId, nid: u16, coord: CoordGrid, size: u8, vars: VarSet) -> Self {
+    pub fn new(id: TypeId, nid: Nid, coord: CoordGrid, size: u8, vars: VarSet) -> Self {
         Self {
             uid: NpcUid::new(id, nid),
             pathing: PathingEntity::new(coord, size, MoveRestrict::Normal, MoveStrategy::Naive),

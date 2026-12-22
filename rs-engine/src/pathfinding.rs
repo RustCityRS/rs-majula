@@ -106,7 +106,7 @@ impl Engine {
         paths.stats.searches += paths.jobs.len();
         paths.stats.batches += 1;
         for (job, (uid, revision)) in paths.jobs.drain(..).zip(paths.players.drain(..)) {
-            if let Some(active) = self.player_list.players[uid.pid() as usize].as_mut()
+            if let Some(active) = self.player_list.players[uid.pid().index()].as_mut()
                 && active.player.uid.packed() == uid.packed()
                 && active.player.pathing.path_revision == revision
             {

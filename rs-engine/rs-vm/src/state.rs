@@ -7,11 +7,11 @@ use num_enum::TryFromPrimitive;
 use rs_grid::CoordGrid;
 use rs_pack::cache::script::Script;
 use rs_pack::types::{LocAngle, LocLayer, LocShape};
-#[cfg(since_647)]
-use rs_util::ControllerUid;
 #[cfg(since_530)]
 use rs_util::RegionUid;
-use rs_util::{LocSerial, NpcUid, ObjSerial, PlayerUid};
+#[cfg(since_647)]
+use rs_util::{ControllerUid, Pid};
+use rs_util::{LocSerial, Nid, NpcUid, ObjSerial, PlayerUid};
 use rs_ver::TypeId;
 use std::any::type_name;
 use std::mem;
@@ -84,7 +84,7 @@ pub struct ScriptState {
     // hit it paints is theirs (2011's hitsplats are bright for the hit's
     // dealer and receiver, darker for everyone else).
     #[cfg(since_647)]
-    pub queue_source: Option<u16>,
+    pub queue_source: Option<Pid>,
 
     pub(crate) split_pages: Option<Vec<Vec<String>>>,
     pub(crate) split_mesanim: Option<TypeId>,
@@ -1240,7 +1240,7 @@ pub struct QueuedScript {
     pub named: bool,
     // The pid of the player whose script queued it (ScriptState::queue_source).
     #[cfg(since_647)]
-    pub source: Option<u16>,
+    pub source: Option<Pid>,
 }
 
 impl QueuedScript {
@@ -1286,7 +1286,7 @@ pub struct TimedScript {
 /// give the running script access to a specific NPC.
 #[derive(Debug, Clone, Copy)]
 pub struct NpcRef {
-    pub nid: u16,
+    pub nid: Nid,
     pub id: TypeId,
     pub coord: CoordGrid,
 }

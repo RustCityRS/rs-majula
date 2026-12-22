@@ -14,6 +14,7 @@ use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_test::world;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 
@@ -104,7 +105,7 @@ fn login(engine: &mut Engine, name: &str) -> HarnessClient {
 }
 
 /// The nid of the nearest npc of that name to (x, z), and a walkable tile beside it on `level`.
-fn npc_near_on(engine: &Engine, name: &str, x: u16, z: u16, level: u8) -> (u16, u16, u16) {
+fn npc_near_on(engine: &Engine, name: &str, x: u16, z: u16, level: u8) -> (Nid, u16, u16) {
     let want = id(engine, "npc", name);
     let (nid, nx, nz) = engine
         .npc_list

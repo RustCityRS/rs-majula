@@ -4,6 +4,7 @@ use crate::network::game::server_prot_message::ServerProtMessageInfo;
 use crate::network::game::server_prot_priority::ServerProtPriority;
 use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
+use rs_util::Pid;
 use rs_ver::TypeId;
 
 #[server_prot(LocMerge, Immediate, Fixed)]
@@ -14,7 +15,7 @@ pub struct LocMerge {
     pub id: TypeId,
     pub start: u16,
     pub end: u16,
-    pub pid: u16,
+    pub pid: Pid,
     pub east: i8,
     pub south: i8,
     pub west: i8,
@@ -29,7 +30,7 @@ impl ServerProtMessage for LocMerge {
         buf.p2(self.id.g2());
         buf.p2(self.start);
         buf.p2(self.end);
-        buf.p2(self.pid);
+        buf.p2(self.pid.raw());
         buf.p1(self.east as u8);
         buf.p1(self.south as u8);
         buf.p1(self.west as u8);
@@ -62,7 +63,7 @@ impl ServerProtMessage for LocMerge {
         buf.p2_alt1(self.end);
         buf.p1(self.west as u8);
         buf.p2(self.start);
-        buf.p2_alt3(!self.pid);
+        buf.p2_alt3(!self.pid.raw());
     }
 
     fn sizeof(&self) -> usize {

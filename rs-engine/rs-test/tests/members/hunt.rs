@@ -20,6 +20,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 #[cfg(since_647)]
 use rs_test::life;
 use rs_test::runner;
+use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 #[cfg(since_647)]
 use rs_vm::ops::test::{calls_for, forget_calls};
@@ -31,18 +32,17 @@ static TURN: Mutex<()> = Mutex::new(());
 const NPC_ACTION_DELAY: u16 = 5;
 
 /// The npc of type `id` nearest `(x, z)`, within 12 tiles: its slot.
-fn nearest(engine: &Engine, id: u16, x: u16, z: u16) -> Option<usize> {
+fn nearest(engine: &Engine, id: u16, x: u16, z: u16) -> Option<Nid> {
     engine
         .npc_list
         .npcs
         .iter()
-        .enumerate()
-        .filter_map(|(nid, slot)| Some((nid, slot.as_ref()?)))
-        .filter(|(_, a)| a.npc.uid.id() == TypeId::new(id) && a.npc.active)
-        .map(|(nid, a)| {
+        .flatten()
+        .filter(|a| a.npc.uid.id() == TypeId::new(id) && a.npc.active)
+        .map(|a| {
             let c = a.npc.pathing.coord;
             (
-                nid,
+                a.npc.uid.nid(),
                 (c.x() as i32 - x as i32)
                     .abs()
                     .max((c.z() as i32 - z as i32).abs()),
@@ -56,13 +56,8 @@ fn nearest(engine: &Engine, id: u16, x: u16, z: u16) -> Option<usize> {
 /// Follows a wandering npc, onto a walkable tile against its west, south, east
 /// or north edge: it can stand where a fixed offset from it is a rock or a
 /// wall, and then hunts a player it cannot reach.
-fn stand_against(engine: &mut Engine, pid: u16, nid: usize, size: i32) {
-    let c = engine.npc_list.npcs[nid]
-        .as_ref()
-        .unwrap()
-        .npc
-        .pathing
-        .coord;
+fn stand_against(engine: &mut Engine, pid: Pid, nid: Nid, size: i32) {
+    let c = engine.get_npc(nid).unwrap().npc.pathing.coord;
     let (cx, cz) = (c.x() as i32, c.z() as i32);
     let edge = (0..size)
         .flat_map(|i| {
@@ -107,7 +102,7 @@ fn stand_beside(engine: &mut Engine, id: u16, x: u16, z: u16) -> (bool, bool) {
             stand_against(engine, client.pid, nid, size);
         }
         engine.cycle();
-        let npc = &engine.npc_list.npcs[nid].as_ref().unwrap().npc;
+        let npc = &engine.get_npc(nid).unwrap().npc;
         if matches!(npc.interaction.target, Some(InteractionTarget::Player { pid }) if pid == client.pid)
         {
             targeted = true;
@@ -194,7 +189,7 @@ fn a_remodelled_green_dragon_clone_hunts_and_breathes_fire() {
             let player = engine.harness_player_mut(client.pid).unwrap();
             life::set(player, 99 * life::SCALE);
             engine.cycle();
-            let npc = &engine.npc_list.npcs[nid].as_ref().unwrap().npc;
+            let npc = &engine.get_npc(nid).unwrap().npc;
             if matches!(npc.interaction.target, Some(InteractionTarget::Player { pid }) if pid == client.pid)
             {
                 targeted = true;
@@ -227,19 +222,14 @@ fn a_duckling_hunts_its_duck() {
         let duck = nearest(engine, 2693, 3143, 3275).expect("duck 2693");
         let mut target = None;
         for tick in 0..40 {
-            let c = engine.npc_list.npcs[duckling]
-                .as_ref()
-                .unwrap()
-                .npc
-                .pathing
-                .coord;
+            let c = engine.get_npc(duckling).unwrap().npc.pathing.coord;
             if tick % 5 == 0 {
                 engine.harness_telejump(client.pid, c.x() - 2, 0, c.z() - 2);
             }
             engine.cycle();
-            let npc = &engine.npc_list.npcs[duckling].as_ref().unwrap().npc;
+            let npc = &engine.get_npc(duckling).unwrap().npc;
             if let Some(InteractionTarget::Npc { nid }) = npc.interaction.target {
-                target = Some((nid as usize, npc.interaction.target_op));
+                target = Some((nid, npc.interaction.target_op));
                 break;
             }
         }

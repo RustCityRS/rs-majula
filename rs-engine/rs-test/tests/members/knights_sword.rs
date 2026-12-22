@@ -9,6 +9,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -28,7 +29,7 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
 }
 
 /// Moves the player beside npc `name`: its nid.
-fn to(engine: &mut Engine, client: &HarnessClient, name: &str) -> u16 {
+fn to(engine: &mut Engine, client: &HarnessClient, name: &str) -> Nid {
     let npc = id(engine, "npc", name);
     let (nid, nx, y, nz) = engine
         .npc_list

@@ -14,6 +14,7 @@ use rs_entity::player::STAT_ANIMALLORE;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_test::server;
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 
@@ -54,7 +55,7 @@ fn player_at(engine: &mut Engine, name: &str, at: (u16, u16)) -> HarnessClient {
     client
 }
 
-fn set_stat(engine: &mut Engine, pid: u16, stat: usize, level: u16) {
+fn set_stat(engine: &mut Engine, pid: Pid, stat: usize, level: u16) {
     let player = engine.harness_player_mut(pid).unwrap();
     player.stats.base_levels[stat] = level;
     player.stats.levels[stat] = level;
@@ -62,7 +63,7 @@ fn set_stat(engine: &mut Engine, pid: u16, stat: usize, level: u16) {
 
 /// The combat level, the level with Summoning, and the PvP range the appearance block ends
 /// with (a sounds byte follows them).
-fn appearance_tail(engine: &Engine, pid: u16) -> (u8, u8, u8) {
+fn appearance_tail(engine: &Engine, pid: Pid) -> (u8, u8, u8) {
     let block = engine
         .harness_player(pid)
         .unwrap()
@@ -206,7 +207,7 @@ fn pair(engine: &mut Engine, at: (u16, u16), levels: u16) -> (HarnessClient, Har
     (attacker, target)
 }
 
-fn skulled(engine: &Engine, pid: u16) -> bool {
+fn skulled(engine: &Engine, pid: Pid) -> bool {
     engine.harness_player(pid).unwrap().headicons & 1 != 0
 }
 

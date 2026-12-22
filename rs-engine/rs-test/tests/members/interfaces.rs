@@ -19,6 +19,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::INVENTORY as BACKPACK;
 use rs_test::names::com;
 use rs_test::{runner, server};
+use rs_util::Pid;
 use rs_ver::TypeId;
 use rs_vm::engine::with_engine;
 
@@ -37,7 +38,7 @@ fn fresh(engine: &mut Engine, name: &str) -> HarnessClient {
     client
 }
 
-fn open(engine: &Engine, pid: u16, iface: u16) -> bool {
+fn open(engine: &Engine, pid: Pid, iface: u16) -> bool {
     engine.harness_player(pid).unwrap().is_interface_open(iface)
 }
 

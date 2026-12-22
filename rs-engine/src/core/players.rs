@@ -3,6 +3,7 @@ use crate::active_player::ActivePlayer;
 use crate::core::{Engine, next_free_id};
 use rs_datastruct::HashTable;
 use rs_pack::types::BlockWalk;
+use rs_util::{Nid, Pid};
 use rustc_hash::FxHashMap;
 use std::mem::take;
 
@@ -11,11 +12,11 @@ use std::mem::take;
 /// name, and how many isolated staff are online.
 pub struct PlayerList {
     pub players: Vec<Option<ActivePlayer>>,
-    pub processing: HashTable<u16>,
+    pub processing: HashTable<Pid>,
     node_map: Vec<usize>,
-    by_user37: FxHashMap<u64, u16>,
-    cursor: u16,
-    pid_scratch: Vec<u16>,
+    by_user37: FxHashMap<u64, Pid>,
+    cursor: Pid,
+    pid_scratch: Vec<Pid>,
     pub(super) isolated: u16,
 }
 
@@ -30,7 +31,7 @@ impl PlayerList {
             processing: HashTable::new(8),
             node_map: vec![0; MAX_PLAYERS],
             by_user37: FxHashMap::default(),
-            cursor: (MAX_PLAYERS - 2) as u16,
+            cursor: Pid::new((MAX_PLAYERS - 2) as u16),
             pid_scratch: Vec::with_capacity(MAX_PLAYERS),
             isolated: 0,
         }
@@ -40,7 +41,7 @@ impl PlayerList {
     /// processing-order pids. A stable owned snapshot is required because the
     /// phase loops may remove entries (emergency removal) mid-iteration.
     /// Return it with [`put_pids`](Self::put_pids) to reuse the allocation.
-    pub fn take_pids(&mut self) -> Vec<u16> {
+    pub fn take_pids(&mut self) -> Vec<Pid> {
         let mut v = take(&mut self.pid_scratch);
         v.clear();
         v.extend(self.processing.iter().copied());
@@ -48,37 +49,38 @@ impl PlayerList {
     }
 
     /// Returns the buffer taken by [`take_pids`](Self::take_pids) for reuse.
-    pub fn put_pids(&mut self, v: Vec<u16>) {
+    pub fn put_pids(&mut self, v: Vec<Pid>) {
         self.pid_scratch = v;
     }
 
     /// The next free pid, searched round robin from just after the last pid
     /// added; `None` when the list is full. Pids run from 1 to
     /// `MAX_PLAYERS - 2`.
-    pub fn next_pid(&self) -> Option<u16> {
-        next_free_id(self.cursor, (MAX_PLAYERS - 1) as u16, 1, |i| {
+    pub fn next_pid(&self) -> Option<Pid> {
+        next_free_id(self.cursor.raw(), (MAX_PLAYERS - 1) as u16, 1, |i| {
             self.players[i as usize].is_none()
         })
+        .map(Pid::new)
     }
 
     /// Puts `active` in slot `pid`, links it into the processing order under
     /// `key`, indexes it by user37 and counts it if it is isolated staff. The
     /// next [`next_pid`](Self::next_pid) search starts after `pid`.
-    pub fn add(&mut self, pid: u16, active: ActivePlayer, key: i64) {
+    pub fn add(&mut self, pid: Pid, active: ActivePlayer, key: i64) {
         self.cursor = pid;
         let node_idx = self.processing.put(key, pid);
-        self.node_map[pid as usize] = node_idx;
+        self.node_map[pid.index()] = node_idx;
         self.isolated += active.player.staff_mod_level.is_isolated() as u16;
         self.by_user37.insert(active.player.uid.username37(), pid);
-        self.players[pid as usize] = Some(active);
+        self.players[pid.index()] = Some(active);
     }
 
     /// Empties slot `pid` and returns its player, or `None` if it was empty:
     /// unlinks it from the processing order, drops its user37 entry if that
     /// still names `pid`, and uncounts it if it is isolated staff.
-    pub fn remove(&mut self, pid: u16) -> Option<ActivePlayer> {
-        let active = self.players[pid as usize].take()?;
-        self.processing.unlink(self.node_map[pid as usize]);
+    pub fn remove(&mut self, pid: Pid) -> Option<ActivePlayer> {
+        let active = self.players[pid.index()].take()?;
+        self.processing.unlink(self.node_map[pid.index()]);
         self.isolated -= active.player.staff_mod_level.is_isolated() as u16;
         let user37 = active.player.uid.username37();
         if self.by_user37.get(&user37) == Some(&pid) {
@@ -88,31 +90,31 @@ impl PlayerList {
     }
 
     /// The player in slot `pid`, if any.
-    pub fn get(&self, pid: u16) -> Option<&ActivePlayer> {
-        self.players.get(pid as usize)?.as_ref()
+    pub fn get(&self, pid: Pid) -> Option<&ActivePlayer> {
+        self.players.get(pid.index())?.as_ref()
     }
 
     /// The player in slot `pid`, mutably, if any.
-    pub fn get_mut(&mut self, pid: u16) -> Option<&mut ActivePlayer> {
-        self.players.get_mut(pid as usize)?.as_mut()
+    pub fn get_mut(&mut self, pid: Pid) -> Option<&mut ActivePlayer> {
+        self.players.get_mut(pid.index())?.as_mut()
     }
 
     /// Player `pid` in its slot, and every other slot.
-    pub fn split(&mut self, pid: u16) -> Option<(&mut ActivePlayer, OtherPlayers<'_>)> {
-        let (before, rest) = self.players.split_at_mut(pid as usize);
+    pub fn split(&mut self, pid: Pid) -> Option<(&mut ActivePlayer, OtherPlayers<'_>)> {
+        let (before, rest) = self.players.split_at_mut(pid.index());
         let (slot, after) = rest.split_first_mut()?;
         Some((slot.as_mut()?, OtherPlayers { before, after }))
     }
 
     /// The pid of the player in the list named `user37`, if any.
-    pub fn find_by_user37(&self, user37: u64) -> Option<u16> {
+    pub fn find_by_user37(&self, user37: u64) -> Option<Pid> {
         let pid = *self.by_user37.get(&user37)?;
-        self.players[pid as usize].is_some().then_some(pid)
+        self.players[pid.index()].is_some().then_some(pid)
     }
 
     /// Every pid in processing order, as a new `Vec`;
     /// [`take_pids`](Self::take_pids) reuses one buffer instead.
-    pub fn pids(&self) -> Vec<u16> {
+    pub fn pids(&self) -> Vec<Pid> {
         self.processing.iter().copied().collect()
     }
 
@@ -140,12 +142,12 @@ impl<'a> OtherPlayers<'a> {
     }
 
     /// The player in slot `pid`, if any; the left-out slot reads as `None`.
-    pub fn get(&self, pid: u16) -> Option<&'a ActivePlayer> {
-        let pid = pid as usize;
+    pub fn get(&self, pid: Pid) -> Option<&'a ActivePlayer> {
+        let index = pid.index();
         let split = self.before.len();
-        match self.before.get(pid) {
+        match self.before.get(index) {
             Some(slot) => slot.as_ref(),
-            None => self.after.get(pid.wrapping_sub(split + 1))?.as_ref(),
+            None => self.after.get(index.wrapping_sub(split + 1))?.as_ref(),
         }
     }
 }
@@ -173,7 +175,7 @@ impl Engine {
     ///
     /// **Called by:** `accept_login`, `spawn_bots` (`::bots`, `::localbots`).
     /// **Calls:** [`PlayerList::add`], `Zone::add_player`.
-    pub fn add_player(&mut self, pid: u16, mut active: ActivePlayer, key: i64) {
+    pub fn add_player(&mut self, pid: Pid, mut active: ActivePlayer, key: i64) {
         active.player.pathing.presence = active.player.pathing.coord;
         self.player_list.add(pid, active, key);
         if let Some(active) = self.get_player(pid) {
@@ -210,7 +212,7 @@ impl Engine {
     /// `drop_unowned_player`, `process_shutdown` (bots) and `harness_reset`.
     /// **Calls:** `PlayerRenderer::remove_permanent`,
     /// `PlayerSnapshots::clear`, [`PlayerList::remove`].
-    pub fn remove_player(&mut self, pid: u16) -> Option<ActivePlayer> {
+    pub fn remove_player(&mut self, pid: Pid) -> Option<ActivePlayer> {
         self.player_renderer.remove_permanent(pid);
         // Mark absent in the hot-field snapshot so any observer still processed
         // later this tick encodes a remove for this pid (mirrors the slot going
@@ -218,7 +220,7 @@ impl Engine {
         self.player_snapshots.clear(pid);
         if let Some(active) = self.player_list.get(pid) {
             let coord = active.player.pathing.presence;
-            let nids: Vec<u16> = active.player.build_area.npcs.iter().to_vec();
+            let nids: Vec<Nid> = active.player.build_area.npcs.iter().to_vec();
             self.zones
                 .zone_mut(coord.x(), coord.y(), coord.z())
                 .remove_player(pid);
@@ -227,7 +229,7 @@ impl Engine {
                 if let Some(npc) = self
                     .npc_list
                     .npcs
-                    .get_mut(nid as usize)
+                    .get_mut(nid.index())
                     .and_then(|n| n.as_mut())
                 {
                     npc.npc.observers = npc.npc.observers.saturating_sub(1);
@@ -251,12 +253,12 @@ impl Engine {
     }
 
     /// The player in slot `pid` of the player list, if any.
-    pub fn get_player(&self, pid: u16) -> Option<&ActivePlayer> {
+    pub fn get_player(&self, pid: Pid) -> Option<&ActivePlayer> {
         self.player_list.get(pid)
     }
 
     /// The player in slot `pid` of the player list, mutably, if any.
-    pub fn get_player_mut(&mut self, pid: u16) -> Option<&mut ActivePlayer> {
+    pub fn get_player_mut(&mut self, pid: Pid) -> Option<&mut ActivePlayer> {
         self.player_list.get_mut(pid)
     }
 
@@ -283,7 +285,7 @@ impl Engine {
     /// **Called by:** `fence`, `process_shutdown`, `cycle` after a fatal phase
     /// panic, and panic recovery in the input, player, info and output phases.
     /// **Calls:** `save_logout`, `remove_player`.
-    pub fn emergency_remove_player(&mut self, pid: u16) {
+    pub fn emergency_remove_player(&mut self, pid: Pid) {
         self.save_logout(pid);
         self.remove_player(pid);
     }
@@ -323,7 +325,7 @@ impl Engine {
     /// # Returns
     ///
     /// `Some(pid)` if a matching player is online, `None` otherwise.
-    pub fn find_pid_by_user37(&self, user37: u64) -> Option<u16> {
+    pub fn find_pid_by_user37(&self, user37: u64) -> Option<Pid> {
         self.player_list.find_by_user37(user37)
     }
 

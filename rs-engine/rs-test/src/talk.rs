@@ -20,6 +20,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_protocol::network::game::server_prot::ServerProt;
+use rs_util::Nid;
 use std::collections::HashMap;
 
 const CHAT_BOXES: &[u16] = &[
@@ -70,7 +71,7 @@ impl Conversation {
 }
 
 /// Talk-to on npc `nid` (OPNPC1).
-pub fn talk_to(client: &mut HarnessClient, nid: u16) {
+pub fn talk_to(client: &mut HarnessClient, nid: Nid) {
     client.op_npc(1, nid);
 }
 

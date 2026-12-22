@@ -28,6 +28,7 @@ use rs_protocol::network::game::client::event_tracking::EventTracking;
 use rs_protocol::network::game::client::move_minimapclick::MinimapTrailer;
 use rs_protocol::network::game::client::unpack_coord;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 use rs_vm::ComId;
 use serde_json::{Map, Value, json};
@@ -222,7 +223,7 @@ fn matches(parts: &[Part], data: &[u8]) -> bool {
 pub enum Op {
     Npc {
         op: u8,
-        nid: u16,
+        nid: Nid,
     },
     Loc {
         op: u8,
@@ -238,7 +239,7 @@ pub enum Op {
     },
     Player {
         op: u8,
-        pid: u16,
+        pid: Pid,
     },
     Held {
         op: u8,
@@ -974,10 +975,10 @@ impl AntiCheat {
         // The id comes from the client: `contains` doesn't check its range.
         let shown = match on {
             Target::Npc(nid) => {
-                (nid as usize) < MAX_NPCS && area.npcs.contains(nid) || self.lately_lost(on, clock)
+                nid.index() < MAX_NPCS && area.npcs.contains(nid) || self.lately_lost(on, clock)
             }
             Target::Player(pid) => {
-                (pid as usize) < MAX_PLAYERS && area.players.contains(pid)
+                pid.index() < MAX_PLAYERS && area.players.contains(pid)
                     || self.lately_lost(on, clock)
             }
             // Locs and tiles are in the map the client loads; objs only come
@@ -1602,7 +1603,10 @@ mod tests {
         let mut ac = AntiCheat::default();
         #[cfg(before_254)]
         let (op, check, threshold) = (
-            Op::Player { op: 2, pid: 1 },
+            Op::Player {
+                op: 2,
+                pid: Pid::new(1),
+            },
             ClientProt::AnticheatOpLogic8,
             90,
         );
@@ -1808,15 +1812,15 @@ mod tests {
     fn actions_on_what_the_client_was_never_sent_are_flagged() {
         let mut ac = AntiCheat::default();
         let mut area = BuildArea::new();
-        area.npcs.insert(5);
+        area.npcs.insert(Nid::new(5));
         ac.rebuilt(BASE, 0);
         ac.zone_sent(3200, 3200);
-        ac.lost(Target::Npc(7), 0);
+        ac.lost(Target::Npc(Nid::new(7)), 0);
         // What it was shown: a tracked NPC, one that just left view, a loc
         // in its map and an obj in a zone it was sent.
         let shown = [
-            Target::Npc(5),
-            Target::Npc(7),
+            Target::Npc(Nid::new(5)),
+            Target::Npc(Nid::new(7)),
             Target::Loc {
                 id: TypeId::new(1),
                 x: 3160,
@@ -1837,9 +1841,9 @@ mod tests {
         assert_eq!(ac.unseen, 0);
 
         let unseen = [
-            Target::Npc(9),
+            Target::Npc(Nid::new(9)),
             // Long gone.
-            Target::Npc(7),
+            Target::Npc(Nid::new(7)),
             Target::Loc {
                 id: TypeId::new(1),
                 x: 3160,
@@ -1865,8 +1869,8 @@ mod tests {
     fn ids_past_the_end_are_unseen() {
         let mut ac = AntiCheat::default();
         let area = BuildArea::new();
-        ac.target(Target::Player(u16::MAX), &area, 0);
-        ac.target(Target::Npc(u16::MAX), &area, SHOWN_GRACE + 1);
+        ac.target(Target::Player(Pid::new(u16::MAX)), &area, 0);
+        ac.target(Target::Npc(Nid::new(u16::MAX)), &area, SHOWN_GRACE + 1);
         assert_eq!(ac.unseen, 2);
     }
 

@@ -6,6 +6,7 @@
 #![cfg(all(since_647, before_742))]
 
 use crate::client_packet;
+use rs_util::Nid;
 
 use client_packet::ClientPacket;
 use rs_engine::Engine;
@@ -103,7 +104,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), lev
 }
 
 /// Every spawned npc of that name: its nid, tile and level.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -703,7 +704,7 @@ fn the_elemental_shield_is_made() {
             }
             if tick % 6 == 0 {
                 let mut p = ClientPacket::new();
-                p.p1_alt2(0).p2_alt3(nid as i32);
+                p.p1_alt2(0).p2_alt3(nid.int());
                 client.send(ClientProt::OpNpc2, &p.finish());
             }
             engine.cycle();

@@ -17,6 +17,7 @@ use rs_test::life;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -162,7 +163,7 @@ fn login(
     client
 }
 
-fn find_npc(engine: &Engine, name: &str) -> Option<(u16, u16, u16)> {
+fn find_npc(engine: &Engine, name: &str) -> Option<(Nid, u16, u16)> {
     let want = ty(engine, "npc", name);
     engine
         .npc_list
@@ -182,7 +183,7 @@ fn find_npc(engine: &Engine, name: &str) -> Option<(u16, u16, u16)> {
 fn talk(
     engine: &mut Engine,
     client: &mut HarnessClient,
-    nid: u16,
+    nid: Nid,
     choices: &[&str],
 ) -> Conversation {
     talk_to(client, nid);
@@ -203,7 +204,7 @@ fn shows_exactly(t: &Conversation, text: &str) -> bool {
 }
 
 /// Chops the leprechaun's tree with a bronze hatchet and returns Shamus' nid.
-fn bring_out_shamus(engine: &mut Engine, client: &mut HarnessClient) -> u16 {
+fn bring_out_shamus(engine: &mut Engine, client: &mut HarnessClient) -> Nid {
     give(engine, client, "inv", 0, "bronze_axe");
     let tree = ty(engine, "loc", "leprechauntree");
     client.op_loc(1, LEPRECHAUN_TREE.0, LEPRECHAUN_TREE.1, tree);

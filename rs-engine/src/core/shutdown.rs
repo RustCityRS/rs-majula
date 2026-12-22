@@ -85,7 +85,7 @@ impl Engine {
     /// driver can flush database saves and exit the process.
     pub(super) fn process_shutdown(&mut self) -> bool {
         for pid in self.player_list.pids() {
-            let Some(active) = self.player_list.players[pid as usize].as_mut() else {
+            let Some(active) = self.player_list.players[pid.index()].as_mut() else {
                 continue;
             };
             if active.player.bot {

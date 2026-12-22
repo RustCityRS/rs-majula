@@ -4,6 +4,7 @@ use crate::social::{
     NamedIgnore, name_key,
 };
 use rs_io::Packet;
+use rs_util::Pid;
 use rs_util::net::limit_address;
 use std::io::{self, Error, ErrorKind};
 use std::net::IpAddr;
@@ -88,7 +89,7 @@ pub fn max_friends_cap(_is_member: bool) -> u16 {
 /// What ether needs to start a player's session, from a world or a lobby.
 pub struct EtherSession {
     pub user37: u64,
-    pub pid: u16,
+    pub pid: Pid,
     pub member: bool,
     pub private_mode: u8,
     pub ip: Option<IpAddr>,
@@ -219,7 +220,7 @@ pub enum EtherOutbound {
     WorldRegister(EtherRegistration),
     PlayerLogin {
         user37: u64,
-        pid: u16,
+        pid: Pid,
         max_friends: u16,
         ip: Option<IpAddr>,
     },
@@ -257,7 +258,7 @@ pub enum EtherOutbound {
     },
     PlayerResync {
         user37: u64,
-        pid: u16,
+        pid: Pid,
         private_mode: u8,
         max_friends: u16,
         ip: Option<IpAddr>,
@@ -544,7 +545,7 @@ impl EtherOutbound {
             } => {
                 let ip = ip_text(*ip);
                 head(buf, EtherOutboundOp::PlayerLogin, *user37, ip.len());
-                buf.p2(*pid);
+                buf.p2(pid.raw());
                 buf.p2(*max_friends);
                 buf.pdata(ip.as_bytes(), 0, ip.len());
             }
@@ -593,7 +594,7 @@ impl EtherOutbound {
             } => {
                 let ip = ip_text(*ip);
                 head(buf, EtherOutboundOp::PlayerResync, *user37, ip.len());
-                buf.p2(*pid);
+                buf.p2(pid.raw());
                 buf.p1(*private_mode);
                 buf.p2(*max_friends);
                 buf.pdata(ip.as_bytes(), 0, ip.len());
@@ -1504,7 +1505,7 @@ mod tests {
         assert_eq!(
             encoded(EtherOutbound::PlayerLogin {
                 user37: 7,
-                pid: 2,
+                pid: Pid::new(2),
                 max_friends: 200,
                 ip: Some(IpAddr::from([10, 0, 0, 1])),
             }),
@@ -1513,7 +1514,7 @@ mod tests {
         assert_eq!(
             encoded(EtherOutbound::PlayerResync {
                 user37: 7,
-                pid: 2,
+                pid: Pid::new(2),
                 private_mode: 1,
                 max_friends: 100,
                 ip: None,

@@ -8,6 +8,7 @@ use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
+use rs_util::Nid;
 #[cfg(since_647)]
 use rs_ver::TypeId;
 
@@ -15,7 +16,7 @@ use rs_ver::TypeId;
 #[client_prot(Fixed(4), UserEvent)]
 #[derive(Debug)]
 pub struct OpNpcT {
-    pub nid: u16,
+    pub nid: Nid,
     pub com: u16,
 }
 
@@ -23,7 +24,7 @@ pub struct OpNpcT {
 impl ClientProtMessage for OpNpcT {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         OpNpcT {
-            nid: buf.g2(),
+            nid: Nid::new(buf.g2()),
             com: buf.g2(),
         }
     }
@@ -34,7 +35,7 @@ impl ClientProtMessage for OpNpcT {
 #[cfg_attr(since_647, client_prot(Fixed(11), UserEvent))]
 #[derive(Debug)]
 pub struct OpNpcT {
-    pub nid: u16,
+    pub nid: Nid,
     #[cfg(since_647)]
     pub obj: TypeId,
     pub slot: u16,
@@ -48,7 +49,7 @@ impl ClientProtMessage for OpNpcT {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let com = buf.g4_alt1();
         let slot = buf.g2_alt2();
-        let nid = buf.g2_alt3();
+        let nid = Nid::new(buf.g2_alt3());
         OpNpcT { nid, slot, com }
     }
 }
@@ -60,7 +61,7 @@ impl ClientProtEncode for OpNpcT {
     fn encode(&self, buf: &mut Packet) {
         buf.p4_alt1(self.com);
         buf.p2_alt2(self.slot);
-        buf.p2_alt3(self.nid);
+        buf.p2_alt3(self.nid.raw());
     }
 }
 
@@ -70,7 +71,7 @@ impl ClientProtMessage for OpNpcT {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let obj = TypeId::from_g2(buf.g2_alt2());
         let slot = buf.g2_alt2();
-        let nid = buf.g2_alt1();
+        let nid = Nid::new(buf.g2_alt1());
         let com = buf.g4_alt3();
         let ctrl = buf.g1_alt2() != 0;
         OpNpcT {
@@ -91,7 +92,7 @@ impl ClientProtEncode for OpNpcT {
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt2(self.obj.g2());
         buf.p2_alt2(self.slot);
-        buf.p2_alt1(self.nid);
+        buf.p2_alt1(self.nid.raw());
         buf.p4_alt3(self.com);
         buf.p1_alt2(self.ctrl as u8);
     }
@@ -101,7 +102,7 @@ impl ClientProtEncode for OpNpcT {
 impl ClientProtMessage for OpNpcT {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let ctrl = buf.g1_alt3() != 0;
-        let nid = buf.g2();
+        let nid = Nid::new(buf.g2());
         let com = buf.g4s();
         let obj = TypeId::from_g2(buf.g2_alt3());
         let slot = buf.g2_alt1();
@@ -121,7 +122,7 @@ impl ClientProtEncode for OpNpcT {
 
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt3(self.ctrl as u8);
-        buf.p2(self.nid);
+        buf.p2(self.nid.raw());
         buf.p4(self.com);
         buf.p2_alt3(self.obj.g2());
         buf.p2_alt1(self.slot);

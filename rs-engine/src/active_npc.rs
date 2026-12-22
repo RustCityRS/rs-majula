@@ -9,7 +9,7 @@ use rs_pack::cache::CacheStore;
 use rs_pack::cache::npc::NpcType;
 use rs_pack::types::{BlockWalk, MoveRestrict, NpcStat};
 use rs_protocol::network::game::info_prot::NpcInfoProt;
-use rs_util::NpcUid;
+use rs_util::{Nid, NpcUid};
 use rs_var::VarSet;
 use rs_ver::TypeId;
 use rs_vm::engine::ScriptEngine;
@@ -46,7 +46,7 @@ impl ActiveNpc {
     /// **Calls:** [`Npc::new`], [`ActiveNpc::set_timer`]
     pub fn new(
         id: TypeId,
-        nid: u16,
+        nid: Nid,
         coord: CoordGrid,
         size: u8,
         vars: VarSet,

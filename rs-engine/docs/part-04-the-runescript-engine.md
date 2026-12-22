@@ -558,9 +558,10 @@ arrays indexed by the `bool`/operand selector, used throughout `util.rs` to pick
 ### 9. UID encoding — packing entity identity onto the operand stack
 
 Because the operand stack holds only `i32`s, entity identity must be packable into integers.
-Two packed UID types do this.
+The slot types `Pid` and `Nid` in `rs-util` each wrap a `u16`. The packed UIDs below combine a slot
+with the player name hash or the NPC type ID.
 
-**`NpcUid`** (`rs-util/src/npc_uid.rs:14`) packs a `u32` as `(id << 16) | nid`:
+**`NpcUid`** (`rs-util/src/npc_uid.rs:16`) packs a `u32` as `(id << 16) | nid`:
 
 ```
 NpcUid  (u32)
@@ -571,12 +572,12 @@ NpcUid  (u32)
 ```
 
 `id()` returns the upper 16 bits — the NPC *type* (config/definition) — and `nid()` the lower
-16 bits — the slot index into the engine's NPC array (`npc_uid.rs:45`, `npc_uid.rs:55`;
+16 bits — the slot index into the engine's NPC array (`npc_uid.rs:47`, `npc_uid.rs:57`;
 `MAX_NPCS = 8192`). Packing the type alongside the index lets a script both index the live
-NPC (`npcs[nid]`) and validate it is still the *same kind* of NPC, catching the case where the
+NPC (`npcs[nid.index()]`) and validate it is still the *same kind* of NPC, catching the case where the
 slot was recycled to a different NPC since the UID was captured.
 
-**`PlayerUid`** (`rs-util/src/player_uid.rs:15`) packs a `u128` as `(username37 << 11) | (pid & 0x7FF)`:
+**`PlayerUid`** (`rs-util/src/player_uid.rs:16`) packs a `u128` as `(username37 << 11) | (pid & 0x7FF)`:
 
 ```
 PlayerUid  (u128)
@@ -588,8 +589,8 @@ PlayerUid  (u128)
 
 The low **11 bits** are the player index (`0..=2047`, since `MAX_PLAYERS = 2048`), and the
 upper bits are the base37-encoded username hash (`player_uid.rs:33`). `pid()` masks `& 0x7FF`
-(`player_uid.rs:62`); `username37()` shifts right 11 (`player_uid.rs:52`) and can be decoded
-back to a display name via `username()`/`screen_name()` (`player_uid.rs:73`/`88`). Embedding
+(`player_uid.rs:63`); `username37()` shifts right 11 (`player_uid.rs:53`) and can be decoded
+back to a display name via `username()`/`screen_name()` (`player_uid.rs:74`/`89`). Embedding
 the username hash (not just the slot) makes the UID *identity-stable*: a script can verify
 the player in slot `pid` is still the same human, since slots are reused across logins. The
 base37 hash is the classic RuneScape username encoding, preserved here for wire and
@@ -607,7 +608,7 @@ exact loc or obj and read it as it is now rather than as it was when captured.
 
 Multi-result opcodes (`npc_findnext`, `loc_find`, hunt) materialize a result set once and
 then walk a cursor. The four iterator-state structs (`iterators.rs:14`–`48`) each hold a
-`Vec` of refs (`NpcRef`/`LocRef`/`ObjRef` or bare `pid` `u16` for players) plus a `cursor:
+`Vec` of refs (`NpcRef`/`LocRef`/`ObjRef` or `Pid` for players) plus a `cursor:
 usize`. They are stored in the corresponding `ScriptState` fields (`state.rs:67`–`70`). The
 collection functions live in `iterators.rs`: zone collectors (`npc_zone`/`loc_zone`/`obj_zone`,
 `iterators.rs:62`/`69`/`87`) call `engine::<E>().get_zone_*`, and distance searches

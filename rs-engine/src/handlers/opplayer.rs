@@ -19,6 +19,7 @@ use rs_protocol::network::game::client::opplayer8::OpPlayer8;
 use rs_protocol::network::game::client::opplayer9::OpPlayer9;
 #[cfg(since_647)]
 use rs_protocol::network::game::client::opplayer10::OpPlayer10;
+use rs_util::Pid;
 use rs_vm::ScriptError;
 use rs_vm::trigger::ServerTriggerType;
 
@@ -155,7 +156,7 @@ impl ClientGameHandler for OpPlayer10 {
 ///
 /// **Called by:** `OpPlayer1::handle` through `OpPlayer10::handle`
 /// **Calls:** `ActivePlayer::clear_pending_action`, `player.set_interaction`
-fn handle(op: u8, pid: u16, active: &mut ActivePlayer) -> Result<(), ScriptError> {
+fn handle(op: u8, pid: Pid, active: &mut ActivePlayer) -> Result<(), ScriptError> {
     active.watch_op(Op::Player { op, pid });
     if active.player.state.delayed {
         active.unset_map_flag();

@@ -17,6 +17,7 @@ use rs_protocol::login::{LobbyAccount, lobby_login_reply};
 use rs_protocol::network::game::server::friendlist_loaded::FriendlistLoaded;
 use rs_protocol::network::game::server::logout_full::LogoutFull;
 use rs_protocol::world_list::WorldList;
+use rs_util::Pid;
 use rs_util::base37::to_userhash;
 use rs_ver::TypeId;
 use rs_vm::session::PlayerVars;
@@ -835,7 +836,7 @@ impl LobbyEngine {
 fn session(player: &LobbyPlayer) -> EtherSession {
     EtherSession {
         user37: player.user37,
-        pid: 0,
+        pid: Pid::new(0),
         member: player.member,
         private_mode: player.chat_filters[1],
         ip: Some(player.ip),

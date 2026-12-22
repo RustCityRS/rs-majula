@@ -15,6 +15,7 @@ use rs_engine::harness::HarnessClient;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_test::server;
+use rs_util::Pid;
 #[cfg(since_647)]
 use rs_util::base37::to_screen_name;
 use rs_ver::TypeId;
@@ -95,7 +96,7 @@ fn messages(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, Option<String>, String)> {
     server::messages(packets)
 }
 
-fn count(engine: &Engine, pid: u16, inv: u16, obj: u16) -> i32 {
+fn count(engine: &Engine, pid: Pid, inv: u16, obj: u16) -> i32 {
     let inv = engine
         .harness_player(pid)
         .unwrap()
@@ -109,7 +110,7 @@ fn count(engine: &Engine, pid: u16, inv: u16, obj: u16) -> i32 {
         .sum()
 }
 
-fn give(engine: &mut Engine, pid: u16, slot: u16, obj: u16, number: u32) {
+fn give(engine: &mut Engine, pid: Pid, slot: u16, obj: u16, number: u32) {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     engine
         .harness_player_mut(pid)
@@ -120,7 +121,7 @@ fn give(engine: &mut Engine, pid: u16, slot: u16, obj: u16, number: u32) {
         .set(slot, TypeId::new(obj), number);
 }
 
-fn varp(engine: &Engine, pid: u16, varp: u16) -> i32 {
+fn varp(engine: &Engine, pid: Pid, varp: u16) -> i32 {
     engine.harness_player(pid).unwrap().vars.get(varp).as_int()
 }
 
@@ -132,7 +133,7 @@ fn display_name(username: &str) -> String {
     to_screen_name(username)
 }
 
-fn trade_with(client: &mut HarnessClient, other: u16) {
+fn trade_with(client: &mut HarnessClient, other: Pid) {
     client.op_player(4, other);
 }
 

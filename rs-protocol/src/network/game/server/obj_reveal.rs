@@ -4,6 +4,7 @@ use crate::network::game::server_prot_message::ServerProtMessageInfo;
 use crate::network::game::server_prot_priority::ServerProtPriority;
 use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
+use rs_util::Pid;
 use rs_ver::TypeId;
 
 #[server_prot(ObjReveal, Immediate, Fixed)]
@@ -12,7 +13,7 @@ pub struct ObjReveal {
     pub coord: u8,
     pub id: TypeId,
     pub count: u16,
-    pub receiver: u16,
+    pub receiver: Pid,
 }
 
 #[cfg(before_530)]
@@ -21,7 +22,7 @@ impl ServerProtMessage for ObjReveal {
         buf.p1(self.coord);
         buf.p2(self.id.g2());
         buf.p2(self.count);
-        buf.p2(self.receiver);
+        buf.p2(self.receiver.raw());
     }
 
     fn sizeof(&self) -> usize {
@@ -35,7 +36,7 @@ impl ServerProtMessage for ObjReveal {
 #[cfg(all(since_530, before_647))]
 impl ServerProtMessage for ObjReveal {
     fn encode(&self, buf: &mut Packet) {
-        buf.p2_alt3(self.receiver);
+        buf.p2_alt3(self.receiver.raw());
         buf.p1_alt2(self.coord);
         buf.p2_alt1(self.count);
         buf.p2_alt1(self.id.g2());
@@ -55,7 +56,7 @@ impl ServerProtMessage for ObjReveal {
         #[cfg(before_742)]
         {
             buf.p2_alt3(self.id.g2());
-            buf.p2(self.receiver);
+            buf.p2(self.receiver.raw());
             buf.p1_alt2(self.coord);
             buf.p2_alt3(self.count);
         }
@@ -63,7 +64,7 @@ impl ServerProtMessage for ObjReveal {
         {
             buf.p2_alt1(self.count);
             buf.p1_alt1(self.coord);
-            buf.p2_alt1(self.receiver);
+            buf.p2_alt1(self.receiver.raw());
             buf.p2(self.id.g2());
         }
     }

@@ -12,6 +12,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -21,7 +22,7 @@ static TURN: Mutex<()> = Mutex::new(());
 const MINING: usize = 14;
 
 /// A player beside Doric, with the quest at `stage` and `objs` (name, count) carried.
-fn visitor(engine: &mut Engine, stage: i32, objs: &[(&str, u32)]) -> (HarnessClient, u16) {
+fn visitor(engine: &mut Engine, stage: i32, objs: &[(&str, u32)]) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine
         .harness_login_returning("doric_helper")

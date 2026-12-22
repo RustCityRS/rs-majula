@@ -19,6 +19,7 @@ use rs_test::names::{BACKPACK, com, iface};
 use rs_test::runner;
 use rs_test::server::{self, Arg};
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -149,7 +150,7 @@ fn set_stage(engine: &mut Engine, client: &HarnessClient, stage: i32) {
 }
 
 /// The npc of that type nearest the player: (nid, x, level, z).
-fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> Option<(u16, u16, u8, u16)> {
+fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> Option<(Nid, u16, u8, u16)> {
     let want = id(engine, "npc", name);
     let (px, _, pz) = at(engine, client);
     engine

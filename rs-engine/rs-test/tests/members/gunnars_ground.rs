@@ -21,6 +21,7 @@ use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::server::subs;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -90,7 +91,7 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
 }
 
 /// The nid of the spawned `npc` and a walkable tile beside it.
-fn beside(engine: &Engine, npc: &str) -> (u16, u16, u16) {
+fn beside(engine: &Engine, npc: &str) -> (Nid, u16, u16) {
     let want = id(engine, "npc", npc);
     let (nid, x, z) = engine
         .npc_list
@@ -135,7 +136,7 @@ fn visitor(
     npc: &str,
     stage: i32,
     objs: &[(&str, u32)],
-) -> (HarnessClient, u16) {
+) -> (HarnessClient, Nid) {
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
@@ -199,7 +200,7 @@ fn carried(engine: &Engine, client: &HarnessClient, obj: &str) -> u32 {
 fn talk(
     engine: &mut Engine,
     client: &mut HarnessClient,
-    nid: u16,
+    nid: Nid,
     choices: &[&str],
 ) -> Conversation {
     talk_to(client, nid);
@@ -1617,7 +1618,7 @@ fn haakon_takes_up_the_challenge_and_attacks() {
         for _ in 0..5 {
             engine.cycle();
             client.packets();
-            let npc = &engine.npc_list.npcs[nid as usize].as_ref().unwrap().npc;
+            let npc = &engine.get_npc(nid).unwrap().npc;
             attacks |= matches!(npc.interaction.target,
                 Some(InteractionTarget::Player { pid }) if pid == client.pid);
         }

@@ -92,14 +92,14 @@ impl Engine {
             }
             ExecutionState::Suspended => {
                 if let Some(uid) = script.active_player {
-                    if let Some(active) = &mut self.player_list.players[uid.pid() as usize] {
+                    if let Some(active) = &mut self.player_list.players[uid.pid().index()] {
                         active.player.state.active_script = Some(Box::new(script));
                     }
                 }
             }
             ExecutionState::NpcSuspended => {
                 if let Some(uid) = script.active_npc {
-                    if let Some(active) = &mut self.npc_list.npcs[uid.nid() as usize] {
+                    if let Some(active) = &mut self.npc_list.npcs[uid.nid().index()] {
                         active.npc.state.active_script = Some(Box::new(script));
                     }
                 }
@@ -155,7 +155,7 @@ impl Engine {
             return;
         }
         for &nid in self.npc_list.processing.iter() {
-            let Some(active) = self.npc_list.npcs[nid as usize].as_mut() else {
+            let Some(active) = self.npc_list.npcs[nid.index()].as_mut() else {
                 continue;
             };
             if !active.npc.active {

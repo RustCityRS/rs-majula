@@ -11,6 +11,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -21,7 +22,7 @@ const MIZGOG: u16 = 706;
 const MAGIC: usize = 6;
 
 /// A player beside Mizgog, with Imp Catcher at `stage` and `objs` carried.
-fn visitor(engine: &mut Engine, stage: i32, objs: &[&str]) -> (HarnessClient, u16) {
+fn visitor(engine: &mut Engine, stage: i32, objs: &[&str]) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine.harness_login_returning("imp_hunter").expect("login");
     for _ in 0..10 {

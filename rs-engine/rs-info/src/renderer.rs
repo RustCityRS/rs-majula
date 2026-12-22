@@ -31,6 +31,7 @@ use rs_protocol::network::game::info_prot::{NpcInfoProt, PlayerInfoProt};
 use rs_protocol::network::game::info_prot_message::InfoMessage;
 #[cfg(since_530)]
 use rs_protocol::network::game::server::npc_info::add_direction;
+use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 use std::mem;
 
@@ -203,7 +204,7 @@ fn face_coord(
 /// build area starts: an exact move is sent relative to it.
 #[derive(Clone, Copy, Default)]
 pub struct Observer {
-    pub pid: u16,
+    pub pid: Pid,
     #[cfg(before_647)]
     pub origin: CoordGrid,
 }
@@ -259,7 +260,7 @@ impl ExactMove {
 struct HitView {
     hits: [Hit; 2],
     count: u8,
-    bright: [[Option<u16>; 2]; 2],
+    bright: [[Option<Pid>; 2]; 2],
     offset: u16,
     len: u16,
 }
@@ -271,7 +272,7 @@ impl HitView {
     }
 
     /// The hits `observer` sees bright, a bit each.
-    fn bright(&self, observer: u16) -> u8 {
+    fn bright(&self, observer: Pid) -> u8 {
         let mut bright = 0;
         for (i, who) in self.bright[..self.count as usize].iter().enumerate() {
             if who.contains(&Some(observer)) {
@@ -295,7 +296,7 @@ fn splice(buf: &mut Packet, block: &[u8], offset: u16, len: u16, write: impl FnO
 
 /// Each hit's dealer, in [`hits`]' order.
 #[cfg(since_647)]
-fn hit_sources(info: &EntityMasks, first: bool, second: bool) -> [Option<u16>; 2] {
+fn hit_sources(info: &EntityMasks, first: bool, second: bool) -> [Option<Pid>; 2] {
     match (first, second) {
         (true, true) => [info.damage_source, info.damage2_source],
         (true, false) => [info.damage_source, None],
@@ -374,7 +375,7 @@ pub struct PlayerRenderer {
     #[cfg(all(since_530, before_647))]
     add_directions: Box<[u8; MAX_PLAYERS]>,
     appearance_clocks: Box<[Option<u32>; MAX_PLAYERS]>,
-    written: Vec<u16>,
+    written: Vec<Pid>,
 }
 
 impl PlayerRenderer {
@@ -420,42 +421,42 @@ impl PlayerRenderer {
     /// so an add doesn't read the player; [`ready_low`](Self::ready_low)
     /// writes the blocks it notes.
     #[inline(always)]
-    pub fn cache_low(&mut self, pid: u16, info: &EntityMasks, coord: CoordGrid) {
+    pub fn cache_low(&mut self, pid: Pid, info: &EntityMasks, coord: CoordGrid) {
         let next = Self::low_face(info, coord);
-        let face = &mut self.low_faces[pid as usize];
+        let face = &mut self.low_faces[pid.index()];
         face.entity = next.entity;
         if next.coord.x != CoordGrid::fine(coord.x(), ONE_TILE)
             || next.coord.z != CoordGrid::fine(coord.z(), ONE_TILE)
         {
             face.coord = next.coord;
         }
-        self.appearance_clocks[pid as usize] = info.last_appearance;
+        self.appearance_clocks[pid.index()] = info.last_appearance;
         #[cfg(all(since_530, before_647))]
         {
-            self.add_directions[pid as usize] = add_facing(info, coord, ONE_TILE);
+            self.add_directions[pid.index()] = add_facing(info, coord, ONE_TILE);
         }
     }
 
     /// Which way player `pid` faces in its add entry this tick.
     #[cfg(all(since_530, before_647))]
     #[inline(always)]
-    pub fn add_direction(&self, pid: u16) -> u8 {
-        self.add_directions[pid as usize]
+    pub fn add_direction(&self, pid: Pid) -> u8 {
+        self.add_directions[pid.index()]
     }
 
     /// Caches the facing blocks (and on 647 the move speed) that
     /// [`cache_low`](Self::cache_low) noted for player `pid`, for its adds.
     #[inline(always)]
-    pub fn ready_low(&mut self, pid: u16) {
-        self.cache_face(pid, self.low_faces[pid as usize]);
+    pub fn ready_low(&mut self, pid: Pid) {
+        self.cache_face(pid, self.low_faces[pid.index()]);
         #[cfg(since_647)]
         self.cache_move_speed(pid);
     }
 
     /// Which appearance player `pid` has this tick, if it has one.
     #[inline(always)]
-    pub fn appearance_clock(&self, pid: u16) -> Option<u32> {
-        self.appearance_clocks[pid as usize]
+    pub fn appearance_clock(&self, pid: Pid) -> Option<u32> {
+        self.appearance_clocks[pid.index()]
     }
 
     /// Records the 18-bit region (`level << 16 | x >> 6 << 8 | z >> 6`)
@@ -463,8 +464,8 @@ impl PlayerRenderer {
     /// it doesn't track, so one that moved is sent to all of them this tick.
     #[cfg(since_647)]
     #[inline(always)]
-    pub fn track_region(&mut self, pid: u16, region: u32) {
-        let idx = pid as usize;
+    pub fn track_region(&mut self, pid: Pid, region: u32) {
+        let idx = pid.index();
         if region != self.regions[idx] {
             self.next_regions[idx] = region;
             self.region_moves[idx >> 6] |= 1 << (idx & 63);
@@ -474,15 +475,15 @@ impl PlayerRenderer {
     /// The region every client has for slot `pid`, as of last tick.
     #[cfg(since_647)]
     #[inline(always)]
-    pub fn last_region(&self, pid: u16) -> u32 {
-        self.regions[pid as usize]
+    pub fn last_region(&self, pid: Pid) -> u32 {
+        self.regions[pid.index()]
     }
 
     /// The region slot `pid` is in this tick.
     #[cfg(since_647)]
     #[inline(always)]
-    pub fn region(&self, pid: u16) -> u32 {
-        let idx = pid as usize;
+    pub fn region(&self, pid: Pid) -> u32 {
+        let idx = pid.index();
         if (self.region_moves[idx >> 6] >> (idx & 63)) & 1 != 0 {
             self.next_regions[idx]
         } else {
@@ -516,15 +517,15 @@ impl PlayerRenderer {
     /// the pid.
     #[cfg(since_647)]
     #[inline(always)]
-    pub fn chat(&self, pid: u16) -> &[u8] {
-        self.chats[pid as usize].as_deref().unwrap_or_default()
+    pub fn chat(&self, pid: Pid) -> &[u8] {
+        self.chats[pid.index()].as_deref().unwrap_or_default()
     }
 
     /// Encodes player `pid`'s blocks this tick (`info.masks`) into its slots
     /// and, under their mask header, its high block, and notes their sizes.
     /// From 647 chat is no block: it is kept for [`chat`](Self::chat).
     #[inline]
-    pub fn compute_info(&mut self, pid: usize, info: &EntityMasks, coord: CoordGrid) {
+    pub fn compute_info(&mut self, pid: Pid, info: &EntityMasks, coord: CoordGrid) {
         let masks = info.masks;
         let masks = if masks & PlayerInfoProt::FaceCoord as u16 != 0
             && info.face_x.zip(info.face_z).is_none_or(|(x, z)| {
@@ -538,12 +539,13 @@ impl PlayerRenderer {
         if masks == 0 {
             return;
         }
-        self.written.push(pid as u16);
+        self.written.push(pid);
+        let slot = pid.index();
 
         let mut order = 0;
         if masks & PlayerInfoProt::Appearance as u16 != 0 {
             let bytes = info.last_appearance_info.as_deref().unwrap();
-            set_bytes(&mut self.appearances[pid], &PlayerInfoAppearance { bytes });
+            set_bytes(&mut self.appearances[slot], &PlayerInfoAppearance { bytes });
             order |= 1 << PlayerInfoProt::Appearance.to_index();
         }
         if masks & PlayerInfoProt::Anim as u16 != 0 {
@@ -563,7 +565,7 @@ impl PlayerRenderer {
         }
         if masks & PlayerInfoProt::Say as u16 != 0 {
             let say = info.say.as_deref().unwrap();
-            set_bytes(&mut self.says[pid], &PlayerInfoSay { say });
+            set_bytes(&mut self.says[slot], &PlayerInfoSay { say });
             order |= 1 << PlayerInfoProt::Say.to_index();
         }
         #[cfg(before_530)]
@@ -600,14 +602,14 @@ impl PlayerRenderer {
                 crown: info.chat_crown.unwrap(),
                 bytes: info.chat_bytes.as_deref().unwrap(),
             };
-            set_bytes(&mut self.chats[pid], &chat);
+            set_bytes(&mut self.chats[slot], &chat);
             #[cfg(before_647)]
             {
                 order |= 1 << PlayerInfoProt::Chat.to_index();
             }
             #[cfg(since_647)]
             {
-                self.chatted[pid >> 6] |= 1 << (pid & 63);
+                self.chatted[slot >> 6] |= 1 << (slot & 63);
             }
         }
         if masks & PlayerInfoProt::SpotAnim as u16 != 0 {
@@ -621,7 +623,7 @@ impl PlayerRenderer {
         if masks & PlayerInfoProt::ExactMove as u16 != 0 {
             #[cfg(before_647)]
             {
-                self.exact_moves[pid] = ExactMove::of(info);
+                self.exact_moves[slot] = ExactMove::of(info);
                 order |= 1 << PlayerInfoProt::ExactMove.to_index();
             }
             // The client adds these to the player's own tile, where the move
@@ -665,7 +667,7 @@ impl PlayerRenderer {
             }
             if masks & PlayerInfoProt::ModelAnims as u16 != 0 {
                 let anims = info.model_anims.as_deref().unwrap();
-                set_bytes(&mut self.model_anims[pid], &PlayerInfoModelAnims { anims });
+                set_bytes(&mut self.model_anims[slot], &PlayerInfoModelAnims { anims });
                 order |= 1 << PlayerInfoProt::ModelAnims.to_index();
             }
         }
@@ -673,7 +675,7 @@ impl PlayerRenderer {
         {
             if masks & PlayerInfoProt::MoveSpeed as u16 != 0 {
                 let move_speed = info.move_speed.unwrap_or(0);
-                self.move_speeds[pid] = move_speed;
+                self.move_speeds[slot] = move_speed;
                 order |= self.set(
                     PlayerInfoProt::MoveSpeed,
                     pid,
@@ -699,8 +701,8 @@ impl PlayerRenderer {
                 order |= self.set(PlayerInfoProt::Damage, pid, &damage);
                 // The player takes each hit, so sees it bright, as its
                 // dealer does.
-                let me = Some(pid as u16);
-                self.hit_views[pid] = HitView {
+                let me = Some(pid);
+                self.hit_views[slot] = HitView {
                     hits,
                     count: count as u8,
                     bright: hit_sources(info, first, second).map(|by| [me, by]),
@@ -712,7 +714,7 @@ impl PlayerRenderer {
         if order == 0 {
             return;
         }
-        self.ticks[pid] = Blocks { masks, order };
+        self.ticks[slot] = Blocks { masks, order };
 
         let mut blocks = mem::take(&mut self.blocks);
         let start = blocks.len();
@@ -725,14 +727,14 @@ impl PlayerRenderer {
             blocks.extend_from_slice(self.bytes(index, pid));
             #[cfg(since_647)]
             if index == PlayerInfoProt::Damage.to_index() {
-                let len = self.fixed[index][pid].len as usize;
-                let view = &mut self.hit_views[pid];
+                let len = self.fixed[index][slot].len as usize;
+                let view = &mut self.hit_views[slot];
                 view.offset = (blocks.len() - len - start) as u16;
                 view.len = len as u16;
             }
         }
         let high = blocks.len() - start;
-        self.spans[pid] = Span::new(start, blocks.len());
+        self.spans[slot] = Span::new(start, blocks.len());
         self.blocks = blocks;
         #[cfg(before_647)]
         let high = if masks & PlayerInfoProt::ExactMove as u16 != 0 {
@@ -740,7 +742,7 @@ impl PlayerRenderer {
         } else {
             high
         };
-        self.highs[pid] = high as u16;
+        self.highs[slot] = high as u16;
 
         if masks
             & (PlayerInfoProt::Appearance as u16
@@ -748,8 +750,8 @@ impl PlayerRenderer {
                 | PlayerInfoProt::FaceCoord as u16)
             != 0
         {
-            let appearance = self.appearances[pid].as_ref().map_or(0, Vec::len);
-            self.lows[pid] = (appearance + Self::low_facing()) as u16;
+            let appearance = self.appearances[slot].as_ref().map_or(0, Vec::len);
+            self.lows[slot] = (appearance + Self::low_facing()) as u16;
         }
     }
 
@@ -757,9 +759,9 @@ impl PlayerRenderer {
     /// Before 647 it leaves out an exact move, which is relative to the
     /// observer.
     #[inline(always)]
-    pub fn high_block(&self, id: u16) -> &[u8] {
+    pub fn high_block(&self, pid: Pid) -> &[u8] {
         unsafe {
-            let span = *self.spans.get_unchecked(id as usize);
+            let span = *self.spans.get_unchecked(pid.index());
             self.blocks
                 .get_unchecked(span.start as usize..span.end as usize)
         }
@@ -771,8 +773,8 @@ impl PlayerRenderer {
     /// to the observer's build area.
     #[cfg(before_647)]
     #[inline(always)]
-    pub fn write_high_block_for(&self, buf: &mut Packet, pid: u16, observer: Observer) {
-        let tick = self.ticks[pid as usize];
+    pub fn write_high_block_for(&self, buf: &mut Packet, pid: Pid, observer: Observer) {
+        let tick = self.ticks[pid.index()];
         #[cfg(before_530)]
         let blocks = if pid == observer.pid {
             tick.without(Blocks::player(PlayerInfoProt::Chat))
@@ -794,9 +796,9 @@ impl PlayerRenderer {
     /// dealt are written bright in their place.
     #[cfg(since_647)]
     #[inline(always)]
-    pub fn write_high_block_for(&self, buf: &mut Packet, pid: u16, observer: Observer) {
+    pub fn write_high_block_for(&self, buf: &mut Packet, pid: Pid, observer: Observer) {
         let block = self.high_block(pid);
-        let view = &self.hit_views[pid as usize];
+        let view = &self.hit_views[pid.index()];
         let bright = view.bright(observer.pid);
         if bright == 0 {
             buf.pdata(block, 0, block.len());
@@ -818,12 +820,12 @@ impl PlayerRenderer {
     pub fn write_low_block_for(
         &self,
         buf: &mut Packet,
-        pid: u16,
+        pid: Pid,
         observer: Observer,
         appearance: bool,
     ) {
-        let mut blocks = self.ticks[pid as usize].with(Blocks::player(PlayerInfoProt::FaceCoord));
-        if self.low_faces[pid as usize].entity.is_some() {
+        let mut blocks = self.ticks[pid.index()].with(Blocks::player(PlayerInfoProt::FaceCoord));
+        if self.low_faces[pid.index()].entity.is_some() {
             blocks = blocks.with(Blocks::player(PlayerInfoProt::FaceEntity));
         }
         #[cfg(since_647)]
@@ -845,7 +847,7 @@ impl PlayerRenderer {
     pub fn write_keyframe_block(
         &mut self,
         buf: &mut Packet,
-        pid: u16,
+        pid: Pid,
         info: &EntityMasks,
         coord: CoordGrid,
     ) {
@@ -863,7 +865,7 @@ impl PlayerRenderer {
 
     /// Writes `blocks` of player `pid` under their mask header, in the order
     /// the client reads them, as `observer` sees them.
-    fn write_blocks(&self, buf: &mut Packet, pid: u16, blocks: Blocks, observer: Observer) {
+    fn write_blocks(&self, buf: &mut Packet, pid: Pid, blocks: Blocks, observer: Observer) {
         let (header, len) = PlayerInfoProt::header(blocks.masks);
         buf.pdata(&header, 0, len);
         let mut order = blocks.order;
@@ -872,14 +874,14 @@ impl PlayerRenderer {
             order &= order - 1;
             #[cfg(before_647)]
             if index == PlayerInfoProt::ExactMove.to_index() {
-                self.exact_moves[pid as usize]
+                self.exact_moves[pid.index()]
                     .block(observer.origin)
                     .encode(buf);
                 continue;
             }
             #[cfg(since_647)]
             if index == PlayerInfoProt::Damage.to_index() {
-                let view = &self.hit_views[pid as usize];
+                let view = &self.hit_views[pid.index()];
                 PlayerInfoDamage {
                     hits: view.hits(),
                     bright: view.bright(observer.pid),
@@ -887,7 +889,7 @@ impl PlayerRenderer {
                 .encode(buf);
                 continue;
             }
-            let bytes = self.bytes(index, pid as usize);
+            let bytes = self.bytes(index, pid);
             buf.pdata(bytes, 0, bytes.len());
         }
     }
@@ -895,44 +897,47 @@ impl PlayerRenderer {
     /// Encodes `block` as player `pid`'s `prot` block, and returns its bit in
     /// the read order.
     #[inline(always)]
-    fn set(&mut self, prot: PlayerInfoProt, pid: usize, block: &impl InfoMessage) -> u16 {
+    fn set(&mut self, prot: PlayerInfoProt, pid: Pid, block: &impl InfoMessage) -> u16 {
         let index = prot.to_index();
-        self.fixed[index][pid].set(block);
+        self.fixed[index][pid.index()].set(block);
         1 << index
     }
 
     /// Player `pid`'s encoded block at `index` in the read order, empty when
     /// it has none.
     #[inline(always)]
-    fn bytes(&self, index: usize, pid: usize) -> &[u8] {
+    fn bytes(&self, index: usize, pid: Pid) -> &[u8] {
+        let slot = pid.index();
         unsafe {
             match index {
                 i if i == PlayerInfoProt::Appearance.to_index() => self
                     .appearances
-                    .get_unchecked(pid)
+                    .get_unchecked(slot)
                     .as_deref()
                     .unwrap_or_default(),
                 i if i == PlayerInfoProt::Say.to_index() => {
-                    self.says.get_unchecked(pid).as_deref().unwrap_or_default()
+                    self.says.get_unchecked(slot).as_deref().unwrap_or_default()
                 }
                 #[cfg(before_647)]
-                i if i == PlayerInfoProt::Chat.to_index() => {
-                    self.chats.get_unchecked(pid).as_deref().unwrap_or_default()
-                }
+                i if i == PlayerInfoProt::Chat.to_index() => self
+                    .chats
+                    .get_unchecked(slot)
+                    .as_deref()
+                    .unwrap_or_default(),
                 #[cfg(all(since_530, before_647))]
                 i if i == PlayerInfoProt::ModelAnims.to_index() => self
                     .model_anims
-                    .get_unchecked(pid)
+                    .get_unchecked(slot)
                     .as_deref()
                     .unwrap_or_default(),
-                _ => self.fixed.get_unchecked(index).get_unchecked(pid).bytes(),
+                _ => self.fixed.get_unchecked(index).get_unchecked(slot).bytes(),
             }
         }
     }
 
     #[inline(always)]
-    fn has(&self, pid: u16, prot: PlayerInfoProt) -> bool {
-        !self.bytes(prot.to_index(), pid as usize).is_empty()
+    fn has(&self, pid: Pid, prot: PlayerInfoProt) -> bool {
+        !self.bytes(prot.to_index(), pid).is_empty()
     }
 
     fn low_face(info: &EntityMasks, coord: CoordGrid) -> LowFace<PlayerInfoFaceCoord> {
@@ -957,28 +962,28 @@ impl PlayerRenderer {
     /// Caches the blocks for which way player `pid` faces, for this tick's
     /// adds, unless it has them this tick.
     #[inline(always)]
-    fn cache_face(&mut self, pid: u16, face: LowFace<PlayerInfoFaceCoord>) {
+    fn cache_face(&mut self, pid: Pid, face: LowFace<PlayerInfoFaceCoord>) {
         if let Some(entity) = face.entity
             && !self.has(pid, PlayerInfoProt::FaceEntity)
         {
             self.written.push(pid);
             self.set(
                 PlayerInfoProt::FaceEntity,
-                pid as usize,
+                pid,
                 &PlayerInfoFaceEntity { entity },
             );
         }
         if !self.has(pid, PlayerInfoProt::FaceCoord) {
             self.written.push(pid);
-            self.set(PlayerInfoProt::FaceCoord, pid as usize, &face.coord);
+            self.set(PlayerInfoProt::FaceCoord, pid, &face.coord);
         }
     }
 
     #[cfg(since_647)]
     #[inline(always)]
-    fn cache_move_speed(&mut self, pid: u16) {
-        let move_speed = self.move_speeds[pid as usize];
-        let slot = &mut self.fixed[PlayerInfoProt::MoveSpeed.to_index()][pid as usize];
+    fn cache_move_speed(&mut self, pid: Pid) {
+        let move_speed = self.move_speeds[pid.index()];
+        let slot = &mut self.fixed[PlayerInfoProt::MoveSpeed.to_index()][pid.index()];
         if slot.bytes().is_empty() {
             self.written.push(pid);
         }
@@ -987,15 +992,15 @@ impl PlayerRenderer {
 
     /// Returns the total pre-computed high-definition byte size for a player.
     #[inline(always)]
-    pub const fn highdefinitions(&self, id: u16) -> usize {
-        unsafe { *self.highs.as_ptr().add(id as usize) as usize }
+    pub const fn highdefinitions(&self, pid: Pid) -> usize {
+        unsafe { *self.highs.as_ptr().add(pid.index()) as usize }
     }
 
     /// The most an add's blocks take besides this tick's: the mask header,
     /// the appearance and which way the player faces.
     #[inline(always)]
-    pub const fn lowdefinitions(&self, id: u16) -> usize {
-        unsafe { *self.lows.as_ptr().add(id as usize) as usize }
+    pub const fn lowdefinitions(&self, pid: Pid) -> usize {
+        unsafe { *self.lows.as_ptr().add(pid.index()) as usize }
     }
 
     /// Clears the blocks of every player written this tick. Appearances and
@@ -1004,7 +1009,7 @@ impl PlayerRenderer {
     pub fn remove_temporary(&mut self) {
         let written = mem::take(&mut self.written);
         for &pid in &written {
-            let idx = pid as usize;
+            let idx = pid.index();
             self.highs[idx] = 0;
             for slots in self.fixed.iter_mut() {
                 slots[idx].len = 0;
@@ -1042,8 +1047,8 @@ impl PlayerRenderer {
 
     /// Drops everything kept for a player that logged out.
     #[inline]
-    pub fn remove_permanent(&mut self, id: u16) {
-        let idx = id as usize;
+    pub fn remove_permanent(&mut self, pid: Pid) {
+        let idx = pid.index();
         #[cfg(since_647)]
         {
             self.move_speeds[idx] = DEFAULT_MOVE_SPEED;
@@ -1073,7 +1078,7 @@ pub struct NpcRenderer {
     low_faces: Box<[LowFace<NpcInfoFaceCoord>; MAX_NPCS]>,
     #[cfg(since_530)]
     add_directions: Box<[u8; MAX_NPCS]>,
-    written: Vec<u16>,
+    written: Vec<Nid>,
 }
 
 impl NpcRenderer {
@@ -1104,43 +1109,44 @@ impl NpcRenderer {
     #[inline(always)]
     pub fn cache_low(
         &mut self,
-        nid: u16,
+        nid: Nid,
         info: &EntityMasks,
         coord: CoordGrid,
         #[cfg_attr(before_530, allow(unused_variables))] size: u8,
     ) {
         #[cfg(before_530)]
         let size = ONE_TILE;
-        self.low_faces[nid as usize] = Self::low_face(info, coord, size);
+        self.low_faces[nid.index()] = Self::low_face(info, coord, size);
         #[cfg(since_530)]
         {
-            self.add_directions[nid as usize] = add_facing(info, coord, size);
+            self.add_directions[nid.index()] = add_facing(info, coord, size);
         }
     }
 
     /// Caches the facing blocks [`cache_low`](Self::cache_low) noted for NPC
     /// `nid`, for its adds.
     #[inline(always)]
-    pub fn ready_low(&mut self, nid: u16) {
-        self.cache_face(nid, self.low_faces[nid as usize]);
+    pub fn ready_low(&mut self, nid: Nid) {
+        self.cache_face(nid, self.low_faces[nid.index()]);
     }
 
     /// Which way NPC `nid` faces in its add entry this tick.
     #[cfg(since_530)]
     #[inline(always)]
-    pub fn add_direction(&self, nid: u16) -> u8 {
-        self.add_directions[nid as usize]
+    pub fn add_direction(&self, nid: Nid) -> u8 {
+        self.add_directions[nid.index()]
     }
 
     /// Encodes NPC `nid`'s blocks this tick (`info.masks`) into its slots
     /// and, under their mask header, its high block, and notes its size.
     #[inline]
-    pub fn compute_info(&mut self, nid: usize, info: &EntityMasks) {
+    pub fn compute_info(&mut self, nid: Nid, info: &EntityMasks) {
         let masks = info.masks;
         if masks == 0 {
             return;
         }
-        self.written.push(nid as u16);
+        self.written.push(nid);
+        let slot = nid.index();
 
         let mut order = 0;
         if masks & NpcInfoProt::Anim as u16 != 0 {
@@ -1156,7 +1162,7 @@ impl NpcRenderer {
         }
         if masks & NpcInfoProt::Say as u16 != 0 {
             let say = info.say.as_deref().unwrap();
-            set_bytes(&mut self.says[nid], &NpcInfoSay { say });
+            set_bytes(&mut self.says[slot], &NpcInfoSay { say });
             order |= 1 << NpcInfoProt::Say.to_index();
         }
         #[cfg(before_530)]
@@ -1218,7 +1224,7 @@ impl NpcRenderer {
             }
             if masks & NpcInfoProt::ModelAnims as u16 != 0 {
                 let anims = info.model_anims.as_deref().unwrap();
-                set_bytes(&mut self.model_anims[nid], &NpcInfoModelAnims { anims });
+                set_bytes(&mut self.model_anims[slot], &NpcInfoModelAnims { anims });
                 order |= 1 << NpcInfoProt::ModelAnims.to_index();
             }
         }
@@ -1234,7 +1240,7 @@ impl NpcRenderer {
                 };
                 order |= self.set(NpcInfoProt::Damage, nid, &damage);
                 // Only a hit's dealer sees an npc's hit bright.
-                self.hit_views[nid] = HitView {
+                self.hit_views[slot] = HitView {
                     hits,
                     count: count as u8,
                     bright: hit_sources(info, first, second).map(|by| [by, None]),
@@ -1243,7 +1249,7 @@ impl NpcRenderer {
                 };
             }
         }
-        self.ticks[nid] = Blocks { masks, order };
+        self.ticks[slot] = Blocks { masks, order };
 
         let mut blocks = mem::take(&mut self.blocks);
         let start = blocks.len();
@@ -1256,23 +1262,23 @@ impl NpcRenderer {
             blocks.extend_from_slice(self.bytes(index, nid));
             #[cfg(since_647)]
             if index == NpcInfoProt::Damage.to_index() {
-                let len = self.fixed[index][nid].len as usize;
-                let view = &mut self.hit_views[nid];
+                let len = self.fixed[index][slot].len as usize;
+                let view = &mut self.hit_views[slot];
                 view.offset = (blocks.len() - len - start) as u16;
                 view.len = len as u16;
             }
         }
-        self.highs[nid] = (blocks.len() - start) as u16;
-        self.spans[nid] = Span::new(start, blocks.len());
+        self.highs[slot] = (blocks.len() - start) as u16;
+        self.spans[slot] = Span::new(start, blocks.len());
         self.blocks = blocks;
     }
 
     /// Returns the pre-coalesced full high-definition block for an NPC (mask
     /// header + every block), written by the encoder with a single `pdata`.
     #[inline(always)]
-    pub fn high_block(&self, id: u16) -> &[u8] {
+    pub fn high_block(&self, nid: Nid) -> &[u8] {
         unsafe {
-            let span = *self.spans.get_unchecked(id as usize);
+            let span = *self.spans.get_unchecked(nid.index());
             self.blocks
                 .get_unchecked(span.start as usize..span.end as usize)
         }
@@ -1284,13 +1290,13 @@ impl NpcRenderer {
     pub fn write_high_block_for(
         &self,
         buf: &mut Packet,
-        nid: u16,
-        #[cfg_attr(before_647, allow(unused_variables))] observer: u16,
+        nid: Nid,
+        #[cfg_attr(before_647, allow(unused_variables))] observer: Pid,
     ) {
         let block = self.high_block(nid);
         #[cfg(since_647)]
         {
-            let view = &self.hit_views[nid as usize];
+            let view = &self.hit_views[nid.index()];
             let bright = view.bright(observer);
             if bright != 0 {
                 splice(buf, block, view.offset, view.len, |buf| {
@@ -1309,9 +1315,9 @@ impl NpcRenderer {
     /// Writes what `observer` gets of NPC `nid` as it adds it: this tick's
     /// blocks and which way the NPC faces.
     #[inline]
-    pub fn write_low_block_for(&self, buf: &mut Packet, nid: u16, observer: u16) {
-        let mut blocks = self.ticks[nid as usize].with(Blocks::npc(NpcInfoProt::FaceCoord));
-        if self.low_faces[nid as usize].entity.is_some() {
+    pub fn write_low_block_for(&self, buf: &mut Packet, nid: Nid, observer: Pid) {
+        let mut blocks = self.ticks[nid.index()].with(Blocks::npc(NpcInfoProt::FaceCoord));
+        if self.low_faces[nid.index()].entity.is_some() {
             blocks = blocks.with(Blocks::npc(NpcInfoProt::FaceEntity));
         }
         self.write_blocks(buf, nid, blocks, observer);
@@ -1322,7 +1328,7 @@ impl NpcRenderer {
     pub fn write_keyframe_block(
         &mut self,
         buf: &mut Packet,
-        nid: u16,
+        nid: Nid,
         info: &EntityMasks,
         coord: CoordGrid,
     ) {
@@ -1332,7 +1338,7 @@ impl NpcRenderer {
         if face.entity.is_some() {
             blocks = blocks.with(Blocks::npc(NpcInfoProt::FaceEntity));
         }
-        self.write_blocks(buf, nid, blocks, 0);
+        self.write_blocks(buf, nid, blocks, Pid::new(0));
     }
 
     /// Writes `blocks` of NPC `nid` under their mask header, in the order the
@@ -1340,9 +1346,9 @@ impl NpcRenderer {
     fn write_blocks(
         &self,
         buf: &mut Packet,
-        nid: u16,
+        nid: Nid,
         blocks: Blocks,
-        #[cfg_attr(before_647, allow(unused_variables))] observer: u16,
+        #[cfg_attr(before_647, allow(unused_variables))] observer: Pid,
     ) {
         let (header, len) = NpcInfoProt::header(blocks.masks);
         buf.pdata(&header, 0, len);
@@ -1352,7 +1358,7 @@ impl NpcRenderer {
             order &= order - 1;
             #[cfg(since_647)]
             if index == NpcInfoProt::Damage.to_index() {
-                let view = &self.hit_views[nid as usize];
+                let view = &self.hit_views[nid.index()];
                 NpcInfoDamage {
                     hits: view.hits(),
                     bright: view.bright(observer),
@@ -1360,7 +1366,7 @@ impl NpcRenderer {
                 .encode(buf);
                 continue;
             }
-            let bytes = self.bytes(index, nid as usize);
+            let bytes = self.bytes(index, nid);
             buf.pdata(bytes, 0, bytes.len());
         }
     }
@@ -1368,35 +1374,36 @@ impl NpcRenderer {
     /// Encodes `block` as NPC `nid`'s `prot` block, and returns its bit in
     /// the read order.
     #[inline(always)]
-    fn set(&mut self, prot: NpcInfoProt, nid: usize, block: &impl InfoMessage) -> u16 {
+    fn set(&mut self, prot: NpcInfoProt, nid: Nid, block: &impl InfoMessage) -> u16 {
         let index = prot.to_index();
-        self.fixed[index][nid].set(block);
+        self.fixed[index][nid.index()].set(block);
         1 << index
     }
 
     /// NPC `nid`'s encoded block at `index` in the read order, empty when it
     /// has none.
     #[inline(always)]
-    fn bytes(&self, index: usize, nid: usize) -> &[u8] {
+    fn bytes(&self, index: usize, nid: Nid) -> &[u8] {
+        let slot = nid.index();
         unsafe {
             match index {
                 i if i == NpcInfoProt::Say.to_index() => {
-                    self.says.get_unchecked(nid).as_deref().unwrap_or_default()
+                    self.says.get_unchecked(slot).as_deref().unwrap_or_default()
                 }
                 #[cfg(all(since_530, before_647))]
                 i if i == NpcInfoProt::ModelAnims.to_index() => self
                     .model_anims
-                    .get_unchecked(nid)
+                    .get_unchecked(slot)
                     .as_deref()
                     .unwrap_or_default(),
-                _ => self.fixed.get_unchecked(index).get_unchecked(nid).bytes(),
+                _ => self.fixed.get_unchecked(index).get_unchecked(slot).bytes(),
             }
         }
     }
 
     #[inline(always)]
-    fn has(&self, nid: u16, prot: NpcInfoProt) -> bool {
-        !self.bytes(prot.to_index(), nid as usize).is_empty()
+    fn has(&self, nid: Nid, prot: NpcInfoProt) -> bool {
+        !self.bytes(prot.to_index(), nid).is_empty()
     }
 
     fn low_face(info: &EntityMasks, coord: CoordGrid, size: u8) -> LowFace<NpcInfoFaceCoord> {
@@ -1410,26 +1417,22 @@ impl NpcRenderer {
     /// Caches the blocks for which way NPC `nid` faces, for this tick's adds,
     /// unless it has them this tick.
     #[inline(always)]
-    fn cache_face(&mut self, nid: u16, face: LowFace<NpcInfoFaceCoord>) {
+    fn cache_face(&mut self, nid: Nid, face: LowFace<NpcInfoFaceCoord>) {
         if let Some(entity) = face.entity
             && !self.has(nid, NpcInfoProt::FaceEntity)
         {
             self.written.push(nid);
-            self.set(
-                NpcInfoProt::FaceEntity,
-                nid as usize,
-                &NpcInfoFaceEntity { entity },
-            );
+            self.set(NpcInfoProt::FaceEntity, nid, &NpcInfoFaceEntity { entity });
         }
         if !self.has(nid, NpcInfoProt::FaceCoord) {
             self.written.push(nid);
-            self.set(NpcInfoProt::FaceCoord, nid as usize, &face.coord);
+            self.set(NpcInfoProt::FaceCoord, nid, &face.coord);
         }
     }
 
     #[inline(always)]
-    pub const fn highdefinitions(&self, id: u16) -> usize {
-        unsafe { *self.highs.as_ptr().add(id as usize) as usize }
+    pub const fn highdefinitions(&self, nid: Nid) -> usize {
+        unsafe { *self.highs.as_ptr().add(nid.index()) as usize }
     }
 
     /// The most a low-definition update can be: the face coord is always
@@ -1446,7 +1449,7 @@ impl NpcRenderer {
     pub fn remove_temporary(&mut self) {
         let written = mem::take(&mut self.written);
         for &nid in &written {
-            let idx = nid as usize;
+            let idx = nid.index();
             self.highs[idx] = 0;
             for slots in self.fixed.iter_mut() {
                 slots[idx].len = 0;
@@ -1472,8 +1475,8 @@ impl NpcRenderer {
 
     /// Drops everything kept for an NPC that despawned.
     #[inline]
-    pub fn remove_permanent(&mut self, id: u16) {
-        let idx = id as usize;
+    pub fn remove_permanent(&mut self, nid: Nid) {
+        let idx = nid.index();
         #[cfg(since_647)]
         {
             self.says[idx] = None;
@@ -1489,6 +1492,7 @@ mod face_tests {
 
     #[test]
     fn facing_the_current_tile_preserves_the_previous_direction() {
+        let pid = Pid::new(7);
         let mut r = PlayerRenderer::new();
         let mut info = EntityMasks::new();
         let coord = CoordGrid::new(3222, 0, 3218);
@@ -1497,9 +1501,9 @@ mod face_tests {
             CoordGrid::fine(coord.z(), ONE_TILE),
         );
         info.focus_player(x + 2, z, true);
-        r.compute_info(7, &info, coord);
-        r.cache_low(7, &info, coord);
-        let east = r.bytes(PlayerInfoProt::FaceCoord.to_index(), 7).to_vec();
+        r.compute_info(pid, &info, coord);
+        r.cache_low(pid, &info, coord);
+        let east = r.bytes(PlayerInfoProt::FaceCoord.to_index(), pid).to_vec();
         #[cfg(before_530)]
         assert_eq!(east, [0x19, 0x2F, 0x19, 0x25]);
         #[cfg(all(since_530, before_647))]
@@ -1512,42 +1516,45 @@ mod face_tests {
         r.remove_temporary();
         info.reset();
         info.focus_player(x, z, true);
-        r.compute_info(7, &info, coord);
-        r.cache_low(7, &info, coord);
+        r.compute_info(pid, &info, coord);
+        r.cache_low(pid, &info, coord);
         assert!(
-            r.high_block(7).is_empty(),
+            r.high_block(pid).is_empty(),
             "no angle update for the player's own tile"
         );
-        r.ready_low(7);
-        assert_eq!(r.bytes(PlayerInfoProt::FaceCoord.to_index(), 7), east);
+        r.ready_low(pid);
+        assert_eq!(r.bytes(PlayerInfoProt::FaceCoord.to_index(), pid), east);
 
         r.remove_temporary();
         info.masks |= PlayerInfoProt::Anim as u16;
         info.anim_id = Some(TypeId::new(733));
         info.anim_delay = Some(0);
-        r.compute_info(7, &info, coord);
-        assert_eq!(r.ticks[7].masks, PlayerInfoProt::Anim as u16);
-        assert!(!r.has(7, PlayerInfoProt::FaceCoord));
-        assert!(r.has(7, PlayerInfoProt::Anim));
+        r.compute_info(pid, &info, coord);
+        assert_eq!(r.ticks[pid.index()].masks, PlayerInfoProt::Anim as u16);
+        assert!(!r.has(pid, PlayerInfoProt::FaceCoord));
+        assert!(r.has(pid, PlayerInfoProt::Anim));
 
         r.remove_temporary();
         info.reset();
         info.focus_player(x, z - 2, true);
-        r.compute_info(7, &info, coord);
+        r.compute_info(pid, &info, coord);
         #[cfg(before_530)]
         assert_eq!(
-            r.bytes(PlayerInfoProt::FaceCoord.to_index(), 7),
+            r.bytes(PlayerInfoProt::FaceCoord.to_index(), pid),
             [0x19, 0x2D, 0x19, 0x23]
         );
         #[cfg(all(since_530, before_647))]
         assert_eq!(
-            r.bytes(PlayerInfoProt::FaceCoord.to_index(), 7),
+            r.bytes(PlayerInfoProt::FaceCoord.to_index(), pid),
             [0x19, 0x2D, 0xA3, 0x19]
         );
         #[cfg(all(since_647, before_742))]
-        assert_eq!(r.bytes(PlayerInfoProt::FaceCoord.to_index(), 7), [0, 0x80]);
+        assert_eq!(
+            r.bytes(PlayerInfoProt::FaceCoord.to_index(), pid),
+            [0, 0x80]
+        );
         #[cfg(since_742)]
-        assert_eq!(r.bytes(PlayerInfoProt::FaceCoord.to_index(), 7), [0, 0]);
+        assert_eq!(r.bytes(PlayerInfoProt::FaceCoord.to_index(), pid), [0, 0]);
     }
 }
 
@@ -1564,6 +1571,7 @@ mod classic_tests {
 
     #[test]
     fn a_player_block_follows_the_530_read_order_and_reaches_its_speaker() {
+        let pid = Pid::new(7);
         let mut r = PlayerRenderer::new();
         let mut info = EntityMasks::new();
         info.masks = PlayerInfoProt::Chat as u16
@@ -1587,19 +1595,19 @@ mod classic_tests {
         info.spotanim = Some(TypeId::new(0x0123));
         info.spotanim_height = Some(92);
         info.spotanim_delay = Some(5);
-        r.compute_info(7, &info, CoordGrid::new(3222, 0, 3218));
+        r.compute_info(pid, &info, CoordGrid::new(3222, 0, 3218));
         let expected = [
             0x9B, 0x0B, 1, 3, 2, 3, 0x69, 0x48, 2, 0x81, 0x2C, 0x81, 1, 0x12, 0x34, 5, 0x80, 0x85,
             7, 0x7E, 0xFF, 2, 1, 0x83, 8, 1, 0x23, 0x01, 0x5C, 0, 5, 0,
         ];
-        assert_eq!(r.high_block(7), expected);
-        assert_eq!(r.highdefinitions(7), expected.len());
+        assert_eq!(r.high_block(pid), expected);
+        assert_eq!(r.highdefinitions(pid), expected.len());
         let mut buf = Packet::new(64);
         r.write_high_block_for(
             &mut buf,
-            7,
+            pid,
             Observer {
-                pid: 7,
+                pid,
                 ..Observer::default()
             },
         );
@@ -1611,12 +1619,13 @@ mod classic_tests {
 
         r.remove_temporary();
         info.reset();
-        assert!(r.high_block(7).is_empty());
-        assert!(!r.has(7, PlayerInfoProt::ModelAnims));
+        assert!(r.high_block(pid).is_empty());
+        assert!(!r.has(pid, PlayerInfoProt::ModelAnims));
     }
 
     #[test]
     fn an_npc_block_follows_the_530_read_order_under_two_mask_bytes() {
+        let nid = Nid::new(9);
         let mut r = NpcRenderer::new();
         let mut info = EntityMasks::new();
         info.masks = NpcInfoProt::Damage2 as u16
@@ -1635,9 +1644,9 @@ mod classic_tests {
         info.model_anims = Some(Box::new(ANIMS));
         info.face_x = Some(0x192F);
         info.face_z = Some(0x1925);
-        r.compute_info(9, &info);
+        r.compute_info(nid, &info);
         assert_eq!(
-            r.high_block(9),
+            r.high_block(nid),
             [
                 0x7B, 0x03, 0xFF, 0xFF, 0xB8, 0xF7, 0x7D, 0x12, 0x34, 5, 0x87, 0x10, b'h', b'i', 0,
                 0xFF, 2, 1, 0x7D, 8, 1, 0x19, 0xAF, 0x19, 0x25,
@@ -1652,6 +1661,8 @@ mod classic_tests {
 
     #[test]
     fn adds_carry_the_classic_index_of_the_way_they_face() {
+        let pid = Pid::new(7);
+        let nid = Nid::new(9);
         let coord = CoordGrid::new(3222, 0, 3218);
         let (x, z) = (
             CoordGrid::fine(coord.x(), ONE_TILE),
@@ -1659,17 +1670,21 @@ mod classic_tests {
         );
         let mut players = PlayerRenderer::new();
         let mut info = EntityMasks::new();
-        players.cache_low(7, &info, coord);
-        assert_eq!(players.add_direction(7), 6, "south with no facing");
+        players.cache_low(pid, &info, coord);
+        assert_eq!(players.add_direction(pid), 6, "south with no facing");
         info.focus_player(x + 2, z, false);
-        players.cache_low(7, &info, coord);
-        assert_eq!(players.add_direction(7), 4, "east");
+        players.cache_low(pid, &info, coord);
+        assert_eq!(players.add_direction(pid), 4, "east");
 
         let mut npcs = NpcRenderer::new();
         let mut info = EntityMasks::new();
         info.focus_npc(CoordGrid::fine(coord.x(), 2), z + 8, false);
-        npcs.cache_low(9, &info, coord, 2);
-        assert_eq!(npcs.add_direction(9), 1, "north of a two-tile npc's centre");
+        npcs.cache_low(nid, &info, coord, 2);
+        assert_eq!(
+            npcs.add_direction(nid),
+            1,
+            "north of a two-tile npc's centre"
+        );
     }
 }
 
@@ -1677,8 +1692,8 @@ mod classic_tests {
 mod move_speed_tests {
     use super::*;
 
-    fn move_speed_block(r: &PlayerRenderer, pid: u16) -> Option<u8> {
-        let byte = r.fixed[PlayerInfoProt::MoveSpeed.to_index()][pid as usize].data[0];
+    fn move_speed_block(r: &PlayerRenderer, pid: Pid) -> Option<u8> {
+        let byte = r.fixed[PlayerInfoProt::MoveSpeed.to_index()][pid.index()].data[0];
         #[cfg(since_742)]
         let byte = byte.wrapping_sub(128);
         r.has(pid, PlayerInfoProt::MoveSpeed).then_some(byte)
@@ -1686,19 +1701,20 @@ mod move_speed_tests {
 
     #[test]
     fn an_added_player_carries_the_move_speed_sent_ticks_earlier() {
+        let pid = Pid::new(7);
         let mut r = PlayerRenderer::new();
         let mut info = EntityMasks::new();
         info.masks = PlayerInfoProt::MoveSpeed as u16;
         info.move_speed = Some(2);
-        r.compute_info(7, &info, CoordGrid::new(3222, 0, 3218));
-        assert_eq!(move_speed_block(&r, 7), Some(2));
+        r.compute_info(pid, &info, CoordGrid::new(3222, 0, 3218));
+        assert_eq!(move_speed_block(&r, pid), Some(2));
 
         r.remove_temporary();
-        assert_eq!(move_speed_block(&r, 7), None, "the tick's block is gone");
+        assert_eq!(move_speed_block(&r, pid), None, "the tick's block is gone");
 
-        r.cache_move_speed(7);
+        r.cache_move_speed(pid);
         assert_eq!(
-            move_speed_block(&r, 7),
+            move_speed_block(&r, pid),
             Some(2),
             "and the add still says run"
         );
@@ -1706,6 +1722,7 @@ mod move_speed_tests {
 
     #[test]
     fn chat_is_kept_for_message_public_and_makes_no_block() {
+        let pid = Pid::new(70);
         let mut r = PlayerRenderer::new();
         let mut info = EntityMasks::new();
         info.masks = PlayerInfoProt::Chat as u16;
@@ -1713,82 +1730,85 @@ mod move_speed_tests {
         info.chat_colour = Some(3);
         info.chat_effects = Some(1);
         info.chat_crown = Some(2);
-        r.compute_info(70, &info, CoordGrid::new(3222, 0, 3218));
-        assert_eq!(r.chat(70), [3, 1, 2, 2, 0x48, 0x69]);
+        r.compute_info(pid, &info, CoordGrid::new(3222, 0, 3218));
+        assert_eq!(r.chat(pid), [3, 1, 2, 2, 0x48, 0x69]);
         assert_eq!(r.chatted()[1], 1 << 6);
-        assert_eq!(r.highdefinitions(70), 0, "chat alone is no update block");
+        assert_eq!(r.highdefinitions(pid), 0, "chat alone is no update block");
 
         r.remove_temporary();
-        assert!(r.chat(70).is_empty());
+        assert!(r.chat(pid).is_empty());
         assert_eq!(r.chatted()[1], 0);
     }
 
     #[test]
     fn a_slot_freed_by_logout_goes_back_to_walk() {
+        let pid = Pid::new(7);
         let mut r = PlayerRenderer::new();
         let mut info = EntityMasks::new();
         info.masks = PlayerInfoProt::MoveSpeed as u16;
         info.move_speed = Some(2);
-        r.compute_info(7, &info, CoordGrid::new(3222, 0, 3218));
+        r.compute_info(pid, &info, CoordGrid::new(3222, 0, 3218));
         r.remove_temporary();
-        r.remove_permanent(7);
-        r.cache_move_speed(7);
-        assert_eq!(move_speed_block(&r, 7), Some(DEFAULT_MOVE_SPEED));
+        r.remove_permanent(pid);
+        r.cache_move_speed(pid);
+        assert_eq!(move_speed_block(&r, pid), Some(DEFAULT_MOVE_SPEED));
     }
 
     #[test]
     fn observer_caches_do_not_change_the_ticks_update_block() {
+        let pid = Pid::new(7);
+        let nid = Nid::new(9);
         let mut player = PlayerRenderer::new();
         let mut npc = NpcRenderer::new();
         let coord = CoordGrid::new(3222, 0, 3218);
         let mut info = EntityMasks::new();
         info.last_appearance_info = Some(vec![1, 2, 3].into_boxed_slice());
         info.masks = PlayerInfoProt::Appearance as u16;
-        player.compute_info(7, &info, coord);
+        player.compute_info(pid, &info, coord);
         player.remove_temporary();
 
         info.masks = PlayerInfoProt::MoveSpeed as u16;
         info.move_speed = Some(2);
-        player.compute_info(7, &info, coord);
+        player.compute_info(pid, &info, coord);
         #[cfg(before_742)]
         let block: &[u8] = &[0x8, 2];
         #[cfg(since_742)]
         let block: &[u8] = &[0x80, 130];
-        assert_eq!(player.high_block(7), block);
+        assert_eq!(player.high_block(pid), block);
         player.cache_face(
-            7,
+            pid,
             LowFace {
                 entity: Some(42),
                 coord: face_coord(6445, 6437, coord),
             },
         );
-        player.cache_move_speed(7);
-        assert_eq!(player.high_block(7), block);
-        assert_eq!(player.highdefinitions(7), 2);
-        assert!(player.has(7, PlayerInfoProt::Appearance));
+        player.cache_move_speed(pid);
+        assert_eq!(player.high_block(pid), block);
+        assert_eq!(player.highdefinitions(pid), 2);
+        assert!(player.has(pid, PlayerInfoProt::Appearance));
 
         info.masks = NpcInfoProt::ChangeType as u16;
         info.changetype = Some(TypeId::new(4231));
-        npc.compute_info(9, &info);
+        npc.compute_info(nid, &info);
         #[cfg(before_742)]
         let block: &[u8] = &[0x2, 0x10, 0x87];
         #[cfg(since_742)]
         let block: &[u8] = &[0x80, 0x10, 0x87];
-        assert_eq!(npc.high_block(9), block);
+        assert_eq!(npc.high_block(nid), block);
         npc.cache_face(
-            9,
+            nid,
             LowFace {
                 entity: Some(42),
                 coord: NpcInfoFaceCoord { x: 6445, z: 6437 },
             },
         );
-        assert_eq!(npc.high_block(9), block);
-        assert_eq!(npc.highdefinitions(9), 3);
+        assert_eq!(npc.high_block(nid), block);
+        assert_eq!(npc.highdefinitions(nid), 3);
 
         player.remove_temporary();
         npc.remove_temporary();
-        assert!(player.high_block(7).is_empty());
-        assert!(npc.high_block(9).is_empty());
-        assert!(player.has(7, PlayerInfoProt::Appearance));
+        assert!(player.high_block(pid).is_empty());
+        assert!(npc.high_block(nid).is_empty());
+        assert!(player.has(pid, PlayerInfoProt::Appearance));
     }
 }

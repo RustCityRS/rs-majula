@@ -6,6 +6,8 @@ use crate::network::game::server_prot_message::ServerProtMessageInfo;
 use crate::network::game::server_prot_priority::ServerProtPriority;
 use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
+#[cfg(since_647)]
+use rs_util::Pid;
 #[cfg(rev = "225")]
 use std::collections::{HashMap, HashSet};
 
@@ -103,7 +105,7 @@ impl ServerProtMessage for RebuildNormal {
 #[cfg(since_647)]
 #[server_prot(RebuildNormal, Immediate, VarShort)]
 pub struct RebuildNormal {
-    pub self_index: u16,
+    pub self_index: Pid,
     pub player_x: u16,
     pub player_z: u16,
     pub player_plane: u8,

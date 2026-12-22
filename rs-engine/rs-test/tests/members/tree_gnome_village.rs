@@ -7,6 +7,7 @@
 #![cfg(all(since_647, before_742))]
 
 use crate::client_packet;
+use rs_util::Nid;
 
 use client_packet::ClientPacket;
 use rs_engine::Engine;
@@ -102,7 +103,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), lev
 }
 
 /// Every spawned npc of that name: its nid, tile and level.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -162,7 +163,7 @@ fn level_of(engine: &Engine, client: &HarnessClient) -> u8 {
 }
 
 /// A walkable tile within `reach` of an npc that wanders or stands behind bars.
-fn stand_near(engine: &mut Engine, client: &mut HarnessClient, npc: &str, reach: i16) -> u16 {
+fn stand_near(engine: &mut Engine, client: &mut HarnessClient, npc: &str, reach: i16) -> Nid {
     let (nid, x, z, level) = npcs(engine, npc)
         .into_iter()
         .next()
@@ -637,7 +638,7 @@ fn elkoy_leads_the_orb_to_the_king() {
         for (elkoy, to) in [("elkoy_village", MAZE_ENTRANCE), ("elkoy", MAZE_INSIDE)] {
             let nid = stand_near(engine, &mut client, elkoy, 2);
             let mut p = ClientPacket::new();
-            p.p1_alt3(0).p2_alt2(nid as i32);
+            p.p1_alt3(0).p2_alt2(nid.int());
             client.send(ClientProt::OpNpc3, &p.finish());
             let mut texts: Vec<String> = Vec::new();
             for _ in 0..8 {
@@ -719,7 +720,7 @@ fn the_warlord_gives_up_the_orbs() {
                     }
                 }
                 let mut p = ClientPacket::new();
-                p.p1_alt2(0).p2_alt3(nid as i32);
+                p.p1_alt2(0).p2_alt3(nid.int());
                 client.send(ClientProt::OpNpc2, &p.finish());
             }
             engine.cycle();

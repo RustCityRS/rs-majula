@@ -9,10 +9,11 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{explore, talk_to};
+use rs_util::Nid;
 
 /// The nearest spawn of npc `name` to (x, z): its nid, and a walkable tile
 /// beside it.
-fn beside(engine: &Engine, name: &str) -> (u16, u16, u16) {
+fn beside(engine: &Engine, name: &str) -> (Nid, u16, u16) {
     let id = engine
         .cache
         .npcs

@@ -8,6 +8,7 @@
 #![cfg(all(since_647, before_742))]
 
 use crate::client_packet;
+use rs_util::Nid;
 
 use client_packet::ClientPacket;
 use rs_engine::Engine;
@@ -93,7 +94,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), lev
 }
 
 /// Every spawned npc of that name: its nid, tile and level.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -324,7 +325,7 @@ fn use_item(engine: &mut Engine, client: &mut HarnessClient, obj: &str) -> Conve
 
 /// The spawn of that name nearest the surface world's south (a bar's keeper stands a second
 /// time in a far instance square): its nid, tile and level.
-fn keeper(engine: &Engine, name: &str) -> (u16, u16, u16, u8) {
+fn keeper(engine: &Engine, name: &str) -> (Nid, u16, u16, u8) {
     npcs(engine, name)
         .into_iter()
         .min_by_key(|&(_, _, z, _)| z)
@@ -378,7 +379,7 @@ fn approach(
             let mut p = ClientPacket::new();
             p.p2_alt2(obj.int())
                 .p2_alt2(slot)
-                .p2_alt1(nid as i32)
+                .p2_alt1(nid.int())
                 .p4_alt3(BACKPACK)
                 .p1_alt2(0);
             client.send(ClientProt::OpNpcT, &p.finish());
@@ -661,7 +662,7 @@ fn from_the_pub(
         let mut p = ClientPacket::new();
         p.p2_alt2(obj.int())
             .p2_alt2(slot)
-            .p2_alt1(nid as i32)
+            .p2_alt1(nid.int())
             .p4_alt3(BACKPACK)
             .p1_alt2(0);
         client.send(ClientProt::OpNpcT, &p.finish());

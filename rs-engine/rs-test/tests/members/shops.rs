@@ -24,6 +24,7 @@ use rs_engine::harness::HarnessClient;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::server;
+use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 
@@ -55,7 +56,7 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     id.unwrap_or_else(|| panic!("{kind} {name}"))
 }
 
-fn count(engine: &Engine, pid: u16, inv: &str, obj: &str) -> u32 {
+fn count(engine: &Engine, pid: Pid, inv: &str, obj: &str) -> u32 {
     let inv = id(engine, "inv", inv);
     let obj = id(engine, "obj", obj);
     let player = engine.harness_player(pid).unwrap();
@@ -72,7 +73,7 @@ fn cost(engine: &Engine, obj: &str) -> u32 {
 }
 
 /// A player beside Bob holding `items`, his shop not yet open.
-fn customer(engine: &mut Engine, name: &str, items: &[(&str, u32)]) -> (HarnessClient, u16) {
+fn customer(engine: &mut Engine, name: &str, items: &[(&str, u32)]) -> (HarnessClient, Nid) {
     customer_of(engine, "bob", name, items)
 }
 
@@ -82,7 +83,7 @@ fn customer_of(
     keeper: &str,
     name: &str,
     items: &[(&str, u32)],
-) -> (HarnessClient, u16) {
+) -> (HarnessClient, Nid) {
     let keeper_id = id(engine, "npc", keeper);
     let (nid, x, z) = engine
         .npc_list
@@ -136,7 +137,7 @@ fn customer_of(
 }
 
 /// Trade on Bob; the packets until his shop is open.
-fn trade(engine: &mut Engine, client: &mut HarnessClient, nid: u16) -> Vec<(u16, Vec<u8>)> {
+fn trade(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) -> Vec<(u16, Vec<u8>)> {
     trade_op(engine, client, nid, 3)
 }
 
@@ -144,7 +145,7 @@ fn trade(engine: &mut Engine, client: &mut HarnessClient, nid: u16) -> Vec<(u16,
 fn trade_op(
     engine: &mut Engine,
     client: &mut HarnessClient,
-    nid: u16,
+    nid: Nid,
     op: u8,
 ) -> Vec<(u16, Vec<u8>)> {
     client.op_npc(op, nid);

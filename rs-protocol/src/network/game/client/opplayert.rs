@@ -8,6 +8,7 @@ use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
+use rs_util::Pid;
 #[cfg(since_647)]
 use rs_ver::TypeId;
 
@@ -15,7 +16,7 @@ use rs_ver::TypeId;
 #[client_prot(Fixed(4), UserEvent)]
 #[derive(Debug)]
 pub struct OpPlayerT {
-    pub pid: u16,
+    pub pid: Pid,
     pub com: u16,
 }
 
@@ -23,7 +24,7 @@ pub struct OpPlayerT {
 impl ClientProtMessage for OpPlayerT {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         OpPlayerT {
-            pid: buf.g2(),
+            pid: Pid::new(buf.g2()),
             com: buf.g2(),
         }
     }
@@ -34,7 +35,7 @@ impl ClientProtMessage for OpPlayerT {
 #[cfg_attr(since_647, client_prot(Fixed(11), UserEvent))]
 #[derive(Debug)]
 pub struct OpPlayerT {
-    pub pid: u16,
+    pub pid: Pid,
     #[cfg(since_647)]
     pub obj: TypeId,
     pub slot: u16,
@@ -48,7 +49,7 @@ impl ClientProtMessage for OpPlayerT {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let slot = buf.g2_alt2();
         let com = buf.g4_alt1();
-        let pid = buf.g2_alt3();
+        let pid = Pid::new(buf.g2_alt3());
         OpPlayerT { pid, slot, com }
     }
 }
@@ -60,7 +61,7 @@ impl ClientProtEncode for OpPlayerT {
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt2(self.slot);
         buf.p4_alt1(self.com);
-        buf.p2_alt3(self.pid);
+        buf.p2_alt3(self.pid.raw());
     }
 }
 
@@ -68,7 +69,7 @@ impl ClientProtEncode for OpPlayerT {
 impl ClientProtMessage for OpPlayerT {
     #[cfg(before_742)]
     fn decode(buf: &mut Packet, _: usize) -> Self {
-        let pid = buf.g2_alt2();
+        let pid = Pid::new(buf.g2_alt2());
         let slot = buf.g2_alt1();
         let com = buf.g4s();
         let ctrl = buf.g1_alt3() != 0;
@@ -86,7 +87,7 @@ impl ClientProtMessage for OpPlayerT {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let obj = TypeId::from_g2(buf.g2_alt1());
         let ctrl = buf.g1_alt3() != 0;
-        let pid = buf.g2_alt3();
+        let pid = Pid::new(buf.g2_alt3());
         let com = buf.g4_alt2();
         let slot = buf.g2_alt1();
         OpPlayerT {
@@ -105,7 +106,7 @@ impl ClientProtEncode for OpPlayerT {
 
     #[cfg(before_742)]
     fn encode(&self, buf: &mut Packet) {
-        buf.p2_alt2(self.pid);
+        buf.p2_alt2(self.pid.raw());
         buf.p2_alt1(self.slot);
         buf.p4(self.com);
         buf.p1_alt3(self.ctrl as u8);
@@ -116,7 +117,7 @@ impl ClientProtEncode for OpPlayerT {
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.obj.g2());
         buf.p1_alt3(self.ctrl as u8);
-        buf.p2_alt3(self.pid);
+        buf.p2_alt3(self.pid.raw());
         buf.p4_alt2(self.com);
         buf.p2_alt1(self.slot);
     }
