@@ -108,7 +108,7 @@ fn delta(from: CoordGrid, to: CoordGrid) -> (i8, i8) {
 /// A player in the game, standing on (x, z).
 fn watcher(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
     let client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, x, 0, z);
     client
 }
@@ -144,7 +144,7 @@ fn an_npc_s_projectile_flies_to_the_npc_its_uid_names() {
         let near = engine.get_npc(caster).unwrap().npc.pathing.coord;
         let mut client = watcher(engine, "projwatcher", near.x(), near.z());
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
 
@@ -182,7 +182,7 @@ fn an_npc_s_projectile_flies_to_the_npc_its_uid_names() {
         });
         assert!(errors.is_empty(), "the cast failed: {errors:?}");
 
-        engine.cycle();
+        engine.tick();
         let (dx, dz) = delta(from, to);
         // The proc's flight time: its delay, its length, and its step for each tile.
         let end = 25 + 21 + from.distance(to) as u16 * 5;
@@ -220,7 +220,7 @@ fn a_player_s_projectile_flies_to_the_player_its_uid_names() {
         let mut archer = watcher(engine, "projarcher", from.x(), from.z());
         let mut victim = watcher(engine, "projvictim", to.x(), to.z());
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         archer.packets();
         victim.packets();
@@ -255,7 +255,7 @@ fn a_player_s_projectile_flies_to_the_player_its_uid_names() {
         });
         assert!(errors.is_empty(), "the shot failed: {errors:?}");
 
-        engine.cycle();
+        engine.tick();
         let (dx, dz) = delta(from, to);
         let end = 41 + 5 + from.distance(to) as u16 * 5;
         assert!(

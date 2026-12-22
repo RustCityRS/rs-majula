@@ -91,7 +91,7 @@ impl World {
             })
             .unwrap();
         client.send(ClientProt::NoTimeout, &[]);
-        engine.cycle();
+        engine.tick();
         client.packets();
         // The login's own request for the clan.
         self.take();
@@ -149,7 +149,7 @@ fn contains(haystack: &[u8], needle: &str) -> bool {
 
 fn click(engine: &mut Engine, client: &mut HarnessClient, component: &str, slot: u16) {
     client.if_button(1, com(component), slot, TypeId::NULL);
-    engine.cycle();
+    engine.tick();
 }
 
 /// Opens Clan Settings by the clan chat tab's button.
@@ -318,7 +318,7 @@ fn an_admin_changes_a_clanmates_rank_job_and_recruiter_and_saves() {
                 },
             );
             admin.send(ClientProt::NoTimeout, &[]);
-            engine.cycle();
+            engine.tick();
             for client in [&mut admin, &mut recruit] {
                 let sent = tables(client);
                 assert_eq!(sent.len(), 1, "the table is sent whole, once");
@@ -430,7 +430,7 @@ fn an_admin_kicks_a_clanmate_from_the_clan() {
                 },
             );
             admin.send(ClientProt::NoTimeout, &[]);
-            engine.cycle();
+            engine.tick();
             let sent = tables(&mut admin);
             assert_eq!(sent.len(), 1);
             assert!(!contains(&sent[0], "clan_recruit"));
@@ -511,7 +511,7 @@ fn a_recruiter_invites_a_player_who_accepts() {
                     })
                     .unwrap();
                 guest.send(ClientProt::NoTimeout, &[]);
-                engine.cycle();
+                engine.tick();
                 guest.packets();
                 world.take();
                 guest
@@ -526,7 +526,7 @@ fn a_recruiter_invites_a_player_who_accepts() {
                 NONE,
                 TypeId::NULL,
             );
-            engine.cycle();
+            engine.tick();
             assert!(guest.packets().iter().all(|(op, _)| {
                 *op != ServerProt::ClansettingsFull as u16 && *op != ServerProt::IfOpensub as u16
             }));
@@ -537,7 +537,7 @@ fn a_recruiter_invites_a_player_who_accepts() {
                 NONE,
                 TypeId::NULL,
             );
-            engine.cycle();
+            engine.tick();
             let packets = guest.packets();
             let shown = tables_of(&packets);
             assert_eq!(shown.len(), 1);
@@ -551,7 +551,7 @@ fn a_recruiter_invites_a_player_who_accepts() {
             );
 
             guest.resume_pausebutton(com("clan_join_invite:com_36"), NONE);
-            engine.cycle();
+            engine.tick();
             let requests = world.take();
             assert!(
                 matches!(
@@ -577,7 +577,7 @@ fn a_recruiter_invites_a_player_who_accepts() {
                 },
             );
             guest.send(ClientProt::NoTimeout, &[]);
-            engine.cycle();
+            engine.tick();
             for client in [&mut guest, &mut scout, &mut recruit] {
                 let sent = tables(client);
                 assert_eq!(sent.len(), 1);
@@ -587,7 +587,7 @@ fn a_recruiter_invites_a_player_who_accepts() {
 
             // A second press of Accept has nothing to accept.
             guest.resume_pausebutton(com("clan_join_invite:com_36"), NONE);
-            engine.cycle();
+            engine.tick();
             assert!(world.take().is_empty());
             assert!(engine.script_errors.take().is_empty());
         },
@@ -611,7 +611,7 @@ fn a_declined_invitation_asks_for_nothing_and_clanmates_are_not_invited() {
                 NONE,
                 TypeId::NULL,
             );
-            engine.cycle();
+            engine.tick();
             assert!(tables(&mut recruit).is_empty(), "already in a clan");
 
             let mut guest = engine.harness_login_returning("clan_guest2").unwrap();
@@ -623,7 +623,7 @@ fn a_declined_invitation_asks_for_nothing_and_clanmates_are_not_invited() {
                 })
                 .unwrap();
             guest.send(ClientProt::NoTimeout, &[]);
-            engine.cycle();
+            engine.tick();
             guest.packets();
             world.take();
 
@@ -633,12 +633,12 @@ fn a_declined_invitation_asks_for_nothing_and_clanmates_are_not_invited() {
                 NONE,
                 TypeId::NULL,
             );
-            engine.cycle();
+            engine.tick();
             guest.packets();
             click(engine, &mut guest, "clan_join_invite:com_46", NONE);
             assert_eq!(tables(&mut guest), [[0u8]]);
             guest.resume_pausebutton(com("clan_join_invite:com_36"), NONE);
-            engine.cycle();
+            engine.tick();
             assert!(world.take().is_empty());
         },
     );
@@ -678,7 +678,7 @@ fn leaving_the_clan_asks_the_database_and_clears_the_table() {
             },
         );
         recruit.send(ClientProt::NoTimeout, &[]);
-        engine.cycle();
+        engine.tick();
         assert_eq!(tables(&mut recruit), [[1u8]]);
     });
 }
@@ -703,7 +703,7 @@ fn a_refused_change_resends_the_table_to_the_asker_only() {
                 },
             );
             admin.send(ClientProt::NoTimeout, &[]);
-            engine.cycle();
+            engine.tick();
             assert_eq!(tables(&mut admin).len(), 1);
             assert!(tables(&mut recruit).is_empty());
         },

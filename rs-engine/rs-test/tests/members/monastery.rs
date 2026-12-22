@@ -43,7 +43,7 @@ fn settexts(packets: &[(u16, Vec<u8>)]) -> Vec<String> {
 fn monk(engine: &mut Engine, name: &str, y: u8, (x, z): (u16, u16), level: u16) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let (sx, sz) = [
         (0, -1),
         (1, 0),
@@ -63,17 +63,17 @@ fn monk(engine: &mut Engine, name: &str, y: u8, (x, z): (u16, u16), level: u16) 
     player.stats.base_levels[PRAYER] = level;
     player.stats.levels[PRAYER] = level;
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
 }
 
-/// Cycles `n` ticks: the game messages and the texts set.
+/// Advances `n` ticks: the game messages and the texts set.
 fn run(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> (Vec<String>, Vec<String>) {
     let (mut said, mut texts) = (Vec::new(), Vec::new());
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         said.extend(
             HarnessClient::game_messages(&packets)

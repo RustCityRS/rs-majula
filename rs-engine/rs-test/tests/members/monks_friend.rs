@@ -117,7 +117,7 @@ fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut out = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         out.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -408,7 +408,7 @@ fn the_party_completes_the_quest_and_a_balloon_bursts_for_the_task() {
         assert_eq!(stage(engine, &client), 70, "the party comes first");
         let mut texts = Vec::new();
         for _ in 0..30 {
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
         }
         assert_eq!(stage(engine, &client), 80, "Monk's Friend is complete");
@@ -484,7 +484,7 @@ fn the_journal_s_first_page_is_2011s() {
         );
         let mut texts = Vec::new();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()));
         }
         let line = |n: u32| -> String {

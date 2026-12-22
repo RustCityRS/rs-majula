@@ -15,7 +15,7 @@ use rs_protocol::network::game::server::loc_prefetch::LocPrefetch;
 use rs_protocol::network::game::server::obj_add::ObjAdd;
 use rs_protocol::network::game::server::obj_del::ObjDel;
 use rs_protocol::network::game::server::obj_reveal::ObjReveal;
-use rs_util::{LocSerial, Nid, ObjSerial, Pid};
+use rs_util::{Clock, LocSerial, Nid, ObjSerial, Pid};
 use rs_ver::TypeId;
 use rustc_hash::FxHashMap;
 use std::mem;
@@ -435,7 +435,7 @@ impl Zone {
     ///
     /// **Called by:** `ActivePlayer::update_zones` to send ground item data when
     /// a player enters a new zone.
-    pub fn visible_objs(&self, user37: u64, clock: u32) -> impl Iterator<Item = &Obj> {
+    pub fn visible_objs(&self, user37: u64, clock: Clock) -> impl Iterator<Item = &Obj> {
         let receivers = &self.receivers;
         self.objs
             .iter()
@@ -517,7 +517,7 @@ impl Zone {
     pub fn add_loc(&mut self, mut loc: Loc) -> Option<Loc> {
         loc.revert();
         loc.set_visible(true);
-        loc.set_last_clock(u32::MAX);
+        loc.set_last_clock(Clock::MAX);
         let mut evicted = None;
         if loc.lifetime() == EntityLifeTime::Despawn {
             evicted = self.make_room_for_loc();
@@ -582,7 +582,7 @@ impl Zone {
     pub fn change_loc(&mut self, idx: usize) {
         let loc = &mut self.locs[idx];
         loc.set_visible(true);
-        loc.set_last_clock(u32::MAX);
+        loc.set_last_clock(Clock::MAX);
         let lid = loc.lid();
         let message = loc_add_change_msg(loc);
         self.events
@@ -727,7 +727,7 @@ impl Zone {
         let loc = &mut self.locs[idx];
         loc.revert();
         loc.set_visible(true);
-        loc.set_last_clock(u32::MAX);
+        loc.set_last_clock(Clock::MAX);
         let lid = loc.lid();
         let message = loc_add_change_msg(loc);
         self.queue_event(Some(lid), ZoneEventType::Enclosed, None, message);
@@ -1181,7 +1181,7 @@ impl Zone {
     /// **Called by:** Zone phase `ObjDelete` processing when a despawn timer fires.
     ///
     /// **Calls:** [`remove_obj_at`](Self::remove_obj_at).
-    pub fn remove_obj_by_clock(&mut self, x: u16, z: u16, id: TypeId, expected_clock: u32) {
+    pub fn remove_obj_by_clock(&mut self, x: u16, z: u16, id: TypeId, expected_clock: Clock) {
         let Some(idx) = self.objs.iter().position(|obj| {
             obj.is_at(x, z) && obj.id() == id && obj.last_clock() == expected_clock
         }) else {
@@ -1208,8 +1208,8 @@ impl Zone {
         x: u16,
         z: u16,
         id: TypeId,
-        expected_clock: u32,
-        new_clock: u32,
+        expected_clock: Clock,
+        new_clock: Clock,
     ) -> bool {
         let Some(obj) = self.objs.iter_mut().find(|obj| {
             obj.is_at(x, z)
@@ -1259,7 +1259,7 @@ impl Zone {
         z: u16,
         id: TypeId,
         serial: ObjSerial,
-        respawn_at: Option<u32>,
+        respawn_at: Option<Clock>,
     ) -> Option<(Obj, Option<u64>)> {
         let idx = self.obj_index(x, z, id, serial)?;
         let obj = self.objs[idx];
@@ -1300,7 +1300,7 @@ impl Zone {
     ///
     /// **Calls:** [`clear_queued_events`](Self::clear_queued_events),
     /// [`queue_event`](Self::queue_event).
-    fn remove_obj_at(&mut self, idx: usize, respawn_at: Option<u32>) {
+    fn remove_obj_at(&mut self, idx: usize, respawn_at: Option<Clock>) {
         let obj = &self.objs[idx];
         let oid = obj.oid();
         let coord = obj.packed_zone_coord();
@@ -1317,7 +1317,7 @@ impl Zone {
         if self.objs[idx].lifetime() == EntityLifeTime::Despawn {
             self.objs.remove(idx);
         } else {
-            self.objs[idx].set_last_clock(respawn_at.unwrap_or(u32::MAX));
+            self.objs[idx].set_last_clock(respawn_at.unwrap_or(Clock::MAX));
         }
         self.queue_event(
             Some(oid),
@@ -1354,11 +1354,11 @@ impl Zone {
             obj.is_at(x, z)
                 && obj.id() == id
                 && obj.lifetime() == EntityLifeTime::Respawn
-                && obj.last_clock() != u32::MAX
+                && obj.last_clock() != Clock::MAX
         }) else {
             return;
         };
-        self.objs[idx].set_last_clock(u32::MAX);
+        self.objs[idx].set_last_clock(Clock::MAX);
         let count = self.objs[idx].count();
         let oid = self.objs[idx].oid();
         self.queue_event(
@@ -1550,7 +1550,7 @@ mod tests {
     fn add_despawn_obj_pushes_to_vec() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 5);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.add_obj(obj, None);
         assert_eq!(z.objs.len(), 1);
         assert_eq!(z.objs[0].id(), TypeId::new(100));
@@ -1567,7 +1567,7 @@ mod tests {
     fn add_obj_without_receiver_queues_enclosed_event() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.add_obj(obj, None);
         assert_eq!(count_enclosed(&z), 1);
         assert_eq!(count_follows(&z), 0);
@@ -1577,7 +1577,7 @@ mod tests {
     fn add_obj_with_receiver_queues_follows_event() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.add_obj(obj, Some(12345));
         assert_eq!(count_follows(&z), 1);
         assert_eq!(count_enclosed(&z), 0);
@@ -1589,65 +1589,65 @@ mod tests {
     fn visible_objs_despawn_before_expiry() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.objs.push(obj);
-        assert_eq!(z.visible_objs(0, 100).count(), 1);
+        assert_eq!(z.visible_objs(0, Clock::new(100)).count(), 1);
     }
 
     #[test]
     fn visible_objs_despawn_at_expiry_hidden() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.objs.push(obj);
-        assert_eq!(z.visible_objs(0, 200).count(), 0);
+        assert_eq!(z.visible_objs(0, Clock::new(200)).count(), 0);
     }
 
     #[test]
     fn visible_objs_despawn_after_expiry_hidden() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.objs.push(obj);
-        assert_eq!(z.visible_objs(0, 250).count(), 0);
+        assert_eq!(z.visible_objs(0, Clock::new(250)).count(), 0);
     }
 
     #[test]
     fn visible_objs_respawn_no_clock_visible() {
         let mut z = zone();
         z.objs.push(respawn_obj(3222, 3222, TypeId::new(100), 1));
-        assert_eq!(z.visible_objs(0, 0).count(), 1);
+        assert_eq!(z.visible_objs(0, Clock::ZERO).count(), 1);
     }
 
     #[test]
     fn visible_objs_respawn_hidden_until_clock() {
         let mut z = zone();
         let mut obj = respawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(50);
+        obj.set_last_clock(Clock::new(50));
         z.objs.push(obj);
-        assert_eq!(z.visible_objs(0, 49).count(), 0);
-        assert_eq!(z.visible_objs(0, 50).count(), 1);
-        assert_eq!(z.visible_objs(0, 51).count(), 1);
+        assert_eq!(z.visible_objs(0, Clock::new(49)).count(), 0);
+        assert_eq!(z.visible_objs(0, Clock::new(50)).count(), 1);
+        assert_eq!(z.visible_objs(0, Clock::new(51)).count(), 1);
     }
 
     #[test]
     fn visible_objs_receiver_filtering() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         push_private_obj(&mut z, obj, 111);
-        assert_eq!(z.visible_objs(111, 50).count(), 1);
-        assert_eq!(z.visible_objs(222, 50).count(), 0);
+        assert_eq!(z.visible_objs(111, Clock::new(50)).count(), 1);
+        assert_eq!(z.visible_objs(222, Clock::new(50)).count(), 0);
     }
 
     #[test]
     fn visible_objs_no_receiver_visible_to_all() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.objs.push(obj);
-        assert_eq!(z.visible_objs(111, 50).count(), 1);
-        assert_eq!(z.visible_objs(222, 50).count(), 1);
+        assert_eq!(z.visible_objs(111, Clock::new(50)).count(), 1);
+        assert_eq!(z.visible_objs(222, Clock::new(50)).count(), 1);
     }
 
     // ---- obj: reveal ----
@@ -1656,7 +1656,7 @@ mod tests {
     fn reveal_obj_clears_receiver() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 5);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         push_private_obj(&mut z, obj, 111);
         z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
         assert!(!z.objs[0].has_receiver());
@@ -1666,7 +1666,7 @@ mod tests {
     fn revealed_obj_stays_on_record_as_its_droppers() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 5);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         push_private_obj(&mut z, obj, 111);
         assert_eq!(
             z.obj_dropped_for(3222, 3222, TypeId::new(100), ObjSerial::FIRST),
@@ -1691,18 +1691,18 @@ mod tests {
     fn reveal_obj_makes_visible_to_all() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 5);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         push_private_obj(&mut z, obj, 111);
-        assert_eq!(z.visible_objs(222, 50).count(), 0);
+        assert_eq!(z.visible_objs(222, Clock::new(50)).count(), 0);
         z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
-        assert_eq!(z.visible_objs(222, 50).count(), 1);
+        assert_eq!(z.visible_objs(222, Clock::new(50)).count(), 1);
     }
 
     #[test]
     fn reveal_obj_queues_enclosed_event() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 5);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         push_private_obj(&mut z, obj, 111);
         z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
         assert!(
@@ -1724,9 +1724,9 @@ mod tests {
     fn remove_obj_by_clock_matching() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.objs.push(obj);
-        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), 200);
+        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), Clock::new(200));
         assert_eq!(z.objs.len(), 0);
     }
 
@@ -1734,9 +1734,9 @@ mod tests {
     fn remove_obj_by_clock_stale_is_noop() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(300);
+        obj.set_last_clock(Clock::new(300));
         z.objs.push(obj);
-        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), 200);
+        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), Clock::new(200));
         assert_eq!(z.objs.len(), 1);
     }
 
@@ -1744,9 +1744,9 @@ mod tests {
     fn remove_obj_by_clock_queues_del_event() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.objs.push(obj);
-        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), 200);
+        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), Clock::new(200));
         assert!(
             z.enclosed_events()
                 .any(|e| matches!(&e.message, ZoneMessage::ObjDel(_)))
@@ -1759,7 +1759,7 @@ mod tests {
     fn remove_obj_despawn_removes_from_vec() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.objs.push(obj);
         z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, None);
         assert_eq!(z.objs.len(), 0);
@@ -1769,25 +1769,37 @@ mod tests {
     fn remove_obj_respawn_stays_in_vec() {
         let mut z = zone();
         z.objs.push(respawn_obj(3222, 3222, TypeId::new(100), 1));
-        z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, Some(50));
+        z.remove_obj(
+            3222,
+            3222,
+            TypeId::new(100),
+            ObjSerial::FIRST,
+            Some(Clock::new(50)),
+        );
         assert_eq!(z.objs.len(), 1);
-        assert_eq!(z.objs[0].last_clock(), 50);
+        assert_eq!(z.objs[0].last_clock(), Clock::new(50));
     }
 
     #[test]
     fn remove_obj_respawn_hidden_until_respawn() {
         let mut z = zone();
         z.objs.push(respawn_obj(3222, 3222, TypeId::new(100), 1));
-        z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, Some(50));
-        assert_eq!(z.visible_objs(0, 49).count(), 0);
-        assert_eq!(z.visible_objs(0, 50).count(), 1);
+        z.remove_obj(
+            3222,
+            3222,
+            TypeId::new(100),
+            ObjSerial::FIRST,
+            Some(Clock::new(50)),
+        );
+        assert_eq!(z.visible_objs(0, Clock::new(49)).count(), 0);
+        assert_eq!(z.visible_objs(0, Clock::new(50)).count(), 1);
     }
 
     #[test]
     fn remove_obj_with_receiver_matches_receiver() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         push_private_obj(&mut z, obj, 111);
         z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, None);
         assert_eq!(z.objs.len(), 0);
@@ -1797,7 +1809,7 @@ mod tests {
     fn remove_obj_wrong_serial_is_noop() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         push_private_obj(&mut z, obj, 111);
         z.remove_obj(
             3222,
@@ -1813,7 +1825,7 @@ mod tests {
     fn remove_obj_revealed_then_delete_uses_enclosed() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         push_private_obj(&mut z, obj, 111);
         z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
         z.reset();
@@ -1829,7 +1841,7 @@ mod tests {
     fn remove_obj_unrevealed_delete_uses_follows() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         push_private_obj(&mut z, obj, 111);
         z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, None);
         assert!(
@@ -1842,13 +1854,19 @@ mod tests {
     fn postponing_a_private_obj_delete_moves_its_clock() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         push_private_obj(&mut z, obj, 111);
-        assert!(z.postpone_private_obj_delete(3222, 3222, TypeId::new(100), 200, 900));
+        assert!(z.postpone_private_obj_delete(
+            3222,
+            3222,
+            TypeId::new(100),
+            Clock::new(200),
+            Clock::new(900)
+        ));
         // The delete queued for tick 200 now finds nothing, the one for 900 finds it.
-        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), 200);
+        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), Clock::new(200));
         assert_eq!(z.objs.len(), 1);
-        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), 900);
+        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), Clock::new(900));
         assert!(z.objs.is_empty());
     }
 
@@ -1856,11 +1874,23 @@ mod tests {
     fn postponing_leaves_a_revealed_obj_and_a_stale_clock_alone() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         push_private_obj(&mut z, obj, 111);
-        assert!(!z.postpone_private_obj_delete(3222, 3222, TypeId::new(100), 150, 900));
+        assert!(!z.postpone_private_obj_delete(
+            3222,
+            3222,
+            TypeId::new(100),
+            Clock::new(150),
+            Clock::new(900)
+        ));
         z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
-        assert!(!z.postpone_private_obj_delete(3222, 3222, TypeId::new(100), 200, 900));
+        assert!(!z.postpone_private_obj_delete(
+            3222,
+            3222,
+            TypeId::new(100),
+            Clock::new(200),
+            Clock::new(900)
+        ));
     }
 
     #[test]
@@ -1868,9 +1898,21 @@ mod tests {
         let mut z = zone();
         let obj = respawn_obj(3222, 3222, TypeId::new(100), 1);
         z.objs.push(obj);
-        z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, Some(50));
+        z.remove_obj(
+            3222,
+            3222,
+            TypeId::new(100),
+            ObjSerial::FIRST,
+            Some(Clock::new(50)),
+        );
         z.reset();
-        z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, Some(100));
+        z.remove_obj(
+            3222,
+            3222,
+            TypeId::new(100),
+            ObjSerial::FIRST,
+            Some(Clock::new(100)),
+        );
         assert_eq!(count_enclosed(&z), 0);
     }
 
@@ -1879,14 +1921,26 @@ mod tests {
         let mut z = zone();
         z.objs.push(respawn_obj(3222, 3222, TypeId::new(100), 7));
         assert_eq!(
-            z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, Some(50))
-                .map(|(o, _)| o.count()),
+            z.remove_obj(
+                3222,
+                3222,
+                TypeId::new(100),
+                ObjSerial::FIRST,
+                Some(Clock::new(50))
+            )
+            .map(|(o, _)| o.count()),
             Some(7)
         );
         // Taken and not back yet: a second take gets nothing.
         assert!(
-            z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, Some(50))
-                .is_none()
+            z.remove_obj(
+                3222,
+                3222,
+                TypeId::new(100),
+                ObjSerial::FIRST,
+                Some(Clock::new(50))
+            )
+            .is_none()
         );
     }
 
@@ -1894,12 +1948,18 @@ mod tests {
     fn get_obj_skips_hidden_respawn() {
         let mut z = zone();
         z.add_static_obj(respawn_obj(3222, 3222, TypeId::new(100), 1));
-        z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, Some(50));
+        z.remove_obj(
+            3222,
+            3222,
+            TypeId::new(100),
+            ObjSerial::FIRST,
+            Some(Clock::new(50)),
+        );
         assert!(z.get_obj(3222, 3222, TypeId::new(100), None).is_none());
 
         // A drop of the same id on that tile is found past the hidden spawn.
         let mut drop = despawn_obj(3222, 3222, TypeId::new(100), 3);
-        drop.set_last_clock(200);
+        drop.set_last_clock(Clock::new(200));
         z.add_obj(drop, None);
         let idx = z.get_obj(3222, 3222, TypeId::new(100), None).unwrap();
         assert_eq!(z.objs[idx].count(), 3);
@@ -1942,7 +2002,13 @@ mod tests {
     fn serial_survives_respawn() {
         let mut z = zone();
         z.add_static_obj(respawn_obj(3222, 3222, TypeId::new(100), 1));
-        z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, Some(50));
+        z.remove_obj(
+            3222,
+            3222,
+            TypeId::new(100),
+            ObjSerial::FIRST,
+            Some(Clock::new(50)),
+        );
         assert!(
             z.obj_index(3222, 3222, TypeId::new(100), ObjSerial::FIRST)
                 .is_none(),
@@ -1960,7 +2026,7 @@ mod tests {
     fn serial_survives_restack_and_reveal() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 5);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         let serial = z.add_obj(obj, Some(111));
         z.objs[0].set_count(9);
         z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
@@ -2007,14 +2073,14 @@ mod tests {
     fn valid_obj_keeps_drop_until_removed() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         let serial = z.add_obj(obj, None);
         // Due to despawn this tick, but the zone phase hasn't run yet.
         assert!(
             z.valid_obj(3222, 3222, TypeId::new(100), serial, None)
                 .is_some()
         );
-        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), 200);
+        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), Clock::new(200));
         assert!(
             z.valid_obj(3222, 3222, TypeId::new(100), serial, None)
                 .is_none()
@@ -2028,18 +2094,22 @@ mod tests {
         // Drop X on one tile, then a two-item stack A, B on another -- in order.
         for (x, zz, id) in [(3216, 3216, 10), (3220, 3220, 20), (3220, 3220, 30)] {
             let mut obj = despawn_obj(x, zz, TypeId::new(id), 1);
-            obj.set_last_clock(200);
+            obj.set_last_clock(Clock::new(200));
             z.add_obj(obj, None);
         }
         assert_eq!(
-            z.visible_objs(0, 100).map(|o| o.id()).collect::<Vec<_>>(),
+            z.visible_objs(0, Clock::new(100))
+                .map(|o| o.id())
+                .collect::<Vec<_>>(),
             [10, 20, 30].map(TypeId::new),
         );
 
         // Pick up X (oldest, index 0). The A,B stack must stay A-then-B.
         z.remove_obj(3216, 3216, TypeId::new(10), ObjSerial::FIRST, None);
         assert_eq!(
-            z.visible_objs(0, 100).map(|o| o.id()).collect::<Vec<_>>(),
+            z.visible_objs(0, Clock::new(100))
+                .map(|o| o.id())
+                .collect::<Vec<_>>(),
             [20, 30].map(TypeId::new),
             "removing an obj reordered the remaining stack",
         );
@@ -2051,10 +2121,10 @@ mod tests {
     fn respawn_obj_clears_clock_and_queues_add() {
         let mut z = zone();
         let mut obj = respawn_obj(3222, 3222, TypeId::new(100), 5);
-        obj.set_last_clock(50);
+        obj.set_last_clock(Clock::new(50));
         z.objs.push(obj);
         z.respawn_obj(3222, 3222, TypeId::new(100));
-        assert_eq!(z.objs[0].last_clock(), u32::MAX);
+        assert_eq!(z.objs[0].last_clock(), Clock::MAX);
         assert!(
             z.enclosed_events()
                 .any(|e| matches!(&e.message, ZoneMessage::ObjAdd(_)))
@@ -2073,7 +2143,7 @@ mod tests {
     fn respawn_obj_despawn_is_noop() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 5);
-        obj.set_last_clock(50);
+        obj.set_last_clock(Clock::new(50));
         z.objs.push(obj);
         z.respawn_obj(3222, 3222, TypeId::new(100));
         assert_eq!(count_enclosed(&z), 0);
@@ -2085,11 +2155,11 @@ mod tests {
     fn merge_obj_stale_delete_ignored() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 5);
-        obj.set_last_clock(100);
+        obj.set_last_clock(Clock::new(100));
         z.objs.push(obj);
         z.objs[0].set_count(10);
-        z.objs[0].set_last_clock(200);
-        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), 100);
+        z.objs[0].set_last_clock(Clock::new(200));
+        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), Clock::new(100));
         assert_eq!(z.objs.len(), 1);
         assert_eq!(z.objs[0].count(), 10);
     }
@@ -2098,9 +2168,9 @@ mod tests {
     fn merge_obj_new_delete_works() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 10);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.objs.push(obj);
-        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), 200);
+        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), Clock::new(200));
         assert_eq!(z.objs.len(), 0);
     }
 
@@ -2110,18 +2180,18 @@ mod tests {
     fn obj_full_lifecycle_add_reveal_delete() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 5);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.add_obj(obj, Some(111));
         assert_eq!(z.objs.len(), 1);
-        assert_eq!(z.visible_objs(111, 10).count(), 1);
-        assert_eq!(z.visible_objs(222, 10).count(), 0);
+        assert_eq!(z.visible_objs(111, Clock::new(10)).count(), 1);
+        assert_eq!(z.visible_objs(222, Clock::new(10)).count(), 0);
 
         z.reset();
         z.reveal_obj(3222, 3222, TypeId::new(100), 111, Pid::new(1));
-        assert_eq!(z.visible_objs(222, 60).count(), 1);
+        assert_eq!(z.visible_objs(222, Clock::new(60)).count(), 1);
 
         z.reset();
-        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), 200);
+        z.remove_obj_by_clock(3222, 3222, TypeId::new(100), Clock::new(200));
         assert_eq!(z.objs.len(), 0);
     }
 
@@ -2129,16 +2199,22 @@ mod tests {
     fn obj_respawn_full_lifecycle() {
         let mut z = zone();
         z.objs.push(respawn_obj(3222, 3222, TypeId::new(100), 5));
-        assert_eq!(z.visible_objs(0, 0).count(), 1);
+        assert_eq!(z.visible_objs(0, Clock::ZERO).count(), 1);
 
-        z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, Some(50));
+        z.remove_obj(
+            3222,
+            3222,
+            TypeId::new(100),
+            ObjSerial::FIRST,
+            Some(Clock::new(50)),
+        );
         assert_eq!(z.objs.len(), 1);
-        assert_eq!(z.visible_objs(0, 49).count(), 0);
+        assert_eq!(z.visible_objs(0, Clock::new(49)).count(), 0);
 
         z.reset();
         z.respawn_obj(3222, 3222, TypeId::new(100));
-        assert_eq!(z.visible_objs(0, 50).count(), 1);
-        assert_eq!(z.objs[0].last_clock(), u32::MAX);
+        assert_eq!(z.visible_objs(0, Clock::new(50)).count(), 1);
+        assert_eq!(z.objs[0].last_clock(), Clock::MAX);
     }
 
     // ---- loc: add ----
@@ -2181,10 +2257,10 @@ mod tests {
             1,
             1,
         );
-        loc.set_last_clock(999);
+        loc.set_last_clock(Clock::new(999));
         z.add_loc(loc);
         assert!(!z.locs[0].is_changed());
-        assert_eq!(z.locs[0].last_clock(), u32::MAX);
+        assert_eq!(z.locs[0].last_clock(), Clock::MAX);
     }
 
     // ---- loc: active() derived state ----
@@ -2198,7 +2274,7 @@ mod tests {
     #[test]
     fn loc_active_despawn_always() {
         let mut loc = despawn_loc(3222, 3222, TypeId::new(100));
-        loc.set_last_clock(999);
+        loc.set_last_clock(Clock::new(999));
         assert!(loc.visible());
     }
 
@@ -2215,14 +2291,14 @@ mod tests {
             1,
             1,
         );
-        loc.set_last_clock(999);
+        loc.set_last_clock(Clock::new(999));
         assert!(loc.visible());
     }
 
     #[test]
     fn loc_clock_alone_does_not_hide() {
         let mut loc = respawn_loc(3222, 3222, TypeId::new(100));
-        loc.set_last_clock(999);
+        loc.set_last_clock(Clock::new(999));
         assert!(loc.visible());
     }
 
@@ -2249,11 +2325,11 @@ mod tests {
     #[test]
     fn loc_serial_and_flag_leave_other_bits_alone() {
         let mut loc = respawn_loc(3222, 3222, TypeId::new(100));
-        loc.set_last_clock(1234);
+        loc.set_last_clock(Clock::new(1234));
         loc.set_serial(LocSerial::from_packed((1 << LocSerial::BITS) - 1));
         loc.set_visible(false);
         assert_eq!(loc.id(), TypeId::new(100));
-        assert_eq!(loc.last_clock(), 1234);
+        assert_eq!(loc.last_clock(), Clock::new(1234));
         assert_eq!(loc.layer(), LocLayer::Ground);
         assert_eq!(
             loc.serial(),
@@ -2261,7 +2337,7 @@ mod tests {
         );
         loc.set_serial(LocSerial::FIRST);
         assert!(!loc.visible());
-        assert_eq!(loc.last_clock(), 1234);
+        assert_eq!(loc.last_clock(), Clock::new(1234));
     }
 
     // ---- loc: change ----
@@ -2310,9 +2386,9 @@ mod tests {
     fn change_loc_clears_last_clock() {
         let mut z = zone();
         z.locs.push(respawn_loc(3222, 3222, TypeId::new(100)));
-        z.locs[0].set_last_clock(999);
+        z.locs[0].set_last_clock(Clock::new(999));
         z.change_loc(0);
-        assert_eq!(z.locs[0].last_clock(), u32::MAX);
+        assert_eq!(z.locs[0].last_clock(), Clock::MAX);
     }
 
     #[test]
@@ -2569,7 +2645,7 @@ mod tests {
             1,
             1,
         );
-        loc.set_last_clock(999);
+        loc.set_last_clock(Clock::new(999));
         z.locs.push(loc);
         assert!(z.get_loc_by_layer(3222, 3222, LocLayer::Ground).is_some());
     }
@@ -2591,12 +2667,12 @@ mod tests {
             1,
         );
         loc.set_visible(false);
-        loc.set_last_clock(50);
+        loc.set_last_clock(Clock::new(50));
         z.locs.push(loc);
         assert!(!z.locs[0].visible());
         z.respawn_loc(0);
         assert!(z.locs[0].visible());
-        assert_eq!(z.locs[0].last_clock(), u32::MAX);
+        assert_eq!(z.locs[0].last_clock(), Clock::MAX);
         assert!(!z.locs[0].is_changed());
     }
 
@@ -2605,7 +2681,7 @@ mod tests {
         let mut z = zone();
         let mut loc = respawn_loc(3222, 3222, TypeId::new(100));
         loc.set_visible(false);
-        loc.set_last_clock(50);
+        loc.set_last_clock(Clock::new(50));
         z.locs.push(loc);
         z.respawn_loc(0);
         assert!(
@@ -2633,7 +2709,7 @@ mod tests {
             1,
             1,
         );
-        z.locs[0].set_last_clock(50);
+        z.locs[0].set_last_clock(Clock::new(50));
         z.change_loc(0);
         assert_eq!(z.locs[0].id(), TypeId::new(200));
         assert!(z.locs[0].visible());
@@ -2641,7 +2717,7 @@ mod tests {
 
         z.reset();
         z.locs[0].revert();
-        z.locs[0].set_last_clock(u32::MAX);
+        z.locs[0].set_last_clock(Clock::MAX);
         z.change_loc(0);
         assert_eq!(z.locs[0].id(), TypeId::new(100));
         assert!(z.locs[0].visible());
@@ -2655,7 +2731,7 @@ mod tests {
         assert!(z.locs[0].visible());
 
         z.remove_loc(0);
-        z.locs[0].set_last_clock(50);
+        z.locs[0].set_last_clock(Clock::new(50));
         assert!(!z.locs[0].visible());
 
         z.reset();
@@ -2679,14 +2755,14 @@ mod tests {
             1,
             1,
         );
-        z.locs[0].set_last_clock(50);
+        z.locs[0].set_last_clock(Clock::new(50));
         z.change_loc(0);
         assert_eq!(z.locs[0].id(), TypeId::new(200));
         assert!(z.locs[0].visible());
 
         z.reset();
         z.remove_loc(0);
-        z.locs[0].set_last_clock(100);
+        z.locs[0].set_last_clock(Clock::new(100));
         assert!(!z.locs[0].visible());
         assert!(z.locs[0].is_changed());
         assert_eq!(z.locs[0].id(), TypeId::new(200));
@@ -2790,7 +2866,7 @@ mod tests {
     fn despawn_loc_add_then_expire() {
         let mut z = zone();
         let mut loc = despawn_loc(3222, 3222, TypeId::new(100));
-        loc.set_last_clock(50);
+        loc.set_last_clock(Clock::new(50));
         z.add_loc(loc);
         assert_eq!(z.locs.len(), 1);
         assert!(z.locs[0].visible());
@@ -2806,7 +2882,7 @@ mod tests {
     fn reset_clears_events_and_shared() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.add_obj(obj, None);
         z.compute_shared();
         assert!(z.shared_bytes().is_some());
@@ -2821,7 +2897,7 @@ mod tests {
     fn clear_queued_events_cancels_matching() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.add_obj(obj, None);
         assert_eq!(count_enclosed(&z), 1);
         let oid = z.objs[0].oid();
@@ -2884,9 +2960,9 @@ mod tests {
     fn multiple_objs_same_coord_different_type() {
         let mut z = zone();
         let mut o1 = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        o1.set_last_clock(200);
+        o1.set_last_clock(Clock::new(200));
         let mut o2 = despawn_obj(3222, 3222, TypeId::new(200), 1);
-        o2.set_last_clock(200);
+        o2.set_last_clock(Clock::new(200));
         z.objs.push(o1);
         z.objs.push(o2);
         z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, None);
@@ -2898,9 +2974,9 @@ mod tests {
     fn multiple_objs_same_type_different_receiver() {
         let mut z = zone();
         let mut o1 = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        o1.set_last_clock(200);
+        o1.set_last_clock(Clock::new(200));
         let mut o2 = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        o2.set_last_clock(200);
+        o2.set_last_clock(Clock::new(200));
         push_private_obj(&mut z, o1, 111);
         push_private_obj(&mut z, o2, 222);
         z.remove_obj(3222, 3222, TypeId::new(100), ObjSerial::FIRST, None);
@@ -2914,7 +2990,7 @@ mod tests {
     fn visible_follows_events_filters_by_receiver() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.add_obj(obj, Some(111));
         assert_eq!(z.visible_follows_events(111).count(), 1);
         assert_eq!(z.visible_follows_events(222).count(), 0);
@@ -2926,10 +3002,10 @@ mod tests {
     fn compute_shared_only_enclosed() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.add_obj(obj, None);
         let mut obj2 = despawn_obj(3222, 3222, TypeId::new(200), 1);
-        obj2.set_last_clock(200);
+        obj2.set_last_clock(Clock::new(200));
         z.add_obj(obj2, Some(111));
         z.compute_shared();
         assert!(z.shared_bytes().is_some());
@@ -2939,7 +3015,7 @@ mod tests {
     fn compute_shared_empty_when_no_enclosed() {
         let mut z = zone();
         let mut obj = despawn_obj(3222, 3222, TypeId::new(100), 1);
-        obj.set_last_clock(200);
+        obj.set_last_clock(Clock::new(200));
         z.add_obj(obj, Some(111));
         z.compute_shared();
         assert!(z.shared_bytes().is_none());

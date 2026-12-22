@@ -150,12 +150,12 @@ fn developer(engine: &mut Engine, name: &str) -> HarnessClient {
         .harness_player_mut(client.pid)
         .unwrap()
         .staff_mod_level = StaffModLevel::Maintainer;
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, HOME.0, 0, HOME.1);
     // Past 289's "during combat" window (`%lastcombat` + 8 ticks), which a
     // fresh world's clock is still inside.
     for _ in 0..12 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     forget_calls();
@@ -171,11 +171,11 @@ fn button1(client: &mut HarnessClient, com: i32, slot: i32, obj: i32) {
     client.if_button(1, com, slot as u16, TypeId::from_int(obj));
 }
 
-/// Cycles `n` ticks; the game messages said meanwhile.
+/// Advances `n` ticks; the game messages said meanwhile.
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -268,7 +268,7 @@ fn the_mime_says_watch_the_mime_and_correct_as_2011_did() {
         let mut watch_box = false;
         let mut answered = false;
         for _ in 0..200 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             texts.extend(talk::settexts(&packets).into_iter().map(|(_, t)| t));
             messages.extend(
@@ -524,7 +524,7 @@ fn the_mime_s_audience_faces_the_stage() {
             .expect("login");
         engine.harness_telejump(client.pid, 31 * 64 + 29, 0, 74 * 64 + 21);
         for _ in 0..20 {
-            engine.cycle();
+            engine.tick();
         }
         let audience: Vec<_> = engine
             .npc_list
@@ -613,7 +613,7 @@ fn developer_at(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClien
         .unwrap()
         .staff_mod_level = StaffModLevel::Maintainer;
     for _ in 0..14 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     forget_calls();
@@ -1542,7 +1542,7 @@ fn evil_bob_arrive(
     (arrival, told)
 }
 
-/// Cycles until the player holds one of `names` (at most `max` ticks); the
+/// Advances the engine until the player holds one of `names` (at most `max` ticks); the
 /// game messages said. The statue is random, so the walks vary in length.
 #[cfg(rev = "647")]
 fn evil_bob_wait(
@@ -1837,7 +1837,7 @@ fn pinball(engine: &Engine, pid: Pid) -> (usize, i32, i32) {
 fn texts(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut out = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         out.extend(
             talk::settexts(&client.packets())
                 .into_iter()
@@ -2078,7 +2078,7 @@ fn pull_lever(engine: &mut Engine, client: &mut HarnessClient) -> usize {
     client.op_loc(1, CELL.0 + 35, CELL.1 + 44, TypeId::from_int(10817));
     let mut packets = Vec::new();
     for _ in 0..15 {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     let (shape, _, _) = prison(engine, client.pid);
@@ -2566,7 +2566,7 @@ const TRADES: [(i32, [i32; 3]); 5] = [
     (7618, [7599, 7608, 7613]),
 ];
 
-/// Cycles `n` ticks; what was said and the packets.
+/// Advances `n` ticks; what was said and the packets.
 #[cfg(rev = "647")]
 fn run(
     engine: &mut Engine,
@@ -2576,7 +2576,7 @@ fn run(
     let mut said = Vec::new();
     let mut packets = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         let p = client.packets();
         said.extend(HarnessClient::game_messages(&p).into_iter().map(|(_, t)| t));
         packets.extend(p);

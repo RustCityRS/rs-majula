@@ -84,7 +84,7 @@ fn hank_sells_a_fishing_rod() {
             .expect("Hank spawned");
         engine.harness_reset();
         let mut client = engine.harness_login_returning("lumhank").expect("login");
-        engine.cycle();
+        engine.tick();
         let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
             .into_iter()
             .find(|&(dx, dz)| {
@@ -113,19 +113,19 @@ fn hank_sells_a_fishing_rod() {
             .get_mut(&inv)
             .unwrap()
             .set(0, coins, 1_000);
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         client.op_npc(3, nid);
         for _ in 0..20 {
-            engine.cycle();
+            engine.tick();
             client.packets();
             if engine
                 .harness_player(client.pid)
                 .unwrap()
                 .is_interface_open(SHOP)
             {
-                engine.cycle();
+                engine.tick();
                 client.packets();
                 break;
             }
@@ -151,7 +151,7 @@ fn hank_sells_a_fishing_rod() {
         };
         client.if_button(2, STOCK, SLOT_COMPONENTS as u16, TypeId::NULL);
         for _ in 0..2 {
-            engine.cycle();
+            engine.tick();
             client.packets();
         }
         assert_eq!(total(engine, "inv", "fishing_rod"), 1, "bought a rod");

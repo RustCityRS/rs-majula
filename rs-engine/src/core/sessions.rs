@@ -24,7 +24,7 @@ use rs_protocol::login::reconnect_reply;
 use rs_protocol::network::game::server::jcoins_update::JcoinsUpdate;
 use rs_protocol::network::game::server::update_reboot_timer::UpdateRebootTimer;
 use rs_util::base37::to_raw_username;
-use rs_util::{Nid, Pid};
+use rs_util::{Clock, Nid, Pid};
 use rs_vm::engine::ScriptPlayer;
 use rs_vm::subject::ScriptSubject;
 use rs_vm::trigger::ServerTriggerType;
@@ -70,7 +70,7 @@ pub struct PendingLogin {
     pub id: u32,
     pub user37: u64,
     pub request: LoginRequest,
-    pub clock: u32,
+    pub clock: Clock,
     pub ether_allowed: bool,
     #[cfg(since_647)]
     pub retry_ether: bool,
@@ -114,7 +114,7 @@ pub struct LogoutSave {
 /// [`LoginResponse::TooManyAttempts`] lockout.
 pub struct LoginFailures {
     pub count: u8,
-    pub last: u32,
+    pub last: Clock,
 }
 
 impl Engine {
@@ -212,12 +212,12 @@ impl Engine {
     /// Fences this world when its lease has run out: removes every player
     /// (saving them, which falls back to local files while the database is
     /// unreachable) before any other world could take them over, so no
-    /// player is ever live in two worlds at once. Runs first in every cycle,
+    /// player is ever live in two worlds at once. Runs first in every tick,
     /// so not even one tick of input is served past the lease.
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `Engine::cycle`
+    /// **Called by:** `Engine::tick`
     pub(crate) fn fence(&mut self) {
         if !self.lease_expired() {
             return;
@@ -665,7 +665,7 @@ impl Engine {
         #[cfg(since_647)]
         active.player.build_area.init_nsn_state(pid);
         active.player.build_area.npcs.clear();
-        active.player.build_area.appearances.fill(0);
+        active.player.build_area.appearances.fill(Clock::ZERO);
 
         if let Err(e) = active.on_reconnect() {
             error!("error during reconnect for player {pid}: {e}");

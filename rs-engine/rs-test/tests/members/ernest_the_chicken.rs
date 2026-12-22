@@ -76,7 +76,7 @@ fn next_to(x: u16, level: u8, z: u16) -> (u16, u16) {
 
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) {
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         client.packets();
     }
 }
@@ -84,7 +84,7 @@ fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) {
 fn login(engine: &mut Engine, name: &str, (x, level, z): (u16, u8, u16)) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, x, level, z);
     ticks(engine, &mut client, 3);
     set_recording(true);
@@ -96,7 +96,7 @@ fn login(engine: &mut Engine, name: &str, (x, level, z): (u16, u8, u16)) -> Harn
 fn ticks_heard(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut heard = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         heard.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -374,7 +374,7 @@ fn veronica_and_oddenstein_answer_every_branch() {
                             .harness_login_returning("ernest_talker")
                             .expect("login");
                         for _ in 0..10 {
-                            engine.cycle();
+                            engine.tick();
                         }
                         let (nid, x, y, z) = beside(engine, npc);
                         engine.harness_telejump(client.pid, x, y, z);
@@ -447,7 +447,7 @@ fn ernest_pays_2011s_reward() {
             assert!(talk.said(line), "2011 shows {line:?}; {:?}", talk.texts);
         }
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         assert!(
             said("Ernest hands you 3,000 coins, 10 eggs and 300 feathers."),

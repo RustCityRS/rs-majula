@@ -1,6 +1,6 @@
 use crate::lifetime::EntityLifeTime;
 use rs_grid::{CoordGrid, ZoneCoordGrid};
-use rs_util::ObjSerial;
+use rs_util::{Clock, ObjSerial};
 use rs_ver::TypeId;
 
 /// Number of ticks after which a private ground object becomes visible to all players.
@@ -37,7 +37,7 @@ const ID_MASK: u128 = 0xFFFF;
 const COUNT_MASK: u128 = 0x7FFFFFFF;
 /// Mask for the single-bit "has receiver" flag.
 const HAS_RECEIVER_MASK: u128 = 0x1;
-/// Mask for the 32-bit `last_clock` field. Its all-ones value is the `u32::MAX`
+/// Mask for the 32-bit `last_clock` field. Its all-ones value is the `Clock::MAX`
 /// "no timer" sentinel.
 const LAST_CLOCK_MASK: u128 = 0xFFFFFFFF;
 /// Mask for the 32-bit serial. Bits `119..128` of the `u128` are reserved (unused).
@@ -62,8 +62,8 @@ const OID_TAG: u64 = 1 << 63;
 /// [`Zone`](crate::zone::Zone) keeps the actual receiver in a side map keyed by
 /// [`oid`](Self::oid). Public objs never touch that map.
 ///
-/// `last_clock` is a `u32` packed into bits `55..87` (a tick clock; the engine
-/// clock is `u32`). Its all-ones value is the `u32::MAX` "no timer" sentinel.
+/// [`last_clock`](Self::last_clock) stores a 32-bit [`Clock`]. Pass [`Clock::MAX`]
+/// to [`set_last_clock`](Self::set_last_clock) to clear the timer.
 ///
 /// Packed layout (bit offsets):
 /// - `0..3`    local X (`x & 0x7`)
@@ -87,7 +87,7 @@ impl Obj {
     ///
     /// Only the object's position *within its 8x8 zone* is stored; the level and
     /// zone base are recovered from the owning zone. The object starts public (no
-    /// receiver flag) and with `last_clock` at its `u32::MAX` sentinel, meaning it
+    /// receiver flag) and with `last_clock` at its `Clock::MAX` sentinel, meaning it
     /// has not yet been scheduled for any state transition. A private receiver, if
     /// any, is recorded by the owning zone (see the type-level docs).
     ///
@@ -194,7 +194,8 @@ impl Obj {
     /// until the zone phase removes it, after the players have had their turn.
     #[inline(always)]
     pub const fn is_active(&self) -> bool {
-        matches!(self.lifetime(), EntityLifeTime::Despawn) || self.last_clock() == u32::MAX
+        matches!(self.lifetime(), EntityLifeTime::Despawn)
+            || matches!(self.last_clock(), Clock::MAX)
     }
 
     /// Returns whether this obj can be seen, counted or taken at all: on the
@@ -225,26 +226,22 @@ impl Obj {
     }
 
     /// Returns the obj's `last_clock` (tick of its next scheduled state change),
-    /// or `u32::MAX` when no timer is pending.
-    ///
-    /// Stored in bits `63..95` of `packed`; the all-ones value is the `u32::MAX`
-    /// "no timer" sentinel, which falls out naturally since the field is exactly 32
-    /// bits wide.
+    /// or `Clock::MAX` when no timer is pending.
     #[inline(always)]
-    pub const fn last_clock(&self) -> u32 {
-        ((self.0 >> LAST_CLOCK_SHIFT) & LAST_CLOCK_MASK) as u32
+    pub const fn last_clock(&self) -> Clock {
+        Clock::new(((self.0 >> LAST_CLOCK_SHIFT) & LAST_CLOCK_MASK) as u32)
     }
 
-    /// Sets the obj's `last_clock`. Pass `u32::MAX` to clear the timer.
+    /// Sets the obj's `last_clock`. Pass `Clock::MAX` to clear the timer.
     #[inline(always)]
-    pub const fn set_last_clock(&mut self, clock: u32) {
+    pub const fn set_last_clock(&mut self, clock: Clock) {
         self.0 = (self.0 & !(LAST_CLOCK_MASK << LAST_CLOCK_SHIFT))
-            | ((clock as u128) << LAST_CLOCK_SHIFT);
+            | ((clock.raw() as u128) << LAST_CLOCK_SHIFT);
     }
 
     /// Returns whether this object should be visible at the given engine tick.
     ///
-    /// Objects with no pending state change (`last_clock == u32::MAX`) are always
+    /// Objects with no pending state change (`last_clock == Clock::MAX`) are always
     /// visible. Despawn-type objects are visible while the clock has not yet reached
     /// their `last_clock`. Respawn-type objects become visible once the clock reaches
     /// or exceeds their `last_clock`.
@@ -252,13 +249,14 @@ impl Obj {
     /// # Arguments
     /// * `clock` - The current engine tick.
     #[inline(always)]
-    pub const fn visible(&self, clock: u32) -> bool {
-        if self.last_clock() == u32::MAX {
+    pub const fn visible(&self, clock: Clock) -> bool {
+        let last = self.last_clock();
+        if matches!(last, Clock::MAX) {
             return true;
         }
         match self.lifetime() {
-            EntityLifeTime::Despawn => clock < self.last_clock(),
-            EntityLifeTime::Respawn => clock >= self.last_clock(),
+            EntityLifeTime::Despawn => clock.raw() < last.raw(),
+            EntityLifeTime::Respawn => clock.raw() >= last.raw(),
         }
     }
 

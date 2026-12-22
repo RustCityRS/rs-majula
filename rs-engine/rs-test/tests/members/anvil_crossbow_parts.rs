@@ -51,7 +51,7 @@ fn total(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -78,7 +78,7 @@ fn arrive(engine: &mut Engine, name: &str, bars: &[&str], level: u16) -> Harness
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let (sx, sz) = [(0, -1), (-1, 0), (0, 1), (1, 0), (-1, -1), (1, 1)]
         .into_iter()
         .map(|(dx, dz)| {
@@ -104,7 +104,7 @@ fn arrive(engine: &mut Engine, name: &str, bars: &[&str], level: u16) -> Harness
     player.stats.base_levels[SMITHING] = level;
     player.stats.xp[SMITHING] = xp_for_level(level);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -130,7 +130,7 @@ fn bar_on_anvil(engine: &mut Engine, client: &mut HarnessClient, bar: &str) -> V
     );
     let mut sent = Vec::new();
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
         sent.extend(client.packets());
         if engine
             .harness_player(client.pid)

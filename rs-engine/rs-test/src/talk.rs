@@ -1,7 +1,7 @@
 //! Drives an npc conversation as the 2011 client does, for quest and town npc
 //! tests.
 //!
-//! [`talk_to`] sends Talk-to (OPNPC1). [`converse`] then cycles the engine:
+//! [`talk_to`] sends Talk-to (OPNPC1). [`converse`] then advances the engine:
 //! on each chat box it clicks "Click here to continue", and on each
 //! multi-choice box the option whose text starts with the next of the given
 //! choices. Each click is a RESUME_PAUSEBUTTON on a
@@ -130,7 +130,7 @@ fn resume(client: &mut HarnessClient, iface: u16, com: u16) {
     client.resume_pausebutton(((iface as i32) << 16) | com as i32, NO_SLOT);
 }
 
-/// Cycles up to `max` ticks, answering every dialogue box: continue on a chat
+/// Advances up to `max` ticks, answering every dialogue box: continue on a chat
 /// box, and on a multi-choice box the option starting with the next of
 /// `choices`. Once a dialogue has opened, it stops when none has been open for
 /// 4 ticks (walking to the npc comes first). If a choice
@@ -170,7 +170,7 @@ fn converse_to(
     let mut seen = false;
     let mut timed: Option<(u16, usize)> = None;
     for _ in 0..max {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         for (com, text) in settexts(&packets) {
             out.texts.push(text.clone());
@@ -263,7 +263,7 @@ pub fn converse_path(
     let mut idle = 0;
     let mut seen = false;
     for _ in 0..max {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         for (com, text) in settexts(&packets) {
             out.texts.push(text.clone());

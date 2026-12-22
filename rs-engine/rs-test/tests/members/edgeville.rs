@@ -45,7 +45,7 @@ fn at(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
 fn messages(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
     let mut out = Vec::new();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         out.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()

@@ -62,7 +62,7 @@ fn id(engine: &Engine, name: &str) -> TypeId {
 fn caster(engine: &mut Engine, name: &str, magic: u16, items: &[(&str, u32)]) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, TILE.0, 0, TILE.1);
     let ids: Vec<TypeId> = items.iter().map(|(n, _)| id(engine, n)).collect();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -73,7 +73,7 @@ fn caster(engine: &mut Engine, name: &str, magic: u16, items: &[(&str, u32)]) ->
     for (slot, (&obj, (_, count))) in ids.iter().zip(items).enumerate() {
         backpack.set(slot as u16, obj, *count);
     }
-    engine.cycle();
+    engine.tick();
     client.packets();
     forget_calls();
     client
@@ -82,7 +82,7 @@ fn caster(engine: &mut Engine, name: &str, magic: u16, items: &[(&str, u32)]) ->
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<(u16, Vec<u8>)> {
     let mut packets = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     packets
@@ -299,7 +299,7 @@ fn telekinetic_grab_reaches_coins_on_a_table() {
         let (x, z) = (3211, 3212);
         engine.harness_telejump(client.pid, x, 0, z + 3);
         engine.harness_add_obj(x, 0, z, coins, 5);
-        engine.cycle();
+        engine.tick();
 
         client.op_obj_t(x, z, coins, telekinetic_grab(), u16::MAX, TypeId::NULL);
         ticks(engine, &mut client, 8);
@@ -321,7 +321,7 @@ fn telekinetic_grab_refuses_the_finished_god_books() {
             let obj = id(engine, book);
             let (x, z) = (TILE.0 + 3, TILE.1);
             engine.harness_add_obj(x, 0, z, obj, 1);
-            engine.cycle();
+            engine.tick();
             client.packets();
             client.op_obj_t(x, z, obj, telekinetic_grab(), u16::MAX, TypeId::NULL);
             let said: Vec<String> = HarnessClient::game_messages(&ticks(engine, &mut client, 12))
@@ -346,6 +346,7 @@ fn telekinetic_grab_refuses_the_finished_god_books() {
 mod home_teleport {
     use super::*;
     use rs_pack::cache::VarValue;
+    use rs_util::Clock;
 
     /// Varrock's square, far from Lumbridge.
     const VARROCK: (u16, u16) = (3213, 3424);
@@ -367,7 +368,7 @@ mod home_teleport {
     fn at_varrock(engine: &mut Engine, name: &str) -> HarnessClient {
         let mut client = caster(engine, name, 1, &[]);
         engine.harness_telejump(client.pid, VARROCK.0, 0, VARROCK.1);
-        let settle = 2 + 20usize.saturating_sub(engine.clock as usize);
+        let settle = 2 + Clock::new(20).saturating_sub(engine.clock) as usize;
         ticks(engine, &mut client, settle);
         let _ = engine.script_errors.take();
         client
@@ -390,12 +391,12 @@ mod home_teleport {
     }
 
     fn fight(engine: &mut Engine, pid: Pid) {
-        let clock = engine.clock as i32;
+        let clock = engine.clock;
         engine
             .harness_player_mut(pid)
             .unwrap()
             .vars
-            .set(LASTCOMBAT, VarValue::Int(clock));
+            .set(LASTCOMBAT, VarValue::Int(clock.int()));
     }
 
     fn said(packets: &[(u16, Vec<u8>)]) -> Vec<String> {

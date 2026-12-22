@@ -96,7 +96,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -178,7 +178,7 @@ fn dip(engine: &mut Engine, client: &mut HarnessClient, obj: &str, slot: u16) ->
     client.op_loc_t(CAULDRON.0, CAULDRON.1, cauldron, BACKPACK, slot, obj);
     let mut out = Vec::new();
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
         out.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -194,7 +194,7 @@ fn journal(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
     client.if_button(1, quest_list(), DRUIDIC_RITUAL as u16, TypeId::NULL);
     let mut texts = Vec::new();
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         texts.extend(settexts(&client.packets()));
     }
     (0..8)
@@ -388,7 +388,7 @@ fn sanfew_takes_the_meats_and_kaqemeex_teaches_herblore() {
         let mut t = talk(engine, &mut client, "kaqemeex", &[]);
         // Whatever follows the scroll within ten ticks.
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             t.texts
                 .extend(settexts(&packets).into_iter().map(|(_, t)| t));

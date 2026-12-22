@@ -591,15 +591,14 @@ visibility:
 
 | Lifetime  | Origin             | On add to zone                               | On remove                                    | Visibility rule                                                                    |
 |-----------|--------------------|----------------------------------------------|----------------------------------------------|------------------------------------------------------------------------------------|
-| `Respawn` | map cache (static) | **not** re-pushed (already in `locs`/`objs`) | stays in storage, hidden until respawn clock | locs: visible iff changed or never-clocked; objs: visible iff `clock ≥ last_clock` |
+| `Respawn` | map cache (static) | **not** re-pushed (already in `locs`/`objs`) | stays in storage, hidden until respawn clock | locs use a removed flag, objs check `Clock::MAX` or `clock ≥ last_clock`         |
 | `Despawn` | runtime (scripts)  | pushed into `locs`/`objs`                    | `swap_remove`d from storage                  | locs: always visible while present; objs: visible iff `clock < last_clock`         |
 
 The asymmetry is the heart of the design: **static map entities never leave their `Vec`** — removing a respawnable tree
 just reverts/hides it and arms a respawn timer, so the slot is reused — whereas **runtime entities are physically
-inserted and swap-removed**. `Obj::visible(clock)` (`obj.rs:91`) encodes this: `last_clock == u64::MAX` ⇒ always
-visible; otherwise despawn objs are visible *before* their clock, respawn objs *at/after* it. `Loc::visible()` (
-`loc.rs:82`) is clockless: despawn locs are always visible, respawn locs are visible only when `is_changed()` or
-`last_clock.is_none()`.
+inserted and swap-removed**. `Obj::visible(clock)` (`obj.rs:91`) encodes this: `last_clock == Clock::MAX` ⇒ always
+visible; otherwise despawn objs are visible *before* their clock, respawn objs *at/after* it. `Loc::visible()`
+checks the removed flag independently of the scheduled tick.
 
 ---
 
@@ -659,7 +658,7 @@ to everyone. The zone models this directly:
 
 - `add_obj(obj, receiver37)` (`zone.rs:714`): if `receiver37.is_none()` ⇒ `Enclosed` event (public); else ⇒ `Follows`
   event targeted at that UID. The obj's `oid()` (which folds in the receiver) is the cancellation key.
-- `reveal_obj(...)` (`zone.rs:820`): clears `receiver37` to `NO_RECEIVER`, sets `reveal = u64::MAX`, and queues an *
+- `reveal_obj(...)` (`zone.rs`) clears the receiver and queues an *
   *`Enclosed`** `ObjReveal` — the item flips from private to public, so its update must now reach all observers.
 - `remove_obj_at(...)` (`zone.rs:955`): mirrors current visibility — a still-private obj emits a `Follows` `ObjDel` (
   only the owner sees the removal), a public obj emits `Enclosed`. The test pair
@@ -677,7 +676,7 @@ time (`visible_objs`).
 
 Zone events are **double-buffered against the tick**: mutations accumulate during the world/script phases, are
 pre-serialized in the zones phase, flushed during output, then cleared in cleanup. This maps onto four distinct points
-in `Engine::cycle()`'s 13-phase loop.
+in `Engine::tick()`'s 13-phase loop.
 
 ```mermaid
 sequenceDiagram
@@ -722,7 +721,7 @@ idempotent-by-replacement, the server must coalesce to the *final* state per ent
 #### 2. Timed events + compute_shared (zones phase)
 
 `Engine::zones()` (`phases/zone.rs:27`) runs two steps. First, `process_pending_zone_events` (`:54`) drains the
-`BTreeMap<u64, Vec<PendingZoneEvent>>` (`engine.rs:395`) of events whose tick has arrived — using
+`BTreeMap<Clock, Vec<PendingZoneEvent>>` (`core/mod.rs`) of events whose tick has arrived — using
 `split_off(&(clock+1))` to cleanly partition due-vs-future in log time. These deferred events (
 `PendingZoneEvent::{ObjReveal, ObjDelete, ObjAdd, LocDelete}`, `engine.rs:147`) call back into the zone (`reveal_obj`,
 `remove_obj_by_clock`, `respawn_obj`, and the loc despawn/respawn/revert logic) and **re-`track_zone`** the affected
@@ -784,7 +783,7 @@ stateDiagram-v2
     PublicVisible --> Removed: remove_obj_at (despawn)<br/>swap_remove, Enclosed ObjDel
     PrivateVisible --> Removed: remove_obj_at (despawn)<br/>swap_remove, Follows ObjDel
     PublicVisible --> Hidden: remove_obj_at (respawn)<br/>last_clock=respawn_at, ObjDel
-    Hidden --> PublicVisible: respawn_obj<br/>last_clock=u64 MAX, Enclosed ObjAdd
+    Hidden --> PublicVisible: respawn_obj<br/>last_clock=Clock::MAX, Enclosed ObjAdd
     Removed --> [*]
 ```
 
@@ -796,11 +795,11 @@ Key invariants enforced in code:
   stack that legitimately reset its timer.
 - **Receiver-aware lookup.** `get_obj(..., Some(r))` (`zone.rs:780`) matches public objs *or* the receiver's own;
   `get_obj_of_receiver` (`:754`) requires an exact receiver match. `remove_obj` additionally requires `Despawn` lifetime
-  *or* `last_clock == u64::MAX` (currently-visible respawn obj) so it never "removes" an already-hidden respawn obj (
+  *or* `last_clock == Clock::MAX` (currently-visible respawn obj) so it never "removes" an already-hidden respawn obj (
   `remove_obj_skips_already_hidden_respawn`).
 - **Respawn objs persist.** `add_obj` only pushes `Despawn` objs into the `Vec` (`zone.rs:723`); respawn objs are
   assumed already present (loaded as statics). Removal of a respawn obj sets `last_clock = respawn_at` rather than
-  deleting (`:969`), and `respawn_obj` flips it back to `u64::MAX`.
+  deleting (`:969`), and `respawn_obj` flips it back to `Clock::MAX`.
 
 `ObjReveal` after `clear_queued_events` is what makes the private→public transition atomic on the wire: any
 still-pending `Follows ObjAdd` for that oid is cancelled, and a single `Enclosed ObjReveal` carrying the original
@@ -938,7 +937,7 @@ classDiagram
         +EntityLifeTime lifecycle
         +CoordGrid spawn_coord
         +NpcMode default_mode
-        +Option~u64~ respawn_at
+        +Option~u32~ lifecycle_at
         +Stats~6~ stats
     }
     class PathingEntity {
@@ -963,12 +962,11 @@ classDiagram
     }
     class Loc {
         +u128 packed
-        +Option~u64~ last_clock
+        +last_clock() Clock
     }
     class Obj {
-        +u64 packed
-        +u32 count
-        +u64 receiver37 / reveal / last_clock
+        +u128 packed
+        +last_clock() Clock
     }
     Player *-- PathingEntity
     Player *-- InteractionState
@@ -1088,7 +1086,7 @@ interface invalidates a dialog that was waiting for the old one's input.
 #### 3.2 Per-tick reset
 
 `reset_pathing_entity(respawn)` (`player.rs:741`) is the per-tick "clear the
-slate" called at the top of the cycle. It resets the info masks
+slate" called at the top of the tick. It resets the info masks
 (`info.reset()`), nulls the pathing step/dir/tele/jump fields, records
 `last_coord = coord`, zeroes `steps_taken`, drops `protect`/`opcalled`/
 `ap_range_called`, and sets `move_speed` from the `run` flag. When `respawn` is
@@ -1117,13 +1115,13 @@ rounding boundary where `0.325`'s f64 representation would diverge.
 state:
 
 - **Spawn / lifecycle**: `spawn_coord`, `base_type`, `lifecycle: EntityLifeTime`
-  (defaults `Respawn` — `npc.rs:91`), `respawn_at: Option<u64>`, `active`.
+  (defaults `Respawn` — `npc.rs:91`), `lifecycle_at: Option<u32>` (ticks remaining), `active`.
 - **AI modes**: `default_mode: NpcMode`, `wander_range`, `max_range`,
   `wander_counter`, `target_player`.
 - **Hunt**: `hunt_mode`, `hunt_range`, `hunt_clock`, `hunt_target`.
-- **Patrol**: `next_patrol_point`, `next_patrol_tick`, `delayed_patrol`.
+- **Patrol**: `next_patrol_point`, `patrol_delay_ticks_remaining`.
 - **Timers / regen**: `timer_interval`, `timer_clock`, `regen_clock`.
-- **Polymorph / revert**: `revert_at: Option<u64>`, `revert_reset`.
+- **Polymorph / revert**: `lifecycle_at` (ticks remaining), `revert_reset`.
 - **Visibility bookkeeping**: `observers: u16` (how many players currently track
   this NPC).
 
@@ -1140,7 +1138,7 @@ mode.
 `respawn` it does a **full restore**: rebuild the UID from `base_type`,
 `unfocus`, `stats.reset()`, clear hero points, clear the script `queues`, set
 `tele = true` (so the client snaps to the respawn position), and clear
-`revert_at`/`revert_reset`. The non-respawn branch is the lightweight per-tick
+`lifecycle_at`/`revert_reset`. The non-respawn branch is the lightweight per-tick
 reset (info masks, walk step/dirs, steps, protect, `ap_range_called`,
 `set_face_entity`).
 
@@ -1362,27 +1360,24 @@ every tick — so the face follows the target without the game logic re-issuing 
 
 ### 8. Locs — packed placed scenery (`loc.rs`)
 
-A `Loc` (`loc.rs:26`) is **two fields**: a `u128 packed` and an
-`Option<u64> last_clock`. Everything geometric and type-related lives in the
-`u128`:
+A `Loc` (`rs-entity/src/loc.rs`) packs its state into a `u128`. Its `last_clock()` accessor
+returns a 32-bit `Clock`. The sentinel `Clock::MAX` means no transition is scheduled.
 
 ```
-Loc packed (u128) layout
-bits   0..31   coord (CoordGrid::raw u32)
-bits  32..39   width  (u8)
-bits  40..47   length (u8)
-bit      48    lifecycle (0=Respawn, 1=Despawn)
-bits  49..73   base_info    (25 bits) — original map state
-bits  74..98   current_info (25 bits) — possibly modified state
-
-info (25 bits): id[0..15] | shape[16..20] | angle[21..22] | layer[23..24]
+Loc packed layout      before 742     since 742
+local X/Z, lifecycle      0..7           0..7
+base info                 7..45          7..46
+current info             45..83         46..85
+last_clock               83..115        85..117
+removed flag            115            117
+serial                  116..128       118..128
 ```
 
-(`loc.rs:6-17,231`). The **dual base/current info** is the heart of loc
+The **dual base/current info** is the heart of loc
 semantics: opening a door, mining a rock, etc. mutate `current_info` via
 `change()` (`loc.rs:179`) while leaving `base_info` untouched, so `revert()`
 (`loc.rs:193`) can copy base→current to restore the original. `is_changed()`
-(`loc.rs:161`) is a single `u128` comparison of the two 25-bit fields. Accessors
+(`loc.rs:161`) is a single `u128` comparison of the two info fields. Accessors
 read `id`/`shape`/`angle` from *current* info but `layer` from *base*
 (`loc.rs:152`) — the collision layer never changes under a runtime modification.
 `shape()`/`angle()`/`layer()` use `transmute` on the masked bits to the
@@ -1395,25 +1390,21 @@ plus layer (`loc.rs:204`).
 
 ### 9. Objs — packed ground items (`obj.rs`)
 
-An `Obj` (`obj.rs:23`) packs `coord | lifecycle | id` into a `u64` and keeps four
-side fields:
+An `Obj` (`rs-entity/src/obj.rs`) packs its state into a `u128`. Its `last_clock()` accessor
+returns the `Clock` for the next scheduled transition or `Clock::MAX` if none is pending.
+The zone schedules private drop reveals separately.
 
 ```
-Obj packed (u64) layout
-bits  0..31   coord (CoordGrid::raw u32)
-bit      32   lifecycle (0=Respawn, 1=Despawn)
-bits 33..48   id (u16)
-
-side fields:
-  count: u32          stack size
-  receiver37: u64     base37 hash of the only player who sees it (NO_RECEIVER = all)
-  reveal: u64         tick it becomes public
-  last_clock: u64     tick of scheduled state change (u64::MAX = none)
+Obj packed layout
+  0..6     local X/Z
+  6        lifecycle
+  7..23    obj ID
+ 23..54    stack count
+ 54        receiver flag
+ 55..87    last_clock
+ 87..119   serial
+119..128   reserved
 ```
-
-(`obj.rs:9-14,46`). `oid()` (`obj.rs:108`) builds a dedup key from local x/z
-(3 bits each), the id (16 bits), and the receiver's low 32 bits (22-bit shift) so
-a player's "already seen" tracking distinguishes private drops.
 
 ### 10. EntityLifeTime and the obj/loc lifecycle state machine
 
@@ -1425,12 +1416,8 @@ every ground entity:
 - **`Despawn = 1`** — a *runtime spawn*. It exists until its timer expires, then
   is gone for good. A dropped item or scripted scenery.
 
-Visibility is time-driven and lifecycle-dependent. For locs, `visible()`
-(`loc.rs:82`) returns `true` for `Despawn`, and for `Respawn` returns
-`is_changed() || last_clock.is_none()` — i.e. a static loc is only "visible" (an
-override the client must be told about) when it differs from the map or has never
-been clocked. For objs, `visible(clock)` (`obj.rs:91`) returns `true` when
-`last_clock == u64::MAX` (no pending transition); otherwise `Despawn` is visible
+A loc's removed flag controls visibility independently of its clock. For objs, `visible(clock)` (`obj.rs:91`) returns `true` when
+`last_clock == Clock::MAX` (no pending transition); otherwise `Despawn` is visible
 while `clock < last_clock` and `Respawn` becomes visible once `clock >= last_clock`.
 
 The engine drives the transitions through scheduled zone events
@@ -1462,17 +1449,15 @@ receiver is given sets `receiver37`, `reveal = clock + REVEAL_TICKS`
 it precedes deletion) plus always an `ObjDelete` at `last_clock`. The
 `LocDelete` handler (`zone.rs:88-114`) routes by lifecycle: a `Despawn` loc is
 removed outright; a hidden `Respawn` loc is respawned and its collision
-re-applied; a `is_changed()` loc is reverted to base. NPC respawn uses the same
-clock pattern: on death the engine sets `npc.respawn_at = Some(clock + respawnrate)`
-(`engine.rs:1947`), and `reset_pathing_entity(respawn=true)` performs the full
-restore.
+re-applied; a `is_changed()` loc is reverted to base. NPC respawns use a countdown. The engine stores the remaining ticks in
+`npc.lifecycle_at` and the NPC phase decrements that count until the NPC can respawn.
 
 ### 11. BuildArea — the per-player viewport
 
 `BuildArea` (`build.rs:133`) is each player's view of the world: which zones are
 loaded/active, which players and NPCs are in range, cached appearance clocks, and
 a *dynamic* view distance. It holds `players: IdBitSet<Pid>`, `npcs: IdBitSet<Nid>` and
-a boxed `[u32; MAX_PLAYERS]` appearance-clock cache.
+a boxed `[Clock; MAX_PLAYERS]` appearance-clock cache.
 
 `IdBitSet<T>` uses a `Vec<u32>` bit vector for O(1) membership checks and a
 `Vec<T>` to iterate over slots in insertion order. The

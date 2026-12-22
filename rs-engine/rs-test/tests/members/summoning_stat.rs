@@ -61,7 +61,7 @@ fn is_open(engine: &Engine, client: &HarnessClient, iface: u16) -> bool {
 fn click(engine: &mut Engine, client: &mut HarnessClient, com: i32) {
     client.if_button(1, com, 0xFFFF, TypeId::NULL);
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -72,13 +72,13 @@ fn a_summoning_level_opens_the_box_and_flashes_the_stat() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("summoner").expect("login");
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         engine.harness_add_xp(client.pid, ANIMALLORE, LEVEL_2_XP);
         let (mut texts, mut said, mut played) = (Vec::new(), Vec::new(), Vec::new());
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             texts.extend(server::settexts(&packets));
             said.extend(
@@ -116,7 +116,7 @@ fn a_summoning_level_opens_the_box_and_flashes_the_stat() {
 
         client.resume_pausebutton(com("interface_740:close"), 0xFFFF);
         for _ in 0..2 {
-            engine.cycle();
+            engine.tick();
         }
 
         // The flashing stat opens its level-up details once, then its guide.
@@ -141,7 +141,7 @@ fn summoning_points_do_not_come_back_by_themselves() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("drained").expect("login");
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         let player = engine.harness_player_mut(client.pid).unwrap();
@@ -154,7 +154,7 @@ fn summoning_points_do_not_come_back_by_themselves() {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
-            engine.cycle();
+            engine.tick();
             client.packets();
         }
         let player = engine.harness_player(client.pid).unwrap();

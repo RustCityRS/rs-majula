@@ -160,7 +160,7 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<
                 player.last_active = clock;
             }
         }
-        engine.cycle();
+        engine.tick();
         out.extend(client.packets());
     }
     out

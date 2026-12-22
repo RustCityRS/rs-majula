@@ -46,7 +46,7 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
 fn holder(engine: &mut Engine, name: &str, at: (u8, u16, u16), items: &[&str]) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let objs: Vec<TypeId> = items.iter().map(|i| id(engine, "obj", i)).collect();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let backpack = engine
@@ -58,7 +58,7 @@ fn holder(engine: &mut Engine, name: &str, at: (u8, u16, u16), items: &[&str]) -
     }
     engine.harness_telejump(client.pid, at.1, at.0, at.2);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -66,7 +66,7 @@ fn holder(engine: &mut Engine, name: &str, at: (u8, u16, u16), items: &[&str]) -
 
 fn ticks(engine: &mut Engine, n: usize) {
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
     }
 }
 
@@ -116,12 +116,12 @@ fn beside(
             (z as i32 + dz) as u16,
         );
         for _ in 0..2 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         op(client);
         for _ in 0..8 {
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()

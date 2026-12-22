@@ -86,12 +86,12 @@ fn port_sarim_and_karamja_npcs_answer_every_branch() {
                         .harness_login_returning("port_sarim_visitor")
                         .expect("login");
                     for _ in 0..10 {
-                        engine.cycle();
+                        engine.tick();
                     }
                     let (nid, x, y, z) = beside(engine, npc);
                     engine.harness_telejump(client.pid, x, y, z);
                     for _ in 0..3 {
-                        engine.cycle();
+                        engine.tick();
                     }
                     client.packets();
                     talk_to(&mut client, nid);
@@ -144,12 +144,12 @@ fn gerrant_rommik_and_peksa_open_their_shops() {
                         .harness_login_returning("shop_visitor")
                         .expect("login");
                     for _ in 0..10 {
-                        engine.cycle();
+                        engine.tick();
                     }
                     let (nid, x, y, z) = beside(engine, npc);
                     engine.harness_telejump(client.pid, x, y, z);
                     for _ in 0..3 {
-                        engine.cycle();
+                        engine.tick();
                     }
                     client.packets();
                     talk_to(&mut client, nid);
@@ -201,7 +201,7 @@ fn port_sarim_s_sailors_take_the_player_to_karamja() {
                 .harness_login_returning("sailor_passenger")
                 .expect("login");
             for _ in 0..10 {
-                engine.cycle();
+                engine.tick();
             }
             let purse = |engine: &mut Engine, client: &HarnessClient| {
                 engine
@@ -222,7 +222,7 @@ fn port_sarim_s_sailors_take_the_player_to_karamja() {
             let (nid, x, y, z) = beside(engine, npc);
             engine.harness_telejump(client.pid, x, y, z);
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
             }
             client.packets();
             let _ = engine.script_errors.take();
@@ -264,7 +264,7 @@ fn port_sarim_s_sailors_take_the_player_to_karamja() {
             );
             // The voyage: 289's set_sail waits 7 ticks before the landing.
             for _ in 0..12 {
-                engine.cycle();
+                engine.tick();
                 client.packets();
             }
             let c = engine.harness_player(client.pid).unwrap().pathing.coord;
@@ -313,7 +313,7 @@ fn pay_fare_asks_before_pirate_s_treasure_and_skips_it_after() {
                     .harness_login_returning("sailor_fare_payer")
                     .expect("login");
                 for _ in 0..10 {
-                    engine.cycle();
+                    engine.tick();
                 }
                 let player = engine.harness_player_mut(client.pid).unwrap();
                 player.vars.set(hunt.g2(), VarValue::Int(quest));
@@ -321,7 +321,7 @@ fn pay_fare_asks_before_pirate_s_treasure_and_skips_it_after() {
                 let (nid, x, y, z) = beside(engine, npc);
                 engine.harness_telejump(client.pid, x, y, z);
                 for _ in 0..3 {
-                    engine.cycle();
+                    engine.tick();
                 }
                 client.packets();
                 let _ = engine.script_errors.take();
@@ -344,7 +344,7 @@ fn pay_fare_asks_before_pirate_s_treasure_and_skips_it_after() {
                     talk.messages
                 );
                 for _ in 0..12 {
-                    engine.cycle();
+                    engine.tick();
                     client.packets();
                 }
                 let player = engine.harness_player(client.pid).unwrap();
@@ -404,7 +404,7 @@ fn the_customs_officer_at_musa_point_sails_the_player_back() {
             .harness_login_returning("customs_passenger")
             .expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         engine
             .harness_player_mut(client.pid)
@@ -419,14 +419,14 @@ fn the_customs_officer_at_musa_point_sails_the_player_back() {
         // Where the Port Sarim sailors' trip lands the player: the ship's deck, level 1.
         engine.harness_telejump(client.pid, 2956, 1, 3143);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         let _ = engine.script_errors.take();
 
         client.op_loc(1, 2956, 3144, plank);
         for _ in 0..8 {
-            engine.cycle();
+            engine.tick();
             client.packets();
         }
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
@@ -453,7 +453,7 @@ fn the_customs_officer_at_musa_point_sails_the_player_back() {
             talk.messages
         );
         for _ in 0..12 {
-            engine.cycle();
+            engine.tick();
             client.packets();
         }
         let player = engine.harness_player(client.pid).unwrap();

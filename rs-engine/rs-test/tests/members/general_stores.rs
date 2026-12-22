@@ -115,7 +115,7 @@ fn the_lumbridge_general_store_sells_a_cake_tin_and_a_security_book() {
             .expect("the shopkeeper spawned");
         engine.harness_reset();
         let mut client = engine.harness_login_returning("lumbuyer").expect("login");
-        engine.cycle();
+        engine.tick();
         // Stand on a free tile the keeper could step to.
         let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
             .into_iter()
@@ -145,19 +145,19 @@ fn the_lumbridge_general_store_sells_a_cake_tin_and_a_security_book() {
             .get_mut(&inv)
             .unwrap()
             .set(0, coins, 1_000);
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         client.op_npc(3, nid);
         for _ in 0..20 {
-            engine.cycle();
+            engine.tick();
             client.packets();
             if engine
                 .harness_player(client.pid)
                 .unwrap()
                 .is_interface_open(SHOP)
             {
-                engine.cycle();
+                engine.tick();
                 client.packets();
                 break;
             }
@@ -185,7 +185,7 @@ fn the_lumbridge_general_store_sells_a_cake_tin_and_a_security_book() {
         for (slot, obj) in [(5, "cake_tin"), (10, "sos_security_book")] {
             client.if_button(2, STOCK, (slot * SLOT_COMPONENTS) as u16, TypeId::NULL);
             for _ in 0..2 {
-                engine.cycle();
+                engine.tick();
                 client.packets();
             }
             assert_eq!(total(engine, "inv", obj), 1, "bought one {obj}");

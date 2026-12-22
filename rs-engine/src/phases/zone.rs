@@ -5,7 +5,7 @@ use std::mem;
 use std::time::Instant;
 
 impl Engine {
-    /// Processes the zone phase of the engine tick cycle.
+    /// Processes the zone phase of the engine tick.
     ///
     /// Two sub-steps run in sequence:
     ///
@@ -24,7 +24,7 @@ impl Engine {
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `Engine::cycle`
+    /// **Called by:** `Engine::tick`
     /// **Calls:** `process_pending_zone_events`, `compute_zone_shared`
     pub(crate) fn zones(&mut self) {
         self.process_pending_zone_events();

@@ -1,6 +1,7 @@
 use crate::core::Engine;
 use rs_grid::{CoordGrid, ZoneCoordGrid};
 use rs_pack::types::LocLayer;
+use rs_util::Clock;
 use rs_ver::TypeId;
 #[cfg(before_530)]
 use rsmod::rsmod::flag::zone_flag::ZoneFlag;
@@ -8,7 +9,7 @@ use rsmod::rsmod::flag::zone_flag::ZoneFlag;
 /// A deferred zone event scheduled for future execution at a specific game tick.
 ///
 /// These events are stored in `Engine::pending_zone_events` (a `BTreeMap` keyed
-/// by clock tick) and processed during the world phase of each game cycle.
+/// by clock tick) and processed during the world phase of each game tick.
 ///
 /// Variants:
 /// - `ObjReveal` -- makes a previously receiver-only object visible to all players.
@@ -25,7 +26,7 @@ pub enum PendingZoneEvent {
     ObjDelete {
         coord: CoordGrid,
         id: TypeId,
-        clock: u32,
+        clock: Clock,
     },
     ObjAdd {
         coord: CoordGrid,
@@ -34,7 +35,7 @@ pub enum PendingZoneEvent {
     LocDelete {
         coord: CoordGrid,
         layer: LocLayer,
-        clock: u32,
+        clock: Clock,
     },
 }
 
@@ -73,7 +74,7 @@ impl Engine {
 
     /// Schedules a [`PendingZoneEvent`] to fire at the given game tick.
     ///
-    /// Events are stored in a `BTreeMap<u32, Vec<PendingZoneEvent>>` keyed by
+    /// Events are stored in a `BTreeMap<Clock, Vec<PendingZoneEvent>>` keyed by
     /// clock tick, ensuring they are processed in chronological order during
     /// the world phase.
     ///
@@ -81,7 +82,7 @@ impl Engine {
     ///
     /// * `clock` -- The game tick at which the event should be processed.
     /// * `event` -- The zone event to enqueue.
-    pub fn schedule_zone_event(&mut self, clock: u32, event: PendingZoneEvent) {
+    pub fn schedule_zone_event(&mut self, clock: Clock, event: PendingZoneEvent) {
         self.pending_zone_events
             .entry(clock)
             .or_default()

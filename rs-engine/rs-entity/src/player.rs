@@ -17,7 +17,7 @@ use rs_pack::types::{BlockWalk, MoveRestrict, PlayerStat};
 use rs_stat::Stats;
 #[cfg(test)]
 use rs_util::Pid;
-use rs_util::PlayerUid;
+use rs_util::{Clock, PlayerUid};
 use rs_var::VarSet;
 use rs_ver::{ComId, TypeId};
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -192,18 +192,18 @@ pub struct Player {
     pub pending_subs: Vec<(u16, i32)>,
     pub request_modal_close: bool,
     #[cfg(since_647)]
-    pub client_closed: Option<(u32, Vec<u16>)>,
+    pub client_closed: Option<(Clock, Vec<u16>)>,
     pub chat_filters: u8,
     pub logout_requested: bool,
     pub logout_idle_requested: bool,
     #[cfg(since_647)]
     pub logout_full: bool,
-    pub logout_prevented_until: Option<u32>,
+    pub logout_prevented_until: Option<Clock>,
     pub logout_prevented_message: Option<Box<str>>,
     pub logout_sent: bool,
-    pub disconnected_at: Option<u32>,
-    pub last_response: u32,
-    pub last_active: u32,
+    pub disconnected_at: Option<Clock>,
+    pub last_response: Clock,
+    pub last_active: Clock,
     pub active: bool,
     pub move_clicked: bool,
     pub block_walk: BlockWalk,
@@ -400,8 +400,8 @@ impl Player {
             logout_prevented_message: None,
             logout_sent: false,
             disconnected_at: None,
-            last_response: 0,
-            last_active: 0,
+            last_response: Clock::ZERO,
+            last_active: Clock::ZERO,
             active: true,
             move_clicked: false,
             block_walk: BlockWalk::Npc,

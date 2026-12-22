@@ -89,7 +89,7 @@ fn a_clan_member_is_sent_their_clan_settings_at_login() {
                 })
                 .unwrap();
             client.send(ClientProt::NoTimeout, &[]);
-            engine.cycle();
+            engine.tick();
             let tables = settings(&mut client);
             assert_eq!(tables.len(), 1, "one table");
             let table = &tables[0];
@@ -104,7 +104,7 @@ fn a_clan_member_is_sent_their_clan_settings_at_login() {
                 .send(DbResponse::Clan { user37, clan: None })
                 .unwrap();
             client.send(ClientProt::NoTimeout, &[]);
-            engine.cycle();
+            engine.tick();
             assert_eq!(settings(&mut client), [[1u8]]);
             engine.db_tx = None;
         });
@@ -127,7 +127,7 @@ fn a_player_in_no_clan_is_sent_no_clan_settings() {
                 })
                 .unwrap();
             client.send(ClientProt::NoTimeout, &[]);
-            engine.cycle();
+            engine.tick();
             assert!(settings(&mut client).is_empty());
             engine.db_tx = None;
         });

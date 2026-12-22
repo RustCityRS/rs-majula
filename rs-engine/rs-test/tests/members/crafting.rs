@@ -151,7 +151,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -172,7 +172,7 @@ fn beside(
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     assert!(
         !rsmod::is_flagged(x, z, level, 0x100 | 0x200000),
         "{x},{z} is walkable"
@@ -184,7 +184,7 @@ fn beside(
         backpack.set(slot as u16, TypeId::new(o), 1);
     }
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -323,7 +323,7 @@ fn sent_over(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Sent 
     let mut sent = Vec::new();
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         said.extend(
             HarnessClient::game_messages(&packets)
@@ -799,7 +799,7 @@ fn spin_on_a_wheel_offers_all_six_strings() {
         client.op_loc(2, 3209, 3212, TypeId::from_int(36970));
         let mut names = Vec::new();
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             names.extend(
                 server::varcstrs(&packets)

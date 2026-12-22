@@ -95,7 +95,7 @@ fn examine_answers_with_the_types_desc() {
 /// Past what the first ticks say (530 unlocks the spawn's track).
 fn settle(engine: &mut Engine, client: &mut HarnessClient) {
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -156,6 +156,6 @@ fn examine(
         }),
         _ => panic!("{prot:?} is not an examine"),
     }
-    engine.cycle();
+    engine.tick();
     HarnessClient::game_messages(&client.packets())
 }

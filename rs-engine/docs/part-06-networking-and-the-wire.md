@@ -36,7 +36,7 @@ This subsystem spans three crates:
 ### 1. The producer/consumer split and where it sits in the tick
 
 The pipeline is a strict producer→consumer pattern straddling two of the engine's thirteen ordered phases (
-`engine.rs:582-594`):
+`core/tick.rs`):
 
 ```
 ... zones → info (phase 11) → out (phase 12) → cleanup (phase 13)
@@ -450,7 +450,7 @@ RuneScape client expects, but without the reference server's per-observer re-enc
 
 ---
 
-*Cross-references:* the **engine tick / phase ordering** section (the 13-phase `cycle`); the **BuildArea / viewport**
+*Cross-references:* the **engine tick / phase ordering** section (the 13-phase `tick`); the **BuildArea / viewport**
 section (zone-driven `get_nearby_players`/`rebuild_players`); the **packet/IO** section (`Packet`, `pdata`, `pbit`); the
 **entity model** section (`Player`/`Npc` embedding `EntityMasks`, pathing fields); and the **zones** section (`ZoneMap`
 spatial lookups feeding the add path).
@@ -1062,7 +1062,7 @@ remaining a clean, logic-free layer that the engine drives.
 ## 20. Input Handlers — From Client Packet to Game Action
 
 The input subsystem is the engine's intake valve: the single point at which untrusted bytes from a remote game client
-become trusted mutations of authoritative game state. It is invoked once per tick by phase 1 of `Engine::cycle` (the
+become trusted mutations of authoritative game state. It is invoked once per tick by phase 1 of `Engine::tick` (the
 input phase, `rs-engine/src/phases/input.rs`), and it is the only place in the per-tick pipeline where the client is
 permitted to *steer* the simulation. Everything else — movement resolution, AI, script execution, zone broadcast — is
 downstream of decisions seeded here.
@@ -1384,7 +1384,7 @@ the script sees it.
 `CloseModal` (`close_modal.rs:29`) is intentionally *deferred*: it sets `request_modal_close = true` rather than closing
 immediately. The source comment documents the rationale, verified against OSRS behavior: a player who sends `CloseModal`
 and is traded on the same tick *still receives the trade if they have PID priority*; closing eagerly would change
-PID-ordered timing. The actual close happens later in the cycle.
+PID-ordered timing. The actual close happens later in the tick.
 
 ### Social, comms, and cross-world (ether) handlers
 

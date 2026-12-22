@@ -1,5 +1,6 @@
 pub mod base37;
 pub mod bits;
+pub mod clock;
 pub mod colour;
 #[cfg(since_647)]
 pub mod controller_uid;
@@ -17,6 +18,7 @@ pub mod region_uid;
 mod slot_id;
 pub mod wordpack;
 
+pub use clock::Clock;
 #[cfg(since_647)]
 pub use controller_uid::ControllerUid;
 pub use loc_serial::LocSerial;

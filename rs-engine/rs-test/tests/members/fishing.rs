@@ -71,14 +71,14 @@ fn a_2011_spot_gives_shrimps() {
             .next()
             .expect("Lumbridge's small-net spot is spawned");
         let mut client = engine.harness_login_returning("fisher").expect("login");
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, x, 0, z + 2);
         let player = engine.harness_player_mut(client.pid).unwrap();
         player.invs.get_mut(&inv).unwrap().set(0, net, 1);
         let xp = player.stats.xp[FISHING];
         #[cfg(since_647)]
         let counter = player.vars.get(XP_COUNTER).as_int();
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         client.op_npc(1, nid);
@@ -88,7 +88,7 @@ fn a_2011_spot_gives_shrimps() {
             if tick % 20 == 19 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -153,7 +153,7 @@ fn fisher(
         .collect();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let (sx, sz) = (1..=3i32)
         .flat_map(|r| (-r..=r).flat_map(move |dx| (-r..=r).map(move |dz| (dx, dz))))
         .map(|(dx, dz)| {
@@ -171,7 +171,7 @@ fn fisher(
     }
     player.stats.levels[FISHING] = level;
     player.stats.base_levels[FISHING] = level;
-    engine.cycle();
+    engine.tick();
     client.packets();
     client
 }
@@ -188,7 +188,7 @@ fn settexts(packets: &[(u16, Vec<u8>)]) -> Vec<String> {
         .collect()
 }
 
-/// Cycles up to `n` ticks, or until `done`: the game messages and the texts set.
+/// Advances up to `n` ticks, or until `done`: the game messages and the texts set.
 fn run(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -197,7 +197,7 @@ fn run(
 ) -> (Vec<String>, Vec<String>) {
     let (mut said, mut texts) = (Vec::new(), Vec::new());
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         said.extend(
             HarnessClient::game_messages(&packets)
@@ -389,7 +389,7 @@ fn the_master_fisher_turns_away_a_low_level() {
             });
         if let Some((sx, sz)) = beside {
             engine.harness_telejump(client.pid, sx, 0, sz);
-            engine.cycle();
+            engine.tick();
             client.packets();
         }
         op_npc1(&mut client, nid);
@@ -439,7 +439,7 @@ fn a_low_harpoon_says_harpoon() {
         // The guild's spots make their first move (timer=1) in the first ticks;
         // the next is 280 or more ticks away.
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let (nid, x, z) = spot(engine, GUILD_RAREFISH, (2602, 3415));
         let mut client = fisher(engine, "lowharpoon", (x, z), 1, &["harpoon"]);
@@ -462,7 +462,7 @@ fn ape_atoll_spots_move_between_289s_tiles() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         for _ in 0..20 {
-            engine.cycle();
+            engine.tick();
         }
         for (id, to) in APE_ATOLL {
             let (_, x, z) = spot(engine, id, to);

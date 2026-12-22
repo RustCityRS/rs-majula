@@ -84,7 +84,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -105,7 +105,7 @@ fn lumbridge_s_furnace_smelts_a_bronze_bar() {
 
         engine.harness_reset();
         let mut client = engine.harness_login_returning("smelter").expect("login");
-        engine.cycle();
+        engine.tick();
         let (sx, sz) = [(0, -1), (-1, 0), (0, 2), (2, 0), (-1, 1), (1, -1)]
             .into_iter()
             .map(|(dx, dz)| {
@@ -125,7 +125,7 @@ fn lumbridge_s_furnace_smelts_a_bronze_bar() {
         #[cfg(since_647)]
         let counted = player.vars.get(XP_COUNTER).as_int();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
 
@@ -218,7 +218,7 @@ fn at_the_anvil_with(
 
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let (sx, sz) = [(0, -1), (-1, 0), (0, 1), (1, 0), (-1, -1), (1, 1)]
         .into_iter()
         .map(|(dx, dz)| {
@@ -241,7 +241,7 @@ fn at_the_anvil_with(
         player.stats.base_levels[SMITHING] = level;
     }
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 
@@ -249,7 +249,7 @@ fn at_the_anvil_with(
     let mut sent = Vec::new();
     let mut said = Vec::new();
     for _ in 0..6 {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         said.extend(
             HarnessClient::game_messages(&packets)

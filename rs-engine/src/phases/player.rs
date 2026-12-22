@@ -8,7 +8,7 @@ use core::arch::x86_64::{_MM_HINT_T0, _mm_prefetch};
 use rs_entity::interaction::InteractionTarget;
 use rs_grid::CoordGrid;
 use rs_info::FocusKind;
-use rs_util::Pid;
+use rs_util::{Clock, Pid};
 use rs_ver::{ComId, TypeId};
 use rs_vm::engine::{ScriptEngine, ScriptPlayer};
 use rs_vm::state::{ExecutionState, QueuePriority, ScriptArgument, TimerPriority};
@@ -21,7 +21,7 @@ use tracing::error;
 const PLAYER_DATA_PREFETCH_AHEAD: usize = 16;
 
 impl Engine {
-    /// Processes the player phase of the engine tick cycle.
+    /// Processes the player phase of the engine tick.
     ///
     /// For each active player, within a panic-catching boundary, executes
     /// the following sub-phases in order:
@@ -49,7 +49,7 @@ impl Engine {
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `Engine::cycle`
+    /// **Called by:** `Engine::tick`
     /// **Calls:** `process_queues`, `process_timers`, `process_engine_queue`,
     ///   `process_interaction`, `process_movement`, `update_energy`,
     ///   `refresh_presence`
@@ -215,7 +215,7 @@ impl Engine {
     /// * Updates `timer.clock` to the current tick.
     /// * Executes RuneScript timer scripts.
     #[inline(always)]
-    fn process_timers(clock: u32, active: *mut ActivePlayer, priority: TimerPriority) {
+    fn process_timers(clock: Clock, active: *mut ActivePlayer, priority: TimerPriority) {
         let active = unsafe { &mut *active };
         if active.player.logout_sent {
             return;
@@ -497,7 +497,7 @@ impl Engine {
     /// 5. Shows "I can't reach that!" if the player is out of waypoints
     ///    with zero steps taken and no interaction occurred.
     /// 6. Propagates `next_target` set by scripts (e.g. `p_oploc`) for the
-    ///    next cycle, or clears the interaction if completed.
+    ///    next tick, or clears the interaction if completed.
     ///
     /// # Safety Note
     ///
@@ -602,7 +602,7 @@ impl Engine {
             }
         }
 
-        // If a script called p_oploc/p_opobj/etc., next_target was set for the next cycle
+        // If a script called p_oploc/p_opobj/etc., next_target was set for the next tick
         if active.player.next_target.is_some() {
             active.player.interaction.target = active.player.next_target.take();
         } else if interacted && !active.player.interaction.ap_range_called {
@@ -1064,7 +1064,7 @@ impl Engine {
                 error!("error running op trigger for player {}: {e}", uid.pid());
             }
 
-            // If p_oploc/p_opobj was called during the script, remember it for next cycle
+            // If p_oploc/p_opobj was called during the script, remember it for next tick
             active.player.next_target = active.player.interaction.target;
             active.player.interaction.target = Some(target);
             return true;
@@ -1095,7 +1095,7 @@ impl Engine {
                 error!("error running ap trigger for player {}: {e}", uid.pid());
             }
 
-            // If p_oploc/p_opobj was called, remember it for next cycle
+            // If p_oploc/p_opobj was called, remember it for next tick
             active.player.next_target = active.player.interaction.target;
             active.player.interaction.target = Some(target);
 

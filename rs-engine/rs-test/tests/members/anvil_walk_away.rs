@@ -32,8 +32,8 @@ use std::sync::Mutex;
 /// Varrock's west anvil (loc 2783 at 3188,3421).
 const ANVIL: (u16, u16, u16) = (2783, 3188, 3421);
 
-/// The cycle that makes the first item, counted from the one that takes the
-/// click (cycle 1), and the cycles between items after it: the pace 289's
+/// The tick that makes the first item, counted from the one that takes the
+/// click (tick 1), and the ticks between items after it: the pace 289's
 /// p_delays gave, which no source changes for these revisions.
 const FIRST: usize = 3;
 const EVERY: usize = 5;
@@ -66,7 +66,7 @@ fn carried(engine: &Engine, pid: Pid, name: &str) -> u32 {
 
 /// Logs a smith in beside the anvil with a hammer and `bars` bronze bars,
 /// uses a bar on the anvil and clicks the dagger's Make All, or with `count`
-/// its Make X and then answers how many. The next cycle takes the click (or
+/// its Make X and then answers how many. The next tick takes the click (or
 /// the answer).
 fn make_daggers(engine: &mut Engine, name: &str, bars: u16, count: Option<i32>) -> HarnessClient {
     let hammer = obj(engine, "hammer");
@@ -75,7 +75,7 @@ fn make_daggers(engine: &mut Engine, name: &str, bars: u16, count: Option<i32>) 
 
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let (sx, sz) = [(1, 0), (-1, 0), (0, -1), (0, 1)]
         .into_iter()
         .map(|(dx, dz)| {
@@ -94,7 +94,7 @@ fn make_daggers(engine: &mut Engine, name: &str, bars: u16, count: Option<i32>) 
         backpack.set(slot + 1, bronze, 1);
     }
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 
@@ -102,7 +102,7 @@ fn make_daggers(engine: &mut Engine, name: &str, bars: u16, count: Option<i32>) 
     client.op_loc_t(x, z, TypeId::from_int(loc as i32), BACKPACK, 1, bronze);
     let smithing = iface("smithing_new");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
         if engine
             .harness_player(client.pid)
             .unwrap()
@@ -124,13 +124,13 @@ fn make_daggers(engine: &mut Engine, name: &str, bars: u16, count: Option<i32>) 
         return client;
     };
     client.if_button(1, com(MAKE_X), NONE, TypeId::NULL);
-    engine.cycle();
+    engine.tick();
     client.packets();
     client.resume_p_countdialog(count);
     client
 }
 
-/// Steps `n` cycles and returns the cycles (from 1) on which a dagger came,
+/// Steps `n` ticks and returns the ticks (from 1) on which a dagger came,
 /// and what the game said.
 fn daggers_by_cycle(
     engine: &mut Engine,
@@ -140,8 +140,8 @@ fn daggers_by_cycle(
     let mut came = Vec::new();
     let mut said = Vec::new();
     let mut had = carried(engine, client.pid, "bronze_dagger");
-    for cycle in 1..=n {
-        engine.cycle();
+    for tick in 1..=n {
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -149,7 +149,7 @@ fn daggers_by_cycle(
         );
         let has = carried(engine, client.pid, "bronze_dagger");
         for _ in had..has {
-            came.push(cycle);
+            came.push(tick);
         }
         had = has;
     }
@@ -203,7 +203,7 @@ fn running_out_of_bars_ends_the_batch_with_a_word() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         // Make X 5 with two bars: two daggers, then at the next strike (three
-        // cycles after the second) the anvil says the bars have run out. (Make
+        // ticks after the second) the anvil says the bars have run out. (Make
         // X, not Make 5: at 530 [if_button1,smithing_new:smith_dagger_5] and
         // [if_button1,shop_template:main_stock], 300:23 and 620:23, share a
         // script lookup key, which is not this suite's to fix.)
@@ -212,8 +212,8 @@ fn running_out_of_bars_ends_the_batch_with_a_word() {
         let mut boxed = None;
         let mut said = Vec::new();
         let mut had = 0;
-        for cycle in 1..=30 {
-            engine.cycle();
+        for tick in 1..=30 {
+            engine.tick();
             let packets = client.packets();
             said.extend(
                 HarnessClient::game_messages(&packets)
@@ -225,11 +225,11 @@ fn running_out_of_bars_ends_the_batch_with_a_word() {
                     .iter()
                     .any(|(_, t)| t.contains("enough bronze bars to make any more"))
             {
-                boxed = Some(cycle);
+                boxed = Some(tick);
             }
             let has = carried(engine, client.pid, "bronze_dagger");
             for _ in had..has {
-                came.push(cycle);
+                came.push(tick);
             }
             had = has;
         }

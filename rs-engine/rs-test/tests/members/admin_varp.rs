@@ -70,7 +70,7 @@ fn set_varp_online_updates_the_client() {
         let mut client = engine
             .harness_login_returning("questtester")
             .expect("login");
-        engine.cycle();
+        engine.tick();
         let user37 = engine.harness_player(client.pid).unwrap().uid.username37();
         client.packets();
         // As the server applies it: inside the engine's scripting scope.
@@ -78,7 +78,7 @@ fn set_varp_online_updates_the_client() {
             engine.edit_player(user37, &set("cookquest", 2))
         });
         assert_eq!(said, Some(Ok("Set varp cookquest to 2.".to_owned())));
-        engine.cycle();
+        engine.tick();
         let player = engine.harness_player(client.pid).unwrap();
         assert_eq!(player.vars.get(COOKQUEST).as_int(), 2);
         assert!(
@@ -93,7 +93,7 @@ fn set_varp_online_updates_the_client() {
             engine.edit_player(user37, &set("eat_delay", 5))
         });
         assert_eq!(said, Some(Ok("Set varp eat_delay to 5.".to_owned())));
-        engine.cycle();
+        engine.tick();
         let sent = server::varps(&client.packets());
         assert!(sent.contains(&(COOKQUEST, 3)));
         assert!(

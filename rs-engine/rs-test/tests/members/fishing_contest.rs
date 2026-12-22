@@ -225,7 +225,7 @@ fn stranger_near(engine: &mut Engine, client: &mut HarnessClient) {
         if tick % 20 == 0 {
             client.send(ClientProt::NoTimeout, &[]);
         }
-        engine.cycle();
+        engine.tick();
         client.packets();
     }
     panic!("the stranger did not come back to the pipes");
@@ -241,7 +241,7 @@ fn wait_near(engine: &mut Engine, client: &mut HarnessClient, npc: &str, at: (u1
         if tick % 20 == 0 {
             client.send(ClientProt::NoTimeout, &[]);
         }
-        engine.cycle();
+        engine.tick();
         client.packets();
     }
     panic!("{npc} did not come near {at:?}");
@@ -254,7 +254,7 @@ fn cast(engine: &mut Engine, client: &mut HarnessClient, spot: &str) -> Conversa
     talk_to(client, nid);
     let mut t = Conversation::default();
     for _ in 0..7 {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         t.texts
             .extend(settexts(&packets).into_iter().map(|(_, t)| t));
@@ -277,7 +277,7 @@ fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
     client.send(ClientProt::IfButton1, &p.finish());
     let mut texts = Vec::new();
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         texts.extend(settexts(&client.packets()));
     }
     engine.harness_close_modal(client.pid);
@@ -338,7 +338,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -708,7 +708,7 @@ fn the_trophy_opens_the_tunnel() {
         let qp = var(engine, &client, "qp");
         let mut t = talk(engine, &mut client, "tunnel_dwarf1", &[]);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             t.texts
                 .extend(settexts(&packets).into_iter().map(|(_, t)| t));

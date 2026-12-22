@@ -48,7 +48,7 @@ fn lumbridge_s_keepers_stand_and_its_wanderers_wander() {
         // Lumbridge, between the general store, Bob's axes and the castle.
         let centre = (3222, 3222);
         engine.harness_telejump(client.pid, centre.0, 0, centre.1);
-        engine.cycle();
+        engine.tick();
         let mut still = Vec::new();
         for name in ["bob", "generalshopkeeper1", "cook"] {
             let found = spawns(engine, name, centre, 32);
@@ -66,7 +66,7 @@ fn lumbridge_s_keepers_stand_and_its_wanderers_wander() {
         );
         let mut moved = 0;
         for _ in 0..300 {
-            engine.cycle();
+            engine.tick();
             for &(name, nid, spawn) in &still {
                 assert_eq!(
                     at(engine, nid),

@@ -1315,7 +1315,7 @@ appends to the tail. The `+1` bias is the documented semantic that `delay = 0` f
 current one (`engine.rs:1293`) — a script that calls `~world_delay(0)` yields exactly one tick.
 
 **Drain.** `process_world_queue` (`phases/world.rs:59-95`) runs first in the world phase (`phases/world.rs:31-38`),
-which is itself the **first** of the 13 ordered phases of `Engine::cycle` (`engine.rs:582`). It walks the ring with the
+which is itself the **first** of the 13 ordered phases of `Engine::tick` (`core/tick.rs`). It walks the ring with the
 `head`/`next` cursor protocol. Crucially, it advances the cursor *before* unlinking the current node (`world.rs:69-70`),
 so removing the node mid-iteration cannot strand the walk — a known hazard the `LinkList` cursor design is built to
 tolerate. Per entry:
@@ -1330,7 +1330,7 @@ tolerate. Per entry:
 
 Running the world phase first means delayed world scripts observe a *consistent pre-tick snapshot* and can set up
 state (spawn NPCs, fire global effects) before player/NPC phases consume it — mirroring the reference server's "world
-queue runs at the top of the cycle" ordering.
+queue runs at the top of the tick" ordering.
 
 ### 13.7 How timers, queues, and AI feed triggers
 
@@ -1407,7 +1407,7 @@ it.
 - **Pooling one state.** A single `reusable_script` slot is enough because, within a tick, script invocations are
   strictly nested/sequential — only one non-suspended state is "in flight" at a time. This trades a microscopic amount
   of complexity (reclaim-only-if-terminal) for the elimination of the dominant per-tick allocation.
-- **World-first phase ordering.** Draining `world_queue` at the top of the cycle reproduces the reference server's
+- **World-first phase ordering.** Draining `world_queue` at the top of the tick reproduces the reference server's
   global-event-before-entities ordering, ensuring delayed world effects are visible to that tick's player and NPC
   processing.
 - **Intrusive arena lists.** `LinkList<ScriptState>` stores states inline with a free-list and cursor-stable iteration,
@@ -1421,7 +1421,7 @@ it.
   Convention" section.
 - Per-player and per-NPC timer/queue data structures (`QueueSet`, `TimerSet`) are covered in the entity-state sections;
   this section only documents how they *feed* triggers.
-- The 13-phase `Engine::cycle` ordering and the world phase's sibling steps (`process_obj_delayed_queue`,
+- The 13-phase `Engine::tick` ordering and the world phase's sibling steps (`process_obj_delayed_queue`,
   `process_npc_hunt_players`) are covered in the tick-loop section.
 
 <sub>[↑ Back to top](#top)</sub>

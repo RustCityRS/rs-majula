@@ -274,7 +274,7 @@ fn messages(packets: &[(u16, Vec<u8>)]) -> Vec<String> {
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<(u16, Vec<u8>)> {
     let mut out = Vec::new();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         out.extend(client.packets());
     }
     out

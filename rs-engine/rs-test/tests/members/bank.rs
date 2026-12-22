@@ -51,7 +51,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<(u16, Vec<u8>)> {
     let mut packets = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     packets
@@ -105,7 +105,7 @@ fn button(client: &mut HarnessClient, op: u8, com: i32, obj: u16, slot: u16) {
 fn banker(engine: &mut Engine, name: &str) -> HarnessClient {
     engine.harness_reset();
     let client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     client
 }
 
@@ -320,7 +320,7 @@ fn a_varrock_booth_s_use_talks_to_the_teller_behind_it() {
         // the hall at 3182,3436. Use finds the teller (bank_teller) and talks.
         engine.harness_reset();
         let mut client = engine.harness_login_returning("varrock").expect("login");
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, 3182, 0, 3436);
         ticks(engine, &mut client, 3);
         client.op_loc(1, 3181, 3436, TypeId::from_int(782));
@@ -1264,7 +1264,7 @@ fn a_banker_offers_2011s_four_options_and_the_pin_settings() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("pinbanker").expect("login");
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, 3182, 0, 3436);
         ticks(engine, &mut client, 3);
         client.op_loc(1, 3181, 3436, TypeId::from_int(782));
@@ -1661,7 +1661,7 @@ fn banker_with_email(
     engine.harness_reset();
     engine.harness_set_email_status(status);
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let packets = client.packets();
     (client, packets)
 }

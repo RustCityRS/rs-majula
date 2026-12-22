@@ -26,7 +26,7 @@ use rs_test::names::INVENTORY as BACKPACK;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_test::server;
-use rs_util::Pid;
+use rs_util::{Clock, Pid};
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 
@@ -83,7 +83,7 @@ fn packed(level: i32, x: u16, z: u16) -> i32 {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Packets {
     let mut packets = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     packets
@@ -127,7 +127,7 @@ fn player(engine: &mut Engine, name: &str, mode: u8) -> HarnessClient {
     let mut client = engine
         .harness_login_returning_at(name, TILE.0, TILE.1)
         .expect("login");
-    engine.cycle();
+    engine.tick();
     if mode != 1 {
         client.send_msg(&WindowStatus {
             mode,
@@ -138,7 +138,7 @@ fn player(engine: &mut Engine, name: &str, mode: u8) -> HarnessClient {
     }
     // A new player's %lastcombat is 0: on a fresh engine's first eight ticks
     // that reads as a fight that has just ended.
-    let settle = 2 + 10usize.saturating_sub(engine.clock as usize);
+    let settle = 2 + Clock::new(10).saturating_sub(engine.clock) as usize;
     ticks(engine, &mut client, settle);
     client
 }
@@ -244,12 +244,12 @@ fn close_returns_to_the_players_frame() {
 fn the_map_will_not_open_in_combat() {
     runner::on_loaded_engine(|engine| {
         let mut client = player(engine, "wm_combat", 1);
-        let clock = engine.clock as i32;
+        let clock = engine.clock;
         engine
             .harness_player_mut(client.pid)
             .unwrap()
             .vars
-            .set(LASTCOMBAT, VarValue::Int(clock));
+            .set(LASTCOMBAT, VarValue::Int(clock.int()));
         button(&mut client, 1, globe_fixed(), 0xFFFF);
         let packets = ticks(engine, &mut client, 1);
         assert_eq!(tops(&packets), Vec::<u16>::new(), "not in combat");

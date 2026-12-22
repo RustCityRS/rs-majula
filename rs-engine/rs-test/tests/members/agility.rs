@@ -64,10 +64,10 @@ fn the_gnome_course_log_in_2011s_balance_stance() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("acrobat").expect("login");
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, START.0, 0, START.1);
-        engine.cycle();
-        engine.cycle();
+        engine.tick();
+        engine.tick();
         let xp = engine.harness_player(client.pid).unwrap().stats.xp[AGILITY];
         #[cfg(since_647)]
         let counted = engine
@@ -84,7 +84,7 @@ fn the_gnome_course_log_in_2011s_balance_stance() {
         let mut said = Vec::new();
         let mut stances = Vec::new();
         for _ in 0..20 {
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -129,11 +129,11 @@ fn the_barbarian_net_pays_2011s_xp() {
         let (loc, x, z) = (20211u16, 2538u16, 3545u16);
         engine.harness_reset();
         let mut client = engine.harness_login_returning("climber").expect("login");
-        engine.cycle();
+        engine.tick();
         // East of the net, the side 289 climbs it from.
         engine.harness_telejump(client.pid, x + 1, 0, z);
-        engine.cycle();
-        engine.cycle();
+        engine.tick();
+        engine.tick();
         let player = engine.harness_player(client.pid).unwrap();
         let xp = player.stats.xp[AGILITY];
         #[cfg(since_647)]
@@ -143,7 +143,7 @@ fn the_barbarian_net_pays_2011s_xp() {
         client.op_loc(1, x, z, TypeId::new(loc));
         let mut said = Vec::new();
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -170,7 +170,7 @@ fn the_barbarian_net_pays_2011s_xp() {
 /// A logged-in player at `x`,`z` (level 0) with `agility`, its packets drained.
 fn athlete(engine: &mut Engine, name: &str, x: u16, z: u16, agility: u16) -> HarnessClient {
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     assert!(
         !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000),
         "{x},{z} is walkable"
@@ -179,8 +179,8 @@ fn athlete(engine: &mut Engine, name: &str, x: u16, z: u16, agility: u16) -> Har
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.levels[AGILITY] = agility;
     player.stats.base_levels[AGILITY] = agility;
-    engine.cycle();
-    engine.cycle();
+    engine.tick();
+    engine.tick();
     client.packets();
     client
 }
@@ -201,7 +201,7 @@ fn two_players_squeeze_through_the_two_gnome_pipes_at_once() {
         op_loc1(&mut west, PIPES[1]);
         let mut said = Vec::new();
         for _ in 0..20 {
-            engine.cycle();
+            engine.tick();
             for client in [&mut east, &mut west] {
                 said.extend(
                     HarnessClient::game_messages(&client.packets())
@@ -237,7 +237,7 @@ fn the_wilderness_stepping_stones_wait_for_arrival_and_land_sooner() {
             op_loc1(&mut client, stone);
             let (mut first, mut last, mut fell) = (None, None, false);
             for tick in 1..40 {
-                engine.cycle();
+                engine.tick();
                 for (_, t) in HarnessClient::game_messages(&client.packets()) {
                     if t == "You carefully start crossing the stepping stones..." {
                         first = Some(tick);

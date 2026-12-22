@@ -81,7 +81,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -175,7 +175,7 @@ fn says(t: &Conversation, lines: &[&str]) {
 fn messages(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
     let mut out = Vec::new();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         out.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()

@@ -74,7 +74,7 @@ fn resume(client: &mut HarnessClient, com: i32) {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -96,7 +96,7 @@ fn cutting_logs_through_2011s_make_x() {
 
         engine.harness_reset();
         let mut client = engine.harness_login_returning("fletcher").expect("login");
-        engine.cycle();
+        engine.tick();
         let player = engine.harness_player_mut(client.pid).unwrap();
         let backpack = player.invs.get_mut(&inv).unwrap();
         backpack.set(0, knife, 1);
@@ -106,7 +106,7 @@ fn cutting_logs_through_2011s_make_x() {
         let xp = player.stats.xp[FLETCHING];
         #[cfg(since_647)]
         let counted = player.vars.get(XP_COUNTER).as_int();
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         // The knife on a log asks in 2011's dialogue.
@@ -182,7 +182,7 @@ fn a_knife_cuts_achey_logs_into_ogre_arrow_shafts() {
         let mut client = engine
             .harness_login_returning("ogrefletcher")
             .expect("login");
-        engine.cycle();
+        engine.tick();
         let player = engine.harness_player_mut(client.pid).unwrap();
         let backpack = player.invs.get_mut(&inv).unwrap();
         backpack.set(0, knife, 1);
@@ -193,7 +193,7 @@ fn a_knife_cuts_achey_logs_into_ogre_arrow_shafts() {
         let xp = player.stats.xp[FLETCHING];
         #[cfg(since_647)]
         let counted = player.vars.get(XP_COUNTER).as_int();
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         knife_on_logs(&mut client, knife, logs, 1);

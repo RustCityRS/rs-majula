@@ -101,7 +101,7 @@ use rs_protocol::network::game::client::url_request::UrlRequest;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_protocol::network::game::client_prot_frame::ClientProtFrame;
 use rs_protocol::network::game::server_prot::ServerProt;
-use rs_util::{Nid, Pid, RegionUid};
+use rs_util::{Clock, Nid, Pid, RegionUid};
 #[cfg(since_530)]
 use rs_var::VarSet;
 use rs_ver::TypeId;
@@ -222,7 +222,7 @@ impl HarnessClient {
     /// On an opcode the client has no prot for: the client would fail too.
     pub fn packets(&mut self) -> Vec<(u16, Vec<u8>)> {
         let mut out = Vec::new();
-        // A chunk is one write: during a cycle the engine gathers a player's
+        // A chunk is one write: during a tick the engine gathers a player's
         // output and writes it at once, so a chunk can hold many packets.
         // They are read one after another, each framed by its size.
         while let Ok(chunk) = self.bytes_rx.try_recv() {
@@ -1035,11 +1035,11 @@ impl Engine {
         for uid in self.regions.uids() {
             self.free_region(uid);
         }
-        // What a test did outside a cycle (and the logouts above) leaves events on the
+        // What a test did outside a tick (and the logouts above) leaves events on the
         // zones it touched: they go with the tracking, as at the end of a tick. A zone
         // with events that is not tracked is one no player may be sent.
         for coord in self.zones_tracking.drain() {
-            if let Some(zone) = self.zones.zones.get_mut(&coord) {
+            if let Some(zone) = self.zones.raw_mut().get_mut(&coord) {
                 zone.reset();
             }
         }
@@ -1052,7 +1052,7 @@ impl Engine {
         {
             self.stockmarket_local = Default::default();
         }
-        self.clock = 0;
+        self.clock = Clock::ZERO;
     }
 
     /// [`harness_login_returning`](Self::harness_login_returning) with Grand
@@ -1282,7 +1282,7 @@ impl Engine {
             engine.remove_player(pid);
             Some(profile)
         })?;
-        self.cycle();
+        self.tick();
         self.harness_login_with(username, Some(profile_from_save(to_save(&profile))))
     }
 }

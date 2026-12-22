@@ -92,7 +92,7 @@ fn visit(engine: &mut Engine, npc: &str, stage: i32, key: i32) -> HarnessClient 
         .harness_login_returning("ali_visitor")
         .expect("login");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     let (nid, x, y, z) = beside(engine, npc);
     // Draynor jail's guards hunt every player; a swing on the talk tick turns it into a fight.
@@ -102,7 +102,7 @@ fn visit(engine: &mut Engine, npc: &str, stage: i32, key: i32) -> HarnessClient 
     player.vars.set(quest, VarValue::Int(stage));
     player.vars.set(keystatus, VarValue::Int(key));
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     talk_to(&mut client, nid);
@@ -305,7 +305,7 @@ fn aggie_makes_dyes_from_her_2011_menu() {
         let mut client: HarnessClient =
             engine.harness_login_returning("aggie_dyes").expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let (nid, x, y, z) = beside(engine, "aggie");
         engine.harness_telejump(client.pid, x, y, z);
@@ -318,7 +318,7 @@ fn aggie_makes_dyes_from_her_2011_menu() {
         pack.set(0, coins, 5);
         pack.set(1, onion, 2);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         client.op_npc(3, nid);
@@ -420,7 +420,7 @@ fn cell_door_said(
     }
     let mut said = Vec::new();
     for _ in 0..8 {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -450,7 +450,7 @@ fn the_cell_door_opens_with_the_key_once_keli_is_gone() {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("ali_door").expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         world::calm(engine, ALI_CORRIDOR.0, ALI_CORRIDOR.1, 12);
         engine.harness_telejump(client.pid, ALI_CORRIDOR.0, 0, ALI_CORRIDOR.1);
@@ -458,7 +458,7 @@ fn the_cell_door_opens_with_the_key_once_keli_is_gone() {
         player.vars.set(quest, VarValue::Int(40));
         player.invs.get_mut(&inv).unwrap().set(0, key, 1);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
 
@@ -488,7 +488,7 @@ fn the_cell_door_opens_with_the_key_once_keli_is_gone() {
         let (nid, x, y, z) = beside(engine, "lady_keli");
         engine.harness_telejump(client.pid, x, y, z);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         client.op_npc_t(nid, rs_test::names::BACKPACK, 1, rope);
@@ -500,7 +500,7 @@ fn the_cell_door_opens_with_the_key_once_keli_is_gone() {
         );
         engine.harness_telejump(client.pid, ALI_CORRIDOR.0, 0, ALI_CORRIDOR.1);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         let said = cell_door_said(engine, &mut client, Some(0), ALI_DOOR);
@@ -509,7 +509,7 @@ fn the_cell_door_opens_with_the_key_once_keli_is_gone() {
 
         // Out again needs no key.
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         let _ = cell_door_said(engine, &mut client, None, ALI_DOOR);

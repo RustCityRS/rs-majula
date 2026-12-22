@@ -148,7 +148,7 @@ fn beside(engine: &Engine, name: &str) -> (Nid, u16, u8, u16) {
 
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) {
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         client.packets();
     }
 }
@@ -172,7 +172,7 @@ fn login(
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     engine.harness_telejump(client.pid, x, level, z);
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -789,7 +789,7 @@ fn delrith_is_banished_with_the_player_s_incantation() {
                     if tick % 6 == 0 {
                         client.op_npc(2, wizard);
                     }
-                    engine.cycle();
+                    engine.tick();
                     client.packets();
                 }
                 assert_eq!(near(engine), None, "{name} is beaten");
@@ -813,7 +813,7 @@ fn delrith_is_banished_with_the_player_s_incantation() {
                 if tick % 20 == 0 {
                     client.send(ClientProt::NoTimeout, &[]);
                 }
-                engine.cycle();
+                engine.tick();
                 said.extend(HarnessClient::game_messages(&client.packets()));
                 if find(engine, weakened.g2()).is_some() {
                     return;
@@ -842,7 +842,7 @@ fn delrith_is_banished_with_the_player_s_incantation() {
                 if tick % 20 == 0 {
                     client.send(ClientProt::NoTimeout, &[]);
                 }
-                engine.cycle();
+                engine.tick();
                 client.packets();
             }
             no_script_errors(engine, "waiting on Weakened Delrith");
@@ -988,7 +988,7 @@ fn walk_into_circle(
         if tick % 20 == 0 {
             client.send(ClientProt::NoTimeout, &[]);
         }
-        engine.cycle();
+        engine.tick();
         client.packets();
         let at = engine.harness_player(client.pid).unwrap().pathing.coord;
         let world = in_world(at.x(), at.z());

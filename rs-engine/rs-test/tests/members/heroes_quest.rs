@@ -152,7 +152,7 @@ fn talk_near(
         let mut first: Vec<String> = Vec::new();
         let mut chat: Vec<String> = Vec::new();
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
             chat.extend(
@@ -215,7 +215,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -279,7 +279,7 @@ fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> C
     let mut first: Vec<String> = Vec::new();
     let mut chat: Vec<String> = Vec::new();
     for _ in 0..12 {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
         chat.extend(
@@ -487,7 +487,7 @@ fn the_feather_and_the_oily_rod() {
                 p.p1_alt2(0).p2_alt3(nid.int());
                 client.send(ClientProt::OpNpc2, &p.finish());
             }
-            engine.cycle();
+            engine.tick();
             client.packets();
             if fell.is_some() {
                 break;
@@ -722,7 +722,7 @@ fn the_three_things_open_the_guild() {
         client.send(ClientProt::OpLoc1, &p.finish());
         let mut said = Vec::new();
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
             said.extend(HarnessClient::game_messages(&client.packets()));
         }
         assert!(

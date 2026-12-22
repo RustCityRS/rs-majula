@@ -13,7 +13,7 @@ use rs_pack::cache::MIDI_JINGLE_BASE;
 use rs_pack::types::HuntCheckVis;
 #[cfg(since_530)]
 use rs_util::Nid;
-use rs_util::Pid;
+use rs_util::{Clock, Pid};
 use rs_ver::{ComId, TypeId};
 use runec::opcodes::*;
 
@@ -298,13 +298,13 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         // 2022
         active_player!(m, GETTIMER => |s, player| {
             let script_id = pop_script::<E>(s)?.id;
-            s.push_int(player.gettimer(script_id));
+            s.push_int(player.gettimer(script_id).map_or(-1, Clock::int));
         });
 
         // 2190: GETTIMER for a softtimer (both lanes share the player's timer set)
         active_player!(m, GETSOFTTIMER => |s, player| {
             let script_id = pop_script::<E>(s)?.id;
-            s.push_int(player.gettimer(script_id));
+            s.push_int(player.gettimer(script_id).map_or(-1, Clock::int));
         });
 
         // 2023

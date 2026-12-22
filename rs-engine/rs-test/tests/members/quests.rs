@@ -43,13 +43,13 @@ fn view_on_cooks_assistant_opens_its_2011_journal() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("questor").expect("login");
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         client.if_button(1, quest_list(), COOKS_ASSISTANT as u16, TypeId::NULL);
         let mut texts = Vec::new();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()));
         }
         assert!(
@@ -101,13 +101,13 @@ fn view_on_dorics_quest_opens_its_2011_journal() {
         let mut client = engine
             .harness_login_returning("doric_reader")
             .expect("login");
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         client.if_button(1, quest_list(), 3, TypeId::NULL);
         let mut texts = Vec::new();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()));
         }
         let text = |com: u32| {

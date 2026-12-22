@@ -49,7 +49,7 @@ fn login(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
         .harness_login_returning_at(name, x, z)
         .expect("login");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -121,14 +121,14 @@ fn talk(
     engine.harness_telejump(client.pid, x, y, z);
     setup(engine, &client);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     talk_to(&mut client, nid);
     let talk = converse(engine, &mut client, choices, 400);
     let mut messages = talk.messages;
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
         messages.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -239,13 +239,13 @@ fn sedridors_teleport_completes_what_is_this_place() {
         engine.harness_telejump(client.pid, x, y, z);
         set_varp(engine, &client, "runemysteries", 6);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         client.op_npc(3, nid);
         let mut messages = Vec::new();
         for _ in 0..16 {
-            engine.cycle();
+            engine.tick();
             messages.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -261,13 +261,13 @@ fn sedridors_teleport_completes_what_is_this_place() {
         engine.harness_telejump(client.pid, x, y, z);
         set_varp(engine, &client, "runemysteries", 6);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         client.op_npc(5, nid);
         let mut messages = Vec::new();
         for _ in 0..16 {
-            engine.cycle();
+            engine.tick();
             messages.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -316,7 +316,7 @@ fn mine(
     player.stats.levels[MINING] = level;
     player.stats.base_levels[MINING] = level;
     player.stats.xp[MINING] = xp_for(level);
-    engine.cycle();
+    engine.tick();
     client.packets();
     client.op_loc(1, rock.1, rock.2, TypeId::from_int(rock.0 as i32));
     let mut said = Vec::new();
@@ -326,7 +326,7 @@ fn mine(
         if tick % 20 == 19 {
             client.send(ClientProt::NoTimeout, &[]);
         }
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -341,7 +341,7 @@ fn mine(
     }
     // The task's lines come in the ticks after the ore.
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -438,7 +438,7 @@ fn obj_id(engine: &Engine, name: &str) -> TypeId {
 fn tick_said(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -477,7 +477,7 @@ fn at_loc(
         player.stats.xp[stat] = xp_for(lvl);
     }
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -673,7 +673,7 @@ fn fish(
     p.stats.base_levels[FISHING] = 99;
     p.stats.xp[FISHING] = xp_for(99);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client.op_npc(op, nid);
@@ -923,7 +923,7 @@ fn kill_zombie(name: &'static str, at: impl Fn(u16, u16) -> bool + Send + 'stati
         // The stats alone leave the default life points; a sewer zombie's hits can kill that.
         life::set(player, 99 * life::SCALE);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         client.op_npc(2, nid);
@@ -937,7 +937,7 @@ fn kill_zombie(name: &'static str, at: impl Fn(u16, u16) -> bool + Send + 'stati
             if let Some(player) = engine.harness_player_mut(client.pid) {
                 life::set(player, 99 * life::SCALE);
             }
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -1085,7 +1085,7 @@ fn climbed(
     let mut client = at_loc(engine, name, (x, level, z), &[], &[]);
     engine.harness_telejump(client.pid, from.0, level, from.1);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client.op_loc(op, x, z, TypeId::from_int(loc));
@@ -1155,7 +1155,7 @@ fn trade_with(engine: &mut Engine, name: &str, npc: &str) -> (HarnessClient, Vec
     let (sx, sz) = beside_npc(x, y, z);
     engine.harness_telejump(client.pid, sx, y, sz);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client.op_npc(3, nid);
@@ -1199,7 +1199,7 @@ fn sold_to(engine: &mut Engine, name: &str, shop_npc: &str, item: &str) -> bool 
         .unwrap()
         .set(0, obj, 1);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client.op_npc(3, nid);

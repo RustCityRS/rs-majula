@@ -211,10 +211,10 @@ fn developer(engine: &mut Engine, name: &str, at: (u16, u16)) -> HarnessClient {
         .harness_player_mut(client.pid)
         .unwrap()
         .staff_mod_level = StaffModLevel::Maintainer;
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, at.0, 0, at.1);
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -270,10 +270,10 @@ fn paused(engine: &Engine, pid: Pid) -> bool {
         .is_some_and(|s| s.execution == ExecutionState::PauseButton)
 }
 
-/// Cycles until the player's script waits on a dialogue, at most `n` ticks.
+/// Advances the engine until the player's script waits on a dialogue, at most `n` ticks.
 fn until_paused(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> bool {
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         client.packets();
         if paused(engine, client.pid) {
             return true;
@@ -282,11 +282,11 @@ fn until_paused(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> bo
     false
 }
 
-/// Cycles `n` ticks; the game messages said meanwhile.
+/// Advances `n` ticks; the game messages said meanwhile.
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -359,7 +359,7 @@ fn a_returning_player_on_the_island_logs_in_without_it_starting() {
             .harness_login_returning("islandvisitor")
             .expect("login");
         for _ in 0..5 {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(coord(engine, client.pid), START, "on the island");
         assert_eq!(
@@ -598,11 +598,11 @@ fn the_tutorial_rat_bites_with_the_melee_mark() {
     runner::on_loaded_engine(|engine| {
         let mut client = developer(engine, "ratbitten", (3258, 3270));
         cheat(&mut client, "npcadd newbiegiantrat");
-        engine.cycle();
+        engine.tick();
         // Off the rat's 2x2 tiles, and a few ticks for the client to see it.
         engine.harness_telejump(client.pid, 3255, 0, 3270);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         let rat = rat_beside(engine);
@@ -616,7 +616,7 @@ fn the_tutorial_rat_bites_with_the_melee_mark() {
         // 530's rat hits for 0 or 1 hitpoint, so a swing lands damage about 3 times in 10.
         let landed = |(mark, amount): &(i32, i32)| (*mark == 0 || *mark == 10) && *amount > 0;
         for tick in 0..300 {
-            engine.cycle();
+            engine.tick();
             for (_, m) in HarnessClient::game_messages(&client.packets()) {
                 said.push(m);
             }
@@ -656,10 +656,10 @@ fn the_tutorial_rat_spares_the_last_hitpoint() {
         let mut client = developer(engine, "ratspared", (3258, 3270));
         cheat(&mut client, "npcadd newbiegiantrat");
         life::set(engine.harness_player_mut(client.pid).unwrap(), life::SCALE);
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, 3255, 0, 3270);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         let pid = client.pid;
@@ -676,7 +676,7 @@ fn the_tutorial_rat_spares_the_last_hitpoint() {
             // could then kill.
             life::set(engine.harness_player_mut(pid).unwrap(), life::SCALE);
             let before = life::get(engine, pid);
-            engine.cycle();
+            engine.tick();
             client.packets();
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);

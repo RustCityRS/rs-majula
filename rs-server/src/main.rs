@@ -18,8 +18,8 @@ use rs_db::{Passwords, WorldEndpoint};
 use rs_engine::social::lobby_world;
 use rs_engine::watch::QUEUE;
 use rs_engine::{
-    CycleResult, DbClientConfig, DbRequest, DbResponse, Engine, EtherInbound, EtherOutbound,
-    EtherRegistration, LoginRequest, TickStats, db_client_task, ether_client_task, init_collision,
+    DbClientConfig, DbRequest, DbResponse, Engine, EtherInbound, EtherOutbound, EtherRegistration,
+    LoginRequest, TickResult, TickStats, db_client_task, ether_client_task, init_collision,
     replay_task, with_engine,
 };
 #[cfg(since_647)]
@@ -1677,7 +1677,7 @@ fn tick_interval(clock_ms: u64, offset_ms: Option<u16>) -> Interval {
     interval
 }
 
-/// World tick loop, on the engine thread - runs Engine::cycle() every 600ms.
+/// World tick loop, on the engine thread - runs Engine::tick() every 600ms.
 ///
 /// Also wakes immediately when a hot-reload result arrives to swap the
 /// CacheStore + scripts between ticks, or when a shutdown is requested.
@@ -1740,9 +1740,9 @@ async fn engine_tick(
             }
         }
 
-        match engine.cycle() {
-            CycleResult::Continue => {}
-            CycleResult::Fatal => {
+        match engine.tick() {
+            TickResult::Continue => {}
+            TickResult::Fatal => {
                 error!("Engine shutting down due to fatal phase panic");
                 engine.ether_tx = None;
                 engine.db_tx = None;
@@ -1753,7 +1753,7 @@ async fn engine_tick(
                 info!("All saves flushed -- shutting down");
                 graceful_exit(1);
             }
-            CycleResult::Shutdown => {
+            TickResult::Shutdown => {
                 info!("Reboot complete -- taking the world offline");
                 engine.ether_tx = None;
                 engine.db_tx = None;

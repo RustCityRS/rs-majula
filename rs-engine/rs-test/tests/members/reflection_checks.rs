@@ -26,7 +26,7 @@ fn developer(engine: &mut Engine, name: &str) -> HarnessClient {
         .unwrap()
         .staff_mod_level = StaffModLevel::Maintainer;
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -35,7 +35,7 @@ fn developer(engine: &mut Engine, name: &str) -> HarnessClient {
 /// The REFLECTION_CHECKER a cheat has the server send: its id and body.
 fn request(engine: &mut Engine, client: &mut HarnessClient, cheat: &str) -> (i32, Vec<u8>) {
     client.client_cheat(cheat);
-    engine.cycle();
+    engine.tick();
     let mut checks: Vec<_> = client
         .packets()
         .into_iter()
@@ -77,7 +77,7 @@ fn reply(
         bytes: results.to_vec(),
         crc: crc32(&covered).wrapping_add(!crc_ok as i32),
     });
-    engine.cycle();
+    engine.tick();
     HarnessClient::game_messages(&client.packets())
         .into_iter()
         .map(|(_, text)| text)

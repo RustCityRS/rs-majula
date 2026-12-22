@@ -47,7 +47,7 @@ fn holding(engine: &mut Engine, name: &str, x: u16, z: u16, objs: &[u16]) -> Har
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     engine.harness_telejump(client.pid, x, 0, z);
-    engine.cycle();
+    engine.tick();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let backpack = engine
         .harness_player_mut(client.pid)
@@ -56,7 +56,7 @@ fn holding(engine: &mut Engine, name: &str, x: u16, z: u16, objs: &[u16]) -> Har
     for (slot, &o) in objs.iter().enumerate() {
         backpack.set(slot as u16, TypeId::new(o), 1);
     }
-    engine.cycle();
+    engine.tick();
     client.packets();
     forget_calls();
     client
@@ -87,7 +87,7 @@ fn a_hat_falls_off_the_hat_stand_and_nothing_else_goes_on_it() {
         let mut client = holding(engine, "hatter", STAND_TILE.0, STAND_TILE.1, &[hat.g2()]);
         use_on_hat_stand(&mut client, hat.g2());
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let backpack = engine
             .harness_player(client.pid)
@@ -99,7 +99,7 @@ fn a_hat_falls_off_the_hat_stand_and_nothing_else_goes_on_it() {
         let mut client = holding(engine, "hatter2", STAND_TILE.0, STAND_TILE.1, &[logs.g2()]);
         use_on_hat_stand(&mut client, logs.g2());
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         assert!(said("You can't put that on a hat stand."), "289's refusal");
     });
@@ -115,7 +115,7 @@ fn a_hammer_on_a_semi_precious_gem() {
         // switches on the item used.
         client.if_button_t(BACKPACK, 1, topaz, BACKPACK, 0, hammer);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         assert!(said("You can't think of any reason to do this."));
     });
@@ -191,16 +191,16 @@ fn beside_loc(
     let mut client = holding(engine, name, sx, sz, objs);
     engine.harness_telejump(client.pid, sx, level, sz);
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     forget_calls();
     client
 }
 
-fn cycles(engine: &mut Engine, ticks: usize) {
-    for _ in 0..ticks {
-        engine.cycle();
+fn ticks(engine: &mut Engine, n: usize) {
+    for _ in 0..n {
+        engine.tick();
     }
 }
 
@@ -230,14 +230,14 @@ fn morgan_s_drawers_hold_289_s_garlic() {
         let garlic = obj(engine, "garlic");
         let mut client = beside_loc(engine, "morgan", DRAWERS, &[]);
         op_loc1(&mut client, loc_id(shut), DRAWERS.0, DRAWERS.2);
-        cycles(engine, 6);
+        ticks(engine, 6);
         assert!(
             loc_at(engine, open, DRAWERS.0, 1, DRAWERS.2),
             "the drawers opened"
         );
 
         op_loc1(&mut client, loc_id(open), DRAWERS.0, DRAWERS.2);
-        cycles(engine, 6);
+        ticks(engine, 6);
         assert_eq!(slot0(engine, client.pid), Some(garlic), "garlic taken");
         assert!(said("You find a clove of garlic that you take."));
     });
@@ -257,18 +257,18 @@ fn two_thousand_eleven_s_bookcases_and_coffins_on_289_s_spots() {
             BOOKCASE.0,
             BOOKCASE.2,
         );
-        cycles(engine, 6);
+        ticks(engine, 6);
         assert!(said("You search the bookcase..."), "289's search");
 
         // coffin_32290 opens into coffin_32291, which closes it again.
         const COFFIN: (u16, u8, u16) = (2878, 0, 9803);
         let mut client = beside_loc(engine, "undertaker", COFFIN, &[]);
         op_loc1(&mut client, loc_id(COFFIN_SHUT), COFFIN.0, COFFIN.2);
-        cycles(engine, 6);
+        ticks(engine, 6);
         assert!(said("The coffin creaks open..."));
         assert!(loc_at(engine, COFFIN_OPEN, COFFIN.0, 0, COFFIN.2), "opened");
         op_loc1(&mut client, loc_id(COFFIN_OPEN), COFFIN.0, COFFIN.2);
-        cycles(engine, 6);
+        ticks(engine, 6);
         assert!(said("You close the coffin."));
         assert!(loc_at(engine, COFFIN_SHUT, COFFIN.0, 0, COFFIN.2), "shut");
     });
@@ -290,7 +290,7 @@ fn a_table_takes_an_item_and_a_tap_barrel_fills_a_glass() {
             TABLE.0,
             TABLE.2,
         );
-        cycles(engine, 6);
+        ticks(engine, 6);
         assert_eq!(
             slot0(engine, client.pid),
             None,
@@ -310,7 +310,7 @@ fn a_table_takes_an_item_and_a_tap_barrel_fills_a_glass() {
                 BARREL.0,
                 BARREL.2,
             );
-            cycles(engine, 6);
+            ticks(engine, 6);
             assert_eq!(slot0(engine, client.pid), Some(beer), "beer");
             assert!(said("You fill the glass with beer."));
         }
@@ -337,7 +337,7 @@ fn hay_searches_as_289_s() {
             HAY_BALE.0,
             HAY_BALE.2,
         );
-        cycles(engine, 6);
+        ticks(engine, 6);
         assert!(said("You search the hay bale..."), "2011's hay_bale_36892");
     });
 }
@@ -351,7 +351,7 @@ fn mithril_seeds_plant_flowers_and_the_paterdomus_organ_plays() {
         let (x, z) = (3222, 3219);
         let mut client = holding(engine, "gardener", x, z, &[seeds.g2()]);
         op_held(&mut client, 1, seeds.g2(), 0);
-        cycles(engine, 3);
+        ticks(engine, 3);
         assert!(said("You drop a seed by your feet."));
         let flowers = [
             "flower_waterfall_quest",
@@ -375,11 +375,11 @@ fn mithril_seeds_plant_flowers_and_the_paterdomus_organ_plays() {
         #[cfg(before_647)]
         {
             engine.harness_telejump(client.pid, ORGAN.0, ORGAN.1, ORGAN.2 - 1);
-            cycles(engine, 2);
+            ticks(engine, 2);
             client.packets();
         }
         op_loc1(&mut client, loc_id("church_organ_30754"), ORGAN.0, ORGAN.2);
-        cycles(engine, 6);
+        ticks(engine, 6);
         let songs = calls_for("midi_song");
         assert!(
             songs.iter().any(|s| s == "39" || s == "40"),
@@ -402,7 +402,7 @@ fn the_fence_squeezes_through_both_ways() {
         let mut client = holding(engine, "squeezer", FENCE.0, FENCE.2, &[]);
         let start = coord(engine, client.pid);
         op_loc1(&mut client, loc_id("mournerstewfence"), FENCE.0, FENCE.2);
-        cycles(engine, 8);
+        ticks(engine, 8);
         let through = coord(engine, client.pid);
         assert_ne!(through, start, "through the fence");
         assert_eq!(
@@ -411,7 +411,7 @@ fn the_fence_squeezes_through_both_ways() {
             "a tile across: {start:?} -> {through:?}"
         );
         op_loc1(&mut client, loc_id("mournerstewfence"), FENCE.0, FENCE.2);
-        cycles(engine, 8);
+        ticks(engine, 8);
         assert_eq!(coord(engine, client.pid), start, "and back");
     });
 }
@@ -429,7 +429,7 @@ fn varrock_s_manhole_opens_closes_and_climbs_down() {
         const MANHOLE: (u16, u8, u16) = (3237, 0, 3458);
         let mut client = beside_loc(engine, "sewerman", MANHOLE, &[]);
         op_loc1(&mut client, loc_id("manholeclosed"), MANHOLE.0, MANHOLE.2);
-        cycles(engine, 6);
+        ticks(engine, 6);
         assert!(said("You pull back the cover from over the manhole."));
         assert!(
             loc_at(engine, "manholeopen", MANHOLE.0, 0, MANHOLE.2),
@@ -437,7 +437,7 @@ fn varrock_s_manhole_opens_closes_and_climbs_down() {
         );
 
         op_loc2(&mut client, loc_id("manholeopen"), MANHOLE.0, MANHOLE.2);
-        cycles(engine, 6);
+        ticks(engine, 6);
         assert!(said("You place the cover back over the manhole."));
         assert!(
             loc_at(engine, "manholeclosed", MANHOLE.0, 0, MANHOLE.2),
@@ -445,7 +445,7 @@ fn varrock_s_manhole_opens_closes_and_climbs_down() {
         );
 
         op_loc1(&mut client, loc_id("manholeclosed"), MANHOLE.0, MANHOLE.2);
-        cycles(engine, 6);
+        ticks(engine, 6);
         op_loc1(&mut client, loc_id("manholeopen"), MANHOLE.0, MANHOLE.2);
         // 2011 asks first (2011-04-20 recording, 319.3-320.3s).
         let talk = converse(engine, &mut client, &["Yes, please."], 30);
@@ -455,7 +455,7 @@ fn varrock_s_manhole_opens_closes_and_climbs_down() {
             talk.texts
         );
         assert!(talk.said("Enter the sewer?"), "{:?}", talk.texts);
-        cycles(engine, 6);
+        ticks(engine, 6);
         assert!(said("You climb down through the manhole."));
         let (x, _, z) = coord(engine, client.pid);
         assert!(z > 9600, "in the sewer: at {x},{z}");
@@ -470,7 +470,7 @@ fn port_sarim_s_karamja_gangplank_boards_the_ship_to_the_east() {
     runner::on_loaded_engine(|engine| {
         let mut client = holding(engine, "deckhand", 3029, 3217, &[]);
         op_loc1(&mut client, loc_id("karamjashipplank_on"), 3030, 3217);
-        cycles(engine, 6);
+        ticks(engine, 6);
         assert!(said("You board the ship."));
         assert_eq!(coord(engine, client.pid), (3032, 1, 3217), "on the deck");
     });
@@ -493,7 +493,7 @@ fn a_locked_chest_and_a_locked_gate_stay_shut() {
             const CHEST: (u16, u16) = (2620, 3893);
             let mut client = holding(engine, "lockpick", CHEST.0 - 1, CHEST.1, &[]);
             op_loc1(&mut client, loc_id("chestlocked"), CHEST.0, CHEST.1);
-            cycles(engine, 6);
+            ticks(engine, 6);
             assert!(said("The chest is locked."));
         }
 
@@ -501,7 +501,7 @@ fn a_locked_chest_and_a_locked_gate_stay_shut() {
         const GATE: (u16, u8, u16) = (2726, 1, 3494);
         let mut client = beside_loc(engine, "gatecrasher", GATE, &[]);
         op_loc1(&mut client, loc_id("lockedmetalgatel"), GATE.0, GATE.2);
-        cycles(engine, 8);
+        ticks(engine, 8);
         assert!(said("You try to open the gate..."));
         assert!(
             !said("The gate is locked securely, it won't open!"),
@@ -534,7 +534,7 @@ fn a_bucket_fills_at_a_sink_and_a_well() {
         ] {
             let mut client = beside_loc(engine, name, (x, 0, z), &[bucket.g2()]);
             use_on_loc(&mut client, bucket.g2(), loc_id(loc), x, z);
-            cycles(engine, 8);
+            ticks(engine, 8);
             assert!(said(line), "{loc}: {:?}", calls_for("mes"));
             assert_eq!(
                 slot0(engine, client.pid),
@@ -577,7 +577,7 @@ fn varrock_s_wild_redberry_bush_gives_two_berries_then_regrows() {
             BUSH.0,
             BUSH.2,
         );
-        cycles(engine, 4);
+        ticks(engine, 4);
         assert_eq!(held(engine, client.pid, "redberries"), 1, "the first berry");
         assert!(loc_at(
             engine,
@@ -593,7 +593,7 @@ fn varrock_s_wild_redberry_bush_gives_two_berries_then_regrows() {
             BUSH.0,
             BUSH.2,
         );
-        cycles(engine, 4);
+        ticks(engine, 4);
         assert_eq!(
             held(engine, client.pid, "redberries"),
             2,
@@ -613,7 +613,7 @@ fn varrock_s_wild_redberry_bush_gives_two_berries_then_regrows() {
             BUSH.0,
             BUSH.2,
         );
-        cycles(engine, 4);
+        ticks(engine, 4);
         assert!(said("There are no berries on this bush at the moment."));
         assert_eq!(
             held(engine, client.pid, "redberries"),
@@ -621,7 +621,7 @@ fn varrock_s_wild_redberry_bush_gives_two_berries_then_regrows() {
             "none from the empty bush"
         );
 
-        cycles(engine, 200);
+        ticks(engine, 200);
         assert!(
             loc_at(engine, "fai_varrock_redberrybush_2", BUSH.0, 0, BUSH.2),
             "full again"
@@ -645,7 +645,7 @@ fn varrock_s_wild_cadava_bush_gives_cadava_berries() {
             BUSH.0,
             BUSH.2,
         );
-        cycles(engine, 4);
+        ticks(engine, 4);
         assert!(said(
             "Your inventory is too full to pick the berries from the bush."
         ));
@@ -665,7 +665,7 @@ fn varrock_s_wild_cadava_bush_gives_cadava_berries() {
             BUSH.0,
             BUSH.2,
         );
-        cycles(engine, 4);
+        ticks(engine, 4);
         assert_eq!(held(engine, client.pid, "cadavaberries"), 1);
         assert!(loc_at(
             engine,

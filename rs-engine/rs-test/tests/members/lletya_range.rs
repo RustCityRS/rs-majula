@@ -58,16 +58,16 @@ fn lletya_s_ranges_cook() {
                     }
                     engine.harness_reset();
                     let mut client = engine.harness_login_returning("lletya").expect("login");
-                    engine.cycle();
+                    engine.tick();
                     engine.harness_telejump(client.pid, x, 1, tz);
                     let player = engine.harness_player_mut(client.pid).unwrap();
                     player.invs.get_mut(&inv).unwrap().set(0, shrimps, 1);
-                    engine.cycle();
+                    engine.tick();
                     client.packets();
                     client.op_loc_t(2340, z, range, BACKPACK, 0, shrimps);
                     let mut said = Vec::new();
                     for _ in 0..12 {
-                        engine.cycle();
+                        engine.tick();
                         said.extend(
                             HarnessClient::game_messages(&client.packets())
                                 .into_iter()

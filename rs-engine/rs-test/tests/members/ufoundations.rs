@@ -385,7 +385,7 @@ fn create_character(engine: &mut Engine, client: &mut HarnessClient) -> Vec<(u16
         )
         .expect("character_created");
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets()
 }
@@ -433,11 +433,11 @@ fn character_creation_grids_pick_by_the_slot_clicked() {
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         engine.harness_reset();
         let mut client = engine.harness_login("uf_designer").expect("login");
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         let click = |engine: &mut Engine, client: &mut HarnessClient, name: &str, slot: i32| {
             let c = com(&format!("playerdesign4:{name}"));
             client.if_button(1, c, slot as u16, TypeId::NULL);
-            cycles(engine, client, 2);
+            run_ticks(engine, client, 2);
         };
         let varc = |engine: &Engine, client: &HarnessClient, id: u16| {
             engine
@@ -477,7 +477,7 @@ fn character_creation_shows_continue_alone_on_select_style() {
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         engine.harness_reset();
         let mut client = engine.harness_login("uf_pages").expect("login");
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         let bit = |engine: &Engine, client: &HarnessClient, name: &str| {
             varpbit_named(engine, client, name)
         };
@@ -494,7 +494,7 @@ fn character_creation_shows_continue_alone_on_select_style() {
                 NONE as u16,
                 TypeId::NULL,
             );
-            cycles(engine, client, 2);
+            run_ticks(engine, client, 2);
         };
         // A style, then Continue to Customise Character.
         click(engine, &mut client, "role0");
@@ -521,7 +521,7 @@ fn confirm_opens_the_character_name_page() {
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         engine.harness_reset();
         let mut client = engine.harness_login("uf_namer").expect("login");
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         let click = |engine: &mut Engine, client: &mut HarnessClient, name: &str| {
             client.if_button(
                 1,
@@ -529,7 +529,7 @@ fn confirm_opens_the_character_name_page() {
                 NONE as u16,
                 TypeId::NULL,
             );
-            cycles(engine, client, 3)
+            run_ticks(engine, client, 3)
         };
         click(engine, &mut client, "role0");
         click(engine, &mut client, "com_115");
@@ -548,7 +548,7 @@ fn confirm_opens_the_character_name_page() {
         text.extend_from_slice(b"Uf Namer");
         text.push(rs_ver::STRING_TERMINATOR);
         client.send(ClientProt::ResumePStringDialog, &text);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         assert_eq!(progress(engine, &client), 0, "still no character");
         let state = engine
             .harness_player(client.pid)
@@ -570,7 +570,7 @@ fn character_creation_starts_unstable_foundations_in_the_cellar() {
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         engine.harness_reset();
         let mut client = engine.harness_login("uf_newcomer").expect("login");
-        engine.cycle();
+        engine.tick();
         client.packets();
         assert_eq!(
             progress(engine, &client),
@@ -580,7 +580,7 @@ fn character_creation_starts_unstable_foundations_in_the_cellar() {
         // While the character is designed, Destiny plays and no region track is played or
         // unlocked (Qh_-AMJpVd0, GAPS 6): a new account's spawn square is not its music.
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
         }
         let early = client.packets();
         let destiny = *engine.cache.midi_ids.get("destiny").unwrap();
@@ -671,7 +671,7 @@ fn character_creation_starts_unstable_foundations_in_the_cellar() {
         arrow_key(&mut client);
         let mut turned = Vec::new();
         for _ in 0..2 {
-            engine.cycle();
+            engine.tick();
             turned.extend(client.packets());
         }
         assert_eq!(
@@ -777,7 +777,7 @@ fn character_creation_starts_unstable_foundations_in_the_cellar() {
                 is_open(engine, &client, CUTSCENES),
                 "interface 899 runs the camera"
             );
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             let now = shot(engine, &client);
             ticks.push((now, packets, npc_tile(engine, "tutorial3_squire")));
@@ -938,7 +938,7 @@ fn character_creation_starts_unstable_foundations_in_the_cellar() {
             10,
             "shot 10 until the continue is taken"
         );
-        engine.cycle();
+        engine.tick();
         let release = client.packets();
         assert_eq!(shot(engine, &client), 0, "the camera released on that tick");
         assert!(
@@ -955,7 +955,7 @@ fn character_creation_starts_unstable_foundations_in_the_cellar() {
             is_open(engine, &client, CUTSCENES),
             "899 still open on the tick its hook runs"
         );
-        engine.cycle();
+        engine.tick();
         assert!(
             !is_open(engine, &client, CUTSCENES),
             "899 closed a tick after the release"
@@ -1144,7 +1144,7 @@ fn character_creation_starts_unstable_foundations_in_the_cellar() {
 
         let mut later = Vec::new();
         for _ in 0..60 {
-            engine.cycle();
+            engine.tick();
             later.extend(client.packets());
         }
         // The goblin mutters as it rummages, a 1-in-8 chance a tick. Sixty ticks went by without
@@ -1161,7 +1161,7 @@ fn character_creation_starts_unstable_foundations_in_the_cellar() {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
-            engine.cycle();
+            engine.tick();
             later.extend(client.packets());
         }
         assert!(muttered(&later), "the goblin talks to itself at the bag");
@@ -1225,14 +1225,14 @@ fn obj_id(engine: &Engine, name: &str) -> TypeId {
     engine.cache.objs.get_by_debugname(name).unwrap().id
 }
 
-fn cycles(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<(u16, Vec<u8>)> {
+fn run_ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<(u16, Vec<u8>)> {
     let mut out = Vec::new();
     for tick in 0..n {
         // A client says it is still there; the harness drops one silent for too long.
         if tick % 10 == 0 {
             client.send(ClientProt::NoTimeout, &[]);
         }
-        engine.cycle();
+        engine.tick();
         out.extend(client.packets());
     }
     out
@@ -1286,13 +1286,13 @@ fn at_stage(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
         .harness_player_mut(client.pid)
         .unwrap()
         .staff_mod_level = StaffModLevel::Maintainer;
-    engine.cycle();
+    engine.tick();
     client.packets();
     create_character(engine, &mut client);
     cheat(&mut client, &format!("~ufstage {stage}"));
     // The creation's cellar goes the tick the player leaves it, with its Sir Vant and the rest,
     // so npc lookups find this cellar's.
-    let packets = cycles(engine, &mut client, 5);
+    let packets = run_ticks(engine, &mut client, 5);
     assert_eq!(progress(engine, &client), stage);
     if (10..45).contains(&stage) {
         assert!(
@@ -1353,7 +1353,7 @@ fn the_squires_gear_and_the_goblin() {
         assert_eq!(speech(&talk.packets), vec![887, 807]);
         assert_eq!(progress(engine, &client), 15, "Gather the Squire's Gear");
         let mut later = talk.packets.clone();
-        later.extend(cycles(engine, &mut client, 4));
+        later.extend(run_ticks(engine, &mut client, 4));
         assert_eq!(
             hints(&later),
             vec![(0, 2, HINT_RING)],
@@ -1367,7 +1367,7 @@ fn the_squires_gear_and_the_goblin() {
         let mut gathering = Vec::new();
         for (i, obj) in kit.iter().enumerate() {
             take(&mut client, obj.g2(), gx, gz);
-            gathering = cycles(engine, &mut client, 12);
+            gathering = run_ticks(engine, &mut client, 12);
             if i < 2 {
                 assert_eq!(progress(engine, &client), 15);
                 assert!(!is_open(engine, &client, INVENTORY), "no inventory yet");
@@ -1396,7 +1396,7 @@ fn the_squires_gear_and_the_goblin() {
         for (i, obj) in kit.iter().enumerate() {
             let slot = slot_of(engine, &client, obj.g2()).expect("in the backpack");
             wear(&mut client, obj.g2(), slot);
-            let worn = cycles(engine, &mut client, 2);
+            let worn = run_ticks(engine, &mut client, 2);
             // The box goes with the first piece worn (4KO2h2xPtdM @81.5) and stays away.
             assert_eq!(equip_hint_hidden(&worn), i == 0, "piece {i}");
             assert!(!equip_hint_shown(&worn));
@@ -1407,7 +1407,7 @@ fn the_squires_gear_and_the_goblin() {
                 assert!(!is_open(engine, &client, COMBAT_SIDE), "no combat tab yet");
             }
         }
-        cycles(engine, &mut client, 2);
+        run_ticks(engine, &mut client, 2);
         assert_eq!(progress(engine, &client), 35, "Kill the Goblin");
         assert!(is_open(engine, &client, COMBAT_SIDE), "the combat tab");
         assert!(is_open(engine, &client, 387), "the worn equipment tab");
@@ -1439,7 +1439,7 @@ fn the_squires_gear_and_the_goblin() {
         opnpc1(&mut client, goblin);
         let (mut faced, mut turned, mut swing) = (None, None, None);
         for tick in 0..60 {
-            engine.cycle();
+            engine.tick();
             let now = client.packets();
             let player = engine.harness_player(client.pid).unwrap().pathing.coord;
             let to_player = Some((
@@ -1467,7 +1467,7 @@ fn the_squires_gear_and_the_goblin() {
         walk_to(&mut client, wx, wz);
         let mut back = None;
         for tick in 0..12 {
-            engine.cycle();
+            engine.tick();
             let now = client.packets();
             assert!(
                 !npc_anim_sent(&now, GOBLIN_ATTACK),
@@ -1491,7 +1491,7 @@ fn the_squires_gear_and_the_goblin() {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
-            engine.cycle();
+            engine.tick();
             let now = client.packets();
             let fighting = npc_has_target(engine, "tutorial3_goblin");
             if let Some(tile) = npc_tile(engine, "tutorial3_goblin") {
@@ -1519,7 +1519,7 @@ fn the_squires_gear_and_the_goblin() {
             }
         }
         assert!(swings.len() >= 2, "it fights back: {swings:?}");
-        packets.extend(cycles(engine, &mut client, 2));
+        packets.extend(run_ticks(engine, &mut client, 2));
         assert_eq!(progress(engine, &client), 45, "Find Out Sir Vant's Plan");
         assert_eq!(
             npc_tile(engine, "tutorial3_goblin"),
@@ -1627,7 +1627,7 @@ fn sir_vants_plan_the_meat_and_the_ramp() {
         button(&mut client, "toplevel:stone3", NONE);
         #[cfg(since_742)]
         button(&mut client, "toplevel:stone1", NONE);
-        cycles(engine, &mut client, 2);
+        run_ticks(engine, &mut client, 2);
         assert_eq!(varpbit(engine, &client, FLASH_SIDE), 0, "the tab clicked");
         assert_eq!(varpbit(engine, &client, 4895), 3, "tutorial_version");
         // The arrow moves to the quest's row: the client draws it at 55 on an Unstable
@@ -1636,16 +1636,16 @@ fn sir_vants_plan_the_meat_and_the_ramp() {
         let journal = {
             assert_eq!(progress(engine, &client), 55, "the quest list opened");
             button(&mut client, "questlist_v4:quests", 147);
-            cycles(engine, &mut client, 3)
+            run_ticks(engine, &mut client, 3)
         };
         // 742: "Open Noticeboard", then the Featured page's Quests box, which has no row for the
         // quest and opens its journal.
         #[cfg(since_742)]
         let journal = {
             button(&mut client, "interface_1056:com_55", NONE);
-            cycles(engine, &mut client, 2);
+            run_ticks(engine, &mut client, 2);
             button(&mut client, "interface_1345:com_23", NONE);
-            cycles(engine, &mut client, 3)
+            run_ticks(engine, &mut client, 3)
         };
         assert_eq!(progress(engine, &client), 60, "Check your World Map");
         assert_eq!(
@@ -1660,9 +1660,9 @@ fn sir_vants_plan_the_meat_and_the_ramp() {
         engine.harness_close_modal(client.pid);
         // 742: the Noticeboard's full-screen toplevel gives the gameframe back at the tick's end.
         #[cfg(since_742)]
-        cycles(engine, &mut client, 1);
+        run_ticks(engine, &mut client, 1);
         button(&mut client, "toplevel:worldmap_icon", NONE);
-        let map = cycles(engine, &mut client, 3);
+        let map = run_ticks(engine, &mut client, 3);
         // The map opens on the cellar the copy was made from (square 57_77, the "Tutorial
         // Cellar" areas), not the copy's own tiles, with the arrow at its close button.
         let here = engine
@@ -1682,10 +1682,10 @@ fn sir_vants_plan_the_meat_and_the_ramp() {
             "the arrow at the world map's close button (755:45)"
         );
         button(&mut client, "worldmap:close", NONE);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         assert_eq!(progress(engine, &client), 62, "Realign your Minimap");
         button(&mut client, "toplevel:compass_clickzone", NONE);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         assert_eq!(progress(engine, &client), 65, "Climb the Wall");
 
         // The bag: one parcel of meat.
@@ -1712,7 +1712,7 @@ fn sir_vants_plan_the_meat_and_the_ramp() {
             .unwrap()
             .vars
             .set(ropes, VarValue::Int(65));
-        cycles(engine, &mut client, 2);
+        run_ticks(engine, &mut client, 2);
         let wall = engine
             .cache
             .locs
@@ -1728,7 +1728,7 @@ fn sir_vants_plan_the_meat_and_the_ramp() {
         let plank = obj_id(engine, "tutorial3_plank");
         let (px, pz) = at(35, 15);
         take(&mut client, plank.g2(), px, pz);
-        cycles(engine, &mut client, 12);
+        run_ticks(engine, &mut client, 12);
         let slot = slot_of(engine, &client, plank.g2()).expect("the plank");
         use_on_loc(&mut client, plank.g2(), slot, wall, wx, wz);
         let ramp = converse(engine, &mut client, &[], 60);
@@ -1788,7 +1788,7 @@ fn use_on_npc(client: &mut HarnessClient, obj: u16, slot: u16, nid: Nid) {
     client.op_npc_t(nid, i32::from(INVENTORY) << 16, slot, TypeId::new(obj));
 }
 
-/// Cycles until the conversation's boxes stop, answering them, then waits out a cutscene's
+/// Advances the engine until the conversation's boxes stop, answering them, then waits out a cutscene's
 /// silence and answers what follows, up to `max` ticks in all.
 fn play_out(
     engine: &mut Engine,
@@ -1813,7 +1813,7 @@ fn play_out(
         packets.extend(talk.packets);
         spent += 30;
         if quiet {
-            let more = cycles(engine, client, 10);
+            let more = run_ticks(engine, client, 10);
             texts.extend(rs_test::talk::settexts(&more).into_iter().map(|(_, t)| t));
             packets.extend(more);
             spent += 10;
@@ -1844,7 +1844,7 @@ fn the_dragon_is_put_to_sleep() {
         let meat = obj_id(engine, "tutorial3_meat");
         give(engine, &client, 0, meat.g2(), 1);
         engine.harness_telejump(client.pid, origin.0 + 17, 0, origin.1 + 37);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         use_on_loc(
             &mut client,
             meat.g2(),
@@ -1855,14 +1855,14 @@ fn the_dragon_is_put_to_sleep() {
         );
         // The meat shows in the bowl once it is put there, three ticks into the player's
         // animation (4KO2h2xPtdM @197.45-199.0; in the bowl @200.2 to @223.65).
-        let early = cycles(engine, &mut client, 2);
+        let early = run_ticks(engine, &mut client, 2);
         assert_eq!(varpbit_named(engine, &client, "tutorial3_meatplacement"), 0);
         assert!(
             slot_of(engine, &client, meat.g2()).is_some(),
             "still in the hand"
         );
         let mut first = early;
-        first.extend(cycles(engine, &mut client, 4));
+        first.extend(run_ticks(engine, &mut client, 4));
         assert_eq!(
             varpbit_named(engine, &client, "tutorial3_meatplacement"),
             1,
@@ -2083,7 +2083,7 @@ fn the_dragon_is_put_to_sleep() {
         // He stays by the pillars (2011 @244-366): an npc a script moves walks back to where it
         // was added once its mode goes back to its default (in-client run ufrest15, Sir Vant back
         // in the doorway (32, 16) for the sabotage).
-        cycles(engine, &mut client, 100);
+        run_ticks(engine, &mut client, 100);
         let (vx, vz) = npc_tile(engine, "tutorial3_knight")
             .map(|t| local(engine, t))
             .expect("Sir Vant");
@@ -2104,7 +2104,7 @@ fn the_pillars_burn_and_the_roof_comes_down() {
         let at = |x: u16, z: u16| (origin.0 + x, origin.1 + z);
 
         engine.harness_telejump(client.pid, origin.0 + 27, 0, origin.1 + 31);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         talk_to(&mut client, npc_nid(engine, "tutorial3_knight"));
         let talk = converse(engine, &mut client, &[], 120);
         assert!(
@@ -2122,7 +2122,7 @@ fn the_pillars_burn_and_the_roof_comes_down() {
         );
         assert!(loc_ids(engine, sx, sz).contains(&loc_id(engine, "tutorial3_barrel")));
         engine.harness_telejump(client.pid, origin.0 + 27, 0, origin.1 + 31);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         let (bx, bz) = at(27, 29);
         oploc1(&mut client, bag_id, bx, bz);
         let bag = converse(engine, &mut client, &[], 60);
@@ -2162,7 +2162,7 @@ fn the_pillars_burn_and_the_roof_comes_down() {
 
         // Both pillars: the oily rag, then a fuse.
         engine.harness_telejump(client.pid, origin.0 + 25, 0, origin.1 + 35);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         let oily = obj_id(engine, "tutorial3_rag_oily");
         let fuses = [
             obj_id(engine, "tutorial3_fuse_1"),
@@ -2238,7 +2238,7 @@ fn the_pillars_burn_and_the_roof_comes_down() {
         let mut ticks: Vec<CollapseTick> = Vec::new();
         let mut vant = vec![npc_trace(engine, "tutorial3_knight_waitingforbattle")];
         for _ in 0..80 {
-            let sent = cycles(engine, &mut client, 1);
+            let sent = run_ticks(engine, &mut client, 1);
             let lines: Vec<String> = rs_test::talk::settexts(&sent)
                 .into_iter()
                 .map(|(_, t)| t)
@@ -2421,7 +2421,7 @@ fn the_pillars_burn_and_the_roof_comes_down() {
         assert_eq!(cellar_tile(engine, &client), Some((25, 34)));
         // And stays: a walked npc heads back to the tile it was added on once its mode is its
         // default again, here the cupboard.
-        cycles(engine, &mut client, 100);
+        run_ticks(engine, &mut client, 100);
         assert_eq!(
             roddeck_tile(engine).map(|t| local(engine, t)),
             Some((26, 33)),
@@ -2442,12 +2442,12 @@ fn the_way_out_to_lumbridge() {
         let at = |x: u16, z: u16| (origin.0 + x, origin.1 + z);
 
         engine.harness_telejump(client.pid, origin.0 + 29, 0, origin.1 + 31);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         // Running in the cellar does not do On the Run (4KO2h2xPtdM runs @186-198, the Task @680).
         run_orb(&mut client);
-        cycles(engine, &mut client, 1);
+        run_ticks(engine, &mut client, 1);
         walk_near(engine, &mut client);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         assert_eq!(
             varpbit_named(engine, &client, "varplayerbit_8522"),
             0,
@@ -2455,7 +2455,7 @@ fn the_way_out_to_lumbridge() {
         );
         run_orb(&mut client); // off again
         engine.harness_telejump(client.pid, origin.0 + 29, 0, origin.1 + 31);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         // The kit, the tinderbox and the oil can in the pack, as the collapse leaves a player:
         // talking gets s042 only; each piece used on him is taken, the last with s043 (in-client
         // run 18 talked to him holding it and got no further).
@@ -2469,7 +2469,7 @@ fn the_way_out_to_lumbridge() {
         for (slot, name) in names.iter().enumerate() {
             give(engine, &client, slot as u16, obj_id(engine, name).g2(), 1);
         }
-        cycles(engine, &mut client, 1);
+        run_ticks(engine, &mut client, 1);
         let vant = npc_nid(engine, "tutorial3_knight_waitingforbattle");
         talk_to(&mut client, vant);
         let held = converse(engine, &mut client, &[], 60);
@@ -2506,7 +2506,7 @@ fn the_way_out_to_lumbridge() {
 
         // The blockage at level 1.
         engine.harness_telejump(client.pid, origin.0 + 15, 0, origin.1 + 35);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         let (rx, rz) = at(14, 35);
         oploc1(
             &mut client,
@@ -2525,7 +2525,7 @@ fn the_way_out_to_lumbridge() {
         assert_eq!(varpbit(engine, &client, FLASH_SIDE), 3, "the stats stone");
         assert_eq!(varpbit(engine, &client, 8589), 3518, "Skill in Mining");
         engine.harness_telejump(client.pid, origin.0 + 31, 0, origin.1 + 32);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         talk_to(&mut client, npc_nid(engine, "roddeck_8867"));
         let spot = converse(engine, &mut client, &[], 200);
         assert!(spot.said("You can practice mining on the rocks that fell into my cellar"));
@@ -2534,7 +2534,7 @@ fn the_way_out_to_lumbridge() {
         // Two practice rocks to level 2: the practice rock on (17, 38) (the map's (17, 14), the block
         // moved north by the collapse), live at varpbit 6495 = 1.
         engine.harness_telejump(client.pid, origin.0 + 17, 0, origin.1 + 37);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         let (px, pz) = at(17, 38);
         let mut practice = Vec::new();
         for _ in 0..2 {
@@ -2545,7 +2545,7 @@ fn the_way_out_to_lumbridge() {
                 pz,
             );
             practice.extend(converse(engine, &mut client, &[], 120).packets);
-            practice.extend(cycles(engine, &mut client, 4));
+            practice.extend(run_ticks(engine, &mut client, 4));
         }
         assert_eq!(progress(engine, &client), 150, "Mining level 2");
         // The level's box, then Roddeck, the panel on Breaking Through's summary
@@ -2600,7 +2600,7 @@ fn the_way_out_to_lumbridge() {
         );
 
         engine.harness_telejump(client.pid, origin.0 + 15, 0, origin.1 + 35);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         oploc1(
             &mut client,
             loc_id(engine, "tutorial3_mine_wall_start"),
@@ -2621,7 +2621,7 @@ fn the_way_out_to_lumbridge() {
         // (4KO2h2xPtdM @582.9-589.7).
         let pickaxe = obj_id(engine, "bronze_pickaxe");
         assert!(slot_of(engine, &client, pickaxe.g2()).is_some());
-        let hole = cycles(engine, &mut client, 8);
+        let hole = run_ticks(engine, &mut client, 8);
         assert_eq!(progress(engine, &client), 170, "To Freedom!");
         assert!(slot_of(engine, &client, pickaxe.g2()).is_none());
         assert_eq!(varpbit(engine, &client, PINNED_TASK), 3519);
@@ -2638,7 +2638,7 @@ fn the_way_out_to_lumbridge() {
             .as_int();
         assert_eq!(popup, 3516, "TASK COMPLETE! Breaking Through");
         converse(engine, &mut client, &[], 20);
-        cycles(engine, &mut client, 2);
+        run_ticks(engine, &mut client, 2);
         let popup = engine
             .harness_player(client.pid)
             .unwrap()
@@ -2663,7 +2663,7 @@ fn the_way_out_to_lumbridge() {
                 rx,
                 rz,
             );
-            let again = cycles(engine, &mut client, 12);
+            let again = run_ticks(engine, &mut client, 12);
             assert_eq!(side(engine, &client), at(x, 35));
             assert!(
                 !rs_test::talk::settexts(&again)
@@ -2676,7 +2676,7 @@ fn the_way_out_to_lumbridge() {
         // the ladder, Roddeck to (12, 40), as themselves again (4KO2h2xPtdM @585-597).
         let mut trail = Vec::new();
         for _ in 0..50 {
-            cycles(engine, &mut client, 1);
+            run_ticks(engine, &mut client, 1);
             let vant = npc_tile(engine, "tutorial3_knight_waitingforbattle")
                 .or_else(|| npc_tile(engine, "tutorial3_knight_walkoverrocks"));
             let roddeck = roddeck_tile(engine)
@@ -2694,7 +2694,7 @@ fn the_way_out_to_lumbridge() {
         assert_eq!(roddeck_tile(engine), Some(at(12, 40)), "{trail:?}");
         // And there they stay: the talks before the hole left both in wander mode, which walks an
         // npc back to the tile it was added on.
-        cycles(engine, &mut client, 40);
+        run_ticks(engine, &mut client, 40);
         assert_eq!(
             npc_tile(engine, "tutorial3_knight_waitingforbattle"),
             Some(at(10, 45))
@@ -2704,7 +2704,7 @@ fn the_way_out_to_lumbridge() {
         // The ladder up: s078 from Sir Vant, then Explorer Jack's house, the quest's end
         // (@597-603).
         engine.harness_telejump(client.pid, origin.0 + 6, 0, origin.1 + 44);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         let (lx, lz) = at(6, 45);
         oploc1(
             &mut client,
@@ -2716,7 +2716,7 @@ fn the_way_out_to_lumbridge() {
         assert!(speech(&thanks).contains(&704), "s078's clip");
         assert_eq!(progress(engine, &client), 170, "not up before the line");
         converse(engine, &mut client, &[], 1);
-        let up = cycles(engine, &mut client, 8);
+        let up = run_ticks(engine, &mut client, 8);
         assert_eq!(progress(engine, &client), 1000, "the quest complete");
         // The house is a large copy of Lumbridge: 2011's minimap shows the town all round it,
         // castle and streets, with no edge (4KO2h2xPtdM @606-655). Forty tiles out from the
@@ -2764,7 +2764,7 @@ fn the_way_out_to_lumbridge() {
         };
         assert_ne!(popup(engine), 3519, "no To Freedom! over the scroll");
         engine.harness_close_modal(client.pid);
-        let after = cycles(engine, &mut client, 3);
+        let after = run_ticks(engine, &mut client, 3);
         let lines: Vec<String> = HarnessClient::game_messages(&after)
             .into_iter()
             .map(|(_, m)| m)
@@ -2796,10 +2796,10 @@ fn the_way_out_to_lumbridge() {
         // On the Run (363) on the first walk with run on after the tutorial (Qh_-AMJpVd0
         // 2011-05-10 @432.5, in this house).
         run_orb(&mut client);
-        cycles(engine, &mut client, 1);
+        run_ticks(engine, &mut client, 1);
         walk_near(engine, &mut client);
         // The step, the soft timer seeing it, the queue completing the Task.
-        let ran = cycles(engine, &mut client, 3);
+        let ran = run_ticks(engine, &mut client, 3);
         assert!(
             HarnessClient::game_messages(&ran)
                 .iter()
@@ -2823,7 +2823,7 @@ fn house_login(engine: &mut Engine, name: &str) -> (HarnessClient, (i32, i32)) {
     let mut client = engine
         .harness_login_returning_at(name, 3207, 3240)
         .expect("login");
-    cycles(engine, &mut client, 3);
+    run_ticks(engine, &mut client, 3);
     let here = engine.harness_player(client.pid).unwrap().pathing.coord;
     let source = engine.regions.source(here).expect("in a house copy");
     assert_eq!((source.x(), source.z()), (3207, 3240), "by the trapdoor");
@@ -2901,7 +2901,7 @@ fn explorer_jacks_house_and_the_door_out() {
         assert!(vant.said("Look at the Rewards tab for a Task to learn more."));
         assert_eq!(varpbit_named(engine, &client, "tutorial3_postquest"), 3);
         assert_eq!(varpbit(engine, &client, PINNED_TASK), 3521);
-        cycles(engine, &mut client, 8);
+        run_ticks(engine, &mut client, 8);
         assert!(
             !npc_near(engine, &client, "tutorial3_knight_waitingforbattle", 30),
             "Sir Vant gone"
@@ -2918,7 +2918,7 @@ fn explorer_jacks_house_and_the_door_out() {
 
         // Open: the box with no continue, the walk out, Lumbridge.
         oploc1(&mut client, door, door_x, door_z);
-        let out = cycles(engine, &mut client, 14);
+        let out = run_ticks(engine, &mut client, 14);
         assert!(
             rs_test::talk::settexts(&out)
                 .iter()
@@ -2968,7 +2968,7 @@ fn explorer_jack_wants_a_word_first() {
             "{:?}",
             word.texts
         );
-        cycles(engine, &mut client, 4);
+        run_ticks(engine, &mut client, 4);
         let here = engine.harness_player(client.pid).unwrap().pathing.coord;
         let source = engine.regions.source(here).expect("still in the copy");
         assert!(
@@ -2990,7 +2990,7 @@ fn the_tutorials_state_outlives_a_logout() {
         let mut client = engine
             .harness_login_returning("uf_long_done")
             .expect("login");
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         assert_eq!(varpbit_named(engine, &client, "tutorial3_postquest"), 5);
         let here = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert!(engine.regions.source(here).is_none());
@@ -3031,7 +3031,7 @@ fn the_books_the_cabbage_and_the_drop_hint() {
         let cabbage = obj_id(engine, "cabbage");
 
         engine.harness_telejump(client.pid, origin.0 + 48, 0, origin.1 + 36);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         let shelf = loc_ids(engine, origin.0 + 49, origin.1 + 36);
         let bookcase = loc_id(engine, "bookcase_49101");
         assert!(
@@ -3057,7 +3057,7 @@ fn the_books_the_cabbage_and_the_drop_hint() {
         // Read: spread one as 4KO2h2xPtdM @483-491 shows it, the narrator reading it (clip 691).
         let at_slot = slot_of(engine, &client, diary.g2()).unwrap();
         held1(&mut client, diary.g2(), at_slot);
-        let read = cycles(engine, &mut client, 3);
+        let read = run_ticks(engine, &mut client, 3);
         let shown: Vec<String> = rs_test::talk::settexts(&read)
             .into_iter()
             .map(|(_, t)| t)
@@ -3071,10 +3071,10 @@ fn the_books_the_cabbage_and_the_drop_hint() {
         }
         assert!(speech(&read).contains(&691));
         engine.harness_close_modal(client.pid);
-        cycles(engine, &mut client, 2);
+        run_ticks(engine, &mut client, 2);
 
         engine.harness_telejump(client.pid, origin.0 + 42, 0, origin.1 + 36);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         let crate_loc = loc_id(engine, "tutorial3_cellar_crate_cabbage");
         oploc1(&mut client, crate_loc, origin.0 + 42, origin.1 + 35);
         let take = converse(engine, &mut client, &[], 60);
@@ -3112,7 +3112,7 @@ fn the_books_the_cabbage_and_the_drop_hint() {
         assert!(slot_of(engine, &client, diary.g2()).is_none(), "dropped");
         let here = engine.harness_player(client.pid).unwrap().pathing.coord;
         self::take(&mut client, diary.g2(), here.x(), here.z());
-        let back = cycles(engine, &mut client, 3);
+        let back = run_ticks(engine, &mut client, 3);
         assert!(
             HarnessClient::game_messages(&back)
                 .iter()
@@ -3244,7 +3244,7 @@ fn the_roots_way_out_brings_them_through_too() {
             .unwrap()
             .staff_mod_level = StaffModLevel::Maintainer;
         cheat(&mut client, "~ufstage 160");
-        cycles(engine, &mut client, 5);
+        run_ticks(engine, &mut client, 5);
         engine
             .harness_player_mut(client.pid)
             .unwrap()
@@ -3260,7 +3260,7 @@ fn the_roots_way_out_brings_them_through_too() {
             "the roots' hole is open"
         );
         engine.harness_telejump(client.pid, origin.0 + 15, 0, origin.1 + 38);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         oploc1(
             &mut client,
             loc_id(engine, "tutorial3_vine_wall_end"),
@@ -3271,7 +3271,7 @@ fn the_roots_way_out_brings_them_through_too() {
         let mut hole = Vec::new();
         let mut trail = Vec::new();
         for _ in 0..80 {
-            hole.extend(cycles(engine, &mut client, 1));
+            hole.extend(run_ticks(engine, &mut client, 1));
             let vant = npc_tile(engine, "tutorial3_knight_waitingforbattle")
                 .or_else(|| npc_tile(engine, "tutorial3_knight_walkoverrocks"));
             let roddeck = roddeck_tile(engine)
@@ -3313,7 +3313,7 @@ fn the_roots_way_out_brings_them_through_too() {
             "{trail:?}"
         );
         assert_eq!(roddeck_tile(engine), Some(at(12, 40)), "{trail:?}");
-        cycles(engine, &mut client, 40);
+        run_ticks(engine, &mut client, 40);
         assert_eq!(
             npc_tile(engine, "tutorial3_knight_waitingforbattle"),
             Some(at(10, 45))
@@ -3347,7 +3347,7 @@ fn walking_off_the_plans_last_line_still_opens_the_quest_list() {
         assert_eq!(progress(engine, &client), 50);
         assert_eq!(popup_at(&plan.packets, 3505), None, "not under the line");
         walk_near(engine, &mut client);
-        let after = cycles(engine, &mut client, 4);
+        let after = run_ticks(engine, &mut client, 4);
         assert!(
             popup_at(&after, 3505).is_some(),
             "TASK COMPLETE! once the box is gone"
@@ -3401,7 +3401,7 @@ fn the_task_panels_advice_closes() {
             300,
         );
         walk_near(engine, &mut client);
-        cycles(engine, &mut client, 4);
+        run_ticks(engine, &mut client, 4);
         assert_eq!(progress(engine, &client), 50, "Check your Quest Journal");
         assert_eq!(
             varpbit(engine, &client, FLASH_SIDE),
@@ -3416,7 +3416,7 @@ fn the_task_panels_advice_closes() {
         };
 
         button(&mut client, "task_side:advice_toggle", NONE);
-        let toggled = cycles(engine, &mut client, 2);
+        let toggled = run_ticks(engine, &mut client, 2);
         assert_eq!(
             server::hides(&toggled)
                 .into_iter()
@@ -3426,7 +3426,7 @@ fn the_task_panels_advice_closes() {
         );
 
         button(&mut client, "task_side:advice_close", NONE);
-        let closed = cycles(engine, &mut client, 2);
+        let closed = run_ticks(engine, &mut client, 2);
         assert!(
             !sent_text(&closed, "No trigger"),
             "Close has a server trigger"
@@ -3448,10 +3448,10 @@ fn the_task_panels_advice_closes() {
 
         // The tutorial's step: the quest tab at its arrow, then Unstable Foundations' row.
         button(&mut client, "toplevel:stone3", NONE);
-        cycles(engine, &mut client, 2);
+        run_ticks(engine, &mut client, 2);
         assert_eq!(progress(engine, &client), 55, "the quest list opened");
         button(&mut client, "questlist_v4:quests", 147);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         assert_eq!(progress(engine, &client), 60, "the journal opened");
     });
 }
@@ -3467,7 +3467,7 @@ fn walking_off_the_level_box_still_reaches_roddecks_word() {
         let pickaxe = obj_id(engine, "bronze_pickaxe");
         give(engine, &client, 0, pickaxe.g2(), 1);
         engine.harness_telejump(client.pid, origin.0 + 15, 0, origin.1 + 35);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         let (rx, rz) = (origin.0 + 14, origin.1 + 35);
         let wall = loc_id(engine, "tutorial3_mine_wall_start");
         oploc1(&mut client, wall, rx, rz);
@@ -3478,18 +3478,18 @@ fn walking_off_the_level_box_still_reaches_roddecks_word() {
         assert_eq!(progress(engine, &client), 140);
 
         engine.harness_telejump(client.pid, origin.0 + 17, 0, origin.1 + 37);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         let rock = loc_id(engine, "tutorial3_training_rock_1_multi");
         let (px, pz) = (origin.0 + 17, origin.1 + 38);
         oploc1(&mut client, rock, px, pz);
         converse(engine, &mut client, &[], 120);
-        cycles(engine, &mut client, 4);
+        run_ticks(engine, &mut client, 4);
         oploc1(&mut client, rock, px, pz);
         // Within a few ticks of the swing: its box, which has no continue, must not hold the level's up.
         until_box(engine, &mut client, "You have reached level 2 Mining.", 12);
         assert_eq!(progress(engine, &client), 140, "under the level's box");
         walk_near(engine, &mut client);
-        let after = cycles(engine, &mut client, 4);
+        let after = run_ticks(engine, &mut client, 4);
         assert_eq!(progress(engine, &client), 150, "the box gone by a walk");
         assert_eq!(varpbit(engine, &client, PINNED_TASK), 3516);
         assert!(
@@ -3502,7 +3502,7 @@ fn walking_off_the_level_box_still_reaches_roddecks_word() {
 
         // The pickaxe in the hand.
         wear(&mut client, pickaxe.g2(), 0);
-        cycles(engine, &mut client, 2);
+        run_ticks(engine, &mut client, 2);
         let worn_inv = engine.cache.invs.get_by_debugname("worn").unwrap().id;
         let pid = client.pid;
         let wielded = move |engine: &Engine| {
@@ -3517,7 +3517,7 @@ fn walking_off_the_level_box_still_reaches_roddecks_word() {
             "wielded"
         );
         engine.harness_telejump(client.pid, origin.0 + 15, 0, origin.1 + 35);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         oploc1(&mut client, wall, rx, rz);
         assert!(
             converse(engine, &mut client, &[], 120)
@@ -3530,7 +3530,7 @@ fn walking_off_the_level_box_still_reaches_roddecks_word() {
             rx,
             rz,
         );
-        cycles(engine, &mut client, 8);
+        run_ticks(engine, &mut client, 8);
         assert_eq!(progress(engine, &client), 170);
         assert!(!wielded(engine), "Roddeck has his pickaxe");
         assert!(slot_of(engine, &client, pickaxe.g2()).is_none());
@@ -3550,7 +3550,7 @@ fn walking_off_a_cutscenes_line_still_ends_the_cutscene() {
         until_box(engine, &mut client, "I need some help over here!", 300);
         assert_eq!(shot(engine, &client), 10);
         walk_near(engine, &mut client);
-        let after = cycles(engine, &mut client, 4);
+        let after = run_ticks(engine, &mut client, 4);
         assert_eq!(shot(engine, &client), 0, "the camera released");
         assert!(!is_open(engine, &client, CUTSCENES));
         assert_eq!(progress(engine, &client), 10);
@@ -3561,7 +3561,7 @@ fn walking_off_a_cutscenes_line_still_ends_the_cutscene() {
         let meat = obj_id(engine, "tutorial3_meat");
         give(engine, &client, 0, meat.g2(), 1);
         engine.harness_telejump(client.pid, origin.0 + 17, 0, origin.1 + 37);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         use_on_loc(
             &mut client,
             meat.g2(),
@@ -3574,7 +3574,7 @@ fn walking_off_a_cutscenes_line_still_ends_the_cutscene() {
         assert_eq!(progress(engine, &client), 93);
         assert_ne!(shot(engine, &client), 0);
         walk_near(engine, &mut client);
-        let after = cycles(engine, &mut client, 4);
+        let after = run_ticks(engine, &mut client, 4);
         assert_eq!(shot(engine, &client), 0, "the camera released");
         assert!(!is_open(engine, &client, CUTSCENES));
         assert!(popup_at(&after, 3510).is_some());
@@ -3596,7 +3596,7 @@ fn walking_off_its_burning_still_brings_the_roof_down() {
             .unwrap()
             .staff_mod_level = StaffModLevel::Maintainer;
         cheat(&mut client, "~ufstage 115");
-        cycles(engine, &mut client, 5);
+        run_ticks(engine, &mut client, 5);
         engine
             .harness_player_mut(client.pid)
             .unwrap()
@@ -3608,7 +3608,7 @@ fn walking_off_its_burning_still_brings_the_roof_down() {
         let tinderbox = obj_id(engine, "tinderbox");
         give(engine, &client, 0, tinderbox.g2(), 1);
         engine.harness_telejump(client.pid, origin.0 + 25, 0, origin.1 + 35);
-        cycles(engine, &mut client, 3);
+        run_ticks(engine, &mut client, 3);
         use_on_loc(
             &mut client,
             tinderbox.g2(),
@@ -3628,10 +3628,10 @@ fn walking_off_its_burning_still_brings_the_roof_down() {
         let mut ask = until_box(engine, &mut client, "squire's kit back", 8);
         assert_eq!(shot(engine, &client), 0, "the camera released");
         // The release's own tick is a delay, when a click on the floor does nothing.
-        ask.extend(cycles(engine, &mut client, 2));
+        ask.extend(run_ticks(engine, &mut client, 2));
         assert_eq!(popup_at(&ask, 3512), None, "not under Sir Vant's request");
         walk_near(engine, &mut client);
-        let after = cycles(engine, &mut client, 4);
+        let after = run_ticks(engine, &mut client, 4);
         assert!(!is_open(engine, &client, CUTSCENES));
         assert!(popup_at(&after, 3512).is_some(), "TASK COMPLETE! Sabotage!");
     });
@@ -3677,7 +3677,7 @@ fn a_relog_mid_tutorial_resumes_on_the_tile_with_the_kit() {
                 .set(4, platebody, 1);
             engine.harness_telejump(client.pid, origin.0 + tile.0, 0, origin.1 + tile.1);
             let mut client = client;
-            cycles(engine, &mut client, 3);
+            run_ticks(engine, &mut client, 3);
             assert_eq!(
                 cellar_tile(engine, &client),
                 Some(tile),
@@ -3685,7 +3685,7 @@ fn a_relog_mid_tutorial_resumes_on_the_tile_with_the_kit() {
             );
 
             let mut client = engine.harness_relog(client.pid, &name).expect("relog");
-            cycles(engine, &mut client, 5);
+            run_ticks(engine, &mut client, 5);
             let player = engine.harness_player(client.pid).unwrap();
             let carried = player
                 .invs
@@ -3709,7 +3709,7 @@ fn a_relog_mid_tutorial_resumes_on_the_tile_with_the_kit() {
             }
             // Logged out again at once: the tile is the one the login put them on.
             let mut client = engine.harness_relog(client.pid, &name).expect("relog");
-            cycles(engine, &mut client, 5);
+            run_ticks(engine, &mut client, 5);
             let again = cellar_tile(engine, &client);
             if again != Some(tile) {
                 wrong.push(format!("step {stage}: again on {again:?}"));

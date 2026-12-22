@@ -50,20 +50,20 @@ fn shear_takes_wool_with_shears_and_asks_for_them_without() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("shepherd").expect("login");
-        engine.cycle();
+        engine.tick();
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let (wool, shears) = (obj(engine, "wool"), obj(engine, "shears"));
 
         let (nid, x, z) = sheep(engine);
         engine.harness_telejump(client.pid, x, 0, z + 1);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         shear(&mut client, nid);
         let mut said = Vec::new();
         for _ in 0..15 {
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -84,12 +84,12 @@ fn shear_takes_wool_with_shears_and_asks_for_them_without() {
             let (nid, x, z) = sheep(engine);
             engine.harness_telejump(client.pid, x, 0, z + 1);
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
             }
             client.packets();
             shear(&mut client, nid);
             for _ in 0..15 {
-                engine.cycle();
+                engine.tick();
             }
             if engine
                 .harness_player(client.pid)
@@ -117,7 +117,7 @@ fn a_2011_sheep_shears_to_its_own_shorn_sheep() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("shepherd2").expect("login");
-        engine.cycle();
+        engine.tick();
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let (wool, shears) = (obj(engine, "wool"), obj(engine, "shears"));
         let player = engine.harness_player_mut(client.pid).unwrap();
@@ -127,12 +127,12 @@ fn a_2011_sheep_shears_to_its_own_shorn_sheep() {
             let (nid, x, z) = sheep_of(engine, 1765);
             engine.harness_telejump(client.pid, x, 0, z + 1);
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
             }
             client.packets();
             shear(&mut client, nid);
             for _ in 0..15 {
-                engine.cycle();
+                engine.tick();
             }
             let got = engine
                 .harness_player(client.pid)
@@ -167,7 +167,7 @@ fn shear_until_wool(
 ) -> (Option<TypeId>, u32, Vec<String>) {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let (wool, shears) = (obj(engine, "wool"), obj(engine, "shears"));
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -187,12 +187,12 @@ fn shear_until_wool(
             .coord;
         engine.harness_telejump(client.pid, c.x(), 0, c.z() + 1);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         shear(&mut client, nid);
         for _ in 0..15 {
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()

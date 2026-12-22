@@ -39,7 +39,7 @@ fn player_holding(engine: &mut Engine, name: &str, items: &[u16]) -> HarnessClie
     engine.harness_reset();
     let client = engine.harness_login_returning(name).expect("login");
     engine.harness_telejump(client.pid, FIRE_TILE.0, 0, FIRE_TILE.1);
-    engine.cycle();
+    engine.tick();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let backpack = engine
         .harness_player_mut(client.pid)
@@ -186,13 +186,13 @@ fn eating_cave_nightshade_hurts_150_life_points() {
         player.stats.levels[3] = 99;
         player.stats.base_levels[3] = 99;
         life::set(player, 99 * life::SCALE);
-        engine.cycle();
+        engine.tick();
         let before = life::get(engine, client.pid);
         assert_eq!(before, 99 * life::SCALE);
         // The client puts an obj's iop4 on the slot's op 7.
         client.if_button(7, BACKPACK, 0, nightshade);
         for _ in 0..5 {
-            engine.cycle();
+            engine.tick();
         }
         let said = calls_for("mes");
         assert!(
@@ -217,7 +217,7 @@ fn eating_cave_nightshade_hurts_150_life_points() {
             .expect("continue button");
         client.resume_pausebutton(com, 0xFFFF);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(
             before - life::get(engine, client.pid),
@@ -242,7 +242,7 @@ fn a_bucket_of_water_pours_into_a_jug() {
         let mut client = player_holding(engine, "pourer", &[water.g2(), jug.g2()]);
         if_buttont(&mut client, (0, water.int()), (1, jug.int()));
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let backpack = engine
@@ -295,7 +295,7 @@ fn drop_runs_the_objs_own_op5_or_puts_it_down() {
 
         client.if_button(8, BACKPACK, 0, thistle);
         for _ in 0..2 {
-            engine.cycle();
+            engine.tick();
         }
         let said = calls_for("mes");
         assert!(
@@ -311,7 +311,7 @@ fn drop_runs_the_objs_own_op5_or_puts_it_down() {
 
         client.if_button(8, BACKPACK, 1, logs);
         for _ in 0..2 {
-            engine.cycle();
+            engine.tick();
         }
         assert!(
             empty(engine, client.pid, 1, logs.g2()),

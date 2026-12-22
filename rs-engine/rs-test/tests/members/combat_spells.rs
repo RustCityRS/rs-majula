@@ -96,7 +96,7 @@ fn cow(engine: &mut Engine) -> Nid {
 fn cast_at_cow(engine: &mut Engine, name: &str, spell: &Spell) -> Calls {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let nid = cow(engine);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -109,7 +109,7 @@ fn cast_at_cow(engine: &mut Engine, name: &str, spell: &Spell) -> Calls {
     // 289's single-combat check counts a fight as eight ticks from
     // `%lastcombat`, 0 for a new player: wait them out.
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.vars.set(COM_MAGICATTACK, VarValue::Int(100_000_000));
@@ -119,7 +119,7 @@ fn cast_at_cow(engine: &mut Engine, name: &str, spell: &Spell) -> Calls {
     npc.stats.levels[NpcStat::Hitpoints as usize] = 3000;
     let c = npc.pathing.coord;
     engine.harness_telejump(client.pid, c.x() - 2, 0, c.z());
-    engine.cycle();
+    engine.tick();
     client.packets();
 
     let errors_before = counters::get(&COUNTERS.script_errors);
@@ -128,7 +128,7 @@ fn cast_at_cow(engine: &mut Engine, name: &str, spell: &Spell) -> Calls {
     client.op_npc_t(nid, com(spell.com), 0xFFFF, TypeId::NULL);
     let mut calls = Calls::default();
     for tick in 0..10 {
-        engine.cycle();
+        engine.tick();
         calls.packets.extend(client.packets());
         if tick % 4 == 0 {
             client.send(ClientProt::NoTimeout, &[]);

@@ -112,7 +112,7 @@ fn a_player_logging_in_is_sent_all_six_slots_and_their_collection_boxes() {
                 &[(1, selling_coal()), (4, bought_scimitar())],
             )
             .expect("login");
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
 
         // Told after the welcome (7ErF1QfKE7o @ 345, 2011-03-15; wAtBnxSxgiA
@@ -158,7 +158,7 @@ fn a_slot_that_changes_while_online_goes_to_the_client_at_once() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("gelive").expect("login");
-        engine.cycle();
+        engine.tick();
         let said = rs_engine::harness::HarnessClient::game_messages(&client.packets());
         assert!(
             !said.iter().any(|(_, t)| t == WAITING),
@@ -167,7 +167,7 @@ fn a_slot_that_changes_while_online_goes_to_the_client_at_once() {
 
         let mut coal = selling_coal();
         assert!(engine.harness_stockmarket_set("gelive", 2, coal));
-        engine.cycle();
+        engine.tick();
         assert_eq!(
             server::stockmarket_slots(&client.packets()),
             vec![sent(2, &coal)]
@@ -184,7 +184,7 @@ fn a_slot_that_changes_while_online_goes_to_the_client_at_once() {
         offer.completed_gold = 228_000;
         coal.collect = [Some((COINS, 228_000)), None];
         assert!(engine.harness_stockmarket_set("gelive", 2, coal));
-        engine.cycle();
+        engine.tick();
         assert_eq!(
             server::stockmarket_slots(&client.packets()),
             vec![sent(2, &coal)]
@@ -196,7 +196,7 @@ fn a_slot_that_changes_while_online_goes_to_the_client_at_once() {
 
         // Collected and cleared: the slot goes back to empty.
         assert!(engine.harness_stockmarket_set("gelive", 2, StockSlot::default()));
-        engine.cycle();
+        engine.tick();
         assert_eq!(
             server::stockmarket_slots(&client.packets()),
             vec![sent(2, &StockSlot::default())]
@@ -212,7 +212,7 @@ fn what_a_script_takes_from_a_collection_box_stays_taken_after_logout() {
         let client = engine
             .harness_login_returning_stockmarket("gekeep", &[(4, bought_scimitar())])
             .expect("login");
-        engine.cycle();
+        engine.tick();
 
         // The scimitar is collected (as a script's inv_delslot would), the
         // change left.
@@ -224,7 +224,7 @@ fn what_a_script_takes_from_a_collection_box_stays_taken_after_logout() {
             .get_mut(&inv)
             .unwrap()
             .delete_slot(0);
-        engine.cycle();
+        engine.tick();
         let mut left = bought_scimitar();
         left.collect = [None, Some((COINS, 200))];
         assert_eq!(engine.harness_stockmarket(client.pid)[4], left);
@@ -248,7 +248,7 @@ fn what_a_script_takes_from_a_collection_box_stays_taken_after_logout() {
         let mut client = engine
             .harness_login_returning_stockmarket("gekeep", &[(4, row[4])])
             .expect("login");
-        engine.cycle();
+        engine.tick();
         assert_eq!(
             server::stockmarket_slots(&client.packets())[4],
             sent(4, &gone)
@@ -264,7 +264,7 @@ fn a_change_saves_the_player_on_the_next_tick() {
         let client = engine
             .harness_login_returning_stockmarket("gesave", &[(4, bought_scimitar())])
             .expect("login");
-        engine.cycle();
+        engine.tick();
         assert!(
             !engine.harness_stockmarket_save_due(client.pid),
             "showing the slots at login changes nothing"
@@ -272,7 +272,7 @@ fn a_change_saves_the_player_on_the_next_tick() {
 
         // A trade: the book has it already.
         assert!(engine.harness_stockmarket_set("gesave", 1, selling_coal()));
-        engine.cycle();
+        engine.tick();
         assert_eq!(engine.harness_stockmarket(client.pid)[1], selling_coal());
         assert!(
             !engine.harness_stockmarket_save_due(client.pid),
@@ -288,11 +288,11 @@ fn a_change_saves_the_player_on_the_next_tick() {
             .get_mut(&inv)
             .unwrap()
             .delete_slot(1);
-        engine.cycle();
+        engine.tick();
         assert!(engine.harness_stockmarket_save_due(client.pid));
-        engine.cycle();
+        engine.tick();
         assert!(!engine.harness_stockmarket_save_due(client.pid), "saved");
-        engine.cycle();
+        engine.tick();
         assert!(
             !engine.harness_stockmarket_save_due(client.pid),
             "nothing new"
@@ -325,7 +325,7 @@ fn a_trade_shown_on_the_tick_a_script_takes_from_the_box_keeps_the_take() {
         let client = engine
             .harness_login_returning_stockmarket("getake", &[(0, buying)])
             .expect("login");
-        engine.cycle();
+        engine.tick();
 
         // A script collects the 30 coal; then, the same tick, the book's
         // copy after 10 more were bought arrives, the 30 still in it.

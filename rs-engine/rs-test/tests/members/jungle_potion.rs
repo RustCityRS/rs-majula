@@ -168,7 +168,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -270,7 +270,7 @@ fn journal(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
     client.if_button(1, quest_list(), JUNGLE_POTION as u16, TypeId::NULL);
     let mut texts = Vec::new();
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         texts.extend(settexts(&client.packets()));
     }
     (0..10)
@@ -456,7 +456,7 @@ fn the_last_herb_completes_the_quest_with_2011s_scroll() {
         let xp = engine.harness_player(client.pid).unwrap().stats.xp[HERBLORE];
         let mut t = talk(engine, &mut client, &["Of course!"]);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             t.texts
                 .extend(settexts(&packets).into_iter().map(|(_, t)| t));

@@ -182,7 +182,7 @@ fn login_more(
         .harness_login_returning_at(name, from.0, from.1)
         .expect("login");
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
     }
     let player = engine.harness_player_mut(client.pid).unwrap();
     for stat in 0..levels {
@@ -213,7 +213,7 @@ fn walk(
     client.move_gameclick(to.0, to.1);
     let mut t = converse(engine, client, choices, 40);
     for _ in 0..12 {
-        engine.cycle();
+        engine.tick();
         t.packets.extend(client.packets());
     }
     t
@@ -223,7 +223,7 @@ fn walk(
 fn ticks(engine: &mut Engine, clients: &mut [&mut HarnessClient], n: usize) -> Track {
     (0..n)
         .map(|_| {
-            engine.cycle();
+            engine.tick();
             clients
                 .iter_mut()
                 .map(|c| (at(engine, c), c.packets()))
@@ -407,7 +407,7 @@ fn a_new_player_is_stopped_asked_and_leaves() {
         assert!(!any_guard_anim(&t.packets, EAST), "the guards wait");
         let mut t = converse(engine, &mut client, &[LEAVE], 20);
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
             t.packets.extend(client.packets());
         }
         assert!(t.said("What would you like to do?"), "{:?}", t.texts);

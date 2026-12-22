@@ -282,7 +282,7 @@ impl Engine {
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `fence`, `process_shutdown`, `cycle` after a fatal phase
+    /// **Called by:** `fence`, `process_shutdown`, `tick` after a fatal phase
     /// panic, and panic recovery in the input, player, info and output phases.
     /// **Calls:** `save_logout`, `remove_player`.
     pub fn emergency_remove_player(&mut self, pid: Pid) {

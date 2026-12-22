@@ -11,6 +11,7 @@ use rs_protocol::network::game::server::obj_add::ObjAdd;
 use rs_protocol::network::game::server::rebuild_normal::RebuildNormal;
 use rs_protocol::network::game::server::update_zone_full_follows::UpdateZoneFullFollows;
 use rs_protocol::network::game::server::update_zone_partial_follows::UpdateZonePartialFollows;
+use rs_util::Clock;
 use rs_ver::TypeId;
 use rs_vm::ComId;
 use rs_vm::engine::ScriptEngine;
@@ -79,7 +80,7 @@ impl ActivePlayer {
 
     /// Everything on the zones the client has loaded, as when it first
     /// loads one.
-    fn keyframe_zones(&mut self, zones: &ZoneMap, clock: u32) {
+    fn keyframe_zones(&mut self, zones: &ZoneMap, clock: Clock) {
         let origin_x = self.player.build_area.origin.zone_origin_x();
         let origin_z = self.player.build_area.origin.zone_origin_z();
         let user37 = self.player.uid.username37();

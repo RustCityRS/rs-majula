@@ -126,12 +126,12 @@ fn goblin_diplomacy_as_2011s_rework() {
             .harness_login_returning("gobdip_2011")
             .expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let (nid, x, y, z) = beside(engine, "general_bentnoze_red");
         engine.harness_telejump(client.pid, x, y, z);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
 
@@ -206,7 +206,7 @@ fn goblin_diplomacy_as_2011s_rework() {
                 "the minimap blacked out for the changing room, then back"
             );
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
             }
             assert_eq!(varp62(engine, &client), (stage, grubfoot), "after {colour}");
             let player = engine.harness_player(client.pid).unwrap();
@@ -250,7 +250,7 @@ fn goblin_mail_dyes_as_2011_says() {
             .harness_login_returning("gobdip_dyer")
             .expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         {
             let pack = engine
@@ -262,13 +262,13 @@ fn goblin_mail_dyes_as_2011_says() {
             pack.set(0, blue_dye, 1);
             pack.set(1, mail, 1);
         }
-        engine.cycle();
+        engine.tick();
         client.packets();
         // IF_BUTTONT: the dye (slot 0) on the mail (slot 1).
         client.if_button_t(BACKPACK, 0, blue_dye, BACKPACK, 1, mail);
         let mut said = Vec::new();
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -307,7 +307,7 @@ fn the_crate_behind_the_generals_hut_gives_goblin_mail() {
             .harness_login_returning("gobdip_crate")
             .expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let (loc, x, z) = (16559u16, 2959u16, 3514u16);
         let (sx, sz) = [(1i16, 0i16), (0, -1), (-1, 0), (0, 1)]
@@ -317,7 +317,7 @@ fn the_crate_behind_the_generals_hut_gives_goblin_mail() {
             .expect("a walkable tile beside the crate");
         engine.harness_telejump(client.pid, sx, 0, sz);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         client.op_loc(1, x, z, TypeId::new(loc));

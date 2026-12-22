@@ -12,7 +12,7 @@
 | **Version**         | 0.1.0                                                                                                             |
 | **Language**        | Rust, **edition 2024**, MSRV **1.95** (`stable` toolchain)                                                        |
 | **License**         | MIT                                                                                                               | |
-| **Execution model** | Single-threaded game loop — `Engine::cycle()` runs **13 ordered phases** every **600 ms**                         |
+| **Execution model** | Single-threaded game loop — `Engine::tick()` runs **13 ordered phases** every **600 ms**                         |
 | **Target scale**    | ~2,000 concurrent players per world node                                                                          |
 | **Protocol target** | RuneScape 2, **build 225** (circa 2004) — bit-for-bit compatible with the stock client and original cache content |
 | **Host**            | `tokio` async shell (network/DB/ether I/O) wrapping a single-threaded deterministic simulation                    |
@@ -52,7 +52,7 @@ each subsystem in depth, to cross-cutting engineering concerns, to reference mat
 
 - **Part I — Foundations & Motivation:** what the engine is, the design philosophy, and why it is written in Rust rather
   than reusing the TypeScript reference.
-- **Part II — Architecture & the Tick:** the crate graph and data flow, the 600 ms cycle, the thirteen phases, the
+- **Part II — Architecture & the Tick:** the crate graph and data flow, the 600 ms tick, the thirteen phases, the
   engine core, and the intrusive data structures beneath it.
 - **Part III — The Spatial World & Entities:** coordinates, zones, the four entity kinds, and collision/pathfinding.
 - **Part IV — The RuneScript Engine:** the virtual machine, the opcode instruction set, and the trigger/scheduling
@@ -103,7 +103,7 @@ This whitepaper is published in two forms:
 ### [Part II · Architecture & the Tick](docs/part-02-architecture-and-the-tick.md)
 
 - [4. System Architecture — Topology, Crate Graph & Data Flow](docs/part-02-architecture-and-the-tick.md#sec-04)
-- [5. The Game Tick — Cycle Orchestration](docs/part-02-architecture-and-the-tick.md#sec-05)
+- [5. The Game Tick — Phase Orchestration](docs/part-02-architecture-and-the-tick.md#sec-05)
 - [6. The Thirteen Phases in Detail](docs/part-02-architecture-and-the-tick.md#sec-06)
 - [7. The Engine Core — State Container, Registries & World Mutation](docs/part-02-architecture-and-the-tick.md#sec-07)
 - [8. Core Data Structures — Intrusive Lists & Open-Addressed Tables](docs/part-02-architecture-and-the-tick.md#sec-08)

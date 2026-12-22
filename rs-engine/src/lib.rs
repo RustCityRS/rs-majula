@@ -38,7 +38,7 @@ pub mod stockmarket;
 pub mod support;
 pub mod watch;
 
-pub use self::core::{CycleResult, Engine, LoginRequest, TickStats, init_collision, with_engine};
+pub use self::core::{Engine, LoginRequest, TickResult, TickStats, init_collision, with_engine};
 pub use active_player::mute_deadline;
 #[cfg(since_530)]
 pub use active_player::script_params;

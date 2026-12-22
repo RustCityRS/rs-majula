@@ -6,7 +6,7 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
 use tracing::error;
 
 impl Engine {
-    /// Processes the output phase of the engine tick cycle.
+    /// Processes the output phase of the engine tick.
     ///
     /// For each active player, within a panic-catching boundary, encodes
     /// and flushes all outbound data accumulated during the tick:
@@ -34,7 +34,7 @@ impl Engine {
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `Engine::cycle`
+    /// **Called by:** `Engine::tick`
     /// **Calls:** `player_info`, `npc_info`, `update_map`, `update_zones`,
     ///   `update_invs`, `update_stats`, `update_afk_zones`, `encode`
     pub(crate) fn outputs(&mut self) {

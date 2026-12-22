@@ -12,7 +12,7 @@ use rs_info::FocusKind;
 use rs_pack::cache::CacheStore;
 use rs_pack::cache::hunt::{HuntType, check_hunt_condition};
 use rs_pack::types::*;
-use rs_util::{Nid, ObjSerial};
+use rs_util::{Clock, Nid, ObjSerial};
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptNpc};
 use rs_vm::state::ExecutionState;
@@ -33,7 +33,7 @@ const NPC_PREFETCH_AHEAD: usize = 6;
 const NPC_DATA_PREFETCH_AHEAD: usize = 16;
 
 impl Engine {
-    /// Processes the NPC phase of the engine tick cycle.
+    /// Processes the NPC phase of the engine tick.
     ///
     /// For each active NPC, within a panic-catching boundary, executes the
     /// following sub-phases in order:
@@ -66,7 +66,7 @@ impl Engine {
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `Engine::cycle`
+    /// **Called by:** `Engine::tick`
     /// **Calls:** `npc_process_hunt`, `npc_consume_hunt_target`,
     ///   `npc_process_regen`, `npc_process_timers`, `npc_process_queue`,
     ///   `npc_process_movement_interaction`, `refresh_presence`
@@ -313,7 +313,7 @@ impl Engine {
         active.npc.active = true;
         active.npc.lifecycle_at = None;
         active.npc.state.delayed = false;
-        active.npc.state.delayed_until = 0;
+        active.npc.state.delayed_until = Clock::ZERO;
         active.npc.state.active_script = None;
 
         let npc_type = cache.npcs.get_by_id(active.npc.base_type);
@@ -683,7 +683,7 @@ impl Engine {
         let engine = engine();
         let params = engine.params();
         let objs = engine.objs();
-        let clock = engine.clock as i32;
+        let clock = engine.clock.int();
 
         for zx in ((center_zx - radius)..=(center_zx + radius)).rev() {
             for zz in ((center_zz - radius)..=(center_zz + radius)).rev() {

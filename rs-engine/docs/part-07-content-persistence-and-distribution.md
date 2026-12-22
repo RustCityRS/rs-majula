@@ -16,7 +16,7 @@
 The `rs-pack` crate is the content layer of rs-engine: it owns the *offline* toolchain that converts a directory of
 human-readable source files (config text, RuneScript, `.jm2` maps, `.mid` music, models, sprites) into the binary JAG
 archives a 2004-era RuneScape client downloads, and the *online* runtime structures (`CacheStore` + `ScriptProvider`)
-that the tick loop queries millions of times per cycle. Unlike the classic LostCity/2004scape server — which keeps the
+that the tick loop queries millions of times per tick. Unlike the classic LostCity/2004scape server — which keeps the
 packer (a separate Node/Java tool) and the runtime cache strictly apart, persisting intermediate `.dat`/`.idx` files to
 disk — rs-engine fuses both into a single Rust process. `pack_all` compiles everything *in memory* and hands the engine
 a `Box<CacheStore>` plus a `ScriptProvider` directly. There is no on-disk cache the server reads at boot; the cache *is*
@@ -89,7 +89,7 @@ a readable message — a deliberate choice because the build *panics* on any mal
 errors (panics are caught and surfaced with the offending file/code). This is the "fail loud at pack time" philosophy
 that keeps invalid data out of the running world. Note: this build-time parallelism does not violate the single-threaded
 tick invariant — it happens before the engine starts and during hot-reload on a `spawn_blocking` thread, never inside
-`Engine::cycle()`.
+`Engine::tick()`.
 
 **JAG assembly.** Text configs produce *two* outputs per type: a server-side `.dat`/`.idx` (rich, server-only fields)
 and an optional client-side `.dat`/`.idx` (only the subset the client needs). `assemble_config_jag` (
@@ -399,7 +399,7 @@ is sound only under rs-engine's iron single-threaded invariant: the engine runs 
 `reload_assets` is invoked from that same task, and the cache is never read concurrently (`unsafe impl Send for Engine`,
 lines 416-420, documents this). The reload itself is produced off-thread: in debug builds `reload_coordinator` (
 `rs-server/src/main.rs:614-672`) watches `content/` and runs `pack_all` on a `spawn_blocking` thread, sending
-`(Box<CacheStore>, ScriptProvider)` back to the world tick, which applies the swap between cycles (lines 718-722). The
+`(Box<CacheStore>, ScriptProvider)` back to the world tick, which applies the swap between ticks (lines 718-722). The
 net effect is live editing of configs *and* RuneScript with zero downtime — a developer-experience win the
 disk-cache-based reference server cannot match without a restart and JS5 re-handshake.
 
@@ -412,7 +412,7 @@ sequenceDiagram
   FS->>BG: change detected / manual trigger
   BG->>BG: pack_all(content) → (Box<CacheStore>, ScriptProvider)
   BG->>Tick: send via reload_rx
-  Note over Tick: between cycles
+  Note over Tick: between ticks
   Tick->>Tick: reload_assets()
   Tick->>Refs: drop_in_place(cache_ptr), write(*new_store)
   Tick->>Tick: self.scripts = new_scripts
@@ -728,7 +728,7 @@ verification, followed by (c) the profile load. `PendingLogin` (`src/engine.rs:1
 pub struct PendingLogin {
     pub user37: u64,
     pub request: LoginRequest,
-    pub clock: u64,
+    pub clock: Clock,
     pub ether_allowed: bool,
     pub auth_ok: bool,
     pub profile: Option<Option<PlayerProfile>>,
@@ -825,7 +825,7 @@ profile and a `save_binary` fallback blob:
 
 **Autosave** (`src/phases/autosave.rs`) does two things each tick. First, *unconditionally* every tick it increments
 `playtime` for every non-bot active player (`:32-38`) — so playtime is accurate to the tick regardless of save cadence.
-Second, when `clock.is_multiple_of(250) && clock != 0` (`:40`), it iterates `player_list.processing`, skips bots (
+Second, when `clock.is_multiple_of(AUTOSAVE_INTERVAL) && clock != Clock::ZERO` (`phases/autosave.rs`), it iterates `player_list.processing`, skips bots (
 `:47-49`), and for each real player extracts + serializes + sends `DbRequest::Save` (`:50-59`). Bots are never persisted
 in any path — they are ephemeral.
 
@@ -836,8 +836,8 @@ The save happens *after* the logout script runs, so any script-driven state muta
 is captured.
 
 **Emergency removal** (`emergency_remove_player`, `src/engine.rs:1996-2018`) is the panic safety net. The tick loop
-wraps every phase in `catch_unwind` (`src/engine.rs:571-580`); if a phase panics, `fatal` is set and after the cycle
-every player is emergency-removed (`:597-604`). `emergency_remove_player` saves the profile (best-effort) and notifies
+wraps every phase in `catch_unwind` (`src/core/tick.rs`); if a phase panics, `fatal` is set and after the tick
+the engine removes every player and returns `TickResult::Fatal`. `emergency_remove_player` saves the profile (best-effort) and notifies
 Ether before `remove_player`, so a per-player panic does not cost the player their progress. This depends on the release
 profile keeping `panic = "unwind"` so `catch_unwind` can actually intercept.
 
@@ -922,8 +922,8 @@ no separate registration step — the first successful credential for a name cla
 
 Persistence touches several subsystems by design:
 
-- **Tick loop ordering** (`src/engine.rs:582-595`): the relevant phases run in the order
-  `logouts → autosave → logins → ether → saves` within a single cycle. Because `logins` runs *before* `ether` and
+- **Tick loop ordering** (`src/core/tick.rs`): the relevant phases run in the order
+  `logouts → autosave → logins → ether → saves` within a single tick. Because `logins` runs *before* `ether` and
   `saves`, a login request issued this tick has its async replies processed in the *same* tick if they have already
   arrived, minimising login latency. `saves` draining DB responses after `logins` means an `AuthResponse`/`LoadResponse`
   that landed before the tick is consumed promptly.
@@ -1286,7 +1286,7 @@ TCP segmentation and coalescing.
 
 Inbound ether messages are applied to game state in the **8th of the 13 tick
 phases**, `Engine::ether` (`phases/ether.rs:40-139`), invoked from
-`Engine::cycle` between `logins` and `saves` (`engine.rs:588-590`). Its placement
+`Engine::tick` between `logins` and `saves` (`core/tick.rs`). Its placement
 *after* `logins` in the same tick is significant: a `LoginCheck` sent during the
 `logins` phase cannot possibly have a response yet this tick, but a response
 parked from a *previous* tick is consumed here, and `EtherReconnected` recovery
@@ -1405,7 +1405,7 @@ each time a piece arrives.
 pub struct PendingLogin {
     pub user37: u64,
     pub request: LoginRequest,
-    pub clock: u64,
+    pub clock: Clock,
     pub ether_allowed: bool,                    // gated by ether LoginCheckResponse
     pub auth_ok: bool,                          // gated by DB Authenticate
     pub profile: Option<Option<PlayerProfile>>, // gated by DB Load

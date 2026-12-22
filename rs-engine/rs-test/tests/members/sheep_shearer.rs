@@ -99,7 +99,7 @@ fn beside(engine: &Engine, kind: u16, (x, z): (u16, u16)) -> (Nid, u16, u16) {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -140,7 +140,7 @@ fn talk_to_fred(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str
     let (nid, x, z) = beside(engine, fred.g2(), (3190, 3273));
     engine.harness_telejump(client.pid, x, 0, z);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     talk_to(client, nid);
@@ -163,7 +163,7 @@ fn shear_a_black_sheep(
         let (nid, x, z) = beside(engine, black.g2(), (3200, 3268));
         engine.harness_telejump(client.pid, x, 0, z);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         op_npc1(client, nid);
@@ -185,7 +185,7 @@ fn fred_s_job_from_taking_it_to_his_pay() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("shearer").expect("login");
-        engine.cycle();
+        engine.tick();
         let backpack = inv(engine, "inv");
         let bank = inv(engine, "bank");
         let sheep = varp(engine, "sheep");
@@ -264,7 +264,7 @@ fn fred_s_job_from_taking_it_to_his_pay() {
             .position(|i| i.as_ref().is_some_and(|i| i.obj == black_wool))
             .expect("the black wool") as i32;
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         use_on(&mut client, black_wool.g2(), slot, WHEEL);
@@ -418,7 +418,7 @@ fn every_branch(engine: &mut Engine, stage: i32, thing: bool, balls: u16) -> usi
                 .harness_login_returning("fred_visitor")
                 .expect("login");
             for _ in 0..10 {
-                engine.cycle();
+                engine.tick();
             }
             let (nid, x, z) = beside(engine, fred.g2(), (3190, 3273));
             engine.harness_telejump(client.pid, x, 0, z);
@@ -430,7 +430,7 @@ fn every_branch(engine: &mut Engine, stage: i32, thing: bool, balls: u16) -> usi
                 pack.set(slot, ball, 1);
             }
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
             }
             client.packets();
             talk_to(&mut client, nid);
@@ -495,7 +495,7 @@ fn the_black_wool_s_destroy_lines() {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("woolbin").expect("login");
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         let backpack = inv(engine, "inv");
         for (name, line) in [
@@ -505,13 +505,13 @@ fn the_black_wool_s_destroy_lines() {
             let o = obj(engine, name);
             let player = engine.harness_player_mut(client.pid).unwrap();
             player.invs.get_mut(&backpack).unwrap().set(0, o, 1);
-            engine.cycle();
+            engine.tick();
             client.packets();
             // The client puts an obj's iop5 (Destroy) on the slot's op 8 (held_ops.rs).
             client.if_button(8, BACKPACK, 0, o);
             let mut set = Vec::new();
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
                 set.extend(settexts(&client.packets()));
             }
             let message = com("confirm_destroy:destroy_message") as u32;
@@ -548,12 +548,12 @@ fn the_thing_will_not_talk() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("thingtalk").expect("login");
-        engine.cycle();
+        engine.tick();
         let thing = npc(engine, "sheep_shearer_the_thing");
         let (nid, x, z) = beside(engine, thing.g2(), (3199, 3267));
         engine.harness_telejump(client.pid, x, 0, z);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         client.op_npc(3, nid);
@@ -576,7 +576,7 @@ fn fred_s_stile_climbs_both_ways() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("stileman").expect("login");
-        engine.cycle();
+        engine.tick();
         let stile = engine
             .cache
             .locs
@@ -590,12 +590,12 @@ fn fred_s_stile_climbs_both_ways() {
         for (from, to) in [((3197, 3275), (3197, 3278)), ((3197, 3278), (3197, 3275))] {
             engine.harness_telejump(client.pid, from.0, 0, from.1);
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
             }
             client.packets();
             client.op_loc(1, 3197, 3276, stile);
             for _ in 0..10 {
-                engine.cycle();
+                engine.tick();
             }
             client.packets();
             assert_eq!(at(engine, &client), to, "from {from:?}");

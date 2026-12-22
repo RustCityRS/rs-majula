@@ -78,7 +78,7 @@ fn to_sir_amik(engine: &mut Engine, client: &HarnessClient) -> Nid {
     let (sx, sz) = beside(x, z, y);
     engine.harness_telejump(client.pid, sx, y, sz);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     nid
 }
@@ -102,7 +102,7 @@ fn black_knights_fortress_as_2011_had_it() {
         engine.harness_reset();
         let mut client: HarnessClient = engine.harness_login_returning("bkf_2011").expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         engine
             .harness_player_mut(client.pid)
@@ -150,7 +150,7 @@ fn black_knights_fortress_as_2011_had_it() {
         // A wall decoration (shape 5, angle 2) on its tile's east wall: listened at from its tile.
         engine.harness_telejump(client.pid, x, level, z);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         client.op_loc(1, x, z, TypeId::new(loc));
@@ -177,7 +177,7 @@ fn black_knights_fortress_as_2011_had_it() {
             .unwrap()
             .set(5, cabbage, 1);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         client.op_loc_t(x, z, TypeId::new(loc), BACKPACK, 5, cabbage);
@@ -208,7 +208,7 @@ fn black_knights_fortress_as_2011_had_it() {
         let mut reward = converse(engine, &mut client, &[], 400);
         // The scroll opens from the queue after the last box.
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             reward
                 .texts
                 .extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
@@ -224,7 +224,7 @@ fn black_knights_fortress_as_2011_had_it() {
             assert!(reward.said(line), "2011 shows {line:?}; {:?}", reward.texts);
         }
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(spy(engine, &client), 4, "complete");
         let pack = engine

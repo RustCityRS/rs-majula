@@ -52,7 +52,7 @@ fn visitor(engine: &mut Engine, name: &str, id: u16, stage: i32) -> (HarnessClie
     engine.harness_reset();
     let (nid, x, z) = npc(engine, id);
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     // A tile one step from the npc reaches, so no wall stands between them (npcs wander).
     let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
@@ -78,17 +78,17 @@ fn visitor(engine: &mut Engine, name: &str, id: u16, stage: i32) -> (HarnessClie
         .vars
         .set(varp.g2(), VarValue::Int(stage));
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     (client, nid)
 }
 
-/// Cycles `n` ticks: the game messages said.
+/// Advances `n` ticks: the game messages said.
 fn run(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -259,7 +259,7 @@ fn sedridor_takes_the_notes_and_returns_the_talisman() {
         }
         let mut scroll = talk.texts.clone();
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
             scroll.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
         }
         // 2011's scroll (2011-05-15 NBvmMylvOY8, 459s), its reward wrapped after "Runecrafting".
@@ -367,7 +367,7 @@ fn aubury_takes_the_package_and_teleports_the_player_back() {
                 assert!(talk.said(line), "2011 shows {line:?}; {:?}", talk.texts);
             }
             for _ in 0..10 {
-                engine.cycle();
+                engine.tick();
             }
             let player = engine.harness_player(client.pid).unwrap();
             let pack = player.invs.get(&inv).unwrap();

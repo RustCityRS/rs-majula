@@ -41,7 +41,7 @@ fn next_to(x: u16, level: u8, z: u16) -> (u16, u16) {
 
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) {
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         client.packets();
     }
 }
@@ -69,7 +69,7 @@ fn take_each(engine: &mut Engine, spawns: &[(&str, u32, u16, u8, u16)]) {
         let mut client = engine
             .harness_login_returning(&format!("spawn_{x}_{z}"))
             .expect("login");
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, bx, level, bz);
         ticks(engine, &mut client, 3);
         client.op_obj(3, x, z, obj);
@@ -175,13 +175,13 @@ fn the_chaos_temple_wine_can_be_stolen_again() {
         let (x, z) = (2930, 3515);
         let (bx, bz) = stand_for(x, 0, z);
         let mut client = engine.harness_login_returning("wine_thief").expect("login");
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, bx, 0, bz);
         ticks(engine, &mut client, 3);
         client.op_obj(3, x, z, wine);
         let mut said = Vec::new();
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
             said.extend(HarnessClient::game_messages(&client.packets()));
         }
         assert!(

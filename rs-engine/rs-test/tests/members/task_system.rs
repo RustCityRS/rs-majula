@@ -78,7 +78,7 @@ fn login(engine: &mut Engine, name: &str) -> HarnessClient {
         .harness_login_returning_at(name, 3222, 3218)
         .expect("login");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -145,13 +145,13 @@ fn finishing_cooks_assistant_completes_its_task() {
             .expect("a tile beside the Cook");
         engine.harness_telejump(client.pid, sx, y, sz);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         talk_to(&mut client, nid);
         let mut talk = converse(engine, &mut client, &[], 400);
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
             talk.messages.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -201,7 +201,7 @@ fn five_plantation_bananas_complete_five_a_day() {
             .expect("a walkable tile in the plantation");
         engine.harness_telejump(client.pid, sx, 0, sz);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         let mut messages = Vec::new();
@@ -216,7 +216,7 @@ fn five_plantation_bananas_complete_five_a_day() {
             client.op_loc(1, x, z, TypeId::from_int(2073));
             let mut these = Vec::new();
             for _ in 0..25 {
-                engine.cycle();
+                engine.tick();
                 these.extend(
                     HarnessClient::game_messages(&client.packets())
                         .into_iter()

@@ -74,7 +74,7 @@ fn mine(rock: (u16, u16, u16), depleted: u16, ore: &str, level: u16, exp: i32, s
         let mut client = engine
             .harness_login_returning(&format!("miner{}", rock.0))
             .expect("login");
-        engine.cycle();
+        engine.tick();
         // Beside the rock, on a tile with no loc or blocked floor: the swamp
         // mines' rocks stand in clusters at the water's edge.
         let (sx, sz) = [(0, 1), (1, 0), (0, -1), (-1, 0)]
@@ -95,7 +95,7 @@ fn mine(rock: (u16, u16, u16), depleted: u16, ore: &str, level: u16, exp: i32, s
         let xp = player.stats.xp[MINING];
         #[cfg(since_647)]
         let counter = player.vars.get(XP_COUNTER).as_int();
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         click(&mut client, rock);
@@ -111,7 +111,7 @@ fn mine(rock: (u16, u16, u16), depleted: u16, ore: &str, level: u16, exp: i32, s
             if tick % 20 == 19 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -156,7 +156,7 @@ fn mine(rock: (u16, u16, u16), depleted: u16, ore: &str, level: u16, exp: i32, s
         click(&mut client, (depleted, rock.1, rock.2));
         let mut answer = None;
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             if let Some((_, t)) = HarnessClient::game_messages(&client.packets()).pop() {
                 answer = Some(t);
                 break;

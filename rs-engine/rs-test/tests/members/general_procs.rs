@@ -56,10 +56,10 @@ fn developer(engine: &mut Engine, name: &str) -> HarnessClient {
         .harness_player_mut(client.pid)
         .unwrap()
         .staff_mod_level = StaffModLevel::Maintainer;
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, HOME.0, 0, HOME.1);
     for _ in 0..12 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -90,11 +90,11 @@ fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
     (c.x(), c.z())
 }
 
-/// Cycles `n` ticks and returns the packets sent meanwhile.
+/// Advances `n` ticks and returns the packets sent meanwhile.
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<(u16, Vec<u8>)> {
     let mut packets = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     packets

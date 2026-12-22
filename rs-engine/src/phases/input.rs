@@ -2,7 +2,7 @@ use crate::active_player::{ActivePlayer, EnginePlayer};
 use crate::core::{Engine, engine, engine_mut};
 use crate::handlers::client_cheat::bot_tick;
 use crate::phases::shared::{EntityId, panic_message};
-use rs_util::Pid;
+use rs_util::{Clock, Pid};
 use rs_vm::engine::ScriptPlayer;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use tracing::error;
@@ -17,7 +17,7 @@ const AFK_CHANCE1: f64 = 1f64 / (120f64 / 5f64);
 const AFK_CHANCE2: f64 = 1f64 / (60f64 / 5f64);
 
 impl Engine {
-    /// Processes the input phase of the engine tick cycle.
+    /// Processes the input phase of the engine tick.
     ///
     /// For each active player, within a panic-catching boundary:
     ///
@@ -42,7 +42,7 @@ impl Engine {
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `Engine::cycle`
+    /// **Called by:** `Engine::tick`
     /// **Calls:** `check_afk`, `ActivePlayer::decode`, `post_process`,
     ///   `refresh_presence`
     pub(crate) fn inputs(&mut self) {
@@ -123,7 +123,7 @@ impl Engine {
     ///
     /// * Sets `active.player.afk_event_ready` to `true` or `false`.
     #[inline(always)]
-    fn check_afk(clock: u32, active: &mut ActivePlayer) {
+    fn check_afk(clock: Clock, active: &mut ActivePlayer) {
         if clock.is_multiple_of(500) {
             let chance = if active.player.zones_afk() {
                 AFK_CHANCE2

@@ -44,7 +44,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
 fn messages(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -80,7 +80,7 @@ fn cleaning_and_brewing_on_2011s_herbs() {
 
         engine.harness_reset();
         let mut client = engine.harness_login_returning("herbalist").expect("login");
-        engine.cycle();
+        engine.tick();
         let player = engine.harness_player_mut(client.pid).unwrap();
         // Level 3, which guam needs: 174 xp, in tenths, so xp gained keeps it.
         player.stats.xp[HERBLORE] = 1740;
@@ -93,7 +93,7 @@ fn cleaning_and_brewing_on_2011s_herbs() {
         let xp = player.stats.xp[HERBLORE];
         #[cfg(since_647)]
         let counted = player.vars.get(XP_COUNTER).as_int();
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         // Clean: the herb is cleaned in its slot, for 2.5 xp, in silence.
@@ -159,16 +159,16 @@ fn drinking_an_antifire_resists_dragonfire_for_600_ticks() {
 
         engine.harness_reset();
         let mut client = engine.harness_login_returning("drinker").expect("login");
-        engine.cycle();
+        engine.tick();
         let player = engine.harness_player_mut(client.pid).unwrap();
         player.invs.get_mut(&inv).unwrap().set(0, four, 1);
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         // Drink, op1 on the backpack.
         client.if_button(1, BACKPACK, 0, four);
         let said = messages(engine, &mut client, 1);
-        let drunk_at = engine.clock as i32;
+        let drunk_at = engine.clock;
         let player = engine.harness_player(client.pid).unwrap();
         assert!(
             player.invs.get(&inv).unwrap().has_at(0, three),
@@ -176,7 +176,7 @@ fn drinking_an_antifire_resists_dragonfire_for_600_ticks() {
         );
         let until = player.vars.get(resist.g2()).as_int();
         assert!(
-            (595..=600).contains(&(until - drunk_at)),
+            (595..=600).contains(&(until - drunk_at.int())),
             "dragonresist {until} at clock {drunk_at}"
         );
         let said: Vec<String> = said

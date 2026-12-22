@@ -17,13 +17,13 @@ fn the_manor_garden_s_vines_hit_for_10_or_20() {
         let mut client: HarnessClient = engine
             .harness_login_returning("manor_walker")
             .expect("login");
-        engine.cycle();
+        engine.tick();
         // Level 99 Constitution and 990 life points, so the vines do not kill.
         let player = engine.harness_player_mut(client.pid).unwrap();
         player.stats.levels[3] = 99;
         player.stats.base_levels[3] = 99;
         life::set(player, 99 * life::SCALE);
-        engine.cycle();
+        engine.tick();
         let walkable = (3112..3120)
             .flat_map(|x| (3336..3344).map(move |z| (x, z)))
             .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
@@ -33,7 +33,7 @@ fn the_manor_garden_s_vines_hit_for_10_or_20() {
         let mut hits = Vec::new();
         let mut last = life::get(engine, client.pid);
         for _ in 0..40 {
-            engine.cycle();
+            engine.tick();
             client.packets();
             let now = life::get(engine, client.pid);
             if now < last {

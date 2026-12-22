@@ -12,7 +12,7 @@ use rs_grid::mapsquare_coord::MapsquareCoordGrid;
 use rs_grid::{CoordGrid, ZoneCoordGrid};
 use rs_pack::cache::CacheStore;
 use rs_pack::types::{BlockWalk, LocAngle, LocShape};
-use rs_util::{LocSerial, Pid, RegionUid};
+use rs_util::{Clock, LocSerial, Pid, RegionUid};
 use rs_vm::ScriptError;
 use rsmod::rsmod::flag::zone_flag::ZoneFlag;
 use rustc_hash::FxHashMap;
@@ -181,7 +181,7 @@ pub struct Region {
     templates: Box<[u32]>,
     statics: FxHashMap<(i16, i16), Vec<(CoordGrid, LocSerial)>>,
     spill: u16,
-    seen: u32,
+    seen: Clock,
     entered: bool,
 }
 
@@ -206,7 +206,7 @@ impl Region {
 struct Slot {
     region: Option<Region>,
     generation: u32,
-    freed: Option<u32>,
+    freed: Option<Clock>,
 }
 
 /// Every slot of region space and the last one each size handed out. Each
@@ -288,7 +288,7 @@ impl Regions {
     /// Takes the next free slot after the last one its size handed out, for
     /// a region of `levels` levels and `east` x `north` zones: a small one if
     /// it fits, else a large one.
-    fn allocate(&mut self, levels: u8, east: u16, north: u16, clock: u32) -> Option<RegionUid> {
+    fn allocate(&mut self, levels: u8, east: u16, north: u16, clock: Clock) -> Option<RegionUid> {
         let small = SMALL.tiles >> 3;
         let (layout, size) = if east > small || north > small {
             (&LARGE, 1)
@@ -636,7 +636,7 @@ impl Engine {
                 let column = (x as i16 - spill as i16, z as i16 - spill as i16);
                 for (coord, serial) in region.statics.remove(&column).into_iter().flatten() {
                     let (x, y, z) = (coord.x(), coord.y(), coord.z());
-                    if let Some(zone) = self.zones.zones.get_mut(&ZoneCoordGrid::new(x, y, z))
+                    if let Some(zone) = self.zones.raw_mut().get_mut(&ZoneCoordGrid::new(x, y, z))
                         && let Some(index) = zone
                             .locs
                             .iter()
@@ -849,8 +849,7 @@ impl Engine {
                 }
                 let (tx, tz) = tile(x, z);
                 for level in 0..4 {
-                    let Some(zone) = self.zones.zones.get(&ZoneCoordGrid::new(tx, level, tz))
-                    else {
+                    let Some(zone) = self.zones.zone(tx, level, tz) else {
                         continue;
                     };
                     for loc in zone.locs.iter().filter(|loc| loc.visible()) {
@@ -970,8 +969,10 @@ impl Engine {
         for level in 0..4 {
             for zone_x in 0..span {
                 for zone_z in 0..span {
-                    let coord = ZoneCoordGrid::new(wx + (zone_x << 3), level, wz + (zone_z << 3));
-                    if let Some(zone) = self.zones.zones.get(&coord) {
+                    if let Some(zone) =
+                        self.zones
+                            .zone(wx + (zone_x << 3), level, wz + (zone_z << 3))
+                    {
                         pids.extend_from_slice(&zone.players);
                         nids.extend_from_slice(&zone.npcs);
                     }
@@ -1008,7 +1009,7 @@ impl Engine {
             for zone_x in 0..span {
                 for zone_z in 0..span {
                     let coord = ZoneCoordGrid::new(wx + (zone_x << 3), level, wz + (zone_z << 3));
-                    if let Some(zone) = self.zones.zones.get_mut(&coord) {
+                    if let Some(zone) = self.zones.raw_mut().get_mut(&coord) {
                         zone.locs.clear();
                         zone.objs.clear();
                         zone.reset();
@@ -1073,7 +1074,7 @@ impl Engine {
     /// despawned from them.
     pub(crate) fn drop_region_zones(&mut self) {
         for coord in self.dropped_zones.drain(..) {
-            self.zones.zones.remove(&coord);
+            self.zones.raw_mut().remove(&coord);
         }
     }
 }
@@ -1262,7 +1263,7 @@ mod tests {
     #[test]
     fn source_inverts_the_rotation() {
         let mut regions = Regions::default();
-        let uid = regions.allocate(4, 16, 16, 0).unwrap();
+        let uid = regions.allocate(4, 16, 16, Clock::ZERO).unwrap();
         let slot = uid.slot() as usize;
         let (ox, oz, _) = bounds(slot);
         for rotation in 0..4 {
@@ -1284,11 +1285,11 @@ mod tests {
     #[test]
     fn a_region_too_wide_for_a_small_slot_takes_a_large_one() {
         let mut regions = Regions::default();
-        let small = regions.allocate(1, 16, 16, 0).unwrap();
+        let small = regions.allocate(1, 16, 16, Clock::ZERO).unwrap();
         assert!((small.slot() as usize) < SMALL_SLOTS);
-        let wide = regions.allocate(1, 17, 1, 0).unwrap();
+        let wide = regions.allocate(1, 17, 1, Clock::ZERO).unwrap();
         assert!((wide.slot() as usize) >= SMALL_SLOTS);
-        let long = regions.allocate(4, 1, 40, 0).unwrap();
+        let long = regions.allocate(4, 1, 40, Clock::ZERO).unwrap();
         assert!((long.slot() as usize) >= SMALL_SLOTS);
         let region = regions.get(long).unwrap();
         assert_eq!(
@@ -1297,7 +1298,7 @@ mod tests {
         );
     }
 
-    fn free(regions: &mut Regions, slot: usize, clock: u32) {
+    fn free(regions: &mut Regions, slot: usize, clock: Clock) {
         regions.slots[slot].region = None;
         regions.slots[slot].freed = Some(clock);
     }
@@ -1306,27 +1307,35 @@ mod tests {
     fn slots_go_round_past_ones_in_use_or_in_quarantine() {
         let mut regions = Regions::default();
         let lap: Vec<_> = (0..SMALL_SLOTS)
-            .map(|_| regions.allocate(1, 1, 1, 0).unwrap())
+            .map(|_| regions.allocate(1, 1, 1, Clock::ZERO).unwrap())
             .collect();
         assert!(
             lap.iter()
                 .enumerate()
                 .all(|(slot, uid)| uid.slot() as usize == slot)
         );
-        let large = regions.allocate(1, 17, 1, 0).unwrap();
+        let large = regions.allocate(1, 17, 1, Clock::ZERO).unwrap();
         assert_eq!(large.slot() as usize, SMALL_SLOTS);
-        assert!(regions.allocate(1, 1, 1, 0).is_none());
+        assert!(regions.allocate(1, 1, 1, Clock::ZERO).is_none());
 
-        free(&mut regions, 1, 10);
-        free(&mut regions, 2, 10);
-        assert!(regions.allocate(1, 1, 1, 9 + QUARANTINE).is_none());
-        let reused = regions.allocate(1, 1, 1, 10 + QUARANTINE).unwrap();
+        free(&mut regions, 1, Clock::new(10));
+        free(&mut regions, 2, Clock::new(10));
+        assert!(
+            regions
+                .allocate(1, 1, 1, Clock::new(9) + QUARANTINE)
+                .is_none()
+        );
+        let reused = regions
+            .allocate(1, 1, 1, Clock::new(10) + QUARANTINE)
+            .unwrap();
         assert_eq!(reused.slot(), 1);
         assert_ne!(reused, lap[1]);
         assert!(regions.get(lap[1]).is_none());
 
-        free(&mut regions, 1, 20);
-        let next = regions.allocate(1, 1, 1, 20 + QUARANTINE).unwrap();
+        free(&mut regions, 1, Clock::new(20));
+        let next = regions
+            .allocate(1, 1, 1, Clock::new(20) + QUARANTINE)
+            .unwrap();
         assert_eq!(next.slot(), 2, "the freed slot behind it waits a lap");
     }
 }

@@ -29,10 +29,10 @@ fn coord(engine: &Engine, pid: Pid) -> (u16, u8, u16) {
 fn climber(engine: &mut Engine, name: &str, x: u16, y: u8, z: u16) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, x, y, z);
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -47,7 +47,7 @@ fn the_cook_s_cellar_ladder_climbs_back_to_the_kitchen() {
         let mut client = climber(engine, "cellarman", 3209, 0, 3217);
         op_loc1(&mut client, 36687, 3209, 3216);
         for _ in 0..8 {
-            engine.cycle();
+            engine.tick();
         }
         let (x, _, z) = coord(engine, client.pid);
         assert!(z > 9600, "in the cellar: at {x},{z}");
@@ -55,7 +55,7 @@ fn the_cook_s_cellar_ladder_climbs_back_to_the_kitchen() {
         // Up 2011's ladder 29355 at 3209,9616: 6400 north, by its default.
         op_loc1(&mut client, 29355, 3209, 9616);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let (x, y, z) = coord(engine, client.pid);
         assert!(z < 6400 && y == 0, "back in the kitchen: at {x},{y},{z}");
@@ -73,7 +73,7 @@ fn lumbridge_castle_s_2011_staircase_climbs_a_floor() {
         let mut client = climber(engine, "stairman", 3205, 0, 3209);
         op_loc1(&mut client, 36773, 3204, 3207);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let (_, y, _) = coord(engine, client.pid);
         assert_eq!(y, 1, "on the first floor");
@@ -91,7 +91,7 @@ fn climb_asks_for_a_direction_on_lumbridges_middle_ladder_and_stairs() {
                 let mut client = climber(engine, "climber", stand_x, 1, stand_z);
                 op_loc1(&mut client, loc, x, z);
                 for _ in 0..8 {
-                    engine.cycle();
+                    engine.tick();
                 }
                 let player = engine.harness_player(client.pid).unwrap();
                 assert_eq!(player.modal_chat, Some(iface("multi2")), "loc {loc}");
@@ -100,7 +100,7 @@ fn climb_asks_for_a_direction_on_lumbridges_middle_ladder_and_stairs() {
 
                 client.resume_pausebutton(com(button), u16::MAX);
                 for _ in 0..8 {
-                    engine.cycle();
+                    engine.tick();
                 }
                 assert_eq!(coord(engine, client.pid), (x, floor, z), "loc {loc}");
             }
@@ -117,7 +117,7 @@ fn etceteria_castle_s_2011_spiral_stairs_climb_as_289_s() {
         let mut client = climber(engine, "etceteria", 2613, 0, 3866);
         op_loc1(&mut client, 1738, 2613, 3867);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(
             coord(engine, client.pid),
@@ -129,7 +129,7 @@ fn etceteria_castle_s_2011_spiral_stairs_climb_as_289_s() {
         let mut client = climber(engine, "etceteria2", 2615, 1, 3867);
         op_loc1(&mut client, 1740, 2614, 3867);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(
             coord(engine, client.pid),
@@ -147,7 +147,7 @@ fn miscellania_castle_s_stairs_climb_up() {
         let mut client = climber(engine, "miscellania", 2505, 1, 3847);
         op_loc2(&mut client, 1743, 2505, 3848);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let (_, y, _) = coord(engine, client.pid);
         assert_eq!(y, 2, "a floor up");

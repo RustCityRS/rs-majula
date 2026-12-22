@@ -82,12 +82,12 @@ fn taverley_and_burthorpe_npcs_answer_every_branch() {
                         .harness_login_returning("taverley_visitor")
                         .expect("login");
                     for _ in 0..10 {
-                        engine.cycle();
+                        engine.tick();
                     }
                     let (nid, x, y, z) = beside(engine, npc);
                     engine.harness_telejump(client.pid, x, y, z);
                     for _ in 0..3 {
-                        engine.cycle();
+                        engine.tick();
                     }
                     client.packets();
                     talk_to(&mut client, nid);
@@ -132,7 +132,7 @@ fn the_crystal_key_halves_join() {
         let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         engine.harness_reset();
         let mut client = engine.harness_login_returning("key_maker").expect("login");
-        engine.cycle();
+        engine.tick();
         let pack = engine
             .harness_player_mut(client.pid)
             .unwrap()
@@ -142,14 +142,14 @@ fn the_crystal_key_halves_join() {
         pack.set(0, tooth, 1);
         pack.set(1, lp, 1);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         set_recording(true);
         let backpack_if: i32 = BACKPACK;
         client.if_button_t(backpack_if, 0, tooth, backpack_if, 1, lp);
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
         }
         let pack = engine
             .harness_player(client.pid)

@@ -32,7 +32,7 @@ type Packets = Vec<(u16, Vec<u8>)>;
 fn at_the_window(engine: &mut Engine, name: &str) -> (HarnessClient, Packets, Vec<String>) {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let cook = engine
         .cache
         .npcs
@@ -60,7 +60,7 @@ fn at_the_window(engine: &mut Engine, name: &str) -> (HarnessClient, Packets, Ve
         .unwrap()
         .vars
         .set(varp.g2(), VarValue::Int(0));
-    engine.cycle();
+    engine.tick();
     client.packets();
     talk_to(&mut client, nid);
     let talk = converse(engine, &mut client, &["What's wrong?"], 60);
@@ -86,7 +86,7 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, c: u16) -> Vec<(u16, V
     client.if_button(1, com(c), 0xFFFF, TypeId::NULL);
     let mut packets = Vec::new();
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     packets
@@ -332,7 +332,7 @@ fn at_the_window_of(
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     let id = engine.cache.npcs.get_by_debugname(npc).unwrap().id;
     let (nid, x, y, z) = engine
@@ -364,7 +364,7 @@ fn at_the_window_of(
         .vars
         .set(varp.g2(), VarValue::Int(0));
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     talk_to(&mut client, nid);

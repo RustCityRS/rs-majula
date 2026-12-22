@@ -70,7 +70,7 @@ fn ticks(
 ) -> (Packets, Packets) {
     let (mut pa, mut pb) = (Vec::new(), Vec::new());
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         pa.extend(a.packets());
         pb.extend(b.packets());
     }

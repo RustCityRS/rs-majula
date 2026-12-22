@@ -96,7 +96,7 @@ fn customer_of(
         .unwrap_or_else(|| panic!("{keeper} spawned"));
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     // Beside the keeper, on a tile he can step to: a counter or a wall is no place to stand.
     let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
@@ -131,7 +131,7 @@ fn customer_of(
     for (slot, (obj, n)) in objs.into_iter().enumerate() {
         backpack.set(slot as u16, obj, n);
     }
-    engine.cycle();
+    engine.tick();
     client.packets();
     (client, nid)
 }
@@ -151,14 +151,14 @@ fn trade_op(
     client.op_npc(op, nid);
     let mut packets = Vec::new();
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
         if engine
             .harness_player(client.pid)
             .unwrap()
             .is_interface_open(SHOP)
         {
-            engine.cycle();
+            engine.tick();
             packets.extend(client.packets());
             break;
         }
@@ -196,7 +196,7 @@ fn side_button(
 fn said(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -299,11 +299,11 @@ fn each_player_has_their_own_stock_at_bob_s() {
         let coin = id(engine, "obj", "coins");
         let login = |engine: &mut Engine, name: &str| {
             let mut client = engine.harness_login_returning(name).expect("login");
-            engine.cycle();
+            engine.tick();
             engine.harness_telejump(client.pid, x + 1, 0, z);
             let player = engine.harness_player_mut(client.pid).unwrap();
             player.invs.get_mut(&inv).unwrap().set(0, coin, coins);
-            engine.cycle();
+            engine.tick();
             client.packets();
             client
         };
@@ -346,7 +346,7 @@ fn each_player_has_their_own_stock_at_bob_s() {
                 first.send(ClientProt::NoTimeout, &[]);
                 second.send(ClientProt::NoTimeout, &[]);
             }
-            engine.cycle();
+            engine.tick();
             first.packets();
             second.packets();
             if count(engine, first.pid, "axeshop", "bronze_axe") == 10 {
@@ -465,7 +465,7 @@ fn a_closed_shop_stops_going_to_the_client_and_reopens_whole() {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
-            engine.cycle();
+            engine.tick();
             packets.extend(client.packets());
         }
         assert_eq!(
@@ -603,18 +603,18 @@ fn cassie_sells_an_iron_kiteshield() {
             })
             .expect("a tile beside Cassie");
         engine.harness_telejump(client.pid, sx, y, sz);
-        engine.cycle();
+        engine.tick();
         client.packets();
         client.op_npc(3, nid);
         for _ in 0..20 {
-            engine.cycle();
+            engine.tick();
             client.packets();
             if engine
                 .harness_player(client.pid)
                 .unwrap()
                 .is_interface_open(SHOP)
             {
-                engine.cycle();
+                engine.tick();
                 client.packets();
                 break;
             }
@@ -881,7 +881,7 @@ fn kofi_s_assistant_greets_with_the_shopkeepers_line() {
         client.op_npc(1, nid);
         let mut texts = Vec::new();
         for _ in 0..15 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             texts.extend(server::settexts(&packets).into_iter().map(|(_, t)| t));
         }

@@ -1,5 +1,6 @@
 #[cfg(all(since_530, before_647))]
 use rs_protocol::network::game::info::player::model_anims::ModelAnim;
+use rs_util::Clock;
 #[cfg(since_647)]
 use rs_util::Pid;
 use rs_ver::TypeId;
@@ -81,7 +82,7 @@ pub struct EntityMasks {
 
 pub struct EntityMasksCold {
     pub appearance: Option<TypeId>,
-    pub last_appearance: Option<u32>,
+    pub last_appearance: Option<Clock>,
     pub last_appearance_info: Option<Box<[u8]>>,
     pub readyanim: Option<TypeId>,
     pub turnanim: Option<TypeId>,
@@ -683,7 +684,7 @@ mod tests {
     fn reset_preserves_persistent_fields() {
         let mut masks = EntityMasks::new();
         masks.appearance = Some(TypeId::new(42));
-        masks.last_appearance = Some(12345);
+        masks.last_appearance = Some(Clock::new(12345));
         masks.last_appearance_info = Some(vec![10, 20].into_boxed_slice());
         masks.readyanim = Some(TypeId::new(100));
         masks.turnanim = Some(TypeId::new(101));
@@ -701,7 +702,7 @@ mod tests {
         masks.reset();
 
         assert_eq!(masks.appearance, Some(TypeId::new(42)));
-        assert_eq!(masks.last_appearance, Some(12345));
+        assert_eq!(masks.last_appearance, Some(Clock::new(12345)));
         assert!(masks.last_appearance_info.is_some());
         assert_eq!(masks.readyanim, Some(TypeId::new(100)));
         assert_eq!(masks.turnanim, Some(TypeId::new(101)));
@@ -915,10 +916,10 @@ mod tests {
     #[test]
     fn last_appearance_persists() {
         let mut masks = EntityMasks::new();
-        masks.last_appearance = Some(99999);
+        masks.last_appearance = Some(Clock::new(99999));
         masks.last_appearance_info = Some(vec![1, 2, 3].into_boxed_slice());
         masks.reset();
-        assert_eq!(masks.last_appearance, Some(99999));
+        assert_eq!(masks.last_appearance, Some(Clock::new(99999)));
         assert!(masks.last_appearance_info.is_some());
     }
 

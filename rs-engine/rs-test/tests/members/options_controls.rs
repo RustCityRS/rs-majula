@@ -42,10 +42,10 @@ const EMOTES: u16 = 464;
 fn player(engine: &mut Engine, name: &str) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, 3222, 0, 3218);
     for _ in 0..12 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -55,7 +55,7 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, com: i32) -> Vec<(u16,
     client.if_button(1, com, 0xFFFF, TypeId::NULL);
     let mut packets = Vec::new();
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     packets
@@ -157,7 +157,7 @@ fn emote_blocks(engine: &mut Engine, client: &mut HarnessClient, com: i32, op: u
     client.if_button(op, com, 0xFFFF, TypeId::NULL);
     let mut infos = Vec::new();
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
         infos.extend(
             client
                 .packets()
@@ -203,7 +203,7 @@ fn the_tab_s_free_emotes_play_their_animations() {
         for (name, seq) in cases {
             // Each emote waits out the last one's animation.
             for _ in 0..12 {
-                engine.cycle();
+                engine.tick();
             }
             let blocks = emote_blocks(engine, &mut client, com(&format!("emotes:{name}")), 1);
             assert!(plays(&blocks, seq), "{name} plays {seq}; {blocks:?}");
@@ -221,7 +221,7 @@ fn bow_and_curtsy_share_a_button_by_gender() {
         for (gender, op, seq) in [(0, 1, 858), (0, 2, 12418), (1, 1, 12418), (1, 2, 858)] {
             engine.harness_player_mut(client.pid).unwrap().gender = gender;
             for _ in 0..12 {
-                engine.cycle();
+                engine.tick();
             }
             let blocks = emote_blocks(engine, &mut client, com("emotes:emote_bow"), op);
             assert!(
@@ -247,12 +247,12 @@ fn the_goblin_emotes_wait_for_lost_tribe() {
             .vars
             .set(465, VarValue::Int(7));
         for _ in 0..12 {
-            engine.cycle();
+            engine.tick();
         }
         let blocks = emote_blocks(engine, &mut client, com("emotes:emote_goblin_bow"), 1);
         assert!(plays(&blocks, 2127), "Goblin Bow: {blocks:?}");
         for _ in 0..12 {
-            engine.cycle();
+            engine.tick();
         }
         let blocks = emote_blocks(engine, &mut client, com("emotes:emote_goblin_salute"), 1);
         assert!(plays(&blocks, 2128), "Goblin Salute: {blocks:?}");
@@ -283,7 +283,7 @@ fn set_sail_shows_2011_s_ship_journey() {
         cheat(&mut client, "~sail_test");
         let mut packets = Vec::new();
         for _ in 0..2 {
-            engine.cycle();
+            engine.tick();
             packets.extend(client.packets());
         }
         assert!(is_open(engine, &client, 299), "the ship journey");
@@ -295,7 +295,7 @@ fn set_sail_shows_2011_s_ship_journey() {
         );
         let mut texts = Vec::new();
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()));
         }
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
@@ -324,18 +324,18 @@ fn the_logout_tab_logs_out() {
     runner::on_loaded_engine(|engine| {
         let mut client = player(engine, "leaver");
         engine.harness_open_side(client.pid, 182);
-        engine.cycle();
+        engine.tick();
         // 530's logout button is an if1 one: IF_BUTTON.
         #[cfg(before_647)]
         {
             client.if1_button(com("logout:com_6"));
-            engine.cycle();
+            engine.tick();
         }
         #[cfg(since_647)]
         click(engine, &mut client, com("logout:button2"));
         let mut gone = false;
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
             if engine.harness_player(client.pid).is_none() {
                 gone = true;
                 break;
@@ -351,7 +351,7 @@ fn exit_to_lobby_sends_logout() {
     runner::on_loaded_engine(|engine| {
         let mut client = player(engine, "lobbyist");
         engine.harness_open_side(client.pid, 182);
-        engine.cycle();
+        engine.tick();
         let packets = click(engine, &mut client, com("logout:button1"));
         assert!(logged_out(&packets), "told to log out");
     });
@@ -363,7 +363,7 @@ fn exit_to_login_sends_logout_full() {
     runner::on_loaded_engine(|engine| {
         let mut client = player(engine, "loginward");
         engine.harness_open_side(client.pid, 182);
-        engine.cycle();
+        engine.tick();
         let packets = click(engine, &mut client, com("logout:button2"));
         assert!(
             packets
@@ -385,7 +385,7 @@ fn readerstall_fills_the_client_socket_buffer() {
             .unwrap()
             .staff_mod_level = StaffModLevel::Maintainer;
         cheat(&mut client, "readerstall");
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         let stall = packets
             .iter()
@@ -411,7 +411,7 @@ fn an_idle_player_is_logged_out() {
         while engine.harness_player(client.pid).is_some() && engine.clock < idle_from + 510 {
             let tick = engine.clock;
             client.send(ClientProt::NoTimeout, &[]);
-            engine.cycle();
+            engine.tick();
             if logged_out(&client.packets()) {
                 logout.get_or_insert(tick - idle_from);
             }

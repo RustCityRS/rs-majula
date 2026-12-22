@@ -62,7 +62,7 @@ fn styles(engine: &mut Engine, name: &str) -> Vec<(i32, i32)> {
     let weapon = obj(engine, name);
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -77,7 +77,7 @@ fn styles(engine: &mut Engine, name: &str) -> Vec<(i32, i32)> {
         .set(0, weapon, 1);
 
     client.if_button(2, BACKPACK, 0, weapon);
-    engine.cycle();
+    engine.tick();
     assert!(
         engine
             .harness_player(client.pid)
@@ -95,7 +95,7 @@ fn styles(engine: &mut Engine, name: &str) -> Vec<(i32, i32)> {
                 0xFFFF,
                 TypeId::NULL,
             );
-            engine.cycle();
+            engine.tick();
             (
                 varp(engine, &client, DAMAGESTYLE),
                 varp(engine, &client, DAMAGETYPE),

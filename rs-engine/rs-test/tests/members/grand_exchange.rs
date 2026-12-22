@@ -65,7 +65,7 @@ fn selling_coal() -> StockSlot {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<(u16, Vec<u8>)> {
     let mut packets = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     packets

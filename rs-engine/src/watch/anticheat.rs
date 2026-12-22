@@ -28,7 +28,7 @@ use rs_protocol::network::game::client::event_tracking::EventTracking;
 use rs_protocol::network::game::client::move_minimapclick::MinimapTrailer;
 use rs_protocol::network::game::client::unpack_coord;
 use rs_protocol::network::game::client_prot::ClientProt;
-use rs_util::{Nid, Pid};
+use rs_util::{Clock, Nid, Pid};
 use rs_ver::TypeId;
 use rs_vm::ComId;
 use serde_json::{Map, Value, json};
@@ -389,7 +389,7 @@ pub struct AntiCheat {
     bad_op_checks: [u32; 9],
     ops: u32,
     ops_unclicked: u32,
-    last_click_clock: Option<u32>,
+    last_click_clock: Option<Clock>,
     clicks: u32,
     jumps: u32,
     gaps: VecDeque<u32>,
@@ -401,9 +401,9 @@ pub struct AntiCheat {
     unfocused: bool,
     unfocused_actions: u32,
     #[cfg(since_254)]
-    unfocused_at: Option<(u32, u32)>,
+    unfocused_at: Option<(Clock, u32)>,
     #[cfg(since_254)]
-    focus_clock: u32,
+    focus_clock: Clock,
     #[cfg(before_254)]
     unfocused_press: Option<u32>,
     idle_reports: u32,
@@ -413,11 +413,11 @@ pub struct AntiCheat {
     minimap_off: u32,
     base: Option<MapBase>,
     bases: VecDeque<MapBase>,
-    lost: VecDeque<(Target, u32)>,
+    lost: VecDeque<(Target, Clock)>,
     zones: Option<Zones>,
-    prev_zones: Option<(Zones, u32)>,
+    prev_zones: Option<(Zones, Clock)>,
     unseen: u32,
-    unseen_since: Option<u32>,
+    unseen_since: Option<Clock>,
     menu_ops: u32,
     menu_unpressed: u32,
     waiting_ops: VecDeque<u32>,
@@ -626,7 +626,7 @@ impl AntiCheat {
 
     /// An `EVENT_MOUSE_CLICK`, `ms` into the session on tick `clock`.
     #[cfg(since_254)]
-    pub fn mouse_click(&mut self, ms: u32, clock: u32, msg: &EventMouseClick) {
+    pub fn mouse_click(&mut self, ms: u32, clock: Clock, msg: &EventMouseClick) {
         if self.off {
             return;
         }
@@ -636,7 +636,7 @@ impl AntiCheat {
 
     /// An `EVENT_APPLET_FOCUS`, `ms` into the session.
     #[cfg(since_254)]
-    pub fn focus(&mut self, ms: u32, clock: u32, msg: &EventAppletFocus) {
+    pub fn focus(&mut self, ms: u32, clock: Clock, msg: &EventAppletFocus) {
         if self.off {
             return;
         }
@@ -823,7 +823,7 @@ impl AntiCheat {
     }
 
     /// The player chose a menu action, on tick `clock`.
-    pub fn op(&mut self, op: Op, clock: u32, base: MapBase) {
+    pub fn op(&mut self, op: Op, clock: Clock, base: MapBase) {
         if self.off {
             return;
         }
@@ -843,7 +843,7 @@ impl AntiCheat {
             );
         }
         // From 254 focus has a report of its own, sent ahead of the actions
-        // in the same cycle; before, presses are judged in the input reports.
+        // in the same tick; before, presses are judged in the input reports.
         #[cfg(since_254)]
         if self.unfocused {
             self.unfocused_actions += 1;
@@ -924,7 +924,7 @@ impl AntiCheat {
 
     /// The world stopped showing the client an NPC or player, on tick
     /// `clock`.
-    pub fn lost(&mut self, what: Target, clock: u32) {
+    pub fn lost(&mut self, what: Target, clock: Clock) {
         if self.off {
             return;
         }
@@ -939,7 +939,7 @@ impl AntiCheat {
     }
 
     /// The client was sent a new map, from `base`, on tick `clock`.
-    pub fn rebuilt(&mut self, base: MapBase, clock: u32) {
+    pub fn rebuilt(&mut self, base: MapBase, clock: Clock) {
         if self.off {
             return;
         }
@@ -961,7 +961,7 @@ impl AntiCheat {
 
     /// An action on `on`, on tick `clock`: the real client can only click
     /// what it was shown. `area` is what the world is showing it now.
-    pub fn target(&mut self, on: Target, area: &BuildArea, clock: u32) {
+    pub fn target(&mut self, on: Target, area: &BuildArea, clock: Clock) {
         if self.off {
             return;
         }
@@ -1152,7 +1152,7 @@ impl AntiCheat {
         self.unfocused = false;
     }
 
-    fn lately_lost(&self, what: Target, clock: u32) -> bool {
+    fn lately_lost(&self, what: Target, clock: Clock) -> bool {
         self.lost
             .iter()
             .any(|&(t, c)| t == what && clock.wrapping_sub(c) <= SHOWN_GRACE)
@@ -1622,7 +1622,7 @@ mod tests {
             124,
         );
         for _ in 0..threshold + 9 {
-            ac.op(op, 0, MapBase { x: 3152, z: 3152 });
+            ac.op(op, Clock::ZERO, MapBase { x: 3152, z: 3152 });
         }
         assert_eq!(ac.op_expected.iter().sum::<u32>(), 10);
         assert!(ac.report(0).flags.contains(&"missing_op_checks"));
@@ -1813,9 +1813,9 @@ mod tests {
         let mut ac = AntiCheat::default();
         let mut area = BuildArea::new();
         area.npcs.insert(Nid::new(5));
-        ac.rebuilt(BASE, 0);
+        ac.rebuilt(BASE, Clock::ZERO);
         ac.zone_sent(3200, 3200);
-        ac.lost(Target::Npc(Nid::new(7)), 0);
+        ac.lost(Target::Npc(Nid::new(7)), Clock::ZERO);
         // What it was shown: a tracked NPC, one that just left view, a loc
         // in its map and an obj in a zone it was sent.
         let shown = [
@@ -1833,11 +1833,11 @@ mod tests {
             },
         ];
         for on in shown {
-            ac.target(on, &area, 5);
+            ac.target(on, &area, Clock::new(5));
         }
         // Just after the map moved on, the old one still counts.
-        ac.rebuilt(MapBase { x: 3400, z: 3400 }, 6);
-        ac.target(shown[2], &area, 10);
+        ac.rebuilt(MapBase { x: 3400, z: 3400 }, Clock::new(6));
+        ac.target(shown[2], &area, Clock::new(10));
         assert_eq!(ac.unseen, 0);
 
         let unseen = [
@@ -1858,8 +1858,9 @@ mod tests {
         ];
         // Each in a stretch of its own: several at once are one late update.
         for (i, on) in unseen.into_iter().enumerate() {
-            ac.target(on, &area, 30 + i as u32 * (SHOWN_GRACE + 1));
-            ac.target(on, &area, 31 + i as u32 * (SHOWN_GRACE + 1));
+            let clock = Clock::new(30 + i as u32 * (SHOWN_GRACE + 1));
+            ac.target(on, &area, clock);
+            ac.target(on, &area, clock + 1);
         }
         assert_eq!(ac.unseen, 4);
         assert_eq!(ac.report(0).flags, ["clicked_unseen"]);
@@ -1869,8 +1870,12 @@ mod tests {
     fn ids_past_the_end_are_unseen() {
         let mut ac = AntiCheat::default();
         let area = BuildArea::new();
-        ac.target(Target::Player(Pid::new(u16::MAX)), &area, 0);
-        ac.target(Target::Npc(Nid::new(u16::MAX)), &area, SHOWN_GRACE + 1);
+        ac.target(Target::Player(Pid::new(u16::MAX)), &area, Clock::ZERO);
+        ac.target(
+            Target::Npc(Nid::new(u16::MAX)),
+            &area,
+            Clock::new(SHOWN_GRACE + 1),
+        );
         assert_eq!(ac.unseen, 2);
     }
 
@@ -1942,7 +1947,7 @@ mod tests {
         });
         #[cfg(since_254)]
         let _ = ms;
-        ac.op(Op::Other, 0, BASE);
+        ac.op(Op::Other, Clock::ZERO, BASE);
     }
 
     #[test]
@@ -1973,7 +1978,7 @@ mod tests {
         {
             focus(&mut ac, 30_000, false);
             act(&mut ac, 31_000);
-            ac.focus_clock = 1;
+            ac.focus_clock = Clock::new(1);
             focus(&mut ac, 31_020, true);
             assert_eq!(ac.unfocused_actions, 0);
         }
@@ -1984,7 +1989,7 @@ mod tests {
         }
         #[cfg(since_254)]
         {
-            ac.focus_clock = 20;
+            ac.focus_clock = Clock::new(20);
         }
         focus(&mut ac, 50_000, true);
         assert_eq!(ac.unfocused_actions, 3);

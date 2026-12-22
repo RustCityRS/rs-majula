@@ -39,7 +39,7 @@ fn a_fight_runs_on_life_points() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("fighter").expect("login");
-        engine.cycle();
+        engine.tick();
 
         // A cow spawned in the field east of Lumbridge castle.
         let (nid, x, z) = engine
@@ -72,7 +72,7 @@ fn a_fight_runs_on_life_points() {
         // `%lastcombat`, 0 for a new player; a reset world's clock starts near
         // 0, so the first eight ticks read as "I'm already under attack!".
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let xp = engine.harness_player(client.pid).unwrap().stats.xp[ATTACK];
         let hp_xp = engine.harness_player(client.pid).unwrap().stats.xp[HITPOINTS];
@@ -88,7 +88,7 @@ fn a_fight_runs_on_life_points() {
 
         let mut ticks = 0;
         while hp(engine) == COW_LIFE_POINTS && ticks < 60 {
-            engine.cycle();
+            engine.tick();
             ticks += 1;
         }
         let dealt = COW_LIFE_POINTS - hp(engine);
@@ -187,7 +187,7 @@ fn the_player_fights_beside_the_cow_not_inside_it() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("beside").expect("login");
-        engine.cycle();
+        engine.tick();
         let (nid, x, z) = engine
             .npc_list
             .npcs
@@ -206,7 +206,7 @@ fn the_player_fights_beside_the_cow_not_inside_it() {
         engine.harness_telejump(client.pid, x + COW_SIZE + 1, 0, z);
         // As in `a_fight_runs_on_life_points`: past `%lastcombat`'s 8 ticks.
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
 
         client.op_npc(2, nid);
@@ -215,7 +215,7 @@ fn the_player_fights_beside_the_cow_not_inside_it() {
             engine.get_npc(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize]
         };
         for tick in 0..60 {
-            engine.cycle();
+            engine.tick();
             let pc = engine.harness_player(client.pid).unwrap().pathing.coord;
             let nc = engine.get_npc(nid).unwrap().npc.pathing.coord;
             let (dx, dz) = (
@@ -307,7 +307,7 @@ fn a_hit_belongs_to_the_player_who_dealt_it() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("dealer").expect("login");
-        engine.cycle();
+        engine.tick();
         let (nid, x, z) = engine
             .npc_list
             .npcs
@@ -331,7 +331,7 @@ fn a_hit_belongs_to_the_player_who_dealt_it() {
             .expect("an unhurt cow in the Lumbridge field");
         engine.harness_telejump(client.pid, x - 2, 0, z);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         // Alive for the whole fight: who dealt each hit is under test.
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 3000;
@@ -340,7 +340,7 @@ fn a_hit_belongs_to_the_player_who_dealt_it() {
         client.op_npc(2, nid);
         let (mut on_cow, mut on_player) = (Vec::new(), Vec::new());
         for tick in 0..40 {
-            engine.cycle();
+            engine.tick();
             client.packets();
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);

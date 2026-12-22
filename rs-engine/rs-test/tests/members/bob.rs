@@ -15,7 +15,7 @@ fn bob_answers_289_s_quest_question() {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("axe_buyer").expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let (nid, x, z) = engine
             .npc_list
@@ -38,7 +38,7 @@ fn bob_answers_289_s_quest_question() {
             .expect("a walkable tile beside Bob");
         engine.harness_telejump(client.pid, sx, 0, sz);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         talk_to(&mut client, nid);

@@ -62,12 +62,12 @@ fn visit(engine: &mut Engine, who: &str, npc: &str) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client: HarnessClient = engine.harness_login_returning(who).expect("login");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     let (nid, x, y, z) = beside(engine, npc);
     engine.harness_telejump(client.pid, x, y, z);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     (client, nid)

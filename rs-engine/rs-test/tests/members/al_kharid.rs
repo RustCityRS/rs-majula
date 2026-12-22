@@ -84,12 +84,12 @@ fn al_kharid_s_npcs_answer_every_branch() {
                         .harness_login_returning("al_kharid_visitor")
                         .expect("login");
                     for _ in 0..10 {
-                        engine.cycle();
+                        engine.tick();
                     }
                     let (nid, x, y, z) = beside(engine, npc);
                     engine.harness_telejump(client.pid, x, y, z);
                     for _ in 0..3 {
-                        engine.cycle();
+                        engine.tick();
                     }
                     client.packets();
                     talk_to(&mut client, nid);
@@ -138,7 +138,7 @@ fn ellis_tans_on_2011_s_tanning_interface() {
         let mut client = engine
             .harness_login_returning("tanner_customer")
             .expect("login");
-        engine.cycle();
+        engine.tick();
         let (nid, x, y, z) = beside(engine, "ellis_tanner");
         engine.harness_telejump(client.pid, x, y, z);
         let pack = engine
@@ -152,12 +152,12 @@ fn ellis_tans_on_2011_s_tanning_interface() {
         pack.set(2, cowhide, 1);
         pack.set(3, coins, 10);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         client.op_npc(3, nid);
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
         }
         assert!(
             engine
@@ -181,7 +181,7 @@ fn ellis_tans_on_2011_s_tanning_interface() {
         };
         press(&mut client, 1, 1);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(
             (
@@ -195,7 +195,7 @@ fn ellis_tans_on_2011_s_tanning_interface() {
         // walks off.
         client.op_npc(3, nid);
         for _ in 0..20 {
-            engine.cycle();
+            engine.tick();
             if engine
                 .harness_player(client.pid)
                 .unwrap()
@@ -206,7 +206,7 @@ fn ellis_tans_on_2011_s_tanning_interface() {
         }
         press(&mut client, 5, 2);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(
             (

@@ -88,7 +88,7 @@ fn player_at(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
     engine.harness_telejump(client.pid, x, 0, z);
     // One tick moves the player and rebuilds the scene around the new tile,
     // so the scene-bounds and visibility checks see it.
-    engine.cycle();
+    engine.tick();
     client
 }
 
@@ -130,7 +130,7 @@ fn player_ops_6_to_10_approach_the_player() {
             .harness_login_returning("op_player_target")
             .expect("second login");
         engine.harness_telejump(other.pid, x + 1, 0, z);
-        engine.cycle();
+        engine.tick();
         for op in ops {
             client.op_player(op, other.pid);
             engine.harness_inputs();
@@ -159,7 +159,7 @@ fn aim(client: &mut HarnessClient, com: i32, obj: i32, x: u16, z: u16) {
 #[cfg(since_647)]
 fn open_snowball(engine: &mut Engine, pid: Pid) {
     engine.harness_open_main(pid, (snowball() >> 16) as u16);
-    engine.cycle();
+    engine.tick();
 }
 
 /// Whether the player is aiming at `tile`, for `[apcoordt]` keyed on `com`.
@@ -191,7 +191,7 @@ fn a_ground_target_approaches_its_tile() {
 
         let mut messages = Vec::new();
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
             messages.extend(HarnessClient::game_messages(&client.packets()));
         }
         let player = engine.harness_player(client.pid).unwrap();
@@ -265,7 +265,7 @@ fn a_ground_target_is_refused_where_the_client_could_not_aim() {
             .harness_region_coord(uid, 0, (x & 7) as i32, (z & 7) as i32)
             .unwrap();
         engine.harness_telejump(client.pid, inside.x(), 0, inside.z());
-        engine.cycle();
+        engine.tick();
         open_snowball(engine, client.pid);
         let void = CoordGrid::new(inside.x() + 6, 0, inside.z());
         aim(&mut client, snowball(), NO_OBJ, void.x(), void.z());
@@ -310,7 +310,7 @@ fn item_on_ground_obj(engine: &mut Engine) {
 
     // And the content answers it, through the engine's own interaction.
     let lit = (0..5).any(|_| {
-        engine.cycle();
+        engine.tick();
         calls_for("mes")
             .iter()
             .any(|m| m == "You attempt to light the logs.")
@@ -408,7 +408,7 @@ fn item_on_player(engine: &mut Engine) {
         .harness_login_returning("op_t_target")
         .expect("second login");
     engine.harness_telejump(other.pid, x + 1, 0, z);
-    engine.cycle();
+    engine.tick();
     hold(engine, client.pid, 0, tinderbox.g2());
     assert!(
         engine

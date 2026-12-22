@@ -89,12 +89,12 @@ fn varrock_s_npcs_answer_every_branch() {
                         .harness_login_returning("varrock_visitor")
                         .expect("login");
                     for _ in 0..10 {
-                        engine.cycle();
+                        engine.tick();
                     }
                     let (nid, x, y, z) = beside(engine, npc);
                     engine.harness_telejump(client.pid, x, y, z);
                     for _ in 0..3 {
-                        engine.cycle();
+                        engine.tick();
                     }
                     client.packets();
                     talk_to(&mut client, nid);

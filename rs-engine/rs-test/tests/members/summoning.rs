@@ -28,7 +28,7 @@ fn at_the_obelisk(engine: &mut Engine, name: &str, wolf_quest: i32) -> HarnessCl
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     let varp = engine.cache.varps.get_by_debugname("wolf_var").unwrap().id;
     engine
@@ -38,7 +38,7 @@ fn at_the_obelisk(engine: &mut Engine, name: &str, wolf_quest: i32) -> HarnessCl
         .set(varp.g2(), VarValue::Int(wolf_quest << 1));
     engine.harness_telejump(client.pid, CELLAR.0, 0, CELLAR.1);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -54,7 +54,7 @@ fn op(engine: &mut Engine, client: &mut HarnessClient, op: u8) -> Vec<String> {
     client.op_loc(op, OBELISK.0, OBELISK.1, obelisk);
     let mut out = Vec::new();
     for _ in 0..6 {
-        engine.cycle();
+        engine.tick();
         out.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()

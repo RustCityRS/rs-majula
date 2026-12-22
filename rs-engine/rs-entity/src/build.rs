@@ -1,5 +1,5 @@
 use rs_grid::{CoordGrid, ZoneCoordGrid};
-use rs_util::{Nid, Pid};
+use rs_util::{Clock, Nid, Pid};
 use std::mem;
 
 /// Maximum number of players supported by the engine.
@@ -148,7 +148,7 @@ pub struct BuildArea {
     pub loading: bool,
     pub players: IdBitSet<Pid>,
     pub npcs: IdBitSet<Nid>,
-    pub appearances: Box<[u32; MAX_PLAYERS]>,
+    pub appearances: Box<[Clock; MAX_PLAYERS]>,
     pub force_view_distance: bool,
     pub view_distance: u8,
     pub last_resize: u32,
@@ -190,7 +190,7 @@ impl BuildArea {
             loading: false,
             players: IdBitSet::new(MAX_PLAYERS, BuildArea::PREFERRED_PLAYERS as usize),
             npcs: IdBitSet::new(MAX_NPCS, BuildArea::PREFERRED_NPCS as usize),
-            appearances: Box::new([0; MAX_PLAYERS]),
+            appearances: Box::new([Clock::ZERO; MAX_PLAYERS]),
             force_view_distance: false,
             view_distance: BuildArea::PREFERRED_VIEW_DISTANCE,
             last_resize: 0,
@@ -252,7 +252,7 @@ impl BuildArea {
         self.mapsquares.clear();
         self.players.clear();
         self.npcs.clear();
-        self.appearances.fill(0);
+        self.appearances.fill(Clock::ZERO);
         #[cfg(since_254)]
         {
             self.loading = false;
@@ -377,27 +377,27 @@ impl BuildArea {
     /// Returns `true` if the stored appearance clock for the given player matches
     /// the provided clock, meaning the client already has the latest appearance data.
     #[inline]
-    pub const fn has_appearance(&self, pid: Pid, clock: u32) -> bool {
-        unsafe { *self.appearances.as_ptr().add(pid.index()) == clock }
+    pub const fn has_appearance(&self, pid: Pid, clock: Clock) -> bool {
+        unsafe { (*self.appearances.as_ptr().add(pid.index())).raw() == clock.raw() }
     }
 
     /// Saves the appearance version clock for the given player, indicating the client
     /// now has up-to-date appearance data for that player.
     #[inline]
-    pub fn save_appearance(&mut self, pid: Pid, clock: u32) {
+    pub fn save_appearance(&mut self, pid: Pid, clock: Clock) {
         unsafe { *self.appearances.as_mut_ptr().add(pid.index()) = clock }
     }
 
     /// Forgets the appearances of the players not tracked now, so each is
     /// sent again when it comes back into view.
     pub fn forget_untracked_appearances(&mut self) {
-        let kept: Vec<(Pid, u32)> = self
+        let kept: Vec<(Pid, Clock)> = self
             .players
             .iter()
             .iter()
             .map(|&pid| (pid, self.appearances[pid.index()]))
             .collect();
-        self.appearances.fill(0);
+        self.appearances.fill(Clock::ZERO);
         for (pid, clock) in kept {
             self.appearances[pid.index()] = clock;
         }

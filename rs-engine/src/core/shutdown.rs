@@ -22,11 +22,11 @@ impl Engine {
         self.shutdown_clock.is_some_and(|tick| tick >= self.clock)
     }
 
-    /// Clocks remaining until the scheduled reboot, or `-1` when none is
+    /// Ticks remaining until the scheduled reboot, or `-1` when none is
     /// scheduled; this is the value shown by [`UpdateRebootTimer`].
     pub fn shutdown_ticks_remaining(&self) -> i64 {
         match self.shutdown_clock {
-            Some(clock) => clock as i64 - self.clock as i64,
+            Some(clock) => i64::from(clock.raw()) - i64::from(self.clock.raw()),
             None => -1,
         }
     }
@@ -41,15 +41,13 @@ impl Engine {
     /// shows every online player the resulting countdown. A `duration` of 0
     /// reboots as soon as the world can be drained.
     pub fn reboot_timer(&mut self, duration: u64) {
-        self.shutdown_clock = Some(self.clock + duration as u32);
+        let deadline = self.clock + duration as u32;
+        self.shutdown_clock = Some(deadline);
         let clocks = self.reboot_timer_clocks();
         for active in self.player_list.players.iter_mut().flatten() {
             active.write(UpdateRebootTimer { clocks });
         }
-        info!(
-            "Reboot scheduled in {duration} tick(s) (fires at tick {})",
-            self.clock + duration as u32
-        );
+        info!("Reboot scheduled in {duration} tick(s) (fires at tick {deadline})");
     }
 
     /// Calls off a scheduled reboot and clears every player's countdown.
@@ -67,11 +65,11 @@ impl Engine {
         true
     }
 
-    /// Drives a triggered shutdown towards process exit. Run once per cycle from
-    /// [`Engine::cycle`] (after the clock increment) while [`Engine::is_shutdown`]
+    /// Drives a triggered shutdown towards process exit. Run once per tick from
+    /// [`Engine::tick`] (after the clock increment) while [`Engine::is_shutdown`]
     /// holds.
     ///
-    /// Each cycle it asks every still-connected player to log out; the logout
+    /// Each tick it asks every still-connected player to log out; the logout
     /// phase then removes and saves them cleanly. Players still present 1024
     /// ticks after the shutdown began are force-removed -- they had their
     /// chance to finish processing. Once a brief grace period passes the clock
@@ -81,7 +79,7 @@ impl Engine {
     /// # Returns
     ///
     /// `true` once the world is empty (no players, no pending logins),
-    /// signaling [`Engine::cycle`] to return `CycleResult::Shutdown` so the
+    /// signaling [`Engine::tick`] to return `TickResult::Shutdown` so the
     /// driver can flush database saves and exit the process.
     pub(super) fn process_shutdown(&mut self) -> bool {
         for pid in self.player_list.pids() {

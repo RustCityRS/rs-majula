@@ -99,7 +99,7 @@ fn no_script_errors(engine: &mut Engine) {
 fn caster_by_a_cow(engine: &mut Engine, name: &str, magic: u16) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let (nid, x, z) = engine
         .npc_list
         .npcs
@@ -127,7 +127,7 @@ fn caster_by_a_cow(engine: &mut Engine, name: &str, magic: u16) -> (HarnessClien
     // 289's single-combat check reads a new player's first eight ticks as
     // "I'm already under attack!" (see combat_fight.rs).
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     forget_calls();
@@ -137,16 +137,16 @@ fn caster_by_a_cow(engine: &mut Engine, name: &str, magic: u16) -> (HarnessClien
 
 fn spellbook(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
     client.if_button(1, com(&format!("magic:{name}")), u16::MAX, TypeId::NULL);
-    engine.cycle();
+    engine.tick();
 }
 
-/// Cycles until the cow's life points drop or `limit` ticks pass.
+/// Advances the engine until the cow's life points drop or `limit` ticks pass.
 fn until_hit(engine: &mut Engine, nid: Nid, before: u16, limit: usize) {
     for _ in 0..limit {
         if hp(engine, nid) != before {
             return;
         }
-        engine.cycle();
+        engine.tick();
     }
 }
 
@@ -160,7 +160,7 @@ fn wind_strike_is_cast_on_a_cow() {
         let before = xp(engine, &client, MAGIC);
         client.op_npc_t(nid, com("magic:sb0"), u16::MAX, TypeId::NULL);
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(count(engine, &client, "airrune"), 99, "an air rune");
         assert_eq!(count(engine, &client, "mindrune"), 99, "a mind rune");
@@ -221,7 +221,7 @@ fn attacking_with_autocast_casts_the_spell() {
         let attack = xp(engine, &client, ATTACK);
         client.op_npc(2, nid);
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
         }
         assert!(count(engine, &client, "airrune") < 100, "an air rune went");
         assert!(count(engine, &client, "mindrune") < 100, "a mind rune went");

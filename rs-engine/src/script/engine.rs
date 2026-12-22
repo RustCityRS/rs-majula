@@ -63,7 +63,7 @@ use rs_util::ControllerUid;
 #[cfg(since_530)]
 use rs_util::RegionUid;
 use rs_util::random::JavaRandom;
-use rs_util::{Nid, NpcUid, ObjSerial, Pid, PlayerUid};
+use rs_util::{Clock, Nid, NpcUid, ObjSerial, Pid, PlayerUid};
 use rs_var::VarSet;
 use rs_ver::TypeId;
 use rs_vm::ScriptError;
@@ -90,18 +90,18 @@ impl ScriptEngine for Engine {
     ///
     /// **Called by:** VM ops via `ScriptEngine` trait
     /// **Calls:** reads `self.clock`
-    fn clock(&self) -> u32 {
+    fn clock(&self) -> Clock {
         self.clock
     }
 
-    /// Returns this cycle's wall-clock timestamp in Unix-epoch milliseconds.
+    /// Returns this tick's wall-clock timestamp in Unix-epoch milliseconds.
     ///
     /// # Call Stack
     ///
     /// **Called by:** the `DATE_MINUTES` / `DATE_RUNEDAY` ops via `ScriptEngine`
-    /// **Calls:** reads `self.cycle_date_ms`
+    /// **Calls:** reads `self.tick_date_ms`
     fn date_millis(&self) -> i64 {
-        self.cycle_date_ms
+        self.tick_date_ms
     }
 
     /// Returns the experience multiplier of the engine.
@@ -1639,7 +1639,7 @@ impl ScriptEngine for Engine {
         };
         // Without a database there's nowhere to keep them.
         if self.db_tx.is_some() {
-            self.script_errors.add(&fault, context, self.cycle_date_ms);
+            self.script_errors.add(&fault, context, self.tick_date_ms);
         }
     }
 }

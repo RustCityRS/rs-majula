@@ -60,14 +60,14 @@ fn reads_the_lumbridge_signpost_from_six_tiles_away() {
         ] {
             let mut client = engine.harness_login_returning_at(name, x, z).unwrap();
             for _ in 0..4 {
-                engine.cycle();
+                engine.tick();
             }
             if running {
                 engine.harness_player_mut(client.pid).unwrap().move_speed = MoveSpeed::Run;
             }
             client.packets();
             client.op_loc(1, 3235, 3228, TypeId::from_int(sign));
-            engine.cycle();
+            engine.tick();
 
             let player = engine.harness_player(client.pid).unwrap();
             let coord = player.pathing.coord;
@@ -97,7 +97,7 @@ fn reads_the_lumbridge_signpost_from_six_tiles_away() {
                     player.info.orientation_x.zip(player.info.orientation_z),
                     north
                 );
-                engine.cycle();
+                engine.tick();
             }
             let player = engine.harness_player(client.pid).unwrap();
             assert_eq!(player.pathing.coord, coord);
@@ -116,7 +116,7 @@ fn last_input_route_wins_without_skipping_walk_triggers() {
             .map(|i| engine.harness_login_returning(&format!("path{i}")).unwrap())
             .collect();
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
         }
         for client in &mut clients {
             engine.harness_telejump(client.pid, 3222, 0, 3218);
@@ -164,9 +164,9 @@ fn last_input_route_wins_without_skipping_walk_triggers() {
             .unwrap()
             .id;
         let stunned = engine.cache.varps.get_by_debugname("stunned").unwrap().id;
-        let until = engine.clock as i32 + 20;
+        let until = engine.clock + 20;
         let player = engine.harness_player_mut(clients[last].pid).unwrap();
-        player.vars.set(stunned.g2(), VarValue::Int(until));
+        player.vars.set(stunned.g2(), VarValue::Int(until.int()));
         player.walktrigger = Some(trigger);
         for client in &mut clients {
             for x in 3223..3228 {
@@ -178,7 +178,7 @@ fn last_input_route_wins_without_skipping_walk_triggers() {
         assert_eq!(engine.pathfinding_stats().searches, 24);
         assert!(engine.pathfinding_stats().batches >= 2);
         assert!(route(engine, clients[last].pid).is_empty());
-        engine.cycle();
+        engine.tick();
         let messages = HarnessClient::game_messages(&clients[last].packets());
         assert_eq!(
             messages
@@ -209,14 +209,14 @@ fn last_input_route_wins_without_skipping_walk_triggers() {
             .pathing
             .clear_waypoints();
         engine.harness_telejump(clients[0].pid, 2551, 0, 3099);
-        engine.cycle();
+        engine.tick();
         click(&mut clients[0], 2552, 3099);
         clients[0].op_loc(1, 2551, 3098, door);
         engine.harness_inputs();
         assert_eq!(engine.pathfinding_stats().requests, 2);
         assert_eq!(engine.pathfinding_stats().searches, 1);
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
         }
         assert!(
             engine

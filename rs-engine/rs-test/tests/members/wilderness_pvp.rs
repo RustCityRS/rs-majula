@@ -50,7 +50,7 @@ fn player_at(engine: &mut Engine, name: &str, at: (u16, u16)) -> HarnessClient {
     let (x, z) = walkable(at);
     engine.harness_telejump(client.pid, x, 0, z);
     for _ in 0..SETTLE {
-        engine.cycle();
+        engine.tick();
     }
     client
 }
@@ -96,7 +96,7 @@ fn the_wilderness_edge_brings_the_overlay_and_the_attack_option() {
         let (x, z) = walkable(DEEP);
         engine.harness_telejump(client.pid, x, 0, z);
         for _ in 0..SETTLE {
-            engine.cycle();
+            engine.tick();
         }
         let inside = client.packets();
         assert!(
@@ -114,7 +114,7 @@ fn the_wilderness_edge_brings_the_overlay_and_the_attack_option() {
         );
         engine.harness_telejump(client.pid, OUTSIDE.0, 0, OUTSIDE.1);
         for _ in 0..SETTLE {
-            engine.cycle();
+            engine.tick();
         }
         let left = client.packets();
         assert!(
@@ -141,7 +141,7 @@ fn the_pvp_range_is_the_wilderness_level() {
         let (x, z) = walkable(DEEP);
         engine.harness_telejump(client.pid, x, 0, z);
         for _ in 0..SETTLE {
-            engine.cycle();
+            engine.tick();
         }
         let expected = ((z - EDGE_Z) / 8 + 1) as u8;
         assert_eq!(appearance_tail(engine, client.pid).2, expected);
@@ -149,7 +149,7 @@ fn the_pvp_range_is_the_wilderness_level() {
         let (x, z) = walkable((DEEP.0, DEEP.1 + 8));
         engine.harness_telejump(client.pid, x, 0, z);
         for _ in 0..SETTLE {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(appearance_tail(engine, client.pid).2, expected + 1);
     });
@@ -174,7 +174,7 @@ fn summoning_is_shown_apart_in_the_wilderness() {
         // The appearance follows the stats the next tick.
         engine.harness_player_mut(client.pid).unwrap().pvp_built = None;
         for _ in 0..SETTLE {
-            engine.cycle();
+            engine.tick();
         }
         let (shown, total, range) = appearance_tail(engine, client.pid);
         assert_eq!(
@@ -185,7 +185,7 @@ fn summoning_is_shown_apart_in_the_wilderness() {
         let (x, z) = walkable(DEEP);
         engine.harness_telejump(client.pid, x, 0, z);
         for _ in 0..SETTLE {
-            engine.cycle();
+            engine.tick();
         }
         let (shown, total, range) = appearance_tail(engine, client.pid);
         assert_eq!(total, with);
@@ -218,7 +218,7 @@ fn a_player_attacks_another_in_the_wilderness() {
         attacker.packets();
         attacker.op_player(2, target.pid);
         for _ in 0..8 {
-            engine.cycle();
+            engine.tick();
         }
         let said = messages(&mut attacker);
         assert!(
@@ -243,7 +243,7 @@ fn a_level_difference_over_the_wilderness_level_is_refused() {
         attacker.packets();
         attacker.op_player(2, target.pid);
         for _ in 0..8 {
-            engine.cycle();
+            engine.tick();
         }
         let said = messages(&mut attacker);
         assert!(
@@ -267,7 +267,7 @@ fn nobody_is_attacked_outside_a_player_vs_player_area() {
         attacker.packets();
         attacker.op_player(2, target.pid);
         for _ in 0..8 {
-            engine.cycle();
+            engine.tick();
         }
         let said = messages(&mut attacker);
         assert!(
@@ -294,7 +294,7 @@ fn the_wall_is_crossed_from_the_south_after_its_warning() {
         client.packets();
         client.op_loc(1, wx, wz, TypeId::from_int(WALL_LOC));
         for _ in 0..SETTLE {
-            engine.cycle();
+            engine.tick();
         }
         let packets = client.packets();
         assert!(
@@ -311,7 +311,7 @@ fn the_wall_is_crossed_from_the_south_after_its_warning() {
         // Cancel stays south of it.
         client.resume_pausebutton(com("wilderness_warning:cancel_button"), 0xFFFF);
         for _ in 0..SETTLE {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(
             engine.harness_player(client.pid).unwrap().pathing.coord.z(),
@@ -320,13 +320,13 @@ fn the_wall_is_crossed_from_the_south_after_its_warning() {
         // Proceed jumps it.
         client.op_loc(1, wx, wz, TypeId::from_int(WALL_LOC));
         for _ in 0..SETTLE {
-            engine.cycle();
+            engine.tick();
         }
         client.resume_pausebutton(warning, 0xFFFF);
         set_recording(true);
         forget_calls();
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         set_recording(false);
         let anims = calls_for("anim");

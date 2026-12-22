@@ -20,7 +20,7 @@ use rs_protocol::network::game::server::cam_forceangle::CamForceangle;
 use rs_protocol::network::game::server::loc_prefetch::LocPrefetch;
 #[cfg(since_647)]
 use rs_protocol::network::game::server::vorbis_sound::VorbisSound;
-use rs_util::{Nid, ObjSerial, Pid, PlayerUid};
+use rs_util::{Clock, Nid, ObjSerial, Pid, PlayerUid};
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptPlayer, ScriptVars};
 use rs_vm::session::ScriptInterface;
@@ -1075,7 +1075,7 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** sets `self.player.logout_prevented_message` and `logout_prevented_until`
-    fn prevent_logout(&mut self, message: &str, until: u32) {
+    fn prevent_logout(&mut self, message: &str, until: Clock) {
         if self.player.logout_prevented_message.as_deref() != Some(message) {
             self.player.logout_prevented_message = Some(message.into());
         }
@@ -1687,7 +1687,7 @@ impl ScriptPlayer for ActivePlayer {
         self.clear_pending_action()
     }
 
-    /// Suspends the player's currently running script for a number of ticks.
+    /// Suspends the player's currently running script until the given tick.
     ///
     /// # Side Effects
     ///
@@ -1697,9 +1697,9 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** sets `self.player.state.delayed` and `delayed_until`
-    fn delay(&mut self, delay: u32) {
+    fn delay(&mut self, until: Clock) {
         self.player.state.delayed = true;
-        self.player.state.delayed_until = delay;
+        self.player.state.delayed_until = until;
     }
 
     /// Records an arrive-delay so the script resumes after movement completes.
@@ -1711,7 +1711,7 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** `Self::delay`
-    fn arrivedelay(&mut self, clock: u32) -> bool {
+    fn arrivedelay(&mut self, clock: Clock) -> bool {
         if self.player.pathing.last_movement < clock {
             return false;
         }
@@ -1885,7 +1885,7 @@ impl ScriptPlayer for ActivePlayer {
         script_id: i32,
         priority: TimerPriority,
         interval: u16,
-        clock: u32,
+        clock: Clock,
         args: Option<Vec<ScriptArgument>>,
     ) {
         self.player
@@ -1931,11 +1931,12 @@ impl ScriptPlayer for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** `ScriptTimer::get`
-    fn gettimer(&self, script_id: i32) -> i32 {
-        match self.player.state.timers.get(script_id) {
-            Some(timer) => timer.clock as i32,
-            None => -1,
-        }
+    fn gettimer(&self, script_id: i32) -> Option<Clock> {
+        self.player
+            .state
+            .timers
+            .get(script_id)
+            .map(|timer| timer.clock)
     }
 
     fn cam_lookat(&mut self, x: u16, z: u16, height: u16, rate: u8, rate2: u8) -> Result<()> {

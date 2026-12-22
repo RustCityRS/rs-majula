@@ -169,7 +169,7 @@ fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
     client.send(ClientProt::IfButton1, &p.finish());
     let mut texts = Vec::new();
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         texts.extend(settexts(&client.packets()));
     }
     engine.harness_close_modal(client.pid);
@@ -304,7 +304,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -709,7 +709,7 @@ fn a_sheep_is_herded_fed_and_burned() {
                 prods += 1;
                 let mut said = Vec::new();
                 for _ in 0..2 {
-                    engine.cycle();
+                    engine.tick();
                     said.extend(HarnessClient::game_messages(&client.packets()));
                 }
                 let in_pen = npc_at(engine, nid).is_none_or(|(x, z)| {
@@ -719,7 +719,7 @@ fn a_sheep_is_herded_fed_and_burned() {
                 if in_pen {
                     // Over the gate: the jump takes two ticks more.
                     for _ in 0..4 {
-                        engine.cycle();
+                        engine.tick();
                         said.extend(HarnessClient::game_messages(&client.packets()));
                     }
                 }
@@ -986,7 +986,7 @@ fn another_players_prod_of_the_same_sheep_is_refused() {
         talk_to(&mut second, nid);
         let mut said = Vec::new();
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
             said.extend(HarnessClient::game_messages(&second.packets()));
         }
         assert!(
@@ -1028,7 +1028,7 @@ fn the_first_sick_sheep_examines_as_unwell_with_a_red_tinge() {
         client.send_msg(&OpNpc6 {
             npc: id(engine, "npc", "sick_looking_sheep__1"),
         });
-        engine.cycle();
+        engine.tick();
         let said = HarnessClient::game_messages(&client.packets());
         assert_eq!(
             said,
@@ -1068,7 +1068,7 @@ fn halgrive_pays_for_the_four_sheep() {
         let qp = var(engine, &client, "qp");
         let mut t = talk(engine, &mut client, "councillor_halgrive", &[]);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             t.texts
                 .extend(settexts(&packets).into_iter().map(|(_, t)| t));

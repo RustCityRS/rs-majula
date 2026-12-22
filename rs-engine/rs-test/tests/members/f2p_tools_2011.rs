@@ -10,7 +10,7 @@
 //!   Inferno adze, rev 537911).
 //!
 //! Each case clicks as the 2011 client does (OPLOC1) beside the rock or tree
-//! and cycles until it gives.
+//! and advances the engine until it gives.
 
 #![cfg(all(since_647, before_742))]
 
@@ -71,7 +71,7 @@ fn arrive(
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let (w, l) = size;
     let sides = (0..w)
         .map(|dx| (dx, l))
@@ -98,12 +98,12 @@ fn arrive(
         player.stats.levels[stat] = level;
         player.stats.base_levels[stat] = level;
     }
-    engine.cycle();
+    engine.tick();
     client.packets();
     client
 }
 
-/// Cycles until `done` holds, up to `ticks` ticks, with the 2011 client's
+/// Advances the engine until `done` holds, up to `ticks` ticks, with the 2011 client's
 /// keep-alive, and returns what the game said. A player who does nothing for
 /// 500 ticks is logged out, so a case that expects nothing to happen waits
 /// only a few.
@@ -118,7 +118,7 @@ fn run(
         if tick % 20 == 19 {
             client.send(ClientProt::NoTimeout, &[]);
         }
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()

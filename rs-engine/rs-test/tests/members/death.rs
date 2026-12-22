@@ -72,7 +72,7 @@ fn ticks(
 ) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         ui.read(&packets);
         said.extend(
@@ -256,7 +256,7 @@ fn the_death_screen_takes_clicks_and_drags_and_confirm_respawns() {
         let mut subs = Vec::new();
         let mut minimap = Vec::new();
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             minimap.extend(server::minimap_states(&packets));
             ui.read(&packets);
@@ -293,7 +293,7 @@ fn the_death_screen_takes_clicks_and_drags_and_confirm_respawns() {
 
         let mut step =
             |engine: &mut Engine, client: &mut HarnessClient, ui: &mut ClientInterfaces| {
-                engine.cycle();
+                engine.tick();
                 let packets = client.packets();
                 ui.read(&packets);
                 varp_1747(&packets, &mut varp);
@@ -328,7 +328,7 @@ fn the_death_screen_takes_clicks_and_drags_and_confirm_respawns() {
         let v = step(engine, &mut client, &mut ui);
         assert_eq!(slots(v), [first + 3, first, first + 2, 0]);
         client.if_button(1, respawns, 1, TypeId::NULL);
-        engine.cycle();
+        engine.tick();
         client.packets();
         assert_eq!(
             engine.harness_player(client.pid).unwrap().invs[&inv]
@@ -340,7 +340,7 @@ fn the_death_screen_takes_clicks_and_drags_and_confirm_respawns() {
 
         client.send_msg(&CloseModal);
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             minimap.extend(server::minimap_states(&packets));
             ui.read(&packets);
@@ -394,7 +394,7 @@ fn the_worn_tabs_button_opens_the_items_kept_screen() {
         let mut varp = 0;
         let mut subs = Vec::new();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             subs.extend(server::subs(&packets));
             varp_1747(&packets, &mut varp);
@@ -407,7 +407,7 @@ fn the_worn_tabs_button_opens_the_items_kept_screen() {
         assert_eq!(varp >> 24 & 3, 0, "the usual screen");
         client.if_button(1, com("deathkeep_info:com_28"), u16::MAX, TypeId::NULL);
         for _ in 0..2 {
-            engine.cycle();
+            engine.tick();
             varp_1747(&client.packets(), &mut varp);
         }
         assert_eq!(varp >> 24 & 3, 1, "the Wilderness's screen");

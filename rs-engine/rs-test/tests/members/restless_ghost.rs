@@ -63,7 +63,7 @@ fn player(
         .harness_login_returning("ghostbuster")
         .expect("login");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     engine.harness_telejump(client.pid, at.0, 0, at.1);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -81,7 +81,7 @@ fn player(
         p.invs.get_mut(&worn_inv).unwrap().set(2, w, 1);
     }
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -160,7 +160,7 @@ fn open_the_coffin(engine: &mut Engine, client: &mut HarnessClient) {
 fn messages(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         said.extend(
             HarnessClient::game_messages(&packets)
@@ -364,7 +364,7 @@ fn the_skull_in_the_coffin_lays_the_ghost_to_rest() {
         let mut said = Vec::new();
         let mut ticks = Vec::new();
         for _ in 0..50 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             said.extend(
                 HarnessClient::game_messages(&packets)
@@ -492,7 +492,7 @@ fn the_warlock_leaves_bones() {
             if let Some(p) = engine.harness_player_mut(client.pid) {
                 life::set(p, 99 * life::SCALE);
             }
-            engine.cycle();
+            engine.tick();
             client.packets();
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);

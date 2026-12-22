@@ -105,7 +105,7 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<
                 player.last_active = clock;
             }
         }
-        engine.cycle();
+        engine.tick();
         out.extend(client.packets());
     }
     out
@@ -211,7 +211,7 @@ fn sturdy(engine: &mut Engine, nid: Nid) -> Nid {
     nid
 }
 
-/// Cycles until `done`, at most `ticks`; whether it came.
+/// Advances the engine until `done`, at most `ticks`; whether it came.
 fn until(
     engine: &mut Engine,
     client: &mut HarnessClient,

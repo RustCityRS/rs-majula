@@ -64,7 +64,7 @@ fn set_stat_reaches_summoning_online() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let client = engine.harness_login_returning("summoner").expect("login");
-        engine.cycle();
+        engine.tick();
         let user37 = engine.harness_player(client.pid).unwrap().uid.username37();
         // As the server applies it: inside the engine's scripting scope.
         let said = with_engine(engine, |engine| {

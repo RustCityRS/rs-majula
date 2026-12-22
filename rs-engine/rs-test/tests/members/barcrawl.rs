@@ -149,7 +149,7 @@ fn talk_near(
         let mut first: Vec<String> = Vec::new();
         let mut chat: Vec<String> = Vec::new();
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
             chat.extend(
@@ -212,7 +212,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -276,7 +276,7 @@ fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> C
     let mut first: Vec<String> = Vec::new();
     let mut chat: Vec<String> = Vec::new();
     for _ in 0..12 {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
         chat.extend(
@@ -417,7 +417,7 @@ fn read_card(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
     client.send(ClientProt::IfButton1, &p.finish());
     let mut lines = Vec::new();
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
         lines.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
     }
     engine.harness_close_modal(client.pid);

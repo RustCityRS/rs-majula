@@ -11,7 +11,7 @@ use rs_vm::ScriptError;
 ///
 /// Requests that the player's current modal interface be closed. The close is
 /// not executed immediately; instead, the `request_modal_close` flag is set so
-/// the engine processes the close at the appropriate point in the game cycle.
+/// the engine processes the close at the appropriate point in the game tick.
 /// This deferred behavior is required for correct interaction with PID-based
 /// timing (e.g., trade requests arriving on the same tick as the close).
 ///

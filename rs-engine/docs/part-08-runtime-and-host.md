@@ -32,8 +32,8 @@ There are two execution domains:
   runs the TCP `accept()` loop, the per-connection `handshake`/`network_loop` tasks (`rs-server/src/socket.rs`), the
   HTTP/JS-client server, and the ether/DB sidecar client tasks. Many tasks run truly in parallel across worker threads.
 - **The single-threaded engine domain** — one Tokio task, `engine_tick` (`rs-server/src/main.rs:700`), which drives
-  `Engine::cycle()` (`rs-engine/src/engine.rs:563`) on a 600 ms `tokio::time::interval` with `MissedTickBehavior::Skip`.
-  Everything inside `cycle()` runs on a single task with exclusive `&mut Engine` access — there is no interior
+  `Engine::tick()` (`rs-engine/src/core/tick.rs`) on a 600 ms `tokio::time::interval` with `MissedTickBehavior::Skip`.
+  Everything inside `tick()` runs on a single task with exclusive `&mut Engine` access — there is no interior
   mutability over game state and no `Arc<Mutex<...>>` around the world.
 
 The seam between them is a set of channels. The crucial design choice: **the engine never `.await`s on I/O**. Every
@@ -52,7 +52,7 @@ flowchart LR
         NL["network_loop task\nsocket.rs:117"]
     end
     subgraph eng["Single-thread engine domain"]
-        TICK["engine_tick\nEngine::cycle()"]
+        TICK["engine_tick\nEngine::tick()"]
         AP["ActivePlayer\n+ ClientHandle"]
     end
     ACC -->|spawn per conn| HS --> NL
@@ -379,8 +379,8 @@ releases the per-IP slot.
 The same boundary also underwrites *fault isolation*. Both the input and output phases wrap their per-player loops in
 `catch_unwind` (`phases/input.rs:50`, `phases/output.rs:42`), and a panic emergency-removes just the offending player (
 `emergency_remove_player`, `engine.rs:1996`) — possible only because the release profile keeps `panic=unwind` (see
-memory: *Release panic=unwind*). A whole-tick fatal panic in `cycle` triggers emergency save+removal of every player (
-`engine.rs:597-604`). Because all player state, including the network handle, is owned by the engine task and reachable
+memory: *Release panic=unwind*). A whole-tick fatal panic in `tick` triggers emergency save+removal of every player (
+`core/tick.rs`). Because all player state, including the network handle, is owned by the engine task and reachable
 from `&mut Engine`, the engine can synchronously persist and evict a misbehaving client without coordinating with any
 network thread — the channel boundary guarantees no network task is concurrently mutating that player.
 
@@ -411,7 +411,7 @@ slightly more elaborate four-channel handshake per connection.
 thin: it owns no game logic. Its job is to (1) parse configuration, (2) build the immutable cache and script content, (
 
 3) construct the `Engine`, (4) wire up the four long-lived background services the engine talks to (network accept
-   loops, the Postgres DB client, the Elixir "ether" sidecar, and the HTTP web service), (5) drive `Engine::cycle()` on
+   loops, the Postgres DB client, the Elixir "ether" sidecar, and the HTTP web service), (5) drive `Engine::tick()` on
    a
    precise 600 ms cadence, and (6) present an operator-facing dashboard. Everything in the binary is asynchronous tokio
    plumbing arranged around one strictly single-threaded mutable core — the `Engine` — which is reached only from a
@@ -546,7 +546,7 @@ decrypts the RSA-enciphered login block with it.
 
 **4. DB client (`main.rs:341–357`).** A `DbRequest`/`DbResponse` channel pair is created and `db_client_task` is spawned
 with the Postgres connection params plus `pepper`. The request sender goes into the engine; the response receiver too (
-the engine drains saves during the cycle's `saves` phase). Note `db_tx` is `Some(req_tx)` — the engine nulls it on fatal
+the engine drains saves during the tick's `saves` phase). Note `db_tx` is `Some(req_tx)` — the engine nulls it on fatal
 shutdown to signal the DB task to drain.
 
 **5. Engine construction (`main.rs:359–380`).** Three more unbounded channels are created — `new_player` (login requests
@@ -608,7 +608,7 @@ sequenceDiagram
 
 `async fn engine_tick` (`main.rs:696`) is the heartbeat. It owns the `Engine` by value and drives it with a
 `tokio::time::interval` whose period starts at 600 ms and uses `MissedTickBehavior::Skip` (`main.rs:701–702`). `Skip` is
-the correct choice for a game tick: if a cycle overruns its budget, the scheduler does *not* try to "catch up" by firing
+the correct choice for a game tick: if a tick overruns its budget, the scheduler does *not* try to "catch up" by firing
 back-to-back ticks (which would compound the lag and desync clients) — it simply waits for the next aligned tick
 boundary, dropping the missed one.
 
@@ -616,15 +616,14 @@ The loop is a three-armed `tokio::select!`:
 
 | Arm                       | Trigger                 | Action                                                                  |
 |---------------------------|-------------------------|-------------------------------------------------------------------------|
-| `interval.tick()`         | 600 ms elapsed          | Call `engine.cycle()`; on `true` (fatal panic), begin graceful shutdown |
+| `interval.tick()`         | 600 ms elapsed          | Call `engine.tick()` and handle its `TickResult`                      |
 | `reload_rx.recv()`        | hot-reload result ready | Swap `CacheStore` + scripts between ticks via `reload_assets`           |
 | `clock_rate_rx.changed()` | clock rate changed      | Rebuild the `interval` at the new period                                |
 
-**Fatal-shutdown path (`main.rs:706–716`).** `cycle()` returns `bool`; `true` means a phase panicked fatally and all
-players have been emergency-removed. The scheduler then nulls `engine.ether_tx` and `engine.db_tx` (closing the outbound
-channels so the DB and ether tasks observe the close and drain), logs, and `await`s `engine.db_rx.recv()` until it
-returns `None` — i.e. it blocks until every pending database save has flushed before returning. This guarantees no
-player save is lost even when the world is crashing.
+**Tick outcomes.** `Engine::tick` returns `TickResult::Continue` for a normal tick. A fatal phase panic triggers
+emergency saves and player removal before the engine returns `TickResult::Fatal`. A scheduled reboot returns
+`TickResult::Shutdown` when all players have left. For both exit paths, the driver closes the outbound channels,
+drains database responses and waits for recordings to finish.
 
 **Hot-reload arm (`main.rs:718–723`).** When a fresh `(Box<CacheStore>, ScriptProvider)` arrives, the swap is performed
 *inside* `with_engine`, which binds the engine into the VM's thread-local context for the duration. A raw
@@ -633,27 +632,25 @@ player save is lost even when the world is crashing.
 torn cache.
 
 **Clock-rate arm (`main.rs:724–729`).** The engine can change game speed at runtime (e.g. the `::speed` admin cheat
-calls `engine().set_clock_rate(ms)`, which sends through `clock_rate_tx`, `engine.rs:675–676`). The scheduler watches
+calls `engine().set_clock_rate(ms)`, which sends through `clock_rate_tx`, `core/tick.rs`). The scheduler watches
 the `watch` channel and rebuilds its `interval` to the new millisecond period — the canonical mechanism for "double tick
 speed" debugging without touching the engine's internal clock arithmetic.
 
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
-    Idle --> Cycle: interval.tick() @ rate ms
-    Cycle --> Idle: cycle() == false
-    Cycle --> Draining: cycle() == true (fatal)
-    Draining --> [*]: db_rx drained
+    Idle --> Tick: interval.tick() @ rate ms
+    Tick --> Idle: Continue
+    Tick --> Draining: Fatal or Shutdown
+    Draining --> [*]: saves and recordings flushed
     Idle --> Reload: reload_rx.recv()
     Reload --> Idle: reload_assets() done
     Idle --> Rerate: clock_rate_rx.changed()
     Rerate --> Idle: interval rebuilt
 ```
 
-The split between the *external* scheduler (this task, owning wall-clock cadence) and the engine's *internal*
-`clock: u64` counter (incremented inside `cycle`, `engine.rs:595`) is a clean separation: the engine is a pure state
-machine that advances one logical tick per `cycle()` call and is wholly agnostic to real time, which keeps it
-deterministic and trivially testable, while the scheduler owns all the messy timing/`watch`/`select!` concerns.
+The scheduler controls the wall-clock interval in milliseconds. Each call to `Engine::tick` advances
+`engine.clock` by one logical tick. The `Clock` value is independent of the scheduler's rate.
 
 ---
 
@@ -828,7 +825,7 @@ complementary `TuiSinks` (a `watch::Receiver<TickStats>` and the reload sender) 
 
 ```mermaid
 flowchart LR
-    EN[Engine::cycle] -- watch::Sender TickStats --> SR[(watch channel)]
+    EN[Engine::tick] -- watch::Sender TickStats --> SR[(watch channel)]
     SR -- borrow/clone --> APP[App.poll_metrics + draw]
     TL[TuiLogLayer on_event] -- push_back --> LB[(LogBuffer Arc Mutex VecDeque)]
     LB -- lock/iter --> APP
@@ -866,7 +863,7 @@ consumer of the shared `LogBuffer`, scanning newest-first and prioritizing ERROR
 The vertical layout stacks: banner (8 rows), stats+timings+graphs (6), Sir Roastalot (5), log (flex), search bar (3),
 hints (1).
 
-- **Stats column** (`draw_stats_column`) shows `Status` (`loading` until `clock>0`, then `RUNNING`), `Clock` as
+- **Stats column** (`draw_stats_column`) shows `Status` (`loading` while `clock == Clock::ZERO`, then `RUNNING`), `Clock` as
   `{clock}  {total_ms:.2}ms/600ms ({pct}%)`, player/NPC counts, uptime, and current memory with delta.
 - **Tick-phase panels** (`draw_timings_left`/`right`) render the 12 phase timings from `TickStats` —
   `input, npcs, players, logouts, logins` on the left and `zones, info, out, cleanup, world` on the right — color-coded
@@ -877,7 +874,7 @@ hints (1).
   `PageUp/Down`, `Up/Down`, `End` to tail), per-level coloring, target trimming to 28 cols, and match highlighting.
 
 The `TickStats` struct (`engine.rs:117–`) is the exact contract: every field the TUI reads (`clock`, `total_ms`,
-`player_count`, `npc_count`, and the 12 phase floats) is populated in `cycle()` (`engine.rs:612–631`) and sent through
+`player_count`, `npc_count`, and the 13 phase floats) is populated in `tick()` (`core/tick.rs`) and sent through
 the `watch` channel. Using a `watch` channel (latest-value, lossy) rather than an unbounded queue is correct here — the
 dashboard only ever wants the *most recent* tick's stats, and `watch` coalesces, so a slow render loop can never build a
 backlog of stale `TickStats`.
@@ -968,7 +965,7 @@ flowchart TB
 
 | Component                                   | Kind       | Owns / bridges                              |
 |---------------------------------------------|------------|---------------------------------------------|
-| `engine_tick`                               | tokio task | The `Engine`; drives `cycle()` on the clock |
+| `engine_tick`                               | tokio task | The `Engine`; drives `tick()` on the clock |
 | TCP accept loop (`bootstrap` tail)          | tokio task | Binds game port, spawns connection tasks    |
 | `http::serve`                               | tokio task | Binds web port, serves cache/client/assets  |
 | per-connection (`handshake`→`network_loop`) | tokio task | One per client; socket ↔ engine channels    |
@@ -983,7 +980,7 @@ flowchart TB
 
 The design intent is uniform: keep the engine task pure and never-blocking by pushing every form of I/O — disk (DB),
 network (clients, ether), filesystem (reload), and rendering (TUI) — onto sibling tasks/threads that exchange only owned
-messages with it. The engine itself performs no `await` inside `cycle()`; it drains and fills channels synchronously (
+messages with it. The engine itself performs no `await` inside `tick()`; it drains and fills channels synchronously (
 `try_recv`/`send`), which is what lets a single tick complete in well under the 600 ms budget and keeps the whole server
 deterministic per tick.
 

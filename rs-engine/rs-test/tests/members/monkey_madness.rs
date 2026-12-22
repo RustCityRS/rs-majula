@@ -117,7 +117,7 @@ fn no_errors(engine: &mut Engine) {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -195,7 +195,7 @@ fn says(t: &Conversation, lines: &[&str]) {
 fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
     let mut t = Conversation::default();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         t.texts
             .extend(settexts(&packets).into_iter().map(|(_, text)| text));
@@ -332,7 +332,7 @@ fn the_reinitialisation_puzzle_slides_on_2011_s_screen() {
         client.send(ClientProt::OpLoc1, &p.finish());
         let mut sent = Vec::new();
         for _ in 0..8 {
-            engine.cycle();
+            engine.tick();
             sent.extend(client.packets());
         }
         assert_eq!(
@@ -554,7 +554,7 @@ fn zooknock_s_blast_shows_only_the_spell_table_s_graphics() {
         let mut fighters = None;
         for _ in 0..80 {
             set_life_points(engine, &client, 990);
-            engine.cycle();
+            engine.tick();
             client.packets();
             let zooknock = spawned(engine, "mm_zooknock_final_battle", None);
             let demon = spawned(engine, "mm_demon", None);
@@ -703,7 +703,7 @@ fn the_vial_throwers_throw_at_the_demon() {
         let mut fighters = None;
         for _ in 0..80 {
             set_life_points(engine, &client, 990);
-            engine.cycle();
+            engine.tick();
             client.packets();
             let waymottin = spawned(engine, "mm_waymottin", None);
             let bunkwicket = spawned(engine, "mm_bunkwicket", None);
@@ -761,7 +761,7 @@ fn fight_the_jungle_demon(engine: &mut Engine, name: &str, ticks: usize) -> Vec<
     for _ in 0..ticks {
         stay_on(engine, &mut client);
         set_life_points(engine, &client, 990);
-        engine.cycle();
+        engine.tick();
         messages.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -920,7 +920,7 @@ fn the_10th_squad_s_killing_hit_heals_the_demon_to_a_tenth() {
         let mut demon = None;
         for _ in 0..80 {
             set_life_points(engine, &client, 990);
-            engine.cycle();
+            engine.tick();
             client.packets();
             if let Some((nid, ..)) = spawned(engine, "mm_demon", None) {
                 demon = Some(nid);
@@ -940,7 +940,7 @@ fn the_10th_squad_s_killing_hit_heals_the_demon_to_a_tenth() {
         for _ in 0..300 {
             stay_on(engine, &mut client);
             set_life_points(engine, &client, 990);
-            engine.cycle();
+            engine.tick();
             client.packets();
             after = life(engine);
             if after != 1 {
@@ -1119,7 +1119,7 @@ fn the_journal_strikes_whole_lines() {
             client.send(ClientProt::IfButton1, &p.finish());
             let mut lines = Vec::new();
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
                 lines.extend(
                     settexts(&client.packets())
                         .into_iter()
@@ -1218,7 +1218,7 @@ fn hit_by(
         )
         .unwrap_or_else(|e| panic!("{script}: {e:?}"));
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         client.packets();
     }
     let hits = hits_taken();
@@ -1458,7 +1458,7 @@ fn the_10th_squad_hits_the_demon_in_life_points() {
         let mut fighters = None;
         for _ in 0..80 {
             set_life_points(engine, &client, 990);
-            engine.cycle();
+            engine.tick();
             client.packets();
             let garkor = spawned(engine, "mm_garkor_final_battle", None);
             let demon = spawned(engine, "mm_demon", None);
@@ -1487,7 +1487,7 @@ fn the_10th_squad_hits_the_demon_in_life_points() {
                 .expect("Garkor's swing ran");
             stay_on(engine, &mut client);
             set_life_points(engine, &client, 990);
-            engine.cycle();
+            engine.tick();
             client.packets();
         }
         // `npc_hit_on` ("nid:by") is recorded beside each `npc_damage` ("hitmark,amount"): other

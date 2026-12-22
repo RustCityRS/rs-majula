@@ -23,13 +23,13 @@ const REFUSAL: &str = "A mysterious force blocks your teleport spell!";
 fn refused_at(engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16) -> bool {
     engine.harness_telejump(client.pid, x, 0, z);
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client.if_button(1, HOME_TELEPORT, 0xFFFF, TypeId::from_int(-1));
     let mut packets = Vec::new();
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     HarnessClient::game_messages(&packets)
@@ -42,7 +42,7 @@ fn the_wilderness_stops_at_level_56() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("edgewalker").expect("login");
-        engine.cycle();
+        engine.tick();
         // Level 56, the top row.
         assert!(
             refused_at(engine, &mut client, 3100, 3967),

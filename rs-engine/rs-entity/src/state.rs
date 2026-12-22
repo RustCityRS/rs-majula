@@ -1,5 +1,6 @@
 use rs_queue::ScriptQueue;
 use rs_timer::ScriptTimer;
+use rs_util::Clock;
 use rs_vm::state::ScriptState;
 
 /// Shared state for script execution and delay management on an entity (player or NPC).
@@ -9,7 +10,7 @@ use rs_vm::state::ScriptState;
 /// and the pending script queues.
 pub struct EntityState {
     pub delayed: bool,
-    pub delayed_until: u32,
+    pub delayed_until: Clock,
     pub protect: bool,
     pub active_script: Option<Box<ScriptState>>,
     pub queues: ScriptQueue,
@@ -25,7 +26,7 @@ impl EntityState {
     pub fn new() -> Self {
         Self {
             delayed: false,
-            delayed_until: 0,
+            delayed_until: Clock::ZERO,
             protect: false,
             active_script: None,
             queues: ScriptQueue::new(),
@@ -40,7 +41,7 @@ impl EntityState {
     ///
     /// # Side Effects
     /// * Sets `self.delayed` to `false` when `clock >= self.delayed_until`.
-    pub fn check_delay(&mut self, clock: u32) {
+    pub fn check_delay(&mut self, clock: Clock) {
         if self.delayed && clock >= self.delayed_until {
             self.delayed = false;
         }

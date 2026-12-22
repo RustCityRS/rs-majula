@@ -1,6 +1,6 @@
 //! Loads one engine for the whole run and drives each test label through it.
 
-use rs_engine::{Engine, TickStats};
+use rs_engine::{Engine, TickResult, TickStats};
 use rs_pack::cache::CacheStore;
 use rs_vm::ops::test::{self, AssertionResult};
 use rs_vm::state::ScriptState;
@@ -535,7 +535,7 @@ pub fn run_label(engine: &mut Engine, name: &str) -> TestResult {
         if ticks >= MAX_TICKS {
             return fail(format!("still running after {MAX_TICKS} ticks"));
         }
-        if engine.cycle() == rs_engine::CycleResult::Fatal {
+        if engine.tick() == TickResult::Fatal {
             return fail("an engine phase panicked".into());
         }
         ticks += 1;

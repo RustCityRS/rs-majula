@@ -4,7 +4,7 @@ use rs_entity::{EntityLifeTime, Obj, REVEAL_TICKS};
 use rs_grid::CoordGrid;
 use rs_inv::{Item, STACK_LIMIT};
 use rs_protocol::network::game::server::obj_count::ObjCount;
-use rs_util::{ObjSerial, PlayerUid};
+use rs_util::{Clock, ObjSerial, PlayerUid};
 use rs_ver::TypeId;
 use rs_zone::{ZoneEventType, ZoneMessage};
 use std::collections::BTreeMap;
@@ -367,7 +367,7 @@ impl Engine {
         &mut self,
         coord: CoordGrid,
         id: TypeId,
-        clock: u32,
+        clock: Clock,
     ) -> bool {
         let Some(remaining) = self.gravestone_remaining(coord) else {
             return false;
@@ -410,7 +410,7 @@ const fn obj_revealable(tradeable: bool, members: bool, world_members: bool) -> 
 /// multi-drop (two identical non-stackable objs on one tile, each with its own
 /// scheduled reveal) keeps one reveal per remaining obj.
 fn cancel_one_pending_obj_reveal(
-    pending: &mut BTreeMap<u32, Vec<PendingZoneEvent>>,
+    pending: &mut BTreeMap<Clock, Vec<PendingZoneEvent>>,
     coord: CoordGrid,
     id: TypeId,
     receiver37: u64,

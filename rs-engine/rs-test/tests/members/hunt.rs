@@ -75,7 +75,7 @@ fn stand_against(engine: &mut Engine, pid: Pid, nid: Nid, size: i32) {
 }
 
 /// Logs a player in two tiles south-west of the map's npc of type `id` near
-/// `(x, z)` and cycles until that npc targets the player, or 40 ticks pass.
+/// `(x, z)` and advances the engine until that npc targets the player, or 40 ticks pass.
 /// Returns whether it targeted the player, and whether its attack ran.
 fn stand_beside(engine: &mut Engine, id: u16, x: u16, z: u16) -> (bool, bool) {
     engine.harness_reset();
@@ -84,7 +84,7 @@ fn stand_beside(engine: &mut Engine, id: u16, x: u16, z: u16) -> (bool, bool) {
     // both skip a player in combat within the last 8 ticks (%lastcombat,
     // %lastcombat_pvp), which a fresh clock reads as true: let it pass 8.
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     let nid = nearest(engine, id, x, z).unwrap_or_else(|| panic!("no npc {id} near {x},{z}"));
     let size = engine
@@ -101,7 +101,7 @@ fn stand_beside(engine: &mut Engine, id: u16, x: u16, z: u16) -> (bool, bool) {
         if tick % 5 == 0 && !attacked {
             stand_against(engine, client.pid, nid, size);
         }
-        engine.cycle();
+        engine.tick();
         let npc = &engine.get_npc(nid).unwrap().npc;
         if matches!(npc.interaction.target, Some(InteractionTarget::Player { pid }) if pid == client.pid)
         {
@@ -153,7 +153,7 @@ fn a_remodelled_green_dragon_clone_hunts_and_breathes_fire() {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("hunted").expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
         let shield = engine
@@ -188,7 +188,7 @@ fn a_remodelled_green_dragon_clone_hunts_and_breathes_fire() {
             }
             let player = engine.harness_player_mut(client.pid).unwrap();
             life::set(player, 99 * life::SCALE);
-            engine.cycle();
+            engine.tick();
             let npc = &engine.get_npc(nid).unwrap().npc;
             if matches!(npc.interaction.target, Some(InteractionTarget::Player { pid }) if pid == client.pid)
             {
@@ -216,7 +216,7 @@ fn a_duckling_hunts_its_duck() {
             .harness_login_returning("duckwatcher")
             .expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let duckling = nearest(engine, 2694, 3142, 3273).expect("duckling 2694");
         let duck = nearest(engine, 2693, 3143, 3275).expect("duck 2693");
@@ -226,7 +226,7 @@ fn a_duckling_hunts_its_duck() {
             if tick % 5 == 0 {
                 engine.harness_telejump(client.pid, c.x() - 2, 0, c.z() - 2);
             }
-            engine.cycle();
+            engine.tick();
             let npc = &engine.get_npc(duckling).unwrap().npc;
             if let Some(InteractionTarget::Npc { nid }) = npc.interaction.target {
                 target = Some((nid, npc.interaction.target_op));

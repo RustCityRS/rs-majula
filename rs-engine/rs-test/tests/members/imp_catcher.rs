@@ -26,7 +26,7 @@ fn visitor(engine: &mut Engine, stage: i32, objs: &[&str]) -> (HarnessClient, Ni
     engine.harness_reset();
     let mut client = engine.harness_login_returning("imp_hunter").expect("login");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     let (nid, x, z) = engine
         .npc_list
@@ -75,7 +75,7 @@ fn visitor(engine: &mut Engine, stage: i32, objs: &[&str]) -> (HarnessClient, Ni
         backpack.set(slot as u16, id, 1);
     }
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     (client, nid)
@@ -135,7 +135,7 @@ fn mizgog_takes_the_four_beads_for_an_amulet_of_accuracy() {
         let mut talk = converse(engine, &mut client, &[], 60);
         // The cutscene runs about 13 ticks after its last box.
         for _ in 0..20 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             talk.messages.extend(
                 HarnessClient::game_messages(&packets)

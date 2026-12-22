@@ -38,7 +38,7 @@ pub const LOGIN_FAILURE_WINDOW_SECS: i32 = 60;
 const LOGIN_FAILURE_WINDOW_TICKS: u32 = LOGIN_FAILURE_WINDOW_SECS as u32 * 1000 / 600;
 
 impl Engine {
-    /// Processes the login phase of the engine tick cycle.
+    /// Processes the login phase of the engine tick.
     ///
     /// Drains the `new_player_rx` channel for incoming login requests and,
     /// for each request:
@@ -76,7 +76,7 @@ impl Engine {
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `Engine::cycle`
+    /// **Called by:** `Engine::tick`
     /// **Calls:** `EtherOutbound::LoginCheck`, `DbRequest::Authenticate`,
     ///   `check_login`, `reject_pending_login`
     pub(crate) fn logins(&mut self) {

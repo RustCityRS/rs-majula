@@ -94,7 +94,7 @@ fn quick_chat(
         .info
         .chat_bytes
         .clone();
-    engine.cycle();
+    engine.tick();
     staged.map(Vec::from)
 }
 
@@ -122,7 +122,7 @@ fn quick_chat_fills_in_what_the_server_knows(engine: &mut Engine) {
     );
 
     client.packets();
-    engine.cycle();
+    engine.tick();
     let heard: Vec<_> = client
         .packets()
         .into_iter()
@@ -266,7 +266,7 @@ fn private_chat_goes_through_ether(engine: &mut Engine) {
         huffman(engine, b"Hello"),
         "the filtered text, capitalised"
     );
-    engine.cycle();
+    engine.tick();
     assert!(
         !client
             .packets()
@@ -285,7 +285,7 @@ fn private_chat_goes_through_ether(engine: &mut Engine) {
         payload,
     };
     inbound.send(result(seq, 0, 0, payload.clone())).unwrap();
-    engine.cycle();
+    engine.tick();
     let mut name = ClientPacket::new();
     name.pjstr("Mod Ash");
     let mut echo = name.finish();
@@ -299,7 +299,7 @@ fn private_chat_goes_through_ether(engine: &mut Engine) {
     inbound
         .send(result(seq.wrapping_add(1), 1, 0, vec![1, 2]))
         .unwrap();
-    engine.cycle();
+    engine.tick();
     assert!(
         HarnessClient::game_messages(&client.packets()).contains(&(
             30,
@@ -312,7 +312,7 @@ fn private_chat_goes_through_ether(engine: &mut Engine) {
         Some(Instant::now() + Duration::from_secs(60));
     client.send_msg(&typed(engine));
     engine.harness_inputs();
-    engine.cycle();
+    engine.tick();
     client.send_msg(&phrase);
     engine.harness_inputs();
     let sent = drain(&mut ether);
@@ -378,7 +378,7 @@ fn lists_come_named_from_ether(engine: &mut Engine) {
             ],
         })
         .unwrap();
-    engine.cycle();
+    engine.tick();
     let packets = client.packets();
     let friends: Vec<_> = packets
         .iter()
@@ -449,7 +449,7 @@ fn friends_chat_follows_ether(engine: &mut Engine) {
             member: member("Zezima", 1, 0),
         })
         .unwrap();
-    engine.cycle();
+    engine.tick();
     assert!(
         !client
             .packets()
@@ -482,7 +482,7 @@ fn friends_chat_follows_ether(engine: &mut Engine) {
             member: member("Zezima", 1100, -128),
         })
         .unwrap();
-    engine.cycle();
+    engine.tick();
     let ops: Vec<u16> = client.packets().into_iter().map(|(op, _)| op).collect();
     let fc: Vec<u16> = ops
         .into_iter()
@@ -532,7 +532,7 @@ fn friends_chat_follows_ether(engine: &mut Engine) {
             .is_none(),
         "and not in public chat"
     );
-    engine.cycle();
+    engine.tick();
 
     // chatphrase_1093: "There are <acc_getcount_world> amount of people in my friends chat."
     client.send(
@@ -655,7 +655,7 @@ fn chat_mode_routes_typed_chat(engine: &mut Engine) {
         player.info.chat_bytes.is_none(),
         "friends chat stays off public chat"
     );
-    engine.cycle();
+    engine.tick();
     assert!(HarnessClient::game_messages(&client.packets()).contains(&(
         11,
         "You are not currently in a friends chat channel.".to_string()
@@ -673,7 +673,7 @@ fn chat_mode_routes_typed_chat(engine: &mut Engine) {
         player.info.chat_bytes.is_none(),
         "clan chat stays off public chat"
     );
-    engine.cycle();
+    engine.tick();
 
     client.send_msg(&ChatSetMode {
         mode: CHAT_MODE_PUBLIC,
@@ -688,7 +688,7 @@ fn chat_mode_routes_typed_chat(engine: &mut Engine) {
     );
 
     client.packets();
-    engine.cycle();
+    engine.tick();
     let packets = client.packets();
     let heard: Vec<_> = packets
         .iter()

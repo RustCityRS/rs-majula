@@ -245,7 +245,7 @@ fn lock_click(
     let mut texts = Vec::new();
     let mut said = Vec::new();
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         texts.extend(settexts(&packets));
         said.extend(
@@ -264,7 +264,7 @@ fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
     client.send(ClientProt::IfButton1, &p.finish());
     let mut texts = Vec::new();
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         texts.extend(settexts(&client.packets()));
     }
     engine.harness_close_modal(client.pid);
@@ -325,7 +325,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -607,7 +607,7 @@ fn the_mansions_lock_stairs_and_chest() {
         client.send(ClientProt::OpLoc1, &p.finish());
         let mut said = Vec::new();
         for _ in 0..16 {
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -649,7 +649,7 @@ fn the_mansions_lock_stairs_and_chest() {
         client.send(ClientProt::OpLoc1, &p.finish());
         let mut said = Vec::new();
         for _ in 0..8 {
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -702,7 +702,7 @@ fn kangai_mau_rewards_the_totem() {
         let qp = var(engine, &client, "qp");
         let mut t = talk(engine, &mut client, "kangai_mau", &[]);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             t.texts
                 .extend(settexts(&packets).into_iter().map(|(_, t)| t));

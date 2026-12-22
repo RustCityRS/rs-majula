@@ -22,11 +22,11 @@ fn a_drop_after_the_zones_settle_is_sent_in_its_own_zone() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("dropper").expect("login");
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, 3222, 0, 3218);
         // Long enough for the full pass to send every zone and settle.
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
 
@@ -34,13 +34,13 @@ fn a_drop_after_the_zones_settle_is_sent_in_its_own_zone() {
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let player = engine.harness_player_mut(client.pid).unwrap();
         player.invs.get_mut(&inv).unwrap().set(0, logs, 1);
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         client.if_button(8, BACKPACK, 0, logs);
         let mut packets = Vec::new();
         for _ in 0..2 {
-            engine.cycle();
+            engine.tick();
             packets.extend(client.packets());
         }
 

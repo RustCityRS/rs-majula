@@ -665,7 +665,7 @@ pub struct ScriptTimer {
 ```
 
 `TimedScript` (`rs-vm/src/state.rs:1126`) is
-`{ clock: u64, args: Option<Vec<ScriptArgument>>, script_id: i32, interval: u16, priority: TimerPriority }`.
+`{ clock: Clock, args: Option<Vec<ScriptArgument>>, script_id: i32, interval: u16, priority: TimerPriority }`.
 `TimerPriority` (`:1113`) has exactly two variants, `Normal` and `Soft`. The lane split is the whole point: **Normal**
 timers run only when the player is accessible (not mid-modal, not busy), whereas **Soft** timers run unconditionally —
 they are for cosmetic/idle effects that must keep ticking regardless of player state.
@@ -690,7 +690,7 @@ it:
 ```rust
 let accessible = priority == TimerPriority::Soft | | can_access;
 for timer in timers.values_mut() {
-if clock < timer.clock + timer.interval as u64 | | ! accessible { continue; }
+if clock < timer.clock + timer.interval as u32 || !accessible { continue; }
 timer.clock = clock;                 // re-arm: next fire is +interval from NOW
 // build_state(...) + run_script_by_state(...)
 }

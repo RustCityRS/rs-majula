@@ -36,7 +36,7 @@ fn settexts(packets: &[(u16, Vec<u8>)]) -> Vec<String> {
         .collect()
 }
 
-/// Cycles until `iface` is open, at most `n` ticks, and returns the texts set.
+/// Advances the engine until `iface` is open, at most `n` ticks, and returns the texts set.
 fn until_open(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -45,7 +45,7 @@ fn until_open(
 ) -> Vec<String> {
     let mut texts = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         texts.extend(settexts(&client.packets()));
         if engine
             .harness_player(client.pid)
@@ -83,9 +83,9 @@ fn the_cook_s_choice_answers_the_option_clicked() {
 
         engine.harness_reset();
         let mut client = engine.harness_login_returning("chatter").expect("login");
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, x + 1, 0, z);
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         client.op_npc(1, nid);
@@ -108,7 +108,7 @@ fn the_cook_s_choice_answers_the_option_clicked() {
         resume(&mut client, second_option());
         let mut texts = Vec::new();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()));
         }
         // void-634 Cook's second option (after Cook's Assistant's rework); 530 keeps 289's.
@@ -160,9 +160,9 @@ fn the_cook_s_long_answer_wraps_as_2011_s_does() {
 
         engine.harness_reset();
         let mut client = engine.harness_login_returning("longtalk").expect("login");
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, x + 1, 0, z);
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         client.op_npc(1, nid);
@@ -176,7 +176,7 @@ fn the_cook_s_long_answer_wraps_as_2011_s_does() {
         let mut lines = Vec::new();
         for _ in 0..12 {
             for _ in 0..2 {
-                engine.cycle();
+                engine.tick();
                 lines.extend(chat_lines(&client.packets()));
             }
             let open = [64u16, 65, 66, 67, 241, 242, 243, 244]

@@ -62,7 +62,7 @@ fn to(engine: &mut Engine, client: &HarnessClient, name: &str) -> Nid {
         .unwrap_or_else(|| panic!("a tile beside {name}"));
     engine.harness_telejump(client.pid, sx, y, sz);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     nid
 }
@@ -106,7 +106,7 @@ fn talk(
     talk_to(client, nid);
     let mut talk = converse(engine, client, answers, 400);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         talk.texts
             .extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
     }
@@ -129,7 +129,7 @@ fn the_knights_sword_as_2011_had_it() {
             .harness_login_returning("squire_2011")
             .expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
 
         // The squire: the quest starts.
@@ -256,7 +256,7 @@ fn the_knights_sword_as_2011_had_it() {
             "2011 asks nothing first"
         );
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(stage(engine, &client), 7, "complete");
         assert_eq!(
@@ -327,17 +327,17 @@ fn falador_castle_doors_open_and_close() {
             let mut client = engine
                 .harness_login_returning("castle_visitor")
                 .expect("login");
-            engine.cycle();
+            engine.tick();
             engine.harness_telejump(client.pid, x, level, z);
             for _ in 0..4 {
-                engine.cycle();
+                engine.tick();
             }
             client.packets();
             let _ = engine.script_errors.take();
             let mut heard = Vec::new();
             let mut tick = |engine: &mut Engine, client: &mut HarnessClient, n: usize| {
                 for _ in 0..n {
-                    engine.cycle();
+                    engine.tick();
                     heard.extend(
                         HarnessClient::game_messages(&client.packets())
                             .into_iter()

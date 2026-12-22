@@ -1,7 +1,7 @@
 use crate::lifetime::EntityLifeTime;
 use rs_grid::{CoordGrid, ZoneCoordGrid};
 use rs_pack::types::{LocAngle, LocLayer, LocShape};
-use rs_util::LocSerial;
+use rs_util::{Clock, LocSerial};
 use rs_ver::TypeId;
 use std::mem;
 
@@ -46,7 +46,7 @@ const LIFETIME_MASK: u128 = 0x1;
 const INFO_MASK: u128 = 0x3FFFFFFFFF;
 #[cfg(since_742)]
 const INFO_MASK: u128 = 0x7FFFFFFFFF;
-/// Mask for the 32-bit `last_clock` field. Its all-ones value is the `u32::MAX`
+/// Mask for the 32-bit `last_clock` field. Its all-ones value is the `Clock::MAX`
 /// "no timer" sentinel.
 const LAST_CLOCK_MASK: u128 = 0xFFFFFFFF;
 /// Mask for the single-bit removed flag.
@@ -141,10 +141,8 @@ const LENGTH_MASK: u64 = 0x3F;
 /// base info. A change only ever swaps a loc for another on the *same* layer, so the
 /// current shape always shares that layer.
 ///
-/// `last_clock` is a `u32` packed into bits `83..115` (a tick clock; the engine
-/// clock is `u32`). Its all-ones value is the `u32::MAX` "no timer" sentinel,
-/// returned by [`last_clock`](Self::last_clock) / set by
-/// [`set_last_clock`](Self::set_last_clock).
+/// [`last_clock`](Self::last_clock) stores a 32-bit [`Clock`]. Pass [`Clock::MAX`]
+/// to [`set_last_clock`](Self::set_last_clock) to clear the timer.
 ///
 /// Bit `115` marks a removed map loc, which stays in its zone until it
 /// respawns. It keeps the type it had when removed, as in the reference
@@ -177,7 +175,7 @@ impl Loc {
     /// Only the loc's position *within its 8x8 zone* (`coord.x() & 0x7`,
     /// `coord.z() & 0x7`) is stored; the level and zone base are recovered from the
     /// owning zone. Both the base info and current info are initialized to the
-    /// same values, `last_clock` is set to its `u32::MAX` sentinel (not yet
+    /// same values, `last_clock` is set to its `Clock::MAX` sentinel (not yet
     /// modified), and the loc is visible with serial [`LocSerial::FIRST`] until its
     /// zone gives it one.
     ///
@@ -415,24 +413,17 @@ impl Loc {
     }
 
     /// Returns the loc's `last_clock` (tick of its next scheduled state change),
-    /// or `u32::MAX` when no timer is pending.
-    ///
-    /// Stored in bits `83..115` of `packed`. The all-ones value is the `u32::MAX`
-    /// "no timer" sentinel, which falls out naturally since the field is exactly 32
-    /// bits wide.
+    /// or `Clock::MAX` when no timer is pending.
     #[inline(always)]
-    pub const fn last_clock(&self) -> u32 {
-        ((self.0 >> LAST_CLOCK_SHIFT) & LAST_CLOCK_MASK) as u32
+    pub const fn last_clock(&self) -> Clock {
+        Clock::new(((self.0 >> LAST_CLOCK_SHIFT) & LAST_CLOCK_MASK) as u32)
     }
 
-    /// Sets the loc's `last_clock`. Pass `u32::MAX` to clear the timer.
-    ///
-    /// The value is stored verbatim in bits `83..115` of `packed`; `u32::MAX` is the
-    /// "no timer" sentinel.
+    /// Sets the loc's `last_clock`. Pass `Clock::MAX` to clear the timer.
     #[inline(always)]
-    pub const fn set_last_clock(&mut self, clock: u32) {
+    pub const fn set_last_clock(&mut self, clock: Clock) {
         self.0 = (self.0 & !(LAST_CLOCK_MASK << LAST_CLOCK_SHIFT))
-            | ((clock as u128) << LAST_CLOCK_SHIFT);
+            | ((clock.raw() as u128) << LAST_CLOCK_SHIFT);
     }
 
     /// Returns `true` if the current info differs from the base info.

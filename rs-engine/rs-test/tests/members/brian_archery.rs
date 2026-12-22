@@ -40,10 +40,10 @@ fn brian_trades_his_archery_supplies() {
             .expect("Brian is spawned in Rimmington");
         engine.harness_reset();
         let mut client = engine.harness_login_returning("archer").expect("login");
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, x, 0, z + 1);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         let _ = engine.script_errors.take();
@@ -52,7 +52,7 @@ fn brian_trades_his_archery_supplies() {
         let shop = id(engine, "inv", "salesman_ranging");
         let mut opened = false;
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             client.packets();
             if engine
                 .harness_player(client.pid)

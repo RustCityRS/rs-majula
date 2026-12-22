@@ -1,19 +1,19 @@
-mod cycle;
 mod locs;
 mod npcs;
 mod objs;
 mod players;
 mod sessions;
 mod shutdown;
+mod tick;
 mod zones;
 
-pub use cycle::{CycleResult, TickStats};
 pub use npcs::{NpcEvent, NpcEventKind, NpcList};
 pub use objs::ObjDelayedRequest;
 pub use players::{OtherPlayers, PlayerList};
 #[cfg(all(feature = "harness", since_530))]
 pub use sessions::LoginAccount;
 pub use sessions::{LoginFailures, LoginRequest, LogoutSave, PendingLogin};
+pub use tick::{TickResult, TickStats};
 pub use zones::PendingZoneEvent;
 
 use crate::MAX_NPCS;
@@ -44,6 +44,7 @@ use rs_pack::cache::script::ScriptProvider;
 use rs_pack::startup::InterfaceLayout;
 #[cfg(since_647)]
 use rs_protocol::world_list::WorldList;
+use rs_util::Clock;
 use rs_util::random::JavaRandom;
 use rs_var::VarSet;
 use rs_ver::TypeId;
@@ -117,7 +118,7 @@ pub fn engine_mut() -> &'static mut Engine {
 /// inventories and scripts. Collision and zone flags live in rs-pathfinder's
 /// global tables (see [`init_collision`]). A single instance is created at
 /// startup and moved onto the `engine` thread, whose tick loop calls
-/// [`Engine::cycle`] once per game tick (nominally every 600 ms).
+/// [`Engine::tick`] once per game tick (nominally every 600 ms).
 ///
 /// # Thread Safety
 ///
@@ -125,13 +126,13 @@ pub fn engine_mut() -> &'static mut Engine {
 /// `unsafe impl Send` is provided so it can be moved into that task;
 /// it is *not* `Sync` and must never be shared across threads.
 pub struct Engine {
-    pub clock: u32,
-    pub shutdown_clock: Option<u32>,
+    pub clock: Clock,
+    pub shutdown_clock: Option<Clock>,
     pub maintenance_mode: bool,
     pub controls: Controls,
     date_origin_ms: i64,
     date_origin: Instant,
-    pub(crate) cycle_date_ms: i64,
+    pub(crate) tick_date_ms: i64,
     pub members: bool,
     pub multi_xp: u8,
     pub client_pathfinder: bool,
@@ -164,7 +165,7 @@ pub struct Engine {
     pub invs: FxHashMap<TypeId, Inventory>,
     pub ops: OpsRegistry<EngineHost<Engine>>,
     pub zones_tracking: FxHashSet<ZoneCoordGrid>,
-    pub pending_zone_events: BTreeMap<u32, Vec<PendingZoneEvent>>,
+    pub pending_zone_events: BTreeMap<Clock, Vec<PendingZoneEvent>>,
     #[cfg(since_530)]
     pub regions: Regions,
     #[cfg(since_647)]
@@ -227,7 +228,7 @@ impl Engine {
         }
     }
 
-    /// A receiver for the [`TickStats`] each cycle publishes, for the rs-test harness.
+    /// A receiver for the [`TickStats`] each tick publishes, for the rs-test harness.
     #[cfg(all(feature = "harness", since_530))]
     pub fn harness_tick_stats(&self) -> watch::Receiver<TickStats> {
         self.tick_stats_tx.as_ref().unwrap().subscribe()
@@ -333,13 +334,13 @@ impl Engine {
             .unwrap_or(0);
 
         let mut engine = Self {
-            clock: 0,
+            clock: Clock::ZERO,
             shutdown_clock: None,
             maintenance_mode: false,
             controls: Controls::default(),
             date_origin_ms,
             date_origin: Instant::now(),
-            cycle_date_ms: date_origin_ms,
+            tick_date_ms: date_origin_ms,
             members,
             multi_xp,
             client_pathfinder,
@@ -535,9 +536,8 @@ pub(crate) fn next_free_id(
 /// The reference engine counts these down in `processZones` starting on the
 /// tick they were set, so a timer fires `duration - 1` ticks later (a 500-tick
 /// loc shows for 499 ticks), and 1 means later the same tick.
-const fn lifecycle_clock(clock: u32, duration: u64) -> u32 {
-    let duration = if duration > 0 { duration - 1 } else { 0 };
-    clock + duration as u32
+fn lifecycle_clock(clock: Clock, duration: u64) -> Clock {
+    clock + duration.saturating_sub(1) as u32
 }
 
 #[cfg(test)]

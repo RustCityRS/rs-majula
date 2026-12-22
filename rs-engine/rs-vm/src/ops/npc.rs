@@ -78,7 +78,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         // https://x.com/JagexAsh/status/1432296606376906752
         active_npc_mut!(m, NPC_ARRIVEDELAY => |s, npc| {
             let clock = engine::<E>().clock();
-            let last_tick = clock.saturating_sub(1);
+            let last_tick = clock.saturating_sub_ticks(1);
             if npc.last_movement() < last_tick {
                 return Ok(());
             }

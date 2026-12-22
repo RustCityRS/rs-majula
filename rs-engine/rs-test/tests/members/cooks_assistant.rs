@@ -42,14 +42,14 @@ fn ty(engine: &Engine, kind: &str, name: &str) -> TypeId {
 fn login(engine: &mut Engine, name: &str, cookquest: i32) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let v = ty(engine, "varp", "cookquest");
     engine
         .harness_player_mut(client.pid)
         .unwrap()
         .vars
         .set(v.g2(), VarValue::Int(cookquest));
-    engine.cycle();
+    engine.tick();
     client.packets();
     client
 }
@@ -82,7 +82,7 @@ fn total(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<(u16, Vec<u8>)> {
     let mut packets = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     packets
@@ -195,7 +195,7 @@ fn destroy_line(engine: &mut Engine, name: &str) -> Vec<String> {
     let message = com("confirm_destroy:destroy_message") as u32;
     let mut lines = Vec::new();
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         lines.extend(
             settexts(&client.packets())
                 .into_iter()

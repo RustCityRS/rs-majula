@@ -65,7 +65,7 @@ impl World {
             })
             .unwrap();
         client.send(ClientProt::NoTimeout, &[]);
-        engine.cycle();
+        engine.tick();
         client.packets();
         self.take();
         client
@@ -164,7 +164,7 @@ fn camp(
         engine.harness_telejump(client.pid, x, y, z);
     }
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     for client in iter::once(&mut owner).chain(founders.iter_mut()) {
         client.packets();
@@ -226,13 +226,13 @@ fn messages(packets: &[(u16, Vec<u8>)]) -> Vec<String> {
 /// The charter used on `target`, Yes, and `target` accepting.
 fn sign(engine: &mut Engine, owner: &mut HarnessClient, target: &mut HarnessClient) {
     owner.op_player_t(target.pid, BACKPACK, 0, charter(engine));
-    engine.cycle();
+    engine.tick();
     owner.packets();
     owner.resume_pausebutton(com("multi2:multi2a"), NONE);
-    engine.cycle();
+    engine.tick();
     target.packets();
     target.resume_pausebutton(com("clan_start_invite:com_18"), NONE);
-    engine.cycle();
+    engine.tick();
 }
 
 fn charter(engine: &Engine) -> TypeId {
@@ -269,7 +269,7 @@ fn a_charter_used_on_a_player_asks_them_and_they_sign() {
     with_camp(None, |engine, _world, mut owner, mut founders, _| {
         let name = shown(engine, &founders[0]);
         owner.op_player_t(founders[0].pid, BACKPACK, 0, charter(engine));
-        engine.cycle();
+        engine.tick();
         let packets = owner.packets();
         assert!(opened(&packets, 228), "the Yes/No box opens");
         let texts: Vec<String> = settexts(&packets).into_iter().map(|(_, t)| t).collect();
@@ -281,7 +281,7 @@ fn a_charter_used_on_a_player_asks_them_and_they_sign() {
         assert!(!opened(&founders[0].packets(), 1093), "nothing asked yet");
 
         owner.resume_pausebutton(com("multi2:multi2a"), NONE);
-        engine.cycle();
+        engine.tick();
         assert_eq!(
             messages(&owner.packets()),
             [format!(
@@ -292,7 +292,7 @@ fn a_charter_used_on_a_player_asks_them_and_they_sign() {
         assert_eq!(varp(engine, &owner, "clan_charter_signatures_varp"), 0);
 
         founders[0].resume_pausebutton(com("clan_start_invite:com_18"), NONE);
-        engine.cycle();
+        engine.tick();
         assert_eq!(
             messages(&owner.packets()),
             [format!(
@@ -312,53 +312,53 @@ fn a_charter_asks_only_those_who_can_sign() {
     with_camp(None, |engine, world, mut owner, mut founders, _| {
         // No.
         owner.op_player_t(founders[0].pid, BACKPACK, 0, charter(engine));
-        engine.cycle();
+        engine.tick();
         owner.packets();
         owner.resume_pausebutton(com("multi2:multi2b"), NONE);
-        engine.cycle();
+        engine.tick();
         assert!(!opened(&founders[0].packets(), 1093));
         assert!(messages(&owner.packets()).is_empty());
 
         // Decline.
         owner.op_player_t(founders[0].pid, BACKPACK, 0, charter(engine));
-        engine.cycle();
+        engine.tick();
         owner.packets();
         owner.resume_pausebutton(com("multi2:multi2a"), NONE);
-        engine.cycle();
+        engine.tick();
         owner.packets();
         founders[0].packets();
         founders[0].if_button(1, com("clan_start_invite:com_28"), NONE, TypeId::NULL);
-        engine.cycle();
+        engine.tick();
         assert!(messages(&owner.packets()).is_empty());
         assert_eq!(varp(engine, &owner, "clan_charter_signatures_varp"), 0);
 
         // Asked again, asked twice: the second asks nothing of the player
         // while the first invitation is open.
         owner.op_player_t(founders[0].pid, BACKPACK, 0, charter(engine));
-        engine.cycle();
+        engine.tick();
         assert!(opened(&owner.packets(), 228), "asked again after Decline");
         owner.resume_pausebutton(com("multi2:multi2a"), NONE);
-        engine.cycle();
+        engine.tick();
         owner.packets();
         owner.op_player_t(founders[0].pid, BACKPACK, 0, charter(engine));
-        engine.cycle();
+        engine.tick();
         assert!(!opened(&owner.packets(), 228), "an invitation stands");
 
         // The holder, and a player in a clan.
         let own_pid = owner.pid;
         owner.op_player_t(own_pid, BACKPACK, 0, charter(engine));
-        engine.cycle();
+        engine.tick();
         assert!(!opened(&owner.packets(), 228));
         let mut member = world.login(engine, "the_forker", Some(other_clan()));
         let (_, x, y, z) = scribe_side(engine);
         engine.harness_telejump(member.pid, x, y, z);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         owner.packets();
         member.packets();
         owner.op_player_t(member.pid, BACKPACK, 0, charter(engine));
-        engine.cycle();
+        engine.tick();
         assert!(!opened(&owner.packets(), 228), "they are in a clan already");
         assert!(engine.script_errors.take().is_empty());
     });
@@ -371,7 +371,7 @@ fn a_charter_takes_four_signatures_and_none_from_a_clan_member() {
         Some(other_clan()),
         |engine, _world, mut owner, founders, _| {
             owner.op_player_t(founders[0].pid, BACKPACK, 0, charter(engine));
-            engine.cycle();
+            engine.tick();
             assert!(!opened(&owner.packets(), 228), "the holder is in a clan");
         },
     );
@@ -384,11 +384,11 @@ fn a_charter_takes_four_signatures_and_none_from_a_clan_member() {
         let (_, x, y, z) = scribe_side(engine);
         engine.harness_telejump(fifth.pid, x, y, z);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         owner.packets();
         owner.op_player_t(fifth.pid, BACKPACK, 0, charter(engine));
-        engine.cycle();
+        engine.tick();
         assert!(!opened(&owner.packets(), 228), "the charter is full");
         fifth.packets();
     });
@@ -402,10 +402,10 @@ fn a_founder_who_logs_out_is_off_the_charter() {
         sign(engine, &mut owner, &mut founders[1]);
         assert_eq!(varp(engine, &owner, "clan_charter_signatures_varp"), 2);
         engine.harness_open_side(founders[1].pid, 182);
-        engine.cycle();
+        engine.tick();
         founders[1].if_button(1, com("logout:button2"), NONE, TypeId::NULL);
         for _ in 0..8 {
-            engine.cycle();
+            engine.tick();
         }
         assert!(engine.harness_player(founders[1].pid).is_none());
         assert_eq!(varp(engine, &owner, "clan_charter_signatures_varp"), 1);
@@ -482,7 +482,7 @@ fn the_scribe_registers_the_clan_and_the_database_founds_it() {
             "   ",
         ] {
             owner.send_msg(&ResumePStringDialog { text: bad.into() });
-            engine.cycle();
+            engine.tick();
             assert!(world.take().is_empty(), "{bad:?}");
         }
 
@@ -490,7 +490,7 @@ fn the_scribe_registers_the_clan_and_the_database_founds_it() {
         owner.send_msg(&ResumePStringDialog {
             text: "The Spoons".into(),
         });
-        engine.cycle();
+        engine.tick();
         let requests = world.take();
         assert!(
             matches!(&requests[..], [DbRequest::ClanNameCheck { user37: u, name }]
@@ -523,7 +523,7 @@ fn the_scribe_registers_the_clan_and_the_database_founds_it() {
         owner.send_msg(&ResumePStringDialog {
             text: "The Spoons".into(),
         });
-        engine.cycle();
+        engine.tick();
         world.take();
         world
             .responses
@@ -553,7 +553,7 @@ fn the_scribe_registers_the_clan_and_the_database_founds_it() {
         owner.send_msg(&ResumePStringDialog {
             text: "The Spoons".into(),
         });
-        engine.cycle();
+        engine.tick();
         world.take();
         world
             .responses
@@ -582,7 +582,7 @@ fn the_scribe_registers_the_clan_and_the_database_founds_it() {
             })
             .unwrap();
         owner.send(ClientProt::NoTimeout, &[]);
-        engine.cycle();
+        engine.tick();
         let packets = owner.packets();
         assert_eq!(
             messages(&packets),
@@ -628,7 +628,7 @@ fn a_name_taken_in_the_meantime_is_said_so() {
                 clan: None,
             })
             .unwrap();
-        engine.cycle();
+        engine.tick();
         assert_eq!(
             messages(&owner.packets()),
             ["That clan name already exists. Please choose a new one."]
@@ -654,7 +654,7 @@ fn the_scribe_gives_a_vexillum_to_a_clan_member() {
                 clan: Some(Box::new(founded_clan())),
             })
             .unwrap();
-        engine.cycle();
+        engine.tick();
         owner.packets();
         owner.op_npc(3, nid);
         let said = converse(engine, &mut owner, &[], 60);

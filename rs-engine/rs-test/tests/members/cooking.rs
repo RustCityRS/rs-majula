@@ -65,7 +65,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -86,7 +86,7 @@ fn three_shrimps_on_a_range_in_one_go() {
 
         engine.harness_reset();
         let mut client = engine.harness_login_returning("cook").expect("login");
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, 3211, 0, 3214);
         let player = engine.harness_player_mut(client.pid).unwrap();
         // The castle's range is the Cook's: 289 lets a player use it only
@@ -97,7 +97,7 @@ fn three_shrimps_on_a_range_in_one_go() {
             backpack.set(slot, raw, 1);
         }
         let xp = player.stats.xp[COOKING];
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         let (loc, x, z) = RANGE;
@@ -161,9 +161,9 @@ fn open_chefdoor(client: &mut HarnessClient) {
 fn guild_guest(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, x, 0, z);
-    engine.cycle();
+    engine.tick();
     client.packets();
     forget_calls();
     client
@@ -186,7 +186,7 @@ fn the_guild_door_turns_away_a_cook_below_32() {
         open_chefdoor(&mut client);
         let mut open = false;
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             client.packets();
             if engine
                 .harness_player(client.pid)
@@ -202,14 +202,14 @@ fn the_guild_door_turns_away_a_cook_below_32() {
             calls_for("mes"),
             ["You need a cooking level of 32 to enter the Chef's Guild."]
         );
-        engine.cycle();
+        engine.tick();
         let player = engine.harness_player(client.pid).unwrap();
         assert!(player.state.active_script.is_some(), "waiting for continue");
         assert!(player.pathing.coord.z() < 3444, "still outside");
 
         client.resume_pausebutton(npc_chat_3_continue(), 0xFFFF);
-        engine.cycle();
-        engine.cycle();
+        engine.tick();
+        engine.tick();
         let player = engine.harness_player(client.pid).unwrap();
         assert!(!player.is_interface_open(NPC_CHAT_3), "closed on continue");
         assert!(player.state.active_script.is_none(), "and done");
@@ -225,7 +225,7 @@ fn the_guild_door_lets_anyone_out() {
         let mut client = guild_guest(engine, "guildleaver", 3143, 3445);
         open_chefdoor(&mut client);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             client.packets();
         }
         assert!(calls_for("mes").is_empty(), "no refusal");
@@ -301,7 +301,7 @@ fn varrock_s_blue_moon_inn_and_sword_shop_ranges_cook() {
             let mut client = engine
                 .harness_login_returning("varrockcook")
                 .expect("login");
-            engine.cycle();
+            engine.tick();
             assert!(
                 !rsmod::is_flagged(sx, sz, level, 0x100 | 0x200000),
                 "{place}: {sx},{sz} is walkable"
@@ -313,7 +313,7 @@ fn varrock_s_blue_moon_inn_and_sword_shop_ranges_cook() {
                 backpack.set(slot, raw, 1);
             }
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
             }
             client.packets();
 
@@ -356,7 +356,7 @@ fn a_raw_crayfish_cooks_and_a_crayfish_heals_20() {
         let mut client = engine
             .harness_login_returning("crayfish_cook")
             .expect("login");
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, 3211, 0, 3214);
         let player = engine.harness_player_mut(client.pid).unwrap();
         player.vars.set(COOKQUEST, VarValue::Int(COOK_COMPLETE));
@@ -364,7 +364,7 @@ fn a_raw_crayfish_cooks_and_a_crayfish_heals_20() {
         player.stats.levels[COOKING] = 29;
         player.stats.base_levels[COOKING] = 29;
         let xp = player.stats.xp[COOKING];
-        engine.cycle();
+        engine.tick();
         client.packets();
         let _ = engine.script_errors.take();
 
@@ -384,7 +384,7 @@ fn a_raw_crayfish_cooks_and_a_crayfish_heals_20() {
 
         // Eat it: 50 life points become 70.
         rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 50);
-        engine.cycle();
+        engine.tick();
         client.packets();
         client.if_button(1, BACKPACK, 0, cooked);
         let said = ticks(engine, &mut client, 3);
@@ -427,14 +427,14 @@ fn cooking_xp_matches_the_2011_wiki() {
             let product_id = obj(engine, product);
             engine.harness_reset();
             let mut client = engine.harness_login_returning(&format!("mix{n}")).expect("login");
-            engine.cycle();
+            engine.tick();
             let player = engine.harness_player_mut(client.pid).unwrap();
             player.stats.levels[COOKING] = 99;
             let backpack = player.invs.get_mut(&inv).unwrap();
             backpack.set(0, ing_id, 1);
             backpack.set(1, base_id, 1);
             let xp = player.stats.xp[COOKING];
-            engine.cycle();
+            engine.tick();
             client.packets();
             use_on(&mut client, (0, ing_id), (1, base_id));
             let said = ticks(engine, &mut client, 3);
@@ -448,14 +448,14 @@ fn cooking_xp_matches_the_2011_wiki() {
             let (raw_id, cooked_id) = (obj(engine, raw), obj(engine, cooked));
             engine.harness_reset();
             let mut client = engine.harness_login_returning(&format!("range{n}")).expect("login");
-            engine.cycle();
+            engine.tick();
             engine.harness_telejump(client.pid, 3211, 0, 3214);
             let player = engine.harness_player_mut(client.pid).unwrap();
             player.vars.set(COOKQUEST, VarValue::Int(COOK_COMPLETE));
             player.stats.levels[COOKING] = 99;
             player.invs.get_mut(&inv).unwrap().set(0, raw_id, 1);
             let xp = player.stats.xp[COOKING];
-            engine.cycle();
+            engine.tick();
             client.packets();
             let (loc, x, z) = RANGE;
             client.op_loc_t(x, z, TypeId::from_int(loc as i32), BACKPACK, 0, raw_id);

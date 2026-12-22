@@ -216,7 +216,7 @@ fn copied_zones_collide_as_their_source_turned() {
             );
 
             engine.harness_region_free(uid);
-            engine.cycle();
+            engine.tick();
             assert!(!rsmod::is_zone_allocated(to.x(), to.z(), 0));
         }
     });
@@ -283,13 +283,13 @@ fn players_get_a_region_map_and_leave_with_the_region() {
         let mut client = engine
             .harness_login_returning_at("regions", 3222, 3218)
             .unwrap();
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         let (uid, _) = copy(engine, 1);
         let inside = engine.harness_region_coord(uid, 0, 24, 24).unwrap();
         engine.harness_telejump(client.pid, inside.x(), 0, inside.z());
-        engine.cycle();
+        engine.tick();
 
         let packets = client.packets();
         let rebuild = packets
@@ -353,7 +353,7 @@ fn players_get_a_region_map_and_leave_with_the_region() {
         );
         #[cfg(since_647)]
         assert!(!engine.harness_controller_add(manager, TypeId::new(0)));
-        engine.cycle();
+        engine.tick();
         assert!(
             client
                 .packets()
@@ -400,20 +400,20 @@ fn leaving_an_instance_with_no_exit_goes_back_where_it_was_entered() {
             .harness_player_mut(client.pid)
             .unwrap()
             .staff_mod_level = StaffModLevel::Maintainer;
-        engine.cycle();
+        engine.tick();
         let entered = engine.harness_player(client.pid).unwrap().pathing.coord;
 
         cheat(&mut client, "instance 0");
-        engine.cycle();
+        engine.tick();
         let inside = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert!(inside.x() >= 6400, "in the instance at {inside:?}");
         engine.harness_telejump(client.pid, inside.x() + 3, 0, inside.z() + 2);
-        engine.cycle();
+        engine.tick();
         let (_, exit, login) = engine.harness_saved_coord(client.pid).unwrap();
         assert_eq!((exit, login), (Some(entered), entered));
 
         cheat(&mut client, "instanceleave");
-        engine.cycle();
+        engine.tick();
         assert_eq!(
             engine.harness_player(client.pid).unwrap().pathing.coord,
             entered
@@ -470,7 +470,7 @@ fn zones_set_over_others_build_what_fresh_ones_do() {
 
             engine.harness_region_free(fresh);
             engine.harness_region_free(over);
-            engine.cycle();
+            engine.tick();
         }
     });
 }
@@ -509,7 +509,7 @@ fn zones_set_over_the_bridge_build_the_same_from_either_level() {
 
             engine.harness_region_free(up);
             engine.harness_region_free(down);
-            engine.cycle();
+            engine.tick();
         }
     });
 }
@@ -703,7 +703,7 @@ fn turned_locs_off_the_copy_lie_where_the_client_puts_them() {
             }
 
             engine.harness_region_free(uid);
-            engine.cycle();
+            engine.tick();
             assert!(engine.zones.zone(anchor.x(), 0, anchor.z()).is_none());
         }
     });
@@ -762,6 +762,6 @@ fn collision_by_a_copys_edge_leaves_the_void_beside_it() {
         ));
 
         engine.harness_region_free(uid);
-        engine.cycle();
+        engine.tick();
     });
 }

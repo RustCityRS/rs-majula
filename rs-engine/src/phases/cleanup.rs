@@ -2,6 +2,7 @@ use crate::core::Engine;
 use rs_entity::lifetime::EntityLifeTime;
 use rs_inv::Inventory;
 use rs_pack::cache::inv::InvType;
+use rs_util::Clock;
 
 /// Default restock interval (in ticks) for inventory slots that have
 /// `allstock` enabled but no per-slot rate configured.
@@ -10,7 +11,7 @@ const PLAYER_RESET_PREFETCH_AHEAD: usize = 16;
 const NPC_RESET_PREFETCH_AHEAD: usize = 16;
 
 impl Engine {
-    /// Processes the cleanup phase of the engine tick cycle.
+    /// Processes the cleanup phase of the engine tick.
     ///
     /// Resets per-tick transient state so that the next tick starts clean:
     ///
@@ -40,7 +41,7 @@ impl Engine {
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `Engine::cycle`
+    /// **Called by:** `Engine::tick`
     /// **Calls:** `reset_zones`, `reset_renderers`, `reset_players`,
     ///   `reset_npcs`, `free_empty_regions`, `remove_despawned_npcs`,
     ///   `drop_region_zones`, `reset_shared_invs`, `restock_invs`
@@ -245,7 +246,7 @@ impl Engine {
 }
 
 /// One restock tick of `inv`, by its type's base stock and rates.
-fn restock_inv(inv_type: &InvType, inv: &mut Inventory, tick: u32) {
+fn restock_inv(inv_type: &InvType, inv: &mut Inventory, tick: Clock) {
     if !inv_type.restock {
         return;
     }

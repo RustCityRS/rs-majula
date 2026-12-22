@@ -66,10 +66,10 @@ fn at_hank(engine: &mut Engine, name: &str) -> (HarnessClient, Nid) {
         .expect("a tile beside Hank");
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, sx, 0, sz);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     (client, nid)
@@ -139,7 +139,7 @@ fn hank_trades_and_talks_his_way_to_his_shop() {
         client.op_npc(3, nid);
         let mut opened = false;
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             client.packets();
             let player = engine.harness_player(client.pid).unwrap();
             let shop = id(engine, "inv", "fishingshop_lum");

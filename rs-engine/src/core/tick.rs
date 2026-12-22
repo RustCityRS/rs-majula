@@ -1,21 +1,22 @@
 use crate::core::Engine;
 use crate::phases::shared::panic_message;
+use rs_util::Clock;
 use rs_vm::engine::with_engine;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::time::Instant;
 use tracing::{error, info};
 
-/// Per-tick performance statistics for the game engine cycle.
+/// Performance statistics for one engine tick.
 ///
 /// Each field (except `clock`, `total_ms`, `player_count`, `npc_count`)
 /// records the wall-clock duration in milliseconds of the corresponding
 /// engine phase within a single tick. Published to the `tick_stats_tx`
-/// watch channel at the end of every [`Engine::cycle`] call so that
+/// watch channel at the end of every [`Engine::tick`] call so that
 /// external monitoring (e.g. a dashboard or admin console) can observe
 /// engine performance in real time.
 #[derive(Debug, Clone, Default)]
 pub struct TickStats {
-    pub clock: u32,
+    pub clock: Clock,
     pub total_ms: f64,
     pub player_count: usize,
     pub npc_count: usize,
@@ -34,10 +35,10 @@ pub struct TickStats {
     pub cleanup: f64,
 }
 
-/// Outcome of a single [`Engine::cycle`], telling the driver loop how to proceed.
+/// Outcome of a single [`Engine::tick`], telling the driver loop how to proceed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum CycleResult {
-    /// Cycle completed normally; keep ticking.
+pub enum TickResult {
+    /// The tick completed normally.
     Continue,
     /// A phase panicked fatally. Players were emergency-saved and removed; the
     /// driver should stop the engine.
@@ -81,13 +82,13 @@ impl Engine {
     /// **Calls:** `world`, `inputs`, `npcs`, `players`, `logouts`, `autosave`,
     /// `logins`, `ether`, `saves`, `zones`, `infos`, `outputs`, `cleanups`.
     #[rustfmt::skip]
-    pub fn cycle(&mut self) -> CycleResult {
+    pub fn tick(&mut self) -> TickResult {
         with_engine(self, |engine| {
 
             let start = Instant::now();
 
-            engine.cycle_date_ms =
-                    engine.date_origin_ms + engine.date_origin.elapsed().as_millis() as i64;
+            engine.tick_date_ms =
+                engine.date_origin_ms + engine.date_origin.elapsed().as_millis() as i64;
 
             let mut fatal = false;
 
@@ -122,6 +123,7 @@ impl Engine {
             let out = phase!("out", engine.outputs());
             engine.gather_output = false;
             let cleanup = phase!("cleanup", engine.cleanups());
+            let clock = engine.clock;
             engine.clock += 1;
 
             if fatal {
@@ -131,22 +133,22 @@ impl Engine {
                     error!("emergency removing player {pid} due to fatal phase panic");
                     engine.emergency_remove_player(pid);
                 }
-                return CycleResult::Fatal;
+                return TickResult::Fatal;
             }
 
             if engine.is_shutdown() && engine.process_shutdown() {
-                return CycleResult::Shutdown;
+                return TickResult::Shutdown;
             }
 
-            let cycle = start.elapsed();
+            let elapsed = start.elapsed();
 
             let player_count = engine.player_list.count();
             let npc_count = engine.npc_list.count();
 
             if let Some(tx) = &engine.tick_stats_tx {
                 let _ = tx.send(TickStats {
-                    clock: engine.clock - 1,
-                    total_ms: cycle.as_secs_f64() * 1000.0,
+                    clock,
+                    total_ms: elapsed.as_secs_f64() * 1000.0,
                     player_count,
                     npc_count,
                     world: world.as_secs_f64() * 1000.0,
@@ -171,9 +173,9 @@ impl Engine {
                  world={:.2} logins={:.2} logouts={:.2} autosave={:.2} input={:.2} npcs={:.2} \
                  players={:.2} zones={:.2} ether={:.2} saves={:.2} info={:.2} \
                  clients_out={:.2} cleanup={:.2}ms",
-                engine.clock - 1,
-                cycle.as_secs_f64() * 1000.0,
-                (cycle.as_secs_f64() / 0.6) * 100.0,
+                clock,
+                elapsed.as_secs_f64() * 1000.0,
+                (elapsed.as_secs_f64() / 0.6) * 100.0,
                 player_count,
                 npc_count,
                 world.as_secs_f64() * 1000.0,
@@ -191,7 +193,7 @@ impl Engine {
                 cleanup.as_secs_f64() * 1000.0,
             );
 
-            CycleResult::Continue
+            TickResult::Continue
         })
     }
 

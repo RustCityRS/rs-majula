@@ -87,12 +87,12 @@ fn witchs_potion_as_2011s_miniquest() {
         let mut client: HarnessClient =
             engine.harness_login_returning("witch_2011").expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let (nid, x, z) = hetty(engine);
         engine.harness_telejump(client.pid, x, 0, z);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
 
@@ -178,7 +178,7 @@ fn witchs_potion_as_2011s_miniquest() {
             talk.texts
         );
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(hetty_var(engine, &client, varp.g2()), 3, "complete");
         assert_eq!(

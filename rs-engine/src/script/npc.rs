@@ -7,7 +7,7 @@ use rs_grid::CoordGrid;
 use rs_pack::cache::VarValue;
 use rs_pack::types::{NpcMode, NpcStat};
 use rs_protocol::network::game::info_prot::NpcInfoProt;
-use rs_util::{Nid, NpcUid, ObjSerial, Pid};
+use rs_util::{Clock, Nid, NpcUid, ObjSerial, Pid};
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptNpc};
 use rs_vm::state::*;
@@ -328,11 +328,11 @@ impl ScriptNpc for ActiveNpc {
     ///
     /// **Called by:** VM ops via `ScriptNpc` trait
     /// **Calls:** reads `self.npc.pathing.last_movement`
-    fn last_movement(&self) -> u32 {
+    fn last_movement(&self) -> Clock {
         self.npc.pathing.last_movement
     }
 
-    /// Suspends the NPC's currently running script for a number of ticks.
+    /// Suspends the NPC's currently running script until the given tick.
     ///
     /// # Side Effects
     ///
@@ -342,9 +342,9 @@ impl ScriptNpc for ActiveNpc {
     ///
     /// **Called by:** VM ops via `ScriptNpc` trait
     /// **Calls:** sets `self.npc.state.delayed` and `delayed_until`
-    fn delay(&mut self, delay: u32) {
+    fn delay(&mut self, until: Clock) {
         self.npc.state.delayed = true;
-        self.npc.state.delayed_until = delay;
+        self.npc.state.delayed_until = until;
     }
 
     /// Teleports the NPC to a new coordinate.

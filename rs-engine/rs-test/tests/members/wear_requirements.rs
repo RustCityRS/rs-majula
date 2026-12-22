@@ -57,7 +57,7 @@ fn wield_with(
     engine.harness_reset();
     let _ = engine.script_errors.take();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let player = engine.harness_player_mut(client.pid).unwrap();
     for stat in 0..player.stats.base_levels.len() {
@@ -74,7 +74,7 @@ fn wield_with(
     player.invs.get_mut(&inv).expect("backpack").set(0, item, 1);
     forget_calls();
     client.if_button(2, BACKPACK, 0, item);
-    engine.cycle();
+    engine.tick();
     let kept = engine
         .harness_player(client.pid)
         .and_then(|p| p.invs.get(&inv))

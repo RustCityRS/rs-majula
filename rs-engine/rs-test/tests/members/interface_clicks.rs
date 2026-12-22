@@ -31,7 +31,7 @@ fn high_alchemy() -> i32 {
 fn fresh(engine: &mut Engine) -> (HarnessClient, TypeId, TypeId, TypeId) {
     engine.harness_reset();
     let client = engine.harness_login_returning("click_checks").unwrap();
-    engine.cycle();
+    engine.tick();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let logs = engine.cache.objs.get_by_debugname("logs").unwrap().id;
     let sword = engine
@@ -53,7 +53,7 @@ fn fresh(engine: &mut Engine) -> (HarnessClient, TypeId, TypeId, TypeId) {
 
 /// The URLs a tick has the client open.
 fn opened(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
-    engine.cycle();
+    engine.tick();
     server::urls(&client.packets())
 }
 
@@ -117,7 +117,7 @@ fn clicks_require_server_permissions_and_current_inventory_contents() {
         #[cfg(since_742)]
         let unscripted = "com_42";
         client.if_button(1, (387 << 16) | 42, u16::MAX, TypeId::NULL);
-        engine.cycle();
+        engine.tick();
         let trigger = format!("No trigger for [if_button1,wornitems:{unscripted}]");
         assert!(
             HarnessClient::game_messages(&client.packets())
@@ -173,7 +173,7 @@ fn clicks_require_server_permissions_and_current_inventory_contents() {
                 "rejected drag case {case} changed click state"
             );
             if matches!(case, 3 | 6) {
-                engine.cycle();
+                engine.tick();
                 let packets = client.packets();
                 let mut expected = vec![(0, Some((logs.int(), 1)))];
                 if case == 3 {
@@ -240,7 +240,7 @@ fn clicks_require_server_permissions_and_current_inventory_contents() {
 
         let (mut client, _, logs, _) = fresh(engine);
         let other = engine.harness_login_returning("click_target").unwrap();
-        engine.cycle();
+        engine.tick();
         client.op_player_t(other.pid, high_alchemy(), u16::MAX, TypeId::NULL);
         engine.harness_inputs();
         assert_eq!(
@@ -288,7 +288,7 @@ fn a_link_opens_its_page_on_the_website() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("link_checks").unwrap();
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         assert!(engine.set_site_origin("https://example.org/ https://www.example.org"));

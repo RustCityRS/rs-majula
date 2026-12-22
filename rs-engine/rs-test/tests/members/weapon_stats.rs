@@ -75,7 +75,7 @@ fn wield(engine: &mut Engine, name: &str) -> HarnessClient {
     engine.harness_reset();
     let _ = engine.script_errors.take();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -89,7 +89,7 @@ fn wield(engine: &mut Engine, name: &str) -> HarnessClient {
         .expect("backpack")
         .set(0, weapon, 1);
     client.if_button(2, BACKPACK, 0, weapon);
-    engine.cycle();
+    engine.tick();
     assert!(
         engine
             .harness_player(client.pid)
@@ -181,7 +181,7 @@ fn the_abyssal_whip_hits_with_its_bonuses() {
     runner::on_loaded_engine(|engine| {
         let mut client = wield(engine, "abyssal_whip");
         client.if_button(1, com("combat_side:button1"), 0xFFFF, TypeId::NULL);
-        engine.cycle();
+        engine.tick();
         assert_eq!(varp(engine, &client, COM_SLASHATTACK), 110 * 146);
         assert_eq!(varp(engine, &client, COM_MAXHIT), (107 * 146 + 320) / 64);
         assert!(engine.script_errors.take().is_empty(), "no script errors");
@@ -211,7 +211,7 @@ fn the_granite_maul_swings_every_seven_ticks() {
             .expect("a cow in the Lumbridge field");
         engine.harness_telejump(client.pid, x - 2, 0, z);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         // Alive for the whole fight.
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 30000;
@@ -234,7 +234,7 @@ fn the_granite_maul_swings_every_seven_ticks() {
         client.op_npc(2, nid);
         let mut swings = Vec::new();
         for tick in 0..30 {
-            engine.cycle();
+            engine.tick();
             client.packets();
             if calls_for("anim").iter().any(is_swing) {
                 swings.push(tick);

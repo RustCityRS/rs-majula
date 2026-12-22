@@ -40,7 +40,7 @@ use format::{
 use rs_protocol::network::game::client_prot::ClientProt;
 #[cfg(before_274)]
 use rs_protocol::network::game::server_prot::ServerProt;
-use rs_util::{Nid, Pid};
+use rs_util::{Clock, Nid, Pid};
 use rs_ver::TypeId;
 use rs_vm::ComId;
 use rustc_hash::FxHashMap;
@@ -159,7 +159,7 @@ struct Recording {
     buf: Vec<u8>,
     seq: i32,
     chunk_start_ms: u32,
-    tick: Option<u32>,
+    tick: Option<Clock>,
     tick_ms: u32,
     client_bytes: usize,
     lost: bool,
@@ -315,7 +315,7 @@ impl Watch {
 
     /// The recording to append to on tick `clock`, with the tick's entry
     /// written. `None` when not recording.
-    fn buf(&mut self, clock: u32) -> Option<&mut Vec<u8>> {
+    fn buf(&mut self, clock: Clock) -> Option<&mut Vec<u8>> {
         let recording = self.recording.as_mut().filter(|r| !r.lost)?;
         if recording.tick != Some(clock) {
             let ms = millis(self.started.elapsed());
@@ -345,7 +345,7 @@ impl Watch {
     }
 
     /// Packets sent to the client: `opcode` then `rest` (frame and body).
-    pub fn server(&mut self, clock: u32, opcode: u8, rest: &[u8]) {
+    pub fn server(&mut self, clock: Clock, opcode: u8, rest: &[u8]) {
         #[cfg(before_274)]
         if opcode == TRACKING_ENABLED {
             let ms = self.ms();
@@ -385,7 +385,7 @@ impl Watch {
     /// Records a keyframe on tick `clock`: `head` (the map and what's on it),
     /// what the client holds on to, then `tail` (inventories, players and
     /// NPCs). Each is a packet: opcode, frame and body.
-    pub fn keyframe(&mut self, clock: u32, head: &[Vec<u8>], tail: &[Vec<u8>]) {
+    pub fn keyframe(&mut self, clock: Clock, head: &[Vec<u8>], tail: &[Vec<u8>]) {
         let ms = self.ms();
         let Some(recording) = self.recording.as_mut().filter(|r| !r.lost) else {
             return;
@@ -408,7 +408,7 @@ impl Watch {
     }
 
     /// A packet from the client: `prot`, sent as `opcode`.
-    pub fn client(&mut self, clock: u32, prot: &ClientProt, opcode: u8, data: &[u8]) {
+    pub fn client(&mut self, clock: Clock, prot: &ClientProt, opcode: u8, data: &[u8]) {
         self.anticheat.client(prot, data);
         if self.buf(clock).is_none() {
             return;
@@ -433,7 +433,7 @@ impl Watch {
 
     /// Notes on the timeline, now and then, that the client sent more than
     /// [`CLIENT_BYTES_PER_TICK`] in tick `clock` and the rest isn't recorded.
-    fn flooded(&mut self, clock: u32) {
+    fn flooded(&mut self, clock: Clock) {
         let ms = self.ms();
         if self.may_mark("unrecorded", ms) {
             self.note(
@@ -443,20 +443,20 @@ impl Watch {
         }
     }
 
-    pub fn login(&mut self, clock: u32, reply: &[u8]) {
+    pub fn login(&mut self, clock: Clock, reply: &[u8]) {
         if let Some(buf) = self.buf(clock) {
             put_bytes(buf, LOGIN, reply);
         }
     }
 
-    pub fn reconnect(&mut self, clock: u32, reply: &[u8]) {
+    pub fn reconnect(&mut self, clock: Clock, reply: &[u8]) {
         if let Some(buf) = self.buf(clock) {
             put_bytes(buf, RECONNECT, reply);
         }
     }
 
     /// Notes what the player did, for the replay's timeline.
-    pub fn note(&mut self, clock: u32, text: &str) {
+    pub fn note(&mut self, clock: Clock, text: &str) {
         if let Some(buf) = self.buf(clock) {
             put_bytes(buf, NOTE, text.as_bytes());
         }
@@ -472,7 +472,7 @@ impl Watch {
 
     /// Notes `text` (from [`Self::note_buf`]) unless it's empty, keeping it
     /// for the next.
-    pub fn note_string(&mut self, clock: u32, text: String) {
+    pub fn note_string(&mut self, clock: Clock, text: String) {
         if !text.is_empty() {
             self.note(clock, &text);
         }
@@ -480,7 +480,7 @@ impl Watch {
     }
 
     /// [`Self::note`], formatted.
-    pub fn note_fmt(&mut self, clock: u32, args: fmt::Arguments<'_>) {
+    pub fn note_fmt(&mut self, clock: Clock, args: fmt::Arguments<'_>) {
         let mut text = self.note_buf();
         _ = text.write_fmt(args);
         self.note_string(clock, text);
@@ -503,7 +503,7 @@ impl Watch {
 
     /// A script that ran on the player was aborted, on tick `clock`: counted
     /// for the checks' report, and marked on the timeline.
-    pub fn script_error(&mut self, clock: u32, script: &str, message: &str) {
+    pub fn script_error(&mut self, clock: Clock, script: &str, message: &str) {
         self.anticheat.script_errors += 1;
         let ms = self.ms();
         if !self.recording() || !self.may_mark(script, ms) {
@@ -515,7 +515,7 @@ impl Watch {
     }
 
     /// Marks what the checks caught since the last tick, on tick `clock`.
-    fn mark_incidents(&mut self, clock: u32) {
+    fn mark_incidents(&mut self, clock: Clock) {
         if self.anticheat.incidents.is_empty() {
             return;
         }
@@ -546,7 +546,7 @@ impl Watch {
             }
             self.raised.push(flag);
             // Within the tick being recorded, or one of its own.
-            if let Some(buf) = self.buf(tick.unwrap_or(u32::MAX)) {
+            if let Some(buf) = self.buf(tick.unwrap_or(Clock::MAX)) {
                 put_flag(buf, ms, flag, "");
             }
         }
@@ -554,7 +554,7 @@ impl Watch {
 
     /// A menu action, for the checks (see [`AntiCheat::op`]), and the
     /// moment it was chosen in, for telling one person on two accounts.
-    pub fn op(&mut self, op: Op, clock: u32, base: MapBase) {
+    pub fn op(&mut self, op: Op, clock: Clock, base: MapBase) {
         self.anticheat.op(op, clock, base);
         if self.recording.is_some() {
             let moment = (self.ms() / rs_db::ACTIVITY_STEP_MS) as usize;
@@ -571,7 +571,7 @@ impl Watch {
 
     /// At the end of tick `clock`: marks what the checks caught, and hands
     /// over the chunk when it's due.
-    pub fn end_tick(&mut self, clock: u32) {
+    pub fn end_tick(&mut self, clock: Clock) {
         self.mark_incidents(clock);
         let Some(r) = &self.recording else {
             return;
@@ -662,13 +662,14 @@ mod tests {
     use super::{MapBase, Op, ReplayRequest, Watch, automated};
     use rs_db::LoginDevice;
     use rs_protocol::network::game::client_prot::ClientProt;
+    use rs_util::Clock;
     use tokio::sync::mpsc;
 
     #[test]
     fn a_flooding_client_is_recorded_up_to_a_kib_a_tick() {
         let (tx, mut rx) = mpsc::channel(16);
         let mut watch = Watch::start(42, 10, Some(&tx));
-        for clock in 0..2 {
+        for clock in (0..2).map(Clock::new) {
             for _ in 0..20 {
                 watch.client(clock, &ClientProt::MessagePublic, 1, &[0; 200]);
             }
@@ -705,11 +706,11 @@ mod tests {
     fn each_chunk_starts_with_a_whole_tick() {
         let (tx, mut rx) = mpsc::channel(16);
         let mut watch = Watch::start(42, 10, Some(&tx));
-        for clock in 0..3 {
+        for clock in (0..3).map(Clock::new) {
             watch.note(clock, "a");
         }
         watch.flush(false);
-        for clock in 3..5 {
+        for clock in (3..5).map(Clock::new) {
             watch.note(clock, "b");
         }
         drop(watch);
@@ -739,11 +740,11 @@ mod tests {
     fn activity_is_stored_when_it_changes() {
         let (tx, mut rx) = mpsc::channel(16);
         let mut watch = Watch::start(42, 10, Some(&tx));
-        watch.op(Op::Other, 0, MapBase::default());
+        watch.op(Op::Other, Clock::ZERO, MapBase::default());
         watch.flush(false);
         // Nothing chosen since: the last stored stands.
         watch.flush(false);
-        watch.op(Op::Other, 0, MapBase::default());
+        watch.op(Op::Other, Clock::ZERO, MapBase::default());
         watch.flush(false);
         let mut sent = Vec::new();
         while let Ok(req) = rx.try_recv() {
@@ -759,7 +760,7 @@ mod tests {
         let (tx, mut rx) = mpsc::channel(16);
         let mut watch = Watch::start(42, 10, Some(&tx));
         // A bot repeats itself every tick: only the first goes on.
-        for clock in 0..3 {
+        for clock in (0..3).map(Clock::new) {
             watch.anticheat.malformed();
             watch.script_error(clock, "[opnpc1,man]", "Stack underflow");
             watch.end_tick(clock);

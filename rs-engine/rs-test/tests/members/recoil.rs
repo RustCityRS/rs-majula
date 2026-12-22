@@ -23,7 +23,7 @@ fn a_ring_of_recoil_sends_back_2011s_ten() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("recoiler").expect("login");
-        engine.cycle();
+        engine.tick();
         let (nid, x, z) = engine
             .npc_list
             .npcs
@@ -60,7 +60,7 @@ fn a_ring_of_recoil_sends_back_2011s_ten() {
         life::set(player, 99 * life::SCALE);
         engine.harness_telejump(client.pid, x - 2, 0, z);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         // A cow that bites hard enough for hits over 10, where 289's +1 hitpoint and 2011's differ.
         let cow = &mut engine.get_npc_mut(nid).unwrap().npc.stats.levels;
@@ -75,7 +75,7 @@ fn a_ring_of_recoil_sends_back_2011s_ten() {
         // A bite's own damage call, not the life total: regen can refill a bite of 1 that tick.
         let mut late = Vec::new();
         for tick in 0..80 {
-            engine.cycle();
+            engine.tick();
             client.packets();
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);

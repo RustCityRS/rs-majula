@@ -43,7 +43,7 @@ use rs_util::ControllerUid;
 #[cfg(since_530)]
 use rs_util::RegionUid;
 use rs_util::random::JavaRandom;
-use rs_util::{Nid, NpcUid, ObjSerial, Pid, PlayerUid};
+use rs_util::{Clock, Nid, NpcUid, ObjSerial, Pid, PlayerUid};
 use rs_ver::TypeId;
 use std::cell::Cell;
 use std::ptr::null_mut;
@@ -78,12 +78,12 @@ pub trait ScriptEngine {
     /// Returns the current game clock tick.
     ///
     /// # Returns
-    /// The monotonically increasing tick counter (`u32`).
-    fn clock(&self) -> u32;
+    /// The current engine [`Clock`].
+    fn clock(&self) -> Clock;
 
-    /// Returns the current cycle's wall-clock timestamp in Unix-epoch milliseconds.
+    /// Returns the current tick's wall-clock timestamp in Unix-epoch milliseconds.
     ///
-    /// Sampled once per cycle from a startup wall-clock stamp plus monotonic
+    /// Sampled once per tick from a startup wall-clock stamp plus monotonic
     /// elapsed time, so it never jumps backwards and is identical for every
     /// script that runs within the same tick.
     ///
@@ -1340,7 +1340,7 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
     /// # Arguments
     /// * `message` - The message to display if the player attempts to log out.
     /// * `until` - The game tick after which logout is permitted again.
-    fn prevent_logout(&mut self, message: &str, until: u32);
+    fn prevent_logout(&mut self, message: &str, until: Clock);
 
     /// Sends a game message to the player's chatbox.
     ///
@@ -1685,11 +1685,11 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
     /// fails.
     fn clearpendingaction(&mut self) -> crate::Result<()>;
 
-    /// Suspends the player's currently running script for a number of ticks.
+    /// Suspends the player's currently running script until the given tick.
     ///
     /// # Arguments
-    /// * `delay` - The number of game ticks to suspend execution.
-    fn delay(&mut self, delay: u32);
+    /// * `until` - The engine tick when execution can resume.
+    fn delay(&mut self, until: Clock);
 
     /// Records an arrive-delay timestamp so movement completion can be checked.
     ///
@@ -1700,7 +1700,7 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
     /// `true` if a delay was actually applied (the player moved this/last tick), in which
     /// case the caller should suspend the script; `false` if it was a no-op and the script
     /// should continue this tick.
-    fn arrivedelay(&mut self, clock: u32) -> bool;
+    fn arrivedelay(&mut self, clock: Clock) -> bool;
 
     /// Opens a count-dialog input prompt on the client.
     fn countdialog(&mut self);
@@ -1827,7 +1827,7 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
         script_id: i32,
         priority: TimerPriority,
         interval: u16,
-        clock: u32,
+        clock: Clock,
         args: Option<Vec<ScriptArgument>>,
     );
 
@@ -1860,9 +1860,8 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
     /// * `script_id` - The timer script identifier to look up.
     ///
     /// # Returns
-    /// The clock of the timer for the given script, or `-1` if the
-    /// player has no timer for that script.
-    fn gettimer(&self, script_id: i32) -> i32;
+    /// The tick when the timer was set, or `None` if the player has no timer for that script.
+    fn gettimer(&self, script_id: i32) -> Option<Clock>;
 
     /// Turns the player's camera to look at a tile (`cam_lookat`). The update
     /// waits on the player's camera queue until the output phase's
@@ -2290,13 +2289,13 @@ pub trait ScriptNpc {
     ///
     /// # Returns
     /// The tick at which the NPC last moved.
-    fn last_movement(&self) -> u32;
+    fn last_movement(&self) -> Clock;
 
-    /// Suspends the NPC's currently running script for a number of ticks.
+    /// Suspends the NPC's currently running script until the given tick.
     ///
     /// # Arguments
-    /// * `delay` - The number of game ticks to suspend execution.
-    fn delay(&mut self, delay: u32);
+    /// * `until` - The engine tick when execution can resume.
+    fn delay(&mut self, until: Clock);
 
     /// Teleports the NPC to a new coordinate.
     ///

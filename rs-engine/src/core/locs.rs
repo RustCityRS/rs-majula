@@ -3,7 +3,7 @@ use crate::map::apply_loc_collision;
 use rs_entity::{EntityLifeTime, Loc};
 use rs_grid::CoordGrid;
 use rs_pack::types::{LocAngle, LocLayer, LocShape};
-use rs_util::LocSerial;
+use rs_util::{Clock, LocSerial};
 use rs_ver::TypeId;
 use rs_vm::ScriptError;
 
@@ -233,7 +233,7 @@ impl Engine {
                 },
             );
         } else {
-            zone.locs[idx].set_last_clock(u32::MAX);
+            zone.locs[idx].set_last_clock(Clock::MAX);
         }
         self.track_zone(x, y, z);
         self.zones.zone_mut(x, y, z).locs[idx]
@@ -342,7 +342,7 @@ impl Engine {
             let clock = if duration > 0 {
                 lifecycle_clock(self.clock, duration)
             } else {
-                u32::MAX
+                Clock::MAX
             };
             zone.locs[idx].set_last_clock(clock);
             if duration > 0 {
@@ -392,7 +392,7 @@ impl Engine {
         apply_loc_collision(&reverted, coord, true);
 
         zone.change_loc(idx);
-        zone.locs[idx].set_last_clock(u32::MAX);
+        zone.locs[idx].set_last_clock(Clock::MAX);
         self.track_zone(x, y, z);
     }
 

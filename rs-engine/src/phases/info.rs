@@ -13,7 +13,7 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
 use tracing::error;
 
 impl Engine {
-    /// Processes the info phase of the engine tick cycle.
+    /// Processes the info phase of the engine tick.
     ///
     /// Computes and stores per-entity info update masks for both players
     /// and NPCs, which the output phase will encode into client packets.

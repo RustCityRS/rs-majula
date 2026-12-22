@@ -28,7 +28,7 @@ fn visitor(engine: &mut Engine, stage: i32, objs: &[(&str, u32)]) -> (HarnessCli
         .harness_login_returning("doric_helper")
         .expect("login");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     let doric = engine
         .cache
@@ -91,7 +91,7 @@ fn visitor(engine: &mut Engine, stage: i32, objs: &[(&str, u32)]) -> (HarnessCli
         }
     }
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     (client, nid)
@@ -222,7 +222,7 @@ fn doric_takes_the_ores_for_2011s_reward() {
         talk_to(&mut client, nid);
         let mut talk = converse(engine, &mut client, &[], 60);
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             talk.texts
                 .extend(settexts(&packets).into_iter().map(|(_, t)| t));

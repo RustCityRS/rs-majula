@@ -27,7 +27,7 @@ fn next_to(x: u16, level: u8, z: u16) -> (u16, u16) {
 
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) {
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         client.packets();
     }
 }
@@ -50,7 +50,7 @@ fn spades_lie_in_falador_and_varrock() {
             let mut client = engine
                 .harness_login_returning(&format!("spade{x}"))
                 .expect("login");
-            engine.cycle();
+            engine.tick();
             let (bx, bz) = next_to(x, level, z);
             engine.harness_telejump(client.pid, bx, level, bz);
             ticks(engine, &mut client, 3);

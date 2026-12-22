@@ -1,9 +1,10 @@
 use crate::core::{Engine, engine_mut};
 use rs_pack::types::HuntModeType;
+use rs_util::Clock;
 use rs_vm::state::{ExecutionState, ScriptState};
 
 impl Engine {
-    /// Processes the world phase of the engine tick cycle.
+    /// Processes the world phase of the engine tick.
     ///
     /// Executes global world-level logic that is not tied to any single
     /// player or NPC:
@@ -23,7 +24,7 @@ impl Engine {
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `Engine::cycle`
+    /// **Called by:** `Engine::tick`
     /// **Calls:** `process_world_queue`, `process_obj_delayed_queue`,
     ///   `process_npc_hunt_players`
     pub(crate) fn world(&mut self) {
@@ -178,7 +179,7 @@ impl Engine {
     }
 }
 
-fn execution_tick(clock: u32, delay: i32) -> u32 {
+fn execution_tick(clock: Clock, delay: i32) -> Clock {
     clock.saturating_add(1).saturating_add_signed(delay)
 }
 
@@ -205,7 +206,7 @@ mod tests {
     #[test]
     fn world_delay_resumes_like_upstream() {
         for (delay, tick) in [(-2, 9), (-1, 10), (0, 11), (1, 12), (4, 15)] {
-            assert_eq!(execution_tick(10, delay), tick);
+            assert_eq!(execution_tick(Clock::new(10), delay), Clock::new(tick));
         }
     }
 
@@ -213,12 +214,12 @@ mod tests {
     fn requeued_world_delay_waits_for_the_next_tick() {
         for followed in [false, true] {
             let mut queue = LinkList::new();
-            queue.add_tail(execution_tick(0, 0));
+            queue.add_tail(execution_tick(Clock::ZERO, 0));
             if followed {
-                queue.add_tail(execution_tick(0, 9));
+                queue.add_tail(execution_tick(Clock::ZERO, 9));
             }
             let mut ran = Vec::new();
-            for clock in 1..=3 {
+            for clock in (1..=3).map(Clock::new) {
                 let mut h = queue.head();
                 while let Some(idx) = h {
                     if clock >= queue[idx] {
@@ -231,7 +232,7 @@ mod tests {
                     h = queue.next();
                 }
             }
-            assert_eq!(ran, [1, 2]);
+            assert_eq!(ran, [1, 2].map(Clock::new));
         }
     }
 }

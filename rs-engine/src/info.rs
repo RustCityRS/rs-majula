@@ -1599,7 +1599,7 @@ mod client_decode_tests {
     use rs_entity::Player;
     use rs_info::EntityMasks;
     use rs_protocol::network::game::info_prot::{NpcInfoProt, PlayerInfoProt};
-    use rs_util::PlayerUid;
+    use rs_util::{Clock, PlayerUid};
     use rs_var::VarSet;
     use rs_ver::TypeId;
 
@@ -1901,8 +1901,8 @@ mod client_decode_tests {
                 (2048 | 32, -1, 10),
             ] {
                 active.player.headicons = headicons;
-                active.generateappearance(17);
-                assert_eq!(active.player.info.last_appearance, Some(17));
+                active.generateappearance(Clock::new(17));
+                assert_eq!(active.player.info.last_appearance, Some(Clock::new(17)));
                 renderer.compute_info(
                     Pid::new(1),
                     &active.player.info,
@@ -1944,7 +1944,7 @@ mod client_decode_tests {
         active.player.skill_level = 1500;
         active.player.display_name = Some("Transmog".into());
         active.player.info.masks = PlayerInfoProt::Appearance as u16;
-        active.generateappearance(18);
+        active.generateappearance(Clock::new(18));
         renderer.compute_info(
             Pid::new(1),
             &active.player.info,
@@ -2149,7 +2149,7 @@ mod client_decode_tests {
         let mut active = observer();
         let mut other = observer();
         other.player.uid = PlayerUid::new("other".into(), Pid::new(7));
-        other.player.info.last_appearance = Some(1);
+        other.player.info.last_appearance = Some(Clock::new(1));
         other.player.info.last_appearance_info = Some(vec![1, 2, 3].into_boxed_slice());
         other.player.info.masks = PlayerInfoProt::Appearance as u16;
         renderer.compute_info(Pid::new(7), &other.player.info, other.player.pathing.coord);
@@ -2474,7 +2474,7 @@ mod client_decode_tests {
         active.player.info.masks = PlayerInfoProt::Appearance as u16;
         active.player.headicons = 1 | 16;
         let body = |active: &mut ActivePlayer, renderer: &mut PlayerRenderer| {
-            active.generateappearance(17);
+            active.generateappearance(Clock::new(17));
             renderer.remove_temporary();
             renderer.compute_info(
                 Pid::new(1),
@@ -2539,7 +2539,7 @@ mod client_decode_tests {
         let mut active = observer();
         let mut other = observer();
         other.player.uid = PlayerUid::new("other".into(), Pid::new(7));
-        other.player.info.last_appearance = Some(1);
+        other.player.info.last_appearance = Some(Clock::new(1));
         other.player.info.last_appearance_info = Some(vec![1, 2, 3].into_boxed_slice());
         other.player.info.masks = PlayerInfoProt::Appearance as u16;
         renderer.compute_info(Pid::new(7), &other.player.info, other.player.pathing.coord);

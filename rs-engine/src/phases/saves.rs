@@ -40,7 +40,7 @@ fn profile_transfer_wait(staff_mod_level: u8, left_other_world: Option<Duration>
 }
 
 impl Engine {
-    /// Processes the saves phase of the engine tick cycle.
+    /// Processes the saves phase of the engine tick.
     ///
     /// Drains inbound responses from the database service and handles each
     /// message:
@@ -93,7 +93,7 @@ impl Engine {
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `Engine::cycle`
+    /// **Called by:** `Engine::tick`
     /// **Calls:** `try_complete_login`, `delete_save_file`
     pub(crate) fn saves(&mut self) {
         while let Ok(msg) = self.db_rx.try_recv() {

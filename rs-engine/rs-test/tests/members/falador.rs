@@ -85,12 +85,12 @@ fn falador_s_npcs_answer_every_branch() {
                         .harness_login_returning("falador_visitor")
                         .expect("login");
                     for _ in 0..10 {
-                        engine.cycle();
+                        engine.tick();
                     }
                     let (nid, x, y, z) = beside(engine, npc);
                     engine.harness_telejump(client.pid, x, y, z);
                     for _ in 0..3 {
-                        engine.cycle();
+                        engine.tick();
                     }
                     client.packets();
                     talk_to(&mut client, nid);
@@ -144,20 +144,20 @@ fn the_mining_guild_door_wants_mining_60() {
             let mut client = engine
                 .harness_login_returning(&format!("guild_miner_{level}"))
                 .expect("login");
-            engine.cycle();
+            engine.tick();
             let player = engine.harness_player_mut(client.pid).unwrap();
             player.stats.levels[MINING] = level;
             player.stats.base_levels[MINING] = level;
             engine.harness_telejump(client.pid, GUILD_DOOR.1 + 1, 0, GUILD_DOOR.2);
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
             }
             client.packets();
             let _ = engine.script_errors.take();
             op_loc1(&mut client, GUILD_DOOR);
             let mut opened = false;
             for _ in 0..10 {
-                engine.cycle();
+                engine.tick();
                 client.packets();
                 opened |= door_open(engine);
             }

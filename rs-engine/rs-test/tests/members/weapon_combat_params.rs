@@ -151,7 +151,7 @@ fn a_player_with_a_hatchet_attacks_with_it() {
         engine.harness_reset();
         let _ = engine.script_errors.take();
         let mut client = engine.harness_login_returning("hatchet").expect("login");
-        engine.cycle();
+        engine.tick();
         // Wielded as the client does (Wield, `IF_BUTTON2` on backpack slot 0): the wield
         // trigger is what sets the player's attack and defend anims (`%com_attackanim`).
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -165,7 +165,7 @@ fn a_player_with_a_hatchet_attacks_with_it() {
             .expect("backpack")
             .set(0, hatchet, 1);
         client.if_button(2, BACKPACK, 0, hatchet);
-        engine.cycle();
+        engine.tick();
         assert!(
             engine
                 .harness_player(client.pid)
@@ -188,7 +188,7 @@ fn a_player_with_a_hatchet_attacks_with_it() {
             .expect("a cow in the Lumbridge field");
         engine.harness_telejump(client.pid, x - 2, 0, z);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         // Alive for the whole fight.
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 3000;
@@ -197,7 +197,7 @@ fn a_player_with_a_hatchet_attacks_with_it() {
         client.op_npc(2, nid);
         let mut played = Vec::new();
         for _ in 0..20 {
-            engine.cycle();
+            engine.tick();
             client.packets();
             played.extend(calls_for("anim"));
             forget_calls();

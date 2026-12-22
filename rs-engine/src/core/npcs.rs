@@ -5,7 +5,7 @@ use rs_datastruct::HashTable;
 use rs_entity::EntityLifeTime;
 use rs_pack::cache::script::Script;
 use rs_pack::types::BlockWalk;
-use rs_util::{Nid, NpcUid};
+use rs_util::{Clock, Nid, NpcUid};
 use rs_ver::TypeId;
 use rs_vm::trigger::ServerTriggerType;
 use std::ops::Deref;
@@ -310,7 +310,7 @@ impl Engine {
         active.npc.active = false;
         active.npc.state.active_script = None;
         active.npc.state.delayed = false;
-        active.npc.state.delayed_until = 0;
+        active.npc.state.delayed_until = Clock::ZERO;
 
         let coord = active.npc.pathing.presence;
         self.zones

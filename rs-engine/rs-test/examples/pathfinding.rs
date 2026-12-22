@@ -1,11 +1,13 @@
 #[cfg(since_647)]
-use rs_engine::{CycleResult, Engine};
+use rs_engine::{Engine, TickResult};
 #[cfg(since_647)]
 use rs_grid::CoordGrid;
 #[cfg(since_647)]
 use rs_protocol::network::game::client_prot::ClientProt;
 #[cfg(since_647)]
 use rs_test::runner::load_engine_cached;
+#[cfg(since_647)]
+use rs_util::Clock;
 #[cfg(since_647)]
 use std::time::{Duration, Instant};
 #[cfg(since_647)]
@@ -64,7 +66,7 @@ fn run() {
                     );
                 }
                 for _ in 0..3 {
-                    assert!(matches!(engine.cycle(), CycleResult::Continue));
+                    assert!(matches!(engine.tick(), TickResult::Continue));
                     for client in &mut clients {
                         client.packets();
                     }
@@ -102,7 +104,7 @@ fn run() {
             {
                 thread::sleep(delay);
             }
-            engine.clock = 10 + i as u32;
+            engine.clock = Clock::new(10 + i as u32);
             engine.random.set_seed(12345 + i as i64);
             for (j, client) in clients.iter_mut().enumerate() {
                 for k in 0..5 {
@@ -119,7 +121,7 @@ fn run() {
                 engine.harness_inputs();
                 before.elapsed().as_secs_f64() * 1000.0
             } else {
-                assert!(matches!(engine.cycle(), CycleResult::Continue));
+                assert!(matches!(engine.tick(), TickResult::Continue));
                 stats.borrow().input
             };
             let total_ms = before.elapsed().as_secs_f64() * 1000.0;

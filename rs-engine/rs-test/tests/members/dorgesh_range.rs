@@ -83,7 +83,7 @@ fn cook_rocktail(
             }
             engine.harness_reset();
             let mut client = engine.harness_login_returning("dorgesh").expect("login");
-            engine.cycle();
+            engine.tick();
             engine.harness_telejump(client.pid, x, 0, z);
             let player = engine.harness_player_mut(client.pid).unwrap();
             player.stats.levels[COOKING] = level;
@@ -93,12 +93,12 @@ fn cook_rocktail(
                 player.invs.get_mut(&worn).unwrap().set(HANDS, gloves, 1);
             }
             let xp = player.stats.xp[COOKING];
-            engine.cycle();
+            engine.tick();
             client.packets();
             client.op_loc_t(at.0, at.1, range, BACKPACK, 0, raw);
             let mut said = Vec::new();
             for _ in 0..12 {
-                engine.cycle();
+                engine.tick();
                 said.extend(
                     HarnessClient::game_messages(&client.packets())
                         .into_iter()

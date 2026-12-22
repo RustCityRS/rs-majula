@@ -99,7 +99,7 @@ fn beside(engine: &Engine, name: &str) -> (Nid, u16, u8, u16) {
 
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) {
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         client.packets();
     }
 }
@@ -121,7 +121,7 @@ fn login(
         .harness_login_returning("vampire_slayer")
         .expect("login");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     engine.harness_telejump(client.pid, x, level, z);
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -300,7 +300,7 @@ fn the_count_is_staked_and_morgan_ends_the_quest() {
             // Every 10 ticks: the player's life points and tile, the Count's life points.
             let mut trace: Vec<(usize, i32, u16, u16, Option<i32>, i32)> = Vec::new();
             for tick in 0..400 {
-                engine.cycle();
+                engine.tick();
                 let Some(player) = engine.harness_player(client.pid) else {
                     let errors = engine.script_errors.take();
                     panic!(
@@ -612,7 +612,7 @@ fn the_coffin_plays_2011s_cutscene() {
         set_recording(true);
         forget_calls();
         for tick in 0..32 {
-            engine.cycle();
+            engine.tick();
             for seq in calls_for("anim") {
                 played.push((tick, seq));
             }
@@ -705,7 +705,7 @@ fn the_coffin_plays_2011s_cutscene() {
         set_recording(true);
         forget_calls();
         for t in 32..80 {
-            engine.cycle();
+            engine.tick();
             if reset_at.is_none() && server::of(&client.packets(), ServerProt::CamReset).count() > 0
             {
                 reset_at = Some(t - tick);
@@ -760,7 +760,7 @@ fn the_coffin_plays_2011s_cutscene() {
         engine.harness_telejump(client.pid, 3222, 0, 3218);
         let mut reset = false;
         for _ in 0..5 {
-            engine.cycle();
+            engine.tick();
             reset |= server::of(&client.packets(), ServerProt::CamReset).count() > 0;
         }
         assert!(reset, "CAM_RESET as he goes");
@@ -803,7 +803,7 @@ fn a_staked_count_does_not_rise_again() {
         client.op_loc(1, COFFIN.1, COFFIN.2, TypeId::from_int(COFFIN.0 as i32));
         let mut said = Vec::new();
         for _ in 0..25 {
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()

@@ -32,7 +32,7 @@ fn developer(engine: &mut Engine, name: &str) -> HarnessClient {
         .unwrap()
         .staff_mod_level = StaffModLevel::Maintainer;
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -41,11 +41,11 @@ fn developer(engine: &mut Engine, name: &str) -> HarnessClient {
 /// Opens a dev cheat's dialog.
 fn open(engine: &mut Engine, client: &mut HarnessClient, cheat: &str) {
     client.client_cheat(cheat);
-    engine.cycle();
+    engine.tick();
     client.packets();
 }
 
-/// The game messages the answer's cycle brings that start with `prefix`.
+/// The game messages the answer's tick brings that start with `prefix`.
 fn answer(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -54,7 +54,7 @@ fn answer(
     prefix: &str,
 ) -> Vec<String> {
     client.send(prot, &p.finish());
-    engine.cycle();
+    engine.tick();
     HarnessClient::game_messages(&client.packets())
         .into_iter()
         .map(|(_, text)| text)

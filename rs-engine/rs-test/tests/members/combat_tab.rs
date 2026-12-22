@@ -28,7 +28,7 @@ const SA_ATTACK: u16 = 301;
 /// `IF_BUTTON1` on combat_side's component `name`, with no obj or slot.
 fn click(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
     client.if_button(1, com(&format!("combat_side:{name}")), 0xFFFF, TypeId::NULL);
-    engine.cycle();
+    engine.tick();
 }
 
 fn varp(engine: &Engine, client: &HarnessClient, id: u16) -> i32 {
@@ -45,7 +45,7 @@ fn the_combat_tab_answers_its_buttons() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("brawler").expect("login");
-        engine.cycle();
+        engine.tick();
         assert!(
             engine
                 .harness_player(client.pid)

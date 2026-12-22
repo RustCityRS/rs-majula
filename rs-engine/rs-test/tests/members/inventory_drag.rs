@@ -55,7 +55,7 @@ fn drag(
 ) -> Vec<Option<TypeId>> {
     engine.harness_reset();
     let mut client = engine.harness_login_returning("dragger").expect("login");
-    engine.cycle();
+    engine.tick();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let backpack = engine
         .harness_player_mut(client.pid)
@@ -91,7 +91,7 @@ fn drag(
             TypeId::from_int(source_obj as i32)
         },
     );
-    engine.cycle();
+    engine.tick();
 
     assert_eq!(
         engine.harness_player(client.pid).unwrap().last_item,

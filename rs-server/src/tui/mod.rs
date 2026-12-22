@@ -23,6 +23,7 @@ use ratatui::symbols::bar;
 use ratatui::text::{Line, Span};
 use ratatui::widgets::{Block, Borders, Paragraph, Sparkline, Wrap};
 use rs_engine::TickStats;
+use rs_util::Clock;
 use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, RefreshKind, System};
 use tokio::sync::{mpsc, watch};
 use tracing::Level;
@@ -125,7 +126,7 @@ struct App {
     tick_ms_history: VecDeque<f64>,
     tick_p95_ms: f64,
     tick_p99_ms: f64,
-    last_seen_clock: u32,
+    last_seen_clock: Clock,
     mem_mb_history: VecDeque<u64>,
     last_mem_poll: Instant,
     mem_peak_mb: u64,
@@ -161,7 +162,7 @@ impl App {
             tick_ms_history: VecDeque::with_capacity(HISTORY),
             tick_p95_ms: 0.0,
             tick_p99_ms: 0.0,
-            last_seen_clock: 0,
+            last_seen_clock: Clock::ZERO,
             mem_mb_history: VecDeque::with_capacity(HISTORY),
             last_mem_poll: Instant::now() - Duration::from_secs(10),
             mem_peak_mb: 0,
@@ -188,7 +189,7 @@ impl App {
 
     fn poll_metrics(&mut self) {
         let stats = self.sinks.stats_rx.borrow().clone();
-        if stats.clock != self.last_seen_clock && stats.clock > 0 {
+        if stats.clock != self.last_seen_clock && stats.clock != Clock::ZERO {
             self.last_seen_clock = stats.clock;
             if self.tick_ms_history.len() >= HISTORY {
                 self.tick_ms_history.pop_front();
@@ -515,7 +516,7 @@ fn draw_stats_row(f: &mut ratatui::Frame, area: Rect, app: &App) {
 fn draw_stats_column(f: &mut ratatui::Frame, area: Rect, app: &App) {
     let stats = app.sinks.stats_rx.borrow().clone();
 
-    let status = if stats.clock == 0 {
+    let status = if stats.clock == Clock::ZERO {
         Span::styled("loading", Style::default().fg(Color::Yellow))
     } else {
         Span::styled(
@@ -527,7 +528,7 @@ fn draw_stats_column(f: &mut ratatui::Frame, area: Rect, app: &App) {
     };
 
     let pct = (stats.total_ms / 600.0) * 100.0;
-    let uptime = if stats.clock > 0 {
+    let uptime = if stats.clock != Clock::ZERO {
         let s = app.started_at.elapsed().as_secs();
         format!("{:02}:{:02}:{:02}", s / 3600, (s / 60) % 60, s % 60)
     } else {
@@ -596,7 +597,7 @@ fn draw_stats_column(f: &mut ratatui::Frame, area: Rect, app: &App) {
 
 fn draw_tamagotchi(f: &mut ratatui::Frame, area: Rect, app: &App) {
     let stats = app.sinks.stats_rx.borrow().clone();
-    let title = if stats.clock > 0 {
+    let title = if stats.clock != Clock::ZERO {
         format!(
             " Sir Roastalot (lvl 126) -- roasting Lost City since tick {} ",
             stats.clock
@@ -627,7 +628,7 @@ fn draw_tamagotchi(f: &mut ratatui::Frame, area: Rect, app: &App) {
         .collect();
     f.render_widget(Paragraph::new(pet_lines), cols[0]);
 
-    if stats.clock > 0 {
+    if stats.clock != Clock::ZERO {
         let lines = if let Some((snippet, comment)) = &app.commentary {
             vec![
                 Line::from(vec![

@@ -59,14 +59,14 @@ static TURN: Mutex<()> = Mutex::new(());
 /// A logged-in player at `at` (level 0), its packets drained.
 fn visitor(engine: &mut Engine, name: &str, at: (u16, u16)) -> HarnessClient {
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     assert!(
         !rsmod::is_flagged(at.0, at.1, 0, 0x100 | 0x200000),
         "{at:?} is walkable"
     );
     engine.harness_telejump(client.pid, at.0, 0, at.1);
-    engine.cycle();
-    engine.cycle();
+    engine.tick();
+    engine.tick();
     client.packets();
     client
 }
@@ -115,7 +115,7 @@ fn the_tree_door_stays_shut_to_those_who_have_not_paid() {
         op_loc1(&mut client, TREE);
         let mut texts = Vec::new();
         for _ in 0..8 {
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
         }
         assert_eq!(at(engine, &client), BY_TREE);
@@ -151,7 +151,7 @@ fn saniboch_takes_875_coins_for_one_trip_down_and_the_exit_leads_back() {
         assert_eq!(sanibochs.len(), 1, "one Saniboch");
         let player = engine.harness_player_mut(client.pid).unwrap();
         player.invs.get_mut(&inv).unwrap().set(0, coin, 1000);
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         talk_to(&mut client, sanibochs[0]);
@@ -172,7 +172,7 @@ fn saniboch_takes_875_coins_for_one_trip_down_and_the_exit_leads_back() {
 
         op_loc1(&mut client, TREE);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             if at(engine, &client) == INSIDE {
                 break;
             }
@@ -182,7 +182,7 @@ fn saniboch_takes_875_coins_for_one_trip_down_and_the_exit_leads_back() {
 
         op_loc1(&mut client, EXIT);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             if at(engine, &client) == BY_TREE {
                 break;
             }
@@ -203,7 +203,7 @@ fn the_moss_giant_pipe_runs_between_289s_tiles_at_22_agility() {
         op_loc1(&mut client, SOUTH_PIPE);
         let mut texts = Vec::new();
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
         }
         assert_eq!(at(engine, &client), PIPE_SOUTH_END);
@@ -223,7 +223,7 @@ fn the_moss_giant_pipe_runs_between_289s_tiles_at_22_agility() {
         let xp = player.stats.xp[AGILITY];
         op_loc1(&mut client, SOUTH_PIPE);
         for _ in 0..20 {
-            engine.cycle();
+            engine.tick();
             if engine.harness_player(client.pid).unwrap().stats.xp[AGILITY] > xp {
                 break;
             }
@@ -259,8 +259,8 @@ fn a_fall_into_the_lava_costs_a_tenth_of_the_life_points_and_ten_more() {
             player.combat_level = player.get_combat_level();
             assert!(player.combat_level > 84, "too strong for a moss giant");
             life::set(player, 99 * life::SCALE);
-            engine.cycle();
-            engine.cycle();
+            engine.tick();
+            engine.tick();
             client.packets();
             op_loc1(&mut client, SOUTH_STONE);
             let mut fell = false;
@@ -268,7 +268,7 @@ fn a_fall_into_the_lava_costs_a_tenth_of_the_life_points_and_ten_more() {
             let pid = client.pid;
             let mut was = life(engine, pid);
             let mut tick = |engine: &mut Engine, drops: &mut Vec<i32>| {
-                engine.cycle();
+                engine.tick();
                 let now = life(engine, pid);
                 if now < was {
                     drops.push(was - now);
@@ -320,12 +320,12 @@ fn one_chop_down_hacks_through_the_vines() {
         player.stats.levels[WOODCUTTING] = 99;
         player.stats.base_levels[WOODCUTTING] = 99;
         player.invs.get_mut(&inv).unwrap().set(0, axe, 1);
-        engine.cycle();
+        engine.tick();
         client.packets();
         op_loc1(&mut client, VINES);
         let mut chat = Vec::new();
         for _ in 0..40 {
-            engine.cycle();
+            engine.tick();
             chat.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()

@@ -4,6 +4,7 @@ use crate::waypoints::Waypoints;
 use rs_grid::CoordGrid;
 use rs_info::{EntityMasks, FocusKind};
 use rs_pack::types::MoveRestrict;
+use rs_util::Clock;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use rsmod::rsmod::flag::collision_flag::CollisionFlag;
 use rsmod::rsmod::flag::zone_flag::ZoneFlag;
@@ -24,7 +25,7 @@ pub enum MoveStrategy {
 /// and collision parameters. Each tick, `process_movement` consumes waypoints and
 /// produces walk/run direction values that are sent to the client for animation.
 pub struct PathingEntity {
-    pub last_movement: u32,
+    pub last_movement: Clock,
     pub waypoints: Waypoints,
     pub path_revision: u32,
     pub coord: CoordGrid,
@@ -71,7 +72,7 @@ impl PathingEntity {
             waypoints: Waypoints::new(),
             path_revision: 0,
             steps_taken: 0,
-            last_movement: 0,
+            last_movement: Clock::ZERO,
             jump: true,
             tele: true,
             size,

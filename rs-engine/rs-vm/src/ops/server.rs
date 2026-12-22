@@ -96,7 +96,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
         // 1008
         none!(m, MAP_CLOCK => |s| {
-            s.push_int(engine::<E>().clock() as i32);
+            s.push_int(engine::<E>().clock().int());
         });
 
         // 1009

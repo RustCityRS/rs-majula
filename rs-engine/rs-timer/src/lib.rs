@@ -1,3 +1,4 @@
+use rs_util::Clock;
 use rs_vm::state::{ScriptArgument, TimedScript, TimerPriority};
 
 /// A player's timers, one per script ID, kept in the order they were first set
@@ -46,7 +47,7 @@ impl ScriptTimer {
         priority: TimerPriority,
         script_id: i32,
         interval: u16,
-        clock: u32,
+        clock: Clock,
         args: Option<Vec<ScriptArgument>>,
     ) {
         let timer = TimedScript {
@@ -136,7 +137,7 @@ mod tests {
     fn add_keeps_insertion_order() {
         let mut t = ScriptTimer::new();
         for id in [30, 10, 20] {
-            t.add(TimerPriority::Normal, id, 5, 0, None);
+            t.add(TimerPriority::Normal, id, 5, Clock::ZERO, None);
         }
         assert_eq!(ids(&mut t), [30, 10, 20]);
     }
@@ -144,22 +145,22 @@ mod tests {
     #[test]
     fn add_again_replaces_in_place() {
         let mut t = ScriptTimer::new();
-        t.add(TimerPriority::Normal, 1, 10, 100, None);
-        t.add(TimerPriority::Normal, 2, 10, 100, None);
-        t.add(TimerPriority::Soft, 1, 20, 200, None);
+        t.add(TimerPriority::Normal, 1, 10, Clock::new(100), None);
+        t.add(TimerPriority::Normal, 2, 10, Clock::new(100), None);
+        t.add(TimerPriority::Soft, 1, 20, Clock::new(200), None);
         assert_eq!(ids(&mut t), [1, 2]);
         let timer = t.get(1).unwrap();
         assert_eq!(
             (timer.priority, timer.interval, timer.clock),
-            (TimerPriority::Soft, 20, 200)
+            (TimerPriority::Soft, 20, Clock::new(200))
         );
     }
 
     #[test]
     fn remove_clears_either_priority() {
         let mut t = ScriptTimer::new();
-        t.add(TimerPriority::Normal, 1, 10, 100, None);
-        t.add(TimerPriority::Soft, 2, 10, 100, None);
+        t.add(TimerPriority::Normal, 1, 10, Clock::new(100), None);
+        t.add(TimerPriority::Soft, 2, 10, Clock::new(100), None);
         t.remove(2);
         t.remove(999);
         assert_eq!(ids(&mut t), [1]);
@@ -172,7 +173,7 @@ mod tests {
     fn walk_follows_changes_made_between_steps() {
         let mut t = ScriptTimer::new();
         for id in [1, 2, 3, 4] {
-            t.add(TimerPriority::Normal, id, 5, 0, None);
+            t.add(TimerPriority::Normal, id, 5, Clock::ZERO, None);
         }
         let mut cursor = 0;
         let mut seen = Vec::new();
@@ -182,8 +183,8 @@ mod tests {
             if id == 2 {
                 t.remove(1); // already visited
                 t.remove(3); // not yet visited
-                t.add(TimerPriority::Normal, 2, 9, 0, None); // set again
-                t.add(TimerPriority::Normal, 5, 5, 0, None); // new
+                t.add(TimerPriority::Normal, 2, 9, Clock::ZERO, None); // set again
+                t.add(TimerPriority::Normal, 5, 5, Clock::ZERO, None); // new
             }
         }
         assert_eq!(seen, [1, 2, 4, 5]);
@@ -195,8 +196,8 @@ mod tests {
     #[test]
     fn walk_reaches_a_timer_cleared_and_set_again() {
         let mut t = ScriptTimer::new();
-        t.add(TimerPriority::Normal, 1, 5, 0, None);
-        t.add(TimerPriority::Normal, 2, 5, 0, None);
+        t.add(TimerPriority::Normal, 1, 5, Clock::ZERO, None);
+        t.add(TimerPriority::Normal, 2, 5, Clock::ZERO, None);
         let mut cursor = 0;
         let mut seen = Vec::new();
         while let Some(timer) = t.next_from(&mut cursor) {
@@ -204,7 +205,7 @@ mod tests {
             seen.push(id);
             if seen.len() == 1 {
                 t.remove(1);
-                t.add(TimerPriority::Normal, 1, 5, 0, None);
+                t.add(TimerPriority::Normal, 1, 5, Clock::ZERO, None);
             }
         }
         assert_eq!(seen, [1, 2, 1]);

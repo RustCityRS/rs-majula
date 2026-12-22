@@ -126,7 +126,7 @@ fn beside(x: u16, level: u8, z: u16, size: u16) -> (u16, u16) {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut out = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         out.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -432,7 +432,7 @@ fn the_dramen_tree_is_guarded_until_its_spirit_is_beaten() {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
             if stage(engine, &client) == 3 {
                 break;
@@ -633,7 +633,7 @@ fn the_journal_and_the_branch_s_destroy_box_are_2011s() {
         client.if_button(1, com("questlist_v4:quests"), LOST_CITY_ROW, TypeId::NULL);
         let mut texts = Vec::new();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()));
         }
         let line = |n: u32| -> String {
@@ -674,7 +674,7 @@ fn the_journal_and_the_branch_s_destroy_box_are_2011s() {
         client.if_button(8, BACKPACK, 0, branch);
         let mut set = Vec::new();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             set.extend(settexts(&client.packets()));
         }
         let message = com("confirm_destroy:destroy_message") as u32;

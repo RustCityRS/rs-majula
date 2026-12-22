@@ -32,7 +32,7 @@ fn report(engine: &mut Engine, rule: u8) -> Vec<(i32, String)> {
     let mut client = engine.harness_login_returning("reporter").expect("login");
     // Past what the first ticks say (530 unlocks the spawn's track).
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 
@@ -46,6 +46,6 @@ fn report(engine: &mut Engine, rule: u8) -> Vec<(i32, String)> {
         #[cfg(since_647)]
         text: String::new(),
     });
-    engine.cycle();
+    engine.tick();
     HarnessClient::game_messages(&client.packets())
 }

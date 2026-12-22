@@ -157,7 +157,7 @@ fn fighter(engine: &mut Engine, client: &HarnessClient) {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -335,7 +335,7 @@ fn journal(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
     client.if_button(1, quest_list(), WITCHS_HOUSE as u16, TypeId::NULL);
     let mut texts = Vec::new();
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         texts.extend(settexts(&client.packets()));
     }
     engine.harness_close_modal(client.pid);
@@ -539,7 +539,7 @@ fn the_basements_gate_shocks_bare_hands_and_the_cupboard_holds_the_magnet() {
             if tick == 3 {
                 engine.harness_close_modal(client.pid);
             }
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
             let now = life::get(engine, client.pid);
             shock = shock.max(was - now);
@@ -788,7 +788,7 @@ fn the_four_forms(engine: &mut Engine) {
                 client.op_npc(2, nid);
             }
         }
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -899,7 +899,7 @@ fn the_witch_catches_a_player_in_the_open_and_not_behind_a_hedge() {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
-            engine.cycle();
+            engine.tick();
             client.packets();
             let (_, x, _) = npcs(engine, "nora_t_hagg")[0];
             west |= x + 4 <= hidden.0;
@@ -916,7 +916,7 @@ fn the_witch_catches_a_player_in_the_open_and_not_behind_a_hedge() {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
-            engine.cycle();
+            engine.tick();
             client.packets();
             if coord(engine, &client) == DROP_OFF {
                 break;
@@ -935,7 +935,7 @@ fn the_witch_catches_a_player_in_the_open_and_not_behind_a_hedge() {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
-            engine.cycle();
+            engine.tick();
             client.packets();
             if coord(engine, &client) == DROP_OFF {
                 break;
@@ -960,7 +960,7 @@ fn the_diary_opens_as_a_book() {
             client.if_button(1, BACKPACK, 0, id(engine, "obj", "witches_diary"));
             let mut texts = Vec::new();
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
                 texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
             }
             engine.harness_close_modal(client.pid);
@@ -1012,7 +1012,7 @@ fn the_boy_takes_his_ball_back() {
         };
         let mut t = talk(engine, &mut client, &[]);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             t.texts
                 .extend(settexts(&packets).into_iter().map(|(_, t)| t));

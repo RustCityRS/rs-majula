@@ -111,14 +111,14 @@ fn the_crossbow_guard_shoots_back() {
         engine.harness_telejump(client.pid, x, 0, z + 3);
         // Past 289's "under attack" window (`%lastcombat` + 8 ticks).
         for _ in 0..12 {
-            engine.cycle();
+            engine.tick();
         }
         client.op_npc(2, nid);
         let pid = client.pid;
         let full = life::get(engine, pid);
         let mut hit = false;
         for _ in 0..60 {
-            engine.cycle();
+            engine.tick();
             let said = HarnessClient::game_messages(&client.packets());
             assert!(
                 !said.iter().any(|(_, m)| m.starts_with("script error")),

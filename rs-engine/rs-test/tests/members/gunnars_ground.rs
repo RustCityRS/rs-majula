@@ -141,7 +141,7 @@ fn visitor(
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     for _ in 0..5 {
-        engine.cycle();
+        engine.tick();
     }
     let (nid, x, z) = beside(engine, npc);
     engine.harness_telejump(client.pid, x, 0, z);
@@ -166,7 +166,7 @@ fn visitor(
         }
     }
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     (client, nid)
@@ -206,7 +206,7 @@ fn talk(
     talk_to(client, nid);
     let mut talk = converse(engine, client, choices, 400);
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         talk.texts
             .extend(settexts(&packets).into_iter().map(|(_, t)| t));
@@ -309,7 +309,7 @@ fn dororan_opens_2011s_quest_window_and_gives_the_poem() {
         );
         assert_eq!(ring.unanswered, None, "{:?}", ring.texts);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             ring.texts
                 .extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
         }
@@ -498,7 +498,7 @@ fn use_on(
     client.if_button_t(BACKPACK, a, ia, BACKPACK, b, ib);
     let (mut texts, mut messages) = (Vec::new(), Vec::new());
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         texts.extend(settexts(&packets).into_iter().map(|(_, t)| t));
         messages.extend(
@@ -836,7 +836,7 @@ fn the_journal_opens_from_the_quest_list() {
         client.if_button(1, com("questlist_v4:quests"), ROMCOM_ROW, TypeId::NULL);
         let mut texts = Vec::new();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
         }
         let all = texts.join(" ");
@@ -947,7 +947,7 @@ fn talk_on(
     talk.packets.extend(more.packets);
     talk.unanswered = more.unanswered;
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         talk.texts
             .extend(settexts(&packets).into_iter().map(|(_, t)| t));
@@ -1163,7 +1163,7 @@ fn the_poem_reads_as_the_2011_wiki_has_it() {
         client.if_button(1, BACKPACK, 0, poem);
         let mut packets = Vec::new();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             packets.extend(client.packets());
         }
         let texts: Vec<String> = settexts(&packets).into_iter().map(|(_, t)| t).collect();
@@ -1220,7 +1220,7 @@ fn gudrun_and_the_journal_wait_on_the_poem() {
             .unwrap()
             .vars
             .set(main.g2(), VarValue::Int(POEM));
-        engine.cycle();
+        engine.tick();
         let written = journal(engine, &mut client);
         assert!(
             written.contains("and ask her to read it to her father."),
@@ -1238,7 +1238,7 @@ fn set_main(engine: &mut Engine, client: &mut HarnessClient, value: i32) {
         .unwrap()
         .vars
         .set(main.g2(), VarValue::Int(value));
-    engine.cycle();
+    engine.tick();
     client.packets();
 }
 
@@ -1257,7 +1257,7 @@ fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
     client.if_button(1, com("questlist_v4:quests"), ROMCOM_ROW, TypeId::NULL);
     let mut texts = Vec::new();
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
     }
     engine.harness_close_modal(client.pid);
@@ -1311,7 +1311,7 @@ fn gudrun_recites_the_poem_and_the_quest_completes() {
         talk_on(engine, &mut client, &mut recital, &["I'll see you soon."]);
         assert_eq!(recital.unanswered, None, "{:?}", recital.texts);
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             recital
                 .texts
@@ -1616,7 +1616,7 @@ fn haakon_takes_up_the_challenge_and_attacks() {
         assert!(titled(&fight, "Choose an option:"), "{:?}", fight.texts);
         let mut attacks = false;
         for _ in 0..5 {
-            engine.cycle();
+            engine.tick();
             client.packets();
             let npc = &engine.get_npc(nid).unwrap().npc;
             attacks |= matches!(npc.interaction.target,
@@ -1956,7 +1956,7 @@ fn the_antique_lamp_gives_200_xp_above_level_5() {
         let rub = |engine: &mut Engine, client: &mut HarnessClient, stat: &str| {
             client.if_button(1, BACKPACK, 0, lamp);
             for _ in 0..2 {
-                engine.cycle();
+                engine.tick();
             }
             let opened: Vec<u16> = subs(&client.packets())
                 .into_iter()
@@ -1964,7 +1964,7 @@ fn the_antique_lamp_gives_200_xp_above_level_5() {
                 .collect();
             assert!(opened.contains(&134), "2011's lamp; {opened:?}");
             client.if_button(1, com(&format!("interface_134:{stat}")), 0xFFFF, none);
-            engine.cycle();
+            engine.tick();
             client.if_button(1, com("interface_134:confirm"), 0xFFFF, none);
             converse(engine, client, &[], 20)
         };

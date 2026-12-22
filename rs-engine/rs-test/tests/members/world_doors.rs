@@ -136,10 +136,10 @@ fn loc_here(engine: &Engine, name: &str, level: u8, x: u16, z: u16) -> bool {
 fn visitor(engine: &mut Engine, name: &str, level: u8, x: u16, z: u16) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, x, level, z);
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -148,7 +148,7 @@ fn visitor(engine: &mut Engine, name: &str, level: u8, x: u16, z: u16) -> Harnes
 fn said(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()

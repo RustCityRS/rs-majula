@@ -54,7 +54,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
 fn holder(engine: &mut Engine, name: &str, items: &[&str]) -> HarnessClient {
     engine.harness_reset();
     let client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let objs: Vec<TypeId> = items.iter().map(|i| obj(engine, i)).collect();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let backpack = engine
@@ -74,7 +74,7 @@ fn op1(client: &mut HarnessClient, com: i32, obj: u16, slot: u16) {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<(u16, Vec<u8>)> {
     let mut packets = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     packets

@@ -16,6 +16,7 @@ use crate::register::OpsRegistry;
 use crate::session::HostKind;
 use crate::state::{ExecutionState, ScriptState};
 use crate::{handlers, none};
+use rs_util::Clock;
 use runec::opcodes::*;
 use std::cell::{Cell, RefCell};
 use std::mem;
@@ -45,7 +46,7 @@ thread_local! {
     static RECORDING: Cell<bool> = const { Cell::new(false) };
     static FAIL_EXPECTED: Cell<bool> = const { Cell::new(false) };
     static WAIT_CURSOR: Cell<usize> = const { Cell::new(0) };
-    static WAIT_UNTIL: Cell<Option<u32>> = const { Cell::new(None) };
+    static WAIT_UNTIL: Cell<Option<Clock>> = const { Cell::new(None) };
 }
 
 /// Turns the call log on for this thread. Off by default, so the hooks in
@@ -147,7 +148,7 @@ pub fn clear() {
 /// moved on `timeout` ticks without it.
 ///
 /// Checks once per tick until the deadline.
-pub fn wait_for(s: &mut ScriptState, now: u32) {
+pub fn wait_for(s: &mut ScriptState, now: Clock) {
     let timeout = s.pop_int();
     let name = s.pop_string();
     let deadline = WAIT_UNTIL

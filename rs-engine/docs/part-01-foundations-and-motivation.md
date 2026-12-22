@@ -127,7 +127,7 @@ At the highest level, `rs-engine` is a single-threaded deterministic simulation 
   exclusively through channels. This is the boundary that lets a lock-free single-threaded simulation coexist with
   concurrent network and database work — examined in [System Architecture](part-02-architecture-and-the-tick.md#sec-04)
   and [The Async I/O Boundary](part-08-runtime-and-host.md#sec-24).
-- Inside the world task, **`Engine::cycle()`** runs thirteen ordered phases per tick, each isolated by a `catch_unwind`
+- Inside the world task, **`Engine::tick()`** runs thirteen ordered phases per tick, each isolated by a `catch_unwind`
   boundary so that a panic in one player's logic removes that player rather than crashing the world.
 
 The chapters that follow build this picture bottom-up and top-down at once: Part II lays out the architecture and the

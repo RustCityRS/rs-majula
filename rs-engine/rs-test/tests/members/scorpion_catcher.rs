@@ -218,7 +218,7 @@ fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
     client.send(ClientProt::IfButton1, &p.finish());
     let mut texts = Vec::new();
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         texts.extend(settexts(&client.packets()));
     }
     engine.harness_close_modal(client.pid);
@@ -279,7 +279,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -530,7 +530,7 @@ fn the_false_wall_and_the_first_scorpion() {
         let mut sting = 0;
         let mut was = before;
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
             said.extend(HarnessClient::game_messages(&client.packets()));
             let now = life_points(engine, &client);
             sting = sting.max(was - now);
@@ -598,7 +598,7 @@ fn thormac_rewards_the_full_cage_and_enchants_staves() {
         let qp = var(engine, &client, "qp");
         let mut t = talk(engine, &mut client, "thormac", &[]);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             t.texts
                 .extend(settexts(&packets).into_iter().map(|(_, t)| t));
@@ -645,7 +645,7 @@ fn thormac_rewards_the_full_cage_and_enchants_staves() {
             let mut said = Vec::new();
             let mut texts = Vec::new();
             for _ in 0..4 {
-                engine.cycle();
+                engine.tick();
                 let packets = client.packets();
                 said.extend(
                     HarnessClient::game_messages(&packets)

@@ -78,10 +78,10 @@ fn visitor(engine: &mut Engine, name: &str, (x, z): (u16, u16)) -> HarnessClient
         "{x},{z} is walkable"
     );
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, x, 0, z);
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -99,7 +99,7 @@ fn open(
     client.op_loc(1, x, z, loc);
     let mut said = Vec::new();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -148,7 +148,7 @@ fn use_on(
     client.op_loc_t(x, z, loc, BACKPACK, slot, obj);
     let mut said = Vec::new();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -183,7 +183,7 @@ fn talk_to_velrak(
     assert!(z <= CELL_DOOR.1, "Velrak at {x},{z} is in his cell");
     engine.harness_telejump(client.pid, x, 0, z);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     talk_to(client, nid);
@@ -303,7 +303,7 @@ fn the_dungeons_other_gate_of_the_same_locs_is_walked_through() {
         assert_eq!(suits_alive(engine), 0);
         // The gate has shut behind the player: both leaves are back.
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
         }
         assert!(stands(engine, "di2_doubleprisondoorr", OTHER_GATE_R));
         assert!(stands(
@@ -354,7 +354,7 @@ fn the_black_knights_cells_need_the_jailers_key_to_enter() {
 
         // Out again needs no key.
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         let said = open(engine, &mut client, "di2_singleprisondoor", CELL_DOOR, 4);
@@ -365,7 +365,7 @@ fn the_black_knights_cells_need_the_jailers_key_to_enter() {
         let corridor = (OTHER_CELL_DOOR.0, OTHER_CELL_DOOR.1 - 1);
         engine.harness_telejump(client.pid, corridor.0, 0, corridor.1);
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         let said = open(
@@ -451,7 +451,7 @@ fn the_gate_to_the_blue_dragons_needs_the_dusty_key() {
 
         // Back out needs no key.
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         let said = open(engine, &mut client, "deepdungeondoor", DUSTY_GATE, 4);

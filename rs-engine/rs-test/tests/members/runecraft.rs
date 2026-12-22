@@ -68,9 +68,9 @@ fn inv(engine: &Engine) -> TypeId {
 fn player_at(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, x, 0, z);
-    engine.cycle();
+    engine.tick();
     client.packets();
     client
 }
@@ -89,7 +89,7 @@ fn until_moved_to(
 ) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..30 {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -143,7 +143,7 @@ fn runecrafting_at_2011s_air_temple() {
         oploc1(&mut client, AIR_ALTAR);
         let mut said = Vec::new();
         for _ in 0..20 {
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -167,7 +167,7 @@ fn runecrafting_at_2011s_air_temple() {
         // The portal leads back out beside 2011's ruins, once the binding's
         // delay is over.
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         oploc1(&mut client, AIR_PORTAL);
@@ -213,7 +213,7 @@ fn the_essence_mine_portals_are_2011s_npcs() {
         client.op_npc(1, nid);
         let mut said = Vec::new();
         for _ in 0..30 {
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -256,7 +256,7 @@ fn until_held(engine: &mut Engine, client: &mut HarnessClient, obj: TypeId) -> V
     let inv = inv(engine);
     let mut said = Vec::new();
     for _ in 0..20 {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -315,11 +315,11 @@ fn a_tiara_bound_at_the_air_altar_opens_the_air_ruins() {
         // Worn, it shows the ruins' Enter op.
         assert_eq!(air_ruins_bit(engine, client.pid), 0);
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         client.if_button(2, BACKPACK, slot, air_tiara);
-        engine.cycle();
+        engine.tick();
         client.packets();
         assert_eq!(
             air_ruins_bit(engine, client.pid),
@@ -340,7 +340,7 @@ fn a_tiara_bound_at_the_air_altar_opens_the_air_ruins() {
 
         // Removed, the ruins' Enter op goes.
         client.if_button(1, com("wornitems:hat"), u16::MAX, TypeId::NULL);
-        engine.cycle();
+        engine.tick();
         client.packets();
         assert_eq!(air_ruins_bit(engine, client.pid), 0, "the tiara is off");
         let backpack = engine

@@ -75,7 +75,7 @@ fn visitor(
         .unwrap_or_else(|| panic!("{npc} spawned"));
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, x + 1, 0, z);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let stacks: Vec<(TypeId, u32)> = items.iter().map(|(o, n)| (obj(engine, o), *n)).collect();
@@ -89,7 +89,7 @@ fn visitor(
         // A woman's default kits, as the character design gives them.
         player.body = [45, -1, 56, 61, 68, 72, 79];
     }
-    engine.cycle();
+    engine.tick();
     client.packets();
     (client, nid)
 }
@@ -126,7 +126,7 @@ fn click(client: &mut HarnessClient, name: &str) {
 }
 
 fn tick(engine: &mut Engine, client: &mut HarnessClient) -> Vec<(u16, Vec<u8>)> {
-    engine.cycle();
+    engine.tick();
     client.packets()
 }
 
@@ -338,14 +338,14 @@ fn change_clothes(
     client.op_npc(4, nid);
     let mut packets = Vec::new();
     for _ in 0..12 {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
         if engine
             .harness_player(client.pid)
             .unwrap()
             .is_interface_open(iface("player_kit_tailor"))
         {
-            engine.cycle();
+            engine.tick();
             packets.extend(client.packets());
             break;
         }
@@ -551,7 +551,7 @@ fn the_gender_change_keeps_the_head_and_moves_each_kit_to_the_other_list() {
         );
         // Each kit third in its man's list; the beard is enum_3307's third.
         engine.harness_player_mut(client.pid).unwrap().body = [2, 98, 459, 106, 84, 623, 429];
-        engine.cycle();
+        engine.tick();
         client.packets();
         talk_to_mage(engine, &mut client, nid);
         click(&mut client, "makeover_mage:choosefemale");

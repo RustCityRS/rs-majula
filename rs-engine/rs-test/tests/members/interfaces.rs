@@ -34,7 +34,7 @@ const LOGOUT: u16 = 182;
 fn fresh(engine: &mut Engine, name: &str) -> HarnessClient {
     engine.harness_reset();
     let client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     client
 }
 
@@ -69,7 +69,7 @@ fn a_new_main_modal_clears_the_previous_background_before_it_opens() {
             player.varc_transmit(199, 0x204060);
             player.varc_transmit(213, 128);
         });
-        engine.cycle();
+        engine.tick();
         let changes: Vec<_> = server::varcs(&client.packets())
             .into_iter()
             .filter(|&(id, _)| id == 199 || id == 213)
@@ -77,7 +77,7 @@ fn a_new_main_modal_clears_the_previous_background_before_it_opens() {
         assert_eq!(changes, [(199, -1), (213, -1), (199, 0x204060), (213, 128)]);
 
         engine.harness_open_side(client.pid, BANK_SIDE);
-        engine.cycle();
+        engine.tick();
         assert!(
             server::varcs(&client.packets())
                 .iter()
@@ -93,7 +93,7 @@ fn a_new_main_modal_clears_the_previous_background_before_it_opens() {
                 .unwrap()
                 .open_main_side_modal(BANK, BANK_SIDE);
         });
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         let mount = packets
             .iter()
@@ -132,7 +132,7 @@ fn a_button_on_a_closed_interface_does_nothing(engine: &mut Engine) {
     #[cfg(since_647)]
     let orb = com("topstat_run:run_background");
     button1(&mut client, orb);
-    engine.cycle();
+    engine.tick();
     assert_eq!(
         engine.harness_player(client.pid).unwrap().move_speed,
         MoveSpeed::Run,
@@ -143,7 +143,7 @@ fn a_button_on_a_closed_interface_does_nothing(engine: &mut Engine) {
     engine.harness_close_sub(client.pid, com("toplevel:topstat_run"));
     assert!(!open(engine, client.pid, RUN_ORB));
     button1(&mut client, orb);
-    engine.cycle();
+    engine.tick();
     assert_eq!(
         engine.harness_player(client.pid).unwrap().move_speed,
         MoveSpeed::Run,
@@ -157,7 +157,7 @@ fn main_and_side_modals_mount_on_their_slots(engine: &mut Engine) {
     let client = fresh(engine, "iface_modal");
     engine.harness_open_main(client.pid, BANK);
     engine.harness_open_side(client.pid, BANK_SIDE);
-    engine.cycle();
+    engine.tick();
     let player = engine.harness_player(client.pid).unwrap();
     assert_eq!(
         player.subs.open.get(&com("toplevel:mainmodal")),
@@ -172,7 +172,7 @@ fn main_and_side_modals_mount_on_their_slots(engine: &mut Engine) {
     assert!(open(engine, client.pid, BANK) && open(engine, client.pid, BANK_SIDE));
 
     engine.harness_close_modal(client.pid);
-    engine.cycle();
+    engine.tick();
     assert!(!open(engine, client.pid, BANK), "closed");
     assert!(!open(engine, client.pid, BANK_SIDE), "and its side with it");
     assert!(open(engine, client.pid, BACKPACK), "the gameframe stays");
@@ -184,7 +184,7 @@ fn a_window_switch_carries_everything_across(engine: &mut Engine) {
     let mut client = fresh(engine, "iface_switch");
     engine.harness_open_main(client.pid, BANK);
     engine.harness_open_side(client.pid, BANK_SIDE);
-    engine.cycle();
+    engine.tick();
 
     client.send_msg(&WindowStatus {
         mode: 2,
@@ -192,7 +192,7 @@ fn a_window_switch_carries_everything_across(engine: &mut Engine) {
         height: 768,
         antialias: 0,
     });
-    engine.cycle();
+    engine.tick();
 
     let player = engine.harness_player(client.pid).unwrap();
     assert_eq!(player.toplevel, RESIZABLE, "the resizable root");
@@ -232,7 +232,7 @@ const KEYPAD: u16 = 13;
 fn keypad_open(engine: &mut Engine, name: &str) -> HarnessClient {
     let mut client = fresh(engine, name);
     engine.harness_open_main(client.pid, KEYPAD);
-    engine.cycle();
+    engine.tick();
     client.packets();
     assert!(open(engine, client.pid, KEYPAD));
     client
@@ -248,17 +248,17 @@ fn the_click_that_closes_an_interface_is_not_a_rejected_request() {
         let mut client = keypad_open(engine, "iface_exit_same");
         client.send(ClientProt::CloseModal, &[]);
         button1(&mut client, exit);
-        engine.cycle();
+        engine.tick();
         assert!(!open(engine, client.pid, KEYPAD), "the keypad closed");
         assert_eq!(engine.harness_rejected_requests(client.pid), 0);
 
         // The close first, and the click on the next tick.
         let mut client = keypad_open(engine, "iface_exit_split");
         client.send(ClientProt::CloseModal, &[]);
-        engine.cycle();
+        engine.tick();
         assert!(!open(engine, client.pid, KEYPAD), "the keypad closed");
         button1(&mut client, exit);
-        engine.cycle();
+        engine.tick();
         assert_eq!(
             engine.harness_rejected_requests(client.pid),
             0,
@@ -277,34 +277,34 @@ fn a_click_on_a_closed_interface_is_still_a_rejected_request() {
         // Never opened.
         let mut client = fresh(engine, "iface_exit_never");
         button1(&mut client, exit);
-        engine.cycle();
+        engine.tick();
         assert_eq!(engine.harness_rejected_requests(client.pid), 1);
 
         // Closed by the server, not by the client's CLOSE_MODAL.
         let mut client = keypad_open(engine, "iface_exit_server");
         engine.harness_close_modal(client.pid);
-        engine.cycle();
+        engine.tick();
         button1(&mut client, exit);
-        engine.cycle();
+        engine.tick();
         assert_eq!(engine.harness_rejected_requests(client.pid), 1);
 
         // Closed by the client's CLOSE_MODAL, but the click comes late.
         let mut client = keypad_open(engine, "iface_exit_late");
         client.send(ClientProt::CloseModal, &[]);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         button1(&mut client, exit);
-        engine.cycle();
+        engine.tick();
         assert_eq!(engine.harness_rejected_requests(client.pid), 1);
 
         // Closed by the client's CLOSE_MODAL, but the click is on another
         // interface that was never open.
         let mut client = keypad_open(engine, "iface_exit_other");
         client.send(ClientProt::CloseModal, &[]);
-        engine.cycle();
+        engine.tick();
         button1(&mut client, com("bankpin_numbers:com_4"));
-        engine.cycle();
+        engine.tick();
         assert_eq!(engine.harness_rejected_requests(client.pid), 1);
     });
 }

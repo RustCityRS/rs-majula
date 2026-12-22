@@ -356,7 +356,7 @@ use rs_protocol::network::game::server_prot::ServerProt;
 use rs_protocol::network::game::server_prot_priority::ServerProtPriority;
 #[cfg(since_254)]
 use rs_util::bits::{fits_bit_range, getbit_range, setbit_range_toint};
-use rs_util::{Nid, Pid, PlayerUid};
+use rs_util::{Clock, Nid, Pid, PlayerUid};
 use rs_var::VarSet;
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptPlayer};
@@ -412,8 +412,8 @@ pub struct ActivePlayer {
     #[cfg(since_647)]
     pub email_status: u8,
     pub last_login_ip: Option<Ipv4Addr>,
-    pub last_report: Option<u32>,
-    pub last_social: Option<u32>,
+    pub last_report: Option<Clock>,
+    pub last_social: Option<Clock>,
     pub friends: Vec<i64>,
     pub ignores: Vec<i64>,
     #[cfg(since_647)]
@@ -424,7 +424,7 @@ pub struct ActivePlayer {
     #[cfg(since_530)]
     pub(crate) reflection: ReflectionChecks,
     #[cfg(since_530)]
-    pub(crate) last_link: Option<u32>,
+    pub(crate) last_link: Option<Clock>,
     #[cfg(since_647)]
     pub client_session: i64,
     #[cfg(all(since_647, before_742))]
@@ -434,7 +434,7 @@ pub struct ActivePlayer {
     #[cfg(all(since_647, before_742))]
     pub stockmarket_book: crate::stockmarket::StockBook,
     #[cfg(since_647)]
-    pub(crate) count_prompt_tick: Option<u32>,
+    pub(crate) count_prompt_tick: Option<Clock>,
     #[cfg(all(since_530, before_647))]
     verify: Cell<u16>,
 }
@@ -3773,7 +3773,7 @@ impl ActivePlayer {
     ///
     /// # Arguments
     /// * `clock` - The current game tick, stored as the appearance timestamp.
-    pub fn generateappearance(&mut self, clock: u32) {
+    pub fn generateappearance(&mut self, clock: Clock) {
         thread_local! {
             static SCRATCH: RefCell<Packet> = RefCell::new(Packet::new(256));
         }
@@ -4117,7 +4117,7 @@ pub trait EnginePlayer {
     /// Sends full and incremental zone updates (objects, locs, events) to
     /// the client for all zones in the build area. `changed` holds the zones
     /// with events this tick.
-    fn update_zones(&mut self, zones: &ZoneMap, changed: &FxHashSet<ZoneCoordGrid>, clock: u32);
+    fn update_zones(&mut self, zones: &ZoneMap, changed: &FxHashSet<ZoneCoordGrid>, clock: Clock);
 
     /// Closes any open modal interface, optionally clearing the weak script
     /// queue, and fires `IfClose` triggers.
@@ -4680,7 +4680,7 @@ impl EnginePlayer for ActivePlayer {
     /// # Side Effects
     /// * Marks zones as loaded in the player's build area.
     /// * Sends zone update packets to the client.
-    fn update_zones(&mut self, zones: &ZoneMap, changed: &FxHashSet<ZoneCoordGrid>, clock: u32) {
+    fn update_zones(&mut self, zones: &ZoneMap, changed: &FxHashSet<ZoneCoordGrid>, clock: Clock) {
         if self.update_settled_zones(zones, changed) {
             return;
         }

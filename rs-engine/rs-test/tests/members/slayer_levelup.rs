@@ -67,7 +67,7 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, com: i32) -> Vec<Strin
     client.if_button(1, com, 0xFFFF, TypeId::NULL);
     let mut said = Vec::new();
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -83,7 +83,7 @@ type Sent = (Vec<(i32, String)>, Vec<String>, Vec<u16>);
 fn three_ticks(engine: &mut Engine, client: &mut HarnessClient) -> Sent {
     let (mut texts, mut said, mut played) = (Vec::new(), Vec::new(), Vec::new());
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         texts.extend(server::settexts(&packets));
         said.extend(
@@ -99,7 +99,7 @@ fn three_ticks(engine: &mut Engine, client: &mut HarnessClient) -> Sent {
 fn continue_box(engine: &mut Engine, client: &mut HarnessClient) {
     client.resume_pausebutton(com("interface_740:close"), 0xFFFF);
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -111,7 +111,7 @@ fn a_slayer_level_opens_the_box_flashes_the_stat_and_opens_its_guide() {
         engine.script_errors.take();
         engine.harness_reset();
         let mut client = engine.harness_login_returning("slayerlvl").expect("login");
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         engine.harness_add_xp(client.pid, SLAYER, LEVEL_2_XP);
@@ -173,7 +173,7 @@ fn from_level_50_a_slayer_level_plays_the_second_jingle() {
         engine.script_errors.take();
         engine.harness_reset();
         let mut client = engine.harness_login_returning("slayer50").expect("login");
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         engine.harness_add_xp(client.pid, SLAYER, LEVEL_49_XP);

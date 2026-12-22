@@ -88,19 +88,19 @@ fn fill_at(engine: &mut Engine, (loc, x, z): (&str, u16, u16)) -> (bool, Vec<Str
         .id;
     engine.harness_reset();
     let mut client = engine.harness_login_returning("wellwisher").expect("login");
-    engine.cycle();
+    engine.tick();
     let (sx, sz) = beside(x, z);
     engine.harness_telejump(client.pid, sx, 0, sz);
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.invs.get_mut(&inv).unwrap().set(0, bucket, 1);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client.op_loc_t(x, z, loc, BACKPACK, 0, bucket);
     let mut said = Vec::new();
     for _ in 0..30 {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()

@@ -81,10 +81,10 @@ fn developer(engine: &mut Engine, name: &str, x: u16) -> HarnessClient {
         .harness_player_mut(client.pid)
         .unwrap()
         .staff_mod_level = StaffModLevel::Maintainer;
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, x, 0, HOME.1);
     for _ in 0..12 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -98,11 +98,11 @@ fn resume(client: &mut HarnessClient, com: i32) {
     client.resume_pausebutton(com, NONE as u16);
 }
 
-/// Cycles `n` ticks and returns the packets sent meanwhile.
+/// Advances `n` ticks and returns the packets sent meanwhile.
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<(u16, Vec<u8>)> {
     let mut packets = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     packets
@@ -159,7 +159,7 @@ fn npc_chats_name_their_speaker_on_2011_s_npc_boxes() {
         // The cutscene's box stays up for the cutscene to close; an open
         // modal keeps the next cheat's p_finduid from the player.
         engine.harness_close_modal(client.pid);
-        engine.cycle();
+        engine.tick();
 
         // A model for a head.
         cheat(&mut client, "~chat_model");
@@ -354,8 +354,8 @@ fn a_message_box_for_the_second_player() {
         let mut a = developer(engine, "mesbox_a", HOME.0);
         let mut b = developer(engine, "mesbox_b", HOME.0 + 1);
         cheat(&mut a, "~chat_dotmesbox");
-        engine.cycle();
-        engine.cycle();
+        engine.tick();
+        engine.tick();
         let texts = settexts(&b.packets());
         a.packets();
         assert!(is_open(engine, &b, 210), "message1 for b; sent {texts:?}");

@@ -67,22 +67,22 @@ fn thief(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
     // 289 refuses thieving within 10 ticks of `%lastcombat`, 0 for a new
     // player, and a reset world's clock starts near 0.
     for _ in 0..20 {
-        engine.cycle();
+        engine.tick();
     }
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.levels[THIEVING] = 99;
     player.stats.base_levels[THIEVING] = 99;
     engine.harness_telejump(client.pid, x, 0, z);
     for _ in 0..12 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
 }
 
-/// Cycles until `done` holds or `ticks` pass; the game messages said meanwhile.
+/// Advances the engine until `done` holds or `ticks` pass; the game messages said meanwhile.
 fn run(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -91,7 +91,7 @@ fn run(
 ) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -195,7 +195,7 @@ fn the_bakers_stall_hides_a_thief_from_the_baker() {
             if tick % 20 == 19 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
-            engine.cycle();
+            engine.tick();
         }
         for active in engine.npc_list.npcs.iter_mut().flatten() {
             if watchers.contains(&active.npc.uid.id()) {
@@ -352,9 +352,9 @@ fn a_stunned_player_cannot_walk() {
             .map(|s| s.id)
             .expect("[walktrigger,stunned] is defined");
         let stunned = engine.cache.varps.get_by_debugname("stunned").unwrap().id;
-        let until = engine.clock as i32 + 20;
+        let until = engine.clock + 20;
         let player = engine.harness_player_mut(client.pid).unwrap();
-        player.vars.set(stunned.g2(), VarValue::Int(until));
+        player.vars.set(stunned.g2(), VarValue::Int(until.int()));
         player.walktrigger = Some(walktrigger);
         // A walkable tile a few steps off: a click the pathfinder cannot reach
         // queues no steps, and the walk trigger fires only on a step.

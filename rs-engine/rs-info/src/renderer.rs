@@ -31,7 +31,7 @@ use rs_protocol::network::game::info_prot::{NpcInfoProt, PlayerInfoProt};
 use rs_protocol::network::game::info_prot_message::InfoMessage;
 #[cfg(since_530)]
 use rs_protocol::network::game::server::npc_info::add_direction;
-use rs_util::{Nid, Pid};
+use rs_util::{Clock, Nid, Pid};
 use rs_ver::TypeId;
 use std::mem;
 
@@ -374,7 +374,7 @@ pub struct PlayerRenderer {
     low_faces: Box<[LowFace<PlayerInfoFaceCoord>; MAX_PLAYERS]>,
     #[cfg(all(since_530, before_647))]
     add_directions: Box<[u8; MAX_PLAYERS]>,
-    appearance_clocks: Box<[Option<u32>; MAX_PLAYERS]>,
+    appearance_clocks: Box<[Option<Clock>; MAX_PLAYERS]>,
     written: Vec<Pid>,
 }
 
@@ -455,7 +455,7 @@ impl PlayerRenderer {
 
     /// Which appearance player `pid` has this tick, if it has one.
     #[inline(always)]
-    pub fn appearance_clock(&self, pid: Pid) -> Option<u32> {
+    pub fn appearance_clock(&self, pid: Pid) -> Option<Clock> {
         self.appearance_clocks[pid.index()]
     }
 

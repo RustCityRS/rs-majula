@@ -103,7 +103,7 @@ fn arm(engine: &mut Engine, weapon: &str, bolts: &str) -> HarnessClient {
     engine.harness_reset();
     let _ = engine.script_errors.take();
     let mut client = engine.harness_login_returning(weapon).expect("login");
-    engine.cycle();
+    engine.tick();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -115,9 +115,9 @@ fn arm(engine: &mut Engine, weapon: &str, bolts: &str) -> HarnessClient {
     backpack.set(0, weapon_id, 1);
     backpack.set(1, bolts_id, 100);
     client.if_button(2, BACKPACK, 0, weapon_id);
-    engine.cycle();
+    engine.tick();
     client.if_button(2, BACKPACK, 1, bolts_id);
-    engine.cycle();
+    engine.tick();
     let worn = engine
         .harness_player(client.pid)
         .and_then(|p| p.invs.get(&worn))
@@ -144,7 +144,7 @@ fn cow_in_range(engine: &mut Engine, client: &HarnessClient) -> Nid {
         .expect("a cow in the Lumbridge field");
     engine.harness_telejump(client.pid, x - 2, 0, z);
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 30000;
     nid
@@ -175,7 +175,7 @@ fn shoot(
     let mut shots = Vec::new();
     let mut launches = Vec::new();
     for tick in 0..ticks {
-        engine.cycle();
+        engine.tick();
         client.packets();
         if calls_for("anim").iter().any(is_shot) {
             shots.push(tick);
@@ -341,7 +341,7 @@ fn a_bronze_crossbow_refuses_runite_bolts() {
         forget_calls();
         client.op_npc(2, nid);
         for _ in 0..8 {
-            engine.cycle();
+            engine.tick();
             client.packets();
         }
         let mes = calls_for("mes");

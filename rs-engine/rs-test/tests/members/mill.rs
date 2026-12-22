@@ -56,7 +56,7 @@ fn flour(engine: &Engine, pid: Pid) -> i32 {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -75,7 +75,7 @@ fn grain_in_the_hopper_comes_out_as_flour_in_the_bin() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("miller").expect("login");
-        engine.cycle();
+        engine.tick();
         let (grain, pot, flour_pot) = (
             obj(engine, "grain"),
             obj(engine, "pot_empty"),
@@ -179,7 +179,7 @@ fn operating_the_hopper_controls_never_shows_a_cupboard() {
         let mut client = engine
             .harness_login_returning("leverpuller")
             .expect("login");
-        engine.cycle();
+        engine.tick();
         engine.harness_telejump(client.pid, 3165, 2, 3307);
         ticks(engine, &mut client, 10);
         let controls = TypeId::from_int(CONTROLS.0);
@@ -191,7 +191,7 @@ fn operating_the_hopper_controls_never_shows_a_cupboard() {
         // The loc on the controls' tile, tick by tick.
         let shown: Vec<Option<TypeId>> = (0..10)
             .map(|_| {
-                engine.cycle();
+                engine.tick();
                 at_controls(engine)
             })
             .collect();
@@ -251,7 +251,7 @@ fn a_dairy_cow_fills_an_empty_bucket() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("milkmaid").expect("login");
-        engine.cycle();
+        engine.tick();
         let (bucket, milk) = (obj(engine, "bucket_empty"), obj(engine, "bucket_milk"));
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         engine
@@ -301,7 +301,7 @@ fn mill_lane_mills_extra_fine_flour_for_the_cook() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("finemiller").expect("login");
-        engine.cycle();
+        engine.tick();
         let (grain, pot, fine) = (
             obj(engine, "grain"),
             obj(engine, "pot_empty"),
@@ -360,7 +360,7 @@ fn the_prized_cow_gives_top_quality_milk() {
         let mut client = engine
             .harness_login_returning("prizemilker")
             .expect("login");
-        engine.cycle();
+        engine.tick();
         let (bucket, top) = (obj(engine, "bucket_empty"), obj(engine, "cook_milk"));
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         engine

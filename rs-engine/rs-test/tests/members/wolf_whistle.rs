@@ -95,7 +95,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -231,7 +231,7 @@ fn op_loc(
     client.op_loc(op, at.0, at.1, loc);
     let mut out = Vec::new();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         out.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -265,7 +265,7 @@ fn click_obj(
     client.if_button(op, com, slot, obj);
     let mut out = Vec::new();
     for _ in 0..6 {
-        engine.cycle();
+        engine.tick();
         out.extend(client.packets());
     }
     out
@@ -337,7 +337,7 @@ fn summon(engine: &mut Engine, client: &mut HarnessClient) -> Vec<(u16, Vec<u8>)
     client.if_button(7, BACKPACK, 0, pouch);
     let mut out = Vec::new();
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
         out.extend(client.packets());
     }
     out
@@ -442,7 +442,7 @@ fn the_first_climb_fades_out_for_a_full_fade_and_back_in_under_the_first_box() {
         let mut closed: Vec<(usize, i32)> = Vec::new();
         let mut first_box = None;
         for tick in 0..20 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             for (sub, parent) in server::subs(&packets) {
                 opened.push((tick, sub, parent));
@@ -538,7 +538,7 @@ fn the_journal_tells_the_player_to_get_two_lots_of_wolf_bones() {
         client.if_button(1, com("questlist_v4:quests"), 131, TypeId::NULL);
         let mut texts = Vec::new();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             texts.extend(server::settexts(&client.packets()));
         }
         let plain: String = texts
@@ -752,7 +752,7 @@ fn one_infuse_makes_both_pouches_and_one_transform_ten_scrolls() {
         client.op_loc(1, OBELISK.0, OBELISK.1, obelisk);
         let mut packets = Vec::new();
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
             packets.extend(client.packets());
         }
         assert!(
@@ -1005,7 +1005,7 @@ fn summoning_in_the_attic_brings_the_spirit_wolf() {
         client.op_npc(1, nid);
         let mut said = Vec::new();
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
             said.extend(messages(&client.packets()));
         }
         messaged(
@@ -1065,7 +1065,7 @@ fn leaving_the_attic_dismisses_the_wolf() {
         client.op_loc(1, LADDER.0, LADDER.1, top);
         let mut packets = Vec::new();
         for _ in 0..14 {
-            engine.cycle();
+            engine.tick();
             packets.extend(client.packets());
         }
         assert_eq!(at(engine, &client).1, 0, "climbed down");
@@ -1104,7 +1104,7 @@ fn howl_banishes_the_wolpertinger_and_drains_the_points() {
         client.op_npc_t(bunny, BACKPACK, 1, scroll);
         let mut said = Vec::new();
         for _ in 0..12 {
-            engine.cycle();
+            engine.tick();
             said.extend(messages(&client.packets()));
         }
         messaged(
@@ -1217,7 +1217,7 @@ fn pikkupstix_rewards_the_player_with_summoning() {
         let qp = varp(engine, &client, "qp");
         let mut t = talk(engine, &mut client, &["Talk about Wolf Whistle quest."]);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             t.texts
                 .extend(server::settexts(&packets).into_iter().map(|(_, t)| t));
@@ -1268,7 +1268,7 @@ fn the_trapdoor_key_says_where_to_get_another() {
         client.if_button(8, BACKPACK, 0, key);
         let mut texts = Vec::new();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             texts.extend(server::settexts(&client.packets()));
         }
         // 2011 wiki, Trapdoor key (8 Mar 2011).

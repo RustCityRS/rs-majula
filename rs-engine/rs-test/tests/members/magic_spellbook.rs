@@ -34,10 +34,10 @@ fn id(engine: &Engine, name: &str) -> TypeId {
 fn caster(engine: &mut Engine, name: &str, magic: u16, items: &[(&str, u32)]) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, TILE.0, 0, TILE.1);
     give(engine, &client, magic, items);
-    engine.cycle();
+    engine.tick();
     client.packets();
     client
 }
@@ -56,7 +56,7 @@ fn give(engine: &mut Engine, client: &HarnessClient, magic: u16, items: &[(&str,
 
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) {
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         client.packets();
     }
 }
@@ -97,7 +97,7 @@ fn cast_on(client: &mut HarnessClient, spell: &str, slot: u16, obj: TypeId) {
 fn messages(client: &mut HarnessClient, engine: &mut Engine, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -297,7 +297,7 @@ fn five_stacks_cast_five_times() {
         // level 99 by xp: casting pays xp, and a level set without it falls back
         let mut client = caster(engine, "fivestacks", 99, &items);
         engine.harness_add_xp(client.pid, MAGIC, 130_344_310);
-        engine.cycle();
+        engine.tick();
         client.if_button(1, com("magic:xbows_enchant"), u16::MAX, TypeId::NULL);
         ticks(engine, &mut client, 2);
         let before = xp(engine, client.pid);
@@ -480,10 +480,10 @@ fn target_of(engine: &mut Engine, caster: &HarnessClient, aid: i32) -> HarnessCl
     let mut target = engine
         .harness_login_returning("tele_target")
         .expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(target.pid, TILE.0 + 1, 0, TILE.1);
     set_varp(engine, target.pid, "varplayer_427", aid);
-    engine.cycle();
+    engine.tick();
     target.packets();
     let _ = caster;
     target

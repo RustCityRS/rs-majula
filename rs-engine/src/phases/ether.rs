@@ -16,7 +16,7 @@ use rs_vm::engine::ScriptPlayer;
 use tracing::warn;
 
 impl Engine {
-    /// Processes the ether phase of the engine tick cycle.
+    /// Processes the ether phase of the engine tick.
     ///
     /// Drains inbound messages from the cross-server ether service (up to
     /// `MAX_PLAYERS` per tick to prevent starvation) and dispatches each
@@ -52,7 +52,7 @@ impl Engine {
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `Engine::cycle`
+    /// **Called by:** `Engine::tick`
     /// **Calls:** `try_complete_login`, `login_slot`, `reject_pending_login`,
     ///   `EtherOutbound::LobbyTransfer`, `EtherOutbound::PlayerResync`,
     ///   `EtherOutbound::RefreshAll`

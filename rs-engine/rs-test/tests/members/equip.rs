@@ -41,7 +41,7 @@ fn wield(engine: &mut Engine, name: &str, level: u16) -> bool {
     let obj = id(engine, name);
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let player = engine.harness_player_mut(client.pid).unwrap();
     for stat in 0..player.stats.base_levels.len() {
@@ -52,7 +52,7 @@ fn wield(engine: &mut Engine, name: &str, level: u16) -> bool {
     forget_calls();
 
     client.if_button(2, BACKPACK, 0, obj);
-    engine.cycle();
+    engine.tick();
 
     engine
         .harness_player(client.pid)
@@ -169,14 +169,14 @@ fn a_wielded_weapon_brings_its_2011_stance() {
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         engine.harness_reset();
         let mut client = engine.harness_login_returning("stance").expect("login");
-        engine.cycle();
+        engine.tick();
         let player = engine.harness_player_mut(client.pid).unwrap();
         let backpack = player.invs.get_mut(&inv).expect("backpack");
         backpack.set(0, two_handed, 1);
         backpack.set(1, sword, 1);
 
         client.if_button(2, BACKPACK, 0, two_handed);
-        engine.cycle();
+        engine.tick();
         let player = engine.harness_player(client.pid).unwrap();
         assert_eq!(
             player.info.readyanim, two_handed_bas,
@@ -184,7 +184,7 @@ fn a_wielded_weapon_brings_its_2011_stance() {
         );
 
         client.if_button(2, BACKPACK, 1, sword);
-        engine.cycle();
+        engine.tick();
         let player = engine.harness_player(client.pid).unwrap();
         assert_eq!(player.info.readyanim, sword_bas, "the sword's stance");
     });
@@ -203,7 +203,7 @@ fn wearing_the_elemental_shield_plays_its_shimmer() {
         let obj = id(engine, "elemental_shield");
         engine.harness_reset();
         let mut client = engine.harness_login_returning("elemental").expect("login");
-        engine.cycle();
+        engine.tick();
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
         let player = engine.harness_player_mut(client.pid).unwrap();
@@ -211,12 +211,12 @@ fn wearing_the_elemental_shield_plays_its_shimmer() {
             .vars
             .set(ELEMENTAL_WORKSHOP_BITS, VarValue::Int(1 << 20));
         player.invs.get_mut(&inv).expect("backpack").set(0, obj, 1);
-        engine.cycle();
+        engine.tick();
         client.packets();
         client.if_button(2, BACKPACK, 0, obj);
         let mut packets = Vec::new();
         for _ in 0..4 {
-            engine.cycle();
+            engine.tick();
             packets.extend(client.packets());
         }
         let sounds: Vec<u16> = server::synths(&packets)

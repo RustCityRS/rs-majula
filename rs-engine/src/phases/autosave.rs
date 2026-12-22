@@ -3,6 +3,7 @@ use crate::clients::client_db::DbRequest;
 use crate::core::Engine;
 use crate::save::save_binary;
 use crate::script::errors::FLUSH_TICKS;
+use rs_util::Clock;
 #[cfg(all(since_647, before_742))]
 use rs_util::Pid;
 use rs_vm::engine::ScriptPlayer;
@@ -18,7 +19,7 @@ const AUTOSAVE_INTERVAL: u32 = 250;
 const STATUS_INTERVAL: u32 = 17;
 
 impl Engine {
-    /// Processes the autosave phase of the engine tick cycle.
+    /// Processes the autosave phase of the engine tick.
     ///
     /// Every tick, increments each active player's `playtime` counter.
     ///
@@ -48,7 +49,7 @@ impl Engine {
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `Engine::cycle`
+    /// **Called by:** `Engine::tick`
     /// **Calls:** `Engine::profile_of`, `save_binary`, `DbRequest::Save`
     pub(crate) fn autosave(&mut self) {
         let mut players = 0;
@@ -124,7 +125,7 @@ impl Engine {
             });
         }
 
-        if !self.clock.is_multiple_of(AUTOSAVE_INTERVAL) || self.clock == 0 {
+        if !self.clock.is_multiple_of(AUTOSAVE_INTERVAL) || self.clock == Clock::ZERO {
             return;
         }
 

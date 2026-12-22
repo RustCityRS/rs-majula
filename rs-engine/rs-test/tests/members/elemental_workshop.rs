@@ -156,7 +156,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -204,7 +204,7 @@ fn stand_by(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16),
 fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
     let mut t = Conversation::default();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         t.texts
             .extend(settexts(&packets).into_iter().map(|(_, text)| text));
@@ -707,7 +707,7 @@ fn the_elemental_shield_is_made() {
                 p.p1_alt2(0).p2_alt3(nid.int());
                 client.send(ClientProt::OpNpc2, &p.finish());
             }
-            engine.cycle();
+            engine.tick();
             client.packets();
             if fell.is_some() {
                 break;
@@ -794,7 +794,7 @@ fn the_journal_is_headed_elemental_workshop_i() {
         client.if_button(1, com("questlist_v4:quests"), 37, TypeId::NULL);
         let mut texts = Vec::new();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()));
         }
         let name = com("questjournal_scroll:death_ifquestname") as u32;

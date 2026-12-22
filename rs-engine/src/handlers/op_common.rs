@@ -126,7 +126,7 @@ pub fn closed_by_client(active: &ActivePlayer, com: ComId) -> bool {
         .player
         .client_closed
         .as_ref()
-        .is_some_and(|(clock, closed)| engine().clock <= clock + 1 && closed.contains(&iface))
+        .is_some_and(|(clock, closed)| engine().clock <= *clock + 1 && closed.contains(&iface))
         && !active.player.is_interface_open(iface)
 }
 

@@ -78,20 +78,20 @@ fn loc_at(engine: &Engine, name: &str, x: u16, z: u16) -> Option<u8> {
 fn visitor(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, x, 0, z);
     for _ in 0..4 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
 }
 
-/// Cycles `ticks` times: the game messages said and the synths played.
+/// Advances the engine `ticks` times: the game messages said and the synths played.
 fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> (Vec<String>, Vec<u16>) {
     let (mut said, mut synths) = (Vec::new(), Vec::new());
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         said.extend(
             HarnessClient::game_messages(&packets)
@@ -213,7 +213,7 @@ fn lumbridge_dining_room_doors_let_the_player_through_then_shut() {
             ),
         ] {
             engine.harness_telejump(client.pid, side.0, 0, side.1);
-            engine.cycle();
+            engine.tick();
             let id = TypeId::from(loc_id(engine, door));
             for destination in [across, (x, 0, z)] {
                 client.op_loc(1, x, z, id);
@@ -382,7 +382,7 @@ fn a_trapped_lock_costs_a_tenth_of_the_life_points() {
             player.stats.levels[HITPOINTS] = 89;
             player.stats.base_levels[HITPOINTS] = 89;
             life::set(player, 99 * life::SCALE);
-            engine.cycle();
+            engine.tick();
             client.packets();
             op_loc(&mut client, ClientProt::OpLoc2, door);
             let pid = client.pid;

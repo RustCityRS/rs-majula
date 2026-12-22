@@ -13,7 +13,7 @@
 | **Language**        | Rust, **edition 2024**, MSRV **1.95** (`stable` toolchain)                                                        |
 | **License**         | MIT                                                                                                               |
 | **Workspace**       | 19 crates · ~50,000 lines of Rust                                                                                 |
-| **Execution model** | Single-threaded game loop — `Engine::cycle()` runs **13 ordered phases** every **600 ms**                         |
+| **Execution model** | Single-threaded game loop — `Engine::tick()` runs **13 ordered phases** every **600 ms**                         |
 | **Target scale**    | ~2,000 concurrent players per world node                                                                          |
 | **Protocol target** | RuneScape 2, **build 225** (circa 2004) — bit-for-bit compatible with the stock client and original cache content |
 | **Host**            | `tokio` async shell (network/DB/ether I/O) wrapping a single-threaded deterministic simulation                    |
@@ -53,7 +53,7 @@ each subsystem in depth, to cross-cutting engineering concerns, to reference mat
 
 - **Part I — Foundations & Motivation:** what the engine is, the design philosophy, and why it is written in Rust rather
   than reusing the TypeScript reference.
-- **Part II — Architecture & the Tick:** the crate graph and data flow, the 600 ms cycle, the thirteen phases, the
+- **Part II — Architecture & the Tick:** the crate graph and data flow, the 600 ms tick, the thirteen phases, the
   engine core, and the intrusive data structures beneath it.
 - **Part III — The Spatial World & Entities:** coordinates, zones, the four entity kinds, and collision/pathfinding.
 - **Part IV — The RuneScript Engine:** the virtual machine, the opcode instruction set, and the trigger/scheduling
@@ -91,7 +91,7 @@ subsystem they care about.
 **Part II · Architecture & the Tick**
 
 - [4. System Architecture — Topology, Crate Graph & Data Flow](#sec-04)
-- [5. The Game Tick — Cycle Orchestration](#sec-05)
+- [5. The Game Tick — Phase Orchestration](#sec-05)
 - [6. The Thirteen Phases in Detail](#sec-06)
 - [7. The Engine Core — State Container, Registries & World Mutation](#sec-07)
 - [8. Core Data Structures — Intrusive Lists & Open-Addressed Tables](#sec-08)
@@ -269,7 +269,7 @@ At the highest level, `rs-engine` is a single-threaded deterministic simulation 
   exclusively through channels. This is the boundary that lets a lock-free single-threaded simulation coexist with
   concurrent network and database work — examined in [System Architecture](#sec-04)
   and [The Async I/O Boundary](#sec-24).
-- Inside the world task, **`Engine::cycle()`** runs thirteen ordered phases per tick, each isolated by a `catch_unwind`
+- Inside the world task, **`Engine::tick()`** runs thirteen ordered phases per tick, each isolated by a `catch_unwind`
   boundary so that a panic in one player's logic removes that player rather than crashing the world.
 
 The chapters that follow build this picture bottom-up and top-down at once: Part II lays out the architecture and the
@@ -802,7 +802,7 @@ flowchart TB
     end
     subgraph L2["② Engine Tick Core (single thread, ~600ms)"]
         TICK["engine_tick scheduler\n(tokio interval, Skip)"]
-        CYCLE["Engine::cycle()\n13 ordered phases\n(engine.rs:563)"]
+        STEP["Engine::tick()\n13 ordered phases\n(core/tick.rs)"]
     end
     subgraph L3["③ Subsystem Crates (called synchronously within a phase)"]
         S1["rs-vm · rs-entity · rs-zone\nrs-info · rs-inv · rs-grid"]
@@ -818,15 +818,15 @@ flowchart TB
 
     ACC --> HS
     HS -- "LoginRequest (new_player_tx)" --> TICK
-    HS -- "inbound Vec<u8> (bounded mpsc 128)" --> CYCLE
-    CYCLE -- "outbound Vec<u8> (unbounded mpsc)" --> HS
-    TICK --> CYCLE
-    CYCLE --> S1 --> S2
+    HS -- "inbound Vec<u8> (bounded mpsc 128)" --> STEP
+    STEP -- "outbound Vec<u8> (unbounded mpsc)" --> HS
+    TICK --> STEP
+    STEP --> S1 --> S2
     S1 -. "read defs" .-> CACHE
-    CYCLE -- "DbRequest (unbounded mpsc)" --> DB
-    DB -- "DbResponse (unbounded mpsc)" --> CYCLE
-    CYCLE -- "EtherOutbound (unbounded mpsc)" --> ETHER
-    ETHER -- "EtherInbound (unbounded mpsc)" --> CYCLE
+    STEP -- "DbRequest (unbounded mpsc)" --> DB
+    DB -- "DbResponse (unbounded mpsc)" --> STEP
+    STEP -- "EtherOutbound (unbounded mpsc)" --> ETHER
+    ETHER -- "EtherInbound (unbounded mpsc)" --> STEP
     TICK -- "TickStats (watch)" --> TUI
 ```
 
@@ -838,10 +838,10 @@ backpressure policy) and receive outbound bytes from an **unbounded** mpsc. A su
 hosts the hand-rolled HTTP/1.1 service (serving the web client and cache archives) and the ratatui TUI.
 See [§24](#sec-24) and [§25](#sec-25).
 
-**Layer ② — Engine tick core.** `engine_tick` (spawned at `main.rs:379`) drives `Engine::cycle()` on a
-`tokio::time::interval` at 600 ms with `MissedTickBehavior::Skip` and a `watch`-channel clock-rate control. `cycle()` (
-`engine.rs:563`) runs the 13 phases in fixed order — world, input, npcs, players, logouts, autosave, logins, ether,
-saves, zones, info, out, cleanup (`engine.rs:582-594`) — each wrapped in the `phase!` macro's
+**Layer ② — Engine tick core.** `engine_tick` (`rs-server/src/main.rs`) drives `Engine::tick()` on a
+`tokio::time::interval` at 600 ms with `MissedTickBehavior::Skip` and a `watch`-channel clock-rate control. `tick()` (
+`core/tick.rs`) runs the 13 phases in fixed order — world, input, npcs, players, logouts, autosave, logins, ether,
+saves, zones, info, out, cleanup (`core/tick.rs`) — each wrapped in the `phase!` macro's
 `catch_unwind(AssertUnwindSafe(...))` panic boundary, then advances `engine.clock` once. The engine never `.await`s I/O;
 it drains every channel with non-blocking `try_recv`. See [§5](#sec-05) and [§6](#sec-06).
 
@@ -987,7 +987,7 @@ network- and database-bound host.
 
 ### Cross-Subsystem Consistency Notes
 
-- The **`with_engine` bridge** (defined in `rs-vm`, installed once per `cycle` and again per script invocation) is what
+- The **`with_engine` bridge** (defined in `rs-vm`, installed once per `tick` and again per script invocation) is what
   unifies layers ② and ③: it lets `rs-vm` opcode handlers mutate `rs-engine` state without `rs-engine` and `rs-vm`
   having a cyclic crate dependency. The trait-based inversion in `rs-vm`'s manifest (no `rs-entity` edge) is the
   build-time half of this story.
@@ -1006,15 +1006,15 @@ network- and database-bound host.
 
 <a id="sec-05"></a>
 
-## 5. The Game Tick — Cycle Orchestration
+## 5. The Game Tick — Phase Orchestration
 
-The beating heart of rs-engine is a single function: `Engine::cycle` (`rs-engine/src/engine.rs:563`). Once every game
-tick — nominally every 600 milliseconds — the world-tick task invokes `cycle`, which drives the entire simulation
+The beating heart of rs-engine is a single function: `Engine::tick` (`rs-engine/src/core/tick.rs`). Once every game
+tick — nominally every 600 milliseconds — the world-tick task invokes `tick`, which drives the entire simulation
 forward by exactly one quantum: it reads all queued client input, advances every NPC and player, materializes world
 changes, computes the per-client view of the world, serializes it to the wire, and resets transient state for the next
-tick. Everything the server does is, ultimately, a side effect of one `cycle` call.
+tick. Everything the server does is, ultimately, a side effect of one `tick` call.
 
-This section is an exhaustive reference for that orchestration layer: the heartbeat scheduler that calls `cycle`, the
+This section is an exhaustive reference for that orchestration layer: the heartbeat scheduler that calls `tick`, the
 thirteen ordered phases and *why* they run in that order, the `phase!` timing-and-panic-isolation harness, the
 fatal-panic emergency recovery, clock advance, and the `TickStats` telemetry that is published every tick. It
 deliberately treats each phase as a black box (their internals are documented in their own sections) and focuses on the
@@ -1055,28 +1055,19 @@ single-threaded access.
 
 ### The heartbeat: `engine_tick` scheduler
 
-`cycle` does not schedule itself. The driving loop lives in the binary crate, `engine_tick` (
-`rs-server/src/main.rs:696`), spawned as a tokio task at startup (`main.rs:379`). It is the only caller of
-`Engine::cycle`.
+The `engine_tick` task in `rs-server/src/main.rs` schedules calls to `Engine::tick`. At the default rate,
+each interval expiry advances the simulation by one tick. The driver handles the result as follows.
 
 ```rust
-// rs-server/src/main.rs:701-730 (condensed)
-let mut interval = time::interval(Duration::from_millis(600));
-interval.set_missed_tick_behavior(time::MissedTickBehavior::Skip);
-loop {
-tokio::select ! {
-_ = interval.tick() => {
-if engine.cycle() {            // fatal-panic signalled
-error ! ("Engine shutting down due to fatal phase panic");
-engine.ether_tx = None;    // close outbound channels
-engine.db_tx = None;
-while engine.db_rx.recv().await.is_some() {} // drain saves
-return;                    // task exits -> server stops
-}
-},
-Some((store, scripts)) = reload_rx.recv() => { /* hot-reload */ }
-Ok(()) = clock_rate_rx.changed() => { /* re-rate */ }
-}
+// rs-server/src/main.rs (condensed)
+match engine.tick() {
+    TickResult::Continue => {}
+    TickResult::Fatal => {
+        // Drain pending saves and recordings, then exit with an error.
+    }
+    TickResult::Shutdown => {
+        // Drain pending saves and recordings, then take the world offline.
+    }
 }
 ```
 
@@ -1088,9 +1079,8 @@ Three things deserve emphasis:
   `Skip` instead drops the missed deadlines and resumes on the next aligned boundary, trading temporal accuracy for
   stability under load. Game logic measures time in *ticks*, not wall-clock, so a skipped real-time deadline does not
   corrupt game state — it only means players experience a momentary slowdown.
-- **The boolean return of `cycle` is a fatal-shutdown signal.** `cycle` returns `true` only on a fatal phase panic (see
-  below). The scheduler reacts by tearing the channels down and draining outstanding DB saves before exiting — a
-  graceful, durability-preserving shutdown rather than a hard crash.
+- **`TickResult` controls the loop.** The driver keeps ticking on `Continue`. A fatal phase panic produces `Fatal`
+  after emergency removal of the players. A scheduled reboot produces `Shutdown` once the world has drained.
 - **The same `select!` arm-set handles hot-reload and clock-rate changes**, so asset reloads and speed changes are
   interleaved *between* ticks, never during one.
 
@@ -1099,10 +1089,10 @@ Three things deserve emphasis:
 The tick interval is not a constant. `Engine` holds a `clock_rate_tx: Sender<u64>` (`engine.rs:398`), the sending half
 of a tokio `watch` channel created in `Engine::new` (`engine.rs:479`) with an initial value of `600`. The receiving
 half (`clock_rate_rx`) is returned from `Engine::new` and handed to `engine_tick`. `Engine::set_clock_rate` (
-`engine.rs:675`) sends a new interval in milliseconds:
+`core/tick.rs`) sends a new interval in milliseconds:
 
 ```rust
-// rs-engine/src/engine.rs:675-677
+// rs-engine/src/core/tick.rs
 pub fn set_clock_rate(&self, ms: u64) {
     let _ = self.clock_rate_tx.send(ms);
 }
@@ -1115,14 +1105,14 @@ controls — e.g. accelerating ticks for testing, or throttling under emergency 
 itself. The original Java server hard-codes a 600ms loop; expressing the rate as a runtime-tunable channel is a modest
 improvement in operability.
 
-### `cycle`: anatomy of one tick
+### Anatomy of `Engine::tick`
 
-`cycle` is structured as: (1) install the global engine pointer, (2) run thirteen phases under a timing-and-panic
-harness, (3) advance the clock, (4) branch to fatal recovery if needled, otherwise (5) publish telemetry. The full flow:
+`Engine::tick` installs the engine pointer, runs the phases and advances the clock. It then checks for a fatal
+panic and a completed shutdown. Only a continuing tick publishes telemetry.
 
 ```mermaid
 flowchart TD
-    sched["engine_tick: interval.tick() fires"] --> we["with_engine(self): install ENGINE_PTR + CACHE_PTR (saves prev, RAII restore)"]
+    sched["engine_tick: interval.tick() fires"] --> we["with_engine(self): install ENGINE_PTR (save and restore)"]
     we --> start["start = Instant::now(); fatal = false"]
     start --> P
 
@@ -1145,10 +1135,12 @@ flowchart TD
     P --> clk["engine.clock += 1"]
     clk --> fb{"fatal?"}
     fb -- "yes" --> em["log FATAL; for each pid: emergency_remove_player(pid)"]
-    em --> ret_true["return true (signal shutdown)"]
-    fb -- "no" --> stats["build TickStats; tx.send(stats)"]
-    stats --> log["info!(target: tick_stats, ...) — N.Nms/600ms (P%)"]
-    log --> ret_false["return false"]
+    em --> failed["TickResult::Fatal"]
+    fb -- "no" --> shutdown{"shutdown complete?"}
+    shutdown -- "yes" --> stopped["TickResult::Shutdown"]
+    shutdown -- "no" --> stats["build TickStats; tx.send(stats)"]
+    stats --> log["info!(target: tick_stats, ...)"]
+    log --> resume["TickResult::Continue"]
 
     subgraph PH["phase!(name, call) harness — applied to each phase above"]
         direction TB
@@ -1163,36 +1155,22 @@ flowchart TD
 
 #### Installing the global engine: `with_engine`
 
-The very first thing `cycle` does is capture a raw self-pointer and wrap the entire body in `with_engine`:
+The tick runs inside `with_engine`, which passes an exclusive engine reference to the closure.
 
 ```rust
-// rs-engine/src/engine.rs:563-566
-pub fn cycle(&mut self) -> bool {
-    let engine = self as *mut Engine;
-    with_engine(self, || {
-        let engine = unsafe { &mut *engine };
-        ...
-```
-
-`with_engine` (`rs-engine/rs-vm/src/engine.rs:1671`) installs `self` (and its `CacheStore`) into two thread-local `Cell`
-s, `ENGINE_PTR` and `CACHE_PTR` (`rs-vm/src/engine.rs:1620-1623`):
-
-```rust
-// rs-engine/rs-vm/src/engine.rs:1671-1685 (condensed)
-pub fn with_engine<E: ScriptEngine, R>(engine: &mut E, f: impl FnOnce() -> R) -> R {
-    let cache = engine.cache() as *const CacheStore;
-    let ptr = engine as *mut E as *mut ();
-    let prev_engine = ENGINE_PTR.get();
-    let prev_cache = CACHE_PTR.get();
-    set_ptrs(ptr, cache);
-    struct Restore(*mut (), *const CacheStore);
-    impl Drop for Restore { fn drop(&mut self) { set_ptrs(self.0, self.1); } }
-    let _guard = Restore(prev_engine, prev_cache);
-    f()
+// rs-engine/src/core/tick.rs (condensed)
+pub fn tick(&mut self) -> TickResult {
+    with_engine(self, |engine| {
+        // Run phases, advance engine.clock, handle shutdown and publish stats.
+        TickResult::Continue
+    })
 }
 ```
 
-This is the mechanism by which the *entire* call tree beneath `cycle` — every phase, every opcode handler, every
+`with_engine` (`rs-engine/rs-vm/src/engine.rs`) installs the engine pointer in thread-local storage
+and restores its previous value on return or unwind.
+
+This is the mechanism by which the *entire* call tree beneath `tick` — every phase, every opcode handler, every
 utility — can reach world state via the free functions `engine()` / `engine_mut()` (`engine.rs:67`, `:91`) and
 `cache()` (`rs-vm/src/engine.rs:1704`) **without threading an `&mut Engine` argument through hundreds of signatures**.
 The RuneScript VM in particular is full of opcode handlers that need ambient access to the world; passing the engine
@@ -1205,26 +1183,26 @@ Key properties of `with_engine`:
 - **Save/restore via RAII.** The previous pointer values are captured and restored by the `Restore` drop guard, even on
   unwind. This makes `with_engine` **re-entrant**: scripts that themselves call back into `runescript_vm_execute` (which
   calls `with_engine` again, `engine.rs:789-792`) nest correctly, and the outer pointer is restored when the inner scope
-  ends. During the top-level `cycle`, the "previous" values are null, so they are restored to null when the tick ends —
+  ends. During the top-level `tick`, the "previous" values are null, so they are restored to null when the tick ends —
   outside a tick, `engine()` is a null-pointer deref (UB in release, a `debug_assert` failure in debug; see
   `rs-vm/src/engine.rs:1780`).
 - **Type erasure.** The pointer is stored as `*mut ()` and recovered as the concrete `Engine` type by
   `engine_typed::<Engine>()` (`engine.rs:67-69`). The `unsafe impl` of `ScriptEngine for Engine` is what makes the
   generic accessor monomorphise to the right type. Calling with a mismatched `E` is UB — but there is only ever one
   engine type in this binary.
-- **Note the double install.** `cycle` calls `with_engine` once around the whole tick, and the per-script
+- **Note the double install.** `tick` calls `with_engine` once around the whole tick, and the per-script
   `runescript_vm_execute` calls it *again* around each VM invocation. The inner install is redundant during a tick (the
   pointer is already set) but harmless (it installs the same pointer and restores it), and is necessary for script
-  invocations that originate *outside* `cycle` (e.g. `reload_assets` broadcasts, `main.rs:720`). The cost is two
+  invocations that originate *outside* `tick` (e.g. `reload_assets` broadcasts, `main.rs:720`). The cost is two
   thread-local writes per script — negligible.
 
 #### The `phase!` macro: timing + panic isolation
 
-Each of the thirteen phases is invoked through a single hygienic macro, `phase!`, defined inline inside `cycle` (
-`engine.rs:571-580`):
+Each of the thirteen phases is invoked through a single hygienic macro, `phase!`, defined inline inside `tick` (
+`core/tick.rs`):
 
 ```rust
-// rs-engine/src/engine.rs:571-580
+// rs-engine/src/core/tick.rs
 macro_rules! phase {
     ($name:expr, $call:expr) => {{
         let t = Instant::now();
@@ -1240,7 +1218,7 @@ macro_rules! phase {
 The macro does two jobs at once:
 
 1. **Timing.** It brackets the phase call with `Instant::now()` / `t.elapsed()` and *returns* the `Duration`. Each phase
-   site binds that duration to a named local (`let world = phase!("world", engine.world());`, `engine.rs:582`), which is
+   site binds that duration to a named local (`let world = phase!("world", engine.world());`, `core/tick.rs`), which is
    later read into `TickStats`. Timing every phase, every tick, costs two `Instant::now()` calls per phase (26 per
    tick) — cheap, and the visibility it buys is invaluable for diagnosing which phase is eating the budget.
 2. **Panic isolation.** It wraps the call in `std::panic::catch_unwind(AssertUnwindSafe(...))`. If the phase panics, the
@@ -1269,7 +1247,7 @@ and integer overflows that no test suite fully covers. In the original Java serv
 processing is caught per-entity and that player is booted; the world survives. rs-engine reproduces that resilience with
 `catch_unwind`, at two granularities:
 
-- **Phase granularity** (`phase!` in `cycle`): a coarse safety net. If a panic escapes *past* a phase's own per-entity
+- **Phase granularity** (`phase!` in `tick`): a coarse safety net. If a panic escapes *past* a phase's own per-entity
   handling, the phase boundary catches it and triggers full evacuation.
 - **Entity granularity** (inside the phases): the hot phases that iterate over entities — `inputs` (
   `phases/input.rs:50`), `npcs` (`phases/npc.rs:61`), `players` (`phases/player.rs:54`), `infos` (`phases/info.rs:38`),
@@ -1294,7 +1272,8 @@ live structure freely, recycle the allocation.
 
 ### The thirteen phases, in order, and why that order
 
-`cycle` runs the phases in exactly this sequence (`engine.rs:582-594`):
+`Engine::tick` records timings for the thirteen phases below (`core/tick.rs`). It also checks the world lease
+before the world, input and player phases. From revision 647 it runs controllers between NPCs and players.
 
 | #  | Phase        | Call site           | Responsibility (one line)                                                   |
 |----|--------------|---------------------|-----------------------------------------------------------------------------|
@@ -1396,31 +1375,30 @@ before transmitting it.**
 After all thirteen phases return, the clock advances unconditionally:
 
 ```rust
-// rs-engine/src/engine.rs:595
+// rs-engine/src/core/tick.rs
+let clock = engine.clock;
 engine.clock += 1;
 ```
 
-`Engine::clock` is a `u64` (`engine.rs:374`) — the monotonic tick counter that is the engine's sole notion of time.
-Every scheduled event in the system is keyed off it: zone-event `BTreeMap` keys, respawn timers, autosave/login
-timeouts, obj despawn clocks, AFK checks. It advances *exactly once per `cycle`*, after the phases and **before** the
-fatal branch, so the clock value is consistent regardless of whether the tick succeeded or is about to evacuate.
+`Engine::clock` is an `rs_util::Clock`, a transparent wrapper around `u32` for an absolute engine tick.
+Adding a `u32` duration to a `Clock` gives another `Clock`. Subtracting two clocks gives the elapsed tick count.
+The engine advances its clock once after all phases run, before checking for a fatal panic or scheduled shutdown.
 
-A subtlety in telemetry: because the clock is already incremented, the published tick number is `engine.clock - 1` (
-`engine.rs:614`, `:640`) — the tick that *just ran*, not the one about to run.
+`TickStats::clock` records the tick that just ran, captured before the increment.
 
-If any phase set `fatal` (a panic escaped a phase's own per-entity handling and was caught by `phase!`), `cycle` enters
-emergency recovery (`engine.rs:597-605`):
+If any phase set `fatal` (a panic escaped a phase's own per-entity handling and was caught by `phase!`), `tick` enters
+emergency recovery (`core/tick.rs`):
 
 ```rust
-// rs-engine/src/engine.rs:597-605
+// rs-engine/src/core/tick.rs
 if fatal {
-error!("Fatal phase panic detected -- emergency saving and removing all players");
-let pids = engine.player_list.pids();
-for pid in pids {
-error!("emergency removing player {pid} due to fatal phase panic");
-engine.emergency_remove_player(pid);
-}
-return true;
+    error!("Fatal phase panic detected -- emergency saving and removing all players");
+    let pids = engine.player_list.pids();
+    for pid in pids {
+        error!("emergency removing player {pid} due to fatal phase panic");
+        engine.emergency_remove_player(pid);
+    }
+    return TickResult::Fatal;
 }
 ```
 
@@ -1454,10 +1432,8 @@ pub fn emergency_remove_player(&mut self, pid: Pid) {
 }
 ```
 
-The `return true` propagates to `engine_tick`, which (as shown above) nulls `ether_tx`/`db_tx` to close the outbound
-channels — signalling the background DB task to drain — then awaits `db_rx` until all saves are flushed before the task
-exits (`main.rs:706-715`). The result is a clean, no-data-loss shutdown even from an unanticipated panic deep in content
-code.
+On `TickResult::Fatal`, the driver closes the outbound channels, drains pending database saves and waits
+for replay recordings to finish before exiting with an error.
 
 Note the two tiers of recovery and how they relate. The *common* case is the **entity-level** `catch_unwind` inside a
 phase: it removes one player/NPC and the tick continues normally — `fatal` is never set, the server stays up. The
@@ -1475,24 +1451,23 @@ stateDiagram-v2
     Running --> PhasePanic : panic escapes a phase (caught by phase! macro)
     PhasePanic --> Fatal : fatal = true
     Fatal --> Evacuate : clock += 1; emergency_remove_player(ALL pids)
-    Evacuate --> Shutdown : cycle returns true
+    Evacuate --> Shutdown : tick returns TickResult::Fatal
     Shutdown --> Drain : engine_tick nulls db_tx/ether_tx, awaits db_rx drain
     Drain --> [*] : task returns, server stops
 ```
 
 ### Telemetry: `TickStats` and the `tick_stats` trace line
 
-On the non-fatal path, `cycle` measures total cycle time and publishes a full breakdown. `start.elapsed()` (
-`engine.rs:607`) captures end-to-end wall time; `player_count`/`npc_count` are read from the processing-list lengths (
-`engine.rs:609-610`).
+On the `TickResult::Continue` path, `start.elapsed()` measures the total tick time.
+The engine also reads the current player and NPC counts.
 
-`TickStats` (`engine.rs:116-135`) is a flat, `Clone`/`Default`/`Debug` struct of `f64` millisecond timings — one field
+`TickStats` (`core/tick.rs`) is a flat, `Clone`/`Default`/`Debug` struct of `f64` millisecond timings — one field
 per phase — plus `clock`, `total_ms`, `player_count`, and `npc_count`:
 
 | Field                                                                                                                     | Meaning                                     |
 |---------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|
-| `clock`                                                                                                                   | The tick that just ran (`engine.clock - 1`) |
-| `total_ms`                                                                                                                | End-to-end cycle wall time                  |
+| `clock`                                                                                                                   | The tick that just ran, before the increment |
+| `total_ms`                                                                                                                | End-to-end tick wall time                  |
 | `player_count`, `npc_count`                                                                                               | Active entity counts this tick              |
 | `world`, `input`, `npcs`, `players`, `logouts`, `autosave`, `logins`, `ether`, `saves`, `zones`, `info`, `out`, `cleanup` | Per-phase wall time (ms), one per phase     |
 
@@ -1500,15 +1475,17 @@ Each `f64` is computed from the corresponding `Duration` as `d.as_secs_f64() * 1
 `tick_stats_tx` — an `Option<Sender<TickStats>>` over a tokio `watch` channel (`engine.rs:384`):
 
 ```rust
-// rs-engine/src/engine.rs:612-632 (condensed)
-if let Some(tx) = & engine.tick_stats_tx {
-let _ = tx.send(TickStats {
-clock: engine.clock - 1,
-total_ms: cycle.as_secs_f64() * 1000.0,
-player_count, npc_count,
-world: world.as_secs_f64() * 1000.0, /* ...one field per phase... */
-cleanup: cleanup.as_secs_f64() * 1000.0,
-});
+// rs-engine/src/core/tick.rs (condensed)
+if let Some(tx) = &engine.tick_stats_tx {
+    let _ = tx.send(TickStats {
+        clock,
+        total_ms: elapsed.as_secs_f64() * 1000.0,
+        player_count,
+        npc_count,
+        world: world.as_secs_f64() * 1000.0,
+        // ...remaining phase timings...
+        cleanup: cleanup.as_secs_f64() * 1000.0,
+    });
 }
 ```
 
@@ -1517,8 +1494,8 @@ cares about the *latest* tick's stats; if it falls behind it should skip to curr
 best-effort (`let _ =`) — if no receiver is listening, the tick is unaffected. `tick_stats_tx` being `Option` allows the
 engine to run head-less (e.g. in tests) with no telemetry consumer.
 
-Independently of the channel, `cycle` emits a structured tracing line under the dedicated target `tick_stats` (
-`engine.rs:634-658`):
+Independently of the channel, `tick` emits a structured tracing line under the dedicated target `tick_stats` (
+`core/tick.rs`):
 
 ```text
 Tick 14320 | 3.42ms/600ms (0.6%) | players=187 npcs=4213 |
@@ -1526,7 +1503,7 @@ Tick 14320 | 3.42ms/600ms (0.6%) | players=187 npcs=4213 |
  players=0.88 zones=0.07 ether=0.00 saves=0.00 info=0.41 clients_out=0.51 cleanup=0.03ms
 ```
 
-The headline metric is **budget utilisation**: `(cycle.as_secs_f64() / 0.6) * 100.0` (`engine.rs:642`) — the fraction of
+The headline metric is **budget utilisation**: `(elapsed.as_secs_f64() / 0.6) * 100.0` (`core/tick.rs`) — the fraction of
 the 600ms tick budget consumed, hard-coded to the nominal rate. A line reading `3.42ms/600ms (0.6%)` says the tick used
 0.6% of its budget; the engine could absorb roughly 175× more load before missing deadlines. This single number is the
 primary capacity signal. Because every phase is timed separately, the line *also* tells operators exactly *where* time
@@ -1541,15 +1518,9 @@ for player and NPC counts far beyond what the Java original could sustain on one
 
 ### Lifecycle summary
 
-One full revolution of the heartbeat, end to end: the tokio interval fires; `cycle` installs the engine pointer via
-`with_engine`; thirteen phases run in order, each timed and panic-isolated by `phase!`; the clock ticks once; if a
-phase-level panic occurred, every player is emergency-saved and the engine signals shutdown; otherwise a `TickStats`
-snapshot and a `tick_stats` trace line are published; control returns to the scheduler, which sleeps until the next
-aligned 600ms boundary (skipping any it missed). The thread-local engine pointer is restored to its prior (null, between
-ticks) value by the `with_engine` drop guard. Nothing carries across the boundary except `Engine`'s own persistent
-fields and the queues/maps that phases populated for future ticks — the cleanup phase has scrubbed all single-tick
-transient state. The world is now exactly one tick older, deterministically, on one thread, with full byte-fidelity to
-the protocol the original client expects.
+The interval fires and `Engine::tick` runs the phases under `with_engine`. The clock advances once, even if a
+phase panicked. The driver exits on `TickResult::Fatal` or `TickResult::Shutdown`. Otherwise the engine publishes
+the completed tick's measurements and returns `TickResult::Continue`. The driver waits for the next deadline.
 
 <sub>[↑ Back to top](#top)</sub>
 
@@ -1560,12 +1531,12 @@ the protocol the original client expects.
 
 ## 6. The Thirteen Phases in Detail
 
-The engine heartbeat is a single function, `Engine::cycle` (`rs-engine/src/engine.rs:563`), that executes thirteen
-ordered phases per ~600 ms tick and then increments `engine.clock` (`engine.rs:595`). Each phase is invoked through a
-`phase!` macro (`engine.rs:571`) that wraps the call in `catch_unwind(AssertUnwindSafe(...))` and times it with
+The engine heartbeat is a single function, `Engine::tick` (`rs-engine/src/core/tick.rs`), that executes thirteen
+ordered phases per ~600 ms tick and then increments `engine.clock` (`core/tick.rs`). Each phase is invoked through a
+`phase!` macro (`core/tick.rs`) that wraps the call in `catch_unwind(AssertUnwindSafe(...))` and times it with
 `Instant::now()`. The macro classifies any escaped panic as *fatal* — a panic that the phase's own per-entity recovery
 did not absorb — and sets a `fatal` flag; after the cleanup phase, a fatal tick emergency-saves and removes every
-player (`engine.rs:597-605`) rather than risk continuing on corrupted state. The phases, in source order, are:
+player (`core/tick.rs`) rather than risk continuing on corrupted state. The phases, in source order, are:
 
 | #  | Phase    | Method       | File                 |
 |----|----------|--------------|----------------------|
@@ -1683,7 +1654,7 @@ The NPC phase is the largest (≈2000 lines). Per NPC (`npc.rs:80-155`), after r
 
 1. **Delay check** (`check_delay`) and **suspended-script resume**: if not delayed and an `active_script` is parked in
    `NpcSuspended`, it is `take`n and resumed via `run_script_by_state` (`npc.rs:91-111`).
-2. **Respawn**: a dead (inactive) NPC whose `respawn_at <= clock` is respawned by `respawn_npc` (`npc.rs:180`), which
+2. **Respawn**: a dead (inactive) NPC whose lifecycle countdown expires is respawned by `respawn_npc` (`npc.rs:180`), which
    restores spawn coordinate, base combat levels from the NPC type, resets pathing/vars/defaults, re-adds it to its
    zone, and re-applies collision flags per `block_walk`; then `ai_spawn` fires its spawn script (`npc.rs:114-121`).
 3. **Type revert**: a temporary `changetype` whose `revert_at` elapsed is undone (`revert_type`, `npc.rs:124-128`).
@@ -1734,7 +1705,7 @@ Per player (`player.rs:73-142`), after `prev_coord`:
    `player.rs:442`); otherwise `process_movement` (`player.rs:1040`). `process_interaction` validates the target, fires
    the walktrigger (unless following), tries to interact, and if not yet reachable paths toward the target, moves one
    tick, and retries — showing "I can't reach that!" when out of waypoints with zero steps taken. Scripts can set
-   `next_target` (e.g. `p_oploc`) to chain into the next cycle (`player.rs:498-503`).
+   `next_target` (e.g. `p_oploc`) to chain into the next tick (`player.rs:498-503`).
 7. `last_movement` stamp and `check_zones_and_collision` (`player.rs:130-141`).
 
 `try_interact` (`player.rs:861`) resolves OP (offset 7) and AP (offset 0) triggers via `get_trigger` (`player.rs:727`)
@@ -1931,7 +1902,7 @@ container for the entire game world. It owns every player, every NPC, the zone
 map, every shared inventory, the script provider, the collision-aware cache, and
 the bookkeeping for deferred world mutations. There is exactly one `Engine` per
 world process; it is driven by a single tokio task that calls
-`Engine::cycle` (`engine.rs:563`) once per game tick (nominally every 600 ms).
+`Engine::tick` (`core/tick.rs`) once per game tick (nominally every 600 ms).
 This section documents the container itself, the two slab-backed entity
 registries (`PlayerList`/`NpcList`), the engine-level world-mutation API
 (ground objects, locs, zone events), and the reusable `ScriptState` pool. Deep
@@ -1971,8 +1942,8 @@ back and reconstitute a typed reference, `debug_assert!`-ing it is non-null
 This indirection exists so that the RuneScript VM — which calls back into the
 engine through the `ScriptEngine` trait from deep inside opcode handlers — can
 reach world state without threading an `&mut Engine` through every VM frame.
-`Engine::cycle` installs the pointer once for the whole tick
-(`with_engine(self, …)` at `engine.rs:565`), and each script invocation
+`Engine::tick` installs the pointer once for the whole tick
+(`with_engine(self, …)` at `core/tick.rs`), and each script invocation
 re-installs it (`runescript_vm_execute`, `engine.rs:789`) so nested
 `engine()`/`engine_mut()` calls resolve to the same live object.
 
@@ -1998,9 +1969,9 @@ state to race on because there is only one accessor.
 
 | Group           | Fields                                                                                                                                                              | Purpose                                                              |
 |-----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|
-| Clock / mode    | `clock: u64`, `members: bool`, `client_pathfinder: bool`, `node_id: u8`                                                                                             | Tick counter, world flags, multi-world node id                       |
+| Clock / mode    | `clock: Clock`, `members: bool`, `client_pathfinder: bool`, `node_id: u8`                                                                                             | Tick counter, world flags, multi-world node id                       |
 | Entities        | `player_list: PlayerList`, `npc_list: NpcList`                                                                                                                      | Slab registries (§2)                                                 |
-| World map       | `zones: ZoneMap`, `zones_tracking: FxHashSet<ZoneCoordGrid>`, `pending_zone_events: BTreeMap<u64, Vec<PendingZoneEvent>>`                                           | Zone storage, dirty set, time-ordered deferred mutations (§4)        |
+| World map       | `zones: ZoneMap`, `zones_tracking: FxHashSet<ZoneCoordGrid>`, `pending_zone_events: BTreeMap<Clock, Vec<PendingZoneEvent>>`                                           | Zone storage, dirty set, time-ordered deferred mutations (§4)        |
 | Cache / scripts | `cache: &'static CacheStore`, `cache_ptr: *mut CacheStore`, `scripts: ScriptProvider`, `ops: OpsRegistry`                                                           | Static content, hot-reload handle, compiled scripts, VM opcode table |
 | Info / render   | `player_renderer`, `npc_renderer`, `player_info`, `npc_info`, `player_snapshots: Box<[PlayerSnapshot; MAX_PLAYERS]>`, `npc_snapshots: Box<[NpcSnapshot; MAX_NPCS]>` | Appearance-block builders and hot-field snapshot arrays              |
 | Inventories     | `invs: FxHashMap<u16, Inventory>`                                                                                                                                   | World-level *shared* inventories (keyed by inv id)                   |
@@ -2024,17 +1995,17 @@ bit-for-bit, preserving spawn/loot determinism against the reference server.
 ```mermaid
 classDiagram
     class Engine {
-        +clock: u64
+        +clock: Clock
         +player_list: PlayerList
         +npc_list: NpcList
         +zones: ZoneMap
-        +pending_zone_events: BTreeMap~u64, Vec~PendingZoneEvent~~
+        +pending_zone_events: BTreeMap~Clock, Vec~PendingZoneEvent~~
         +world_queue: LinkList~ScriptState~
         +obj_delayed_queue: LinkList~ObjDelayedRequest~
         +cache: &'static CacheStore
         +cache_ptr: *mut CacheStore
         -reusable_script: Option~ScriptState~
-        +cycle() bool
+        +tick() TickResult
         +add_obj() / add_or_change_loc()
         +run_script_by_trigger()
     }
@@ -2203,7 +2174,7 @@ front at `engine.rs:230`) is reused next tick. `NpcList` has the symmetric
 `take_nids`/`put_nids` (`engine.rs:311`, `engine.rs:319`). The plain
 `pids()`/`nids()` methods (`engine.rs:278`) still allocate a fresh `Vec` and are
 used where a throwaway list is acceptable (e.g. the fatal-panic emergency loop,
-`engine.rs:599`).
+`core/tick.rs`).
 
 ```mermaid
 flowchart LR
@@ -2252,7 +2223,7 @@ Scripts are the bulk of per-tick work — the comment at `state.rs:264` notes
 128 `String`s for the string stack, plus gosub/goto frame stacks). Allocating
 and freeing that per invocation would dominate the tick. The engine therefore
 keeps **one** pooled state in `reusable_script: Option<ScriptState>`
-(`engine.rs:413`) and cycles it.
+(`engine.rs:413`) and calls `tick()`.
 
 #### 3.1 Build / run / reclaim
 
@@ -2349,7 +2320,7 @@ zone dirty so the zones phase flushes deltas to clients.
   each dirty zone's queued messages, then clears it. Using a *set* deduplicates
   many mutations to the same zone within one tick into a single flush.
 - `schedule_zone_event(clock, event)` (`engine.rs:1282`) pushes a
-  `PendingZoneEvent` into `pending_zone_events: BTreeMap<u64, Vec<…>>` keyed by
+  `PendingZoneEvent` into `pending_zone_events: BTreeMap<Clock, Vec<…>>` keyed by
   the tick it should fire. The `BTreeMap` keeps events in chronological order so
   the world phase can drain all entries with `key <= clock` cheaply; the `Vec`
   value batches multiple events landing on the same tick.
@@ -2443,29 +2414,27 @@ while no borrow of the cache is live. In debug builds it also broadcasts a
 
 ### 5. The tick loop and fault isolation
 
-`Engine::cycle` (`engine.rs:563`) installs the engine pointer via `with_engine`
+`Engine::tick` (`core/tick.rs`) installs the engine pointer via `with_engine`
 and runs **13 phases** in a fixed order, each wrapped in the `phase!` macro
-(`engine.rs:571`) which times it and runs it inside
+(`core/tick.rs`) which times it and runs it inside
 `catch_unwind(AssertUnwindSafe(…))`:
 
 `world → input → npcs → players → logouts → autosave → logins → ether → saves
 → zones → info → out → cleanup`
 
-(`engine.rs:582`–`594`). A panic in any phase is caught, logged as `FATAL`, and
+(`core/tick.rs`). A panic in any phase is caught, logged as `FATAL`, and
 sets a `fatal` flag instead of crashing the process — relying on the release
 profile keeping `panic = "unwind"` so `catch_unwind` can actually intercept. If
 `fatal` is set, the engine emergency-saves and removes **every** player via
-`emergency_remove_player` (`engine.rs:599`) and returns `true` to signal the
-host to recycle the world. `emergency_remove_player` (`engine.rs:1996`) extracts
+`emergency_remove_player` (`core/tick.rs`) and returns `TickResult::Fatal` to the host. `emergency_remove_player` (`engine.rs:1996`) extracts
 and saves the player's profile (`extract_profile`/`save_binary` → `DbRequest::Save`),
 notifies ether (`EtherOutbound::PlayerLogout`), then calls `remove_player`. The
 NPC analogue `emergency_deactivate_npc` (`engine.rs:2043`) skips the
 `ai_despawn` script (to avoid re-panicking) and frees `Despawn` NPCs outright.
 
-After the phases, `clock` is incremented (`engine.rs:595`) and a `TickStats`
-snapshot (`engine.rs:117`) — per-phase millisecond timings plus player/NPC
-counts — is published to `tick_stats_tx` and logged under the `tick_stats`
-target for live monitoring.
+After the phases, `Engine::tick` increments `clock`. If the world has drained for a scheduled reboot,
+it returns `TickResult::Shutdown`. On a normal tick it publishes a `TickStats` snapshot to `tick_stats_tx`,
+logs timings under `tick_stats` and returns `TickResult::Continue`.
 
 ### 6. `ActivePlayer` and `ActiveNpc` — the engine-side entity handles
 
@@ -2535,8 +2504,8 @@ the cache NPC type. Key methods:
   duration: it rewrites `uid = NpcUid::new(new_type, nid)` (keeping the *nid*,
   changing the *id*), sets the `ChangeType` info mask, optionally recomputes
   combat levels preserving buff/debuff deltas, and schedules a revert via
-  `revert_at = clock + duration` — unless reverting to base on a `Respawn` NPC,
-  in which case `revert_at` is cleared. `revert_type` (`active_npc.rs:245`)
+  `lifecycle_at = Some(duration as u32)` — unless reverting to base on a `Respawn` NPC,
+  in which case `lifecycle_at` is cleared. `revert_type` (`active_npc.rs:245`)
   restores the base type and, if `revert_reset`, fully restores stats and clears
   hero points.
 - `tele` (`active_npc.rs:277`) moves the NPC and sets `pathing.tele = true` (so
@@ -2876,7 +2845,7 @@ decouples "the set we decided to process this tick" from concurrent mutation. Cr
 `pid_scratch`/`nid_scratch` is `mem::take`-n out, refilled, and handed back via `put_pids`/`put_nids` (
 `engine.rs:246,319`), so the per-tick processing snapshot costs zero steady-state allocation. (The older `pids()`/
 `nids()` helpers at `engine.rs:278,351` allocate a fresh `Vec` each call and survive only for non-hot paths.) This
-mirrors the engine-wide allocation discipline noted in the perf roadmap — the tick loop avoids per-cycle heap churn.
+mirrors the engine-wide allocation discipline noted in the perf roadmap — the tick loop avoids per-tick heap churn.
 
 ```mermaid
 sequenceDiagram
@@ -2946,7 +2915,7 @@ reuse, cache-dense traversal, and — uniquely — **byte-and-behavior-faithful 
 cursor "speedup bug" that the original RuneScape 2 server exhibits. `HashTable<T>` supplies the ordered,
 handle-addressable membership set behind `PlayerList`/`NpcList`; `LinkList<T>` supplies the mutable-during-drain queues
 behind `world_queue`, `obj_delayed_queue`, and the per-entity `ScriptQueue` lanes. The two together encode the single
-most important property of the tick loop: that the same inputs produce the same ordering of effects, every cycle, on
+most important property of the tick loop: that the same inputs produce the same ordering of effects, every tick, on
 every machine.
 
 <sub>[↑ Back to top](#top)</sub>
@@ -3543,15 +3512,14 @@ visibility:
 
 | Lifetime  | Origin             | On add to zone                               | On remove                                    | Visibility rule                                                                    |
 |-----------|--------------------|----------------------------------------------|----------------------------------------------|------------------------------------------------------------------------------------|
-| `Respawn` | map cache (static) | **not** re-pushed (already in `locs`/`objs`) | stays in storage, hidden until respawn clock | locs: visible iff changed or never-clocked; objs: visible iff `clock ≥ last_clock` |
+| `Respawn` | map cache (static) | **not** re-pushed (already in `locs`/`objs`) | stays in storage, hidden until respawn clock | locs use a removed flag, objs check `Clock::MAX` or `clock ≥ last_clock`         |
 | `Despawn` | runtime (scripts)  | pushed into `locs`/`objs`                    | `swap_remove`d from storage                  | locs: always visible while present; objs: visible iff `clock < last_clock`         |
 
 The asymmetry is the heart of the design: **static map entities never leave their `Vec`** — removing a respawnable tree
 just reverts/hides it and arms a respawn timer, so the slot is reused — whereas **runtime entities are physically
-inserted and swap-removed**. `Obj::visible(clock)` (`obj.rs:91`) encodes this: `last_clock == u64::MAX` ⇒ always
-visible; otherwise despawn objs are visible *before* their clock, respawn objs *at/after* it. `Loc::visible()` (
-`loc.rs:82`) is clockless: despawn locs are always visible, respawn locs are visible only when `is_changed()` or
-`last_clock.is_none()`.
+inserted and swap-removed**. `Obj::visible(clock)` (`obj.rs:91`) encodes this: `last_clock == Clock::MAX` ⇒ always
+visible; otherwise despawn objs are visible *before* their clock, respawn objs *at/after* it. `Loc::visible()`
+checks the removed flag independently of the scheduled tick.
 
 ---
 
@@ -3611,7 +3579,7 @@ to everyone. The zone models this directly:
 
 - `add_obj(obj, receiver37)` (`zone.rs:714`): if `receiver37.is_none()` ⇒ `Enclosed` event (public); else ⇒ `Follows`
   event targeted at that UID. The obj's `oid()` (which folds in the receiver) is the cancellation key.
-- `reveal_obj(...)` (`zone.rs:820`): clears `receiver37` to `NO_RECEIVER`, sets `reveal = u64::MAX`, and queues an *
+- `reveal_obj(...)` (`zone.rs`) clears the receiver and queues an *
   *`Enclosed`** `ObjReveal` — the item flips from private to public, so its update must now reach all observers.
 - `remove_obj_at(...)` (`zone.rs:955`): mirrors current visibility — a still-private obj emits a `Follows` `ObjDel` (
   only the owner sees the removal), a public obj emits `Enclosed`. The test pair
@@ -3629,7 +3597,7 @@ time (`visible_objs`).
 
 Zone events are **double-buffered against the tick**: mutations accumulate during the world/script phases, are
 pre-serialized in the zones phase, flushed during output, then cleared in cleanup. This maps onto four distinct points
-in `Engine::cycle()`'s 13-phase loop.
+in `Engine::tick()`'s 13-phase loop.
 
 ```mermaid
 sequenceDiagram
@@ -3674,7 +3642,7 @@ idempotent-by-replacement, the server must coalesce to the *final* state per ent
 #### 2. Timed events + compute_shared (zones phase)
 
 `Engine::zones()` (`phases/zone.rs:27`) runs two steps. First, `process_pending_zone_events` (`:54`) drains the
-`BTreeMap<u64, Vec<PendingZoneEvent>>` (`engine.rs:395`) of events whose tick has arrived — using
+`BTreeMap<Clock, Vec<PendingZoneEvent>>` (`core/mod.rs`) of events whose tick has arrived — using
 `split_off(&(clock+1))` to cleanly partition due-vs-future in log time. These deferred events (
 `PendingZoneEvent::{ObjReveal, ObjDelete, ObjAdd, LocDelete}`, `engine.rs:147`) call back into the zone (`reveal_obj`,
 `remove_obj_by_clock`, `respawn_obj`, and the loc despawn/respawn/revert logic) and **re-`track_zone`** the affected
@@ -3736,7 +3704,7 @@ stateDiagram-v2
     PublicVisible --> Removed: remove_obj_at (despawn)<br/>swap_remove, Enclosed ObjDel
     PrivateVisible --> Removed: remove_obj_at (despawn)<br/>swap_remove, Follows ObjDel
     PublicVisible --> Hidden: remove_obj_at (respawn)<br/>last_clock=respawn_at, ObjDel
-    Hidden --> PublicVisible: respawn_obj<br/>last_clock=u64 MAX, Enclosed ObjAdd
+    Hidden --> PublicVisible: respawn_obj<br/>last_clock=Clock::MAX, Enclosed ObjAdd
     Removed --> [*]
 ```
 
@@ -3748,11 +3716,11 @@ Key invariants enforced in code:
   stack that legitimately reset its timer.
 - **Receiver-aware lookup.** `get_obj(..., Some(r))` (`zone.rs:780`) matches public objs *or* the receiver's own;
   `get_obj_of_receiver` (`:754`) requires an exact receiver match. `remove_obj` additionally requires `Despawn` lifetime
-  *or* `last_clock == u64::MAX` (currently-visible respawn obj) so it never "removes" an already-hidden respawn obj (
+  *or* `last_clock == Clock::MAX` (currently-visible respawn obj) so it never "removes" an already-hidden respawn obj (
   `remove_obj_skips_already_hidden_respawn`).
 - **Respawn objs persist.** `add_obj` only pushes `Despawn` objs into the `Vec` (`zone.rs:723`); respawn objs are
   assumed already present (loaded as statics). Removal of a respawn obj sets `last_clock = respawn_at` rather than
-  deleting (`:969`), and `respawn_obj` flips it back to `u64::MAX`.
+  deleting (`:969`), and `respawn_obj` flips it back to `Clock::MAX`.
 
 `ObjReveal` after `clear_queued_events` is what makes the private→public transition atomic on the wire: any
 still-pending `Follows ObjAdd` for that oid is cancelled, and a single `Enclosed ObjReveal` carrying the original
@@ -3890,7 +3858,7 @@ classDiagram
         +EntityLifeTime lifecycle
         +CoordGrid spawn_coord
         +NpcMode default_mode
-        +Option~u64~ respawn_at
+        +Option~u32~ lifecycle_at
         +Stats~6~ stats
     }
     class PathingEntity {
@@ -3915,12 +3883,11 @@ classDiagram
     }
     class Loc {
         +u128 packed
-        +Option~u64~ last_clock
+        +last_clock() Clock
     }
     class Obj {
-        +u64 packed
-        +u32 count
-        +u64 receiver37 / reveal / last_clock
+        +u128 packed
+        +last_clock() Clock
     }
     Player *-- PathingEntity
     Player *-- InteractionState
@@ -4040,7 +4007,7 @@ interface invalidates a dialog that was waiting for the old one's input.
 #### 3.2 Per-tick reset
 
 `reset_pathing_entity(respawn)` (`player.rs:741`) is the per-tick "clear the
-slate" called at the top of the cycle. It resets the info masks
+slate" called at the top of the tick. It resets the info masks
 (`info.reset()`), nulls the pathing step/dir/tele/jump fields, records
 `last_coord = coord`, zeroes `steps_taken`, drops `protect`/`opcalled`/
 `ap_range_called`, and sets `move_speed` from the `run` flag. When `respawn` is
@@ -4069,13 +4036,13 @@ rounding boundary where `0.325`'s f64 representation would diverge.
 state:
 
 - **Spawn / lifecycle**: `spawn_coord`, `base_type`, `lifecycle: EntityLifeTime`
-  (defaults `Respawn` — `npc.rs:91`), `respawn_at: Option<u64>`, `active`.
+  (defaults `Respawn` — `npc.rs:91`), `lifecycle_at: Option<u32>` (ticks remaining), `active`.
 - **AI modes**: `default_mode: NpcMode`, `wander_range`, `max_range`,
   `wander_counter`, `target_player`.
 - **Hunt**: `hunt_mode`, `hunt_range`, `hunt_clock`, `hunt_target`.
-- **Patrol**: `next_patrol_point`, `next_patrol_tick`, `delayed_patrol`.
+- **Patrol**: `next_patrol_point`, `patrol_delay_ticks_remaining`.
 - **Timers / regen**: `timer_interval`, `timer_clock`, `regen_clock`.
-- **Polymorph / revert**: `revert_at: Option<u64>`, `revert_reset`.
+- **Polymorph / revert**: `lifecycle_at` (ticks remaining), `revert_reset`.
 - **Visibility bookkeeping**: `observers: u16` (how many players currently track
   this NPC).
 
@@ -4092,7 +4059,7 @@ mode.
 `respawn` it does a **full restore**: rebuild the UID from `base_type`,
 `unfocus`, `stats.reset()`, clear hero points, clear the script `queues`, set
 `tele = true` (so the client snaps to the respawn position), and clear
-`revert_at`/`revert_reset`. The non-respawn branch is the lightweight per-tick
+`lifecycle_at`/`revert_reset`. The non-respawn branch is the lightweight per-tick
 reset (info masks, walk step/dirs, steps, protect, `ap_range_called`,
 `set_face_entity`).
 
@@ -4314,27 +4281,24 @@ every tick — so the face follows the target without the game logic re-issuing 
 
 ### 8. Locs — packed placed scenery (`loc.rs`)
 
-A `Loc` (`loc.rs:26`) is **two fields**: a `u128 packed` and an
-`Option<u64> last_clock`. Everything geometric and type-related lives in the
-`u128`:
+A `Loc` (`rs-entity/src/loc.rs`) packs its state into a `u128`. Its `last_clock()` accessor
+returns a 32-bit `Clock`. The sentinel `Clock::MAX` means no transition is scheduled.
 
 ```
-Loc packed (u128) layout
-bits   0..31   coord (CoordGrid::raw u32)
-bits  32..39   width  (u8)
-bits  40..47   length (u8)
-bit      48    lifecycle (0=Respawn, 1=Despawn)
-bits  49..73   base_info    (25 bits) — original map state
-bits  74..98   current_info (25 bits) — possibly modified state
-
-info (25 bits): id[0..15] | shape[16..20] | angle[21..22] | layer[23..24]
+Loc packed layout      before 742     since 742
+local X/Z, lifecycle      0..7           0..7
+base info                 7..45          7..46
+current info             45..83         46..85
+last_clock               83..115        85..117
+removed flag            115            117
+serial                  116..128       118..128
 ```
 
-(`loc.rs:6-17,231`). The **dual base/current info** is the heart of loc
+The **dual base/current info** is the heart of loc
 semantics: opening a door, mining a rock, etc. mutate `current_info` via
 `change()` (`loc.rs:179`) while leaving `base_info` untouched, so `revert()`
 (`loc.rs:193`) can copy base→current to restore the original. `is_changed()`
-(`loc.rs:161`) is a single `u128` comparison of the two 25-bit fields. Accessors
+(`loc.rs:161`) is a single `u128` comparison of the two info fields. Accessors
 read `id`/`shape`/`angle` from *current* info but `layer` from *base*
 (`loc.rs:152`) — the collision layer never changes under a runtime modification.
 `shape()`/`angle()`/`layer()` use `transmute` on the masked bits to the
@@ -4347,25 +4311,21 @@ plus layer (`loc.rs:204`).
 
 ### 9. Objs — packed ground items (`obj.rs`)
 
-An `Obj` (`obj.rs:23`) packs `coord | lifecycle | id` into a `u64` and keeps four
-side fields:
+An `Obj` (`rs-entity/src/obj.rs`) packs its state into a `u128`. Its `last_clock()` accessor
+returns the `Clock` for the next scheduled transition or `Clock::MAX` if none is pending.
+The zone schedules private drop reveals separately.
 
 ```
-Obj packed (u64) layout
-bits  0..31   coord (CoordGrid::raw u32)
-bit      32   lifecycle (0=Respawn, 1=Despawn)
-bits 33..48   id (u16)
-
-side fields:
-  count: u32          stack size
-  receiver37: u64     base37 hash of the only player who sees it (NO_RECEIVER = all)
-  reveal: u64         tick it becomes public
-  last_clock: u64     tick of scheduled state change (u64::MAX = none)
+Obj packed layout
+  0..6     local X/Z
+  6        lifecycle
+  7..23    obj ID
+ 23..54    stack count
+ 54        receiver flag
+ 55..87    last_clock
+ 87..119   serial
+119..128   reserved
 ```
-
-(`obj.rs:9-14,46`). `oid()` (`obj.rs:108`) builds a dedup key from local x/z
-(3 bits each), the id (16 bits), and the receiver's low 32 bits (22-bit shift) so
-a player's "already seen" tracking distinguishes private drops.
 
 ### 10. EntityLifeTime and the obj/loc lifecycle state machine
 
@@ -4377,12 +4337,8 @@ every ground entity:
 - **`Despawn = 1`** — a *runtime spawn*. It exists until its timer expires, then
   is gone for good. A dropped item or scripted scenery.
 
-Visibility is time-driven and lifecycle-dependent. For locs, `visible()`
-(`loc.rs:82`) returns `true` for `Despawn`, and for `Respawn` returns
-`is_changed() || last_clock.is_none()` — i.e. a static loc is only "visible" (an
-override the client must be told about) when it differs from the map or has never
-been clocked. For objs, `visible(clock)` (`obj.rs:91`) returns `true` when
-`last_clock == u64::MAX` (no pending transition); otherwise `Despawn` is visible
+A loc's removed flag controls visibility independently of its clock. For objs, `visible(clock)` (`obj.rs:91`) returns `true` when
+`last_clock == Clock::MAX` (no pending transition); otherwise `Despawn` is visible
 while `clock < last_clock` and `Respawn` becomes visible once `clock >= last_clock`.
 
 The engine drives the transitions through scheduled zone events
@@ -4414,17 +4370,15 @@ receiver is given sets `receiver37`, `reveal = clock + REVEAL_TICKS`
 it precedes deletion) plus always an `ObjDelete` at `last_clock`. The
 `LocDelete` handler (`zone.rs:88-114`) routes by lifecycle: a `Despawn` loc is
 removed outright; a hidden `Respawn` loc is respawned and its collision
-re-applied; a `is_changed()` loc is reverted to base. NPC respawn uses the same
-clock pattern: on death the engine sets `npc.respawn_at = Some(clock + respawnrate)`
-(`engine.rs:1947`), and `reset_pathing_entity(respawn=true)` performs the full
-restore.
+re-applied; a `is_changed()` loc is reverted to base. NPC respawns use a countdown. The engine stores the remaining ticks in
+`npc.lifecycle_at` and the NPC phase decrements that count until the NPC can respawn.
 
 ### 11. BuildArea — the per-player viewport
 
 `BuildArea` (`build.rs:133`) is each player's view of the world: which zones are
 loaded/active, which players and NPCs are in range, cached appearance clocks, and
 a *dynamic* view distance. It holds `players: IdBitSet<Pid>`, `npcs: IdBitSet<Nid>` and
-a boxed `[u32; MAX_PLAYERS]` appearance-clock cache.
+a boxed `[Clock; MAX_PLAYERS]` appearance-clock cache.
 
 `IdBitSet<T>` uses a `Vec<u32>` bit vector for O(1) membership checks and a
 `Vec<T>` to iterate over slots in insertion order. The
@@ -6190,7 +6144,7 @@ appends to the tail. The `+1` bias is the documented semantic that `delay = 0` f
 current one (`engine.rs:1293`) — a script that calls `~world_delay(0)` yields exactly one tick.
 
 **Drain.** `process_world_queue` (`phases/world.rs:59-95`) runs first in the world phase (`phases/world.rs:31-38`),
-which is itself the **first** of the 13 ordered phases of `Engine::cycle` (`engine.rs:582`). It walks the ring with the
+which is itself the **first** of the 13 ordered phases of `Engine::tick` (`core/tick.rs`). It walks the ring with the
 `head`/`next` cursor protocol. Crucially, it advances the cursor *before* unlinking the current node (`world.rs:69-70`),
 so removing the node mid-iteration cannot strand the walk — a known hazard the `LinkList` cursor design is built to
 tolerate. Per entry:
@@ -6205,7 +6159,7 @@ tolerate. Per entry:
 
 Running the world phase first means delayed world scripts observe a *consistent pre-tick snapshot* and can set up
 state (spawn NPCs, fire global effects) before player/NPC phases consume it — mirroring the reference server's "world
-queue runs at the top of the cycle" ordering.
+queue runs at the top of the tick" ordering.
 
 ### 13.7 How timers, queues, and AI feed triggers
 
@@ -6282,7 +6236,7 @@ it.
 - **Pooling one state.** A single `reusable_script` slot is enough because, within a tick, script invocations are
   strictly nested/sequential — only one non-suspended state is "in flight" at a time. This trades a microscopic amount
   of complexity (reclaim-only-if-terminal) for the elimination of the dominant per-tick allocation.
-- **World-first phase ordering.** Draining `world_queue` at the top of the cycle reproduces the reference server's
+- **World-first phase ordering.** Draining `world_queue` at the top of the tick reproduces the reference server's
   global-event-before-entities ordering, ensuring delayed world effects are visible to that tick's player and NPC
   processing.
 - **Intrusive arena lists.** `LinkList<ScriptState>` stores states inline with a free-list and cursor-stable iteration,
@@ -6296,7 +6250,7 @@ it.
   Convention" section.
 - Per-player and per-NPC timer/queue data structures (`QueueSet`, `TimerSet`) are covered in the entity-state sections;
   this section only documents how they *feed* triggers.
-- The 13-phase `Engine::cycle` ordering and the world phase's sibling steps (`process_obj_delayed_queue`,
+- The 13-phase `Engine::tick` ordering and the world phase's sibling steps (`process_obj_delayed_queue`,
   `process_npc_hunt_players`) are covered in the tick-loop section.
 
 <sub>[↑ Back to top](#top)</sub>
@@ -6967,7 +6921,7 @@ pub struct ScriptTimer {
 ```
 
 `TimedScript` (`rs-vm/src/state.rs:1126`) is
-`{ clock: u64, args: Option<Vec<ScriptArgument>>, script_id: i32, interval: u16, priority: TimerPriority }`.
+`{ clock: Clock, args: Option<Vec<ScriptArgument>>, script_id: i32, interval: u16, priority: TimerPriority }`.
 `TimerPriority` (`:1113`) has exactly two variants, `Normal` and `Soft`. The lane split is the whole point: **Normal**
 timers run only when the player is accessible (not mid-modal, not busy), whereas **Soft** timers run unconditionally —
 they are for cosmetic/idle effects that must keep ticking regardless of player state.
@@ -6992,7 +6946,7 @@ it:
 ```rust
 let accessible = priority == TimerPriority::Soft | | can_access;
 for timer in timers.values_mut() {
-if clock < timer.clock + timer.interval as u64 | | ! accessible { continue; }
+if clock < timer.clock + timer.interval as u32 || !accessible { continue; }
 timer.clock = clock;                 // re-arm: next fire is +interval from NOW
 // build_state(...) + run_script_by_state(...)
 }
@@ -7246,7 +7200,7 @@ This subsystem spans three crates:
 ### 1. The producer/consumer split and where it sits in the tick
 
 The pipeline is a strict producer→consumer pattern straddling two of the engine's thirteen ordered phases (
-`engine.rs:582-594`):
+`core/tick.rs`):
 
 ```
 ... zones → info (phase 11) → out (phase 12) → cleanup (phase 13)
@@ -7666,7 +7620,7 @@ RuneScape client expects, but without the reference server's per-observer re-enc
 
 ---
 
-*Cross-references:* the **engine tick / phase ordering** section (the 13-phase `cycle`); the **BuildArea / viewport**
+*Cross-references:* the **engine tick / phase ordering** section (the 13-phase `tick`); the **BuildArea / viewport**
 section (zone-driven `get_nearby_players`/`rebuild_players`); the **packet/IO** section (`Packet`, `pdata`, `pbit`); the
 **entity model** section (`Player`/`Npc` embedding `EntityMasks`, pathing fields); and the **zones** section (`ZoneMap`
 spatial lookups feeding the add path).
@@ -8279,7 +8233,7 @@ remaining a clean, logic-free layer that the engine drives.
 ## 20. Input Handlers — From Client Packet to Game Action
 
 The input subsystem is the engine's intake valve: the single point at which untrusted bytes from a remote game client
-become trusted mutations of authoritative game state. It is invoked once per tick by phase 1 of `Engine::cycle` (the
+become trusted mutations of authoritative game state. It is invoked once per tick by phase 1 of `Engine::tick` (the
 input phase, `rs-engine/src/phases/input.rs`), and it is the only place in the per-tick pipeline where the client is
 permitted to *steer* the simulation. Everything else — movement resolution, AI, script execution, zone broadcast — is
 downstream of decisions seeded here.
@@ -8601,7 +8555,7 @@ the script sees it.
 `CloseModal` (`close_modal.rs:29`) is intentionally *deferred*: it sets `request_modal_close = true` rather than closing
 immediately. The source comment documents the rationale, verified against OSRS behavior: a player who sends `CloseModal`
 and is traded on the same tick *still receives the trade if they have PID priority*; closing eagerly would change
-PID-ordered timing. The actual close happens later in the cycle.
+PID-ordered timing. The actual close happens later in the tick.
 
 ### Social, comms, and cross-world (ether) handlers
 
@@ -8717,7 +8671,7 @@ Several recurring decisions distinguish this port from a naive translation:
 The `rs-pack` crate is the content layer of rs-engine: it owns the *offline* toolchain that converts a directory of
 human-readable source files (config text, RuneScript, `.jm2` maps, `.mid` music, models, sprites) into the binary JAG
 archives a 2004-era RuneScape client downloads, and the *online* runtime structures (`CacheStore` + `ScriptProvider`)
-that the tick loop queries millions of times per cycle. Unlike the classic LostCity/2004scape server — which keeps the
+that the tick loop queries millions of times per tick. Unlike the classic LostCity/2004scape server — which keeps the
 packer (a separate Node/Java tool) and the runtime cache strictly apart, persisting intermediate `.dat`/`.idx` files to
 disk — rs-engine fuses both into a single Rust process. `pack_all` compiles everything *in memory* and hands the engine
 a `Box<CacheStore>` plus a `ScriptProvider` directly. There is no on-disk cache the server reads at boot; the cache *is*
@@ -8790,7 +8744,7 @@ a readable message — a deliberate choice because the build *panics* on any mal
 errors (panics are caught and surfaced with the offending file/code). This is the "fail loud at pack time" philosophy
 that keeps invalid data out of the running world. Note: this build-time parallelism does not violate the single-threaded
 tick invariant — it happens before the engine starts and during hot-reload on a `spawn_blocking` thread, never inside
-`Engine::cycle()`.
+`Engine::tick()`.
 
 **JAG assembly.** Text configs produce *two* outputs per type: a server-side `.dat`/`.idx` (rich, server-only fields)
 and an optional client-side `.dat`/`.idx` (only the subset the client needs). `assemble_config_jag` (
@@ -9100,7 +9054,7 @@ is sound only under rs-engine's iron single-threaded invariant: the engine runs 
 `reload_assets` is invoked from that same task, and the cache is never read concurrently (`unsafe impl Send for Engine`,
 lines 416-420, documents this). The reload itself is produced off-thread: in debug builds `reload_coordinator` (
 `rs-server/src/main.rs:614-672`) watches `content/` and runs `pack_all` on a `spawn_blocking` thread, sending
-`(Box<CacheStore>, ScriptProvider)` back to the world tick, which applies the swap between cycles (lines 718-722). The
+`(Box<CacheStore>, ScriptProvider)` back to the world tick, which applies the swap between ticks (lines 718-722). The
 net effect is live editing of configs *and* RuneScript with zero downtime — a developer-experience win the
 disk-cache-based reference server cannot match without a restart and JS5 re-handshake.
 
@@ -9113,7 +9067,7 @@ sequenceDiagram
   FS->>BG: change detected / manual trigger
   BG->>BG: pack_all(content) → (Box<CacheStore>, ScriptProvider)
   BG->>Tick: send via reload_rx
-  Note over Tick: between cycles
+  Note over Tick: between ticks
   Tick->>Tick: reload_assets()
   Tick->>Refs: drop_in_place(cache_ptr), write(*new_store)
   Tick->>Tick: self.scripts = new_scripts
@@ -9429,7 +9383,7 @@ verification, followed by (c) the profile load. `PendingLogin` (`src/engine.rs:1
 pub struct PendingLogin {
     pub user37: u64,
     pub request: LoginRequest,
-    pub clock: u64,
+    pub clock: Clock,
     pub ether_allowed: bool,
     pub auth_ok: bool,
     pub profile: Option<Option<PlayerProfile>>,
@@ -9526,7 +9480,7 @@ profile and a `save_binary` fallback blob:
 
 **Autosave** (`src/phases/autosave.rs`) does two things each tick. First, *unconditionally* every tick it increments
 `playtime` for every non-bot active player (`:32-38`) — so playtime is accurate to the tick regardless of save cadence.
-Second, when `clock.is_multiple_of(250) && clock != 0` (`:40`), it iterates `player_list.processing`, skips bots (
+Second, when `clock.is_multiple_of(AUTOSAVE_INTERVAL) && clock != Clock::ZERO` (`phases/autosave.rs`), it iterates `player_list.processing`, skips bots (
 `:47-49`), and for each real player extracts + serializes + sends `DbRequest::Save` (`:50-59`). Bots are never persisted
 in any path — they are ephemeral.
 
@@ -9537,8 +9491,8 @@ The save happens *after* the logout script runs, so any script-driven state muta
 is captured.
 
 **Emergency removal** (`emergency_remove_player`, `src/engine.rs:1996-2018`) is the panic safety net. The tick loop
-wraps every phase in `catch_unwind` (`src/engine.rs:571-580`); if a phase panics, `fatal` is set and after the cycle
-every player is emergency-removed (`:597-604`). `emergency_remove_player` saves the profile (best-effort) and notifies
+wraps every phase in `catch_unwind` (`src/core/tick.rs`); if a phase panics, `fatal` is set and after the tick
+the engine removes every player and returns `TickResult::Fatal`. `emergency_remove_player` saves the profile (best-effort) and notifies
 Ether before `remove_player`, so a per-player panic does not cost the player their progress. This depends on the release
 profile keeping `panic = "unwind"` so `catch_unwind` can actually intercept.
 
@@ -9623,8 +9577,8 @@ no separate registration step — the first successful credential for a name cla
 
 Persistence touches several subsystems by design:
 
-- **Tick loop ordering** (`src/engine.rs:582-595`): the relevant phases run in the order
-  `logouts → autosave → logins → ether → saves` within a single cycle. Because `logins` runs *before* `ether` and
+- **Tick loop ordering** (`src/core/tick.rs`): the relevant phases run in the order
+  `logouts → autosave → logins → ether → saves` within a single tick. Because `logins` runs *before* `ether` and
   `saves`, a login request issued this tick has its async replies processed in the *same* tick if they have already
   arrived, minimising login latency. `saves` draining DB responses after `logins` means an `AuthResponse`/`LoadResponse`
   that landed before the tick is consumed promptly.
@@ -9987,7 +9941,7 @@ TCP segmentation and coalescing.
 
 Inbound ether messages are applied to game state in the **8th of the 13 tick
 phases**, `Engine::ether` (`phases/ether.rs:40-139`), invoked from
-`Engine::cycle` between `logins` and `saves` (`engine.rs:588-590`). Its placement
+`Engine::tick` between `logins` and `saves` (`core/tick.rs`). Its placement
 *after* `logins` in the same tick is significant: a `LoginCheck` sent during the
 `logins` phase cannot possibly have a response yet this tick, but a response
 parked from a *previous* tick is consumed here, and `EtherReconnected` recovery
@@ -10106,7 +10060,7 @@ each time a piece arrives.
 pub struct PendingLogin {
     pub user37: u64,
     pub request: LoginRequest,
-    pub clock: u64,
+    pub clock: Clock,
     pub ether_allowed: bool,                    // gated by ether LoginCheckResponse
     pub auth_ok: bool,                          // gated by DB Authenticate
     pub profile: Option<Option<PlayerProfile>>, // gated by DB Load
@@ -10253,8 +10207,8 @@ There are two execution domains:
   runs the TCP `accept()` loop, the per-connection `handshake`/`network_loop` tasks (`rs-server/src/socket.rs`), the
   HTTP/JS-client server, and the ether/DB sidecar client tasks. Many tasks run truly in parallel across worker threads.
 - **The single-threaded engine domain** — one Tokio task, `engine_tick` (`rs-server/src/main.rs:700`), which drives
-  `Engine::cycle()` (`rs-engine/src/engine.rs:563`) on a 600 ms `tokio::time::interval` with `MissedTickBehavior::Skip`.
-  Everything inside `cycle()` runs on a single task with exclusive `&mut Engine` access — there is no interior
+  `Engine::tick()` (`rs-engine/src/core/tick.rs`) on a 600 ms `tokio::time::interval` with `MissedTickBehavior::Skip`.
+  Everything inside `tick()` runs on a single task with exclusive `&mut Engine` access — there is no interior
   mutability over game state and no `Arc<Mutex<...>>` around the world.
 
 The seam between them is a set of channels. The crucial design choice: **the engine never `.await`s on I/O**. Every
@@ -10273,7 +10227,7 @@ flowchart LR
         NL["network_loop task\nsocket.rs:117"]
     end
     subgraph eng["Single-thread engine domain"]
-        TICK["engine_tick\nEngine::cycle()"]
+        TICK["engine_tick\nEngine::tick()"]
         AP["ActivePlayer\n+ ClientHandle"]
     end
     ACC -->|spawn per conn| HS --> NL
@@ -10600,8 +10554,8 @@ releases the per-IP slot.
 The same boundary also underwrites *fault isolation*. Both the input and output phases wrap their per-player loops in
 `catch_unwind` (`phases/input.rs:50`, `phases/output.rs:42`), and a panic emergency-removes just the offending player (
 `emergency_remove_player`, `engine.rs:1996`) — possible only because the release profile keeps `panic=unwind` (see
-memory: *Release panic=unwind*). A whole-tick fatal panic in `cycle` triggers emergency save+removal of every player (
-`engine.rs:597-604`). Because all player state, including the network handle, is owned by the engine task and reachable
+memory: *Release panic=unwind*). A whole-tick fatal panic in `tick` triggers emergency save+removal of every player (
+`core/tick.rs`). Because all player state, including the network handle, is owned by the engine task and reachable
 from `&mut Engine`, the engine can synchronously persist and evict a misbehaving client without coordinating with any
 network thread — the channel boundary guarantees no network task is concurrently mutating that player.
 
@@ -10632,7 +10586,7 @@ cost of a slightly more elaborate four-channel handshake per connection.
 thin: it owns no game logic. Its job is to (1) parse configuration, (2) build the immutable cache and script content, (
 
 3) construct the `Engine`, (4) wire up the four long-lived background services the engine talks to (network accept
-   loops, the Postgres DB client, the Elixir "ether" sidecar, and the HTTP web service), (5) drive `Engine::cycle()` on
+   loops, the Postgres DB client, the Elixir "ether" sidecar, and the HTTP web service), (5) drive `Engine::tick()` on
    a
    precise 600 ms cadence, and (6) present an operator-facing dashboard. Everything in the binary is asynchronous tokio
    plumbing arranged around one strictly single-threaded mutable core — the `Engine` — which is reached only from a
@@ -10767,7 +10721,7 @@ decrypts the RSA-enciphered login block with it.
 
 **4. DB client (`main.rs:341–357`).** A `DbRequest`/`DbResponse` channel pair is created and `db_client_task` is spawned
 with the Postgres connection params plus `pepper`. The request sender goes into the engine; the response receiver too (
-the engine drains saves during the cycle's `saves` phase). Note `db_tx` is `Some(req_tx)` — the engine nulls it on fatal
+the engine drains saves during the tick's `saves` phase). Note `db_tx` is `Some(req_tx)` — the engine nulls it on fatal
 shutdown to signal the DB task to drain.
 
 **5. Engine construction (`main.rs:359–380`).** Three more unbounded channels are created — `new_player` (login requests
@@ -10829,7 +10783,7 @@ sequenceDiagram
 
 `async fn engine_tick` (`main.rs:696`) is the heartbeat. It owns the `Engine` by value and drives it with a
 `tokio::time::interval` whose period starts at 600 ms and uses `MissedTickBehavior::Skip` (`main.rs:701–702`). `Skip` is
-the correct choice for a game tick: if a cycle overruns its budget, the scheduler does *not* try to "catch up" by firing
+the correct choice for a game tick: if a tick overruns its budget, the scheduler does *not* try to "catch up" by firing
 back-to-back ticks (which would compound the lag and desync clients) — it simply waits for the next aligned tick
 boundary, dropping the missed one.
 
@@ -10837,15 +10791,14 @@ The loop is a three-armed `tokio::select!`:
 
 | Arm                       | Trigger                 | Action                                                                  |
 |---------------------------|-------------------------|-------------------------------------------------------------------------|
-| `interval.tick()`         | 600 ms elapsed          | Call `engine.cycle()`; on `true` (fatal panic), begin graceful shutdown |
+| `interval.tick()`         | 600 ms elapsed          | Call `engine.tick()` and handle its `TickResult`                      |
 | `reload_rx.recv()`        | hot-reload result ready | Swap `CacheStore` + scripts between ticks via `reload_assets`           |
 | `clock_rate_rx.changed()` | clock rate changed      | Rebuild the `interval` at the new period                                |
 
-**Fatal-shutdown path (`main.rs:706–716`).** `cycle()` returns `bool`; `true` means a phase panicked fatally and all
-players have been emergency-removed. The scheduler then nulls `engine.ether_tx` and `engine.db_tx` (closing the outbound
-channels so the DB and ether tasks observe the close and drain), logs, and `await`s `engine.db_rx.recv()` until it
-returns `None` — i.e. it blocks until every pending database save has flushed before returning. This guarantees no
-player save is lost even when the world is crashing.
+**Tick outcomes.** `Engine::tick` returns `TickResult::Continue` for a normal tick. A fatal phase panic triggers
+emergency saves and player removal before the engine returns `TickResult::Fatal`. A scheduled reboot returns
+`TickResult::Shutdown` when all players have left. For both exit paths, the driver closes the outbound channels,
+drains database responses and waits for recordings to finish.
 
 **Hot-reload arm (`main.rs:718–723`).** When a fresh `(Box<CacheStore>, ScriptProvider)` arrives, the swap is performed
 *inside* `with_engine`, which binds the engine into the VM's thread-local context for the duration. A raw
@@ -10854,27 +10807,25 @@ player save is lost even when the world is crashing.
 torn cache.
 
 **Clock-rate arm (`main.rs:724–729`).** The engine can change game speed at runtime (e.g. the `::speed` admin cheat
-calls `engine().set_clock_rate(ms)`, which sends through `clock_rate_tx`, `engine.rs:675–676`). The scheduler watches
+calls `engine().set_clock_rate(ms)`, which sends through `clock_rate_tx`, `core/tick.rs`). The scheduler watches
 the `watch` channel and rebuilds its `interval` to the new millisecond period — the canonical mechanism for "double tick
 speed" debugging without touching the engine's internal clock arithmetic.
 
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
-    Idle --> Cycle: interval.tick() @ rate ms
-    Cycle --> Idle: cycle() == false
-    Cycle --> Draining: cycle() == true (fatal)
-    Draining --> [*]: db_rx drained
+    Idle --> Tick: interval.tick() @ rate ms
+    Tick --> Idle: Continue
+    Tick --> Draining: Fatal or Shutdown
+    Draining --> [*]: saves and recordings flushed
     Idle --> Reload: reload_rx.recv()
     Reload --> Idle: reload_assets() done
     Idle --> Rerate: clock_rate_rx.changed()
     Rerate --> Idle: interval rebuilt
 ```
 
-The split between the *external* scheduler (this task, owning wall-clock cadence) and the engine's *internal*
-`clock: u64` counter (incremented inside `cycle`, `engine.rs:595`) is a clean separation: the engine is a pure state
-machine that advances one logical tick per `cycle()` call and is wholly agnostic to real time, which keeps it
-deterministic and trivially testable, while the scheduler owns all the messy timing/`watch`/`select!` concerns.
+The scheduler controls the wall-clock interval in milliseconds. Each call to `Engine::tick` advances
+`engine.clock` by one logical tick. The `Clock` value is independent of the scheduler's rate.
 
 ---
 
@@ -11049,7 +11000,7 @@ complementary `TuiSinks` (a `watch::Receiver<TickStats>` and the reload sender) 
 
 ```mermaid
 flowchart LR
-    EN[Engine::cycle] -- watch::Sender TickStats --> SR[(watch channel)]
+    EN[Engine::tick] -- watch::Sender TickStats --> SR[(watch channel)]
     SR -- borrow/clone --> APP[App.poll_metrics + draw]
     TL[TuiLogLayer on_event] -- push_back --> LB[(LogBuffer Arc Mutex VecDeque)]
     LB -- lock/iter --> APP
@@ -11087,7 +11038,7 @@ consumer of the shared `LogBuffer`, scanning newest-first and prioritizing ERROR
 The vertical layout stacks: banner (8 rows), stats+timings+graphs (6), Sir Roastalot (5), log (flex), search bar (3),
 hints (1).
 
-- **Stats column** (`draw_stats_column`) shows `Status` (`loading` until `clock>0`, then `RUNNING`), `Clock` as
+- **Stats column** (`draw_stats_column`) shows `Status` (`loading` while `clock == Clock::ZERO`, then `RUNNING`), `Clock` as
   `{clock}  {total_ms:.2}ms/600ms ({pct}%)`, player/NPC counts, uptime, and current memory with delta.
 - **Tick-phase panels** (`draw_timings_left`/`right`) render the 12 phase timings from `TickStats` —
   `input, npcs, players, logouts, logins` on the left and `zones, info, out, cleanup, world` on the right — color-coded
@@ -11098,7 +11049,7 @@ hints (1).
   `PageUp/Down`, `Up/Down`, `End` to tail), per-level coloring, target trimming to 28 cols, and match highlighting.
 
 The `TickStats` struct (`engine.rs:117–`) is the exact contract: every field the TUI reads (`clock`, `total_ms`,
-`player_count`, `npc_count`, and the 12 phase floats) is populated in `cycle()` (`engine.rs:612–631`) and sent through
+`player_count`, `npc_count`, and the 13 phase floats) is populated in `tick()` (`core/tick.rs`) and sent through
 the `watch` channel. Using a `watch` channel (latest-value, lossy) rather than an unbounded queue is correct here — the
 dashboard only ever wants the *most recent* tick's stats, and `watch` coalesces, so a slow render loop can never build a
 backlog of stale `TickStats`.
@@ -11189,7 +11140,7 @@ flowchart TB
 
 | Component                                   | Kind       | Owns / bridges                              |
 |---------------------------------------------|------------|---------------------------------------------|
-| `engine_tick`                               | tokio task | The `Engine`; drives `cycle()` on the clock |
+| `engine_tick`                               | tokio task | The `Engine`; drives `tick()` on the clock |
 | TCP accept loop (`bootstrap` tail)          | tokio task | Binds game port, spawns connection tasks    |
 | `http::serve`                               | tokio task | Binds web port, serves cache/client/assets  |
 | per-connection (`handshake`→`network_loop`) | tokio task | One per client; socket ↔ engine channels    |
@@ -11204,7 +11155,7 @@ flowchart TB
 
 The design intent is uniform: keep the engine task pure and never-blocking by pushing every form of I/O — disk (DB),
 network (clients, ether), filesystem (reload), and rendering (TUI) — onto sibling tasks/threads that exchange only owned
-messages with it. The engine itself performs no `await` inside `cycle()`; it drains and fills channels synchronously (
+messages with it. The engine itself performs no `await` inside `tick()`; it drains and fills channels synchronously (
 `try_recv`/`send`), which is what lets a single tick complete in well under the 600 ms budget and keeps the whole server
 deterministic per tick.
 
@@ -11244,12 +11195,12 @@ table (§26.7), a hot-path-to-optimization map (§26.8), and a candid accounting
 
 #### The deadline
 
-The heartbeat is a single tokio task running `Engine::cycle` (`rs-engine/src/engine.rs:563`) once per tick. The budget
-is encoded directly into the tick-stats line: utilisation is reported as `(cycle.as_secs_f64() / 0.6) * 100.0` (
-`engine.rs:642`), i.e. wall-clock milliseconds against a 600 ms ceiling. The scheduler drives the loop on a
+The heartbeat is a single tokio task running `Engine::tick` (`rs-engine/src/core/tick.rs`) once per tick. The budget
+is encoded directly into the tick-stats line: utilisation is reported as `(elapsed.as_secs_f64() / 0.6) * 100.0` (
+`core/tick.rs`), i.e. wall-clock milliseconds against a 600 ms ceiling. The scheduler drives the loop on a
 `tokio::time::interval` with `MissedTickBehavior::Skip` so an overrun is *absorbed* (the next fire is skipped, not
-queued), keeping the clock from spiralling. `Engine::clock` (`engine.rs:374`) is a `u64` monotonic counter advanced
-exactly once per cycle at `engine.rs:595`, before any fatal-shutdown branch — every subsystem that timestamps events (
+queued), keeping the clock from spiralling. `Engine::clock` is an `rs_util::Clock` that advances once per tick
+before the engine checks for a fatal phase panic — every subsystem that timestamps events (
 zone reveal/despawn, timers, objs) reads this single authoritative clock.
 
 #### Why one thread
@@ -11275,7 +11226,7 @@ The cost of single-threadedness is that the engine cannot use more than one core
 recovers parallelism only where it does *not* threaten determinism: all I/O (network, database, the ether sidecar) runs
 on *other* tokio tasks and communicates with the engine exclusively through MPSC channels carrying owned `Vec<u8>`
 buffers. The engine never `.await`s I/O — it drains channels with non-blocking `try_recv` and sends without blocking —
-so `Engine::cycle` stays wall-clock-bounded and deterministic regardless of network latency. The memory of this design
+so `Engine::tick` stays wall-clock-bounded and deterministic regardless of network latency. The memory of this design
 decision is explicit: the engine is `unsafe impl Send` (`engine.rs:420`) so it can be *moved* into the world task, but
 deliberately *not* `Sync`.
 
@@ -11451,7 +11402,7 @@ is what lets the per-phase snapshot be both *ordered* and *O(1)-mutable* mid-ite
 
 #### BTreeMap for time-ordered events
 
-`pending_zone_events: BTreeMap<u64, Vec<PendingZoneEvent>>` (`engine.rs:395`) keys scheduled world events (obj
+`pending_zone_events: BTreeMap<Clock, Vec<PendingZoneEvent>>` (`core/mod.rs`) keys scheduled world events (obj
 despawn/reveal, loc respawn) by their firing `clock`. A `BTreeMap` is the right structure here precisely because the
 workload is *range-by-time*: the zone phase does a `split_off` by the current clock to extract everything due *now or
 earlier* in one ordered sweep, rather than scanning a flat list or polling per-event. The ordered keys give O(log n)
@@ -11480,7 +11431,7 @@ rs-engine restructures this into a producer/consumer split that makes the cost *
 
 #### Producer/consumer split (info phase → output phase)
 
-The phase ordering at `engine.rs:582-594` places `zones → info → out → cleanup`. The **info phase** (producer)
+The phase ordering at `core/tick.rs` places `zones → info → out → cleanup`. The **info phase** (producer)
 serializes each entity's `EntityMasks` into its reusable per-entity byte buffer exactly once — `compute_info` builds
 `high_blocks[pid]` pre-coalesced once per tick (`renderer.rs:451`) and returns early when `masks == 0`. The **output
 phase** (consumer) builds each observer's bit-packed packet by `memcpy`-ing those pre-coalesced blocks — the hot tracked
@@ -11560,7 +11511,7 @@ crate graph.
 
 ### 26.6 Catch-Unwind Isolation — Cost and Benefit
 
-The engine wraps each phase in a `phase!` macro (`engine.rs:571-580`) that brackets the call with `Instant::now()`/
+The engine wraps each phase in a `phase!` macro (`core/tick.rs`) that brackets the call with `Instant::now()`/
 `elapsed()` timing **and** `catch_unwind(AssertUnwindSafe(|| { ... }))`. There are two tiers of recovery:
 
 1. **Per-entity isolation (inside hot phases).** The five iterating phases (input, npc, player, info, output) catch a
@@ -11568,9 +11519,8 @@ The engine wraps each phase in a `phase!` macro (`engine.rs:571-580`) that brack
    `emergency_remove_player` at `engine.rs:1996`, `emergency_deactivate_npc` at `:2043`), and resume the loop at the
    next entity. One buggy script or malformed packet takes down one player, not the world.
 2. **Phase-level isolation (the `phase!` macro).** If a panic escapes an entire phase, the macro logs `FATAL`, sets
-   `fatal = true`, but **other phases still run** (`engine.rs:574-577`). After all phases, if `fatal`, the engine
-   emergency-saves and removes *all* players (`engine.rs:597-605`) and returns `true` to signal shutdown — durability
-   over availability.
+   `fatal = true`, but **other phases still run** (`core/tick.rs`). After all phases, if `fatal`, the engine
+   emergency-saves and removes *all* players (`core/tick.rs`) and returns `TickResult::Fatal`.
 
 `AssertUnwindSafe` is required because the closures capture `&mut Engine`, which is not `UnwindSafe`. The justification
 is that the recovery path explicitly *repairs* the inconsistent state by removing the offending entity or evacuating all
@@ -11598,7 +11548,7 @@ flowchart TD
     PE["panic escapes whole phase"] --> U2["phase! macro\ncatch_unwind"]
     U2 --> R2["log FATAL, set fatal=true\nremaining phases still run"]
     R2 --> R3["after cleanup: emergency-save\n+ remove ALL players"]
-    R3 --> SD["cycle returns true\n→ graceful DB-drained shutdown"]
+    R3 --> SD["tick returns TickResult::Fatal\n→ graceful DB-drained shutdown"]
     note["Requires panic=unwind\n(.cargo/config.toml:16)"]
 ```
 
@@ -11624,7 +11574,7 @@ flowchart TD
 | Fat LTO + cgu=1         | whole-program optimization                                                           | Cross-crate inlining of hot path (`config.toml:14-15`)                                                                   |
 | `target-cpu=native`     | host microarch codegen                                                               | Newest SIMD/bit-manip for packing/hashing (`config.toml:10`)                                                             |
 | `overflow-checks=false` | no implicit overflow panics                                                          | Faster + semantically-correct Java wraparound (`config.toml:18`)                                                         |
-| catch_unwind isolation  | `phase!` macro + `panic=unwind`                                                      | World crash → single-entity eviction (`engine.rs:571-580`, `config.toml:16`)                                             |
+| catch_unwind isolation  | `phase!` macro + `panic=unwind`                                                      | World crash → single-entity eviction (`core/tick.rs`, `config.toml:16`)                                             |
 
 ---
 
@@ -11632,7 +11582,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    subgraph TICK["Engine::cycle — 600ms budget"]
+    subgraph TICK["Engine::tick — 600ms budget"]
       direction TB
       W["world phase\nworld_queue drain"] -->|"LinkList free-list reuse,\nBTreeMap split_off events"| IN
       IN["input phase\nparse packets, run scripts"] -->|"take_pids snapshot (0 alloc),\nScriptState pool reset"| NPC
@@ -11719,8 +11669,7 @@ the key that unlocks the soundness argument for the entire inventory.
 ### The single-threaded world invariant
 
 The engine is constructed once at boot, leaked to `'static`, and moved into one
-Tokio task that calls `Engine::cycle()` every ~600 ms (`rs-server/src/main.rs:696`,
-`engine_tick`). Every other task in the process — per-connection network pumps,
+Tokio task that calls `Engine::tick()` every ~600 ms (`engine_tick` in `rs-server/src/main.rs`). Every other task in the process — per-connection network pumps,
 the database client, the ether sidecar link, the HTTP server, the TUI — is
 strictly an *I/O peripheral* that communicates with the engine only through MPSC
 channels carrying owned `Vec<u8>` (see the I/O-boundary section). No other task
@@ -11835,8 +11784,8 @@ The save/restore-via-RAII design has three deliberate properties:
 
 - **Re-entrancy / nestability.** Because the previous pointer is restored on
   exit, `with_engine` can be called inside another `with_engine` scope without
-  corrupting the outer scope. This is exactly what happens in practice: `cycle`
-  enters `with_engine` once around the whole tick (`engine.rs:565`), and
+  corrupting the outer scope. This is exactly what happens in practice: `tick`
+  enters `with_engine` once around the whole tick (`core/tick.rs`), and
   `runescript_vm_execute` (`engine.rs:789-792`) enters it *again* per script
   invocation. Inside the tick the inner call is redundant (the same pointer is
   re-installed), but outside the tick — e.g. login-time script runs — the inner
@@ -11894,9 +11843,9 @@ sequenceDiagram
     participant WE as with_engine
     participant TL as ENGINE_PTR / CACHE_PTR
     participant H as opcode handler
-    Tick->>WE: with_engine(&mut engine, cycle_body)
+    Tick->>WE: with_engine(&mut engine, tick_body)
     WE->>TL: save prev, set_ptrs(ptr, cache)
-    WE->>Tick: run cycle_body()
+    WE->>Tick: run tick_body()
     Tick->>H: dispatch opcode
     H->>TL: engine_mut() reads ENGINE_PTR
     TL-->>H: &'static mut Engine (aliases tick's &mut)
@@ -11906,39 +11855,25 @@ sequenceDiagram
     WE->>TL: Restore::drop -> set_ptrs(prev)
 ```
 
-### The reborrow trick in `cycle` and the noalias problem
+### The engine reference inside `tick`
 
-`engine_mut()` returns `&'static mut Engine`. But the tick is *already* holding
-`&mut self: &mut Engine`. Two live `&mut` to the same object is instant UB under
-Rust's aliasing model — unless the compiler can be told these are really
-pointer-derived and may alias. The codebase solves this with a deliberate
-*reborrow through a raw pointer*.
-
-In `cycle` (`engine.rs:563-566`):
+`Engine::tick` passes `self` to `with_engine`. The helper installs the thread-local engine pointer and
+passes the reborrowed engine reference into the closure.
 
 ```rust
-pub fn cycle(&mut self) -> bool {
-    let engine = self as *mut Engine;          // launder &mut into *mut
-    with_engine(self, || {
-        let engine = unsafe { &mut *engine };  // reborrow a fresh &mut from the raw ptr
-    // ... all phase calls go through `engine`, NOT `self`
+// rs-engine/src/core/tick.rs (condensed)
+pub fn tick(&mut self) -> TickResult {
+    with_engine(self, |engine| {
+        // Run the phases and check for fatal errors or shutdown.
+        TickResult::Continue
+    })
+}
 ```
 
-The key move is that the `&mut self` is consumed by `with_engine` (it is passed
-by `&mut`), and the *body* of the closure derives its own `&mut Engine` from the
-raw `*mut Engine` captured *before* the closure. Both the closure's `engine` and
-the thread-local's `ENGINE_PTR` now point at the same allocation, and any
-`engine_mut()` inside a handler produces yet another `&mut` to it. By routing
-everything through raw-pointer reborrows, the code keeps these accesses on the
-"pointer provenance" path the optimizer treats as potentially-aliasing, rather
-than the `&mut`-uniqueness path that would let LLVM assume no other write can
-occur. The single-threaded invariant guarantees these aliases are never *active
-simultaneously* in a way that races — control is strictly nested (a handler runs
-to completion, mutating through `engine_mut()`, then returns to the phase loop),
-so the temporal exclusivity that `&mut` normally enforces statically is instead
-enforced dynamically by the call structure.
+The reborrow happens inside `with_engine` (`rs-vm/src/engine.rs`). Each phase operates on the closure's
+`engine` argument. A drop guard restores the previous thread-local pointer when the closure exits.
 
-The same reborrow appears in `runescript_vm_execute` (`engine.rs:789-792`), where
+Another reborrow appears in `runescript_vm_execute` (`engine.rs:789-792`), where
 the `OpsRegistry` is laundered through `*const OpsRegistry` so that the
 dispatch table can be borrowed immutably while the VM mutates the engine through
 `with_engine`:
@@ -12063,7 +11998,7 @@ The soundness argument rests entirely on the single-threaded invariant plus
 
    The same `&raw mut engine` / `&mut *ptr` reborrow trick is used so that
    `reload_assets` runs with the cache installed. Because `select!` runs one arm
-   at a time and `cycle()` is not running concurrently, no opcode handler holds a
+   at a time and `tick()` is not running concurrently, no opcode handler holds a
    live `&CacheStore` *across* the `drop_in_place`. The aliasing `&'static
    CacheStore` references are all dormant (they only exist for the duration of a
    handler, which has fully returned before the next `select!` iteration).
@@ -12074,7 +12009,7 @@ The soundness argument rests entirely on the single-threaded invariant plus
 The honest characterization: this is sound *only* under "single task, never
 reentered while a cache reference is live." If a future change ran pathfinding or
 config lookups on a worker thread holding a `&CacheStore`, or if `reload_assets`
-could be invoked mid-`cycle`, the swap would be an immediate data race / UAF.
+could be invoked mid-`tick`, the swap would be an immediate data race / UAF.
 Notably the hot-reload broadcast line is `#[cfg(debug_assertions)]`
 (`engine.rs:765-766`), signaling it is a development-time facility.
 
@@ -12083,7 +12018,7 @@ stateDiagram-v2
     [*] --> Boot
     Boot --> Aliased: Box into_raw yields static-ref + raw-ptr (same addr)
     Aliased --> Running: Engine moved into engine_tick task
-    Running --> Running: cycle() — cache() refs created and dropped within each handler
+    Running --> Running: tick() — cache() refs created and dropped within each handler
     Running --> Swapping: select! reload_rx arm (between ticks)
     Swapping --> Swapping: drop_in_place(old), write(new) — same address
     Swapping --> Running: all &'static refs now observe new data, no fixups
@@ -12156,7 +12091,7 @@ runs). The engine's answer is not to abort the process but to *unwind and repair
 This is why the release profile keeps `panic = "unwind"`
 (`.cargo/config.toml:16`) alongside `lto = "fat"`, `codegen-units = 1`,
 `opt-level = 3`, `strip = true`, `overflow-checks = false`. The `phase!` macro
-wraps each phase in `catch_unwind(AssertUnwindSafe(...))` (`engine.rs:571-580`),
+wraps each phase in `catch_unwind(AssertUnwindSafe(...))` (`core/tick.rs`),
 and the per-entity loops do the same at entity granularity
 (`player.rs:54-68`, and the npc/input/info/output analogues).
 
@@ -12165,7 +12100,7 @@ is not `UnwindSafe`. The assertion is justified because the recovery path
 explicitly *repairs* the potentially-inconsistent state: a per-entity panic
 emergency-removes the single offending entity and resumes at `start+1`, and a
 phase-level panic sets `fatal`, then after `cleanup` evacuates all players via
-`emergency_remove_player` (`engine.rs:597-605`) — durability-over-availability.
+`emergency_remove_player` (`core/tick.rs`) — durability-over-availability.
 The `with_engine` `Restore` guard fires on the unwind path, so the thread-local
 pointers are restored before `catch_unwind` returns control. If the profile were
 ever switched to `panic = "abort"`, every one of these nets would become dead
@@ -12606,7 +12541,7 @@ with **19 members** (`Cargo.toml:2-22`):
 
 | Member path               | Role                                                                                       |
 |---------------------------|--------------------------------------------------------------------------------------------|
-| `rs-engine`               | Host crate — `Engine` state container, the 13-phase `cycle`, phases, handlers, persistence |
+| `rs-engine`               | Host crate — `Engine` state container, the 13-phase `tick`, phases, handlers, persistence |
 | `rs-engine/rs-vm`         | RuneScript bytecode interpreter, `ScriptState`, `with_engine` bridge                       |
 | `rs-engine/rs-entity`     | Player / Npc / Loc / Obj entity types, `BuildArea`                                         |
 | `rs-engine/rs-info`       | Player/NPC info wire-encoding pipeline (`EntityMasks`, renderers)                          |
@@ -12766,7 +12701,7 @@ overflow-checks = false
 
 The `panic = "unwind"` line is the single most consequential profile decision.
 The tick loop wraps every phase in a `phase!` macro that does
-`catch_unwind(AssertUnwindSafe(...))` (`rs-engine/src/engine.rs:571-580`), and
+`catch_unwind(AssertUnwindSafe(...))` (`rs-engine/src/core/tick.rs`), and
 the hot per-entity loops do the same to isolate a single misbehaving
 player/NPC. Under the default release `panic = "abort"`, a panic would
 terminate the process instead of unwinding into those `catch_unwind` frames —
@@ -12862,7 +12797,7 @@ The policy is deliberately small and intentional:
   channel sends / VM calls; silently dropping one (e.g. an un-handled
   `ExecutionState` or a swallowed channel error) is a class of bug this elevates
   to a compile error. Note the idiom `let _ = ...` appears throughout (e.g.
-  `let _ = tx.send(...)` at `engine.rs:613`) — the explicit binding is the
+  `let _ = tx.send(...)` at `core/tick.rs`) — the explicit binding is the
   sanctioned way to *intentionally* discard, which satisfies the deny.
 - The four **`allow`** relaxations switch off stylistic clippy/rustc lints that
   fight the codebase's chosen idioms:
@@ -12951,12 +12886,12 @@ to drive raw-mode escapes into a non-interactive stream.
 
 #### The `tick_stats` instrumentation target
 
-At the end of every `Engine::cycle`, two things are published
-(`rs-engine/src/engine.rs:607-658`):
+When `Engine::tick` returns `TickResult::Continue`, it publishes two measurements
+(`rs-engine/src/core/tick.rs`):
 
 1. A **`TickStats`** struct is `send`'d on the watch channel (see below).
 2. A single `info!(target: "tick_stats", ...)` line is emitted carrying the tick
-   number, total cycle time, budget utilization `(cycle/0.6)*100 %`, player/NPC
+   number, total tick time, budget utilization `(elapsed/0.6)*100 %`, player/NPC
    counts, and per-phase millisecond timings for all 13 phases.
 
 The dedicated `target: "tick_stats"` is what lets the TUI *suppress* this line
@@ -12968,17 +12903,17 @@ be redundant clutter on screen but is still valuable in the persisted log.
 
 #### `TickStats` and the watch channel
 
-`TickStats` (`rs-engine/src/engine.rs:116-135`) is a `#[derive(Debug, Clone,
-Default)]` struct of `clock: u64`, `total_ms: f64`, `player_count`/`npc_count:
-usize`, and twelve `f64` per-phase fields (`world`, `logins`, `logouts`,
+`TickStats` (`rs-engine/src/core/tick.rs`) is a `#[derive(Debug, Clone,
+Default)]` struct of `clock: Clock`, `total_ms: f64`, `player_count`/`npc_count:
+usize`, and thirteen `f64` per-phase fields (`world`, `logins`, `logouts`,
 `input`, `npcs`, `players`, `zones`, `info`, `ether`, `saves`, `autosave`,
 `out`, `cleanup`). It is pushed through a **`tokio::sync::watch` channel**
 (`tick_stats_tx: Option<Sender<TickStats>>`, `engine.rs:384`, sent at
-`engine.rs:612-632`). A watch channel is the right primitive here: it keeps only
+`core/tick.rs`). A watch channel is the right primitive here: it keeps only
 the *latest* value, so a slow consumer (the TUI rendering at ~20 fps) never
 backlogs stale stats — it always reads the most recent tick. The published clock
-is `engine.clock - 1` because the clock is incremented *before* publication
-(`engine.rs:595, 614`).
+is captured before the engine advances to the next tick
+(`core/tick.rs`).
 
 #### The TuiLogLayer
 
@@ -13001,7 +12936,7 @@ the terminal (disable raw mode, leave alt-screen) before printing — so a panic
 never leaves the user's shell in a broken state — and forwards non-TUI-thread
 panics to `tracing::error!`. The dashboard layout (`mod.rs:447-466`) is:
 
-- **Stats column** — status (`loading` until clock>0, then `RUNNING`), clock +
+- **Stats column** — status (`loading` while `clock == Clock::ZERO`, then `RUNNING`), clock +
   `Xms/600ms (Y%)`, player/NPC counts, uptime, and live RSS memory
   (`mod.rs:490-547`).
 - **Tick-phase panels** — every phase's milliseconds, **color-coded** by
@@ -13028,10 +12963,10 @@ and the `Receiver` to the TUI sinks.
 ```mermaid
 flowchart LR
     subgraph engine_thread[engine tick task]
-        cyc[Engine::cycle]
+        tick[Engine::tick]
     end
-    cyc -->|info! target=tick_stats + all phases| disp{tracing dispatcher}
-    cyc -->|TickStats| watch[(watch channel)]
+    tick -->|info! target=tick_stats + all phases| disp{tracing dispatcher}
+    tick -->|TickStats| watch[(watch channel)]
 
     disp -->|EnvFilter info,save=warn,proto=warn| filelyr[file_layer fmt non_blocking]
     disp -->|EnvFilter, suppress tick_stats| tuilyr[TuiLogLayer]
@@ -13112,7 +13047,7 @@ The `CacheStore` was leaked to `'static` at boot via `Box::into_raw`
 `CacheStore` *into the existing allocation*, so every outstanding
 `&'static CacheStore` reference transparently observes the new data without any
 pointer being invalidated. Because the engine is single-threaded and the swap
-happens strictly between cycles (no VM frame is mid-flight), this is sound — no
+happens strictly between ticks (no VM frame is mid-flight), this is sound — no
 reader can observe a torn write. The script table is a plain field assignment.
 
 In release builds, `trigger_rx` is simply `drop`'d (`main.rs:390-391`) and the
@@ -13195,7 +13130,7 @@ flowchart TD
         MSQ[Mapsquare 64x64 tiles]
     end
     subgraph Sim["Per-tick Simulation"]
-        TICK[Tick / Cycle ~600ms]
+        TICK[Tick ~600ms]
         PHASE[13 ordered phases]
         VM[RuneScript VM]
         TRIG[Trigger -> Script]
@@ -13301,10 +13236,6 @@ engine. Zone = `pos >> 3`, mapsquare = `pos >> 6` (section 7).
 account cannot complete login on two worlds simultaneously; part of the three-flag login
 authorization handshake (section 24).
 
-**cycle** — One execution of `Engine::cycle` (`rs-engine/src/engine.rs:563`): the function
-that runs all 13 phases in order, advances `engine.clock` once, and returns a `bool`
-(`true` = fatal shutdown). One cycle = one **tick**. See *tick*, *phase*.
-
 ### D--H
 
 **Despawn** — One of two `EntityLifeTime` values (`= 1`, `rs-entity/src/lifetime.rs:8`).
@@ -13330,7 +13261,7 @@ runtime spawn. See *Respawn*, *Despawn*.
 
 **ether** — rs-engine's cross-world social/login bus. Each Rust world talks over a private
 loopback TCP socket to a local Elixir/OTP `rs-ether` sidecar; the sidecars form the actual
-distributed mesh. "Ether" is the 8th of 13 tick phases (`engine.rs:588`), draining the
+distributed mesh. "Ether" is the 8th of 13 tick phases (`core/tick.rs`), draining the
 inbound ether channel (friend/ignore updates, private messages, login checks). The outbound
 opcodes are `0..12`, inbound `128..133` (section 24).
 
@@ -13446,11 +13377,9 @@ Multiple nodes joined by the ether form a *cluster* (section 24, 25).
 processed in the third tick phase; their AI runs RuneScript triggers (hunt, mode, ai-spawn).
 
 **obj (ground object / item-on-ground)** — A dropped/spawned item lying on a tile (distinct
-from an *inventory item*, though both reference an `ObjType`). It bit-packs into a `u64`
-(coord, lifecycle bit, 16-bit id) plus side fields count/`receiver37`/reveal/`last_clock`
-(`rs-entity/src/obj.rs:5`). Public objs use `receiver = NO_RECEIVER` (`u64::MAX`). Visibility
-is clock-gated (`visible(clock)`, `obj.rs:91`). Identity within a zone is `oid()`
-(`obj.rs:108`). See *REVEAL_TICKS*.
+from an *inventory item*, though both reference an `ObjType`). Its packed `u128` stores the
+`Clock` of the next lifecycle transition. `Clock::MAX` means no transition is pending.
+See `rs-entity/src/obj.rs` and *REVEAL_TICKS*.
 
 **opcode** — A numeric instruction/message identifier. The term is overloaded across three
 spaces in this engine: (1) **RuneScript opcodes** — VM instructions in a dense `0..LAST=11000`
@@ -13474,7 +13403,7 @@ dispatch built by extending 16 sub-registries (section 11, 12).
 
 **phase** — One of the 13 ordered stages of a tick, executed in fixed order: **world, input,
 npcs, players, logouts, autosave, logins, ether, saves, zones, info, out, cleanup**
-(`rs-engine/src/engine.rs:582`). The ordering is dependency-driven: *mutate fully before
+(`rs-engine/src/core/tick.rs`). The ordering is dependency-driven: *mutate fully before
 observing, observe fully before transmitting*. Each phase is bracketed by the `phase!` macro
 for timing and `catch_unwind` panic isolation (section 5, 5b).
 
@@ -13511,9 +13440,8 @@ drained in fixed phase order (section 16).
 the client to load a new build-area window of mapsquares around the player. The engine
 recomputes the player's build-area zones and re-sends zone state on rebuild (section 8, 18).
 
-**REVEAL_TICKS** — The constant `100` (`rs-entity/src/obj.rs:5`): the number of ticks after
-which a privately-dropped obj becomes visible to all players (its `last_clock` reveal point).
-Drives the public/private visibility transition of ground objs.
+**REVEAL_TICKS** — The delay in ticks before an eligible private drop becomes public. The engine
+uses this `u32` duration (100 ticks) to compute the `Clock` for an `ObjReveal` event (`src/core/objs.rs`).
 
 **RuneScript** — The cache-compiled, stack-based scripting language that drives all game
 content (npc AI, item use, dialogue, quests). Programs are stored SoA (parallel `opcodes`/
@@ -13560,11 +13488,12 @@ continuation) — only on `Finished`/`Aborted` (section 11, 13).
 `Always` (banks/shops), `Never` (equipment/trade) (`rs-inv/src/lib.rs:3`). The `stackable`
 bool is passed *in* by the VM; `rs-inv` never reads the item cache itself (section 15).
 
-**tick** — One ~600ms heartbeat = one *cycle* of the single-threaded loop. Driven by a tokio
-`interval` with `MissedTickBehavior::Skip` (so a slow tick does not burst-catch-up) and a
-watch-channel-controlled clock rate (`rs-server/src/main.rs:696`). `engine.clock` is a `u64`
-monotonic counter advanced exactly once per tick; the published tick number is
-`engine.clock - 1`. See *cycle*, *phase*.
+**tick** — One call to `Engine::tick` (`rs-engine/src/core/tick.rs`). The scheduler runs it every 600 ms by
+default. After running the phases, the engine advances `engine.clock` once. This `rs_util::Clock` represents
+an absolute tick and wraps a `u32`. `TickStats::clock` holds the tick that just finished.
+
+**TickResult** — The outcome of `Engine::tick`. The driver runs another tick on `Continue`. It drains saves
+and recordings before exiting on `Fatal` (a phase panicked) or `Shutdown` (a scheduled reboot completed). See *phase*.
 
 **timer** — A scheduled RuneScript invocation owned by an entity. `rs-timer::ScriptTimer` has
 two lanes (`normal` + `soft`) of `FxHashMap<i32, TimedScript>` keyed by script id

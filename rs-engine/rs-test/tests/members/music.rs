@@ -62,7 +62,7 @@ fn texts(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, String)> {
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<(u16, Vec<u8>)> {
     let mut out = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         out.extend(client.packets());
     }
     out
@@ -117,7 +117,7 @@ fn playing_the_lumbridge_organ() {
         let mut scene = Vec::new();
         for _ in 0..60 {
             client.send(ClientProt::NoTimeout, &[]);
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             if server::of(&packets, ServerProt::RebuildRegion)
                 .next()

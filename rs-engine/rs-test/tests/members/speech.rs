@@ -22,10 +22,10 @@ fn developer(engine: &mut Engine, name: &str) -> HarnessClient {
         .harness_player_mut(client.pid)
         .unwrap()
         .staff_mod_level = StaffModLevel::Maintainer;
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, HOME.0, 0, HOME.1);
     for _ in 0..12 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -35,7 +35,7 @@ fn cheat(engine: &mut Engine, client: &mut HarnessClient, input: &str) -> Vec<(u
     client.client_cheat(input);
     let mut packets = Vec::new();
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     packets

@@ -118,7 +118,7 @@ fn bury(engine: &mut Engine) {
     let mut client = engine.harness_login_returning("buryer").expect("login");
     // Past the login's music unlock (530 unlocks Newbie Melody with a message).
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -127,7 +127,7 @@ fn bury(engine: &mut Engine) {
     let xp = player.stats.xp[PRAYER];
 
     client.if_button(1, BACKPACK, 0, bones);
-    engine.cycle();
+    engine.tick();
     assert_eq!(
         HarnessClient::game_messages(&client.packets()),
         [(0, "You dig a hole in the ground...".to_string())]
@@ -138,7 +138,7 @@ fn bury(engine: &mut Engine) {
         "not buried yet"
     );
 
-    engine.cycle();
+    engine.tick();
     assert_eq!(
         HarnessClient::game_messages(&client.packets()),
         [(0, "You bury the bones.".to_string())]
@@ -156,12 +156,12 @@ fn bury(engine: &mut Engine) {
 fn altar(engine: &mut Engine) {
     engine.harness_reset();
     let mut client = engine.harness_login_returning("prayer").expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, 3243, 0, 3210);
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.base_levels[PRAYER] = 20;
     player.stats.levels[PRAYER] = 3;
-    engine.cycle();
+    engine.tick();
     client.packets();
 
     assert_eq!(
@@ -181,7 +181,7 @@ fn altar(engine: &mut Engine) {
 fn pray(engine: &mut Engine, client: &mut HarnessClient) -> String {
     client.op_loc(1, 3243, 3206, TypeId::from_int(36972));
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
         if let Some((_, text)) = HarnessClient::game_messages(&client.packets()).pop() {
             return text;
         }
@@ -232,11 +232,11 @@ fn texts(packets: &[(u16, Vec<u8>)]) -> Vec<String> {
 fn prayer_player(engine: &mut Engine, name: &str, level: u16) -> HarnessClient {
     engine.harness_reset();
     let client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.base_levels[PRAYER] = level;
     player.stats.levels[PRAYER] = level;
-    engine.cycle();
+    engine.tick();
     client
 }
 
@@ -256,7 +256,7 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, slot: u16) -> Vec<(u16
     client.if_button(1, book(), slot, TypeId::NULL);
     let mut packets = Vec::new();
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
         packets.extend(client.packets());
     }
     packets
@@ -269,7 +269,7 @@ fn the_book_unlocks_the_ported_prayers() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("praybook").expect("login");
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         // The book offers Activate only while varc 181 (selecting quick
         // prayers) is 0; the client starts it at -1.
@@ -392,7 +392,7 @@ fn prayer_runs_out_with_2011s_message() {
         assert_eq!(active(engine, &client), 1 << PROTECT_FROM_MELEE.1);
         let mut said = Vec::new();
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             said.extend(HarnessClient::game_messages(&client.packets()));
         }
         let player = engine.harness_player(client.pid).unwrap();
@@ -508,7 +508,7 @@ fn sharp_eye_drains_a_point_every_twelve_seconds() {
         click(engine, &mut client, SHARP_EYE.0);
         let mut ticks = 0;
         while engine.harness_player(client.pid).unwrap().stats.levels[PRAYER] == 8 {
-            engine.cycle();
+            engine.tick();
             ticks += 1;
             assert!(ticks < 40, "never drained");
         }
@@ -519,7 +519,7 @@ fn sharp_eye_drains_a_point_every_twelve_seconds() {
         assert_eq!(ticks, 19);
         let start = ticks;
         while engine.harness_player(client.pid).unwrap().stats.levels[PRAYER] == 7 {
-            engine.cycle();
+            engine.tick();
             ticks += 1;
             assert!(ticks < 80, "never drained again");
         }
@@ -774,7 +774,7 @@ fn scattering_2011s_ashes_gives_prayer_xp() {
             engine.harness_reset();
             let mut client = engine.harness_login_returning("scatterer").expect("login");
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
             }
             client.packets();
             let player = engine.harness_player_mut(client.pid).unwrap();
@@ -783,7 +783,7 @@ fn scattering_2011s_ashes_gives_prayer_xp() {
 
             client.if_button(1, BACKPACK, 0, obj);
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
             }
             client.packets();
             let player = engine.harness_player(client.pid).unwrap();
@@ -815,19 +815,19 @@ fn falador_castle_s_altar_recharges_prayer() {
         let mut client = engine
             .harness_login_returning("whiteknight")
             .expect("login");
-        engine.cycle();
+        engine.tick();
         // On the rug in front of the altar (2x1 at 2982,3345, level 2).
         engine.harness_telejump(client.pid, 2982, 2, 3344);
         let player = engine.harness_player_mut(client.pid).unwrap();
         player.stats.base_levels[PRAYER] = 20;
         player.stats.levels[PRAYER] = 3;
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         client.op_loc(1, 2982, 3345, altar);
         let mut said = Vec::new();
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()
@@ -858,7 +858,7 @@ fn bones_bury_for_2011s_xp() {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("bonexp").expect("login");
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         for (name, xp) in [
@@ -891,7 +891,7 @@ fn bones_bury_for_2011s_xp() {
             client.if_button(1, BACKPACK, 0, obj);
             let mut said = Vec::new();
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
                 said.extend(HarnessClient::game_messages(&client.packets()));
             }
             // The xp adds up over the bones, so some of them level Prayer up
@@ -1270,8 +1270,8 @@ fn reading_a_prayer_scroll_unlocks_its_prayer() {
             assert_eq!(varp(engine, &client, flag), 0);
             client.packets();
             client.if_button(1, BACKPACK, 0, obj);
-            engine.cycle();
-            engine.cycle();
+            engine.tick();
+            engine.tick();
             let said = HarnessClient::game_messages(&client.packets());
             assert_eq!(varp(engine, &client, flag), 1, "{scroll}");
             assert!(
@@ -1375,7 +1375,7 @@ fn regen_ticks(engine: &mut Engine, client: &mut HarnessClient, slot: Option<u16
     let mut last = 30;
     let mut since = 0;
     for _ in 0..200 {
-        engine.cycle();
+        engine.tick();
         since += 1;
         let now = life::get(engine, client.pid);
         if now > last {

@@ -55,7 +55,7 @@ fn every_branch(engine: &mut Engine, npc: &str, varp: &str, value: i32) {
                 .harness_login_returning("lumbridge_visitor")
                 .expect("login");
             for _ in 0..10 {
-                engine.cycle();
+                engine.tick();
             }
             let (nid, x, z) = beside(engine, npc);
             engine.harness_telejump(client.pid, x, 0, z);
@@ -65,7 +65,7 @@ fn every_branch(engine: &mut Engine, npc: &str, varp: &str, value: i32) {
                 .vars
                 .set(varp_id.g2(), VarValue::Int(value));
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
             }
             client.packets();
             talk_to(&mut client, nid);

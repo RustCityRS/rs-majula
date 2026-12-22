@@ -37,7 +37,7 @@ flowchart TD
         MSQ[Mapsquare 64x64 tiles]
     end
     subgraph Sim["Per-tick Simulation"]
-        TICK[Tick / Cycle ~600ms]
+        TICK[Tick ~600ms]
         PHASE[13 ordered phases]
         VM[RuneScript VM]
         TRIG[Trigger -> Script]
@@ -143,10 +143,6 @@ engine. Zone = `pos >> 3`, mapsquare = `pos >> 6` (section 7).
 account cannot complete login on two worlds simultaneously; part of the three-flag login
 authorization handshake (section 24).
 
-**cycle** — One execution of `Engine::cycle` (`rs-engine/src/engine.rs:563`): the function
-that runs all 13 phases in order, advances `engine.clock` once, and returns a `bool`
-(`true` = fatal shutdown). One cycle = one **tick**. See *tick*, *phase*.
-
 ### D--H
 
 **Despawn** — One of two `EntityLifeTime` values (`= 1`, `rs-entity/src/lifetime.rs:8`).
@@ -172,7 +168,7 @@ runtime spawn. See *Respawn*, *Despawn*.
 
 **ether** — rs-engine's cross-world social/login bus. Each Rust world talks over a private
 loopback TCP socket to a local Elixir/OTP `rs-ether` sidecar; the sidecars form the actual
-distributed mesh. "Ether" is the 8th of 13 tick phases (`engine.rs:588`), draining the
+distributed mesh. "Ether" is the 8th of 13 tick phases (`core/tick.rs`), draining the
 inbound ether channel (friend/ignore updates, private messages, login checks). The outbound
 opcodes are `0..12`, inbound `128..133` (section 24).
 
@@ -288,11 +284,9 @@ Multiple nodes joined by the ether form a *cluster* (section 24, 25).
 processed in the third tick phase; their AI runs RuneScript triggers (hunt, mode, ai-spawn).
 
 **obj (ground object / item-on-ground)** — A dropped/spawned item lying on a tile (distinct
-from an *inventory item*, though both reference an `ObjType`). It bit-packs into a `u64`
-(coord, lifecycle bit, 16-bit id) plus side fields count/`receiver37`/reveal/`last_clock`
-(`rs-entity/src/obj.rs:5`). Public objs use `receiver = NO_RECEIVER` (`u64::MAX`). Visibility
-is clock-gated (`visible(clock)`, `obj.rs:91`). Identity within a zone is `oid()`
-(`obj.rs:108`). See *REVEAL_TICKS*.
+from an *inventory item*, though both reference an `ObjType`). Its packed `u128` stores the
+`Clock` of the next lifecycle transition. `Clock::MAX` means no transition is pending.
+See `rs-entity/src/obj.rs` and *REVEAL_TICKS*.
 
 **opcode** — A numeric instruction/message identifier. The term is overloaded across three
 spaces in this engine: (1) **RuneScript opcodes** — VM instructions in a dense `0..LAST=11000`
@@ -316,7 +310,7 @@ dispatch built by extending 16 sub-registries (section 11, 12).
 
 **phase** — One of the 13 ordered stages of a tick, executed in fixed order: **world, input,
 npcs, players, logouts, autosave, logins, ether, saves, zones, info, out, cleanup**
-(`rs-engine/src/engine.rs:582`). The ordering is dependency-driven: *mutate fully before
+(`rs-engine/src/core/tick.rs`). The ordering is dependency-driven: *mutate fully before
 observing, observe fully before transmitting*. Each phase is bracketed by the `phase!` macro
 for timing and `catch_unwind` panic isolation (section 5, 5b).
 
@@ -353,9 +347,8 @@ drained in fixed phase order (section 16).
 the client to load a new build-area window of mapsquares around the player. The engine
 recomputes the player's build-area zones and re-sends zone state on rebuild (section 8, 18).
 
-**REVEAL_TICKS** — The constant `100` (`rs-entity/src/obj.rs:5`): the number of ticks after
-which a privately-dropped obj becomes visible to all players (its `last_clock` reveal point).
-Drives the public/private visibility transition of ground objs.
+**REVEAL_TICKS** — The delay in ticks before an eligible private drop becomes public. The engine
+uses this `u32` duration (100 ticks) to compute the `Clock` for an `ObjReveal` event (`src/core/objs.rs`).
 
 **RuneScript** — The cache-compiled, stack-based scripting language that drives all game
 content (npc AI, item use, dialogue, quests). Programs are stored SoA (parallel `opcodes`/
@@ -402,11 +395,12 @@ continuation) — only on `Finished`/`Aborted` (section 11, 13).
 `Always` (banks/shops), `Never` (equipment/trade) (`rs-inv/src/lib.rs:3`). The `stackable`
 bool is passed *in* by the VM; `rs-inv` never reads the item cache itself (section 15).
 
-**tick** — One ~600ms heartbeat = one *cycle* of the single-threaded loop. Driven by a tokio
-`interval` with `MissedTickBehavior::Skip` (so a slow tick does not burst-catch-up) and a
-watch-channel-controlled clock rate (`rs-server/src/main.rs:696`). `engine.clock` is a `u64`
-monotonic counter advanced exactly once per tick; the published tick number is
-`engine.clock - 1`. See *cycle*, *phase*.
+**tick** — One call to `Engine::tick` (`rs-engine/src/core/tick.rs`). The scheduler runs it every 600 ms by
+default. After running the phases, the engine advances `engine.clock` once. This `rs_util::Clock` represents
+an absolute tick and wraps a `u32`. `TickStats::clock` holds the tick that just finished.
+
+**TickResult** — The outcome of `Engine::tick`. The driver runs another tick on `Continue`. It drains saves
+and recordings before exiting on `Fatal` (a phase panicked) or `Shutdown` (a scheduled reboot completed). See *phase*.
 
 **timer** — A scheduled RuneScript invocation owned by an entity. `rs-timer::ScriptTimer` has
 two lanes (`normal` + `soft`) of `FxHashMap<i32, TimedScript>` keyed by script id

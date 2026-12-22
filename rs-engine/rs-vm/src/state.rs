@@ -9,9 +9,9 @@ use rs_pack::cache::script::Script;
 use rs_pack::types::{LocAngle, LocLayer, LocShape};
 #[cfg(since_530)]
 use rs_util::RegionUid;
+use rs_util::{Clock, LocSerial, Nid, NpcUid, ObjSerial, PlayerUid};
 #[cfg(since_647)]
 use rs_util::{ControllerUid, Pid};
-use rs_util::{LocSerial, Nid, NpcUid, ObjSerial, PlayerUid};
 use rs_ver::TypeId;
 use std::any::type_name;
 use std::mem;
@@ -100,7 +100,7 @@ pub struct ScriptState {
 
     pub(crate) timespent: Option<Instant>,
 
-    pub execution_tick: u32,
+    pub execution_tick: Clock,
 }
 
 impl ScriptState {
@@ -208,7 +208,7 @@ impl ScriptState {
             obj_iterator: None,
             player_iterator: None,
             timespent: None,
-            execution_tick: 0,
+            execution_tick: Clock::ZERO,
         }
     }
 
@@ -377,7 +377,7 @@ impl ScriptState {
         self.obj_iterator = None;
         self.player_iterator = None;
         self.timespent = None;
-        self.execution_tick = 0;
+        self.execution_tick = Clock::ZERO;
 
         // -- Rebuild pointer bitset --
         self.sync_pointers();
@@ -1273,7 +1273,7 @@ pub enum TimerPriority {
 /// [`clock`](Self::clock). The timer persists until explicitly cancelled.
 #[derive(Debug)]
 pub struct TimedScript {
-    pub clock: u32,
+    pub clock: Clock,
     pub args: Option<Vec<ScriptArgument>>,
     pub script_id: i32,
     pub interval: u16,

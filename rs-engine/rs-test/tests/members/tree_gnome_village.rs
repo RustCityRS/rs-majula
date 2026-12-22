@@ -228,7 +228,7 @@ fn talk_near(
         let mut first: Vec<String> = Vec::new();
         let mut chat: Vec<String> = Vec::new();
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
             chat.extend(
@@ -261,7 +261,7 @@ fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
     client.send(ClientProt::IfButton1, &p.finish());
     let mut texts = Vec::new();
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         texts.extend(settexts(&client.packets()));
     }
     engine.harness_close_modal(client.pid);
@@ -322,7 +322,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -642,7 +642,7 @@ fn elkoy_leads_the_orb_to_the_king() {
             client.send(ClientProt::OpNpc3, &p.finish());
             let mut texts: Vec<String> = Vec::new();
             for _ in 0..8 {
-                engine.cycle();
+                engine.tick();
                 texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
             }
             assert!(
@@ -723,7 +723,7 @@ fn the_warlord_gives_up_the_orbs() {
                 p.p1_alt2(0).p2_alt3(nid.int());
                 client.send(ClientProt::OpNpc2, &p.finish());
             }
-            engine.cycle();
+            engine.tick();
             texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
             if held(engine, &client, "orbs_of_protection") > 0 {
                 break;
@@ -772,7 +772,7 @@ fn the_orbs_return_and_the_spirit_tree_wakes() {
             }
         }
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             t.texts
                 .extend(settexts(&packets).into_iter().map(|(_, t)| t));

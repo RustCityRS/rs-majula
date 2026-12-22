@@ -34,7 +34,7 @@ fn waiting(engine: &Engine, client: &HarnessClient) -> bool {
 
 fn tick(engine: &mut Engine, client: &mut HarnessClient) -> Vec<(u16, Vec<u8>)> {
     client.send(ClientProt::NoTimeout, &[]);
-    engine.cycle();
+    engine.tick();
     client.packets()
 }
 

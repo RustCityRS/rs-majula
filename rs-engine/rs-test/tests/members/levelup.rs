@@ -85,7 +85,7 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, com: i32) -> Vec<Strin
     client.if_button(1, com, 0xFFFF, TypeId::NULL);
     let mut said = Vec::new();
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -119,14 +119,14 @@ fn an_attack_level_opens_2011s_box_and_flashes_the_stat() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("leveller").expect("login");
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         engine.harness_add_xp(client.pid, ATTACK, LEVEL_2_XP);
         let (mut texts, mut said, mut played, mut sounds) =
             (Vec::new(), Vec::new(), Vec::new(), Vec::new());
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             texts.extend(settexts(&packets));
             said.extend(
@@ -169,7 +169,7 @@ fn an_attack_level_opens_2011s_box_and_flashes_the_stat() {
         // "Click here to continue" (740:3): RESUME_PAUSEBUTTON.
         client.resume_pausebutton(com("interface_740:close"), 0xFFFF);
         for _ in 0..2 {
-            engine.cycle();
+            engine.tick();
         }
         assert!(!is_open(engine, &client, LEVELUP), "the box closes");
 
@@ -225,23 +225,23 @@ fn level_99_says_well_done_and_fires_three_rockets_after_the_box() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("mastery").expect("login");
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         engine.harness_add_xp(client.pid, ATTACK, LEVEL_98_XP);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         continue_box(&mut client);
         for _ in 0..2 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
 
         engine.harness_add_xp(client.pid, ATTACK, LEVEL_99_XP - LEVEL_98_XP);
         let (mut said, mut sounds) = (Vec::new(), Vec::new());
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             said.extend(
                 HarnessClient::game_messages(&packets)
@@ -262,7 +262,7 @@ fn level_99_says_well_done_and_fires_three_rockets_after_the_box() {
         continue_box(&mut client);
         let (mut said, mut sounds) = (Vec::new(), Vec::new());
         for _ in 0..2 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             said.extend(
                 HarnessClient::game_messages(&packets)
@@ -300,24 +300,24 @@ fn from_level_50_a_level_plays_the_second_jingle() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("fifty").expect("login");
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         // Level 50 is 101,333 xp; level 49 is 92,224.
         engine.harness_add_xp(client.pid, ATTACK, 922_240);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.resume_pausebutton(com("interface_740:close"), 0xFFFF);
         for _ in 0..2 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
 
         engine.harness_add_xp(client.pid, ATTACK, 1_013_330 - 922_240);
         let mut played = Vec::new();
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
             played.extend(jingles(&client.packets()));
         }
         assert_eq!(played, [ADVANCE_ATTACK + 1], "advance attack2 at level 50");
@@ -333,26 +333,26 @@ fn ranged_and_defence_change_at_level_50_too() {
         for (name, stat, first) in [("fiftyr", 4, 57), ("fiftyd", 1, 37)] {
             engine.harness_reset();
             let mut client = engine.harness_login_returning(name).expect("login");
-            engine.cycle();
+            engine.tick();
             client.packets();
 
             engine.harness_add_xp(client.pid, stat, 922_240);
             let mut played = Vec::new();
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
                 played.extend(jingles(&client.packets()));
             }
             assert_eq!(played, [first], "the first jingle at level 49");
             client.resume_pausebutton(com("interface_740:close"), 0xFFFF);
             for _ in 0..2 {
-                engine.cycle();
+                engine.tick();
             }
             client.packets();
 
             engine.harness_add_xp(client.pid, stat, 1_013_330 - 922_240);
             let mut played = Vec::new();
             for _ in 0..3 {
-                engine.cycle();
+                engine.tick();
                 played.extend(jingles(&client.packets()));
             }
             assert_eq!(played, [first + 1], "the second jingle at level 50");
@@ -383,11 +383,11 @@ fn the_stat_flash_is_not_saved() {
 fn level_attack_up(engine: &mut Engine, client: &mut HarnessClient, xp: i32) {
     engine.harness_add_xp(client.pid, ATTACK, xp);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     continue_box(client);
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -409,7 +409,7 @@ fn the_level_up_scroll_and_guide_buttons_answer() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("scrollbtns").expect("login");
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         level_attack_up(engine, &mut client, LEVEL_2_XP);
@@ -505,7 +505,7 @@ fn level_woodcutting(
     engine.harness_add_xp(client.pid, WOODCUTTING, xp);
     let (mut said, mut sent) = (Vec::new(), Vec::new());
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         said.extend(
             HarnessClient::game_messages(&packets)
@@ -522,7 +522,7 @@ fn level_woodcutting(
     assert!(is_open(engine, client, LEVELUP), "the level-up box");
     continue_box(client);
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     (said, sent)
@@ -555,7 +555,7 @@ fn read_woodcutting_scroll(engine: &mut Engine, client: &mut HarnessClient) {
         "woodcutting's flash (bit 17) stops"
     );
     engine.harness_close_modal(client.pid);
-    engine.cycle();
+    engine.tick();
     client.packets();
 }
 
@@ -570,7 +570,7 @@ fn a_level_up_sends_the_scroll_the_level_before_it() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("lumberjack").expect("login");
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         let (said, sent) = level_woodcutting(engine, &mut client, 1, 8);
@@ -607,7 +607,7 @@ fn level_ups_before_the_scroll_is_read_count_from_the_first() {
         let mut client = engine
             .harness_login_returning("lumberjack2")
             .expect("login");
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         level_woodcutting(engine, &mut client, 1, 8);

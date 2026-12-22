@@ -103,23 +103,23 @@ fn visitor(engine: &mut Engine, name: &str, (x, z): (u16, u16)) -> HarnessClient
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     // Draynor jail's guards hunt every player.
     world::calm(engine, x, z, 14);
     engine.harness_telejump(client.pid, x, 0, z);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
 }
 
-/// Cycles `ticks` times: the game messages said.
+/// Advances the engine `ticks` times: the game messages said.
 fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
@@ -225,7 +225,7 @@ fn prince_alis_cell_door_opens_with_the_key_once_keli_is_gone() {
         let (nid, x, z) = beside_keli(engine);
         engine.harness_telejump(client.pid, x, 0, z);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         client.op_npc_t(nid, rs_test::names::BACKPACK, 1, rope);
@@ -238,7 +238,7 @@ fn prince_alis_cell_door_opens_with_the_key_once_keli_is_gone() {
 
         engine.harness_telejump(client.pid, ALI_CORRIDOR.0, 0, ALI_CORRIDOR.1);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         let said = ali_door(engine, &mut client, Some(0));

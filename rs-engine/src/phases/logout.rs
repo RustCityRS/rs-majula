@@ -47,7 +47,7 @@ pub(crate) const TIMEOUT_NO_RESPONSE: u32 = 100;
 const TIMEOUT_NO_INPUT: u32 = 500;
 
 impl Engine {
-    /// Processes the logout phase of the engine tick cycle.
+    /// Processes the logout phase of the engine tick.
     ///
     /// Iterates over every active player and handles pending disconnection
     /// or voluntary logout:
@@ -83,7 +83,7 @@ impl Engine {
     ///
     /// # Call Stack
     ///
-    /// **Called by:** `Engine::cycle`
+    /// **Called by:** `Engine::tick`
     /// **Calls:** `remove_player`, `runescript_vm_execute`, `extract_profile`,
     ///   `save_binary`
     pub(crate) fn logouts(&mut self) {

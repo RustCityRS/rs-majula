@@ -2,7 +2,7 @@
 //!
 //! Each case clicks Chop down as the client does (OPLOC1, `p2_alt1(z) p2_alt1(loc)
 //! p1(ctrl) p2_alt2(x)`) from a walkable tile near the tree, with a hatchet
-//! in the backpack, and cycles until the tree gives.
+//! in the backpack, and advances the engine until the tree gives.
 //!
 //! - 289 names the logs it gives ("You get some oak logs.").
 //! - A 2011 willow (Edgeville's, `willow_2210`; 289's willow id is a Target in
@@ -188,7 +188,7 @@ fn the_updated_oak_and_yew_fall_to_their_stumps() {
 
             engine.harness_reset();
             let mut client = engine.harness_login_returning("feller").expect("login");
-            engine.cycle();
+            engine.tick();
             let ty = engine.cache.locs.get_by_id(tree).expect("loc type");
             let (w, l) = (ty.width.max(1) as i32, ty.length.max(1) as i32);
             let (sx, sz) = (0..w)
@@ -216,7 +216,7 @@ fn the_updated_oak_and_yew_fall_to_their_stumps() {
                 player.stats.xp[stat] = 130_344_310;
             }
             rs_test::life::set(player, 99 * rs_test::life::SCALE);
-            engine.cycle();
+            engine.tick();
             client.packets();
             let _ = engine.script_errors.take();
 
@@ -232,7 +232,7 @@ fn the_updated_oak_and_yew_fall_to_their_stumps() {
                 if tick % 400 == 399 {
                     client.op_loc(1, x, z, tree);
                 }
-                engine.cycle();
+                engine.tick();
                 said.extend(
                     HarnessClient::game_messages(&client.packets())
                         .into_iter()
@@ -297,7 +297,7 @@ fn chop(case: Chop) {
         let mut client = engine
             .harness_login_returning(&format!("chopper{tree}"))
             .expect("login");
-        engine.cycle();
+        engine.tick();
         // A tile along a side of the tree with no loc or blocked floor.
         let ty = engine.cache.locs.get_by_id(tree).expect("loc type");
         let (w, l) = (ty.width.max(1) as i32, ty.length.max(1) as i32);
@@ -321,7 +321,7 @@ fn chop(case: Chop) {
         player.stats.levels[WOODCUTTING] = case.level;
         player.stats.base_levels[WOODCUTTING] = case.level;
         let xp = player.stats.xp[WOODCUTTING];
-        engine.cycle();
+        engine.tick();
         client.packets();
 
         client.op_loc(1, x, z, tree);
@@ -334,7 +334,7 @@ fn chop(case: Chop) {
             if tick % 20 == 19 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
-            engine.cycle();
+            engine.tick();
             said.extend(
                 HarnessClient::game_messages(&client.packets())
                     .into_iter()

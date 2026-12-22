@@ -72,7 +72,7 @@ fn picks_grain(engine: &mut Engine, name: &str, x: u16, z: u16) {
     let (sx, sz) = world::beside(0, x, z).expect("a walkable tile beside the wheat");
     engine.harness_telejump(client.pid, sx, 0, sz);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     assert!(loc_at(engine, name, x, z), "{name} stands at {x},{z}");
     client.packets();
@@ -81,7 +81,7 @@ fn picks_grain(engine: &mut Engine, name: &str, x: u16, z: u16) {
     client.op_loc(2, x, z, loc_id(engine, name));
     let mut told = Vec::new();
     for _ in 0..8 {
-        engine.cycle();
+        engine.tick();
         told.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()

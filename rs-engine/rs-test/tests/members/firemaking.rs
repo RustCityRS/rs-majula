@@ -87,7 +87,7 @@ fn lighter(
 ) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     engine.harness_telejump(client.pid, at.0, 0, at.1);
     let tinderbox = obj(engine, "tinderbox");
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -99,7 +99,7 @@ fn lighter(
     for (i, (item, count)) in items.iter().enumerate() {
         backpack.set(i as u16 + 1, *item, *count);
     }
-    engine.cycle();
+    engine.tick();
     client.packets();
     client
 }
@@ -116,7 +116,7 @@ fn slot(engine: &Engine, client: &HarnessClient, slot: u16) -> Option<(TypeId, u
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
     let mut said = Vec::new();
     for _ in 0..n {
-        engine.cycle();
+        engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
                 .into_iter()
