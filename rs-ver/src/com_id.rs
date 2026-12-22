@@ -23,8 +23,14 @@ impl ComId {
         self.0
     }
 
+    #[cfg(before_530)]
     pub const fn int(self) -> i32 {
         self.0 as i32
+    }
+
+    #[cfg(since_530)]
+    pub const fn int(self) -> i32 {
+        self.0
     }
 
     #[cfg(since_530)]
