@@ -35,7 +35,7 @@ use rs_protocol::network::game::server::update_inv_partial::UpdateInvPartial;
 use rs_protocol::network::game::server::update_runweight::UpdateRunWeight;
 use rs_protocol::network::game::server_prot_message::ServerProtMessageInfo;
 use rs_protocol::network::game::zone_prot::ZoneProt;
-use rs_ver::TypeId;
+use rs_ver::{ComId, TypeId};
 
 // ---------------------------------------------------------------------------
 // Client `Packet` reader port. Line-for-line from the deob-647 client.
@@ -422,7 +422,7 @@ fn if_setcolour_matches_client() {
     use rs_protocol::network::game::server::if_setcolour::IfSetColour;
     let hash = (548i32 << 16) | 42;
     let bytes = encode(&IfSetColour {
-        com: hash,
+        com: ComId::new(hash),
         colour: 0x7ABC,
     });
     let mut p = ClientPacket::new(&bytes);
@@ -528,7 +528,7 @@ fn if_setgraphic_matches_client() {
     use rs_protocol::network::game::server::if_setgraphic::IfSetGraphic;
     let hash = (178i32 << 16) | 79;
     let bytes = encode(&IfSetGraphic {
-        com: hash,
+        com: ComId::new(hash),
         graphic: TypeId::new(2379),
     });
     let mut p = ClientPacket::new(&bytes);
@@ -545,7 +545,7 @@ fn if_setposition_matches_client() {
     use rs_protocol::network::game::server::if_setposition::IfSetPosition;
     let hash = (548i32 << 16) | 42;
     let bytes = encode(&IfSetPosition {
-        com: hash,
+        com: ComId::new(hash),
         x: 120,
         y: 250,
     });
@@ -951,7 +951,7 @@ fn text_carries_2011_markup() {
     use rs_protocol::network::game::server::message_game::MessageGame;
 
     let settext = IfSetText {
-        com: 275 << 16 | 2,
+        com: ComId::new(275 << 16 | 2),
         text: "@dre@Cook@dbl@'s Assistant",
     };
     let bytes = encode(&settext);

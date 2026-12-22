@@ -15,10 +15,7 @@ use rs_vm::{ComId, ScriptError};
 #[cfg(before_647)]
 impl ClientGameHandler for OpPlayerU {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
-        #[cfg(before_530)]
         let com = self.com.into();
-        #[cfg(since_530)]
-        let com = self.com;
         handle(self.pid, com, self.slot, self.obj.g2(), active)
     }
 }

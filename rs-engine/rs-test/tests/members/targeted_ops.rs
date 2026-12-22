@@ -167,7 +167,7 @@ fn aiming(engine: &Engine, pid: u16, com: i32, tile: CoordGrid) -> bool {
     let player = engine.harness_player(pid).unwrap();
     matches!(player.interaction.target, Some(InteractionTarget::Coord { coord }) if coord == tile)
         && player.interaction.target_op == Some(ServerTriggerType::ApCoordT as u8)
-        && player.interaction.target_subject_com == Some(com)
+        && player.interaction.target_subject_com == Some(com.into())
         && player.last_coord == Some(tile)
 }
 
@@ -391,7 +391,7 @@ fn spell_on_npc(engine: &mut Engine) {
     );
     assert_eq!(
         player.interaction.target_subject_com,
-        Some(wind_strike),
+        Some(wind_strike.into()),
         "keyed on the spell's whole component hash"
     );
     assert_eq!(player.last_use_item, None, "a spell is not a used item");
@@ -430,7 +430,7 @@ fn item_on_player(engine: &mut Engine) {
     );
     assert_eq!(
         player.interaction.target_subject_com,
-        Some(tinderbox.int()),
+        Some(tinderbox.int().into()),
         "keyed on the used item"
     );
 }

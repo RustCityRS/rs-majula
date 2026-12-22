@@ -426,38 +426,25 @@ pub struct ActivePlayer {
     pub(crate) last_link: Option<u32>,
     #[cfg(since_647)]
     pub client_session: i64,
-    /// Rev-647: the Grand Exchange slots, loaded with the save and kept
-    /// since (see [`crate::stockmarket`]).
     #[cfg(all(since_647, before_742))]
     pub stockmarket: [crate::stockmarket::StockSlot; crate::stockmarket::SLOTS],
-    /// Rev-647: the slots changed since the last save.
     #[cfg(all(since_647, before_742))]
     pub(crate) stockmarket_save: bool,
-    /// Rev-647: the book's copy of the slots, and the player's steps it has
-    /// not applied ([`crate::stockmarket::StockBook`]); `stockmarket` is
-    /// what they show.
     #[cfg(all(since_647, before_742))]
     pub stockmarket_book: crate::stockmarket::StockBook,
-    /// Rev-647: the tick a script last opened the count dialog itself, with
-    /// its own prompt (`runclientscript(meslayer_mode7(...))`). A
-    /// `p_countdialog` that tick only waits for the number, as
-    /// `p_stringdialog` does, and does not reopen the box as "Enter amount:".
     #[cfg(since_647)]
     pub(crate) count_prompt_tick: Option<u32>,
     #[cfg(all(since_530, before_647))]
     verify: Cell<u16>,
 }
 
-/// The interface a component is on. From 647 a component is addressed as
+/// The interface a component is on. From 530 a component is addressed as
 /// `interface << 16 | component`, so that is the hash's high half.
 fn root_layer(com: ComId) -> Option<i32> {
     #[cfg(before_530)]
-    let root = engine()
-        .interfaces()
-        .get_by_id(com as u16)
-        .map(|i| i.root_layer);
+    let root = engine().interfaces().get_by_id(com).map(|i| i.root_layer);
     #[cfg(since_530)]
-    let root = Some(com >> 16);
+    let root = Some(com.int() >> 16);
     root
 }
 
@@ -470,7 +457,7 @@ fn inv_key(com: ComId) -> i32 {
         .interfaces()
         .get_by_id(com)
         .is_some_and(|c| c.iop.is_some());
-    if inventory { com } else { -1 }
+    if inventory { com.int() } else { -1 }
 }
 
 /// The 530 hit type (0 block, 1 damage, 2 poison, 3 disease) that draws a
@@ -1512,13 +1499,7 @@ impl ActivePlayer {
     }
 
     /// Sets the animation playing on an interface component.
-    pub fn if_setanim(&mut self, com: i32, seq: TypeId) {
-        #[cfg(before_530)]
-        self.write(IfSetAnim {
-            com: com as u16,
-            seq,
-        });
-        #[cfg(since_530)]
+    pub fn if_setanim(&mut self, com: ComId, seq: TypeId) {
         self.write(IfSetAnim {
             com,
             seq,
@@ -1528,13 +1509,7 @@ impl ActivePlayer {
     }
 
     /// Sets the color of an interface component.
-    pub fn if_setcolour(&mut self, com: i32, colour: u16) {
-        #[cfg(before_530)]
-        self.write(IfSetColour {
-            com: com as u16,
-            colour,
-        });
-        #[cfg(since_530)]
+    pub fn if_setcolour(&mut self, com: ComId, colour: u16) {
         self.write(IfSetColour {
             com,
             colour,
@@ -1544,29 +1519,17 @@ impl ActivePlayer {
     }
 
     /// Sets the visibility of an interface component.
-    pub fn if_sethide(&mut self, com: i32, hide: bool) {
-        #[cfg(before_530)]
-        self.write(IfSetHide {
-            com: com as u16,
-            hide,
-        });
-        #[cfg(since_530)]
+    pub fn if_sethide(&mut self, com: ComId, hide: bool) {
         self.write(IfSetHide {
             com,
-            hidden: hide,
+            hide,
             #[cfg(all(since_530, before_647))]
             verify: self.next_verify(),
         });
     }
 
     /// Sets the model displayed on an interface component.
-    pub fn if_setmodel(&mut self, com: i32, model: TypeId) {
-        #[cfg(before_530)]
-        self.write(IfSetModel {
-            com: com as u16,
-            model,
-        });
-        #[cfg(since_530)]
+    pub fn if_setmodel(&mut self, com: ComId, model: TypeId) {
         self.write(IfSetModel {
             com,
             model,
@@ -1577,18 +1540,12 @@ impl ActivePlayer {
 
     /// Sets the graphic (a sprite) displayed on an interface component.
     #[cfg(since_647)]
-    pub fn if_setgraphic(&mut self, com: i32, graphic: TypeId) {
+    pub fn if_setgraphic(&mut self, com: ComId, graphic: TypeId) {
         self.write(IfSetGraphic { com, graphic });
     }
 
     /// Sets an NPC head model on an interface component.
-    pub fn if_setnpchead(&mut self, com: i32, npc: TypeId) {
-        #[cfg(before_530)]
-        self.write(IfSetNpcHead {
-            com: com as u16,
-            npc,
-        });
-        #[cfg(since_530)]
+    pub fn if_setnpchead(&mut self, com: ComId, npc: TypeId) {
         self.write(IfSetNpcHead {
             com,
             npc,
@@ -1598,14 +1555,9 @@ impl ActivePlayer {
     }
 
     /// Sets an item model on an interface component with a given zoom scale.
-    pub fn if_setobject(&mut self, com: i32, obj: TypeId, scale: i32) {
+    pub fn if_setobject(&mut self, com: ComId, obj: TypeId, scale: i32) {
         #[cfg(before_530)]
-        self.write(IfSetObject {
-            com: com as u16,
-            obj,
-            scale: scale as u16,
-        });
-        #[cfg(since_530)]
+        let scale = scale as u16;
         self.write(IfSetObject {
             com,
             obj,
@@ -1616,10 +1568,7 @@ impl ActivePlayer {
     }
 
     /// Sets the local player's head model on an interface component.
-    pub fn if_setplayerhead(&mut self, com: i32) {
-        #[cfg(before_530)]
-        self.write(IfSetPlayerHead { com: com as u16 });
-        #[cfg(since_530)]
+    pub fn if_setplayerhead(&mut self, com: ComId) {
         self.write(IfSetPlayerHead {
             com,
             #[cfg(all(since_530, before_647))]
@@ -1628,14 +1577,7 @@ impl ActivePlayer {
     }
 
     /// Sets the position of an interface component.
-    pub fn if_setposition(&mut self, com: i32, x: u16, y: u16) {
-        #[cfg(before_530)]
-        self.write(IfSetPosition {
-            com: com as u16,
-            x,
-            y,
-        });
-        #[cfg(since_530)]
+    pub fn if_setposition(&mut self, com: ComId, x: u16, y: u16) {
         self.write(IfSetPosition {
             com,
             x,
@@ -1647,10 +1589,7 @@ impl ActivePlayer {
 
     /// Sets the scrollbar position on an interface component.
     #[cfg(since_245_2)]
-    pub fn if_setscrollpos(&mut self, com: i32, y: u16) {
-        #[cfg(before_530)]
-        self.write(IfSetScrollPos { com: com as u16, y });
-        #[cfg(since_530)]
+    pub fn if_setscrollpos(&mut self, com: ComId, y: u16) {
         self.write(IfSetScrollPos {
             com,
             y,
@@ -1660,28 +1599,28 @@ impl ActivePlayer {
     }
 
     /// Opens an overlay interface over the game view (a minigame's timer, the
-    /// wilderness level), or with `u16::MAX` (`null`) closes the one open.
+    /// wilderness level), or with `TypeId::NULL` closes the one open.
     ///
     /// Rev-647 mounts it with IF_OPENSUB on the toplevel's full-size overlay
     /// slot (`mainoverlay`, 548:7 fixed and 746:6 resizable), as type 1: an
     /// overlay is no modal, and stays while the player walks and talks.
     #[cfg(since_244)]
-    pub fn if_openoverlay(&mut self, com: u16) {
+    pub fn if_openoverlay(&mut self, interface: TypeId) {
         #[cfg(before_530)]
-        self.write(IfOpenOverlay { com });
+        self.write(IfOpenOverlay { interface });
         #[cfg(since_530)]
         {
             let Some(parent) = engine().layout.overlay_slot(self.player.toplevel) else {
                 warn!(
-                    "if_openoverlay({com}): toplevel {} has no overlay slot",
+                    "if_openoverlay({interface}): toplevel {} has no overlay slot",
                     self.player.toplevel
                 );
                 return;
             };
-            if com == u16::MAX {
+            if interface.is_null() {
                 self.if_close_sub(parent);
             } else {
-                self.if_open_sub(com, parent, 1);
+                self.if_open_sub(interface.g2(), parent, 1);
             }
         }
     }
@@ -1717,36 +1656,36 @@ impl ActivePlayer {
 
     /// Recolors an interface component model, remapping `src` color to `dst`.
     #[cfg(before_244)]
-    pub fn if_setrecol(&mut self, com: u16, src: u16, dst: u16) {
+    pub fn if_setrecol(&mut self, com: ComId, src: u16, dst: u16) {
         self.write(IfSetRecol { com, src, dst });
     }
 
-    /// Assigns an interface component to a tab slot on the client. 530 has no
+    /// Assigns an interface to a tab slot on the client. 530 has no
     /// tab packet: the panel mounts on the gameframe's `side<tab>`, and a null
     /// one closes it, which hides the tab's stone.
-    pub fn if_settab(&mut self, com: u16, tab: u8) {
+    pub fn if_settab(&mut self, interface: TypeId, tab: u8) {
         #[cfg(before_530)]
-        self.write(IfSetTab { com, tab });
+        self.write(IfSetTab { interface, tab });
         #[cfg(all(since_530, before_647))]
         {
             let Some(parent) = engine().layout.tab_slot(self.player.frame_toplevel, tab) else {
                 warn!(
-                    "if_settab({com}, {tab}): toplevel {} has no side{tab}",
+                    "if_settab({interface}, {tab}): toplevel {} has no side{tab}",
                     self.player.frame_toplevel
                 );
                 return;
             };
-            if com == u16::MAX {
+            if interface.is_null() {
                 self.if_close_sub(parent);
             } else {
                 let kind = self.player.sub_kind(parent);
-                self.if_open_sub(com, parent, kind);
+                self.if_open_sub(interface.g2(), parent, kind);
             }
         }
         // TODO(647): rev-647 has no tab packets — tabs are laid out via
         // IF_OPENSUB by content (interface milestone).
         #[cfg(since_647)]
-        let _ = (com, tab);
+        let _ = (interface, tab);
     }
 
     /// Switches the client's currently selected (active) tab. 2011's client
@@ -1760,13 +1699,7 @@ impl ActivePlayer {
     }
 
     /// Sets the text content of an interface component.
-    pub fn if_settext(&mut self, com: i32, text: &str) {
-        #[cfg(before_530)]
-        self.write(IfSetText {
-            com: com as u16,
-            text,
-        });
-        #[cfg(since_530)]
+    pub fn if_settext(&mut self, com: ComId, text: &str) {
         self.write(IfSetText {
             com,
             text,
@@ -2177,11 +2110,11 @@ impl ActivePlayer {
         #[cfg(before_530)]
         let name = engine()
             .interfaces()
-            .get_by_id(com as u16)
+            .get_by_id(com)
             .and_then(|i| i.com_name.as_deref())
             .map_or_else(|| Cow::Owned(format!("component {com}")), Cow::Borrowed);
         #[cfg(since_530)]
-        let name = engine().layout.component_name(com);
+        let name = engine().layout.component_name(com.int());
         name
     }
 
@@ -3040,7 +2973,7 @@ impl ActivePlayer {
     /// Tells the client to stop expecting inventory updates for a component.
     pub fn update_inv_stop_transmit(&mut self, com: ComId) {
         #[cfg(before_530)]
-        self.write(UpdateInvStopTransmit { com: com as u16 });
+        self.write(UpdateInvStopTransmit { com: com.raw() });
         // TODO(647): port with the inventory milestone — no rev-647
         // stop-transmit packet is modelled yet.
         #[cfg(since_530)]
@@ -3176,11 +3109,7 @@ impl ActivePlayer {
             let has_dirty = !inv.dirty_slots.is_empty();
             // Before 647 first sight is per component; from 647 it is per inv
             // (below), so the per-component scratch payload is never built.
-            #[cfg(before_530)]
-            let any_first_seen = coms
-                .iter()
-                .any(|&c| !self.player.inv_first_seen.contains(&(c as u16)));
-            #[cfg(all(since_530, before_647))]
+            #[cfg(before_647)]
             let any_first_seen = coms.iter().any(|c| !self.player.inv_first_seen.contains(c));
             #[cfg(since_647)]
             let any_first_seen = false;
@@ -3229,13 +3158,12 @@ impl ActivePlayer {
             }
             #[cfg(before_530)]
             for &com in coms {
-                let com = com as u16;
                 if !self.player.inv_first_seen.contains(&com) {
-                    FULL.with_borrow(|f| self.update_inv_full(com, f));
+                    FULL.with_borrow(|f| self.update_inv_full(com.raw(), f));
                     self.player.inv_first_seen.insert(com);
                     any_full = true;
                 } else if has_dirty {
-                    PARTIAL.with_borrow(|p| self.update_inv_partial(com, p));
+                    PARTIAL.with_borrow(|p| self.update_inv_partial(com.raw(), p));
                 }
             }
             #[cfg(all(since_530, before_647))]
@@ -3345,7 +3273,6 @@ impl ActivePlayer {
             }
             #[cfg(before_530)]
             {
-                let com = com as u16;
                 let first_seen = !self.player.inv_first_seen.contains(&com);
                 let has_dirty = !inv.dirty_slots.is_empty();
                 if first_seen {
@@ -3365,10 +3292,10 @@ impl ActivePlayer {
                 }
                 // `source`'s borrow ends above, so borrowing `self` mutably is now safe.
                 if first_seen {
-                    FULL.with_borrow(|f| self.update_inv_full(com, f));
+                    FULL.with_borrow(|f| self.update_inv_full(com.raw(), f));
                     self.player.inv_first_seen.insert(com);
                 } else if has_dirty {
-                    PARTIAL.with_borrow(|p| self.update_inv_partial(com, p));
+                    PARTIAL.with_borrow(|p| self.update_inv_partial(com.raw(), p));
                 }
             }
         }
@@ -3451,21 +3378,21 @@ impl ActivePlayer {
         }
     }
 
-    /// Assigns an interface component to a tab slot and sends the update to
+    /// Assigns an interface to a tab slot and sends the update to
     /// the client.
     ///
     /// # Arguments
-    /// * `com` - The interface component ID.
+    /// * `interface` - The interface ID.
     /// * `tab` - The tab index (0-based). Out-of-range values are ignored.
     ///
     /// # Side Effects
     /// * Updates `player.tabs[tab]` and sends an `if_settab` packet.
-    pub fn set_tab(&mut self, com: u16, tab: u8) {
+    pub fn set_tab(&mut self, interface: TypeId, tab: u8) {
         if (tab as usize) >= self.player.tabs.len() {
             return;
         }
-        self.player.tabs[tab as usize] = Some(com);
-        self.if_settab(com, tab);
+        self.player.tabs[tab as usize] = Some(interface);
+        self.if_settab(interface, tab);
     }
 
     /// Re-sends all tab assignments to the client.

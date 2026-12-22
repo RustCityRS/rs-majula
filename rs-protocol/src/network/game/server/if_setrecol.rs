@@ -1,28 +1,24 @@
-#[cfg(any(before_244, since_647))]
 use crate::network::game::server::ServerProtMessage;
-#[cfg(any(before_244, since_647))]
 use crate::network::game::server_prot::ServerProt;
-#[cfg(any(before_244, since_647))]
 use crate::network::game::server_prot_message::ServerProtMessageInfo;
-#[cfg(any(before_244, since_647))]
 use crate::network::game::server_prot_priority::ServerProtPriority;
-#[cfg(any(before_244, since_647))]
 use rs_io::{Packet, PacketFrame};
-#[cfg(any(before_244, since_647))]
 use rs_protocol_macros::server_prot;
+use rs_ver::ComId;
 
-#[cfg(before_244)]
 #[server_prot(IfSetRecol, Buffered, Fixed)]
 pub struct IfSetRecol {
-    pub com: u16,
+    pub com: ComId,
     pub src: u16,
     pub dst: u16,
+    #[cfg(since_647)]
+    pub slot: u8,
 }
 
 #[cfg(before_244)]
 impl ServerProtMessage for IfSetRecol {
     fn encode(&self, buf: &mut Packet) {
-        buf.p2(self.com);
+        buf.p2(self.com.raw());
         buf.p2(self.src);
         buf.p2(self.dst);
     }
@@ -32,29 +28,28 @@ impl ServerProtMessage for IfSetRecol {
     }
 }
 
-#[cfg(since_647)]
-#[server_prot(IfSetRecol, Buffered, Fixed)]
-pub struct IfSetRecol {
-    pub com: i32,
-    pub src: u16,
-    pub dst: u16,
-    pub slot: u8,
-}
-
-#[cfg(since_647)]
+#[cfg(all(since_647, before_742))]
 impl ServerProtMessage for IfSetRecol {
-    #[cfg(before_742)]
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.slot);
         buf.p2(self.src);
         buf.p2(self.dst);
-        buf.p4(self.com);
+        buf.p4(self.com.raw());
     }
 
-    #[cfg(since_742)]
+    fn sizeof(&self) -> usize {
+        size_of_val(&self.com)
+            + size_of_val(&self.src)
+            + size_of_val(&self.dst)
+            + size_of_val(&self.slot)
+    }
+}
+
+#[cfg(since_742)]
+impl ServerProtMessage for IfSetRecol {
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.dst);
-        buf.p4(self.com);
+        buf.p4(self.com.raw());
         buf.p1(self.slot);
         buf.p2(self.src);
     }

@@ -888,7 +888,7 @@ pub struct ScriptFault {
 /// The session owns variable storage and sends changes to its client.
 pub trait ScriptVars {
     /// A missing entry reads as the type's default in a sparse session.
-    fn stored_varp(&self, id: u16) -> Option<&VarValue>;
+    fn stored_varp(&self, id: TypeId) -> Option<&VarValue>;
 
     /// Writes a player variable (varp) and optionally transmits the change to
     /// the client.
@@ -897,25 +897,25 @@ pub trait ScriptVars {
     /// * `id` - The varp definition ID.
     /// * `value` - The new value to set.
     /// * `transmit` - Whether to send the update to the client immediately.
-    fn set_var(&mut self, id: u16, value: VarValue, transmit: bool);
+    fn set_var(&mut self, id: TypeId, value: VarValue, transmit: bool);
 
     /// Rev-647: transmits a client variable (varc).
     #[cfg(since_530)]
-    fn sendvarc(&mut self, id: u16, val: i32);
+    fn sendvarc(&mut self, id: TypeId, val: i32);
 
     /// Rev-647: transmits a string client variable (varc string).
     #[cfg(since_530)]
-    fn sendvarc_str(&mut self, id: u16, val: &str);
+    fn sendvarc_str(&mut self, id: TypeId, val: &str);
 
     /// Rev-647: the value last transmitted for a client variable, or its
     /// type's default if none.
     #[cfg(since_530)]
-    fn varc(&self, id: u16) -> i32;
+    fn varc(&self, id: TypeId) -> i32;
 
     /// Rev-647: the value last transmitted for a string client variable, empty
     /// if none.
     #[cfg(since_530)]
-    fn varc_str(&self, id: u16) -> &str;
+    fn varc_str(&self, id: TypeId) -> &str;
 }
 
 /// Player-level operations available to the script VM.

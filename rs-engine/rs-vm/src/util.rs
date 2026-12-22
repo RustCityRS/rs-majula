@@ -2,7 +2,7 @@
 use crate::engine::ProjAnimHalfsq;
 use crate::engine::{ScriptEngine, ScriptNpc, ScriptPlayer, engine, engine_mut};
 use crate::state::{LocRef, ObjRef, ScriptState};
-use crate::{ComId, NpcUid, ObjSerial, PlayerUid, Result, ScriptError};
+use crate::{NpcUid, ObjSerial, PlayerUid, Result, ScriptError};
 use rs_grid::CoordGrid;
 use rs_inv::{Inventory, Item, STACK_LIMIT, StackMode};
 use rs_pack::ParamValue;
@@ -611,16 +611,6 @@ pub(crate) fn teleport_allowed<E: ScriptEngine + 'static>(
         player.invalid_teleport();
     }
     allowed
-}
-
-/// Pops an interface component. Before 530 it is the component's own id,
-/// which must fit a `u16`.
-pub(crate) fn pop_com(state: &mut ScriptState) -> Result<ComId> {
-    #[cfg(before_530)]
-    let com = ComId::from(state.pop_int_as::<u16>()?);
-    #[cfg(since_530)]
-    let com = state.pop_int();
-    Ok(com)
 }
 
 pub(crate) fn pop_coord(state: &mut ScriptState) -> Result<CoordGrid> {

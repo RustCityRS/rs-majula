@@ -14,12 +14,13 @@ use rs_vm::ScriptError;
 #[cfg(all(since_530, before_647))]
 impl ClientGameHandler for IfButtonT {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
-        let obj = obj_at(active, self.com2, self.slot2);
+        let (com, com2) = (self.com.into(), self.com2.into());
+        let obj = obj_at(active, com2, self.slot2);
         opheldt::handle(
-            self.com2,
+            com2,
             self.slot2,
             obj,
-            self.com,
+            com,
             self.slot,
             action_target::COMPONENT,
             active,
@@ -30,16 +31,17 @@ impl ClientGameHandler for IfButtonT {
 #[cfg(since_647)]
 impl ClientGameHandler for IfButtonT {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
-        if transmitted_inv(active, self.com).is_some() {
+        let (com, com2) = (self.com.into(), self.com2.into());
+        if transmitted_inv(active, com).is_some() {
             opheldu::handle(
-                self.com2, self.slot2, self.obj2, self.com, self.slot, self.obj, active,
+                com2, self.slot2, self.obj2, com, self.slot, self.obj, active,
             )
         } else if self.obj.is_null() {
             opheldt::handle(
-                self.com2,
+                com2,
                 self.slot2,
                 self.obj2,
-                self.com,
+                com,
                 self.slot,
                 action_target::HELD,
                 active,

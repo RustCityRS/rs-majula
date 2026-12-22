@@ -8,12 +8,13 @@ use rs_ver::TypeId;
 use rs_vm::engine::ScriptVars;
 
 impl ScriptVars for LobbySession<'_> {
-    fn stored_varp(&self, id: u16) -> Option<&VarValue> {
+    fn stored_varp(&self, id: TypeId) -> Option<&VarValue> {
         self.player.varps.get(&id)
     }
 
-    fn set_var(&mut self, id: u16, value: VarValue, transmit: bool) {
+    fn set_var(&mut self, id: TypeId, value: VarValue, transmit: bool) {
         if transmit {
+            let id = id.g2();
             let val = value.as_int();
             if VarpSmall::fits(val) {
                 self.player.handle.write(VarpSmall { id, val: val as u8 });
@@ -24,17 +25,18 @@ impl ScriptVars for LobbySession<'_> {
         self.player.varps.insert(id, value);
     }
 
-    fn varc(&self, id: u16) -> i32 {
+    fn varc(&self, id: TypeId) -> i32 {
         self.player.varcs.get(&id).copied().unwrap_or_else(|| {
             self.assets
                 .varcs
-                .get_by_id(TypeId::new(id), false)
+                .get_by_id(id, false)
                 .map_or(0, |varc| VarValue::default_for(varc.var_type).as_int())
         })
     }
 
-    fn sendvarc(&mut self, id: u16, val: i32) {
+    fn sendvarc(&mut self, id: TypeId, val: i32) {
         self.player.varcs.insert(id, val);
+        let id = id.g2();
         if VarcSmall::fits(val) {
             self.player.handle.write(VarcSmall { id, val: val as u8 });
         } else {
@@ -42,16 +44,17 @@ impl ScriptVars for LobbySession<'_> {
         }
     }
 
-    fn varc_str(&self, id: u16) -> &str {
+    fn varc_str(&self, id: TypeId) -> &str {
         self.player.strings.get(&id).map_or("", String::as_str)
     }
 
-    fn sendvarc_str(&mut self, id: u16, val: &str) {
+    fn sendvarc_str(&mut self, id: TypeId, val: &str) {
+        val.clone_into(self.player.strings.entry(id).or_default());
+        let id = id.g2();
         if VarcStrSmall::fits(val) {
             self.player.handle.write(VarcStrSmall { id, val });
         } else {
             self.player.handle.write(VarcStrLarge { id, val });
         }
-        val.clone_into(self.player.strings.entry(id).or_default());
     }
 }

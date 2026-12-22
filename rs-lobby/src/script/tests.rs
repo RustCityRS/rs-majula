@@ -2,7 +2,7 @@ use super::{LobbySession, LobbyVm};
 use crate::player::LobbyPlayer;
 use rs_crypto::huffman::Huffman;
 use rs_crypto::isaac::{Isaac, IsaacPair};
-use rs_engine::{ClientIO, EtherOutbound, create_io};
+use rs_engine::{ClientHandle, ClientIO, EtherOutbound, create_io};
 use rs_pack::cache::r#if::IfTypeProvider;
 use rs_pack::cache::provider::{CacheType, TypeProvider};
 use rs_pack::cache::script::ScriptProvider;
@@ -18,12 +18,13 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_protocol::network::game::client_prot_frame::ClientProtFrame;
 use rs_protocol::network::game::server::if_setcolour::IfSetColour;
 use rs_protocol::network::game::server::url_open::UrlOpen;
-use rs_ver::TypeId;
+use rs_ver::{ComId, TypeId};
 use rs_vm::ScriptError;
 use rs_vm::engine::ScriptVars;
 use rs_vm::trigger::ServerTriggerType;
 use runec::opcodes::{
-    CONSOLE, ERROR, IF_SETCOLOUR, IF_SETEVENTS, IF_SETRESUMEBUTTONS, P_LOGOUT, PUSH_VARC_INT,
+    CONSOLE, ERROR, IF_OPENOVERLAY, IF_SETCOLOUR, IF_SETEVENTS, IF_SETRESUMEBUTTONS, IF_SETTAB,
+    P_LOGOUT, PUSH_VARC_INT,
 };
 use runec::project::{Options, Project, Target};
 use runec::sources::{Scope, Visibility};
@@ -38,9 +39,11 @@ use tokio::sync::mpsc::{Sender, unbounded_channel};
 pub(crate) fn assets(source: &str) -> LobbyAssets {
     let mut symbols = SymbolRegistry::new();
     for (name, opcode, arity) in [
+        ("if_openoverlay", IF_OPENOVERLAY, 1),
         ("if_setcolour", IF_SETCOLOUR, 2),
         ("if_setevents", IF_SETEVENTS, 8),
         ("if_setresumebuttons", IF_SETRESUMEBUTTONS, 5),
+        ("if_settab", IF_SETTAB, 2),
     ] {
         symbols.register_command(
             name.into(),
@@ -132,6 +135,41 @@ pub(crate) fn connection() -> ClientIO {
     create_io(IsaacPair::new(&[0; 4], &[0; 4]))
 }
 
+fn lobby_player(handle: ClientHandle, user37: u64) -> LobbyPlayer {
+    LobbyPlayer::new(
+        handle,
+        user37,
+        Ipv4Addr::LOCALHOST.into(),
+        1,
+        TypeId::new(0),
+    )
+}
+
+#[test]
+fn null_interface_ids_close_overlays_and_clear_tabs() {
+    let mut assets = assets(
+        r#"[login,_]
+        if_openoverlay(-1);
+        if_settab(42, 0);
+        if_settab(-1, 1);
+        if_settab(65535, 2);
+    "#,
+    );
+    assets.layout.overlay.insert(0, 7);
+    let mut player = lobby_player(connection().handle, 1);
+    player.subs.opened(7, 42, 1);
+    let vm = LobbyVm::new(&assets);
+    assert!(
+        player
+            .run_trigger(&assets, &vm, ServerTriggerType::Login, None)
+            .unwrap()
+    );
+    assert!(!player.subs.open.contains_key(&7));
+    assert_eq!(player.tabs[&0], TypeId::new(42));
+    assert_eq!(player.tabs[&1], TypeId::NULL);
+    assert_eq!(player.tabs[&2], TypeId::NULL);
+}
+
 #[test]
 fn lobby_variables_and_signed_event_slots_survive_shared_dispatch() {
     let assets = assets(
@@ -145,7 +183,7 @@ fn lobby_variables_and_signed_event_slots_survive_shared_dispatch() {
         if_setevents(17, -1, 0, 3, 4, 2, 1, 0);
     "#,
     );
-    let mut player = LobbyPlayer::new(connection().handle, 1, Ipv4Addr::LOCALHOST.into(), 1, 0);
+    let mut player = lobby_player(connection().handle, 1);
     assert!(
         player
             .run_trigger(
@@ -156,9 +194,9 @@ fn lobby_variables_and_signed_event_slots_survive_shared_dispatch() {
             )
             .unwrap()
     );
-    assert_eq!(player.varcs[&0], 22);
-    assert_eq!(player.varps[&0].as_int(), 16);
-    assert_eq!(player.strings[&1], "ready");
+    assert_eq!(player.varcs[&TypeId::new(0)], 22);
+    assert_eq!(player.varps[&TypeId::new(0)].as_int(), 16);
+    assert_eq!(player.strings[&TypeId::new(1)], "ready");
     let settings = IfEvents::new(3, 4, 2, true, false);
     assert_eq!(player.subs.events[&(17, u16::MAX)], settings.0);
     assert_eq!(player.subs.events[&(17, 0)], settings.0);
@@ -168,35 +206,35 @@ fn lobby_variables_and_signed_event_slots_survive_shared_dispatch() {
 #[test]
 fn unset_varcs_read_their_types_default() {
     let assets = assets("[login,_]");
-    let mut player = LobbyPlayer::new(connection().handle, 1, Ipv4Addr::LOCALHOST.into(), 1, 0);
+    let mut player = lobby_player(connection().handle, 1);
     let session = LobbySession {
         player: &mut player,
         assets: &assets,
     };
-    assert_eq!(session.varc(0), 0);
-    assert_eq!(session.varc(1), -1);
-    assert_eq!(session.varc(2), 0);
+    assert_eq!(session.varc(TypeId::new(0)), 0);
+    assert_eq!(session.varc(TypeId::new(1)), -1);
+    assert_eq!(session.varc(TypeId::new(2)), 0);
 }
 
 #[test]
 fn compiled_login_calls_lobby_proc_and_sends_rgb15() {
     let assets = assets(
-        "[login,_]\n~paint(17);\n[proc,paint](int $com)\nif_setcolour($com, 16711680);\nif_setresumebuttons(1, 2, 3, 4, 5);",
+        "[login,_]\n~paint(65553);\n[proc,paint](int $com)\nif_setcolour($com, 16711680);\nif_setresumebuttons(65553, 2, 3, 4, 5);",
     );
     let vm = LobbyVm::new(&assets);
     let mut conn = connection();
-    let mut player = LobbyPlayer::new(conn.handle, 1, Ipv4Addr::LOCALHOST.into(), 1, 0);
+    let mut player = lobby_player(conn.handle, 1);
     assert!(
         player
             .run_trigger(&assets, &vm, ServerTriggerType::Login, None)
             .unwrap()
     );
-    assert_eq!(player.resume_buttons, [1, 2, 3, 4, 5]);
+    assert_eq!(player.resume_buttons, [65553, 2, 3, 4, 5].map(ComId::new));
     player.handle.flush();
 
     let mut expected = connection();
     expected.handle.write(IfSetColour {
-        com: 17,
+        com: ComId::new(65553),
         colour: 0x7c00,
     });
     expected.handle.flush();
@@ -220,7 +258,7 @@ fn lobby_rejects_world_opcodes_and_secondary_player_variables() {
         .unwrap()
         .id as usize;
     let vm = LobbyVm::new(&assets);
-    let mut player = LobbyPlayer::new(connection().handle, 1, Ipv4Addr::LOCALHOST.into(), 1, 0);
+    let mut player = lobby_player(connection().handle, 1);
     assert!(vm.ops.contains(CONSOLE));
     assert!(vm.ops.contains(IF_SETRESUMEBUTTONS));
     for (opcode, operand) in [(P_LOGOUT, 0), (ERROR, 0), (PUSH_VARC_INT, 1 << 16)] {
@@ -269,7 +307,7 @@ fn lobby_social_requests_go_to_ether() {
         ..
     } = connection();
     let mut isaac = Isaac::new(&[0; 4]);
-    let mut player = LobbyPlayer::new(handle, 42, Ipv4Addr::LOCALHOST.into(), 1, 0);
+    let mut player = lobby_player(handle, 42);
     player.display = "Bob".to_string();
     let named = |name: &str, extra: &[u8]| {
         let mut bytes = name.as_bytes().to_vec();
@@ -355,7 +393,7 @@ fn links_opened(origin: Option<&str>, links: &[Vec<Vec<u8>>]) -> Vec<u8> {
         ..
     } = connection();
     let mut isaac = Isaac::new(&[0; 4]);
-    let mut player = LobbyPlayer::new(handle, 42, Ipv4Addr::LOCALHOST.into(), 1, 0);
+    let mut player = lobby_player(handle, 42);
     let (tx, _rx) = unbounded_channel();
     let worlds = rs_engine::world_list(Vec::new());
     for tick in links {

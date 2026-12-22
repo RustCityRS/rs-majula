@@ -18,14 +18,14 @@ use rs_vm::{ComId, ScriptError};
 impl ClientGameHandler for OpHeldT {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         #[cfg(before_530)]
-        let (com, spell, spell_slot) = (self.com.into(), self.com2.into(), u16::MAX);
+        let spell_slot = u16::MAX;
         #[cfg(since_530)]
-        let (com, spell, spell_slot) = (self.com, self.com2, self.slot2);
+        let spell_slot = self.slot2;
         handle(
-            com,
+            self.com.into(),
             self.slot,
             self.obj,
-            spell,
+            self.com2.into(),
             spell_slot,
             action_target::HELD,
             active,
@@ -64,7 +64,7 @@ pub(super) fn handle(
     active.player.info.clear_face_entity_player();
 
     match engine_mut().run_script_by_trigger(
-        (ServerTriggerType::OpHeldT, Some(spell), None),
+        (ServerTriggerType::OpHeldT, Some(spell.int()), None),
         Some(ScriptSubject::Player(active.player.uid)),
         None,
         Some(true),

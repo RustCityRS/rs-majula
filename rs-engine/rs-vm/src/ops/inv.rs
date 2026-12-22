@@ -10,7 +10,7 @@ use rs_pack::cache::inv::{InvScope, InvType};
 use rs_pack::types::DummyItem;
 #[cfg(since_647)]
 use rs_util::bits::{fits_bit_range, getbit_range, setbit_range_toint};
-use rs_ver::TypeId;
+use rs_ver::{ComId, TypeId};
 use runec::opcodes::*;
 
 /// Registers inventory management opcodes for adding, removing, moving,
@@ -515,7 +515,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
         // 4326
         active_player_mut!(m, INV_STOPTRANSMIT => |s, player| {
-            let com = s.pop_int();
+            let com = ComId::from_int(s.pop_int());
             if player.has_inv_transmit(com).is_some() {
                 player.clear_inv_transmits(com);
             }
@@ -570,7 +570,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
         // 4331
         active_player_mut!(m, INV_TRANSMIT => |s, player| {
-            let com = s.pop_int();
+            let com = ComId::from_int(s.pop_int());
             let inv = pop_inv::<E>(s)?;
             if player.has_inv_transmit(com).is_some_and(|id| id == inv.id) {
                 return Ok(());
@@ -600,6 +600,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             if com == -1 {
                 return Err(ScriptError::Runtime("invother_transmit: com is null".into()));
             }
+            let com = ComId::from_int(com);
             if player.has_inv_other_transmit(com) == Some((uid, inv.id)) {
                 return Ok(());
             }

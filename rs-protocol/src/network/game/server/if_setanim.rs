@@ -4,19 +4,20 @@ use crate::network::game::server_prot_message::ServerProtMessageInfo;
 use crate::network::game::server_prot_priority::ServerProtPriority;
 use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
-use rs_ver::TypeId;
+use rs_ver::{ComId, TypeId};
 
-#[cfg(before_530)]
 #[server_prot(IfSetAnim, Buffered, Fixed)]
 pub struct IfSetAnim {
-    pub com: u16,
+    pub com: ComId,
     pub seq: TypeId,
+    #[cfg(all(since_530, before_647))]
+    pub verify: u16,
 }
 
 #[cfg(before_530)]
 impl ServerProtMessage for IfSetAnim {
     fn encode(&self, buf: &mut Packet) {
-        buf.p2(self.com);
+        buf.p2(self.com.raw());
         buf.p2(self.seq.g2());
     }
 
@@ -25,19 +26,10 @@ impl ServerProtMessage for IfSetAnim {
     }
 }
 
-#[cfg(since_530)]
-#[server_prot(IfSetAnim, Buffered, Fixed)]
-pub struct IfSetAnim {
-    pub com: i32,
-    pub seq: TypeId,
-    #[cfg(all(since_530, before_647))]
-    pub verify: u16,
-}
-
 #[cfg(all(since_530, before_647))]
 impl ServerProtMessage for IfSetAnim {
     fn encode(&self, buf: &mut Packet) {
-        buf.p4_alt3(self.com);
+        buf.p4_alt3(self.com.raw());
         buf.p2_alt1(self.seq.g2());
         buf.p2_alt2(self.verify);
     }
@@ -47,21 +39,26 @@ impl ServerProtMessage for IfSetAnim {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(all(since_647, before_742))]
 impl ServerProtMessage for IfSetAnim {
     fn encode(&self, buf: &mut Packet) {
-        buf.p4_alt1(self.com);
-        #[cfg(before_742)]
+        buf.p4_alt1(self.com.raw());
         buf.p2_alt1(self.seq.g2());
-        #[cfg(since_742)]
+    }
+
+    fn sizeof(&self) -> usize {
+        size_of_val(&self.com) + size_of::<u16>()
+    }
+}
+
+#[cfg(since_742)]
+impl ServerProtMessage for IfSetAnim {
+    fn encode(&self, buf: &mut Packet) {
+        buf.p4_alt1(self.com.raw());
         buf.p4(self.seq.int());
     }
 
     fn sizeof(&self) -> usize {
-        #[cfg(before_742)]
-        let seq = size_of::<u16>();
-        #[cfg(since_742)]
-        let seq = size_of::<i32>();
-        size_of_val(&self.com) + seq
+        size_of_val(&self.com) + size_of::<i32>()
     }
 }

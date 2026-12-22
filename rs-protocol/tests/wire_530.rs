@@ -119,7 +119,7 @@ use rs_protocol::network::game::server::varpbit_small::VarpBitSmall;
 use rs_protocol::network::game::server_prot::ServerProt;
 use rs_protocol::network::game::server_prot_message::ServerProtMessageInfo;
 use rs_protocol::network::game::zone_prot::ZoneProt;
-use rs_ver::TypeId;
+use rs_ver::{ComId, TypeId};
 
 const SIZES: [i8; 256] = [
     -1, 0, 8, 0, 2, 0, 0, 0, 0, 12, 0, 1, 0, 3, 7, 0, 15, 6, 0, 0, 4, 7, -2, -1, 2, 0, 2, 8, 0, 0,
@@ -299,55 +299,55 @@ fn if_tree_packets_carry_the_verify_id() {
 #[test]
 fn if_setters_match_the_530_readers() {
     let text = IfSetText {
-        com: COM,
+        com: ComId::new(COM),
         text: "Hi",
         verify: VERIFY,
     };
     assert_eq!(IfSetText::PROT.id(), 171);
     assert_eq!(encode(&text), [2, 1, 4, 3, b'H', b'i', 0, 0x0A, 0x8B]);
     let hide = IfSetHide {
-        com: COM,
-        hidden: true,
+        com: ComId::new(COM),
+        hide: true,
         verify: VERIFY,
     };
     assert_eq!(IfSetHide::PROT.id(), 21);
     assert_eq!(encode(&hide), [0xFF, 0x0A, 0x0B, 4, 3, 2, 1]);
     let anim = IfSetAnim {
-        com: COM,
+        com: ComId::new(COM),
         seq: TypeId::new(808),
         verify: VERIFY,
     };
     assert_eq!(IfSetAnim::PROT.id(), 36);
     assert_eq!(encode(&anim), [2, 1, 4, 3, 0x28, 3, 0x0A, 0x8B]);
     let colour = IfSetColour {
-        com: COM,
+        com: ComId::new(COM),
         colour: 0x7C1F,
         verify: VERIFY,
     };
     assert_eq!(IfSetColour::PROT.id(), 2);
     assert_eq!(encode(&colour), [3, 4, 1, 2, 0x0A, 0x8B, 0x9F, 0x7C]);
     let model = IfSetModel {
-        com: COM,
+        com: ComId::new(COM),
         model: TypeId::new(0x1234),
         verify: VERIFY,
     };
     assert_eq!(IfSetModel::PROT.id(), 130);
     assert_eq!(encode(&model), [4, 3, 2, 1, 0x8B, 0x0A, 0x12, 0xB4]);
     let npchead = IfSetNpcHead {
-        com: COM,
+        com: ComId::new(COM),
         npc: TypeId::new(0x1234),
         verify: VERIFY,
     };
     assert_eq!(IfSetNpcHead::PROT.id(), 73);
     assert_eq!(encode(&npchead), [0x12, 0xB4, 4, 3, 2, 1, 0x0B, 0x0A]);
     let playerhead = IfSetPlayerHead {
-        com: COM,
+        com: ComId::new(COM),
         verify: VERIFY,
     };
     assert_eq!(IfSetPlayerHead::PROT.id(), 66);
     assert_eq!(encode(&playerhead), [0x8B, 0x0A, 3, 4, 1, 2]);
     let object = IfSetObject {
-        com: COM,
+        com: ComId::new(COM),
         obj: TypeId::new(0x1234),
         scale: 100,
         verify: VERIFY,
@@ -370,7 +370,7 @@ fn if_setters_match_the_530_readers() {
         [1, 2, 0x0A, 0x8B, 0x86, 5, 0x84, 3, 1, 2, 3, 4]
     );
     let position = IfSetPosition {
-        com: COM,
+        com: ComId::new(COM),
         x: -10i16 as u16,
         y: 20,
         verify: VERIFY,
@@ -381,7 +381,7 @@ fn if_setters_match_the_530_readers() {
         [0x0A, 0x8B, 4, 3, 2, 1, 0xFF, 0xF6, 0, 0x94]
     );
     let scrollpos = IfSetScrollPos {
-        com: COM,
+        com: ComId::new(COM),
         y: 0x0102,
         verify: VERIFY,
     };

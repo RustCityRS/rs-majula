@@ -15,10 +15,7 @@ use rs_vm::trigger::ServerTriggerType;
 
 impl ClientGameHandler for OpObjT {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
-        #[cfg(before_530)]
         let com = self.com.into();
-        #[cfg(since_530)]
-        let com = self.com;
         #[cfg(since_647)]
         if transmitted_inv(active, com).is_some() {
             return opobju::handle(self.x, self.z, self.obj, com, self.slot, self.obj2, active);

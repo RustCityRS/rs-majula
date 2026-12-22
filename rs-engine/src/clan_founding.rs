@@ -34,7 +34,7 @@ use crate::clan_settings;
 use crate::clients::client_db::DbRequest;
 use crate::core::{engine, engine_mut};
 use rs_db::{ClanEdited, ClanFounded, ClanRecord};
-use rs_ver::TypeId;
+use rs_ver::{ComId, TypeId};
 use rs_vm::engine::{ScriptEngine, ScriptPlayer};
 use rs_vm::state::ExecutionState;
 use rs_vm::subject::ScriptSubject;
@@ -101,8 +101,8 @@ const fn parts(com: i32) -> (u16, u16) {
     ((com as u32 >> 16) as u16, com as u16)
 }
 
-fn component(iface: u16, child: u16) -> i32 {
-    (i32::from(iface) << 16) | i32::from(child)
+fn component(iface: u16, child: u16) -> ComId {
+    ComId::new((i32::from(iface) << 16) | i32::from(child))
 }
 
 fn charter_type() -> Option<i32> {

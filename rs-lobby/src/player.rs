@@ -18,6 +18,7 @@ use rs_protocol::network::game::server::logout_full::LogoutFull;
 use rs_protocol::network::game::server::message_game::MessageGame;
 use rs_protocol::network::game::server::url_open::UrlOpen;
 use rs_protocol::world_list::WorldList;
+use rs_ver::{ComId, TypeId};
 use rs_vm::trigger::ServerTriggerType;
 use std::collections::HashMap;
 use std::net::IpAddr;
@@ -46,14 +47,14 @@ pub(crate) struct LobbyPlayer {
     last_chat: Option<Instant>,
     pub entered: Instant,
     last_response: Instant,
-    pub top: u16,
+    pub top: TypeId,
     pub subs: SubTable,
-    modals: Vec<i32>,
-    pub varps: HashMap<u16, VarValue>,
-    pub varcs: HashMap<u16, i32>,
-    pub strings: HashMap<u16, String>,
-    pub resume_buttons: Vec<i32>,
-    pub tabs: HashMap<u8, u16>,
+    modals: Vec<ComId>,
+    pub varps: HashMap<TypeId, VarValue>,
+    pub varcs: HashMap<TypeId, i32>,
+    pub strings: HashMap<TypeId, String>,
+    pub resume_buttons: Vec<ComId>,
+    pub tabs: HashMap<u8, TypeId>,
 }
 
 pub(crate) enum Disconnect {
@@ -67,7 +68,7 @@ impl LobbyPlayer {
         user37: u64,
         ip: IpAddr,
         client_session: i64,
-        top: u16,
+        top: TypeId,
     ) -> Self {
         let entered = Instant::now();
         Self {
@@ -97,7 +98,9 @@ impl LobbyPlayer {
         }
     }
 
-    pub fn open_sub(&mut self, com: i32, interface: u16, kind: u8) {
+    pub fn open_sub(&mut self, com: ComId, interface: TypeId, kind: u8) {
+        let com = com.raw();
+        let interface = interface.g2();
         self.subs.opened(com, interface, kind);
         self.handle.write(IfOpensub {
             interface,
@@ -110,45 +113,49 @@ impl LobbyPlayer {
 
     /// Opens a main, chat or side modal on `com`, which
     /// [`close_modals`](Self::close_modals) closes.
-    pub fn open_modal(&mut self, com: i32, interface: u16, kind: u8) {
+    pub fn open_modal(&mut self, com: ComId, interface: TypeId, kind: u8) {
         if !self.modals.contains(&com) {
             self.modals.push(com);
         }
         self.open_sub(com, interface, kind);
     }
 
-    pub fn close_sub(&mut self, com: i32) {
+    pub fn close_sub(&mut self, com: ComId) {
+        let com = com.raw();
         self.subs.closed(com);
         self.handle.write(IfClosesub { com });
     }
 
     /// The interfaces open as modals.
-    pub fn open_modals(&self) -> impl Iterator<Item = u16> + '_ {
-        self.modals
-            .iter()
-            .filter_map(|com| self.subs.open.get(com).map(|&(id, _)| id))
+    pub fn open_modals(&self) -> impl Iterator<Item = TypeId> + '_ {
+        self.modals.iter().filter_map(|com| {
+            self.subs
+                .open
+                .get(&com.int())
+                .map(|&(id, _)| TypeId::new(id))
+        })
     }
 
     /// Closes the main, chat and side modals, as a world's `if_close` does,
     /// and returns the interfaces closed.
-    pub fn close_modals(&mut self) -> Vec<u16> {
+    pub fn close_modals(&mut self) -> Vec<TypeId> {
         let mut closed = Vec::new();
         for com in std::mem::take(&mut self.modals) {
-            if let Some(&(id, _)) = self.subs.open.get(&com) {
-                closed.push(id);
+            if let Some(&(id, _)) = self.subs.open.get(&com.int()) {
+                closed.push(TypeId::new(id));
                 self.close_sub(com);
             }
         }
         closed
     }
 
-    fn component_events(&self, assets: &LobbyAssets, com: i32, slot: u16) -> Option<IfEvents> {
-        if !self.subs.is_open(self.top, (com as u32 >> 16) as u16) {
+    fn component_events(&self, assets: &LobbyAssets, com: ComId, slot: u16) -> Option<IfEvents> {
+        if !self.subs.is_open(self.top.g2(), com.interface()) {
             return None;
         }
         let component = assets.interfaces.get_by_id(com)?;
         self.subs
-            .events(com, slot, component.active_properties)
+            .events(com.int(), slot, component.active_properties)
             .map(IfEvents)
     }
 
@@ -188,13 +195,14 @@ impl LobbyPlayer {
             macro_rules! button {
                 ($message:ty, $op:literal) => {{
                     let b = <$message>::decode(&mut buf, len);
+                    let com = ComId::new(b.com);
                     if self
-                        .component_events(assets, b.com, b.slot)
+                        .component_events(assets, com, b.slot)
                         .is_some_and(|e| e.allows_op($op))
                     {
                         let trigger = ServerTriggerType::inv_button($op).unwrap();
-                        if !self.trigger(assets, vm, trigger, Some(b.com)) && $op == 1 {
-                            self.trigger(assets, vm, ServerTriggerType::IfButton, Some(b.com));
+                        if !self.trigger(assets, vm, trigger, Some(com)) && $op == 1 {
+                            self.trigger(assets, vm, ServerTriggerType::IfButton, Some(com));
                         }
                     }
                 }};
@@ -229,14 +237,15 @@ impl LobbyPlayer {
                 ClientProt::IfButton10 => button!(IfButton10, 10),
                 ClientProt::IfButtonD => {
                     let b = IfButtonD::decode(&mut buf, len);
+                    let com = ComId::new(b.com);
                     if self
-                        .component_events(assets, b.com, b.slot)
+                        .component_events(assets, com, b.slot)
                         .is_some_and(|e| e.is_draggable())
                         && self
-                            .component_events(assets, b.com2, b.slot2)
+                            .component_events(assets, ComId::new(b.com2), b.slot2)
                             .is_some_and(|e| e.is_drop_target())
                     {
-                        self.trigger(assets, vm, ServerTriggerType::InvButtonD, Some(b.com));
+                        self.trigger(assets, vm, ServerTriggerType::InvButtonD, Some(com));
                     }
                 }
                 ClientProt::FriendListAdd => request!(FriendListAdd),
@@ -293,7 +302,7 @@ impl LobbyPlayer {
                 }
                 ClientProt::CloseModal => {
                     for id in self.close_modals() {
-                        self.trigger(assets, vm, ServerTriggerType::IfClose, Some(id.into()));
+                        self.trigger(assets, vm, ServerTriggerType::IfClose, Some(id.g2().into()));
                     }
                 }
                 _ => {}

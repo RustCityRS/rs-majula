@@ -11,8 +11,9 @@ use rs_vm::trigger::ServerTriggerType;
 
 impl ClientGameHandler for ApCoordT {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
+        let com = self.com.into();
         active.watch_use(
-            Using::Spell(self.com),
+            Using::Spell(com),
             Target::Coord {
                 x: self.x,
                 z: self.z,
@@ -26,7 +27,7 @@ impl ClientGameHandler for ApCoordT {
             return Ok(());
         }
         if active.player.state.delayed
-            || !spell_component_ok(active, self.com, self.slot, action_target::COORD)
+            || !spell_component_ok(active, com, self.slot, action_target::COORD)
             || !in_build_area(active, self.x, self.z)
         {
             active.unset_map_flag();
@@ -48,7 +49,7 @@ impl ClientGameHandler for ApCoordT {
             ServerTriggerType::ApCoordT as u8,
             true,
         );
-        active.player.interaction.target_subject_com = Some(self.com);
+        active.player.interaction.target_subject_com = Some(com);
         active.player.last_coord = Some(coord);
         active.player.opcalled = true;
 

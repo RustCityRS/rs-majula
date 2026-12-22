@@ -38,10 +38,7 @@ use rs_vm::{ComId, ScriptError};
 #[cfg(before_647)]
 impl ClientGameHandler for IfButton {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
-        #[cfg(before_530)]
         let com = self.com.into();
-        #[cfg(since_530)]
-        let com = self.com;
         active.watch_button(com);
         handle(0, com, u16::MAX, TypeId::NULL, false, active)
     }
@@ -53,10 +50,7 @@ macro_rules! impl_inv_button_handler {
         $(
             impl ClientGameHandler for $ty {
                 fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
-                    #[cfg(before_530)]
                     let com = self.com.into();
-                    #[cfg(since_530)]
-                    let com = self.com;
                     active.watch_op(Op::InvButton {
                         op: $op, obj: self.obj, slot: self.slot, com,
                     });
@@ -75,11 +69,12 @@ macro_rules! impl_if_button_handler {
         $(
             impl ClientGameHandler for $ty {
                 fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
+                    let com = self.com.into();
                     #[cfg(all(since_530, before_647))]
-                    let obj = obj_at(active, self.com, self.slot);
+                    let obj = obj_at(active, com, self.slot);
                     #[cfg(since_647)]
                     let obj = self.obj;
-                    handle($op, self.com, self.slot, obj, true, active)
+                    handle($op, com, self.slot, obj, true, active)
                 }
             }
         )*
@@ -147,8 +142,8 @@ fn handle(
 
     #[cfg(all(since_647, before_742))]
     if if3
-        && (crate::clan_settings::button(active, op, com, slot)
-            || crate::clan_founding::button(active, op, com))
+        && (crate::clan_settings::button(active, op, com.int(), slot)
+            || crate::clan_founding::button(active, op, com.int()))
     {
         return Ok(());
     }
@@ -248,7 +243,7 @@ fn handle(
         }
     } else {
         engine_mut().run_script_by_trigger(
-            (trigger, Some(com), None),
+            (trigger, Some(com.int()), None),
             Some(ScriptSubject::Player(uid)),
             None,
             Some(protect),
@@ -258,7 +253,7 @@ fn handle(
     };
     #[cfg(before_530)]
     let result = engine_mut().run_script_by_trigger(
-        (trigger, Some(com), None),
+        (trigger, Some(com.int()), None),
         Some(ScriptSubject::Player(uid)),
         None,
         Some(protect),
@@ -322,7 +317,7 @@ fn run_named(
         }
     }
     let suffix = format!(",{com_name}]");
-    match engine().script_by_key(trigger, Some(com), None) {
+    match engine().script_by_key(trigger, Some(com.int()), None) {
         Some(script) if script.info.name.ends_with(&suffix) => run(&script.info.name.clone()),
         _ => Err(ScriptError::TriggerNotFound(trigger)),
     }

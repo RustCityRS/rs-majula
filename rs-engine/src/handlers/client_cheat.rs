@@ -44,7 +44,7 @@ use rs_stat::get_exp_by_level;
 use rs_util::base37::{is_valid_userhash, to_screen_name, to_userhash};
 #[cfg(before_530)]
 use rs_util::wordpack::pack;
-use rs_ver::TypeId;
+use rs_ver::{ComId, TypeId};
 use rs_vm::ScriptError;
 use rs_vm::engine::{ScriptEngine, ScriptPlayer};
 use rs_vm::state::ScriptArgument;
@@ -720,8 +720,7 @@ fn cheat_reader_stall(active: &mut ActivePlayer) -> Result<(), ScriptError> {
     else {
         return Ok(());
     };
-    #[cfg(before_530)]
-    let com = com as u16;
+    let com = ComId::from_int(com);
     let empty = IfSetText {
         com,
         text: "",

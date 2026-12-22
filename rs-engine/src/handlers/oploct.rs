@@ -15,10 +15,7 @@ use rs_vm::trigger::ServerTriggerType;
 
 impl ClientGameHandler for OpLocT {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
-        #[cfg(before_530)]
         let com = self.com.into();
-        #[cfg(since_530)]
-        let com = self.com;
         let loc = self.loc;
         #[cfg(since_647)]
         if transmitted_inv(active, com).is_some() {

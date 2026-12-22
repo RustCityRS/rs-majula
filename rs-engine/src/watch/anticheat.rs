@@ -1477,7 +1477,7 @@ fn op_count(op: Op, base: MapBase) -> Option<(usize, Count, i64)> {
         Op::Held { op: 1, obj, .. } => (2, Count::By(obj.g2().into()), 97),
         Op::Held { op: 4, slot, .. } => (4, Count::Quarter(slot.into()), 90),
         Op::InvButton { op: 4, slot, .. } => (8, Count::Quarter(slot.into()), 130),
-        Op::InvButton { op: 5, com, .. } => (6, Count::Quarter(com), 55),
+        Op::InvButton { op: 5, com, .. } => (6, Count::Quarter(com.int()), 55),
         _ => return None,
     })
 }

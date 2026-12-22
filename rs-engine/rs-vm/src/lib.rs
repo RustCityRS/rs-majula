@@ -24,13 +24,10 @@ pub use controller_uid::ControllerUid;
 pub use loc_serial::LocSerial;
 pub use npc_uid::NpcUid;
 pub use obj_serial::ObjSerial;
-
-/// An interface component as scripts and packets address it: the component's
-/// own id before rev 530, and from 530 the `interface << 16 | component` hash.
-pub type ComId = i32;
 pub use player_uid::PlayerUid;
 #[cfg(since_530)]
 pub use region_uid::RegionUid;
+pub use rs_ver::ComId;
 
 use crate::trigger::ServerTriggerType;
 use std::io;

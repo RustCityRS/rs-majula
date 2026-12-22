@@ -8,7 +8,7 @@ use core::arch::x86_64::{_MM_HINT_T0, _mm_prefetch};
 use rs_entity::interaction::InteractionTarget;
 use rs_grid::CoordGrid;
 use rs_info::FocusKind;
-use rs_ver::TypeId;
+use rs_ver::{ComId, TypeId};
 use rs_vm::engine::{ScriptEngine, ScriptPlayer};
 use rs_vm::state::{ExecutionState, QueuePriority, ScriptArgument, TimerPriority};
 use rs_vm::subject::ScriptSubject;
@@ -898,7 +898,7 @@ impl Engine {
                 // player saw and clicked: its scripts come first, then the
                 // loc's own (type, then category).
                 if let Some(shown) = active.shown_loc(*id).filter(|s| s != id).and_then(loc) {
-                    let com = active.player.interaction.target_subject_com;
+                    let com = active.player.interaction.target_subject_com.map(ComId::int);
                     let script = |t: TypeId| {
                         engine().has_script_for(trigger, Some(com.unwrap_or(t.int())), -1)
                     };
@@ -926,7 +926,7 @@ impl Engine {
         }
 
         if let Some(com) = active.player.interaction.target_subject_com {
-            type_id = com;
+            type_id = com.int();
         }
 
         let t = if type_id >= 0 { Some(type_id) } else { None };
@@ -1171,6 +1171,7 @@ impl Engine {
                         .player
                         .interaction
                         .target_subject_com
+                        .map(ComId::int)
                         .map_or_else(String::new, |com| format!("{}:{}", com >> 16, com & 0xFFFF)),
                 };
                 active.message_game(&format!("No trigger for [{},{}]", trigger_name, debugname));

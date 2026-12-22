@@ -229,10 +229,10 @@ pub struct Player {
     pub name_suggestion_page: usize,
     pub inv_transmits: FxHashMap<TypeId, Vec<ComId>>,
     pub inv_other_transmits: FxHashMap<ComId, (i32, TypeId)>,
-    #[cfg(any(before_530, since_647))]
-    pub inv_first_seen: FxHashSet<u16>,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(before_647)]
     pub inv_first_seen: FxHashSet<ComId>,
+    #[cfg(since_647)]
+    pub inv_first_seen: FxHashSet<u16>,
     #[cfg(since_530)]
     pub inv_other_first_seen: FxHashSet<u16>,
     pub build_area: BuildArea,
@@ -259,15 +259,15 @@ pub struct PlayerCold {
     pub last_slot: Option<u16>,
     pub last_target_slot: Option<u16>,
     #[cfg(since_530)]
-    pub last_target_com: Option<i32>,
+    pub last_target_com: Option<ComId>,
     #[cfg(since_530)]
     pub last_coord: Option<CoordGrid>,
     pub last_use_slot: Option<u16>,
     pub last_item: Option<TypeId>,
     pub last_use_item: Option<TypeId>,
     pub last_use_com: Option<ComId>,
-    pub resume_buttons: Option<Vec<i32>>,
-    pub tabs: [Option<u16>; 14],
+    pub resume_buttons: Option<Vec<ComId>>,
+    pub tabs: [Option<TypeId>; 14],
     pub gender: u8,
     /// The head icon bits scripts set (`headicon.constant`).
     pub headicons: u16,
@@ -521,7 +521,7 @@ impl Player {
             || self.modal_chat == Some(root_u16)
             || self.modal_side == Some(root_u16)
             || self.modal_tutorial == Some(root_u16)
-            || self.tabs.iter().flatten().any(|&x| x as i32 == root)
+            || self.tabs.iter().flatten().any(|id| id.int() == root)
     }
 
     /// The name the player is drawn with (the appearance block) and named by
@@ -596,7 +596,7 @@ impl Player {
         #[cfg(since_530)]
         self.subs
             .events
-            .retain(|&(component, _), _| component != com);
+            .retain(|&(component, _), _| component != com.int());
         for coms in self.inv_transmits.values_mut() {
             coms.retain(|&c| c != com);
         }
@@ -604,16 +604,13 @@ impl Player {
         // Before 647 a component is seen afresh once it stops (530's if1
         // inventories hold their own items); from 647 the client keys
         // inventories by inv id, and so does first-sight.
-        #[cfg(before_530)]
-        self.inv_first_seen.remove(&(com as u16));
+        #[cfg(before_647)]
+        self.inv_first_seen.remove(&com);
         // From 530 an inventory no component transmits any more is dropped:
         // it stops going to the client (a closed shop's restocks), and from
         // 647 the next transmit sends it whole again.
         #[cfg(all(since_530, before_647))]
-        {
-            self.inv_first_seen.remove(&com);
-            self.inv_transmits.retain(|_, coms| !coms.is_empty());
-        }
+        self.inv_transmits.retain(|_, coms| !coms.is_empty());
         #[cfg(since_647)]
         {
             let first_seen = &mut self.inv_first_seen;
@@ -1805,7 +1802,7 @@ mod interaction_tests {
     #[test]
     fn set_interaction_clears_subject_com() {
         let mut p = make_player();
-        p.interaction.target_subject_com = Some(42);
+        p.interaction.target_subject_com = Some(ComId::new(42));
         p.set_interaction(obj_target(), ServerTriggerType::ApObj1 as u8, true);
         assert_eq!(p.interaction.target_subject_com, None);
     }
@@ -1819,8 +1816,8 @@ mod interaction_tests {
     #[test]
     fn stopping_one_component_leaves_another_with_the_same_index() {
         let mut p = make_player();
-        let backpack = 149 << 16;
-        let bank = 762 << 16;
+        let backpack = ComId::new(149 << 16);
+        let bank = ComId::new(762 << 16);
         p.inv_transmits
             .entry(TypeId::new(93))
             .or_default()
@@ -1841,9 +1838,9 @@ mod interaction_tests {
     #[test]
     fn an_inventory_nothing_transmits_is_forgotten() {
         let mut p = make_player();
-        let backpack = 149 << 16;
-        let shop_side = 621 << 16;
-        let shop = 620 << 16 | 25;
+        let backpack = ComId::new(149 << 16);
+        let shop_side = ComId::new(621 << 16);
+        let shop = ComId::new(620 << 16 | 25);
         p.inv_transmits
             .entry(TypeId::new(93))
             .or_default()
@@ -1871,8 +1868,8 @@ mod interaction_tests {
     #[test]
     fn another_players_inventory_nothing_shows_is_forgotten() {
         let mut p = make_player();
-        let offer_screen = 335 << 16 | 34;
-        let confirm_screen = 334 << 16 | 34;
+        let offer_screen = ComId::new(335 << 16 | 34);
+        let confirm_screen = ComId::new(334 << 16 | 34);
         p.inv_other_transmits
             .insert(offer_screen, (7, TypeId::new(90)));
         p.inv_other_transmits

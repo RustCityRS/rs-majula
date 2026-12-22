@@ -13,10 +13,7 @@ use rs_vm::trigger::ServerTriggerType;
 
 impl ClientGameHandler for OpNpcT {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
-        #[cfg(before_530)]
         let com = self.com.into();
-        #[cfg(since_530)]
-        let com = self.com;
         #[cfg(since_647)]
         if transmitted_inv(active, com).is_some() {
             return opnpcu::handle(self.nid, com, self.slot, self.obj.g2(), active);

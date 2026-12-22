@@ -52,8 +52,9 @@ where
         #[cfg(since_254)]
         active_vars!(m, PUSH_VARPBIT => |s, id, vars| {
             let bit = vars.bit(id)?;
-            let varp = vars.varp(bit.basevar)?;
-            let value = varp_value(vars.player, bit.basevar, varp.var_type).as_int();
+            let base = TypeId::new(bit.basevar);
+            let varp = vars.varp(base)?;
+            let value = varp_value(vars.player, base, varp.var_type).as_int();
             s.push_int(getbit_range(value, bit.start_bit.into(), bit.end_bit.into()));
         });
 
@@ -61,7 +62,7 @@ where
         #[cfg(since_254)]
         active_vars!(m, POP_VARPBIT => |s, id, vars| {
             let bit = vars.bit(id)?;
-            let varp = vars.varp(bit.basevar)?;
+            let varp = vars.varp(TypeId::new(bit.basevar))?;
             if varp.protect && !protected(s) {
                 return Err(ScriptError::Runtime(format!(
                     "VarpBit: {} requires protected access!", bit.debugname()
@@ -97,21 +98,21 @@ where
 }
 
 impl<'a, V: ScriptVars> PlayerVars<'a, V> {
-    fn varp(&self, id: u16) -> Result<&'a VarPlayerType> {
+    fn varp(&self, id: TypeId) -> Result<&'a VarPlayerType> {
         self.varps
-            .get_by_id(TypeId::new(id))
-            .ok_or(ScriptError::VarpNotFound(id.into()))
+            .get_by_id(id)
+            .ok_or(ScriptError::VarpNotFound(id.int()))
     }
 
     #[cfg(since_254)]
-    fn bit(&self, id: u16) -> Result<&'a VarpBitType> {
+    fn bit(&self, id: TypeId) -> Result<&'a VarpBitType> {
         self.bits
-            .get_by_id(TypeId::new(id))
-            .ok_or(ScriptError::VarpBitNotFound(id.into()))
+            .get_by_id(id)
+            .ok_or(ScriptError::VarpBitNotFound(id.int()))
     }
 
     /// Sets int varp `id`, sending it to the client when it transmits.
-    pub fn set_varp(&mut self, id: u16, value: i32) -> Result<()> {
+    pub fn set_varp(&mut self, id: TypeId, value: i32) -> Result<()> {
         let varp = self.varp(id)?;
         self.player
             .set_var(id, VarValue::from_int(varp.var_type, value), varp.transmit);
@@ -121,12 +122,13 @@ impl<'a, V: ScriptVars> PlayerVars<'a, V> {
     /// Sets varpbit `id`, or clears it when `value` doesn't fit its bits,
     /// sending its varp to the client when that transmits.
     #[cfg(since_254)]
-    pub fn set_varbit(&mut self, id: u16, value: i32) -> Result<()> {
+    pub fn set_varbit(&mut self, id: TypeId, value: i32) -> Result<()> {
         let bit = self.bit(id)?;
-        let varp = self.varp(bit.basevar)?;
+        let base = TypeId::new(bit.basevar);
+        let varp = self.varp(base)?;
         let start = bit.start_bit.into();
         let end = bit.end_bit.into();
-        let current = varp_value(self.player, bit.basevar, varp.var_type).as_int();
+        let current = varp_value(self.player, base, varp.var_type).as_int();
         let value = if fits_bit_range(value, start, end) {
             value
         } else {
@@ -136,7 +138,7 @@ impl<'a, V: ScriptVars> PlayerVars<'a, V> {
             varp.var_type,
             setbit_range_toint(current, value, start, end),
         );
-        self.player.set_var(bit.basevar, value, varp.transmit);
+        self.player.set_var(base, value, varp.transmit);
         Ok(())
     }
 }
@@ -148,7 +150,7 @@ fn protected(state: &ScriptState) -> bool {
         .has(ScriptState::PROTECTED_ACTIVE_PLAYER[usize::from(secondary)])
 }
 
-fn varp_value(player: &impl ScriptVars, id: u16, ty: ScriptVarType) -> Cow<'_, VarValue> {
+fn varp_value(player: &impl ScriptVars, id: TypeId, ty: ScriptVarType) -> Cow<'_, VarValue> {
     match player.stored_varp(id) {
         Some(value) => Cow::Borrowed(value),
         None => Cow::Owned(VarValue::default_for(ty)),

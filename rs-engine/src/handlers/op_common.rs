@@ -42,7 +42,7 @@ pub fn component(active: &ActivePlayer, com: ComId) -> Result<&'static IfType, S
     #[cfg(before_530)]
     let visible = active.player.is_interface_visible(interface.root_layer);
     #[cfg(since_530)]
-    let visible = active.player.is_interface_open((com as u32 >> 16) as u16);
+    let visible = active.player.is_interface_open(com.interface());
     if !visible {
         return Err(ScriptError::Client(format!(
             "Interface is not visible: {}",
@@ -64,7 +64,7 @@ pub fn component_protected(active: &ActivePlayer, com: ComId) -> bool {
     }
     #[cfg(since_530)]
     {
-        on_modal(active, (com as u32 >> 16) as u16)
+        on_modal(active, com.interface())
     }
 }
 
@@ -120,7 +120,7 @@ pub fn modal_interfaces(active: &ActivePlayer) -> Vec<u16> {
 /// which can reach the server after the close.
 #[cfg(since_647)]
 pub fn closed_by_client(active: &ActivePlayer, com: ComId) -> bool {
-    let iface = (com as u32 >> 16) as u16;
+    let iface = com.interface();
     active
         .player
         .client_closed
@@ -136,7 +136,11 @@ pub fn component_events(active: &ActivePlayer, com: ComId, slot: u16) -> Option<
     let events = interface.active_properties | if1_events(interface);
     #[cfg(since_647)]
     let events = interface.active_properties;
-    active.player.subs.events(com, slot, events).map(IfEvents)
+    active
+        .player
+        .subs
+        .events(com.int(), slot, events)
+        .map(IfEvents)
 }
 
 /// The events the 530 client gives an if1 component from its own fields

@@ -3,7 +3,7 @@ use crate::engine::{ScriptEngine, ScriptVars, engine};
 use crate::state::ScriptArgument;
 use crate::state::ScriptState;
 use crate::util::{get_active_player_mut, require_active_player};
-use crate::{Result, ScriptError};
+use crate::{ComId, Result, ScriptError};
 use rs_pack::cache::script::Script;
 use rs_pack::cache::varp::VarPlayerTypeProvider;
 #[cfg(since_254)]
@@ -49,13 +49,13 @@ pub(crate) fn active_interface<'a, H: ScriptHost>(
 pub(crate) fn active_vars<'a, H: ScriptHost>(
     host: &'a mut H,
     state: &ScriptState,
-) -> Result<(u16, PlayerVars<'a, H::Vars>)> {
+) -> Result<(TypeId, PlayerVars<'a, H::Vars>)> {
     let operand = state.int_operand();
     let slot = operand >> 16;
     if !(0..=1).contains(&slot) {
         return Err(ScriptError::NoSubject);
     }
-    Ok((operand as u16, host.vars(state, slot != 0)?))
+    Ok((TypeId::new(operand as u16), host.vars(state, slot != 0)?))
 }
 
 pub struct EngineHost<E>(pub(crate) PhantomData<fn() -> E>);
@@ -99,10 +99,10 @@ pub trait ScriptInterface {
     /// paused script dialog.
     ///
     /// # Arguments
-    /// * `buttons` - `Some(Vec<i32>)` with the allowed component IDs, or
+    /// * `buttons` - `Some(Vec<ComId>)` with the allowed component IDs, or
     ///   `None` to clear the resume button set.
     #[cfg(since_530)]
-    fn if_setresumebuttons(&mut self, buttons: Option<Vec<i32>>);
+    fn if_setresumebuttons(&mut self, buttons: Option<Vec<ComId>>);
 
     /// Appends a single component ID to the player's resume button set, lazily
     /// creating the set if it does not yet exist.
@@ -113,31 +113,31 @@ pub trait ScriptInterface {
     ///
     /// # Arguments
     /// * `button` - The component ID to add as a valid resume target.
-    fn if_addresumebutton(&mut self, button: i32);
+    fn if_addresumebutton(&mut self, button: ComId);
 
     /// Rev-647: opens a toplevel (root) interface, with IF_OPENTOP's mode
     /// byte (`2` rebuilds the client's scene behind a loading screen).
     #[cfg(since_530)]
-    fn if_opentop(&mut self, com: u16, mode: u8);
+    fn if_opentop(&mut self, interface: TypeId, mode: u8);
 
     /// Rev-647: mounts a sub-interface at a parent component hash
     /// (`interface << 16 | component`), as the type of the sub that holds it.
     #[cfg(since_530)]
-    fn if_opensub(&mut self, sub_id: u16, parent_hash: i32);
+    fn if_opensub(&mut self, interface: TypeId, parent_hash: ComId);
 
     /// Rev-647: closes whatever sub-interface is mounted at the parent
     /// component hash.
     #[cfg(since_530)]
-    fn if_closesub(&mut self, component_hash: i32);
+    fn if_closesub(&mut self, component_hash: ComId);
 
     /// Rev-647: moves the sub-interface mounted at `from` onto `to`, closing
     /// whatever `to` held, without reloading it.
     #[cfg(since_530)]
-    fn if_movesub(&mut self, from: i32, to: i32);
+    fn if_movesub(&mut self, from: ComId, to: ComId);
 
     /// Rev-647: sets the client-side event mask for a component slot range.
     #[cfg(since_530)]
-    fn if_setevents(&mut self, com: i32, slot1: i32, slot2: i32, settings: IfEvents);
+    fn if_setevents(&mut self, com: ComId, slot1: i32, slot2: i32, settings: IfEvents);
 
     /// Rev-647: invokes a clientscript (cs2) with no parameters.
     #[cfg(since_530)]
@@ -159,68 +159,68 @@ pub trait ScriptInterface {
     fn if_close(&mut self, clear: bool) -> Result<()>;
 
     /// Closes every open modal, as [`if_close`](Self::if_close) does, unless
-    /// the only one open is `com`.
+    /// the only one open is `interface`.
     ///
     /// # Arguments
-    /// * `com` - The interface component ID about to be opened.
+    /// * `interface` - The interface ID about to be opened.
     ///
     /// # Returns
     /// `Ok(())` on success, or a [`ScriptError`](crate::ScriptError) if the
     /// close triggers an error.
-    fn if_close_others(&mut self, com: u16) -> Result<()>;
+    fn if_close_others(&mut self, interface: TypeId) -> Result<()>;
 
     /// Opens a chatbox interface (e.g. a dialog).
     ///
     /// # Arguments
-    /// * `id` - The interface component ID to open in the chatbox area.
-    fn if_openchat(&mut self, id: u16);
+    /// * `interface` - The interface ID to open in the chatbox area.
+    fn if_openchat(&mut self, interface: TypeId);
 
     /// Opens a main-area interface alongside a side-panel interface.
     ///
     /// # Arguments
-    /// * `com` - The main interface component ID.
-    /// * `side` - The side-panel interface component ID.
-    fn if_openmain_side(&mut self, com: u16, side: u16);
+    /// * `interface` - The main interface ID.
+    /// * `side` - The side-panel interface ID.
+    fn if_openmain_side(&mut self, interface: TypeId, side: TypeId);
 
     /// Opens a full-screen main-area interface.
     ///
     /// # Arguments
-    /// * `com` - The interface component ID.
-    fn if_openmain(&mut self, com: u16);
+    /// * `interface` - The interface ID.
+    fn if_openmain(&mut self, interface: TypeId);
 
     /// Opens a side-panel interface.
     ///
     /// # Arguments
-    /// * `com` - The interface component ID.
-    fn if_openside(&mut self, com: u16);
+    /// * `interface` - The interface ID.
+    fn if_openside(&mut self, interface: TypeId);
 
     /// Sets the animation displayed on an interface component.
     ///
     /// # Arguments
     /// * `com` - The interface component ID.
     /// * `seq` - The sequence (animation) ID to display.
-    fn if_setanim(&mut self, com: i32, seq: TypeId);
+    fn if_setanim(&mut self, com: ComId, seq: TypeId);
 
     /// Sets the colour of an interface component.
     ///
     /// # Arguments
     /// * `com` - The interface component ID.
     /// * `colour` - The RGB15 colour value.
-    fn if_setcolour(&mut self, com: i32, colour: u16);
+    fn if_setcolour(&mut self, com: ComId, colour: u16);
 
     /// Shows or hides an interface component.
     ///
     /// # Arguments
     /// * `com` - The interface component ID.
     /// * `hide` - `true` to hide, `false` to show.
-    fn if_sethide(&mut self, com: i32, hide: bool);
+    fn if_sethide(&mut self, com: ComId, hide: bool);
 
     /// Sets the model displayed on an interface component.
     ///
     /// # Arguments
     /// * `com` - The interface component ID.
     /// * `model` - The model ID to display.
-    fn if_setmodel(&mut self, com: i32, model: TypeId);
+    fn if_setmodel(&mut self, com: ComId, model: TypeId);
 
     /// Sets the graphic (a sprite) displayed on an interface component.
     ///
@@ -228,14 +228,14 @@ pub trait ScriptInterface {
     /// * `com` - The interface component ID.
     /// * `graphic` - The sprite ID to display.
     #[cfg(since_647)]
-    fn if_setgraphic(&mut self, com: i32, graphic: TypeId);
+    fn if_setgraphic(&mut self, com: ComId, graphic: TypeId);
 
     /// Sets an NPC chathead model on an interface component.
     ///
     /// # Arguments
     /// * `com` - The interface component ID.
     /// * `npc` - The NPC type ID whose head model to display.
-    fn if_setnpchead(&mut self, com: i32, npc: TypeId);
+    fn if_setnpchead(&mut self, com: ComId, npc: TypeId);
 
     /// Displays an object model on an interface component at the given zoom level.
     ///
@@ -243,13 +243,13 @@ pub trait ScriptInterface {
     /// * `com` - The interface component ID.
     /// * `obj` - The object (item) type ID.
     /// * `scale` - The zoom level for the model display.
-    fn if_setobject(&mut self, com: i32, obj: TypeId, scale: i32);
+    fn if_setobject(&mut self, com: ComId, obj: TypeId, scale: i32);
 
     /// Sets the player's own chathead model on an interface component.
     ///
     /// # Arguments
     /// * `com` - The interface component ID.
-    fn if_setplayerhead(&mut self, com: i32);
+    fn if_setplayerhead(&mut self, com: ComId);
 
     /// Sets the position of an interface component.
     ///
@@ -257,15 +257,15 @@ pub trait ScriptInterface {
     /// * `com` - The interface component ID.
     /// * `x` - The X position in interface coordinates.
     /// * `y` - The Y position in interface coordinates.
-    fn if_setposition(&mut self, com: i32, x: u16, y: u16);
+    fn if_setposition(&mut self, com: ComId, x: u16, y: u16);
 
     /// Sets the scrollbar position on an interface component.
     #[cfg(since_245_2)]
-    fn if_setscrollpos(&mut self, com: i32, y: u16);
+    fn if_setscrollpos(&mut self, com: ComId, y: u16);
 
-    /// Opens a modal overlay interface component.
+    /// Opens an overlay, or closes the current overlay for `TypeId::NULL`.
     #[cfg(since_244)]
-    fn if_openoverlay(&mut self, com: u16);
+    fn if_openoverlay(&mut self, interface: TypeId);
 
     /// Recolors an interface component model, remapping one color to another.
     ///
@@ -274,14 +274,14 @@ pub trait ScriptInterface {
     /// * `src` - The source color to replace.
     /// * `dst` - The destination color to apply.
     #[cfg(before_244)]
-    fn if_setrecol(&mut self, com: u16, src: u16, dst: u16);
+    fn if_setrecol(&mut self, com: ComId, src: u16, dst: u16);
 
-    /// Assigns an interface component to a tab slot.
+    /// Assigns an interface to a tab, or clears the tab for `TypeId::NULL`.
     ///
     /// # Arguments
     /// * `interface` - The interface ID to place in the tab.
     /// * `tab` - The tab index.
-    fn if_settab(&mut self, interface: u16, tab: u8);
+    fn if_settab(&mut self, interface: TypeId, tab: u8);
 
     /// Switches the client's currently selected (active) tab.
     ///
@@ -294,5 +294,5 @@ pub trait ScriptInterface {
     /// # Arguments
     /// * `com` - The interface component ID.
     /// * `text` - The text string to display.
-    fn if_settext(&mut self, com: i32, text: &str);
+    fn if_settext(&mut self, com: ComId, text: &str);
 }

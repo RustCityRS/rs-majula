@@ -31,8 +31,8 @@ use rsmod::PathRequest;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 
 impl ScriptVars for ActivePlayer {
-    fn stored_varp(&self, id: u16) -> Option<&VarValue> {
-        Some(self.player.vars.get(id))
+    fn stored_varp(&self, id: TypeId) -> Option<&VarValue> {
+        Some(self.player.vars.get(id.g2()))
     }
 
     /// Writes a player variable (varp) and optionally transmits the change to the client.
@@ -41,29 +41,29 @@ impl ScriptVars for ActivePlayer {
     ///
     /// **Called by:** `POP_VARP` and `POP_VARPBIT` in `ops::vars` via `PlayerVars`
     /// **Calls:** `ActivePlayer::set_varp`
-    fn set_var(&mut self, id: u16, value: VarValue, transmit: bool) {
-        self.set_varp(id, value, transmit);
+    fn set_var(&mut self, id: TypeId, value: VarValue, transmit: bool) {
+        self.set_varp(id.g2(), value, transmit);
     }
 
     #[cfg(since_530)]
-    fn sendvarc(&mut self, id: u16, value: i32) {
-        self.varc_transmit(id, value);
+    fn sendvarc(&mut self, id: TypeId, value: i32) {
+        self.varc_transmit(id.g2(), value);
     }
 
     #[cfg(since_530)]
-    fn sendvarc_str(&mut self, id: u16, value: &str) {
-        self.varc_str_transmit(id, value);
+    fn sendvarc_str(&mut self, id: TypeId, value: &str) {
+        self.varc_str_transmit(id.g2(), value);
     }
 
     #[cfg(since_530)]
-    fn varc(&self, id: u16) -> i32 {
-        let index = engine().varcs().index(id, false);
+    fn varc(&self, id: TypeId) -> i32 {
+        let index = engine().varcs().index(id.g2(), false);
         self.player.varcs[index].as_int()
     }
 
     #[cfg(since_530)]
-    fn varc_str(&self, id: u16) -> &str {
-        let index = engine().varcs().index(id, true);
+    fn varc_str(&self, id: TypeId) -> &str {
+        let index = engine().varcs().index(id.g2(), true);
         match &self.player.varcs[index] {
             VarValue::String(value) => value,
             _ => unreachable!(),
@@ -79,7 +79,7 @@ impl ScriptInterface for ActivePlayer {
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** sets `self.player.resume_buttons`
     #[cfg(since_530)]
-    fn if_setresumebuttons(&mut self, buttons: Option<Vec<i32>>) {
+    fn if_setresumebuttons(&mut self, buttons: Option<Vec<ComId>>) {
         self.player.resume_buttons = buttons;
     }
 
@@ -90,7 +90,7 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** pushes onto `self.player.resume_buttons`
-    fn if_addresumebutton(&mut self, button: i32) {
+    fn if_addresumebutton(&mut self, button: ComId) {
         self.player
             .resume_buttons
             .get_or_insert_with(Vec::new)
@@ -98,35 +98,36 @@ impl ScriptInterface for ActivePlayer {
     }
 
     #[cfg(since_530)]
-    fn if_opentop(&mut self, com: u16, mode: u8) {
-        self.if_open_top(com, mode);
+    fn if_opentop(&mut self, interface: TypeId, mode: u8) {
+        self.if_open_top(interface.g2(), mode);
     }
 
     #[cfg(since_530)]
-    fn if_opensub(&mut self, sub_id: u16, parent_hash: i32) {
+    fn if_opensub(&mut self, interface: TypeId, parent: ComId) {
+        let parent_hash = parent.int();
         #[cfg(all(since_647, before_742))]
         if self.player.modal_pending(parent_hash) {
             self.player.pending_subs.retain(|&(_, p)| p != parent_hash);
-            self.player.pending_subs.push((sub_id, parent_hash));
+            self.player.pending_subs.push((interface.g2(), parent_hash));
             return;
         }
         let kind = self.player.sub_kind(parent_hash);
-        self.if_open_sub(sub_id, parent_hash, kind);
+        self.if_open_sub(interface.g2(), parent_hash, kind);
     }
 
     #[cfg(since_530)]
-    fn if_closesub(&mut self, component_hash: i32) {
-        self.if_close_sub(component_hash);
+    fn if_closesub(&mut self, component_hash: ComId) {
+        self.if_close_sub(component_hash.int());
     }
 
     #[cfg(since_530)]
-    fn if_movesub(&mut self, from: i32, to: i32) {
-        self.if_move_sub(from, to);
+    fn if_movesub(&mut self, from: ComId, to: ComId) {
+        self.if_move_sub(from.int(), to.int());
     }
 
     #[cfg(since_530)]
-    fn if_setevents(&mut self, com: i32, slot1: i32, slot2: i32, settings: IfEvents) {
-        self.if_set_events(com, slot1 as u16, slot2 as u16, settings.0 as i32);
+    fn if_setevents(&mut self, com: ComId, slot1: i32, slot2: i32, settings: IfEvents) {
+        self.if_set_events(com.int(), slot1 as u16, slot2 as u16, settings.0 as i32);
     }
 
     #[cfg(since_530)]
@@ -149,19 +150,23 @@ impl ScriptInterface for ActivePlayer {
         Self::close_modal(self, clear)
     }
 
-    /// Closes any open modal interface unless `com` is the only one open.
+    /// Closes any open modal interface unless `interface` is the only one open.
     ///
     /// # Call Stack
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::close_modal`
-    fn if_close_others(&mut self, com: u16) -> Result<()> {
+    fn if_close_others(&mut self, interface: TypeId) -> Result<()> {
         let open = [
             self.player.modal_main,
             self.player.modal_chat,
             self.player.modal_side,
         ];
-        if open.into_iter().flatten().all(|modal| modal == com) {
+        if open
+            .into_iter()
+            .flatten()
+            .all(|modal| modal == interface.g2())
+        {
             return Ok(());
         }
         Self::close_modal(self, true)
@@ -173,8 +178,8 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::open_chat_modal`
-    fn if_openchat(&mut self, id: u16) {
-        self.open_chat_modal(id);
+    fn if_openchat(&mut self, interface: TypeId) {
+        self.open_chat_modal(interface.g2());
     }
 
     /// Opens a main-area interface alongside a side-panel interface.
@@ -183,8 +188,8 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::open_main_side_modal`
-    fn if_openmain_side(&mut self, com: u16, side: u16) {
-        self.open_main_side_modal(com, side);
+    fn if_openmain_side(&mut self, interface: TypeId, side: TypeId) {
+        self.open_main_side_modal(interface.g2(), side.g2());
     }
 
     /// Opens a full-screen main-area interface.
@@ -193,8 +198,8 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::open_main_modal`
-    fn if_openmain(&mut self, com: u16) {
-        self.open_main_modal(com);
+    fn if_openmain(&mut self, interface: TypeId) {
+        self.open_main_modal(interface.g2());
     }
 
     /// Opens a side-panel interface.
@@ -203,8 +208,8 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::open_side_modal`
-    fn if_openside(&mut self, com: u16) {
-        self.open_side_modal(com);
+    fn if_openside(&mut self, interface: TypeId) {
+        self.open_side_modal(interface.g2());
     }
 
     /// Sets the animation displayed on an interface component.
@@ -213,7 +218,7 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::if_setanim`
-    fn if_setanim(&mut self, com: i32, seq: TypeId) {
+    fn if_setanim(&mut self, com: ComId, seq: TypeId) {
         self.if_setanim(com, seq);
     }
 
@@ -223,7 +228,7 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::if_setcolour`
-    fn if_setcolour(&mut self, com: i32, colour: u16) {
+    fn if_setcolour(&mut self, com: ComId, colour: u16) {
         self.if_setcolour(com, colour);
     }
 
@@ -233,7 +238,7 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::if_sethide`
-    fn if_sethide(&mut self, com: i32, hide: bool) {
+    fn if_sethide(&mut self, com: ComId, hide: bool) {
         self.if_sethide(com, hide);
     }
 
@@ -243,7 +248,7 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::if_setmodel`
-    fn if_setmodel(&mut self, com: i32, model: TypeId) {
+    fn if_setmodel(&mut self, com: ComId, model: TypeId) {
         self.if_setmodel(com, model);
     }
 
@@ -254,7 +259,7 @@ impl ScriptInterface for ActivePlayer {
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::if_setgraphic`
     #[cfg(since_647)]
-    fn if_setgraphic(&mut self, com: i32, graphic: TypeId) {
+    fn if_setgraphic(&mut self, com: ComId, graphic: TypeId) {
         self.if_setgraphic(com, graphic);
     }
 
@@ -264,7 +269,7 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::if_setnpchead`
-    fn if_setnpchead(&mut self, com: i32, npc: TypeId) {
+    fn if_setnpchead(&mut self, com: ComId, npc: TypeId) {
         self.if_setnpchead(com, npc);
     }
 
@@ -274,7 +279,7 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::if_setobject`
-    fn if_setobject(&mut self, com: i32, obj: TypeId, scale: i32) {
+    fn if_setobject(&mut self, com: ComId, obj: TypeId, scale: i32) {
         self.if_setobject(com, obj, scale);
     }
 
@@ -284,7 +289,7 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::if_setplayerhead`
-    fn if_setplayerhead(&mut self, com: i32) {
+    fn if_setplayerhead(&mut self, com: ComId) {
         self.if_setplayerhead(com);
     }
 
@@ -294,20 +299,20 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::if_setposition`
-    fn if_setposition(&mut self, com: i32, x: u16, y: u16) {
+    fn if_setposition(&mut self, com: ComId, x: u16, y: u16) {
         self.if_setposition(com, x, y);
     }
 
     /// Sets the scrollbar position on an interface component.
     #[cfg(since_245_2)]
-    fn if_setscrollpos(&mut self, com: i32, y: u16) {
+    fn if_setscrollpos(&mut self, com: ComId, y: u16) {
         self.if_setscrollpos(com, y);
     }
 
-    /// Opens a modal overlay interface component.
+    /// Opens an overlay, or closes the current overlay for `TypeId::NULL`.
     #[cfg(since_244)]
-    fn if_openoverlay(&mut self, com: u16) {
-        self.if_openoverlay(com);
+    fn if_openoverlay(&mut self, interface: TypeId) {
+        self.if_openoverlay(interface);
     }
 
     /// Recolors an interface component model.
@@ -317,17 +322,17 @@ impl ScriptInterface for ActivePlayer {
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::if_setrecol`
     #[cfg(before_244)]
-    fn if_setrecol(&mut self, com: u16, src: u16, dst: u16) {
+    fn if_setrecol(&mut self, com: ComId, src: u16, dst: u16) {
         self.if_setrecol(com, src, dst);
     }
 
-    /// Assigns an interface component to a tab slot.
+    /// Assigns an interface to a tab, or clears the tab for `TypeId::NULL`.
     ///
     /// # Call Stack
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::set_tab`
-    fn if_settab(&mut self, interface: u16, tab: u8) {
+    fn if_settab(&mut self, interface: TypeId, tab: u8) {
         self.set_tab(interface, tab);
     }
 
@@ -347,7 +352,7 @@ impl ScriptInterface for ActivePlayer {
     ///
     /// **Called by:** VM ops via `ScriptInterface`
     /// **Calls:** `ActivePlayer::if_settext`
-    fn if_settext(&mut self, com: i32, text: &str) {
+    fn if_settext(&mut self, com: ComId, text: &str) {
         if text.contains("\\n") && text.contains('@') {
             self.if_settext(com, &preserve_settext_colors(text));
         } else {
@@ -395,7 +400,7 @@ impl ScriptPlayer for ActivePlayer {
     /// **Called by:** VM ops via `ScriptPlayer` trait
     /// **Calls:** `Option::map`, `Option::unwrap_or`
     fn last_com(&self) -> i32 {
-        self.player.last_com.unwrap_or(-1)
+        self.player.last_com.map_or(-1, ComId::int)
     }
 
     /// Returns the inventory slot index from the last interaction, or `-1` if none.
@@ -435,7 +440,7 @@ impl ScriptPlayer for ActivePlayer {
     /// **Called by:** VM ops via `ScriptPlayer` trait
     #[cfg(since_530)]
     fn last_targetcom(&self) -> i32 {
-        self.player.last_target_com.unwrap_or(-1)
+        self.player.last_target_com.map_or(-1, ComId::int)
     }
 
     /// Returns the tile the last ground target was aimed at, or `-1` if none.
@@ -1121,7 +1126,7 @@ impl ScriptPlayer for ActivePlayer {
             c_legs,
             c_feet,
             c_skin,
-        ] = engine().layout.design.map(|id| self.varc(id));
+        ] = engine().layout.design.map(|id| self.varc(id.into()));
         let [c_hair, c_top, c_legs, c_feet, c_skin] =
             [c_hair, c_top, c_legs, c_feet, c_skin].map(|colour| colour as u8);
 

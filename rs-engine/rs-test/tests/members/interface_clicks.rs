@@ -77,7 +77,7 @@ fn clicks_require_server_permissions_and_current_inventory_contents() {
                     player.subs.events.insert((BACKPACK, 0), 0);
                 }
                 6 => {
-                    player.clear_inv_transmits(BACKPACK);
+                    player.clear_inv_transmits(BACKPACK.into());
                 }
                 7 => {
                     player.state.delayed = true;

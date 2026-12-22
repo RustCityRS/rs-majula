@@ -1,6 +1,7 @@
 use crate::player::LobbyPlayer;
 use rs_pack::cache::script::Script;
 use rs_pack::startup::LobbyAssets;
+use rs_ver::ComId;
 use rs_vm::ops::{core, debug, interface, vars};
 use rs_vm::pointer::ScriptPointer;
 use rs_vm::register::OpsRegistry;
@@ -86,7 +87,7 @@ impl LobbyPlayer {
         assets: &LobbyAssets,
         vm: &LobbyVm,
         trigger: ServerTriggerType,
-        component: Option<i32>,
+        component: Option<ComId>,
     ) -> bool {
         self.run_trigger(assets, vm, trigger, component)
             .unwrap_or(true)
@@ -97,8 +98,9 @@ impl LobbyPlayer {
         assets: &LobbyAssets,
         vm: &LobbyVm,
         trigger: ServerTriggerType,
-        component: Option<i32>,
+        component: Option<ComId>,
     ) -> Result<bool> {
+        let component = component.map(ComId::int);
         let Some(script) = assets
             .scripts
             .get_by_trigger(trigger as i32, component, None)

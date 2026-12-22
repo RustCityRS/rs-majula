@@ -15,10 +15,7 @@ use rs_vm::{ComId, ScriptError};
 #[cfg(before_647)]
 impl ClientGameHandler for InvButtonD {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
-        #[cfg(before_530)]
         let com = self.com.into();
-        #[cfg(since_530)]
-        let com = self.com;
         handle(com, self.slot, com, self.slot2, false, active)
     }
 }
@@ -26,7 +23,14 @@ impl ClientGameHandler for InvButtonD {
 #[cfg(since_530)]
 impl ClientGameHandler for IfButtonD {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
-        handle(self.com, self.slot, self.com2, self.slot2, true, active)
+        handle(
+            self.com.into(),
+            self.slot,
+            self.com2.into(),
+            self.slot2,
+            true,
+            active,
+        )
     }
 }
 
@@ -109,7 +113,7 @@ fn handle(
     }
     let protect = component_protected(active, com);
     match engine_mut().run_script_by_trigger(
-        (ServerTriggerType::InvButtonD, Some(com), None),
+        (ServerTriggerType::InvButtonD, Some(com.int()), None),
         Some(ScriptSubject::Player(active.player.uid)),
         None,
         Some(protect),
@@ -143,7 +147,7 @@ fn resync(active: &mut ActivePlayer, com: ComId, slot: u16, com2: ComId, slot2: 
                     inv.get(slot2).map(|item| (item.obj, item.num as i32)),
                 ),
             ];
-            active.update_inv_partial(com as u16, &partial);
+            active.update_inv_partial(com.raw(), &partial);
         }
     }
     #[cfg(since_530)]

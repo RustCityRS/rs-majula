@@ -37,6 +37,7 @@ use rs_vm::subject::ScriptSubject;
 /// **Calls:** `engine_mut().run_script_by_state`
 impl ClientGameHandler for ResumePauseButton {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
+        let com = self.com.into();
         active.watch_op(Op::Other);
         active.watch_note("Click here to continue");
         // The "Accept" of a clan invitation has no script behind it.
@@ -48,7 +49,7 @@ impl ClientGameHandler for ResumePauseButton {
         }
         #[cfg(before_530)]
         {
-            active.player.last_com = Some(self.com.into());
+            active.player.last_com = Some(com);
         }
         let Some(state) = &active.player.state.active_script else {
             return Err(ScriptError::Client(
@@ -68,20 +69,20 @@ impl ClientGameHandler for ResumePauseButton {
         // left alone it would still hold whatever button came before.
         #[cfg(since_530)]
         {
-            if component_events(active, self.com, self.slot)
+            if component_events(active, com, self.slot)
                 .is_none_or(|events| !events.is_pause_button())
                 || active
                     .player
                     .resume_buttons
                     .as_ref()
-                    .is_some_and(|buttons| !buttons.contains(&self.com))
+                    .is_some_and(|buttons| !buttons.contains(&com))
             {
                 return Err(ScriptError::Client(format!(
                     "Component is not an active pause button: {}",
                     self.com
                 )));
             }
-            active.player.last_com = Some(self.com);
+            active.player.last_com = Some(com);
             active.player.last_slot = (self.slot != u16::MAX).then_some(self.slot);
         }
 

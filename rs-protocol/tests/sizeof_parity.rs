@@ -9,7 +9,7 @@ use rs_io::Packet;
 use rs_protocol::network::game::server::*;
 use rs_protocol::network::game::server_prot::ServerProt;
 use rs_protocol::network::game::server_prot_message::ServerProtMessage;
-use rs_ver::TypeId;
+use rs_ver::{ComId, TypeId};
 
 const PAD: usize = 512;
 
@@ -98,79 +98,113 @@ fn sizeof_matches_encode_for_every_server_packet() {
     check(
         seen,
         if_setanim::IfSetAnim {
-            com: 5,
+            com: ComId::new(5),
             seq: TypeId::new(808),
         },
     );
     check(
         seen,
         if_setcolour::IfSetColour {
-            com: 6,
+            com: ComId::new(6),
             colour: 0x7fff,
         },
     );
-    check(seen, if_sethide::IfSetHide { com: 7, hide: true });
+    check(
+        seen,
+        if_sethide::IfSetHide {
+            com: ComId::new(7),
+            hide: true,
+        },
+    );
     check(
         seen,
         if_setmodel::IfSetModel {
-            com: 8,
+            com: ComId::new(8),
             model: TypeId::new(1337),
         },
     );
     check(
         seen,
         if_setnpchead::IfSetNpcHead {
-            com: 9,
+            com: ComId::new(9),
             npc: TypeId::new(44),
         },
     );
     check(
         seen,
         if_setobject::IfSetObject {
-            com: 10,
+            com: ComId::new(10),
             obj: TypeId::new(995),
             scale: 100,
         },
     );
-    check(seen, if_setplayerhead::IfSetPlayerHead { com: 11 });
+    check(
+        seen,
+        if_setplayerhead::IfSetPlayerHead {
+            com: ComId::new(11),
+        },
+    );
     check(
         seen,
         if_setposition::IfSetPosition {
-            com: 12,
+            com: ComId::new(12),
             x: 13,
             y: 14,
         },
     );
-    check(seen, if_settab::IfSetTab { com: 15, tab: 3 });
+    check(
+        seen,
+        if_settab::IfSetTab {
+            interface: TypeId::new(15),
+            tab: 3,
+        },
+    );
     check(seen, if_settab_active::IfSetTabActive { tab: 6 });
     check(
         seen,
         if_settext::IfSetText {
-            com: 16,
+            com: ComId::new(16),
             text: ASCII,
         },
     );
     check(
         seen,
         if_settext::IfSetText {
-            com: 16,
+            com: ComId::new(16),
             text: NON_ASCII,
         },
     );
-    check(seen, if_settext::IfSetText { com: 16, text: "" });
+    check(
+        seen,
+        if_settext::IfSetText {
+            com: ComId::new(16),
+            text: "",
+        },
+    );
     #[cfg(before_244)]
     check(
         seen,
         if_setrecol::IfSetRecol {
-            com: 17,
+            com: ComId::new(17),
             src: 100,
             dst: 200,
         },
     );
     #[cfg(since_245_2)]
-    check(seen, if_setscrollpos::IfSetScrollPos { com: 18, y: 250 });
+    check(
+        seen,
+        if_setscrollpos::IfSetScrollPos {
+            com: ComId::new(18),
+            y: 250,
+        },
+    );
     #[cfg(since_244)]
-    check(seen, if_openoverlay::IfOpenOverlay { com: 19 });
+    check(
+        seen,
+        if_openoverlay::IfOpenOverlay {
+            interface: TypeId::new(19),
+        },
+    );
 
     // Tutorial / hints
     check(seen, tut_flash::TutFlash { tab: 1 });

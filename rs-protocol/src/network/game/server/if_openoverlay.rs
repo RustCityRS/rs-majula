@@ -1,29 +1,22 @@
-#[cfg(since_244)]
 use crate::network::game::server::ServerProtMessage;
-#[cfg(since_244)]
 use crate::network::game::server_prot::ServerProt;
-#[cfg(since_244)]
 use crate::network::game::server_prot_message::ServerProtMessageInfo;
-#[cfg(since_244)]
 use crate::network::game::server_prot_priority::ServerProtPriority;
-#[cfg(since_244)]
 use rs_io::{Packet, PacketFrame};
-#[cfg(since_244)]
 use rs_protocol_macros::server_prot;
+use rs_ver::TypeId;
 
-#[cfg(since_244)]
 #[server_prot(IfOpenOverlay, Buffered, Fixed)]
 pub struct IfOpenOverlay {
-    pub com: u16,
+    pub interface: TypeId,
 }
 
-#[cfg(since_244)]
 impl ServerProtMessage for IfOpenOverlay {
     fn encode(&self, buf: &mut Packet) {
-        buf.p2(self.com);
+        buf.p2(self.interface.g2());
     }
 
     fn sizeof(&self) -> usize {
-        size_of_val(&self.com)
+        size_of_val(&self.interface)
     }
 }

@@ -11,7 +11,7 @@ use crate::*;
 #[cfg(since_530)]
 use rs_pack::cache::MIDI_JINGLE_BASE;
 use rs_pack::types::HuntCheckVis;
-use rs_ver::TypeId;
+use rs_ver::{ComId, TypeId};
 use runec::opcodes::*;
 
 #[cfg(all(since_530, before_647))]
@@ -1017,7 +1017,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
             player.stopaction()?;
             player.set_interaction_npc(nid, ServerTriggerType::ApNpcT as u8);
-            player.set_interaction_spell(spell);
+            player.set_interaction_spell(ComId::from_int(spell));
         });
 
         // 2080
@@ -1078,7 +1078,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
             player.stopaction()?;
             player.set_interaction_player(target.pid(), ServerTriggerType::ApPlayerT as u8);
-            player.set_interaction_spell(spell);
+            player.set_interaction_spell(ComId::from_int(spell));
         });
 
         // 2083

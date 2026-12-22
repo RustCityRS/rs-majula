@@ -153,7 +153,7 @@ impl ActivePlayer {
                 .map(|i| i.map(|it| (it.obj, it.num as i32)))
                 .collect();
             for com in coms {
-                self.update_inv_full(com as u16, &full);
+                self.update_inv_full(com.raw(), &full);
             }
         }
     }

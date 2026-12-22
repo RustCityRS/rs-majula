@@ -18,6 +18,7 @@ use rs_protocol::network::game::server::friendlist_loaded::FriendlistLoaded;
 use rs_protocol::network::game::server::logout_full::LogoutFull;
 use rs_protocol::world_list::WorldList;
 use rs_util::base37::to_userhash;
+use rs_ver::TypeId;
 use rs_vm::session::PlayerVars;
 use rs_vm::trigger::ServerTriggerType;
 use rs_vm::util::RUNEDAY_EPOCH_DAYS;
@@ -83,8 +84,8 @@ struct Pending {
 /// Guardian in the lobby, where it has them (742).
 #[derive(Clone, Copy)]
 struct AccountVars {
-    email: Option<u16>,
-    guardian: Option<u16>,
+    email: Option<TypeId>,
+    guardian: Option<TypeId>,
 }
 
 #[derive(PartialEq)]
@@ -166,11 +167,13 @@ impl LobbyEngine {
             email: assets
                 .varps
                 .get_by_debugname("email_validation")
-                .and_then(|varp| u16::try_from(varp.id.index()).ok()),
+                .map(|varp| varp.id)
+                .filter(|id| u16::try_from(id.index()).is_ok()),
             guardian: assets
                 .varpbits
                 .get_by_debugname("account_guardian")
-                .and_then(|bit| u16::try_from(bit.id.index()).ok()),
+                .map(|bit| bit.id)
+                .filter(|id| u16::try_from(id.index()).is_ok()),
         };
         let mut engine = Self {
             config,
@@ -514,7 +517,7 @@ impl LobbyEngine {
                                 name,
                                 ip,
                                 p.request.client_session,
-                                self.assets.toplevel,
+                                TypeId::new(self.assets.toplevel),
                             );
                             player.member = p.member;
                             player.chat_filters =

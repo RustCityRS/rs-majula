@@ -13,10 +13,7 @@ use rs_vm::trigger::ServerTriggerType;
 
 impl ClientGameHandler for OpPlayerT {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
-        #[cfg(before_530)]
         let com = self.com.into();
-        #[cfg(since_530)]
-        let com = self.com;
         #[cfg(since_647)]
         if transmitted_inv(active, com).is_some() {
             return opplayeru::handle(self.pid, com, self.slot, self.obj.g2(), active);
@@ -49,7 +46,7 @@ impl ClientGameHandler for OpPlayerT {
         // The clan chat's Invite button asks the player at once: the invitation
         // is shown to them wherever they stand.
         #[cfg(all(since_647, before_742))]
-        if crate::clan_settings::invite_button(active, com, self.pid) {
+        if crate::clan_settings::invite_button(active, com.int(), self.pid) {
             active.unset_map_flag();
             return Ok(());
         }
