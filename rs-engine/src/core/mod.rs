@@ -186,11 +186,8 @@ pub struct Engine {
     pub ether_ready: bool,
     #[cfg(since_647)]
     pub world_list: WorldList,
-    /// The Grand Exchange's guide prices by obj, read from the database each
-    /// time this world connects (see [`crate::stockmarket::guide_price`]).
     #[cfg(all(since_647, before_742))]
     pub stockmarket_prices: FxHashMap<u16, i32>,
-    /// The Grand Exchange book of a world without a database.
     #[cfg(all(since_647, before_742))]
     pub stockmarket_local: crate::stockmarket::LocalBook,
     pub pending_logins: Vec<PendingLogin>,

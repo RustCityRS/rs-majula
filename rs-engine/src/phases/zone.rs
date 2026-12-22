@@ -164,7 +164,7 @@ impl Engine {
     /// * Rebuilds the shared data buffer on each modified zone.
     fn compute_zone_shared(&mut self) {
         for coord in &self.zones_tracking {
-            if let Some(zone) = self.zones.zones.get_mut(coord) {
+            if let Some(zone) = self.zones.raw_mut().get_mut(coord) {
                 zone.compute_shared();
             }
         }

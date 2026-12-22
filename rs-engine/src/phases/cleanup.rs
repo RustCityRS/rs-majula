@@ -70,7 +70,7 @@ impl Engine {
     /// * Resets per-tick state on modified zones.
     fn reset_zones(&mut self) {
         for coord in self.zones_tracking.drain() {
-            if let Some(zone) = self.zones.zones.get_mut(&coord) {
+            if let Some(zone) = self.zones.raw_mut().get_mut(&coord) {
                 zone.reset();
             }
         }
