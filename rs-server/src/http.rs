@@ -640,13 +640,9 @@ async fn route(
             let bytes = cache
                 .read(|cache| render_client(&cache.static_assets))
                 .into_bytes();
-            let len = bytes.len();
             (
                 "200 OK",
-                format!(
-                    "Content-Type: text/html; charset=UTF-8\r\nCache-Control: no-cache\r\n{}Content-Length: {len}\r\n",
-                    frame_ancestors(site_origin)
-                ),
+                client_headers(query, site_origin, bytes.len()),
                 Body::Owned(bytes),
             )
         }
@@ -861,6 +857,16 @@ fn read_asset(path: &str, cache: &CacheStore) -> Option<(&'static str, Body)> {
         _ => cache.static_assets.get(path),
     }?;
     Some((content_type, Body::Shared(Arc::clone(data))))
+}
+
+fn client_headers(query: &str, site_origin: Option<&str>, len: usize) -> String {
+    let mut headers = frame_ancestors(site_origin);
+    if form_urlencoded::parse(query.as_bytes()).any(|(key, _)| key == "stats") {
+        headers.push_str("Document-Policy: js-profiling\r\n");
+    }
+    format!(
+        "Content-Type: text/html; charset=UTF-8\r\nCache-Control: no-cache\r\n{headers}Content-Length: {len}\r\n"
+    )
 }
 
 /// Load device.js before the game opens its first connection.
@@ -1109,6 +1115,15 @@ mod tests {
     fn web_client_enables_shared_memory() {
         assert!(ISOLATION_HEADERS.contains("Cross-Origin-Opener-Policy: same-origin\r\n"));
         assert!(ISOLATION_HEADERS.contains("Cross-Origin-Embedder-Policy: require-corp\r\n"));
+    }
+
+    #[test]
+    fn client_stats_enable_cpu_profiling() {
+        let policy = "Document-Policy: js-profiling\r\n";
+        assert!(client_headers("stats=true", None, 0).contains(policy));
+        assert!(client_headers("worldid=1&stats", None, 0).contains(policy));
+        assert!(!client_headers("other=stats", None, 0).contains(policy));
+        assert!(!client_headers("", None, 0).contains(policy));
     }
 
     #[cfg(not(rev = "742"))]
