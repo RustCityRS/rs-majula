@@ -1,16 +1,8 @@
-#[cfg(since_647)]
-pub mod controller_uid;
 pub mod engine;
 pub mod iterators;
-pub mod loc_serial;
 pub mod macros;
-pub mod npc_uid;
-pub mod obj_serial;
 pub mod ops;
-pub mod player_uid;
 pub mod pointer;
-#[cfg(since_530)]
-pub mod region_uid;
 pub mod register;
 pub mod session;
 pub mod state;
@@ -19,14 +11,6 @@ pub mod trigger;
 pub mod util;
 pub mod vm;
 
-#[cfg(since_647)]
-pub use controller_uid::ControllerUid;
-pub use loc_serial::LocSerial;
-pub use npc_uid::NpcUid;
-pub use obj_serial::ObjSerial;
-pub use player_uid::PlayerUid;
-#[cfg(since_530)]
-pub use region_uid::RegionUid;
 pub use rs_ver::ComId;
 
 use crate::trigger::ServerTriggerType;

@@ -751,8 +751,8 @@ pub fn delete_save_file(username: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rs_util::PlayerUid;
     use rs_var::VarSet;
-    use rs_vm::PlayerUid;
     use std::iter;
 
     #[test]

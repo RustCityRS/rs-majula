@@ -11,8 +11,8 @@ use rs_grid::CoordGrid;
 use rs_pack::types::{LocAngle, LocShape};
 use rs_protocol::network::game::server_prot::ServerProt;
 use rs_test::runner;
+use rs_util::RegionUid;
 use rs_ver::TypeId;
-use rs_vm::RegionUid;
 use rs_vm::engine::ScriptEngine;
 use rsmod::rsmod::flag::zone_flag::ZoneFlag;
 

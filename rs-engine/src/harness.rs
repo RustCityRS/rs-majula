@@ -101,9 +101,11 @@ use rs_protocol::network::game::client::url_request::UrlRequest;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_protocol::network::game::client_prot_frame::ClientProtFrame;
 use rs_protocol::network::game::server_prot::ServerProt;
+use rs_util::RegionUid;
 #[cfg(since_530)]
 use rs_var::VarSet;
 use rs_ver::TypeId;
+use rs_vm::ScriptError;
 use rs_vm::engine::{ScriptPlayer, with_engine};
 use rs_vm::ops::test;
 use rs_vm::pointer::ScriptPointer;
@@ -112,7 +114,6 @@ use rs_vm::session::EngineHost;
 use rs_vm::state::{LocRef, ScriptState};
 use rs_vm::subject::ScriptSubject;
 use rs_vm::trigger::ServerTriggerType as Trigger;
-use rs_vm::{RegionUid, ScriptError};
 use runec::opcodes::{SETUP_PLAYER, TEST_OP, WAIT_FOR};
 #[cfg(since_647)]
 use std::cell::Cell;

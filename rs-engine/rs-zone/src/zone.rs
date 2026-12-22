@@ -1,7 +1,7 @@
 use crate::zone_event::ZoneEvent;
 use crate::zone_event_type::ZoneEventType;
 use crate::zone_message::ZoneMessage;
-use rs_entity::{EntityLifeTime, Loc, LocSerial, Obj, ObjSerial};
+use rs_entity::{EntityLifeTime, Loc, Obj};
 use rs_grid::ZoneCoordGrid;
 use rs_io::Packet;
 use rs_pack::types::LocLayer;
@@ -15,6 +15,7 @@ use rs_protocol::network::game::server::loc_prefetch::LocPrefetch;
 use rs_protocol::network::game::server::obj_add::ObjAdd;
 use rs_protocol::network::game::server::obj_del::ObjDel;
 use rs_protocol::network::game::server::obj_reveal::ObjReveal;
+use rs_util::{LocSerial, ObjSerial};
 use rs_ver::TypeId;
 use rustc_hash::FxHashMap;
 use std::mem;

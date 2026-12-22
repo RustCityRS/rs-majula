@@ -1,10 +1,6 @@
-#[cfg(since_647)]
-use crate::ControllerUid;
-#[cfg(since_530)]
-use crate::RegionUid;
+use crate::ComId;
 use crate::session::ScriptInterface;
 use crate::state::{LocRef, NpcRef, ObjRef, QueuePriority, ScriptArgument, TimerPriority};
-use crate::{ComId, ObjSerial, PlayerUid};
 use rs_grid::CoordGrid;
 use rs_inv::{Inventory, Item};
 use rs_pack::cache::VarValue;
@@ -42,7 +38,12 @@ use rs_pack::cache::varpbit::VarpBitTypeProvider;
 use rs_pack::cache::vars::VarsTypeProvider;
 use rs_pack::cache::wordenc::WordEncProvider;
 use rs_pack::types::{LocAngle, LocShape};
+#[cfg(since_647)]
+use rs_util::ControllerUid;
+#[cfg(since_530)]
+use rs_util::RegionUid;
 use rs_util::random::JavaRandom;
+use rs_util::{NpcUid, ObjSerial, PlayerUid};
 use rs_ver::TypeId;
 use std::cell::Cell;
 use std::ptr::null_mut;
@@ -331,7 +332,7 @@ pub trait ScriptEngine {
         coord: CoordGrid,
         id: TypeId,
         duration: i32,
-    ) -> crate::Result<Option<crate::NpcUid>>;
+    ) -> crate::Result<Option<NpcUid>>;
 
     /// Removes an NPC from the world by its slot index.
     ///
@@ -882,7 +883,7 @@ pub struct ScriptFault {
     pub message: String,
     pub trace: Vec<String>,
     pub player: Option<PlayerUid>,
-    pub npc: Option<crate::NpcUid>,
+    pub npc: Option<NpcUid>,
 }
 
 /// The session owns variable storage and sends changes to its client.
@@ -2102,9 +2103,9 @@ pub trait ScriptNpc {
     /// Returns this NPC's unique identifier.
     ///
     /// # Returns
-    /// The [`NpcUid`](crate::NpcUid) that uniquely identifies this NPC across
+    /// The [`NpcUid`] that uniquely identifies this NPC across
     /// the current session.
-    fn uid(&self) -> crate::NpcUid;
+    fn uid(&self) -> NpcUid;
 
     /// Returns the NPC's current packed coordinate.
     ///

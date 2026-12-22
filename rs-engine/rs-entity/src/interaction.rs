@@ -1,9 +1,9 @@
 use rs_grid::CoordGrid;
 use rs_info::{EntityMasks, FocusKind};
 use rs_pack::types::{LocAngle, LocLayer, LocShape};
-use rs_ver::TypeId;
+use rs_util::{LocSerial, ObjSerial};
+use rs_ver::{ComId, TypeId};
 use rs_vm::trigger::ServerTriggerType;
-use rs_vm::{ComId, LocSerial, ObjSerial};
 
 /// Represents the target of an entity's interaction action.
 ///

@@ -560,7 +560,7 @@ arrays indexed by the `bool`/operand selector, used throughout `util.rs` to pick
 Because the operand stack holds only `i32`s, entity identity must be packable into integers.
 Two packed UID types do this.
 
-**`NpcUid`** (`npc_uid.rs:13`) packs a `u32` as `(id << 16) | nid`:
+**`NpcUid`** (`rs-util/src/npc_uid.rs:14`) packs a `u32` as `(id << 16) | nid`:
 
 ```
 NpcUid  (u32)
@@ -571,12 +571,12 @@ NpcUid  (u32)
 ```
 
 `id()` returns the upper 16 bits — the NPC *type* (config/definition) — and `nid()` the lower
-16 bits — the slot index into the engine's NPC array (`npc_uid.rs:44`, `npc_uid.rs:54`;
+16 bits — the slot index into the engine's NPC array (`npc_uid.rs:45`, `npc_uid.rs:55`;
 `MAX_NPCS = 8192`). Packing the type alongside the index lets a script both index the live
 NPC (`npcs[nid]`) and validate it is still the *same kind* of NPC, catching the case where the
 slot was recycled to a different NPC since the UID was captured.
 
-**`PlayerUid`** (`player_uid.rs:15`) packs a `u128` as `(username37 << 11) | (pid & 0x7FF)`:
+**`PlayerUid`** (`rs-util/src/player_uid.rs:15`) packs a `u128` as `(username37 << 11) | (pid & 0x7FF)`:
 
 ```
 PlayerUid  (u128)

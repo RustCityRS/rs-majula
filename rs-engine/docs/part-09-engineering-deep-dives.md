@@ -1253,7 +1253,7 @@ per-character tests (`userhash_single_char_letters` `base37.rs:333`, `userhash_s
 round-trip (`userhash_max_length_name` `:351`).
 
 This hash is the keying primitive for the entire social layer and the player slab. `PlayerUid` (
-`rs-vm/src/player_uid.rs:15`) packs it as `(to_userhash(name) << 11) | (pid & 0x7FF)` (`player_uid.rs:33`), reserving 11
+`rs-util/src/player_uid.rs:15`) packs it as `(to_userhash(name) << 11) | (pid & 0x7FF)` (`player_uid.rs:33`), reserving 11
 bits for the 0–2047 player index (exactly `MAX_PLAYERS`) and the upper bits for the name hash. Friend/ignore lists,
 private messages, and the cross-world ether protocol (§24) all transmit the `u64` base-37 hash, never the string — so
 the encoding must match the client's and the reference's byte-for-byte or social lookups silently miss.
@@ -1397,7 +1397,7 @@ with **19 members** (`Cargo.toml:2-22`):
 |---------------------------|--------------------------------------------------------------------------------------------|
 | `rs-engine`               | Host crate — `Engine` state container, the 13-phase `cycle`, phases, handlers, persistence |
 | `rs-engine/rs-vm`         | RuneScript bytecode interpreter, `ScriptState`, `with_engine` bridge                       |
-| `rs-engine/rs-entity`     | Player / Npc / Loc / Obj entity types, `BuildArea`, UIDs                                   |
+| `rs-engine/rs-entity`     | Player / Npc / Loc / Obj entity types, `BuildArea`                                         |
 | `rs-engine/rs-info`       | Player/NPC info wire-encoding pipeline (`EntityMasks`, renderers)                          |
 | `rs-engine/rs-zone`       | 8×8 zone partitioning + per-tick event broadcasting                                        |
 | `rs-engine/rs-grid`       | Packed-integer coordinate newtypes (`CoordGrid`, `ZoneCoordGrid`, …)                       |
@@ -1409,7 +1409,7 @@ with **19 members** (`Cargo.toml:2-22`):
 | `rs-engine/rs-queue`      | Triple-lane script queue                                                                   |
 | `rs-engine/rs-hero`       | Damage-attribution leaderboard                                                             |
 | `rs-engine/rs-cam`        | Camera-op queue                                                                            |
-| `rs-engine/rs-util`       | Misc helpers                                                                               |
+| `rs-engine/rs-util`       | Entity UIDs, loc and obj serials, shared helpers                                           |
 | `rs-pack`                 | Cache/content pipeline (lib + `rs-pack` bin: pack/unpack/verify)                           |
 | `rs-protocol`             | Wire protocol codec (rev-225 opcodes)                                                      |
 | `rs-protocol/macros`      | The two `client_prot`/`server_prot` proc-macros                                            |

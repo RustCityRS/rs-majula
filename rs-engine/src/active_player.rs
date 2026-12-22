@@ -354,6 +354,7 @@ use rs_protocol::network::game::server::vorbis_speech_sound::VorbisSpeechSound;
 use rs_protocol::network::game::server::vorbis_speech_stop::VorbisSpeechStop;
 use rs_protocol::network::game::server_prot::ServerProt;
 use rs_protocol::network::game::server_prot_priority::ServerProtPriority;
+use rs_util::PlayerUid;
 #[cfg(since_254)]
 use rs_util::bits::{fits_bit_range, getbit_range, setbit_range_toint};
 use rs_var::VarSet;

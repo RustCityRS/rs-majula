@@ -1,13 +1,13 @@
 use crate::active_npc::ActiveNpc;
 use crate::core::{Engine, engine};
+use rs_entity::InteractionTarget;
 #[cfg(since_530)]
 use rs_entity::MoveSpeed;
-use rs_entity::NpcUid;
-use rs_entity::{InteractionTarget, ObjSerial};
 use rs_grid::CoordGrid;
 use rs_pack::cache::VarValue;
 use rs_pack::types::{NpcMode, NpcStat};
 use rs_protocol::network::game::info_prot::NpcInfoProt;
+use rs_util::{NpcUid, ObjSerial};
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptNpc};
 use rs_vm::state::*;

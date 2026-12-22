@@ -9,9 +9,9 @@ use rs_hero::HeroPoints;
 use rs_info::{EntityMasks, FocusKind};
 use rs_pack::types::{BlockWalk, MoveRestrict, NpcMode};
 use rs_stat::Stats;
+use rs_util::NpcUid;
 use rs_var::VarSet;
 use rs_ver::TypeId;
-pub use rs_vm::NpcUid;
 use std::ops::{Deref, DerefMut};
 
 /// A non-player character in the game world.

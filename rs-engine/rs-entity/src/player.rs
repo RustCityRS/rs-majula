@@ -15,10 +15,9 @@ use rs_inv::Inventory;
 use rs_pack::cache::area::{NO_AREAS, TileAreas};
 use rs_pack::types::{BlockWalk, MoveRestrict, PlayerStat};
 use rs_stat::Stats;
+use rs_util::PlayerUid;
 use rs_var::VarSet;
-use rs_ver::TypeId;
-use rs_vm::ComId;
-pub use rs_vm::PlayerUid;
+use rs_ver::{ComId, TypeId};
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::ops::{Deref, DerefMut};
 
@@ -1708,8 +1707,8 @@ mod afk_zone_tests {
 mod interaction_tests {
     use super::*;
     use crate::interaction::InteractionTarget;
-    use crate::{LocSerial, ObjSerial};
     use rs_pack::types::{LocAngle, LocLayer, LocShape};
+    use rs_util::{LocSerial, ObjSerial};
     use rs_vm::trigger::ServerTriggerType;
     use std::iter;
 

@@ -1,8 +1,8 @@
 use crate::lifetime::EntityLifeTime;
 use rs_grid::{CoordGrid, ZoneCoordGrid};
 use rs_pack::types::{LocAngle, LocLayer, LocShape};
+use rs_util::LocSerial;
 use rs_ver::TypeId;
-pub use rs_vm::LocSerial;
 use std::mem;
 
 // ---- THE BELOW SECTION IS FOR BUILDING THE ENTIRE PACKED `u128` -- all 128 bits.

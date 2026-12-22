@@ -3,7 +3,8 @@ use crate::register::OpsRegistry;
 use crate::session::EngineHost;
 use crate::state::ScriptState;
 use crate::util::pop_coord;
-use crate::{RegionUid, ScriptError, handlers, none};
+use crate::{ScriptError, handlers, none};
+use rs_util::RegionUid;
 use runec::opcodes::*;
 
 /// The active region, or with `secondary` the `.active_region` a

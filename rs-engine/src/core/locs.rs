@@ -1,8 +1,9 @@
 use crate::core::{Engine, PendingZoneEvent, lifecycle_clock};
 use crate::map::apply_loc_collision;
-use rs_entity::{EntityLifeTime, Loc, LocSerial};
+use rs_entity::{EntityLifeTime, Loc};
 use rs_grid::CoordGrid;
 use rs_pack::types::{LocAngle, LocLayer, LocShape};
+use rs_util::LocSerial;
 use rs_ver::TypeId;
 use rs_vm::ScriptError;
 

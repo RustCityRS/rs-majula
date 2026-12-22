@@ -2,13 +2,14 @@
 use crate::active_player::hit_type;
 use crate::core::{Engine, engine, engine_mut};
 use crate::phases::shared::EntityId;
-use rs_entity::{EntityLifeTime, Npc, NpcUid};
+use rs_entity::{EntityLifeTime, Npc};
 use rs_grid::CoordGrid;
 use rs_info::FocusKind;
 use rs_pack::cache::CacheStore;
 use rs_pack::cache::npc::NpcType;
 use rs_pack::types::{BlockWalk, MoveRestrict, NpcStat};
 use rs_protocol::network::game::info_prot::NpcInfoProt;
+use rs_util::NpcUid;
 use rs_var::VarSet;
 use rs_ver::TypeId;
 use rs_vm::engine::ScriptEngine;

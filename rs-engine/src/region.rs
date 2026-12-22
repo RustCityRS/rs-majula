@@ -7,12 +7,13 @@ use crate::map::{
 use crate::phases::shared::EntityId;
 use crate::save::PlayerProfile;
 use num_enum::TryFromPrimitive;
-use rs_entity::{EntityLifeTime, Loc, LocSerial};
+use rs_entity::{EntityLifeTime, Loc};
 use rs_grid::mapsquare_coord::MapsquareCoordGrid;
 use rs_grid::{CoordGrid, ZoneCoordGrid};
 use rs_pack::cache::CacheStore;
 use rs_pack::types::{BlockWalk, LocAngle, LocShape};
-use rs_vm::{RegionUid, ScriptError};
+use rs_util::{LocSerial, RegionUid};
+use rs_vm::ScriptError;
 use rsmod::rsmod::flag::zone_flag::ZoneFlag;
 use rustc_hash::FxHashMap;
 use std::mem;

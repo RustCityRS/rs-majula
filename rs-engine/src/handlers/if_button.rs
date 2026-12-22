@@ -25,9 +25,9 @@ use rs_protocol::network::game::client::{
     if_button5::IfButton5, if_button6::IfButton6, if_button7::IfButton7, if_button8::IfButton8,
     if_button9::IfButton9, if_button10::IfButton10,
 };
-use rs_ver::TypeId;
 #[cfg(since_530)]
-use rs_vm::PlayerUid;
+use rs_util::PlayerUid;
+use rs_ver::TypeId;
 #[cfg(since_530)]
 use rs_vm::engine::ScriptEngine;
 use rs_vm::state::ExecutionState;

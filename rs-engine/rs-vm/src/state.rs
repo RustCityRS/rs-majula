@@ -1,16 +1,17 @@
-#[cfg(since_647)]
-use crate::ControllerUid;
-#[cfg(since_530)]
-use crate::RegionUid;
+use crate::ScriptError;
 pub use crate::iterators::*;
 use crate::pointer::{ScriptPointer, ScriptPointerSet};
 use crate::subject::ScriptSubject;
 use crate::trigger::ServerTriggerType;
-use crate::{LocSerial, NpcUid, ObjSerial, PlayerUid, ScriptError};
 use num_enum::TryFromPrimitive;
 use rs_grid::CoordGrid;
 use rs_pack::cache::script::Script;
 use rs_pack::types::{LocAngle, LocLayer, LocShape};
+#[cfg(since_647)]
+use rs_util::ControllerUid;
+#[cfg(since_530)]
+use rs_util::RegionUid;
+use rs_util::{LocSerial, NpcUid, ObjSerial, PlayerUid};
 use rs_ver::TypeId;
 use std::any::type_name;
 use std::mem;

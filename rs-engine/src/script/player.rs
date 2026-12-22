@@ -5,8 +5,7 @@ use crate::counters::COUNTERS;
 use crate::region::REGION_X;
 use rs_cam::CamKind;
 use rs_db::transfer;
-use rs_entity::PlayerUid;
-use rs_entity::{InteractionTarget, MoveSpeed, ObjSerial};
+use rs_entity::{InteractionTarget, MoveSpeed};
 use rs_grid::CoordGrid;
 use rs_inv::{Inventory, StackMode};
 use rs_pack::cache::VarValue;
@@ -21,6 +20,7 @@ use rs_protocol::network::game::server::cam_forceangle::CamForceangle;
 use rs_protocol::network::game::server::loc_prefetch::LocPrefetch;
 #[cfg(since_647)]
 use rs_protocol::network::game::server::vorbis_sound::VorbisSound;
+use rs_util::{ObjSerial, PlayerUid};
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptPlayer, ScriptVars};
 use rs_vm::session::ScriptInterface;

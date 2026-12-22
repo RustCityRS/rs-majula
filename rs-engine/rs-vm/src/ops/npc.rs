@@ -11,13 +11,14 @@ use crate::session::EngineHost;
 use crate::state::{ExecutionState, ScriptArgument};
 use crate::trigger::ServerTriggerType;
 use crate::util::*;
-use crate::{NpcUid, ScriptError, active_npc, handlers, none};
+use crate::{ScriptError, active_npc, handlers, none};
 use crate::{active_npc_mut, iterators};
 use rs_grid::CoordGrid;
 use rs_pack::ParamValue;
 #[cfg(since_530)]
 use rs_pack::types::MultiVar;
 use rs_pack::types::{HuntCheckVis, NpcMode};
+use rs_util::NpcUid;
 #[cfg(since_530)]
 use rs_util::bits::getbit_range;
 use rs_ver::TypeId;

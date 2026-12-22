@@ -4,7 +4,8 @@ use crate::register::OpsRegistry;
 use crate::session::EngineHost;
 use crate::state::ScriptState;
 use crate::util::{pop_coord, pop_script};
-use crate::{ControllerUid, ScriptError, handlers, none};
+use crate::{ScriptError, handlers, none};
+use rs_util::ControllerUid;
 use rs_ver::TypeId;
 use runec::opcodes::*;
 

@@ -927,7 +927,7 @@ Persistence touches several subsystems by design:
   `saves`, a login request issued this tick has its async replies processed in the *same* tick if they have already
   arrived, minimising login latency. `saves` draining DB responses after `logins` means an `AuthResponse`/`LoadResponse`
   that landed before the tick is consumed promptly.
-- **Identity** depends on `rs-util`'s base37 codec (`to_userhash`/`to_raw_username`) and `rs-vm`'s `PlayerUid` (
+- **Identity** depends on `rs-util`'s base37 codec (`to_userhash`/`to_raw_username`) and its `PlayerUid` (
   `username << 11 | pid`), so `user37` is stable across sessions while `pid` is per-session.
 - **Cache scopes** (`VarPlayerScope`, `InvScope`) from `rs-pack` drive what is persistent — persistence is
   content-defined, not hard-coded.

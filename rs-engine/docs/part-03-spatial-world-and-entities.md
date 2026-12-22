@@ -897,7 +897,7 @@ kinds the engine simulates — **players**, **NPCs**, **locs** (placed scenery /
 blocks they are composed from: the movement/pathing model (`pathing.rs`), the
 interaction state machine (`interaction.rs`), the script/delay state
 (`state.rs`), the update-mask container (`rs-info::EntityMasks`), the packed
-unique identifiers (`PlayerUid`/`NpcUid`, defined in `rs-vm`), and the viewport
+unique identifiers (`PlayerUid`/`NpcUid`, defined in `rs-util`), and the viewport
 tracker (`BuildArea`). This is the data layer the 13-phase tick loop mutates;
 every other subsystem (the VM, the info renderer, the zone broadcaster) reads or
 writes the structs described here.
@@ -991,8 +991,8 @@ composition instead of inheritance.
 
 ### 2. Identity: packed UIDs
 
-Both UID types are single-integer newtypes (`rs-vm/src/player_uid.rs`,
-`rs-vm/src/npc_uid.rs`) so they are `Copy`, fit in a register, and can be pushed
+Both UID types are single-integer newtypes (`rs-util/src/player_uid.rs`,
+`rs-util/src/npc_uid.rs`) so they are `Copy`, fit in a register, and can be pushed
 onto the script VM stack as an `i32`/`i64` without allocation.
 
 `PlayerUid(u128)` packs the base37 username hash with the player slot index:
@@ -1014,7 +1014,7 @@ receiver-only objs are matched to a player (`find_pid_by_user37`).
 
 `NpcUid(u32)` packs the NPC **type id** in the high 16 bits and the **slot
 index** (`nid`) in the low 16 bits: `packed = (id << 16) | nid`
-(`npc_uid.rs:26`). `nid()` is a direct index into the engine's NPC array
+(`npc_uid.rs:27`). `nid()` is a direct index into the engine's NPC array
 (`npcs[nid as usize]`), bounded by `MAX_NPCS = 8192` (`build.rs:6`). Storing the
 type id in the UID is what makes `Npc::reset_pathing_entity(respawn=true)` able to
 *restore the original type* after a polymorph: `self.uid = NpcUid::new(self.base_type, self.uid.nid())`

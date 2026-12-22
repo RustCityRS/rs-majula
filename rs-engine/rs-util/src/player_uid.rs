@@ -1,4 +1,4 @@
-use rs_util::base37::{to_raw_username, to_screen_name, to_userhash};
+use crate::base37::{to_raw_username, to_screen_name, to_userhash};
 
 /// A packed 128-bit unique identifier for a player, combining a base37 username hash
 /// and an 11-bit player index into a single `u128` value.

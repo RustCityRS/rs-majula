@@ -1,7 +1,7 @@
 use crate::lifetime::EntityLifeTime;
 use rs_grid::{CoordGrid, ZoneCoordGrid};
+use rs_util::ObjSerial;
 use rs_ver::TypeId;
-pub use rs_vm::ObjSerial;
 
 /// Number of ticks after which a private ground object becomes visible to all players.
 pub const REVEAL_TICKS: u32 = 100;

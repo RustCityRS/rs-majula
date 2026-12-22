@@ -1,5 +1,5 @@
 use crate::state::{LocRef, ObjRef};
-use crate::{NpcUid, PlayerUid};
+use rs_util::{NpcUid, PlayerUid};
 
 /// Represents the subject (target entity) of a script execution.
 ///

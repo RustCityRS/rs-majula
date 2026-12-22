@@ -8,8 +8,7 @@ use crate::counters::{self, COUNTERS};
 use crate::region::REGION_X;
 use crate::script::errors::{Context, Subject};
 use rs_entity::StaffModLevel;
-use rs_entity::{EntityLifeTime, Loc, ObjSerial};
-use rs_entity::{NpcUid, PlayerUid};
+use rs_entity::{EntityLifeTime, Loc};
 use rs_grid::CoordGrid;
 use rs_inv::{Inventory, Item, StackMode};
 use rs_pack::cache::VarValue;
@@ -59,13 +58,14 @@ use rs_protocol::network::game::server::sound_area::SoundArea;
 use rs_protocol::network::game::server::sound_vorbis_area::SoundVorbisArea;
 #[cfg(since_647)]
 use rs_protocol::network::game::server::text_coord::TextCoord;
+#[cfg(since_647)]
+use rs_util::ControllerUid;
+#[cfg(since_530)]
+use rs_util::RegionUid;
 use rs_util::random::JavaRandom;
+use rs_util::{NpcUid, ObjSerial, PlayerUid};
 use rs_var::VarSet;
 use rs_ver::TypeId;
-#[cfg(since_647)]
-use rs_vm::ControllerUid;
-#[cfg(since_530)]
-use rs_vm::RegionUid;
 use rs_vm::ScriptError;
 #[cfg(since_530)]
 use rs_vm::engine::ProjAnimHalfsq;

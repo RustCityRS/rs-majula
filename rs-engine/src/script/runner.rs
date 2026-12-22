@@ -1,8 +1,9 @@
 use crate::active_player::{ActivePlayer, EnginePlayer};
 use crate::controls::DISABLED_MESSAGE;
 use crate::core::Engine;
-use rs_entity::{MODAL_MAIN, MODAL_NONE, NpcUid, PlayerUid};
+use rs_entity::{MODAL_MAIN, MODAL_NONE};
 use rs_pack::cache::script::{Script, ScriptProvider};
+use rs_util::{NpcUid, PlayerUid};
 use rs_ver::TypeId;
 use rs_vm::engine::with_engine;
 use rs_vm::pointer::ScriptPointer;

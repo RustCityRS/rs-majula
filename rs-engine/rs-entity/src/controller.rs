@@ -1,8 +1,8 @@
 use rs_grid::CoordGrid;
 use rs_queue::ScriptQueue;
+use rs_util::ControllerUid;
 use rs_var::VarSet;
 use rs_ver::TypeId;
-pub use rs_vm::ControllerUid;
 
 /// An npc without a body: it stands on a coord, keeps its own vars and runs
 /// its type's `[ai_contimer]` and its queued `[ai_conqueue]` and

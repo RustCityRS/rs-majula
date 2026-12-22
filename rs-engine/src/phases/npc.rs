@@ -6,12 +6,13 @@ use crate::phases::shared::{EntityId, panic_message};
 use core::arch::x86_64::{_MM_HINT_T0, _mm_prefetch};
 #[cfg(target_arch = "x86_64")]
 use rs_entity::Npc;
-use rs_entity::{Direction, EntityLifeTime, InteractionTarget, ObjSerial, PathingEntity};
+use rs_entity::{Direction, EntityLifeTime, InteractionTarget, PathingEntity};
 use rs_grid::CoordGrid;
 use rs_info::FocusKind;
 use rs_pack::cache::CacheStore;
 use rs_pack::cache::hunt::{HuntType, check_hunt_condition};
 use rs_pack::types::*;
+use rs_util::ObjSerial;
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptNpc};
 use rs_vm::state::ExecutionState;

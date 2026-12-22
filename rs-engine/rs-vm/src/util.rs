@@ -2,7 +2,7 @@
 use crate::engine::ProjAnimHalfsq;
 use crate::engine::{ScriptEngine, ScriptNpc, ScriptPlayer, engine, engine_mut};
 use crate::state::{LocRef, ObjRef, ScriptState};
-use crate::{NpcUid, ObjSerial, PlayerUid, Result, ScriptError};
+use crate::{Result, ScriptError};
 use rs_grid::CoordGrid;
 use rs_inv::{Inventory, Item, STACK_LIMIT, StackMode};
 use rs_pack::ParamValue;
@@ -21,6 +21,7 @@ use rs_pack::cache::spotanim::SpotAnimType;
 use rs_pack::cache::r#struct::StructType;
 #[cfg(since_647)]
 use rs_pack::cache::{provider::CacheType, varobj::VarObjType};
+use rs_util::{NpcUid, ObjSerial, PlayerUid};
 use rs_ver::TypeId;
 use std::sync::Arc;
 

@@ -1601,9 +1601,10 @@ mod client_decode_tests {
     use super::*;
     use crate::clients::client_game::create_io;
     use rs_crypto::isaac::IsaacPair;
-    use rs_entity::{Player, PlayerUid};
+    use rs_entity::Player;
     use rs_info::EntityMasks;
     use rs_protocol::network::game::info_prot::{NpcInfoProt, PlayerInfoProt};
+    use rs_util::PlayerUid;
     use rs_var::VarSet;
     use rs_ver::TypeId;
 

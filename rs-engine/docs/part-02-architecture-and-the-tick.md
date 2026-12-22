@@ -42,11 +42,11 @@ co-located).
 | `rs-pack`            | `rs-pack`                 | Game cache + content pipeline: `pack_all` compiler, `CacheStore`, `ScriptProvider`, RuneScript bytecode, config TLV decoders, MIDI/wordenc/DB index; also a `rs-pack` bin       | 16,200  |
 | `rs-vm`              | `rs-engine/rs-vm`         | RuneScript stack-based bytecode interpreter: `vm::execute`, `ScriptState`, `OpsRegistry`, opcode handlers, `with_engine` thread-local bridge, suspension protocol               | 11,200  |
 | `rs-protocol`        | `rs-protocol`             | Logic-free wire codec: `ClientProt`/`ServerProt` opcode enums, frame sizes, per-packet encode/decode, login handshake types, info-block wrappers                                | 4,500   |
-| `rs-entity`          | `rs-engine/rs-entity`     | The four world-entity kinds (Player, Npc, Loc, Obj), `PathingEntity`, interaction state, masks, `BuildArea`, packed UIDs                                                        | 3,400   |
+| `rs-entity`          | `rs-engine/rs-entity`     | The four world-entity kinds (Player, Npc, Loc, Obj), `PathingEntity`, interaction state, masks, `BuildArea`                                                                     | 3,400   |
 | `rs-info`            | `rs-engine/rs-info`       | Player/NPC info wire-encoding: `EntityMasks`, `BitWriter`, `Slot` renderer, pre-coalesced delta blocks                                                                          | 2,400   |
 | `rs-zone`            | `rs-engine/rs-zone`       | Area-of-interest layer: 8×8-tile `Zone`, `ZoneMap`, `ZoneEvent`, single-encode broadcast buffer                                                                                 | 2,300   |
 | `rs-grid`            | `rs-engine/rs-grid`       | Packed-integer coordinate newtypes: `CoordGrid`/`ZoneCoordGrid`/`MapsquareCoordGrid`, distance/AABB/wilderness predicates                                                       | 1,700   |
-| `rs-util`            | `rs-engine/rs-util`       | Shared low-level helpers (e.g. base37, RNG, misc utilities) used across VM and engine                                                                                           | 1,800   |
+| `rs-util`            | `rs-engine/rs-util`       | Packed entity UIDs, loc and obj serials, base37, random numbers and other shared helpers                                                                                        | 1,800   |
 | `rs-inv`             | `rs-engine/rs-inv`        | Single flat `Inventory` type for every container kind; `StackMode`, add/delete/move/transfer, certs                                                                             | 1,500   |
 | `rs-datastruct`      | `rs-engine/rs-datastruct` | Arena-backed intrusive containers: `LinkList<T>` ring, bucketed `HashTable<T>`                                                                                                  | 1,200   |
 | `rs-var`             | `rs-engine/rs-var`        | Per-entity `VarSet` (varps/varns) with type-aware defaults and client sync                                                                                                      | 366     |
@@ -75,10 +75,8 @@ extensive in-crate test suites inflating the LOC counts) without booting the wor
 
 ### The Crate-Dependency Graph
 
-The following graph is derived **exactly** from the `[dependencies]` table of each member manifest. Internal edges are
-solid; the external crates each subsystem pulls in are listed in the rationale below rather than drawn, except for the
-load-bearing externals (`rs-io`, `rs-pathfinder`/`rsmod`, `rs-crypto`, `rs-runec`, `tokio`, `tokio-postgres`) which are
-shown to make the trust boundaries explicit.
+The graph highlights runtime dependencies between engine crates and selected external libraries. Each arrow
+points from a crate to one of its dependencies. See each crate's `Cargo.toml` for the full list.
 
 ```mermaid
 graph TD
@@ -104,6 +102,7 @@ graph TD
         DS["rs-datastruct"]
         UTIL["rs-util"]
     end
+    VER["rs-ver"]
     subgraph content["Content & Protocol"]
         PACK["rs-pack"]
         PROTO["rs-protocol"]
@@ -153,6 +152,8 @@ graph TD
     ENTITY --> PATH
     ENTITY --> QUEUE
     ENTITY --> TIMER
+    ENTITY --> UTIL
+    ENTITY --> VER
     ENTITY --> VAR
     ENTITY --> VM
     ENTITY --> STAT
@@ -161,13 +162,18 @@ graph TD
     ZONE --> GRID
     ZONE --> PACK
     ZONE --> PROTO
+    ZONE --> UTIL
+    ZONE --> VER
     ZONE --> IO
 
     VM --> GRID
     VM --> INV
     VM --> PACK
-    VM --> PATH
+    VM --> RUNEC
+    VM --> VER
     VM --> UTIL
+    UTIL --> VER
+    UTIL --> TOKIO
 
     QUEUE --> DS
     QUEUE --> VM
@@ -197,21 +203,14 @@ graph TD
   `num_enum`, `rustc-hash` (`rs-engine/Cargo.toml:9-32`). It is the *only* subsystem that holds the `tokio-postgres` and
   `argon2` edges — persistence and password hashing live exclusively here (
   see [§22](part-07-content-persistence-and-distribution.md#sec-22)).
-- **`rs-entity` is the second-densest node.** It depends on twelve crates (`rs-entity/Cargo.toml:9-22`): `rs-cam`,
-  `rs-grid`, `rs-hero`, `rs-info`, `rs-inv`, `rs-pack`, `rs-pathfinder`, `rs-queue`, `rs-timer`, `rs-var`, `rs-vm`,
-  `rs-stat`. This reflects that a `Player`/`Npc` *aggregates* every per-entity subsystem (its stats, vars, timers,
-  queues, inventory, hero list, camera, info masks, pathing). Notably `rs-entity` depends on `rs-vm` (entities own
-  `ScriptState`-adjacent data and interaction targets), so the dependency runs entity → vm, not the reverse.
-- **`rs-vm` sits below entities.** Its only edges are `rs-grid`, `rs-inv`, `rs-pack`, `rs-pathfinder`, `rs-util` (
-  `rs-engine/rs-vm/Cargo.toml:9-19`). The VM does **not** depend on `rs-entity`; instead it defines the `ScriptEngine`/
-  `ScriptPlayer`/`ScriptNpc` *traits* that `rs-engine` implements, inverting the dependency so opcode handlers reach
-  world state through trait objects resolved via the `with_engine` thread-local bridge rather than through a concrete
-  entity type. This is the keystone that breaks the entity↔vm cycle (
-  see [§13](part-04-the-runescript-engine.md#sec-13)).
-- **The pure leaves** are `rs-grid`, `rs-inv`, `rs-datastruct`, `rs-stat`, `rs-hero`, and `rs-util`, which have **no
-  internal dependencies at all** (their manifests carry no `[dependencies]` section or only external ones). These are
-  the foundation: packed coordinates, the flat inventory, the intrusive containers, the stat arrays, the hero
-  leaderboard, and shared helpers. `rs-cam` is nearly a leaf (only `rs-datastruct` + `rs-vm`,
+- **`rs-entity` and `rs-zone`** use `rs-util` for entity identifiers. A zone assigns a `LocSerial` or `ObjSerial`
+  to distinguish individual locs and ground items. The VM stores those same serials in script references.
+- **`rs-entity` depends on `rs-vm`** for script state and interaction triggers. The VM reaches world state
+  through the `with_engine` thread-local bridge and the `ScriptEngine`, `ScriptPlayer` and `ScriptNpc` traits
+  implemented by `rs-engine` (see [§13](part-04-the-runescript-engine.md#sec-13)).
+- **`rs-util`** holds the shared UID and serial types. It uses `rs-ver` for the NPC type ID and the revision
+  gates that control which identifiers are available and how many bits a loc serial occupies.
+- `rs-cam` is nearly a leaf (only `rs-datastruct` + `rs-vm`,
   `rs-engine/rs-cam/Cargo.toml:9-12`).
 - **`rs-pack` is the content trust boundary.** It depends only on `rs-io` (byte cursor) and `rs-runec` (RuneScript
   compiler) plus tooling (`rs-engine/../rs-pack/Cargo.toml:16-26`: `clap`, `anyhow`, `tracing*`, `num_enum`,
@@ -1596,10 +1595,10 @@ which reduces the chance a client confuses a departed player with a freshly
 joined one occupying the same pid in the same tick window.
 
 `PlayerUid` packs the pid into its low 11 bits: `(username37 << 11) | (pid &
-0x7FF)` (`rs-vm/src/player_uid.rs:6`), so `pid()` is `self.0 & 0x7FF`
+0x7FF)` (`rs-util/src/player_uid.rs:15`), so `pid()` is `self.0 & 0x7FF`
 (`player_uid.rs:62`) — 11 bits hold 0..2047, exactly `MAX_PLAYERS`. `NpcUid`
-packs `(id << 16) | nid` (`rs-vm/src/npc_uid.rs:4`); `nid()` is the low 16 bits
-(`npc_uid.rs:54`), `id()` the high 16 (the NPC *type*, so morphing an NPC keeps
+packs `(id << 16) | nid` (`rs-util/src/npc_uid.rs:14`); `nid()` is the low 16 bits
+(`npc_uid.rs:55`), `id()` the high 16 (the NPC *type*, so morphing an NPC keeps
 its nid but changes its id — see §6).
 
 #### 2.3 `HashTable<T>` — the intrusive processing list

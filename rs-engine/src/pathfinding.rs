@@ -1,7 +1,7 @@
 use crate::active_player::ActivePlayer;
 use crate::core::{Engine, engine, engine_mut};
-use rs_entity::PlayerUid;
 use rs_grid::CoordGrid;
+use rs_util::PlayerUid;
 use rsmod::{PathJob, PathPool, PathRequest};
 use std::io;
 
