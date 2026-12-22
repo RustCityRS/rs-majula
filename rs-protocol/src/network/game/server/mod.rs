@@ -1,13 +1,7 @@
 #[cfg(since_530)]
 pub mod cam_forceangle;
-#[cfg(before_530)]
 pub mod cam_look_at;
-#[cfg(since_530)]
-pub mod cam_lookat;
-#[cfg(before_530)]
 pub mod cam_move_to;
-#[cfg(since_530)]
-pub mod cam_moveto;
 #[cfg(since_647)]
 pub mod cam_removeroof;
 pub mod cam_reset;

@@ -460,7 +460,7 @@ pub fn cam_forceangles(packets: &[(u16, Vec<u8>)]) -> Vec<(u16, u16)> {
 
 /// A CAM_MOVETO as (local x, local z, height, const speed, var speed).
 pub fn cam_movetos(packets: &[(u16, Vec<u8>)]) -> Vec<(u8, u8, u16, u8, u8)> {
-    read(packets, ServerProt::CamMoveto, |b| {
+    read(packets, ServerProt::CamMoveTo, |b| {
         #[cfg(all(since_530, before_647))]
         let (_, x, z, height, cs, vs) = (b.g2(), b.g1(), b.g1(), b.g2(), b.g1(), b.g1());
         #[cfg(all(since_647, before_742))]
@@ -473,7 +473,7 @@ pub fn cam_movetos(packets: &[(u16, Vec<u8>)]) -> Vec<(u8, u8, u16, u8, u8)> {
 
 /// A CAM_LOOKAT as (local x, local z, height, const speed, var speed).
 pub fn cam_lookats(packets: &[(u16, Vec<u8>)]) -> Vec<(u8, u8, u16, u8, u8)> {
-    read(packets, ServerProt::CamLookat, |b| {
+    read(packets, ServerProt::CamLookAt, |b| {
         #[cfg(all(since_530, before_647))]
         let (_, x, z, height, cs, vs) = (b.g2(), b.g1(), b.g1(), b.g2(), b.g1(), b.g1());
         #[cfg(all(since_647, before_742))]

@@ -1865,7 +1865,7 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
 
     /// Turns the player's camera to look at a tile (`cam_lookat`). The update
     /// waits on the player's camera queue until the output phase's
-    /// `update_map` drains it, writing `CamLookAt` (`CamLookat` from 647) with
+    /// `update_map` drains it, writing `CamLookAt` with
     /// the tile made local to that tick's build area.
     ///
     /// # Arguments
@@ -1880,8 +1880,7 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
     -> crate::Result<()>;
 
     /// Moves the player's camera to a tile (`cam_moveto`), queued and made
-    /// local as [`cam_lookat`](Self::cam_lookat) is and written as `CamMoveTo`
-    /// (`CamMoveto` from 647).
+    /// local as [`cam_lookat`](Self::cam_lookat) is and written as `CamMoveTo`.
     ///
     /// # Arguments
     /// * `x`, `z` - The absolute tile to move to.
@@ -1896,8 +1895,7 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
 
     /// Shakes the player's camera (`cam_shake`), writing `CamShake` when the
     /// script runs rather than through the camera queue, as it names no tile.
-    /// The wobble starts at cycle 0 on every revision: 647's packet carries
-    /// the starting cycle, sent as 0.
+    /// The wobble starts at cycle 0, sent explicitly from revision 530.
     ///
     /// # Arguments
     /// * `axis` - Which of the camera's position or angle values shakes.

@@ -1579,8 +1579,8 @@ fn sir_vants_plan_the_meat_and_the_ramp() {
         // line's clip: the engine writes camera moves at the end of the tick (update_map), and
         // cam_reset at once.
         let (moveto, lookat, reset, voice) = (
-            ServerProt::CamMoveto as u16,
-            ServerProt::CamLookat as u16,
+            ServerProt::CamMoveTo as u16,
+            ServerProt::CamLookAt as u16,
             ServerProt::CamReset as u16,
             ServerProt::VorbisSpeechSound as u16,
         );
@@ -2923,7 +2923,7 @@ fn explorer_jacks_house_and_the_door_out() {
         );
         let moved = out
             .iter()
-            .position(|(op, _)| *op == ServerProt::CamMoveto as u16)
+            .position(|(op, _)| *op == ServerProt::CamMoveTo as u16)
             .expect("the camera outside the door");
         let reset = out
             .iter()

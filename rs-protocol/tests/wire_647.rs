@@ -20,6 +20,9 @@
 
 use rs_io::{Packet, PacketFrame};
 use rs_protocol::network::game::server::ServerProtMessage;
+use rs_protocol::network::game::server::cam_look_at::CamLookAt;
+use rs_protocol::network::game::server::cam_move_to::CamMoveTo;
+use rs_protocol::network::game::server::cam_shake::CamShake;
 use rs_protocol::network::game::server::loc_anim::LocAnim;
 use rs_protocol::network::game::server::loc_customise::LocCustomise;
 use rs_protocol::network::game::server::loc_prefetch::LocPrefetch;
@@ -846,10 +849,9 @@ fn loc_customise_matches_client() {
 /// `g1_alt2 x; g2_alt3 height << 2; g1_alt3 z; g1_alt2 const; g1_alt3 var`.
 #[test]
 fn cam_lookat_matches_client() {
-    use rs_protocol::network::game::server::cam_lookat::CamLookat;
-    let bytes = encode(&CamLookat {
-        local_x: 40,
-        local_z: 61,
+    let bytes = encode(&CamLookAt {
+        x: 40,
+        z: 61,
         height: 300,
         rate: 5,
         rate2: 100,
@@ -867,10 +869,9 @@ fn cam_lookat_matches_client() {
 /// `g1_alt1 x; g1_alt2 z; g1_alt1 var; g2 height << 2; g1_alt1 const`.
 #[test]
 fn cam_moveto_matches_client() {
-    use rs_protocol::network::game::server::cam_moveto::CamMoveto;
-    let bytes = encode(&CamMoveto {
-        local_x: 40,
-        local_z: 61,
+    let bytes = encode(&CamMoveTo {
+        x: 40,
+        z: 61,
         height: 300,
         rate: 5,
         rate2: 100,
@@ -889,7 +890,6 @@ fn cam_moveto_matches_client() {
 /// `random(-ran..=ran) + sin(rate / 100 * cycle) * amp`.
 #[test]
 fn cam_shake_matches_client() {
-    use rs_protocol::network::game::server::cam_shake::CamShake;
     let bytes = encode(&CamShake {
         axis: 4,
         ran: 3,

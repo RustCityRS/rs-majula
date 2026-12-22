@@ -213,14 +213,8 @@ use rs_protocol::network::game::client_prot_category::ClientProtCategory;
 use rs_protocol::network::game::info::player::appearance::{Appearance, Look, WEAR_SLOTS, Wear};
 use rs_protocol::network::game::info_prot::PlayerInfoProt;
 use rs_protocol::network::game::server::ServerProtMessage;
-#[cfg(before_530)]
 use rs_protocol::network::game::server::cam_look_at::CamLookAt;
-#[cfg(since_530)]
-use rs_protocol::network::game::server::cam_lookat::CamLookat;
-#[cfg(before_530)]
 use rs_protocol::network::game::server::cam_move_to::CamMoveTo;
-#[cfg(since_530)]
-use rs_protocol::network::game::server::cam_moveto::CamMoveto;
 use rs_protocol::network::game::server::cam_reset::CamReset;
 use rs_protocol::network::game::server::cam_shake::CamShake;
 #[cfg(before_647)]
@@ -921,18 +915,9 @@ impl ActivePlayer {
     }
 
     pub fn cam_moveto(&mut self, x: u8, z: u8, height: u16, rate: u8, rate2: u8) {
-        #[cfg(before_530)]
         self.write(CamMoveTo {
             x,
             z,
-            height,
-            rate,
-            rate2,
-        });
-        #[cfg(since_530)]
-        self.write(CamMoveto {
-            local_x: x,
-            local_z: z,
             height,
             rate,
             rate2,
@@ -942,18 +927,9 @@ impl ActivePlayer {
     }
 
     pub fn cam_lookat(&mut self, x: u8, z: u8, height: u16, rate: u8, rate2: u8) {
-        #[cfg(before_530)]
         self.write(CamLookAt {
             x,
             z,
-            height,
-            rate,
-            rate2,
-        });
-        #[cfg(since_530)]
-        self.write(CamLookat {
-            local_x: x,
-            local_z: z,
             height,
             rate,
             rate2,
@@ -963,21 +939,12 @@ impl ActivePlayer {
     }
 
     pub fn cam_shake(&mut self, axis: u8, ran: u8, amp: u8, rate: u8) {
-        #[cfg(before_530)]
         self.write(CamShake {
             axis,
             ran,
             amp,
             rate,
-        });
-        // 647 adds the wobble's starting phase; a shake starts at the start,
-        // as the pre-647 client began every shake at cycle 0.
-        #[cfg(since_530)]
-        self.write(CamShake {
-            axis,
-            ran,
-            amp,
-            rate,
+            #[cfg(since_530)]
             cycle: 0,
             #[cfg(all(since_530, before_647))]
             verify: self.next_verify(),

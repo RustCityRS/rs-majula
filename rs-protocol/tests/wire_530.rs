@@ -26,8 +26,8 @@ use rs_protocol::network::game::info_prot::{NpcInfoProt, PlayerInfoProt};
 use rs_protocol::network::game::info_prot_message::InfoMessage;
 use rs_protocol::network::game::server::ServerProtMessage;
 use rs_protocol::network::game::server::cam_forceangle::CamForceangle;
-use rs_protocol::network::game::server::cam_lookat::CamLookat;
-use rs_protocol::network::game::server::cam_moveto::CamMoveto;
+use rs_protocol::network::game::server::cam_look_at::CamLookAt;
+use rs_protocol::network::game::server::cam_move_to::CamMoveTo;
 use rs_protocol::network::game::server::cam_reset::CamReset;
 use rs_protocol::network::game::server::cam_shake::CamShake;
 use rs_protocol::network::game::server::chat_filter_settings::ChatFilterSettings;
@@ -485,25 +485,25 @@ fn camera_packets_lead_with_the_verify_id() {
     };
     assert_eq!(CamShake::PROT.id(), 27);
     assert_eq!(encode(&shake), [0x0A, 0x0B, 1, 2, 3, 4, 5, 6]);
-    let lookat = CamLookat {
-        local_x: 10,
-        local_z: 20,
+    let lookat = CamLookAt {
+        x: 10,
+        z: 20,
         height: 400,
         rate: 5,
         rate2: 100,
         verify: VERIFY,
     };
-    assert_eq!(CamLookat::PROT.id(), 125);
+    assert_eq!(CamLookAt::PROT.id(), 125);
     assert_eq!(encode(&lookat), [0x0A, 0x0B, 10, 20, 1, 0x90, 5, 100]);
-    let moveto = CamMoveto {
-        local_x: 10,
-        local_z: 20,
+    let moveto = CamMoveTo {
+        x: 10,
+        z: 20,
         height: 400,
         rate: 5,
         rate2: 100,
         verify: VERIFY,
     };
-    assert_eq!(CamMoveto::PROT.id(), 154);
+    assert_eq!(CamMoveTo::PROT.id(), 154);
     assert_eq!(encode(&moveto), [0x0A, 0x0B, 10, 20, 1, 0x90, 5, 100]);
     let forceangle = CamForceangle {
         yaw: 0x0102,

@@ -1,17 +1,10 @@
-﻿#[cfg(before_530)]
-use crate::network::game::server::ServerProtMessage;
-#[cfg(before_530)]
+﻿use crate::network::game::server::ServerProtMessage;
 use crate::network::game::server_prot::ServerProt;
-#[cfg(before_530)]
 use crate::network::game::server_prot_message::ServerProtMessageInfo;
-#[cfg(before_530)]
 use crate::network::game::server_prot_priority::ServerProtPriority;
-#[cfg(before_530)]
 use rs_io::{Packet, PacketFrame};
-#[cfg(before_530)]
 use rs_protocol_macros::server_prot;
 
-#[cfg(before_530)]
 #[server_prot(CamLookAt, Buffered, Fixed)]
 pub struct CamLookAt {
     pub x: u8,
@@ -19,11 +12,15 @@ pub struct CamLookAt {
     pub height: u16,
     pub rate: u8,
     pub rate2: u8,
+    #[cfg(all(since_530, before_647))]
+    pub verify: u16,
 }
 
-#[cfg(before_530)]
 impl ServerProtMessage for CamLookAt {
+    #[cfg(before_647)]
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(since_530)]
+        buf.p2(self.verify);
         buf.p1(self.x);
         buf.p1(self.z);
         buf.p2(self.height);
@@ -31,11 +28,35 @@ impl ServerProtMessage for CamLookAt {
         buf.p1(self.rate2);
     }
 
+    #[cfg(all(since_647, before_742))]
+    fn encode(&self, buf: &mut Packet) {
+        // `MapAreaConfig`'s CAM_LOOKAT branch, into `AClass13.method622`.
+        // Height is in 1/128-tile units, as before 647; the client scales it
+        // (`<< 2`) to its 512-unit tiles.
+        buf.p1_alt2(self.x);
+        buf.p2_alt3(self.height);
+        buf.p1_alt3(self.z);
+        buf.p1_alt2(self.rate);
+        buf.p1_alt3(self.rate2);
+    }
+
+    #[cfg(since_742)]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt1(self.height);
+        buf.p1(self.x);
+        buf.p1_alt2(self.rate2);
+        buf.p1_alt1(self.rate);
+        buf.p1_alt3(self.z);
+    }
+
     fn sizeof(&self) -> usize {
-        size_of_val(&self.x)
+        let size = size_of_val(&self.x)
             + size_of_val(&self.z)
             + size_of_val(&self.height)
             + size_of_val(&self.rate)
-            + size_of_val(&self.rate2)
+            + size_of_val(&self.rate2);
+        #[cfg(all(since_530, before_647))]
+        let size = size + size_of_val(&self.verify);
+        size
     }
 }
