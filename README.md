@@ -9,8 +9,6 @@
 </pre>
 </div>
 
-----
-
 # rs-majula
 
 > **The first fully feature-complete, multi-revision RuneScape private server engine written in Rust.**
@@ -22,7 +20,7 @@ content match the original byte for byte, the game loop is single-threaded and d
 and an async `tokio` host runs everything around it. The original client connects and plays
 against unmodified cache content.
 
-**Contents**
+## Contents
 
 - [What's in the repo](#whats-in-the-repo)
 - [What you need](#what-you-need)
