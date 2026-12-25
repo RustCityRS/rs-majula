@@ -1,0 +1,10 @@
+// Royal Trouble's stages: varbit royal_quest, bits 0-9 of varp royal_questvarbits.
+// 2011's: cache 786 quest 127 (masterquestvarpbit=royal_quest,10,30): starts at 10, done at 30
+// (^royal_complete, general/configs/quest.constant).
+^royal_not_started = 0
+^royal_started = 10
+// No source found: our own stage value, between the cache's 10 and 30: Queen Sigrid's letter given.
+^royal_has_letter = 20
+// 2011 wiki (oldid=550654) rewards: 20,000 coins, 5,000 Agility, Slayer and Constitution XP.
+^royal_reward_coins = 20000
+^royal_reward_xp = 50000

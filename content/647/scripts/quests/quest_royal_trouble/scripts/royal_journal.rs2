@@ -1,0 +1,11 @@
+// No source found: our wording; the journal's entries are not in the sources read.
+[label,questlist_royal]
+def_string $text;
+if (%royal_quest = ^royal_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Advisor Ghrim @dbl@in @red@Miscellania@dbl@.";
+} else if (%royal_quest < ^royal_complete) {
+    $text = "@dbl@I need to settle the quarrel between @red@King Vargas @dbl@and @red@Queen Sigrid@dbl@.";
+} else {
+    $text = "@dbl@I settled the quarrel between @red@King Vargas @dbl@and @red@Queen Sigrid@dbl@.||@red@QUEST COMPLETE!";
+}
+~quest_journal("Royal Trouble", $text);
