@@ -65,10 +65,10 @@ impl ServerProtMessage for RebuildNormal {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 const LOCAL_ORIGIN: u16 = 6 << 3;
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 #[server_prot(RebuildNormal, Immediate, VarShort)]
 pub struct RebuildNormal {
     pub player_x: u16,
@@ -77,7 +77,7 @@ pub struct RebuildNormal {
     pub xtea_keys: Vec<[i32; 4]>,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for RebuildNormal {
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt2(LOCAL_ORIGIN + (self.player_x & 7));
@@ -127,14 +127,14 @@ impl ServerProtMessage for RebuildNormal {
             );
             buf.pdata(&init.data, 0, init.pos);
         }
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         {
             buf.p2_alt1(self.player_x >> 3);
             buf.p1_alt2(self.login as u8);
             buf.p1_alt2(0);
             buf.p2_alt3(self.player_z >> 3);
         }
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         {
             buf.p1_alt1(0);
             buf.p2(self.player_z >> 3);

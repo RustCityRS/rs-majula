@@ -1,7 +1,4 @@
-#[cfg(since_530)]
-use crate::network::game::client::ClientProtEncode;
-use crate::network::game::client::ClientProtMessage;
-#[cfg(since_530)]
+use crate::network::game::client::{ClientProtEncode, ClientProtMessage};
 use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
@@ -10,20 +7,20 @@ use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 use rs_ver::TypeId;
 
-#[cfg_attr(before_742, client_prot(Fixed(2), UserEvent))]
-#[cfg_attr(since_742, client_prot(Fixed(9), UserEvent))]
+#[cfg_attr(any(rev = "530", rev = "647"), client_prot(Fixed(2), UserEvent))]
+#[cfg_attr(rev = "742", client_prot(Fixed(9), UserEvent))]
 #[derive(Debug)]
 pub struct OpLoc6 {
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     pub x: u16,
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     pub z: u16,
     pub loc: TypeId,
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     pub ctrl: bool,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for OpLoc6 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         OpLoc6 {
@@ -32,7 +29,7 @@ impl ClientProtMessage for OpLoc6 {
     }
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl ClientProtMessage for OpLoc6 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         OpLoc6 {
@@ -41,7 +38,7 @@ impl ClientProtMessage for OpLoc6 {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ClientProtMessage for OpLoc6 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let x = buf.g2();
@@ -52,7 +49,7 @@ impl ClientProtMessage for OpLoc6 {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtEncode for OpLoc6 {
     const PROT: ClientProt = ClientProt::OpLoc6;
 
@@ -61,7 +58,7 @@ impl ClientProtEncode for OpLoc6 {
     }
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl ClientProtEncode for OpLoc6 {
     const PROT: ClientProt = ClientProt::OpLoc6;
 
@@ -70,7 +67,7 @@ impl ClientProtEncode for OpLoc6 {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ClientProtEncode for OpLoc6 {
     const PROT: ClientProt = ClientProt::OpLoc6;
 

@@ -77,7 +77,7 @@ impl ClientProtMessage for MoveMinimapClick {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for MoveMinimapClick {
     fn decode(buf: &mut Packet, len: usize) -> Self {
         let ctrl = buf.g1_alt1();
@@ -151,9 +151,9 @@ pub struct MoveMinimapClick {
 #[cfg(since_647)]
 impl ClientProtMessage for MoveMinimapClick {
     fn decode(buf: &mut Packet, _: usize) -> Self {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         let (x, ctrl, z) = (buf.g2_alt1(), buf.g1_alt1() != 0, buf.g2());
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         let (x, z, ctrl) = (buf.g2_alt2(), buf.g2_alt3(), buf.g1_alt3() != 0);
         let trailer = MinimapTrailer::decode(buf);
         MoveMinimapClick {

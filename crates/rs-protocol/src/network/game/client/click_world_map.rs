@@ -1,7 +1,4 @@
-#[cfg(since_530)]
-use crate::network::game::client::ClientProtEncode;
-use crate::network::game::client::ClientProtMessage;
-#[cfg(since_530)]
+use crate::network::game::client::{ClientProtEncode, ClientProtMessage};
 use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
@@ -18,22 +15,21 @@ pub struct ClickWorldMap {
 impl ClientProtMessage for ClickWorldMap {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         ClickWorldMap {
-            #[cfg(before_742)]
+            #[cfg(rev = "647")]
             coord: buf.g4_alt2() as u32,
-            #[cfg(since_742)]
+            #[cfg(rev = "742")]
             coord: buf.g4_alt1() as u32,
         }
     }
 }
 
-#[cfg(since_530)]
 impl ClientProtEncode for ClickWorldMap {
     const PROT: ClientProt = ClientProt::ClickWorldMap;
 
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         buf.p4_alt2(self.coord as i32);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         buf.p4_alt1(self.coord as i32);
     }
 }

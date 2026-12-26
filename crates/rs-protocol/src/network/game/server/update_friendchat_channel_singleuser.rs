@@ -1,19 +1,14 @@
 #[cfg(since_647)]
 use crate::network::game::server::update_friendchat_channel_full::FriendchatMember;
-#[cfg(since_530)]
 use crate::network::game::server_prot::ServerProt;
-#[cfg(since_530)]
 use crate::network::game::server_prot_message::{ServerProtMessage, ServerProtMessageInfo};
-#[cfg(since_530)]
 use crate::network::game::server_prot_priority::ServerProtPriority;
-#[cfg(since_530)]
 use rs_io::{Packet, PacketFrame};
-#[cfg(since_530)]
 use rs_protocol_macros::server_prot;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_ver::STRING_TERMINATOR;
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 #[server_prot(UpdateFriendchatChannelSingleuser, Buffered, VarByte)]
 pub struct UpdateFriendchatChannelSingleuser<'a> {
     pub user37: i64,
@@ -22,7 +17,7 @@ pub struct UpdateFriendchatChannelSingleuser<'a> {
     pub world_name: &'a str,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for UpdateFriendchatChannelSingleuser<'_> {
     fn encode(&self, buf: &mut Packet) {
         let removed = self.rank == -128;

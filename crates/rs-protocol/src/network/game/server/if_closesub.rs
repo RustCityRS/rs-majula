@@ -1,23 +1,17 @@
-#[cfg(since_530)]
 use crate::network::game::server_prot::ServerProt;
-#[cfg(since_530)]
 use crate::network::game::server_prot_message::{ServerProtMessage, ServerProtMessageInfo};
-#[cfg(since_530)]
 use crate::network::game::server_prot_priority::ServerProtPriority;
-#[cfg(since_530)]
 use rs_io::{Packet, PacketFrame};
-#[cfg(since_530)]
 use rs_protocol_macros::server_prot;
 
-#[cfg(since_530)]
 #[server_prot(IfClosesub, Buffered, Fixed)]
 pub struct IfClosesub {
     pub com: i32,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub verify: u16,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for IfClosesub {
     fn encode(&self, buf: &mut Packet) {
         buf.p2(self.verify);
@@ -32,9 +26,9 @@ impl ServerProtMessage for IfClosesub {
 #[cfg(since_647)]
 impl ServerProtMessage for IfClosesub {
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         buf.p4_alt3(self.com);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         buf.p4_alt2(self.com);
     }
 

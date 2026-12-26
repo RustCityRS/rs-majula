@@ -24,7 +24,7 @@ impl InfoMessage for PlayerInfoSpotAnim {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl InfoMessage for PlayerInfoSpotAnim {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p2_alt1(self.spotanim.g2());
@@ -36,7 +36,7 @@ impl InfoMessage for PlayerInfoSpotAnim {
     }
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl InfoMessage for PlayerInfoSpotAnim {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p2_alt2(self.spotanim.g2());
@@ -49,7 +49,7 @@ impl InfoMessage for PlayerInfoSpotAnim {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl InfoMessage for PlayerInfoSpotAnim {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p2_alt3(self.spotanim.g2());

@@ -1,7 +1,4 @@
-#[cfg(since_530)]
-use crate::network::game::client::ClientProtEncode;
-use crate::network::game::client::ClientProtMessage;
-#[cfg(since_530)]
+use crate::network::game::client::{ClientProtEncode, ClientProtMessage};
 use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
@@ -30,7 +27,6 @@ impl ClientProtMessage for SetChatfiltersettings {
     }
 }
 
-#[cfg(since_530)]
 impl ClientProtEncode for SetChatfiltersettings {
     const PROT: ClientProt = ClientProt::SetChatfiltersettings;
 

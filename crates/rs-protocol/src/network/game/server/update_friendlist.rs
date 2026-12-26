@@ -26,7 +26,7 @@ impl ServerProtMessage for UpdateFriendList {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 #[server_prot(UpdateFriendList, Buffered, VarByte)]
 pub struct UpdateFriendList<'a> {
     pub user37: i64,
@@ -36,7 +36,7 @@ pub struct UpdateFriendList<'a> {
     pub world_flag: u8,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for UpdateFriendList<'_> {
     fn encode(&self, buf: &mut Packet) {
         buf.p8(self.user37 | ((self.world_flag == 0) as i64) << 63);

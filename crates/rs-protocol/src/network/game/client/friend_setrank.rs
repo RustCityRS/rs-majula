@@ -9,14 +9,14 @@ use rs_protocol_macros::client_prot;
 #[cfg(since_647)]
 use rs_ver::STRING_TERMINATOR;
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 #[client_prot(Fixed(9), UserEvent)]
 pub struct FriendSetRank {
     pub rank: i8,
     pub user37: i64,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for FriendSetRank {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let rank = buf.g1_alt1() as i8;
@@ -34,21 +34,21 @@ pub struct FriendSetRank {
 
 #[cfg(since_647)]
 impl ClientProtMessage for FriendSetRank {
-    #[cfg(before_742)]
+    #[cfg(rev = "647")]
     fn validate(data: &[u8]) -> bool {
         string_end(data, 1) == Some(data.len())
     }
 
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     fn validate(data: &[u8]) -> bool {
         string_end(data, 0).is_some_and(|end| end + 1 == data.len())
     }
 
     fn decode(buf: &mut Packet, _: usize) -> Self {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         let rank = buf.g1_alt1() as i8;
         let name = buf.gjstr(STRING_TERMINATOR);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         let rank = buf.g1_alt1() as i8;
         FriendSetRank { rank, name }
     }

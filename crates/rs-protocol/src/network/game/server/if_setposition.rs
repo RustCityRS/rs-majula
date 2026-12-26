@@ -11,7 +11,7 @@ pub struct IfSetPosition {
     pub com: ComId,
     pub x: u16,
     pub y: u16,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub verify: u16,
 }
 
@@ -28,7 +28,7 @@ impl ServerProtMessage for IfSetPosition {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for IfSetPosition {
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt2(self.verify);
@@ -45,7 +45,7 @@ impl ServerProtMessage for IfSetPosition {
     }
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl ServerProtMessage for IfSetPosition {
     fn encode(&self, buf: &mut Packet) {
         buf.p4_alt3(self.com.raw());
@@ -58,7 +58,7 @@ impl ServerProtMessage for IfSetPosition {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ServerProtMessage for IfSetPosition {
     fn encode(&self, buf: &mut Packet) {
         buf.p4(self.com.raw());

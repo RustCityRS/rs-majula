@@ -28,7 +28,7 @@ impl ClientProtMessage for OpPlayer4 {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for OpPlayer4 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         OpPlayer4 {
@@ -37,7 +37,7 @@ impl ClientProtMessage for OpPlayer4 {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtEncode for OpPlayer4 {
     const PROT: ClientProt = ClientProt::OpPlayer4;
 
@@ -46,8 +46,7 @@ impl ClientProtEncode for OpPlayer4 {
     }
 }
 
-#[cfg(since_647)]
-#[cfg(before_742)]
+#[cfg(rev = "647")]
 impl ClientProtMessage for OpPlayer4 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let pid = Pid::new(buf.g2_alt2());
@@ -56,8 +55,7 @@ impl ClientProtMessage for OpPlayer4 {
     }
 }
 
-#[cfg(since_647)]
-#[cfg(before_742)]
+#[cfg(rev = "647")]
 impl ClientProtEncode for OpPlayer4 {
     const PROT: ClientProt = ClientProt::OpPlayer4;
 
@@ -67,7 +65,7 @@ impl ClientProtEncode for OpPlayer4 {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ClientProtMessage for OpPlayer4 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let (ctrl, pid) = (buf.g1() != 0, Pid::new(buf.g2_alt1()));
@@ -75,7 +73,7 @@ impl ClientProtMessage for OpPlayer4 {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ClientProtEncode for OpPlayer4 {
     const PROT: ClientProt = ClientProt::OpPlayer4;
 

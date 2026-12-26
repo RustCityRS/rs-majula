@@ -25,11 +25,11 @@ const HITMARK_DARKER: i32 = 14;
 const NO_DELAY: i32 = 0;
 
 /// Config headbar_0, the health bar every entity shows.
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 const HEADBAR_HEALTH: i32 = 0;
 
 /// A bar set to its fill at once: no end fill follows.
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 const HEADBAR_NOW: i32 = 0;
 
 /// The most a two-byte smart carries: a larger damage or soak is written as this.
@@ -61,11 +61,11 @@ impl Hit {
         &self,
         buf: &mut Packet<T>,
         bright: bool,
-        #[cfg(since_742)] none: impl FnOnce(&mut Packet<T>, u8),
+        #[cfg(rev = "742")] none: impl FnOnce(&mut Packet<T>, u8),
     ) {
         if !bright && self.damage == 0 && self.soak == 0 {
             buf.psmart1or2(HIT_NONE);
-            #[cfg(since_742)]
+            #[cfg(rev = "742")]
             none(buf, 0);
         } else {
             let darker = |mark: i32| {
@@ -86,15 +86,15 @@ impl Hit {
             }
         }
         buf.psmart1or2(NO_DELAY);
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         buf.p1(self.health);
     }
 
     pub fn sizeof(&self, bright: bool) -> usize {
         let mut buf = Packet::from([0u8; MAX_SIZE]);
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         self.encode(&mut buf, bright);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         self.encode(&mut buf, bright, Packet::p1);
         buf.pos
     }
@@ -102,7 +102,7 @@ impl Hit {
 
 /// The health bar after a tick's hits: the default bar set at once, with no
 /// delay, to `health`, which `fill` writes.
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 pub fn encode_health_bar<T: AsRef<[u8]> + AsMut<[u8]>>(
     buf: &mut Packet<T>,
     health: u8,
@@ -115,7 +115,7 @@ pub fn encode_health_bar<T: AsRef<[u8]> + AsMut<[u8]>>(
 }
 
 /// The bytes the health bar takes.
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 pub const HEALTH_BAR_SIZE: usize = 4;
 
 #[cfg(test)]
@@ -126,11 +126,11 @@ mod tests {
     /// of nothing's byte reads as one.
     fn smarts(hit: &Hit, bright: bool) -> Vec<i32> {
         let mut buf = Packet::from([0u8; MAX_SIZE]);
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         hit.encode(&mut buf, bright);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         hit.encode(&mut buf, bright, Packet::p1);
-        let len = buf.pos - cfg!(before_742) as usize;
+        let len = buf.pos - cfg!(rev = "647") as usize;
         buf.pos = 0;
         let mut out = Vec::new();
         while buf.pos < len {
@@ -151,7 +151,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(before_742)]
+    #[cfg(rev = "647")]
     fn both_views_are_one_length() {
         for hitmark in 0..=27 {
             for damage in [0, 1, 127, 128, u16::MAX] {
@@ -174,9 +174,9 @@ mod tests {
             hitmark: 8,
             ..Hit::default()
         };
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         assert_eq!(smarts(&hit, false), [HIT_NONE, 0]);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         assert_eq!(smarts(&hit, false), [HIT_NONE, 0, 0]);
         assert_eq!(smarts(&hit, true), [8, 0, 0]);
     }
@@ -184,7 +184,7 @@ mod tests {
     /// The engine keeps a bystander's view and checks room with it, so no
     /// bright view may be longer.
     #[test]
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     fn a_bright_view_is_never_longer_than_a_bystanders() {
         for hitmark in 0..=27 {
             for damage in [0, 1, 127, 128, u16::MAX] {
@@ -203,7 +203,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     fn the_health_bar_is_the_default_bar_set_at_once() {
         let mut buf = Packet::from([0u8; HEALTH_BAR_SIZE]);
         encode_health_bar(&mut buf, 200, Packet::p1_alt1);

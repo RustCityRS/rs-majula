@@ -36,9 +36,9 @@ pub struct ChatFilterSettings {
 #[cfg(since_647)]
 impl ServerProtMessage for ChatFilterSettings {
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         buf.p1_alt3(self.trade);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         buf.p1_alt2(self.trade);
         buf.p1_alt2(self.public);
     }

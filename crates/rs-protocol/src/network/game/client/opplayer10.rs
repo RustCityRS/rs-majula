@@ -1,7 +1,4 @@
-#[cfg(since_530)]
-use crate::network::game::client::ClientProtEncode;
-use crate::network::game::client::ClientProtMessage;
-#[cfg(since_530)]
+use crate::network::game::client::{ClientProtEncode, ClientProtMessage};
 use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
@@ -19,15 +16,15 @@ pub struct OpPlayer10 {
 
 impl ClientProtMessage for OpPlayer10 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         let (ctrl, pid) = (buf.g1_alt2() != 0, Pid::new(buf.g2()));
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         let (ctrl, pid) = (buf.g1() != 0, Pid::new(buf.g2_alt1()));
         OpPlayer10 { pid, ctrl }
     }
 }
 
-#[cfg(all(since_530, before_742))]
+#[cfg(rev = "647")]
 impl ClientProtEncode for OpPlayer10 {
     const PROT: ClientProt = ClientProt::OpPlayer10;
 
@@ -37,7 +34,7 @@ impl ClientProtEncode for OpPlayer10 {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ClientProtEncode for OpPlayer10 {
     const PROT: ClientProt = ClientProt::OpPlayer10;
 

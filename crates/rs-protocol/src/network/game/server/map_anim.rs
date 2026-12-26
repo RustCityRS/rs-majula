@@ -13,7 +13,7 @@ pub struct MapAnim {
     pub spotanim: TypeId,
     pub height: u8,
     pub delay: u16,
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     pub trailing: i16,
 }
 
@@ -39,20 +39,20 @@ impl ServerProtMessage for MapAnim {
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.coord);
         buf.p2(self.spotanim.g2());
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         buf.p1(self.height);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         buf.p2(self.height as u16);
         buf.p2(self.delay);
         buf.p1(0);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         buf.p2(self.trailing as u16);
     }
 
     fn sizeof(&self) -> usize {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         let (height, trailing) = (size_of_val(&self.height), 0);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         let (height, trailing) = (size_of::<u16>(), size_of_val(&self.trailing));
         size_of_val(&self.coord)
             + size_of::<u16>()

@@ -5,13 +5,13 @@ use crate::network::game::client_prot_message::ClientProtMessageInfo;
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 #[client_prot(Fixed(4), ClientEvent)]
 pub struct ClientDetailoptionsStatus {
     pub options: i32,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for ClientDetailoptionsStatus {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         ClientDetailoptionsStatus { options: buf.g4s() }

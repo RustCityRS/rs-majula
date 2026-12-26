@@ -12,14 +12,14 @@ pub struct CamLookAt {
     pub height: u16,
     pub rate: u8,
     pub rate2: u8,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub verify: u16,
 }
 
 impl ServerProtMessage for CamLookAt {
     #[cfg(before_647)]
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(since_530)]
+        #[cfg(rev = "530")]
         buf.p2(self.verify);
         buf.p1(self.x);
         buf.p1(self.z);
@@ -28,7 +28,7 @@ impl ServerProtMessage for CamLookAt {
         buf.p1(self.rate2);
     }
 
-    #[cfg(all(since_647, before_742))]
+    #[cfg(rev = "647")]
     fn encode(&self, buf: &mut Packet) {
         // `MapAreaConfig`'s CAM_LOOKAT branch, into `AClass13.method622`.
         // Height is in 1/128-tile units, as before 647; the client scales it
@@ -40,7 +40,7 @@ impl ServerProtMessage for CamLookAt {
         buf.p1_alt3(self.rate2);
     }
 
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.height);
         buf.p1(self.x);
@@ -55,7 +55,7 @@ impl ServerProtMessage for CamLookAt {
             + size_of_val(&self.height)
             + size_of_val(&self.rate)
             + size_of_val(&self.rate2);
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let size = size + size_of_val(&self.verify);
         size
     }

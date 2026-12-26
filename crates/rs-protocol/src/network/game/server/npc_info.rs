@@ -10,7 +10,7 @@ use std::f64::consts::TAU;
 /// Each octant's facing, from south (angle 0) round through west: on 530 the
 /// index into `sg.f` (NW, N, NE, W, E, SW, S, SE), on 647 the client's
 /// `(direction + 4) << 11`.
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 const DIRECTIONS: [u8; 8] = [6, 5, 3, 0, 1, 2, 4, 7];
 #[cfg(since_647)]
 const DIRECTIONS: [u8; 8] = [4, 5, 6, 7, 0, 1, 2, 3];

@@ -1,4 +1,4 @@
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 use crate::network::game::info::smart2or4null_size;
 use crate::network::game::info_prot_message::InfoMessage;
 use rs_io::Packet;
@@ -21,7 +21,7 @@ impl InfoMessage for NpcInfoAnim {
     }
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl InfoMessage for NpcInfoAnim {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         for _ in 0..4 {
@@ -35,7 +35,7 @@ impl InfoMessage for NpcInfoAnim {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl InfoMessage for NpcInfoAnim {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         let seq = self.seq.int();

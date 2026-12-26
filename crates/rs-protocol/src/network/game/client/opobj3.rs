@@ -32,7 +32,7 @@ impl ClientProtMessage for OpObj3 {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for OpObj3 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let x = buf.g2_alt1();
@@ -42,7 +42,7 @@ impl ClientProtMessage for OpObj3 {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtEncode for OpObj3 {
     const PROT: ClientProt = ClientProt::OpObj3;
 
@@ -53,8 +53,7 @@ impl ClientProtEncode for OpObj3 {
     }
 }
 
-#[cfg(since_647)]
-#[cfg(before_742)]
+#[cfg(rev = "647")]
 impl ClientProtMessage for OpObj3 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let obj = TypeId::from_g2(buf.g2_alt1());
@@ -65,8 +64,7 @@ impl ClientProtMessage for OpObj3 {
     }
 }
 
-#[cfg(since_647)]
-#[cfg(before_742)]
+#[cfg(rev = "647")]
 impl ClientProtEncode for OpObj3 {
     const PROT: ClientProt = ClientProt::OpObj3;
 
@@ -78,7 +76,7 @@ impl ClientProtEncode for OpObj3 {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ClientProtMessage for OpObj3 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let ctrl = buf.g1() != 0;
@@ -89,7 +87,7 @@ impl ClientProtMessage for OpObj3 {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ClientProtEncode for OpObj3 {
     const PROT: ClientProt = ClientProt::OpObj3;
 

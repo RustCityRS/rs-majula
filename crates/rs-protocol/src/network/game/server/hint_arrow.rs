@@ -56,13 +56,13 @@ impl ServerProtMessage for HintArrow {
 // and its range in 32-tile units: the client draws it on the minimap only
 // while the player is within `range * 32` tiles of it (Linkable_Sub13).
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 const SIZE: usize = 12;
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 const SIZE: usize = 14;
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 const PADDING: usize = 6;
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 const PADDING: usize = 4;
 
 #[cfg(since_530)]
@@ -80,13 +80,13 @@ pub enum HintArrowKind {
     Npc {
         npc_index: Nid,
         /// Blink frequency in millihertz; 0 keeps the arrow steady.
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         flash_rate: u16,
     },
     /// Point at a player by slot index (rev-647 type-tag 10).
     Player {
         player_index: Pid,
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         flash_rate: u16,
     },
     /// Remove the slot's arrow.
@@ -103,7 +103,7 @@ pub struct HintArrow {
     pub model_id: TypeId,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for HintArrow {
     fn encode(&self, buf: &mut Packet) {
         let head = |kind: u8| (self.slot << 6) | kind;
@@ -179,13 +179,13 @@ impl ServerProtMessage for HintArrow {
             }
             HintArrowKind::Npc {
                 npc_index,
-                #[cfg(since_742)]
+                #[cfg(rev = "742")]
                 flash_rate,
             } => {
                 buf.p1(head(1));
                 buf.p1(self.icon);
                 buf.p2(npc_index.raw());
-                #[cfg(since_742)]
+                #[cfg(rev = "742")]
                 buf.p2(flash_rate);
                 for _ in 0..PADDING {
                     buf.p1(0);
@@ -193,13 +193,13 @@ impl ServerProtMessage for HintArrow {
             }
             HintArrowKind::Player {
                 player_index,
-                #[cfg(since_742)]
+                #[cfg(rev = "742")]
                 flash_rate,
             } => {
                 buf.p1(head(10));
                 buf.p1(self.icon);
                 buf.p2(player_index.raw());
-                #[cfg(since_742)]
+                #[cfg(rev = "742")]
                 buf.p2(flash_rate);
                 for _ in 0..PADDING {
                     buf.p1(0);
@@ -213,9 +213,9 @@ impl ServerProtMessage for HintArrow {
                 return;
             }
         }
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         buf.p2(self.model_id.g2());
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         buf.p4(self.model_id.int());
     }
 

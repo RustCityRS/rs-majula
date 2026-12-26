@@ -28,7 +28,7 @@ impl ClientProtMessage for OpNpc1 {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for OpNpc1 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         OpNpc1 {
@@ -37,7 +37,7 @@ impl ClientProtMessage for OpNpc1 {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtEncode for OpNpc1 {
     const PROT: ClientProt = ClientProt::OpNpc1;
 
@@ -49,9 +49,9 @@ impl ClientProtEncode for OpNpc1 {
 #[cfg(since_647)]
 impl ClientProtMessage for OpNpc1 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         let (ctrl, nid) = (buf.g1_alt3() != 0, Nid::new(buf.g2()));
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         let (ctrl, nid) = (buf.g1() != 0, Nid::new(buf.g2_alt1()));
         OpNpc1 { nid, ctrl }
     }
@@ -62,12 +62,12 @@ impl ClientProtEncode for OpNpc1 {
     const PROT: ClientProt = ClientProt::OpNpc1;
 
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         {
             buf.p1_alt3(self.ctrl as u8);
             buf.p2(self.nid.raw());
         }
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         {
             buf.p1(self.ctrl as u8);
             buf.p2_alt1(self.nid.raw());

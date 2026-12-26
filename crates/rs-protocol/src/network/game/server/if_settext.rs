@@ -12,7 +12,7 @@ use rs_ver::{ComId, STRING_TERMINATOR};
 pub struct IfSetText<'a> {
     pub com: ComId,
     pub text: &'a str,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub verify: u16,
 }
 
@@ -28,7 +28,7 @@ impl ServerProtMessage for IfSetText<'_> {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for IfSetText<'_> {
     fn encode(&self, buf: &mut Packet) {
         buf.p4_alt3(self.com.raw());
@@ -41,7 +41,7 @@ impl ServerProtMessage for IfSetText<'_> {
     }
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl ServerProtMessage for IfSetText<'_> {
     fn encode(&self, buf: &mut Packet) {
         buf.p4(self.com.raw());
@@ -53,7 +53,7 @@ impl ServerProtMessage for IfSetText<'_> {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ServerProtMessage for IfSetText<'_> {
     fn encode(&self, buf: &mut Packet) {
         buf.p4(self.com.raw());

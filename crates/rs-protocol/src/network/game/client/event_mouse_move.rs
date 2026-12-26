@@ -1,20 +1,14 @@
-#[cfg(since_254)]
 use crate::network::game::client::ClientProtMessage;
-#[cfg(since_254)]
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
-#[cfg(since_254)]
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
-#[cfg(since_254)]
 use rs_io::Packet;
-#[cfg(since_254)]
 use rs_protocol_macros::client_prot;
 
 #[cfg(before_530)]
 const FRAME_WIDTH: u32 = 765;
 #[cfg(before_530)]
 const OUTSIDE: u32 = 0x7ffff;
-#[cfg(since_254)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Cursor {
     At { x: i16, y: i16 },
@@ -44,20 +38,17 @@ impl Cursor {
         Cursor::At { x, y }
     }
 }
-#[cfg(since_254)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MouseMoved {
     By { dx: i8, dy: i8 },
     To(Cursor),
 }
-#[cfg(since_254)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct MouseSample {
     pub gap: u16,
     pub moved: MouseMoved,
 }
 
-#[cfg(since_254)]
 #[cfg_attr(before_742, client_prot(VarByte { min: 0 }, ClientEvent))]
 #[cfg_attr(since_742, client_prot(VarByte { min: 2 }, ClientEvent))]
 pub struct EventMouseMove {

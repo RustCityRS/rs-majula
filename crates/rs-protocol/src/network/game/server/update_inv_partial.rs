@@ -6,14 +6,14 @@ use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
 use rs_ver::TypeId;
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 const OTHER: i32 = -70001;
 
 #[server_prot(UpdateInvPartial, Immediate, VarShort)]
 pub struct UpdateInvPartial<'a> {
     #[cfg(before_530)]
     pub com: u16,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub com: i32,
     #[cfg(since_530)]
     pub inv_id: TypeId,
@@ -26,7 +26,7 @@ impl ServerProtMessage for UpdateInvPartial<'_> {
     fn encode(&self, buf: &mut Packet) {
         #[cfg(before_530)]
         buf.p2(self.com);
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         {
             buf.p4(if self.other { OTHER } else { self.com });
             buf.p2(self.inv_id.g2());
@@ -65,7 +65,7 @@ impl ServerProtMessage for UpdateInvPartial<'_> {
     fn sizeof(&self) -> usize {
         #[cfg(before_530)]
         let header = size_of_val(&self.com);
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let header = size_of_val(&self.com) + size_of::<u16>();
         #[cfg(since_647)]
         let header = size_of::<u16>() + size_of_val(&self.other);

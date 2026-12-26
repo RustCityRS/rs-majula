@@ -1,16 +1,11 @@
-#[cfg(since_530)]
 use crate::network::game::server_prot::ServerProt;
-#[cfg(since_530)]
 use crate::network::game::server_prot_message::{ServerProtMessage, ServerProtMessageInfo};
-#[cfg(since_530)]
 use crate::network::game::server_prot_priority::ServerProtPriority;
-#[cfg(since_530)]
 use rs_io::{Packet, PacketFrame};
-#[cfg(since_530)]
 use rs_protocol_macros::server_prot;
 use rs_ver::STRING_TERMINATOR;
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 pub struct FriendchatMember<'a> {
     pub user37: i64,
     pub world: u16,
@@ -18,7 +13,7 @@ pub struct FriendchatMember<'a> {
     pub world_name: &'a str,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 #[server_prot(UpdateFriendchatChannelFull, Buffered, VarShort)]
 pub struct UpdateFriendchatChannelFull<'a> {
     pub owner37: i64,
@@ -27,7 +22,7 @@ pub struct UpdateFriendchatChannelFull<'a> {
     pub members: &'a [FriendchatMember<'a>],
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for UpdateFriendchatChannelFull<'_> {
     fn encode(&self, buf: &mut Packet) {
         buf.p8(self.owner37);

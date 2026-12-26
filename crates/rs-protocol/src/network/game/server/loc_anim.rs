@@ -27,7 +27,7 @@ impl ServerProtMessage for LocAnim {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for LocAnim {
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt3(self.coord);
@@ -40,7 +40,7 @@ impl ServerProtMessage for LocAnim {
     }
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl ServerProtMessage for LocAnim {
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt2(self.coord);
@@ -53,7 +53,7 @@ impl ServerProtMessage for LocAnim {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ServerProtMessage for LocAnim {
     fn encode(&self, buf: &mut Packet) {
         buf.p4_alt2(self.seq.int());

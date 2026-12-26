@@ -15,7 +15,7 @@ pub struct IfSetRecol {
     pub slot: u8,
 }
 
-#[cfg(before_244)]
+#[cfg(rev = "225")]
 impl ServerProtMessage for IfSetRecol {
     fn encode(&self, buf: &mut Packet) {
         buf.p2(self.com.raw());
@@ -28,7 +28,7 @@ impl ServerProtMessage for IfSetRecol {
     }
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl ServerProtMessage for IfSetRecol {
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.slot);
@@ -45,7 +45,7 @@ impl ServerProtMessage for IfSetRecol {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ServerProtMessage for IfSetRecol {
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.dst);

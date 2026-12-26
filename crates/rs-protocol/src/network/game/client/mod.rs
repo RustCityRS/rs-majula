@@ -62,7 +62,7 @@ pub mod face_square;
 pub mod friend_setrank;
 pub mod friendlist_add;
 pub mod friendlist_del;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 pub mod gamelogin_continue;
 pub mod idk_savedesign;
 pub mod idle_timer;

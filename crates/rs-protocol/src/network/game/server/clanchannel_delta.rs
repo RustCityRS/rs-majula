@@ -1,20 +1,12 @@
-#[cfg(since_647)]
 use crate::network::game::server_prot::ServerProt;
-#[cfg(since_647)]
 use crate::network::game::server_prot_message::{ServerProtMessage, ServerProtMessageInfo};
-#[cfg(since_647)]
 use crate::network::game::server_prot_priority::ServerProtPriority;
-#[cfg(since_647)]
 use rs_io::{Packet, PacketFrame};
-#[cfg(since_647)]
 use rs_protocol_macros::server_prot;
-#[cfg(since_647)]
 use rs_ver::STRING_TERMINATOR;
 
-#[cfg(since_647)]
 const NO_HASH: u8 = 255;
 
-#[cfg(since_647)]
 pub enum ClanChannelDeltaOp {
     AddUser {
         display_name: String,
@@ -37,7 +29,6 @@ pub enum ClanChannelDeltaOp {
     },
 }
 
-#[cfg(since_647)]
 impl ClanChannelDeltaOp {
     fn encode(&self, buf: &mut Packet) {
         match self {
@@ -108,7 +99,6 @@ impl ClanChannelDeltaOp {
     }
 }
 
-#[cfg(since_647)]
 #[server_prot(ClanchannelDelta, Buffered, VarShort)]
 pub struct ClanchannelDelta {
     pub affined: bool,
@@ -117,7 +107,6 @@ pub struct ClanchannelDelta {
     pub ops: Vec<ClanChannelDeltaOp>,
 }
 
-#[cfg(since_647)]
 impl ServerProtMessage for ClanchannelDelta {
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.affined as u8);

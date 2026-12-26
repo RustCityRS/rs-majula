@@ -25,7 +25,7 @@ impl ServerProtMessage for ObjDel {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for ObjDel {
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt3(self.coord);
@@ -40,12 +40,12 @@ impl ServerProtMessage for ObjDel {
 #[cfg(since_647)]
 impl ServerProtMessage for ObjDel {
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         {
             buf.p1_alt2(self.coord);
             buf.p2_alt3(self.id.g2());
         }
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         {
             buf.p2_alt1(self.id.g2());
             buf.p1_alt3(self.coord);

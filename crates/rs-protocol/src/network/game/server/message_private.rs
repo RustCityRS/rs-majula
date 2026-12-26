@@ -33,7 +33,7 @@ impl ServerProtMessage for MessagePrivate<'_> {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for MessagePrivate<'_> {
     fn encode(&self, buf: &mut Packet) {
         buf.p8(self.user37);
@@ -49,8 +49,8 @@ impl ServerProtMessage for MessagePrivate<'_> {
 }
 
 #[cfg(since_647)]
-#[cfg_attr(before_742, server_prot(MessagePrivate, Immediate, VarByte))]
-#[cfg_attr(since_742, server_prot(MessagePrivate, Immediate, VarShort))]
+#[cfg_attr(rev = "647", server_prot(MessagePrivate, Immediate, VarByte))]
+#[cfg_attr(rev = "742", server_prot(MessagePrivate, Immediate, VarShort))]
 pub struct MessagePrivate {
     pub sender: String,
     pub display_name: Option<String>,

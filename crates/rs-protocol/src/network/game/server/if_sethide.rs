@@ -10,7 +10,7 @@ use rs_ver::ComId;
 pub struct IfSetHide {
     pub com: ComId,
     pub hide: bool,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub verify: u16,
 }
 
@@ -26,7 +26,7 @@ impl ServerProtMessage for IfSetHide {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for IfSetHide {
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt2(self.hide as u8);
@@ -39,7 +39,7 @@ impl ServerProtMessage for IfSetHide {
     }
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl ServerProtMessage for IfSetHide {
     fn encode(&self, buf: &mut Packet) {
         buf.p4_alt3(self.com.raw());
@@ -51,7 +51,7 @@ impl ServerProtMessage for IfSetHide {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ServerProtMessage for IfSetHide {
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt1(self.hide as u8);

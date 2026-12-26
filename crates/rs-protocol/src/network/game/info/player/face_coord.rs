@@ -29,7 +29,7 @@ impl InfoMessage for PlayerInfoFaceCoord {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl InfoMessage for PlayerInfoFaceCoord {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p2(self.x);
@@ -44,9 +44,9 @@ impl InfoMessage for PlayerInfoFaceCoord {
 #[cfg(since_647)]
 impl InfoMessage for PlayerInfoFaceCoord {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         buf.p2_alt2(self.angle());
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         buf.p2_alt1(self.angle());
     }
 

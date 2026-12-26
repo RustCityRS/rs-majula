@@ -11,7 +11,7 @@ pub struct FaceSquare {
     pub z: u16,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for FaceSquare {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let z = buf.g2();
@@ -23,9 +23,9 @@ impl ClientProtMessage for FaceSquare {
 #[cfg(since_647)]
 impl ClientProtMessage for FaceSquare {
     fn decode(buf: &mut Packet, _: usize) -> Self {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         let (x, z) = (buf.g2_alt2(), buf.g2_alt1());
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         let (z, x) = (buf.g2_alt3(), buf.g2());
         FaceSquare { x, z }
     }

@@ -17,9 +17,9 @@ pub enum ZoneProt {
     MapProjAnim = ServerProt::MapProjAnim as u8,
     #[cfg(since_289)]
     SoundArea = ServerProt::SoundArea as u8,
-    #[cfg(since_530)]
+    #[cfg(rev = "530")]
     MapProjAnimHalfsq = ServerProt::MapProjAnimHalfsq as u8,
-    #[cfg(since_530)]
+    #[cfg(rev = "530")]
     MapProjAnimHalfsqSrc = ServerProt::MapProjAnimHalfsqSrc as u8,
 }
 

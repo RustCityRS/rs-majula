@@ -22,13 +22,13 @@ impl ServerProtMessage for UpdateInvStopTransmit {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 #[server_prot(UpdateInvStopTransmit, Immediate, Fixed)]
 pub struct UpdateInvStopTransmit {
     pub inv_id: u16,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for UpdateInvStopTransmit {
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.inv_id);

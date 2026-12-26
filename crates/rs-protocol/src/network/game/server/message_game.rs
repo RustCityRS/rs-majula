@@ -27,7 +27,7 @@ impl ServerProtMessage for MessageGame<'_> {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for MessageGame<'_> {
     fn encode(&self, buf: &mut Packet) {
         buf.pjstr(&markup(self.text), STRING_TERMINATOR);

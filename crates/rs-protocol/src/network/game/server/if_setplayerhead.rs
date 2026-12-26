@@ -9,7 +9,7 @@ use rs_ver::ComId;
 #[server_prot(IfSetPlayerHead, Buffered, Fixed)]
 pub struct IfSetPlayerHead {
     pub com: ComId,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub verify: u16,
 }
 
@@ -24,7 +24,7 @@ impl ServerProtMessage for IfSetPlayerHead {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for IfSetPlayerHead {
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt3(self.verify);
@@ -36,7 +36,7 @@ impl ServerProtMessage for IfSetPlayerHead {
     }
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl ServerProtMessage for IfSetPlayerHead {
     fn encode(&self, buf: &mut Packet) {
         buf.p4_alt1(self.com.raw());
@@ -47,7 +47,7 @@ impl ServerProtMessage for IfSetPlayerHead {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ServerProtMessage for IfSetPlayerHead {
     fn encode(&self, buf: &mut Packet) {
         buf.p4(self.com.raw());

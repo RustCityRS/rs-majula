@@ -3,7 +3,7 @@ use rs_io::Packet;
 
 /// The client's angle for each script direction (north, east, south, west,
 /// then the diagonals from northeast), 0 facing south.
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 const ANGLES: [u16; 8] = [8192, 12288, 0, 4096, 10240, 14336, 2048, 6144];
 
 #[derive(Default)]
@@ -40,7 +40,7 @@ impl InfoMessage for PlayerInfoExactMove {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl InfoMessage for PlayerInfoExactMove {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p1_alt2(self.start_x);
@@ -63,7 +63,7 @@ impl InfoMessage for PlayerInfoExactMove {
     }
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl InfoMessage for PlayerInfoExactMove {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p1_alt3(self.start_x);
@@ -86,7 +86,7 @@ impl InfoMessage for PlayerInfoExactMove {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl InfoMessage for PlayerInfoExactMove {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p1_alt3(self.start_x);

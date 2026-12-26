@@ -24,7 +24,7 @@ impl InfoMessage for NpcInfoSpotAnim {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl InfoMessage for NpcInfoSpotAnim {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p2_alt2(self.spotanim.g2());

@@ -9,13 +9,13 @@ use rs_protocol_macros::client_prot;
 #[cfg(since_647)]
 use rs_ver::STRING_TERMINATOR;
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 #[client_prot(Fixed(8), UserEvent)]
 pub struct ClanKickUser {
     pub user37: i64,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for ClanKickUser {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         ClanKickUser { user37: buf.g8s() }

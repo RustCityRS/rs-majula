@@ -14,24 +14,24 @@ pub struct CamShake {
     /// The wobble's starting phase.
     #[cfg(since_530)]
     pub cycle: u16,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub verify: u16,
 }
 
 impl ServerProtMessage for CamShake {
     #[cfg(before_647)]
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(since_530)]
+        #[cfg(rev = "530")]
         buf.p2(self.verify);
         buf.p1(self.axis);
         buf.p1(self.ran);
         buf.p1(self.amp);
         buf.p1(self.rate);
-        #[cfg(since_530)]
+        #[cfg(rev = "530")]
         buf.p2(self.cycle);
     }
 
-    #[cfg(all(since_647, before_742))]
+    #[cfg(rev = "647")]
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt2(self.ran);
         buf.p1(self.amp);
@@ -40,7 +40,7 @@ impl ServerProtMessage for CamShake {
         buf.p1_alt1(self.rate);
     }
 
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt1(self.ran);
         buf.p1_alt2(self.amp);
@@ -56,7 +56,7 @@ impl ServerProtMessage for CamShake {
             + size_of_val(&self.rate);
         #[cfg(since_530)]
         let size = size + size_of_val(&self.cycle);
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let size = size + size_of_val(&self.verify);
         size
     }

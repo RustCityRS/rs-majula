@@ -27,7 +27,7 @@ impl ClientProtMessage for OpObj5 {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for OpObj5 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let x = buf.g2_alt2();
@@ -37,8 +37,7 @@ impl ClientProtMessage for OpObj5 {
     }
 }
 
-#[cfg(since_647)]
-#[cfg(before_742)]
+#[cfg(rev = "647")]
 impl ClientProtMessage for OpObj5 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let x = buf.g2_alt1();
@@ -49,7 +48,7 @@ impl ClientProtMessage for OpObj5 {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ClientProtMessage for OpObj5 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let ctrl = buf.g1() != 0;

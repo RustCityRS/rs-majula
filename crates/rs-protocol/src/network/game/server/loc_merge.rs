@@ -51,7 +51,7 @@ impl ServerProtMessage for LocMerge {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for LocMerge {
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.shape_angle);

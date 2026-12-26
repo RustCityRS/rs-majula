@@ -12,14 +12,14 @@ pub struct CamMoveTo {
     pub height: u16,
     pub rate: u8,
     pub rate2: u8,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub verify: u16,
 }
 
 impl ServerProtMessage for CamMoveTo {
     #[cfg(before_647)]
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(since_530)]
+        #[cfg(rev = "530")]
         buf.p2(self.verify);
         buf.p1(self.x);
         buf.p1(self.z);
@@ -28,7 +28,7 @@ impl ServerProtMessage for CamMoveTo {
         buf.p1(self.rate2);
     }
 
-    #[cfg(all(since_647, before_742))]
+    #[cfg(rev = "647")]
     fn encode(&self, buf: &mut Packet) {
         // `MapAreaConfig`'s CAM_MOVETO branch, into `Class36.method269`.
         // Height in 1/128-tile units, scaled by the client as for CAM_LOOKAT.
@@ -39,7 +39,7 @@ impl ServerProtMessage for CamMoveTo {
         buf.p1_alt1(self.rate);
     }
 
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt2(self.x);
         buf.p1_alt3(self.z);
@@ -54,7 +54,7 @@ impl ServerProtMessage for CamMoveTo {
             + size_of_val(&self.height)
             + size_of_val(&self.rate)
             + size_of_val(&self.rate2);
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let size = size + size_of_val(&self.verify);
         size
     }

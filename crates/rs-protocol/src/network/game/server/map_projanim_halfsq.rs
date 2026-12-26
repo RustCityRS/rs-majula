@@ -1,16 +1,10 @@
-#[cfg(since_530)]
 use crate::network::game::server_prot::ServerProt;
-#[cfg(since_530)]
 use crate::network::game::server_prot_message::{ServerProtMessage, ServerProtMessageInfo};
-#[cfg(since_530)]
 use crate::network::game::server_prot_priority::ServerProtPriority;
-#[cfg(since_530)]
 use rs_io::{Packet, PacketFrame};
-#[cfg(since_530)]
 use rs_protocol_macros::server_prot;
 use rs_ver::TypeId;
 
-#[cfg(since_530)]
 #[server_prot(MapProjAnimHalfsq, Immediate, Fixed)]
 #[derive(Debug, Clone)]
 pub struct MapProjAnimHalfsq {
@@ -30,15 +24,15 @@ pub struct MapProjAnimHalfsq {
     pub start_delay: u16,
     pub end_delay: u16,
     pub peak: u8,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub arc: u8,
     #[cfg(since_647)]
     pub arc: u16,
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     pub trailing: i16,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for MapProjAnimHalfsq {
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.coord);
@@ -69,7 +63,7 @@ impl ServerProtMessage for MapProjAnimHalfsq {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 #[server_prot(MapProjAnimHalfsqSrc, Immediate, Fixed)]
 #[derive(Debug, Clone)]
 pub struct MapProjAnimHalfsqSrc {
@@ -88,7 +82,7 @@ pub struct MapProjAnimHalfsqSrc {
     pub arc: u8,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for MapProjAnimHalfsqSrc {
     fn encode(&self, buf: &mut Packet) {
         let source = match self.source {
@@ -151,7 +145,7 @@ impl ServerProtMessage for MapProjAnimHalfsq {
         buf.p2(self.end_delay);
         buf.p1(self.peak);
         buf.p2(self.arc);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         buf.p2(self.trailing as u16);
     }
 
@@ -169,7 +163,7 @@ impl ServerProtMessage for MapProjAnimHalfsq {
             + size_of_val(&self.end_delay)
             + size_of_val(&self.peak)
             + size_of_val(&self.arc);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         let size = size + size_of_val(&self.trailing);
         size
     }

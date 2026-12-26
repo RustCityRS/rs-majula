@@ -31,7 +31,7 @@ pub struct ResumePauseButton {
     pub slot: u16,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for ResumePauseButton {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let com = buf.g4_alt2();
@@ -43,16 +43,16 @@ impl ClientProtMessage for ResumePauseButton {
 #[cfg(since_647)]
 impl ClientProtMessage for ResumePauseButton {
     fn decode(buf: &mut Packet, _: usize) -> Self {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         let slot = buf.g2_alt1();
         let com = buf.g4_alt2();
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         let slot = buf.g2_alt3();
         ResumePauseButton { com, slot }
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtEncode for ResumePauseButton {
     const PROT: ClientProt = ClientProt::ResumePauseButton;
 
@@ -67,10 +67,10 @@ impl ClientProtEncode for ResumePauseButton {
     const PROT: ClientProt = ClientProt::ResumePauseButton;
 
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         buf.p2_alt1(self.slot);
         buf.p4_alt2(self.com);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         buf.p2_alt3(self.slot);
     }
 }

@@ -29,7 +29,7 @@ impl ClientProtMessage for ChatSetMode {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtEncode for ChatSetMode {
     const PROT: ClientProt = ClientProt::ChatSetMode;
 

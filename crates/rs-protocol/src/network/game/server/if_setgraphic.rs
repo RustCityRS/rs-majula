@@ -11,7 +11,7 @@ pub struct IfSetGraphic {
     pub graphic: TypeId,
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl ServerProtMessage for IfSetGraphic {
     fn encode(&self, buf: &mut Packet) {
         buf.p4_alt1(self.com.raw());
@@ -23,7 +23,7 @@ impl ServerProtMessage for IfSetGraphic {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ServerProtMessage for IfSetGraphic {
     fn encode(&self, buf: &mut Packet) {
         buf.p4_alt2(self.graphic.int());

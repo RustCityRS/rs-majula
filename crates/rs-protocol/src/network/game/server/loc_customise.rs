@@ -36,14 +36,14 @@ impl LocCustomise {
 
 impl ServerProtMessage for LocCustomise {
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         {
             buf.p1_alt3(self.flags());
             buf.p1(self.coord);
             buf.p2(self.id.g2());
             buf.p1_alt2(self.shape_angle);
         }
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         {
             buf.p1_alt3(self.shape_angle);
             buf.p1_alt3(self.flags());
@@ -51,9 +51,9 @@ impl ServerProtMessage for LocCustomise {
             buf.p1_alt3(self.coord);
         }
         for &model in self.models.as_deref().unwrap_or_default() {
-            #[cfg(before_742)]
+            #[cfg(rev = "647")]
             buf.p2(model.g2());
-            #[cfg(since_742)]
+            #[cfg(rev = "742")]
             buf.p4(model.int());
         }
         for section in self.colours().into_iter().flatten() {
@@ -64,9 +64,9 @@ impl ServerProtMessage for LocCustomise {
     }
 
     fn sizeof(&self) -> usize {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         let (id, model_shift) = (size_of::<u16>(), 1);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         let (id, model_shift) = (size_of::<i32>(), 2);
         1 // flags
             + size_of_val(&self.coord)

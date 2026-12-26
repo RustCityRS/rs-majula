@@ -27,7 +27,7 @@ impl ServerProtMessage for LocAddChange {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for LocAddChange {
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt1(self.shape_angle);
@@ -43,13 +43,13 @@ impl ServerProtMessage for LocAddChange {
 #[cfg(since_647)]
 impl ServerProtMessage for LocAddChange {
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         {
             buf.p1_alt3(self.coord);
             buf.p1_alt2(self.shape_angle);
             buf.p2_alt2(self.id.g2());
         }
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         {
             buf.p4_alt3(self.id.int());
             buf.p1_alt3(self.coord);
@@ -58,9 +58,9 @@ impl ServerProtMessage for LocAddChange {
     }
 
     fn sizeof(&self) -> usize {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         let id = size_of::<u16>();
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         let id = size_of::<i32>();
         size_of_val(&self.coord) + size_of_val(&self.shape_angle) + id
     }

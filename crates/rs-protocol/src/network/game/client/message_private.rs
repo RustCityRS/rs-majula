@@ -17,11 +17,11 @@ use rs_ver::STRING_TERMINATOR;
 
 #[cfg(before_647)]
 #[cfg_attr(before_530, client_prot(VarByte { min: 8 }, UserEvent))]
-#[cfg_attr(since_530, client_prot(VarByte { min: 9 }, UserEvent))]
+#[cfg_attr(rev = "530", client_prot(VarByte { min: 9 }, UserEvent))]
 #[derive(Debug)]
 pub struct MessagePrivate {
     pub user37: i64,
-    #[cfg(since_530)]
+    #[cfg(rev = "530")]
     pub chars: u16,
     pub bytes: Vec<u8>,
 }
@@ -36,7 +36,7 @@ impl ClientProtMessage for MessagePrivate {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for MessagePrivate {
     fn validate(data: &[u8]) -> bool {
         smart_end(data, 8).is_some()
@@ -55,7 +55,7 @@ impl ClientProtMessage for MessagePrivate {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtEncode for MessagePrivate {
     const PROT: ClientProt = ClientProt::MessagePrivate;
 
@@ -67,8 +67,8 @@ impl ClientProtEncode for MessagePrivate {
 }
 
 #[cfg(since_647)]
-#[cfg_attr(before_742, client_prot(VarByte { min: 2 }, UserEvent))]
-#[cfg_attr(since_742, client_prot(VarShort { min: 2 }, UserEvent))]
+#[cfg_attr(rev = "647", client_prot(VarByte { min: 2 }, UserEvent))]
+#[cfg_attr(rev = "742", client_prot(VarShort { min: 2 }, UserEvent))]
 #[derive(Debug)]
 pub struct MessagePrivate {
     pub name: String,

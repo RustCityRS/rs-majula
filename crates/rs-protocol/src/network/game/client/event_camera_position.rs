@@ -30,7 +30,7 @@ impl ClientProtMessage for EventCameraPosition {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for EventCameraPosition {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let pitch = buf.g2_alt2();
@@ -42,9 +42,9 @@ impl ClientProtMessage for EventCameraPosition {
 #[cfg(since_647)]
 impl ClientProtMessage for EventCameraPosition {
     fn decode(buf: &mut Packet, _: usize) -> Self {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         let (yaw, pitch) = (buf.g2_alt2(), buf.g2_alt1());
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         let (pitch, yaw) = (buf.g2_alt2(), buf.g2_alt3());
         EventCameraPosition { yaw, pitch }
     }

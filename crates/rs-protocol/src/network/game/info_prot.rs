@@ -34,7 +34,7 @@ pub enum PlayerInfoProt {
     ModelAnims = 0x800,
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 #[repr(u16)]
 #[derive(Clone, Copy, Eq, Hash, PartialEq)]
 pub enum PlayerInfoProt {
@@ -54,7 +54,7 @@ pub enum PlayerInfoProt {
     BigInfo2 = 0x8000,
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 #[repr(u16)]
 #[derive(Clone, Copy, Eq, Hash, PartialEq)]
 pub enum PlayerInfoProt {
@@ -80,7 +80,7 @@ impl PlayerInfoProt {
     pub const COUNT: usize = 9;
     #[cfg(all(since_244, before_530))]
     pub const COUNT: usize = 10;
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub const COUNT: usize = 11;
     #[cfg(since_647)]
     pub const COUNT: usize = 10;
@@ -133,7 +133,7 @@ impl PlayerInfoProt {
         }
     }
 
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     #[inline]
     pub const fn to_index(self) -> usize {
         match self {
@@ -152,7 +152,7 @@ impl PlayerInfoProt {
         }
     }
 
-    #[cfg(all(since_647, before_742))]
+    #[cfg(rev = "647")]
     #[inline]
     pub const fn to_index(self) -> usize {
         match self {
@@ -170,7 +170,7 @@ impl PlayerInfoProt {
         }
     }
 
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     #[inline]
     pub const fn to_index(self) -> usize {
         match self {
@@ -220,7 +220,7 @@ pub enum NpcInfoProt {
     FaceCoord = 0x200,
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 #[repr(u16)]
 #[derive(Clone, Copy, Eq, Hash, PartialEq)]
 pub enum NpcInfoProt {
@@ -236,7 +236,7 @@ pub enum NpcInfoProt {
     Damage2 = 0x200,
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 #[repr(u16)]
 #[derive(Clone, Copy, Eq, Hash, PartialEq)]
 pub enum NpcInfoProt {
@@ -258,7 +258,7 @@ impl NpcInfoProt {
     pub const COUNT: usize = 7;
     #[cfg(all(since_244, before_530))]
     pub const COUNT: usize = 8;
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub const COUNT: usize = 9;
     #[cfg(since_647)]
     pub const COUNT: usize = 7;
@@ -270,7 +270,7 @@ impl NpcInfoProt {
         ([masks as u8, 0, 0], 1)
     }
 
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub const fn header(masks: u16) -> ([u8; 3], usize) {
         short_header(masks, Self::BigInfo as u16)
     }
@@ -313,7 +313,7 @@ impl NpcInfoProt {
         }
     }
 
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     #[inline]
     pub const fn to_index(self) -> usize {
         match self {
@@ -330,7 +330,7 @@ impl NpcInfoProt {
         }
     }
 
-    #[cfg(all(since_647, before_742))]
+    #[cfg(rev = "647")]
     #[inline]
     pub const fn to_index(self) -> usize {
         match self {
@@ -345,7 +345,7 @@ impl NpcInfoProt {
         }
     }
 
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     #[inline]
     pub const fn to_index(self) -> usize {
         match self {
@@ -391,7 +391,7 @@ mod tests {
     use super::*;
 
     #[test]
-    #[cfg(before_742)]
+    #[cfg(rev = "647")]
     fn extended_masks_match_the_client_readers() {
         for (wire, player, npc) in [
             (0x80, ([0x80, 0, 0], 1), ([0x80, 0, 0], 1)),
@@ -411,7 +411,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     fn extended_masks_match_the_742_client_readers() {
         for (wire, player, npc) in [
             (0x80, ([0x80, 0, 0], 1), ([0x80, 0, 0], 1)),

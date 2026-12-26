@@ -1,7 +1,4 @@
-#[cfg(since_530)]
-use crate::network::game::client::ClientProtEncode;
-use crate::network::game::client::ClientProtMessage;
-#[cfg(since_530)]
+use crate::network::game::client::{ClientProtEncode, ClientProtMessage};
 use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
@@ -10,16 +7,16 @@ use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 use rs_ver::TypeId;
 
-#[cfg_attr(before_742, client_prot(Fixed(2), UserEvent))]
-#[cfg_attr(since_742, client_prot(Fixed(3), UserEvent))]
+#[cfg_attr(any(rev = "530", rev = "647"), client_prot(Fixed(2), UserEvent))]
+#[cfg_attr(rev = "742", client_prot(Fixed(3), UserEvent))]
 #[derive(Debug)]
 pub struct OpNpc6 {
     pub npc: TypeId,
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     pub ctrl: bool,
 }
 
-#[cfg(before_742)]
+#[cfg(any(rev = "530", rev = "647"))]
 impl ClientProtMessage for OpNpc6 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         OpNpc6 {
@@ -28,7 +25,7 @@ impl ClientProtMessage for OpNpc6 {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ClientProtMessage for OpNpc6 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let (ctrl, npc) = (buf.g1() != 0, buf.g2_alt1());
@@ -39,7 +36,7 @@ impl ClientProtMessage for OpNpc6 {
     }
 }
 
-#[cfg(all(since_530, before_742))]
+#[cfg(any(rev = "530", rev = "647"))]
 impl ClientProtEncode for OpNpc6 {
     const PROT: ClientProt = ClientProt::OpNpc6;
 
@@ -48,7 +45,7 @@ impl ClientProtEncode for OpNpc6 {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ClientProtEncode for OpNpc6 {
     const PROT: ClientProt = ClientProt::OpNpc6;
 

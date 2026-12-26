@@ -70,7 +70,7 @@ pub mod if_setnpchead;
 pub mod if_setobject;
 pub mod if_setplayerhead;
 pub mod if_setposition;
-#[cfg(any(before_244, since_647))]
+#[cfg(any(rev = "225", since_647))]
 pub mod if_setrecol;
 #[cfg(since_647)]
 pub mod if_setretex;
@@ -179,13 +179,11 @@ pub mod update_friendchat_channel_full;
 #[cfg(since_530)]
 pub mod update_friendchat_channel_singleuser;
 pub mod update_friendlist;
-#[cfg(any(before_647, since_742))]
+#[cfg(any(before_647, rev = "742"))]
 pub mod update_ignorelist;
-#[cfg(since_647)]
-#[cfg(before_742)]
+#[cfg(rev = "647")]
 pub mod update_ignorelist_full;
-#[cfg(since_647)]
-#[cfg(before_742)]
+#[cfg(rev = "647")]
 pub mod update_ignorelist_partial;
 pub mod update_inv_full;
 pub mod update_inv_partial;
@@ -197,7 +195,7 @@ pub mod update_reboot_timer;
 pub mod update_runenergy;
 pub mod update_runweight;
 pub mod update_stat;
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 pub mod update_stockmarket_slot;
 pub mod update_zone_full_follows;
 pub mod update_zone_partial_enclosed;

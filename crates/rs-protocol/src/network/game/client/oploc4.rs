@@ -7,8 +7,8 @@ use rs_protocol_macros::client_prot;
 use rs_ver::TypeId;
 
 #[cfg_attr(before_647, client_prot(Fixed(6), UserEvent))]
-#[cfg_attr(all(since_647, before_742), client_prot(Fixed(7), UserEvent))]
-#[cfg_attr(since_742, client_prot(Fixed(9), UserEvent))]
+#[cfg_attr(rev = "647", client_prot(Fixed(7), UserEvent))]
+#[cfg_attr(rev = "742", client_prot(Fixed(9), UserEvent))]
 pub struct OpLoc4 {
     pub x: u16,
     pub z: u16,
@@ -28,7 +28,7 @@ impl ClientProtMessage for OpLoc4 {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for OpLoc4 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let z = buf.g2_alt1();
@@ -38,7 +38,7 @@ impl ClientProtMessage for OpLoc4 {
     }
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl ClientProtMessage for OpLoc4 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let z = buf.g2_alt3();
@@ -49,7 +49,7 @@ impl ClientProtMessage for OpLoc4 {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl ClientProtMessage for OpLoc4 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let x = buf.g2();

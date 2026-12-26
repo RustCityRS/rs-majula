@@ -27,7 +27,7 @@ impl ServerProtMessage for ObjAdd {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for ObjAdd {
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.id.g2());
@@ -43,13 +43,13 @@ impl ServerProtMessage for ObjAdd {
 #[cfg(since_647)]
 impl ServerProtMessage for ObjAdd {
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         {
             buf.p2_alt3(self.count);
             buf.p1(self.coord);
             buf.p2_alt3(self.id.g2());
         }
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         {
             buf.p2_alt1(self.count);
             buf.p2_alt1(self.id.g2());

@@ -1,6 +1,6 @@
 #[cfg(since_647)]
 use crate::network::game::info::hit::Hit;
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 use crate::network::game::info::hit::{HEALTH_BAR_SIZE, encode_health_bar};
 use crate::network::game::info_prot_message::InfoMessage;
 use rs_io::Packet;
@@ -30,14 +30,14 @@ impl InfoMessage for NpcInfoDamage {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 pub struct NpcInfoDamage {
     pub damage: u8,
     pub damage_type: u8,
     pub health: u8,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl InfoMessage for NpcInfoDamage {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p1(self.damage);
@@ -50,13 +50,13 @@ impl InfoMessage for NpcInfoDamage {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 pub struct NpcInfoDamage2 {
     pub damage: u8,
     pub damage_type: u8,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl InfoMessage for NpcInfoDamage2 {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p1_alt2(self.damage);
@@ -74,7 +74,7 @@ pub struct NpcInfoDamage<'a> {
     pub bright: u8,
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl InfoMessage for NpcInfoDamage<'_> {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p1_alt1(self.hits.len() as u8);
@@ -93,7 +93,7 @@ impl InfoMessage for NpcInfoDamage<'_> {
     }
 }
 
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 impl InfoMessage for NpcInfoDamage<'_> {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p1_alt3(self.hits.len() as u8);

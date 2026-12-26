@@ -17,13 +17,13 @@ const KIT: u16 = 0x100;
 /// Added to the obj (before 530), wear model (530, 647) or obj (742) shown in a slot.
 #[cfg(before_530)]
 const OBJ: u16 = 0x200;
-#[cfg(all(since_530, before_742))]
+#[cfg(any(rev = "530", rev = "647"))]
 const OBJ: u16 = 0x8000;
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 const OBJ: u16 = 0x4000;
 
 /// 742 lists one more wear position after ours, the aura, which we never show.
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 const NO_AURA: u8 = EMPTY;
 
 /// In the first slot: the player looks like the npc type that follows.
@@ -45,7 +45,7 @@ const FEMALE: u8 = 0x1;
 const SKILL_LEVEL: u8 = 0x4;
 
 /// The byte after the flags, which the client reads and never uses.
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 const UNUSED: u8 = u8::MAX;
 
 /// No `headicons_pk` or `headicons_prayer` icon.
@@ -105,15 +105,15 @@ const VISIBLE: u8 = 0;
 
 /// Without a skill level: no animallore on top of the combat level, and no
 /// PvP level range.
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 const NO_ANIMALLORE_LEVEL: u8 = 0;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 const NO_PVP_RANGE: u8 = u8::MAX;
 
 /// 742 reads ten colours: ours, then the default for the rest.
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 const COLOURS: usize = 10;
-#[cfg(since_742)]
+#[cfg(rev = "742")]
 const DEFAULT_COLOUR: u8 = 0;
 
 /// No idle, crawl, walk and run ambient sounds.
@@ -126,15 +126,15 @@ pub struct PlayerInfoAppearance<'a> {
 
 impl InfoMessage for PlayerInfoAppearance<'_> {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
-        #[cfg(any(before_530, since_742))]
+        #[cfg(any(before_530, rev = "742"))]
         buf.p1(self.bytes.len() as u8);
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         buf.p1_alt1(self.bytes.len() as u8);
-        #[cfg(all(since_647, before_742))]
+        #[cfg(rev = "647")]
         buf.p1_alt3(self.bytes.len() as u8);
         #[cfg(before_742)]
         buf.pdata(self.bytes, 0, self.bytes.len());
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         buf.pdata_alt1(self.bytes, 0, self.bytes.len());
     }
 
@@ -204,7 +204,7 @@ impl Appearance<'_> {
         buf.p2(self.skill_level);
     }
 
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub fn encode(&self, buf: &mut Packet) {
         let skill_level = if self.skill_level != 0 {
             SKILL_LEVEL
@@ -238,7 +238,7 @@ impl Appearance<'_> {
             0
         };
         buf.p1((self.gender & FEMALE) | skill_level);
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         buf.p1(UNUSED);
         buf.p1(self.skull());
         buf.p1(self.prayer());
@@ -247,7 +247,7 @@ impl Appearance<'_> {
         for &colour in self.colours {
             buf.p1(colour);
         }
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         for _ in self.colours.len()..COLOURS {
             buf.p1(DEFAULT_COLOUR);
         }
@@ -317,7 +317,7 @@ impl Look {
                         Wear::Obj(obj) => buf.p2(OBJ + obj),
                     }
                 }
-                #[cfg(since_742)]
+                #[cfg(rev = "742")]
                 buf.p1(NO_AURA);
                 #[cfg(since_647)]
                 buf.p2(NO_RECOLOURS);
@@ -327,7 +327,7 @@ impl Look {
                 buf.p2(NPC);
                 #[cfg(before_742)]
                 buf.p2(*npc);
-                #[cfg(since_742)]
+                #[cfg(rev = "742")]
                 buf.psmartint2(*npc as i32);
                 #[cfg(since_530)]
                 buf.p1(NO_TEAM);

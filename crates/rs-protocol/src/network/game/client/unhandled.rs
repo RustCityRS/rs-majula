@@ -1,5 +1,3 @@
-#![cfg(since_742)]
-
 use crate::network::game::client::ClientProtMessage;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;

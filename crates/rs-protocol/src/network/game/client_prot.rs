@@ -70,7 +70,7 @@ pub use crate::network::game::client::face_square::FaceSquare;
 pub use crate::network::game::client::friend_setrank::FriendSetRank;
 pub use crate::network::game::client::friendlist_add::FriendListAdd;
 pub use crate::network::game::client::friendlist_del::FriendListDel;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 pub use crate::network::game::client::gamelogin_continue::GameloginContinue;
 #[cfg(before_530)]
 pub use crate::network::game::client::idk_savedesign::IdkSaveDesign;

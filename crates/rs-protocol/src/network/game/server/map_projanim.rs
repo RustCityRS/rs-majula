@@ -23,7 +23,7 @@ pub struct MapProjAnim {
     pub arc: u8,
     #[cfg(since_647)]
     pub arc: u16,
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     pub trailing: i16,
 }
 
@@ -46,14 +46,14 @@ impl ServerProtMessage for MapProjAnim {
         buf.p1(self.arc);
         #[cfg(since_647)]
         buf.p2(self.arc);
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         buf.p2(self.trailing as u16);
     }
 
     fn sizeof(&self) -> usize {
         #[cfg(before_742)]
         let trailing = 0;
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         let trailing = size_of_val(&self.trailing);
         size_of_val(&self.coord)
             + size_of_val(&self.dx)

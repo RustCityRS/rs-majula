@@ -26,7 +26,7 @@ impl ServerProtMessage for UpdateZonePartialEnclosed<'_> {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for UpdateZonePartialEnclosed<'_> {
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt1(self.z);
@@ -51,13 +51,13 @@ pub struct UpdateZonePartialEnclosed<'a> {
 #[cfg(since_647)]
 impl ServerProtMessage for UpdateZonePartialEnclosed<'_> {
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         {
             buf.p1(self.x);
             buf.p1_alt2(self.y);
             buf.p1(self.z);
         }
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         {
             buf.p1(self.y);
             buf.p1_alt1(self.x);

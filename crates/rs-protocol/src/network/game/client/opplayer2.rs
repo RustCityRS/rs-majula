@@ -1,7 +1,7 @@
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 use crate::network::game::client::ClientProtEncode;
 use crate::network::game::client::ClientProtMessage;
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
@@ -30,15 +30,15 @@ impl ClientProtMessage for OpPlayer2 {
 #[cfg(since_647)]
 impl ClientProtMessage for OpPlayer2 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
-        #[cfg(before_742)]
+        #[cfg(rev = "647")]
         let (ctrl, pid) = (buf.g1_alt2() != 0, Pid::new(buf.g2()));
-        #[cfg(since_742)]
+        #[cfg(rev = "742")]
         let (ctrl, pid) = (buf.g1() != 0, Pid::new(buf.g2_alt1()));
         OpPlayer2 { pid, ctrl }
     }
 }
 
-#[cfg(all(since_647, before_742))]
+#[cfg(rev = "647")]
 impl ClientProtEncode for OpPlayer2 {
     const PROT: ClientProt = ClientProt::OpPlayer2;
 

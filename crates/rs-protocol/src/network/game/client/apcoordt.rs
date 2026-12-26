@@ -1,7 +1,4 @@
-#[cfg(since_530)]
-use crate::network::game::client::ClientProtEncode;
-use crate::network::game::client::ClientProtMessage;
-#[cfg(since_530)]
+use crate::network::game::client::{ClientProtEncode, ClientProtMessage};
 use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
@@ -11,7 +8,7 @@ use rs_protocol_macros::client_prot;
 #[cfg(since_647)]
 use rs_ver::TypeId;
 
-#[cfg_attr(before_647, client_prot(Fixed(10), UserEvent))]
+#[cfg_attr(rev = "530", client_prot(Fixed(10), UserEvent))]
 #[cfg_attr(since_647, client_prot(Fixed(12), UserEvent))]
 #[derive(Debug)]
 pub struct ApCoordT {
@@ -23,7 +20,7 @@ pub struct ApCoordT {
     pub com: i32,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtMessage for ApCoordT {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let com = buf.g4_alt3();
@@ -34,7 +31,7 @@ impl ClientProtMessage for ApCoordT {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtEncode for ApCoordT {
     const PROT: ClientProt = ClientProt::ApCoordT;
 
@@ -48,7 +45,7 @@ impl ClientProtEncode for ApCoordT {
 
 #[cfg(since_647)]
 impl ClientProtMessage for ApCoordT {
-    #[cfg(before_742)]
+    #[cfg(rev = "647")]
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let x = buf.g2_alt1();
         let slot = buf.g2();
@@ -64,7 +61,7 @@ impl ClientProtMessage for ApCoordT {
         }
     }
 
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let obj = TypeId::from_g2(buf.g2());
         let slot = buf.g2();
@@ -85,7 +82,7 @@ impl ClientProtMessage for ApCoordT {
 impl ClientProtEncode for ApCoordT {
     const PROT: ClientProt = ClientProt::ApCoordT;
 
-    #[cfg(before_742)]
+    #[cfg(rev = "647")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.x);
         buf.p2(self.slot);
@@ -94,7 +91,7 @@ impl ClientProtEncode for ApCoordT {
         buf.p4(self.com);
     }
 
-    #[cfg(since_742)]
+    #[cfg(rev = "742")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2(self.obj.g2());
         buf.p2(self.slot);

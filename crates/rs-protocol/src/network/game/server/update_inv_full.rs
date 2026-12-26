@@ -6,7 +6,7 @@ use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
 use rs_ver::TypeId;
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 const OTHER: i32 = -70001;
 
 #[cfg(before_530)]
@@ -57,7 +57,7 @@ impl ServerProtMessage for UpdateInvFull<'_> {
     }
 }
 
-#[cfg(all(since_289, before_530))]
+#[cfg(any(rev = "289", rev = "291"))]
 impl ServerProtMessage for UpdateInvFull<'_> {
     fn encode(&self, buf: &mut Packet) {
         // only send up to the last slot in use (anything beyond is cleared by the client)
@@ -120,7 +120,7 @@ pub struct InvItem {
 #[cfg(since_530)]
 #[server_prot(UpdateInvFull, Immediate, VarShort)]
 pub struct UpdateInvFull {
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub com: i32,
     pub inv_id: TypeId,
     /// The other player's copy of the inv (flags bit 0): the client keeps
@@ -130,7 +130,7 @@ pub struct UpdateInvFull {
     pub slots: Vec<Option<InvItem>>,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for UpdateInvFull {
     fn encode(&self, buf: &mut Packet) {
         buf.p4(if self.other { OTHER } else { self.com });
@@ -181,30 +181,30 @@ impl ServerProtMessage for UpdateInvFull {
                 Some(item) => {
                     if item.count >= 255 {
                         buf.p1(255);
-                        #[cfg(before_742)]
+                        #[cfg(rev = "647")]
                         buf.p4_alt1(item.count as i32);
-                        #[cfg(since_742)]
+                        #[cfg(rev = "742")]
                         buf.p4(item.count as i32);
                     } else {
                         buf.p1(item.count as u8);
                     }
                     let id_plus_one = item.id.g2() + 1;
-                    #[cfg(before_742)]
+                    #[cfg(rev = "647")]
                     {
                         buf.p1((id_plus_one >> 8) as u8);
                         buf.p1_alt1(id_plus_one as u8);
                     }
-                    #[cfg(since_742)]
+                    #[cfg(rev = "742")]
                     buf.p2_alt3(id_plus_one);
                 }
                 None => {
                     buf.p1(0);
-                    #[cfg(before_742)]
+                    #[cfg(rev = "647")]
                     {
                         buf.p1(0);
                         buf.p1_alt1(0);
                     }
-                    #[cfg(since_742)]
+                    #[cfg(rev = "742")]
                     buf.p2_alt3(0);
                 }
             }

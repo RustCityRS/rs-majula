@@ -1,17 +1,10 @@
-#[cfg(since_647)]
 use crate::network::game::server_prot::ServerProt;
-#[cfg(since_647)]
 use crate::network::game::server_prot_message::{ServerProtMessage, ServerProtMessageInfo};
-#[cfg(since_647)]
 use crate::network::game::server_prot_priority::ServerProtPriority;
-#[cfg(since_647)]
 use rs_io::{Packet, PacketFrame};
-#[cfg(since_647)]
 use rs_protocol_macros::server_prot;
-use rs_ver::STRING_TERMINATOR;
-use rs_ver::TypeId;
+use rs_ver::{STRING_TERMINATOR, TypeId};
 
-#[cfg(since_647)]
 #[server_prot(MessageQuickchatClanchannel, Buffered, VarByte)]
 pub struct MessageQuickchatClanchannel {
     pub affined: bool,
@@ -23,7 +16,6 @@ pub struct MessageQuickchatClanchannel {
     pub quickchat_data: Vec<u8>,
 }
 
-#[cfg(since_647)]
 impl ServerProtMessage for MessageQuickchatClanchannel {
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.affined as u8);

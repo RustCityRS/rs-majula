@@ -33,7 +33,7 @@ impl ClientProtMessage for SendSnapshot {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtEncode for SendSnapshot {
     const PROT: ClientProt = ClientProt::SendSnapshot;
 

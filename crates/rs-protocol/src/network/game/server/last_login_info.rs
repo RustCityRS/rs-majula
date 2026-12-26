@@ -66,7 +66,7 @@ pub struct LastLoginInfo {
     pub login: i32,
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ServerProtMessage for LastLoginInfo {
     fn encode(&self, buf: &mut Packet) {
         buf.p4_alt2(self.login);

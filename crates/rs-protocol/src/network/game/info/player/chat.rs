@@ -28,7 +28,7 @@ impl InfoMessage for PlayerInfoChat<'_> {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl InfoMessage for PlayerInfoChat<'_> {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p2_alt1(((self.colour as u16) << 8) | self.effects as u16);

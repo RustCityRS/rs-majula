@@ -1,7 +1,7 @@
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use crate::network::game::client::ClientProtEncode;
 use crate::network::game::client::ClientProtMessage;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
@@ -70,7 +70,7 @@ impl ClientProtMessage for InvButtonD {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtEncode for InvButtonD {
     const PROT: ClientProt = ClientProt::InvButtonD;
 
