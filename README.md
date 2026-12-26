@@ -33,6 +33,7 @@ against unmodified cache content.
 - [Build profiles](https://github.com/RustCityRS/rs-majula/wiki/Build-profiles)
 - [Supported revisions](#supported-revisions)
 - [Deploying](https://github.com/RustCityRS/rs-majula/wiki/Deploying)
+- [Syncing LostCity content](#syncing-lostcity-content)
 - [Contributing](#contributing)
 
 ----
@@ -159,6 +160,25 @@ REV = "289"
 | **530**   | 1 Feb 2009  | The early 2009 game, from [OpenRS2 cache 254](https://archive.openrs2.org/caches/runescape/254), with 647's server content carried back to it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | **647**   | 17 May 2011 | The 2011 game, from [OpenRS2 cache 786](https://archive.openrs2.org/caches/runescape/786), with 289's content ported to it and 2011's changes made where they are known.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | **742**   | 7 Nov 2012  | The last RuneScape 2 game, before the Evolution of Combat, from [OpenRS2 cache 544](https://archive.openrs2.org/caches/runescape/544), with 647's content ported to it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+
+----
+
+## Syncing LostCity content
+
+[Sync LostCity content](.github/workflows/sync-content.yml) checks the branches in
+[`content.lock`](content.lock) hourly and on manual runs from `main`. Each pin records
+the last imported [LostCity](https://github.com/LostCityRS/Content) commit for that revision.
+Add a pin when a new revision has a local baseline.
+
+The workflow opens one PR and waits for review before preparing the next batch.
+LostCity supplies gameplay definitions and names. Majula keeps its cache files, recovered
+models and extra registries. The importer follows same-ID renames and converts numeric
+spawns into named NPC and item files. A conflict, ID reassignment or change to cache
+data holds that revision at its old pin. The run summary links to the upstream diff.
+For a held revision, reconcile the diff and update its pin together in one PR.
+
+Enable **Allow GitHub Actions to create and approve pull requests** in the repository's
+Actions settings. Approve the PR workflows when prompted and check CI before merging.
 
 ----
 

@@ -1,0 +1,80 @@
+name: Sync LostCity content
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-lostcity
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && !github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Leave an open sync PR for review
+        id: pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pending=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --state open --limit 1000 \
+            --json headRefName,isCrossRepository,url \
+            --jq '.[] | select(.isCrossRepository == false and (.headRefName | startswith("sync/lostcity-"))) | .url')
+          if [ -n "$pending" ]; then
+            echo "open=true" >> "$GITHUB_OUTPUT"
+            echo "Waiting for review of $pending" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.pending.outputs.open != 'true'
+        with:
+          persist-credentials: false
+
+      - name: Compare all tracked revisions
+        id: import
+        if: steps.pending.outputs.open != 'true'
+        run: |
+          report="$RUNNER_TEMP/lostcity.md"
+          status=0
+          python3 .github/scripts/sync-content.py > "$report" || status=$?
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          case "$status" in
+            0) ;;
+            2) echo "held=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+          if ! git diff --quiet -- content.lock; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open one content PR
+        if: steps.import.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="sync/lostcity-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- content.lock content/
+          if [ -n "$(git ls-files --others -- content/)" ]; then
+            echo "::error::Some imported content was left out of the commit."
+            exit 1
+          fi
+          git commit -m 'chore: sync LostCity content'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base main --head "$branch" --title 'chore: sync LostCity content' \
+            --body-file "$RUNNER_TEMP/lostcity.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report revisions requiring manual reconciliation
+        if: steps.import.outputs.held == 'true'
+        run: |
+          echo "::error::Some revisions remain at their previous pins. See the run summary for upstream diffs."
+          exit 1
