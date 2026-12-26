@@ -2053,11 +2053,9 @@ impl ActivePlayer {
         Some(id)
     }
 
-    /// The npc type `id` shows as to this player: a 647 npc can be a
-    /// multi-npc that the client draws as another by a variable, with that
-    /// one's name and options (2011's Osman, npc 5282, is Osman by varpbit
-    /// 3280). `None` when it shows as nothing.
-    #[cfg(since_530)]
+    /// From 291 a variable can select a different NPC type for each player.
+    /// Returns `None` when the NPC is hidden.
+    #[cfg(since_291)]
     pub fn shown_npc(&self, id: TypeId) -> Option<TypeId> {
         match engine().npcs().get_by_id(id) {
             Some(ty) => ty.multi_npc(self.multivar(ty.multivar)),
@@ -2065,7 +2063,7 @@ impl ActivePlayer {
         }
     }
 
-    #[cfg(before_530)]
+    #[cfg(before_291)]
     pub fn shown_npc(&self, id: TypeId) -> Option<TypeId> {
         Some(id)
     }
@@ -4134,11 +4132,8 @@ pub trait EnginePlayer {
     /// Stops all player actions: clears waypoints and pending actions.
     fn stop_action(&mut self) -> Result<(), ScriptError>;
 
-    /// Teleports the player to the given coordinate with a jump animation.
-    fn tele_jump(&mut self, coord: CoordGrid);
-
-    /// Teleports the player to the given coordinate.
-    fn tele(&mut self, coord: CoordGrid);
+    /// Teleports the player, optionally forcing an instant move.
+    fn teleport(&mut self, coord: CoordGrid, jump: bool);
 }
 
 /// Requests turned down that a real client makes too: a second click on a
@@ -4647,7 +4642,7 @@ impl EnginePlayer for ActivePlayer {
         #[cfg(all(since_647, before_742))]
         self.stockmarket_show(crate::stockmarket::collect_invs(engine().cache));
         self.player.pathing.tele = true;
-        self.player.jump();
+        self.player.pathing.jump();
         Ok(())
     }
 
@@ -4961,22 +4956,6 @@ impl EnginePlayer for ActivePlayer {
         self.clear_pending_action()
     }
 
-    /// Teleports the player to the given coordinate with a visible jump
-    /// animation on the client.
-    ///
-    /// # Arguments
-    /// * `coord` - The destination coordinate.
-    ///
-    /// # Side Effects
-    /// * Makes it a jump ([`Player::jump`]) and delegates to [`tele`](Self::tele).
-    ///
-    /// # Call Stack
-    /// **Calls:** [`tele`](Self::tele)
-    fn tele_jump(&mut self, coord: CoordGrid) {
-        self.tele(coord);
-        self.player.jump();
-    }
-
     /// Teleports the player to the given coordinate.
     ///
     /// If the target zone is not allocated, reports an invalid teleport
@@ -4988,18 +4967,16 @@ impl EnginePlayer for ActivePlayer {
     ///
     /// # Side Effects
     /// * Sets `player.pathing.coord` and `player.pathing.tele = true`.
-    /// * Makes it a jump ([`Player::jump`]) when changing levels.
+    /// * Forces a jump when requested or when changing levels.
     /// * Moves the player's zone presence and collision there now.
     /// * Rev-647: going from the map into region space, keeps the tile it
     ///   left as the player's way back.
-    fn tele(&mut self, coord: CoordGrid) {
+    fn teleport(&mut self, coord: CoordGrid, jump: bool) {
+        #[cfg(since_530)]
         let from = self.player.pathing.coord;
-        match self.player.pathing.teleport(coord) {
+        match self.player.pathing.teleport(coord, jump) {
             None => self.invalid_teleport(),
             Some((look_x, look_z)) => {
-                if coord.y() != from.y() {
-                    self.player.jump();
-                }
                 self.cancel_input_path();
                 #[cfg(since_530)]
                 if coord.x() >= REGION_X && from.x() < REGION_X {
@@ -5011,12 +4988,11 @@ impl EnginePlayer for ActivePlayer {
                     CoordGrid::fine(look_z, self.player.pathing.size),
                     false,
                 );
-                let block_walk = self.player.block_walk;
                 Engine::refresh_presence(
                     &mut engine_mut().zones,
                     &mut self.player.pathing,
                     EntityId::Player(self.player.uid.pid()),
-                    block_walk,
+                    self.player.block_walk,
                 );
             }
         }

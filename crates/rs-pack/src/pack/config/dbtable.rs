@@ -125,7 +125,7 @@ pub(super) fn parse_column_def(value: &str) -> ColumnDef {
 
     for part in parts {
         match part {
-            "INDEXED" => props |= PROP_INDEXED,
+            "INDEXED" | "INDEX" => props |= PROP_INDEXED,
             "REQUIRED" => props |= PROP_REQUIRED,
             "LIST" => props |= PROP_LIST,
             "CLIENTSIDE" => props |= PROP_CLIENTSIDE,

@@ -201,7 +201,7 @@ pub fn emit_npc_props(
     if opcode == 103 {
         p.push((103, "turnspeed".into(), def.turnspeed.to_string()));
     }
-    #[cfg(since_530)]
+    #[cfg(since_291)]
     if let Some(multinpc) = &def.multinpc {
         let has_default = (opcode == 118) || multinpc.last().is_some_and(|id| !id.is_null());
         p.extend(super::multi_lines(

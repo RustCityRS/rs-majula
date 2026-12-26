@@ -1231,7 +1231,10 @@ pub enum PlayerStat {
     Herblore = 15,
     Agility = 16,
     Thieving = 17,
+    #[cfg(before_291)]
     Stat18 = 18,
+    #[cfg(since_291)]
+    Slayer = 18,
     Stat19 = 19,
     Runecraft = 20,
 }
@@ -1257,7 +1260,10 @@ impl PlayerStat {
             "herblore" => Self::Herblore,
             "agility" => Self::Agility,
             "thieving" => Self::Thieving,
+            #[cfg(before_291)]
             "stat18" => Self::Stat18,
+            #[cfg(since_291)]
+            "slayer" | "stat18" => Self::Slayer,
             "stat19" => Self::Stat19,
             "runecraft" => Self::Runecraft,
             _ => panic!("Unknown player stat name: {s}"),
@@ -1284,7 +1290,10 @@ impl PlayerStat {
             Self::Herblore => "herblore",
             Self::Agility => "agility",
             Self::Thieving => "thieving",
+            #[cfg(before_291)]
             Self::Stat18 => "stat18",
+            #[cfg(since_291)]
+            Self::Slayer => "slayer",
             Self::Stat19 => "stat19",
             Self::Runecraft => "runecraft",
         }

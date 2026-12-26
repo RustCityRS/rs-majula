@@ -1,10 +1,10 @@
 use super::decode::{read_array, read_big_id, read_id, read_pairs};
-#[cfg(since_530)]
+#[cfg(since_291)]
 use super::decode::{read_optional_id, read_transforms};
 use super::param::ParamType;
 use super::provider::{CacheType, TypeProvider};
 use crate::ParamValue;
-#[cfg(since_530)]
+#[cfg(since_291)]
 use crate::types::MultiVar;
 use crate::types::{BlockWalk, MoveRestrict, NpcMode};
 use rs_io::Packet;
@@ -50,9 +50,9 @@ pub struct NpcType {
     pub vislevel: Option<u16>,
     #[cfg(since_289)]
     pub turnspeed: u16,
-    #[cfg(since_530)]
+    #[cfg(since_291)]
     pub multivar: Option<MultiVar>,
-    #[cfg(since_530)]
+    #[cfg(since_291)]
     pub multinpc: Option<Box<[TypeId]>>,
     pub params: Option<Box<FxHashMap<TypeId, ParamValue>>>,
     pub debugname: Box<str>,
@@ -63,7 +63,7 @@ impl NpcType {
     /// that index, else the default (the list's last), as
     /// [`LocType::multi_loc`](super::loc::LocType::multi_loc) picks. `None`
     /// when it shows as nothing; its own id when it is no multi-npc.
-    #[cfg(since_530)]
+    #[cfg(since_291)]
     pub fn multi_npc(&self, var_value: i32) -> Option<TypeId> {
         let Some(multi) = self.multinpc.as_deref() else {
             return Some(self.id);
@@ -112,12 +112,12 @@ impl From<NpcTypeRaw> for NpcType {
             vislevel: raw.vislevel,
             #[cfg(since_289)]
             turnspeed: raw.turnspeed,
-            #[cfg(since_530)]
+            #[cfg(since_291)]
             multivar: raw
                 .transform_varpbit
                 .map(MultiVar::VarpBit)
                 .or_else(|| raw.transform_varp.map(MultiVar::Varp)),
-            #[cfg(since_530)]
+            #[cfg(since_291)]
             multinpc: raw.multinpc,
             params: raw.params,
             debugname: raw.debugname,
@@ -191,11 +191,11 @@ pub struct NpcTypeRaw {
     pub headicon: Option<u16>,
     #[cfg(since_289)]
     pub turnspeed: u16,
-    #[cfg(since_530)]
+    #[cfg(since_291)]
     pub transform_varpbit: Option<TypeId>,
-    #[cfg(since_530)]
+    #[cfg(since_291)]
     pub transform_varp: Option<TypeId>,
-    #[cfg(since_530)]
+    #[cfg(since_291)]
     pub multinpc: Option<Box<[TypeId]>>,
     #[cfg(since_530)]
     pub clickable: bool,
@@ -365,11 +365,11 @@ impl CacheType for NpcTypeRaw {
             headicon: None,
             #[cfg(since_289)]
             turnspeed: if cfg!(since_530) { 32 } else { 0 },
-            #[cfg(since_530)]
+            #[cfg(since_291)]
             transform_varpbit: None,
-            #[cfg(since_530)]
+            #[cfg(since_291)]
             transform_varp: None,
-            #[cfg(since_530)]
+            #[cfg(since_291)]
             multinpc: None,
             #[cfg(since_530)]
             clickable: true,
@@ -546,7 +546,7 @@ impl CacheType for NpcTypeRaw {
             102 => self.headicon = Some(buf.g2()),
             #[cfg(since_289)]
             103 => self.turnspeed = buf.g2(),
-            #[cfg(since_530)]
+            #[cfg(since_291)]
             106 => self.decode_multinpc(buf, false),
             #[cfg(since_530)]
             107 => self.clickable = false,
@@ -680,7 +680,7 @@ impl NpcTypeRaw {
         }));
     }
 
-    #[cfg(since_530)]
+    #[cfg(since_291)]
     fn decode_multinpc(&mut self, buf: &mut Packet, has_default: bool) {
         self.transform_varpbit = read_optional_id(buf);
         self.transform_varp = read_optional_id(buf);

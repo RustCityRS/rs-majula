@@ -191,7 +191,7 @@ pub enum ScriptError {
     #[error("Varconbit not found: {0}")]
     VarConBitNotFound(i32),
 
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     #[error("Varobj not found: {0}")]
     VarObjNotFound(i32),
 

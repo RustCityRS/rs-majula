@@ -21,6 +21,12 @@ pub fn pack_invs(
     let mut server = PackedData::new(pack.max);
 
     for id in 0..pack.max {
+        // Server inventory IDs can have gaps (291 leaves 228 unassigned).
+        #[cfg(all(since_291, before_530))]
+        if pack.get_by_id(id).is_none() {
+            server.skip_entry();
+            continue;
+        }
         server.start_entry();
 
         let Some((debugname, props)) = config_entry("inv", pack, &configs, id) else {

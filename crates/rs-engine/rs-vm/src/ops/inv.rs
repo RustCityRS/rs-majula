@@ -8,7 +8,7 @@ use crate::{ScriptError, active_player_mut, handlers, none};
 use rs_inv::{Item, StackMode};
 use rs_pack::cache::inv::{InvScope, InvType};
 use rs_pack::types::DummyItem;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_util::bits::{fits_bit_range, getbit_range, setbit_range_toint};
 use rs_ver::{ComId, TypeId};
 use runec::opcodes::*;
@@ -30,7 +30,7 @@ use runec::opcodes::*;
 ///   `INV_ITEMSPACE`, `INV_ITEMSPACE2`, `INV_SIZE`, `INV_STOCKBASE`
 /// - **Drops:** `INV_DROPSLOT`, `INV_DROPITEM_DELAYED`
 /// - **Client sync:** `INV_TRANSMIT`, `INV_STOPTRANSMIT`
-/// - **Varobjs (647):** `INV_GETVAR`, `INV_SETVAR`
+/// - **Varobjs (530+):** `INV_GETVAR`, `INV_SETVAR`
 ///
 /// # Call Stack
 ///
@@ -609,7 +609,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         });
 
         // 4333
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         active_player_mut!(m, INV_GETVAR => |s, player| {
             let varobj = pop_varobj::<E>(s)?;
             let slot = s.pop_int();
@@ -621,7 +621,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         });
 
         // 4334
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         active_player_mut!(m, INV_SETVAR => |s, player| {
             let value = s.pop_int();
             let varobj = pop_varobj::<E>(s)?;

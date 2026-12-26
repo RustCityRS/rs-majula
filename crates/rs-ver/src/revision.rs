@@ -2,7 +2,7 @@ use std::env;
 
 // CI and release read this list from one line with sed.
 #[rustfmt::skip]
-pub const REVS: &[&str] = &["225", "244", "245.2", "254", "274", "289", "530", "647", "742"];
+pub const REVS: &[&str] = &["225", "244", "245.2", "254", "274", "289", "291", "530", "647", "742"];
 
 pub fn compile_target_revision() {
     assert!(!REVS.is_empty(), "REVS must list at least one revision");
@@ -38,6 +38,10 @@ pub fn compile_target_revision() {
         .expect("active revision is listed in REVS");
 
     println!("cargo::rustc-cfg=rev=\"{active}\"");
+    println!("cargo::rustc-check-cfg=cfg(has_client)");
+    if active != "291" {
+        println!("cargo::rustc-cfg=has_client");
+    }
     for (i, &r) in REVS.iter().enumerate().skip(1) {
         if active_idx >= i {
             println!("cargo::rustc-cfg=since_{}", since_ident(r));

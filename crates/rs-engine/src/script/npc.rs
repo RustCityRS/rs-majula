@@ -1,8 +1,6 @@
 use crate::active_npc::ActiveNpc;
 use crate::core::{Engine, engine};
-use rs_entity::InteractionTarget;
-#[cfg(since_530)]
-use rs_entity::MoveSpeed;
+use rs_entity::{InteractionTarget, MoveSpeed};
 use rs_grid::CoordGrid;
 use rs_pack::cache::VarValue;
 use rs_pack::types::{NpcMode, NpcStat};
@@ -353,8 +351,8 @@ impl ScriptNpc for ActiveNpc {
     ///
     /// **Called by:** VM ops via `ScriptNpc` trait
     /// **Calls:** `ActiveNpc::tele`
-    fn tele(&mut self, coord: CoordGrid) {
-        self.tele(coord);
+    fn teleport(&mut self, coord: CoordGrid, jump: bool) {
+        ActiveNpc::tele(self, coord, jump);
     }
 
     /// Makes the NPC face a specific tile.
@@ -389,14 +387,16 @@ impl ScriptNpc for ActiveNpc {
     /// # Call Stack
     ///
     /// **Called by:** VM ops via `ScriptNpc` trait
-    /// **Calls:** sets `self.npc.pathing.move_speed`
-    #[cfg(since_530)]
+    /// **Calls:** updates the NPC's normal speed, preserving any jump this tick.
     fn run(&mut self, run: u8) {
-        self.npc.pathing.move_speed = if run == 1 {
+        self.npc.move_speed = if run == 1 {
             MoveSpeed::Run
         } else {
             MoveSpeed::Walk
         };
+        if self.npc.pathing.move_speed != MoveSpeed::Instant {
+            self.npc.pathing.move_speed = self.npc.move_speed;
+        }
     }
 
     /// Sets the maximum hunt range for this NPC's AI.

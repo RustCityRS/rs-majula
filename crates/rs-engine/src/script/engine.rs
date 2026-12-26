@@ -236,6 +236,13 @@ impl ScriptEngine for Engine {
         &self.cache.wordenc
     }
 
+    #[cfg(rev = "225")]
+    fn midi_tick_length(&self, id: i32) -> Option<u16> {
+        let id = u16::try_from(id).ok()?;
+        let track = self.song_by_id(id).or_else(|| self.jingle_by_id(id))?;
+        u16::try_from(track.tick_length()).ok()
+    }
+
     #[cfg(since_244)]
     fn midi_tick_length(&self, id: i32) -> Option<u16> {
         self.cache
@@ -1273,7 +1280,6 @@ impl ScriptEngine for Engine {
     /// # Returns
     ///
     /// `true` if an active loc covers the coordinate.
-    #[cfg(since_274)]
     fn map_loc(&self, coord: CoordGrid) -> bool {
         self.loc_occupies(coord, false)
     }

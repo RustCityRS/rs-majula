@@ -45,7 +45,7 @@ pub struct ObjType {
     pub boughttemplate: Option<TypeId>,
     pub respawnrate: u16,
     pub params: Option<Box<FxHashMap<TypeId, ParamValue>>>,
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub objvar: Option<Box<[TypeId]>>,
     pub debugname: Box<str>,
 }
@@ -80,7 +80,7 @@ impl From<ObjTypeRaw> for ObjType {
             boughttemplate: raw.boughttemplate,
             respawnrate: raw.respawnrate,
             params: raw.params,
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             objvar: raw.objvar,
             debugname: raw.debugname,
         }
@@ -193,7 +193,7 @@ pub struct ObjTypeRaw {
     pub boughtlink: Option<TypeId>,
     #[cfg(since_647)]
     pub boughttemplate: Option<TypeId>,
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     pub objvar: Option<Box<[TypeId]>>,
     pub respawnrate: u16,
     pub params: Option<Box<FxHashMap<TypeId, ParamValue>>>,
@@ -380,7 +380,7 @@ impl CacheType for ObjTypeRaw {
             boughtlink: None,
             #[cfg(since_647)]
             boughttemplate: None,
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             objvar: None,
             respawnrate: 100,
             params: None,
@@ -408,7 +408,7 @@ impl CacheType for ObjTypeRaw {
             14 => self.wearpos2 = Some(WearPos::try_from(buf.g1()).unwrap()),
             15 => self.tradeable = false,
             16 => self.members = true,
-            #[cfg(since_647)]
+            #[cfg(since_530)]
             17 => self.objvar = Some(read_array(buf, read_id)),
             #[cfg(since_647)]
             18 => self.multistack = Some(read_id(buf)),

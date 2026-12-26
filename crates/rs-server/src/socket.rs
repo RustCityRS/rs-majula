@@ -185,6 +185,10 @@ pub async fn handshake(mut client: Socket) -> anyhow::Result<()> {
     let result = loop {
         let bytes = timeout(HANDSHAKE_TIMEOUT, client.read_exact(1)).await??;
         let kind = HandshakeType::try_from(bytes[0])?;
+        #[cfg(rev = "291")]
+        if !matches!(kind, HandshakeType::InitJs5RemoteConnection) {
+            bail!("revision 291 only supports cache downloads");
+        }
         if permit.is_none() {
             let refusal: &[u8] = match kind {
                 HandshakeType::InitJs5RemoteConnection => &[],

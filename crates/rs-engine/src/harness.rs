@@ -935,7 +935,7 @@ impl Engine {
     pub fn harness_telejump(&mut self, pid: Pid, x: u16, y: u8, z: u16) {
         with_engine(self, |engine| {
             if let Some(active) = engine.get_player_mut(pid) {
-                active.tele_jump(CoordGrid::new(x, y, z));
+                active.tele(CoordGrid::new(x, y, z), true);
             }
         });
     }

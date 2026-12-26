@@ -1040,13 +1040,12 @@ impl Engine {
         };
         active.player.pathing.clear_waypoints();
         if out
-            .and_then(|out| active.player.pathing.teleport(out))
-            .or_else(|| active.player.pathing.teleport(home(from)))
+            .and_then(|out| active.player.pathing.teleport(out, true))
+            .or_else(|| active.player.pathing.teleport(home(from), true))
             .is_none()
         {
             return;
         }
-        active.player.jump();
         let block_walk = active.player.block_walk;
         Engine::refresh_presence(
             &mut self.zones,

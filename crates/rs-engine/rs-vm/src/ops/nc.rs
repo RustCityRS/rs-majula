@@ -1,7 +1,7 @@
 use crate::engine::ScriptEngine;
 use crate::register::OpsRegistry;
 use crate::session::EngineHost;
-use crate::util::{pop_npc, pop_param};
+use crate::util::{op_name, pop_npc, pop_param};
 use crate::{handlers, none};
 use rs_pack::ParamValue;
 use runec::opcodes::*;
@@ -52,12 +52,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         none!(m, NC_OP => |s| {
             let op = s.pop_int();
             let npc = pop_npc::<E>(s)?;
-            let name = npc.op
-                .as_ref()
-                .and_then(|ops| ops.get((op - 1) as usize))
-                .and_then(|o| o.as_deref())
-                .unwrap_or("");
-            s.push_string(name);
+            s.push_string(op_name(npc.op.as_deref(), op));
         });
 
         // 4005
@@ -88,7 +83,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         });
 
         // 4008
-        #[cfg(since_530)]
+        #[cfg(since_291)]
         none!(m, NC_GETMULTINPC => |s| {
             let value = s.pop_int();
             let npc = pop_npc::<E>(s)?;

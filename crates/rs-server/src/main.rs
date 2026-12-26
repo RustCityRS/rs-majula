@@ -630,6 +630,7 @@ pub struct ServerIO {
     cache: SharedCache,
     #[cfg(since_530)]
     content: Js5Service,
+    #[cfg(has_client)]
     web_client: Option<(SharedCache, Arc<str>)>,
     rsa: &'static RsaKey,
     new_player_tx: UnboundedSender<LoginRequest>,
@@ -988,6 +989,8 @@ async fn bootstrap(
     let jaggrab = args.jaggrab_port.unwrap_or(tcp + 1);
 
     info!("RuneScape Private Server (Rev {}) starting", REVISION);
+    #[cfg(rev = "291")]
+    warn!("{}", http::NO_CLIENT);
     info!("Host: {}", host);
     info!("Node ID: {}", args.node_id);
     info!("HTTP Port: {}", http);
@@ -1231,6 +1234,7 @@ async fn bootstrap(
         cache: shared_cache,
         #[cfg(since_530)]
         content: Js5Service::World(js5_latest),
+        #[cfg(has_client)]
         web_client: Some((
             shared_cache,
             http::client_config(
@@ -1289,6 +1293,7 @@ async fn bootstrap(
     drop(jaggrab_guard);
 
     info!("Accepting HTTP connections on: {}:{}", host, http);
+    #[cfg(has_client)]
     info!("Webclient available at: http://localhost:{}/", http);
     #[cfg(before_530)]
     if !cache.static_assets.contains_key("/mapview.js") {
@@ -1298,6 +1303,7 @@ async fn bootstrap(
     if args.jaggrab_only {
         info!("--jaggrab-only: cache downloads over HTTP will 404 to force the JAGGRAB fallback");
     }
+    #[cfg(has_client)]
     info!(
         "Client config available at: http://localhost:{}/jav_config.ws",
         http

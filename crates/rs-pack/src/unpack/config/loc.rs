@@ -71,21 +71,6 @@ pub fn emit_loc_props(
                 if value == 1 { "yes" } else { "no" }.into(),
             ));
         }
-        #[cfg(all(since_289, before_530))]
-        if let Some(var) = def.transform_varpbit.non_null() {
-            p.push((77, "multivar".into(), super::varpbit_ref(var, registry)));
-            if let Some(locs) = &def.multiloc {
-                for (i, &loc) in locs.iter().enumerate() {
-                    if !loc.is_null() {
-                        p.push((
-                            77,
-                            "multiloc".into(),
-                            format!("{i},{}", super::loc_ref(loc, registry)),
-                        ));
-                    }
-                }
-            }
-        }
     }
 
     #[cfg(all(since_530, before_647))]
@@ -321,7 +306,7 @@ pub fn emit_loc_props(
         p.push((75, "raiseobject".into(), raise));
     }
 
-    #[cfg(since_530)]
+    #[cfg(since_289)]
     if let Some(multiloc) = &def.multiloc {
         let has_default = (opcode == 92) || multiloc.last().is_some_and(|id| !id.is_null());
         p.extend(super::multi_lines(

@@ -1,8 +1,8 @@
 use crate::engine::ScriptEngine;
 use crate::register::OpsRegistry;
 use crate::session::EngineHost;
-use crate::util::{pop_loc, pop_param};
-use crate::{ScriptError, handlers, none};
+use crate::util::{op_name, pop_loc, pop_param};
+use crate::{handlers, none};
 use rs_pack::ParamValue;
 use runec::opcodes::*;
 
@@ -39,8 +39,10 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         });
 
         // 4105
-        none!(m, LC_OP => |_s| {
-            Err(ScriptError::Runtime("Unimplemented.".to_string()))?;
+        none!(m, LC_OP => |s| {
+            let op = s.pop_int();
+            let loc = pop_loc::<E>(s)?;
+            s.push_string(op_name(loc.op.as_deref(), op));
         });
 
         // 4106
@@ -65,7 +67,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         });
 
         // 4108
-        #[cfg(since_530)]
+        #[cfg(since_289)]
         none!(m, LC_GETMULTILOC => |s| {
             let value = s.pop_int();
             let loc = pop_loc::<E>(s)?;

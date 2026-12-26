@@ -19,7 +19,7 @@ use rs_pack::cache::script::Script;
 use rs_pack::cache::seq::SeqType;
 use rs_pack::cache::spotanim::SpotAnimType;
 use rs_pack::cache::r#struct::StructType;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_pack::cache::{provider::CacheType, varobj::VarObjType};
 use rs_util::{Nid, NpcUid, ObjSerial, PlayerUid};
 use rs_ver::TypeId;
@@ -95,7 +95,7 @@ pub(crate) fn taken_items(
 }
 
 /// Pops a varobj id from the script stack and looks up its [`VarObjType`].
-#[cfg(since_647)]
+#[cfg(since_530)]
 pub(crate) fn pop_varobj<E: ScriptEngine + 'static>(
     state: &mut ScriptState,
 ) -> Result<&'static VarObjType> {
@@ -107,7 +107,7 @@ pub(crate) fn pop_varobj<E: ScriptEngine + 'static>(
 }
 
 /// Errors unless obj `obj` lists `varobj` in its `objvar`.
-#[cfg(since_647)]
+#[cfg(since_530)]
 pub(crate) fn require_objvar<E: ScriptEngine + 'static>(
     obj: TypeId,
     varobj: &VarObjType,
@@ -725,7 +725,6 @@ pub(crate) fn pop_idk<E: ScriptEngine + 'static>(
         .ok_or(ScriptError::IdkNotFound(id))
 }
 
-#[cfg(since_274)]
 pub(crate) fn midi_tick_length<E: ScriptEngine + 'static>(id: i32) -> Result<u16> {
     engine::<E>()
         .midi_tick_length(id)
@@ -738,6 +737,28 @@ pub(crate) fn midi_length_ms<E: ScriptEngine + 'static>(id: i32) -> Result<u16> 
         .midi_length_ms(id)
         .map(|ms| ms.min(u32::from(u16::MAX)) as u16)
         .ok_or(ScriptError::SongNotFound(id))
+}
+
+/// With no active player, an NPC script sees the base config. A player's
+/// view may instead select a different config or hide the NPC entirely.
+#[cfg(since_291)]
+pub(crate) fn shown_npc_type<E: ScriptEngine + 'static>(
+    state: &ScriptState,
+    npc: &'static NpcType,
+) -> Option<&'static NpcType> {
+    if npc.multinpc.is_some()
+        && let Ok(player) = get_active_player::<E>(state, false)
+    {
+        return engine::<E>().npcs().get_by_id(player.shown_npc(npc.id)?);
+    }
+    Some(npc)
+}
+
+/// Config options are numbered from one. An empty slot has no label.
+pub(crate) fn op_name(ops: Option<&[Option<Box<str>>]>, op: i32) -> &str {
+    ops.and_then(|ops| ops.get(op.wrapping_sub(1) as usize))
+        .and_then(|name| name.as_deref())
+        .unwrap_or("")
 }
 
 /// Pops an integer from the script stack and looks up the corresponding [`NpcType`] from the cache.

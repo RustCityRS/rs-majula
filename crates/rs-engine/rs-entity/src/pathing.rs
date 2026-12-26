@@ -247,19 +247,14 @@ impl PathingEntity {
         self.waypoints.index = -1;
     }
 
-    /// Teleports this PathingEntity to the given coordinate.
-    ///
-    /// The teleport is silently ignored if the target zone is not allocated
-    /// in the collision map. If the destination is on a
-    /// different level, a jump flag is set.
-    ///
-    /// # Arguments
-    /// * `coord` - The destination coordinate.
-    ///
-    /// # Side Effects
-    /// * Sets `coord` and marks `tele = true`.
-    /// * Sets `jump = true` when changing levels.
-    pub fn teleport(&mut self, coord: CoordGrid) -> Option<(u16, u16)> {
+    /// Place the entity immediately and take no more steps this tick.
+    pub fn jump(&mut self) {
+        self.jump = true;
+        self.move_speed = MoveSpeed::Instant;
+    }
+
+    /// Teleports to an allocated zone. A change of level always forces a jump.
+    pub fn teleport(&mut self, coord: CoordGrid, jump: bool) -> Option<(u16, u16)> {
         if !rsmod::is_zone_allocated(coord.x(), coord.z(), coord.y()) {
             return None;
         }
@@ -278,9 +273,8 @@ impl PathingEntity {
         let look_z = (coord.z() as i32 + dz as i32) as u16;
 
         self.tele = true;
-        // If the entity changes on Y then we have to jump.
-        if coord.y() != self.coord.y() {
-            self.jump = true;
+        if jump || coord.y() != current.y() {
+            self.jump();
         }
 
         // Actually change the coord of the entity and the last stepped coord when teleporting.
@@ -546,7 +540,10 @@ impl PathingEntity {
     }
 
     /// Resets the pathing state for this entity.
-    pub fn reset(&mut self) {
+    pub fn reset(&mut self, speed: MoveSpeed) {
+        if self.move_speed == MoveSpeed::Instant {
+            self.move_speed = speed;
+        }
         if self.walk_step.is_none()
             && !self.jump
             && !self.tele

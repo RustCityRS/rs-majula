@@ -3,10 +3,10 @@ use std::collections::HashMap;
 #[cfg(since_530)]
 use super::{cache_params, mark_client_params};
 use crate::pack::config::param::parse_params;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::pack::pack::ConfigSections;
 use crate::pack::pack::{FileCache, parse_config_sections_cached};
-#[cfg(since_647)]
+#[cfg(since_530)]
 use crate::pack::pack_registry::PackFile;
 use crate::pack::pack_registry::{PackRegistry, PackedFile};
 use crate::pack::packed_data::PackedData;
@@ -25,7 +25,7 @@ pub fn pack_objs(
     let pack = &registry.obj;
 
     let configs = parse_config_sections_cached(file_cache, "obj", constants)?;
-    #[cfg(since_647)]
+    #[cfg(since_530)]
     let varobjs = parse_config_sections_cached(file_cache, "varobj", constants)?;
 
     #[cfg(since_530)]
@@ -59,7 +59,7 @@ pub fn pack_objs(
         };
         #[cfg(since_530)]
         let props = &mark_client_params(props, &registry.param, &cache_params);
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         let has_objvar = props.iter().any(|(key, _)| key == "objvar");
         #[cfg(before_530)]
         let mut cert_props_owned;
@@ -197,7 +197,7 @@ pub fn pack_objs(
 
                     // 11
                     "stackable" => parse_bool(value, |v| {
-                        #[cfg(since_647)]
+                        #[cfg(since_530)]
                         let v = v && !has_objvar;
                         if v {
                             client.p1(11);
@@ -247,7 +247,7 @@ pub fn pack_objs(
                     }),
 
                     // 17
-                    #[cfg(since_647)]
+                    #[cfg(since_530)]
                     "objvar" => {
                         pack_objvars(&mut server, value, &registry.varobj, &varobjs, debugname)
                     }
@@ -717,7 +717,7 @@ fn pack_batch(
 }
 
 /// The varobjs an obj carries. Each must have its bits, apart from the others'.
-#[cfg(since_647)]
+#[cfg(since_530)]
 fn pack_objvars(
     server: &mut PackedData,
     value: &str,

@@ -54,8 +54,18 @@ pub fn pack_npcs(
         let mut patrols: Vec<(i32, u8)> = Vec::new();
         #[cfg(before_530)]
         let mut has_vislevel = false;
+        // The JAG format writes opcode 106 after the name and models.
+        // JS5 writes it in source order in pack_batch.
+        #[cfg(all(since_291, before_530))]
+        let mut multinpc = None;
 
         for group in props.chunk_by(|a, b| batch_code(&a.0) == batch_code(&b.0)) {
+            #[cfg(all(since_291, before_530))]
+            if batch_code(&group[0].0) == 106 {
+                anyhow::ensure!(multinpc.is_none(), "{debugname}: split multinpc");
+                multinpc = Some(group);
+                continue;
+            }
             #[cfg(since_530)]
             if batch_code(&group[0].0) != 0 {
                 let start = client.dat.len();
@@ -745,6 +755,11 @@ pub fn pack_npcs(
                 client.p2(1);
             }
 
+            #[cfg(since_291)]
+            if let Some(group) = multinpc {
+                pack_multinpc(&mut client, group, registry, debugname)?;
+            }
+
             server.dat.extend_from_slice(&client.dat[start..]);
         }
 
@@ -798,6 +813,10 @@ pub fn pack_npcs(
 }
 
 fn batch_code(key: &str) -> u8 {
+    #[cfg(since_291)]
+    if matches!(key, "multivar" | "multinpc") {
+        return 106;
+    }
     #[cfg(since_530)]
     {
         if config_key_index(key, "model").is_some() {
@@ -826,16 +845,31 @@ fn batch_code(key: &str) -> u8 {
         if key == "quest" {
             return 160;
         }
-        if matches!(key, "multivar" | "multinpc") {
-            return 106;
-        }
         if key == "clientparam" {
             return 249;
         }
     }
-    #[cfg(before_530)]
+    #[cfg(before_291)]
     let _ = key;
     0
+}
+
+#[cfg(since_291)]
+fn pack_multinpc(
+    packed: &mut PackedData,
+    props: &[(String, String)],
+    registry: &PackRegistry,
+    name: &str,
+) -> Result<()> {
+    pack_multi(
+        packed,
+        (106, 118),
+        props,
+        ("npc", &registry.npc),
+        |packed, id| packed.p2(id as u16),
+        registry,
+        name,
+    )
 }
 
 #[cfg(since_530)]
@@ -883,15 +917,7 @@ fn pack_batch(
                 parse_ref(&registry.quest, "quest", quest.trim(), |v| packed.p2(v));
             }
         }
-        106 => pack_multi(
-            packed,
-            (106, 118),
-            props,
-            ("npc", &registry.npc),
-            |packed, id| packed.p2(id as u16),
-            registry,
-            name,
-        )?,
+        106 => pack_multinpc(packed, props, registry, name)?,
         249 => parse_params(registry, param_types, packed, props, name),
         _ => unreachable!(),
     }

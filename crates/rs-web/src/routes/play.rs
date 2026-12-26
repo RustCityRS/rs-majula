@@ -5,11 +5,15 @@ use crate::worlds::World;
 use axum::Json;
 use axum::extract::{Query, State};
 use axum::http::HeaderMap;
+#[cfg(rev = "291")]
+use axum::http::StatusCode;
 use axum::response::{IntoResponse, Redirect, Response};
 use minijinja::context;
 use minijinja::value::Serde;
 use rs_db::{Db, NewsSummary};
-use serde::{Deserialize, Serialize};
+#[cfg(has_client)]
+use serde::Deserialize;
+use serde::Serialize;
 use std::collections::HashMap;
 use std::sync::Arc;
 use tracing::warn;
@@ -145,6 +149,7 @@ pub async fn serverlist(
     Ok(html.into_response())
 }
 
+#[cfg(has_client)]
 #[derive(Deserialize)]
 pub struct ClientQuery {
     world: Option<u16>,
@@ -153,6 +158,7 @@ pub struct ClientQuery {
 }
 
 /// Frames the chosen world's web client.
+#[cfg(has_client)]
 pub async fn client(
     State(app): State<Arc<App>>,
     Query(q): Query<ClientQuery>,
@@ -169,6 +175,14 @@ pub async fn client(
         context! { world => Serde(world), method, detail => lowmem },
     )?;
     Ok(html.into_response())
+}
+
+#[cfg(rev = "291")]
+pub async fn client() -> impl IntoResponse {
+    (
+        StatusCode::SERVICE_UNAVAILABLE,
+        "Revision 291 has no known client. Play is unavailable.",
+    )
 }
 
 pub async fn worldlist(State(app): State<Arc<App>>) -> Json<Vec<World>> {

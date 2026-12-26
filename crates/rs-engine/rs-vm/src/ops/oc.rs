@@ -1,7 +1,7 @@
 use crate::engine::ScriptEngine;
 use crate::register::OpsRegistry;
 use crate::session::EngineHost;
-use crate::util::{cert, pop_obj, pop_param, uncert};
+use crate::util::{cert, op_name, pop_obj, pop_param, uncert};
 use crate::{handlers, none};
 use rs_pack::ParamValue;
 use runec::opcodes::*;
@@ -17,7 +17,7 @@ use runec::opcodes::*;
 /// - **Equipment:** `OC_WEARPOS`, `OC_WEARPOS2`, `OC_WEARPOS3`
 /// - **Certificates:** `OC_CERT`, `OC_UNCERT`
 /// - **Params:** `OC_PARAM`
-/// - **Interactions:** `OC_IOP`
+/// - **Interactions:** `OC_IOP`, `OC_OP`
 ///
 /// # Call Stack
 ///
@@ -59,12 +59,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         none!(m, OC_IOP => |s| {
             let op = s.pop_int();
             let obj = pop_obj::<E>(s)?;
-            let name = obj.iop
-                .as_ref()
-                .and_then(|ops| ops.get(op.wrapping_sub(1) as usize))
-                .and_then(|op| op.as_deref())
-                .unwrap_or("");
-            s.push_string(name);
+            s.push_string(op_name(obj.iop.as_deref(), op));
         });
 
         // 4206
@@ -77,6 +72,13 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         none!(m, OC_NAME => |s| {
             let obj = pop_obj::<E>(s)?;
             s.push_string(obj.name.as_deref().unwrap_or(&obj.debugname));
+        });
+
+        // 4208
+        none!(m, OC_OP => |s| {
+            let op = s.pop_int();
+            let obj = pop_obj::<E>(s)?;
+            s.push_string(op_name(obj.op.as_deref(), op));
         });
 
         // 4209

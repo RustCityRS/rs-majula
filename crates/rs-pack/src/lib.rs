@@ -253,6 +253,24 @@ pub(crate) mod config_crc {
     pub const HUNT: i32 = 1104745215;
 }
 
+#[cfg(rev = "291")]
+pub(crate) mod config_crc {
+    pub const SEQ: i32 = 917635080;
+    pub const LOC: i32 = -2138603040;
+    pub const FLO: i32 = 960212554;
+    pub const IDK: i32 = -359342366;
+    pub const VARP: i32 = 922686970;
+    pub const NPC: i32 = 840076973;
+    pub const OBJ: i32 = -1058901751;
+    pub const SPOTANIM: i32 = -1877311792;
+    pub const INTERFACE: i32 = 488095622;
+    pub const VARPBIT: i32 = 1971565050;
+    pub const MESANIM: i32 = 1747166838;
+    pub const MES: i32 = 1145177955;
+    pub const PARAM: i32 = -918994068;
+    pub const HUNT: i32 = 1104745215;
+}
+
 #[cfg(rev = "530")]
 pub(crate) mod config_crc {
     pub const SEQ: i32 = 1836234074;

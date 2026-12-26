@@ -380,7 +380,8 @@ server_prot! {
     UpdateFriendList = 247, // NXT naming
 }
 
-#[cfg(rev = "289")]
+// The headless 291 build uses 289's packet types until its client is available.
+#[cfg(any(rev = "289", rev = "291"))]
 server_prot! {
     TutOpen = 12,
     ChatFilterSettings = 13, // NXT naming

@@ -16,7 +16,7 @@ use crate::types::loc_shape_from_key;
 use anyhow::Result;
 #[cfg(since_530)]
 use anyhow::{Context, bail};
-#[cfg(since_530)]
+#[cfg(since_289)]
 use rs_ver::TypeId;
 use std::collections::HashMap;
 
@@ -87,9 +87,7 @@ pub fn pack_locs(
         #[cfg(before_530)]
         let mut recol_d: Vec<(usize, u16)> = Vec::new();
         #[cfg(all(since_289, before_530))]
-        let mut multivar: Option<&str> = None;
-        #[cfg(all(since_289, before_530))]
-        let mut multiloc: Vec<(usize, &str)> = Vec::new();
+        let mut multiloc = None;
         #[cfg(before_530)]
         let mut active = -1;
         #[cfg(before_530)]
@@ -98,6 +96,12 @@ pub fn pack_locs(
         let mut desc = None;
 
         for group in props.chunk_by(|a, b| batch_code(a) == batch_code(b)) {
+            #[cfg(all(since_289, before_530))]
+            if batch_code(&group[0]) == 77 {
+                anyhow::ensure!(multiloc.is_none(), "{debugname}: split multiloc");
+                multiloc = Some(group);
+                continue;
+            }
             #[cfg(since_530)]
             if batch_code(&group[0]) != 0 {
                 let start = client.dat.len();
@@ -358,21 +362,6 @@ pub fn pack_locs(
                     "raiseobject" => {
                         client.p1(75);
                         client.p1(flag(value));
-                    }
-
-                    // 77 (collected, emitted after the loop)
-                    #[cfg(all(since_289, before_530))]
-                    "multivar" => multivar = Some(value.as_str()),
-
-                    #[cfg(all(since_289, before_530))]
-                    "multiloc" => {
-                        let (idx, loc_name) = value
-                            .split_once(',')
-                            .unwrap_or_else(|| panic!("{debugname}: invalid multiloc '{value}'"));
-                        let idx: usize = idx.trim().parse().unwrap_or_else(|e| {
-                            panic!("{debugname}: invalid multiloc index '{idx}': {e}")
-                        });
-                        multiloc.push((idx, loc_name.trim()));
                     }
 
                     // 78, and 168 when the sound is a vorbis file
@@ -702,27 +691,8 @@ pub fn pack_locs(
 
             // handle 77 (multivar / multiloc morph)
             #[cfg(since_289)]
-            if let Some(varpbit_name) = multivar {
-                let varpbit_id = registry
-                    .varpbit
-                    .get_by_debugname(varpbit_name)
-                    .unwrap_or_else(|| {
-                        panic!("{debugname}: unknown multivar varpbit '{varpbit_name}'")
-                    });
-                let count = multiloc.iter().map(|(i, _)| *i).max().unwrap_or(0);
-                client.p1(77);
-                client.p2(varpbit_id);
-                client.p1(count as u8);
-                for i in 0..=count {
-                    let id = match multiloc.iter().find(|(idx, _)| *idx == i).map(|&(_, n)| n) {
-                        Some(name) => registry
-                            .loc
-                            .get_by_debugname(name)
-                            .unwrap_or_else(|| panic!("{debugname}: unknown multiloc '{name}'")),
-                        None => u16::MAX,
-                    };
-                    client.p2(id);
-                }
+            if let Some(group) = multiloc {
+                pack_multiloc(&mut client, group, registry, debugname)?;
             }
 
             // handle 1
@@ -867,6 +837,10 @@ pub fn pack_locs(
 }
 
 fn batch_code(prop: &(String, String)) -> u8 {
+    #[cfg(since_289)]
+    if matches!(prop.0.as_str(), "multivar" | "multiloc") {
+        return 77;
+    }
     #[cfg(since_530)]
     {
         let key = &prop.0;
@@ -880,7 +854,6 @@ fn batch_code(prop: &(String, String)) -> u8 {
             "anim" if prop.1.contains(',') => return 106,
             #[cfg(since_647)]
             "quest" => return 160,
-            "multivar" | "multiloc" => return 77,
             "clientparam" => return 249,
             _ => {}
         }
@@ -898,7 +871,7 @@ fn batch_code(prop: &(String, String)) -> u8 {
             return 41;
         }
     }
-    #[cfg(before_530)]
+    #[cfg(before_289)]
     let _ = prop;
     0
 }
@@ -958,15 +931,7 @@ fn pack_batch(
                 parse_ref(&registry.quest, "quest", quest.trim(), |v| packed.p2(v));
             }
         }
-        77 => pack_multi(
-            packed,
-            (77, 92),
-            props,
-            ("loc", &registry.loc),
-            write_loc_id,
-            registry,
-            name,
-        )?,
+        77 => pack_multiloc(packed, props, registry, name)?,
         249 => parse_params(registry, param_types, packed, props, name),
         _ => unreachable!(),
     }
@@ -1036,9 +1001,22 @@ fn pack_models(
     Ok(())
 }
 
-#[cfg(since_530)]
-fn write_loc_id(packed: &mut PackedData, id: i32) {
-    packed.pbigid(TypeId::from_int(id));
+#[cfg(since_289)]
+fn pack_multiloc(
+    packed: &mut PackedData,
+    props: &[(String, String)],
+    registry: &PackRegistry,
+    name: &str,
+) -> Result<()> {
+    pack_multi(
+        packed,
+        (77, 92),
+        props,
+        ("loc", &registry.loc),
+        |packed, id| packed.pbigid(TypeId::from_int(id)),
+        registry,
+        name,
+    )
 }
 
 #[cfg(since_647)]

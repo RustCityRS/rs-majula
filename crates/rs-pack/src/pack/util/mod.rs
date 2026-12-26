@@ -1,18 +1,18 @@
 #[cfg(since_530)]
 use crate::pack::config::param::type_name_to_char;
 use crate::pack::pack_registry::{PackFile, PackId, PackRegistry};
-#[cfg(since_530)]
+#[cfg(since_289)]
 use crate::pack::packed_data::PackedData;
 use crate::pack::util::colour::RecolType;
 #[cfg(before_530)]
 use crate::types::ScriptVarType;
-#[cfg(since_530)]
+#[cfg(since_289)]
 use anyhow::{Context, Result, bail};
 use rs_io::crc;
 use rs_ver::TypeId;
 #[cfg(since_530)]
 use std::array::from_fn;
-#[cfg(since_530)]
+#[cfg(since_289)]
 use std::collections::BTreeMap;
 use std::fmt::Display;
 use std::fs;
@@ -464,7 +464,7 @@ pub fn parse_cursor(registry: &PackRegistry, value: &str, callback: impl FnOnce(
 
 /// A record's `multivar` and target lines as one opcode: `codes.0`, or
 /// `codes.1` when one of the lines is the default.
-#[cfg(since_530)]
+#[cfg(since_289)]
 pub fn pack_multi(
     packed: &mut PackedData,
     codes: (u8, u8),
@@ -474,14 +474,18 @@ pub fn pack_multi(
     registry: &PackRegistry,
     name: &str,
 ) -> Result<()> {
+    #[cfg(before_530)]
+    let lookup = |pack: &PackFile, name: &str| pack.get_by_debugname(name).map(u32::from);
+    #[cfg(since_530)]
+    let lookup = PackFile::get_by_debugname;
     let mut varpbit = u16::MAX;
     let mut varp = u16::MAX;
     let mut default = None;
     let mut targets = BTreeMap::new();
     for (key, value) in props {
         if key == "multivar" {
-            let bit = registry.varpbit.get_by_debugname(value);
-            let var = registry.varp.get_by_debugname(value);
+            let bit = lookup(&registry.varpbit, value);
+            let var = lookup(&registry.varp, value);
             match (bit, var) {
                 (Some(id), None) => varpbit = u16::try_from(id)?,
                 (None, Some(id)) => varp = u16::try_from(id)?,
@@ -497,11 +501,14 @@ pub fn pack_multi(
                 if target == "null" {
                     -1
                 } else {
-                    i32::try_from(pack.get_by_debugname(target).with_context(|| {
+                    i32::try_from(lookup(pack, target).with_context(|| {
                         format!("{name}: unknown {key} '{target}' in {kind}.pack")
                     })?)?
                 };
             if index.trim() == "default" {
+                if cfg!(before_530) {
+                    bail!("{name}: {key} has no default in this revision");
+                }
                 default = Some(id);
             } else {
                 targets.insert(index.trim().parse::<u8>()?, id);
@@ -510,6 +517,12 @@ pub fn pack_multi(
     }
     packed.p1(if default.is_some() { codes.1 } else { codes.0 });
     packed.p2(varpbit);
+    // Revision 289 only has a varpbit selector. From 291 either selector can be used.
+    #[cfg(before_291)]
+    if varp != u16::MAX {
+        bail!("{name}: multivar requires a varpbit in this revision");
+    }
+    #[cfg(since_291)]
     packed.p2(varp);
     if let Some(default) = default {
         write(packed, default);

@@ -23,6 +23,7 @@ use std::ops::{Deref, DerefMut};
 pub struct Npc {
     pub uid: NpcUid,
     pub pathing: PathingEntity,
+    pub move_speed: MoveSpeed,
     pub state: EntityState,
     pub spawn_coord: CoordGrid,
     pub default_mode: NpcMode,
@@ -97,6 +98,7 @@ impl Npc {
         Self {
             uid: NpcUid::new(id, nid),
             pathing: PathingEntity::new(coord, size, MoveRestrict::Normal, MoveStrategy::Naive),
+            move_speed: MoveSpeed::Walk,
             state: EntityState::new(),
             spawn_coord: coord,
             default_mode: NpcMode::None,
@@ -289,14 +291,15 @@ impl Npc {
             self.hero_points.clear();
             self.state.queues.queue.clear();
             self.pathing.clear_waypoints();
-            self.pathing.move_speed = MoveSpeed::Walk;
+            self.move_speed = MoveSpeed::Walk;
+            self.pathing.move_speed = self.move_speed;
             self.pathing.tele = true;
             self.pathing.jump = true;
             self.lifecycle_at = None;
             self.revert_reset = false;
         } else {
             self.info.reset();
-            self.pathing.reset();
+            self.pathing.reset(self.move_speed);
             if self.state.protect {
                 self.state.protect = false;
             }
@@ -305,5 +308,33 @@ impl Npc {
             }
             self.set_face_entity();
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_jump_pauses_an_npc_for_one_tick_without_losing_its_speed() {
+        let mut npc = Npc::new(
+            TypeId::new(1),
+            Nid::new(1),
+            CoordGrid::new(3222, 0, 3222),
+            1,
+            VarSet::new(std::iter::empty()),
+        );
+        npc.move_speed = MoveSpeed::Run;
+        npc.pathing.move_speed = npc.move_speed;
+        npc.pathing.queue_waypoint(CoordGrid::new(3224, 0, 3222));
+        npc.pathing.jump();
+        assert!(
+            !npc.pathing
+                .process_movement(true, &mut npc.info, FocusKind::Npc)
+        );
+        npc.reset_pathing_entity(false);
+        assert!(!npc.pathing.jump);
+        assert_eq!(npc.pathing.move_speed, MoveSpeed::Run);
+        assert!(npc.pathing.has_waypoints());
     }
 }

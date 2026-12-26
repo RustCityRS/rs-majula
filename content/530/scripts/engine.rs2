@@ -76,12 +76,10 @@
 [command,projanim_halfsq](coord $from, int $fromSize, coord $to, int $toSize, spotanim $spotanim, int $fromHeight, int $toHeight, int $delay, int $duration, int $peak, int $arc)
 // info: Play $sound to everyone within $range tiles of $coord, $loops times after $delay client cycles
 [command,sound_area](coord $coord, int $range, synth $sound, int $loops, int $delay)
-// info: Play $sound to everyone within $range tiles of $coord, $loops times after $delay client cycles
-[command,sound_vorbis_area](coord $coord, int $range, vorbis $sound, int $loops, int $delay)
-// info: Show $text in RGB $colour, $height up, above $coord for $duration client cycles to everyone who can see it
-[command,text_coord](coord $coord, string $text, int $colour, int $height, int $duration)
 // info: Returns true if it's unsafe to spawn a loc on this tile
 [command,map_locaddunsafe](coord $coord)(boolean)
+// info: Check whether a loc covers this tile
+[command,map_loc](coord $coord)(boolean)
 // info: Get a random coord centered on $coord within $minradius and $maxradius, using ^map_findsquare_ constants for $type
 [command,map_findsquare](coord $coord, int $minradius, int $maxradius, int $type)(coord)
 // info: Returns true if the map tile at $coord is in a multi-way combat area
@@ -192,15 +190,7 @@
 [command,p_namedialog]
 // info: Requires protected access - wait for the obj the player picks in the stockmarket search (objdialog); last_int is the obj
 [command,p_objdialog]
-// info: Requires protected access - wait for the colour the player picks (a clan or skillcape colour picker); last_int is its hsl
-[command,p_hsldialog]
-// info: Requires protected access - wait for the clan-forum quick find code the player enters (clan_qfc_input); last_string is the code, or "" for none
-[command,p_clanforumqfcdialog]
 [command,p_stringdialog]
-[command,p_setdisplayname](string $name)
-[command,p_get_suggestion](int $index)(string)
-[command,p_next_suggestions]
-[command,p_prev_suggestions]
 // info: Requires protected access - delay this script/the player for $delay cycles
 [command,p_delay](int $delay)
 // info: Requires protected access - wait for the client to build its scene, up to 100 ticks
@@ -251,6 +241,8 @@
 [command,stat_base](stat $stat)(int)
 // info: Get the base level of $stat for the secondary player
 [command,.stat_base](stat $stat)(int)
+// info: Get the player's total skill level
+[command,stat_total]()(int)
 // info: Add to $stat
 [command,stat_add](stat $stat, int $constant, int $percent)
 // info: Add to $stat for the secondary player
@@ -377,6 +369,8 @@
 [command,text_gender](string $male_text, string $female_text)(string)
 // info: Choose a text string based on the secondary player's gender
 [command,.text_gender](string $male_text, string $female_text)(string)
+// info: Choose the first string when the condition is true
+[command,text_switch](string $a, string $b, boolean $condition)(string)
 // info: Play a song by cache track id.
 [command,music_playsong](int $song_id)
 // info: Play a jingle (advancing levels, completing quests, ...) by cache jingle id.
@@ -547,6 +541,8 @@
 [command,afk_event]()(int)
 // info: Get the player's low memory mode
 [command,lowmem]()(boolean)
+// info: Check whether the player's output buffer is full
+[command,buffer_full]()(boolean)
 // info: Set the player's identity kit
 [command,setidkit](idkit $kit, int $color)
 // info: Change the active_player type of minimap displayed (0 normal, 1 no clicks, 2 blacked
@@ -595,14 +591,14 @@
 [command,p_temprun]
 // info: Cast a projectile from the player, from BAS $wearpos (-1 for none; with one, $fromHeight is a signed offset), homing on npc $to, to the half tile
 [command,p_projanim_halfsq](npc_uid $to, int $wearpos, spotanim $spotanim, int $fromHeight, int $toHeight, int $delay, int $duration, int $peak, int $arc)
-// info: Requires protected access - put the player into rest mode. If $near_musician != 0, uses the music-listening variant.
-[command,p_rest](int $near_musician)
 // info: Check player's membership status
 [command,playermember]()(int)
 // info: Returns the player's display mode (0 = fixed, 1 = resize, 2 = fullscreen) captured at login.
 [command,getwindowmode]()(int)
 // info: set an option for a player
 [command,set_player_op](string $text, int $index, int $primary)
+// info: Show the player as an npc ($npc), or as themselves again (null)
+[command,p_transmogrify](npc $npc)
 // info: Set the camera pitch and yaw
 [command,cam_forceangle](int $pitch, int $yaw)
 [command,.cam_forceangle](int $pitch, int $yaw)
@@ -723,6 +719,10 @@
 [command,npc_tele](coord $coord)
 // info: Teleport the secondary npc to $coord, short distances (1-2 tiles) will visually walk/run
 [command,.npc_tele](coord $coord)
+// info: Telejump the npc to $coord
+[command,npc_telejump](coord $coord)
+// info: Telejump the secondary npc to $coord
+[command,.npc_telejump](coord $coord)
 // info: Change the npc's current type - new npc properties will be inherited
 [command,npc_changetype](npc $type, int $duration)
 // info: Change the npc's current type - new npc properties will be inherited
@@ -879,12 +879,16 @@
 [command,nc_op](npc $npc, int $op)(string)
 // info: Get size form a npc config
 [command,nc_size](npc $npc)(int)
+// info: Get the npc's visible combat level, or -1 if hidden
+[command,nc_vislevel](npc $npc)(int)
 // info: Get the npc config $npc shows as for $value; $npc itself when it shows as nothing
 [command,nc_getmultinpc](npc $npc, int $value)(npc)
 
 // Loc config ops (4100-4199)
 // info: Get the name from a loc config
 [command,lc_name](loc $loc)(string)
+// info: Get an option (1-5) from a loc config
+[command,lc_op](loc $loc, int $op)(string)
 // info: Get a param from a loc config
 [command,lc_param]/*(loc $loc, param $param)(dynamic)*/
 // info: Get the category from a loc config
@@ -905,6 +909,8 @@
 [command,oc_name](obj $obj)(string)
 // info: Get an inventory option (1-5) from an obj config
 [command,oc_iop](obj $obj, int $op)(string)
+// info: Get a ground option (1-5) from an obj config
+[command,oc_op](obj $obj, int $op)(string)
 // info: Get a param from an obj config
 [command,oc_param]/*(obj $obj, param $param)(dynamic)*/
 // info: Get the category from an obj config
@@ -1059,11 +1065,10 @@
 [command,inv_dropall](inv $inv, coord $coord, int $duration)
 // info: Drop all items from a secondary inventory
 [command,.inv_dropall](inv $inv, coord $coord, int $duration)
-// todo: compiler update
-// [command,inv_totalparam]/*(inv $inv, param $param)(int)*/
-// [command,.inv_totalparam]/*(inv $inv, param $param)(int)*/
-// [command,inv_totalparam_stack]/*(inv $inv, param $param)(int)*/
-// [command,.inv_totalparam_stack]/*(inv $inv, param $param)(int)*/
+[command,inv_totalparam](inv $inv, intparam $param)(int)
+[command,.inv_totalparam](inv $inv, intparam $param)(int)
+[command,inv_totalparam_stack](inv $inv, intparam $param)(int)
+[command,.inv_totalparam_stack](inv $inv, intparam $param)(int)
 [command,inv_debugname](inv $inv)(string)
 
 // Enum ops (4400-4499)
@@ -1186,32 +1191,6 @@
 // info: Set the secondary region's exit coord
 [command,.region_setexitcoord](coord $exitCoord)
 
-// Controller ops (5300-5399)
-// info: Get the controller's coord
-[command,controller_coord]()(coord)
-// info: Get the secondary controller's coord
-[command,.controller_coord]()(coord)
-// info: Delete the controller
-[command,controller_del]
-// info: Delete the secondary controller
-[command,.controller_del]
-// info: Queue the controller's [ai_conqueue] script (queue 1) after $delay ticks, $arg in last_int
-[command,controller_queue](int $queue, int $arg, int $delay)
-// info: Queue the secondary controller's [ai_conqueue] script (queue 1) after $delay ticks, $arg in last_int
-[command,.controller_queue](int $queue, int $arg, int $delay)
-// info: Get access to the $controller at exactly $coord
-[command,controller_findexact](coord $coord, controller $controller)(boolean)
-// info: Get access to the $controller at exactly $coord as the secondary controller
-[command,.controller_findexact](coord $coord, controller $controller)(boolean)
-// info: Spawn a controller at $coord for $duration ticks (0 = until deleted)
-[command,controller_add](coord $coord, controller $controller, int $duration)
-// info: Spawn a controller at $coord for $duration ticks (0 = until deleted) as the secondary controller
-[command,.controller_add](coord $coord, controller $controller, int $duration)
-// info: Run the controller's [ai_contimer] script every $interval ticks (-1 stops it)
-[command,controller_settimer](int $interval)
-// info: Run the secondary controller's [ai_contimer] script every $interval ticks (-1 stops it)
-[command,.controller_settimer](int $interval)
-
 // DB ops (7500-7599)
 [command,db_find_with_count]
 [command,db_findnext]()(dbrow)
@@ -1239,7 +1218,6 @@
 
 // [command,inv_setvar](inv $inv, int $slot, obj $obj, int $value)
 // [command,inv_getvar](inv $inv, int $slot, obj $obj)(int)
-// [command,p_transmogrify](npc $npc)
 // [command,if_setevents](component $component, int $int1, int $int2, boolean $boolean1, int $int3, int $int4, int $int5, boolean $boolean2, boolean $boolean3)
 [command,runclientscript](clientscript $hook)
 // info: Set interface component events — engine builds the access mask

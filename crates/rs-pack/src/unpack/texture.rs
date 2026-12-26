@@ -55,9 +55,9 @@ pub const TEXTURE_NAMES: &[&str] = &[
     "bark",
     "mapletree",
     "yewtree",
-    #[cfg(rev = "225")]
+    #[cfg(any(rev = "225", rev = "291"))]
     "elfbrick",
-    #[cfg(since_244)]
+    #[cfg(all(since_244, before_291))]
     "empty",
     "elfwall",
     "chainmail",

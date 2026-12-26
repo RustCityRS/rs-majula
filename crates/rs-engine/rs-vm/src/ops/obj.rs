@@ -7,7 +7,7 @@ use crate::util::*;
 use crate::{ScriptError, active_obj, handlers, iterators, none};
 use rs_inv::Item;
 use rs_pack::ParamValue;
-#[cfg(since_647)]
+#[cfg(since_530)]
 use rs_util::bits::{fits_bit_range, getbit_range, setbit_range_toint};
 use rs_ver::TypeId;
 use runec::opcodes::*;
@@ -22,7 +22,7 @@ use runec::opcodes::*;
 /// - **Removal:** `OBJ_DEL`
 /// - **Pickup:** `OBJ_TAKEITEM`
 /// - **Queries:** `OBJ_COORD`, `OBJ_COUNT`, `OBJ_TYPE`
-/// - **Varobjs (647):** `OBJ_GETVAR`, `OBJ_SETVAR`
+/// - **Varobjs (530+):** `OBJ_GETVAR`, `OBJ_SETVAR`
 ///
 /// # Call Stack
 ///
@@ -236,7 +236,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             }
             player.log_floor(true, obj.coord, obj_id, count as i32);
             let item = Item {
-                #[cfg(since_647)]
+                #[cfg(since_530)]
                 var: engine::<E>().obj_var(obj.coord, obj_id, obj.serial),
                 ..Item::new(obj_id, count)
             };
@@ -256,7 +256,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         });
 
         // 3512
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         active_obj!(m, OBJ_GETVAR => |s, obj| {
             let varobj = pop_varobj::<E>(s)?;
             require_objvar::<E>(obj.id, varobj)?;
@@ -266,7 +266,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
         // 3513
         // https://x.com/JagexAsh/status/1679942100249464833
-        #[cfg(since_647)]
+        #[cfg(since_530)]
         active_obj!(m, OBJ_SETVAR => |s, obj| {
             let value = s.pop_int();
             let varobj = pop_varobj::<E>(s)?;

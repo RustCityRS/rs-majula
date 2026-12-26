@@ -1,6 +1,6 @@
 #[cfg(since_647)]
 use crate::active_player_mut;
-#[cfg(since_530)]
+#[cfg(since_289)]
 use crate::engine::ScriptPlayer;
 use crate::engine::{ScriptEngine, engine, engine_mut};
 use crate::iterators;
@@ -13,7 +13,7 @@ use crate::session::EngineHost;
 use crate::state::{LocRef, ScriptState};
 #[cfg(since_647)]
 use crate::util::pop_loc;
-#[cfg(since_530)]
+#[cfg(since_289)]
 use crate::util::{get_active_player, require_active_player};
 use crate::util::{loc_type, pop_coord, pop_param, pop_seq, set_active_loc};
 use crate::{ScriptError, active_loc, handlers, none};
@@ -141,6 +141,16 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         // 3010
         active_loc!(m, LOC_NAME => |s, loc| {
             let loc = loc_type::<E>(engine::<E>().live_loc(loc))?;
+            #[cfg(since_289)]
+            let loc = if loc.multiloc.is_some()
+                && let Ok(player) = get_active_player::<E>(s, false)
+                && let Some(id) = player.shown_loc(loc.id)
+                && let Some(shown) = engine::<E>().locs().get_by_id(id)
+            {
+                shown
+            } else {
+                loc
+            };
             s.push_string(loc.name.as_deref().unwrap_or(&loc.debugname));
         });
 
@@ -194,21 +204,19 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         });
 
         // 3017
-        #[cfg(since_530)]
         active_loc!(m, LOC_WIDTH => |s, loc| {
             let loc = loc_type::<E>(engine::<E>().live_loc(loc))?;
             s.push_int(loc.width as i32);
         });
 
         // 3018
-        #[cfg(since_530)]
         active_loc!(m, LOC_LENGTH => |s, loc| {
             let loc = loc_type::<E>(engine::<E>().live_loc(loc))?;
             s.push_int(loc.length as i32);
         });
 
         // 3019
-        #[cfg(since_530)]
+        #[cfg(since_289)]
         active_loc!(m, LOC_GETMULTILOC => |s, loc| {
             require_active_player(s)?;
             let id = engine::<E>().live_loc(loc).id;

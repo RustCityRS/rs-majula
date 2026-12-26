@@ -1057,7 +1057,7 @@ impl Player {
     /// * Calls `unfocus` (if respawning) and `set_face_entity`.
     pub fn reset_pathing_entity(&mut self) {
         self.info.reset();
-        self.pathing.reset();
+        self.pathing.reset(self.move_speed);
         if self.move_clicked {
             self.move_clicked = false;
         }
@@ -1070,18 +1070,7 @@ impl Player {
         if self.interaction.ap_range_called {
             self.interaction.ap_range_called = false;
         }
-        if self.pathing.move_speed == MoveSpeed::Instant {
-            self.pathing.move_speed = self.move_speed;
-        }
         self.set_face_entity();
-    }
-
-    /// A jump (`p_telejump`, a level change, a reconnect): clients place the
-    /// player on its new tile instead of moving it there, and it takes no
-    /// steps this tick.
-    pub fn jump(&mut self) {
-        self.pathing.jump = true;
-        self.pathing.move_speed = MoveSpeed::Instant;
     }
 
     /// Marks a move of more than two tiles this tick as a jump, as upstream's
@@ -1314,8 +1303,16 @@ mod move_speed_tests {
         let mut p = make_player();
         p.info.runanim = Some(TypeId::new(824));
         p.move_speed = MoveSpeed::Run;
+        p.reset_pathing_entity();
+        p.pathing
+            .teleport(CoordGrid::new(3223, 0, 3222), false)
+            .unwrap();
+        assert!(!p.pathing.jump);
+        p.pathing
+            .teleport(CoordGrid::new(3222, 0, 3222), true)
+            .unwrap();
+        assert!(p.pathing.jump);
         p.pathing.queue_waypoint(CoordGrid::new(3226, 0, 3222));
-        p.jump();
         p.update_move_speed();
         assert!(
             !p.pathing
@@ -1333,6 +1330,12 @@ mod move_speed_tests {
             CoordGrid::new(3224, 0, 3222),
             "runs the next"
         );
+        rsmod::allocate_if_absent(3224, 3222, 1);
+        p.pathing
+            .teleport(CoordGrid::new(3224, 1, 3222), false)
+            .unwrap();
+        assert!(p.pathing.jump);
+        assert_eq!(p.pathing.move_speed, MoveSpeed::Instant);
     }
 
     /// A move of more than two tiles in a tick is a jump, as upstream's
@@ -1699,7 +1702,7 @@ mod afk_zone_tests {
         assert_eq!(player.afk_zones[1], first, "kept");
 
         player.pathing.coord = CoordGrid::new(3400, 0, 3400);
-        player.jump();
+        player.pathing.jump();
         player.update_afk_zones();
         assert_eq!(player.afk_zones[1], player.afk_zones[0], "dropped");
     }

@@ -102,15 +102,12 @@ pub struct ItemForms {
 /// The inventories always listed, even empty, for items to be given into.
 const LISTED_INVS: [&str; 3] = ["inv", "worn", "bank"];
 
-/// The name of a stat [`PlayerStat`] doesn't name, from 530 on: Slayer and
-/// Farming (289's two unused slots) and the four after Runecraft (`stat.pack`
-/// in `content/530`, `647` and `742`: slayer, farming, hunter, construction,
-/// animallore, rand). Dungeoneering (`rand`) came out on 12 April 2010 (2011
+/// Stats added after 291 that [`PlayerStat`] doesn't name.
+/// Dungeoneering (`rand`) came out on 12 April 2010 (2011
 /// wiki, Dungeoneering, revid 529724), after 530, so only from 647.
 #[cfg(since_530)]
 fn later_stat_name(id: u8) -> Option<&'static str> {
     match id {
-        18 => Some("Slayer"),
         19 => Some("Farming"),
         21 => Some("Hunter"),
         22 => Some("Construction"),
@@ -121,8 +118,7 @@ fn later_stat_name(id: u8) -> Option<&'static str> {
     }
 }
 
-/// The stats players have in this revision: 21 before 530 (its two unused
-/// slots left out), 25 from 530, as `STAT_COUNT` has the save and the player.
+/// The stats players have in this revision, omitting unused save slots.
 fn stats() -> impl Iterator<Item = (u8, String)> {
     (0..STAT_COUNT as u8).filter_map(|id| {
         #[cfg(since_530)]
@@ -795,7 +791,7 @@ fn teleport(active: &mut ActivePlayer, x: u16, z: u16, level: u8) -> Result<(), 
     }
     active.player.clear_interaction();
     active.unset_map_flag();
-    active.tele_jump(CoordGrid::new(x, level, z));
+    active.tele(CoordGrid::new(x, level, z), true);
     Ok(())
 }
 
@@ -808,7 +804,7 @@ mod tests {
         stats().map(|(_, name)| name).collect()
     }
 
-    #[cfg(before_530)]
+    #[cfg(before_291)]
     #[test]
     fn rev_289_has_its_19_stats_and_refuses_the_rest() {
         assert_eq!(stats().count(), 19);
@@ -817,6 +813,15 @@ mod tests {
         for stat in [18, 19, 21, 22, 23, 24, 25] {
             assert_eq!(stat_name(stat), Err(format!("There's no stat {stat}.")));
         }
+    }
+
+    #[cfg(all(since_291, before_530))]
+    #[test]
+    fn rev_291_adds_slayer() {
+        assert_eq!(stats().count(), 20);
+        assert_eq!(stat_name(18).as_deref(), Ok("Slayer"));
+        assert!(stat_name(19).is_err());
+        assert!(!names().iter().any(|n| n.starts_with("Stat")));
     }
 
     #[cfg(since_530)]

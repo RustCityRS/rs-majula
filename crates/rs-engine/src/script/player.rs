@@ -1667,12 +1667,12 @@ impl ScriptPlayer for ActivePlayer {
         self.write(LocPrefetch { id, shape });
     }
 
-    #[cfg(since_530)]
+    #[cfg(since_289)]
     fn shown_loc(&self, id: TypeId) -> Option<TypeId> {
         ActivePlayer::shown_loc(self, id)
     }
 
-    #[cfg(since_530)]
+    #[cfg(since_291)]
     fn shown_npc(&self, id: TypeId) -> Option<TypeId> {
         ActivePlayer::shown_npc(self, id)
     }
@@ -1769,24 +1769,8 @@ impl ScriptPlayer for ActivePlayer {
         self.stop_action()
     }
 
-    /// Instantly moves the player to a coordinate without walking.
-    ///
-    /// # Call Stack
-    ///
-    /// **Called by:** VM ops via `ScriptPlayer` trait
-    /// **Calls:** `ActivePlayer::tele_jump`
-    fn telejump(&mut self, coord: CoordGrid) {
-        self.tele_jump(coord);
-    }
-
-    /// Teleports the player to a coordinate, processing zone transitions.
-    ///
-    /// # Call Stack
-    ///
-    /// **Called by:** VM ops via `ScriptPlayer` trait
-    /// **Calls:** `ActivePlayer::tele`
-    fn teleport(&mut self, coord: CoordGrid) {
-        self.tele(coord);
+    fn tele(&mut self, coord: CoordGrid, jump: bool) {
+        self.teleport(coord, jump);
     }
 
     /// Plays an exact-move animation that linearly interpolates between two positions.
@@ -1812,7 +1796,10 @@ impl ScriptPlayer for ActivePlayer {
         finish: u16,
         direction: u8,
     ) {
-        self.teleport(CoordGrid::new(end_x, self.player.pathing.coord.y(), end_z));
+        self.tele(
+            CoordGrid::new(end_x, self.player.pathing.coord.y(), end_z),
+            false,
+        );
         self.player.info.exactmove_start_x = Some(start_x);
         self.player.info.exactmove_start_z = Some(start_z);
         self.player.info.exactmove_end_x = Some(end_x);

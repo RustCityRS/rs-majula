@@ -12,6 +12,7 @@ use std::io;
 use std::net::{IpAddr, SocketAddr};
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
+#[cfg(has_client)]
 use tokio::fs;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
@@ -63,12 +64,18 @@ impl Body {
     }
 }
 
+#[cfg(rev = "291")]
+pub const NO_CLIENT: &str =
+    "Revision 291 has no known client. Game logins and replays are disabled.";
+
 /// This revision's web client page, as rs-lazarus built it. It loads `client.js` from beside it,
 /// and the client reads its parameters from the world's `/jav_config.ws`.
+#[cfg(has_client)]
 const CLIENT_HTML: &str = include_str!(concat!("../../../public/", env!("REV"), "/client.html"));
 
 /// The page's script tag for the client, which [`render_client`] points at this world's
 /// versioned client.js, after device.js.
+#[cfg(has_client)]
 const CLIENT_SCRIPT: &str = "<script type=\"module\" src=\"client.js\"></script>";
 
 pub async fn serve(
@@ -412,10 +419,12 @@ pub(crate) async fn relay_to_lobby(
 /// The revision's applet parameters: the lazarus client's own `jav_config.ws` (public/<REV>, from
 /// its dist). The web client reads its `param=` lines from the world's `/jav_config.ws`; the
 /// page's query can override them.
+#[cfg(has_client)]
 const JAV_CONFIG: &str = include_str!(concat!("../../../public/", env!("REV"), "/jav_config.ws"));
 
 /// The splash image the config names (`param=image=`), which the lazarus dist ships beside it in
 /// public/<REV>; the page shows it until the client draws. A bare file name only.
+#[cfg(has_client)]
 fn splash_image() -> Option<&'static str> {
     JAV_CONFIG
         .lines()
@@ -438,10 +447,12 @@ fn world_flags(members: bool) -> u8 {
 /// Where the client thinks it runs (`modewhere`; 742's param 11): 4, local, in debug builds, so
 /// the developer console's commands (`tk5`, ...) work for everyone; 0, live, in release builds,
 /// where they are for staff level 2 and up.
+#[cfg(has_client)]
 const MODEWHERE: &str = if cfg!(debug_assertions) { "4" } else { "0" };
 
 /// This world's `jav_config.ws`: the revision's own, with what RuneScape's world pages set per
 /// world (its ids, lobby and membership) and `MODEWHERE` in place of the ones it ships with.
+#[cfg(has_client)]
 pub fn client_config(id: u16, nodeid: &str, lobby: &str, lobby_id: u16, members: bool) -> String {
     let mut config = String::new();
     for line in JAV_CONFIG.lines() {
@@ -622,10 +633,25 @@ async fn route(
     if jaggrab_only && matches_cache(path) {
         return not_found();
     }
+    #[cfg(has_client)]
     let Some((cache, config)) = &state.web_client else {
         return not_found();
     };
+    #[cfg(rev = "291")]
+    let cache = state.cache;
     match path {
+        #[cfg(rev = "291")]
+        "/"
+        | "/replay"
+        | "/jav_config.ws"
+        | "/client.js"
+        | "/291/client.js"
+        | "/291/replay-client.js" => (
+            "503 Service Unavailable",
+            client_headers(query, site_origin, NO_CLIENT.len()),
+            Body::Owned(NO_CLIENT.as_bytes().to_vec()),
+        ),
+        #[cfg(has_client)]
         "/jav_config.ws" => (
             "200 OK",
             format!(
@@ -636,6 +662,7 @@ async fn route(
         ),
         // The web client (public/<REV>, built by rs-lazarus). The website frames
         // it; the page's query overrides the client's parameters.
+        #[cfg(has_client)]
         "/" => {
             let bytes = cache
                 .read(|cache| render_client(&cache.static_assets))
@@ -693,7 +720,7 @@ async fn route(
         #[cfg(before_530)]
         "/livemap.js" => LIVEMAP_SCRIPT.serve(query),
         "/device.js" => DEVICE_SCRIPT.serve(query),
-        #[cfg(before_530)]
+        #[cfg(all(has_client, before_530))]
         "/replay" => {
             let bytes = cache
                 .read(|cache| render_replay(&cache.static_assets))
@@ -707,7 +734,7 @@ async fn route(
                 Body::Owned(bytes),
             )
         }
-        #[cfg(before_530)]
+        #[cfg(all(has_client, before_530))]
         "/replay.js" => REPLAY_SCRIPT.serve(query),
         #[cfg(before_530)]
         p if matches_cache(p) => match cache.read(|cache| read_cache(p, cache)) {
@@ -732,6 +759,7 @@ async fn route(
             }
             None => not_found(),
         },
+        #[cfg(has_client)]
         p if splash_image().is_some_and(|name| p.strip_prefix('/') == Some(name)) => {
             let name = &p[1..];
             match fs::read(format!("public/{}/{name}", env!("REV"))).await {
@@ -870,6 +898,7 @@ fn client_headers(query: &str, site_origin: Option<&str>, len: usize) -> String 
 }
 
 /// Load device.js before the game opens its first connection.
+#[cfg(has_client)]
 fn render_client(assets: &StaticAssets) -> String {
     CLIENT_HTML.replacen(
         CLIENT_SCRIPT,
@@ -883,6 +912,7 @@ fn render_client(assets: &StaticAssets) -> String {
 }
 
 /// The client bundle, named with its CRC when it has one.
+#[cfg(has_client)]
 fn client_src(assets: &StaticAssets, name: &str) -> String {
     let path = format!("/{REVISION}/{name}");
     match asset_version(assets, &path) {
@@ -928,11 +958,11 @@ impl Script {
     }
 }
 
-#[cfg(before_530)]
+#[cfg(all(has_client, before_530))]
 /// Plays a recorded session in this revision's client, for the staff console.
 static REPLAY_SCRIPT: LazyLock<Script> = LazyLock::new(|| Script::new(include_str!("replay.js")));
 
-#[cfg(before_530)]
+#[cfg(all(has_client, before_530))]
 /// The replay page loads the JavaScript build so replay.js can hook the game loop.
 fn render_replay(assets: &StaticAssets) -> String {
     CLIENT_HTML
@@ -1099,7 +1129,7 @@ mod tests {
     use crate::device::tests::query;
     use rs_db::DeviceCheck;
 
-    #[cfg(before_530)]
+    #[cfg(all(has_client, before_530))]
     #[test]
     fn scripts_are_kept_only_when_named_by_their_crc() {
         let page = render_replay(&StaticAssets::new());
@@ -1126,7 +1156,7 @@ mod tests {
         assert!(!client_headers("", None, 0).contains(policy));
     }
 
-    #[cfg(not(rev = "742"))]
+    #[cfg(all(has_client, before_742))]
     fn param(config: &str, name: &str) -> Option<String> {
         config
             .lines()
@@ -1135,7 +1165,7 @@ mod tests {
 
     /// The jag-era clients take their node and membership from the world's config; the page's
     /// query (the website's `lowmem`) overrides it in the client.
-    #[cfg(before_530)]
+    #[cfg(all(has_client, before_530))]
     #[test]
     fn config_carries_the_worlds_node_and_membership() {
         let free = client_config(11, "11", "", 0, false);
@@ -1159,7 +1189,7 @@ mod tests {
 
     /// The replay page is the client's own page, with replay.js before the
     /// client and no device.js.
-    #[cfg(before_530)]
+    #[cfg(all(has_client, before_530))]
     #[test]
     fn replay_page_loads_replay_js_before_the_client() {
         let assets = StaticAssets::from([(
@@ -1182,6 +1212,7 @@ mod tests {
         assert!(page.contains("<canvas id=\"canvas\""));
     }
 
+    #[cfg(has_client)]
     #[test]
     fn client_page_measures_the_device_before_the_client_loads() {
         assert!(!device::setup().source.contains("__DEVICE_"));
@@ -1244,6 +1275,7 @@ mod tests {
         assert_eq!(frame_ancestors(None), "");
     }
 
+    #[cfg(has_client)]
     #[test]
     fn client_page_versions_its_client_js() {
         let assets = StaticAssets::from([(

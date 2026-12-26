@@ -1355,7 +1355,7 @@ impl Engine {
         active.npc.stuck_counter = active.npc.stuck_counter.saturating_add(1);
         if stuck > 500 {
             if !on_spawn {
-                active.tele(active.npc.spawn_coord);
+                active.tele(active.npc.spawn_coord, false);
             }
             active.npc.stuck_counter = 0;
         }
@@ -1407,7 +1407,7 @@ impl Engine {
 
         // Npc should teleport 32 ticks after its last movement, or if it needs to change floors.
         if active.npc.stuck_counter >= 32 || active.npc.pathing.coord.y() != dest.y() {
-            active.tele(dest);
+            active.tele(dest, false);
             active.npc.stuck_counter = 0;
         }
 

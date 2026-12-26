@@ -54,6 +54,59 @@ pub fn register_ops() -> OpsRegistry<EngineHost<Engine>> {
     ops
 }
 
+/// A command can go unused for many revisions after the engine supports it.
+/// Check the public script API even when no current script calls a command.
+#[test]
+fn revision_exposes_supported_script_commands() {
+    use rs_pack::pack::pack_registry::{PackFile, PackId};
+    use runec::opcodes::{self, ASSERT_EQ, P_REST};
+    use std::collections::BTreeSet;
+    use std::fs::read_to_string;
+    use std::path::Path;
+
+    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");
+    let mut public = BTreeSet::new();
+    let mut declared = BTreeSet::new();
+    for &rev in rs_ver::REVS {
+        let source = read_to_string(content.join(rev).join("scripts/engine.rs2")).unwrap();
+        for line in source.lines() {
+            let Some((name, _)) = line
+                .trim_start()
+                .strip_prefix("[command,")
+                .and_then(|s| s.split_once(']'))
+            else {
+                continue;
+            };
+            // The compiler emits variadic queues under their own internal names.
+            if name.ends_with('*') {
+                continue;
+            }
+            public.insert(name.to_owned());
+            if rev == env!("REV") {
+                declared.insert(name.to_owned());
+            }
+        }
+    }
+    let pack = PackFile::load(&content.join(env!("REV")).join("pack/command.pack")).unwrap();
+    let ops = register_ops();
+    for name in public {
+        let command = name.trim_start_matches('.');
+        let id = opcodes::opcode(command).unwrap_or_else(|| panic!("unknown command {name}"));
+        // Test commands run on the headless runner. The musician's p_rest
+        // is the known missing handler tracked by rs-test/script_opcodes.
+        if id >= ASSERT_EQ || id == P_REST {
+            continue;
+        }
+        let available = ops.contains(id);
+        assert_eq!(declared.contains(&name), available, "engine.rs2: {name}");
+        assert_eq!(
+            pack.get_by_debugname(command),
+            available.then_some(id as PackId),
+            "command.pack: {command}"
+        );
+    }
+}
+
 #[cfg(all(test, since_647))]
 mod tests {
     use super::register_ops;

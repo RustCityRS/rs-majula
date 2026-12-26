@@ -1055,7 +1055,7 @@ fn cheat_tele(args: &mut Split<char>, active: &mut ActivePlayer) -> Result<(), S
 
     let x = ((mx << 6) + lx) as u16;
     let z = ((mz << 6) + lz) as u16;
-    active.tele_jump(CoordGrid::new(x, level as u8, z));
+    active.tele(CoordGrid::new(x, level as u8, z), true);
     Ok(())
 }
 

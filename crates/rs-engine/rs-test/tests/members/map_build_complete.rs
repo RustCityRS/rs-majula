@@ -62,14 +62,14 @@ fn load_delay_waits_for_the_scene_and_bounds_a_missing_acknowledgement() {
             engine
                 .get_player_mut(pid)
                 .unwrap()
-                .telejump(CoordGrid::new(3223, 0, 3218));
+                .tele(CoordGrid::new(3223, 0, 3218), true);
             wait_for_map(engine, &client);
             assert!(!waiting(engine, &client));
 
             engine
                 .get_player_mut(pid)
                 .unwrap()
-                .telejump(CoordGrid::new(3200, 0, 3420));
+                .tele(CoordGrid::new(3200, 0, 3420), true);
             wait_for_map(engine, &client);
             assert!(waiting(engine, &client));
             client.send(ClientProt::MapBuildComplete, &[]);
@@ -90,7 +90,7 @@ fn load_delay_waits_for_the_scene_and_bounds_a_missing_acknowledgement() {
                 .harness_region_set(region, 0, 1, 1, source, 0)
                 .unwrap();
             let destination = engine.harness_region_coord(region, 0, 10, 10).unwrap();
-            engine.get_player_mut(pid).unwrap().telejump(destination);
+            engine.get_player_mut(pid).unwrap().tele(destination, true);
             wait_for_map(engine, &client);
             let packets = tick(engine, &mut client);
             assert!(

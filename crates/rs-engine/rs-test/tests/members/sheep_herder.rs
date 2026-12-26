@@ -862,7 +862,7 @@ fn set_up(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, at: Tile, f
         engine
             .get_npc_mut(nid)
             .expect("the sheep")
-            .tele(CoordGrid::new(at.0, 0, at.1));
+            .tele(CoordGrid::new(at.0, 0, at.1), false);
         // Standing, as it does before a prod: an idle sheep this far from home would wander back.
         let sheep = &mut engine.get_npc_mut(nid).unwrap().npc;
         sheep.interaction.target_op = Some(NpcMode::None as u8);

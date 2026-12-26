@@ -1,4 +1,4 @@
-#[cfg(since_530)]
+#[cfg(since_291)]
 use crate::engine::ScriptPlayer;
 use crate::engine::{ScriptEngine, ScriptNpc, engine, engine_mut};
 use crate::iterators::NpcIteratorState;
@@ -15,13 +15,9 @@ use crate::{ScriptError, active_npc, handlers, none};
 use crate::{active_npc_mut, iterators};
 use rs_grid::CoordGrid;
 use rs_pack::ParamValue;
-#[cfg(since_530)]
-use rs_pack::types::MultiVar;
 use rs_pack::types::{HuntCheckVis, NpcMode};
 #[cfg(since_530)]
 use rs_util::Pid;
-#[cfg(since_530)]
-use rs_util::bits::getbit_range;
 use rs_util::{Nid, NpcUid};
 use rs_ver::TypeId;
 use runec::opcodes::*;
@@ -35,7 +31,7 @@ use runec::opcodes::*;
 /// - **Lifecycle:** `NPC_ADD`, `NPC_DEL`, `NPC_CHANGETYPE`, `NPC_CHANGETYPE_KEEPALL`
 /// - **Identity / state:** `NPC_UID`, `NPC_TYPE`, `NPC_NAME`, `NPC_CATEGORY`,
 ///   `NPC_COORD`, `NPC_STAT`, `NPC_HASOP`, `NPC_GETMODE`, `NPC_RANGE`
-/// - **Movement:** `NPC_WALK`, `NPC_TELE`, `NPC_FACESQUARE`, `NPC_ARRIVEDELAY`
+/// - **Movement:** `NPC_WALK`, `NPC_RUN`, `NPC_TELE`, `NPC_TELEJUMP`, `NPC_FACESQUARE`, `NPC_ARRIVEDELAY`
 /// - **Combat:** `NPC_ANIM`, `NPC_DAMAGE`, `NPC_HEROPOINTS`, `NPC_SAY`, `PROJANIM_NPC`,
 ///   `NPC_PROJANIM_HALFSQ` (647)
 /// - **AI / behavior:** `NPC_SETMODE`, `NPC_SETHUNT`, `NPC_SETHUNTMODE`,
@@ -346,11 +342,16 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
                 .npcs()
                 .get_by_id(npc.uid().id())
                 .ok_or(ScriptError::NpcNotFound(npc.uid().id().int()))?;
+            #[cfg(since_291)]
+            let Some(npc_type) = shown_npc_type::<E>(s, npc_type) else {
+                s.push_int(0);
+                return Ok(());
+            };
             let has = npc_type
                 .op
                 .as_ref()
-                .and_then(|ops| ops.get((op - 1) as usize))
-                .is_some_and(|o| o.is_some());
+                .and_then(|ops| ops.get(op.wrapping_sub(1) as usize))
+                .is_some_and(Option::is_some);
             s.push_int(has as i32);
         });
 
@@ -425,32 +426,8 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
                 .npcs()
                 .get_by_id(npc.uid().id())
                 .ok_or(ScriptError::NpcNotFound(npc.uid().id().int()))?;
-            // A 2011 multi-npc (npc_9359, Sir Prysin) has no name of its own:
-            // it is named as the type the active player's var shows, as the
-            // client names it.
-            #[cfg(since_530)]
-            let npc_type = match (npc_type.multinpc.is_some(), get_active_player::<E>(s, false)) {
-                (true, Ok(player)) => {
-                    use crate::engine::ScriptPlayer as _;
-                    let value = match npc_type.multivar {
-                        Some(MultiVar::VarpBit(id)) => engine::<E>()
-                            .varpbits()
-                            .get_by_id(id)
-                            .map(|v| {
-                                let base = player.get_var(v.basevar).as_int();
-                                getbit_range(base, v.start_bit as i32, v.end_bit as i32)
-                            })
-                            .unwrap_or(-1),
-                        Some(MultiVar::Varp(id)) => player.get_var(id.g2()).as_int(),
-                        None => -1,
-                    };
-                    npc_type
-                        .multi_npc(value)
-                        .and_then(|id| engine::<E>().npcs().get_by_id(id))
-                        .unwrap_or(npc_type)
-                }
-                _ => npc_type,
-            };
+            #[cfg(since_291)]
+            let npc_type = shown_npc_type::<E>(s, npc_type).unwrap_or(npc_type);
             s.push_string(npc_type.name.as_deref().unwrap_or(&npc_type.debugname));
         });
 
@@ -630,7 +607,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         active_npc_mut!(m, NPC_TELE => |s, npc| {
             let coord = pop_coord(s)?;
             if region_allows::<E>(s, npc.coord(), coord) {
-                npc.tele(coord);
+                npc.teleport(coord, false);
             }
         });
 
@@ -649,22 +626,6 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         // https://x.com/JagexAsh/status/1780932943038345562
         active_npc_mut!(m, NPC_WALK => |s, npc| {
             npc.walk(pop_coord(s)?);
-        });
-
-        // 2552 (647). No source names Jagex's command for a running npc; this is P_RUN's
-        // shape for an npc.
-        #[cfg(since_530)]
-        active_npc_mut!(m, NPC_RUN => |s, npc| {
-            npc.run(s.pop_int_as::<u8>()?);
-        });
-
-        // 2553
-        #[cfg(since_530)]
-        active_npc!(m, NPC_GETMULTINPC => |s, npc| {
-            require_active_player(s)?;
-            let id = npc.uid().id();
-            let shown = get_active_player::<E>(s, false)?.shown_npc(id);
-            s.push_int(shown.unwrap_or(id).int());
         });
 
         // 2545
@@ -783,6 +744,28 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
             #[cfg(before_647)]
             let source = None;
             npc.queue_named(script, delay, args, source);
+        });
+
+        // 2552
+        active_npc_mut!(m, NPC_RUN => |s, npc| {
+            npc.run(s.pop_int_as::<u8>()?);
+        });
+
+        // 2553
+        #[cfg(since_291)]
+        active_npc!(m, NPC_GETMULTINPC => |s, npc| {
+            require_active_player(s)?;
+            let id = npc.uid().id();
+            let shown = get_active_player::<E>(s, false)?.shown_npc(id);
+            s.push_int(shown.unwrap_or(id).int());
+        });
+
+        // 2554
+        active_npc_mut!(m, NPC_TELEJUMP => |s, npc| {
+            let coord = pop_coord(s)?;
+            if region_allows::<E>(s, npc.coord(), coord) {
+                npc.teleport(coord, true);
+            }
         });
     }
 }

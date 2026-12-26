@@ -717,7 +717,7 @@ impl LocTypeRaw {
     #[cfg(since_289)]
     fn decode_multiloc(&mut self, buf: &mut Packet, has_default: bool) {
         self.transform_varpbit = read_id(buf);
-        if cfg!(since_530) {
+        if cfg!(since_291) {
             self.transform_varp = read_id(buf);
         }
         let default = if has_default {

@@ -948,19 +948,15 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
                     .and_then(|ops| ops.get(op as usize - 1))
                     .is_some_and(Option::is_some)
             };
-            #[allow(unused_mut)]
-            let mut operable = has_op(loc_type);
-            // A loc that turns into another by a variable has no ops of its
-            // own: the ops are the shown loc's, which the client offers and
-            // `OPLOC` checks the same way (handlers/oploc.rs).
-            #[cfg(since_530)]
-            if !operable
-                && let Some(shown) = player
-                    .shown_loc(loc.id)
-                    .and_then(|id| engine::<E>().locs().get_by_id(id))
-            {
-                operable = has_op(shown);
-            }
+            // Match OPLOC. Hidden locs cannot be operated, and a visible
+            // transform may supply options that its base type lacks.
+            #[cfg(since_289)]
+            let Some(shown) = player.shown_loc(loc.id) else {
+                return Ok(());
+            };
+            let operable = has_op(loc_type);
+            #[cfg(since_289)]
+            let operable = operable || engine::<E>().locs().get_by_id(shown).is_some_and(has_op);
             if !operable {
                 return Ok(());
             }
@@ -989,6 +985,10 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
 
             let npc_uid = get_active_npc::<E>(s, s.int_operand() != 0)?.uid();
             let id = npc_uid.id();
+            #[cfg(since_291)]
+            let Some(id) = player.shown_npc(id) else {
+                return Ok(());
+            };
 
             let npc_type = engine::<E>()
                 .npcs()
@@ -1014,12 +1014,14 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
                 return Err(ScriptError::Runtime("opnpct: spell is null".into()));
             }
 
-            let nid = if s.int_operand() != 0 { s.active_npc2 } else { s.active_npc }
-                .ok_or_else(|| ScriptError::Runtime("no active_npc".into()))?
-                .nid();
+            let uid = get_active_npc::<E>(s, s.int_operand() != 0)?.uid();
+            #[cfg(since_291)]
+            if player.shown_npc(uid.id()).is_none() {
+                return Ok(());
+            }
 
             player.stopaction()?;
-            player.set_interaction_npc(nid, ServerTriggerType::ApNpcT as u8);
+            player.set_interaction_npc(uid.nid(), ServerTriggerType::ApNpcT as u8);
             player.set_interaction_spell(ComId::from_int(spell));
         });
 
@@ -1114,7 +1116,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         protected_active_player_mut!(m, P_TELEJUMP => |s, player| {
             let coord = pop_coord(s)?;
             if teleport_allowed::<E>(s, player, coord) {
-                player.telejump(coord);
+                player.tele(coord, true);
             }
         });
 
@@ -1124,7 +1126,7 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         protected_active_player_mut!(m, P_TELEPORT => |s, player| {
             let coord = pop_coord(s)?;
             if teleport_allowed::<E>(s, player, coord) {
-                player.teleport(coord);
+                player.tele(coord, false);
             }
         });
 

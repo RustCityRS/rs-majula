@@ -237,6 +237,18 @@ pub const EXPECTED_CRCS: &[Option<i32>] = &[
     Some(-1491954823),
 ];
 
+#[cfg(rev = "291")]
+pub const EXPECTED_CRCS: &[Option<i32>] = &[
+    Some(-564448443),
+    Some(1495940383),
+    Some(1498235731),
+    Some(151503439),
+    Some(1894035868),
+    Some(915347346),
+    Some(455063218),
+    Some(349434299),
+];
+
 #[cfg(rev = "530")]
 pub const EXPECTED_CRCS: &[Option<i32>] = &[
     Some(0x28f9dd35_u32 as i32), // [ 0] anims

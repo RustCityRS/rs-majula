@@ -166,7 +166,6 @@ pub trait ScriptEngine {
     /// Returns how many ticks the midi with `midi` id `id` lasts (from 530 a
     /// song's own id, or a jingle's plus `MIDI_JINGLE_BASE`), for `midi_length`
     /// and, from 530, the delay `midi_jingle` sends; `None` if no length is known.
-    #[cfg(since_244)]
     fn midi_tick_length(&self, id: i32) -> Option<u16>;
     /// Returns how many milliseconds the midi with `midi` id `id` lasts: the
     /// delay `midi_jingle` sends, which the client counts down 20 a cycle
@@ -344,7 +343,7 @@ pub trait ScriptEngine {
     ///
     /// # Arguments
     /// * `coord` - The packed coordinate where the object should appear.
-    /// * `item` - The object, its stack count and (from 647) its varobjs.
+    /// * `item` - The object, its stack count and (from 530) its varobjs.
     /// * `receiver` - Optional player who alone may see the object. `None`
     ///   makes it visible to everyone.
     /// * `duration` - The tick at which the object should be removed.
@@ -364,7 +363,7 @@ pub trait ScriptEngine {
     ///
     /// # Arguments
     /// * `coord` - The packed coordinate where the object should appear.
-    /// * `item` - The object, its stack count and (from 647) its varobjs.
+    /// * `item` - The object, its stack count and (from 530) its varobjs.
     /// * `receiver` - Optional player restricting visibility.
     /// * `duration` - The tick at which the object should be removed.
     /// * `delay` - The number of ticks to wait before the object becomes visible.
@@ -657,7 +656,6 @@ pub trait ScriptEngine {
     ///
     /// # Returns
     /// `true` if an active loc covers the coordinate.
-    #[cfg(since_274)]
     fn map_loc(&self, coord: CoordGrid) -> bool;
 
     /// Returns a mutable reference to the engine's random number generator.
@@ -1670,12 +1668,12 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
 
     /// The loc type `id` shows as to this player, picked by the variable of
     /// its multiloc. `None` when it shows as nothing.
-    #[cfg(since_530)]
+    #[cfg(since_289)]
     fn shown_loc(&self, id: TypeId) -> Option<TypeId>;
 
     /// The npc type `id` shows as to this player, picked by the variable of
     /// its multinpc. `None` when it shows as nothing.
-    #[cfg(since_530)]
+    #[cfg(since_291)]
     fn shown_npc(&self, id: TypeId) -> Option<TypeId>;
 
     /// Clears the player's pending action, if any.
@@ -1730,25 +1728,9 @@ pub trait ScriptPlayer: ScriptVars + ScriptInterface {
         self.mes("Invalid teleport!");
     }
 
-    /// Instantly moves the player to a coordinate without walking (no
-    /// intermediate tiles are processed).
-    ///
-    /// # Arguments
-    /// * `coord` - The packed destination coordinate.
-    ///
-    /// # Side Effects
-    /// Clears the waypoint queue and updates the player's zone membership.
-    fn telejump(&mut self, coord: CoordGrid);
-
-    /// Teleports the player to a coordinate, processing zone transitions.
-    ///
-    /// # Arguments
-    /// * `coord` - The packed destination coordinate.
-    ///
-    /// # Side Effects
-    /// Clears the waypoint queue, updates the player's zone membership, and
-    /// sends map reload data to the client if necessary.
-    fn teleport(&mut self, coord: CoordGrid);
+    /// Teleports the player, processing zone transitions. A jump forces
+    /// instant movement even when the destination is on the same level.
+    fn tele(&mut self, coord: CoordGrid, jump: bool);
 
     /// Plays an exact-move animation that linearly interpolates the player
     /// between two positions.
@@ -2301,10 +2283,11 @@ pub trait ScriptNpc {
     ///
     /// # Arguments
     /// * `coord` - The packed destination coordinate.
+    /// * `jump` - Force an instant move even on the same level.
     ///
     /// # Side Effects
     /// Updates the NPC's zone membership and collision map.
-    fn tele(&mut self, coord: CoordGrid);
+    fn teleport(&mut self, coord: CoordGrid, jump: bool);
 
     /// Makes the NPC face a specific tile.
     ///
@@ -2323,7 +2306,6 @@ pub trait ScriptNpc {
     ///
     /// # Arguments
     /// * `run` - 1 to run, anything else to walk.
-    #[cfg(since_530)]
     fn run(&mut self, run: u8);
 
     /// Sets the maximum hunt range for this NPC's AI.

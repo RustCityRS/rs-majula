@@ -338,9 +338,9 @@ impl ActiveNpc {
     /// # Side Effects
     /// * Sets `npc.pathing.coord` and marks `npc.pathing.tele = true` so the
     ///   info encoder transmits the NPC as removed then re-added.
-    /// * Sets `npc.jump = true` when changing levels.
-    pub fn tele(&mut self, coord: CoordGrid) {
-        match self.npc.pathing.teleport(coord) {
+    /// * Forces a jump when requested or when changing levels.
+    pub fn tele(&mut self, coord: CoordGrid, jump: bool) {
+        match self.npc.pathing.teleport(coord, jump) {
             None => {}
             Some((look_x, look_z)) => {
                 self.npc.info.focus(

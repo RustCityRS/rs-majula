@@ -428,12 +428,19 @@ impl UnpackedPacks {
 
     /// A config's name for an id another config refers to, if the name leads
     /// back to that id: registries can repeat a name.
-    #[cfg(since_530)]
+    #[cfg(since_289)]
     pub fn reference(&self, kind: &str, id: TypeId) -> String {
         if id.is_null() {
             return "null".to_owned();
         }
-        self.named_id(kind, id.raw())
+        #[cfg(before_530)]
+        {
+            entry_name(kind, id.raw(), self)
+        }
+        #[cfg(since_530)]
+        {
+            self.named_id(kind, id.raw())
+        }
     }
 
     /// As [`Self::reference`], for an id held as an `i32` where -1 is null.
@@ -677,7 +684,7 @@ fn recol_pair(
 
 /// The `multivar` line and a line per target. The last id is the default,
 /// printed when `has_default` says the record carries one.
-#[cfg(since_530)]
+#[cfg(since_289)]
 fn multi_lines(
     (code, key): (u8, &str),
     kind: &str,
@@ -958,18 +965,6 @@ fn seq_ref(id: TypeId, packs: &UnpackedPacks) -> String {
 #[cfg(before_530)]
 fn obj_ref(id: TypeId, packs: &UnpackedPacks) -> String {
     entry_name("obj", id.raw(), packs)
-}
-
-#[cfg(since_289)]
-#[cfg(before_530)]
-fn loc_ref(id: TypeId, packs: &UnpackedPacks) -> String {
-    entry_name("loc", id.raw(), packs)
-}
-
-#[cfg(since_289)]
-#[cfg(before_530)]
-fn varpbit_ref(id: TypeId, packs: &UnpackedPacks) -> String {
-    entry_name("varpbit", id.raw(), packs)
 }
 
 #[cfg(before_530)]

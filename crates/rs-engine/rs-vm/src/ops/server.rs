@@ -4,11 +4,9 @@ use crate::engine::{ScriptEngine, engine, engine_mut};
 use crate::register::OpsRegistry;
 use crate::session::EngineHost;
 use crate::state::ExecutionState;
-#[cfg(since_274)]
-use crate::util::midi_tick_length;
 #[cfg(since_530)]
 use crate::util::{halfsq, pop_projanim_tail};
-use crate::util::{pop_coord, pop_seq, pop_spotanim};
+use crate::util::{midi_tick_length, pop_coord, pop_seq, pop_spotanim};
 use crate::{handlers, none};
 use rs_grid::CoordGrid;
 #[cfg(since_530)]
@@ -276,7 +274,6 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         });
 
         // 1022
-        #[cfg(since_274)]
         none!(m, MIDI_LENGTH => |s| {
             let id = s.pop_int();
             let ticks = midi_tick_length::<E>(id)?;
@@ -284,7 +281,6 @@ pub fn build<E: ScriptEngine + 'static>() -> OpsRegistry<EngineHost<E>> {
         });
 
         // 1023
-        #[cfg(since_274)]
         none!(m, MAP_LOC => |s| {
             let coord = pop_coord(s)?;
             s.push_int(engine::<E>().map_loc(coord) as i32);
