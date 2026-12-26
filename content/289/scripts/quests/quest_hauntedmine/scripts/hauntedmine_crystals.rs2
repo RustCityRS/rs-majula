@@ -61,19 +61,20 @@ if (last_useitem = chisel) @hauntedmine_crystal_cut;
 mes("A chisel might be more suitable for cutting these fine crystals.");
 
 
-// message_game	type=spam, message='You carefully string the shard of crystal.'
-
 [opheldu,crystalshard_necklace_unstrung]
 if (last_useitem = ball_of_wool) {
-    inv_del(inv, ball_of_wool, 1);
-    inv_del(inv, crystalshard_necklace_unstrung, 1);
-    inv_add(inv, crystalshard_necklace, 1);
-    mes("You carefully string the shard of crystal.");
-    return;
+    @crystalshard_necklace_string;
 }
 ~displaymessage(^dm_default);
 
-// Tick 17325
+// message_game	type=spam, message='You carefully string the shard of crystal.'
+[label,crystalshard_necklace_string]
+inv_del(inv, ball_of_wool, 1);
+inv_del(inv, crystalshard_necklace_unstrung, 1);
+inv_add(inv, crystalshard_necklace, 1);
+mes("You carefully string the shard of crystal.");
+
+// Tick 17325	
 // oploc1_v2	id=largecrystals (4928), coord=(0_43_69_36_12)
 // varbit	id=date_milliseconds_past_minute (12391), old=303, new=895
 // varp_large	id=map_clock (3079), old=775896, new=775897
@@ -84,11 +85,11 @@ if (last_useitem = ball_of_wool) {
 // message_game	type=gamemessage, message='Congratulations, you've completed a quest: @q_mes@Haunted Mine</col>'
 // varp_small	id=disease (456), old=0, new=-50
 // varp_small	id=disease (456), old=-50, new=0
-// player_info
+// player_info	
 // idle	player=(index=957, name=tander dino, coord=(0_43_69_36_13))
 // sequence	id=human_pickuptable_walkmerge (9401), delay=5
 // update_inv_partial	com=-1:64209, id=inv (93)
-// objs
+// objs	
 // 	slot=26, id=crystalshard_necklace_unstrung (4082), count=1
 // runclientscript	id=script4517 (4517), types=[int, int, int], values=[0, 100, 25]
 // runclientscript	id=script4518 (4518), types=[int, int], values=[100, 100]
