@@ -39,19 +39,20 @@ against unmodified cache content.
 
 ## What's in the repo
 
-| Folder                              | What it is                                                                                                                          |
-|-------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| [`rs-engine/`](rs-engine/README.md) | The game engine and its sub-crates. Its README is the full technical write-up.                                                      |
-| [`rs-pack/`](rs-pack/README.md)     | The content and cache compiler. The server also runs it at startup.                                                                 |
-| `rs-protocol/`                      | The wire codec, with no game logic in it.                                                                                           |
-| `rs-server/`                        | The game server: startup, sockets, the web client's HTTP server and the terminal dashboard.                                         |
-| `rs-lobby/`                         | The 647 and 742 lobby engine, session lifecycle and LS2 runtime.                                                                    |
-| `rs-db/`                            | The database layer and its migrations.                                                                                              |
-| `rs-web/`                           | The website.                                                                                                                        |
-| `rs-console/`                       | The staff console, plus `api/`, the admin API it shares with the worlds and the website.                                            |
-| `rs-ver/`                           | Picks the game revision at build time.                                                                                              |
-| [`rs-ether/`](rs-ether/README.md)   | An Elixir sidecar for cross-world social features. It's a **git submodule**, and logins need it.                                    |
-| `content/`, `.keys/`, `public/`     | Game content (packed at startup), the RSA key pairs (`classic/` for 225-530, `js5/` for 647 and 742) and the clients. All included. |
+| Folder                                            | What it is                                                                                                                          |
+|---------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| [`crates/rs-engine/`](crates/rs-engine/README.md) | The game engine and its sub-crates. Its README is the full technical write-up.                                                      |
+| [`crates/rs-pack/`](crates/rs-pack/README.md)     | The content and cache compiler. The server also runs it at startup.                                                                 |
+| `crates/rs-protocol/`                             | The wire codec, with no game logic in it.                                                                                           |
+| `crates/rs-server/`                               | The game server: startup, sockets, the web client's HTTP server and the terminal dashboard.                                         |
+| `crates/rs-lobby/`                                | The 647 and 742 lobby engine, session lifecycle and LS2 runtime.                                                                    |
+| `crates/rs-funorb/`                               | The FunOrb server and session handling.                                                                                             |
+| `crates/rs-db/`                                   | The database layer and its migrations.                                                                                              |
+| `crates/rs-web/`                                  | The website, templates, public files and local world list.                                                                          |
+| `crates/rs-console/`                              | The staff console, plus `api/`, the admin API it shares with the worlds and the website.                                            |
+| `crates/rs-ver/`                                  | Picks the game revision at build time.                                                                                              |
+| [`rs-ether/`](rs-ether/README.md)                 | An Elixir sidecar for cross-world social features. It's a **git submodule**, and logins need it.                                    |
+| `content/`, `.keys/`, `public/`                   | Game content (packed at startup), the RSA key pairs (`classic/` for 225-530, `js5/` for 647 and 742) and the clients. All included. |
 
 ----
 

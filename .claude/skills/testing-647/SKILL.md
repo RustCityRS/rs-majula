@@ -5,7 +5,7 @@ description: Test rev-647 content and engine changes - red-then-green rs-test ca
 
 # Testing at 647
 
-## A headless case (rs-engine/rs-test/tests/members/<area>.rs)
+## A headless case (crates/rs-engine/rs-test/tests/members/<area>.rs)
 
 rs-test has two test binaries, one per kind of world: `tests/members/` (a members' world) and
 `tests/free/` (a free-to-play one, as World 1 runs). A suite is a module of its binary's

@@ -1,32 +1,32 @@
 [workspace]
 members = [
-    "rs-engine",
-    "rs-lobby",
-    "rs-funorb",
-    "rs-engine/rs-cam",
-    "rs-engine/rs-datastruct",
-    "rs-engine/rs-inv",
-    "rs-engine/rs-vm",
-    "rs-engine/rs-util",
-    "rs-engine/rs-entity",
-    "rs-engine/rs-zone",
-    "rs-engine/rs-grid",
-    "rs-engine/rs-var",
-    "rs-engine/rs-queue",
-    "rs-engine/rs-hero",
-    "rs-engine/rs-info",
-    "rs-engine/rs-timer",
-    "rs-engine/rs-stat",
-    "rs-console",
-    "rs-console/api",
-    "rs-db",
-    "rs-engine/rs-test",
-    "rs-pack",
-    "rs-protocol",
-    "rs-protocol/macros",
-    "rs-server",
-    "rs-web",
-    "rs-ver",
+    "crates/rs-engine",
+    "crates/rs-lobby",
+    "crates/rs-funorb",
+    "crates/rs-engine/rs-cam",
+    "crates/rs-engine/rs-datastruct",
+    "crates/rs-engine/rs-inv",
+    "crates/rs-engine/rs-vm",
+    "crates/rs-engine/rs-util",
+    "crates/rs-engine/rs-entity",
+    "crates/rs-engine/rs-zone",
+    "crates/rs-engine/rs-grid",
+    "crates/rs-engine/rs-var",
+    "crates/rs-engine/rs-queue",
+    "crates/rs-engine/rs-hero",
+    "crates/rs-engine/rs-info",
+    "crates/rs-engine/rs-timer",
+    "crates/rs-engine/rs-stat",
+    "crates/rs-console",
+    "crates/rs-console/api",
+    "crates/rs-db",
+    "crates/rs-engine/rs-test",
+    "crates/rs-pack",
+    "crates/rs-protocol",
+    "crates/rs-protocol/macros",
+    "crates/rs-server",
+    "crates/rs-web",
+    "crates/rs-ver",
 ]
 resolver = "2"
 
@@ -108,29 +108,29 @@ flate2 = "1"
 zstd = "0.14"
 
 # Internal crates
-rs-protocol = { path = "rs-protocol" }
-rs-funorb = { path = "rs-funorb" }
-rs-protocol-macros = { path = "rs-protocol/macros" }
-rs-cam = { path = "rs-engine/rs-cam" }
-rs-datastruct = { path = "rs-engine/rs-datastruct" }
-rs-engine = { path = "rs-engine" }
-rs-lobby = { path = "rs-lobby" }
-rs-grid = { path = "rs-engine/rs-grid" }
-rs-vm = { path = "rs-engine/rs-vm" }
-rs-inv = { path = "rs-engine/rs-inv" }
-rs-util = { path = "rs-engine/rs-util" }
-rs-entity = { path = "rs-engine/rs-entity" }
-rs-zone = { path = "rs-engine/rs-zone" }
-rs-var = { path = "rs-engine/rs-var" }
-rs-queue = { path = "rs-engine/rs-queue" }
-rs-hero = { path = "rs-engine/rs-hero" }
-rs-info = { path = "rs-engine/rs-info" }
-rs-timer = { path = "rs-engine/rs-timer" }
-rs-stat = { path = "rs-engine/rs-stat" }
-rs-pack = { path = "rs-pack" }
-rs-db = { path = "rs-db" }
-rs-admin-api = { path = "rs-console/api" }
-rs-ver = { path = "rs-ver" }
+rs-protocol = { path = "crates/rs-protocol" }
+rs-funorb = { path = "crates/rs-funorb" }
+rs-protocol-macros = { path = "crates/rs-protocol/macros" }
+rs-cam = { path = "crates/rs-engine/rs-cam" }
+rs-datastruct = { path = "crates/rs-engine/rs-datastruct" }
+rs-engine = { path = "crates/rs-engine" }
+rs-lobby = { path = "crates/rs-lobby" }
+rs-grid = { path = "crates/rs-engine/rs-grid" }
+rs-vm = { path = "crates/rs-engine/rs-vm" }
+rs-inv = { path = "crates/rs-engine/rs-inv" }
+rs-util = { path = "crates/rs-engine/rs-util" }
+rs-entity = { path = "crates/rs-engine/rs-entity" }
+rs-zone = { path = "crates/rs-engine/rs-zone" }
+rs-var = { path = "crates/rs-engine/rs-var" }
+rs-queue = { path = "crates/rs-engine/rs-queue" }
+rs-hero = { path = "crates/rs-engine/rs-hero" }
+rs-info = { path = "crates/rs-engine/rs-info" }
+rs-timer = { path = "crates/rs-engine/rs-timer" }
+rs-stat = { path = "crates/rs-engine/rs-stat" }
+rs-pack = { path = "crates/rs-pack" }
+rs-db = { path = "crates/rs-db" }
+rs-admin-api = { path = "crates/rs-console/api" }
+rs-ver = { path = "crates/rs-ver" }
 
 [workspace.lints]
 rust.unused_must_use = "deny"
