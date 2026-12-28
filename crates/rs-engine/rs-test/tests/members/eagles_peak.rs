@@ -812,7 +812,8 @@ fn the_silver_feather_trail_and_the_kebbit() {
         }
         assert!(npc(engine, &client, "eaglepeak_uber_kebbit").is_none(), "the kebbit is beaten");
         settle(engine, &mut client, 6);
-        // Its silver feather lies where it fell.
+        // Its silver feather lies where it fell, the killer's own drop.
+        let mine = Some(rs_util::base37::to_userhash("ep_silver"));
         let feather = id(engine, "obj", "eaglepeak_crystal_feather2");
         let (px, plevel, pz) = at(engine, &client);
         let mut spot = None;
@@ -821,7 +822,7 @@ fn the_silver_feather_trail_and_the_kebbit() {
                 if engine
                     .zones
                     .zone(x, plevel, z)
-                    .is_some_and(|zone| zone.get_obj(x, z, feather, None).is_some())
+                    .is_some_and(|zone| zone.get_obj(x, z, feather, mine).is_some())
                 {
                     spot = Some((x, z));
                 }
@@ -830,7 +831,7 @@ fn the_silver_feather_trail_and_the_kebbit() {
         let (fx, fz) = spot.expect("the silver feather lies where the kebbit fell");
         let bones = id(engine, "obj", "bones");
         assert!(
-            engine.zones.zone(fx, plevel, fz).is_some_and(|zone| zone.get_obj(fx, fz, bones, None).is_some()),
+            engine.zones.zone(fx, plevel, fz).is_some_and(|zone| zone.get_obj(fx, fz, bones, mine).is_some()),
             "its bones"
         );
         // Fought once only: the opening brings no second kebbit, and gives the silver feather to
