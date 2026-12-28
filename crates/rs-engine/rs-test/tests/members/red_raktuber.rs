@@ -989,3 +989,147 @@ fn leaving_the_war_room_throws_the_player_out_to_larry() {
         no_errors(engine);
     });
 }
+
+// Part 4: Noodle and the id card, the filing room's telegram, Larry. 80, 85, 90, 95 and 100 are
+// unsourced stage numbers inside the cache's multinpc ranges (Noodle 85-120, Yanille 100-125).
+const PRACTISED: i32 = 80;
+const SUB_ASKED: i32 = 85;
+const NOODLE_ID: i32 = 90;
+const TELEGRAM_TAKEN: i32 = 95;
+const TELEGRAM_SHOWN: i32 = 100;
+
+const NOODLE: &str = "peng_rak_multi_noodle";
+const AGENT: &str = "peng_rak_telegram_guard";
+const FILING_DOOR: (&str, u16, u16) = ("peng_base_door_telegram", 2662, 10383);
+const SORTING_TABLE: (&str, u16, u16) = ("peng_rak_sorting_table", 2676, 10378);
+const AT_TABLE: (u16, u16) = (2676, 10379);
+
+#[test]
+fn larry_wants_the_submarine_found() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_where", PRACTISED, true);
+        let t = talk_at(engine, &mut client, LARRY_ICE, 1, &["No."]);
+        says(
+            &t,
+            &[
+                "How are we doing? Have you found out more about the submarine?",
+                "Maybe that rather ill spoken penguin would know.",
+                "I think you mean Noodle.",
+                "Well, let's get on with it, then. Are you ready to be a penguin?",
+            ],
+        );
+        assert_eq!(stage(engine, &client), SUB_ASKED);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn noodle_trades_an_id_card_for_a_favour() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_noodle", SUB_ASKED, true);
+        let t = talk_at(engine, &mut client, NOODLE, 1, &[]);
+        says(&t, &["I can't speak to the penguins when I'm not in my disguise."]);
+        suit_up_in_lair(engine, &client);
+        let t = talk_at(engine, &mut client, NOODLE, 1, &["Yes."]);
+        says(
+            &t,
+            &[
+                "Wotcha! Wha' u bin up to?",
+                "Still wanna deal?",
+                "Yes. I'll make that deal with you.",
+                "Propa! 'hen here's yur ID. Ya dinna git it from me.",
+                "Noodle hands you an ID card.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "inv", "peng_rak_id"), 1);
+        assert_eq!(stage(engine, &client), NOODLE_ID);
+        let t = talk_at(engine, &mut client, NOODLE, 1, &[]);
+        says(&t, &["Use yer ID to git in"]);
+        inv_mut(engine, &client, "inv").remove_all(obj_id(engine, "peng_rak_id"));
+        let t = talk_at(engine, &mut client, NOODLE, 1, &[]);
+        says(&t, &["Oi, you be mor' carful next time."]);
+        assert_eq!(held(engine, &client, "inv", "peng_rak_id"), 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_agent_wants_an_id_before_the_filing_room() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_agent", SUB_ASKED, true);
+        suit_up_in_lair(engine, &client);
+        let t = talk(engine, &mut client, AGENT, &[]);
+        says(&t, &["I'm afraid no one is permitted to pass, comrade."]);
+        set_low_byte(engine, &client, "peng_rak_main", NOODLE_ID);
+        let t = use_loc(engine, &mut client, FILING_DOOR, Some((2662, 10383)));
+        says(&t, &["No ID, no entry."]);
+        assert_eq!(player_at(engine, &client), (2662, 10383));
+        give(engine, &client, 0, "peng_rak_id");
+        let t = use_loc(engine, &mut client, FILING_DOOR, Some((2662, 10383)));
+        says(&t, &["You show the penguin your ID.", "You are permitted to pass, comrade."]);
+        assert_eq!(player_at(engine, &client), (2663, 10383));
+        use_loc(engine, &mut client, FILING_DOOR, Some((2663, 10383)));
+        assert_eq!(player_at(engine, &client), (2662, 10383));
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_sorting_table_holds_the_telegram() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_table", NOODLE_ID, true);
+        suit_up_in_lair(engine, &client);
+        use_loc(engine, &mut client, SORTING_TABLE, Some(AT_TABLE));
+        assert_eq!(held(engine, &client, "inv", "peng_rak_telegram"), 1);
+        assert_eq!(stage(engine, &client), TELEGRAM_TAKEN);
+        client.if_button(1, rs_test::names::com("peng_rak_telegram:com_13"), 0xFFFF, TypeId::NULL);
+        let t = converse(engine, &mut client, &[], 40);
+        says(&t, &["I'd better get out of here and go show Larry what I've found."]);
+        let t = use_loc(engine, &mut client, SORTING_TABLE, Some(AT_TABLE));
+        says(&t, &["I already have the important telegram."]);
+        inv_mut(engine, &client, "inv").remove_all(obj_id(engine, "peng_rak_telegram"));
+        let t = use_loc(engine, &mut client, SORTING_TABLE, Some(AT_TABLE));
+        says(&t, &["Good thing the penguins made copies of the telegram."]);
+        assert_eq!(held(engine, &client, "inv", "peng_rak_telegram"), 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn logging_out_in_the_filing_room_loses_the_telegram() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_relog", TELEGRAM_TAKEN, true);
+        give(engine, &client, 0, "peng_rak_telegram");
+        engine.harness_telejump(client.pid, AT_TABLE.0, 0, AT_TABLE.1);
+        settle(engine, &mut client, 8);
+        let mut client = engine.harness_relog(client.pid, "rak_relog").expect("relog");
+        settle(engine, &mut client, 10);
+        assert_eq!(held(engine, &client, "inv", "peng_rak_telegram"), 0);
+        assert_eq!(player_at(engine, &client), (2655, 10406));
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn larry_reads_the_telegram_and_heads_for_yanille() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_show", TELEGRAM_TAKEN, true);
+        let t = talk_at(engine, &mut client, LARRY_ICE, 1, &[]);
+        says(&t, &["Really? Let me see it!", "I don't seem to have it with me."]);
+        assert_eq!(stage(engine, &client), TELEGRAM_TAKEN);
+        give(engine, &client, 0, "peng_rak_telegram");
+        let t = talk_at(engine, &mut client, LARRY_ICE, 1, &[]);
+        says(&t, &["You hand Larry the telegram.", "meet me on the coast east of Yanille!"]);
+        assert_eq!(held(engine, &client, "inv", "peng_rak_telegram"), 0);
+        assert_eq!(stage(engine, &client), TELEGRAM_SHOWN);
+        let t = talk_at(engine, &mut client, LARRY_ICE, 1, &[]);
+        says(&t, &["meet me on the coast east of Yanille!"]);
+        no_errors(engine);
+    });
+}
