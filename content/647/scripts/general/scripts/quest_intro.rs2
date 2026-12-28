@@ -52,6 +52,7 @@ if (struct_param($quest, param_952) ! -1) {
     if_setgraphic(quest_intro:quest_icon, struct_param($quest, param_952));
 }
 // A struct without a picture (Olaf's Quest, cache struct_633, has none of param_948-952) shows none.
+// A quest whose struct carries no icon (Ghosts Ahoy's cache struct has no param_952) leaves the icon unset.
 if (struct_param($quest, param_952) ! null) {
     if_setgraphic(quest_intro:quest_icon, struct_param($quest, param_952));
 }
