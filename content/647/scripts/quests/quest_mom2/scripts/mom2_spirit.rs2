@@ -1,0 +1,160 @@
+// Missing My Mummy, restoring Senliten's spirit and shadow. Lines are the runescape.wiki
+// transcript's, what goes where the 2011 wiki's (Missing My Mummy, oldid 543328).
+
+// The spirit: praying at the five broken statues (Amascut's altar is not one of them). Once all five
+// are restored they recharge Prayer like altars.
+[oploc1,mom2_statue_god_apmeken_broken]
+if (~mom2_restoring = false | %varplayerbit_6151 = 1) {
+    ~mom2_statue_altar;
+    return;
+}
+%varplayerbit_6151 = 1;
+~mom2_restored_spirit;
+
+[oploc1,mom2_statue_god_crondis_broken]
+if (~mom2_restoring = false | %varplayerbit_6152 = 1) {
+    ~mom2_statue_altar;
+    return;
+}
+%varplayerbit_6152 = 1;
+~mom2_restored_spirit;
+
+[oploc1,mom2_statue_god_het_broken]
+if (~mom2_restoring = false | %varplayerbit_6153 = 1) {
+    ~mom2_statue_altar;
+    return;
+}
+%varplayerbit_6153 = 1;
+~mom2_restored_spirit;
+
+[oploc1,mom2_statue_god_scabaras_broken]
+if (~mom2_restoring = false | %varplayerbit_6154 = 1) {
+    ~mom2_statue_altar;
+    return;
+}
+%varplayerbit_6154 = 1;
+~mom2_restored_spirit;
+
+[oploc1,mom2_statue_god_icthlarin_broken]
+if (~mom2_restoring = false | %varplayerbit_6155 = 1) {
+    ~mom2_statue_altar;
+    return;
+}
+%varplayerbit_6155 = 1;
+~mom2_restored_spirit;
+
+[proc,mom2_spirit_count]()(int)
+return(calc(%varplayerbit_6151 + %varplayerbit_6152 + %varplayerbit_6153 + %varplayerbit_6154 + %varplayerbit_6155));
+
+[proc,mom2_restored_spirit]
+def_int $xp = 30000;
+switch_int (~mom2_spirit_count) {
+    case 1 : $xp = 2000;
+    case 2 : $xp = 3000;
+    case 3 : $xp = 10000;
+    case 4 : $xp = 20000;
+}
+anim(human_pray, 0);
+def_int $percent = ~mom2_restored_part;
+mes("Your actions have restored part of the mummy's spirit. She is now <tostring($percent)>% complete. You gain <tostring(divide($xp, 10))> Prayer experience.");
+stat_advance(prayer, $xp);
+
+[proc,mom2_statue_altar]
+if (~mom2_spirit_count < 5) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@pray_at_altar(stat_base(prayer));
+
+// The shadow: mom2_shadow_progress is odd after each kill and even after each sconce (the cache's
+// [proc,mom2_completion] counts (1 + progress) / 2 parts; at 9 the statue's hands burn).
+[zone,0_23_75_40_8]
+if (~mom2_restoring = true) {
+    ~mom2_spawn_shadow;
+}
+
+// The next shadow the player has to fight, if it isn't in the chamber already.
+[proc,mom2_spawn_shadow]
+def_npc $shadow = mom2_tumeken_none;
+switch_int (%mom2_shadow_progress) {
+    case 0 : $shadow = mom2_tumeken_none;
+    case 2 : $shadow = mom2_tumeken_south;
+    case 4 : $shadow = mom2_tumeken_north;
+    case 6 : $shadow = mom2_tumeken_west;
+    case 8 : $shadow = mom2_tumeken_east;
+    case default : return;
+}
+if (npc_find(0_23_75_41_12, $shadow, 10, ^vis_off) = false) {
+    npc_add(0_23_75_41_12, $shadow, 500);
+}
+
+[ai_queue3,mom2_tumeken_none] ~mom2_shadow_death(0);
+[ai_queue3,mom2_tumeken_south] ~mom2_shadow_death(2);
+[ai_queue3,mom2_tumeken_north] ~mom2_shadow_death(4);
+[ai_queue3,mom2_tumeken_west] ~mom2_shadow_death(6);
+[ai_queue3,mom2_tumeken_east] ~mom2_shadow_death(8);
+
+[proc,mom2_shadow_death](int $progress)
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    queue*(mom2_shadow_killed, 0)($progress);
+}
+
+[queue,mom2_shadow_killed](int $progress)
+if (~mom2_restoring = false | %mom2_shadow_progress ! $progress) {
+    return;
+}
+%mom2_shadow_progress = calc($progress + 1);
+def_int $percent = ~mom2_restored_part;
+def_string $lead = "Your actions have restored part of the mummy's shadow. She is now <tostring($percent)>% complete.";
+switch_int ($progress) {
+    case 0 :
+        mes("<$lead> You gain 300 Magic experience and feel a presence appear in the direction of the sarcophagus.");
+        stat_advance(magic, 3000);
+    case 2 :
+        mes("<$lead> You gain 600 Magic experience and feel a strengthening presence in the direction of the sarcophagus.");
+        stat_advance(magic, 6000);
+    case 4 :
+        mes("<$lead> You gain 900 Magic experience and the presence towards the sarcophagus feels more regal.");
+        stat_advance(magic, 9000);
+    case 6 :
+        mes("<$lead> You gain 1200 Magic experience and an ancient lament in your mind draws your attention to the sarcophagus.");
+        stat_advance(magic, 12000);
+    case 8 :
+        mes("<$lead> You gain 2000 Magic experience and know that the Pharaoh Queen wishes to talk with you by her sarcophagus.");
+        stat_advance(magic, 20000);
+        mes("The hands of Tumeken's image burst into dark flame");
+}
+
+// The sconces: south, north, west, east, at Magic 20, 25, 30 and 35, five fire runes each.
+[oploc1,mom2_dungeon_brasier_unlit]
+if (~mom2_restoring = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $due = 1;
+def_int $level = 20;
+switch_coord (loc_coord) {
+    case 0_23_75_43_16 :
+        $due = 3;
+        $level = 25;
+    case 0_23_75_39_12 :
+        $due = 5;
+        $level = 30;
+    case 0_23_75_47_12 :
+        $due = 7;
+        $level = 35;
+}
+if (%mom2_shadow_progress ! $due) {
+    mes("This brazier remains resolutely unlit. Perhaps another needs to be enchanted first?");
+    ~mom2_spawn_shadow;
+    return;
+}
+if (stat(magic) < $level | inv_total(inv, firerune) < 5) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, firerune, 5);
+%mom2_shadow_progress = calc($due + 1);
+mes("You concentrate the power of five fire runes into the brazier, igniting it using your Magic skill.");
+~mom2_spawn_shadow;
