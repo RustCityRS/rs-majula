@@ -1,0 +1,16 @@
+// Eagles' Peak (2011): quest config 149, 2 quest points, Hunter 27 (struct_547, cache 786).
+// Sources: T = the runescape.wiki transcript "Transcript:Eagles' Peak", revision 12242469 (31 Dec
+// 2014; later than May 2011, so a line may have changed since); C = cache 786.
+
+[proc,eagles_peak_set_progress](int $stage)
+%eaglepeak_quest = $stage;
+~send_quest_progress(^questlist_eagles_peak, %eaglepeak_quest, ^eagles_peak_complete);
+
+// 2011's: C: the reward quest points; 2500 Hunter xp is the 2011 wiki's alone (spec fact "reward").
+// No source found: the scroll's picture (the eagle cape is our pick) and zoom.
+[queue,eagles_peak_quest_complete]
+~eagles_peak_set_progress(^eagles_peak_complete);
+stat_advance(hunter, 25000);
+session_log(^log_adventure, "Quest complete: Eagles' Peak");
+~send_quest_complete2(^questlist_eagles_peak, hunting_eagle_cape, 250, ^eagles_peak_questpoints, "You have completed Eagles' Peak!", "2,500 Hunter XP.|Ability to capture ferrets|using box traps.|Access to the eagle|transport system.");
+if_settext(questscroll_ver3:quest_reward1_ver3, "2 Quest Points.");

@@ -1,0 +1,15 @@
+// The guard eagle in the cave (npc eaglepeak_eagle_guard, cache 786: Walk-past). The message is the
+// recording's (https://youtu.be/d08sC2PrwL0); the stumble and 0-20 life points are the 2011 wiki's.
+// No source found: the tiles the player lands on either side (our pick).
+[opnpc1,eaglepeak_eagle_guard]
+if (inv_getobj(worn, ^wearpos_back) = hunting_eagle_cape & inv_getobj(worn, ^wearpos_hat) = hunting_fake_beak) {
+    mes("You edge cautiously past the eagle; it doesn't seem to object.");
+    if (coordz(coord) < coordz(npc_coord)) {
+        p_teleport(3_31_77_23_29);
+    } else {
+        p_teleport(3_31_77_24_25);
+    }
+    return;
+}
+anim(eaglepeak_stumbleback, 0);
+~damage_self(randominc(20));

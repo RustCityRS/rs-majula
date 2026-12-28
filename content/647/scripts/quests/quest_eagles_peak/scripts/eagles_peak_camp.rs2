@@ -1,0 +1,50 @@
+// Eagles' Peak's camp, cave entrance and giant feathers (cache 786: locs eaglepeak_books_multi,
+// eaglepeak_new_cave_entrance(_open), eaglepeak_feather_pile; obj hunting_book_of_birds,
+// eaglepeak_metal_feather). Sources: W = the 2011 wiki quest page (oldid 530126, spec step-eagle-s-peak):
+// "Inspect the books on the ground and you will get a bird book in the inventory. Click on the book
+// and a metal feather falls out of the book ... Use the metal feather from the book to open the door."
+// No source found: any message these show (none are written), whether the feather is used up on the
+// door (it is kept), the books after the first (they give nothing more), and what Enter opens onto
+// beyond the cave's west end.
+
+// The books on the ground: the bird book, once the quest runs and while there is none in the pack.
+[oploc1,eaglepeak_books_multi]
+if (%eaglepeak_quest < ^eagles_peak_started | %eaglepeak_quest > ^eagles_peak_talk) {
+    return;
+}
+if (inv_total(inv, hunting_book_of_birds) > 0 | inv_total(inv, eaglepeak_metal_feather) > 0 | inv_freespace(inv) < 1) {
+    return;
+}
+inv_add(inv, hunting_book_of_birds, 1);
+
+// The bird book: the metal feather falls out.
+[opheld1,hunting_book_of_birds]
+if (%eaglepeak_quest < ^eagles_peak_started | %eaglepeak_quest > ^eagles_peak_talk) {
+    return;
+}
+if (inv_total(inv, eaglepeak_metal_feather) > 0 | inv_freespace(inv) < 1) {
+    return;
+}
+inv_add(inv, eaglepeak_metal_feather, 1);
+if (%eaglepeak_quest = ^eagles_peak_started) {
+    ~eagles_peak_set_progress(^eagles_peak_found_camp);
+}
+
+// The Rocky outcrop's hidden door: the metal feather opens it (the outcrop turns into the open cave
+// at stage 15, cache multiloc).
+[oplocu,eaglepeak_entrance_cave_multi]
+if (last_useitem = eaglepeak_metal_feather & %eaglepeak_quest = ^eagles_peak_found_camp) {
+    ~eagles_peak_set_progress(^eagles_peak_shout);
+}
+
+[oploc1,eaglepeak_entrance_cave_multi]
+if (%eaglepeak_quest >= ^eagles_peak_shout) {
+    p_telejump(^eagles_peak_cave_start);
+}
+
+// Giant feathers in the nest: one each take, they stay (No source found: a count or a respawn).
+[oploc1,eaglepeak_feather_pile]
+if (inv_freespace(inv) < 1 & inv_total(inv, hunting_eagle_feather) < 1) {
+    return;
+}
+inv_add(inv, hunting_eagle_feather, 1);

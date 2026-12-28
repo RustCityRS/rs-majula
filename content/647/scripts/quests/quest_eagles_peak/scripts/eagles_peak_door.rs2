@@ -1,0 +1,120 @@
+// The Eagle door (cache 786 locs eaglepeak_gate at l31_77 level 3 19,19 and eaglepeak_gate_mirror
+// 19,20, multivar eaglepeak_eagledoor_status = bits 15-17 of varp eaglepeak2) and the bronze feather's
+// room. W = the 2011 wiki quest page (oldid 530126, spec steps step-unlocking-the-eagle-door and
+// step-bronze-feather):
+// "You cannot open the door in this state. Three feathers (a bronze feather, a silver feather, and a
+// golden feather) are required to be able to open the door."
+// "West of the Eagle door is a tunnel. This leads to a room with a stone pedestal on which sits a
+// bronze feather. When a player attempts to take it, a net trap will lift it upwards. Only once the
+// net trap is holding the pedestal out of reach it is possible to operate the winches. Operate all
+// four winches in each of the corners, causing the net trap to break. The pedestal will fall down and
+// it is possible to take the bronze feather."
+// "Take the silver feather and put it in the door."
+// Cache: eaglepeak_crystal_feather1-3 are the bronze, silver and gold feathers (by their order),
+// eaglepeak_eagledoor_feather1-3 are bits 15, 16 and 17 of the door's status.
+// No source found: any message these show (none are written), whether the door takes its feather for
+// good (ours: it does, "put it in the door"), that the door needs no quest stage, how long the trap,
+// the lifted pedestal and the fallen pedestal stay before the room is reset, and the tile the
+// tunnel's Enter leads to (the exit and entrance tunnels are left out).
+
+// The three feathers go in the door: each sets its bit.
+[proc,eagles_peak_door_feather](obj $feather)
+if ($feather = eaglepeak_crystal_feather1 & %eaglepeak_eagledoor_feather1 = 0) {
+    inv_del(inv, eaglepeak_crystal_feather1, 1);
+    %eaglepeak_eagledoor_feather1 = 1;
+} else if ($feather = eaglepeak_crystal_feather2 & %eaglepeak_eagledoor_feather2 = 0) {
+    inv_del(inv, eaglepeak_crystal_feather2, 1);
+    %eaglepeak_eagledoor_feather2 = 1;
+} else if ($feather = eaglepeak_crystal_feather3 & %eaglepeak_eagledoor_feather3 = 0) {
+    inv_del(inv, eaglepeak_crystal_feather3, 1);
+    %eaglepeak_eagledoor_feather3 = 1;
+}
+
+// Open: all three bits set walks the player through (west to east or back), else it stays shut.
+[proc,eagles_peak_door_open]
+if (%eaglepeak_eagledoor_status < 7) {
+    return;
+}
+def_coord $dest = loc_coord;
+if (coordx(coord) >= coordx(loc_coord)) {
+    $dest = movecoord(loc_coord, -1, 0, 0);
+}
+p_teleport($dest);
+
+[oploc1,eaglepeak_gate]
+~eagles_peak_door_open;
+
+[oploc1,eaglepeak_gate_mirror]
+~eagles_peak_door_open;
+
+[oplocu,eaglepeak_gate]
+~eagles_peak_door_feather(last_useitem);
+
+[oplocu,eaglepeak_gate_mirror]
+~eagles_peak_door_feather(last_useitem);
+
+// The room's pedestal: not placed in the map, so entering the room's square puts it up (a placed loc
+// goes after its duration; the next entry puts it back).
+[mapzone,0_30_76]
+if (loc_find(^eagles_peak_trap_coord, eaglepeak_net_trap_inactive) = true) {
+    return;
+}
+if (loc_find(^eagles_peak_trap_coord, eaglepeak_net_trap_active) = true) {
+    return;
+}
+if (loc_find(^eagles_peak_trap_coord, eaglepeak_dungeon_pedestal_puzzle3) = true) {
+    return;
+}
+loc_add(^eagles_peak_trap_coord, eaglepeak_net_trap_inactive, 0, centrepiece_straight, 3000);
+
+// Taking the feather from the pedestal: the net trap lifts it (its animation's length: 146 client
+// ticks of 20ms, 5 game ticks).
+[oploc1,eaglepeak_net_trap_inactive]
+%eaglepeak_puzzle3_allwinches = 0;
+%eaglepeak_puzzle3_nettrap = 1;
+loc_change(eaglepeak_net_trap_trigger, 100);
+p_delay(5);
+if (loc_find(^eagles_peak_trap_coord, eaglepeak_net_trap_trigger) = true) {
+    loc_change(eaglepeak_net_trap_active, 300);
+}
+
+// A winch (animation 90 client ticks, 3 game ticks): only while the trap holds the pedestal up.
+[proc,eagles_peak_winch](int $bit)
+if (%eaglepeak_puzzle3_nettrap = 0 | loc_find(^eagles_peak_trap_coord, eaglepeak_net_trap_active) = false) {
+    return;
+}
+anim(eaglepeak_winch, 0);
+p_delay(3);
+%eaglepeak_puzzle3_allwinches = calc(%eaglepeak_puzzle3_allwinches | $bit);
+if (%eaglepeak_puzzle3_allwinches = 15 & loc_find(^eagles_peak_trap_coord, eaglepeak_net_trap_active) = true) {
+    // The net breaks and the pedestal falls (animation 136 client ticks, 5 game ticks).
+    loc_change(eaglepeak_net_trap_drop, 100);
+    p_delay(5);
+    if (loc_find(^eagles_peak_trap_coord, eaglepeak_net_trap_drop) = true) {
+        loc_change(eaglepeak_dungeon_pedestal_puzzle3, 100);
+    }
+}
+
+[oploc1,eaglepeak_winch1]
+~eagles_peak_winch(1);
+
+[oploc1,eaglepeak_winch2]
+~eagles_peak_winch(2);
+
+[oploc1,eaglepeak_winch3]
+~eagles_peak_winch(4);
+
+[oploc1,eaglepeak_winch4]
+~eagles_peak_winch(8);
+
+// The fallen pedestal gives the bronze feather (the first of the door's three).
+[oploc1,eaglepeak_dungeon_pedestal_puzzle3]
+if (%eaglepeak_puzzle3_allwinches < 15) {
+    return;
+}
+if (inv_total(inv, eaglepeak_crystal_feather1) > 0 | %eaglepeak_eagledoor_feather1 = 1 | inv_freespace(inv) < 1) {
+    return;
+}
+inv_add(inv, eaglepeak_crystal_feather1, 1);
+%eaglepeak_puzzle3_allwinches = 0;
+%eaglepeak_puzzle3_nettrap = 0;

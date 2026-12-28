@@ -421,6 +421,9 @@ if (%tog_juna_bowl >= ^tog_complete) {
 if (%motwl_main = ^motwl_complete) {
     $questpoints = add($questpoints, ^motwl_questpoints);
 }
+if (%eaglepeak_quest = ^eagles_peak_complete) {
+    $questpoints = add($questpoints, ^eagles_peak_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
