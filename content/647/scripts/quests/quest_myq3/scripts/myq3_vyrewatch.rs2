@@ -125,7 +125,8 @@ mes("The Vyrewatch nearly takes a chunk out of your neck!");
 ~chatplayer("<p,neutral>Send me to the mines!");
 ~chatnpc("<p,neutral>Very well...");
 %myq3_vampyre_mine_punish = 1;
-p_telejump(0_56_51_38_57);
+// UNSOURCED: the arrival tile in the mine, beside a guard.
+p_telejump(2_35_72_12_18);
 
 // UNSOURCED: the success chance; here the Thieving level in a hundred.
 [label,myq3_vyre_distract]

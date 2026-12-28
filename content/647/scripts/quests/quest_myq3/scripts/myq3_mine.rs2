@@ -1,0 +1,131 @@
+// The Darkness of Hallowvale: the Daeyalt mine under Meiyerditch, where the vyrewatch send
+// players who will not pay the blood tithe (map square 35_72, level 2).
+// Dialogue: the RuneScape Wiki transcript of the quest, "Daeyalt Mines" (revision 7537415,
+// 2013-03-08). Fifteen ores, then release: wiki "Meiyerditch mine" (revision 5073176,
+// 2011-12-21). 17.6 Mining experience and Mining 20: wiki "Daeyalt ore" (revision 4689438,
+// 2011-09-01). Prospect text: wiki "Daeyalt vein" (revision 3825736, 2011-01-30).
+// UNSOURCED (stand-ins): the arrival tile; a rock empties with a one in three chance (the
+// wiki says three ores a rock) and returns after 10 ticks; every full swing gives an ore;
+// using one ore on the cart loads all carried; no gems are mined here.
+
+[oploc1,area_sanguine_mine_minerocks_01] @myq3_mine_daeyalt;
+[oploc1,area_sanguine_mine_minerocks_02] @myq3_mine_daeyalt;
+[oploc1,area_sanguine_mine_minerocks_03] @myq3_mine_daeyalt;
+
+[oploc2,area_sanguine_mine_minerocks_01] @myq3_prospect_daeyalt;
+[oploc2,area_sanguine_mine_minerocks_02] @myq3_prospect_daeyalt;
+[oploc2,area_sanguine_mine_minerocks_03] @myq3_prospect_daeyalt;
+[oploc2,daeyalt_rocks_17965] @myq3_prospect_daeyalt;
+
+[label,myq3_prospect_daeyalt]
+mes("This rock contains some strange properties, none of which you're sure of.");
+
+[label,myq3_mine_daeyalt]
+if (inv_freespace(inv) < 1) {
+    anim(null, 0);
+    ~mesbox("Your inventory is too full to hold any more Daeyalt ore.");
+    return;
+}
+if (stat(mining) < 20) {
+    anim(null, 0);
+    ~mesbox("You need a Mining level of 20 to mine this rock.");
+    return;
+}
+def_obj $pickaxe = ~pickaxe_checker;
+if ($pickaxe = null) {
+    anim(null, 0);
+    ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
+    return;
+}
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + ~mining_pickaxe_rate($pickaxe));
+    anim(oc_param($pickaxe, mining_animation), 0);
+    mes("You swing your pick at the rock.");
+    p_oploc(1);
+    return;
+}
+if (%action_delay > map_clock) {
+    p_oploc(1);
+    return;
+}
+inv_add(inv, sang_jas_ore, 1);
+stat_advance(mining, 176);
+mes("You manage to mine some Daeyalt ore.");
+if (random(3) = 0) {
+    anim(null, 0);
+    loc_change(daeyalt_rocks_17965, 10);
+    return;
+}
+p_oploc(1);
+
+[oplocu,area_sanguine_minecart_multiloc]
+if (last_useitem ! sang_jas_ore) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $load = min(inv_total(inv, sang_jas_ore), calc(15 - %myq3_sang_punish_mining_cart));
+if ($load > 0) {
+    inv_del(inv, sang_jas_ore, $load);
+    %myq3_sang_punish_mining_cart = calc(%myq3_sang_punish_mining_cart + $load);
+}
+
+[opnpc1,juvinate_guard] @myq3_mine_guard;
+[opnpc1,juvinate_guard_4773] @myq3_mine_guard;
+
+[label,myq3_mine_guard]
+if (%myq3_vampyre_mine_punish = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>Hey! How do I get out of here?");
+~chatnpc("<p,neutral>When you've filled the mine cart, we'll think about it.");
+if (%myq3_sang_punish_mining_cart < 15) {
+    return;
+}
+~chatplayer("<p,neutral>But I've filled the mine cart.");
+~chatnpc("<p,neutral>Okay, I guess you can go then, food sack!");
+mes("The juvinate sends you back through the mines.");
+%myq3_vampyre_mine_punish = 0;
+%myq3_sang_punish_mining_cart = 0;
+// Beside the city ladder down to the mine.
+p_telejump(0_56_51_38_57);
+
+[opnpc1,myreque_pt3_miner1] @myq3_mine_miner;
+[opnpc1,myreque_pt3_miner2] @myq3_mine_miner;
+[opnpc1,myreque_pt3_miner3] @myq3_mine_miner;
+[opnpc1,myreque_pt3_miner4] @myq3_mine_miner;
+[opnpc1,myreque_pt3_miner5] @myq3_mine_miner;
+[opnpc1,myreque_pt3_miner6] @myq3_mine_miner;
+
+[label,myq3_mine_miner]
+~chatplayer("<p,neutral>Hello there.");
+~chatnpc("<p,neutral>Oh, hello, you must be new here.");
+@myq3_mine_miner_menu;
+
+[label,myq3_mine_miner_menu]
+@multi5("Where are we?", myq3_miner_where, "What do you do here?", myq3_miner_do, "How do you get out of here?", myq3_miner_out, "What is it that you're mining?", myq3_miner_ore, "Okay, thanks.", myq3_miner_bye);
+
+[label,myq3_miner_where]
+~chatplayer("<p,quiz>Where are we?");
+~chatnpc("<p,neutral>What, you can't tell from your surroundings that you're in a mine? You must have been hit hard on the head to not notice that.");
+@myq3_mine_miner_menu;
+
+[label,myq3_miner_do]
+~chatplayer("<p,quiz>What do you do here?");
+~chatnpc("<p,neutral>We're miners, perhaps that might give you a clue! We're forced to mine for those stinking vyres. Once we've filled the cart, they sometimes let us go back to Meiyerditch, but then we get tithed. Don't know if I prefer it in here or out there!");
+@myq3_mine_miner_menu;
+
+[label,myq3_miner_out]
+~chatplayer("<p,quiz>How do you get out of here?");
+~chatnpc("<p,neutral>They can't keep you in here forever because they have to tithe you, so once you've filled the cart they let you go. Takes about fifteen loads to get the cart filled.");
+@myq3_mine_miner_menu;
+
+[label,myq3_miner_ore]
+~chatplayer("<p,quiz>What is it that you're mining?");
+~chatnpc("<p,neutral>We're mining for daeyalt. Don't rightly know what it does - we don't ask too many questions - but I've been doing it since I was a kid. The carts keep getting filled, and they keep going along the tracks. Goes to some huge refinery place, it does - massive, like another city under the earth.");
+~chatplayer("<p,quiz>What? Have you seen this place?");
+~chatnpc("<p,neutral>Not myself, like, but other people I know of have seen it and they wouldn't lie!");
+~chatnpc_specific("Juvinate guard", juvinate_guard, "<p,angry>You two shut up and get back to work!");
+
+[label,myq3_miner_bye]
+~chatplayer("<p,neutral>Okay, thanks.");

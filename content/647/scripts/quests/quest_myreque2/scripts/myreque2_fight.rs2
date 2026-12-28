@@ -86,6 +86,11 @@ if (%myreque_2_quest >= ^myreque2_ivan_at_temple) {
 }
 
 [opnpc1,polmafi_ferdygris]
+// After The Darkness of Hallowvale (RuneScape Wiki transcript revision 7537415).
+if (%myq3_main_quest >= ^myq3_complete) {
+    ~chatnpc("<p,happy>Hey there, it's brilliant that you've been made up into a full member of the Myreque! Proud to know you <displayname>, I do hope we get to work together in the future! Keep up the good work, I'm sure Veliaf appreciates it.");
+    return;
+}
 if (%myreque_2_quest = ^myreque2_fight_won) {
     ~chatplayer("<p,neutral>Veliaf has asked me to ask you to go down to the new Burgh de Rott base.");
     ~chatnpc("<p,neutral>Don't worry, I'm just getting my stuff together before leaving, good luck with the trip to the temple.");
