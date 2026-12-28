@@ -188,7 +188,7 @@ fn mines(rocks: &[(u16, u16)], name: &str, ore: &str, level: u16, exp: i32, said
             let rock = live_rock(engine, &mut client, &[rock], live);
             let player = engine.harness_player_mut(client.pid).unwrap();
             for slot in 1..28 {
-                player.invs.get_mut(&inv).unwrap().delete(slot);
+                player.invs.get_mut(&inv).unwrap().remove(slot, u32::MAX);
             }
             let counter = player.vars.get(XP_COUNTER).as_int();
             engine.harness_telejump(client.pid, tile.0, 0, tile.1);
@@ -271,7 +271,7 @@ fn one_free_slot_drops_the_second_coal() {
             for slot in 1..27 {
                 player.invs.get_mut(&inv).unwrap().set(slot, logs, 1);
             }
-            player.invs.get_mut(&inv).unwrap().delete(27);
+            player.invs.get_mut(&inv).unwrap().remove(27, u32::MAX);
             engine.harness_telejump(client.pid, tile.0, 0, tile.1);
             client.op_loc(1, rock.0, rock.1, live);
             let mut said = Vec::new();
@@ -283,7 +283,7 @@ fn one_free_slot_drops_the_second_coal() {
                 }
             }
             if said.iter().any(|m| m == "You manage to mine two pieces of coal!") {
-                let me = engine.harness_player(client.pid).unwrap().uid.hash64();
+                let me = engine.harness_player(client.pid).unwrap().uid.username37();
                 assert_eq!(count(engine, &client, coal), 1);
                 assert!(
                     engine
