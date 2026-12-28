@@ -15,9 +15,9 @@ p_arrivedelay;
 
 [oploc1,lrc_exit_rope]
 p_arrivedelay;
-// STAND-IN: the landing tile and climb anim, beside the entrance rope (the tile
-// north of it is chasm) and the ladder's.
-~climb_ladder(0_47_153_3_39, true);
+// STAND-IN: the landing tile and climb anim, on the soil east of the rock the
+// entrance rope is tied to (the tiles around the rope are chasm) and the ladder's.
+~climb_ladder(0_47_153_6_39, true);
 
 // The rocks. A click while collapsed has no option (cache 786).
 [oploc1,mineral_deposit] @mining_firstswing(get_ore_concentrated);
