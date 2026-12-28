@@ -74,6 +74,11 @@ fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize, said: &mut V
         if tick % 5 == 0 {
             client.send(ClientProt::NoTimeout, &[]);
         }
+        // Waits for a rock outlast the no-input logout.
+        let clock = engine.clock;
+        if let Some(player) = engine.harness_player_mut(client.pid) {
+            player.last_active = clock;
+        }
         engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
@@ -314,8 +319,10 @@ fn the_ropes_go_down_and_back_up() {
         let up = loc_id(engine, "lrc_exit_rope");
         let top = at(47, 153, 4, 39);
         let bottom = at(57, 80, 3, 3);
+        // South of the exit rope: the rope's other neighbours are blocked floor.
+        let below = at(57, 80, 3, 2);
         let mut client = miner(engine, "lrcrope", 1);
-        for (rope, loc, to) in [(top, down, bottom), (bottom, up, at(47, 153, 3, 39))] {
+        for (rope, loc, to) in [(top, down, below), (bottom, up, at(47, 153, 3, 39))] {
             let mut landed = None;
             for tile in around((rope.0 - 1, rope.1 - 1))
                 .filter(|&(x, z)| x.abs_diff(rope.0) + z.abs_diff(rope.1) <= 1)
