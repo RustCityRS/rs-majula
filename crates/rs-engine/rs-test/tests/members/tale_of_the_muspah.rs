@@ -1087,7 +1087,7 @@ fn jhallan_is_entombed_and_the_quest_completed() {
             .invs
             .get_mut(&inv)
             .unwrap()
-            .remove(tail, 1);
+            .delete(tail, 1);
         assert_eq!(held(engine, &client, "mah1_trophy"), 0);
         travel(
             engine,

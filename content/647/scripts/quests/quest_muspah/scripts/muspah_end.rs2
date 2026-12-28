@@ -78,7 +78,7 @@ if (inv_total(inv, knife) = 0) {
 inv_del(inv, sapphire, 4);
 %mah1_perm2 = setbit(%mah1_perm2, ^muspah_bored_bit);
 ~muspah_sapphires_placed;
-npc_changetype(jhallan_7450);
+npc_changetype(jhallan_7450, ^max_32bit_int);
 
 [label,muspah_jhallan_enchant]
 if (inv_total(inv, waterrune) >= 4 & inv_total(inv, cosmicrune) >= 4) {
