@@ -8,6 +8,7 @@ use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::cache::varp::VarPlayerScope;
+use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use std::sync::Mutex;
@@ -20,7 +21,12 @@ fn varp_id(engine: &Engine, name: &str) -> rs_ver::TypeId {
 
 fn varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let id = varp_id(engine, name);
-    engine.harness_player(client.pid).unwrap().vars.get(id.g2()).as_int()
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(id.g2())
+        .as_int()
 }
 
 fn set_varp(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
@@ -140,9 +146,18 @@ fn brain_quest_pitch_starts_quest() {
             talk.texts
         );
         assert!(talk.unanswered.is_none(), "no menu: {:?}", talk.unanswered);
-        assert_eq!(varp(engine, &client, "brain_quest_var"), 10, "started: {:?}", talk.texts);
+        assert_eq!(
+            varp(engine, &client, "brain_quest_var"),
+            10,
+            "started: {:?}",
+            talk.texts
+        );
         assert_eq!(coord(engine, &client), (3785, 0, 2826), "Harmony landing");
-        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before, "script errors");
+        assert_eq!(
+            counters::get(&COUNTERS.script_errors),
+            errors_before,
+            "script errors"
+        );
     });
 }
 
@@ -154,10 +169,19 @@ fn brain_quest_return_visit_refusal() {
         let mut client = login(engine, "brain_return");
         set_varp(engine, &client, "brain_quest_var", 0);
         set_varp(engine, &client, "brain_extra_var", 1);
-        let talk = talk(engine, &mut client, "brain_tranquility", &["Oh, what a pity."]);
+        let talk = talk(
+            engine,
+            &mut client,
+            "brain_tranquility",
+            &["Oh, what a pity."],
+        );
         assert!(talk.said("...polish my runestones."), "{:?}", talk.texts);
         assert_eq!(varp(engine, &client, "brain_quest_var"), 0);
-        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before, "script errors");
+        assert_eq!(
+            counters::get(&COUNTERS.script_errors),
+            errors_before,
+            "script errors"
+        );
     });
 }
 
@@ -171,26 +195,64 @@ fn brain_quest_statue_and_broken_stairs() {
         jump(engine, &mut client, 3795, 0, 2846);
         let statue = (3795, 2844);
         let pull = use_loc(engine, &mut client, 1, "brain_statue_saradomin", statue);
-        tells(&pull, "You pull the statue, revealing the hole underneath...");
+        tells(
+            &pull,
+            "You pull the statue, revealing the hole underneath...",
+        );
         let down = use_loc(engine, &mut client, 1, "brain_statue_saradomin", statue);
         tells(&down, "You climb down into a dank, cramped cavern.");
         assert_eq!(coord(engine, &client), (3785, 0, 9254));
 
         jump(engine, &mut client, 3828, 1, 9254);
         let stairs = (3829, 9254);
-        let bare = use_loc(engine, &mut client, 1, "brain_underwater_stairs_multi", stairs);
-        tells(&bare, "You need a hammer, 10 nails and 4 normal planks to repair the broken stairs.");
+        let bare = use_loc(
+            engine,
+            &mut client,
+            1,
+            "brain_underwater_stairs_multi",
+            stairs,
+        );
+        tells(
+            &bare,
+            "You need a hammer, 10 nails and 4 normal planks to repair the broken stairs.",
+        );
         give(engine, &client, 0, "hammer", 1);
         give(engine, &client, 1, "nails", 10);
         for slot in 2..6 {
             give(engine, &client, slot, "woodplank", 1);
         }
-        let repair = use_loc(engine, &mut client, 1, "brain_underwater_stairs_multi", stairs);
+        let repair = use_loc(
+            engine,
+            &mut client,
+            1,
+            "brain_underwater_stairs_multi",
+            stairs,
+        );
         tells(&repair, "You repair the steps.");
-        assert_eq!((held(engine, &client, "nails"), held(engine, &client, "woodplank")), (0, 0));
-        use_loc(engine, &mut client, 2, "brain_underwater_stairs_multi", stairs);
-        assert_eq!(coord(engine, &client), (3828, 0, 9254), "down the repaired stairs");
-        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before, "script errors");
+        assert_eq!(
+            (
+                held(engine, &client, "nails"),
+                held(engine, &client, "woodplank")
+            ),
+            (0, 0)
+        );
+        use_loc(
+            engine,
+            &mut client,
+            2,
+            "brain_underwater_stairs_multi",
+            stairs,
+        );
+        assert_eq!(
+            coord(engine, &client),
+            (3828, 0, 9254),
+            "down the repaired stairs"
+        );
+        assert_eq!(
+            counters::get(&COUNTERS.script_errors),
+            errors_before,
+            "script errors"
+        );
     });
 }
 
@@ -210,7 +272,11 @@ fn brain_quest_gas_ward_talk_keeps_the_statue_bits() {
         );
         assert!(talk.said("you are not a brain surgeon"), "{:?}", talk.texts);
         assert_eq!(varp(engine, &client, "brain_extra_var_2"), (2 << 6) | 1);
-        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before, "script errors");
+        assert_eq!(
+            counters::get(&COUNTERS.script_errors),
+            errors_before,
+            "script errors"
+        );
     });
 }
 
@@ -222,10 +288,88 @@ fn brain_quest_ending_shows_the_recorded_scroll() {
         let mut client = login(engine, "brain_ending");
         set_varp(engine, &client, "brain_quest_var", 120);
         let talk = talk(engine, &mut client, "brain_island_tranquility", &[]);
-        assert!(talk.said("Here is a lamp blessed by Saradomin."), "{:?}", talk.texts);
+        assert!(
+            talk.said("Here is a lamp blessed by Saradomin."),
+            "{:?}",
+            talk.texts
+        );
         assert!(talk.said("2000 Construction XP and"), "{:?}", talk.texts);
         assert_eq!(varp(engine, &client, "brain_quest_var"), 130);
         assert_eq!(held(engine, &client, "brain_blessed_lamp"), 1);
-        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before, "script errors");
+        assert_eq!(
+            counters::get(&COUNTERS.script_errors),
+            errors_before,
+            "script errors"
+        );
+    });
+}
+
+#[test]
+fn brain_quest_keg_from_the_ship_blows_the_door() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors_before = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "brain_keg");
+        set_varp(engine, &client, "brain_quest_var", 80);
+        jump(engine, &mut client, 3803, 0, 2873);
+        use_loc(
+            engine,
+            &mut client,
+            1,
+            "brain_boat_loc_ladder_bottom",
+            (3802, 2873),
+        );
+        assert_eq!(
+            coord(engine, &client),
+            (3803, 1, 2873),
+            "up the ship's ladder"
+        );
+
+        let deck = engine
+            .cache
+            .objs
+            .get_by_debugname("brain_deck_gun_powder_barrel")
+            .unwrap()
+            .id;
+        client.op_obj(3, 3799, 2873, deck);
+        converse(engine, &mut client, &[], 20);
+        assert_eq!(
+            held(engine, &client, "brain_inv_gun_powder_barrel"),
+            1,
+            "keg taken"
+        );
+
+        jump(engine, &mut client, 3805, 0, 2842);
+        let door = engine
+            .cache
+            .locs
+            .get_by_debugname("brain_mon_entrance_door_multi")
+            .unwrap()
+            .id;
+        let keg = engine
+            .cache
+            .objs
+            .get_by_debugname("brain_inv_gun_powder_barrel")
+            .unwrap()
+            .id;
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let pack = engine
+            .harness_player(client.pid)
+            .unwrap()
+            .invs
+            .get(&inv)
+            .unwrap();
+        let slot = (0..28u16)
+            .find(|&s| pack.get(s).map(|i| i.obj) == Some(keg))
+            .expect("keg in the backpack");
+        client.op_loc_t(3805, 2844, door, BACKPACK, slot, keg);
+        let wedge = converse(engine, &mut client, &[], 20);
+        assert!(wedge.said("You wedge the barrel"), "{:?}", wedge.texts);
+        assert_eq!(held(engine, &client, "brain_inv_gun_powder_barrel"), 0);
+        assert_eq!(
+            counters::get(&COUNTERS.script_errors),
+            errors_before,
+            "script errors"
+        );
     });
 }

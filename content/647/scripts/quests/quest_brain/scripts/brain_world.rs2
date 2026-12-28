@@ -427,7 +427,6 @@ if (%brain_barrel_setup < 4) {
 mes("You can't open these doors any further without destroying the front of the building. However, you can walk through the hole quite easily.");
 
 // The fuse, from the ship's locker (recordings); no chat message for the keg, which is a ground obj with the client's Take.
-// No source found: the keg's tile, so no spawn places it.
 [oploc1,brain_boat_locker]
 if (%brain_quest_var ! ^brain_list_given | inv_total(inv, brain_fuse) > 0 | inv_freespace(inv) = 0) {
     ~displaymessage(^dm_default);
@@ -435,6 +434,25 @@ if (%brain_quest_var ! ^brain_list_given | inv_total(inv, brain_fuse) > 0 | inv_
 }
 inv_add(inv, brain_fuse, 1);
 mes("You take some fuse. It is in remarkably good shape.");
+
+// The keg is one level up from the locker (wiki "The Great Brain Robbery" oldid 4306063, 2011-05-22;
+// recording ZlWd60lbnd8, 7:22-7:26). The deck barrel becomes the one the door takes.
+[opobj3,brain_deck_gun_powder_barrel]
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space to hold that item.");
+    return;
+}
+obj_del;
+inv_add(inv, brain_inv_gun_powder_barrel, 1);
+
+// The ship's ladder. STAND-IN: the landing tile, beside the ladder.
+[oploc1,brain_boat_loc_ladder_bottom]
+p_arrivedelay;
+~climb_ladder(movecoord(loc_coord, 1, 1, 0), true);
+
+[oploc1,brain_boat_loc_ladder_top]
+p_arrivedelay;
+~climb_ladder(movecoord(loc_coord, 1, -1, 0), false);
 
 // Sorebones drop the equipment (wiki).
 [ai_queue3,brain_sawbones_1]
