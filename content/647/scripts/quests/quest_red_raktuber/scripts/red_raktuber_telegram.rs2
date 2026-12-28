@@ -1,0 +1,165 @@
+// Hunt for Red Raktuber, part 4: Noodle's ID card, the filing room, the telegram and Larry.
+// Dialogue wording is the later wiki's (Hunt for Red Raktuber transcript), not a 2011 source; the
+// route and the logout rule are the 2011 wiki's (oldid 537442). The office penguins do not catch
+// the player: no source found for how far or which way they see.
+
+[proc,rak_noodle](string $string)
+~chatnpc_specific("Noodle", peng_noodle, $string);
+
+[proc,rak_agent](string $string)
+~chatnpc_specific("Trainee KGP Agent", peng_rak_telegram_guard, $string);
+
+// Noodle, south-west of the avalanche.
+[opnpc1,peng_rak_multi_noodle]
+if (%peng_transmog ! 1) {
+    ~chatplayer("<p,neutral>I can't speak to the penguins when I'm not in my disguise.");
+} else if (%peng_rak_quest < ^red_raktuber_noodle_id) {
+    ~rak_noodle("<p,happy>Wotcha! Wha' u bin up to?");
+    ~chatplayer("<p,neutral>Oh, just some espionage here; some interrogation there.");
+    ~rak_noodle("<p,neutral>Wozza. Watcha need from me, then?");
+    ~chatplayer("<p,neutral>I need to find out the location of the submarine that's gone rogue. I was hoping you might have contacts on the inside.");
+    ~rak_noodle("<p,neutral>Aye, I do. Wha' you need to kno' tha' for?");
+    ~chatplayer("<p,neutral>I'm...trying to impress the Pescaling by finding it on my own. But I need more information.");
+    ~rak_noodle("<p,neutral>Oi, I see. Yas did me a gud deal last time. I s'pose I'd be willin to deal agin. I dun wan' much fur the info...");
+    ~chatplayer("<p,confused>Are you going to ask for really obscure items that will send me halfway across the world to get them, again?");
+    ~rak_noodle("<p,neutral>Nah, I dun need noffin like tha'. I'll mak' it eazy on ya. If I tell ye me info, ya owe the Fettuccine Mafia one favour. Me bruva, Alfredo, can call on yous whenevah he wants.");
+    ~rak_noodle("<p,neutral>Still wanna deal?");
+    ~chatplayer("<p,confused>What kind of favour are we talking about? You're not going to drag me off at some point to find you more tar are you?");
+    ~rak_noodle("<p,neutral>Nah, nuffin like dat. We won't call ya in onnit unless yer in de Motherland. Thas whure de Family iz based. I'm jus doin' deals on the outpost. We dun got no one in the human world to do deals, yet.");
+    def_int $choice = ~p_choice2_header("Yes.", 1, "No.", 2, "Are you willing to be in debt to the Mafia?");
+    if ($choice = 2) {
+        ~chatplayer("<p,neutral>No.");
+        return;
+    }
+    ~chatplayer("<p,neutral>Yes. I'll make that deal with you.");
+    ~rak_noodle("<p,happy>Reet. I kno' whure the info on the sub is kept. Thur's a room full a cubes wif penguins wanderin' round. They keep the info in the back-right room.");
+    ~rak_noodle("<p,neutral>I's can git u a ID to git in, bu' dunna cross thur paths. Yous get caught din. Nobod' supozedt to go in thur, but the guard's a bit thick.");
+    ~chatplayer("<p,happy>That's great, Noodle. Thanks for the help!");
+    ~rak_noodle("<p,happy>Propa! 'hen here's yur ID. Ya dinna git it from me.");
+    inv_add(inv, peng_rak_id, 1);
+    ~red_raktuber_set_progress(^red_raktuber_noodle_id);
+    ~objbox(peng_rak_id, "Noodle hands you an ID card.", 250, 0, 0);
+} else if (~obj_gettotal(peng_rak_id) = 0) {
+    ~chatplayer("<p,sad>I've lost the ID card you gave me. Could I have another?");
+    inv_add(inv, peng_rak_id, 1);
+    ~rak_noodle("<p,neutral>Oi, you be mor' carful next time.");
+} else {
+    ~chatplayer("<p,neutral>Can you tell me where the information on the submarine is kept again?");
+    ~rak_noodle("<p,neutral>Thur's a room full a cubes wif penguins wanderin' round. They keep info in the back-right room.");
+    ~rak_noodle("<p,neutral>Use yer ID to git in, bu' dunna cross thur paths. Yous git caught din. Nobod' supozed to go in thur, but the guard's a bit fick.");
+}
+
+// The filing room's door and its agent.
+[opnpc1,peng_rak_telegram_guard] @red_raktuber_filing_agent;
+
+[oploc1,peng_base_door_telegram]
+if (coordx(coord) > coordx(^red_raktuber_filing_door)) {
+    p_telejump(^red_raktuber_filing_door);
+} else {
+    @red_raktuber_filing_agent;
+}
+
+[label,red_raktuber_filing_agent]
+if (%peng_transmog ! 1) {
+    ~chatplayer("<p,neutral>I can't speak to the penguins when I'm not in my disguise.");
+    return;
+}
+if (%peng_rak_quest < ^red_raktuber_noodle_id) {
+    ~rak_agent("<p,neutral>I'm afraid no one is permitted to pass, comrade. Those are my orders.");
+    return;
+}
+if (%peng_rak_quest >= ^red_raktuber_telegram) {
+    ~rak_agent("<p,happy>Greetings, comrade. I see you're very dedicated to your position. I feel the same way. When they told me I was being promoted I just couldn't get my feathers to lay straight for a week.");
+    ~rak_agent("<p,neutral>But you don't want to hear that.");
+    if (%peng_rak_quest >= ^red_raktuber_telegram_shown) {
+        return;
+    }
+    if (inv_total(inv, peng_rak_telegram) > 0) {
+        ~rak_agent("<p,sad>Sorry, comrade. You aren't permitted to enter. The area is under lockdown because some information was stolen. I hope they don't blame it on me.");
+        return;
+    }
+}
+if (inv_total(inv, peng_rak_id) = 0) {
+    ~rak_agent("<p,neutral>No ID, no entry. Only authorised personnel beyond this point.");
+    return;
+}
+~rak_agent("<p,neutral>Wait a moment, I need to see your ID.");
+~objbox(peng_rak_id, "You show the penguin your ID.", 250, 0, 0);
+~rak_agent("<p,neutral>You are permitted to pass, comrade.");
+p_telejump(^red_raktuber_filing_room);
+
+// The telegram.
+[oploc1,peng_rak_sorting_table]
+if (%peng_rak_quest < ^red_raktuber_noodle_id | %peng_rak_quest >= ^red_raktuber_telegram_shown) {
+    mes("Nothing interesting happens.");
+} else if (%peng_rak_quest = ^red_raktuber_noodle_id) {
+    inv_add(inv, peng_rak_telegram, 1);
+    ~red_raktuber_set_progress(^red_raktuber_telegram);
+    %peng_rak_telegram_chat = 1;
+    if_openmain(peng_rak_telegram);
+} else if (~obj_gettotal(peng_rak_telegram) > 0) {
+    ~chatplayer("<p,neutral>Hmm, there's no new information here. I already have the important telegram.");
+} else {
+    ~chatplayer("<p,happy>Good thing the penguins made copies of the telegram.");
+    inv_add(inv, peng_rak_telegram, 1);
+}
+
+[opheld1,peng_rak_telegram] if_openmain(peng_rak_telegram);
+
+[if_button1,peng_rak_telegram:com_13] if_close;
+
+[if_close,peng_rak_telegram]
+if (%peng_rak_telegram_chat = 1) {
+    %peng_rak_telegram_chat = 0;
+    queue(rak_telegram_closed, 0, 0);
+}
+
+[queue,rak_telegram_closed]
+~chatplayer("<p,neutral>I'd better get out of here and go show Larry what I've found.");
+
+// "Logging out will get you to the main hall and the telegram in your inventory removed."
+[proc,rak_logout]
+if (inzone(^red_raktuber_filing_sw, ^red_raktuber_filing_ne, coord) = false) {
+    return;
+}
+inv_del(inv, peng_rak_telegram, inv_total(inv, peng_rak_telegram));
+p_telejump(^red_raktuber_inside_coord);
+
+// Larry at the iceberg.
+[label,red_raktuber_larry_where]
+if (%peng_rak_quest = ^red_raktuber_practised) {
+    ~rak_larry_ice("<p,neutral>How are we doing? Have you found out more about the submarine?");
+    ~chatplayer("<p,happy>Well, I now know how to call the submarine, thanks to the interrogation. I also received a toolbox from the dwarves and they instructed me on disabling the submarine. Overall, we're making good progress.");
+    ~rak_larry_ice("<p,neutral>Yes, but now the most important part: Where is the submarine? You need to find out its last known location. You said the KGP agent told you they could track the sub's location. They must be receiving transmissions somehow, and that means there will be a paper trail.");
+    ~chatplayer("<p,confused>How do you think they're tracking it? Do they have a spy on the submarine?");
+    ~rak_larry_ice("<p,neutral>That's always a possibility. The penguins would double-cross each other, but they may have other devices that simply send coordinates to them.");
+    ~rak_larry_ice("<p,neutral>For all I know, they're tracking us. It's a risk we have to take, doing this line of work.");
+    ~red_raktuber_set_progress(^red_raktuber_sub_asked);
+}
+~rak_larry_ice("<p,neutral>You need to find out where the penguins are getting their information about the submarine. Maybe that rather ill spoken penguin would know. You know, the one who made you that fake ID, what was his name? Poodle?");
+~chatplayer("<p,neutral>I think you mean Noodle. I haven't seen him around, but I suppose it'd be worth talking to him. He was part of the black market.");
+~rak_larry_ice("<p,neutral>Well, let's get on with it, then. Are you ready to be a penguin?");
+@red_raktuber_ready;
+
+[label,red_raktuber_larry_noodled]
+~chatplayer("<p,neutral>I spoke to Noodle, and got the ID...but at a price. I am now in debt to the Fettuccine Mafia.");
+~rak_larry_ice("<p,neutral>How much in debt? A couple of thousand coins shouldn't be hard to work off.");
+~chatplayer("<p,sad>Not a money debt, a debt of honour. They can call on me to do whatever they want to repay this debt.");
+~rak_larry_ice("<p,confused>Really?");
+~rak_larry_ice("<p,neutral>Well, it's for the benefit of everyone, if we manage to stop this submarine. Besides, maybe it won't be so bad.");
+~rak_larry_ice("<p,neutral>Now, go find out where the submarine is!");
+~rak_larry_ice("<p,neutral>Well, let's get on with it, then. Are you ready to be a penguin?");
+@red_raktuber_ready;
+
+[label,red_raktuber_larry_telegram]
+~chatplayer("<p,happy>I found a telegram with the location of the submarine.");
+~rak_larry_ice("<p,happy>Really? Let me see it!");
+if (inv_total(inv, peng_rak_telegram) = 0) {
+    ~chatplayer("<p,neutral>I don't seem to have it with me.");
+    ~rak_larry_ice("<p,angry>Well we're not going any where till I see it! How do I know you didn't find the location of their next shipment of fish or something?");
+    return;
+}
+inv_del(inv, peng_rak_telegram, 1);
+~red_raktuber_set_progress(^red_raktuber_telegram_shown);
+~objbox(peng_rak_telegram, "You hand Larry the telegram.", 250, 0, 0);
+~rak_larry_ice("<p,happy>Ha ha! We've got them now. But we must hurry, we can't miss this chance at getting on the submarine. Make sure you bring everything you'll need on the submarine, and meet me on the coast east of Yanille!");

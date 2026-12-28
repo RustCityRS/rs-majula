@@ -427,7 +427,6 @@ const S1: &str = "My captain trusted me to deliver the message.";
 const S2: &str = "My captain found a greater leader.";
 const S3: &str = "He will bring unity by destroying the humans.";
 const S4: &str = "Nothing can stop him.";
-const S5: &str = "Our sacrifice will be remembered.";
 
 #[test]
 fn larry_puts_the_player_in_the_penguin_suit() {

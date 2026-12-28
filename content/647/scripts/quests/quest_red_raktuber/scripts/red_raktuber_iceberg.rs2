@@ -122,6 +122,14 @@ if (%peng_rak_quest = ^red_raktuber_released) {
     @red_raktuber_larry_gossip;
 } else if (%peng_rak_quest = ^red_raktuber_reported) {
     ~rak_larry_ice("<p,neutral>Try speaking to penguins around the base. Find out what the gossip is, you may be able to piece together useful information from that.");
+} else if (%peng_rak_quest = ^red_raktuber_practised | %peng_rak_quest = ^red_raktuber_sub_asked) {
+    @red_raktuber_larry_where;
+} else if (%peng_rak_quest = ^red_raktuber_noodle_id) {
+    @red_raktuber_larry_noodled;
+} else if (%peng_rak_quest = ^red_raktuber_telegram) {
+    @red_raktuber_larry_telegram;
+} else if (%peng_rak_quest = ^red_raktuber_telegram_shown) {
+    ~rak_larry_ice("<p,neutral>Make sure you bring everything you'll need on the submarine, and meet me on the coast east of Yanille!");
 } else {
     @red_raktuber_larry_lullaby;
 }
