@@ -7714,26 +7714,16 @@ transmit=yes
 transmit=yes
 
 // 2116
-[crate_rum]
-// Server-only. Varp 74 is the coal truck's (loc coal_truck's multivar), so this moved here;
-// login moves a saved value (areas/area_seers/scripts/coal_trucks.rs2).
-// Pirate's Treasure: 1 = rum in Luthas's crate, 2 = in Wydin's store (289's id 74).
-scope=perm
+[varplayer_2116]
 
 // 2117
-[coal_truck_moved]
-// 1 once a value saved in varp 74 as crate_rum has been moved to its new id.
-scope=perm
+[varplayer_2117]
 
 // 2118
-[coal_truck_bank_day]
-// date_runeday of coal_truck_banked.
-scope=perm
+[varplayer_2118]
 
 // 2119
-[coal_truck_banked]
-// Coal the elite Seers' headband has sent to the bank that day.
-scope=perm
+[varplayer_2119]
 
 // 2120
 [varplayer_2120]
@@ -7772,10 +7762,16 @@ transmit=yes
 transmit=yes
 
 // 2129
-[varplayer_2129]
+[crate_rum]
+// Server-only. Varp 74 is the coal truck's (loc coal_truck's multivar), so this moved here;
+// login moves a saved value (areas/area_seers/scripts/coal_trucks.rs2).
+// Pirate's Treasure: 1 = rum in Luthas's crate, 2 = in Wydin's store (289's id 74).
+scope=perm
 
 // 2130
-[varplayer_2130]
+[coal_truck_moved]
+// 1 once a value saved in varp 74 as crate_rum has been moved to its new id.
+scope=perm
 
 // 2131
 [varplayer_2131]
@@ -7793,14 +7789,18 @@ transmit=yes
 transmit=yes
 
 // 2135
-[varplayer_2135]
+[coal_truck_bank_day]
+// date_runeday of coal_truck_banked.
+scope=perm
 
 // 2136
 [varplayer_2136]
 transmit=yes
 
 // 2137
-[varplayer_2137]
+[coal_truck_banked]
+// Coal the elite Seers' headband has sent to the bank that day.
+scope=perm
 
 // 2138
 [clan_keyword_main1_varp]
