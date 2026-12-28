@@ -20,7 +20,8 @@
 ~mesbox("The last object is a flag of Zamorak and its card reads: 'The symbol of Zamorak has made its mark on many items, but none so important as the flag borne into battle. This flag was not only carried into battle, but also had pride of place at the top of this outpost in the years known as the Dread Years of Tragedy.'");
 
 [oploc1,makinghistory_bookcase_multiloc]
-def_int $book = ~p_choice3_header("The History of the Outpost.", 1, "The Times of Lathas.", 2, "The Mysterious Adventurer.", 3, "There's a great variety of books. Which shall you choose?");
+~mesbox("There's a great variety of books. Which shall you choose?");
+def_int $book = ~p_choice3("The History of the Outpost.", 1, "The Times of Lathas.", 2, "The Mysterious Adventurer.", 3);
 if ($book = 2) {
     ~mesbox("You pick up a new looking book: 'The Times of Lathas'. You skim over the heavy book. It talks about the heritage of the line of kings who carry the name Ardignas. They only came into power 68 years ago, but in which time there have been five kings, the current being King Lathas.");
     return;
@@ -37,11 +38,11 @@ def_int $last_adventurer = calc(split_pagecount - 1);
 
 [proc,making_history_outpost_book]
 split_init(~making_history_outpost_text, 175, 22, q8_full);
-~book_page("History of the Outpost", %book_page);
+~book_page("The History of the Outpost", %book_page);
 
 [proc,making_history_adventurer_book]
 split_init(~making_history_adventurer_text, 175, 22, q8_full);
-~book_page("Mysterious Adventurer", %book_page);
+~book_page("The Mysterious Adventurer", %book_page);
 
 [proc,making_history_outpost_text]()(string)
 def_string $text = "Approximately 140 years after the establishment of the outpost, a great traveller, known only as <displayname> unravelled the history of the outpost.||";

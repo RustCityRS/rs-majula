@@ -2,10 +2,11 @@
 // line for line but for what waits for Underground Pass and Regicide, noted where it is.
 [opnpc1,king_lathas]
 // Making History (transcript 2012-11, "Talking to King Lathas"): once Jorral has given his letter
-// the king offers the topic; no source for when the menu is shown, taken as while the letter
-// is out and the quest unfinished. The other topic is the king's own talk below.
+// the king offers the topic (header: youtube.com/watch?v=aki67Pfh42A 4:55).
+// STAND-IN: when the menu is shown, no source: while the letter is out and the quest unfinished.
+// The other topic is the king's own talk below.
 if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog >= ^making_history_trader_letter) {
-    def_int $topic = ~p_choice2("Jorral and the outpost", 1, "West Ardougne", 2);
+    def_int $topic = ~p_choice2_header("Jorral and the outpost", 1, "West Ardougne", 2, "What would you like to talk about?");
     if ($topic = 1) {
         ~chatplayer("<p,neutral>Jorral and the outpost");
         @making_history_lathas;

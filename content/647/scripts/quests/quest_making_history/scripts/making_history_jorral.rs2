@@ -56,7 +56,7 @@ if ($more = 2) {
 ~chatnpc("<p,neutral>That's what I like to hear.");
 ~chatnpc("<p,neutral>With many occupants over the years, the building has seen much action. It started life as an outpost. Its sole purpose: to see incoming armies before they saw the city of Ardougne.");
 ~chatnpc("<p,neutral>If all goes well, I hope to be able to turn it into a museum as a monument to the area's history. What do you think?");
-def_int $think = ~p_choice2("OK - I will make a stand for history!", 1, "I don't care about some dusty building.", 2);
+def_int $think = ~p_choice2("Ok, I'll make a stand for history!", 1, "I don't care about some dusty building.", 2);
 if ($think = 2) {
     ~chatplayer("<p,neutral>I don't care about some dusty building.");
     return;
@@ -91,11 +91,11 @@ while ($trader = 0 | $ghost = 0 | $warrior = 0) {
         ~chatnpc("<p,neutral>He does indeed. It's Droalak.");
         ~chatplayer("<p,neutral>I'll track him down.");
         ~chatnpc("<p,neutral>It might not be so simple! You'll need an amulet of ghostspeak to talk to him!");
-        ~chatplayer("<p,neutral>I've conversed with the undead before, that shouldn't be too much of a problem.");
+        ~chatplayer("<p,neutral>I've conversed with the dead before, that shouldn't be too much of a problem.");
     } else {
         $warrior = 1;
         ~chatplayer("<p,neutral>A warrior in Rellekka");
-        ~chatnpc("<p,neutral>Up near the mountains, in Rellekka there is a warrior called Dron whom I have spoken to in the past. He is always on the lookout for information that can improve his fighting and commanding skills.");
+        ~chatnpc("<p,neutral>Up near the mountains, in Rellekka is a warrior called Dron whom I have spoken to in the past. He is always on the lookout for information that can improve his fighting and commanding skills.");
         ~chatplayer("<p,neutral>And how's he related to this outpost?");
         ~chatnpc("<p,neutral>He isn't directly, but he's studied many wars, and as this used to be an outpost it should have been involved in some war.");
         ~chatplayer("<p,neutral>That sounds simple enough.");
@@ -173,6 +173,7 @@ inv_del(inv, makinghistory_scroll1, 1);
 ~chatnpc("<p,neutral>Excellent! What did he say?");
 ~chatplayer("<p,neutral>Well...");
 ~fade_out;
+// STAND-IN: the length of the black screen, camera tour not built: 2 ticks.
 p_delay(2);
 ~fade_in;
 ~chatplayer("<p,neutral>And then I asked him about getting the blood stains out of his clothes, but he didn't like that!");
@@ -254,6 +255,7 @@ mes("Jorral reads the letter.");
 ~fade_out;
 // The museum: every exhibit is a multiloc on makinghistory_objloc (bit 20 of varp 604).
 %makinghistory_objloc = 1;
+// STAND-IN: the length of the black screen, camera tour not built: 2 ticks.
 p_delay(2);
 ~fade_in;
 ~chatnpc("<p,neutral>Take a look at the artefacts in the new museum room. You may find something of interest.");
@@ -265,9 +267,11 @@ queue(making_history_complete, 0, 0);
 ~chatplayer("<p,neutral>How's the outpost?");
 ~chatnpc("<p,neutral>It's perfectly good. Thanks for the help again. Feel free to browse the room next door!");
 
-// 3 quest points, 1,000 Crafting and 1,000 Prayer experience, 750 coins (2011 wiki revid 541990).
-// The scroll's text and picture are unsourced (listed for Tyler); the coins are given on the
-// scroll as on the other quests, the stage set first so a full backpack cannot undo the end.
+// 3 quest points, 1,000 Crafting and 1,000 Prayer experience, 750 coins (2011 wiki revision
+// 4271084). The scroll's title, key and text: youtube.com/watch?v=h7wyhX7dVyY (2011, 6:36) and
+// youtube.com/watch?v=Zx3kY_imHmk (14:51). The coins are given on the scroll as on the other
+// quests, the stage set first so a full backpack cannot undo the end.
+// STAND-IN: the key's zoom on the scroll, not measured: 200.
 [queue,making_history_complete]
 inv_del(inv, makinghistory_letter2, 1);
 %makinghistory_prog = ^making_history_complete;
@@ -275,4 +279,4 @@ inv_add(inv, coins, 750);
 stat_advance(crafting, 10000);
 stat_advance(prayer, 10000);
 session_log(^log_adventure, "Quest complete: Making History");
-~send_quest_complete2(^questlist_making_history, makinghistory_letter2, 200, ^making_history_questpoints, "You have completed Making History!", "1,000 Crafting XP|1,000 Prayer XP|750 coins");
+~send_quest_complete2(^questlist_making_history, makinghistory_key, 200, ^making_history_questpoints, "You have completed 'Making History'!", "1000 Prayer XP, 1000 Crafting XP, 750 gold coins. Use the enchanted key all over RuneScape! Visit the silver trader for help.");

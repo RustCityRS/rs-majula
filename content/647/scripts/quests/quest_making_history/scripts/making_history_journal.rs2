@@ -1,16 +1,24 @@
 // Making History's journal, View on the quest list's row 71 (quest_list.rs2).
-// No 2011 recording or page found shows the journal. The wording is ours, from the quest's own
-// sourced facts: the 2011 wiki's start ("Talk to Jorral in the outpost south of the Tree Gnome
-// Stronghold") and the transcript's lines (Jorral's three helpers). The wiki's quest-action
-// line for the first stage is "Speak to Jorral again" (2012-11 transcript, {{qact}}).
+// Only the lines and strikes seen in recordings are shown: youtube.com/watch?v=aki67Pfh42A (2009,
+// 2:10 and 3:51) and youtube.com/watch?v=Zx3kY_imHmk (2011-04-23, 12:45). Every other state,
+// the quest not started and complete included, was not seen and shows the title only.
 [label,questlist_making_history]
-def_string $text;
-if (%makinghistory_prog = ^making_history_not_started) {
-    $text = "@dbl@I can start this quest by speaking to @dre@Jorral @dbl@in the @dre@outpost @dbl@south of the @dre@Tree Gnome Stronghold@dbl@.";
-} else if (%makinghistory_prog = ^making_history_started) {
-    $text = "@str@I have agreed to help Jorral uncover the history of the outpost,|@str@to save it from King Lathas' new alchemists' lab.||";
-    $text = append($text, "@dbl@Jorral thinks @dre@Erin@dbl@, a silver trader in @dre@East Ardougne@dbl@, @dre@Droalak@dbl@, a ghost in @dre@Port Phasmatys@dbl@, and @dre@Dron@dbl@, a warrior in @dre@Rellekka@dbl@, may be able to help.");
-} else {
-    $text = "@red@QUEST COMPLETE!";
+def_string $text = "";
+if (%makinghistory_prog = ^making_history_started) {
+    if (%makinghistory_trader_prog = ^making_history_trader_chest | %makinghistory_trader_prog = ^making_history_trader_journal) {
+        $text = "@str@Erin gave me an enchanted key.|@str@I found a chest.|@dbl@I must take the chest's contents to Jorral|";
+    }
+    if (%makinghistory_ghost_prog = ^making_history_ghost_none) {
+        $text = append($text, "@dbl@--Droalak the ghost--|@dbl@Droalak the ghost in Port Phasmatys|");
+    } else if (%makinghistory_ghost_prog = ^making_history_ghost_spoken) {
+        $text = append($text, "@dbl@--Droalak the ghost--|@str@Droalak lost his life to the outpost|@dbl@I must make a strung sapphire amulet for Melina in Port Phasmatys|");
+    } else if (%makinghistory_ghost_prog = ^making_history_ghost_amulet) {
+        $text = append($text, "@dbl@--Droalak the ghost--|@str@Droalak lost his life to the outpost|@str@I gave the amulet to Melina. She left to rest in peace.|@dbl@I must go tell Droalak my progress with Melina|");
+    }
+    if (%makinghistory_warr_prog = ^making_history_warr_facts) {
+        $text = append($text, "@dbl@--Dron the warrior--|@str@Blanin told me about his brother.|@dbl@I must talk to Dron in Rellekka.");
+    } else if (%makinghistory_warr_prog = ^making_history_warr_story) {
+        $text = append($text, "@dbl@--Dron the warrior--|@str@Blanin told me about his brother.|@str@Dron revealed some important information.|@dbl@I need to talk to Jorral about the information I learnt.");
+    }
 }
 ~quest_journal("Making History", $text);

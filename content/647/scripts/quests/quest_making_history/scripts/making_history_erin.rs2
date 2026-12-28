@@ -4,6 +4,7 @@
 // silver_merchant.rs2 line; the 2011 wiki says only that Erin will not talk until the theft
 // timeout is over), what Erin says to a player who lost the key, and "Yes please." (647 has no
 // silver merchant shop, so Trade is not built).
+// STAND-IN: the thieving timeout's length is the one stealing.rs2 sets; no 2011 figure for Erin.
 [opnpc1,silver_merchant]
 // The thieving timeout (skill_thieving/scripts/stalls/stealing.rs2).
 if (%marketthief_silver = 1) {
@@ -13,7 +14,7 @@ if (%marketthief_silver = 1) {
 ~chatnpc("<p,happy>Silver! Silver!|Best prices for buying and selling in all Kandarin!");
 def_int $option = 0;
 if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog = ^making_history_trader_none) {
-    $option = ~p_choice3("Yes please.", 1, "No, thank you.", 2, "Are you Erin?", 3);
+    $option = ~p_choice3("Yes please.", 1, "No, thank you.", 2, "Ask about the outpost.", 3);
     if ($option = 3) {
         @making_history_erin_key;
     }
@@ -27,7 +28,7 @@ if ($option = 2) {
 [label,making_history_erin_key]
 ~chatplayer("<p,neutral>Are you Erin?");
 ~chatnpc("<p,neutral>That I am. What do you want? You realise I'm working here.");
-~chatplayer("<p,neutral>This shouldn't take too long. I just wanted to ask you a bit about your great Grandfather, the one who lived in the outpost?");
+~chatplayer("<p,neutral>This shouldn't take too long. I just want to ask you a bit about your great Grandfather, the one who lived in the outpost?");
 ~chatnpc("<p,neutral>What's it to you?");
 ~chatplayer("<p,neutral>I'm doing some research for a man called Jorral. Apparently the King is going to make the outpost into his very own alchemists' lab.");
 ~chatnpc("<p,neutral>That can only cause chaos! Well, my great-grandfather lived and died there according to my mother, but even she knows very little about him.");

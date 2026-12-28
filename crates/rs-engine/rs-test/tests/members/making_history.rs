@@ -8,7 +8,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
-use rs_test::names::BACKPACK;
+use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
@@ -135,7 +135,7 @@ fn jorral_starts_the_quest_and_names_the_three_helpers() {
                 "Oh, thank you so much, you really are my saviour!",
                 "There is a silver trader in East Ardougne called Erin",
                 "It's Droalak.",
-                "there is a warrior called Dron",
+                "in Rellekka is a warrior called Dron",
             ],
         );
         assert_eq!(prog(engine, &client), STARTED);
@@ -298,7 +298,7 @@ fn erin_lends_the_enchanted_key() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "mh_erin", true, STARTED);
-        let t = talk_erin(engine, &mut client, &["Are you Erin?"]);
+        let t = talk_erin(engine, &mut client, &["Ask about the outpost."]);
         says(
             &t,
             &[
@@ -356,13 +356,13 @@ fn the_key_feels_hotter_and_colder() {
         assert!(m.iter().any(|s| s.contains("cold")), "{m:?}");
         let m = feel(engine, &mut client, CHEST.0 + 200, CHEST.1);
         assert!(m.iter().any(|s| s.contains("warm")), "{m:?}");
-        assert!(m.iter().any(|s| s.contains("hotter")), "{m:?}");
+        assert!(m.iter().any(|s| s.contains("warmer than last time")), "{m:?}");
         let m = feel(engine, &mut client, CHEST.0 + 20, CHEST.1);
         assert!(m.iter().any(|s| s.contains("burning hot")), "{m:?}");
         let m = feel(engine, &mut client, CHEST.0, CHEST.1);
-        assert!(m.iter().any(|s| s.contains("steaming")), "{m:?}");
+        assert!(m.iter().any(|s| s.contains("It must be right below your feet.")), "{m:?}");
         let m = feel(engine, &mut client, CHEST.0 + 40, CHEST.1);
-        assert!(m.iter().any(|s| s.contains("colder")), "{m:?}");
+        assert!(m.iter().any(|s| s.contains("colder than last time")), "{m:?}");
         no_errors(engine);
     });
 }
@@ -387,7 +387,7 @@ fn digging_finds_the_chest_and_the_key_opens_it() {
         // The key says so.
         op_held1(engine, &mut client, "makinghistory_key", 0);
         let m = messages(engine, &mut client, 3);
-        assert!(m.iter().any(|s| s.contains("already found the chest")), "{m:?}");
+        assert!(m.iter().any(|s| s.contains("already have the chest")), "{m:?}");
         // The key used on the chest.
         let o = obj_id(engine, "makinghistory_chest");
         let k = obj_id(engine, "makinghistory_key");
@@ -399,7 +399,7 @@ fn digging_finds_the_chest_and_the_key_opens_it() {
         assert_eq!(trader(engine, &client), TRADER_JOURNAL);
         op_held1(engine, &mut client, "makinghistory_key", 0);
         let m = messages(engine, &mut client, 3);
-        assert!(m.iter().any(|s| s.contains("already found the journal")), "{m:?}");
+        assert!(m.iter().any(|s| s.contains("already have the journal")), "{m:?}");
         no_errors(engine);
     });
 }
@@ -510,7 +510,7 @@ fn droalak_is_a_mumble_without_the_amulet_worn() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "mh_droalak_mute", true, STARTED);
         let t = talk_ghost(engine, &mut client, "makinghistory_droalak_multi", &[]);
-        says(&t, &["Wooo wooo wooooo!"]);
+        says(&t, &["wooo wooo"]);
         assert_eq!(ghost(engine, &client), 0);
         no_errors(engine);
     });
@@ -975,6 +975,40 @@ fn the_museum_can_be_studied() {
         ] {
             let t = study(engine, &mut client, loc, at, from, &[]);
             says(&t, &[line]);
+        }
+        no_errors(engine);
+    });
+}
+
+/// View on the quest list's row 71: every line of the journal's four scroll boxes.
+fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
+    client.if_button(1, com("questlist_v4:quests"), 71, TypeId::NULL);
+    let mut texts = Vec::new();
+    for _ in 0..3 {
+        engine.tick();
+        texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    engine.harness_close_modal(client.pid);
+    texts.join(" ")
+}
+
+/// The journal shows the recorded lines, and only its title for a state no recording shows.
+#[test]
+fn the_journal_shows_only_recorded_lines() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_qj_none", true, 0);
+        let text = journal(engine, &mut client);
+        assert!(text.contains("Making History") && !text.contains("Jorral"), "{text}");
+        let raw = STARTED | (TRADER_CHEST << 3) | (WARR_STORY << 6) | (GHOST_AMULET << 9);
+        let mut client = login(engine, "mh_qj_late", true, raw);
+        let text = journal(engine, &mut client);
+        for line in [
+            "I must take the chest's contents to Jorral",
+            "I must go tell Droalak my progress with Melina",
+            "I need to talk to Jorral about the information I learnt.",
+        ] {
+            assert!(text.contains(line), "{line:?}: {text}");
         }
         no_errors(engine);
     });

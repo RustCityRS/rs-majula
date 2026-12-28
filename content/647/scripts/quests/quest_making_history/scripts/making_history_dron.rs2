@@ -10,6 +10,7 @@
 // Dron says on "I just talked to your brother" (taken as ending the talk: the transcript gives
 // it no continuation) and on the joke answers Kittens and Dave (taken as going on).
 
+// STAND-IN: what a wrong answer to Dron does and the question order, only partly sourced: kept as built.
 [opnpc1,makinghistory_dron]
 if (%makinghistory_prog ! ^making_history_started) {
     ~chatplayer("<p,neutral>Excuse me.");
@@ -222,15 +223,15 @@ if ($c = 2) {
 ~chatnpc("<p,neutral>BE GONE!");
 %makinghistory_warr_prog = ^making_history_warr_story;
 
+// STAND-IN: what Blanin says before Dron sends the player, no source: nothing.
 [opnpc1,makinghistory_blanin]
 if (%makinghistory_prog ! ^making_history_started) {
-    mes("Blanin doesn't appear to be interested in talking.");
     return;
 }
 switch_int (%makinghistory_warr_prog) {
     case ^making_history_warr_blanin : @making_history_blanin_facts;
     case ^making_history_warr_facts : @making_history_blanin_again;
-    case ^making_history_warr_none : mes("Blanin doesn't appear to be interested in talking.");
+    case ^making_history_warr_none : return;
     case default :
         ~chatplayer("<p,neutral>That's one less thing to worry about.");
         ~chatnpc("<p,neutral>Glad I could help.");

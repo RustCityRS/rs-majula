@@ -4,21 +4,23 @@
 // Lines are the 2012-11 runescape.wiki transcript's ("Transcript:Making History", Port
 // Phasmatys), which is after the 2011 build; the 2011 wiki says only that the strung sapphire
 // amulet goes to Melina, who then disappears, and that Droalak then gives the scroll.
-// No source for 2011: what a ghost says to a player without the Amulet of Ghostspeak worn (the
-// restless ghost's "Wooo wooo wooooo!" is used), to a player who has not begun the quest, what
-// Droalak says again while the amulet is still owed or the scroll already given, what Melina says
-// before Droalak has spoken, how long either fade lasts, and a full backpack for the scroll.
+// The line to a player without the Amulet of Ghostspeak is in 2009's
+// youtube.com/watch?v=aki67Pfh42A (3:40) and the transcript. A ghost with nothing sourced to say
+// (the quest not begun, Melina before Droalak has spoken) says nothing.
+// STAND-IN: how long either fade lasts, not measured: the fade npc stays 3 ticks.
+// STAND-IN: what Droalak says again while the amulet is owed or the scroll given, not seen: his
+// own lines from the same talk are repeated.
+// STAND-IN: a full backpack for the scroll, no source: inv_add's own handling.
 
 [opnpc1,makinghistory_droalak_multi]
 if (inv_total(worn, amulet_of_ghostspeak) = 0) {
-    ~chatnpc("<p,neutral>Wooo wooo wooooo!");
+    ~chatnpc("<p,neutral>wooo wooo");
     return;
 }
 if (%makinghistory_prog = ^making_history_complete) {
     @making_history_droalak_rest;
 }
 if (%makinghistory_prog ! ^making_history_started) {
-    mes("The ghost doesn't appear to be interested in talking.");
     return;
 }
 switch_int (%makinghistory_ghost_prog) {
@@ -70,11 +72,10 @@ inv_add(inv, makinghistory_scroll1, 1);
 
 [opnpc1,makinghistory_melina_multi]
 if (inv_total(worn, amulet_of_ghostspeak) = 0) {
-    ~chatnpc("<p,neutral>Wooo wooo wooooo!");
+    ~chatnpc("<p,neutral>wooo wooo");
     return;
 }
 if (%makinghistory_prog ! ^making_history_started | %makinghistory_ghost_prog ! ^making_history_ghost_spoken) {
-    mes("The ghost doesn't appear to be interested in talking.");
     return;
 }
 @making_history_melina;
