@@ -6,6 +6,7 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::server;
 use rs_util::{Nid, Pid};
@@ -251,6 +252,18 @@ fn trade_on_every_spawned_master_opens_the_same_shop() {
         for (i, (master, nid, x, z)) in masters.into_iter().enumerate() {
             engine.harness_reset();
             let mut client = customer(engine, &format!("slayershop{i}"), x, z, 0);
+            // Sumona's multinpc hides her until `ics_little_var` (the low bits
+            // of this varp) reaches 26.
+            if master.starts_with("smki_sumona") {
+                let var = engine.cache.varps.debugnames["main_ics_var"];
+                engine
+                    .harness_player_mut(client.pid)
+                    .unwrap()
+                    .vars
+                    .set(var.g2(), VarValue::Int(26));
+                engine.tick();
+                client.packets();
+            }
             let shop = shop(engine);
             let packets = trade(engine, &mut client, nid);
             assert!(
