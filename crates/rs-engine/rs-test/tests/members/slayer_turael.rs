@@ -199,6 +199,34 @@ fn turael_does_not_repeat_the_last_task() {
     });
 }
 
+fn boxes(t: &Conversation) -> usize {
+    t.texts.iter().filter(|s| *s == "Select an Option").count()
+}
+
+#[test]
+fn who_are_you_offers_each_question_in_a_box() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "slayer_who", 3222, 3218);
+        let t = turael(
+            engine,
+            &mut client,
+            1,
+            &[
+                "Who are you?",
+                "What's a slayer?",
+                "Wow, can you teach me?",
+                "Okay, great!",
+            ],
+        );
+        // The first menu, the two questions, then tips.
+        assert_eq!(boxes(&t), 4, "{:?}", t.texts);
+        assert!(t.said("We'll start you off hunting"), "{:?}", t.texts);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "no script errors: {errors:?}");
+    });
+}
+
 /// Kills a goblin with fists.
 fn kill_goblin(engine: &mut Engine, client: &mut HarnessClient, skip: Option<Nid>) -> Nid {
     let (nid, x, z) = npc_other(engine, "goblin_12353", skip);
@@ -267,7 +295,15 @@ fn kills_on_task_count_down_and_pay_slayer_xp() {
             t.messages
         );
         client.if_button(1, BACKPACK, slot, o);
-        let t = shown(engine, &mut client, &[]);
+        let t = shown(
+            engine,
+            &mut client,
+            &["How am I doing so far?", "Who are you?"],
+        );
+        assert!(t.said("what can I help you with?"), "{:?}", t.texts);
+        assert!(t.said("Where are you?"), "{:?}", t.texts);
+        // The three questions, then the two left after the progress line.
+        assert_eq!(boxes(&t), 2, "{:?}", t.texts);
         assert!(
             t.said("You're currently assigned to kill goblins; only 1 more to go."),
             "{:?}",
