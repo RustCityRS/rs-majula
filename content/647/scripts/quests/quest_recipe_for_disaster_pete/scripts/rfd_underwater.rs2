@@ -68,7 +68,7 @@ if (coordz(coord) >= $loc_z) {
     // Inside: swim out.
     mes("You kick off the sea bed and begin swimming again.");
     %hundred_pirate_underwater_onfloor = 0;
-    p_telejump(movecoord(loc_coord, 0, -1, 0));
+    p_telejump(movecoord(loc_coord, 0, 0, -1));
     ~update_bas;
     return;
 }
@@ -91,7 +91,7 @@ if (inv_total(inv, hundred_pirate_rock) < 5) {
 mes("With the rocks in your pocket you can quite easily land on the sea bed.");
 mes("It is a little slippery, but you should be able to fight normally.");
 %hundred_pirate_underwater_onfloor = 1;
-p_telejump(movecoord(loc_coord, 0, 1, 0));
+p_telejump(movecoord(loc_coord, 0, 0, 1));
 ~update_bas;
 
 // The mudskipper cave: Enter at z 44, Exit at z 47.
@@ -109,7 +109,7 @@ if (inv_total(inv, hundred_pirate_rock) < 5) {
 }
 mes("You enter the cave...");
 %hundred_pirate_underwater_onfloor = 1;
-p_telejump(movecoord(loc_coord, 0, 4, 0));
+p_telejump(movecoord(loc_coord, 0, 0, 4));
 ~update_bas;
 
 [oploc1,seabed2_cavewall_mudskipper_caveexitl]
@@ -122,7 +122,7 @@ p_telejump(movecoord(loc_coord, 0, 4, 0));
 mes("You exit the cave...");
 mes("You kick off the sea bed and begin swimming again.");
 %hundred_pirate_underwater_onfloor = 0;
-p_telejump(movecoord(loc_coord, 0, -4, 0));
+p_telejump(movecoord(loc_coord, 0, 0, -4));
 ~update_bas;
 
 // The mudskippers drop their hides.
