@@ -793,18 +793,14 @@ fn miazrqa_repeats_after_a_cut_short_talk() {
     });
 }
 
-/// The journal opened from the quest list's row 125 (`questlist_grim`): the start hint before the
-/// quest, the story hint while it runs, the struck-through summary once it is done.
+/// The journal opened from the quest list's row 125 (`questlist_grim`): the quest's name and, with
+/// no sourced line for any stage, no text.
 #[test]
-fn the_journal_shows_each_state() {
+fn the_journal_opens_with_no_text() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "grim_journal");
-        for (state, expect) in [
-            (NOT_STARTED, "speaking to"),
-            (STARTED, "magic beans"),
-            (COMPLETE, "QUEST COMPLETE!"),
-        ] {
+        for state in [NOT_STARTED, STARTED, COMPLETE] {
             set_stage(engine, &client, state);
             client.if_button(
                 1,
@@ -822,9 +818,10 @@ fn the_journal_shows_each_state() {
                 );
             }
             engine.harness_close_modal(client.pid);
-            let all = texts.join(" ");
-            assert!(all.contains(expect), "stage {state}: {all}");
+            texts.retain(|t| !t.is_empty());
+            assert_eq!(texts, ["@dre@Grim Tales"], "stage {state}");
         }
+        no_errors(engine);
     });
 }
 
@@ -928,14 +925,18 @@ fn the_shrinking_potion_is_made_and_drunk_at_the_mouse_hole() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "grim_potion");
         set_stage(engine, &client, STARTED);
+        requirements(engine, &client, None);
         give(engine, &client, 0, "grim_turnip", 2);
         give(engine, &client, 1, "tarrominvial", 1);
         settle(engine, &mut client, 1);
         let turnip = grim_obj(engine, "grim_turnip");
         let vial = grim_obj(engine, "tarrominvial");
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp[HERBLORE];
         client.if_button_t(BACKPACK, 0, turnip, BACKPACK, 1, vial);
         settle(engine, &mut client, 3);
         assert_eq!(held(engine, &client, "grim_shrinking_potion"), 1, "the potion");
+        let gained = engine.harness_player(client.pid).unwrap().stats.xp[HERBLORE] - xp;
+        assert_eq!(gained, 60, "6 Herblore experience");
         assert_eq!(held(engine, &client, "grim_turnip"), 1, "one ogleroot used");
 
         // Away from the hole it does nothing.

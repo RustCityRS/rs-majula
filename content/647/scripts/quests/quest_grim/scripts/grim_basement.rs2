@@ -5,11 +5,16 @@
 // W the 2011 wiki's Grim Tales (revid 535624): the notes are E F E D C with the right hand (the
 // upper keys) and A E G A with the left (the lower); the compartment holds three items; the potion
 // is drunk next to the witch's mouse hole; no familiar may be out.
-// Not sourced anywhere and so not invented: the Herblore level and experience of the potion
-// (none are given), the wrong-note behaviour (the tune starts again), whether the compartment
+// The potion needs 52 Herblore and gives 6 experience (the 2011 wiki "Shrink-me-quick", revid
+// 3981428). Not sourced anywhere and so not invented: the wrong-note behaviour (the tune starts again), whether the compartment
 // refills, the text of the refusals (the engine's default message), the tile inside the mouse
 // hole (the one west of grim_mouse_hole_mid), the sounds, and the gramophone's and glyph's use.
 
+// STAND-IN: what a wrong note does is unsourced; the tune starts again from the first note.
+// STAND-IN: whether the compartment refills is unsourced; it gives the recipe and list again only
+// once both are gone.
+// STAND-IN: the tile inside the mouse hole is unsourced; 0_35_86_34_24, west of
+// grim_mouse_hole_mid.
 // The notes: C 1, D 2, E 3, F 4, G 5, A 6, B 7; the upper keys add 10.
 [proc,grim_piano_expected](int $step)(int)
 switch_int ($step) {
@@ -140,11 +145,9 @@ if (%grim_piano_used = 0 | %grim_quest < ^grim_started) {
 }
 // W: the compartment holds the shrinking recipe, the to-do list and shrunk ogleroot.
 if (inv_total(inv, grim_shrink_recipe) > 0 | inv_total(inv, grim_witch_todolist) > 0) {
-    mes("There is nothing else in the compartment.");
     return;
 }
 if (inv_freespace(inv) < 2) {
-    mes("You don't have enough inventory space.");
     return;
 }
 inv_add(inv, grim_shrink_recipe, 1);
@@ -181,8 +184,14 @@ if (inv_getobj(inv, $turnip_slot) ! grim_turnip | inv_getobj(inv, $vial_slot) ! 
     ~displaymessage(^dm_default);
     return;
 }
+if (stat(herblore) < 52) {
+    ~displaymessage(^dm_default);
+    return;
+}
 inv_del(inv, grim_turnip, 1);
 inv_setslot(inv, $vial_slot, grim_shrinking_potion, 1);
+// in tenths
+stat_advance(herblore, 60);
 
 [opheldu,grim_turnip]
 @grim_make_shrinking_potion;
@@ -198,7 +207,8 @@ if (~lore_has_familiar = true) {
 }
 inv_setslot(inv, last_slot, vial_empty, 1);
 %grim_small = 1;
-// The pendant's rock resets only for a player who has lost it (reset rule is ours; no source).
+// STAND-IN: the pendant rock's reset is unsourced; it resets only for a player who has lost the
+// pendant, so it can be had again.
 if (inv_total(inv, grim_pendant) = 0 & %grim_dwarfquest < 6) {
     %grim_have_pendant = 0;
 }

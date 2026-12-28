@@ -3,6 +3,7 @@
 // uncut ruby, uncut sapphire and a watering can (the quest page, revid 535624, lists these too).
 // Not built, no rate, damage or wording: the long bone, prayer drain, taunts, quakes, heals, the
 // stronger return and the cannon refusal. No source at all: Attack, Strength, Defence, bonuses.
+// STAND-IN: Attack, Strength, Defence and bonuses are unsourced; left at the config defaults.
 
 [ai_opplayer2,grim_glod]
 if (%death = ^true) {
@@ -31,11 +32,13 @@ if (randominc($attack_roll) > randominc($defence_roll)) {
 gosub(npc_death);
 if (npc_findhero = ^true) {
     // big bones do not stack
+    // STAND-IN: the dropped can's doses are not given by W; a full "Watering Can (4)" as Sal's
+    // Realm's Grim Tales guide lists it.
     obj_add(npc_coord, big_bones, 1, ^lootdrop_duration);
     obj_add(npc_coord, big_bones, 1, ^lootdrop_duration);
     obj_add(npc_coord, uncut_ruby, 1, ^lootdrop_duration);
     obj_add(npc_coord, uncut_sapphire, 1, ^lootdrop_duration);
-    obj_add(npc_coord, watering_can_0, 1, ^lootdrop_duration);
+    obj_add(npc_coord, watering_can_4, 1, ^lootdrop_duration);
     obj_add(npc_coord, grim_golden_goblin, 1, ^lootdrop_duration);
     queue(grim_glod_killed, 0, 0);
 }

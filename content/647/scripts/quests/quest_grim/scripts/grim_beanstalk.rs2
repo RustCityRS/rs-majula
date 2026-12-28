@@ -12,6 +12,8 @@
 // climbing, shrinking and chopping (the engine's default message where a use fails), the
 // Woodcutting experience of the chop, and where the climb lands.
 
+// STAND-IN: grim_dwarfquest's numbers are unsourced; 10 (beans given) and 11 (goblin given)
+// follow tower's 0-9 in order.
 // ---- Sylas: "Spilling the beans" (T) ----
 [label,grim_sylas_beans]
 ~chatplayer("<p,neutral>I managed to get Rupert's helmet for you.");
@@ -69,6 +71,8 @@ inv_add(inv, grim_beans, 1);
 ~mesbox("This earth mound has been magically prepared. Please keep off. Farming strictly prohibited. You have been warned!");
 
 // ---- the earth mound and the stalk ----
+// STAND-IN: the beans' growing time is unsourced; the stalk grows at once (W: "extremely fast").
+// STAND-IN: the chop's Woodcutting experience is unsourced; none is given.
 // W: a seed dibber plants the beans, a watering can (the magic watering can works) waters them;
 // the stalk grows.
 [oplocu,grim_beanstalk_multi]
@@ -129,9 +133,12 @@ if (stat(agility) < ^grim_req_agility) {
 }
 // The cloud land is level 3 of l33_86; 27,20 is the walkable tile beside the stalk's top (which
 // covers 27..31 x 14..19).
+// STAND-IN: the climb's landing tile is unsourced; the walkable tile beside the stalk's top.
 p_telejump(3_33_86_27_20);
 // W: Glod waits above. He is there until Sylas has the goblin and the player holds none, so a
-// lost goblin can be won again. Unsourced: his tile, how long he stays and that respawn.
+// lost goblin can be won again.
+// STAND-IN: Glod's tile, how long he stays (500 ticks) and that respawn are unsourced; a tile
+// near the stalk, five minutes, and a respawn so the quest cannot be stuck.
 if (%grim_dwarfquest < 11 & inv_total(inv, grim_golden_goblin) = 0 & inv_total(bank, grim_golden_goblin) = 0) {
     if (npc_find(3_33_86_28_29, grim_glod, 30, 0) = false) {
         npc_add(3_33_86_28_29, grim_glod, 500);
@@ -139,7 +146,8 @@ if (%grim_dwarfquest < 11 & inv_total(inv, grim_golden_goblin) = 0 & inv_total(b
     }
 }
 
-// C: the top of the stalk's "Climb-down". Unsourced: where it lands (beside the mound).
+// C: the top of the stalk's "Climb-down".
+// STAND-IN: where the climb down lands is unsourced; beside the mound.
 [oploc1,grim_beanstalk_top_top]
 p_telejump(0_45_53_38_32);
 
