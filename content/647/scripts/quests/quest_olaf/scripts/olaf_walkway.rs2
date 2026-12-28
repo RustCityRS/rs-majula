@@ -81,7 +81,8 @@ if (%option_run = ^player_run_on) {
 }
 def_int $x = calc(coordx(coord) - ^olaf_walkway_x0);
 // A gap ahead: the walker stops short of it.
-if ((%olaf2_walkway_1 = 0 & $x = 33) | (%olaf2_walkway_2 = 0 & $x = 35)) {
+// On the gap itself, before the gap timer pulls the walker back, is not a slip either.
+if ((%olaf2_walkway_1 = 0 & ($x = 33 | $x = 34)) | (%olaf2_walkway_2 = 0 & ($x = 35 | $x = 36))) {
     mes("Whoops, there is no walkway there. You will need to repair this walkway somehow. There might be something nearby that you can use.");
     settimer(olaf_walkway, 5);
     return;

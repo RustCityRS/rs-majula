@@ -206,7 +206,11 @@ fn olaf_start_requirements() {
                 "no start window short of {trials}/{fm}/{wc}; {:?}",
                 t.texts
             );
-            assert_eq!(stage(engine, &client), 0, "not started short of {trials}/{fm}/{wc}");
+            assert_eq!(
+                stage(engine, &client),
+                0,
+                "not started short of {trials}/{fm}/{wc}"
+            );
             assert!(!t.said("Okay, I'll help you out."));
         }
         no_script_errors(engine, "olaf requirements");
@@ -274,7 +278,8 @@ fn olaf_start_to_carvings() {
         settle(engine, &mut client, 2);
         let msgs = chop(engine, &mut client, 30);
         assert!(
-            msgs.iter().any(|m| m == "You swing your hatchet at the tree."),
+            msgs.iter()
+                .any(|m| m == "You swing your hatchet at the tree."),
             "{msgs:?}"
         );
         assert!(
@@ -394,7 +399,12 @@ fn olaf_delivery_fire_map() {
         go(engine, &client, (VOLF.0 + 1, VOLF.1));
         settle(engine, &mut client, 2);
         let t = talk_npc(engine, &mut client, "olaf_volf", &[]);
-        says(&t, &["Well, I'm sure it's around here somewhere. I'll get back to you later when I find where I left it."]);
+        says(
+            &t,
+            &[
+                "Well, I'm sure it's around here somewhere. I'll get back to you later when I find where I left it.",
+            ],
+        );
         assert_eq!(extra_bits(engine, &client, 4, 5), 0);
         assert_eq!(held(engine, &client, "shark"), 0);
         give(engine, &client, 1, "olaf_woodcarvingb", 1);
@@ -455,7 +465,9 @@ fn olaf_delivery_fire_map() {
         let t = talk(engine, &mut client, &[]);
         says(
             &t,
-            &["So...very...cold. Almost cold enough to tear up an old map with my fevered shivering."],
+            &[
+                "So...very...cold. Almost cold enough to tear up an old map with my fevered shivering.",
+            ],
         );
 
         // The planks on the embers.
@@ -474,7 +486,8 @@ fn olaf_delivery_fire_map() {
             );
         }
         assert!(
-            msgs.iter().any(|m| m == "You managed to get the fire going!"),
+            msgs.iter()
+                .any(|m| m == "You managed to get the fire going!"),
             "{msgs:?}"
         );
         assert_eq!(held(engine, &client, "olaf_woodplank"), 0);
@@ -508,7 +521,10 @@ fn olaf_delivery_fire_map() {
 
         // With the map in hand.
         let t = talk(engine, &mut client, &[]);
-        says(&t, &["Hey! I'm trying to carve and you're standing in my light! Move it!"]);
+        says(
+            &t,
+            &["Hey! I'm trying to carve and you're standing in my light! Move it!"],
+        );
 
         // Lost the map, no space then space.
         let slot = slot_of(engine, &client, "olaf_treasuremap");
@@ -744,7 +760,10 @@ fn olaf_cave_puzzle() {
         assert_eq!((varp(engine, &client, "olaf2_extra_var") >> 1) & 1, 1);
 
         // Searching the solved wall leads through, and back.
-        for (from, to) in [((2707, 10147), (2706, 10147)), ((2706, 10147), (2707, 10147))] {
+        for (from, to) in [
+            ((2707, 10147), (2706, 10147)),
+            ((2706, 10147), (2707, 10147)),
+        ] {
             go(engine, &client, from);
             settle(engine, &mut client, 2);
             client.op_loc(1, 2707, 10147, wall);
@@ -829,7 +848,8 @@ fn olaf_walkway() {
         client.move_gameclick(wx, wz);
         let said = run(engine, &mut client, 8);
         assert!(
-            said.iter().any(|m| m.starts_with("Whoops, there is no walkway there.")),
+            said.iter()
+                .any(|m| m.starts_with("Whoops, there is no walkway there.")),
             "{said:?} at {:?} extra {}",
             coord(engine, &client),
             varp(engine, &client, "olaf2_extra_var")
@@ -841,7 +861,11 @@ fn olaf_walkway() {
         let (wx, wz) = walk_at(36);
         client.move_gameclick(wx, wz);
         run(engine, &mut client, 10);
-        assert!(coord(engine, &client).0 <= walk_at(33).0, "{:?}", coord(engine, &client));
+        assert!(
+            coord(engine, &client).0 <= walk_at(33).0,
+            "{:?}",
+            coord(engine, &client)
+        );
 
         // Use a barrel on each gap.
         give(engine, &client, 0, "olaf2_walkway_repair_barrel_inv", 2);
@@ -866,7 +890,9 @@ fn olaf_walkway() {
         go(engine, &client, walk_at(40));
         let said = run(engine, &mut client, 3);
         assert!(
-            said.iter().any(|m| m.starts_with("You can't run on this walkway") && m.ends_with("it is far, far too slippery.")),
+            said.iter()
+                .any(|m| m.starts_with("You can't run on this walkway")
+                    && m.ends_with("it is far, far too slippery.")),
             "{said:?}"
         );
         assert_eq!(varp(engine, &client, "option_run"), 0);
@@ -942,39 +968,70 @@ fn olaf_gate() {
         ];
         for (n, shape) in shapes.iter().enumerate() {
             let key = format!("olaf2_gate_key_{}", n + 1);
-            go(engine, &client, (GATE.0 - 1, GATE.1));
-            settle(engine, &mut client, 1);
-            give(engine, &client, 0, &key, 1);
-            assert!(gate_is(engine, "olaf2_rusty_gate_puzzle"), "closed at start");
-            client.op_loc(1, GATE.0, GATE.1, gate);
-            run(engine, &mut client, 4);
-            assert!(
-                engine
-                    .harness_player(client.pid)
-                    .unwrap()
-                    .is_interface_open(252),
-                "the lock opens"
-            );
-            assert!(engine.harness_player(client.pid).is_some(), "{key}: player present after the lock opens");
-            // Any other shape does nothing.
-            for wrong in shapes.iter().filter(|w| *w != shape) {
-                lock(engine, &mut client, wrong);
-                assert_eq!(held(engine, &client, &key), 1, "{key} kept");
-                assert!(gate_is(engine, "olaf2_rusty_gate_puzzle"), "{wrong} keeps it shut");
+            // A slip off the walkway puts the player by the tree: that key starts again.
+            let mut opened = false;
+            for _ in 0..10 {
+                go(engine, &client, (GATE.0 - 1, GATE.1));
+                settle(engine, &mut client, 1);
+                if held(engine, &client, &key) == 0 {
+                    give(engine, &client, 0, &key, 1);
+                }
+                keep_alive(engine, &client);
+                assert!(
+                    gate_is(engine, "olaf2_rusty_gate_puzzle"),
+                    "closed at start"
+                );
+                client.op_loc(1, GATE.0, GATE.1, gate);
+                run(engine, &mut client, 4);
+                if coord(engine, &client).2 != GATE.1 {
+                    continue;
+                }
+                assert!(
+                    engine
+                        .harness_player(client.pid)
+                        .unwrap()
+                        .is_interface_open(252),
+                    "the lock opens"
+                );
+                assert!(
+                    engine.harness_player(client.pid).is_some(),
+                    "{key}: player present after the lock opens"
+                );
+                // Any other shape does nothing.
+                for wrong in shapes.iter().filter(|w| *w != shape) {
+                    lock(engine, &mut client, wrong);
+                    assert_eq!(held(engine, &client, &key), 1, "{key} kept");
+                    assert!(
+                        gate_is(engine, "olaf2_rusty_gate_puzzle"),
+                        "{wrong} keeps it shut"
+                    );
+                }
+                // The matching shape opens the gate and takes the key.
+                assert!(
+                    engine.harness_player(client.pid).is_some(),
+                    "{key}: player present before the right shape"
+                );
+                lock(engine, &mut client, shape);
+                assert!(
+                    engine.harness_player(client.pid).is_some(),
+                    "{key}: player present after the right shape"
+                );
+                assert_eq!(held(engine, &client, &key), 0, "{key} spent");
+                run(engine, &mut client, 4);
+                if coord(engine, &client).2 != GATE.1 {
+                    continue;
+                }
+                assert_eq!(
+                    (coord(engine, &client).0, coord(engine, &client).2),
+                    (GATE.0 + 1, GATE.1),
+                    "{shape} opens it and the player is through"
+                );
+                // The gate shuts again of itself.
+                assert!(gate_is(engine, "olaf2_rusty_gate_puzzle"), "shut again");
+                opened = true;
+                break;
             }
-            // The matching shape opens the gate and takes the key.
-            assert!(engine.harness_player(client.pid).is_some(), "{key}: player present before the right shape");
-            lock(engine, &mut client, shape);
-            assert!(engine.harness_player(client.pid).is_some(), "{key}: player present after the right shape");
-            assert_eq!(held(engine, &client, &key), 0, "{key} spent");
-            run(engine, &mut client, 4);
-            assert_eq!(
-                (coord(engine, &client).0, coord(engine, &client).2),
-                (GATE.0 + 1, GATE.1),
-                "{shape} opens it and the player is through"
-            );
-            // The gate shuts again of itself.
-            assert!(gate_is(engine, "olaf2_rusty_gate_puzzle"), "shut again");
+            assert!(opened, "{key}: through the gate");
         }
         no_script_errors(engine, "gate");
     });
@@ -1051,8 +1108,16 @@ fn olaf_finish() {
             run(engine, &mut client, 10);
         }
         assert!(ulfric(engine).is_empty(), "Ulfric died");
-        assert_eq!(extra_bits(engine, &client, 15, 15), 1, "olaf2_killed_ulfric");
-        assert_eq!(stage(engine, &client), 50, "the chest still has to be opened");
+        assert_eq!(
+            extra_bits(engine, &client, 15, 15),
+            1,
+            "olaf2_killed_ulfric"
+        );
+        assert_eq!(
+            stage(engine, &client),
+            50,
+            "the chest still has to be opened"
+        );
 
         // Fewer than six free slots: nothing is paid.
         go(engine, &client, (CHEST.0 - 1, CHEST.1));
@@ -1218,13 +1283,26 @@ fn walk(engine: &mut Engine, client: &mut HarnessClient, to: (u16, u16)) -> bool
 fn take_barrel(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16)) {
     let barrel = id(engine, "obj", "olaf2_walkway_repair_barrel");
     let had = held(engine, client, "olaf2_walkway_repair_barrel_inv");
-    assert!(walk(engine, client, at), "walk to the barrel at {at:?}: {:?}", coord(engine, client));
+    assert!(
+        walk(engine, client, at),
+        "walk to the barrel at {at:?}: {:?}",
+        coord(engine, client)
+    );
     client.op_obj(3, at.0, at.1, barrel);
     let said = run(engine, client, 6);
-    assert_eq!(held(engine, client, "olaf2_walkway_repair_barrel_inv"), had + 1, "{said:?}");
+    assert_eq!(
+        held(engine, client, "olaf2_walkway_repair_barrel_inv"),
+        had + 1,
+        "{said:?}"
+    );
 }
 
-/// Kills the skeleton nearest to the player and takes its key. Returns the key's number.
+/// Walks the cave leg by leg: one click does not route across the whole of it.
+fn walk_legs(engine: &mut Engine, client: &mut HarnessClient, legs: &[(u16, u16)]) -> bool {
+    legs.iter().all(|&(x, z)| walk(engine, client, cave(x, z)))
+}
+
+/// Kills the skeleton behind the skull wall nearest to the player and takes its key. Returns the key's number.
 fn skeleton_key(engine: &mut Engine, client: &mut HarnessClient) -> usize {
     let want: Vec<TypeId> = ["40", "40_b", "40_c", "50", "50_b", "50_c", "60", "60_b"]
         .iter()
@@ -1240,6 +1318,10 @@ fn skeleton_key(engine: &mut Engine, client: &mut HarnessClient) -> usize {
         .iter()
         .flatten()
         .filter(|n| want.contains(&n.npc.uid.id()))
+        .filter(|n| {
+            let c = n.npc.pathing.coord;
+            c.x() < cave(33, 0).0 && c.z() >= cave(0, 40).1
+        })
         .min_by_key(|n| {
             let c = n.npc.pathing.coord;
             c.x().abs_diff(px).max(c.z().abs_diff(pz))
@@ -1270,7 +1352,10 @@ fn skeleton_key(engine: &mut Engine, client: &mut HarnessClient) -> usize {
                     {
                         client.op_obj(3, x, z, *key);
                         run(engine, client, 8);
-                        assert_eq!(held(engine, client, &format!("olaf2_gate_key_{}", n + 1)), 1);
+                        assert_eq!(
+                            held(engine, client, &format!("olaf2_gate_key_{}", n + 1)),
+                            1
+                        );
                         return n + 1;
                     }
                 }
@@ -1289,7 +1374,27 @@ fn into_the_far_room(engine: &mut Engine, client: &mut HarnessClient) {
     client.if_button(1, BACKPACK, slot, spade);
     run(engine, client, 8);
     assert_eq!(coord(engine, client).2 / 64, 158, "dug into the cave");
-    assert!(walk(engine, client, cave(20, 35)), "entrance to skull wall: {:?}", coord(engine, client));
+    let to_wall = [
+        (13, 9),
+        (20, 8),
+        (27, 9),
+        (34, 10),
+        (42, 10),
+        (47, 13),
+        (43, 17),
+        (46, 22),
+        (47, 27),
+        (40, 28),
+        (34, 30),
+        (27, 31),
+        (22, 34),
+        (20, 35),
+    ];
+    assert!(
+        walk_legs(engine, client, &to_wall),
+        "entrance to skull wall: {:?}",
+        coord(engine, client)
+    );
     let wall = id(engine, "loc", "olaf2_skull_puzzle_wall");
     let (wx, wz) = cave(19, 35);
     if (varp(engine, client, "olaf2_extra_var") >> 1) & 1 == 0 {
@@ -1304,7 +1409,11 @@ fn into_the_far_room(engine: &mut Engine, client: &mut HarnessClient) {
                 break;
             }
         }
-        assert_eq!((varp(engine, client, "olaf2_extra_var") >> 1) & 1, 1, "skull wall solved");
+        assert_eq!(
+            (varp(engine, client, "olaf2_extra_var") >> 1) & 1,
+            1,
+            "skull wall solved"
+        );
         run(engine, client, 2);
     }
     client.op_loc(1, wx, wz, wall);
@@ -1365,31 +1474,46 @@ fn olaf_whole_quest() {
         run(engine, &mut client, 12);
         go(engine, &client, (OLAF.0 + 1, OLAF.1));
         settle(engine, &mut client, 2);
-        talk(engine, &mut client, &["Alright, here, have some food. Now give me the map."]);
+        talk(
+            engine,
+            &mut client,
+            &["Alright, here, have some food. Now give me the map."],
+        );
         assert_eq!(held(engine, &client, "olaf_treasuremap"), 1);
 
         // Down the hole and through the skull wall.
         into_the_far_room(engine, &mut client);
 
         // A skeleton's key and two barrels, both in the room behind the wall.
-        let key = skeleton_key(engine, &mut client);
+        let mut key = skeleton_key(engine, &mut client);
+        assert!(
+            walk_legs(engine, &mut client, &[(16, 43), (16, 49), (22, 49)]),
+            "to the barrels: {:?}",
+            coord(engine, &client)
+        );
         take_barrel(engine, &mut client, cave(28, 52));
         take_barrel(engine, &mut client, cave(25, 48));
 
         // The walkway and the gate. A slip puts the player back by the tree: dig and come again.
         let barrel = id(engine, "obj", "olaf2_walkway_repair_barrel_inv");
         let gate = id(engine, "loc", "olaf2_rusty_gate_puzzle");
-        let shape = ["square", "cross", "triangle", "circle", "star"][key - 1];
-        let mut through = false;
+        // The chest is opened from the south: the wreck closes the other sides.
+        let beside_chest = (CHEST.0, CHEST.1 - 1);
+        let across = [(43, 55), (49, 55), (54, 50), (52, 51)];
+        let mut there = false;
         for _ in 0..60 {
             let (x, _, z) = coord(engine, &client);
             if z < 10000 {
                 into_the_far_room(engine, &mut client);
                 continue;
             }
-            if z == WALK_Z && x > GATE.0 {
-                through = true;
+            if (x, z) == beside_chest {
+                there = true;
                 break;
+            }
+            if x > GATE.0 {
+                walk_legs(engine, &mut client, &across);
+                continue;
             }
             keep_alive(engine, &client);
             let gap = [(1u32, 33u16, 3u32), (2, 35, 4)]
@@ -1403,17 +1527,24 @@ fn olaf_whole_quest() {
                     client.op_loc_t(hx, hz, hotspot, BACKPACK, slot, barrel);
                     run(engine, &mut client, 4);
                 }
+            } else if (1..=5).all(|n| held(engine, &client, &format!("olaf2_gate_key_{n}")) == 0) {
+                // A fall past the gate costs another key.
+                key = skeleton_key(engine, &mut client);
             } else if walk(engine, &mut client, walk_at(36)) {
+                let shape = ["square", "cross", "triangle", "circle", "star"][key - 1];
                 client.op_loc(1, GATE.0, GATE.1, gate);
                 run(engine, &mut client, 4);
                 lock(engine, &mut client, &format!("olaf2_{shape}_lock_button"));
                 run(engine, &mut client, 6);
             }
         }
-        assert!(through, "past the gate: {:?}", coord(engine, &client));
+        assert!(
+            there,
+            "past the gate to the chest: {:?}",
+            coord(engine, &client)
+        );
 
         // The wreck, Ulfric and the chest.
-        assert!(walk(engine, &mut client, (CHEST.0 - 1, CHEST.1)), "{:?}", coord(engine, &client));
         keep_alive(engine, &client);
         open_chest(engine, &mut client);
         let nid = *ulfric(engine).first().expect("Ulfric rises");
@@ -1432,7 +1563,11 @@ fn olaf_whole_quest() {
             client.op_npc(2, nid);
             run(engine, &mut client, 10);
         }
-        assert!(walk(engine, &mut client, (CHEST.0 - 1, CHEST.1)), "{:?}", coord(engine, &client));
+        assert!(
+            walk(engine, &mut client, beside_chest),
+            "{:?}",
+            coord(engine, &client)
+        );
         open_chest(engine, &mut client);
         assert_eq!(stage(engine, &client), 80, "Olaf's Quest complete");
         assert_eq!(held(engine, &client, "coins"), 20_000);
