@@ -111,16 +111,21 @@ if (~rocko_izzy_inside = false | inv_total(inv, rocko_izzy_lockpicks) > 0) {
 ~mesbox("You pick the lock on the door with the specialised lockpicks, and slip out into the corridor.");
 p_teleport(0_47_46_25_41);
 
-[oploc1,rocko_prison_stairs01] ~rocko_prison_climb(1);
-[oploc1,rocko_prison_stairs02] ~rocko_prison_climb(-1);
-
-[proc,rocko_prison_climb](int $levels)
-def_coord $dest = movecoord(coord, 0, $levels, 0);
-if (map_blocked($dest) = true) {
-    ~displaymessage(^dm_default);
-    return;
+// Both flights run the way their loc faces (cache 647: the loc angles, and the floor one level up
+// is blocked at the foot's end). The landing tiles are the far end of each flight, unsourced.
+[oploc1,rocko_prison_stairs01]
+switch_coord (loc_coord) {
+    case 0_47_46_25_37 : p_telejump(1_47_46_27_37);
+    case 1_47_46_29_37 : p_telejump(2_47_46_29_36);
+    case default : ~displaymessage(^dm_default);
 }
-p_telejump($dest);
+
+[oploc1,rocko_prison_stairs02]
+switch_coord (loc_coord) {
+    case 1_47_46_25_37 : p_telejump(0_47_46_24_37);
+    case 2_47_46_29_37 : p_telejump(1_47_46_29_39);
+    case default : ~displaymessage(^dm_default);
+}
 
 [oploc1,door_31454]
 if (coordx(coord) < coordx(loc_coord)) {

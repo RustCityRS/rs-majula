@@ -1883,9 +1883,11 @@ fn izzy_wants_wandas_brooch_from_the_evidence_lockers() {
         op_on_level(engine, &mut client, "rocko_prison_stairs01", (3033, 2981), 0);
         settle(engine, &mut client, 3);
         assert_eq!(level(engine, &client), 1);
+        assert_eq!(coord(engine, &client), (3035, 2981));
         op_on_level(engine, &mut client, "rocko_prison_stairs01", (3037, 2981), 1);
         settle(engine, &mut client, 3);
         assert_eq!(level(engine, &client), 2);
+        assert_eq!(coord(engine, &client), (3037, 2980));
 
         // The guard's things open the lockers' door.
         wear(engine, &client, 0, "rocko_izzy_guard_hat");
