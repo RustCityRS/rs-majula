@@ -417,10 +417,11 @@ fn stand_at_edge(engine: &mut Engine, client: &mut HarnessClient, south: bool) {
     client.packets();
 }
 
-/// Waits for a creature to drift `from..=to` tiles from the player.
+/// Waits, at most two minutes (200 ticks), for a creature to drift `from..=to` tiles from the
+/// player.
 fn creature_within(engine: &mut Engine, client: &mut HarnessClient, from: u16, to: u16) -> Nid {
     let want = tid(engine, "npc", "light_creature");
-    for _ in 0..1500 {
+    for _ in 0..200 {
         let me = coord(engine, client);
         let found = engine
             .npc_list
@@ -442,10 +443,11 @@ fn creature_within(engine: &mut Engine, client: &mut HarnessClient, from: u16, t
     panic!("no light creature drifts {from}-{to} tiles from {:?}", coord(engine, client));
 }
 
-/// Uses a lit sapphire lantern on a creature and follows the ride. Returns the ticks from the
-/// attraction line to the landing.
+/// Stands at the edge opposite the way of travel (`south` is that way), uses a lit sapphire
+/// lantern on a creature and follows the ride. Returns the ticks from the attraction line to the
+/// landing.
 fn ride(engine: &mut Engine, client: &mut HarnessClient, south: bool) -> usize {
-    stand_at_edge(engine, client, south);
+    stand_at_edge(engine, client, !south);
     give(engine, client, 0, "tog_sapphire_lantern_lit");
     let mut nid = creature_within(engine, client, 0, 7);
     client.op_npc_t(nid, BACKPACK, 0, tid(engine, "obj", "tog_sapphire_lantern_lit"));
@@ -486,7 +488,7 @@ fn ride(engine: &mut Engine, client: &mut HarnessClient, south: bool) -> usize {
             while engine.harness_player(client.pid).unwrap().state.active_script.is_some() {
                 engine.tick();
                 end += 1;
-                assert!(end < 100, "the ride ends");
+                assert!(end < tick + 100, "the ride ends");
             }
             assert!(moves >= 3, "carried across in steps: {moves}");
             assert!(carried, "a light creature carries the player");
