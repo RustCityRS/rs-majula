@@ -187,8 +187,16 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, npc: &str) {
 
 /// Talks to `npc`, taking `choices`.
 fn talk(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&str]) -> Conversation {
+    assert!(engine.harness_player(client.pid).is_some(), "gone before {npc}");
     click(engine, client, npc);
+    assert!(engine.harness_player(client.pid).is_some(), "gone walking to {npc}");
     let talk = converse(engine, client, choices, 300);
+    assert!(
+        engine.harness_player(client.pid).is_some(),
+        "gone talking to {npc} at clock {}: {:?}",
+        engine.clock,
+        talk.texts
+    );
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
 }
