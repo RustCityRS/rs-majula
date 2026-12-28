@@ -53,9 +53,20 @@ if (last_useitem = lunar_moonclan_kindling_soaked & %lunar_brazier_lit = 1 & ~lu
 
 // The My Life book ("lecturn") wakes the player at the brazier.
 [oploc1,lunar_dream_dream_plinth]
+def_boolean $done = false;
+if (%lunar_quest_main = ^lunar_me_beaten) {
+    if (~p_choice2_header("Yes", 1, "No", 2, "Are you sure you want to read and return to reality?") = 2) {
+        return;
+    }
+    $done = true;
+    ~chatplayer("<p,neutral>Let's see what this says... It seems to be my life story... 'It was in the age of the fifth that a child was born of simple beginnings. Even though <text_gender("he", "she")> started <text_gender("his", "her")> life with little money to <text_gender("his", "her")> name, and nothing but a dream of adventure, <text_gender("he", "she")> began <text_gender("his", "her")> career by...'");
+}
 %lunar_pt3_indream = 0;
 %lunar_brazier_lit = 0;
 p_telejump(^lunar_brazier_exit);
+if ($done = true) {
+    ~chatplayer("<p,confused>Huh? Was it all a dream?");
+}
 
 // ---- The platforms to the dice and the numbers ----
 
@@ -86,6 +97,11 @@ return(false);
 [opnpc1,lunar_moon_dream_man]
 if (%lunar_spoken_centre = 0) {
     @lunar_man_first;
+}
+if (%lunar_quest_main = ^lunar_me_beaten) {
+    ~chatplayer("<p,happy>I did it! I confronted myself!");
+    ~lunar_man("<p,happy>Well done, I think your lesson is complete, best you wake yourself up! Go read the book on the lecturn.");
+    return;
 }
 ~chatplayer("<p,neutral>Hi.");
 ~lunar_man("<p,neutral>Have you learnt anything?");
@@ -154,7 +170,9 @@ if (~lunar_all_told = true) {
 ~chatplayer("<p,happy>Excellent. Now what?");
 ~lunar_man("<p,neutral>There is one more challenge you must face. I can't tell you what to expect, you are still being tested. Would you like to face your final challenge?");
 switch_int(~p_choice2("Of course, I'm ready.", 1, "I'm not ready yet, give me some time.", 2)) {
-    case 1 : ~chatplayer("<p,happy>Of course, I'm ready.");
+    case 1 :
+        ~chatplayer("<p,happy>Of course, I'm ready.");
+        @lunar_me_challenge;
     case 2 : ~chatplayer("<p,neutral>I'm not ready yet, give me some time.");
 }
 

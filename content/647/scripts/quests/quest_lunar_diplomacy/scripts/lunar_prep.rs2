@@ -73,6 +73,8 @@ if ($stage = ^lunar_met_meteora) {
     @lunar_oneiro_staff;
 } else if ($stage = ^lunar_staff_given) {
     @lunar_oneiro_handin;
+} else if ($stage = ^lunar_me_beaten) {
+    @lunar_oneiro_open_mind;
 } else if ($stage >= ^lunar_prep_done & $stage < ^lunar_diplomacy_complete) {
     ~chatplayer("<p,neutral>Hi.");
     @lunar_oneiro_laundry;
