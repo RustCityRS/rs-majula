@@ -97,10 +97,35 @@ if (last_useitem = elemental_workshop_2_key & %elemental_quest_2_main ! 0) {
 }
 mes("Nothing interesting happens.");
 
-// The opened hatch leads down into the Elemental Workshop II. Arrival tile: no source gives it
-// (For-Tyler list); this is level 0 of region l30_80 beside elem2_stairs2.
+// The second workshop's stairs, as the 647 map places them: the hatch comes down beside the
+// stairs on the main floor (level 2), the stairwell there goes down to the extractor room (level
+// 0), and the gantry stairs go up to the walkway that reaches the broken piping (level 3).
+// The arrival tiles are read off the map; no source gives them.
 [oploc1,elem2_stairs_door_open]
+p_teleport(2_30_80_33_33);
+
+[oploc1,elem2_stairs1]
+p_teleport(0_42_154_31_33);
+
+[oploc1,elem2_stairs_door_open_no_hatch]
 p_teleport(0_30_80_28_41);
+
+[oploc1,elem2_stairs2]
+p_teleport(2_30_80_28_37);
+
+[oploc1,elem_gantry_stairs]
+if (loc_coord = 2_30_80_29_29) {
+    p_teleport(3_30_80_28_29);
+    return;
+}
+p_teleport(3_30_80_39_39);
+
+[oploc1,elem_gantry_stairs_top]
+if (loc_coord = 3_30_80_29_29) {
+    p_teleport(2_30_80_30_29);
+    return;
+}
+p_teleport(2_30_80_37_39);
 
 // Journal. No source gives this quest's journal lines, so none are written (For-Tyler list); a
 // finished quest shows the standard footer.

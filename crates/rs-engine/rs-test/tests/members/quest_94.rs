@@ -1205,3 +1205,101 @@ fn the_mind_bar_is_made_and_the_helm_completes_the_quest() {
         assert!(errors.is_empty(), "no script errors: {errors:?}");
     });
 }
+
+/// The tiles a walking player reaches from `from` on one level, within the workshop's square.
+fn reachable(from: (u16, u16), level: u8) -> std::collections::HashSet<(u16, u16)> {
+    let mut seen = std::collections::HashSet::from([from]);
+    let mut open = vec![from];
+    while let Some((x, z)) = open.pop() {
+        for (dx, dz) in [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)] {
+            let at = (
+                x.wrapping_add_signed(dx as i16),
+                z.wrapping_add_signed(dz as i16),
+            );
+            if (1920..1984).contains(&at.0)
+                && (5120..5184).contains(&at.1)
+                && rsmod::can_travel(level, x, z, dx, dz, 1, 0, rsmod::CollisionType::Normal)
+                && walkable(at.0, level, at.1)
+                && seen.insert(at)
+            {
+                open.push(at);
+            }
+        }
+    }
+    seen
+}
+
+/// Ops a stair from a tile that reaches it, and returns where the player lands.
+fn climb(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    op: &str,
+    at: (u16, u16),
+    level: u8,
+    shape: (u8, u8, u8, i8),
+) -> (u16, u8, u16) {
+    stand_in_reach(engine, client, at, level, shape);
+    search(engine, client, op, at, 5);
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    assert!(
+        walkable(c.x(), c.y(), c.z()),
+        "{op} lands on a walkable tile: {} {} {}",
+        c.x(),
+        c.y(),
+        c.z()
+    );
+    (c.x(), c.y(), c.z())
+}
+
+/// Every floor of the second workshop is reached and left by its own stairs, on foot.
+#[test]
+fn the_stairs_join_the_hatch_to_every_floor() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_stairs");
+        qualified(engine, &client);
+        set_var(engine, &client, "elemental_quest_2_bits", 1 | HATCH_OPEN);
+        let c = &mut client;
+        let two = |angle| (2, 2, angle, 10);
+        let beside = |seen: &std::collections::HashSet<(u16, u16)>, (x, z): (u16, u16)| {
+            [(x - 1, z), (x + 1, z), (x, z - 1), (x, z + 1)]
+                .iter()
+                .any(|t| seen.contains(t))
+        };
+
+        // Hatch: down to the main floor, from which the stairwell and both gantry stairs are walked to.
+        let (x, y, z) = climb(engine, c, "elem2_stairs_door", HATCH, 0, two(0));
+        assert_eq!(y, 2);
+        let main = reachable((x, z), 2);
+        for goal in [(1949, 5150), (1950, 5149), (1958, 5159)] {
+            assert!(beside(&main, goal), "main floor reaches {goal:?} from {x} {z}");
+        }
+
+        // Back up to the first workshop.
+        let (_, y, _) = climb(engine, c, "elem2_stairs1", (1953, 5154), 2, two(0));
+        assert_eq!(y, 0);
+
+        // Gantry stairs: up, along the walkway to the broken piping's side, and down.
+        for (stair, angle) in [((1949, 5149), 0), ((1958, 5159), 2)] {
+            let (x, y, z) = climb(engine, c, "elem_gantry_stairs", stair, 2, (1, 1, angle, 10));
+            assert_eq!(y, 3);
+            assert!(
+                reachable((x, z), 3).contains(&(1953, 5167)),
+                "the walkway reaches the pipe from {x} {z}"
+            );
+            let (x, y, z) = climb(engine, c, "elem_gantry_stairs_top", stair, 3, (1, 1, angle, 10));
+            assert_eq!(y, 2);
+            assert!(main.contains(&(x, z)), "back on the main floor at {x} {z}");
+        }
+
+        // Stairwell: down to the extractor room and up again.
+        let (_, y, _) = climb(engine, c, "elem2_stairs_door_open_no_hatch", (1948, 5158), 2, two(0));
+        assert_eq!(y, 0);
+        let (x, y, z) = climb(engine, c, "elem2_stairs2", (1948, 5159), 0, two(2));
+        assert_eq!(y, 2);
+        assert!(main.contains(&(x, z)), "back on the main floor at {x} {z}");
+
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "no script errors: {errors:?}");
+    });
+}
