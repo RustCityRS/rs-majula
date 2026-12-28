@@ -5,7 +5,6 @@
 use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
-use rs_util::Nid;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;

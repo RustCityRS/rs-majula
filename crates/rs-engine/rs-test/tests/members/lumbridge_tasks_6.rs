@@ -10,7 +10,6 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::{BACKPACK, com};
-use rs_util::Nid;
 use rs_test::runner;
 use rs_test::talk::task_done;
 use rs_ver::TypeId;

@@ -11,7 +11,6 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_protocol::network::game::server_prot::ServerProt;
 use rs_test::names::{BACKPACK, com, iface};
-use rs_util::Nid;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to, task_done};
 use rs_ver::TypeId;

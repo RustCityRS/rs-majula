@@ -9,7 +9,6 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::com;
-use rs_util::Nid;
 use rs_test::runner;
 use rs_test::server::settexts;
 use rs_test::talk::{Conversation, converse, talk_to, task_done};
