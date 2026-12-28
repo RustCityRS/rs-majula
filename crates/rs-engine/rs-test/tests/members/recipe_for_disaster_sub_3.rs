@@ -1025,7 +1025,10 @@ fn the_whole_quest_from_start_to_pete() {
         // The pen: in through the door, a crab, out again.
         engine.harness_telejump(client.pid, 2974, 1, 9513);
         wait(engine, &mut client, 3);
-        op_loc1(engine, &mut client, "pen_wall_doorl", (2974, 9514), 30);
+        // The guards speak first; click through them.
+        op_loc1(engine, &mut client, "pen_wall_doorl", (2974, 9514), 3);
+        converse(engine, &mut client, &[], 80);
+        wait(engine, &mut client, 3);
         assert_eq!(coord_of(engine, &client), (2974, 9515, 1));
         let crab = beside(engine, &mut client, "hundred_pirate_giant_crab");
         kill_and_take(engine, &mut client, crab, "hundred_pirate_giant_crab_meat");
