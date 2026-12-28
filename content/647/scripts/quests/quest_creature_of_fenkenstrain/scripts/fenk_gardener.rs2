@@ -52,9 +52,11 @@ switch_int (~fenk_gardener_choice) {
         ~chatnpc("<p,neutral>So oi thinks to meself, I don't needs any 'ead to be getting on with me gardenin', long as I got me hands and me spade.");
         ~chatplayer("<p,quiz>Would you show me where the place was?");
         ~chatnpc("<p,neutral>Well, oi s'pose oi've got ten minutes to spare.");
+        // STAND-IN: which topic sets the flag is not known; the head story, as it starts the hunt.
         %fenk_spoken_to_gardener = 1;
         // The castle's gardener hides and a copy follows the player for 1000 ticks.
         %fenk_gardener_directions = 1;
+        // STAND-IN: the follow mechanism and length are not known; a copy for 1000 ticks, the "ten minutes" he says.
         npc_add(coord, fenk_gardener_multi, 1000);
         npc_setmode(playerfollow);
         settimer(fenk_gardener_follow, 1000);
@@ -83,6 +85,7 @@ if (~fenk_in_haunted_woods = false) {
     ~chatnpc("<p,neutral>You need to head off to them Haunted Woods, mate.");
     return;
 }
+// STAND-IN: the size of "the right spot" is not known; 2 tiles, next to the grave.
 if (distance(coord, ^fenk_ed_grave) <= 2) {
     ~chatnpc("<p,neutral>This is the place where I met me' maker.");
     return;
@@ -104,6 +107,8 @@ return (inzone(0_55_54_0_0, 0_57_54_63_63, coord));
 // Once the body is sewn the menu has two new options in place of the head story (wiki: "Two new
 // options replace the Haunted Woods option"). No source found: which of the first menu's options
 // they replace (the head story is taken), and whether the key is given again if it is lost (it is).
+// STAND-IN: which first-menu option the two new ones replace is not known (the head story is taken);
+// STAND-IN: whether a lost shed key is given again is not known (it is, so the quest cannot stick).
 [proc,fenk_gardener_choice]()(int)
 if (%fenk_quest >= ^fenk_sewn) {
     return (~p_choice4("Can you tell me anything about Fenkenstrain?", 1, "Do you know where the key to the shed is?", 4, "Do you know where I can find a lightning conductor mould is?", 5, "What's your name?", 3));

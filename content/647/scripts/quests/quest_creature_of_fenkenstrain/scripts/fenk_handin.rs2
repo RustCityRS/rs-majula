@@ -6,6 +6,7 @@
 // already in is not taken), that thread is taken in whatever amount is held up to five, and the
 // task's repeat line (in the lightning part).
 
+// STAND-IN: how parts are handed in and in what order is not known; talking or using one, arms, legs, torso, head.
 [label,fenk_stage_one]
 if (inv_total(inv, fenk_arms) > 0 | inv_total(inv, fenk_legs) > 0 | inv_total(inv, fenk_torso) > 0 | inv_total(inv, fenk_head_full) > 0) {
     @fenk_hand_in;
@@ -66,6 +67,7 @@ if (inv_total(inv, needle) > 0 & %fenk_needle ! 1) {
     ~chatnpc("<p,neutral>Ah, a needle. Wonderful.");
 }
 if (inv_total(inv, thread) > 0 & %fenk_threads_given < 5) {
+    // STAND-IN: how much thread he takes at once is not known; whatever is held, up to five.
     def_int $give = min(inv_total(inv, thread), calc(5 - %fenk_threads_given));
     inv_del(inv, thread, $give);
     %fenk_threads_given = calc(%fenk_threads_given + $give);

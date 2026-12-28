@@ -3,6 +3,7 @@
 // Fenkenstrain again", "Pickpocketing Dr. Fenkenstrain"), with plain ASCII dashes and ellipses.
 // A multinpc's trigger is its own type's (as Pikkupstix's, npc_6988).
 // No source found: any chathead expression (the transcript has none), so every line is neutral.
+// STAND-IN: chathead expressions are not known (quest-wide); neutral where the line shows no mood.
 [opnpc1,fenk_fenkenstrain]
 switch_int (%fenk_quest) {
     case ^fenk_not_started : @fenk_fenky_apply;
@@ -76,6 +77,7 @@ if ($word ! 4 | $skill ! 4) {
 // "Talking to Fenkenstrain again".
 // No source found: which options end the talk and which return to the menu (the transcript lists
 // each option with its answer and no more).
+// STAND-IN: which options return to the menu is not known; the follow-up questions loop, the rest end the talk.
 [label,fenk_fenky_repeat]
 def_int $option = ~p_choice5("Do you know where I could find body parts?", 1, "What do you want me to do again?", 2, "Why do you want to make a creature?", 3, "Will this creature put me out of a job?", 4, "I must get back to work, sir.", 5);
 if ($option = 1) {

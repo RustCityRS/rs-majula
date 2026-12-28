@@ -497,6 +497,8 @@ if (inv_total(inv, $mould) > 0) {
 
 // The lightning conductor (Creature of Fenkenstrain): a silver bar each, no Crafting level or xp
 // (no source found for either).
+// STAND-IN: the conductor's level, xp, make-X prompt, animation and sound are not known; no level or xp,
+// STAND-IN: make-X acts as make-all, the furnace animation and sound.
 [if_button1,crafting_silver_casting:com_37] @fenk_cast_conductor(1);
 [if_button2,crafting_silver_casting:com_37] @fenk_cast_conductor(5);
 [if_button3,crafting_silver_casting:com_37] @fenk_cast_conductor(^crafting_make_all);

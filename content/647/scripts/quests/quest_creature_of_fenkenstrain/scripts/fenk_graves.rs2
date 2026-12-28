@@ -16,6 +16,7 @@ if (loc_coord = ^fenk_ed_grave) {
 if (loc_coord ! ^fenk_ed_grave | inv_total(inv, spade) < 1) {
     return;
 }
+// STAND-IN: whether a second head can be dug is not known; none while one is held or handed in.
 if (%fenk_quest < ^fenk_started | %fenk_head = 1 | inv_total(inv, fenk_head_empty) > 0 | inv_total(inv, fenk_head_full) > 0) {
     return;
 }
@@ -24,5 +25,6 @@ if (inv_freespace(inv) < 1) {
     return;
 }
 anim(human_dig, 0);
+// STAND-IN: the dig length is not known; 2 ticks.
 p_delay(2);
 inv_add(inv, fenk_head_empty, 1);

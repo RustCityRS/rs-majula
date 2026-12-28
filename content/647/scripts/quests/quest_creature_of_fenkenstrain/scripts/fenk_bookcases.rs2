@@ -33,6 +33,7 @@ switch_int (~p_choice4_header("1001 Ways To Eat Fried Gizzards", 1, "Practical G
 }
 
 [proc,fenk_take_amulet](obj $amulet, string $name)
+// STAND-IN: when an amulet can be taken again is not known; only while none is held and the cavern is shut.
 if (%fenk_quest < ^fenk_started | %fenk_unlocked_cavern = 1 | inv_total(inv, $amulet) > 0 | inv_total(inv, fenk_star_amulet) > 0) {
     return;
 }
@@ -40,6 +41,7 @@ if (inv_freespace(inv) < 1) {
     ~displaymessage(^dm_invspace);
     return;
 }
+// STAND-IN: how long the bookcase stays open is not known; its own animation only.
 loc_anim(fenk_bookcase_open);
 inv_add(inv, $amulet, 1);
 ~mesbox("As you pull the book a hidden latch springs into place, and the bookcase swings open, revealing a secret compartment. You find <$name> amulet in the secret compartment.");

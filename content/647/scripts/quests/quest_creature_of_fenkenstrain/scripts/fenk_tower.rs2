@@ -9,6 +9,7 @@
 if (inv_total(inv, fenk_tower_key) < 1) {
     return;
 }
+// STAND-IN: how long the tower door stays open is not known; 500 ticks.
 ~open_door(500);
 
 // "Right and Wrong".
@@ -33,6 +34,7 @@ inv_add(inv, fenk_tower_key, 1);
 ~chatnpc("<p,neutral>So have you destroyed it?!?");
 ~chatplayer("<p,neutral>Not yet.");
 ~chatnpc("<p,neutral>Please, hurry - save me!!!");
+// STAND-IN: whether a lost tower key is replaced is not known; it is, so the quest cannot stick.
 if (inv_total(inv, fenk_tower_key) < 1 & inv_total(bank, fenk_tower_key) < 1) {
     inv_add(inv, fenk_tower_key, 1);
 }
@@ -86,7 +88,8 @@ switch_int (%fenk_quest) {
 
 // The ring is picked from Fenkenstrain's pocket once Rologarth has told the truth, with 25
 // Thieving (wiki oldid=526999). The scroll's message and reward lines are the wiki's picture of
-// it, "Creature of Fenkenstrain Reward.png". No source found: a chance of failing (it always
+// it, File:Creature of Fenkenstrain reward.png, revision of 2009-10-05 (current until
+// 2012-02-19). No source found: a chance of failing (it always
 // works), the line under 25 Thieving (he only says what he says before), any line for the pick.
 [label,fenk_pickpocket]
 if (%fenk_quest >= ^fenk_complete) {
@@ -96,16 +99,19 @@ if (%fenk_quest < ^fenk_truth_heard | stat(thieving) < 25) {
     ~chatnpc("<p,neutral>What do you think you're doing???");
     return;
 }
+// STAND-IN: the pickpocket chance is not known; it always works once the level is met.
 if (inv_freespace(inv) < 1) {
     ~displaymessage(^dm_invspace);
     return;
 }
 anim(human_pickpocket, 0);
+// STAND-IN: the pickpocket length is not known; 1 tick.
 p_delay(1);
 inv_add(inv, ring_of_charos, 1);
 stat_advance(thieving, 10000);
 %fenk_quest = ^fenk_complete;
 ~send_quest_progress(^questlist_fenk, %fenk_quest, ^fenk_complete);
+// STAND-IN: the scroll's model zoom is not known; 250.
 ~send_quest_complete2(^questlist_fenk, ring_of_charos, 250, ^fenk_questpoints, "You have completed Creature of Fenkenstrain!", "Ring of Charos|1000 Thieving XP");
 
 // "Post-Quest Dialogue".

@@ -10,6 +10,7 @@
 // the chest's spare key (given only to who has passed the gate and holds no key).
 
 // The castle's tombstone, in the west of the castle's grounds (3574,3526).
+// STAND-IN: which tombstone needs the star amulet is not known; both do.
 [oplocu,fenk_coffin]
 if (last_useitem = fenk_star_amulet) {
     %fenk_unlocked_cavern = 1;
@@ -19,12 +20,15 @@ if (last_useitem = fenk_star_amulet) {
 if (%fenk_unlocked_cavern ! 1) {
     return;
 }
+// STAND-IN: the landing tiles are not known; the free tile beside each cave ladder.
 if (loc_coord = 0_55_55_54_6) {
     p_telejump(0_55_155_57_7);
 } else if (loc_coord = 0_54_55_49_51) {
     p_telejump(0_54_155_47_50);
 }
 
+// STAND-IN: whether the key is needed each time and how long the gate stays open are not known;
+// STAND-IN: once per quest, 100 ticks.
 [oploc1,fenk_mausoleum_door]
 if (%fenk_coffin = 1) {
     loc_change(fenk_mausoleum_door_open, 100);
@@ -37,6 +41,7 @@ inv_del(inv, fenk_mausoleum_key, 1);
 %fenk_coffin = 1;
 loc_change(fenk_mausoleum_door_open, 100);
 
+// STAND-IN: who the chest gives a spare key is not known; only who passed the gate and holds none.
 [oploc1,fenk_chest_open]
 if (%fenk_coffin ! 1 | inv_total(inv, fenk_mausoleum_key) > 0) {
     return;
@@ -81,6 +86,7 @@ obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
 if (inv_total(inv, spade) < 1 | %fenk_quest ! ^fenk_started) {
     return;
 }
+// STAND-IN: which grave gives which part is not known; west arms, middle legs, east torso.
 if (loc_coord = 0_54_55_46_56) {
     if (%fenk_arms = 1 | inv_total(inv, fenk_arms) > 0) {
         return;
@@ -103,6 +109,7 @@ if (inv_freespace(inv) < 1) {
     ~displaymessage(^dm_invspace);
     return;
 }
+// STAND-IN: the dig length is not known; 2 ticks.
 anim(human_dig, 0);
 p_delay(2);
 inv_add(inv, $part, 1);

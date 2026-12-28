@@ -17,8 +17,10 @@
 if (inv_total(inv, fenk_shed_key) < 1) {
     return;
 }
+// STAND-IN: how long the shed door stays open is not known; 500 ticks.
 ~open_door(500);
 
+// STAND-IN: what gates the cupboard and how long it stays open are not known; quest started, 500 ticks.
 [oploc1,fenk_broomcupboard]
 if (%fenk_quest < ^fenk_started) {
     return;
@@ -34,6 +36,7 @@ if (%fenk_quest < ^fenk_started) {
 }
 inv_add(inv, fenk_brush0, 1);
 
+// STAND-IN: what gates the cane pile is not known; quest started.
 [oploc1,fenk_canepile]
 if (%fenk_quest < ^fenk_started) {
     return;
@@ -50,6 +53,7 @@ switch_obj (last_useitem) {
 }
 
 [label,fenk_brush_step](namedobj $from, namedobj $to)
+// STAND-IN: the brush's Crafting level and xp are not known; 20 (the quest's Crafting requirement), no xp.
 if (stat(crafting) < 20) {
     return;
 }
@@ -64,6 +68,7 @@ inv_add(inv, $to, 1);
 // The finished brush up the west fireplace's chimney.
 [oplocu,fenk_fireplace]
 if (last_useitem = fenk_brush3 & loc_coord = 1_55_55_24_35) {
+    // STAND-IN: whether the brush is used up is not known; it is kept.
     inv_add(inv, fenk_lightning_mould, 1);
     return;
 }
@@ -81,5 +86,6 @@ if (%fenk_quest = ^fenk_sewn) {
     %fenk_quest = ^fenk_conductor_repaired;
     ~send_quest_progress(^questlist_fenk, %fenk_quest, ^fenk_complete);
 }
+// STAND-IN: how long the repaired conductor shows is not known; 30 ticks.
 loc_change(fenk_conductor_repaired, 30);
 mes("You repair the lightning conductor not one moment too soon - a tremendous bolt of lightning melts the new lightning conductor, and power blazes throughout the castle, if only briefly.");
