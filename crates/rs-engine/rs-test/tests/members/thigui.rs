@@ -7,8 +7,9 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_io::Packet;
 use rs_pack::cache::VarValue;
-use rs_protocol::network::game::client::oploc3::OpLoc3;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
 use rs_util::Nid;
@@ -31,12 +32,15 @@ const THIEVING: usize = 17;
 fn loc_op(engine: &mut Engine, client: &mut HarnessClient, op: u8, (x, z): (u16, u16), name: &str) {
     let loc = engine.cache.locs.get_by_debugname(name).unwrap().id;
     match op {
-        3 => client.send_msg(&OpLoc3 {
-            x,
-            z,
-            loc,
-            ctrl: false,
-        }),
+        3 => {
+            // 647's OPLOC3 as the engine reads it (oploc3.rs).
+            let mut buf = Packet::new(7);
+            buf.p2_alt2(x);
+            buf.p1_alt3(0);
+            buf.p2_alt1(z);
+            buf.p2(loc.g2());
+            client.send(ClientProt::OpLoc3, &buf.data[..buf.pos]);
+        }
         _ => client.op_loc(op, x, z, loc),
     }
 }
