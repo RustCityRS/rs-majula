@@ -790,7 +790,7 @@ fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
         .get(&inv)
         .unwrap();
     (0..28u16)
-        .find(|&s| items.get(s).is_some_and(|i| i.id == o.g2()))
+        .find(|&s| items.get(s).is_some_and(|i| i.obj == o))
         .unwrap_or_else(|| panic!("{name} is held"))
 }
 
@@ -826,6 +826,7 @@ fn shows(t: &Conversation, line: &str) {
 fn sketches_and_vanstrom() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
+        let errors = rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors);
         let mut client = login(engine, "myq3_sketch", 90);
         talk(engine, &mut client, "vertida_sefalatis", &["Okay, thanks."]);
         assert_eq!(stage(engine, &client), 100);
@@ -933,6 +934,9 @@ fn sketches_and_vanstrom() {
             &["How do you like those sketches I did for you?", "Okay, thanks."],
         );
         shows(&t, "really very good");
-        assert_eq!(engine.script_errors.take().len(), 0);
+        assert_eq!(
+            rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors),
+            errors
+        );
     });
 }
