@@ -201,6 +201,23 @@ fn talk_near(
         }
     }
     stands.sort_by_key(|&(sx, sz)| sx.abs_diff(x) + sz.abs_diff(z));
+    for dz in (-6i16..=6).rev() {
+        let row: String = (-6i16..=6)
+            .map(|dx| {
+                let (sx, sz) = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+                let loc = rsmod::is_flagged(sx, sz, level, 0x100);
+                let floor = rsmod::is_flagged(sx, sz, level, 0x200000);
+                match (dx, dz, loc, floor) {
+                    (0, 0, ..) => 'N',
+                    (_, _, true, true) => 'X',
+                    (_, _, true, false) => 'L',
+                    (_, _, false, true) => 'F',
+                    _ => '.',
+                }
+            })
+            .collect();
+        eprintln!("MAP {name} {row}");
+    }
     for (sx, sz) in stands {
         engine.harness_telejump(client.pid, sx, level, sz);
         settle(engine, client, 3);
