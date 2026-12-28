@@ -566,7 +566,7 @@ fn click_loc(engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16, na
 const LINES: [(u16, char, u16, u16); 10] = [
     (1, 'b', 31, 35),
     (2, 'b', 35, 35),
-    (3, 'a', 29, 34),
+    (3, 'c', 28, 33),
     (4, 'a', 30, 34),
     (5, 'a', 33, 34),
     (8, 'b', 29, 32),
