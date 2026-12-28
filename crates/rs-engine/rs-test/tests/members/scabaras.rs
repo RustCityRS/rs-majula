@@ -89,7 +89,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), lev
 }
 
 /// Every spawned npc of that name: its nid, tile and level.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(rs_util::Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list

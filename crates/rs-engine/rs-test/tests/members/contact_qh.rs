@@ -338,7 +338,7 @@ fn the_combat_lamp_grants_two_wishes_of_7000_xp() {
         give(engine, &client, 0, "contact_lantern", 1);
         let master = get(engine, &client, "contact_master");
         set(engine, &client, "contact_master", master & !(3 << 22));
-        for (level, gain) in [(30u8, 0), (31, 70000)] {
+        for (level, gain) in [(30u16, 0), (31, 70000)] {
             let p = engine.harness_player_mut(client.pid).unwrap();
             p.stats.levels[23] = level;
             p.stats.base_levels[23] = level;
