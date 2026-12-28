@@ -36,6 +36,9 @@ return(^false);
 if (last_useitem = ahoy_toy_boat) {
     @ahoy_sew_flag;
 }
+if (last_useitem = woodplank) {
+    @cold_war_make_suit; // quests/quest_cold_war/scripts/clockwork_suit.rs2
+}
 if (last_useitem = reddye) {
     ~ahoy_dye_silk(0, reddye);
     return;
@@ -102,24 +105,8 @@ while ($bit < 6) {
 mes("A small wooden ship with a silk flag. The flag is: <$colours>");
 
 // Dye mixing (the wiki, 2011).
-[opheldu,reddye]
-if (last_useitem = yellowdye) {
-    ~ahoy_mix(reddye, yellowdye, orangedye);
-    return;
-}
-if (last_useitem = bluedye) {
-    ~ahoy_mix(reddye, bluedye, purpledye);
-    return;
-}
-~displaymessage(^dm_default);
-
-[opheldu,bluedye]
-if (last_useitem = yellowdye) {
-    ~ahoy_mix(bluedye, yellowdye, greendye);
-    return;
-}
-~displaymessage(^dm_default);
-
+// [opheldu,reddye] is skill_crafting/scripts/dye_cape/dye_cape.rs2's; it mixes the same dyes.
+// [opheldu,bluedye] is skill_crafting/scripts/dye_cape/dye_cape.rs2's; it mixes the same dyes.
 [proc,ahoy_mix](obj $a, obj $b, obj $result)
 inv_del(inv, $a, 1);
 inv_del(inv, $b, 1);

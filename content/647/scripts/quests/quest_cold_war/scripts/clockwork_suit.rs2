@@ -36,11 +36,7 @@ if (inv_total(inv, poh_clockwork_mechanism) > 0) {
 inv_add(inv, peng_suit_unwound, 1);
 mes("You make a clockwork penguin suit.");
 
-[opheldu,silk]
-if (last_useitem = woodplank) {
-    @cold_war_make_suit;
-}
-~displaymessage(^dm_default);
+// [opheldu,silk] is quests/quest_ghosts_ahoy/scripts/ahoy_ship.rs2's; it jumps to @cold_war_make_suit.
 
 [opheldu,woodplank]
 if (last_useitem = silk) {

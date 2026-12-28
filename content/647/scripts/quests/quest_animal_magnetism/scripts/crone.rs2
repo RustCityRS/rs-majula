@@ -5,6 +5,9 @@
 // the crone agrees (listed in the PR as a gap).
 [opnpc1,old_crone]
 if (%anma_main < ^anma_witch_hint | %anma_main >= ^anma_chickens_for_sale) {
+    if (%ahoy_questvar >= ^ahoy_crone_told & %ahoy_questvar < ^ahoy_commanded) {
+        @ahoy_old_crone_talk; // quests/quest_ghosts_ahoy
+    }
     ~chatnpc("<p,neutral>Yes?");
     return;
 }
