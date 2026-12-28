@@ -133,23 +133,29 @@ npc_add(^muspah_bridge_north, mah1_erjolf, 30);
 ~chatplayer("<p,neutral>Wait, come back! What about your trophy?");
 ~chatplayer("<p,neutral>He's young; I suppose I should have expected him to run at the first sign of trouble.");
 
+[proc,muspah_ali_who]
+~chatplayer("<p,neutral>Who are you?");
+~chatnpc("<p,neutral>They call me Ali the Wise, and I explore the desert in my eternal quest for knowledge.");
+~chatplayer("<p,neutral>And this statue is knowledge?");
+~chatnpc("<p,neutral>Indeed, from my cursory glance I can see that it is incredibly old...");
+~chatnpc("<p,neutral>Perhaps it can tell us something about the beings who created the statue.");
+
+[proc,muspah_ali_plans]
+~chatplayer("<p,neutral>What will you do now?");
+~chatnpc("<p,neutral>I will continue to study and sketch the statue for a while, before returning to Nardah to archive my findings. Then I shall be off out in to the desert again to find out what other treasures it holds.");
+~chatplayer("<p,neutral>Is that how you spend all your time? Wandering the desert?");
+~chatnpc("<p,neutral>Yes, although I have my den in Nardah, I am not there often. I usually only return there to store artefacts I find and to write up my notes.");
+~chatplayer("<p,neutral>Perhaps I'll see you in Nardah one day, then.");
+~chatnpc("<p,neutral>Indeed. If I am not here when you return then you'll find me waiting in Nardah, eager to hear about your adventure. And now, if you'll excuse me, I shall record this magnificent find before another sand storm conceals it again.");
+
 // TC: "Talking to Ali the Wise after waking the Muspah".
 [label,muspah_ali_after_waking]
 while (true) {
     def_int $option = ~p_choice4("Who are you?", 1, "What will you do now?", 2, "I cleared the ice from around the Muspah!", 3, "Never mind.", 4);
     if ($option = 1) {
-        ~chatplayer("<p,neutral>Who are you?");
-        ~chatnpc("<p,neutral>They call me Ali the Wise, and I explore the desert in my eternal quest for knowledge.");
-        ~chatplayer("<p,neutral>And this statue is knowledge?");
-        ~chatnpc("<p,neutral>Indeed, from my cursory glance I can see that it is incredibly old...");
-        ~chatnpc("<p,neutral>Perhaps it can tell us something about the beings who created the statue.");
+        ~muspah_ali_who;
     } else if ($option = 2) {
-        ~chatplayer("<p,neutral>What will you do now?");
-        ~chatnpc("<p,neutral>I will continue to study and sketch the statue for a while, before returning to Nardah to archive my findings. Then I shall be off out in to the desert again to find out what other treasures it holds.");
-        ~chatplayer("<p,neutral>Is that how you spend all your time? Wandering the desert?");
-        ~chatnpc("<p,neutral>Yes, although I have my den in Nardah, I am not there often. I usually only return there to store artefacts I find and to write up my notes.");
-        ~chatplayer("<p,neutral>Perhaps I'll see you in Nardah one day, then.");
-        ~chatnpc("<p,neutral>Indeed. If I am not here when you return then you'll find me waiting in Nardah, eager to hear about your adventure. And now, if you'll excuse me, I shall record this magnificent find before another sand storm conceals it again.");
+        ~muspah_ali_plans;
     } else if ($option = 3) {
         ~chatplayer("<p,neutral>I cleared the ice from around the Muspah!");
         ~chatplayer("<p,neutral>I enchanted sapphires around it, just like you said.");
@@ -172,6 +178,9 @@ while (true) {
 // TC: "Not as He Seems". 2011's: C: npcs 'Muspah' (mah1_nightmare_creature) and 'Jhallan'. No
 // source found: whether others saw the creature change.
 [opnpc1,mah1_nightmare_creature_multi]
+if (%mah1_quest >= ^muspah_canoe_told & %mah1_quest < ^muspah_beneath) {
+    @muspah_jhallan_later;
+}
 if (%mah1_quest < ^muspah_awake | %mah1_quest > ^muspah_needs_help) {
     return;
 }
@@ -212,6 +221,9 @@ if (%mah1_quest = ^muspah_awake) {
 @muspah_jhallan_talk;
 
 [opnpc1,jhallan]
+if (%mah1_quest > ^muspah_needs_help & %mah1_quest < ^muspah_complete) {
+    @muspah_jhallan_later;
+}
 if (%mah1_quest < ^muspah_jhallan | %mah1_quest > ^muspah_needs_help) {
     return;
 }

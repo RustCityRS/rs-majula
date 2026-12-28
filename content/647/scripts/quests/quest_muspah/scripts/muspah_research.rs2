@@ -264,6 +264,15 @@ while (true) {
 if (%mah1_quest < ^muspah_historian_sent) {
     return;
 }
+if (%mah1_quest >= ^muspah_canoe_told) {
+    if (%mah1_quest < ^muspah_canoe_made) {
+        ~chatplayer("<p,neutral>I had better go and find Erjolf.");
+    }
+    return;
+}
+if (%mah1_quest >= ^muspah_needs_help) {
+    @muspah_erjolf_advice;
+}
 if (%mah1_quest >= ^muspah_melted) {
     @muspah_erjolf_fled;
 }
@@ -359,6 +368,10 @@ while (true) {
         $r4 = 7;
     }
     // TC: "Talking to Ali the Wise after waking the Muspah".
+    // TC: "Returning to Ali the Wise".
+    if (%mah1_quest >= ^muspah_needs_help & %mah1_quest < ^muspah_complete) {
+        @muspah_ali_told_truth;
+    }
     if (%mah1_quest >= ^muspah_melted) {
         @muspah_ali_after_waking;
     }

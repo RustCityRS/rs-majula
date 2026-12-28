@@ -77,3 +77,29 @@
 ^muspah_bridge_cave_west = 3456
 // Our own bit of mah1_perm2 (cache 786 puts no varbit on it): the sapphires are bored in.
 ^muspah_bored_bit = 29
+
+// Part 5, A Place to Sleep. 2011's: C: npc 'mah1_erjolf_canoe_multi' shows Erjolf on the Trollweiss
+// coast at 185, 190 and every five stages to 220, and at 250.
+// No source found: these stage values (ours, within those bounds).
+^muspah_canoe_told = 185
+^muspah_canoe_made = 190
+^muspah_beneath = 195
+^muspah_guiding = 200
+^muspah_resting_found = 205
+// 2011's: C: varbit mah1_canoe_state, multiloc 'mah1_canoe_multi': 1 the fallen log, 2 the canoe.
+^muspah_canoe_log = 1
+^muspah_canoe_carved = 2
+
+// 2011's: C: the cave under the ritual site is map square 44_161; its way in and out are locs
+// 'mah1_burial_cave_entrance' (l44_61) and 'mah1_burial_cave_exit' (l44_161).
+// No source found: the two canoe landings, the tiles the cave's ways in and out lead to, where
+// Jhallan stands on arrival and where he settles (from the maps' shape; W: "centre area (just to the
+// south)" and "southern end of the furthest-west cave").
+^muspah_canoe_ritual_shore = 0_44_61_40_29
+^muspah_canoe_home_shore = 0_42_59_4_17
+^muspah_beneath_arrival = 0_44_161_27_60
+^muspah_beneath_outside = 0_44_61_50_18
+^muspah_jhallan_centre = 0_44_161_27_50
+^muspah_jhallan_resting = 0_44_161_4_3
+^muspah_beneath_sw = 0_44_161_0_0
+^muspah_beneath_ne = 0_44_161_63_63
