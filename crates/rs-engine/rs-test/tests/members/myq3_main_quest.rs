@@ -1011,6 +1011,7 @@ fn sketches_and_vanstrom() {
 
 const THIEVING: usize = 17;
 const CONSTRUCTION: usize = 22;
+const MINING: usize = 14;
 
 /// Stands around `at` and sends `act` for `loc` there until `done` is true.
 #[track_caller]
@@ -1144,15 +1145,15 @@ fn lab_to_quest_complete() {
             |e, c, from| xz(e, c) != from,
         );
 
-        assert!(!rsmod::is_flagged(3636, 9696, 0, 0x100 | 0x200000), "landing below");
-        assert!(!rsmod::is_flagged(3642, 3304, 0, 0x100 | 0x200000), "landing above");
+        assert!(!rsmod::is_flagged(3637, 9695, 0, 0x100 | 0x200000), "landing below");
+        assert!(!rsmod::is_flagged(3643, 3306, 0, 0x100 | 0x200000), "landing above");
         lab_loc(
             engine,
             &mut client,
             (3643, 3304),
             "myq3_lab_stairs_down",
             |c, l| c.op_loc(1, 3643, 3304, l),
-            |e, c, _| xz(e, c) == (3636, 9696),
+            |e, c, _| xz(e, c) == (3637, 9695),
         );
         lab_loc(
             engine,
@@ -1179,6 +1180,14 @@ fn lab_to_quest_complete() {
         }
         assert_eq!(held(engine, &client, "myq3_haemalchemy_vol_1"), 1, "telegrabbed");
 
+        lab_loc(
+            engine,
+            &mut client,
+            (3637, 9696),
+            "myq3_lab_stairs_up",
+            |c, l| c.op_loc(1, 3637, 9696, l),
+            |e, c, _| xz(e, c) == (3643, 3306),
+        );
         let t = talk_near(engine, &mut client, "myreque_pt3_multi_safalaan_basecamp", &[]);
         shows(&t, "a sealed message");
         assert_eq!(stage(engine, &client), 200);
@@ -1230,5 +1239,148 @@ fn lab_to_quest_complete() {
             rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors),
             errors
         );
+    });
+}
+
+// The Daeyalt mine (map square 35_72, level 2) and the lines after the quest.
+
+const MINE_CART: (u16, u16) = (2264, 4630);
+const MINE_ROCK: (u16, u16) = (2253, 4627);
+
+/// Stands on level 2 around `at` and sends `act` until `done` holds.
+#[track_caller]
+fn mine_act(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    at: (u16, u16),
+    act: impl Fn(&mut HarnessClient),
+    done: impl Fn(&Engine, &HarnessClient) -> bool,
+) {
+    for (dx, dz) in [(0i16, 0i16), (-1, 0), (1, 0), (0, -1), (0, 1)] {
+        let (x, z) = (at.0.wrapping_add_signed(dx), at.1.wrapping_add_signed(dz));
+        if rsmod::is_flagged(x, z, 2, 0x100 | 0x200000) {
+            continue;
+        }
+        engine.harness_telejump(client.pid, x, 2, z);
+        settle(engine, client, 3);
+        act(client);
+        for _ in 0..30 {
+            settle(engine, client, 1);
+            if done(engine, client) {
+                return;
+            }
+        }
+    }
+    panic!("nothing happened at {at:?}");
+}
+
+#[test]
+fn the_mines_punishment() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_miner", 0);
+        let errors = rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors);
+        let _t = talk(
+            engine,
+            &mut client,
+            "veliaf_hurtz_3539",
+            &["Is there something I can do to help out?", "Accept Quest", "Okay, thanks."],
+        );
+        let v = id(engine, "varp", "myreque_3_main_var");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(v.g2(), VarValue::Int(30));
+        let want = id(engine, "npc", "sang_myq3_male_flying_ns_vyrewatch_2");
+        let (level, x, z) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want && n.npc.pathing.coord.x() == 3595)
+            .map(|n| (n.npc.pathing.coord.y(), n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+            .expect("the vyrewatch over the ghetto is spawned");
+        let (sx, sz) = beside(x, level, z);
+        engine.harness_telejump(client.pid, sx, level, sz);
+        let t = converse(engine, &mut client, &["Send me to the mines!"], 400);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        settle(engine, &mut client, 3);
+        let (x, level, z) = at_now(engine, &client);
+        assert_eq!((x, level, z), (2252, 2, 4626), "in the mine");
+        assert!(!rsmod::is_flagged(x, z, 2, 0x100 | 0x200000));
+
+        let t = talk_near(engine, &mut client, "juvinate_guard_4773", &[]);
+        says(
+            &t,
+            &[
+                "Hey! How do I get out of here?",
+                "When you've filled the mine cart, we'll think about it.",
+            ],
+        );
+        let t = talk_near(
+            engine,
+            &mut client,
+            "myreque_pt3_miner1",
+            &["Where are we?", "What is it that you're mining?"],
+        );
+        shows(&t, "you must be new here");
+        shows(&t, "hit hard on the head");
+        shows(&t, "You two shut up and get back to work!");
+
+        give(engine, &client, 0, "rune_pickaxe");
+        let rock = loc_id(engine, "area_sanguine_mine_minerocks_01");
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp[MINING];
+        mine_act(
+            engine,
+            &mut client,
+            MINE_ROCK,
+            |c| c.op_loc(1, MINE_ROCK.0, MINE_ROCK.1, rock),
+            |e, c| held(e, c, "sang_jas_ore") > 0,
+        );
+        assert_eq!(engine.harness_player(client.pid).unwrap().stats.xp[MINING] - xp, 176);
+
+        // The mined ore is in slot 1; fourteen more make fifteen.
+        for slot in 2..16 {
+            give(engine, &client, slot, "sang_jas_ore");
+        }
+        let cart = loc_id(engine, "area_sanguine_minecart_multiloc");
+        let ore = id(engine, "obj", "sang_jas_ore");
+        mine_act(
+            engine,
+            &mut client,
+            MINE_CART,
+            |c| c.op_loc_t(MINE_CART.0, MINE_CART.1, cart, BACKPACK, 1, ore),
+            |e, c| held(e, c, "sang_jas_ore") == 0,
+        );
+        assert_eq!((flags(engine, &client) >> 4) & 15, 15, "fifteen ores in the cart");
+
+        let t = talk_near(engine, &mut client, "juvinate_guard_4773", &[]);
+        says(
+            &t,
+            &[
+                "But I've filled the mine cart.",
+                "Okay, I guess you can go then, food sack!",
+            ],
+        );
+        settle(engine, &mut client, 3);
+        assert_eq!(at_now(engine, &client), (3622, 0, 3321), "beside the city ladder");
+        assert_eq!(quest_var(engine, &client) & (1 << 9), 0, "punishment over");
+        assert_eq!((flags(engine, &client) >> 4) & 15, 0, "cart emptied");
+        assert_eq!(
+            rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors),
+            errors
+        );
+    });
+}
+
+#[test]
+fn polmafi_after_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_done", 320);
+        let t = talk_near(engine, &mut client, "polmafi_ferdygris", &[]);
+        shows(&t, "made up into a full member of the Myreque!");
+        shows(&t, "Keep up the good work");
     });
 }
