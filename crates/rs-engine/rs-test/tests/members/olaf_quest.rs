@@ -18,7 +18,7 @@ use rs_pack::types::NpcStat;
 use rs_test::life;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
-use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
 
 /// Ingrid, n41_57 local (46, 14).
@@ -594,6 +594,7 @@ fn olaf_cave_puzzle() {
             (2688..=2751).contains(&x) && (10112..=10175).contains(&z),
             "in the cave: {x},{z}"
         );
+        assert_eq!(stage(engine, &client), 60, "the dig leads on to the cave");
 
         // A lvl40 skeleton drops a key.
         let want = [
@@ -1088,5 +1089,85 @@ fn olaf_finish() {
         assert_eq!(held(engine, &client, "olaf2_ulfric_note"), 1);
         assert_eq!(held(engine, &client, "coins"), 0);
         no_script_errors(engine, "finish");
+    });
+}
+
+/// The journal's text, opened from its quest list row.
+fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
+    client.if_button(1, com("questlist_v4:quests"), 122, TypeId::NULL);
+    let mut texts = Vec::new();
+    for _ in 0..3 {
+        engine.tick();
+        texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    engine.harness_close_modal(client.pid);
+    texts.join(" ")
+}
+
+/// Brine rats need 47 Slayer and leave their bones and meat.
+#[test]
+fn olaf_brine_rats() {
+    const SLAYER: usize = 18;
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "olaf_r");
+        set_varp(engine, &client, "olaf_var", 80);
+        let nid = npc_nid(engine, "olaf2_brine_rats");
+        let at = engine.get_npc(nid).unwrap().npc.pathing.coord;
+        go(engine, &client, (at.x() + 1, at.z()));
+        settle(engine, &mut client, 2);
+        let me = engine.harness_player(client.pid).unwrap().uid.username37();
+        let bones = id(engine, "obj", "bones");
+        let meat = id(engine, "obj", "raw_rat_meat");
+
+        // The rat on 1 hitpoint: at 46 it is never harmed, at 47 one of these swings lands.
+        for level in [46u8, 47] {
+            let mut dropped = false;
+            for _ in 0..30 {
+                keep_alive(engine, &client);
+                let player = engine.harness_player_mut(client.pid).unwrap();
+                player.stats.levels[SLAYER] = level;
+                player.stats.base_levels[SLAYER] = level;
+                let Some(npc) = engine.get_npc_mut(nid) else {
+                    break;
+                };
+                npc.npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+                npc.npc.stats.levels[NpcStat::Defence as usize] = 1;
+                let at = npc.npc.pathing.coord;
+                client.op_npc(2, nid);
+                run(engine, &mut client, 8);
+                for x in at.x() - 2..=at.x() + 2 {
+                    for z in at.z() - 2..=at.z() + 2 {
+                        dropped |= engine.zones.zone(x, 0, z).is_some_and(|zn| {
+                            zn.get_obj(x, z, bones, Some(me)).is_some()
+                                && zn.get_obj(x, z, meat, Some(me)).is_some()
+                        });
+                    }
+                }
+                if dropped {
+                    break;
+                }
+            }
+            assert_eq!(dropped, level == 47, "bones and rat meat at {level} Slayer");
+        }
+
+        // The journal is the game's own, earlier lines struck out.
+        engine.harness_close_modal(client.pid);
+        let text = journal(engine, &mut client);
+        for line in [
+            "Having spoken to Olaf Hradson",
+            "I have found the treasure and defeated Ulfric.",
+            "QUEST COMPLETE!",
+        ] {
+            assert!(text.contains(line), "{line}: {text}");
+        }
+        set_varp(engine, &client, "olaf_var", 60);
+        let text = journal(engine, &mut client);
+        assert!(
+            text.contains("I have gained access to Sven"),
+            "stage 60: {text}"
+        );
+        assert!(!text.contains("QUEST COMPLETE!"), "stage 60: {text}");
+        no_script_errors(engine, "brine rats");
     });
 }
