@@ -24,7 +24,7 @@ const QUEST_LIST: i32 = 190 << 16 | 18;
 const DESERT_TREASURE_ROW: i32 = 30;
 const JOURNAL_TITLE_LINE: u32 = 275 << 16 | 16;
 /// Magic, firemaking, thieving, slayer.
-const SKILLS: [(usize, u8); 4] = [(6, 50), (11, 50), (17, 53), (18, 10)];
+const SKILLS: [(usize, u16); 4] = [(6, 50), (11, 50), (17, 53), (18, 10)];
 /// The stage numbers are unsourced, but for 0.
 const ETCHINGS: i32 = 1;
 const DELIVERED: i32 = 2;
@@ -390,7 +390,7 @@ fn desert_treasure_research_chain_runs_from_etchings_to_the_diamonds() {
         settle(engine, &mut client, 3);
 
         let t = asgarnia(engine, &mut client, &["Don't read book"]);
-        says(&t, &["Give me a moment to read this"]);
+        says(&t, &["give me a moment to read this"]);
         assert_eq!(stage(engine, &client), HANDED_OVER);
         assert_eq!(held(engine, &client, "four_diamonds_translation_primer"), 0);
         opens_journal(engine, &mut client);
