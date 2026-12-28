@@ -213,7 +213,7 @@ p_delay(0);
 // The stairs under the dome play the professor's scene once, while the telescope waits to be looked through
 // (NVa1b5Ng1wY 629-713, onHNm9Z5L-o). Which synth goes with which line is taken from the synth names.
 [oploc1,qip_obs_stairs1_dungeon]
-if(loc_coord = 0_36_146_31_7 & %itgronigen = ^itgronigen_sent_telescope & testbit(%itkeepgatelock, ^observatory_cutscene_bit) = ^false) {
+if(loc_coord = 0_36_146_31_7 & %itgronigen = ^itgronigen_sent_telescope & %observatory_cutscene_seen = 0) {
     @observatory_dome_cutscene;
 }
 @loc_tele_2011_op(1);
@@ -224,7 +224,7 @@ p_delay(1);
 if(npc_find(coord, observatory_professor_multi2, 20, 0) = false) {
     return;
 }
-%itkeepgatelock = setbit(%itkeepgatelock, ^observatory_cutscene_bit);
+%observatory_cutscene_seen = 1;
 ~mesbox("~ The Observatory ~|The great eye into the heavens.");
 ~chatplayer("<p,happy>Hi, professor!");
 ~chatnpc("<p,happy>Oh, hi there.");
@@ -327,8 +327,8 @@ inv_del(inv, molten_glass, 1);
 inv_add(inv, lens, 1);
 ~objbox(lens, "It has produced a small, convex glass disc.", 250, 0, 0);
 
-// The dome telescope.
-[oploc1,observatory_telescope]
+// The dome telescope. The map places the multiloc, which shows one of two cache telescopes by observatory_cutscene_seen.
+[oploc1,qip_obs_tele_gear_upper_multi]
 if(%itgronigen < ^itgronigen_sent_telescope) {
     mes("It seems the telescope is not operational at the moment.");
     return;
