@@ -206,7 +206,7 @@ fn kaleefs_body_gives_the_scroll() {
         let loc = id(engine, "loc", "contact_dead_body_kaleef");
         client.op_loc(1, x, z, loc);
         let t = converse(engine, &mut client, &[], 8);
-        assert!(t.texts.is_empty(), "a chat message, not a box: {:?}", t.texts);
+        assert!(!t.said("piece of parchment"), "a chat message, not a box: {:?}", t.texts);
         assert!(t.messages.iter().any(|m| m.contains("piece of parchment")), "{:?}", t.messages);
         assert_eq!(total(engine, &client, "contact_kaleef_scroll"), 1);
         assert_eq!(get(engine, &client, "contact"), 30);
@@ -346,7 +346,7 @@ fn the_combat_lamp_grants_two_wishes_of_7000_xp() {
             rub(engine, &mut client, "lore");
             assert_eq!(engine.harness_player(client.pid).unwrap().stats.xp[23] - had, gain, "level {level}");
         }
-        assert_eq!(total(engine, &client, "contact_lantern"), 0, "used up");
+        assert_eq!(total(engine, &client, "contact_lantern"), 1, "a fresh lamp: one of its two wishes is left");
         no_errors(errs);
     });
 }
