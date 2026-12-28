@@ -811,11 +811,18 @@ fn myreque_cutscene_leaves_the_hellhound_and_it_drops_bones_and_rubies() {
             if get(engine, &client, "routequest") == 80 {
                 break;
             }
+            // The cutscene outlasts the server's 100-tick silence limit.
+            client.send(ClientProt::NoTimeout, &[]);
             said.extend(converse(engine, &mut client, &[], 4).texts);
             // Region space starts east of every static map.
             private |= at(engine, &client).0 >= 6400;
         }
-        assert_eq!(get(engine, &client, "routequest"), 80, "the ambush: {said:?}");
+        assert_eq!(
+            get(engine, &client, "routequest"),
+            80,
+            "the ambush: {said:?} {:?}",
+            engine.script_errors.take()
+        );
         assert!(private, "the cutscene plays in the player's own copy of the chamber");
         for _ in 0..3 {
             engine.tick();
@@ -850,7 +857,10 @@ fn myreque_cutscene_leaves_the_hellhound_and_it_drops_bones_and_rubies() {
         }
         assert_eq!(get(engine, &client, "routequest"), 85, "the Myreque are saved");
         // Private for a while, then everyone's.
-        for _ in 0..110 {
+        for i in 0..110 {
+            if i % 20 == 0 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
             engine.tick();
         }
         client.packets();
