@@ -204,7 +204,7 @@ fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
     let inv = player.invs.get(&inv).unwrap();
     (0..28)
         .find(|&s| inv.has_at(s, o))
-        .unwrap_or_else(|| panic!("{name} is held")) as u16
+        .unwrap_or_else(|| panic!("{name} is held"))
 }
 
 /// Puts `n` of an item the quest does not make (bought or gathered elsewhere) in `slot`.
