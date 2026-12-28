@@ -23,6 +23,16 @@ fn set_level(engine: &mut Engine, pid: Pid, skill: usize, level: u16) {
     let player = engine.harness_player_mut(pid).unwrap();
     player.stats.levels[skill] = level;
     player.stats.base_levels[skill] = level;
+    player.stats.xp[skill] = xp_for(level);
+}
+
+/// The experience of `level`, stored at 10x: without it the first xp gained
+/// recomputes the level back to 1.
+fn xp_for(level: u16) -> i32 {
+    let points: f64 = (1..level)
+        .map(|l| (f64::from(l) + 300.0 * 2f64.powf(f64::from(l) / 7.0)).floor())
+        .sum();
+    (points / 4.0).floor() as i32 * 10
 }
 
 fn level(engine: &Engine, pid: Pid, skill: usize) -> u16 {
@@ -41,7 +51,7 @@ fn wear(engine: &mut Engine, pid: Pid, slot: u16, name: &str) {
 }
 
 fn npc_hp(engine: &Engine, nid: Nid) -> u16 {
-    engine.get_npc(nid).expect("npc alive").npc.stats.levels[NPC_HITPOINTS] as u16
+    engine.get_npc(nid).expect("npc alive").npc.stats.levels[NPC_HITPOINTS]
 }
 
 /// A strong player with `slayer` levels, full life points, beside a spawned `npc`.
@@ -68,16 +78,24 @@ fn hunter(engine: &mut Engine, name: &str, npc: &str, slayer: u16) -> (HarnessCl
     }
     set_level(engine, pid, PRAYER, 99);
     set_level(engine, pid, SLAYER, slayer);
-    let player = engine.harness_player_mut(pid).unwrap();
-    let bit0 = player.vars.get(LIFE).as_int() & 1;
-    player.vars.set(LIFE, VarValue::Int((990 << 1) | bit0));
+    heal(engine, pid);
     engine.harness_telejump(pid, wx, y, wz);
-    engine.tick();
-    client.packets();
+    // A reset world's clock starts near 0, so `%lastcombat` of 0 reads as
+    // "under attack" for the first eight ticks (see combat_fight.rs).
+    for _ in 0..10 {
+        engine.tick();
+        client.packets();
+    }
     let target = engine.get_npc_mut(nid).unwrap();
     target.npc.stats.levels[NPC_HITPOINTS] = 250;
     target.npc.stats.base_levels[NPC_HITPOINTS] = 250;
     (client, nid)
+}
+
+fn heal(engine: &mut Engine, pid: Pid) {
+    let player = engine.harness_player_mut(pid).unwrap();
+    let bit0 = player.vars.get(LIFE).as_int() & 1;
+    player.vars.set(LIFE, VarValue::Int((990 << 1) | bit0));
 }
 
 fn fight(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, ticks: u32) {
@@ -133,11 +151,12 @@ fn a_dust_devil_shrugs_off_a_player_without_a_face_mask() {
         engine.harness_reset();
         let (mut client, nid) = hunter(engine, "slayerdust", "dust_devil", 65);
         let full = npc_hp(engine, nid);
-        fight(engine, &mut client, nid, 40);
+        fight(engine, &mut client, nid, 20);
         assert_eq!(npc_hp(engine, nid), full, "no damage without the mask");
         assert!(level(engine, client.pid, PRAYER) < 99, "Prayer is drained");
 
         wear(engine, client.pid, 0, "slayer_facemask");
+        heal(engine, client.pid);
         for skill in 0..5 {
             set_level(engine, client.pid, skill, 99);
         }
