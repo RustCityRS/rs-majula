@@ -30,7 +30,7 @@ p_teleport(0_54_153_25_32);
 // myreque hideout sourced from https://youtu.be/9FWqA3_PG0c
 // others sourced from osrs
 switch_coord (loc_coord) {
-    case 3_54_153_49_39 : @exit_myreque_hideout;
+    case 2_54_153_49_39 : @exit_myreque_hideout;
     case 0_54_153_49_39 : @exit_myreque_hideout;
     case 0_54_153_36_16 : @enter_myreque_chamber_one;
     case 0_54_153_22_7 : @exit_myreque_chamber_one;
@@ -123,7 +123,6 @@ if(%routequest < ^routequest_found_exit) {
 // https://youtu.be/9FWqA3_PG0c?t=195 - pre-ambush
 // https://youtu.be/9FWqA3_PG0c?t=241 - post-ambush
 if(stat(agility) < 25) {
-    ~mesbox("You need an Agility level of 25 to squeeze through here."); // OSRS
     return;
 }
 if(%routequest < ^routequest_ambush) {
@@ -132,7 +131,7 @@ if(%routequest < ^routequest_ambush) {
     ~forcemove(movecoord(coord, 1, 0, -1));
     ~update_bas;
     p_arrivedelay;
-    p_teleport(3_54_153_49_40);
+    p_teleport(2_54_153_49_40);
 } else {
     p_arrivedelay;
     p_teleport(0_54_153_49_40);

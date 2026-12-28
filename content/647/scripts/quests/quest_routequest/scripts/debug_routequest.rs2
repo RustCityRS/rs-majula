@@ -19,15 +19,15 @@ if (p_finduid(uid) = true) {
 
 [debugproc,testroom](int $var)
 if (p_finduid(uid) = true) {
-    p_teleport(3_54_153_50_45);
-    if(npc_find(3_54_153_43_57, route_veliaf_hurtz, 30, 0) = true) {
+    p_teleport(2_54_153_50_45);
+    if(npc_find(2_54_153_43_57, route_veliaf_hurtz, 30, 0) = true) {
         @route_attempt_enter_cutscene($var);
     }
 }
 
 [debugproc,cutcam]
 if (p_finduid(uid) = true) {
-    def_coord $roomcoords = 3_54_153_50_45;
+    def_coord $roomcoords = 2_54_153_50_45;
     cam_moveto(movecoord($roomcoords, 0, 0, 6), 500, 232, 100);
     cam_lookat(movecoord($roomcoords, -1, 0, -5), 100, 232, 100);
     p_delay(4);
@@ -39,13 +39,13 @@ if (p_finduid(uid) = true) {
 
 [debugproc,camtest](int $x, int $y, int $h)
 if (p_finduid(uid) = true) {
-    def_coord $roomcoords = 3_54_153_50_45;
+    def_coord $roomcoords = 2_54_153_50_45;
     mes("camtest <tostring($x)>;0;<tostring($y)> - <tostring($h)>");
     cam_moveto(movecoord($roomcoords, $x, 0, $y), $h, 232, 100);
 }
 [debugproc,camlook](int $x, int $y, int $h)
 if (p_finduid(uid) = true) {
-    def_coord $roomcoords = 3_54_153_50_45;
+    def_coord $roomcoords = 2_54_153_50_45;
     mes("camlook <tostring($x)>;0;<tostring($y)> - <tostring($h)>");
     cam_lookat(movecoord($roomcoords, $x, 0, $y), $h, 232, 100);
 }
