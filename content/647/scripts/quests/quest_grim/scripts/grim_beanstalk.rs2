@@ -127,8 +127,9 @@ if (stat(agility) < ^grim_req_agility) {
     ~displaymessage(^dm_default);
     return;
 }
-// The cloud land is level 3 of l33_86; 27,19 is the walkable tile beside the stalk's top.
-p_telejump(3_33_86_27_19);
+// The cloud land is level 3 of l33_86; 27,20 is the walkable tile beside the stalk's top (which
+// covers 27..31 x 14..19).
+p_telejump(3_33_86_27_20);
 // W: Glod waits above. He is there until Sylas has the goblin and the player holds none, so a
 // lost goblin can be won again. Unsourced: his tile, how long he stays and that respawn.
 if (%grim_dwarfquest < 11 & inv_total(inv, grim_golden_goblin) = 0 & inv_total(bank, grim_golden_goblin) = 0) {

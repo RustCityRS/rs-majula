@@ -374,7 +374,9 @@ fn talk_npc_on(
     let errors = engine.script_errors.take();
     assert!(errors.is_empty(), "script errors: {errors:?}; {:?}", talk.texts);
     let faults = counters::get(&COUNTERS.script_errors) - faults;
-    let player = engine.harness_player(client.pid).expect("the player is on");
+    let player = engine.harness_player(client.pid).unwrap_or_else(|| {
+        panic!("the player was gone: npc at {:?}, stood {at:?}, after {:?} {:?}", (x, z), talk.texts, talk.messages)
+    });
     let open: Vec<u16> = (0..1000u16).filter(|i| player.is_interface_open(*i)).collect();
     let now: Vec<(u16, u16)> = engine
         .npc_list
