@@ -83,7 +83,7 @@ fn farmer(
     engine: &mut Engine,
     name: &str,
     at: Patch,
-    level: u8,
+    level: u16,
     objs: &[(&str, u16)],
 ) -> HarnessClient {
     engine.harness_reset();
@@ -203,7 +203,7 @@ fn planting_takes_three_seeds_and_a_dibber() {
 #[test]
 fn no_planting_without_the_level_the_dibber_or_three_seeds() {
     case(|engine| {
-        let kits: [(&str, u8, &[(&str, u16)]); 3] = [
+        let kits: [(&str, u16, &[(&str, u16)]); 3] = [
             ("onion_seed", 4, &[("onion_seed", 3), ("dibber", 1)]),
             ("potato_seed", 1, &[("potato_seed", 3)]),
             ("potato_seed", 1, &[("potato_seed", 2), ("dibber", 1)]),
