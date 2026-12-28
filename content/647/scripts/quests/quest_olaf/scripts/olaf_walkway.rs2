@@ -3,6 +3,19 @@
 // it for good (olaf2_walkway_1/2). The fall chance is content's own: no source gives it, only that more
 // Agility lowers it and each failure makes the next crossing easier.
 
+// A barrel lying about the cave is picked up as the one that repairs the walkway.
+[opobj3,olaf2_walkway_repair_barrel]
+if (~pickup_obj_check_for_space(obj_type, obj_count) = false) {
+    return;
+}
+anim(null, 0);
+if (~pickup_obj_take = false) {
+    return;
+}
+sound_synth(pick2, 1, 0);
+inv_del(inv, olaf2_walkway_repair_barrel, 1);
+inv_add(inv, olaf2_walkway_repair_barrel_inv, 1);
+
 [oplocu,olaf2_invis_hotspot_barrel1]
 if (last_useitem = olaf2_walkway_repair_barrel_inv) {
     @olaf_repair_gap(1);
@@ -28,8 +41,28 @@ if ($gap = 1) {
 inv_del(inv, olaf2_walkway_repair_barrel_inv, 1);
 
 // Walking the row: entering either of its two zones starts the check, once a tick.
-[zone,0_42_158_32_56] settimer(olaf_walkway, 1);
-[zone,0_42_158_40_56] settimer(olaf_walkway, 1);
+[zone,0_42_158_32_56]
+settimer(olaf_walkway, 1);
+settimer(olaf_walkway_gap, 1);
+
+[zone,0_42_158_40_56]
+settimer(olaf_walkway, 1);
+settimer(olaf_walkway_gap, 1);
+
+// Nobody crosses a gap: stepping onto an unrepaired one puts the walker back before it.
+[timer,olaf_walkway_gap]
+if (inzone(0_42_158_32_56, 0_42_158_47_63, coord) = false) {
+    cleartimer(olaf_walkway_gap);
+    return;
+}
+if (coordz(coord) ! ^olaf_walkway_z) {
+    return;
+}
+def_int $x = calc(coordx(coord) - ^olaf_walkway_x0);
+if ((%olaf2_walkway_1 = 0 & $x = 34) | (%olaf2_walkway_2 = 0 & $x = 36)) {
+    p_stopaction;
+    p_telejump(movecoord(coord, -1, 0, 0));
+}
 
 [timer,olaf_walkway]
 if (inzone(0_42_158_32_56, 0_42_158_47_63, coord) = false) {
