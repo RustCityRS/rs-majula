@@ -826,6 +826,7 @@ fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     varpbit_named(engine, client, "hundred_pirate_quest_var")
 }
 
+#[track_caller]
 fn coord_of(engine: &Engine, client: &HarnessClient) -> (u16, u16, u8) {
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
     (c.x(), c.z(), c.y())
