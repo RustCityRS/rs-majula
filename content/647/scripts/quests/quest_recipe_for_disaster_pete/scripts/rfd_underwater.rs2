@@ -64,7 +64,8 @@ mes("You take some kelp.");
 
 [label,rfd_pen_door]
 def_int $loc_z = coordz(loc_coord);
-if (coordz(coord) >= $loc_z) {
+// The wall is on the north edge of the loc's own tile: that tile is outside.
+if (coordz(coord) > $loc_z) {
     // Inside: swim out.
     mes("You kick off the sea bed and begin swimming again.");
     %hundred_pirate_underwater_onfloor = 0;
