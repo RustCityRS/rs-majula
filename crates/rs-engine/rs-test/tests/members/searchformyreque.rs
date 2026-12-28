@@ -21,6 +21,7 @@ const DEFENCE: usize = 1;
 const STRENGTH: usize = 2;
 const HITPOINTS: usize = 3;
 const CRAFTING: usize = 12;
+const AGILITY: usize = 16;
 
 fn varp(engine: &Engine, name: &str) -> u16 {
     engine
@@ -265,9 +266,21 @@ fn login_at_cyreg(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient 
         .vars
         .set(druidspirit, VarValue::Int(110));
     set_stage(engine, &client, stage);
-    // Mort'ton's Afflicted kill a 10 hitpoint newcomer during the long quiz.
-    engine.harness_add_xp(client.pid, 3, 2_000_000);
+    // Mort'ton's Afflicted attack while the long quiz runs.
+    set_level(engine, &client, HITPOINTS, 99);
     client
+}
+
+/// Sets a level outright: awarding xp queues the level-up dialogue, which gets in the way.
+fn set_level(engine: &mut Engine, client: &HarnessClient, stat: usize, level: u8) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.stats.base_levels[stat] = level;
+    player.stats.levels[stat] = level;
+}
+
+fn condition(engine: &Engine, client: &HarnessClient) -> (u16, u16, u8) {
+    let p = engine.harness_player(client.pid).unwrap();
+    (p.pathing.coord.x(), p.pathing.coord.z(), p.stats.levels[HITPOINTS])
 }
 
 /// Right-click Row on the Mort'ton rowboat (OPLOC2) at its tile.
@@ -279,13 +292,19 @@ fn row_boat(engine: &mut Engine, client: &mut HarnessClient) -> String {
         .p2_alt2(3284)
         .p2_alt3(3523);
     client.send(ClientProt::OpLoc2, &p.finish());
+    let before = condition(engine, client);
     let talk = converse(engine, client, &[], 30);
-    for _ in 0..60 {
+    let mut changes = vec![(0, before), (1, condition(engine, client))];
+    let mut messages = Vec::new();
+    for tick in 2..62 {
         engine.tick();
-        client.packets();
+        messages.extend(HarnessClient::game_messages(&client.packets()));
+        let now = condition(engine, client);
+        if changes.last().map(|c| c.1) != Some(now) {
+            changes.push((tick, now));
+        }
     }
-    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
-    format!("{:?} at {},{},{} {:?}", talk.texts, c.x(), c.y(), c.z(), engine.script_errors.take())
+    format!("{:?} {changes:?} {messages:?} {:?}", talk.texts, engine.script_errors.take())
 }
 
 #[test]
@@ -331,14 +350,14 @@ fn myreque_cyreg_answers_boat_and_fare() {
         assert_eq!(held(engine, &client, "woodplank"), 0, "planks taken");
 
         // Without the blessed sickle he will not row.
-        row_boat(engine, &mut client);
-        assert_eq!(get(engine, &client, "routequest"), 20, "no sickle, no trip");
+        let seen = row_boat(engine, &mut client);
+        assert_eq!(get(engine, &client, "routequest"), 20, "no sickle, no trip: {seen}");
         assert_eq!(held(engine, &client, "coins"), 100);
 
         // With it, ten coins are paid and the Hollows are reached.
         give(engine, &client, 8, "silver_sickle_blessed", 1);
         let seen = row_boat(engine, &mut client);
-        assert_eq!(get(engine, &client, "routequest"), 25, "entered the Hollows: {seen}");
+        assert_eq!(get(engine, &client, "routequest"), 25, "entered the Hollows: {talk:?} {seen}", talk = talk.texts);
         assert_eq!(held(engine, &client, "coins"), 90, "10 coins fare");
         assert!(engine.script_errors.take().is_empty(), "no script errors");
     });
@@ -628,7 +647,7 @@ fn at(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
 
 /// Squeeze past the stalagmite (OPLOC2) at (3492, 9824) with level 25 Agility.
 fn squeeze_in(engine: &mut Engine, client: &mut HarnessClient) {
-    engine.harness_add_xp(client.pid, 16, 200_000);
+    set_level(engine, client, AGILITY, 50);
     let loc = *engine
         .cache
         .locs
@@ -636,6 +655,7 @@ fn squeeze_in(engine: &mut Engine, client: &mut HarnessClient) {
         .get("route_stalagmite_cave_entrace")
         .expect("loc");
     let (x, z) = (3492u16, 9824u16);
+    let (mut tries, mut messages) = (Vec::new(), Vec::new());
     for (ax, az) in [(x - 1, z), (x, z + 1), (x + 1, z), (x, z - 1), (x - 1, z + 1)] {
         if rsmod::is_flagged(ax, az, 0, 0x100 | 0x200000) {
             continue;
@@ -651,14 +671,18 @@ fn squeeze_in(engine: &mut Engine, client: &mut HarnessClient) {
         let convo = converse(engine, client, &[], 30);
         for _ in 0..10 {
             engine.tick();
-            client.packets();
+            messages.extend(HarnessClient::game_messages(&client.packets()));
         }
-        let _ = convo;
+        tries.push(((ax, az), at(engine, client), convo.texts));
         if at(engine, client).0 >= 3500 {
             return;
         }
     }
-    panic!("never squeezed past: {:?} {:?}", at(engine, client), engine.script_errors.take());
+    panic!(
+        "never squeezed past: {tries:?} {messages:?} stage {} {:?}",
+        get(engine, client, "routequest"),
+        engine.script_errors.take()
+    );
 }
 
 fn spoken(engine: &Engine, client: &HarnessClient) -> i32 {
