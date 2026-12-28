@@ -829,3 +829,93 @@ fn tyr_cannot_speak_while_the_pest_is_loose() {
         no_script_errors(engine, "Tyr");
     });
 }
+
+// ---- Part 3: the bridge of Korasi's mind -------------------------------------------------
+// Lines and menu headers are the transcript's and the 2010-06-24 recording's
+// (https://youtu.be/3qmFYt5o7QY). No source found: stage 55 and the tiles the player stands on.
+
+/// The region copy's south-west corner, from the arrival tile (16, 9) in it.
+fn into_the_bridge(engine: &mut Engine, name: &str) -> (HarnessClient, (u16, u16)) {
+    let (mut client, _) = at_hq_korasi(engine, name, &["Yes."]);
+    client.send(ClientProt::MapBuildComplete, &[]);
+    settle(engine, &mut client, 10);
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (client, (c.x() - 16, c.z() - 9))
+}
+
+/// `vkq1_bridge_total`: bits 15-18 of `vkq1_varp_temp2`.
+fn toll(engine: &Engine, client: &HarnessClient) -> i32 {
+    (varp(engine, client, "vkq1_varp_temp2") >> 15) & 0xF
+}
+
+/// Talks to the toll booth at the start (east) end, or its mirror at the other.
+fn booth(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    origin: (u16, u16),
+    far_end: bool,
+    choices: &[&str],
+) -> Conversation {
+    let (name, x) = if far_end { ("vkq1_bridge_tollbooth_mirror", 5) } else { ("vkq1_bridge_tollbooth", 13) };
+    let loc = engine.cache.locs.get_by_debugname(name).expect("the booth").id;
+    client.op_loc(1, origin.0 + x, origin.1 + 9, TypeId::from_int(loc as i32));
+    let t = converse(engine, client, choices, 400);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    t
+}
+
+#[test]
+fn the_bridge_puzzle_solves_in_five_crossings() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, origin) = into_the_bridge(engine, "vkq1_bridge_solve");
+        let t = talk(engine, &mut client, "vkq1_bridge_b_start_multi", &[]);
+        says(&t, &["You must speak to the crossing guardian."]);
+        let t = booth(engine, &mut client, origin, false, &["What do I need to do?", "Could you be less cryptic?"]);
+        says(&t, &["Erm, hello?", "Greetings.", "No two brains are alike.", "go over fifteen", "Two memories may cross"]);
+
+        let t = talk(engine, &mut client, "vkq1_bridge_b_start_multi", &["I'll cross with you."]);
+        says(&t, &["My weight in memories is two."]);
+        assert_eq!(toll(engine, &client), 2);
+        booth(engine, &mut client, origin, true, &["Send someone over the bridge.", "Yourself"]);
+        assert_eq!(toll(engine, &client), 3);
+        let t = talk(engine, &mut client, "vkq1_bridge_c_start_multi", &["You cross with Diana."]);
+        says(&t, &["My weight in memories is five."]);
+        assert_eq!(toll(engine, &client), 11);
+        booth(engine, &mut client, origin, false, &["Send someone over the bridge.", "Bernard"]);
+        assert_eq!(toll(engine, &client), 13);
+        assert_eq!(stage(engine, &client), 50);
+        let t = talk(engine, &mut client, "vkq1_bridge_b_start_multi", &["I'll cross with you."]);
+        says(&t, &["You have successfully gotten everyone across the bridge."]);
+        assert_eq!(toll(engine, &client), 15);
+        assert_eq!(stage(engine, &client), 55);
+        no_script_errors(engine, "the bridge");
+    });
+}
+
+#[test]
+fn the_bridge_starts_over_above_fifteen_or_on_request() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, origin) = into_the_bridge(engine, "vkq1_bridge_reset");
+        booth(engine, &mut client, origin, false, &["What do I need to do?", "Could you be less cryptic?"]);
+        talk(engine, &mut client, "vkq1_bridge_d_start_multi", &["I'll cross with you."]);
+        assert_eq!(toll(engine, &client), 8);
+        booth(engine, &mut client, origin, true, &["Send someone over the bridge.", "Yourself"]);
+        talk(engine, &mut client, "vkq1_bridge_c_start_multi", &["I'll cross with you."]);
+        booth(engine, &mut client, origin, true, &["Send someone over the bridge.", "Yourself"]);
+        assert_eq!(toll(engine, &client), 15);
+        let t = talk(engine, &mut client, "vkq1_bridge_b_start_multi", &["I'll cross with you."]);
+        says(&t, &["You have placed too great a toll on Korasi's memory and must start over."]);
+        assert_eq!(toll(engine, &client), 0);
+
+        talk(engine, &mut client, "vkq1_bridge_b_start_multi", &["I'll cross with you."]);
+        assert_eq!(toll(engine, &client), 2);
+        let t = booth(engine, &mut client, origin, true, &["I want to reset the memory."]);
+        says(&t, &["Very well..."]);
+        assert_eq!(toll(engine, &client), 0);
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x(), c.z()), (origin.0 + 16, origin.1 + 9), "back at the start end");
+        no_script_errors(engine, "the reset");
+    });
+}
