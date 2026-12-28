@@ -112,11 +112,18 @@ fn use_on_loc(
     target: &str,
     (x, level, z): (u16, u8, u16),
 ) -> Conversation {
-    go(engine, client, x, level, z - 1);
     let slot = slot_of(engine, client, item);
     let (target, item) = (loc(engine, target), obj(engine, item));
-    client.op_loc_t(x, z, target, BACKPACK, slot, item);
-    run(engine, client)
+    let sides = [(x, z - 1), (x - 1, z), (x + 1, z), (x, z + 1), (x + 2, z), (x, z + 2)];
+    for (from_x, from_z) in sides {
+        go(engine, client, from_x, level, from_z);
+        client.op_loc_t(x, z, target, BACKPACK, slot, item);
+        let talk = run(engine, client);
+        if !heard(&talk, "I can't reach that!") {
+            return talk;
+        }
+    }
+    panic!("no side of the loc at {x},{level},{z} can be used from");
 }
 
 fn push(
