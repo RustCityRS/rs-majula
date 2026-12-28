@@ -56,6 +56,10 @@ p_teleport($dest);
 // The room's pedestal: not placed in the map, so entering the room's square puts it up (a placed loc
 // goes after its duration; the next entry puts it back).
 [mapzone,0_30_76]
+~eagles_peak_place_trap;
+@music_playbyregion(coord);
+
+[proc,eagles_peak_place_trap]
 if (loc_find(^eagles_peak_trap_coord, eaglepeak_net_trap_inactive) = true) {
     return;
 }
