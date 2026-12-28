@@ -280,6 +280,9 @@ if (testbit(%elemental_workshop_bits, ^elemental_workshop_complete) = ^true) {
 if (%anma_main = ^anma_complete) {
     $questpoints = add($questpoints, ^anma_questpoints);
 }
+if (%elemental_quest_2_main = ^quest_94_complete) {
+    $questpoints = add($questpoints, ^quest_94_questpoints);
+}
 if (%priestperil >= ^priestperil_complete) {
     $questpoints = add($questpoints, ^priestperil_questpoints); 
 }
