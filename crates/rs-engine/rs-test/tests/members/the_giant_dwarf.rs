@@ -107,7 +107,7 @@ fn login(engine: &mut Engine, name: &str, value: i32, at: (u16, u16)) -> Harness
     client
 }
 
-fn npc_near(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
+fn npc_near(engine: &Engine, client: &HarnessClient, name: &str) -> rs_util::Nid {
     let want = engine
         .cache
         .npcs
