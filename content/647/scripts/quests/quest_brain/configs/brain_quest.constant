@@ -32,21 +32,24 @@
 
 // Requirements: cache 786 struct_631 (quest list row 120): Prayer 50, Crafting 16, Construction 30.
 ^brain_req_prayer = 50
+^brain_req_construction = 30
 ^brain_req_crafting = 16
 // Wiki: "6,000 Prayer experience, 3,000 Crafting experience, 2,000 Construction experience", the blessed lamp's 5,000.
 ^brain_xp_prayer = 60000
 ^brain_xp_crafting = 30000
 ^brain_xp_lamp = 50000
+^brain_xp_construction = 20000
 
-// No source found: our own counts for the crate (Rufus gives "six crate parts"; wiki).
+// Six crate parts and ten cats: wiki oldid 557305. The jar and staple counts have no source.
 ^brain_crate_parts = 6
 ^brain_cats_wanted = 10
 ^brain_equip_jars = 3
 ^brain_equip_staples = 30
 
-// Where the teleports land. No source found: both are our pick (Tranquility stands at local 11,8 in n59_44 on the island; Mos Le'Harmless in n57_46).
-^brain_harmony_coord = 0_59_44_12_9
-^brain_mos_coord = 0_57_46_31_36
+// Where the teleports land: Harmony from recordings; Mos Le'Harmless from the cache map and a 2012 recording
+// (youtube.com/watch?v=TP-HtZLHyEA).
+^brain_harmony_coord = 0_59_44_9_10
+^brain_mos_coord = 0_57_46_30_19
 
-// No source found: the crate's nails (the wiki says to bring a hammer and nails).
+// The crate's nails: recording youtube.com/watch?v=kO4D2HVHc7Y.
 ^brain_crate_nails = 20
