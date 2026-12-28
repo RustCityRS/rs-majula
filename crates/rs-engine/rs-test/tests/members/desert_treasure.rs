@@ -1,5 +1,5 @@
-//! Desert Treasure at 647 (`quests/quest_desert_treasure`), part 1: the start and the research
-//! chain. The lines are the 2011 transcript's.
+//! Desert Treasure at 647 (`quests/quest_desert_treasure`): the start and the research chain,
+//! then Eblis, his mirrors and the Stranger. The lines are the 2011 transcript's.
 
 #![cfg(all(since_647, before_742))]
 
@@ -11,8 +11,10 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_entity::InteractionTarget;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
+use rs_test::server;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -167,6 +169,7 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     let map = match kind {
         "obj" => &engine.cache.objs.debugnames,
         "npc" => &engine.cache.npcs.debugnames,
+        "loc" => &engine.cache.locs.debugnames,
         "varp" => &engine.cache.varps.debugnames,
         _ => unreachable!(),
     };
@@ -443,4 +446,247 @@ fn targeted(engine: &mut Engine, client: &mut HarnessClient) -> bool {
     }
     client.packets();
     false
+}
+
+const GATHERING: i32 = 8;
+const MIRRORS: i32 = 10;
+const HUNT: i32 = 11;
+/// `fd_mirror_present`, bit 20 of the main varp.
+const MIRRORS_UP: i32 = 1 << 20;
+/// `varp:life_points` holds the life points from bit 1.
+const LIFE: u16 = 1240;
+
+/// (logs, steel, glass, bones, ash, charcoal, blood rune) handed to Eblis.
+fn handed(engine: &Engine, client: &HarnessClient) -> [i32; 7] {
+    let a = var(engine, client, "deserttreasurevarbit");
+    let b = var(engine, client, "deserttreasurevarbit2");
+    [
+        a >> 6 & 0xFFF,
+        a >> 18 & 0x3F,
+        a >> 24 & 0x3F,
+        a >> 30 & 1,
+        a >> 31 & 1,
+        b & 1,
+        b >> 1 & 1,
+    ]
+}
+
+fn mirrors_up(engine: &Engine, client: &HarnessClient) -> bool {
+    var(engine, client, "deserttreasuremain") & MIRRORS_UP != 0
+}
+
+/// Uses the item in `slot` on Eblis, from a tile beside him, until he or the game answers.
+fn use_on_eblis(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    slot: u16,
+    obj: &str,
+) -> Conversation {
+    let item = id(engine, "obj", obj);
+    let (nid, x, z, level) = npcs(engine, "fourdiamonds_elder")[0];
+    let at = [(x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)]
+        .into_iter()
+        .find(|&(ax, az)| walkable(ax, level, az))
+        .expect("a tile beside Eblis");
+    engine.harness_telejump(client.pid, at.0, level, at.1);
+    settle(engine, client, 2);
+    client.op_npc_t(nid, BACKPACK, slot, item);
+    let t = converse(engine, client, &[], 15);
+    settle(engine, client, 2);
+    t
+}
+
+#[test]
+fn eblis_takes_the_mirror_ingredients_and_sets_up_his_mirrors() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_eblis", DIAMONDS);
+        set_var(engine, &client, "deserttreasurevarbit", 0);
+        set_var(engine, &client, "deserttreasurevarbit2", 0);
+        let t = talk_near(
+            engine,
+            &mut client,
+            "fourdiamonds_elder",
+            &[
+                "Tell me of The four diamonds of Azzanadra",
+                "Yes",
+                "Yes, I will go get those for you.",
+            ],
+        );
+        says(
+            &t,
+            &[
+                "This is the treasure which you seek???",
+                "six scrying glasses should be sufficient",
+            ],
+        );
+        assert_eq!(stage(engine, &client), GATHERING);
+
+        // Part of them, some noted.
+        for slot in 0..5 {
+            put(engine, &client, "inv", slot, "magic_logs", 1);
+        }
+        put(engine, &client, "inv", 5, "bones", 1);
+        put(engine, &client, "inv", 6, "cert_steel_bar", 2);
+        let t = talk_near(engine, &mut client, "fourdiamonds_elder", &[]);
+        says(
+            &t,
+            &[
+                "pass over the ingredients",
+                "Before I can complete the spell",
+            ],
+        );
+        assert_eq!(handed(engine, &client), [5, 2, 0, 1, 0, 0, 0]);
+        for obj in ["magic_logs", "bones", "cert_steel_bar"] {
+            assert_eq!(held(engine, &client, obj), 0, "{obj} taken");
+        }
+        assert_eq!(stage(engine, &client), GATHERING);
+
+        // Used on him, one at a time.
+        put(engine, &client, "inv", 0, "molten_glass", 1);
+        let t = use_on_eblis(engine, &mut client, 0, "molten_glass");
+        assert!(
+            t.messages
+                .iter()
+                .any(|m| m == "You hand over some molten glass."),
+            "{:?}",
+            t.messages
+        );
+        assert_eq!(handed(engine, &client), [5, 2, 1, 1, 0, 0, 0]);
+        put(engine, &client, "inv", 0, "coins", 1);
+        let t = use_on_eblis(engine, &mut client, 0, "coins");
+        says(&t, &["I don't have any need for that."]);
+        assert_eq!(held(engine, &client, "coins"), 1);
+
+        empty(engine, &client);
+        put(engine, &client, "inv", 0, "cert_magic_logs", 20);
+        put(engine, &client, "inv", 1, "cert_steel_bar", 4);
+        put(engine, &client, "inv", 2, "cert_molten_glass", 5);
+        put(engine, &client, "inv", 3, "ashes", 1);
+        put(engine, &client, "inv", 4, "charcoal", 1);
+        put(engine, &client, "inv", 5, "bloodrune", 3);
+        let t = talk_near(engine, &mut client, "fourdiamonds_elder", &[]);
+        says(&t, &["Those are all the ingredients I need"]);
+        assert_eq!(handed(engine, &client), [12, 6, 6, 1, 1, 1, 1]);
+        assert_eq!(held(engine, &client, "cert_magic_logs"), 13);
+        assert_eq!(held(engine, &client, "bloodrune"), 2);
+        assert_eq!(stage(engine, &client), MIRRORS);
+        assert!(mirrors_up(engine, &client), "the mirrors stand");
+
+        let t = talk_near(engine, &mut client, "fourdiamonds_elder", &[]);
+        says(&t, &["Meet me again in the desert East of here"]);
+
+        let t = talk_near(engine, &mut client, "fourdiamonds_elder2", &[]);
+        says(
+            &t,
+            &[
+                "Ah, so you got here at last.",
+                "By simply looking into each mirror",
+            ],
+        );
+        assert_eq!(stage(engine, &client), HUNT);
+        let t = talk_near(engine, &mut client, "fourdiamonds_elder2", &[]);
+        says(&t, &["the enchantment is very inaccurate"]);
+        put(engine, &client, "inv", 0, "fd_blood_diamond", 1);
+        let t = talk_near(engine, &mut client, "fourdiamonds_elder2", &[]);
+        says(&t, &["I have collected 1 of the Diamonds so far!"]);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn each_mirror_shows_a_place_and_gives_the_view_back() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_mirrors", HUNT | MIRRORS_UP);
+        let mut views = Vec::new();
+        for (n, x, z) in [
+            (1, 3214, 2951),
+            (2, 3211, 2953),
+            (3, 3211, 2956),
+            (4, 3214, 2958),
+            (5, 3217, 2956),
+            (6, 3217, 2953),
+        ] {
+            let loc = id(engine, "loc", &format!("sword_mirror{n}"));
+            let at = [(x - 1, z), (x + 1, z), (x, z - 1), (x, z + 1)]
+                .into_iter()
+                .find(|&(ax, az)| walkable(ax, 0, az))
+                .expect("a tile beside the mirror");
+            engine.harness_telejump(client.pid, at.0, 0, at.1);
+            settle(engine, &mut client, 3);
+            client.op_loc(1, x, z, loc);
+            let mut moved = Vec::new();
+            let mut chat = Vec::new();
+            for _ in 0..40 {
+                engine.tick();
+                let packets = client.packets();
+                moved.extend(server::cam_movetos(&packets));
+                chat.extend(
+                    HarnessClient::game_messages(&packets)
+                        .into_iter()
+                        .map(|(_, m)| m),
+                );
+            }
+            assert!(
+                chat.iter().any(|m| m == "You gaze into the mirror..."),
+                "mirror {n}: {chat:?}"
+            );
+            assert_eq!(moved.len(), 1, "mirror {n} moves the camera");
+            let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+            assert!(
+                c.x().abs_diff(x) <= 2 && c.z().abs_diff(z) <= 2,
+                "mirror {n} brings the player back"
+            );
+            views.push(n);
+        }
+        assert_eq!(views.len(), 6);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_stranger_comes_for_a_carried_diamond() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_stranger", MIRRORS | MIRRORS_UP);
+        talk_near(engine, &mut client, "fourdiamonds_elder2", &[]);
+        assert_eq!(stage(engine, &client), HUNT);
+        let wait = |engine: &mut Engine, client: &mut HarnessClient, rounds: usize| {
+            for _ in 0..rounds {
+                for _ in 0..100 {
+                    set_var(engine, client, "life_points", 990 << 1);
+                    engine.tick();
+                }
+                client.send(ClientProt::NoTimeout, &[]);
+                client.packets();
+                if !npcs(engine, "fourdiamonds_assasin").is_empty() {
+                    return true;
+                }
+            }
+            false
+        };
+        assert!(!wait(engine, &mut client, 10), "none without a diamond");
+        put(engine, &client, "inv", 0, "fd_blood_diamond", 1);
+        assert!(wait(engine, &mut client, 100), "a Stranger comes");
+        assert_eq!(npcs(engine, "fourdiamonds_assasin").len(), 1);
+        let nid = npcs(engine, "fourdiamonds_assasin")[0].0;
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Defence as usize] = 0;
+        let mut said = Conversation::default();
+        for _ in 0..30 {
+            if engine.get_npc(nid).is_some() {
+                client.op_npc(2, nid);
+            }
+            set_var(engine, &client, "life_points", 990 << 1);
+            let c = converse(engine, &mut client, &[], 5);
+            said.texts.extend(c.texts);
+        }
+        says(&said, &["I wonder what that was all about?"]);
+        assert!(
+            npcs(engine, "fourdiamonds_assasin").is_empty(),
+            "it is gone"
+        );
+        no_errors(engine);
+    });
 }
