@@ -11,7 +11,15 @@ switch_int (%spy) {
     case 0 : @black_knights_fortress_sir_amik_prequest;
     case 1,2 : @black_knights_fortress_sir_amik_in_progress;
     case 3 : @black_knights_fortress_sir_amik_reward;
-    case 4 : @black_knights_fortress_sir_amik_postquest;
+    case 4 :
+        // Recruitment Drive asks for this quest and Druidic Ritual.
+        if (%rd_main = ^rd_started) {
+            @rd_amik_started;
+        }
+        if (%rd_main = ^rd_not_started & %druidquest = ^druid_complete) {
+            @rd_amik_start;
+        }
+        @black_knights_fortress_sir_amik_postquest;
 }
 
 [label,black_knights_fortress_sir_amik_prequest]
@@ -102,3 +110,38 @@ queue(black_knights_fortress_quest_complete, 0, 0);
 [label,black_knights_fortress_sir_amik_postquest]
 ~chatplayer("<p,happy>Hello Sir Amik.");
 ~chatnpc("<p,happy>Hello, friend!");
+
+// Recruitment Drive's start (2011 wiki, Transcript:Recruitment Drive).
+[label,rd_amik_start]
+~chatplayer("<p,neutral>I seek a quest!");
+~chatnpc("<p,neutral>Quests, eh? Well, I don't have anything on the go at the moment, but there is an organisation that is always looking for capable adventurers to assist them.");
+~chatnpc("<p,quiz>Would you like me to put your name forwards to them?");
+def_int $option = ~p_choice2("Yes, please. Sign me up!", 1, "No, thanks.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>No, thanks.");
+    return;
+}
+~chatplayer("<p,happy>Yes, please. Sign me up!");
+~chatnpc("<p,neutral>Erm, well, this is a little embarrassing, I already HAVE put you forward as a potential member.");
+~chatnpc("<p,neutral>They are called the Temple Knights, and you are to meet Sir Tiffy Cashien in Falador park for testing immediately.");
+if (gender = ^gender_female) {
+    %rd_male_at_start = ^false;
+} else {
+    %rd_male_at_start = ^true;
+}
+%rd_main = ^rd_started;
+~send_quest_progress(^questlist_rd, %rd_main, ^rd_complete);
+~chatplayer("<p,neutral>I'll go do that then.");
+
+[label,rd_amik_started]
+def_int $option = ~p_choice3("Can I just skip the test to become a Temple Knight?", 1, "Tell me about the Temple Knights.", 2, "Farewell.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>Can I just skip the test to become a Temple Knight?");
+    ~chatnpc("<p,neutral>No, I am afraid not. I suggest you go meet Sir Tiffy in Falador Park, he will be expecting you.");
+} else if ($option = 2) {
+    ~chatplayer("<p,quiz>Tell me about the Temple Knights.");
+    ~chatnpc("<p,neutral>I cannot tell you much... They are called the Temple Knights, and are an organisation that was founded by Saradomin personally many centuries ago.");
+    ~chatnpc("<p,neutral>There are many rumours and fables about their works and actions, but official records of their presence are non-existent. It is a secret organisation of extraordinary power and resourcefulness...");
+    ~chatnpc("<p,neutral>Let me put it this way: Should you decide to take them up on their generous offer to join, you will find yourself in an advantageous position that many in this world would envy, and that few are called to occupy.");
+    ~chatplayer("<p,neutral>Well, that wasn't quite as helpful as I thought it would be... but thanks anyway, I guess.");
+}
