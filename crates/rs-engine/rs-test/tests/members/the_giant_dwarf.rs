@@ -909,3 +909,146 @@ fn a_knight_needs_no_pie_and_a_lost_axe_comes_back() {
         no_script_errors(engine, "a knight's axe");
     });
 }
+
+/// Stage 10 with the sculptor met (bit 9) and all three items on Riki (bits 11-13).
+const ALL_ITEMS: i32 = 10 | 1 << 9 | 7 << 11;
+const HEAD: i32 = 15;
+const SUPPORTING: i32 = 20;
+const HELP: &str = "Is there anything I can help you with?";
+const TAKE: &str = "I'll take it.";
+
+/// The obj and count of "We need 3 pieces of iron ore in ..." or "We need 3 iron bars in ...".
+fn asked_for(engine: &Engine, t: &Conversation) -> (&'static str, u32) {
+    let line = t
+        .texts
+        .iter()
+        .map(|(_, s)| s.replace("<br>", " ").replace('|', " "))
+        .find(|s| s.contains("We need "))
+        .unwrap_or_else(|| panic!("a task; {:?}", t.texts));
+    let rest = line.split("We need ").nth(1).unwrap();
+    let count: u32 = rest.split(' ').next().unwrap().parse().expect("a count");
+    assert!((2..=5).contains(&count), "2 to 5: {line}");
+    let name = [
+        "clay", "copper_ore", "tin_ore", "iron_ore", "silver_ore", "coal", "gold_ore",
+        "mithril_ore", "bronze_bar", "iron_bar", "silver_bar", "gold_bar", "mithril_bar",
+    ]
+    .into_iter()
+    .find(|n| {
+        let shown = n.replace('_', " ");
+        let _ = id(engine, "obj", n);
+        rest.contains(&shown)
+    })
+    .unwrap_or_else(|| panic!("a known material: {line}"));
+    (name, count)
+}
+
+#[test]
+fn a_company_is_impressed_joined_and_supported() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "gdcompany", ALL_ITEMS, SCULPTOR);
+        let t = talk(engine, &mut client, "dwarf_city_shop_sculpture", &[]);
+        says(&t, &["I still need to make the head.", "I'll build the statue up to the neck!"]);
+        assert_eq!(stage(engine, &client), HEAD);
+        let t = talk(engine, &mut client, "dwarf_city_shop_sculpture", &[]);
+        says(&t, &["Any word from the Consortium yet?"]);
+
+        go(engine, &mut client, "dwarf_city_director_purple_pewter");
+        let t = talk(engine, &mut client, "dwarf_city_director_purple_pewter", &[]);
+        says(&t, &["go and see my secretary."]);
+
+        let secretary = "dwarf_city_secretary_purple_pewter";
+        go(engine, &mut client, secretary);
+        let t = talk(engine, &mut client, secretary, &["I need to speak to the director."]);
+        says(&t, &["And I would grant you such a request, why?"]);
+        for done in 0..5 {
+            drop_all(engine, &client);
+            let t = talk(engine, &mut client, secretary, &[HELP, TAKE]);
+            says(&t, &["Thanks, it's appreciated."]);
+            let (obj, count) = asked_for(engine, &t);
+            for _ in 0..count {
+                give(engine, &client, obj, 1);
+            }
+            let t = talk(engine, &mut client, secretary, &["I have to go!"]);
+            says(&t, &["I've completed your task!"]);
+            says(
+                &t,
+                &[[
+                    "And not a minute too late as well.",
+                    "recognises your performance.",
+                    "Wonderful!",
+                    "Wonderful!",
+                    "I knew you were the right human for the job!",
+                ][done]],
+            );
+            assert_eq!(held(engine, &client, obj), 0, "the material is handed over");
+        }
+
+        let director = "dwarf_city_director_purple_pewter";
+        go(engine, &mut client, director);
+        for done in 0..3 {
+            drop_all(engine, &client);
+            let t = talk(engine, &mut client, director, &["Do you have any more tasks for me?", TAKE]);
+            says(&t, &["I'm counting on you!"]);
+            let (obj, count) = asked_for(engine, &t);
+            for _ in 0..count {
+                give(engine, &client, obj, 1);
+            }
+            let t = talk(engine, &mut client, director, &["Thank you for your time."]);
+            says(
+                &t,
+                &[[
+                    "You never fail to satisfy",
+                    "You are a true asset",
+                    "Guthix be praised!",
+                ][done]],
+            );
+            assert_eq!(held(engine, &client, obj), 0, "the bars are handed over");
+            assert!(held(engine, &client, "coins") > 0, "paid for the director's task");
+        }
+
+        let t = talk(engine, &mut client, director, &["I'd like to officially join your company."]);
+        says(&t, &["trusted associate", "I will not disappoint you!"]);
+        assert_eq!((varp(engine, &client) >> 19) & 15, 1, "giantdwarf_current_company");
+        let t = talk(
+            engine,
+            &mut client,
+            director,
+            &[
+                "Blasidar the sculptor has sent me.",
+                "I would support you.",
+                "Yes! Long live the Purple Pewter!",
+            ],
+        );
+        says(&t, &["Hreidmar suggested that it should be one of us.", "Hurrah!"]);
+        assert_eq!(stage(engine, &client), SUPPORTING);
+        no_script_errors(engine, "the companies");
+    });
+}
+
+#[test]
+fn some_companies_will_not_have_the_player() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let head = (ALL_ITEMS & !0x7F) | HEAD;
+        let red = "dwarf_city_secretary_red_axe_multi";
+        let mut client = login(engine, "gdrefused", head, SCULPTOR);
+        go(engine, &mut client, red);
+        let t = talk(engine, &mut client, red, &[]);
+        says(&t, &["Don't bother me!"]);
+        let director = "dwarf_city_director_red_axe_multi";
+        go(engine, &mut client, director);
+        let t = talk(engine, &mut client, director, &[]);
+        says(&t, &["I am conducting a meeting here, begone!"]);
+        // A man who has not done the Fremennik Trials.
+        let brown = "dwarf_city_secretary_brown_engine";
+        go(engine, &mut client, brown);
+        let t = talk(engine, &mut client, brown, &[]);
+        assert!(!t.said("And what can I do for you?"), "{:?}", t.texts);
+        let yellow = "dwarf_city_secretary_yellow_fortune";
+        go(engine, &mut client, yellow);
+        let t = talk(engine, &mut client, yellow, &[]);
+        assert!(!t.said("And what can I do for you?"), "{:?}", t.texts);
+        no_script_errors(engine, "the refusals");
+    });
+}
