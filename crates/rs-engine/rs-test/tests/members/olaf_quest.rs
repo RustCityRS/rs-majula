@@ -845,9 +845,18 @@ fn olaf_walkway() {
         assert_eq!(held(engine, &client, "olaf2_walkway_repair_barrel_inv"), 0);
 
         // Running is not allowed on the walkway.
-        set_varp(engine, &client, "option_run", 1);
-        go(engine, &client, walk_at(40));
-        let said = run(engine, &mut client, 3);
+        // The player may slip first (a dice roll), so try a bounded number of times.
+        let mut said = Vec::new();
+        for _ in 0..20 {
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            life::set(player, 99 * life::SCALE);
+            set_varp(engine, &client, "option_run", 1);
+            go(engine, &client, walk_at(40));
+            said = run(engine, &mut client, 3);
+            if said.iter().any(|m| m.starts_with("You can't run on this walkway")) {
+                break;
+            }
+        }
         assert!(
             said.iter().any(|m| m.starts_with("You can't run on this walkway") && m.ends_with("it is far, far too slippery.")),
             "{said:?}"

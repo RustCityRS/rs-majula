@@ -157,7 +157,12 @@ if (last_useitem = chisel) {
 
 // The swap's line: caSp, 6kxr, 62r5. The lens comes back (W). The lantern must be unlit (6kxr
 // extinguishes first), so only the unlit and empty lanterns are handled.
-[opheldu,bullseye_lantern_unlit] @tog_lens(last_useitem, last_item);
+[opheldu,bullseye_lantern_unlit]
+// A tinderbox used on the lantern still lights it (skill_firemaking/scripts/light_source.rs2).
+if (last_useitem = tinderbox) {
+    @ignite_light_source(last_item);
+}
+@tog_lens(last_useitem, last_item);
 [opheldu,bullseye_lantern_empty] @tog_lens(last_useitem, last_item);
 [opheldu,sapphire] @tog_lens(last_item, last_useitem);
 
