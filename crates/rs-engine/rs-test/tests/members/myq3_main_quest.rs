@@ -36,6 +36,11 @@ fn loc_id(engine: &Engine, name: &str) -> TypeId {
 
 #[track_caller]
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
+    // varbit myq3_main_quest: bits 0-8 of myreque_3_main_var.
+    quest_var(engine, client) & 0x1ff
+}
+
+fn quest_var(engine: &Engine, client: &HarnessClient) -> i32 {
     let v = id(engine, "varp", "myreque_3_main_var");
     engine
         .harness_player(client.pid)
@@ -417,7 +422,7 @@ fn the_chute_is_fixed_then_the_boat_pushed() {
 
 fn chat_value(engine: &Engine, client: &HarnessClient) -> i32 {
     // varbit myq3_chat_value: bits 21-23 of myreque_3_main_var.
-    (stage(engine, client) >> 21) & 7
+    (quest_var(engine, client) >> 21) & 7
 }
 
 #[test]
@@ -983,6 +988,8 @@ fn sketches_and_vanstrom() {
         shows(&t, "Sarius, you say.");
         shows(&t, "You have my gratitude, friend!");
         assert_eq!(stage(engine, &client), 150);
+        // varbit myq3_sketches_given: bit 10.
+        assert_eq!((quest_var(engine, &client) >> 10) & 1, 1, "sketches given");
         for n in 1..=3 {
             assert_eq!(held(engine, &client, &format!("myq3_castle_sketch_{n}")), 0);
         }
