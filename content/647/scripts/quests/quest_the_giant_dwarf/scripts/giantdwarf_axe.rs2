@@ -319,6 +319,7 @@ if (inv_total(inv, dwarf_battleaxe_sapphires) > 0) {
 }
 inv_add(inv, $result, 1);
 %giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_axe_sharpened);
+if_close;
 ~giantdwarf_fade_out;
 ~giantdwarf_fade_in;
 if ($result = dwarf_battleaxe_new) {
@@ -332,6 +333,7 @@ if ($result = dwarf_battleaxe_new) {
 }
 def_int $back = ~p_choice2("Return to Keldagrim immediately.", 1, "Explore the area before returning.", 2);
 if ($back = 1) {
+    if_close;
     ~giantdwarf_fade_out;
     p_telejump(^giantdwarf_city_landing);
     ~giantdwarf_fade_in;
