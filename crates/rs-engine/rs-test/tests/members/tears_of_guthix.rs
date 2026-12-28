@@ -12,6 +12,7 @@ use rs_test::names::com;
 use rs_test::runner;
 use rs_test::server::settexts;
 use rs_test::talk::{Conversation, converse};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -123,7 +124,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     client
 }
 
-fn set_level(engine: &mut Engine, client: &HarnessClient, stat: usize, level: u8) {
+fn set_level(engine: &mut Engine, client: &HarnessClient, stat: usize, level: u16) {
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.levels[stat] = level;
     player.stats.base_levels[stat] = level;
@@ -405,7 +406,7 @@ fn a_sapphire_swaps_the_bullseye_lanterns_lens() {
     });
 }
 
-fn creature(engine: &Engine) -> u16 {
+fn creature(engine: &Engine) -> Nid {
     let want = tid(engine, "npc", "light_creature");
     engine
         .npc_list
@@ -418,7 +419,7 @@ fn creature(engine: &Engine) -> u16 {
 }
 
 /// Stands on a walkable tile beside the creature, wherever it has drifted to.
-fn stand_by(engine: &mut Engine, client: &mut HarnessClient, nid: u16) {
+fn stand_by(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) {
     let c = engine
         .npc_list
         .npcs
