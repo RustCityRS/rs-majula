@@ -98,6 +98,10 @@ inv_del(inv, rocko_brain_order, 1);
 
 [label,rocko_braindeath_after]
 ~rocko_braindeath_says("<p,neutral>So, how goes it, <displayname>?");
+// A lost mark is given again without a word: no source found for how.
+if (~obj_gettotal(rocko_brain_mark) = 0 & ~rocko_marks_foldered = false) {
+    ~rocko_give(rocko_brain_mark);
+}
 if (%rocko_brain_bar_paid = 1) {
     ~chatplayer("<p,neutral>It goes well. I've even collected the tiny reward the barman promised for my services.");
     ~rocko_braindeath_says("<p,neutral>'Tis good to see ye turnin' a profit fer all yer work.");

@@ -32,7 +32,7 @@ if (%rocko_harry_quest = 0 & ~obj_gettotal(rocko_harry_introduction) = 0) {
     ~rocko_give(rocko_harry_introduction);
 }
 if (%rocko_teach_quest = ^rocko_teach_done) {
-    if (~obj_gettotal(rocko_teach_mark) = 0) {
+    if (~obj_gettotal(rocko_teach_mark) = 0 & ~rocko_marks_foldered = false) {
         ~rocko_give(rocko_teach_mark);
     }
     return;

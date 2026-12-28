@@ -56,7 +56,7 @@ if (%rocko_frank_quest = ^rocko_frank_proof) {
     ~chatplayer("<p,neutral>Thanks. I am getting the feeling I will need it.");
     return;
 }
-if (~obj_gettotal(rocko_frank_mark) = 0) {
+if (~obj_gettotal(rocko_frank_mark) = 0 & ~rocko_marks_foldered = false) {
     ~rocko_give(rocko_frank_mark);
 }
 ~chatnpc("<p,neutral>If even half of what I heard about this scurvy knave be true, then yer in fer a world of hurts, <displayname>.");

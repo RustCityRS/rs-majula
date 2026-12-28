@@ -29,7 +29,7 @@ if (%rocko_quest < ^rocko_ralph_told | %rocko_quest >= ^rocko_complete) {
     return;
 }
 if (%rocko_izzy_quest = ^rocko_izzy_done) {
-    if (~obj_gettotal(rocko_izzy_mark) = 0) {
+    if (~obj_gettotal(rocko_izzy_mark) = 0 & ~rocko_marks_foldered = false) {
         ~rocko_give(rocko_izzy_mark);
     }
     ~chatplayer("<p,neutral>How are you holding up, Izzy?");
@@ -99,7 +99,7 @@ buildappearance(worn);
 %rocko_izzy_matress = 1;
 
 [oploc1,bed_31452]
-if (~rocko_izzy_inside = false | inv_total(inv, rocko_izzy_lockpicks) > 0) {
+if (~rocko_prison_inside = false | inv_total(inv, rocko_izzy_lockpicks) > 0) {
     ~displaymessage(^dm_default);
     return;
 }
@@ -132,7 +132,7 @@ if (coordx(coord) < coordx(loc_coord)) {
     p_teleport(loc_coord);
     return;
 }
-if (~rocko_izzy_inside = false
+if (~rocko_prison_inside = false
     | inv_getobj(worn, ^wearpos_hat) ! rocko_izzy_guard_hat
     | inv_getobj(worn, ^wearpos_torso) ! rocko_izzy_guard_shirt
     | inv_getobj(worn, ^wearpos_legs) ! rocko_izzy_guard_trousers
@@ -146,6 +146,9 @@ if (~rocko_izzy_inside = false
 p_teleport(movecoord(loc_coord, -1, 0, 0));
 
 [opnpc1,rocko_files_guard]
+if (~rocko_finale_inside = true) {
+    @rocko_finale_locker;
+}
 if (~rocko_izzy_inside = false | inv_total(inv, rocko_izzy_broach) > 0) {
     ~displaymessage(^dm_default);
     return;

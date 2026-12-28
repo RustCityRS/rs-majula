@@ -1,0 +1,221 @@
+// Rocking Out, part 6: the confession folder, the last trip to Rock Island, the tale of Rabid Jack
+// and the rewards. Dialogue and messages are the current wiki's transcript of the quest ("Small
+// World" to "Post-Quest Dialogue"); no 2011 text found for any of it.
+
+// Whether all five captains' marks are in the backpack.
+[proc,rocko_has_marks]()(boolean)
+if (inv_total(inv, rocko_teach_mark) > 0 & inv_total(inv, rocko_harry_mark) > 0 & inv_total(inv, rocko_brain_mark) > 0
+    & inv_total(inv, rocko_frank_mark) > 0 & inv_total(inv, rocko_izzy_mark) > 0) {
+    return(true);
+}
+return(false);
+
+// Whether the marks are safe in the folder or already handed in: nobody gives theirs again.
+[proc,rocko_marks_foldered]()(boolean)
+if (%rocko_quest >= ^rocko_confessed | ~obj_gettotal(rocko_folder_full) > 0) {
+    return(true);
+}
+return(false);
+
+// Whether the sleeping Sergeant has finale business.
+[proc,rocko_finale_sergeant]()(boolean)
+if (%rocko_quest = ^rocko_folder_given | %rocko_quest = ^rocko_confessed) {
+    return(true);
+}
+if (%rocko_quest < ^rocko_folder_given & ~rocko_has_marks = true) {
+    return(true);
+}
+return(false);
+
+[label,rocko_finale_sergeant_talk]
+if (%rocko_quest = ^rocko_confessed) {
+    if (~rocko_all_stored = false) {
+        ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Now, store everything you have in the locker and come back to see me.");
+        return;
+    }
+    ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Are you ready to go now that you've confessed?");
+    ~chatplayer("<p,neutral>Sure, let's get going.");
+    ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Right, let's see if you can get out this time.");
+    if_close;
+    p_teleport(0_47_46_25_43);
+    inv_setslot(worn, ^wearpos_torso, rocko_prison_top, 1);
+    inv_setslot(worn, ^wearpos_legs, rocko_prison_legs, 1);
+    buildappearance(worn);
+    ~rocko_set_progress(^rocko_back_inside);
+    return;
+}
+if (%rocko_quest = ^rocko_folder_given & inv_total(inv, rocko_folder_full) > 0) {
+    ~chatplayer("<p,neutral>Here you go.");
+    inv_del(inv, rocko_folder_full, inv_total(inv, rocko_folder_full));
+    ~rocko_set_progress(^rocko_confessed);
+    ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Now, store everything you have in the locker and come back to see me.");
+    return;
+}
+if (~obj_gettotal(rocko_folder) > 0 | ~obj_gettotal(rocko_folder_full) > 0) {
+    // No source found: what he says while he waits for the folder.
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~rocko_has_marks = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>You? How did you escape?");
+~chatplayer("<p,neutral>With awesome daring and courage. Say, do you have a folder or something? I wrote out a confession and have evidence of the many, many crimes that I think your superiors will want to see.");
+~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Err, okay. Here you are. Now, put it all in nice and neat, so we can get you back to prison where you belong.");
+~rocko_give(rocko_folder);
+~rocko_set_progress(^rocko_folder_given);
+
+// Any one of the five marks on the folder puts them all in.
+[opheldu,rocko_folder]
+def_obj $other = last_useitem;
+if ($other = rocko_folder) {
+    $other = last_item;
+}
+if (($other ! rocko_teach_mark & $other ! rocko_harry_mark & $other ! rocko_brain_mark & $other ! rocko_frank_mark
+    & $other ! rocko_izzy_mark) | ~rocko_has_marks = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, rocko_teach_mark, 1);
+inv_del(inv, rocko_harry_mark, 1);
+inv_del(inv, rocko_brain_mark, 1);
+inv_del(inv, rocko_frank_mark, 1);
+inv_del(inv, rocko_izzy_mark, 1);
+inv_del(inv, rocko_folder, 1);
+inv_add(inv, rocko_folder_full, 1);
+~mesbox("You stuff the marks into the folder.");
+
+// Inside the prison again, for Izzy's task or for the finale.
+[proc,rocko_prison_inside]()(boolean)
+if (~rocko_izzy_inside = true | ~rocko_finale_inside = true) {
+    return(true);
+}
+return(false);
+
+[proc,rocko_finale_inside]()(boolean)
+if (%rocko_quest >= ^rocko_back_inside & %rocko_quest < ^rocko_complete) {
+    return(true);
+}
+return(false);
+
+[label,rocko_finale_locker]
+if (~obj_gettotal(rocko_folder_full) = 0) {
+    ~chatplayer("<p,neutral>Can I get the file on <displayname>, please?");
+    ~chatnpc("<p,neutral>Sure, I hadn't got around to filing it yet. Have fun!");
+    ~rocko_give(rocko_folder_full);
+    return;
+}
+~chatplayer("<p,neutral>Nice day, isn't it?");
+~chatnpc("<p,neutral>I suppose so. IF you like sitting on an island in the middle of nowhere, staring at the walls.");
+~chatplayer("<p,neutral>Do you?");
+~chatnpc("<p,neutral>The saddest thing is - yes.");
+
+// Through the window, once back inside.
+[label,rocko_finale_ralph]
+if (inv_total(inv, rocko_folder_full) = 0) {
+    ~rocko_ralph("<p,neutral>Have ye the Cap'ns marks?");
+    ~chatplayer("<p,neutral>(Yes, sort of.)");
+    ~rocko_ralph("<p,neutral>Eh? How's that work?");
+    ~chatplayer("<p,neutral>(I have smuggled them onto the island, but they are up in the locker room. I'll be back with them shortly.)");
+    ~rocko_ralph("<p,neutral>Arr, yer a smart one alright. I'll get meself in a tale-tellin' frame o' mind.");
+    ~rocko_set_progress(^rocko_ralph_ready);
+    return;
+}
+@rocko_tale;
+
+[proc,rocko_jack](string $text)
+~chatnpc_specific("Captain Rabid Jack", rocko_npc_rabid_jack, $text);
+
+[proc,rocko_giles](string $text)
+~chatnpc_specific("Bosun Giles", rocko_albatross_pirate_1, $text);
+
+[proc,rocko_lizzie](string $text)
+~chatnpc_specific("Lizzie", rocko_pirate_2, $text);
+
+[proc,rocko_nobeard](string $text)
+~chatnpc_specific("Cap'n Izzy No-Beard", cap_n_izzy_no_beard_7852, $text);
+
+[label,rocko_tale]
+~rocko_ralph("<p,neutral>Have ye the Cap'ns marks?");
+~chatplayer("<p,neutral>(Here they are.)");
+~rocko_ralph("<p,neutral>Harken ye well, <displayname>, for this is not a tale fer multiple tellin's. Back in the day, Rabid Jack were the captain of The Scourge. He were a black-hearted one and no mistake. He got greedy fer power and booty, and saught te take over Mos le'Harmless with his cronies. He brought his fleet te the port and laid it te siege, only te be repulsed. In his rage he renamed his ship This Albatross, sayin' that it would be a curse upon us all. Then, he and his corsairs sailed the seas, reavin' and plunderin' and burnin' anythin' they couldn't carry. The Customs Office, who we had a bit of an accord with, turned against us and hunted us down like dogs, tarrin' us all with that swine's brush. So, we did the only thing we could do.");
+~chatplayer("<p,neutral>You did what?");
+~rocko_ralph("<p,neutral>We hunted down that mad dog and put him down, <displayname>. To the south of Harmony, there is a number of islands we call the Cursed Archipelago. They be filled with wicked magicks and evil spirits, and that dog had taken his fleet and made camp there without them touchin' him. He thought us too afeared to follow, and he was wrong. We caught him at anchor and...");
+~rocko_jack("<p,neutral>Repel! Repel them ye useless sons o' swine! Drive them bilge-drinking swabs over the rail, blast yer lazy hides!");
+~rocko_giles("<p,neutral>Cap'n! They've taken the hold! The Barbarous be burning stern to stern! Yon Inebriated be scuttled and the Hangman be dead in the water!");
+~rocko_jack("<p,neutral>Useless! These lily-livered wastrels are nothin' te me. NOTHIN'!");
+~rocko_lizzie("<p,neutral>Yer dead, Jack!");
+~rocko_nobeard("<p,neutral>No, Lizzie! Get back!");
+~rocko_jack("<p,neutral>Dead?");
+~rocko_lizzie("<p,neutral>Arrrgh!");
+~rocko_jack("<p,neutral>Dead ye say? We'll see who dies this day, ya filthy wretches!");
+~rocko_jack("<p,neutral>On yer feet, filth. Mr. Giles, flog that man fer not fightin'.");
+~rocko_giles("<p,neutral>But Cap'n - he's dead.");
+~rocko_jack("<p,neutral>Flog him anyway! Flog him 'till his back be worn away or the lash breaks! Live or dead, I will not be defied by these lackluster sluggards! I'm Rabid Jack, by god! I will be obeyed!");
+~rocko_nobeard("<p,neutral>Yer a monster, Jack, and ye'll never see the sunset!");
+~chatplayer("<p,neutral>Wow. Where were you?");
+~rocko_ralph("<p,neutral>I was on Harry's ship at that point.");
+~rocko_ralph("<p,neutral>I see 'im, 'Arry! I see the dog!");
+~chatnpc_specific("Brass Handed Harry", brass_hand_harry_7854, "<p,neutral>Give him hell, lad! Fire!");
+~rocko_giles("<p,neutral>Look out, Cap'n.");
+~rocko_jack("<p,neutral>Giles! Giles!");
+~rocko_nobeard("<p,neutral>He's dead, ye butcher. Give it up! Mallard will take yer surrender, but I won't.");
+~rocko_jack("<p,neutral>Surrender? Surrender, ye say! I'll not surrender to the likes of ye.");
+~chatnpc_specific("Bill Teach", bill_teach_7855, "<p,neutral>Give up Jack, yer finished.");
+~rocko_nobeard("<p,neutral>Stay where ye are, Jack!");
+~rocko_jack("<p,neutral>What's all this talk o' dead and finished? Don't ye know me? The sea knows me, and I've given lives aplenty to her. She'll not let me die now - or ever!");
+~rocko_jack("<p,neutral>Mark this, and mark it well. Ye might break my body but my will is a fist and it will choke ye yet! I will be the albatross around yer necks, the curse upon yer lips. Ye're all dead. All of ye. And it'll be me that makes ye lie down and accept it.");
+~chatnpc_specific("Bill Teach", bill_teach_7855, "<p,neutral>Jack!");
+~rocko_ralph("<p,neutral>...we had te put the rest of his crew te the sword, and scuttle the ships. They fought like the lash of Jack wer on their backs, even though he was dead and gone. We never found the body, mind, and none that went divin' fer it ever came back to the surface. So, we swore to never speak of the butcher and his black deeds, for if his name were to be a curse te us, we thought it best te forget it and let it rot on the ocean floor with his cursed bones.");
+~chatplayer("<p,neutral>But now he's back.");
+~rocko_ralph("<p,neutral>I hope yer wrong, <displayname>, I truly do. Now, fer better or worse, yer know the tale of Rabid Jack, Captain of This Albatross.");
+~mesbox("Disclaimer: No members of the Customs and Excise office were seriously harmed during the making of this quest*. Support your local Customs Office! In the meantime, here are some kittens.");
+~mesbox("*Note - Several members of the Rock Island Guard did develop severe stomach aches as a result of consuming the dubious fish stew that Harry makes. Most recovered after using antipoison potions. The rest respawned in Lumbridge, feeling very confused. Harry has since been banned from the mess, pending a fresh shipment of his medication. A representative of the Cooking Guild is quoted as saying that they are 'very relieved'. A representative of the fish community declined to comment.");
+~rocko_complete_quest;
+
+// The rewards are paid at once (experience in tenths); the scroll follows the kittens.
+[proc,rocko_complete_quest]
+if_close;
+inv_del(inv, rocko_folder_full, inv_total(inv, rocko_folder_full));
+~rocko_set_progress(^rocko_complete);
+stat_advance(thieving, 250000);
+stat_advance(smithing, 250000);
+stat_advance(agility, 250000);
+stat_advance(crafting, 250000);
+if_openmain(rocko_kittens);
+
+[if_close,rocko_kittens]
+queue(rocko_quest_scroll, 0, 0);
+
+// No source found: the model on the scroll and its size; the folder is a stand-in.
+[queue,rocko_quest_scroll]
+~send_quest_complete2(^questlist_rocking_out, rocko_folder_full, 250, ^rocko_questpoints, "You have completed Rocking Out!", "25,000 Thieving XP|25,000 Smithing XP|25,000 Agility XP|25,000 Crafting XP");
+
+// Young Ralph, afterwards.
+[label,rocko_ralph_after]
+~chatplayer("<p,neutral>(Do you want me to help you to escape?).");
+~rocko_ralph("<p,neutral>If what yer sayin' is true, and that sea-devil is back, then this is the safest place te be.");
+~chatplayer("<p,neutral>(That does make sense. I suppose I'll come by to visit you when I can, Ralph.)");
+~rocko_ralph("<p,neutral>Aye. I'll be seein' ye, <displayname>.");
+
+// Bill Teach, afterwards: the magic cage is claimed from him, and again if lost.
+[label,rocko_teach_after]
+if (~obj_gettotal(rocko_magic_cage) = 0 & ~obj_gettotal(rocko_magic_cage_full_dead) = 0 & ~obj_gettotal(rocko_magic_cage_full_alive) = 0) {
+    ~chatnpc("<p,neutral>Here, take this. I found it up by yon black rock on the hill. I think it be magical. There was also a dead mole in there, thrashin' around like it were alive. I shook it out and it burrowed away. I never seen anything like it in all my days. I'm sure it'll be worth some money.");
+    ~rocko_give(rocko_magic_cage);
+    ~chatplayer("<p,neutral>Thanks Bill!");
+    ~chatnpc("<p,neutral>Arr, fer all yer runnin' around I thought it'd be a little recompense.");
+    return;
+}
+~chatplayer("<p,neutral>Now that I know what this is all about, what should I do?");
+~chatnpc("<p,neutral>I don't know. I suppose we wait te see what he does next.");
+~chatplayer("<p,neutral>I can't accept that. He could cause some real trouble next time.");
+~chatnpc("<p,neutral>Well, I'm sure ye'll come up with somethin'.");
+
+[label,rocko_harry_after]
+~chatplayer("<p,neutral>How are things, Harry?");
+~chatnpc("<p,neutral>Passable, <displayname>. Although I'm still worried about the recent events.");
+~chatplayer("<p,neutral>I'm sure, once I know what is going on, I'll be able to sort things out.");
+~chatnpc("<p,neutral>I have been asking after you, and it seems you have a reputation for doing so. I wish you luck, <displayname>.");
+~chatplayer("<p,neutral>Thanks!");

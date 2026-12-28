@@ -79,6 +79,12 @@ if (~rocko_is_cup(last_useitem) = true & %rocko_quest < ^rocko_ralph_turned) {
 
 // Ralph, turned, over the window. Whispered, so Harry is not to hear; he does anyway.
 [label,rocko_ralph_talk]
+if (%rocko_quest = ^rocko_complete) {
+    @rocko_ralph_after;
+}
+if (~rocko_finale_inside = true) {
+    @rocko_finale_ralph;
+}
 if (%rocko_quest = ^rocko_ralph_told) {
     ~rocko_ralph("<p,neutral>Have ye the Cap'ns marks?");
     ~chatplayer("<p,neutral>(Not yet.)");
@@ -122,7 +128,7 @@ if (coordz(coord) < coordz(loc_coord)) {
     ~mesbox("There is no reason to shout through the bars, as you were the only one in the cell, and you are not there right now. Or are you?");
     return;
 }
-if (~rocko_izzy_inside = true) {
+if (~rocko_prison_inside = true) {
     ~displaymessage(^dm_default);
     return;
 }
@@ -153,7 +159,7 @@ if (coordz(coord) < coordz(loc_coord)) {
     p_teleport(loc_coord);
     return;
 }
-if (~rocko_izzy_inside = true & inv_total(inv, rocko_izzy_lockpicks) > 0) {
+if (~rocko_prison_inside = true & inv_total(inv, rocko_izzy_lockpicks) > 0) {
     @rocko_izzy_pick;
 }
 ~chatplayer("<p,neutral>I can't get this open.");
@@ -163,7 +169,7 @@ if (~rocko_izzy_inside = true & inv_total(inv, rocko_izzy_lockpicks) > 0) {
 
 [oplocu,rocko_prison_door_custom]
 def_obj $item = last_useitem;
-if ($item = rocko_izzy_lockpicks & ~rocko_izzy_inside = true & coordz(coord) >= coordz(loc_coord)) {
+if ($item = rocko_izzy_lockpicks & ~rocko_prison_inside = true & coordz(coord) >= coordz(loc_coord)) {
     @rocko_izzy_pick;
 }
 if (~rocko_is_cup($item) = true) {
@@ -425,6 +431,11 @@ buildappearance(worn);
 // arrest again (no source found); the prison's own clothes go; the varbits of the cell clear.
 [proc,rocko_prison_leave]
 ~rocko_izzy_leave;
+// Out before the tale: the folder goes back to the locker room (no source found).
+if (~rocko_finale_inside = true) {
+    inv_del(inv, rocko_folder_full, inv_total(inv, rocko_folder_full));
+    ~rocko_set_progress(^rocko_confessed);
+}
 if (%rocko_quest >= ^rocko_in_cell & %rocko_quest < ^rocko_ralph_told) {
     ~rocko_set_progress(^rocko_met_sergeant);
     %rocko_tapped_pipe = 0;

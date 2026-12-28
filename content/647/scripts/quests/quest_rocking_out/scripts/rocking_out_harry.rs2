@@ -7,7 +7,10 @@
 // holds which piece.
 
 [opnpc1,brass_hand_harry_7857]
-if (%rocko_quest < ^rocko_ralph_told | %rocko_quest = ^rocko_complete) {
+if (%rocko_quest = ^rocko_complete) {
+    @rocko_harry_after;
+}
+if (%rocko_quest < ^rocko_ralph_told) {
     return;
 }
 if (%rocko_harry_quest = 0) {
@@ -54,7 +57,7 @@ if (%rocko_harry_quest = ^rocko_harry_printing & inv_total(inv, rocko_harry_mark
     return;
 }
 // Lost tools for the print are given again without a word: no source found for how.
-if (~obj_gettotal(rocko_harry_mark) = 0) {
+if (~obj_gettotal(rocko_harry_mark) = 0 & ~rocko_marks_foldered = false) {
     if (~obj_gettotal(rocko_harry_fixed_hand) = 0 & ~obj_gettotal(rocko_harry_inky_hand) = 0) {
         ~rocko_give(rocko_harry_fixed_hand);
     }

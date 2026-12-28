@@ -27,7 +27,7 @@ if (%rocko_quest = ^rocko_not_started) {
     @rocko_teach_start;
 }
 if (%rocko_quest = ^rocko_complete) {
-    return;
+    @rocko_teach_after;
 }
 if (%rocko_quest >= ^rocko_ralph_told) {
     @rocko_teach_task;
@@ -66,7 +66,8 @@ if (%rocko_quest >= ^rocko_ralph_told) {
 
 // The locker: the bank's deposit box, for the arrested only.
 [oploc1,rocko_customs_office_locker]
-if (%rocko_quest ! ^rocko_under_arrest & ~rocko_izzy_storing = false) {
+if (%rocko_quest ! ^rocko_under_arrest & ~rocko_izzy_storing = false & %rocko_quest ! ^rocko_confessed
+    & %rocko_quest ! ^rocko_complete) {
     ~chatnpc_specific("Customs Officer", rocko_customs_officer_male, "<p,neutral>Hey! Nobody stores anything in there unless they are under arrest.");
     return;
 }
@@ -105,6 +106,9 @@ return($n);
 if (%rocko_quest >= ^rocko_ralph_told & %rocko_quest < ^rocko_complete) {
     if (%rocko_izzy_quest = ^rocko_izzy_task | ~rocko_izzy_storing = true) {
         @rocko_izzy_sergeant;
+    }
+    if (~rocko_finale_sergeant = true) {
+        @rocko_finale_sergeant_talk;
     }
 }
 if (%rocko_quest = ^rocko_under_arrest) {
