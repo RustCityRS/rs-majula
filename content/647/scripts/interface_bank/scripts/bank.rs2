@@ -310,6 +310,11 @@ if ($obj = mm_monkey_in_backpack) {
     return(false);
 }
 
+// The Troll King's head cannot be banked (2011 wiki, The Fremennik Isles; no message found).
+if ($obj = frisr_trollkinghead) {
+    return(false);
+}
+
 // The player's membership status rather than the world type, and the account's email
 // status (bank.constant). A bank already over its limit keeps what it holds and takes no
 // new kinds of item until it is under it.

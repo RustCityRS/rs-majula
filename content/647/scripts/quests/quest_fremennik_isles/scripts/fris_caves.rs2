@@ -25,6 +25,12 @@ if (~lore_has_familiar = true) {
     mes("You cannot take a familiar into the Ice troll caves.");
     return;
 }
+// Once the King is dead the way down leads to his chamber (wiki).
+if (%fris_quest >= ^fris_king_slain) {
+    p_telejump(1_37_160_17_19);
+    ~fris_king_body;
+    return;
+}
 p_telejump(1_37_160_27_53);
 if (%fris_quest = ^fris_hunt_assigned) {
     @fris_cave_cutscene;

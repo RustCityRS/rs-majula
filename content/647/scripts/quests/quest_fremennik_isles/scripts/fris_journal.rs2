@@ -55,7 +55,7 @@ if (%fris_quest = ^fris_not_started) {
     // Wiki 557273 line 165: the journal tells how many kills are left; the wording is ours.
     def_int $left = sub(10, ~fris_kills);
     $text = "@dbl@I have joined the @red@honour guards @dbl@in the caves. I must kill @red@<tostring($left)> more ice trolls @dbl@before I can cross the bridge to the @red@Ice troll King@dbl@.";
-} else if (%fris_quest = ^fris_trolls_done) {
+} else if (%fris_quest <= ^fris_king_slain) {
     // No source found: our wording.
     $text = "@dbl@I have slain ten ice trolls. I can now cross the bridge to the @red@Ice troll King@dbl@.";
 } else if (%fris_quest < ^fris_complete) {

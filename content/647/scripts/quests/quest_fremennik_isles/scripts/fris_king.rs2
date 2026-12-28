@@ -1,0 +1,185 @@
+// The Ice Troll King: the bridge to his chamber, the fight, the decapitation and the hand-in.
+// 2011 wiki oldid 557273 and "Ice Troll King" revid 537611; lines are the 2013 transcript's
+// (later than 2011, so any line may have changed after 2011-05).
+// No source found: the tiles landed on, the King's and his body's tile, his combat stats other
+// than life points (cache defaults), his attack range, how he picks a style, and how long he
+// and his body stay. Left out for want of a source: the bridge cut scene, the knock into the
+// wall, the magic freeze, the teleport, projectiles and cannon immunity.
+
+[oploc1,frisb_bridge_6_n]
+if (%fris_quest < ^fris_trolls_done) {
+    return;
+}
+p_telejump(1_37_160_17_19);
+if (%fris_quest = ^fris_trolls_done) {
+    ~fris_king_rise;
+} else {
+    ~fris_king_body;
+}
+
+[oploc1,frisb_bridge_6_s]
+if (%fris_quest < ^fris_trolls_done) {
+    return;
+}
+p_telejump(1_37_160_17_24);
+
+[proc,fris_king_rise]
+if (npc_find(1_37_160_16_11, fris_troll_king_true, 16, 0) = false) {
+    npc_add(1_37_160_16_11, fris_troll_king_true, 1000);
+}
+%npc_aggressive_player = uid;
+%npc_lastcombat = map_clock;
+npc_setmode(applayer2);
+
+// His body, where he stood (he does not move).
+[proc,fris_king_body]
+if (%fris_quest < ^fris_king_slain | %fris_quest >= ^fris_complete) {
+    return;
+}
+loc_add(1_37_160_16_11, fris_troll_king_dead_head, 0, centrepiece_straight, 500);
+
+[ai_queue1,fris_troll_king_true] ~npc_default_retaliate_ap;
+[ai_opplayer2,fris_troll_king_true] npc_setmode(applayer2);
+
+[ai_applayer2,fris_troll_king_true]
+if (%npc_action_delay > map_clock) {
+    npc_setmode(applayer2);
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+npc_anim(npc_param(attack_anim), 0);
+// Protect from Melee draws the special, up to 250, that no prayer stops.
+if (~check_protect_prayer(^melee_style) = true) {
+    ~fris_king_hit(randominc(250), 250, ^hitmark_melee, 0);
+    return;
+}
+// Ranged or magic from afar; melee too from beside him.
+def_int $styles = 2;
+if (npc_range(coord) <= 1) {
+    $styles = 3;
+}
+def_int $style = random($styles);
+def_int $damage = 0;
+if ($style = 0) {
+    if (randominc(~npc_ranged_attack_roll) > randominc(~player_defence_roll_specific(^ranged_style))
+        & ~check_protect_prayer(^ranged_style) = false) {
+        $damage = randominc(200);
+    }
+    ~fris_king_hit($damage, 200, ^hitmark_ranged, 2);
+} else if ($style = 1) {
+    if (randominc(~npc_magic_attack_roll) > randominc(~player_defence_roll_specific(^magic_style))
+        & ~check_protect_prayer(^magic_style) = false) {
+        $damage = randominc(200);
+    }
+    ~fris_king_hit($damage, 200, ^hitmark_magic, 2);
+} else {
+    // Protect from Melee was handled above.
+    if (randominc(~npc_melee_attack_roll) > randominc(~player_defence_roll_specific(^crush_style))) {
+        $damage = randominc(200);
+    }
+    ~fris_king_hit($damage, 200, ^hitmark_melee, 0);
+}
+
+[proc,fris_king_hit](int $damage, int $maxhit, int $hitmark, int $delay)
+if_close;
+~npc_set_attack_vars;
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+anim(%com_defendanim, multiply($delay, 30));
+queue(combat_damage_player, $delay, ~combat_hit($damage, $hitmark, $maxhit));
+queue*(playerhit_n_retaliate, $delay)(npc_uid);
+
+[ai_queue3,fris_troll_king_true]
+if (npc_findhero = ^true) {
+    queue(fris_king_killed, 0, 0);
+}
+gosub(npc_default_death);
+loc_add(1_37_160_16_11, fris_troll_king_dead_head, 0, centrepiece_straight, 500);
+
+// The quest point comes with the kill (wiki).
+[queue,fris_king_killed]
+if (%fris_quest ! ^fris_trolls_done) {
+    return;
+}
+%fris_quest = ^fris_king_slain;
+~update_questpoints;
+
+// No particular weapon is needed; a lost head can be taken again (wiki).
+[oploc1,fris_troll_king_dead_head]
+if (%fris_quest < ^fris_king_slain | %fris_quest >= ^fris_complete) {
+    return;
+}
+if (inv_total(inv, frisr_trollkinghead) > 0 | inv_total(bank, frisr_trollkinghead) > 0) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    return;
+}
+inv_add(inv, frisr_trollkinghead, 1);
+loc_change(fris_troll_king_dead_nohead, 500);
+
+// "Champion of Neitiznot".
+[label,fris_burgher_handin]
+if (inv_total(inv, frisr_trollkinghead) < 1) {
+    return;
+}
+~chatplayer("<p,neutral>I have returned victorious, Mawnis Burowgar.");
+~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Hail, Champion of Neitiznot.");
+~chatplayer("<p,neutral>I offer the beast's head as proof that I have completed your task, sir.");
+~chatnpc("<p,neutral>I thank you for bringing me this trophy, <displayname()>, you have done much to bring honour to this isle.");
+mes("You hold aloft the Troll King's head.");
+~chatplayer("<p,neutral>My thanks for the honour you have bestowed upon me, Mawnis Burowgar.");
+mes("You hand the Troll King's head to Mawnis Burowgar.");
+// Two combat experiences of 10,000, the same skill twice if wished (wiki). No source found for
+// a heading over the choice.
+def_int $first = ~p_choice4("Attack", 1, "Strength", 2, "Defence", 3, "Constitution", 4);
+def_int $second = ~p_choice4("Attack", 1, "Strength", 2, "Defence", 3, "Constitution", 4);
+~chatnpc("<p,neutral>As a mark of my gratitude for slaying my nemesis, the foul Troll King, I offer you my helm.");
+mes("The Burgher hands you his crown.");
+~chatplayer("<p,neutral>I thank you for presenting me with such a finely crafted helm, sir.");
+~chatnpc("<p,neutral>It makes me proud to know that the helm of my ancestors will be worn in battle. I thank you on behalf of all my kinsmen, <displayname()>.");
+~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Praise be to our brave Champion.");
+~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Hail, Champion <displayname()>.");
+~chatnpc("<p,neutral>Thakkrad, I believe you have finished repairing the remaining bridge.");
+~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>That I have sir, we should be able to mine 'runite' once again; now that I have repaired the north-eastern bridge.");
+~chatnpc("<p,neutral>Ah, so that is how we compete with the mineral wealth of Jatizso. Indeed, the wealth of these isles may not be spread evenly, but we certainly make the most of what we have.");
+~chatplayer("<p,neutral>I look forward to any other tasks you may have for me in the future, Burgher Burowgar.");
+~chatnpc("<p,neutral>My next task is to make peace with the King of Jatizso.");
+~chatplayer("<p,neutral>I do not think I can help you with that sire. I don't think King Sorvott is speaking with me anymore.");
+~chatnpc("<p,neutral>Ah, I see you too have angered King Sorvott IV. Not to worry, I have my ways of pacifying the King. Fare thee well, my Champion.");
+~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Fare thee well.");
+~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Fare thee well.");
+~chatplayer("<p,neutral>Fare thee well, kinsmen of Neitiznot.");
+if (%fris_quest ! ^fris_king_slain | inv_total(inv, frisr_trollkinghead) < 1) {
+    return;
+}
+inv_del(inv, frisr_trollkinghead, 1);
+%fris_quest = ^fris_complete;
+inv_add(inv, fris_kingly_helm, 1);
+~fris_combat_xp($first);
+~fris_combat_xp($second);
+stat_advance(construction, 50000);
+stat_advance(crafting, 50000);
+stat_advance(woodcutting, 100000);
+// The north-eastern runite bridge stands.
+%fris_m_b5 = 1;
+~send_quest_complete(^questlist_fris, fris_kingly_helm, 250, ^fris_questpoints, "You have completed<br>The Fremennik Isles!");
+
+[proc,fris_combat_xp](int $choice)
+switch_int ($choice) {
+    case 1 : stat_advance(attack, 100000);
+    case 2 : stat_advance(strength, 100000);
+    case 3 : stat_advance(defence, 100000);
+    case 4 : stat_advance(hitpoints, 100000);
+}
+
+// Ned gives one more rope once the quest is done (wiki).
+[proc,fris_ned_extra_rope]
+if (%fris_quest >= ^fris_complete & inv_freespace(inv) > 0) {
+    inv_add(inv, rope, 1);
+}

@@ -140,6 +140,9 @@ if (%fris_quest = ^fris_bridges_asked) {
 
 // Part 4: the second show (stage 80), the decree (95) and the traditional rites (100, 105).
 [label,fris_burgher_part4]
+if (%fris_quest = ^fris_king_slain) {
+    @fris_burgher_handin;
+}
 if (%fris_quest = ^fris_slug2_briefed) {
     if (~fris_jester_worn = false) {
         return;
