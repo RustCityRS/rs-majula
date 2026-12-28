@@ -325,6 +325,9 @@ fn the_quest_plays_from_start_to_reward() {
                 player.stats.base_levels[skill] = 99;
                 player.stats.xp[skill] = 13_034_431;
             }
+            // %life_points (varbit 7198, bits 1-15 of varp 1240): 99 Constitution is 990.
+            let bit0 = player.vars.get(1240).as_int() & 1;
+            player.vars.set(1240, VarValue::Int((990 << 1) | bit0));
         }
         let c = &mut client;
 
@@ -427,6 +430,12 @@ fn the_quest_plays_from_start_to_reward() {
         }
         let c = &mut client;
         settle(engine, c, 5);
+        assert!(
+            !engine.npc_list.npcs.iter().flatten().any(|n| n.npc.uid.nid() == snake),
+            "the snake fell: at {fell:?}, player at {:?}, life {}",
+            engine.harness_player(c.pid).unwrap().pathing.coord,
+            engine.harness_player(c.pid).unwrap().vars.get(1240).as_int() >> 1,
+        );
         take(engine, c, "royal_box", fell.expect("the snake was there"));
         loc(engine, c, "royal_cavewall_crack_seasnake_out", at(0, 40, 160, 57, 33), None, &misc(120));
         loc(engine, c, "royal_light_exit_multiloc", at(0, 40, 160, 58, 25), None, &there(at(0, 40, 60, 60, 24)));
