@@ -1,0 +1,315 @@
+//! TokTz-Ket-Dill, part 1 (registration, the start, TzHaar tourism): the TzHaar who give the
+//! quest, Ket-Grol's tablet and quiz, the library, Reldo, the bookcase in Varrock's library and
+//! Ket-Rok. Lines are the quest's transcript (the wiki's 2012 revision 6612126 where it and the
+//! 2025 page differ, dropping post-2011 branches); the stage values 5 to 30 are content's own
+//! (`quests/quest_dillo`).
+
+// 647 only: the quest's scripts live in content/647 alone.
+#![cfg(all(since_647, before_742))]
+
+use std::sync::Mutex;
+
+use rs_engine::Engine;
+use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
+use rs_test::runner;
+use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_util::Nid;
+use rs_ver::TypeId;
+
+static TURN: Mutex<()> = Mutex::new(());
+
+/// The bookcase in Varrock's library that holds the guide (l50_54, 7,36).
+const GUIDE_CASE: (u16, u16) = (3207, 3492);
+
+/// `questlist_v4:quests` row of the quest (struct_648, param_847).
+const ROW: u16 = 137;
+
+fn no_errors(engine: &mut Engine) {
+    let errors = engine.script_errors.take();
+    assert!(errors.is_empty(), "no script errors: {errors:?}");
+}
+
+fn com(engine: &Engine, name: &str) -> i32 {
+    engine
+        .cache
+        .interfaces
+        .get_by_debugname(name)
+        .unwrap_or_else(|| panic!("{name}"))
+        .id
+}
+
+fn set_stage(engine: &mut Engine, client: &HarnessClient, stage: i32) {
+    let v = engine.cache.varps.get_by_debugname("dillo_var1").unwrap().id;
+    let old = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int((old & !63) | stage));
+}
+
+/// `dillo_quest`: bits 0-5 of varp `dillo_var1`.
+fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
+    let v = engine.cache.varps.get_by_debugname("dillo_var1").unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+        & 63
+}
+
+fn have(engine: &Engine, client: &HarnessClient, obj: &str) -> i64 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let o = engine.cache.objs.get_by_debugname(obj).unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(o) as i64
+}
+
+fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
+    for _ in 0..ticks {
+        engine.tick();
+    }
+    client.packets();
+}
+
+/// A player one step from the npc `name`, with the quest at `stage`.
+fn visitor(engine: &mut Engine, name: &str, stage: i32) -> (HarnessClient, Nid) {
+    let _ = engine.script_errors.take();
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning("dillo_hand").expect("login");
+    settle(engine, &mut client, 10);
+    let want = engine.cache.npcs.get_by_debugname(name).unwrap().id;
+    let (nid, x, level, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            (
+                n.npc.uid.nid(),
+                n.npc.pathing.coord.x(),
+                n.npc.pathing.coord.level(),
+                n.npc.pathing.coord.z(),
+            )
+        })
+        .unwrap_or_else(|| panic!("{name} is spawned"));
+    let (sx, sz) = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
+        .expect("a walkable tile beside the npc");
+    engine.harness_telejump(client.pid, sx, level, sz);
+    set_stage(engine, &client, stage);
+    settle(engine, &mut client, 3);
+    (client, nid)
+}
+
+fn talk(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    nid: Nid,
+    choices: &[&str],
+) -> Conversation {
+    talk_to(client, nid);
+    let t = converse(engine, client, choices, 120);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    t
+}
+
+/// The quest-start window's Yes or No, and the lines that follow it.
+fn answer_start(engine: &mut Engine, client: &mut HarnessClient, button: &str) -> Conversation {
+    let com = com(engine, button);
+    client.resume_pausebutton(com, 0xFFFF);
+    converse(engine, client, &[], 120)
+}
+
+#[test]
+fn the_three_tzhaar_start_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for name in ["tzhaar_xil_tog", "tzhaar_mej_malk", "dillo_tzhaar_hur_frok"] {
+            let (mut client, nid) = visitor(engine, name, 0);
+            let t = talk(engine, &mut client, nid, &["What has happened here?"]);
+            assert!(
+                t.said("TokTz-Ket-Dill dug tunnels under city"),
+                "{name}: said {:?}",
+                t.texts
+            );
+            assert_eq!(stage(engine, &client), 0, "{name}: not before Yes");
+            let t = answer_start(engine, &mut client, "quest_intro:startyes_layer");
+            assert!(t.said("Go speak to TzHaar-Ket-Grol"), "{name}: {:?}", t.texts);
+            assert_eq!(stage(engine, &client), 5, "{name} starts the quest");
+        }
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn declining_leaves_the_quest_unstarted() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "tzhaar_xil_tog", 0);
+        talk(engine, &mut client, nid, &["What has happened here?"]);
+        let t = answer_start(engine, &mut client, "quest_intro:startno_layer");
+        assert!(t.said("That's a shame."), "said {:?}", t.texts);
+        assert_eq!(stage(engine, &client), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn ket_grol_carves_the_tablet() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "tzhaar_ket_grol", 5);
+        let t = talk(engine, &mut client, nid, &["I was told to talk to you."]);
+        assert!(t.said("carves something into a flat rock"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 10);
+        assert_eq!(have(engine, &client, "dillo_stone_item_list"), 1);
+        // Again: he sends the player to the library; nothing more is handed over.
+        let t = talk(engine, &mut client, nid, &["I can't understand the list."]);
+        assert!(t.said("go to library to learn how to read"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 10);
+        assert_eq!(have(engine, &client, "dillo_stone_item_list"), 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_librarian_sends_the_player_to_varrock() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "tzhaar_mej_lor", 10);
+        let t = talk(engine, &mut client, nid, &["I need help with the TzHaar language."]);
+        assert!(t.said("two bookcases full of ashes"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 15);
+        let t = talk(engine, &mut client, nid, &["Where did you get the \"books\"?"]);
+        assert!(t.said("Lord of Library in JalYt town"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 15);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn reldo_says_the_guide_is_in_the_library() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "reldo_normal", 15);
+        let t = talk(engine, &mut client, nid, &[]);
+        assert!(t.said("TzHaar Tourist Guide"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 20);
+        let t = talk(engine, &mut client, nid, &[]);
+        assert!(t.said("Could you remind me"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 20);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_discoloured_bookcase_holds_the_guide() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "reldo_normal", 20);
+        let case = engine.cache.locs.get_by_debugname("bookcase_31207").unwrap().id;
+        client.op_loc(1, GUIDE_CASE.0, GUIDE_CASE.1, case);
+        let mut said = Vec::new();
+        for _ in 0..12 {
+            engine.tick();
+            said.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, t)| t),
+            );
+        }
+        assert!(
+            said.iter().any(|m| m.contains("You find the TzHaar Tourist Guide.")),
+            "said {said:?}"
+        );
+        assert_eq!(stage(engine, &client), 25);
+        assert_eq!(have(engine, &client, "dillo_tzhaar_tourist_guide"), 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_quiz_passes_on_the_three_answers() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "tzhaar_ket_grol", 25);
+        let t = talk(
+            engine,
+            &mut client,
+            nid,
+            &["I know what to bring now.", "A pickaxe.", "Oak planks.", "Blocks of stone."],
+        );
+        assert!(t.said("I will tell TzHaar-Ket-Rok"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 30);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_wrong_answer_ends_the_quiz() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for wrong in [
+            &["I know what to bring now.", "A saw."][..],
+            &["I know what to bring now.", "A pickaxe.", "Teak planks."][..],
+            &["I know what to bring now.", "A pickaxe.", "Oak planks.", "Steel bars."][..],
+        ] {
+            let (mut client, nid) = visitor(engine, "tzhaar_ket_grol", 25);
+            let t = talk(engine, &mut client, nid, wrong);
+            assert!(t.said("Come back when you have studied."), "{:?}", t.texts);
+            assert_eq!(stage(engine, &client), 25, "{wrong:?}");
+        }
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn ket_rok_lets_the_player_in_after_the_quiz() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "tzhaar_ket_rok", 30);
+        let t = talk(engine, &mut client, nid, &["Can I go in here?"]);
+        assert!(t.said("TzHaar-Ket-Grol told me you have permission."), "{:?}", t.texts);
+        let (mut client, nid) = visitor(engine, "tzhaar_ket_rok", 10);
+        let t = talk(engine, &mut client, nid, &["What are you guarding?"]);
+        assert!(t.said("None of JalYt's business."), "{:?}", t.texts);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_quest_list_opens_its_journal() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "tzhaar_ket_rok", 5);
+        let list = com(engine, "questlist_v4:quests");
+        client.if_button(1, list, ROW, TypeId::NULL);
+        let mut texts = Vec::new();
+        for _ in 0..3 {
+            engine.tick();
+            texts.extend(settexts(&client.packets()));
+        }
+        assert!(
+            texts.iter().any(|(_, t)| t.contains("TokTz-Ket-Dill")),
+            "{texts:?}"
+        );
+        no_errors(engine);
+    });
+}
