@@ -14,6 +14,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -117,7 +118,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), lev
 }
 
 /// Every spawned npc of that name: its nid, tile and level.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
