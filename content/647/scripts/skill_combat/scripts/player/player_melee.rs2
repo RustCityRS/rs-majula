@@ -26,10 +26,18 @@ if (~player_npc_hit_roll(%damagetype) = true) {
     if (npc_param(demonbane_vulnerable) = true & inv_total(worn, silverlight) > 0) {
         $maxhit = scale(160, 100, %com_maxhit);
     }
+    if (~soulbane_anger_npc = true) {
+        $maxhit = scale(1000, 100, $maxhit); // anger weapons hit for 1000% (wiki 517232)
+    }
     $damage = randominc(~npc_max_dealt($maxhit, 0));
+    if (~soulbane_confu_fake_hit = true) {
+        $damage = 0; // a hallucination takes no damage
+    }
     $hit = ~combat_hit($damage, ^hitmark_melee, $maxhit);
     def_int $damage_capped = min($damage, npc_stat(hitpoints));
-    ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);
+    if (~soulbane_anger_npc = false) {
+        ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);
+    }
     npc_heropoints($damage_capped);
 }
 

@@ -223,6 +223,9 @@ if (%hazeelcultquest = ^hazeelcult_complete) {
 if (%elidquest = ^elid_complete) {
     $questpoints = add($questpoints, ^elid_questpoints);
 }
+if (%soulbane_prog = ^souls_bane_complete) {
+    $questpoints = add($questpoints, ^souls_bane_questpoints);
+}
 if (%heroquest = ^hero_complete) {
     $questpoints = add($questpoints, ^hero_questpoints); 
 }

@@ -117,6 +117,9 @@ if (npc_hasop(2) = false & npc_hasop(1) = true) {
 return(2);
 
 [proc,npc_is_attackable]()(boolean)
+if (~soulbane_anger_npc = true) {
+    return(~soulbane_anger_can_hit);
+}
 // https://web.archive.org/web/20060828222012/http://www.trillionareguild.com/runescape/dragon.php at the very end of the guide
 // it says "You have no reason to do that.", so its prob this osrs message.
 // every guide says you have to kill wormbrain, and monster db's say he drops bones. so theres no
@@ -215,6 +218,9 @@ return (false);
 
 // this proc is used for magic
 [proc,npc_is_attackable_opt]()(boolean)
+if (~soulbane_anger_npc = true) {
+    return(false);
+}
 // 2011: just after he drops his piece (wormbrain.rs2).
 if (npc_type = wormbrain & map_clock >= %dragon_wormbrain_beaten & %dragon_wormbrain_beaten > 0 & sub(map_clock, %dragon_wormbrain_beaten) < ^lootdrop_duration) {
     mes("You have just beaten Wormbrain up. Give the poor goblin a break.");

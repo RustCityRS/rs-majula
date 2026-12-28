@@ -50,6 +50,9 @@ if (~player_npc_hit_roll(%damagetype) = true) {
         }
     }
     $damage = randominc(~npc_max_dealt($maxhit, 0));
+    if (~soulbane_confu_fake_hit = true) {
+        $damage = 0; // a hallucination takes no damage
+    }
     $hit = ~combat_hit($damage, ^hitmark_ranged, $maxhit);
     def_int $damage_capped = min($damage, npc_stat(hitpoints));
     ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);
