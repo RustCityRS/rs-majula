@@ -11,6 +11,7 @@ use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_test::names::BACKPACK;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -72,7 +73,7 @@ fn coins(engine: &Engine, client: &HarnessClient) -> i32 {
 }
 
 /// A player with the requirements Leela asks for, beside Leela.
-fn beside_leela(engine: &mut Engine, name: &str, ready: bool) -> (HarnessClient, u16) {
+fn beside_leela(engine: &mut Engine, name: &str, ready: bool) -> (HarnessClient, Nid) {
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
@@ -119,7 +120,7 @@ fn beside_leela(engine: &mut Engine, name: &str, ready: bool) -> (HarnessClient,
     (client, nid)
 }
 
-fn talk(engine: &mut Engine, client: &mut HarnessClient, nid: u16, choices: &[&str]) -> Conversation {
+fn talk(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, choices: &[&str]) -> Conversation {
     talk_to(client, nid);
     let t = converse(engine, client, choices, 60);
     assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
@@ -352,5 +353,157 @@ fn the_floor_puzzle_spares_a_matching_step() {
             engine.tick();
         }
         assert_eq!(life_points(engine, &client), 1000);
+    });
+}
+
+/// Part 4: a bare player at stage 20 with the given items, in Senliten's chamber.
+fn restorer(engine: &mut Engine, name: &str, items: &[&str]) -> HarnessClient {
+    let _ = engine.script_errors.take();
+    engine.harness_reset();
+    let client = engine.harness_login_returning(name).expect("login");
+    for _ in 0..5 {
+        engine.tick();
+    }
+    set_varp(engine, &client, "mom2_base1", 20);
+    for (slot, item) in items.iter().enumerate() {
+        give(engine, &client, slot as u16, item);
+    }
+    client
+}
+
+/// Clicks a chamber loc (region 0_23_75) from the first neighbouring tile that satisfies `done`.
+fn click_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    (lx, lz): (u16, u16),
+    loc: &str,
+    done: impl Fn(&Engine, &HarnessClient) -> bool,
+) -> Vec<String> {
+    let id = engine.cache.locs.get_by_debugname(loc).unwrap_or_else(|| panic!("no loc {loc}")).id;
+    let (x, z) = (23 * 64 + lx, 75 * 64 + lz);
+    for (dx, dz) in [(-1i16, 0i16), (1, 0), (0, -1), (0, 1), (2, 0), (0, 2)] {
+        engine.harness_telejump(client.pid, x.wrapping_add_signed(dx), 0, z.wrapping_add_signed(dz));
+        for _ in 0..3 {
+            engine.tick();
+        }
+        client.packets();
+        client.op_loc(1, x, z, id);
+        let mut packets = Vec::new();
+        for _ in 0..5 {
+            engine.tick();
+            packets.extend(client.packets());
+        }
+        if done(engine, client) {
+            return HarnessClient::game_messages(&packets).into_iter().map(|m| m.1).collect();
+        }
+    }
+    panic!("{loc}: the click did nothing");
+}
+
+fn combine(engine: &mut Engine, client: &mut HarnessClient, a: (u16, &str), b: (u16, &str)) {
+    let (ia, ib) = (obj_id(engine, a.1), obj_id(engine, b.1));
+    client.if_button_t(BACKPACK, a.0, ia, BACKPACK, b.0, ib);
+    for _ in 0..3 {
+        engine.tick();
+    }
+}
+
+fn body_line(percent: u32) -> String {
+    format!("Your actions have restored part of the mummy's body. She is now {percent}% complete.")
+}
+
+fn double_line(percent: u32) -> String {
+    format!("Your actions have restored part of the mummy's body double. She is now {percent}% complete.")
+}
+
+fn heard(said: &[String], line: &str) {
+    assert!(said.iter().any(|m| m.contains(line)), "missing {line:?} in {said:?}");
+}
+
+/// Part 4: Senliten's mummy goes back in the sarcophagus and a jar onto the shelf.
+#[test]
+fn the_mummy_and_a_jar_restore_the_body() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = restorer(engine, "mom2_body", &["mom2_mummy_complete", "mom2_canopic1"]);
+        let said = click_loc(engine, &mut client, (18, 12), "mom2_sarcophagus", |e, c| held(e, c, "mom2_mummy_complete") == 0);
+        heard(&said, "You place the full corpse in the sarcophagus.");
+        heard(&said, &body_line(8));
+        let said = click_loc(engine, &mut client, (12, 13), "mom2_canopic_holder", |e, c| held(e, c, "mom2_canopic1") == 0);
+        heard(&said, "You place a jar on the shelf.");
+        heard(&said, &body_line(12));
+        assert_eq!(stage(engine, &client), 20);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// Part 4: the grave goods and the statue make the body double, with their XP.
+#[test]
+fn the_grave_goods_and_statue_restore_the_body_double() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = restorer(
+            engine,
+            "mom2_double",
+            &["hammer", "poh_saw", "jug_wine", "spicespot", "grain", "pot_empty", "knife", "willow_logs"],
+        );
+        let p = engine.harness_player_mut(client.pid).unwrap();
+        p.stats.levels[CRAFTING] = 35;
+        p.stats.base_levels[CRAFTING] = 35;
+        combine(engine, &mut client, (3, "spicespot"), (2, "jug_wine"));
+        assert_eq!(held(engine, &client, "mom2_grave_goods_wine"), 1, "spiced wine");
+        combine(engine, &mut client, (4, "grain"), (5, "pot_empty"));
+        assert_eq!(held(engine, &client, "mom2_grave_goods_grain"), 1, "pot of grain");
+
+        let furniture = |e: &Engine, c: &HarnessClient| (get_varp(e, c, "mom2_base1") >> 22) & 3;
+        click_loc(engine, &mut client, (17, 14), "mom2_grave_goods_chair_broken", |e, c| furniture(e, c) != 0);
+        let before = xp(engine, &client, CONSTRUCTION);
+        let said = click_loc(engine, &mut client, (17, 12), "mom2_grave_goods_table_broken", |e, c| furniture(e, c) == 3);
+        heard(&said, &double_line(4));
+        assert_eq!(xp(engine, &client, CONSTRUCTION) - before, 21_000);
+
+        let said = click_loc(engine, &mut client, (23, 13), "mom2_grave_goods_wine_broken", |e, c| held(e, c, "mom2_grave_goods_wine") == 0);
+        heard(&said, &double_line(8));
+
+        let before = xp(engine, &client, COOKING);
+        let said = click_loc(engine, &mut client, (23, 14), "mom2_grave_goods_grain_broken", |e, c| held(e, c, "mom2_grave_goods_grain") == 0);
+        heard(&said, &double_line(12));
+        assert_eq!(xp(engine, &client, COOKING) - before, 21_000);
+
+        // Tumeken's shadow killed once (part 5): (1 + 1) / 2 is one more unit, 4%.
+        let base = get_varp(engine, &client, "mom2_base1");
+        set_varp(engine, &client, "mom2_base1", base | (1 << 8));
+        for (i, gain) in [4_500, 9_000, 20_000].into_iter().enumerate() {
+            let before = xp(engine, &client, CRAFTING);
+            let want = i as i32 + 1;
+            let said = click_loc(engine, &mut client, (23, 12), "mom2_grave_goods_statue_base", |e, c| {
+                (get_varp(e, c, "mom2_base1") >> 20) & 3 == want
+            });
+            heard(&said, &double_line(20 + 4 * i as u32));
+            assert_eq!(xp(engine, &client, CRAFTING) - before, gain);
+        }
+        assert_eq!(held(engine, &client, "willow_logs"), 0);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// Part 4: more than 75% restored moves the quest to stage 50.
+#[test]
+fn restoring_past_75_percent_moves_the_quest_on() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = restorer(engine, "mom2_percent", &["mom2_canopic1"]);
+        // 18 of 25 units: name 1, shadow 9 (5), body, hand, jars 2-4 (3), ushabti 3, furniture,
+        // wine, grain, personality.
+        let base = 20 | (1 << 6) | (9 << 8) | (2 << 12) | (2 << 14) | (7 << 17) | (3 << 20) | (3 << 22)
+            | (2 << 24) | (2 << 27) | (2 << 29);
+        set_varp(engine, &client, "mom2_base1", base);
+        let said = click_loc(engine, &mut client, (12, 13), "mom2_canopic_holder", |e, c| held(e, c, "mom2_canopic1") == 0);
+        heard(&said, &body_line(76));
+        assert_eq!(stage(engine, &client), 50);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
     });
 }
