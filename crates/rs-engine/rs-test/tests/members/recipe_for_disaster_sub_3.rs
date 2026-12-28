@@ -19,6 +19,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::server;
 use rs_test::talk::{converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 
 /// Pirate Pete's loc (`hundred_pirate_base`), map l29_83 tile 6,11.
@@ -274,7 +275,7 @@ fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
     (0..28).find(|&s| pack.has_at(s, id)).expect("item held")
 }
 
-fn at_cook(engine: &mut Engine, name: &str, stage: u32) -> (HarnessClient, u16) {
+fn at_cook(engine: &mut Engine, name: &str, stage: u32) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     engine.tick();
@@ -438,7 +439,7 @@ fn from_the_cook_to_a_cooked_fishcake() {
 
 /// The first spawned npc named `debugname`, with a free tile beside it: the
 /// player stands there at quest stage `stage`.
-fn at_npc(engine: &mut Engine, name: &str, debugname: &str, stage: u32) -> (HarnessClient, u16) {
+fn at_npc(engine: &mut Engine, name: &str, debugname: &str, stage: u32) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     engine.tick();
@@ -753,9 +754,7 @@ fn a_giant_crab_gives_its_meat() {
                         }
                     }
                 }
-                let mut p = ClientPacket::new();
-                p.p1_alt2(0).p2_alt3(nid as i32);
-                client.send(ClientProt::OpNpc2, &p.finish());
+                client.op_npc(2, nid);
             }
             engine.tick();
             said.extend(
@@ -793,7 +792,7 @@ fn a_giant_crab_gives_its_meat() {
 // ---- Part 4: the whole quest ----
 
 /// Stands the player on a free tile beside the first `debugname` npc; its nid.
-fn beside(engine: &mut Engine, client: &mut HarnessClient, debugname: &str) -> u16 {
+fn beside(engine: &mut Engine, client: &mut HarnessClient, debugname: &str) -> Nid {
     let id = engine.cache.npcs.get_by_debugname(debugname).unwrap().id;
     let (nid, x, y, z) = engine
         .npc_list
@@ -861,7 +860,7 @@ fn take(engine: &mut Engine, client: &mut HarnessClient, name: &str, (x, z): (u1
 }
 
 /// Fights the npc until `drop` lies where it fell, then takes it.
-fn kill_and_take(engine: &mut Engine, client: &mut HarnessClient, nid: u16, drop: &str) {
+fn kill_and_take(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, drop: &str) {
     {
         let player = engine.harness_player_mut(client.pid).unwrap();
         for skill in [0, 1, 2, 3] {
@@ -886,9 +885,7 @@ fn kill_and_take(engine: &mut Engine, client: &mut HarnessClient, nid: u16, drop
             player.vars.set(1240, VarValue::Int((990 << 1) | bit0));
         }
         if tick % 8 == 0 {
-            let mut p = ClientPacket::new();
-            p.p1_alt2(0).p2_alt3(nid as i32);
-            client.send(ClientProt::OpNpc2, &p.finish());
+            client.op_npc(2, nid);
         }
         wait(engine, client, 1);
         if let Some((x, y, z)) = last {
@@ -902,13 +899,13 @@ fn kill_and_take(engine: &mut Engine, client: &mut HarnessClient, nid: u16, drop
             }
         }
     }
-    panic!("no {drop} from npc {nid} at {last:?}; player at {:?}", coord_of(engine, client));
+    panic!("no {drop} from npc {nid:?} at {last:?}; player at {:?}", coord_of(engine, client));
 }
 
 fn talk(
     engine: &mut Engine,
     client: &mut HarnessClient,
-    nid: u16,
+    nid: Nid,
     choices: &[&str],
 ) -> rs_test::talk::Conversation {
     talk_to(client, nid);
@@ -985,7 +982,7 @@ fn the_whole_quest_from_start_to_pete() {
         wait(engine, &mut client, 3);
         op_loc1(engine, &mut client, "seabed2_cavewall_mudskipper_caveentrancel", (2949, 9516), 30);
         assert_eq!(coord_of(engine, &client), (2949, 9520, 1));
-        let skippers: Vec<u16> = {
+        let skippers: Vec<Nid> = {
             let ids: Vec<_> = ["hundred_pirate_giant_mudskipper", "hundred_pirate_giant_mudskipper_2"]
                 .iter()
                 .map(|n| engine.cache.npcs.get_by_debugname(n).unwrap().id)
