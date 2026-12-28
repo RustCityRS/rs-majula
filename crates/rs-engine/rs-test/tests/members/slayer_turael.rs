@@ -26,7 +26,12 @@ fn varp(engine: &Engine, name: &str) -> u16 {
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = varp(engine, name);
-    engine.harness_player(client.pid).unwrap().vars.get(v).as_int()
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v)
+        .as_int()
 }
 
 fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
@@ -89,9 +94,7 @@ fn npc_other(engine: &Engine, name: &str, skip: Option<Nid>) -> (Nid, u16, u16) 
         .iter()
         .flatten()
         .find(|n| {
-            n.npc.uid.id() == want
-                && n.npc.pathing.coord.y() == 0
-                && Some(n.npc.uid.nid()) != skip
+            n.npc.uid.id() == want && n.npc.pathing.coord.y() == 0 && Some(n.npc.uid.nid()) != skip
         })
         .map(|n| {
             let c = n.npc.pathing.coord;
