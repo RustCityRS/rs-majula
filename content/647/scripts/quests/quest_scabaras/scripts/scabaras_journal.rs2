@@ -1,0 +1,8 @@
+[label,questlist_scabaras]
+def_string $text;
+
+// No source gives the journal's wording: an unfinished stage shows no text.
+if (%scab >= ^scabaras_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Dealing with Scabaras", $text);

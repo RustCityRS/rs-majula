@@ -1,0 +1,26 @@
+[label,questlist_contact]
+// The not-started page: recording C10 0:14. No source gives Contact!'s journal wording for a started
+// stage, so those show no text; the title is the cache's quest name.
+def_string $text;
+if (%contact = ^contact_not_started) {
+    // C10 0:14.
+    $text = "@dbl@I can start this quest by speaking to the High Priest of Icthlarin, who lives in Sophanem.||I must have completed the following quests:|";
+    if (%fluffs = ^fluffs_complete) {
+        $text = append($text, "@str@Gertrude's Cat.|");
+    } else {
+        $text = append($text, "@dre@Gertrude's Cat.|");
+    }
+    if (%ics_little_var >= ^contact_req_ics_complete) {
+        $text = append($text, "@str@Icthlarin's little helper.|");
+    } else {
+        $text = append($text, "@dre@Icthlarin's little helper.|");
+    }
+    if (%princequest >= ^prince_complete) {
+        $text = append($text, "@str@Prince Ali Rescue.");
+    } else {
+        $text = append($text, "@dre@Prince Ali Rescue.");
+    }
+} else if (%contact = ^contact_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Contact!", $text);

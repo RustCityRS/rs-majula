@@ -1,0 +1,87 @@
+// The Sophanem dungeon's guardians: the scarab mage and the two locust riders. Killing one sets its flag
+// (cache 786 varpbits contact_got_mage / contact_got_lance / contact_got_bow; the wiki, Contact! Dungeon and
+// Lower Dungeon sections, only says they are fought on the way). Their stats are in all.npc.
+// No source found: what each flag is read for; this build only sets it on a kill by a player.
+// The flag is set through the hero (protected access), as the giant scarab's death does.
+
+[ai_queue3,contact_insectoid_mage]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    if (p_finduid(uid) = true) {
+        %contact_got_mage = 1;
+    }
+}
+
+[ai_queue3,contact_locust_lance]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    if (p_finduid(uid) = true) {
+        %contact_got_lance = 1;
+    }
+}
+
+[ai_queue3,contact_locust_bow]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    if (p_finduid(uid) = true) {
+        %contact_got_bow = 1;
+    }
+}
+
+// Attack styles (wiki and recordings): the scarab mage casts, the level 98 and one level 68 rider shoot,
+// the lancers melee, and the giant scarab melees or shoots. No source found: the attack range, the
+// scarab's split between its two styles, or any projectile or spell graphic.
+
+// STAND-IN: the attack range (7, ranged monsters' usual) and the melee/ranged split (even); no source gives them.
+[ai_opplayer2,contact_insectoid_mage] npc_setmode(applayer2);
+[ai_applayer2,contact_insectoid_mage] ~contact_mage_attack;
+[ai_queue1,contact_insectoid_mage] ~npc_default_retaliate_ap;
+
+[ai_opplayer2,contact_insectoid_mage_b] npc_setmode(applayer2);
+[ai_applayer2,contact_insectoid_mage_b] ~contact_mage_attack;
+[ai_queue1,contact_insectoid_mage_b] ~npc_default_retaliate_ap;
+
+[ai_opplayer2,contact_locust_bow] npc_setmode(applayer2);
+[ai_applayer2,contact_locust_bow] ~contact_bow_attack;
+[ai_queue1,contact_locust_bow] ~npc_default_retaliate_ap;
+
+[ai_opplayer2,contact_locust_bow_b] npc_setmode(applayer2);
+[ai_applayer2,contact_locust_bow_b] ~contact_bow_attack;
+[ai_queue1,contact_locust_bow_b] ~npc_default_retaliate_ap;
+
+[ai_opplayer2,contact_scarab_boss]
+if (random(2) = 0) {
+    ~contact_bow_attack;
+    return;
+}
+gosub(npc_default_attack);
+
+[proc,contact_mage_attack]
+~contact_distance_attack(^magic_style, ^hitmark_magic);
+
+[proc,contact_bow_attack]
+~contact_distance_attack(^ranged_style, ^hitmark_ranged);
+
+[proc,contact_distance_attack](int $style, int $hitmark)
+if (%npc_action_delay > map_clock) {
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+if_close;
+npc_anim(npc_param(attack_anim), 0);
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+def_int $maxhit = ~npc_melee_maxhit;
+def_int $damage = 0;
+if (~npc_player_hit_roll($style) = true & ~check_protect_prayer($style) = false) {
+    $damage = randominc($maxhit);
+    ~npc_poison_player;
+}
+queue(combat_damage_player, 2, ~combat_hit($damage, $hitmark, $maxhit));
+queue*(playerhit_n_retaliate, 2)(npc_uid);
+~npc_set_attack_vars;
