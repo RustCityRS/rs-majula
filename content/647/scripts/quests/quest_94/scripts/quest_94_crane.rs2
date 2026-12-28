@@ -247,6 +247,7 @@ mes("You replace the broken claw.");
 // walking but not sight (blockrange=no in the cache; the rail on either side blocks both), so the
 // claw is used on the crane at range. (1954,5145) is the crane's middle: 3 tiles from it is 1 tile
 // from the crane.
+// STAND-IN: no source gives the approach range; 1 is the smallest that works from the opening.
 [label,elem2_crane_ap]
 if (distance(coord, movecoord(loc_coord, 2, 0, 2)) > 3) {
     p_aprange(1);

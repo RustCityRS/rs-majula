@@ -1400,6 +1400,8 @@ fn the_cogs_start_the_fan_and_give_the_primed_bar() {
 }
 
 const EXTRACTOR_LEVEL: u8 = 0;
+/// The right leaf of the Mind door on level 0.
+const MIND_DOOR: (u16, u16) = (1952, 5150);
 const GUN: (u16, u16) = (1962, 5148);
 const HAT: (u16, u16) = (1962, 5150);
 const CRAFTING: usize = 12;
@@ -2181,6 +2183,9 @@ fn the_quest_plays_from_the_book_to_the_reward() {
             two(0),
             0,
         );
+        // The Mind door between the stairwell and the extractor.
+        walk_in_reach(engine, c, MIND_DOOR, (0, 0, 0, 0));
+        search(engine, c, "elem2_door_mind", MIND_DOOR, 6);
         walk_use(engine, c, "elem_primed_bar", "elem_extractor_gun", GUN);
         walk_search(engine, c, "elem_extractor_hat", HAT);
         assert_eq!(mind_jig(engine, c), 2, "the bar is charged");
