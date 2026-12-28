@@ -87,8 +87,44 @@ while ($i <= 6) {
 }
 
 // The pen's Move-creature. With empty hands the pen's creature is taken; carrying one, it goes in if the
-// pen is the one it came from or an empty one beside it.
-// No source found: the refusal and the empty-pen messages (the generic text is used).
+// pen is the one it came from or an empty one beside it. Messages: videos V11a, V11b (youtube
+// FyRBVY9eYm0, UCvQ_9oRA9M). The occupied refusal is said on the walk into the chamber there; here on
+// the click. No source found: the empty-pen and not-beside messages (the generic text is used).
+[proc,swept_creature_name](int $creature)(string)
+switch_int ($creature) {
+    case 1 : return("bat");
+    case 2 : return("blackbird");
+    case 3 : return("reptile");
+    case 4 : return("spider");
+    case 5 : return("snail");
+    case default : return("rat");
+}
+
+// The chamber the creature belongs in (the solved layout).
+[proc,swept_creature_home](int $creature)(int)
+switch_int ($creature) {
+    case 1 : return(1);
+    case 2 : return(2);
+    case 3 : return(6);
+    case 4 : return(5);
+    case 5 : return(4);
+    case default : return(3);
+}
+
+[proc,swept_put_message](int $c, int $creature)
+def_string $who = "He";
+if ($creature = 2 | $creature = 4 | $creature = 6) {
+    $who = "She";
+}
+def_string $name = ~swept_creature_name($creature);
+if ($c = ~swept_creature_home($creature)) {
+    mes("You put the <$name> in the pen. <$who> looks extremely happy here.");
+} else if ($creature = 6 & $c = 6) {
+    mes("You put the rat in the pen. She doesn't look very happy here.");
+} else {
+    mes("You put the <$name> in the pen. <$who> doesn't seem very happy here.");
+}
+
 [proc,swept_pen_click](int $c)
 if (~swept_in_progress = false) {
     mes("Nothing interesting happens.");
@@ -108,10 +144,17 @@ if (%swept_puzzle2_info = 0) {
     inv_add(inv, ~swept_creature_obj($creature), 1);
     ~swept_set_chamber($c, 0);
     %swept_puzzle2_info = calc($c + 1);
+    def_string $name = ~swept_creature_name($creature);
+    mes("You remove the <$name> from the pen.");
     return;
 }
 def_int $from = calc(%swept_puzzle2_info - 1);
-if ($c ! $from & (~swept_chamber($c) ! 0 | ~swept_chambers_adjacent($from, $c) = false)) {
+if ($c ! $from & ~swept_chamber($c) ! 0) {
+    mes("You can't take a creature into a chamber that has another creature inside.");
+    ~chatplayer("<p,neutral>I don't think I should take this little guy into a room that has another creature in it.");
+    return;
+}
+if ($c ! $from & ~swept_chambers_adjacent($from, $c) = false) {
     mes("Nothing interesting happens.");
     return;
 }
@@ -121,6 +164,7 @@ while ($i <= 6) {
     if (inv_total(inv, $o) > 0) {
         inv_del(inv, $o, 1);
         ~swept_set_chamber($c, $i);
+        ~swept_put_message($c, $i);
         $i = 7;
     }
     $i = calc($i + 1);
@@ -137,6 +181,56 @@ if (~swept_solved = true) {
 [oploc1,swept_bettys_basement_snail_pen_clicking_area] ~swept_pen_click(4);
 [oploc1,swept_bettys_basement_spider_pen_clicking_area] ~swept_pen_click(5);
 [oploc1,swept_bettys_basement_reptile_pen_clicking_area] ~swept_pen_click(6);
+
+// "Use <creature> -> <pen>" also moves it (video V11a).
+[proc,swept_is_creature](obj $obj)(boolean)
+switch_obj ($obj) {
+    case swept_puzzle2_bat, swept_puzzle2_blackbird, swept_puzzle2_reptile, swept_puzzle2_spider, swept_puzzle2_snail, swept_puzzle2_rat : return(true);
+    case default : return(false);
+}
+
+[oplocu,swept_bettys_basement_holding_pen_clicking_area]
+if (~swept_is_creature(last_useitem) = true) {
+    ~swept_pen_click(0);
+    return;
+}
+~displaymessage(^dm_default);
+[oplocu,swept_bettys_basement_bat_pen_clicking_area]
+if (~swept_is_creature(last_useitem) = true) {
+    ~swept_pen_click(1);
+    return;
+}
+~displaymessage(^dm_default);
+[oplocu,swept_bettys_basement_raven_pen_clicking_area]
+if (~swept_is_creature(last_useitem) = true) {
+    ~swept_pen_click(2);
+    return;
+}
+~displaymessage(^dm_default);
+[oplocu,swept_bettys_basement_rat_pen_clicking_area]
+if (~swept_is_creature(last_useitem) = true) {
+    ~swept_pen_click(3);
+    return;
+}
+~displaymessage(^dm_default);
+[oplocu,swept_bettys_basement_snail_pen_clicking_area]
+if (~swept_is_creature(last_useitem) = true) {
+    ~swept_pen_click(4);
+    return;
+}
+~displaymessage(^dm_default);
+[oplocu,swept_bettys_basement_spider_pen_clicking_area]
+if (~swept_is_creature(last_useitem) = true) {
+    ~swept_pen_click(5);
+    return;
+}
+~displaymessage(^dm_default);
+[oplocu,swept_bettys_basement_reptile_pen_clicking_area]
+if (~swept_is_creature(last_useitem) = true) {
+    ~swept_pen_click(6);
+    return;
+}
+~displaymessage(^dm_default);
 
 // Destroying a carried creature restarts the puzzle (W's box text; the cache objs hold no param_1 line).
 [proc,swept_release](int $slot)
@@ -170,8 +264,16 @@ if_openmain(swept_chalkboard);
 [oploc2,swept_bettys_basement_ladder_deep_open]
 %swept_betty_trapdoor = 0;
 
+// Leaving the basement takes the slate (videos V11a, V11b, V08b).
+[oploc1,swept_bettys_basement_ladder]
+if (inv_total(inv, swept_slate) > 0) {
+    inv_del(inv, swept_slate, inv_total(inv, swept_slate));
+    mes("As you leave Betty's basement, your magic slate mysteriously disappears.");
+}
+@loc_tele_2011_op(1);
+
 // The chest (chest_open_2011b): it opens once the creatures are in place and gives the wand.
-// No source found: the closed chest's refusal (the generic text) and silence on the search.
+// No source found: the closed chest's refusal (the generic text).
 [oploc1,swept_bettys_basement_chest_closed]
 if (~swept_in_progress = true & %swept_puzzle2 = 1) {
     %swept_puzzle2_chest = 1;
@@ -189,6 +291,7 @@ if (~swept_in_progress = true & %swept_puzzle2_enchant = 0 & inv_total(inv, swep
         return;
     }
     inv_add(inv, swept_wand, 1);
+    mes("You search the chest and find Betty's wand.");
 } else {
     ~displaymessage(^dm_default);
 }
@@ -205,13 +308,14 @@ if (inv_total(inv, swept_wand) > 0) {
     return;
 }
 ~chatplayer("<p,neutral>I was wondering if you could help me out with an enchantment.");
-~chatnpc("<p,neutral>I suppose that depends on what sort of enchantment you're looking for.");
+~chatnpc("<p,neutral>I suppose that depends on the sort of enchantment you're looking for.");
 ~chatplayer("<p,neutral>Well. Maggie needs her broom enchanted so that she can finish the stuff she's brewing in her cauldron.");
 ~chatnpc("<p,happy>Ah, I see! She's brewing again, is she? Well, I'd be happy to help - Maggie always comes up with the most amazing brews.");
 ~chatplayer("<p,happy>Wonderful! Thank you so much.");
 ~chatnpc("<p,neutral>Now, Maggie always likes things on the spicy side so, what I really need for this sort of enchantment is my wand. I keep it down in the cellar in a locked chest. If you could retrieve the wand and bring it to me, I'd be happy to enchant Maggie's broom for you. There's just one little problem.");
 ~chatplayer("<p,quiz>What's that?");
-~chatnpc("<p,neutral>You see, my chest is locked by highly magical means. I'd explain it to you in detail, but I haven't the time. You'll find my apprentice, Lottie, downstairs - just pop down the trapdoor over there and tell her I sent you. She'll be happy to explain everything.");
+~chatnpc("<p,neutral>You see, my chest is locked by highly magical means. I'd explain it to you in detail, but I haven't the time. You'll find my apprentice, Lottie, downstairs - just pop down the trapdoor over there and tell her I sent you.");
+~chatnpc("<p,neutral>She'll be all too happy to explain everything.");
 ~chatplayer("<p,happy>Okay, thanks.");
 
 // Lottie.
@@ -220,33 +324,36 @@ if (inv_total(inv, swept_wand) > 0) {
 if (%swept_puzzle2 = 1) {
     ~chatplayer("<p,happy>It looks like everyone is in their correct place now. Perhaps I should see if I can open that chest.");
     ~chatnpc("<p,happy>Well done! You've got all the creatures in their proper pens. Did you ever get that broom of yours enchanted by Betty?");
+    // With the wand collected she offers a reminder (video V08b, youtube R0izl_Pg-hI).
+    if (inv_total(inv, swept_wand) > 0 | %swept_puzzle2_enchant = 1) {
+        if (~p_choice2("Not quite yet.", 1, "Could you remind me what I need to do?", 2) = 2) {
+            ~chatplayer("<p,quiz>Could you remind me what I need to do?");
+            ~chatnpc("<p,neutral>Of course.You've already collected Betty's wand from that chest over there.");
+            ~chatplayer("<p,happy>Okay, thanks.");
+            return;
+        }
+    }
     ~chatplayer("<p,neutral>Not quite yet.");
     ~chatnpc("<p,neutral>Well, good luck with all of that.");
     return;
 }
-~chatnpc("<p,quiz>So, what do you want then?");
-// No source found: the menu's nesting. The restoring option and its lines are T's (runescape.wiki
-// revision 36832283).
-def_int $option;
-if (inv_total(inv, swept_slate) > 0) {
-    $option = ~p_choice5("Who are you and what are you doing in Betty's basement?", 1, "What is this place?", 2, "No need to be rude!", 3, "I need to retrieve Betty's wand.", 4, "Could you return the creatures to their original arrangement?", 5);
-} else {
-    $option = ~p_choice4("Who are you and what are you doing in Betty's basement?", 1, "What is this place?", 2, "No need to be rude!", 3, "I need to retrieve Betty's wand.", 4);
-}
+~chatnpc("<p,quiz>So, what do you want, then?");
+// Menus and wording: videos V11a, V11b (youtube FyRBVY9eYm0, UCvQ_9oRA9M).
+def_int $option = ~p_choice4("Who are you and what are you doing in Betty's basement?", 1, "I need to retrieve Betty's wand.", 4, "What is this place?", 2, "No need to be rude!", 3);
 switch_int ($option) {
     case 1 :
         ~chatplayer("<p,quiz>Who are you and what are you doing in Betty's basement?");
         ~chatnpc("<p,neutral>My name is Lottie and it should be rather obvious what I'm doing here.");
-        if (~p_choice2("Are you the cleaning lady?", 1, "Are you a wise and powerful witch, here to show Betty the ropes?", 2) = 1) {
-            ~chatplayer("<p,quiz>Are you the cleaning lady?");
-            ~chatnpc("<p,angry>I most certain am not! I'm learning the ways of witchcraft from Betty. If you knew anything at all, you'd be able to tell from my witchly deportment, and aura of mysticism and enchantment that radiates from my every pore.");
+        if (~p_choice2("Are you the cleaning lady?", 1, "Are you a wise and powerful witch?", 2) = 1) {
+            ~chatplayer("<p,quiz>Uh...are you the cleaning lady?");
+            ~chatnpc("<p,angry>I most certainly am not! I'm learning the ways of witchcraft from Betty. If you knew anything at all, you'd be able to tell from my witchly deportment, and aura of mysticism and enchantment that radiates from my every pore.");
             ~chatplayer("<p,quiz>Aura of ... what now?");
             ~chatnpc("<p,neutral>Mysticism and enchantment. My brilliance permeates the room, I'm sure.");
             ~chatplayer("<p,quiz>So, if you're so amazing, why are you still a witch-in-training and not a fully-fledged witch in your own right?");
             ~chatnpc("<p,neutral>A mere formality, I'm sure. I think it's something to do with the minimum age at which one can apply for one's witching license.");
             ~chatplayer("<p,neutral>Ah, of course.");
         } else {
-            ~chatplayer("<p,quiz>Are you a wise and powerful witch, here to show Betty the ropes?");
+            ~chatplayer("<p,quiz>Are you a wise and powerful witch?");
             ~chatnpc("<p,happy>Oh, is my witchly prowess that obvious? How flattering. In actuality, it is I who is the apprentice, but I'm sure it is only a matter of time before I'm a fully licensed witch.");
         }
     case 2 :
@@ -258,13 +365,12 @@ switch_int ($option) {
         ~chatplayer("<p,angry>No need to be rude!");
         ~chatnpc("<p,sad>Sorry, it's just that I'm very busy. I've lots of studying to do and all of these creatures to look after. It's not easy to keep track of everything and make casual conversation as well.");
     case 4 :
-        ~chatplayer("<p,quiz>I need to retrieve Betty's wand.");
-        ~chatplayer("<p,quiz>Betty sent me here to fetch her wand, but said there might be a small complication?");
+        ~chatplayer("<p,quiz>Betty sent me down here to fetch her wand, but she said there might be a small complication?");
         ~chatnpc("<p,angry>I'll say there are complications! Betty has a penchant for intricacy. You're not going to be able to get that wand until you get that chest open.");
         ~chatplayer("<p,quiz>That sounds simple enough; what's so complicated about opening a little chest?");
-        ~chatnpc("<p,neutral>Well, the chest in which Betty stores her wand is magically sealed. I won't confuse you with the details right now, but here's the deal: The chest is simply not going to open until order has been restored to Betty's menagerie.");
+        ~chatnpc("<p,neutral>Well, the chest in which Betty stores her wand is magically sealed. I won't confuse you with the details right now, but here's the deal: That chest is simply not going to open until order has been restored to Betty's menagerie.");
         ~chatplayer("<p,quiz>What do you mean? What menagerie?");
-        ~chatnpc("<p,neutral>Well, if you look around, you'll see that there are six separate chambers, each of which is designed to house a little critter. Each creature has an enclosure that has been made especially for it, but, at the moment, several of them are out of place.");
+        ~chatnpc("<p,neutral>Well, if you have a look around, you'll see that there are six separate chambers, each of which is designed to house a little critter. Each creature has an enclosure that has been made especially for it, but, at the moment, several of them are out of place.");
         ~chatplayer("<p,quiz>So, what you're saying is that we need to put each creature in its proper enclosure in order to open the chest?");
         ~chatnpc("<p,neutral>Exactly. Now I should warn you - these are very sensitive creatures and they really don't like each other.");
         ~chatplayer("<p,quiz>What does that have to do with anything?");
@@ -273,15 +379,4 @@ switch_int ($option) {
             inv_add(inv, swept_slate, 1);
         }
         ~chatplayer("<p,happy>Okay, thanks.");
-    case 5 :
-        if (~swept_at_start = true) {
-            ~chatnpc("<p,neutral>They're exactly how they were when you first came downstairs!");
-            return;
-        }
-        ~chatnpc("<p,happy>Of course! Give me just a second.");
-        ~swept_drop_carried;
-        ~swept_start_chambers;
-        %swept_puzzle2_chest = 0;
-        ~chatnpc("<p,happy>There you go.");
-        ~chatplayer("<p,happy>Thanks.");
 }

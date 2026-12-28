@@ -21,8 +21,13 @@ switch_int (%swept_puzzle1) {
             inv_add(inv, swept_ointment, 1);
             %swept_puzzle1 = ^swept_hetty_ointment;
         }
+    case ^swept_hetty_ointment, ^swept_hetty_applied :
+        // The reminder (video V11a, youtube FyRBVY9eYm0).
+        ~chatplayer("<p,quiz>Can you remind me what I must do to enchant Maggie's broom?");
+        ~chatnpc("<p,neutral>Of course. Just take the broom ointment I gave you and rub it all over Maggie's broom.");
+        ~chatnpc("<p,happy>The broom will then add just the sort of spice Maggie is looking for in her brew.");
+        ~chatplayer("<p,happy>Excellent, thanks.");
     case default :
-        // No source found: the player's reply to the reminder.
         ~chatnpc("<p,quiz>Have you managed to get that newt yet?");
 }
 
@@ -83,14 +88,17 @@ if (~swept_in_progress = false) {
 }
 if (%swept_puzzle1 = ^swept_hetty_deal) {
     if (%swept_puzzle1_crate > 0) {
-        ~chatnpc_specific("Gus", swept_gus, "<p,angry>No! Remember what I said: We can't waste the stock. One look should be enough. We wouldn't want to get Ms. Hetty annoyed.");
+        ~chatnpc_specific("Gus", swept_gus, "<p,angry>No! Remember what I said: we can't waste the stock. One look should be enough. We wouldn't want to get Ms. Hetty annoyed.");
         return;
     }
     %swept_puzzle1_crate = $crate;
     %swept_crate_creature = random(2);
+    // Messages: videos V11a, V11b (youtube FyRBVY9eYm0, UCvQ_9oRA9M).
     if (%swept_crate_creature = 0) {
+        mes("You pull out a newt. It wriggles out of your hand and back into the crate.");
         ~chatplayer("<p,sad>Bleh! A newt!");
     } else {
+        mes("You pull out a toad. It wriggles out of your hand and back into the crate.");
         ~chatplayer("<p,sad>Yuk! A toad!");
     }
     return;
@@ -98,17 +106,17 @@ if (%swept_puzzle1 = ^swept_hetty_deal) {
 if (%swept_puzzle1 = ^swept_hetty_labelled & $crate = ~swept_newt_crate) {
     inv_add(inv, swept_newt, 1);
     %swept_puzzle1 = ^swept_hetty_newt;
+    mes("You fish around in the crate and extract a newt.");
     return;
 }
 if (%swept_puzzle1 >= ^swept_hetty_labelled) {
     // No source found: extracting after the labels are right.
-    ~chatnpc_specific("Gus", swept_gus, "<p,angry>No! Remember what I said: We can't waste the stock. One look should be enough. We wouldn't want to get Ms. Hetty annoyed.");
+    ~chatnpc_specific("Gus", swept_gus, "<p,angry>No! Remember what I said: we can't waste the stock. One look should be enough. We wouldn't want to get Ms. Hetty annoyed.");
     return;
 }
 ~displaymessage(^dm_default);
 
 [proc,swept_label_loc](int $crate, obj $label_obj, int $value)
-// No source found: nothing is said on labelling.
 if (%swept_puzzle1 ! ^swept_hetty_deal) {
     ~displaymessage(^dm_default);
     return;
@@ -123,6 +131,7 @@ if ($old = 1) {
 }
 inv_del(inv, $label_obj, 1);
 ~swept_set_crate_label($crate, $value);
+mes("You place the label on the crate.");
 
 // Each crate shows one of its forms (the original labels, or the blue ones the player pasted).
 [oploc1,swept_hettys_puzzle_crate_toad]

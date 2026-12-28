@@ -7,31 +7,25 @@
 // "Oh, and"). The older 2011-07-30 upload (TrTuwpq6iQg, "Report Abuse" chat bar) agrees on the
 // rest. Lines no recording shows are 289's, unverified.
 [opnpc1,hetty]
-// Swept Away: T opens on the player's line. Before Witch's Potion it is offered beside her two
-// openings; otherwise the talk goes straight there, except with the potion's ingredients in hand.
-if (~swept_in_progress = true & %swept_puzzle1 < ^swept_hetty_ointment & %hetty ! ^hetty_not_started) {
-    if (%hetty ! ^hetty_started | inv_total(inv, burnt_meat) = 0 | inv_total(inv, rats_tail) = 0 | inv_total(inv, eye_of_newt) = 0 | inv_total(inv, onion) = 0) {
-        @swept_hetty_talk;
+// Swept Away: under way, her menu comes first (videos V11a, V11b: youtube FyRBVY9eYm0, UCvQ_9oRA9M).
+if (~swept_in_progress = true) {
+    switch_int (~p_choice3("Talk about Hetty's potion.", 1, "Talk about Swept Away.", 2, "Talk about something else.", 3)) {
+        case 2 : @swept_hetty_talk;
+        case 3 : @hetty_other_talk;
+        case default : @hetty_potion_talk;
     }
 }
+@hetty_potion_talk;
+
+[label,hetty_potion_talk]
 switch_int(%hetty) {
     case ^hetty_not_started :
         ~chatnpc("<p,neutral>What could you want with an old woman like me?");
-        def_int $option;
-        if (~swept_in_progress = true & %swept_puzzle1 < ^swept_hetty_ointment) {
-            $option = ~p_choice3("I am in search of a quest.", 1, "I've heard that you are a witch.", 2, "Maggie sent me to ask for your help in enchanting her broom.", 3);
-        } else {
-            $option = ~p_choice2("I am in search of a quest.", 1, "I've heard that you are a witch.", 2);
-        }
-        if ($option = 3) {
-            @swept_hetty_talk;
-        }
+        def_int $option = ~p_choice2("I am in search of a quest.", 1, "I've heard that you are a witch.", 2);
         if($option = 1) {
             @hetty_search_quest;
         } else if($option = 2) {
-            ~chatplayer("<p,happy>I've heard that you are a witch.");
-            ~chatnpc("<p,sad>Yes it does seem to be getting fairly common knowledge.");
-            ~chatnpc("<p,sad>I fear I may get a visit from the witch hunters of Falador before long.");
+            @hetty_other_talk;
         }
     case ^hetty_started :
         ~chatnpc("<p,happy>So have you found the things for the potion?");
@@ -104,3 +98,8 @@ if($option = 1) {
 %hetty = ^hetty_started;
 ~chatnpc("<p,neutral>You need an eye of newt, a rat's tail, an onion... Oh, and a piece of burnt meat.");
 ~chatplayer("<p,happy>Great, I'll go and get them.");
+
+[label,hetty_other_talk]
+~chatplayer("<p,happy>I've heard that you are a witch.");
+~chatnpc("<p,sad>Yes it does seem to be getting fairly common knowledge.");
+~chatnpc("<p,sad>I fear I may get a visit from the witch hunters of Falador before long.");
