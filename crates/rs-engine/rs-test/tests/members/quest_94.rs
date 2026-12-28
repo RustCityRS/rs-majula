@@ -1271,7 +1271,7 @@ fn the_stairs_join_the_hatch_to_every_floor() {
         let (x, y, z) = climb(engine, c, "elem2_stairs_door", HATCH, 0, two(0));
         assert_eq!(y, 2);
         let main = reachable((x, z), 2);
-        for goal in [(1949, 5150), (1950, 5149), (1958, 5159)] {
+        for goal in [(1949, 5149), (1958, 5159), (1948, 5158)] {
             assert!(beside(&main, goal), "main floor reaches {goal:?} from {x} {z}");
         }
 
