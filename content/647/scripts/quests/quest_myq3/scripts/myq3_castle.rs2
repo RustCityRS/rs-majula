@@ -155,11 +155,11 @@ if (last_useitem = papyrus) {
 }
 ~displaymessage(^dm_default);
 
-// The logos are at 3556,3383 (north), 3524,3348 (west) and 3584,3333 (south).
+// The logos are up on the wall (level 1): 3556,3383 (north), 3524,3348 (west), 3584,3333 (south).
 [label,myq3_sketch]
 def_int $x = coordx(coord);
 def_int $z = coordz(coord);
-if (%myq3_main_quest >= ^myq3_safalaan_met & %myq3_sketches_given = 0) {
+if (coordy(coord) = 1 & %myq3_main_quest >= ^myq3_safalaan_met & %myq3_sketches_given = 0) {
     if ($x >= 3555 & $x <= 3557 & $z >= 3382 & $z <= 3384 & inv_total(inv, myq3_castle_sketch_1) = 0) {
         mes("You start sketching.");
         p_delay(2);
