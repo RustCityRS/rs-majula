@@ -839,7 +839,15 @@ fn sketches_and_vanstrom() {
     runner::on_loaded_engine(|engine| {
         let errors = rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors);
         let mut client = login(engine, "myq3_sketch", 90);
-        talk(engine, &mut client, "vertida_sefalatis", &["Okay, thanks."]);
+        eprintln!("DBG here {}", engine.harness_player(client.pid).is_some());
+        let t = talk(engine, &mut client, "vertida_sefalatis", &["Okay, thanks."]);
+        eprintln!(
+            "DBG there {} {:?} {:?} {:?}",
+            engine.harness_player(client.pid).is_some(),
+            t.texts,
+            t.messages,
+            engine.script_errors.take()
+        );
         assert_eq!(stage(engine, &client), 100);
 
         // Safalaan sets the task.
