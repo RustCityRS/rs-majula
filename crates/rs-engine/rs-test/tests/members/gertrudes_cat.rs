@@ -286,7 +286,7 @@ fn gertrudes_cat_plays_from_gertrude_to_the_reward() {
         let kitten = ty(p.engine, "obj", "kittenobject");
         drop.p4(BACKPACK)
             .p2_alt3(kitten.int())
-            .p2_alt1(p.slot("kittenobject"));
+            .p2_alt1(i32::from(p.slot("kittenobject")));
         p.client.send(ClientProt::IfButton8, &drop.finish());
         p.talk(&[]);
         assert_eq!(p.count("kittenobject"), 0, "dropped");
