@@ -2,8 +2,8 @@
 // evil). The five empowered runes are used on the imposing doors; the last one begins the cutscene
 // and the Slug Prince fights. Its death plays the Mother Mallum scene and the Savant teleports the
 // player to Falador Park, where Sir Tiffy completes the quest (sea_slug_2_tiffy.rs2).
-// Unsourced: the stats of the Prince (the cache gives only level 62), the prayer drained per
-// attack, the Falador Park arrival tile, the doors' look during the cutscene, where Mayor Hobb
+// Unsourced: the Prince's attack, defence, attack speed and damage type, the prayer drained per
+// attack, finding the Prince again after a lost fight, the Falador Park arrival tile, the doors' look during the cutscene, where Mayor Hobb
 // stands in the fight, and any message when a rune is used.
 
 // Each of the five runes sets its own bit (cache varpbit slug2_used_*_rune) and is spent; the last
@@ -38,6 +38,9 @@ if (%slug2_used_runes ! 31) {
 %slug2_queen_door = ^slug2_prince_fight;
 ~slug2_fade_out;
 ~slug2_fade_in;
+// Transcript: the imposing doors open.
+loc_anim(slug2_cave_door_open);
+sound_synth(slug2_bigdoor, 0, 0);
 ~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>Ah, so good of you to finally join us <displayname>.|To be honest, I never thought you'd make it this far.");
 ~chatplayer("<p,shock>What? Mayor Hobb.");
 ~chatplayer("<p,quiz>What's going on?");
@@ -52,10 +55,23 @@ if (%slug2_used_runes ! 31) {
 ~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>Mwahahaha... Fool. No, this is not our Great Mother, though I sincerely wish you had the chance to gaze upon her.");
 ~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>Sadly for you, this will be the last thing you ever see.");
 ~slug2_fade_out;
+~slug2_spawn_prince;
+~slug2_fade_in;
+
+[proc,slug2_spawn_prince]
 npc_add(map_findsquare(coord, 0, 3, ^map_findsquare_lineofsight), slug2_the_slug_prince, 5000);
 %npc_aggressive_player = uid;
 npc_setmode(opplayer2);
-~slug2_fade_in;
+
+// The runes are spent, so a fight lost to a death or a logout is picked up again at the doors.
+[proc,slug2_prince_return]
+npc_findall(coord, slug2_the_slug_prince, 16, ^vis_off);
+while (npc_findnext = true) {
+    if (%npc_aggressive_player = uid) {
+        return;
+    }
+}
+~slug2_spawn_prince;
 
 // The Prince melee-only: the wiki's boss fight needs it ("Melee only"); a ranged or magic hit is
 // failed in player_npc_hit_roll (skill_combat/scripts/player/player_combat.rs2). Each attack drains
@@ -81,12 +97,17 @@ if (~npc_retal_ready = true) {
 ~npc_meleeattack;
 
 [ai_queue3,slug2_the_slug_prince]
+// Transcript: the Prince leaves slug goo behind (wiki Slug Prince, "Exploding goo").
+spotanim_map(slug2_exploding_prince, npc_coord, 0, 0);
 gosub(npc_death);
 if (p_finduid(%npc_aggressive_player) = true) {
     queue(slug2_prince_dead, 0, 0);
 }
 
 [queue,slug2_prince_dead]
+if (%slug2_queen_door ! ^slug2_prince_fight) {
+    return;
+}
 %slug2_queen_door = ^slug2_prince_dead;
 ~slug2_fade_out;
 ~slug2_fade_in;
@@ -108,13 +129,20 @@ if (p_finduid(%npc_aggressive_player) = true) {
 ~chatnpc_specific("Savant", wanted_savant, "<p,neutral><displayname>, are you there? We've been having a few technical problems...");
 ~chatplayer("<p,shock>Savant! Help me, please, for the love of Saradomin!");
 ~chatnpc_specific("Savant", wanted_savant, "<p,shock>By the gods! I'll get you out of there immediately!|Initiating emergency teleport.");
+anim(human_castteleport, 0);
+spotanim_pl(teleport_casting, 92, 0);
 ~chatnpc_specific("Mother Mallum", slug2_the_slug_queen, "<p,neutral>Come with us, <displayname>. Come and be with us for all eternity.");
 ~chatplayer("<p,shock>Savant!");
 ~chatnpc_specific("Savant", wanted_savant, "<p,shock>She's blocking my magic! One second, I'll try something else.");
+anim(human_castteleport, 0);
+spotanim_pl(teleport_casting, 92, 0);
 ~chatnpc_specific("Mother Mallum", slug2_the_slug_queen, "<p,neutral>Ahh, <displayname>, it is useless to resist.|Now we shall become as one.");
 ~chatplayer("<p,shock>Savant, now would be a good time!");
 ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Right, I think I've got it this time. Just one more second.");
+anim(human_castteleport, 0);
+spotanim_pl(teleport_casting, 92, 0);
 p_telejump(^slug2_falador_park);
+anim(null, 0);
 ~chatnpc_specific("Savant", wanted_savant, "<p,quiz><displayname>, are you there?");
 ~chatnpc_specific("Savant", wanted_savant, "<p,shock><displayname>, are you okay? Speak to me!");
 ~chatplayer("<p,shock>Phew! Yes, Savant. That was too close for comfort.");

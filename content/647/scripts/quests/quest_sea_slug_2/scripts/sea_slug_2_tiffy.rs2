@@ -117,9 +117,13 @@ inv_add(inv, slug2_crystal_ball, 1);
 ~chatnpc("<p,happy>Ta ta, old bean.");
 queue(slug2_complete, 0, 0);
 
-// Reward: the cache lists obj slug2_quest_complete_dummy and 1 quest point (the wiki's quest
-// points); xp and the reward text are not sourced.
+// Reward: 1 quest point and 3500 Crafting, Runecrafting and Thieving xp (spec quests/sea_slug_2.toml
+// reward-reward-3, wiki rev 557440, 2011-05-07). The cache lists obj slug2_quest_complete_dummy. The
+// scroll's wording is not sourced.
 [queue,slug2_complete]
 %slug2_main = ^slug2_complete;
+stat_advance(crafting, 35000);
+stat_advance(runecraft, 35000);
+stat_advance(thieving, 35000);
 session_log(^log_adventure, "Quest complete: The Slug Menace");
-~send_quest_complete2(^questlist_slug2, slug2_quest_complete_dummy, 250, ^slug2_questpoints, "You have completed The Slug Menace!", "1 Quest Point");
+~send_quest_complete2(^questlist_slug2, slug2_quest_complete_dummy, 250, ^slug2_questpoints, "You have completed The Slug Menace!", "1 Quest Point|3,500 Crafting XP|3,500 Runecrafting XP|3,500 Thieving XP");

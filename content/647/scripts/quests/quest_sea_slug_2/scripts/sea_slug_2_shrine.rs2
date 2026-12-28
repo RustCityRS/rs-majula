@@ -53,6 +53,10 @@ if (coordx(coord) < coordx(loc_coord)) {
 }
 
 [oploc1,slug2_cave_doors_closed]
+if (%slug2_main = ^slug2_has_runes & %slug2_queen_door = ^slug2_prince_fight) {
+    ~slug2_prince_return;
+    return;
+}
 mes("A flash of light springs from the door, burning your hand.");
 sound_synth(slug2_light_flash, 0, 0);
 ~player_damage(^hitmark_damage, 50);
