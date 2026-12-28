@@ -104,7 +104,7 @@ fn dial(engine: &mut Engine, client: &mut HarnessClient, code: (u8, u8, u8)) {
 fn wheels(engine: &Engine, client: &HarnessClient) -> i32 {
     let p = engine.harness_player(client.pid).unwrap();
     match p.vars.get(816) {
-        VarValue::Int(v) => v,
+        VarValue::Int(v) => *v,
         _ => 0,
     }
 }
