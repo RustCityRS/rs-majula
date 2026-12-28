@@ -189,6 +189,8 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
+        // A client that sends nothing is logged out in a long wait.
+        client.send(ClientProt::NoTimeout, &[]);
         engine.tick();
     }
     client.packets();
