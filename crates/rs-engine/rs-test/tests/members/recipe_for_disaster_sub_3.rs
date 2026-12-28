@@ -928,6 +928,7 @@ fn the_whole_quest_from_start_to_pete() {
         let skills = [COOKING, CRAFTING, FISHING, SMITHING];
         let xp_before: i32 = skills.iter().map(|&s| xp(engine, &client, s)).sum();
         let qp_before = qp(engine, &client);
+        let tutorial = engine.cache.varps.get_by_debugname("tutorial").unwrap().id.g2();
 
         // Aris, at Pete.
         let pete = engine.cache.locs.get_by_debugname("hundred_pirate_base").unwrap().id;
@@ -1093,7 +1094,12 @@ fn the_whole_quest_from_start_to_pete() {
         wait(engine, &mut client, 10);
 
         assert_eq!(stage(engine, &client), 110);
-        assert_eq!(qp(engine, &client) - qp_before, 1);
+        assert_eq!(
+            (qp_before, qp(engine, &client), xp_before),
+            (1, 2, xp_before),
+            "tutorial {}",
+            engine.harness_player(client.pid).unwrap().vars.get(tutorial).as_int()
+        );
         let xp_after: i32 = skills.iter().map(|&s| xp(engine, &client, s)).sum();
         // The engine counts xp in tenths.
         assert_eq!(xp_after - xp_before, 40_000);
