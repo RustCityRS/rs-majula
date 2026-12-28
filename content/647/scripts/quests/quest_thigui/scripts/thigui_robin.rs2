@@ -33,7 +33,7 @@ if ($option = 1) {
 }
 ~chatplayer("<p,neutral>Bye for now.");
 
-// No source found: the options T lists once the dummy is picked are four of the six the cellar
+// STAND-IN: which four or five options the menu holds is not known. The options T lists once the dummy is picked are four of the six the cellar
 // menu could then hold ("Shows the initial options"); the interface holds five, so the two
 // about his name and the Guildmaster are not offered beside these.
 [label,thigui_robin_trained_menu]
@@ -65,7 +65,7 @@ if (%thigui_humble >= ^thigui_humble_chalice) {
     ~chatnpc("<p,happy>You might want to deliver it, then. I'll see you there.");
     return;
 }
-// No source found: Robin's lines once the fire is advised; T's suggestion is repeated.
+// STAND-IN: what Robin does once the fire is advised is not known; T's suggestion plays again.
 if (%thigui_humble >= ^thigui_humble_looked) {
     @thigui_robin_fiendly_suggestion;
 }

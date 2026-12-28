@@ -8,10 +8,14 @@
 [oploc1,thigui_dummy_mk1]
 ~thigui_darren_says("<p,neutral>Now, you see, that's the thing you don't want to be doing if you want to avoid notice.");
 
+// STAND-IN: the pick's animation, sound and one tick delay are not known from a dated source; the
+// ordinary pickpocket ones are used.
 [oploc3,thigui_dummy_mk1]
 anim(human_pickpocket, 0);
 p_delay(1);
 // S: the dummy gives 8 Thieving experience.
+// STAND-IN: the level where the dummy stops paying (the wiki says it does, KB "up to level 8")
+// is not settled; no cap.
 ~givexp(thieving, ^thigui_dummy_xp);
 sound_synth(pick, 1, 0);
 // V1, V2: at Thieving 5 Darren's "very nicely done" opens by itself. Below 5 nothing is said.
@@ -28,6 +32,7 @@ if (%thigui_quest = ^thigui_started) {
     }
 }
 // S: with 61 Thieving, being trained by Darren a second time pays 2,000 experience.
+// STAND-IN: how many picks it takes ("several") is not known; one.
 if (%thigui_beingtrained = 1 & stat(thieving) >= ^thigui_repeat_level) {
     %thigui_beingtrained = 0;
     ~givexp(thieving, ^thigui_repeat_xp);
@@ -79,8 +84,9 @@ mes("The golden chalice is firmly locked inside this sturdy display case.");
 [oploc1,thigui_ladder]
 ~thigui_fade_to(^thigui_surface_arrive);
 
-// S: 175 Thieving experience each. The box is the recordings'; its two subjects vary, and these
-// are the pairs seen.
+// S: 175 Thieving experience each. The box is the recordings'; its two subjects vary.
+// STAND-IN: the full list of pairs and their odds are not known; the pairs seen, evenly.
+// STAND-IN: the item boxes' model zoom (250) is not measured, here and for the key and chalice.
 [opheld1,thigui_pamphlet]
 inv_del(inv, thigui_pamphlet, 1);
 ~givexp(thieving, ^thigui_pamphlet_xp);

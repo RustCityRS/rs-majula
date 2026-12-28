@@ -7,7 +7,8 @@
 // The steps in between are varpbit thigui_humble (bits 6-10 of thigui_main). 2011's: cache 786:
 // the client's quest list (ql4_getprogress 167) reads thigui_humble with 30 as complete, and
 // Robin at the castle (multinpc 11268) shows at 7, 10, 15, 20, 22 and 25, so those are steps.
-// No source found: which step each value is; these are our own, in the order of the wiki's flow.
+// STAND-IN: which step each value is (server side) is not known; these are our own numbers, in the
+// order of the wiki's flow and the recordings' journal.
 // Accepted at Darren's; the dummy is to be picked.
 ^thigui_humble_accepted = 1
 // The dummy picked at Thieving 5 or more: Darren to talk to again.
@@ -34,9 +35,11 @@
 ^thigui_dummy_xp = 80
 ^thigui_pamphlet_xp = 1750
 ^thigui_repeat_xp = 20000
+// STAND-IN: 61 or 62 (the 2011 wiki says both), 61 used.
 ^thigui_repeat_level = 61
 ^thigui_min_level = 5
 
+// STAND-IN: the two arrival tiles are read by eye from the recordings, not measured.
 // The cellar (cache 786: region 72_92, Darren at 54,15) and the trapdoor (region 50_51, 23,4).
 ^thigui_trapdoor = 0_50_51_23_4
 ^thigui_cellar_arrive = 0_72_92_56_3

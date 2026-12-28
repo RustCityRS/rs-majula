@@ -56,13 +56,16 @@ if (%thigui_humble >= ^thigui_humble_briefed & %thigui_humble < ^thigui_humble_f
 if (~thigui_fire_lit = false) {
     return;
 }
+// STAND-IN: what the server writes to thigui_firefire is not known; 1 once "Fire! FIRE!" is
+// shouted, cleared by the next pickpocket.
 %thigui_firefire = 1;
 ~chatnpc("<p,shock>Oh, no! My house...that I built with my own two hands!");
 ~chatplayer("<p,happy>Ha, now's my chance to pick his pocket while he's distracted...");
 
 // Whether a fire the player lit burns outside his house. 289 and 2011 lit fires are locs of
-// category cooking_fire. No source found: how far the search reaches; it is the nine 8x8 zones
-// around his own (Urhney is at 3208,3150).
+// category cooking_fire. (Urhney is at 3208,3150.)
+// STAND-IN: how far from a window the fire may be is not known; the nine 8x8 zones around his
+// own, which holds every window.
 [proc,thigui_fire_lit]()(boolean)
 def_coord $centre = 0_50_49_8_14;
 def_int $dx = -8;

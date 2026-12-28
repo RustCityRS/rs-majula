@@ -17,6 +17,7 @@
 //   W = runescape.wiki revisions up to 23 May 2011 (one source).
 //   C = cache 786: quest config 174, varpbits thigui_quest, thigui_humble, thigui_firefire,
 //       thigui_chaliceheld and thigui_beingtrained, npcs 11269-11299, objs 18645-18648.
+// STAND-IN: the chathead expressions are not sourced; each is chosen by the line's tone.
 // The quest's files: thigui_darren.rs2, thigui_robin.rs2, thigui_urhney.rs2, thigui_world.rs2
 // (the dummy, the case, the trapdoor, the pamphlet) and thigui_journal.rs2.
 
@@ -39,11 +40,12 @@ inv_add(inv, thigui_pamphlet, 3);
 session_log(^log_adventure, "Quest complete: Buyers and Cellars");
 // W only: the adventurer's log line.
 session_log(^log_adventure, "With stealth and misdirection I secured the funds to get the Thieves' Guild of Lumbridge up and running.");
-// The scroll's item and reward lines are the recordings'. No source found: the item's zoom.
+// The scroll's item and reward lines are the recordings'.
+// STAND-IN: the scroll item's zoom is not measured; 200.
 ~send_quest_complete2(^questlist_thigui, thigui_chalice, 200, ^thigui_questpoints, "You have completed Buyers and Cellars!", "Thieves' Guild literature|Access to the expanded|Thieves' Guild and ability to|collect Hanky Points");
 
-// The screen fades to and from black around the move (recordings). No source found: how many
-// ticks each part of the fade takes.
+// The screen fades to and from black around the move (recordings).
+// STAND-IN: the ticks of each part are not measured; 2 and 1, near V3's 1.25 to 1.5 seconds.
 [proc,thigui_fade_to](coord $coord)
 if_openoverlay(fade_to_black);
 p_delay(2);

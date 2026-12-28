@@ -1,13 +1,15 @@
 // The entries are the recordings' journal (V4 to V8): each step is struck through as the next
-// appears. No source found: which of the early entries each of our own stage values shows, or
-// the exact words coloured red. The not-started text is ours too: 2011 opens the overview window.
+// appears.
+// STAND-IN: which entry each stage value shows is not known; they follow the recordings' order
+// against our own stage numbers.
+// STAND-IN: the exact words coloured red are not known; names, places and items are.
+// Before the quest starts there is no journal text: 2011 opens the overview window instead.
 [label,questlist_thigui]
 def_string $text;
 def_int $stage = %thigui_humble;
 
 if (%thigui_quest = ^thigui_not_started) {
-    $text = "@dbl@I can start this quest by talking to @dre@Darren Lightfinger@dbl@ in his @dre@cellar@dbl@ north of the @dre@Lumbridge furnace@dbl@.";
-    ~quest_journal("Buyers and Cellars", $text);
+    ~quest_journal("Buyers and Cellars", "");
     return;
 }
 // The number of the entry the player is on.
