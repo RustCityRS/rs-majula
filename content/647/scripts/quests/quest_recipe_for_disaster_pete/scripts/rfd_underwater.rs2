@@ -41,8 +41,9 @@ if (~pickup_obj_take = false) {
 sound_synth(pick2, 1, 0);
 mes("You pick up a rock and put it in your pocket.");
 
+// inzone only matches the level of its corners: the sea bed is on level 1.
 [proc,rfd_underwater_zone](coord $c)(boolean)
-return (inzone(0_46_148_0_0, 3_46_148_63_63, $c));
+return (inzone(1_46_148_0_0, 1_46_148_63_63, $c));
 
 // In the water and not standing on the sea bed.
 [proc,rfd_swimming]()(boolean)
