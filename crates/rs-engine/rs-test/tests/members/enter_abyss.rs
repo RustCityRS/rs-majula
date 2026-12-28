@@ -23,7 +23,7 @@ fn beside(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
         .npcs
         .iter()
         .flatten()
-        .filter(|n| n.npc.uid.id().g2() == id)
+        .filter(|n| n.npc.uid.id() == id)
         .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord))
         .map(|(nid, c)| (nid, c.x(), c.y(), c.z()))
         .next()
@@ -61,10 +61,12 @@ fn talk(
 
 fn varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let id = engine.cache.varps.get_by_debugname(name).expect(name).id;
-    match engine.harness_player(client.pid).unwrap().vars.get(id.g2()) {
-        VarValue::Int(v) => v,
-        other => panic!("{name} is {other:?}"),
-    }
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(id.g2())
+        .as_int()
 }
 
 fn set_varp(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
