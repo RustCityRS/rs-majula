@@ -819,7 +819,7 @@ fn the_journal_opens_with_no_text() {
             }
             engine.harness_close_modal(client.pid);
             texts.retain(|t| !t.is_empty());
-            assert_eq!(texts, ["@dre@Grim Tales"], "stage {state}");
+            assert_eq!(texts, ["<col=800000>Grim Tales"], "stage {state}");
         }
         no_errors(engine);
     });
