@@ -113,10 +113,51 @@ if (%grim_given_feather = 0 & inv_total(inv, grim_griffin_feather) > 0) {
 if (%grim_given_feather = 1 & %grim_dwarfquest < 10 & inv_total(inv, grim_helmet) > 0) {
     @grim_sylas_beans;
 }
+// Part 7, T "Victory". grim_dwarfquest 11 (unsourced stage number): Sylas has the goblin.
+if (%grim_giant_dead = 1 & %grim_dwarfquest = 10 & inv_total(inv, grim_golden_goblin) > 0) {
+    @grim_sylas_goblin;
+}
+if (%grim_dwarfquest = 11 & %grim_stalk_cut = 1) {
+    @grim_sylas_reward;
+}
+if (%grim_dwarfquest = 11) {
+    @grim_sylas_remind;
+}
 if (%grim_dwarfquest >= 10 & %grim_stalk_state >= 2 & %grim_giant_dead = 0) {
     @grim_sylas_planted;
 }
 if_close;
+
+// ---- T "Victory" ----
+[label,grim_sylas_goblin]
+~chatplayer("<p,neutral>Sylas! I found the golden goblin!");
+~chatnpc("<p,neutral>Excellent work, <displayname()>! Now, that giant will likely have friends. It is too dangerous to leave that stalk up there like that.");
+~chatplayer("<p,neutral>Ok, so what should we do?");
+~chatnpc("<p,neutral>First, let me take that goblin from you. Next we need to cut down that beanstalk as soon as possible. I hope you're a good woodcutter. Find a hatchet. Any hatchet should do. Then cut down that stalk as soon as you can before another giant finds out what you have done and comes for us!");
+~chatplayer("<p,neutral>Right!");
+inv_del(inv, grim_golden_goblin, 1);
+%grim_dwarfquest = 11;
+
+[label,grim_sylas_remind]
+~chatplayer("<p,neutral>Can you remind me what I am doing now?");
+~chatnpc("<p,neutral>You've forgotten already? Did you get hit on the head by that giant? Do you have amnesia?");
+~chatplayer("<p,neutral>No, I just can't remember what I'm supposed to do.");
+~chatnpc("<p,neutral>I see. Find a hatchet. Any hatchet should do. Then cut down that stalk as soon as you can before another giant finds out what you have done and comes for us!");
+~chatplayer("<p,neutral>Right!");
+
+[label,grim_sylas_reward]
+~chatnpc("<p,neutral>Have you cut down the stalk?");
+~chatplayer("<p,neutral>Yes, it's done.");
+~chatnpc("<p,neutral>Good work, <displayname()>! At last we can relax. We've completed our task and you have done me a great service!");
+~chatplayer("<p,neutral>I'm glad I could help.");
+~chatnpc("<p,neutral>Now, let me award you. You may have wondered what possible use I could have had for Rupert's helmet.");
+~chatplayer("<p,neutral>It did indeed seem like an odd item to look for.");
+~chatnpc("<p,neutral>Ah, yes! However, tucked inside the helmet is a tiny bottle with a very special potion. It was made by a witch, south of Taverley, but Rupert must have found it. Not knowing what the potion was, he simply tucked it away in his helmet.");
+~chatplayer("<p,neutral>Not more potions? I've had enough of potions for now.");
+~chatnpc("<p,neutral>Relax, my friend. This potion is almost harmless. It is actually a particularly strong hair-tonic.");
+~chatplayer("<p,neutral>Oh! Well, that would explain Rupert's beard then.");
+~chatnpc("<p,neutral>Yes, indeed! I also imagine poor Rupert never understood why his beard grew so alarmingly fast. Poor lad. Anyway, I have removed the potion now and you may keep the helmet along with your rewards. Don't worry, it's quite harmless and the helmet should help you in your adventures.");
+queue(grim_quest_complete, 0);
 
 [label,grim_sylas_after]
 ~chatplayer("<p,neutral>Hello Sylas.");

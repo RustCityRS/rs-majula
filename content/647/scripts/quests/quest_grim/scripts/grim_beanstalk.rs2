@@ -108,7 +108,9 @@ switch_obj (last_useitem) {
 
 // W: "Use a shrinking potion on the beanstalk first".
 [label,grim_shrink_stalk]
-if (%grim_stalk_state ! 2) {
+// T "Victory": Sylas takes the goblin first and then asks for the stalk to be cut; shrinking it
+// earlier would leave the goblin out of reach. Unsourced: the refusal (the default message).
+if (%grim_stalk_state ! 2 | %grim_dwarfquest < 11) {
     ~displaymessage(^dm_default);
     return;
 }
@@ -125,8 +127,20 @@ if (stat(agility) < ^grim_req_agility) {
     ~displaymessage(^dm_default);
     return;
 }
-// The first walkable cloud tile in l33_86 beside the beanstalk's top.
-p_telejump(0_33_86_27_18);
+// The cloud land is level 3 of l33_86; 27,19 is the walkable tile beside the stalk's top.
+p_telejump(3_33_86_27_19);
+// W: Glod waits above. He is there until Sylas has the goblin and the player holds none, so a
+// lost goblin can be won again. Unsourced: his tile, how long he stays and that respawn.
+if (%grim_dwarfquest < 11 & inv_total(inv, grim_golden_goblin) = 0 & inv_total(bank, grim_golden_goblin) = 0) {
+    if (npc_find(3_33_86_28_29, grim_glod, 30, 0) = false) {
+        npc_add(3_33_86_28_29, grim_glod, 500);
+        npc_setmode(opplayer2);
+    }
+}
+
+// C: the top of the stalk's "Climb-down". Unsourced: where it lands (beside the mound).
+[oploc1,grim_beanstalk_top_top]
+p_telejump(0_45_53_38_32);
 
 // W: "take a hatchet and chop it down", any hatchet (worn or carried).
 [oploc3,grim_beanstalk_multi]
