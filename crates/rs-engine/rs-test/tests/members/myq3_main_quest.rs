@@ -210,6 +210,16 @@ fn talk_near(
         if !t.texts.is_empty() {
             return t;
         }
+        eprintln!(
+            "DBG from {sx},{sz}: {:?}, here {}, errors {:?}, npc at {:?}",
+            t.messages,
+            engine.harness_player(client.pid).is_some(),
+            engine.script_errors.take(),
+            engine.npc_list.npcs.iter().flatten().find(|n| n.npc.uid.id() == want).map(|n| {
+                let c = n.npc.pathing.coord;
+                (c.x(), c.z(), c.y())
+            })
+        );
     }
     panic!("no tile beside {name} at {x},{z},{level} can reach it")
 }
