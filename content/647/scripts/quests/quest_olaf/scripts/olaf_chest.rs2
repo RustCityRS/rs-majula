@@ -1,0 +1,74 @@
+// Olaf's Quest, the chest of the wreck, Ulfric and the reward (2011 wiki, Olaf's Quest rev 545901).
+// The two chest lines and Ulfric's cry are the wiki transcript's (2021 snapshot).
+
+[oploc1,olaf2_chest_closed]
+p_arrivedelay;
+if (%olaf_quest_var = ^olafq_complete) {
+    // A lost parchment is in the chest again (wiki "Parchment (Olaf's Quest)").
+    if (inv_total(inv, olaf2_ulfric_note) = 0 & inv_total(bank, olaf2_ulfric_note) = 0 & inv_freespace(inv) > 0) {
+        inv_add(inv, olaf2_ulfric_note, 1);
+    }
+    return;
+}
+if (%olaf_quest_var ! ^olafq_map_given) {
+    return;
+}
+if (%olaf2_killed_ulfric = 0) {
+    @olaf_raise_ulfric;
+}
+// "Open the chest again with 6 empty inventory slots and the quest will be completed."
+if (inv_freespace(inv) < 6) {
+    return;
+}
+mes("You find a note in the chest... and a huge heap of treasure!");
+inv_add(inv, coins, 20000);
+inv_add(inv, ruby, 4);
+inv_add(inv, olaf2_ulfric_note, 1);
+stat_advance(defence, 120000);
+%olaf2_treasure = 1;
+%olaf_quest_var = ^olafq_complete;
+~send_quest_complete2(^questlist_olaf, olaf2_gate_key_1, 250, ^olafq_questpoints, "You have completed Olaf's Quest!", "Access to brine rat cave|20,000gp and 4 rubies|12k Defence XP.");
+
+// Ulfric rises from his grave beside the wreck and attacks. The tile within the grave is content's own.
+[label,olaf_raise_ulfric]
+def_coord $grave = 0_42_158_56_49;
+if (npc_find($grave, olaf2_ulfric, 16, 0) = true) {
+    return;
+}
+mes("You open the chest and the vengeful spirit of a Fremennik captain appears!");
+npc_add($grave, olaf2_ulfric_rise, 2);
+npc_anim(olaf2_ulfric_rise, 0);
+sound_synth(olaf2_ulfric_rise, 1, 0);
+p_delay(1);
+if (npc_find($grave, olaf2_ulfric, 16, 0) = true) {
+    return;
+}
+npc_add($grave, olaf2_ulfric, 500);
+npc_say("Slay... outlander... intruder!");
+~npc_retaliate(0);
+
+// Across the wreck from his prey he teleports after them (wiki). When exactly is content's own.
+[ai_timer,olaf2_ulfric]
+if (finduid(%npc_aggressive_player) = false) {
+    return;
+}
+if (npc_range(coord) > 4 & lineofwalk(npc_coord, coord) = false) {
+    npc_say("No escape, outlander!");
+    npc_tele(map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk));
+    npc_setmode(opplayer2);
+}
+
+[ai_queue3,olaf2_ulfric]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+if (%olaf_quest_var = ^olafq_map_given) {
+    %olaf2_killed_ulfric = 1;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+[opheld1,olaf2_ulfric_note]
+if_openmain(olaf2_ulric_parchment);
+if_settext(olaf2_ulric_parchment:olaf2_parchment_text, "Alas, we are lost. Our ship has been smashed against the rocks and we are floundering. Sven has ordered us to make for the hidden caves, but I do not think we will make it alive. The other ships have already gone down, along with the greater share of that cursed treasure. I commend my soul to the gods. -Ulfric Longbeard");
+%olaf2_read_note = 1;

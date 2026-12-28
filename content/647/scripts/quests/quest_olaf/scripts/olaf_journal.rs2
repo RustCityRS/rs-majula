@@ -14,6 +14,8 @@ if (%olaf_quest_var = ^olafq_not_started) {
     $text = "@dbl@The fire is lit. I should @red@talk to Olaf @dbl@about his map.";
 } else if (%olaf_quest_var = ^olafq_map_given) {
     $text = "@dbl@Olaf's map leads to a @red@cave @dbl@in the Fremennik hunting area.";
+} else if (%olaf_quest_var = ^olafq_complete) {
+    $text = "@red@QUEST COMPLETE!";
 } else {
     $text = "@dbl@Olaf's Quest is under way.";
 }
