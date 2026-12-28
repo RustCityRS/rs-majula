@@ -1174,8 +1174,7 @@ fn the_mind_bar_is_made_and_the_helm_completes_the_quest() {
         }
         give(engine, &client, 5, "elem_mind_bar");
         stand_by(engine, &mut client, WORKBENCH, 0);
-        let t = use_on(engine, &mut client, "elem_mind_bar", "elemental_workshop_workbench", WORKBENCH, 10);
-        assert!(said(&t, "Following the instructions in the book you make a mind shield."), "{:?} {:?}", t.messages, t.texts);
+        use_on(engine, &mut client, "elem_mind_bar", "elemental_workshop_workbench", WORKBENCH, 10);
         assert_eq!(held(engine, &client, "elemental_mind_shield"), 1);
         give(engine, &client, 1, "elemental_workshop_helm_book");
 

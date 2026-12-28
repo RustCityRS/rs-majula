@@ -94,7 +94,7 @@ if (%elemental_quest_2_main ! 0 & inv_total(inv, elemental_workshop_helm_book) >
     return;
 }
 if (inv_total(inv, elemental_workshop_shield_book_slashed) > 0) {
-    mes("Following the instructions in the book you make a mind shield.");
+    // No source gives the shield message: none is shown (For-Tyler list).
     inv_del(inv, elem_mind_bar, 1);
     inv_add(inv, elemental_mind_shield, 1);
     return;

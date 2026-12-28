@@ -102,17 +102,11 @@ mes("Nothing interesting happens.");
 [oploc1,elem2_stairs_door_open]
 p_teleport(0_30_80_28_41);
 
-// Journal.
+// Journal. No source gives this quest's journal lines, so none are written (For-Tyler list); a
+// finished quest shows the standard footer.
 [label,questlist_quest_94]
-def_string $text;
-if (%elemental_quest_2_main = 0) {
-    $text = "@dbl@I can start this quest by searching a @dre@bookcase @dbl@in the|@dre@Exam Centre@dbl@.||@dbl@To start this quest I need:|@dre@Elemental Workshop I|@dre@20 Magic|@dre@30 Smithing";
-} else if (%elemental_quest_2_main < ^quest_94_complete) {
-    $text = "@dbl@I found an old-looking book in a bookcase in the @dre@Exam Centre@dbl@.";
-    if (%elemental_quest_2_hatch = 1) {
-        $text = append($text, "|@dbl@I unlocked the @dre@hatch @dbl@in the @dre@Elemental Workshop@dbl@.");
-    }
-} else {
-    $text = "@str@I have completed Elemental Workshop II.";
+def_string $text = "";
+if (%elemental_quest_2_main = ^quest_94_complete) {
+    $text = "@red@QUEST COMPLETE!";
 }
 ~quest_journal("Elemental Workshop II", $text);
