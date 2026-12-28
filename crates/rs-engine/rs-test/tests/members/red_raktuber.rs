@@ -1150,7 +1150,7 @@ const PANEL: (&str, u16, u16) = ("peng_rak_sub_engine_panel", 3561, 5802);
 
 /// Clicks a loc from where the player stands, for the clicks that open no chat
 /// box: the harness client is silent while it waits, and a long wait logs it out.
-fn use_loc(
+fn click_once(
     engine: &mut Engine,
     client: &mut HarnessClient,
     (name, x, z): (&str, u16, u16),
@@ -1263,7 +1263,7 @@ fn the_brig_and_the_sabotage() {
             assert_eq!(held(engine, &client, "inv", &format!("peng_rak_tool_{tool}")), 1);
         }
         let before = engine.harness_player(client.pid).unwrap().stats.xp[THIEVING];
-        let messages = use_loc(engine, &mut client, BRIG_DOOR);
+        let messages = click_once(engine, &mut client, BRIG_DOOR);
         let player = engine.harness_player(client.pid).unwrap();
         assert_eq!(
             player.stats.xp[THIEVING] - before,
@@ -1272,7 +1272,7 @@ fn the_brig_and_the_sabotage() {
         );
         assert!(player.pathing.coord.x() >= BRIG_DOOR.1, "out of the brig");
 
-        use_loc(engine, &mut client, PANEL);
+        click_once(engine, &mut client, PANEL);
         let mut out = Vec::new();
         press(engine, &mut client, "peng_rak_engine:valve_wheel", &mut out);
         has(&out, "encrusted with sea salt");
