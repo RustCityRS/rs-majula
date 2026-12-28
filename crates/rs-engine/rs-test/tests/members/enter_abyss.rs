@@ -153,7 +153,11 @@ fn a_player_walks_the_miniquest_to_its_reward() {
 fn the_mage_replaces_a_lost_orb_and_needs_rune_mysteries() {
     runner::on_loaded_engine(|engine| {
         let mut client = player(engine, "abyss_novice", 0);
-        let t = talk(engine, &mut client, "npc_2257", &[]);
+        // No chat box opens, so `converse` runs its whole limit, and the engine
+        // logs out a client that sends nothing for 100 ticks.
+        let nid = beside(engine, &mut client, "npc_2257");
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &[], 60);
         assert_eq!(varp(engine, &client, "varplayer_492"), 0, "{t:?}");
 
         // Holding the errand with no orb anywhere: a new one.
