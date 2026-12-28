@@ -273,6 +273,8 @@ if (%vkq1_ghost_saw1 ! 3 | %vkq1_ghost_saw2 ! 5 | %vkq1_ghost_saw3 ! 1 | %vkq1_g
 }
 %vkq1_quest = ^vkq1_riddle_solved;
 ~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+// The last menu must not stay up while the ship loads.
+if_close;
 ~vkq1_enter_ship;
 
 // ---- The attack ----
