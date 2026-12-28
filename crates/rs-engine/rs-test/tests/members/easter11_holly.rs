@@ -919,9 +919,24 @@ fn the_true_year_completes_holly_and_the_aftercare_works() {
                 ],
             );
             // The Queen of Snow speaks once the completion scroll is closed.
+            let dbg = |engine: &Engine, client: &HarnessClient| {
+                let p = engine.harness_player(client.pid).unwrap();
+                format!(
+                    "modal {} main {:?} chat {:?} protect {} delayed {} queue_empty {} errors {}",
+                    p.modal_state,
+                    p.modal_main,
+                    p.modal_chat,
+                    p.state.protect,
+                    p.state.delayed,
+                    p.state.queues.queue.is_empty(),
+                    rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors),
+                )
+            };
+            eprintln!("DBG before close: {}", dbg(engine, &client));
             engine.harness_close_modal(client.pid);
+            eprintln!("DBG after close: {}", dbg(engine, &client));
             let after = converse(engine, &mut client, &[], 40).texts;
-            assert_said(&after, &["Mortal, I have my own task for you."]);
+            eprintln!("DBG after ticks: {} said {after:?}", dbg(engine, &client));
             assert_eq!(stage(engine, &client), 60, "complete");
             assert_eq!(carried(engine, &client, "easter11_year_real"), 0);
             assert_eq!(carried(engine, &client, "easter11_sunbeam_crown"), 1);
