@@ -904,7 +904,7 @@ fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
             engine,
             &mut client,
             "ardounge_wizard",
-            &["Oh! Ok, one more 'small favour' isn't going to kill me...I hope!"],
+            &["Talk about One Small Favour.", "Oh! Ok, one more 'small favour' isn't going to kill me...I hope!"],
         );
         assert_eq!(stage(engine, &client), 95, "Cromperty wants iron oxide");
 
@@ -1024,7 +1024,7 @@ fn the_mattress_the_scroll_and_the_slagilith_free_petra() {
         assert_eq!(held(engine, &client, "favour_matress_comfy"), 0);
         assert_eq!(held(engine, &client, "favour_iron_oxide"), 1);
 
-        talk(engine, &mut client, "ardounge_wizard", &[]);
+        talk(engine, &mut client, "ardounge_wizard", &["Talk about One Small Favour."]);
         assert_eq!(stage(engine, &client), 135, "Cromperty writes the scroll");
         assert_eq!(held(engine, &client, "favour_iron_oxide"), 0);
         assert_eq!(held(engine, &client, "favour_animate_rock"), 1);
