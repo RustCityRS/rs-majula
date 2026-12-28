@@ -160,7 +160,6 @@ mes("The flag at the top of the mast is <$name>.");
 // ---- The old man ----
 [opnpc1,ahoy_oldman]
 if (%ahoy_questvar < ^ahoy_crone_remembers) {
-    ~chatnpc("<p,neutral>Ahoy, landlubber.");
     return;
 }
 def_int $boat = calc(inv_total(inv, ahoy_toy_boat) + inv_total(inv, ahoy_toy_boat_repaired));
