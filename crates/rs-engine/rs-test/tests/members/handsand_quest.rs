@@ -1315,7 +1315,7 @@ fn sandys_pocket_holds_nothing_of_interest_before_the_quest() {
 }
 
 /// View on the quest list's row 57: each component sent to the journal scroll, by name.
-fn journal(engine: &mut Engine, client: &mut HarnessClient) -> impl Fn(&str) -> String {
+fn journal(engine: &mut Engine, client: &mut HarnessClient) -> impl Fn(&str) -> String + use<> {
     client.packets();
     client.if_button(1, rs_test::names::com("questlist_v4:quests"), 57, TypeId::NULL);
     let mut texts = Vec::new();
