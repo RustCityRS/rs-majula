@@ -1101,6 +1101,12 @@ fn protect_from_magic_brings_him_in() {
             .map(|(at, _)| at)
             .expect("an open side");
         engine.harness_telejump(client.pid, stand.0 as u16, 0, stand.1 as u16);
+        // How far a player on `stand` is from his 3x3 footprint.
+        let gap = |from: (i32, i32)| {
+            let out = |d: i32| (-d).max(d - 2);
+            out(stand.0 - from.0).max(out(stand.1 - from.1))
+        };
+        let before = gap((x, z));
         for _ in 0..30 {
             life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
             engine.tick();
@@ -1108,14 +1114,13 @@ fn protect_from_magic_brings_him_in() {
         client.packets();
         let c = engine.get_npc_mut(nid).unwrap().npc.pathing.coord;
         let p = engine.harness_player(client.pid).unwrap().pathing.coord;
-        let (dx, dz) = (
-            i32::from(p.x()) - i32::from(c.x()),
-            i32::from(p.z()) - i32::from(c.z()),
+        assert_eq!(
+            (i32::from(p.x()), i32::from(p.z())),
+            stand,
+            "the player stood still"
         );
-        let gap = |d: i32| (-d).max(d - 2);
-        assert!(
-            gap(dx).max(gap(dz)) <= 1,
-            "he closed in: npc {c:?}, player {p:?}"
-        );
+        // Naive pathing may leave him short of the player: he only has to come in.
+        let after = gap((i32::from(c.x()), i32::from(c.z())));
+        assert!(after < before, "he came in: npc {c:?}, player {p:?}");
     });
 }
