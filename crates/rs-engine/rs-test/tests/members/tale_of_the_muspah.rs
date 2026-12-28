@@ -986,7 +986,11 @@ fn jhallan_is_led_to_a_new_resting_place() {
         tele(engine, &mut client, FAR_END, 0);
         settle(engine, &mut client, 10);
         assert_eq!(npcs(engine, "jhallan").len(), 1);
-        assert!(jhallans_from(engine, FAR_END)[0] <= 2, "he caught up");
+        assert!(
+            jhallans_from(engine, FAR_END)[0] <= 2,
+            "he caught up: {:?}",
+            npcs(engine, "jhallan")
+        );
         let t = talk_near(engine, &mut client, "jhallan", &[PEACEFUL]);
         assert!(
             t.texts.iter().any(|l| l.starts_with("How wonderful")),
