@@ -1,6 +1,8 @@
 // What Lies Below, part one: Rat Burgiss's camp, the folder and Surok's library.
 // Dialogue: the RuneScape Wiki's Transcript:What_Lies_Below (action=raw; page created 2014, so
-// revisions after May 2011 may differ; the 2020 and later edits are not separable here).
+// later than 2011; no dated 2011 text of it). Lines checked against 2008-2011 recordings:
+// V7t youtube.com/watch?v=7tpeV-b-l9E (2008-04), V1w watch?v=1wNdnCNXBTw (2010-11),
+// V64 watch?v=64qo0dQYmDI (2011-01), VB4 watch?v=B4VCNHP41jU (2011-04).
 // Not ported: the Task System's "About the Task System..." option (as every Task System npc here).
 
 [proc,surok_set_progress](int $stage)
@@ -17,6 +19,12 @@ switch_int (%surok_quest) {
 
 [label,surok_rat_start]
 ~chatplayer("<p,neutral>Hello there!");
+// Starting needs 35 Runecraft and Rune Mysteries (runescape.wiki What_Lies_Below, oldid 4229951
+// 2011-05-03; V64's journal). Mining 42 is only for the tunnel. What Rat says to a player
+// without them is not known, so the chat ends.
+if (stat_base(runecraft) < 35 | %runemysteries ! ^runemysteries_complete) {
+    return;
+}
 ~chatnpc("<p,neutral>Oh, hello. I'm Rat.");
 ~chatplayer("<p,neutral>You're a what?");
 ~chatnpc("<p,neutral>No, no. My name is Rat. Rat Burgiss.");
@@ -37,7 +45,7 @@ if ($option = 1) {
     ~chatplayer("<p,neutral>So you don't sell anything worth having?");
     ~chatnpc("<p,neutral>Ah! Uhh...no, not really.");
     ~chatplayer("<p,neutral>You're not much of a trader are you?");
-    ~chatnpc("<p,neutral>No...I mean yes... Look, that's besides the point. Can you help me?");
+    ~chatnpc("<p,neutral>Can you help me?");
 } else if ($option = 3) {
     ~chatplayer("<p,neutral>Shall I get them back for you?");
     ~chatnpc("<p,neutral>You mean you want to help?");
@@ -57,8 +65,8 @@ if ($option = 1) {
     ~chatplayer("<p,neutral>I'm gone!");
     return;
 }
-// No source found: the quest overview scroll; a plain two-option menu stands in for it.
-def_int $accept = ~p_choice2("Accept Quest", 1, "Not Right Now", 2);
+// V64 0:57, V7t 1:50, V1w 0:40.
+def_int $accept = ~p_choice2("Of course! Tell me what you need me to do.", 1, "No, sorry, I have to go!", 2);
 if ($accept = 2) {
     ~chatplayer("<p,neutral>No, sorry, I have to go!");
     ~chatnpc("<p,neutral>Oh well. I'll just wait here then and maybe some nice person will help me. Perhaps...one day...");
@@ -74,17 +82,18 @@ if ($accept = 2) {
 ~surok_set_progress(^surok_started);
 %surok_foldercheck = 0;
 ~surok_give_folder;
-~chatnpc("<p,neutral>Kill the outlaws and get those papers back from them for me. Here's a folder in which you can put the pages. Be careful, though; those outlaws are tough. When you find all 5 pages, put them in the folder and bring them back to me!");
+// Two boxes: V64 1:06.
+~chatnpc("<p,neutral>Kill the outlaws and get those papers back from them for me. Here's a folder in which you can put the pages. Be careful, though; those outlaws are tough.");
+~chatnpc("<p,neutral>When you find all 5 pages, put them in the folder and bring them back to me!");
 ~chatplayer("<p,neutral>Don't worry, Ratty! I won't let you down!");
 ~chatnpc("<p,neutral>...");
 
 [proc,surok_give_folder]
+// No room, no folder: the lost-folder line below gives it again.
 if (inv_freespace(inv) = 0) {
-    mes("You don't have enough inventory space.");
     return;
 }
 inv_add(inv, surok_rat_emptyfolder, 1);
-mes("Rat gives you an empty folder.");
 
 [label,surok_rat_folder]
 ~chatplayer("<p,neutral>Hello there!");
@@ -92,16 +101,18 @@ if (inv_total(inv, surok_rat_fullfolder) > 0) {
     ~chatnpc("<p,neutral>Ah, hello again.");
     ~chatplayer("<p,neutral>I got your pages back!");
     ~chatnpc("<p,neutral>Excellent! I knew you could help! Let me take those from you, there.");
-    inv_del(inv, surok_rat_fullfolder, 1);
-    inv_del(inv, surok_paper, inv_total(inv, surok_paper));
     ~chatnpc("<p,neutral>Now, I liked the way you handled yourself on that last little 'mission' I gave you there, so I'm going to let you in on a little secret!");
     ~chatplayer("<p,neutral>Wait! Wait! Let me guess! You're actually a rich prince in disguise who wants to help poor people like me!?");
     ~chatnpc("<p,neutral>Uhhh...no. No, that's not it. You know, on second thought, I think I'll keep my secret for now. Look, instead, you can do another job for me.");
     ~chatplayer("<p,neutral>All work and no play makes Player a dull adventurer!");
+    // Two boxes, the letter arriving after the second: V64 2:21, VB4 3:32.
+    ~chatnpc("<p,neutral>Yes, well, I'm sure that may be the case. However, what I want you to do is take this letter to someone for me. It's in a different language so, trust me, you won't be able to read it.");
+    ~chatnpc("<p,neutral>Take it to a wizard named Surok Magis who resides in the Varrock Palace Library. I'll see about some sort of reward for your work when I get myself sorted out here.");
+    inv_del(inv, surok_rat_fullfolder, 1);
+    inv_del(inv, surok_paper, inv_total(inv, surok_paper));
     ~surok_set_progress(^surok_letter_given);
     %surok_foldercheck = 0;
     inv_add(inv, surok_letter1, 1);
-    ~chatnpc("<p,neutral>Yes, well, I'm sure that may be the case. However, what I want you to do is take this letter to someone for me. It's in a different language so, trust me, you won't be able to read it. Take it to a wizard named Surok Magis who resides in the Varrock Palace Library. I'll see about some sort of reward for your work when I get myself sorted out here.");
     ~chatplayer("<p,neutral>Letter. Wizard. Varrock. Library. Got it!");
     ~chatnpc("<p,neutral>Yes, good luck then.");
     return;

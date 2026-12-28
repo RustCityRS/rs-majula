@@ -1,4 +1,7 @@
-// What Lies Below's papers, folders and letters: Transcript:What_Lies_Below (RuneScape Wiki).
+// What Lies Below's papers, folders and letters. Texts: the paper, runescape.wiki oldid 4237120
+// (2011-05-04); the full folder, oldid 4229951 (2011-05-03); the empty folder, V64 and VB4
+// (youtube.com/watch?v=B4VCNHP41jU, 2011-04); "You read the letter.", V64
+// (youtube.com/watch?v=64qo0dQYmDI, 2011-01). The rest: Transcript:What_Lies_Below.
 
 // Rat's paper goes into the folder (either item used on the other).
 [opheldu,surok_paper]
@@ -36,12 +39,13 @@ if ($pages = 1) {
     inv_del(inv, surok_paper, 1);
 }
 %surok_foldercheck = $pages;
+// The fifth page prints both messages (V64).
+mes("You add the page to the folder that Rat gave to you.");
 if ($pages = ^surok_pages) {
     mes("You add the last page to Rat's folder. You should take this back to Rat as soon as possible.");
     ~mesbox("You have added all the pages to the folder that Rat gave to you. You should take this folder back to Rat.");
     return;
 }
-mes("You add the page to the folder that Rat gave to you.");
 def_int $left = sub(^surok_pages, $pages);
 if ($left = 1) {
     mes("You need to find 1 more page.");
@@ -61,7 +65,7 @@ mes("The folder is empty at the moment so there is nothing inside to read!");
 [opheld1,surok_rat_fullfolder]
 ~mesbox("A folder full of pages of facts and figures. You have found all the pages for which Rat was looking. You need to deliver the folder to him now.");
 
-// No source found: the letter's own text (cache interface 249); it opens as the interface.
+// The letter's own text is the cache's interface surok_letter1; it opens as the interface.
 [opheld1,surok_letter1]
 mes("You read the letter.");
 if_openmain(surok_letter1);

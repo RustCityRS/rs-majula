@@ -1,10 +1,10 @@
 // Surok Magis in the Varrock palace library (Transcript:What_Lies_Below, RuneScape Wiki), up to
-// the wand and the diary. He is the cache's luc2_surok, spawned in the library by n50_54 (8,40).
+// the wand and the diary; his box breaks as V64 (youtube.com/watch?v=64qo0dQYmDI, 2011-01) shows.
+// He is the cache's luc2_surok, spawned in the library by n50_54 (8,40).
 [opnpc1,luc2_surok]
 switch_int (%surok_quest) {
     case ^surok_letter_given : @surok_surok_letter;
     case ^surok_wand_given : @surok_surok_wand;
-    case default : ~mesbox("Surok has nothing to say to you."); // No source found.
 }
 
 [label,surok_surok_letter]
@@ -27,8 +27,12 @@ if (inv_total(inv, surok_letter1) = 0) {
 ~chatplayer("<p,neutral>Here it is!");
 inv_del(inv, surok_letter1, 1);
 %surok_spoken = 1;
-// No source found: the spell's animation and graphic (the transcript only says he destroys it).
-mes("Surok destroys the letter with a spell.");
+// His spell burns the letter, with no game message (V64, VB4, V7t). The sequence and graphic are
+// cache 786's surok_surok_document_burning and surok_surok_destroying_document.
+if_close;
+npc_anim(surok_surok_document_burning, 0);
+spotanim_npc(surok_surok_destroying_document, 92, 0);
+p_delay(2);
 ~chatnpc("<p,neutral>Of all the luck!");
 ~chatplayer("<p,neutral>Why did you destroy the letter?");
 ~chatnpc("<p,neutral>None of your business! It's a secret!");
@@ -56,22 +60,30 @@ if ($option = 2) {
 } else {
     ~chatplayer("<p,neutral>Go on, then!");
 }
-~chatnpc("<p,neutral>My secret is this. I have been spending time here in the palace library trying to discover some ancient spells and magics. In my research, I have uncovered a most astounding spell that will allow me to transform simple clay into solid gold bars! Now I am ready to use the spell to create all the gold I...uh...the city wants. I would gladly share this gold with you; I simply need a few more things!");
+~chatnpc("<p,neutral>My secret is this. I have been spending time here in the palace library trying to discover some ancient spells and magics.");
+~chatnpc("<p,neutral>In my research, I have uncovered a most astounding spell that will allow me to transform simple clay into solid gold bars!");
+~chatnpc("<p,neutral>Now I am ready to use the spell to create all the gold I...uh...the city wants. I would gladly share this gold with you; I simply need a few more things!");
 ~chatplayer("<p,neutral>Okay, what do you need?");
-~chatnpc("<p,neutral>I will only need a couple of items. The first is very simple: an ordinary bowl to use as a casting vessel. You should be able to find one of these at any local store here in Varrock. I would go myself but I am...uh...busy with my research. The other item is much harder. I need a metal wand infused with chaos magic.");
+~chatnpc("<p,neutral>I will only need a couple of items. The first is very simple: an ordinary bowl to use as a casting vessel.");
+~chatnpc("<p,neutral>You should be able to find one of these at any local store here in Varrock. I would go myself but I am...uh...busy with my research.");
+~chatnpc("<p,neutral>The other item is much harder. I need a metal wand infused with chaos magic.");
 ~chatplayer("<p,neutral>How would I get something like that?");
 ~surok_set_progress(^surok_wand_given);
 inv_add(inv, surok_metalwand, 1);
 inv_add(inv, surok_diary, 1);
 ~surok_wand_talk;
-~chatnpc("<p,neutral>It is an old tome...a history book of sorts. It's somewhere here in the library. I forget where I left it, but it should be easy enough for you to find. I have also given you a copy of a diary I...uh...acquired. It may also help you to find that which you seek.");
+~chatnpc("<p,neutral>It is an old tome...a history book of sorts. It's somewhere here in the library. I forget where I left it, but it should be easy enough for you to find.");
+~chatnpc("<p,neutral>I have also given you a copy of a diary I...uh...acquired. It may also help you to find that which you seek.");
 
 [proc,surok_wand_talk]
 ~chatnpc("<p,neutral>Take this metal wand. You will also need 15 chaos runes. When you get to the Chaos Altar, use the wand on the altar itself. This should infuse the runes into the wand.");
 ~chatplayer("<p,neutral>How on earth do you know about Runecrafting? I thought only a few people knew of it.");
-~chatnpc("<p,neutral>Hah! Don't presume to think that those wizards in their fancy tower are the only people to have heard of Runecrafting! Now pay attention! You will need to have the 15 chaos runes in your inventory. Make sure you also have either a chaos talisman or chaos tiara to complete the infusion.");
+~chatnpc("<p,neutral>Hah! Don't presume to think that those wizards in their fancy tower are the only people to have heard of Runecrafting! Now pay attention!");
+~chatnpc("<p,neutral>You will need to have the 15 chaos runes in your inventory. Make sure you also have either a chaos talisman or chaos tiara to complete the infusion.");
 ~chatplayer("<p,neutral>Where can I get a talisman or a tiara?");
-~chatnpc("<p,neutral>I'm afraid I don't know. You will need to search for one. Bring the infused wand and a bowl back to me and I will make us both rich! One more thing. I have uncovered information here in the library which may be of use to you. It tells of a safe route to the Chaos Altar that avoids the Wilderness.");
+~chatnpc("<p,neutral>I'm afraid I don't know. You will need to search for one.");
+~chatnpc("<p,neutral>Bring the infused wand and a bowl back to me and I will make us both rich!");
+~chatnpc("<p,neutral>One more thing. I have uncovered information here in the library which may be of use to you. It tells of a safe route to the Chaos Altar that avoids the Wilderness.");
 ~chatplayer("<p,neutral>Great! What is it?");
 
 [label,surok_surok_wand]
@@ -80,7 +92,8 @@ def_int $option = ~p_choice5("Remind me what I am doing again?", 1, "I lost the 
 if ($option = 1) {
     ~chatplayer("<p,neutral>Remind me what I am doing again?");
     ~surok_wand_talk;
-    ~chatnpc("<p,neutral>It is an old tome...a history book of sorts. It's somewhere here in the library. I forget where I left it, but it should be easy enough for you to find. I have also given you a copy of a diary I...uh...acquired. It may also help you to find that which you seek.");
+    ~chatnpc("<p,neutral>It is an old tome...a history book of sorts. It's somewhere here in the library. I forget where I left it, but it should be easy enough for you to find.");
+    ~chatnpc("<p,neutral>I have also given you a copy of a diary I...uh...acquired. It may also help you to find that which you seek.");
 } else if ($option = 2) {
     ~chatplayer("<p,neutral>I lost the wand!");
     ~chatnpc("<p,neutral>Somehow, I knew that would happen so I have made a few spares for just such an occasion!");
