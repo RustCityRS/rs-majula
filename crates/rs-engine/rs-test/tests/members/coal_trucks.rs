@@ -180,7 +180,6 @@ fn coal_is_stored_investigated_and_removed() {
             &op(engine, &mut client, 1),
             "You do not have enough inventory space!",
         );
-        give(engine, &client, "inv", 0, "coal");
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let coal = id(engine, "obj", "coal");
         engine
@@ -189,7 +188,7 @@ fn coal_is_stored_investigated_and_removed() {
             .invs
             .get_mut(&inv)
             .unwrap()
-            .remove(coal, 3);
+            .delete(coal, 2);
         has(
             &op(engine, &mut client, 1),
             "You remove the coal from the truck.",
