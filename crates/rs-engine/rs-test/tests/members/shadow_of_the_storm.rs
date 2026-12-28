@@ -815,7 +815,7 @@ fn use_implement_on_golem(engine: &mut Engine, client: &mut HarnessClient) -> bo
     for (sx, sz) in around(x, level, z) {
         engine.harness_telejump(client.pid, sx, level, sz);
         settle(engine, client, 3);
-        client.op_npc_t(nid, com(BACKPACK), slot, key);
+        client.op_npc_t(nid, BACKPACK, slot, key);
         converse(engine, client, &[], 10);
         settle(engine, client, 1);
         if golem_bit(engine, client) == 1 {

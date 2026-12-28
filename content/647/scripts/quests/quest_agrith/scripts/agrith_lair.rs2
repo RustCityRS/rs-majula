@@ -17,7 +17,18 @@ if (%agrith_quest = ^agrith_ritual) {
     ~chatnpc("<p,happy>This is it! Get to your place in the circle and say the words!");
     return;
 }
-if (%agrith_quest = ^agrith_backwards) {
+if (%agrith_quest = ^agrith_gathering) {
+    // All four may have been won over already (the check runs after each, this catches the rest).
+    ~agrith_all_gathered;
+}
+if (%agrith_quest = ^agrith_all_convinced) {
+    @agrith_matthew_ready;
+}
+if (%agrith_quest >= ^agrith_final & %agrith_quest < ^agrith_calm) {
+    ~chatnpc("<p,shock>What are we waiting for? You must lead the ritual and kill Agrith-Naar! We're all counting on you!");
+    return;
+}
+if (%agrith_quest >= ^agrith_backwards & %agrith_quest < ^agrith_all_convinced) {
     ~chatnpc("<p,sad>We've got to perform the ritual again, forwards this time, so you can kill Agrith-Naar. I'll prepare for it here while you find four more people.");
     def_int $option = ~p_choice2("Okay.", 1, "I don't understand what happened!", 2);
     if ($option = 1) {
@@ -25,8 +36,7 @@ if (%agrith_quest = ^agrith_backwards) {
         ~chatnpc("<p,shock>Hurry!");
         return;
     }
-    ~chatplayer("<p,confused>I don't understand what happened!");
-    ~chatnpc("<p,sad>Denath must have been Agrith-Naar all along! Ellemar's book said that Agrith-Naar can only use his powerful magics from the demon plane. Ellemar must have trapped him in human form to stop him using his magics. That must be what the last pages of the book said. So the reason he assembled us was to send him back to his own plane, where he would be much more powerful! That's why the ritual was backwards! He's already started to close the portal to trap us. Who knows what else he could do? But if we can perform the ritual forwards then you can kill him using Silverlight and end his evil magics once and for all!");
+    ~agrith_matthew_explain;
     return;
 }
 if (%agrith_quest = ^agrith_kiln_hunt & inv_total(inv, agrith_book) > 0) {
@@ -51,6 +61,28 @@ while (true) {
         return;
     }
 }
+
+[proc,agrith_matthew_explain]
+~chatplayer("<p,confused>I don't understand what happened!");
+~chatnpc("<p,sad>Denath must have been Agrith-Naar all along! Ellemar's book said that Agrith-Naar can only use his powerful magics from the demon plane. Ellemar must have trapped him in human form to stop him using his magics. That must be what the last pages of the book said. So the reason he assembled us was to send him back to his own plane, where he would be much more powerful! That's why the ritual was backwards! He's already started to close the portal to trap us. Who knows what else he could do? But if we can perform the ritual forwards then you can kill him using Silverlight and end his evil magics once and for all!");
+
+// Eight people: ready for the second ritual (2013 wiki Transcript, "Ready to Go").
+[label,agrith_matthew_ready]
+~chatnpc("<p,quiz>We've got eight people now. Are you ready to summon Agrith-Naar and slay him?");
+def_int $option = ~p_choice3("Yes.", 1, "No.", 2, "I don't understand what happened!", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Yes.");
+    ~chatnpc("<p,shock>*gulp* Okay, here we go...");
+    %agrith_quest = ^agrith_final;
+    ~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
+    return;
+}
+if ($option = 2) {
+    ~chatplayer("<p,neutral>No.");
+    ~chatnpc("<p,shock>Do hurry! We haven't got much time!");
+    return;
+}
+~agrith_matthew_explain;
 
 [label,agrith_matthew_relay]
 ~chatnpc("<p,quiz>Did you find that book?");
@@ -106,7 +138,11 @@ if (%agrith_quest = ^agrith_ritual) {
     ~chatnpc("<p,happy>Get to your place in the circle and lead the ritual! I'm so excited!");
     return;
 }
-if (%agrith_quest = ^agrith_backwards) {
+if (%agrith_quest >= ^agrith_all_convinced & %agrith_quest < ^agrith_calm) {
+    ~chatnpc("<p,neutral>I guess none of us are going to get rich now. Let's do what needs to be done!");
+    return;
+}
+if (%agrith_quest >= ^agrith_backwards & %agrith_quest < ^agrith_all_convinced) {
     ~chatnpc("<p,shock>Oh no! What are we going to do? What are we going to do?!!!");
     return;
 }

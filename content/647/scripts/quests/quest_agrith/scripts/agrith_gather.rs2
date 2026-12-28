@@ -82,6 +82,7 @@ while (true) {
         %agrith_convinced_dave = 2;
         p_delay(5);
         %agrith_convinced_dave = ^agrith_arrived;
+        ~agrith_all_gathered;
         return;
     }
 }
@@ -116,6 +117,7 @@ inv_del(inv, agrith_sigil, 1);
 %agrith_reen_uzer = 2;
 p_delay(5);
 %agrith_reen_uzer = ^agrith_arrived;
+~agrith_all_gathered;
 
 // Father Badden, at the far side.
 [label,agrith_badden_gather]
@@ -134,3 +136,54 @@ inv_del(inv, agrith_sigil, 1);
 %agrith_badden_uzer = 2;
 p_delay(5);
 %agrith_badden_uzer = ^agrith_arrived;
+~agrith_all_gathered;
+
+// Dave, Reen, Badden and the golem have all been won over: eight people (stage 110).
+[proc,agrith_all_gathered]
+if (%agrith_quest = ^agrith_gathering & %agrith_convinced_dave = ^agrith_arrived & %agrith_reen_uzer = ^agrith_arrived & %agrith_badden_uzer = ^agrith_arrived & %agrith_convinced_golem = ^agrith_golem_convinced) {
+    %agrith_quest = ^agrith_all_convinced;
+    ~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
+}
+
+// The golem, at the temple (2013 wiki Transcript, "The Golem" and "Rewriting the Golem's programming").
+[label,agrith_golem_gather]
+if (%agrith_convinced_golem = ^agrith_golem_convinced) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc("<p,shock>I sensed a great darkness, as of a demon revelling in its moment of triumph. And now this sandstorm appears, the likes of which I have not seen in three thousand years. What can it mean?");
+~chatplayer("<p,shock>Denath was Agrith-Naar all along! We've accidentally helped him get back to his dimension!");
+~chatnpc("<p,sad>It is a terrible thing for a demon to be victorious. I wish there was something I could do to rectify the situation.");
+~chatplayer("<p,neutral>You could help me summon the demon again so I could kill him!");
+if (%agrith_convinced_golem = ^agrith_golem_unlocked) {
+    ~chatnpc("<p,quiz>What are we waiting for? What do I need to do?");
+    if (inv_total(inv, agrith_sigil) = 0) {
+        return;
+    }
+    ~chatplayer("<p,neutral>Take this demonic sigil and go through the portal.");
+    inv_del(inv, agrith_sigil, 1);
+    ~agrith_gathered;
+    %agrith_convinced_golem = ^agrith_golem_convinced;
+    ~agrith_all_gathered;
+    return;
+}
+~chatnpc("<p,sad>I cannot do that. It is forbidden for a golem to enter the portal.");
+~chatplayer("<p,angry>But I really need you to!");
+~chatnpc("<p,sad>A golem cannot disobey the commands in its mind!");
+def_int $option = ~p_choice2("Why is it forbidden?", 1, "I could just reprogram you again.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>Why is it forbidden?");
+    ~chatnpc("<p,neutral>I do not know. I was not privy to the thoughts of my designers, and now they cannot be asked.");
+    return;
+}
+~chatplayer("<p,neutral>I could just reprogram you again.");
+~chatnpc("<p,neutral>That is true. Perhaps if you opened my head and removed the instruction concerning the portal I would be able to help you. But there must have been a reason why my builders imposed this restriction. I do not know what would happen to me if I went through the portal.");
+
+// The strange implement opens the golem's head (2011 wiki, revision 553061).
+[opnpcu,golem_golem]
+if (last_useitem ! golem_golemkey | %agrith_quest < ^agrith_backwards | %agrith_quest >= ^agrith_all_convinced | %agrith_convinced_golem ! 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~mesbox("You open the golem's head and search through the dusty scrolls inside... You find one that says 'THOU SHALT NOT ENTER THE PORTAL OF THAMMARON', and remove it.");
+%agrith_convinced_golem = ^agrith_golem_unlocked;
