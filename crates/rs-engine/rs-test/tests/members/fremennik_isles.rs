@@ -940,10 +940,10 @@ fn second_show_and_report() {
         assert_eq!(stage(engine, &client), ENTERTAINED2, "{:?}", t.texts);
         says(&t, &["Well, thank you, that was much better than the last jester."]);
 
-        let t = op_npc(
+        // He wanders: `talk_near` finds him again.
+        let t = talk_near(
             engine,
             &mut client,
-            1,
             "fris_spymaster",
             &[
                 "Yes, I am.",
@@ -1181,7 +1181,8 @@ fn king_kill_to_reward() {
         }
         assert_eq!(stage(engine, &client), KING_SLAIN);
         settle(engine, &mut client, 10);
-        assert_eq!(var(engine, &client, "qp"), qp + 1);
+        // The recount also takes in the Trials' 3 points, set after login.
+        assert_eq!(var(engine, &client, "qp"), qp + 3 + 1);
 
         // The body lies where he stood; decapitating it gives the head once.
         beside_on(engine, &mut client, (x, z), level);
@@ -1207,7 +1208,8 @@ fn king_kill_to_reward() {
         assert_eq!(xp(engine, 22), 50_000);
         assert_eq!(xp(engine, 12), 50_000);
         assert_eq!(xp(engine, 8), 100_000);
-        assert_eq!(var(engine, &client, "qp"), qp + 1);
+        // The recount also takes in the Trials' 3 points, set after login.
+        assert_eq!(var(engine, &client, "qp"), qp + 3 + 1);
         no_errors(engine);
     });
 }
