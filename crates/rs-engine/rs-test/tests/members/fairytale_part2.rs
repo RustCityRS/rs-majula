@@ -8,6 +8,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcStat;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
@@ -155,7 +156,12 @@ fn xp(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
 }
 
 /// Uses the item in backpack slot `from` on the one in slot `to`.
-fn use_on(engine: &mut Engine, client: &mut HarnessClient, (from, a): (u16, &str), (to, b): (u16, &str)) {
+fn use_on(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    (from, a): (u16, &str),
+    (to, b): (u16, &str),
+) {
     let a = id(engine, "obj", a);
     let b = id(engine, "obj", b);
     client.if_button_t(BACKPACK, from, a, BACKPACK, to, b);
@@ -188,7 +194,11 @@ fn the_godfather_gives_leave_to_use_the_fairy_rings() {
             engine,
             &mut client,
             "fairy_godfather_multi",
-            &["Where is the Fairy Queen?", "Where could she have been taken to?", "Yes, okay."],
+            &[
+                "Where is the Fairy Queen?",
+                "Where could she have been taken to?",
+                "Yes, okay.",
+            ],
         );
         says(&t, &["Good. Now-a yous talk-a to da co-ordinator."]);
         assert_eq!(stage(engine, &client), 30);
@@ -223,17 +233,44 @@ fn nuff_takes_the_secateurs_and_explains_the_potion() {
 fn the_pickpocket_gives_the_secateurs() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        // Thieving 99 against random(99): tried until it lands.
+        // Thieving 99 against random(99): tried until it lands. A failure throws the hero out.
         let mut client = login(engine, "fairy2_helper", 50, 2);
-        let nid = go_beside(engine, &mut client, "fairy_godfather_multi");
-        for _ in 0..30 {
+        for _ in 0..10 {
+            let nid = go_beside(engine, &mut client, "fairy_godfather_multi");
             client.op_npc(3, nid);
-            settle(engine, &mut client, 6);
+            settle(engine, &mut client, 20);
+            converse(engine, &mut client, &[], 60);
             if held(engine, &client, "fairy_queen_secateurs2") > 0 {
                 break;
             }
         }
         assert_eq!(held(engine, &client, "fairy_queen_secateurs2"), 1);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn a_failed_pickpocket_throws_the_hero_out_of_zanaris() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fairy2_helper", 50, 2);
+        engine.harness_player_mut(client.pid).unwrap().stats.levels[THIEVING] = 0;
+        let nid = go_beside(engine, &mut client, "fairy_godfather_multi");
+        client.op_npc(3, nid);
+        let t = converse(engine, &mut client, &[], 80);
+        settle(engine, &mut client, 20);
+        let t2 = converse(engine, &mut client, &[], 60);
+        assert!(
+            t.said("You slowly wake up in an unknown place.")
+                || t2.said("You slowly wake up in an unknown place."),
+            "{:?} {:?}",
+            t.texts,
+            t2.texts
+        );
+        // ^fairytale2_thrown_out_coord: level 0, 50 * 64 + 1, 49 * 64 + 33.
+        let coord = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((coord.x(), coord.z()), (3201, 3169));
+        assert_eq!(held(engine, &client, "fairy_queen_secateurs2"), 0);
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -245,14 +282,30 @@ fn the_potion_is_made_from_a_star_flower_and_a_ground_claw() {
         let mut client = login(engine, "fairy2_helper", 60, 3);
         give(engine, &client, 0, "fairytale2_flower_herbs");
         give(engine, &client, 1, "vial_water");
-        use_on(engine, &mut client, (0, "fairytale2_flower_herbs"), (1, "vial_water"));
+        use_on(
+            engine,
+            &mut client,
+            (0, "fairytale2_flower_herbs"),
+            (1, "vial_water"),
+        );
         assert_eq!(held(engine, &client, "fairytale2_starflowervial"), 1);
         give(engine, &client, 2, "fairytale2_gorak_claws");
         give(engine, &client, 3, "pestle_and_mortar");
-        use_on(engine, &mut client, (3, "pestle_and_mortar"), (2, "fairytale2_gorak_claws"));
+        use_on(
+            engine,
+            &mut client,
+            (3, "pestle_and_mortar"),
+            (2, "fairytale2_gorak_claws"),
+        );
         assert_eq!(held(engine, &client, "fairytale2_ground_gorak_claws"), 1);
-        use_on(engine, &mut client, (0, "fairytale2_starflowervial"), (1, "fairytale2_ground_gorak_claws"));
-        assert_eq!(held(engine, &client, "4dosemagicess"), 1);
+        use_on(
+            engine,
+            &mut client,
+            (0, "fairytale2_starflowervial"),
+            (1, "fairytale2_ground_gorak_claws"),
+        );
+        assert_eq!(held(engine, &client, "3dosemagicess"), 1);
+        assert_eq!(xp(engine, &client, HERBLORE), 1300);
         assert!(engine.script_errors.take().is_empty());
     });
 }
@@ -262,14 +315,14 @@ fn the_queen_wakes_and_the_quest_pays() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "fairy2_helper", 70, 3);
-        give(engine, &client, 0, "4dosemagicess");
+        give(engine, &client, 0, "3dosemagicess");
         // The sleeping Queen's loc in the hideout (l35_69 0 37 41).
         let (x, z) = (35 * 64 + 37, 69 * 64 + 41);
         let loc = id(engine, "loc", "fairy_queen_sleeping_multi2");
         let (sx, sz) = beside(x, 0, z);
         engine.harness_telejump(client.pid, sx, 0, sz);
         settle(engine, &mut client, 3);
-        let potion = id(engine, "obj", "4dosemagicess");
+        let potion = id(engine, "obj", "3dosemagicess");
         client.op_loc_t(x, z, loc, BACKPACK, 0, potion);
         let t = converse(engine, &mut client, &[], 600);
         says(&t, &["please accept this magic lamp"]);
@@ -277,8 +330,93 @@ fn the_queen_wakes_and_the_quest_pays() {
         assert_eq!(stage(engine, &client), 90);
         assert_eq!(xp(engine, &client, HERBLORE), 35000);
         assert_eq!(xp(engine, &client, THIEVING), 25000);
-        assert_eq!(held(engine, &client, "elid_genilamp"), 1);
-        assert_eq!(held(engine, &client, "4dosemagicess"), 0);
+        assert_eq!(held(engine, &client, "thosf_reward_lamp"), 1);
+        // One dose went to the Queen.
+        assert_eq!(held(engine, &client, "2dosemagicess"), 1);
+        assert_eq!(held(engine, &client, "3dosemagicess"), 0);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn the_queen_has_no_plan_yet_after_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fairy2_helper", 90, 3);
+        let t = talk(engine, &mut client, "fairy_queen_multi2", &[]);
+        says(
+            &t,
+            &[
+                "Have you managed to work out a plan yet?",
+                "making our battle plans.",
+            ],
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn nuffs_certificate_is_read_and_shown_to_the_chef() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fairy2_helper", 50, 3);
+        let certificate = id(engine, "obj", "fairytale2_nuffs_certificate");
+        // Read and Study open the cache's interfaces, 423 and 424.
+        for (op, iface) in [(1, 423), (2, 424)] {
+            give(engine, &client, 0, "fairytale2_nuffs_certificate");
+            client.if_button(op, BACKPACK, 0, certificate);
+            settle(engine, &mut client, 3);
+            assert!(
+                engine
+                    .harness_player(client.pid)
+                    .unwrap()
+                    .is_interface_open(iface),
+                "op {op} opens {iface}"
+            );
+        }
+        let nid = go_beside(engine, &mut client, "fairy_chef");
+        client.op_npc_t(nid, BACKPACK, 0, certificate);
+        let t = converse(engine, &mut client, &[], 300);
+        says(&t, &["near the mysterious ruins"]);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn a_gorak_drops_its_claw_after_the_quest_too() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fairy2_helper", 90, 3);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        for skill in [0, 2, 3] {
+            player.stats.levels[skill] = 99;
+            player.stats.base_levels[skill] = 99;
+        }
+        let nid = go_beside(engine, &mut client, "fairytale2_gorak");
+        let (_, _, mut x, mut z) = spawn_of(engine, "fairytale2_gorak");
+        let claws = id(engine, "obj", "fairytale2_gorak_claws");
+        for tick in 0..100 {
+            let Some(gorak) = engine.get_npc_mut(nid) else {
+                break;
+            };
+            (x, z) = (gorak.npc.pathing.coord.x(), gorak.npc.pathing.coord.z());
+            let stats = &mut gorak.npc.stats.levels;
+            if stats[NpcStat::Hitpoints as usize] == 0 {
+                break;
+            }
+            // 1 life point, and defence 1 so a swing lands: the test is the death's drop.
+            stats[NpcStat::Hitpoints as usize] = 1;
+            stats[NpcStat::Defence as usize] = 1;
+            if tick % 8 == 0 {
+                client.op_npc(2, nid);
+            }
+            engine.tick();
+            client.packets();
+        }
+        settle(engine, &mut client, 10);
+        client.op_obj(3, x, z, claws);
+        settle(engine, &mut client, 10);
+        assert_eq!(held(engine, &client, "fairytale2_gorak_claws"), 1);
         assert!(engine.script_errors.take().is_empty());
     });
 }

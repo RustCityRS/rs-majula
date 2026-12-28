@@ -1,16 +1,60 @@
-// The Gorak (cache 786 npc 4418, level 145), whose claw is the catalyst of the potion of magic essence
-// (T: "a powdered Gorak's claw"). No source for its stats or for how often it drops a claw.
+// The Gorak (cache 786 npc 4418, level 145; God Wars' is 6218, level 149), whose claw is the catalyst of
+// the potion of magic essence (T: "a powdered Gorak's claw"). Its stats are in _unpack/all.npc.
 [opnpc2,fairytale2_gorak]
 @player_combat_start;
 
 [apnpc2,fairytale2_gorak]
 @player_combat_start_ap;
 
-// The claw drops for a hero who has been told of the potion and has not got one.
+// W (Gorak, 2011-05-18), Tip.It (2011-10-07): a damaging kick drains at least one level from a random
+// skill; protection prayers and deflect curses do not work on it.
+[ai_opplayer2,fairytale2_gorak]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) return;
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+def_int $damage = 0;
+def_int $attack_roll = ~npc_melee_attack_roll;
+if (randominc($attack_roll) > randominc(~player_defence_roll_specific(npc_param(damagetype)))) {
+    $damage = randominc(~npc_melee_maxhit);
+}
+~playerhit_n_melee(false, $damage, npc_param(attackrate));
+if ($damage > 0 & npc_stat(hitpoints) > 0) {
+    ~fairytale2_gorak_drain;
+}
+
+// One level from one of the other 23 skills of enum stats (6 is hitpoints).
+[proc,fairytale2_gorak_drain]
+def_int $pick = add(random(23), 1);
+if ($pick >= 6) {
+    $pick = add($pick, 1);
+}
+def_stat $stat = enum(int, stat, stats, $pick);
+stat_sub($stat, 1, 0);
+
 [ai_queue3,fairytale2_gorak]
-gosub(npc_death);
+gosub(npc_default_death);
+~fairytale2_gorak_claw;
+
+[ai_queue3,gorak_6218]
+gosub(npc_default_death);
+~fairytale2_gorak_claw;
+
+// W (Gorak claws, 2011-05-06): from both goraks, "as needed during and after the quest". No source for
+// the rate ("common"): every kill drops one.
+[proc,fairytale2_gorak_claw]
 if (npc_findhero = ^true) {
-    if (%fairy2_queencure_quest = ^fairytale2_potion_explained & ~obj_gettotal(fairytale2_gorak_claws) = 0 & inv_total(inv, fairytale2_gorak_claws) = 0 & inv_total(inv, fairytale2_ground_gorak_claws) = 0 & inv_total(inv, 4dosemagicess) = 0) {
+    if (%fairy2_queencure_quest >= ^fairytale2_started) {
         obj_add(npc_coord, fairytale2_gorak_claws, 1, ^lootdrop_duration);
     }
 }

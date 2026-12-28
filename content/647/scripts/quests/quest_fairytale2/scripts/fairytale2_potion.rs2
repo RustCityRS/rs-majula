@@ -1,40 +1,38 @@
 // The potion of magic essence (T, Fairy Nuff: "first you mix a vial of water with a base herb, in this
 // case a Star Flower ... Then we need to add the catalyst ingredient; a powdered Gorak's claw"). Herblore
-// 57 is the quest's requirement (S). No source for any experience from the steps: none is given.
+// 57 is the quest's requirement (S). V11/V09: the messages, three doses, 130 Herblore experience for the
+// potion. It can still be made after the quest (W, Gorak claws). Drinking it is not built: no potion but
+// antidragon is drunk yet (player/scripts/consumption/consume.rs2).
 
 [opheldu,fairytale2_flower_herbs]
 if (last_useitem = vial_water) {
     @fairytale2_make_unf;
 }
-if (last_useitem = fairytale2_ground_gorak_claws) {
-    mes("You need to mix the Star Flower with a vial of water first.");
-    return;
-}
 mes("Nothing interesting happens.");
 
 [label,fairytale2_make_unf]
-if (%fairy2_queencure_quest < ^fairytale2_potion_explained | %fairy2_queencure_quest >= ^fairytale2_complete) {
+if (%fairy2_queencure_quest < ^fairytale2_potion_explained) {
     mes("Nothing interesting happens.");
     return;
 }
 if (stat(herblore) < ^fairytale2_req_herblore) {
-    mes("You need a Herblore level of at least <tostring(^fairytale2_req_herblore)> to do that.");
+    ~mesbox("You need a Herblore level of at least <tostring(^fairytale2_req_herblore)> to make this potion.");
     return;
 }
 inv_del(inv, vial_water, 1);
 inv_del(inv, fairytale2_flower_herbs, 1);
 inv_add(inv, fairytale2_starflowervial, 1);
-mes("You put the Star Flower into the vial of water.");
+mes("You put the star flower into the vial of water.");
 
 [opheldu,fairytale2_gorak_claws]
 if (last_useitem = pestle_and_mortar) {
-    if (%fairy2_queencure_quest < ^fairytale2_potion_explained | %fairy2_queencure_quest >= ^fairytale2_complete) {
+    if (%fairy2_queencure_quest < ^fairytale2_potion_explained) {
         mes("Nothing interesting happens.");
         return;
     }
     inv_del(inv, fairytale2_gorak_claws, 1);
     inv_add(inv, fairytale2_ground_gorak_claws, 1);
-    mes("You grind the Gorak claw to dust.");
+    mes("You grind the gorak claw into dust.");
     return;
 }
 mes("Nothing interesting happens.");
@@ -53,14 +51,14 @@ mes("Nothing interesting happens.");
 
 [label,fairytale2_make_potion]
 if (stat(herblore) < ^fairytale2_req_herblore) {
-    mes("You need a Herblore level of at least <tostring(^fairytale2_req_herblore)> to do that.");
+    ~mesbox("You need a Herblore level of at least <tostring(^fairytale2_req_herblore)> to make this potion.");
     return;
 }
 inv_del(inv, fairytale2_starflowervial, 1);
 inv_del(inv, fairytale2_ground_gorak_claws, 1);
-inv_add(inv, 4dosemagicess, 1);
-mes("You mix the ground Gorak claw into the Star Flower potion.");
-mes("You have made a potion of magic essence.");
+inv_add(inv, 3dosemagicess, 1);
+stat_advance(herblore, ^fairytale2_potion_xp);
+mes("You mix the ground gorak claw into your potion.");
 
 
 // The Star Flower (cache 786 npc fairy2_starflower_fullgrown, op1 Pick). T (Cosmic Being):
@@ -71,5 +69,4 @@ if (inv_freespace(inv) = 0) {
     return;
 }
 inv_add(inv, fairytale2_flower_herbs, 1);
-mes("You pick a Star Flower.");
 npc_del;

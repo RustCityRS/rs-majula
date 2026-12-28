@@ -1,6 +1,6 @@
 // Fairy Tale II in Zanaris: the Fairy Godfather, the co-ordinator, Fairy Fixit. Sources: T = the wiki's
 // transcript (oldid 8647872), see configs/fairytale2.constant. Part 1's [opnpc1,fairy_godfather_multi]
-// sends the finished Fairy Tale I here.
+// sends the finished Fairy Tale I here. V11 = the 2011 recording named there.
 
 [label,fairytale2_godfather]
 if (%fairy2_queencure_quest = ^fairytale2_trashed) {
@@ -38,11 +38,12 @@ if ($choice = 1) {
     @fairytale2_godfather_ideas;
 }
 ~chatplayer("<p,quiz>Where could she have been taken to?");
-~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Ze keednapper must-a have taken her through-a da fairyreengs. Dey weel-a be long gone by now.");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Ze keednapper must-a have taken her through-a da fairyreengs. Dey weel-a be long gone by-a now.");
 ~chatplayer("<p,angry>We must go after them!");
 ~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Yes! We must-a, but most-a of da folk are away from Zanaris atta the momento.");
 ~chatplayer("<p,neutral>Well tell me what to do and I'll go myself.");
-~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Ye-es, dat izza good idea. Hokay, you may use-a da fairyreengs. Talk-a to da co-ordinator, she will-a explain-a to you how to use-a da reengs, but you must-a promees me dat you weel come-a back-a here, eef you find-a her.");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Ye-es, dat izza good idea. Hokay, you may use-a da fairyreengs. Talk-a to da co-ordinator, she will-a explain-a to you how to use-a da reengs, but you must-a promees me dat you weel come-a back-a here, eef you");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>find-a her.");
 ~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Whoever keednapped her must-a be very powerful. You find-a da Queen Bee and den-a yous come right back here and we will-a rescue her together. Hokay?");
 def_int $choice2 = ~p_choice2("Yes, okay.", 1, "No, I'll rescue her myself.", 2);
 if ($choice2 = 2) {
@@ -56,9 +57,9 @@ if ($choice2 = 2) {
 ~fairytale2_set_progress(^fairytale2_permission);
 
 // T: "When pickpocketing the Fairy Godfather". Fairy Very Wise warns of "keen eyes" (T).
-// No source found for the chance of success or for what failing does (the spec's walkthrough says the
-// player is thrown out of Zanaris): the chance is one in the player's Thieving level out of 99, the
-// failure only says so.
+// V11 (852-860s): caught, the Godfather calls Rocco, the player is knocked out without damage and wakes
+// outside Zanaris. No source for the chance (one in the player's Thieving level out of 99) or for the
+// tile woken on (outside the Lumbridge Swamp shed is our choice).
 [opnpc3,fairy_godfather_multi]
 if (%fairy2_queencure_quest ! ^fairytale2_secateurs_asked) {
     mes("Nothing interesting happens.");
@@ -67,14 +68,26 @@ if (%fairy2_queencure_quest ! ^fairytale2_secateurs_asked) {
 if (inv_total(inv, fairy_queen_secateurs2) > 0) {
     return;
 }
-mes("You attempt to pick the Fairy Godfather's pocket...");
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+mes("You attempt to pick-pocket the Fairy Godfather");
 p_delay(2);
 if (random(99) < stat(thieving)) {
     inv_add(inv, fairy_queen_secateurs2, 1);
-    mes("You pick-pocket the Fairy Godfather and get the Queen's enchanted secateurs!");
+    ~objbox(fairy_queen_secateurs2, "You pick-pocket the Fairy Godfather and get the Queen's enchanted secateurs!", 250, 0, 0);
     return;
 }
-mes("You fail to pick the Fairy Godfather's pocket.");
+npc_say("Rocco, teach-a thees thief a lesson!");
+mes("You're beaten unconscious.");
+~fade_out;
+p_delay(2);
+p_telejump(^fairytale2_thrown_out_coord);
+~fade_in;
+p_delay(2);
+if_openoverlay(null);
+~mesbox("You slowly wake up in an unknown place.");
 
 // T: the co-ordinator.
 [opnpc1,fairy_coordinator]
@@ -85,7 +98,7 @@ if (%fairy2_queencure_quest < ^fairytale2_trashed) {
 if (inv_total(inv, fairytale2_nuffs_certificate) > 0) {
     def_int $choice = ~p_choice2("Fairy Nuff's certificate.", 1, "The fairy rings.", 2);
     if ($choice = 1) {
-        mes("You show the certificate to the coordinator.");
+        ~objbox(fairytale2_nuffs_certificate, "You show the certificate to the coordinator.", 250, 0, 0);
         ~chatplayer("<p,quiz>Do you know what these strange marks mean?");
         ~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>They look familiar, but I can't think where I've seen marks like that. Try asking around, maybe somebody else will recognise them.");
         return;
@@ -94,7 +107,7 @@ if (inv_total(inv, fairytale2_nuffs_certificate) > 0) {
 ~chatplayer("<p,neutral>Hi, the Godfather said I should ask you to explain how the fairy rings work.");
 ~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,angry>Goodness! As if I don't have enough to do already without giving every adventurer that comes along a history lesson! Let's get this over with quickly. Zanaris is an extremely old place, it was here long before we fairyfolk came to");
 ~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>live here. In fact it is rumoured to be the nexus of all planes. When we arrived here we found many of the magical properties of this place to be dormant. One of these was the ability to jump between planes using a");
-~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>powerful portal that had been sealed by centuries. The Fairy Queen harnessed that magic and created the fairy rings, these are not as powerful as the original portal would have been, but are very effective nonetheless.");
+~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>powerful portal that had been sealed for centuries. The Fairy Queen harnessed that magic and created the fairy rings, these are not as powerful as the original portal would have been, but are very effective nonetheless.");
 ~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>There are 3 fairy rings in Zanaris, the one in the market and the one near the evil chicken's shrine will only take users to one specific place. However the third fairy ring, near the fountains, is a major portal. Anybody who");
 ~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>activates that fairy ring will find themselves able to dial in a 3 digit code. These codes will all take the user to different locations. Some of the codes no longer work and other codes go to extremely dangerous places, so be");
 ~chatnpc_specific("Co-ordinator", fairy_coordinator, "<p,neutral>careful. Fortunately the fairy rings are imbued with a powerful protective magic and as long as you stand in the middle of them nothing will be able to attack you. Remember, because you are a human, you will need to be");

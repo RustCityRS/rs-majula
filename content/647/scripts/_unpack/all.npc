@@ -116792,16 +116792,18 @@ desc=Gorak by name, Gorak by nature.
 param=attack_anim,gorak_attack
 param=defend_anim,gorak_defend
 param=death_anim,gorak_death
-// No source for any Gorak stat (the spec's Void data is not allowed): guesses, hitpoints at ten times
-// the combat level and the melee stats at the combat level. The animations above are the cache's own.
-// See the PR's list.
+// W (Gorak, 2011-05-18) and Tip.It (2011-10-07): 1,120 life points, aggressive, attack speed of 4 ticks
+// (W's bar of 6), Big bones always. No source for the attack and strength levels, the respawn, the hunt
+// range or the damage type: guesses, the melee stats at the combat level. The animations are the cache's.
 respawnrate=50
-hitpoints=1450
+hitpoints=1120
 attack=145
 strength=145
-defence=145
 param=damagetype,^crush_style
-param=death_drop,null
+param=attackrate,4
+param=death_drop,big_bones
+huntmode=aggressive_melee
+huntrange=1
 
 // 4419
 [fairytale2_cosmic_entity]

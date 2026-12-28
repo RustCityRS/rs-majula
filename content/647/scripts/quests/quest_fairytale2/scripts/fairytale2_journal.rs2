@@ -6,7 +6,12 @@
 def_string $text;
 switch_int(%fairy2_queencure_quest) {
     case ^fairytale2_not_started :
-        $text = "@dbl@I can start this quest by speaking to @dre@Martin the Master Gardener@dbl@ near the @dre@Draynor Village@dbl@ market, once I have finished @dre@Fairy Tale I - Growing Pains@dbl@.";
+        // V11: the line once Martin's crops have had their time.
+        if (%fairy2_martinchat = 1 & map_clock >= %fairy2_martin_wait) {
+            $text = "@dre@Martin's@dbl@ crops have had plenty of time to grow.";
+        } else {
+            $text = "@dbl@I can start this quest by speaking to @dre@Martin the Master Gardener@dbl@ near the @dre@Draynor Village@dbl@ market, once I have finished @dre@Fairy Tale I - Growing Pains@dbl@.";
+        }
     case ^fairytale2_started :
         $text = "@dbl@I have spoken to @dre@Martin@dbl@. He told me that his crops are still not growing.";
     case ^fairytale2_trashed :

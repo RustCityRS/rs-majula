@@ -7,6 +7,10 @@
 //        locs fairykit_floor_house_door and the fairytale2_shelf multis, objs 9016-9025, the quest
 //        list row struct_554 (id 43).
 //   S  = rs-majula-spec 647/quests/fairytale_part2.toml: requirements and rewards.
+//   V11 = https://www.youtube.com/watch?v=ScGXsBHHyiw (2011) and V09 =
+//        https://www.youtube.com/watch?v=MhjGZbfjtu8 (2009): the quest on screen. Where T differs,
+//        their words are used.
+//   W  = the wiki's pages as they stood in 2011 (Gorak, Gorak claws, Cosmic Being, Antique lamp).
 // The quest's files: fairytale2.rs2 (the stages, Martin, the house, the finish), fairytale2_zanaris.rs2
 // (the Godfather, the co-ordinator, Fixit, the orks), fairytale2_hideout.rs2 (Nuff, Very Wise, the
 // Queen, the Cosmic Being), fairytale2_potion.rs2 (the Magic essence potion), fairytale2_journal.rs2.
@@ -39,6 +43,10 @@
 ^fairytale2_reward_herblore = 35000
 ^fairytale2_reward_thieving = 25000
 ^fairytale2_lamp_xp = 25000
+// V11/V09: making the potion of magic essence gives 130 Herblore experience (tenths).
+^fairytale2_potion_xp = 1300
+// Where a caught pickpocket wakes: outside the Lumbridge Swamp shed. No source for the tile.
+^fairytale2_thrown_out_coord = 0_50_49_1_33
 // S: the requirements.
 ^fairytale2_req_farming = 49
 ^fairytale2_req_herblore = 57
