@@ -278,3 +278,14 @@ if (%elemental_quest_2_jig_state = 5) {
 
 [opnpc1,elem2_cart_npc]
 @elem2_cart_take;
+
+// An elemental bar is put on the empty cart at the start of the track, once the claw is mended
+// (2011 wiki guide, revision 4295992 of 2011-05-19: "Once the claw is repaired, place an
+// elemental bar on the Jig Cart"). No source gives a message for it, so none is sent.
+[opnpcu,elem2_cart_npc]
+if (last_useitem = elemental_workshop_bar & %elemental_quest_2_main ! 0 & %elemental_quest_2_fire_state ! 0 & %elemental_quest_2_jig_pos = 0 & %elemental_quest_2_jig_state = 0) {
+    inv_del(inv, elemental_workshop_bar, 1);
+    %elemental_quest_2_jig_state = 1;
+    return;
+}
+mes("Nothing interesting happens.");
