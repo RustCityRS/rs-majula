@@ -111,11 +111,7 @@ if (last_useitem = bullseye_lantern_lens) {
 }
 ~displaymessage(^dm_default);
 
-[opheldu,bullseye_lantern_lens]
-if (last_useitem = handsand_pink_dye) {
-    @handsand_make_lens;
-}
-~displaymessage(^dm_default);
+// The other way round is in [opheldu,bullseye_lantern_lens] in quest_tog.rs2, which also swaps the lens back.
 
 [label,handsand_need_redberries]
 mes("You'll need to use red berries first.");

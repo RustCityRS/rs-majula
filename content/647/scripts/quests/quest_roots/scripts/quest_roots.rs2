@@ -359,8 +359,9 @@ inv_add(inv, roots_sealed_pot, 1);
 ~chatplayer("<p,happy>Thank you very much!");
 ~chatnpc("<p,happy>Yer welcome. Go take it to Horacio now, else he'll be gettin' worried.");
 
-// Zavistic Rarve takes the hand (T "Zavistic Rarve").
-[opnpc1,zogre_human_zavistic_rarve]
+// Zavistic Rarve takes the hand (T "Zavistic Rarve"). His talk trigger is in
+// quest_handsand/scripts/zavistic.rs2, which comes here once The Hand in the Sand is done.
+[label,roots_zavistic]
 if (inv_total(inv, handsand2_hand) < 1) {
     ~chatnpc("<p,neutral>What are you doing... Oh... it's you... sorry... didn't realize... what can I do for you?");
     return;

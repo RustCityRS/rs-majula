@@ -197,6 +197,10 @@ mes("You swap the lantern's lens for a sapphire.");
 // The reverse swap (W, Sapphire lantern): once the quest is complete the lens on the sapphire
 // lantern gives the cut sapphire back. Its chat line is unknown.
 [opheldu,bullseye_lantern_lens]
+// The Hand in the Sand's rose-tinted lens (quest_handsand/scripts/handsand_betty.rs2).
+if (last_useitem = handsand_pink_dye) {
+    @handsand_make_lens;
+}
 if (%tog_juna_bowl = ^tog_complete) {
     if (last_useitem = tog_sapphire_lantern_unlit) {
         inv_del(inv, tog_sapphire_lantern_unlit, 1);

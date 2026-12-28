@@ -7,6 +7,10 @@
 @handsand_zavistic;
 
 [opnpc1,zogre_human_zavistic_rarve]
+// Back to my Roots (needs this quest done) brings him another hand: quest_roots/scripts/quest_roots.rs2.
+if (%handsand_quest = ^handsand_complete) {
+    @roots_zavistic;
+}
 @handsand_zavistic;
 
 [label,handsand_zavistic]
