@@ -14,6 +14,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -21,7 +22,7 @@ static TURN: Mutex<()> = Mutex::new(());
 /// Lumbridge, east of the castle.
 const HOME: (u16, u16) = (3222, 3218);
 
-fn visitor(engine: &mut Engine, npc: &str, stage: i32) -> (HarnessClient, u16) {
+fn visitor(engine: &mut Engine, npc: &str, stage: i32) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine
         .harness_login_returning("holly_hunter")
@@ -865,7 +866,7 @@ fn sculpture(engine: &Engine, client: &HarnessClient) -> i32 {
 fn scene(
     engine: &mut Engine,
     client: &mut HarnessClient,
-    nid: u16,
+    nid: Nid,
     options: &[&'static str],
 ) -> Vec<String> {
     talk_to(client, nid);
