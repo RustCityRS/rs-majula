@@ -128,7 +128,7 @@ fn talk(
 
 /// The quest-start window's Yes or No, and the lines that follow it.
 fn answer_start(engine: &mut Engine, client: &mut HarnessClient, com: i32) -> Conversation {
-    client.resume_pausebutton(com, 0xFFFF);
+    client.if_button(1, com, 0xFFFF, TypeId::NULL);
     converse(engine, client, &[], 120)
 }
 
