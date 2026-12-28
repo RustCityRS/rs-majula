@@ -789,11 +789,22 @@ fn the_tower_door_is_locked_without_the_key() {
         let mut client = ready(engine, "fenk_towerdoor", 5);
         engine.harness_telejump(client.pid, 3548, 1, 3552);
         settle(engine, &mut client, 3);
-        let talk = op_loc(engine, &mut client, 1, "fenk_tower_door", (3548, 3551), &[]);
+        op_loc(engine, &mut client, 1, "fenk_tower_door", (3548, 3551), &[]);
+        let pack = format!(
+            "{}/../../../{}/pack/loc.pack",
+            env!("CARGO_MANIFEST_DIR"),
+            rs_pack::CONTENT_DIR
+        );
+        let door: u16 = std::fs::read_to_string(pack)
+            .expect("loc.pack")
+            .lines()
+            .find_map(|l| l.strip_suffix("=fenk_tower_door"))
+            .and_then(|id| id.parse().ok())
+            .expect("fenk_tower_door id");
+        let zone = engine.zones.zone(3548, 1, 3551).expect("zone");
         assert!(
-            talk.messages.iter().any(|m| m == "The door is locked."),
-            "{:?}",
-            talk.messages
+            zone.get_loc(3548, 3551, TypeId::from(door)).is_some(),
+            "the shut door was opened without the key"
         );
         no_errors(engine);
     });

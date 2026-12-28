@@ -4,10 +4,9 @@
 // No source found: any chathead expression, so every line is neutral.
 
 // The tower's door needs the key Fenkenstrain hands over (wiki "Creature of Fenkenstrain",
-// oldid=526999). No source found: the locked line; it is the shed door's.
+// oldid=526999). No source found: the locked line, so none is shown.
 [oploc1,fenk_tower_door]
 if (inv_total(inv, fenk_tower_key) < 1) {
-    mes("The door is locked.");
     return;
 }
 ~open_door(500);
