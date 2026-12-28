@@ -158,6 +158,7 @@ if ($option = 1) {
 }
 @scabaras_kerner_menu;
 
+// STAND-IN: the number range, 2 to 41 as built (recordings show about 54 to 99 per number, too few to give bounds)
 // One of the maths test's numbers, 2 to 41, drawn from the stored seed so a retry repeats it (S09B).
 [proc,scabaras_maths_number](int $mult)(int)
 return(add(modulo(modulo(multiply(%scab_seed_serverside, $mult), 16381), 40), 2));
@@ -172,6 +173,8 @@ if ($item <= 7) {
 }
 return(6);
 
+// STAND-IN: which scab_st_item value is which item (cache obj order), and the plurals other than swords,
+// kiteshields and plateskirts (plain English plurals of the cache names)
 // The twelve bronze items cache objs scab_bronze_* name; which one each scab_st_item value is has no source.
 [proc,scabaras_item_name](int $item)(string)
 switch_int ($item) {
