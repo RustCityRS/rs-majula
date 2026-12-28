@@ -952,6 +952,8 @@ fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
             _ => "osf_multi_landinglight_sapphire_1",
         };
         for (n, (uncut, cut, x, z)) in lights.into_iter().enumerate() {
+            // The varbit: the column counting from the east, plus 4 for the north row.
+            let bit = (2554 - x) / 3 + 1 + if z > 2970 { 4 } else { 0 };
             let before = held(engine, &client, uncut);
             let t = search_loc(engine, &mut client, loc_for(cut), x, z);
             assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
@@ -961,9 +963,9 @@ fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
             assert_eq!(held(engine, &client, uncut), before + 1, "light {n} searched twice");
             // A wrong gem is not placed.
             use_gem_on_loc(engine, &mut client, if cut == "jade" { "opal" } else { "jade" }, loc_for(cut), x, z);
-            assert_eq!(var(engine, &client, "onesmallfavourmulti") >> (n + 1) & 1, 0, "light {n} not fixed by a wrong gem");
+            assert_eq!(var(engine, &client, "onesmallfavourmulti") >> bit & 1, 0, "light {n} not fixed by a wrong gem");
             use_gem_on_loc(engine, &mut client, cut, loc_for(cut), x, z);
-            assert_eq!(var(engine, &client, "onesmallfavourmulti") >> (n + 1) & 1, 1, "light {n} fixed");
+            assert_eq!(var(engine, &client, "onesmallfavourmulti") >> bit & 1, 1, "light {n} fixed");
         }
         assert_eq!(var(engine, &client, "onesmallfavourmulti") >> 1 & 255, 255, "all eight lights");
 
@@ -1048,6 +1050,7 @@ fn the_mattress_the_scroll_and_the_slagilith_free_petra() {
         engine.get_npc_mut(nid).unwrap().npc.stats.levels
             [rs_pack::types::NpcStat::Hitpoints as usize] = 1;
         let mut at = (0, 0);
+        let mut heard = vec![];
         for n in 0..120 {
             let Some(npc) = engine.get_npc(nid) else { break };
             at = (npc.npc.pathing.coord.x(), npc.npc.pathing.coord.z());
@@ -1056,10 +1059,18 @@ fn the_mattress_the_scroll_and_the_slagilith_free_petra() {
                 client.op_npc(2, nid);
             }
             stay_on(engine, &mut client);
-            converse(engine, &mut client, &[], 1);
+            let t = converse(engine, &mut client, &[], 1);
+            heard.extend(t.messages);
         }
         converse(engine, &mut client, &[], 10);
-        assert!(npcs_named(engine, "slagilith").is_empty(), "the Slagilith dies");
+        let left = npcs_named(engine, "slagilith");
+        let player = engine.harness_player(client.pid).map(|p| p.pathing.coord);
+        assert!(
+            left.is_empty(),
+            "the Slagilith dies: npc at {at:?} hp {:?}, player at {:?}, heard {heard:?}",
+            engine.get_npc(nid).map(|n| n.npc.stats.levels[rs_pack::types::NpcStat::Hitpoints as usize]),
+            player.map(|c| (c.x(), c.z())),
+        );
         assert_eq!(stage(engine, &client), 140);
         let receiver = engine.harness_player(client.pid).unwrap().uid.username37();
         for drop in ["uncut_ruby", "uncut_diamond", "adamantite_ore"] {
