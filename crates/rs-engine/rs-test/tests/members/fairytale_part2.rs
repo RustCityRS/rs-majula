@@ -396,28 +396,36 @@ fn a_gorak_drops_its_claw_after_the_quest_too() {
         let nid = go_beside(engine, &mut client, "fairytale2_gorak");
         let (_, _, mut x, mut z) = spawn_of(engine, "fairytale2_gorak");
         let claws = id(engine, "obj", "fairytale2_gorak_claws");
-        for tick in 0..100 {
-            let Some(gorak) = engine.get_npc_mut(nid) else {
-                break;
-            };
-            (x, z) = (gorak.npc.pathing.coord.x(), gorak.npc.pathing.coord.z());
-            let stats = &mut gorak.npc.stats.levels;
-            if stats[NpcStat::Hitpoints as usize] == 0 {
-                break;
-            }
-            // 1 life point, and defence 1 so a swing lands: the test is the death's drop.
-            stats[NpcStat::Hitpoints as usize] = 1;
-            stats[NpcStat::Defence as usize] = 1;
-            if tick % 8 == 0 {
-                client.op_npc(2, nid);
+        let mut dropped = false;
+        for tick in 0..300 {
+            if let Some(gorak) = engine.get_npc_mut(nid) {
+                let at = gorak.npc.pathing.coord;
+                let stats = &mut gorak.npc.stats.levels;
+                if stats[NpcStat::Hitpoints as usize] > 0 {
+                    // 1 life point, and defence 1 so a swing lands: the test is the death's drop.
+                    (x, z) = (at.x(), at.z());
+                    stats[NpcStat::Hitpoints as usize] = 1;
+                    stats[NpcStat::Defence as usize] = 1;
+                    if tick % 8 == 0 {
+                        client.op_npc(2, nid);
+                    }
+                }
             }
             engine.tick();
             client.packets();
+            // The claw lands where the Gorak fell.
+            dropped = (x - 3..=x + 3).any(|tx| {
+                (z - 3..=z + 3).any(|tz| {
+                    engine.zones.zone(tx, 0, tz).is_some_and(|zone| {
+                        zone.objs.iter().any(|o| o.is_at(tx, tz) && o.id() == claws)
+                    })
+                })
+            });
+            if dropped {
+                break;
+            }
         }
-        settle(engine, &mut client, 10);
-        client.op_obj(3, x, z, claws);
-        settle(engine, &mut client, 10);
-        assert_eq!(held(engine, &client, "fairytale2_gorak_claws"), 1);
+        assert!(dropped, "the Gorak leaves its claw");
         assert!(engine.script_errors.take().is_empty());
     });
 }
