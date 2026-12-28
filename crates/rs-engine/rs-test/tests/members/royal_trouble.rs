@@ -47,16 +47,10 @@ fn set_stage(engine: &mut Engine, client: &HarnessClient, stage: i32) {
         .set(v.g2(), VarValue::Int(stage));
 }
 
-fn coins(engine: &Engine, client: &HarnessClient) -> i32 {
-    let o = id(engine, "obj", "coins");
-    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-    engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap().total(o) as i32
-}
-
 fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, obj: &str) {
     let o = id(engine, "obj", obj);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-    engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap().set(slot.into(), o, 1);
+    engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap().set(slot, o, 1);
 }
 
 fn held(engine: &Engine, client: &HarnessClient, obj: &str) -> i32 {
@@ -127,7 +121,11 @@ fn advisor_ghrim_starts_the_quest() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "royal_a", 0);
         let choices = ["Has anything been happening", "Very well, I'll sort it out."];
-        talk(engine, &mut client, "misc_advisor_ghrim", &choices);
+        // Without it Ghrim says nothing. No converse here: with no box to answer it runs on
+        // until the idle client is logged out.
+        let nid = npc_nid(engine, "misc_advisor_ghrim");
+        talk_to(&mut client, nid);
+        settle(engine, &mut client, 10);
         assert_eq!(stage(engine, &client), 0, "Throne of Miscellania is needed");
         set_throne(engine, &client, 100);
         let said = talk(engine, &mut client, "misc_advisor_ghrim", &choices);
