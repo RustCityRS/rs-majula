@@ -265,6 +265,8 @@ fn login_at_cyreg(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient 
         .vars
         .set(druidspirit, VarValue::Int(110));
     set_stage(engine, &client, stage);
+    // Mort'ton's Afflicted kill a 10 hitpoint newcomer during the long quiz.
+    engine.harness_add_xp(client.pid, 3, 2_000_000);
     client
 }
 
