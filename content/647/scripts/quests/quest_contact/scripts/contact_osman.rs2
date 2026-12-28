@@ -1,12 +1,9 @@
 // Osman in Al Kharid (the options Contact! adds to osman.rs2's prince_complete case) and outside
 // Sophanem (npc_5283). Transcript as contact_priest.rs2, "Osman" and "The Spymaster and the Sneak".
 
+// No sourced menu option leads into or out of the topic, so talking while it is open starts it.
 [label,contact_osman_alkharid]
 if (%contact < ^contact_maisa_passed | %contact >= ^contact_boss_dead) {
-    @contact_osman_alkharid_other;
-}
-def_int $option = ~p_choice2("I want to talk to you about Sophanem.", 1, "Goodbye.", 2);
-if ($option = 2) {
     return;
 }
 ~chatplayer("<p,neutral>I want to talk to you about Sophanem.");
@@ -16,29 +13,20 @@ if (%contact >= ^contact_osman_at_sophanem) {
 }
 @contact_osman_persuade;
 
-// Only the Keris buy-back is left once the quest is done.
-[label,contact_osman_alkharid_other]
-if (%contact = ^contact_complete & inv_total(inv, contact_keris) = 0 & inv_total(bank, contact_keris) = 0 & inv_total(worn, contact_keris) = 0) {
-    def_int $option = ~p_choice2("I lost Kaleef's dagger.", 1, "Goodbye.", 2);
-    if ($option = 2) {
-        return;
-    }
-    ~chatplayer("<p,sad>I lost Kaleef's dagger.");
-    ~chatnpc("<p,shifty>I can get it back for you; it will cost you 20,000 coins.");
-    def_int $buy = ~p_choice2("Yes, here is the money.", 1, "No thanks.", 2);
-    if ($buy = 2) {
-        return;
-    }
-    if (inv_total(inv, coins) < 20000) {
-        return;
-    }
-    if (inv_freespace(inv) < 1) {
-        ~mesbox("You don't have enough inventory space.");
-        return;
-    }
-    inv_del(inv, coins, 20000);
-    inv_add(inv, contact_keris, 1);
+// The lost Keris is sold back for 20,000 coins once the quest is done (wiki, oldid 526384). No source
+// gives the dialogue, so it shows no text.
+// STAND-IN: how the sale is agreed to, using coins on Osman, so talking to him never takes money.
+[label,contact_osman_keris]
+if (inv_total(inv, contact_keris) > 0 | inv_total(bank, contact_keris) > 0 | inv_total(worn, contact_keris) > 0 | inv_total(inv, coins) < 20000) {
+    ~displaymessage(^dm_default);
+    return;
 }
+// A full inventory refuses it (only exactly 20,000 coins frees a slot).
+if (inv_freespace(inv) < 1 & inv_total(inv, coins) > 20000) {
+    return;
+}
+inv_del(inv, coins, 20000);
+inv_add(inv, contact_keris, 1);
 
 [label,contact_osman_persuade]
 ~chatnpc("<p,shifty>My help is needed all over the place. What makes you suggest that I'm more urgently needed in Sophanem?");

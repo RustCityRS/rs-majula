@@ -24,4 +24,4 @@ if (%contact_used_reward_lamp >= 2) {
 }
 stat_advance($stat, 70000);
 sound_synth(found_gem, 1, 0);
-~mesbox("@dbl@Your wish has been granted!|You have been awarded 7,000 <enum(stat, string, stat_names, $stat)> experience!");
+// No source gives this lamp's message for a granted wish, so none is shown.

@@ -14,6 +14,7 @@ switch_int (%contact) {
 
 // Requirements (wiki, oldid 526384 / spec wiki-requirements): Prince Ali Rescue and Icthlarin's Little Helper.
 // The refusal text is the priest's own line from the transcript's "Do you have any quests" answer (placement unsourced).
+// STAND-IN: where the refusal is said without the requirements, here, in place of the offer.
 [label,contact_priest_offer]
 if (%princequest < ^prince_complete | %ics_little_var < ^contact_req_ics_complete) {
     ~chatnpc("<p,neutral>I have no quests available to you until you've increased your skills and performed more tasks for other folk.");
@@ -153,14 +154,15 @@ if ($option = 1) {
     if (inv_total(inv, contact_lantern) > 0 | %contact_used_reward_lamp >= 2) {
         ~chatnpc("<p,neutral>You already have a lantern; greed isn't good, you know.");
     } else {
-        // Not in the transcript: a lost lamp with wishes left is replaced.
+        // A lost lamp with wishes left is replaced (wiki); no source gives the words, so none are shown.
         inv_add(inv, contact_lantern, 1);
-        ~chatnpc("<p,neutral>Here, take care of this one.");
     }
 }
 @contact_priest_menu;
 
 // The quest's end: Contact!'s scroll, Thieving XP, the lamp and the quest point.
+// The scroll's title and lines are those of a 2009-2012 screenshot of it.
+// STAND-IN: when the exiles and bankers come back, at the quest's completion.
 [queue,contact_complete]
 %contact = ^contact_complete;
 %contact_maisa_invis = 1;
@@ -171,4 +173,4 @@ if ($option = 1) {
 session_log(^log_adventure, "Quest complete: Contact!");
 inv_add(inv, contact_lantern, 1);
 stat_advance(thieving, 70000);
-~send_quest_complete2(^questlist_contact, contact_keris, 260, ^contact_questpoints, "You have completed Contact!", "1 Quest Point|7,000 Thieving XP|Combat lamp|Keris|Access to the Sophanem bank");
+~send_quest_complete2(^questlist_contact, contact_keris, 260, ^contact_questpoints, "You have completed Contact.", "Keris, 1 Quest Point|7,000 Thieving XP|Two wishes giving 7000|combat related XP each|Access to local bank.");
