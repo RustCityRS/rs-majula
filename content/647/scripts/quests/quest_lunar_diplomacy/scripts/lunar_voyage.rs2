@@ -320,12 +320,7 @@ if (last_useitem = bullseye_lantern_unlit) {
     ~displaymessage(^dm_default);
 }
 
-[opheldu,bullseye_lantern_unlit]
-if (last_useitem = bullseye_lantern_lens_lunar_quest) {
-    @lunar_fit_lens(last_useslot, last_slot);
-} else {
-    ~displaymessage(^dm_default);
-}
+// [opheldu,bullseye_lantern_unlit] is in quest_tog.rs2, which also swaps in the sapphire.
 
 [label,lunar_fit_lens](int $lens_slot, int $lantern_slot)
 inv_delslot(inv, $lens_slot);

@@ -162,6 +162,10 @@ if (last_useitem = chisel) {
 if (last_useitem = tinderbox) {
     @ignite_light_source(last_item);
 }
+// Lunar Diplomacy's lens (quest_lunar_diplomacy/scripts/lunar_voyage.rs2).
+if (last_useitem = bullseye_lantern_lens_lunar_quest) {
+    @lunar_fit_lens(last_useslot, last_slot);
+}
 @tog_lens(last_useitem, last_item);
 [opheldu,bullseye_lantern_empty] @tog_lens(last_useitem, last_item);
 [opheldu,sapphire] @tog_lens(last_item, last_useitem);
