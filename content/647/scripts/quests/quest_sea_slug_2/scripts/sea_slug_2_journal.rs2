@@ -1,39 +1,4 @@
-// No source found for the journal wording: the cache has no journal text and the transcript has
-// none; stages 4 to 8 (the shrine task) is in the same position. Stages follow quest_sea_slug_2.constant.
+// The cache has no journal text and Transcript:The Slug Menace gives none, so no stage shows any.
+// The title is the cache's quest name.
 [label,questlist_slug2]
-def_string $text;
-if (%slug2_main = ^slug2_not_started) {
-    $text = "@dbl@I can start this quest by talking to @dre@Sir Tiffy Cashien@dbl@ in @dre@Falador Park@dbl@.||@dbl@Requirements:|@dbl@Completion of @dre@Sea Slug@dbl@ and @dre@Wanted!@dbl@.|@dbl@Level 30 @dre@Crafting@dbl@, @dre@Runecrafting@dbl@, @dre@Slayer@dbl@ and @dre@Thieving@dbl@.";
-} else if (%slug2_main = ^slug2_complete) {
-    $text = "@str@I uncovered the slug menace in Witchaven.||@red@QUEST COMPLETE!";
-} else if (%slug2_main = ^slug2_started) {
-    $text = "@dbl@Sir Tiffy Cashien has sent me to report to @dre@Col. O'Niall@dbl@ in @dre@Witchaven@dbl@, east of Ardougne.";
-} else if (%slug2_main = ^slug2_met_oniall) {
-    $text = "@str@I have met Col. O'Niall in Witchaven.|@dbl@I should ask him who the important people in @dre@Witchaven@dbl@ are.";
-} else if (%slug2_main = ^slug2_asked_people) {
-    $text = "@str@Col. O'Niall has told me who is important in Witchaven.|@dbl@I should investigate @dre@Witchaven@dbl@.";
-} else if (%slug2_main = ^slug2_entered) {
-    $text = "@str@I have found a hidden passage under the shrine.|@dbl@I should find out what lies behind the @dre@imposing doors@dbl@.";
-} else if (%slug2_main = ^slug2_doors_scanned) {
-    $text = "@str@I have scanned the imposing doors.|@dbl@I should take the @dre@door transcription@dbl@ to @dre@Jorral@dbl@, north-west of Ardougne.";
-} else if (%slug2_main = ^slug2_translated) {
-    $text = "@str@Jorral has translated the runes and the Savant has told me of the @dre@Mother Mallum@dbl@.|@dbl@I should tell @dre@Col. O'Niall@dbl@.";
-} else if (%slug2_main = ^slug2_told_oniall) {
-    $text = "@str@I have told Col. O'Niall about the Mother Mallum.|@dbl@He suggests I speak to the priest of @dre@Saradomin@dbl@ in Witchaven.";
-} else if (%slug2_main = ^slug2_asked_pages) {
-    $text = "@str@Brother Maledict has told me the three pages of the shrine's history were stolen.|@dbl@I should find the @dre@three pages@dbl@.";
-} else if (%slug2_main = ^slug2_has_fragments) {
-    $text = "@str@I have found the pages, the last torn in three.|@dbl@I should stick the @dre@fragments@dbl@ back together with sea slug glue, which @dre@Bailey@dbl@ can cook from a dead sea slug.";
-} else if (%slug2_main = ^slug2_has_glue) {
-    $text = "@str@Bailey has made me sea slug glue.|@dbl@I should stick the @dre@fragments@dbl@ back together.";
-} else if (%slug2_main = ^slug2_has_page) {
-    $text = "@str@I have stuck the torn page back together with sea slug glue.|@dbl@I should shape the @dre@runes@dbl@ the pages describe.";
-} else if (%slug2_main = ^slug2_has_runes & %slug2_queen_door = ^slug2_prince_dead) {
-    // Unsourced wording.
-    $text = "@str@I have used the five runes on the imposing doors and killed the Slug Prince.|@dbl@I should report to @dre@Sir Tiffy@dbl@ in Falador Park.";
-} else if (%slug2_main = ^slug2_has_runes) {
-    $text = "@str@I have shaped and empowered the five runes of earth, air, fire, water and mind.|@dbl@I should take them to the @dre@imposing doors@dbl@ in the shrine.";
-} else {
-    $text = "@str@I have told Col. O'Niall what I learned in Witchaven.|@dbl@I should investigate the @dre@shrine@dbl@ to the west of the village.";
-}
-~quest_journal("The Slug Menace", $text);
+~quest_journal("The Slug Menace", "");

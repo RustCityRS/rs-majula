@@ -24,7 +24,8 @@ if (inv_total(inv, slug2_page4a) < 1 | inv_total(inv, slug2_page4b) < 1 | inv_to
     ~displaymessage(^dm_default);
     return;
 }
-// The scrambled start has no source.
+// STAND-IN: the scrambled start, the 5 pixel step and the board size have no source; each piece starts
+// moved, turned and shown, on whole steps from its solved place.
 %slug2_piece_1 = calc(11 + 32 * 6 + 1024 * 1 + 8192);
 %slug2_piece_2 = calc(5 + 32 * 10 + 1024 * 2 + 4096 + 8192);
 %slug2_piece_3 = calc(9 + 32 * 4 + 1024 * 3 + 8192);

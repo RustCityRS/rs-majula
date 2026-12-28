@@ -2,6 +2,7 @@
 // cache's names; where the dungeon sits (mapsquare 42,151 under the ruin in 42,51) is the maps'.
 // Unsourced: the tile each stairway lands on, the Agility cost of the shortcut (none is given),
 // and the dead sea slug's spawn tile and respawn (o36_79.jm2).
+// STAND-IN: stairway landing tiles, the walkable tile beside each loc.
 [oploc1,slug2_ruin_entrance]
 p_telejump(0_42_151_8_19);
 
@@ -25,6 +26,7 @@ if (%slug2_main = ^slug2_shrine_task) {
 // the cave entrance of mapsquare 36,79 (18,48), walked from its east side: every tile west of it is
 // blocked in m36_79. Unsourced: the two landing tiles (the walkable tile beside each loc), and that
 // the Savant speaks on arrival.
+// STAND-IN: passage landing tile, the walkable tile beside the cave entrance.
 [oploc1,slug2_dungeon_door_open]
 p_telejump(0_36_79_19_48);
 // "Getting close to the imposing doors": the Savant asks for a scan.
@@ -36,6 +38,7 @@ if (%slug2_main >= ^slug2_entered & %slug2_main < ^slug2_complete & %slug2_savan
     ~chatplayer("<p,happy>I'll get right on it.");
 }
 
+// STAND-IN: return landing tile, the walkable tile beside the hidden entrance.
 [oploc1,slug2_cave_entrance]
 p_telejump(0_42_151_12_24);
 
