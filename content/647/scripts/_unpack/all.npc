@@ -68144,6 +68144,17 @@ desc=A blood-drinking denizen of the Abyss.
 param=attack_anim,abyssal_leech_attack
 param=defend_anim,abyssal_leech_defend
 param=death_anim,abyssal_leech_death
+// 2011 wiki "Abyssal leech, rev 4290049": life points, speed and max hit (strength = max - 14).
+hitpoints=100
+// STAND-IN: attack (its combat level), defence, damage type and hunt range.
+attack=41
+strength=7
+defence=10
+param=attackrate,8
+param=damagetype,^crush_style
+param=death_drop,ashes
+huntmode=cowardly
+huntrange=4
 
 // 2264
 [abyssal_pyramid]
@@ -68159,6 +68170,17 @@ desc=It seems to have eyes in the back of its head...
 param=attack_anim,abyssal_pyramid_ranged_attack
 param=defend_anim,abyssal_pyramid_defend
 param=death_anim,abyssal_pyramid_death
+// 2011 wiki "Abyssal guardian, rev 4299915": life points, speed and max hit (strength = max - 14).
+hitpoints=500
+// STAND-IN: attack (its combat level), defence, damage type and hunt range.
+attack=59
+strength=97
+defence=20
+param=attackrate,6
+param=damagetype,^crush_style
+param=death_drop,ashes
+huntmode=cowardly
+huntrange=4
 
 // 2265
 [abyssal_walker]
@@ -68174,6 +68196,17 @@ desc=Apparently walks the Abyss.
 param=attack_anim,abyssal_walker_attack
 param=defend_anim,abyssal_walker_defend
 param=death_anim,abyssal_walker_death
+// 2011 wiki "Abyssal walker, rev 4290777": life points, speed and max hit (strength = max - 14).
+hitpoints=950
+// STAND-IN: attack (its combat level), defence, damage type and hunt range.
+attack=81
+strength=117
+defence=80
+param=attackrate,5
+param=damagetype,^stab_style
+param=death_drop,ashes
+huntmode=cowardly
+huntrange=4
 
 // 2266
 [brian_o_richard]

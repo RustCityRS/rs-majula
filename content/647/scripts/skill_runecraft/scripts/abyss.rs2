@@ -1,0 +1,191 @@
+// The Abyss (square 47_75). Sources: 2011 wiki "Abyss" (rev 4296271),
+// https://runescape.wiki/w/Abyss?oldid=4296271, and the cache: the outer
+// ring's multilocs and the varbit that lays them out, and the rifts.
+
+// Mage of Zamorak's Teleport (op4 of the multinpc once the miniquest is done).
+[opnpc4,npc_2257]
+if (%varplayer_492 < ^abyss_complete) {
+    return;
+}
+npc_say("Veniens! Sallakar! Rinnesset!");
+sound_synth(teleport_all, 1, 0);
+~abyss_skull;
+stat_drain(prayer, 0, 100);
+p_delay(1);
+%rcu_abyssal_generator = random(12);
+p_telejump(~abyss_landing(%rcu_abyssal_generator));
+
+// A Forinthry brace spends a charge instead of the skull.
+[proc,abyss_skull]
+switch_obj (inv_getobj(worn, ^wearpos_hands)) {
+    case jewl_runerunning_bracelet_5 : inv_changeslot(worn, jewl_runerunning_bracelet_5, jewl_runerunning_bracelet_4, 1);
+    case jewl_runerunning_bracelet_4 : inv_changeslot(worn, jewl_runerunning_bracelet_4, jewl_runerunning_bracelet_3, 1);
+    case jewl_runerunning_bracelet_3 : inv_changeslot(worn, jewl_runerunning_bracelet_3, jewl_runerunning_bracelet_2, 1);
+    case jewl_runerunning_bracelet_2 : inv_changeslot(worn, jewl_runerunning_bracelet_2, jewl_runerunning_bracelet_1, 1);
+    case jewl_runerunning_bracelet_1 : inv_del(worn, jewl_runerunning_bracelet_1, 1);
+    case default : ~pk_skull(^pk_skull_duration);
+}
+
+// STAND-IN: the landing tile. Outside a rock or a gap, the ways the wiki
+// places the arrival by.
+[proc,abyss_landing](int $layout)(coord)
+def_int $kind = 1;
+switch_int (random(4)) {
+    case 1 : $kind = 11;
+    case 2 : $kind = 5;
+    case 3 : $kind = 7;
+    case default : $kind = 1;
+}
+switch_int (modulo(add($kind, $layout), 12)) {
+    case 0 : return (0_47_75_34_10);
+    case 1 : return (0_47_75_19_12);
+    case 2 : return (0_47_75_9_22);
+    case 3 : return (0_47_75_9_34);
+    case 4 : return (0_47_75_12_43);
+    case 5 : return (0_47_75_21_51);
+    case 6 : return (0_47_75_31_55);
+    case 7 : return (0_47_75_42_51);
+    case 8 : return (0_47_75_52_40);
+    case 9 : return (0_47_75_54_31);
+    case 10 : return (0_47_75_51_22);
+    case default : return (0_47_75_42_12);
+}
+
+// The twelve ways in. STAND-IN: each tile inside the ring.
+[oploc1,rcu_outer_multi1] @abyss_barrier(1, 0_47_75_34_13);
+[oploc1,rcu_outer_multi2] @abyss_barrier(2, 0_47_75_19_15);
+[oploc1,rcu_outer_multi3] @abyss_barrier(3, 0_47_75_12_22);
+[oploc1,rcu_outer_multi4] @abyss_barrier(4, 0_47_75_12_34);
+[oploc1,rcu_outer_multi5] @abyss_barrier(5, 0_47_75_15_43);
+[oploc1,rcu_outer_multi6] @abyss_barrier(6, 0_47_75_21_48);
+[oploc1,rcu_outer_multi7] @abyss_barrier(7, 0_47_75_31_52);
+[oploc1,rcu_outer_multi8] @abyss_barrier(8, 0_47_75_42_48);
+[oploc1,rcu_outer_multi9] @abyss_barrier(9, 0_47_75_49_40);
+[oploc1,rcu_outer_multi10] @abyss_barrier(10, 0_47_75_51_31);
+[oploc1,rcu_outer_multi11] @abyss_barrier(11, 0_47_75_48_22);
+[oploc1,rcu_outer_multi12] @abyss_barrier(12, 0_47_75_42_15);
+
+// Layouts 12 to 19 are the opening stages, not clicked.
+// STAND-IN for all five skills: the chance (level in 99), the 3 ticks a try
+// takes and the 1 tick a stage shows. 25 xp is the wiki's.
+[label,abyss_barrier](int $multi, coord $inside)
+if (%rcu_abyssal_generator >= 12) {
+    return;
+}
+def_int $kind = enum(int, int, abyss_barriers, add(multiply(sub($multi, 1), 12), %rcu_abyssal_generator));
+switch_int ($kind) {
+    case 1 : ~abyss_mine($inside);
+    case 2 : ~abyss_chop($inside);
+    case 3 : ~abyss_burn($inside);
+    case 4 : ~abyss_distract($inside);
+    case 5 : ~abyss_squeeze($inside);
+    case 6 : p_delay(0); p_telejump($inside);
+}
+
+[proc,abyss_mine](coord $inside)
+def_obj $pickaxe = ~pickaxe_checker;
+if ($pickaxe = null) {
+    // the mining skill's own line
+    ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
+    return;
+}
+// https://www.youtube.com/watch?v=H1FUiSiY7ZU (2010)
+mes("You attempt to mine your way through...");
+anim(oc_param($pickaxe, mining_animation), 0);
+p_delay(2);
+anim(null, 0);
+if (random(99) >= stat(mining)) {
+    mes("You fail to break through the rock.");
+    return;
+}
+mes("...and manage to break through the rock.");
+~givexp(mining, 250);
+~abyss_open(12, 13, $inside);
+
+[proc,abyss_chop](coord $inside)
+def_obj $axe = ~woodcutting_axe_checker(true);
+if ($axe = null) {
+    return;
+}
+anim(oc_param($axe, woodcutting_anim), 0);
+p_delay(2);
+anim(null, 0);
+if (random(99) >= stat(woodcutting)) {
+    return;
+}
+~givexp(woodcutting, 250);
+~abyss_open(14, 15, $inside);
+
+[proc,abyss_burn](coord $inside)
+if (inv_total(inv, tinderbox) = 0) {
+    // STAND-IN: the line without a tinderbox
+    ~displaymessage(^dm_default);
+    return;
+}
+anim(human_createfire, 0);
+p_delay(2);
+anim(null, 0);
+if (random(99) >= stat(firemaking)) {
+    return;
+}
+~givexp(firemaking, 250);
+~abyss_open(16, 17, $inside);
+
+[proc,abyss_distract](coord $inside)
+p_delay(2);
+if (random(99) >= stat(thieving)) {
+    return;
+}
+~givexp(thieving, 250);
+~abyss_open(18, 19, $inside);
+
+[proc,abyss_squeeze](coord $inside)
+p_delay(2);
+if (random(99) >= stat(agility)) {
+    return;
+}
+~givexp(agility, 250);
+p_telejump($inside);
+
+[proc,abyss_open](int $first, int $second, coord $inside)
+def_int $layout = %rcu_abyssal_generator;
+%rcu_abyssal_generator = $first;
+p_delay(0);
+%rcu_abyssal_generator = $second;
+p_delay(0);
+p_telejump($inside);
+%rcu_abyssal_generator = $layout;
+
+// The rifts (Exit-through), each to its altar.
+[oploc1,air_rift] @abyss_rift(1);
+[oploc1,mind_rift] @abyss_rift(2);
+[oploc1,water_rift] @abyss_rift(3);
+[oploc1,earth_rift] @abyss_rift(4);
+[oploc1,fire_rift] @abyss_rift(5);
+[oploc1,body_rift] @abyss_rift(6);
+[oploc1,cosmic_rift] @abyss_rift(7);
+[oploc1,chaos_rift] @abyss_rift(8);
+[oploc1,nature_rift] @abyss_rift(9);
+[oploc1,law_rift] @abyss_rift(10);
+// STAND-IN: the lines that refuse. Death needs Mourning's End Part II and
+// blood Legacy of Seergaze, neither built; the soul altar was never usable.
+[oploc1,death_rift] ~displaymessage(^dm_default);
+[oploc1,blood_rift] ~displaymessage(^dm_default);
+[oploc1,soul_rift] ~displaymessage(^dm_default);
+
+[label,abyss_rift](int $type)
+if ($type = 7 & %zanaris < ^zanaris_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// Law takes no weapons, armour or familiar, as to Entrana.
+if ($type = 10) {
+    if (~has_entrana_restricted_items = true | ~lore_has_familiar = true) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+}
+def_dbrow $data = ~get_runecraft_data($type);
+sound_synth(teleport_all, 1, 0);
+p_delay(0);
+p_telejump(map_findsquare(db_getfield($data, runecraft_table:enter_coord, random(db_getfieldcount($data, runecraft_table:enter_coord)))));
