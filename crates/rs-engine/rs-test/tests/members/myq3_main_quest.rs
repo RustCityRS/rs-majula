@@ -134,14 +134,12 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
         .unwrap()
         .vars
         .set(v.g2(), VarValue::Int(430));
-    // In Aid of the Myreque is done, so its 2 points are there already: the server counts all
-    // finished quests again at the next completion (quests.rs2, update_questpoints).
+    // In Aid of the Myreque is done, so its 2 points come on top of the tutorial's: the server
+    // counts all finished quests again at the next completion (quests.rs2, update_questpoints).
     let v = id(engine, "varp", "qp");
-    engine
-        .harness_player_mut(client.pid)
-        .unwrap()
-        .vars
-        .set(v.g2(), VarValue::Int(2));
+    let vars = &mut engine.harness_player_mut(client.pid).unwrap().vars;
+    let points = vars.get(v.g2()).as_int() + 2;
+    vars.set(v.g2(), VarValue::Int(points));
     let v = id(engine, "varp", "routequest");
     engine
         .harness_player_mut(client.pid)
