@@ -93,10 +93,14 @@ npc_setmode(opplayer2);
 
 // Killed: the silver feather and bones.
 [ai_queue3,eaglepeak_uber_kebbit]
-// before npc_death, which removes the npc and its heroes
-if (npc_findhero = ^true) {
-    %eaglepeak_puzzle2_tracking = 4;
-    obj_add(npc_coord, eaglepeak_crystal_feather2, 1, ^lootdrop_duration);
-    obj_add(npc_coord, bones, 1, ^lootdrop_duration);
-}
 gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, eaglepeak_crystal_feather2, 1, ^lootdrop_duration);
+obj_add(npc_coord, bones, 1, ^lootdrop_duration);
+// the varbit needs protected access, which an npc trigger does not hold
+queue(eagles_peak_kebbit_beaten, 0, 0);
+
+[queue,eagles_peak_kebbit_beaten]
+%eaglepeak_puzzle2_tracking = 4;
