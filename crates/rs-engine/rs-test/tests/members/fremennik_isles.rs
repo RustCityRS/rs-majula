@@ -1204,7 +1204,8 @@ fn king_kill_to_reward() {
             engine.harness_player(client.pid).unwrap().stats.xp[stat] - 130_344_310
         };
         // Attack twice; Construction, Crafting, Woodcutting.
-        assert_eq!(xp(engine, 0), 200_000);
+        // 4 more from the killing blow of 1 damage.
+        assert_eq!(xp(engine, 0), 200_004);
         assert_eq!(xp(engine, 22), 50_000);
         assert_eq!(xp(engine, 12), 50_000);
         assert_eq!(xp(engine, 8), 100_000);
