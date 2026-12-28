@@ -860,3 +860,142 @@ fn the_queen_of_snow_in_the_ice_cave_is_found_helped_and_shown_a_sculpture() {
 fn sculpture(engine: &Engine, client: &HarnessClient) -> i32 {
     (varp(engine, client, "easter11_base") >> 29) & 7
 }
+
+/// Reads a talk through, across the fades that end one read of the dialogue.
+fn scene(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    nid: u16,
+    options: &[&'static str],
+) -> Vec<String> {
+    talk_to(client, nid);
+    let talk = converse(engine, client, options, 200);
+    assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+    let mut texts = talk.texts;
+    for _ in 0..6 {
+        texts.extend(converse(engine, client, options, 40).texts);
+    }
+    texts
+}
+
+fn assert_said(texts: &[String], lines: &[&str]) {
+    for line in lines {
+        assert!(
+            texts.iter().any(|t| t.replace("<br>", " ").contains(line)),
+            "missing {line:?}; said {texts:?}"
+        );
+    }
+}
+
+/// The true Year to the Queen of Sunrise, both answers (tr21 757-794), completion, the talks
+/// after it (795-835), modifying the statue (836-851) and charging the crown at a fallen tree.
+#[test]
+fn the_true_year_completes_holly_and_the_aftercare_works() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (answer, line) in [
+            (
+                "It was just lying around in a cave.",
+                "It would have been disastrous for spring to be held back.",
+            ),
+            (
+                "The Queen of Snow was hiding it.",
+                "I couldn't bring myself to let go.",
+            ),
+        ] {
+            let (mut client, nid) = visitor(engine, "easter11_queen_of_sunrise", 52);
+            client.client_cheat("give easter11_year_real");
+            cycles(engine, 3);
+            let texts = scene(engine, &mut client, nid, &[answer]);
+            assert_said(
+                &texts,
+                &[
+                    "You've found it! The real Year!",
+                    line,
+                    "All spirits, join my alchemy, and sing",
+                    "Mortal, I have my own task for you.",
+                ],
+            );
+            assert_eq!(stage(engine, &client), 60, "complete");
+            assert_eq!(carried(engine, &client, "easter11_year_real"), 0);
+            assert_eq!(carried(engine, &client, "easter11_sunbeam_crown"), 1);
+            assert_eq!(earned_crown(engine, &client), 1);
+        }
+
+        let (mut client, nid) = visitor(engine, "easter11_queen_of_sunrise", 60);
+        let texts = scene(engine, &mut client, nid, &["Has spring arrived properly now?"]);
+        assert_said(&texts, &["Yes! Everything is shiny and nice."]);
+
+        let (mut client, nid) = visitor(engine, "easter11_queen_of_snow", 60);
+        let texts = scene(
+            engine,
+            &mut client,
+            nid,
+            &["I've changed my mind about the sculpture I made."],
+        );
+        assert_said(&texts, &["I will always remember the first statue"]);
+
+        // Modifying the statue.
+        let (x, z) = (1756u16, 4573u16);
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        client.client_cheat("give chisel");
+        client.client_cheat("give hammer");
+        stand_at(engine, &client, x - 1, z);
+        let hammer = engine.cache.objs.get_by_debugname("hammer").unwrap().id;
+        let slot = engine
+            .harness_player(client.pid)
+            .unwrap()
+            .invs
+            .get(&inv)
+            .unwrap()
+            .slots
+            .iter()
+            .position(|s| matches!(s, Some(i) if i.obj == hammer))
+            .expect("a hammer") as u16;
+        let block = engine
+            .cache
+            .locs
+            .get_by_debugname("easter11_ice_sculpture_multi")
+            .unwrap()
+            .id;
+        client.op_loc_t(x, z, block, rs_test::names::BACKPACK, slot, hammer);
+        let carve = converse(engine, &mut client, &["A stag."], 80);
+        assert!(carve.unanswered.is_none(), "{:?}", carve.unanswered);
+        assert_eq!(sculpture(engine, &client), 1, "the stag");
+        assert_eq!(stage(engine, &client), 60);
+
+        // Back up into the ice cave through the steam cloud.
+        let cloud = tree_id(engine, "easter11_door_cloud_multi");
+        stand_at(engine, &client, 1686, 4580);
+        client.op_loc(1, 1687, 4579, cloud);
+        cycles(engine, 10);
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x() >> 6, c.z() >> 6), (27, 71), "in the ice cave");
+
+        // A searched fallen tree charges the crown, once per tree touched.
+        let charges = |engine: &Engine, client: &HarnessClient| {
+            (varp(engine, client, "easter11_base") >> 2) & 0xff
+        };
+        let (tx, tz) = HOME;
+        stand_at(engine, &client, tx, tz);
+        client.client_cheat("locadd eviltree_sapling_2");
+        cycles(engine, 3);
+        stand_at(engine, &client, tx + 4, tz);
+        let sapling = tree_id(engine, "eviltree_sapling_2");
+        client.op_loc(1, tx, tz, sapling);
+        cycles(engine, 10);
+        assert!(interacted(engine, &client), "the touch counts after Holly");
+        stand_at(engine, &client, tx, tz + 8);
+        client.client_cheat("locadd eviltree_normal_dead_f");
+        cycles(engine, 3);
+        stand_at(engine, &client, tx + 4, tz + 8);
+        let tz = tz + 8;
+        let fallen = tree_id(engine, "eviltree_normal_dead_f");
+        let before = charges(engine, &client);
+        for _ in 0..2 {
+            client.op_loc(1, tx, tz, fallen);
+            cycles(engine, 12);
+        }
+        assert_eq!(charges(engine, &client), before + 1);
+    });
+}
