@@ -1081,7 +1081,7 @@ fn telling_tyr_completes_the_quest_and_pays_the_rewards() {
         assert_eq!(p.stats.xp[STRENGTH] - strength, 49_000);
         let seal = engine.cache.objs.get_by_debugname("pest_seal_8").unwrap().id;
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-        let held = (0..28).filter(|&s| p.invs.get(&inv).unwrap().get(s).is_some_and(|o| o.obj == seal)).count();
+        let held = p.invs.get(&inv).unwrap().total(seal);
         assert_eq!(held, 1, "the void seal");
         for (who, line) in [
             ("vkq1_us_mikhal_gf_multi", "He's dead! He's dead! My Mikhal is dead!"),
