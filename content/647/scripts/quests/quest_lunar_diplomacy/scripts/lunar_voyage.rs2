@@ -290,8 +290,7 @@ if ($stage = ^lunar_davey_done) {
     ~chatplayer("<p,neutral>You best not be lying!");
     ~lunar_chatnpc("Cabin boy", lunar_pirate_cabin_boy_base_config, "<p,neutral>I'm not! Honest. Look, I have a lantern and lens here, put them together then light it with a tinderbox. Then you can use it to search the ship for the symbols.");
     if (inv_freespace(inv) < 2) {
-        // No source for a full backpack: the items are not handed over, the stage stays.
-        mes("You need two free backpack spaces.");
+        // STAND-IN: the full-backpack case, the items are not handed over, the stage stays, no message.
         return;
     }
     inv_add(inv, bullseye_lantern_unlit, 1);
@@ -336,7 +335,6 @@ inv_add(inv, bullseye_lantern_unlit_lunar_quest, 1);
 // The tinderbox lights the quest lantern (no product param on it, so firemaking.rs2's own label).
 [label,lunar_light_lantern]
 if (stat(firemaking) < 49) {
-    mes("You need to have a Firemaking level of 49.");
     return;
 }
 inv_del(inv, bullseye_lantern_unlit_lunar_quest, 1);

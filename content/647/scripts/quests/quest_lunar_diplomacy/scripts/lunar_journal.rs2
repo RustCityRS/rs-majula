@@ -1,39 +1,9 @@
 // Lunar Diplomacy's journal, row 70 of the quest list (cache 786 struct_581 param_847 = 70).
-// No source found: the cache quest struct has no stage text; every line is our wording, from the
-// sourced facts (the 2011 wiki's start point and requirements, the 2013 transcript's Lokar and Brundt).
+// No 2011 journal wording is known (the cache quest struct has no stage text), so the stages in progress
+// show no text.
 [label,questlist_lunar_diplomacy]
-def_string $text;
-if (%lunar_quest_main = 0) {
-    $text = "@dbl@I can start this quest by speaking to @red@Lokar Searunner @dbl@in @red@Rellekka@dbl@, near the western dock.||@dbl@To start I need @red@Lost City@dbl@, @red@The Fremennik Trials@dbl@, @red@Rune Mysteries @dbl@and @red@Shilo Village @dbl@complete, and @red@level 61 Crafting@dbl@, @red@40 Defence@dbl@, @red@49 Firemaking@dbl@, @red@60 Mining@dbl@, @red@5 Herblore@dbl@, @red@65 Magic @dbl@and @red@55 Woodcutting@dbl@.";
-} else if (%lunar_quest_main = ^lunar_diplomacy_started) {
-    if (inv_total(inv, lunar_seal_of_passage) > 0 | inv_total(worn, lunar_seal_of_passage) > 0) {
-        $text = "@dbl@I have a @red@Seal of Passage @dbl@from @red@Brundt the Chieftain@dbl@. I should take it to @red@Lokar Searunner @dbl@in @red@Rellekka @dbl@so he can sail me to the @red@Pirates' Cove@dbl@.";
-    } else {
-        $text = "@dbl@@red@Lokar Searunner @dbl@says I can reach the @red@Moon Clan @dbl@safely if I carry a @red@Seal of Passage@dbl@. I should ask @red@Brundt the Chieftain @dbl@in @red@Rellekka @dbl@for one.";
-    }
-} else if (%lunar_quest_main = ^lunar_diplomacy_complete) {
+def_string $text = "";
+if (%lunar_quest_main = ^lunar_diplomacy_complete) {
     $text = "@red@QUEST COMPLETE!";
-} else if (%lunar_quest_main = ^lunar_aboard) {
-    $text = "@dbl@I have sailed to the @red@Pirates' Cove @dbl@with @red@Lokar Searunner@dbl@. I should speak to the @red@captain @dbl@on board.";
-} else if (%lunar_quest_main < ^lunar_asked_bentley) {
-    $text = "@dbl@The ship sailed in a circle and went nowhere. @red@Captain Bentley @dbl@says I should speak to @red@Jack the navigator@dbl@, below deck at the rear of the ship.";
-} else if (%lunar_quest_main < ^lunar_confessed) {
-    $text = "@dbl@Jack thinks the ship has been @red@jinxed@dbl@. I should question the crew about who might have offended the @red@Moon Clan@dbl@ at their feast.";
-} else if (%lunar_quest_main < ^lunar_symbols_done) {
-    $text = "@dbl@The @red@cabin boy @dbl@confessed to drawing five symbols about the ship. I can find them with the @red@lantern @dbl@and @red@lens @dbl@he gave me, lit with a @red@tinderbox@dbl@, and rub them out.";
-} else if (%lunar_quest_main = ^lunar_symbols_done) {
-    $text = "@dbl@I have rubbed out all five symbols. I should tell @red@Captain Bentley @dbl@so we can sail to @red@Lunar Isle@dbl@.";
-} else if (%lunar_quest_main = ^lunar_met_meteora) {
-    $text = "@dbl@@red@Meteora @dbl@told me to find the @red@Oneiromancer@dbl@, who lives in the south east of the island.";
-} else if (%lunar_quest_main = ^lunar_met_oneiromancer) {
-    $text = "@dbl@The @red@Oneiromancer @dbl@says I need a @red@waking sleep potion@dbl@, a @red@Lunar staff @dbl@and @red@ceremonial clothes@dbl@. I should start with the potion and talk to @red@Baba Yaga @dbl@in her chicken house in the north of the town.";
-} else if (%lunar_quest_main = ^lunar_has_vial) {
-    $text = "@dbl@I need a @red@guam leaf@dbl@, a @red@Marrentil leaf @dbl@and a @red@ground Suqah tooth@dbl@, mixed in the special @red@vial @dbl@filled with water, then I take the potion to the @red@Oneiromancer@dbl@. The @red@Suqah @dbl@carry the ingredients.";
-} else if (%lunar_quest_main = ^lunar_potion_given) {
-    $text = "@dbl@The @red@Oneiromancer @dbl@has the potion. I need a @red@Dramen staff@dbl@, taken to the @red@air@dbl@, @red@fire@dbl@, @red@water @dbl@and @red@earth @dbl@altars to turn it into a @red@Lunar staff@dbl@.";
-} else if (%lunar_quest_main >= ^lunar_staff_given) {
-    $text = "@dbl@The @red@Oneiromancer @dbl@has the Lunar staff. Next is the ceremonial suit, eight parts: the @red@helm@dbl@, @red@cape@dbl@, @red@amulet@dbl@, @red@torso@dbl@, @red@gloves@dbl@, @red@boots@dbl@, @red@trousers @dbl@and @red@ring@dbl@. @red@Meteora @dbl@wants her @red@tiara @dbl@back for the amulet.";
-} else {
-    $text = "@dbl@I have sailed to @red@Lunar Isle @dbl@with @red@Captain Bentley@dbl@. I must keep my @red@Seal of Passage @dbl@with me at all times.";
 }
 ~quest_journal("Lunar Diplomacy", $text);

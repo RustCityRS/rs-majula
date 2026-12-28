@@ -178,6 +178,7 @@ switch_int(~p_choice2("Of course, I'm ready.", 1, "I'm not ready yet, give me so
 
 // ---- A game of chance: Ethereal Fluke and the dice ----
 // Six dice in three pairs (1 and 6, 2 and 5, 3 and 4 face up, two dice to a pair); Roll turns a die over to its
+// STAND-IN: dice start state and flip rule.
 // opposite face. The pairs and the start (1 1 2 2 3 3) are ours: the 2011 quest page's solutions fit them.
 
 // Die k's loc list starts at face k (1up_multi shows 1 first, 2up_multi shows 2 first, ... 6up_multi shows 6 first),
@@ -268,6 +269,7 @@ if (%lunar_dice_curnum = 0) {
 
 // ---- Communicating in numbers: the Ethereal Numerator ----
 // The sixteen sequences of the 2011 quest page; curseq holds the sequence's place plus one (0: none), and
+// STAND-IN: numerator sequence order, random pick.
 // seq_n how many of its two answers are in. The order and the pick at random are ours.
 
 [proc,lunar_numseq_text](int $seq)(string)
@@ -450,6 +452,7 @@ switch_int(~p_choice2("Ok, let's go!", 1, "Not just yet.", 2)) {
         ~lunar_race_end;
         %lunar_tree_intro = 1;
         %lunar_tree_playing = 1;
+        // STAND-IN: race pace and chop time, no source.
         settimer(lunar_lograce, 20);
     case 2 : ~chatplayer("<p,neutral>Not just yet.");
 }
@@ -529,6 +532,7 @@ switch_int($col) {
 %lunar_floor_col_b = 0;
 %lunar_floor_col_c = 0;
 %lunar_floor_col_d = 0;
+// STAND-IN: how the puff path is chosen, a random walk.
 def_int $col = random(4);
 def_int $row = 0;
 while ($row < 8) {
@@ -635,6 +639,7 @@ switch_int(~p_choice2("Ok.", 1, "No thanks.", 2)) {
         %lunar_skill_intro = 1;
         npc_tele(^lunar_expert_start);
         // The player's timer runs him: an npc's own timer is reset when the talk ends.
+        // STAND-IN: Expert pace, three steps then a three-tick pause.
         settimer(lunar_expert_run, 1);
     case 2 : ~chatplayer("<p,neutral>No thanks.");
 }
@@ -668,6 +673,7 @@ if (coordz(coord) >= $hz) {
     return;
 }
 anim(human_jump_hurdle, 0);
+// STAND-IN: hurdle fail chance and Agility formula (ours); 80 damage is from the quest page alone.
 if (random(100) >= add(60, divide(stat(agility), 3))) {
     queue(damage_player, 0, 80);
     return;
@@ -712,6 +718,7 @@ switch_int(modulo($n, 5)) {
 }
 
 [proc,lunar_mimic_perform]
+// STAND-IN: the Mimic's emote set and order, eight basic emotes at random.
 %lunar_emote_loc = random(8);
 %lunar_emote_canmimic = 1;
 npc_anim(~lunar_emote_seq(%lunar_emote_loc), 0);

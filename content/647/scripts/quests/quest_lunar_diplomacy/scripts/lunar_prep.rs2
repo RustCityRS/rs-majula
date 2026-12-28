@@ -134,6 +134,7 @@ inv_del(inv, lunar_moonclan_liminal_staff, 1);
 ~lunar_oneiro("<p,neutral>Well done, pass it here. Now we can get on with the next stage - your suit! There are 8 parts to this. Which would you like to hear about?");
 @lunar_oneiro_laundry;
 
+// STAND-IN: the split of the eight parts over two menus, with "More..." and "Back...".
 // Eight parts do not fit one menu: how Jagex split them is not sourced.
 [label,lunar_oneiro_laundry]
 switch_int(~p_choice5("The helm.", 1, "The cape.", 2, "The amulet.", 3, "The torso.", 4, "More...", 5)) {
@@ -182,7 +183,6 @@ if (%lunar_quest_main < ^lunar_met_oneiromancer) {
 ~lunar_baba("<p,neutral>You'll need 1 guam leaf, 1 Marrentil leaf and a Suqah tooth ground using a pestle and mortar. Combine these in a vial with water and BAM! You've got your potion! You should be able to get the ingredients from the Suqah monsters. You'll also need a special vial. I have one here.");
 if (%lunar_quest_main = ^lunar_met_oneiromancer) {
     if (inv_freespace(inv) = 0) {
-        ~mesbox("You don't have enough space to hold the vial.");
         return;
     }
     inv_add(inv, lunar_moonclan_liminal_vial_empty, 1);
@@ -232,7 +232,6 @@ switch_int(~p_choice4("Dave Floob-Raid-Traid", 1, "Jave Nag-Brabik-Faide", 2, "J
 ~lunar_pauline("<p,neutral>Do you want this cape or not?");
 ~chatplayer("<p,neutral>Sorry, yes please.");
 if (inv_freespace(inv) = 0) {
-    ~mesbox("You don't have enough space to hold the cape.");
     return;
 }
 inv_add(inv, lunar_cape, 1);
@@ -323,6 +322,7 @@ if (%lunar_quest_main < ^lunar_staff_given) {
 if (npc_findhero = ^false) {
     return;
 }
+// STAND-IN: Suqah drop rates, one in four (one in two for one of them).
 if (random(4) = 0) {
     obj_add(npc_coord, suqka_tooth, 1, ^lootdrop_duration);
 }
@@ -364,6 +364,7 @@ gosub(npc_death);
 gosub(npc_death);
 @lunar_suqka_drops;
 
+// STAND-IN: mining, smelting and smithing xp and rates, no source.
 // Mining, smelting, smithing: the helm. Levels, xp, rates and messages are not sourced.
 [oploc1,lunar_mine_stalagmite_twin]
 @lunar_mine;
@@ -483,6 +484,7 @@ inv_del(inv, suqka_hide_untanned, $hides);
 inv_add(inv, suqka_hide, $hides);
 ~lunar_rimae("<p,happy>A pleasure doing business with you!");
 
+// STAND-IN: crafting xp, no source.
 // Crafting the clothes from tanned suqah hide. Level 61 (the quest page); xp and the message are not sourced.
 [proc,lunar_has_piece](namedobj $obj, int $bit)(boolean)
 if (inv_total(inv, $obj) > 0 | inv_total(worn, $obj) > 0 | inv_total(bank, $obj) > 0 | calc(%lunar_quest5 & $bit) ! 0) {
@@ -518,7 +520,17 @@ if ($product = lunar_legs) {
     $bit = ^lunar_gave_boots;
 }
 if (~lunar_has_piece($product, $bit) = true) {
-    mes("You already have the <lowercase(oc_name($product))>.");
+    // The 2011 quest page quotes "You already have the ... part of the ceremonial clothes."
+    // STAND-IN: the word in the gap, the quest page's own "torso/legs/gloves/boots".
+    def_string $part = "torso";
+    if ($product = lunar_legs) {
+        $part = "legs";
+    } else if ($product = lunar_gloves) {
+        $part = "gloves";
+    } else if ($product = lunar_boots) {
+        $part = "boots";
+    }
+    mes("You already have the <$part> part of the ceremonial clothes.");
     return;
 }
 inv_del(inv, suqka_hide, 1);
@@ -564,6 +576,7 @@ switch_int(~p_choice3("Can you tell me a bit about your people?", 1, "I'm lookin
 ~lunar_selene("<p,neutral>Ah, yes. The clue I have written down here says: From water's source you should follow, crossing the western-most bridge and travelling further south-westerly to a bloom of blue.");
 ~chatplayer("<p,sad>Thanks... I hope.");
 
+// STAND-IN: the ring dig tiles, a small square at the blue flowers.
 // The ring is under the blue flowers by the starfish. The tile is not sourced (the wiki's map image could not be fetched).
 [label,lunar_dig_ring]
 p_arrivedelay;
@@ -572,7 +585,6 @@ anim(human_dig, 0);
 mes("You dig a hole in the ground...");
 p_delay(1);
 inv_add(inv, lunar_ring, 1);
-mes("You find a ring.");
 
 // Handing the eight parts in ("Handing It All In")
 

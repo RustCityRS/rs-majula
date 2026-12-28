@@ -1,12 +1,14 @@
 // Lunar Diplomacy: the Pirates' Cove arrival tile (map square 34,59).
 // No source found: derived, not sourced. m34_59 has plain land at plane 0 (37,18) and (37,19)
 // beside lunar_fremennik_pirate_by_pirateship (38,18) and the gangplank; not verified walkable.
+// STAND-IN: arrival tile, free land beside the gangplank.
 ^lunar_cove_arrival = 0_34_59_37_19
 // Lokar Searunner's tile in Rellekka (cache 786 struct_581 param_850 = 0_40_57_60_40); also where
 // a player who loses the seal is sent back to.
 ^lunar_rellekka = 0_40_57_60_40
 // Lunar Diplomacy's voyage stages. No source gives the stage numbers: they are ours, in the order
 // of the 2013 transcript's sections (cache multinpc lists put the pirate-ship Lokar from 30).
+// STAND-IN: voyage stage numbers, ours in transcript order.
 ^lunar_aboard = 30
 ^lunar_circled = 40
 ^lunar_met_jack = 45
@@ -21,22 +23,27 @@
 ^lunar_at_isle = 125
 // The captain's ship docked at Lunar Isle (map square 33,60): the deck tile south of the captain (26,59 on plane 2); (27,59) holds a barrel.
 // Derived from the spawn, not verified in game.
+// STAND-IN: deck arrival tile, beside the captain spawn.
 ^lunar_isle_ship_arrival = 2_33_60_26_58
 // Lunar Isle prep stages. No source gives the stage numbers: they are ours, in the order of the 2013 transcript's sections.
+// STAND-IN: prep stage numbers, ours in transcript order.
 ^lunar_met_meteora = 130
 ^lunar_met_oneiromancer = 140
 ^lunar_has_vial = 150
 ^lunar_potion_given = 160
 ^lunar_staff_given = 170
 // The four altars the Dramen staff is taken to, one bit each in lunar_quest3 (bits 26 to 29 hold no varbit). Ours, no source.
+// STAND-IN: altar flag bits, free bits.
 ^lunar_altar_air = 67108864
 ^lunar_altar_water = 134217728
 ^lunar_altar_earth = 268435456
 ^lunar_altar_fire = 536870912
 ^lunar_altars_all = 1006632960
 // The prep is finished once the Oneiromancer has taken the eight parts and handed the set back. Ours, no source gives the number.
+// STAND-IN: stage number after the hand-in.
 ^lunar_prep_done = 180
 // The eight parts the Oneiromancer has taken for safe keeping, one bit each in lunar_quest5 (bits 23 to 30 are free). Ours, no source.
+// STAND-IN: hand-in flag bits, free bits.
 ^lunar_gave_helm = 8388608
 ^lunar_gave_torso = 16777216
 ^lunar_gave_legs = 33554432
@@ -47,22 +54,28 @@
 ^lunar_gave_ring = 1073741824
 ^lunar_gave_all = 2139095040
 // Rimae has explained the ceremonial clothes: lunar_quest3 bit 30 (bits 26 to 29 are the altars). Ours, no source.
+// STAND-IN: Rimae flag bit, a free bit.
 ^lunar_rimae_explained = 1073741824
 // The dream (map square 27,79, plane 2). A lesson's varbit counts the rounds won (0 to 5); 5 is the game
 // won and 6 is the Ethereal Man told of it. The values are ours, no source gives them.
+// STAND-IN: lesson values, the next two after five rounds.
 ^lunar_lesson_won = 5
 ^lunar_lesson_told = 6
 // Where the brazier's dream drops the player: the floor south-east of the Ethereal Lady (34,30). Ours, not sourced.
+// STAND-IN: dream arrival tile, floor by the Ethereal Lady.
 ^lunar_dream_arrival = 2_27_79_34_30
 // Where the My Life book wakes the player: beside the brazier (24,7 on square 32,61). Ours, not sourced.
+// STAND-IN: waking tile, beside the brazier.
 ^lunar_brazier_exit = 0_32_61_23_6
 // The dice and numbers platforms: the pair of each is one at the hub and one at the game (the wiki puts dice
 // at the 7 o'clock platform and numbers at the 4 o'clock). Ours, not sourced.
+// STAND-IN: platform tiles and pairing, taken from the map by the quest page's clock positions.
 ^lunar_dice_hub_platform = 2_27_79_23_24
 ^lunar_dice_game_platform = 2_27_79_7_13
 ^lunar_numbers_hub_platform = 2_27_79_40_24
 ^lunar_numbers_game_platform = 2_27_79_59_11
 // The other four platforms: the pair of each is one at the hub and one at the game. Ours, not sourced.
+// STAND-IN: platform tiles and pairing for the other four games.
 ^lunar_tree_hub_platform = 2_27_79_36_42
 ^lunar_tree_game_platform = 2_27_79_40_56
 ^lunar_power_hub_platform = 2_27_79_42_32
@@ -72,15 +85,20 @@
 ^lunar_music_hub_platform = 2_27_79_37_23
 ^lunar_music_game_platform = 2_27_79_45_14
 // Chop, chop, chop away: twenty logs wins. Ours, no source gives the number beyond "first to twenty wins".
+// STAND-IN: twenty from "first to twenty wins", no other source.
 ^lunar_logs_to_win = 20
 // Where the player drops back to when a puff is not real, and the start edge of the grid (z 52). Ours, not sourced.
+// STAND-IN: puff fall tile and start edge.
 ^lunar_puff_fall = 2_27_79_8_56
 ^lunar_puff_start = 2_27_79_8_52
 // The Expert's start (his spawn) and the finish row of the race (z 52 of the square). Ours, not sourced.
+// STAND-IN: Expert start (his spawn) and finish row.
 ^lunar_expert_start = 2_27_79_59_23
 ^lunar_race_finish_z = 52
 // Me is beaten and the player is back with the Ethereal Man. Unsourced stage number (before 190, complete).
+// STAND-IN: stage number between the lessons and 190.
 ^lunar_me_beaten = 185
 // The player's arrival tile on the Me island (square 28,79, level 2). Unsourced: a free tile of the platform.
+// STAND-IN: Me island tiles, free tiles of the platform.
 ^lunar_me_player = 2_28_79_31_29
 ^lunar_me_spawn = 2_28_79_31_31
