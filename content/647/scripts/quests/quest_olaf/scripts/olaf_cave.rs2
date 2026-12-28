@@ -8,6 +8,9 @@ mes("You dig a hole...");
 p_delay(2);
 mes("...and fall into a dark and slimy pit!");
 p_telejump(^olaf_cave_entrance);
+if (%olaf_quest_var = ^olafq_map_given) {
+    %olaf_quest_var = ^olafq_cave;
+}
 
 // The boulder at the cave mouth rolls aside and lets the player out.
 [opnpc1,olaf2_cave_boulder]

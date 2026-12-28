@@ -10,7 +10,7 @@ if (%olaf_quest_var = ^olafq_complete) {
     }
     return;
 }
-if (%olaf_quest_var ! ^olafq_map_given) {
+if (%olaf_quest_var ! ^olafq_map_given & %olaf_quest_var ! ^olafq_cave) {
     return;
 }
 if (%olaf2_killed_ulfric = 0) {
@@ -67,7 +67,7 @@ obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
 queue(olaf_ulfric_dead, 0, 0);
 
 [queue,olaf_ulfric_dead]
-if (%olaf_quest_var = ^olafq_map_given) {
+if (%olaf_quest_var = ^olafq_map_given | %olaf_quest_var = ^olafq_cave) {
     %olaf2_killed_ulfric = 1;
 }
 

@@ -12,7 +12,7 @@ switch_int (%olaf_quest_var) {
         @olaf_carvings;
     case ^olafq_planks_given : @olaf_planks;
     case ^olafq_fire_lit : @olaf_after_fire;
-    case ^olafq_map_given : @olaf_map;
+    case ^olafq_map_given, ^olafq_cave : @olaf_map;
     case default : return;
 }
 

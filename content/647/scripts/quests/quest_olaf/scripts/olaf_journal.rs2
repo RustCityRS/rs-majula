@@ -1,22 +1,61 @@
-// Olaf's Quest's journal, View on the quest list's row 122. No source found: our wording for
-// every stage, each the shortest line the quest's own sourced facts give.
+// Olaf's Quest's journal, View on the quest list's row 122. Lines: the game journal as transcribed at
+// runescape.wiki, Transcript:Olaf's_Quest/Journal (marked incomplete). No line for a quest not started.
 [label,questlist_olaf]
-def_string $text;
-if (%olaf_quest_var = ^olafq_not_started) {
-    $text = "@dbl@I can start this quest by speaking to @red@Olaf Hradson @dbl@at the shipwreck north-west of @red@Rellekka@dbl@.";
-} else if (%olaf_quest_var = ^olafq_started) {
-    $text = "@dbl@Olaf needs some wood from the @red@windswept tree @dbl@east of here, up the cliff, to carve with.";
-} else if (%olaf_quest_var = ^olafq_carvings_given) {
-    $text = "@dbl@I have two carvings: one for Olaf's wife @red@Ingrid @dbl@and one for his son @red@Volf@dbl@, in @red@Rellekka@dbl@.";
-} else if (%olaf_quest_var = ^olafq_planks_given) {
-    $text = "@dbl@Olaf is freezing. I need to get his @red@fire @dbl@burning again with the planks he gave me.";
-} else if (%olaf_quest_var = ^olafq_fire_lit) {
-    $text = "@dbl@The fire is lit. I should @red@talk to Olaf @dbl@about his map.";
-} else if (%olaf_quest_var = ^olafq_map_given) {
-    $text = "@dbl@Olaf's map leads to a @red@cave @dbl@in the Fremennik hunting area.";
-} else if (%olaf_quest_var = ^olafq_complete) {
-    $text = "@red@QUEST COMPLETE!";
-} else {
-    $text = "@dbl@Olaf's Quest is under way.";
+def_string $text = "";
+def_int $stage = %olaf_quest_var;
+if ($stage >= ^olafq_started) {
+    def_string $tag = "@str@";
+    if ($stage < ^olafq_carvings_given) {
+        $tag = "@dbl@";
+    }
+    $text = "<$tag>Having spoken to Olaf Hradson, I have agreed to help him convince his family that he is a good navigator.";
+}
+if ($stage >= ^olafq_carvings_given) {
+    def_boolean $delivered = false;
+    if ($stage > ^olafq_carvings_given | (%olaf_ingrid_quest = 1 & %olaf_volf_quest = 1)) {
+        $delivered = true;
+    }
+    $text = ~olaf_journal_add($text, "I have taken the logs from the windswept tree to Olaf Hradson.", ~olaf_journal_current($stage, ^olafq_carvings_given, $delivered));
+    if ($delivered = true) {
+        $text = ~olaf_journal_add($text, "I have taken the carvings to Olaf Hradson's wife, Ingrid, and his son, Volf.", false);
+        $text = ~olaf_journal_add($text, "I should talk with Olaf Hradson to get my reward.", ~olaf_journal_current($stage, ^olafq_carvings_given, false));
+    }
+}
+if ($stage >= ^olafq_planks_given) {
+    $text = ~olaf_journal_add($text, "Olaf Hradson is freezing to death, but is too stubborn to go to town. He has given me some damp firewood to use on his fire.", ~olaf_journal_current($stage, ^olafq_planks_given, false));
+}
+if ($stage >= ^olafq_fire_lit) {
+    $text = ~olaf_journal_add($text, "I have started the fire. I should talk to Olaf Hradson to see if he will give me my reward now.", ~olaf_journal_current($stage, ^olafq_fire_lit, false));
+}
+if ($stage >= ^olafq_map_given) {
+    $text = ~olaf_journal_add($text, "Olaf Hradson has given me a treasure map he, which he believes to be cursed. I doubt it is - he simply had it upside down. There is a treasure buried somewhere, as indicated by the X, and I intend to claim it!", ~olaf_journal_current($stage, ^olafq_map_given, false));
+}
+def_boolean $killed = false;
+if ($stage >= ^olafq_complete | %olaf2_killed_ulfric = 1) {
+    $killed = true;
+}
+if ($stage >= ^olafq_cave) {
+    $text = ~olaf_journal_add($text, "I have gained access to Sven and Helmsman's cave. I should be careful of the creatures down here, and keep an eye out for both the treasure and any traps that guard it.", ~olaf_journal_current($stage, ^olafq_cave, $killed));
+}
+if ($killed = true) {
+    $text = ~olaf_journal_add($text, "I have found the treasure and defeated Ulfric.", ~olaf_journal_current($stage, ^olafq_cave, false));
+}
+if ($stage >= ^olafq_complete) {
+    $text = append($text, "|@red@QUEST COMPLETE!");
 }
 ~quest_journal("Olaf's Quest", $text);
+
+// A line is the current one while the quest sits at its stage and nothing later has been done.
+[proc,olaf_journal_current](int $stage, int $at, boolean $done)(boolean)
+if ($stage = $at & $done = false) {
+    return (true);
+}
+return (false);
+
+[proc,olaf_journal_add](string $text, string $line, boolean $current)(string)
+def_string $tag = "@str@";
+if ($current = true) {
+    $tag = "@dbl@";
+}
+$text = append($text, "|<$tag>");
+return (append($text, $line));
