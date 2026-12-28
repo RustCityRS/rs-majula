@@ -496,3 +496,123 @@ fn restoring_past_75_percent_moves_the_quest_on() {
         assert!(errors.is_empty(), "{errors:?}");
     });
 }
+
+fn shadow_line(percent: u32, tail: &str) -> String {
+    format!("Your actions have restored part of the mummy's shadow. She is now {percent}% complete. {tail}")
+}
+
+/// `mom2_shadow_progress`: bits 8-11 of `mom2_base1`.
+fn shadow_progress(engine: &Engine, client: &HarnessClient) -> i32 {
+    (get_varp(engine, client, "mom2_base1") >> 8) & 15
+}
+
+fn npc_of(engine: &Engine, name: &str) -> Option<Nid> {
+    let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
+    engine.npc_list.npcs.iter().flatten().find(|n| n.npc.uid.id() == id).map(|n| n.npc.uid.nid())
+}
+
+/// Part 5: the eastern chamber has the level 41 shadow; killing it gives 300 Magic XP.
+#[test]
+fn the_first_shadow_is_in_the_chamber_and_its_kill_counts() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = restorer(engine, "mom2_shadow", &[]);
+        let p = engine.harness_player_mut(client.pid).unwrap();
+        for s in [0, 1, 2] {
+            p.stats.levels[s] = 99;
+            p.stats.base_levels[s] = 99;
+        }
+        engine.harness_telejump(client.pid, 23 * 64 + 41, 0, 75 * 64 + 11);
+        for _ in 0..3 {
+            engine.tick();
+        }
+        let nid = npc_of(engine, "mom2_tumeken_none").expect("the shadow is in the chamber");
+        client.packets();
+        let before = xp(engine, &client, MAGIC);
+        let mut packets = Vec::new();
+        for i in 0..600 {
+            if shadow_progress(engine, &client) != 0 {
+                break;
+            }
+            if i % 10 == 0 {
+                set_varp(engine, &client, "life_points", 990);
+                client.op_npc(2, nid);
+            }
+            engine.tick();
+            packets.extend(client.packets());
+        }
+        for _ in 0..3 {
+            engine.tick();
+            packets.extend(client.packets());
+        }
+        assert_eq!(shadow_progress(engine, &client), 1, "the kill");
+        let said: Vec<String> = HarnessClient::game_messages(&packets).into_iter().map(|m| m.1).collect();
+        heard(&said, &shadow_line(4, "You gain 300 Magic experience and feel a presence appear in the direction of the sarcophagus."));
+        assert!(xp(engine, &client, MAGIC) - before >= 3_000);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// Part 5: the sconces light in the order south, north, west, east, each with five fire runes.
+#[test]
+fn the_sconces_light_in_order_and_call_the_next_shadow() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = restorer(engine, "mom2_sconce", &[]);
+        let rune = obj_id(engine, "firerune");
+        let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+        engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap().add(rune, 10, false);
+        let p = engine.harness_player_mut(client.pid).unwrap();
+        p.stats.levels[MAGIC] = 35;
+        p.stats.base_levels[MAGIC] = 35;
+        let base = get_varp(engine, &client, "mom2_base1");
+        set_varp(engine, &client, "mom2_base1", base | (1 << 8));
+
+        let said = click_loc(engine, &mut client, (43, 16), "mom2_dungeon_brasier_unlit", |_, _| true);
+        heard(&said, "This brazier remains resolutely unlit. Perhaps another needs to be enchanted first?");
+        assert_eq!(shadow_progress(engine, &client), 1);
+        assert_eq!(held(engine, &client, "firerune"), 10);
+
+        let said = click_loc(engine, &mut client, (43, 8), "mom2_dungeon_brasier_unlit", |e, c| shadow_progress(e, c) == 2);
+        heard(&said, "You concentrate the power of five fire runes into the brazier, igniting it using your Magic skill.");
+        assert_eq!(held(engine, &client, "firerune"), 5);
+        assert!(npc_of(engine, "mom2_tumeken_south").is_some(), "the level 50 shadow");
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// Part 5: praying at the five broken statues restores the spirit.
+#[test]
+fn praying_at_the_broken_statues_restores_the_spirit() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = restorer(engine, "mom2_spirit", &[]);
+        let gains = [200, 300, 1000, 2000, 3000];
+        for (i, (at, name)) in [((15, 9), "apmeken"), ((18, 9), "crondis"), ((24, 9), "het"), ((21, 9), "scabaras"), ((23, 17), "icthlarin")]
+            .into_iter()
+            .enumerate()
+        {
+            let loc = format!("mom2_statue_god_{name}_broken");
+            let before = xp(engine, &client, PRAYER);
+            let said = click_loc(engine, &mut client, at, &loc, |e, c| xp(e, c, PRAYER) > before);
+            let gain = gains[i];
+            heard(&said, &format!(
+                "Your actions have restored part of the mummy's spirit. She is now {}% complete. You gain {gain} Prayer experience.",
+                4 * (i + 1)
+            ));
+            assert_eq!(xp(engine, &client, PRAYER) - before, gain * 10);
+        }
+        // All five: a statue now recharges Prayer like an altar.
+        let p = engine.harness_player_mut(client.pid).unwrap();
+        p.stats.levels[PRAYER] = 1;
+        p.stats.base_levels[PRAYER] = 30;
+        let said = click_loc(engine, &mut client, (15, 9), "mom2_statue_god_apmeken_broken", |e, c| {
+            e.harness_player(c.pid).unwrap().stats.levels[PRAYER] == 30
+        });
+        heard(&said, "You recharge your Prayer points.");
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
