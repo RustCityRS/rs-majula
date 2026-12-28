@@ -5,7 +5,7 @@ description: Test rev-647 content and engine changes - red-then-green rs-test ca
 
 # Testing at 647
 
-## A headless case (rs-engine/rs-test/tests/members/<area>.rs)
+## A headless case (crates/rs-engine/rs-test/tests/members/<area>.rs)
 
 rs-test has two test binaries, one per kind of world: `tests/members/` (a members' world) and
 `tests/free/` (a free-to-play one, as World 1 runs). A suite is a module of its binary's
@@ -25,7 +25,7 @@ engine, so cases never see each other's changes, and they run in parallel.
    - give items with the inventory's `set(slot, obj, count)`;
    - move with `engine.harness_telejump(pid, x, level, z)`, onto a walkable tile.
 5. **Act as the client:** send the real packet (`client.send(ClientProt::OpLoc1, ...)` etc.) and
-   step with `engine.cycle()`.
+   step with `engine.tick()`.
 6. **Assert what 2011 shows**: the exact line (`HarnessClient::game_messages(&client.packets())`),
    the item, the var, the loc. Assert `engine.script_errors.take().is_empty()` too.
 7. **Run it red, then green:** `REV=647 cargo test-fast -p rs-test --test members <area>::`.
