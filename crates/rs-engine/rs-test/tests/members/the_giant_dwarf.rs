@@ -140,7 +140,7 @@ fn talk(
     let nid = npc_near(engine, client, npc);
     talk_to(client, nid);
     let t = converse(engine, client, choices, 600);
-    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    assert!(t.unanswered.is_none(), "{:?} after {:?}", t.unanswered, t.texts);
     t
 }
 
@@ -831,8 +831,8 @@ fn an_axe_fit_for_a_king_by_the_librarian_and_reldo() {
         let t = talk(engine, &mut client, "dwarf_city_librarian", &["Can you help me find an Imcando dwarf?"]);
         says(&t, &["Tell him Hugi the librarian sent you"]);
 
-        go(engine, &mut client, "reldo");
-        let t = talk(engine, &mut client, "reldo", &["Hugi suggested I speak to you about Imcando dwarves."]);
+        go(engine, &mut client, "reldo_normal");
+        let t = talk(engine, &mut client, "reldo_normal", &["Hugi suggested I speak to you about Imcando dwarves."]);
         says(&t, &["They REALLY like redberry pie."]);
 
         go(engine, &mut client, "thurgo");
