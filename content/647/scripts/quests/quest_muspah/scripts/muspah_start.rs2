@@ -84,6 +84,12 @@ if (%mah1_quest < ^muspah_started) {
     ~chatnpc_specific("Erjolf", mah1_erjolf, "<p,neutral>Then, in the name of the Fremennik people, I shall not let you enter the cave!");
     return;
 }
+// With the bridge built the way in is to the cave's second copy.
+if (%mah1_quest >= ^muspah_bridge_built) {
+    p_teleport(^muspah_bridge_cave_arrival);
+    ~muspah_add_ice_block;
+    return;
+}
 p_teleport(^muspah_cave_arrival);
 if (%mah1_quest = ^muspah_started) {
     ~muspah_set_progress(^muspah_entered_cave);
@@ -104,8 +110,12 @@ if (%mah1_quest < ^muspah_entered_cave) {
     return;
 }
 p_stopaction;
-~agility_exactmove(human_steppingstonejump, 20, 2, coord, ^muspah_rock_south, 48, 60, ^exact_north, false);
-p_teleport(^muspah_rock_south);
+def_coord $landing = ^muspah_rock_south;
+if (coordx(coord) >= ^muspah_bridge_cave_west) {
+    $landing = ^muspah_bridge_cave_rock_south;
+}
+~agility_exactmove(human_steppingstonejump, 20, 2, coord, $landing, 48, 60, ^exact_north, false);
+p_teleport($landing);
 if (%mah1_quest = ^muspah_entered_cave) {
     ~muspah_set_progress(^muspah_crossed_stream);
 }
@@ -116,5 +126,9 @@ if (%mah1_quest < ^muspah_entered_cave) {
     return;
 }
 p_stopaction;
-~agility_exactmove(human_steppingstonejump, 20, 2, coord, ^muspah_rock_north, 48, 60, ^exact_south, false);
-p_teleport(^muspah_rock_north);
+def_coord $landing = ^muspah_rock_north;
+if (coordx(coord) >= ^muspah_bridge_cave_west) {
+    $landing = ^muspah_bridge_cave_rock_north;
+}
+~agility_exactmove(human_steppingstonejump, 20, 2, coord, $landing, 48, 60, ^exact_south, false);
+p_teleport($landing);

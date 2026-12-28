@@ -53,3 +53,27 @@
 ^muspah_statue_covered = 1
 ^muspah_statue_crumbling = 2
 ^muspah_statue_revealed = 3
+
+// Part 4, waking the creature. 2011's: C: the Muspah's multinpc (mah1_nightmare_creature_multi)
+// shows it still from 135 to 145, awake at 150 to 160 and not after.
+// No source found: these stage values (ours, within those bounds).
+^muspah_bridge_built = 130
+^muspah_melted = 135
+^muspah_awake = 150
+^muspah_jhallan = 155
+^muspah_needs_help = 160
+
+// 2011's: C: the second copy of the cave, square 54_86, has the bridge (loc mah1_pier_raft_top,
+// "Cross") and the creature's island.
+// No source found: the tile the cave opening leads to, the two ends of the bridge, and the tile of
+// the ice block and the creature (from the island's shape).
+^muspah_bridge_cave_arrival = 0_54_86_29_7
+^muspah_bridge_cave_rock_north = 0_54_86_30_11
+^muspah_bridge_cave_rock_south = 0_54_86_30_14
+^muspah_bridge_south = 0_54_86_29_34
+^muspah_bridge_north = 0_54_86_30_39
+^muspah_ice_block = 0_54_86_31_40
+// The west edge of square 54_86.
+^muspah_bridge_cave_west = 3456
+// Our own bit of mah1_perm2 (cache 786 puts no varbit on it): the sapphires are bored in.
+^muspah_bored_bit = 29

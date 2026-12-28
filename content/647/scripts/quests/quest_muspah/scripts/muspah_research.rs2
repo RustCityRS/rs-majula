@@ -264,6 +264,15 @@ while (true) {
 if (%mah1_quest < ^muspah_historian_sent) {
     return;
 }
+if (%mah1_quest >= ^muspah_melted) {
+    @muspah_erjolf_fled;
+}
+if (%mah1_quest = ^muspah_bridge_built) {
+    @muspah_erjolf_thawing;
+}
+if (%mah1_quest >= ^muspah_ali_ice & %mah1_quest < ^muspah_bridge_built) {
+    @muspah_erjolf_report;
+}
 if (%mah1_quest < ^muspah_described) {
     ~chatnpc("<p,neutral>You're back! What did the natural historian say about the creature?");
     ~chatplayer("<p,neutral>Oh, I haven't found him yet.");
@@ -348,6 +357,10 @@ while (true) {
     if (%mah1_quest >= ^muspah_ali_ice) {
         $s4 = "Can you help me get back to the Muspah cave?";
         $r4 = 7;
+    }
+    // TC: "Talking to Ali the Wise after waking the Muspah".
+    if (%mah1_quest >= ^muspah_melted) {
+        @muspah_ali_after_waking;
     }
     def_int $option;
     if ($r4 = 0) {
