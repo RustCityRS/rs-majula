@@ -926,12 +926,9 @@ const TAKE: &str = "I'll take it.";
 
 /// The obj and count of "We need 3 pieces of iron ore in ..." or "We need 3 iron bars in ...".
 fn asked_for(engine: &Engine, t: &Conversation) -> (&'static str, u32) {
-    let line = t
-        .texts
-        .iter()
-        .map(|s| s.replace("<br>", " ").replace('|', " "))
-        .find(|s| s.contains("We need "))
-        .unwrap_or_else(|| panic!("a task; {:?}", t.texts));
+    // A long line is sent over several chat components.
+    let line = t.texts.join(" ").replace("<br>", " ").replace('|', " ");
+    assert!(line.contains("We need "), "a task; {:?}", t.texts);
     let rest = line.split("We need ").nth(1).unwrap();
     let count: u32 = rest.split(' ').next().unwrap().parse().expect("a count");
     assert!((2..=5).contains(&count), "2 to 5: {line}");
