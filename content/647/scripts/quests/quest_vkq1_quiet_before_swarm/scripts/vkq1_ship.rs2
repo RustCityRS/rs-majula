@@ -62,19 +62,19 @@ if ($choice = 1) {
 // own order).
 [oploc1,vkq1_ghost_hint_1]
 ~chatnpc_specific("Commodore", vkq1_combat_commodore, "<p,neutral>The person on deck was thinking about fighting and she saw a seagull fly by. The person who saw clouds was at the helm.");
-~vkq1_ghost_menu(1);
+@vkq1_ghost_menu(1);
 [oploc1,vkq1_ghost_hint_2]
 ~chatnpc_specific("Korasi", vkq1_korasi_tkhq, "<p,neutral>Bernard saw the seaweed while he was on watch in the crow's nest. He wasn't thinking about a promotion or his sister.");
-~vkq1_ghost_menu(2);
+@vkq1_ghost_menu(2);
 [oploc1,vkq1_ghost_hint_3]
 ~chatnpc_specific("Diana", vkq1_combat_diana, "<p,neutral>The person thinking about lunch wasn't in the hold. The person in the hold saw the pest.");
-~vkq1_ghost_menu(3);
+@vkq1_ghost_menu(3);
 [oploc1,vkq1_ghost_hint_4]
 ~chatnpc_specific("Bernard", vkq1_combat_bernard, "<p,neutral>Ami was thinking about her sister while she was working in the rigging. Her sister, Diana, wasn't in the hold or at the helm.");
-~vkq1_ghost_menu(4);
+@vkq1_ghost_menu(4);
 [oploc1,vkq1_ghost_hint_5]
 ~chatnpc_specific("Ami", vkq1_combat_ami, "<p,neutral>The Commodore was thinking about Jessika. He didn't see the shark or the seagull and he wasn't in the hold.");
-~vkq1_ghost_menu(5);
+@vkq1_ghost_menu(5);
 
 [oploc2,vkq1_ghost_hint_1]
 ~vkq1_ghost_assign(1);
@@ -87,41 +87,27 @@ if ($choice = 1) {
 [oploc2,vkq1_ghost_hint_5]
 ~vkq1_ghost_assign(5);
 
-[proc,vkq1_ghost_menu](int $knight)
+[label,vkq1_ghost_menu](int $knight)
 def_int $choice = ~p_choice4_header("Hear the hint again.", 1, "Assign them to something.", 2, "Hear what they're assigned to.", 3, "Nothing.", 4, "What do you want to do?");
 if ($choice = 1) {
     if ($knight = 1) {
-        @vkq1_ghost_again_1;
+        ~chatnpc_specific("Commodore", vkq1_combat_commodore, "<p,neutral>The person on deck was thinking about fighting and she saw a seagull fly by. The person who saw clouds was at the helm.");
     } else if ($knight = 2) {
-        @vkq1_ghost_again_2;
+        ~chatnpc_specific("Korasi", vkq1_korasi_tkhq, "<p,neutral>Bernard saw the seaweed while he was on watch in the crow's nest. He wasn't thinking about a promotion or his sister.");
     } else if ($knight = 3) {
-        @vkq1_ghost_again_3;
+        ~chatnpc_specific("Diana", vkq1_combat_diana, "<p,neutral>The person thinking about lunch wasn't in the hold. The person in the hold saw the pest.");
     } else if ($knight = 4) {
-        @vkq1_ghost_again_4;
+        ~chatnpc_specific("Bernard", vkq1_combat_bernard, "<p,neutral>Ami was thinking about her sister while she was working in the rigging. Her sister, Diana, wasn't in the hold or at the helm.");
+    } else {
+        ~chatnpc_specific("Ami", vkq1_combat_ami, "<p,neutral>The Commodore was thinking about Jessika. He didn't see the shark or the seagull and he wasn't in the hold.");
     }
-    @vkq1_ghost_again_5;
+    @vkq1_ghost_menu($knight);
 } else if ($choice = 2) {
     ~vkq1_ghost_assign($knight);
 } else if ($choice = 3) {
     ~vkq1_ghost_readback($knight);
     ~vkq1_ghost_assign($knight);
 }
-
-[label,vkq1_ghost_again_1]
-~chatnpc_specific("Commodore", vkq1_combat_commodore, "<p,neutral>The person on deck was thinking about fighting and she saw a seagull fly by. The person who saw clouds was at the helm.");
-~vkq1_ghost_menu(1);
-[label,vkq1_ghost_again_2]
-~chatnpc_specific("Korasi", vkq1_korasi_tkhq, "<p,neutral>Bernard saw the seaweed while he was on watch in the crow's nest. He wasn't thinking about a promotion or his sister.");
-~vkq1_ghost_menu(2);
-[label,vkq1_ghost_again_3]
-~chatnpc_specific("Diana", vkq1_combat_diana, "<p,neutral>The person thinking about lunch wasn't in the hold. The person in the hold saw the pest.");
-~vkq1_ghost_menu(3);
-[label,vkq1_ghost_again_4]
-~chatnpc_specific("Bernard", vkq1_combat_bernard, "<p,neutral>Ami was thinking about her sister while she was working in the rigging. Her sister, Diana, wasn't in the hold or at the helm.");
-~vkq1_ghost_menu(4);
-[label,vkq1_ghost_again_5]
-~chatnpc_specific("Ami", vkq1_combat_ami, "<p,neutral>The Commodore was thinking about Jessika. He didn't see the shark or the seagull and he wasn't in the hold.");
-~vkq1_ghost_menu(5);
 
 [proc,vkq1_ghost_readback](int $knight)
 def_string $where = "nowhere";
@@ -335,7 +321,7 @@ p_telejump(region_getcoord(1, ^vkq1_ship_deck_x, ^vkq1_ship_deck_z));
 [ai_queue3,vkq1_pest_torcher_korasis]
 gosub(npc_death);
 if (npc_findhero = ^true) {
-    queue(vkq1_torcher_slain, 0);
+    queue(vkq1_torcher_slain, 0, 0);
 }
 
 [queue,vkq1_torcher_slain]
@@ -347,7 +333,7 @@ if (%vkq1_quest = ^vkq1_riddle_solved) {
 [ai_queue3,vkq1_pest_shifter_korasis]
 gosub(npc_death);
 if (npc_findhero = ^true) {
-    queue(vkq1_shifter_slain, 0);
+    queue(vkq1_shifter_slain, 0, 0);
 }
 
 [queue,vkq1_shifter_slain]
