@@ -1532,7 +1532,17 @@ fn op_on_level(
             continue;
         }
         tele(engine, client, at, level);
+        let p = engine.harness_player(client.pid);
+        let before = p.map(|p| (p.last_response, p.last_active, p.disconnected_at));
+        let start = engine.clock;
         let t = op_loc(engine, client, 1, loc, (x, z), &[]);
+        assert!(
+            engine.harness_player(client.pid).is_some(),
+            "gone at {loc} from {at:?}; {start}..{} {before:?} {:?} {:?}",
+            engine.clock,
+            t.messages,
+            t.texts
+        );
         if !t.messages.iter().any(|m| m == "I can't reach that!") {
             settle(engine, client, 4);
             return t;
