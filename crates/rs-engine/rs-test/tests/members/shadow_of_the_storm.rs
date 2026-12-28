@@ -893,3 +893,141 @@ fn reen_as_the_last_one_completes_the_gathering() {
         assert!(done);
     });
 }
+
+/// The final ritual (stage 120): the incantation backwards.
+const BACKWARDS: [i32; 5] = [4, 2, 5, 1, 3];
+
+fn nid_of(engine: &Engine, name: &str) -> Option<rs_util::Nid> {
+    let want = engine.cache.npcs.get_by_debugname(name).unwrap().id;
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.active && n.npc.uid.id() == want)
+        .map(|n| n.npc.uid.nid())
+}
+
+/// Chants backwards at stage 120: the player and the Agrith Naar it called.
+fn summon(engine: &mut Engine, name: &str) -> HarnessClient {
+    let mut client = at_the_circle(engine, name, 120);
+    engine.harness_add_xp(client.pid, HITPOINTS, 50_000_000);
+    chant(engine, &mut client, &BACKWARDS);
+    client
+}
+
+/// Attacks Agrith Naar (held at 1 life point) until it is gone, the player kept alive.
+fn slay(engine: &mut Engine, client: &mut HarnessClient, weapon: &str) {
+    put(engine, client, "worn", 3, weapon);
+    let nid = nid_of(engine, "agrith_naar").expect("Agrith Naar was called");
+    let hp = rs_pack::types::NpcStat::Hitpoints as usize;
+    for tick in 0..400 {
+        if nid_of(engine, "agrith_naar").is_none() {
+            break;
+        }
+        let Some(n) = engine.get_npc_mut(nid) else {
+            break;
+        };
+        let c = n.npc.pathing.coord;
+        let stats = &mut n.npc.stats.levels;
+        stats[hp] = stats[hp].min(1);
+        stats[rs_pack::types::NpcStat::Defence as usize] = 1;
+        life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+        if tick % 6 == 0 {
+            let near = [(-1i16, 0i16), (0, -1), (3, 0), (0, 3)]
+                .into_iter()
+                .map(|(dx, dz)| (c.x().wrapping_add_signed(dx), c.z().wrapping_add_signed(dz)))
+                .find(|&(ax, az)| walkable(ax, 0, az));
+            if let Some(at) = near {
+                engine.harness_telejump(client.pid, at.0, 0, at.1);
+            }
+            client.op_npc(2, nid);
+        }
+        engine.tick();
+        client.packets();
+    }
+    assert!(nid_of(engine, "agrith_naar").is_none(), "Agrith Naar dies");
+    settle(engine, client, 10);
+}
+
+/// The player's own order (not backwards) calls nobody at stage 120.
+#[test]
+fn the_forward_incantation_calls_no_demon() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_the_circle(engine, "agrith_forward", 120);
+        chant(engine, &mut client, &ORDER);
+        assert!(!npc_present(engine, "agrith_naar"));
+        assert!(npc_present(engine, "agrith_matthew"));
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 120);
+    });
+}
+
+/// Backwards: Agrith Naar appears, kills Matthew, and a kill with Silverlight gives stage 124.
+#[test]
+fn silverlight_slays_agrith_naar() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = summon(engine, "agrith_slayer");
+        assert!(npc_present(engine, "agrith_naar"), "called");
+        assert!(!npc_present(engine, "agrith_matthew"), "Matthew is dead");
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 120);
+        slay(engine, &mut client, "silverlight");
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 124);
+    });
+}
+
+/// A final blow without Silverlight equipped does not count.
+#[test]
+fn another_sword_does_not_end_it() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = summon(engine, "agrith_scimitar");
+        slay(engine, &mut client, "rune_scimitar");
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 120);
+    });
+}
+
+/// 2011 wiki: setting up a dwarf multicannon during the battle.
+#[test]
+fn no_cannon_against_agrith_naar() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = summon(engine, "agrith_cannon");
+        put(engine, &client, "inv", 1, "twpart1");
+        settle(engine, &mut client, 2);
+        let base = obj_id(engine, "twpart1");
+        client.if_button(1, BACKPACK, 1, base);
+        let said = converse(engine, &mut client, &[], 5);
+        assert!(
+            said.messages
+                .iter()
+                .any(|m| m.contains("Some kind of demonic magic prevents the cannon")),
+            "{:?}",
+            said.messages
+        );
+        assert_eq!(count(engine, &client, "inv", "twpart1"), 1);
+    });
+}
+
+/// With Protect from Magic up, Agrith Naar comes in to use melee.
+#[test]
+fn protect_from_magic_brings_him_in() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = summon(engine, "agrith_protector");
+        let nid = nid_of(engine, "agrith_naar").expect("called");
+        set_bit(engine, &client, "varplayerbit_5954", 1);
+        let c = engine.get_npc_mut(nid).unwrap().npc.pathing.coord;
+        // Seven tiles south of his south-west corner.
+        engine.harness_telejump(client.pid, c.x() + 1, 0, c.z() - 7);
+        for _ in 0..30 {
+            life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+            engine.tick();
+        }
+        client.packets();
+        let c = engine.get_npc_mut(nid).unwrap().npc.pathing.coord;
+        let p = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert!(p.z() + 1 >= c.z(), "he closed in: npc {c:?}, player {p:?}");
+    });
+}
