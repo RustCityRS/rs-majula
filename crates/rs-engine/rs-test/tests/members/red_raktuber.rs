@@ -106,7 +106,7 @@ fn no_errors(engine: &mut Engine) {
     assert!(errors.is_empty(), "no script errors: {errors:?}");
 }
 
-fn npc_nid(engine: &Engine, name: &str) -> (u16, u16, u16) {
+fn npc_nid(engine: &Engine, name: &str) -> (rs_util::Nid, u16, u16) {
     let want = *engine.cache.npcs.debugnames.get(name).unwrap();
     engine
         .npc_list
@@ -1047,7 +1047,7 @@ fn noodle_trades_an_id_card_for_a_favour() {
         assert_eq!(stage(engine, &client), NOODLE_ID);
         let t = talk_at(engine, &mut client, NOODLE, 1, &[]);
         says(&t, &["Use yer ID to git in"]);
-        inv_mut(engine, &client, "inv").remove_all(obj_id(engine, "peng_rak_id"));
+        inv_mut(engine, &client, "inv").delete(obj_id(engine, "peng_rak_id"), 28);
         let t = talk_at(engine, &mut client, NOODLE, 1, &[]);
         says(&t, &["Oi, you be mor' carful next time."]);
         assert_eq!(held(engine, &client, "inv", "peng_rak_id"), 1);
@@ -1091,7 +1091,7 @@ fn the_sorting_table_holds_the_telegram() {
         says(&t, &["I'd better get out of here and go show Larry what I've found."]);
         let t = use_loc(engine, &mut client, SORTING_TABLE, Some(AT_TABLE));
         says(&t, &["I already have the important telegram."]);
-        inv_mut(engine, &client, "inv").remove_all(obj_id(engine, "peng_rak_telegram"));
+        inv_mut(engine, &client, "inv").delete(obj_id(engine, "peng_rak_telegram"), 28);
         let t = use_loc(engine, &mut client, SORTING_TABLE, Some(AT_TABLE));
         says(&t, &["Good thing the penguins made copies of the telegram."]);
         assert_eq!(held(engine, &client, "inv", "peng_rak_telegram"), 1);
