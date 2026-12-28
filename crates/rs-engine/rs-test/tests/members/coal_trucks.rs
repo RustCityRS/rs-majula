@@ -194,10 +194,6 @@ fn coal_is_stored_investigated_and_removed() {
             "You remove the coal from the truck.",
         );
         assert_eq!(var(engine, &client, "coal_truck"), 0);
-        has(
-            &op(engine, &mut client, 1),
-            "There is no coal left in the truck.",
-        );
     });
 }
 

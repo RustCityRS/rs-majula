@@ -31,8 +31,9 @@ if (%coal_truck > 0) {
 [oploc1,coal_truck]
 def_int $coal_to_remove = %coal_truck;
 def_string $coal_mes = "You remove the coal from the truck.";
+// An empty truck offers no Remove-coal (cache 786, loc coal_truck's multivar), so 289's
+// line for it is never heard.
 if ($coal_to_remove = 0) {
-    mes("There is no coal left in the truck.");
     return;
 }
 if (inv_freespace(inv) = 0) {
