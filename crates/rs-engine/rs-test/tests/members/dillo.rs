@@ -128,6 +128,11 @@ fn talk(
 
 /// The quest-start window's Yes or No, and the lines that follow it.
 fn answer_start(engine: &mut Engine, client: &mut HarnessClient, com: i32) -> Conversation {
+    let open = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .is_interface_open(178);
+    assert!(open, "the quest-start window (quest_intro) is open");
     client.if_button(1, com, 0xFFFF, TypeId::NULL);
     converse(engine, client, &[], 120)
 }
@@ -158,7 +163,8 @@ fn declining_leaves_the_quest_unstarted() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = visitor(engine, "tzhaar_xil_tog", 0);
-        talk(engine, &mut client, nid, &["What has happened here?"]);
+        let t = talk(engine, &mut client, nid, &["What has happened here?"]);
+        assert!(t.said("We need to stabilise tunnels"), "said {:?}", t.texts);
         let t = answer_start(engine, &mut client, START_NO);
         assert!(t.said("That's a shame."), "said {:?}", t.texts);
         assert_eq!(stage(engine, &client), 0);
