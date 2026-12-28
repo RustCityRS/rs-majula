@@ -958,7 +958,8 @@ fn assign(engine: &mut Engine, client: &mut HarnessClient, from: (u16, u16), n: 
     settle(engine, client, 2);
     client.op_loc(2, from.0 - 8 + 5 + n, from.1 - 20 + 19, loc);
     let t = converse(engine, client, choices, 100);
-    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    assert!(t.unanswered.is_none(), "knight {n} {choices:?}: {:?} after {:?}", t.unanswered, t.texts);
+    no_script_errors(engine, &format!("knight {n} {choices:?}"));
 }
 
 #[test]
