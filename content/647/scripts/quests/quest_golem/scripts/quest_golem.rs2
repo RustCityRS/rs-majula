@@ -147,9 +147,8 @@ inv_del(inv, golem_mushroom, 1);
 if (last_useitem = pestle_and_mortar) @golem_make_ink;
 ~displaymessage(^dm_default);
 
-[opheldu,pestle_and_mortar]
-if (last_useitem = golem_mushroom) @golem_make_ink;
-~displaymessage(^dm_default);
+// No [opheldu,pestle_and_mortar]: the other way round comes to the mushroom's own trigger, and one here
+// would block every other ingredient used on the pestle (Lunar Diplomacy's suqah tooth, Herblore's).
 
 [label,golem_make_ink]
 inv_del(inv, golem_mushroom, 1);
