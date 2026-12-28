@@ -30,6 +30,9 @@ switch_int(%soulbane_prog) {
                 ~chatplayer("<p,shock>Oops.");
                 ~chatnpc("<p,angry>How could you say such a thing? Get away from me!");
         }
+    case ^souls_bane_complete :
+        // No line after completion is sourced.
+        return;
     case default :
         ~chatplayer("<p,neutral>Hi.");
         ~chatnpc("<p,sad>Have you discovered anything yet?");
@@ -80,7 +83,13 @@ if (%soulbane_prog = ^souls_bane_tolna_defeated & %soulbane_tolna_pres = 0) {
     ~soulbane_enter_tolna;
     return;
 }
-// Tolna is beaten (stage 6) and the quest is complete (13): no room to re-enter yet (surface finish and the dungeon are later parts).
+// After the quest the rope leads to the Dungeon of Tolna (l51_153), beside soulbane_rope_up
+// (33,31); the arrival tile is unsourced.
+if (%soulbane_prog = ^souls_bane_complete) {
+    p_telejump(0_51_153_33_30);
+    return;
+}
+// Stage 6 with Tolna already at the surface: the quest is finished by talking to him there.
 if (%soulbane_prog >= ^souls_bane_tolna_defeated) {
     return;
 }
