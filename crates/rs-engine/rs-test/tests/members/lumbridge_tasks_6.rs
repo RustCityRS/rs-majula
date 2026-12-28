@@ -9,6 +9,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::{BACKPACK, com};
+use rs_util::Nid;
 use rs_test::runner;
 use rs_test::talk::task_done;
 use rs_ver::TypeId;
@@ -536,7 +537,7 @@ fn wear(engine: &mut Engine, client: &mut HarnessClient, slot: u16, obj: &str) -
 }
 
 /// The npc `name` nearest the south-west of where `there` holds: its nid and tile.
-fn npc(engine: &Engine, name: &str, there: fn(u16, u16) -> bool) -> (u16, u16, u8, u16) {
+fn npc(engine: &Engine, name: &str, there: fn(u16, u16) -> bool) -> (Nid, u16, u8, u16) {
     let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
     engine
         .npc_list

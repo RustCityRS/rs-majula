@@ -11,6 +11,7 @@ use rs_inv::{Inventory, StackMode};
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::BACKPACK;
+use rs_util::Nid;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to, task_done};
 use rs_ver::TypeId;
@@ -53,7 +54,7 @@ fn beside(
     name: &str,
     npc: &str,
     items: &[(&str, u32)],
-) -> (HarnessClient, u16) {
+) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine
         .harness_login_returning_at(name, 3222, 3218)
@@ -94,7 +95,7 @@ fn talk(
     (talk, done)
 }
 
-fn use_on(engine: &Engine, client: &mut HarnessClient, obj: &str, nid: u16) {
+fn use_on(engine: &Engine, client: &mut HarnessClient, obj: &str, nid: Nid) {
     client.op_npc_t(nid, BACKPACK, 0, obj_id(engine, obj));
 }
 

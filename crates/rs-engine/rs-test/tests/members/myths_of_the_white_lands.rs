@@ -8,6 +8,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_util::Nid;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
 use std::sync::Mutex;
@@ -467,7 +468,7 @@ fn the_yetis_scream_throws_the_player_back_and_the_third_try_sets_the_hint() {
 }
 
 /// The npc id of the `motwl_stone` standing on the given tile of map square 31_89.
-fn stone_at(engine: &Engine, x: u16, z: u16) -> Option<u16> {
+fn stone_at(engine: &Engine, x: u16, z: u16) -> Option<Nid> {
     let id = engine.cache.npcs.get_by_debugname("motwl_stone").unwrap().id;
     engine
         .npc_list

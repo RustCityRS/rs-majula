@@ -8,6 +8,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::com;
+use rs_util::Nid;
 use rs_test::runner;
 use rs_test::server::settexts;
 use rs_test::talk::{Conversation, converse, talk_to, task_done};
@@ -27,7 +28,7 @@ fn tick_said(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<S
 }
 
 /// A player past the tutorial beside npc `npc`, and the npc.
-fn beside(engine: &mut Engine, name: &str, npc: &str) -> (HarnessClient, u16) {
+fn beside(engine: &mut Engine, name: &str, npc: &str) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine
         .harness_login_returning_at(name, 3222, 3218)
