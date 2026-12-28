@@ -1245,18 +1245,36 @@ fn the_brig_and_the_sabotage() {
             assert_eq!(held(engine, &client, "inv", &format!("peng_rak_tool_{tool}")), 1);
         }
         let before = engine.harness_player(client.pid).unwrap().stats.xp[THIEVING];
-        let start = engine.clock;
-        let t = click_loc(engine, &mut client, BRIG_DOOR, 0);
-        let Some(player) = engine.harness_player(client.pid) else {
-            panic!(
-                "logged out after {} ticks: {:?} {:?} {:?}",
-                engine.clock - start,
-                t.messages,
-                t.texts,
-                engine.script_errors.take()
-            );
-        };
-        let after = player.stats.xp[THIEVING];
+        let mut log = Vec::new();
+        let loc = *engine.cache.locs.debugnames.get(BRIG_DOOR.0).unwrap();
+        for (ax, az) in near_at(BRIG_DOOR.1, BRIG_DOOR.2, 0).into_iter().take(6) {
+            engine.harness_telejump(client.pid, ax, 0, az);
+            for i in 0..20 {
+                if i == 8 {
+                    client.op_loc(1, BRIG_DOOR.1, BRIG_DOOR.2, loc);
+                }
+                engine.tick();
+                let m = HarnessClient::game_messages(&client.packets());
+                let Some(p) = engine.harness_player(client.pid) else {
+                    log.push(format!("gone at {ax},{az} +{i} {m:?}"));
+                    break;
+                };
+                if i % 4 == 0 || i == 9 || !m.is_empty() {
+                    log.push(format!(
+                        "{ax},{az} +{i} r{} a{} q{} i{} d{:?} at {},{} bans{:?} {m:?}",
+                        engine.clock - p.last_response,
+                        engine.clock - p.last_active,
+                        p.logout_requested,
+                        p.logout_idle_requested,
+                        p.disconnected_at,
+                        p.pathing.coord.x(),
+                        p.pathing.coord.z(),
+                        engine.harness_rejected_requests(client.pid),
+                    ));
+                }
+            }
+        }
+        panic!("{}", log.join("\n"));
         assert_eq!(after - before, 1000, "100 Thieving experience");
 
         click_loc(engine, &mut client, PANEL, 0);
