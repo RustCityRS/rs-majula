@@ -98,15 +98,10 @@ fn talk_jorral(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]
     engine.harness_telejump(client.pid, x, 0, z - 1);
     settle(engine, client, 2);
     talk_to(client, nid);
-    let texts: Vec<String> = Vec::new();
     // The hub's menu is the first thing shown, so conversation reads from the first cycle.
     let more = converse(engine, client, choices, 400);
     assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
-    let mut t = Conversation::default();
-    t.texts = texts;
-    t.texts.extend(more.texts.iter().cloned());
-    t.messages = more.messages;
-    t
+    more
 }
 
 fn says(t: &Conversation, lines: &[&str]) {
