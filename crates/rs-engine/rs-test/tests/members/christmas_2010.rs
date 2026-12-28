@@ -735,25 +735,33 @@ fn room4() {
             let mut through = 0;
             for place in 0..4u16 {
                 let x = 2880 + west + 3 * place;
-                engine.harness_telejump(client.pid, x, 0, 5760 + z - 1);
-                ticks(engine, &mut client, 2);
-                click(
-                    engine,
-                    &mut client,
-                    "xmas10_ice_wall_hole",
-                    (x, 5760 + z),
-                    3,
-                );
-                // No fade: the jump comes at once.
-                assert_ne!(
-                    at(engine, &client),
-                    (x, 5760 + z - 1),
-                    "z {z} place {place}"
-                );
-                ticks(engine, &mut client, 9);
-                let right = bit(engine, &client, 8692 + i as u16);
-                let led = at(engine, &client) == (x, 5760 + z);
-                assert_eq!(led, right == i32::from(place) + 1, "z {z} place {place}");
+                let mut led = false;
+                let mut right = false;
+                // A wrong hole's random tile can be the hole's own tile: only that is tried again.
+                for _ in 0..5 {
+                    engine.harness_telejump(client.pid, x, 0, 5760 + z - 1);
+                    ticks(engine, &mut client, 2);
+                    click(
+                        engine,
+                        &mut client,
+                        "xmas10_ice_wall_hole",
+                        (x, 5760 + z),
+                        3,
+                    );
+                    // No fade: the jump comes at once.
+                    assert_ne!(
+                        at(engine, &client),
+                        (x, 5760 + z - 1),
+                        "z {z} place {place}"
+                    );
+                    ticks(engine, &mut client, 9);
+                    right = bit(engine, &client, 8692 + i as u16) == i32::from(place) + 1;
+                    led = at(engine, &client) == (x, 5760 + z);
+                    if right || !led {
+                        break;
+                    }
+                }
+                assert_eq!(led, right, "z {z} place {place}");
                 through += usize::from(led);
             }
             assert_eq!(through, 1, "z {z}");

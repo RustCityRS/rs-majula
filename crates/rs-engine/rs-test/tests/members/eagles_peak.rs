@@ -712,7 +712,17 @@ fn the_silver_feather_trail_and_the_kebbit() {
 
         // The opening: a level 13 kebbit attacks.
         stand_by(engine, &mut client, 2, OPENING);
-        op_loc1(engine, &mut client, "eaglepeak_kebbit_cavemid", OPENING);
+        // Looked for tick by tick: the player fights back and can beat it within a few ticks.
+        let loc = id(engine, "loc", "eaglepeak_kebbit_cavemid");
+        let mut p = ClientPacket::new();
+        p.p2_alt1(OPENING.1 as i32).p2_alt1(loc.int()).p1(0).p2_alt2(OPENING.0 as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+        for _ in 0..8 {
+            settle(engine, &mut client, 1);
+            if npc(engine, &client, "eaglepeak_uber_kebbit").is_some() {
+                break;
+            }
+        }
         let errors = engine.script_errors.take();
         let (nid, ..) = npc(engine, &client, "eaglepeak_uber_kebbit")
             .unwrap_or_else(|| panic!("the kebbit comes out (player at {:?}, errors {errors:?})", at(engine, &client)));
