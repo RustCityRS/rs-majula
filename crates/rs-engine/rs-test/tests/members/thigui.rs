@@ -8,6 +8,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client::oploc3::OpLoc3;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
 use rs_util::Nid;
@@ -26,9 +27,18 @@ const DUMMY: (u16, u16) = (4665, 5903);
 const CASE: (u16, u16) = (3203, 3151);
 const THIEVING: usize = 17;
 
-fn loc_op(engine: &mut Engine, client: &mut HarnessClient, op: u8, at: (u16, u16), name: &str) {
+/// OPLOC1, or the dummy's OPLOC3, which the harness's `op_loc` does not write.
+fn loc_op(engine: &mut Engine, client: &mut HarnessClient, op: u8, (x, z): (u16, u16), name: &str) {
     let loc = engine.cache.locs.get_by_debugname(name).unwrap().id;
-    client.op_loc(op, at.0, at.1, loc);
+    match op {
+        3 => client.send_msg(&OpLoc3 {
+            x,
+            z,
+            loc,
+            ctrl: false,
+        }),
+        _ => client.op_loc(op, x, z, loc),
+    }
 }
 
 fn set_thieving(engine: &mut Engine, client: &HarnessClient, level: u16) {
