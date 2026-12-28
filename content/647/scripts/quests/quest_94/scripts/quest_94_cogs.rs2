@@ -56,6 +56,15 @@ if (last_useitem = elem2_biggear) {
 [oplocu,elem2_wind_pin_low] @elem2_cog_use(2);
 [oplocu,elem2_wind_pin_left] @elem2_cog_use(3);
 
+// The low pin is a wall decoration on the high pin's blocked tile, so no walk reaches it: it and its
+// cogs answer from beside it, as the broken piping does (quest_94_water.rs2).
+[aplocu,elem2_wind_pin_low]
+if (distance(coord, loc_coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@elem2_cog_use(2);
+
 // Taking a cog back off its pin.
 [label,elem2_cog_take](int $pin, int $size)
 if (%elemental_quest_2_air_state = 1) {
@@ -91,6 +100,27 @@ mes($line);
 [oploc1,elem2_wind_cog_low_small] @elem2_cog_take(2, 1);
 [oploc1,elem2_wind_cog_low_medium] @elem2_cog_take(2, 2);
 [oploc1,elem2_wind_cog_low_large] @elem2_cog_take(2, 3);
+[aploc1,elem2_wind_cog_low_small]
+if (distance(coord, loc_coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@elem2_cog_take(2, 1);
+
+[aploc1,elem2_wind_cog_low_medium]
+if (distance(coord, loc_coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@elem2_cog_take(2, 2);
+
+[aploc1,elem2_wind_cog_low_large]
+if (distance(coord, loc_coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@elem2_cog_take(2, 3);
+
 [oploc1,elem2_wind_cog_left_small] @elem2_cog_take(3, 1);
 [oploc1,elem2_wind_cog_left_medium] @elem2_cog_take(3, 2);
 [oploc1,elem2_wind_cog_left_large] @elem2_cog_take(3, 3);

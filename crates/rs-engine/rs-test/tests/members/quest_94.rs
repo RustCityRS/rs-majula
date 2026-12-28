@@ -970,7 +970,8 @@ fn fan(engine: &Engine, client: &HarnessClient) -> i32 {
 }
 
 fn at_fan(engine: &mut Engine, client: &mut HarnessClient, loc: &str, at: (u16, u16)) -> Conversation {
-    if loc.starts_with("elem2_wind_pin") {
+    // The low pin is a wall decoration on the high pin's blocked tile: it is worked from beside it.
+    if loc.starts_with("elem2_wind_pin") && loc != "elem2_wind_pin_low_multi" {
         stand_in_reach(engine, client, at, TANK_LEVEL, pin_shape(loc));
     } else {
         stand_by(engine, client, at, TANK_LEVEL);
@@ -989,7 +990,11 @@ fn pin_shape(pin: &str) -> (u8, u8, u8, i8) {
 }
 
 fn on_pin(engine: &mut Engine, client: &mut HarnessClient, obj: &str, pin: &str, at: (u16, u16)) -> Conversation {
-    stand_in_reach(engine, client, at, TANK_LEVEL, pin_shape(pin));
+    if pin == "elem2_wind_pin_low_multi" {
+        stand_by(engine, client, at, TANK_LEVEL);
+    } else {
+        stand_in_reach(engine, client, at, TANK_LEVEL, pin_shape(pin));
+    }
     use_on(engine, client, obj, pin, at, 6)
 }
 
@@ -1050,6 +1055,10 @@ fn the_cogs_start_the_fan_and_give_the_primed_bar() {
         assert!(said(&t, "You place the medium-sized cog on the shaft."), "{:?}", t.messages);
         let t = on_pin(engine, &mut client, "elem2_biggear", "elem2_wind_pin_left_multi", PIN_LEFT);
         assert!(said(&t, "You place the big cog on the shaft."), "{:?}", t.messages);
+        // The low cog comes off again from beside the machine.
+        let t = at_fan(engine, &mut client, "elem2_wind_pin_low_multi", PIN_LOW);
+        assert!(said(&t, "You take the medium-sized cog."), "{:?}", t.messages);
+        on_pin(engine, &mut client, "elem2_medgear", "elem2_wind_pin_low_multi", PIN_LOW);
         assert_eq!((cog(engine, &client, 1), cog(engine, &client, 2), cog(engine, &client, 3)), (1, 2, 3));
 
         // The blue bar waits at the cogs; the fan blows; stopping it primes the bar.
