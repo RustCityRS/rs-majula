@@ -72,6 +72,9 @@ switch_int (calc($a * 10 + $b)) {
 [proc,swept_solved]()(boolean)
 return(%swept_chamber_a = 0 & %swept_chamber_b = 1 & %swept_chamber_c = 2 & %swept_chamber_d = 6 & %swept_chamber_e = 5 & %swept_chamber_f = 4 & %swept_chamber_g = 3);
 
+[proc,swept_at_start]()(boolean)
+return(%swept_chamber_a = 0 & %swept_chamber_b = 1 & %swept_chamber_c = 2 & %swept_chamber_d = 3 & %swept_chamber_e = 5 & %swept_chamber_f = 6 & %swept_chamber_g = 4 & %swept_puzzle2_info = 0);
+
 // Takes any carried creature out of the pack.
 [proc,swept_drop_carried]
 def_int $i = 1;
@@ -222,10 +225,11 @@ if (%swept_puzzle2 = 1) {
     return;
 }
 ~chatnpc("<p,quiz>So, what do you want then?");
-// No source found: the menu's nesting, and the wording of the option restoring the start arrangement.
+// No source found: the menu's nesting. The restoring option and its lines are T's (runescape.wiki
+// revision 36832283).
 def_int $option;
 if (inv_total(inv, swept_slate) > 0) {
-    $option = ~p_choice5("Who are you and what are you doing in Betty's basement?", 1, "What is this place?", 2, "No need to be rude!", 3, "I need to retrieve Betty's wand.", 4, "Please put the creatures back as they were.", 5);
+    $option = ~p_choice5("Who are you and what are you doing in Betty's basement?", 1, "What is this place?", 2, "No need to be rude!", 3, "I need to retrieve Betty's wand.", 4, "Could you return the creatures to their original arrangement?", 5);
 } else {
     $option = ~p_choice4("Who are you and what are you doing in Betty's basement?", 1, "What is this place?", 2, "No need to be rude!", 3, "I need to retrieve Betty's wand.", 4);
 }
@@ -270,8 +274,14 @@ switch_int ($option) {
         }
         ~chatplayer("<p,happy>Okay, thanks.");
     case 5 :
-        // No source found: Lottie's words on restoring the arrangement.
+        if (~swept_at_start = true) {
+            ~chatnpc("<p,neutral>They're exactly how they were when you first came downstairs!");
+            return;
+        }
+        ~chatnpc("<p,happy>Of course! Give me just a second.");
         ~swept_drop_carried;
         ~swept_start_chambers;
         %swept_puzzle2_chest = 0;
+        ~chatnpc("<p,happy>There you go.");
+        ~chatplayer("<p,happy>Thanks.");
 }
