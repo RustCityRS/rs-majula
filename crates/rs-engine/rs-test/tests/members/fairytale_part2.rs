@@ -12,6 +12,7 @@ use rs_pack::types::NpcStat;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -100,7 +101,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32, check: i32) -> HarnessClie
     client
 }
 
-fn spawn_of(engine: &Engine, name: &str) -> (u16, u8, u16, u16) {
+fn spawn_of(engine: &Engine, name: &str) -> (Nid, u8, u16, u16) {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -119,7 +120,7 @@ fn spawn_of(engine: &Engine, name: &str) -> (u16, u8, u16, u16) {
         .unwrap_or_else(|| panic!("{name} is spawned"))
 }
 
-fn go_beside(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> u16 {
+fn go_beside(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
     let (nid, level, x, z) = spawn_of(engine, name);
     let (sx, sz) = beside(x, level, z);
     engine.harness_telejump(client.pid, sx, level, sz);
