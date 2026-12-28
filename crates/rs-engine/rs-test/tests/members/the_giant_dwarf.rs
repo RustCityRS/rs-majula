@@ -749,3 +749,163 @@ fn boots_fit_for_a_king_from_saro_to_riki() {
         no_script_errors(engine, "boots fit for a king");
     });
 }
+
+const SMITHING: usize = 13;
+const RIKI: &str = "dwarf_city_shop_sculpture_model_multi";
+
+/// Teleports beside the nearest spawn of `name`.
+fn go(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
+    let nid = npc_near(engine, client, name);
+    let c = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.nid() == nid)
+        .unwrap()
+        .npc
+        .pathing
+        .coord;
+    let (x, z) = beside(c.x(), c.z());
+    engine.harness_telejump(client.pid, x, 0, z);
+    settle(engine, client, 3);
+}
+
+fn use_on_obj(engine: &mut Engine, client: &mut HarnessClient, used: &str, target: &str) -> Conversation {
+    let (us, ts) = (slot_of(engine, client, used), slot_of(engine, client, target));
+    let (u, t) = (id(engine, "obj", used), id(engine, "obj", target));
+    client.if_button_t(BACKPACK, us as u16, u, BACKPACK, ts as u16, t);
+    converse(engine, client, &[], 60)
+}
+
+fn wield(engine: &mut Engine, client: &mut HarnessClient, obj: &str) -> Conversation {
+    let slot = slot_of(engine, client, obj);
+    let o = id(engine, "obj", obj);
+    client.if_button(1, BACKPACK, slot as u16, o);
+    converse(engine, client, &[], 60)
+}
+
+fn drop_all(engine: &mut Engine, client: &HarnessClient) {
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let inv = engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap();
+    inv.clear();
+}
+
+const PARTICULAR: &str = "Yes, I'm looking for a particular battleaxe.";
+const FOR_BLASIDAR: &str = "Blasidar the sculptor needs it for his statue.";
+const REPAIR: &str = "Perhaps I can repair the axe?";
+const ANCIENT: &str = "Can you help me with this ancient axe?";
+
+#[test]
+fn an_axe_fit_for_a_king_by_the_librarian_and_reldo() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "gd_axe", ERRANDS, LIBRARIAN);
+
+        go(engine, &mut client, "dwarf_city_shop_weapons");
+        let t = talk(engine, &mut client, "dwarf_city_shop_weapons", &[PARTICULAR, FOR_BLASIDAR, REPAIR]);
+        says(&t, &["Welcome, human, to the Quality Weapons Shop!", "Perhaps the librarian, just due east of here"]);
+        assert_eq!(held(engine, &client, "dwarf_battleaxe_old"), 1);
+        let t = wield(engine, &mut client, "dwarf_battleaxe_old");
+        says(&t, &["it's almost a museum piece!"]);
+
+        give(engine, &client, "uncut_sapphire", 1);
+        let t = use_on_obj(engine, &mut client, "uncut_sapphire", "dwarf_battleaxe_old");
+        says(&t, &["This sapphire must be cut"]);
+        give(engine, &client, "sapphire", 1);
+        let t = use_on_obj(engine, &mut client, "sapphire", "dwarf_battleaxe_old");
+        says(&t, &["You need three sapphires"]);
+        give(engine, &client, "sapphire", 1);
+        give(engine, &client, "sapphire", 1);
+        let t = use_on_obj(engine, &mut client, "sapphire", "dwarf_battleaxe_old");
+        says(&t, &["You take three of your sapphires"]);
+        assert_eq!(held(engine, &client, "sapphire"), 0);
+        assert_eq!(held(engine, &client, "dwarf_battleaxe_sapphires"), 1);
+
+        go(engine, &mut client, "dwarf_city_librarian");
+        let t = talk(engine, &mut client, "dwarf_city_librarian", &["Can you help me find an Imcando dwarf?"]);
+        says(&t, &["Tell him Hugi the librarian sent you"]);
+
+        go(engine, &mut client, "reldo");
+        let t = talk(engine, &mut client, "reldo", &["Hugi suggested I speak to you about Imcando dwarves."]);
+        says(&t, &["They REALLY like redberry pie."]);
+
+        go(engine, &mut client, "thurgo");
+        give(engine, &client, "redberry_pie", 1);
+        let t = talk(engine, &mut client, "thurgo", &["Would you like some redberry pie?"]);
+        says(&t, &["THAT was a good pie!"]);
+        assert_eq!(held(engine, &client, "redberry_pie"), 0);
+
+        let t = talk(engine, &mut client, "thurgo", &[ANCIENT]);
+        says(&t, &["Can you get me one bar of iron?"]);
+        let t = talk(engine, &mut client, "thurgo", &[ANCIENT]);
+        says(&t, &["Did you get me a bar of iron?"]);
+        give(engine, &client, "iron_bar", 1);
+        let t = talk(engine, &mut client, "thurgo", &[ANCIENT, "Explore the area before returning."]);
+        says(&t, &["good as new."]);
+        assert_eq!(held(engine, &client, "iron_bar"), 0);
+        assert_eq!(held(engine, &client, "dwarf_battleaxe_sapphires"), 0);
+        assert_eq!(held(engine, &client, "dwarf_battleaxe_new"), 1);
+        let t = wield(engine, &mut client, "dwarf_battleaxe_new");
+        says(&t, &["I went through all this trouble"]);
+
+        go(engine, &mut client, "dwarf_city_shop_sculpture");
+        let t = talk(engine, &mut client, "dwarf_city_shop_sculpture", &[]);
+        says(&t, &["Good job! Riki is your man"]);
+        go(engine, &mut client, RIKI);
+        let t = use_on_npc(engine, &mut client, "dwarf_battleaxe_new", RIKI);
+        says(&t, &["And finally, I have this battleaxe for you!"]);
+        assert_eq!(held(engine, &client, "dwarf_battleaxe_new"), 0);
+        assert_eq!((varp(engine, &client) >> 11) & 0x7 & 4, 4, "axe");
+        no_script_errors(engine, "an axe fit for a king");
+    });
+}
+
+#[test]
+fn a_knight_needs_no_pie_and_a_lost_axe_comes_back() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "gd_axe_ks", ERRANDS, LIBRARIAN);
+        let squire = id(engine, "varp", "squire");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(squire.g2(), VarValue::Int(7));
+        engine.harness_player_mut(client.pid).unwrap().stats.base_levels[SMITHING] = 99;
+
+        go(engine, &mut client, "dwarf_city_shop_weapons");
+        let t = talk(engine, &mut client, "dwarf_city_shop_weapons", &[PARTICULAR, FOR_BLASIDAR, REPAIR]);
+        says(&t, &["Clearly you are a master smith", "I know where I can find an Imcando dwarf!"]);
+        drop_all(engine, &client);
+        let t = talk(engine, &mut client, "dwarf_city_shop_weapons", &[PARTICULAR]);
+        says(&t, &["At least you are honest"]);
+        assert_eq!(held(engine, &client, "dwarf_battleaxe_old"), 1);
+
+        go(engine, &mut client, "thurgo");
+        give(engine, &client, "iron_bar", 1);
+        let t = talk(engine, &mut client, "thurgo", &[ANCIENT, "Return to Keldagrim immediately."]);
+        says(&t, &["You make excellent redberry pies", "probably some sapphires that are missing"]);
+        assert_eq!(held(engine, &client, "dwarf_battleaxe_sharpened"), 1);
+        settle(engine, &mut client, 10);
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x(), c.z()), (2888, 10225), "back in Keldagrim");
+
+        drop_all(engine, &client);
+        go(engine, &mut client, "thurgo");
+        let t = talk(engine, &mut client, "thurgo", &[]);
+        says(&t, &["I did find something washed up on the beach"]);
+        assert_eq!(held(engine, &client, "dwarf_battleaxe_sharpened"), 1);
+        give(engine, &client, "sapphire", 1);
+        give(engine, &client, "sapphire", 1);
+        give(engine, &client, "sapphire", 1);
+        use_on_obj(engine, &mut client, "sapphire", "dwarf_battleaxe_sharpened");
+        assert_eq!(held(engine, &client, "dwarf_battleaxe_new"), 1);
+        no_script_errors(engine, "a knight's axe");
+    });
+}
