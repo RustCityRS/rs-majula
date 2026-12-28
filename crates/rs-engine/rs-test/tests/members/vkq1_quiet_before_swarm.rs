@@ -859,8 +859,16 @@ fn booth(
 ) -> Conversation {
     let (name, x) = if far_end { ("vkq1_bridge_tollbooth_mirror", 5) } else { ("vkq1_bridge_tollbooth", 13) };
     let loc = engine.cache.locs.get_by_debugname(name).expect("the booth").id;
+    settle(engine, client, 3);
+    let at = |engine: &Engine, client: &HarnessClient| {
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        (c.x() as i32 - origin.0 as i32, c.z() as i32 - origin.1 as i32)
+    };
+    let before = at(engine, client);
     client.op_loc(1, origin.0 + x, origin.1 + 9, loc);
     let t = converse(engine, client, choices, 400);
+    let after = at(engine, client);
+    assert!(!t.messages.is_empty(), "no answer from {name}: player {before:?} then {after:?}, errors {:?}", engine.script_errors.take());
     assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
     t
 }
