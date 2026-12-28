@@ -317,6 +317,34 @@ fn reach(
     panic!("{loc} at {tile:?} on level {level} was never reached");
 }
 
+/// An op on a loc that moves the player and says nothing (the canoe, the cave mouths), from each
+/// tile about it in turn until it is reached. Not [`reach`]: the music name sent on arriving
+/// would be read as a box, and the wait for it would idle the client out.
+fn travel(engine: &mut Engine, client: &mut HarnessClient, loc: &str, tile: (u16, u16), level: u8) {
+    let loc_id = id(engine, "loc", loc);
+    for at in about(tile, level) {
+        tele(engine, client, at, level);
+        let mut p = ClientPacket::new();
+        p.p2_alt1(tile.1 as i32)
+            .p2_alt1(loc_id.int())
+            .p1(0)
+            .p2_alt2(tile.0 as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+        let mut reached = true;
+        for _ in 0..16 {
+            client.send(ClientProt::NoTimeout, &[]);
+            engine.tick();
+            reached &= HarnessClient::game_messages(&client.packets())
+                .iter()
+                .all(|(_, m)| m != "I can't reach that!");
+        }
+        if reached {
+            return;
+        }
+    }
+    panic!("{loc} at {tile:?} on level {level} was never reached");
+}
+
 /// Erjolf outside the cave: with the skills, "Accept Quest" and keeping the secret starts the
 /// quest.
 #[test]
@@ -900,45 +928,38 @@ fn jhallan_is_led_to_a_new_resting_place() {
         assert_eq!(stage(engine, &client), 190);
         assert_eq!((var(engine, &client, "mah1_perm2") >> 8) & 3, 2);
 
-        reach(engine, &mut client, "mah1_canoe_multi", CANOE, 0);
-        settle(engine, &mut client, 10);
+        travel(engine, &mut client, "mah1_canoe_multi", CANOE, 0);
         assert_eq!(coord(engine, &client), CANOE_LANDING);
-        reach(engine, &mut client, "mah1_return_canoe", RETURN_CANOE, 0);
-        settle(engine, &mut client, 10);
+        travel(engine, &mut client, "mah1_return_canoe", RETURN_CANOE, 0);
         assert_eq!(coord(engine, &client), CANOE_HOME);
-        reach(engine, &mut client, "mah1_canoe_multi", CANOE, 0);
-        settle(engine, &mut client, 10);
+        travel(engine, &mut client, "mah1_canoe_multi", CANOE, 0);
         assert_eq!(coord(engine, &client), CANOE_LANDING);
 
-        reach(
+        travel(
             engine,
             &mut client,
             "mah1_burial_cave_entrance",
             BURIAL_ENTRANCE,
             0,
         );
-        settle(engine, &mut client, 5);
         assert_eq!(coord(engine, &client), BENEATH);
-        reach(
-            engine,
-            &mut client,
-            "mah1_burial_cave_exit",
-            BURIAL_EXIT,
-            0,
-        );
-        settle(engine, &mut client, 5);
+        travel(engine, &mut client, "mah1_burial_cave_exit", BURIAL_EXIT, 0);
         assert_eq!(coord(engine, &client), OUTSIDE_BURIAL);
-        reach(
+        travel(
             engine,
             &mut client,
             "mah1_burial_cave_entrance",
             BURIAL_ENTRANCE,
             0,
         );
-        settle(engine, &mut client, 5);
         assert_eq!(jhallans_from(engine, JHALLAN_MIDDLE), vec![0]);
 
-        tele(engine, &mut client, (JHALLAN_MIDDLE.0, JHALLAN_MIDDLE.1 + 2), 0);
+        tele(
+            engine,
+            &mut client,
+            (JHALLAN_MIDDLE.0, JHALLAN_MIDDLE.1 + 2),
+            0,
+        );
         let t = talk_near(engine, &mut client, "jhallan", &[FOLLOW_ME]);
         says(
             &t,
