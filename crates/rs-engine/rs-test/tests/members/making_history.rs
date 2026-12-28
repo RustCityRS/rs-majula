@@ -66,7 +66,8 @@ fn login(engine: &mut Engine, name: &str, prereqs: bool, raw: i32) -> HarnessCli
     let mut client = engine.harness_login_returning(name).expect("login");
     settle(engine, &mut client, 10);
     if prereqs {
-        set_raw(engine, &client, "haunted", 3);
+        // The Restless Ghost.
+        set_raw(engine, &client, "prieststart", 5);
         set_raw(engine, &client, "priestperil", 60);
     }
     set_raw(engine, &client, "makinghistory", raw);
@@ -893,6 +894,89 @@ fn jorral_takes_the_kings_letter_and_the_quest_ends() {
         assert!(varp_qp(engine, &client) - qp >= 3, "the quest points include the 3");
         assert_eq!(xp(engine, &client, CRAFTING) - crafting, 10000, "1000 Crafting xp");
         assert_eq!(xp(engine, &client, PRAYER) - prayer, 10000, "1000 Prayer xp");
+        no_errors(engine);
+    });
+}
+
+// Part 7: after the quest, and the museum (cache 786's map n38_52).
+
+/// `makinghistory_droalak_pres` (bit 14) and `makinghistory_objloc` (bit 20).
+const DROALAK_PRES: i32 = 1 << 14;
+const OBJLOC: i32 = 1 << 20;
+
+/// Studies a museum loc from the tile north of it and answers what it asks.
+fn study(engine: &mut Engine, client: &mut HarnessClient, loc: &str, at: (u16, u8, u16), choices: &[&str]) -> Conversation {
+    let want = engine
+        .cache
+        .locs
+        .get_by_debugname(loc)
+        .unwrap_or_else(|| panic!("no loc {loc}"))
+        .id;
+    let (x, level, z) = at;
+    engine.harness_telejump(client.pid, x, level, z + 1);
+    settle(engine, client, 3);
+    client.op_loc(1, x, z, want);
+    converse(engine, client, choices, 100)
+}
+
+#[test]
+fn delivery_puts_the_displays_up() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let start = STARTED | (TRADER_REPLY << 3) | (WARR_DONE << 6) | (GHOST_DONE << 9);
+        let mut client = login(engine, "mh_displays", true, start);
+        give(engine, &client, 0, "makinghistory_letter2");
+        talk_jorral(engine, &mut client, &[]);
+        settle(engine, &mut client, 6);
+        assert_eq!(raw(engine, &client) & OBJLOC, OBJLOC, "the displays are up");
+        let t = talk_jorral(engine, &mut client, &[]);
+        says(&t, &["How's the outpost?", "Feel free to browse the room next door!"]);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn droalak_hears_how_it_went_and_fades() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_rest", true, COMPLETE | OBJLOC);
+        wear_ghostspeak(engine, &client);
+        let t = talk_ghost(engine, &mut client, "makinghistory_droalak_multi", &[]);
+        says(
+            &t,
+            &[
+                "I have delivered the scroll; you can rest in peace now.",
+                "Thanks for telling me! I've been waiting for ages!",
+                "Bye!",
+            ],
+        );
+        assert_eq!(raw(engine, &client) & DROALAK_PRES, DROALAK_PRES, "Droalak has faded");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_museum_can_be_studied() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_museum", true, COMPLETE | OBJLOC);
+        let bookcase = (2434, 0, 3344);
+        for (book, line) in [
+            ("The History of the Outpost.", "Approximately 140"),
+            ("The Times of Lathas.", "You pick up a new looking book"),
+            ("The Mysterious Adventurer.", "Word is spreading"),
+        ] {
+            let t = study(engine, &mut client, "makinghistory_bookcase_multiloc", bookcase, &[book]);
+            says(&t, &[line]);
+        }
+        for (loc, at, line) in [
+            ("makinghistory_shield_display_multiloc", (2437, 0, 3344), "a giant shield"),
+            ("makinghistory_large_display1_multiloc", (2435, 0, 3343), "The helm worn by Wally"),
+            ("makinghistory_large_display2_multiloc", (2434, 1, 3349), "flag of Saradomin"),
+        ] {
+            let t = study(engine, &mut client, loc, at, &[]);
+            says(&t, &[line]);
+        }
         no_errors(engine);
     });
 }
