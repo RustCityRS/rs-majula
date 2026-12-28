@@ -922,7 +922,7 @@ fn asked_for(engine: &Engine, t: &Conversation) -> (&'static str, u32) {
     let line = t
         .texts
         .iter()
-        .map(|(_, s)| s.replace("<br>", " ").replace('|', " "))
+        .map(|s| s.replace("<br>", " ").replace('|', " "))
         .find(|s| s.contains("We need "))
         .unwrap_or_else(|| panic!("a task; {:?}", t.texts));
     let rest = line.split("We need ").nth(1).unwrap();
