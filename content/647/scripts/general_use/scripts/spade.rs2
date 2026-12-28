@@ -28,6 +28,10 @@ if (coord = 0_59_55_27_10) {
 if (inzone(0_32_60_28_18, 0_32_60_32_24, coord) = true & %lunar_quest_main >= ^lunar_staff_given & %lunar_quest_main < ^lunar_prep_done) {
     if (inv_total(inv, lunar_ring) = 0 & calc(%lunar_quest5 & ^lunar_gave_ring) = 0) @lunar_dig_ring;
 }
+// Making History: the enchanted key's chest (quest_making_history/scripts/making_history_key.rs2)
+if (%makinghistory_trader_prog = ^making_history_trader_key & distance(coord, 0_38_49_10_3) <= 4) {
+    @making_history_dig;
+}
 
 // Everything else
 p_arrivedelay;
