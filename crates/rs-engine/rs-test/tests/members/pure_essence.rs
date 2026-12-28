@@ -76,7 +76,7 @@ fn total(engine: &Engine, pid: Pid, name: &str) -> i32 {
     player.invs.get(&inv).unwrap().total(id) as i32
 }
 
-fn set_level(engine: &mut Engine, pid: Pid, stat: usize, level: u8) {
+fn set_level(engine: &mut Engine, pid: Pid, stat: usize, level: u16) {
     let player = engine.harness_player_mut(pid).unwrap();
     player.stats.levels[stat] = level;
     player.stats.base_levels[stat] = level;
@@ -96,7 +96,7 @@ fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: u32) -> Vec<Strin
 }
 
 /// The first essence a player of this Mining level gets from the rock.
-fn mine_at(engine: &mut Engine, name: &str, level: u8) -> (i32, i32) {
+fn mine_at(engine: &mut Engine, name: &str, level: u16) -> (i32, i32) {
     let rock = loc(engine, "blankrunestone");
     let mut client = player_at(engine, name, BY_ROCK);
     set_level(engine, client.pid, MINING, level);
