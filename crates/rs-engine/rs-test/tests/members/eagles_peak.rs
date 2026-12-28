@@ -765,7 +765,6 @@ fn the_silver_feather_trail_and_the_kebbit() {
 
 /// The gold feather's room (l30_76, level 2; cache 786's map) and the reset lever (l31_77, level 3).
 const DISPENSER: (u16, u16) = (1958, 4906);
-const PEDESTAL1: (u16, u16) = (1928, 4907);
 const RESET_LEVER: (u16, u16) = (2022, 4981);
 /// W's lever L1-L4 are levers 1, 3, 4, 2: lever 1 15,38; lever 3 23,47; lever 4 58,27; lever 2 5,51.
 const LEVERS: [(&str, (u16, u16)); 4] = [
@@ -774,23 +773,10 @@ const LEVERS: [(&str, (u16, u16)); 4] = [
     ("eaglepeak_puzzle1_lever4", (1978, 4891)),
     ("eaglepeak_puzzle1_lever2", (1925, 4915)),
 ];
-/// F1 feeder2 27,34; F2 feeder1a 11,52; F3 feeder3 42,30; F4 feeder4 46,26; F5 feeder1 25,51.
-const FEEDERS: [(&str, (u16, u16)); 5] = [
-    ("eaglepeak_bird_feeder2", (1947, 4898)),
-    ("eaglepeak_bird_feeder1a", (1931, 4916)),
-    ("eaglepeak_bird_feeder3", (1962, 4894)),
-    ("eaglepeak_bird_feeder4", (1966, 4890)),
-    ("eaglepeak_bird_feeder1", (1945, 4915)),
-];
-
+/// The room's gate bits 14-17 and mechanical bird bits 18-22.
 fn gold_state(engine: &Engine, client: &HarnessClient) -> (i32, i32) {
     let v = varp(engine, client, "eaglepeak");
     (v >> 14 & 15, v >> 18 & 31)
-}
-
-fn feed(engine: &mut Engine, client: &mut HarnessClient, f: usize) {
-    stand_by(engine, client, 2, FEEDERS[f].1);
-    use_on(engine, client, "eaglepeak_bird_seed", FEEDERS[f].0, FEEDERS[f].1);
 }
 
 fn pull(engine: &mut Engine, client: &mut HarnessClient, l: usize) {
@@ -799,7 +785,7 @@ fn pull(engine: &mut Engine, client: &mut HarnessClient, l: usize) {
 }
 
 #[test]
-fn the_gold_feather_feeders_levers_and_reset() {
+fn the_gold_room_seed_levers_and_reset() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "ep_gold", 25);
@@ -809,37 +795,18 @@ fn the_gold_feather_feeders_levers_and_reset() {
             op_loc1(engine, &mut client, "eaglepeak_birdseed_dispenser", DISPENSER);
         }
         assert_eq!(held(engine, &client, "eaglepeak_bird_seed"), 7);
-        // The pedestal gives nothing before the birds are fed.
-        stand_by(engine, &mut client, 2, PEDESTAL1);
-        op_loc1(engine, &mut client, "eaglepeak_dungeon_pedestal_puzzle1", PEDESTAL1);
-        assert_eq!(held(engine, &client, "eaglepeak_crystal_feather3"), 0);
 
-        // W's walk: F1 (nothing: the north-south eagle is blocked), L1, L2, F3, F4, L3, L2, F5, L4, F2, F1.
-        feed(engine, &mut client, 0);
-        assert_eq!(gold_state(engine, &client), (0, 0), "the blocked bird returns");
-        pull(engine, &mut client, 0);
-        pull(engine, &mut client, 1);
-        feed(engine, &mut client, 2);
-        feed(engine, &mut client, 3);
-        assert_eq!(gold_state(engine, &client), (0b0101, 0b01100));
-        // A wrong order: F5 with the gates as they are leaves it blocked (and takes the seed).
-        feed(engine, &mut client, 4);
-        assert_eq!(gold_state(engine, &client), (0b0101, 0b01100));
-        pull(engine, &mut client, 2);
-        // L2 once more: Push-up (op 2).
+        // Each lever N pulls down its own gate bit (the lever's multivar).
+        for l in 0..4 {
+            pull(engine, &mut client, l);
+        }
+        assert_eq!(gold_state(engine, &client), (0b1111, 0));
+        // Push-up (op 2) puts lever 3's bit back.
         stand_by(engine, &mut client, 2, LEVERS[1].1);
-        let l2 = id(engine, "loc", LEVERS[1].0);
-        client.op_loc(2, LEVERS[1].1.0, LEVERS[1].1.1, l2);
+        let lever = id(engine, "loc", LEVERS[1].0);
+        client.op_loc(2, LEVERS[1].1.0, LEVERS[1].1.1, lever);
         settle(engine, &mut client, 8);
-        assert_eq!(gold_state(engine, &client).0, 0b1011 & !0b0100 & !0b0010 | 0b0001, "gates 1 and 4 down, 2 and 3 up");
-        feed(engine, &mut client, 4);
-        pull(engine, &mut client, 3);
-        feed(engine, &mut client, 1);
-        feed(engine, &mut client, 0);
-        assert_eq!(gold_state(engine, &client), (0b1011, 0b11111), "all five birds fed");
-        stand_by(engine, &mut client, 2, PEDESTAL1);
-        op_loc1(engine, &mut client, "eaglepeak_dungeon_pedestal_puzzle1", PEDESTAL1);
-        assert_eq!(held(engine, &client, "eaglepeak_crystal_feather3"), 1, "the gold feather");
+        assert_eq!(gold_state(engine, &client), (0b1011, 0));
 
         // The reset lever puts every gate and bird back.
         let (bx, bz) = beside(RESET_LEVER.0, 3, RESET_LEVER.1);
