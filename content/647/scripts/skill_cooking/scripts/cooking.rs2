@@ -18,6 +18,9 @@ if(oc_param(last_useitem, unlit_arrow) = ^true) { // might not work on every fir
 //not sure if this is used
 p_arrivedelay();
 // special cases
+if($uncooked_item = hundred_pirate_raw_fishcake) {
+    @rfd_cook_fishcake;
+}
 if($uncooked_item = tbwt_jogre_bones_marinated_in_karambwanji | $uncooked_item = tbwt_burnt_jogre_bones_marinated_in_karambwanji) {
     ~mesbox("The jogre bones are already marinated!|They don't need any more cooking.");
     return;

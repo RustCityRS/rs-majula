@@ -409,6 +409,9 @@ if (%zogre = ^zogre_complete) {
 if (%mah4_main = ^senntisten_complete) {
     $questpoints = add($questpoints, ^senntisten_questpoints);
 }
+if (%hundred_pirate_quest_var = ^rfd_pete_complete) {
+    $questpoints = add($questpoints, ^rfd_pete_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
