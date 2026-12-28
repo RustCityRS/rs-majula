@@ -473,7 +473,7 @@ fn the_journal_lists_the_three_items_then_the_enchanted_amulet() {
 
 // ---- Part 2: the flag, the old man's key, the chest and the map ----
 
-const FLAG_TARGET: u16 = 2170;
+const FLAG_TARGET: u16 = 2148;
 const FLAG_DYED: u16 = 2171;
 const TOYBOAT_SHIFT: i32 = 24;
 const WRECK_X: u16 = 3584;

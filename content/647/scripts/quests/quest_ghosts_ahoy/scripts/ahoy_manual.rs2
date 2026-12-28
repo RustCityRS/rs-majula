@@ -8,7 +8,8 @@
 // ahoy_runedraw (temp).
 
 // ---- Ak-Haranu ----
-[opnpc1,ahoy_akharanu]
+// Triggers sit on the placed multinpc.
+[opnpc1,ahoy_akharanu_multi]
 if (%ahoy_given_manual = 1 | inv_total(inv, ahoy_translation_manual) > 0) {
     ~chatplayer("<p,happy>Thank you for the translation manual, Ak-Haranu - it may save many souls before long.");
     ~chatnpc("<p,happy>And Ak-Haranu thanks you for kind gift of longbow.");
@@ -168,7 +169,7 @@ while (getbit_range(%ahoy_runedraw, 0, 9) ! 0) {
 }
 
 [if_close,ahoy_runedraw]
-if (getbit_range(%ahoy_runedraw, 0, 9) ! 0) {
+if (getbit_range(%ahoy_runedraw, 0, 9) ! 0 & p_finduid(uid) = true) {
     ~ahoy_runedraw_lose;
 }
 
