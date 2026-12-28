@@ -5,6 +5,7 @@
 
 #![cfg(since_530)]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -19,7 +20,7 @@ static TURN: Mutex<()> = Mutex::new(());
 const AGILITY: usize = 16;
 const FLETCHING: usize = 9;
 
-fn visitor(engine: &mut Engine, stage: i32) -> (HarnessClient, u16) {
+fn visitor(engine: &mut Engine, stage: i32) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine.harness_login_returning("tourist").expect("login");
     for _ in 0..10 {

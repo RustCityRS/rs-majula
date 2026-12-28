@@ -7,6 +7,7 @@
 
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use crate::client_packet;
 
 use client_packet::ClientPacket;
@@ -37,7 +38,7 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
 }
 
 /// A player beside the leprechaun `npc`: the client and the leprechaun's nid.
-fn beside(engine: &mut Engine, who: &str, npc: &str) -> (HarnessClient, u16) {
+fn beside(engine: &mut Engine, who: &str, npc: &str) -> (HarnessClient, Nid) {
     beside_in(engine, who, npc, None)
 }
 
@@ -47,7 +48,7 @@ fn beside_in(
     who: &str,
     npc: &str,
     square: Option<(u16, u16)>,
-) -> (HarnessClient, u16) {
+) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let lep = id(engine, "npc", npc);
     let (nid, x, z) = engine
@@ -176,7 +177,7 @@ fn script_errors() -> u64 {
     counters::get(&COUNTERS.script_errors)
 }
 
-fn open_store(engine: &mut Engine, client: &mut HarnessClient, nid: u16) {
+fn open_store(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) {
     client.op_npc(3, nid);
     run(engine, client, 6);
     let p = engine.harness_player(client.pid).unwrap();
@@ -528,7 +529,7 @@ fn use_on_npc(
     engine: &mut Engine,
     client: &mut HarnessClient,
     obj: &str,
-    nid: u16,
+    nid: Nid,
 ) -> Conversation {
     let o = id(engine, "obj", obj);
     let slot = (0..28u16)
@@ -537,7 +538,7 @@ fn use_on_npc(
     let mut p = ClientPacket::new();
     p.p2_alt2(o.int())
         .p2_alt2(slot)
-        .p2_alt1(nid as i32)
+        .p2_alt1(nid.int())
         .p4_alt3(BACKPACK)
         .p1_alt2(0);
     client.send(ClientProt::OpNpcT, &p.finish());

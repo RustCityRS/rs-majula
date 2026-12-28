@@ -4,6 +4,7 @@
 
 #![cfg(since_647)]
 
+use rs_util::Nid;
 use std::sync::Mutex;
 
 use rs_engine::Engine;
@@ -76,7 +77,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     client
 }
 
-fn larry(engine: &Engine, client: &HarnessClient) -> u16 {
+fn larry(engine: &Engine, client: &HarnessClient) -> Nid {
     let want = engine
         .cache
         .npcs

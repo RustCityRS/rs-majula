@@ -4,6 +4,7 @@
 
 #![cfg(since_530)]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -18,7 +19,7 @@ static TURN: Mutex<()> = Mutex::new(());
 const SLAYER: usize = 18;
 
 /// A player beside Sumona, with the quest at `stage` and `objs` (name, count) carried.
-fn visitor(engine: &mut Engine, stage: i32, objs: &[(&str, u32)]) -> (HarnessClient, u16) {
+fn visitor(engine: &mut Engine, stage: i32, objs: &[(&str, u32)]) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine
         .harness_login_returning("smoking_helper")

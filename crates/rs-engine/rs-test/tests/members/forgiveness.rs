@@ -5,6 +5,7 @@
 
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use std::sync::Mutex;
 
 use rs_engine::Engine;
@@ -48,7 +49,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
 }
 
 /// Moves the player beside the first spawned npc of `name` and returns its nid.
-fn to_npc(engine: &mut Engine, client: &HarnessClient, name: &str) -> u16 {
+fn to_npc(engine: &mut Engine, client: &HarnessClient, name: &str) -> Nid {
     let t = engine.cache.npcs.get_by_debugname(name).unwrap().id;
     let (nid, x, y, z) = engine
         .npc_list

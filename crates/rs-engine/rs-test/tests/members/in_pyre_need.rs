@@ -5,6 +5,7 @@
 
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use std::sync::Mutex;
 
 use rs_engine::Engine;
@@ -67,7 +68,7 @@ fn login(engine: &mut Engine, name: &str, levels: bool) -> HarnessClient {
     client
 }
 
-fn priest(engine: &Engine) -> u16 {
+fn priest(engine: &Engine) -> Nid {
     let want = engine.cache.npcs.get_by_debugname("phoenix_guthix_priest").unwrap().id;
     engine
         .npc_list

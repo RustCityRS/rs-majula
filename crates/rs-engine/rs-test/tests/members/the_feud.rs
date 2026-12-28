@@ -5,6 +5,7 @@
 
 #![cfg(since_647)]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -18,7 +19,7 @@ static TURN: Mutex<()> = Mutex::new(());
 
 const THIEVING: usize = 17;
 
-fn visitor(engine: &mut Engine, stage: i32) -> (HarnessClient, u16) {
+fn visitor(engine: &mut Engine, stage: i32) -> (HarnessClient, Nid) {
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning("feud_helper").expect("login");

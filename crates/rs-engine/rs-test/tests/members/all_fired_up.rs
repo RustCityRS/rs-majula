@@ -5,6 +5,7 @@
 // 647 only: the quest's scripts live in content/647 alone.
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use std::sync::Mutex;
 
 use rs_engine::{Engine, with_engine};
@@ -159,7 +160,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32, at: (u16, u16)) -> Harness
 }
 
 /// The npc of that type nearest the player.
-fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
+fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> Nid {
     let want = id(engine, "npc", name);
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
     engine
@@ -190,7 +191,7 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, who: &str, choices: &[&
             .find(|&(x, z)| !rsmod::is_flagged(x, z, c.y(), 0x100 | 0x200000))
             .expect("a free tile beside the player");
         with_engine(engine, |engine| {
-            engine.get_npc_mut(nid).expect("the npc").tele(CoordGrid::new(to.0, c.y(), to.1));
+            engine.get_npc_mut(nid).expect("the npc").tele(CoordGrid::new(to.0, c.y(), to.1), false);
         });
     }
     settle(engine, client, 3);

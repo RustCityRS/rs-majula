@@ -5,6 +5,7 @@
 
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use std::sync::Mutex;
 
 use rs_engine::Engine;
@@ -116,7 +117,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32, at_: (u16, u8, u16)) -> Ha
 }
 
 /// The npc of that type nearest the player: its nid.
-fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> Option<u16> {
+fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> Option<Nid> {
     let want = id(engine, "npc", name);
     let (px, _, pz) = at(engine, client);
     engine

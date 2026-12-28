@@ -5,6 +5,7 @@
 
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Pid;
 use rs_engine::counters::{self, COUNTERS};
 use rs_pack::cache::VarValue;
 use rs_test::runner;
@@ -49,12 +50,12 @@ const PIT: (u16, u16) = (3291, 9194);
 const TILE1: i32 = (147 << 16) | 5;
 const ALL_TILES: i32 = 0x1FF_FFFF;
 
-fn main_var(engine: &rs_engine::Engine, pid: u16) -> i32 {
+fn main_var(engine: &rs_engine::Engine, pid: Pid) -> i32 {
     let id = engine.cache.varps.get_by_debugname("main_ics_var").expect("varp").id;
     engine.harness_player(pid).unwrap().vars.get(id.g2()).as_int()
 }
 
-fn set_main_var(engine: &mut rs_engine::Engine, pid: u16, value: i32) {
+fn set_main_var(engine: &mut rs_engine::Engine, pid: Pid, value: i32) {
     let id = engine.cache.varps.get_by_debugname("main_ics_var").expect("varp").id;
     engine
         .harness_player_mut(pid)

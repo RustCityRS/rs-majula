@@ -5,6 +5,7 @@
 
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -86,7 +87,7 @@ fn visitor(engine: &mut Engine, at: (u16, u16), stage: i32, objs: &[&str]) -> Ha
 }
 
 /// The nearest npc of one of `names`: its nid.
-fn npc(engine: &Engine, at: (u16, u16), names: &[&str]) -> u16 {
+fn npc(engine: &Engine, at: (u16, u16), names: &[&str]) -> Nid {
     let want: Vec<TypeId> = names.iter().map(|n| id(engine, "npc", n)).collect();
     engine
         .npc_list
@@ -102,7 +103,7 @@ fn npc(engine: &Engine, at: (u16, u16), names: &[&str]) -> u16 {
         .unwrap_or_else(|| panic!("no npc of {names:?}"))
 }
 
-fn talk(engine: &mut Engine, client: &mut HarnessClient, nid: u16, choices: &[&str]) -> rs_test::talk::Conversation {
+fn talk(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, choices: &[&str]) -> rs_test::talk::Conversation {
     talk_to(client, nid);
     let t = converse(engine, client, choices, 120);
     assert!(t.unanswered.is_none(), "{:?}", t.unanswered);

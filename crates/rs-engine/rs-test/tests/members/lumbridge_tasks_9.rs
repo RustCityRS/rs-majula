@@ -4,6 +4,7 @@
 // 2009 has no task system, and 742 has its own task set.
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_protocol::network::game::client_prot::ClientProt;
@@ -27,7 +28,7 @@ fn tick_said(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<S
 }
 
 /// A player past the tutorial beside npc `npc`, and the npc.
-fn beside(engine: &mut Engine, name: &str, npc: &str) -> (HarnessClient, u16) {
+fn beside(engine: &mut Engine, name: &str, npc: &str) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine
         .harness_login_returning_at(name, 3222, 3218)

@@ -2,6 +2,7 @@
 // 2009 has no task system, and 742 has its own task set.
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_test::runner;
@@ -48,7 +49,7 @@ fn completed(messages: &[String], task: &str) -> bool {
 
 /// The spawned npc `name` nearest the origin of the list: its nid, level and a walkable tile beside
 /// it.
-fn beside(engine: &Engine, name: &str) -> (u16, u16, u8, u16) {
+fn beside(engine: &Engine, name: &str) -> (Nid, u16, u8, u16) {
     let id = engine
         .cache
         .npcs

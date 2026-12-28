@@ -4,11 +4,11 @@
 
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
-use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
 use rs_ver::TypeId;
@@ -94,7 +94,7 @@ fn total(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
 }
 
 /// A player beside the old dwarf of the tunnel, the quest at `stage`.
-fn by_the_dwarf(engine: &mut Engine, name: &str, stage: i32, dad: i32) -> (HarnessClient, u16) {
+fn by_the_dwarf(engine: &mut Engine, name: &str, stage: i32, dad: i32) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     engine.tick();

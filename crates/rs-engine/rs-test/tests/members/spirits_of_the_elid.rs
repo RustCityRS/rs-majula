@@ -4,6 +4,7 @@
 
 #![cfg(since_647)]
 
+use rs_util::Nid;
 use std::sync::Mutex;
 
 use rs_engine::Engine;
@@ -102,7 +103,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32, spot: (u16, u16)) -> Harne
 }
 
 /// The npc of that type nearest the player.
-fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
+fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> Nid {
     let want = id(engine, "npc", name);
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
     engine

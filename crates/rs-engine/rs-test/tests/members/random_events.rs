@@ -167,7 +167,7 @@ fn developer(engine: &mut Engine, name: &str) -> HarnessClient {
 /// Logs `pid` out and in again. The test set the staff level after the login, so the
 /// engine never counted it; drop it first or the log out would count one too few.
 #[cfg(rev = "647")]
-fn relog(engine: &mut Engine, pid: u16, name: &str) -> HarnessClient {
+fn relog(engine: &mut Engine, pid: Pid, name: &str) -> HarnessClient {
     engine.harness_player_mut(pid).unwrap().staff_mod_level = StaffModLevel::Normal;
     engine.harness_relog(pid, name).expect("relog")
 }
@@ -1023,7 +1023,7 @@ fn cafe_ladies(engine: &Engine) -> Vec<(u16, u16)> {
 
 /// The south-west corner of the copy `pid` has just arrived in.
 #[cfg(rev = "647")]
-fn cafe_corner(engine: &Engine, pid: u16) -> (u16, u16) {
+fn cafe_corner(engine: &Engine, pid: Pid) -> (u16, u16) {
     let (x, _, z) = coord(engine, pid);
     (x - CAFE_ARRIVAL.0, z - CAFE_ARRIVAL.1)
 }
@@ -1045,7 +1045,7 @@ fn another_developer(engine: &mut Engine, name: &str) -> HarnessClient {
 /// player's connection timeout: the world counts its staff as they log in and
 /// out, so one made staff in between can't be logged out.
 #[cfg(rev = "647")]
-fn no_longer_staff(engine: &mut Engine, pid: u16) {
+fn no_longer_staff(engine: &mut Engine, pid: Pid) {
     engine.harness_player_mut(pid).unwrap().staff_mod_level = StaffModLevel::Normal;
 }
 
@@ -1950,7 +1950,7 @@ thread_local! {
 
 /// Notes where the player's copy of the arena is: they stand on its start tile.
 #[cfg(rev = "647")]
-fn mark(engine: &Engine, pid: u16) -> (u16, u16) {
+fn mark(engine: &Engine, pid: Pid) -> (u16, u16) {
     let (x, level, z) = coord(engine, pid);
     assert_eq!(level, 0);
     assert_ne!(
@@ -2184,7 +2184,7 @@ fn two_pinball_players_each_see_only_their_own_ring() {
 
 /// The side tabs the arena leaves, and some of those it shuts.
 #[cfg(rev = "647")]
-fn assert_arena_tabs(engine: &Engine, pid: u16, shut: bool) {
+fn assert_arena_tabs(engine: &Engine, pid: Pid, shut: bool) {
     let player = engine.harness_player(pid).unwrap();
     for name in [
         "combat_side",

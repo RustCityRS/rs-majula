@@ -8,6 +8,7 @@
 
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
@@ -154,7 +155,7 @@ fn click(
     ticks(engine, client, n)
 }
 
-fn npc_at(engine: &Engine, name: &str) -> Option<(u16, (u16, u16))> {
+fn npc_at(engine: &Engine, name: &str) -> Option<(Nid, (u16, u16))> {
     let id = ty(engine, "npc", name);
     engine
         .npc_list

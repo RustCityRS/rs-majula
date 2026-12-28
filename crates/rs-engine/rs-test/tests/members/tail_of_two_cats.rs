@@ -4,6 +4,7 @@
 
 #![cfg(since_647)]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -84,7 +85,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, x: u16, level: u8, z: u
 }
 
 /// The nid of the nearest npc of that name to (x, z), and a walkable tile beside it.
-fn npc_near(engine: &Engine, name: &str, x: u16, z: u16) -> (u16, u16, u16) {
+fn npc_near(engine: &Engine, name: &str, x: u16, z: u16) -> (Nid, u16, u16) {
     let want = id(engine, "npc", name);
     let (nid, nx, nz) = engine
         .npc_list

@@ -15,6 +15,7 @@
 
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use std::sync::Mutex;
 
 use rs_engine::Engine;
@@ -153,7 +154,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
 }
 
 /// The npc of one of these types nearest the player: (nid, x, level, z).
-fn npc(engine: &Engine, client: &HarnessClient, names: &[&str]) -> Option<(u16, u16, u8, u16)> {
+fn npc(engine: &Engine, client: &HarnessClient, names: &[&str]) -> Option<(Nid, u16, u8, u16)> {
     let want: Vec<TypeId> = names.iter().map(|n| id(engine, "npc", n)).collect();
     let (px, _, pz) = at(engine, client);
     engine
@@ -926,8 +927,8 @@ fn the_sling_says_where_to_get_another() {
 }
 
 /// Whether npc `nid` is turned to the player (its face entity is the player's, pid + 32768).
-fn turned_to_player(engine: &Engine, client: &HarnessClient, nid: u16) -> bool {
-    engine.get_npc(nid).unwrap().npc.info.face_entity == Some(client.pid + 32768)
+fn turned_to_player(engine: &Engine, client: &HarnessClient, nid: Nid) -> bool {
+    engine.get_npc(nid).unwrap().npc.info.face_entity == Some(client.pid.raw() + 32768)
 }
 
 /// The one Xenia or cultist spoken to turns to the player for the talk, as ~chatnpc does
@@ -1085,7 +1086,7 @@ fn the_sling_and_the_cultists_examine_as_in_2011() {
 
 /// Into Caitlin's room with the quest at 25 (Kayle dealt with), standing at local 29,34 across
 /// the chasm from her: G (mnW-_66CABo, 2011-05-20) @195.5 has the player at x28-30 there.
-fn across_from_caitlin(engine: &mut Engine, name: &str) -> (HarnessClient, u16) {
+fn across_from_caitlin(engine: &mut Engine, name: &str) -> (HarnessClient, Nid) {
     let mut client = login(engine, name, 25);
     give(engine, &client, 0, "lumbcat_bow", 1);
     {
@@ -1552,7 +1553,7 @@ fn reeses_sword_and_caitlins_staff_are_not_fists() {
 }
 
 /// Through the tomb door and the talk: Reese has been told to fight, the player at the door.
-fn through_the_tomb_door(engine: &mut Engine, client: &mut HarnessClient) -> u16 {
+fn through_the_tomb_door(engine: &mut Engine, client: &mut HarnessClient) -> Nid {
     enter(engine, client, 3, |e, c, _| source(e, c).is_some());
     let door = local(engine, client, 26, 23);
     let (x, z) = local(engine, client, 26, 24);
@@ -1855,7 +1856,7 @@ fn walk(engine: &mut Engine, client: &mut HarnessClient, lx: u16, lz: u16) {
 }
 
 /// Attacks `nid`, again whenever the player has stopped, until the quest is at `want`.
-fn fight(engine: &mut Engine, client: &mut HarnessClient, nid: u16, want: i32) {
+fn fight(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, want: i32) {
     for tick in 0..240 {
         if stage(engine, client) >= want {
             return;

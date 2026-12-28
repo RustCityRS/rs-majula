@@ -4,6 +4,7 @@
 
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -81,7 +82,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), lev
 }
 
 /// Every spawned npc of that name: its nid, tile and level.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -293,7 +294,7 @@ fn the_guard_starts_the_quest_and_sends_the_player_to_the_general() {
         {
             let p = engine.harness_player(client.pid).unwrap();
             assert!(
-                p.resume_buttons.as_ref().is_some_and(|b| b.contains(&QUEST_INTRO_YES)),
+                p.resume_buttons.as_ref().is_some_and(|b| b.contains(&QUEST_INTRO_YES.into())),
                 "Yes is a resume button: {:?}, script {}",
                 p.resume_buttons,
                 p.state.active_script.is_some()

@@ -5,6 +5,7 @@
 
 #![cfg(since_647)]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -17,7 +18,7 @@ use std::sync::Mutex;
 static TURN: Mutex<()> = Mutex::new(());
 
 /// A spawn of npc `name`: its nid, and a tile beside it one step from it reaches.
-fn beside(engine: &Engine, name: &str) -> (u16, u16, u8, u16) {
+fn beside(engine: &Engine, name: &str) -> (Nid, u16, u8, u16) {
     let id = engine
         .cache
         .npcs
@@ -66,7 +67,7 @@ fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
         & 0x7ff
 }
 
-fn setup(engine: &mut Engine, name: &str, ready: bool) -> (HarnessClient, u16) {
+fn setup(engine: &mut Engine, name: &str, ready: bool) -> (HarnessClient, Nid) {
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");

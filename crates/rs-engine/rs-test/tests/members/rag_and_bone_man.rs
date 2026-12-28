@@ -5,6 +5,7 @@
 
 #![cfg(since_647)]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -29,7 +30,7 @@ const BONES: [&str; 8] = [
 ];
 
 /// A player beside the Odd Old Man, with the quest at `stage` and `objs` carried.
-fn visitor(engine: &mut Engine, stage: i32, objs: &[&str]) -> (HarnessClient, u16) {
+fn visitor(engine: &mut Engine, stage: i32, objs: &[&str]) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine.harness_login_returning("rag_hunter").expect("login");
     for _ in 0..10 {

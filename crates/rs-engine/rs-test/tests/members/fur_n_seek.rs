@@ -5,6 +5,7 @@
 
 #![cfg(since_647)]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -103,7 +104,7 @@ fn messages(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Ve
 }
 
 /// A player beside the Odd Old Man, with Rag and Bone Man done and 25 Slayer.
-fn visitor(engine: &mut Engine, name: &str) -> (HarnessClient, u16) {
+fn visitor(engine: &mut Engine, name: &str) -> (HarnessClient, Nid) {
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");

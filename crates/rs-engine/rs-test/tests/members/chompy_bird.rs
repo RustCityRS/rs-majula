@@ -6,6 +6,7 @@
 
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -117,7 +118,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32, (x, z): (u16, u16)) -> Har
     client
 }
 
-fn find_npc(engine: &Engine, name: &str) -> u16 {
+fn find_npc(engine: &Engine, name: &str) -> Nid {
     let want = ty(engine, "npc", name);
     engine
         .npc_list
@@ -130,7 +131,7 @@ fn find_npc(engine: &Engine, name: &str) -> u16 {
 }
 
 /// The spawned npc of that name nearest the given tile.
-fn find_npc_near(engine: &Engine, name: &str, at: (u16, u16)) -> u16 {
+fn find_npc_near(engine: &Engine, name: &str, at: (u16, u16)) -> Nid {
     let want = ty(engine, "npc", name);
     engine
         .npc_list
@@ -149,7 +150,7 @@ fn find_npc_near(engine: &Engine, name: &str, at: (u16, u16)) -> u16 {
 fn talk(
     engine: &mut Engine,
     client: &mut HarnessClient,
-    nid: u16,
+    nid: Nid,
     choices: &[&str],
 ) -> Conversation {
     talk_to(client, nid);

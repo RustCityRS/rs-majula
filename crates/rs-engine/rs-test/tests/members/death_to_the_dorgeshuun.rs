@@ -4,6 +4,7 @@
 
 #![cfg(since_530)]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -38,7 +39,7 @@ fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
 }
 
 /// Mistag's nid, after moving the player beside him.
-fn to_mistag(engine: &mut Engine, client: &HarnessClient) -> u16 {
+fn to_mistag(engine: &mut Engine, client: &HarnessClient) -> Nid {
     let mistag = engine
         .cache
         .npcs

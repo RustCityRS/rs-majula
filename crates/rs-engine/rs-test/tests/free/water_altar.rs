@@ -5,6 +5,7 @@
 //! has the temple where 289 had it (42_75); in 647 it is at 54_75, so the talisman's teleport was
 //! refused with "Invalid teleport!".
 
+use rs_util::Pid;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_ver::TypeId;
@@ -44,7 +45,7 @@ fn a_free_player_binds_water_runes() {
         let until = |engine: &mut rs_engine::Engine,
                      client: &mut rs_engine::harness::HarnessClient,
                      what: &str,
-                     done: &dyn Fn(&rs_engine::Engine, u16) -> bool| {
+                     done: &dyn Fn(&rs_engine::Engine, Pid) -> bool| {
             let mut said = Vec::new();
             for _ in 0..30 {
                 engine.tick();
@@ -60,7 +61,7 @@ fn a_free_player_binds_water_runes() {
             panic!("{what}: the game said {said:?}");
         };
         let at = |want: (u16, u16)| {
-            move |engine: &rs_engine::Engine, pid: u16| {
+            move |engine: &rs_engine::Engine, pid: Pid| {
                 let c = engine.harness_player(pid).unwrap().pathing.coord;
                 (c.x(), c.z()) == want
             }

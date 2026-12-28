@@ -5,6 +5,7 @@
 // 2009 has no task system, and 742 has its own task set.
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_inv::{Inventory, StackMode};
@@ -53,7 +54,7 @@ fn beside(
     name: &str,
     npc: &str,
     items: &[(&str, u32)],
-) -> (HarnessClient, u16) {
+) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine
         .harness_login_returning_at(name, 3222, 3218)
@@ -94,7 +95,7 @@ fn talk(
     (talk, done)
 }
 
-fn use_on(engine: &Engine, client: &mut HarnessClient, obj: &str, nid: u16) {
+fn use_on(engine: &Engine, client: &mut HarnessClient, obj: &str, nid: Nid) {
     client.op_npc_t(nid, BACKPACK, 0, obj_id(engine, obj));
 }
 

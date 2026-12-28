@@ -4,6 +4,7 @@
 
 #![cfg(since_647)]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_grid::CoordGrid;
@@ -16,7 +17,7 @@ const RUN_ORB: i32 = (750 << 16) | 1;
 const NO_SLOT: u16 = 0xFFFF;
 
 /// The nearest spawn of npc `name`: its nid, and a walkable tile beside it.
-fn beside(engine: &Engine, name: &str) -> (u16, u16, u16) {
+fn beside(engine: &Engine, name: &str) -> (Nid, u16, u16) {
     let id = engine
         .cache
         .npcs
@@ -60,7 +61,7 @@ fn option_run(engine: &Engine, client: &HarnessClient) -> i32 {
 }
 
 /// A fresh player standing beside `npc`, settled.
-fn at(engine: &mut Engine, npc: &str) -> (HarnessClient, u16) {
+fn at(engine: &mut Engine, npc: &str) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine
         .harness_login_returning("musician_listener")
@@ -341,7 +342,7 @@ fn listen_to_stops_three_squares_off_and_an_op_that_walks_stands_him_up() {
         let mut tried = 0;
         for (dx, dz) in [(7, 0), (-7, 0), (0, 7), (0, -7)] {
             let (mut client, nid) = at(engine, "rest_musician_lumbridge_castle");
-            let npc = engine.npc_list.npcs[nid as usize].as_ref().unwrap();
+            let npc = engine.npc_list.npcs[nid.index()].as_ref().unwrap();
             let m = npc.npc.pathing.coord;
             let (x, z) = (m.x().wrapping_add_signed(dx), m.z().wrapping_add_signed(dz));
             if rsmod::is_flagged(x, z, 0, 0x100 | 0x200000) {

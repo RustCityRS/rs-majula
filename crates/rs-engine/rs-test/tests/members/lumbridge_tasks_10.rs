@@ -4,6 +4,7 @@
 // 2009 has no task system, and 742 has its own task set.
 #![cfg(all(since_647, before_742))]
 
+use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -52,7 +53,7 @@ fn beside(
     name: &str,
     npc: &str,
     items: &[(&str, u32)],
-) -> (HarnessClient, u16) {
+) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine
         .harness_login_returning_at(name, 3222, 3218)
