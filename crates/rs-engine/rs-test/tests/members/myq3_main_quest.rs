@@ -210,8 +210,14 @@ fn talk_near(
         if !t.texts.is_empty() {
             return t;
         }
+        eprintln!(
+            "{name} at {x},{z},{level}: nothing from {sx},{sz}: {:?}, here {}, errors {:?}",
+            t.messages,
+            engine.harness_player(client.pid).is_some(),
+            engine.script_errors.take()
+        );
     }
-    panic!("no tile beside {name} can reach it")
+    panic!("no tile beside {name} at {x},{z},{level} can reach it")
 }
 
 fn says(t: &Conversation, lines: &[&str]) {
