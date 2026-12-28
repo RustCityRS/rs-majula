@@ -207,7 +207,7 @@ fn slot_of(engine: &Engine, client: &HarnessClient, obj: &str) -> (u16, TypeId) 
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let invs = &engine.harness_player(client.pid).unwrap().invs;
     let slot = (0..28)
-        .find(|&s| invs.get(&inv).unwrap().get(s).is_some_and(|i| i.id == o))
+        .find(|&s| invs.get(&inv).unwrap().get(s).is_some_and(|i| i.obj == o))
         .unwrap_or_else(|| panic!("{obj} is held"));
     (slot, o)
 }
