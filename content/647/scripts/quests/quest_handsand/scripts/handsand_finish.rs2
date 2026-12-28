@@ -1,8 +1,10 @@
 // Zavistic Rarve's playback, the sand pit's enchanting and the quest's end, and Mazion's head. T: the
 // transcript's Talking to Zavistic Rarve after obtaining Sandy's confession, Talking to Mazion and
 // Talking to Zavistic Rarve after receiving the wizard's head.
-// No source found: the chathead expressions (each neutral), the stage values 95/100/110, the
-// cutscene's camera and timing, how the pit looks "filled", and the scroll's item and zoom.
+// R: player recordings youtu.be/S_wXv8_YRTA (2009), 70VOK_EHC_8 (2010), 6FyeEDEzhPs (2012):
+// the pit view with both boxes, the yellow sand spout, Bert's shout and the complete scroll.
+// W: the 2011 wiki. No source found: the chathead expressions (each neutral), the stage values
+// 95/100/110, the cutscene's camera and timing, and the scroll item's zoom.
 [label,handsand_zavistic_finish]
 switch_int (%handsand_quest) {
     case ^handsand_confession : @handsand_zavistic_playback;
@@ -37,6 +39,8 @@ if (inv_total(inv, bucket_sand) < 1 | inv_total(inv, earthrune) < 5) {
 ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Ahh excellent, let's have those! Watch and learn...");
 inv_del(inv, bucket_sand, 1);
 inv_del(inv, earthrune, 5);
+// Saved with the runes, so a box closed mid-scene cannot lose them.
+~handsand_set_progress(^handsand_sand_done);
 ~fade_out;
 p_delay(3);
 ~mesbox("The Wizard chants and your attention is taken to the sandpit where Bert found the hand.");
@@ -45,18 +49,21 @@ cam_lookat(^handsand_sandpit, 0, 100, 100);
 ~fade_in;
 p_delay(2);
 sound_synth(handsand_sandswirl, 0, 0);
+// R: the yellow sand spout (the pit loc's own magic seq).
+if (loc_find(^handsand_sandpit, handsand_sandpit_anim) = true) {
+    loc_anim(handsand_sand_magic);
+}
 if (npc_find(^handsand_bert_spot, bert, 10, 0) = true) {
     npc_say("My sand! My lovely sand!");
 }
 p_delay(3);
+~mesbox("Something very strange happens to the Sandpit, it looks like it has filled itself up!");
 ~fade_out;
 p_delay(3);
 cam_reset;
 ~fade_in;
 p_delay(1);
 if_openoverlay(null);
-~handsand_set_progress(^handsand_sand_done);
-~mesbox("Something very strange happens to the Sandpit, it looks like it has filled itself up!");
 ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>There, the sand pit will now magically refill. No more work for Bert!");
 ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>We must find the rest of Clarence, I've sent some wizards out to some of the sandpits, would you please check the Entrana sandpit?");
 
@@ -80,11 +87,21 @@ queue(handsand_quest_complete, 0, 0);
 stat_advance(thieving, ^handsand_reward_thieving);
 stat_advance(crafting, ^handsand_reward_crafting);
 session_log(^log_adventure, "Quest complete: The Hand in the Sand");
-~send_quest_complete2(^questlist_handsand, handsand_wizhead, ^handsand_objbox_scale, ^handsand_questpoints, "You have completed The Hand in the Sand!", "1,000 Thieving XP.|9,000 Crafting XP.|Bert will carry sand to your bank.");
+// R: the scroll's words and its severed hand; the quest point line is the scroll's own.
+~send_quest_complete2(^questlist_handsand, handsand_sandyhand, ^handsand_objbox_scale, ^handsand_questpoints, "You have completed the Hand in the Sand!", "1000 Thieving XP|9000 Crafting XP|Secret Reward from Bert");
 
 [opnpc1,handsand_naziom]
+// W: Mazion revid 542605 (May 2011), when not doing the quest, "such as" these three.
+if (%handsand_quest = ^handsand_not_started | %handsand_quest = ^handsand_complete) {
+    switch_int (random(3)) {
+        case 0 : ~chatnpc("<p,neutral>Please leave me alone.  A parrot stole my banana.");
+        case 1 : ~chatnpc("<p,neutral>Hello <displayname>, fine day today!");
+        case default : ~chatnpc("<p,neutral>Nice weather we're having today!");
+    }
+    return;
+}
 if (%handsand_quest ! ^handsand_sand_done & %handsand_quest ! ^handsand_head) {
-    // No source found: Mazion's talk outside these stages.
+    // No source found: Mazion's talk at the quest's other stages.
     return;
 }
 if (%handsand_quest = ^handsand_head) {

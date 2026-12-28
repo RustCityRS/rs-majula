@@ -1,18 +1,22 @@
 [opnpc1,betty]
 ~chatnpc("<p,happy>Welcome to the magic emporium.");
 def_int $option = 0;
-// The Hand in the Sand: Betty's extra option while the quest is under way (quests/quest_handsand).
+// The Hand in the Sand: while the quest is under way these two options replace the shop's
+// (quests/quest_handsand; recordings youtu.be/S_wXv8_YRTA, 70VOK_EHC_8, 6FyeEDEzhPs).
 if (%handsand_quest >= ^handsand_orb & %handsand_quest < ^handsand_complete) {
-    $option = ~p_choice3("Talk to Betty about The Hand in the Sand.", 3, "Can I see your wares?", 1, "Sorry I'm not into magic.", 2);
+    $option = ~p_choice2("Talk to Betty about Hand in the Sand.", 3, "Talk to Betty about her shop.", 4);
 } else {
     $option = ~p_choice2("Can I see your wares?", 1, "Sorry I'm not into magic.", 2);
 }
 if($option = 3) {
-    ~chatplayer("<p,neutral>Talk to Betty about The Hand in the Sand.");
+    ~chatplayer("<p,neutral>Talk to Betty about Hand in the Sand.");
     @handsand_betty;
 } else if($option = 1) {
     ~chatplayer("<p,quiz>Can I see your wares?");
     ~chatnpc("<p,happy>Yes.");
+    ~openshop_activenpc;
+} else if($option = 4) {
+    ~chatplayer("<p,neutral>Talk to Betty about her shop.");
     ~openshop_activenpc;
 } else if($option = 2) {
     ~chatplayer("<p,neutral>Sorry I'm not into magic.");

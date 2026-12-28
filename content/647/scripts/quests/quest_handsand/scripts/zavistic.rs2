@@ -55,6 +55,11 @@ inv_del(inv, handsand_beerhand, 1);
 ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Well.... Ask Bert about the long hours he's been working, that sounds suspicious to me. Digging things up at all hours of the day isn't natural.");
 
 [opnpc1,handsand_sandy]
+// W: Sandy revid 552066 (May 2011), when not doing the quest.
+if (%handsand_quest = ^handsand_not_started | %handsand_quest = ^handsand_complete) {
+    ~chatnpc("<p,neutral>Sand is yellow, sand is grand, sand puts money, in my hand.");
+    return;
+}
 if (%handsand_quest > ^handsand_orb | (%handsand_quest = ^handsand_orb & inv_total(inv, handsand_truthserum) > 0)) {
     @handsand_sandy_orb;
 }
@@ -91,10 +96,14 @@ inv_add(inv, handsand_rota_sandy, 1);
 ~mesbox("You quickly sift through some of the papers on Sandy's desk and find a work rota for Bert.");
 
 [opnpc3,handsand_sandy]
+// W: Sandy revid 552066, nothing of interest before the quest.
+if (%handsand_quest = ^handsand_not_started) {
+    ~displaymessage(^dm_default);
+    return;
+}
 // No source found: the success chance, the 0 xp, and that gloves in the hands slot are needed.
 anim(human_pickpocket, 0);
 p_delay(1);
-mes("You attempt to pick Sandy's pocket.");
 if (inv_getobj(worn, ^wearpos_hands) = null | stat_random(thieving, 180, 240) = false) {
     ~mesbox("You felt something but it slipped through your fingers...");
     return;

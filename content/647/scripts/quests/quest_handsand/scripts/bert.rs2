@@ -29,9 +29,8 @@ if ($option = 1) {
 ~chatnpc("<p,neutral>They's no' wha' they once was. Tha cap'ain o'the Guard spends near all o'the time drunk in yon pub.");
 ~chatplayer("<p,neutral>Oh? The Guard Captain is drunk in the pub you say? That's not good, what will you do?");
 ~chatnpc("<p,neutral>Weeellll... do yer think yer could 'elp me?");
-// T: the choice is the quest overview, with "Not Right Now" and "Accept Quest". The overview
-// interface itself is not rebuilt: the same two options in a choice box.
-def_int $accept = ~p_choice2_header("Not Right Now", 1, "Accept Quest", 2, "Quest Overview");
+// Recordings youtu.be/S_wXv8_YRTA, 70VOK_EHC_8, 6FyeEDEzhPs: this menu.
+def_int $accept = ~p_choice2("I want no part in this!", 1, "Sure, I'll give you a hand.", 2);
 if ($accept = 1) {
     ~chatplayer("<p,neutral>I want no part in this!");
     return;

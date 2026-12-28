@@ -36,11 +36,11 @@
 ^handsand_counter_plain = 0
 ^handsand_counter_vial = 1
 
-// No source found: where the wizard's teleport puts the player (inside Betty's shop, beside its
-// door) and the doorway tile the lens is focused from (the shop's door loc at 3017,3259, with the
-// counter at 3013,3258: maps/l47_50.jm2).
+// The doorway tile the lens is focused from: the inside one, 3016,3259 (recordings
+// youtu.be/S_wXv8_YRTA, 70VOK_EHC_8, 6FyeEDEzhPs; tip.it). No source found: the exact tile the
+// wizard's teleport lands on inside the shop (this one is ours, and is also the doorway tile).
 ^handsand_betty_shop = 0_47_50_8_59
-^handsand_betty_doorway = 0_47_50_9_59
+^handsand_betty_doorway = 0_47_50_8_59
 ^handsand_betty_counter = 0_47_50_5_58
 
 // No source found: our own stage values and forms. The serum has been poured in Sandy's coffee
@@ -50,12 +50,11 @@
 ^handsand_confession = 90
 // handsand_sandy_multi (varbit 1535, varp 636 bits 0-1): form 0 Sandy at his desk (handsand_sandy0),
 // form 1 Sandy looking out of the window (handsand_sandy1). handsand_coffee_multi (varbit 1536, bit
-// 2): form 0 the mug (handsand_coffee), form 1 the bare table (handsand_table). The cache has no
-// meaning for the forms; these are read off the npc and loc names.
+// 2), stays at form 0, the mug (handsand_coffee): it is still there after the pour (recordings
+// youtu.be/S_wXv8_YRTA, 70VOK_EHC_8, 6FyeEDEzhPs). The cache has no meaning for the forms; these
+// are read off the npc and loc names.
 ^handsand_sandy_desk = 0
 ^handsand_sandy_window = 1
-^handsand_coffee_mug = 0
-^handsand_coffee_drunk = 1
 
 // No source found: our own stage values. Zavistic has played the orb back and asked for 5 earth
 // runes and a bucket of sand (95); the sand pit is enchanted and Entrana is next (100); Mazion has
@@ -69,9 +68,10 @@
 ^handsand_reward_thieving = 10000
 ^handsand_reward_crafting = 90000
 // 2011's: the transcript's Post-quest dialogue: Bert carries 84 buckets of sand to the bank once
-// per day. No source found: a day as 1440 minutes of date_minutes.
+// per day. W: Bert revid 521486 (2011-05-10): the interval is 23 hours 40 minutes. Not built:
+// 120 buckets after the elite Ardougne tasks.
 ^handsand_daily_sand = 84
-^handsand_day_minutes = 1440
+^handsand_day_minutes = 1420
 // No source found: where the sand pit's cutscene looks (the enchanted pit's loc,
 // handsand_sandpit_anim, at 2542,3103) and where Bert stands.
 ^handsand_sandpit = 0_39_48_46_31

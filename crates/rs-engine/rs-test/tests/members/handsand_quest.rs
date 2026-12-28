@@ -179,7 +179,7 @@ fn bert_starts_the_quest_and_gives_the_sandy_hand() {
             BERT,
             &[
                 "Eww a hand, in the sand! Why haven't you told the authorities?",
-                "Accept Quest",
+                "Sure, I'll give you a hand.",
             ],
         );
         says(
@@ -212,7 +212,7 @@ fn not_right_now_leaves_the_quest_unstarted() {
             BERT,
             &[
                 "Eww a hand, in the sand! Why haven't you told the authorities?",
-                "Not Right Now",
+                "I want no part in this!",
             ],
         );
         says(&t, &["I want no part in this!"]);
@@ -233,7 +233,7 @@ fn bert_will_not_hand_it_over_to_a_full_backpack() {
             BERT,
             &[
                 "Eww a hand, in the sand! Why haven't you told the authorities?",
-                "Accept Quest",
+                "Sure, I'll give you a hand.",
             ],
         );
         says(
@@ -656,8 +656,11 @@ fn the_desk_will_not_give_sandys_rota_to_a_full_backpack() {
 // Part 3: the orb, the teleport, Betty's serum and the lens.
 
 const BETTY: &str = "betty";
-const BETTY_OPTION: &str = "Talk to Betty about The Hand in the Sand.";
-const DOORWAY: (u16, u16) = (3017, 3259);
+const BETTY_OPTION: &str = "Talk to Betty about Hand in the Sand.";
+/// The shop's door loc, closed.
+const DOOR: (u16, u16) = (3017, 3259);
+/// The tile the lens is focused from: just inside the door.
+const DOORWAY: (u16, u16) = (3016, 3259);
 const COUNTER: (u16, u16) = (3013, 3258);
 
 /// A field of the `handsand` varp: `(varp >> shift) & mask`.
@@ -694,19 +697,26 @@ fn use_on(engine: &mut Engine, client: &mut HarnessClient, from: (u16, &str), to
     out
 }
 
+const SANDY_PROBLEM: &str = "I have a rather sandy problem that I'd like to palm off on you.";
+
 #[test]
 fn zavistic_swaps_the_scroll_for_the_orb() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "hs_orb_a", 50, ZAVISTIC);
-        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        let t = talk(engine, &mut client, ZAVISTIC, &[SANDY_PROBLEM]);
         says(&t, &["Perhaps you should have the scroll from Bert with you before you speak to Zavistic."]);
         assert_eq!(stage(engine, &client), 50);
         give(engine, &client, 0, "handsand_scroll_magic", 1);
-        let t = talk(engine, &mut client, ZAVISTIC, &[]);
+        let t = talk(engine, &mut client, ZAVISTIC, &["I'm here about the sicks...err Zogres"]);
+        says(&t, &["What are you doing...Oh, it's you...sorry...didn't realise...what can I do for you?"]);
+        assert_eq!(held(engine, &client, "handsand_scroll_magic"), 1);
+        assert_eq!(stage(engine, &client), 50);
+        let t = talk(engine, &mut client, ZAVISTIC, &[SANDY_PROBLEM]);
         says(
             &t,
             &[
+                "What are you doing...Oh, it's you...sorry...didn't realise...what can I do for you?",
                 "I talked to Bert and found something very strange about his hours.",
                 "Oh? Did he kill Clarence?",
                 "Then you will be equipped to ask Sandy a few questions. Oh Clarence, I will find your murderer!",
@@ -837,18 +847,29 @@ fn the_rose_lens_on_the_counter_from_the_doorway_gives_the_serum() {
         says(&t, &["Wonderful deary. When you're ready, just stand in the open doorway and focus the light on the empty vial on my desk and I'll pour the serum into it."]);
         let lens = id(engine, "obj", "handsand_rose_lens");
         let counter = engine.cache.locs.get_by_debugname("handsand_counter_multiloc").unwrap().id;
-        // Not in the doorway: nothing.
+        // Not in the doorway: refused.
         client.op_loc_t(COUNTER.0, COUNTER.1, counter, BACKPACK, 0, lens);
-        settle(engine, &mut client, 10);
+        let mut refused = Vec::new();
+        for _ in 0..10 {
+            engine.tick();
+            refused.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+        }
+        assert!(refused.iter().any(|l| l == "You need to be standing in the doorway."), "{refused:?}");
         assert!(engine.harness_player(client.pid).is_some(), "gone after the first use");
         assert_eq!(held(engine, &client, "handsand_truthserum"), 0);
         assert_eq!(held(engine, &client, "handsand_rose_lens"), 1);
-        // Open the shop door from outside, then stand in its doorway.
-        engine.harness_telejump(client.pid, DOORWAY.0 + 1, 0, DOORWAY.1);
+        // Open the shop door from outside: its own tile is refused.
+        engine.harness_telejump(client.pid, DOOR.0 + 1, 0, DOOR.1);
         settle(engine, &mut client, 3);
         let door = engine.cache.locs.get_by_debugname("fai_portsarim_door_closed").unwrap().id;
-        client.op_loc(1, DOORWAY.0, DOORWAY.1, door);
+        client.op_loc(1, DOOR.0, DOOR.1, door);
         settle(engine, &mut client, 6);
+        engine.harness_telejump(client.pid, DOOR.0, 0, DOOR.1);
+        settle(engine, &mut client, 3);
+        client.op_loc_t(COUNTER.0, COUNTER.1, counter, BACKPACK, 0, lens);
+        settle(engine, &mut client, 10);
+        assert_eq!(held(engine, &client, "handsand_truthserum"), 0);
+        assert_eq!(held(engine, &client, "handsand_rose_lens"), 1);
         engine.harness_telejump(client.pid, DOORWAY.0, 0, DOORWAY.1);
         settle(engine, &mut client, 3);
         assert!(engine.harness_player(client.pid).is_some(), "gone after the telejump");
@@ -971,8 +992,15 @@ fn the_serum_the_orb_and_sandys_confession() {
         }
         assert_eq!(transmit(engine, &client, 0, 3), 1, "Sandy never turned to the window");
         // The serum goes in the mug.
-        let m = serum_on_mug(engine, &mut client, 0, "handsand_truthserum");
-        assert!(m.iter().any(|l| l == "You pour the serum in Sandy's coffee, the a little while later watch him drink it."), "{m:?}");
+        let (bx, bz) = beside(MUG.1, 0, MUG.2);
+        engine.harness_telejump(client.pid, bx, 0, bz);
+        settle(engine, &mut client, 3);
+        let serum = id(engine, "obj", "handsand_truthserum");
+        client.op_loc_t(MUG.1, MUG.2, TypeId::from_int(MUG.0), BACKPACK, 0, serum);
+        let t = converse(engine, &mut client, &[], 400);
+        says(&t, &["You pour the serum into Sandy's coffee, then a little while later watch him drink it."]);
+        // The mug stays on the table.
+        assert_eq!(transmit(engine, &client, 2, 1), 0);
         assert_eq!(held(engine, &client, "handsand_truthserum"), 0);
         assert_eq!(stage(engine, &client), 70);
         // Sandy wants the orb rubbed first.
@@ -1184,6 +1212,17 @@ fn zavistic_takes_the_head_and_completes_the_quest() {
                 "Thank you Hs Finish, we shall bury him today. I have sent word for the guards to arrest Sandy, so no one will ever see him again!",
             ],
         );
+        let mut t = t;
+        t.texts.extend(converse(engine, &mut client, &[], 20).texts);
+        says(
+            &t,
+            &[
+                "You have completed the Hand in the Sand!",
+                "1000 Thieving XP",
+                "9000 Crafting XP",
+                "Secret Reward from Bert",
+            ],
+        );
         settle(engine, &mut client, 10);
         assert_eq!(held(engine, &client, "handsand_wizhead"), 0);
         assert_eq!(stage(engine, &client), 160);
@@ -1212,5 +1251,47 @@ fn bert_banks_84_buckets_of_sand_once_a_day() {
         talk_to(&mut client, nid);
         let _ = converse(engine, &mut client, &[], 12);
         assert_eq!(banked(engine, &client, "bucket_sand"), 84, "a second delivery the same day");
+    });
+}
+
+/// The 2011 wiki's lines for players not doing the quest (revisions of May 2011).
+#[test]
+fn outside_the_quest_the_captain_sandy_and_mazion_have_their_own_lines() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        for (name, stage_) in [("hs_outside_a", 0), ("hs_outside_b", 160)] {
+            let mut client = login(engine, name, stage_, CAPTAIN);
+            let t = talk(engine, &mut client, CAPTAIN, &[]);
+            says(&t, &["Talk to tha' hand coz thish face ain't lishtnin."]);
+            go_to(engine, &mut client, SANDY);
+            let t = talk(engine, &mut client, SANDY, &[]);
+            says(&t, &["Sand is yellow, sand is grand, sand puts money, in my hand."]);
+            go_to(engine, &mut client, MAZION);
+            let t = talk(engine, &mut client, MAZION, &[]);
+            assert!(
+                t.said("A parrot stole my banana.")
+                    || t.said("fine day today!")
+                    || t.said("Nice weather we're having today!"),
+                "{:?}",
+                t.texts
+            );
+            assert_eq!(stage(engine, &client), stage_);
+        }
+    });
+}
+
+#[test]
+fn sandys_pocket_holds_nothing_of_interest_before_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_nopick", 0, SANDY);
+        let (nid, ..) = spawn(engine, SANDY);
+        client.op_npc(3, nid);
+        let t = converse(engine, &mut client, &[], 40);
+        assert!(!t.said("slipped through your fingers"), "{:?}", t.texts);
+        assert!(t.messages.iter().any(|l| l == "Nothing interesting happens."), "{:?}", t.messages);
+        assert_eq!(held(engine, &client, "handsand_sand"), 0);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
     });
 }

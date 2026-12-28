@@ -1,11 +1,11 @@
 // Sandy's distraction, the serum in his coffee, the orb's recording and his confession. Sources:
-// T the transcript (runescape.wiki Transcript:The Hand in the Sand, fetched 2026-12-16, revision date
-// not checked): Using the truth serum on Sandy's Coffee Mug, Talking to Sandy with the truth serum,
+// T the transcript (the current runescape.wiki Transcript:The Hand in the Sand, a page created in
+// 2014, not a 2011 source; fetched 2026-12-16): Using the truth serum on Sandy's Coffee Mug, Talking to Sandy with the truth serum,
 // Activating the magical orb, Talking to Sandy after using the truth serum on his coffee, Talking to
 // Sandy after obtaining his confession. No source found: the chathead expressions (all neutral), the
 // chance that a distraction works (one in two, each time), that the window form lasts until the
-// serum is poured, that the mug stays a bare table after that, and what Sandy says when talked to
-// at the stages between.
+// serum is poured, and what Sandy says when talked to at the stages between. The mug stays after the pour
+// (recordings youtu.be/S_wXv8_YRTA, 70VOK_EHC_8, 6FyeEDEzhPs).
 
 [label,handsand_sandy_orb]
 if (%handsand_quest = ^handsand_orb) {
@@ -84,11 +84,11 @@ if (%handsand_sandy_multi ! ^handsand_sandy_window) {
     return;
 }
 inv_del(inv, handsand_truthserum, 1);
-%handsand_coffee_multi = ^handsand_coffee_drunk;
 %handsand_sandy_multi = ^handsand_sandy_desk;
 ~handsand_set_progress(^handsand_mug);
 sound_synth(handsand_serum, 0, 0);
-mes("You pour the serum in Sandy's coffee, the a little while later watch him drink it.");
+// R: the mug stays on the table, and the message is a box.
+~mesbox("You pour the serum into Sandy's coffee, then a little while later watch him drink it.");
 
 // T: Activating the magical orb.
 [opheld1,handsand_orb_storage]
@@ -99,6 +99,5 @@ if (%handsand_quest ! ^handsand_mug) {
 inv_del(inv, handsand_orb_storage, 1);
 inv_add(inv, handsand_orb_recording, 1);
 ~handsand_set_progress(^handsand_recording);
-%handsand_coffee_multi = ^handsand_coffee_mug;
 sound_synth(handsand_orb, 0, 0);
 ~objbox(handsand_orb_recording, "You rub the magical scrying orb as the Wizard told you, it starts to glow, recording everything it sees and hears, now you can talk to Sandy in Brimhaven.", ^handsand_objbox_scale, 0, ^objbox_height);

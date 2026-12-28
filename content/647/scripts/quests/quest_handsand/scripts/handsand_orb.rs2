@@ -3,6 +3,13 @@
 // backpack). No source found: the chathead expressions, so each line is neutral.
 
 [label,handsand_zavistic_scroll]
+// R: youtu.be/S_wXv8_YRTA, 70VOK_EHC_8, 6FyeEDEzhPs: this greeting and first menu.
+~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>What are you doing...Oh, it's you...sorry...didn't realise...what can I do for you?");
+def_int $topic = ~p_choice2("I'm here about the sicks...err Zogres", 1, "I have a rather sandy problem that I'd like to palm off on you.", 2);
+if ($topic = 1) {
+    // Zogre Flesh Eaters is not in this content, and what hides this option is unproven.
+    return;
+}
 if (inv_total(inv, handsand_scroll_magic) < 1) {
     ~mesbox("Perhaps you should have the scroll from Bert with you before you speak to Zavistic.");
     return;
