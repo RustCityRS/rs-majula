@@ -49,6 +49,8 @@ fn set_thieving(engine: &mut Engine, client: &HarnessClient, level: u16) {
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.levels[THIEVING] = level;
     player.stats.base_levels[THIEVING] = level;
+    // Level 5 is 388 experience, held in tenths; the next gain reads the level from it.
+    player.stats.xp[THIEVING] = 3_880;
 }
 
 /// A player beside Father Urhney.
