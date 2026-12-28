@@ -1141,7 +1141,6 @@ const SHOWN_LARRY: i32 = 100;
 const ABOARD: i32 = 105;
 const BRIG: i32 = 120;
 const MAROONED: i32 = 130;
-const CHUCK: i32 = 135;
 const COMPLETE: i32 = 140;
 
 const PERISCOPE: (u16, u16) = (2646, 3072);
@@ -1285,16 +1284,21 @@ fn chuck_finishes_the_quest() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "rak_chuck", MAROONED, true);
-        let t = talk_at(engine, &mut client, "peng_rak_polar_bear_palm_tree", 0, &[]);
-        says(&t, &["Trees can't talk.", "an interesting way to travel"]);
-        assert_eq!(stage(engine, &client), CHUCK);
         let xp = |engine: &Engine, client: &HarnessClient| {
             let s = &engine.harness_player(client.pid).unwrap().stats;
             [s.xp[CONSTRUCTION], s.xp[THIEVING], s.xp[HUNTER]]
         };
         let before = xp(engine, &client);
-        let t = talk_at(engine, &mut client, "peng_rak_polar_bear_multi", 0, &[]);
-        says(&t, &["This is my new assignment."]);
+        // The palm tree's talk runs straight on to the zoo and the quest's end.
+        let t = talk_at(engine, &mut client, "peng_rak_polar_bear_palm_tree", 0, &[]);
+        says(
+            &t,
+            &[
+                "Trees can't talk.",
+                "an interesting way to travel",
+                "This is my new assignment.",
+            ],
+        );
         assert_eq!(stage(engine, &client), COMPLETE);
         let after = xp(engine, &client);
         let gained: Vec<_> = (0..3).map(|i| after[i] - before[i]).collect();
