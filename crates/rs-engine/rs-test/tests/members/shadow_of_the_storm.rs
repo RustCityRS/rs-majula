@@ -1136,7 +1136,7 @@ fn press(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
 }
 
 /// Takes the weapon off from the worn tab and reads the dialogue that follows.
-fn unequip_sword(engine: &mut Engine, client: &mut HarnessClient) -> rs_test::talk::Said {
+fn unequip_sword(engine: &mut Engine, client: &mut HarnessClient) -> rs_test::talk::Conversation {
     press(engine, client, "wornitems:rhand");
     let said = converse(engine, client, &[], 10);
     settle(engine, client, 2);
@@ -1153,7 +1153,7 @@ fn varp_named(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
         .harness_player(client.pid)
         .unwrap()
         .vars
-        .get(id)
+        .get(id.g2())
         .as_int()
 }
 
@@ -1271,7 +1271,7 @@ fn darklight_weakens() {
                     .harness_player_mut(client.pid)
                     .unwrap()
                     .vars
-                    .set(energy, VarValue::Int(1000));
+                    .set(energy.g2(), VarValue::Int(1000));
                 press(engine, &mut client, "combat_side:sp_attack_button");
                 client.op_npc(2, nid);
             }
