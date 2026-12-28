@@ -103,7 +103,7 @@ fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     varp(engine, client, "olaf_var") & 0x3FF
 }
 
-fn npc_nid(engine: &Engine, name: &str) -> u16 {
+fn npc_nid(engine: &Engine, name: &str) -> rs_util::Nid {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -958,5 +958,134 @@ fn olaf_gate() {
             assert!(gate_is(engine, "olaf2_rusty_gate_puzzle"), "shut again");
         }
         no_script_errors(engine, "gate");
+    });
+}
+
+/// The chest of the wreck, l42_158 local (52, 52).
+const CHEST: (u16, u16) = (2740, 10164);
+const DEFENCE: usize = 1;
+
+fn ulfric(engine: &Engine) -> Vec<rs_util::Nid> {
+    let want = id(engine, "npc", "olaf2_ulfric");
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .map(|n| n.npc.uid.nid())
+        .collect()
+}
+
+fn open_chest(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
+    let chest = id(engine, "loc", "olaf2_chest_closed");
+    client.op_loc(1, CHEST.0, CHEST.1, chest);
+    run(engine, client, 8)
+}
+
+fn keep_alive(engine: &mut Engine, client: &HarnessClient) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    for s in [0usize, 1, 2, 3, 4, 6] {
+        player.stats.levels[s] = 99;
+        player.stats.base_levels[s] = 99;
+    }
+    life::set(player, 99 * life::SCALE);
+}
+
+/// The chest calls up Ulfric; with him dead and 6 free slots it pays the reward and ends the quest.
+#[test]
+fn olaf_finish() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "olaf_u");
+        set_varp(engine, &client, "olaf_var", 50);
+        go(engine, &client, (CHEST.0 - 1, CHEST.1));
+        settle(engine, &mut client, 2);
+        keep_alive(engine, &client);
+
+        let said = open_chest(engine, &mut client);
+        assert!(
+            said.iter().any(|m| m
+                == "You open the chest and the vengeful spirit of a Fremennik captain appears!"),
+            "{said:?}"
+        );
+        let found = ulfric(engine);
+        assert_eq!(found.len(), 1, "Ulfric rises");
+        let nid = found[0];
+        // A second try does not raise a second one.
+        open_chest(engine, &mut client);
+        assert_eq!(ulfric(engine).len(), 1, "one Ulfric");
+
+        for _ in 0..30 {
+            if ulfric(engine).is_empty() {
+                break;
+            }
+            keep_alive(engine, &client);
+            if let Some(npc) = engine.get_npc_mut(nid) {
+                let levels = &mut npc.npc.stats.levels;
+                if levels[NpcStat::Hitpoints as usize] > 0 {
+                    levels[NpcStat::Hitpoints as usize] = 1;
+                    levels[NpcStat::Defence as usize] = 1;
+                }
+            }
+            client.op_npc(2, nid);
+            run(engine, &mut client, 10);
+        }
+        assert!(ulfric(engine).is_empty(), "Ulfric died");
+        assert_eq!(stage(engine, &client), 50, "the chest still has to be opened");
+
+        // Fewer than six free slots: nothing is paid.
+        go(engine, &client, (CHEST.0 - 1, CHEST.1));
+        settle(engine, &mut client, 2);
+        clear_backpack(engine, &client);
+        for s in 0..23 {
+            give(engine, &client, s, "logs", 1);
+        }
+        open_chest(engine, &mut client);
+        assert_eq!(held(engine, &client, "coins"), 0, "5 free slots");
+        assert_eq!(stage(engine, &client), 50);
+        assert!(ulfric(engine).is_empty(), "he stays dead");
+
+        clear_backpack(engine, &client);
+        for s in 0..22 {
+            give(engine, &client, s, "logs", 1);
+        }
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp[DEFENCE];
+        let qp = varp(engine, &client, "qp");
+        let said = open_chest(engine, &mut client);
+        assert!(
+            said.iter()
+                .any(|m| m == "You find a note in the chest... and a huge heap of treasure!"),
+            "{said:?}"
+        );
+        assert_eq!(held(engine, &client, "coins"), 20_000);
+        assert_eq!(held(engine, &client, "ruby"), 4);
+        assert_eq!(held(engine, &client, "olaf2_ulfric_note"), 1);
+        assert_eq!(stage(engine, &client), 80);
+        assert_eq!(varp(engine, &client, "qp"), qp + 1);
+        let gained = engine.harness_player(client.pid).unwrap().stats.xp[DEFENCE] - xp;
+        assert_eq!(gained, 120_000, "12,000 Defence xp");
+
+        // The note opens its parchment.
+        engine.harness_close_modal(client.pid);
+        run(engine, &mut client, 2);
+        let note = id(engine, "obj", "olaf2_ulfric_note");
+        let slot = slot_of(engine, &client, "olaf2_ulfric_note");
+        client.if_button(1, BACKPACK, slot, note);
+        run(engine, &mut client, 2);
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(255),
+            "the parchment opens"
+        );
+
+        // A lost note comes out of the chest again, and nothing else does.
+        clear_backpack(engine, &client);
+        open_chest(engine, &mut client);
+        assert_eq!(held(engine, &client, "olaf2_ulfric_note"), 1);
+        assert_eq!(held(engine, &client, "coins"), 0);
+        no_script_errors(engine, "finish");
     });
 }
