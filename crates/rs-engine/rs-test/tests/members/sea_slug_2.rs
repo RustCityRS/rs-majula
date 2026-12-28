@@ -7,6 +7,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rs_test::life;
 use rs_test::names::com;
@@ -88,7 +89,7 @@ fn no_errors(engine: &mut Engine) {
 }
 
 /// A player beside the first spawn of `npc`, with the requirements met or not and the quest at `stage`.
-fn visitor(engine: &mut Engine, npc: &str, stage: i32, ready: bool) -> (HarnessClient, u16) {
+fn visitor(engine: &mut Engine, npc: &str, stage: i32, ready: bool) -> (HarnessClient, Nid) {
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning("slug2_tester").expect("login");
@@ -431,7 +432,7 @@ fn loc_id(engine: &Engine, name: &str) -> TypeId {
 
 fn jump(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16)) {
     // The section's hobgoblins and giant lobsters would fight a level 3 visitor.
-    let hostile: Vec<u16> = ["hobgoblin_2688", "slug2_giant_lobster"]
+    let hostile: Vec<Nid> = ["hobgoblin_2688", "slug2_giant_lobster"]
         .iter()
         .filter_map(|n| engine.cache.npcs.get_by_debugname(n).map(|t| t.id))
         .flat_map(|id| {
@@ -1278,7 +1279,7 @@ fn the_fifth_empowered_rune_sets_the_last_stage() {
 const RUNE_NAMES: [&str; 5] = ["earth", "air", "fire", "water", "mind"];
 const QUEEN_DOOR_SHIFT: u32 = 24;
 
-fn prince(engine: &Engine) -> Option<u16> {
+fn prince(engine: &Engine) -> Option<Nid> {
     let id = engine.cache.npcs.get_by_debugname("slug2_the_slug_prince").unwrap().id;
     engine
         .npc_list

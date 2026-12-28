@@ -12,6 +12,7 @@ use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
+use rs_util::Nid;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -89,7 +90,7 @@ fn no_errors(engine: &mut Engine) {
 }
 
 /// A player beside the first spawn of `npc`, the quest varp at `raw`.
-fn visitor(engine: &mut Engine, npc: &str, raw: i32) -> (HarnessClient, u16) {
+fn visitor(engine: &mut Engine, npc: &str, raw: i32) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine.harness_login_returning("wanted_tester").expect("login");
     for _ in 0..10 {
@@ -120,7 +121,7 @@ fn visitor(engine: &mut Engine, npc: &str, raw: i32) -> (HarnessClient, u16) {
     if npc == "lord_daquarius" {
         // The dungeon's aggressive Black Knights would interrupt the talk with a fight.
         let aggressive = engine.cache.npcs.get_by_debugname("aggressive_black_knight").unwrap().id;
-        let near: Vec<u16> = engine
+        let near: Vec<Nid> = engine
             .npc_list
             .npcs
             .iter()
