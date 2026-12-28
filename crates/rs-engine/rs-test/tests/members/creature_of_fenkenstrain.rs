@@ -755,7 +755,14 @@ fn pickpocket(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
     engine.harness_telejump(client.pid, at.0, level, at.1);
     settle(engine, client, 2);
     client.op_npc(3, nid);
-    shown(engine, client, &[])
+    // Not `shown`: the reward scroll is no chat box, and waiting for one idles the client out.
+    let mut t = Conversation::default();
+    for _ in 0..8 {
+        engine.tick();
+        t.texts
+            .extend(settexts(&client.packets()).into_iter().map(|(_, line)| line));
+    }
+    t
 }
 
 #[test]
