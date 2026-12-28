@@ -1318,16 +1318,15 @@ fn lunar_diplomacy_me_and_the_oneiromancer_complete_the_quest() {
 
         let (mut client, pid) = finish_setup(engine, "lunar_me2");
         wear(engine, pid, 3, "lunar_moonclan_liminal_staff");
-        harness_stat(engine, pid, ATTACK, 99);
-        eprintln!("me2 after wear/attack: {}", engine.harness_player(pid).is_some());
-        harness_stat(engine, pid, STRENGTH, 99);
-        eprintln!("me2 after strength: {}", engine.harness_player(pid).is_some());
-        let talk = dream_talk(engine, &mut client, "lunar_moon_dream_man", &["Of course, I'm ready."]);
-        eprintln!("me2 after talk: {} {:?}", engine.harness_player(pid).is_some(), talk.texts);
-        for i in 0..3 {
+        // Levels set directly: a level-up box would interrupt the talk.
+        for stat in [ATTACK, STRENGTH] {
+            let player = engine.harness_player_mut(pid).unwrap();
+            player.stats.levels[stat] = 99;
+            player.stats.base_levels[stat] = 99;
+        }
+        dream_talk(engine, &mut client, "lunar_moon_dream_man", &["Of course, I'm ready."]);
+        for _ in 0..3 {
             engine.tick();
-            let at = engine.harness_player(pid).map(|p| (p.pathing.coord.x(), p.pathing.coord.z()));
-            eprintln!("me2 tick {i}: {at:?}");
         }
         assert_eq!(square(engine, pid), (28, 79, 2), "carried to the island");
         assert!(on_island(engine, "quest_lunar_mirror_of_player").is_some(), "Me stands there");
