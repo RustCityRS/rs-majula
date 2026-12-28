@@ -36,7 +36,7 @@ const AIR_ALTAR: (u16, u16, u16) = (2478, 2843, 4833);
 /// outside it, all local to the square.
 type Barrier = (u8, (u16, u16), (u16, u16), (u16, u16));
 
-fn npc_type(engine: &Engine, name: &str) -> u16 {
+fn npc_type(engine: &Engine, name: &str) -> TypeId {
     engine.cache.npcs.get_by_debugname(name).expect(name).id
 }
 
@@ -45,7 +45,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
 }
 
 fn loc(engine: &Engine, name: &str) -> TypeId {
-    TypeId::from_int(engine.cache.locs.get_by_debugname(name).expect(name).id as i32)
+    engine.cache.locs.get_by_debugname(name).expect(name).id
 }
 
 fn varp(engine: &Engine, pid: Pid, name: &str) -> i32 {
