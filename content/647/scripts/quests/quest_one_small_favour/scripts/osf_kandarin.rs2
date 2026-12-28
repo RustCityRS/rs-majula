@@ -17,6 +17,23 @@ if ($option = 2) {
 return(true);
 
 [label,arhein_favour]
+if (%one_small_favour >= ^one_small_favour_arhein_back) {
+    ~chatplayer("<p,happy>Hello again.");
+    ~chatnpc("<p,happy>Many thanks for bringing me the weather report, one of my associates has taken some T.R.A.S.H to your Gnome Glider Pilot friend on White Wolf mountain. Once again, many thanks for your help.");
+    ~chatplayer("<p,happy>Thanks!");
+    return;
+}
+if (%one_small_favour = ^one_small_favour_weather_report & inv_total(inv, favour_weather_report) > 0) {
+    ~chatplayer("<p,neutral>I have the weather report for you.");
+    ~chatnpc("<p,happy>Fantastic...let's see it!");
+    inv_del(inv, favour_weather_report, 1);
+    %one_small_favour = ^one_small_favour_arhein_back;
+    ~objbox(favour_weather_report, "You show the weather report to Arhein.", 250, 0, divide(^objbox_height, 2));
+    ~chatnpc("<p,happy>Wonderful...well the weather report is slightly unspecific, but I feel much better anyway for getting it. Hopefully now the Seers will take some responsibility if my ships go down to the bottom of the ocean.");
+    ~chatnpc("<p,happy>I'll get one of my associates to take some T.R.A.S.H to your Gnome Gilder Pilot friend on White Wolf mountain. Once again, many thanks for your help.");
+    ~chatplayer("<p,happy>Thanks!");
+    return;
+}
 if (%one_small_favour > ^one_small_favour_tea_given) {
     ~chatplayer("<p,quiz>What did you want me to do again?");
     ~chatnpc("<p,neutral>Go to Seers Village and ask the new chap there, Phantuwti, for a weather report...then I'll give you the Triple Redundant Aero Super Hawser.");
@@ -46,7 +63,13 @@ if ($option = 2) {
 
 // Phantuwti Fanstuwi Farsight.
 [opnpc1,favour_phantuwti_farsight]
-if (~osf_between(^one_small_favour_arhein, ^one_small_favour_phantuwti_back) = false) {
+if (%one_small_favour = ^one_small_favour_petra_freed) {
+    @phantuwti_petra;
+}
+if (~osf_between(^one_small_favour_phantuwti_back, ^one_small_favour_arhein_back) = true) {
+    @phantuwti_vane;
+}
+if (~osf_between(^one_small_favour_arhein, ^one_small_favour_petra_freed) = false) {
     ~displaymessage(^dm_default);
     return;
 }

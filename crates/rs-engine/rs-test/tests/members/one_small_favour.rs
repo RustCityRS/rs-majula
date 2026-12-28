@@ -1102,3 +1102,152 @@ fn the_mattress_the_scroll_and_the_slagilith_free_petra() {
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
     });
 }
+
+#[cfg(since_647)]
+const LADDER: (u16, u16) = (2715, 3472);
+#[cfg(since_647)]
+const VANE: (u16, u16) = (2702, 3476);
+
+#[cfg(since_647)]
+fn level(engine: &Engine, client: &HarnessClient) -> u8 {
+    engine.harness_player(client.pid).unwrap().pathing.coord.y()
+}
+
+#[cfg(since_647)]
+/// Searches (op5) the weathervane from where the player stands, walking across the roof.
+fn search_vane(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    let loc = loc_id(engine, "osf_weathervane");
+    let mut p = ClientPacket::new();
+    p.p2_alt2(loc.int()).p2_alt2(VANE.0 as i32).p1_alt1(0).p2_alt1(VANE.1 as i32);
+    client.send(ClientProt::OpLoc5, &p.finish());
+    stay_on(engine, client);
+    converse(engine, client, choices, 100)
+}
+
+#[cfg(since_647)]
+/// Uses the obj in `slot` on the weathervane.
+fn use_on_vane(engine: &mut Engine, client: &mut HarnessClient, slot: u16, name: &str) -> Conversation {
+    let obj = id(engine, "obj", name);
+    let loc = loc_id(engine, "osf_weathervane");
+    client.op_loc_t(VANE.0, VANE.1, loc, BACKPACK, slot, obj);
+    act(engine, client)
+}
+
+#[cfg(since_647)]
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
+    let o = id(engine, "obj", name);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let player = engine.harness_player(client.pid).unwrap();
+    let inv = player.invs.get(&inv).unwrap();
+    (0..28)
+        .find(|&s| inv.get(s).is_some_and(|i| i.obj == o))
+        .unwrap_or_else(|| panic!("no {name} held"))
+}
+
+#[cfg(since_647)]
+/// Uses a broken vane part on Lumbridge's anvil.
+fn on_anvil(engine: &mut Engine, client: &mut HarnessClient, part: &str) -> Conversation {
+    let slot = slot_of(engine, client, part);
+    let part = id(engine, "obj", part);
+    let loc = TypeId::from_int(12692);
+    let (sx, sz) = beside(3229, 0, 3254);
+    engine.harness_telejump(client.pid, sx, 0, sz);
+    settle(engine, client, 3);
+    client.op_loc_t(3229, 3254, loc, BACKPACK, slot, part);
+    act(engine, client)
+}
+
+#[cfg(since_647)]
+/// Climbs the seers' ladder to the roof from beside it.
+fn climb(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    let (sx, sz) = beside(LADDER.0, 1, LADDER.1);
+    engine.harness_telejump(client.pid, sx, 1, sz);
+    settle(engine, client, 3);
+    let ladder = loc_id(engine, "favour_seer_ladder");
+    client.op_loc(1, LADDER.0, LADDER.1, ladder);
+    stay_on(engine, client);
+    converse(engine, client, &[], 20)
+}
+
+#[cfg(since_647)]
+#[test]
+fn phantuwti_shows_the_weather_vane_and_its_repair_earns_the_report() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_vane", 145);
+
+        climb(engine, &mut client);
+        assert_eq!(level(engine, &client), 1, "no permission to climb yet");
+
+        talk(
+            engine,
+            &mut client,
+            "favour_phantuwti_farsight",
+            &[
+                "I've released Petra, she should have returned.",
+                "I'll run you through if you don't give me that weather report.",
+                "Why can't you get a clear picture?",
+                "Which special Seers tools do you mean?",
+                "What do you mean, 'special combination of items'?",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 150, "the roof is opened");
+
+        climb(engine, &mut client);
+        assert_eq!(level(engine, &client), 3, "on the roof");
+
+        // It takes a hammer to loosen the parts.
+        give(engine, &client, 27, "hammer");
+        let t = search_vane(engine, &mut client, &["Yes, hit them with a hammer."]);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        assert_eq!(stage(engine, &client), 151, "loosened; {:?}", t.texts);
+        search_vane(engine, &mut client, &[]);
+        assert_eq!(stage(engine, &client), 152, "parts taken");
+        for part in ["favour_ornament_broken", "favour_directionals_broken", "favour_pillar_broken"] {
+            assert_eq!(held(engine, &client, part), 1, "{part}");
+        }
+
+        // Down again by the trapdoor.
+        let trapdoor = loc_id(engine, "favour_roof_trapdoor");
+        client.op_loc(1, LADDER.0, LADDER.1, trapdoor);
+        stay_on(engine, &mut client);
+        converse(engine, &mut client, &[], 40);
+        assert_eq!(level(engine, &client), 1, "down from the roof");
+
+        // No bar, no repair.
+        on_anvil(engine, &mut client, "favour_ornament_broken");
+        assert_eq!(held(engine, &client, "favour_ornament_broken"), 1);
+        give(engine, &client, 10, "bronze_bar");
+        give(engine, &client, 11, "iron_bar");
+        give(engine, &client, 12, "steel_bar");
+        for (broken, fixed) in [
+            ("favour_ornament_broken", "favour_ornament_fixed"),
+            ("favour_directionals_broken", "favour_directionals_fixed"),
+            ("favour_pillar_broken", "favour_pillar_fixed"),
+        ] {
+            on_anvil(engine, &mut client, broken);
+            assert_eq!(held(engine, &client, broken), 0, "{broken}");
+            assert_eq!(held(engine, &client, fixed), 1, "{fixed}");
+        }
+        for bar in ["bronze_bar", "iron_bar", "steel_bar"] {
+            assert_eq!(held(engine, &client, bar), 0, "{bar} used");
+        }
+
+        climb(engine, &mut client);
+        assert_eq!(level(engine, &client), 3);
+        for fixed in ["favour_ornament_fixed", "favour_directionals_fixed", "favour_pillar_fixed"] {
+            assert_eq!(stage(engine, &client), 152);
+            let slot = slot_of(engine, &client, fixed);
+            use_on_vane(engine, &mut client, slot, fixed);
+            assert_eq!(held(engine, &client, fixed), 0, "{fixed} fitted");
+        }
+        assert_eq!(stage(engine, &client), 155, "the vane is fixed");
+        assert_eq!(var(engine, &client, "onesmallfavourmulti") >> 26 & 1, 1, "weathervanefixed");
+
+        talk(engine, &mut client, "favour_phantuwti_farsight", &["I've fixed the weather vane!"]);
+        assert_eq!(stage(engine, &client), 156);
+        assert_eq!(held(engine, &client, "favour_weather_report"), 1);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}

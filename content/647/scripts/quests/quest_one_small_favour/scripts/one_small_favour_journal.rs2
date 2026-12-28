@@ -40,7 +40,7 @@ if ($stage = ^one_small_favour_started) {
         $text = append($text, "@str@Captain Shanks will not take the hatchet.||");
         $text = append($text, "@dbl@I need to take the @dre@blunt hatchet@dbl@ to @dre@Brian's Axes@dbl@|");
         $text = append($text, "@dbl@in @dre@Port Sarim@dbl@ myself.");
-    } else if ($stage >= ^one_small_favour_tassie & $stage < ^one_small_favour_phantuwti_back) {
+    } else if ($stage >= ^one_small_favour_tassie & $stage < ^one_small_favour_bleemadge_back) {
         $text = append($text, "@str@Tassie Slipcast's debt to Hammerspike Stoutbeard is the|");
         $text = append($text, "@str@next favour to settle.||");
         if ($stage = ^one_small_favour_tassie) {
@@ -84,8 +84,26 @@ if ($stage = ^one_small_favour_started) {
                 $text = append($text, "@str@I fixed the landing lights.||");
                 $text = append($text, "@dbl@I should tell @dre@Rantz@dbl@.");
             }
+        } else if ($stage >= ^one_small_favour_arhein_back) {
+            $text = append($text, "@str@I gave Arhein the weather report.||");
+            $text = append($text, "@dbl@Arhein has sent the @dre@T.R.A.S.H.@dbl@ I should go back to|");
+            $text = append($text, "@dre@Captain Bleemadge@dbl@ on @dre@White Wolf Mountain@dbl@.");
+        } else if ($stage >= ^one_small_favour_weather_report) {
+            $text = append($text, "@str@I repaired the weather vane.||");
+            $text = append($text, "@dbl@I need to take the @dre@weather report@dbl@ to @dre@Arhein@dbl@|");
+            $text = append($text, "@dbl@in @dre@Catherby@dbl@.");
+        } else if ($stage >= ^one_small_favour_vane_fixed) {
+            $text = append($text, "@str@I repaired the weather vane.||");
+            $text = append($text, "@dbl@I should tell @dre@Phantuwti@dbl@.");
+        } else if ($stage >= ^one_small_favour_phantuwti_back) {
+            $text = append($text, "@str@I freed Petra.||");
+            $text = append($text, "@dbl@Phantuwti's @dre@weather vane@dbl@, on his roof, is broken. I need|");
+            $text = append($text, "@dbl@to repair it before he can give me a weather report.");
+        } else if ($stage >= ^one_small_favour_petra_freed) {
+            $text = append($text, "@str@I freed Petra.||");
+            $text = append($text, "@dbl@I should ask @dre@Phantuwti@dbl@ for the weather report.");
         } else {
-            // 120 to 149: only the lines already struck; no source gives the rest.
+            // 120 to 144: only the lines already struck.
             $text = append($text, "@str@Arhein will give me T.R.A.S.H. if I get a weather|");
             $text = append($text, "@str@report for his ships.||");
             $text = append($text, "@str@I fixed the landing lights.");
