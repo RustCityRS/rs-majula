@@ -238,8 +238,8 @@ if_openoverlay(fade_from_black);
 p_delay(^easter11_fade_ticks);
 if_openoverlay(null);
 // The line after the scroll is queued behind it (Hawthorn is not built, so it always applies).
-queue(easter11_holly_complete, 0);
-queue(easter11_holly_snow_task, 1);
+queue(easter11_holly_complete, 0, 0);
+queue(easter11_holly_snow_task, 1, 0);
 
 [queue,easter11_holly_snow_task]
 ~chatnpc_specific("Queen of Snow", easter11_queen_of_snow, "<p,neutral>Mortal, I have my own task for you. Speak to me if you would like to earn an additional reward.");
