@@ -349,14 +349,14 @@ fn observatory_quest_ladder_warns_before_the_dungeon() {
         let mut client = stood_at(engine, 2457, 3186, 1, 0);
         let start = position(engine, client.pid);
         use_loc(engine, &mut client, "qip_obs_vstairs2", (2458, 3186));
-        client.resume_pausebutton(com("cws_warning_9:warn2"), 0xFFFF);
+        client.if_button(1, com("cws_warning_9:warn2"), 0xFFFF, TypeId::NULL);
         for _ in 0..4 {
             engine.tick();
         }
         let stayed = position(engine, client.pid);
         assert!(stayed.1 < 9000, "stayed out: {stayed:?} from {start:?}");
         use_loc(engine, &mut client, "qip_obs_vstairs2", (2458, 3186));
-        client.resume_pausebutton(com("cws_warning_9:warn1"), 0xFFFF);
+        client.if_button(1, com("cws_warning_9:warn1"), 0xFFFF, TypeId::NULL);
         for _ in 0..6 {
             engine.tick();
         }
