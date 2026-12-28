@@ -49,6 +49,11 @@ fn reach_vanstrom(engine: &mut Engine, client: &mut HarnessClient) {
 
 /// Walk beside the npc with this debugname and open its dialogue.
 fn reach_npc(engine: &mut Engine, client: &mut HarnessClient, debugname: &str) {
+    reach_npc_on(engine, client, debugname, None);
+}
+
+/// [`reach_npc`], taking the spawn on this level when the npc stands on more than one.
+fn reach_npc_on(engine: &mut Engine, client: &mut HarnessClient, debugname: &str, level: Option<u8>) {
     let vanstrom = engine
         .cache
         .npcs
@@ -60,7 +65,7 @@ fn reach_npc(engine: &mut Engine, client: &mut HarnessClient, debugname: &str) {
         .npcs
         .iter()
         .flatten()
-        .find(|n| n.npc.uid.id() == vanstrom)
+        .find(|n| n.npc.uid.id() == vanstrom && level.is_none_or(|l| n.npc.pathing.coord.y() == l))
         .map(|n| {
             let c = n.npc.pathing.coord;
             (n.npc.uid.nid(), c.x(), c.y(), c.z())
@@ -603,6 +608,130 @@ fn myreque_curpile_wrong_answers_knock_out_to_the_boat_keeping_the_bridge() {
         assert_eq!(get(engine, &client, "routequest"), 52, "stage kept");
         for n in 0..3 {
             assert!(rung_fixed(engine, &client, n), "rung {n} still mended");
+        }
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
+// ---- Part 4: the Myreque cave and its members ----
+
+/// The player's (x, level, z).
+fn at(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.y(), c.z())
+}
+
+/// Squeeze past the stalagmite (OPLOC2) at (3492, 9824) with level 25 Agility.
+fn squeeze_in(engine: &mut Engine, client: &mut HarnessClient) {
+    engine.harness_add_xp(client.pid, 16, 80_000);
+    let loc = *engine
+        .cache
+        .locs
+        .debugnames
+        .get("route_stalagmite_cave_entrace")
+        .expect("loc");
+    let (x, z) = (3492u16, 9824u16);
+    for (ax, az) in [(x - 1, z), (x, z + 1), (x + 1, z), (x, z - 1), (x - 1, z + 1)] {
+        if rsmod::is_flagged(ax, az, 0, 0x100 | 0x200000) {
+            continue;
+        }
+        engine.harness_telejump(client.pid, ax, 0, az);
+        for _ in 0..3 {
+            engine.tick();
+        }
+        client.packets();
+        let mut p = ClientPacket::new();
+        p.p2_alt1(loc.int()).p1_alt2(0).p2_alt2(x as i32).p2_alt3(z as i32);
+        client.send(ClientProt::OpLoc2, &p.finish());
+        let convo = converse(engine, client, &[], 30);
+        for _ in 0..10 {
+            engine.tick();
+            client.packets();
+        }
+        let _ = convo;
+        if at(engine, client).0 >= 3500 {
+            return;
+        }
+    }
+    panic!("never squeezed past: {:?} {:?}", at(engine, client), engine.script_errors.take());
+}
+
+fn spoken(engine: &Engine, client: &HarnessClient) -> i32 {
+    (get(engine, client, "routequestmulti") >> 10) & 31
+}
+
+/// Talk to a Myreque member in the chamber, answering choice boxes with `choices`.
+fn talk_member(engine: &mut Engine, client: &mut HarnessClient, name: &str, choices: &[&str]) -> Vec<String> {
+    reach_npc_on(engine, client, name, Some(2));
+    let convo = converse(engine, client, choices, 600);
+    assert_eq!(convo.unanswered, None, "{name}: {:?}", convo.texts);
+    let mut said = convo.texts;
+    said.extend(convo.messages);
+    said
+}
+
+#[test]
+fn myreque_stalagmite_squeeze_reaches_the_myreque_and_the_tunnel_leads_out() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_squeeze647", 60);
+        squeeze_in(engine, &mut client);
+        assert_eq!(at(engine, &client), (3505, 2, 9832), "the chamber the Myreque stand in");
+        click_loc(engine, &mut client, "route_cavewalltunnel", 1, 3505, 9831);
+        assert_eq!(at(engine, &client), (3491, 0, 9824), "back out to the Hollows tunnel");
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
+#[test]
+fn myreque_members_introductions_and_weapon_hand_over() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_members647", 60);
+        squeeze_in(engine, &mut client);
+
+        talk_member(engine, &mut client, "route_veliaf_hurtz", &["Ok, thanks."]);
+        assert_eq!(get(engine, &client, "routequest"), 65, "met Veliaf");
+        talk_member(engine, &mut client, "route_veliaf_hurtz", &["Not yet, I'll go do that now."]);
+        assert_eq!(get(engine, &client, "routequest"), 65, "the others come first");
+
+        let members = [
+            "route_sani_piliu",
+            "route_harold_evans",
+            "radigad_ponfit",
+            "polmafi_ferdygris",
+            "route_ivan_strom",
+        ];
+        for (n, name) in members.iter().enumerate() {
+            talk_member(engine, &mut client, name, &["Ok, thanks."]);
+            assert_eq!(spoken(engine, &client), (1 << (n + 1)) - 1, "{name} spoken to");
+        }
+
+        // One sword short: nothing is taken.
+        give_weapons(engine, &client);
+        give(engine, &client, 1, "steel_sword", 1);
+        let said = talk_member(engine, &mut client, "route_veliaf_hurtz", &["Ok, I'll go get them."]);
+        assert!(said.join(" ").contains("you don't seem to have"), "{said:?}");
+        assert_eq!(get(engine, &client, "routequest"), 65, "a sword is missing");
+        assert_eq!(held(engine, &client, "steel_longsword"), 1, "nothing taken");
+
+        give_weapons(engine, &client);
+        reach_npc_on(engine, &mut client, "route_veliaf_hurtz", Some(2));
+        for _ in 0..40 {
+            if get(engine, &client, "routequest") == 70 {
+                break;
+            }
+            converse(engine, &mut client, &[], 4);
+        }
+        assert_eq!(get(engine, &client, "routequest"), 70, "the cutscene is due");
+        for name in [
+            "steel_longsword",
+            "steel_sword",
+            "steel_dagger",
+            "steel_mace",
+            "steel_warhammer",
+        ] {
+            assert_eq!(held(engine, &client, name), 0, "{name} handed over");
         }
         assert!(engine.script_errors.take().is_empty(), "no script errors");
     });
