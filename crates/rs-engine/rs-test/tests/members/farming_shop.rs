@@ -95,7 +95,7 @@ fn beside(
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     engine.tick();
-    engine.harness_telejump(client.pid, x + 1, 0, z);
+    engine.harness_telejump(client.pid, x, 0, z);
     hold(engine, &client, items);
     ticks(engine, &mut client, 2);
     (client, nid)
@@ -108,7 +108,7 @@ fn open(engine: &Engine, client: &HarnessClient) -> bool {
         .is_interface_open(SHOP)
 }
 
-fn until_shop(engine: &mut Engine, client: &mut HarnessClient) -> String {
+fn until_shop(engine: &mut Engine, client: &mut HarnessClient, keeper: &str) -> String {
     let mut packets = Vec::new();
     for _ in 0..10 {
         packets.extend(ticks(engine, client, 1));
@@ -117,7 +117,7 @@ fn until_shop(engine: &mut Engine, client: &mut HarnessClient) -> String {
             break;
         }
     }
-    assert!(open(engine, client), "the shop opens");
+    assert!(open(engine, client), "{keeper}: the shop opens");
     text(&packets)
 }
 
@@ -151,7 +151,7 @@ fn each_keeper_trades_2011_s_stock() {
             let (mut client, nid) =
                 beside(engine, keeper, &format!("farmbuy{n}"), &[("coins", 1000)]);
             client.op_npc(3, nid);
-            let titled = until_shop(engine, &mut client);
+            let titled = until_shop(engine, &mut client, keeper);
             assert!(titled.contains(title), "{title}: {titled}");
             for (name, base) in [
                 ("basket_empty", 10),
@@ -193,7 +193,7 @@ fn a_keeper_buys_crops() {
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = beside(engine, KEEPERS[0].0, "farmsell", &[("potato", 1)]);
         client.op_npc(3, nid);
-        until_shop(engine, &mut client);
+        until_shop(engine, &mut client, KEEPERS[0].0);
         let potato = obj(engine, "potato");
         // Sell 1.
         client.if_button(2, SIDE_BACKPACK, 0, potato);
@@ -211,7 +211,10 @@ fn the_keepers_talk() {
             let (mut client, nid) = beside(engine, keeper, &format!("farmtalk{n}"), &[]);
             client.op_npc(1, nid);
             let said = text(&ticks(engine, &mut client, 5));
-            assert!(said.contains("Hello. How can I help you?"), "{said}");
+            assert!(
+                said.contains("Hello. How can I help you?"),
+                "{keeper}: {said}"
+            );
             client.resume_pausebutton(com("npcchat1:npcchat1next"), NONE);
             let said = text(&ticks(engine, &mut client, 3));
             assert!(
@@ -238,7 +241,7 @@ fn the_keepers_talk() {
             client.resume_pausebutton(com("npcchat1:npcchat1next"), NONE);
             ticks(engine, &mut client, 3);
             client.resume_pausebutton(com(shop), NONE);
-            until_shop(engine, &mut client);
+            until_shop(engine, &mut client, keeper);
         }
     });
 }
