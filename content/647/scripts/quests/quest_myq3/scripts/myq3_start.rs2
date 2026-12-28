@@ -9,6 +9,9 @@ if (%myq3_main_quest >= ^myq3_hideout_found & %myq3_main_quest < ^myq3_veliaf_to
     }
     @myq3_veliaf_envoy;
 }
+if (%myq3_main_quest = ^myq3_book_delivered & inv_total(inv, myq3_safalaan_message) > 0) {
+    @myq3_veliaf_promotion;
+}
 if (%myq3_main_quest >= ^myq3_veliaf_told) {
     @myq3_veliaf_after_news;
 }

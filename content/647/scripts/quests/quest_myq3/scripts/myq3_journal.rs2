@@ -43,6 +43,15 @@ if ($s >= ^myq3_veliaf_told) {
 if ($s >= ^myq3_hideout_revisited) {
     $text = append($text, "@str@I told Vertida the news.|");
 }
+if ($s >= ^myq3_sketches_delivered) {
+    $text = append($text, "@str@I gave Safalaan sketches of Castle Drakan.|");
+}
+if ($s >= ^myq3_message_given) {
+    $text = append($text, "@str@I showed Safalaan the message about a laboratory.|");
+}
+if ($s >= ^myq3_book_delivered) {
+    $text = append($text, "@str@I found a book in the laboratory and gave it to Safalaan.|");
+}
 if ($s < ^myq3_message_delivered) {
     $text = append($text, "@dbl@I should take Vertida's message to @dre@Veliaf Hurtz@dbl@ in Burgh de Rott.|");
 } else if ($s < ^myq3_veliaf_told) {
@@ -51,6 +60,14 @@ if ($s < ^myq3_message_delivered) {
     $text = append($text, "@dbl@I should take the news to @dre@Vertida@dbl@ in the hideout.|");
 } else if ($s < ^myq3_safalaan_met) {
     $text = append($text, "@dbl@Vertida wants me to find @dre@Safalaan@dbl@ near Castle Drakan.|");
+} else if ($s < ^myq3_sketches_delivered) {
+    $text = append($text, "@dbl@@dre@Safalaan@dbl@ wants sketches of Castle Drakan.|");
+} else if ($s < ^myq3_message_given) {
+    $text = append($text, "@dbl@Sarius spoke of a message hidden near where I met Safalaan. I should show it to @dre@Safalaan@dbl@.|");
+} else if ($s < ^myq3_book_delivered) {
+    $text = append($text, "@dbl@I should look for the laboratory for @dre@Safalaan@dbl@.|");
+} else {
+    $text = append($text, "@dbl@I should take Safalaan's sealed message to @dre@Veliaf Hurtz@dbl@.|");
 }
 ~quest_journal("The Darkness of Hallowvale", $text);
 

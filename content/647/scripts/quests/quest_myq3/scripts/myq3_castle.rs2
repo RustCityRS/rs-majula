@@ -39,6 +39,12 @@ if (%myq3_main_quest < ^myq3_hideout_revisited) {
     ~displaymessage(^dm_default);
     return;
 }
+if (%myq3_main_quest < ^myq3_book_delivered & %myq3_main_quest >= ^myq3_message_given & inv_total(inv, myq3_haemalchemy_vol_1) > 0) {
+    @myq3_safalaan_book;
+}
+if (%myq3_main_quest = ^myq3_book_delivered & inv_total(inv, myq3_safalaan_message) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, myq3_safalaan_message, 1);
+}
 if (%myq3_main_quest < ^myq3_safalaan_met) {
     @myq3_safalaan_meeting;
 }
@@ -112,6 +118,9 @@ mes("Safalaan gives you some charcoal and papyrus.");
 @myq3_safalaan_menu;
 
 [label,myq3_safalaan_menu]
+if (%myq3_sketches_given = 1 & %myq3_sarius_message_given = 0 & inv_total(inv, myq3_sarius_message) > 0) {
+    @multi2("I have a message for you Safalaan - it may be important!", myq3_safalaan_message_give, "Okay, thanks.", myq3_safalaan_thanks);
+}
 if (%myq3_sketches_given = 1) {
     @multi5("How do you like those sketches I did for you?", myq3_safalaan_liked, "Is there any new information?", myq3_safalaan_news, "Can you tell me something about this area?", myq3_safalaan_area, "What should I do now?", myq3_safalaan_next, "Okay, thanks.", myq3_safalaan_thanks);
 }

@@ -1006,3 +1006,229 @@ fn sketches_and_vanstrom() {
         );
     });
 }
+
+// Part 5: the message, the laboratory, the book and the finish.
+
+const THIEVING: usize = 17;
+const CONSTRUCTION: usize = 22;
+
+/// Stands around `at` and sends `act` for `loc` there until `done` is true.
+#[track_caller]
+fn lab_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    at: (u16, u16),
+    loc: &str,
+    act: impl Fn(&mut HarnessClient, TypeId),
+    done: impl Fn(&Engine, &HarnessClient, (u16, u16)) -> bool,
+) -> Conversation {
+    let l = loc_id(engine, loc);
+    let level = (0u8..4)
+        .find(|&y| engine.zones.loc_at(at.0, y, at.1, l).is_some())
+        .unwrap_or_else(|| panic!("no {loc} at {at:?}"));
+    let mut stands = Vec::new();
+    for dz in -2i16..=2 {
+        for dx in -2i16..=2 {
+            let (x, z) = (at.0.wrapping_add_signed(dx), at.1.wrapping_add_signed(dz));
+            if !rsmod::is_flagged(x, z, level, 0x100 | 0x200000) {
+                stands.push((x, z));
+            }
+        }
+    }
+    stands.sort_by_key(|&(x, z)| x.abs_diff(at.0) + z.abs_diff(at.1));
+    for stand in stands {
+        engine.harness_telejump(client.pid, stand.0, level, stand.1);
+        settle(engine, client, 3);
+        act(client, l);
+        let t = converse(engine, client, &[], 30);
+        if done(engine, client, stand) {
+            return t;
+        }
+    }
+    panic!("{loc} at {at:?} level {level}: nothing happened from any tile beside it")
+}
+
+fn xz(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
+    let (x, _, z) = at_now(engine, client);
+    (x, z)
+}
+
+#[test]
+fn lab_to_quest_complete() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        // The sketches are handed over: stage 150 and varbit myq3_sketches_given (bit 10).
+        let mut client = login(engine, "myq3_lab", 150 | 1024);
+        let errors = rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors);
+        // Safalaan is at the base camp: varbit myq3_safalaan_visible (bits 12-14) = 2.
+        set_flags(engine, &client, 2 << 12);
+        give(engine, &client, 0, "knife");
+        let knife = id(engine, "obj", "knife");
+
+        let t = lab_loc(
+            engine,
+            &mut client,
+            (3627, 3253),
+            "myq3_fireplace_loose_tile",
+            |c, l| c.op_loc_t(3627, 3253, l, BACKPACK, 0, knife),
+            |e, c, _| held(e, c, "myq3_sarius_message") == 1,
+        );
+        shows(&t, "stuffed behind a loose tile");
+        assert_eq!(stage(engine, &client), 155);
+        let s = slot_of(engine, &client, "myq3_sarius_message");
+        let message = id(engine, "obj", "myq3_sarius_message");
+        client.if_button(1, BACKPACK, s, message);
+        settle(engine, &mut client, 3);
+        assert_eq!(stage(engine, &client), 160);
+
+        let t = talk_near(
+            engine,
+            &mut client,
+            "myreque_pt3_multi_safalaan_basecamp",
+            &["I have a message for you Safalaan - it may be important!"],
+        );
+        shows(&t, "some sort of laboratory");
+        assert_eq!(stage(engine, &client), 170);
+
+        let t = lab_loc(
+            engine,
+            &mut client,
+            (3627, 3248),
+            "myq3_statue_painting_multi",
+            |c, l| c.op_loc_t(3627, 3248, l, BACKPACK, 0, knife),
+            |_, _, _| true,
+        );
+        shows(&t, "You slash the painting");
+        lab_loc(
+            engine,
+            &mut client,
+            (3627, 3248),
+            "myq3_statue_painting_multi",
+            |c, l| c.op_loc(1, 3627, 3248, l),
+            |e, c, _| held(e, c, "myq3_lab_ornate_key") == 1,
+        );
+
+        lab_loc(
+            engine,
+            &mut client,
+            (3638, 3304),
+            "myq3_lab_tapestry_multi",
+            |c, l| c.op_loc_t(3638, 3304, l, BACKPACK, 0, knife),
+            |_, _, _| true,
+        );
+        lab_loc(
+            engine,
+            &mut client,
+            (3638, 3304),
+            "myq3_lab_tapestry_multi",
+            |c, l| c.op_loc(5, 3638, 3304, l),
+            |e, c, from| xz(e, c) != from,
+        );
+
+        let key = id(engine, "obj", "myq3_lab_ornate_key");
+        let s = slot_of(engine, &client, "myq3_lab_ornate_key");
+        lab_loc(
+            engine,
+            &mut client,
+            (3641, 3304),
+            "myq3_lab_vamp_statue_multi",
+            |c, l| c.op_loc_t(3641, 3304, l, BACKPACK, s, key),
+            |e, c, _| held(e, c, "myq3_lab_ornate_key") == 0,
+        );
+        lab_loc(
+            engine,
+            &mut client,
+            (3641, 3307),
+            "myq3_laboratory_door_closed",
+            |c, l| c.op_loc(1, 3641, 3307, l),
+            |e, c, from| xz(e, c) != from,
+        );
+
+        assert!(!rsmod::is_flagged(3636, 9696, 0, 0x100 | 0x200000), "landing below");
+        assert!(!rsmod::is_flagged(3642, 3304, 0, 0x100 | 0x200000), "landing above");
+        lab_loc(
+            engine,
+            &mut client,
+            (3643, 3304),
+            "myq3_lab_stairs_down",
+            |c, l| c.op_loc(1, 3643, 3304, l),
+            |e, c, _| xz(e, c) == (3636, 9696),
+        );
+        lab_loc(
+            engine,
+            &mut client,
+            (3629, 9695),
+            "myq3_broken_rune_case",
+            |c, l| c.op_loc(2, 3629, 9695, l),
+            |e, c, _| held(e, c, "lawrune") == 1 && held(e, c, "airrune") == 1,
+        );
+
+        let book = id(engine, "obj", "myq3_haemalchemy_vol_1");
+        for (dx, dz) in [(0i16, -3i16), (-3, 0), (3, 0), (0, 3), (0, -2), (-2, 0), (2, 0), (0, 2)] {
+            let (x, z) = (3627u16.wrapping_add_signed(dx), 9689u16.wrapping_add_signed(dz));
+            if rsmod::is_flagged(x, z, 0, 0x100 | 0x200000) {
+                continue;
+            }
+            engine.harness_telejump(client.pid, x, 0, z);
+            settle(engine, &mut client, 3);
+            client.op_obj_t(3627, 9689, book, rs_test::names::com("magic:sb16"), u16::MAX, TypeId::NULL);
+            settle(engine, &mut client, 10);
+            if held(engine, &client, "myq3_haemalchemy_vol_1") > 0 {
+                break;
+            }
+        }
+        assert_eq!(held(engine, &client, "myq3_haemalchemy_vol_1"), 1, "telegrabbed");
+
+        let t = talk_near(engine, &mut client, "myreque_pt3_multi_safalaan_basecamp", &[]);
+        shows(&t, "a sealed message");
+        assert_eq!(stage(engine, &client), 200);
+        assert_eq!(held(engine, &client, "myq3_safalaan_message"), 1);
+        assert_eq!(held(engine, &client, "myq3_shortcut_rewardkey"), 1);
+        assert_eq!(held(engine, &client, "myq3_haemalchemy_vol_1"), 0);
+
+        let qp_varp = id(engine, "varp", "qp");
+        let read = |engine: &Engine, client: &HarnessClient| {
+            let player = engine.harness_player(client.pid).unwrap();
+            (
+                player.vars.get(qp_varp.g2()).as_int(),
+                player.stats.xp[AGILITY],
+                player.stats.xp[THIEVING],
+                player.stats.xp[CONSTRUCTION],
+            )
+        };
+        let before = read(engine, &client);
+        let t = talk(engine, &mut client, "veliaf_hurtz_3539", &[]);
+        shows(&t, "tome of experience");
+        settle(engine, &mut client, 5);
+        let after = read(engine, &client);
+        assert_eq!(stage(engine, &client), 320, "quest complete");
+        assert_eq!(after.0 - before.0, 2, "2 quest points");
+        assert_eq!(
+            (after.1 - before.1, after.2 - before.2, after.3 - before.3),
+            (70000, 60000, 20000),
+            "experience in tenths"
+        );
+        assert_eq!(held(engine, &client, "myq3_xp_tome_3"), 1);
+        engine.harness_close_modal(client.pid);
+        settle(engine, &mut client, 2);
+
+        // One of the tome's three uses.
+        let s = slot_of(engine, &client, "myq3_xp_tome_3");
+        let tome = id(engine, "obj", "myq3_xp_tome_3");
+        let xp = read(engine, &client).1;
+        client.if_button(1, BACKPACK, s, tome);
+        settle(engine, &mut client, 2);
+        let none = TypeId::from_int(0xFFFF);
+        client.if_button(1, rs_test::names::com("interface_134:agility"), 0xFFFF, none);
+        engine.tick();
+        client.if_button(1, rs_test::names::com("interface_134:confirm"), 0xFFFF, none);
+        converse(engine, &mut client, &[], 20);
+        assert_eq!(read(engine, &client).1 - xp, 20000, "2,000 experience");
+        assert_eq!(held(engine, &client, "myq3_xp_tome_2"), 1);
+
+        assert_eq!(
+            rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors),
+            errors
+        );
+    });
+}
