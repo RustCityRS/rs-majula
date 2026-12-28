@@ -14,6 +14,7 @@ use rs_pack::cache::varp::VarPlayerScope;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -101,7 +102,7 @@ fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
 }
 
 /// The one spawn of the npc: (nid, x, level, z).
-fn spawn(engine: &Engine, name: &str) -> (u16, u16, u8, u16) {
+fn spawn(engine: &Engine, name: &str) -> (Nid, u16, u8, u16) {
     let want = id(engine, "npc", name);
     engine
         .npc_list

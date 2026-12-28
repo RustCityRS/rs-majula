@@ -7867,7 +7867,10 @@ scope=temp
 [varplayer_2156]
 
 // 2157
-[varplayer_2157]
+// Cache 786's varp 2157 has no fields and no script or varbit reads it: the date_minutes of
+// Bert's last daily sand (quest_handsand/bert.rs2). Server-side.
+[handsand_bert_daily]
+scope=perm
 
 // 2158
 [varplayer_2158]
@@ -7932,9 +7935,8 @@ transmit=yes
 transmit=yes
 
 // 2173
-[handsand_bert_daily]
+[varplayer_2173]
 transmit=yes
-scope=perm
 
 // 2174
 [varplayer_2174]
@@ -8002,5 +8004,4 @@ type=string
 // 8
 [varplayer_2189]
 type=string
-
 
