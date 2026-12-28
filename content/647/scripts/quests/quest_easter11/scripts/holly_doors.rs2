@@ -46,3 +46,16 @@ if (last_useitem = easter11_key_cloud & %easter11_miniquest = ^easter11_water_ke
     return;
 }
 ~displaymessage(^dm_default);
+
+// The way back into the ice cave and out of it (the cache's "Ascend", "Cave exit" and "Hole"
+// ops). No source found: the tiles, ours being the same landing and the steam cloud's side.
+[oploc1,easter11_door_cloud_multi]
+if (%easter11_miniquest >= ^easter11_cloud_key_used) {
+    p_teleport(^easter11_ice_cave_landing);
+}
+
+[oploc1,easter11_ice_cave_exit]
+p_teleport(^easter11_ice_cave_way_out);
+
+[oploc1,easter11_ice_cave_steam_tunnel]
+p_teleport(^easter11_ice_cave_way_out);

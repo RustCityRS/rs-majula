@@ -3,9 +3,14 @@
 // Branches the transcript marks "Transcript missing" are not written. No source found: the
 // chathead expressions (neutral throughout), whether a key lost or destroyed can be had again
 // (the Stone and Cloud spirits give one only while the player carries none), the pack-full
-// message, and the Queen of Snow's standard talks (the transcript says "Standard dialogue"
-// and gives no lines). The cloud spirit's "him/her" is read from the player's gender.
+// message. The cloud spirit's "him/her" is read from the player's gender.
 [opnpc1,easter11_queen_of_snow]
+if (%easter11_miniquest = ^easter11_cutscene_seen) {
+    @holly_snow_after_cutscene;
+}
+if (%easter11_miniquest = ^easter11_complete) {
+    @holly_snow_after_holly;
+}
 ~chatnpc("<p,neutral>Welcome to the Land of Holly and Hawthorn, noble visitor.");
 def_int $option = ~p_choice5("Where should I look for the true Year?", 1, "Who are you?", 2, "What is this place?", 3, "Do you have a task for me?", 4, "Goodbye.", 5);
 if ($option = 1) {
@@ -14,7 +19,64 @@ if ($option = 1) {
     ~chatnpc("<p,neutral>Question the rocks; question the water; question the cloud. They know who holds them back from the spring.");
     return;
 }
-// Transcript missing: the Queen of Snow's "Standard dialogue" for the other options.
+if ($option = 2) {
+    @holly_snow_who;
+} else if ($option = 3) {
+    @holly_snow_place;
+}
+// "Do you have a task for me?" starts Hawthorn (quest 190), which is not built.
+if_close;
+
+// Her "Standard dialogue" for "Who are you?" and "What is this place?", as the transcript
+// gives it in its Hawthorn section (tr21 857-870).
+[label,holly_snow_who]
+~chatplayer("<p,neutral>Who are you?");
+~chatnpc("<p,neutral>I am the Queen of Snow. The all-wise Guthix placed me in command of the forces of snow and ice that dominate the winter of each year.");
+def_int $option = ~p_choice3("What is this place?", 1, "Do you have a task for me?", 2, "Goodbye.", 3);
+if ($option = 1) {
+    @holly_snow_place;
+}
+if_close;
+
+[label,holly_snow_place]
+~chatplayer("<p,neutral>What is this place?");
+~chatnpc("<p,neutral>This is the Land of Holly and Hawthorn. It is the wild borderland between my Land of Snow and the Queen of Sunrise's gloomy domain.");
+~chatnpc("<p,neutral>Each spring, the Queen of Sunrise and I meet here to do ritual combat for control of the Year.");
+def_int $option = ~p_choice3("Who are you?", 1, "Do you have a task for me?", 2, "Goodbye.", 3);
+if ($option = 1) {
+    @holly_snow_who;
+}
+if_close;
+
+// After her cutscene (tr21 745-756). A player without the Year gets it again, silently: no
+// source says what happens to a lost one.
+[label,holly_snow_after_cutscene]
+if (inv_total(inv, easter11_year_real) = 0 & inv_total(bank, easter11_year_real) = 0) {
+    inv_add(inv, easter11_year_real, 1);
+}
+~chatnpc("<p,neutral>If you have found the Year, you should give it to the Queen of Sunrise.");
+def_int $option = ~p_choice4("Who are you?", 1, "What is this place?", 2, "Do you have a task for me?", 3, "Goodbye.", 4);
+if ($option = 1) {
+    @holly_snow_who;
+} else if ($option = 2) {
+    @holly_snow_place;
+}
+if_close;
+
+// After Holly (tr21 811-835), the branch before Hawthorn is started.
+[label,holly_snow_after_holly]
+~chatnpc("<p,neutral>Thank you for your help, mortal. It was difficult to let go, but now that I have...I feel free.");
+~chatnpc("<p,neutral>The Year is safe, but tradition demands that the Queen of Sunrise and I continue to fight. I have a reward for you if you fight on my side.");
+def_int $option = ~p_choice5("Who are you?", 1, "What is this place?", 2, "Do you have a task for me?", 3, "I've changed my mind about the sculpture I made.", 4, "Goodbye.", 5);
+if ($option = 1) {
+    @holly_snow_who;
+} else if ($option = 2) {
+    @holly_snow_place;
+} else if ($option = 4) {
+    ~chatplayer("<p,neutral>I've changed my mind about the sculpture I made.");
+    ~chatnpc("<p,neutral>You should be able to return to the ice cave and use a hammer and chisel to modify the statue, if you wish.");
+    ~chatnpc("<p,neutral>I will always remember the first statue you made for me, though.");
+}
 if_close;
 
 // The menu every spirit offers, in the transcript's order: "Where can I find the true Year?"

@@ -125,6 +125,9 @@ if ($option = 1) {
 // The hammer and chisel on the block of ice, once the Queen has been offered something to
 // see: she asks what is to be carved.
 [oplocu,easter11_ice_sculpture_multi]
+if (%easter11_miniquest = ^easter11_complete & ((last_useitem = hammer & inv_total(inv, chisel) > 0) | (last_useitem = chisel & inv_total(inv, hammer) > 0))) {
+    @holly_modify_statue;
+}
 if (%easter11_miniquest = ^easter11_help_offered & ((last_useitem = hammer & inv_total(inv, chisel) > 0) | (last_useitem = chisel & inv_total(inv, hammer) > 0))) {
     ~chatnpc_specific("Queen of Snow", easter11_queen_of_snow_hiding, "<p,neutral>What are you going to carve?");
     def_int $option = ~p_choice4("A stag.", 1, "Cute baby animals.", 2, "The Easter Bunny bringing eggs.", 3, "Cute baby animals...impaled on swords!", 4);
@@ -145,6 +148,14 @@ if (%easter11_miniquest = ^easter11_help_offered & ((last_useitem = hammer & inv
     return;
 }
 ~displaymessage(^dm_default);
+
+// Modifying the statue after Holly (tr21 836-851). The transcript gives no player line, and
+// marks "Leave the statue as it is." as missing: it only closes the box.
+[label,holly_modify_statue]
+def_int $option = ~p_choice5_header("A stag.", ^easter11_sculpture_stag, "Cute baby animals.", ^easter11_sculpture_critters, "The Easter Bunny bringing eggs.", ^easter11_sculpture_bunny, "Cute baby animals...impaled on swords!", ^easter11_sculpture_hunter, "Leave the statue as it is.", 0, "Modify the statue?");
+if ($option > 0) {
+    %easter11_sculpture = $option;
+}
 
 // The cutscene (tr21 716-743): the Queen gets up and walks to the statue.
 [label,holly_queen_cutscene]
@@ -179,6 +190,7 @@ if_openoverlay(null);
 if_openoverlay(fade_to_black);
 p_delay(^easter11_fade_ticks);
 %easter11_miniquest = ^easter11_cutscene_seen;
+inv_add(inv, easter11_year_real, 1);
 if_openoverlay(fade_from_black);
 p_delay(^easter11_fade_ticks);
 if_openoverlay(null);

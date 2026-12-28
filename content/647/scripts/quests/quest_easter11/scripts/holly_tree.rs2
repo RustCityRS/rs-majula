@@ -9,7 +9,7 @@
 
 // Every interaction counts toward the reward, for a player who has started Holly.
 [proc,holly_tree_touch]
-if (%easter11_miniquest = ^easter11_started) {
+if (%easter11_miniquest = ^easter11_started | %easter11_miniquest = ^easter11_complete) {
     %easter11_holly_tree_interacted = 1;
 }
 
@@ -72,7 +72,16 @@ if (loc_find($tree, eviltree_normal_dead_f) = false) {
 }
 
 // Searching the fallen tree: the fake Year, for a player who has interacted with this tree.
+// After Holly the search charges the sunbeam crown instead (tr21 795-804, the wiki's
+// Sunbeam crown). No source found: the charges per tree (ours one) or a message.
 [oploc1,eviltree_normal_dead_f]
+if (%easter11_miniquest = ^easter11_complete & %easter11_holly_tree_interacted = 1) {
+    %easter11_holly_tree_interacted = 0;
+    if (%easter11_sunbeam_crown_charges < 255) {
+        %easter11_sunbeam_crown_charges = calc(%easter11_sunbeam_crown_charges + 1);
+    }
+    return;
+}
 if (%easter11_miniquest ! ^easter11_started | %easter11_holly_tree_interacted = 0) {
     return;
 }

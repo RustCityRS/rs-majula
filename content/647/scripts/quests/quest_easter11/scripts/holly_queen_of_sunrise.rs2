@@ -10,6 +10,12 @@ if (%easter11_miniquest = ^easter11_started & inv_total(inv, easter11_year_fake)
 if (%easter11_miniquest = ^easter11_year_failed) {
     @holly_queen_after_cutscene;
 }
+if (%easter11_miniquest = ^easter11_cutscene_seen & inv_total(inv, easter11_year_real) > 0) {
+    @holly_queen_true_year;
+}
+if (%easter11_miniquest = ^easter11_complete) {
+    @holly_queen_after_holly;
+}
 if (%easter11_miniquest ! ^easter11_not_started) {
     return;
 }
@@ -194,4 +200,61 @@ if ($option = 1) {
     ~chatnpc("<p,neutral>I don't know. It's somewhere in the Land of Holly and Hawthorn, but I don't know where. Maybe you should ask people around here.");
 }
 // Transcript missing: "Look for it yourself!".
+if_close;
+
+// Presenting the true Year and the final cutscene (tr21 757-794).
+[label,holly_queen_true_year]
+~chatnpc("<p,neutral>You've found it! The real Year!");
+inv_del(inv, easter11_year_real, 1);
+~chatnpc("<p,neutral>Where did you find it?");
+def_int $option = ~p_choice2("It was just lying around in a cave.", 1, "The Queen of Snow was hiding it.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>It was just lying around in a cave.");
+    ~chatnpc("<p,neutral>Oh! Ha ha ha! I was all worried over nothing. Oh, I'm such a silly thing. Aren't I, Snowie?");
+    ~chatnpc_specific("Queen of Snow", easter11_queen_of_snow, "<p,neutral>Oh, no, Your Majesty. You were right to worry. It would have been disastrous for spring to be held back.");
+    ~chatnpc_specific("Queen of Snow", easter11_queen_of_snow, "<p,neutral>But now that <displayname> has found the Year, we can perform the handover right away.");
+    ~chatnpc_specific("Queen of Snow", easter11_queen_of_snow, "<p,neutral>Okay! Let's do this!");
+} else {
+    ~chatplayer("<p,neutral>The Queen of Snow was hiding it.");
+    ~chatnpc("<p,neutral>Oh no! Snowie, is this true?");
+    ~chatnpc_specific("Queen of Snow", easter11_queen_of_snow, "<p,neutral>I...I'm sorry, Your Majesty.");
+    ~chatnpc("<p,neutral>Oh, no...");
+    ~chatnpc_specific("Queen of Snow", easter11_queen_of_snow, "<p,neutral>I couldn't bring myself to let go. I deeply apologise for holding back the spring.");
+    ~chatnpc("<p,neutral>Aww, no, Snowie, it's okay. I understand.");
+    ~chatnpc_specific("Queen of Snow", easter11_queen_of_snow, "<p,neutral>You should perform the handover now, O Queen of Sunrise.");
+    ~chatnpc("<p,neutral>I'll do it now, Snowie. But I'll see you in the autumn, okay?");
+}
+if_openoverlay(fade_to_black);
+p_delay(^easter11_fade_ticks);
+if_openoverlay(fade_from_black);
+p_delay(^easter11_fade_ticks);
+if_openoverlay(null);
+~chatnpc("<p,neutral>Stones, shoulder this cold globe; turn it to me. Stream, swallow your cracked ice; run fast; run free.");
+~chatnpc("<p,neutral>Cloud, cast your vital rain on this grey ground And conjure forth all nature's hue and sound.");
+~chatnpc("<p,neutral>All spirits, join my alchemy, and sing This leaden winter into golden spring!");
+if_openoverlay(fade_to_black);
+p_delay(^easter11_fade_ticks);
+if_openoverlay(fade_from_black);
+p_delay(^easter11_fade_ticks);
+if_openoverlay(null);
+// The line after the scroll is queued behind it (Hawthorn is not built, so it always applies).
+queue(easter11_holly_complete, 0);
+queue(easter11_holly_snow_task, 1);
+
+[queue,easter11_holly_snow_task]
+~chatnpc_specific("Queen of Snow", easter11_queen_of_snow, "<p,neutral>Mortal, I have my own task for you. Speak to me if you would like to earn an additional reward.");
+
+// Talking to her after Holly (tr21 795-810). "Goodbye." is "Transcript missing": it closes.
+[label,holly_queen_after_holly]
+~chatnpc("<p,neutral>There are still eeevil holly trees around here! You should kill some more for me! It'll charge up the sunbeam crown so you can talk to me more!");
+def_int $option = ~p_choice3("Why should I kill more evil trees?", 1, "Has spring arrived properly now?", 2, "Goodbye.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Why should I kill more evil trees?");
+    ~chatnpc("<p,neutral>Kill an evil holly tree and search its stump. That'll add more charges to the crown I gave you.");
+    ~chatnpc("<p,neutral>You can use the charges to teleport straight to evil trees in the real world. If you kill those trees, you get logs! And experience!");
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Has spring arrived properly now?");
+    ~chatnpc("<p,neutral>Yes! Everything is shiny and nice.");
+    ~chatnpc("<p,neutral>Thank you sooo much for your help. You're brilliant.");
+}
 if_close;
