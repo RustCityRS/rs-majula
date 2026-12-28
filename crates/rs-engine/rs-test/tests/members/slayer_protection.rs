@@ -5,6 +5,7 @@
 #![cfg(since_647)]
 
 use rs_engine::Engine;
+use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
@@ -99,9 +100,9 @@ fn heal(engine: &mut Engine, pid: Pid) {
     player.vars.set(LIFE, VarValue::Int((990 << 1) | bit0));
 }
 
-fn no_script_errors(engine: &mut Engine) {
-    let errors = engine.script_errors.take();
-    assert!(errors.is_empty(), "script errors: {errors:?}");
+/// `engine.script_errors` is only filled with a database: count instead.
+fn script_errors() -> u64 {
+    counters::get(&COUNTERS.script_errors)
 }
 
 fn fight(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, ticks: u32) {
@@ -134,7 +135,7 @@ fn a_banshee_drains_a_player_without_earmuffs() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let (mut client, nid) = hunter(engine, "slayerbare", "slayer_banshee_1", 15);
-        let _ = engine.script_errors.take();
+        let errors_before = script_errors();
         let mut lost = 0;
         for tick in 0..90 {
             if tick % 30 == 0 {
@@ -148,7 +149,7 @@ fn a_banshee_drains_a_player_without_earmuffs() {
                 break;
             }
         }
-        no_script_errors(engine);
+        assert_eq!(script_errors(), errors_before, "a script error");
         assert_eq!(
             lost,
             99,
@@ -168,11 +169,12 @@ fn a_dust_devil_shrugs_off_a_player_without_a_face_mask() {
         engine.harness_reset();
         let (mut client, nid) = hunter(engine, "slayerdust", "dust_devil", 65);
         let full = npc_hp(engine, nid);
+        let errors_before = script_errors();
         fight(engine, &mut client, nid, 20);
         assert_eq!(npc_hp(engine, nid), full, "no damage without the mask");
         assert!(level(engine, client.pid, PRAYER) < 99, "Prayer is drained");
 
-        no_script_errors(engine);
+        assert_eq!(script_errors(), errors_before, "a script error");
         wear(engine, client.pid, 0, "slayer_facemask");
         // Levels set from here do not refresh the drained combat bonuses, so
         // the devil's defence goes and the player keeps swinging.
@@ -191,7 +193,7 @@ fn a_dust_devil_shrugs_off_a_player_without_a_face_mask() {
                 break;
             }
         }
-        no_script_errors(engine);
+        assert_eq!(script_errors(), errors_before, "a script error");
         assert!(npc_hp(engine, nid) < full, "the mask lets hits land");
     });
 }
