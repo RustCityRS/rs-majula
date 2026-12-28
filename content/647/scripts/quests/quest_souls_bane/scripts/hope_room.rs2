@@ -73,8 +73,9 @@ if (%soulbane_hope_killedtally >= 5) {
     ~chatplayer("<p,happy>A bridge of hope! Tolna should feel that help is at hand by now!");
 }
 
-// The exit past the bridge leads on to Tolna's room (l46_81, level 1, beside its exit loc 23,28); the
-// entry tile is unsourced (For-Tyler list).
+// The exit past the bridge leads on to Tolna's room (l46_81, level 1). The player arrives on the room
+// floor east of its exit loc (23,28); 23,27 is blocked floor behind the wall. Entry tile unsourced
+// (For-Tyler list).
 [oploc1,soul_bane_hwall_void_exit]
 if (%soulbane_hope_bridgepres = 0) {
     return;
@@ -84,5 +85,5 @@ if (%soulbane_hope_bridgepres = 0) {
 [proc,soulbane_enter_tolna]
 %soulbane_curroom = ^souls_bane_room_tolna;
 ~music_unlock_play(music_No_Way_Out);
-p_telejump(1_46_81_23_27);
+p_telejump(1_46_81_24_28);
 ~soulbane_tolna_arrive;

@@ -905,7 +905,7 @@ fn hope_room_three_kills_each_then_the_bridge() {
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert_eq!(
             (c.x(), c.z(), c.y()),
-            (46 * 64 + 23, 81 * 64 + 27, 1),
+            (46 * 64 + 24, 81 * 64 + 28, 1),
             "in Tolna's room"
         );
         assert_eq!(bits(engine, &client, "soulbane", 9, 4), 5, "curroom: tolna");
@@ -1378,7 +1378,7 @@ fn whole_quest_from_launa_to_the_reward() {
         );
         assert_eq!(
             rift_top(engine, &client),
-            (46 * 64 + 23, 81 * 64 + 27, 1),
+            (46 * 64 + 24, 81 * 64 + 28, 1),
             "over the bridge to Tolna"
         );
 
