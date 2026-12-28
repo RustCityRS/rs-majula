@@ -103,11 +103,13 @@ if ($emote ! $expected) {
 if (%peng_emote_check = 0) {
     %peng_emote_check = 1;
     ~chatplayer("<p,happy>Whew, that was right. Two more moves to do. If I get those right, They should let me onboard.");
+    if_openside(peng_emote);
     return;
 }
 if (%peng_emote_check = 1) {
     %peng_emote_check = 2;
     ~chatplayer("<p,happy>I just need to do one more move and I'll have gotten the greeting right.");
+    if_openside(peng_emote);
     return;
 }
 def_boolean $hat = false;
@@ -143,7 +145,17 @@ if (%peng_rak_quest < ^red_raktuber_aboard) {
     ~red_raktuber_set_progress(^red_raktuber_aboard);
 }
 
-[opnpc1,peng_rak_penguin_sub_captain]
+// The captain stands behind his desk on blocked tiles (l55_90 1 50 42), so no tile beside
+// him can be walked to; he is spoken to across it.
+[opnpc1,peng_rak_penguin_sub_captain] @red_raktuber_captain;
+[apnpc1,peng_rak_penguin_sub_captain]
+if (npc_range(coord) > 4) {
+    p_aprange(4);
+    return;
+}
+@red_raktuber_captain;
+
+[label,red_raktuber_captain]
 if (%peng_rak_quest ! ^red_raktuber_aboard) {
     mes("Nothing interesting happens.");
     return;
@@ -474,3 +486,20 @@ stat_advance(construction, 30000);
 stat_advance(thieving, 20000);
 stat_advance(hunter, 15000);
 ~send_quest_complete2(^questlist_red_raktuber, peng_rak_hat_pufferfish, 250, ^red_raktuber_questpoints, "You have completed Hunt for Red Raktuber!", "3,000 Construction XP|2,000 Thieving XP|1,500 Hunter XP");
+
+// Between the submarine's two decks.
+[oploc1,peng_rak_sub_ladder]
+p_arrivedelay;
+~climb_ladder(movecoord(coord(), 0, 1, 0), true);
+
+[oploc1,peng_rak_sub_ladder2]
+p_arrivedelay;
+~climb_ladder(movecoord(coord(), 0, 1, 0), true);
+
+[oploc1,peng_rak_sub_ladder_hatch]
+p_arrivedelay;
+~climb_ladder(movecoord(coord(), 0, -1, 0), false);
+
+[oploc1,peng_rak_sub_ladder_top]
+p_arrivedelay;
+~climb_ladder(movecoord(coord(), 0, -1, 0), false);
