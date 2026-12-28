@@ -823,6 +823,7 @@ fn loc_named(engine: &Engine, name: &str) -> rs_ver::TypeId {
     engine.cache.locs.get_by_debugname(name).unwrap().id
 }
 
+#[track_caller]
 fn square(engine: &Engine, pid: Pid) -> (u16, u16, u8) {
     let c = engine.harness_player(pid).unwrap().pathing.coord;
     (c.x() / 64, c.z() / 64, c.y())
