@@ -259,7 +259,13 @@ if ($data = null) {
     ~displaymessage(^dm_default);
     return;
 }
-inv_add(inv, db_getfield($data, mining_table:rock_output, 0), 1);
+def_namedobj $essence = db_getfield($data, mining_table:rock_output, 0);
+// Members with Mining 30 mine pure essence instead, for the same xp, on member
+// worlds (wiki "Pure essence" rev 4215502).
+if (map_members = ^true & stat(mining) >= 30) {
+    $essence = blankrune_high;
+}
+inv_add(inv, $essence, 1);
 ~givexp(mining, db_getfield($data, mining_table:rock_exp, 0));
 ~task_lumbridge_beginner(381);
 // mes("You manage to mine an unbound rune stone."); probably removed with law altar?
