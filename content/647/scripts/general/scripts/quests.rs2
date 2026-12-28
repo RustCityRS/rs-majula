@@ -415,6 +415,9 @@ if (%hundred_pirate_quest_var = ^rfd_pete_complete) {
 if (%olaf_quest_var = ^olafq_complete) {
     $questpoints = add($questpoints, ^olafq_questpoints);
 }
+if (%tog_juna_bowl >= ^tog_complete) {
+    $questpoints = add($questpoints, ^tog_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
