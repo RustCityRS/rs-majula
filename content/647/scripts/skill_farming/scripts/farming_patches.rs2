@@ -1,14 +1,14 @@
 // Allotment and flower patches: rake, weeds growing back, inspect and filling a
 // plant pot. The ops are on the base loc; its varbit picks what the client shows.
 
-[oploc1,farming_veg_patch_1] @farming_rake;
-[oploc1,farming_veg_patch_2] @farming_rake;
-[oploc1,farming_veg_patch_3] @farming_rake;
-[oploc1,farming_veg_patch_4] @farming_rake;
-[oploc1,farming_veg_patch_5] @farming_rake;
-[oploc1,farming_veg_patch_6] @farming_rake;
-[oploc1,farming_veg_patch_7] @farming_rake;
-[oploc1,farming_veg_patch_8] @farming_rake;
+[oploc1,farming_veg_patch_1] @farming_allotment_op1;
+[oploc1,farming_veg_patch_2] @farming_allotment_op1;
+[oploc1,farming_veg_patch_3] @farming_allotment_op1;
+[oploc1,farming_veg_patch_4] @farming_allotment_op1;
+[oploc1,farming_veg_patch_5] @farming_allotment_op1;
+[oploc1,farming_veg_patch_6] @farming_allotment_op1;
+[oploc1,farming_veg_patch_7] @farming_allotment_op1;
+[oploc1,farming_veg_patch_8] @farming_allotment_op1;
 [oploc1,farming_flower_patch_1] @farming_rake;
 [oploc1,farming_flower_patch_2] @farming_rake;
 [oploc1,farming_flower_patch_3] @farming_rake;
@@ -58,6 +58,9 @@
 switch_obj (last_useitem) {
     case rake : @farming_rake;
     case plantpot_empty : @farming_fill_pot;
+    case spade : @farming_clear;
+    case bucket_compost, bucket_supercompost : @farming_compost;
+    case potato_seed, onion_seed, cabbage_seed, tomato_seed, sweetcorn_seed, strawberry_seed, watermelon_seed : @farming_plant;
     case default : ~displaymessage(^dm_default);
 }
 
@@ -84,11 +87,19 @@ if ($value < ^farming_weeded) {
 
 [label,farming_inspect_allotment]
 ~farming_grow;
-// No sourced line for a patch with weeds in it: it says nothing.
-if (~farming_patch_value(loc_type) = ^farming_weeded) {
+def_int $patch = ~farming_veg_index(loc_type);
+def_int $value = ~farming_patch_value(loc_type);
+// No sourced line for weeds, a growing crop or a treated patch: it says nothing.
+if (~farming_veg_compost($patch) > 0) {
+    return;
+}
+if ($value = ^farming_weeded) {
     // STAND-IN: the allotment's own weeded line, joined from the herb patch's
     // (2010 video) and the allotment's first sentence (wiki Talk:Scarecrow).
     mes("This is an allotment. The soil has not been treated. The patch is empty and weeded.");
+} else if (~farming_veg_grown($value) = true) {
+    // STAND-IN: the fully grown line, after the bush and herb patches' lines.
+    mes("This is an allotment. The soil has not been treated. The patch is fully grown.");
 }
 
 [label,farming_fill_pot]
@@ -108,15 +119,18 @@ def_int $elapsed = calc($cycle - %farming_growth_cycle);
 if ($elapsed <= 0) {
     return;
 }
+// STAND-IN: crops grow a stage on each second five-minute cycle, the sourced ten
+// minutes; where 2011's ten-minute ticks fell is not known.
+def_int $tens = calc($cycle / 2 - %farming_growth_cycle / 2);
 %farming_growth_cycle = $cycle;
-%farming_veg_varbit_1 = ~farming_regrow(%farming_veg_varbit_1, $elapsed);
-%farming_veg_varbit_2 = ~farming_regrow(%farming_veg_varbit_2, $elapsed);
-%farming_veg_varbit_3 = ~farming_regrow(%farming_veg_varbit_3, $elapsed);
-%farming_veg_varbit_4 = ~farming_regrow(%farming_veg_varbit_4, $elapsed);
-%farming_veg_varbit_5 = ~farming_regrow(%farming_veg_varbit_5, $elapsed);
-%farming_veg_varbit_6 = ~farming_regrow(%farming_veg_varbit_6, $elapsed);
-%farming_veg_varbit_7 = ~farming_regrow(%farming_veg_varbit_7, $elapsed);
-%farming_veg_varbit_8 = ~farming_regrow(%farming_veg_varbit_8, $elapsed);
+%farming_veg_varbit_1 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_1, $elapsed), $tens);
+%farming_veg_varbit_2 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_2, $elapsed), $tens);
+%farming_veg_varbit_3 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_3, $elapsed), $tens);
+%farming_veg_varbit_4 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_4, $elapsed), $tens);
+%farming_veg_varbit_5 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_5, $elapsed), $tens);
+%farming_veg_varbit_6 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_6, $elapsed), $tens);
+%farming_veg_varbit_7 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_7, $elapsed), $tens);
+%farming_veg_varbit_8 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_8, $elapsed), $tens);
 %farming_flower_varbit_1 = ~farming_regrow(%farming_flower_varbit_1, $elapsed);
 %farming_flower_varbit_2 = ~farming_regrow(%farming_flower_varbit_2, $elapsed);
 %farming_flower_varbit_3 = ~farming_regrow(%farming_flower_varbit_3, $elapsed);

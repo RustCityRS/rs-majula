@@ -1,3 +1,12 @@
 // The last five-minute cycle the patches were grown to (date_minutes / 5).
 [farming_growth_cycle]
 scope=perm
+
+// The compost on the eight allotments, two bits each. The client has no veg_1
+// to veg_8 compost varbit, so the server alone keeps it.
+[farming_veg_compost]
+scope=perm
+
+// The lives left on each allotment being harvested, four bits each.
+[farming_veg_lives]
+scope=perm
