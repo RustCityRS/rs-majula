@@ -83,6 +83,15 @@ fn talk(
     converse(engine, client, choices, 400)
 }
 
+/// `brain_crate` and `brain_barrel_setup`: three bits each of `brain_extra_var`.
+fn crate_state(engine: &Engine, client: &HarnessClient) -> i32 {
+    (varp(engine, client, "brain_extra_var") >> 12) & 7
+}
+
+fn barrel_setup(engine: &Engine, client: &HarnessClient) -> i32 {
+    (varp(engine, client, "brain_extra_var") >> 20) & 7
+}
+
 /// An op on a placed loc, then the chat and boxes it shows.
 fn use_loc(
     engine: &mut Engine,
@@ -93,7 +102,7 @@ fn use_loc(
 ) -> Conversation {
     let loc = engine.cache.locs.get_by_debugname(loc).expect(loc).id;
     client.op_loc(op, x, z, loc);
-    converse(engine, client, &[], 20)
+    converse(engine, client, &[], 400)
 }
 
 fn tells(talk: &Conversation, line: &str) {
@@ -497,7 +506,7 @@ fn use_on_loc(
     let slot = slot_of(engine, client, Some(name));
     let (loc, obj) = (loc_id(engine, loc), obj_id(engine, name));
     client.op_loc_t(x, z, loc, BACKPACK, slot, obj);
-    converse(engine, client, &[], 30)
+    converse(engine, client, &[], 400)
 }
 
 /// Every npc of this type: (nid, coord, hitpoints).
@@ -584,13 +593,13 @@ fn brain_quest_whistle_brings_rufus() {
         let errors_before = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "brain_whistle");
         set_varp(engine, &client, "brain_quest_var", 60);
-        set_varp(engine, &client, "brain_crate", 4);
+        set_varp(engine, &client, "brain_extra_var", 4 << 12);
         bring(engine, &client, "ring_of_charos", 1);
         bring(engine, &client, "brain_inv_silver_whistle", 1);
         jump(engine, &mut client, 3548, 2, 3555);
         held_op(engine, &mut client, 2, "ring_of_charos", &[]);
         held_op(engine, &mut client, 1, "brain_inv_silver_whistle", &[]);
-        assert_eq!(varp(engine, &client, "brain_crate"), 5);
+        assert_eq!(crate_state(engine, &client), 5);
         assert_eq!(held(engine, &client, "brain_inv_shipping_order"), 1);
         assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
     });
@@ -692,18 +701,18 @@ fn brain_quest_played_through() {
             "werewolfshopkeeper1",
             &["Talk about the meat shipment"],
         );
-        assert_eq!(varp(engine, &client, "brain_crate"), 1, "Rufus");
+        assert_eq!(crate_state(engine, &client), 1, "Rufus");
 
         // The crate: built, a false bottom, ten wooden cats, the whistle, the order.
         jump(engine, &mut client, 3548, 2, 3555);
         let crate_at = (3550, 3554);
         use_loc(engine, &mut client, 1, "brain_fenk_crate", crate_at);
-        assert_eq!(varp(engine, &client, "brain_crate"), 2, "built");
+        assert_eq!(crate_state(engine, &client), 2, "built");
         for _ in 0..4 {
             bring(engine, &client, "woodplank", 1);
         }
         use_loc(engine, &mut client, 1, "brain_fenk_crate", crate_at);
-        assert_eq!(varp(engine, &client, "brain_crate"), 3, "false bottom");
+        assert_eq!(crate_state(engine, &client), 3, "false bottom");
         for _ in 0..10 {
             bring(engine, &client, "fur", 1);
             bring(engine, &client, "woodplank", 1);
@@ -714,9 +723,9 @@ fn brain_quest_played_through() {
             ticks(engine, &mut client, 3);
         }
         use_loc(engine, &mut client, 1, "brain_fenk_crate", crate_at);
-        assert_eq!(varp(engine, &client, "brain_crate"), 4, "cats");
+        assert_eq!(crate_state(engine, &client), 4, "cats");
         held_op(engine, &mut client, 1, "brain_inv_silver_whistle", &[]);
-        assert_eq!(varp(engine, &client, "brain_crate"), 5, "Rufus came");
+        assert_eq!(crate_state(engine, &client), 5, "Rufus came");
         use_on_loc(
             engine,
             &mut client,
@@ -758,7 +767,7 @@ fn brain_quest_played_through() {
         use_on_loc(engine, &mut client, "brain_fuse", door, at);
         bring(engine, &client, "tinderbox", 1);
         use_on_loc(engine, &mut client, "tinderbox", door, at);
-        assert_eq!(varp(engine, &client, "brain_barrel_setup"), 4, "blown");
+        assert_eq!(barrel_setup(engine, &client), 4, "blown");
         use_loc(engine, &mut client, 1, door, at);
         assert_eq!(coord(engine, &client), (3806, 0, 2844), "through the hole");
 
