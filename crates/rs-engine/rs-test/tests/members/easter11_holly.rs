@@ -880,9 +880,11 @@ fn scene(
 }
 
 fn assert_said(texts: &[String], lines: &[&str]) {
+    // A chat box sets each wrapped line as its own text.
+    let joined = texts.join(" ").replace("<br>", " ");
     for line in lines {
         assert!(
-            texts.iter().any(|t| t.replace("<br>", " ").contains(line)),
+            joined.contains(line),
             "missing {line:?}; said {texts:?}"
         );
     }
